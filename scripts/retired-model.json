@@ -1,0 +1,395 @@
+{
+  "$comment": [
+    "The ledger of what the catalogue's target model retires (ADR-0226; its reference is docs/research/2026-11-28-catalogue-target-model/), read by scripts/lint-retired-model.mjs (lint:retired, docs/tech/gates.md § The retired model).",
+    "Each entry names the area slice that retires it, S1 to S6 (#2648 to #2653, docs/tech/model-transition.md), and that slice's issue; `pre-S1` marks an entry a change before the area slices retired, under the issue it closed. The model is a reference map rather than a schema adopted whole, so an entry is what a slice deletes, and a slice that keeps a name in a new form says so with `floor` or narrows the entry.",
+    "An entry names what goes, by `names` (each matched as a whole identifier) and, where a name alone cannot say it, by `pattern` (a JavaScript regular expression, tested line by line).",
+    "`floor: true` marks an entry whose name is shared with something the model keeps, so its count is a floor; before a slice flips it to retired, its pattern finds every use it retires.",
+    "`state` is `retired` once the slice that retires it has merged: from then on any mention outside `allow` fails the gate. A `pending` entry is the slice's debt, printed as a count and never failed.",
+    "A slice flips its entries to `retired` in the pull request that retires them. `allow` holds the deliberate mentions, each with its reason; one that matches no line fails the gate."
+  ],
+  "entries": [
+    {
+      "id": "dates-in-slots",
+      "what": "a place's four dates in slots and each source's view of them (place_dates, record_dates); periods hold a record's time",
+      "names": [
+        "place_dates",
+        "record_dates",
+        "placeDatesWriter",
+        "LIFETIME_SLOTS"
+      ],
+      "slice": "pre-S1",
+      "issue": 2578,
+      "state": "retired"
+    },
+    {
+      "id": "standing-from-open-period",
+      "what": "standing read off the open period at write time; derived per day from the periods (refresh_standing)",
+      "names": [
+        "trg_derive_stands_today",
+        "derive_stands_today",
+        "place_stands"
+      ],
+      "slice": "pre-S1",
+      "issue": 1719,
+      "state": "retired"
+    },
+    {
+      "id": "place-existence",
+      "what": "a place's existence column and its API field; a place is gone when none of its standing periods is open",
+      "names": [
+        "experiences.existence",
+        "experiences_existence_check",
+        "idx_experiences_existence",
+        "ExperienceExistence",
+        "ExperienceDetailExistence",
+        "ExperienceSearchResultExistence",
+        "ExperienceStateResultExistence",
+        "ReviewQueueItemExistence",
+        "part_existence"
+      ],
+      "pattern": "\\be\\.existence\\b|\\b(?:place|experience)(?:'s|s'|s)?\\s+`?existence\\b|\\bALTER\\s+TABLE\\s+(?:IF\\s+EXISTS\\s+)?(?:ONLY\\s+)?experiences\\b.*\\bexistence\\b",
+      "slice": "pre-S1",
+      "issue": 2584,
+      "state": "retired"
+    },
+    {
+      "id": "place-state-verdict",
+      "what": "a place's state verdict columns; who decided and why is the curation log's",
+      "names": [
+        "experiences.state_decided_by",
+        "experiences.state_decided_at",
+        "experiences.state_note",
+        "experiences_state_decided_by_fkey"
+      ],
+      "pattern": "\\be\\.state_(?:decided_by|decided_at|note)\\b|\\bALTER\\s+TABLE\\s+(?:IF\\s+EXISTS\\s+)?(?:ONLY\\s+)?experiences\\b.*\\bstate_(?:decided_by|decided_at|note)\\b",
+      "slice": "pre-S1",
+      "issue": 2585,
+      "state": "retired"
+    },
+    {
+      "id": "point-visits-table",
+      "what": "a tick on a point (user_visited_locations); a visit is one row on the place ticked",
+      "names": [
+        "user_visited_locations"
+      ],
+      "slice": "pre-S1",
+      "issue": 2120,
+      "state": "retired"
+    },
+    {
+      "id": "components-kind",
+      "what": "the virtual kind World Heritage components; a part's record is a record in its whole",
+      "names": [
+        "experience_kinds.is_virtual",
+        "is_virtual"
+      ],
+      "pattern": "\\bvirtual kind(?: of)? World Heritage components\\b",
+      "slice": "pre-S1",
+      "issue": 2118,
+      "state": "retired"
+    },
+    {
+      "id": "part-relation-reference",
+      "what": "a part relation's own copy of the component's reference; the record's external_id holds it",
+      "names": [
+        "experience_parts.external_ref"
+      ],
+      "pattern": "\\bALTER\\s+TABLE\\s+(?:IF\\s+EXISTS\\s+)?(?:ONLY\\s+)?experience_parts\\b.*\\bexternal_ref\\b",
+      "slice": "pre-S1",
+      "issue": 2118,
+      "state": "retired"
+    },
+    {
+      "id": "world-heritage-facts",
+      "what": "World Heritage's keys of a membership's facts (dateInscribed, inDanger, dangerList, criteria, transboundary, areaHectares); the inscription in a table of its own and the danger stays as dated periods (world_heritage_inscriptions in the reference model)",
+      "pattern": "\\b(?:facts|metadata)\\s*(?:->>?\\s*'|\\??\\.)(?:dateInscribed|inDanger|dangerList|criteria|transboundary|areaHectares)\\b",
+      "slice": "S1",
+      "issue": 2648,
+      "state": "pending",
+      "floor": true
+    },
+    {
+      "id": "kinds-kept-as-former",
+      "what": "KINDS_KEPT_AS_FORMER; a kind whose list is kept outside the catalogue says so itself (kinds.list_kept_outside in the reference model)",
+      "names": [
+        "KINDS_KEPT_AS_FORMER"
+      ],
+      "slice": "S2",
+      "issue": 2649,
+      "state": "pending"
+    },
+    {
+      "id": "listing-writes",
+      "what": "writes of source_membership; the days a source listed a place are derived from what its records state (memberships.listed_days in the reference model)",
+      "pattern": "\\bSET\\s+(?:\\w+\\.)?source_membership\\s*=|\\bsource_membership\\s*=\\s*EXCLUDED\\.|^\\s*source_membership\\s*=\\s*(?:\\$\\d+|'(?:present|former)'|CASE\\b)",
+      "slice": "S2",
+      "issue": 2649,
+      "state": "pending",
+      "floor": true
+    },
+    {
+      "id": "membership-facts",
+      "what": "a membership's facts JSON; World Heritage's keys go to its inscription in S1 (#2648), and the admission slice drops the rest with the column: the reference model holds kind facts as typed claims and tables (world_heritage_inscriptions, record_rule_reads)",
+      "pattern": "\\b(?:m|sr|mem|rec|record|membership|source_records|wh)\\.facts\\b|\\bfacts\\s*(?:->>?|#>>?|\\?\\|?|\\?&|@>|\\|\\|)|['\"]facts['\"]|\\bfacts\\s+JSONB\\b",
+      "slice": "S3",
+      "issue": 2650,
+      "state": "pending",
+      "floor": true
+    },
+    {
+      "id": "admitted-for-json",
+      "what": "admitted_for as JSON; the reference model holds the one item a rule admitted for, with its label read from the item (record_rule_reads.admitted_for), so the name may stay on the new column",
+      "names": [
+        "admitted_for"
+      ],
+      "slice": "S3",
+      "issue": 2650,
+      "state": "pending",
+      "floor": true
+    },
+    {
+      "id": "admission-answered-at",
+      "what": "admission_answered_at; who answered an admission and when is the curation log's, or the answer's claim version in the reference model",
+      "names": [
+        "admission_answered_at",
+        "admissionAnsweredAt"
+      ],
+      "slice": "S3",
+      "issue": 2650,
+      "state": "pending"
+    },
+    {
+      "id": "dedication-metadata",
+      "what": "a monument's dedication in metadata (commemorates); the reference model's commemorates field among the kind facts",
+      "pattern": "metadata\\s*->>?\\s*'commemorates'|\\bmetadata\\??\\.commemorates\\b",
+      "slice": "S3",
+      "issue": 2650,
+      "state": "pending"
+    },
+    {
+      "id": "membership-iconic",
+      "what": "the Iconic badge on a membership; the reference model keeps the badge on works only (works.is_iconic), and a kind's fame is a measure (membership_fame)",
+      "names": [
+        "source_records.is_iconic",
+        "idx_source_records_iconic"
+      ],
+      "pattern": "\\b(?:sr|mem|membership|rec)\\.is_iconic\\b",
+      "slice": "S3",
+      "issue": 2650,
+      "state": "pending",
+      "floor": true
+    },
+    {
+      "id": "held-decision-part-key",
+      "what": "a held decision's part key (part_kind, part_ref); the key is over a record or a work",
+      "names": [
+        "part_kind",
+        "part_ref"
+      ],
+      "slice": "S3",
+      "issue": 2650,
+      "state": "pending"
+    },
+    {
+      "id": "claims-as-jsonb",
+      "what": "a claim read off curated_fields as JSON; the reference model holds a curator's word as a claim (claims, claim_versions)",
+      "pattern": "\\bcurated_fields\\s*(?:\\?\\|?|\\?&|@>|->>?|#>>?)",
+      "slice": "S3",
+      "issue": 2650,
+      "state": "pending"
+    },
+    {
+      "id": "run-flag-and-bars",
+      "what": "a run's is_dry_run, world_bars and a source's last_sync_* columns; a run's mode, its bars in a table of their own (runs.mode, run_bars in the reference model) and the run log",
+      "names": [
+        "is_dry_run",
+        "world_bars"
+      ],
+      "pattern": "\\blast_sync_\\w+",
+      "slice": "S3",
+      "issue": 2650,
+      "state": "pending"
+    },
+    {
+      "id": "work-year",
+      "what": "a work's year column; the reference model holds a year as a begin date with its precision",
+      "names": [
+        "treasures.year"
+      ],
+      "pattern": "\\b(?:t|tr)\\.year\\b",
+      "slice": "S4",
+      "issue": 2651,
+      "state": "pending",
+      "floor": true
+    },
+    {
+      "id": "found-at-metadata",
+      "what": "a work's find spot in metadata (foundAt); the reference model's found_at place field",
+      "names": [
+        "foundAt"
+      ],
+      "slice": "S4",
+      "issue": 2651,
+      "state": "pending"
+    },
+    {
+      "id": "maker-subject-metadata",
+      "what": "makers and depicted subjects in metadata (creators, depicts); the reference model's makers (works.makers and a place field) and the depicts field",
+      "pattern": "metadata\\s*->>?\\s*'(?:creators|depicts)'|\\bmetadata\\??\\.(?:creators|depicts)\\b",
+      "slice": "S4",
+      "issue": 2651,
+      "state": "pending"
+    },
+    {
+      "id": "outline-line-source-columns",
+      "what": "the outline's and line's source columns on the place; each source's geometry sits on that source's record (own_geometries in the reference model)",
+      "names": [
+        "boundary_source_id",
+        "path_source_id",
+        "path_source_ref",
+        "path_updated_at"
+      ],
+      "slice": "S5",
+      "issue": 2652,
+      "state": "pending"
+    },
+    {
+      "id": "shape-part-triggers",
+      "what": "the shape triggers on a part relation; a record states its shape",
+      "names": [
+        "trg_shape_part_insert",
+        "trg_shape_part_delete"
+      ],
+      "slice": "S5",
+      "issue": 2652,
+      "state": "pending"
+    },
+    {
+      "id": "point-tables",
+      "what": "the point tables; a component is a record with its part relation, placed without a point table",
+      "names": [
+        "experience_locations",
+        "experience_location_placements",
+        "experience_location_regions"
+      ],
+      "slice": "S5",
+      "issue": 2652,
+      "state": "pending"
+    },
+    {
+      "id": "cast-points",
+      "what": "experiences.cast_points; a cast group is a whole with parts of the role copy",
+      "names": [
+        "cast_points"
+      ],
+      "slice": "S5",
+      "issue": 2652,
+      "state": "pending"
+    },
+    {
+      "id": "point-existence",
+      "what": "a point's existence axis (extant, lost); a part record's periods",
+      "names": [
+        "Existence",
+        "EXISTENCES",
+        "PointExistence",
+        "AnsweredPointExistence",
+        "LifecycleStateBodyExistence",
+        "LifecycleStateBodyExpectedExistence",
+        "LocationStateResultExistence",
+        "nextExistence"
+      ],
+      "pattern": "\\b\\w+\\.existence\\b|\\bexistence\\s*(?:<>|!==?|===?|=|\\bIN\\b|\\bIS\\b)|['\"]existence['\"]|\\bexistence\\??:\\s*(?:['\"{]|Existence\\b|z\\.|Point|string\\b)|\\bexistence\\s+(?:VARCHAR|TEXT|CHAR(?:ACTER)?|varchar|text|char(?:acter)?)\\b|['\"]extant['\"]",
+      "slice": "S5",
+      "issue": 2652,
+      "state": "pending"
+    },
+    {
+      "id": "point-state-verdict",
+      "what": "a point's state verdict columns; who decided and why is the curation log's",
+      "names": [
+        "state_decided_by",
+        "state_decided_at",
+        "state_note"
+      ],
+      "slice": "S5",
+      "issue": 2652,
+      "state": "pending"
+    },
+    {
+      "id": "point-functions",
+      "what": "the functions, triggers and helpers that follow a point",
+      "names": [
+        "place_regions_follow_points",
+        "place_shown_points",
+        "is_part_line_point",
+        "part_record_gates_follow_points",
+        "whole_leaves_follow_points",
+        "place_identifiers_follow_point",
+        "moved_to_location_id",
+        "withdrawal_deferred_for_location_id",
+        "offeredLocationSql",
+        "pointNotLostSql"
+      ],
+      "pattern": "\\btrg_\\w+_point_(?:insert|update|delete)\\b|\\bpairing_due_location(?:_update)?\\b",
+      "slice": "S5",
+      "issue": 2652,
+      "state": "pending"
+    },
+    {
+      "id": "place-source-id",
+      "what": "a place's own source_id and external_id; a place belongs to no source and is found by its records' ids",
+      "names": [
+        "experiences.source_id",
+        "experiences.external_id",
+        "experiences_source_id_external_id_key"
+      ],
+      "pattern": "\\be\\.(?:source_id|external_id)\\b",
+      "slice": "S5",
+      "issue": 2652,
+      "state": "pending",
+      "floor": true
+    },
+    {
+      "id": "place-countries",
+      "what": "a place's stored countries; read per point of view from the regions it is placed in (place_countries() in the reference model)",
+      "names": [
+        "country_codes",
+        "country_names"
+      ],
+      "slice": "S5",
+      "issue": 2652,
+      "state": "pending"
+    },
+    {
+      "id": "region-metadata",
+      "what": "regions.metadata; the reference model holds no JSON on a region",
+      "names": [
+        "regions.metadata"
+      ],
+      "slice": "S5",
+      "issue": 2652,
+      "state": "pending",
+      "floor": true
+    },
+    {
+      "id": "visit-tables",
+      "what": "three visit tables; one visit table with its trips (visits, visit_trips in the reference model)",
+      "names": [
+        "user_visited_experiences",
+        "user_visited_regions",
+        "user_viewed_treasures"
+      ],
+      "slice": "S6",
+      "issue": 2653,
+      "state": "pending"
+    }
+  ],
+  "allow": [
+    {
+      "entry": "point-visits-table",
+      "path": "backend/src/db/visitFoldMigration.db.test.ts",
+      "why": "the spec of migration 235, which folds a traveller's ticks on points into visits on their places and drops the table: it builds the table whose drop it tests"
+    }
+  ]
+}
