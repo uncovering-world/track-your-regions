@@ -39,7 +39,9 @@ const TOOL_SCRIPTS = [
   'match-snapshot.sh', 'migrate-on-rows.mjs', 'openapi-breaking.mjs', 'require-node-tools.sh', 'require-py-tools.sh',
   'require-python-312.sh', 'retired-model.json', 'review-surface.mjs', 'scan-image.sh', 'scan-secrets.sh', 'setup.sh',
   'setup-integrations.sh', 'test-db-migrate.sh', 'test-migrate-on-rows.sh',
-].map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  // The SQL gates (#2654): run by name, as gates of their own; a name ending in / is a directory.
+  'check-owners.mjs', 'sql-db-check.mjs', 'sql-gate.mjs', 'sql-gate/',
+].map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (name.endsWith('/') ? '.*' : ''));
 
 /**
  * The classes of file a gate can read, in the order a reader should meet them.
@@ -188,6 +190,24 @@ export const INPUTS = [
       + ' and re-applied from at the head, and the compose file that pins the'
       + ' image. A migration is the only change that reaches a database through'
       + ' its rows, so it is asked of the gate that applies it to some (#2464).',
+  },
+  {
+    id: 'sql-target',
+    // FIRST_TARGET_MIGRATION in scripts/sql-gate/targets.mjs is 269; gates.test.mjs holds the two equal.
+    paths: [/^db\/init\/(?!01-schema\.sql$)/, /^db\/migrations\/(?:269|2[7-9]\d|[3-9]\d\d|\d{4,})-[^/]*\.sql$/],
+    note:
+      'The schema the area slices write (#2654, ADR-0226): the domain files of db/init/ beside'
+      + ' 01-schema.sql, the owner table beside them, and the migrations written against them, from'
+      + ' 269 on. 01-schema.sql and the older migrations are left out by name: they are what the'
+      + ' slices delete, and holding them to the rules would need the allowlist the rules refuse.',
+  },
+  {
+    id: 'sql-gates',
+    paths: ['scripts/sql-gate/', 'scripts/sql-gate.mjs', 'scripts/check-owners.mjs', 'scripts/sql-db-check.mjs'],
+    note:
+      "The SQL gates' own code, image, database checks and fixtures. A change here asks for the"
+      + ' gates themselves, which run their own negative tests where they need a database, and'
+      + ' their specs, which the backend unit lane runs as part of scripts.',
   },
   {
     id: 'node-deps',
@@ -384,6 +404,13 @@ export const GATES = [
   // migration), the scripts and the living docs. `docs` setup, as the pointer
   // pass's: the runtime and nothing installed.
   { id: 'lint:retired', tier: 'check', inputs: ['backend', 'web', 'shared', 'schema', 'scripts', 'docs'], command: ['node', 'scripts/lint-retired-model.mjs'], job: 'check', setup: 'docs' },
+  // The SQL rules over the schema the area slices write (#2654, ADR-0226
+  // decision 5), read from PostgreSQL's own parse trees: the complexity limits,
+  // each function's class and no planner hint (sql:gate), and the owner table,
+  // db/init/owners.json (sql:owners). `node` because libpg_query is installed
+  // with the backend, where the gates' specs run.
+  { id: 'sql:gate', tier: 'check', inputs: ['sql-target', 'sql-gates'], command: ['npm', 'run', 'sql:gate'], job: 'check', setup: 'node', config: ['backend/package-lock.json'] },
+  { id: 'sql:owners', tier: 'check', inputs: ['sql-target', 'sql-gates'], command: ['npm', 'run', 'sql:owners'], job: 'check', setup: 'node', config: ['backend/package-lock.json'] },
   // A screen-text allowance only goes down unless a commit names why (#2433):
   // the lint holds a file to its count, and nothing else holds the count.
   { id: 'lint:allowance', tier: 'check', inputs: ['backend', 'web'], command: ['node', 'scripts/check-screen-allowance.mjs'], job: 'check', setup: 'docs', uncached: BASE_ALLOWANCES, config: ['scripts/check-screen-allowance.mjs'] },
@@ -422,6 +449,13 @@ export const GATES = [
   // wait on the sum of them.
   { id: 'test:api', tier: 'stack', inputs: ['backend', 'shared', 'database', 'runners', 'compose'], command: ['npm', 'run', 'test:api'], job: 'api-contract', setup: 'docker' },
   { id: 'perf', tier: 'stack', inputs: ['backend', 'web', 'shared', 'database', 'tiles', 'runners', 'compose'], command: ['npm', 'run', 'perf:local'], job: 'perf', setup: 'docker' , local: PERF_LOCAL},
+  // The SQL rules that need a database (#2654): the domain files loaded twice,
+  // plpgsql_check over their functions and what a restore needs of them, in a
+  // throwaway container of the test stack's PostGIS image with plpgsql_check,
+  // after the gate's own negative tests. A job of its own: it stands up no stack.
+  // `schema` too: a domain function may read a legacy table of 01-schema.sql,
+  // and only plpgsql_check sees that read go stale.
+  { id: 'sql:db', tier: 'stack', inputs: ['sql-target', 'sql-gates', 'schema'], command: ['npm', 'run', 'sql:db'], job: 'sql-db', setup: 'docker', config: ['backend/package-lock.json'] },
 ];
 
 /**
@@ -668,6 +702,7 @@ export function githubOutputs(decision) {
     // job-level one, as the smoke lane's is.
     job_api_contract: hasJob('api-contract'),
     job_perf: hasJob('perf'),
+    job_sql_db: hasJob('sql-db'),
   };
   return [
     ...Object.entries(values).map(([key, value]) => `${key}=${value}`),
