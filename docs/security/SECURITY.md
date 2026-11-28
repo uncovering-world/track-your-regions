@@ -309,7 +309,11 @@ The Python service has a smaller surface than the Node backend but introduces ne
   where it does read (#596). What remains is a path no input class covers —
   the few files `docs/tech/gates.md` § Read by no gate lists and a tool's own
   settings file: a change to one of them alone does not run the scan, though
-  the next change that runs it reads them.
+  the next change that runs it reads them. It also excludes `docs/research/`
+  whole, scripts and code copies included: a research report is a dated record
+  the product never runs, and a rule-pack update that flagged it would turn an
+  unrelated pull request red with nothing to fix. gitleaks still reads it,
+  through the `research` input class.
 - **Four files are only partially analysed by Semgrep.** Its parser reports a
   syntax error and analyses what it can: `martin/warm-tiles.sh`,
   `backend/src/services/wikivoyageExtract/parser.ts`,
