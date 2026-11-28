@@ -5,7 +5,7 @@
 #   scripts/db-types.sh            regenerate
 #   scripts/db-types.sh --check    exit 1 when the committed file and the schema disagree
 #
-# The database is the one db/init/01-schema.sql builds: the compose file's `db`
+# The database is the one the schema files of db/init/ build: the compose file's `db`
 # service under a project of its own, so its named volume starts empty and
 # docker-entrypoint-initdb.d applies db/init on first start. The image pin stays
 # in docker-compose.yml, said once. The container is taken down, volume and all,

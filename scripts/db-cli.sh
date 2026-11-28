@@ -12,7 +12,8 @@
 #   mark-golden       - Mark current DB as protected
 #   unmark-golden     - Remove golden protection
 #   load-gadm         - Load GADM data into current DB (--continent NAME: a sample)
-#   migrate [args]    - Apply pending db/migrations/ files (see db-migrate.sh)
+#   migrate [args]    - Apply pending db/migrations/ files, then re-apply the
+#                       domain files of db/init/ (see db-migrate.sh)
 #   shell             - Open psql to current DB
 #   status            - Show current DB info and row counts
 #   dump [file]       - Dump current DB to file
@@ -221,9 +222,17 @@ cmd_create() {
         exit 1
     }
 
-    # Enable PostGIS and run schema
+    # Every schema file of db/init/, in name order, as a fresh container's
+    # initdb applies them: 01-schema.sql, then the area slices' domain files
+    # (ADR-0227). A file that fails stops the build.
     echo -e "${BLUE}Initializing schema...${NC}"
-    psql_cmd -d "$db_name" -f "$PROJECT_ROOT/db/init/01-schema.sql" > /dev/null
+    local schema_file
+    for schema_file in "$PROJECT_ROOT"/db/init/*.sql; do
+        psql_cmd -d "$db_name" -v ON_ERROR_STOP=1 -f "$schema_file" > /dev/null || {
+            echo -e "${RED}Error: $(basename "$schema_file") failed.${NC}"
+            exit 1
+        }
+    done
 
     # Switch to this database
     echo "$db_name" > "$ACTIVE_DB_FILE"
@@ -941,7 +950,7 @@ case "$command" in
         echo "  mark-golden     Mark current DB as protected"
         echo "  unmark-golden   Remove golden protection"
         echo "  load-gadm [--continent NAME]  Load GADM data into current DB (one continent: a sample)"
-        echo "  migrate [args]  Apply pending db/migrations/ files (status | apply | baseline)"
+        echo "  migrate [args]  Apply pending db/migrations/ files, then re-apply the domain files of db/init/ (status | apply | baseline)"
         echo "  make-admin <email>  Promote a user to admin"
         echo "  shell           Open psql to current DB"
         echo "  status          Show current DB info and row counts"

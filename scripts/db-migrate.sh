@@ -10,7 +10,9 @@
 #
 # Commands:
 #   status                 - What is applied, what is pending, what has drifted
-#   apply                  - Apply every pending migration, in order
+#   apply                  - Apply every pending migration, in order, then
+#                            re-apply the domain files of db/init/ (every
+#                            .sql file but 01-schema.sql, ADR-0227)
 #   baseline               - Record pending migrations as applied WITHOUT
 #                            running them (for a database that predates the
 #                            ledger, or one just created from the canonical
@@ -57,6 +59,12 @@ source "$SCRIPT_DIR/lib/db-env.sh"
 # files -- including one written to fail -- rather than over the catalogue's
 # own.
 MIGRATIONS_DIR="${DB_MIGRATIONS_DIR:-$PROJECT_ROOT/db/migrations}"
+
+# db/init/ in every real use, whose domain files apply re-applies after the
+# pending migrations (ADR-0227); overridden by the same test, over fixture
+# domain files.
+INIT_DIR="${DB_INIT_DIR:-$PROJECT_ROOT/db/init}"
+LEGACY_SCHEMA="01-schema.sql"
 
 # A migration filename is three digits, a dash, a lowercase slug, and .sql.
 # The runner refuses anything else rather than guessing where it belongs:
@@ -184,11 +192,14 @@ require_ledger() {
     present="$(db_psql -d "$DB" -tAc "SELECT to_regclass('public.schema_migrations') IS NOT NULL" | tr -d '[:space:]')"
     if [[ "$present" != "t" ]]; then
         echo -e "${RED}Database '$DB' has no schema_migrations table.${NC}" >&2
-        echo "It arrives with the canonical schema. Re-apply it, then try again:" >&2
+        echo "It arrives with the canonical schema. Re-apply it, every file in order, then try again:" >&2
         # Names the database rather than saying db:run-sql, which is wired to
         # whatever .active-db holds -- and so would apply the schema to a
         # different database than the one being complained about.
-        echo "  docker compose exec -T db psql -U $DB_USER -d $DB -v ON_ERROR_STOP=1 < db/init/01-schema.sql" >&2
+        local schema_file
+        for schema_file in "$PROJECT_ROOT"/db/init/*.sql; do
+            echo "  docker compose exec -T db psql -U $DB_USER -d $DB -v ON_ERROR_STOP=1 < db/init/$(basename "$schema_file")" >&2
+        done
         exit 1
     fi
 }
@@ -357,9 +368,46 @@ cmd_apply() {
 
     if [[ ${#PENDING[@]} -eq 0 ]]; then
         echo -e "${GREEN}Nothing pending on '$DB'.${NC}"
-        return 0
+    else
+        apply_pending
     fi
+    reapply_domain_files
+}
 
+# Re-apply every domain file of db/init/ (every .sql file but the legacy
+# 01-schema.sql), in name order, each in a transaction of its own (ADR-0227).
+# A domain file is re-appliable by rule -- sql:db loads it twice -- so this is
+# how a database that already holds data gets a new area's tables and
+# functions with no hand step. It runs after the pending migrations: a slice's
+# migration drops what its area retires, and when it drops an old table whose
+# name a domain file reuses, the re-apply after it creates the new one. No
+# ledger: what was re-applied is printed, and the slice's migration is its
+# record.
+reapply_domain_files() {
+    local path base reapplied=0
+    for path in "$INIT_DIR"/*.sql; do
+        [[ -e "$path" ]] || continue
+        base="$(basename "$path")"
+        [[ "$base" == "$LEGACY_SCHEMA" ]] && continue
+        echo -e "${BLUE}--> re-applying ${base}${NC}"
+        TMP_SQL="$(mktemp)"
+        { echo 'BEGIN;'; cat "$path"; printf '\nCOMMIT;\n'; } > "$TMP_SQL"
+        if db_psql -d "$DB" -q -v ON_ERROR_STOP=1 < "$TMP_SQL" > /dev/null; then
+            cleanup
+            reapplied=$((reapplied + 1))
+        else
+            cleanup
+            die "$base failed to re-apply; its transaction was rolled back. A domain file is written to load on a database that holds it (ADR-0227)."
+        fi
+    done
+    if [[ $reapplied -gt 0 ]]; then
+        echo -e "${GREEN}Re-applied $reapplied domain file(s) of db/init/ to '$DB'.${NC}"
+    fi
+}
+
+# The pending migrations, in filename order, each recorded only when psql
+# reached its end.
+apply_pending() {
     # Nothing recorded, on a database whose schema already has what these files
     # create or that already holds a catalogue, is the shape that must not be
     # walked past. It was built from the canonical schema or predates the
@@ -374,7 +422,7 @@ cmd_apply() {
     # files are written for, and is applied.
     if [[ ${#RECORDED_CHECKSUM[@]} -eq 0 ]] && { schema_has_migrated_tables || database_holds_catalogue; }; then
         echo -e "${YELLOW}'$DB' has no ledger entries at all, so it has not said what it carries.${NC}" >&2
-        echo -e "${YELLOW}A database built from db/init/01-schema.sql -- by db:create, or by Compose${NC}" >&2
+        echo -e "${YELLOW}A database built from the files of db/init/ -- by db:create, or by Compose${NC}" >&2
         echo -e "${YELLOW}on first start -- already holds every change these files make; replaying${NC}" >&2
         echo -e "${YELLOW}them takes hours, and 015 deletes rows by volume. Record what it has with${NC}" >&2
         echo -e "${YELLOW}'npm run db:baseline' ('npm run db:create' records it for a database it creates).${NC}" >&2
@@ -385,7 +433,7 @@ cmd_apply() {
         echo ""
         if [[ ! $REPLY =~ ^[Yy]$ ]]; then
             echo "Cancelled."
-            return 0
+            exit 0
         fi
     fi
 
@@ -525,7 +573,8 @@ if [[ "$COMMAND" == "help" || "$COMMAND" == "--help" || "$COMMAND" == "-h" ]]; t
     echo ""
     echo "Commands:"
     echo "  status      What is applied, what is pending, what has drifted"
-    echo "  apply       Apply every pending migration, in filename order"
+    echo "  apply       Apply every pending migration, in filename order, then re-apply"
+    echo "              the domain files of db/init/ (every .sql file but 01-schema.sql)"
     echo "  baseline    Record pending migrations as applied without running them"
     echo ""
     echo "Options:"

@@ -5,7 +5,7 @@
  *
  *   node scripts/migrate-on-rows.mjs      the migrations this change adds, against its base
  *
- * Every other lane builds its database from `db/init/01-schema.sql`, so a file
+ * Every other lane builds its database from the schema files of `db/init/`, so a file
  * in `db/migrations/` used to run for the first time on the development
  * database, after the merge. Migration 232 passed every check that way and then
  * aborted there: its backfill queued deferred trigger events on
