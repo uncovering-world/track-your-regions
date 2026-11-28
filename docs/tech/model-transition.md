@@ -37,7 +37,7 @@ smoke cases and the measurements, with a README on how a slice reads it.
 2. **The old is deleted in the same pull request.** Nothing of the area's old shape survives the
    slice that replaces it: no column, code path, helper, lint rule or doc sentence.
 3. **No data migration and no intermediate format.** The area's tables are created empty in
-   `db/init/01-schema.sql`, and its runs fill them. No backfill, no copy from an old table and no
+   a domain file of `db/init/` (ADR-0227, `docs/tech/gates.md` § The SQL gates), and its runs fill them. No backfill, no copy from an old table and no
    curator decision carried over. Nothing converts the new tables to an old shape or back: no
    adapter, no view under an old name, no compatibility column. Translation happens only at the
    real external borders, the answers of Wikidata, UNESCO and OpenStreetMap.

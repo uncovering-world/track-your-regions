@@ -195,7 +195,7 @@ services/
 - Every query is raw parameterized SQL on the pool: `pool.query<Row>('... $1 ...', [value])`. There is no ORM and no query builder (ADR-0064).
 - The row type comes from `backend/src/db/schema.generated.ts`, one `<PascalCase>Row` interface per table and view in the select shape `pg` returns. A partial select is `Pick<ExperiencesRow, 'id' | 'name'>`; a computed column (a count, an `ST_AsGeoJSON`, a joined field) gets a small type of its own next to the statement. The file is never edited by hand.
 - A vocabulary a `CHECK` constraint declares is read from `CHECK_VALUES` (the list) and `CheckValue<'table', 'column'>` (the union); a `VARCHAR` width is read from `COLUMN_WIDTHS`, per element for an array column. Never restate either as a literal — the two guards that used to keep such copies equal are gone, so a copy now drifts silently.
-- After any change to `db/init/01-schema.sql`, run `npm run db:types` and commit the regenerated file. `npm run db:types:check` is the gate that fails otherwise (it needs Docker: a fresh database is built from `db/init` and read back, about half a minute).
+- After any change to a schema file of `db/init/`, run `npm run db:types` and commit the regenerated file. `npm run db:types:check` is the gate that fails otherwise (it needs Docker: a fresh database is built from `db/init` and read back, about half a minute).
 - **Never** concatenate user input into SQL strings.
 - When you need `SET`/`RESET` to apply to the same connection as your query, use `const client = await pool.connect()` + `client.query()` + `client.release()`. `pool.query()` grabs a random connection each time.
 - **A transaction is pinned to one client, always.** `pool.query('BEGIN')` is not a transaction: pg.Pool checks out an arbitrary idle client, runs the BEGIN on it and releases it with the transaction still open. The statements that follow may land on other connections, and a *different request* that checks out the leaked client runs its own writes inside that stray transaction — to be rolled back with it. The shape, as in `curationEditController.ts`'s `editExperience`:
@@ -228,23 +228,28 @@ services/
 
 ## Database Migrations
 
-`db/init/01-schema.sql` is the canonical schema — a fresh database gets it
-automatically, and it is re-applied by hand as it grows. The numbered files in
+The schema is the files of `db/init/`: `01-schema.sql` is the legacy schema,
+which shrinks area by area, and each new area goes into a domain file beside it,
+gated by the SQL gates (§ SQL in the database, ADR-0227). A fresh database gets every file of
+`db/init/` automatically, in name order; `01-schema.sql` is re-applied by hand
+as it changes, and `npm run db:migrate` re-applies the domain files after the
+pending migrations (`db/migrations/README.md` § Applying them). The numbered files in
 `db/migrations/` carry what a database already holding data cannot get from
 re-applying it: one-shot cleanups, backfills, and DDL that fails while the old
 rows are still there.
 
 ```bash
 npm run db:migrate:status   # what this database has been through, and what is pending
-npm run db:migrate          # apply every pending file, in filename order
+npm run db:migrate          # apply every pending file, in filename order, then re-apply the domain files
 npm run db:baseline         # record pending files as applied WITHOUT running them
 ```
 
 The runner records each file in `schema_migrations`, so a database says what it
 has seen instead of it being remembered (ADR-0041). A migration changes nothing
-the row-type generator reads: the types follow `01-schema.sql`, which every
-migration's DDL is also applied to, so it is the schema edit and not the
-migration that asks for `npm run db:types` (ADR-0064). Two rules bind a new
+the row-type generator reads: the types follow the schema files of `db/init/`
+(`01-schema.sql` and the domain files beside it, all loaded into the database
+`db:types` reads), which every migration's DDL is also applied to, so it is the
+schema edit and not the migration that asks for `npm run db:types` (ADR-0064). Two rules bind a new
 migration:
 
 - **Name it `NNN-slug.sql`.** Filename order is the order they are applied in;
@@ -308,6 +313,45 @@ result precomputed into a serving table.
 
 `db/migrations/README.md` has the rest, including what each existing migration
 does and how to give an older database a ledger.
+
+### SQL in the database
+
+The area slices of the catalogue's target model write their schema as domain files in `db/init/`,
+numbered after `01-schema.sql` (`10-world-heritage.sql`), each idempotent (ADR-0227). The SQL gates
+measure and list what those files and the migrations from 269 on create. None is aimed at
+`01-schema.sql`: `sql:db` loads it only as the base the domain files are built on, and its restore
+check follows a domain object into a legacy function it reaches, so a change to the legacy file can
+still turn `sql:db` red (`docs/tech/gates.md` § The SQL gates).
+
+**Every function says why it is not TypeScript**, in the comment directly above it: a line of
+that comment starts `Class (x):` (after a block comment's leading `*`), followed by at least three
+words of evidence. A marker in the middle of a sentence is not read as one:
+
+- **(a)** an invariant that must hold on every write, where a CHECK, a key, an EXCLUDE or a generated
+  column cannot state it (declarative first);
+- **(b)** derived state a trigger keeps;
+- **(c)** set-based work over many rows, or geometry;
+- **(d)** a Martin tile function;
+- **(e)** a reader whose answer needs (b) or (c) in one statement.
+
+Everything else is TypeScript: the order of steps, which questions to open and when, calls to outside
+services, and policy that will be tuned.
+
+**The limits** match the TypeScript side's sonarjs and max-lines rules: cognitive complexity at most
+15 per function, a body of at most 60 code lines, nesting at most 4, a file of at most 800 code lines.
+plpgsql_check is clean, every warning included, and no planner hint is written. A domain file
+declares no transaction: `db:migrate` re-applies it inside one of its own, so it must also load
+there (no `CREATE INDEX CONCURRENTLY`, no `ALTER TYPE … ADD VALUE`: a new value goes into the
+`CREATE TYPE`, and into a migration for a database that already holds the type). Nor does it
+set `search_path` (`SET` or `set_config()`, at the top level or in a `DO` block): what it creates
+is named with its schema, or lands in `public`.
+
+**There is no allowlist.** A function over a limit is decomposed. Where decomposing would turn one
+set-based statement into a loop or a round trip, the rule's definition is tightened instead: in
+`scripts/sql-gate.mjs` (or `scripts/sql-gate/meter.mjs`), with a fixture at and past the new line
+in `scripts/sql-gate.test.mjs` and a sentence here saying what is now counted differently and why. A
+slice that needs a planner hint or a plpgsql_check exception brings the list, each entry with its
+measurement or reason, and its negative test.
 
 ## Frontend
 
