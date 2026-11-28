@@ -17,6 +17,7 @@ import {
 } from './gates.mjs';
 import { packageChanges } from './gates-base.mjs';
 import { gateScripts } from './gates-run.mjs';
+import { FIRST_TARGET_MIGRATION } from './sql-gate/targets.mjs';
 import { backendSrc, repoFile } from './repo-root.mjs';
 
 /** Every tracked path, or null where there is no git (the container lane). */
@@ -485,6 +486,30 @@ describe('the map itself', () => {
   });
 });
 
+describe('the schema the SQL gates read', () => {
+  const holds = (path) => classifyPaths([path]).inputs.has('sql-target');
+
+  it('is every file of db/init/ but the legacy schema, and the migrations from the first target one on', () => {
+    expect(holds('db/init/01-schema.sql')).toBe(false);
+    expect(holds('db/init/10-world-heritage.sql')).toBe(true);
+    expect(holds('db/init/owners.json')).toBe(true);
+    for (const n of [1, 60, FIRST_TARGET_MIGRATION - 1]) expect(holds('db/migrations/' + String(n).padStart(3, '0') + '-x.sql')).toBe(false);
+    for (const n of [FIRST_TARGET_MIGRATION, FIRST_TARGET_MIGRATION + 1, 279, 300, 999, 1000]) expect(holds('db/migrations/' + n + '-x.sql')).toBe(true);
+  });
+
+  it('asks for the SQL gates, and not for the stack lanes, when only the gates themselves change', () => {
+    const ids = decide({ paths: ['scripts/sql-gate/meter.mjs'] }).gates.filter((g) => g.applies).map((g) => g.id);
+    expect(ids).toEqual(expect.arrayContaining(['sql:gate', 'sql:owners', 'sql:db', 'test:backend']));
+    expect(ids).not.toContain('test:e2e:smoke');
+  });
+
+  it('runs the database checks on a change to the legacy schema, which a domain function may read', () => {
+    const ids = decide({ paths: ['db/init/01-schema.sql'] }).gates.filter((g) => g.applies).map((g) => g.id);
+    expect(ids).toContain('sql:db');
+    expect(ids).not.toContain('sql:gate');
+  });
+});
+
 describe('the CI outputs', () => {
   const KEYS = [
     'job_check',
@@ -504,10 +529,11 @@ describe('the CI outputs', () => {
     'job_test_db',
     'job_api_contract',
     'job_perf',
+    'job_sql_db',
     'reason',
   ];
 
-  it('prints the same eighteen lines in the same order, whatever changed', () => {
+  it('prints the same nineteen lines in the same order, whatever changed', () => {
     // CI reads these by name from a job-level `if:`. A key that appears only
     // sometimes is an `if:` that silently reads the empty string as false.
     const keysOf = (paths) =>
@@ -552,6 +578,8 @@ describe('the CI outputs', () => {
       prose: '.github/ISSUE_TEMPLATE/task.yml',
       runners: 'scripts/test-stack.sh',
       'api-contract': 'packages/shared/src/openapi.generated.json',
+      'sql-target': 'db/init/10-world-heritage.sql',
+      'sql-gates': 'scripts/sql-gate/lex.mjs',
     };
     // A new input class with no sample would otherwise sit untested here.
     expect(Object.keys(sample).sort()).toEqual(INPUTS.map((input) => input.id).sort());
