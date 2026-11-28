@@ -14,4 +14,8 @@ Before submitting your PR, please review the following:
 - [ ] Related issues are mentioned in the description above.
 - [ ] Linter checks have been passed.
 
+## Area review (only for a slice of the catalogue model)
+<!-- Temporary — transition regime, removed by #2646. What it holds: docs/tech/model-transition.md § The slice rules. Delete this section when the PR is not a slice. -->
+Each construct of the area: DELETE, SIMPLIFY or KEEP, with its outcome in this PR. The ledger entries flipped to retired, the old and new answers compared on named places, and the lines removed and added with the command that counted them.
+
 ## Additional Comments (if any):
