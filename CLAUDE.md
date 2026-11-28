@@ -12,6 +12,10 @@ Judge every change — triage, design, review, data checks — from three chairs
 
 The first two are habits of any good repo; the third is this project's own: the data has real-world semantics, and technical correctness that misdescribes the world is still a bug.
 
+## The catalogue model transition
+
+**Temporary — transition regime, removed by #2646.** The catalogue is moving onto its target model (ADR-0226) area by area, in the slices S1 to S6 (#2648 to #2653). A slice of that move follows `docs/tech/model-transition.md`: one area per pull request with the old deleted in it, no data migration and no intermediate format, an area review in the pull request body, and the no-legacy ledger (`lint:retired`). A fix in an area not yet moved stays small: no new table, column, owner, format or trigger. The model is a reference map: a slice takes only what its area needs, with the model's cases, and may simplify. A session outside queue #2458 asks that queue's owner first.
+
 ## Commands
 
 ```bash
