@@ -563,6 +563,7 @@ by hand. The first spec is what makes sure the file is placed at all.
 | `.gitignore` | Decides what git tracks, not what a gate reads: a file it newly ignores leaves the tree every gate sees. |
 | `LICENSE` | No gate reads it. A link to it is lint:links’ gap for non-Markdown targets (§ What the map does not reach). |
 | `repomix.config.json` | The settings of a packing tool no gate runs. |
+
 ## What the backend suite reads across the repository
 
 The product is one contract surface split across the classes `backend`, `web`,
@@ -1042,7 +1043,7 @@ so the lane's findings are defects and its step fails the job.
 
 ## A migration on rows
 
-Every other lane builds its database from `db/init/01-schema.sql`, so a file in
+Every other lane builds its database from the schema files of `db/init/`, so a file in
 `db/migrations/` used to run for the first time on the development database,
 after the merge. Migration 232 passed every check that way and then aborted
 there: its backfill updated rows of `source_records`, whose deferred crowding
@@ -1096,6 +1097,63 @@ Its own cases — 232's shape failing, the same backfill alone passing, and a
 constraint the schema does not declare failing the comparison — are
 `npm run test:migrate-on-rows` (`scripts/test-migrate-on-rows.sh`), a local test
 outside the map like `test:db-migrate`, since each case stands a database up.
+
+## The SQL gates
+
+The schema the area slices write (ADR-0226 decision 5, ADR-0227) is held to the target model's SQL
+rules from its first file. **What they read** is the `sql-target` input: every file of `db/init/`
+but `01-schema.sql` — the domain files and the owner table, `db/init/owners.json` — and the
+migrations from 269 on, the first written against a domain file (`FIRST_TARGET_MIGRATION` in
+`scripts/sql-gate/targets.mjs`, which `gates.test.mjs` holds to the map's pattern). **What they
+leave out**, by name: `01-schema.sql` and the migrations before 269. Those are what the slices
+delete; the parser found the legacy file far past every limit, and holding it to the rules would need
+the allowlist the rules refuse. Neither do they read the snapshot under
+`docs/research/2026-11-28-catalogue-target-model/`, which is a reference map, not a schema.
+
+- **`sql:gate`** (`scripts/sql-gate.mjs`, check tier) reads PostgreSQL's own parse trees through
+  libpg_query, pinned in `backend/package.json` where the gates' specs run: cognitive complexity at
+  most 15 per function (SonarSource's definition over PL/pgSQL statements and the SQL inside them), a
+  body of at most 60 code lines, nesting at most 4, a file of at most 800 code lines, a class for every
+  function (`docs/tech/development-guide.md` § SQL in the database), no planner hint (`OFFSET 0`,
+  `plan_cache_mode`, `ON COMMIT` on a temporary table, `ANALYZE`), every statement parsed, and
+  nothing in a domain file that does not load inside a transaction, since `db:migrate` re-applies
+  each one inside one of its own: no transaction statement (nor a `COMMIT` or `ROLLBACK` in a `DO`
+  block) and no `ALTER TYPE … ADD VALUE` (a
+  migration declares its own transaction and may add a value, `db/migrations/README.md`). Nor does a
+  domain file set `search_path` (`SET` or `set_config()`, at the top level or in a `DO` block): the
+  schema of what it creates is in its names.
+  `--report` prints every function's measures. A `DO` block is measured and asked no class.
+- **`sql:owners`** (`scripts/check-owners.mjs`, check tier) holds the domain files to
+  `db/init/owners.json`: every trigger created is listed with its function and kind, and every
+  listed one is created; an invariant trigger writes no row; every table is listed once, with its
+  writer, and its comment names that writer; every entry point names its callers; a column a writer owns is
+  written by no one else; and no comment, `RAISE` message or owners line cites what the repository
+  does not hold.
+- **`sql:db`** (`scripts/sql-db-check.mjs`, stack tier, CI's `SQL Database Checks` job) loads
+  every file of `db/init/` into a throwaway container of the test stack's PostGIS image with
+  plpgsql_check built in (`scripts/sql-gate/Dockerfile`, the release pinned by its sha256; its base is
+  held to `docker-compose.yml`'s by `sql-db-check.test.mjs`), with `check_function_bodies` on, then
+  the domain files a second time, each in one transaction, the way `db:migrate` re-applies them
+  (`db/migrations/README.md` § Applying them). It runs plpgsql_check over the domain files' PL/pgSQL functions,
+  named by signature so a legacy overload is never read, with every warning class on, and asks what
+  a dump and restore need of their tables and domains, the target model's `grants-831` and
+  `grants-832`: a function a constraint, an index, a default, a generated column or a trigger's
+  condition reaches, by name or through a SQL-standard body, names the tables, types, functions and
+  operators of the database's own schemas with their schema or pins its search path, and each such
+  expression is created again under an empty one (a domain's CHECK as `NOT VALID`, which still
+  resolves its names). A domain a `DO` block creates, the one way a domain file can create it, is
+  read like one at the top level. `npm run sql:db` first runs `--self-test` over
+  `scripts/sql-gate/fixtures/db/`: a clean file and one for each failure, so it always needs Docker;
+  the repository run alone, with no domain file, starts no container and says so. It also runs on a
+  change to `01-schema.sql` (the `schema` input), which it loads only as the base and checks only
+  where a domain object reaches it: a domain function may read a legacy table, and plpgsql_check is the only lane that sees such a read go stale, since
+  `check_function_bodies` checks a PL/pgSQL body's syntax alone.
+
+**What stayed in the snapshot.** `db-fields.mjs` generates the schema's values from model registries
+that `@tyr/shared` does not hold yet, and every block it emits targets a model table; the row-type
+generator renders the functions a model role may execute, a grant model no domain file has, while
+`db:types` already generates the tables' row types. The slice that brings either need ports the tool
+with it. The smoke is not ported: a slice ports its cases as tests (ADR-0226 decision 2).
 
 ## The retired model
 

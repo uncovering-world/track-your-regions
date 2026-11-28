@@ -1,9 +1,14 @@
 # Database Migrations
 
-`db/init/01-schema.sql` is the canonical schema — tables, indexes, triggers,
-tile functions and the auth system. It is the only file in `db/init/`, and
-Postgres applies it automatically when a database is created empty
-(`docker-entrypoint-initdb.d`, see `docker-compose.yml`).
+The schema is the files of `db/init/`. `01-schema.sql` is the legacy schema —
+tables, indexes, triggers, tile functions and the auth system — which shrinks
+area by area; each new area of the catalogue's target model goes into a domain
+file beside it (`10-world-heritage.sql`), gated by the SQL gates (ADR-0227,
+`docs/tech/gates.md` § The SQL gates).
+Postgres applies every `.sql` file of `db/init/` in name order when a database
+is created empty (`docker-entrypoint-initdb.d`, see `docker-compose.yml`), and
+`npm run db:create` does the same. Each file is idempotent, since it is
+re-applied to a database that already holds it.
 
 The numbered files in this directory carry what a database holding data cannot
 get from that file: one-shot cleanups, backfills, and DDL that fails while the
@@ -13,8 +18,31 @@ old rows are still there.
 
 ```bash
 npm run db:migrate:status   # what this database has been through, and what is pending
-npm run db:migrate          # apply every pending file, in filename order
+npm run db:migrate          # apply every pending file, in filename order, then re-apply the domain files
 ```
+
+**The domain files are re-applied after the pending migrations.** Once the
+pending files are applied, `db:migrate` re-applies every domain file of
+`db/init/` — every `.sql` file but `01-schema.sql` — in name order, each in a
+transaction of its own, so a database that already holds data gets a new
+area's tables and functions with no hand step (ADR-0227). A domain file
+holds nothing that does not load inside a transaction: `sql:gate` refuses a
+transaction statement and a new enum value in it (the value goes into the
+`CREATE TYPE`, and into a migration for a database that holds the type), and
+`sql:db` loads it a second time in one transaction, the way `db:migrate`
+does, which refuses a statement PostgreSQL runs in no transaction block. No ledger keeps them; the run
+prints each file it re-applied.
+
+**A slice's migration does not write into its area's tables.** The tables are
+created empty and filled by the area's runs (`docs/tech/model-transition.md`
+rule 3), so the migration holds only what a database that holds data needs
+beyond the re-apply: chiefly, dropping the objects the area retires. When it
+drops an old table whose name a domain file reuses, the re-apply after it
+creates the new table — the order `scripts/test-db-migrate.sh` holds. Its row
+in `schema_migrations` records the migration only: the slice has reached the
+database once the re-apply after it has succeeded too, and a run whose re-apply
+fails exits non-zero with the row already written, so the next run re-applies
+the domain files again.
 
 `scripts/db-migrate.sh` applies the pending files and records each one in
 `schema_migrations`, so the database itself says which of them it has seen

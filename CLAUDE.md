@@ -32,7 +32,7 @@ npm run dev:frontend:preview  # Dev stack's frontend as the production build (wh
 npm run dev:frontend:branch   # This checkout's frontend beside the dev stack's, on 5181 against its backend: how a branch's screens are looked at before it merges (development-guide.md § Looking at a branch's screens)
 npm run dev                # Start all services via Docker Compose (rebuilds images, so container deps track package.json)
 npm run db:shell           # Open psql shell to active database
-npm run db:migrate         # Apply pending db/migrations/ files and record them (db:migrate:status to look first)
+npm run db:migrate         # Apply pending db/migrations/ files and record them, then re-apply the domain files of db/init/ (db:migrate:status to look first)
 npm run db:types           # Regenerate backend/src/db/schema.generated.ts from the schema (db:types:check is the gate)
 ./scripts/catalogue-coverage.sh load    # Replace the catalogue-coverage tables from db/catalogue-coverage/ (ADR-0081); `report` prints what the catalogue holds of what a traveller expects, which proposed kind the surveys ask for most and how each live kind stands to its calibration list of tops (#1864); `lookup` is what a survey reads Wikivoyage and Wikidata with (docs/tech/catalogue-coverage.md; the cycle is `/coverage-survey` and `/coverage-check`)
 npm --prefix backend run api:openapi  # Regenerate packages/shared/src/openapi.generated.json, the OpenAPI 3.1 document, from the route declarations (backend/src/api/openApi.test.ts is the check; npm run lint:openapi lints it, ADR-0072)
@@ -84,7 +84,7 @@ Express backend + React/MUI frontend + PostgreSQL/PostGIS + Martin vector tile s
 ### Database
 - **Name**: `track_regions` (NOT `track_your_regions`)
 - **Container**: `tyr-ng-db` — access via `docker exec -i tyr-ng-db psql -U postgres -d track_regions`
-- **Schema**: `db/init/01-schema.sql` — the only init file: tables, triggers, auth, Martin tile functions and the SRID 3857 columns. One-shot changes for databases that already hold data live in `db/migrations/`, applied by `npm run db:migrate` and recorded in `schema_migrations`, so a database says which of them it has seen rather than it being remembered (ADR-0041). A migration is named `NNN-slug.sql` and declares its own transaction — nothing is wrapped around it. See `db/migrations/README.md`
+- **Schema**: `db/init/01-schema.sql` — the legacy schema: tables, triggers, auth, Martin tile functions and the SRID 3857 columns. It shrinks area by area as the catalogue model's slices move an area into a domain file beside it in `db/init/` (ADR-0227). Every loader applies the domain files after it, `npm run db:migrate` re-applies them after the pending migrations, and the SQL gates check them (`docs/tech/gates.md` § The SQL gates). One-shot changes for databases that already hold data live in `db/migrations/`, applied by `npm run db:migrate` and recorded in `schema_migrations`, so a database says which of them it has seen rather than it being remembered (ADR-0041). A migration is named `NNN-slug.sql` and declares its own transaction — nothing is wrapped around it. See `db/migrations/README.md`
 - **Extensions**: PostGIS, pg_trgm, unaccent
 
 ### Domain Model

@@ -313,6 +313,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0224](0224-the-open-rules-of-adr-0217-to-adr-0219-are-the-maintainers-and-a-tick-paints-only-the-ground-the-traveller-was-on.md) | The open rules of ADR-0217 to ADR-0219 are the maintainer's, and a tick paints only the ground the traveller was on | Accepted — decisions 2, 5 and 6 narrowed, and its open questions answered, by [0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md) | 2026-11-17 |
 | [0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md) | The catalogue has one model: a record, its shape and time, its sources and kinds, its relations, works, regions and visits | Accepted — decisions 1 and 2 narrowed by [0226](0226-the-catalogues-target-model-is-a-reference-map-adopted-area-by-area.md) | 2026-11-18 |
 | [0226](0226-the-catalogues-target-model-is-a-reference-map-adopted-area-by-area.md) | The catalogue's target model is a reference map, adopted area by area | Accepted | 2026-11-28 |
+| [0227](0227-a-slices-schema-lives-in-domain-files-and-every-function-there-says-why-it-is-not-typescript.md) | A slice's schema lives in domain files, and every function there says why it is not TypeScript | Accepted | 2026-11-28 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR
