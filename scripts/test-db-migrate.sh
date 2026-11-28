@@ -27,6 +27,7 @@ source "$SCRIPT_DIR/lib/db-env.sh"
 RUNNER="$SCRIPT_DIR/db-migrate.sh"
 TEST_DB="tyr_migrate_test_$$"
 FIXTURES=""
+DOMAIN=""
 FAILURES=0
 CHECKS=0
 
@@ -36,6 +37,9 @@ load_env
 cleanup() {
     if [[ -n "$FIXTURES" && -d "$FIXTURES" ]]; then
         rm -rf "$FIXTURES"
+    fi
+    if [[ -n "$DOMAIN" && -d "$DOMAIN" ]]; then
+        rm -rf "$DOMAIN"
     fi
     psql_admin -q -c "DROP DATABASE IF EXISTS \"$TEST_DB\"" > /dev/null 2>&1 || true
 }
@@ -75,10 +79,22 @@ check_contains() {
     fi
 }
 
-# The runner, over the fixtures, against the test database. Never fails the
-# script itself: every case here asserts on the exit code it gets back.
+# The runner, over the fixtures and the fixture domain files, against the test
+# database. Never fails the script itself: every case here asserts on the exit
+# code it gets back.
 run_migrate() {
-    DB_MIGRATIONS_DIR="$FIXTURES" "$RUNNER" "$@" --database "$TEST_DB" 2>&1
+    DB_MIGRATIONS_DIR="$FIXTURES" DB_INIT_DIR="$DOMAIN" "$RUNNER" "$@" --database "$TEST_DB" 2>&1
+}
+
+# A fresh test database, built from every schema file of db/init/ in name
+# order, as db:create and a fresh container build one (ADR-0227).
+build_test_db() {
+    local schema_file
+    psql_admin -q -c "DROP DATABASE IF EXISTS \"$TEST_DB\"" > /dev/null
+    psql_admin -q -c "CREATE DATABASE \"$TEST_DB\"" > /dev/null
+    for schema_file in "$PROJECT_ROOT"/db/init/*.sql; do
+        psql_cmd -d "$TEST_DB" -q -v ON_ERROR_STOP=1 -f "$schema_file" > /dev/null
+    done
 }
 
 # One scalar out of the test database, whitespace stripped.
@@ -90,9 +106,13 @@ q() {
 # Fixtures
 # =============================================================================
 
-# Three migrations that each create a table, in a directory of their own.
+# Three migrations that each create a table, in a directory of their own, and
+# an empty directory for the domain files a case writes.
 write_fixtures() {
     FIXTURES="$(mktemp -d)"
+    if [[ -z "$DOMAIN" ]]; then
+        DOMAIN="$(mktemp -d)"
+    fi
 
     cat > "$FIXTURES/001-first-table.sql" <<'SQL'
 BEGIN;
@@ -139,9 +159,8 @@ if ! psql_admin -tAc "SELECT 1" > /dev/null 2>&1; then
     exit 1
 fi
 
-echo -e "${BLUE}Building $TEST_DB from the canonical schema...${NC}"
-psql_admin -q -c "CREATE DATABASE \"$TEST_DB\"" > /dev/null
-psql_cmd -d "$TEST_DB" -q -v ON_ERROR_STOP=1 -f "$PROJECT_ROOT/db/init/01-schema.sql" > /dev/null
+echo -e "${BLUE}Building $TEST_DB from the schema files of db/init/...${NC}"
+build_test_db
 write_fixtures
 echo ""
 
@@ -197,11 +216,53 @@ check_contains "$out" "Nothing pending" "it says there is nothing to do"
 check_eq "3" "$(q "SELECT count(*) FROM schema_migrations")" "and records nothing further"
 
 echo ""
+echo "apply re-applies the domain files of db/init/ after the pending migrations"
+# A slice's shape (ADR-0227): the old table of the area, under a name the new
+# domain file reuses; the slice's migration drops it, and the re-apply after
+# the migration creates the new one. The legacy file is never re-applied, so a
+# 01-schema.sql among the domain files that would fail proves it is skipped.
+psql_cmd -d "$TEST_DB" -q -c "CREATE TABLE domain_test_things (id INTEGER, old_shape TEXT)" > /dev/null
+cat > "$FIXTURES/004-drop-old-things.sql" <<'SQL'
+BEGIN;
+DROP TABLE IF EXISTS domain_test_things;
+COMMIT;
+SQL
+cat > "$DOMAIN/10-things.sql" <<'SQL'
+CREATE TABLE IF NOT EXISTS domain_test_things (id INTEGER PRIMARY KEY, new_shape TEXT);
+SQL
+echo "SELECT 1 / 0;" > "$DOMAIN/01-schema.sql"
+out="$(run_migrate apply)" || fail "apply with a domain file exits 0" "$out"
+check_contains "$out" "re-applying 10-things.sql" "it re-applies the domain file"
+check_eq "t" "$(q "SELECT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'domain_test_things' AND column_name = 'new_shape')")" \
+    "the migration's drop ran first, so the re-apply created the new shape"
+check_eq "f" "$(q "SELECT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'domain_test_things' AND column_name = 'old_shape')")" \
+    "and the old shape is gone"
+if [[ "$out" == *"re-applying 01-schema.sql"* ]]; then
+    fail "the legacy schema is not re-applied" "$out"
+else
+    pass "the legacy schema is not re-applied"
+fi
+out="$(run_migrate apply)" || fail "a second apply with a domain file exits 0" "$out"
+check_contains "$out" "Nothing pending" "with nothing pending"
+check_contains "$out" "re-applying 10-things.sql" "the domain file is re-applied all the same"
+
+cat > "$DOMAIN/20-broken.sql" <<'SQL'
+CREATE TABLE IF NOT EXISTS domain_test_broken (id INTEGER);
+SELECT 1 / 0;
+SQL
+if out="$(run_migrate apply)"; then
+    fail "apply exits non-zero when a domain file fails" "it exited 0"
+else
+    check_contains "$out" "20-broken.sql failed to re-apply" "apply exits non-zero when a domain file fails"
+fi
+check_eq "f" "$(q "SELECT to_regclass('public.domain_test_broken') IS NOT NULL")" \
+    "and its transaction was rolled back"
+rm "$FIXTURES/004-drop-old-things.sql" "$DOMAIN/10-things.sql" "$DOMAIN/20-broken.sql" "$DOMAIN/01-schema.sql"
+
+echo ""
 echo "a migration that fails is not recorded"
 # Rebuild the database so 002 is pending again, this time in its failing shape.
-psql_admin -q -c "DROP DATABASE \"$TEST_DB\"" > /dev/null
-psql_admin -q -c "CREATE DATABASE \"$TEST_DB\"" > /dev/null
-psql_cmd -d "$TEST_DB" -q -v ON_ERROR_STOP=1 -f "$PROJECT_ROOT/db/init/01-schema.sql" > /dev/null
+build_test_db
 write_failing_second
 
 if out="$(run_migrate apply)"; then
