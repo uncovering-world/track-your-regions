@@ -5,7 +5,9 @@ ADR cites: a measurement, a survey of sources, a comparison of designs. Like an 
 is a point-in-time record, so it is never edited to stay current. A later report supersedes it
 and says so in its first lines.
 
-- **Name:** `YYYY-MM-DD-slug.md`, dated by when the research was done.
+- **Name:** `YYYY-MM-DD-slug.md`, dated by when the research was done. A report that carries the
+  files a reader reruns (a schema, its cases, its runners) is a directory `YYYY-MM-DD-slug/` whose
+  `README.md` is the report.
 - **Language:** English, as everything published is
   ([ADR-0079](../decisions/0079-each-kind-of-project-information-has-one-home.md)).
 - **When:** only when an issue or ADR needs to cite it. A draft lives in
@@ -40,3 +42,4 @@ and says so in its first lines.
 | [2026-11-12 — Which dedications a monument's lead states, and how they resolve to an item](2026-11-12-dedications-stated-in-a-lead.md) | #2435 |
 | [2026-11-13 — How map-and-list review tools let a person work a queue on a map](2026-11-13-a-review-queue-worked-on-a-map.md) | #2477 |
 | [2026-11-15 — The venue share for streets read along their lines](2026-11-15-the-venue-share-for-streets-read-along-their-lines.md) | #2450 |
+| [2026-11-28 — The catalogue's target model, frozen as a reference map](2026-11-28-catalogue-target-model/README.md) | #2634, ADR-0226 |

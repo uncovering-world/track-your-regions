@@ -1,0 +1,8 @@
+key	item	valid_from	valid_until	date_note	is_scale	bounded	start_year	end_year	season_from	season_until	anchor
+x:fy_wce		..	..		true	false					
+x:fy_wce_twelve		..	..		false	false			11-27	01-06	
+x:fy_wce_carnival		..	..	movable: Easter −47 days	false	false			02-01~	03-10~	
+x:fy_wce_easter_may		..	..	movable: Easter	false	false			03-22~	05-31~	
+x:fy_wce_midsummer		..	..		false	false			06-20	08-31	
+x:fy_wce_harvest		..	..		false	false			09-01	10-15	
+x:fy_wce_souls		..	..		false	false			10-31	11-11	

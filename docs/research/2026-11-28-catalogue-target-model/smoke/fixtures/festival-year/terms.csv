@@ -1,0 +1,9 @@
+vocab	term	asks	counts	single	acyclic	tree	credit	licence
+class	cluster	false						
+class	scale	false						
+date_conf	medium	false						
+date_src	model	false						
+link	part_of	false	true	true	true	true		
+link	same_cluster	false	false	false	false	false		
+region	Central Europe	true						
+region	Western Europe	true						

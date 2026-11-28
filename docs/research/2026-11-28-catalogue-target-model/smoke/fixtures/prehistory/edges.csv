@@ -1,0 +1,15 @@
+from_key	kind	to_key	why
+Q11759	part_of	x:world	
+Q40203	part_of	Q11759	
+Q479505	part_of	Q40203	
+Q36422	part_of	Q11759	
+x:ne_up	part_of	x:ne	
+x:ne_neo	part_of	x:ne	
+x:ne_ppna	part_of	x:ne_neo	
+x:ne_pn	part_of	x:ne_neo	
+x:se_up	part_of	x:se	
+x:se_neo	part_of	x:se	
+x:wc_up	part_of	x:wc	
+x:wc_neo	part_of	x:wc	
+x:bi_up	part_of	x:bi	
+x:bi_neo	part_of	x:bi	

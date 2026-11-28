@@ -1,0 +1,39 @@
+key	vocab	term	lang	name	gloss	gloss_status	article
+x:world			en	Three-age system (world)			
+x:world			ru	Система трёх веков (мир)			
+Q11759			en	Stone Age			
+Q11759			ru	каменный век			
+Q40203			en	Palaeolithic			
+Q40203			ru	палеолит			
+Q479505			en	Upper Palaeolithic			
+Q479505			ru	верхний палеолит			
+Q36422			en	Neolithic			
+Q36422			ru	неолит			
+x:ne			en	Near East (Levant, Anatolia, Upper Mesopotamia)			
+x:ne			ru	Ближний Восток (Левант, Анатолия, Верхняя Месопотамия)			
+x:ne_up			en	Upper Palaeolithic			
+x:ne_up			ru	верхний палеолит			
+x:ne_neo			en	Neolithic	From the first farming villages to pottery-using farmers.	draft	
+x:ne_neo			ru	неолит			
+x:ne_ppna			en	Pre-Pottery Neolithic A	The first farming villages and monumental enclosures, before pottery: Göbekli Tepe, the Tower of Jericho.	draft	
+x:ne_ppna			ru	докерамический неолит A			
+x:ne_pn			en	Pottery Neolithic			
+x:ne_pn			ru	керамический неолит			
+x:se			en	Southeast Europe (Balkans, Greece, Lower Danube)			
+x:se			ru	Юго-Восточная Европа (Балканы, Греция, Нижний Дунай)			
+x:se_up			en	Upper Palaeolithic			
+x:se_up			ru	верхний палеолит			
+x:se_neo			en	Neolithic	Farming arrives from Anatolia: Sesklo, Starčevo, Vinča.	draft	
+x:se_neo			ru	неолит			
+x:wc			en	Western and Central Europe			
+x:wc			ru	Западная и Центральная Европа			
+x:wc_up			en	Upper Palaeolithic	Modern humans in Europe: cave painting, the first figurines and musical instruments.	draft	
+x:wc_up			ru	верхний палеолит			
+x:wc_neo			en	Neolithic	Linear Pottery farmers, then the megaliths of the Atlantic coast.	draft	
+x:wc_neo			ru	неолит			
+x:bi			en	Britain and Ireland			
+x:bi			ru	Британия и Ирландия			
+x:bi_up			en	Late Upper Palaeolithic			
+x:bi_up			ru	поздний верхний палеолит			
+x:bi_neo			en	Neolithic	Farming, passage tombs and stone circles: Newgrange, Skara Brae, the first Stonehenge.	draft	
+x:bi_neo			ru	неолит			

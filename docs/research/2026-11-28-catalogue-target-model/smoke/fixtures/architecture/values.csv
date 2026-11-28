@@ -1,0 +1,28 @@
+property	item	label_en	node_key	refused	wd_uses	basis
+P149	Q37853		Q840829			member
+P149	Q2860299	Armenian architecture	Q2860299			member
+P149	Q47591	Byzantine architecture	Q47591			member
+P149	Q223750	ancient Roman architecture	Q223750			member
+P149	Q186363	Gothic Revival	Q186363			member
+P149	Q1755128	Rundbogenstil	Q1755128			member
+P149	Q1134824	Stalinist architecture	Q1134824			member
+P149	Q180902		Q1134824			member
+P149	Q1501585	architecture of Iran	Q1501585			member
+P149	Q212940	Islamic architecture	Q212940			member
+P149	Q527449	Ottoman architecture	Q527449			member
+P149	Q489021	Sudano-Sahelian architecture	Q489021			member
+P149	Q5957125	Safavid architecture	Q5957125			member
+P149	Q1349760	medieval architecture	Q1349760			member
+P149	Q46261	Romanesque architecture	Q46261			member
+P149	Q176483	Gothic architecture	Q176483			member
+P149	Q46825		Q176483			member
+P149	Q750752	English Gothic architecture	Q750752			member
+P149	Q72553961		Q98668652			member
+P149	Q695863	Brick Gothic	Q695863			member
+P149	Q15609295	Perpendicular Gothic	Q15609295			member
+P149	Q10674187	Soviet architecture	Q10674187			member
+P149	Q1472236	Early Renaissance	Q1472236			member
+P149	Q1474884	High Renaissance	Q1474884			member
+P149	Q163687	basilica		type	8	triage:building_type
+P149	Q184963	Edo period		off_field	0	triage:junk
+P149	Q40415	Impressionism		off_field	1	triage:junk

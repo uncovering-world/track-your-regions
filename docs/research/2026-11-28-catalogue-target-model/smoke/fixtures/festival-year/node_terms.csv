@@ -1,0 +1,24 @@
+key	vocab	term	value
+x:fy_wce	class	scale	
+x:fy_wce	date_src	model	
+x:fy_wce	date_conf	medium	
+x:fy_wce	region	Western Europe	
+x:fy_wce	region	Central Europe	
+x:fy_wce_twelve	class	cluster	
+x:fy_wce_twelve	date_src	model	
+x:fy_wce_twelve	date_conf	medium	
+x:fy_wce_carnival	class	cluster	
+x:fy_wce_carnival	date_src	model	
+x:fy_wce_carnival	date_conf	medium	
+x:fy_wce_easter_may	class	cluster	
+x:fy_wce_easter_may	date_src	model	
+x:fy_wce_easter_may	date_conf	medium	
+x:fy_wce_midsummer	class	cluster	
+x:fy_wce_midsummer	date_src	model	
+x:fy_wce_midsummer	date_conf	medium	
+x:fy_wce_harvest	class	cluster	
+x:fy_wce_harvest	date_src	model	
+x:fy_wce_harvest	date_conf	medium	
+x:fy_wce_souls	class	cluster	
+x:fy_wce_souls	date_src	model	
+x:fy_wce_souls	date_conf	medium	

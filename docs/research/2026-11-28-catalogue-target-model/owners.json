@@ -1,0 +1,1247 @@
+{
+ "about": "The trigger inventory, entry points and named writers of model.sql (#2634). allowed_triggers: every trigger model.sql creates, with its table, its function, its kind (each kind says what a trigger writes, and a trigger of any kind may refuse a write; invariant: refuses a write that breaks a rule a CHECK or a key cannot state, and writes no row; local derivation: writes only the row it fires on; cascade: writes what hangs on the written row, as a cascading key would; mark: adds the subjects an input write touched to the transaction's dirty set and derives nothing; settle: the one deferred trigger that settles the marked subjects at commit; adr-held derivation: a derivation an Accepted ADR keeps in the database, which names the ADR; traveller derivation: derives again, in its own statement, the stored state (§ 16) of the travellers a write reaches, a traveller's own write incrementally and an event's travellers whole, as tyr_settle; statistics: keeps a catalogue input's planner statistics up with the statements that write it, clearing them where they read the table empty and reading them again once it outgrew them, and writes no row), and the ADR where one decides it; the invariant a trigger holds is stated once, in the comment above its function in model.sql. entry_points: what a job, a preview or an operator calls; no catalogue writer calls anything else, since the triggers mark and settle_at_commit settles; a function that returns nothing and that no function of the model calls, in its body or in an argument's default, is one of them. plan_cache_kept: the SQL functions the planner does not inline that a function forcing custom plans reaches and that keep its mode, each with why a re-plan on every call costs nothing; any other such function states its own plan_cache_mode. table_writers: the tables whose writer is a copier, a build or a run's step rather than a writer module, each named in the table's own comment too; every other table's writer is the backend lint's (ADR-0069). column_writers: the columns one function of the model writes and nothing else, each with why; check-owners.mjs fails on any other function that writes one, and on a trigger of kind invariant whose function writes a row. The schema's checks read this file against the loaded catalogue; check-owners.mjs reads its form and model.sql's text.",
+ "allowed_triggers": [
+  {
+   "trigger": "trigger_division_focus_data",
+   "table": "administrative_divisions",
+   "function": "update_division_focus_data",
+   "kind": "local derivation",
+   "adr": "ADR-0035"
+  },
+  {
+   "trigger": "units_under_bricks",
+   "table": "administrative_divisions",
+   "function": "units_under_bricks",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "trg_update_is_leaf",
+   "table": "regions",
+   "function": "update_is_leaf",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0219 d6"
+  },
+  {
+   "trigger": "trigger_region_metadata",
+   "table": "regions",
+   "function": "update_region_metadata",
+   "kind": "local derivation",
+   "adr": "ADR-0035"
+  },
+  {
+   "trigger": "trigger_update_region_focus_data",
+   "table": "regions",
+   "function": "update_region_focus_data",
+   "kind": "local derivation",
+   "adr": "ADR-0035"
+  },
+  {
+   "trigger": "trg_regions_tile_version_rows",
+   "table": "regions",
+   "function": "bump_region_tile_version",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0075"
+  },
+  {
+   "trigger": "trg_regions_tile_version_attributes",
+   "table": "regions",
+   "function": "bump_region_tile_version",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0075"
+  },
+  {
+   "trigger": "shape_pieces_follow",
+   "table": "shapes",
+   "function": "shape_pieces_follow",
+   "kind": "cascade",
+   "adr": "ADR-0054"
+  },
+  {
+   "trigger": "shapes_tile_version_drawn",
+   "table": "shapes",
+   "function": "bump_shape_tile_version",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0075"
+  },
+  {
+   "trigger": "shapes_tile_version_gone",
+   "table": "shapes",
+   "function": "bump_shape_tile_version",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0075"
+  },
+  {
+   "trigger": "world_view_delete_clears_derived",
+   "table": "world_views",
+   "function": "world_view_delete_clears_derived",
+   "kind": "cascade"
+  },
+  {
+   "trigger": "guard_world_view_publish",
+   "table": "world_views",
+   "function": "guard_world_view_publish",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "regions_mark_views",
+   "table": "regions",
+   "function": "mark_region_views",
+   "kind": "mark"
+  },
+  {
+   "trigger": "region_members_mark_views",
+   "table": "region_members",
+   "function": "mark_member_views",
+   "kind": "mark"
+  },
+  {
+   "trigger": "region_changes_repoint_keys",
+   "table": "region_changes",
+   "function": "repoint_region_keys",
+   "kind": "cascade"
+  },
+  {
+   "trigger": "guard_run_status_move",
+   "table": "import_runs",
+   "function": "guard_run_status_move",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "keep_one_admin",
+   "table": "users",
+   "function": "keep_one_admin",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "records_gate",
+   "table": "records",
+   "function": "records_gate",
+   "kind": "local derivation"
+  },
+  {
+   "trigger": "records_publish_components",
+   "table": "records",
+   "function": "publish_component_lines",
+   "kind": "cascade"
+  },
+  {
+   "trigger": "claims_fill",
+   "table": "claims",
+   "function": "claims_fill",
+   "kind": "local derivation"
+  },
+  {
+   "trigger": "claims_guard",
+   "table": "claims",
+   "function": "claims_guard",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "claim_versions_gate",
+   "table": "claim_versions",
+   "function": "claim_versions_gate",
+   "kind": "cascade"
+  },
+  {
+   "trigger": "claim_versions_supersede",
+   "table": "claim_versions",
+   "function": "claim_versions_supersede",
+   "kind": "cascade"
+  },
+  {
+   "trigger": "claim_versions_supersede_answer",
+   "table": "claim_versions",
+   "function": "claim_versions_supersede",
+   "kind": "cascade"
+  },
+  {
+   "trigger": "claim_versions_guard",
+   "table": "claim_versions",
+   "function": "claim_versions_guard",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "claim_versions_placement_ground",
+   "table": "claim_versions",
+   "function": "placement_has_ground",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "places_merge_guard",
+   "table": "places",
+   "function": "merge_guard",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "places_merge_repoint",
+   "table": "places",
+   "function": "merge_repoint",
+   "kind": "cascade"
+  },
+  {
+   "trigger": "works_merge_guard",
+   "table": "works",
+   "function": "merge_guard",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "works_merge_repoint",
+   "table": "works",
+   "function": "merge_repoint",
+   "kind": "cascade"
+  },
+  {
+   "trigger": "visits_fit",
+   "table": "visits",
+   "function": "visits_fit",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "visit_trips_fit",
+   "table": "visit_trips",
+   "function": "visit_trips_fit",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "visit_answers_fit",
+   "table": "visit_answers",
+   "function": "visit_answers_fit",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "visit_walks_fit",
+   "table": "visit_walks",
+   "function": "visit_walks_fit",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "guard_run_status_move",
+   "table": "runs",
+   "function": "guard_run_status_move",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "records_mark_insert",
+   "table": "records",
+   "function": "mark_records",
+   "kind": "mark"
+  },
+  {
+   "trigger": "membership_fame_mark_insert",
+   "table": "membership_fame",
+   "function": "mark_touched",
+   "kind": "mark"
+  },
+  {
+   "trigger": "membership_fame_mark_update",
+   "table": "membership_fame",
+   "function": "mark_touched",
+   "kind": "mark"
+  },
+  {
+   "trigger": "records_mark_update",
+   "table": "records",
+   "function": "mark_touched",
+   "kind": "mark"
+  },
+  {
+   "trigger": "questions_mark_answer",
+   "table": "questions",
+   "function": "mark_touched",
+   "kind": "mark"
+  },
+  {
+   "trigger": "places_mark_merge",
+   "table": "places",
+   "function": "mark_touched",
+   "kind": "mark"
+  },
+  {
+   "trigger": "works_mark_merge",
+   "table": "works",
+   "function": "mark_touched",
+   "kind": "mark"
+  },
+  {
+   "trigger": "claims_mark",
+   "table": "claims",
+   "function": "mark_claims",
+   "kind": "mark"
+  },
+  {
+   "trigger": "claim_versions_mark_insert",
+   "table": "claim_versions",
+   "function": "mark_versions",
+   "kind": "mark"
+  },
+  {
+   "trigger": "claim_versions_mark_update",
+   "table": "claim_versions",
+   "function": "mark_versions",
+   "kind": "mark"
+  },
+  {
+   "trigger": "sources_mark",
+   "table": "sources",
+   "function": "mark_register",
+   "kind": "mark"
+  },
+  {
+   "trigger": "kinds_mark",
+   "table": "kinds",
+   "function": "mark_register",
+   "kind": "mark"
+  },
+  {
+   "trigger": "region_keys_mark",
+   "table": "region_keys",
+   "function": "mark_region_keys",
+   "kind": "mark"
+  },
+  {
+   "trigger": "region_keys_held",
+   "table": "region_keys",
+   "function": "region_keys_held",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "settle_at_commit",
+   "table": "settle_due",
+   "function": "settle_at_commit",
+   "kind": "settle"
+  },
+  {
+   "trigger": "guard_release_live",
+   "table": "canon_releases",
+   "function": "guard_release_live",
+   "kind": "invariant",
+   "adr": "ADR-0224"
+  },
+  {
+   "trigger": "release_never_deleted",
+   "table": "canon_releases",
+   "function": "release_never_deleted",
+   "kind": "invariant",
+   "adr": "ADR-0224"
+  },
+  {
+   "trigger": "release_replaces",
+   "table": "canon_releases",
+   "function": "release_replaces",
+   "kind": "cascade",
+   "adr": "ADR-0224"
+  },
+  {
+   "trigger": "release_goes_live",
+   "table": "canon_releases",
+   "function": "release_goes_live",
+   "kind": "cascade",
+   "adr": "ADR-0224"
+  },
+  {
+   "trigger": "guard_release_staged",
+   "table": "canon_release_editions",
+   "function": "guard_release_staged",
+   "kind": "cascade",
+   "adr": "ADR-0224"
+  },
+  {
+   "trigger": "guard_release_staged",
+   "table": "canon_region_releases",
+   "function": "guard_release_staged",
+   "kind": "cascade",
+   "adr": "ADR-0224"
+  },
+  {
+   "trigger": "guard_release_staged",
+   "table": "canon_rules",
+   "function": "guard_release_staged",
+   "kind": "cascade",
+   "adr": "ADR-0224"
+  },
+  {
+   "trigger": "guard_release_staged",
+   "table": "canon_rule_donors",
+   "function": "guard_release_staged",
+   "kind": "cascade",
+   "adr": "ADR-0224"
+  },
+  {
+   "trigger": "guard_release_staged",
+   "table": "canon_cut_pieces",
+   "function": "guard_release_staged",
+   "kind": "cascade",
+   "adr": "ADR-0224"
+  },
+  {
+   "trigger": "guard_release_staged",
+   "table": "canon_overlaps",
+   "function": "guard_release_staged",
+   "kind": "cascade",
+   "adr": "ADR-0224"
+  },
+  {
+   "trigger": "guard_release_staged",
+   "table": "canon_added_pieces",
+   "function": "guard_release_staged",
+   "kind": "cascade",
+   "adr": "ADR-0224"
+  },
+  {
+   "trigger": "guard_release_staged",
+   "table": "canon_region_bricks",
+   "function": "guard_release_staged",
+   "kind": "cascade",
+   "adr": "ADR-0224"
+  },
+  {
+   "trigger": "guard_release_staged",
+   "table": "attributions",
+   "function": "guard_release_staged",
+   "kind": "cascade",
+   "adr": "ADR-0224"
+  },
+  {
+   "trigger": "guard_release_staged",
+   "table": "canon_correspondence",
+   "function": "guard_release_staged",
+   "kind": "cascade",
+   "adr": "ADR-0224"
+  },
+  {
+   "trigger": "guard_release_staged",
+   "table": "canon_markers",
+   "function": "guard_release_staged",
+   "kind": "cascade",
+   "adr": "ADR-0224"
+  },
+  {
+   "trigger": "identifier_moves_follow",
+   "table": "identifier_moves",
+   "function": "hand_over_follow",
+   "kind": "cascade"
+  },
+  {
+   "trigger": "regions_queue_set",
+   "table": "regions",
+   "function": "queue_region_set",
+   "kind": "mark"
+  },
+  {
+   "trigger": "curator_assignments_fit",
+   "table": "curator_assignments",
+   "function": "curator_assignments_fit",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "questions_answered_by_a_curator",
+   "table": "questions",
+   "function": "answered_by_a_curator",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "item_candidates_answered_by_a_curator",
+   "table": "item_candidates",
+   "function": "answered_by_a_curator",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "identifiers_word_by_a_curator",
+   "table": "identifiers",
+   "function": "answered_by_a_curator",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "identifiers_guard",
+   "table": "identifiers",
+   "function": "identifiers_guard",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "identifiers_delete_guard",
+   "table": "identifiers",
+   "function": "identifiers_delete_guard",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "identifier_moves_by_a_curator",
+   "table": "identifier_moves",
+   "function": "answered_by_a_curator",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "own_geometries_written_once",
+   "table": "own_geometries",
+   "function": "own_geometries_written_once",
+   "kind": "invariant",
+   "adr": "ADR-0219"
+  },
+  {
+   "trigger": "claim_versions_node_check",
+   "table": "claim_versions",
+   "function": "claim_versions_node_check",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "places_statistics",
+   "table": "places",
+   "function": "follow_statistics",
+   "kind": "statistics"
+  },
+  {
+   "trigger": "places_statistics_read",
+   "table": "places",
+   "function": "follow_statistics",
+   "kind": "statistics"
+  },
+  {
+   "trigger": "identifiers_statistics",
+   "table": "identifiers",
+   "function": "follow_statistics",
+   "kind": "statistics"
+  },
+  {
+   "trigger": "identifiers_statistics_read",
+   "table": "identifiers",
+   "function": "follow_statistics",
+   "kind": "statistics"
+  },
+  {
+   "trigger": "records_statistics",
+   "table": "records",
+   "function": "follow_statistics",
+   "kind": "statistics"
+  },
+  {
+   "trigger": "records_statistics_read",
+   "table": "records",
+   "function": "follow_statistics",
+   "kind": "statistics"
+  },
+  {
+   "trigger": "claims_statistics",
+   "table": "claims",
+   "function": "follow_statistics",
+   "kind": "statistics"
+  },
+  {
+   "trigger": "claims_statistics_read",
+   "table": "claims",
+   "function": "follow_statistics",
+   "kind": "statistics"
+  },
+  {
+   "trigger": "claim_versions_statistics",
+   "table": "claim_versions",
+   "function": "follow_statistics",
+   "kind": "statistics"
+  },
+  {
+   "trigger": "claim_versions_statistics_read",
+   "table": "claim_versions",
+   "function": "follow_statistics",
+   "kind": "statistics"
+  },
+  {
+   "trigger": "maps_check",
+   "table": "maps",
+   "function": "maps_check",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "map_terms_check",
+   "table": "map_terms",
+   "function": "map_terms_check",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "map_nodes_check",
+   "table": "map_nodes",
+   "function": "map_nodes_check",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "map_nodes_check_update",
+   "table": "map_nodes",
+   "function": "map_nodes_check",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "map_nodes_repoint",
+   "table": "map_nodes",
+   "function": "map_nodes_repoint",
+   "kind": "cascade"
+  },
+  {
+   "trigger": "map_edges_check",
+   "table": "map_edges",
+   "function": "map_edges_check",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "map_edges_tree",
+   "table": "map_edges",
+   "function": "map_edges_check",
+   "kind": "local derivation"
+  },
+  {
+   "trigger": "map_feeds_check",
+   "table": "map_feeds",
+   "function": "map_feeds_check",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "map_values_check",
+   "table": "map_values",
+   "function": "map_values_check",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "map_representatives_check",
+   "table": "map_representatives",
+   "function": "map_representatives_check",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_representatives_counted",
+   "table": "map_representatives",
+   "function": "map_representatives_check",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_nodes_goals",
+   "table": "map_nodes",
+   "function": "map_node_goals",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "map_edges_goals",
+   "table": "map_edges",
+   "function": "map_edge_goals",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "map_values_questions",
+   "table": "map_values",
+   "function": "map_value_questions",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_values_questions_update",
+   "table": "map_values",
+   "function": "map_value_questions",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_node_terms_questions",
+   "table": "map_node_terms",
+   "function": "map_node_term_questions",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_node_terms_questions_update",
+   "table": "map_node_terms",
+   "function": "map_node_term_questions",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_terms_questions",
+   "table": "map_terms",
+   "function": "map_questions",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_nodes_mark",
+   "table": "map_nodes",
+   "function": "mark_map_edits",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_nodes_mark_update",
+   "table": "map_nodes",
+   "function": "mark_map_edits",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_edges_mark",
+   "table": "map_edges",
+   "function": "mark_map_edits",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_edges_mark_update",
+   "table": "map_edges",
+   "function": "mark_map_edits",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_edges_mark_delete",
+   "table": "map_edges",
+   "function": "mark_map_edits",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_node_terms_mark",
+   "table": "map_node_terms",
+   "function": "mark_map_edits",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_node_terms_mark_update",
+   "table": "map_node_terms",
+   "function": "mark_map_edits",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_node_terms_mark_delete",
+   "table": "map_node_terms",
+   "function": "mark_map_edits",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_terms_mark",
+   "table": "map_terms",
+   "function": "mark_map_edits",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_terms_mark_update",
+   "table": "map_terms",
+   "function": "mark_map_edits",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_terms_mark_delete",
+   "table": "map_terms",
+   "function": "mark_map_edits",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_feeds_mark",
+   "table": "map_feeds",
+   "function": "mark_map_edits",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_feed_kinds_mark",
+   "table": "map_feed_kinds",
+   "function": "mark_map_edits",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_edges_mark_lists",
+   "table": "map_edges",
+   "function": "mark_map_edits",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_terms_mark_lists",
+   "table": "map_terms",
+   "function": "mark_map_edits",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_nodes_mark_lists",
+   "table": "map_nodes",
+   "function": "mark_map_edits",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_representatives_mark",
+   "table": "map_representatives",
+   "function": "mark_map_edits",
+   "kind": "mark"
+  },
+  {
+   "trigger": "map_values_mark",
+   "table": "map_values",
+   "function": "mark_map_values",
+   "kind": "mark"
+  },
+  {
+   "trigger": "visits_follow_insert",
+   "table": "visits",
+   "function": "visits_follow",
+   "kind": "traveller derivation"
+  },
+  {
+   "trigger": "visits_follow_update",
+   "table": "visits",
+   "function": "visits_follow",
+   "kind": "traveller derivation"
+  },
+  {
+   "trigger": "visits_follow_delete",
+   "table": "visits",
+   "function": "visits_follow",
+   "kind": "traveller derivation"
+  },
+  {
+   "trigger": "visit_trips_follow_insert",
+   "table": "visit_trips",
+   "function": "visits_follow",
+   "kind": "traveller derivation"
+  },
+  {
+   "trigger": "visit_trips_follow_update",
+   "table": "visit_trips",
+   "function": "visits_follow",
+   "kind": "traveller derivation"
+  },
+  {
+   "trigger": "visit_trips_follow_delete",
+   "table": "visit_trips",
+   "function": "visits_follow",
+   "kind": "traveller derivation"
+  },
+  {
+   "trigger": "visit_answers_follow_insert",
+   "table": "visit_answers",
+   "function": "visits_follow",
+   "kind": "traveller derivation"
+  },
+  {
+   "trigger": "visit_answers_follow_update",
+   "table": "visit_answers",
+   "function": "visits_follow",
+   "kind": "traveller derivation"
+  },
+  {
+   "trigger": "visit_answers_follow_delete",
+   "table": "visit_answers",
+   "function": "visits_follow",
+   "kind": "traveller derivation"
+  },
+  {
+   "trigger": "visit_walks_follow_insert",
+   "table": "visit_walks",
+   "function": "visits_follow",
+   "kind": "traveller derivation"
+  },
+  {
+   "trigger": "visit_walks_follow_update",
+   "table": "visit_walks",
+   "function": "visits_follow",
+   "kind": "traveller derivation"
+  },
+  {
+   "trigger": "visit_walks_follow_delete",
+   "table": "visit_walks",
+   "function": "visits_follow",
+   "kind": "traveller derivation"
+  },
+  {
+   "trigger": "identifier_moves_follow_travellers_insert",
+   "table": "identifier_moves",
+   "function": "follow_travellers",
+   "kind": "traveller derivation"
+  },
+  {
+   "trigger": "identifier_moves_follow_travellers_update",
+   "table": "identifier_moves",
+   "function": "follow_travellers",
+   "kind": "traveller derivation"
+  },
+  {
+   "trigger": "identifiers_follow_travellers_insert",
+   "table": "identifiers",
+   "function": "follow_identifiers",
+   "kind": "traveller derivation"
+  },
+  {
+   "trigger": "identifiers_follow_travellers_update",
+   "table": "identifiers",
+   "function": "follow_identifiers",
+   "kind": "traveller derivation"
+  },
+  {
+   "trigger": "identifiers_follow_travellers_delete",
+   "table": "identifiers",
+   "function": "follow_identifiers",
+   "kind": "traveller derivation"
+  },
+  {
+   "trigger": "questions_follow_travellers",
+   "table": "questions",
+   "function": "follow_travellers",
+   "kind": "traveller derivation"
+  },
+  {
+   "trigger": "region_keys_follow_travellers",
+   "table": "region_keys",
+   "function": "follow_region_keys",
+   "kind": "traveller derivation"
+  },
+  {
+   "trigger": "releases_move_epoch",
+   "table": "canon_releases",
+   "function": "releases_move_epoch",
+   "kind": "traveller derivation"
+  },
+  {
+   "trigger": "traveller_state_erased",
+   "table": "traveller_state",
+   "function": "traveller_state_erased",
+   "kind": "cascade"
+  },
+  {
+   "trigger": "povs_move",
+   "table": "points_of_view",
+   "function": "povs_move",
+   "kind": "traveller derivation"
+  }
+ ],
+ "entry_points": [
+  {
+   "function": "take_due_questions",
+   "does": "The due set's one reader (questions_due): hands the opener the marks of an ask, oldest first, deleting them in the opener's own transaction, so a mark whose opener rolls back is there for the next sweep; the opener opens or closes the questions they name (a release's members, a pair of two sources' outlines, measured once and asked under the opener's own agreement line, a map's asks, settle's admissions and moot closings).",
+   "called_by": [
+    "proposed: backend/src/services/questions/dueOpener.ts (after a run's after-step, the answer dispatch, the map editor and publishing a release, and on its sweep)"
+   ]
+  },
+  {
+   "function": "record_outline_measure",
+   "does": "The outline measures' one writer (outline_agreements): records the agreement of the pair a due mark names as outline_pairs() states it, once in the pair's lifetime, and answers it, NULL for two versions the reader states as no pair; a definer that runs as tyr_settle, open to tyr_app, which holds no write on the measures. An outline question references the measure, so a pair asked is a pair measured.",
+   "called_by": [
+    "proposed: backend/src/services/questions/dueOpener.ts (each outline mark it takes through take_due_questions(), before it applies its own agreement line)"
+   ]
+  },
+  {
+   "function": "settle_now",
+   "does": "Settles the subjects marked so far inside the caller's own transaction, so a dry run or a preview run reads the derived state back before it rolls back; the commit still settles what is written after it.",
+   "called_by": [
+    "backend/src/controllers/admin/syncController.ts (the sync's dry run, upsertExperienceRecord with dryRun)",
+    "backend/src/controllers/experience/reviewAnswerDispatch.ts (what an answer would change)"
+   ]
+  },
+  {
+   "function": "mark_bounds_passed",
+   "does": "The daily job: marks the subjects whose shown values have a bound in the days since it last ran (bounds_watermark), so a cache read as today follows the day and a day the stack was down is caught up; as-of reads are range tests and need no job.",
+   "called_by": [
+    "backend/src/index.ts, scheduled once a day as sweepStanding is (setInterval), its code in backend/src/services/catalogue/dailyBounds.ts (proposed; mark_bounds_passed(); the commit settles what it marked)"
+   ]
+  },
+  {
+   "function": "move_view_ticks",
+   "does": "Moves every traveller's tick on a view's regions to the region that covers it, before the view is deleted (ADR-0219 d6); a tick nothing covers is returned with no target and the delete refuses it.",
+   "called_by": [
+    "backend/src/db/worldViewWriter.ts (proposed: deleteWorldView moved there from controllers/worldView/worldViewCrud.ts as an ADR-0069 writer, in the delete's transaction)"
+   ]
+  },
+  {
+   "function": "mark_all",
+   "does": "Marks every subject, ground included, after a change no trigger sees (a base-layer reload, a field registry migration).",
+   "called_by": [
+    "backend/src/services/canon/canonLoad.ts (after a base-layer load: the provider's units, clean_units(), seed_bricks(), mirror_provider() and derive_release() of a provisional release, then mark_all())",
+    "db/migrations (a migration that changes the registry)"
+   ]
+  },
+  {
+   "function": "seed_bricks",
+   "does": "Makes every leaf of every provider edition that has no brick yet a whole brick, the ground releases are made of (ADR-0219 d4); a brick keeps its id across releases, and only a release's own geometry or the overlap of two providers' units a release uses cuts one (derive_release: the common layer).",
+   "called_by": [
+    "backend/src/services/canon/canonLoad.ts (after a base-layer load or reload, once clean_units() has cleaned the edition)"
+   ]
+  },
+  {
+   "function": "mirror_provider",
+   "does": "Fills a staged provisional release that mirrors a provider, any provider, from its units as the provider publishes them and its loader's statements: the loader states a region per country unit (level 0) and the country it reads it as under its own point of view; the mirror makes Stage 1 of each country unit not left out, named as the provider names it, and Stage 2 of each level-1 unit by its key (never a name or the depth it finds: Minsk Region and Minsk City stay two), a country unit with no level 1 its own leaf, each leaf with its country; it refuses a unit not one level under its parent, a country unit with no country or two, and a statement on no country unit. It takes the release alone: the provider is the one edition the release states (a release stating two is refused).",
+   "called_by": [
+    "backend/src/services/canon/canonLoad.ts (after seed_bricks and the loader's statements, before derive_release)"
+   ]
+  },
+  {
+   "function": "derive_release",
+   "does": "Puts a staged release's regions on the bricks from its rules (a staged one only): units of the provider editions it states, cut into one common layer where two providers' units it uses overlap, or two units of one edition it gives to two regions, the shared ground held by one region or the import stopped (contract C1), each piece of one edition two regions claim given by D078 to the holder the release states for it (canon_overlaps) or, where it states none, to the claimant with the longest shared border, own areas cutting their donors (a piece a donor claims among them), clipped to their units (canon_rule_donors, D062, D072 per donor), an area with no donors adding the land no unit draws, lines splitting every donor brick they cross by side, then each part the canon's D073 pass lists (canon_cut_pieces) matched to the donor's cut-off part its point lies in and moved whole to its receiver, or marked kept; each brick records what placed it, and every cut is add_brick()'s, which computes its shape from the parent and the own geometry or unit that cuts it. Then places every place in the release and marks it derived from what it states now (a change of a rule clears the mark), so it is checked and its placement read back before it goes live.",
+   "called_by": [
+    "backend/src/services/canon/importRelease.ts (after the release files are loaded as staged rows)",
+    "backend/src/services/canon/canonLoad.ts (after mirror_provider, for a provider's mirror)"
+   ]
+  },
+  {
+   "function": "rough_pieces_near_places",
+   "does": "The release check's asks to the canon under D074 (R060 test 3): each listed D073 part under 1 km² and over the cut's floor with a place a traveller can tick within 1 km of it (place_tickable(), a serial site's component as any other), the place and how far. Shown beside release_problems() on the admin's release check as a request for the canon to fix the piece by hand, never fixed here; a release goes live with them.",
+   "called_by": [
+    "backend/src/services/canon/importRelease.ts (the release check the admin reads before publishing)"
+   ]
+  },
+  {
+   "function": "release_notes",
+   "does": "The release check's notes: each own area that placed no brick because its rule's region already holds its ground (own_area_redundant(): northern Bhutan in Kurtoed, Hans Island in Qaasuitsup, on GADM 4.1), each piece of one edition two regions' units both draw, held by D078 as the release states or by the longer border, listed with its area, and each listed piece the derivation did not produce that D074 lets stay rough (release_strips()). Shown beside release_problems() on the admin's release check; a note keeps nothing from going live, and the rule stays for a substrate that draws the units otherwise.",
+   "called_by": [
+    "backend/src/services/canon/importRelease.ts (the release check the admin reads before publishing)"
+   ]
+  },
+  {
+   "function": "clean_units",
+   "does": "Cleans a provider edition's leaf units as one coverage once, at its load and before any brick is cut from them (D079, D082): ST_CoverageClean in longitude windows of at most a vertex budget (window_vertices() unless told), no gap filled, each overlap to the unit with the longest border, snapped at the edition's distance, then the units within the seam reach of another window (found on the units' pieces by clean_seams()) re-cleaned in seam windows of the same budget, each with their neighbours as context and taking back its own seam units only; it records the snap, the reach and the GEOS version on the edition's row and refuses an edition cleaned already.",
+   "called_by": [
+    "backend/src/services/canon/canonLoad.ts (after the provider's units are loaded, before seed_bricks)"
+   ]
+  },
+  {
+   "function": "release_edition",
+   "does": "Binds a staged release to the loaded provider edition its manifest states: by its pin, else by its label; a label two loaded editions carry, or a pin or label none carries, is refused.",
+   "called_by": [
+    "backend/src/services/canon/importRelease.ts (the manifest's substrate, while the release is staged)"
+   ]
+  },
+  {
+   "function": "added_land",
+   "does": "Merges the land a staged release adds where no unit draws any (D081) per region and attaching unit into one own geometry each, with its include rule, after refusing a piece that overlaps a unit of a stated edition or an own area's land by more than the release's compare_within_deg, or one decided by the longest border that does not meet its unit within it.",
+   "called_by": [
+    "backend/src/services/canon/importRelease.ts (added_land_D081.geojson, after its pieces are written, while the release is staged)"
+   ]
+  },
+  {
+   "function": "build_canon_shapes",
+   "does": "Draws a derived release for the map: each region's shape in shapes, its rungs from the one shape builder (sibling_rungs: every leaf in one gap-free coverage, each Stage 1 region the union of its leaves' rungs), a hull where a leaf is drawn by one, its anchor and box, and the edges two leaves share; a derivation clears them, and tile_canon_regions serves a live release's only. A job's entry point, open to tyr_app as derive_release is: a definer that runs as tyr_settle, takes only a release id and writes only what that release draws, so the dump worker calls it as the application's role and never holds the schema owner's login.",
+   "called_by": [
+    "the dump worker (ADR-0122), after derive_release of a staged release, as canonLoad.ts orders the load"
+   ]
+  },
+  {
+   "function": "compute_region_outlines",
+   "does": "Writes the outline of each region given of a view that has none, as region_ground_geom() draws its ground, and leaves an outline that is there. The one writer of regions.geom: the application's role holds no grant on the outline or on what the triggers derive from it, and derive_view() is its one clear. It takes no lock while it computes: it reads each region's ground and epoch in one snapshot and writes the outlines whose epoch no derivation moved meanwhile, so a save never waits on it and an outline of a ground an edit changed is never written; a region another transaction is writing is skipped and stays lacking. It draws nothing and holds a region's row only for its write: each outline it writes names the region due at its commit, and draw_region_sets draws it, alone while its set still owes an outline, with its set once none does. A definer that runs as tyr_settle, open to tyr_app as build_canon_shapes is.",
+   "called_by": [
+    "backend/src/db/regionWriter.ts writeComputedGeometry, which the geometry computations call (controllers/worldView/geometryComputeSingle.ts, computationRun.ts; ADR-0122) when an admin computes a view's outlines"
+   ]
+  },
+  {
+   "function": "draw_region_sets",
+   "does": "Takes the oldest region a write named due (region_sets_due) and its set of a view's open siblings, in the caller's transaction: a set none of whose siblings with ground lacks its outline is drawn as one coverage; while one still does, each region named in it that has its outline is drawn alone, and the outline that completes the set names it again. A region whose ground is one canon leaf takes the leaf's shape as its release drew it. It computes the shapes first and writes them in one short last step, taking each region's key lock without waiting: a region a save is deleting leaves the set due and the call answers 0, so no save waits on its computation, and a closed region is drawn by no tile. One drawing worker runs at a time. Its shapes' commit bumps the view's tile version; the names written while it draws stay for the next call. Answers the number of sets drawn, 0 when none is due or it backed off. A definer that runs as tyr_settle, open to tyr_app.",
+   "called_by": [
+    "the dump worker (ADR-0122): after each outline the geometry computation writes (computationRun.ts), and after a save of the map editor (regionWriter.ts), a call a transaction until it answers 0"
+   ]
+  },
+  {
+   "function": "derive_view_due",
+   "does": "Takes the first view a release's publish named due (views_due) and marks it whole for its transaction's settle, which derives it at the commit against what readers now read; with the last view, marks every map with a bounded node for its lists. Answers 1, or 0 when none is due. A definer that runs as tyr_settle, open to tyr_app.",
+   "called_by": [
+    "the dump worker (ADR-0122): after a release's publish (canonReleases.ts), a call a transaction until it answers 0"
+   ]
+  },
+  {
+   "function": "settle_later_batch",
+   "does": "Takes the oldest n places and works a register change named (settle_later: a source's priority or kind, a kind's crowding or going live), skipping those another call holds, and marks them for the settle at the caller's commit; answers how many it took, 0 when none is left. The change itself commits at once, so re-applying a rule to a whole kind is a background job in batches, and a curator's write in the kind waits for one batch at most. A definer that runs as tyr_settle, open to tyr_app.",
+   "called_by": [
+    "the dump worker (ADR-0122): after an admin's register change (registerWriter.ts), a call a transaction until it answers 0, showing the count of settle_later as what is left"
+   ]
+  },
+  {
+   "function": "settle_traveller",
+   "does": "The background pass's one step: derives one traveller again whole from the marks committed (rederive_traveller), the one named, or else the marked one whose oldest mark is oldest among those whose state row no other transaction holds (SKIP LOCKED), and answers that traveller, NULL when none is free. A traveller writing meanwhile waits on their own re-derive alone. A definer that runs as tyr_settle, open to tyr_app.",
+   "called_by": [
+    "the dump worker (backend/src/services/dumps/dumpWorker.ts, ADR-0122): after a rare event marked travellers (a release going live, a run, the day's job, a view's deletion, a key's landing), a call a transaction until it answers NULL, showing the travellers still marked as what is left"
+   ]
+  },
+  {
+   "function": "release_shapes_unread",
+   "does": "Deletes the shapes and edges of each withdrawn release no traveller's rows read any more (a traveller's map of a day draws a withdrawn release by its id until the pass reaches them); the release keeps its row and what was read under it. Answers the releases cleared. A definer that runs as tyr_settle, open to tyr_app.",
+   "called_by": [
+    "the dump worker (backend/src/services/dumps/dumpWorker.ts, ADR-0122): once settle_traveller answers NULL after a release went live"
+   ]
+  },
+  {
+   "function": "traveller_drift",
+   "does": "Compares a traveller's stored rows (or every traveller's, NULL) with what deriving them now would write, and answers each difference: the check that the marks kept the store in step.",
+   "called_by": [
+    "the dump worker (backend/src/services/dumps/dumpWorker.ts, ADR-0122): after the background pass, a check of the travellers it derived, and the admin panel's catalogue checks (backend/src/controllers/admin/dataAssertions/) reading what the worker found"
+   ]
+  },
+  {
+   "function": "mark_views",
+   "does": "Marks views whole (a release published, mark_all) or regions of them (the daily marking of a member's bound) for their derivation at the commit; the region and member triggers mark through it. It runs as tyr_settle, the dirty set's one writer, and is open to tyr_app.",
+   "called_by": [
+    "release_goes_live (every view, whole, at the commit that takes a release live)",
+    "mark_bounds_passed (the regions whose member starts or ends in its window)",
+    "mark_all (every view)"
+   ]
+  },
+  {
+   "function": "region_place_kinds",
+   "does": "A view region's places over the days read (a trip's, or today) from the stored pair, one row a kind each is offered in (offered_kinds, the predicate its counts compose too): the by-region list, one indexed read, with why each is listed; the endpoint groups a place's kinds.",
+   "called_by": [
+    "backend/src/controllers/experience/experienceQueryController.ts (getExperiencesByRegion: the by-region list of a view region)"
+   ]
+  },
+  {
+   "function": "view_counts",
+   "does": "The tree's counts of a view: each open region under a parent, the places region_place_kinds() lists in it, counted off the same rows, by kind and overall (each place once), over the days read.",
+   "called_by": [
+    "backend/src/controllers/experience/experienceQueryController.ts (getExperienceRegionCounts: the region tree's counts)"
+   ]
+  },
+  {
+   "function": "canon_listing_kinds",
+   "does": "The canon's own by-region list, the default view: each canon region given, its places over the days read in a release, one row a kind each is offered in, less those shown hidden in it, under it or above it; the endpoint groups a place's kinds.",
+   "called_by": [
+    "backend/src/controllers/experience/experienceQueryController.ts (getExperiencesByRegion on the default view: Tuscany under the canon, one region given)"
+   ]
+  },
+  {
+   "function": "canon_region_counts",
+   "does": "The canon's tree counts: each Stage 1 region of a release, or each region under a parent, the places canon_listing_kinds() lists in it, counted off the same rows, by kind and overall, over the days read.",
+   "called_by": [
+    "backend/src/controllers/experience/experienceQueryController.ts (getExperienceRegionCounts on the default view)"
+   ]
+  },
+  {
+   "function": "view_coverage_gaps",
+   "does": "An imported view's coverage gaps: the provider units at the highest level it holds no ground of, below one it holds some of, with whether an admin dismissed each (view_dismissed_gaps).",
+   "called_by": [
+    "backend/src/controllers/admin/wvImportCoverageController.ts (the Coverage dialog of an imported view)"
+   ]
+  },
+  {
+   "function": "draw_divisions",
+   "does": "Draws one provider edition's units for the base layer's tiles (shapes): its root units and each unit's children as that provider publishes them, one gap-free coverage per set through sibling_rungs(); a batch a call, set by set until it has drawn the vertex budget (window_vertices()), answering how many shapes it drew; the only writer of a unit's shape.",
+   "called_by": [
+    "backend/src/services/canon/canonLoad.ts (the one orderer of a load's steps: after outline_parent_units, a call a transaction until it answers 0)"
+   ]
+  },
+  {
+   "function": "outline_parent_units",
+   "does": "Gives each parent unit of a provider edition that has no outline of its own the union of its children's, from the deepest level up (GADM 4.1's layer outlines only its leaves), so the base layer's roots draw; a batch a call, until it has read the vertex budget (window_vertices()), answering how many it wrote.",
+   "called_by": [
+    "backend/src/services/canon/canonLoad.ts (the one orderer of a load's steps: after the edition's units are loaded and cleaned, a call a transaction until it answers 0)"
+   ]
+  },
+  {
+   "function": "log_settings",
+   "does": "The log settings that keep a failing row's coordinates out of the database's log, with the value each holds in the session: the backend refuses to start while one differs, so a database made from a template or restored without --create is caught at its first start (ADR-0219 d8).",
+   "called_by": [
+    "backend/src/index.ts (at startup, before it listens)"
+   ]
+  },
+  {
+   "function": "land_region_key",
+   "does": "Lands a view region's key on the region that replaces its own (ADR-0219 d7): its statements, ticks and scopes follow; where that region has a key already the two become one (a traveller ticking both keeps one visit: fold_visit()) and the emptied key is deleted, or kept naming no region, with its label and the change, where the curators' history names it (ADR-0040 d7). Returns the key that names the region; repoint_region_keys() calls it for a merge or a flatten onto the same bricks.",
+   "called_by": [
+    "backend/src/services/worldViewImport/importer.ts (a re-import re-pointing each key whose region it replaces: thieboudienne's Senegal)"
+   ]
+  },
+  {
+   "function": "view_paint",
+   "does": "What the map paints of a world view for a traveller (#1168): each region's k of N at the view's release, a line per access mark (ordinary, expedition, closed: D075), visited where a visit counts a leaf, a tick on a view region counting within that region only (Firenze, never Siena), lighter where it is the smallest region holding every leaf of a visit that counts none (the Øresund Bridge paints a Scandinavia holding Zealand and Scania).",
+   "called_by": [
+    "the traveller's map of a world view (#1168; the reader the map's endpoint calls when it is built)",
+    "a view region's progress line, k of N, a line per access mark, the ordinary one first: the region given (the reader the region card's endpoint calls)"
+   ]
+  },
+  {
+   "function": "kind_visits",
+   "does": "A traveller's k per kind (ADR-0217 d8): every place a tick visits (visited_places: Old Faithful's tick counts Yellowstone) counts in each kind offered_kinds() lists for it on the days the screen shows, today unless given (a crowded place, Piazza Barberini, counts in none until a curator's pin keeps it in), reading no trip (Frick Madison, visited in 2022 or 2025, counts as of 2023 and not today; Liverpool, visited in 2023, as of 2015).",
+   "called_by": [
+    "the traveller's counts by kind (the reader the account area's endpoint calls)"
+   ]
+  }
+ ],
+ "plan_cache_kept": [
+  {
+   "function": "reach_travellers",
+   "why": "One INSERT of the marks, called once per derivation of a view (derive_view_outlines: the holders of the regions it cleared), never per row, so it is planned once a call."
+  },
+  {
+   "function": "current_release",
+   "why": "Read once per call of its caller, into a variable (derive_view: r := current_release()), never per row, so it is planned once a call."
+  },
+  {
+   "function": "mark_places",
+   "why": "Called once per statement with every id it marks (PERFORM mark_places(ARRAY(...))), never per row, so it is planned once a call."
+  },
+  {
+   "function": "mark_works",
+   "why": "Called once per statement with every id it marks (PERFORM mark_works(ARRAY(...))), never per row, so it is planned once a call."
+  },
+  {
+   "function": "place_tickable",
+   "why": "Read only for a place that stands within 1 km of a piece the release leaves rough, inside ground_matters (release_problems, release_notes) and rough_pieces_near_places, never per place of the catalogue: a handful of calls a release check, so planning it again on each costs nothing."
+  },
+  {
+   "function": "ground_matters",
+   "why": "Read once per piece the release may leave rough (a listed piece that misses its part, an own area with no brick, an overlap of one edition the release says not whose), inside release_problems and release_notes, never per brick or place: each one search of the places within 1 km under their index, so planning it again on each costs nothing."
+  },
+  {
+   "function": "own_area_redundant",
+   "why": "Read only for an own area of the release that placed no brick (one drawn inside its own region's units), inside release_problems and release_notes: its call names the area's ground, so it runs only where a rule meets its own area, never for each of a release's rules, and planning it again on each call costs nothing beside the union of the few bricks it reads."
+  },
+  {
+   "function": "same_bricks",
+   "why": "Read per correspondence row of a release's check: timed on 18 inside release_problems (0.93 s against 6.78 s on 17; perf's going live 1.0 s)."
+  },
+  {
+   "function": "part_edges",
+   "why": "Called once per settle of parts, into a variable (settle_parts: edges := part_edges(s)), never per row, so it is planned once a call."
+  },
+  {
+   "function": "country_of",
+   "why": "A settle step's helper: every non-inlined SQL function the settle steps call was given its own auto and the settle of every point on the real layer took 17.6 s against 17.3 s (release_days 0.26 to 0.05 s, nothing else moved), so it keeps the caller's mode."
+  },
+  {
+   "function": "release_day",
+   "why": "A settle step's helper: every non-inlined SQL function the settle steps call was given its own auto and the settle of every point on the real layer took 17.6 s against 17.3 s (release_days 0.26 to 0.05 s, nothing else moved), so it keeps the caller's mode."
+  },
+  {
+   "function": "release_days",
+   "why": "A settle step's helper: every non-inlined SQL function the settle steps call was given its own auto and the settle of every point on the real layer took 17.6 s against 17.3 s (release_days 0.26 to 0.05 s, nothing else moved), so it keeps the caller's mode."
+  },
+  {
+   "function": "region_drawn",
+   "why": "A settle step's helper: every non-inlined SQL function the settle steps call was given its own auto and the settle of every point on the real layer took 17.6 s against 17.3 s (release_days 0.26 to 0.05 s, nothing else moved), so it keeps the caller's mode."
+  },
+  {
+   "function": "neutral_pov",
+   "why": "A settle step's helper: every non-inlined SQL function the settle steps call was given its own auto and the settle of every point on the real layer took 17.6 s against 17.3 s (release_days 0.26 to 0.05 s, nothing else moved), so it keeps the caller's mode."
+  },
+  {
+   "function": "civil_day",
+   "why": "A settle step's helper: every non-inlined SQL function the settle steps call was given its own auto and the settle of every point on the real layer took 17.6 s against 17.3 s (release_days 0.26 to 0.05 s, nothing else moved), so it keeps the caller's mode."
+  }
+ ],
+ "table_writers": [
+  {
+   "table": "run_pools",
+   "writer": "services/sync/admissionStep.ts",
+   "when": "the run's admission step, at the run's close"
+  },
+  {
+   "table": "run_bars",
+   "writer": "services/sync/admissionStep.ts",
+   "when": "the run's admission step, at the run's close"
+  },
+  {
+   "table": "wikipedia_editions",
+   "writer": "services/sync/wikipediaEditions.ts",
+   "when": "the end of every real run, replacing the table whole under its lock"
+  },
+  {
+   "table": "wikivoyage_articles",
+   "writer": "services/dumps/wikivoyage/usageTables.ts",
+   "when": "each Wikivoyage usage build the admin panel queues, swapping a whole new copy in"
+  },
+  {
+   "table": "item_labels",
+   "writer": "services/sync/wikipediaEditions.ts",
+   "when": "the end of every real run, with wikipedia_editions",
+   "reader": "item_label()"
+  },
+  {
+   "table": "hand_overs",
+   "writer": "services/sync/handOvers.ts",
+   "when": "the refusing run, from what its kind's rule refused as held in another place; a complete run drops what it no longer refuses this way"
+  }
+ ],
+ "column_writers": [
+  {
+   "table": "claim_versions",
+   "columns": [
+    "retracted_at",
+    "retracted_run_id",
+    "retracted_by"
+   ],
+   "writer": "claim_versions_supersede",
+   "why": "A version is retracted only by what supersedes it: a newer version of its statement, an answer accepting another, or an accepted drop of it; the application holds no grant on these columns, and a source that no longer states a value writes a drop."
+  }
+ ]
+}

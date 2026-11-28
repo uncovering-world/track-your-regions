@@ -1,0 +1,15 @@
+feed	item	node_key	refused	scale	note
+P2348	Q479505	Q479505			the node's own item
+P2348	Q36422	Q36422			the node's own item
+P2348	Q1047444	x:ne_ppna			the node's own item
+P2596	Q479505	Q479505			the node's own item
+P2596	Q36422	Q36422			the node's own item
+P2596	Q1047444	x:ne_ppna			the node's own item
+P2348	Q36422	x:ne_neo		x:ne	
+P2348	Q36422	x:se_neo		x:se	
+P2348	Q36422	x:wc_neo		x:wc	
+P2348	Q36422	x:bi_neo		x:bi	
+P2348	Q479505	x:ne_up		x:ne	
+P2348	Q479505	x:se_up		x:se	
+P2348	Q479505	x:wc_up		x:wc	
+P2348	Q479505	x:bi_up		x:bi	

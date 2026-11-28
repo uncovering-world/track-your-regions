@@ -1,0 +1,74 @@
+key	vocab	term	value
+x:world	class	scale	
+x:world	date_src	model	
+x:world	date_conf	medium	
+x:world	region	World	
+Q11759	class	period	
+Q11759	date_src	model	
+Q11759	date_conf	low	
+Q40203	class	period	
+Q40203	date_src	model	
+Q40203	date_conf	medium	
+Q479505	class	period	
+Q479505	date_src	model	
+Q479505	date_conf	medium	
+Q36422	class	period	
+Q36422	date_src	model	
+Q36422	date_conf	low	
+x:ne	class	scale	
+x:ne	date_src	model	
+x:ne	date_conf	medium	
+x:ne	region	Levant	
+x:ne	region	Anatolia	
+x:ne	region	Upper Mesopotamia	
+x:ne	region	Zagros	
+x:ne_up	class	period	
+x:ne_up	date_src	model	
+x:ne_up	date_conf	medium	
+x:ne_neo	class	period	
+x:ne_neo	date_src	model	
+x:ne_neo	date_conf	medium	
+x:ne_ppna	class	period	
+x:ne_ppna	date_src	model	
+x:ne_ppna	date_conf	medium	
+x:ne_pn	class	period	
+x:ne_pn	date_src	model	
+x:ne_pn	date_conf	medium	
+x:se	class	scale	
+x:se	date_src	model	
+x:se	date_conf	medium	
+x:se	region	Balkans	
+x:se	region	Greece	
+x:se	region	Lower Danube	
+x:se_up	class	period	
+x:se_up	date_src	model	
+x:se_up	date_conf	medium	
+x:se_neo	class	period	
+x:se_neo	date_src	model	
+x:se_neo	date_conf	medium	
+x:wc	class	scale	
+x:wc	date_src	model	
+x:wc	date_conf	medium	
+x:wc	region	France	
+x:wc	region	Iberia	
+x:wc	region	Germany	
+x:wc	region	Alps	
+x:wc	region	Low Countries	
+x:wc	region	Central Europe	
+x:wc_up	class	period	
+x:wc_up	date_src	model	
+x:wc_up	date_conf	medium	
+x:wc_neo	class	period	
+x:wc_neo	date_src	model	
+x:wc_neo	date_conf	medium	
+x:bi	class	scale	
+x:bi	date_src	model	
+x:bi	date_conf	medium	
+x:bi	region	Great Britain	
+x:bi	region	Ireland	
+x:bi_up	class	period	
+x:bi_up	date_src	model	
+x:bi_up	date_conf	medium	
+x:bi_neo	class	period	
+x:bi_neo	date_src	model	
+x:bi_neo	date_conf	high	
