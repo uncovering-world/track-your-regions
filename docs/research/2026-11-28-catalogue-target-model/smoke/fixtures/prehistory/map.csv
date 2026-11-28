@@ -1,0 +1,51 @@
+{
+  "slug": "prehistory",
+  "lang": "en",
+  "drawn_as": "timeline",
+  "axis": "years",
+  "grouped_by": null,
+  "source_credit": null,
+  "source_licence": null,
+  "source_adapted": false,
+  "imported_from": "exp-classify seeds/prehistory.yaml (draft)",
+  "imported_on": "2026-11-20",
+  "feeds": [
+    {
+      "feed": "P2348",
+      "subjects": [
+        "place",
+        "work"
+      ],
+      "kinds": [
+        "archaeology"
+      ],
+      "asks": true
+    },
+    {
+      "feed": "P2596",
+      "subjects": [
+        "place",
+        "work"
+      ],
+      "kinds": [
+        "archaeology"
+      ],
+      "asks": true
+    },
+    {
+      "feed": "found_at",
+      "subjects": [
+        "work"
+      ],
+      "asks": false
+    }
+  ],
+  "counts": {
+    "nodes": 19,
+    "terms": 24,
+    "node_terms": 73,
+    "edges": 14,
+    "texts": 38,
+    "values": 14
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "architecture",
+  "name": "Architectural styles",
+  "shape": "tree",
+  "source": "exp-classify graph A (editorial genealogy), built 2026-10-08",
+  "credit": {
+    "wikidata": "CC0",
+    "aat_group_path": "Getty Art & Architecture Thesaurus, ODC-By (credit if shown)"
+  },
+  "conventions": {
+    "key": "QID, or x:slug for an editorial node without a Wikidata item",
+    "years": "start_year/end_year historical (-100 = 100 BC); edtf_* astronomical. end null = open (..)",
+    "edtf_qualifiers": "date_src wikidata: exact; model+high: ~; model+medium/low: %",
+    "regions": "free-text labels, not canon ids; need a lookup to canon regions / groupings",
+    "gloss": "curator working notes (en only), not yet traveller-ready one-liners",
+    "values": "keyed (P149, item); node_key or refused (type|element|technique|too_local|off_field)"
+  },
+  "counts": {
+    "nodes": 76,
+    "tree": 54,
+    "links": 136,
+    "names": 152,
+    "articles": 120,
+    "gloss": 33,
+    "regions": 173,
+    "related": 6,
+    "values": 27
+  }
+}

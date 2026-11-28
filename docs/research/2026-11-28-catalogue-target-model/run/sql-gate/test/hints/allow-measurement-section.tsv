@@ -1,0 +1,10 @@
+object	hint	count	reason	measurement
+two_fences	offset0	2	the fence keeps the probe of the index	measure.txt
+two_fences	plan_cache_mode	1	the fence keeps the probe of the index	measure.txt
+config_in_body	plan_cache_mode	1	the fence keeps the probe of the index	measure.txt
+work_table	on_commit	1	the fence keeps the probe of the index	measure.txt
+dynamic_fence	offset0	2	the fence keeps the probe of the index	measure.txt
+overloaded(int4)	offset0	1	the fence keeps the probe of the index	measure.txt
+overloaded(text)	offset0	1	the fence keeps the probe of the index	measure.txt
+fenced	offset0	1	the fence keeps the probe of the index (measure-other.txt 1)	measure-other.txt
+top_work	on_commit	1	the fence keeps the probe of the index	measure.txt

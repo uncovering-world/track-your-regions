@@ -1,0 +1,33 @@
+{
+  "slug": "festival-year",
+  "lang": "en",
+  "drawn_as": "timeline",
+  "axis": "day_of_year",
+  "grouped_by": null,
+  "source_credit": null,
+  "source_licence": null,
+  "source_adapted": false,
+  "imported_from": "exp-classify seeds/festival-year.yaml (draft)",
+  "imported_on": "2026-11-20",
+  "feeds": [
+    {
+      "feed": "P837",
+      "subjects": [
+        "place",
+        "class"
+      ],
+      "kinds": [
+        "festivals-and-events"
+      ],
+      "asks": true
+    }
+  ],
+  "counts": {
+    "nodes": 7,
+    "terms": 8,
+    "node_terms": 23,
+    "edges": 6,
+    "texts": 14,
+    "values": 0
+  }
+}

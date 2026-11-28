@@ -1,0 +1,38 @@
+# the workload lane's mix (run/workload/period.sh): one line an operation. class: the pgbench process that sends it (its
+# application_name work_<class>); weight: its share within the class; budget: its p95 in ms, by the server's clock
+# (work_op_log), or line:<id> for the budget the scaling lane gives that reader (perf.sql scale_lines); needs: the pool (work_ctx) it draws from, - for none.
+# The travellers' reads: today's map paint, the progress (a pickable point of view among them), a country's page with
+# its marks, the past-trip picker, a kind's k of N, the trip list and a trip page, stats by date, the sightings; a map
+# under a past release is rare. The visitors' (class visitor, targets.md § 2's spike): the public map's tiles Martin's
+# cache missed, a traveller's public map, a place's card, a node's card, a family's page.
+# Onboarding is a class of its own, outside this table: period.sh's onboard process runs mix/onboard.sql (a new
+# traveller's first session), and report.sql reads its steps from work_ob_log.
+# ord	class	op	weight	budget	needs	why
+1	read	visit_paint	20	100	-	today's map paint of the canon: within 100 ms
+2	read	view_paint	5	100	-	today's map paint of a view (the grid): within 100 ms
+3	visitor	other_paint	6	100	-	a visitor on a traveller's public map, its paint: within 100 ms
+4	read	country_progress	6	100	-	the progress, k of N of a country: within 100 ms
+5	read	country_progress_pov	6	100	-	the progress under a pickable point of view: within 100 ms
+6	read	kind_progress	5	100	-	the progress, a kind's k of N: within 100 ms
+7	read	whole_progress	2	100	whole	the progress, k of N of a serial whole: within 100 ms
+8	read	map_closing	2	400	-	the progress, a map's closing: within 400 ms (targets.md M4)
+9	read	country_page	6	line:T32	-	a country's page with the traveller's marks
+10	visitor	subject_badges	5	line:T27	-	a visitor on a place's card, its badges
+11	visitor	node_card	3	line:T28	-	a visitor on a node's card
+12	visitor	node_representatives	2	line:T25	-	a visitor on a family's page
+13	read	trip_page	4	line:T37	-	a trip's page: the stored ground of a year's trips (trip_ground)
+14	read	trip_list	4	line:T04	-	the trip list: each tick with its trips' days (visit_trips_of)
+15	read	year_countries	3	line:T38	-	stats by date: the countries of a year's trips (countries_in)
+16	read	date_paint	3	100	-	a trip's period map: the stored paint of a day in that day's borders, within the paint's 100 ms
+17	read	sightings	4	line:T20	-	the sightings list
+18	read	class_sightings	2	line:T19	-	the classes seen
+19	visitor	tile	16	100	-	a visitor on the public map: a canon tile Martin's cache missed, within the paint's 100 ms
+20	read	past_picker	4	line:T41	pday	the past-trip picker: a country's places listed in a past year, with the traveller's marks (trip_picker), and the period map beside it (trip_ground)
+21	write	tick	10	50	nplace	a tick on a place, with its commit: within 50 ms
+22	write	trip_add	4	50	nvisit	a trip added under a place tick
+23	write	trip_edit	4	50	ntrip	a trip's date edited
+24	write	sighting	3	50	nclass	a class tick's where answered by a place tick (a sighting)
+25	write	answer	2	50	nside	a side answered by a tick on the leaf, one transaction
+26	curator	change	5	5000	nchange	a held change accepted (perf.sql W5; a curator's write within fame_budget_ms, 5,000 ms)
+27	curator	pair	3	5000	npair	a pair answered unrelated
+28	curator	merge	2	5000	nmerge	a merge of two places a curator answered same (perf.sql W6)

@@ -1,0 +1,25 @@
+vocab	term	asks	counts	single	acyclic	tree	credit	licence
+class	period	false						
+class	scale	false						
+date_conf	high	false						
+date_conf	low	false						
+date_conf	medium	false						
+date_src	model	false						
+link	continues	false	false	false	true	false		
+link	part_of	false	true	true	true	true		
+region	Alps	true						
+region	Anatolia	true						
+region	Balkans	true						
+region	Central Europe	true						
+region	France	true						
+region	Germany	true						
+region	Great Britain	true						
+region	Greece	true						
+region	Iberia	true						
+region	Ireland	true						
+region	Levant	true						
+region	Low Countries	true						
+region	Lower Danube	true						
+region	Upper Mesopotamia	true						
+region	World	true						
+region	Zagros	true						

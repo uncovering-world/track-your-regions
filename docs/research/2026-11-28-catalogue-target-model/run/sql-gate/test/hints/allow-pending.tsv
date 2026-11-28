@@ -1,0 +1,10 @@
+object	hint	count	reason	measurement
+two_fences	offset0	2	to measure (R16-14)	-
+two_fences	plan_cache_mode	1	to measure (R16-14)	-
+config_in_body	plan_cache_mode	1	to measure (R16-14)	-
+work_table	on_commit	1	to measure (R16-14)	-
+dynamic_fence	offset0	2	to measure (R16-14)	-
+overloaded(int4)	offset0	1	to measure (R16-14)	-
+overloaded(text)	offset0	1	to measure (R16-14)	-
+fenced	offset0	1	to measure (R16-14)	-
+top_work	on_commit	1	to measure (R16-14)	-

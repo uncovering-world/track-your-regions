@@ -1,0 +1,12 @@
+{
+  "name": "sql-gate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/run.mjs"
+  },
+  "dependencies": {
+    "libpg-query": "^18.2.5"
+  }
+}

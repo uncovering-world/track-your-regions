@@ -1,0 +1,46 @@
+{
+  "slug": "geology",
+  "lang": "en",
+  "drawn_as": "timeline",
+  "axis": "years",
+  "grouped_by": null,
+  "source_credit": "International Commission on Stratigraphy, International Chronostratigraphic Chart",
+  "source_licence": "CC BY 4.0",
+  "source_adapted": true,
+  "imported_from": "exp-classify seeds/geology.yaml (draft)",
+  "imported_on": "2026-11-20",
+  "feeds": [
+    {
+      "feed": "P2348",
+      "subjects": [
+        "place",
+        "work"
+      ],
+      "asks": false
+    },
+    {
+      "feed": "P523",
+      "subjects": [
+        "place",
+        "work"
+      ],
+      "asks": false
+    },
+    {
+      "feed": "P524",
+      "subjects": [
+        "place",
+        "work"
+      ],
+      "asks": false
+    }
+  ],
+  "counts": {
+    "nodes": 1,
+    "terms": 5,
+    "node_terms": 4,
+    "edges": 0,
+    "texts": 2,
+    "values": 0
+  }
+}

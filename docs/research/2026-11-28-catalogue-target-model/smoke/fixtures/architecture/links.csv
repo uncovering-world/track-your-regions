@@ -1,0 +1,137 @@
+from_key	kind	to_key	why
+Q101432884	descends_from	Q109280471	very broad umbrella; cannot sit inside classical antiquity
+Q104599439	descends_from	Q12049741	medieval-revival umbrella within historicism
+Q10674187	descends_from	Q2600188	multi-republic Soviet tradition, not only Russian
+Q1114972	descends_from	Q1474884	late phase of Renaissance grown out of High Renaissance
+Q1134824	descends_from	Q1967635	Soviet classicism grown through postconstructivism
+Q12049741	descends_from	Q54111	top-level Romantic era; parallel to, not inside, Neoclassicism
+Q1349760	descends_from	Q2494008	Western medieval building grew out of Early Christian practice
+Q1472236	descends_from	Q9159144	first phase of Renaissance, Florentine Quattrocento
+Q1474884	descends_from	Q1472236	Roman peak phase of Renaissance following Early Renaissance
+Q1501585	descends_from	Q1295485	Greater Iranian tradition; plateau building opens with Neolithic settlements
+Q15609295	descends_from	Q1182092	Perpendicular evolved from Decorated
+Q1588393	descends_from	Q2337737	Ottonian building continued Carolingian forms
+Q16488822	descends_from	Q1295485	top-level ancient civilisation; Neolithic roots are not a same-level peer
+Q176483	descends_from	Q46261	Gothic evolved from Romanesque in Ile-de-France
+Q186363	descends_from	Q12049741	chief strand of the neo-medieval revivals
+Q212940	descends_from	Q47591	top-level tradition; earliest monuments built in Syrian Byzantine idiom
+Q223750	descends_from	Q331273	Roman half of classical antiquity; Greek overlaps
+Q236122	descends_from	Q979160	top-level style grown from Tuscan Proto-Renaissance
+Q2494008	descends_from	Q223750	first Christian style, grew out of late Roman basilica and martyrium types
+Q2600188	descends_from	Q47591	national tradition rooted in Byzantine models brought to Rus
+Q2860291	descends_from	Q223750	broad religious tradition spanning many styles
+Q2860299	descends_from	Q2494008	national tradition; churches derive from Early Christian basilicas of Syria and Anatolia
+Q2864605	descends_from	Q46261	pan-European monastic architecture grown from Burgundian Romanesque
+Q2914850	descends_from	Q98668652	Rayonnant refined High Gothic
+Q3624161	descends_from	Q223750	final phase of Greco-Roman antiquity
+Q46261	descends_from	Q9159129	Romanesque grew out of Carolingian/Ottonian pre-Romanesque
+Q47591	descends_from	Q2494008	Eastern Roman style grown from Early Christian basilica and domed martyria
+Q51879601	descends_from	Q12049741	top-level umbrella of 19th-c. revivals; Romantic overlap too long for descent
+Q527449	descends_from	Q7448523	Ottomans built out of Anatolian Seljuk and beylik architecture
+Q54111	descends_from	Q840829	classical tradition; succeeded late Baroque, via Palladianism
+Q5957125	descends_from	Q16047695	Safavid architecture continues Timurid forms
+Q7067847	descends_from	Q8204876	own Nile Valley tradition; prehistoric link overlaps 1700y, so not descent
+Q840829	descends_from	Q1114972	top-level style grown out of late Roman Mannerism
+Q842352	descends_from	Q1295485	top-level ancient civilisation tradition
+Q9159129	descends_from	Q2494008	first phase of Western medieval architecture
+Q98668652	descends_from	Q33247990	High Gothic matured from Early Gothic (Chartres)
+Q104599439	revival_of	Q176483	
+Q104599439	revival_of	Q46261	
+Q1513688	revival_of	Q331273	
+Q1755128	revival_of	Q46261	
+Q1755128	revival_of	Q2494008	
+Q1755128	revival_of	Q9159144	
+Q186363	revival_of	Q176483	
+Q2026876	revival_of	Q2600188	
+Q2337737	revival_of	Q2494008	
+Q2337737	revival_of	Q223750	
+Q236122	revival_of	Q223750	
+Q54111	revival_of	Q223750	
+Q54111	revival_of	Q331273	
+Q979160	revival_of	Q223750	
+Q104599439	influenced_by	Q186363	chiefly realised as Gothic Revival
+Q109280471	influenced_by	Q223750	Roman synthesis completes the classical canon
+Q1134824	influenced_by	Q12720942	American Art Deco skyscrapers
+Q1134824	influenced_by	Q2026876	Russian Revival tower silhouettes in the Seven Sisters
+Q1182092	influenced_by	Q2914850	Rayonnant tracery
+Q1349760	influenced_by	Q223750	Roman construction and basilica plan
+Q1349760	influenced_by	Q47591	Byzantine models transmitted via Ravenna and Italy
+Q136693	influenced_by	Q1588393	Ottonian models via William of Volpiano
+Q1472236	influenced_by	Q979160	Florentine Romanesque models
+Q1474884	influenced_by	Q223750	closer archaeological study of Rome
+Q1501585	influenced_by	Q16488822	Mesopotamian mudbrick and ziggurat traditions shaped Elam and early Iran
+Q15609295	influenced_by	Q2914850	Parisian Rayonnant at St Stephen's Chapel
+Q1588393	influenced_by	Q47591	Byzantine contacts under Theophanu
+Q16047695	influenced_by	Q135185206	Tabrizi tilework
+Q175232	influenced_by	Q1755128	Rundbogenstil of Persius and Stüler
+Q1755128	influenced_by	Q175232	Schinkel school classicist rationalism
+Q176483	influenced_by	Q136693	Norman rib vaults (Durham, Caen)
+Q176483	influenced_by	Q9159155	Burgundian pointed arches (Cluny)
+Q176483	influenced_by	Q212940	pointed arch possibly via Sicily/Amalfi (debated)
+Q186363	influenced_by	Q1962333	continuity with Gothic Survival (Wren, Hawksmoor)
+Q186363	influenced_by	Q1627825	Picturesque landscape follies
+Q1962333	influenced_by	Q236122	mixing with Renaissance forms
+Q1967635	influenced_by	Q12720942	Art Deco ornament and setbacks
+Q212940	influenced_by	Q3844828	iwan, squinch dome and stucco from Sasanian Iran/Iraq
+Q212940	influenced_by	Q3624161	broader late-antique Mediterranean–Near Eastern matrix
+Q223750	influenced_by	Q3771791	podium temple, arch, atrium house, early Roman temples built by Etruscans
+Q223750	influenced_by	Q2011484	late-Republican monumental planning, theatres, porticoes
+Q2245489	influenced_by	Q2864605	Cistercian abbeys (Fossanova, Casamari)
+Q2245489	influenced_by	Q2884586	Italian Romanesque traditions
+Q2337737	influenced_by	Q47591	Aachen Palatine Chapel modelled on San Vitale
+Q236122	influenced_by	Q2245489	Italian Gothic structure, e.g. the Florence dome
+Q236122	influenced_by	Q2884586	Italian Romanesque classicizing tradition
+Q247492	influenced_by	Q223750	two-tier arcades recalling Roman aqueducts (Córdoba)
+Q2494008	influenced_by	Q3624161	shared late-antique artistic idiom
+Q2600188	influenced_by	Q9159144	Italian masters in the Moscow Kremlin (1475-1510s)
+Q2860291	influenced_by	Q3624161	late antique formal language
+Q2860299	influenced_by	Q3844828	squinch-supported domes and Iranian masonry vocabulary
+Q2860299	influenced_by	Q9159102	Urartian ashlar masonry claimed as local precursor
+Q2860299	influenced_by	Q2011484	Hellenistic classical heritage (Garni temple)
+Q2864605	influenced_by	Q33247990	early adoption of rib vaults and pointed arches
+Q2884586	influenced_by	Q223750	Roman classical models
+Q2884586	influenced_by	Q47591	Byzantine forms in Venice and the south
+Q331273	influenced_by	Q842352	monumental stone colonnades, proto-Doric columns
+Q33247990	influenced_by	Q136693	Norman rib vaulting
+Q3771791	influenced_by	Q331273	Greek temple forms adapted into the Tuscan temple
+Q3844828	influenced_by	Q223750	Roman engineering at Bishapur and Shushtar
+Q4198718	influenced_by	Q223750	Roman codification of the classical vocabulary
+Q46261	influenced_by	Q2337737	westworks and basilica plans
+Q46261	influenced_by	Q1588393	alternating supports, massing
+Q46261	influenced_by	Q223750	Roman vaulting and arches
+Q46261	influenced_by	Q47591	Byzantine domes and decoration
+Q4740890	influenced_by	Q16047695	Timurid monuments
+Q47591	influenced_by	Q3844828	squinch and dome-on-square solutions shared with Sasanian Persia
+Q47591	influenced_by	Q2011484	Hellenistic urban and decorative traditions of the eastern Mediterranean
+Q489021	influenced_by	Q818734	Saharan earthen ksar architecture
+Q489021	influenced_by	Q247492	Andalusi as-Sahili tradition at Djinguereber
+Q51879601	influenced_by	Q54111	classical composition and academic training
+Q527449	influenced_by	Q47591	Hagia Sophia model for imperial mosques
+Q527449	influenced_by	Q135185206	Tabrizi tilework
+Q5957125	influenced_by	Q135185206	Turkmen Tabriz tilework
+Q695863	influenced_by	Q798512	Brick Romanesque predecessor
+Q695863	influenced_by	Q2864605	Cistercian brick abbeys
+Q7067847	influenced_by	Q842352	long exchange with Egypt
+Q750752	influenced_by	Q136693	Anglo-Norman Romanesque base
+Q798512	influenced_by	Q2884586	Lombard brick building
+Q818734	influenced_by	Q212940	mosque and fortified-granary forms under Islamic rule
+Q840829	influenced_by	Q1474884	High Renaissance St Peter's and centralised plans
+Q840829	influenced_by	Q9159144	Italian Renaissance classical vocabulary
+Q842352	influenced_by	Q16488822	niched mudbrick facades of early dynastic mastabas
+Q9159129	influenced_by	Q223750	reused Roman techniques and spolia
+Q9159129	influenced_by	Q47591	Byzantine plans via Ravenna
+Q9159144	influenced_by	Q223750	direct study of Roman ruins
+Q9159155	influenced_by	Q2337737	Carolingian building in Francia
+x:kerma_architecture	influenced_by	Q842352	contact with Middle Kingdom Egypt
+Q12049741	also_in	Q101432884	
+Q1349760	also_in	Q101432884	
+Q16047695	also_in	Q1501585	
+Q2026876	also_in	Q2600188	
+Q236122	also_in	Q101432884	
+Q2494008	also_in	Q2860291	
+Q4198718	also_in	Q101432884	
+Q47591	also_in	Q2860291	
+Q51879601	also_in	Q101432884	
+Q5957125	also_in	Q1501585	
+Q7448523	also_in	Q1501585	
+Q840829	also_in	Q101432884	

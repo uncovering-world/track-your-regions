@@ -1,0 +1,55 @@
+key	parent_key	why
+x:kerma_architecture	Q7067847	earliest monumental phase inside Nubian architecture
+Q3844828	Q1501585	continued Parthian iwans and vaults
+Q331273	Q109280471	Greek temple from Mycenaean megaron; part of classical antiquity
+Q109280471	Q4198718	Greco-Roman antiquity within the wider classical tradition
+Q3771791	Q109280471	pre-Roman Italian branch of classical antiquity (Tuscan order)
+Q223750	Q109280471	Roman half of classical antiquity; Greek overlaps
+Q2011484	Q331273	Hellenistic phase following Classical Greek
+Q3624161	Q109280471	final phase of Greco-Roman antiquity
+Q54111	Q4198718	classical tradition; succeeded late Baroque, via Palladianism
+Q1513688	Q54111	archaeological Greek strand of Neoclassicism
+Q175232	Q1513688	Schinkel's Berlin Greek Revival and followers
+Q186363	Q104599439	chief strand of the neo-medieval revivals
+Q1627825	Q12049741	aesthetic strand of Romantic architecture
+Q104599439	Q51879601	medieval-revival umbrella within historicism
+Q1755128	Q51879601	early German round-arch historicism
+Q2026876	Q51879601	Russian national revival within historicism
+Q1967635	Q10674187	transitional Soviet phase out of constructivism after 1932
+Q1134824	Q10674187	Soviet classicism grown through postconstructivism
+Q247492	Q212940	western Islamic style; grew from Umayyad forms carried to al-Andalus
+Q7448523	Q212940	Great Seljuk style built on Ghaznavid courts and minarets
+Q4740890	Q1501585	Pirnia's sequence: Azari follows Razi
+Q527449	Q212940	Ottomans built out of Anatolian Seljuk and beylik architecture
+Q135185206	Q4740890	Tabriz workshop tradition within Azari style
+Q489021	Q212940	West African earthen branch of Islamic building
+Q16047695	Q212940	Timurid architecture grew from Ilkhanid forms
+Q5957125	Q212940	Safavid architecture continues Timurid forms
+Q9159129	Q1349760	first phase of Western medieval architecture
+Q2337737	Q9159129	Frankish pre-Romanesque renewed under Charlemagne after Merovingian
+Q136693	Q46261	regional Romanesque of Normandy and Norman conquests
+Q1588393	Q9159129	Ottonian building continued Carolingian forms
+Q2884586	Q46261	Italian regional Romanesque
+Q46261	Q1349760	Romanesque grew out of Carolingian/Ottonian pre-Romanesque
+Q9159155	Q46261	French regional Romanesque
+Q979160	Q2884586	classicising Tuscan Romanesque
+Q2864605	Q1349760	pan-European monastic architecture grown from Burgundian Romanesque
+Q176483	Q1349760	Gothic evolved from Romanesque in Ile-de-France
+Q2245347	Q176483	French regional Gothic
+Q33247990	Q2245347	first phase of French Gothic (Saint-Denis, Sens)
+Q798512	Q46261	brick variant of Romanesque
+Q750752	Q176483	English regional Gothic
+Q98668652	Q2245347	High Gothic matured from Early Gothic (Chartres)
+Q695863	Q176483	brick variant of Gothic in the Baltic region
+Q2245489	Q176483	Italian regional Gothic
+Q2914850	Q2245347	Rayonnant refined High Gothic
+Q1182092	Q750752	Decorated evolved from Early English
+Q15609295	Q750752	Perpendicular evolved from Decorated
+Q1962333	Q15609295	Perpendicular forms prolonged in England after the Reformation
+Q1295485	Q8204876	Neolithic phase of prehistoric building
+Q8204876	Q1842924	architectural branch of prehistoric material culture
+Q9159144	Q236122	home variant of Renaissance architecture
+Q1472236	Q236122	first phase of Renaissance, Florentine Quattrocento
+Q1474884	Q236122	Roman peak phase of Renaissance following Early Renaissance
+Q1114972	Q236122	late phase of Renaissance grown out of High Renaissance
+Q818734	Q930314	North African earthen and stone vernacular (ksour, igherm)

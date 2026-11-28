@@ -1,0 +1,20 @@
+key	item	valid_from	valid_until	date_note	is_scale	bounded	start_year	end_year	season_from	season_until	anchor
+x:world		Y-3299999%	0000%		true	false	-3300000	-1			
+Q11759	Q11759	Y-3299999%	-1999%		true	false	-3300000	-2000			
+Q40203	Q40203	Y-3299999%	-9999%		true	false	-3300000	-10000			
+Q479505	Q479505	Y-49999%	-9999%		false	false	-50000	-10000			
+Q36422	Q36422	-9999%	-1999%		false	false	-10000	-2000			
+x:ne		Y-44999%	-1999%		true	false	-45000	-2000			
+x:ne_up		Y-44999%	Y-21999%		false	false	-45000	-22000			
+x:ne_neo		-9699%	-4499%		true	false	-9700	-4500			
+x:ne_ppna	Q1047444	-9699%	-8599%		false	false	-9700	-8600			
+x:ne_pn		-6499%	-4499%		false	false	-6500	-4500			
+x:se		Y-44999%	-1099%		true	false	-45000	-1100			
+x:se_up		Y-44999%	-9999%		false	false	-45000	-10000			
+x:se_neo		-6799%	-4899%		false	false	-6800	-4900			
+x:wc		Y-42999%	-0799%		true	false	-43000	-800			
+x:wc_up		Y-42999%	-9699%		true	false	-43000	-9700			
+x:wc_neo		-5499%	-3499%		false	false	-5500	-3500			
+x:bi		Y-14999%	-0799%		true	false	-15000	-800			
+x:bi_up		Y-14999%	-9699%		false	false	-15000	-9700			
+x:bi_neo		-3999~	-2499~		false	false	-4000	-2500			
