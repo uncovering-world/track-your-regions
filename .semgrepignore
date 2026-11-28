@@ -17,6 +17,10 @@ db/data/
 *.yaml
 *.yml
 
+# Dated research records (docs/research/README.md): copies kept as they
+# were, never run by the product, and not editable to answer a new rule
+docs/research/
+
 # Test infrastructure
 .test-results/
 .playwright-mcp/

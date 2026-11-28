@@ -543,6 +543,7 @@ describe('the CI outputs', () => {
       migrations: 'db/migrations/061-y.sql',
       'node-deps': 'backend/package-lock.json',
       docs: 'docs/tech/x.md',
+      research: 'docs/research/2026-01-01-x/data.tsv',
       shell: 'tools/release.sh',
       docker: 'Dockerfile',
       workflows: '.github/workflows/claude-review.yml',

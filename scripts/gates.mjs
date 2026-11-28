@@ -204,6 +204,14 @@ export const INPUTS = [
       + ' so a change of source code cannot alter its answer.',
   },
   {
+    id: 'research',
+    paths: ['docs/research/'],
+    note:
+      'A research report is a dated record (docs/research/README.md): its data, scripts and copies'
+      + ' are read by gitleaks, which reads every class, and by nothing else. shellcheck and Semgrep leave'
+      + ' it out (the shell class, .semgrepignore), since a record is not edited to answer a newer rule.',
+  },
+  {
     id: 'docs',
     paths: [/\.md$/],
     note:
@@ -213,8 +221,9 @@ export const INPUTS = [
   },
   {
     id: 'shell',
-    paths: [/\.sh$/],
-    note: 'shellcheck reads the scripts themselves; nothing else changes its verdict.',
+    // lint:shell leaves docs/research/ out with the same pattern.
+    paths: [/^(?!docs\/research\/).*\.sh$/],
+    note: 'shellcheck reads the scripts themselves; nothing else changes its verdict. A script kept in a research report is a dated copy that may not be edited to satisfy a lint, so shellcheck leaves it out.',
   },
   {
     id: 'docker',
