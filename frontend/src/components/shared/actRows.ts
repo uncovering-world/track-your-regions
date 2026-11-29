@@ -14,11 +14,15 @@ import { AGAINST_THE_RULE_ACTIONS, type CurationLogAction } from '@tyr/shared/cu
 import { fieldLabel as fieldWord } from '../curation/fieldMeaning';
 import { refusalSummary } from '../curation/refusalReason';
 import { typeLabelFor } from '../../utils/experienceTypes';
+import { heritageValueText } from '../../utils/heritageWords';
 import { plural } from '../../utils/plural';
 import { formatLogDetails, logValue as clippedValue, releasedContents } from './curationLog';
 
 /** A value whole: an audit table compares two values, and a clipped pair can read the same. */
 const logValue = (value: unknown) => clippedValue(value, Number.POSITIVE_INFINITY);
+
+/** A fact's value as the History writes it: a World Heritage fact in words (#2648), any other whole. */
+const factValue = (field: string, value: unknown) => heritageValueText(field, value) ?? logValue(value);
 
 /** One act as the table reads it: its action, what it wrote, and the kind its membership names. */
 export interface Act {
@@ -74,10 +78,10 @@ function kindOf(act: Act): string | null {
 function editRows(d: Record<string, unknown>, part = ''): ActRow[] {
   const rows: ActRow[] = Object.entries(d)
     .filter(([key, value]) => !NOT_FACTS.has(key) && changeOf(value)?.old !== undefined && changeOf(value)?.new !== undefined)
-    .map(([key, value]) => ({ fact: part + fieldLabel(key), before: logValue(changeOf(value)!.old), after: logValue(changeOf(value)!.new) }));
+    .map(([key, value]) => ({ fact: part + fieldLabel(key), before: factValue(key, changeOf(value)!.old), after: factValue(key, changeOf(value)!.new) }));
   for (const settled of entriesOf(d.heldSettled)) {
     if (settled.answer === 'refused' && typeof settled.field === 'string') {
-      rows.push({ fact: fieldLabel(settled.field), note: `Turned down the run's: ${logValue(settled.proposed)}` });
+      rows.push({ fact: fieldLabel(settled.field), note: `Turned down the run's: ${factValue(settled.field, settled.proposed)}` });
     }
   }
   return rows;
@@ -101,7 +105,7 @@ type RowsOf = (act: Act, d: Record<string, unknown>) => ActRow[] | null;
 function sourceTaken(_act: Act, d: Record<string, unknown>): ActRow[] {
   const rows: ActRow[] = entriesOf(d.fields).map((e) => (e.appliesAtNextSync
     ? { fact: fieldLabel(String(e.field)), note: 'The source’s value, at the next sync' }
-    : { fact: fieldLabel(String(e.field)), before: null, after: logValue(e.applied) }));
+    : { fact: fieldLabel(String(e.field)), before: null, after: factValue(String(e.field), e.applied) }));
   // What taking it did beside the field: a pin handed back with a coordinate, a credit dropped with a picture.
   const moved = Array.isArray(d.movedPoints) ? d.movedPoints.length : 0;
   const handed = Array.isArray(d.releasedPoints) ? d.releasedPoints.length : 0;
@@ -119,7 +123,7 @@ function sourceTaken(_act: Act, d: Record<string, unknown>): ActRow[] {
  */
 function turnedDown(act: Act, d: Record<string, unknown>): ActRow[] {
   const whose = act.action === 'declined_source' ? 'source’s' : 'run’s';
-  const rows: ActRow[] = entriesOf(d.fields).map((e) => ({ fact: fieldLabel(String(e.field)), note: `Turned down the ${whose}: ${logValue(e.declined)}` }));
+  const rows: ActRow[] = entriesOf(d.fields).map((e) => ({ fact: fieldLabel(String(e.field)), note: `Turned down the ${whose}: ${factValue(String(e.field), e.declined)}` }));
   for (const part of entriesOf(d.parts)) {
     if (part.field === undefined) continue;
     rows.push({ fact: `${text(part.name) ?? 'A part'} · ${fieldLabel(String(part.field))}`, note: `Turned down the ${whose}: ${logValue(part.declined)}` });

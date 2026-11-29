@@ -34,6 +34,7 @@ import type { SourceMembership } from '@tyr/shared/lifecycle';
 import { GONE_REASON_CODES } from '@tyr/shared/curationLog';
 import { ReasonMenu, type Reasoned } from '../shared/ReasonMenu';
 import { HeritageMissingAnswer } from './HeritageMissing';
+import { HeritageConflictCard, isHeritageConflict } from './HeritageConflict';
 
 
 /**
@@ -175,6 +176,11 @@ export function ConflictCard({ item, onDone }: { item: ReviewQueueItem; onDone: 
       error ? messageFor(item, error) : refusalOutcomeFor(item, data), item.id),
   });
   const busy = accept.isPending || decline.isPending;
+
+  // A World Heritage fact a curator corrected asks its own question (#2648).
+  if (isHeritageConflict(proposed)) {
+    return <HeritageConflictCard item={item} busy={busy} onKeep={(fields) => decline.mutate(fields)} onUse={(fields) => accept.mutate(fields)} />;
+  }
 
   return (
     <Card variant="outlined">

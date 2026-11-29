@@ -67,7 +67,8 @@ import { SubjectLinesFields, subjectValues } from './SubjectLinesFields';
 import { PlacePins } from './AdmissionPins';
 import { PlaceIdentifiers } from './PlaceIdentifiers';
 import { SiteFindQuestions } from './SiteFindQuestions';
-import { mayBeFindOrigin } from '../../utils/placeKinds';
+import { mayBeFindOrigin, standsInWorldHeritage } from '../../utils/placeKinds';
+import { HeritageFactsSection } from './HeritageFactsSection';
 import { KindSeparation } from './KindSeparation';
 import { PlaceKinds } from './PlaceKinds';
 import { ReasonMenu, type Reasoned } from './ReasonMenu';
@@ -374,6 +375,10 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
         {/* What the place is offered as, kind by kind, above what it is called (#2022).
             Keyed by the place: the next one opens with no kind half taken out. */}
         <PlaceKinds key={`kinds-${experience.id}`} experienceId={experience.id} regionId={regionId} unsavedEdits={form.dirty} />
+        {/* What the List says of a World Heritage Site, and its correction (#2648). */}
+        <HeritageFactsSection
+          key={`heritage-${experience.id}`} experienceId={experience.id} regionId={regionId} enabled={standsInWorldHeritage(experience)}
+        />
 
         {/* Edit Section */}
         <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 1.5 }}>

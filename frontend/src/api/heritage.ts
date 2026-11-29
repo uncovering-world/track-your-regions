@@ -1,0 +1,21 @@
+/**
+ * What the List says of a World Heritage Site, read and corrected from the
+ * place's card (#2648): the criteria, the inscribed area and the stays on the
+ * List of World Heritage in Danger, and which of them a curator corrected.
+ */
+
+import type { HeritageCorrected, HeritageCorrectionBody, PlaceHeritage } from './client.generated';
+import { getExperiencesByIdHeritage, putExperiencesByIdHeritage } from './client.generated';
+
+// The answers' types, from the module of the call.
+export type { HeritageCorrected, HeritageCorrectionBody, HeritageRecord, PlaceHeritage } from './client.generated';
+
+/** The place's World Heritage facts; `heritage` is null for a place UNESCO does not hold. */
+export async function fetchPlaceHeritage(experienceId: number): Promise<PlaceHeritage> {
+  return getExperiencesByIdHeritage(experienceId);
+}
+
+/** Correct a site's criteria, area or Danger List stays; each fact changed is claimed. */
+export async function correctPlaceHeritage(experienceId: number, body: HeritageCorrectionBody): Promise<HeritageCorrected> {
+  return putExperiencesByIdHeritage(experienceId, body);
+}

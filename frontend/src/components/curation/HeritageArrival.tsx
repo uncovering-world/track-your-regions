@@ -14,7 +14,7 @@
 import type { ReactNode } from 'react';
 import { Link, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 import type { HeritageFacts, ReviewQueueItem } from '../../api/reviewQueue';
-import { formatApproximateDate } from '../../utils/dateFormat';
+import { areaText, spanText, staysText } from '../../utils/heritageWords';
 import { safeHref } from '../../utils/safeHref';
 import { wikidataItemUrl } from '../../utils/wikidataLinks';
 import { CriteriaChips } from './CriteriaChips';
@@ -80,17 +80,9 @@ export function heritageSources(item: Pick<ReviewQueueItem, 'name' | 'external_i
   return { listing: heritagePage(place, heritage.listings), stays: heritagePage(place, heritage.stays), inscription: heritagePage(place) };
 }
 
-const dayOf = (date: Period['from']): string => (date ? formatApproximateDate(date) : 'not known');
-
-/** "2004 – 21 Jul 2021": a period's two ends, an open one as "Since 1987". */
-function spanOf(period: Period): string {
-  if (!period.ended) return `Since ${dayOf(period.from)}`;
-  return `${dayOf(period.from)} – ${dayOf(period.until)}`;
-}
-
 const listingText = (listings: Listing[]): string => (listings.length === 0
   ? 'Not given'
-  : listings.map((listing) => `${spanOf(listing)}${listing.ending === 'delisted' ? ', removed' : ''}`).join('. '));
+  : listings.map((listing) => `${spanText(listing)}${listing.ending === 'delisted' ? ', removed' : ''}`).join('. '));
 
 /** Whether a stay ends on the day the listing ended, with no end of its own stated: the run closed it then. */
 function endsWithListing(stay: Period, listings: Listing[]): boolean {
@@ -98,8 +90,6 @@ function endsWithListing(stay: Period, listings: Listing[]): boolean {
   return stay.ended && !stay.until?.statement && end != null && stay.until != null
     && stay.until.year === end.year && stay.until.month === end.month && stay.until.day === end.day;
 }
-
-const hectares = new Intl.NumberFormat(undefined, { maximumFractionDigits: 4 });
 
 /** The page a fact was read from, linked where its address is one a reader may follow. */
 function SourceLink({ source }: { source: { label: string; href: string | null } }) {
@@ -119,12 +109,12 @@ export function HeritageArrivalTable({ item, heritage }: {
     { fact: 'On the List', value: listingText(heritage.listings), source: sources.listing },
     {
       fact: 'Danger List stays',
-      value: heritage.stays.length === 0 ? 'None' : heritage.stays.map(spanOf).join('. '),
+      value: staysText(heritage.stays, 'None'),
       ...(heritage.stays.some((stay) => endsWithListing(stay, heritage.listings)) ? { note: 'Ends on the day it left the List.' } : {}),
       source: sources.stays,
     },
     { fact: 'Inscription criteria', value: <CriteriaChips criteria={heritage.criteria ?? []} />, source: sources.inscription },
-    { fact: 'Area', value: heritage.area_ha === null ? 'Not given' : `${hectares.format(heritage.area_ha)} ha`, source: sources.inscription },
+    { fact: 'Area', value: areaText(heritage.area_ha), source: sources.inscription },
   ];
 
   return (
