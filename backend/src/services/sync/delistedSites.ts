@@ -16,6 +16,16 @@
  * Wikidata calls a delisted site is no decision of the World Heritage Committee
  * a run has read.
  *
+ * A site another property took in never left the List, so its ended
+ * designation is no delisting and the run does not take it in: the Burgess
+ * Shale (`133`, 1980 -> 1984, into the Canadian Rocky Mountain Parks) and the
+ * Château de Chambord (`161`, 1981 -> 2000, into the Loire Valley, `933`).
+ * Their items state an open designation as part of a World Heritage Site
+ * (`P1435` = `Q43113623`), which the three delisted ones do not; an item that
+ * names a reference the dataset lists (`P757`) is left out the same way. The
+ * run neither records such a site as dropped nor ties it to the property that
+ * took it in: that pairing is #2652's.
+ *
  * A site the catalogue already holds, listed or former, is not taken in again
  * (`heldAlready`): a listed one's silence on the List is a curator's question
  * (`missing_since`), whose card offers the day the designation ended, and a
@@ -63,11 +73,21 @@ export function areaOf(statements: CompactStatement[] | undefined): number | nul
   return null;
 }
 
-/** The sites whose own items state a designation that ended and none still open, and that the dataset does not list. */
+/**
+ * The sites whose own items state a designation that ended and none still
+ * open, and that the dataset does not list, leaving out a site another
+ * property took in: one whose item is still designated part of a World
+ * Heritage Site, or names a reference the dataset lists.
+ */
 function struckOff(statements: HeritageStatements, listed: ReadonlySet<string>): Array<{ site: string; designation: Designation }> {
+  const inListed = new Set([...listed].flatMap((site) => {
+    const items = statements.itemsBySite.get(site);
+    return items ? [...items.own, ...items.components] : [];
+  }));
   const found: Array<{ site: string; designation: Designation }> = [];
   for (const [site, { own }] of statements.itemsBySite) {
     if (listed.has(site)) continue;
+    if (own.some((item) => statements.partOfSite.has(item) || inListed.has(item))) continue;
     const designations = own.flatMap((item) => statements.designations.get(item) ?? []);
     if (designations.length === 0 || designations.some((d) => !d.ended)) continue;
     found.push({ site, designation: designations.find((d) => d.until !== null) ?? designations[0] });

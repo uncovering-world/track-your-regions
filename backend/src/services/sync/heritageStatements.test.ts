@@ -38,6 +38,7 @@ describe('what the statements say of one site', () => {
     itemsBySite: new Map([['208', { own: ['Q187985'], components: ['Q173527'] }]]),
     stays: new Map([['Q173527', [{ from: date(2003), ended: false, until: null }]]]),
     designations: new Map([['Q173527', [{ item: 'Q173527', from: date(2003), ended: true, until: date(2020) }]]]),
+    partOfSite: new Set(),
     criteria: new Map([['Q187985', ['(i)', '(ii)', '(iii)', '(iv)', '(vi)']], ['Q173527', ['(i)']]]),
   };
 
@@ -60,7 +61,7 @@ describe('what the statements say of one site', () => {
   it('takes the criteria of two own items together: Auschwitz Birkenau on Q7341 and Q819729', () => {
     const auschwitz: HeritageStatements = {
       itemsBySite: new Map([['31', { own: ['Q7341', 'Q819729'], components: [] }]]),
-      stays: new Map(), designations: new Map(),
+      stays: new Map(), designations: new Map(), partOfSite: new Set(),
       criteria: new Map([['Q7341', ['(vi)']], ['Q819729', ['(vi)']]]),
     };
     expect(historyOfSite(auschwitz, '31').criteria).toEqual(['(vi)']);
@@ -104,6 +105,23 @@ describe('reading the statements', () => {
     const statements = await readHeritageStatements();
     expect(statements!.designations.get('Q1')).toEqual([expect.objectContaining({ ended: false, until: null })]);
     expect(statements!.designations.get('Q2')).toEqual([expect.objectContaining({ ended: true, until: null })]);
+  });
+
+  it('reads an open designation as part of a World Heritage Site apart from the World Heritage designations', async () => {
+    // The Burgess Shale (Q852085), on the List 1980 to 1984, then part of the Canadian Rocky Mountain Parks;
+    // Q2 a part whose designation as one ended.
+    const year = (y: number) => ({ time: `+${y}-00-00T00:00:00Z`, precision: 9 });
+    query.mockReset()
+      .mockResolvedValueOnce({ rows: [
+        { subject: 'Q852085', property: 'P1435', statement_id: 'Q852085$1', value: null, value_item: 'Q9259', qualifiers: { P580: [year(1980)], P582: [year(1984)] } },
+        { subject: 'Q852085', property: 'P1435', statement_id: 'Q852085$2', value: null, value_item: 'Q43113623', qualifiers: { P580: [year(1984)] } },
+        { subject: 'Q2', property: 'P1435', statement_id: 'Q2$1', value: null, value_item: 'Q43113623', qualifiers: { P580: [year(1984)], P582: [year(2001)] } },
+      ] })
+      .mockResolvedValueOnce({ rows: [] });
+    const statements = await readHeritageStatements();
+    expect(query.mock.calls[0][1]).toEqual(['Q222384', 'Q9259', 'Q43113623']);
+    expect(statements!.designations.get('Q852085')).toEqual([expect.objectContaining({ ended: true, until: expect.objectContaining({ year: 1984 }) })]);
+    expect([...statements!.partOfSite]).toEqual(['Q852085']);
   });
 
   it('files the listing ends under the site\'s number, as the reference is read in SQL', async () => {

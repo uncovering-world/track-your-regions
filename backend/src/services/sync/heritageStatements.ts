@@ -4,7 +4,9 @@
  * run: each stay on the List of World Heritage in Danger, a significant event
  * (`P793`) of the list (`Q222384`) with its start and end time (`P580`,
  * `P582`), and each World Heritage designation (`P1435` = `Q9259`) with its
- * start and end, on every item that names the site's reference (`P757`).
+ * start and end, on every item that names the site's reference (`P757`), and
+ * which items are still designated part of a World Heritage Site
+ * (`P1435` = `Q43113623`).
  * UNESCO's dataset states only today, and none of the sites it struck off.
  *
  * Read on 2026-11-29: Liverpool – Maritime Mercantile City (`Q2021552`) states
@@ -32,6 +34,13 @@ import type { CompactStatement, CompactValue } from '../dumps/wikidata/compactEn
 export const DANGER_LIST_ITEM = 'Q222384';
 /** Wikidata's item for World Heritage Site, the designation (`P1435`) a delisting ends. */
 export const WORLD_HERITAGE_SITE_ITEM = 'Q9259';
+/**
+ * Wikidata's item for "part of UNESCO World Heritage Site", the designation
+ * (`P1435`) of an item taken into another property, read on 2026-11-29: the
+ * Burgess Shale (`Q852085`) states it from 1984, its `P361` the Canadian Rocky
+ * Mountain Parks.
+ */
+export const PART_OF_SITE_ITEM = 'Q43113623';
 
 /** One World Heritage designation of an item, as stated. */
 export interface Designation {
@@ -49,6 +58,8 @@ export interface HeritageStatements {
   itemsBySite: Map<string, { own: string[]; components: string[] }>;
   stays: Map<string, HeritagePeriod[]>;
   designations: Map<string, Designation[]>;
+  /** The items stating an open designation as part of a World Heritage Site (`P1435` = `Q43113623`). */
+  partOfSite: Set<string>;
   /** The criteria (`P2614`) each of the sites' own items states, by item. */
   criteria: Map<string, HeritageCriterion[]>;
 }
@@ -134,17 +145,19 @@ function fileReference(statements: HeritageStatements, item: string, value: stri
 
 /** Read the statements, or null where the subset holds none. */
 export async function readHeritageStatements(): Promise<HeritageStatements | null> {
-  const claims = await pool.query<{ subject: string; property: string; statement_id: string; value: string | null; qualifiers: Qualifiers }>(
-    `SELECT c.subject, c.property, c.statement_id, c.value #>> '{}' AS value, c.qualifiers
+  const claims = await pool.query<{ subject: string; property: string; statement_id: string; value: string | null; value_item: string | null; qualifiers: Qualifiers }>(
+    `SELECT c.subject, c.property, c.statement_id, c.value #>> '{}' AS value, c.value_item, c.qualifiers
        FROM wikidata_claims c
       WHERE c.rank >= 0
         AND ((c.property = 'P757' AND jsonb_typeof(c.value) = 'string')
           OR (c.property = 'P793' AND c.value_item = $1)
-          OR (c.property = 'P1435' AND c.value_item = $2))`,
-    [DANGER_LIST_ITEM, WORLD_HERITAGE_SITE_ITEM],
+          OR (c.property = 'P1435' AND c.value_item IN ($2, $3)))`,
+    [DANGER_LIST_ITEM, WORLD_HERITAGE_SITE_ITEM, PART_OF_SITE_ITEM],
   );
   if (claims.rows.length === 0) return null;
-  const statements: HeritageStatements = { itemsBySite: new Map(), stays: new Map(), designations: new Map(), criteria: new Map() };
+  const statements: HeritageStatements = {
+    itemsBySite: new Map(), stays: new Map(), designations: new Map(), partOfSite: new Set(), criteria: new Map(),
+  };
   for (const row of claims.rows) {
     if (row.property === 'P757' && row.value) fileReference(statements, row.subject, row.value);
     else if (row.property === 'P793') {
@@ -157,7 +170,8 @@ export async function readHeritageStatements(): Promise<HeritageStatements | nul
       const from = dateOf(row.qualifiers, 'P580', row.statement_id, 'first');
       const endStated = (row.qualifiers?.P582 ?? []).some((value) => !isNoValue(value as CompactValue));
       const designation = statedStay(from, dateOf(row.qualifiers, 'P582', row.statement_id, 'last'), endStated);
-      push(statements.designations, row.subject, { item: row.subject, ...designation });
+      if (row.value_item !== PART_OF_SITE_ITEM) push(statements.designations, row.subject, { item: row.subject, ...designation });
+      else if (!designation.ended) statements.partOfSite.add(row.subject);
     }
   }
   // The criteria are in the entities only: wikidata_claims holds no P2614 row,
