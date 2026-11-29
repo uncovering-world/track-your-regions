@@ -117,6 +117,7 @@ export const CURATION_REASON_CODES = [
   'missing-from-rule',
   'never-gone',
   'rebuilt',
+  'source-page',
   'other',
 ] as const;
 
@@ -139,6 +140,7 @@ export const CURATION_REASON_WORDS = {
   'missing-from-rule': 'The rule missed it',
   'never-gone': 'It was never gone',
   'rebuilt': 'Rebuilt since',
+  'source-page': "The source's own page says otherwise",
   'other': 'Other',
 } as const satisfies Record<CurationReasonCode, string>;
 
@@ -202,5 +204,17 @@ export const STANDS_REASON_CODES = [
 export const SOURCE_ANSWER_REASON_CODES = [
   'source-text',
   'wrong-place',
+  'other',
+] as const satisfies readonly CurationReasonCode[];
+
+/**
+ * The reasons a curator's correction of a World Heritage fact offers (#2648):
+ * the List's own page about the site says otherwise (Seville's (vi), which
+ * UNESCO's dataset leaves out), or the dataset's value cannot be used as it
+ * stands (the Struve Geodetic Arc's area of 0).
+ */
+export const HERITAGE_CORRECTION_REASON_CODES = [
+  'source-page',
+  'source-text',
   'other',
 ] as const satisfies readonly CurationReasonCode[];
