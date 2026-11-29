@@ -5,7 +5,7 @@ vi.mock('../../db/index.js', () => ({ pool: { query } }));
 vi.mock('./subset/entities.js', () => ({ entitiesOf: entities }));
 
 import type { CompactStatement } from '../dumps/wikidata/compactEntity.js';
-import type { HeritageStatements } from './heritageStatements.js';
+import type { Designation, HeritageStatements } from './heritageStatements.js';
 import { areaOf, delistedSites } from './delistedSites.js';
 
 const date = (year: number, month: number | null = null, day: number | null = null) => ({
@@ -30,6 +30,7 @@ const statements = (): HeritageStatements => ({
     ['Q4176', [{ item: 'Q4176', from: date(1996), ended: false, until: null }]],
     ['Q663836', [{ item: 'Q663836', from: date(2004), ended: true, until: date(2009) }]],
   ]),
+  partOfSite: new Set(),
   criteria: new Map(),
 });
 
@@ -124,6 +125,73 @@ describe('the delisted sites a run takes in', () => {
   it('skips an item the subset does not keep, or one with no point', async () => {
     entities.mockResolvedValue(new Map([['Q2021552', { entity: { ...liverpool, claims: { ...liverpool.claims, P625: [] } } }]]));
     expect(await delistedSites(statements(), new Set())).toEqual([]);
+  });
+});
+
+describe('a site another property took in', () => {
+  const ended = (item: string, from: number, until: number): Designation[] => [{ item, from: date(from), ended: true, until: date(until) }];
+
+  /**
+   * The five ended listings the subset states, read on 2026-11-29: the Arabian
+   * Oryx Sanctuary (Q2015257, 654), the Dresden Elbe Valley (Q663836, 1156) and
+   * Liverpool (Q2021552, 1150), struck off; the Burgess Shale (Q852085, 133) and
+   * the Château de Chambord (Q205367, 161), each still designated part of a World
+   * Heritage Site (Q43113623), Chambord's item filed under the Loire Valley's
+   * reference (933, Q2789507) as well, the P757 live Wikidata states and the subset lacks.
+   */
+  const fiveSites = (): HeritageStatements => ({
+    itemsBySite: new Map([
+      ['654', { own: ['Q2015257'], components: [] }],
+      ['1156', { own: ['Q663836'], components: [] }],
+      ['1150', { own: ['Q2021552'], components: [] }],
+      ['133', { own: ['Q852085'], components: [] }],
+      ['161', { own: ['Q205367'], components: [] }],
+      ['933', { own: ['Q2789507', 'Q205367'], components: [] }],
+    ]),
+    stays: new Map(),
+    designations: new Map([
+      ['Q2015257', ended('Q2015257', 1994, 2007)],
+      ['Q663836', ended('Q663836', 2004, 2009)],
+      ['Q2021552', ended('Q2021552', 2004, 2021)],
+      ['Q852085', ended('Q852085', 1980, 1984)],
+      ['Q205367', ended('Q205367', 1981, 2000)],
+      ['Q2789507', [{ item: 'Q2789507', from: date(2000), ended: false, until: null }]],
+    ]),
+    partOfSite: new Set(['Q852085', 'Q205367']),
+    criteria: new Map(),
+  });
+
+  /** The items of the sites the run would take in, as it asks the subset for them. */
+  const struckOff = async (statements: HeritageStatements, listed: string[]) => {
+    await delistedSites(statements, new Set(listed));
+    return entities.mock.calls[0][0] as string[];
+  };
+
+  beforeEach(() => {
+    query.mockReset().mockResolvedValue({ rows: [] });
+    entities.mockReset().mockResolvedValue(new Map());
+  });
+
+  it('takes in the three sites the List struck off and neither the Burgess Shale nor Chambord', async () => {
+    expect(await struckOff(fiveSites(), ['933'])).toEqual(['Q2015257', 'Q663836', 'Q2021552']);
+  });
+
+  it('leaves out a site whose item states an ended World Heritage designation and an open one as part of a site', async () => {
+    const statements = fiveSites();
+    statements.itemsBySite.set('9001', { own: ['Q9001'], components: [] });
+    statements.designations.set('Q9001', ended('Q9001', 1985, 1999));
+    statements.partOfSite.add('Q9001');
+    expect(await struckOff(statements, ['933'])).not.toContain('Q9001');
+  });
+
+  it('leaves out a site whose item names a reference the dataset lists, and takes it in where the dataset does not', async () => {
+    const statements = fiveSites();
+    statements.itemsBySite.set('9002', { own: ['Q9002'], components: [] });
+    statements.itemsBySite.set('944', { own: [], components: ['Q9002'] });
+    statements.designations.set('Q9002', ended('Q9002', 1985, 1999));
+    expect(await struckOff(statements, ['933', '944'])).not.toContain('Q9002');
+    entities.mockClear();
+    expect(await struckOff(statements, ['933'])).toContain('Q9002');
   });
 });
 
