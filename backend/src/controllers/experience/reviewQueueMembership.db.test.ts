@@ -704,6 +704,7 @@ describe('a kind whose source stopped listing the place (#1264)', () => {
 
     const outcome = await answerStateUnderLock(PLACE, adminId, null, {
       membership: 'former', expected: { membership: 'present', gone: false, flagged: true }, membershipId,
+      listingEnded: { year: 2021, month: 7, day: 21 },
     });
 
     expect(outcome.refusal).toBeUndefined();
@@ -711,6 +712,12 @@ describe('a kind whose source stopped listing the place (#1264)', () => {
       'SELECT admission, source_membership FROM source_records WHERE id = $1', [membershipId],
     );
     expect(row.rows[0]).toEqual({ admission: 'admitted', source_membership: 'former' });
+    // Written as its listing, ended on the day the curator chose, which the
+    // schema derives the column from (#2648): Liverpool's 21 July 2021.
+    const listing = await pool.query(
+      `SELECT ended, until_year, until_month, until_day, ending, decided_by FROM record_listings WHERE record_id = $1`, [membershipId],
+    );
+    expect(listing.rows).toEqual([{ ended: true, until_year: 2021, until_month: 7, until_day: 21, ending: 'delisted', decided_by: adminId }]);
   });
 
   it('asks the place itself once the last source drops it too', async () => {

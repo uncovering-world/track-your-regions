@@ -443,6 +443,26 @@ export const PartOf = z.strictObject({
 }).describe('The serial World Heritage site a place is a component of (#2158), the whole the near-places card names too (#1250).');
 export type PartOf = z.infer<typeof PartOf>;
 
+const HeritageDay = z.strictObject({
+  year: z.number().int(),
+  month: z.number().int().nullable(),
+  day: z.number().int().nullable(),
+  statement: z.string().nullable().describe('The Wikidata statement that dates it, whose id begins with its item: Q2021552$….'),
+});
+const HeritagePeriod = z.strictObject({
+  from: HeritageDay.nullable(),
+  ended: z.boolean(),
+  until: HeritageDay.nullable().describe('Null on an ended period whose end is not known.'),
+});
+
+export const HeritageFacts = z.strictObject({
+  criteria: z.array(z.string()).nullable().describe('The criteria the site was inscribed under, in the List\'s order: ["(ii)", "(iii)", "(iv)"].'),
+  area_ha: z.number().nullable().describe('The inscribed property\'s area in hectares, the core zone only; null where not given.'),
+  listings: z.array(HeritagePeriod.extend({ ending: z.enum(['delisted', 'dropped']).nullable() })),
+  stays: z.array(HeritagePeriod).describe('The stays on the List of World Heritage in Danger.'),
+}).describe('What the List says of a World Heritage Site, as its run wrote it (#2648).');
+export type HeritageFacts = z.infer<typeof HeritageFacts>;
+
 export const ReviewQueueItem = z.strictObject({
   id: z.number().int(),
   external_id: z.string(),
@@ -489,6 +509,19 @@ export const ReviewQueueItem = z.strictObject({
     'On a kind its source stopped listing (#1264): whether that kind keeps a delisted place, marked former, rather than'
     + ' letting it go. Absent on every other card.',
   ),
+  listing_end_offer: z.strictObject({
+    wikidata: z.strictObject({
+      year: z.number().int(),
+      month: z.number().int().nullable(),
+      day: z.number().int().nullable(),
+      item: z.string().describe('The Wikidata item whose World Heritage designation states the end: Q2021552.'),
+      label: z.string().nullable().describe('The item\'s label, the name of the page the card links; null where the subset holds none.'),
+    }).nullable().describe('The day Wikidata states the designation ended, or null where it states none.'),
+  }).optional().describe(
+    'On a missing card whose former would end a World Heritage listing (#2648): the day the card offers as the end of'
+    + ' the listing. Absent where the place holds no listed World Heritage membership.',
+  ),
+  heritage: HeritageFacts.optional().describe('On a World Heritage arrival: what the List says of the site, each fact with where it came from.'),
   admission_note: z.string().nullable().optional()
     .describe("The run's own question about a row it could not settle by its rule (ADR-0058)."),
   in_danger: z.boolean().optional(),

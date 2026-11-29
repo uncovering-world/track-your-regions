@@ -333,19 +333,19 @@ export function membershipToAnswerSql(
 }
 
 /**
- * The kinds that keep a place their source stopped listing, marked former,
- * rather than letting it go (#1264): a site UNESCO delisted is still a former
- * World Heritage Site — Dresden's Elbe Valley, delisted in 2009, is worth
- * knowing as one — while a place Wikidata no longer classes as archaeology is
- * simply not archaeology any more. Read wherever a curator's "no longer this
- * kind" is written or offered, so the card's button and the write agree.
- * World Heritage Sites is kind 1, under the id of the source that fills it.
+ * Whether the membership `alias` is of a kind whose list is kept outside the
+ * catalogue, which keeps a place its source stopped listing, marked former,
+ * rather than letting it go (#1264, ADR-0217 decision 4): a site UNESCO
+ * delisted is still a former World Heritage Site — Dresden's Elbe Valley,
+ * delisted in 2009, is worth knowing as one — while a place Wikidata no longer
+ * classes as archaeology is simply not archaeology any more. The kind says so
+ * itself (`experience_kinds.list_kept_outside`). Read wherever a curator's "no
+ * longer this kind" is written or offered, so the card's button and the write agree.
  */
-export const KINDS_KEPT_AS_FORMER: readonly number[] = [1];
-
-/** Whether the membership `alias` is of a kind that keeps a delisted place as former. */
 export function keptAsFormerSql(alias = 'm'): string {
-  return `${alias}.kind_id = ANY('{${KINDS_KEPT_AS_FORMER.join(',')}}'::int[])`;
+  // Uncorrelated, so the planner reads the kinds once per statement (a hashed
+  // subplan), not once per membership row of a page.
+  return `${alias}.kind_id IN (SELECT id FROM experience_kinds WHERE list_kept_outside)`;
 }
 
 /**

@@ -46,6 +46,8 @@ import {
 import { heldFieldAnsweredSql } from './heldDecisions.js';
 import { withDangerFields } from './experienceDanger.js';
 import { attachCrowding } from './reviewQueueCrowding.js';
+import { keptListingSiteSql, withListingEndOffers } from './reviewQueueListingEnds.js';
+import { heritageFactsSql } from '../../db/inscription.js';
 import { PG_INTEGER_MAX } from '../../types/rowId.js';
 
 /** The request as `reviewQueueQuerySchema` leaves it. */
@@ -288,8 +290,8 @@ export async function getReviewQueue(
    *
    * Every kind carries the object fragment, so every kind goes through the same
    * danger mapping the reader-facing reads use — as do the three answered lists
-   * through `paged` above: `in_danger` as a boolean and the listing's year as
-   * `danger_since`, never the raw "Y 2003".
+   * through `paged` above: `in_danger` as a boolean and the open stay's year as
+   * `danger_since`, both read from the site's danger stays (`experienceDanger.ts`).
    */
   const hydrate = async (ids: number[], statement: () => Promise<QueryResult>) => (
     ids.length === 0 ? [] : (await statement()).rows.map(withDangerFields)
@@ -305,7 +307,7 @@ export async function getReviewQueue(
   const missing = await hydrate(missingIds, async () => {
     const places = await pool.query(`${CURATOR_SCOPED_REGIONS_CTE}
     SELECT e.id, e.external_id, e.name, mk.kind_id, kd.name AS kind_name, mk.type AS kind_type,
-           ${lifecycleSelectSql()}, ${objectContextSelectSql()},
+           ${lifecycleSelectSql()}, ${objectContextSelectSql()}, ${keptListingSiteSql('e')} AS kept_listing_site,
            'missing' AS kind, NULL::jsonb AS proposed
     FROM experiences e
     ${rowKindJoinSql('e', 'mk', 'kd')}
@@ -319,6 +321,7 @@ export async function getReviewQueue(
     SELECT e.id, m.external_id, e.name, m.id AS membership_id, m.kind_id, kd.name AS kind_name, m.type AS kind_type,
            m.source_membership, ${placeGoneSql('e')} AS gone, m.missing_since, ${seenInSql()} AS seen_in,
            ${keptAsFormerSql('m')} AS kept_as_former, ${objectContextSelectSql()},
+           CASE WHEN ${keptAsFormerSql('m')} THEN m.external_id END AS kept_listing_site,
            'missing' AS kind, NULL::jsonb AS proposed
     FROM experiences e
     JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id
@@ -329,7 +332,7 @@ export async function getReviewQueue(
       AND e.id = ANY($${params.length + 1}::int[])
     ORDER BY e.id, kd.display_priority
   `, [...params, missingIds]);
-    return { ...places, rows: [...places.rows, ...kinds.rows] };
+    return { ...places, rows: await withListingEndOffers([...places.rows, ...kinds.rows]) };
   });
 
   // Ordered by id rather than by time: admission carries no date of its own,
@@ -497,7 +500,8 @@ export async function getReviewQueue(
     SELECT e.id, m.external_id, e.name, m.id AS membership_id, m.kind_id, kd.name AS kind_name, m.type AS kind_type,
            m.curation_state, m.first_seen_sync_log_id AS sync_log_id,
            ${lifecycleSelectSql()}, ${objectContextSelectSql()},
-           'arrival' AS kind, NULL::jsonb AS proposed, ${seenInSql()} AS seen_in
+           'arrival' AS kind, NULL::jsonb AS proposed, ${seenInSql()} AS seen_in,
+           ${heritageFactsSql('m')} AS heritage
     FROM experiences e
     JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id
     JOIN ${KINDS} kd ON kd.id = m.kind_id

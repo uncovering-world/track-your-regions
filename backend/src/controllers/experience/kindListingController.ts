@@ -12,7 +12,7 @@
  * Two answers. A false alarm keeps it there. "No longer this kind" takes it out
  * of that kind's list — a curator's refusal of the membership, which the
  * kept-out list can take back — except for a kind that keeps a delisted place
- * as former (`KINDS_KEPT_AS_FORMER`): a site UNESCO delisted stays a former
+ * as former (`experience_kinds.list_kept_outside`): a site UNESCO delisted stays a former
  * World Heritage Site. Whether the place still stands is not asked here: other
  * sources still list it.
  */
@@ -22,8 +22,20 @@ import { lockExperience } from '../../db/experienceWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { MEMBERSHIPS, keptAsFormerSql } from '../../db/membership.js';
 import type { SourceMembership } from '@tyr/shared/lifecycle';
+import type { SourcedDate } from '../../db/placePeriodsWriter.js';
 import { placeGoneUnderLock } from '../../db/placePeriodsWriter.js';
 import { refuseOnMembership, setMembershipListingVerdict } from './membershipWriter.js';
+
+/** A day a curator gives as the end of a listing: a year, or its month, or its day. */
+export interface ListingDay {
+  year: number;
+  month: number | null;
+  day: number | null;
+}
+
+/** A day a curator gave as the end of a listing, as a listing stores it: read from no statement. */
+export const sourcedDay = (day: ListingDay | null | undefined): SourcedDate | null =>
+  (day ? { ...day, span: null, circa: false, property: null, statement: null } : null);
 
 /** The reason a kind's membership is kept out once its source stopped listing the place. */
 export const NO_LONGER_LISTED_REASON = 'no longer listed by its source';
@@ -35,6 +47,8 @@ export interface KindListingAnswer {
   note?: string;
   /** The membership as the curator was looking at it; `gone` is the place's. */
   expected: { membership: SourceMembership; gone: boolean; flagged: boolean };
+  /** With a former on a kind whose list is kept outside the catalogue: the day its listing ended, null where not known. */
+  listingEnded?: ListingDay | null;
 }
 
 interface Refusal {
@@ -54,7 +68,7 @@ export async function answerKindListingUnderLock(
   experienceId: number,
   userId: number,
   logRegionId: number | null,
-  { membershipId, membership, gone, note, expected }: KindListingAnswer,
+  { membershipId, membership, gone, note, expected, listingEnded }: KindListingAnswer,
 ): Promise<{ result?: Answered; refusal?: Refusal }> {
   if (membership === undefined || (gone !== undefined && gone !== expected.gone)) {
     return {
@@ -109,7 +123,7 @@ export async function answerKindListingUnderLock(
       return await refuse({ status: 409, error: 'Already answered: this kind is not waiting on a decision' });
     }
 
-    await setMembershipListingVerdict(client, locked.lock, membershipId, membership);
+    await setMembershipListingVerdict(client, locked.lock, membershipId, membership, { curatorId: userId, listingEnd: sourcedDay(listingEnded) });
     const takesOut = membership === 'former' && before.kept !== true;
     if (takesOut) {
       // Out of the kind the way a curator's refusal of an arrival is: pinned,
