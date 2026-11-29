@@ -88,8 +88,8 @@ export type FieldSignificance = 'major' | 'minor';
  * with a qualifier added and nothing removed (*Church of All Saints* → *…,
  * Blizne*); a picture credit re-read for the same file under the same licence,
  * or arriving for it where the place holds none (ADR-0151);
- * a measurement (`MEASURED_METADATA_KEYS`) the source re-took within
- * `REMEASURED_SHARE` (an area of 821.7474 ha → 821.748); the Wikidata item a
+ * a World Heritage Site's area the source re-took within
+ * `REMEASURED_SHARE` (821.7474 ha → 821.748, `heritageWrites.ts`); the Wikidata item a
  * place held none of, written by a run that knows the place by it (`own-item`,
  * ADR-0129); a subtitle where the place held none (`first-subtitle`,
  * ADR-0133), a line where there was none; and a type where the membership
@@ -116,13 +116,6 @@ export type GatePass = (typeof GATE_PASSES)[number];
 /** How far a number may move and still be the same measurement re-taken. */
 export const REMEASURED_SHARE = 0.1;
 
-/**
- * The metadata keys that are measurements, and so may be re-taken: an area.
- * Named rather than read off the value's type, since a year is a number too —
- * a public-art monument's `year` moved from 1935 to 2100 is a different
- * statement, not a re-measurement.
- */
-export const MEASURED_METADATA_KEYS: readonly string[] = ['areaHectares'];
 
 /** A Wikidata item id, as a run writes one: `Q` and a number. */
 const WIKIDATA_ITEM = /^Q[1-9]\d*$/;
@@ -140,13 +133,11 @@ export function passesAsUnseen(field: string): boolean {
 /**
  * Whether a metadata key's rewrite passes the gate, and as which class, or
  * null. `sameImage` is whether the place keeps its picture: a credit passes
- * only beside the same file, and only one that names a licence. The keys the gate weighs as major
- * (`MAJOR_METADATA_KEYS` — an inscription year among them) never pass. A
+ * only beside the same file, and only one that names a licence. A
  * value that disappears, or one that appears other than as the file's first
  * credit or the place's first Wikidata item, is no re-reading.
  */
 export function metadataPassesTheGate(key: string, old: unknown, next: unknown, sameImage: boolean): GatePass | null {
-  if ((MAJOR_METADATA_KEYS as readonly string[]).includes(key)) return null;
   if (key === 'imageCredit') {
     const [a, b] = [old as { license?: unknown } | null, next as { license?: unknown } | null];
     if (!sameImage || !b || typeof b !== 'object' || typeof b.license !== 'string' || b.license === '') return null;
@@ -163,10 +154,6 @@ export function metadataPassesTheGate(key: string, old: unknown, next: unknown, 
   // item replaced by another is a different object, and stays a question.
   if (key === 'wikidataQid' && isEmptyValue(old) && typeof next === 'string' && WIKIDATA_ITEM.test(next)) {
     return 'own-item';
-  }
-  if (MEASURED_METADATA_KEYS.includes(key) && typeof old === 'number' && typeof next === 'number' && old > 0
-      && Math.abs(next - old) / old < REMEASURED_SHARE) {
-    return 'remeasured';
   }
   return metadataKeyPassesUnseen(key, next) ? 'unseen' : null;
 }
@@ -221,8 +208,6 @@ export interface ChangeSetResult {
 }
 
 
-/** Metadata keys whose change is a product event, not bookkeeping. */
-const MAJOR_METADATA_KEYS = ['inDanger', 'dateInscribed'] as const;
 
 /**
  * Metadata keys a run computes about its own pass, not facts about the object.
@@ -393,7 +378,7 @@ const MAJOR_FIELDS = new Set(['name', 'location', 'countryCodes']);
  * that is what `experiences.curated_fields` holds.
  *
  * No metadata key is here, and no `metadata` either: a claim on metadata is
- * always per key and named for it — `metadata.inDanger`, `metadata.website` —
+ * always per key and named for it — `metadata.website`, `metadata.wikipediaUrl` —
  * so `claimKeyFor`'s fallback answers every metadata entry with its own name,
  * and a CHECK on `experiences.curated_fields` refuses the bare column name
  * (ADR-0077 decision 3). A claim is then in the grain the run records, so every
@@ -482,9 +467,6 @@ export function claimKeyFor(field: string): string {
  *   protected, while an orphaned claim falls through and the source's value
  *   lands. Putting back a key the row lacks would overlay a null over what the
  *   source just sent.
- *
- * A major key (`MAJOR_METADATA_KEYS`) is held like any other: a claim on
- * `metadata.inDanger` keeps the curator's flag and is reported as theirs.
  */
 export function claimedMetadataKeys(
   curatedFields: readonly string[],
@@ -601,25 +583,10 @@ function metadataChanges(
   // where the write kept the curator's value — never by a name lookup, which
   // would ask a whole-column question of a per-key name (#488).
   const claimed = claimedMetadataKeys(curatedFields, before);
-  const isMajor = (key: string): boolean => (MAJOR_METADATA_KEYS as readonly string[]).includes(key);
 
-  for (const key of MAJOR_METADATA_KEYS) {
-    if (!jsonEquals(ownValue(left, key), ownValue(right, key))) {
-      changes.push({
-        field: `${METADATA_CLAIM_PREFIX}${key}`,
-        old: ownValue(left, key),
-        new: ownValue(right, key),
-        significance: 'major',
-        protectedByClaim: claimed.includes(key),
-      });
-    }
-  }
-
-  // A claimed key that is not major, reported here rather than by the generic
-  // loop below; a major one was reported above, with its claim, and is left out
-  // so it is not pushed twice.
+  // A claimed key, reported here rather than by the generic loop below.
   for (const key of claimed) {
-    if (!isMajor(key) && !sameMetadataValue(key, ownValue(left, key), ownValue(right, key))) {
+    if (!sameMetadataValue(key, ownValue(left, key), ownValue(right, key))) {
       changes.push({
         field: `${METADATA_CLAIM_PREFIX}${key}`,
         old: ownValue(left, key),
@@ -630,14 +597,13 @@ function metadataChanges(
     }
   }
 
-  const ignoredKeys = [...MAJOR_METADATA_KEYS, ...SYNC_OWNED_METADATA_KEYS, ...claimed];
+  const ignoredKeys = [...SYNC_OWNED_METADATA_KEYS, ...claimed];
   // Everything else, one entry per key, for the same reason the two groups above
   // get one: **a curator answers a fact, and a key is a fact.** A single
   // `metadata` entry folds them into one answer — a run proposing inscription
   // criteria and a picture credit together makes taking the criteria mean
   // taking the credit with them — on a split decided here, invisible to the
-  // person being asked. Every key has its own answer, as `metadata.inDanger`
-  // has had since #600.
+  // person being asked. Every key has its own answer.
   //
   // The stripping the catch-all needed goes with it. Its payload had to be
   // trimmed of the keys reported above, or a curator would read a claimed value
@@ -815,8 +781,7 @@ function collectDifferences(
   diffs.push(...nameLocalChanges(before.nameLocal, incoming.nameLocal));
 
   // Tags are compared nowhere. The import derives them from facts it also
-  // stores by name -- `criterion_ii` from the criteria string, `in_danger`
-  // from the danger listing, `monument` from the landmark's type -- and no
+  // stores by name -- `monument` from the landmark's type -- and no
   // reader-facing read returns them (#570), so a tags row on a card would
   // restate the row beside it to a person who could change nothing a reader
   // sees by answering. The upsert writes them past the

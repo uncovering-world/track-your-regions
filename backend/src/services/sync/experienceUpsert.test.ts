@@ -50,11 +50,11 @@ const PARAMS: ExperienceUpsertParams = {
   countryCodes: ['TZ'],
   countryNames: ['Tanzania'],
   imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/Serengeti.jpg',
-  metadata: { inDanger: false, dateInscribed: 1981 },
+  metadata: { unescoUrl: 'https://whc.unesco.org/en/list/156' },
 };
 
-/** The run's record's World Heritage facts, which its membership stores (#2068). */
-const FACTS = JSON.stringify(PARAMS.metadata);
+/** The run's record's kind facts, which its membership stores: UNESCO sends none (#2648). */
+const FACTS = JSON.stringify({});
 
 /** The row the read after the lock returns: the place as it stood, and the hold decided on it. */
 function storedRow(overrides: Record<string, unknown> = {}) {
@@ -362,7 +362,10 @@ describe('upsertExperienceRecord', () => {
 
     expect(result.returnedFromMissing).toBe(true);
     const [sql] = upsert();
-    expect(sql).toContain("source_membership = 'present'");
+    // Back to present, but on a kind whose list is kept outside the catalogue,
+    // where the listings say it (#2648).
+    expect(sql).toContain("THEN source_records.source_membership ELSE 'present' END");
+    expect(sql).toContain('WHERE list_kept_outside');
     // Existence is deliberately untouched: a listing says nothing about
     // whether the thing still stands. Asserting the absence of one particular
     // assignment would pass on any other — reject the column outright.
@@ -639,19 +642,19 @@ describe('metadata is guarded per claimed key, not per column', () => {
     expect(text).not.toMatch(/jsonb_array_elements_text\(experiences\.curated_fields\)/);
   });
 
-  it('gives a claim on a major key one answer on both sides', async () => {
-    // A curator's `inDanger` against a source that says otherwise (#727): the
-    // statement is told to put the claimed key back, and the record says the
+  it('gives a claim on a metadata key one answer on both sides', async () => {
+    // A curator's page for the site against a source that says otherwise (#727):
+    // the statement is told to put the claimed key back, and the record says the
     // stored value won on purpose, because both read the same list.
-    const claimed = { ...PARAMS.metadata, inDanger: true };
+    const claimed = { ...PARAMS.metadata, unescoUrl: 'https://whc.unesco.org/en/list/156/gallery' };
     given(
-      storedRow({ curated_fields: ['metadata.inDanger'], metadata: claimed }),
-      writtenRow({ curated_fields: ['metadata.inDanger'], metadata: claimed }),
+      storedRow({ curated_fields: ['metadata.unescoUrl'], metadata: claimed }),
+      writtenRow({ curated_fields: ['metadata.unescoUrl'], metadata: claimed }),
     );
     const outcome = await upsertExperienceRecord(PARAMS, { syncLogId: 42 });
 
-    expect(upsert()[1][29]).toEqual(['inDanger']);
-    expect(outcome.changeSet.curatedConflicts.map(c => c.field)).toEqual(['metadata.inDanger']);
+    expect(upsert()[1][29]).toEqual(['unescoUrl']);
+    expect(outcome.changeSet.curatedConflicts.map(c => c.field)).toEqual(['metadata.unescoUrl']);
     expect(outcome.changeSet.changedFields).toEqual([]);
   });
 });
@@ -690,10 +693,10 @@ describe('the keys a run computes about its own pass go past both guards', () =>
     // the columns a held row takes (`passingColumns`, #1834), casts, unsaid (ADR-0145),
     // whether the source reads extents, unsaid (ADR-0146), and the article the
     // run reports, its view's (#1975), and the label it sent, before a twin's
-    // suffix (#1967), and the kind's own facts for its membership (ADR-0153),
-    // whole for a new one and as a held one keeps them (#2068).
+    // suffix (#1967), the kind's own facts for its membership (ADR-0153), and
+    // whether a new membership waits for a curator whatever the gate (#2648).
     expect(params).toHaveLength(38);
-    expect(params.slice(31)).toEqual([[], null, false, null, PARAMS.name, FACTS, FACTS]);
+    expect(params.slice(31)).toEqual([[], null, false, null, PARAMS.name, FACTS, false]);
     expect(sql).not.toContain("'artworkCount'");
   });
 
@@ -761,8 +764,9 @@ describe('the membership the run writes beside the place', () => {
     // The two move together: a pending membership has no publication moment,
     // and an auto one's publication moment is now. Anchored on the gate, so
     // neither can be written without the other having been decided.
-    expect(cte).toMatch(/CASE WHEN \(SELECT requires_curation FROM gate\) THEN 'pending' ELSE 'auto' END/);
-    expect(cte).toMatch(/CASE WHEN \(SELECT requires_curation FROM gate\) THEN NULL ELSE NOW\(\) END/);
+    // A delisted site taken in from Wikidata waits whatever the gate ($38, #2648).
+    expect(cte).toMatch(/CASE WHEN \(SELECT requires_curation FROM gate\) OR \$38::boolean THEN 'pending' ELSE 'auto' END/);
+    expect(cte).toMatch(/CASE WHEN \(SELECT requires_curation FROM gate\) OR \$38::boolean THEN NULL ELSE NOW\(\) END/);
     // And on the membership alone: the place no longer carries a state.
     const placeInsert = upsert()[0].slice(0, upsert()[0].indexOf('ON CONFLICT (id)'));
     expect(placeInsert).not.toContain('curation_state');
@@ -1020,7 +1024,7 @@ describe('a gated run holds a visible place\'s content, not an unread one\'s', (
     // provenance columns" would pass while a guard sat on another.
     // Whether the source lists the place is its membership's (ADR-0084).
     const onMembership = assignmentsIn(membershipSetListOf(upsert()[0]));
-    for (const column of ['last_seen_sync_log_id', 'last_seen_at', 'missing_since', 'source_membership']) {
+    for (const column of ['last_seen_sync_log_id', 'last_seen_at', 'missing_since']) {
       const assignment = onMembership.get(column);
       expect(assignment, `${column} is not assigned at all`).toBeDefined();
       expect(assignment, `${column} is guarded`).not.toMatch(/^CASE/);
@@ -1028,7 +1032,11 @@ describe('a gated run holds a visible place\'s content, not an unread one\'s', (
     // What those assignments have to say, not merely that they are unguarded.
     expect(onMembership.get('last_seen_at')).toBe('NOW(),');
     expect(onMembership.get('missing_since')).toBe('NULL,');
-    expect(onMembership.get('source_membership')).toBe("'present',");
+    // Present by the gate's leave, on every kind but one whose list is kept
+    // outside the catalogue, where the listings say it (#2648).
+    expect(onMembership.get('source_membership')).toBe(
+      "CASE WHEN source_records.kind_id IN (SELECT id FROM experience_kinds WHERE list_kept_outside)\nTHEN source_records.source_membership ELSE 'present' END,",
+    );
 
     // The place's own copy is derived from its memberships by a trigger, so
     // the run writes none of it there.

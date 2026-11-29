@@ -332,8 +332,9 @@ describe("a place's countries, which no reader sees (#1579)", () => {
 });
 
 describe('a rewrite a visitor would not notice passes the gate (#1353)', () => {
-  // Wood Buffalo National Park's picture credit as Commons now reads it, and the
-  // Danube Limes' area re-measured: on a place readers see, under a gated source.
+  // Wood Buffalo National Park's picture credit as Commons now reads it: on a
+  // place readers see, under a gated source. A site's area re-measured is its
+  // inscription's (heritageWrites.ts, #2648).
   const PICTURE = 'https://commons.wikimedia.org/wiki/Special:FilePath/Wood_Buffalo_fixture.jpg';
   const OLD_CREDIT = { author: 'No machine-readable author provided. Ansgar Walk', license: 'CC BY-SA 2.5' };
   const NEW_CREDIT = { author: 'Ansgar Walk', license: 'CC BY-SA 2.5' };
@@ -341,8 +342,8 @@ describe('a rewrite a visitor would not notice passes the gate (#1353)', () => {
     ...params(archaeology, NEW_SITE_QID, 'A new site'), imageUrl, metadata: { wikidataQid: NEW_SITE_QID, ...metadata },
   });
 
-  it('writes a credit re-read for the same file and an area moved under a tenth, and asks about the rest', async () => {
-    const created = await upsertExperienceRecord(site({ imageCredit: OLD_CREDIT, areaHectares: 821.7474 }));
+  it('writes a credit re-read for the same file, and asks about one under another licence', async () => {
+    const created = await upsertExperienceRecord(site({ imageCredit: OLD_CREDIT }));
     await pool.query(
       `UPDATE source_records SET curation_state = 'verified', published_at = NOW()
         WHERE experience_id = $1 AND source_id = $2`,
@@ -352,36 +353,27 @@ describe('a rewrite a visitor would not notice passes the gate (#1353)', () => {
       `INSERT INTO experience_sync_logs (source_id, status, started_at, is_dry_run)
        VALUES ($1, 'running', NOW(), FALSE) RETURNING id`, [archaeology],
     )).rows[0].id;
-    // The place's metadata with the run's membership's facts over it, where
-    // the area lives (#2068): the record as the run names it.
     const state = async () => (await pool.query<{ metadata: Record<string, unknown>; pointer: number | null; state: string }>(
-      `SELECT e.metadata || m.facts AS metadata, m.pending_change_sync_log_id AS pointer, m.curation_state AS state
+      `SELECT e.metadata, m.pending_change_sync_log_id AS pointer, m.curation_state AS state
          FROM experiences e JOIN source_records m ON m.experience_id = e.id AND m.source_id = $2
         WHERE e.id = $1`,
       [created.experienceId, archaeology],
     )).rows[0];
     try {
-      const passed = await upsertExperienceRecord(site({ imageCredit: NEW_CREDIT, areaHectares: 821.748 }), { syncLogId: log });
+      const passed = await upsertExperienceRecord(site({ imageCredit: NEW_CREDIT }), { syncLogId: log });
 
       expect(passed.changeSet.heldFields).toEqual([]);
-      expect(passed.changeSet.changedFields.map(f => [f.field, f.passedTheGate])).toEqual([
-        ['metadata.areaHectares', 'remeasured'], ['metadata.imageCredit', 'same-file-credit'],
-      ]);
+      expect(passed.changeSet.changedFields.map(f => [f.field, f.passedTheGate])).toEqual([['metadata.imageCredit', 'same-file-credit']]);
       // Written, no question raised, and the curator's pass still stands.
       expect(await state()).toMatchObject({
-        metadata: expect.objectContaining({ imageCredit: NEW_CREDIT, areaHectares: 821.748 }), pointer: null, state: 'verified',
+        metadata: expect.objectContaining({ imageCredit: NEW_CREDIT }), pointer: null, state: 'verified',
       });
-
-      // Moved by more than a tenth — the Brú na Bóinne's 770 → 796 is not, this is:
-      // written all the same, since no reader is shown the area (#1834).
-      const moved = await upsertExperienceRecord(site({ imageCredit: NEW_CREDIT, areaHectares: 1000 }), { syncLogId: log });
-      expect(moved.changeSet.changedFields.map(f => [f.field, f.passedTheGate])).toEqual([['metadata.areaHectares', 'unseen']]);
 
       // A credit under another licence is asked.
       const relicensed = { ...NEW_CREDIT, license: 'CC BY-SA 4.0' };
-      const held = await upsertExperienceRecord(site({ imageCredit: relicensed, areaHectares: 1000 }), { syncLogId: log });
+      const held = await upsertExperienceRecord(site({ imageCredit: relicensed }), { syncLogId: log });
       expect(held.changeSet.heldFields.map(f => f.field)).toEqual(['metadata.imageCredit']);
-      expect(await state()).toMatchObject({ metadata: expect.objectContaining({ imageCredit: NEW_CREDIT, areaHectares: 1000 }), pointer: log });
+      expect(await state()).toMatchObject({ metadata: expect.objectContaining({ imageCredit: NEW_CREDIT }), pointer: log });
     } finally {
       await pool.query('UPDATE source_records SET pending_change_sync_log_id = NULL WHERE experience_id = $1', [created.experienceId]);
       await pool.query('DELETE FROM experience_sync_changes WHERE sync_log_id = $1', [log]);
@@ -666,8 +658,8 @@ describe('a claim on a metadata key (#727, ADR-0077 decision 2)', () => {
 });
 
 describe('a field another family of sources brings (ADR-0109, #1534)', () => {
-  // The inscription, on the World Heritage membership (#2068), and UNESCO's page, on the place.
-  const UNESCO_FACTS = { dateInscribed: '1987', inDanger: false, criteria: '(i)(ii)(iii)(iv)(vi)', region: 'Europe and North America' };
+  // The inscription, on the World Heritage membership (#2648), and UNESCO's page, on the place.
+  const CRITERIA = ['(i)', '(ii)', '(iii)', '(iv)', '(vi)'];
   const UNESCO_PAGE = 'https://whc.unesco.org/en/list/404';
   const UNESCO_NAMES = { en: 'Acropolis, Athens', fr: "Acropole d'Athènes", ru: 'Афинский Акрополь' };
   const UNESCO_TEXT = 'The Acropolis of Athens and its monuments are universal symbols of the classical spirit.';
@@ -684,9 +676,14 @@ describe('a field another family of sources brings (ADR-0109, #1534)', () => {
     await pool.query(
       `INSERT INTO source_records
          (experience_id, kind_id, source_id, external_id, curation_state, published_at, facts)
-       VALUES ($1, $2, $3, $4, 'auto', NOW(), $9), ($1, $5, $6, $7, 'auto', NOW(), $8)`,
+       VALUES ($1, $2, $3, $4, 'auto', NOW(), '{}'), ($1, $5, $6, $7, 'auto', NOW(), $8)`,
       [ACROPOLIS, unesco.kind_id, unesco.id, ACROPOLIS_WHC, arch.kind_id, arch.id, ACROPOLIS_QID,
-        JSON.stringify({ wikidataClasses: ['Q570116'] }), JSON.stringify(UNESCO_FACTS)],
+        JSON.stringify({ wikidataClasses: ['Q570116'] })],
+    );
+    await pool.query(
+      `INSERT INTO record_heritage_inscriptions (record_id, criteria, area_ha)
+       SELECT id, $3, 3.04 FROM source_records WHERE experience_id = $1 AND external_id = $2`,
+      [ACROPOLIS, ACROPOLIS_WHC, CRITERIA],
     );
   });
 
@@ -696,10 +693,11 @@ describe('a field another family of sources brings (ADR-0109, #1534)', () => {
       WHERE experience_id = $1 AND external_id = $2`, [ACROPOLIS, ACROPOLIS_QID],
   )).rows[0].classes;
 
-  const inscription = async () => (await pool.query<{ facts: Record<string, unknown> }>(
-    `SELECT facts FROM source_records WHERE experience_id = $1 AND external_id = $2`,
+  const inscription = async () => (await pool.query<{ criteria: string[] | null }>(
+    `SELECT i.criteria FROM source_records m JOIN record_heritage_inscriptions i ON i.record_id = m.id
+      WHERE m.experience_id = $1 AND m.external_id = $2`,
     [ACROPOLIS, ACROPOLIS_WHC],
-  )).rows[0].facts;
+  )).rows[0]?.criteria;
 
   const stored = async () => (await pool.query<{
     name_local: Record<string, string>; description: string | null; country_codes: string[];
@@ -722,11 +720,11 @@ describe('a field another family of sources brings (ADR-0109, #1534)', () => {
       name_local: UNESCO_NAMES, description: UNESCO_TEXT, country_codes: ['GR'], country_names: ['Greece'],
       metadata: { unescoUrl: UNESCO_PAGE },
     });
-    expect(await inscription()).toEqual(UNESCO_FACTS);
+    expect(await inscription()).toEqual(CRITERIA);
     expect(await archaeologyClasses()).toEqual(['Q570116', 'Q839954']);
     expect(proposed(outcome)).not.toEqual(expect.arrayContaining(['nameLocal.fr']));
     // The Archaeology record names the country 'France' (the fixture's default): UNESCO's 'Greece' stands (#1553).
-    for (const field of ['description', 'countryCodes', 'countryNames', 'metadata.unescoUrl', 'metadata.dateInscribed', 'metadata.inDanger']) {
+    for (const field of ['description', 'countryCodes', 'countryNames', 'metadata.unescoUrl', 'heritage.criteria', 'heritage.listing']) {
       expect(proposed(outcome)).not.toContain(field);
     }
   });
@@ -740,12 +738,12 @@ describe('a field another family of sources brings (ADR-0109, #1534)', () => {
       countryCodes: ['GR'],
       lon: 23.7262,
       lat: 37.9715,
-      metadata: { ...UNESCO_FACTS, unescoUrl: UNESCO_PAGE },
+      metadata: { unescoUrl: UNESCO_PAGE },
     });
 
     expect((await stored()).metadata).toMatchObject({ wikidataQid: ACROPOLIS_QID, unescoUrl: UNESCO_PAGE });
-    expect((await stored()).metadata).not.toHaveProperty('dateInscribed');
-    expect(await inscription()).toEqual(UNESCO_FACTS);
+    // A run that read no inscription leaves the one held as it stands.
+    expect(await inscription()).toEqual(CRITERIA);
     expect(await archaeologyClasses()).toEqual(['Q570116']);
   });
 
@@ -764,9 +762,9 @@ describe('a field another family of sources brings (ADR-0109, #1534)', () => {
 
     // The place readers see is behind Archaeology's gate: the run's view is a
     // proposal again. The inscription is no field of the place, so no run of
-    // another kind proposes it away (#2068).
+    // another kind proposes it away (#2648).
     expect(proposed(outcome)).toEqual(expect.arrayContaining(['countryCodes']));
-    expect(proposed(outcome)).not.toContain('metadata.dateInscribed');
+    expect(proposed(outcome)).not.toContain('heritage.listing');
   });
 });
 

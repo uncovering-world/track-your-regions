@@ -4,6 +4,7 @@ import { computeChangeSet, SYNC_OWNED_METADATA_KEYS, type ExperienceSnapshot } f
 import { FAMILY_FIELDS, WRITTEN_BY_SOURCES } from './fieldFamilies.js';
 import { KIND_FACT_KEYS } from './kindFacts.js';
 import { REPORTED_SAYS } from '@tyr/shared/lifetime';
+import { HERITAGE_FIELDS } from '@tyr/shared/heritage';
 
 /**
  * Every field a run writes carries a mark saying whether a reader is shown it
@@ -55,6 +56,8 @@ describe('the reader mark of every field a run writes', () => {
       ...METADATA_KEYS.map(key => `metadata.${key}`),
       // A place's periods, which the run files beside the change record (`lifetimeWrites.ts`, #2578).
       ...REPORTED_SAYS,
+      // What the List says of a World Heritage Site, which the run files beside it (`heritageWrites.ts`, #2648).
+      ...Object.values(HERITAGE_FIELDS),
     ]);
     expect(Object.keys(PLACE_FIELDS).filter(field => !written.has(field))).toEqual([]);
   });
@@ -70,13 +73,17 @@ describe('whose each field is', () => {
     }
   });
 
-  it('shows a reader only the inscription\'s year and danger listing among the facts a membership stores', () => {
-    // The membership's unseen facts are written as the run read them, held or
-    // not. The three a reader is shown -- the year inscribed, the danger flag
-    // and its listing (#2068) -- are kept on a held membership until a curator
-    // publishes them (`heldFacts`).
-    const shown = KIND_FACT_KEYS.filter(key => placeFieldMark(`metadata.${key}`) === 'shown');
-    expect(shown.sort()).toEqual(['dangerList', 'dateInscribed', 'inDanger']);
-    expect(KIND_FACT_KEYS).toEqual(expect.arrayContaining(['year', 'creators', 'admissionNote', 'wikidataClasses', 'criteria']));
+  it('shows a reader none of the facts a membership stores', () => {
+    // The membership's facts are written as the run read them, held or not:
+    // what a reader is shown of a kind -- the years a World Heritage Site was
+    // listed and in danger -- is held in tables of its own (#2648).
+    expect(KIND_FACT_KEYS.filter(key => placeFieldMark(`metadata.${key}`) === 'shown')).toEqual([]);
+    expect(KIND_FACT_KEYS).toEqual(expect.arrayContaining(['year', 'creators', 'admissionNote', 'wikidataClasses']));
+  });
+
+  it('marks the listing and the stays shown, and the criteria and the area unseen (#2648)', () => {
+    expect(Object.values(HERITAGE_FIELDS).map(field => [field, placeFieldMark(field)])).toEqual([
+      ['heritage.criteria', 'unseen'], ['heritage.area', 'unseen'], ['heritage.danger', 'shown'], ['heritage.listing', 'shown'],
+    ]);
   });
 });

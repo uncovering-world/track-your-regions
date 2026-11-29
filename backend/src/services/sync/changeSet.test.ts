@@ -40,7 +40,7 @@ function snapshot(overrides: Partial<ExperienceSnapshot> = {}): ExperienceSnapsh
     countryCodes: ['TZ'],
     countryNames: ['Tanzania'],
     imageUrl: 'https://whc.unesco.org/uploads/sites/site_156.jpg',
-    metadata: { inDanger: false, dateInscribed: 1981, areaHectares: 1476300 },
+    metadata: { unescoUrl: 'https://whc.unesco.org/en/list/156', website: 'https://serengeti.example' },
     ...overrides,
   };
 }
@@ -63,8 +63,8 @@ describe('computeChangeSet', () => {
   });
 
   it('ignores JSONB key order', () => {
-    const before = snapshot({ metadata: { inDanger: false, dateInscribed: 1981, areaHectares: 1476300 } });
-    const incoming = snapshot({ metadata: { areaHectares: 1476300, dateInscribed: 1981, inDanger: false } });
+    const before = snapshot({ metadata: { unescoUrl: 'https://whc.unesco.org/en/list/156', website: 'https://serengeti.example' } });
+    const incoming = snapshot({ metadata: { website: 'https://serengeti.example', unescoUrl: 'https://whc.unesco.org/en/list/156' } });
 
     expect(computeChangeSet(before, incoming, [], WROTE).changeType).toBe('unchanged');
   });
@@ -134,39 +134,24 @@ describe('computeChangeSet', () => {
     expect(result.changedFields[0]).toMatchObject({ field: 'description', significance: 'minor' });
   });
 
-  it('reports a danger-list entry as a major metadata change', () => {
-    const incoming = snapshot({ metadata: { inDanger: true, dateInscribed: 1981, areaHectares: 1476300 } });
-    const result = computeChangeSet(snapshot(), incoming, [], WROTE);
-
-    expect(result.significance).toBe('major');
-    expect(result.changedFields).toContainEqual({
-      field: 'metadata.inDanger',
-      old: false,
-      new: true,
-      significance: 'major',
-      curatedConflict: false,
-      held: false,
-    });
-  });
-
   it('reports an unremarkable metadata edit under the key that moved', () => {
-    const incoming = snapshot({ metadata: { inDanger: false, dateInscribed: 1981, areaHectares: 1476999 } });
+    const incoming = snapshot({ metadata: { unescoUrl: 'https://whc.unesco.org/en/list/156', website: 'https://serengeti.go.tz' } });
     const result = computeChangeSet(snapshot(), incoming, [], WROTE);
 
     expect(result.significance).toBe('minor');
     // One entry per key that moved, and none for the keys that did not: a
     // curator answers a fact, and a key is a fact. A single `metadata` entry
     // carrying every moved key made the card fold them into one answer, which
-    // is what stopped a curator taking inscription criteria without also
-    // taking a picture credit they had not checked.
-    expect(result.changedFields.map(f => f.field)).toEqual(['metadata.areaHectares']);
-    expect(result.changedFields[0].old).toBe(1476300);
-    expect(result.changedFields[0].new).toBe(1476999);
+    // is what stopped a curator taking a website without also taking a
+    // picture credit they had not checked.
+    expect(result.changedFields.map(f => f.field)).toEqual(['metadata.website']);
+    expect(result.changedFields[0].old).toBe('https://serengeti.example');
+    expect(result.changedFields[0].new).toBe('https://serengeti.go.tz');
   });
 
   it('keeps the flag that decides a claim off the reported change', () => {
     const result = computeChangeSet(snapshot(), snapshot({
-      metadata: { inDanger: false, dateInscribed: 1981, areaHectares: 1476999 },
+      metadata: { unescoUrl: 'https://whc.unesco.org/en/list/156', website: 'https://serengeti.go.tz' },
     }), [], WROTE);
 
     // `protectedByClaim` is how `metadataChanges` answers what a field name
@@ -185,7 +170,7 @@ describe('computeChangeSet', () => {
     // had, and would decide whether to report it at all against that same wrong
     // value. The read-side half of the rule `publishHeldFields.ts` keeps on the
     // write side.
-    const hostile = JSON.parse('{"inDanger":false,"dateInscribed":1981,"areaHectares":1476300,"__proto__":{"x":1}}');
+    const hostile = JSON.parse('{"unescoUrl":"https://whc.unesco.org/en/list/156","website":"https://serengeti.example","__proto__":{"x":1}}');
     const result = computeChangeSet(snapshot(), snapshot({ metadata: hostile }), [], WROTE);
 
     const entry = result.changedFields.find(f => f.field === 'metadata.__proto__');
@@ -376,13 +361,12 @@ describe('a metadata key claimed per key', () => {
     // The claim is in the grain the run records (ADR-0077 decision 3), so the
     // name a reader looks a conflict's claim up by — `claimKeyFor`, in the
     // queue, accept-source, decline-source and publishing alike — is the claim
-    // that protected it. A major key included: `metadata.inDanger` is claimed
-    // under that name, and nothing resolves it to the whole column.
-    const danger = snapshot({ metadata: { ...before.metadata, inDanger: true } });
-    const claims = ['metadata.website', 'metadata.inDanger'];
-    const result = computeChangeSet(danger, { ...incoming, metadata: { ...incoming.metadata, inDanger: false } }, claims, WROTE);
+    // that protected it: each key is claimed under its own name, and nothing
+    // resolves one to the whole column.
+    const claims = ['metadata.website', 'metadata.wikipediaUrl'];
+    const result = computeChangeSet(before, incoming, claims, WROTE);
 
-    expect(result.curatedConflicts.map(c => c.field).sort()).toEqual(['metadata.inDanger', 'metadata.website']);
+    expect(result.curatedConflicts.map(c => c.field).sort()).toEqual(['metadata.website', 'metadata.wikipediaUrl']);
     for (const conflict of result.curatedConflicts) expect(claims).toContain(claimKeyFor(conflict.field));
   });
 
@@ -416,11 +400,11 @@ describe('a metadata key claimed per key', () => {
  * the upsert binds and the diff reads, so the two cannot disagree about a key.
  */
 describe('claimedMetadataKeys', () => {
-  const stored = { inDanger: true, website: 'https://curator.example', artworkCount: 122, cleared: null };
+  const stored = { unescoUrl: 'https://whc.unesco.org/en/list/156', website: 'https://curator.example', artworkCount: 122, cleared: null };
 
-  it('holds a major key like any other', () => {
-    expect(claimedMetadataKeys(['metadata.inDanger', 'metadata.website'], stored))
-      .toEqual(['inDanger', 'website']);
+  it('holds every claimed key the row holds', () => {
+    expect(claimedMetadataKeys(['metadata.unescoUrl', 'metadata.website'], stored))
+      .toEqual(['unescoUrl', 'website']);
   });
 
   it('holds no key the run computes about its own pass', () => {
@@ -430,36 +414,12 @@ describe('claimedMetadataKeys', () => {
   it('holds a key by its presence on the row, a cleared one included', () => {
     // An orphaned claim falls through and the source's value lands; a value
     // the curator cleared and still claims stays theirs.
-    expect(claimedMetadataKeys(['metadata.dateInscribed', 'metadata.cleared'], stored)).toEqual(['cleared']);
+    expect(claimedMetadataKeys(['metadata.wikipediaUrl', 'metadata.cleared'], stored)).toEqual(['cleared']);
     expect(claimedMetadataKeys(['metadata.website'], null)).toEqual([]);
   });
 
   it('reads only the per-key claims', () => {
     expect(claimedMetadataKeys(['name', 'description', 'metadata'], stored)).toEqual([]);
-  });
-});
-
-describe('a major metadata key claimed per key', () => {
-  it("reports the claimed key as the curator's, as the upsert keeps it", () => {
-    // The upsert puts a claimed `inDanger` back over the source's value, so
-    // the record has to say the stored value won on purpose — not that the
-    // source's flag was applied while the row still shows the curator's.
-    const before = snapshot({ metadata: { inDanger: true, dateInscribed: 1981, areaHectares: 1476300 } });
-    const incoming = snapshot({ metadata: { inDanger: false, dateInscribed: 1981, areaHectares: 1476300 } });
-    const result = computeChangeSet(before, incoming, ['metadata.inDanger'], WROTE);
-
-    expect(result.curatedConflicts.map(c => c.field)).toEqual(['metadata.inDanger']);
-    expect(result.curatedConflicts[0].significance).toBe('major');
-    expect(result.changedFields).toEqual([]);
-  });
-
-  it('lets an orphaned claim on a major key fall through, as the upsert does', () => {
-    const before = snapshot({ metadata: { dateInscribed: 1981 } });
-    const incoming = snapshot({ metadata: { inDanger: true, dateInscribed: 1981 } });
-    const result = computeChangeSet(before, incoming, ['metadata.inDanger'], WROTE);
-
-    expect(result.curatedConflicts).toEqual([]);
-    expect(result.changedFields.map(c => c.field)).toEqual(['metadata.inDanger']);
   });
 });
 
@@ -516,9 +476,9 @@ describe("a monument's makers, which are a set and not a list", () => {
   it('leaves every other list compared as a list', () => {
     // The set rule is one key's, not a new rule for arrays: `countryNames` and
     // the rest keep their own comparisons.
-    const before = snapshot({ metadata: { criteria: ['i', 'ii'] } });
-    const after = snapshot({ metadata: { criteria: ['ii', 'i'] } });
-    expect(computeChangeSet(before, after, [], WROTE).changedFields.find(f => f.field === 'metadata.criteria'))
+    const before = snapshot({ metadata: { styles: ['Gothic', 'Baroque'] } });
+    const after = snapshot({ metadata: { styles: ['Baroque', 'Gothic'] } });
+    expect(computeChangeSet(before, after, [], WROTE).changedFields.find(f => f.field === 'metadata.styles'))
       .toBeDefined();
   });
 });
@@ -787,9 +747,6 @@ describe('claimKeyFor', () => {
     // so `metadata` is deliberately not a family. A rule that folded it in would
     // answer a whole-column question of a per-key claim.
     expect(claimKeyFor('metadata.website')).toBe('metadata.website');
-    // The major keys too: a claim on one is a claim on that key alone.
-    expect(claimKeyFor('metadata.inDanger')).toBe('metadata.inDanger');
-    expect(claimKeyFor('metadata.dateInscribed')).toBe('metadata.dateInscribed');
   });
 
   it('sends a name it has never heard of to itself', () => {
@@ -891,14 +848,14 @@ describe('a local name is a fact of its own', () => {
 describe('the equality a curation card reads by', () => {
   it('compares a metadata value with the shared equality', () => {
     // Key order is not a change; a null key is not a change; array order is.
-    const before = snapshot({ metadata: { imageCredit: { author: 'G. Brigas', license: '© UNESCO' }, criteria: ['(i)', '(ii)'] } });
-    const reordered = snapshot({ metadata: { imageCredit: { license: '© UNESCO', author: 'G. Brigas' }, criteria: ['(i)', '(ii)'], website: null } });
-    const resequenced = snapshot({ metadata: { imageCredit: { author: 'G. Brigas', license: '© UNESCO' }, criteria: ['(ii)', '(i)'] } });
+    const before = snapshot({ metadata: { imageCredit: { author: 'G. Brigas', license: '© UNESCO' }, styles: ['Gothic', 'Baroque'] } });
+    const reordered = snapshot({ metadata: { imageCredit: { license: '© UNESCO', author: 'G. Brigas' }, styles: ['Gothic', 'Baroque'], website: null } });
+    const resequenced = snapshot({ metadata: { imageCredit: { author: 'G. Brigas', license: '© UNESCO' }, styles: ['Baroque', 'Gothic'] } });
 
     expect(computeChangeSet(before, reordered, [], WROTE).changeType).toBe('unchanged');
     const result = computeChangeSet(before, resequenced, [], WROTE);
     expect(result.changeType).toBe('updated');
-    expect(result.changedFields.map(f => f.field)).toEqual(['metadata.criteria']);
+    expect(result.changedFields.map(f => f.field)).toEqual(['metadata.styles']);
   });
 });
 
