@@ -3176,7 +3176,13 @@ Sanctuary, the Dresden Elbe Valley and Liverpool, whose designation states its e
 a former site, its listing ended on that day, its open stays ended with it, its criteria
 (`P2614`) and its inscribed area (`P2046` of `P518` = `Q9259`: Liverpool's 136 ha, never its
 750.5 ha buffer zone). It waits for a curator whatever the source's gate, since what Wikidata
-calls a delisted site is no decision of the Committee a run has read. A site the catalogue holds as
+calls a delisted site is no decision of the Committee a run has read. An ended designation is a
+delisting only where no other property took the site in: the Burgess Shale (133, 1980 to 1984, into
+the Canadian Rocky Mountain Parks) and the Château de Chambord (161, 1981 to 2000, into the Loire
+Valley, 933) never left the List, and their items state an open designation as part of a World
+Heritage Site (`P1435` = `Q43113623`). A site whose own item states one, or names a reference the
+dataset lists (`P757`), is not taken in (`struckOff`); tying it to the property that took it in is
+#2652's. A site the catalogue holds as
 listed is not taken in that way: its silence is the curator's question below. One it holds as former
 is never taken in again either, since Wikidata's record would overwrite UNESCO's description and
 parts; where this model has not written its history yet (no inscription row, as after migration
