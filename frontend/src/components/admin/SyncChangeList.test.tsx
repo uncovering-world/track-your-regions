@@ -25,7 +25,7 @@ const MAJOR_CHANGE = {
   name_snapshot: 'Serengeti National Park',
   change_type: 'updated' as const,
   changed_fields: [
-    { field: 'metadata.inDanger', old: false, new: true, significance: 'major' as const, curatedConflict: false },
+    { field: 'metadata.wikipediaUrl', old: 'Serengeti', new: 'Serengeti_National_Park', significance: 'major' as const, curatedConflict: false },
   ],
   contents: null,
   significance: 'major' as const,
@@ -65,8 +65,8 @@ describe('SyncChangeList', () => {
     renderList();
 
     expect(await screen.findByText('Serengeti National Park')).toBeInTheDocument();
-    expect(screen.getByText(/metadata\.inDanger/)).toBeInTheDocument();
-    expect(screen.getByText(/false → true/)).toBeInTheDocument();
+    expect(screen.getByText(/metadata\.wikipediaUrl/)).toBeInTheDocument();
+    expect(screen.getByText(/Serengeti → Serengeti_National_Park/)).toBeInTheDocument();
   });
 
   it('drops the significance filter when the toggle is turned off', async () => {

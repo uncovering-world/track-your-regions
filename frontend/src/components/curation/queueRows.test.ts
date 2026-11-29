@@ -190,7 +190,7 @@ describe('queueRows', () => {
         name: 'Museo del Prado',
         kind: 'held',
         proposed: [
-          { field: 'metadata.criteria', old: null, new: 'ii' },
+          { field: 'heritage.criteria', old: null, new: ['(ii)'] },
           { field: 'nameLocal.ko', old: null, new: '프라도' },
           { field: 'metadata.imageCredit', old: null, new: 'X' },
         ],
@@ -198,7 +198,7 @@ describe('queueRows', () => {
       order: [orderEntry({ kind: 'waiting', id: 7, subs: ['held'] })],
     }));
 
-    expect(rows[0].specific).toBe('criteria, name (ko), picture credit');
+    expect(rows[0].specific).toBe('inscription criteria, name (ko), picture credit');
   });
 
   it('names a picture once where its credit is proposed with it', () => {
@@ -258,12 +258,12 @@ describe('queueRows', () => {
   it('a conflict row names the field the source disagrees on, humanised', () => {
     const rows = queueRows(queue({
       conflicts: [item({
-        id: 1, name: 'Aksum', proposed: [{ field: 'metadata.dateInscribed', old: 1980, new: 1979 }],
+        id: 1, name: 'Aksum', proposed: [{ field: 'heritage.listing', old: null, new: [{ from: { year: 1980, month: null, day: null }, ended: false, until: null }] }],
       })],
       order: [orderEntry({ kind: 'conflict', id: 1 })],
     }));
 
-    expect(rows[0].specific).toBe('year inscribed');
+    expect(rows[0].specific).toBe('on the List');
   });
 
   it('a withdrawn row counts its lost places', () => {

@@ -445,20 +445,16 @@ describe('an answer to what a source proposed', () => {
     }))).toBe('subtitle: source proposed "A museum in Paris"');
   });
 
-  it('prints a refused false as false, not as an absent value', () => {
-    // `metadata.inDanger` is a boolean and the ranking counters are numbers, so this is
-    // an ordinary proposal in this catalogue, not a hypothetical. Under `value || …` the
-    // row read "source proposed "(empty)"" — the opposite claim about the danger list.
+  it('prints a refused 0 as 0, not as an absent value', () => {
+    // The ranking counters are numbers, so this is an ordinary proposal in this
+    // catalogue, not a hypothetical. Under `value || …` the row read "source
+    // proposed "(empty)"" — the opposite claim about the works placed.
     const line = formatLogDetails(entry('declined_source', {
-      fields: [
-        { field: 'metadata.inDanger', declined: false },
-        { field: 'metadata.artworkCount', declined: 0 },
-      ],
+      fields: [{ field: 'metadata.artworkCount', declined: 0 }],
     })) as string;
 
     // The names are the facts' own (#570): where a value lives is what the card's
     // hint says, not a suffix on every mention of it.
-    expect(line).toContain('in danger: source proposed "false"');
     expect(line).toContain('works placed: source proposed "0"');
     expect(line).not.toContain('(empty)');
   });

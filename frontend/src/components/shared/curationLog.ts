@@ -261,9 +261,9 @@ export function logValue(value: unknown, max = 40): string {
   if (commemorated) {
     return subjectLineParts(commemorated.subjects).map(part => ('text' in part ? part.text : part.subject.label)).join('') || '(nobody)';
   }
-  // Absent rather than falsy. `metadata.inDanger` is a boolean and the counters are
-  // numbers, so a source proposal this catalogue really receives — `inDanger: false`,
-  // `artworkCount: 0` — read as "(empty)" under `value || …`, which is not what the row
+  // Absent rather than falsy. A flag is a boolean and the counters are numbers, so a
+  // source proposal this catalogue really receives — `artworkCount: 0`, a flag set to
+  // false — read as "(empty)" under `value || …`, which is not what the row
   // says. Only a value that is genuinely missing is called empty; an empty string is,
   // since a field cleared and a field never set look the same to a reader.
   const str = value === null || value === undefined || value === '' ? '(empty)' : String(value);
@@ -352,7 +352,7 @@ export function releasedContents(d: Record<string, unknown>): string[] {
  * A publication, in what it wrote and what it made visible.
  *
  * Field names through `fieldLabel` for the reason the cards' are: the queue names them
- * the way the changeset does — `countryNames`, `metadata.dateInscribed` — and that is
+ * the way the changeset does — `countryNames`, `heritage.listing` — and that is
  * our word for a column, not a curator's for a thing. The skipped list is not decoration:
  * it is the difference between a publication that overwrote a curator's text and one that
  * left it standing, which the entry would otherwise be read as having done either way.

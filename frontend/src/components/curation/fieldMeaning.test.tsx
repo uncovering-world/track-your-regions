@@ -9,7 +9,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import {
   fieldLabel, keyMeaningOf, languageName, meaningOf, tagLabel, type ChangeContext,
 } from './fieldMeaning';
@@ -20,12 +20,19 @@ const NO_CONTEXT: ChangeContext = { proposed: [] };
 function said(field: string, value: unknown, context = NO_CONTEXT): string {
   const rendered = meaningOf(field).render?.(value, context);
   if (typeof rendered === 'string') return rendered;
+  cleanup();
   render(<>{rendered}</>);
   return document.body.textContent ?? '';
 }
 
 function change(field: string, before: unknown, after: unknown, context = NO_CONTEXT): string | null {
   return meaningOf(field).describeChange?.(before, after, context) ?? null;
+}
+
+/** A stay on a list as the change record files it (`heritageWrites.ts`): open without an end year. */
+function stay(from: number, until?: number) {
+  const day = (year: number) => ({ year, month: null, day: null });
+  return { from: day(from), ended: until !== undefined, until: until === undefined ? null : day(until) };
 }
 
 describe('the label', () => {
@@ -39,8 +46,8 @@ describe('the label', () => {
   });
 
   it('names a key inside the source data exactly as the changeset’s own row for it', () => {
-    expect(keyMeaningOf('metadata', 'dateInscribed')).toBe(meaningOf('metadata.dateInscribed'));
-    expect(keyMeaningOf('metadata', 'dateInscribed').label).toBe('inscribed');
+    expect(keyMeaningOf('metadata', 'website')).toBe(meaningOf('metadata.website'));
+    expect(keyMeaningOf('metadata', 'website').label).toBe('official website');
   });
 
   it('names a language the same whichever way its row arrived', () => {
@@ -65,7 +72,6 @@ describe('the label', () => {
   });
 
   it('leaves a key alone when there is no camelCase in it to open up', () => {
-    expect(meaningOf('metadata.criteria').label).toBe('inscription criteria');
     expect(meaningOf('metadata.zh-Hans').label).toBe('zh-Hans');
   });
 
@@ -77,7 +83,7 @@ describe('the label', () => {
 
 describe('tag and language names', () => {
   it('says a criterion tag as the criterion', () => {
-    expect(tagLabel('criterion_ii')).toBe('criterion (ii)');
+    expect(tagLabel('criterion_ii')).toBe('Exchange of influences');
     expect(tagLabel('in_danger')).toBe('in danger');
     expect(tagLabel('outdoor')).toBe('outdoor');
   });
@@ -99,25 +105,51 @@ describe('values as readers see them', () => {
 
   it('puts the unit a traveller thinks in beside the hectares', () => {
     // Rietveld Schröder House, and the French Austral Lands and Seas.
-    expect(said('metadata.areaHectares', 0.0075)).toBe('0.01 ha (75 m²)');
-    expect(said('metadata.areaHectares', 158.9265)).toBe('158.93 ha (1.59 km²)');
-    expect(said('metadata.areaHectares', 166267100)).toBe('166,267,100 ha (1,662,671 km²)');
-    expect(said('metadata.areaHectares', 3.04)).toBe('3.04 ha');
+    expect(said('heritage.area', 0.0075)).toBe('0.01 ha (75 m²)');
+    expect(said('heritage.area', 158.9265)).toBe('158.93 ha (1.59 km²)');
+    expect(said('heritage.area', 166267100)).toBe('166,267,100 ha (1,662,671 km²)');
+    expect(said('heritage.area', 3.04)).toBe('3.04 ha');
   });
 
-  it('reads the danger listing as a year', () => {
-    expect(said('metadata.dangerList', 'Y 2003')).toBe('listed since 2003');
-    expect(said('metadata.dangerList', 'Y')).toBe('listed');
-    expect(said('metadata.dangerList', null)).toBe('not listed');
+  it('shows an open danger stay as the badge readers see, with its year, and a past one as history', () => {
+    // Bamiyan: on the Danger List since 2003, still open.
+    expect(said('heritage.danger', [stay(2003)])).toBe('In Danger since 2003');
+    // The Everglades: 1993–2007, and again since 2010.
+    expect(said('heritage.danger', [stay(1993, 2007), stay(2010)])).toBe('In Danger since 20101993 – 2007');
+    // Cologne Cathedral: 2004–2006, no badge today.
+    expect(said('heritage.danger', [stay(2004, 2006)])).toBe('2004 – 2006');
+    expect(said('heritage.danger', null)).toBe('None');
   });
 
-  it('shows the In Danger badge as the badge readers see, with its year', () => {
-    expect(said('metadata.inDanger', true, { proposed: [], dangerSince: 2003 })).toBe('In Danger since 2003');
-    expect(said('metadata.inDanger', false)).toBe('no badge');
+  it('names the page a proposed World Heritage value was read from, and links it', () => {
+    const cologne: ChangeContext = { proposed: [], place: { name: 'Cologne Cathedral', externalId: '292' } };
+    // Cologne Cathedral's stay of July 2004 to July 2006, which Wikidata states.
+    const stated = { from: { year: 2004, month: 7, day: null, statement: 'Q4176$A1' }, ended: true, until: { year: 2006, month: 7, day: null, statement: 'Q4176$A1' } };
+    cleanup();
+    render(<>{meaningOf('heritage.danger').render?.([stated], cologne, 'after')}</>);
+    expect(screen.getByRole('link', { name: 'From Wikidata: Cologne Cathedral' })).toHaveAttribute('href', 'https://www.wikidata.org/wiki/Q4176');
+    // The criteria are UNESCO's, read from its page about the site.
+    cleanup();
+    render(<>{meaningOf('heritage.criteria').render?.(['(i)', '(ii)', '(iv)'], cologne, 'after')}</>);
+    expect(screen.getByRole('link', { name: 'From UNESCO: Cologne Cathedral' })).toHaveAttribute('href', 'https://whc.unesco.org/en/list/292');
+    // Each criterion by its label, never its numeral.
+    expect(screen.getByText('Masterpiece of genius')).toBeInTheDocument();
+    expect(screen.getByText('Outstanding of its type')).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/\([ivx]+\)/);
+    // What readers see names no page.
+    cleanup();
+    render(<>{meaningOf('heritage.criteria').render?.(['(i)'], cologne, 'before')}</>);
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
   });
 
-  it('says a boolean as the fact it stands for', () => {
-    expect(said('metadata.transboundary', false)).toBe('no — within one country');
+  it('reads a listing as its span, and a delisting as one', () => {
+    // Seville: inscribed 1987, still on the List.
+    expect(said('heritage.listing', [stay(1987)])).toBe('Since 1987');
+    // Liverpool: 2004 until the Committee delisted it in 2021.
+    expect(said('heritage.listing', [{ ...stay(2004, 2021), ending: 'delisted' }])).toBe('2004 – 2021, removed');
+    // A listing a curator ended with no day known says so.
+    expect(said('heritage.listing', [{ from: null, ended: true, until: null, ending: 'delisted' }])).toBe('not known – not known, removed');
+    expect(said('heritage.listing', null)).toBe('None');
   });
 
   it('names the photographer and links the terms', () => {
@@ -142,7 +174,7 @@ describe('values as readers see them', () => {
   });
 
   it('says tags and countries as lists of words', () => {
-    expect(said('tags', ['criterion_ii', 'in_danger'])).toBe('criterion (ii), in danger');
+    expect(said('tags', ['criterion_ii', 'in_danger'])).toBe('Exchange of influences, in danger');
     expect(said('countryNames', ['France', 'Belgium'])).toBe('France, Belgium');
   });
 });
@@ -249,55 +281,63 @@ describe('what a change means, in one line', () => {
    * on a row whose flag is true, so a card about a site the Committee has just listed —
    * flag false, about to be true — carries the year in its own proposal, not on the object.
    */
-  const justListed: ChangeContext = {
-    proposed: [
-      { field: 'metadata.inDanger', old: false, new: true },
-      { field: 'metadata', old: { website: 'https://whc.unesco.org/en/list/208' },
-        new: { website: 'https://whc.unesco.org/en/list/208', dangerList: 'Y 2026' } },
-    ],
-    inDanger: false,
-    dangerSince: null,
-  };
-  const repaired: ChangeContext = { proposed: [{ field: 'metadata.inDanger', old: false, new: true }], inDanger: true, dangerSince: 2003 };
+  const listedNow = [stay(2026)];
 
-  it('reads a site entering the danger list against what readers see, dated from the card', () => {
-    expect(change('metadata.inDanger', false, true, justListed))
-      .toBe('Listed since 2026 — readers see no badge today; publishing adds it.');
-    // The badge in "the run proposes" carries the same year.
-    expect(said('metadata.inDanger', true, justListed)).toBe('In Danger since 2026');
-    // A listing row of its own dates it too.
-    expect(change('metadata.inDanger', false, true, {
-      proposed: [{ field: 'metadata.dangerList', old: null, new: 'Y 2026' }], inDanger: false, dangerSince: null,
-    })).toBe('Listed since 2026 — readers see no badge today; publishing adds it.');
-    // And a card carrying no year says so by leaving it out, never by inventing one.
-    expect(change('metadata.inDanger', false, true, { proposed: [], inDanger: false, dangerSince: null }))
-      .toBe('Readers see no badge today; publishing adds it.');
+  it('reads a site entering the danger list against what readers see, dated from its stay', () => {
+    expect(change('heritage.danger', null, listedNow, { proposed: [], inDanger: false, dangerSince: null }))
+      .toBe('In danger since 2026. Publishing adds the In Danger badge.');
+    // A stay whose start the source does not give says so by leaving the year out, never
+    // by borrowing the stored one.
+    const undated = [{ from: null, ended: false, until: null }];
+    expect(change('heritage.danger', null, undated, { proposed: [], inDanger: false, dangerSince: null }))
+      .toBe('Publishing adds the In Danger badge.');
   });
 
-  it('reads the #600 repair as what it is: readers already see the badge', () => {
-    expect(change('metadata.inDanger', false, true, repaired))
-      .toBe('Readers already see this badge — the flag was repaired after the card was filed; publishing changes nothing here.');
-    expect(change('metadata.inDanger', true, false)).toBe('Taken off the danger list — publishing removes the badge.');
+  it('reads a stay readers already see as changing nothing, and an end as the badge going', () => {
+    expect(change('heritage.danger', null, [stay(2003)], { proposed: [], inDanger: true, dangerSince: 2003 }))
+      .toBe('Readers already see the In Danger badge. Publishing changes nothing here.');
+    // Kathmandu Valley: 2003–2007.
+    expect(change('heritage.danger', [stay(2003)], [stay(2003, 2007)])).toBe('Off the Danger List. Publishing takes the In Danger badge away.');
+  });
+
+  it('reads a past stay arriving as the place\'s history, with no badge either side', () => {
+    // Cologne Cathedral's 2004–2006, which Wikidata states and UNESCO's dataset does not.
+    expect(change('heritage.danger', null, [stay(2004, 2006)]))
+      .toBe('Readers see no In Danger badge either way. The stay goes into the site’s history.');
+  });
+
+  it('keeps the badge in the sentence where a past stay arrives beside an open one', () => {
+    // The Bamiyan Valley, in danger since 2003, gaining a stay Wikidata states before it.
+    expect(change('heritage.danger', [stay(2003)], [stay(1995, 1998), stay(2003)]))
+      .toBe('Readers still see the In Danger badge. The stay goes into the site’s history.');
+  });
+
+  it('dates an undated open stay with the stored year on the current side only', () => {
+    // Stored since 2003; a proposal whose open stay states no start.
+    const context = { proposed: [{ field: 'heritage.danger', old: [stay(2003)], new: [] }], dangerSince: 2003 } as unknown as ChangeContext;
+    const undated = [{ from: null, ended: false, until: null }];
+    cleanup();
+    render(<>{meaningOf('heritage.danger').render?.(undated, context, 'before')}</>);
+    expect(document.body.textContent).toMatch(/2003/);
+    cleanup();
+    render(<>{meaningOf('heritage.danger').render?.(undated, context, 'after')}</>);
+    expect(document.body.textContent).not.toMatch(/2003/);
+    expect(change('heritage.danger', null, undated, { proposed: [], dangerSince: 2003 })).toBe('UNESCO’s list now names it as in danger.');
   });
 
   it('does not turn an unknown badge status into "no badge"', () => {
     // A context built without the object's own status must not claim what readers see.
-    expect(change('metadata.inDanger', false, true, { proposed: [] }))
-      .toBe('The source now lists this site as in danger.');
-    expect(change('metadata.inDanger', false, true, { proposed: justListed.proposed })).toBe('Listed since 2026.');
+    expect(change('heritage.danger', null, listedNow)).toBe('In danger since 2026.');
   });
 
-  it('reads the listing string as an event: listed, listed again, no longer listed', () => {
-    expect(change('metadata.dangerList', null, 'Y 2026')).toBe('Listed in 2026.');
-    // The Everglades: listed 1993, removed 2007, listed again 2010.
-    expect(change('metadata.dangerList', 'Y 1993', 'Y 2010')).toBe('Listed again in 2010, after 1993 — the emergency is current.');
-    expect(change('metadata.dangerList', 'Y 2018', null)).toBe('No longer listed.');
-  });
-
-  it('warns that an inscription year does not change', () => {
+  it('reads a listing as an event: inscribed, delisted, back on the List, and warns of a start that moved', () => {
+    expect(change('heritage.listing', null, [stay(2004)])).toBe('Inscribed in 2004.');
+    // Liverpool, delisted in 2021.
+    expect(change('heritage.listing', [stay(2004)], [{ ...stay(2004, 2021), ending: 'delisted' }]))
+      .toBe('Removed from the List. Readers see it as a former World Heritage Site.');
+    expect(change('heritage.listing', [stay(2004, 2021)], [stay(2004)])).toBe('Back on the List. Readers no longer see it as former.');
     // Garamba National Park: inscribed 1980; a card proposed 2026.
-    expect(change('metadata.dateInscribed', '1980', '2026')).toBe('Inscription years do not change — check the source page.');
-    expect(meaningOf('metadata.dateInscribed').event).toBe(true);
+    expect(change('heritage.listing', [stay(1980)], [stay(2026)])).toBe('A listing year does not move. Check the source page before you publish.');
   });
 
   it('says how far and which way a pin moved, and warns only of a crossing the queue names', () => {
@@ -341,11 +381,11 @@ describe('what a change means, in one line', () => {
   });
 
   it('reads a boundary change as a factor, and a small move as a re-measurement', () => {
-    expect(change('metadata.areaHectares', 100, 250)).toBe('Boundary grew ×2.5 — an extension, or a correction.');
-    expect(change('metadata.areaHectares', 250, 100)).toBe('Boundary shrank ×2.5 — an extension, or a correction.');
-    expect(change('metadata.areaHectares', 1476300, 1476999)).toBe('Re-measured; same boundary.');
+    expect(change('heritage.area', 100, 250)).toBe('Boundary grew ×2.5. An extension, or a correction.');
+    expect(change('heritage.area', 250, 100)).toBe('Boundary shrank ×2.5. An extension, or a correction.');
+    expect(change('heritage.area', 1476300, 1476999)).toBe('Re-measured. Same boundary.');
     // Arriving: the row already says "new", and a sentence would repeat it.
-    expect(change('metadata.areaHectares', null, 3.04)).toBeNull();
+    expect(change('heritage.area', null, 3.04)).toBeNull();
   });
 
   it('reads a credit arriving as readers seeing the picture uncredited, and tells a renamed author from another file', () => {
@@ -365,8 +405,8 @@ describe('what a change means, in one line', () => {
   });
 
   it('says criteria arriving as what readers see, and a change as a likely correction', () => {
-    expect(change('metadata.criteria', null, '(i)(ii)')).toBe('Readers see no criteria for this site today.');
-    expect(change('metadata.criteria', '(i)', '(i)(ii)')).toBe('Criteria change only on extension or renomination — likely a correction.');
+    expect(change('heritage.criteria', null, ['(i)', '(ii)'])).toBe('Readers see no criteria for this site today.');
+    expect(change('heritage.criteria', ['(i)'], ['(i)', '(ii)'])).toBe('Criteria rarely change, so this is likely a correction in UNESCO’s data.');
   });
 
   it('flags a change of centuries on a work’s year, and lets a few years pass', () => {
@@ -391,18 +431,18 @@ describe('what a change means, in one line', () => {
   it('knows which facts no reader surface shows, so a card can say what publishing changes', () => {
     // Measured against the expanded row, Discover's card and its detail panel: they read
     // the date, the badge, the two links, the picture and its credit — and nothing else.
-    ['metadata.criteria', 'metadata.region', 'metadata.areaHectares', 'metadata.sitelinksCount', 'tags', 'metadata.someNewField']
+    ['heritage.criteria', 'heritage.area', 'metadata.sitelinksCount', 'tags', 'metadata.someNewField']
       .forEach(field => expect(meaningOf(field).unseen, field).toBe(true));
-    ['imageUrl', 'description', 'metadata.imageCredit', 'metadata.inDanger', 'metadata.dateInscribed', 'metadata.website']
+    ['imageUrl', 'description', 'metadata.imageCredit', 'heritage.danger', 'heritage.listing', 'metadata.website']
       .forEach(field => expect(meaningOf(field).unseen, field).toBeUndefined());
   });
 
   it('marks the facts whose change is an event in the world, and only those', () => {
-    const events = ['metadata.inDanger', 'metadata.dangerList', 'location', 'countryCodes', 'metadata.region'];
+    const events = ['heritage.danger', 'heritage.listing', 'location', 'countryCodes'];
     events.forEach(field => expect(meaningOf(field).event, field).toBe(true));
     // An item arriving is the source's own id; only one replaced by another is an event (ADR-0129).
     expect(meaningOf('metadata.wikidataQid').event).toBe('replaced');
-    ['name', 'description', 'metadata.criteria', 'metadata.imageCredit'].forEach(field => expect(meaningOf(field).event, field).toBeUndefined());
+    ['name', 'description', 'heritage.criteria', 'metadata.imageCredit'].forEach(field => expect(meaningOf(field).event, field).toBeUndefined());
   });
 });
 

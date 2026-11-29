@@ -33,6 +33,7 @@ import { CHANGE_ANSWERS, CHANGE_COLUMNS, changeAnswersLine } from './selection/a
 import type { SourceMembership } from '@tyr/shared/lifecycle';
 import { GONE_REASON_CODES } from '@tyr/shared/curationLog';
 import { ReasonMenu, type Reasoned } from '../shared/ReasonMenu';
+import { HeritageMissingAnswer } from './HeritageMissing';
 
 
 /**
@@ -43,6 +44,21 @@ import { ReasonMenu, type Reasoned } from '../shared/ReasonMenu';
  * status. Nothing here has changed what visitors see; the card is the asking.
  */
 export function MissingCard({ item, onDone }: { item: ReviewQueueItem; onDone: (message?: string, experienceId?: number) => void }) {
+  // A World Heritage Site asks whether the List removed it, and on which day (#2648).
+  if (item.listing_end_offer !== undefined) {
+    return (
+      <Card variant="outlined">
+        <CardContent>
+          <ItemHeader item={item} />
+          <HeritageMissingAnswer item={item} onDone={onDone} />
+        </CardContent>
+      </Card>
+    );
+  }
+  return <PlaceMissingCard item={item} onDone={onDone} />;
+}
+
+function PlaceMissingCard({ item, onDone }: { item: ReviewQueueItem; onDone: (message?: string, experienceId?: number) => void }) {
   const [note, setNote] = useState('');
   const decide = useMutation({
     mutationFn: (decision: { membership?: SourceMembership } | ({ gone: true } & Reasoned<typeof GONE_REASON_CODES>)) =>
@@ -135,7 +151,7 @@ export function ConflictCard({ item, onDone }: { item: ReviewQueueItem; onDone: 
   const proposed = item.proposed ?? [];
   const context = {
     proposed, inDanger: item.in_danger, dangerSince: item.danger_since, imageCredit: item.image_credit ?? null,
-    experienceId: item.id,
+    experienceId: item.id, place: { name: item.name, externalId: item.external_id },
   };
   const rows = rowsFor(proposed, context);
   // Whose edit the source is proposing over, by name. The queue selects the claimant

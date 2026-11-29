@@ -15,16 +15,17 @@ import { partGroups, rowsFor, type FactGroup } from './factRows';
 import type { HeldPart } from '../../api/reviewQueue';
 import type { ChangeContext, ProposedField } from './fieldMeaning';
 
-/** Bamiyan's held card from run 68: the flag repaired after filing, two facts arriving. */
+/** Bamiyan's held card: a stay readers already see the badge of, the criteria and a credit arriving, an article replaced. */
 const BAMIYAN = [
-  { field: 'metadata.inDanger', old: false, new: true },
+  { field: 'heritage.danger', old: null, new: [{ from: { year: 2003, month: null, day: null }, ended: false, until: null }] },
+  { field: 'heritage.criteria', old: null, new: ['(i)', '(ii)', '(iii)', '(iv)'] },
   {
     field: 'metadata',
-    old: { website: 'https://whc.unesco.org/en/list/208' },
+    old: { unescoUrl: 'https://whc.unesco.org/en/list/208', wikipediaUrl: 'https://en.wikipedia.org/wiki/Buddhas_of_Bamiyan' },
     new: {
-      website: 'https://whc.unesco.org/en/list/208',
-      criteria: '(i)(ii)(iii)(iv)',
+      unescoUrl: 'https://whc.unesco.org/en/list/208',
       imageCredit: { author: 'Graciela Gonzalez Brigas', license: '© UNESCO', detailsUrl: 'https://whc.unesco.org/en/list/208' },
+      wikipediaUrl: 'https://en.wikipedia.org/wiki/Bamyan_Valley',
     },
   },
 ];
@@ -42,15 +43,15 @@ describe('FactTable', () => {
     expect(screen.getByRole('columnheader', { name: 'readers see' })).toBeInTheDocument();
     expect(screen.getByRole('columnheader', { name: 'the run proposes' })).toBeInTheDocument();
     const rows = screen.getAllByRole('row').slice(1);
-    expect(rows).toHaveLength(3);
+    expect(rows).toHaveLength(4);
     expect(rows.map(r => within(r).getAllByRole('cell')[0].textContent)).toEqual([
-      'in dangerchanged', 'inscription criterianew', 'picture creditnew',
+      'Danger List staysnew', 'inscription criterianew', 'picture creditnew', 'Wikipediachanged',
     ]);
   });
 
   it('keeps the definition on the term, reachable by keyboard', () => {
     render(<FactTable groups={objectGroup(BAMIYAN, BAMIYAN_CONTEXT)} labels={HELD_LABELS} />);
-    const term = screen.getByLabelText('in danger — what this fact is');
+    const term = screen.getByLabelText('Danger List stays — what this fact is');
     expect(term).toHaveAttribute('tabindex', '0');
     expect(screen.queryByRole('button', { name: /what .* is/ })).not.toBeInTheDocument();
   });
@@ -58,19 +59,20 @@ describe('FactTable', () => {
   it('shows a value the way readers see it, with a dash for nothing', () => {
     render(<FactTable groups={objectGroup(BAMIYAN, BAMIYAN_CONTEXT)} labels={HELD_LABELS} />);
     const [danger, criteria] = screen.getAllByRole('row').slice(1);
-    // The badge is the badge, with its year; before it there was no badge.
+    // The badge is the badge, with its year; before it there was no stay.
     expect(within(danger).getByText('In Danger since 2003')).toBeInTheDocument();
-    expect(within(danger).getByText('no badge')).toBeInTheDocument();
+    expect(within(danger).getByText('None')).toBeInTheDocument();
     // A fact arriving has a dash where readers see nothing, and chips for the criteria.
     expect(within(criteria).getByText('—')).toBeInTheDocument();
-    expect(within(criteria).getByText('(iv)')).toBeInTheDocument();
+    expect(within(criteria).getByText('Outstanding of its type')).toBeInTheDocument();
+    expect(criteria).not.toHaveTextContent(/\([ivx]+\)/);
     expect(screen.queryByText(/false/)).not.toBeInTheDocument();
   });
 
   it('puts one sentence about this change under the proposed value, arrowed for an event', () => {
     render(<FactTable groups={objectGroup(BAMIYAN, BAMIYAN_CONTEXT)} labels={HELD_LABELS} />);
     const [danger, , credit] = screen.getAllByRole('row').slice(1);
-    expect(within(danger).getByText(/Readers already see this badge/)).toHaveTextContent(/^→/);
+    expect(within(danger).getByText(/Readers already see the In Danger badge/)).toHaveTextContent(/^→/);
     expect(within(credit).getByText('Readers see the picture uncredited today.')).toBeInTheDocument();
   });
 
@@ -89,13 +91,13 @@ describe('FactTable', () => {
     render(<FactTable groups={objectGroup(BAMIYAN, BAMIYAN_CONTEXT)} labels={{ before: 'yours', after: 'the source proposes' }} answer={answer} />);
 
     expect(screen.getByRole('columnheader', { name: 'Your answer' })).toBeInTheDocument();
-    // Two fields on the card — `metadata.inDanger` and `metadata` — so two answers, the
-    // second spanning the criteria and the credit, which are keys inside one field.
+    // Three fields on the card — the stays, the criteria and `metadata` — so three answers,
+    // the last spanning the credit and the article, which are keys inside one field.
     expect(screen.getAllByRole('button', { name: /^answer/ }).map(b => b.textContent)).toEqual([
-      'answer metadata.inDanger', 'answer metadata',
+      'answer heritage.danger', 'answer heritage.criteria', 'answer metadata',
     ]);
-    const [, criteria] = screen.getAllByRole('row').slice(1);
-    expect(within(criteria).getByRole('button', { name: 'answer metadata' }).closest('td')).toHaveAttribute('rowspan', '2');
+    const [, , credit] = screen.getAllByRole('row').slice(1);
+    expect(within(credit).getByRole('button', { name: 'answer metadata' }).closest('td')).toHaveAttribute('rowspan', '2');
   });
 
   it('gives each local name its own answer, where the whole map shared one', () => {
@@ -244,15 +246,15 @@ describe('ProposalSummary', () => {
   it('counts what the run proposes by kind and names it, before the rows', () => {
     render(<ProposalSummary lead="Run 68 proposes" rows={rowsFor(BAMIYAN, BAMIYAN_CONTEXT)} />);
     expect(screen.getByText('1 changed')).toBeInTheDocument();
-    expect(screen.getByText('in danger')).toBeInTheDocument();
-    expect(screen.getByText('2 new')).toBeInTheDocument();
-    expect(screen.getByText('inscription criteria, picture credit')).toBeInTheDocument();
+    expect(screen.getByText('Wikipedia')).toBeInTheDocument();
+    expect(screen.getByText('3 new')).toBeInTheDocument();
+    expect(screen.getByText('Danger List stays, inscription criteria, picture credit')).toBeInTheDocument();
     expect(screen.queryByText(/nothing readers see changes/)).not.toBeInTheDocument();
   });
 
   it('says nothing readers see changes only when every arriving fact is one no reader surface shows', () => {
-    // The criteria and the UNESCO region: stored, shown nowhere.
-    const unseen = [{ field: 'metadata', old: {}, new: { criteria: '(ii)(iv)', region: 'Europe and North America' } }];
+    // The criteria and the area: stored, shown nowhere (#1834).
+    const unseen = [{ field: 'heritage.criteria', old: null, new: ['(ii)', '(iv)'] }, { field: 'heritage.area', old: null, new: 136 }];
     render(<ProposalSummary lead="Run 68 proposes" rows={rowsFor(unseen, { proposed: unseen })} />);
     expect(screen.getByText('2 new')).toBeInTheDocument();
     expect(screen.getByText('· nothing readers see changes')).toBeInTheDocument();
@@ -261,7 +263,7 @@ describe('ProposalSummary', () => {
   it('does not say it when a fact readers see arrives — a credit, a picture', () => {
     // Bamiyan's own card: the criteria are unseen, but the credit goes under the picture
     // readers open. Keying the line on "everything is new" would have said it here.
-    const proposed = [BAMIYAN[1]];
+    const proposed = [BAMIYAN[1], { field: 'metadata', old: {}, new: { imageCredit: { author: 'Graciela Gonzalez Brigas', license: '© UNESCO' } } }];
     render(<ProposalSummary lead="Run 68 proposes" rows={rowsFor(proposed, { proposed })} />);
     expect(screen.getByText('2 new')).toBeInTheDocument();
     expect(screen.queryByText(/nothing readers see changes/)).not.toBeInTheDocument();

@@ -2,7 +2,7 @@
  * What each curated fact means to a person, and what it means that it changed.
  *
  * A review card must not print the changeset's own names — `countryNames`,
- * `metadata.inDanger`, `criterion_ii` — with the stored values under them, leaving the
+ * `heritage.danger`, `criterion_ii` — with the stored values under them, leaving the
  * curator to work out what any of it is. That is the wrong reader to leave it to: a
  * curator is a traveller with the right and the duty to say what the catalogue claims
  * about the world, and the row has to answer three questions before that is possible.
@@ -25,7 +25,7 @@
  */
 
 import type { ReactNode } from 'react';
-import { Chip, Link, Stack, Tooltip } from '@mui/material';
+import { Chip, Link, Stack, Typography } from '@mui/material';
 import { isEmptyValue } from '@tyr/shared/equality';
 import { placeFieldUnseen } from '@tyr/shared/placeFields';
 import {
@@ -33,7 +33,7 @@ import {
 } from '@tyr/shared/commemorates';
 import type { ImageCredit } from '../../api/experiences';
 import type { ChangedField } from '../../api/reviewQueue';
-import { parseCriteria } from '../../utils/unescoCriteria';
+import { criterionLabel } from '../../utils/unescoCriteria';
 import { inDangerLabel } from '../../utils/dangerLabel';
 import { safeHref } from '../../utils/safeHref';
 import { wikidataItemUrl } from '../../utils/wikidataLinks';
@@ -41,10 +41,13 @@ import { creators } from '../../utils/creatorList';
 import { typeVocabularyOf } from '../../utils/experienceTypes';
 import { describeProposedMove } from '../../utils/moveDescription';
 import { yearLabel } from '../../utils/yearLabel';
+import { formatApproximateDate } from '../../utils/dateFormat';
 import { extentLabel } from '../shared/ExtentLine';
 import { PictureFact } from './PictureFact';
 import { MoveFact } from './MoveFact';
 import { CheckedWebsite } from './CheckedWebsite';
+import { CriteriaChips } from './CriteriaChips';
+import { heritagePage } from './HeritageArrival';
 import { TEXT_CREDITS } from '@tyr/shared/textCredits';
 
 /** One field of a proposal, as the queue carries it: the part of its `ChangedField` a rendering reads. */
@@ -72,6 +75,8 @@ export interface ChangeContext {
   part?: boolean;
   /** The place the card is about, which the website row asks whether a site still answers (#2165). */
   experienceId?: number;
+  /** The place's name and the id its source knows it by, which a World Heritage value names its page with (#2648). */
+  place?: { name: string; externalId: string };
 }
 
 /** Which column of the table a value is rendered in: what readers see, or what is proposed. */
@@ -142,18 +147,76 @@ function areaLabel(value: unknown): string {
   return ha;
 }
 
-/** "Y 2003" as UNESCO writes a current listing: listed, since 2003. Display only. */
-function dangerListingLabel(value: unknown): string {
-  if (typeof value !== 'string' || value.trim() === '') return 'not listed';
-  const [answer, year] = value.trim().split(/\s+/);
-  if (answer.toUpperCase() !== 'Y') return value;
-  return year ? `listed since ${year}` : 'listed';
+
+/** A day of a listing or a stay, as the change record files it: a year, or its month, or its day. */
+interface FiledDay { year: number; month: number | null; day: number | null; statement?: string | null }
+/** A listing or a stay as the change record files it (`heritageWrites.ts`). */
+interface FiledPeriod { from: FiledDay | null; ended: boolean; until: FiledDay | null; ending?: string | null }
+
+/** The periods a heritage row carries; none where the value is not a list of them. */
+function periodsOf(value: unknown): FiledPeriod[] {
+  return Array.isArray(value) ? value.filter((period): period is FiledPeriod => isRecord(period) && typeof period.ended === 'boolean') : [];
 }
 
-function yesNo(value: unknown, yes: string, no: string): string {
-  if (value === true) return yes;
-  if (value === false) return no;
-  return String(value ?? '');
+/** "2004 – 21 Jul 2021": a period's two ends, an unknown one as "not known" and an open one as "Since 1987". */
+function spanLabel(period: FiledPeriod): string {
+  const from = period.from ? formatApproximateDate(period.from) : 'not known';
+  if (!period.ended) return `Since ${from}`;
+  return `${from} – ${period.until ? formatApproximateDate(period.until) : 'not known'}`;
+}
+
+/** A site's listings as a person reads them, one a line: "2004 – 21 Jul 2021, removed". */
+function listingLabel(value: unknown): ReactNode {
+  const periods = periodsOf(value);
+  if (periods.length === 0) return 'None';
+  return <Lines lines={periods.map((period) => `${spanLabel(period)}${period.ending === 'delisted' ? ', removed' : ''}`)} />;
+}
+
+/**
+ * A site's danger stays, one a line, the open one as the badge readers see. A
+ * stay with no start year borrows the stored year only on the current value,
+ * which is the stored one; the proposed value shows the year it states or none.
+ */
+function stayLabel(value: unknown, context: ChangeContext, side?: FactSide): ReactNode {
+  const periods = periodsOf(value);
+  if (periods.length === 0) return 'None';
+  const open = periods.find((stay) => !stay.ended);
+  const past = periods.filter((stay) => stay.ended).map(spanLabel);
+  return (
+    <Stack spacing={0.5} alignItems="flex-start">
+      {open && <Chip size="small" color="error" label={inDangerLabel(open.from?.year ?? (side === 'before' ? context.dangerSince ?? null : null))} />}
+      {past.length > 0 && <Lines lines={past} />}
+    </Stack>
+  );
+}
+
+/** A past stay arriving: the site's history, with the badge as readers see it either way. */
+const historySentence = (open: boolean): string => (open
+  ? 'Readers still see the In Danger badge. The stay goes into the site’s history.'
+  : 'Readers see no In Danger badge either way. The stay goes into the site’s history.');
+
+function Lines({ lines }: { lines: string[] }) {
+  return <Stack component="span" spacing={0.25}>{lines.map((line) => <span key={line}>{line}</span>)}</Stack>;
+}
+
+/**
+ * A proposed World Heritage value with the page it was read from beneath it:
+ * the Wikidata item a period's statement names, or UNESCO's page about the
+ * site (docs/tech/interface-writing.md, rule 10). Only under the proposal, and
+ * only where the card names its place.
+ */
+function withHeritageFrom(shown: ReactNode, value: unknown, context: ChangeContext, side?: FactSide): ReactNode {
+  if (side !== 'after' || !context.place) return shown;
+  const page = heritagePage(context.place, periodsOf(value));
+  const href = safeHref(page.href);
+  return (
+    <Stack spacing={0.5} alignItems="flex-start">
+      {shown}
+      {href
+        ? <Link href={href} target="_blank" rel="noopener noreferrer" variant="caption">From {page.label}</Link>
+        : <Typography variant="caption" color="text.secondary">From {page.label}</Typography>}
+    </Stack>
+  );
 }
 
 function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
@@ -183,8 +246,7 @@ function websiteLabel(value: unknown, context: ChangeContext): ReactNode {
  *
  * The credit row beside the picture, where the run filed one — its `old` is the
  * photographer readers see today and its `new` the proposed picture's. A card filed
- * before ADR-0039 carries the credit inside a whole `metadata` row, and is read the way
- * `listedSince` reads the danger listing out of one.
+ * before ADR-0039 carries the credit inside a whole `metadata` row, and is read out of it.
  *
  * Where no credit row was filed, the column readers see is credited to the card's own
  * stored credit, and the proposed picture to nobody. The absence of a row is not
@@ -215,63 +277,6 @@ function creditFor(context: ChangeContext, side: FactSide): ImageCredit | null {
 function pictureFact(value: unknown, context: ChangeContext, side?: FactSide): ReactNode {
   if (typeof value !== 'string' || !side) return urlLabel(value);
   return <PictureFact url={value} credit={creditFor(context, side)} side={side} experienceId={context.experienceId} />;
-}
-
-/**
- * Each criterion as a chip with its meaning one hover away — the numerals are the claim,
- * the meanings are what to look for once there.
- */
-function CriteriaChips({ text }: { text: string }) {
-  const criteria = parseCriteria(text);
-  if (criteria.length === 0) return <>{text}</>;
-  return (
-    <Stack direction="row" spacing={0.5} useFlexGap flexWrap="wrap" component="span">
-      {criteria.map(criterion => (
-        <Tooltip
-          key={criterion.numeral}
-          title={criterion.meaning ?? 'not one of the ten criteria the Guidelines name'}
-          arrow
-        >
-          <Chip size="small" variant="outlined" label={`(${criterion.numeral})`} sx={{ cursor: 'help' }} />
-        </Tooltip>
-      ))}
-    </Stack>
-  );
-}
-
-/** The four-digit year in a listing string — "Y 2003" — or nothing. Display only. */
-function listingYear(value: unknown): number | null {
-  const match = typeof value === 'string' ? /\b(\d{4})\b/.exec(value) : null;
-  return match ? Number(match[1]) : null;
-}
-
-/**
- * Since when the site is listed, from wherever the card carries it.
- *
- * The object's own `danger_since` is nulled with the flag: `withDangerFields` dates a
- * listing only on a row whose flag is true, so on the one card where the year is most of
- * the fact — a site the Committee has just listed, flag false and about to be true — the
- * object says nothing. The proposal does: a new listing changes `dangerList` with the
- * flag, so the year sits in the card's own `metadata` row (Bamiyan's card carries
- * `"Y 2003"` there), or in a `metadata.dangerList` row of its own.
- */
-function listedSince(context: ChangeContext): number | null {
-  if (context.dangerSince) return context.dangerSince;
-  for (const proposal of context.proposed) {
-    let listing: unknown;
-    if (proposal.field === 'metadata.dangerList') listing = proposal.new;
-    else if (proposal.field === 'metadata' && isRecord(proposal.new)) listing = proposal.new.dangerList;
-    const year = listingYear(listing);
-    if (year) return year;
-  }
-  return null;
-}
-
-/** The In Danger badge as readers see it — the same words, the same colour. */
-function dangerBadge(value: unknown, context: ChangeContext): ReactNode {
-  if (value === true) return <Chip size="small" color="error" label={inDangerLabel(listedSince(context))} />;
-  if (value === false) return 'no badge';
-  return String(value ?? '');
 }
 
 function creditText(value: unknown): ReactNode {
@@ -380,10 +385,10 @@ function coordinateLabel(value: unknown): string {
   return `${value.lat.toFixed(4)}, ${value.lon.toFixed(4)}`;
 }
 
-/** `criterion_ii` → "criterion (ii)", `in_danger` → "in danger"; the rest as words. */
+/** `criterion_ii` → "Exchange of influences" (a criterion is never shown by its numeral), `in_danger` → "in danger"; the rest as words. */
 export function tagLabel(tag: string): string {
   const criterion = /^criterion_([ivx]+)$/.exec(tag);
-  if (criterion) return `criterion (${criterion[1]})`;
+  if (criterion) return criterionLabel(criterion[1]);
   return tag.replace(/_/g, ' ');
 }
 
@@ -542,95 +547,73 @@ const MEANINGS: Record<string, FieldMeaning> = {
     whenItChanges: 'Each name that moved has its own row; the ones that did not are not shown.',
   },
 
-  // UNESCO World Heritage Sites
-  'metadata.dateInscribed': {
-    label: 'inscribed',
-    what: 'The year the World Heritage Committee inscribed the property on the List — how long it has carried the title.',
-    whenItChanges: 'An inscription year does not change; extensions keep the original. A different year is a correction in the source, or this row matched to a different property. Open the source page and check the year there before publishing.',
+  // UNESCO World Heritage Sites (#2648): what the List says of a site, on its membership.
+  // Each value is named with the page it was read from (`heritageFrom`).
+  'heritage.listing': {
+    label: 'on the List',
+    what: 'The years the site was on the World Heritage List.',
+    whenItChanges: 'The start never moves. An end comes only when the Committee removes it.',
+    render: (value, context, side) => withHeritageFrom(listingLabel(value), value, context, side),
     event: true,
-    describeChange: () => 'Inscription years do not change — check the source page.',
+    describeChange: (before, after) => {
+      const was = periodsOf(before); const now = periodsOf(after);
+      const wasStart = was[0]?.from?.year; const nowStart = now[0]?.from?.year;
+      if (was.length > 0 && wasStart !== undefined && nowStart !== undefined && wasStart !== nowStart) {
+        return 'A listing year does not move. Check the source page before you publish.';
+      }
+      if (was.at(-1)?.ended && now.at(-1) && !now.at(-1)?.ended) return 'Back on the List. Readers no longer see it as former.';
+      if (now.at(-1)?.ended && !was.at(-1)?.ended) return 'Removed from the List. Readers see it as a former World Heritage Site.';
+      return was.length === 0 && nowStart !== undefined ? `Inscribed in ${yearLabel(nowStart)}.` : null;
+    },
   },
-  'metadata.inDanger': {
-    label: 'in danger',
-    what: 'Whether the site is on the List of World Heritage in Danger: the Committee’s warning that what earned the inscription is under serious threat — armed conflict, disaster, unchecked development, tourism pressure. On the ground it often means damage already done, or access restricted.',
-    whenItChanges: 'The Committee adds and removes sites once a year, at its session. A yes puts the In Danger badge on the site for readers; a no takes it off.',
-    render: dangerBadge,
+  'heritage.danger': {
+    label: 'Danger List stays',
+    what: 'When the site was on the List of World Heritage in Danger.',
+    whenItChanges: 'A stay still open puts the In Danger badge on the site.',
+    render: (value, context, side) => withHeritageFrom(stayLabel(value, context, side), value, context, side),
     event: true,
     describeChange: (before, after, context) => {
-      if (after === true && before !== true) {
+      const wasOpen = periodsOf(before).some((stay) => !stay.ended);
+      const open = periodsOf(after).find((stay) => !stay.ended);
+      if (open && !wasOpen) {
         // What readers see is a claim about the object, made only where the card
         // carries it: every queue kind does, through `withDangerFields`, but a
         // context built without it must not turn "unknown" into "no badge".
-        if (context.inDanger === true) {
-          return 'Readers already see this badge — the flag was repaired after the card was filed; publishing changes nothing here.';
-        }
-        const year = listedSince(context);
+        if (context.inDanger === true) return 'Readers already see the In Danger badge. Publishing changes nothing here.';
+        const year = open.from?.year ?? null;
         if (context.inDanger === false) {
-          const since = year ? `Listed since ${year} — r` : 'R';
-          return `${since}eaders see no badge today; publishing adds it.`;
+          return year ? `In danger since ${year}. Publishing adds the In Danger badge.` : 'Publishing adds the In Danger badge.';
         }
-        return year ? `Listed since ${year}.` : 'The source now lists this site as in danger.';
+        return year ? `In danger since ${year}.` : 'UNESCO’s list now names it as in danger.';
       }
-      if (after === false && before === true) return 'Taken off the danger list — publishing removes the badge.';
-      return null;
+      if (wasOpen && !open) return 'Off the Danger List. Publishing takes the In Danger badge away.';
+      return periodsOf(after).length > periodsOf(before).length ? historySentence(open !== undefined) : null;
     },
   },
-  'metadata.dangerList': {
-    label: 'danger listing',
-    what: 'The dated record of the listing as UNESCO publishes it — “Y 2003” is listed, since 2003. Emptied when the site comes off the list.',
-    whenItChanges: 'A year appearing is a new listing; a year moving is a re-listing after an earlier removal — the emergency is current, not historical.',
-    render: dangerListingLabel,
-    event: true,
-    describeChange: (before, after) => {
-      const year = (v: unknown) => (typeof v === 'string' ? /\b(\d{4})\b/.exec(v)?.[1] ?? null : null);
-      const was = year(before); const now = year(after);
-      if (!was && now) return `Listed in ${now}.`;
-      if (was && now && was !== now) return `Listed again in ${now}, after ${was} — the emergency is current.`;
-      if (was && isAbsent(after)) return 'No longer listed.';
-      return null;
-    },
-  },
-  'metadata.criteria': {
+  'heritage.criteria': {
     label: 'inscription criteria',
-    what: 'Which of UNESCO’s ten selection criteria the site meets — the reason it is on the List, and what to look for there. (i)–(vi) are cultural, (vii)–(x) natural; a site meeting both is “mixed”.',
-    whenItChanges: 'Criteria are fixed at inscription and change only when a property is extended or renominated, which is rare. A change is usually the source filling in or correcting the field.',
-    render: value => (typeof value === 'string' ? <CriteriaChips text={value} /> : String(value ?? '')),
+    what: 'Why UNESCO listed the site: six cultural reasons, four natural.',
+    whenItChanges: 'Criteria change only when a site is extended or renominated.',
+    render: (value, context, side) => withHeritageFrom(
+      Array.isArray(value) ? <CriteriaChips criteria={value.map(String)} /> : String(value ?? ''), null, context, side,
+    ),
     describeChange: (before) => (isAbsent(before)
       ? 'Readers see no criteria for this site today.'
-      : 'Criteria change only on extension or renomination — likely a correction.'),
+      : 'Criteria rarely change, so this is likely a correction in UNESCO’s data.'),
   },
-  'metadata.region': {
-    label: 'UNESCO region',
-    what: 'UNESCO’s own grouping of States Parties into five regions, used for its statistics — not geography: Türkiye, Israel and Russia sit in “Europe and North America”.',
-    whenItChanges: 'Countries do not move between regions. A different region almost certainly means a wrong match — check the country and the pin.',
-    event: true,
-    describeChange: () => 'Countries do not move between regions — likely a wrong match; check the pin.',
-  },
-  'metadata.areaHectares': {
+  'heritage.area': {
     label: 'area',
-    what: 'The area of the inscribed property — the core zone, not the buffer zone. From 75 m² for the Rietveld Schröder House to 1.66 million km² of Southern Ocean for the French Austral Lands: whether this is an afternoon or an expedition.',
-    whenItChanges: 'A jump is a boundary change the Committee approved, or a correction; a small move is a re-measurement. Readers do not see this number today.',
-    render: areaLabel,
+    what: 'The listed site in hectares, without its buffer zone.',
+    whenItChanges: 'A jump is a new boundary or a correction. Readers don’t see the area.',
+    render: (value, context, side) => withHeritageFrom(areaLabel(value), null, context, side),
     describeChange: (before, after) => {
       if (typeof before !== 'number' || typeof after !== 'number' || before <= 0) return null;
       const ratio = after / before;
       if (ratio >= 1.5 || ratio <= 1 / 1.5) {
         const factor = ratio >= 1 ? ratio : 1 / ratio;
-        return `Boundary ${ratio >= 1 ? 'grew' : 'shrank'} ×${number.format(factor)} — an extension, or a correction.`;
+        return `Boundary ${ratio >= 1 ? 'grew' : 'shrank'} ×${number.format(factor)}. An extension, or a correction.`;
       }
-      return 'Re-measured; same boundary.';
-    },
-  },
-  'metadata.transboundary': {
-    label: 'transboundary',
-    what: 'The property straddles more than one country. Visiting one country’s part is not visiting the property — the Struve Geodetic Arc runs through ten.',
-    whenItChanges: 'Newly transboundary means the property was extended into another country; otherwise a correction. Check the countries listed on the object.',
-    render: value => yesNo(value, 'yes — shared between countries', 'no — within one country'),
-    event: true,
-    describeChange: (before, after) => {
-      if (after === true && before !== true) return 'Now shared between countries — check the countries listed.';
-      if (after === false && before === true) return 'No longer shared between countries.';
-      return null;
+      return 'Re-measured. Same boundary.';
     },
   },
   'metadata.website': {
