@@ -50,7 +50,7 @@ const BEFORE_SNAPSHOT: ExperienceSnapshot = {
   countryCodes: ['FR'],
   countryNames: ['France'],
   imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/Old.jpg',
-  metadata: { inDanger: false, dateInscribed: '1979', visitors: 100 },
+  metadata: { website: 'https://old.example', wikipediaUrl: 'https://en.wikipedia.org/wiki/Old', visitors: 100 },
 };
 
 const CHANGED_SNAPSHOT: ExperienceSnapshot = {
@@ -65,7 +65,7 @@ const CHANGED_SNAPSHOT: ExperienceSnapshot = {
   countryCodes: ['FR', 'BE'],
   countryNames: ['France', 'Belgium'],
   imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/New.jpg',
-  metadata: { inDanger: true, dateInscribed: '1980', visitors: 250 },
+  metadata: { website: 'https://new.example', wikipediaUrl: 'https://en.wikipedia.org/wiki/New', visitors: 250 },
 };
 
 import {
@@ -353,7 +353,7 @@ describe('publishing a held proposal', () => {
     // by name, which is also the direction that catches a key the differ can
     // propose and the writer cannot apply.
     expect(names).toEqual(expect.arrayContaining(
-      ['metadata.inDanger', 'metadata.dateInscribed', 'metadata.visitors']));
+      ['metadata.website', 'metadata.wikipediaUrl', 'metadata.visitors']));
     expect(names).not.toContain('metadata');
     // And the local names one language at a time, for the same reason (#728) —
     // `fr` arriving beside a corrected `en`, which is the pair a curator has to

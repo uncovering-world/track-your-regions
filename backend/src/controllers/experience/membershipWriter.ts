@@ -32,8 +32,10 @@ import { CURATOR_REFUSAL_REASON } from '@tyr/shared/lifecycle';
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import {
-  CURATOR_SOURCE_ID, MEMBERSHIPS, componentRecordSql, membershipAdmittedSql, partRecordSql, partRecordUnreadSql,
+  CURATOR_SOURCE_ID, MEMBERSHIPS, componentRecordSql, keptAsFormerSql, membershipAdmittedSql, partRecordSql, partRecordUnreadSql,
 } from '../../db/membership.js';
+import { closeListing, reopenListing } from '../../db/heritageWriter.js';
+import type { SourcedDate } from '../../db/placePeriodsWriter.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 import { CLEAR_ICONIC } from '../../services/sync/admission.js';
 import { heldFieldExistsSql, heldPartExistsSql } from './waitingCounts.js';
@@ -416,12 +418,39 @@ export async function setListingVerdict(
   client: PoolClient,
   lock: LockedExperience,
   sourceMembership: string,
+  by: ListingVerdictBy,
 ): Promise<void> {
-  await client.query(`
-    UPDATE ${MEMBERSHIPS}
-    SET source_membership = $2, missing_since = NULL, updated_at = NOW()
-    WHERE experience_id = $1 AND (NOT $3 OR source_membership = 'present')
+  const answered = await client.query<{ id: number; kept: boolean }>(`
+    UPDATE ${MEMBERSHIPS} m
+    SET source_membership = CASE WHEN ${keptAsFormerSql('m')} THEN m.source_membership ELSE $2 END,
+        missing_since = NULL, updated_at = NOW()
+    WHERE m.experience_id = $1 AND (NOT $3 OR m.source_membership = 'present')
+    RETURNING m.id, ${keptAsFormerSql('m')} AS kept
   `, [lock.id, sourceMembership, sourceMembership === 'present']);
+  await answerKeptListings(client, lock, answered.rows.filter((row) => row.kept).map((row) => row.id), sourceMembership, by);
+}
+
+/** Who answered a listing, and the day a list kept outside the catalogue ended it, where they gave one. */
+export interface ListingVerdictBy {
+  curatorId: number;
+  /** The day the listing ended, with a former: Wikidata's or the curator's own; null where it is not known. */
+  listingEnd?: SourcedDate | null;
+}
+
+/**
+ * The verdict on a membership of a kind whose list is kept outside the
+ * catalogue, written as its listing rather than as its `source_membership`,
+ * which the schema derives from it (ADR-0217 decision 4): `former` ends the
+ * open listing on the day the curator chose, delisted (Liverpool, 21 July
+ * 2021); `present`, a false alarm on a site judged former, opens it again.
+ */
+async function answerKeptListings(
+  client: PoolClient, lock: LockedExperience, recordIds: readonly number[], sourceMembership: string, by: ListingVerdictBy,
+): Promise<void> {
+  for (const recordId of recordIds) {
+    if (sourceMembership === 'former') await closeListing(client, lock, recordId, by.listingEnd ?? null, by.curatorId);
+    else await reopenListing(client, lock, recordId, by.curatorId);
+  }
 }
 
 /**
@@ -438,14 +467,17 @@ export async function setMembershipListingVerdict(
   lock: LockedExperience,
   membershipId: number,
   sourceMembership: string,
+  by: ListingVerdictBy,
 ): Promise<void> {
-  await client.query(`
-    UPDATE ${MEMBERSHIPS}
-    SET source_membership = $2,
-        missing_since = CASE WHEN $4 THEN NULL ELSE missing_since END,
+  const answered = await client.query<{ kept: boolean }>(`
+    UPDATE ${MEMBERSHIPS} m
+    SET source_membership = CASE WHEN ${keptAsFormerSql('m')} THEN m.source_membership ELSE $2 END,
+        missing_since = CASE WHEN $4 THEN NULL ELSE m.missing_since END,
         updated_at = NOW()
-    WHERE id = $1 AND experience_id = $3
+    WHERE m.id = $1 AND m.experience_id = $3
+    RETURNING ${keptAsFormerSql('m')} AS kept
   `, [membershipId, sourceMembership, lock.id, sourceMembership === 'present']);
+  if (answered.rows[0]?.kept) await answerKeptListings(client, lock, [membershipId], sourceMembership, by);
 }
 
 /**
@@ -717,24 +749,6 @@ export async function publishTypeOnMembership(
   await client.query(
     `UPDATE ${MEMBERSHIPS} SET type = $3, updated_at = NOW() WHERE id = $2 AND experience_id = $1`,
     [lock.id, membershipId, type],
-  );
-}
-
-/**
- * A held proposal's facts of the kind, published onto the membership being
- * published (ADR-0153, #2068), for the reason the type is: the run whose
- * proposal it was is that membership's source.
- */
-export async function publishFactsOnMembership(
-  client: PoolClient,
-  lock: LockedExperience,
-  membershipId: number,
-  held: { value: Record<string, unknown> } | undefined,
-): Promise<void> {
-  if (!held) return;
-  await client.query(
-    `UPDATE ${MEMBERSHIPS} SET facts = $3::jsonb, updated_at = NOW() WHERE id = $2 AND experience_id = $1`,
-    [lock.id, membershipId, JSON.stringify(held.value)],
   );
 }
 

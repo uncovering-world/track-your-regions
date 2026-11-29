@@ -177,13 +177,45 @@ describe('setExperienceState', () => {
     // every membership of the place; the place's own copy follows from them.
     const update = queries.find(q => q.sql.includes('UPDATE source_records'));
     expect(update?.sql).toContain('missing_since = NULL');
-    expect(update?.sql).toContain('WHERE experience_id = $1');
+    expect(update?.sql).toContain('WHERE m.experience_id = $1');
     // A false alarm leaves a kind a curator already answered former alone (#1264).
     expect(update?.params).toEqual([5, 'present', true]);
-    expect(update?.sql).toContain("NOT $3 OR source_membership = 'present'");
+    expect(update?.sql).toContain("NOT $3 OR m.source_membership = 'present'");
+    // And a kind whose list is kept outside the catalogue answers through its
+    // listings, which the schema derives the column from (#2648).
+    expect(update?.sql).toContain('THEN m.source_membership ELSE $2 END');
     // The place's flag follows from its memberships, and a false alarm moves no standing period.
     expect(queries.some(q => q.sql.includes('UPDATE experiences'))).toBe(false);
     expect(queries.some(q => q.sql.includes('INSERT INTO place_periods'))).toBe(false);
+  });
+
+  it('ends a World Heritage listing on the day the curator chose, rather than writing the column', async () => {
+    // Liverpool – Maritime Mercantile City, delisted on 21 July 2021: the card
+    // offers Wikidata's day, and the former writes the listing the schema
+    // derives `source_membership` from (#2648).
+    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 5, source_id: 1, source_membership: 'present', gone: false }] });
+    const { client, queries } = makeClient();
+    const answered = client.query.getMockImplementation()!;
+    client.query.mockImplementation(async (sql: string, params?: unknown[]) => (
+      sql.includes('UPDATE source_records m') ? (queries.push({ sql, params: params ?? [] }), { rows: [{ id: 31, kept: true }] }) : answered(sql, params)
+    ));
+    mockedConnect.mockResolvedValue(client);
+
+    await answerRoute(postState, { user: ADMIN, params: { id: '5' }, body: {
+      membership: 'former', listingEnded: { year: 2021, month: 7, day: 21 },
+      expected: { membership: 'present', gone: false, flagged: true },
+    } } as never, makeRes() as never);
+
+    const listing = queries.find(q => q.sql.includes('INSERT INTO record_listings'));
+    const [row] = JSON.parse(String(listing?.params[1]));
+    expect(listing?.params[0]).toBe(31);
+    expect(row).toMatchObject({ ended: true, until_year: 2021, until_month: 7, until_day: 21, ending: 'delisted', decided_by: 1 });
+  });
+
+  it('refuses a listing end without a former', async () => {
+    await expect(answerRoute(postState, { user: ADMIN, params: { id: '5' }, body: {
+      membership: 'present', listingEnded: null, expected: { membership: 'present', gone: false, flagged: true },
+    } } as never, makeRes() as never)).rejects.toThrow('A listing ends only with a former verdict');
   });
 
   it('records both decisions when one call carries both axes', async () => {

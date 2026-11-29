@@ -30,7 +30,7 @@ import { contentsReached, publishContents, placeAfterRelease } from './publishCo
 import { placementReport } from './placementReport.js';
 import { answerAdmissionOnMembership, setListingVerdict } from './membershipWriter.js';
 import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
-import { answerKindListingUnderLock } from './kindListingController.js';
+import { answerKindListingUnderLock, sourcedDay, type ListingDay } from './kindListingController.js';
 import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
 import { placeGoneUnderLock, setPlaceGone } from '../../db/placePeriodsWriter.js';
 import { logCurationAct, membershipRead } from '../../db/curationLogWriter.js';
@@ -56,6 +56,8 @@ export interface StateAnswer {
   expected: { membership: Membership; gone: boolean; flagged: boolean };
   /** One kind whose source stopped listing the place (#1264); the place as a whole where absent. */
   membershipId?: number;
+  /** With a former on a kind whose list is kept outside the catalogue: the day its listing ended, null where not known. */
+  listingEnded?: ListingDay | null;
 }
 
 /**
@@ -252,7 +254,7 @@ export async function answerStateUnderLock(
     if (goneMoves) {
       await setPlaceGone(client, locked.lock, nextGone, userId);
     }
-    await setListingVerdict(client, locked.lock, nextMembership);
+    await setListingVerdict(client, locked.lock, nextMembership, { curatorId: userId, listingEnd: sourcedDay(answer.listingEnded) });
 
     // A verdict on the place as a whole: about no one membership.
     for (const action of actions) {
