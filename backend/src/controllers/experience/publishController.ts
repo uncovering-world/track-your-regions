@@ -54,8 +54,9 @@ import { lockExperience, updateExperienceColumns, type LockedExperience, type Un
 import { lockWorksToPublish, type WorksToPublish } from './workWriter.js';
 import { logCurationAct, membershipRead } from '../../db/curationLogWriter.js';
 import {
-  clearAnsweredHeldPointers, publishFactsOnMembership, publishMembership, publishTypeOnMembership,
+  clearAnsweredHeldPointers, publishMembership, publishTypeOnMembership,
 } from './membershipWriter.js';
+import { publishHeritage } from '../../services/sync/heritageWrites.js';
 import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
 
 /**
@@ -562,7 +563,7 @@ export async function publishUnderLock(
       // none.
       `SELECT e.curated_fields, e.metadata, e.name_local, e.image_url, ${shownByPartsSql('e')} AS shown_by_parts,
               m.id AS membership_id, m.kind_id, m.first_seen_sync_log_id,
-              m.curation_state, m.admission, m.facts AS membership_facts,
+              m.curation_state, m.admission,
               m.pending_change_sync_log_id, m.curated_fields ? 'type' AS type_claimed
          FROM experiences e
          LEFT JOIN ${MEMBERSHIPS} m ON m.id = ${membershipToAnswerSql('e.id', 'waiting', '$2::int')}
@@ -655,7 +656,7 @@ export async function publishUnderLock(
       // `write.params` binds the id as `$1`; the writer binds it itself.
       await updateExperienceColumns(client, locked.lock, write.assignments, write.params.slice(1));
       await publishTypeOnMembership(client, locked.lock, membershipId, write.membershipType);
-      await publishFactsOnMembership(client, locked.lock, membershipId, write.membershipFacts);
+      await publishHeritage(client, locked.lock, membershipId, write.heritage);
       await publishMembership(client, locked.lock, membershipId, publicationAssignments(before, heldLeftOpen));
 
       // The parts, after the object and in the same transaction: a held

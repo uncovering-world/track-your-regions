@@ -21,6 +21,8 @@ import {
 } from '../../services/sync/changeSet.js';
 import { KIND_FACT_KEYS, isKindFact } from '../../services/sync/kindFacts.js';
 import type { ContentsByKind } from '../../services/sync/types.js';
+import { isHeritageField } from '../../services/sync/heritageWrites.js';
+import type { HeritageField } from '@tyr/shared/heritage';
 import {
   answeredHeldRows, heldRowKey, type HeldAnswer, type HeldRowRef,
 } from './heldDecisions.js';
@@ -44,11 +46,11 @@ export interface ProposedField {
  * Does this field share the `metadata` column with the rest of its family?
  *
  * Every `metadata.<key>` does, and since ADR-0039 that is every key a source can
- * name — `metadata.criteria`, `metadata.imageCredit`, whatever a portal invents
+ * name — `metadata.imageCredit`, `metadata.website`, whatever a portal invents
  * next — plus the bare `metadata` a card filed earlier still carries. The test
  * is the prefix, deliberately, and not a lookup in `CURATED_KEY_BY_FIELD`: that
  * map answers a different question (which claim protects a field) and names only
- * three of these, so a reader checking `metadata.criteria` against it would find
+ * three of these, so a reader checking `metadata.website` against it would find
  * nothing and conclude the field goes looking for a column of its own.
  *
  * None of them can be written by assignment one at a time — they are one jsonb
@@ -459,20 +461,6 @@ export function isKindFactField(field: string): boolean {
 }
 
 /**
- * The facts to store on the membership being published, or null when the
- * proposal says nothing about them (ADR-0153, #2068). A held fact is a shown
- * one, the danger flag or the inscription year: its entry decides its own key
- * over the facts the membership holds, as a metadata entry does over the
- * place's metadata. A catch-all `metadata` entry filed before ADR-0039 carries
- * none to the membership; the run writes the rest on its next pass.
- */
-function nextFacts(stored: unknown, published: ProposedField[]): Record<string, unknown> | null {
-  const entries = published.filter(field => isKindFactField(field.field));
-  if (entries.length === 0) return null;
-  return mergedFromEntries((stored ?? {}) as Record<string, unknown>, entries, 'metadata', METADATA_CLAIM_PREFIX);
-}
-
-/**
  * The local names to store, or null when the proposal says nothing about them.
  *
  * The second column no single entry describes (#728). A run records each
@@ -522,10 +510,10 @@ export interface HeldFieldWrites {
    */
   membershipType?: { value: unknown };
   /**
-   * The membership's facts, where this call publishes one of them (`nextFacts`):
-   * a kind's own fact lives on its membership (ADR-0153).
+   * What the list says of a World Heritage Site, where this call publishes it:
+   * written on the membership being published (`publishHeritage`, #2648).
    */
-  membershipFacts?: { value: Record<string, unknown> };
+  heritage?: Array<{ field: HeritageField; value: unknown }>;
   /** `$1` is the experience id; the rest is whatever the assignments bound. */
   params: unknown[];
   applied: string[];
@@ -619,6 +607,11 @@ function writeOneHeld(
     writes.applied.push(field.field);
     return;
   }
+  if (isHeritageField(field.field)) {
+    writes.heritage = [...writes.heritage ?? [], { field: field.field, value: field.new ?? null }];
+    writes.applied.push(field.field);
+    return;
+  }
   if (releasedOnTheWhole(field.field, before.shown_by_parts)) {
     writes.released.push(field.field);
     return;
@@ -636,7 +629,6 @@ export interface HeldBefore {
   metadata?: unknown;
   image_url?: unknown;
   name_local?: unknown;
-  membership_facts?: unknown;
   /** Whether the place is shown by its parts (`shownByPartsSql`, ADR-0218). */
   shown_by_parts?: unknown;
 }
@@ -758,11 +750,6 @@ export async function heldFieldWrites(
     writes.assignments.push(`metadata = ${bind(JSON.stringify(metadata))}::jsonb`);
     writes.applied.push(...writable.filter(field => isMetadataField(field.field) && !isKindFactField(field.field))
       .map(f => f.field));
-  }
-  const facts = nextFacts(before.membership_facts, writable);
-  if (facts !== null) {
-    writes.membershipFacts = { value: facts };
-    writes.applied.push(...writable.filter(field => isKindFactField(field.field)).map(f => f.field));
   }
   // The other column an entry cannot assign (#728). Unlike metadata's, this one
   // is decided by its entries alone, so an empty selection leaves it alone —

@@ -85,38 +85,31 @@ describe('the metadata column, which no single entry describes', () => {
     return JSON.parse(String(update.params[index]));
   };
 
-  /** The facts this call wrote onto the run's membership. */
-  const facts = (queries: Array<{ sql: string; params: unknown[] }>) =>
-    JSON.parse(String(only(queries, 'SET facts = ').params[2]));
-
-  it('answers one metadata key and leaves the catch-all open', async () => {
+  it('answers a site\'s danger stays alone and leaves the catch-all open (#2648)', async () => {
     grantScope();
-    // Bamiyan's real card: run 68 holds `metadata.inDanger` on its own row and
-    // the criteria and the picture credit inside the catch-all, so the table
-    // draws two answer cells and a curator can take the flag alone. The flag is
-    // the World Heritage membership's (#2068), so it lands among its facts.
+    // Bamiyan's card under a gated source: the run holds a stay from 2003 on
+    // its own row and the picture credit inside the catch-all, so the table
+    // draws two answer cells and a curator can take the stay alone. The stays
+    // are the World Heritage membership's, written to its own table.
+    const stay = { from: { year: 2003, month: null, day: null }, ended: false, until: null };
     const { client, queries } = makeClient({
-      row: {
-        curation_state: 'auto', pending_change_sync_log_id: 53,
-        metadata: { unescoUrl: U1 },
-        membership_facts: { inDanger: false, criteria: '(i)' },
-      },
+      row: { curation_state: 'auto', pending_change_sync_log_id: 53, metadata: { unescoUrl: U1 } },
       proposal: [
-        { field: 'metadata.inDanger', old: false, new: true, held: true },
-        { field: 'metadata', old: { criteria: '(i)' }, new: { criteria: '(i)(ii)(iii)(iv)' }, held: true },
+        { field: 'heritage.danger', old: null, new: [stay], held: true },
+        { field: 'metadata', old: { wikipediaUrl: null }, new: { wikipediaUrl: 'https://en.wikipedia.org/wiki/Bamiyan' }, held: true },
       ],
     });
 
-    const res = await publish({ heldFields: ['metadata.inDanger'], expectedSyncLogId: 53 }, client);
+    const res = await publish({ heldFields: ['heritage.danger'], expectedSyncLogId: 53 }, client);
 
-    // The key this call names, and the catch-all's own keys left exactly as the
-    // membership holds them — `nextFacts` sees no catch-all entry, so it starts
-    // from what is stored rather than from what the run proposed for the rest.
-    expect(facts(queries)).toEqual({ inDanger: true, criteria: '(i)' });
+    // The stay, as UNESCO's run would have written it, onto the membership published.
+    const written = only(queries, 'INSERT INTO record_danger_periods');
+    expect(written.params[0]).toBe(77);
+    expect(JSON.parse(String(written.params[1]))).toEqual([expect.objectContaining({ from_year: 2003, ended: false, source_id: 1 })]);
     // And nothing of the place's: its own metadata is not written at all.
     expect(queries.some(q => q.sql.includes('UPDATE experiences') && /metadata = \$/.test(q.sql))).toBe(false);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
-      appliedFields: ['metadata.inDanger'], heldLeftOpen: 1,
+      appliedFields: ['heritage.danger'], heldLeftOpen: 1,
     }));
     expect(none(queries, 'pending_change_sync_log_id = NULL')).toBe(true);
   });
@@ -424,23 +417,24 @@ describe('the metadata column, which no single entry describes', () => {
     expect(written(queries)).toEqual({ a: 1 });
   });
 
-  it('leaves the danger flag, which is its membership\'s, out of a catch-all', async () => {
+  it('writes nothing of a site\'s inscription from a catch-all', async () => {
     grantScope();
     const { client, queries } = makeClient({
       row: {
         curation_state: 'auto', pending_change_sync_log_id: 53,
-        metadata: { a: 1 }, membership_facts: { inDanger: true },
+        metadata: { a: 1 },
       },
       proposal: [{ field: 'metadata', old: { a: 1 }, new: { a: 2 }, held: true }],
     });
 
     await publish({ expectedSyncLogId: 53 }, client);
 
-    // The catch-all speaks for the place's own keys only: a UNESCO site's
-    // danger listing is on its World Heritage membership (#2068), which a
+    // The catch-all speaks for the place's own keys only: what the List says
+    // of a UNESCO site is on its World Heritage membership (#2648), which a
     // catch-all card never writes.
     expect(written(queries)).toEqual({ a: 2 });
-    expect(none(queries, 'SET facts = ')).toBe(true);
+    expect(none(queries, 'record_danger_periods')).toBe(true);
+    expect(none(queries, 'record_listings')).toBe(true);
   });
 
   it('gives a per-key claim back to the curator', async () => {
@@ -465,21 +459,21 @@ describe('the metadata column, which no single entry describes', () => {
       proposal: proposal as never,
     });
 
-    it('skips a major key a curator claimed after the run, under its own name', async () => {
+    it('skips a key a curator claimed after the run, under its own name', async () => {
       grantScope();
       // A claim on a metadata key names the key (ADR-0077 decision 3), so the
       // skip list reaches it through `claimKeyFor` like any other claim, and
-      // publishing reports the danger flag as the curator's rather than
+      // publishing reports the site's page as the curator's rather than
       // applying the source's over it.
       const { client } = perKey(
-        { membership_facts: { inDanger: true }, curated_fields: ['metadata.inDanger'] },
-        [{ field: 'metadata.inDanger', old: true, new: false, held: true }],
+        { metadata: { unescoUrl: U1 }, curated_fields: ['metadata.unescoUrl'] },
+        [{ field: 'metadata.unescoUrl', old: U1, new: 'https://whc.unesco.org/en/list/208/gallery', held: true }],
       );
 
       const res = await publish({ expectedSyncLogId: 53 }, client);
 
       expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
-        claimedFieldsSkipped: ['metadata.inDanger'], appliedFields: [],
+        claimedFieldsSkipped: ['metadata.unescoUrl'], appliedFields: [],
       }));
     });
 

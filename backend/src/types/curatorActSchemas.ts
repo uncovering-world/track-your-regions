@@ -20,6 +20,7 @@ import {
   SOURCE_ANSWER_REASON_CODES, STANDS_REASON_CODES, type CurationReasonCode,
 } from '@tyr/shared/curationLog';
 import { CHECK_VALUES } from '../db/schema.generated.js';
+import { isValidPlaceDate, latestDayOnEarth, periodOf } from '@tyr/shared/lifetime';
 import { bodyRowIdSchema } from './rowId.js';
 
 const REASON_CODE = 'Why the curator acted, kept in the log entry the act writes.';
@@ -190,8 +191,27 @@ export const placeStateBodySchema = z.object({
    * the place's.
    */
   membershipId: bodyRowIdSchema.optional(),
+  /**
+   * With `former` on a kind whose list is kept outside the catalogue (World
+   * Heritage): the day its listing ended, as the card offered it (Wikidata's
+   * day, Liverpool's 21 July 2021) or the curator typed it; null where it is
+   * not known. Other kinds have no listing to end, and ignore it.
+   */
+  listingEnded: z.object({
+    year: z.number().int().min(1).max(9999),
+    month: z.number().int().min(1).max(12).nullable(),
+    day: z.number().int().min(1).max(31).nullable(),
+  }).refine((d) => isValidPlaceDate({ ...d, span: null, circa: false }, latestDayOnEarth(new Date()).year)
+      && periodOf({ ...d, span: null, circa: false }).first <= periodOf({ ...latestDayOnEarth(new Date()), span: null, circa: false }).first, {
+      message: 'A listing ends on a day that exists and is not still ahead',
+    })
+    .nullable().optional()
+    .describe('With former on a World Heritage membership: the day its listing ended, or null where it is not known.'),
 }).refine(b => b.membership !== undefined || b.gone !== undefined, {
   message: 'Pass membership, gone, or both',
+}).refine(b => b.listingEnded === undefined || b.membership === 'former', {
+  message: 'A listing ends only with a former verdict',
+  path: ['listingEnded'],
 }).refine(b => goneReasonFits(b.gone, b.reasonCode), {
   message: 'A gone verdict says why from its own reasons, and a listing verdict alone takes none',
   path: ['reasonCode'],
