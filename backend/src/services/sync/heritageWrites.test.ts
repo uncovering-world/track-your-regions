@@ -41,13 +41,33 @@ describe('what the run writes of an inscription', () => {
       .find((c) => c.field === 'heritage.area')?.passedTheGate).toBe('unseen');
   });
 
-  it('leaves a field a curator claimed as it stands', () => {
+  it('leaves a field a curator claimed as it stands, and asks about the reading instead', () => {
     // A curator who restored Seville's (vi), which whc001 leaves out.
     const stored: HeldHeritage = { ...nothing, inscription: { criteria: ['(i)', '(ii)', '(iii)', '(vi)'], areaHa: 12 } };
     const decision = decideHeritage(stored, reading(1987, { criteria: ['(i)', '(ii)', '(iii)'], areaHa: 12, stated: [] }),
       { ...ungated, claimed: ['heritage.criteria'] });
     expect(decision.inscription).toBeUndefined();
     expect(decision.written).toEqual(expect.not.arrayContaining([expect.objectContaining({ field: 'heritage.criteria' })]));
+    expect(decision.claimed).toEqual([{
+      field: 'heritage.criteria', old: ['(i)', '(ii)', '(iii)', '(vi)'], new: ['(i)', '(ii)', '(iii)'],
+      significance: 'minor', curatedConflict: true, held: false,
+    }]);
+  });
+
+  it('asks nothing of a claimed field the run reads as the curator set it', () => {
+    const stored: HeldHeritage = { ...nothing, inscription: { criteria: ['(i)', '(ii)', '(iii)', '(vi)'], areaHa: 12 } };
+    const decision = decideHeritage(stored, reading(1987, { criteria: ['(i)', '(ii)', '(iii)', '(vi)'], areaHa: 12, stated: [] }),
+      { ...ungated, claimed: ['heritage.criteria'] });
+    expect(decision.claimed).toEqual([]);
+  });
+
+  it('asks about a claimed area the run reads otherwise, and writes the unclaimed criteria beside it', () => {
+    // The Struve Geodetic Arc: the dataset's 0.0 is read as none, against an area a curator gave.
+    const struve: HeldHeritage = { ...nothing, inscription: { criteria: ['(ii)', '(iv)'], areaHa: 2.1 } };
+    const decision = decideHeritage(struve, reading(2005, { criteria: ['(ii)', '(iii)', '(iv)'], areaHa: null, stated: [] }),
+      { ...ungated, claimed: ['heritage.area'] });
+    expect(decision.claimed.map((c) => [c.field, c.old, c.new])).toEqual([['heritage.area', 2.1, null]]);
+    expect(decision.inscription).toEqual({ criteria: ['(ii)', '(iii)', '(iv)'], areaHa: 2.1 });
   });
 
   it('keeps a stored (vi) when the run did not read the site\'s items, while the other nine still agree', () => {
@@ -174,6 +194,30 @@ describe('the danger stays the run proposes', () => {
     expect(decision.stays).toBeUndefined();
   });
 
+  it('asks nothing where only the curator holds a stay UNESCO does not state: Cologne Cathedral, 2004 to 2006', () => {
+    const theirs: StoredStay = { ...closed(day(2004, 7), day(2006, 7)), sourceId: CURATOR_SOURCE_ID, decidedBy: 7 };
+    const decision = decideHeritage(
+      { ...nothing, inscription: { criteria: ['(i)', '(ii)', '(iv)'], areaHa: null }, stays: [theirs] },
+      reading(1996, { criteria: ['(i)', '(ii)', '(iv)'], stated: [] }), { ...ungated, claimed: ['heritage.danger'] },
+    );
+    expect(decision.claimed).toEqual([]);
+    expect(decision.stays).toBeUndefined();
+  });
+
+  it('asks about a stay UNESCO states that the curator moved: Aleppo\'s open stay, 2013 read against 2012', () => {
+    const theirs: StoredStay = { ...open(day(2012)), sourceId: CURATOR_SOURCE_ID, decidedBy: 7 };
+    const decision = decideHeritage(
+      { ...nothing, inscription: { criteria: ['(iii)', '(iv)'], areaHa: 364 }, stays: [theirs] },
+      reading(1986, { criteria: ['(iii)', '(iv)'], areaHa: 364, openStay: open(day(2013)), stated: [] }),
+      { ...ungated, claimed: ['heritage.danger'] },
+    );
+    expect(decision.stays).toBeUndefined();
+    expect(decision.claimed.map((c) => [c.field, c.old, c.new])).toEqual([[
+      'heritage.danger', [{ from: day(2012), ended: false, until: null }], [{ from: day(2013), ended: false, until: null }],
+    ]]);
+    expect(decision.claimed[0].significance).toBe('major');
+  });
+
   it('leaves UNESCO\'s stays beside a curator\'s that overlaps none of them (statements-107)', () => {
     // A site in danger 1991 to 1998 by UNESCO's word, and 2012 to 2014 by a curator's.
     const theirs: StoredStay = { ...closed(day(2012), day(2014)), sourceId: CURATOR_SOURCE_ID, decidedBy: 7 };
@@ -249,6 +293,16 @@ describe('the change set a run files', () => {
     const changeSet = withHeritageChanges(none, decision);
     expect(changeSet.changeType).toBe('unchanged');
     expect(changeSet.heldFields.map((c) => c.field)).toEqual(['heritage.danger']);
+  });
+
+  it('files a reading against a claim as a conflict, and leaves the row unchanged', () => {
+    const seville: HeldHeritage = { ...nothing, inscription: { criteria: ['(i)', '(ii)', '(iii)', '(vi)'], areaHa: 12 }, listings: [listing(day(1987))] };
+    const decision = decideHeritage(seville, reading(1987, { criteria: ['(i)', '(ii)', '(iii)'], areaHa: 12, stated: [] }),
+      { ...ungated, claimed: ['heritage.criteria'] });
+    const changeSet = withHeritageChanges(none, decision);
+    expect(changeSet.changeType).toBe('unchanged');
+    expect(changeSet.curatedConflicts.map((c) => c.field)).toEqual(['heritage.criteria']);
+    expect(changeSet.significance).toBe('minor');
   });
 
   it('makes a row updated where a heritage change was written, and leaves a created one created', () => {

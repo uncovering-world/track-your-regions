@@ -10,10 +10,12 @@
 
 import type { z } from 'zod/v4';
 import type { AcceptSourceResult } from '../../api/responses/curation.js';
+import type { PoolClient } from 'pg';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import type { acceptSourceBodySchema, idParamSchema } from '../../types/index.js';
 import { resolveExperienceScope } from './experienceScope.js';
+import { mayAnswerHeritage, openAnswerRefusal } from './heritageScope.js';
 import { claimKeyFor, METADATA_CLAIM_PREFIX } from '../../services/sync/changeSet.js';
 import { tidyLabel } from '@tyr/shared/labels';
 import { tidyNameValue } from './heldDecisions.js';
@@ -24,10 +26,12 @@ import type { ContentItemChange } from '../../services/sync/types.js';
 import { placeAfterRelease } from './publishContents.js';
 import { placementReport } from './placementReport.js';
 import { conflictChangeOpenSql } from './reviewQueuePredicates.js';
-import { MEMBERSHIPS, withTypeClaim } from '../../db/membership.js';
+import { MEMBERSHIPS } from '../../db/membership.js';
 import { shownByPartsSql } from '../../db/readerPredicates.js';
 import { logCurationAct, membershipRead } from '../../db/curationLogWriter.js';
-import { acceptTypeOnSourceMembership, typeClaimedBy } from './membershipWriter.js';
+import { acceptTypeOnSourceMembership, membershipClaimsBy, setRecordClaims } from './membershipWriter.js';
+import { acceptHeritage, isHeritageField } from '../../services/sync/heritageWrites.js';
+import type { LockedExperience } from '../../db/experienceWriter.js';
 import { lockExperience, updateExperienceColumns } from '../../db/experienceWriter.js';
 import { releaseAnchorPointClaim, movePointTo } from './experienceLocationWriter.js';
 import { releaseConflictRefusals } from './conflictDecisions.js';
@@ -68,7 +72,10 @@ export async function acceptSourceValue(
   }
 
   const outcome = await acceptSourceUnderLock(experienceId, userId, logRegionId, fields, expectedSyncLogId);
-  if (outcome.refusal) throw new Refusal(409, outcome.refusal);
+  if (outcome.refusal) {
+    const { status, ...refusal } = outcome.refusal;
+    throw new Refusal(status ?? 409, refusal);
+  }
   return outcome.result!;
 }
 
@@ -87,10 +94,13 @@ export async function acceptSourceUnderLock(
   expectedSyncLogId: number,
   /** Set when one answer took the values of a selection of many (#863). */
   bulk?: { syncLogId: number | null },
-): Promise<{ result?: AcceptSourceResult; refusal?: { error: string; fromSyncLogId?: number } }> {
+): Promise<{ result?: AcceptSourceResult; refusal?: { status?: number; error: string; fromSyncLogId?: number } }> {
   const pictureCredit = await proposedPictureCredit(experienceId, fields);
+  // A corrected World Heritage fact is the World Heritage membership's (#2648): the
+  // caller's UNESCO scope, resolved before the transaction and applied to `open` under it.
+  const heritageAllowed = await mayAnswerHeritage(experienceId, userId, fields);
   const outcome = await applyProposedFields(
-    experienceId, userId, logRegionId, fields, expectedSyncLogId, pictureCredit, bulk,
+    experienceId, userId, logRegionId, fields, expectedSyncLogId, pictureCredit, bulk, heritageAllowed,
   );
   if (outcome.refusal) return { refusal: outcome.refusal };
   const {
@@ -152,6 +162,24 @@ async function proposedPictureCredit(experienceId: number, fields: string[] | 'a
   if (typeof url !== 'string' || url === '') return null;
   // A curator's answer, not a run: no bot marker on this one (#864).
   return { url, credit: await creditForOneImage(url, userAgent()) };
+}
+
+/**
+ * The World Heritage facts among the accepted fields (#2648), written onto the
+ * proposing source's record as its run would have written them, with the
+ * curator's claims on them released, so the next run writes them again.
+ * Answers the fields written. A claim on a fact is held by that record, so
+ * an open conflict over one always finds it.
+ */
+async function acceptHeritageFields(
+  client: PoolClient, lock: LockedExperience, recordId: number | null, open: ReadonlyArray<{ field: string; new: unknown }>,
+): Promise<string[]> {
+  const facts = open.flatMap(p => (isHeritageField(p.field) ? [{ field: p.field, value: p.new }] : []));
+  if (facts.length === 0) return [];
+  if (recordId === null) throw new Error(`A World Heritage conflict on place ${lock.id} has no record of its source`);
+  await acceptHeritage(client, lock, recordId, facts);
+  await setRecordClaims(client, lock, recordId, facts.map(fact => fact.field), 'release');
+  return facts.map(fact => fact.field);
 }
 
 /**
@@ -222,6 +250,7 @@ async function applyProposedFields(
   expectedSyncLogId: number,
   pictureCredit: PictureCredit | null,
   bulk: { syncLogId: number | null } | undefined,
+  heritageAllowed: boolean,
 ): Promise<{
   applied: string[];
   released: string[];
@@ -232,7 +261,7 @@ async function applyProposedFields(
   fromSyncLogId: number;
   /** Whether the place's own coordinate was written, which its regions follow. */
   movesPlace: boolean;
-  refusal?: { error: string; fromSyncLogId?: number };
+  refusal?: { status?: number; error: string; fromSyncLogId?: number };
 }> {
   const client = await pool.connect();
   let unusable: Error | undefined;
@@ -268,11 +297,11 @@ async function applyProposedFields(
     // try block immediately, so `finally` releases the client while the
     // ROLLBACK is still in flight on it — and reads `unusable` before this
     // line has run.
-    const refuse = async (error: string, fromSyncLogId?: number) => {
+    const refuse = async (error: string, fromSyncLogId?: number, status?: number) => {
       unusable = await rollbackQuietly(client);
       return {
         applied: [], released: [], releasedPoints: [], movedPoints: [], releasedCredit: false, movesPlace: false,
-        fromSyncLogId: fromSyncLogId ?? 0, refusal: { error, fromSyncLogId },
+        fromSyncLogId: fromSyncLogId ?? 0, refusal: { status, error, fromSyncLogId },
       };
     };
 
@@ -286,9 +315,10 @@ async function applyProposedFields(
       return await refuse('A newer run has proposed something else — reload to see it', fromSyncLogId);
     }
     // The type within the kind is the proposing source's membership's, and so is
-    // a curator's claim on it (ADR-0084): the claims this proposal meets.
+    // a curator's claim on it (ADR-0084), as a corrected World Heritage fact is
+    // (#2648): the claims this proposal meets.
     const proposingSource = proposal.rows[0].source_id as number;
-    const claimed = withTypeClaim(placeClaims, await typeClaimedBy(client, locked.lock, proposingSource));
+    const claimed = [...placeClaims, ...await membershipClaimsBy(client, locked.lock, proposingSource)];
 
     const proposed = (proposal.rows[0].changed_fields as Array<{ field: string; new: unknown; curatedConflict?: boolean }>)
       .filter(f => f.curatedConflict && (fields === 'all' || fields.includes(f.field)));
@@ -299,12 +329,14 @@ async function applyProposedFields(
     // Still-claimed fields only: one released while this request was in flight
     // is an answer someone already gave.
     const open = proposed.filter(p => claimed.includes(claimKeyFor(p.field)));
-    if (open.length === 0) {
-      return await refuse('None of the requested fields is still an open conflict');
-    }
+    // A World Heritage fact still open here is answered only within UNESCO's scope (#2648).
+    const refused = openAnswerRefusal(open.map(p => p.field), heritageAllowed);
+    if (refused) return await refuse(refused.error, undefined, refused.status);
 
-    // The type is written on the membership, its claim released there.
+    // The type is written on the membership, its claim released there, and so
+    // are World Heritage facts; every other field is the place's.
     const typeAccepted = open.find(p => p.field === 'type');
+    const placeOpen = open.filter(p => !isHeritageField(p.field));
     let remaining = placeClaims.filter(k => !open.some(p => claimKeyFor(p.field) === k));
 
     // **A picture's credit goes with the picture.**
@@ -376,7 +408,7 @@ async function applyProposedFields(
       // #835): a proposal recorded before the writers tidied carries the run of
       // spaces the run saw, and accepting it must not put back what migration
       // 047 took out.
-      open.map(p => ({ ...p, new: tidyNameValue(p.field, p.new) })),
+      placeOpen.map(p => ({ ...p, new: tidyNameValue(p.field, p.new) })),
       { metadata: locked.row.metadata, name_local: locked.row.name_local, shown_by_parts: locked.row.shown_by_parts },
       remaining,
       acceptedImage,
@@ -386,12 +418,15 @@ async function applyProposedFields(
     if (writes.unwritable.length > 0) {
       return await refuse(`The source's ${writes.unwritable.join(', ')} cannot be stored here: keep the current value`);
     }
-    await updateExperienceColumns(client, locked.lock, [
-      ...writes.assignments,
-      `curated_fields = $${values.length + 2}::jsonb`,
-    ], [...values, JSON.stringify(remaining)]);
+    if (placeOpen.length > 0) {
+      await updateExperienceColumns(client, locked.lock, [
+        ...writes.assignments,
+        `curated_fields = $${values.length + 2}::jsonb`,
+      ], [...values, JSON.stringify(remaining)]);
+    }
     await acceptTypeOnSourceMembership(client, locked.lock, proposingSource, typeAccepted);
-    const written = writes.written;
+    const heritageWritten = await acceptHeritageFields(client, locked.lock, proposal.rows[0].membership_id as number | null, open);
+    const written = [...writes.written, ...heritageWritten];
     const movesPlace = writes.written.includes('location');
 
     // **And each released pin goes onto the source's coordinate for it, here.**

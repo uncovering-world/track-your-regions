@@ -32,7 +32,7 @@ import { CURATOR_REFUSAL_REASON } from '@tyr/shared/lifecycle';
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import {
-  CURATOR_SOURCE_ID, MEMBERSHIPS, componentRecordSql, keptAsFormerSql, membershipAdmittedSql, partRecordSql, partRecordUnreadSql,
+  CURATOR_SOURCE_ID, MEMBERSHIP_CLAIMS, MEMBERSHIPS, componentRecordSql, keptAsFormerSql, membershipAdmittedSql, partRecordSql, partRecordUnreadSql,
 } from '../../db/membership.js';
 import { closeListing, reopenListing } from '../../db/heritageWriter.js';
 import type { SourcedDate } from '../../db/placePeriodsWriter.js';
@@ -683,6 +683,53 @@ export async function typeClaimedBy(
     [lock.id, sourceId],
   );
   return Boolean(result.rows[0]?.claimed);
+}
+
+/**
+ * The claims the membership `sourceId` brought to the place holds of
+ * `MEMBERSHIP_CLAIMS`: what a proposal of that source's run meets beside the
+ * place's own claims, as `claimsFacingSql` reads them in a query. The type
+ * within a kind is the membership's (ADR-0084), and so is a corrected World
+ * Heritage fact (#2648).
+ */
+export async function membershipClaimsBy(
+  client: PoolClient,
+  lock: LockedExperience,
+  sourceId: number,
+): Promise<string[]> {
+  const result = await client.query<{ claims: string[] }>(
+    `SELECT COALESCE(jsonb_agg(c.claim), '[]'::jsonb) AS claims
+       FROM ${MEMBERSHIPS} m
+       CROSS JOIN LATERAL jsonb_array_elements_text(
+              CASE WHEN jsonb_typeof(m.curated_fields) = 'array' THEN m.curated_fields ELSE '[]'::jsonb END) c(claim)
+      WHERE m.experience_id = $1 AND m.source_id = $2 AND c.claim = ANY($3::text[])`,
+    [lock.id, sourceId, MEMBERSHIP_CLAIMS],
+  );
+  return result.rows[0]?.claims ?? [];
+}
+
+/**
+ * A curator's claims on the facts one record holds, added where a curator
+ * corrects them (Seville's criteria, #2648) or released where they take the
+ * source's value back, so the next run writes it again. The record is named
+ * beside its place, so one place's lock is not spent on another's record.
+ */
+export async function setRecordClaims(
+  client: PoolClient,
+  lock: LockedExperience,
+  recordId: number,
+  claims: readonly string[],
+  change: 'add' | 'release',
+): Promise<void> {
+  if (claims.length === 0) return;
+  const next = change === 'add'
+    ? `m.curated_fields || COALESCE((SELECT jsonb_agg(c) FROM unnest($3::text[]) c WHERE NOT m.curated_fields ? c), '[]'::jsonb)`
+    : 'm.curated_fields - $3::text[]';
+  await client.query(
+    `UPDATE ${MEMBERSHIPS} m SET curated_fields = ${next}, updated_at = NOW()
+      WHERE m.id = $2 AND m.experience_id = $1`,
+    [lock.id, recordId, claims],
+  );
 }
 
 /**
