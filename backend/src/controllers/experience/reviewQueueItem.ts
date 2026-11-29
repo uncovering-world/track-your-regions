@@ -19,6 +19,8 @@ import type { ImageCredit } from '../../api/responses/experiences.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 import type { QueueItemKind } from './reviewQueueVocabulary.js';
 import type { TextSource } from '@tyr/shared/textCredits';
+import type { ListingEndOffer } from '../../services/sync/heritageStatements.js';
+import type { HeritageFacts } from '../../api/responses/reviewQueue.js';
 
 /**
  * A queue row as the driver hands it over, after `withDangerFields`: the
@@ -43,6 +45,10 @@ export interface QueueRow {
   membership_id?: number | null;
   seen_in?: string[];
   kept_as_former?: boolean;
+  /** On a missing card whose former ends a World Heritage listing: the day Wikidata states it ended, or null (#2648). */
+  listing_end_offer?: { wikidata: (ListingEndOffer & { label: string | null }) | null };
+  /** On a World Heritage arrival: what the List says of the site, as the run wrote it (#2648). */
+  heritage?: HeritageFacts | null;
   proposed: StoredProposal[] | null;
   image_url?: string | null;
   image_credit?: ImageCredit | null;
@@ -205,6 +211,8 @@ export function queueItemOf(row: QueueRow): ReviewQueueItem {
     admission_note: row.admission_note,
     seen_in: row.seen_in,
     kept_as_former: row.kept_as_former,
+    listing_end_offer: row.listing_end_offer,
+    ...(row.heritage ? { heritage: row.heritage } : {}),
     in_danger: row.in_danger,
     danger_since: row.danger_since,
     admission_reason: row.admission_reason,

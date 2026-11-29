@@ -61,11 +61,11 @@ export function placeOfObjectSql(alias: string): string {
  */
 export function objectContextSelectSql(alias = 'e'): string {
   return `${alias}.image_url,
-          -- The danger listing, raw, through the same fragment the reader-facing
-          -- reads use, so withDangerFields can turn it into "since 2003" for
-          -- the card exactly as it does for the badge. A card proposing
-          -- inDanger false -> true on Bamiyan is about a site listed since
-          -- 2003; without the year it reads as this year's news (#570).
+          -- Whether a stay on the Danger List is open, and since when, through
+          -- the same fragment the reader-facing reads use, so the card says
+          -- "since 2003" exactly as the badge does. A card proposing a stay on
+          -- Bamiyan is about a site listed since 2003; without the year it
+          -- reads as this year's news (#570).
           ${dangerSelectSql(alias)},
           -- With the picture rather than after it: a curator's screen is where the
           -- catalogue is being worked on rather than published, and a licence

@@ -502,14 +502,14 @@ describe('getReviewQueue', () => {
     await answerRoute(getReviewQueue2, { user: ADMIN, query: {} } as never, makeRes() as never);
 
     // 'imageUrl' is claimed as 'image_url' — the column, not the changeset's
-    // word — while 'metadata.inDanger' is in no map at all: a metadata
+    // word — while 'metadata.website' is in no map at all: a metadata
     // claim names its key (ADR-0077 decision 3), and the field falls back to it.
     // Counted back from the end: the tail is the key map, the families and the
     // page's ids.
     const [, conflictParams] = callMatching("'conflict' AS kind");
     const map = JSON.parse(String(conflictParams.at(-3)));
     expect(map.imageUrl).toBe('image_url');
-    expect(map['metadata.inDanger']).toBeUndefined();
+    expect(map['metadata.website']).toBeUndefined();
   });
 
   it('resolves a per-language entry to the column its claim is stored under', async () => {
@@ -534,7 +534,7 @@ describe('getReviewQueue', () => {
     // The SQL is `claimKeyFor` in another runtime, and the two are pinned by
     // shape rather than by structure — nothing can import one into the other.
     // Map first, then the family off the name before the dot, then the
-    // field itself: any other order sends `metadata.inDanger` somewhere else.
+    // field itself: any other order sends `metadata.website` somewhere else.
     const [conflictSql] = callMatching("'conflict' AS kind");
     const claimKey = /COALESCE\(\$\d+::jsonb->>\(f->>'field'\), \$\d+::jsonb->>split_part\(f->>'field', '\.', 1\), f->>'field'\)/;
     // Both readers of it: the claim's author, and whether the claim stands.
@@ -1459,28 +1459,26 @@ describe('the object fragment carries the danger listing', () => {
     ]) {
       const call = mockedQuery.mock.calls.find(([sql]) => String(sql).includes(marker));
       expect(call, `no query for ${marker}`).toBeDefined();
-      // The World Heritage membership's facts, as the badge reads them (#2068).
-      expect(String(call![0])).toMatch(/wh\.kind_id = 1[\s\S]*\) AS inscription/);
+      // The World Heritage membership's open stay, as the badge reads it (#2648).
+      expect(String(call![0])).toMatch(/wh\.kind_id = 1[\s\S]*\) AS in_danger, [\s\S]*\) AS danger_since/);
     }
   });
 
-  it('hands the card a year, not the raw "Y 2003"', async () => {
+  it('hands the card the year the stay began', async () => {
     const res = makeRes();
-    // The raw columns come back only from a statement that selected them, so a
-    // fragment that dropped the listing fails here as well as above — the
+    // The columns come back only from a statement that selected them, so a
+    // fragment that dropped the stay fails here as well as above — the
     // mapping cannot be proved on columns the query never asked for.
-    mockQueue(sql => (sql.includes("'kept-out' AS kind") && sql.includes('AS inscription')
-      ? [{ id: 208, name: 'Bamiyan Valley', inscription: { inDanger: true, dangerList: 'Y 2003' } }]
+    mockQueue(sql => (sql.includes("'kept-out' AS kind") && sql.includes('AS danger_since')
+      ? [{ id: 208, name: 'Bamiyan Valley', in_danger: true, danger_since: 2003 }]
       : []));
 
     await answerRoute(getReviewQueue2, { user: ADMIN, query: {} } as never, res as never);
 
-    // A card proposing `inDanger: false -> true` on this site is about a listing
-    // that began in 2003, and only the year lets it say so.
+    // A card proposing a stay on this site is about a listing that began in
+    // 2003, and only the year lets it say so.
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
       keptOut: [expect.objectContaining({ name: 'Bamiyan Valley', in_danger: true, danger_since: 2003 })],
     }));
-    const [[payload]] = res.json.mock.calls;
-    expect(payload.keptOut[0]).not.toHaveProperty('inscription');
   });
 });

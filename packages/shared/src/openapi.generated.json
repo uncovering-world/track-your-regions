@@ -29823,6 +29823,312 @@
         "additionalProperties": false,
         "description": "One part of an object whose field a gated run held (ADR-0037), with what the stored row adds. The row's fields are null where no offered row answers to the record."
       },
+      "HeritageFacts": {
+        "type": "object",
+        "properties": {
+          "criteria": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The criteria the site was inscribed under, in the List's order: [\"(ii)\", \"(iii)\", \"(iv)\"]."
+          },
+          "area_ha": {
+            "description": "The inscribed property's area in hectares, the core zone only; null where not given.",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "listings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "year": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "month": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "day": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "statement": {
+                          "description": "The Wikidata statement that dates it, whose id begins with its item: Q2021552$….",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "year",
+                        "month",
+                        "day",
+                        "statement"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "ended": {
+                  "type": "boolean"
+                },
+                "until": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "year": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "month": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "day": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "statement": {
+                          "description": "The Wikidata statement that dates it, whose id begins with its item: Q2021552$….",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "year",
+                        "month",
+                        "day",
+                        "statement"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Null on an ended period whose end is not known."
+                },
+                "ending": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "delisted",
+                        "dropped"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "from",
+                "ended",
+                "until",
+                "ending"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "stays": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "year": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "month": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "day": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "statement": {
+                          "description": "The Wikidata statement that dates it, whose id begins with its item: Q2021552$….",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "year",
+                        "month",
+                        "day",
+                        "statement"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "ended": {
+                  "type": "boolean"
+                },
+                "until": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "year": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "month": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "day": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "statement": {
+                          "description": "The Wikidata statement that dates it, whose id begins with its item: Q2021552$….",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "year",
+                        "month",
+                        "day",
+                        "statement"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Null on an ended period whose end is not known."
+                }
+              },
+              "required": [
+                "from",
+                "ended",
+                "until"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The stays on the List of World Heritage in Danger."
+          }
+        },
+        "required": [
+          "criteria",
+          "area_ha",
+          "listings",
+          "stays"
+        ],
+        "additionalProperties": false,
+        "description": "What the List says of a World Heritage Site, as its run wrote it (#2648)."
+      },
       "HierarchyReviewAction": {
         "type": "object",
         "properties": {
@@ -35696,6 +36002,53 @@
             "type": "integer",
             "exclusiveMinimum": 0,
             "maximum": 2147483647
+          },
+          "listingEnded": {
+            "description": "With former on a World Heritage membership: the day its listing ended, or null where it is not known.",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9999
+                  },
+                  "month": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 12
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "day": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 31
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -39806,6 +40159,81 @@
           "kept_as_former": {
             "description": "On a kind its source stopped listing (#1264): whether that kind keeps a delisted place, marked former, rather than letting it go. Absent on every other card.",
             "type": "boolean"
+          },
+          "listing_end_offer": {
+            "description": "On a missing card whose former would end a World Heritage listing (#2648): the day the card offers as the end of the listing. Absent where the place holds no listed World Heritage membership.",
+            "type": "object",
+            "properties": {
+              "wikidata": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "year": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "month": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "day": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "item": {
+                        "type": "string",
+                        "description": "The Wikidata item whose World Heritage designation states the end: Q2021552."
+                      },
+                      "label": {
+                        "description": "The item's label, the name of the page the card links; null where the subset holds none.",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day",
+                      "item",
+                      "label"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The day Wikidata states the designation ended, or null where it states none."
+              }
+            },
+            "required": [
+              "wikidata"
+            ],
+            "additionalProperties": false
+          },
+          "heritage": {
+            "description": "On a World Heritage arrival: what the List says of the site, each fact with where it came from.",
+            "$ref": "#/components/schemas/HeritageFacts"
           },
           "admission_note": {
             "description": "The run's own question about a row it could not settle by its rule (ADR-0058).",
