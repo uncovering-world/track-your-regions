@@ -53,7 +53,7 @@ export const SCREEN_TEXT_ALLOWANCE = {
   'src/controllers/admin/dataAssertions/coverageAssertions.ts': { breaches: 19, slice: '#2447' },
   'src/controllers/admin/dataAssertions/divisionTreeAssertions.ts': { breaches: 5, slice: '#2447' },
   'src/controllers/admin/dataAssertions/identifierAssertions.ts': { breaches: 7, slice: '#2447' },
-  'src/controllers/admin/dataAssertions/objectAssertions.ts': { breaches: 51, slice: '#2447' },
+  'src/controllers/admin/dataAssertions/objectAssertions.ts': { breaches: 47, slice: '#2447' },
   'src/controllers/admin/dataAssertions/regionGeometryAssertions.ts': { breaches: 20, slice: '#2447' },
   'src/controllers/admin/dataAssertions/roughPointAssertions.ts': { breaches: 5, slice: '#2447' },
   'src/controllers/admin/dataAssertions/unplacedAssertions.ts': { breaches: 9, slice: '#2447' },

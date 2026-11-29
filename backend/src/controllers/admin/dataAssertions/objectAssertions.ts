@@ -8,16 +8,13 @@
  * what it asserts about the set as a whole.
  *
  * These rules ask the product's own question through the fragments the reads
- * compose (`heldDecisions.ts`), which is why they sit in the controller layer
+ * compose (`db/membership.ts`), which is why they sit in the controller layer
  * with the registry rather than beside the sync services that write the rows.
  */
 
-import { heldFieldAnsweredSql } from '../../experience/heldDecisions.js';
 import {
   MEMBERSHIPS, admissionPinnedSql, iconicPinnedSql, membershipAdmittedSql, kindRecordSql,
 } from '../../../db/membership.js';
-import { parseDangerListing } from '../../../services/sync/dangerListing.js';
-import { WORLD_HERITAGE_KIND_ID } from '../../../db/inscription.js';
 import {
   BURIAL_CLASSES, COMMEMORATIVE_FLOOR, KILL_CLASSES, LOST_CLASSES, MEMORIAL_LIFTED_KILLS, SCULPTURE_GARDEN, VETO_CLASSES,
   WORSHIP_CLASSES,
@@ -29,112 +26,6 @@ import { PROPOSAL_ROWS_SQL } from '../../../services/sync/mergeProposalFinder.js
 import { count, text } from './assertion.js';
 import type { CatalogueAssertion } from './assertion.js';
 import { offeredLocationSql, publishedContentSql } from '../../../db/readerPredicates.js';
-
-/**
- * One fact, stored twice, asked whether the two copies still agree.
- *
- * A World Heritage site in danger is written as the place's `in_danger` tag
- * and as the `inDanger` flag the badge keys on, which the site's World Heritage
- * membership holds among its facts (`db/inscription.ts`, #2068). They came from
- * different halves of the source and disagreed on every row for four years: the
- * tag was right on 58 sites, the flag was false on all 1272, and the badge three
- * surfaces draw off the flag appeared for nobody (#600). Every sync run reported
- * success throughout, because a run compares what it fetched with what it
- * stored and both halves were stored exactly as the importer meant them.
- *
- * Asked of the two stored values, whatever the membership's state, and not of
- * UNESCO's vocabulary, which is what
- * makes it a rule about this catalogue rather than a second copy of the
- * importer's reading. The import writes both from one predicate now, so a row
- * here means either that predicate came apart again or something wrote one half
- * on its own.
- *
- * Both directions, because the two halves fail differently. Tagged and not
- * flagged is the shape 035 repaired -- a site listed in danger showing nothing.
- * Flagged and not tagged is a badge on a site nothing lists, which is the worse
- * of the two on the ground: it tells a traveller a place is in peril on no
- * evidence at all.
- *
- * Except while the flag itself is held. Under a gated source the run writes
- * tags past the gate -- labels nothing renders, derived from facts the row
- * stores by name (#570) -- and holds the flag with the rest of the row for a
- * curator, so a site the Committee has just listed carries the tag ahead of
- * the flag until the card is published, and a site just delisted the other
- * way round. That is the two halves apart by design, not the import coming
- * apart, and it is invisible to readers, since the badge follows the flag.
- *
- * The exclusion is the held flag, not the held row. `pending_change_sync_log_id`
- * is set by *any* held field, and on this database every one of the 1272
- * UNESCO rows carried it when the check was written, so leaving out every row with a pointer would switch this check
- * off for the whole source it was written for. Asking the pointed-at
- * changeset whether it holds `metadata.inDanger` leaves out the 58 rows whose
- * flag is actually waiting on a curator and keeps the guard over the rest.
- * The flag is a major key, reported under its own name and never inside the
- * `metadata` catch-all (`changeSet.ts`), which is why the catch-all is not in
- * the test: naming it there would exclude every row holding a criteria string.
- * Since ADR-0039 a run emits no catch-all at all, so that exclusion binds only
- * the cards filed before it — which stand until a run re-proposes.
- *
- * And it is the flag still *waiting*, not one that was answered. A curator who
- * refuses the proposed flag (#722) has decided the tag and the badge will go on
- * disagreeing, and no card will ever come round to fix it — which is a
- * disagreement this check is for rather than one to keep excusing.
- */
-const dangerFlagAgainstItsTag: CatalogueAssertion = {
-  id: 'danger-flag-disagrees-with-its-tag',
-  area: 'objects',
-  title: 'A site whose danger tag and whose In Danger badge disagree',
-  kind: 'invariant',
-  meaning:
-    'One fact about the site is stored twice and the two copies say different things, so the '
-    + 'badge a traveller sees does not follow from what the catalogue holds. Tagged with no flag '
-    + 'is a danger-listed site showing nothing — the shape migration 035 repaired, and a sign the '
-    + 'import has come apart again if it returns. Flagged with no tag is the opposite and the '
-    + 'worse of the two: a site badged as in peril with nothing in the catalogue saying it is.',
-  // Both sides coalesced, and the tag side is not the decorative half of that.
-  // `tags` is nullable and reachable as null — `createManualExperience` writes
-  // NULL for an object a curator made without any — and `NULL ? 'in_danger'` is
-  // NULL, which makes `NULL <> FALSE` neither true nor false, so the row is
-  // dropped from the result. That silently loses exactly the direction this rule
-  // calls the worse one: a hand-made object carrying the flag with nothing
-  // tagging it. Verified against the live catalogue: with one such row inserted
-  // in a transaction, the uncoalesced form finds nothing and this one finds it.
-  sql: `SELECT e.id AS experience_id,
-               e.name AS experience_name,
-               COALESCE(e.tags ? 'in_danger', FALSE) AS tagged,
-               COALESCE(wh.facts->'inDanger' = 'true'::jsonb, FALSE) AS flagged,
-               wh.facts->>'dangerList' AS listing
-          FROM experiences e
-          LEFT JOIN ${MEMBERSHIPS} wh ON wh.experience_id = e.id AND wh.kind_id = ${WORLD_HERITAGE_KIND_ID}
-         WHERE COALESCE(e.tags ? 'in_danger', FALSE)
-               <> COALESCE(wh.facts->'inDanger' = 'true'::jsonb, FALSE)
-           -- Not while a curator holds the flag itself: the tag moved ahead of
-           -- it by design (#570), and the badge follows the flag. The pointed-at
-           -- changeset is asked, not the pointer: any held field sets the
-           -- pointer, and on this database every UNESCO row has one. The
-           -- pointer is the membership's (#822), so the changeset is found
-           -- through it.
-           AND NOT EXISTS (
-             SELECT 1
-               FROM experience_sync_changes ch
-              CROSS JOIN LATERAL jsonb_array_elements(ch.changed_fields) f
-               JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id
-                                    AND m.pending_change_sync_log_id = ch.sync_log_id
-              WHERE ch.experience_id = e.id
-                AND (f->>'held')::boolean
-                AND NOT ${heldFieldAnsweredSql('e.id', 'ch.sync_log_id')}
-                AND f->>'field' = 'metadata.inDanger')
-         ORDER BY e.name`,
-  describe: row => {
-    const since = parseDangerListing(row.listing)?.since;
-    const dated = since ? ` since ${since}` : '';
-    const state = row.tagged === true
-      ? `tagged as in danger${dated}, with no badge on it`
-      : 'badged as in danger with nothing in the catalogue listing it';
-    return `${text(row, 'experience_name')}: ${state} `
-      + `(experience ${count(row, 'experience_id')})`;
-  },
-};
 
 /**
  * A row its source turned away, still badged as a must-see.
@@ -938,7 +829,6 @@ const nearPlacesUnanswered: CatalogueAssertion = {
  * apart, then the name a filter cannot find.
  */
 export const objectAssertions: CatalogueAssertion[] = [
-  dangerFlagAgainstItsTag,
   refusedRowWearingIconic,
   workMakersUnconfirmed,
   publicArtRowTypedABuilding,

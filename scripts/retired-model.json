@@ -105,7 +105,7 @@
       "pattern": "\\b(?:facts|metadata)\\s*(?:->>?\\s*'|\\??\\.)(?:dateInscribed|inDanger|dangerList|criteria|transboundary|areaHectares)\\b",
       "slice": "S1",
       "issue": 2648,
-      "state": "pending",
+      "state": "retired",
       "floor": true
     },
     {
@@ -114,9 +114,9 @@
       "names": [
         "KINDS_KEPT_AS_FORMER"
       ],
-      "slice": "S2",
-      "issue": 2649,
-      "state": "pending"
+      "slice": "S1",
+      "issue": 2648,
+      "state": "retired"
     },
     {
       "id": "listing-writes",
