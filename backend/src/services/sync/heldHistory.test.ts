@@ -35,7 +35,7 @@ function answers(listings: Array<Record<string, unknown>> = []) {
 describe('the history of a site held as former', () => {
   beforeEach(() => {
     client.query.mockReset();
-    write.mockReset().mockResolvedValue({ written: [], held: [] });
+    write.mockReset().mockResolvedValue({ written: [], held: [], claimed: [] });
   });
 
   it('writes its history under the place\'s lock, through the gate the upsert reads', async () => {

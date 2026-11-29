@@ -36,6 +36,8 @@
  * inner alias shadowing the outer.
  */
 
+import { HERITAGE_FIELDS } from '@tyr/shared/heritage';
+
 /** The two tables, named once. */
 export const MEMBERSHIPS = 'source_records';
 export const KINDS = 'experience_kinds';
@@ -279,17 +281,45 @@ export function sourcePlacesSql(experience = 'e', membership = 'sm'): string {
 }
 
 /**
+ * The claims a curator holds on a membership rather than on the place, each
+ * of which a proposal through that membership meets: the type within the kind
+ * (ADR-0084) and what UNESCO's list says of a World Heritage Site (#2648,
+ * `@tyr/shared/heritage`): Seville's criteria, corrected to (i)(ii)(iii)(vi).
+ */
+export const MEMBERSHIP_CLAIMS: readonly string[] = ['type', ...Object.values(HERITAGE_FIELDS)];
+
+/**
  * The claims a source's proposal about a place meets, as a `jsonb` array: the
- * place's own `curated_fields`, and the claim on the type held by the
- * membership of the proposing source — the type within a kind is the
- * membership's (ADR-0084), and so is a curator's pin on it. `source` is an SQL
- * expression naming the proposing source, such as the run log's `source_id`.
+ * place's own `curated_fields`, and the claims the membership of the proposing
+ * source holds of `MEMBERSHIP_CLAIMS` — the type within a kind is the
+ * membership's (ADR-0084), and so is a curator's pin on it, as a corrected World
+ * Heritage fact is. `source` is an SQL expression naming the proposing source,
+ * such as the run log's `source_id`.
  */
 export function claimsFacingSql(experience: string, source: string): string {
+  const held = MEMBERSHIP_CLAIMS.map((claim) => `'${claim}'`).join(', ');
   return `(COALESCE(${experience}.curated_fields, '[]'::jsonb) || COALESCE((
-          SELECT CASE WHEN cm.curated_fields ? 'type' THEN '["type"]'::jsonb END
+          SELECT jsonb_agg(c.claim)
             FROM ${MEMBERSHIPS} cm
-           WHERE cm.experience_id = ${experience}.id AND cm.source_id = ${source}), '[]'::jsonb))`;
+            CROSS JOIN LATERAL jsonb_array_elements(
+                   CASE WHEN jsonb_typeof(cm.curated_fields) = 'array' THEN cm.curated_fields ELSE '[]'::jsonb END) c(claim)
+           WHERE cm.experience_id = ${experience}.id AND cm.source_id = ${source}
+             AND c.claim #>> '{}' IN (${held})), '[]'::jsonb))`;
+}
+
+/**
+ * The claims of `MEMBERSHIP_CLAIMS` one membership holds, as a `jsonb` array
+ * of strings: `membership` is the alias of a `source_records` row in the
+ * statement. A publish reads its membership's this way, so a held proposal
+ * meets a corrected World Heritage fact as the run's next reading does.
+ */
+export function membershipClaimsSql(membership: string): string {
+  const held = MEMBERSHIP_CLAIMS.map((claim) => `'${claim}'`).join(', ');
+  return `COALESCE((
+          SELECT jsonb_agg(c.claim)
+            FROM jsonb_array_elements_text(
+                   CASE WHEN jsonb_typeof(${membership}.curated_fields) = 'array' THEN ${membership}.curated_fields ELSE '[]'::jsonb END) c(claim)
+           WHERE c.claim IN (${held})), '[]'::jsonb)`;
 }
 
 /**

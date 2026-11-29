@@ -421,6 +421,28 @@ describe('publishing a held proposal', () => {
     }));
   });
 
+  it('leaves Danger List stays a curator corrected alone, as the membership claims them (#2648)', async () => {
+    grantScope();
+    const { client, queries } = makeClient({
+      row: {
+        curation_state: 'auto', pending_change_sync_log_id: 53, curated_fields: [], membership_claims: ['heritage.danger'],
+      },
+      proposal: [
+        { field: 'heritage.danger', new: [{ from: { year: 2013, month: null, day: null }, ended: false, until: null }], held: true },
+        { field: 'subtitle', new: 'D', held: true },
+      ],
+    });
+
+    const res = await publish({ expectedSyncLogId: 53 }, client);
+
+    // The membership's claim is read beside the row, so the curator's stays are never rewritten.
+    expect(only(queries, 'AS membership_claims').sql).toContain("'heritage.danger'");
+    expect(none(queries, 'record_danger_periods')).toBe(true);
+    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
+      appliedFields: ['subtitle'], claimedFieldsSkipped: ['heritage.danger'],
+    }));
+  });
+
   it('writes only what the gate held, not a field refused for another reason', async () => {
     grantScope();
     const { client, queries } = makeClient({

@@ -18,10 +18,11 @@ import { pool, rollbackQuietly } from '../../db/index.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import type { declineSourceBodySchema, idParamSchema } from '../../types/index.js';
 import { resolveExperienceScope } from './experienceScope.js';
+import { mayAnswerHeritage, openAnswerRefusal } from './heritageScope.js';
 import { claimKeyFor } from '../../services/sync/changeSet.js';
 import { conflictChangeOpenSql } from './reviewQueuePredicates.js';
-import { MEMBERSHIPS, withTypeClaim } from '../../db/membership.js';
-import { typeClaimedBy } from './membershipWriter.js';
+import { MEMBERSHIPS } from '../../db/membership.js';
+import { membershipClaimsBy } from './membershipWriter.js';
 import { recordConflictRefusals } from './conflictDecisions.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { logCurationAct, membershipRead } from '../../db/curationLogWriter.js';
@@ -68,7 +69,10 @@ export async function declineSourceValue(
   const outcome = await declineSourceUnderLock(
     experienceId, userId, logRegionId, fields, expectedSyncLogId, reasonCode,
   );
-  if (outcome.refusal) throw new Refusal(409, outcome.refusal);
+  if (outcome.refusal) {
+    const { status, ...refusal } = outcome.refusal;
+    throw new Refusal(status ?? 409, refusal);
+  }
   return outcome.result!;
 }
 
@@ -89,9 +93,12 @@ export async function declineSourceUnderLock(
   bulk?: { syncLogId: number | null },
 ): Promise<{
   result?: DeclineSourceResult;
-  refusal?: { error: string; fromSyncLogId?: number };
+  refusal?: { status?: number; error: string; fromSyncLogId?: number };
 }> {
-  const outcome = await recordRefusals(experienceId, userId, logRegionId, fields, expectedSyncLogId, reasonCode, bulk);
+  // A corrected World Heritage fact is the World Heritage membership's (#2648): the
+  // caller's UNESCO scope, resolved before the transaction and applied to `open` under it.
+  const heritageAllowed = await mayAnswerHeritage(experienceId, userId, fields);
+  const outcome = await recordRefusals(experienceId, userId, logRegionId, fields, expectedSyncLogId, reasonCode, bulk, heritageAllowed);
   if (outcome.refusal) return { refusal: outcome.refusal };
   return { result: { experienceId, declined: outcome.declined, fromSyncLogId: outcome.fromSyncLogId } };
 }
@@ -117,10 +124,11 @@ async function recordRefusals(
   expectedSyncLogId: number,
   reasonCode: CurationReasonCode | undefined,
   bulk: { syncLogId: number | null } | undefined,
+  heritageAllowed: boolean,
 ): Promise<{
   declined: string[];
   fromSyncLogId: number;
-  refusal?: { error: string; fromSyncLogId?: number };
+  refusal?: { status?: number; error: string; fromSyncLogId?: number };
 }> {
   const client = await pool.connect();
   let unusable: Error | undefined;
@@ -149,9 +157,9 @@ async function recordRefusals(
     // Awaited at every call site, as on accept-source: an un-awaited refusal settles the
     // try block while the ROLLBACK is still in flight, and `finally` releases the client
     // under it.
-    const refuse = async (error: string, fromSyncLogId?: number) => {
+    const refuse = async (error: string, fromSyncLogId?: number, status?: number) => {
       unusable = await rollbackQuietly(client);
-      return { declined: [], fromSyncLogId: fromSyncLogId ?? 0, refusal: { error, fromSyncLogId } };
+      return { declined: [], fromSyncLogId: fromSyncLogId ?? 0, refusal: { status, error, fromSyncLogId } };
     };
 
     // A place gone before the lock has no proposal either: the proposal joins it.
@@ -162,10 +170,11 @@ async function recordRefusals(
     if (fromSyncLogId !== expectedSyncLogId) {
       return await refuse('A newer run has proposed something else — reload to see it', fromSyncLogId);
     }
-    // A claim on the type is the proposing source's membership's (ADR-0084).
-    const claimed = withTypeClaim(
-      placeClaims, await typeClaimedBy(client, locked.lock, proposal.rows[0].source_id as number),
-    );
+    // A claim on the type is the proposing source's membership's (ADR-0084), and
+    // so is a claim on a World Heritage fact (#2648).
+    const claimed = [
+      ...placeClaims, ...await membershipClaimsBy(client, locked.lock, proposal.rows[0].source_id as number),
+    ];
 
     const proposed = (proposal.rows[0].changed_fields as Array<{ field: string; new: unknown; curatedConflict?: boolean }>)
       .filter(f => f.curatedConflict && (fields === 'all' || fields.includes(f.field)));
@@ -174,9 +183,9 @@ async function recordRefusals(
     }
 
     const open = proposed.filter(p => claimed.includes(claimKeyFor(p.field)));
-    if (open.length === 0) {
-      return await refuse('None of the requested fields is still an open conflict');
-    }
+    // A World Heritage fact still open here is answered only within UNESCO's scope (#2648).
+    const refused = openAnswerRefusal(open.map(p => p.field), heritageAllowed);
+    if (refused) return await refuse(refused.error, undefined, refused.status);
 
     // The standing answer, one row per field; the curation log below holds who
     // answered when, in the same transaction.

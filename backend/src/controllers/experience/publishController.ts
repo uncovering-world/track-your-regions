@@ -36,7 +36,7 @@ import type { PoolClient } from 'pg';
 import type { z } from 'zod/v4';
 import type { PublishResult, AppliedPart, PartNotFound } from '../../api/responses/curation.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
-import { MEMBERSHIPS, membershipToAnswerSql, withTypeClaim } from '../../db/membership.js';
+import { MEMBERSHIPS, membershipClaimsSql, membershipToAnswerSql } from '../../db/membership.js';
 import { shownByPartsSql } from '../../db/readerPredicates.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
@@ -564,7 +564,7 @@ export async function publishUnderLock(
       `SELECT e.curated_fields, e.metadata, e.name_local, e.image_url, ${shownByPartsSql('e')} AS shown_by_parts,
               m.id AS membership_id, m.kind_id, m.first_seen_sync_log_id,
               m.curation_state, m.admission,
-              m.pending_change_sync_log_id, m.curated_fields ? 'type' AS type_claimed
+              m.pending_change_sync_log_id, ${membershipClaimsSql('m')} AS membership_claims
          FROM experiences e
          LEFT JOIN ${MEMBERSHIPS} m ON m.id = ${membershipToAnswerSql('e.id', 'waiting', '$2::int')}
         WHERE e.id = $1`,
@@ -592,9 +592,12 @@ export async function publishUnderLock(
     );
     if (refusal) return await refuse(409, refusal);
 
-    // The membership's claim on the type joins the place's: the type within a
-    // kind is the membership's, and so is a curator's pin on it (ADR-0084).
-    const claimed = withTypeClaim(before.curated_fields, before.type_claimed);
+    // The membership's claims join the place's: the type within a kind is the
+    // membership's, and so is a curator's pin on it (ADR-0084), as a corrected
+    // World Heritage fact is (#2648), which a held proposal then never writes.
+    const claimed: string[] = [
+      ...((before.curated_fields as string[] | null) ?? []), ...((before.membership_claims as string[] | null) ?? []),
+    ];
     let applied: string[] = [];
     let claimedFieldsSkipped: string[] = [];
     let heldFrom: number | null = null;
