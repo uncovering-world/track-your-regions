@@ -650,7 +650,7 @@ and the build starts afresh.
 | Table | Holds |
 |---|---|
 | `wikidata_entities` | Each kept entity's compact JSON (`lz4`, `toast_tuple_target = 128`) and its sitelink count |
-| `wikidata_claims` | A row per statement of `CLAIM_PROPERTIES`: rank (1, 0, −1), `value_item` for an item value (told by the property's datatype), `value` otherwise, qualifiers |
+| `wikidata_claims` | A row per statement of `CLAIM_PROPERTIES`: rank (1, 0, −1), `value_item` for an item value (told by the property's datatype), `value` otherwise, qualifiers. A World Heritage Site's time on the lists is read here at the start of the UNESCO run (`heritageStatements.ts`, #2648): its stays on the Danger List from the significant events (`P793` = `Q222384`) and the end of its designation (`P1435` = `Q9259`), on the items that name its reference (`P757`). `P793` joined the list with `DERIVE_VERSION` 4, so a re-derive is enough for a copy made before it |
 | `wikidata_labels` | Labels and descriptions in `SUBSET_LANGUAGES`, of the kept entities (derived from their compact form) and of the ring (from the spool) |
 | `wikidata_sitelinks` | Every sitelink of a kept entity |
 | `wikidata_class_closure` | Each class a kept item is an instance of, with itself and every class above it through non-deprecated P279 |
