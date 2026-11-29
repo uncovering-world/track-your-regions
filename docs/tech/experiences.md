@@ -1318,7 +1318,8 @@ chooser offers it (`ReasonMenu`), and the surfaces that offer them. An endpoint 
 | `wrong-place` | Wrong place | a refusal; a region act (`REGION_REFUSAL_REASON_CODES`); an answer to a source's value (`SOURCE_ANSWER_REASON_CODES`) |
 | `duplicate` | Same as another | a refusal; a region act |
 | `gone` | Gone or not built | a refusal; a region act |
-| `source-text` | Source wording unusable as written | an answer to a source's value |
+| `source-page` | The source's own page says otherwise | a correction of World Heritage facts (`HERITAGE_CORRECTION_REASON_CODES`), as *UNESCO's own page says otherwise* |
+| `source-text` | Source wording unusable as written | an answer to a source's value; a correction of World Heritage facts, as *UNESCO's data can't be used as written* |
 | `missing-from-rule` | The rule missed it | an addition: a put-back, a place added to a kind, created or placed in a region by hand (`ADDITION_REASON_CODES`); a place recorded as gone by hand (`GONE_REASON_CODES`), the rule that reads a place as gone having missed it |
 | `never-gone` | It was never gone | a place's gone taken back (`STANDS_REASON_CODES`): the verdict misread it |
 | `rebuilt` | Rebuilt since | a place's gone taken back: it stands again, as Ponte Santa Trinita in Florence does after 1944 |
@@ -3141,7 +3142,8 @@ under a gated source on a place a reader sees, a change waits for a curator, whi
 model never wrote (no inscription yet) the first listing and the first stays pass (`first-date`), so
 Aleppo keeps its In Danger badge on the first run after migration 269 whatever the gate. A site the list names again is listed again.
 The run never ends a listing: the list's silence is a question (`missing_since`), which a curator
-answers. A field a curator claimed is left as it stands.
+answers. A field a curator claimed is left as it stands, and a reading that differs from it is a
+question rather than a write (*A curator's correction*, below).
 
 **Where each fact comes from.** UNESCO's dataset (`whc001`) gives the criteria (`criteria_txt`),
 the area (`area_hectares`), the year of inscription and today's open stay with its year
@@ -3204,6 +3206,68 @@ its question and names its source as the page that was read, linked.
   stays*, *inscription criteria* and *area*, a proposed value with "From Wikidata: Cologne
   Cathedral" or "From UNESCO: …" under it, and an open stay as the In Danger badge with its
   year.
+- *A reading against a curator's correction* (`HeritageConflict.tsx`, from `ConflictCard` when every
+  field it asks about is one of the three below): "Keep your criteria for Cathedral, Alcázar and
+  Archivo de Indias in Seville?", a line saying who changed what and when, and a table of the
+  curator's answer beside UNESCO's data, UNESCO's marked and named by its page.
+
+**A curator's correction, and the run that reads otherwise.** UNESCO's dataset is not always
+right, and the List's own page is the higher word: `whc001` leaves out Seville's (vi), gives the
+Struve Geodetic Arc an area of 0.0, and states none of Cologne Cathedral's stay on the Danger List
+from July 2004 to July 2006. The curate dialog's *World Heritage* block (`HeritageFactsSection.tsx`)
+shows what the record holds (listed since, criteria, area, Danger List) and *Correct…* opens the
+correction (`HeritageCorrectionDialog.tsx`, its form in `heritageForm.ts`): the ten criteria as
+ticks with their labels and meanings, the cultural six apart from the natural four; the area in
+hectares, "The listed site, without its buffer zone."; the stays as rows of from and until, an
+empty until being the stay the site is on today unless *Ended, day not known* is ticked (sent as
+ended with no until), with *+ Add a stay*, a month offered only beside a year and cleared with it; an empty record reads "None recorded", since UNESCO's
+data states no stay of Cologne's either. *Save ▾* asks why it differs
+from UNESCO's data (`HERITAGE_CORRECTION_REASON_CODES`: *UNESCO's own page says otherwise*,
+`source-page`; *UNESCO's data can't be used as written*, `source-text`; *Other…*), and only the
+facts the curator changed are sent. While the save is in flight the form is locked and the dialog
+cannot be dismissed, so its answer never closes a dialog reopened meanwhile.
+
+`PUT /api/experiences/:id/heritage` (`heritageCorrectionController.ts`) writes them through
+`heritageWriter.ts` under the place's lock, on the place's World Heritage membership, and claims
+each one it changed on that membership (`heritage.criteria`, `heritage.area`, `heritage.danger` in
+`source_records.curated_fields`, `setRecordClaims` in `membershipWriter.ts`). A stay the curator
+sent as a stored stay states it keeps that stay and whoever stated it, and any other is the
+curator's (source 11, with `decided_by`), which the schema's hold accepts only beside the
+`heritage.danger` claim. The body refuses an area of 0 or less, a stay whose until is before its
+from or begins before 1972 or on a day ahead, two open stays and a correction with no reason;
+`danger_periods_hold()` refuses overlapping stays at the commit, answered as a 409. The act is
+logged as `edited`, with the membership, the reason and each fact's old and new value, which the
+place's history and its audit rows write in words (`heritageValueText`), under the region the
+curator has open only where the place lies in it and their scope covers it (`loggedRegion`).
+
+The next run that reads a claimed fact otherwise leaves the stored value and records the reading as
+a conflict (`decision.claimed` in `heritageWrites.ts`, filed into the change set's
+`curatedConflicts`), which the review page asks through today's conflict path: the membership's
+claims face the proposal (`claimsFacingSql`, generalised from the type to every claim of
+`MEMBERSHIP_CLAIMS`). For the stays the question is raised only where UNESCO states a stay the
+record does not hold: Cologne's 2004 to 2006, of which UNESCO says nothing, raises none, and a
+curator's 2012 against Aleppo's open stay from 2013 raises one. *Keep my answer* records the
+refused reading (`experience_conflict_decisions`), so the same reading is not asked again. *Use
+UNESCO's* writes the reading (`acceptHeritage`: the stays become UNESCO's alone) and releases the
+claim, so the next run writes UNESCO's data again. The card's curator side is the value the record
+holds now (`fetchPlaceHeritage`), which is what *Keep* keeps, not the one the run's record saw;
+*Keep* waits for a fresh read of a record that is there (not a cached copy being refreshed, not
+an empty answer), the line under the question says nothing of the run's snapshot meanwhile, and a
+read that fails says so, while *Use UNESCO's* takes the value shown;
+each fact names its own claimant: where one curator corrected the criteria and another the area,
+the card asks about "the corrected World Heritage facts" and says whose each row is. The line under
+the question says how UNESCO's reading differs ("UNESCO's data leaves out …"), never an edit the
+curator did not make, and where several facts include the stays it names the stays as what readers
+see. A refresh paused offline counts as a read in progress, so *Keep* waits for it too. Where the
+card asks about several facts, each row has its own pair of answers beside the whole card's. Either answer on a heritage field is
+taken only by a curator whose scope reaches the place on UNESCO's source, as the correction is
+(`heritageScope.ts`, 403 otherwise, the batch answer included). The permission is resolved
+before the writer's transaction (`mayAnswerHeritage`) and applied under the place's lock to the
+fields still open there (`openAnswerRefusal`), so a fact handed back meanwhile asks no scope,
+and one claimed again, or moved onto the place by a merge, does; the
+place's other fields stay any curator of the place's to answer. A held proposal published over a
+correction leaves the claimed fact alone, since the publish reads the membership's claims beside
+the place's (`membershipClaimsSql`), as the conflict queue does.
 
 ### Pictures (`unescoWikidata.ts`, `unescoImageRepair.ts`, `urlSafety.ts`)
 
@@ -7899,6 +7963,8 @@ Every endpoint `frontend/src/api/curation.ts` calls answers through a schema in 
 | DELETE | `/api/experiences/:id/assign/:regionId` | Manual assignment removal; optional `?reasonCode=`, a region act's (no screen offers this act). The entry records the place's standing in the region before and after |
 | DELETE | `/api/experiences/:id/remove-from-region/:regionId` | Full removal (any assignment type). Keeps rejection as guard against spatial recompute; `?reasonCode=`, a region act's, **required**, and optional `&note=`. The entry records how the place was assigned there |
 | PATCH | `/api/experiences/:id/edit` | Editable fields (`name`, descriptions, `type`, `imageUrl`, `tags`, `websiteUrl`, `wikipediaUrl`, `descriptionAdapted`, `commemorates`). The two links are stored in `metadata.website` / `metadata.wikipediaUrl` via JSONB merge, and an `imageUrl` change writes `metadata.imageCredit` in the same statement, each a per-key metadata claim; `commemorates` is the curator's whole list of whom the place commemorates, stored as `{ via: 'curator', subjects }` and claimed, an empty list included (§ Whom or what a place commemorates). An empty string **clears** a field: the column is stored as `NULL` (`clearedToNull` — what every other writer stores for "nothing", and the catalogue holds no `''` in these columns), a metadata link as `null`, and the clearing is claimed like any other edit so the next run does not write the source's value back (#696). **A field it sets answers the held proposal for that field** (`settleHeldByEdit`, `heldSettledByEdit.ts`, #2293). The edit still claims the field, which says "this value is mine now", and [ADR-0038](../decisions/0038-a-held-proposal-is-answered-per-field.md) keeps that apart from a refusal. Beside the claim, every open held row of the place's own fields that the edit wrote, on any membership's pending proposal, is recorded in `experience_held_decisions` by value under the edit's lock: *published* where the stored value is the one proposed, *refused* otherwise. A membership left with nothing open loses its pointer (`clearAnsweredHeldPointers`). A changeset names the object's picture `imageUrl`, the column's field in `CURATED_KEY_BY_FIELD`. The credit is one answer with the picture (ADR-0038 decision 1a, `pictureCreditPartner`): wherever the edit set the picture, it takes the picture row's answer, and is refused where the run proposed a credit alone for the picture the edit replaced, so it is never published later under the curator's photograph. The one credit left asked is the run's beside the run's own picture, published by the edit where the edit could name nobody. A type is answered on the membership the edit wrote it on alone. The `edited` log row names what it answered (`heldSettled`) |
+| GET | `/api/experiences/:id/heritage` | What the List says of a World Heritage Site (#2648, `heritageCorrectionController.ts`): `PlaceHeritage`, `{ heritage: { membership_id, facts, claimed } \| null }`: the facts as the review cards read them (`heritageFactsSql`), off the place's World Heritage membership, and which of `criteria`, `area`, `danger` a curator claimed; null for a place UNESCO does not hold. Curator only, scoped through `resolveExperienceScope` on UNESCO's source (403 otherwise), `no-store` |
+| PUT | `/api/experiences/:id/heritage` | `{ criteria?, areaHa?, stays?, reasonCode, note?, regionId? }`: a curator's correction of the criteria, the inscribed area and the Danger List stays, at least one of them; `reasonCode` from `HERITAGE_CORRECTION_REASON_CODES`, **required**. Writes the facts that changed under the place's lock and claims each on the membership; 409 where nothing changed or two stays overlap (`danger_periods_hold()`), 404 for a place UNESCO does not hold. Answers `HeritageCorrected`, the record as it now stands and the fields corrected; logs `edited` (§ A site's history on the lists). Curator only, scoped as the read, `authenticatedLimiter` |
 | GET | `/api/experiences/:id/curation-log` | Latest curation actions, filtered to the caller's curator scope (see Curation Guarantees) — the place's own and those about every entry a standing merge folded into it, down a chain (`LOG_PLACES_CTE`, `curationLogController.ts`, #1366), each of the latter naming the folded entry (`folded_id`, `folded_name`); a folded entry's copy of a `merged` / `merge_undone` row is left out where the merge's survivor is one of the entries read, which holds the same row; an earlier merge of the entry into another place, since undone, stays |
 | GET | `/api/experiences/commemorates/search` | `?q=` (2–200 characters) — the people and events a name finds on Wikidata, for the edit's `commemorates`: `{ candidates: [{ item, label, description, articleUrl }] }`, best first, at most eight; 502 where Wikidata does not answer (#2144, `commemorationSearch.ts`, `searchLimiter`) |
 | GET | `/api/experiences/review/regions/search` | The regions a curator may narrow the feed to, found by name across every public world view (#1920, `reviewRegionSearchController.ts`): `?query=` of two characters or more, answered `ReviewRegionSearchResults` — `[{ id, name, path, worldViewId, worldView }]`, best first, at most ten, with the matching `GET /api/world-views/:id/regions/search` uses (`runRegionSearch`). No count per result; the feed's total counts the picked one. `requireAuth + requireCurator`, `authenticatedLimiter` |

@@ -845,7 +845,7 @@ A curator's job is to make each place's card right, so everything the card tells
 - an editor the dialog or the card opens to a curator (`PointCorrection` for a point, from the dialog's places; `WorkCorrection` for a work, from the card's work list through `WorkPreviewDialog`);
 - for a field worked out from others, the correction of what it is worked out from. A region chip changes by moving the point it is placed by; a picture's credit changes with its picture; a serial part's article follows the part's item, which the point correction sets.
 
-**What needs none.** A fact the World Heritage List states about a site (the year inscribed, whether it is in danger, its page) is shown as the list states it: the list is the authority on it, and a curator does not overrule it.
+**What needs none.** A fact the World Heritage List states about a site (the year inscribed, its page) is shown as the list states it: the list is the authority on it, and a curator does not overrule it. Its criteria, area and Danger List stays are the exception: UNESCO's dataset gets them wrong where the List's own page does not (Seville's (vi)), so the curate dialog corrects them, claimed against the next run (`docs/tech/experiences.md` § A site's history on the lists).
 
 A review answer alone does not count.
 
