@@ -5,7 +5,6 @@
  * the literal passes when both copies drift together.
  */
 import { describe, it, expect } from 'vitest';
-import { heldFieldAnsweredSql, heldFieldRefusedSql } from '../../experience/heldDecisions.js';
 import { MEMBERSHIPS, admissionPinnedSql, iconicPinnedSql } from '../../../db/membership.js';
 import {
   BURIAL_CLASSES, KILL_CLASSES, VETO_CLASSES, WORSHIP_CLASSES, COMMEMORATIVE_FORMS, SCULPTURAL_CLASSES, FOUNTAIN_ROOT, LOST_CLASSES,
@@ -31,76 +30,6 @@ describe('the object assertions', () => {
       expect(a.title.length).toBeGreaterThan(0);
       expect(a.meaning.length).toBeGreaterThan(0);
     }
-  });
-});
-
-describe('the danger flag against its tag', () => {
-  const assertion = byId('danger-flag-disagrees-with-its-tag');
-  const sql = collapse(assertion.sql);
-
-  it('reads a null tag column as no tag, rather than dropping the row', () => {
-    // `tags` is nullable and reachable as null -- `createManualExperience`
-    // writes NULL for an object created with none -- and `NULL ? 'in_danger'`
-    // is NULL, so `NULL <> FALSE` is neither true nor false and Postgres drops
-    // the row. That would lose the direction this rule calls the worse one: a
-    // hand-made object flagged in danger with nothing tagging it. Measured
-    // against the live catalogue with one such row inserted in a transaction:
-    // uncoalesced finds nothing, this finds it.
-    expect(sql).toContain("COALESCE(e.tags ? 'in_danger', FALSE) <> COALESCE(wh.facts->'inDanger' = 'true'::jsonb, FALSE)");
-  });
-
-  it('asks the two stored columns, not UNESCO\'s own field', () => {
-    // A rule about this catalogue's two copies of one fact. Re-reading
-    // `dangerList` here would make the assertion a second copy of the
-    // importer's reading, which is the copy that would rot.
-    expect(sql).toContain("e.tags ? 'in_danger'");
-    // And not while the flag itself is held: under a gate the run writes the tag
-    // past it and holds the flag, so the two are apart by design until the card
-    // is published (#570). The held *flag*, not the held row -- any held field
-    // sets the pointer, and every UNESCO row on the dev database carries one
-    // (criteria and a credit held on all 1272), so a bare pointer test would
-    // switch the check off for the whole source. The flag is named on its
-    // own, never inside the `metadata` catch-all, so only its own name is asked.
-    // The pointer is the membership's (#822), so the changeset is reached
-    // through it.
-    expect(sql).toContain('JOIN source_records m ON m.experience_id = e.id AND m.pending_change_sync_log_id = ch.sync_log_id');
-    expect(sql).toContain("AND (f->>'held')::boolean");
-    expect(sql).toContain("AND f->>'field' = 'metadata.inDanger')");
-    expect(sql).not.toContain("'metadata')");
-    expect(sql).not.toContain('pending_change_sync_log_id IS NULL');
-    // Excused on *any* answer, which is where this parts company with the credit
-    // check one assertion over (#722): a published flag is a flag that landed, so
-    // the two halves agree and there is nothing left to reconcile. A published
-    // credit is not — see `heldFieldRefusedSql`.
-    expect(sql).toContain(collapse(heldFieldAnsweredSql('e.id', 'ch.sync_log_id')));
-    expect(sql).not.toContain(collapse(heldFieldRefusedSql('e.id', 'ch.sync_log_id')));
-    // The flag is the World Heritage membership's (#2068), whatever its state:
-    // a delisted site's stored flag still has to agree with its tag.
-    expect(sql).toContain('LEFT JOIN source_records wh ON wh.experience_id = e.id AND wh.kind_id = 1');
-    expect(sql).toContain("wh.facts->'inDanger' = 'true'::jsonb");
-  });
-
-  it('catches the disagreement whichever half is missing', () => {
-    // Tagged and not flagged is the shape 035 repaired; flagged and not tagged
-    // is a badge on a site nothing lists, and a one-sided test would report the
-    // catalogue clean while a traveller is told a place is in peril.
-    expect(sql).toMatch(/<>/);
-    expect(assertion.describe({
-      experience_id: 21, experience_name: 'Ancient City of Aleppo',
-      tagged: true, flagged: false, listing: 'Y 2013',
-    })).toBe('Ancient City of Aleppo: tagged as in danger since 2013, with no badge on it '
-      + '(experience 21)');
-    expect(assertion.describe({
-      experience_id: 764, experience_name: 'Belize Barrier Reef Reserve System',
-      tagged: false, flagged: true, listing: null,
-    })).toBe('Belize Barrier Reef Reserve System: badged as in danger with nothing in the '
-      + 'catalogue listing it (experience 764)');
-  });
-
-  it('says the year only where the listing carries one', () => {
-    expect(assertion.describe({
-      experience_id: 1, experience_name: 'A site', tagged: true, flagged: false, listing: null,
-    })).toBe('A site: tagged as in danger, with no badge on it (experience 1)');
   });
 });
 

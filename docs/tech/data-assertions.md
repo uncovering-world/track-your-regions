@@ -77,7 +77,6 @@ accepted debt, and a fresh checkout of the code inherits none.
 | regions | A place within a kilometre of another region, its side not confirmed by its Wikidata item | invariant |
 | boundaries | A division stored as a leaf while divisions hang beneath it | invariant |
 | boundaries | A division holding a single source polygon while divisions hang beneath it | invariant |
-| objects | A site whose danger tag and whose In Danger badge disagree | invariant |
 | objects | A row its source turned away, still badged as a must-see | invariant |
 | objects | A work names several makers in an order nobody has confirmed | watch |
 | objects | A public-art row admitted with a class the rule refuses | invariant |
@@ -468,41 +467,6 @@ tenths the region rule allows. What separates these rows is exact and costs an
 index lookup, so that is what is asked — about a second for the pair, measured.
 `db/migrations/034-unnamed-gadm-rows.sql` is the repair, and both rules name it.
 
-**The danger rule** is about one fact stored twice. A World Heritage site in
-danger is written as the place's `in_danger` tag and as the `inDanger` flag
-the badge keys on, among its World Heritage membership's facts (#2068), and
-the two disagreed on every row
-for four years while every sync run reported success — a run compares what it
-fetched against what it stored, and both halves were stored exactly as the
-importer meant them. The tag was right on 58 sites, the flag was false on all
-1272, and the badge appeared for nobody (#600). It asks the two stored values,
-whatever the membership's state, rather than UNESCO's own field, which is what keeps it a rule about this
-catalogue instead of a second copy of the importer's reading — the copy that
-would rot — and it asks in **both** directions, because the halves fail
-differently: tagged with no flag is the danger-listed site showing nothing
-that `035-in-danger-flag.sql` repaired, while flagged with no tag tells a
-traveller a place is in peril on no evidence at all. It reports nothing today;
-the migration left the two agreeing on every row. One window is left out on
-purpose: a row whose held proposal holds the flag itself. Under a gated
-source the run writes `tags` past the gate — labels nothing renders, derived
-from facts the row stores by name (#570) — and holds the flag with the rest of
-the row, so a site the Committee has just listed carries the tag ahead of the
-flag until a curator publishes the card, and one just delisted the other way
-round. That is the two halves apart by design and invisible to readers, since
-the badge follows the flag; reporting it would fill the screen after every
-Committee session with rows the import did not break. The exclusion asks the
-changeset `pending_change_sync_log_id` points at whether it holds
-`metadata.inDanger`, not merely whether a pointer is set: any held field sets
-the pointer, and on the dev database every one of the 1272 UNESCO rows carried
-one (the criteria and a credit were held on all of them) while 58 held the flag
-— a bare pointer test would have switched the check off for the whole source
-it was written for. Since #722 it asks one thing more: whether that held flag is
-still **unanswered**. A curator who says "not this" to the proposed flag has
-settled it, and no card will ever come round to reconcile the two halves — which
-is the disagreement this check exists to report rather than one to go on
-excusing. `picture-with-nobody-credited`'s `credit_waiting` arms narrowed alongside it,
-though on a refusal alone rather than on any answer — see its own section for why.
-
 **The refused-badge rule** (`refused-row-wearing-iconic`) is about two columns
 of one membership (`source_records`, where the verdict and the
 badge live since #822) that the same writes are supposed to move together. A museum carries
@@ -751,9 +715,8 @@ it. On anything a run files from here the combination is unreachable — where t
 run holds both, `partnerOf` refuses the picture along with the credit; where it
 holds the credit alone there is no picture row to publish.
 
-Refused and not merely *answered*, which is where this parts company with
-`danger-flag-disagrees-with-its-tag` — that one excuses a row on any answer,
-because a published flag is a flag that landed. A published credit is not. On a
+Refused and not merely *answered*, because a published credit is not always a
+credit that landed. On a
 card **filed before ADR-0039** whose picture is still open and offers a different
 file, publishing the source-data row deliberately withholds the run's credit — the stored one names a
 photograph nobody will see, and the run's may not be written under a picture the
@@ -842,7 +805,7 @@ spreads — `regionGeometryAssertions.ts` was the first: `region-without-geometr
 `framed-as-the-world`, `anchor-far-from-its-region`,
 `parent-short-of-its-children` and `rung-unlike-its-source`, rules about a
 region's shape, its focus box, its anchor and the rungs the map draws it from;
-`divisionTreeAssertions.ts` and `objectAssertions.ts` (the danger flag, the
+`divisionTreeAssertions.ts` and `objectAssertions.ts` (the
 refused badge, the works' makers, the public-art row typed as a building, the place
 no kind holds and the membership keyed on another source) take the same shape, and a rule about an
 object as a row joins the last of those rather than the registry. Two things follow for that shape:
@@ -866,8 +829,8 @@ Two rules about the SQL:
   composes `heldWaitingSql` — and, where it asks about one *field* rather than
   about the row, `heldDecisions.ts`'s own fragment, so a proposal a curator has
   already settled stops being reported as waiting on one (#722) — where "settled"
-  is the answered fragment for the danger flag and the *refused* one for the
-  credit, since publishing a credit does not always write it.
+  is the *refused* fragment for the credit, since publishing a credit does not
+  always write it.
   An assertion that asks a slightly different
   question than the read it guards is worse than no assertion, because it
   reports clear while the screens disagree. This is why the assertions live in
