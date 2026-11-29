@@ -10,9 +10,10 @@
  * to say about Charminar's year, and a count of the works Art Museums placed is
  * not Archaeology's. A kind's field lives on that kind's membership
  * (`source_records.facts`) and the place's on the place, so two
- * kinds of one place never write over each other. UNESCO's facts about an
- * inscription are the World Heritage kind's, on its membership (#2068), and
- * UNESCO's page about a site is the place's, like a website (ADR-0138).
+ * kinds of one place never write over each other. What UNESCO's list says of
+ * an inscription is the World Heritage kind's, in tables of its own keyed by
+ * its membership (`heritage.*`, `@tyr/shared/heritage`, #2648), and UNESCO's
+ * page about a site is the place's, like a website (ADR-0138).
  *
  * **Shown.** A gated source may not overwrite what a reader can already see
  * (ADR-0025), so the gate asks a curator about a rewrite of a field a reader is
@@ -30,12 +31,14 @@
  * (`HoverPreviewCard`, `DiscoverHoverCard`), the point card (`PointCard`), the
  * place's links (`PlaceLinks`), the picture's credit (`ImageCreditLine`), the
  * extent (`ExtentLine`), and what the server derives for them from the stored
- * row (`danger_since` from `dangerList`, `experienceDanger.ts`). A field none
- * of them reads, directly or through the server, is `unseen`.
+ * rows (`in_danger` and `danger_since` from the stays on the Danger List,
+ * `date_inscribed` from the listing, `db/inscription.ts`). A field none of
+ * them reads, directly or through the server, is `unseen`.
  *
  * Keyed by the name a run's change record gives the field: a column as
  * `computeChangeSet` names it, `metadata.<key>` for a key of the run's record,
- * which a kind's field keeps although it is stored on the membership, and
+ * which a kind's field keeps although it is stored on the membership,
+ * `heritage.<fact>` for what the list says of a World Heritage Site, and
  * `nameLocal` for every language of the local names, which are reported as
  * `nameLocal.<lang>`. A field a run writes with no entry here fails
  * `placeFields.test.ts` in the backend.
@@ -112,15 +115,15 @@ export const PLACE_FIELDS: Readonly<Record<string, PlaceField>> = {
   stood: place('unseen'),
   used: place('unseen'),
 
-  // The inscription, the World Heritage kind's: a delisted site loses it with
-  // its membership.
-  'metadata.dateInscribed': kind('shown'),
-  'metadata.inDanger': kind('shown'),
-  'metadata.dangerList': kind('shown'),
-  'metadata.criteria': kind('unseen'),
-  'metadata.region': kind('unseen'),
-  'metadata.transboundary': kind('unseen'),
-  'metadata.areaHectares': kind('unseen'),
+  // What the list says of a World Heritage Site, the kind's (#2648). A card
+  // says the year it was inscribed while it is listed ("Inscribed: 1996") and
+  // the In Danger badge while a stay is open; no surface shows the criteria or
+  // the area, though the area sets how far the site's points pair. Their gate
+  // is `heritageWrites.ts`'s, which reads these marks.
+  'heritage.listing': kind('shown'),
+  'heritage.danger': kind('shown'),
+  'heritage.criteria': kind('unseen'),
+  'heritage.area': kind('unseen'),
 
   // A monument's inception year and its makers. A place's year is the item's
   // inception (`P571`), which for a memorial in an older building is the
