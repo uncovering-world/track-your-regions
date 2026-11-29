@@ -122,19 +122,19 @@ LANGUAGE sql IMMUTABLE AS $$ SELECT (y * 12 + m - 1) * 31 + d - 1 $$;
 CREATE OR REPLACE FUNCTION date_first(y INTEGER, m SMALLINT, d SMALLINT, span TEXT) RETURNS INTEGER
 LANGUAGE sql IMMUTABLE AS $$
     SELECT CASE WHEN y IS NULL THEN NULL
-                WHEN span IS NOT NULL THEN day_index(y - (CASE span WHEN 'decade' THEN 10 WHEN 'century' THEN 100 ELSE 1000 END) + 1, 1, 1)
-                WHEN m IS NULL THEN day_index(y, 1, 1)
-                WHEN d IS NULL THEN day_index(y, m, 1)
-                ELSE day_index(y, m, d) END
+                WHEN span IS NOT NULL THEN public.day_index(y - (CASE span WHEN 'decade' THEN 10 WHEN 'century' THEN 100 ELSE 1000 END) + 1, 1, 1)
+                WHEN m IS NULL THEN public.day_index(y, 1, 1)
+                WHEN d IS NULL THEN public.day_index(y, m, 1)
+                ELSE public.day_index(y, m, d) END
 $$;
 
 CREATE OR REPLACE FUNCTION date_last(y INTEGER, m SMALLINT, d SMALLINT, span TEXT) RETURNS INTEGER
 LANGUAGE sql IMMUTABLE AS $$
     SELECT CASE WHEN y IS NULL THEN NULL
-                WHEN span IS NOT NULL THEN day_index(y + (CASE span WHEN 'decade' THEN 10 WHEN 'century' THEN 100 ELSE 1000 END) - 1, 12, 31)
-                WHEN m IS NULL THEN day_index(y, 12, 31)
-                WHEN d IS NULL THEN day_index(y, m, 31)
-                ELSE day_index(y, m, d) END
+                WHEN span IS NOT NULL THEN public.day_index(y + (CASE span WHEN 'decade' THEN 10 WHEN 'century' THEN 100 ELSE 1000 END) - 1, 12, 31)
+                WHEN m IS NULL THEN public.day_index(y, 12, 31)
+                WHEN d IS NULL THEN public.day_index(y, m, 31)
+                ELSE public.day_index(y, m, d) END
 $$;
 
 -- Today as the latest calendar day on Earth (UTC+14, latestDayOnEarth): a place that opens
@@ -157,11 +157,11 @@ CREATE OR REPLACE FUNCTION period_ok(
     from_first INTEGER, until_last INTEGER
 ) RETURNS BOOLEAN
 LANGUAGE sql IMMUTABLE AS $$
-    SELECT approx_date_ok(from_year, from_month, from_day, from_span, from_circa)
-       AND approx_date_ok(until_year, until_month, until_day, until_span, until_circa)
+    SELECT public.approx_date_ok(from_year, from_month, from_day, from_span, from_circa)
+       AND public.approx_date_ok(until_year, until_month, until_day, until_span, until_circa)
        AND (ended OR until_year IS NULL)
-       AND from_first IS NOT DISTINCT FROM date_first(from_year, from_month, from_day, from_span)
-       AND until_last IS NOT DISTINCT FROM date_last(until_year, until_month, until_day, until_span)
+       AND from_first IS NOT DISTINCT FROM public.date_first(from_year, from_month, from_day, from_span)
+       AND until_last IS NOT DISTINCT FROM public.date_last(until_year, until_month, until_day, until_span)
        AND (from_first IS NULL OR until_last IS NULL OR from_first <= until_last);
 $$;
 
@@ -2836,8 +2836,7 @@ END $$;
 -- A kind's own fact is never the place's (ADR-0153): it lives on the kind's
 -- membership (`source_records.facts`), where no other kind's run
 -- writes over it. The readership notes are the keys three runs once kept them
--- under. UNESCO's facts about an inscription are the World Heritage kind's
--- (#2068); the tier that admitted a row, where it is the surroundings one, is
+-- under. The tier that admitted a row, where it is the surroundings one, is
 -- the kind's too (ADR-0171, ADR-0178, #2178). db/migrations/178-a-kind-keeps-its-own-facts.sql,
 -- 180-the-inscription-is-the-world-heritage-kinds.sql and
 -- 195-the-tier-that-admitted-a-row-is-its-kinds-fact.sql move what a database
@@ -2847,8 +2846,7 @@ ALTER TABLE experiences ADD CONSTRAINT experiences_metadata_holds_no_kind_fact_c
     CHECK (NOT (metadata ?| ARRAY['year', 'creators', 'wikidataArtwork', 'wikidataClasses', 'artworkCount',
                                   'totalArtworkSitelinks', 'archaeologyNature', 'wikipediaCategories', 'admissionNote',
                                   'museumReadershipNote', 'worshipReadershipNote', 'publicArtReadershipNote',
-                                  'dateInscribed', 'inDanger', 'dangerList', 'criteria', 'region', 'transboundary',
-                                  'areaHectares', 'tier']));
+                                  'tier']));
 
 -- Spatial indexes for experiences
 CREATE INDEX IF NOT EXISTS idx_experiences_location ON experiences USING GIST(location);
@@ -3301,7 +3299,7 @@ ALTER TABLE source_records ADD COLUMN IF NOT EXISTS wikidata_items TEXT[];
 -- db/migrations/178-a-kind-keeps-its-own-facts.sql for a database whose places
 -- still hold them.
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS facts JSONB NOT NULL DEFAULT '{}'::jsonb;
-COMMENT ON COLUMN source_records.facts IS 'The kind''s own facts about the place (year, creators, wikidataClasses, artworkCount, admissionNote, the tier that admitted the row where it is the surroundings one, a World Heritage Site''s dateInscribed, inDanger, dangerList, criteria, areaHectares, ...), written by the source''s run every pass; one a reader is shown (the inscription year, the danger flag and its listing) waits behind the gate on a held place. No other kind''s run writes them, and a refused membership keeps its own (ADR-0153, ADR-0154, ADR-0171, ADR-0178, #1775, #2068, #2178).';
+COMMENT ON COLUMN source_records.facts IS 'The kind''s own facts about the place (year, creators, wikidataClasses, artworkCount, admissionNote, the tier that admitted the row where it is the surroundings one, ...), written by the source''s run every pass; no reader is shown them. No other kind''s run writes them, and a refused membership keeps its own (ADR-0153, ADR-0154, ADR-0171, ADR-0178, #1775, #2178). A World Heritage Site''s inscription is in tables of its own (db/init/10-world-heritage.sql, #2648).';
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_pin_verdict VARCHAR(10);
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_pin_reason TEXT;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_question_verdict VARCHAR(10);
@@ -5597,8 +5595,7 @@ CREATE TRIGGER pairing_due_membership_update AFTER UPDATE ON source_records
                      OR OLD.reported_name IS DISTINCT FROM NEW.reported_name
                      OR OLD.kind_id IS DISTINCT FROM NEW.kind_id
                      OR OLD.admission IS DISTINCT FROM NEW.admission
-                     OR OLD.curation_state IS DISTINCT FROM NEW.curation_state
-                     OR OLD.facts->'areaHectares' IS DISTINCT FROM NEW.facts->'areaHectares')
+                     OR OLD.curation_state IS DISTINCT FROM NEW.curation_state)
   EXECUTE FUNCTION mark_pairing_due();
 
 DROP TRIGGER IF EXISTS pairing_due_location ON experience_locations;
@@ -9472,55 +9469,6 @@ CREATE TABLE IF NOT EXISTS experience_subjects (
 CREATE UNIQUE INDEX IF NOT EXISTS experience_subjects_one_line ON experience_subjects (experience_id, item) WHERE item IS NOT NULL;
     -- a subject stands on one line only (Big Vishnu's Garuda moves from Depicts to Commemorates)
 
-CREATE TABLE IF NOT EXISTS record_listings (
-    record_id       INTEGER NOT NULL CONSTRAINT record_listings_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
-        -- the membership (or part record) on a list kept outside the catalogue: Liverpool's World
-        -- Heritage record; the Western Tien-Shan part record of Maidantal.
-    ordinal         SMALLINT NOT NULL CONSTRAINT record_listings_ordinal_check CHECK (ordinal > 0),
-        -- time order of the record's listings; a second listing after a gap would be 2 (no World
-        -- Heritage site has one yet).
-    -- the period block, the same seventeen columns and comments as place_periods:
-    from_year INTEGER, from_month SMALLINT, from_day SMALLINT,
-    from_span VARCHAR(10) CONSTRAINT record_listings_from_span_check CHECK (from_span IN ('decade', 'century', 'millennium')),
-    from_circa BOOLEAN NOT NULL DEFAULT false,
-    from_property VARCHAR(12) CONSTRAINT record_listings_from_property_check CHECK (from_property ~ '^P[1-9][0-9]*$'),
-    from_statement TEXT CONSTRAINT record_listings_from_statement_check CHECK (source_id_fits_scheme('wikidata-statement', from_statement)),
-    ended BOOLEAN NOT NULL DEFAULT false,
-    until_year INTEGER, until_month SMALLINT, until_day SMALLINT,
-    until_span VARCHAR(10) CONSTRAINT record_listings_until_span_check CHECK (until_span IN ('decade', 'century', 'millennium')),
-    until_circa BOOLEAN NOT NULL DEFAULT false,
-    until_property VARCHAR(12) CONSTRAINT record_listings_until_property_check CHECK (until_property ~ '^P[1-9][0-9]*$'),
-    until_statement TEXT CONSTRAINT record_listings_until_statement_check CHECK (source_id_fits_scheme('wikidata-statement', until_statement)),
-    from_first INTEGER, until_last INTEGER,
-        -- from_*: the list's own start: Liverpool inscribed 2004 (UNESCO's dataset, every offered
-        -- World Heritage record); from_property NULL for a dataset date, P580 for a designation.
-        -- until_*: 21 July 2021 (offered from P582 of the P1435 statement, confirmed by a curator).
-    ending          VARCHAR(10) CONSTRAINT record_listings_ending_check CHECK (ending IN ('delisted', 'dropped')),
-        -- 'delisted': the list struck the whole site off (Dresden Elbe Valley 2009); 'dropped': a
-        -- serial site's list stopped giving a component (Maidantal, October 2026, once answered).
-    source_id       INTEGER NOT NULL CONSTRAINT record_listings_source_id_fkey REFERENCES experience_sources(id),
-        -- UNESCO (1) for the run's row, World Heritage components (10) for a part record's,
-        -- Curators (11) for a former written on a record that had no period.
-    decided_by      INTEGER CONSTRAINT record_listings_decided_by_fkey REFERENCES users(id) ON DELETE SET NULL,
-    decided_at      TIMESTAMPTZ,
-        -- the curator who closed (former) or reopened the listing, and when.
-    created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
-    updated_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
-    CONSTRAINT record_listings_pkey PRIMARY KEY (record_id, ordinal),
-    CONSTRAINT record_listings_period CHECK (period_ok(
-        from_year, from_month, from_day, from_span, from_circa, ended,
-        until_year, until_month, until_day, until_span, until_circa, from_first, until_last)),
-    CONSTRAINT record_listings_ending_of_end CHECK (ending IS NULL OR ended),
-    CONSTRAINT record_listings_curator_decides CHECK (source_id <> 11 OR decided_at IS NOT NULL),
-    CONSTRAINT record_listings_decided_pair CHECK (decided_by IS NULL OR decided_at IS NOT NULL)
-);
-CREATE UNIQUE INDEX IF NOT EXISTS idx_record_listings_open ON record_listings (record_id) WHERE NOT ended;
-
--- With its slice of #2458: a trigger per event deriving source_records.source_membership from
---   these rows ('present' where the record has no listing row or an open one, 'former'
---   otherwise; only what differs), from which derive_place_listing() follows; and one refusing a
---   source_membership other than the listing rows say (the stands_today_is_derived pattern).
-
 CREATE TABLE IF NOT EXISTS place_seasons (
     id                 SERIAL CONSTRAINT place_seasons_pkey PRIMARY KEY,
     experience_id      INTEGER NOT NULL CONSTRAINT place_seasons_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
@@ -9709,75 +9657,6 @@ CREATE TABLE IF NOT EXISTS experience_time_proposals (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS idx_etp_fingerprint ON experience_time_proposals (experience_id, what, fingerprint);
 CREATE INDEX IF NOT EXISTS idx_etp_open ON experience_time_proposals (experience_id) WHERE decided_at IS NULL AND refused_at IS NULL;
-
--- What UNESCO's dataset says of an inscription: one row per World Heritage membership.
-CREATE TABLE IF NOT EXISTS record_heritage_inscriptions (
-    record_id          integer CONSTRAINT record_heritage_inscriptions_pkey PRIMARY KEY CONSTRAINT record_heritage_inscriptions_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
-    -- The criteria the site is inscribed under: the Struve Geodetic Arc {'(ii)','(iii)','(vi)'}.
-    -- NULL where the dataset no longer carries the property (the Dresden Elbe Valley, the
-    -- Arabian Oryx Sanctuary and Liverpool were delisted and whc001 dropped them).
-    criteria           varchar(6)[]
-                       CONSTRAINT record_heritage_inscriptions_criteria_check CHECK (criteria IS NULL OR (cardinality(criteria) > 0 AND criteria <@ ARRAY['(i)','(ii)','(iii)','(iv)',
-                              '(v)','(vi)','(vii)','(viii)','(ix)','(x)']::varchar[])),
-    -- The inscribed property's area and its buffer zone, in hectares, as the dataset gives
-    -- them; read by the near-pairs threshold (ADR-0046) and the check that names an outline
-    -- more than three times the inscribed area. NULL where the dataset gives none.
-    area_ha            numeric(14,2) CONSTRAINT record_heritage_inscriptions_area_ha_check CHECK (area_ha > 0),
-    buffer_zone_ha     numeric(14,2) CONSTRAINT record_heritage_inscriptions_buffer_zone_ha_check CHECK (buffer_zone_ha >= 0),
-    -- The property crosses a border: the Struve Arc (ten countries) true; Cologne Cathedral false.
-    transboundary      boolean NOT NULL,
-    -- UNESCO's region of the property (@tyr/shared/unescoRegions); NULL on a delisted site the dataset no longer
-    -- carries.
-    unesco_region      varchar(40)
-                       CONSTRAINT record_heritage_inscriptions_unesco_region_check CHECK (unesco_region IN ('Africa','Arab States','Asia and the Pacific',
-                                                'Europe and North America','Latin America and the Caribbean')),
-    -- How many components the dataset lists for the property: 34 for the Struve
-    -- Arc, so a property held as fewer parts than its source counts is a stored fact.
-    components_listed  integer CONSTRAINT record_heritage_inscriptions_components_listed_check CHECK (components_listed > 0)
-);
--- Writer (ADR-0069): the UNESCO run (services/sync/unescoSyncService.ts through kindFacts.ts), and a curator's claimed correction
--- ('inscription.criteria', 'inscription.area') through controllers/experience/membershipWriter.ts under the place's
--- LockedExperience.
--- trg_inscription_on_heritage_record: BEFORE INSERT/UPDATE, refuses a row whose record is
--- not a membership of a kind whose list is kept outside the catalogue and filled by source 1.
--- With its slice of #2458: a trigger AFTER UPDATE OF area_ha marking the place due for pairing
--- (mark_pairing_due(), in place of today's facts->'areaHectares' condition).
-
--- When the property stood on the List of World Heritage in Danger: a period per stay, with
--- its dates. Cologne Cathedral 2004 -> 2006; Liverpool 2012 -> 21 July 2021 (its delisting);
--- the Dresden Elbe Valley 2006 -> 2009; the Bamiyan Valley 2003 -> open.
-CREATE TABLE IF NOT EXISTS record_danger_periods (
-    record_id   integer NOT NULL CONSTRAINT record_danger_periods_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
-    ordinal     smallint NOT NULL CONSTRAINT record_danger_periods_ordinal_check CHECK (ordinal > 0),
-    -- the period block, the same seventeen columns and comments as place_periods:
-    from_year INTEGER, from_month SMALLINT, from_day SMALLINT,
-    from_span VARCHAR(10) CONSTRAINT record_danger_periods_from_span_check CHECK (from_span IN ('decade', 'century', 'millennium')),
-    from_circa BOOLEAN NOT NULL DEFAULT false,
-    from_property VARCHAR(12) CONSTRAINT record_danger_periods_from_property_check CHECK (from_property ~ '^P[1-9][0-9]*$'),
-    from_statement TEXT CONSTRAINT record_danger_periods_from_statement_check CHECK (source_id_fits_scheme('wikidata-statement', from_statement)),
-    ended BOOLEAN NOT NULL DEFAULT false,
-    until_year INTEGER, until_month SMALLINT, until_day SMALLINT,
-    until_span VARCHAR(10) CONSTRAINT record_danger_periods_until_span_check CHECK (until_span IN ('decade', 'century', 'millennium')),
-    until_circa BOOLEAN NOT NULL DEFAULT false,
-    until_property VARCHAR(12) CONSTRAINT record_danger_periods_until_property_check CHECK (until_property ~ '^P[1-9][0-9]*$'),
-    until_statement TEXT CONSTRAINT record_danger_periods_until_statement_check CHECK (source_id_fits_scheme('wikidata-statement', until_statement)),
-    from_first INTEGER, until_last INTEGER,
-        -- Cologne Cathedral: 2004 -> 2006, ended; Aleppo: 2013 -> open.
-    -- Who said it: UNESCO (1) for the dataset's danger list, Curators (11) for a curator's claimed correction.
-    source_id   integer NOT NULL CONSTRAINT record_danger_periods_source_id_fkey REFERENCES experience_sources(id),
-    decided_by  integer CONSTRAINT record_danger_periods_decided_by_fkey REFERENCES users(id) ON DELETE SET NULL,
-    decided_at  timestamptz,
-    created_at  timestamptz NOT NULL DEFAULT now(),
-    CONSTRAINT record_danger_periods_pkey PRIMARY KEY (record_id, ordinal),
-    CONSTRAINT record_danger_periods_period CHECK (period_ok(
-        from_year, from_month, from_day, from_span, from_circa, ended,
-        until_year, until_month, until_day, until_span, until_circa, from_first, until_last)),
-    CONSTRAINT record_danger_periods_curator_decides CHECK (source_id <> 11 OR decided_at IS NOT NULL),
-    CONSTRAINT record_danger_periods_decided_pair CHECK (decided_by IS NULL OR decided_at IS NOT NULL)
-);
-CREATE UNIQUE INDEX IF NOT EXISTS idx_record_danger_periods_open ON record_danger_periods (record_id) WHERE NOT ended;
--- Writer: the UNESCO run (services/sync/dangerListing.ts), and a curator's claimed 'danger' through membershipWriter.ts.
--- 266 carries today's current stay, with its from_year, and closes it once the facts no longer read it.
 
 -- What a Wikidata kind's rule read to admit the membership: its bookkeeping, shown on the
 -- card and never a reader's filter. Writer: the Wikidata runs' kind-facts step
@@ -10119,24 +9998,6 @@ CREATE INDEX IF NOT EXISTS idx_experience_treasure_periods_off_view
 -- The triggers that guard the new tables' own rows
 -- ---------------------------------------------------------------------------
 
--- What UNESCO's dataset says of an inscription, and when the property stood on the Danger List, are
--- the World Heritage list's own facts: a row only on a membership of a kind whose list is kept outside
--- the catalogue, filled by source 1 (Cologne Cathedral's World Heritage membership holds criteria
--- (i)(ii)(iv) and its Danger stay 2004 -> 2006; its Places of worship membership holds neither).
--- A CHECK cannot read another row, so the function is the CHECK.
-CREATE OR REPLACE FUNCTION inscription_on_heritage_record() RETURNS trigger
-LANGUAGE plpgsql AS $$
-BEGIN
-    IF NOT EXISTS (SELECT 1 FROM source_records r
-                     JOIN experience_kinds k ON k.id = r.kind_id
-                    WHERE r.id = NEW.record_id AND r.source_id = 1 AND k.list_kept_outside) THEN
-        RAISE EXCEPTION '% row on record %: not a World Heritage membership of source 1', TG_TABLE_NAME, NEW.record_id
-            USING ERRCODE = 'check_violation';
-    END IF;
-    RETURN NEW;
-END;
-$$;
-
 -- Each class a kind's rule matched is a Wikidata item: Cologne Cathedral's Places of
 -- worship reading holds the item of 'cathedral', never a label. Every element, which a CHECK cannot
 -- iterate without a function.
@@ -10353,63 +10214,6 @@ BEGIN
 END;
 $$;
 
--- The stays on the List of World Heritage in Danger hold together: one record's stays do not overlap (the
--- overlap rule of relation_periods_no_overlap()), their ordinals follow their beginnings (Cologne 2004 -> 2006
--- is stay 1, a stay of 1990 -> 1991 cannot be stay 3), and a curator's stay (Curators, 11) stands only on a
--- membership whose curated_fields claim 'danger', so the next UNESCO run knows to leave it. Deferred: a writer
--- claims the field and writes the stays in either order. curated_fields is still a jsonb list here; the
--- slice that makes it a word array reads the claim as one.
-CREATE OR REPLACE FUNCTION danger_periods_hold() RETURNS trigger
-LANGUAGE plpgsql AS $$
-DECLARE
-  clash record;
-BEGIN
-  IF NOT EXISTS (SELECT 1 FROM record_danger_periods d WHERE d.record_id = NEW.record_id AND d.ordinal = NEW.ordinal) THEN
-    RETURN NULL;
-  END IF;
-  SELECT a.ordinal AS one, b.ordinal AS other INTO clash
-    FROM record_danger_periods a
-    JOIN record_danger_periods b ON b.record_id = a.record_id AND b.ordinal > a.ordinal
-   WHERE a.record_id = NEW.record_id
-     AND COALESCE(a.from_first, -2147483648)
-         <= CASE WHEN NOT b.ended THEN 2147483647 ELSE COALESCE(b.until_last, b.from_first, 2147483647) END
-     AND COALESCE(b.from_first, -2147483648)
-         <= CASE WHEN NOT a.ended THEN 2147483647 ELSE COALESCE(a.until_last, a.from_first, 2147483647) END
-   LIMIT 1;
-  IF FOUND THEN
-    RAISE EXCEPTION 'danger stays % and % of record % overlap', clash.one, clash.other, NEW.record_id
-      USING ERRCODE = 'exclusion_violation';
-  END IF;
-  SELECT a.ordinal AS one, b.ordinal AS other INTO clash
-    FROM record_danger_periods a
-    JOIN record_danger_periods b ON b.record_id = a.record_id AND b.ordinal > a.ordinal
-   WHERE a.record_id = NEW.record_id AND a.from_first > b.from_first
-   LIMIT 1;
-  IF FOUND THEN
-    RAISE EXCEPTION 'danger stay % of record % begins after stay %: the ordinals follow time', clash.one, NEW.record_id, clash.other
-      USING ERRCODE = 'check_violation';
-  END IF;
-  IF EXISTS (SELECT 1 FROM record_danger_periods d
-              WHERE d.record_id = NEW.record_id AND d.ordinal = NEW.ordinal AND d.source_id = 11)
-     AND NOT EXISTS (SELECT 1 FROM source_records s
-                      WHERE s.id = NEW.record_id AND s.curated_fields ? 'danger') THEN
-    RAISE EXCEPTION 'a curator''s danger stay on record % needs the record''s claim on ''danger'' (curated_fields)', NEW.record_id
-      USING ERRCODE = 'check_violation';
-  END IF;
-  RETURN NULL;
-END;
-$$;
-
-DROP TRIGGER IF EXISTS trg_inscription_on_heritage_record ON record_heritage_inscriptions;
-CREATE TRIGGER trg_inscription_on_heritage_record
-    BEFORE INSERT OR UPDATE OF record_id ON record_heritage_inscriptions
-    FOR EACH ROW EXECUTE FUNCTION inscription_on_heritage_record();
-
-DROP TRIGGER IF EXISTS trg_inscription_on_heritage_record ON record_danger_periods;
-CREATE TRIGGER trg_inscription_on_heritage_record
-    BEFORE INSERT OR UPDATE OF record_id ON record_danger_periods
-    FOR EACH ROW EXECUTE FUNCTION inscription_on_heritage_record();
-
 DROP TRIGGER IF EXISTS trg_rule_reads_items ON record_rule_reads;
 CREATE TRIGGER trg_rule_reads_items
     BEFORE INSERT OR UPDATE OF wikidata_classes ON record_rule_reads
@@ -10450,12 +10254,6 @@ CREATE CONSTRAINT TRIGGER trg_relation_keeps_its_periods_held_at
     DEFERRABLE INITIALLY DEFERRED
     FOR EACH ROW WHEN (NEW.relation <> 'held_at')
     EXECUTE FUNCTION relation_keeps_its_periods_held_at();
-
-DROP TRIGGER IF EXISTS trg_danger_periods_hold ON record_danger_periods;
-CREATE CONSTRAINT TRIGGER trg_danger_periods_hold
-    AFTER INSERT OR UPDATE ON record_danger_periods
-    DEFERRABLE INITIALLY DEFERRED
-    FOR EACH ROW EXECUTE FUNCTION danger_periods_hold();
 
 DROP TRIGGER IF EXISTS regions_delete_reasks_held_at ON regions;
 CREATE TRIGGER regions_delete_reasks_held_at

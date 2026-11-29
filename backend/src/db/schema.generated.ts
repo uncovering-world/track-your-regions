@@ -1425,10 +1425,6 @@ export interface RecordHeritageInscriptionsRow {
   record_id: number;
   criteria: string[] | null;
   area_ha: string | null;
-  buffer_zone_ha: string | null;
-  transboundary: boolean;
-  unesco_region: string | null;
-  components_listed: number | null;
 }
 
 /** The table `record_listings`. */
@@ -2617,7 +2613,6 @@ export const COLUMN_WIDTHS = {
   },
   record_heritage_inscriptions: {
     criteria: 6,
-    unesco_region: 40,
   },
   record_listings: {
     from_span: 10,
@@ -2948,9 +2943,6 @@ export const CHECK_VALUES = {
   record_geometries: {
     door: ["local", "qlever", "overpass"],
     role: ["outline", "buffer", "line"],
-  },
-  record_heritage_inscriptions: {
-    unesco_region: ["Africa", "Arab States", "Asia and the Pacific", "Europe and North America", "Latin America and the Caribbean"],
   },
   record_listings: {
     ending: ["delisted", "dropped"],
