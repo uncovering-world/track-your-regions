@@ -8,6 +8,12 @@
  * held to this list by `backend/src/db/heritageWriter.db.test.ts`.
  */
 
+/**
+ * The year the World Heritage Convention was adopted: no stay on its lists
+ * begins before it. A curator's correction is refused a stay that does (#2648).
+ */
+export const FIRST_LIST_YEAR = 1972;
+
 /** UNESCO's ten selection criteria as the List writes them, in its order: (i)-(vi) cultural, (vii)-(x) natural. */
 export const HERITAGE_CRITERIA = ['(i)', '(ii)', '(iii)', '(iv)', '(v)', '(vi)', '(vii)', '(viii)', '(ix)', '(x)'] as const;
 export type HeritageCriterion = (typeof HERITAGE_CRITERIA)[number];

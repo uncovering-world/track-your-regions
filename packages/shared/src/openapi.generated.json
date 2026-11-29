@@ -17620,6 +17620,114 @@
         }
       }
     },
+    "/api/experiences/{id}/heritage": {
+      "get": {
+        "operationId": "getExperiencesByIdHeritage",
+        "summary": "What the List says of a World Heritage Site, and which facts a curator corrected, for the curator's card",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceHeritage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "putExperiencesByIdHeritage",
+        "summary": "Correct a World Heritage Site's criteria, area or Danger List stays; a later run that reads otherwise asks",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeritageCorrectionBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeritageCorrected"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/geocode/search": {
       "get": {
         "operationId": "getGeocodeSearch",
@@ -29823,6 +29931,204 @@
         "additionalProperties": false,
         "description": "One part of an object whose field a gated run held (ADR-0037), with what the stored row adds. The row's fields are null where no offered row answers to the record."
       },
+      "HeritageCorrected": {
+        "type": "object",
+        "properties": {
+          "heritage": {
+            "$ref": "#/components/schemas/HeritageRecord"
+          },
+          "corrected": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "heritage.criteria",
+                "heritage.area",
+                "heritage.danger"
+              ]
+            },
+            "description": "The facts this correction changed and claimed."
+          }
+        },
+        "required": [
+          "heritage",
+          "corrected"
+        ],
+        "additionalProperties": false,
+        "description": "A curator's correction of a World Heritage Site's facts (#2648)."
+      },
+      "HeritageCorrectionBody": {
+        "type": "object",
+        "properties": {
+          "criteria": {
+            "description": "The criteria the site is inscribed under, any order: [\"(i)\", \"(ii)\", \"(iii)\", \"(vi)\"].",
+            "minItems": 1,
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "(i)",
+                "(ii)",
+                "(iii)",
+                "(iv)",
+                "(v)",
+                "(vi)",
+                "(vii)",
+                "(viii)",
+                "(ix)",
+                "(x)"
+              ]
+            }
+          },
+          "areaHa": {
+            "description": "The inscribed property's area in hectares, without its buffer zone; more than 0.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000000
+          },
+          "stays": {
+            "description": "Every stay on the List of World Heritage in Danger, the whole list, any order.",
+            "maxItems": 30,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "year": {
+                          "type": "integer",
+                          "minimum": 1972,
+                          "maximum": 9999
+                        },
+                        "month": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 12
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "day": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 31
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "year",
+                        "month",
+                        "day"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "When the stay began; null where that is not known."
+                },
+                "ended": {
+                  "type": "boolean",
+                  "description": "Whether the site has left the Danger List since; false for the stay it is on today."
+                },
+                "until": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "year": {
+                          "type": "integer",
+                          "minimum": 1972,
+                          "maximum": 9999
+                        },
+                        "month": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 12
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "day": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 31
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "year",
+                        "month",
+                        "day"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "When it left; null on the open stay, and on one that ended on a day not known."
+                }
+              },
+              "required": [
+                "from",
+                "ended",
+                "until"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "reasonCode": {
+            "type": "string",
+            "enum": [
+              "source-page",
+              "source-text",
+              "other"
+            ],
+            "description": "Why the facts differ from UNESCO's data, kept in the log entry."
+          },
+          "note": {
+            "description": "The curator's words under \"Other…\", kept in the log entry.",
+            "type": "string",
+            "maxLength": 1000
+          },
+          "regionId": {
+            "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647
+          }
+        },
+        "required": [
+          "reasonCode"
+        ],
+        "additionalProperties": false
+      },
       "HeritageFacts": {
         "type": "object",
         "properties": {
@@ -30128,6 +30434,39 @@
         ],
         "additionalProperties": false,
         "description": "What the List says of a World Heritage Site, as its run wrote it (#2648)."
+      },
+      "HeritageRecord": {
+        "type": "object",
+        "properties": {
+          "membership_id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The place's World Heritage membership, which holds the facts."
+          },
+          "facts": {
+            "$ref": "#/components/schemas/HeritageFacts"
+          },
+          "claimed": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "heritage.criteria",
+                "heritage.area",
+                "heritage.danger"
+              ]
+            },
+            "description": "The facts a curator corrected, which a run leaves as they stand and asks about where it reads otherwise."
+          }
+        },
+        "required": [
+          "membership_id",
+          "facts",
+          "claimed"
+        ],
+        "additionalProperties": false,
+        "description": "A World Heritage Site's facts, as its record holds them."
       },
       "HierarchyReviewAction": {
         "type": "object",
@@ -35215,6 +35554,27 @@
         ],
         "additionalProperties": false,
         "description": "Where a whole is, measured over the places of it this caller is shown, as a region's frame is (#2122): the Struve Geodetic Arc from Hammerfest to the Black Sea. A whole has no coordinate of its own."
+      },
+      "PlaceHeritage": {
+        "type": "object",
+        "properties": {
+          "heritage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HeritageRecord"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null for a place UNESCO does not hold as a World Heritage Site."
+          }
+        },
+        "required": [
+          "heritage"
+        ],
+        "additionalProperties": false,
+        "description": "What the List says of a place, for the curator's card (#2648)."
       },
       "PlaceIdentifier": {
         "type": "object",
