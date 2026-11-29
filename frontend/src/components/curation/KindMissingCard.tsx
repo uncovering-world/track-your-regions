@@ -21,6 +21,7 @@ import type { SourceMembership } from '@tyr/shared/lifecycle';
 import { formatDateTime } from '../../utils/dateFormat';
 import { ItemHeader, messageFor } from './queueCard';
 import { CrowdingWayIn } from './crowding/CrowdingWayIn';
+import { HeritageMissingAnswer } from './HeritageMissing';
 
 type OnDone = (message?: string, experienceId?: number) => void;
 
@@ -40,6 +41,19 @@ export function KindMissingCard({ items, onDone }: { items: ReviewQueueItem[]; o
 }
 
 function KindSection({ item, onDone }: { item: ReviewQueueItem; onDone: OnDone }) {
+  // A World Heritage Site asks whether the List removed it, and on which day (#2648).
+  if (item.kept_as_former === true) {
+    return (
+      <Stack sx={{ border: 1, borderColor: 'divider', borderRadius: 1, p: 2 }}>
+        <HeritageMissingAnswer item={item} onDone={onDone} membershipId={item.membership_id ?? undefined} />
+        <CrowdingWayIn item={item} />
+      </Stack>
+    );
+  }
+  return <ListedKindSection item={item} onDone={onDone} />;
+}
+
+function ListedKindSection({ item, onDone }: { item: ReviewQueueItem; onDone: OnDone }) {
   const [note, setNote] = useState('');
   const kind = item.kind_name;
   const seen = item.seen_in ?? [];
@@ -76,9 +90,7 @@ function KindSection({ item, onDone }: { item: ReviewQueueItem; onDone: OnDone }
       />
       <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
         <Button variant="outlined" disabled={decide.isPending} onClick={() => decide.mutate('former')}>
-          {item.kept_as_former
-            ? `Delisted — keep it under ${kind}, marked former`
-            : `No longer ${kind} — take it out of that list`}
+          No longer {kind} — take it out of that list
         </Button>
         <Button variant="text" disabled={decide.isPending} onClick={() => decide.mutate('present')}>
           False alarm — it stays under {kind}

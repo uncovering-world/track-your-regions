@@ -37,6 +37,9 @@ import { HeldAnswer, wholeHeldSelection, type HeldSelection } from './HeldAnswer
 import { heldRefusalOutcomeFor, mergedPublishResult, PartlyPublished, publishOutcomeFor } from './publishOutcome';
 import { PartPreviewDialog } from './PartPreviewDialog';
 import { ArrivedTable, RowAnswer } from './ArrivedTable';
+import {
+  HERITAGE_KEEP_OUT_REASONS, HERITAGE_KEEP_OUT_WORDS, HeritageArrivalTable, heritageArrivalQuestion, heritagePublishLabel,
+} from './HeritageArrival';
 import { movedPointGroups } from './movedPointGroups';
 import { sectionKind, sharedKinds, type GatedGroup } from './gatedGroup';
 import { VisitReadingLine } from './VisitReadingLine';
@@ -110,7 +113,7 @@ export function GatedSection({ group, heading, onDone }: {
   // picture row on a card that proposes a picture and no credit beside it.
   const context = {
     proposed, inDanger: item.in_danger, dangerSince: item.danger_since, imageCredit: item.image_credit ?? null,
-    experienceId: item.id,
+    experienceId: item.id, place: { name: item.name, externalId: item.external_id },
   };
   const rows = rowsFor(proposed, context);
   // The held fields of the object's parts, one group per part under the object's
@@ -225,6 +228,9 @@ export function GatedSection({ group, heading, onDone }: {
     },
   });
   const answering = publish.isPending || refuse.isPending || keepOut.isPending || turnDown.isPending;
+  // A World Heritage arrival asks its own question, in its own words (#2648).
+  const heritage = arrival?.heritage ?? null;
+  const heritageAsks = heritage && arrival ? heritageArrivalQuestion(item.name, heritage, seenIn(arrival)) : null;
 
   return (
     <Box sx={heading ? { border: 1, borderColor: 'divider', borderRadius: 1, p: 2 } : undefined}>
@@ -233,18 +239,25 @@ export function GatedSection({ group, heading, onDone }: {
       )}
       {/* A held half names its run in the summary above its table; the line here is
           for the cards that have no table — an arrival, or contents alone. */}
-      {!held && (
+      {heritageAsks && (
+        <>
+          <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600 }}>{heritageAsks.question}</Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>{heritageAsks.line}</Typography>
+        </>
+      )}
+      {!held && !heritageAsks && (
         <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 1.5 }}>
           {runNote(group)}
         </Typography>
       )}
 
       <Stack divider={<Divider flexItem />} spacing={1.5} sx={{ mb: 2 }}>
-        {arrival && (
+        {arrival && !heritage && (
           <GatedRow label="object">
             <Typography variant="body2">{arrivalNote(arrival)}</Typography>
           </GatedRow>
         )}
+        {arrival && heritage && <HeritageArrivalTable item={arrival} heritage={heritage} />}
 
         {/* A card whose held fields, its parts' included, make no row — tags an earlier run filed, which
             are no longer a question, or a fact with no value on either side (#1774)
@@ -371,7 +384,7 @@ export function GatedSection({ group, heading, onDone }: {
           disabled={answering}
           onClick={() => publish.mutate(undefined)}
         >
-          {publishLabel(group, heading !== undefined, points === 0 && works === 0)}
+          {heritage ? heritagePublishLabel(heritage) : publishLabel(group, heading !== undefined, points === 0 && works === 0)}
         </Button>
         {/* A card of held values alone answers whole in its table's words, both
             ways (#2222): "Keep all current" refuses every held field, the
@@ -392,7 +405,18 @@ export function GatedSection({ group, heading, onDone }: {
             a moved point, an arrived work — so a card-level no would only say
             one of those twice. "Not a <kind>" is itself the reason; every
             other reason is a line under "Turn away" (#863). */}
-        {arrival && (
+        {arrival && heritage && (
+          <ReasonMenu
+            label="Keep out"
+            reasons={HERITAGE_KEEP_OUT_REASONS}
+            words={HERITAGE_KEEP_OUT_WORDS}
+            heading="Why keep it out?"
+            color="warning"
+            disabled={answering}
+            onChoose={(reasonCode, note) => keepOut.mutate({ reasonCode, note })}
+          />
+        )}
+        {arrival && !heritage && (
           <Button
             variant="outlined"
             color="warning"
@@ -402,7 +426,7 @@ export function GatedSection({ group, heading, onDone }: {
             {notOfKind(arrival.kind_id, arrival.kind_name)}
           </Button>
         )}
-        {arrival && (
+        {arrival && !heritage && (
           <ReasonMenu
             label="Turn away"
             reasons={TURN_AWAY_REASONS}
@@ -412,7 +436,7 @@ export function GatedSection({ group, heading, onDone }: {
           />
         )}
         {/* The arrival's third answer (#2213): the kind it belongs in instead. */}
-        {arrival && (
+        {arrival && !heritage && (
           <ArrivalKindChoice
             experienceId={group.id}
             name={item.name}
@@ -428,9 +452,11 @@ export function GatedSection({ group, heading, onDone }: {
         )}
       </Stack>
 
-      <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 1.5 }}>
-        {holdingNote(group)}
-      </Typography>
+      {!heritage && (
+        <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 1.5 }}>
+          {holdingNote(group)}
+        </Typography>
+      )}
 
       {/* The run's own question, beside the sentence saying what is being held.
           A rule that cannot settle a row writes down what it saw and holds it

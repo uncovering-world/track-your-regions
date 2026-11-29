@@ -3886,6 +3886,111 @@ export interface PartOf {
   component_ref: string | null;
 }
 
+export type HeritageFactsListingsItemEnding = typeof HeritageFactsListingsItemEnding[keyof typeof HeritageFactsListingsItemEnding] | null;
+
+
+export const HeritageFactsListingsItemEnding = {
+  delisted: 'delisted',
+  dropped: 'dropped',
+} as const;
+
+export type HeritageFactsListingsItemFrom = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /**
+     * The Wikidata statement that dates it, whose id begins with its item: Q2021552$….
+     * @nullable
+     */
+  statement: string | null;
+} | null;
+
+/**
+ * Null on an ended period whose end is not known.
+ */
+export type HeritageFactsListingsItemUntil = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /**
+     * The Wikidata statement that dates it, whose id begins with its item: Q2021552$….
+     * @nullable
+     */
+  statement: string | null;
+} | null;
+
+export type HeritageFactsListingsItem = {
+  from: HeritageFactsListingsItemFrom;
+  ended: boolean;
+  /** Null on an ended period whose end is not known. */
+  until: HeritageFactsListingsItemUntil;
+  ending: HeritageFactsListingsItemEnding;
+};
+
+export type HeritageFactsStaysItemFrom = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /**
+     * The Wikidata statement that dates it, whose id begins with its item: Q2021552$….
+     * @nullable
+     */
+  statement: string | null;
+} | null;
+
+/**
+ * Null on an ended period whose end is not known.
+ */
+export type HeritageFactsStaysItemUntil = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /**
+     * The Wikidata statement that dates it, whose id begins with its item: Q2021552$….
+     * @nullable
+     */
+  statement: string | null;
+} | null;
+
+export type HeritageFactsStaysItem = {
+  from: HeritageFactsStaysItemFrom;
+  ended: boolean;
+  /** Null on an ended period whose end is not known. */
+  until: HeritageFactsStaysItemUntil;
+};
+
+/**
+ * What the List says of a World Heritage Site, as its run wrote it (#2648).
+ */
+export interface HeritageFacts {
+  /** The criteria the site was inscribed under, in the List's order: ["(ii)", "(iii)", "(iv)"]. */
+  criteria: string[] | null;
+  /**
+     * The inscribed property's area in hectares, the core zone only; null where not given.
+     * @nullable
+     */
+  area_ha: number | null;
+  listings: HeritageFactsListingsItem[];
+  /** The stays on the List of World Heritage in Danger. */
+  stays: HeritageFactsStaysItem[];
+}
+
 export type ProposedFieldSignificance = typeof ProposedFieldSignificance[keyof typeof ProposedFieldSignificance];
 
 
@@ -4882,6 +4987,34 @@ export interface CardCrowding {
 }
 
 /**
+ * The day Wikidata states the designation ended, or null where it states none.
+ */
+export type ReviewQueueItemListingEndOfferWikidata = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** The Wikidata item whose World Heritage designation states the end: Q2021552. */
+  item: string;
+  /**
+     * The item's label, the name of the page the card links; null where the subset holds none.
+     * @nullable
+     */
+  label: string | null;
+} | null;
+
+/**
+ * On a missing card whose former would end a World Heritage listing (#2648): the day the card offers as the end of the listing. Absent where the place holds no listed World Heritage membership.
+ */
+export type ReviewQueueItemListingEndOffer = {
+  /** The day Wikidata states the designation ended, or null where it states none. */
+  wikidata: ReviewQueueItemListingEndOfferWikidata;
+};
+
+/**
  * An object waiting on a curator, or one a curator can take a verdict back from.
  */
 export interface ReviewQueueItem {
@@ -4942,6 +5075,10 @@ export interface ReviewQueueItem {
   seen_in?: string[];
   /** On a kind its source stopped listing (#1264): whether that kind keeps a delisted place, marked former, rather than letting it go. Absent on every other card. */
   kept_as_former?: boolean;
+  /** On a missing card whose former would end a World Heritage listing (#2648): the day the card offers as the end of the listing. Absent where the place holds no listed World Heritage membership. */
+  listing_end_offer?: ReviewQueueItemListingEndOffer;
+  /** On a World Heritage arrival: what the List says of the site, each fact with where it came from. */
+  heritage?: HeritageFacts;
   /**
      * The run's own question about a row it could not settle by its rule (ADR-0058).
      * @nullable
@@ -6056,6 +6193,19 @@ export type PlaceStateBodyExpected = {
   flagged: boolean;
 };
 
+/**
+ * With former on a World Heritage membership: the day its listing ended, or null where it is not known.
+ */
+export type PlaceStateBodyListingEnded = {
+  /**
+     * @minimum 1
+     * @maximum 9999
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+
 export interface PlaceStateBody {
   membership?: PlaceStateBodyMembership;
   gone?: boolean;
@@ -6075,6 +6225,8 @@ export interface PlaceStateBody {
      * @exclusiveMinimum 0
      */
   membershipId?: number;
+  /** With former on a World Heritage membership: the day its listing ended, or null where it is not known. */
+  listingEnded?: PlaceStateBodyListingEnded;
 }
 
 /**

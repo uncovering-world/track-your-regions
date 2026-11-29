@@ -33,7 +33,7 @@ export interface Reasoned<L extends readonly CurationReasonCode[]> {
 }
 
 export function ReasonMenu<C extends CurationReasonCode>({
-  label, reasons, onChoose, disabled = false, color = 'inherit', variant = 'outlined', size, heading,
+  label, reasons, onChoose, disabled = false, color = 'inherit', variant = 'outlined', size, heading, words: named,
 }: {
   /** The act, as the button names it; the chevron is drawn beside it. */
   label: string;
@@ -47,6 +47,12 @@ export function ReasonMenu<C extends CurationReasonCode>({
   size?: ButtonProps['size'];
   /** A line above the reasons saying what they are about, where the button's label does not. */
   heading?: string;
+  /**
+   * A reason in the words of this surface's act, where the shared words would be vaguer: a World
+   * Heritage arrival kept out as "Never a World Heritage Site" rather than "Not this kind of place".
+   * The code a query groups by stays the shared one.
+   */
+  words?: Partial<Record<C, string>>;
 }) {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const [asking, setAsking] = useState(false);
@@ -87,7 +93,7 @@ export function ReasonMenu<C extends CurationReasonCode>({
           <ListSubheader sx={{ lineHeight: 1.5, py: 1, maxWidth: 300, whiteSpace: 'normal' }}>{heading}</ListSubheader>
         )}
         {listed.map(code => (
-          <MenuItem key={code} onClick={() => choose(code)}>{CURATION_REASON_WORDS[code]}</MenuItem>
+          <MenuItem key={code} onClick={() => choose(code)}>{named?.[code] ?? CURATION_REASON_WORDS[code]}</MenuItem>
         ))}
         {listed.length > 0 && <Divider />}
         <MenuItem onClick={askWords}>{CURATION_REASON_WORDS.other}…</MenuItem>

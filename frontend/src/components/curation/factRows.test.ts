@@ -3,7 +3,7 @@
  *
  * What is worth pinning is the shape a curator reads: which rows a proposal makes, of
  * what kind, and which fields never make one. The examples are the queue's own — Bamiyan's
- * held card from run 68, the Louvre's from museum run 64.
+ * held card, as a gated UNESCO run would file it, the Louvre's from museum run 64.
  */
 
 import { describe, it, expect, vi } from 'vitest';
@@ -11,16 +11,19 @@ import { partGroups, rowsFor, summarize } from './factRows';
 
 const NO_CONTEXT = { proposed: [] };
 
-/** Bamiyan's held card from run 68, as the queue carries it. */
+/** A stay on the Danger List from `year`, still open, as `heritageWrites.ts` files it. */
+const openStay = (year: number) => ({ from: { year, month: null, day: null }, ended: false, until: null });
+
+/** Bamiyan's held card, as the queue carries it: a run of an older shape filed its tags too. */
 const bamiyan = [
-  { field: 'tags', old: [], new: ['criterion_i', 'criterion_ii', 'in_danger'], held: true },
-  { field: 'metadata.inDanger', old: false, new: true, held: true },
+  { field: 'tags', old: [], new: ['criterion_i', 'criterion_ii'], held: true },
+  { field: 'heritage.danger', old: null, new: [openStay(2003)], held: true },
   {
     field: 'metadata',
-    old: { website: 'https://whc.unesco.org/en/list/208', region: 'Asia and the Pacific' },
+    old: { unescoUrl: 'https://whc.unesco.org/en/list/208', wikipediaUrl: 'https://en.wikipedia.org/wiki/Buddhas_of_Bamiyan' },
     new: {
-      website: 'https://whc.unesco.org/en/list/208', region: 'Asia and the Pacific',
-      criteria: '(i)(ii)(iii)(iv)', imageCredit: { author: 'Graciela Gonzalez Brigas', license: '© UNESCO' },
+      unescoUrl: 'https://whc.unesco.org/en/list/208', wikipediaUrl: 'https://en.wikipedia.org/wiki/Bamyan_Valley',
+      imageCredit: { author: 'Graciela Gonzalez Brigas', license: '© UNESCO' },
     },
     held: true,
   },
@@ -31,7 +34,7 @@ describe('rowsFor', () => {
     const [arrived] = rowsFor([{ field: 'metadata.wikidataQid', old: null, new: 'Q184427' }], NO_CONTEXT);
     const [replaced] = rowsFor([{ field: 'metadata.wikidataQid', old: 'Q184427', new: 'Q1' }], NO_CONTEXT);
     expect([arrived.event, replaced.event]).toEqual([false, true]);
-    expect(rowsFor([{ field: 'metadata.inDanger', old: false, new: true }], NO_CONTEXT)[0].event).toBe(true);
+    expect(rowsFor([{ field: 'heritage.danger', old: null, new: [openStay(2026)] }], NO_CONTEXT)[0].event).toBe(true);
   });
 
   it("credits UNESCO's text on the place's description row, never on a point's, whose line is Wikidata's", () => {
@@ -45,9 +48,9 @@ describe('rowsFor', () => {
 
   it('makes one row per fact that moved, named as the fact, in the order the queue gave', () => {
     const rows = rowsFor(bamiyan, NO_CONTEXT);
-    expect(rows.map(r => r.meaning.label)).toEqual(['in danger', 'inscription criteria', 'picture credit']);
+    expect(rows.map(r => r.meaning.label)).toEqual(['Danger List stays', 'picture credit', 'Wikipedia']);
     // The keys that agree are not rows, and the storage grouping is not a row either.
-    expect(rows.map(r => r.id)).toEqual(['metadata.inDanger', 'metadata.criteria', 'metadata.imageCredit']);
+    expect(rows.map(r => r.id)).toEqual(['heritage.danger', 'metadata.imageCredit', 'metadata.wikipediaUrl']);
   });
 
   it('keeps tags off the card, even where an older run filed them', () => {
@@ -56,7 +59,7 @@ describe('rowsFor', () => {
 
   it('says what kind of change each row is', () => {
     const rows = rowsFor(bamiyan, NO_CONTEXT);
-    expect(rows.map(r => r.kind)).toEqual(['changed', 'new', 'new']);
+    expect(rows.map(r => r.kind)).toEqual(['new', 'new', 'changed']);
     expect(rowsFor([{ field: 'metadata', old: { criteria: '(i)' }, new: {} }], NO_CONTEXT)[0].kind).toBe('removed');
     // An empty list is nothing, to a person.
     expect(rowsFor([{ field: 'countryNames', old: [], new: ['France'] }], NO_CONTEXT)[0].kind).toBe('new');
@@ -64,7 +67,7 @@ describe('rowsFor', () => {
 
   it('keeps the rows of one field together and lets them share its answer', () => {
     const rows = rowsFor(bamiyan, NO_CONTEXT);
-    expect(rows.filter(r => r.field === 'metadata').map(r => r.id)).toEqual(['metadata.criteria', 'metadata.imageCredit']);
+    expect(rows.filter(r => r.field === 'metadata').map(r => r.id)).toEqual(['metadata.imageCredit', 'metadata.wikipediaUrl']);
   });
 
   it('gives each local name a row of its own, and its own field to be answered by', () => {
@@ -132,7 +135,7 @@ describe('rowsFor', () => {
 
   it('carries the sentence the fact has about this change, with the object as readers see it', () => {
     const [danger] = rowsFor([bamiyan[1]], { proposed: [], inDanger: true, dangerSince: 2003 });
-    expect(danger.sentence).toContain('Readers already see this badge');
+    expect(danger.sentence).toContain('Readers already see the In Danger badge');
   });
 
   it('carries who claimed the field a conflict card asks about', () => {
@@ -149,24 +152,24 @@ describe('rowsFor', () => {
     const reinaSofia = [
       { field: 'metadata.creators', old: [], new: undefined },
       { field: 'description', old: '', new: null },
-      { field: 'metadata.inDanger', old: false, new: true },
+      { field: 'metadata.wikipediaUrl', old: null, new: 'https://en.wikipedia.org/wiki/Museo_Reina_Sof%C3%ADa' },
     ];
-    expect(rowsFor(reinaSofia, NO_CONTEXT).map(r => r.field)).toEqual(['metadata.inDanger']);
+    expect(rowsFor(reinaSofia, NO_CONTEXT).map(r => r.field)).toEqual(['metadata.wikipediaUrl']);
   });
 
   it('makes no row for a key that is empty on both sides inside a field with named parts', () => {
     const rows = rowsFor([{
-      field: 'metadata', old: { region: 'Europe', tags: [] }, new: { region: 'Europe and North America', tags: null },
+      field: 'metadata', old: { website: 'http://louvre.fr', tags: [] }, new: { website: 'https://www.louvre.fr', tags: null },
     }], NO_CONTEXT);
-    expect(rows.map(r => r.id)).toEqual(['metadata.region']);
+    expect(rows.map(r => r.id)).toEqual(['metadata.website']);
   });
 });
 
 describe('summarize', () => {
   it('counts the rows by kind, for the line that says what a run proposes', () => {
     const byKind = summarize(rowsFor(bamiyan, NO_CONTEXT));
-    expect(byKind.changed.map(r => r.meaning.label)).toEqual(['in danger']);
-    expect(byKind.new.map(r => r.meaning.label)).toEqual(['inscription criteria', 'picture credit']);
+    expect(byKind.changed.map(r => r.meaning.label)).toEqual(['Wikipedia']);
+    expect(byKind.new.map(r => r.meaning.label)).toEqual(['Danger List stays', 'picture credit']);
     expect(byKind.removed).toEqual([]);
   });
 

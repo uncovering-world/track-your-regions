@@ -169,18 +169,16 @@ describe('ReviewQueue', () => {
     });
 
     it('says up front when everything on a held card arrives rather than changes', async () => {
-      // Bamiyan's card from run 68, which is the shape of 1272 cards on this catalogue:
-      // the criteria and a picture credit appear where there was nothing. A value
-      // replacing one readers can see is a different question, and the card says
-      // which it is before the rows (#570).
+      // Bamiyan's card from a gated run: the criteria appear where there was
+      // nothing. A value replacing one readers can see is a different question,
+      // and the card says which it is before the rows (#570).
       mockedFetch.mockResolvedValue({
         missing: [], refused: [], conflicts: [], contents: [], limit: 25,
         held: [{
           ...HELD,
           proposed: [
-            { field: 'tags', old: [], new: ['criterion_i', 'in_danger'], held: true },
-            { field: 'metadata', old: { website: 'https://whc.unesco.org/en/list/208' },
-              new: { website: 'https://whc.unesco.org/en/list/208', criteria: '(i)(ii)' }, held: true },
+            { field: 'tags', old: [], new: ['criterion_i'], held: true },
+            { field: 'heritage.criteria', old: null, new: ['(i)', '(ii)'], held: true },
           ],
         }],
       });

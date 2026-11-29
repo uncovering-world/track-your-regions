@@ -22,7 +22,7 @@ import type { ReviewAddress } from '../utils/appUrl';
 // and generated into `client.generated.ts`. Passed on from here, so a component
 // imports a call's answer from the module of the call.
 export type {
-  AnsweredPoint, ChangedField, CountedWork, EarlierAnswer, FieldClaim, HeldPart, PendingPoint, PendingWork,
+  AnsweredPoint, ChangedField, CountedWork, EarlierAnswer, FieldClaim, HeldPart, HeritageFacts, PendingPoint, PendingWork,
   ProposedField, QueueFacets, QueueMapPlace, QueueMapQuestion, RegionCrossing, QueueKind, QueueOrderEntry, RefusedPoint,
   RefusedWork, ReviewAnswer, ReviewAnswerDid, ReviewAnswerResult, ReviewQueue, ReviewQueueItem, ReviewQueueMap,
   ReviewRegionSearchResult, ReviewRegionSearchResults, RunSetAside, WaitingSub, WithdrawnPoint,

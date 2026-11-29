@@ -88,7 +88,10 @@ export const VIEW_FIELD_WORD: Record<'name' | 'subtitle' | 'imageUrl' | 'locatio
  * the raw key for a field nobody has met yet.
  */
 const FIELD_LABEL: Record<string, string> = {
-  'metadata.criteria': 'criteria',
+  'heritage.criteria': 'inscription criteria',
+  'heritage.area': 'area',
+  'heritage.danger': 'Danger List stays',
+  'heritage.listing': 'on the List',
   'metadata.wikipediaUrl': 'Wikipedia link',
   'metadata.imageCredit': 'picture credit',
   'metadata.foundAt': 'find spot',
@@ -96,7 +99,6 @@ const FIELD_LABEL: Record<string, string> = {
   location: 'coordinates',
   'metadata.creators': 'makers',
   countryNames: 'countries',
-  'metadata.dateInscribed': 'year inscribed',
 };
 
 function humaniseField(field: string): string {

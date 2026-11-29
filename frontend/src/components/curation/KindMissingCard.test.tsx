@@ -67,9 +67,8 @@ describe('a kind whose source stopped listing a place', () => {
       .toBeInTheDocument();
     expect(archaeology.getByRole('button', { name: 'No longer Archaeology — take it out of that list' }))
       .toBeInTheDocument();
-    // A delisted World Heritage Site stays, marked former.
-    expect(within(sectionOf('World Heritage Sites'))
-      .getByRole('button', { name: 'Delisted — keep it under World Heritage Sites, marked former' })).toBeInTheDocument();
+    // A World Heritage Site asks whether the List removed it.
+    expect(screen.getByText('Was Capitoline Museums removed from the List?')).toBeInTheDocument();
     // Whether the place still stands is the place's card, not a kind's.
     expect(screen.queryByRole('button', { name: /no longer exists/i })).toBeNull();
   });
@@ -85,6 +84,27 @@ describe('a kind whose source stopped listing a place', () => {
       membershipId: 21,
       expected: { membership: 'present', gone: false, flagged: true },
     }));
+  });
+
+  it('asks whether the List removed a World Heritage Site, and sends the day with "Yes, removed" (#2648)', async () => {
+    // Liverpool: Wikidata states its designation ended on 21 July 2021.
+    renderCard([kind({
+      id: 9741, name: 'Liverpool – Maritime Mercantile City', membership_id: 23, kind_id: 1, kind_name: 'World Heritage Sites',
+      kept_as_former: true, seen_in: [],
+      listing_end_offer: { wikidata: { year: 2021, month: 7, day: 21, item: 'Q2021552', label: 'Liverpool – Maritime Mercantile City' } },
+    })]);
+
+    expect(screen.getByText('Was Liverpool – Maritime Mercantile City removed from the List?')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, removed' }));
+
+    await waitFor(() => expect(mockedState).toHaveBeenCalledWith(9741, expect.objectContaining({
+      membership: 'former', membershipId: 23, listingEnded: { year: 2021, month: 7, day: 21 },
+    })));
+  });
+
+  it('asks no day of a kind that takes a delisted place out', () => {
+    renderCard([kind({ listing_end_offer: undefined })]);
+    expect(screen.queryByRole('combobox', { name: 'Removed on' })).toBeNull();
   });
 
   it('tells a kind\'s row from the place\'s own', () => {
