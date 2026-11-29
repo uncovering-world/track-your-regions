@@ -43,6 +43,11 @@ import { medoidOf } from './anchorPoint.js';
 import { parseDangerListing } from './dangerListing.js';
 import { UnplaceableRecord } from './itemOutcome.js';
 import { unescoProvenance } from './unescoProvenance.js';
+import type { UpsertOptions } from './experienceUpsert.js';
+import { delistedSites, type DelistedSite, type HeldDelistedSite } from './delistedSites.js';
+import { writeHeldHistory } from './heldHistory.js';
+import { historyOfSite, readHeritageStatements, type HeritageStatements } from './heritageStatements.js';
+import { heritageReadingOf } from './unescoHeritage.js';
 import type {
   SyncProgress,
   UnescoApiRecord,
@@ -217,14 +222,21 @@ async function creditsForNewPictures(
   facts: WorldHeritageIndex,
   progress: SyncProgress,
   budget: WaitBudget,
+  delisted: readonly UnescoItem[] = [],
 ): Promise<Map<string, ImageCredit>> {
   // The components' own pictures too (#1270), the ones no point holds a credit
-  // for: one batch of questions to Commons for the run.
+  // for: one batch of questions to Commons for the run. A delisted site's
+  // picture is asked with them, so it is credited like a listed site's.
   const wanted = new Set<string>(await componentPicturesToCredit(facts, records.map(record => record.id_no)));
-  for (const record of records) {
-    const picture = factsForSite(facts, String(record.id_no), record.name_en).picture;
+  const sites = [
+    ...records.map((record) => ({ site: String(record.id_no), name: record.name_en })),
+    // A held former site keeps the picture it has: only its history is written.
+    ...delisted.flatMap((item) => ('delisted' in item && !item.delisted.held ? [{ site: item.delisted.site, name: item.delisted.name }] : [])),
+  ];
+  for (const { site, name } of sites) {
+    const picture = factsForSite(facts, site, name).picture;
     if (!picture) continue;
-    const stored = storedCredits.get(String(record.id_no));
+    const stored = storedCredits.get(site);
     if (stored?.imageClaimed) continue;
     if (stored?.credit && stored.imageUrl === picture.url) continue;
     wanted.add(picture.url);
@@ -336,12 +348,10 @@ export function parseDelimitedField(value: unknown): string[] {
 /**
  * A yes from the portal, in whichever way it chose to say it.
  *
- * These fields arrive as the *strings* `"True"` and `"False"` — measured on
- * 2026-08-21, from both the paged and the export endpoint. The code compared
- * them against the number `1`, so the answer was no for every site ever
- * imported: **0 of 1272** carried `metadata.inDanger`, and **0** carried the
- * `transboundary` tag, against 58 and 51 in the source. The `in_danger` tag
- * survived only because `danger_list` is a string and was checked beside it.
+ * The danger flag arrives as the *string* `"True"` or `"False"` — measured on
+ * 2026-08-21, from both the paged and the export endpoint. Compared against the
+ * number `1`, the answer was no for every site ever imported: 0 of 1272 read
+ * as in danger, against 58 in the source (#600).
  *
  * Written wide rather than for the one shape seen today: a portal that switches
  * to a real JSON boolean would otherwise turn every yes back into a no, and
@@ -363,32 +373,12 @@ function normalizeCategory(category: string | undefined | null): string | null {
   return cat;
 }
 
-export function buildUnescoTags(record: UnescoApiRecord): string[] {
-  const tags: string[] = [];
-  if (record.criteria_txt) {
-    // UNESCO criteria like "(i)(ii)(iv)" -> ["criterion_i", "criterion_ii", "criterion_iv"]
-    const criteriaMatches = record.criteria_txt.match(/\(([ivx]+)\)/gi);
-    if (criteriaMatches) {
-      tags.push(...criteriaMatches.map(c => `criterion_${c.replace(/[()]/g, '').toLowerCase()}`));
-    }
-  }
-  if (isInDanger(record)) tags.push('in_danger');
-  if (isSet(record.transboundary)) tags.push('transboundary');
-  return tags;
-}
-
 /**
  * Whether the site is on the List of World Heritage in Danger, from both fields
  * the export states it in.
  *
- * One predicate, because the answer is stored twice -- as the `in_danger` tag
- * and as the `metadata.inDanger` flag the badge keys on -- and a catalogue whose
- * tag and whose flag disagree about Aleppo has no way to say which is right.
- * They did disagree, on every row: the flag was read from `danger` alone and
- * `danger` was compared against the number 1 while the portal sends the string
- * "True", so 58 danger-listed sites carried the tag and not one carried the flag
- * (#600). Widening `isSet` fixed the reading; taking both fields is what keeps
- * one of them emptied from ending the answer.
+ * Both fields, so one of them emptied does not end the answer: the open stay
+ * the run reads (`unescoHeritage.ts`) stands on either.
  *
  * Not merely "the dated field is filled in": that field's vocabulary is Y/N, and
  * a site the source has taken off the list must not be badged as on it. It is
@@ -476,14 +466,10 @@ export function transformRecord(
 
   const imageUrl = facts.picture?.url ?? null;
 
+  // What the list says of the inscription is the run's reading of it
+  // (`unescoHeritage.ts`), written to the site's World Heritage membership
+  // through the gate (`heritageWrites.ts`, #2648), never into metadata.
   const metadata: Record<string, unknown> = {
-    dateInscribed: record.date_inscribed,
-    inDanger: isInDanger(record),
-    dangerList: record.danger_list || null,
-    criteria: record.criteria_txt,
-    region: record.region,
-    areaHectares: record.area_hectares,
-    transboundary: isSet(record.transboundary),
     unescoUrl: `https://whc.unesco.org/en/list/${record.id_no}`,
     wikipediaUrl: facts.article,
     unesco: unescoProvenance(String(record.id_no), readAt, Boolean(record.short_description_en)),
@@ -511,7 +497,7 @@ export function transformRecord(
     // natural or mixed (ADR-0045, #814). The name is the portal's to choose,
     // and `EXPORT_FIELDS` asks for it by that name (`unescoApi.ts`).
     type: normalizeCategory(record.category),
-    tags: buildUnescoTags(record),
+    tags: [],
     lat: point.lat,
     lon: point.lon,
     locationIsAnchor: locations.length > 1,
@@ -530,7 +516,8 @@ export function transformRecord(
 async function upsertExperience(
   exp: ProcessedExperience,
   context: SyncRunContext,
-  wikidataItems: string[] | null = null,
+  wikidataItems: string[] | null,
+  site: Pick<UpsertOptions, 'heritage' | 'arrivesHeld'>,
 ): Promise<ProcessItemResult> {
   const { experienceId, changeSet, nameSnapshot, returnedFromMissing } = await upsertExperienceRecord({
     sourceId: exp.sourceId,
@@ -550,7 +537,7 @@ async function upsertExperience(
     itemPictures: exp.itemPictures,
     metadata: exp.metadata,
     wikidataItems,
-  }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes });
+  }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, ...site });
 
   // A preview writes nothing downstream either: locations would belong to a row
   // that was never touched.
@@ -614,6 +601,42 @@ async function upsertExperienceLocations(
 // Public API
 // =============================================================================
 
+/** One item of a run: a site the dataset lists, or a delisted site taken in from Wikidata (`delistedSites.ts`). */
+type UnescoItem = { listed: UnescoApiRecord } | { delisted: DelistedSite | HeldDelistedSite };
+
+const itemId = (item: UnescoItem): string => ('listed' in item ? String(item.listed.id_no) : item.delisted.site);
+const itemName = (item: UnescoItem): string => ('listed' in item ? item.listed.name_en || `Site ${item.listed.id_no}` : item.delisted.name);
+
+/** The type within the kind a delisted site's criteria give: cultural (i)-(vi), natural (vii)-(x), mixed for both. */
+function typeOfCriteria(criteria: readonly string[] | null): string | null {
+  if (!criteria) return null;
+  const natural = criteria.filter((code) => ['(vii)', '(viii)', '(ix)', '(x)'].includes(code)).length;
+  if (natural === 0) return 'cultural';
+  return natural === criteria.length ? 'natural' : 'mixed';
+}
+
+/**
+ * A delisted site as the run's record of it: its name, point and picture from
+ * Wikidata, and UNESCO's page about it, which the World Heritage Centre keeps
+ * for a site it struck off. No description: the dataset holds none for it.
+ */
+export function delistedExperience(
+  site: DelistedSite, facts: SiteFacts, credits: Map<string, ImageCredit> = new Map(),
+): ProcessedExperience {
+  const imageUrl = facts.picture?.url ?? null;
+  return {
+    sourceId: UNESCO_SOURCE_ID, externalId: site.site, name: site.name, nameLocal: {}, subtitle: null, description: null,
+    type: typeOfCriteria(site.reading.criteria), tags: [], lat: site.lat, lon: site.lon, countryCodes: [], countryNames: [],
+    imageUrl, itemPictures: facts.picture?.itemPictures ?? [],
+    metadata: {
+      unescoUrl: `https://whc.unesco.org/en/list/${site.site}`,
+      wikipediaUrl: facts.article,
+      ...creditToWrite(imageUrl ? credits.get(imageUrl) : undefined, storedCredits.get(site.site), imageUrl),
+    },
+    locations: [],
+  };
+}
+
 /**
  * Main sync function - fetches UNESCO data and upserts to database
  * @param triggeredBy - User ID who triggered the sync
@@ -628,9 +651,46 @@ export function syncUnescoSites(
   // Components are resolved to their items only from an index Wikidata
   // answered: one read back from the rows knows none (#1269).
   let factsAnswered = false;
+  // What Wikidata states of the lists, from the local subset; null where it holds none.
+  let statements: HeritageStatements | null = null;
   const components = newComponentReport();
 
-  return orchestrateSync<UnescoApiRecord>({
+  /** What the run takes in beside the dataset: the delisted sites Wikidata names, where the subset is built. */
+  const withDelisted = async (records: UnescoApiRecord[]): Promise<UnescoItem[]> => {
+    statements = await readHeritageStatements().catch((error: unknown) => {
+      console.warn('[UNESCO Sync] Could not read the lists\' history from the Wikidata subset; the records keep what they hold:', (error as Error).message);
+      return null;
+    });
+    const delisted = statements ? await delistedSites(statements, new Set(records.map((record) => String(record.id_no).trim()))) : [];
+    return [...records.map((listed) => ({ listed })), ...delisted.map((site) => ({ delisted: site }))];
+  };
+
+  const processListed = async (record: UnescoApiRecord, context: SyncRunContext): Promise<ProcessItemResult> => {
+    const processed = transformRecord(record, factsForSite(facts, String(record.id_no), record.name_en), credits);
+    if (!processed) {
+      throw new UnplaceableRecord('UNESCO sends this site with no point and no component');
+    }
+    // The site's Wikidata items (#1248), only from an index Wikidata answered.
+    const items = factsAnswered ? siteItems(facts, String(record.id_no), record.name_en) : null;
+    const history = statements ? historyOfSite(statements, String(record.id_no).trim()) : null;
+    const reading = heritageReadingOf(record, isInDanger(record), history?.stays ?? null, history?.criteria ?? null);
+    const result = await upsertExperience(processed, context, items, { heritage: reading });
+    if (!context.dryRun && factsAnswered && result.experienceId) {
+      const changed = await resolveSiteComponents(
+        facts, record, processed, result.experienceId, components,
+        { syncLogId: context.syncLogId, sourceId: UNESCO_SOURCE_ID }, credits,
+      );
+      // A component's new picture or description is a change to a point the
+      // run already holds, reported with the points it wrote (ADR-0026).
+      const locations = result.contents?.locations;
+      if (changed.length > 0 && locations) {
+        return { ...result, contents: { ...result.contents, locations: { ...locations, changed: [...locations.changed, ...changed] } } };
+      }
+    }
+    return result;
+  };
+
+  return orchestrateSync<UnescoItem>({
     sourceId: UNESCO_SOURCE_ID,
     logPrefix: '[UNESCO Sync]',
     // UNESCO publishes its whole list, so a site absent from a clean run really
@@ -652,7 +712,8 @@ export function syncUnescoSites(
         // pictures.
         storedCredits = await readStoredCredits(UNESCO_SOURCE_ID);
         // A fixture saved from the feed carries its markup: read as the feed is (#1610).
-        return { items: fixture.map(namesAsText), fetchedCount: fixture.length };
+        const items = await withDelisted(fixture.map(namesAsText));
+        return { items, fetchedCount: items.length };
       }
 
       // One patience for the run, spent by whichever of its two sources needs
@@ -668,40 +729,33 @@ export function syncUnescoSites(
       // and the run then keeps what every row already holds rather than
       // proposing to take a thousand pictures and links away because a query
       // service had a bad afternoon.
+      // The delisted sites first, so their pictures go into the one request to Commons.
+      progress.statusMessage = 'Reading the lists\' history from the Wikidata subset...';
+      const items = await withDelisted(records);
+
       progress.statusMessage = 'Asking Wikidata about the properties...';
       const answered = await fetchWorldHeritageFacts(progress, budget);
       factsAnswered = answered !== null;
       if (answered) {
         facts = answered;
-        credits = await creditsForNewPictures(records, facts, progress, budget);
+        credits = await creditsForNewPictures(records, facts, progress, budget, items);
       } else {
         console.warn('[UNESCO Sync] Keeping the stored pictures and articles for this run');
         ({ facts, credits } = await indexOfWhatIsStored());
       }
-
-      return { items: records, fetchedCount: records.length };
+      return { items, fetchedCount: items.length };
     },
-    processItem: async (record, _progress, context) => {
-      const processed = transformRecord(record, factsForSite(facts, String(record.id_no), record.name_en), credits);
-      if (!processed) {
-        throw new UnplaceableRecord('UNESCO sends this site with no point and no component');
+    processItem: async (item, _progress, context) => {
+      if ('listed' in item) return processListed(item.listed, context);
+      const { delisted } = item;
+      if (delisted.held) {
+        const { experienceId, name, changeSet } = await writeHeldHistory(delisted.held, delisted.reading, { dryRun: context.dryRun });
+        return { outcome: changeSet.changeType, experienceId, nameSnapshot: name, changeSet, returnedFromMissing: false };
       }
-      // The site's Wikidata items (#1248), only from an index Wikidata answered.
-      const items = factsAnswered ? siteItems(facts, String(record.id_no), record.name_en) : null;
-      const result = await upsertExperience(processed, context, items);
-      if (!context.dryRun && factsAnswered && result.experienceId) {
-        const changed = await resolveSiteComponents(
-          facts, record, processed, result.experienceId, components,
-          { syncLogId: context.syncLogId, sourceId: UNESCO_SOURCE_ID }, credits,
-        );
-        // A component's new picture or description is a change to a point the
-        // run already holds, reported with the points it wrote (ADR-0026).
-        const locations = result.contents?.locations;
-        if (changed.length > 0 && locations) {
-          return { ...result, contents: { ...result.contents, locations: { ...locations, changed: [...locations.changed, ...changed] } } };
-        }
-      }
-      return result;
+      const processed = delistedExperience(delisted, factsForSite(facts, delisted.site, delisted.name), credits);
+      const result = await upsertExperience(processed, context, [delisted.item], { heritage: delisted.reading, arrivesHeld: true });
+      // A delisted site seen again is the run taking it in, never a site the List names again.
+      return { ...result, returnedFromMissing: false };
     },
     afterItems: async (_progress, context) => {
       // Written where anything was counted, the failures included: a run whose
@@ -714,13 +768,15 @@ export function syncUnescoSites(
     // from; a site of several items, or none, has no one lifetime, and its
     // view is emptied. Nothing is read where Wikidata did not answer, and World
     // Heritage reads no end of the place (#1719).
-    lifetimeItem: (record) => {
+    lifetimeItem: (item) => {
       if (!factsAnswered) return undefined;
-      const items = siteItems(facts, String(record.id_no), record.name_en);
+      // A held former site's place keeps the dates it has: only its history is written.
+      if ('delisted' in item) return item.delisted.held ? undefined : item.delisted.item;
+      const items = siteItems(facts, String(item.listed.id_no), item.listed.name_en);
       return items.length === 1 ? items[0] : null;
     },
-    getItemName: (record) => record.name_en || `Site ${record.id_no}`,
-    getItemId: (record) => String(record.id_no),
+    getItemName: itemName,
+    getItemId: itemId,
   }, triggeredBy, options);
 }
 

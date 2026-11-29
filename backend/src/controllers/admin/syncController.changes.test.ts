@@ -36,7 +36,7 @@ const CHANGE_ROW = {
   external_id: '156',
   name_snapshot: 'Serengeti National Park',
   change_type: 'updated',
-  changed_fields: [{ field: 'metadata.inDanger', old: false, new: true, significance: 'major', curatedConflict: false }],
+  changed_fields: [{ field: 'heritage.danger', old: null, new: [{ from: { year: 2026, month: null, day: null }, ended: false, until: null }], significance: 'major', curatedConflict: false }],
   significance: 'major',
   contents: null,
   error: null,

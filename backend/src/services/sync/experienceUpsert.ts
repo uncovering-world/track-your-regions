@@ -77,7 +77,7 @@
 import type { PoolClient } from 'pg';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import {
-  admissionPinnedSql, MEMBERSHIPS, membershipAdmittedSql, membershipVisibleSql, placeOfferedSql, placeVisibleSql, sourcePlacesSql,
+  admissionPinnedSql, keptAsFormerSql, MEMBERSHIPS, membershipAdmittedSql, membershipVisibleSql, placeOfferedSql, placeVisibleSql, sourcePlacesSql,
   withTypeClaim,
 } from '../../db/membership.js';
 import { shownByPartsSql } from '../../db/readerPredicates.js';
@@ -98,7 +98,9 @@ import {
   decideLifetime, withLifetimeChanges, writeLifetime, type LifetimeDecision, type LifetimeGate,
 } from './lifetimeWrites.js';
 import { keptForFamilies, otherFamiliesFields } from './fieldFamilies.js';
-import { heldFacts, isKindFact, splitKindFacts, withOwnFacts } from './kindFacts.js';
+import { isKindFact, splitKindFacts, withOwnFacts } from './kindFacts.js';
+import { heritageOf } from '../../db/heritageWriter.js';
+import { decideHeritage, withHeritageChanges, writeHeritage, type HeritageDecision, type HeritageReading } from './heritageWrites.js';
 import { fieldsKeptAsStored, keptAsStored, reportedArticle } from './sourceView.js';
 import { catalogueName, type NamedRecord } from './nameTwins.js';
 import { withChosenCoordinate } from './itemCoordinate.js';
@@ -220,10 +222,10 @@ export interface UpsertOutcome {
  * lock by the read after it, and unlocked by the preview, so the rule exists
  * exactly once.
  */
-const GATE = '(SELECT requires_curation FROM experience_sources WHERE id = $1)';
+export const GATE = '(SELECT requires_curation FROM experience_sources WHERE id = $1)';
 /** The run's own membership refuses the place; a run that has none yet refuses nothing. */
 const OWN_REFUSED = `COALESCE(NOT ${membershipAdmittedSql('sm')}, false)`;
-const PLACE_HELD = `(${GATE} AND (${placeOfferedSql('e')} OR (${OWN_REFUSED} AND ${placeVisibleSql('e')})))`;
+export const PLACE_HELD = `(${GATE} AND (${placeOfferedSql('e')} OR (${OWN_REFUSED} AND ${placeVisibleSql('e')})))`;
 /**
  * A gated run whose own membership refuses the place stands behind none of
  * the place's fields (#2391): on a place a curator has passed it keeps them
@@ -524,11 +526,41 @@ async function shortMovePasses(
 }
 
 /** What a record is named from (#1967). */
-function namedRecord(params: ExperienceUpsertParams): NamedRecord {
-  return { sourceId: params.sourceId, label: params.name, description: params.subtitle };
+const namedRecord = (params: ExperienceUpsertParams): NamedRecord => ({ sourceId: params.sourceId, label: params.name, description: params.subtitle });
+
+/** What an upsert reads beside the record: the place's periods, a site's inscription, and an arrival a curator must see first. */
+export interface UpsertOptions {
+  dryRun?: boolean;
+  syncLogId?: number | null;
+  lifetimes?: ReadonlyMap<string, RecordPeriods>;
+  /** What the list says of a World Heritage Site (`heritageWrites.ts`), on the run's own membership. */
+  heritage?: HeritageReading;
+  /** A new membership waits for a curator whatever its source's gate: a delisted site taken in from Wikidata (`delistedSites.ts`). */
+  arrivesHeld?: boolean;
 }
 
-async function previewUpsert(sent: ExperienceUpsertParams, lifetime: RecordPeriods | undefined): Promise<UpsertOutcome> {
+/** The run's own record of the place, and a curator's claims on it, where it holds one. */
+async function ownRecord(client: Pick<PoolClient, 'query'>, params: ExperienceUpsertParams) {
+  return (await client.query<{ id: number; curated_fields: string[] | null; gated: boolean }>(
+    `SELECT m.id, m.curated_fields, s.requires_curation AS gated
+       FROM ${MEMBERSHIPS} m JOIN experience_sources s ON s.id = m.source_id
+      WHERE m.source_id = $1 AND m.external_id = $2 AND m.kind_id IS NOT NULL`,
+    [params.sourceId, params.externalId],
+  )).rows[0] ?? null;
+}
+
+/** The change set with what the run would write and hold of a site's inscription, unwritten: a preview's. */
+async function previewHeritage(
+  changeSet: ChangeSetResult, params: ExperienceUpsertParams, reading: HeritageReading | undefined, held: boolean,
+): Promise<ChangeSetResult> {
+  if (!reading) return changeSet;
+  const record = await ownRecord(pool, params);
+  const stored = record ? await heritageOf(pool, record.id) : { inscription: null, stays: [], listings: [] };
+  const gated = record?.gated ?? await sourceIsGated(params.sourceId);
+  return withHeritageChanges(changeSet, decideHeritage(stored, reading, { gated, held, claimed: record?.curated_fields ?? [] }));
+}
+
+async function previewUpsert(sent: ExperienceUpsertParams, lifetime: RecordPeriods | undefined, heritage: HeritageReading | undefined): Promise<UpsertOutcome> {
   // The place the run would write: its own membership's, or else the one an
   // item identifies, as the run finds it (unlocked, since nothing is written).
   const result = await pool.query(
@@ -557,7 +589,7 @@ async function previewUpsert(sent: ExperienceUpsertParams, lifetime: RecordPerio
       experienceId: 0,
       // No stored row, so nothing to hold: the insert writes every column, and
       // `pending` is what the gate does about a new membership.
-      changeSet: withDates(computeChangeSet(null, incoming, [], false), dates),
+      changeSet: await previewHeritage(withDates(computeChangeSet(null, incoming, [], false), dates), params, heritage, false),
       nameSnapshot: params.name,
       returnedFromMissing: false,
       location: { lon: params.lon, lat: params.lat },
@@ -591,10 +623,10 @@ async function previewUpsert(sent: ExperienceUpsertParams, lifetime: RecordPerio
     // a gate the proposal is what a curator is being asked about, so a preview
     // that reported "nothing would change" would hide the question. The hold
     // rides along so it lands in the bucket that says it was refused.
-    changeSet: withDates(
+    changeSet: await previewHeritage(withDates(
       proposedBy(row, computeChangeSet(snapshotFromRow(row), incoming, curatedFields, heldFromView)),
       lifetime && decideLifetime(await heldPeriodsOf(pool, row.id), lifetime, storedPlaceGate(params.sourceId, row, curatedFields)),
-    ),
+    ), params, heritage, heldFromView),
     nameSnapshot: curatedFields.includes('name') || heldFromView
       ? (row.name as string)
       : written.name,
@@ -754,6 +786,26 @@ async function writeOwnLifetime(
 }
 
 /**
+ * What the list says of a World Heritage Site, through the gate onto the run's
+ * own membership (`heritageWrites.ts`), under the lock the upsert holds, as
+ * the place's periods are written above.
+ */
+async function writeOwnHeritage(
+  client: PoolClient,
+  locked: LockedExperience | null,
+  row: Record<string, unknown>,
+  params: ExperienceUpsertParams,
+  reading: HeritageReading | undefined,
+  held: boolean,
+): Promise<HeritageDecision | undefined> {
+  if (reading === undefined) return undefined;
+  const lock = locked ?? (await lockExperience(client, row.id as number))?.lock;
+  const record = await ownRecord(client, params);
+  if (!lock || !record) throw new Error(`The run's record of ${params.externalId} is not where its upsert wrote it`);
+  return writeHeritage(client, lock, record.id, reading, { gated: record.gated, held, claimed: record.curated_fields ?? [] });
+}
+
+/**
  * Upsert an experience record and its membership with curated_fields-aware
  * conflict handling, returning both the prior and resulting state.
  *
@@ -764,19 +816,19 @@ async function writeOwnLifetime(
  */
 export async function upsertExperienceRecord(
   rawParams: ExperienceUpsertParams,
-  options: { dryRun?: boolean; syncLogId?: number | null; lifetimes?: ReadonlyMap<string, RecordPeriods> } = {},
+  options: UpsertOptions = {},
 ): Promise<UpsertOutcome> {
   // Before the dry-run branch, so a preview says what the run would do rather
   // than what the source proposed.
   const params = withOwnWebsite(withShowablePicture(withTidyNames(rawParams)));
   const lifetime = options.lifetimes?.get(params.externalId);
-  if (options.dryRun) return previewUpsert(params, lifetime);
+  if (options.dryRun) return previewUpsert(params, lifetime, options.heritage);
 
   const client = await pool.connect();
   let unusable: Error | undefined;
   try {
     await client.query('BEGIN');
-    const outcome = await writeUnderLock(client, params, options.syncLogId ?? null, lifetime);
+    const outcome = await writeUnderLock(client, params, options, lifetime);
     await client.query('COMMIT');
     return outcome;
   } catch (error) {
@@ -838,30 +890,28 @@ interface HeldMetadata {
 
 /**
  * The run's metadata split for its write. The kind's own facts go to the run's
- * membership, where no other run writes them: a new membership takes them
- * whole (`facts`), and a held place's keeps a shown fact, the danger flag say,
- * until a curator publishes the run's proposal (`factsKept`, `heldFacts`). The
- * keys whose rewrite passes the gate are read over the place's metadata and
- * the membership's facts together, as the diff files them. `held` is the
- * stored place when the gate holds it, null otherwise.
+ * membership, where no other run writes them, whole on every pass: no reader is
+ * shown one. The keys whose rewrite passes the gate are read over the place's
+ * metadata and the membership's facts together, as the diff files them.
+ * `held` is the stored place when the gate holds it, null otherwise.
  */
 function metadataToWrite(written: ExperienceUpsertParams, held: HeldMetadata | null) {
   const { place, facts } = splitKindFacts(written.metadata);
-  if (held === null) return { place, facts, factsKept: facts, passing: [] as string[] };
-  const storedFacts = held.own_facts ?? null;
+  if (held === null) return { place, facts, passing: [] as string[] };
   const passing = passingMetadataKeys(
-    withOwnFacts(held.metadata, storedFacts), withOwnFacts(place, facts),
+    withOwnFacts(held.metadata, held.own_facts ?? null), withOwnFacts(place, facts),
     held.curated_fields ?? [], held.image_url === written.imageUrl,
   );
-  return { place, facts, factsKept: heldFacts(storedFacts, facts, passing), passing };
+  return { place, facts, passing };
 }
 
 async function writeUnderLock(
   client: PoolClient,
   sent: ExperienceUpsertParams,
-  syncLogId: number | null,
+  options: UpsertOptions,
   lifetime: RecordPeriods | undefined,
 ): Promise<UpsertOutcome> {
+  const syncLogId = options.syncLogId ?? null;
   // The lock first, in a statement of its own — the mode every curator write
   // takes on the same row. A place the run has not created yet locks nothing
   // and holds nothing: the insert writes every column.
@@ -902,7 +952,7 @@ async function writeUnderLock(
     ), stored), stored);
 
   const shortMove = stored !== null && await shortMovePasses(client, stored.id as number, stored, written, held);
-  const { place: placeMetadata, facts, factsKept, passing } = metadataToWrite(written, held ? stored : null);
+  const { place: placeMetadata, facts, passing } = metadataToWrite(written, held ? stored : null);
 
   const result = await client.query(
     `WITH gate AS (
@@ -952,20 +1002,15 @@ async function writeUnderLock(
         description = CASE WHEN experiences.curated_fields ? 'description' OR (${HELD} AND NOT ${PASSES('description')})
                            THEN experiences.description ELSE EXCLUDED.description END,
         -- Behind a claim but not behind the gate. Tags are labels the import
-        -- derives from facts it also stores by name -- the criteria, the danger
-        -- listing, the landmark's type -- and no reader-facing read returns
-        -- them, so there is nothing a reader can already see for
-        -- the gate to protect (#570, the rule #571 stated: a person is asked only about
-        -- what a reader can eventually see). Held, they filed 3785 rows in
-        -- this database's log that restated the row beside them. A claim still
-        -- holds, unlike the run-owned counters in metadata: a curator can set
-        -- tags through the edit endpoint, and a person's deliberate write is
-        -- not a measurement the run can be right about. computeChangeSet
-        -- reports tags nowhere, so nothing written here waits on anybody.
-        -- One consequence is owned rather than hidden: the in_danger tag now
-        -- moves ahead of the World Heritage membership's flag it mirrors while
-        -- that flag is held, and the Catalogue Check comparing the two leaves out a row
-        -- whose held proposal holds the flag itself.
+        -- derives from facts it also stores by name -- the landmark's type --
+        -- and no reader-facing read returns them, so there is nothing a reader
+        -- can already see for the gate to protect (#570, the rule #571 stated:
+        -- a person is asked only about what a reader can eventually see). A
+        -- claim still holds, unlike the run-owned counters in metadata: a
+        -- curator can set tags through the edit endpoint, and a person's
+        -- deliberate write is not a measurement the run can be right about.
+        -- computeChangeSet reports tags nowhere, so nothing written here waits
+        -- on anybody.
         tags = CASE WHEN experiences.curated_fields ? 'tags' THEN experiences.tags ELSE EXCLUDED.tags END,
         -- A record shown by its parts holds no point (ADR-0218): the run's coordinate
         -- for it is its record's view alone (reported_location below). An
@@ -1098,8 +1143,8 @@ async function writeUnderLock(
              $2,
              $7,
              $18::jsonb,
-             CASE WHEN (SELECT requires_curation FROM gate) THEN 'pending' ELSE 'auto' END,
-             CASE WHEN (SELECT requires_curation FROM gate) THEN NULL ELSE NOW() END,
+             CASE WHEN (SELECT requires_curation FROM gate) OR $38::boolean THEN 'pending' ELSE 'auto' END,
+             CASE WHEN (SELECT requires_curation FROM gate) OR $38::boolean THEN NULL ELSE NOW() END,
              $15, $15, NOW(),
              $21, $22, $23, ST_SetSRID(ST_MakePoint($24, $25), 4326), $26::jsonb, $35::text, $27::text[], $36::text,
              $37::jsonb
@@ -1130,8 +1175,12 @@ async function writeUnderLock(
         -- offers, with nothing anywhere to say so. Standing is untouched: a
         -- listing says nothing about whether the thing still stands. Only ever
         -- toward more visibility, so a source outage still cannot hide
-        -- anything (ADR-0020).
-        source_membership = 'present',
+        -- anything (ADR-0020). On a kind whose list is kept outside the catalogue
+        -- the listings say it instead, which the schema derives it from
+        -- (listing_derives_membership): the run's write of them reopens a
+        -- listing the list names again (heritageWrites.ts).
+        source_membership = CASE WHEN ${keptAsFormerSql(MEMBERSHIPS)}
+                                 THEN ${MEMBERSHIPS}.source_membership ELSE 'present' END,
         reported_name = EXCLUDED.reported_name,
         reported_subtitle = EXCLUDED.reported_subtitle,
         reported_image_url = EXCLUDED.reported_image_url,
@@ -1139,7 +1188,7 @@ async function writeUnderLock(
         reported_image_credit = EXCLUDED.reported_image_credit,
         reported_wikipedia_url = EXCLUDED.reported_wikipedia_url,
         reported_label = EXCLUDED.reported_label,
-        facts = $38::jsonb,
+        facts = EXCLUDED.facts,
         wikidata_items = COALESCE(EXCLUDED.wikidata_items, ${MEMBERSHIPS}.wikidata_items),
         updated_at = NOW()
       RETURNING pending_change_sync_log_id
@@ -1198,7 +1247,7 @@ async function writeUnderLock(
       // compares (#1967).
       sent.name,
       JSON.stringify(facts),
-      JSON.stringify(factsKept),
+      options.arrivesHeld ?? false,
     ]
   );
 
@@ -1206,9 +1255,10 @@ async function writeUnderLock(
   const before = stored && !row.inserted ? snapshotFromRow(stored) : null;
   const incoming = snapshotFromParams(written, await incomingOutline(client, params, stored ?? null), shortMove);
   const dates = await writeOwnLifetime(client, locked, row, params, lifetime, held);
-  const changeSet = withDates(
+  const heritage = await writeOwnHeritage(client, locked, row, params, options.heritage, held);
+  const changeSet = withHeritageChanges(withDates(
     proposedBy(stored, computeChangeSet(before, incoming, withTypeClaim(row.curated_fields, stored?.type_claimed), held)), dates,
-  );
+  ), heritage);
   fileKeyMove(changeSet, redirectedFrom, params.externalId);
 
   // A curator's pass covered the object that was there; a changed object has not

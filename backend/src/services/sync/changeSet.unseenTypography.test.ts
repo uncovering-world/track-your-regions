@@ -65,15 +65,15 @@ describe('a text rewritten only in its typesetting', () => {
 });
 
 describe('a field no reader is shown', () => {
-  it('passes a local name, a country and an area on a held row', () => {
+  it('passes a local name, a country and a monument\'s year on a held row', () => {
     // Mount Pelée's stored Arabic name is Ha Long Bay's; the held proposal is the correction.
     const result = computeChangeSet(
-      snapshot({ nameLocal: { ar: 'خليج ها لونغ' }, metadata: { areaHectares: 1000 } }),
-      snapshot({ nameLocal: { ar: 'جبل بيليه' }, countryNames: ['Commonwealth of Australia'], metadata: { areaHectares: 3700 } }),
+      snapshot({ nameLocal: { ar: 'خليج ها لونغ' }, metadata: { year: 1902 } }),
+      snapshot({ nameLocal: { ar: 'جبل بيليه' }, countryNames: ['Commonwealth of Australia'], metadata: { year: 1929 } }),
       [], HELD,
     );
     expect(filed(result)).toEqual({
-      written: [['nameLocal.ar', 'unseen'], ['countryNames', 'unseen'], ['metadata.areaHectares', 'unseen']],
+      written: [['nameLocal.ar', 'unseen'], ['countryNames', 'unseen'], ['metadata.year', 'unseen']],
       held: [],
     });
   });

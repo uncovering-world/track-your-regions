@@ -8,7 +8,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { resolveMainPoint, buildUnescoTags, isInDanger, parseDelimitedField, transformRecord } from './unescoSyncService.js';
+import { resolveMainPoint, isInDanger, parseDelimitedField, transformRecord } from './unescoSyncService.js';
 import type { UnescoApiRecord, ParsedLocation } from './types.js';
 
 function record(overrides: Partial<UnescoApiRecord> = {}): UnescoApiRecord {
@@ -203,42 +203,6 @@ describe('the picture a site is shown with', () => {
   });
 });
 
-describe('the tags a site carries', () => {
-  it('reads the criteria out of the field the dataset actually has', () => {
-    // `criteria_txt`. The importer asked for `criteria` until 2026-08-21, a name
-    // whc001 does not define, so every one of the 1272 imported sites carried no
-    // criterion tag — a whole facet missing with nothing anywhere saying so.
-    const tags = buildUnescoTags(record({ id_no: '208', criteria_txt: '(i)(ii)(iii)(iv)' }));
-
-    expect(tags).toEqual(['criterion_i', 'criterion_ii', 'criterion_iii', 'criterion_iv']);
-  });
-
-  it('reads the portal yes, which is the string "True"', () => {
-    // Not the number 1, which is what the code compared against: measured on
-    // the live data, 58 sites are in danger and 51 cross a border, and the
-    // database held 0 of each.
-    const tags = buildUnescoTags(record({ danger: 'True', transboundary: 'True' }));
-
-    expect(tags).toEqual(['in_danger', 'transboundary']);
-  });
-
-  it('takes a real boolean too, in case the portal ever sends one', () => {
-    expect(buildUnescoTags(record({ transboundary: true }))).toEqual(['transboundary']);
-    expect(buildUnescoTags(record({ transboundary: 1 }))).toEqual(['transboundary']);
-  });
-
-  it('does not read "False" as a yes', () => {
-    expect(buildUnescoTags(record({ danger: 'False', transboundary: 'False' }))).toEqual([]);
-  });
-
-  it('still calls a site listed in danger in danger, whatever the flag says', () => {
-    // `danger_list` is the dated record of it, and it is what kept the tag
-    // alive through the four years the flag was never read.
-    expect(buildUnescoTags(record({ danger: 'False', danger_list: 'Y 2003' })))
-      .toEqual(['in_danger']);
-  });
-});
-
 describe('whether a site is listed in danger', () => {
   it('reads the flag the portal sets on all 58 of them', () => {
     expect(isInDanger(record({ danger: 'True' }))).toBe(true);
@@ -257,42 +221,17 @@ describe('whether a site is listed in danger', () => {
     // must not be badged as on it.
     expect(isInDanger(record({ id_no: '764', danger: 'False', danger_list: null }))).toBe(false);
   });
-
-  it('is the same answer the tag carries', () => {
-    // Two representations of one fact, written from one predicate: a database
-    // whose tag and whose flag disagree about the same site is what this pins.
-    for (const r of [
-      record({ danger: 'True', danger_list: 'Y 2013' }),
-      record({ danger: 'False', danger_list: 'Y 2003' }),
-      record({ danger: 'False', danger_list: null }),
-    ]) {
-      expect(buildUnescoTags(r).includes('in_danger')).toBe(isInDanger(r));
-    }
-  });
 });
 
 describe('the row a record becomes', () => {
-  it('carries the danger listing the badge reads, and the year under it', () => {
-    // Ancient City of Aleppo, danger-listed since 2013. `metadata.inDanger` is
-    // the field every "In Danger" surface keys on; it was false on all 1272
-    // rows in the catalogue, Aleppo included.
+  it('carries nothing of the inscription: the run writes that to its own tables (#2648)', () => {
     const aleppo = transformRecord(record({
-      id_no: '21',
-      name_en: 'Ancient City of Aleppo',
-      danger: 'True',
-      danger_list: 'Y 2013',
+      id_no: '21', name_en: 'Ancient City of Aleppo', danger: 'True', danger_list: 'Y 2013',
       geo_point_2d: { lat: 36.199, lon: 37.163 },
     }));
 
-    expect(aleppo?.metadata.inDanger).toBe(true);
-    expect(aleppo?.metadata.dangerList).toBe('Y 2013');
-    expect(aleppo?.tags).toContain('in_danger');
-  });
-
-  it('leaves the flag false for a site nothing lists', () => {
-    const garamba = transformRecord(record({ geo_point_2d: { lat: 4.1, lon: 29.5 } }));
-
-    expect(garamba?.metadata.inDanger).toBe(false);
+    expect(Object.keys(aleppo?.metadata ?? {})).not.toEqual(expect.arrayContaining(['inDanger']));
+    expect(aleppo?.tags).toEqual([]);
   });
 });
 

@@ -24,7 +24,7 @@ describe('a metadata rewrite a visitor would not notice', () => {
     const kuhn = credit('Stefan Kühn', 'CC BY-SA 3.0');
     expect(metadataPassesTheGate('imageCredit', null, kuhn, true)).toBe('same-file-credit');
     expect(metadataPassesTheGate('imageCredit', undefined, kuhn, true)).toBe('same-file-credit');
-    expect(passingMetadataKeys({ inDanger: false }, { inDanger: false, imageCredit: kuhn }, [], true))
+    expect(passingMetadataKeys({ unescoUrl: 'https://whc.unesco.org/en/list/373' }, { unescoUrl: 'https://whc.unesco.org/en/list/373', imageCredit: kuhn }, [], true))
       .toEqual(['imageCredit']);
   });
 
@@ -35,20 +35,9 @@ describe('a metadata rewrite a visitor would not notice', () => {
     expect(passingMetadataKeys({}, { imageCredit: credit('A') }, ['image_url'], true)).toEqual([]);
   });
 
-  it('passes a number re-measured by under a tenth as re-measured, and a larger move as unseen', () => {
-    expect(metadataPassesTheGate('areaHectares', 821.7474, 821.748, true)).toBe('remeasured');
-    expect(metadataPassesTheGate('areaHectares', 770, 796.08, true)).toBe('remeasured');
-    // No reader is shown the area (#1834): Cologne Cathedral's only open question was it.
-    expect(metadataPassesTheGate('areaHectares', 770, 1000, true)).toBe('unseen');
-    expect(metadataPassesTheGate('areaHectares', 0, 5, true)).toBe('unseen');
-  });
-
-  it('never passes a key the gate weighs as major, an inscription year among them', () => {
-    expect(metadataPassesTheGate('dateInscribed', 1979, 1980, true)).toBeNull();
-  });
-
-  it('re-measures only a measurement: a monument\'s year is a number, and a different statement', () => {
-    // Passed all the same, as a field no reader is shown (#1834), never as re-measured.
+  it('re-measures no metadata key: a monument\'s year is a number, and a different statement', () => {
+    // Passed all the same, as a field no reader is shown (#1834), never as re-measured;
+    // the one measurement a run re-takes, a site's area, is its inscription's (heritageWrites.ts).
     expect(metadataPassesTheGate('year', 1935, 2100, true)).toBe('unseen');
     expect(metadataPassesTheGate('year', 1935, 1936, true)).toBe('unseen');
   });
@@ -60,7 +49,7 @@ describe("the Wikidata item a place holds none of (#1794)", () => {
   it('passes the item arriving where the place holds none', () => {
     expect(metadataPassesTheGate('wikidataQid', undefined, 'Q184427', true)).toBe('own-item');
     expect(metadataPassesTheGate('wikidataQid', null, 'Q184427', false)).toBe('own-item');
-    expect(passingMetadataKeys({ inDanger: false }, { inDanger: false, wikidataQid: 'Q184427' }, [], true))
+    expect(passingMetadataKeys({ unescoUrl: 'https://whc.unesco.org/en/list/242' }, { unescoUrl: 'https://whc.unesco.org/en/list/242', wikidataQid: 'Q184427' }, [], true))
       .toEqual(['wikidataQid']);
   });
 
@@ -84,7 +73,7 @@ describe('a credit beside a picture a curator owns (#1353)', () => {
 describe('a field no reader is shown (#1834)', () => {
   it('passes every rewrite of an unseen key, an appearing value and one sent as null included', () => {
     expect(metadataPassesTheGate('creators', ['Ana'], ['Ana', 'Bo'], true)).toBe('unseen');
-    expect(metadataPassesTheGate('criteria', '(ii)(iv)', '(ii)(iv)(vi)', true)).toBe('unseen');
+    expect(metadataPassesTheGate('wikidataClasses', ['Q4989906'], ['Q4989906', 'Q575759'], true)).toBe('unseen');
     expect(metadataPassesTheGate('year', undefined, 1915, true)).toBe('unseen');
     expect(metadataPassesTheGate('year', 1915, null, true)).toBe('unseen');
   });

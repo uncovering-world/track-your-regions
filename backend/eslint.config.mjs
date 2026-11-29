@@ -233,6 +233,18 @@ const PLACE_PERIOD_WRITE_RULES = [
   ...spelledWriteRules('record_periods', PLACE_PERIOD_WRITE),
 ];
 
+/**
+ * What the list says of a World Heritage Site (#2648): the three tables
+ * `src/db/heritageWriter.ts` writes under the place's lock.
+ */
+const HERITAGE_WRITE = 'record_heritage_inscriptions, record_danger_periods and record_listings are written by their writer '
+  + 'module only (ADR-0069): add a named write to src/db/heritageWriter.ts, taking the place\'s LockedExperience token.';
+const HERITAGE_WRITE_RULES = [
+  ...spelledWriteRules('record_heritage_inscriptions', HERITAGE_WRITE),
+  ...spelledWriteRules('record_danger_periods', HERITAGE_WRITE),
+  ...spelledWriteRules('record_listings', HERITAGE_WRITE),
+];
+
 /** A curator's choice between two sources' views of a place (#1246): `viewChoices.ts`. */
 const VIEW_CHOICE_WRITE = 'experience_view_choices is written by its writer module only (ADR-0077): add a named write to '
   + 'src/controllers/experience/viewChoices.ts, taking the place\'s LockedExperience token.';
@@ -517,7 +529,7 @@ const SOURCE_RULE_FAMILIES = [
   TRANSACTION_RULES, RESPONSE_SHAPE_RULES, ERROR_TEXT_RULES, READER_PREDICATE_RULES,
   EXPERIENCE_WRITE_RULES, EXPERIENCE_LOCATION_WRITE_RULES, WORK_WRITE_RULES, REGION_WRITE_RULES,
   CONFLICT_DECISION_WRITE_RULES, HELD_DECISION_WRITE_RULES, SYNC_CHANGE_WRITE_RULES, MEMBERSHIP_WRITE_RULES,
-  PART_WRITE_RULES, PLACE_PERIOD_WRITE_RULES, VIEW_CHOICE_WRITE_RULES, VIEW_SUGGESTION_WRITE_RULES,
+  PART_WRITE_RULES, PLACE_PERIOD_WRITE_RULES, HERITAGE_WRITE_RULES, VIEW_CHOICE_WRITE_RULES, VIEW_SUGGESTION_WRITE_RULES,
   COMPONENT_ITEM_PROPOSAL_WRITE_RULES,
   COMPONENT_ITEM_SUGGESTION_WRITE_RULES, POINT_HINT_SUGGESTION_WRITE_RULES, MERGE_PROPOSAL_WRITE_RULES,
   MERGE_SUGGESTION_WRITE_RULES,
@@ -530,7 +542,7 @@ const SOURCE_RULE_FAMILIES = [
 const TABLE_WRITE_FAMILIES = [
   EXPERIENCE_WRITE_RULES, EXPERIENCE_LOCATION_WRITE_RULES, WORK_WRITE_RULES, REGION_WRITE_RULES,
   CONFLICT_DECISION_WRITE_RULES, HELD_DECISION_WRITE_RULES, SYNC_CHANGE_WRITE_RULES, MEMBERSHIP_WRITE_RULES,
-  PART_WRITE_RULES, PLACE_PERIOD_WRITE_RULES, VIEW_CHOICE_WRITE_RULES, VIEW_SUGGESTION_WRITE_RULES,
+  PART_WRITE_RULES, PLACE_PERIOD_WRITE_RULES, HERITAGE_WRITE_RULES, VIEW_CHOICE_WRITE_RULES, VIEW_SUGGESTION_WRITE_RULES,
   COMPONENT_ITEM_PROPOSAL_WRITE_RULES,
   COMPONENT_ITEM_SUGGESTION_WRITE_RULES, POINT_HINT_SUGGESTION_WRITE_RULES, MERGE_PROPOSAL_WRITE_RULES,
   MERGE_SUGGESTION_WRITE_RULES,
@@ -785,6 +797,12 @@ export default [
     files: ['src/db/placePeriodsWriter.ts'],
     rules: {
       'no-restricted-syntax': restrictedSyntaxWithout(PLACE_PERIOD_WRITE_RULES),
+    },
+  },
+  {
+    files: ['src/db/heritageWriter.ts'],
+    rules: {
+      'no-restricted-syntax': restrictedSyntaxWithout(HERITAGE_WRITE_RULES),
     },
   },
   {

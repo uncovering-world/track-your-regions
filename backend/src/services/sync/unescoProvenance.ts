@@ -27,13 +27,13 @@ export const UNESCO_DATASET = 'whc001';
 /**
  * The facts the run takes from the dataset, as the run's record names them: a
  * column, or `metadata.<key>`. `location` is the place's point and `locations`
- * its components. The inscription's facts are stored on the World Heritage
- * membership (`kindFacts.ts`, #2068) under the same keys.
+ * its components. What the list says of the inscription is held on the World
+ * Heritage membership under its own names (`heritage.*`, `heritageWrites.ts`,
+ * #2648).
  */
 export const UNESCO_FACT_FIELDS = [
-  'name', 'nameLocal', 'type', 'tags', 'location', 'locations', 'countryCodes', 'countryNames',
-  'metadata.dateInscribed', 'metadata.inDanger', 'metadata.dangerList', 'metadata.criteria',
-  'metadata.region', 'metadata.areaHectares', 'metadata.transboundary', 'metadata.unescoUrl',
+  'name', 'nameLocal', 'type', 'location', 'locations', 'countryCodes', 'countryNames',
+  'heritage.listing', 'heritage.danger', 'heritage.criteria', 'heritage.area', 'metadata.unescoUrl',
 ] as const;
 
 /** The text the run takes from the dataset: the property's short description. */

@@ -192,10 +192,8 @@ export interface UnescoApiRecord {
    * every one of the 1272 imported sites carried no criterion tag at all.
    */
   criteria_txt?: string;
-  region?: string;
+  /** The inscribed property's area in hectares; the dataset's 0.0 is no area (`unescoHeritage.ts`). */
   area_hectares?: number;
-  /** `"True"` / `"False"`, like `danger`. See `isSet`. */
-  transboundary?: string | number | boolean;
   // Multi-location support for serial nominations
   components_list?: string; // JSON: [{"name": "Hanklit", "ref": "1758-001", "latitude": 56.895649, "longitude": 8.751962}]
 }
