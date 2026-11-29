@@ -279,6 +279,37 @@ describe('an edit of whom a place commemorates (#2144)', () => {
   });
 });
 
+describe('a correction of World Heritage facts (#2648)', () => {
+  it('names the fact as the cards do and writes its values in words: Seville\'s (vi) restored', () => {
+    const line = formatLogDetails(entry('edited', {
+      'heritage.criteria': { old: ['(i)', '(ii)', '(iii)'], new: ['(i)', '(ii)', '(iii)', '(vi)'] },
+      'heritage.area': { old: null, new: 12 },
+      reasonCode: 'source-page',
+    })) as string;
+
+    expect(line.split('\n')).toEqual([
+      expect.stringMatching(/^inscription criteria: "Masterpiece of genius, .+" → ".+, Tied to events or ideas"$/),
+      expect.stringMatching(/^.+: "Not given" → "12 ha"$/),
+    ]);
+    expect(line).not.toContain('heritage.');
+  });
+
+  it('writes UNESCO\'s stays taken or turned down in words, never as objects', () => {
+    const stays = [{ from: { year: 2013, month: null, day: null }, ended: false, until: null }];
+    const taken = formatLogDetails(entry('accepted_source', { fields: [{ field: 'heritage.danger', applied: stays }] })) as string;
+    const refused = formatLogDetails(entry('declined_source', { fields: [{ field: 'heritage.danger', declined: stays }] })) as string;
+    expect(taken).toMatch(/"Since 2013"$/);
+    expect(refused).toMatch(/source proposed "Since 2013"$/);
+    expect(taken + refused).not.toContain('[object Object]');
+  });
+
+  it('writes a held proposal\'s stays turned down in words', () => {
+    const stays = [{ from: { year: 2013, month: null, day: null }, ended: false, until: null }];
+    const line = formatLogDetails(entry('declined_held', { fields: [{ field: 'heritage.danger', declined: stays }] })) as string;
+    expect(line).toContain('run proposed "Since 2013"');
+  });
+});
+
 describe('an edit that replaced or removed the picture', () => {
   // Bamiyan's picture on the development catalogue, as the sync stored its credit.
   const PICTURE = 'http://commons.wikimedia.org/wiki/Special:FilePath/Bamiyan%20Valley2.jpg';

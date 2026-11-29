@@ -31,6 +31,7 @@
 import { POINT_VERDICT_ACTIONS, type CurationLogAction } from '@tyr/shared/curationLog';
 import { commemoratesOf, subjectLineParts } from '@tyr/shared/commemorates';
 import { fieldLabel } from '../curation/fieldMeaning';
+import { heritageValueText } from '../../utils/heritageWords';
 import { plural } from '../../utils/plural';
 import { creators } from '../../utils/creatorList';
 import { typeLabelFor } from '../../utils/experienceTypes';
@@ -275,6 +276,12 @@ function formatEditedChanges(d: Record<string, unknown>): string | null {
   for (const [field, val] of Object.entries(d)) {
     const change = val as { old?: unknown; new?: unknown } | undefined;
     if (change?.old === undefined || change?.new === undefined) continue;
+    // A World Heritage fact a curator corrected (#2648): by its name on the cards, its values in words.
+    const old = heritageValueText(field, change.old);
+    if (old !== null) {
+      changes.push(`${fieldLabel(field)}: "${old}" → "${heritageValueText(field, change.new)}"`);
+      continue;
+    }
     changes.push(`${field}: "${logValue(change.old)}" → "${logValue(change.new)}"`);
   }
   return changes.length > 0 ? changes.join('\n') : null;
@@ -392,7 +399,7 @@ function formatPublished(d: Record<string, unknown>): string | null {
 function formatAcceptedSource(d: Record<string, unknown>): string | null {
   const lines = fieldEntries(d.fields).map(entry => (entry.appliesAtNextSync
     ? `${fieldLabel(entry.field as string)}: at the next sync`
-    : `${fieldLabel(entry.field as string)}: "${logValue(entry.applied)}"`));
+    : `${fieldLabel(entry.field as string)}: "${heritageValueText(entry.field as string, entry.applied) ?? logValue(entry.applied)}"`));
   // Either array, not only the second, and moved first: the server derives one from the
   // other today, and a line that goes silent about a pin that moved is what this exists
   // to prevent — not something to make conditional on that relationship holding.
@@ -413,7 +420,7 @@ function formatAcceptedSource(d: Record<string, unknown>): string | null {
  */
 function formatDeclinedSource(d: Record<string, unknown>): string | null {
   const lines = fieldEntries(d.fields).map(entry =>
-    `${fieldLabel(entry.field as string)}: source proposed "${logValue(entry.declined)}"`);
+    `${fieldLabel(entry.field as string)}: source proposed "${heritageValueText(entry.field as string, entry.declined) ?? logValue(entry.declined)}"`);
   return lines.length > 0 ? lines.join('\n') : null;
 }
 
@@ -430,7 +437,7 @@ function formatDeclinedSource(d: Record<string, unknown>): string | null {
  */
 function formatDeclinedHeld(d: Record<string, unknown>): string | null {
   const lines = fieldEntries(d.fields).map(entry =>
-    `${fieldLabel(entry.field as string)}: run proposed "${logValue(entry.declined)}"`);
+    `${fieldLabel(entry.field as string)}: run proposed "${heritageValueText(entry.field as string, entry.declined) ?? logValue(entry.declined)}"`);
   for (const part of Array.isArray(d.parts) ? d.parts : []) {
     const named = part as { name?: unknown; field?: unknown; declined?: unknown };
     if (named.field === undefined) continue;

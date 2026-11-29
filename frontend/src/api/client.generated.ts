@@ -9078,6 +9078,152 @@ export interface KindRule {
   surroundings: KindRuleSurroundings;
 }
 
+export type HeritageRecordClaimedItem = typeof HeritageRecordClaimedItem[keyof typeof HeritageRecordClaimedItem];
+
+
+export const HeritageRecordClaimedItem = {
+  heritagecriteria: 'heritage.criteria',
+  heritagearea: 'heritage.area',
+  heritagedanger: 'heritage.danger',
+} as const;
+
+/**
+ * A World Heritage Site's facts, as its record holds them.
+ */
+export interface HeritageRecord {
+  /**
+     * The place's World Heritage membership, which holds the facts.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  membership_id: number;
+  facts: HeritageFacts;
+  /** The facts a curator corrected, which a run leaves as they stand and asks about where it reads otherwise. */
+  claimed: HeritageRecordClaimedItem[];
+}
+
+/**
+ * What the List says of a place, for the curator's card (#2648).
+ */
+export interface PlaceHeritage {
+  /** Null for a place UNESCO does not hold as a World Heritage Site. */
+  heritage: HeritageRecord | null;
+}
+
+export type HeritageCorrectionBodyCriteriaItem = typeof HeritageCorrectionBodyCriteriaItem[keyof typeof HeritageCorrectionBodyCriteriaItem];
+
+
+export const HeritageCorrectionBodyCriteriaItem = {
+  '(i)': '(i)',
+  '(ii)': '(ii)',
+  '(iii)': '(iii)',
+  '(iv)': '(iv)',
+  '(v)': '(v)',
+  '(vi)': '(vi)',
+  '(vii)': '(vii)',
+  '(viii)': '(viii)',
+  '(ix)': '(ix)',
+  '(x)': '(x)',
+} as const;
+
+/**
+ * When the stay began; null where that is not known.
+ */
+export type HeritageCorrectionBodyStaysItemFrom = {
+  /**
+     * @minimum 1972
+     * @maximum 9999
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+
+/**
+ * When it left; null on the open stay, and on one that ended on a day not known.
+ */
+export type HeritageCorrectionBodyStaysItemUntil = {
+  /**
+     * @minimum 1972
+     * @maximum 9999
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+
+export type HeritageCorrectionBodyStaysItem = {
+  /** When the stay began; null where that is not known. */
+  from: HeritageCorrectionBodyStaysItemFrom;
+  /** Whether the site has left the Danger List since; false for the stay it is on today. */
+  ended: boolean;
+  /** When it left; null on the open stay, and on one that ended on a day not known. */
+  until: HeritageCorrectionBodyStaysItemUntil;
+};
+
+/**
+ * Why the facts differ from UNESCO's data, kept in the log entry.
+ */
+export type HeritageCorrectionBodyReasonCode = typeof HeritageCorrectionBodyReasonCode[keyof typeof HeritageCorrectionBodyReasonCode];
+
+
+export const HeritageCorrectionBodyReasonCode = {
+  'source-page': 'source-page',
+  'source-text': 'source-text',
+  other: 'other',
+} as const;
+
+export interface HeritageCorrectionBody {
+  /**
+     * The criteria the site is inscribed under, any order: ["(i)", "(ii)", "(iii)", "(vi)"].
+     * @minItems 1
+     * @maxItems 10
+     */
+  criteria?: HeritageCorrectionBodyCriteriaItem[];
+  /**
+     * The inscribed property's area in hectares, without its buffer zone; more than 0.
+     * @maximum 1000000000
+     * @exclusiveMinimum 0
+     */
+  areaHa?: number;
+  /**
+     * Every stay on the List of World Heritage in Danger, the whole list, any order.
+     * @maxItems 30
+     */
+  stays?: HeritageCorrectionBodyStaysItem[];
+  /** Why the facts differ from UNESCO's data, kept in the log entry. */
+  reasonCode: HeritageCorrectionBodyReasonCode;
+  /**
+     * The curator's words under "Other…", kept in the log entry.
+     * @maxLength 1000
+     */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+}
+
+export type HeritageCorrectedCorrectedItem = typeof HeritageCorrectedCorrectedItem[keyof typeof HeritageCorrectedCorrectedItem];
+
+
+export const HeritageCorrectedCorrectedItem = {
+  heritagecriteria: 'heritage.criteria',
+  heritagearea: 'heritage.area',
+  heritagedanger: 'heritage.danger',
+} as const;
+
+/**
+ * A curator's correction of a World Heritage Site's facts (#2648).
+ */
+export interface HeritageCorrected {
+  heritage: HeritageRecord;
+  /** The facts this correction changed and claimed. */
+  corrected: HeritageCorrectedCorrectedItem[];
+}
+
 /**
  * One place found by name.
  */
@@ -15792,6 +15938,71 @@ export const getExperiencesReviewKindRuleByKindId = async (kindId: number, optio
     method: 'GET'
 
 
+  }
+);}
+
+
+
+export const getGetExperiencesByIdHeritageUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/heritage`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary What the List says of a World Heritage Site, and which facts a curator corrected, for the curator's card
+ */
+export const getExperiencesByIdHeritage = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<PlaceHeritage> => {
+
+  return apiFetch<PlaceHeritage>(getGetExperiencesByIdHeritageUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getPutExperiencesByIdHeritageUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/heritage`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Correct a World Heritage Site's criteria, area or Danger List stays; a later run that reads otherwise asks
+ */
+export const putExperiencesByIdHeritage = async (id: number,
+    heritageCorrectionBody: HeritageCorrectionBody, options?: Parameters<typeof apiFetch>[1]): Promise<HeritageCorrected> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<HeritageCorrected>(getPutExperiencesByIdHeritageUrl(id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(heritageCorrectionBody)
   }
 );}
 

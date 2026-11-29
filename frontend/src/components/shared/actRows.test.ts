@@ -16,6 +16,16 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
     expect(rows.every((row) => row.fact)).toBe(true);
   });
 
+  it('writes a corrected World Heritage fact in words, as the History line does (#2648)', () => {
+    const [criteria, stays] = actRows(act('edited', {
+      'heritage.criteria': { old: ['(i)', '(ii)', '(iii)'], new: ['(i)', '(ii)', '(iii)', '(vi)'] },
+      'heritage.danger': { old: [], new: [{ from: { year: 2004, month: null, day: null }, ended: true, until: { year: 2006, month: null, day: null } }] },
+    }));
+    expect(criteria.after).toMatch(/Tied to events or ideas$/);
+    expect(criteria.after).not.toContain('(vi)');
+    expect(stays).toMatchObject({ before: 'None recorded', after: '2004 – 2006' });
+  });
+
   it("moves a point by its two coordinates, and keeps the edit's bookkeeping out of the facts", () => {
     const rows = actRows(act('location_edited', {
       location: { old: { lat: 34.006111111111, lon: 36.208611111111 }, new: { lat: 34.006440556697925, lon: 36.2065162893291 } },
