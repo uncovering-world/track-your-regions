@@ -29,7 +29,8 @@ import { SYNC_OWNED_METADATA_KEYS } from './changeSet.js';
 /** The hold and the refused writer as the snapshot read selects them (#2391). */
 const GATE = '(SELECT requires_curation FROM experience_sources WHERE id = $1)';
 const OWN_REFUSED = `COALESCE(NOT ${membershipAdmittedSql('sm')}, false)`;
-const HOLD_SELECT = `(${GATE} AND (${placeOfferedSql('e')} OR (${OWN_REFUSED} AND ${placeVisibleSql('e')}))) AS was_held,`
+// The hold, and whether a reader sees the place now whatever the source, which the lifetime gate asks (#2649).
+const HOLD_SELECT = `(${GATE} AND (${placeOfferedSql('e')} OR (${OWN_REFUSED} AND ${placeVisibleSql('e')}))) AS was_held, ${placeOfferedSql('e')} AS seen,`
   + ` (${GATE} AND ${OWN_REFUSED}) AS refused_writer`;
 
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;

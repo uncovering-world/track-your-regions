@@ -4,8 +4,7 @@ import {
   fetchBroadPool, fetchClassPool, fetchEntityDetails, fetchEntityEdges, fetchMuseumParts, fetchVenueStatements,
 } from '../museum/queries.js';
 import { fetchVenueHoldings, fetchWorksByIds } from '../museum/venueSideQueries.js';
-import { DISSOLVED_UNKNOWN } from '../museum/venueTest.js';
-import { dissolvedOf } from './museum.js';
+import { closedForGood } from './museum.js';
 import { subsetOnlyDoor } from './reader.js';
 
 /**
@@ -18,7 +17,7 @@ import { subsetOnlyDoor } from './reader.js';
  * time is no value, and carries a deprecated location and an unknown one;
  * the Louvre is a museum with a point, part of the palace; Frick Madison
  * (Q105979668), an art museum with a point, is part of the Frick Collection
- * (Q682827) by a statement with no qualifiers and was dissolved in 2024.
+ * (Q682827) by a statement with no qualifiers and closed in 2024.
  */
 
 const door = subsetOnlyDoor();
@@ -154,11 +153,10 @@ describe('Art Museums read from the subset (#1460)', () => {
       imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/Louvre%20Museum%20Wikimedia%20Commons.jpg',
       itemPictures: ['http://commons.wikimedia.org/wiki/Special:FilePath/Louvre%20Museum%20Wikimedia%20Commons.jpg'],
       website: 'https://www.louvre.fr/', articleUrl: 'https://en.wikipedia.org/wiki/Louvre', sitelinks: EDITIONS.length,
-      dissolved: null,
     });
     expect((await fetchEntityEdges(door, [LOUVRE])).get(LOUVRE)).toEqual({ classes: [MUSEUM], parents: [PALACE], locations: [] });
     // The Louvre names the palace as its whole by a statement with no qualifiers, which the claims
-    // table stores as NULL: it stands. Frick Madison names the Frick the same way and is dissolved:
+    // table stores as NULL: it stands. Frick Madison names the Frick the same way and closed for good:
     // a house the whole has closed is no part (#1617).
     expect((await fetchMuseumParts(door, [PALACE])).get(PALACE)).toEqual([{ qid: LOUVRE, lat: 48.861, lon: 2.3358 }]);
     expect((await fetchMuseumParts(door, [FRICK])).get(FRICK)).toEqual([]);
@@ -174,11 +172,17 @@ describe('Art Museums read from the subset (#1460)', () => {
     expect([...details!.classes]).toEqual([[PAINTING, 'painting']]);
   });
 
-  it('writes a dissolution the way the query service does: a date, or one of unknown date', () => {
-    expect(dissolvedOf([{ id: 'D1', value: { time: '+1793-00-00T00:00:00Z' } }])).toBe('1793-01-01T00:00:00Z');
-    expect(dissolvedOf([{ id: 'D2', value: { time: '+2003-05-00T00:00:00Z' } }])).toBe('2003-05-01T00:00:00Z');
-    expect(dissolvedOf([{ id: 'D3', value: { somevalue: true } }])).toBe(DISSOLVED_UNKNOWN);
-    expect(dissolvedOf([{ id: 'D4', value: { novalue: true } }])).toBeNull();
-    expect(dissolvedOf(undefined)).toBeNull();
+  it('reads a house as closed for good by an end no start follows, an end of unknown value included', () => {
+    const at = (id: string, time: string) => ({ id, value: { time } });
+    // Frick Madison: dissolved in 2024, no start after it.
+    expect(closedForGood({ P576: [at('D1', '+2024-03-03T00:00:00Z')] })).toBe(true);
+    // The official closure alone (Platt Hall) counts as the end.
+    expect(closedForGood({ P3999: [at('D2', '+2003-05-00T00:00:00Z')] })).toBe(true);
+    // A start before the end does not reopen it; one after does: a house again.
+    expect(closedForGood({ P576: [at('D3', '+2024-03-03T00:00:00Z')], P571: [at('D4', '+1793-00-00T00:00:00Z')] })).toBe(true);
+    expect(closedForGood({ P576: [at('D5', '+1793-00-00T00:00:00Z')], P1619: [at('D6', '+2003-05-00T00:00:00Z')] })).toBe(false);
+    expect(closedForGood({ P576: [{ id: 'D7', value: { somevalue: true } }] })).toBe(true);
+    expect(closedForGood({ P576: [{ id: 'D8', value: { novalue: true } }] })).toBe(false);
+    expect(closedForGood({})).toBe(false);
   });
 });

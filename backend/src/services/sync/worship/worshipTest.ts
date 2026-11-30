@@ -16,9 +16,7 @@
  */
 
 import {
-  DESTROYED_BUILDING,
   RETREAT_CLASSES,
-  RUIN_CLASSES,
   WORSHIP_KILL_CLASSES,
   WORSHIP_PART_CLASSES,
   TYPE_OVERRIDES,
@@ -51,20 +49,14 @@ export type WorshipResult =
 export function worshipVerdict(e: WorshipFacts, trees: WorshipTrees): WorshipResult {
   // What it is, before whether it is ours: a kill class names the thing better
   // than "no place-of-worship class" would, and it refuses whatever else the
-  // row carries — the Temple Mount is a hill though it is also a mosque.
+  // row carries — the Temple Mount is a hill though it is also a mosque. A
+  // destroyed building is no kill: it ends the place's standing (#2649).
   //
-  // With one exception, and only one: a row Wikidata calls a ruin is a place
-  // you stand in front of, so a ruin class lifts `destroyed building or
-  // structure` and nothing else. Fountains Abbey is `monastery, abbey, monastery
-  // ruins, destroyed building or structure`; a ruined chapel on a hill is still
-  // refused as the hill.
-  //
-  // And a holy place lifts the landform kills: Kailash is a mountain, and the
+  // A holy place lifts the landform kills: Kailash is a mountain, and the
   // mountain is what pilgrims walk round (`LANDFORM_CLASSES`).
-  const standing = e.classes.some((c) => RUIN_CLASSES[c]);
   const holy = e.classes.some((c) => trees.sacred.has(c));
   const killed = e.classes
-    .filter((c) => WORSHIP_KILL_CLASSES[c] && !(standing && c === DESTROYED_BUILDING) && !(holy && LANDFORM_CLASSES[c]))
+    .filter((c) => WORSHIP_KILL_CLASSES[c] && !(holy && LANDFORM_CLASSES[c]))
     .map((c) => WORSHIP_KILL_CLASSES[c]);
   if (killed.length) {
     return { pass: false, reason: `not a place to visit: ${killed.join('; ')}` };

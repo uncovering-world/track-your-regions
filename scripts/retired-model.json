@@ -119,6 +119,31 @@
       "state": "retired"
     },
     {
+      "id": "gone-refusals",
+      "what": "a place that stood and went refused by its kind, and a curator's lost kept beside the periods: an end of existence or a gone class ends the place's standing periods (places/gone.ts), a curator answers its standing on its own endpoint (standingController.ts), and gone is a derived column",
+      "names": [
+        "refuseGone",
+        "goneReason",
+        "goneWorkReason",
+        "removedWorkReason",
+        "DESTROYED_BUILDING",
+        "DESTROYED_CLASS",
+        "DISSOLVED_UNKNOWN",
+        "dissolvedOf",
+        "kept_by_pin",
+        "placeGoneUnderLock",
+        "reopenedStanding",
+        "placeGoneSql",
+        "setPlaceGone",
+        "goneReasonFits",
+        "listingDayOf",
+        "use_item"
+      ],
+      "slice": "S2",
+      "issue": 2649,
+      "state": "retired"
+    },
+    {
       "id": "listing-writes",
       "what": "writes of source_membership; the days a source listed a place are derived from what its records state (memberships.listed_days in the reference model)",
       "pattern": "\\bSET\\s+(?:\\w+\\.)?source_membership\\s*=|\\bsource_membership\\s*=\\s*EXCLUDED\\.|^\\s*source_membership\\s*=\\s*(?:\\$\\d+|'(?:present|former)'|CASE\\b)",

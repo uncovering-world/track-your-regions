@@ -1,6 +1,6 @@
 /**
- * #2280: Public art and Monuments & memorials refuse a work that is no longer
- * where its point is, read from the item's own statements through the subset's
+ * #2280, #2649: Public art and Monuments & memorials end a work's periods when it is no longer
+ * where its point is (`workEnd`), read from the item's own statements through the subset's
  * reader. The statements below are the subset's (dump of 2026-10-19, read on
  * the development database on 2026-11-03), cut to what the rule reads: the end
  * of existence (P576), the inceptions (P571), the coordinates (P625) with
@@ -20,7 +20,7 @@ vi.mock('../subset/entities.js', () => ({
 }));
 
 import { subsetStandingFacts } from '../subset/standing.js';
-import { goneWorkReason } from './gone.js';
+import { workEnd } from './gone.js';
 
 const STATEMENTS: Record<string, Record<string, unknown>> = {
   // Utah monolith
@@ -60,34 +60,38 @@ beforeEach(() => {
   for (const [qid, claims] of Object.entries(STATEMENTS)) claimsOf.set(qid, claims);
 });
 
-/** The run's verdict on each item, as the subset's reader and the kinds' rule give it. */
+/** How the rule reads each item's end, as the subset's reader gives its facts: how it ended, `ended` with no word, or null where it stands. */
 async function verdicts(qids: string[]): Promise<Record<string, string | null>> {
   const facts = await subsetStandingFacts(qids);
-  return Object.fromEntries(qids.map((qid) => [qid, facts.has(qid) ? goneWorkReason(facts.get(qid)!) : 'unread']));
+  const read = (qid: string) => {
+    const reading = workEnd({ ...facts.get(qid)!, destroyedClass: false, lostClass: false });
+    return reading ? reading.ending ?? 'ended' : null;
+  };
+  return Object.fromEntries(qids.map((qid) => [qid, facts.has(qid) ? read(qid) : 'unread']));
 }
 
-describe('goneWorkReason on the works the rule was measured on', () => {
-  it('refuses a work removed, destroyed or taken down, saying why in words', async () => {
+describe('workEnd on the works the rule was measured on', () => {
+  it('ends a work removed, destroyed or taken down, saying how', async () => {
     expect(await verdicts([
       'Q2350741', 'Q16964842', 'Q4343543', 'Q15272827', 'Q102285438', 'Q3453243', 'Q94731', 'Q137437817', 'Q186596',
     ])).toEqual({
       // Nelson's Pillar: blown up; the item states its demolition.
-      Q2350741: 'destroyed in 1966',
+      Q2350741: 'destroyed',
       // The Empress Joséphine: inscribed as a monument historique in 1992, pulled down in 2020.
-      Q16964842: 'removed in 2020',
+      Q16964842: 'removed',
       // The founders of Odesa: dismantled in 2022.
-      Q4343543: 'removed in 2022',
+      Q4343543: 'removed',
       // The Charlottesville Lee: three designations, every one older than its removal.
-      Q15272827: 'removed in 2023',
+      Q15272827: 'removed',
       // The Utah monolith: placed in 2016, its coordinate ended with it.
-      Q102285438: 'removed in 2020',
+      Q102285438: 'removed',
       // Running Fence: put up on 1976-09-10 and taken down on 1976-09-24.
-      Q3453243: 'a temporary work, taken down in 1976',
+      Q3453243: 'removed',
       // The Arch of Reunification: its state of conservation and an event say destroyed.
-      Q94731: 'destroyed in 2024',
+      Q94731: 'destroyed',
       // El Colotero and the Timewheel, the other two admitted works that carry an end.
-      Q137437817: 'removed in 2025',
-      Q186596: 'removed in 2021',
+      Q137437817: 'removed',
+      Q186596: 'removed',
     });
   });
 
@@ -106,13 +110,13 @@ describe('goneWorkReason on the works the rule was measured on', () => {
     });
   });
 
-  it('refuses the Barmaley Fountain: its item describes the original and nothing of the replica', async () => {
+  it('ends the Barmaley Fountain: its item describes the original and nothing of the replica', async () => {
     // The replica set up in 2013 stands in Volgograd, but the item states only
     // the fountain of 1930, its end in 1951 and that it was destroyed. The
-    // refusal is a fact about the item, not a fault of the rule: a curator's
-    // pin puts it back, and the item corrected on Wikidata (a second
-    // inception) keeps it on the next run.
-    expect(await verdicts(['Q1974183'])).toEqual({ Q1974183: 'destroyed in 1951' });
+    // end is a fact about the item, not a fault of the rule: a curator's
+    // *it still stands* answers it, and the item corrected on Wikidata (a second
+    // inception) reads it standing on the next run.
+    expect(await verdicts(['Q1974183'])).toEqual({ Q1974183: 'destroyed' });
     claimsOf.set('Q1974183', {
       ...STATEMENTS.Q1974183,
       P571: [...(STATEMENTS.Q1974183.P571 as unknown[]), { id: 'Q1974183$new', value: { time: '+2013-00-00T00:00:00Z', precision: 9 } }],
@@ -120,13 +124,13 @@ describe('goneWorkReason on the works the rule was measured on', () => {
     expect(await verdicts(['Q1974183'])).toEqual({ Q1974183: null });
   });
 
-  it('refuses a temporary work whose only inception and end are stated to the same year', async () => {
+  it('ends a temporary work whose only inception and end are stated to the same year', async () => {
     // Its own first inception is no rebuild: set up and taken down in 2015, it is gone.
     claimsOf.set('Q99999901', {
       P571: [{ id: 'Q99999901$1', value: { time: '+2015-00-00T00:00:00Z', precision: 9 } }],
       P576: [{ id: 'Q99999901$2', value: { time: '+2015-00-00T00:00:00Z', precision: 9 } }],
     });
-    expect(await verdicts(['Q99999901'])).toEqual({ Q99999901: 'removed in 2015' });
+    expect(await verdicts(['Q99999901'])).toEqual({ Q99999901: 'removed' });
   });
 
   it('keeps a work whose only inception is after its end: an item that dates only the replica standing today', async () => {
@@ -150,7 +154,7 @@ describe('goneWorkReason on the works the rule was measured on', () => {
 
   it('reads a place\'s gone first: a work whose state of use says demolished is gone however it reads as a work', async () => {
     claimsOf.set('Q381648', { P5817: [{ id: 'Q381648$1', value: 'Q56556915' }] });
-    expect(await verdicts(['Q381648'])).toEqual({ Q381648: "gone: Wikidata's state of use says demolished or destroyed" });
+    expect(await verdicts(['Q381648'])).toEqual({ Q381648: 'ended' });
   });
 
   it('keeps a work whose item states no end, and one whose only end is deprecated', async () => {

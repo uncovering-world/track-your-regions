@@ -51,7 +51,7 @@ const record = (): ExperienceUpsertParams => ({
 });
 
 const write = (lifetime: RecordPeriods, dryRun = false) =>
-  upsertExperienceRecord(record(), { syncLogId: logId, dryRun, lifetimes: new Map([[QID, lifetime]]) });
+  upsertExperienceRecord(record(), { syncLogId: logId, dryRun, lifetimes: new Map([[QID, { place: lifetime }]]) });
 
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE external_id = $1', [QID]);
@@ -72,6 +72,12 @@ const recordPeriods = async () => (await pool.query(
     WHERE m.source_id = $1 AND m.external_id = $2 ORDER BY rp.says, rp.ordinal`,
   [archaeology, QID],
 )).rows;
+/** The lists of the record's view its run held for a curator. */
+const askedLists = async () => (await pool.query<{ says: string }>(
+  `SELECT DISTINCT rp.says FROM record_periods rp JOIN source_records m ON m.id = rp.record_id
+    WHERE m.source_id = $1 AND m.external_id = $2 AND rp.asked_at IS NOT NULL ORDER BY rp.says`,
+  [archaeology, QID],
+)).rows.map((row) => row.says);
 const standsToday = async () => (await pool.query<{ stands_today: boolean }>(
   'SELECT stands_today FROM experiences WHERE external_id = $1', [QID],
 )).rows[0].stands_today;
@@ -146,6 +152,8 @@ describe('a run writes a place\'s periods through the gate (#2578)', () => {
       [created.experienceId, archaeology],
     )).rows[0];
     expect(membership).toEqual({ state: 'verified', pointer: null });
+    // The start moved and the end are one list, asked once.
+    expect(await askedLists()).toEqual(['stood']);
   });
 
   it('fills a gap into the period a seen place holds, and another in front of it, which move no date of it and leave it standing', async () => {
@@ -177,25 +185,22 @@ describe('a run writes a place\'s periods through the gate (#2578)', () => {
     expect(await standsToday()).toBe(true);
   });
 
-  it('writes an end under a trusted source, and none where a curator\'s admission pin keeps the place', async () => {
+  it('asks the end of a place a reader sees under a trusted source too, rather than writing it', async () => {
+    // ADR-0217 decision 3: whatever the source, the end of a seen place's last standing period is a
+    // curator's to confirm, since it takes the place off today's lists.
     await pool.query('UPDATE experience_sources SET requires_curation = FALSE WHERE id = $1', [archaeology]);
     const gone = { stood: [until(BEGAN, on(2024, { month: 1, property: 'P576' }), 'destroyed')] };
     const created = await write({ stood: [open(BEGAN)] });
     await pool.query(
-      `UPDATE source_records SET curated_fields = '["admission"]'::jsonb WHERE experience_id = $1 AND source_id = $2`,
+      `UPDATE source_records SET curation_state = 'verified', published_at = NOW()
+        WHERE experience_id = $1 AND source_id = $2`,
       [created.experienceId, archaeology],
     );
-    await write(gone);
+    const asked = await write(gone);
+    expect(asked.changeSet.changedFields).toEqual([]);
     expect((await placePeriods()).map((p) => [p.says, p.ended])).toEqual([['stood', false]]);
+    expect(await askedLists()).toEqual(['stood']);
     expect(await standsToday()).toBe(true);
-    await pool.query(
-      `UPDATE source_records SET curated_fields = '[]'::jsonb WHERE experience_id = $1 AND source_id = $2`,
-      [created.experienceId, archaeology],
-    );
-    const ended = await write(gone);
-    expect(ended.changeSet.changedFields.map((f) => [f.field, f.passedTheGate])).toEqual([['stood', undefined]]);
-    expect((await placePeriods()).map((p) => [p.says, p.from_year, p.until_year])).toEqual([['stood', -9999, 2024]]);
-    expect(await standsToday()).toBe(false);
   });
 
   it('says in a preview what a run would fill, and writes nothing', async () => {

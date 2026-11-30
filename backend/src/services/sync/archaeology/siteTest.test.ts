@@ -764,17 +764,16 @@ describe('a candidate only OpenStreetMap named', () => {
     expect(verdict.pass).toBe(true);
   });
 
-  it('refuses the Hanging Gardens: nothing left to stand in', () => {
+  it('keeps the Hanging Gardens, whose destroyed class ends its periods rather than refusing it (#2649)', () => {
     // Q41931, 99 sitelinks, classes hanging garden / Wonder of the Ancient
-    // World / destroyed building or structure, and a historic=ruins node.
+    // World / destroyed building or structure, and a historic=ruins node. A
+    // place that went keeps its record: the kind's end rule reads it gone
+    // (`siteEnd`), so it is off today's maps.
     const verdict = osmVerdict(
       facts({ qid: 'Q41931', classes: ['Q2332212', 'Q66108498', 'Q19860854'] }),
       [object('node/4623538420', { historic: 'ruins', name: 'Hanging Gardens of Babylon' })],
     );
-    expect(verdict.pass).toBe(false);
-    if (verdict.pass || 'out' in verdict) throw new Error('the Hanging Gardens must be refused by name');
-    expect(verdict.group).toBe('class-or-name');
-    expect(verdict.reason).toBe('Wikidata files it as a destroyed building or structure, and gives it no class of a site');
+    expect(verdict.pass).toBe(true);
   });
 
   it('refuses the Venus of Willendorf: a find is not a site', () => {

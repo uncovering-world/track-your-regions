@@ -233,7 +233,7 @@ const MATCHES_SQL = `
   ), known_as AS (${KNOWN_AS_SQL}
   )
   SELECT DISTINCT ids.region_slug, ids.slug, e.name AS catalogue_name, m.kind_id,
-         (${countedMembershipSql('m', 'e')}) AS offered,
+         (${countedMembershipSql('m')}) AS offered,
          (${membershipAdmittedSql('m')} AND ${membershipVisibleSql('m')} AND ${kindRecordSql('m')} AND ${hideLostSql('e')} AND ${membershipCrowdedSql('m')}) AS shadowed
     FROM ids
     JOIN known_as k ON k.id = ids.id
@@ -266,7 +266,7 @@ const NEARBY_SQL = `
    WHERE ($1::text[] IS NULL OR x.region_slug = ANY($1))
      AND ${offeredLocationSql('el')}
      AND ${publishedContentSql('el')}
-     AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} m WHERE m.experience_id = e.id AND ${countedMembershipSql('m', 'e')})
+     AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} m WHERE m.experience_id = e.id AND ${countedMembershipSql('m')})
    ORDER BY x.region_slug, x.slug, metres, e.name`;
 
 /** The ledger as loaded (ADR-0116): every judgement of the regions asked for, entries and rows alike. */
@@ -361,7 +361,7 @@ const unnamedSql = (itemCountries: string, itemCountriesUnion: string) => `
       JOIN experiences e ON e.id = pp.place_id
      WHERE ${offeredLocationSql('el')}
        AND ${publishedContentSql('el')}
-       AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} m WHERE m.experience_id = e.id AND ${countedMembershipSql('m', 'e')})
+       AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} m WHERE m.experience_id = e.id AND ${countedMembershipSql('m')})
      GROUP BY rc.slug, rc.country_code, e.id
   ), known_as AS (
     SELECT k.* FROM (${KNOWN_AS_SQL}
@@ -381,7 +381,7 @@ const unnamedSql = (itemCountries: string, itemCountriesUnion: string) => `
       FROM ${MEMBERSHIPS} m
       JOIN experiences e ON e.id = m.experience_id
      WHERE m.experience_id IN (SELECT experience_id FROM reached)
-       AND ${countedMembershipSql('m', 'e')}
+       AND ${countedMembershipSql('m')}
      GROUP BY m.experience_id${itemCountries}
   ), countries AS (
     SELECT e.id AS experience_id, code
@@ -487,7 +487,7 @@ const calibrationSql = (wholes: string) => `
       JOIN known_as k ON k.id = ei.item
       JOIN experiences e ON e.id = k.experience_id
       LEFT JOIN LATERAL (
-        SELECT bool_or(${countedMembershipSql('m', 'e')}) AS offered,
+        SELECT bool_or(${countedMembershipSql('m')}) AS offered,
                bool_or(${arrivalWaitingSql('e', 'm')}) AS admitted,
                bool_or(${membershipAdmittedSql('m')} AND ${membershipCrowdedSql('m')}) AS crowded
           FROM ${MEMBERSHIPS} m

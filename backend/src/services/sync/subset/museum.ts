@@ -21,7 +21,6 @@ import { MUSEUM_ROOT } from '../wikidataQueries.js';
 import { isQid, parseWktPoint, preferredCoordinate, preferredPicture } from '../wikidataUtils.js';
 import { BEST, entitiesOf, STANDING, termsOf, type Kept, type Terms } from './entities.js';
 import { subsetClassTree } from './kit.js';
-import { DISSOLVED_UNKNOWN } from '../museum/venueTest.js';
 import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
 import {
   articleUrl, bestStatements, hasEnded, itemOf, itemsOf, picturesOf, standingStatements, textOf, wktOf, yearOf,
@@ -134,18 +133,35 @@ function venueStatement(work: string, property: 'P195' | 'P276', statement: Comp
   return [{ work, venue: unknown ? null : venue, property, rank: statement.rank === 'preferred' ? 'preferred' : 'normal' }];
 }
 
+/** A time value's year, month and day, signed as Wikidata's JSON writes them, or null for none. */
+function dayOf(value: unknown): [number, number, number] | null {
+  const time = (value as { time?: string } | null)?.time;
+  const match = typeof time === 'string' ? /^([+-])(\d+)-(\d\d)-(\d\d)/.exec(time) : null;
+  return match ? [Number(match[1] + match[2]), Number(match[3]), Number(match[4])] : null;
+}
+
+/** Whether day `a` falls after day `b`: the first of year, month and day where they differ decides. */
+function isAfter(a: [number, number, number], b: [number, number, number]): boolean {
+  const at = a.findIndex((part, index) => part !== b[index]);
+  return at >= 0 && a[at] > b[at];
+}
+
 /**
- * A dissolution date as WDQS writes a date: no sign, an unknown month or day
- * as the first; an unknown value as a dissolution of unknown date, and no
- * value as none, since `wdt:` binds the one and not the other.
+ * Whether a house closed for good (#1617, #2649): an end of existence or an
+ * official closure that no inception or opening follows, as `wdt:` binds them,
+ * an end of unknown value among them. Frick Madison closed on 3 March 2024 and
+ * Platt Hall states only its closure; a museum rebuilt since states a start
+ * after its end and is a house again. `fetchMuseumParts` asks the same.
  */
-export function dissolvedOf(statements: CompactStatement[] | undefined): string | null {
-  for (const statement of bestStatements(statements)) {
-    if (isUnknown(statement.value)) return DISSOLVED_UNKNOWN;
-    const time = (statement.value as { time?: string } | null)?.time;
-    if (typeof time === 'string') return time.replace(/^\+/, '').replace(/-00-00T/, '-01-01T').replace(/-00T/, '-01T');
-  }
-  return null;
+export function closedForGood(claims: Record<string, CompactStatement[]>): boolean {
+  const ends = [...bestStatements(claims.P576), ...bestStatements(claims.P3999)];
+  const starts = [...bestStatements(claims.P571), ...bestStatements(claims.P1619)]
+    .map((s) => dayOf(s.value)).filter((day): day is [number, number, number] => day !== null);
+  return ends.some((end) => {
+    if (isUnknown(end.value)) return true;
+    const day = dayOf(end.value);
+    return day !== null && !starts.some((start) => isAfter(start, day));
+  });
 }
 
 /** A candidate venue's single-valued facts, as `fetchEntityDetails` answers before its recount. */
@@ -170,7 +186,6 @@ export async function subsetEntityDetails(qids: string[]): Promise<Map<string, E
       website: bestStatements(claims.P856).map(s => textOf(s.value)).find(url => url && !isWorldHeritageCentreUrl(url)) ?? null,
       articleUrl: entity.sitelinks.enwiki ? articleUrl(entity.sitelinks.enwiki) : null,
       sitelinks,
-      dissolved: dissolvedOf(claims.P576),
     });
   }
   return out;
@@ -201,8 +216,8 @@ export async function subsetMuseumParts(qids: string[]): Promise<Map<string, Mus
   const museumAt = (part: string) => {
     const claims = parts.get(part)?.entity.claims;
     if (!claims || !itemsOf(bestStatements(claims.P31)).some(cls => museums.has(cls))) return null;
-    // A dissolved part is no house any more (#1617): Frick Madison closed in 2024.
-    if (dissolvedOf(claims.P576)) return null;
+    // A part that closed for good is no house any more (#1617, #2649): Frick Madison closed in 2024.
+    if (closedForGood(claims)) return null;
     const wkt = pointOf(claims.P625);
     return wkt ? parseWktPoint(wkt) : null;
   };

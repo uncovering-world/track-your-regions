@@ -355,18 +355,6 @@ export const OSM_DIG_KEY = 'archaeological_site';
 export const OSM_RUINS_KEY = 'ruins';
 
 /**
- * Nothing left to stand in: `destroyed building or structure` (Q19860854).
- *
- * The Hanging Gardens of Babylon (99 sitelinks), the Colossus of Rhodes, the
- * Lighthouse of Alexandria and the Palace of Whitehall each carry a
- * `historic=ruins` node on the spot and this class on the item — a place that
- * *was*, which OpenStreetMap marks and a traveller cannot visit. Read only of
- * a candidate the tree did not vouch for: an item Wikidata also files under
- * archaeological sites is a dig whatever else it once was.
- */
-export const DESTROYED_CLASS = 'Q19860854';
-
-/**
  * The trees a `ruins=*` tag alone cannot carry a candidate past: a
  * fortification (Q57821 — castles, forts, citadels), a palace (Q16560), a
  * structure of worship (Q1370598, the same root the places of worship walk),

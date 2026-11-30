@@ -32,7 +32,7 @@ import {
 import { categoryNote, filedAsMonument, readMonumentCategories } from './publicArt/monumentCategories.js';
 import type { FiledAsMonument } from './publicArt/publicArtTest.js';
 import { mergeSurroundings, surroundingsReader, type SurroundingsKind, type SurroundingsReader } from './places/surroundingsTier.js';
-import { goneReason, goneWorkReason, refuseGone, type StandingFacts } from './places/gone.js';
+import { refuseNeverBuilt, structureEnd, workEnd, type EndRule } from './places/gone.js';
 import { commemorationWiki, readCommemorates } from './places/commemorates.js';
 import { leadDedicationReader } from './places/leadDedication.js';
 import { worldHistory, type WorldHistory } from './places/worldMemory.js';
@@ -89,10 +89,10 @@ export interface PlaceClassifier {
   surroundings?: SurroundingsReader;
   /** What the kind's places hold, where its places hold works: Public art's street-art places (#2055). */
   contents?: PlaceContents;
-  /** How the kind reads a place Wikidata says is gone: a place's (`goneReason`, #2259) unless it names its own. */
-  gone?: (facts: StandingFacts) => string | null;
+  /** How the kind reads that a place ended: a structure's (`structureEnd`, #2649) unless it names its own. */
+  end?: EndRule;
   /**
-   * A type read from more than the classes, once the tiers and the gone refusal have
+   * A type read from more than the classes, once the tiers and the never-built refusal have
    * decided: Towers files a broadcast mast as a mast from OpenStreetMap's layer (#2275).
    */
   retype?: (items: WikidataLandmark[], sparql: SparqlFn) => Promise<unknown>;
@@ -199,7 +199,7 @@ function publicArtClassifier(rule: KindRule, { streetArt = false, monumentCatego
     surroundings: surroundingsReader(publicArtSurroundings(rule)),
     // A statue or a column houses nothing: its end of existence is its removal
     // unless the item says it stands again (#2280).
-    gone: goneWorkReason,
+    end: workEnd,
     ...(streetArt ? { contents: streetArtContents(LANDMARK_SOURCE_ID, LOG_PREFIX) } : {}),
   };
 }
@@ -476,10 +476,10 @@ async function fetchLandmarkItems(
     // Not read this run (`surroundings.skipped`): its rows stay as they are.
     if (surroundings.skipped) spareTier = 'surroundings';
   }
-  // A place Wikidata says is gone is refused whichever tier admitted it (#2259).
-  // A work removed, destroyed or taken down is refused too, where the kind holds works (#2280).
-  await refuseGone(items, filtered, sparql, { id: (item) => item.qid, name: (item) => item.label, type: (item) => item.type }, LOG_PREFIX,
-    classifier.gone);
+  // A place Wikidata says was never built is refused whichever tier admitted it (#2259); one
+  // that stood and went, a work removed or destroyed among them, is not: its periods say it
+  // ended (#2280, #2649).
+  await refuseNeverBuilt(items, filtered, sparql, { id: (item) => item.qid, name: (item) => item.label, type: (item) => item.type }, LOG_PREFIX);
   await classifier.retype?.(items, sparql);
   // Whom or what each admitted place commemorates, and the people and figures
   // it depicts, once the kinds have decided (#2144, #2404, #2436): Public
@@ -548,9 +548,9 @@ export function placeSource(
     // that fails throws, and fails the run.
     fetchItems: (progress) => fetchLandmarkItems(sourceId, classifier, credits, gather, progress),
     processItem: (landmark, _progress, context) => upsertLandmarkExperience(sourceId, classifier, credits, landmark, context),
-    // Each place's lifetime, from its own item, with the end the kind's gone rule reads (#1719).
+    // Each place's lifetime, from its own item, with the end the kind's rule reads (#1719, #2649).
     lifetimeItem: (lm) => lm.qid,
-    lifetimeGone: classifier.gone ?? goneReason,
+    lifetimeReading: { end: classifier.end ?? structureEnd },
     getItemName: (lm) => lm.label,
     getItemId: (lm) => lm.qid,
   };

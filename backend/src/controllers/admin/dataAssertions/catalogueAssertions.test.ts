@@ -13,12 +13,12 @@
 
 import { describe, it, expect } from 'vitest';
 import {
-  claimablePlaceSql,
-  experienceOfferedToReaderSql,
+  placeOrPartOfferedSql,
   hideLostSql,
   offeredLocationSql,
   publishedContentSql,
 } from '../../../db/readerPredicates.js';
+import { placeOfferedSql } from '../../../db/membership.js';
 import { heldWaitingSql } from '../../experience/waitingCounts.js';
 import {
   heldFieldAnsweredSql, heldFieldRefusedSql, heldPartRefusedSql,
@@ -190,7 +190,7 @@ describe('an object offered to readers with no place a reader can see', () => {
     // The composite, not a subset of it: this family of predicates was written
     // as a subset of itself six times on one branch, and each time the missing
     // term was a different one.
-    expect(sql).toContain(collapse(experienceOfferedToReaderSql()));
+    expect(sql).toContain(collapse(placeOfferedSql()));
     expect(sql).toContain(collapse(hideLostSql()));
     expect(sql).toContain(collapse(offeredLocationSql()));
     expect(sql).toContain(collapse(publishedContentSql('el')));
@@ -220,7 +220,7 @@ describe('visits on places no reader is shown', () => {
   const sql = collapse(assertion.sql);
 
   it('negates what makes a place one a reader may claim and see a point of, rather than a chosen part of it', () => {
-    expect(sql).toContain(`WHERE NOT (${collapse(claimablePlaceSql('e'))}`);
+    expect(sql).toContain(`WHERE NOT (${collapse(placeOrPartOfferedSql('e'))}`);
     expect(sql).toContain(collapse(offeredLocationSql('sp')));
     expect(sql).toContain(collapse(publishedContentSql('sp')));
   });
@@ -280,7 +280,7 @@ describe('a picture with nobody credited', () => {
     expect(workArm).toContain("(f->>'held')::boolean");
     // The queue's own question, composed as the object's half composes it — not
     // the pointer alone. A refused or missing museum keeps its pointer while the
-    // held card carries `experienceOfferedToReaderSql` and `missing_since IS NULL`, so keyed
+    // held card carries `placeOfferedSql` and `missing_since IS NULL`, so keyed
     // on the pointer the report would say "waiting on a curator" about a change
     // no screen offers to publish (the review of #717, round two).
     expect(workArm).toContain(collapse(heldWaitingSql('e', 'm')));

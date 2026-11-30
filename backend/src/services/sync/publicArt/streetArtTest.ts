@@ -79,8 +79,6 @@ export interface StreetArtFacts {
   readers: number | null;
   /** The year's readers at `READERS_MARK_RANK`: what counts as a mark of fame this year. */
   readersMark: number;
-  /** Whether Wikidata says it was demolished or dissolved (`P576`). */
-  ended: boolean;
   /** Whether the source holds it as admitted before the run. */
   admitted: boolean;
   onEarth: boolean;
@@ -106,7 +104,6 @@ function marksOf(e: StreetArtFacts): string[] {
 /** What a candidate is, when that is a place or a work of another kind; null when it is not. */
 function otherKind(e: StreetArtFacts, trees: PublicArtTrees): string | null {
   if (e.classes.some((c) => trees.worship.has(c))) return 'a place of worship';
-  if (e.classes.some((c) => trees.lost.has(c))) return 'a lost or destroyed work';
   const killed = e.classes.map((c) => KILL_CLASSES[c] ?? BURIAL_CLASSES[c]).find(Boolean);
   if (killed) return `a ${killed}`;
   const root = e.excludedRoots.find((qid) => NOT_A_STREET_ART_PLACE[qid]);
@@ -117,8 +114,8 @@ function otherKind(e: StreetArtFacts, trees: PublicArtTrees): string | null {
  * Whether a candidate the entrance named is a street-art place, and why not.
  *
  * Fame first: a newcomer below the line is quietly out, so a category's tail
- * reaches no changeset. Then what it is, whether it still stands, and whether
- * there is anywhere to stand. Readers that cannot be read admit nothing new,
+ * reaches no changeset. Then what it is and whether
+ * there is anywhere to stand; one that went ends its periods (#2649). Readers that cannot be read admit nothing new,
  * and keep a held place on its other marks, as the guided line does. A guide
  * that cannot be read, this run or before, is no mark for a newcomer and keeps
  * a held place (ADR-0175 decision 6).
@@ -129,7 +126,6 @@ export function streetArtVerdict(e: StreetArtFacts, trees: PublicArtTrees): Stre
 
   const kind = otherKind(e, trees);
   if (kind) return { pass: false, reason: `${kind}: not a street-art place` };
-  if (e.ended) return { pass: false, reason: 'demolished or dissolved (P576): nothing to stand in front of' };
   if (e.lat === null || e.lon === null) return { pass: false, reason: 'no coordinate (P625): nowhere to stand' };
   if (!e.onEarth) return { pass: false, reason: 'not on Earth: its coordinate (P625) is on another globe' };
 

@@ -36,7 +36,6 @@ import {
 import { isOneArtistsGarden } from './gardens.js';
 import { formsOf, type KindRule, type MonumentType, type PublicArtType } from './kindRules.js';
 // The works-first kinds' exception for a lost work whose remains are on show (#872).
-import { REMAINS_ON_SHOW } from '../museum/worksCollector.js';
 import type { ContainerFact } from '../places/containment.js';
 import type { SubjectFacts } from './subjects.js';
 import type { ClassObject } from './monumentCategoryQueries.js';
@@ -494,11 +493,7 @@ function whatItIs(e: PublicArtFacts, trees: PublicArtTrees, rule: KindRule, file
   if (e.classes.some((c) => trees.worship.has(c))) return `a place of worship, ${not}`;
   const killed = kills(e, rule, filed);
   if (killed.length) return `${not}: ${killed.join('; ')}`;
-  // The works-first kinds' one exception by name holds here too: a destroyed
-  // work whose remains are what a traveller stands in front of.
-  if (!REMAINS_ON_SHOW[e.qid] && e.classes.some((c) => trees.lost.has(c))) {
-    return `${not}: lost or destroyed, nothing to stand in front of`;
-  }
+  // A lost or destroyed work is no refusal: its class ends its periods (`workEnd`, #2649).
   return null;
 }
 

@@ -71,7 +71,7 @@ import type { SyncRunContext } from './syncContract.js';
 import { TEST_SOURCE_ID, makeConfig, processed, resetOrchestratorMocks, restoreOrchestratorTimers } from './syncOrchestrator.fixtures.js';
 
 const BEGAN = { year: -9999, month: null, day: null, span: 'millennium' as const, circa: true, property: 'P571', statement: null };
-const STOOD = { stood: [{ from: BEGAN, ended: false, until: null, ending: null, what: null }] };
+const STOOD = { place: { stood: [{ from: BEGAN, ended: false, until: null, ending: null, what: null }] } };
 
 describe('the places\' lifetimes a run reads (#1719)', () => {
   beforeEach(resetOrchestratorMocks);
@@ -80,14 +80,14 @@ describe('the places\' lifetimes a run reads (#1719)', () => {
   it('reads them once, by each item\'s item, and hands every item the map', async () => {
     vi.mocked(readLifetimes).mockResolvedValue(new Map([['1', STOOD]]));
     const processItem = vi.fn().mockResolvedValue(processed('updated'));
-    const gone = vi.fn(() => null);
+    const reading = { membership: { house: 'Q33506' } };
     await orchestrateSync(makeConfig({
-      processItem, lifetimeItem: (item) => (item.id === '1' ? 'Q214944' : null), lifetimeGone: gone,
+      processItem, lifetimeItem: (item) => (item.id === '1' ? 'Q214944' : null), lifetimeReading: reading,
     }), 1);
     expect(wikidataRunDoor).toHaveBeenCalledTimes(1);
     expect(vi.mocked(wikidataRunDoor).mock.calls[0][0]).toBe(TEST_SOURCE_ID);
     expect(readLifetimes).toHaveBeenCalledTimes(1);
-    expect(vi.mocked(readLifetimes).mock.calls[0].slice(1)).toEqual([[{ key: '1', qid: 'Q214944' }], gone]);
+    expect(vi.mocked(readLifetimes).mock.calls[0].slice(1)).toEqual([[{ key: '1', qid: 'Q214944' }], reading]);
     const contexts = processItem.mock.calls.map((call) => call[2] as SyncRunContext);
     expect(contexts.map((context) => context.lifetimes?.get('1'))).toEqual([STOOD, STOOD]);
   });
@@ -105,7 +105,7 @@ describe('the places\' lifetimes a run reads (#1719)', () => {
     }), 1);
     expect(vi.mocked(readLifetimes).mock.calls[0][1]).toEqual([{ key: '1', qid: 'Q214944' }]);
     const lifetimes = (processItem.mock.calls[0][2] as SyncRunContext).lifetimes;
-    expect([lifetimes?.get('1'), lifetimes?.get('2'), lifetimes?.has('3')]).toEqual([STOOD, {}, false]);
+    expect([lifetimes?.get('1'), lifetimes?.get('2'), lifetimes?.has('3')]).toEqual([STOOD, { place: {} }, false]);
   });
 
   it('reads none for a source that names no item', async () => {

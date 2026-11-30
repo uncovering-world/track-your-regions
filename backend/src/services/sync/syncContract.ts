@@ -11,8 +11,8 @@
 import type { ChangeSetResult } from './changeSet.js';
 import type { SourceCompleteness } from './missingDetection.js';
 import type { SyncProgress, ErrorDetail, ContentsByKind } from './types.js';
-import type { RecordPeriods } from '../../db/placePeriodsWriter.js';
-import type { StandingFacts } from './subset/standing.js';
+import type { LifetimeView } from './lifetimeWrites.js';
+import type { LifetimeReading } from './places/lifetime.js';
 
 /**
  * An entity the source offered that is not of the kind this source holds —
@@ -125,7 +125,7 @@ export interface SyncRunContext {
    * item absent here is one the run read no lifetime of, and its record's view
    * is left as it stands.
    */
-  lifetimes?: ReadonlyMap<string, RecordPeriods>;
+  lifetimes?: ReadonlyMap<string, LifetimeView>;
 }
 
 export interface ProcessItemResult {
@@ -201,10 +201,11 @@ export interface SyncServiceConfig<T> {
    */
   lifetimeItem?: (item: T) => string | null | undefined;
   /**
-   * The gone rule of a kind that runs one (#2259, #2280), the only reading of
-   * an end of the place a lifetime may carry; every other kind derives none.
+   * How the kind reads its places' ends (#2259, #2280, #2649): the rule of a
+   * place's end, and whether a membership's own standing is read (Art Museums).
+   * A kind with no end rule derives no end of the place.
    */
-  lifetimeGone?: (facts: StandingFacts) => string | null;
+  lifetimeReading?: LifetimeReading;
   /** Display name for progress messages. */
   getItemName: (item: T) => string;
   /** External ID for error reporting. */

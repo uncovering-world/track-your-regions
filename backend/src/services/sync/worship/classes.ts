@@ -151,7 +151,6 @@ export const WORSHIP_KILL_CLASSES: Record<string, string> = {
   Q187616: 'relic',
   Q4501454: 'Christian relic',
   Q1087471: 'relic associated with Jesus',
-  Q19860854: 'destroyed building or structure',
   Q54050: 'hill',
   Q8502: 'mountain',
   Q123705: 'neighborhood',
@@ -168,12 +167,10 @@ export const WORSHIP_KILL_CLASSES: Record<string, string> = {
 };
 
 /**
- * The one kill class a standing ruin lifts, named so the rule reads it once.
- */
-export const DESTROYED_BUILDING = 'Q19860854';
-
-/**
- * A building that fell down and is still somewhere to go.
+ * A building that fell down and is still somewhere to go: the classes that
+ * keep a place of worship standing where its item also files it as destroyed
+ * (`buildingEnd` in `places/gone.ts`, #2649). A destroyed class refuses no
+ * place: it ends the place's standing, unless one of these says it is a ruin.
  *
  * Wikidata uses `destroyed building or structure` for two different facts: a
  * building that no longer exists — Solomon's Temple, the Church of the Holy
@@ -189,13 +186,13 @@ export const DESTROYED_BUILDING = 'Q19860854';
  * it only ever passed because nothing had typed it destroyed as well.
  *
  * The lift is narrow on purpose: it applies to `destroyed building or
- * structure` and to nothing else in `WORSHIP_KILL_CLASSES`. A ruin on a hill is
+ * structure` and to nothing in `WORSHIP_KILL_CLASSES`. A ruin on a hill is
  * still refused as a hill, because the hill is the row and the chapel on it is
- * not. Measured on log 100: of the 25 rows refused as destroyed buildings,
+ * not. Measured on log 100: of the 25 rows then refused as destroyed buildings,
  * three carry a ruin class — Fountains Abbey and St Augustine's on `monastery
  * ruins`, the Older Parthenon on `religious building ruin` — and the other 22,
- * the Second Temple and the Basilica Aemilia among them, carry neither and stay
- * refused with the reason unchanged.
+ * the Second Temple and the Basilica Aemilia among them, carry neither and
+ * read as gone.
  *
  * Labels verified with `wbgetentities` on 2026-09-08; `monastery ruins` is a
  * subclass of `religious building ruin`, and the run's rows carried no third

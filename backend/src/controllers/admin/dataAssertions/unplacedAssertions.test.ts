@@ -5,7 +5,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { experienceOfferedToReaderSql, hideLostSql, offeredLocationSql } from '../../../db/readerPredicates.js';
+import { placeOfferedSql } from '../../../db/membership.js';
+import { hideLostSql, offeredLocationSql } from '../../../db/readerPredicates.js';
 import { unplacedAssertions } from './unplacedAssertions.js';
 
 const byId = (id: string) => {
@@ -21,7 +22,7 @@ describe('an object no region holds', () => {
   const sql = collapse(assertion.sql);
 
   it('asks about the reader-facing object, whole', () => {
-    expect(sql).toContain(collapse(experienceOfferedToReaderSql()));
+    expect(sql).toContain(collapse(placeOfferedSql()));
     expect(sql).toContain(collapse(hideLostSql()));
   });
 

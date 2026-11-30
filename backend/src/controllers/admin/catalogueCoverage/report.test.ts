@@ -717,7 +717,7 @@ describe('the statements', () => {
   it('call a place offered by the predicate a kind\'s count uses, and a work by the one its venue list uses', () => {
     const sql = collapse(coverageSql.MATCHES_SQL);
     expect(sql).toContain(`JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id`);
-    expect(sql).toContain(collapse(`(${countedMembershipSql('m', 'e')}) AS offered`));
+    expect(sql).toContain(collapse(`(${countedMembershipSql('m')}) AS offered`));
     expect(sql).toContain(collapse(`(${publishedContentSql('t')} AND EXISTS (SELECT 1 ${venuesShowingSql('t')})) AS offered`));
   });
 
@@ -749,14 +749,14 @@ describe('the statements', () => {
     const sql = collapse(coverageSql.NEARBY_SQL);
     expect(sql).toContain(collapse(offeredLocationSql('el')));
     expect(sql).toContain(collapse(publishedContentSql('el')));
-    expect(sql).toContain(collapse(`m.experience_id = e.id AND ${countedMembershipSql('m', 'e')}`));
+    expect(sql).toContain(collapse(`m.experience_id = e.id AND ${countedMembershipSql('m')}`));
   });
 
   it('count as offered and unnamed only an offered point of an offered place, by the identifiers the lists match by', () => {
     const sql = collapse(coverageSql.UNNAMED_SQL);
     expect(sql).toContain(collapse(offeredLocationSql('el')));
     expect(sql).toContain(collapse(publishedContentSql('el')));
-    expect(sql).toContain(collapse(`m.experience_id = e.id AND ${countedMembershipSql('m', 'e')}`));
+    expect(sql).toContain(collapse(`m.experience_id = e.id AND ${countedMembershipSql('m')}`));
     expect(sql).toContain('rc.radius_km * 1000');
     // The prefilter in degrees widens with the latitude, covers the world by a pole, and is tested on both sides of the antimeridian.
     expect(sql).toContain('cos(radians(ST_Y(r.centre)))');
@@ -770,7 +770,7 @@ describe('the statements', () => {
 
   it('stand a calibration top by the identifiers a place is known by, the kind\'s counted membership, and the last real run\'s refusals', () => {
     const sql = collapse(coverageSql.CALIBRATION_SQL);
-    expect(sql).toContain(collapse(countedMembershipSql('m', 'e')));
+    expect(sql).toContain(collapse(countedMembershipSql('m')));
     expect(sql).toContain('m.kind_id = ck.experience_kind_id');
     for (const identifier of ['e.external_id AS id', 'm.external_id, false', 'unnest(m.wikidata_items) AS item']) {
       expect(sql).toContain(identifier);

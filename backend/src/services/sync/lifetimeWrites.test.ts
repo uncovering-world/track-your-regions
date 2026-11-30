@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { HeldPeriods, SourcedDate, SourcedPeriod } from '../../db/placePeriodsWriter.js';
-import { decideLifetime, withLifetimeChanges, type LifetimeGate } from './lifetimeWrites.js';
+import type { HeldPeriods, RecordPeriods, SourcedDate, SourcedPeriod } from '../../db/placePeriodsWriter.js';
+import { decideLifetime, MEMBERSHIP_STOOD_FIELD, withLifetimeChanges, type LifetimeGate } from './lifetimeWrites.js';
 
 /**
  * #2578: the gate over a place's periods (ADR-0217 decision 3), on the
@@ -17,8 +17,14 @@ const until = (from: SourcedDate | null, end: SourcedDate | null, ending: Source
   ({ from, ended: true, until: end, ending, what: null });
 const held = (periods: SourcedPeriod[], sourceId = 5, decidedBy: number | null = null): HeldPeriods => ({ periods, sourceId, decidedBy });
 const gate = (over: Partial<LifetimeGate> = {}): LifetimeGate =>
-  ({ sourceId: 5, gated: true, held: true, claimed: [], pinned: false, ...over });
+  ({ sourceId: 5, gated: true, held: true, ...over });
+/** The run's view of the place's own periods, with nothing asked and no membership. */
+const decide = (stored: Parameters<typeof decideLifetime>[0], place: RecordPeriods, over: LifetimeGate, today?: Parameters<typeof decideLifetime>[3]) =>
+  decideLifetime(stored, { place }, over, today);
+/** The lists asked, as the place's own. */
+const askedList = (...says: ('stood' | 'used')[]) => says.map((one) => ({ says: one, ofMembership: false }));
 
+const CURATOR = 11;
 const BLOWN_UP = on(1931, { month: 12, day: 5, property: 'P576' });
 const SINCE_1883 = [open(on(1883))];
 const CATHEDRAL = [until(on(1883), BLOWN_UP), open(on(2000))];
@@ -27,39 +33,39 @@ const IN_USE = [until(null, on(-7000, { span: 'millennium', property: 'P576' }))
 
 describe('the gate over a place\'s periods (#2578)', () => {
   it('writes periods filled where the place held none, under any source, filed as passed', () => {
-    const decision = decideLifetime({}, { stood: CATHEDRAL, used: IN_USE }, gate());
+    const decision = decide({}, { stood: CATHEDRAL, used: IN_USE }, gate());
     expect(decision.write).toEqual({ stood: CATHEDRAL, used: IN_USE });
     expect(decision.changes.map((c) => [c.field, c.passedTheGate, c.old])).toEqual([
       ['stood', 'first-date', null], ['used', 'first-date', null],
     ]);
-    expect(decision.heldBack).toEqual([]);
+    expect(decision.asked).toEqual([]);
   });
 
   it('passes a gap filled into a period the place holds: every date kept, and the place still standing', () => {
-    const decision = decideLifetime({ stood: held(SINCE_1883) }, { stood: CATHEDRAL }, gate());
+    const decision = decide({ stood: held(SINCE_1883) }, { stood: CATHEDRAL }, gate());
     expect(decision.write).toEqual({ stood: CATHEDRAL });
     expect(decision.changes).toMatchObject([{ field: 'stood', old: SINCE_1883, new: CATHEDRAL, passedTheGate: 'first-date' }]);
   });
 
   it('passes an end date filled where the place was gone with none, and how it ended where the place did not say', () => {
     const gone = [until(on(1809), null)];
-    expect(decideLifetime({ stood: held(gone) }, { stood: PILLAR }, gate()).changes)
+    expect(decide({ stood: held(gone) }, { stood: PILLAR }, gate()).changes)
       .toMatchObject([{ field: 'stood', passedTheGate: 'first-date' }]);
     const dated = [until(on(1809), on(1966, { month: 3, day: 8 }))];
-    expect(decideLifetime({ stood: held(dated) }, { stood: PILLAR }, gate()).write).toEqual({ stood: PILLAR });
+    expect(decide({ stood: held(dated) }, { stood: PILLAR }, gate()).write).toEqual({ stood: PILLAR });
   });
 
   it('passes every gap a run reads where the place held fewer: Ponte Santa Trinita\'s two, the Old Bridge\'s one', () => {
     const trinita = [until(on(1252), on(1557, { property: 'P576' })), until(on(1569, { property: 'P1619' }), on(1944, { property: 'P576' })), open(on(1958, { month: 3, day: 16, property: 'P1619' }))];
     // Held as it began, and held with the one gap an earlier run read.
     for (const stored of [[open(on(1252))], [until(on(1252), on(1944, { property: 'P576' })), trinita[2]]]) {
-      const decision = decideLifetime({ stood: held(stored) }, { stood: trinita }, gate());
+      const decision = decide({ stood: held(stored) }, { stood: trinita }, gate());
       expect(decision.write).toEqual({ stood: trinita });
       expect(decision.changes).toMatchObject([{ field: 'stood', old: stored, new: trinita, passedTheGate: 'first-date' }]);
     }
     // A gap told as a destruction fills a period that did not say how it would end.
     const mostar = [until(on(1566), on(1993, { month: 11, day: 9, property: 'P793' }), 'destroyed'), open(on(2004, { month: 7, day: 23, property: 'P793' }))];
-    expect(decideLifetime({ stood: held([open(on(1566))]) }, { stood: mostar }, gate()).changes)
+    expect(decide({ stood: held([open(on(1566))]) }, { stood: mostar }, gate()).changes)
       .toMatchObject([{ field: 'stood', passedTheGate: 'first-date' }]);
   });
 
@@ -67,13 +73,13 @@ describe('the gate over a place\'s periods (#2578)', () => {
     const trinita = [until(on(1252), on(1557)), until(on(1569), on(1944)), open(on(1958))];
     const stored = { stood: held(trinita) };
     // One gap fewer, though every start it keeps is one the place holds.
-    expect(decideLifetime(stored, { stood: [until(on(1252), on(1944)), open(on(1958))] }, gate()).heldBack).toEqual(['stood']);
+    expect(decide(stored, { stood: [until(on(1252), on(1944)), open(on(1958))] }, gate()).asked).toEqual(askedList('stood'));
     // As many periods, with the first gap at another year.
-    expect(decideLifetime(stored, { stood: [until(on(1252), on(1333)), until(on(1345), on(1944)), open(on(1958))] }, gate()).heldBack).toEqual(['stood']);
+    expect(decide(stored, { stood: [until(on(1252), on(1333)), until(on(1345), on(1944)), open(on(1958))] }, gate()).asked).toEqual(askedList('stood'));
     // A gap more, and the last period closed: the place would leave today's lists.
     const gone = [...trinita.slice(0, 2), until(on(1958), on(2020)), until(on(2021), on(2024))];
-    expect(decideLifetime(stored, { stood: gone }, gate()).heldBack).toEqual(['stood']);
-    expect(decideLifetime({ stood: held([open(on(1252))]) }, { stood: gone }, gate()).heldBack).toEqual(['stood']);
+    expect(decide(stored, { stood: gone }, gate()).asked).toEqual(askedList('stood'));
+    expect(decide({ stood: held([open(on(1252))]) }, { stood: gone }, gate()).asked).toEqual(askedList('stood'));
   });
 
   it('asks about a gap longer than a century, which an item cannot tell a ruin from: the Odeon of Herodes Atticus', () => {
@@ -82,116 +88,131 @@ describe('the gate over a place\'s periods (#2578)', () => {
     // Bethlehem Chapel in Prague, pulled down in 1786 and rebuilt by 1952, was truly gone: the same question, another answer.
     const chapel = [until(on(1391), on(1786, { property: 'P576' })), open(on(1952, { property: 'P793' }))];
     for (const [stored, view] of [[[open(on(161))], odeon], [[], odeon], [[open(on(1391))], chapel]] as const) {
-      const decision = decideLifetime(stored.length ? { stood: held([...stored]) } : {}, { stood: [...view] }, gate());
-      expect(decision).toEqual({ write: {}, heldBack: ['stood'], changes: [] });
+      const decision = decide(stored.length ? { stood: held([...stored]) } : {}, { stood: [...view] }, gate());
+      expect(decision).toEqual({ write: {}, asked: askedList('stood'), changes: [] });
     }
     // On a place no reader sees yet it arrives with the place, and a trusted source writes it: neither as a fill.
     for (const elsewhere of [gate({ held: false }), gate({ gated: false })]) {
-      const decision = decideLifetime({}, { stood: odeon }, elsewhere);
+      const decision = decide({}, { stood: odeon }, elsewhere);
       expect(decision.write).toEqual({ stood: odeon });
       expect(decision.changes.map((c) => [c.field, c.passedTheGate])).toEqual([['stood', undefined]]);
     }
     // A long gap the place already holds is not asked again when another is filled in beside it.
     const withEarlier = [until(on(100), on(120)), until(on(161), odeon[0].until, 'destroyed'), odeon[1]];
-    expect(decideLifetime({ stood: held(odeon) }, { stood: withEarlier }, gate()).changes)
+    expect(decide({ stood: held(odeon) }, { stood: withEarlier }, gate()).changes)
       .toMatchObject([{ field: 'stood', passedTheGate: 'first-date' }]);
   });
 
   it('fills a gap of a century or less, and one with an end not known, which has no length', () => {
     // Christ the Saviour's 69 years; a monument removed in 1920 and set up again in 2006; exactly a hundred years.
     for (const view of [CATHEDRAL, [until(on(1907), on(1920)), open(on(2006))], [until(on(1800), on(1850)), open(on(1950))]]) {
-      expect(decideLifetime({}, { stood: view }, gate()).changes).toMatchObject([{ field: 'stood', passedTheGate: 'first-date' }]);
+      expect(decide({}, { stood: view }, gate()).changes).toMatchObject([{ field: 'stood', passedTheGate: 'first-date' }]);
     }
-    expect(decideLifetime({}, { stood: [until(on(161), null), open(on(1953))] }, gate()).changes).toMatchObject([{ passedTheGate: 'first-date' }]);
+    expect(decide({}, { stood: [until(on(161), null), open(on(1953))] }, gate()).changes).toMatchObject([{ passedTheGate: 'first-date' }]);
     // A century and a year, and a century that the dates' own width may not reach.
-    expect(decideLifetime({}, { stood: [until(on(1800), on(1850)), open(on(1952))] }, gate()).heldBack).toEqual(['stood']);
-    expect(decideLifetime({}, { stood: [until(on(1700), on(1800, { span: 'century' })), open(on(1960))] }, gate()).heldBack).toEqual([]);
+    expect(decide({}, { stood: [until(on(1800), on(1850)), open(on(1952))] }, gate()).asked).toEqual(askedList('stood'));
+    expect(decide({}, { stood: [until(on(1700), on(1800, { span: 'century' })), open(on(1960))] }, gate()).asked).toEqual([]);
   });
 
   it('asks about the end of a use a run no longer reports once the item says the place was rebuilt after it', () => {
     // The Frauenkirche in Dresden: its end of 1945 was read as the end of a use, and is now the end of a standing period.
     const stored = { stood: held([open(on(1726))]), used: held([until(null, on(1945, { month: 2, day: 15, property: 'P576' }))]) };
     const view = { stood: [until(on(1726), on(1945, { month: 2, day: 15, property: 'P576' })), open(on(2005, { month: 10, day: 30, property: 'P793' }))] };
-    const decision = decideLifetime(stored, view, gate());
+    const decision = decide(stored, view, gate());
     expect(decision.write).toEqual(view);
-    expect(decision.heldBack).toEqual(['used']);
+    expect(decision.asked).toEqual(askedList('used'));
   });
 
   it('holds a view that moves a date a reader sees, under a gated source, and writes it elsewhere', () => {
     const stored = { stood: held(SINCE_1883) };
     const view = { stood: [open(on(1881))] };
-    expect(decideLifetime(stored, view, gate())).toEqual({ write: {}, heldBack: ['stood'], changes: [] });
-    const trusted = decideLifetime(stored, view, gate({ gated: false, held: false }));
+    expect(decide(stored, view, gate())).toEqual({ write: {}, asked: askedList('stood'), changes: [] });
+    const trusted = decide(stored, view, gate({ gated: false, held: false }));
     expect(trusted.write).toEqual(view);
     expect(trusted.changes.map((c) => [c.field, c.passedTheGate])).toEqual([['stood', undefined]]);
-    expect(decideLifetime(stored, view, gate({ held: false })).write).toEqual(view);
+    expect(decide(stored, view, gate({ held: false })).write).toEqual(view);
   });
 
   it('holds a view that drops a date the place holds, a period of it, or tells its end another way', () => {
     const stored = { stood: held(CATHEDRAL) };
     // The gap withdrawn: 1931 and 2000 are gone from the view.
-    expect(decideLifetime(stored, { stood: SINCE_1883 }, gate()).heldBack).toEqual(['stood']);
+    expect(decide(stored, { stood: SINCE_1883 }, gate()).asked).toEqual(askedList('stood'));
     // The start of the second period no longer stated.
-    expect(decideLifetime(stored, { stood: [CATHEDRAL[0], open(null)] }, gate()).heldBack).toEqual(['stood']);
+    expect(decide(stored, { stood: [CATHEDRAL[0], open(null)] }, gate()).asked).toEqual(askedList('stood'));
     // An end the place holds as a destruction, reported as a removal.
-    expect(decideLifetime({ stood: held(PILLAR) }, { stood: [{ ...PILLAR[0], ending: 'removed' }] }, gate()).heldBack).toEqual(['stood']);
+    expect(decide({ stood: held(PILLAR) }, { stood: [{ ...PILLAR[0], ending: 'removed' }] }, gate()).asked).toEqual(askedList('stood'));
     // Gone with no date, and destroyed: a view that dates the end and no longer says how drops "destroyed".
     const destroyed = { stood: held([until(on(1809), null, 'destroyed')]) };
-    expect(decideLifetime(destroyed, { stood: [until(on(1809), on(1966, { property: 'P576' }))] }, gate()).heldBack).toEqual(['stood']);
-    expect(decideLifetime(destroyed, { stood: PILLAR }, gate()).changes).toMatchObject([{ field: 'stood', passedTheGate: 'first-date' }]);
+    expect(decide(destroyed, { stood: [until(on(1809), on(1966, { property: 'P576' }))] }, gate()).asked).toEqual(askedList('stood'));
+    expect(decide(destroyed, { stood: PILLAR }, gate()).changes).toMatchObject([{ field: 'stood', passedTheGate: 'first-date' }]);
     // A use the place holds, with no date of its own, no longer reported.
-    expect(decideLifetime({ used: held([until(null, null)]) }, {}, gate()).heldBack).toEqual(['used']);
+    expect(decide({ used: held([until(null, null)]) }, {}, gate()).asked).toEqual(askedList('used'));
   });
 
   it('never passes the end of the last standing period as a fill: asked on a place readers see, written with an arrival', () => {
     // A reader sees the pillar: its end takes it off today's lists, whatever the place held.
-    expect(decideLifetime({}, { stood: PILLAR }, gate())).toEqual({ write: {}, heldBack: ['stood'], changes: [] });
-    expect(decideLifetime({ stood: held([open(on(1809))]) }, { stood: PILLAR }, gate()).heldBack).toEqual(['stood']);
+    expect(decide({}, { stood: PILLAR }, gate())).toEqual({ write: {}, asked: askedList('stood'), changes: [] });
+    expect(decide({ stood: held([open(on(1809))]) }, { stood: PILLAR }, gate()).asked).toEqual(askedList('stood'));
     // Nelson's Pillar arrives already gone: its end is written with it, and is no fill.
-    const arrival = decideLifetime({}, { stood: PILLAR }, gate({ held: false }));
+    const arrival = decide({}, { stood: PILLAR }, gate({ held: false }));
     expect(arrival.write).toEqual({ stood: PILLAR });
     expect(arrival.changes.map((c) => [c.field, c.passedTheGate])).toEqual([['stood', undefined]]);
-    expect(decideLifetime({}, { stood: PILLAR }, gate({ gated: false })).write).toEqual({ stood: PILLAR });
+    // Whatever the source: a trusted one asks it too on a place readers see, and writes it with an arrival.
+    expect(decide({}, { stood: PILLAR }, gate({ gated: false })).asked).toEqual(askedList('stood'));
+    expect(decide({}, { stood: PILLAR }, gate({ gated: false, held: false })).write).toEqual({ stood: PILLAR });
   });
 
   it('holds a view that says a gone place stands again', () => {
     const rebuilt = [PILLAR[0], open(on(2026))];
-    expect(decideLifetime({ stood: held(PILLAR) }, { stood: rebuilt }, gate()).heldBack).toEqual(['stood']);
+    expect(decide({ stood: held(PILLAR) }, { stood: rebuilt }, gate()).asked).toEqual(askedList('stood'));
   });
 
-  it('reads the last standing period of a place a curator\'s pin keeps as open', () => {
-    const pinned = gate({ gated: false, held: false, pinned: true });
-    expect(decideLifetime({}, { stood: PILLAR }, pinned).write).toEqual({ stood: [open(on(1809))] });
-    // The gap before it stays as the source states it.
-    const twice = [until(on(1883), BLOWN_UP), until(on(2000), on(2020, { property: 'P576' }), 'destroyed')];
-    expect(decideLifetime({}, { stood: twice }, pinned).write).toEqual({ stood: CATHEDRAL });
-    // Gone with nothing else known: no period is left to write.
-    expect(decideLifetime({}, { stood: [until(null, null)] }, pinned)).toEqual({ write: {}, heldBack: [], changes: [] });
-    // A pin says nothing of a use.
-    expect(decideLifetime({}, { used: IN_USE }, pinned).write).toEqual({ used: IN_USE });
-  });
-
-  it('leaves periods a curator claimed, set, or another source wrote', () => {
+  it('leaves periods a curator set, or another source wrote, and asks only an end of the place\'s standing', () => {
     const view = { stood: [open(on(1881))] };
-    expect(decideLifetime({}, view, gate({ claimed: ['stood'] })).write).toEqual({});
-    expect(decideLifetime({ stood: held(SINCE_1883, 11, 7) }, view, gate({ gated: false })).write).toEqual({});
-    expect(decideLifetime({ stood: held(SINCE_1883, 1) }, view, gate({ gated: false })).write).toEqual({});
-    // A claim on the standing periods is no claim on the use.
-    expect(decideLifetime({}, { ...view, used: IN_USE }, gate({ claimed: ['stood'] })).write).toEqual({ used: IN_USE });
+    expect(decide({ stood: held(SINCE_1883, CURATOR, 7) }, view, gate({ gated: false })).write).toEqual({});
+    expect(decide({ stood: held(SINCE_1883, 1) }, view, gate({ gated: false })).write).toEqual({});
+    expect(decide({ stood: held(SINCE_1883, 1) }, view, gate({ gated: false })).asked).toEqual([]);
+    // A curator's "it still stands" (the Barmaley Fountain's replica) is never taken back, nor asked.
+    const barmaley = decide({ stood: held(SINCE_1883, CURATOR) }, { stood: PILLAR }, gate({ gated: false }));
+    expect(barmaley).toEqual({ write: {}, asked: [], changes: [] });
+    // Another source's list the run's view would end is asked on a place readers see, and only there.
+    expect(decide({ stood: held(SINCE_1883, 1) }, { stood: PILLAR }, gate({ gated: false })).asked).toEqual(askedList('stood'));
+    expect(decide({ stood: held(SINCE_1883, 1) }, { stood: PILLAR }, gate({ gated: false, held: false })).asked).toEqual([]);
   });
+
+  it('writes what the rule settles and asks the end it cannot, on a place readers see (St. Nicholas Church, Hamburg)', () => {
+    const standing = [open(on(1195))];
+    const stated = [until(on(1195), on(1943, { property: 'P576' }))];
+    const decision = decideLifetime({}, { place: { stood: standing }, asked: stated }, gate());
+    expect(decision.write).toEqual({ stood: standing });
+    expect(decision.asked).toEqual(askedList('stood'));
+    // Nobody sees the place yet: nothing is asked, and the record holds the view.
+    expect(decideLifetime({}, { place: { stood: standing }, asked: stated }, gate({ held: false })).asked).toEqual([]);
+  });
+
+  it('gates a membership\'s own standing as it gates the place\'s: its end is asked, never a fill (Frick Madison)', () => {
+    const closed = [until(on(1966), on(2024, { month: 3, day: 3, property: 'P576' }), 'closed')];
+    const seen = decideLifetime({}, { place: {}, membership: closed }, gate());
+    expect(seen.asked).toEqual([{ says: 'stood', ofMembership: true }]);
+    expect(seen.writeMembership).toBeUndefined();
+    const arrival = decideLifetime({}, { place: {}, membership: closed }, gate({ held: false }));
+    expect(arrival.writeMembership).toEqual(closed);
+    expect(arrival.changes).toMatchObject([{ field: MEMBERSHIP_STOOD_FIELD, old: null, new: closed }]);
+  });
+
 
   it('takes off periods the source wrote and no longer reports, through the same gate', () => {
     const stored = { used: held(IN_USE) };
-    const unseen = decideLifetime(stored, {}, gate({ held: false }));
-    expect(unseen).toMatchObject({ write: { used: [] }, heldBack: [] });
+    const unseen = decide(stored, {}, gate({ held: false }));
+    expect(unseen).toMatchObject({ write: { used: [] }, asked: [] });
     expect(unseen.changes).toMatchObject([{ field: 'used', old: IN_USE, new: null }]);
-    expect(decideLifetime(stored, {}, gate())).toEqual({ write: {}, heldBack: ['used'], changes: [] });
+    expect(decide(stored, {}, gate())).toEqual({ write: {}, asked: askedList('used'), changes: [] });
   });
 
   it('writes nothing for periods the place holds as the source reports them, wherever each was read', () => {
     const elsewhere = [until(on(1883, { property: 'P1619', statement: 'Q194474$903BF5EC-F2AC-49AD-9037-EFFF5E0E42D8' }), BLOWN_UP), open(on(2000))];
-    expect(decideLifetime({ stood: held(CATHEDRAL) }, { stood: elsewhere }, gate({ gated: false }))).toEqual({
-      write: {}, changes: [], heldBack: [],
+    expect(decide({ stood: held(CATHEDRAL) }, { stood: elsewhere }, gate({ gated: false }))).toEqual({
+      write: {}, changes: [], asked: [],
     });
   });
 
@@ -199,19 +220,19 @@ describe('the gate over a place\'s periods (#2578)', () => {
     // A catalogued museum with no standing period whose item gains P1619, official opening, 1 May 2027.
     const TODAY = { year: 2026, month: 11, day: 16 };
     const opening = [open(on(2027, { month: 5, day: 1, property: 'P1619' }))];
-    expect(decideLifetime({}, { stood: opening }, gate(), TODAY)).toEqual({ write: {}, heldBack: ['stood'], changes: [] });
+    expect(decide({}, { stood: opening }, gate(), TODAY)).toEqual({ write: {}, asked: askedList('stood'), changes: [] });
     // On a place no reader sees yet it is written, as a change and not as a fill.
-    expect(decideLifetime({}, { stood: opening }, gate({ held: false }), TODAY).changes)
+    expect(decide({}, { stood: opening }, gate({ held: false }), TODAY).changes)
       .toMatchObject([{ field: 'stood', new: opening }]);
-    expect(decideLifetime({}, { stood: opening }, gate({ held: false }), TODAY).changes[0]).not.toHaveProperty('passedTheGate');
+    expect(decide({}, { stood: opening }, gate({ held: false }), TODAY).changes[0]).not.toHaveProperty('passedTheGate');
     // From its opening day the same view is a fill.
-    expect(decideLifetime({}, { stood: opening }, gate(), { year: 2027, month: 5, day: 1 }).changes)
+    expect(decide({}, { stood: opening }, gate(), { year: 2027, month: 5, day: 1 }).changes)
       .toMatchObject([{ field: 'stood', passedTheGate: 'first-date' }]);
   });
 
   it('counts an object whose only write is a period as updated', () => {
     const unchanged = { changeType: 'unchanged' as const, changedFields: [], significance: null, curatedConflicts: [], heldFields: [] };
-    const decision = decideLifetime({}, { stood: SINCE_1883 }, gate());
+    const decision = decide({}, { stood: SINCE_1883 }, gate());
     expect(withLifetimeChanges(unchanged, decision)).toMatchObject({ changeType: 'updated', significance: 'minor' });
     expect(withLifetimeChanges({ ...unchanged, changeType: 'created' }, decision).changeType).toBe('created');
   });

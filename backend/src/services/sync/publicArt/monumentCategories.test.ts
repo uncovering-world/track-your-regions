@@ -37,7 +37,7 @@ import {
 import { publicArtVerdict, type FiledAsMonument, type PublicArtFacts } from './publicArtTest.js';
 import { buildTrees, VESSEL_ROOTS } from './classes.js';
 import { MONUMENTS_RULE } from './kindRules.js';
-import { goneWorkReason } from '../places/gone.js';
+import { workEnd } from '../places/gone.js';
 
 const sparql = vi.fn<SparqlFn>(async () => []);
 
@@ -175,7 +175,6 @@ const trees = buildTrees({
   commemorative: ['Q575759'],
   museum: [MUSEUM, ART_MUSEUM, MUSEUM_OF_ITALY, PRISON_MUSEUM],
   worship: ['Q1370598'],
-  lost: ['Q4140840'],
 });
 
 const facts = (over: Partial<PublicArtFacts>): PublicArtFacts => ({
@@ -279,13 +278,13 @@ describe('what the category does not answer (#2171)', () => {
     expect(publicArtVerdict(museumShip, trees, MONUMENTS_RULE, undefined, filed(museumShip)).pass).toBe(true);
   });
 
-  it('passes the Georgi Dimitrov Mausoleum to the frame, where its end of existence refuses it as gone', () => {
+  it('passes the Georgi Dimitrov Mausoleum to the frame, where its end of existence ends its periods', () => {
     const dimitrov = facts({ qid: 'Q1509145', classes: [MAUSOLEUM], lat: 42.6959, lon: 23.3263 });
     expect(verdictOf(dimitrov).pass).toBe(true);
     // The subset states its inception in 1949 and its end in 1999, and nothing that says it stands.
-    expect(goneWorkReason({
-      ended: true, endedYear: 1999, endedAt: { year: 1999, month: 8, day: 27, precision: 11 }, use: [], conservation: [], heritage: false,
+    expect(workEnd({
+      ended: true, endedYear: 1999, classes: [], destroyedClass: false, lostClass: false, endedAt: { year: 1999, month: 8, day: 27, precision: 11 }, use: [], conservation: [], heritage: false,
       designatedSince: [], inceptions: [{ year: 1949, month: 7, day: 10, precision: 11 }], placedSince: [], events: [], dated: [], datedEvents: [],
-    })).toBe('removed in 1999');
+    })).toEqual({ ending: 'removed', asked: false });
   });
 });

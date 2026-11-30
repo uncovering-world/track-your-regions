@@ -43,6 +43,7 @@ import type { FetchResult, SyncServiceConfig } from './syncContract.js';
 import { readsSubset } from './subset/reader.js';
 import { shareOf, type PlaceGather } from './places/gather.js';
 import { sharedWorksOf } from './places/sharedWorks.js';
+import { siteEnd } from './places/gone.js';
 import { ARCHAEOLOGY_SITE_KIND } from './archaeology/sites.js';
 import type { SyncProgress, SyncRunOptions } from './types.js';
 import { admittedExternalIds } from './admission.js';
@@ -316,8 +317,9 @@ export function archaeologySource(
     fetchItems: (progress) => fetchArchaeologyItems(progress, gather, options.refreshCache === true),
     // One item at a time, dispatched on its type by `archaeology/writer.ts`.
     processItem,
-    // Each site's and museum's lifetime, from its own item; Archaeology runs no
-    // gone rule, so it reads no end of the place: Basilica Aemilia is a ruin (#1719).
+    // Each site's and museum's lifetime, from its own item, with the end a site's
+    // rule reads: an end statement is no end of a ruin, Basilica Aemilia's (#1719, #2649).
+    lifetimeReading: { end: siteEnd },
     lifetimeItem: (item) => item.qid,
     getItemName: (item) => item.label,
     getItemId: (item) => item.qid,

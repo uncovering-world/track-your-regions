@@ -26,7 +26,7 @@
  */
 
 import {
-  CENSUS_BOUNDARY, DESTROYED_CLASS, LIVING_PLACE, OSM_DIG_HISTORIC, OSM_DIG_KEY,
+  CENSUS_BOUNDARY, LIVING_PLACE, OSM_DIG_HISTORIC, OSM_DIG_KEY,
   OSM_IN_USE, OSM_ONLY_NOT_A_PLACE, OSM_RUINS_HISTORIC, OSM_RUINS_KEY, PROTECTED_BOUNDARY, RUIN_HISTORIC,
   RUIN_KEYS, RUIN_MAN_MADE, RUINS_ONLY_MONUMENT_CLASSES, SHIPWRECK_ROOT, SITE_CLASSES,
   SITE_KILL_BY_NAME, SITE_KILL_CLASSES, SITE_KILL_NATURAL, SITE_KILL_UNLESS_SITE,
@@ -374,21 +374,18 @@ function osmNaming(objects: OsmObject[]): OsmNaming | null {
 /**
  * What refuses a candidate only OpenStreetMap named, or null (#895).
  *
- * Four vetoes, each read off the item's own classes, because the map's word
+ * Three vetoes, each read off the item's own classes, because the map's word
  * is all the row has and Wikidata is where the mapper's slip shows: a ruin
- * node carrying the item of a building that no longer exists (the Hanging
- * Gardens), of the find rather than the find spot (the Venus of Willendorf),
+ * node carrying the item of the find rather than the find spot (the Venus of Willendorf),
  * of something that is not a place to stand in at all (`OSM_ONLY_NOT_A_PLACE`:
  * Azovstal's works, a national library, a council), or `ruins=yes` on a
  * castle, a palace, a church or a museum that is a monument in ruins and
  * another kind's row or nobody's (Devín, Bodiam, the Tower of David). `historic=archaeological_site` on the same item is the
  * mapper saying otherwise and is not vetoed by a class: Tintagel Castle and the
- * Thracian Tomb of Kazanlak come in.
+ * Thracian Tomb of Kazanlak come in. A building that no longer exists (the
+ * Hanging Gardens) is no veto: its destroyed class ends its periods (#2649).
  */
 function osmOnlyVeto(facts: SiteFacts, naming: OsmNaming, trees: ArchaeologyTrees): string | null {
-  if (facts.classes.includes(DESTROYED_CLASS)) {
-    return 'Wikidata files it as a destroyed building or structure, and gives it no class of a site';
-  }
   if (facts.classes.some((cls) => trees.artefact.has(cls))) {
     return 'a find, not a place: Wikidata files it under archaeological artefacts';
   }

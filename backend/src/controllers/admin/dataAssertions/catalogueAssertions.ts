@@ -53,13 +53,12 @@
  */
 
 import {
-  claimablePlaceSql,
-  experienceOfferedToReaderSql,
+  placeOrPartOfferedSql,
   hideLostSql,
   offeredLocationSql,
   publishedContentSql,
 } from '../../../db/readerPredicates.js';
-import { MEMBERSHIPS, placeHoldsKindSql } from '../../../db/membership.js';
+import { MEMBERSHIPS, placeHoldsKindSql, placeOfferedSql } from '../../../db/membership.js';
 import {
   answeringPlaceSql, pointOfComponentSql, pointsShownSql,
 } from '../../../db/placePoints.js';
@@ -280,7 +279,7 @@ const listedWithNowhereToGo: CatalogueAssertion = {
                (SELECT count(*) FROM ${pointsShownSql('e.id', 'el')}) AS places_held
           FROM experiences e
          WHERE ${hideLostSql()}
-           AND ${experienceOfferedToReaderSql()}
+           AND ${placeOfferedSql()}
            AND NOT EXISTS (SELECT 1 FROM ${pointsShownSql('e.id', 'el')}
                             WHERE ${offeredLocationSql()}
                               AND ${publishedContentSql('el')})
@@ -326,7 +325,7 @@ const visitsOnPlacesNoReaderIsShown: CatalogueAssertion = {
                count(*) AS ticks
           FROM user_visited_experiences v
           JOIN experiences e ON e.id = v.experience_id AND e.merged_into_id IS NULL
-         WHERE NOT (${claimablePlaceSql('e')}
+         WHERE NOT (${placeOrPartOfferedSql('e')}
                     AND EXISTS (SELECT 1 FROM ${pointsShownSql('e.id', 'sp')}
                                  WHERE ${offeredLocationSql('sp')} AND ${publishedContentSql('sp')}))
          GROUP BY v.experience_id, e.name

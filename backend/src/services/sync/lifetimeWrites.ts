@@ -1,8 +1,9 @@
 /**
- * What a run writes of a place's periods (#2578, ADR-0217 decision 3): its
- * source's view on its record, always, and the place's own periods through
+ * What a run writes of a place's periods (#2578, #2649, ADR-0217 decision 3):
+ * its source's view on its record, always, and the place's own periods through
  * the gate. The gate decides a list whole per thing it says, the periods in
- * which the place stood as one field and the end of a use as another.
+ * which the place stood as one field and the end of a use as another, and the
+ * membership's own standing, where the kind reads one, as a third.
  *
  * - **A fill passes the gate** (the maintainer, 2026-11-15), as an item, a
  *   subtitle and a credit do (ADR-0129, ADR-0133, ADR-0151): a view that
@@ -10,15 +11,17 @@
  *   not as it was, is written and filed as passed (`first-date`). The
  *   Cathedral of Christ the Saviour held as "1883 → open" and reported as
  *   "1883 → 1931, 2000 → open" is one.
+ * - **The end of the last standing period is never a fill**, the place's or
+ *   a membership's, since it takes the place off today's lists: on a place
+ *   readers see it is asked whatever the source, gated or not, and on a new
+ *   place it is written with the arrival (Nelson's Pillar in Dublin, blown up
+ *   in 1966, arrives with its end). Three of six museum end dates read on
+ *   2026-11-17 dated the prison or the station the museum is in, the
+ *   Hamburger Bahnhof's among them, so a trusted source asks it too.
  * - **Any other difference is asked** under a gated source where a reader
  *   sees the place: the run does not write it, and its record keeps the view
  *   it reports for the curator's answer. Under a trusted source, or on a
  *   place no reader sees yet, it is written as any other field is.
- * - **The end of the place's last standing period is never a fill**, since it
- *   takes the place off today's lists: under a gated source it is asked on a
- *   place readers see, and written with the arrival on a new one (Nelson's
- *   Pillar in Dublin, blown up in 1966, arrives with its end). A trusted
- *   source writes it on either.
  * - **A gap longer than a century is never a fill either** (`opensLongGap`).
  *   An item that states a destruction and a rebuilding more than a hundred
  *   years apart cannot say what stood in between: the Odeon of Herodes
@@ -27,14 +30,22 @@
  *   Prague, pulled down in 1786 and rebuilt by 1952, was not there. So the
  *   list is asked on a place readers see under a gated source, and written
  *   with the arrival on a new one.
- * - **A curator's admission pin wins over a derived end**: the curator kept
- *   the place where its item says it is gone (the Barmaley Fountain, whose
- *   replica stands since 2013), so the run reads its last standing period as
- *   open.
- * - **Periods another source set, or a curator set or claimed, are the
- *   place's to keep**: the run records its own view and leaves them.
+ * - **An end the kind's rule cannot settle is asked, never written**
+ *   (`LifetimeView.asked`): a place of worship whose item ends its existence
+ *   with nothing that says the building went or stands, St. Nicholas Church
+ *   in Hamburg among them, keeps standing in what the run writes, and its record holds
+ *   the end the item states, which is asked once on a place readers see.
+ * - **Periods a curator set, or another source set, are the place's to
+ *   keep**: the run records its own view and leaves them. Over a curator's
+ *   list it asks nothing (`decidedByCurator`); over another source's it asks
+ *   only an end of the place's standing on a place readers see. A curator's
+ *   *it still stands* is such a list (the Barmaley Fountain's replica,
+ *   standing since 2013), so no run takes it back or asks about it again.
  * - Periods the source no longer reports are taken off the place only where
  *   the source wrote them, by the same gate as any other difference.
+ *
+ * A list the gate holds back is marked asked on the record (`setRecordAsked`),
+ * which the held-period card reads; one it no longer holds back is unmarked.
  */
 
 import type { PoolClient } from 'pg';
@@ -43,39 +54,62 @@ import {
   type CalendarDay, type PeriodSays,
 } from '@tyr/shared/lifetime';
 import type { LockedExperience } from '../../db/experienceWriter.js';
+import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import {
-  heldPeriodsOf, reopenedStanding, writePlacePeriods, writeRecordPeriods,
+  heldPeriodsOf, setRecordAsked, writePlacePeriods, writeRecordPeriods,
   type HeldPeriods, type RecordPeriods, type SourcedDate, type SourcedPeriod,
 } from '../../db/placePeriodsWriter.js';
 import type { ChangeSetResult, FieldChange } from './changeSet.js';
+
+/** A run's reading of one place's time (`places/lifetime.ts`). */
+export interface LifetimeView {
+  /** The place's periods as the run may write them. */
+  place: RecordPeriods;
+  /**
+   * The place's standing as its item states it, where the kind's rule cannot
+   * settle whether that holds: an end, or an opening beside a sign that the
+   * place is open. The record holds it as its view, and it is asked, never
+   * written; `place.stood` is what the run writes meanwhile.
+   */
+  asked?: readonly SourcedPeriod[];
+  /** The membership's own standing in the run's kind, where the kind reads one: a museum's closing. */
+  membership?: readonly SourcedPeriod[];
+}
 
 /** What the gate needs to know of the run and the place. */
 export interface LifetimeGate {
   sourceId: number;
   /** The source holds what it finds for a curator (`requires_curation`). */
   gated: boolean;
-  /** A reader sees the place, so a gated source's change to it is held (`PLACE_HELD`). */
+  /** A reader sees the place now, whatever the source (`PLACE_SEEN`, `experienceUpsert.ts`). */
   held: boolean;
-  /** A curator's claims on the place (`curated_fields`), what a list says among them. */
-  claimed: readonly string[];
-  /** A curator's admission pin keeps the run's own membership admitted (`admissionPinnedSql`). */
-  pinned: boolean;
+}
+
+/** One list of a record's view: the place's, by what it says, or the membership's own standing. */
+export interface ViewList {
+  says: PeriodSays;
+  ofMembership: boolean;
 }
 
 export interface LifetimeDecision {
-  /** The lists the run writes onto the place, each whole; an empty one takes the place's off. */
+  /** The place's lists the run writes, each whole; an empty one takes the place's off. */
   write: Partial<Record<PeriodSays, readonly SourcedPeriod[]>>;
+  /** The membership's own standing the run writes, where it reads one. */
+  writeMembership?: readonly SourcedPeriod[];
   /** What it filed: every list it writes, a fill marked as passed. */
   changes: FieldChange[];
-  /** What it holds back for a curator. */
-  heldBack: PeriodSays[];
+  /** The record's lists it asks a curator about. */
+  asked: ViewList[];
 }
+
+/** The field a membership's own standing is filed under. */
+export const MEMBERSHIP_STOOD_FIELD = 'stood-in-kind';
 
 /** The same period: its dates, whether it ended, how, and what it is called. Where it was read from is not compared. */
 const samePeriod = (a: SourcedPeriod, b: SourcedPeriod): boolean =>
   a.ended === b.ended && samePlaceDate(a.from, b.from) && samePlaceDate(a.until, b.until) && a.ending === b.ending && a.what === b.what;
 
-const sameList = (a: readonly SourcedPeriod[], b: readonly SourcedPeriod[]): boolean =>
+export const sameList = (a: readonly SourcedPeriod[], b: readonly SourcedPeriod[]): boolean =>
   a.length === b.length && a.every((period, index) => samePeriod(period, b[index]));
 
 /**
@@ -86,9 +120,9 @@ const sameList = (a: readonly SourcedPeriod[], b: readonly SourcedPeriod[]): boo
  * standing period or opens the place's only one on a day still ahead (a museum
  * with no period, reported as opening on 1 May 2027) is not one.
  */
-function fills(says: PeriodSays, held: readonly SourcedPeriod[], next: readonly SourcedPeriod[], today: CalendarDay): boolean {
+function fills(standing: boolean, held: readonly SourcedPeriod[], next: readonly SourcedPeriod[], today: CalendarDay): boolean {
   if (next.length < held.length) return false;
-  if (says === PLACE_STOOD && standsBy(held, today) !== standsBy(next, today)) return false;
+  if (standing && standsBy(held, today) !== standsBy(next, today)) return false;
   const toldTheSame = (period: SourcedPeriod, other: SourcedPeriod): boolean =>
     other.ended && (period.ending === null || period.ending === other.ending);
   return held.every((period) =>
@@ -123,63 +157,115 @@ function opensLongGap(held: readonly SourcedPeriod[], next: readonly SourcedPeri
 /** A list as the change set files it: the periods, or null for none. */
 const filed = (periods: readonly SourcedPeriod[]): readonly SourcedPeriod[] | null => (periods.length > 0 ? periods : null);
 
-/** What the gate does with one list: nothing, hold it back, or write the run's, as a fill or as a change. */
+type ListAction = 'keep' | 'fill' | 'write' | 'hold';
+
+/** Whether a curator set the list or decided it: no run writes over that. */
+const decidedByCurator = (held: HeldPeriods | undefined): boolean =>
+  held !== undefined && (held.decidedBy !== null || held.sourceId === CURATOR_SOURCE_ID);
+
+/**
+ * What the gate does with one list: nothing, hold it back, or write the run's,
+ * as a fill or as a change. `standing` says the list is a standing one, the
+ * place's or a membership's.
+ */
 function listAction(
-  says: PeriodSays, next: readonly SourcedPeriod[], held: HeldPeriods | undefined, gate: LifetimeGate, today: CalendarDay,
-) {
-  if (gate.claimed.includes(says)) return 'keep';
-  if (held && (held.sourceId !== gate.sourceId || held.decidedBy !== null)) return 'keep';
+  standing: boolean, next: readonly SourcedPeriod[], held: HeldPeriods | undefined, gate: LifetimeGate, today: CalendarDay,
+): ListAction {
   const stored = held?.periods ?? [];
-  if (sameList(stored, next)) return 'keep';
-  if (fills(says, stored, next, today) && !(says === PLACE_STOOD && opensLongGap(stored, next))) return 'fill';
+  if (sameList(stored, next) || decidedByCurator(held)) return 'keep';
+  const endsStanding = standing && standsBy(stored, today) && !standsBy(next, today);
+  if (held && held.sourceId !== gate.sourceId) return endsStanding && gate.held ? 'hold' : 'keep';
+  if (fills(standing, stored, next, today) && !(standing && opensLongGap(stored, next))) return 'fill';
+  if (endsStanding && gate.held) return 'hold';
   return gate.gated && gate.held ? 'hold' : 'write';
+}
+
+/**
+ * Whether a view the rule could not settle is asked: on a place readers see,
+ * where the place's list is not a curator's and is not what the view says.
+ */
+function askedOf(asked: readonly SourcedPeriod[] | undefined, held: HeldPeriods | undefined, gate: LifetimeGate): boolean {
+  if (!asked || !gate.held || decidedByCurator(held)) return false;
+  return !sameList(held?.periods ?? [], asked);
 }
 
 /**
  * The gate over one place: what of the run's view it writes and holds back,
  * with the place's standing read on `today`, the day the schema derives it on.
- * Pure but for that default.
+ * `stored` is what the place holds for every kind, `storedMembership` what its
+ * membership in the run's kind holds. Pure but for that default.
  */
 export function decideLifetime(
   stored: Partial<Record<PeriodSays, HeldPeriods>>,
-  view: RecordPeriods,
+  view: LifetimeView,
   gate: LifetimeGate,
   today: CalendarDay = latestDayOnEarth(new Date()),
+  storedMembership: HeldPeriods | undefined = undefined,
 ): LifetimeDecision {
-  const decision: LifetimeDecision = { write: {}, changes: [], heldBack: [] };
-  for (const says of REPORTED_SAYS) {
-    const reported = view[says] ?? [];
-    const next = says === PLACE_STOOD && gate.pinned ? reopenedStanding(reported) : reported;
-    const held = stored[says];
-    const action = listAction(says, next, held, gate, today);
-    if (action === 'hold') decision.heldBack.push(says);
-    if (action !== 'fill' && action !== 'write') continue;
-    decision.write[says] = next;
+  const decision: LifetimeDecision = { write: {}, changes: [], asked: [] };
+  const file = (field: string, held: HeldPeriods | undefined, next: readonly SourcedPeriod[], action: ListAction) => {
     decision.changes.push({
-      field: says, old: filed(held?.periods ?? []), new: filed(next), significance: 'minor', curatedConflict: false, held: false,
+      field, old: filed(held?.periods ?? []), new: filed(next), significance: 'minor', curatedConflict: false, held: false,
       ...(action === 'fill' ? { passedTheGate: 'first-date' as const } : {}),
     });
+  };
+  for (const says of REPORTED_SAYS) {
+    const next = view.place[says] ?? [];
+    const held = stored[says];
+    const action = listAction(says === PLACE_STOOD, next, held, gate, today);
+    const asked = action === 'hold' || (says === PLACE_STOOD && askedOf(view.asked, held, gate));
+    if (asked) decision.asked.push({ says, ofMembership: false });
+    if (action !== 'fill' && action !== 'write') continue;
+    decision.write[says] = next;
+    file(says, held, next, action);
+  }
+  if (view.membership) {
+    const action = listAction(true, view.membership, storedMembership, gate, today);
+    if (action === 'hold') decision.asked.push({ says: PLACE_STOOD, ofMembership: true });
+    if (action === 'fill' || action === 'write') {
+      decision.writeMembership = view.membership;
+      file(MEMBERSHIP_STOOD_FIELD, storedMembership, view.membership, action);
+    }
   }
   return decision;
 }
 
+/** The run's own record of the place: its id, and the kind its membership is in. */
+export interface LifetimeRecord {
+  id: number;
+  kindId: number;
+}
+
 /**
  * Write the run's view of the place's periods on its record, and the place's
- * periods the gate lets through, under the place's lock. Returns the
- * decision, whose changes the caller files on the run's change set.
+ * periods the gate lets through, under the place's lock, and mark the lists
+ * it holds back as asked. Returns the decision, whose changes the caller
+ * files on the run's change set.
  */
 export async function writeLifetime(
   client: PoolClient,
   lock: LockedExperience,
-  recordId: number,
-  view: RecordPeriods,
+  record: LifetimeRecord,
+  view: LifetimeView,
   gate: LifetimeGate,
 ): Promise<LifetimeDecision> {
-  await writeRecordPeriods(client, lock, recordId, view);
-  const decision = decideLifetime(await heldPeriodsOf(client, lock.id), view, gate);
+  await writeRecordPeriods(client, lock, record.id, view.asked ? { ...view.place, stood: view.asked } : view.place);
+  if (view.membership) await writeRecordPeriods(client, lock, record.id, { stood: view.membership }, true);
+  const storedMembership = view.membership ? (await heldPeriodsOf(client, lock.id, record.kindId))[PLACE_STOOD] : undefined;
+  const decision = decideLifetime(await heldPeriodsOf(client, lock.id), view, gate, undefined, storedMembership);
+  const by = { sourceId: gate.sourceId, decidedBy: null };
   for (const says of REPORTED_SAYS) {
     const periods = decision.write[says];
-    if (periods) await writePlacePeriods(client, lock, says, periods, { sourceId: gate.sourceId, decidedBy: null });
+    if (periods) await writePlacePeriods(client, lock, says, periods, by);
+  }
+  if (decision.writeMembership) await writePlacePeriods(client, lock, PLACE_STOOD, decision.writeMembership, by, record.kindId);
+  const lists: ViewList[] = [
+    ...REPORTED_SAYS.map((says) => ({ says, ofMembership: false })),
+    ...(view.membership ? [{ says: PLACE_STOOD, ofMembership: true }] : []),
+  ];
+  for (const list of lists) {
+    const asked = decision.asked.some((one) => one.says === list.says && one.ofMembership === list.ofMembership);
+    await setRecordAsked(client, lock, { recordId: record.id, ...list }, asked);
   }
   return decision;
 }

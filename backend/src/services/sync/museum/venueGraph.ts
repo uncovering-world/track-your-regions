@@ -313,7 +313,6 @@ function graphOver(
       classes: edges.get(qid)?.classes ?? [],
       lat: row.lat,
       lon: row.lon,
-      dissolved: row.dissolved,
       housesApart: isOrganisation(qid),
     };
   };

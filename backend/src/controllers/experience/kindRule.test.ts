@@ -38,7 +38,9 @@ describe("a kind's rule, read from its code and its last run (#2185)", () => {
     expect(status).toBe(200);
     const reasons = body.keptOut.map((k: { reason: string }) => k.reason);
     expect(body.keptOut).toContainEqual({ reason: 'a lighthouse, not a tower', unless: null, unlessTypes: [] });
-    expect(reasons).toContain('destroyed or demolished');
+    expect(reasons).toContain('proposed, not built');
+    // A tower that went keeps its record, and its periods end (#2649).
+    expect(reasons).not.toContain('destroyed or demolished');
     expect(reasons).not.toContain('no tower class');
     expect(new Set(reasons).size).toBe(reasons.length);
     expect(body.world).toEqual({

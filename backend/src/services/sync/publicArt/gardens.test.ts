@@ -38,7 +38,7 @@ const TEL_AVIV_MUSEUM = 'Q1267958';
 // Wikidata files a sculpture garden under sculpture (Q860861) and under
 // open-air museum, so both walked trees hold the garden's own class.
 const trees = buildTrees({
-  sculptural: ['Q860861', 'Q179700', GARDEN], fountain: [], commemorative: [], worship: [], lost: [],
+  sculptural: ['Q860861', 'Q179700', GARDEN], fountain: [], commemorative: [], worship: [],
   museum: ['Q33506', ART_MUSEUM, MUSEUM_OF_MODERN_ART, PRIVATE_MUSEUM, GARDEN],
 });
 

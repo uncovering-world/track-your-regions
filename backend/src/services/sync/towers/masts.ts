@@ -138,7 +138,7 @@ export type ReadStructures = (places: readonly StructureQuestion[], tags: Struct
 
 /**
  * File every tower `mastSign` names as a mast, once the kind's tiers and the
- * gone refusal have decided: a tower its classes filed under one of `RETYPED`
+ * never-built refusal (`refuseNeverBuilt`) have decided: a tower its classes filed under one of `RETYPED`
  * becomes a `mast`, and nothing is refused. Only those towers are asked about.
  * Where no layer is in place only the classes file a mast, and the run's log
  * says so. Returns how many it filed.

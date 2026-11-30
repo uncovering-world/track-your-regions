@@ -58,7 +58,7 @@ import { shareOf, type PlaceGather } from './places/gather.js';
 import { sharedWorksOf } from './places/sharedWorks.js';
 import { WORSHIP_KIND } from './worship/places.js';
 import { mergeSurroundings, surroundingsArrivals, type SurroundingsKind } from './places/surroundingsTier.js';
-import { goneReason, refuseGone } from './places/gone.js';
+import { buildingEnd, refuseNeverBuilt } from './places/gone.js';
 import { worldHistory } from './places/worldMemory.js';
 import { typeOf, worshipVerdict } from './worship/worshipTest.js';
 import type { WorshipTrees } from './worship/classes.js';
@@ -270,8 +270,9 @@ async function fetchWorshipItems(
   mergeSurroundings(items, filtered, surroundings, (place) => place.qid, surroundingsHeld);
   // Not read this run (`surroundings.skipped`): its rows stay as they are.
   const spareTier = surroundings.skipped ? 'surroundings' as const : undefined;
-  // A place Wikidata says is gone is refused whichever door or tier admitted it (#2259).
-  await refuseGone(items, filtered, sparql, { id: (place) => place.qid, name: (place) => place.label, type: (place) => place.type }, LOG_PREFIX);
+  // A place Wikidata says was never built is refused whichever door or tier admitted it (#2259);
+  // one that stood and went is not: its periods say it ended (#2649).
+  await refuseNeverBuilt(items, filtered, sparql, { id: (place) => place.qid, name: (place) => place.label, type: (place) => place.type }, LOG_PREFIX);
 
   // Whether the run saw enough of what the catalogue holds to be believed about
   // what left it (ADR-0044) — measured here, before a single place is written,
@@ -484,9 +485,9 @@ export function worshipSource(
     // property of *this* run rather than of the source.
     fetchItems: (progress) => fetchWorshipItems(progress, gather, options.refreshCache === true),
     processItem: processPlace,
-    // Each place's lifetime, from its own item, with the end the gone rule reads (#1719).
+    // Each place's lifetime, from its own item, with the end a building's rule reads (#1719, #2649).
     lifetimeItem: (p) => p.qid,
-    lifetimeGone: goneReason,
+    lifetimeReading: { end: buildingEnd },
     getItemName: (p) => p.label,
     getItemId: (p) => p.qid,
   };

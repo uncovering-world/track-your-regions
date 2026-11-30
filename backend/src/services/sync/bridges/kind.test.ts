@@ -22,7 +22,7 @@ import { classifyBridges, type BridgeTrees } from './kind.js';
 const BRIDGE = 'Q12280';
 const DAM = 'Q12323';
 const LOCK = 'Q105731';
-const DESTROYED = 'Q19860854';
+const PROPOSED = 'Q811683';
 const none = new Set<string>();
 const trees: BridgeTrees = {
   place: new Set([BRIDGE, DAM, LOCK]),
@@ -30,7 +30,7 @@ const trees: BridgeTrees = {
     aqueduct: none, bridge: new Set([BRIDGE]), dam: new Set([DAM]), 'inclined-plane': none, 'boat-lift': none,
     'lock-flight': none, lock: new Set([LOCK]), tunnel: none,
   },
-  kills: { destroyed: new Set([DESTROYED]), proposed: none, proposedTunnel: none, underConstruction: none, ruins: none },
+  kills: { proposed: new Set([PROPOSED]), proposedTunnel: none, underConstruction: none, ruins: none },
   others: { river: none, railwayLine: none },
   noClass: {}, shared: {},
   named: { archaeologicalSite: none, powerStation: none },
@@ -51,12 +51,13 @@ const WIVENHOE = entity('Q1801107', 'Wivenhoe Dam', 5);
 const CAEN_HILL = entity('Q3577623', 'Caen Hill Locks', 3);
 const WELL_READ = Array.from({ length: 4 }, (_, i) => entity(`Q90001${i}`, 'A viaduct read 15,000 times a year in 5 editions', 5));
 const TAIL = Array.from({ length: 40 }, (_, i) => entity(`Q9100${100 + i}`, "A bridge in the pool's tail", 3));
-const POLCEVERA = entity('Q3907993', 'Polcevera Viaduct', 37);
+// A bridge proposed and never built: the one refusal of the gone and the unbuilt left (#2649).
+const UNBUILT_BRIDGE = entity('Q9000037', 'A bridge proposed and never built, in 37 editions', 37);
 
 const CLASSES: Record<string, string[]> = {
-  [KUROBE.qid]: [DAM], [WIVENHOE.qid]: [DAM], [CAEN_HILL.qid]: [LOCK], [POLCEVERA.qid]: [BRIDGE, DESTROYED],
+  [KUROBE.qid]: [DAM], [WIVENHOE.qid]: [DAM], [CAEN_HILL.qid]: [LOCK], [UNBUILT_BRIDGE.qid]: [BRIDGE, PROPOSED],
 };
-const WORKS = [CHARLES, FORTY, HELD, KHAJU, KUROBE, WIVENHOE, CAEN_HILL, ...WELL_READ, ...TAIL, POLCEVERA];
+const WORKS = [CHARLES, FORTY, HELD, KHAJU, KUROBE, WIVENHOE, CAEN_HILL, ...WELL_READ, ...TAIL, UNBUILT_BRIDGE];
 const READERS: Record<string, number> = {
   Q204871: 518_395, Q9000040: 200_000, Q9000033: 3_000, Q1740490: 43_351, Q1208749: 146_576, Q1801107: 9_015, Q3577623: 20_544,
   ...Object.fromEntries(WELL_READ.map((e) => [e.qid, 15_000])),
@@ -95,7 +96,7 @@ describe('classifyBridges', () => {
     expect(result.items.find((item) => item.qid === KUROBE.qid)?.readershipNote)
       .toBe(guidedBarNote({ qid: KUROBE.qid, editions: 15 }, signals, BARS));
     expect(result.fetched).toBe(52);
-    expect(result.filtered).toEqual([{ externalId: POLCEVERA.qid, name: 'Polcevera Viaduct', reason: 'destroyed or demolished' }]);
+    expect(result.filtered).toEqual([{ externalId: UNBUILT_BRIDGE.qid, name: UNBUILT_BRIDGE.label, reason: 'proposed, not built' }]);
   });
 
   it('reads the year and the guides itself, and keeps a held work a guide would decide while no usage build is in place', async () => {

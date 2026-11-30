@@ -16,7 +16,7 @@ const FOUNTAIN = 'Q483453';
 const HORSE = 'Q726';
 const HUMAN = 'Q5';
 
-const trees = buildTrees({ sculptural: [SCULPTURE, STATUE], fountain: [FOUNTAIN], commemorative: [], museum: [], worship: [], lost: [] });
+const trees = buildTrees({ sculptural: [SCULPTURE, STATUE], fountain: [FOUNTAIN], commemorative: [], museum: [], worship: [] });
 const work = (over: Partial<KindFacts>): KindFacts => ({ classes: [SCULPTURE], commemorates: [], genres: [], subjects: [], ...over });
 
 describe("Public art's type", () => {

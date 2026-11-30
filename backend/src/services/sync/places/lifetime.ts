@@ -24,11 +24,28 @@
  *   fell (Berlin Cathedral, 1975 to 1993), and never a beginning; an event
  *   with no date is no boundary; and a destruction that no start follows ends
  *   neither the place, which the gone rules decide, nor a use.
- * - **The end of the place**: only where the gone rules read the place as
- *   gone (`goneReason`, `goneWorkReason`): its last standing period ends at
- *   the latest end (`P576` dissolved or demolished, `P3999` official closure,
- *   or a destruction event), or at no date. A start wholly after that end is
- *   no rebuild of a place read as gone.
+ * - **The end of the place**: only where the kind's rule reads the place as
+ *   ended (`EndRule`, `places/gone.ts`): its last standing period ends at the
+ *   latest end (`P576` dissolved or demolished, `P3999` official closure, or a
+ *   destruction event), or at no date, told the way the rule tells it. An end
+ *   that a start follows wholly after it is not the end of the place: the
+ *   Old Bridge in Mostar, destroyed in 1993 and rebuilt by 2004, stands. An
+ *   end the rule cannot settle (a place of worship whose item ends its
+ *   existence and says nothing of the building) is the view the record
+ *   holds and the run asks, while the place it writes stands
+ *   (`LifetimeView.asked`).
+ * - **The end of a membership**: where the kind reads one (Art Museums), the
+ *   latest end statement that no start follows on an item that is itself the
+ *   museum ends the museum, not the building: the Rodin Gallery in Seoul
+ *   closed on 31 August 2016, and its Art Museums membership's own standing
+ *   ends then, *closed*. A venue whose item is of another kind takes no end
+ *   of its membership from its building's dates: Bamberg Cathedral's 1081 is
+ *   the fire of the church before it, and its building is read by the
+ *   kind's rule (`venueEnd`) as any other place is.
+ * - **An opening still ahead**: where nothing has begun yet, an official
+ *   opening dated ahead begins the place's standing on that day, so it is
+ *   offered from then. Beside a sign that it is open already (a
+ *   consecration), that is asked, and the place stands meanwhile.
  * - **The end of a use**: the latest end statement not followed by a start, on
  *   a place the gone rules do not read as gone, as a use that ended then and
  *   began at a date not known. Göbekli Tepe was abandoned about 7000 BC and
@@ -41,8 +58,9 @@
  *
  * **A date still ahead has not come** (`latestDayOnEarth`): a demolition
  * announced for next month, or for next year, is no end yet, and an opening
- * announced is no beginning. Such a statement is read as nothing, so the place
- * keeps its beginning and its standing period stays open. Where no end has
+ * announced is no beginning of a place that has begun (a museum reopening
+ * after its works). Such a statement is read as nothing, so the place keeps
+ * its beginning and its standing period stays open. Where no end has
  * come, an end still ahead also overrules the gone rules, which read the
  * item's state and not its dates: an item marked demolished whose only end is
  * dated ahead stands until that day, and the run after it reads the end. The
@@ -77,7 +95,8 @@
 
 import { SOURCE_ID_SHAPES } from '@tyr/shared/identifiers';
 import {
-  comparePlaceDates, FURTHEST_YEARS_AHEAD, isValidPlaceDate, julianToGregorian, latestDayOnEarth, periodOf, periodsFault, statedAfter,
+  comparePlaceDates, FURTHEST_YEARS_AHEAD, isValidPlaceDate, julianToGregorian, latestDayOnEarth, MEMBERSHIP_ENDING, periodOf,
+  periodsFault, statedAfter,
   type CalendarDay, type DateSpan, type PlaceEnding,
 } from '@tyr/shared/lifetime';
 import type { RecordPeriods, SourcedDate, SourcedPeriod } from '../../../db/placePeriodsWriter.js';
@@ -85,8 +104,12 @@ import {
   DESTROYED_EVENTS, LIFETIME_PROPERTIES, REBUILT_EVENTS,
   type DatedEvent, type DatedStatement, type LifetimeProperty, type StandingFacts,
 } from '../subset/standing.js';
-import type { SparqlFn } from '../wikidataQueries.js';
-import { fetchStandingFacts } from './gone.js';
+import { fetchClassTree, type SparqlFn } from '../wikidataQueries.js';
+import type { LifetimeView } from '../lifetimeWrites.js';
+import { LOST_CLASSES } from '../publicArt/classes.js';
+import { LOST_WORK_ROOT } from '../museum/worksGather.js';
+import { REMAINS_ON_SHOW } from '../museum/worksCollector.js';
+import { fetchStandingFacts, type EndFacts, type EndReading, type EndRule } from './gone.js';
 
 const STARTS: readonly string[] = ['P571', 'P1619'];
 const ENDS: readonly string[] = ['P576', 'P3999'];
@@ -167,18 +190,6 @@ const latest = (reads: readonly Read[]): Read | null => extreme(reads, 1);
 
 
 /**
- * How a place stopped standing, from the gone rules' reason: "destroyed in
- * 1966" (Nelson's Pillar), "removed in 2020" (the Empress Joséphine), "a
- * temporary work, taken down in 1976" (Running Fence); null where the reason
- * does not say (the Francis Scott Key Bridge's state of use reads closed).
- */
-function endingOf(reason: string): PlaceEnding | null {
-  if (reason.startsWith('destroyed')) return 'destroyed';
-  if (reason.startsWith('removed') || reason.startsWith('a temporary work')) return 'removed';
-  return null;
-}
-
-/**
  * The item's dated statements as dates, apart by whether their day has come:
  * `ahead` holds those dated wholly after `today`, which say nothing of the
  * place yet.
@@ -215,9 +226,6 @@ function readEvents(
     return read && read.first <= now ? [read] : [];
   });
 }
-
-/** Whether a gone rule's reason says the place stood and then went, rather than that it was never built. */
-const readsAsGone = (reason: string | null): reason is string => reason !== null && !reason.startsWith('never built');
 
 /** A gap in a place's standing: the end it outlived, and the start it stands again from. */
 interface Gap {
@@ -305,16 +313,23 @@ function reported(lists: Record<'stood' | 'used', SourcedPeriod[]>, today: Calen
   return out;
 }
 
-/**
- * A place's periods as its item states them, given what the gone rules read of
- * it (`goneReason`, or `goneWorkReason` for a kind that holds works; null for
- * a place they do not read as gone). Writes nothing.
- */
-export function lifetimeOf(
-  facts: StandingFacts,
-  goneReasonOf: string | null,
-  today: CalendarDay = latestDayOnEarth(new Date()),
-): RecordPeriods {
+/** The item's dates as a lifetime reads them. */
+interface ItemDates {
+  /** The earliest start whose day has come, or null. */
+  began: Read | null;
+  /** Every start, a rebuilding event among them. */
+  starts: Read[];
+  /** The end statements since the beginning. */
+  statedEnds: Read[];
+  /** Those and the destruction events since the beginning. */
+  ends: Read[];
+  /** Where no end has come, one dated still ahead says the place stands until then, whatever its rule reads. */
+  onlyEndAhead: boolean;
+  /** The earliest official opening dated ahead, where nothing has begun. */
+  opensAhead: Read | null;
+}
+
+function datesOf(facts: StandingFacts, today: CalendarDay): ItemDates {
   const { reads, ahead } = readDated(facts, today);
   // Start and end times stand in only for an item that states no inception,
   // opening, end or closure, whether or not its date could be read.
@@ -329,27 +344,33 @@ export function lifetimeOf(
   const sinceItBegan = (end: Read) => !began || compare(end, began) >= 0;
   const statedEnds = reads.filter((read) => endProperties.includes(read.property)).filter(sinceItBegan);
   const ends = [...statedEnds, ...readEvents(facts, DESTROYED_EVENTS, ['P585', 'P582'], today).filter(sinceItBegan)];
-  // Where no end has come, a statement's or an event's, one dated to a day
-  // still ahead says the place stands until then, whatever state the gone
-  // rules read.
-  const onlyEndAhead = ends.length === 0 && ahead.some((read) => endProperties.includes(read.property));
-  const reason = readsAsGone(goneReasonOf) && !onlyEndAhead ? goneReasonOf : null;
-  const gone = reason !== null;
-  // A place read as gone ended at the latest end, a destruction among them.
+  return {
+    began, starts, statedEnds, ends,
+    onlyEndAhead: ends.length === 0 && ahead.some((read) => endProperties.includes(read.property)),
+    opensAhead: began || ends.length > 0 ? null : earliest(ahead.filter((read) => read.property === 'P1619')),
+  };
+}
+
+/** The standing and use lists of a place read as ended (`end`) or standing (null). */
+function listsOf(dates: ItemDates, end: EndReading | null, today: CalendarDay): RecordPeriods {
+  const { began, starts, statedEnds, ends } = dates;
+  const gone = end !== null;
+  // A place read as ended ended at the latest end, a destruction among them.
   const finalEnd = gone ? latest(ends) : null;
   // A gap follows an end the place outlived, which a start follows wholly
-  // after it: for a gone place, an end before its last, and a start not
+  // after it: for a place that ended, an end before its last, and a start not
   // wholly after its last. An end whose order with a start is unsaid is
   // outlived only by a start wholly after it.
   const gaps = settled(finalEnd
-    ? gapsOf(ends.filter((end) => compare(end, finalEnd) < 0), starts.filter((start) => compare(start, finalEnd) <= 0))
+    ? gapsOf(ends.filter((one) => compare(one, finalEnd) < 0), starts.filter((start) => compare(start, finalEnd) <= 0))
     : gapsOf(ends, starts), finalEnd);
-
-  // The last standing period is open unless the gone rules read the place as gone.
   const last = gone
-    ? { ended: true, until: finalEnd?.date ?? null, ending: endingOf(reason), what: null }
+    ? { ended: true, until: finalEnd?.date ?? null, ending: end.ending, what: null }
     : { ended: false, until: null, ending: null, what: null };
   const stood = standingOf(began, gaps, last, gone);
+  if (!gone && stood.length === 0 && dates.opensAhead) {
+    stood.push({ from: dates.opensAhead.date, ended: false, until: null, ending: null, what: null });
+  }
   // The end of a use is the last end the item states that no start follows.
   // A start besides the beginning in the same period leaves unsaid which came
   // first, and a destruction event ends no use: Byōdō-in, destroyed in 1336 as
@@ -360,24 +381,107 @@ export function lifetimeOf(
   return reported({ stood, used }, today);
 }
 
+/** Wikidata's item for a consecration (`P793`): a sign that a place under works is open, the Sagrada Família's of 7 November 2010. */
+const CONSECRATION = 'Q125375';
+
+/**
+ * A museum's own standing as its item states it: the latest end statement
+ * that no start follows closes the museum, not the building, from the
+ * beginning the item gives (the Rodin Gallery, 1999 to 31 August 2016). None
+ * where nothing closed it, or where the item is not the museum itself
+ * (`house`): a cathedral's end is its building's, never a museum's closing.
+ */
+function membershipOf(dates: ItemDates, house: boolean, today: CalendarDay): SourcedPeriod[] {
+  const closed = house ? latest(dates.statedEnds) : null;
+  if (!closed || dates.starts.some((start) => compare(start, closed) > 0)) return [];
+  const list = [{ from: dates.began?.date ?? null, ended: true, until: closed.date, ending: MEMBERSHIP_ENDING, what: null }];
+  return periodsFault('stood', list, today) === null ? list : [];
+}
+
+/**
+ * A place's periods as its item states them, given how the kind's rule reads
+ * its end (`EndRule`, null for a place it reads as standing), and the
+ * membership's own standing where the kind reads one (`membership`, Art
+ * Museums: `house` where the item is itself the museum). An end that a start follows wholly after it, or one whose day
+ * has not come, is no end of the place. Writes nothing.
+ */
+export function lifetimeOf(
+  facts: StandingFacts,
+  end: EndReading | null,
+  today: CalendarDay = latestDayOnEarth(new Date()),
+  membership: 'house' | 'venue' | null = null,
+): LifetimeView {
+  const dates = datesOf(facts, today);
+  const finalEnd = latest(dates.ends);
+  const outlived = finalEnd !== null && dates.starts.some((start) => compare(start, finalEnd) > 0);
+  const live = end && !dates.onlyEndAhead && !outlived ? end : null;
+  const view: LifetimeView = { place: listsOf(dates, live && !live.asked ? live : null, today) };
+  if (live?.asked) view.asked = listsOf(dates, { ...live, asked: false }, today).stood ?? [];
+  // An opening ahead beside a sign that the place is open already is asked, and the place stands meanwhile.
+  if (!live && dates.opensAhead && facts.events.includes(CONSECRATION)) {
+    view.asked = view.place.stood ?? [];
+    view.place = { ...view.place, stood: undefined };
+  }
+  if (membership) view.membership = membershipOf(dates, membership === 'house', today);
+  return view;
+}
+
+/** How a kind reads its places' time: the rule of their end, and whether it reads a membership's own standing. */
+export interface LifetimeReading {
+  end?: EndRule;
+  /**
+   * The kind reads a membership's own standing (Art Museums), closed by the
+   * end statement of an item that is itself the house it is of: one under
+   * `house` (museum). A venue of another kind takes no end of its membership
+   * from its building's dates.
+   */
+  membership?: { house: string };
+}
+
+/** The classes that say a place went: under destroyed building or structure, and under lost artwork with its floor. */
+async function goneClassesOf(sparql: SparqlFn): Promise<{ destroyed: ReadonlySet<string>; lost: ReadonlySet<string> }> {
+  const destroyed = await fetchClassTree(sparql, DESTROYED_CLASS_ROOT, 'destroyed buildings or structures');
+  const lost = await fetchClassTree(sparql, LOST_WORK_ROOT, 'lost artworks');
+  return { destroyed, lost: new Set([...lost, ...Object.keys(LOST_CLASSES)]) };
+}
+
+/** Wikidata's *destroyed building or structure*: a class that says the place went. */
+const DESTROYED_CLASS_ROOT = 'Q19860854';
+
+/** How a run reads an item's membership: not at all where the kind reads none, as the museum's own where the item is the house. */
+function membershipReading(houses: ReadonlySet<string> | null, house: boolean): 'house' | 'venue' | null {
+  if (!houses) return null;
+  return house ? 'house' : 'venue';
+}
+
 /**
  * Each run item's place's lifetime as its source sees it, read in one pass
  * before the run writes (#1719): `items` names, for each item, the key the run
- * knows it by and the Wikidata item its dates are read from, and `goneOf` is
- * the gone rule of a kind that runs one (`goneReason`, `goneWorkReason`);
- * every other kind derives no end of the place. An item the door does not
- * answer has no entry, and the run leaves its record's view as it stands.
+ * knows it by and the Wikidata item its dates are read from, and `reading` is
+ * how the kind reads an end; a kind with no end rule derives no end of the
+ * place. An item the door does not answer has no entry, and the run leaves its
+ * record's view as it stands.
  */
 export async function readLifetimes(
   sparql: SparqlFn,
   items: readonly { key: string; qid: string }[],
-  goneOf?: (facts: StandingFacts) => string | null,
-): Promise<Map<string, RecordPeriods>> {
+  reading: LifetimeReading = {},
+): Promise<Map<string, LifetimeView>> {
   const facts = await fetchStandingFacts(sparql, items.map((item) => item.qid));
-  const out = new Map<string, RecordPeriods>();
+  const classes = reading.end ? await goneClassesOf(sparql) : null;
+  const houses = reading.membership ? await fetchClassTree(sparql, reading.membership.house, 'houses of a membership') : null;
+  const out = new Map<string, LifetimeView>();
   for (const { key, qid } of items) {
     const known = facts.get(qid);
-    if (known) out.set(key, lifetimeOf(known, goneOf ? goneOf(known) : null));
+    if (!known) continue;
+    const house = known.classes.some((cls) => houses?.has(cls));
+    const endFacts: EndFacts = {
+      ...known,
+      destroyedClass: known.classes.some((cls) => classes?.destroyed.has(cls)),
+      lostClass: !REMAINS_ON_SHOW[qid] && known.classes.some((cls) => classes?.lost.has(cls)),
+      house,
+    };
+    out.set(key, lifetimeOf(known, reading.end ? reading.end(endFacts) : null, undefined, membershipReading(houses, house)));
   }
   return out;
 }

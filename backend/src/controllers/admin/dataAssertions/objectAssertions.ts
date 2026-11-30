@@ -16,10 +16,9 @@ import {
   MEMBERSHIPS, admissionPinnedSql, iconicPinnedSql, membershipAdmittedSql, kindRecordSql,
 } from '../../../db/membership.js';
 import {
-  BURIAL_CLASSES, COMMEMORATIVE_FLOOR, KILL_CLASSES, LOST_CLASSES, MEMORIAL_LIFTED_KILLS, SCULPTURE_GARDEN, VETO_CLASSES,
+  BURIAL_CLASSES, COMMEMORATIVE_FLOOR, KILL_CLASSES, MEMORIAL_LIFTED_KILLS, SCULPTURE_GARDEN, VETO_CLASSES,
   WORSHIP_CLASSES,
 } from '../../../services/sync/publicArt/classes.js';
-import { REMAINS_ON_SHOW } from '../../../services/sync/museum/worksCollector.js';
 import { tidyLabelSql } from '../../../services/sync/labelFold.js';
 
 import { PROPOSAL_ROWS_SQL } from '../../../services/sync/mergeProposalFinder.js';
@@ -198,10 +197,6 @@ const REFUSED_OUTRIGHT = qidArray([
 const LIFTED_KILLS = qidArray(Object.keys(MEMORIAL_LIFTED_KILLS).filter((qid) => !BURIAL_CLASSES[qid]));
 const ONE_ARTISTS_GARDEN = qidArray([SCULPTURE_GARDEN]);
 const COMMEMORATIVE = qidArray(Object.keys(COMMEMORATIVE_FLOOR));
-// A lost or destroyed work is refused unless it is the one work the rule
-// names as remains on show (`REMAINS_ON_SHOW`, read by `publicArtVerdict`).
-const REFUSED_AS_LOST = qidArray(Object.keys(LOST_CLASSES));
-const REMAINS_SHOWN = qidArray(Object.keys(REMAINS_ON_SHOW));
 const REFUSED_UNLESS_ARTWORK = qidArray(Object.keys(VETO_CLASSES));
 const BURIAL = qidArray(Object.keys(BURIAL_CLASSES));
 
@@ -225,13 +220,12 @@ const BURIAL = qidArray(Object.keys(BURIAL_CLASSES));
  * exception the data-assertions doc allows the other way round does not apply,
  * since a wrong list is not what this can see; a row the list never met is.
  *
- * Three things the rule reads that a constant cannot: the museum tree, the
- * worship tree and the lost tree, walked from Wikidata each run. The place
+ * Two things the rule reads that a constant cannot: the museum tree and the
+ * worship tree, walked from Wikidata each run. A lost or destroyed work is no
+ * refusal: its class ends its periods (#2649). The place
  * classes (`OTHER_PLACE_CLASSES`) are not asked here: what answers them is a
  * depiction as well as a class, which the row does not store. The worship
- * and lost floors are pinned (`WORSHIP_CLASSES`, `LOST_CLASSES`) and read
- * here, the lost one with the rule's one exception by name
- * (`REMAINS_ON_SHOW`); a museum class the veto would catch is
+ * floor is pinned (`WORSHIP_CLASSES`) and read here; a museum class the veto would catch is
  * not, so a museum typed only by a class outside these lists is the rule's to
  * find, not this check's. Whether an artwork class answered a building's veto
  * is not approximated at all: each kind's rule stores its own answer on its
@@ -264,8 +258,7 @@ const publicArtRowTypedABuilding: CatalogueAssertion = {
                (SELECT string_agg(c, ', ' ORDER BY c)
                   FROM jsonb_array_elements_text(m.facts->'wikidataClasses') c
                  WHERE c = ANY(${REFUSED_OUTRIGHT}) OR c = ANY(${REFUSED_UNLESS_ARTWORK}) OR c = ANY(${LIFTED_KILLS})
-                    OR c = ANY(${BURIAL})
-                    OR (c = ANY(${REFUSED_AS_LOST}) AND NOT e.external_id = ANY(${REMAINS_SHOWN}))) AS classes
+                    OR c = ANY(${BURIAL})) AS classes
           FROM experiences e
           -- The first admitting membership of the pass's sources (#822,
           -- ADR-0132) whose rule's reading trips: the classes and the artwork
@@ -282,10 +275,6 @@ const publicArtRowTypedABuilding: CatalogueAssertion = {
                AND jsonb_typeof(m.facts->'wikidataClasses') = 'array'
                AND (
                  m.facts->'wikidataClasses' ?| ${REFUSED_OUTRIGHT}
-                 OR (
-                   m.facts->'wikidataClasses' ?| ${REFUSED_AS_LOST}
-                   AND NOT e.external_id = ANY(${REMAINS_SHOWN})
-                 )
                  OR (
                    m.facts->'wikidataClasses' ?| ${REFUSED_UNLESS_ARTWORK}
                    -- The rule's own answer to whether an artwork class lifted the
@@ -327,7 +316,7 @@ const publicArtRowTypedABuilding: CatalogueAssertion = {
     // The lists carry the labels; the row carries the ids. Said in words, as
     // the rule's own reason would be.
     const label = (qid: string) =>
-      WORSHIP_CLASSES[qid] ?? KILL_CLASSES[qid] ?? LOST_CLASSES[qid] ?? VETO_CLASSES[qid] ?? qid;
+      WORSHIP_CLASSES[qid] ?? KILL_CLASSES[qid] ?? VETO_CLASSES[qid] ?? qid;
     const classes = text(row, 'classes').split(', ').filter(Boolean).map(label).join(', ');
     return `${text(row, 'experience_name')}: admitted to Public art or Monuments & memorials, typed `
       + `${classes} (experience ${count(row, 'experience_id')})`;
