@@ -212,26 +212,21 @@ describe('a place\'s standing periods (#2578)', () => {
       return pool.query(`INSERT INTO place_periods (${names.join(', ')}) VALUES (${places})`, Object.values(row));
     };
     // An end date on a period that has not ended, a day with no month, a span beside a month, year zero.
-    await expect(insert({ until_year: 1966, until_last: 1 })).rejects.toThrow(/place_periods_period/);
-    await expect(insert({ from_year: 1809, from_day: 5, from_first: 1 })).rejects.toThrow(/place_periods_period/);
-    await expect(insert({ from_year: 1880, from_month: 3, from_span: 'decade', from_first: 1 })).rejects.toThrow(/place_periods_period/);
-    await expect(insert({ from_year: 0, from_first: 1 })).rejects.toThrow(/place_periods_period/);
-    // An outer day without its date, a date without its outer day, and a start after its end.
-    await expect(insert({ from_first: 1 })).rejects.toThrow(/place_periods_period/);
-    await expect(insert({ from_year: 1809 })).rejects.toThrow(/place_periods_period/);
-    await expect(insert({ from_year: 1966, from_first: 9, ended: true, until_year: 1809, until_last: 1 })).rejects.toThrow(/place_periods_period/);
+    await expect(insert({ until_year: 1966 })).rejects.toThrow(/place_periods_period/);
+    await expect(insert({ from_year: 1809, from_day: 5 })).rejects.toThrow(/place_periods_period/);
+    await expect(insert({ from_year: 1880, from_month: 3, from_span: 'decade' })).rejects.toThrow(/place_periods_period/);
+    await expect(insert({ from_year: 0 })).rejects.toThrow(/place_periods_period/);
+    // A start after its end.
+    await expect(insert({ from_year: 1966, ended: true, until_year: 1809 })).rejects.toThrow(/place_periods_period/);
     // How it ended on a period still open, a name on a standing period, a word the vocabulary lacks.
     await expect(insert({ ending: 'destroyed' })).rejects.toThrow(/place_periods_ending_of_standing/);
     await expect(insert({ what: 'a column' })).rejects.toThrow(/place_periods_what_of_use/);
     await expect(insert({ says: 'rebuilt' })).rejects.toThrow(/check/);
-    // An outer day that is not the one its date gives (#1719): 1809's first day is 1 January 1809.
-    await expect(insert({ from_year: 1809, from_first: periodOf(on(1809)).first + 1 })).rejects.toThrow(/place_periods_period/);
-    await expect(insert({ from_year: 1809, from_first: periodOf(on(1809)).first, ended: true, until_year: 1966, until_last: periodOf(on(1966)).first }))
-      .rejects.toThrow(/place_periods_period/);
-    // A curator's row, or a named use, that nobody decided; a curator with no date of the decision.
+    // The outer days are the schema's, derived from the date (#1719): no write names one.
+    await expect(insert({ from_year: 1809, from_first: periodOf(on(1809)).first })).rejects.toThrow(/from_first/);
+    // A curator's row that nobody decided; a place that closes, which only a kind's standing does.
     await expect(insert({ source_id: CURATORS })).rejects.toThrow(/place_periods_curator_decides/);
-    await expect(insert({ says: 'used', what: 'a column' })).rejects.toThrow(/place_periods_use_is_answered/);
-    await expect(insert({ decided_by: null, decided_at: null, says: 'used', use_item: 'Q32815' })).rejects.toThrow(/place_periods_use_is_answered/);
+    await expect(insert({ ended: true, ending: 'closed' })).rejects.toThrow(/place_periods_closed_of_membership/);
     // A period of a kind the place holds no membership in.
     await expect(insert({ kind_id: 1 })).rejects.toThrow(/place_periods_of_membership/);
     // Two open standing periods on one place.
@@ -243,7 +238,8 @@ describe('a place\'s standing periods (#2578)', () => {
 describe('experiences.stands_today (#2578, ADR-0217 decision 5)', () => {
   it('is written by nothing but its trigger', async () => {
     await stood(PILLAR, PILLAR_STOOD);
-    await expect(pool.query('UPDATE experiences SET stands_today = true WHERE id = $1', [PILLAR])).rejects.toThrow(/derived from place_periods/);
+    // A gone place written standing is refused by the CHECK that nothing is both, before the trigger asks.
+    await expect(pool.query('UPDATE experiences SET stands_today = true WHERE id = $1', [PILLAR])).rejects.toThrow(/gone_not_standing/);
     await expect(pool.query('UPDATE experiences SET stands_today = false WHERE id = $1', [CATHEDRAL])).rejects.toThrow(/derived from place_periods/);
     await expect(pool.query(
       `INSERT INTO experiences (id, source_id, external_id, name, location, stands_today)
@@ -257,7 +253,7 @@ describe('experiences.stands_today (#2578, ADR-0217 decision 5)', () => {
   it('follows a period written past the writer, deleted, and moved to another place', async () => {
     await stood(PILLAR, PILLAR_STOOD);
     await pool.query(
-      `UPDATE place_periods SET ended = false, until_year = NULL, until_month = NULL, until_day = NULL, until_last = NULL,
+      `UPDATE place_periods SET ended = false, until_year = NULL, until_month = NULL, until_day = NULL,
               ending = NULL, updated_at = clock_timestamp() WHERE experience_id = $1`, [PILLAR],
     );
     expect(await standsToday(PILLAR)).toBe(true);
@@ -319,7 +315,7 @@ describe('standing derived per membership and per day (#1719, ADR-0217 decisions
     await join(PILLAR, 3, 'Q2350741');
     expect((await membershipStands(PILLAR)).every(([, stands]) => stands === false)).toBe(true);
     await expect(pool.query('UPDATE source_records SET stands_today = true WHERE experience_id = $1', [PILLAR]))
-      .rejects.toThrow(/derived from place_periods/);
+      .rejects.toThrow(/gone_not_standing/);
     // A gap that closes on a rebuilding stands again, in every kind.
     await stood(CATHEDRAL, [CATHEDRAL_STOOD[0]]);
     expect(await membershipStands(CATHEDRAL)).toEqual([[expect.any(Number), false]]);

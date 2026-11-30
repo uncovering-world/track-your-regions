@@ -14,7 +14,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
 import { placeOfferedSql, placeShownSql } from './membership.js';
-import { placeGoneSql } from './readerPredicates.js';
 
 const WORSHIP = 4;
 const BASE = 9_201_000;
@@ -139,9 +138,8 @@ describe('a crowded city shows the ten best known of a type (ADR-0172)', () => {
     // Church 1's standing as a place of worship ended in 2020, the building standing (a
     // church turned museum); church 12, the least known, was pulled down in 2021.
     const endStanding = (id: number, kind: number | null, year: number) => pool.query(
-      `INSERT INTO place_periods (experience_id, kind_id, says, ordinal, from_year, from_first, ended, until_year, until_last, source_id)
-       VALUES ($1, $2, 'stood', 1, 1600, date_first(1600, NULL, NULL, NULL), true, $3::int,
-               date_last($3::int, NULL, NULL, NULL), 4)`, [id, kind, year]);
+      `INSERT INTO place_periods (experience_id, kind_id, says, ordinal, from_year, ended, until_year, source_id)
+       VALUES ($1, $2, 'stood', 1, 1600, true, $3::int, 4)`, [id, kind, year]);
     await endStanding(BASE + 1, WORSHIP, 2020);
     // Church 11 now has nine better known within 10 km, church 12 ten.
     expect(await crowded()).toEqual([BASE + 12]);
@@ -168,10 +166,10 @@ describe('a crowded city shows the ten best known of a type (ADR-0172)', () => {
     await pool.query(
       `INSERT INTO place_periods (experience_id, says, ordinal, ended, source_id, decided_at) VALUES ($1, 'stood', 1, true, (SELECT id FROM experience_sources WHERE name = 'Curators'), NOW())`, [BASE + 1]);
     await pool.query(
-      `INSERT INTO place_periods (experience_id, says, ordinal, from_year, from_first, source_id)
-       VALUES ($1, 'stood', 1, 2090, date_first(2090, NULL, NULL, NULL), 4)`, [BASE + 2]);
+      `INSERT INTO place_periods (experience_id, says, ordinal, from_year, source_id)
+       VALUES ($1, 'stood', 1, 2090, 4)`, [BASE + 2]);
     const read = await pool.query<{ id: number; gone: boolean; shown: boolean }>(
-      `SELECT e.id, ${placeGoneSql('e')} AS gone, ${placeShownSql('e')} AS shown FROM experiences e
+      `SELECT e.id, e.gone, ${placeShownSql('e')} AS shown FROM experiences e
         WHERE e.id = ANY($1::int[]) ORDER BY e.id`, [[BASE + 1, BASE + 2]]);
     expect(read.rows).toEqual([{ id: BASE + 1, gone: true, shown: false }, { id: BASE + 2, gone: false, shown: false }]);
   });

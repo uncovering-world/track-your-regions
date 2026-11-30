@@ -55,7 +55,10 @@ ledger is appended to the migration and handed to the same invocation under
 piped script fails, so without it a migration that aborts on purpose — 006
 refuses to run when a row it would delete still has dependents — reports success
 to the shell. `006` also sets `\set ON_ERROR_STOP on` in the file itself so it
-cannot be defeated by the way it is invoked; `001`-`005` predate that habit.
+cannot be defeated by the way it is invoked; `001`-`005` predate that habit. A
+migration from `FIRST_TARGET_MIGRATION` on (`scripts/sql-gate/targets.mjs`) is
+read by the SQL gate, which parses it as SQL and so refuses a psql
+meta-command: it leaves the flag to `db:migrate`.
 
 Applying one file by hand still works and is sometimes what you want — a long
 migration you are watching, or one you are stepping through:

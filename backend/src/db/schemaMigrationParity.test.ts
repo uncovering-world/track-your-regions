@@ -489,6 +489,8 @@ describe('the curation log accepts every action a curator endpoint writes', () =
     // A list line moved from the place that held it to the place it names
     // (#2527), on all three places' histories.
     'part_replaced',
+    // A curator's answer to a list of a place's dates a run held back (#2649).
+    'held_period_answered',
   ];
   const quoted = ACTIONS.map(action => `'${action}'`).join(', ');
   const actionCheck = `CHECK (action IN (${quoted}))`;
@@ -508,7 +510,16 @@ describe('the curation log accepts every action a curator endpoint writes', () =
   });
 
   it('the newest action migration is not defeated by how it is invoked', () => {
-    expect(publishMigrationLines).toMatch(/^\\set ON_ERROR_STOP on$/m);
+    // A migration the SQL gate reads (scripts/sql-gate/targets.mjs) is parsed as SQL, so it holds no
+    // psql meta-command and stops on an error by the flag db:migrate applies every file under; an
+    // older one sets the flag itself (db/migrations/README.md).
+    const firstTarget = Number(/FIRST_TARGET_MIGRATION = (\d+)/.exec(readFileSync(repoFile('scripts', 'sql-gate', 'targets.mjs'), 'utf8'))?.[1]);
+    if (Number.parseInt(actionMigrationFile, 10) >= firstTarget) {
+      expect(publishMigrationLines).not.toMatch(/^\\/m);
+      expect(readFileSync(repoFile('scripts', 'db-migrate.sh'), 'utf8')).toContain('-v ON_ERROR_STOP=1');
+    } else {
+      expect(publishMigrationLines).toMatch(/^\\set ON_ERROR_STOP on$/m);
+    }
   });
 
   it('the newest action migration re-adds the constraint it drops, so either file may run first', () => {
