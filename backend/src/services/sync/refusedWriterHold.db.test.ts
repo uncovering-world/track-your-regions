@@ -86,8 +86,8 @@ async function given(memberships: { publicArt: [string, string]; monuments: [str
   );
   for (const source of [art.id, mon.id]) {
     logs[source] = (await pool.query<{ id: number }>(
-      `INSERT INTO experience_sync_logs (source_id, status, started_at, is_dry_run)
-       VALUES ($1, 'running', NOW(), FALSE) RETURNING id`, [source],
+      `INSERT INTO experience_sync_logs (source_id, status, started_at, mode)
+       VALUES ($1, 'running', NOW(), 'live') RETURNING id`, [source],
     )).rows[0].id;
   }
 }

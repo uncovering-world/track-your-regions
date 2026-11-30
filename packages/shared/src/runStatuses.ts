@@ -10,11 +10,19 @@
  */
 
 /**
- * How a sync run ended — what closes its log row, and what
- * `experience_sources.last_sync_status` records for the source.
+ * How a sync run ended — what closes its log row; a source's last live run
+ * that closed is what the admin panel says it last did.
  */
 export const CLOSED_SYNC_STATUSES = ['success', 'partial', 'failed', 'cancelled'] as const;
 export type ClosedSyncStatus = (typeof CLOSED_SYNC_STATUSES)[number];
+
+/**
+ * `experience_sync_logs.mode`: whether a run wrote the catalogue, or only
+ * recorded the changeset it would have written. A preview is never a source's
+ * last run.
+ */
+export const SYNC_RUN_MODES = ['live', 'preview'] as const;
+export type SyncRunMode = (typeof SYNC_RUN_MODES)[number];
 
 /** `experience_sync_logs.status`: a run in flight, then how it ended. */
 export const SYNC_LOG_STATUSES = ['running', ...CLOSED_SYNC_STATUSES] as const;

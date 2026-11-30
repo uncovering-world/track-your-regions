@@ -78,8 +78,8 @@ async function place(id: number, qid: string, name: string, memberships: [Source
       [id, source.kind_id, source.id, qid, admission],
     );
     logs[source.id] ??= (await pool.query<{ id: number }>(
-      `INSERT INTO experience_sync_logs (source_id, status, started_at, is_dry_run)
-       VALUES ($1, 'running', NOW(), FALSE) RETURNING id`, [source.id],
+      `INSERT INTO experience_sync_logs (source_id, status, started_at, mode)
+       VALUES ($1, 'running', NOW(), 'live') RETURNING id`, [source.id],
     )).rows[0].id;
   }
 }

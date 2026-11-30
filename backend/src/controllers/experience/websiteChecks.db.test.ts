@@ -25,8 +25,8 @@ async function clear(): Promise<void> {
 /** A run of `source` that recorded `fields` for the place, and its log's id. */
 async function changeSet(source: number, fields: object[], { dryRun = false, changeType = 'updated' } = {}): Promise<number> {
   const log = await pool.query<{ id: number }>(
-    `INSERT INTO experience_sync_logs (source_id, status, completed_at, is_dry_run) VALUES ($1, 'success', NOW(), $2) RETURNING id`,
-    [source, dryRun],
+    `INSERT INTO experience_sync_logs (source_id, status, completed_at, mode) VALUES ($1, 'success', NOW(), $2) RETURNING id`,
+    [source, dryRun ? 'preview' : 'live'],
   );
   const logId = log.rows[0].id;
   syncLogs.push(logId);

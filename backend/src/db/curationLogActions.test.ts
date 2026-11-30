@@ -30,8 +30,8 @@ import { AUTH_PROVIDERS, USER_ROLES, type AuthProvider, type UserRole } from '@t
 import { MAPS_APPS, type MapsApp } from '@tyr/shared/preferences';
 import { IDENTIFIER_SCHEMES, IDENTIFIER_VERDICTS, type IdentifierScheme, type IdentifierVerdict } from '@tyr/shared/identifiers';
 import {
-  CLOSED_SYNC_STATUSES, IMPORT_RUN_STATUSES, MATCH_STATUSES, SYNC_LOG_STATUSES,
-  type ClosedSyncStatus, type ImportRunStatus, type MatchStatus, type SyncLogStatus,
+  CLOSED_SYNC_STATUSES, IMPORT_RUN_STATUSES, MATCH_STATUSES, SYNC_LOG_STATUSES, SYNC_RUN_MODES,
+  type ClosedSyncStatus, type ImportRunStatus, type MatchStatus, type SyncLogStatus, type SyncRunMode,
 } from '@tyr/shared/runStatuses';
 import {
   ADMISSIONS, CURATION_MOVES, CURATION_STATES, EXISTENCES, SOURCE_MEMBERSHIPS,
@@ -65,14 +65,15 @@ describe('the vocabularies both sides import', () => {
     for (const action of POINT_VERDICT_ACTIONS) expect(CURATION_LOG_ACTIONS).toContain(action);
   });
 
-  it('name exactly the statuses a run, its source, an import and a match may carry (#794)', () => {
+  it('name exactly the statuses and modes a run, an import and a match may carry (#794)', () => {
     expectTypeOf<SyncLogStatus>().toEqualTypeOf<CheckValue<'experience_sync_logs', 'status'>>();
-    expectTypeOf<ClosedSyncStatus>().toEqualTypeOf<CheckValue<'experience_sources', 'last_sync_status'>>();
+    expectTypeOf<SyncRunMode>().toEqualTypeOf<CheckValue<'experience_sync_logs', 'mode'>>();
     expectTypeOf<ClosedSyncStatus>().toEqualTypeOf<Exclude<SyncLogStatus, 'running'>>();
     expectTypeOf<ImportRunStatus>().toEqualTypeOf<CheckValue<'import_runs', 'status'>>();
     expectTypeOf<MatchStatus>().toEqualTypeOf<CheckValue<'region_import_state', 'match_status'>>();
     expect([...SYNC_LOG_STATUSES]).toEqual([...CHECK_VALUES.experience_sync_logs.status]);
-    expect([...CLOSED_SYNC_STATUSES]).toEqual([...CHECK_VALUES.experience_sources.last_sync_status]);
+    expect([...SYNC_RUN_MODES]).toEqual([...CHECK_VALUES.experience_sync_logs.mode]);
+    expect([...CLOSED_SYNC_STATUSES]).toEqual(SYNC_LOG_STATUSES.filter((status) => status !== 'running'));
     expect([...IMPORT_RUN_STATUSES]).toEqual([...CHECK_VALUES.import_runs.status]);
     expect([...MATCH_STATUSES]).toEqual([...CHECK_VALUES.region_import_state.match_status]);
   });

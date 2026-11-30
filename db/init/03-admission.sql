@@ -1,0 +1,112 @@
+-- Admission (#2650, ADR-0225, ADR-0227): what admitted a membership into its kind. A run's rule
+-- reads a place and admits or refuses it; what it read is kept on the membership's record
+-- (record_rule_reads), with the tier that admitted it (source_records.tier). The bars a place
+-- kind's run measured on its pool are the run's own (experience_sync_pools, experience_sync_bars),
+-- and whether a run wrote anything at all is its mode (experience_sync_logs.mode). The tables are
+-- created empty and filled by the runs (docs/tech/model-transition.md rule 3).
+
+-- The tier of a kind that admitted, or refused, the membership (ADR-0048, ADR-0171, ADR-0178):
+-- world, by the kind's bars over its whole pool; surroundings, by the neighbourhood of a place
+-- the world tier holds. Aqua Claudia is in Archaeology's world tier; a chapel admitted because it
+-- stands among the famous churches of its town is in the surroundings tier. NULL on a kind with no
+-- tiers: World Heritage Sites (the List is the kind) and Art Museums (by the works they hold), and
+-- on a membership no run has judged yet: a curator's, put into a kind from the place's card, which
+-- the readers count with the world tier until the kind's next run writes its tier. Written by the
+-- run's upsert (services/sync/experienceUpsert.ts) from the record its rule judged.
+ALTER TABLE source_records ADD COLUMN IF NOT EXISTS tier varchar(12);
+ALTER TABLE source_records DROP CONSTRAINT IF EXISTS source_records_tier_check;
+ALTER TABLE source_records ADD CONSTRAINT source_records_tier_check CHECK (tier IN ('world', 'surroundings'));
+
+-- Whether a run wrote the catalogue (live) or only recorded the changeset it would have written
+-- (preview). A preview names no place as placed, moves no admission and is never "the last run"
+-- of its source. Written by the run's log (services/sync/syncUtils.ts createSyncLog) when it opens.
+ALTER TABLE experience_sync_logs ADD COLUMN IF NOT EXISTS mode varchar(8) NOT NULL DEFAULT 'live';
+ALTER TABLE experience_sync_logs DROP CONSTRAINT IF EXISTS experience_sync_logs_mode_check;
+ALTER TABLE experience_sync_logs ADD CONSTRAINT experience_sync_logs_mode_check CHECK (mode IN ('live', 'preview'));
+-- A source's last live run, the one the admin panel says it last ran: the newest by id.
+CREATE INDEX IF NOT EXISTS idx_experience_sync_logs_source_live
+    ON experience_sync_logs (source_id, id DESC) WHERE mode = 'live';
+
+-- What a kind's rule read of the place when its run last judged the membership: one row per
+-- record, written whole on every pass, so what a run cannot read is gone with the run that read it
+-- (ADR-0175 decision 6 keeps a signal the run cannot read through membership_fame and the bars,
+-- never through this row). Bookkeeping a curator's card and the Catalogue Checks read, never a
+-- reader's filter. Writer: services/sync/ruleReads.ts, called by the run's upsert in the place's
+-- transaction; no curator writes it. Readers: controllers/admin/dataAssertions/objectAssertions.ts
+-- (what an admitted row is typed as) and services/sync/publicArt/monumentCategories.ts (the
+-- categories a monument was admitted by, kept while a run cannot read them).
+CREATE TABLE IF NOT EXISTS record_rule_reads (
+    record_id integer CONSTRAINT record_rule_reads_pkey PRIMARY KEY
+        CONSTRAINT record_rule_reads_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
+    -- The classes the rule read (P31 through the subset's closure), each a Wikidata item: Cologne
+    -- Cathedral in Places of worship holds the item of 'cathedral', never a label.
+    wikidata_classes text[] NOT NULL DEFAULT '{}'
+        CONSTRAINT record_rule_reads_wikidata_classes_check CHECK (array_position(wikidata_classes, NULL) IS NULL
+            AND array_to_string(wikidata_classes, ',') ~ '^(Q[1-9][0-9]*(,Q[1-9][0-9]*)*)?$'),
+    -- What English Wikipedia files the article under, where a rule read it as a second vote
+    -- (ADR-0060 decision 3): the British Museum is in 'Archaeological museums in London'.
+    wikipedia_categories text[] NOT NULL DEFAULT '{}',
+    -- Archaeology's reading of a museum: archaeological, a department of a larger museum, or none
+    -- of its own and held for a famous find (ADR-0103).
+    archaeology_nature varchar(14)
+        CONSTRAINT record_rule_reads_archaeology_nature_check CHECK (archaeology_nature IN ('archaeological', 'department', 'find')),
+    -- How many works the run placed in the venue, and their summed Wikipedia editions (ADR-0023).
+    artwork_count integer CONSTRAINT record_rule_reads_artwork_count_check CHECK (artwork_count >= 0),
+    total_artwork_sitelinks integer CONSTRAINT record_rule_reads_total_artwork_sitelinks_check CHECK (total_artwork_sitelinks >= 0),
+    -- Whether an artwork class answered Public art's and Monuments & memorials' rule: the Rock
+    -- Garden of Chandigarh answered yes. NULL where the kind asks no such question.
+    answered_artwork boolean,
+    -- The one item the rule admitted the membership for, where the place's own fame did not carry
+    -- it (ADR-0023, ADR-0225 decision 13): Delphi's Archaeology museum for the Charioteer of Delphi
+    -- (Q1230882), the Louvre for the Mona Lisa. An item and its label as read, never a work's row.
+    admitted_for_item varchar(16)
+        CONSTRAINT record_rule_reads_admitted_for_item_check CHECK (admitted_for_item ~ '^Q[1-9][0-9]*$'),
+    admitted_for_label text,
+    read_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT record_rule_reads_admitted_for_pair CHECK ((admitted_for_item IS NULL) = (admitted_for_label IS NULL))
+);
+
+-- The pool a place kind's run measured its bars on (ADR-0175 decisions 1 and 5): how many
+-- candidates the kind's admission pool held, and the readership year the readers' bars were read
+-- over, from its first month to its last. A run that read no year keeps the readers' bars of the
+-- source's last live run that read one and names it (decision 6). Writer:
+-- services/sync/places/worldMemory.ts, when the run's world tier opens; nothing else. Readers:
+-- services/sync/places/worldMemory.ts (the kept readers' bars), controllers/experience/kindRule.ts
+-- (the rule behind a card's i) and controllers/admin/catalogueCoverage/reportQueries.ts (the
+-- coverage report's editions line).
+CREATE TABLE IF NOT EXISTS experience_sync_pools (
+    sync_log_id integer NOT NULL
+        CONSTRAINT experience_sync_pools_sync_log_id_fkey REFERENCES experience_sync_logs(id) ON DELETE CASCADE,
+    tier varchar(12) NOT NULL CONSTRAINT experience_sync_pools_tier_check CHECK (tier IN ('world', 'surroundings')),
+    pool_size integer NOT NULL CONSTRAINT experience_sync_pools_pool_size_check CHECK (pool_size >= 0),
+    -- The first and last month of the readership year, each its first day: 2025-11-01 and
+    -- 2026-10-01 for the year run 1054 read. NULL where no year was read and none kept.
+    readers_from date,
+    readers_until date,
+    readers_kept_from_sync_log_id integer
+        CONSTRAINT experience_sync_pools_readers_kept_from_fkey REFERENCES experience_sync_logs(id) ON DELETE SET NULL,
+    CONSTRAINT experience_sync_pools_pkey PRIMARY KEY (sync_log_id, tier),
+    CONSTRAINT experience_sync_pools_readers_window CHECK ((readers_from IS NULL) = (readers_until IS NULL)
+        AND (readers_from IS NULL OR (extract(day FROM readers_from) = 1 AND extract(day FROM readers_until) = 1
+                                      AND readers_until >= readers_from)))
+);
+
+-- The bars a place kind's run measured on its pool (ADR-0175 decisions 1 and 5): a kind's line
+-- is the bar of its last live, closed run that read the pool. Places of worship's run 1054 entered
+-- a place at 16 Wikipedia editions, 48,299 readers a year, or 10,351 readers where a guide uses
+-- it. Each is the bar a place enters by; a held place stays at the register's stay share of it.
+-- Writer: services/sync/places/worldMemory.ts, with the bars' pool; nothing else. Readers: the
+-- pool's, services/sync/places/worldMemory.ts, controllers/experience/kindRule.ts and
+-- controllers/admin/catalogueCoverage/reportQueries.ts.
+CREATE TABLE IF NOT EXISTS experience_sync_bars (
+    sync_log_id integer NOT NULL,
+    tier varchar(12) NOT NULL,
+    -- editions: Wikipedia editions; readers: readers a year; guided_readers: readers a year of a
+    -- place a travel guide uses, or Atlas Obscura lists.
+    signal varchar(16) NOT NULL
+        CONSTRAINT experience_sync_bars_signal_check CHECK (signal IN ('editions', 'readers', 'guided_readers')),
+    value real NOT NULL CONSTRAINT experience_sync_bars_value_check CHECK (value >= 0),
+    CONSTRAINT experience_sync_bars_pkey PRIMARY KEY (sync_log_id, tier, signal),
+    CONSTRAINT experience_sync_bars_pool_fkey FOREIGN KEY (sync_log_id, tier)
+        REFERENCES experience_sync_pools (sync_log_id, tier) ON DELETE CASCADE
+);

@@ -2706,9 +2706,6 @@ CREATE TABLE IF NOT EXISTS experience_sources (
     api_endpoint VARCHAR(1000),
     api_config JSONB,
     is_active BOOLEAN DEFAULT true,
-    last_sync_at TIMESTAMPTZ,
-    last_sync_status VARCHAR(50) CHECK (last_sync_status IN ('success', 'partial', 'failed', 'cancelled')),
-    last_sync_error TEXT,
     display_priority INTEGER NOT NULL DEFAULT 100,
     kind_id INTEGER REFERENCES experience_kinds(id),
     created_at TIMESTAMPTZ DEFAULT NOW(),
@@ -2729,7 +2726,6 @@ ALTER TABLE experience_sources ADD COLUMN IF NOT EXISTS id_scheme VARCHAR(20) NO
     CHECK (id_scheme IN ('whc-site', 'whc-component', 'wikidata', 'wikidata-statement', 'curator'));
 COMMENT ON COLUMN experience_sources.id_scheme IS 'The shape of the ids this source knows a place by (ADR-0198), declared once in @tyr/shared/identifiers (SOURCE_ID_SCHEMES): whc-site, a World Heritage property''s number (383); whc-component, a component''s reference (383bis-001); wikidata, an item (Q42); wikidata-statement, a statement''s id; curator, a curator''s own key (curator-<user>-<n>). A record in a whole fits its source''s scheme or the curator''s (source_record_fits_scheme).';
 COMMENT ON COLUMN experience_sources.api_config IS 'Source-specific API configuration (pagination, auth, etc.)';
-COMMENT ON COLUMN experience_sources.last_sync_status IS 'How the source''s last sync ended: success, partial, failed or cancelled (CHECK; @tyr/shared/runStatuses)';
 COMMENT ON COLUMN experience_sources.display_priority IS 'Display order in experience list (lower = shown first)';
 
 ALTER TABLE experience_sources ADD COLUMN IF NOT EXISTS new_badge_days INTEGER NOT NULL DEFAULT 30;
@@ -3023,7 +3019,6 @@ CREATE INDEX IF NOT EXISTS idx_experience_sync_logs_status ON experience_sync_lo
 ALTER TABLE experience_sync_logs ADD COLUMN IF NOT EXISTS total_unchanged INTEGER DEFAULT 0;
 ALTER TABLE experience_sync_logs ADD COLUMN IF NOT EXISTS total_missing INTEGER DEFAULT 0;
 ALTER TABLE experience_sync_logs ADD COLUMN IF NOT EXISTS total_curated_conflicts INTEGER DEFAULT 0;
-ALTER TABLE experience_sync_logs ADD COLUMN IF NOT EXISTS is_dry_run BOOLEAN NOT NULL DEFAULT FALSE;
 ALTER TABLE experience_sync_logs ADD COLUMN IF NOT EXISTS detection_skipped_reason TEXT;
 ALTER TABLE experience_sync_logs ADD COLUMN IF NOT EXISTS component_items JSONB;
 COMMENT ON COLUMN experience_sync_logs.component_items IS 'A World Heritage run''s account of its components'' Wikidata items (#1269), in the shape of ComponentItems (backend/src/api/responses/admin.ts). NULL for every other source, for a preview, and for a run that counted no component.';
@@ -3035,17 +3030,10 @@ ALTER TABLE experience_sync_logs ADD COLUMN IF NOT EXISTS admission_sweep_skippe
 COMMENT ON COLUMN experience_sync_logs.total_updated IS 'Rows whose fields actually changed. Runs before migration 009 counted every row that passed through ON CONFLICT, changed or not — the two are not comparable.';
 COMMENT ON COLUMN experience_sync_logs.total_unchanged IS 'Rows the run wrote nothing to. Two kinds: ones that turned out identical, and ones the run proposed a change to and was refused - a curated_fields claim (each claimed field counted again in total_curated_conflicts) or the source''s gate holding a row a reader can already see (the row counted in total_held too). Counted here, never stored per object.';
 COMMENT ON COLUMN experience_sync_logs.total_held IS 'Rows a reader can already see on which the source''s gate kept a proposed change out, so a verdict is waiting on each (#523). Counted beside the row''s own bucket: in total_unchanged where nothing was written, in total_updated where something passed the gate beside the hold (a date filled where the place held none, #1719), so a gated run stops reading as one that touched nothing - run 68 held all 1272 UNESCO sites and reported unchanged 1272 - and a held question never reads as an update. Decided per row by the predicate that files the changeset row as held, so it equals the number of held rows the run recorded; migration 038 filled it from those rows for the runs that predate the column. A row the gate wrote pending is created, not held.';
-COMMENT ON COLUMN experience_sync_logs.is_dry_run IS 'TRUE for preview runs: the changeset was computed but experiences were not written. Excluded from every "latest run" query.';
 COMMENT ON COLUMN experience_sync_logs.total_filtered IS 'Entities the run read and could not hold: one the source offered that is not of the kind this source fills (a Wikidata collection with no physical address answering a museum query), or a record the source lists with nothing the run can place (a World Heritage site sent with no point and no component, #1814). Not errors: nothing failed, and the run stays successful.';
 COMMENT ON COLUMN experience_sync_logs.detection_skipped_reason IS 'Why missing-object detection did not run: ranked source, force run, cancelled, errors, or coverage below the floor. Every value missingDetectionSkipReason() produces lands here.';
 COMMENT ON COLUMN experience_sync_logs.withdrawal_skipped_reason IS 'Why this run marked none of the works its museums stopped holding: works coverage below the floor (ADR-0044). Every value worksCoverageSkipReason() produces lands here, and a run carrying one is partial, never success. NULL where withdrawals were applied, and on every run of a source whose contents need no floor: points are paired per object, not measured per pool.';
 COMMENT ON COLUMN experience_sync_logs.admission_sweep_skipped_reason IS 'Why this run''s admission sweep delisted nothing the run''s own rule would have (ADR-0024): cancelled, errors, nothing admitted, or an admitted set below half the previous one. NULL when the sweep ran, when the source does not recompute membership, or on runs from before the column (#751).';
-
--- What a place run admitted its world tier by (ADR-0175 decision 6, #2253):
--- the next run that reads no readership year admits by the readers' bars of
--- the last run that read one.
-ALTER TABLE experience_sync_logs ADD COLUMN IF NOT EXISTS world_bars JSONB;
-COMMENT ON COLUMN experience_sync_logs.world_bars IS 'The world bars a place kind''s run admitted by (ADR-0175): editions, readers, guidedReaders and pool, the readership year the readers'' bars were read over (year), and keptFrom, the sync log whose readers'' bars a run without a year kept (decision 6). Shaped as WorldBars (backend/src/services/sync/places/worldBars.ts). NULL for every other source, and for a run that read no pool.';
 
 -- The dump date of each copy a run read, written as it starts (#2415): two runs
 -- compared main against a branch stand on the same inputs, and a swap between
@@ -3152,17 +3140,16 @@ CREATE INDEX IF NOT EXISTS idx_experiences_membership ON experiences(source_memb
 -- memberships: a card in each list, a pin in each colour, one visit seen
 -- through both.
 --
--- What each half carries. The badge and the gate state are decided here, per
--- membership: the badge is the world tier of a kind (decision 5), and a kind
--- fed by a gated source holds the gated members per member (decision 7).
+-- What each half carries. The gate state is decided here, per membership: a
+-- kind fed by a gated source holds the gated members per member (decision 7).
 --
 --   place       name, description, location, boundary, picture, tags,
 --               what a source observes about the row (missing_since,
 --               source_membership), when it stood (its periods), the visit
 --   membership  kind, source and the id the source knows the place by
 --               (external_id), the type within the kind, whether the source
---               still lists the place, admission and its reason, admitted_for,
---               is_iconic, the curator's pins on those, curation_state,
+--               still lists the place, admission and its reason, the tier
+--               that admitted it, the curator's pins on those, curation_state,
 --               published_at, pending_change_sync_log_id
 --
 -- A place belongs to no source and no kind (ADR-0084): a run finds its places
@@ -3227,8 +3214,6 @@ CREATE TABLE IF NOT EXISTS source_records (
     admission_question_reason TEXT,
     admission_questioned_at TIMESTAMPTZ,
     admission_question_sync_log_id INTEGER REFERENCES experience_sync_logs(id) ON DELETE SET NULL,
-    admitted_for JSONB,
-    is_iconic BOOLEAN NOT NULL DEFAULT FALSE,
     curated_fields JSONB NOT NULL DEFAULT '[]'::jsonb,
     curation_state VARCHAR(10) NOT NULL DEFAULT 'auto' CHECK (curation_state IN ('pending', 'auto', 'verified')),
     published_at TIMESTAMPTZ,
@@ -3299,7 +3284,7 @@ ALTER TABLE source_records ADD COLUMN IF NOT EXISTS wikidata_items TEXT[];
 -- db/migrations/178-a-kind-keeps-its-own-facts.sql for a database whose places
 -- still hold them.
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS facts JSONB NOT NULL DEFAULT '{}'::jsonb;
-COMMENT ON COLUMN source_records.facts IS 'The kind''s own facts about the place (year, creators, wikidataClasses, artworkCount, admissionNote, the tier that admitted the row where it is the surroundings one, ...), written by the source''s run every pass; no reader is shown them. No other kind''s run writes them, and a refused membership keeps its own (ADR-0153, ADR-0154, ADR-0171, ADR-0178, #1775, #2178). A World Heritage Site''s inscription is in tables of its own (db/init/10-world-heritage.sql, #2648).';
+COMMENT ON COLUMN source_records.facts IS 'The kind''s own facts about the place (a monument''s year and creators, and the run''s admissionNote), written by the source''s run every pass; no reader is shown them. No other kind''s run writes them, and a refused membership keeps its own (ADR-0153, ADR-0154, #1775). What the kind''s rule read is in record_rule_reads and the tier that admitted it in source_records.tier (db/init/03-admission.sql, #2650). A World Heritage Site''s inscription is in tables of its own (db/init/10-world-heritage.sql, #2648).';
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_pin_verdict VARCHAR(10);
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_pin_reason TEXT;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_question_verdict VARCHAR(10);
@@ -3373,9 +3358,7 @@ COMMENT ON COLUMN source_records.admission_question_verdict IS 'What a run said 
 COMMENT ON COLUMN source_records.admission_question_reason IS 'The asking run''s reason for a refusal; NULL for an admission (#1367).';
 COMMENT ON COLUMN source_records.admission_questioned_at IS 'When a run first asked the open question about this row''s pin (#1367); a later run that asks the same keeps it, one that agrees again clears it.';
 COMMENT ON COLUMN source_records.admission_question_sync_log_id IS 'The run that last asked about this row''s pin (#1367).';
-COMMENT ON COLUMN source_records.admitted_for IS 'The work whose fame qualified a museum for the works-first source ({qid, label}, ADR-0023): the reason this membership exists. The run''s own bookkeeping, never proposed to a curator (#571).';
-COMMENT ON COLUMN source_records.is_iconic IS 'The must-see badge, the world tier of this kind (ADR-0045 decision 5): set by a source whose admission rule is a fame line, cleared with a refusal, pinned by a curator in curated_fields. The membership''s, not the place''s: a place admitted to a second kind carries that kind''s badge on that kind''s terms.';
-COMMENT ON COLUMN source_records.curated_fields IS 'Field names a curator has pinned on this record -- admission (a confirmed or overridden refusal), is_iconic, type, on a record of World Heritage components wikidata_items (a confirmed item, ADR-0200), and on a World Heritage record heritage.criteria, heritage.area and heritage.danger (a corrected fact, #2648) -- in the shape of experiences.curated_fields. A pinned field is skipped by every run.';
+COMMENT ON COLUMN source_records.curated_fields IS 'Field names a curator has pinned on this record -- admission (a confirmed or overridden refusal), type, on a record of World Heritage components wikidata_items (a confirmed item, ADR-0200), and on a World Heritage record heritage.criteria, heritage.area and heritage.danger (a corrected fact, #2648) -- in the shape of experiences.curated_fields. A pinned field is skipped by every run.';
 COMMENT ON COLUMN source_records.curation_state IS 'pending = arrived from a gated source and nobody has passed it; auto = published unread; verified = a curator passed what is live now. No reader-facing read may offer a place none of whose memberships has passed (ADR-0025; per member since ADR-0045 decision 7). On a part''s record in its whole, whether a curator has read the part (ADR-0213).';
 COMMENT ON COLUMN source_records.published_at IS 'When this membership became visible. NULL while pending and for every row that predates the gate. What the "New" chip counts from (#529): a gated row is found months before a reader can see it, so the run that found it is the wrong clock.';
 COMMENT ON COLUMN source_records.pending_change_sync_log_id IS 'The run of this membership''s source whose content proposal for the place is held while a reader can see it. NULL when nothing is held. Contents need no equivalent -- a content row is held by being written pending rather than withheld.';
@@ -3389,7 +3372,6 @@ CREATE INDEX IF NOT EXISTS idx_source_records_pending ON source_records(experien
 CREATE INDEX IF NOT EXISTS idx_source_records_unread_parts ON source_records(experience_id)
   WHERE source_id = 10 AND whole_id IS NOT NULL AND curation_state = 'pending';
 CREATE INDEX IF NOT EXISTS idx_source_records_held ON source_records(experience_id) WHERE pending_change_sync_log_id IS NOT NULL;
-CREATE INDEX IF NOT EXISTS idx_source_records_iconic ON source_records(kind_id) WHERE is_iconic;
 CREATE INDEX IF NOT EXISTS idx_source_records_label ON source_records(reported_label);
 CREATE INDEX IF NOT EXISTS idx_source_records_missing ON source_records(source_id) WHERE missing_since IS NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_source_records_first_seen ON source_records(first_seen_sync_log_id);
@@ -3600,7 +3582,7 @@ BEGIN
     SELECT p.sync_log_id INTO prev_run
       FROM experience_sync_changes p
       JOIN experience_sync_logs pl ON pl.id = p.sync_log_id
-     WHERE p.experience_id = place AND pl.source_id = source AND NOT pl.is_dry_run
+     WHERE p.experience_id = place AND pl.source_id = source AND pl.mode = 'live'
        AND p.sync_log_id < run
      ORDER BY p.sync_log_id DESC
      LIMIT 1;
@@ -3625,7 +3607,7 @@ CREATE OR REPLACE FUNCTION stamp_first_asked() RETURNS trigger
 LANGUAGE plpgsql AS $$
 DECLARE
   source integer;
-  dry boolean;
+  run_mode varchar;
   held jsonb;
   claimed jsonb;
 BEGIN
@@ -3634,8 +3616,8 @@ BEGIN
      AND NOT EXISTS (SELECT 1 FROM proposal_entries(NEW.changed_fields, NEW.contents, 'curatedConflict')) THEN
     RETURN NEW;
   END IF;
-  SELECT l.source_id, l.is_dry_run INTO source, dry FROM experience_sync_logs l WHERE l.id = NEW.sync_log_id;
-  IF dry THEN source := NULL; END IF;
+  SELECT l.source_id, l.mode INTO source, run_mode FROM experience_sync_logs l WHERE l.id = NEW.sync_log_id;
+  IF run_mode = 'preview' THEN source := NULL; END IF;
   held := first_asked_runs(NEW.experience_id, source, NEW.sync_log_id, NEW.changed_fields, NEW.contents, 'held');
   claimed := first_asked_runs(NEW.experience_id, source, NEW.sync_log_id, NEW.changed_fields, NEW.contents, 'curatedConflict');
   NEW.first_asked := NULLIF(jsonb_strip_nulls(jsonb_build_object('held', held, 'curatedConflict', claimed)), '{}'::jsonb);
@@ -8456,8 +8438,6 @@ ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_decided_at timesta
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_decided_by integer;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_evidence jsonb;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_pin_evidence jsonb;
-ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admitted_for_item character varying(20);
-ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admitted_for_label text;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS part_role character varying(10);
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS refused_at timestamp with time zone;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS refused_by integer;
@@ -8466,7 +8446,6 @@ ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_makers jsonb;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_region_codes character(3)[];
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_region_items character varying(20)[];
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_region_labels text[];
-ALTER TABLE source_records ADD COLUMN IF NOT EXISTS tier character varying(12);
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS visitor_finds character varying(10) DEFAULT 'unknown'::character varying NOT NULL;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS visitor_finds_decided_at timestamp with time zone;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS visitor_finds_decided_by integer;
@@ -8632,14 +8611,8 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_access_since_ok' AND conrelid = 'experiences'::regclass) THEN
     ALTER TABLE experiences ADD CONSTRAINT experiences_access_since_ok CHECK ((approx_date_ok(access_from_year, access_from_month, access_from_day, (access_from_span)::text, access_from_circa) AND ((access_from_span IS NULL) OR (access_from_span IN ('decade', 'century', 'millennium'))) AND (((access)::text <> 'open'::text) OR (access_from_year IS NULL))));
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'source_records_tier_check' AND conrelid = 'source_records'::regclass) THEN
-    ALTER TABLE source_records ADD CONSTRAINT source_records_tier_check CHECK ((tier IN ('world', 'surroundings', 'regional')));
-  END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'source_records_refusal_pair' AND conrelid = 'source_records'::regclass) THEN
     ALTER TABLE source_records ADD CONSTRAINT source_records_refusal_pair CHECK (((refused_by IS NULL) OR (refused_at IS NOT NULL)));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'source_records_admitted_for_item_check' AND conrelid = 'source_records'::regclass) THEN
-    ALTER TABLE source_records ADD CONSTRAINT source_records_admitted_for_item_check CHECK (((admitted_for_item)::text ~ '^Q[1-9][0-9]*$'::text));
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'source_records_part_role_check' AND conrelid = 'source_records'::regclass) THEN
     ALTER TABLE source_records ADD CONSTRAINT source_records_part_role_check CHECK ((part_role IN ('part', 'copy', 'section')));
@@ -8908,26 +8881,6 @@ CREATE TABLE IF NOT EXISTS region_changes (
 CREATE INDEX IF NOT EXISTS idx_region_changes_region ON region_changes (region_id) WHERE region_id IS NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_region_changes_view ON region_changes (world_view_id, decided_at DESC);
 
--- The bars a run measured on each kind's pool (ADR-0175 decisions 1 and 5), in place
--- of world_bars jsonb: a kind's line is the bar of its last real, closed run that read the
--- pool, and the card shows a membership's figures beside the kind's median.
--- Writer (ADR-0069): the run's admission step, services/sync/admissionStep.ts, at the run's close; nothing else. A platform beside Wikipedia (#2630) enters the key in its own slice.
-CREATE TABLE IF NOT EXISTS experience_sync_bars (
-    sync_log_id  integer NOT NULL CONSTRAINT experience_sync_bars_sync_log_id_fkey REFERENCES experience_sync_logs(id) ON DELETE CASCADE,
-    kind_id      integer NOT NULL CONSTRAINT experience_sync_bars_kind_id_fkey REFERENCES experience_kinds(id),
-    tier         varchar(12) NOT NULL CONSTRAINT experience_sync_bars_tier_check CHECK (tier IN ('world','surroundings')),
-    signal       varchar(10) NOT NULL CONSTRAINT experience_sync_bars_signal_check CHECK (signal IN ('editions','readers','guides')),
-    statistic    varchar(8)  NOT NULL CONSTRAINT experience_sync_bars_statistic_check CHECK (statistic IN ('enter','stay','median')),
-    value        real NOT NULL CONSTRAINT experience_sync_bars_value_check CHECK (value >= 0),
-    -- The readership year the bar was measured on: 2025 for a run of 2026 that read
-    -- the last twelve complete months' dumps. NULL on an editions or guides bar.
-    readers_year smallint CONSTRAINT experience_sync_bars_readers_year_check CHECK (readers_year > 2000),
-    -- A run that had no readership year keeps the bars of an earlier run (ADR-0175 d6) and
-    -- names it, so the admin reads which run's bars admitted.
-    kept_from_sync_log_id integer CONSTRAINT experience_sync_bars_kept_from_sync_log_id_fkey REFERENCES experience_sync_logs(id) ON DELETE SET NULL,
-    CONSTRAINT experience_sync_bars_pkey PRIMARY KEY (sync_log_id, kind_id, tier, signal, statistic)
-);
-
 CREATE TABLE IF NOT EXISTS record_geometries (
     id            serial CONSTRAINT record_geometries_pkey PRIMARY KEY,
     -- The source record whose view this is. Its source owns it (ADR-0146): Archaeology's (5)
@@ -9095,30 +9048,6 @@ CREATE TABLE IF NOT EXISTS experience_subjects (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS experience_subjects_one_line ON experience_subjects (experience_id, item) WHERE item IS NOT NULL;
     -- a subject stands on one line only (Big Vishnu's Garuda moves from Depicts to Commemorates)
-
--- What a Wikidata kind's rule read to admit the membership: its bookkeeping, shown on the
--- card and never a reader's filter. Writer: the Wikidata runs' kind-facts step
--- (services/sync/kindFacts.ts) in the run's transaction; no curator writes it.
-CREATE TABLE IF NOT EXISTS record_rule_reads (
-    record_id               integer CONSTRAINT record_rule_reads_pkey PRIMARY KEY CONSTRAINT record_rule_reads_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
-    -- The classes (P31 through the subset's closure) the rule matched: Cologne Cathedral in
-    -- Places of worship, the item of 'cathedral'.
-    wikidata_classes        text[] NOT NULL DEFAULT '{}',
-    -- English Wikipedia categories a rule read as a second vote (ADR-0060 d3).
-    wikipedia_categories    text[] NOT NULL DEFAULT '{}',
-    -- Archaeology's reading of what the item is ('site' / 'museum' / 'find spot').
-    archaeology_nature      varchar(20),
-    -- Art Museums' works count and their summed sitelinks at the venue (ADR-0023).
-    artwork_count           integer CONSTRAINT record_rule_reads_artwork_count_check CHECK (artwork_count >= 0),
-    total_artwork_sitelinks integer CONSTRAINT record_rule_reads_total_artwork_sitelinks_check CHECK (total_artwork_sitelinks >= 0),
-    -- Public art's and Monuments & memorials' answer that the item is an artwork, which the
-    -- buildings' veto and the catalogue check read (the Rock Garden of Chandigarh
-    -- answered yes). NULL where the kind asks no such question.
-    answered_artwork        boolean,
-    read_at                 timestamptz NOT NULL DEFAULT now()
-);
--- Each class id is checked by trg_rule_reads_items (every element ~ '^Q[1-9][0-9]*$');
--- a CHECK cannot iterate an array without a function, so the function is the CHECK.
 
 -- experience_dedications is not created: a dedication is a row of experience_subjects.
 
@@ -9436,24 +9365,6 @@ CREATE INDEX IF NOT EXISTS idx_experience_treasure_periods_off_view
 -- The triggers that guard the new tables' own rows
 -- ---------------------------------------------------------------------------
 
--- Each class a kind's rule matched is a Wikidata item: Cologne Cathedral's Places of
--- worship reading holds the item of 'cathedral', never a label. Every element, which a CHECK cannot
--- iterate without a function.
-CREATE OR REPLACE FUNCTION rule_reads_items() RETURNS trigger
-LANGUAGE plpgsql AS $$
-DECLARE
-    bad text;
-BEGIN
-    SELECT c INTO bad FROM unnest(NEW.wikidata_classes) AS c
-     WHERE c IS NULL OR c !~ '^Q[1-9][0-9]*$' LIMIT 1;
-    IF FOUND THEN
-        RAISE EXCEPTION 'record_rule_reads.wikidata_classes of record % holds %, not a Wikidata item', NEW.record_id, bad
-            USING ERRCODE = 'check_violation';
-    END IF;
-    RETURN NEW;
-END;
-$$;
-
 -- Only a held_at relation carries periods: the Gion Matsuri held at Yasaka Shrine in July, a festival
 -- moved to another venue in a given year. Deferred, so a writer may write the relation and its periods
 -- in either order inside one transaction.
@@ -9651,11 +9562,6 @@ BEGIN
   RETURN OLD;
 END;
 $$;
-
-DROP TRIGGER IF EXISTS trg_rule_reads_items ON record_rule_reads;
-CREATE TRIGGER trg_rule_reads_items
-    BEFORE INSERT OR UPDATE OF wikidata_classes ON record_rule_reads
-    FOR EACH ROW EXECUTE FUNCTION rule_reads_items();
 
 DROP TRIGGER IF EXISTS trg_relation_periods_held_at_only ON experience_relation_periods;
 CREATE CONSTRAINT TRIGGER trg_relation_periods_held_at_only
