@@ -853,8 +853,9 @@ offered and passed (`offeredLocationSql`, `publishedContentSql`). Both
 carry the row's id, so a read's crowding check and the region membership's
 join stay inside the index. The membership index carries `stands_today` as
 well (#1719), the standing a list, a count and the map ask beside its terms
-(`membershipShownSql`): without it each of those probes went back to the
-heap: the by-region read of Spain measured 89 ms on the dev catalogue with
+(`membershipShownSql`), and `source_membership`, whether the membership is
+listed, which they ask too (#2649): without them each of those probes went
+back to the heap: the by-region read of Spain measured 89 ms on the dev catalogue with
 the standing asked outside the index, against 47 ms before it was asked
 (`perf:api` p50, #2640). The world's kind pick reads shown memberships
 only (`membershipShownSql`), which is the same pick for every place the read
