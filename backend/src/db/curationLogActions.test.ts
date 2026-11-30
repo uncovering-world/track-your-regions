@@ -38,6 +38,7 @@ import {
   ADMISSIONS, CURATION_MOVES, CURATION_STATES, EXISTENCES, SOURCE_MEMBERSHIPS,
   type Admission, type CurationState, type Existence, type SourceMembership,
 } from '@tyr/shared/lifecycle';
+import { ADMISSION_CODES, type AdmissionCode } from '@tyr/shared/admission';
 import {
   DATE_SPANS, PERIOD_SAYS, PLACE_ENDINGS, type DateSpan, type PeriodSays, type PlaceEnding,
 } from '@tyr/shared/lifetime';
@@ -94,6 +95,13 @@ describe('the vocabularies both sides import', () => {
     }
     expectTypeOf<CurationState>().toEqualTypeOf<CheckValue<'source_records', 'curation_state'>>();
     expect([...ADMISSIONS]).toEqual([...CHECK_VALUES.source_records.admission]);
+  });
+
+  it('name exactly the codes of why the schema allows, on the verdict, the pin and the question (#2650)', () => {
+    for (const column of ['admission_code', 'admission_pin_code', 'admission_question_code'] as const) {
+      expect([...ADMISSION_CODES]).toEqual([...CHECK_VALUES.source_records[column]]);
+    }
+    expectTypeOf<AdmissionCode>().toEqualTypeOf<CheckValue<'source_records', 'admission_code'>>();
     expect([...EXISTENCES]).toEqual([...CHECK_VALUES.experience_locations.existence]);
     expect([...SOURCE_MEMBERSHIPS]).toEqual([...CHECK_VALUES.experiences.source_membership]);
   });

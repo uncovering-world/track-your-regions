@@ -1662,11 +1662,8 @@ export interface SourceRecordsRow {
   external_id: string;
   type: string | null;
   admission: string;
-  admission_reason: string | null;
   admission_pin_verdict: string | null;
-  admission_pin_reason: string | null;
   admission_question_verdict: string | null;
-  admission_question_reason: string | null;
   admission_questioned_at: Date | null;
   admission_question_sync_log_id: number | null;
   curated_fields: unknown;
@@ -1695,8 +1692,6 @@ export interface SourceRecordsRow {
   crowding_pin: string | null;
   admission_decided_at: Date | null;
   admission_decided_by: number | null;
-  admission_evidence: unknown | null;
-  admission_pin_evidence: unknown | null;
   part_role: string | null;
   refused_at: Date | null;
   refused_by: number | null;
@@ -1711,6 +1706,12 @@ export interface SourceRecordsRow {
   visitor_finds_signal: string | null;
   visitor_finds_source_id: number | null;
   tier: string | null;
+  admission_code: string | null;
+  admission_evidence: unknown | null;
+  admission_pin_code: string | null;
+  admission_pin_evidence: unknown | null;
+  admission_question_code: string | null;
+  admission_question_evidence: unknown | null;
   gone: boolean;
 }
 
@@ -2600,6 +2601,9 @@ export const COLUMN_WIDTHS = {
     visitor_finds: 10,
     visitor_finds_signal: 13,
     tier: 12,
+    admission_code: 40,
+    admission_pin_code: 40,
+    admission_question_code: 40,
   },
   treasures: {
     external_id: 255,
@@ -2877,6 +2881,9 @@ export const CHECK_VALUES = {
   },
   source_records: {
     admission: ["admitted", "refused"],
+    admission_code: ["below-world-bars", "admitted-by-a-mark", "kept-as-last-read", "admitted-surroundings", "stays-surroundings", "kept-surroundings-unread", "below-surroundings-cut", "under-surroundings-editions", "under-surroundings-readers", "too-few-neighbours", "needs-a-guide", "no-class", "not-this-kind", "another-kind", "no-kind-yet", "not-built", "not-a-place-to-visit", "no-coordinate", "off-earth", "inside-a-venue", "held-by", "part-of-a-whole", "folded-into", "container-unread", "typed-not-this-kind", "type-not-place", "placed-at-no-venue", "ambiguous-venue", "painting-share", "another-purpose", "nothing-to-judge", "site-not-venue", "kill-list", "not-a-museum-class", "works-unseen", "editorial", "no-row", "natural-history", "not-archaeology-museum", "antiquities-department", "below-line", "held-part", "in-use-today", "living-place", "no-ruin", "retreat-center", "tower-not-worship", "street-art-kind", "street-art-unmarked", "held-work", "named-by-category", "osm-site", "not-in-run", "curator", "no-longer-listed", "nothing-to-see"],
+    admission_pin_code: ["below-world-bars", "admitted-by-a-mark", "kept-as-last-read", "admitted-surroundings", "stays-surroundings", "kept-surroundings-unread", "below-surroundings-cut", "under-surroundings-editions", "under-surroundings-readers", "too-few-neighbours", "needs-a-guide", "no-class", "not-this-kind", "another-kind", "no-kind-yet", "not-built", "not-a-place-to-visit", "no-coordinate", "off-earth", "inside-a-venue", "held-by", "part-of-a-whole", "folded-into", "container-unread", "typed-not-this-kind", "type-not-place", "placed-at-no-venue", "ambiguous-venue", "painting-share", "another-purpose", "nothing-to-judge", "site-not-venue", "kill-list", "not-a-museum-class", "works-unseen", "editorial", "no-row", "natural-history", "not-archaeology-museum", "antiquities-department", "below-line", "held-part", "in-use-today", "living-place", "no-ruin", "retreat-center", "tower-not-worship", "street-art-kind", "street-art-unmarked", "held-work", "named-by-category", "osm-site", "not-in-run", "curator", "no-longer-listed", "nothing-to-see"],
+    admission_question_code: ["below-world-bars", "admitted-by-a-mark", "kept-as-last-read", "admitted-surroundings", "stays-surroundings", "kept-surroundings-unread", "below-surroundings-cut", "under-surroundings-editions", "under-surroundings-readers", "too-few-neighbours", "needs-a-guide", "no-class", "not-this-kind", "another-kind", "no-kind-yet", "not-built", "not-a-place-to-visit", "no-coordinate", "off-earth", "inside-a-venue", "held-by", "part-of-a-whole", "folded-into", "container-unread", "typed-not-this-kind", "type-not-place", "placed-at-no-venue", "ambiguous-venue", "painting-share", "another-purpose", "nothing-to-judge", "site-not-venue", "kill-list", "not-a-museum-class", "works-unseen", "editorial", "no-row", "natural-history", "not-archaeology-museum", "antiquities-department", "below-line", "held-part", "in-use-today", "living-place", "no-ruin", "retreat-center", "tower-not-worship", "street-art-kind", "street-art-unmarked", "held-work", "named-by-category", "osm-site", "not-in-run", "curator", "no-longer-listed", "nothing-to-see"],
     crowding_pin: ["list", "shadow"],
     curation_state: ["pending", "auto", "verified"],
     part_role: ["part", "copy", "section"],

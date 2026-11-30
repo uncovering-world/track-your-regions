@@ -911,8 +911,9 @@ describe('a withdrawn link and a skipped withdrawal have columns in both schema 
  * disagreeing about where the verdict lives.
  */
 describe('a kind and a membership exist in both schema homes', () => {
+  // admission_reason moved with them, and migration 276 dropped it for a code and its figures (#2650).
   const MOVED_COLUMNS = [
-    'admission', 'admission_reason',
+    'admission',
     'curation_state', 'published_at', 'pending_change_sync_log_id',
   ];
   // Kind 3 under the name each file seeds it by: migration 144 renamed it
@@ -990,6 +991,12 @@ describe('a kind and a membership exist in both schema homes', () => {
       expect(dropped, `${column} is not dropped as a clause of its own`).toBe(true);
     });
   }
+
+  it('admission_reason left the place for the membership, and the membership holds a code instead', () => {
+    expect(membershipTable(splitMigration)).toContain(' admission_reason ');
+    expect(membershipTable(schema)).not.toContain(' admission_reason ');
+    expect(experiencesTable(schema)).not.toContain(' admission_reason ');
+  });
 
   it('the migration trims the moved key out of the catch-all proposals too, not only the dotted entries', () => {
     // A card filed before ADR-0039 carries one `metadata` entry whose payloads
