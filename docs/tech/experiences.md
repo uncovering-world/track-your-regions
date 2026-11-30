@@ -501,8 +501,8 @@ kind, the place, and *Wikipedia ↗* to the place's article where it has one, th
 line of what OpenStreetMap says ("OpenStreetMap says it is closed, with no end date."), the question,
 and its answers right under it with the place's website to check: *Is Pergamon Museum closed?*
 [*Yes, closed*] [*No, it is open*] [*Not sure*]; *Is it closed from November to April?* [*Yes*]
-[*Other months…*] [*No, open all year*] [*Not sure*]. *What we read about it, and where* opens a
-table of three columns, *What*, *Says* and *Source*: a closure's opening hours as written, its note
+[*Other months…*] [*No, open all year*] [*Not sure*]. *What we read about it, and where* (`ReadFold`,
+which the admission cards share) opens a table of three columns, *What*, *Says* and *Source*: a closure's opening hours as written, its note
 and its end; a season's open and closed days in words (`timeProposalWords.ts`: "1 May to 31 October,
 Tuesday to Sunday and holidays, 10:00 to 17:30") and its value *As written there*; each row's source
 the object it was read from, *OpenStreetMap ↗*, linked at `openstreetmap.org` and named on hover.
@@ -6145,8 +6145,8 @@ came out of it are one kind. The type vocabulary (`experienceTypes.ts`) offers a
 *Museum* and nothing else, and the review card explains either in the same words.
 `TreasuresInsideChip` is silent for this kind as it is for art museums: a museum's row lists its
 holdings already, so a second "N treasures inside" chip would say it twice. A held museum's question
-is drawn on the review card itself as **The run asks: …**, because a batch answer (#852) can
-dispose of a row without the object ever being opened.
+is drawn on the review card itself, as the claim its question opens with, because a batch answer
+(#852) can dispose of a row without the object ever being opened.
 
 **A museum in two kinds is two rows until #755** (ADR-0058 decision 6). The Louvre is an art museum
 and an archaeology museum and is admitted here on the same terms as anywhere: two rows, two pins,
@@ -8794,6 +8794,37 @@ on a kept-out card, `answerReasonCode` on a kind's row and a refused neighbour):
 refusal never reads as waiting on a run. An admitted membership's code is the question a door
 that alone let it in asks a curator (`admitted-by-a-mark`, `held-work`, `osm-site` and the
 surroundings tier's), written by the run's upsert and read by the card as `admission_whys`.
+
+**The admission cards are fact checks** (#2650, the maintainer's rule of 2026-11-30). An arrival in
+a kind and a refusal are laid out as the closure card is: the place, then the claim in one line with
+its ⓘ, the question, its answers right under it, and *What we read about it, and where* folded below
+them (`ReadFold`, the closure card's fold and table, shared). Aqua Claudia, refused by Archaeology,
+claims "The rule took it out of Archaeology: it is under every bar of the world tier." and asks
+"Should Aqua Claudia be in Archaeology?" over *Keep out* and *Put back ▾*, whose list, headed *Why
+put it back?*, says *Worth a visit, though its figures are low* for `missing-from-rule` on a
+refusal under the bars. A refusal of another code claims its code in words (`RefusalLine`). An
+arrival claims what the door that let it in asks, or, where none did, "The rule lets it in: it is
+over the world tier's bars." where its figures reach a bar (`AdmissionClaim`), above "Is this a
+place of worship?" and *Keep*, *Not a place of worship*, *Turn away ▾* (*Why turn it away?*) and
+*Another kind…*; the object's line, the kind's neighbours and the type follow the fold. A pick only
+chooses and the split button records (#2673). A World Heritage arrival keeps its own table first.
+The fold is the place against its bars (`AdmissionFiguresFold`), read from
+`GET /api/experiences/review/admission-figures/:membershipId` (`admissionFigures.ts`), answered
+only for a membership whose place the caller may be shown: the place's figures as the rule read
+them where its code carries them (`below-world-bars`, `admitted-by-a-mark`), else its fame as last
+measured, its readers and guide's mark only where a reading is dated; the world bars of the run that
+last saw the membership (`last_seen_sync_log_id`, `experience_sync_bars`), none where that run read
+no pool; and, on an arrival, the kind's median over its offered memberships, computed on each read
+(`percentile_cont`; the largest kind, Places of worship, about 8,700 places, is measured in
+`admissionFigures.db.test.ts`). A figure not read, or a bar no run read, is a dash. Each row names its
+source, linked: *Wikipedia* at the item's sitelinks, *Page views* at the article's readers in every
+language, and on a refusal under the bars or an arrival a mark let in the readers bar a guide
+opens, *Wikivoyage*, *Atlas Obscura* and *World Heritage List* at the item's statements. A read
+that fails says so under the answers with *Try again*, and the answers stand. The figures are
+cached under `reviewQueueAll`, so an answer that moves a kind's median reads them again. A
+remembered put-back says when it asks again (`ASKED_EVIDENCE`): for a new reason, or what the
+reason names changing; under the bars, when a guide or a list starts or stops naming the place,
+never when a bar moves or a count ticks. The kept-out card offers the same put-back words.
 
 **A refusal is shown in two sizes.** The card's line says what was found (`admissionLine`), and
 how the rule decides goes behind a question mark (`admissionHelp`, `HelpHint`) for the codes a
