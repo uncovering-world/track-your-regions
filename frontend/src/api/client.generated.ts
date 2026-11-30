@@ -9925,6 +9925,83 @@ export interface KindNeighbours {
 }
 
 /**
+ * The place's own figures: what the rule read where its code carries them, else as last measured.
+ */
+export type AdmissionFiguresPlace = {
+  /** Wikipedia editions with an article on the place; null where none was read. */
+  editions: number | null;
+  /** Readers a year of the place's articles; null where no readership year was read. */
+  readers: number | null;
+  /**
+     * Whether a Wikivoyage edition uses the place; null where no usage was read.
+     * @nullable
+     */
+  guide: boolean | null;
+  /**
+     * Whether Atlas Obscura lists it, where the rule read that; null otherwise.
+     * @nullable
+     */
+  atlas: boolean | null;
+  /**
+     * Whether the World Heritage List inscribes it, where the kind reads that as a mark; null otherwise.
+     * @nullable
+     */
+  heritage: boolean | null;
+};
+
+/**
+ * The world tier's bars of the run that judged the membership; null where that run read no pool.
+ */
+export type AdmissionFiguresBars = {
+  /** @minimum 0 */
+  editions: number;
+  readers: number | null;
+  /** Readers a year, for a place a guide or a list names. */
+  guidedReaders: number | null;
+  /**
+     * The readership year the readers' bars were read on: "2025-11 to 2026-10".
+     * @nullable
+     */
+  year: string | null;
+} | null;
+
+/**
+ * The kind's median over the places readers are offered in it; null where none is measured.
+ */
+export type AdmissionFiguresMedian = {
+  editions: number | null;
+  readers: number | null;
+  /**
+     * The places the median is taken over: the kind's memberships readers are offered, measured.
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  places: number;
+} | null;
+
+/**
+ * The figures a kind's rule weighed a membership by, against its bars and the kind's median (#2650).
+ */
+export interface AdmissionFigures {
+  /** The place's own figures: what the rule read where its code carries them, else as last measured. */
+  place: AdmissionFiguresPlace;
+  /** The world tier's bars of the run that judged the membership; null where that run read no pool. */
+  bars: AdmissionFiguresBars;
+  /** The kind's median over the places readers are offered in it; null where none is measured. */
+  median: AdmissionFiguresMedian;
+  /**
+     * The Wikidata item the source knows the place by, where its ids are items.
+     * @nullable
+     */
+  item: string | null;
+  /**
+     * The place's English Wikipedia article, where it has one.
+     * @nullable
+     */
+  wikipediaUrl: string | null;
+}
+
+/**
  * What the kind's declaration keeps out, in its own words ("a lighthouse, not a tower"); null for a kind whose rule is not declared as data.
  */
 export type KindRuleKeptOut = ({
@@ -17428,6 +17505,31 @@ export const getGetExperiencesReviewKindNeighboursByMembershipIdUrl = (membershi
 export const getExperiencesReviewKindNeighboursByMembershipId = async (membershipId: number, options?: Parameters<typeof apiFetch>[1]): Promise<KindNeighbours> => {
 
   return apiFetch<KindNeighbours>(getGetExperiencesReviewKindNeighboursByMembershipIdUrl(membershipId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getGetExperiencesReviewAdmissionFiguresByMembershipIdUrl = (membershipId: number,) => {
+
+
+
+
+  return `/api/experiences/review/admission-figures/${encodeURIComponent(String(membershipId))}`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary The figures a kind's rule weighed a membership by, against its run's bars and the kind's median
+ */
+export const getExperiencesReviewAdmissionFiguresByMembershipId = async (membershipId: number, options?: Parameters<typeof apiFetch>[1]): Promise<AdmissionFigures> => {
+
+  return apiFetch<AdmissionFigures>(getGetExperiencesReviewAdmissionFiguresByMembershipIdUrl(membershipId),
   {
     ...options,
     method: 'GET'

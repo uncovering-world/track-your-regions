@@ -3,16 +3,20 @@
  * at /api/experiences with the curation routes (ADR-0071): the Wikivoyage
  * articles behind a guide's yes, read from the local copy when a curator opens
  * them, and the first sentence of each asked place's Wikipedia article a page of
- * review cards shows and an arrival's answered neighbours in its kind (#2185).
+ * review cards shows, an arrival's answered neighbours in its kind (#2185) and
+ * the figures its kind's rule weighed it by (#2650).
  * Under `review/`, so `/:id/…` cannot take them.
  */
 
 import { defineRoute } from '../api/route.js';
+import { AdmissionFigures } from '../api/responses/admissionFigures.js';
 import { ReviewArticleLeads } from '../api/responses/articleLeads.js';
 import { GuideArticles } from '../api/responses/guideArticles.js';
 import { KindNeighbours } from '../api/responses/kindNeighbours.js';
 import { KindRule } from '../api/responses/kindRule.js';
-import { getGuideArticles, getKindNeighbours, getKindRule, getReviewArticleLeads } from '../controllers/experience/index.js';
+import {
+  getAdmissionFigures, getGuideArticles, getKindNeighbours, getKindRule, getReviewArticleLeads,
+} from '../controllers/experience/index.js';
 import { guideArticlesParamSchema } from '../types/guideArticlesSchema.js';
 import { kindRuleParamSchema } from '../types/kindRuleSchema.js';
 import { reviewQueueMapNamesQuerySchema } from '../types/index.js';
@@ -42,6 +46,14 @@ export const experienceEvidenceRoutes = [
     params: guideArticlesParamSchema,
     response: KindNeighbours,
     handler: getKindNeighbours,
+  }),
+  // One membership's row, its run's pool and one aggregate over its kind's offered memberships.
+  defineRoute({
+    method: 'get', path: '/review/admission-figures/:membershipId', access: 'curator', cache: 'no-store',
+    summary: "The figures a kind's rule weighed a membership by, against its run's bars and the kind's median",
+    params: guideArticlesParamSchema,
+    response: AdmissionFigures,
+    handler: getAdmissionFigures,
   }),
   defineRoute({
     method: 'get', path: '/review/kind-rule/:kindId', access: 'curator', cache: 'no-store',
