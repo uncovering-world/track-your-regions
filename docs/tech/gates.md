@@ -1172,13 +1172,13 @@ replaces it in the reference model (`what`), the area slice and the issue that r
 - **`pending`**: the slice is still to come. Its mentions are the slice's debt, printed as a count
   per entry, and never fail.
 
-An entry finds a mention by `names`, each matched as a whole identifier (`admitted_for` is not
-found in `admitted_for_item`), and, where a name alone cannot say it, by `pattern`, a regular
+An entry finds a mention by `names`, each matched as a whole identifier (`part_kind` is not
+found in `part_kinds`), and, where a name alone cannot say it, by `pattern`, a regular
 expression tested line by line. A pattern is written
 for the use it retires and nothing else: a point's `existence` is found as a column, a value or a
 type, never as the word in "the existence check" or Wikivoyage's `pageExistence`. A `floor`
-entry's name is shared with something the model keeps (`is_iconic` stays on works, and
-`admitted_for` names the item a rule admitted for), so its count is a floor. The model is a
+entry's name is shared with something the model keeps (`is_iconic` stays on works), so its
+count is a floor. The model is a
 reference map rather than a schema adopted whole (ADR-0226), so an entry is what a slice deletes:
 a slice that keeps a name in a new form narrows its entry to the use it retires.
 

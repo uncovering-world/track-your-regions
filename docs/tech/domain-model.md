@@ -144,12 +144,14 @@ For an overview of Domain-Driven Design (DDD) and key terms used in this documen
   - `MissingSince` / `SourceMembership`: Whether the membership's source still lists the
     place (ADR-0020's first axis, per source since #1251); the place's copy is derived
   - `Admission` / `AdmissionReason`: 'admitted' or 'refused', and the rule's reason
-  - `AdmittedFor`: The work that qualified a museum (JSONB `{qid, label}`)
-  - `IsIconic`: The must-see badge within the kind
+  - `Tier`: The tier of the kind that admitted the place, `world` or `surroundings`, NULL on
+    a kind without tiers and on a curator's membership no run has judged yet (counted with the
+    world tier until the kind's next run writes it); what the kind's rule read, and the item it admitted the place for,
+    are the record's `record_rule_reads` row (`db/init/03-admission.sql`, #2650)
   - `WikidataItems`: The items a source that knows the place by another id resolves it to;
     on a record of World Heritage components, the item of its line (ADR-0156, ADR-0200)
   - `ListingOrdinal`: Where a record of World Heritage components' line comes in the list
-  - `CuratedFields`: The curator's pins on `admission`, `is_iconic` and `type`, and on a
+  - `CuratedFields`: The curator's pins on `admission` and `type`, and on a
     record of World Heritage components its confirmed item (`wikidata_items`)
   - `CurationState` / `PublishedAt` / `PendingChangeSyncLogID`: The gate state of the
     arrival, when it was passed, and the run whose proposal is being held

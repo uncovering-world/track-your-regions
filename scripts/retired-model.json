@@ -172,7 +172,7 @@
     },
     {
       "id": "membership-facts",
-      "what": "a membership's facts JSON; World Heritage's keys go to its inscription in S1 (#2648), and the admission slice drops the rest with the column: the reference model holds kind facts as typed claims and tables (world_heritage_inscriptions, record_rule_reads)",
+      "what": "a membership's facts JSON; World Heritage's keys went to its inscription in S1 (#2648), and what a rule read and the tier that admitted it to record_rule_reads and source_records.tier in S3 (#2650); a monument's year and creators and a run's admissionNote remain, until the question moves in S3 and the year and creators in S4: the reference model holds kind facts as typed claims and tables",
       "pattern": "\\b(?:m|sr|mem|rec|record|membership|source_records|wh)\\.facts\\b|\\bfacts\\s*(?:->>?|#>>?|\\?\\|?|\\?&|@>|\\|\\|)|['\"]facts['\"]|\\bfacts\\s+JSONB\\b",
       "slice": "S3",
       "issue": 2650,
@@ -187,7 +187,7 @@
       ],
       "slice": "S3",
       "issue": 2650,
-      "state": "pending",
+      "state": "retired",
       "floor": true
     },
     {
@@ -219,7 +219,7 @@
       "pattern": "\\b(?:sr|mem|membership|rec)\\.is_iconic\\b",
       "slice": "S3",
       "issue": 2650,
-      "state": "pending",
+      "state": "retired",
       "floor": true
     },
     {
@@ -251,7 +251,7 @@
       "pattern": "\\blast_sync_\\w+",
       "slice": "S3",
       "issue": 2650,
-      "state": "pending"
+      "state": "retired"
     },
     {
       "id": "work-year",

@@ -78,7 +78,6 @@ accepted debt, and a fresh checkout of the code inherits none.
 | regions | A place within a kilometre of another region, its side not confirmed by its Wikidata item | invariant |
 | boundaries | A division stored as a leaf while divisions hang beneath it | invariant |
 | boundaries | A division holding a single source polygon while divisions hang beneath it | invariant |
-| objects | A row its source turned away, still badged as a must-see | invariant |
 | objects | A work names several makers in an order nobody has confirmed | watch |
 | objects | A public-art row admitted with a class the rule refuses | invariant |
 | objects | An archaeology site standing on the same ground as a World Heritage row | watch |
@@ -468,49 +467,6 @@ tenths the region rule allows. What separates these rows is exact and costs an
 index lookup, so that is what is asked — about a second for the pair, measured.
 `db/migrations/034-unnamed-gadm-rows.sql` is the repair, and both rules name it.
 
-**The refused-badge rule** (`refused-row-wearing-iconic`) is about two columns
-of one membership (`source_records`, where the verdict and the
-badge live since #822) that the same writes are supposed to move together. A museum carries
-`is_iconic` because it holds a work above the fame line; where the museum was
-admitted for exactly that (ADR-0023, the works-first source), the flag is a
-synonym of belonging, and the run sets it on admission while its two refusal
-writes clear it (`admission.ts`, `CLEAR_ICONIC`). It is not a synonym of
-belonging everywhere any more. Since #581 a source may declare `badgesAdmitted`
-as a **predicate** instead of `true`: an archaeology museum is in the kind for
-what it is about and wears the badge only if it holds a find at or above the
-finds' enter line (ADR-0058 decision 2, ADR-0045 decision 5), so an admitted row
-with no badge is an ordinary state there rather than a suspicious one. The
-invariant this check asks is unchanged by that, and it is why it is worded as
-"a refused row wears no badge" rather than "an admitted row wears one".
-
-What the run's own writes cannot reach is a
-row a curator has answered — confirming a refusal pins `admission`, and the pin
-keeps every later run off the row, whatever the flag held at that moment. That
-is how eight museums wore the badge refused on the development catalogue (#760):
-created by run 48 before the art test, refused by runs 52 and 53 on the day the
-admission writes landed with the flag surviving, then confirmed on 2026-08-07
-and 08 — the British Museum, the Cyprus Museum, the Natural History Museum in
-Vienna, the Roman Forum. Nothing reads a museum's own flag yet — the badge the
-list draws is a *work's* — but the Iconic filter (#589) and an export (#591)
-will read it on its own, with no admission predicate beside it, so the rule asks
-the **stored** value rather than a reader composite. Since #760 a curator's
-confirmation clears the flag through the same fragment the run uses, the run's
-own badge write (`markIconic`, beside the writes that take the flag away) runs
-after the restore step rather than per item — so it reads `admission` as a
-settled answer, a refusal a curator confirmed gets nothing though the collector
-can select such a museum again, and a run cancelled before that step badges
-nothing rather than a row it never re-admitted — and
-`db/migrations/042-refused-row-keeps-no-iconic-badge.sql` cleared the eight; a
-row here from now on means a refusal path wrote `admission` without the clear,
-or a writer of the flag reached a row already refused. The one row it leaves
-alone is the one the writers leave alone — a flag a curator pinned — through
-the writers' own guard, imported rather than spelled again. `override` is
-deliberately not the mirror image: it leaves the flag where the refusal put it,
-because an admitted museum without the badge is a legitimate state
-([ADR-0045](../decisions/0045-a-traveller-browses-by-kind-a-source-is-how-a-kind-is-filled.md)
-decision 5) and what the badge should mean beyond works-first admission is
-#603's question.
-
 **The public-art rule** (`public-art-row-typed-a-building`) asks the stored rows —
 the memberships Public art and Monuments & memorials brought, whose classes
 their runs wrote and whose admission is their rule's, once per place — the
@@ -519,7 +475,7 @@ question the public-art import asks every candidate (#754, #1807,
 something a traveller stands in front of, or a building, a place of worship, a
 camp, a stadium, an archaeological site, a tomb, an organisation, a settlement
 that Wikidata also calls a monument? The rule refuses such a row on every run
-it reaches and stores what it read on the kind's membership (its `wikidataClasses` fact, ADR-0153), so
+it reaches and keeps what it read with the kind's membership (`record_rule_reads.wikidata_classes`, #2650), so
 the rows the rule can miss are the ones it never reached: the 205 created
 before it existed — eleven Spanish cathedrals among them, typed `Catholic
 cathedral, monument` because "Monumento" is what Spain's heritage register
@@ -543,12 +499,14 @@ which only Monuments & memorials reads (a Public
 art admission of a lifted kill is reported whatever stands with it, save a sculpture garden whose
 stored artwork answer says Public art took it as one artist's work, #2037, with no other lifted
 kill beside it): not approximated, but read from the
-rule's own answer, which the run stores beside the classes (`wikidataArtwork`, on each kind's
+rule's own answer, which the run keeps beside the classes (`record_rule_reads.answered_artwork`, on each kind's
 own membership; a place both kinds admit is named by the first of the two, Public art's
 before Monuments & memorials', whose reading trips the check)
 because the closures that answer — a holy well is in the fountain closure — are
-walked from Wikidata each run and no constant could hold them. A row written
-before that key existed reads as no answer, the conservative reading. The
+walked from Wikidata each run and no constant could hold them. A membership whose
+kind asks no such question holds no answer, which reads as none, the conservative reading.
+A membership the run never wrote its reads for is one the rule never reached, and is not
+asked here. The
 museum tree, walked from Wikidata each run, is the rule's alone. The one row it leaves alone is the
 one the writers leave alone: an admission a curator pinned by overriding the
 refusal, since naming that row every run would be the rule arguing back. The
@@ -816,7 +774,7 @@ spreads — `regionGeometryAssertions.ts` was the first: `region-without-geometr
 `parent-short-of-its-children` and `rung-unlike-its-source`, rules about a
 region's shape, its focus box, its anchor and the rungs the map draws it from;
 `divisionTreeAssertions.ts` and `objectAssertions.ts` (the
-refused badge, the works' makers, the public-art row typed as a building, the place
+works' makers, the public-art row typed as a building, the place
 no kind holds and the membership keyed on another source) take the same shape, and a rule about an
 object as a row joins the last of those rather than the registry. Two things follow for that shape:
 the type and the row helpers come from `assertion.ts` rather than from the

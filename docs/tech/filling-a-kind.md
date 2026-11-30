@@ -39,9 +39,9 @@ the six place kinds of the place pass — Public art, Monuments & memorials, Pla
 Towers, Bridges & engineering marvels, Squares & streets — admit at three quantiles of each
 kind's own pool, read from one register and moved only by a stated method
 ([ADR-0175](../decisions/0175-a-place-kind-admits-by-quantiles-of-its-own-pool.md), § 11). The
-**Iconic** badge is written on world-tier places only, by each kind's own rule
-([ADR-0045](../decisions/0045-a-traveller-browses-by-kind-a-source-is-how-a-kind-is-filled.md)
-decision 5), and what it marks beyond a famous work waits for #1737. What the line leaves out is not a defect of the line: it is the other two tiers'
+tier that admitted a place is its membership's (`source_records.tier`, world or surroundings), and
+no place carries the **Iconic** badge: a work does
+([ADR-0225](../decisions/0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md) decision 12, #2177). What the line leaves out is not a defect of the line: it is the other two tiers'
 job.
 
 **The surroundings tier** is what the same global sources say a place's own surroundings hold:
@@ -57,7 +57,7 @@ global source's regional tier.
 found through sources native to the region: a ministry's register, a museum association's
 directory, a city's own list, a curator who has been there. A temple that every Indian knows
 and the world does not belongs here, as much a place the kind offers as one the whole world
-knows. It carries no badge, and a place without one is not worth less for that. Its **unit** is the source's own — a national register covers a country, a city list a
+knows, and not worth less for being only the region's. Its **unit** is the source's own — a national register covers a country, a city list a
 city — never a world-view region: the catalogue places each place into world-view regions by
 coordinates afterwards, as it does today, so a country register fills every region that country
 overlaps, and a region has a regional tier the moment any source covering it is adopted.
@@ -69,10 +69,10 @@ place.
 
 **How the tiers meet.** A regional source that names a place already in the world tier names
 *the same place* (ADR-0046: identity is ours; an equal Wikidata item merges without a
-question, coordinates plus a name propose a merge for a curator). The place keeps its badge,
+question, coordinates plus a name propose a merge for a curator). The place keeps its tier,
 gains a second membership only if the second source fills a *different* kind, and counts once
 per kind. So the Uffizi is not "in the regional tier too": it is in the art-museums kind,
-badged, and Italy's register listing it changes nothing but the provenance recorded on its
+and Italy's register listing it changes nothing but the provenance recorded on its
 membership.
 
 **What complete means, per tier.** ADR-0045 decision 2 asks every kind for a rule of
@@ -103,9 +103,8 @@ A curator may add to and remove from the cut.
 **A curator is a source.** A curator's list for a unit is a source of the regional tier — or of
 the world tier, where the curator says the place belongs there — judged by the same scorecard
 as any other (identity, coordinates, a Wikidata item where one exists), and it is how a unit
-with no native source gets filled at all. A curator may place an object in any tier and set
-or clear the badge; the model has three tiers and one badge, and the badge is not a fourth
-status. The vision's "curators can promote or demote Iconic" is this sentence.
+with no native source gets filled at all. A curator may place an object in any tier; the tier
+is not a status.
 
 ---
 
@@ -237,7 +236,7 @@ OpenStreetMap's `tourism=museum` objects as the enumeration. For Wikidata the un
 - the place pass reads it after the world tier has decided, for the six place kinds of § 11, from
   the local subset (`places/surroundingsTier.ts`, `SURROUNDINGS_CUT` in `places/surroundingsCut.ts`;
   experiences.md § The surroundings tier from the gather, #2178); it is on since #2252, and a row it
-  admits carries `facts.tier = 'surroundings'` and no badge and arrives for a curator where the kind
+  admits carries `source_records.tier = 'surroundings'` and arrives for a curator where the kind
   gates its arrivals.
 - the floor counts the area's places, not the places that carry the signal.
 
@@ -772,8 +771,8 @@ expected to rewrite part of it:
   ADR-0171 built.
 - **The first source read from documents with a model**: § 6.2's access modes and the shape of
   the proposal the gate receives.
-- **The first curator list**: what the curator screen asks for and how a curator's tier and
-  badge are recorded (the badge is #603's).
+- **The first curator list**: what the curator screen asks for and how a curator's tier is
+  recorded.
 - **The first non-museum kind** (the public art the world's line does not reach; churches with works, #753):
   whether the scorecard's criteria are the kind's or the family's. **Answered** by the
   places-of-worship adoption — the family's, with two criteria read on their world-tier sense;
@@ -794,14 +793,14 @@ Changes are logged here:
 | 2026-11-02 | § 11: the six place kinds' world tier admits at three quantiles of each kind's own pool, every parameter of both tiers lives in one register with its derivation, and a parameter moves only by the four steps of ADR-0175 decision 5 (#2177, #2251) | Each kind had carried its own picked line, sitting between the top 1.7 % and the top 5.6 % of its pool for no stated reason, and a count drifts as Wikipedia's readership falls |
 | 2026-11-02 | § 1, § 4, § 7.4, § 11: three tiers — world, surroundings, regional; ADR-0171's 50 km cut is the surroundings tier, and a global source read per area is no longer a regional-tier source | ADR-0178: the cut read as a kind's regional tier while no native source was adopted for it |
 | 2026-11-02 | § 1, § 4, § 7.4, § 11: the surroundings tier's unit is the places of a place's own density within 150 km, the Wikivoyage test passes at a quarter of the reference and the readers test at one and a half times it (ADR-0181, #2297) | A fixed 50 km circle measured a place on a dense core's edge against the core, or gave an emptier region too few places; the shares moved demand more than any shape did |
+| 2026-11-30 | § 1, § 4, § 9, § 10, § 11: no place carries the Iconic badge; the tier that admitted a place is its membership's typed column, and a run's bars are its own, in tables of their own (#2650, ADR-0225 decisions 12 and 13) | The badge was written on memberships and shown on none; the tier and the bars were keys of JSON that no type held |
 
 ## 10. Out of scope
 
 Adopting any source (#628, #581, the public-art regional tier); the list of sources per unit
 (each kind's issue fills the register); thresholds per kind and the exact within-unit signal per
 source (#628's slices; for the six place kinds of Wikidata, § 11 and its register are where they
-stand); the Pilgrimage badge (#808); which languages a region reads (#809); the curator screen for tier and
-badge (#603 for the badge); any code for the register, which arrives with the first sync that
+stand); the Pilgrimage badge (#808); which languages a region reads (#809); the curator screen for tier; any code for the register, which arrives with the first sync that
 reads it.
 
 ## 11. The place kinds' admission frame, and how a number of it moves
@@ -859,11 +858,12 @@ median, and holds the count of items over it.
 **What a run cannot read** it takes as last read, never as zero (ADR-0175 decision 6,
 `places/worldMemory.ts`). Three rules:
 
-- **No readership year.** The run admits by the readers' bars of the source's last run that read
-  a year, and by each place's readers as last read; the editions bar is its own, since the editions
-  are read with the pool. Every place run writes the bars it admitted by on its sync log
-  (`experience_sync_logs.world_bars`, with the year they were read over), and a run without a year
-  names the run whose bars it kept (`keptFrom`). Each membership's readers are the crowding step's
+- **No readership year.** The run admits by the readers' bars of the source's last live run that
+  read a year, and by each place's readers as last read; the editions bar is its own, since the
+  editions are read with the pool. Every place run writes the bars it admitted by as its own, with
+  the pool they were measured on (`experience_sync_pools`, with the year they were read over, and
+  `experience_sync_bars`, `keepWorldBars`), and a run without a year names the run whose bars it
+  kept (`readers_kept_from_sync_log_id`). Each membership's readers are the crowding step's
   (`membership_fame.readers`), which keeps a signal whose source is not in place as last measured
   (ADR-0172) and dates each reading (`readers_read_at`): the zero a membership is ranked at before
   its first reading is no reading. A place no year was ever read for is unknown: nothing new enters
@@ -953,9 +953,9 @@ Archaeology's conditions on that tier (the map, a held place's parts, a World He
 the map) and `ARCHAEOLOGY_WORLD_REGISTER` for its listing as a mark in the world tier. Each parameter carries its value, the one sentence that says how it was
 derived, the evidence (the report and its section) and the date. The register holds the frame's
 parameters and no value per kind (#2321). The runs read the values (`WORLD_FRAME`,
-`SURROUNDINGS_CUT`) and write the bars each run admitted by on its sync log
-(`experience_sync_logs.world_bars`). The coverage report reads a kind's editions bar from there, its
-last real, closed run that read its pool (`world_editions` in `catalogueCoverage/reportQueries.ts`;
+`SURROUNDINGS_CUT`) and write the bars each run admitted by as its own (`experience_sync_pools`,
+`experience_sync_bars`). The coverage report reads a kind's editions bar from there, its
+last live, closed run that read its pool (`world_editions` in `catalogueCoverage/reportQueries.ts`;
 a run that read none keeps its places by the bars last read, ADR-0175 decision 6), so a new kind's
 line appears with its first run and no register edit; a kind that has not run has no line, except
 Archaeology, which keeps its museums' line. A survey
