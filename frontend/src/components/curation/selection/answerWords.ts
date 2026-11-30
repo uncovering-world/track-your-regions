@@ -92,7 +92,7 @@ export const ANSWER_WORDS: Record<AnswerableKind, AnswerWords> = {
   missing: {
     proposes: 'delist this object, or take it out of the kind whose source dropped it',
     accept: 'Former — delisted, or no longer of the kind whose source dropped it',
-    reject: 'False alarm — it stays',
+    reject: 'Still listed',
     lost: 'Lost — no longer exists',
   },
   withdrawn: {

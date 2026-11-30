@@ -1,0 +1,111 @@
+/**
+ * The held-dates card (#2649) records an answer only from its one button
+ * (#2673). The Kakhovka Dam's source ends it on 6 June 2023, destroyed: the
+ * curator picks "Yes, gone", the day and how they know, and "Save: gone since
+ * 6 June 2023" sends it. The Odeon of Herodes Atticus asks what was left from
+ * 267 to 1953, whose "yes, its ruin stood" keeps the place standing.
+ */
+
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import type { ReviewQueueItem } from '../../api/reviewQueue';
+import type { HeldPeriod } from '../../api/curation';
+import type { Period, PeriodDate } from '../shared/periodWords';
+
+vi.mock('../../api/curation', async (original) => ({
+  ...await original<typeof import('../../api/curation')>(),
+  answerHeldPeriod: vi.fn(),
+}));
+
+import { answerHeldPeriod } from '../../api/curation';
+import { HeldPeriodCard } from './HeldPeriodCard';
+
+const mockedAnswer = vi.mocked(answerHeldPeriod);
+
+const on = (year: number, month: number | null = null, day: number | null = null): PeriodDate =>
+  ({ year, month, day, span: null, circa: false, property: null, statement: null });
+const open = (from: PeriodDate | null): Period => ({ from, ended: false, until: null, ending: null });
+const ended = (from: PeriodDate | null, until: PeriodDate | null, ending: Period['ending'] = null): Period =>
+  ({ from, ended: true, until, ending });
+
+function heldItem(id: number, name: string, held: Omit<HeldPeriod, 'recordId' | 'askedAt' | 'source'>): ReviewQueueItem {
+  return {
+    id, external_id: 'Q1', name, kind_id: 8, kind_name: 'Bridges & engineering marvels', kind_type: null,
+    missing_since: null, source_membership: 'present', gone: false, kind: 'held-periods', proposed: null,
+    held_period: { recordId: id * 10, askedAt: '2026-11-20T00:00:00Z', source: 'Wikidata', ...held },
+  } as unknown as ReviewQueueItem;
+}
+
+const KAKHOVKA = heldItem(301, 'Kakhovka Dam', {
+  ofMembership: false, says: 'stood', current: [open(on(1956))], proposed: [ended(on(1956), on(2023, 6, 6), 'destroyed')],
+});
+const ODEON = heldItem(302, 'Odeon of Herodes Atticus', {
+  ofMembership: false, says: 'stood', current: [open(on(161))], proposed: [ended(on(161), on(267)), open(on(1953))],
+});
+
+function show(item: ReviewQueueItem) {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  render(
+    <QueryClientProvider client={client}>
+      <HeldPeriodCard items={[item]} onDone={() => {}} />
+    </QueryClientProvider>,
+  );
+}
+
+function knowFrom(reason: RegExp) {
+  fireEvent.mouseDown(screen.getByRole('combobox', { name: 'How do you know?' }));
+  fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: reason }));
+}
+
+beforeEach(() => {
+  mockedAnswer.mockReset().mockResolvedValue({} as Awaited<ReturnType<typeof answerHeldPeriod>>);
+});
+
+describe('a place a source calls gone', () => {
+  it('records nothing until its one button, and asks the day only of a yes', () => {
+    show(KAKHOVKA);
+    const save = screen.getByRole('button', { name: 'Save' });
+    expect(save).toBeDisabled();
+    expect(screen.queryByLabelText('Gone since')).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, gone' }));
+    expect(screen.getByLabelText('Gone since')).toBeInTheDocument();
+    knowFrom(/News or a notice/);
+    expect(mockedAnswer).not.toHaveBeenCalled();
+  });
+
+  it('sends the yes with the reason the button names, the source\'s day kept as it stands', async () => {
+    show(KAKHOVKA);
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, gone' }));
+    knowFrom(/News or a notice/);
+    fireEvent.click(screen.getByRole('button', { name: /^Save: gone since (6 June|June 6,|Jun 6,|6 Jun) 2023$/ }));
+
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(301, expect.objectContaining({
+      recordId: 3010, answer: 'yes', reasonCode: 'official-notice',
+    })));
+    expect(mockedAnswer.mock.calls[0][1]).not.toHaveProperty('until');
+  });
+
+  it('sends the no with its own reasons', async () => {
+    show(KAKHOVKA);
+    fireEvent.click(screen.getByRole('button', { name: 'No, it stands' }));
+    expect(screen.queryByLabelText('Gone since')).toBeNull();
+    knowFrom(/Rebuilt since/);
+    fireEvent.click(screen.getByRole('button', { name: 'Save: it stands' }));
+
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(301, expect.objectContaining({ answer: 'no', reasonCode: 'rebuilt' })));
+  });
+});
+
+describe('a gap in a place\'s standing', () => {
+  it('records "its ruin stood" as the no the server reads, from the button that names it', async () => {
+    show(ODEON);
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, its ruin stood' }));
+    knowFrom(/history says so/);
+    expect(mockedAnswer).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Save: its ruin stood' }));
+
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(302, expect.objectContaining({ answer: 'no', reasonCode: 'place-history' })));
+  });
+});

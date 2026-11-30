@@ -52,10 +52,17 @@ import type { AdmissionResult } from '../../api/curation';
 const KEEP_OUT = /^keep out$/i;
 const PUT_BACK = /^put back$/i;
 
-/** Put the row back because the rule missed it, the first reason the list offers. */
-async function putBack() {
+/**
+ * Put the row back because the rule missed it, the first reason the list
+ * offers: the pick only chooses, and the button it becomes records (#2673).
+ * `before` runs between the two, where the curator sets what the answer shows.
+ */
+async function putBack(before: () => void = () => {}) {
   fireEvent.click(await screen.findByRole('button', { name: PUT_BACK }));
   fireEvent.click(await screen.findByRole('menuitem', { name: 'The rule missed it' }));
+  expect(mockedAdmission).not.toHaveBeenCalled();
+  before();
+  fireEvent.click(screen.getByRole('button', { name: 'Put back: the rule missed it' }));
 }
 
 describe('ReviewQueue', () => {
@@ -86,7 +93,7 @@ describe('ReviewQueue', () => {
       // An open museum that was never a legitimate member is none of these.
       expect(screen.queryByRole('button', { name: /former/i })).not.toBeInTheDocument();
       expect(screen.queryByRole('button', { name: /lost/i })).not.toBeInTheDocument();
-      expect(screen.queryByRole('button', { name: /false alarm/i })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /still listed/i })).not.toBeInTheDocument();
     });
 
     it('sends confirm when the curator agrees with the rule, with no reason asked', async () => {
@@ -108,9 +115,10 @@ describe('ReviewQueue', () => {
 
     it('puts it back for now when the curator unticks remembering (#1368)', async () => {
       renderQueue();
-      fireEvent.click(await screen.findByRole('checkbox', { name: /remember a put-back on later runs/i }));
-      expect(screen.getByText(/the next run applies the rule again/)).toBeInTheDocument();
-      await putBack();
+      await putBack(() => {
+        fireEvent.click(screen.getByRole('checkbox', { name: /remember a put-back on later runs/i }));
+        expect(screen.getByText(/the next run applies the rule again/)).toBeInTheDocument();
+      });
 
       await waitFor(() => expect(mockedAdmission).toHaveBeenCalledWith(
         99, expect.objectContaining({ decision: 'override', remember: false })));

@@ -32,7 +32,8 @@ import { fieldLabel } from './fieldMeaning';
 import { CHANGE_ANSWERS, CHANGE_COLUMNS, changeAnswersLine } from './selection/answerWords';
 import type { SourceMembership } from '@tyr/shared/lifecycle';
 import { GONE_REASON_CODES } from '@tyr/shared/curationLog';
-import { ReasonMenu, type Reasoned } from '../shared/ReasonMenu';
+import type { Reasoned } from '../shared/ReasonMenu';
+import { ReasonedButton } from '../shared/ReasonPick';
 import { HeritageMissingAnswer } from './HeritageMissing';
 import { HeritageConflictCard, isHeritageConflict } from './HeritageConflict';
 
@@ -118,21 +119,22 @@ function PlaceMissingCard({ item, onDone }: { item: ReviewQueueItem; onDone: (me
             Former — delisted, still there
           </Button>
           {/* Recording a place as gone by hand says why (#863): the rule that
-              reads a place as gone missed it, or another reason. */}
-          <ReasonMenu
+              reads a place as gone missed it, or another reason. The pick only
+              chooses; the button it becomes records (#2673). */}
+          <ReasonedButton
             label="Lost — no longer exists"
             heading="Why record it as gone by hand"
             reasons={GONE_REASON_CODES}
             color="warning"
             disabled={decide.isPending}
-            onChoose={(reasonCode, words) => decide.mutate({ gone: true, reasonCode, ...(words ? { note: words } : {}) })}
+            onRecord={(reasonCode, words) => decide.mutate({ gone: true, reasonCode, ...(words ? { note: words } : {}) })}
           />
           <Button
             variant="text"
             disabled={decide.isPending}
             onClick={() => decide.mutate({ membership: 'present' })}
           >
-            False alarm
+            Still listed
           </Button>
         </Stack>
       </CardContent>

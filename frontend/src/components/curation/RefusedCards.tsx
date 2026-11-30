@@ -11,7 +11,7 @@
 
 import { useState } from 'react';
 import {
-  Typography, Card, CardContent, Button, Checkbox, FormControlLabel, Stack, TextField,
+  Box, Typography, Card, CardContent, Button, Checkbox, FormControlLabel, Stack, TextField,
 } from '@mui/material';
 import { useMutation } from '@tanstack/react-query';
 import { setExperienceAdmission, type AdmissionResult } from '../../api/curation';
@@ -21,7 +21,7 @@ import { publishOutcomeFor } from './publishOutcome';
 import { formatDateTime } from '../../utils/dateFormat';
 import { ItemHeader, messageFor } from './queueCard';
 import { RefusalLine } from './RefusalLine';
-import { ReasonMenu } from '../shared/ReasonMenu';
+import { ReasonedButton } from '../shared/ReasonPick';
 import { ADDITION_REASON_CODES } from '@tyr/shared/curationLog';
 
 type OnDone = (message?: string, experienceId?: number) => void;
@@ -85,6 +85,7 @@ function RefusalSection({ item, heading, onDone }: { item: ReviewQueueItem; head
   // A put-back is remembered unless the curator says otherwise (#1368): they
   // read this one row, which is what a pin stands for.
   const [remember, setRemember] = useState(true);
+  const [puttingBack, setPuttingBack] = useState(false);
   // A keep-out agrees with the rule and gives no reason; a put-back goes
   // against it and always gives one (#863). Words typed under "Other…" are the
   // note; else the note field's.
@@ -128,15 +129,20 @@ function RefusalSection({ item, heading, onDone }: { item: ReviewQueueItem; head
         sx={{ mb: 1 }}
       />
 
-      <FormControlLabel
-        control={<Checkbox size="small" checked={remember} onChange={(e) => setRemember(e.target.checked)} />}
-        label={<Typography variant="body2">Remember a put-back on later runs</Typography>}
-      />
-      <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 2, ml: 4 }}>
-        {remember
-          ? `Later runs keep it in ${item.kind_name} while the rule turns it down for this same reason; a new reason asks you again.`
-          : `It is back for now: the next run applies the rule again, and asks you again if it still turns it down.`}
-      </Typography>
+      {/* Whether a put-back is remembered belongs to that answer, so it shows once a reason to put back is picked. */}
+      {puttingBack && (
+        <Box sx={{ mb: 2 }}>
+          <FormControlLabel
+            control={<Checkbox size="small" checked={remember} onChange={(e) => setRemember(e.target.checked)} />}
+            label={<Typography variant="body2">Remember a put-back on later runs</Typography>}
+          />
+          <Typography variant="caption" color="text.secondary" sx={{ display: 'block', ml: 4 }}>
+            {remember
+              ? `Later runs keep it in ${item.kind_name} while the rule turns it down for this same reason; a new reason asks you again.`
+              : `It is back for now: the next run applies the rule again, and asks you again if it still turns it down.`}
+          </Typography>
+        </Box>
+      )}
 
       <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
         <Button
@@ -146,12 +152,13 @@ function RefusalSection({ item, heading, onDone }: { item: ReviewQueueItem; head
         >
           Keep out
         </Button>
-        <ReasonMenu
+        <ReasonedButton
           label="Put back"
           reasons={ADDITION_REASON_CODES}
           color="warning"
           disabled={decide.isPending}
-          onChoose={(reasonCode, words) => decide.mutate({ decision: 'override', reasonCode, note: words })}
+          onPick={() => setPuttingBack(true)}
+          onRecord={(reasonCode, words) => decide.mutate({ decision: 'override', reasonCode, note: words })}
         />
       </Stack>
     </Stack>
@@ -196,13 +203,13 @@ export function KeptOutCard({ item, onDone }: { item: ReviewQueueItem; onDone: O
               in the curator's quotes (#2195), as on the pin card. */}
           {item.answer_system_note ? ` — recorded by the system: ${item.answer_system_note}` : ''}
         </Typography>
-        <ReasonMenu
+        <ReasonedButton
           label="Put back"
           reasons={ADDITION_REASON_CODES}
           size="small"
           color="warning"
           disabled={putBack.isPending}
-          onChoose={(reasonCode, note) => putBack.mutate({ reasonCode, note })}
+          onRecord={(reasonCode, note) => putBack.mutate({ reasonCode, note })}
         />
       </CardContent>
     </Card>

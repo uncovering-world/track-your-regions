@@ -62,7 +62,7 @@ export const SCREEN_TEXT_ALLOWANCE = {
   'src/components/curation/selection/SelectionBar.tsx': { breaches: 1, slice: '#2444' },
   'src/components/curation/selection/SelectionSummary.tsx': { breaches: 2, slice: '#2444' },
   'src/components/curation/selection/answerNotice.ts': { breaches: 3, slice: '#2444' },
-  'src/components/curation/selection/answerWords.ts': { breaches: 13, slice: '#2444' },
+  'src/components/curation/selection/answerWords.ts': { breaches: 12, slice: '#2444' },
   'src/components/shared/AddExperienceDialog.tsx': { breaches: 2, slice: '#2444' },
   'src/components/shared/AdmissionPins.tsx': { breaches: 2, slice: '#2444' },
   'src/components/shared/CommemoratesField.tsx': { breaches: 1, slice: '#2444' },

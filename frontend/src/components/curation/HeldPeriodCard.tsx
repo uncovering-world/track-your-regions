@@ -1,15 +1,16 @@
 /**
  * The held-period card (#2649, mocks C1–C3): a source's view of a place's
  * dates its run held back, on a place readers see. One question per held
- * list, in the shape `heldShape` reads; each answer asks its reason from a
- * pop-up list (#863). Readers see the place as it stands until a curator
+ * list, in the shape `heldShape` reads. The curator picks an answer, its day
+ * where it has one and how they know from a pop-up list (#863); one button
+ * records it, saying what: "Save: gone since 1945" (#2673). Readers see the place as it stands until a curator
  * answers. The source is named as the page that was read
  * (docs/tech/interface-writing.md, rules 8 and 10).
  */
 
 import { useState } from 'react';
 import {
-  Card, CardContent, Stack, Table, TableBody, TableCell, TableHead, TableRow, TextField, Typography,
+  Button, Card, CardContent, Stack, Table, TableBody, TableCell, TableHead, TableRow, TextField, Typography,
 } from '@mui/material';
 import { useMutation } from '@tanstack/react-query';
 import { PERIOD_CONFIRM_REASON_CODES, PERIOD_REFUSE_REASON_CODES } from '@tyr/shared/curationLog';
@@ -18,8 +19,8 @@ import { answerHeldPeriod, type HeldPeriod, type HeldPeriodAnswerBody } from '..
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { safeHref } from '../../utils/safeHref';
 import { wikidataItemUrl } from '../../utils/wikidataLinks';
-import { ReasonMenu } from '../shared/ReasonMenu';
-import { chosenDay, DayChoice, NOTHING_TYPED, type DayPick, type PickedDay } from '../shared/DayChoice';
+import { AnswerChoice, ReasonPick, saveLabel, type PickedReason } from '../shared/ReasonPick';
+import { chosenDay, DayChoice, dayWords, NOTHING_TYPED, type DayPick, type PickedDay, type TypedDay } from '../shared/DayChoice';
 import { EndingChoice, type PlaceEndingChoice } from '../shared/PlaceDatesSection';
 import { endingWord, periodDateWords, standingRows, type PeriodDate } from '../shared/periodWords';
 import { heldShape, type HeldShape } from './heldPeriodShape';
@@ -105,6 +106,70 @@ function DatesTable({ held }: { held: HeldPeriod }) {
   );
 }
 
+/** One answer of a question: its words on the radio, what the button records, its reasons, and whether it is the yes. */
+interface Answer {
+  value: 'yes' | 'no';
+  label: string;
+  records: string;
+  reasons: readonly (Confirm | Refuse)[];
+}
+
+/** A day picked, as the button says it: "since 1945", "on 6 June 2023"; null while none is known. */
+const dayTail = (word: string, day: PickedDay | null | undefined): string => (day ? ` ${word} ${dayWords(day)}` : ', date not known');
+
+/**
+ * The two answers of a shape, the yes first as the card always drew them. A
+ * gap's yes is that a ruin stood, which keeps the place standing: the answer
+ * the server reads is its no.
+ */
+function answersOf(shape: HeldShape['shape'], day: PickedDay | null | undefined): [Answer, Answer] {
+  switch (shape) {
+    case 'gone':
+      return [
+        { value: 'yes', label: 'Yes, gone', records: `gone${dayTail('since', day)}`, reasons: CONFIRM_GONE },
+        { value: 'no', label: 'No, it stands', records: 'it stands', reasons: STILL_STANDS },
+      ];
+    case 'closed':
+      return [
+        { value: 'yes', label: 'Yes, closed', records: `closed${dayTail('on', day)}`, reasons: CONFIRM_CLOSED },
+        { value: 'no', label: 'No, still open', records: 'still open', reasons: STILL_OPEN },
+      ];
+    case 'gap':
+      return [
+        { value: 'no', label: 'Yes, its ruin stood', records: 'its ruin stood', reasons: FROM_HISTORY },
+        { value: 'yes', label: 'No, nothing was left', records: 'nothing was left', reasons: FROM_HISTORY },
+      ];
+    case 'opening':
+      return [
+        { value: 'yes', label: 'Yes, open', records: `open${dayTail('since', day)}`, reasons: CONFIRM_CLOSED },
+        { value: 'no', label: 'Not open yet', records: 'not open yet', reasons: NOT_OPEN },
+      ];
+    case 'dates':
+      return [
+        { value: 'yes', label: 'Yes, take them', records: 'take the new dates', reasons: CONFIRM_DATES },
+        { value: 'no', label: 'No, keep the current ones', records: 'keep the current dates', reasons: KEEP_DATES },
+      ];
+  }
+}
+
+/** The fields a yes that gives a day shows: the day, and how a place that is gone ended. */
+function DayFields({ shape, offer, source, pick, onPick, typed, onType, ending, onEnding }: {
+  shape: HeldShape['shape']; offer: PickedDay | null; source: { href: string | null; name: string } | null;
+  pick: DayPick; onPick: (pick: DayPick) => void; typed: TypedDay; onType: (typed: TypedDay) => void;
+  ending: PlaceEndingChoice | ''; onEnding: (ending: PlaceEndingChoice | '') => void;
+}) {
+  if (shape === 'opening') return <DayChoice label="Open since" offer={null} pick={pick} onPick={onPick} typed={typed} onType={onType} />;
+  return (
+    <>
+      <DayChoice
+        label={shape === 'gone' ? 'Gone since' : 'Closed on'} offer={offer} source={source}
+        pick={pick} onPick={onPick} typed={typed} onType={onType} withEra={shape === 'gone'}
+      />
+      {shape === 'gone' && <EndingChoice value={ending} onChange={onEnding} />}
+    </>
+  );
+}
+
 function HeldPeriodQuestion({ item, held, onDone }: { item: ReviewQueueItem; held: HeldPeriod; onDone: OnDone }) {
   const shape = heldShape(held);
   const { question, line } = heldQuestion(item.name, held, shape, item.kind_name ?? null);
@@ -116,25 +181,40 @@ function HeldPeriodQuestion({ item, held, onDone }: { item: ReviewQueueItem; hel
   const proposedEnding = shape.shape === 'gone' ? shape.ending : null;
   const [ending, setEnding] = useState<PlaceEndingChoice | ''>(proposedEnding && proposedEnding !== 'closed' ? proposedEnding : '');
   const [note, setNote] = useState('');
+  const [chosen, setChosen] = useState<string>('');
+  // Each answer keeps its own reason: the two lists differ.
+  const [known, setKnown] = useState<Record<string, PickedReason<Confirm | Refuse> | null>>({});
   const day = chosenDay(pick, offer, typed);
   const href = safeHref(item.external_id ? wikidataItemUrl(item.external_id) : null);
+  const answers = answersOf(shape.shape, day);
+  const answer = answers.find((a) => a.label === chosen) ?? null;
+  const reason = answer ? known[answer.label] ?? null : null;
 
-  const answer = useMutation({
+  const send = useMutation({
     mutationFn: (body: Pick<HeldPeriodAnswerBody, 'answer' | 'reasonCode' | 'until' | 'ending' | 'from' | 'note'>) => answerHeldPeriod(item.id, {
       recordId: held.recordId, ofMembership: held.ofMembership, says: held.says,
       expected: { askedAt: held.askedAt }, ...body,
     }),
     onSettled: (_data, error) => onDone(error ? messageFor(item, error) : undefined, item.id),
   });
-  const say = (yes: boolean, extra: Pick<HeldPeriodAnswerBody, 'until' | 'ending' | 'from'> = {}) =>
-    (reasonCode: string, words?: string) => answer.mutate({
-      answer: yes ? 'yes' : 'no', reasonCode: reasonCode as HeldPeriodAnswerBody['reasonCode'],
-      ...(yes ? extra : {}), ...(words || note ? { note: words || note } : {}),
-    });
   // The source's day is sent as nothing: the source's list is written as it stands.
   const endSent = pick === 'source' ? {} : { until: day ?? null };
   const endingSent = (ending || null) === (proposedEnding ?? null) ? {} : { ending: ending || null };
-  const busy = answer.isPending;
+  const extra: Pick<HeldPeriodAnswerBody, 'until' | 'ending' | 'from'> = {
+    gone: { ...endSent, ...endingSent }, closed: endSent, opening: { from: day ?? null }, gap: {}, dates: {},
+  }[shape.shape];
+  // A yes that gives a day shows its fields, and waits for a day: an unfinished one is no day yet.
+  const asksDay = answer?.value === 'yes' && (shape.shape === 'gone' || shape.shape === 'closed' || shape.shape === 'opening');
+  const ready = !!answer && !!reason && !(asksDay && day === undefined);
+  const record = () => {
+    if (!answer || !reason) return;
+    const words = reason.note || note;
+    send.mutate({
+      answer: answer.value, reasonCode: reason.reasonCode as HeldPeriodAnswerBody['reasonCode'],
+      ...(answer.value === 'yes' ? extra : {}), ...(words ? { note: words } : {}),
+    });
+  };
+  const busy = send.isPending;
 
   return (
     <Stack spacing={1.5}>
@@ -143,60 +223,20 @@ function HeldPeriodQuestion({ item, held, onDone }: { item: ReviewQueueItem; hel
         <Typography variant="body2" color="text.secondary">{line}</Typography>
       </div>
       <DatesTable held={held} />
-      {(shape.shape === 'gone' || shape.shape === 'closed') && (
-        <DayChoice
-          label={shape.shape === 'gone' ? 'Gone since' : 'Closed on'} offer={offer}
-          source={offer ? { href, name: item.name } : null}
-          pick={pick} onPick={setPick} typed={typed} onType={setTyped} withEra={shape.shape === 'gone'}
-        />
+      <AnswerChoice label={question} value={chosen} onChange={setChosen} disabled={busy}
+        answers={answers.map((a) => ({ value: a.label, label: a.label }))} />
+      {asksDay && (
+        <DayFields shape={shape.shape} offer={offer} source={offer ? { href, name: item.name } : null}
+          pick={pick} onPick={setPick} typed={typed} onType={setTyped} ending={ending} onEnding={setEnding} />
       )}
-      {shape.shape === 'gone' && <EndingChoice value={ending} onChange={setEnding} />}
-      {shape.shape === 'opening' && (
-        <DayChoice label="Open since" offer={null} pick={pick} onPick={setPick} typed={typed} onType={setTyped} />
+      {answer && (
+        <ReasonPick key={answer.label} label="How do you know?" reasons={answer.reasons} value={reason} disabled={busy}
+          onChange={(picked) => setKnown((all) => ({ ...all, [answer.label]: picked }))} />
       )}
       <TextField size="small" fullWidth label="Note (optional)" value={note} onChange={(e) => setNote(e.target.value)} />
-      <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-        {shape.shape === 'gone' && (
-          <>
-            <ReasonMenu label="Yes, gone" heading="How do you know?" reasons={CONFIRM_GONE} color="warning"
-              disabled={busy || day === undefined} onChoose={say(true, { ...endSent, ...endingSent })} />
-            <ReasonMenu label="No, it stands" heading="How do you know?" reasons={STILL_STANDS} variant="text"
-              disabled={busy} onChoose={say(false)} />
-          </>
-        )}
-        {shape.shape === 'closed' && (
-          <>
-            <ReasonMenu label="Yes, closed" heading="How do you know?" reasons={CONFIRM_CLOSED}
-              disabled={busy || day === undefined} onChoose={say(true, endSent)} />
-            <ReasonMenu label="No, still open" heading="How do you know?" reasons={STILL_OPEN} variant="text"
-              disabled={busy} onChoose={say(false)} />
-          </>
-        )}
-        {shape.shape === 'gap' && (
-          <>
-            <ReasonMenu label="Yes, its ruin stood" heading="How do you know?" reasons={FROM_HISTORY}
-              disabled={busy} onChoose={say(false)} />
-            <ReasonMenu label="No, nothing was left" heading="How do you know?" reasons={FROM_HISTORY} variant="text"
-              disabled={busy} onChoose={say(true)} />
-          </>
-        )}
-        {shape.shape === 'opening' && (
-          <>
-            <ReasonMenu label="Yes, open" heading="How do you know?" reasons={CONFIRM_CLOSED}
-              disabled={busy || day === undefined} onChoose={say(true, { from: day ?? null })} />
-            <ReasonMenu label="Not open yet" heading="How do you know?" reasons={NOT_OPEN} variant="text"
-              disabled={busy} onChoose={say(false)} />
-          </>
-        )}
-        {shape.shape === 'dates' && (
-          <>
-            <ReasonMenu label="Yes, take them" heading="How do you know?" reasons={CONFIRM_DATES}
-              disabled={busy} onChoose={say(true)} />
-            <ReasonMenu label="No, keep the current ones" heading="How do you know?" reasons={KEEP_DATES} variant="text"
-              disabled={busy} onChoose={say(false)} />
-          </>
-        )}
-      </Stack>
+      <div>
+        <Button variant="contained" disabled={busy || !ready} onClick={record}>{saveLabel(answer?.records)}</Button>
+      </div>
     </Stack>
   );
 }

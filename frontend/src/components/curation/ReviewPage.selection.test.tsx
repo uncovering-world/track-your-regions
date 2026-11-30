@@ -126,6 +126,9 @@ describe('answering a selection', () => {
       'Not this kind of place', 'Nothing to see', 'Not one place', 'Gone or not built', 'Same as another', 'Wrong place', 'Other…',
     ]);
     fireEvent.click(screen.getByRole('menuitem', { name: 'Same as another' }));
+    // The pick only chooses; the button it becomes answers (#2673).
+    expect(mockedAnswer).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Turn away 2: same as another' }));
 
     await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(
       [{ kind: 'waiting', id: 55, runId: 98 }, { kind: 'waiting', id: 56, runId: 98 }], 'reject',
@@ -140,7 +143,9 @@ describe('answering a selection', () => {
     fireEvent.click(screen.getByRole('menuitem', { name: 'Other…' }));
     const dialog = screen.getByRole('dialog');
     fireEvent.change(within(dialog).getByLabelText('A few words'), { target: { value: 'a private collection' } });
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Turn away 1' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Done' }));
+    expect(mockedAnswer).not.toHaveBeenCalled();
+    fireEvent.click(await screen.findByRole('button', { name: 'Turn away 1: another reason' }));
 
     await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(
       [{ kind: 'waiting', id: 55, runId: 98 }], 'reject', { reasonCode: 'other', note: 'a private collection' }));
@@ -160,6 +165,8 @@ describe('answering a selection', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Lost' }));
     expect(within(screen.getByRole('menu')).getByText('Why record them as gone by hand')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('menuitem', { name: 'The rule missed it' }));
+    expect(mockedAnswer).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Lost: the rule missed it' }));
 
     await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(
       [expect.objectContaining({ kind: 'missing', id: 77 })], 'lost', { reasonCode: 'missing-from-rule', note: undefined }));
@@ -246,6 +253,8 @@ describe('answering a selection', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Reject the proposed changes' }));
     expect(within(screen.getByRole('menu')).getByText('Why the arrivals are turned away')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('menuitem', { name: 'Nothing to see' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Reject the proposed changes: nothing to see' }));
 
     const dialog = await screen.findByRole('dialog');
     expect(dialog.textContent).toContain('Reject all 1,078 matching these filters?');
