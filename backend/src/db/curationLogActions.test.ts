@@ -24,7 +24,8 @@
 
 import { describe, it, expect, expectTypeOf } from 'vitest';
 import {
-  CURATION_LOG_ACTIONS, CURATION_REASON_CODES, POINT_VERDICT_ACTIONS, type CurationLogAction, type CurationReasonCode,
+  CURATION_LOG_ACTIONS, CURATION_LOG_ACTORS, CURATION_REASON_CODES, POINT_VERDICT_ACTIONS,
+  type CurationLogAction, type CurationLogActor, type CurationReasonCode,
 } from '@tyr/shared/curationLog';
 import { AUTH_PROVIDERS, USER_ROLES, type AuthProvider, type UserRole } from '@tyr/shared/auth';
 import { MAPS_APPS, type MapsApp } from '@tyr/shared/preferences';
@@ -59,6 +60,11 @@ describe('the vocabularies both sides import', () => {
   it('name exactly the reasons a curation-log entry may carry', () => {
     expectTypeOf<CurationReasonCode>().toEqualTypeOf<CheckValue<'experience_curation_log', 'reason_code'>>();
     expect([...CURATION_REASON_CODES]).toEqual([...CHECK_VALUES.experience_curation_log.reason_code]);
+  });
+
+  it('name exactly who may act in a curation-log entry (#2650)', () => {
+    expectTypeOf<CurationLogActor>().toEqualTypeOf<CheckValue<'experience_curation_log', 'actor'>>();
+    expect([...CURATION_LOG_ACTORS]).toEqual([...CHECK_VALUES.experience_curation_log.actor]);
   });
 
   it('name the four point verdicts as actions that can happen', () => {

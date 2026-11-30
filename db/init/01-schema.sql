@@ -3205,7 +3205,6 @@ CREATE TABLE IF NOT EXISTS source_records (
     type VARCHAR(100),
     admission VARCHAR(10) NOT NULL DEFAULT 'admitted' CHECK (admission IN ('admitted', 'refused')),
     admission_reason TEXT,
-    admission_answered_at TIMESTAMPTZ,
     -- What a curator's admission pin answered, and what a later run asks
     -- about it (#1367): the constraints below the table.
     admission_pin_verdict VARCHAR(10),
@@ -3351,7 +3350,6 @@ COMMENT ON COLUMN source_records.reported_location_rough IS 'How roughly the lis
 COMMENT ON COLUMN source_records.listing_ordinal IS 'Where the line this record stands for comes in its source''s list, on a record of World Heritage components (ADR-0200): the ordinal the run paired the line''s point by, written with the record''s view. NULL on a record in a kind, and where the list gives the line no point.';
 COMMENT ON COLUMN source_records.admission IS 'admitted or refused. Whether this kind accepts the place, independent of whether the source still lists it (ADR-0024). The machine sets this one: a refusal is our own rule applied to an object the run named, not an observation. A place with no admitted membership is hidden from every read that offers somewhere to go, and from none that records a visit.';
 COMMENT ON COLUMN source_records.admission_reason IS 'Why the kind refused it, stated verbatim to the curator. Here rather than in experience_sync_changes because a changeset is keyed by the external id the run named, which is not always this row''s.';
-COMMENT ON COLUMN source_records.admission_answered_at IS 'When a batch answer confirmed this refusal without pinning it (ADR-0067): the question is closed, and the next run applies the rule again. A run that refuses a row it had admitted clears it, so a refusal that comes back is asked again.';
 COMMENT ON COLUMN source_records.admission_pin_verdict IS 'The run''s verdict a curator''s admission pin answered (#1367): refused for a put-back or a confirmed refusal, admitted for a refused arrival. With admission_pin_reason, the view a later run is compared with; NULL on a row with no pin.';
 COMMENT ON COLUMN source_records.admission_pin_reason IS 'The run''s reason a curator''s admission pin answered (#1367), compared with a later run''s with its numbers folded; NULL for an admission.';
 COMMENT ON COLUMN source_records.admission_question_verdict IS 'What a run said about a pinned row against the curator''s answer (#1367): its verdict, with admission_question_reason. The row''s admission is untouched; the review queue asks the curator. NULL when nothing is asked.';
@@ -4425,7 +4423,7 @@ CREATE TABLE IF NOT EXISTS experience_curation_log (
     experience_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
     -- Null on the catalogue's own merge alone (ADR-0086): the check below.
     curator_id INTEGER REFERENCES users(id),
-    action VARCHAR(30) NOT NULL CHECK (action IN ('created', 'rejected', 'unrejected', 'edited', 'added_to_region', 'removed_from_region', 'marked_former', 'marked_lost', 'state_restored', 'accepted_source', 'declined_source', 'declined_held', 'missing_dismissed', 'admission_confirmed', 'admission_overridden', 'published', 'location_marked_former', 'location_marked_lost', 'location_state_restored', 'location_missing_dismissed', 'location_edited', 'work_edited', 'arrival_refused', 'contents_refused', 'contents_unrefused', 'merged', 'merge_undone', 'views_chosen', 'component_items_answered', 'component_item_taken_back', 'admission_pin_released', 'admission_pin_kept', 'admission_pin_handed_back', 'merge_proposal_answered', 'visit_question_answered', 'identifier_settled', 'separated', 'kept_out', 'merge_proposal_taken_back', 'kind_added', 'find_site_answered', 'crowding_answered', 'part_added', 'part_taken_out', 'part_put_back', 'part_replaced', 'held_period_answered', 'time_proposal_answered', 'closure_changed', 'season_changed')),
+    action VARCHAR(30) NOT NULL CHECK (action IN ('created', 'rejected', 'unrejected', 'edited', 'added_to_region', 'removed_from_region', 'marked_former', 'marked_lost', 'state_restored', 'accepted_source', 'declined_source', 'declined_held', 'missing_dismissed', 'admission_confirmed', 'admission_overridden', 'published', 'location_marked_former', 'location_marked_lost', 'location_state_restored', 'location_missing_dismissed', 'location_edited', 'work_edited', 'arrival_refused', 'contents_refused', 'contents_unrefused', 'merged', 'merge_undone', 'views_chosen', 'component_items_answered', 'component_item_taken_back', 'admission_pin_released', 'admission_pin_kept', 'admission_pin_handed_back', 'merge_proposal_answered', 'visit_question_answered', 'identifier_settled', 'separated', 'kept_out', 'merge_proposal_taken_back', 'kind_added', 'find_site_answered', 'crowding_answered', 'part_added', 'part_taken_out', 'part_put_back', 'part_replaced', 'held_period_answered', 'time_proposal_answered', 'closure_changed', 'season_changed', 'admission_changed')),
     region_id INTEGER REFERENCES regions(id) ON DELETE SET NULL,
     details JSONB,
     created_at TIMESTAMPTZ DEFAULT NOW()
@@ -4445,17 +4443,11 @@ CREATE TABLE IF NOT EXISTS experience_curation_log (
 -- schema change and not a code-only one.
 ALTER TABLE experience_curation_log DROP CONSTRAINT IF EXISTS experience_curation_log_action_check;
 ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_action_check
-    CHECK (action IN ('created', 'rejected', 'unrejected', 'edited', 'added_to_region', 'removed_from_region', 'marked_former', 'marked_lost', 'state_restored', 'accepted_source', 'declined_source', 'declined_held', 'missing_dismissed', 'admission_confirmed', 'admission_overridden', 'published', 'location_marked_former', 'location_marked_lost', 'location_state_restored', 'location_missing_dismissed', 'location_edited', 'work_edited', 'arrival_refused', 'contents_refused', 'contents_unrefused', 'merged', 'merge_undone', 'views_chosen', 'component_items_answered', 'component_item_taken_back', 'admission_pin_released', 'admission_pin_kept', 'admission_pin_handed_back', 'merge_proposal_answered', 'visit_question_answered', 'identifier_settled', 'separated', 'kept_out', 'merge_proposal_taken_back', 'kind_added', 'find_site_answered', 'crowding_answered', 'part_added', 'part_taken_out', 'part_put_back', 'part_replaced', 'held_period_answered', 'time_proposal_answered', 'closure_changed', 'season_changed'));
+    CHECK (action IN ('created', 'rejected', 'unrejected', 'edited', 'added_to_region', 'removed_from_region', 'marked_former', 'marked_lost', 'state_restored', 'accepted_source', 'declined_source', 'declined_held', 'missing_dismissed', 'admission_confirmed', 'admission_overridden', 'published', 'location_marked_former', 'location_marked_lost', 'location_state_restored', 'location_missing_dismissed', 'location_edited', 'work_edited', 'arrival_refused', 'contents_refused', 'contents_unrefused', 'merged', 'merge_undone', 'views_chosen', 'component_items_answered', 'component_item_taken_back', 'admission_pin_released', 'admission_pin_kept', 'admission_pin_handed_back', 'merge_proposal_answered', 'visit_question_answered', 'identifier_settled', 'separated', 'kept_out', 'merge_proposal_taken_back', 'kind_added', 'find_site_answered', 'crowding_answered', 'part_added', 'part_taken_out', 'part_put_back', 'part_replaced', 'held_period_answered', 'time_proposal_answered', 'closure_changed', 'season_changed', 'admission_changed'));
 
 -- An existing database's NOT NULL goes with migration 076; a fresh one never had it.
--- Two acts are the catalogue's own and name no curator: a merge of two places
--- on one Wikidata item (ADR-0086), and an exact component candidate accepted
--- by its rule (ADR-0141, migration 156), and a near pair answered part of
--- from Wikidata (ADR-0150, migration 173).
+-- Who acted, and the acts the catalogue takes in its own name, are db/init/02-gate.sql's.
 ALTER TABLE experience_curation_log ALTER COLUMN curator_id DROP NOT NULL;
-ALTER TABLE experience_curation_log DROP CONSTRAINT IF EXISTS experience_curation_log_curator_check;
-ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_curator_check
-    CHECK (curator_id IS NOT NULL OR action IN ('merged', 'component_items_answered', 'merge_proposal_answered'));
 CREATE INDEX IF NOT EXISTS idx_curation_log_experience ON experience_curation_log(experience_id);
 CREATE INDEX IF NOT EXISTS idx_curation_log_curator ON experience_curation_log(curator_id);
 CREATE INDEX IF NOT EXISTS idx_curation_log_created ON experience_curation_log(created_at DESC);
@@ -5716,8 +5708,7 @@ BEGIN
                 ELSE 'pending' END AS curation_state,
            bool_and(curation_state = 'pending')
              AND NOT bool_or(refused_at IS NULL AND missing_since IS NULL)
-             AND bool_or(refused_at IS NOT NULL) AS refused,
-           max(refused_at) AS refused_at
+             AND bool_or(refused_at IS NOT NULL) AS refused
       FROM line GROUP BY record_id
   ),
   wanted AS (
@@ -5726,21 +5717,19 @@ BEGIN
                      IN (('pending', 'verified'), ('auto', 'verified'), ('verified', 'auto'))
                 THEN gate.curation_state ELSE rec.curation_state END AS curation_state,
            CASE WHEN gate.refused THEN 'refused' ELSE 'admitted' END AS admission,
-           CASE WHEN gate.refused THEN 'kept out by a curator' END AS admission_reason,
-           CASE WHEN gate.refused THEN gate.refused_at END AS admission_answered_at
+           CASE WHEN gate.refused THEN 'kept out by a curator' END AS admission_reason
       FROM gate JOIN source_records rec ON rec.id = gate.record_id
   )
   UPDATE source_records rec
      SET curation_state = wanted.curation_state,
          admission = wanted.admission,
          admission_reason = wanted.admission_reason,
-         admission_answered_at = wanted.admission_answered_at,
          updated_at = NOW()
     FROM wanted
    WHERE rec.id = wanted.id
-     AND (rec.curation_state, rec.admission, rec.admission_reason, rec.admission_answered_at)
+     AND (rec.curation_state, rec.admission, rec.admission_reason)
          IS DISTINCT FROM
-         (wanted.curation_state, wanted.admission, wanted.admission_reason, wanted.admission_answered_at);
+         (wanted.curation_state, wanted.admission, wanted.admission_reason);
 END;
 $$;
 
@@ -8323,12 +8312,6 @@ CREATE CONSTRAINT TRIGGER crowding_follows_work_change
 
 ALTER TABLE administrative_divisions ADD COLUMN IF NOT EXISTS gadm_country character(3);
 
-ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS batch_id uuid;
-ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS kind_id integer;
-ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS reason_code character varying(20);
-ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS reason_text text;
-ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS record_id integer;
-ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS sync_log_id integer;
 ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS undoes_log_id integer;
 
 ALTER TABLE experience_hand_overs ADD COLUMN IF NOT EXISTS container_id integer;
@@ -8644,17 +8627,8 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_sync_logs_quota_remaining_check' AND conrelid = 'experience_sync_logs'::regclass) THEN
     ALTER TABLE experience_sync_logs ADD CONSTRAINT experience_sync_logs_quota_remaining_check CHECK ((quota_remaining >= 0));
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_curation_log_reason_text_reason_code_check' AND conrelid = 'experience_curation_log'::regclass) THEN
-    ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_reason_text_reason_code_check CHECK (((reason_text IS NULL) OR (reason_code IS NOT NULL)));
-  END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_held_decisions_one_object' AND conrelid = 'experience_held_decisions'::regclass) THEN
     ALTER TABLE experience_held_decisions ADD CONSTRAINT experience_held_decisions_one_object CHECK ((num_nonnulls(record_id, treasure_id) <= 1));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_curation_log_batch_id_sync_log_id_check' AND conrelid = 'experience_curation_log'::regclass) THEN
-    ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_batch_id_sync_log_id_check CHECK (((batch_id IS NULL) OR (sync_log_id IS NULL)));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_curation_log_reason_code_check' AND conrelid = 'experience_curation_log'::regclass) THEN
-    ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_reason_code_check CHECK ((reason_code IN ('not-this-kind', 'not-worth-a-visit', 'not-one-place', 'wrong-place', 'duplicate', 'gone', 'source-text', 'missing-from-rule', 'never-gone', 'rebuilt', 'source-page', 'place-history', 'own-website', 'official-notice', 'reopened', 'never-closed', 'no-longer-seasonal', 'never-seasonal', 'other')));
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_parts_role_check' AND conrelid = 'experience_parts'::regclass) THEN
     ALTER TABLE experience_parts ADD CONSTRAINT experience_parts_role_check CHECK ((role IN ('part', 'copy', 'section')));
@@ -8758,17 +8732,8 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_sync_changes_record_id_fkey' AND conrelid = 'experience_sync_changes'::regclass) THEN
     ALTER TABLE experience_sync_changes ADD CONSTRAINT experience_sync_changes_record_id_fkey FOREIGN KEY (record_id) REFERENCES source_records(id) ON DELETE SET NULL;
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_curation_log_kind_id_fkey' AND conrelid = 'experience_curation_log'::regclass) THEN
-    ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_kind_id_fkey FOREIGN KEY (kind_id) REFERENCES experience_kinds(id);
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_curation_log_sync_log_id_fkey' AND conrelid = 'experience_curation_log'::regclass) THEN
-    ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_sync_log_id_fkey FOREIGN KEY (sync_log_id) REFERENCES experience_sync_logs(id) ON DELETE SET NULL;
-  END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_curation_log_undoes_log_id_fkey' AND conrelid = 'experience_curation_log'::regclass) THEN
     ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_undoes_log_id_fkey FOREIGN KEY (undoes_log_id) REFERENCES experience_curation_log(id) ON DELETE SET NULL;
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_curation_log_record_id_fkey' AND conrelid = 'experience_curation_log'::regclass) THEN
-    ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_record_id_fkey FOREIGN KEY (record_id) REFERENCES source_records(id) ON DELETE SET NULL;
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_merge_proposals_with_part_id_fkey' AND conrelid = 'experience_merge_proposals'::regclass) THEN
     ALTER TABLE experience_merge_proposals ADD CONSTRAINT experience_merge_proposals_with_part_id_fkey FOREIGN KEY (with_part_id) REFERENCES experiences(id);
@@ -8814,7 +8779,6 @@ END $$;
 
 CREATE INDEX IF NOT EXISTS idx_admin_divisions_gadm_country ON administrative_divisions USING btree (gadm_country) WHERE ((parent_id IS NOT NULL) AND (gadm_country IS NOT NULL));
 CREATE UNIQUE INDEX IF NOT EXISTS curation_log_undone_once ON experience_curation_log USING btree (undoes_log_id) WHERE (undoes_log_id IS NOT NULL);
-CREATE INDEX IF NOT EXISTS idx_curation_log_batch ON experience_curation_log USING btree (batch_id) WHERE (batch_id IS NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_experience_parts_order ON experience_parts USING btree (whole_id, ordinal);
 CREATE INDEX IF NOT EXISTS idx_experience_regions_asking ON experience_regions USING btree (region_id) WHERE (offered_region_ids IS NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_sync_changes_record ON experience_sync_changes USING btree (record_id) WHERE (record_id IS NOT NULL);
