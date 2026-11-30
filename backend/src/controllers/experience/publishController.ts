@@ -179,19 +179,6 @@ function scopeOf({ contentsOnly, fieldsOnly }: { contentsOnly: boolean; fieldsOn
   return contentsOnly ? 'contents' : 'object';
 }
 
-/**
- * The mark of a publish one click made over many places (#863), with the run
- * it released: the proposal it answered, or the run that brought the arrival.
- * Unread contents alone name no run, and a considered publish carries no mark.
- */
-function bulkMark(
-  bulk: boolean, heldFrom: number | null, membership: { curation_state: string; first_seen_sync_log_id: number | null },
-): { bulk?: { syncLogId: number | null } } {
-  if (!bulk) return {};
-  const arrivalRun = membership.curation_state === 'pending' ? membership.first_seen_sync_log_id : null;
-  return { bulk: { syncLogId: heldFrom ?? arrivalRun } };
-}
-
 interface PublishRefusal {
   status: number;
   error: string;
@@ -485,9 +472,9 @@ async function planHeldAnswer(
  * batch once after its loop. `alsoUnderLock` is a caller's own writes in the
  * same transaction, before it commits: a crowding pin the publish answers
  * (ADR-0180). `arrivalOnly` refuses, under the lock, a membership that is no
- * longer an arrival. `bulk` marks a publish one click made over many places
- * (a source's whole backlog, a selection of the review feed), so its log entry
- * is told from a considered one (#863).
+ * longer an arrival. `batchId` names the click of a publish one click made over
+ * many places (a source's whole backlog, a selection of the review feed), so its
+ * log entry is told from a considered one (#863).
  */
 export async function publishUnderLock(
   experienceId: number,
@@ -495,7 +482,7 @@ export async function publishUnderLock(
   logRegionId: number | null,
   body: PublishRequest,
   alsoUnderLock?: UnderLock,
-  { arrivalOnly = false, bulk = false }: { arrivalOnly?: boolean; bulk?: boolean } = {},
+  { arrivalOnly = false, batchId }: { arrivalOnly?: boolean; batchId?: string } = {},
 ): Promise<{ result?: PublishResult; refusal?: PublishRefusal }> {
   const { locationIds, treasureIds, contentsOnly: bareContentsOnly, expectedSyncLogId } = body;
   const selection = selectionOf(body);
@@ -693,7 +680,7 @@ export async function publishUnderLock(
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: 'published', regionId: logRegionId,
       membership: membershipRead(before),
-      ...bulkMark(bulk, heldFrom, before),
+      batchId,
       details: {
         scope: scopeOf({ contentsOnly, fieldsOnly }),
         fields: applied,

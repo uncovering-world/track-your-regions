@@ -80,7 +80,7 @@ export async function getKindNeighbours(
        SELECT ${NEIGHBOUR_COLUMNS}, n.admission_reason AS reason
          FROM asked
          JOIN experience_curation_log l ON l.action IN ('arrival_refused', 'admission_confirmed')
-         JOIN ${MEMBERSHIPS} n ON n.id = (l.details->>'membershipId')::int
+         JOIN ${MEMBERSHIPS} n ON n.id = l.record_id
          JOIN experiences e ON e.id = n.experience_id
         WHERE ${same('$2')} AND NOT ${membershipAdmittedSql('n')} AND ${shownToCallerSql('e', asked)}
         ORDER BY l.id DESC

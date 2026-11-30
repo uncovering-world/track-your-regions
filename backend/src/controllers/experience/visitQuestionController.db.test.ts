@@ -106,11 +106,12 @@ describe("a curator's answer to it", () => {
       answer: 'refused', answered_by: adminId, answered: true,
     });
     const log = await pool.query(
-      "SELECT details FROM experience_curation_log WHERE experience_id = $1 AND action = 'visit_question_answered'",
+      "SELECT record_id, details FROM experience_curation_log WHERE experience_id = $1 AND action = 'visit_question_answered'",
       [EBORACUM],
     );
+    expect(log.rows[0].record_id).toBe(membershipId);
     expect(log.rows[0].details).toMatchObject({
-      membershipId, answer: 'refused', reading: 'not-a-place', confidence: 0.9, witnesses: [], note: 'Roman York is the city',
+      answer: 'refused', reading: 'not-a-place', confidence: 0.9, witnesses: [], note: 'Roman York is the city',
     });
     const read = await queue();
     expect(read.visitQuestions).toEqual([]);

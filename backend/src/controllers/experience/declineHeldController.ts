@@ -134,7 +134,7 @@ export async function refuseUnderLock(
   expectedSyncLogId: number,
   namedMembershipId: number | null = null,
   /** Set when one answer refused the held values of a selection of many (#863). */
-  bulk?: { syncLogId: number | null },
+  batchId?: string,
 ): Promise<{ result?: DeclineHeldResult; refusal?: DeclineRefusal }> {
   const client = await pool.connect();
   let unusable: Error | undefined;
@@ -236,7 +236,7 @@ export async function refuseUnderLock(
     const declinedParts = groupParts(selected);
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: 'declined_held', regionId: logRegionId,
-      membership: membershipRead(read.rows[0]), bulk,
+      membership: membershipRead(read.rows[0]), batchId,
       details: {
         // Named with the values, as `declined_source` records them: the answer is
         // about *those* values, so a curator meeting the field again next month is

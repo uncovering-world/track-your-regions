@@ -284,7 +284,7 @@ describe('setExperienceState', () => {
 
     // Refusing every decided row would make `former` and `lost` terminal:
     // detection re-flags neither, so a mis-click could never be taken back
-    const actions = queries.filter(q => q.sql.includes('experience_curation_log')).map(q => q.params[2]);
+    const actions = queries.filter(q => q.sql.includes('INSERT INTO experience_curation_log')).map(q => q.params[2]);
     expect(actions).toEqual(['state_restored']);
     expect(res.status).not.toHaveBeenCalledWith(409);
   });
@@ -317,7 +317,7 @@ describe('setExperienceState', () => {
       res as never,
     );
 
-    const actions = queries.filter(q => q.sql.includes('experience_curation_log')).map(q => q.params[2]);
+    const actions = queries.filter(q => q.sql.includes('INSERT INTO experience_curation_log')).map(q => q.params[2]);
     expect(actions).toEqual(['missing_dismissed']);
     expect(res.status).not.toHaveBeenCalledWith(409);
   });
@@ -360,7 +360,7 @@ describe('setExperienceState', () => {
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
       error: expect.stringContaining('not waiting on a decision'),
     }));
-    expect(queries.some(q => q.sql.includes('experience_curation_log'))).toBe(false);
+    expect(queries.some(q => q.sql.includes('INSERT INTO experience_curation_log'))).toBe(false);
   });
 
   it('destroys the client when a refusal path cannot roll back either', async () => {
@@ -537,8 +537,8 @@ describe('setExperienceAdmission', () => {
       makeRes() as never);
 
     const log = queries.find(q => q.sql.includes('INSERT INTO experience_curation_log'))!;
-    expect(JSON.parse(String(log.params[4])))
-      .toMatchObject({ reasonCode: 'other', note: 'a chapel the rule read as a ruin' });
+    expect(log.params[8]).toBe('other');
+    expect(JSON.parse(String(log.params[4]))).toMatchObject({ note: 'a chapel the rule read as a ruin' });
   });
 
   it('names the region the curator has open as the log entry\'s, and the scope\'s where none is sent (#863)', async () => {
@@ -640,7 +640,7 @@ describe('setExperienceAdmission', () => {
       { params: { id: '5' }, user: ADMIN, body: PUT_BACK } as never,
       makeRes() as never);
 
-    const log = queries.find(q => q.sql.includes('experience_curation_log'))!;
+    const log = queries.find(q => q.sql.includes('INSERT INTO experience_curation_log'))!;
     expect(log.params[2]).toBe('admission_overridden');
   });
 
@@ -659,7 +659,7 @@ describe('setExperienceAdmission', () => {
     expect(res.json).toHaveBeenCalledWith(
       expect.objectContaining({ experienceId: 5, admission: 'admitted', published: true }));
 
-    const log = queries.find(q => q.sql.includes('experience_curation_log'))!;
+    const log = queries.find(q => q.sql.includes('INSERT INTO experience_curation_log'))!;
     expect(JSON.parse(String(log.params[4]))).toMatchObject({ published: true });
     // A place a reader can newly see is paired with near places again (#1950).
     expect(vi.mocked(drainPairing)).toHaveBeenCalledTimes(1);
@@ -685,7 +685,7 @@ describe('setExperienceAdmission', () => {
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
       locationsPublished: 2, treasureLinksPublished: 12, treasuresPublished: 12,
     }));
-    const log = queries.find(q => q.sql.includes('experience_curation_log'))!;
+    const log = queries.find(q => q.sql.includes('INSERT INTO experience_curation_log'))!;
     expect(JSON.parse(String(log.params[4]))).toMatchObject({
       locations: 2, treasureLinks: 12, treasures: 12,
     });
@@ -708,7 +708,7 @@ describe('setExperienceAdmission', () => {
       { params: { id: '5' }, user: ADMIN, body: PUT_BACK } as never, res as never);
 
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ withdrawalsReleased: 1 }));
-    const log = queries.find(q => q.sql.includes('experience_curation_log'))!;
+    const log = queries.find(q => q.sql.includes('INSERT INTO experience_curation_log'))!;
     expect(JSON.parse(String(log.params[4]))).toMatchObject({ withdrawalsReleased: 1 });
     // After the COMMIT and off this client — placement opens a transaction of
     // its own, so mocking it through the fake client would prove nothing about
@@ -796,7 +796,7 @@ describe('setExperienceAdmission', () => {
       locationsPublished: 0, treasureLinksPublished: 0, treasuresPublished: 0, withdrawalsReleased: 0,
     });
 
-    const log = queries.find(q => q.sql.includes('experience_curation_log'))!;
+    const log = queries.find(q => q.sql.includes('INSERT INTO experience_curation_log'))!;
     expect(JSON.parse(String(log.params[4]))).toMatchObject({
       published: false, locations: 0, treasureLinks: 0, treasures: 0, withdrawalsReleased: 0,
     });
@@ -850,7 +850,7 @@ describe('setExperienceAdmission', () => {
 
   it('refuses a second answer to the same card', async () => {
     poolAnswers();
-    const { client } = refusedClient({ curated_fields: ['admission'] });
+    const { client } = refusedClient({ curated_fields: ['admission'], answered: true });
     mockedConnect.mockResolvedValue(client);
     const res = makeRes();
 

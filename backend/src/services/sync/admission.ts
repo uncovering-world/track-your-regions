@@ -53,7 +53,9 @@
  * on and the name a curator reads.
  */
 
-import { pool } from '../../db/index.js';
+import type { QueryResult } from 'pg';
+import { inTransaction, pool } from '../../db/index.js';
+import { logCurationActs } from '../../db/curationLogWriter.js';
 import { MEMBERSHIPS, admissionPinnedSql, kindRecordSql, sourcePlacesSql } from '../../db/membership.js';
 
 // The pin is the membership's since #822 and is spelled in db/membership.ts,
@@ -221,6 +223,45 @@ function rowsFrom(result: { rows: { id: number; external_id: string; name: strin
   return result.rows.map((row) => ({ id: row.id, externalId: row.external_id, name: row.name }));
 }
 
+/** A refused row with what the log needs of it: its membership, and whether the run had admitted it. */
+interface RefusedRow { id: number; external_id: string; name: string; membership_id: number; kind_id: number | null; changed: boolean }
+
+/** What a refusing `UPDATE` returns, over the membership `m` and its admission before the write, `old` (`lockedBefore`). */
+const RETURNING_REFUSED = `${RETURNING}, m.id AS membership_id, m.kind_id, old.was_admitted AS changed`;
+
+/**
+ * The rows a refusing `UPDATE` reaches, locked, with whether each was admitted
+ * as it stands under the lock (#2650). A self-join of the table would read the
+ * statement's snapshot, so a put-back committed while the write waited for the
+ * row would read as a refusal that stands and log no change; `FOR UPDATE`
+ * waits for that put-back and reads the row it left. `from` and `predicate`
+ * are the statement's own, over `m` and `e`.
+ */
+function lockedBefore(from: string, predicate: string): string {
+  return `WITH old AS (SELECT m.id, m.admission = 'admitted' AS was_admitted
+                       FROM ${from} WHERE ${predicate} FOR UPDATE OF m)`;
+}
+
+/**
+ * Refuse rows in one transaction with the log of the change (ADR-0067, #2650):
+ * a membership in a kind the run had admitted and now refuses is a new
+ * question, which the run logs as its own act (`admission_changed`), so a
+ * curator's earlier answer no longer answers it (`admissionAnsweredSql`). A
+ * refusal that stands logs nothing, and stays answered.
+ */
+async function refuseAndLog(syncLogId: number | null, sql: string, params: unknown[]): Promise<QueryResult<RefusedRow>> {
+  return inTransaction(async (client) => {
+    const result = await client.query<RefusedRow>(sql, params);
+    await logCurationActs(client, result.rows
+      .filter((row) => row.changed && row.kind_id !== null)
+      .map((row) => ({
+        action: 'admission_changed' as const, curatorId: null, syncLogId, experienceId: row.id,
+        membership: { id: row.membership_id, kindId: row.kind_id as number },
+      })));
+    return result;
+  });
+}
+
 /**
  * Refuse the rows this run named and turned down, each with the rule's own
  * reason.
@@ -233,6 +274,7 @@ export async function markRefused(
   sourceId: number,
   refusals: Refusal[],
   dryRun: boolean,
+  syncLogId: number | null,
 ): Promise<AdmissionRow[]> {
   if (refusals.length === 0) return [];
 
@@ -242,24 +284,21 @@ export async function markRefused(
   const predicate = `m.source_id = $1
       AND m.external_id = v.external_id
       AND ${UNPROTECTED}`;
+  const sourceAndNamed = `${SOURCE_MEMBERSHIPS}, ${named}`;
 
   const result = dryRun
     ? await pool.query(
-        `SELECT ${RETURNING} FROM ${SOURCE_MEMBERSHIPS}, ${named} WHERE ${predicate}`,
+        `SELECT ${RETURNING} FROM ${sourceAndNamed} WHERE ${predicate}`,
         [sourceId, externalIds, reasons]
       )
-    : await pool.query(
-        `UPDATE ${MEMBERSHIPS} m
-            SET admission = 'refused', admission_reason = v.reason,
-                -- A refusal that comes back after the row was admitted is a
-                -- new question (ADR-0067); one that stands is still answered.
-                admission_answered_at = CASE WHEN m.admission = 'admitted'
-                  THEN NULL ELSE m.admission_answered_at END,
-                updated_at = NOW()
-           FROM experiences e, ${named}
-          WHERE e.id = m.experience_id
+    : await refuseAndLog(syncLogId,
+        `${lockedBefore(sourceAndNamed, predicate)}
+         UPDATE ${MEMBERSHIPS} m
+            SET admission = 'refused', admission_reason = v.reason, updated_at = NOW()
+           FROM experiences e, ${named}, old
+          WHERE e.id = m.experience_id AND old.id = m.id
             AND ${predicate}
-      RETURNING ${RETURNING}`,
+      RETURNING ${RETURNING_REFUSED}`,
         [sourceId, externalIds, reasons]
       );
 
@@ -353,8 +392,7 @@ export async function restoreAdmission(
       )
     : await pool.query(
         `UPDATE ${MEMBERSHIPS} m
-            SET admission = 'admitted', admission_reason = NULL,
-                admission_answered_at = NULL, updated_at = NOW()
+            SET admission = 'admitted', admission_reason = NULL, updated_at = NOW()
            FROM experiences e
           WHERE e.id = m.experience_id
             AND ${predicate}
@@ -382,6 +420,7 @@ export async function markNotAdmitted(
   admittedExternalIds: string[],
   reason: string,
   dryRun: boolean,
+  syncLogId: number | null,
   spareTier?: 'surroundings',
 ): Promise<AdmissionRow[]> {
   if (admittedExternalIds.length === 0) return [];
@@ -400,17 +439,14 @@ export async function markNotAdmitted(
         `SELECT ${RETURNING} FROM ${SOURCE_MEMBERSHIPS} WHERE ${predicate}`,
         [sourceId, admittedExternalIds]
       )
-    : await pool.query(
-        `UPDATE ${MEMBERSHIPS} m
-            SET admission = 'refused', admission_reason = $3,
-                -- Every row here was admitted: its refusal is a new question
-                -- (ADR-0067).
-                admission_answered_at = NULL,
-                updated_at = NOW()
-           FROM experiences e
-          WHERE e.id = m.experience_id
+    : await refuseAndLog(syncLogId,
+        `${lockedBefore(SOURCE_MEMBERSHIPS, predicate)}
+         UPDATE ${MEMBERSHIPS} m
+            SET admission = 'refused', admission_reason = $3, updated_at = NOW()
+           FROM experiences e, old
+          WHERE e.id = m.experience_id AND old.id = m.id
             AND ${predicate}
-      RETURNING ${RETURNING}`,
+      RETURNING ${RETURNING_REFUSED}`,
         [sourceId, admittedExternalIds, reason]
       );
 

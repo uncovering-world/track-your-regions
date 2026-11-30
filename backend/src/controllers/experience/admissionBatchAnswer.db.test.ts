@@ -90,7 +90,7 @@ describe('a batch answer to a refusal (#906)', () => {
   it('leaves a confirmed refusal answered when the next run refuses it again', async () => {
     await answerAdmissionUnderLock(EXPERIENCE_ID, userId, null, { decision: 'confirm', pin: false });
 
-    await markRefused(sourceId, [{ externalId: EXTERNAL_ID, reason: REASON }], false);
+    await markRefused(sourceId, [{ externalId: EXTERNAL_ID, reason: REASON }], false, null);
 
     expect(await state()).toEqual({ admission: 'refused', pinned: false, answered: true, open: false });
   });
@@ -99,7 +99,7 @@ describe('a batch answer to a refusal (#906)', () => {
     await answerAdmissionUnderLock(EXPERIENCE_ID, userId, null, { decision: 'override', pin: false });
     expect(await state()).toEqual({ admission: 'admitted', pinned: false, answered: false, open: false });
 
-    await markNotAdmitted(sourceId, ['some-other-museum'], REASON, false);
+    await markNotAdmitted(sourceId, ['some-other-museum'], REASON, false, null);
 
     expect(await state()).toEqual({ admission: 'refused', pinned: false, answered: false, open: true });
   });

@@ -516,6 +516,15 @@ describe('a refusal of each membership (#1264)', () => {
     return archaeology;
   }
 
+  /** A batch's confirmation of the refusal, which pins nothing: the log holds the answer (ADR-0067). */
+  async function confirmedByABatch(membershipId: number): Promise<void> {
+    await pool.query(
+      `INSERT INTO experience_curation_log (experience_id, curator_id, action, record_id, kind_id)
+       SELECT m.experience_id, $2, 'admission_confirmed', m.id, m.kind_id FROM source_records m WHERE m.id = $1`,
+      [membershipId, adminId],
+    );
+  }
+
   it('asks nothing while readers see the place as an art museum (#1838)', async () => {
     await refuseArchaeology();
 
@@ -554,7 +563,7 @@ describe('a refusal of each membership (#1264)', () => {
 
   it('keeps a confirmed refusal in the kept-out list under its own kind', async () => {
     const archaeology = await refuseArchaeology();
-    await pool.query('UPDATE source_records SET admission_answered_at = NOW() WHERE id = $1', [archaeology]);
+    await confirmedByABatch(archaeology);
 
     const queue = await getReviewQueue({
       query: reviewQueueQuerySchema.parse({ q: NAME }),
@@ -595,11 +604,11 @@ describe('a refusal of each membership (#1264)', () => {
     // A script released the unread batch answer's pin (ADR-0096) and recorded how:
     // its sentence is the system's, never the curator's note.
     const archaeology = await refuseArchaeology();
-    await pool.query('UPDATE source_records SET admission_answered_at = NOW() WHERE id = $1', [archaeology]);
     await pool.query(
-      `INSERT INTO experience_curation_log (experience_id, curator_id, action, details) VALUES ($1, $2, 'admission_pin_released', $3)`,
-      [PLACE, adminId, JSON.stringify({
-        membershipId: archaeology, reason: 'not an archaeological site',
+      `INSERT INTO experience_curation_log (experience_id, curator_id, action, record_id, kind_id, details)
+       SELECT $1, $2, 'admission_pin_released', m.id, m.kind_id, $4 FROM source_records m WHERE m.id = $3`,
+      [PLACE, adminId, archaeology, JSON.stringify({
+        reason: 'not an archaeological site',
         systemNote: 'released when the batch answer of 14 September 2026 was read',
       })],
     );

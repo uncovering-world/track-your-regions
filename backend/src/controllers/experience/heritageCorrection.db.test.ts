@@ -142,10 +142,9 @@ describe('a curator\'s correction of a World Heritage fact', () => {
     expect(answer.heritage.claimed).toEqual(['heritage.criteria']);
     expect(await claimsOf(SEVILLE)).toEqual(['heritage.criteria']);
     const log = await pool.query(
-      `SELECT action, details FROM experience_curation_log WHERE experience_id = $1`, [SEVILLE],
+      `SELECT action, record_id, reason_code, details FROM experience_curation_log WHERE experience_id = $1`, [SEVILLE],
     );
-    expect(log.rows).toEqual([{ action: 'edited', details: expect.objectContaining({
-      reasonCode: 'source-page', membershipId: records[SEVILLE],
+    expect(log.rows).toEqual([{ action: 'edited', record_id: records[SEVILLE], reason_code: 'source-page', details: expect.objectContaining({
       'heritage.criteria': { old: ['(i)', '(ii)', '(iii)'], new: ['(i)', '(ii)', '(iii)', '(vi)'] },
     }) }]);
   });

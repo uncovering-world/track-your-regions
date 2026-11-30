@@ -24,6 +24,7 @@ type ActivityRow = Pick<ExperienceCurationLogRow, 'id' | 'details' | 'created_at
   experience_name: ExperiencesRow['name'];
   experience_image_url: ExperiencesRow['image_url'];
   experience_image_credit: unknown;
+  kind_id: number | null;
   kind_name: string | null;
   region_name: RegionsRow['name'] | null;
   curator_name: UsersRow['display_name'];
@@ -43,6 +44,7 @@ function activityEntryOf(row: ActivityRow): CuratorActivityEntry {
     experience_name: row.experience_name,
     experience_image_url: row.experience_image_url ?? null,
     experience_image_credit: (row.experience_image_credit ?? null) as CuratorActivityEntry['experience_image_credit'],
+    kind_id: row.kind_id ?? null,
     kind_name: row.kind_name ?? null,
     batch: row.batch_size ? { count: Number(row.batch_size), names: row.batch_names ?? [] } : null,
     region_id: row.region_id,
@@ -90,13 +92,19 @@ const BATCH_NAMES = 12;
  * as "Published 563 places" with its first names. On dev's log 1,007 of 1,286 acts in 30 days were publications, nearly
  * all in such batches, and the calls against the rule were lost among them. A
  * batch names no kind: its publications may be in several, each logging its
- * own (`details.kindId`, #863), and a place's first source is not the kind it
+ * own (`kind_id`, #863, #2650), and a place's first source is not the kind it
  * was published in (Belém Tower, brought by UNESCO, published in Towers).
+ * A run's own acts are left out: the feed is the curators' and the
+ * catalogue's merges, not what each run refused.
  */
 async function readCurationActivity(
   { curatorId, action, regionId, since, before, q, limit, offset }: ActivityFilters,
 ): Promise<CuratorActivity> {
-  const where: string[] = [];
+  // A run's refusal of what it had admitted (#2650) is the run's report's, read in its
+  // history and the place's: one sweep that refuses hundreds of places would bury the
+  // curators' acts this feed is for. Read by the act, not by `sync_log_id`: the ones
+  // migration 275 restated name no run.
+  const where: string[] = [`cl.action <> 'admission_changed'`];
   const values: unknown[] = [];
   const param = (value: unknown) => { values.push(value); return `$${values.length}`; };
   if (curatorId !== undefined) where.push(`cl.curator_id = ${param(curatorId)}`);
@@ -121,7 +129,7 @@ async function readCurationActivity(
   const regionCte = subtree ? subtree + ',' : '';
   const ctes = `WITH RECURSIVE ${regionCte}
     acts AS (
-      SELECT cl.id, cl.action, cl.created_at, cl.details, cl.curator_id, cl.region_id, cl.experience_id,
+      SELECT cl.id, cl.action, cl.created_at, cl.details, cl.curator_id, cl.region_id, cl.experience_id, cl.kind_id,
              e.name AS experience_name, cl.action = 'published' AS is_publication
         FROM experience_curation_log cl
         JOIN experiences e ON cl.experience_id = e.id
@@ -171,6 +179,7 @@ async function readCurationActivity(
       e.name AS experience_name,
       e.image_url AS experience_image_url,
       e.metadata->'imageCredit' AS experience_image_credit,
+      en.kind_id,
       ${actKindNameSql('en')} AS kind_name,
       r.id AS region_id,
       r.name AS region_name,

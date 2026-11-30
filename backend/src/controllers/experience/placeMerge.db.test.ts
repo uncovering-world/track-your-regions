@@ -5,6 +5,7 @@ import { joinPlacesClaimingOneItem } from './equalItemMerges.js';
 import { getExperience } from './experienceQueryController.js';
 import { getCurationLog } from './curationLogController.js';
 import { assignRegionsForExperiences } from '../../services/sync/regionAssignmentService.js';
+import { admissionAnsweredSql } from '../../db/membership.js';
 
 /**
  * A merge of two places and its undo (#1247, ADR-0046, ADR-0086), executed
@@ -151,6 +152,30 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
     expect(log.rows).toEqual([
       { curator_id: null, action: 'merged' }, { curator_id: null, action: 'merged' },
     ]);
+  });
+
+  it("keeps a refusal answered by a batch answered once its record moves to the survivor (#2650)", async () => {
+    // The archaeological record is refused and a batch confirmed it: the answer is only in the log, under the folded place.
+    const record = await pool.query<{ id: number; kind_id: number }>(
+      `UPDATE source_records SET admission = 'refused', admission_reason = 'no ruin'
+        WHERE experience_id = $1 RETURNING id, kind_id`, [SITE],
+    );
+    const { id, kind_id: kindId } = record.rows[0];
+    await pool.query(
+      `INSERT INTO experience_curation_log (experience_id, curator_id, actor, action, record_id, kind_id, batch_id, details)
+       VALUES ($1, $2, 'curator', 'admission_confirmed', $3, $4, gen_random_uuid(), '{}')`,
+      [SITE, curatorId, id, kindId],
+    );
+    const answered = async () => (await pool.query<{ answered: boolean }>(
+      `SELECT ${admissionAnsweredSql('m')} AS answered FROM source_records m WHERE m.id = $1`, [id],
+    )).rows[0].answered;
+    expect(await answered()).toBe(true);
+
+    const outcome = await mergePlaces({ survivorId: WORSHIP, foldedId: SITE, mergedBy: null, reason: 'equal_wikidata_item' });
+    expect(outcome.refusal).toBeUndefined();
+    const moved = await pool.query<{ experience_id: number }>('SELECT experience_id FROM source_records WHERE id = $1', [id]);
+    expect(moved.rows[0].experience_id).toBe(WORSHIP);
+    expect(await answered()).toBe(true);
   });
 
   it('folds onto the survivor\'s standing point, never onto one its source withdrew at the same reference (#1360)', async () => {

@@ -115,11 +115,12 @@ describe('adding a place to a kind', () => {
     });
 
     const log = await pool.query(
-      "SELECT details FROM experience_curation_log WHERE experience_id = $1 AND action = 'kind_added'", [GALLERY],
+      "SELECT record_id, kind_id, reason_code, details FROM experience_curation_log WHERE experience_id = $1 AND action = 'kind_added'",
+      [GALLERY],
     );
-    expect(log.rows.map(r => r.details)).toEqual([{
-      membershipId: result!.membershipId, kindId: publicArt.kind_id, kind: 'Public art', type: 'street-art',
-      note: 'A mile of murals on the Berlin Wall', reasonCode: 'missing-from-rule',
+    expect(log.rows).toEqual([{
+      record_id: result!.membershipId, kind_id: publicArt.kind_id, reason_code: 'missing-from-rule',
+      details: { kind: 'Public art', type: 'street-art', note: 'A mile of murals on the Berlin Wall' },
     }]);
 
     expect((await standings()).kinds).toEqual(expect.arrayContaining([expect.objectContaining({

@@ -479,7 +479,8 @@ export const CuratorActivityEntry = z.strictObject({
   experience_name: z.string(),
   experience_image_url: z.string().nullable().describe("The place's picture, for the row's thumbnail."),
   experience_image_credit: ImageCredit.nullable().describe("The picture's credit, shown with it (ADR-0043)."),
-  kind_name: z.string().nullable().describe('The kind the act was about, by the membership its details name; null where it names none.'),
+  kind_id: z.number().int().nullable().describe('The kind the act was about; null where it names none.'),
+  kind_name: z.string().nullable().describe('The kind the act was about, by name; null where it names none.'),
   batch: z.strictObject({
     count: z.number().int().describe('How many places the batch published.'),
     names: z.array(z.string()).describe('The names of the first of them, newest first.'),

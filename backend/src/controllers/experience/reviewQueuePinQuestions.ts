@@ -43,14 +43,15 @@ export const PINNED_BY = `LEFT JOIN LATERAL (
       SELECT cl.created_at AS at, cl.details->>'note' AS note, cl.details->>'systemNote' AS system_note,
              cl.curator_id, cl.region_id, cl.action
         FROM experience_curation_log cl
-       WHERE cl.experience_id = e.id
-         AND (cl.action IN ('admission_overridden', 'admission_confirmed', 'arrival_refused', 'admission_pin_kept', 'kept_out',
+       WHERE (cl.action IN ('admission_overridden', 'admission_confirmed', 'arrival_refused', 'admission_pin_kept', 'kept_out',
                             'kind_added')
               -- The listing verdict that took the place out of the kind pins it too.
               OR (cl.action IN ('marked_former', 'missing_dismissed') AND cl.details->>'takenOutOfKind' = 'true')
               -- And a refusal answering a run's question about a place with nothing to see (#1770).
               OR (cl.action = 'visit_question_answered' AND cl.details->>'answer' = 'refused'))
-         AND ((cl.details->>'membershipId')::int = m.id OR NOT cl.details ? 'membershipId')
+         -- The record's own acts wherever it now stands (a merge moves it), or an act
+         -- logged on the place before the log named a record.
+         AND (cl.record_id = m.id OR (cl.experience_id = e.id AND cl.record_id IS NULL AND cl.kind_id IS NULL))
        ORDER BY cl.created_at DESC, cl.id DESC
        LIMIT 1
     ) pinned_by ON TRUE`;
@@ -64,9 +65,8 @@ export const PINNED_BY = `LEFT JOIN LATERAL (
 export const ADDED_BY = `LEFT JOIN LATERAL (
       SELECT cl.created_at AS at, cl.details->>'note' AS note, cl.curator_id, cl.region_id
         FROM experience_curation_log cl
-       WHERE cl.experience_id = e.id
+       WHERE cl.record_id = m.id
          AND cl.action = 'kind_added'
-         AND (cl.details->>'membershipId')::int = m.id
        ORDER BY cl.created_at DESC, cl.id DESC
        LIMIT 1
     ) added_by ON TRUE`;

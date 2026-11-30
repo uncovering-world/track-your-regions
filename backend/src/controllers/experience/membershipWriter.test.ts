@@ -31,14 +31,14 @@ function fakeClient() {
 const collapse = (sql: string) => sql.replace(/\s+/g, ' ');
 
 describe('answering a refusal', () => {
-  it('confirms unpinned: marks the answer, keeps the reason, publishes nothing', async () => {
+  it('confirms unpinned: keeps the reason, publishes nothing, and leaves the answer to the log (#2650)', async () => {
     const { client, queries } = fakeClient();
     await answerAdmissionOnMembership(client, KUNSTHALLE, MEMBERSHIP, {
       admitted: false, pin: false, publishes: false, reason: 'no works of its own', curated: [],
     });
     const sql = collapse(queries[0].sql);
     expect(sql).toContain('UPDATE source_records m');
-    expect(sql).toContain('admission_answered_at = NOW()');
+    expect(sql).not.toContain('answered');
     expect(sql).not.toContain('published_at');
     expect(queries[0].params).toEqual([MEMBERSHIP, 'refused', 'no works of its own', '[]', KUNSTHALLE.id]);
   });
@@ -49,14 +49,13 @@ describe('answering a refusal', () => {
       admitted: true, pin: true, publishes: true, reason: null, curated: ['admission'],
     });
     const sql = collapse(queries[0].sql);
-    expect(sql).toContain('admission_answered_at = NULL');
     expect(sql).toContain("curation_state = 'verified', published_at = COALESCE(published_at, NOW())");
     expect(queries[0].params).toEqual([MEMBERSHIP, 'admitted', null, '["admission"]', KUNSTHALLE.id]);
   });
 });
 
 describe('the other curator writes', () => {
-  it("releases a batch's pin: the rule's verdict, the claim off, answered (#1365)", async () => {
+  it("releases a batch's pin: the rule's verdict and the claim off; the log says it was answered (#1365, #2650)", async () => {
     const { client, queries } = fakeClient();
     vi.mocked(client.query).mockImplementationOnce((async (sql: string, params: unknown[] = []) => {
       queries.push({ sql, params });
@@ -68,7 +67,7 @@ describe('the other curator writes', () => {
     const sql = collapse(queries[0].sql);
     expect(sql).toContain('SET admission = $2');
     expect(sql).toContain("curated_fields = m.curated_fields - 'admission'");
-    expect(sql).toContain('admission_answered_at = NOW()');
+    expect(sql).not.toContain('answered');
     expect(sql).toContain('admission_questioned_at = NULL');
     expect(queries[0].params).toEqual([
       MEMBERSHIP, 'refused', 'not an art museum — painting-share: 0 painting(s) vs 2 sculptural work(s)', KUNSTHALLE.id,
@@ -82,8 +81,7 @@ describe('the other curator writes', () => {
       return { rows: [], rowCount: 1 };
     }) as never);
     await releaseAdmissionPin(client, KUNSTHALLE, MEMBERSHIP, { admitted: true, reason: 'ignored' });
-    const sql = collapse(queries[0].sql);
-    expect(sql).toContain('admission_answered_at = NULL');
+    expect(collapse(queries[0].sql)).toContain('SET admission = $2');
     expect(queries[0].params).toEqual([MEMBERSHIP, 'admitted', null, KUNSTHALLE.id]);
   });
 

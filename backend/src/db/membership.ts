@@ -37,6 +37,7 @@
  */
 
 import { HERITAGE_FIELDS } from '@tyr/shared/heritage';
+import { ADMISSION_ANSWER_ACTIONS } from '@tyr/shared/curationLog';
 
 /** The two tables, named once. */
 export const MEMBERSHIPS = 'source_records';
@@ -474,15 +475,39 @@ export function admissionPinnedSql(alias = 'm'): string {
   return `${alias}.curated_fields ? 'admission'`;
 }
 
+/** The acts that answer a refusal, and the run's that asks it again, as an SQL list of constants. */
+const ANSWER_OR_CHANGE = [...ADMISSION_ANSWER_ACTIONS, 'admission_changed'].map((action) => `'${action}'`).join(', ');
+
+/**
+ * Whether the newest act on the membership's admission is a curator's answer
+ * (ADR-0067, #2650): a confirmation, a put-back, a pin released, kept or handed
+ * back, an arrival refused, a place kept out (`ADMISSION_ANSWER_ACTIONS`),
+ * rather than a run's refusal of the membership it had admitted
+ * (`admission_changed`), which asks again. Only a refusal is answered: an
+ * admitted membership has no question, and the run that refuses it again logs
+ * the change. The membership's acts are found by the record wherever it now
+ * stands, so a merge or a separation that moves it keeps its answer; an answer
+ * logged before the log named its membership is read off the place. `alias`
+ * is the membership alias.
+ */
+export function admissionAnswerLoggedSql(alias = 'm'): string {
+  return `${alias}.admission = 'refused' AND COALESCE((SELECT answer.action <> 'admission_changed'
+              FROM experience_curation_log answer
+             WHERE (answer.record_id = ${alias}.id
+                    OR (answer.experience_id = ${alias}.experience_id AND answer.record_id IS NULL AND answer.kind_id IS NULL))
+               AND answer.action IN (${ANSWER_OR_CHANGE})
+             ORDER BY answer.id DESC LIMIT 1), false)`;
+}
+
 /**
  * A refusal a person has answered (ADR-0067): pinned by a card's answer, or
- * confirmed by a batch answer, which pins nothing and leaves
- * `admission_answered_at` instead. The review queue's open refusal is its
- * negation; the kept-out list is the answered ones. `alias` is the
- * membership alias.
+ * answered without a pin, by a batch's confirmation or a pin let go, which the
+ * curation log holds (`admissionAnswerLoggedSql`). The review queue's open
+ * refusal is its negation; the kept-out list is the answered ones. `alias` is
+ * the membership alias.
  */
 export function admissionAnsweredSql(alias = 'm'): string {
-  return `(${admissionPinnedSql(alias)} OR ${alias}.admission_answered_at IS NOT NULL)`;
+  return `(${admissionPinnedSql(alias)} OR ${admissionAnswerLoggedSql(alias)})`;
 }
 
 /**

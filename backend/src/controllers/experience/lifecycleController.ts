@@ -20,7 +20,7 @@ import type { PoolClient } from 'pg';
 import type { z } from 'zod/v4';
 import type { AdmissionResult, ExperienceStateResult } from '../../api/responses/curation.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
-import { MEMBERSHIPS, membershipToAnswerSql } from '../../db/membership.js';
+import { MEMBERSHIPS, admissionAnsweredSql, membershipToAnswerSql } from '../../db/membership.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import { loggedRegion } from '../../middleware/auth.js';
@@ -366,8 +366,8 @@ export interface AdmissionAnswer {
   /**
    * Whether the answer claims `admission`, so every later run keeps it. A
    * card's answer does: a person read one row and said why. A batch's does
-   * not (ADR-0067): its confirmation closes the question with
-   * `admission_answered_at`, its put-back admits the row for now, and the next
+   * not (ADR-0067): its confirmation closes the question with its entry in
+   * the curation log, its put-back admits the row for now, and the next
    * run applies the rule again. A card's put-back pins unless the curator
    * unticked "Remember a put-back on later runs" (`remember`, #1368).
    */
@@ -375,12 +375,7 @@ export interface AdmissionAnswer {
   /** Why the curator answered so, kept in the answer's log entry (#863). */
   reasonCode?: CurationReasonCode;
   /** Set when one answer settled a selection of many (#863). */
-  bulk?: { syncLogId: number | null };
-}
-
-/** Answered by a card (the admission pin) or by a batch (the mark, ADR-0067). */
-function admissionAnsweredBefore(row: { curated_fields: string[] | null; batch_answered: boolean }): boolean {
-  return (row.curated_fields ?? []).includes('admission') || row.batch_answered === true;
+  batchId?: string;
 }
 
 /** The claims after an answer: a card's claims `admission`, a batch's claims nothing. */
@@ -398,7 +393,7 @@ export async function answerAdmissionUnderLock(
   experienceId: number,
   userId: number,
   logRegionId: number | null,
-  { decision, note, pin = true, membershipId: namedMembershipId, reasonCode, bulk }: AdmissionAnswer,
+  { decision, note, pin = true, membershipId: namedMembershipId, reasonCode, batchId }: AdmissionAnswer,
 ): Promise<{ result?: AdmissionResult; refusal?: AnswerRefusal }> {
   const admitted = decision === 'override';
   const client = await pool.connect();
@@ -438,7 +433,7 @@ export async function answerAdmissionUnderLock(
     // the card named (#1264), or the refused one where it named none.
     const read = await client.query(
       `SELECT m.id AS membership_id, m.kind_id, m.admission, m.admission_reason, m.curated_fields,
-              m.curation_state, m.admission_answered_at IS NOT NULL AS batch_answered
+              m.curation_state, m.id IS NOT NULL AND ${admissionAnsweredSql('m')} AS answered
          FROM experiences e
          LEFT JOIN ${MEMBERSHIPS} m ON m.id = ${membershipToAnswerSql('e.id', 'refused', '$2::int')}
         WHERE e.id = $1`,
@@ -447,7 +442,7 @@ export async function answerAdmissionUnderLock(
     // Present: a DELETE of the row waits on the lock this transaction holds.
     const before = read.rows[0];
     const membershipId = (before.membership_id as number | null) ?? null;
-    const alreadyAnswered = admissionAnsweredBefore(before);
+    const alreadyAnswered = before.answered === true;
 
     // Putting a row back is allowed whatever the pin says, and confirming is
     // not. The asymmetry is the point: `override` is the way back, and a way
@@ -455,7 +450,7 @@ export async function answerAdmissionUnderLock(
     // direction — it reveals rather than hides, and two curators both clicking
     // it reach the same state, so nothing is lost to a race.
     //
-    // `confirm` keeps "already answered" (the pin, or a batch's mark) as its
+    // `confirm` keeps "already answered" (the pin, or a batch's logged answer) as its
     // concurrency check, because it hides: a second curator arriving at a
     // stale card must not silently re-hide a row the first one just put back.
     // That row is no longer `refused` anyway, so it is caught by the same
@@ -545,7 +540,7 @@ export async function answerAdmissionUnderLock(
     // decision and note rather than the place's latest.
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: admitted ? 'admission_overridden' : 'admission_confirmed',
-      regionId: logRegionId, membership: membershipRead(before), reasonCode, bulk,
+      regionId: logRegionId, membership: membershipRead(before), reasonCode, batchId,
       details: {
         reason: before.admission_reason, note: note ?? null, published: publishes, pinned: pin,
         locations: locationsPublished, treasureLinks: treasureLinksPublished,

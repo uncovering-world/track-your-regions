@@ -99,7 +99,6 @@ export async function answerAdmissionOnMembership(
       SET admission = $2,
           admission_reason = $3,
           curated_fields = $4,
-          admission_answered_at = ${!admitted && !pin ? 'NOW()' : 'NULL'},
           ${pinViewSql(
             `$4::jsonb ? 'admission'`,
             `COALESCE(m.admission_pin_verdict, 'refused')`,
@@ -140,7 +139,6 @@ export async function releaseAdmissionPin(
       SET admission = $2,
           admission_reason = $3,
           curated_fields = m.curated_fields - 'admission',
-          admission_answered_at = ${admitted ? 'NULL' : 'NOW()'},
           ${pinViewSql('false', 'NULL', 'NULL')},
           updated_at = NOW()
       WHERE m.id = $1 AND m.experience_id = $4
@@ -169,7 +167,6 @@ export async function handBackAdmissionPin(
   const result = await client.query(`
       UPDATE ${MEMBERSHIPS} m
       SET curated_fields = m.curated_fields - 'admission',
-          admission_answered_at = CASE WHEN m.admission = 'refused' THEN NOW() END,
           ${pinViewSql('false', 'NULL', 'NULL')},
           updated_at = NOW()
       WHERE m.id = $1 AND m.experience_id = $2 AND m.curated_fields ? 'admission'
@@ -256,11 +253,11 @@ export function partRecordAnswerSql(
       open: partRecordUnreadSql('rec'),
     },
     refuse: {
-      set: () => `admission = 'refused', admission_reason = ${bind(CURATOR_REFUSAL_REASON)}, admission_answered_at = NOW()`,
+      set: () => `admission = 'refused', admission_reason = ${bind(CURATOR_REFUSAL_REASON)}`,
       open: partRecordUnreadSql('rec'),
     },
     restore: {
-      set: "admission = 'admitted', admission_reason = NULL, admission_answered_at = NULL",
+      set: "admission = 'admitted', admission_reason = NULL",
       open: `NOT ${membershipAdmittedSql('rec')}`,
     },
   }[answer];
@@ -544,13 +541,13 @@ export async function setCuratorPartRecord(
   const written = await client.query<{ id: number }>(
     `INSERT INTO ${MEMBERSHIPS} AS rec (
        id, experience_id, whole_id, source_id, external_id,
-       admission, admission_answered_at, curated_fields, curation_state, published_at
+       admission, curated_fields, curation_state, published_at
      )
      SELECT n::int, $2, $1, ${CURATOR_SOURCE_ID}, 'curator-' || $3::int || '-' || n,
-            $4::text, NOW(), '["admission"]'::jsonb, 'verified', NOW()
+            $4::text, '["admission"]'::jsonb, 'verified', NOW()
        FROM nextval(pg_get_serial_sequence('${MEMBERSHIPS}', 'id')) AS n
      ON CONFLICT (source_id, whole_id, experience_id) DO UPDATE
-        SET admission = EXCLUDED.admission, admission_answered_at = NOW(), updated_at = NOW()
+        SET admission = EXCLUDED.admission, updated_at = NOW()
      RETURNING rec.id`,
     [whole.id, part.id, curatorId, admission],
   );

@@ -158,9 +158,9 @@ describe('createManualExperience curation state', () => {
       ([sql]) => typeof sql === 'string' && sql.includes('INSERT INTO experience_curation_log'),
     ) as [string, unknown[]];
     expect(params[3]).toBe(REGION_ID);
-    expect(JSON.parse(params[4] as string)).toMatchObject({
-      reasonCode: 'other', note: 'a lookout the rule has no class for', membershipId: MEMBERSHIP_ID, kindId: KIND_ID,
-    });
+    expect(JSON.parse(params[4] as string)).toEqual({ name: 'Hand-placed Overlook', sourceId: 3, note: 'a lookout the rule has no class for' });
+    // The membership, its kind and the reason are the entry's own columns (#2650).
+    expect(params.slice(6, 9)).toEqual([MEMBERSHIP_ID, KIND_ID, 'other']);
   });
 
   it('is refused without a reason', async () => {

@@ -1,6 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { pool } from './index.js';
-import { logCurationActs } from './curationLogWriter.js';
+import { inTransaction, pool } from './index.js';
+import { logCurationActs, type CurationAct } from './curationLogWriter.js';
 import { answer, routeAt, type SpecRequest } from '../api/routeTesting.js';
 import { experienceCurationRoutes } from '../routes/experienceRoutes.js';
 import { addPlaceToKind } from '../controllers/experience/kindAddController.js';
@@ -14,8 +14,9 @@ import {
 
 /**
  * What the curation log records about an act (#863), against PostgreSQL: the
- * membership and its kind on an act about one, the bulk mark on a publish one
- * click made over many places and on no other, the reason an act that must
+ * membership and its kind on an act about one, in columns of their own
+ * (#2650), the batch a publish one click made over many places names and no
+ * other act does, the reason an act that must
  * give one gives and the refusal of one sent without, where a place stood in
  * a region before a curator moved it, and the region the curator had open.
  *
@@ -31,6 +32,7 @@ const WORLD_VIEW = 86310;
 const LAZIO = 863100;
 const ADMIN_UUID = '00000000-0000-4000-8000-000000008630';
 const CURATOR_UUID = '00000000-0000-4000-8000-000000008631';
+const BATCH = '8630a5f1-0000-4000-8000-000000008630';
 
 let admin = 0;
 let artMembership = 0;
@@ -49,10 +51,21 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM world_views WHERE id = $1', [WORLD_VIEW]);
 }
 
-/** The details of the one entry of `action` on the place. */
-async function entry(placeId: number, action: string): Promise<{ region_id: number | null; details: Record<string, unknown> }> {
-  const rows = await pool.query<{ region_id: number | null; details: Record<string, unknown> }>(
-    'SELECT region_id, details FROM experience_curation_log WHERE experience_id = $1 AND action = $2',
+interface Entry {
+  region_id: number | null;
+  record_id: number | null;
+  kind_id: number | null;
+  reason_code: string | null;
+  batch_id: string | null;
+  sync_log_id: number | null;
+  details: Record<string, unknown>;
+}
+
+/** The one entry of `action` on the place: its typed columns and its details. */
+async function entry(placeId: number, action: string): Promise<Entry> {
+  const rows = await pool.query<Entry>(
+    `SELECT region_id, record_id, kind_id, reason_code, batch_id, sync_log_id, details
+       FROM experience_curation_log WHERE experience_id = $1 AND action = $2`,
     [placeId, action],
   );
   expect(rows.rows, `one ${action} entry on ${placeId}`).toHaveLength(1);
@@ -93,6 +106,8 @@ beforeEach(async () => {
   )).rows[0]);
 });
 
+const logCurationActsInTx = (acts: CurationAct[]) => inTransaction((client) => logCurationActs(client, acts));
+
 afterAll(async () => {
   await clear();
   await pool.end();
@@ -106,11 +121,11 @@ describe('an act about a membership', () => {
 
     expect(refusal).toBeUndefined();
     const kept = await entry(CAPITOLINE, 'kept_out');
-    expect(kept.region_id).toBe(LAZIO);
-    expect(kept.details).toMatchObject({
-      membershipId: artMembership, kindId: artKind, reasonCode: 'not-this-kind',
-      reason: 'kept out by a curator', note: 'a museum of antiquities',
+    expect(kept).toMatchObject({
+      region_id: LAZIO, record_id: artMembership, kind_id: artKind, reason_code: 'not-this-kind',
+      details: { reason: 'kept out by a curator', note: 'a museum of antiquities' },
     });
+    expect(kept.details).not.toHaveProperty('membershipId');
     // The membership's own reason stays the constant (ADR-0053 decision 1).
     const membership = await pool.query('SELECT admission_reason FROM source_records WHERE id = $1', [artMembership]);
     expect(membership.rows[0].admission_reason).toBe('kept out by a curator');
@@ -118,83 +133,110 @@ describe('an act about a membership', () => {
 });
 
 describe('a publish', () => {
-  it('one click made over many places is marked bulk, with the run that brought the arrival', async () => {
-    const { refusal } = await publishUnderLock(OSTIA, admin, null, { membershipId: arrival }, undefined, { bulk: true });
+  it('one click made over many places names its batch, and no run', async () => {
+    const { refusal } = await publishUnderLock(OSTIA, admin, null, { membershipId: arrival }, undefined, { batchId: BATCH });
 
     expect(refusal).toBeUndefined();
-    expect((await entry(OSTIA, 'published')).details).toMatchObject({
-      membershipId: arrival, kindId: archaeologyKind, bulk: true, syncLogId: runId,
+    expect(await entry(OSTIA, 'published')).toMatchObject({
+      record_id: arrival, kind_id: archaeologyKind, batch_id: BATCH, sync_log_id: null,
     });
   });
 
-  it('a curator considered on its card carries neither mark', async () => {
+  it('a curator considered on its card names no batch', async () => {
     const { refusal } = await publishUnderLock(OSTIA, admin, null, { membershipId: arrival });
 
     expect(refusal).toBeUndefined();
-    const { details } = await entry(OSTIA, 'published');
-    expect(details).toMatchObject({ membershipId: arrival, kindId: archaeologyKind });
-    expect(details).not.toHaveProperty('bulk');
-    expect(details).not.toHaveProperty('syncLogId');
+    expect(await entry(OSTIA, 'published')).toMatchObject({
+      record_id: arrival, kind_id: archaeologyKind, batch_id: null, sync_log_id: null,
+    });
   });
 
-  it('is told from a bulk one in one query', async () => {
+  it('is told from a batch one in one query', async () => {
     const capitolineArrival = (await pool.query<{ id: number }>(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state)
        SELECT $1, s.kind_id, s.id, 'Q86310001', 'pending' FROM experience_sources s WHERE s.name = 'Archaeology'
        RETURNING id`,
       [CAPITOLINE],
     )).rows[0].id;
-    await publishUnderLock(OSTIA, admin, null, { membershipId: arrival }, undefined, { bulk: true });
+    await publishUnderLock(OSTIA, admin, null, { membershipId: arrival }, undefined, { batchId: BATCH });
     await publishUnderLock(CAPITOLINE, admin, null, { membershipId: capitolineArrival });
 
     const considered = await pool.query<{ experience_id: number }>(
       `SELECT experience_id FROM experience_curation_log
-        WHERE action = 'published' AND experience_id = ANY($1::int[]) AND (details ? 'bulk') IS NOT TRUE`,
+        WHERE action = 'published' AND experience_id = ANY($1::int[]) AND batch_id IS NULL`,
       [[CAPITOLINE, OSTIA]],
     );
     expect(considered.rows.map(row => row.experience_id)).toEqual([CAPITOLINE]);
   });
 });
 
+describe('who acted (#2650)', () => {
+  it("logs a run's refusal of a place it had let in as the catalogue's, with its run", async () => {
+    await logCurationActsInTx([{
+      experienceId: OSTIA, curatorId: null, action: 'admission_changed', syncLogId: runId,
+      membership: { id: arrival, kindId: archaeologyKind },
+    }]);
+
+    const row = await pool.query<{ actor: string; curator_id: number | null; sync_log_id: number | null }>(
+      "SELECT actor, curator_id, sync_log_id FROM experience_curation_log WHERE experience_id = $1 AND action = 'admission_changed'",
+      [OSTIA],
+    );
+    expect(row.rows).toEqual([{ actor: 'catalogue', curator_id: null, sync_log_id: runId }]);
+  });
+
+  it('refuses a curator\'s act with no curator, and a run named on an act that is not its own', async () => {
+    await expect(pool.query(
+      "INSERT INTO experience_curation_log (experience_id, actor, action) VALUES ($1, 'catalogue', 'kept_out')", [OSTIA],
+    )).rejects.toThrow(/curator_check/);
+    await expect(pool.query(
+      "INSERT INTO experience_curation_log (experience_id, actor, action) VALUES ($1, 'curator', 'kept_out')", [OSTIA],
+    )).rejects.toThrow(/curator_check/);
+    await expect(pool.query(
+      "INSERT INTO experience_curation_log (experience_id, curator_id, action, sync_log_id) VALUES ($1, $2, 'published', $3)",
+      [OSTIA, admin, runId],
+    )).rejects.toThrow(/run_act/);
+  });
+});
+
 describe('a batch answer in the review feed', () => {
-  it('turning away a selection of many marks each refusal bulk, with the run that brought it', async () => {
+  it('turning away a selection of many names the batch on each refusal', async () => {
     const outcome = await answerRow({
-      experienceId: OSTIA, userId: admin, logRegionId: null, runId, membershipId: arrival, bulk: true,
+      experienceId: OSTIA, userId: admin, logRegionId: null, runId, membershipId: arrival, batchId: BATCH,
       reasonCode: 'not-worth-a-visit',
     }, 'waiting', 'reject');
 
     expect(outcome).not.toHaveProperty('refusal');
-    expect((await entry(OSTIA, 'arrival_refused')).details).toMatchObject({
-      membershipId: arrival, kindId: archaeologyKind, bulk: true, syncLogId: runId,
+    expect(await entry(OSTIA, 'arrival_refused')).toMatchObject({
+      record_id: arrival, kind_id: archaeologyKind, reason_code: 'not-worth-a-visit', batch_id: BATCH,
     });
   });
 
-  it("a selection of one is the card's own answer and carries no mark", async () => {
+  it("a selection of one is the card's own answer and names no batch", async () => {
     await answerRow({
-      experienceId: OSTIA, userId: admin, logRegionId: null, runId, membershipId: arrival, bulk: false,
+      experienceId: OSTIA, userId: admin, logRegionId: null, runId, membershipId: arrival,
       reasonCode: 'not-worth-a-visit',
     }, 'waiting', 'reject');
 
-    expect((await entry(OSTIA, 'arrival_refused')).details).not.toHaveProperty('bulk');
+    expect((await entry(OSTIA, 'arrival_refused')).batch_id).toBeNull();
   });
 });
 
 describe('the reason an act that must give one gives (#863)', () => {
   it('a batch that turns arrivals away keeps its one reason and the words in each entry', async () => {
     const outcome = await answerRow({
-      experienceId: OSTIA, userId: admin, logRegionId: null, runId, membershipId: arrival, bulk: true,
+      experienceId: OSTIA, userId: admin, logRegionId: null, runId, membershipId: arrival, batchId: BATCH,
       reasonCode: 'not-one-place', note: 'a trail network, not one site',
     }, 'waiting', 'reject');
 
     expect(outcome).not.toHaveProperty('refusal');
-    expect((await entry(OSTIA, 'arrival_refused')).details).toMatchObject({
-      membershipId: arrival, kindId: archaeologyKind, reasonCode: 'not-one-place', note: 'a trail network, not one site',
+    expect(await entry(OSTIA, 'arrival_refused')).toMatchObject({
+      record_id: arrival, kind_id: archaeologyKind, reason_code: 'not-one-place', details: { note: 'a trail network, not one site' },
     });
   });
 
   it('a batch refuses an arrival rejected without a reason, and writes nothing', async () => {
     const outcome = await answerRow({
-      experienceId: OSTIA, userId: admin, logRegionId: null, runId, membershipId: arrival, bulk: true,
+      experienceId: OSTIA, userId: admin, logRegionId: null, runId, membershipId: arrival, batchId: BATCH,
     }, 'waiting', 'reject');
 
     expect(outcome).toMatchObject({ refusal: { status: 400 } });
@@ -214,8 +256,8 @@ describe('the reason an act that must give one gives (#863)', () => {
     });
 
     expect(refusal).toBeUndefined();
-    expect((await entry(CAPITOLINE, 'admission_overridden')).details).toMatchObject({
-      membershipId: artMembership, kindId: artKind, reasonCode: 'missing-from-rule', reason: 'not a museum class',
+    expect(await entry(CAPITOLINE, 'admission_overridden')).toMatchObject({
+      record_id: artMembership, kind_id: artKind, reason_code: 'missing-from-rule', details: { reason: 'not a museum class' },
     });
   });
 });
@@ -229,9 +271,9 @@ describe("a curator's hand on a place in a region", () => {
     });
     await unassignExperienceFromRegion({ params, query: {}, caller: caller() });
 
-    expect(await entry(CAPITOLINE, 'added_to_region')).toEqual({
-      region_id: LAZIO,
-      details: { before: { assignment: null, rejected: false }, note: 'its Lazio branch', reasonCode: 'other' },
+    expect(await entry(CAPITOLINE, 'added_to_region')).toMatchObject({
+      region_id: LAZIO, reason_code: 'other',
+      details: { before: { assignment: null, rejected: false }, note: 'its Lazio branch' },
     });
     expect((await entry(CAPITOLINE, 'removed_from_region')).details).toEqual({
       before: { assignment: 'manual', rejected: false },
@@ -248,11 +290,11 @@ describe("a curator's hand on a place in a region", () => {
     });
     await removeExperienceFromRegion({ params, query: { reasonCode: 'wrong-place' }, caller: caller() });
 
-    expect((await entry(CAPITOLINE, 'rejected')).details).toEqual({
-      reason: 'it stands in Rome', reasonCode: 'wrong-place', before: { assignment: 'auto', rejected: false },
+    expect(await entry(CAPITOLINE, 'rejected')).toMatchObject({
+      reason_code: 'wrong-place', details: { reason: 'it stands in Rome', before: { assignment: 'auto', rejected: false } },
     });
-    expect((await entry(CAPITOLINE, 'removed_from_region')).details).toEqual({
-      reasonCode: 'wrong-place', before: { assignment: 'auto', rejected: true },
+    expect(await entry(CAPITOLINE, 'removed_from_region')).toMatchObject({
+      reason_code: 'wrong-place', details: { before: { assignment: 'auto', rejected: true } },
     });
   });
 
@@ -263,8 +305,8 @@ describe("a curator's hand on a place in a region", () => {
       'SELECT reason FROM experience_rejections WHERE experience_id = $1 AND region_id = $2', [CAPITOLINE, LAZIO],
     );
     expect(rejection.rows[0].reason).toBe('Same as another');
-    expect(await entry(CAPITOLINE, 'rejected')).toEqual({
-      region_id: LAZIO, details: { reasonCode: 'duplicate', before: { assignment: null, rejected: false } },
+    expect(await entry(CAPITOLINE, 'rejected')).toMatchObject({
+      region_id: LAZIO, reason_code: 'duplicate', details: { before: { assignment: null, rejected: false } },
     });
   });
 
@@ -306,7 +348,7 @@ describe('the region the curator had open (#863)', () => {
     expect((await entry(CAPITOLINE, 'kept_out')).region_id).toBe(LAZIO);
     expect((await entry(CAPITOLINE, 'admission_overridden')).region_id).toBe(LAZIO);
     expect(await entry(CAPITOLINE, 'kind_added')).toMatchObject({
-      region_id: LAZIO, details: { kindId: archaeologyKind, reasonCode: 'missing-from-rule' },
+      region_id: LAZIO, kind_id: archaeologyKind, reason_code: 'missing-from-rule',
     });
   });
 
@@ -411,7 +453,7 @@ describe('an act every screen asks why, sent without a reason (#863)', () => {
       params: { id: String(CAPITOLINE) }, body: { regionId: LAZIO, reasonCode: 'wrong-place' },
     });
 
-    expect((await entry(CAPITOLINE, 'rejected')).details).toMatchObject({ reasonCode: 'wrong-place' });
+    expect((await entry(CAPITOLINE, 'rejected')).reason_code).toBe('wrong-place');
   });
 });
 
@@ -429,9 +471,9 @@ describe('several acts in one statement', () => {
       client.release();
     }
 
-    expect(await entry(CAPITOLINE, 'separated')).toEqual({
-      region_id: LAZIO, details: { note: 'one', membershipId: artMembership, kindId: artKind },
+    expect(await entry(CAPITOLINE, 'separated')).toMatchObject({
+      region_id: LAZIO, record_id: artMembership, kind_id: artKind, details: { note: 'one' },
     });
-    expect(await entry(OSTIA, 'merged')).toEqual({ region_id: null, details: { note: 'two' } });
+    expect(await entry(OSTIA, 'merged')).toMatchObject({ region_id: null, record_id: null, kind_id: null, details: { note: 'two' } });
   });
 });

@@ -412,13 +412,15 @@ describe('a curator\'s answer about a part is written on its record, and its poi
 
     expect(refused).toBe(2);
     const record = (await pool.query(
-      `SELECT admission, admission_reason, admission_answered_at FROM source_records
+      `SELECT admission, admission_reason FROM source_records
         WHERE source_id = $1 AND whole_id = $2 AND external_id = $3`,
       [COMPONENTS_SOURCE, SITE, QUARRY.ref],
     )).rows[0];
     expect(record).toMatchObject({ admission: 'refused', admission_reason: CURATOR_REFUSAL_REASON });
-    expect((await quarryPoints()).map(point => point.refused_at?.toISOString()))
-      .toEqual([record.admission_answered_at.toISOString(), record.admission_answered_at.toISOString()]);
+    // Every line point at the one answer: the moment the curator turned the part down.
+    const refusedAt = (await quarryPoints()).map(point => point.refused_at?.toISOString());
+    expect(refusedAt[0]).toBeDefined();
+    expect(refusedAt).toEqual([refusedAt[0], refusedAt[0]]);
     expect(await outOfStep()).toEqual([]);
 
     await answer((client, lock) => restoreRefusedPoints(client, lock));

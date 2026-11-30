@@ -93,14 +93,14 @@ export async function acceptSourceUnderLock(
   fields: string[] | 'all',
   expectedSyncLogId: number,
   /** Set when one answer took the values of a selection of many (#863). */
-  bulk?: { syncLogId: number | null },
+  batchId?: string,
 ): Promise<{ result?: AcceptSourceResult; refusal?: { status?: number; error: string; fromSyncLogId?: number } }> {
   const pictureCredit = await proposedPictureCredit(experienceId, fields);
   // A corrected World Heritage fact is the World Heritage membership's (#2648): the
   // caller's UNESCO scope, resolved before the transaction and applied to `open` under it.
   const heritageAllowed = await mayAnswerHeritage(experienceId, userId, fields);
   const outcome = await applyProposedFields(
-    experienceId, userId, logRegionId, fields, expectedSyncLogId, pictureCredit, bulk, heritageAllowed,
+    experienceId, userId, logRegionId, fields, expectedSyncLogId, pictureCredit, batchId, heritageAllowed,
   );
   if (outcome.refusal) return { refusal: outcome.refusal };
   const {
@@ -249,7 +249,7 @@ async function applyProposedFields(
   fields: string[] | 'all',
   expectedSyncLogId: number,
   pictureCredit: PictureCredit | null,
-  bulk: { syncLogId: number | null } | undefined,
+  batchId: string | undefined,
   heritageAllowed: boolean,
 ): Promise<{
   applied: string[];
@@ -499,7 +499,7 @@ async function applyProposedFields(
 
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: 'accepted_source', regionId: logRegionId,
-      membership: membershipRead(proposal.rows[0]), bulk,
+      membership: membershipRead(proposal.rows[0]), batchId,
       details: {
         fields: loggedFields(open, written),
         // Only when there were any, so the trail of every other accepted field

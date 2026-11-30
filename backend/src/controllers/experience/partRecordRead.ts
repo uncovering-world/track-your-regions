@@ -175,7 +175,7 @@ export async function listPlaceParts(
             EXISTS (SELECT 1 FROM ${MEMBERSHIPS} said JOIN experience_sources s ON s.id = said.source_id
                      WHERE said.whole_id = p.whole_id AND said.experience_id = p.part_id
                        AND s.id_scheme = 'wikidata-statement') AS statement,
-            word.admission, word.admission_answered_at AS answered_at,
+            word.admission, said_last.at AS answered_at,
             -- The note as the place's own history shows it to the caller: a row
             -- naming a region outside a region-scoped caller's reads as none.
             CASE WHEN said_last.visible THEN said_last.curator_id END AS last_curator,
@@ -188,7 +188,7 @@ export async function listPlaceParts(
        -- history, where it stands as on the other place's, under the curation
        -- log's own rule for a row (curationLogController.ts).
        LEFT JOIN LATERAL (
-         SELECT l.curator_id, NULLIF(l.details->>'note', '') AS note,
+         SELECT l.created_at AS at, l.curator_id, NULLIF(l.details->>'note', '') AS note,
                 ($3::boolean OR ${CURATOR_PLACE_SCOPE_EXISTS} OR l.region_id IS NULL
                  OR l.region_id IN (SELECT id FROM curator_scoped_regions)) AS visible
            FROM experience_curation_log l

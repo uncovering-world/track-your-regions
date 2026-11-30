@@ -110,13 +110,13 @@ describe('taking a published place out of one kind', () => {
     expect(row).toEqual({ admission: 'refused', pinned: true, admission_reason: CURATOR_REFUSAL_REASON });
 
     const log = await pool.query(
-      "SELECT details FROM experience_curation_log WHERE experience_id = $1 AND action = 'kept_out'", [CONCORD],
+      "SELECT record_id, kind_id, details FROM experience_curation_log WHERE experience_id = $1 AND action = 'kept_out'", [CONCORD],
     );
-    expect(log.rows.map(r => r.details)).toEqual([{
-      membershipId: archaeology, kindId: (await pool.query<{ kind_id: number }>(
+    expect(log.rows).toEqual([{
+      record_id: archaeology, kind_id: (await pool.query<{ kind_id: number }>(
         'SELECT kind_id FROM source_records WHERE id = $1', [archaeology],
       )).rows[0].kind_id,
-      kind: 'Archaeology', reason: CURATOR_REFUSAL_REASON, note: 'Not a must: only the podium is left',
+      details: { kind: 'Archaeology', reason: CURATOR_REFUSAL_REASON, note: 'Not a must: only the podium is left' },
     }]);
 
     expect(await kinds()).toEqual(expect.arrayContaining([

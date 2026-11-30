@@ -247,9 +247,9 @@ describe('editExperience claim locking', () => {
       ([sql]) => typeof sql === 'string' && sql.includes('experience_curation_log'),
     ) as [string, unknown[]] | undefined;
     // An `old` value read before the lock names a version that was already
-    // gone by the time the edit was written. `details` is the last parameter:
-    // (experience_id, curator_id, 'edited', region_id, details)
-    const details = String(insert![1].at(-1));
+    // gone by the time the edit was written. `details` is the fifth parameter:
+    // (experience_id, curator_id, 'edited', region_id, details, …)
+    const details = String(insert![1][4]);
     expect(details).toContain('Name at lock time');
     expect(details).not.toContain('Stale name');
   });
