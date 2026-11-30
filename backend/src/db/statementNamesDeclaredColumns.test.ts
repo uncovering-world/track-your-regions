@@ -43,19 +43,37 @@ const INIT_DIR = repoFile('db', 'init');
 
 type Schema = Map<string, Set<string>>;
 
+const CONSTRAINT_LINE = /^(PRIMARY|UNIQUE|CONSTRAINT|FOREIGN|CHECK|EXCLUDE)\b/i;
+const COLUMN_START = /^"?([a-z_]\w*)"?\s/i;
+
+/**
+ * The columns one line of a `CREATE TABLE` block declares. A line may declare
+ * several (`from_year integer, from_month smallint, from_day smallint,`): each
+ * piece after a comma outside a string and outside parentheses is one too.
+ */
+function lineColumns(raw: string): string[] {
+  const line = raw.trim();
+  if (line === '' || line.startsWith('--') || CONSTRAINT_LINE.test(line)) return [];
+  let bare = '';
+  let depth = 0;
+  let quoted = false;
+  for (const ch of line.split('--')[0]) {
+    if (ch === "'") quoted = !quoted;
+    else if (!quoted && ch === '(') depth += 1;
+    else if (!quoted && ch === ')') depth -= 1;
+    else if (!quoted && depth === 0) bare += ch;
+  }
+  return bare.split(',').flatMap((piece) => {
+    const column = COLUMN_START.exec(piece.trim() + ' ');
+    return column && !CONSTRAINT_LINE.test(piece.trim()) ? [column[1]] : [];
+  });
+}
+
 /** Table → the columns its `CREATE TABLE` block and its `ADD COLUMN` clauses declare. */
 function declaredColumns(schema: string): Schema {
   const tables: Schema = new Map();
-  const constraint = /^(PRIMARY|UNIQUE|CONSTRAINT|FOREIGN|CHECK|EXCLUDE)\b/i;
   for (const [, table, body] of schema.matchAll(/^CREATE TABLE (?:IF NOT EXISTS )?(?:workbench\.)?(\w+) \(\n([\s\S]*?)^\);/gm)) {
-    const columns = new Set<string>();
-    for (const raw of body.split('\n')) {
-      const line = raw.trim();
-      if (line === '' || line.startsWith('--') || constraint.test(line)) continue;
-      const column = /^"?([a-z_]\w*)"?\s/i.exec(line);
-      if (column) columns.add(column[1]);
-    }
-    tables.set(table, columns);
+    tables.set(table, new Set(body.split('\n').flatMap(lineColumns)));
   }
   // `ALTER TABLE t ADD COLUMN IF NOT EXISTS c …` on one line, or split over two
   // (`ALTER TABLE t` on one line, `ADD COLUMN IF NOT EXISTS c …` on the next).

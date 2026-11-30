@@ -253,6 +253,19 @@ const LISTING_WRITE = 'record_listings is written by its writer module only (ADR
   + 'src/db/listingWriter.ts, taking the place\'s LockedExperience token.';
 const LISTING_WRITE_RULES = [...spelledWriteRules('record_listings', LISTING_WRITE)];
 
+/**
+ * What OpenStreetMap proposes of a place's closures and seasons (#2649): the
+ * proposals `src/db/timeProposalWriter.ts` writes for a run's pass and a
+ * curator's answer, and the seasons `src/db/seasonWriter.ts` writes under the
+ * place's lock.
+ */
+const TIME_PROPOSAL_WRITE = 'experience_time_proposals is written by its writer module only (ADR-0069): add a named '
+  + 'write to src/db/timeProposalWriter.ts.';
+const TIME_PROPOSAL_WRITE_RULES = [...spelledWriteRules('experience_time_proposals', TIME_PROPOSAL_WRITE)];
+const SEASON_WRITE = 'place_seasons is written by its writer module only (ADR-0069): add a named write to '
+  + 'src/db/seasonWriter.ts, taking the place\'s LockedExperience token.';
+const SEASON_WRITE_RULES = [...spelledWriteRules('place_seasons', SEASON_WRITE)];
+
 /** A curator's choice between two sources' views of a place (#1246): `viewChoices.ts`. */
 const VIEW_CHOICE_WRITE = 'experience_view_choices is written by its writer module only (ADR-0077): add a named write to '
   + 'src/controllers/experience/viewChoices.ts, taking the place\'s LockedExperience token.';
@@ -537,7 +550,8 @@ const SOURCE_RULE_FAMILIES = [
   TRANSACTION_RULES, RESPONSE_SHAPE_RULES, ERROR_TEXT_RULES, READER_PREDICATE_RULES,
   EXPERIENCE_WRITE_RULES, EXPERIENCE_LOCATION_WRITE_RULES, WORK_WRITE_RULES, REGION_WRITE_RULES,
   CONFLICT_DECISION_WRITE_RULES, HELD_DECISION_WRITE_RULES, SYNC_CHANGE_WRITE_RULES, MEMBERSHIP_WRITE_RULES,
-  PART_WRITE_RULES, PLACE_PERIOD_WRITE_RULES, HERITAGE_WRITE_RULES, LISTING_WRITE_RULES, VIEW_CHOICE_WRITE_RULES, VIEW_SUGGESTION_WRITE_RULES,
+  PART_WRITE_RULES, PLACE_PERIOD_WRITE_RULES, HERITAGE_WRITE_RULES, LISTING_WRITE_RULES, TIME_PROPOSAL_WRITE_RULES, SEASON_WRITE_RULES,
+  VIEW_CHOICE_WRITE_RULES, VIEW_SUGGESTION_WRITE_RULES,
   COMPONENT_ITEM_PROPOSAL_WRITE_RULES,
   COMPONENT_ITEM_SUGGESTION_WRITE_RULES, POINT_HINT_SUGGESTION_WRITE_RULES, MERGE_PROPOSAL_WRITE_RULES,
   MERGE_SUGGESTION_WRITE_RULES,
@@ -550,7 +564,8 @@ const SOURCE_RULE_FAMILIES = [
 const TABLE_WRITE_FAMILIES = [
   EXPERIENCE_WRITE_RULES, EXPERIENCE_LOCATION_WRITE_RULES, WORK_WRITE_RULES, REGION_WRITE_RULES,
   CONFLICT_DECISION_WRITE_RULES, HELD_DECISION_WRITE_RULES, SYNC_CHANGE_WRITE_RULES, MEMBERSHIP_WRITE_RULES,
-  PART_WRITE_RULES, PLACE_PERIOD_WRITE_RULES, HERITAGE_WRITE_RULES, LISTING_WRITE_RULES, VIEW_CHOICE_WRITE_RULES, VIEW_SUGGESTION_WRITE_RULES,
+  PART_WRITE_RULES, PLACE_PERIOD_WRITE_RULES, HERITAGE_WRITE_RULES, LISTING_WRITE_RULES, TIME_PROPOSAL_WRITE_RULES, SEASON_WRITE_RULES,
+  VIEW_CHOICE_WRITE_RULES, VIEW_SUGGESTION_WRITE_RULES,
   COMPONENT_ITEM_PROPOSAL_WRITE_RULES,
   COMPONENT_ITEM_SUGGESTION_WRITE_RULES, POINT_HINT_SUGGESTION_WRITE_RULES, MERGE_PROPOSAL_WRITE_RULES,
   MERGE_SUGGESTION_WRITE_RULES,
@@ -817,6 +832,18 @@ export default [
     files: ['src/db/listingWriter.ts'],
     rules: {
       'no-restricted-syntax': restrictedSyntaxWithout(LISTING_WRITE_RULES),
+    },
+  },
+  {
+    files: ['src/db/timeProposalWriter.ts'],
+    rules: {
+      'no-restricted-syntax': restrictedSyntaxWithout(TIME_PROPOSAL_WRITE_RULES),
+    },
+  },
+  {
+    files: ['src/db/seasonWriter.ts'],
+    rules: {
+      'no-restricted-syntax': restrictedSyntaxWithout(SEASON_WRITE_RULES),
     },
   },
   {

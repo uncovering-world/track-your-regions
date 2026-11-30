@@ -70,6 +70,34 @@ export const ENDING_WORDS = {
 } as const satisfies Record<PlaceEnding, string>;
 
 /**
+ * Why a place is closed for a time (#2649, mock C6): a closed list, so that a
+ * curator's answers can be counted. The Pergamon Museum is closed for
+ * renovation. The schema keeps a closure's reason in `place_periods.what` and
+ * holds it to this list.
+ */
+export const CLOSURE_REASONS = ['renovation', 'repair', 'safety', 'other'] as const;
+export type ClosureReason = (typeof CLOSURE_REASONS)[number];
+
+/** Each reason as the curator's pop-up list offers it. */
+export const CLOSURE_REASON_WORDS = {
+  renovation: 'Renovation',
+  repair: 'Repair after damage',
+  safety: 'Safety',
+  other: 'Other',
+} as const satisfies Record<ClosureReason, string>;
+
+/**
+ * Whether a season's months are a season: each a month of the year, and the
+ * window from the first to the last (which may wrap over the new year) leaves
+ * at least one month out. Verla opens from May to September; a window from
+ * May to April is the whole year and no season.
+ */
+export function isSeason(fromMonth: number, untilMonth: number): boolean {
+  const month = (m: number) => Number.isInteger(m) && m >= 1 && m <= 12;
+  return month(fromMonth) && month(untilMonth) && (untilMonth - fromMonth + 12) % 12 !== 11;
+}
+
+/**
  * The earliest year a place may begin. The Cave of Altamira's paintings are
  * dated to about 35,000 BC; a work in a museum may be older, and its year is
  * `treasures.year`, not this.
@@ -219,8 +247,9 @@ export const PLACE_STOOD: PeriodSays = 'stood';
 
 /**
  * What a run reports of a place: the periods in which it stood, and the end of
- * a use. A closure and an occurrence are a curator's entries, since no source
- * the runs read states them for the places the catalogue offers.
+ * a use. A closure is a curator's: OpenStreetMap's `opening_hours` proposes
+ * it, and only a curator's yes writes it (#2649). An occurrence has no source
+ * yet (ADR-0217 decision 9).
  */
 export const REPORTED_SAYS: readonly PeriodSays[] = ['stood', 'used'];
 
