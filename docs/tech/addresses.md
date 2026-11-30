@@ -178,11 +178,11 @@ decision 5.
 | `sort=question` | The class-first order. `date` is the default and writes nothing |
 | `q=cologne` | The search, trimmed and capped at 100 characters — the API's own limit for it |
 | `source=1,3` | The sources, by id |
-| `kind=arrival,refused` | The questions: `conflict`, `sources`, `withdrawn`, `refused`, `missing`, `component-items`, `merge-proposals`, `pin-question`, `visit-question`, `approximate-points`, `approximate-unhinted`, `find-sites`, and the three gated kinds: `arrival`, `held`, `contents` |
+| `kind=arrival,refused` | The questions, in the API's words: every kind of the queue's schema (`QueueKind`, read from the generated client, so `held-periods` and `time-proposals` among them) but `waiting`, whose three gated kinds `arrival`, `held` and `contents` stand in its place, as the Question chip offers them |
 | `region=6737`, `region=none` | A region and everything under it, or the objects in no region at all |
 | `run=98` | The run that asked |
 | `aside=show` | Show the batches this curator has set aside, which are otherwise out of the list. Picking a set-aside run in the Run chip turns it on with the filter, in one write: that chip counts its runs before the set-aside rows are dropped, so the batch it offers would otherwise be filtered to a list the page hides |
-| `row=waiting:126` | The question open on the right, by the list's own key |
+| `row=waiting:126` | The question open on the right, by the list's own key: a kind of `ROW_KINDS` (`components/curation/queueRowTypes.ts`, the list `RowKind` is read from) and the id |
 | `view=map` | The queue's questions on a map instead of listed (#2477), written after `row`. `questions`, the list, is the default and writes nothing |
 | `view=crowded` | The *Crowded cities* tab (#2282). `questions`, the queue, is the default and writes nothing; any other value reads as it |
 | `crowd=7-9-square` | The crowded city's group open on that tab: its leaf region (`none` for arrivals no world view places), its kind and its type where it has one (`crowdKeyOf`), so `none-4` and `12-7-bell-tower` read too. A type's words are separated by one space, written `+` as the search's are: Places of worship's holy sites in a region read `crowd=21-4-holy+site`. Read and written only with `view=crowded` |
