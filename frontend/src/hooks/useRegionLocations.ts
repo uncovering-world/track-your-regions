@@ -29,7 +29,6 @@ import { queryKeys } from '../api/queryKeys';
  */
 export function useRegionLocations(
   regionId: number | null,
-  includeLost = false,
   /**
    * Must match the list the caller draws. Map mode reads a region without its
    * descendants and so defaults to `false`; Discover reads a region *and* its
@@ -40,11 +39,13 @@ export function useRegionLocations(
   includeChildren = false,
 ) {
   const { data } = useQuery({
-    // `includeLost` and `includeChildren` are part of the key: each pair of
-    // answers is a different set, and sharing a cache entry would leave a row
-    // without its markers until the batch happened to be refetched.
-    queryKey: queryKeys.experiences.regionLocations(regionId, includeLost, includeChildren),
-    queryFn: () => fetchRegionExperienceLocations(regionId!, { includeChildren, includeLost }),
+    // `includeChildren` is part of the key: each answer is a different set,
+    // and sharing a cache entry would leave a row without its markers until the
+    // batch happened to be refetched. It holds the points of each kind's
+    // section too (ADR-0217 decision 7), which the map draws while the section
+    // is open.
+    queryKey: queryKeys.experiences.regionLocations(regionId, includeChildren),
+    queryFn: () => fetchRegionExperienceLocations(regionId!, { includeChildren }),
     enabled: regionId != null,
     staleTime: 300_000, // 5 min — locations don't change often
   });

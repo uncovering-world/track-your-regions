@@ -153,6 +153,24 @@
       "floor": true
     },
     {
+      "id": "lost-toggle",
+      "what": "the \"show what is gone\" toggle and the Lost and Former chips: a kind's places that no longer stand or are no longer listed are in its section at the end of its list (ADR-0217 decision 7, noLongerSql, NoLongerRow), and today's list, its count and its markers hold what stands and is listed",
+      "names": [
+        "includeLost",
+        "lostHidden",
+        "lostHiddenLabel",
+        "HIDE_LOST_LABEL",
+        "lostInKind",
+        "showLost",
+        "experienceShownWithGoneSql",
+        "keptAsFormerSql",
+        "LifecycleChip"
+      ],
+      "slice": "S2",
+      "issue": 2649,
+      "state": "retired"
+    },
+    {
       "id": "membership-facts",
       "what": "a membership's facts JSON; World Heritage's keys go to its inscription in S1 (#2648), and the admission slice drops the rest with the column: the reference model holds kind facts as typed claims and tables (world_heritage_inscriptions, record_rule_reads)",
       "pattern": "\\b(?:m|sr|mem|rec|record|membership|source_records|wh)\\.facts\\b|\\bfacts\\s*(?:->>?|#>>?|\\?\\|?|\\?&|@>|\\|\\|)|['\"]facts['\"]|\\bfacts\\s+JSONB\\b",

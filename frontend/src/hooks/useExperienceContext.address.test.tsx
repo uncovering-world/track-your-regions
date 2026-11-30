@@ -48,7 +48,7 @@ function useUnderTest() {
 describe('the open card is in the address', () => {
   beforeEach(() => {
     mockFetchByRegion.mockReset();
-    mockFetchByRegion.mockResolvedValue({ experiences: [STONEHENGE], total: 1, lostHidden: 0 });
+    mockFetchByRegion.mockResolvedValue({ experiences: [STONEHENGE], total: 1, noLonger: [] });
     mockFetchOne.mockReset();
     mockFetchOne.mockRejectedValue(new ApiError('Experience not found', 404, 'Experience not found', undefined));
   });
@@ -102,6 +102,23 @@ describe('the open card is in the address', () => {
     await waitFor(() => expect(result.current.at).toBe('/wv/5/r/6737-europe'));
     expect(result.current.type).toBe('REPLACE');
     expect(result.current.ctx.selectedExperienceId).toBeNull();
+  });
+
+  it('keeps a card its kind\'s section holds, and opens that section for it once (ADR-0217 decision 7)', async () => {
+    // Search lands in Dublin with Nelson's Pillar in the address: no list of
+    // today holds it, its kind's section does.
+    const pillar = { id: 4500, name: "Nelson's Pillar", kind_id: 6, kind_name: 'Monuments & memorials' };
+    mockFetchByRegion.mockResolvedValue({ experiences: [STONEHENGE], total: 1, noLonger: [pillar] });
+    const { result } = renderHook(useUnderTest, { wrapper: wrapperAt('/wv/5/r/6737-europe/e/4500') });
+
+    await waitFor(() => expect(result.current.ctx.noLonger.open.has(6)).toBe(true));
+    await waitFor(() => expect(result.current.at).toBe("/wv/5/r/6737-europe/e/4500-nelson-s-pillar"));
+    expect(result.current.ctx.selectedExperienceId).toBe(4500);
+    expect(result.current.ctx.noLonger.shown.map(row => row.id)).toEqual([4500]);
+
+    // Folded by the reader, it stays folded for the same card.
+    act(() => { result.current.ctx.noLonger.toggle(6); });
+    expect(result.current.ctx.noLonger.open.has(6)).toBe(false);
   });
 
   it('moves the address of a place a merge folded to the surviving place\'s card, in place', async () => {

@@ -10,7 +10,7 @@
  * them, where the treasures are a side note beside the building — gets the chip
  * where the count is actually above zero.
  *
- * Sized to match `LifecycleChip`, the badge it sits beside in every row and
+ * Sized to match `NoLongerChip`, the badge it sits beside in every row and
  * card: MUI's own `size="small"` (24px) reads a third taller than the other
  * badges on the same line. No margin of its own — every container this chip
  * is mounted in already lays its children out with a `gap`, so an `ml` here

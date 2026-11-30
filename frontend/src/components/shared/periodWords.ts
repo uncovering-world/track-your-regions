@@ -20,15 +20,19 @@ const ordinal = (n: number): string => {
   return `${n}${({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[n % 10] ?? 'th'}`;
 };
 
-/** One end of a period as a reader reads it. */
-export function periodDateWords(date: PeriodDate): string {
+/** A date's own words, its circa left out: "1880s", "12th century", "10th millennium BC", a day in the reader's locale. */
+export function dateCoreWords(date: Pick<PeriodDate, 'year' | 'month' | 'day' | 'span'>): string {
   const era = date.year < 0 ? ' BC' : '';
   const year = Math.abs(date.year);
-  let words: string;
-  if (date.span === 'decade') words = `${year - (year % 10)}s${era}`;
-  else if (date.span === 'century') words = `${ordinal(Math.ceil(year / 100))} century${era}`;
-  else if (date.span === 'millennium') words = `${ordinal(Math.ceil(year / 1000))} millennium${era}`;
-  else words = dayWords(date);
+  if (date.span === 'decade') return `${year - (year % 10)}s${era}`;
+  if (date.span === 'century') return `${ordinal(Math.ceil(year / 100))} century${era}`;
+  if (date.span === 'millennium') return `${ordinal(Math.ceil(year / 1000))} millennium${era}`;
+  return dayWords(date);
+}
+
+/** One end of a period as a curator's screen reads it. */
+export function periodDateWords(date: PeriodDate): string {
+  const words = dateCoreWords(date);
   return date.circa ? `c. ${words}` : words;
 }
 

@@ -2,7 +2,8 @@
  * Shared constants and helpers for the ExperienceList components.
  */
 
-import type { Experience } from '../../api/experiences';
+import type { Experience, NoLongerExperience } from '../../api/experiences';
+import type { NoLongerSection } from './noLongerRows';
 import type { TailSection } from './tailRows';
 
 export const OUT_OF_REGION_INITIAL = 3;
@@ -72,7 +73,11 @@ export type FlatRow =
   /** The folded row that ends a group whose kind leaves places out (`tailRows.ts`, #2201). */
   | { kind: 'tail'; group: ExperienceGroupLike; section: TailSection }
   /** One place of an open tail, under that row and apart from the group's own rows. */
-  | { kind: 'tail-place'; exp: Experience };
+  | { kind: 'tail-place'; exp: Experience }
+  /** The folded row that ends a group whose kind holds places no longer there or no longer listed (`noLongerRows.ts`, #2649). */
+  | { kind: 'gone'; group: ExperienceGroupLike; section: NoLongerSection }
+  /** One place of an open section, under that row. */
+  | { kind: 'gone-place'; exp: NoLongerExperience };
 
 /**
  * A row's identity, not its position: the virtualiser caches measured heights
@@ -84,6 +89,8 @@ export function rowKey(row: FlatRow): string {
     case 'tail': return `t:${row.group.kindName}`;
     case 'card': return `c:${row.exp.id}`;
     case 'tail-place': return `p:${row.exp.id}:${row.exp.kind_id}`;
+    case 'gone': return `g:${row.group.kindName}`;
+    case 'gone-place': return `n:${row.exp.id}:${row.exp.kind_id}`;
     default: return `e:${row.exp.id}:${row.exp.kind_id}`;
   }
 }
@@ -106,7 +113,7 @@ export function rowKey(row: FlatRow): string {
  */
 export function rowEstimate(row: FlatRow | undefined): number {
   if (row?.kind === 'header') return 46;
-  if (row?.kind === 'tail') return 40;
+  if (row?.kind === 'tail' || row?.kind === 'gone') return 40;
   return 62;
 }
 
@@ -191,18 +198,31 @@ export function flattenGroups(
   cardAbove: Experience | null = null,
   /** Each group's tail by its name (`tailSections`): a row after its places, and the tail's places under it while open. */
   tails: ReadonlyMap<string, TailSection> = new Map(),
+  /** Each group's section by its name (`noLongerSections`): the last row of the group, its places under it while open. */
+  gone: ReadonlyMap<string, NoLongerSection> = new Map(),
 ): FlatRow[] {
   const rows: FlatRow[] = cardAbove ? [{ kind: 'card', exp: cardAbove }] : [];
   for (const group of groups) {
     rows.push({ kind: 'header', group });
     if (!expandedGroups.has(group.kindName)) continue;
     for (const exp of group.experiences) rows.push({ kind: 'experience', exp });
-    const section = tails.get(group.kindName);
-    if (!section) continue;
-    rows.push({ kind: 'tail', group, section });
-    if (section.open) for (const exp of section.places ?? []) rows.push({ kind: 'tail-place', exp });
+    rows.push(...tailRows(group, tails.get(group.kindName)), ...goneRows(group, gone.get(group.kindName)));
   }
   return rows;
+}
+
+/** A group's tail row, and its places while open; nothing where the kind leaves none out. */
+function tailRows(group: ExperienceGroupLike, section: TailSection | undefined): FlatRow[] {
+  if (!section) return [];
+  const places = section.open ? section.places ?? [] : [];
+  return [{ kind: 'tail', group, section }, ...places.map(exp => ({ kind: 'tail-place' as const, exp }))];
+}
+
+/** A group's section row, and its places while open; nothing where the kind holds none. */
+function goneRows(group: ExperienceGroupLike, section: NoLongerSection | undefined): FlatRow[] {
+  if (!section) return [];
+  const places = section.open ? section.places : [];
+  return [{ kind: 'gone', group, section }, ...places.map(exp => ({ kind: 'gone-place' as const, exp }))];
 }
 
 /**
@@ -228,6 +248,11 @@ export function rowIndexByExperienceId(rows: FlatRow[], echoes?: ReadonlySet<unk
   // one kind and shown in another is aimed at by its shown row (#2201).
   rows.forEach((row, i) => {
     if (row.kind === 'tail-place' && !m.has(row.exp.id)) m.set(row.exp.id, i);
+  });
+  // And a section's place the same way (#2649): the Rodin Gallery, closed as an
+  // art museum, is aimed at by its row in another kind where it has one.
+  rows.forEach((row, i) => {
+    if (row.kind === 'gone-place' && !m.has(row.exp.id)) m.set(row.exp.id, i);
   });
   return m;
 }

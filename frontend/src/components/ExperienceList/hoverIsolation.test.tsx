@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
 import { hoverRevealsCappedPlace, outsideViewLabel } from './utils';
-import { lostHiddenLabel } from '../shared/lostNotice';
 import { ExperienceListItem } from './ExperienceListItem';
 import { ExperienceExpandedDetails } from './ExperienceExpandedDetails';
 import { LocationRow } from './LocationRow';
@@ -31,13 +30,6 @@ describe('hover isolation in the experience list', () => {
 
   it('memoises the place row, of which one card holds up to 112', () => {
     expect(isMemo(LocationRow)).toBe(true);
-  });
-});
-
-describe('lostHiddenLabel', () => {
-  it('uses the singular English actually wants', () => {
-    expect(lostHiddenLabel(1)).toBe('1 in this region no longer exists — show it');
-    expect(lostHiddenLabel(3)).toBe('3 in this region no longer exist — show them');
   });
 });
 

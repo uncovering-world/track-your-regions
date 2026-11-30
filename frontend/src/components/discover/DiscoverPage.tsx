@@ -58,9 +58,7 @@ export function DiscoverPage() {
     placeRowOf,
     curatesRegion,
     experienceSet,
-    lostInKind,
-    showLost,
-    setShowLost,
+    noLonger,
     selectedExperienceId,
     setSelectedExperienceId,
     selectedPointId,
@@ -286,9 +284,7 @@ export function DiscoverPage() {
           curatesRegion={curatesRegion}
           isLoading={experiencesLoading}
           experienceSet={experienceSet}
-          lostInKind={lostInKind}
-          showLost={showLost}
-          onShowLost={setShowLost}
+          noLonger={noLonger}
           onBack={closeExperienceView}
           onSelectExperience={setSelectedExperienceId}
           onOpenPoint={openPointByDot}

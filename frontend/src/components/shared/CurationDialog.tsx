@@ -61,7 +61,6 @@ import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { PictureWithCredit } from './PictureWithCredit';
 import { DescriptionCreditLine } from './DescriptionText';
 import { CurationPlaces } from './CurationPlaces';
-import { verdictOf } from './LifecycleChip';
 import { CurationHistory } from './CurationHistory';
 import { SubjectLinesFields, subjectValues } from './SubjectLinesFields';
 import { PlacePins } from './AdmissionPins';
@@ -272,7 +271,8 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
     },
   });
 
-  const lifecycleVerdict = verdictOf(experience);
+  // Every source of the place stopped listing it, as a curator recorded it.
+  const recordedDelisted = experience?.source_membership === 'former';
 
   const lifecycleMutation = useMutation({
     // Taking *former* back asks nothing; whether the place stands is the Dates section's.
@@ -598,12 +598,12 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
         {/* Taking a delisting back. The review queue lists only rows a run
             flagged, so it lets go of an object the moment it is answered: this
             is the one surface a curator can still reach it from. */}
-        {lifecycleVerdict === 'former' && (
+        {recordedDelisted && (
           <>
             <Divider sx={{ my: 2 }} />
             <Typography variant="subtitle2" sx={{ mb: 0.5 }}>Recorded as delisted</Typography>
             <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1 }}>
-              It stays in lists and on the map, marked as no longer officially listed.
+              Readers no longer see it in today’s lists. A World Heritage Site is under “No longer listed”. Any other place is in no list until a source lists it again.
             </Typography>
             {lifecycleMutation.isError && (
               <Alert severity="error" sx={{ mb: 1 }}>

@@ -20,6 +20,11 @@
  * link like any other, marked quietly "shadowed", its meaning on the tooltip:
  * it opens in its kind's tail rather than among the group's own rows.
  *
+ * A place in a kind's section (ADR-0217 decision 7, #2649) is a link too,
+ * marked as its section marks it — Nelson's Pillar, "Destroyed in 1966",
+ * under "Monuments & memorials in Dublin" — and opens in Dublin with that
+ * section open.
+ *
  * No pictures here, deliberately: a picture brings the credit line it must be
  * shown with (`ImageCreditLine`), and a row of a jump-to list is not where a
  * photograph earns the two lines that costs. The card the row opens carries
@@ -28,7 +33,7 @@
 
 import { Box, List, ListItem, ListItemButton, ListItemText, ListSubheader, Tooltip, Typography } from '@mui/material';
 import type { ExperienceRegionRef, ExperienceSearchResult } from '../api/experiences';
-import { LifecycleChip } from './shared/LifecycleChip';
+import { NoLongerChip } from './shared/NoLongerChip';
 import { openableRegion } from '../utils/openableRegion';
 import { TAIL_MARK, TAIL_REASON } from './shared/tailNotice';
 
@@ -45,14 +50,17 @@ function unreachableReason(result: ExperienceSearchResult): string {
 }
 
 /**
- * Kind, then where it is — what tells two same-named sites apart. Where is the
- * region the open world view places it in, or, where that view places it
- * nowhere (the default view owns no regions), the smallest region any world
- * view does: the regions arrive most specific first. A place's country name
- * is not shown (#1579).
+ * Kind, then where it is, in words — "Monuments & memorials in Dublin" — what
+ * tells two same-named sites apart. The kind is the section's for a place in
+ * one. Where is the region the open world view places it in, or, where that
+ * view places it nowhere (the default view owns no regions), the smallest
+ * region any world view does: the regions arrive most specific first. A
+ * place's country name is not shown (#1579).
  */
 function context(result: ExperienceSearchResult, region: ExperienceRegionRef | null): string {
-  return [result.kind_name, (region ?? result.regions[0])?.name].filter(Boolean).join(' · ');
+  const kind = result.no_longer?.kind_name ?? result.kind_name;
+  const where = (region ?? result.regions[0])?.name;
+  return where ? `${kind} in ${where}` : kind;
 }
 
 export function ExperienceSearchResults({ results, worldViewId, onSelect }: ExperienceSearchResultsProps) {
@@ -79,7 +87,9 @@ export function ExperienceSearchResults({ results, worldViewId, onSelect }: Expe
                 >
                   {result.name}
                 </Typography>
-                <LifecycleChip state={result} />
+                {result.no_longer && (
+                  <NoLongerChip mark={result.no_longer} kindId={result.no_longer.kind_id} kindName={result.no_longer.kind_name} />
+                )}
                 {result.in_tail && (
                   <Typography
                     variant="caption"

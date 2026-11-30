@@ -55,6 +55,7 @@ import { ImageCreditLine } from '../shared/ImageCreditLine';
 import { ExtentLine } from '../shared/ExtentLine';
 import { CommemoratesLine } from '../shared/CommemoratesLine';
 import { DescriptionText } from '../shared/DescriptionText';
+import { DatesLine } from '../shared/DatesLine';
 import { PartOfLine } from '../shared/PartOfLine';
 import { LazyPlaceParts } from '../curation/parts/LazyPlaceParts';
 import { standsInWorldHeritage } from '../../utils/placeKinds';
@@ -166,7 +167,7 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
   // included (#609) — so the same key and no second request: the region path and
   // whether each part lies in the region, a revealed lost place's parts too.
   const { address } = useAppAddress();
-  const { locationsByExperience } = useRegionLocations(address?.regionId ?? null, true, true);
+  const { locationsByExperience } = useRegionLocations(address?.regionId ?? null, true);
   const regionPlaces = locationsByExperience[experience.id];
 
   // Build location list: use public locations as base, overlay visited status when authenticated
@@ -319,6 +320,9 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
             />}
           </Box>
         )}
+
+        {/* When it stood, and when it opened and closed as what its kind holds (#2649). */}
+        <DatesLine details={details} />
 
         {/* Description: the paragraph, the subtitle being under the name */}
         <DescriptionText text={description} source={experience.description_source} adapted={experience.description_adapted} mb={2} />

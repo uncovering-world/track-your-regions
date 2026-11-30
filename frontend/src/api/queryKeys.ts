@@ -122,19 +122,20 @@ export const queryKeys = {
   /** The lists objects appear in, and the points that place them. */
   experiences: {
     all: ['experiences'] as const,
-    /** A region's list, every `showLost` variant of it. */
+    /** A region's list, its sections and its tails. */
     inRegion: (regionId: Id) => ['experiences', 'by-region', regionId] as const,
-    byRegion: (regionId: Id, showLost: boolean) => ['experiences', 'by-region', regionId, showLost] as const,
+    /** A region's list with each kind's section (ADR-0217 decision 7). */
+    byRegion: (regionId: Id) => ['experiences', 'by-region', regionId, 'list'] as const,
     /** What a crowded city leaves out of a region's list, one kind's or every kind's (`null`), under the list's prefix so a write that refetches the list refetches it (#2201). */
     tail: (regionId: Id, kindId: Id, includeChildren = false) =>
       ['experiences', 'by-region', regionId, 'tail', kindId, includeChildren ? 'with-children' : 'alone'] as const,
     search: (query: string) => ['experiences', 'search', query] as const,
     kinds: ['experience-kinds'] as const,
     regionLocationsAll: ['region-locations'] as const,
-    /** A region's location batch, every `includeLost` and `includeChildren` variant of it. */
+    /** A region's location batch, both `includeChildren` variants of it. */
     regionLocationsIn: (regionId: Id) => ['region-locations', regionId] as const,
-    regionLocations: (regionId: Id, includeLost: boolean, includeChildren: boolean) =>
-      ['region-locations', regionId, includeLost, includeChildren] as const,
+    regionLocations: (regionId: Id, includeChildren: boolean) =>
+      ['region-locations', regionId, includeChildren] as const,
     worldPointsAll: ['world-points'] as const,
     /**
      * The key a world-points answer is cached under: the whole question,

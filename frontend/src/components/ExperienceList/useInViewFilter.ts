@@ -42,9 +42,9 @@ export function useInViewFilter(
    */
   selectedExperienceId: number | null,
 ): InViewFilter {
-  // Stored as *which region* the ask was made in, the same shape as `showLost`
-  // in the context and for the same reason: it answers "let me see the rest of
-  // this place", a question about this place rather than a standing preference,
+  // Stored as *which region* the ask was made in, the same shape as a tail's
+  // or a section's open kinds (`useRegionTail`, `useNoLonger`) and for the same
+  // reason: it answers "let me see the rest of this place", a question about this place rather than a standing preference,
   // and an effect-based reset leaves one render where the flag belongs to the
   // region before.
   const [shownFor, setShownFor] = useState<number | null>(null);

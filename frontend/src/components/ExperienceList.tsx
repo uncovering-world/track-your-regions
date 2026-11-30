@@ -23,7 +23,8 @@ import { useOpenedKind } from './ExperienceList/useOpenedKind';
 import { GroupHeader } from './ExperienceList/GroupHeader';
 import { narrowGroups } from './ExperienceList/kindTypes';
 import { NoticeLink } from './shared/NoticeLink';
-import { HIDE_LOST_LABEL, lostHiddenLabel } from './shared/lostNotice';
+import { NoLongerPlace, NoLongerRow } from './shared/NoLongerRow';
+import { noLongerSections, withNoLongerGroups } from './ExperienceList/noLongerRows';
 import { RejectedSection } from './ExperienceList/RejectedSection';
 import { TailPlace, TailRow } from './ExperienceList/TailRow';
 import { useListTails } from './ExperienceList/useListTails';
@@ -45,7 +46,7 @@ import { useNewBadgeImpressions } from '../hooks/useNewBadgeImpressions';
 import { tailPins } from '../hooks/useRegionTail';
 import { useVisitedExperiences, useVisitedLocations, useVisitWritePending } from '../hooks/useVisitedExperiences';
 import { useRegionLocations } from '../hooks/useRegionLocations';
-import { fetchExperienceKinds, type Experience, type ExperienceTreasure } from '../api/experiences';
+import { fetchExperienceKinds, type Experience, type ExperienceTreasure, type NoLongerMark } from '../api/experiences';
 import { unrejectExperience, removeExperienceFromRegion } from '../api/curation';
 import type { Reasoned } from './shared/ReasonMenu';
 import type { REGION_REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
@@ -78,10 +79,8 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
   const {
     experiences,
     experiencesLoading,
-    lostHidden,
     curatesRegion,
-    showLost,
-    setShowLost,
+    noLonger,
     regionId,
     viewBounds,
     selectedExperienceId,
@@ -122,7 +121,7 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
   } = useVisitedLocations();
 
   // Batch-fetch all locations for all experiences in the region (single request)
-  const { locationsByExperience, locationsResolved } = useRegionLocations(regionId, showLost);
+  const { locationsByExperience, locationsResolved } = useRegionLocations(regionId);
 
   // The open part's steps go through its object's parts in this region — what
   // the map is showing — rather than across the whole object (#1271).
@@ -238,9 +237,22 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
   // home its card opens in, the rest are echoes (`kindRows.ts`).
   const kindGroups = useMemo(() => groupByEveryKind(listedExperiences), [listedExperiences]);
   // With each kind's tail, the row that ends its group (ADR-0172, #2201).
-  const { groups: allGroups, sections: tails } = useListTails({
+  const { groups: tailGroups, sections: tails } = useListTails({
     groups: kindGroups, tail, kindTypeIndex, kindTypes, selectedExperienceId,
   });
+  // And each kind's section, the last row of its group (ADR-0217 decision 7):
+  // a group of its own for a kind only a section holds.
+  const allGroups = useMemo(
+    () => withNoLongerGroups(tailGroups, noLonger.rows, new Set(kindTypeIndex.keys())),
+    [tailGroups, noLonger.rows, kindTypeIndex],
+  );
+  const gone = useMemo(() => noLongerSections(noLonger.rows, noLonger.open), [noLonger.rows, noLonger.open]);
+  // The open card where only a section holds it: its group opens for it.
+  const sectionCard = useMemo(
+    () => (selectedExperienceId === null || experiences.some(exp => exp.id === selectedExperienceId)
+      ? null : noLonger.find(selectedExperienceId) ?? null),
+    [selectedExperienceId, experiences, noLonger],
+  );
   // A kind's group narrowed to the type its chips chose, the pins with it (#589).
   const groups = useMemo(
     () => narrowGroups(allGroups, kindTypes, selectedExperienceId),
@@ -318,7 +330,7 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
   // render.
   useEffect(() => {
     const decision = expansionForSelection({
-      groups: withTailCard(homeGroups, tail.card),
+      groups: withTailCard(withTailCard(homeGroups, tail.card), sectionCard),
       selectedExperienceId,
       expanded: expandedGroups,
       openedForRegion: hasAutoExpanded.current,
@@ -330,7 +342,7 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
     if (!decision.open) return;
     setExpandedGroups(decision.open);
     setExpandedKindNames(decision.open);
-  }, [homeGroups, tail.card, selectedExperienceId, expandedGroups, setExpandedKindNames]);
+  }, [homeGroups, tail.card, sectionCard, selectedExperienceId, expandedGroups, setExpandedKindNames]);
 
   // ── One flat list, so the rows can be windowed ──
   //
@@ -343,8 +355,8 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
   // blocked the main thread for 2.5 s in one task, and 2.9 s of the 3.8 s that
   // opening a region cost was these rows (#552).
   const flatRows = useMemo(
-    () => flattenGroups(groups, expandedGroups, cardAbove, tails),
-    [groups, expandedGroups, cardAbove, tails],
+    () => flattenGroups(groups, expandedGroups, cardAbove, tails, gone),
+    [groups, expandedGroups, cardAbove, tails, gone],
   );
 
   // Where each experience sits, so the scroll hook can ask the virtualiser for a
@@ -548,16 +560,8 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
     return <LoadingSpinner size={24} />;
   }
 
-  // Both notices follow the same rule — offered only where there is something
-  // behind them. Almost no region holds a lost object, and at low zoom the whole
-  // region is on screen, so neither line usually appears at all.
-  const lostNotice = lostHidden > 0 || showLost ? (
-    <NoticeLink
-      label={showLost ? HIDE_LOST_LABEL : lostHiddenLabel(lostHidden)}
-      onClick={() => setShowLost(!showLost)}
-    />
-  ) : null;
-
+  // Offered only where there is something behind it: at low zoom the whole
+  // region is on screen, so the line usually does not appear at all.
   const viewNotice = outsideView > 0 ? (
     <NoticeLink
       label={showWholeRegion ? 'Show only what is on the map' : outsideViewLabel(outsideView)}
@@ -565,14 +569,14 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
     />
   ) : null;
 
-  // A region whose places are all in a tail still has its tail to offer (#2201).
-  if (activeExperiences.length === 0 && rejectedExperiences.length === 0 && tail.counts.length === 0) {
+  // A region whose places are all in a tail or a section still has those to offer (#2201).
+  if (activeExperiences.length === 0 && rejectedExperiences.length === 0 && tail.counts.length === 0
+    && noLonger.rows.length === 0) {
     return (
       <Box sx={{ p: 2 }}>
         <Typography variant="body2" color="text.secondary">
           No experiences found in this region.
         </Typography>
-        {lostNotice}
       </Box>
     );
   }
@@ -612,6 +616,7 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
   // and opens the card in, the place's home row or the card above the groups
   // (`kindRows.ts`). An echo of the open card says it is selected. So is a tail's
   // row of a place the list shows elsewhere; a tail's own place has its own points.
+  // A section's place is drawn from the region's batch, which holds it.
   const rowPoints = (exp: Experience, inTail: boolean) => {
     const echo = echoes.has(exp) || (inTail && ownRowsRef.current.has(exp.id));
     return inTail && !echo
@@ -619,8 +624,13 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
       : { echo, locations: locationsByExperience[exp.id], resolved: locationsResolved };
   };
 
-  const renderExperienceItem = (exp: Experience, rejected = false, aboveGroups = false, inTail = false) => {
-    const { echo, locations, resolved } = rowPoints(exp, inTail);
+  const renderExperienceItem = (
+    exp: Experience, rejected = false, aboveGroups = false, inTail = false, mark?: NoLongerMark,
+  ) => {
+    const points = rowPoints(exp, inTail);
+    // A section's row of a place today's list shows elsewhere is an echo of it.
+    const echo = points.echo || (mark !== undefined && ownRowsRef.current.has(exp.id));
+    const { locations, resolved } = points;
     return (
     <ExperienceListItem
       key={`${exp.id}:${exp.kind_id}`}
@@ -664,6 +674,7 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
       // Rejected rows render outside the virtualiser and carry no `data-index`,
       // so there is nothing for it to measure them against.
       onCardLayout={rejected ? undefined : measureRow}
+      mark={mark}
     />
     );
   };
@@ -727,6 +738,10 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
               {row.kind === 'header' && renderGroupHeader(row.group)}
               {row.kind === 'tail' && <TailRow section={row.section} onToggle={tail.toggle} />}
               {row.kind === 'tail-place' && <TailPlace>{renderExperienceItem(row.exp, false, false, true)}</TailPlace>}
+              {row.kind === 'gone' && <NoLongerRow section={row.section} onToggle={noLonger.toggle} />}
+              {row.kind === 'gone-place' && (
+                <NoLongerPlace>{renderExperienceItem(row.exp, false, false, false, row.exp.no_longer)}</NoLongerPlace>
+              )}
               {(row.kind === 'experience' || row.kind === 'card')
                 && renderExperienceItem(row.exp, false, row.kind === 'card')}
             </VirtualRow>
@@ -811,7 +826,6 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
       {/* Last, not first: it answers "what else was here", which is a
           question you ask after reading what is here. */}
       {viewNotice}
-      {lostNotice}
     </Box>
   );
 }

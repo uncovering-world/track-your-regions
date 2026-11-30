@@ -66,7 +66,7 @@ const panel = () => screen.queryByTestId('panel');
 describe('the explore panel', () => {
   beforeEach(() => {
     mockFetchByRegion.mockReset();
-    mockFetchByRegion.mockResolvedValue({ experiences: [], total: 0, lostHidden: 0 });
+    mockFetchByRegion.mockResolvedValue({ experiences: [], total: 0, noLonger: [] });
     navState.selectedRegion = null;
     navState.isLoading = false;
   });

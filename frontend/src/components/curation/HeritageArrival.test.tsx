@@ -36,9 +36,9 @@ const SEVILLE: HeritageFacts = {
 const rowOf = (label: string) => screen.getByText(label).closest('tr') as HTMLElement;
 
 describe('the question a World Heritage arrival asks', () => {
-  it('asks to publish a delisted site as former, and says readers do not see it yet', () => {
+  it('asks to publish a delisted site as delisted, and says readers do not see it yet', () => {
     expect(heritageArrivalQuestion(LIVERPOOL_ITEM.name, LIVERPOOL)).toEqual({
-      question: 'Publish Liverpool – Maritime Mercantile City as a former World Heritage Site?',
+      question: 'Publish Liverpool – Maritime Mercantile City as a delisted World Heritage Site?',
       line: 'UNESCO’s list no longer names it. Readers don’t see it until you publish.',
     });
   });

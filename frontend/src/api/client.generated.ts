@@ -2302,6 +2302,44 @@ export interface PlaceFocus {
 }
 
 /**
+ * What ended: the place itself no longer stands (Nelson's Pillar), its standing in this kind ended while the place stands (the Rodin Gallery as an art museum), or the list kept outside the catalogue struck it off (Liverpool on the World Heritage List). The place's end wins over the kind's, and either over a delisting.
+ */
+export type ExperienceSearchResultNoLongerCause = typeof ExperienceSearchResultNoLongerCause[keyof typeof ExperienceSearchResultNoLongerCause];
+
+
+export const ExperienceSearchResultNoLongerCause = {
+  place: 'place',
+  kind: 'kind',
+  delisted: 'delisted',
+} as const;
+
+/**
+ * How it stopped standing, where its source says; null on a delisting.
+ */
+export type ExperienceSearchResultNoLongerEnding = typeof ExperienceSearchResultNoLongerEnding[keyof typeof ExperienceSearchResultNoLongerEnding] | null;
+
+
+export const ExperienceSearchResultNoLongerEnding = {
+  destroyed: 'destroyed',
+  demolished: 'demolished',
+  removed: 'removed',
+  collapsed: 'collapsed',
+  closed: 'closed',
+} as const;
+
+/**
+ * A decade, century or millennium stated by one of its years.
+ */
+export type ExperienceSearchResultNoLongerUntilSpan = typeof ExperienceSearchResultNoLongerUntilSpan[keyof typeof ExperienceSearchResultNoLongerUntilSpan] | null;
+
+
+export const ExperienceSearchResultNoLongerUntilSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
  * A region an object can be opened at, in a world view the caller may see.
  */
 export interface ExperienceRegionRef {
@@ -2318,6 +2356,45 @@ export interface ExperienceRegionRef {
   world_view_id: number;
   world_view_name: string;
 }
+
+/**
+ * When it ended, to its precision; null where that is not known.
+ */
+export type ExperienceSearchResultNoLongerUntil = {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: ExperienceSearchResultNoLongerUntilSpan;
+  circa: boolean;
+} | null;
+
+/**
+ * Where the place is found only in a kind's section (ADR-0217 decision 7): which kind's, and what ended, as the section marks it. Nelson's Pillar is found under Dublin's Monuments & memorials, "Destroyed in 1966". Null on a place today's lists hold.
+ */
+export type ExperienceSearchResultNoLonger = {
+  /** What ended: the place itself no longer stands (Nelson's Pillar), its standing in this kind ended while the place stands (the Rodin Gallery as an art museum), or the list kept outside the catalogue struck it off (Liverpool on the World Heritage List). The place's end wins over the kind's, and either over a delisting. */
+  cause: ExperienceSearchResultNoLongerCause;
+  /** How it stopped standing, where its source says; null on a delisting. */
+  ending: ExperienceSearchResultNoLongerEnding;
+  /** When it ended, to its precision; null where that is not known. */
+  until: ExperienceSearchResultNoLongerUntil;
+  /** Whether a visit can be recorded: not where it ended before 1900 (ADR-0225 decision 44), as Old St. Peter's Basilica did in 1505. */
+  tickable: boolean;
+  /** Whether the kind's list is kept outside the catalogue (World Heritage): its section is headed "No longer listed", and "No longer there" otherwise. */
+  kept_outside: boolean;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  kind_id: number;
+  kind_name: string;
+} | null;
 
 /**
  * One answer of the catalogue search.
@@ -2369,6 +2446,8 @@ export interface ExperienceSearchResult {
   relevance: number;
   /** Whether a crowded city crowds the place out of every list it is in (ADR-0172): ten better-known places of its kind and type lie within 10 km, or a curator who weighed them keeps it in the shadow (ADR-0180). It is opened from its region's tail, never from the list itself. */
   in_tail: boolean;
+  /** Where the place is found only in a kind's section (ADR-0217 decision 7): which kind's, and what ended, as the section marks it. Nelson's Pillar is found under Dublin's Monuments & memorials, "Destroyed in 1966". Null on a place today's lists hold. */
+  no_longer: ExperienceSearchResultNoLonger;
   /** The regions whose own lists hold the object, most specific first. Empty where nothing published places it, and then the answer is not a link. */
   regions: ExperienceRegionRef[];
 }
@@ -2646,6 +2725,188 @@ export interface Experience {
   is_new: boolean;
 }
 
+export type NoLongerExperienceSourceMembership = typeof NoLongerExperienceSourceMembership[keyof typeof NoLongerExperienceSourceMembership];
+
+
+export const NoLongerExperienceSourceMembership = {
+  present: 'present',
+  former: 'former',
+} as const;
+
+/**
+ * What ended: the place itself no longer stands (Nelson's Pillar), its standing in this kind ended while the place stands (the Rodin Gallery as an art museum), or the list kept outside the catalogue struck it off (Liverpool on the World Heritage List). The place's end wins over the kind's, and either over a delisting.
+ */
+export type NoLongerMarkCause = typeof NoLongerMarkCause[keyof typeof NoLongerMarkCause];
+
+
+export const NoLongerMarkCause = {
+  place: 'place',
+  kind: 'kind',
+  delisted: 'delisted',
+} as const;
+
+/**
+ * How it stopped standing, where its source says; null on a delisting.
+ */
+export type NoLongerMarkEnding = typeof NoLongerMarkEnding[keyof typeof NoLongerMarkEnding] | null;
+
+
+export const NoLongerMarkEnding = {
+  destroyed: 'destroyed',
+  demolished: 'demolished',
+  removed: 'removed',
+  collapsed: 'collapsed',
+  closed: 'closed',
+} as const;
+
+/**
+ * A decade, century or millennium stated by one of its years.
+ */
+export type NoLongerMarkUntilSpan = typeof NoLongerMarkUntilSpan[keyof typeof NoLongerMarkUntilSpan] | null;
+
+
+export const NoLongerMarkUntilSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * When it ended, to its precision; null where that is not known.
+ */
+export type NoLongerMarkUntil = {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: NoLongerMarkUntilSpan;
+  circa: boolean;
+} | null;
+
+/**
+ * What ended for a place in its kind's section (ADR-0217 decision 7, #2649).
+ */
+export interface NoLongerMark {
+  /** What ended: the place itself no longer stands (Nelson's Pillar), its standing in this kind ended while the place stands (the Rodin Gallery as an art museum), or the list kept outside the catalogue struck it off (Liverpool on the World Heritage List). The place's end wins over the kind's, and either over a delisting. */
+  cause: NoLongerMarkCause;
+  /** How it stopped standing, where its source says; null on a delisting. */
+  ending: NoLongerMarkEnding;
+  /** When it ended, to its precision; null where that is not known. */
+  until: NoLongerMarkUntil;
+  /** Whether a visit can be recorded: not where it ended before 1900 (ADR-0225 decision 44), as Old St. Peter's Basilica did in 1505. */
+  tickable: boolean;
+  /** Whether the kind's list is kept outside the catalogue (World Heritage): its section is headed "No longer listed", and "No longer there" otherwise. */
+  kept_outside: boolean;
+}
+
+/**
+ * One place in a kind's section at the end of a region's list: the row's kind is the section's, and `kinds` names every kind the place is offered in.
+ */
+export interface NoLongerExperience {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  external_id: string;
+  name: string;
+  /**
+     * One line under the name that says what the place is, such as Wikidata's "museum in Saint Petersburg, Russia" (#1795). Null where no source gave one.
+     * @nullable
+     */
+  subtitle: string | null;
+  /**
+     * The paragraph a reader opens: UNESCO's for a World Heritage site, or a curator's text (#1795).
+     * @nullable
+     */
+  description: string | null;
+  description_source: DescriptionSource | null;
+  /** Whether the description is a curator's edit of its source's text, which the credit calls an adaptation (ADR-0149). */
+  description_adapted: boolean;
+  /**
+     * The type within the kind, such as `cultural` on a World Heritage site or `cathedral` on a place of worship. Null on a museum, whose kind has no types (ADR-0045).
+     * @nullable
+     */
+  type: string | null;
+  /**
+     * The kind, off the row's membership (#819): what a colour and a group are decided by.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  kind_id: number;
+  /** Null on a place created by hand without a country, which the columns allow. */
+  country_codes: string[] | null;
+  country_names: string[] | null;
+  /** @nullable */
+  image_url: string | null;
+  /** Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043). */
+  image_credit: ImageCredit | null;
+  in_danger: boolean;
+  /** The year the site was listed in danger. Null where the listing carries no year. */
+  danger_since: number | null;
+  /**
+     * Where a reader is sent: the place's own point, or the nearest of its points to its own coordinate. Null on a whole, which a reader is shown by its places (#2122).
+     * @nullable
+     */
+  longitude: number | null;
+  /** @nullable */
+  latitude: number | null;
+  /** Only on a whole a reader is shown a place of: the frame of its places, which a map frames it by while it holds none of them. */
+  focus?: PlaceFocus;
+  kind_name: string;
+  /**
+     * The kind's display order, which the list orders by.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  kind_priority: number;
+  /** Every kind the place is offered in, in display order (#1245). Empty where none is offered to this caller. */
+  kinds: PlaceKind[];
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  location_count: number;
+  /** Its points are casts of one work: a visit to any cast marks the work visited (ADR-0145 decision 5). */
+  cast_points: boolean;
+  /** A whole shown by its parts, such as a serial site: its visit is read from its parts, which are ticked one by one, so its row shows the state and ticks nothing (#2120). */
+  has_parts: boolean;
+  /** How many offered leaves the place has, the N of a whole's "k of N" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, such as an edition, whose casts are its own points, or a whole whose parts all wait for a curator. */
+  leaf_count: number | null;
+  /**
+     * Offered and published links to works.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  treasure_count: number;
+  /**
+     * Finds dug up at this place, or taken from it by a confirmed link (#2242), and on view in a museum a reader may be sent to — the length of GET /:id/finds. Zero on a row with neither.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  finds_count: number;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
+  created_at?: string;
+  /** Only for a curator whose scope reaches the region. */
+  is_rejected?: boolean;
+  /** Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613). */
+  can_curate?: boolean;
+  /** @nullable */
+  rejection_reason?: string | null;
+  source_membership: NoLongerExperienceSourceMembership;
+  /** Whether the place is gone: it has standing periods and none is open (ADR-0217 decision 5), as its run read it (Nelson's Pillar, 1809 to 1966) or a curator judged it lost. A place whose opening day is still ahead is not. */
+  gone: boolean;
+  missing_since: string | null;
+  /** Whether the reader could first see this recently: published, and inside the kind's window or this reader's own week (#529). */
+  is_new: boolean;
+  no_longer: NoLongerMark;
+}
+
 /**
  * A page of a region's objects.
  */
@@ -2653,16 +2914,13 @@ export interface ExperiencesByRegionResponse {
   region: ExperiencesByRegionResponseRegion;
   experiences: Experience[];
   /**
+     * How many places the list holds: what stands and is listed today, never a section's.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
   total: number;
-  /**
-     * How many objects this region holds that no longer exist and are not being shown.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  lostHidden: number;
+  /** The places of each kind's section (ADR-0217 decision 7): what no longer stands in the region, and what a list kept outside the catalogue no longer names, one row per kind, by kind and then name. Empty for almost every region. */
+  noLonger: NoLongerExperience[];
   /** How many places each kind and type crowds out of this list (ADR-0172): ten places of the type that count above each lie within 10 km of it (the better known, and any a curator keeps in the list), or a curator keeps it in the shadow (ADR-0180). They are read on their own, ranked, from the region's tail; empty where none is. */
   crowdedOut: ExperiencesByRegionResponseCrowdedOutItem[];
   /**
@@ -2836,6 +3094,273 @@ export interface CommemoratedSubject {
 }
 
 /**
+ * A decade, century or millennium stated by one of its years.
+ */
+export type PlaceTimeStoodItemFromSpan = typeof PlaceTimeStoodItemFromSpan[keyof typeof PlaceTimeStoodItemFromSpan] | null;
+
+
+export const PlaceTimeStoodItemFromSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * A decade, century or millennium stated by one of its years.
+ */
+export type PlaceTimeStoodItemUntilSpan = typeof PlaceTimeStoodItemUntilSpan[keyof typeof PlaceTimeStoodItemUntilSpan] | null;
+
+
+export const PlaceTimeStoodItemUntilSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * How a standing period ended, where its source says.
+ */
+export type PlaceTimeStoodItemEnding = typeof PlaceTimeStoodItemEnding[keyof typeof PlaceTimeStoodItemEnding] | null;
+
+
+export const PlaceTimeStoodItemEnding = {
+  destroyed: 'destroyed',
+  demolished: 'demolished',
+  removed: 'removed',
+  collapsed: 'collapsed',
+  closed: 'closed',
+} as const;
+
+/**
+ * A decade, century or millennium stated by one of its years.
+ */
+export type PlaceTimeUsedItemFromSpan = typeof PlaceTimeUsedItemFromSpan[keyof typeof PlaceTimeUsedItemFromSpan] | null;
+
+
+export const PlaceTimeUsedItemFromSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * A decade, century or millennium stated by one of its years.
+ */
+export type PlaceTimeUsedItemUntilSpan = typeof PlaceTimeUsedItemUntilSpan[keyof typeof PlaceTimeUsedItemUntilSpan] | null;
+
+
+export const PlaceTimeUsedItemUntilSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * How a standing period ended, where its source says.
+ */
+export type PlaceTimeUsedItemEnding = typeof PlaceTimeUsedItemEnding[keyof typeof PlaceTimeUsedItemEnding] | null;
+
+
+export const PlaceTimeUsedItemEnding = {
+  destroyed: 'destroyed',
+  demolished: 'demolished',
+  removed: 'removed',
+  collapsed: 'collapsed',
+  closed: 'closed',
+} as const;
+
+/**
+ * A decade, century or millennium stated by one of its years.
+ */
+export type PlaceTimeKindsItemPeriodsItemFromSpan = typeof PlaceTimeKindsItemPeriodsItemFromSpan[keyof typeof PlaceTimeKindsItemPeriodsItemFromSpan] | null;
+
+
+export const PlaceTimeKindsItemPeriodsItemFromSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * A decade, century or millennium stated by one of its years.
+ */
+export type PlaceTimeKindsItemPeriodsItemUntilSpan = typeof PlaceTimeKindsItemPeriodsItemUntilSpan[keyof typeof PlaceTimeKindsItemPeriodsItemUntilSpan] | null;
+
+
+export const PlaceTimeKindsItemPeriodsItemUntilSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * How a standing period ended, where its source says.
+ */
+export type PlaceTimeKindsItemPeriodsItemEnding = typeof PlaceTimeKindsItemPeriodsItemEnding[keyof typeof PlaceTimeKindsItemPeriodsItemEnding] | null;
+
+
+export const PlaceTimeKindsItemPeriodsItemEnding = {
+  destroyed: 'destroyed',
+  demolished: 'demolished',
+  removed: 'removed',
+  collapsed: 'collapsed',
+  closed: 'closed',
+} as const;
+
+/**
+ * When it began, to its precision; null where that is not known.
+ */
+export type PlaceTimeStoodItemFrom = {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: PlaceTimeStoodItemFromSpan;
+  circa: boolean;
+} | null;
+
+/**
+ * When it ended; null on an open period and on one that ended on a day not known.
+ */
+export type PlaceTimeStoodItemUntil = {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: PlaceTimeStoodItemUntilSpan;
+  circa: boolean;
+} | null;
+
+export type PlaceTimeStoodItem = {
+  /** When it began, to its precision; null where that is not known. */
+  from: PlaceTimeStoodItemFrom;
+  ended: boolean;
+  /** When it ended; null on an open period and on one that ended on a day not known. */
+  until: PlaceTimeStoodItemUntil;
+  /** How a standing period ended, where its source says. */
+  ending: PlaceTimeStoodItemEnding;
+};
+
+/**
+ * When it began, to its precision; null where that is not known.
+ */
+export type PlaceTimeUsedItemFrom = {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: PlaceTimeUsedItemFromSpan;
+  circa: boolean;
+} | null;
+
+/**
+ * When it ended; null on an open period and on one that ended on a day not known.
+ */
+export type PlaceTimeUsedItemUntil = {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: PlaceTimeUsedItemUntilSpan;
+  circa: boolean;
+} | null;
+
+export type PlaceTimeUsedItem = {
+  /** When it began, to its precision; null where that is not known. */
+  from: PlaceTimeUsedItemFrom;
+  ended: boolean;
+  /** When it ended; null on an open period and on one that ended on a day not known. */
+  until: PlaceTimeUsedItemUntil;
+  /** How a standing period ended, where its source says. */
+  ending: PlaceTimeUsedItemEnding;
+};
+
+/**
+ * When it began, to its precision; null where that is not known.
+ */
+export type PlaceTimeKindsItemPeriodsItemFrom = {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: PlaceTimeKindsItemPeriodsItemFromSpan;
+  circa: boolean;
+} | null;
+
+/**
+ * When it ended; null on an open period and on one that ended on a day not known.
+ */
+export type PlaceTimeKindsItemPeriodsItemUntil = {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: PlaceTimeKindsItemPeriodsItemUntilSpan;
+  circa: boolean;
+} | null;
+
+export type PlaceTimeKindsItemPeriodsItem = {
+  /** When it began, to its precision; null where that is not known. */
+  from: PlaceTimeKindsItemPeriodsItemFrom;
+  ended: boolean;
+  /** When it ended; null on an open period and on one that ended on a day not known. */
+  until: PlaceTimeKindsItemPeriodsItemUntil;
+  /** How a standing period ended, where its source says. */
+  ending: PlaceTimeKindsItemPeriodsItemEnding;
+};
+
+export type PlaceTimeKindsItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  kind_id: number;
+  periods: PlaceTimeKindsItemPeriodsItem[];
+};
+
+/**
+ * A place's dates as its card's dates line writes them (#2649). Every list empty where it holds no period.
+ */
+export interface PlaceTime {
+  /** The periods the place itself stood, in time order (ADR-0217 decision 5). */
+  stood: PlaceTimeStoodItem[];
+  /** What it was used for and until when, in time order: Göbekli Tepe, abandoned about 7000 BC. */
+  used: PlaceTimeUsedItem[];
+  /** Per kind the place is offered in, the periods its standing in that kind holds: Frick Madison, an art museum from 2021 until 3 March 2024. Only kinds with such periods. */
+  kinds: PlaceTimeKindsItem[];
+}
+
+/**
  * One object, as its own page reads it.
  */
 export interface ExperienceDetail {
@@ -2923,6 +3448,7 @@ export interface ExperienceDetail {
   has_own_point: boolean;
   /** How many offered leaves the place has, the N of a whole's "k of N" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, such as an edition, whose casts are its own points, or a whole whose parts all wait for a curator. */
   leaf_count: number | null;
+  time: PlaceTime;
 }
 
 /**
@@ -5175,8 +5701,8 @@ export interface ReviewQueueItem {
   part_of?: PartOf | null;
   /** On an arrival, a kind its source stopped listing, or a kept-out refusal: the kinds readers already see the place in, through another membership (#1264). Empty where the membership asked about is the whole place. An open refusal carries none, since it is asked only where no other kind offers the place (#1838). */
   seen_in?: string[];
-  /** On a kind its source stopped listing (#1264): whether that kind keeps a delisted place, marked former, rather than letting it go. Absent on every other card. */
-  kept_as_former?: boolean;
+  /** On a kind its source stopped listing (#1264): whether that kind's list is kept outside the catalogue (World Heritage), so a former ends its listing and the place moves to the section of what is no longer listed, rather than being taken out of the kind. Absent on every other card. */
+  list_kept_outside?: boolean;
   /** On a missing card whose former would end a World Heritage listing (#2648): the day the card offers as the end of the listing. Absent where the place holds no listed World Heritage membership. */
   listing_end_offer?: ReviewQueueItemListingEndOffer;
   /** On a World Heritage arrival: what the List says of the site, each fact with where it came from. */
@@ -9930,7 +10456,6 @@ export type GetExperiencesRegionCountsParams = {
 
 export type GetExperiencesByRegionByRegionIdParams = {
   includeChildren?: GetExperiencesByRegionByRegionIdIncludeChildren;
-  includeLost?: GetExperiencesByRegionByRegionIdIncludeLost;
   /**
    * @minimum 1
    * @maximum 5000
@@ -9947,14 +10472,6 @@ export type GetExperiencesByRegionByRegionIdIncludeChildren = typeof GetExperien
 
 
 export const GetExperiencesByRegionByRegionIdIncludeChildren = {
-  true: 'true',
-  false: 'false',
-} as const;
-
-export type GetExperiencesByRegionByRegionIdIncludeLost = typeof GetExperiencesByRegionByRegionIdIncludeLost[keyof typeof GetExperiencesByRegionByRegionIdIncludeLost];
-
-
-export const GetExperiencesByRegionByRegionIdIncludeLost = {
   true: 'true',
   false: 'false',
 } as const;
@@ -9988,21 +10505,12 @@ export const GetExperiencesByRegionByRegionIdTailIncludeChildren = {
 
 export type GetExperiencesByRegionByRegionIdLocationsParams = {
   includeChildren?: GetExperiencesByRegionByRegionIdLocationsIncludeChildren;
-  includeLost?: GetExperiencesByRegionByRegionIdLocationsIncludeLost;
 };
 
 export type GetExperiencesByRegionByRegionIdLocationsIncludeChildren = typeof GetExperiencesByRegionByRegionIdLocationsIncludeChildren[keyof typeof GetExperiencesByRegionByRegionIdLocationsIncludeChildren];
 
 
 export const GetExperiencesByRegionByRegionIdLocationsIncludeChildren = {
-  true: 'true',
-  false: 'false',
-} as const;
-
-export type GetExperiencesByRegionByRegionIdLocationsIncludeLost = typeof GetExperiencesByRegionByRegionIdLocationsIncludeLost[keyof typeof GetExperiencesByRegionByRegionIdLocationsIncludeLost];
-
-
-export const GetExperiencesByRegionByRegionIdLocationsIncludeLost = {
   true: 'true',
   false: 'false',
 } as const;

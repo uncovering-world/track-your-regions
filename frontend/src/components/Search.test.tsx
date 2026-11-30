@@ -139,7 +139,7 @@ describe('the navigation pane search', () => {
     renderSearch();
     await type('rijks');
 
-    expect(await screen.findByText('Art Museums · Noord-Holland')).toBeTruthy();
+    expect(await screen.findByText('Art Museums in Noord-Holland')).toBeTruthy();
     expect(screen.queryByText(/Netherlands/)).toBeNull();
   });
 
@@ -216,6 +216,6 @@ describe('the navigation pane search', () => {
     expect(await screen.findByText(/not in this world view/)).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Rijksmuseum/ })).toBeNull();
     // Still told apart from a same-named place: by the smallest region a world view gives it (#1579).
-    expect(screen.getByText('Art Museums · Noord-Holland')).toBeTruthy();
+    expect(screen.getByText('Art Museums in Noord-Holland')).toBeTruthy();
   });
 });

@@ -65,7 +65,7 @@ describe('a card only the region\'s tail holds', () => {
   beforeEach(() => {
     mockFetchByRegion.mockReset();
     mockFetchByRegion.mockResolvedValue({
-      experiences: [ST_PETER], total: 1, lostHidden: 0, crowdedOut: [{ kindId: WORSHIP, type: 'church', count: 51 }],
+      experiences: [ST_PETER], total: 1, noLonger: [], crowdedOut: [{ kindId: WORSHIP, type: 'church', count: 51 }],
     });
     mockFetchOne.mockReset();
     mockFetchOne.mockRejectedValue(new ApiError('Experience not found', 404, 'Experience not found', undefined));
@@ -124,7 +124,7 @@ describe('a card only the region\'s tail holds', () => {
   });
 
   it('asks no tail where the region leaves nothing out', async () => {
-    mockFetchByRegion.mockResolvedValue({ experiences: [ST_PETER], total: 1, lostHidden: 0, crowdedOut: [] });
+    mockFetchByRegion.mockResolvedValue({ experiences: [ST_PETER], total: 1, noLonger: [], crowdedOut: [] });
     const { result } = renderHook(useUnderTest, { wrapper: wrapperAt(`/wv/5/r/${LAZIO}/e/999`) });
 
     await waitFor(() => expect(result.current.at).toBe(`/wv/5/r/${LAZIO}`));

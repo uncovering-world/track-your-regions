@@ -9,12 +9,15 @@ import {
 } from '@mui/material';
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
+import InfoOutlined from '@mui/icons-material/InfoOutlined';
 import type {
   Experience,
   RegionExperienceLocation,
   ExperienceTreasure,
+  NoLongerMark,
 } from '../../api/experiences';
-import { LifecycleChip } from '../shared/LifecycleChip';
+import { NoLongerChip } from '../shared/NoLongerChip';
+import { NO_TICK_BEFORE_1900 } from '../shared/noLongerWords';
 import { TreasuresInsideChip } from '../shared/TreasuresInsideChip';
 import { FindsOnViewChip } from '../shared/FindsOnViewChip';
 import { PlaceSubtitle } from '../shared/PlaceSubtitle';
@@ -134,6 +137,11 @@ export interface ExperienceListItemProps {
    */
   onCardLayout?: (experienceId: number) => void;
   isRejected?: boolean;
+  /**
+   * What ended, on a row of its kind's section (ADR-0217 decision 7): its
+   * chip, and no tick where it ended before visits can be recorded.
+   */
+  mark?: NoLongerMark;
 }
 
 /**
@@ -182,6 +190,7 @@ function ExperienceListItemComponent({
   onCardOpened,
   onCardLayout,
   isRejected,
+  mark,
 }: ExperienceListItemProps) {
   /**
    * The hovered row is marked on its element, not re-rendered.
@@ -385,7 +394,12 @@ function ExperienceListItemComponent({
         {/* A place of no parts: its checkbox. A whole: its state. */}
         {showCheckbox && (
           <VisitIcon>
-            {isWhole ? (
+            {mark && !mark.tickable && (
+              <Tooltip title={NO_TICK_BEFORE_1900}>
+                <InfoOutlined fontSize="small" aria-label={NO_TICK_BEFORE_1900} sx={{ color: 'text.secondary', ml: '-3px' }} />
+              </Tooltip>
+            )}
+            {(!mark || mark.tickable) && (isWhole ? (
               // Where the checkbox's `edge="start"` puts its box.
               <Box sx={{ display: 'inline-flex', ml: '-12px' }}>
                 <VisitStatusMark status={visitedStatus} idleColor="var(--tyr-row-color)" />
@@ -402,7 +416,7 @@ function ExperienceListItemComponent({
               disabled={isLoading}
               onClick={handleRootCheckboxClick}
             />
-            )}
+            ))}
           </VisitIcon>
         )}
 
@@ -422,7 +436,7 @@ function ExperienceListItemComponent({
               >
                 {experience.name}
               </TitleText>
-              <LifecycleChip state={experience} />
+              {mark && <NoLongerChip mark={mark} kindId={experience.kind_id} kindName={experience.kind_name} />}
               <TreasuresInsideChip count={experience.treasure_count} kindId={experience.kind_id} />
               <FindsOnViewChip count={experience.finds_count} />
               {experience.is_new && (

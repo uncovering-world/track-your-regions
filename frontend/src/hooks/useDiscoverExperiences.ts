@@ -20,7 +20,7 @@
  */
 
 import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
-import { useMemo, useCallback, useEffect, useState } from 'react';
+import { useMemo, useCallback, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import {
   fetchExperienceRegionCounts,
@@ -28,6 +28,7 @@ import {
   fetchExperiencesByRegion,
   fetchExperienceLocations,
   type Experience,
+  type NoLongerExperience,
 } from '../api/experiences';
 import type { Region } from '../types';
 import { useNavigation } from './useNavigation';
@@ -39,6 +40,7 @@ import { queryKeys } from '../api/queryKeys';
 import { byFame, shownInKind } from '../utils/placeKinds';
 import { ownPoint } from '../utils/placePosition';
 import { useRegionTail, type CrowdedOutCount } from './useRegionTail';
+import { useNoLonger } from './useNoLonger';
 import { kindlessLookup, kindlessOutcome, useKindlessCard } from './useKindlessCard';
 
 /** The active experience view: region + kind selection */
@@ -65,6 +67,10 @@ export interface DiscoverBreadcrumb {
  * open card so — is looked for in every kind's tail at once, since no kind is
  * open yet: Santa Sabina, shadowed among Lazio's places of worship, is found
  * there and opens in its kind rather than being dropped.
+ *
+ * And the open kind's section (ADR-0217 decision 7, `useNoLonger`): a card it
+ * holds is not missing from the list either — Nelson's Pillar opens in Dublin's
+ * Monuments & memorials section.
  */
 function useDiscoverTail(opts: {
   activeView: ActiveView | null;
@@ -73,9 +79,11 @@ function useDiscoverTail(opts: {
   crowdedOut: readonly CrowdedOutCount[] | undefined;
   listAnswered: boolean;
   experiences: Experience[];
+  /** The open kind's section, as the list answered it. */
+  noLongerRows: readonly NoLongerExperience[] | undefined;
   selectedExperienceId: number | null;
 }) {
-  const { activeView, crowdedOut, listAnswered, experiences, selectedExperienceId } = opts;
+  const { activeView, crowdedOut, listAnswered, experiences, noLongerRows, selectedExperienceId } = opts;
   const regionId = activeView?.regionId ?? opts.regionId;
   const kindId = activeView?.kindId ?? null;
   const listHoldsSelected = selectedExperienceId !== null && experiences.some(e => e.id === selectedExperienceId);
@@ -89,14 +97,16 @@ function useDiscoverTail(opts: {
   const tail = useRegionTail({
     regionId, counts, selectedExperienceId, listHoldsSelected, includeChildren: true, lookupKindId: kindId,
   });
-  /** A row of the open kind's list or of its tail, by id. */
+  const noLonger = useNoLonger({ regionId, rows: noLongerRows, selectedExperienceId, listHoldsSelected });
+  /** A row of the open kind's list, its section or its tail, by id. */
   const findExperience = useCallback(
-    (id: number): Experience | undefined => experiences.find(e => e.id === id) ?? tail.find(id),
-    [experiences, tail],
+    (id: number): Experience | undefined => experiences.find(e => e.id === id) ?? noLonger.find(id) ?? tail.find(id),
+    [experiences, noLonger, tail],
   );
-  /** The list lacks the open card and no tail holds it, once the tail has said all it can. */
-  const listLacksSelected = !listHoldsSelected && tail.settled && tail.card === null;
-  return { tail, findExperience, listLacksSelected };
+  const inSection = selectedExperienceId !== null && noLonger.find(selectedExperienceId) !== undefined;
+  /** The list lacks the open card and neither its section nor a tail holds it, once the tail has said all it can. */
+  const listLacksSelected = !listHoldsSelected && !inSection && tail.settled && tail.card === null;
+  return { tail, noLonger, findExperience, listLacksSelected };
 }
 
 export function useDiscoverExperiences() {
@@ -214,7 +224,6 @@ export function useDiscoverExperiences() {
     queryFn: () => fetchExperiencesByRegion(selectedRegion!.id, {
       includeChildren: true,
       limit: WHOLE_REGION_LIMIT,
-      includeLost: true,
     }),
     enabled: selectedRegion !== null && (listOpen || addressedExperienceId !== null),
     staleTime: 120000,
@@ -225,51 +234,26 @@ export function useDiscoverExperiences() {
       // The best known first, by the fame Map mode orders a kind's group by
       // (`byFame`, ADR-0172, #2224): Rome's places of worship open on the
       // Pantheon, not on an abbey whose name comes first.
+      // The kind's section, the last row of its list (ADR-0217 decision 7).
       return {
         ...data,
         experiences: data.experiences.flatMap(e => {
           const shown = shownInKind(e, activeView.kindId);
           return shown ? [shown] : [];
         }).sort(byFame),
+        noLonger: data.noLonger.filter(row => row.kind_id === activeView.kindId),
       };
     },
   });
 
-  // Places that no longer exist come with the answer and are held back here,
-  // by the rule the server applies when asked to hide them (`gone`: the
-  // place's standing periods all ended, `experiences.gone`). Discover shows one kind at a time, and the server's
-  // `lostHidden` counts the whole region, so a line offering "3 no longer exist"
-  // under World Heritage Sites could reveal none of them; counted here, it says
-  // what this kind's list would gain. They are few — almost no region holds
-  // one — so asking for them costs nothing worth a second request, and showing
-  // them takes none (#609). The ask belongs to the region, as in Map mode:
-  // stored as the region it was made for, so a new region starts hidden.
-  const [lostShownFor, setLostShownFor] = useState<number | null>(null);
-  const showLost = lostShownFor !== null && lostShownFor === selectedRegion?.id;
-  const setShowLost = useCallback(
-    (show: boolean) => setLostShownFor(show ? selectedRegion?.id ?? null : null),
-    [selectedRegion?.id],
-  );
-  const shownRows = useMemo(
-    () => experiencesData && (showLost
-      ? experiencesData.experiences
-      : experiencesData.experiences.filter(e => !e.gone)),
-    [experiencesData, showLost],
-  );
-  const experiences = useMemo(() => shownRows ?? [], [shownRows]);
+  const experiences = useMemo(() => experiencesData?.experiences ?? [], [experiencesData]);
   /**
-   * The open kind's rows with the lost ones in them: what a map frames as a new
-   * set. Revealing or hiding the lost ones changes `experiences` and not this,
-   * so the map does not fly back out to the region when a reader asks to see
-   * what used to be there. Stable while the answer is (React Query shares
-   * equal results).
+   * The open kind's rows: what a map frames as a new set. Opening the kind's
+   * section changes neither, so the map does not fly back out to the region
+   * when a reader asks to see what used to be there. Stable while the answer
+   * is (React Query shares equal results).
    */
   const experienceSet = experiencesData?.experiences;
-  /** Places of the open kind that no longer exist — what revealing them adds. */
-  const lostInKind = useMemo(
-    () => (experiencesData?.experiences ?? []).filter(e => e.gone).length,
-    [experiencesData],
-  );
 
   // The places themselves, as the region answered them: a row above is the place
   // as one kind shows it, which a curator's dialog must not be handed — a site
@@ -281,7 +265,6 @@ export function useDiscoverExperiences() {
     queryFn: () => fetchExperiencesByRegion(selectedRegion!.id, {
       includeChildren: true,
       limit: WHOLE_REGION_LIMIT,
-      includeLost: true,
     }),
     enabled: selectedRegion !== null && (listOpen || addressedExperienceId !== null),
     staleTime: 120000,
@@ -311,14 +294,15 @@ export function useDiscoverExperiences() {
   const selectedExperienceId = activeView ? addressedExperienceId : null;
   const addressedObject = addressedExperienceId === null
     ? undefined
-    : shownRows?.find(e => e.id === addressedExperienceId);
+    : experiencesData?.experiences.find(e => e.id === addressedExperienceId);
   const lookup = kindlessLookup({ address, addressedExperienceId, kindId, selectedExperienceId });
-  const { tail, findExperience, listLacksSelected } = useDiscoverTail({
+  const { tail, noLonger, findExperience, listLacksSelected } = useDiscoverTail({
     activeView,
     regionId: selectedRegion?.id ?? null,
     crowdedOut: experiencesData?.crowdedOut,
     listAnswered: experiencesData !== undefined,
     experiences,
+    noLongerRows: activeView ? experiencesData?.noLonger : undefined,
     selectedExperienceId: lookup.cardId,
   });
   const kindless = kindlessOutcome({
@@ -482,9 +466,7 @@ export function useDiscoverExperiences() {
     curatesRegion,
     experiencesLoading,
     experienceSet,
-    lostInKind,
-    showLost,
-    setShowLost,
+    noLonger,
 
     // Detail panel
     selectedExperienceId,

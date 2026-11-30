@@ -42,7 +42,7 @@ export function KindMissingCard({ items, onDone }: { items: ReviewQueueItem[]; o
 
 function KindSection({ item, onDone }: { item: ReviewQueueItem; onDone: OnDone }) {
   // A World Heritage Site asks whether the List removed it, and on which day (#2648).
-  if (item.kept_as_former === true) {
+  if (item.list_kept_outside === true) {
     return (
       <Stack sx={{ border: 1, borderColor: 'divider', borderRadius: 1, p: 2 }}>
         <HeritageMissingAnswer item={item} onDone={onDone} membershipId={item.membership_id ?? undefined} />

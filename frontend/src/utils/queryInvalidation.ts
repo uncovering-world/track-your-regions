@@ -22,11 +22,10 @@ export function invalidateExperiences(
     queryClient.invalidateQueries({ queryKey: queryKeys.experiences.inRegion(opts.regionId) });
     // The location batch answers for the rows the list is showing, so anything
     // that changes which rows those are — a rejection, a lifecycle verdict or
-    // its correction — leaves it stale. The full key is region, `includeLost`
-    // and `includeChildren`, and every combination of the two is a separate
-    // entry; this prefix match reaches all of them, where naming more of the key
-    // would clear one and leave the rest to answer the next question with the
-    // old set.
+    // its correction — leaves it stale. The full key is region and
+    // `includeChildren`, and each is a separate entry; this prefix match reaches
+    // both, where naming more of the key would clear one and leave the other to
+    // answer the next question with the old set.
     queryClient.invalidateQueries({ queryKey: queryKeys.experiences.regionLocationsIn(opts.regionId) });
   }
   queryClient.invalidateQueries({ queryKey: queryKeys.discover.experiencesAll });

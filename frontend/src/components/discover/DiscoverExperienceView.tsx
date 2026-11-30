@@ -37,8 +37,10 @@ import { frameFocus, frameGeoJson } from '../../utils/mapUtils';
 import { foldLabel } from '@tyr/shared/labels';
 import { narrowToType, offeredType, typeChoices } from '../../utils/typeChoices';
 import type { RegionTail } from '../../hooks/useRegionTail';
+import type { RegionNoLonger } from '../../hooks/useNoLonger';
 import { tailLabel } from '../shared/tailNotice';
 import type { TailSection } from '../ExperienceList/tailRows';
+import { noLongerSections } from '../ExperienceList/noLongerRows';
 
 /**
  * A set of places as one shape to frame. `LngLatBounds.extend` was the
@@ -71,12 +73,10 @@ interface DiscoverExperienceViewProps {
   /** Whether the caller may curate the region itself (#613); each row says whether its place is curated. */
   curatesRegion: boolean;
   isLoading: boolean;
-  /** The open kind's rows, lost ones included: a change here is a new set to frame, a reveal is not. */
+  /** The open kind's rows: a change here is a new set to frame, opening the section is not. */
   experienceSet: Experience[] | undefined;
-  /** Places of the open kind that no longer exist, held back unless `showLost` (#609). */
-  lostInKind: number;
-  showLost: boolean;
-  onShowLost: (show: boolean) => void;
+  /** The open kind's section (ADR-0217 decision 7, `useNoLonger`): its places are drawn while it is open. */
+  noLonger: RegionNoLonger;
   onBack: () => void;
   onSelectExperience: (id: number) => void;
   /** Open one of the open object's places on its own card, from its dot (#1271); absent for a one-place object. */
@@ -97,9 +97,7 @@ export function DiscoverExperienceView({
   curatesRegion,
   isLoading,
   experienceSet,
-  lostInKind,
-  showLost,
-  onShowLost,
+  noLonger,
   onBack,
   onSelectExperience,
   onOpenPoint,
@@ -115,11 +113,10 @@ export function DiscoverExperienceView({
   // hand assignment writes, with no places at all: drawn as the single stand-in
   // pin this whole change exists to remove.
   const { locationsByExperience, locationsResolved } =
-    // Lost places' points come with the batch whether or not they are shown, as
-    // their rows do (`useDiscoverExperiences`): the markers are built for the
-    // rows on show, so the extra points draw nothing until revealed, and
-    // revealing asks for nothing new.
-    useRegionLocations(activeView?.regionId ?? null, true, true);
+    // A section's points come with the batch whether or not it is open: the
+    // markers are built for the rows on show, so they draw nothing until the
+    // section opens, and opening it asks for nothing new.
+    useRegionLocations(activeView?.regionId ?? null, true);
   /** Set when the reader themself moved the map — see the fit below. */
   const movedByReaderRef = useRef(false);
   /**
@@ -254,6 +251,13 @@ export function DiscoverExperienceView({
     return { kindId, label, open: tail.open.has(kindId), places: tail.open.has(kindId) ? places : [], failed: tail.failed.has(kindId) };
   }, [activeView, tail.counts, tail.places, tail.open, tail.failed, activeType, search]);
 
+  // The kind's section, the last row of its list (ADR-0217 decision 7): the
+  // rows arrive narrowed to the open kind.
+  const noLongerSection = useMemo(
+    () => [...noLongerSections(noLonger.rows, noLonger.open).values()][0] ?? null,
+    [noLonger.rows, noLonger.open],
+  );
+
   // New-badge impressions moved into `DiscoverExperienceList` with the window:
   // what a reader was shown is now what the window has held, and only the list
   // knows its window.
@@ -320,7 +324,8 @@ export function DiscoverExperienceView({
 
       // Hide selected experience's main marker — its locations are shown as highlight dots
       // Also exclude rejected experiences from map markers
-      const visibleExperiences = typedExperiences.filter(exp =>
+      // And the open section's places: opening it is what shows them on the map.
+      const visibleExperiences = [...typedExperiences, ...noLonger.shown].filter(exp =>
         !exp.is_rejected && (selectedExperienceId == null || exp.id !== selectedExperienceId)
       );
 
@@ -381,7 +386,7 @@ export function DiscoverExperienceView({
     // own snapshot and each evaluating the fit.
     map.on('load', updateData);
     return () => { map.off('load', updateData); };
-  }, [typedExperiences, experienceSet, selectedExperienceId, locationsByExperience, locationsResolved, activeView?.kindId]);
+  }, [typedExperiences, noLonger.shown, experienceSet, selectedExperienceId, locationsByExperience, locationsResolved, activeView?.kindId]);
 
   // The frame of the selected whole's places, for a selection whose places
   // did not arrive (#2122): the list's row or the tail's carries it.
@@ -547,9 +552,8 @@ export function DiscoverExperienceView({
           tailPlaces={tail.places.get(activeView.kindId)}
           onTailToggle={tail.toggle}
           isLoading={isLoading}
-          lostInKind={lostInKind}
-          showLost={showLost}
-          onShowLost={onShowLost}
+          noLonger={noLongerSection}
+          onNoLongerToggle={noLonger.toggle}
           search={search}
           setSearch={setSearch}
           types={types}

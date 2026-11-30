@@ -334,8 +334,8 @@ describe('what a change means, in one line', () => {
     expect(change('heritage.listing', null, [stay(2004)])).toBe('Inscribed in 2004.');
     // Liverpool, delisted in 2021.
     expect(change('heritage.listing', [stay(2004)], [{ ...stay(2004, 2021), ending: 'delisted' }]))
-      .toBe('Removed from the List. Readers see it as a former World Heritage Site.');
-    expect(change('heritage.listing', [stay(2004, 2021)], [stay(2004)])).toBe('Back on the List. Readers no longer see it as former.');
+      .toBe('Removed from the List. Readers see it under “No longer listed”.');
+    expect(change('heritage.listing', [stay(2004, 2021)], [stay(2004)])).toBe('Back on the List. Readers see it in the country’s list again.');
     // Garamba National Park: inscribed 1980; a card proposed 2026.
     expect(change('heritage.listing', [stay(1980)], [stay(2026)])).toBe('A listing year does not move. Check the source page before you publish.');
   });
