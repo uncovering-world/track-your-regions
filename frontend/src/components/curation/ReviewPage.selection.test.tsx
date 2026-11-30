@@ -28,6 +28,7 @@ vi.mock('../../api/reviewQueue', () => ({
 }));
 vi.mock('../../api/curation', () => ({
   setExperienceState: vi.fn(),
+  setExperienceStanding: vi.fn(),
   setExperienceAdmission: vi.fn(),
   setLocationState: vi.fn(),
   acceptSourceValue: vi.fn(),

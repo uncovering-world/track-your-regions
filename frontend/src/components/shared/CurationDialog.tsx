@@ -70,9 +70,10 @@ import { SiteFindQuestions } from './SiteFindQuestions';
 import { mayBeFindOrigin, standsInWorldHeritage } from '../../utils/placeKinds';
 import { HeritageFactsSection } from './HeritageFactsSection';
 import { KindSeparation } from './KindSeparation';
+import { PlaceDatesSection } from './PlaceDatesSection';
 import { PlaceKinds } from './PlaceKinds';
 import { ReasonMenu, type Reasoned } from './ReasonMenu';
-import { REGION_REFUSAL_REASON_CODES, STANDS_REASON_CODES } from '@tyr/shared/curationLog';
+import { REGION_REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
 import { typeOptionsFor } from '../../utils/experienceTypes';
 import { tidyLabel } from '@tyr/shared/labels';
 import { SUBJECT_LINE_SOURCE_IDS } from '@tyr/shared/commemorates';
@@ -274,10 +275,9 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
   const lifecycleVerdict = verdictOf(experience);
 
   const lifecycleMutation = useMutation({
-    // Taking *lost* back opens the place's standing again (ADR-0217 decision 5),
-    // and says why (#863); taking *former* back asks nothing.
-    mutationFn: (standsAgain?: Reasoned<typeof STANDS_REASON_CODES>) => setExperienceState(experience!.id, {
-      ...(standsAgain ? { gone: false, ...standsAgain } : { membership: 'present' as const }),
+    // Taking *former* back asks nothing; whether the place stands is the Dates section's.
+    mutationFn: () => setExperienceState(experience!.id, {
+      membership: 'present',
       // The region the curator has open, which the log names (#863).
       ...(regionId ? { regionId } : {}),
       // The row as this dialog is showing it. The server compares it under the
@@ -285,7 +285,6 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
       // dialog cannot undo an answer it never saw.
       expected: {
         membership: experience!.source_membership ?? 'present',
-        gone: experience!.gone ?? false,
         flagged: experience!.missing_since != null,
       },
     }),
@@ -585,46 +584,40 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
           </>
         )}
 
-        {/* Taking a verdict back.
-            The review queue lists only rows a run flagged, so it lets go of an
-            object the moment it is answered — and a `lost` verdict then hides
-            it from every list, the map, search and the counts. This is the one
-            surface a curator can still reach it from, and without a control
-            here a mis-click has no remedy short of SQL. */}
-        {lifecycleVerdict && (
+        {/* Whether the place still stands, and when and how it ended (#2649):
+            the one surface a curator reaches a gone place from, since the
+            review queue lets go of it once it is answered. */}
+        <PlaceDatesSection
+          key={`dates-${experience.id}`}
+          experienceId={experience.id}
+          name={experience.name}
+          regionId={regionId}
+          onAnswered={invalidateCaches}
+        />
+
+        {/* Taking a delisting back. The review queue lists only rows a run
+            flagged, so it lets go of an object the moment it is answered: this
+            is the one surface a curator can still reach it from. */}
+        {lifecycleVerdict === 'former' && (
           <>
             <Divider sx={{ my: 2 }} />
-            <Typography variant="subtitle2" sx={{ mb: 0.5 }}>
-              {lifecycleVerdict === 'lost' ? 'Recorded as no longer existing' : 'Recorded as delisted'}
-            </Typography>
+            <Typography variant="subtitle2" sx={{ mb: 0.5 }}>Recorded as delisted</Typography>
             <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1 }}>
-              {lifecycleVerdict === 'lost'
-                ? 'It is hidden from lists, the map and search. Visits to it still count.'
-                : 'It stays in lists and on the map, marked as no longer officially listed.'}
+              It stays in lists and on the map, marked as no longer officially listed.
             </Typography>
             {lifecycleMutation.isError && (
               <Alert severity="error" sx={{ mb: 1 }}>
                 Could not change it: {(lifecycleMutation.error as Error)?.message}
               </Alert>
             )}
-            {lifecycleVerdict === 'lost' ? (
-              <ReasonMenu
-                label="It does still exist"
-                reasons={STANDS_REASON_CODES}
-                size="small"
-                disabled={isPending}
-                onChoose={(reasonCode, note) => lifecycleMutation.mutate({ reasonCode, ...(note ? { note } : {}) })}
-              />
-            ) : (
-              <Button
-                size="small"
-                variant="outlined"
-                disabled={isPending}
-                onClick={() => lifecycleMutation.mutate(undefined)}
-              >
-                It is still listed
-              </Button>
-            )}
+            <Button
+              size="small"
+              variant="outlined"
+              disabled={isPending}
+              onClick={() => lifecycleMutation.mutate()}
+            >
+              It is still listed
+            </Button>
           </>
         )}
 

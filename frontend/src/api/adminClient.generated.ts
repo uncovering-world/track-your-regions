@@ -2182,6 +2182,7 @@ export const CuratorActivityEntryAction = {
   part_taken_out: 'part_taken_out',
   part_put_back: 'part_put_back',
   part_replaced: 'part_replaced',
+  held_period_answered: 'held_period_answered',
 } as const;
 
 /**
@@ -6285,6 +6286,7 @@ export const GetAdminCuratorsByUserIdActivityAction = {
   part_taken_out: 'part_taken_out',
   part_put_back: 'part_put_back',
   part_replaced: 'part_replaced',
+  held_period_answered: 'held_period_answered',
 } as const;
 
 export type GetAdminCurationActivityParams = {
@@ -6369,6 +6371,7 @@ export const GetAdminCurationActivityAction = {
   part_taken_out: 'part_taken_out',
   part_put_back: 'part_put_back',
   part_replaced: 'part_replaced',
+  held_period_answered: 'held_period_answered',
 } as const;
 
 export type GetAdminUsersSearchParams = {

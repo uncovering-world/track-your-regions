@@ -12,39 +12,16 @@
  */
 
 import { useState } from 'react';
-import { Button, Link, MenuItem, Stack, TextField, Typography } from '@mui/material';
+import { Button, Stack, TextField, Typography } from '@mui/material';
 import { useMutation } from '@tanstack/react-query';
 import { setExperienceState } from '../../api/curation';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import type { SourceMembership } from '@tyr/shared/lifecycle';
-import { isValidPlaceDate, latestDayOnEarth, periodOf } from '@tyr/shared/lifetime';
-import { formatApproximateDate, monthNames } from '../../utils/dateFormat';
+import { chosenDay, DayChoice, NOTHING_TYPED, type DayPick } from '../shared/DayChoice';
+import { formatApproximateDate } from '../../utils/dateFormat';
 import { safeHref } from '../../utils/safeHref';
 import { wikidataItemUrl } from '../../utils/wikidataLinks';
 import { messageFor } from './queueCard';
-
-/** The day a listing ended as the answer sends it: a year, or its month, or its day; null where it is not known. */
-export interface ListingDay { year: number; month: number | null; day: number | null }
-
-type Choice = 'wikidata' | 'other' | 'unknown';
-
-/**
- * The day the card's choice stands for, or undefined while "another date" is
- * not a day yet: a day that exists, by the rule the server holds the answer to
- * (`isValidPlaceDate`), and not still ahead. 31 February is not one.
- */
-export function listingDayOf(choice: Choice, offer: ListingDay | null, typed: { year: string; month: string; day: string }): ListingDay | null | undefined {
-  if (choice === 'wikidata') return offer;
-  if (choice === 'unknown') return null;
-  const year = Number(typed.year);
-  if (!Number.isInteger(year) || year < 1 || typed.year.trim() === '') return undefined;
-  const month = typed.month === '' ? null : Number(typed.month);
-  const day = month === null || typed.day.trim() === '' ? null : Number(typed.day);
-  const date = { year, month, day, span: null, circa: false };
-  const today = latestDayOnEarth(new Date());
-  if (!isValidPlaceDate(date, today.year) || periodOf(date).first > periodOf({ ...today, span: null, circa: false }).first) return undefined;
-  return { year, month, day };
-}
 
 /** An ISO time as the day it falls on, "3 Aug 2021", in the reader's locale. */
 function dayOfIso(iso: string): string {
@@ -69,10 +46,10 @@ type OnDone = (message?: string, experienceId?: number) => void;
 export function HeritageMissingAnswer({ item, onDone, membershipId }: { item: ReviewQueueItem; onDone: OnDone; membershipId?: number }) {
   const wikidata = item.listing_end_offer?.wikidata ?? null;
   const offered = wikidata ? { year: wikidata.year, month: wikidata.month, day: wikidata.day } : null;
-  const [choice, setChoice] = useState<Choice>(offered ? 'wikidata' : 'other');
-  const [typed, setTyped] = useState({ year: '', month: '', day: '' });
+  const [choice, setChoice] = useState<DayPick>(offered ? 'source' : 'other');
+  const [typed, setTyped] = useState(NOTHING_TYPED);
   const [note, setNote] = useState('');
-  const removedOn = listingDayOf(choice, offered, typed);
+  const removedOn = chosenDay(choice, offered, typed);
   const { question, line } = heritageMissingQuestion(item);
   const pageHref = safeHref(wikidata ? wikidataItemUrl(wikidata.item) : null);
 
@@ -83,7 +60,7 @@ export function HeritageMissingAnswer({ item, onDone, membershipId }: { item: Re
       ...(membershipId !== undefined ? { membershipId } : {}),
       ...(membership === 'former' ? { listingEnded: removedOn ?? null } : {}),
       // What this card shows, its flag included: the server compares it with what is stored.
-      expected: { membership: item.source_membership, gone: item.gone, flagged: item.missing_since != null },
+      expected: { membership: item.source_membership, flagged: item.missing_since != null },
     }),
     onSettled: (_data, error) => onDone(error ? messageFor(item, error) : undefined, item.id),
   });
@@ -94,42 +71,15 @@ export function HeritageMissingAnswer({ item, onDone, membershipId }: { item: Re
         <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600 }}>{question}</Typography>
         <Typography variant="body2" color="text.secondary">{line}</Typography>
       </div>
-      <TextField
-        select
-        size="small"
+      <DayChoice
         label="Removed on"
-        value={choice}
-        onChange={(e) => setChoice(e.target.value as Choice)}
-        sx={{ maxWidth: 320 }}
-        helperText={choice === 'wikidata' && pageHref
-          ? <Link href={pageHref} target="_blank" rel="noopener noreferrer">From Wikidata: {wikidata?.label ?? item.name}</Link>
-          : undefined}
-      >
-        {offered && <MenuItem value="wikidata">{formatApproximateDate(offered)}</MenuItem>}
-        <MenuItem value="other">Another date…</MenuItem>
-        <MenuItem value="unknown">Not known</MenuItem>
-      </TextField>
-      {choice === 'other' && (
-        <Stack direction="row" spacing={1}>
-          <TextField
-            size="small" label="Year" value={typed.year} sx={{ width: 100 }}
-            inputProps={{ inputMode: 'numeric' }}
-            onChange={(e) => setTyped({ ...typed, year: e.target.value })}
-          />
-          <TextField
-            select size="small" label="Month" value={typed.month} sx={{ width: 150 }}
-            onChange={(e) => setTyped({ ...typed, month: e.target.value, day: e.target.value === '' ? '' : typed.day })}
-          >
-            <MenuItem value="">Not known</MenuItem>
-            {monthNames().map((name, index) => <MenuItem key={name} value={String(index + 1)}>{name}</MenuItem>)}
-          </TextField>
-          <TextField
-            size="small" label="Day" value={typed.day} sx={{ width: 80 }} disabled={typed.month === ''}
-            inputProps={{ inputMode: 'numeric' }}
-            onChange={(e) => setTyped({ ...typed, day: e.target.value })}
-          />
-        </Stack>
-      )}
+        offer={offered}
+        source={wikidata ? { href: pageHref, name: wikidata.label ?? item.name } : null}
+        pick={choice}
+        onPick={setChoice}
+        typed={typed}
+        onType={setTyped}
+      />
       <TextField
         size="small"
         fullWidth

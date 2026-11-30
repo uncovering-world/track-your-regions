@@ -56,6 +56,7 @@ vi.mock('../../api/reviewQueue', () => ({
 }));
 vi.mock('../../api/curation', () => ({
   setExperienceState: vi.fn(),
+  setExperienceStanding: vi.fn(),
   setExperienceAdmission: vi.fn(),
   setLocationState: vi.fn(),
   acceptSourceValue: vi.fn(),
@@ -69,7 +70,7 @@ vi.mock('../../api/experiences', () => ({
 }));
 
 import { shaped, renderQueue, openRow, MISSING, CONFLICT } from './reviewQueueFixtures';
-import { mockedState, mockedAccept, mockedDecline, resetCardMocks } from './reviewQueueCardMocks';
+import { mockedState, mockedStanding, mockedAccept, mockedDecline, resetCardMocks } from './reviewQueueCardMocks';
 
 describe('ReviewQueue', () => {
   beforeEach(() => {
@@ -96,7 +97,7 @@ describe('ReviewQueue', () => {
     // stay possible, or a mis-clicked verdict could never be taken back
     await waitFor(() => {
       expect(mockedState).toHaveBeenCalledWith(77, expect.objectContaining({
-        expected: { membership: 'present', gone: false, flagged: true },
+        expected: { membership: 'present', flagged: true },
       }));
     });
   });
@@ -113,7 +114,7 @@ describe('ReviewQueue', () => {
     expect(mockedState.mock.calls[0][1]).not.toHaveProperty('gone');
   });
 
-  it('sends "lost" as gone — a destroyed site can still be listed', async () => {
+  it('sends "lost" as the place\'s standing, its own answer — a destroyed site can still be listed', async () => {
     renderQueue();
     await openRow(/Dresden Elbe Valley/);
 
@@ -125,9 +126,9 @@ describe('ReviewQueue', () => {
     fireEvent.click(screen.getByRole('menuitem', { name: 'The rule missed it' }));
 
     await waitFor(() => {
-      expect(mockedState).toHaveBeenCalledWith(77, expect.objectContaining({ gone: true, reasonCode: 'missing-from-rule' }));
+      expect(mockedStanding).toHaveBeenCalledWith(77, expect.objectContaining({ answer: 'gone', reasonCode: 'missing-from-rule', expected: { gone: false } }));
     });
-    expect(mockedState.mock.calls[0][1]).not.toHaveProperty('membership');
+    expect(mockedState).not.toHaveBeenCalled();
   });
 
   it('treats "false alarm" as restoring presence, which clears the flag', async () => {

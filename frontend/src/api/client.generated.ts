@@ -3617,6 +3617,7 @@ export const CurationLogEntryAction = {
   part_taken_out: 'part_taken_out',
   part_put_back: 'part_put_back',
   part_replaced: 'part_replaced',
+  held_period_answered: 'held_period_answered',
 } as const;
 
 /**
@@ -3856,6 +3857,7 @@ export const ReviewQueueItemKind = {
   'approximate-points': 'approximate-points',
   'approximate-unhinted': 'approximate-unhinted',
   'find-sites': 'find-sites',
+  'held-periods': 'held-periods',
 } as const;
 
 /**
@@ -4952,6 +4954,106 @@ export interface VisitQuestion {
 }
 
 /**
+ * What the periods say: that the place stood, or was used.
+ */
+export type HeldPeriodSays = typeof HeldPeriodSays[keyof typeof HeldPeriodSays];
+
+
+export const HeldPeriodSays = {
+  stood: 'stood',
+  used: 'used',
+  closed: 'closed',
+  held: 'held',
+} as const;
+
+/**
+ * A decade, century or millennium stated by one of its years.
+ */
+export type PeriodDateSpan = typeof PeriodDateSpan[keyof typeof PeriodDateSpan] | null;
+
+
+export const PeriodDateSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+export interface PeriodDate {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: PeriodDateSpan;
+  circa: boolean;
+  /**
+     * The Wikidata property it was read from (`P576`), or null.
+     * @nullable
+     */
+  property: string | null;
+  /**
+     * The Wikidata statement it was read from, or null.
+     * @nullable
+     */
+  statement: string | null;
+}
+
+/**
+ * How the place stopped standing, on a standing period that ended.
+ */
+export type PeriodEnding = typeof PeriodEnding[keyof typeof PeriodEnding] | null;
+
+
+export const PeriodEnding = {
+  destroyed: 'destroyed',
+  demolished: 'demolished',
+  removed: 'removed',
+  collapsed: 'collapsed',
+  closed: 'closed',
+} as const;
+
+export interface Period {
+  /** When it began; null where that is not known. */
+  from: PeriodDate | null;
+  ended: boolean;
+  /** When it ended; null on an open period and on one that ended on a day not known. */
+  until: PeriodDate | null;
+  /** How the place stopped standing, on a standing period that ended. */
+  ending: PeriodEnding;
+}
+
+/**
+ * A list of a place's periods a run held back for a curator (#2649, ADR-0217 decision 3).
+ */
+export interface HeldPeriod {
+  /**
+     * The membership whose source reported the list, answered by id.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  recordId: number;
+  /** The membership's own standing in its kind (a museum's closing), or the place's. */
+  ofMembership: boolean;
+  /** What the periods say: that the place stood, or was used. */
+  says: HeldPeriodSays;
+  /** The source that reported the list. */
+  source: string;
+  /**
+     * When the run held it back; sent back as `expected.askedAt` with the answer.
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+     */
+  askedAt: string;
+  /** What the place holds of it now, in time order: what readers see. */
+  current: Period[];
+  /** What the source says, in time order. */
+  proposed: Period[];
+}
+
+/**
  * How crowded a membership's city is (ADR-0172, ADR-0180): on a review card, and on a kind of a place's curation dialog.
  */
 export interface CardCrowding {
@@ -5203,6 +5305,8 @@ export interface ReviewQueueItem {
   pin_question?: PinQuestion | null;
   /** `visit-question` items only (#1770). */
   visit_question?: VisitQuestion | null;
+  /** `held-periods` items only (#2649): one card per held list. */
+  held_period?: HeldPeriod | null;
   /** How crowded the city of the membership this card asks about is (#2282), so the card offers the window over its type and says whether it is shadowed without reading the window. Null for a kind with no display rule, a type its kind exempts, a place holding a work a reader is shown, a place with no point, or a card about no membership. */
   crowding?: CardCrowding | null;
 }
@@ -5227,6 +5331,7 @@ export const QueueKind = {
   'approximate-points': 'approximate-points',
   'approximate-unhinted': 'approximate-unhinted',
   'find-sites': 'find-sites',
+  'held-periods': 'held-periods',
 } as const;
 
 /**
@@ -5275,6 +5380,7 @@ export const QueueFacetsKindItemKind = {
   'approximate-points': 'approximate-points',
   'approximate-unhinted': 'approximate-unhinted',
   'find-sites': 'find-sites',
+  'held-periods': 'held-periods',
   arrival: 'arrival',
   held: 'held',
   contents: 'contents',
@@ -5402,6 +5508,8 @@ export interface ReviewQueue {
   pinQuestions: ReviewQueueItem[];
   /** Offered places few witnesses vouch for and Jev reads as nothing to see (#1770). */
   visitQuestions: ReviewQueueItem[];
+  /** Lists of a place's periods a run held back for a curator, on places readers see (#2649). */
+  heldPeriods: ReviewQueueItem[];
   /** Serial sites whose components the World Heritage list placed only roughly (#1853). */
   approximatePoints: ReviewQueueItem[];
   /** Serial sites with a component the World Heritage list placed only roughly and nothing says where else it may stand (#1903): kept or placed by hand. */
@@ -5525,6 +5633,7 @@ export const ReviewAnswerBodyRowsItemKind = {
   'approximate-points': 'approximate-points',
   'approximate-unhinted': 'approximate-unhinted',
   'find-sites': 'find-sites',
+  'held-periods': 'held-periods',
 } as const;
 
 export type ReviewAnswerBodyRowsItem = {
@@ -6166,19 +6275,6 @@ export const PlaceStateBodyMembership = {
   former: 'former',
 } as const;
 
-/**
- * Why the curator acted, kept in the log entry the act writes. Required with `gone`: a gone answer's reasons with true, a taken-back one's with false.
- */
-export type PlaceStateBodyReasonCode = typeof PlaceStateBodyReasonCode[keyof typeof PlaceStateBodyReasonCode];
-
-
-export const PlaceStateBodyReasonCode = {
-  'missing-from-rule': 'missing-from-rule',
-  other: 'other',
-  'never-gone': 'never-gone',
-  rebuilt: 'rebuilt',
-} as const;
-
 export type PlaceStateBodyExpectedMembership = typeof PlaceStateBodyExpectedMembership[keyof typeof PlaceStateBodyExpectedMembership];
 
 
@@ -6189,7 +6285,6 @@ export const PlaceStateBodyExpectedMembership = {
 
 export type PlaceStateBodyExpected = {
   membership: PlaceStateBodyExpectedMembership;
-  gone: boolean;
   flagged: boolean;
 };
 
@@ -6207,12 +6302,9 @@ export type PlaceStateBodyListingEnded = {
 } | null;
 
 export interface PlaceStateBody {
-  membership?: PlaceStateBodyMembership;
-  gone?: boolean;
+  membership: PlaceStateBodyMembership;
   /** @maxLength 1000 */
   note?: string;
-  /** Why the curator acted, kept in the log entry the act writes. Required with `gone`: a gone answer's reasons with true, a taken-back one's with false. */
-  reasonCode?: PlaceStateBodyReasonCode;
   /**
      * The region the curator had open when acting, recorded as where they were working; grants nothing.
      * @maximum 2147483647
@@ -6241,7 +6333,7 @@ export const ExperienceStateResultSourceMembership = {
 } as const;
 
 /**
- * An object's lifecycle as a curator's verdict left it.
+ * An object's listing as a curator's verdict left it.
  */
 export interface ExperienceStateResult {
   /**
@@ -6251,7 +6343,231 @@ export interface ExperienceStateResult {
   experienceId: number;
   /** Whether the source still lists it: `former` once it has delisted it. */
   sourceMembership: ExperienceStateResultSourceMembership;
-  /** Whether it is gone: it has standing periods and none is open (ADR-0217 decision 5). A curator's *lost* closes them, and taking it back opens the last one again. */
+}
+
+/**
+ * A place's standing as the curate dialog shows it (#2649).
+ */
+export interface PlaceStanding {
+  /** Whether the place is gone: it has standing periods and none is open. */
+  gone: boolean;
+  /** Its standing periods for every kind, in time order. */
+  periods: Period[];
+  /**
+     * The source whose view they are; null where none is held.
+     * @nullable
+     */
+  source: string | null;
+  /**
+     * The Wikidata item that source knows the place by, where its ids are Wikidata's.
+     * @nullable
+     */
+  item: string | null;
+  /** Whether a curator set them, or decided the source's view. */
+  byCurator: boolean;
+}
+
+export type PlaceStandingBodyAnswer = typeof PlaceStandingBodyAnswer[keyof typeof PlaceStandingBodyAnswer];
+
+
+export const PlaceStandingBodyAnswer = {
+  gone: 'gone',
+  stands: 'stands',
+} as const;
+
+/**
+ * With gone: the day it ended, a year before the common era negative; null or absent where it is not known.
+ */
+export type PlaceStandingBodyUntil = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+
+/**
+ * With gone: how it ended; null or absent where it is not known.
+ */
+export type PlaceStandingBodyEnding = typeof PlaceStandingBodyEnding[keyof typeof PlaceStandingBodyEnding] | null;
+
+
+export const PlaceStandingBodyEnding = {
+  destroyed: 'destroyed',
+  demolished: 'demolished',
+  removed: 'removed',
+  collapsed: 'collapsed',
+} as const;
+
+/**
+ * Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A gone answer's reasons, a correction's on a place already gone, a taken-back one's with stands.
+ */
+export type PlaceStandingBodyReasonCode = typeof PlaceStandingBodyReasonCode[keyof typeof PlaceStandingBodyReasonCode];
+
+
+export const PlaceStandingBodyReasonCode = {
+  'missing-from-rule': 'missing-from-rule',
+  other: 'other',
+  'never-gone': 'never-gone',
+  rebuilt: 'rebuilt',
+  'source-page': 'source-page',
+  'place-history': 'place-history',
+  'official-notice': 'official-notice',
+} as const;
+
+export type PlaceStandingBodyExpected = {
+  gone: boolean;
+};
+
+export interface PlaceStandingBody {
+  answer: PlaceStandingBodyAnswer;
+  /** With gone: the day it ended, a year before the common era negative; null or absent where it is not known. */
+  until?: PlaceStandingBodyUntil;
+  /** With gone: how it ended; null or absent where it is not known. */
+  ending?: PlaceStandingBodyEnding;
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A gone answer's reasons, a correction's on a place already gone, a taken-back one's with stands. */
+  reasonCode: PlaceStandingBodyReasonCode;
+  /** @maxLength 1000 */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+  expected: PlaceStandingBodyExpected;
+}
+
+/**
+ * Whether a place stands, as a curator's answer left it.
+ */
+export interface ExperienceStandingResult {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  experienceId: number;
+  /** Whether it is gone: it has standing periods and none is open (ADR-0217 decision 5). A curator's gone closes them, and taking it back opens the last one again. */
+  gone: boolean;
+}
+
+export type HeldPeriodAnswerBodySays = typeof HeldPeriodAnswerBodySays[keyof typeof HeldPeriodAnswerBodySays];
+
+
+export const HeldPeriodAnswerBodySays = {
+  stood: 'stood',
+  used: 'used',
+  closed: 'closed',
+  held: 'held',
+} as const;
+
+export type HeldPeriodAnswerBodyAnswer = typeof HeldPeriodAnswerBodyAnswer[keyof typeof HeldPeriodAnswerBodyAnswer];
+
+
+export const HeldPeriodAnswerBodyAnswer = {
+  yes: 'yes',
+  no: 'no',
+} as const;
+
+/**
+ * With yes: the day it ended instead of the source's; null where not known.
+ */
+export type HeldPeriodAnswerBodyUntil = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+
+/**
+ * With yes, on the place's standing: how it ended instead of the source's word; null where not known.
+ */
+export type HeldPeriodAnswerBodyEnding = typeof HeldPeriodAnswerBodyEnding[keyof typeof HeldPeriodAnswerBodyEnding] | null;
+
+
+export const HeldPeriodAnswerBodyEnding = {
+  destroyed: 'destroyed',
+  demolished: 'demolished',
+  removed: 'removed',
+  collapsed: 'collapsed',
+} as const;
+
+/**
+ * With yes: the day it opened instead of the source's; null where not known.
+ */
+export type HeldPeriodAnswerBodyFrom = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+
+/**
+ * Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A confirmation's reasons with yes, a refusal's with no.
+ */
+export type HeldPeriodAnswerBodyReasonCode = typeof HeldPeriodAnswerBodyReasonCode[keyof typeof HeldPeriodAnswerBodyReasonCode];
+
+
+export const HeldPeriodAnswerBodyReasonCode = {
+  'official-notice': 'official-notice',
+  'place-history': 'place-history',
+  'own-website': 'own-website',
+  other: 'other',
+  'never-gone': 'never-gone',
+  rebuilt: 'rebuilt',
+  'source-page': 'source-page',
+} as const;
+
+export type HeldPeriodAnswerBodyExpected = {
+  askedAt: string;
+};
+
+export interface HeldPeriodAnswerBody {
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  recordId: number;
+  ofMembership: boolean;
+  says: HeldPeriodAnswerBodySays;
+  answer: HeldPeriodAnswerBodyAnswer;
+  /** With yes: the day it ended instead of the source's; null where not known. */
+  until?: HeldPeriodAnswerBodyUntil;
+  /** With yes, on the place's standing: how it ended instead of the source's word; null where not known. */
+  ending?: HeldPeriodAnswerBodyEnding;
+  /** With yes: the day it opened instead of the source's; null where not known. */
+  from?: HeldPeriodAnswerBodyFrom;
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A confirmation's reasons with yes, a refusal's with no. */
+  reasonCode: HeldPeriodAnswerBodyReasonCode;
+  /** @maxLength 1000 */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+  expected: HeldPeriodAnswerBodyExpected;
+}
+
+/**
+ * A held list answered.
+ */
+export interface HeldPeriodAnswered {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  experienceId: number;
+  /** Whether the place is gone once the answer is written. */
   gone: boolean;
 }
 
@@ -14151,7 +14467,7 @@ export const getPostExperiencesByIdStateUrl = (id: number,) => {
 
 /**
  * Requires a curator or an admin.
- * @summary Record whether an experience is still listed and still stands, or take a verdict back
+ * @summary Record whether an experience is still listed, or take a verdict back
  */
 export const postExperiencesByIdState = async (id: number,
     placeStateBody: PlaceStateBody, options?: Parameters<typeof apiFetch>[1]): Promise<ExperienceStateResult> => {
@@ -14176,6 +14492,111 @@ return apiFetch<ExperienceStateResult>(getPostExperiencesByIdStateUrl(id),
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(placeStateBody)
+  }
+);}
+
+
+
+export const getGetExperiencesByIdStandingUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/standing`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary A place's standing periods, whose view they are and the item that source knows it by, for the curate dialog
+ */
+export const getExperiencesByIdStanding = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<PlaceStanding> => {
+
+  return apiFetch<PlaceStanding>(getGetExperiencesByIdStandingUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getPostExperiencesByIdStandingUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/standing`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Record whether a place still stands, and when and how it ended, or take that back
+ */
+export const postExperiencesByIdStanding = async (id: number,
+    placeStandingBody: PlaceStandingBody, options?: Parameters<typeof apiFetch>[1]): Promise<ExperienceStandingResult> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<ExperienceStandingResult>(getPostExperiencesByIdStandingUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(placeStandingBody)
+  }
+);}
+
+
+
+export const getPostExperiencesByIdHeldPeriodsUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/held-periods`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Answer a list of a place's dates a run held back: take the source's, with another day or word, or keep what readers see
+ */
+export const postExperiencesByIdHeldPeriods = async (id: number,
+    heldPeriodAnswerBody: HeldPeriodAnswerBody, options?: Parameters<typeof apiFetch>[1]): Promise<HeldPeriodAnswered> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<HeldPeriodAnswered>(getPostExperiencesByIdHeldPeriodsUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(heldPeriodAnswerBody)
   }
 );}
 

@@ -116,6 +116,12 @@ const KIND_OPTIONS: Array<{ key: string; label: string; short: string; swatch: s
     short: 'finds from here?',
     swatch: KIND_COLOR['find-sites'],
   },
+  {
+    key: 'held-periods',
+    label: 'Dates a source reads otherwise',
+    short: 'dates differ',
+    swatch: KIND_COLOR['held-periods'],
+  },
 ];
 
 /** What the question chip says once a kind is picked: its short word, never the API's. */

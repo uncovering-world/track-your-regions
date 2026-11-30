@@ -13,7 +13,7 @@
 import { vi } from 'vitest';
 import { fetchExperience } from '../../api/experiences';
 import {
-  setExperienceState, setExperienceAdmission, setLocationState, acceptSourceValue,
+  setExperienceState, setExperienceStanding, setExperienceAdmission, setLocationState, acceptSourceValue,
   declineSourceValue, declineHeld, publishExperience, unrefuseContents,
   type AdmissionResult,
   type DeclineHeldResult,
@@ -23,6 +23,7 @@ import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { MISSING, CONFLICT } from './reviewQueueFixtures';
 
 export const mockedState = setExperienceState as unknown as ReturnType<typeof vi.fn>;
+export const mockedStanding = setExperienceStanding as unknown as ReturnType<typeof vi.fn>;
 export const mockedAccept = acceptSourceValue as unknown as ReturnType<typeof vi.fn>;
 export const mockedDecline = declineSourceValue as unknown as ReturnType<typeof vi.fn>;
 export const mockedAdmission = setExperienceAdmission as unknown as ReturnType<typeof vi.fn>;
@@ -56,6 +57,7 @@ export const PUBLISHED = {
 export function resetCardMocks(mockedFetch: ReturnType<typeof vi.fn>): void {
   mockedFetch.mockReset();
   mockedState.mockReset().mockResolvedValue({ experienceId: 77 });
+  mockedStanding.mockReset().mockResolvedValue({ experienceId: 77, gone: true });
   mockedAccept.mockReset().mockResolvedValue({ experienceId: 88, applied: ['name'], released: [], fromSyncLogId: 9 });
   mockedDecline.mockReset().mockResolvedValue({ experienceId: 88, declined: ['name'], fromSyncLogId: 41 });
   mockedAdmission.mockReset().mockResolvedValue({

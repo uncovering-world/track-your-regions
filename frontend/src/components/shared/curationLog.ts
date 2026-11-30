@@ -137,6 +137,7 @@ export const ACTION_LABELS: Record<CurationLogAction, { label: string; color: st
   // A curator's answer to a run's question about an offered place with nothing
   // to see (#1770): refused from the kind, or kept.
   visit_question_answered: { label: 'Visit answered', color: BLUE },
+  held_period_answered: { label: 'Dates answered', color: BLUE },
   // A published place taken out of one kind from its own card, with no
   // question asked (#2022): red like the other refusals, named for the kind.
   kept_out: { label: 'Taken out of a kind', color: RED },
@@ -561,6 +562,7 @@ const PLACE_ACT_DETAILS: Record<string, (d: Record<string, unknown>) => string |
   merge_proposal_answered: d => formatMergeProposalAnswered(d),
   merge_proposal_taken_back: d => formatMergeProposalTakenBack(d),
   visit_question_answered: d => formatVisitQuestionAnswered(d),
+  held_period_answered: d => formatHeldPeriodAnswered(d),
   kept_out: d => formatKeptOut(d),
   kind_added: d => formatKindAdded(d),
   find_site_answered: d => formatFindSiteAnswered(d),
@@ -753,6 +755,16 @@ function formatVisitQuestionAnswered(d: Record<string, unknown>): string | null 
   ].filter(Boolean).join(' — ');
 }
 
+
+/** "Took the source's dates" or "Kept the dates readers see", for a held list of a place's periods (#2649). */
+function formatHeldPeriodAnswered(d: Record<string, unknown>): string | null {
+  if (d.answer !== 'yes' && d.answer !== 'no') return null;
+  const whose = d.ofMembership === true ? 'its kind' : 'the place';
+  return [
+    d.answer === 'yes' ? `Took the source's dates for ${whose}` : `Kept the dates readers see for ${whose}`,
+    typeof d.note === 'string' && d.note !== '' ? `“${d.note}”` : null,
+  ].filter(Boolean).join(' — ');
+}
 function formatKeptOut(d: Record<string, unknown>): string | null {
   const kind = typeof d.kind === 'string' ? d.kind : 'its kind';
   return [`Out of ${kind}`, typeof d.note === 'string' && d.note !== '' ? `“${d.note}”` : null]

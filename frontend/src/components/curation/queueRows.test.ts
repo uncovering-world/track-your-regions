@@ -52,7 +52,7 @@ function heldPart(over: Partial<HeldPart> = {}): HeldPart {
 function queue(over: Partial<ReviewQueue> = {}): ReviewQueue {
   return {
     missing: [], refused: [], keptOut: [], conflicts: [], sources: [], componentItems: [], mergeProposals: [],
-    pinQuestions: [], visitQuestions: [], approximatePoints: [], approximateUnhinted: [], findSites: [], arrivals: [], held: [], contents: [], withdrawn: [], answeredWithdrawals: [],
+    pinQuestions: [], visitQuestions: [], heldPeriods: [], approximatePoints: [], approximateUnhinted: [], findSites: [], arrivals: [], held: [], contents: [], withdrawn: [], answeredWithdrawals: [],
     refusedParts: [],
     limit: 25,
     order: [],

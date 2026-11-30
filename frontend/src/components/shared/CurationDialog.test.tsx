@@ -33,6 +33,9 @@ vi.mock('../../api/curation', () => ({
   removeExperienceFromRegion: vi.fn(),
   fetchCurationLog: vi.fn(),
   setExperienceState: vi.fn(),
+  setExperienceStanding: vi.fn(),
+  // A place that stands with no dates recorded, unless a case says otherwise.
+  fetchExperienceStanding: vi.fn(async () => ({ gone: false, periods: [], source: null, item: null, byCurator: false })),
   undoPlaceMerge: vi.fn(),
   undoSeparation: vi.fn(),
   takeBackPointItem: vi.fn(),
@@ -70,7 +73,8 @@ vi.mock('./PointPreviewDialog', () => ({
 
 import { fetchExperience, type Experience, type ExperienceLocationsResponse } from '../../api/experiences';
 import {
-  editExperience, fetchPlaceKinds, rejectExperience, removeExperienceFromRegion, setExperienceState, unrejectExperience,
+  editExperience, fetchExperienceStanding, fetchPlaceKinds, rejectExperience, removeExperienceFromRegion, setExperienceStanding,
+  unrejectExperience,
 } from '../../api/curation';
 import { ApiError } from '../../api/fetchUtils';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
@@ -185,21 +189,46 @@ describe('rejecting from the region (#613)', () => {
   });
 });
 
-describe('taking a gone place back (#863)', () => {
-  it('asks why it still stands, and sends that with the region open', async () => {
-    // The Bamiyan Buddhas recorded as gone, taken back: rebuilt since, or never gone.
-    const state = setExperienceState as unknown as ReturnType<typeof vi.fn>;
-    state.mockResolvedValue({ experienceId: 1, sourceMembership: 'present', gone: false });
+describe('a place\'s dates and whether it stands (#2649)', () => {
+  const year = (y: number) => ({ year: y, month: null, day: null, span: null, circa: false });
+
+  it('shows a gone place\'s dates, and asks why it still stands, sent with the region open', async () => {
+    // The Bamiyan Buddhas, built about 570 and destroyed in 2001; a curator takes it back.
+    const standing = fetchExperienceStanding as unknown as ReturnType<typeof vi.fn>;
+    standing.mockResolvedValueOnce({
+      gone: true, periods: [{ from: year(570), ended: true, until: year(2001), ending: 'destroyed' }],
+      source: 'Wikidata', item: 'Q190072', byCurator: false,
+    });
+    const answer = setExperienceStanding as unknown as ReturnType<typeof vi.fn>;
+    answer.mockResolvedValue({ experienceId: 1, gone: false });
     renderDialog({ ...bamiyan, gone: true });
 
-    fireEvent.click(screen.getByRole('button', { name: 'It does still exist' }));
+    expect(await screen.findByText('Destroyed')).toBeInTheDocument();
+    expect(screen.getByText('2001')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'It still stands' }));
     const lines = within(screen.getByRole('menu')).getAllByRole('menuitem').map(line => line.textContent);
     expect(lines).toEqual(['It was never gone', 'Rebuilt since', 'Other…']);
     fireEvent.click(screen.getByRole('menuitem', { name: 'Rebuilt since' }));
 
-    await waitFor(() => expect(state).toHaveBeenCalledWith(1, {
-      gone: false, reasonCode: 'rebuilt', regionId: 5,
-      expected: { membership: 'present', gone: true, flagged: false },
+    await waitFor(() => expect(answer).toHaveBeenCalledWith(1, {
+      answer: 'stands', reasonCode: 'rebuilt', regionId: 5, expected: { gone: true },
+    }));
+  });
+
+  it('ends a standing place on the year a curator types, asking why', async () => {
+    const answer = setExperienceStanding as unknown as ReturnType<typeof vi.fn>;
+    answer.mockResolvedValue({ experienceId: 1, gone: true });
+    renderDialog();
+
+    fireEvent.click(await screen.findByRole('button', { name: 'It no longer stands…' }));
+    const dialog = await screen.findByRole('dialog', { name: 'It no longer stands' });
+    fireEvent.change(within(dialog).getByLabelText('Year'), { target: { value: '2001' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'The rule missed it' }));
+
+    await waitFor(() => expect(answer).toHaveBeenCalledWith(1, {
+      answer: 'gone', reasonCode: 'missing-from-rule', regionId: 5, expected: { gone: false },
+      until: { year: 2001, month: null, day: null }, ending: null,
     }));
   });
 });

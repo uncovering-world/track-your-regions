@@ -31,6 +31,7 @@ vi.mock('../../api/curation', () => ({
   fetchPlaceIdentifiers: vi.fn(async () => ({ experienceId: 0, identifiers: [] })),
   settlePlaceIdentifier: vi.fn(),
   setExperienceState: vi.fn(),
+  setExperienceStanding: vi.fn(),
   setExperienceAdmission: vi.fn(),
   setLocationState: vi.fn(),
   acceptSourceValue: vi.fn(),
