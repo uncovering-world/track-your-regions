@@ -436,7 +436,9 @@ membership), last in the queue's order. Its shape follows the list (`heldShape`)
 Dam gone?* with the day and how it ended to take or change; *Did Frick Madison close?* for a
 membership's closing; *Was anything of the Odeon of Herodes Atticus left to see from 267 to 1953?*
 for a gap over a century, where a ruin that stood answers no; an opening still ahead; or the two
-lists side by side. `POST /api/experiences/:id/held-periods` answers one list, with
+lists side by side. The curator picks one of the two answers, its day and how it ended where a
+yes gives them, and how they know from a pop-up list; one button records it and says what, *Save:
+gone since 6 June 2023* or *Save: its ruin stood* (#2673). `POST /api/experiences/:id/held-periods` answers one list, with
 `expected.askedAt` compared to the millisecond under the place's lock: a yes writes the source's
 list as it stands, as the source's and decided by the curator, or, with the curator's own day or
 word, as the curator's, and unmarks it (a day that leaves the list out of order is a 400, as on
@@ -493,12 +495,21 @@ every one with opening hours by season, and every window covers the whole year, 
 
 **The proposal card** (`timeProposals.ts`, `TimeProposalCard`, queue kind `time-proposals`). Each
 open proposal on a place readers see is a question on the review page, in the scope of the place's
-offered memberships (`timeProposalsKeysSql`), last in the queue's order. *Is the Pergamon Museum
-closed?* quotes OpenStreetMap's value and note with the object's name, links the object, credits
-OpenStreetMap, and asks
-why and until when from pop-up lists: closed until then, closed with no end known, or not closed.
-*Is Verla open only from May to September?* asks yes, other months, or not seasonal, with whether
-the months shift. `POST /api/experiences/:id/time-proposals` answers one proposal under the
+offered memberships (`timeProposalsKeysSql`), last in the queue's order. It is laid out as a fact
+check (#2673, the mock accepted on 2026-11-30): a compact head (the picture, the name, the kind,
+the place), one line of what OpenStreetMap says ("OpenStreetMap says it is closed, with no end
+date."), the question, and its answers right under it with the place's website to check: *Is
+Pergamon Museum closed?* [*Yes, closed*] [*No, it is open*] [*Not sure*]; *Is it closed from
+November to April?* [*Yes*] [*Other months…*] [*No, open all year*] [*Not sure*]. *What the map
+says exactly* opens a table: the object, linked; a closure's value as mapped, its note and its end;
+a season's open and closed days in words (`timeProposalWords.ts`: "1 May to 31 October, Tuesday to
+Sunday and holidays, 10:00 to 17:30") and its value as mapped; the day the layer was read; and
+OpenStreetMap's credit. A pick opens what that answer needs: a closure's yes asks *Until when?* (a
+year and a month, or *No end date known*), *Why closed* and *How do you know?*; a season's yes asks
+whether the months shift, *Other months…* the months too, and a no asks only *How do you know?*.
+One button records it, naming what: *Save: closed until 2027*, *Save: open all year*. *Not sure*
+writes nothing: it passes over its question to the place's next one, and on the last opens
+the next place (`skipTarget`). `POST /api/experiences/:id/time-proposals` answers one proposal under the
 place's lock; a proposal no longer open is a 409. A yes to a closure writes it as the curator's
 (`writeClosure`), with the end OpenStreetMap stated or the curator's, refusing an end already
 past; a yes to a season replaces the place's season (`writeSeason`); a no marks the proposal
@@ -1524,19 +1535,20 @@ These take one optionally:
 Taking a rejection back (`/:id/unreject`) takes no reason: the place returns to where its own
 points put it, which agrees with the placement rule.
 
-Where the review page asks it:
+Where the review page asks it. There a ▾ only picks the reason: the act's button then reads the act
+with it, and only that button records the answer (#2673, `ReasonedButton`):
 
 | Surface | Control | Reasons offered |
 |---|---|---|
 | An arrival's card (`GatedSection.tsx`) | *Not a <kind>* | `not-this-kind`, the button itself |
-| | *Turn away ▾* | the refusal's others, in the list's order |
-| A World Heritage arrival's card (`HeritageArrival.tsx`) | *Keep out ▾* | `not-this-kind`, `not-one-place`, `duplicate`, in this card's words: never a World Heritage Site, part of a site still listed, the same as another place |
-| The selection bar, a rejection reaching arrivals (`SelectionBar.tsx`) | *Turn away N ▾*, or *Reject the proposed changes ▾* for a mixed selection | every refusal reason, one for every arrival |
-| The selection bar, *Lost* over missing places | *Lost ▾* | a gone answer's, one for every place |
-| A missing place's card (`MissingCard`, `ReviewQueue.tsx`) | *Lost — no longer exists ▾* | a gone answer's; the words under *Other…* take the card's note's place |
-| | *Former — delisted, still there*, *False alarm* | none: a listing verdict |
+| | *Turn away ▾*, then *Turn away: <reason>* | the refusal's others, in the list's order |
+| A World Heritage arrival's card (`HeritageArrival.tsx`) | *Keep out ▾*, then *Keep out: <reason>* | `not-this-kind`, `not-one-place`, `duplicate`, in this card's words: never a World Heritage Site, part of a site still listed, the same as another place |
+| The selection bar, a rejection reaching arrivals (`SelectionBar.tsx`) | *Turn away N ▾*, or *Reject the proposed changes ▾* for a mixed selection, then the same words with the reason | every refusal reason, one for every arrival |
+| The selection bar, *Lost* over missing places | *Lost ▾*, then *Lost: <reason>* | a gone answer's, one for every place |
+| A missing place's card (`MissingCard`, `ReviewQueue.tsx`) | *Lost — no longer exists ▾*, then the same words with the reason | a gone answer's; the words under *Other…* take the card's note's place |
+| | *Former — delisted, still there*, *Still listed* | none: a listing verdict |
 | A missing World Heritage Site (`HeritageMissing.tsx`) | *Yes, removed*, *No, still listed* | none: a listing verdict, the first with its day |
-| The refusal card and the kept-out list (`RefusedCards.tsx`), a place's *Kinds* (`PlaceKinds.tsx`) | *Put back ▾* | an addition's |
+| The refusal card and the kept-out list (`RefusedCards.tsx`), a place's *Kinds* (`PlaceKinds.tsx`) | *Put back ▾*; on the review page, then *Put back: <reason>*, the refusal card's *Remember a put-back* shown once it is picked | an addition's |
 | The refusal card | *Keep out* | none: it agrees with the rule |
 | A disagreement with a curator's edit (`ReviewQueue.tsx`) | *Keep current* | none yet: each field's answer sits in a table row, one per fact |
 
