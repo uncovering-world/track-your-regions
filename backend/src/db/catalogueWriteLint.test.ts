@@ -34,6 +34,8 @@ const REGION_WRITE = /^regions is written by its writer modules only/;
 const PERIOD_WRITE = /^place_periods and record_periods are written by their writer module only/;
 const HERITAGE_WRITE = /^record_heritage_inscriptions and record_danger_periods are written by their writer module only/;
 const LISTING_WRITE = /^record_listings is written by its writer module only/;
+const PROPOSAL_WRITE = /^experience_time_proposals is written by its writer module only/;
+const SEASON_WRITE = /^place_seasons is written by its writer module only/;
 
 describe('the catalogue lint rules', () => {
   // The first lint in a worker loads the whole config and its plugins; pay it
@@ -188,5 +190,23 @@ describe('the catalogue lint rules', () => {
     ['the seed', 'export const q = `INSERT INTO record_listings (record_id, ordinal) VALUES ($1, 1)`;\n', 'src/db/seed/lint-fixture.ts'],
   ])('lets a write to a record\'s listings stand where it belongs, or a statement that is no write: %s', async (_, code, file) => {
     expect((await reported(code, file)).some(m => LISTING_WRITE.test(m))).toBe(false);
+  });
+
+  it.each([
+    ['a proposal answered in a controller', 'export const q = `UPDATE experience_time_proposals SET refused_at = NOW() WHERE id = $1`;\n', 'src/controllers/experience/lint-fixture.ts', PROPOSAL_WRITE],
+    ['a proposal written in a sync service', 'export const q = `INSERT INTO experience_time_proposals (experience_id) VALUES ($1)`;\n', 'src/services/sync/lint-fixture.ts', PROPOSAL_WRITE],
+    ['a season written in a controller', 'export const q = `INSERT INTO place_seasons (experience_id) VALUES ($1)`;\n', 'src/controllers/experience/lint-fixture.ts', SEASON_WRITE],
+    ['a season removed in the proposal writer', "export const q = 'delete from place_seasons where id = $1';\n", 'src/db/timeProposalWriter.ts', SEASON_WRITE],
+  ])('refuses a write to a closure\'s or a season\'s tables outside its writer (#2649): %s', async (_, code, file, rule) => {
+    expect((await reported(code, file)).some(m => rule.test(m))).toBe(true);
+  });
+
+  it.each([
+    ['a read', 'export const q = `SELECT id FROM experience_time_proposals WHERE experience_id = $1`;\n', 'src/controllers/lint-fixture.ts', PROPOSAL_WRITE],
+    ['the proposal writer', 'export const q = `UPDATE experience_time_proposals SET refused_at = NOW() WHERE id = $1`;\n', 'src/db/timeProposalWriter.ts', PROPOSAL_WRITE],
+    ['the season writer', 'export const q = `DELETE FROM place_seasons WHERE id = $1`;\n', 'src/db/seasonWriter.ts', SEASON_WRITE],
+    ['the seed', 'export const q = `INSERT INTO place_seasons (experience_id) VALUES ($1)`;\n', 'src/db/seed/lint-fixture.ts', SEASON_WRITE],
+  ])('lets a write to a closure\'s or a season\'s tables stand where it belongs, or a statement that is no write: %s', async (_, code, file, rule) => {
+    expect((await reported(code, file)).some(m => rule.test(m))).toBe(false);
   });
 });

@@ -37,6 +37,67 @@
 --
 -- What a period says, the spans and the endings are the vocabularies @tyr/shared/lifetime declares;
 -- curationLogActions.test.ts holds the two to each other.
+--
+-- A closure and a season are proposed by a source and written only on a curator's word (ADR-0217
+-- decisions 9 and 13): experience_time_proposals holds what OpenStreetMap's opening_hours proposes,
+-- and a curator's yes writes a closed period (place_periods) or a season (place_seasons).
+
+-- What a source proposes of a place's closures and seasons, for a curator to confirm, complete or
+-- refuse: read from the opening_hours of the OpenStreetMap object that carries the place's item
+-- (ADR-0059: the object, the tag read and the layer's date). The Pergamon Museum's way/313659704
+-- reads "off", a closure with no end; Turku Cathedral's "2026 Feb 09 - 2028 Dec 02 off" one with
+-- both ends; Verla's "Oct-Apr: off" an open season from May to September. Writer:
+-- db/timeProposalWriter.ts, for the runs' proposal pass (services/sync/timeProposals.ts) and a
+-- curator's answer. Reader: the review queue's card (controllers/experience/timeProposals.ts).
+CREATE TABLE IF NOT EXISTS experience_time_proposals (
+    id serial CONSTRAINT experience_time_proposals_pkey PRIMARY KEY,
+    experience_id integer NOT NULL CONSTRAINT experience_time_proposals_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
+    what varchar(7) NOT NULL CONSTRAINT experience_time_proposals_what_check CHECK (what IN ('closure', 'season')),
+    -- A closure's first and last day as the source states them, each to the day, the month or the
+    -- year it gives, or not known (NULL year).
+    from_year integer, from_month smallint, from_day smallint,
+    until_year integer, until_month smallint, until_day smallint,
+    -- A season's months: open from the first to the last, which may wrap over the new year.
+    season_from_month smallint, season_until_month smallint,
+    -- The object read, as a person quotes it ('way/313659704'), its opening_hours as read, its name,
+    -- the description it gives, and the date the layer it was read from is current to. The reference
+    -- is held to its form here: source_id_fits_scheme() knows no OpenStreetMap scheme yet.
+    osm_ref text NOT NULL CONSTRAINT experience_time_proposals_osm_ref_check CHECK (osm_ref ~ '^(node|way|relation)/[1-9][0-9]*$'),
+    opening_hours text NOT NULL CONSTRAINT experience_time_proposals_opening_hours_check CHECK (btrim(opening_hours) <> ''),
+    osm_name text,
+    osm_description text,
+    layer_as_of timestamptz NOT NULL,
+    -- What the proposal was read from, as one string: the object and its value. A refused
+    -- fingerprint is never proposed again; another value of the tag is another proposal.
+    fingerprint text NOT NULL,
+    -- The run whose pass proposed it.
+    sync_log_id integer CONSTRAINT experience_time_proposals_sync_log_id_fkey REFERENCES experience_sync_logs(id) ON DELETE SET NULL,
+    decided_by integer CONSTRAINT experience_time_proposals_decided_by_fkey REFERENCES users(id) ON DELETE SET NULL,
+    decided_at timestamptz,
+    refused_by integer CONSTRAINT experience_time_proposals_refused_by_fkey REFERENCES users(id) ON DELETE SET NULL,
+    refused_at timestamptz,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT experience_time_proposals_one_answer CHECK (decided_at IS NULL OR refused_at IS NULL),
+    CONSTRAINT experience_time_proposals_answer_pairs CHECK (
+        (decided_by IS NULL OR decided_at IS NOT NULL) AND (refused_by IS NULL OR refused_at IS NOT NULL)),
+    CONSTRAINT experience_time_proposals_closure CHECK (what <> 'closure' OR (
+        season_from_month IS NULL AND season_until_month IS NULL
+        AND public.approx_date_ok(from_year, from_month, from_day, NULL, false)
+        AND public.approx_date_ok(until_year, until_month, until_day, NULL, false)
+        AND (from_year IS NULL OR until_year IS NULL
+             OR public.date_first(from_year, from_month, from_day, NULL) <= public.date_last(until_year, until_month, until_day, NULL)))),
+    CONSTRAINT experience_time_proposals_season CHECK (what <> 'season' OR (
+        from_year IS NULL AND until_year IS NULL
+        AND season_from_month BETWEEN 1 AND 12 AND season_until_month BETWEEN 1 AND 12
+        AND (season_until_month - season_from_month + 12) % 12 <> 11))
+);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_experience_time_proposals_fingerprint ON experience_time_proposals (experience_id, what, fingerprint);
+-- The review queue asks the open ones.
+CREATE INDEX IF NOT EXISTS idx_experience_time_proposals_open ON experience_time_proposals (experience_id)
+    WHERE decided_at IS NULL AND refused_at IS NULL;
+CREATE INDEX IF NOT EXISTS idx_experience_time_proposals_sync_log ON experience_time_proposals (sync_log_id) WHERE sync_log_id IS NOT NULL;
+
+COMMENT ON TABLE experience_time_proposals IS 'What OpenStreetMap''s opening_hours proposes of a place''s closures and seasons (#2649, ADR-0217 decisions 9 and 13, ADR-0059), for a curator to confirm, complete or refuse; a refused fingerprint is never proposed again. Written by db/timeProposalWriter.ts alone (ADR-0069); read by controllers/experience/timeProposals.ts.';
 
 -- A place's periods. Writer: db/placePeriodsWriter.ts, for a run's fill and a curator's answer under
 -- the place's lock (ADR-0069). Readers: services/sync/lifetimeWrites.ts (what a run compares its
@@ -102,10 +163,23 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_place_periods_open_standing ON place_perio
     WHERE says = 'stood' AND NOT ended;
 -- The standing sweep finds the open standing periods that have begun.
 CREATE INDEX IF NOT EXISTS idx_place_periods_begins ON place_periods (from_first) WHERE says = 'stood' AND NOT ended AND from_first IS NOT NULL;
+-- The marks of a page of a list read a place's closures by its id (controllers/experience/closureMarks.ts).
 CREATE INDEX IF NOT EXISTS idx_place_periods_closures ON place_periods (experience_id) WHERE says = 'closed';
 CREATE INDEX IF NOT EXISTS idx_place_periods_decided_by ON place_periods (decided_by) WHERE decided_by IS NOT NULL;
 
-COMMENT ON TABLE place_periods IS 'A place''s periods (#2578, #2649, ADR-0217): one row per period, saying that the place stood, was used, was closed or was held from one date until another. Written by db/placePeriodsWriter.ts alone (ADR-0069); read by services/sync/lifetimeWrites.ts and controllers/experience/heldPeriods.ts.';
+-- A closure says why the place is closed in a closed list (CLOSURE_REASONS in @tyr/shared/lifetime),
+-- so a curator's answers can be counted, and names the proposal a curator confirmed it from, which
+-- carries its provenance (the Pergamon Museum: OpenStreetMap's way/313659704, "off").
+ALTER TABLE place_periods ADD COLUMN IF NOT EXISTS proposal_id integer
+    CONSTRAINT place_periods_proposal_id_fkey REFERENCES experience_time_proposals(id);
+ALTER TABLE place_periods DROP CONSTRAINT IF EXISTS place_periods_closure_why;
+ALTER TABLE place_periods ADD CONSTRAINT place_periods_closure_why
+    CHECK (says <> 'closed' OR what IS NULL OR what IN ('renovation', 'repair', 'safety', 'other'));
+ALTER TABLE place_periods DROP CONSTRAINT IF EXISTS place_periods_proposal_of_closure;
+ALTER TABLE place_periods ADD CONSTRAINT place_periods_proposal_of_closure CHECK (proposal_id IS NULL OR says = 'closed');
+CREATE INDEX IF NOT EXISTS idx_place_periods_proposal ON place_periods (proposal_id) WHERE proposal_id IS NOT NULL;
+
+COMMENT ON TABLE place_periods IS 'A place''s periods (#2578, #2649, ADR-0217): one row per period, saying that the place stood, was used, was closed or was held from one date until another. Written by db/placePeriodsWriter.ts alone (ADR-0069); read by services/sync/lifetimeWrites.ts, controllers/experience/heldPeriods.ts and, for its closures, controllers/experience/closureMarks.ts.';
 
 -- Each source's view of a place's periods (ADR-0217 decision 3, ADR-0084): the periods the record's
 -- source last reported, in the shape of place_periods, written whole by the run beside the record's
@@ -211,6 +285,33 @@ CREATE TABLE IF NOT EXISTS record_listings (
 CREATE UNIQUE INDEX IF NOT EXISTS idx_record_listings_open ON record_listings (record_id) WHERE NOT ended;
 
 COMMENT ON TABLE record_listings IS 'The periods a membership, or a part''s record in its whole, is listed (#2649, ADR-0217 decision 4); source_records.source_membership is derived from them. Written by db/listingWriter.ts alone (ADR-0069); read by db/inscription.ts and controllers/experience/noLongerSection.ts.';
+
+-- A place's seasons (ADR-0217 decision 9): the months of every year in which it can be visited,
+-- from one month to another, which may wrap over the new year. Verla Groundwood and Board Mill
+-- opens from May to September. A season whose months move from year to year (shifts) reads
+-- "usually". A season is written only on a curator's yes to a proposal (decision 13), whose
+-- provenance it names. Writer: db/seasonWriter.ts, under the place's lock. Readers: the marks of a
+-- list's page and of the card (controllers/experience/closureMarks.ts) and the curate dialog
+-- (controllers/experience/closuresController.ts).
+CREATE TABLE IF NOT EXISTS place_seasons (
+    id serial CONSTRAINT place_seasons_pkey PRIMARY KEY,
+    experience_id integer NOT NULL CONSTRAINT place_seasons_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
+    from_month smallint NOT NULL CONSTRAINT place_seasons_from_month_check CHECK (from_month BETWEEN 1 AND 12),
+    until_month smallint NOT NULL CONSTRAINT place_seasons_until_month_check CHECK (until_month BETWEEN 1 AND 12),
+    shifts boolean NOT NULL DEFAULT false,
+    proposal_id integer CONSTRAINT place_seasons_proposal_id_fkey REFERENCES experience_time_proposals(id),
+    decided_by integer CONSTRAINT place_seasons_decided_by_fkey REFERENCES users(id) ON DELETE SET NULL,
+    decided_at timestamptz NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now(),
+    -- A window that covers every month is no season (isSeason in @tyr/shared/lifetime).
+    CONSTRAINT place_seasons_not_the_year CHECK ((until_month - from_month + 12) % 12 <> 11)
+);
+CREATE INDEX IF NOT EXISTS idx_place_seasons_of ON place_seasons (experience_id);
+CREATE INDEX IF NOT EXISTS idx_place_seasons_proposal ON place_seasons (proposal_id) WHERE proposal_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_place_seasons_decided_by ON place_seasons (decided_by) WHERE decided_by IS NOT NULL;
+
+COMMENT ON TABLE place_seasons IS 'A place''s seasons (#2649, ADR-0217 decision 9): the months of every year it can be visited, written on a curator''s yes to a proposal. Written by db/seasonWriter.ts alone (ADR-0069); read by controllers/experience/closureMarks.ts and controllers/experience/closuresController.ts.';
 
 -- Class (b): what a record's listing periods say of it today, the value the derivation below keeps
 -- and the refusal after it compares: 'present' where the record holds no listing or an open one,

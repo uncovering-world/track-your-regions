@@ -4443,7 +4443,7 @@ CREATE TABLE IF NOT EXISTS experience_curation_log (
     experience_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
     -- Null on the catalogue's own merge alone (ADR-0086): the check below.
     curator_id INTEGER REFERENCES users(id),
-    action VARCHAR(30) NOT NULL CHECK (action IN ('created', 'rejected', 'unrejected', 'edited', 'added_to_region', 'removed_from_region', 'marked_former', 'marked_lost', 'state_restored', 'accepted_source', 'declined_source', 'declined_held', 'missing_dismissed', 'admission_confirmed', 'admission_overridden', 'published', 'location_marked_former', 'location_marked_lost', 'location_state_restored', 'location_missing_dismissed', 'location_edited', 'work_edited', 'arrival_refused', 'contents_refused', 'contents_unrefused', 'merged', 'merge_undone', 'views_chosen', 'component_items_answered', 'component_item_taken_back', 'admission_pin_released', 'admission_pin_kept', 'admission_pin_handed_back', 'merge_proposal_answered', 'visit_question_answered', 'identifier_settled', 'separated', 'kept_out', 'merge_proposal_taken_back', 'kind_added', 'find_site_answered', 'crowding_answered', 'part_added', 'part_taken_out', 'part_put_back', 'part_replaced', 'held_period_answered')),
+    action VARCHAR(30) NOT NULL CHECK (action IN ('created', 'rejected', 'unrejected', 'edited', 'added_to_region', 'removed_from_region', 'marked_former', 'marked_lost', 'state_restored', 'accepted_source', 'declined_source', 'declined_held', 'missing_dismissed', 'admission_confirmed', 'admission_overridden', 'published', 'location_marked_former', 'location_marked_lost', 'location_state_restored', 'location_missing_dismissed', 'location_edited', 'work_edited', 'arrival_refused', 'contents_refused', 'contents_unrefused', 'merged', 'merge_undone', 'views_chosen', 'component_items_answered', 'component_item_taken_back', 'admission_pin_released', 'admission_pin_kept', 'admission_pin_handed_back', 'merge_proposal_answered', 'visit_question_answered', 'identifier_settled', 'separated', 'kept_out', 'merge_proposal_taken_back', 'kind_added', 'find_site_answered', 'crowding_answered', 'part_added', 'part_taken_out', 'part_put_back', 'part_replaced', 'held_period_answered', 'time_proposal_answered', 'closure_changed', 'season_changed')),
     region_id INTEGER REFERENCES regions(id) ON DELETE SET NULL,
     details JSONB,
     created_at TIMESTAMPTZ DEFAULT NOW()
@@ -4463,7 +4463,7 @@ CREATE TABLE IF NOT EXISTS experience_curation_log (
 -- schema change and not a code-only one.
 ALTER TABLE experience_curation_log DROP CONSTRAINT IF EXISTS experience_curation_log_action_check;
 ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_action_check
-    CHECK (action IN ('created', 'rejected', 'unrejected', 'edited', 'added_to_region', 'removed_from_region', 'marked_former', 'marked_lost', 'state_restored', 'accepted_source', 'declined_source', 'declined_held', 'missing_dismissed', 'admission_confirmed', 'admission_overridden', 'published', 'location_marked_former', 'location_marked_lost', 'location_state_restored', 'location_missing_dismissed', 'location_edited', 'work_edited', 'arrival_refused', 'contents_refused', 'contents_unrefused', 'merged', 'merge_undone', 'views_chosen', 'component_items_answered', 'component_item_taken_back', 'admission_pin_released', 'admission_pin_kept', 'admission_pin_handed_back', 'merge_proposal_answered', 'visit_question_answered', 'identifier_settled', 'separated', 'kept_out', 'merge_proposal_taken_back', 'kind_added', 'find_site_answered', 'crowding_answered', 'part_added', 'part_taken_out', 'part_put_back', 'part_replaced', 'held_period_answered'));
+    CHECK (action IN ('created', 'rejected', 'unrejected', 'edited', 'added_to_region', 'removed_from_region', 'marked_former', 'marked_lost', 'state_restored', 'accepted_source', 'declined_source', 'declined_held', 'missing_dismissed', 'admission_confirmed', 'admission_overridden', 'published', 'location_marked_former', 'location_marked_lost', 'location_state_restored', 'location_missing_dismissed', 'location_edited', 'work_edited', 'arrival_refused', 'contents_refused', 'contents_unrefused', 'merged', 'merge_undone', 'views_chosen', 'component_items_answered', 'component_item_taken_back', 'admission_pin_released', 'admission_pin_kept', 'admission_pin_handed_back', 'merge_proposal_answered', 'visit_question_answered', 'identifier_settled', 'separated', 'kept_out', 'merge_proposal_taken_back', 'kind_added', 'find_site_answered', 'crowding_answered', 'part_added', 'part_taken_out', 'part_put_back', 'part_replaced', 'held_period_answered', 'time_proposal_answered', 'closure_changed', 'season_changed'));
 
 -- An existing database's NOT NULL goes with migration 076; a fresh one never had it.
 -- Two acts are the catalogue's own and name no curator: a merge of two places
@@ -8681,7 +8681,7 @@ BEGIN
     ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_batch_id_sync_log_id_check CHECK (((batch_id IS NULL) OR (sync_log_id IS NULL)));
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_curation_log_reason_code_check' AND conrelid = 'experience_curation_log'::regclass) THEN
-    ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_reason_code_check CHECK ((reason_code IN ('not-this-kind', 'not-worth-a-visit', 'not-one-place', 'wrong-place', 'duplicate', 'gone', 'source-text', 'missing-from-rule', 'never-gone', 'rebuilt', 'source-page', 'place-history', 'own-website', 'official-notice', 'other')));
+    ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_reason_code_check CHECK ((reason_code IN ('not-this-kind', 'not-worth-a-visit', 'not-one-place', 'wrong-place', 'duplicate', 'gone', 'source-text', 'missing-from-rule', 'never-gone', 'rebuilt', 'source-page', 'place-history', 'own-website', 'official-notice', 'reopened', 'never-closed', 'no-longer-seasonal', 'never-seasonal', 'other')));
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_parts_role_check' AND conrelid = 'experience_parts'::regclass) THEN
     ALTER TABLE experience_parts ADD CONSTRAINT experience_parts_role_check CHECK ((role IN ('part', 'copy', 'section')));
@@ -9095,145 +9095,6 @@ CREATE TABLE IF NOT EXISTS experience_subjects (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS experience_subjects_one_line ON experience_subjects (experience_id, item) WHERE item IS NOT NULL;
     -- a subject stands on one line only (Big Vishnu's Garuda moves from Depicts to Commemorates)
-
-CREATE TABLE IF NOT EXISTS place_seasons (
-    id                 SERIAL CONSTRAINT place_seasons_pkey PRIMARY KEY,
-    experience_id      INTEGER NOT NULL CONSTRAINT place_seasons_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
-        -- the record the season is of: Sceilg Mhichíl; the Gion Matsuri (shape none).
-    at_experience_id   INTEGER CONSTRAINT place_seasons_at_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
-        -- The season holds only where the record is met at this record: puffins (a
-        -- species) at Látrabjarg, 15 Jun -> 15 Aug. NULL: wherever the record is.
-    says               VARCHAR(4) NOT NULL CONSTRAINT place_seasons_says_check CHECK (says IN ('open', 'held')),
-        -- open: the place can be visited in the window (Sceilg Mhichíl, boats May -> Sep);
-        -- held: the event takes place (the Gion Matsuri, 1 -> 31 July).
-    rule_kind          VARCHAR(16) NOT NULL CONSTRAINT place_seasons_rule_kind_check CHECK (rule_kind IN ('window', 'easter_offset', 'weekday_of_month', 'lunar_date', 'words')),
-        -- how the dates of a year are found: a fixed window; days from Easter (Holy Week in
-        -- Seville, Maslenitsa); a weekday of a month (La Tomatina, last Wednesday of August); a day
-        -- of a lunar calendar (Chinese New Year); or words alone (a date a committee announces).
-    from_month         SMALLINT CONSTRAINT place_seasons_from_month_check CHECK (from_month BETWEEN 1 AND 12),   -- window: 5 (Sceilg Mhichíl)
-    from_day           SMALLINT CONSTRAINT place_seasons_from_day_check CHECK (from_day BETWEEN 1 AND 31),      -- window: 15; NULL = the month as a whole
-    until_month        SMALLINT CONSTRAINT place_seasons_until_month_check CHECK (until_month BETWEEN 1 AND 12),  -- window: 9; may precede from_month (wraps the new year)
-    until_day          SMALLINT CONSTRAINT place_seasons_until_day_check CHECK (until_day BETWEEN 1 AND 31),     -- window: 30
-    shifts             BOOLEAN NOT NULL DEFAULT false,
-        -- the window moves with the weather and reads "usually" (a mountain pass, June -> October).
-    easter_calendar    VARCHAR(9) CONSTRAINT place_seasons_easter_calendar_check CHECK (easter_calendar IN ('western', 'orthodox')),
-        -- easter_offset: Holy Week in Seville 'western'; Maslenitsa 'orthodox'.
-    easter_offset_days SMALLINT CONSTRAINT place_seasons_easter_offset_days_check CHECK (easter_offset_days BETWEEN -100 AND 100),
-        -- Palm Sunday -7 (Holy Week); Maslenitsa -55 (Orthodox Easter 2026 fell on 12 April and Maslenitsa ran
-        -- 16 → 22 February, Easter − 55 to − 49, Forgiveness Sunday the last day).
-    rule_month         SMALLINT CONSTRAINT place_seasons_rule_month_check CHECK (rule_month BETWEEN 1 AND 12),    -- weekday_of_month: 8 (La Tomatina)
-    rule_weekday       SMALLINT CONSTRAINT place_seasons_rule_weekday_check CHECK (rule_weekday BETWEEN 1 AND 7),   -- ISO, 3 = Wednesday
-    rule_week          SMALLINT CONSTRAINT place_seasons_rule_week_check CHECK (rule_week IN (-1, 1, 2, 3, 4, 5)), -- -1 = the last
-    lunar_calendar     VARCHAR(8) CONSTRAINT place_seasons_lunar_calendar_check CHECK (lunar_calendar IN ('chinese', 'hebrew', 'islamic', 'hindu')),
-    lunar_month        SMALLINT CONSTRAINT place_seasons_lunar_month_check CHECK (lunar_month BETWEEN 1 AND 13),   -- Chinese New Year: 1
-    lunar_day          SMALLINT CONSTRAINT place_seasons_lunar_day_check CHECK (lunar_day BETWEEN 1 AND 30),     -- 1
-    duration_days      SMALLINT CONSTRAINT place_seasons_duration_days_check CHECK (duration_days BETWEEN 1 AND 366),
-        -- days from the computed first day: Holy Week 8 (Palm Sunday -> Easter Sunday); Maslenitsa 7.
-        -- Until #2633 the writer writes 'window' and 'words' rows only: Holy Week in Seville is one 'words' row,
-        -- "March or April", and no window (ADR-0224 d8; a window from 1 March to 30 April would tell a "held on your
-        -- dates" read a false span: Palm Sunday is never before 15 March, Easter never after 25 April). What #2633
-        -- needs beyond these columns — a cycle of several years (Documenta every 5, Oberammergau every 10), an
-        -- offset on a weekday or lunar rule (Notting Hill's Sunday before the last Monday of August), a lunar month
-        -- that runs to its own end (Ramadan, 29 or 30 days), and proposals of a computable rule — is #2633's own
-        -- later, additive migration.
-    rule_words         TEXT CONSTRAINT place_seasons_rule_words_check CHECK (rule_words IS NULL OR btrim(rule_words) <> ''),
-        -- the rule as a card reads it where no computable rule is held: "March or April". For a
-        -- computable rule the words are generated (@tyr/shared/recurrence) and this is NULL.
-    source_id          INTEGER NOT NULL CONSTRAINT place_seasons_source_id_fkey REFERENCES experience_sources(id),
-        -- the source whose pass proposed it, or Curators (11) for a curator's completion.
-    rule_statement     TEXT CONSTRAINT place_seasons_rule_statement_check CHECK (source_id_fits_scheme('wikidata-statement', rule_statement)),
-        -- La Tomatina's P837 statement, where Wikidata proposed it.
-    decided_by         INTEGER CONSTRAINT place_seasons_decided_by_fkey REFERENCES users(id) ON DELETE SET NULL,
-    decided_at         TIMESTAMPTZ NOT NULL,
-        -- a season is never written without a curator (ADR-0217 d9), so every row is answered.
-    created_at         TIMESTAMPTZ NOT NULL DEFAULT now(),
-    updated_at         TIMESTAMPTZ NOT NULL DEFAULT now(),
-    CONSTRAINT place_seasons_window CHECK (rule_kind <> 'window' OR (from_month IS NOT NULL AND until_month IS NOT NULL
-        AND (from_day IS NULL) = (until_day IS NULL))),
-    CONSTRAINT place_seasons_window_only CHECK (rule_kind = 'window' OR (from_month IS NULL AND from_day IS NULL AND until_month IS NULL AND until_day IS NULL AND NOT shifts)),
-    CONSTRAINT place_seasons_easter CHECK ((rule_kind = 'easter_offset') = (easter_calendar IS NOT NULL AND easter_offset_days IS NOT NULL)),
-    CONSTRAINT place_seasons_weekday CHECK ((rule_kind = 'weekday_of_month') = (rule_month IS NOT NULL AND rule_weekday IS NOT NULL AND rule_week IS NOT NULL)),
-    CONSTRAINT place_seasons_lunar CHECK ((rule_kind = 'lunar_date') = (lunar_calendar IS NOT NULL AND lunar_month IS NOT NULL AND lunar_day IS NOT NULL)),
-    CONSTRAINT place_seasons_computed_lasts CHECK ((rule_kind IN ('easter_offset', 'weekday_of_month', 'lunar_date')) = (duration_days IS NOT NULL)),
-    CONSTRAINT place_seasons_words CHECK ((rule_kind = 'words') = (rule_words IS NOT NULL)),
-    CONSTRAINT place_seasons_not_itself CHECK (at_experience_id IS DISTINCT FROM experience_id)
-);
-CREATE INDEX IF NOT EXISTS idx_place_seasons_of ON place_seasons (experience_id);
-CREATE INDEX IF NOT EXISTS idx_place_seasons_at ON place_seasons (at_experience_id) WHERE at_experience_id IS NOT NULL;
-
-CREATE TABLE IF NOT EXISTS experience_time_proposals (
-    id               SERIAL CONSTRAINT experience_time_proposals_pkey PRIMARY KEY,
-    experience_id    INTEGER NOT NULL CONSTRAINT experience_time_proposals_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
-    record_id        INTEGER CONSTRAINT experience_time_proposals_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
-        -- the membership a proposal is about, where it is one: Liverpool's World Heritage record
-        -- (listing_end); the Art Museums record of a museum a closure pauses alone.
-    what             VARCHAR(14) NOT NULL CONSTRAINT experience_time_proposals_what_check CHECK (what IN ('closure', 'season', 'listing_end', 'past_position')),
-    pass             VARCHAR(26) NOT NULL CONSTRAINT experience_time_proposals_pass_check CHECK (pass IN ('osm-opening-hours', 'wikidata-open-period',
-                         'wikidata-yearly-rule', 'wikivoyage-season', 'wikidata-designation-end', 'wikidata-dated-coordinate')),
-        -- what read it: the Pergamon Museum's 'off' on its OSM object; Sceilg Mhichíl's Wikivoyage
-        -- page; Liverpool's P1435 end time; the Arch of Neutrality's dated P625.
-    source_id        INTEGER CONSTRAINT experience_time_proposals_source_id_fkey REFERENCES experience_sources(id),
-        -- the run whose pass it was, where the pass belongs to a source (UNESCO for a designation end).
-    -- the period block, the same seventeen columns and comments as place_periods:
-    from_year INTEGER, from_month SMALLINT, from_day SMALLINT,
-    from_span VARCHAR(10) CONSTRAINT experience_time_proposals_from_span_check CHECK (from_span IN ('decade', 'century', 'millennium')),
-    from_circa BOOLEAN NOT NULL DEFAULT false,
-    from_property VARCHAR(12) CONSTRAINT experience_time_proposals_from_property_check CHECK (from_property ~ '^P[1-9][0-9]*$'),
-    from_statement TEXT CONSTRAINT experience_time_proposals_from_statement_check CHECK (source_id_fits_scheme('wikidata-statement', from_statement)),
-    ended BOOLEAN NOT NULL DEFAULT false,
-    until_year INTEGER, until_month SMALLINT, until_day SMALLINT,
-    until_span VARCHAR(10) CONSTRAINT experience_time_proposals_until_span_check CHECK (until_span IN ('decade', 'century', 'millennium')),
-    until_circa BOOLEAN NOT NULL DEFAULT false,
-    until_property VARCHAR(12) CONSTRAINT experience_time_proposals_until_property_check CHECK (until_property ~ '^P[1-9][0-9]*$'),
-    until_statement TEXT CONSTRAINT experience_time_proposals_until_statement_check CHECK (source_id_fits_scheme('wikidata-statement', until_statement)),
-    from_first INTEGER, until_last INTEGER,
-        -- closure, listing_end, past_position: the proposed period. The Pergamon Museum: from and
-        -- until unknown, open ("closed now"); Turku Cathedral: 9 Feb 2026 -> 2 Dec 2028; Liverpool:
-        -- until 21 July 2021.
-    season_says      VARCHAR(4) CONSTRAINT experience_time_proposals_season_says_check CHECK (season_says IN ('open', 'held')),
-    season_from_month SMALLINT CONSTRAINT experience_time_proposals_season_from_month_check CHECK (season_from_month BETWEEN 1 AND 12),
-    season_from_day  SMALLINT CONSTRAINT experience_time_proposals_season_from_day_check CHECK (season_from_day BETWEEN 1 AND 31),
-    season_until_month SMALLINT CONSTRAINT experience_time_proposals_season_until_month_check CHECK (season_until_month BETWEEN 1 AND 12),
-    season_until_day SMALLINT CONSTRAINT experience_time_proposals_season_until_day_check CHECK (season_until_day BETWEEN 1 AND 31),
-        -- season: the window read ("Boats sail May-Sep": open, 5 -> 9; Verla "Oct-Apr: off" read as open 5 -> 9).
-    location         geometry(Point, 4326),
-        -- past_position: the point the item dates.
-    statement        TEXT CONSTRAINT experience_time_proposals_statement_check CHECK (source_id_fits_scheme('wikidata-statement', statement)),
-    osm_ref          TEXT CONSTRAINT experience_time_proposals_osm_ref_check CHECK (source_id_fits_scheme('osm-object', osm_ref)),
-    osm_tag          VARCHAR(255),
-        -- ADR-0059 provenance: 'way/123' (the one OSM spelling) and the opening_hours value as read
-        -- ("2026 Feb 09 - 2028 Dec 02 off").
-    page_title       TEXT,
-    page_revision    INTEGER CONSTRAINT experience_time_proposals_page_revision_check CHECK (page_revision > 0),
-    quote_start      INTEGER CONSTRAINT experience_time_proposals_quote_start_check CHECK (quote_start >= 0),
-    quote_end        INTEGER,
-        -- Wikivoyage: the page, the revision read and the sentence's offsets in it; the card shows
-        -- the sentence from that revision, and none of the CC BY-SA text is kept (ADR-0217 d13).
-    fingerprint      TEXT NOT NULL,
-        -- what the proposal was read from, as one string: the statement id, 'way/123:off',
-        -- 'wv:Skellig_Michael@123456:812-850'. A refused fingerprint is never proposed again.
-    read_at          TIMESTAMPTZ NOT NULL,
-    decided_by       INTEGER CONSTRAINT experience_time_proposals_decided_by_fkey REFERENCES users(id) ON DELETE SET NULL,
-    decided_at       TIMESTAMPTZ,
-    refused_by       INTEGER CONSTRAINT experience_time_proposals_refused_by_fkey REFERENCES users(id) ON DELETE SET NULL,
-    refused_at       TIMESTAMPTZ,
-        -- the answer: decided (its completed row was written to place_periods, place_seasons,
-        -- or record_listings) or refused (nothing written; Wikidata's stale
-        -- 'temporarily closed' on the Ipiranga Museum would be refused, were it read).
-    created_at       TIMESTAMPTZ NOT NULL DEFAULT now(),
-    CONSTRAINT experience_time_proposals_period CHECK (period_ok(
-        from_year, from_month, from_day, from_span, from_circa, ended,
-        until_year, until_month, until_day, until_span, until_circa, from_first, until_last)),
-    CONSTRAINT etp_one_answer CHECK (decided_at IS NULL OR refused_at IS NULL),
-    CONSTRAINT etp_season_shape CHECK ((what = 'season') = (season_says IS NOT NULL AND season_from_month IS NOT NULL AND season_until_month IS NOT NULL)),
-    CONSTRAINT etp_position_shape CHECK ((what = 'past_position') = (location IS NOT NULL)),
-    CONSTRAINT etp_listing_on_record CHECK (what <> 'listing_end' OR record_id IS NOT NULL),
-    CONSTRAINT etp_osm_pass CHECK ((pass = 'osm-opening-hours') = (osm_ref IS NOT NULL)),
-    CONSTRAINT etp_wikivoyage_pass CHECK ((pass = 'wikivoyage-season') = (page_title IS NOT NULL AND page_revision IS NOT NULL AND quote_end > quote_start)),
-    CONSTRAINT etp_period_unused_by_season CHECK (what <> 'season' OR (from_year IS NULL AND until_year IS NULL AND NOT ended))
-);
-CREATE UNIQUE INDEX IF NOT EXISTS idx_etp_fingerprint ON experience_time_proposals (experience_id, what, fingerprint);
-CREATE INDEX IF NOT EXISTS idx_etp_open ON experience_time_proposals (experience_id) WHERE decided_at IS NULL AND refused_at IS NULL;
 
 -- What a Wikidata kind's rule read to admit the membership: its bookkeeping, shown on the
 -- card and never a reader's filter. Writer: the Wikidata runs' kind-facts step

@@ -60,6 +60,9 @@ export const CURATION_LOG_ACTIONS = [
   'part_put_back',
   'part_replaced',
   'held_period_answered',
+  'time_proposal_answered',
+  'closure_changed',
+  'season_changed',
 ] as const;
 
 /** One act of the curation log. */
@@ -122,6 +125,10 @@ export const CURATION_REASON_CODES = [
   'place-history',
   'own-website',
   'official-notice',
+  'reopened',
+  'never-closed',
+  'no-longer-seasonal',
+  'never-seasonal',
   'other',
 ] as const;
 
@@ -148,6 +155,10 @@ export const CURATION_REASON_WORDS = {
   'place-history': "The place's history says so",
   'own-website': "The place's own website says so",
   'official-notice': 'News or a notice says so',
+  'reopened': 'It has reopened',
+  'never-closed': 'It was never closed',
+  'no-longer-seasonal': 'It is no longer seasonal',
+  'never-seasonal': 'It was never seasonal',
   'other': 'Other',
 } as const satisfies Record<CurationReasonCode, string>;
 
@@ -240,6 +251,47 @@ export const PERIOD_CORRECTION_REASON_CODES = [
   'source-page',
   'place-history',
   'official-notice',
+  'other',
+] as const satisfies readonly CurationReasonCode[];
+
+/**
+ * The reasons a curator gives for agreeing that a place is closed, or for
+ * correcting a closure (#2649, mock C6): OpenStreetMap says the Pergamon
+ * Museum is closed, and its own website says until 2027.
+ */
+export const CLOSURE_CONFIRM_REASON_CODES = [
+  'own-website',
+  'official-notice',
+  'other',
+] as const satisfies readonly CurationReasonCode[];
+
+/** The reasons a curator gives for agreeing that a place opens only in some months, or for correcting the months. */
+export const SEASON_CONFIRM_REASON_CODES = [
+  'own-website',
+  'other',
+] as const satisfies readonly CurationReasonCode[];
+
+/**
+ * The reasons a curator gives for answering no to a proposed closure or
+ * season: the place's own website, or the source's own page, says otherwise.
+ */
+export const TIME_PROPOSAL_REFUSE_REASON_CODES = [
+  'own-website',
+  'source-page',
+  'other',
+] as const satisfies readonly CurationReasonCode[];
+
+/** The reasons a confirmed closure is ended (mock C7): the place reopened, or it was never closed. */
+export const CLOSURE_END_REASON_CODES = [
+  'reopened',
+  'never-closed',
+  'other',
+] as const satisfies readonly CurationReasonCode[];
+
+/** The reasons a confirmed season is removed (mock C7). */
+export const SEASON_REMOVE_REASON_CODES = [
+  'no-longer-seasonal',
+  'never-seasonal',
   'other',
 ] as const satisfies readonly CurationReasonCode[];
 

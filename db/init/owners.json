@@ -141,6 +141,18 @@
    "writer": "db/listingWriter.ts",
    "reader": "db/inscription.ts",
    "when": "a run's write of a membership or a part's record, and a curator's former or present, under the place's lock"
+  },
+  {
+   "table": "experience_time_proposals",
+   "writer": "db/timeProposalWriter.ts",
+   "reader": "controllers/experience/timeProposals.ts",
+   "when": "a run's proposal pass over the OpenStreetMap layer, and a curator's answer under the place's lock"
+  },
+  {
+   "table": "place_seasons",
+   "writer": "db/seasonWriter.ts",
+   "reader": "controllers/experience/closureMarks.ts",
+   "when": "a curator's yes to a proposed season, and a curator's correction or removal, under the place's lock"
   }
  ],
  "column_writers": [

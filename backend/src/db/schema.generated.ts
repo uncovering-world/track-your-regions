@@ -819,42 +819,22 @@ export interface ExperienceSyncLogsRow {
 export interface ExperienceTimeProposalsRow {
   id: number;
   experience_id: number;
-  record_id: number | null;
   what: string;
-  pass: string;
-  source_id: number | null;
   from_year: number | null;
   from_month: number | null;
   from_day: number | null;
-  from_span: string | null;
-  from_circa: boolean;
-  from_property: string | null;
-  from_statement: string | null;
-  ended: boolean;
   until_year: number | null;
   until_month: number | null;
   until_day: number | null;
-  until_span: string | null;
-  until_circa: boolean;
-  until_property: string | null;
-  until_statement: string | null;
-  from_first: number | null;
-  until_last: number | null;
-  season_says: string | null;
   season_from_month: number | null;
-  season_from_day: number | null;
   season_until_month: number | null;
-  season_until_day: number | null;
-  location: string | null;
-  statement: string | null;
-  osm_ref: string | null;
-  osm_tag: string | null;
-  page_title: string | null;
-  page_revision: number | null;
-  quote_start: number | null;
-  quote_end: number | null;
+  osm_ref: string;
+  opening_hours: string;
+  osm_name: string | null;
+  osm_description: string | null;
+  layer_as_of: Date;
   fingerprint: string;
-  read_at: Date;
+  sync_log_id: number | null;
   decided_by: number | null;
   decided_at: Date | null;
   refused_by: number | null;
@@ -1264,32 +1244,17 @@ export interface PlacePeriodsRow {
   decided_at: Date | null;
   created_at: Date;
   updated_at: Date;
+  proposal_id: number | null;
 }
 
 /** The table `place_seasons`. */
 export interface PlaceSeasonsRow {
   id: number;
   experience_id: number;
-  at_experience_id: number | null;
-  says: string;
-  rule_kind: string;
-  from_month: number | null;
-  from_day: number | null;
-  until_month: number | null;
-  until_day: number | null;
+  from_month: number;
+  until_month: number;
   shifts: boolean;
-  easter_calendar: string | null;
-  easter_offset_days: number | null;
-  rule_month: number | null;
-  rule_weekday: number | null;
-  rule_week: number | null;
-  lunar_calendar: string | null;
-  lunar_month: number | null;
-  lunar_day: number | null;
-  duration_days: number | null;
-  rule_words: string | null;
-  source_id: number;
-  rule_statement: string | null;
+  proposal_id: number | null;
   decided_by: number | null;
   decided_at: Date;
   created_at: Date;
@@ -2444,14 +2409,7 @@ export const COLUMN_WIDTHS = {
     code_version: 40,
   },
   experience_time_proposals: {
-    what: 14,
-    pass: 26,
-    from_span: 10,
-    from_property: 12,
-    until_span: 10,
-    until_property: 12,
-    season_says: 4,
-    osm_tag: 255,
+    what: 7,
   },
   experience_treasure_period_views: {
     from_span: 10,
@@ -2549,12 +2507,6 @@ export const COLUMN_WIDTHS = {
     until_span: 10,
     until_property: 12,
     ending: 12,
-  },
-  place_seasons: {
-    says: 4,
-    rule_kind: 16,
-    easter_calendar: 9,
-    lunar_calendar: 8,
   },
   record_danger_periods: {
     from_span: 10,
@@ -2715,8 +2667,8 @@ export const CHECK_VALUES = {
     judgement: ["same", "other"],
   },
   experience_curation_log: {
-    action: ["created", "rejected", "unrejected", "edited", "added_to_region", "removed_from_region", "marked_former", "marked_lost", "state_restored", "accepted_source", "declined_source", "declined_held", "missing_dismissed", "admission_confirmed", "admission_overridden", "published", "location_marked_former", "location_marked_lost", "location_state_restored", "location_missing_dismissed", "location_edited", "work_edited", "arrival_refused", "contents_refused", "contents_unrefused", "merged", "merge_undone", "views_chosen", "component_items_answered", "component_item_taken_back", "admission_pin_released", "admission_pin_kept", "admission_pin_handed_back", "merge_proposal_answered", "visit_question_answered", "identifier_settled", "separated", "kept_out", "merge_proposal_taken_back", "kind_added", "find_site_answered", "crowding_answered", "part_added", "part_taken_out", "part_put_back", "part_replaced", "held_period_answered"],
-    reason_code: ["not-this-kind", "not-worth-a-visit", "not-one-place", "wrong-place", "duplicate", "gone", "source-text", "missing-from-rule", "never-gone", "rebuilt", "source-page", "place-history", "own-website", "official-notice", "other"],
+    action: ["created", "rejected", "unrejected", "edited", "added_to_region", "removed_from_region", "marked_former", "marked_lost", "state_restored", "accepted_source", "declined_source", "declined_held", "missing_dismissed", "admission_confirmed", "admission_overridden", "published", "location_marked_former", "location_marked_lost", "location_state_restored", "location_missing_dismissed", "location_edited", "work_edited", "arrival_refused", "contents_refused", "contents_unrefused", "merged", "merge_undone", "views_chosen", "component_items_answered", "component_item_taken_back", "admission_pin_released", "admission_pin_kept", "admission_pin_handed_back", "merge_proposal_answered", "visit_question_answered", "identifier_settled", "separated", "kept_out", "merge_proposal_taken_back", "kind_added", "find_site_answered", "crowding_answered", "part_added", "part_taken_out", "part_put_back", "part_replaced", "held_period_answered", "time_proposal_answered", "closure_changed", "season_changed"],
+    reason_code: ["not-this-kind", "not-worth-a-visit", "not-one-place", "wrong-place", "duplicate", "gone", "source-text", "missing-from-rule", "never-gone", "rebuilt", "source-page", "place-history", "own-website", "official-notice", "reopened", "never-closed", "no-longer-seasonal", "never-seasonal", "other"],
   },
   experience_held_decisions: {
     answer: ["published", "refused"],
@@ -2810,11 +2762,7 @@ export const CHECK_VALUES = {
     status: ["running", "success", "partial", "failed", "cancelled"],
   },
   experience_time_proposals: {
-    from_span: ["decade", "century", "millennium"],
-    pass: ["osm-opening-hours", "wikidata-open-period", "wikidata-yearly-rule", "wikivoyage-season", "wikidata-designation-end", "wikidata-dated-coordinate"],
-    season_says: ["open", "held"],
-    until_span: ["decade", "century", "millennium"],
-    what: ["closure", "season", "listing_end", "past_position"],
+    what: ["closure", "season"],
   },
   experience_treasure_period_views: {
     ending: ["moved", "stolen", "lost", "destroyed"],
@@ -2881,13 +2829,6 @@ export const CHECK_VALUES = {
     from_span: ["decade", "century", "millennium"],
     says: ["stood", "used", "closed", "held"],
     until_span: ["decade", "century", "millennium"],
-  },
-  place_seasons: {
-    easter_calendar: ["western", "orthodox"],
-    lunar_calendar: ["chinese", "hebrew", "islamic", "hindu"],
-    rule_kind: ["window", "easter_offset", "weekday_of_month", "lunar_date", "words"],
-    rule_week: ["-1"],
-    says: ["open", "held"],
   },
   record_danger_periods: {
     from_span: ["decade", "century", "millennium"],
