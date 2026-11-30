@@ -63,10 +63,48 @@ export const CURATION_LOG_ACTIONS = [
   'time_proposal_answered',
   'closure_changed',
   'season_changed',
+  'admission_changed',
 ] as const;
 
 /** One act of the curation log. */
 export type CurationLogAction = (typeof CURATION_LOG_ACTIONS)[number];
+
+/**
+ * Who acted (`experience_curation_log.actor`, #2650): a curator, who is named,
+ * or the catalogue itself, which names no one: a merge of two places on one
+ * Wikidata item, an exact component candidate its rule accepts, a near pair
+ * Wikidata answers "part of", and a run that refuses a membership it had
+ * admitted (`admission_changed`).
+ */
+export const CURATION_LOG_ACTORS = ['curator', 'catalogue'] as const;
+
+/** One actor of the curation log. */
+export type CurationLogActor = (typeof CURATION_LOG_ACTORS)[number];
+
+/** The acts the catalogue takes in its own name, and the only ones it may take. */
+export const CATALOGUE_ACTIONS = [
+  'merged',
+  'component_items_answered',
+  'merge_proposal_answered',
+  'admission_changed',
+] as const satisfies readonly CurationLogAction[];
+
+/**
+ * The curator's acts that answer a membership's refusal (ADR-0067): a
+ * confirmation, a put-back, a pin released, kept or handed back, an arrival
+ * refused, a place kept out. A refusal is answered while the newest of these
+ * on its record is newer than the newest `admission_changed`, the act a run
+ * logs when it refuses a membership it had admitted: that is a new question.
+ */
+export const ADMISSION_ANSWER_ACTIONS = [
+  'admission_confirmed',
+  'admission_overridden',
+  'admission_pin_released',
+  'admission_pin_kept',
+  'admission_pin_handed_back',
+  'arrival_refused',
+  'kept_out',
+] as const satisfies readonly CurationLogAction[];
 
 /**
  * The verdicts on one point (ADR-0026), the family the `location_` prefix keeps

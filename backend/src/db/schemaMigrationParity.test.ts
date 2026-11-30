@@ -494,6 +494,9 @@ describe('the curation log accepts every action a curator endpoint writes', () =
     // A curator's answer to a closure or a season OpenStreetMap proposed, and
     // a confirmed one ended, corrected or removed from the curate dialog (#2649).
     'time_proposal_answered', 'closure_changed', 'season_changed',
+    // A run that refuses a membership it had admitted, which asks the curator
+    // again: the catalogue's own act, naming the run (#2650).
+    'admission_changed',
   ];
   const quoted = ACTIONS.map(action => `'${action}'`).join(', ');
   const actionCheck = `CHECK (action IN (${quoted}))`;

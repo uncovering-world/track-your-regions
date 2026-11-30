@@ -329,13 +329,14 @@ export interface ExperienceCurationLogRow {
   region_id: number | null;
   details: unknown | null;
   created_at: Date | null;
-  batch_id: string | null;
+  undoes_log_id: number | null;
+  record_id: number | null;
   kind_id: number | null;
   reason_code: string | null;
   reason_text: string | null;
-  record_id: number | null;
+  batch_id: string | null;
   sync_log_id: number | null;
-  undoes_log_id: number | null;
+  actor: string;
 }
 
 /** The table `experience_hand_overs`. */
@@ -1662,7 +1663,6 @@ export interface SourceRecordsRow {
   type: string | null;
   admission: string;
   admission_reason: string | null;
-  admission_answered_at: Date | null;
   admission_pin_verdict: string | null;
   admission_pin_reason: string | null;
   admission_question_verdict: string | null;
@@ -2273,6 +2273,7 @@ export const COLUMN_WIDTHS = {
   experience_curation_log: {
     action: 30,
     reason_code: 20,
+    actor: 10,
   },
   experience_hand_overs: {
     external_id: 255,
@@ -2670,7 +2671,8 @@ export const CHECK_VALUES = {
     judgement: ["same", "other"],
   },
   experience_curation_log: {
-    action: ["created", "rejected", "unrejected", "edited", "added_to_region", "removed_from_region", "marked_former", "marked_lost", "state_restored", "accepted_source", "declined_source", "declined_held", "missing_dismissed", "admission_confirmed", "admission_overridden", "published", "location_marked_former", "location_marked_lost", "location_state_restored", "location_missing_dismissed", "location_edited", "work_edited", "arrival_refused", "contents_refused", "contents_unrefused", "merged", "merge_undone", "views_chosen", "component_items_answered", "component_item_taken_back", "admission_pin_released", "admission_pin_kept", "admission_pin_handed_back", "merge_proposal_answered", "visit_question_answered", "identifier_settled", "separated", "kept_out", "merge_proposal_taken_back", "kind_added", "find_site_answered", "crowding_answered", "part_added", "part_taken_out", "part_put_back", "part_replaced", "held_period_answered", "time_proposal_answered", "closure_changed", "season_changed"],
+    action: ["created", "rejected", "unrejected", "edited", "added_to_region", "removed_from_region", "marked_former", "marked_lost", "state_restored", "accepted_source", "declined_source", "declined_held", "missing_dismissed", "admission_confirmed", "admission_overridden", "published", "location_marked_former", "location_marked_lost", "location_state_restored", "location_missing_dismissed", "location_edited", "work_edited", "arrival_refused", "contents_refused", "contents_unrefused", "merged", "merge_undone", "views_chosen", "component_items_answered", "component_item_taken_back", "admission_pin_released", "admission_pin_kept", "admission_pin_handed_back", "merge_proposal_answered", "visit_question_answered", "identifier_settled", "separated", "kept_out", "merge_proposal_taken_back", "kind_added", "find_site_answered", "crowding_answered", "part_added", "part_taken_out", "part_put_back", "part_replaced", "held_period_answered", "time_proposal_answered", "closure_changed", "season_changed", "admission_changed"],
+    actor: ["curator", "catalogue"],
     reason_code: ["not-this-kind", "not-worth-a-visit", "not-one-place", "wrong-place", "duplicate", "gone", "source-text", "missing-from-rule", "never-gone", "rebuilt", "source-page", "place-history", "own-website", "official-notice", "reopened", "never-closed", "no-longer-seasonal", "never-seasonal", "other"],
   },
   experience_held_decisions: {
