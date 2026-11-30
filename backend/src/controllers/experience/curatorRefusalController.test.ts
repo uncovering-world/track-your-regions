@@ -32,7 +32,6 @@ import { pool, rollbackQuietly } from '../../db/index.js';
 import { placeAfterRelease } from './publishContents.js';
 import { OBJECT_LOCK } from '../../db/locks.js';
 import { resolveExperienceScope } from './experienceScope.js';
-import { CURATOR_REFUSAL_REASON } from './membershipWriter.js';
 import { offeredLinkSql, offeredLocationSql } from '../../db/readerPredicates.js';
 import { contentsAnswerableSql, unreadLinkSql, unreadPointSql } from './waitingCounts.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
@@ -122,7 +121,7 @@ describe('refuseArrival', () => {
     expect(mockedConnect).not.toHaveBeenCalled();
   });
 
-  it('writes the verdict, the reason and the pin on the membership, and names the act', async () => {
+  it('writes the verdict, the curator\'s code and the pin on the membership, and names the act', async () => {
     const client = makeClient(ARRIVAL);
     const res = makeRes();
 
@@ -131,7 +130,7 @@ describe('refuseArrival', () => {
 
     const membership = client.queries.find(q => q.sql.includes('UPDATE source_records'));
     expect(membership?.sql).toContain("admission = 'refused'");
-    expect(membership?.params).toEqual([40, CURATOR_REFUSAL_REASON, JSON.stringify(['admission']), 5]);
+    expect(membership?.params).toEqual([40, 'curator', JSON.stringify(['admission']), 5]);
     // Nobody passed it: the gate state is left as it is, and both facts are said.
     expect(membership?.sql).not.toContain('curation_state');
 
@@ -143,10 +142,10 @@ describe('refuseArrival', () => {
     expect(log?.params?.[3]).toBe(12);
     // The membership kept out, its kind and the reason are the entry's columns, which the kept-out card reads (#1264, #2650).
     expect(log?.params.slice(6, 9)).toEqual([40, 4, 'not-this-kind']);
-    expect(JSON.parse(log?.params?.[4] as string)).toEqual({ reason: CURATOR_REFUSAL_REASON, note: 'a parish church' });
+    expect(JSON.parse(log?.params?.[4] as string)).toEqual({ note: 'a parish church' });
 
     expect(client.query).toHaveBeenCalledWith('COMMIT');
-    expect(res.json).toHaveBeenCalledWith({ experienceId: 5, admission: 'refused', reason: CURATOR_REFUSAL_REASON });
+    expect(res.json).toHaveBeenCalledWith({ experienceId: 5, admission: 'refused', why: { code: 'curator', evidence: {} } });
   });
 
   it('keeps an earlier pin beside the admission one', async () => {
@@ -185,9 +184,9 @@ describe('refuseContents', () => {
     expect(points?.sql).toContain(unreadPointSql('experience_locations'));
     expect(points?.sql).toContain(offeredLocationSql('experience_locations'));
     expect(points?.sql).not.toContain('SET curation_state');
-    // The place, then the answering membership: the statement reaches its rows alone (#1290);
-    // then the reason a part's record takes when the statement turns the part down (ADR-0213).
-    expect(points?.params).toEqual([5, 40, 'kept out by a curator']);
+    // The place, then the answering membership: the statement reaches its rows alone (#1290).
+    // A part's record it turns down takes the code `curator`, spelled in the statement (ADR-0213).
+    expect(points?.params).toEqual([5, 40]);
 
     const links = client.queries.find(q => q.sql.includes('UPDATE experience_treasures'));
     expect(links?.sql).toContain(unreadLinkSql('et', 't'));

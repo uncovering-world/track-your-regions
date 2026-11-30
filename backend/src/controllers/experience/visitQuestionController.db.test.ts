@@ -4,7 +4,7 @@ import { reviewQueueQuerySchema } from '../../types/index.js';
 import { getJevUsage } from '../admin/jevUsageController.js';
 import { answerRow } from './reviewAnswerDispatch.js';
 import { getReviewQueue } from './reviewQueueController.js';
-import { answerVisitQuestionUnderLock, VISIT_REFUSAL_REASON } from './visitQuestionController.js';
+import { answerVisitQuestionUnderLock } from './visitQuestionController.js';
 
 /**
  * A curator's answer to a run's question about an offered place with nothing
@@ -62,10 +62,10 @@ const caller = () => ({ id: adminId, role: 'admin' } as Express.User);
 const queue = () => getReviewQueue({ query: reviewQueueQuerySchema.parse({ q: NAME }), caller: caller() });
 
 const state = async () => (await pool.query<{
-  admission: string; pinned: boolean; admission_reason: string | null;
+  admission: string; pinned: boolean; admission_code: string | null;
   answer: string | null; answered_by: number | null; answered: boolean;
 }>(
-  `SELECT m.admission, m.curated_fields ? 'admission' AS pinned, m.admission_reason,
+  `SELECT m.admission, m.curated_fields ? 'admission' AS pinned, m.admission_code,
           q.answer, q.answered_by, q.answered_at IS NOT NULL AS answered
      FROM source_records m JOIN experience_visit_questions q ON q.membership_id = m.id
     WHERE m.id = $1`,
@@ -102,7 +102,7 @@ describe("a curator's answer to it", () => {
 
     expect(outcome.result).toEqual({ experienceId: EBORACUM, membershipId, answer: 'refused', admission: 'refused' });
     expect(await state()).toEqual({
-      admission: 'refused', pinned: true, admission_reason: VISIT_REFUSAL_REASON,
+      admission: 'refused', pinned: true, admission_code: 'nothing-to-see',
       answer: 'refused', answered_by: adminId, answered: true,
     });
     const log = await pool.query(
@@ -116,7 +116,7 @@ describe("a curator's answer to it", () => {
     const read = await queue();
     expect(read.visitQuestions).toEqual([]);
     expect(read.keptOut).toEqual([expect.objectContaining({
-      id: EBORACUM, membership_id: membershipId, admission_reason: VISIT_REFUSAL_REASON, answer_note: 'Roman York is the city',
+      id: EBORACUM, membership_id: membershipId, admission_why: { code: 'nothing-to-see', evidence: {} }, answer_note: 'Roman York is the city',
     })]);
   });
 
@@ -125,7 +125,7 @@ describe("a curator's answer to it", () => {
 
     expect(outcome.result).toMatchObject({ answer: 'kept', admission: 'admitted' });
     expect(await state()).toEqual({
-      admission: 'admitted', pinned: false, admission_reason: null, answer: 'kept', answered_by: adminId, answered: true,
+      admission: 'admitted', pinned: false, admission_code: null, answer: 'kept', answered_by: adminId, answered: true,
     });
     expect((await queue()).visitQuestions).toEqual([]);
   });

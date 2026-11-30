@@ -22,7 +22,8 @@ import type { z } from 'zod/v4';
 import type { AdmissionPinHandedBack, AdmissionPins } from '../../api/responses/curation.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
-import { KINDS, MEMBERSHIPS, admissionPinnedSql } from '../../db/membership.js';
+import { KINDS, MEMBERSHIPS, admissionPinnedSql, admissionWhySql } from '../../db/membership.js';
+import type { AdmissionWhy } from '@tyr/shared/admission';
 import { CURATOR_SCOPED_REGIONS_CTE, curatorUnrestrictedScopeExists } from '../../middleware/auth.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import type {
@@ -50,12 +51,12 @@ export async function listAdmissionPins(
         OR pinned_by.region_id IN (SELECT id FROM curator_scoped_regions))`;
   const result = await pool.query<{
     experience_id: number; name: string; membership_id: number; kind_name: string;
-    answer: 'admitted' | 'refused'; answered_reason: string | null; answered_at: Date | null;
+    answer: 'admitted' | 'refused'; answered_why: AdmissionWhy | null; answered_at: Date | null;
     note: string | null; system_note: string | null; curator_name: string | null; added: boolean; questioned: boolean;
     can_hand_back: boolean;
   }>(`${CURATOR_SCOPED_REGIONS_CTE}
     SELECT e.id AS experience_id, e.name, m.id AS membership_id, kd.name AS kind_name,
-           m.admission AS answer, m.admission_pin_reason AS answered_reason,
+           m.admission AS answer, ${admissionWhySql('m', 'admission_pin')} AS answered_why,
            pinned_by.at AS answered_at, pinned_by.note AS note, pinned_by.system_note AS system_note,
            CASE WHEN ${nameVisible} THEN u.display_name END AS curator_name,
            pinned_by.action IS NOT DISTINCT FROM 'kind_added' AS added,
@@ -83,7 +84,7 @@ export async function listAdmissionPins(
       membershipId: row.membership_id,
       kindName: row.kind_name,
       answer: row.answer,
-      answeredReason: row.answered_reason,
+      answeredWhy: row.answered_why,
       answeredAt: row.answered_at?.toISOString() ?? null,
       note: row.note,
       systemNote: row.system_note,
@@ -135,10 +136,11 @@ export async function handBackPinUnderLock(
     if (!locked) return await refuse({ status: 404, error: 'Experience not found' });
     // In a statement after the lock's, so the row read is the one the lock holds (`db/locks.ts`).
     const read = await client.query<{
-      admission: 'admitted' | 'refused'; verdict: 'admitted' | 'refused' | null; reason: string | null; kind: string;
+      admission: 'admitted' | 'refused'; verdict: 'admitted' | 'refused' | null; why: AdmissionWhy | null; kind: string;
       kind_id: number; added: boolean;
     }>(
-      `SELECT m.admission, m.admission_pin_verdict AS verdict, m.admission_pin_reason AS reason, kd.name AS kind, m.kind_id,
+      `SELECT m.admission, m.admission_pin_verdict AS verdict,
+              ${admissionWhySql('m', 'admission_pin')} AS why, kd.name AS kind, m.kind_id,
               ${ADDED_BY_CURATOR} AS added
          FROM experiences e
          JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id
@@ -169,7 +171,7 @@ export async function handBackPinUnderLock(
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: 'admission_pin_handed_back', regionId: logRegionId,
       membership: { id: membershipId, kindId: pin.kind_id },
-      details: { kind: pin.kind, answer: pin.admission, reason: pin.reason, note: note ?? null },
+      details: { kind: pin.kind, answer: pin.admission, why: pin.why, note: note ?? null },
     });
     await client.query('COMMIT');
     return { result: { experienceId, membershipId, admission: pin.admission } };

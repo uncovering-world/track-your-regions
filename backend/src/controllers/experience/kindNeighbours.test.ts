@@ -20,7 +20,7 @@ async function read(membershipId: unknown = '88') {
 const KEPT = { place_id: 13815, name: 'Kyaiktiyo Pagoda', image_url: null, image_credit: null };
 const REFUSED = {
   place_id: 15020, name: 'Shwedagon Pagoda', image_url: 'https://commons.wikimedia.org/wiki/Special:FilePath/S.jpg', image_credit: null,
-  reason: '1 Wikipedia editions, under the 2 the surroundings tier asks for',
+  why: { code: 'under-surroundings-editions', evidence: { editions: 1, floor: 2 } }, answer_reason_code: null,
 };
 
 /** The pool's answers in order: the asked membership, its kept neighbour, its refused one. */
@@ -44,7 +44,7 @@ describe("an arrival's answered neighbours in its kind (#2185)", () => {
     expect(body).toEqual({
       kept: { placeId: 13815, name: 'Kyaiktiyo Pagoda', imageUrl: null, imageCredit: null },
       refused: {
-        placeId: 15020, name: 'Shwedagon Pagoda', imageUrl: REFUSED.image_url, imageCredit: null, reason: REFUSED.reason,
+        placeId: 15020, name: 'Shwedagon Pagoda', imageUrl: REFUSED.image_url, imageCredit: null, why: REFUSED.why, answerReasonCode: null,
       },
     });
   });
@@ -58,7 +58,8 @@ describe("an arrival's answered neighbours in its kind (#2185)", () => {
       expect(keptSql).toContain('n.id <> $1');
       expect(keptParams).toEqual([88]);
       expect(refusedSql).toContain("l.action IN ('arrival_refused', 'admission_confirmed')");
-      expect(refusedSql).toContain('n.admission_reason AS reason');
+      expect(refusedSql).toContain("jsonb_build_object('code', n.admission_code");
+      expect(refusedSql).toContain('l.reason_code AS answer_reason_code');
       expect(refusedSql).toContain('n.id <> $2');
       expect(refusedParams).toEqual([7, 88, false]);
     });

@@ -14,7 +14,7 @@
  */
 
 import { VIEW_FIELDS } from '../../db/sourceViews.js';
-import { CURATION_LOG_ACTIONS } from '@tyr/shared/curationLog';
+import { CURATION_LOG_ACTIONS, CURATION_REASON_CODES } from '@tyr/shared/curationLog';
 import { IDENTIFIER_SCHEMES, IDENTIFIER_VERDICTS, IDENTIFIER_WORDS } from '@tyr/shared/identifiers';
 import { z } from 'zod/v4';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
@@ -22,6 +22,7 @@ import { CONTENT_KINDS } from '../../services/sync/types.js';
 import { WEBSITE_OUTCOMES, WEBSITE_REASONS } from '../../services/websiteCheck/checkWebsite.js';
 import { PICTURE_CLASSES } from '../../services/pictureClass/classifyPicture.js';
 import { placementTogether } from '../placementTogether.js';
+import { AdmissionWhy } from './admission.js';
 import { ImageCredit, LinkedPlace } from './experiences.js';
 
 export const ContentKind = z.enum(CONTENT_KINDS)
@@ -116,9 +117,10 @@ export const AdmissionPin = z.strictObject({
   kindName: z.string(),
   answer: z.enum(CHECK_VALUES.source_records.admission)
     .describe("The curator's answer the pin holds: put back (`admitted`) or kept out (`refused`)."),
-  answeredReason: z.string().nullable().describe(
-    "The rule's reason the answer was given to: the refusal a put-back overrode, or the one a kept-out answer agreed"
-    + " with; null where the pin answered the run's admission (a curator's own refusal of an arrival).",
+  answeredWhy: AdmissionWhy.nullable().describe(
+    "Why the rule refused it when the answer was given: the refusal a put-back overrode, or the one a kept-out answer"
+    + " agreed with; null where the pin answered the run's admission (a curator's own refusal of an arrival), or was"
+    + ' answered before the codes (#2650).',
   ),
   answeredAt: z.iso.datetime({ offset: true }).nullable().describe('When the answer was given.'),
   note: z.string().nullable().describe("The curator's own words with the answer."),
@@ -234,7 +236,13 @@ export const PlaceKindStanding = z.strictObject({
     'offered: readers find the place in this kind; waiting: an arrival a curator has not passed; kept-out: a'
     + " curator's refusal, pinned; refused: the kind's rule refuses it.",
   ),
-  reason: z.string().nullable().describe('The reason a refused or kept-out membership carries.'),
+  why: AdmissionWhy.nullable().describe(
+    "Why a refused or kept-out membership is out: the rule's code and figures, or a curator's (`curator`,"
+    + ' `nothing-to-see`, `no-longer-listed`); null where none is recorded yet.',
+  ),
+  answerReasonCode: z.enum(CURATION_REASON_CODES).nullable().describe(
+    "The reason the curator gave on keeping it out (#863), the curation log's; null where none was given.",
+  ),
   added: z.boolean().describe('Whether a curator put the place into this kind by hand, no run offering it there (#2035).'),
   answeredAt: z.iso.datetime({ offset: true }).nullable().describe('When a curator kept it out, or added it.'),
   note: z.string().nullable().describe("The curator's words on keeping it out, or on adding it."),
@@ -473,7 +481,7 @@ export type DeclineHeldResult = z.infer<typeof DeclineHeldResult>;
 export const RefuseArrivalResult = z.strictObject({
   experienceId: z.number().int(),
   admission: z.literal('refused'),
-  reason: z.string().describe('The reason the kept-out list shows.'),
+  why: AdmissionWhy.describe("A curator's refusal: the code the membership now holds."),
 }).describe("A curator's no to an arrival (ADR-0053).");
 export type RefuseArrivalResult = z.infer<typeof RefuseArrivalResult>;
 

@@ -16,7 +16,7 @@ import { queueItemOf, type QueueRow } from './reviewQueueItem.js';
 import type { QueryResult } from 'pg';
 import { pool } from '../../db/index.js';
 import {
-  KINDS, MEMBERSHIPS, admissionAnsweredSql, listKeptOutsideSql, placeSourceIdsSql, rowKindJoinSql,
+  KINDS, MEMBERSHIPS, actOnMembershipSql, admissionAnsweredSql, admissionWhySql, listKeptOutsideSql, placeSourceIdsSql, rowKindJoinSql,
 } from '../../db/membership.js';
 import type { reviewQueueMapQuerySchema, reviewQueueQuerySchema } from '../../types/index.js';
 import { CURATOR_SCOPED_REGIONS_CTE, curatorPlaceScopeExists } from '../../middleware/auth.js';
@@ -354,7 +354,7 @@ export async function getReviewQueue(
   const refusedIds = idsOf('refused');
   const refused = await hydrate(refusedIds, () => pool.query(`${CURATOR_SCOPED_REGIONS_CTE}
     SELECT e.id, m.external_id, e.name, m.id AS membership_id, m.kind_id, kd.name AS kind_name, m.type AS kind_type,
-           m.admission_reason,
+           ${admissionWhySql('m', 'admission')} AS admission_why,
            ${lifecycleSelectSql()}, ${objectContextSelectSql()},
            'refused' AS kind, ${countedWorksSelectSql()},
            NULL::jsonb AS proposed
@@ -389,7 +389,7 @@ export async function getReviewQueue(
   // mis-click, and the row they want is the last one they touched.
   const keptOut = await pool.query(`${CURATOR_SCOPED_REGIONS_CTE}
     SELECT e.id, m.external_id, e.name, m.id AS membership_id, m.kind_id, kd.name AS kind_name, m.type AS kind_type,
-           m.admission_reason, ${seenInSql()} AS seen_in,
+           ${admissionWhySql('m', 'admission')} AS admission_why, ${seenInSql()} AS seen_in,
            -- When this membership's refusal was answered, and the note given
            -- (#1264): the latest answer the log records on it.
            answer.at AS answered_at,
@@ -398,6 +398,9 @@ export async function getReviewQueue(
            -- batch's pins, read as a list): the system's words, never the
            -- curator's (#2195).
            answer.system_note AS answer_system_note,
+           -- Why a curator kept it out, in their own word (#863): a curator's
+           -- refusal is worded from it, never from the membership's code alone.
+           answer.reason_code AS answer_reason_code,
            ${lifecycleSelectSql()}, ${objectContextSelectSql()},
            'kept-out' AS kind, ${countedWorksSelectSql()},
            NULL::jsonb AS proposed
@@ -405,14 +408,14 @@ export async function getReviewQueue(
     JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id
     JOIN ${KINDS} kd ON kd.id = m.kind_id
     LEFT JOIN LATERAL (
-      SELECT cl.created_at AS at, cl.details->>'note' AS note, cl.details->>'systemNote' AS system_note
+      SELECT cl.created_at AS at, cl.details->>'note' AS note, cl.details->>'systemNote' AS system_note, cl.reason_code
         FROM experience_curation_log cl
        WHERE (cl.action IN ('admission_confirmed', 'arrival_refused', 'kept_out', 'marked_former', 'admission_pin_released', 'admission_pin_kept',
                             'admission_pin_handed_back')
               OR (cl.action = 'visit_question_answered' AND cl.details->>'answer' = 'refused'))
          -- The record's own acts wherever it now stands (a merge moves it), or an act
          -- logged on the place before the log named a record.
-         AND (cl.record_id = m.id OR (cl.experience_id = e.id AND cl.record_id IS NULL AND cl.kind_id IS NULL))
+         AND ${actOnMembershipSql('cl', 'm', 'e.id')}
        ORDER BY cl.created_at DESC
        LIMIT 1
     ) answer ON TRUE

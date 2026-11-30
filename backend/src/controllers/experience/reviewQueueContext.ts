@@ -10,7 +10,7 @@
  */
 
 import { offeredLinkSql, offeredLocationSql } from '../../db/readerPredicates.js';
-import { descriptionAdaptedSql, descriptionSourceSql, MEMBERSHIPS } from '../../db/membership.js';
+import { admissionWhySql, descriptionAdaptedSql, descriptionSourceSql, MEMBERSHIPS } from '../../db/membership.js';
 import { dangerSelectSql } from './experienceDanger.js';
 import { partOfFactsSql, pointsShownSql } from '../../db/placePoints.js';
 import { viewStandsSql } from '../../db/sourceViews.js';
@@ -100,10 +100,13 @@ export function objectContextSelectSql(alias = 'e'): string {
           -- must not lose one run's question to the other's, and the card reads
           -- every question there is, one after another. A membership its source
           -- no longer lists is never run again, so its question would stand for
-          -- good: only a standing one asks.
-          (SELECT NULLIF(string_agg(note_m.facts->>'admissionNote', ' ' ORDER BY note_m.source_id), '')
+          -- good: only a standing one asks. The question is why the rule admits
+          -- it where a door alone did, its code and figures (#2650).
+          (SELECT jsonb_agg(jsonb_build_object('kindId', note_m.kind_id, 'why', ${admissionWhySql('note_m', 'admission')})
+                            ORDER BY note_m.source_id)
              FROM ${MEMBERSHIPS} note_m
-            WHERE note_m.experience_id = ${alias}.id AND ${viewStandsSql('note_m')}) AS admission_note,
+            WHERE note_m.experience_id = ${alias}.id AND ${viewStandsSql('note_m')}
+              AND note_m.admission = 'admitted' AND note_m.admission_code IS NOT NULL) AS admission_whys,
           (SELECT jsonb_agg(r.name ORDER BY r.name)
              FROM experience_regions er
              JOIN regions r ON r.id = er.region_id

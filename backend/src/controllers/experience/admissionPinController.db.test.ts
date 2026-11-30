@@ -1,5 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { admissionAnsweredSql } from '../../db/membership.js';
 import { handBackPinUnderLock, listAdmissionPins } from './admissionPinController.js';
 import { answerAdmissionUnderLock } from './lifecycleController.js';
@@ -26,24 +27,28 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM users WHERE uuid = $1', [ADMIN]);
 }
 
-async function pinned(id: number, name: string, admission: 'admitted' | 'refused', reason: string): Promise<void> {
+/** Villa Farnesina, put back into Art Museums over "site, not a venue: villa". */
+const VILLA = why('site-not-venue', { classes: ['villa'] });
+
+async function pinned(id: number, name: string, admission: 'admitted' | 'refused', reason: AdmissionWhy): Promise<void> {
   await pool.query(
     `INSERT INTO experiences (id, source_id, external_id, name, location)
      SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint(12.47, 41.89), 4326) FROM experience_sources s WHERE s.name = 'Art Museums'`,
     [id, `Q${id}001`, name],
   );
   memberships[id] = (await pool.query<{ id: number }>(
-    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, admission_reason,
-       curated_fields, admission_pin_verdict, admission_pin_reason)
-     SELECT $1, s.kind_id, s.id, $2, $3::text, CASE WHEN $3::text = 'refused' THEN $4::text END, '["admission"]', 'refused', $4::text
+    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, admission_code, admission_evidence,
+       curated_fields, admission_pin_verdict, admission_pin_code, admission_pin_evidence)
+     SELECT $1, s.kind_id, s.id, $2, $3::text, CASE WHEN $3::text = 'refused' THEN $4::text END,
+            CASE WHEN $3::text = 'refused' THEN $5::jsonb END, '["admission"]', 'refused', $4::text, $5::jsonb
        FROM experience_sources s WHERE s.name = 'Art Museums' RETURNING id`,
-    [id, `Q${id}001`, admission, reason],
+    [id, `Q${id}001`, admission, reason.code, JSON.stringify(reason.evidence)],
   )).rows[0].id;
   await pool.query(
     `INSERT INTO experience_curation_log (experience_id, curator_id, action, record_id, kind_id, details)
      SELECT $1, $2, $3, m.id, m.kind_id, $5 FROM source_records m WHERE m.id = $4`,
     [id, adminId, admission === 'admitted' ? 'admission_overridden' : 'admission_confirmed', memberships[id],
-      JSON.stringify({ reason, note: `${name} note` })],
+      JSON.stringify({ why: reason, note: `${name} note` })],
   );
 }
 
@@ -52,8 +57,8 @@ beforeEach(async () => {
   adminId = (await pool.query<{ id: number }>(
     "INSERT INTO users (uuid, display_name, role) VALUES ($1, 'Ada', 'admin') RETURNING id", [ADMIN],
   )).rows[0].id;
-  await pinned(FARNESINA, 'Villa Farnesina (pin fixture)', 'admitted', 'probe: site class villa');
-  await pinned(BRITISH, 'British Museum (pin fixture)', 'refused', 'editorial exclusion: British Museum');
+  await pinned(FARNESINA, 'Villa Farnesina (pin fixture)', 'admitted', VILLA);
+  await pinned(BRITISH, 'British Museum (pin fixture)', 'refused', why('editorial', { note: 'British Museum' }));
 });
 
 afterAll(async () => {
@@ -63,10 +68,10 @@ afterAll(async () => {
 
 const caller = () => ({ id: adminId, role: 'admin' }) as Express.User;
 const membership = async (id: number) => (await pool.query<{
-  admission: string; pinned: boolean; answered: boolean; pin_reason: string | null;
+  admission: string; pinned: boolean; answered: boolean; pin_code: string | null;
 }>(
   `SELECT admission, curated_fields ? 'admission' AS pinned, ${admissionAnsweredSql('m')} AS answered,
-          admission_pin_reason AS pin_reason
+          admission_pin_code AS pin_code
      FROM source_records m WHERE id = $1`,
   [memberships[id]],
 )).rows[0];
@@ -77,7 +82,7 @@ describe("a curator's admission pins", () => {
 
     expect(pins).toEqual([expect.objectContaining({
       experienceId: FARNESINA, membershipId: memberships[FARNESINA], kindName: 'Art Museums', answer: 'admitted',
-      answeredReason: 'probe: site class villa', note: 'Villa Farnesina (pin fixture) note', systemNote: null,
+      answeredWhy: VILLA, note: 'Villa Farnesina (pin fixture) note', systemNote: null,
       curatorName: 'Ada', questioned: false,
     })]);
   });
@@ -87,7 +92,7 @@ describe("a curator's admission pins", () => {
       `INSERT INTO experience_curation_log (experience_id, curator_id, action, record_id, kind_id, details)
        SELECT $1, $2, 'admission_overridden', m.id, m.kind_id, $4 FROM source_records m WHERE m.id = $3`,
       [FARNESINA, adminId, memberships[FARNESINA], JSON.stringify({
-        reason: 'probe: site class villa',
+        why: VILLA,
         systemNote: 'kept when the batch answer of 14 September 2026 was read',
       })],
     );
@@ -99,7 +104,7 @@ describe("a curator's admission pins", () => {
     const outcome = await handBackPinUnderLock(FARNESINA, adminId, null, { membershipId: memberships[FARNESINA] });
 
     expect(outcome.result).toEqual({ experienceId: FARNESINA, membershipId: memberships[FARNESINA], admission: 'admitted' });
-    expect(await membership(FARNESINA)).toEqual({ admission: 'admitted', pinned: false, answered: false, pin_reason: null });
+    expect(await membership(FARNESINA)).toEqual({ admission: 'admitted', pinned: false, answered: false, pin_code: null });
     const log = await pool.query(
       "SELECT record_id, details FROM experience_curation_log WHERE experience_id = $1 AND action = 'admission_pin_handed_back'",
       [FARNESINA],
@@ -111,12 +116,12 @@ describe("a curator's admission pins", () => {
   it('hands back a kept-out row: still refused, and answered, so it is not asked again until a run admits it', async () => {
     await handBackPinUnderLock(BRITISH, adminId, null, { membershipId: memberships[BRITISH] });
 
-    expect(await membership(BRITISH)).toEqual({ admission: 'refused', pinned: false, answered: true, pin_reason: null });
+    expect(await membership(BRITISH)).toEqual({ admission: 'refused', pinned: false, answered: true, pin_code: null });
   });
 
   it("refuses to hand back a curator's own refusal of an arrival: it answered no rule, and the put-back is its way back", async () => {
     await pool.query(
-      "UPDATE source_records SET admission_pin_verdict = 'admitted', admission_pin_reason = NULL WHERE id = $1",
+      "UPDATE source_records SET admission_pin_verdict = 'admitted', admission_pin_code = NULL, admission_pin_evidence = NULL WHERE id = $1",
       [memberships[BRITISH]],
     );
     const { pins } = await listAdmissionPins({ query: { experienceId: BRITISH }, caller: caller() });
@@ -129,8 +134,8 @@ describe("a curator's admission pins", () => {
 
   it("keeps the view a pin answered when a curator answers the row again: a put-back of their own refusal", async () => {
     await pool.query(
-      `UPDATE source_records SET admission_pin_verdict = 'admitted', admission_pin_reason = NULL,
-              admission_reason = 'kept out by a curator' WHERE id = $1`,
+      `UPDATE source_records SET admission_pin_verdict = 'admitted', admission_pin_code = NULL, admission_pin_evidence = NULL,
+              admission_code = 'curator', admission_evidence = NULL WHERE id = $1`,
       [memberships[BRITISH]],
     );
     const outcome = await answerAdmissionUnderLock(BRITISH, adminId, null, {
@@ -139,8 +144,8 @@ describe("a curator's admission pins", () => {
 
     expect(outcome.refusal).toBeUndefined();
     const { pins } = await listAdmissionPins({ query: { experienceId: BRITISH }, caller: caller() });
-    // The run had admitted it all along: the pin answers that, not "kept out by a curator".
-    expect(pins[0]).toMatchObject({ answer: 'admitted', answeredReason: null, canHandBack: true });
+    // The run had admitted it all along: the pin answers that, not the curator's own refusal.
+    expect(pins[0]).toMatchObject({ answer: 'admitted', answeredWhy: null, canHandBack: true });
   });
 
   it('names the listing verdict that took a place out of its kind as the act the pin stands on', async () => {

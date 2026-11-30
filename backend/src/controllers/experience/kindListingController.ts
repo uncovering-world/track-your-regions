@@ -39,8 +39,6 @@ export interface ListingDay {
 export const sourcedDay = (day: ListingDay | null | undefined): SourcedDate | null =>
   (day ? { ...day, span: null, circa: false, property: null, statement: null } : null);
 
-/** The reason a kind's membership is kept out once its source stopped listing the place. */
-export const NO_LONGER_LISTED_REASON = 'no longer listed by its source';
 
 export interface KindListingAnswer {
   membershipId: number;
@@ -127,7 +125,7 @@ export async function answerKindListingUnderLock(
       // Out of the kind the way a curator's refusal of an arrival is: pinned,
       // so no run puts it back, and in the kept-out list where one click does.
       const curated = [...new Set([...((before.curated_fields as string[]) ?? []), 'admission'])];
-      await refuseOnMembership(client, locked.lock, membershipId, NO_LONGER_LISTED_REASON, curated);
+      await refuseOnMembership(client, locked.lock, membershipId, 'no-longer-listed', curated);
     }
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: membership === 'former' ? 'marked_former' : 'missing_dismissed',

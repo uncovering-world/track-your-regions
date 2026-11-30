@@ -25,6 +25,8 @@ import { WITNESSES } from '../../services/sync/visit/witnesses.js';
 import {
   QUEUE_ITEM_KINDS, QUEUE_KINDS, REVIEW_ANSWERS, WAITING_SUBS,
 } from '../../controllers/experience/reviewQueueVocabulary.js';
+import { CURATION_REASON_CODES } from '@tyr/shared/curationLog';
+import { AdmissionWhy } from './admission.js';
 import { CardCrowding, ContentKind, PlacementFailure } from './curation.js';
 import { DescriptionSource, ImageCredit, LinkedPlace, WorkVenue } from './experiences.js';
 
@@ -411,11 +413,11 @@ const Verdict = z.enum(['admitted', 'refused']);
 export const PinQuestion = z.strictObject({
   answer: Verdict.describe("The curator's answer, which the membership holds: put back or kept out."),
   answeredVerdict: Verdict.nullable().describe('What the run said when the curator answered.'),
-  answeredReason: z.string().nullable().describe("That run's reason for a refusal, in the rule's words."),
+  answeredWhy: AdmissionWhy.nullable().describe("Why that run refused it; null for an admission, or a pin answered before the codes (#2650)."),
   askedVerdict: Verdict.describe('What a run says now.'),
-  askedReason: z.string().nullable().describe('Its reason for a refusal; null for an admission.'),
+  askedWhy: AdmissionWhy.nullable().describe('Why it refuses it now; null for an admission.'),
   askedAt: timestamp.describe('When a run first asked this question.'),
-  restated: z.boolean().describe('The run says what the curator answered over, in the same words: asked again on request after a rule changed (#1370), not because the rule moved.'),
+  restated: z.boolean().describe('The run says what the curator answered over, the same verdict for the same reason (`sameQuestion`): asked again on request after a rule changed (#1370), not because the rule moved.'),
   answeredAt: timestamp.nullable().describe("When the curator gave the answer the pin stands on."),
   note: z.string().nullable().describe("The note given with it: the curator's own words."),
   systemNote: z.string().nullable().describe(
@@ -577,11 +579,19 @@ export const ReviewQueueItem = z.strictObject({
     + ' the listing. Absent where the place holds no listed World Heritage membership.',
   ),
   heritage: HeritageFacts.optional().describe('On a World Heritage arrival: what the List says of the site, each fact with where it came from.'),
-  admission_note: z.string().nullable().optional()
-    .describe("The run's own question about a row it could not settle by its rule (ADR-0058)."),
+  admission_whys: z.array(z.strictObject({ kindId: z.number().int(), why: AdmissionWhy })).nullable().optional()
+    .describe(
+      "Each kind's question about a row a door alone admitted, its code and figures (ADR-0058, #2650): one per kind"
+      + ' whose source still lists it; null where none asks.',
+    ),
   in_danger: z.boolean().optional(),
   danger_since: z.number().int().nullable().optional().describe('The year the site was listed in danger.'),
-  admission_reason: z.string().nullable().optional().describe("Why this kind turned the row down, in the rule's own words."),
+  admission_why: AdmissionWhy.nullable().optional().describe(
+    "Why this kind turned the row down: the rule's code and the figures it read, or a curator's code (#2650).",
+  ),
+  answer_reason_code: z.enum(CURATION_REASON_CODES).nullable().optional().describe(
+    'The reason the curator gave on keeping it out, the curation log\'s (#863). Kept-out items only.',
+  ),
   answered_at: timestamp.nullable().optional().describe('When a curator answered, read from the curation log. Kept-out items only.'),
   answer_note: z.string().nullable().optional().describe("The curator's own words with the answer. Kept-out items only."),
   answer_system_note: z.string().nullable().optional().describe(

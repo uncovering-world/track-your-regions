@@ -463,6 +463,19 @@ export function listKeptOutsideSql(alias = 'm'): string {
 }
 
 /**
+ * Why a membership stands as it does, as one `{ code, evidence }` value
+ * (`AdmissionWhy`, `@tyr/shared/admission`, #2650): `which` names the pair of
+ * columns, the membership's own (`admission`), the view its pin answered
+ * (`admission_pin`) or the one a run asks about (`admission_question`). Null
+ * where the pair holds no code.
+ */
+export function admissionWhySql(alias: string, which: 'admission' | 'admission_pin' | 'admission_question'): string {
+  const code = `${alias}.${which}_code`;
+  return `CASE WHEN ${code} IS NULL THEN NULL
+              ELSE jsonb_build_object('code', ${code}, 'evidence', COALESCE(${alias}.${which}_evidence, '{}'::jsonb)) END`;
+}
+
+/**
  * A curator's pin on the admission axis: the answer a confirmation or an
  * override leaves behind, which every run's admission write honours.
  * `alias` is the membership alias.
@@ -479,6 +492,21 @@ export function admissionPinnedSql(alias = 'm'): string {
 const ANSWER_OR_CHANGE = [...ADMISSION_ANSWER_ACTIONS, 'admission_changed'].map((action) => `'${action}'`).join(', ');
 
 /**
+ * Whether the curation-log act `log` is about the membership `alias`, on the
+ * place `place`: an act that names the record, wherever the record now stands
+ * (a merge or a separation moves it), or one logged before the log named its
+ * record, read off the place. Such an act names no kind, or the membership's
+ * own: migration 275 read an act's kind off its details where the record it
+ * named was gone or never named (#2650), and that act still answered this
+ * membership's kind of the place.
+ */
+export function actOnMembershipSql(log: string, alias: string, place = `${alias}.experience_id`): string {
+  return `(${log}.record_id = ${alias}.id
+           OR (${log}.experience_id = ${place} AND ${log}.record_id IS NULL
+               AND (${log}.kind_id IS NULL OR ${log}.kind_id = ${alias}.kind_id)))`;
+}
+
+/**
  * Whether the newest act on the membership's admission is a curator's answer
  * (ADR-0067, #2650): a confirmation, a put-back, a pin released, kept or handed
  * back, an arrival refused, a place kept out (`ADMISSION_ANSWER_ACTIONS`),
@@ -487,14 +515,13 @@ const ANSWER_OR_CHANGE = [...ADMISSION_ANSWER_ACTIONS, 'admission_changed'].map(
  * admitted membership has no question, and the run that refuses it again logs
  * the change. The membership's acts are found by the record wherever it now
  * stands, so a merge or a separation that moves it keeps its answer; an answer
- * logged before the log named its membership is read off the place. `alias`
- * is the membership alias.
+ * logged before the log named its membership is read off the place
+ * (`actOnMembershipSql`). `alias` is the membership alias.
  */
 export function admissionAnswerLoggedSql(alias = 'm'): string {
   return `${alias}.admission = 'refused' AND COALESCE((SELECT answer.action <> 'admission_changed'
               FROM experience_curation_log answer
-             WHERE (answer.record_id = ${alias}.id
-                    OR (answer.experience_id = ${alias}.experience_id AND answer.record_id IS NULL AND answer.kind_id IS NULL))
+             WHERE ${actOnMembershipSql('answer', alias)}
                AND answer.action IN (${ANSWER_OR_CHANGE})
              ORDER BY answer.id DESC LIMIT 1), false)`;
 }

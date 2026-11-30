@@ -113,17 +113,13 @@ async function answerPoints(
 ): Promise<{ count: number; ids: number[] }> {
   const named = namedPoints(locationIds, membershipId);
   const params: unknown[] = [lock.id, ...named.params];
-  const bind = (value: unknown): string => {
-    params.push(value);
-    return `$${params.length}`;
-  };
   const result = await client.query<{ id: number }>(
     `WITH reached AS (
        SELECT id FROM experience_locations
         WHERE ${shownBySql('experience_locations', 'ARRAY[$1::int]')} AND ${term}
         ${named.sql}
      ),
-     answered AS (${partRecordAnswerSql(lock, answer, 'SELECT id FROM reached', bind)})
+     answered AS (${partRecordAnswerSql(lock, answer, 'SELECT id FROM reached')})
      UPDATE experience_locations SET ${set}
       WHERE ${shownBySql('experience_locations', 'ARRAY[$1::int]')} AND ${term}
         AND (id IN (SELECT id FROM reached)

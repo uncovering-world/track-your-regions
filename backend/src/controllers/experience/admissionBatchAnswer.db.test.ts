@@ -4,6 +4,7 @@ import { answerAdmissionUnderLock } from './lifecycleController.js';
 import { markNotAdmitted, markRefused } from '../../services/sync/admission.js';
 import { refusedOpenSql } from './reviewQueuePredicates.js';
 import { admissionAnsweredSql } from '../../db/membership.js';
+import { why } from '@tyr/shared/admission';
 
 /**
  * A batch answer to a refusal pins nothing (#906, ADR-0067), executed against
@@ -18,7 +19,7 @@ import { admissionAnsweredSql } from '../../db/membership.js';
 const EXPERIENCE_ID = 9400;
 const EXTERNAL_ID = 'Q9400001';
 const USER_UUID = '00000000-0000-4000-8000-000000009400';
-const REASON = 'folded into Neues Museum — housed in it, 11 m away';
+const REASON = why('folded-into', { into: 'Q9400002', intoLabel: 'Neues Museum', metres: 11 });
 
 let sourceId = 0;
 let userId = 0;
@@ -68,9 +69,9 @@ beforeEach(async () => {
   );
   await pool.query(
     `INSERT INTO source_records
-       (experience_id, kind_id, source_id, external_id, admission, admission_reason, curation_state)
-     VALUES ($1, $2, $3, (SELECT external_id FROM experiences WHERE id = $1), 'refused', $4, 'auto')`,
-    [EXPERIENCE_ID, source.rows[0].kind_id, sourceId, REASON],
+       (experience_id, kind_id, source_id, external_id, admission, admission_code, admission_evidence, curation_state)
+     VALUES ($1, $2, $3, (SELECT external_id FROM experiences WHERE id = $1), 'refused', $4, $5, 'auto')`,
+    [EXPERIENCE_ID, source.rows[0].kind_id, sourceId, REASON.code, JSON.stringify(REASON.evidence)],
   );
 });
 
@@ -90,7 +91,7 @@ describe('a batch answer to a refusal (#906)', () => {
   it('leaves a confirmed refusal answered when the next run refuses it again', async () => {
     await answerAdmissionUnderLock(EXPERIENCE_ID, userId, null, { decision: 'confirm', pin: false });
 
-    await markRefused(sourceId, [{ externalId: EXTERNAL_ID, reason: REASON }], false, null);
+    await markRefused(sourceId, [{ externalId: EXTERNAL_ID, why: REASON }], false, null);
 
     expect(await state()).toEqual({ admission: 'refused', pinned: false, answered: true, open: false });
   });
@@ -118,6 +119,28 @@ describe('a batch answer to a refusal (#906)', () => {
 
     expect(batch.refusal?.status).toBe(409);
     expect(await state()).toEqual({ admission: 'refused', pinned: true, answered: true, open: false });
+  });
+
+  // Migration 275 read an act's kind off its details where the record it named was gone or never
+  // named: the act names the kind and no record (#2650). It answered this place in this kind.
+  it('reads an answer logged with its kind and no record as this membership\'s', async () => {
+    await pool.query(
+      `INSERT INTO experience_curation_log (experience_id, curator_id, actor, action, kind_id)
+       VALUES ($1, $2, 'curator', 'admission_confirmed', (SELECT kind_id FROM experience_sources WHERE id = $3))`,
+      [EXPERIENCE_ID, userId, sourceId],
+    );
+
+    expect(await state()).toMatchObject({ admission: 'refused', pinned: false, answered: true, open: false });
+  });
+
+  it('does not read an answer logged with another kind and no record as this membership\'s', async () => {
+    await pool.query(
+      `INSERT INTO experience_curation_log (experience_id, curator_id, actor, action, kind_id)
+       SELECT $1, $2, 'curator', 'admission_confirmed', kind_id FROM experience_sources WHERE name = 'Archaeology'`,
+      [EXPERIENCE_ID, userId],
+    );
+
+    expect(await state()).toMatchObject({ admission: 'refused', answered: false, open: true });
   });
 
   it('refuses a second batch confirmation of a question already answered', async () => {

@@ -36,8 +36,8 @@ beforeEach(async () => {
   );
   // The membership as a curator's no to its arrival leaves it: refused, the arrival never published.
   await pool.query(
-    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, admission, admission_reason)
-     SELECT $1, s.kind_id, s.id, $2, 'pending', 'refused', 'kept out by a curator'
+    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, admission, admission_code)
+     SELECT $1, s.kind_id, s.id, $2, 'pending', 'refused', 'curator'
        FROM experience_sources s WHERE s.name = 'Bridges & engineering marvels'`,
     [PLACE, KEY],
   );

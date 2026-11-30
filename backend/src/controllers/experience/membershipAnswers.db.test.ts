@@ -97,7 +97,7 @@ describe('an answer that names its membership (ADR-0084)', () => {
 
   it('answers the refusal of the membership it names', async () => {
     await pool.query(
-      `UPDATE source_records SET admission = 'refused', admission_reason = 'a fixture rule'
+      `UPDATE source_records SET admission = 'refused', admission_code = 'no-class'
         WHERE id = ANY($1::int[])`,
       [[artMembership, archaeologyMembership]],
     );

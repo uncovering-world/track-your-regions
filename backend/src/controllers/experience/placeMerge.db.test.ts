@@ -157,7 +157,7 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
   it("keeps a refusal answered by a batch answered once its record moves to the survivor (#2650)", async () => {
     // The archaeological record is refused and a batch confirmed it: the answer is only in the log, under the folded place.
     const record = await pool.query<{ id: number; kind_id: number }>(
-      `UPDATE source_records SET admission = 'refused', admission_reason = 'no ruin'
+      `UPDATE source_records SET admission = 'refused', admission_code = 'no-ruin'
         WHERE experience_id = $1 RETURNING id, kind_id`, [SITE],
     );
     const { id, kind_id: kindId } = record.rows[0];

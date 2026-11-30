@@ -13,6 +13,7 @@
  */
 
 import { z } from 'zod/v4';
+import { AdmissionWhy } from './admission.js';
 
 const WorldLines = z.strictObject({
   pool: z.number().int().describe("How many places of the kind's classes the run read the bars on."),
@@ -56,7 +57,7 @@ const SurroundingsLines = z.strictObject({
 
 export const KindRule = z.strictObject({
   keptOut: z.array(z.strictObject({
-    reason: z.string(),
+    why: AdmissionWhy.describe('What the refusal says, as a run records it (#2650): the code and the class it reads.'),
     unless: z.enum(['types', 'anyType', 'ownClass', 'anotherClass']).nullable().describe(
       'When the refusal does not hold: a type of `unlessTypes` names the place, any type of the kind does, a class of the '
       + "kind's own names it too, or another class of the kind's own does; null where it always holds.",

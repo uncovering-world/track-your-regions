@@ -475,7 +475,8 @@ describe('setExperienceAdmission', () => {
               // what the verdict is written against.
               membership_id: 77,
               admission: 'refused',
-              admission_reason: 'not an art museum',
+              admission_code: 'painting-share',
+              admission_evidence: { paintings: 0, sculptures: 5 },
               curated_fields: [],
               // The common refused row: already visible before the rule caught
               // it, not a fresh gated arrival. Tests exercising the `pending`
@@ -614,8 +615,10 @@ describe('setExperienceAdmission', () => {
 
     // The refused set is the list the archaeology kind gets built from, so
     // the rule's objection has to survive being agreed with.
+    // The code stays where the answer is not an admission ($3).
     const update = queries.find(q => q.sql.includes('UPDATE source_records'))!;
-    expect(update.params[2]).toBe('not an art museum');
+    expect(update.sql).toContain('admission_code = CASE WHEN $3 THEN NULL ELSE m.admission_code END');
+    expect(update.params[2]).toBe(false);
   });
 
   it('drops the reason from a row put back, where it has stopped being true', async () => {
@@ -628,7 +631,7 @@ describe('setExperienceAdmission', () => {
       makeRes() as never);
 
     const update = queries.find(q => q.sql.includes('UPDATE source_records'))!;
-    expect(update.params[2]).toBeNull();
+    expect(update.params[2]).toBe(true);
   });
 
   it('logs which way the curator went', async () => {
@@ -843,7 +846,7 @@ describe('setExperienceAdmission', () => {
       { params: { id: '5' }, user: ADMIN, body: PUT_BACK } as never, makeRes() as never);
 
     const read = queries.find(q => q.sql.includes('m.id AS membership_id'))!;
-    for (const column of ['admission', 'admission_reason', 'curated_fields', 'curation_state']) {
+    for (const column of ['admission', 'admission_code', 'admission_evidence', 'curated_fields', 'curation_state']) {
       expect(read.sql, `the read under the lock does not select ${column}`).toContain(column);
     }
   });

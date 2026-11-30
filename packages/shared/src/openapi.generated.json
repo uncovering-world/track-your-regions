@@ -19214,12 +19214,16 @@
             ],
             "description": "The curator's answer the pin holds: put back (`admitted`) or kept out (`refused`)."
           },
-          "answeredReason": {
-            "description": "The rule's reason the answer was given to: the refusal a put-back overrode, or the one a kept-out answer agreed with; null where the pin answered the run's admission (a curator's own refusal of an arrival).",
-            "type": [
-              "string",
-              "null"
-            ]
+          "answeredWhy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AdmissionWhy"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why the rule refused it when the answer was given: the refusal a put-back overrode, or the one a kept-out answer agreed with; null where the pin answered the run's admission (a curator's own refusal of an arrival), or was answered before the codes (#2650)."
           },
           "answeredAt": {
             "anyOf": [
@@ -19274,7 +19278,7 @@
           "membershipId",
           "kindName",
           "answer",
-          "answeredReason",
+          "answeredWhy",
           "answeredAt",
           "note",
           "systemNote",
@@ -19450,6 +19454,112 @@
         ],
         "additionalProperties": false,
         "description": "What answering a refusal did."
+      },
+      "AdmissionWhy": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "below-world-bars",
+              "admitted-by-a-mark",
+              "kept-as-last-read",
+              "admitted-surroundings",
+              "stays-surroundings",
+              "kept-surroundings-unread",
+              "below-surroundings-cut",
+              "under-surroundings-editions",
+              "under-surroundings-readers",
+              "too-few-neighbours",
+              "needs-a-guide",
+              "no-class",
+              "not-this-kind",
+              "another-kind",
+              "no-kind-yet",
+              "not-built",
+              "not-a-place-to-visit",
+              "no-coordinate",
+              "off-earth",
+              "inside-a-venue",
+              "held-by",
+              "part-of-a-whole",
+              "folded-into",
+              "container-unread",
+              "typed-not-this-kind",
+              "type-not-place",
+              "placed-at-no-venue",
+              "ambiguous-venue",
+              "painting-share",
+              "another-purpose",
+              "nothing-to-judge",
+              "site-not-venue",
+              "kill-list",
+              "not-a-museum-class",
+              "works-unseen",
+              "editorial",
+              "no-row",
+              "natural-history",
+              "not-archaeology-museum",
+              "antiquities-department",
+              "below-line",
+              "held-part",
+              "in-use-today",
+              "living-place",
+              "no-ruin",
+              "retreat-center",
+              "tower-not-worship",
+              "street-art-kind",
+              "street-art-unmarked",
+              "held-work",
+              "named-by-category",
+              "osm-site",
+              "not-in-run",
+              "curator",
+              "no-longer-listed",
+              "nothing-to-see"
+            ],
+            "description": "Why, from the closed list of `@tyr/shared/admission`."
+          },
+          "evidence": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                },
+                {
+                  "readOnly": true,
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              ]
+            },
+            "description": "The figures and names the rule read, by name: counts, labels, Wikidata items, flags. Printed, never filtered."
+          }
+        },
+        "required": [
+          "code",
+          "evidence"
+        ],
+        "additionalProperties": false,
+        "description": "Why a kind's rule admitted or refused a membership: a code, and what the rule read (#2650)."
       },
       "AiGeocodeBody": {
         "type": "object",
@@ -32692,12 +32802,48 @@
                       }
                     ]
                   },
-                  "reason": {
-                    "description": "Why the place is out of the kind, as the membership records it: a curator's \"kept out by a curator\", or the rule's own reason a curator upheld, which may be about the place's fame or state rather than its kind.",
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                  "why": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/AdmissionWhy"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Why the place is out of the kind, as the membership records it: a curator's code, or the rule's code and figures a curator upheld, which may be about the place's fame or state rather than its kind."
+                  },
+                  "answerReasonCode": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "not-this-kind",
+                          "not-worth-a-visit",
+                          "not-one-place",
+                          "wrong-place",
+                          "duplicate",
+                          "gone",
+                          "source-text",
+                          "missing-from-rule",
+                          "never-gone",
+                          "rebuilt",
+                          "source-page",
+                          "place-history",
+                          "own-website",
+                          "official-notice",
+                          "reopened",
+                          "never-closed",
+                          "no-longer-seasonal",
+                          "never-seasonal",
+                          "other"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The reason the curator gave with the refusal, the curation log's (#863); null where none was given."
                   }
                 },
                 "required": [
@@ -32705,7 +32851,8 @@
                   "name",
                   "imageUrl",
                   "imageCredit",
-                  "reason"
+                  "why",
+                  "answerReasonCode"
                 ],
                 "additionalProperties": false
               },
@@ -32733,8 +32880,9 @@
                 "items": {
                   "type": "object",
                   "properties": {
-                    "reason": {
-                      "type": "string"
+                    "why": {
+                      "description": "What the refusal says, as a run records it (#2650): the code and the class it reads.",
+                      "$ref": "#/components/schemas/AdmissionWhy"
                     },
                     "unless": {
                       "anyOf": [
@@ -32761,7 +32909,7 @@
                     }
                   },
                   "required": [
-                    "reason",
+                    "why",
                     "unless",
                     "unlessTypes"
                   ],
@@ -36964,12 +37112,16 @@
             ],
             "description": "What the run said when the curator answered."
           },
-          "answeredReason": {
-            "description": "That run's reason for a refusal, in the rule's words.",
-            "type": [
-              "string",
-              "null"
-            ]
+          "answeredWhy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AdmissionWhy"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why that run refused it; null for an admission, or a pin answered before the codes (#2650)."
           },
           "askedVerdict": {
             "type": "string",
@@ -36979,12 +37131,16 @@
             ],
             "description": "What a run says now."
           },
-          "askedReason": {
-            "description": "Its reason for a refusal; null for an admission.",
-            "type": [
-              "string",
-              "null"
-            ]
+          "askedWhy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AdmissionWhy"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why it refuses it now; null for an admission."
           },
           "askedAt": {
             "type": "string",
@@ -36994,7 +37150,7 @@
           },
           "restated": {
             "type": "boolean",
-            "description": "The run says what the curator answered over, in the same words: asked again on request after a rule changed (#1370), not because the rule moved."
+            "description": "The run says what the curator answered over, the same verdict for the same reason (`sameQuestion`): asked again on request after a rule changed (#1370), not because the rule moved."
           },
           "answeredAt": {
             "anyOf": [
@@ -37027,9 +37183,9 @@
         "required": [
           "answer",
           "answeredVerdict",
-          "answeredReason",
+          "answeredWhy",
           "askedVerdict",
-          "askedReason",
+          "askedWhy",
           "askedAt",
           "restated",
           "answeredAt",
@@ -37064,11 +37220,117 @@
                   "refused"
                 ]
               },
-              "reason": {
+              "why": {
                 "anyOf": [
                   {
-                    "type": "string",
-                    "maxLength": 2000
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string",
+                        "enum": [
+                          "below-world-bars",
+                          "admitted-by-a-mark",
+                          "kept-as-last-read",
+                          "admitted-surroundings",
+                          "stays-surroundings",
+                          "kept-surroundings-unread",
+                          "below-surroundings-cut",
+                          "under-surroundings-editions",
+                          "under-surroundings-readers",
+                          "too-few-neighbours",
+                          "needs-a-guide",
+                          "no-class",
+                          "not-this-kind",
+                          "another-kind",
+                          "no-kind-yet",
+                          "not-built",
+                          "not-a-place-to-visit",
+                          "no-coordinate",
+                          "off-earth",
+                          "inside-a-venue",
+                          "held-by",
+                          "part-of-a-whole",
+                          "folded-into",
+                          "container-unread",
+                          "typed-not-this-kind",
+                          "type-not-place",
+                          "placed-at-no-venue",
+                          "ambiguous-venue",
+                          "painting-share",
+                          "another-purpose",
+                          "nothing-to-judge",
+                          "site-not-venue",
+                          "kill-list",
+                          "not-a-museum-class",
+                          "works-unseen",
+                          "editorial",
+                          "no-row",
+                          "natural-history",
+                          "not-archaeology-museum",
+                          "antiquities-department",
+                          "below-line",
+                          "held-part",
+                          "in-use-today",
+                          "living-place",
+                          "no-ruin",
+                          "retreat-center",
+                          "tower-not-worship",
+                          "street-art-kind",
+                          "street-art-unmarked",
+                          "held-work",
+                          "named-by-category",
+                          "osm-site",
+                          "not-in-run",
+                          "curator",
+                          "no-longer-listed",
+                          "nothing-to-see"
+                        ]
+                      },
+                      "evidence": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string",
+                          "maxLength": 64
+                        },
+                        "additionalProperties": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 500
+                            },
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "boolean"
+                            },
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "readOnly": true,
+                              "maxItems": 50,
+                              "type": "array",
+                              "items": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "maxLength": 500
+                                  },
+                                  {
+                                    "type": "number"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "evidence"
+                    ]
                   },
                   {
                     "type": "null"
@@ -37078,7 +37340,7 @@
             },
             "required": [
               "verdict",
-              "reason"
+              "why"
             ]
           },
           "note": {
@@ -37561,12 +37823,48 @@
             "description": "offered: readers find the place in this kind; waiting: an arrival a curator has not passed; kept-out: a curator's refusal, pinned; refused: the kind's rule refuses it.",
             "$ref": "#/components/schemas/PlaceKindState"
           },
-          "reason": {
-            "description": "The reason a refused or kept-out membership carries.",
-            "type": [
-              "string",
-              "null"
-            ]
+          "why": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AdmissionWhy"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why a refused or kept-out membership is out: the rule's code and figures, or a curator's (`curator`, `nothing-to-see`, `no-longer-listed`); null where none is recorded yet."
+          },
+          "answerReasonCode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "not-this-kind",
+                  "not-worth-a-visit",
+                  "not-one-place",
+                  "wrong-place",
+                  "duplicate",
+                  "gone",
+                  "source-text",
+                  "missing-from-rule",
+                  "never-gone",
+                  "rebuilt",
+                  "source-page",
+                  "place-history",
+                  "own-website",
+                  "official-notice",
+                  "reopened",
+                  "never-closed",
+                  "no-longer-seasonal",
+                  "never-seasonal",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The reason the curator gave on keeping it out (#863), the curation log's; null where none was given."
           },
           "added": {
             "type": "boolean",
@@ -37621,7 +37919,8 @@
           "kindName",
           "type",
           "state",
-          "reason",
+          "why",
+          "answerReasonCode",
           "added",
           "answeredAt",
           "note",
@@ -40261,15 +40560,15 @@
             "type": "string",
             "const": "refused"
           },
-          "reason": {
-            "type": "string",
-            "description": "The reason the kept-out list shows."
+          "why": {
+            "description": "A curator's refusal: the code the membership now holds.",
+            "$ref": "#/components/schemas/AdmissionWhy"
           }
         },
         "required": [
           "experienceId",
           "admission",
-          "reason"
+          "why"
         ],
         "additionalProperties": false,
         "description": "A curator's no to an arrival (ADR-0053)."
@@ -43205,11 +43504,33 @@
             "description": "On a World Heritage arrival: what the List says of the site, each fact with where it came from.",
             "$ref": "#/components/schemas/HeritageFacts"
           },
-          "admission_note": {
-            "description": "The run's own question about a row it could not settle by its rule (ADR-0058).",
-            "type": [
-              "string",
-              "null"
+          "admission_whys": {
+            "description": "Each kind's question about a row a door alone admitted, its code and figures (ADR-0058, #2650): one per kind whose source still lists it; null where none asks.",
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kindId": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "why": {
+                      "$ref": "#/components/schemas/AdmissionWhy"
+                    }
+                  },
+                  "required": [
+                    "kindId",
+                    "why"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "type": "null"
+              }
             ]
           },
           "in_danger": {
@@ -43228,11 +43549,47 @@
               }
             ]
           },
-          "admission_reason": {
-            "description": "Why this kind turned the row down, in the rule's own words.",
-            "type": [
-              "string",
-              "null"
+          "admission_why": {
+            "description": "Why this kind turned the row down: the rule's code and the figures it read, or a curator's code (#2650).",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AdmissionWhy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "answer_reason_code": {
+            "description": "The reason the curator gave on keeping it out, the curation log's (#863). Kept-out items only.",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "not-this-kind",
+                  "not-worth-a-visit",
+                  "not-one-place",
+                  "wrong-place",
+                  "duplicate",
+                  "gone",
+                  "source-text",
+                  "missing-from-rule",
+                  "never-gone",
+                  "rebuilt",
+                  "source-page",
+                  "place-history",
+                  "own-website",
+                  "official-notice",
+                  "reopened",
+                  "never-closed",
+                  "no-longer-seasonal",
+                  "never-seasonal",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
             ]
           },
           "answered_at": {

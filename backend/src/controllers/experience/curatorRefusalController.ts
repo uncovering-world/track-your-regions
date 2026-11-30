@@ -37,7 +37,7 @@ import { pool, rollbackQuietly } from '../../db/index.js';
 import { MEMBERSHIPS, membershipToAnswerSql } from '../../db/membership.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import type { idParamSchema, refuseArrivalBodySchema, refuseContentsBodySchema } from '../../types/index.js';
-import { CURATOR_REFUSAL_REASON, refuseOnMembership } from './membershipWriter.js';
+import { refuseOnMembership } from './membershipWriter.js';
 import { answeredSourceId, contentsMembershipId, resolveExperienceScope } from './experienceScope.js';
 import { placeAfterRelease } from './publishContents.js';
 import { placementReport } from './placementReport.js';
@@ -184,25 +184,25 @@ export async function refuseArrivalUnderLock(
       });
     }
 
-    // The verdict, its reason and the pin on the membership, the badge cleared
+    // The verdict, its code and the pin on the membership, the badge cleared
     // the way a rule's refusal clears it (#760): the pin keeps every later run
     // off the row, so what the badge holds after this is what it holds for
     // good. Who decided, when and the note are the log entry's below.
     const curated = [...new Set([...((before.curated_fields as string[]) ?? []), 'admission'])];
-    await refuseOnMembership(client, locked.lock, membershipId, CURATOR_REFUSAL_REASON, curated);
+    await refuseOnMembership(client, locked.lock, membershipId, 'curator', curated);
 
     // The membership kept out (#1264), which the kept-out card reads; the
-    // membership's own reason stays the constant, and the curator's why is the
+    // membership's code says a curator refused it, and the curator's why is the
     // entry's reason code (#863).
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: 'arrival_refused', regionId: logRegionId,
       membership: { id: membershipId, kindId: before.kind_id as number }, reasonCode, batchId,
-      details: { reason: CURATOR_REFUSAL_REASON, note: note ?? null },
+      details: { note: note ?? null },
     });
     await alsoUnderLock?.(client, locked.lock);
 
     await client.query('COMMIT');
-    return { result: { experienceId, admission: 'refused', reason: CURATOR_REFUSAL_REASON } };
+    return { result: { experienceId, admission: 'refused', why: { code: 'curator', evidence: {} } } };
   } catch (error) {
     // A client whose ROLLBACK also failed must be destroyed, not pooled: it
     // would otherwise carry an open transaction into the next request.

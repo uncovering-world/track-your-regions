@@ -36,12 +36,15 @@ describe("a kind's rule, read from its code and its last run (#2185)", () => {
     const { status, body } = await read('7');
 
     expect(status).toBe(200);
-    const reasons = body.keptOut.map((k: { reason: string }) => k.reason);
-    expect(body.keptOut).toContainEqual({ reason: 'a lighthouse, not a tower', unless: null, unlessTypes: [] });
-    expect(reasons).toContain('proposed, not built');
+    // Each refusal as its code and the class it reads (#2650), which the web words.
+    const reasons = body.keptOut.map((k: { why: { code: string; evidence: { class?: string } } }) => `${k.why.code} ${k.why.evidence.class}`);
+    expect(body.keptOut).toContainEqual({
+      why: { code: 'not-this-kind', evidence: { class: 'Q39715', label: 'lighthouse' } }, unless: null, unlessTypes: [],
+    });
+    expect(reasons).toContain('not-built Q811683');
     // A tower that went keeps its record, and its periods end (#2649).
-    expect(reasons).not.toContain('destroyed or demolished');
-    expect(reasons).not.toContain('no tower class');
+    expect(reasons.filter((r: string) => r.startsWith('not-built'))).toEqual(['not-built Q811683', 'not-built Q12377751']);
+    expect(reasons.some((r: string) => r.startsWith('no-class'))).toBe(false);
     expect(new Set(reasons).size).toBe(reasons.length);
     expect(body.world).toEqual({
       pool: 3103, editions: 19, editionsQuantile: WORLD_FRAME.editionsQuantile,
@@ -59,15 +62,18 @@ describe("a kind's rule, read from its code and its last run (#2185)", () => {
   it('says when a refusal an exception lifts does not hold: a skyscraper an observation-tower class names is a tower', async () => {
     kindRow({ source_ids: [7], bars: TOWERS_BARS });
     const { body } = await read('7');
-    expect(body.keptOut).toContainEqual({ reason: 'a skyscraper, not a tower', unless: 'types', unlessTypes: ['observation-tower'] });
-    expect(body.keptOut).toContainEqual({ reason: 'a sea fort, not a tower', unless: 'anotherClass', unlessTypes: [] });
-    expect(body.keptOut).toContainEqual({ reason: 'an archaeological site, not a tower', unless: 'anyType', unlessTypes: [] });
+    const refusal = (cls: string, label: string) => ({ code: 'not-this-kind', evidence: { class: cls, label } });
+    expect(body.keptOut).toContainEqual({ why: refusal('Q11303', 'skyscraper'), unless: 'types', unlessTypes: ['observation-tower'] });
+    expect(body.keptOut).toContainEqual({ why: refusal('Q20097897', 'sea fort'), unless: 'anotherClass', unlessTypes: [] });
+    expect(body.keptOut).toContainEqual({ why: refusal('Q839954', 'archaeological site'), unless: 'anyType', unlessTypes: [] });
   });
 
   it("says a canal is kept out only where no class of the kind names it, as a flight of locks Wikidata files under canal is a flight", async () => {
     kindRow({ source_ids: [8], bars: TOWERS_BARS });
     const { body } = await read('8');
-    expect(body.keptOut).toContainEqual(expect.objectContaining({ reason: expect.stringMatching(/^a canal/), unless: 'ownClass' }));
+    expect(body.keptOut).toContainEqual(expect.objectContaining({
+      why: { code: 'no-kind-yet', evidence: { class: 'Q12284', label: 'canal' } }, unless: 'ownClass',
+    }));
   });
 
   it("names Bridges' types that need a guide nearby, Squares' venue test and Archaeology's map and listing", async () => {
