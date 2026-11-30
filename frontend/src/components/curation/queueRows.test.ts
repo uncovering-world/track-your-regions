@@ -11,7 +11,7 @@
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import {
-  queueRows, nextSelection, rowQuestionWord, KIND_SHORT,
+  queueRows, nextSelection, skipTarget, rowQuestionWord, KIND_SHORT,
   serverRowOf,
 } from './queueRows';
 import type {
@@ -345,5 +345,20 @@ describe('nextSelection', () => {
 
   it('starts at the top when nothing was selected', () => {
     expect(nextSelection(rows, -1)).toBe('a');
+  });
+});
+
+describe('skipTarget', () => {
+  // A card's "Not sure" (#2673) opens the question after it, or the first after the last.
+  const rows = ['a', 'b', 'c'].map((key) => ({ key })) as unknown as Parameters<typeof skipTarget>[0];
+
+  it('opens the next question, and the first after the last', () => {
+    expect(skipTarget(rows, 0)).toBe('b');
+    expect(skipTarget(rows, 2)).toBe('a');
+  });
+
+  it('opens none where the open question is the only one, or none is open', () => {
+    expect(skipTarget(rows.slice(0, 1), 0)).toBeUndefined();
+    expect(skipTarget(rows, -1)).toBeUndefined();
   });
 });

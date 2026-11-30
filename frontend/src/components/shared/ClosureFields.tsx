@@ -24,29 +24,37 @@ function endYears(held: number | ''): number[] {
   return held === '' || years.includes(held) ? years : [held, ...years];
 }
 
-/** Why it is closed, or not known (''). */
-export function ClosureReasonField({ value, onChange }: { value: ClosureReason | ''; onChange: (why: ClosureReason | '') => void }) {
+/** Why it is closed, or not known (''); the proposal card labels it "Why closed". */
+export function ClosureReasonField({ value, onChange, label = 'Reason' }: {
+  value: ClosureReason | ''; onChange: (why: ClosureReason | '') => void; label?: string;
+}) {
   return (
-    <TextField select size="small" label="Reason" value={value} onChange={(e) => onChange(e.target.value as ClosureReason | '')} sx={{ minWidth: 200 }}>
+    <TextField select size="small" label={label} value={value} onChange={(e) => onChange(e.target.value as ClosureReason | '')} sx={{ minWidth: 200 }}>
       <MenuItem value="">Not known</MenuItem>
       {CLOSURE_REASONS.map((code) => <MenuItem key={code} value={code}>{CLOSURE_REASON_WORDS[code]}</MenuItem>)}
     </TextField>
   );
 }
 
-/** Until which year, and which month of it. */
-export function ClosureEndFields({ value, onChange }: { value: PickedEnd; onChange: (end: PickedEnd) => void }) {
+/**
+ * Until which year, and which month of it. The proposal card asks "Until
+ * when?" above them, so labels them "Year" and "Month", and disables them
+ * where the curator says no end is known.
+ */
+export function ClosureEndFields({ value, onChange, yearLabel = 'Until', disabled = false }: {
+  value: PickedEnd; onChange: (end: PickedEnd) => void; yearLabel?: string; disabled?: boolean;
+}) {
   return (
     <Stack direction="row" spacing={1}>
       <TextField
-        select size="small" label="Until" value={value.year} sx={{ minWidth: 110 }}
+        select size="small" label={yearLabel} value={value.year} disabled={disabled} sx={{ minWidth: 110 }}
         onChange={(e) => onChange({ year: e.target.value === '' ? '' : Number(e.target.value), month: value.month })}
       >
         <MenuItem value="">Year</MenuItem>
         {endYears(value.year).map((y) => <MenuItem key={y} value={y}>{y}</MenuItem>)}
       </TextField>
       <TextField
-        select size="small" label="Month" value={value.month} disabled={value.year === ''} sx={{ minWidth: 140 }}
+        select size="small" label="Month" value={value.month} disabled={disabled || value.year === ''} sx={{ minWidth: 140 }}
         onChange={(e) => onChange({ year: value.year, month: e.target.value === '' ? '' : Number(e.target.value) })}
       >
         <MenuItem value="">Any month</MenuItem>
