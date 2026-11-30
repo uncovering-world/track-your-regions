@@ -301,7 +301,7 @@ diffs, `dumps/osm/planetCurrent.ts`).
 - *Complies.* The layer built from these files is read with no call of its own: the runs'
   proposal pass of closures and seasons (`services/sync/timeProposals.ts`, #2649) reads the
   `opening_hours` tag from `osm_objects` alone, and the proposal card credits "© OpenStreetMap
-  contributors" beside the value it quotes (ADR-0059).
+  contributors" under what it quotes, visible without a click (ADR-0059).
 
 ## Other services
 
