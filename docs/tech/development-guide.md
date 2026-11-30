@@ -485,7 +485,7 @@ Hooks in `frontend/src/hooks/` are app-wide concerns shared across many componen
 | `useVisitedRegions` | Region visit tracking |
 | `useVisitedExperiences` | Experience visit tracking, mutations, over the calls in `api/visited.ts` |
 | `useDiscoverExperiences` | Discover mode queries |
-| `useRegionLocations` | Batch location fetching; takes `includeLost` and `includeChildren` so the markers follow the list they belong to — both are part of the query key |
+| `useRegionLocations` | Batch location fetching, the sections' places with the list's; takes `includeChildren` so the markers follow the list they belong to — it is part of the query key |
 | `useNewBadgeImpressions` | Reports which "New" chips actually rendered, so the reader's personal window starts from a real impression |
 | `useEditForm` | A dialog's fields, what changed, what is sent (an emptied field as `''`), and a refusal's reasons on the fields they name — the form layer every data-editing dialog declares its fields to — the curation dialog, the new-place dialog's Create tab, the world view dialogs, the header's inline editors and the region dialog (ADR-0076). Its spec is the one statement of those rules |
 
