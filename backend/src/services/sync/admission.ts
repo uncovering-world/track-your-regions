@@ -29,11 +29,11 @@
  *   3. `markNotAdmitted` — the sweep, for a source that recomputes its whole
  *      membership each run. Guarded, because "not in the admitted set" is the
  *      ambiguous kind of statement again: a broken SPARQL day must not blank a
- *      catalogue.
+ *      catalogue. It also writes its code on every refused row the run did not
+ *      name, so each refusal the source holds carries this run's reason.
  * Steps 2 and 3 are order-independent: restore matches `admission = 'refused'
- * AND external_id = ANY(seen)` and the sweep matches `admission = 'admitted' AND
- * external_id <> ALL(seen)`, so the two can never see the same row whichever
- * runs first.
+ * AND external_id = ANY(seen)` and the sweep matches rows whose `external_id
+ * <> ALL(seen)`, so the two can never see the same row whichever runs first.
  *
  * One order *is* load-bearing: `markRefused` before `restoreAdmission`. Those
  * two can collide — a venue can be named in a run's filtered list and also be
@@ -411,11 +411,16 @@ export async function restoreAdmission(
 }
 
 /**
- * The sweep: refuse every row the source still admits that this run did not.
+ * The sweep: refuse every row the source still admits that this run did not,
+ * and write the same code on every refused row the run did not name (#2650).
  *
- * Scoped to memberships currently `admitted`, so a row refused by name earlier
- * in the same run keeps the code its rule gave rather than having it
- * overwritten by this generic one (`not-in-run`).
+ * The sweep is what holds every refusal of the source to this run's reason:
+ * a row the run named keeps the code its rule gave (`named`, written by
+ * `markRefused` before), and one it neither admitted nor named is out because
+ * nothing this run selected placed it (`not-in-run`) — whatever an earlier run
+ * wrote there, or nothing, as on a row refused before the reasons were codes.
+ * A row that stays refused changes nothing else: no act is logged, and only
+ * the rows the run had admitted are answered, for the changeset.
  *
  * Call only when `admissionSweepSkipReason` returns null, and only for a source
  * that recomputes its whole membership. An empty admitted set is refused here
@@ -429,33 +434,38 @@ export async function markNotAdmitted(
   dryRun: boolean,
   syncLogId: number | null,
   spareTier?: 'surroundings',
+  named: readonly string[] = [],
 ): Promise<AdmissionRow[]> {
   if (admittedExternalIds.length === 0) return [];
 
   // A tier the run did not read (`FetchResult.spareTier`, #2178) keeps its
-  // admitted memberships: a tier not read is not a refusal of what it
-  // admitted. The one value is a literal of this module's, never input.
+  // memberships as they stand: a tier not read is not a refusal of what it
+  // admitted, nor a reason for what it refused. The one value is a literal of
+  // this module's, never input.
   const spared = spareTier === 'surroundings' ? "\n      AND m.tier IS DISTINCT FROM 'surroundings'" : '';
   const predicate = `m.source_id = $1
-      AND m.admission = 'admitted'
       AND ${UNPROTECTED}
-      AND m.external_id <> ALL($2::text[])${spared}`;
+      AND m.external_id <> ALL($2::text[])${spared}
+      AND (m.admission = 'admitted'
+           OR (m.admission = 'refused' AND m.external_id <> ALL($5::text[])
+               AND (m.admission_code, m.admission_evidence) IS DISTINCT FROM ($3::text, $4::jsonb)))`;
+  const params = [sourceId, admittedExternalIds, reason.code, JSON.stringify(reason.evidence), [...named]];
 
-  const result = dryRun
-    ? await pool.query(
-        `SELECT ${RETURNING} FROM ${SOURCE_MEMBERSHIPS} WHERE ${predicate}`,
-        [sourceId, admittedExternalIds]
-      )
-    : await refuseAndLog(syncLogId,
-        `${lockedBefore(SOURCE_MEMBERSHIPS, predicate)}
-         UPDATE ${MEMBERSHIPS} m
-            SET admission = 'refused', admission_code = $3, admission_evidence = $4, updated_at = NOW()
-           FROM experiences e, old
-          WHERE e.id = m.experience_id AND old.id = m.id
-            AND ${predicate}
-      RETURNING ${RETURNING_REFUSED}`,
-        [sourceId, admittedExternalIds, reason.code, JSON.stringify(reason.evidence)]
-      );
-
-  return rowsFrom(result);
+  if (dryRun) {
+    const preview = await pool.query(
+      `SELECT ${RETURNING} FROM ${SOURCE_MEMBERSHIPS} WHERE ${predicate} AND m.admission = 'admitted'`, params,
+    );
+    return rowsFrom(preview);
+  }
+  const result = await refuseAndLog(syncLogId,
+    `${lockedBefore(SOURCE_MEMBERSHIPS, predicate)}
+     UPDATE ${MEMBERSHIPS} m
+        SET admission = 'refused', admission_code = $3::text, admission_evidence = $4::jsonb, updated_at = NOW()
+       FROM experiences e, old
+      WHERE e.id = m.experience_id AND old.id = m.id
+        AND ${predicate}
+  RETURNING ${RETURNING_REFUSED}`,
+    params,
+  );
+  return rowsFrom({ rows: result.rows.filter((row) => row.changed) });
 }

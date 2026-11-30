@@ -62,6 +62,8 @@ export async function applyAdmissionSweep<T>(
   changes: ChangeRecord[],
   unread: string[] = [],
   spareTier?: 'surroundings',
+  /** The rows the run named and refused (`markRefused`), whose codes are their rules'. */
+  named: readonly string[] = [],
 ): Promise<SweepOutcome> {
   if (!config.recomputesMembership || progress.logId === null) return NO_SWEEP;
 
@@ -80,7 +82,7 @@ export async function applyAdmissionSweep<T>(
 
   // A row the run could not read is not one it stopped admitting (`FetchResult.unread`).
   const swept = await markNotAdmitted(
-    config.sourceId, [...admittedExternalIds, ...unread], NOT_IN_RUN, progress.dryRun, progress.logId, spareTier,
+    config.sourceId, [...admittedExternalIds, ...unread], NOT_IN_RUN, progress.dryRun, progress.logId, spareTier, named,
   );
   for (const row of swept) {
     progress.filtered++;
