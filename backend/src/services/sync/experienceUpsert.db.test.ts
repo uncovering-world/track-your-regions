@@ -233,8 +233,8 @@ describe('the anchor of a place of several points (ADR-0095)', () => {
       [created.experienceId, archaeology],
     );
     const log = (await pool.query<{ id: number }>(
-      `INSERT INTO experience_sync_logs (source_id, status, started_at, is_dry_run)
-       VALUES ($1, 'running', NOW(), FALSE) RETURNING id`, [archaeology],
+      `INSERT INTO experience_sync_logs (source_id, status, started_at, mode)
+       VALUES ($1, 'running', NOW(), 'live') RETURNING id`, [archaeology],
     )).rows[0].id;
     const state = async () => (await pool.query<{ lon: number; pointer: number | null }>(
       `SELECT ST_X(e.location) AS lon, m.pending_change_sync_log_id AS pointer
@@ -273,8 +273,8 @@ describe("a place's name, given its first capital (#2137, ADR-0160)", () => {
     );
     const gated = (await pool.query<{ r: boolean }>('SELECT requires_curation AS r FROM experience_sources WHERE id = $1', [artMuseums])).rows[0].r;
     const log = (await pool.query<{ id: number }>(
-      `INSERT INTO experience_sync_logs (source_id, status, started_at, is_dry_run)
-       VALUES ($1, 'running', NOW(), FALSE) RETURNING id`, [artMuseums],
+      `INSERT INTO experience_sync_logs (source_id, status, started_at, mode)
+       VALUES ($1, 'running', NOW(), 'live') RETURNING id`, [artMuseums],
     )).rows[0].id;
     try {
       await pool.query('UPDATE experience_sources SET requires_curation = TRUE WHERE id = $1', [artMuseums]);
@@ -304,8 +304,8 @@ describe("a place's countries, which no reader sees (#1579)", () => {
     );
     const gated = (await pool.query<{ r: boolean }>('SELECT requires_curation AS r FROM experience_sources WHERE id = $1', [artMuseums])).rows[0].r;
     const log = (await pool.query<{ id: number }>(
-      `INSERT INTO experience_sync_logs (source_id, status, started_at, is_dry_run)
-       VALUES ($1, 'running', NOW(), FALSE) RETURNING id`, [artMuseums],
+      `INSERT INTO experience_sync_logs (source_id, status, started_at, mode)
+       VALUES ($1, 'running', NOW(), 'live') RETURNING id`, [artMuseums],
     )).rows[0].id;
     try {
       // Ungated, the source whose writes would otherwise retire a verification; then gated, the one that would hold.
@@ -350,8 +350,8 @@ describe('a rewrite a visitor would not notice passes the gate (#1353)', () => {
       [created.experienceId, archaeology],
     );
     const log = (await pool.query<{ id: number }>(
-      `INSERT INTO experience_sync_logs (source_id, status, started_at, is_dry_run)
-       VALUES ($1, 'running', NOW(), FALSE) RETURNING id`, [archaeology],
+      `INSERT INTO experience_sync_logs (source_id, status, started_at, mode)
+       VALUES ($1, 'running', NOW(), 'live') RETURNING id`, [archaeology],
     )).rows[0].id;
     const state = async () => (await pool.query<{ metadata: Record<string, unknown>; pointer: number | null; state: string }>(
       `SELECT e.metadata, m.pending_change_sync_log_id AS pointer, m.curation_state AS state
@@ -391,8 +391,8 @@ describe('a rewrite a visitor would not notice passes the gate (#1353)', () => {
       [created.experienceId, archaeology],
     );
     const log = (await pool.query<{ id: number }>(
-      `INSERT INTO experience_sync_logs (source_id, status, started_at, is_dry_run)
-       VALUES ($1, 'running', NOW(), FALSE) RETURNING id`, [archaeology],
+      `INSERT INTO experience_sync_logs (source_id, status, started_at, mode)
+       VALUES ($1, 'running', NOW(), 'live') RETURNING id`, [archaeology],
     )).rows[0].id;
     const state = async () => (await pool.query<{ credit: unknown; pointer: number | null; state: string }>(
       `SELECT e.metadata -> 'imageCredit' AS credit, m.pending_change_sync_log_id AS pointer, m.curation_state AS state
@@ -424,8 +424,8 @@ describe('a rewrite a visitor would not notice passes the gate (#1353)', () => {
       [created.experienceId, archaeology],
     );
     const log = (await pool.query<{ id: number }>(
-      `INSERT INTO experience_sync_logs (source_id, status, started_at, is_dry_run)
-       VALUES ($1, 'running', NOW(), FALSE) RETURNING id`, [archaeology],
+      `INSERT INTO experience_sync_logs (source_id, status, started_at, mode)
+       VALUES ($1, 'running', NOW(), 'live') RETURNING id`, [archaeology],
     )).rows[0].id;
     const state = async () => (await pool.query<{ qid: string | null; pointer: number | null; state: string }>(
       `SELECT e.metadata ->> 'wikidataQid' AS qid, m.pending_change_sync_log_id AS pointer, m.curation_state AS state
@@ -467,8 +467,8 @@ describe('a rewrite a visitor would not notice passes the gate (#1353)', () => {
       [created.experienceId, archaeology],
     );
     const log = (await pool.query<{ id: number }>(
-      `INSERT INTO experience_sync_logs (source_id, status, started_at, is_dry_run)
-       VALUES ($1, 'running', NOW(), FALSE) RETURNING id`, [archaeology],
+      `INSERT INTO experience_sync_logs (source_id, status, started_at, mode)
+       VALUES ($1, 'running', NOW(), 'live') RETURNING id`, [archaeology],
     )).rows[0].id;
     const state = async () => (await pool.query<{ subtitle: string | null; pointer: number | null; state: string }>(
       `SELECT e.subtitle, m.pending_change_sync_log_id AS pointer, m.curation_state AS state
@@ -512,8 +512,8 @@ describe('a rewrite a visitor would not notice passes the gate (#1353)', () => {
       [created.experienceId, archaeology],
     );
     const log = (await pool.query<{ id: number }>(
-      `INSERT INTO experience_sync_logs (source_id, status, started_at, is_dry_run)
-       VALUES ($1, 'running', NOW(), FALSE) RETURNING id`, [archaeology],
+      `INSERT INTO experience_sync_logs (source_id, status, started_at, mode)
+       VALUES ($1, 'running', NOW(), 'live') RETURNING id`, [archaeology],
     )).rows[0].id;
     const state = async () => (await pool.query<{
       description: string; ar: string; year: number; pointer: number | null; state: string;
@@ -577,8 +577,8 @@ describe('a rewrite a visitor would not notice passes the gate (#1353)', () => {
       [created.experienceId, archaeology],
     );
     const log = (await pool.query<{ id: number }>(
-      `INSERT INTO experience_sync_logs (source_id, status, started_at, is_dry_run)
-       VALUES ($1, 'running', NOW(), FALSE) RETURNING id`, [archaeology],
+      `INSERT INTO experience_sync_logs (source_id, status, started_at, mode)
+       VALUES ($1, 'running', NOW(), 'live') RETURNING id`, [archaeology],
     )).rows[0].id;
     const state = async () => (await pool.query<{ type: string | null; pointer: number | null; state: string }>(
       `SELECT m.type, m.pending_change_sync_log_id AS pointer, m.curation_state AS state
@@ -676,10 +676,11 @@ describe('a field another family of sources brings (ADR-0109, #1534)', () => {
     await pool.query(
       `INSERT INTO source_records
          (experience_id, kind_id, source_id, external_id, curation_state, published_at, facts)
-       VALUES ($1, $2, $3, $4, 'auto', NOW(), '{}'), ($1, $5, $6, $7, 'auto', NOW(), $8)`,
-      [ACROPOLIS, unesco.kind_id, unesco.id, ACROPOLIS_WHC, arch.kind_id, arch.id, ACROPOLIS_QID,
-        JSON.stringify({ wikidataClasses: ['Q570116'] })],
+       VALUES ($1, $2, $3, $4, 'auto', NOW(), '{}'), ($1, $5, $6, $7, 'auto', NOW(), '{}')`,
+      [ACROPOLIS, unesco.kind_id, unesco.id, ACROPOLIS_WHC, arch.kind_id, arch.id, ACROPOLIS_QID],
     );
+    await pool.query(`INSERT INTO record_rule_reads (record_id, wikidata_classes)
+       SELECT id, '{Q570116}' FROM source_records WHERE experience_id = $1 AND external_id = $2`, [ACROPOLIS, ACROPOLIS_QID]);
     await pool.query(
       `INSERT INTO record_heritage_inscriptions (record_id, criteria, area_ha)
        SELECT id, $3, 3.04 FROM source_records WHERE experience_id = $1 AND external_id = $2`,
@@ -687,11 +688,11 @@ describe('a field another family of sources brings (ADR-0109, #1534)', () => {
     );
   });
 
-  // The classes are Archaeology's own fact, kept on its membership (ADR-0153).
+  // The classes are what Archaeology's rule read, kept with its membership (#2650).
   const archaeologyClasses = async () => (await pool.query<{ classes: string[] | null }>(
-    `SELECT facts -> 'wikidataClasses' AS classes FROM source_records
-      WHERE experience_id = $1 AND external_id = $2`, [ACROPOLIS, ACROPOLIS_QID],
-  )).rows[0].classes;
+    `SELECT r.wikidata_classes AS classes FROM source_records m JOIN record_rule_reads r ON r.record_id = m.id
+      WHERE m.experience_id = $1 AND m.external_id = $2`, [ACROPOLIS, ACROPOLIS_QID],
+  )).rows[0]?.classes;
 
   const inscription = async () => (await pool.query<{ criteria: string[] | null }>(
     `SELECT i.criteria FROM source_records m JOIN record_heritage_inscriptions i ON i.record_id = m.id
@@ -713,7 +714,8 @@ describe('a field another family of sources brings (ADR-0109, #1534)', () => {
       countryCodes: [],
       lon: 23.7262,
       lat: 37.9715,
-      metadata: { wikidataQid: ACROPOLIS_QID, wikidataClasses: ['Q570116', 'Q839954'] },
+      metadata: { wikidataQid: ACROPOLIS_QID },
+      ruleReads: { wikidataClasses: ['Q570116', 'Q839954'] },
     });
 
     expect(await stored()).toMatchObject({
@@ -924,6 +926,9 @@ describe("a kind's own fact, on its membership (ADR-0153, #1775)", () => {
     'SELECT facts FROM source_records WHERE experience_id = $1 AND source_id = $2', [LOUVRE, sourceId],
   )).rows[0].facts;
 
+  // The question a readership door alone asks of the Louvre: a kind's own fact (ADR-0056).
+  const NOTE = 'Admitted by its readers alone: is it an art museum?';
+
   it('is written on the run\'s membership and left off the place', async () => {
     // An ungated run, whose write lands rather than waiting for a curator: a
     // fresh database seeds Art Museums gated (#2335), so the spec ungates it.
@@ -932,24 +937,24 @@ describe("a kind's own fact, on its membership (ADR-0153, #1775)", () => {
     try {
       await upsertExperienceRecord({
         ...params(artMuseums, LOUVRE_QID, 'Louvre Museum'),
-        metadata: { wikidataQid: LOUVRE_QID, website: 'https://www.louvre.fr/', artworkCount: 12, admissionNote: null },
+        metadata: { wikidataQid: LOUVRE_QID, website: 'https://www.louvre.fr/', admissionNote: NOTE },
       });
 
       const place = (await pool.query<{ metadata: Record<string, unknown> }>(
         'SELECT metadata FROM experiences WHERE id = $1', [LOUVRE],
       )).rows[0].metadata;
       expect(place).toMatchObject({ website: 'https://www.louvre.fr/' });
-      expect(place).not.toHaveProperty('artworkCount');
-      expect(await factsOf(artMuseums)).toEqual({ artworkCount: 12, admissionNote: null });
+      expect(place).not.toHaveProperty('admissionNote');
+      expect(await factsOf(artMuseums)).toEqual({ admissionNote: NOTE });
       // The other kind's membership of the place holds none of it.
       expect(await factsOf(archaeology)).toEqual({});
 
       // The run's facts are compared with its own membership's: the same pass again changes nothing.
       const again = await upsertExperienceRecord({
         ...params(artMuseums, LOUVRE_QID, 'Louvre Museum'),
-        metadata: { wikidataQid: LOUVRE_QID, website: 'https://www.louvre.fr/', artworkCount: 12, admissionNote: null },
+        metadata: { wikidataQid: LOUVRE_QID, website: 'https://www.louvre.fr/', admissionNote: NOTE },
       });
-      expect(again.changeSet.changedFields.map(f => f.field)).not.toContain('metadata.artworkCount');
+      expect(again.changeSet.changedFields.map(f => f.field)).not.toContain('metadata.admissionNote');
     } finally {
       await pool.query('UPDATE experience_sources SET requires_curation = $2 WHERE id = $1', [artMuseums, gated]);
     }

@@ -338,8 +338,8 @@ async function fetchWorshipItems(
  * The type is a word a reader filters the kind by — cathedral, mosque, temple —
  * and it is the column, so the tag beside `worship` is the same word rather than
  * a second copy of it in metadata (#814). Which of the two doors admitted the
- * row is not stored at all: it is the run's own bookkeeping, and `admitted_for`
- * already says whether a treasure opened one.
+ * row is not stored at all: it is the run's own bookkeeping, and the item its
+ * rule admitted it for (`ruleReads.ts`) already says whether a treasure opened one.
  */
 async function processPlace(
   place: CollectedPlaceOfWorship,
@@ -348,13 +348,10 @@ async function processPlace(
 ): Promise<ProcessItemResult> {
   const metadata = {
     wikidataQid: place.qid,
-    // Every class the rule read, and how famous the building is: the run's own
-    // notes about its pass, so they go past the gate and past a claim and no
-    // card is ever raised about them (`SYNC_OWNED_METADATA_KEYS`, #571).
-    wikidataClasses: place.classes,
+    // How famous the building is: the run's own note about its pass, so it goes
+    // past the gate and past a claim and no card is ever raised about it
+    // (`SYNC_OWNED_METADATA_KEYS`, #571).
     sitelinksCount: place.sitelinks,
-    artworkCount: place.artworks.length,
-    totalArtworkSitelinks: place.artworks.reduce((sum, a) => sum + a.sitelinksCount, 0),
     website: place.website,
     wikipediaUrl: place.articleUrl || null,
     // The picture comes from Commons and was taken by somebody, usually under a
@@ -366,8 +363,6 @@ async function processPlace(
     // (ADR-0056), null where it asks none. The kind's own, kept on its
     // membership (`kindFacts.ts`).
     admissionNote: place.readershipNote ?? null,
-    // The tier that admitted it, where it is not the world's (ADR-0171).
-    ...(place.tier ? { tier: place.tier } : {}),
   };
 
   const { experienceId, changeSet, nameSnapshot, returnedFromMissing, location } = await upsertExperienceRecord({
@@ -386,6 +381,15 @@ async function processPlace(
     imageUrl: place.imageUrl,
     itemPictures: place.itemPictures,
     metadata,
+    // Every class the rule read and the treasures the pass placed: the run's
+    // reading, kept with the membership (`ruleReads.ts`).
+    ruleReads: {
+      wikidataClasses: place.classes,
+      artworkCount: place.artworks.length,
+      totalArtworkSitelinks: place.artworks.reduce((sum, a) => sum + a.sitelinksCount, 0),
+    },
+    // The tier that admitted it (ADR-0171).
+    tier: place.tier ?? 'world',
     // The reason this membership exists, nameable: the most famous treasure the
     // place holds, where a treasure is what admitted it. A place through door
     // one is admitted for its own fame and names nothing.
@@ -398,11 +402,6 @@ async function processPlace(
   let treasures: ContentsDelta | undefined;
 
   if (!context.dryRun) {
-    // The must-see flag is not written here. Both doors are the world tier, so
-    // the flag is a property of belonging to this kind rather than a field the
-    // source proposes — and it is written where belonging is settled, after the
-    // run's restore step (`markIconic`, admission.ts), so a cancelled run never
-    // badges a row it did not re-admit (#760).
     // At the coordinate the record reports, chosen among the item's for this place (ADR-0204).
     const written = await upsertSingleLocation(
       experienceId, place.qid, location?.lon ?? place.lon, location?.lat ?? place.lat,
@@ -476,11 +475,6 @@ export function worshipSource(
     // list, so absence from the admitted set is this source's own decision and
     // belongs on the admission axis (ADR-0024).
     recomputesMembership: true,
-    // And belonging is the badge: a place enters on its own fame or on a
-    // treasure's, and both lines are the world tier (ADR-0045 decision 5) —
-    // written once admission is settled, not per place (#760).
-    // The world tier's rows alone carry the badge; a surroundings-tier arrival carries none (ADR-0048).
-    badgesAdmitted: (place) => place.tier !== 'surroundings',
     // The one place the run's options reach the collection: the cache is a
     // property of *this* run rather than of the source.
     fetchItems: (progress) => fetchWorshipItems(progress, gather, options.refreshCache === true),

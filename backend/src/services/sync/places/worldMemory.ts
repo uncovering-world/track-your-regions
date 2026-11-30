@@ -3,9 +3,10 @@
  * the next, so a run that cannot read a signal admits by what was last read
  * rather than by nothing.
  *
- * - The bars a run admitted by are written on its own sync log
- *   (`experience_sync_logs.world_bars`). A run that reads no readership year
- *   takes the readers' bars of the source's last run that read one.
+ * - The bars a run admitted by are the run's own, with the pool they were
+ *   measured on (`experience_sync_pools`, `experience_sync_bars`). A run that
+ *   reads no readership year takes the readers' bars of the source's last live
+ *   run that read one, and names that run.
  * - Each membership's readers and guide's mark are the crowding step's
  *   (`membership_fame`, ADR-0172), which already keeps a signal whose source is
  *   not in place as last measured. Only a signal it dated as read
@@ -23,7 +24,7 @@
 
 import { pool } from '../../../db/index.js';
 import { MEMBERSHIPS } from '../../../db/membership.js';
-import type { SourceRecordsRow, ExperienceSyncLogsRow, MembershipFameRow } from '../../../db/schema.generated.js';
+import type { SourceRecordsRow, MembershipFameRow } from '../../../db/schema.generated.js';
 import { WORLD_FRAME } from './admissionRegister.js';
 import { standsByVenues } from './surroundingsCut.js';
 import type { WorldBars, WorldMemory } from './worldBars.js';
@@ -31,33 +32,41 @@ import type { WorldBars, WorldMemory } from './worldBars.js';
 /** A source's world tier across runs: what it last read, and where this run's bars are written. */
 export interface WorldHistory {
   memory: WorldMemory;
-  /** Write the bars this run admits by on its sync log. */
+  /** Write the bars this run admits by, with their pool, as the run's own. */
   keep(bars: WorldBars): Promise<void>;
 }
 
-const isCount = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value) && value >= 0;
+/** A readership year in words, its first and last month (`2025-10 to 2026-09`), as its first days. */
+const YEAR_IN_WORDS = /^(\d{4}-\d{2}) to (\d{4}-\d{2})$/;
 
-/** The readers' bars a sync log's record holds, or null where it holds none (a run with no year, or a malformed record). */
-export function keptBarsOf(logId: number, record: unknown): WorldMemory['bars'] {
-  if (typeof record !== 'object' || record === null) return null;
-  const { readers, guidedReaders, year, keptFrom } = record as Record<string, unknown>;
-  if (!isCount(readers) || !isCount(guidedReaders) || typeof year !== 'string') return null;
-  return { readers, guidedReaders, year, logId: isCount(keptFrom) ? keptFrom : logId };
+/** The first days of a readership year's first and last month, or nulls where it is none. */
+export function yearMonths(year: string | undefined): [string, string] | [null, null] {
+  const months = year === undefined ? null : YEAR_IN_WORDS.exec(year);
+  return months ? [`${months[1]}-01`, `${months[2]}-01`] : [null, null];
 }
 
+/** The readership year of a pool in words, read where it is stored (`experience_sync_pools`). */
+export const yearInWordsSql = (pool: string) =>
+  `to_char(${pool}.readers_from, 'YYYY-MM') || ' to ' || to_char(${pool}.readers_until, 'YYYY-MM')`;
+
 /**
- * What the source's last runs read: the readers' bars of its last real run
- * that read a year (a preview's are its own), and each membership's readers
- * and guide's mark as last read.
+ * What the source's last runs read: the readers' bars of its last live run
+ * that read a year (a preview's are its own), named by the run that read
+ * them, and each membership's readers and guide's mark as last read.
  */
 export async function readWorldMemory(sourceId: number): Promise<WorldMemory> {
-  const log = await pool.query<Pick<ExperienceSyncLogsRow, 'id' | 'world_bars'>>(
-    `SELECT id, world_bars FROM experience_sync_logs
-      WHERE source_id = $1 AND is_dry_run = FALSE AND jsonb_typeof(world_bars->'readers') = 'number'
-      ORDER BY id DESC LIMIT 1`,
+  const log = await pool.query<{ log_id: number; readers: number; guided_readers: number; year: string }>(
+    `SELECT COALESCE(p.readers_kept_from_sync_log_id, p.sync_log_id) AS log_id,
+            r.value AS readers, g.value AS guided_readers, ${yearInWordsSql('p')} AS year
+       FROM experience_sync_pools p
+       JOIN experience_sync_logs l ON l.id = p.sync_log_id
+       JOIN experience_sync_bars r ON r.sync_log_id = p.sync_log_id AND r.tier = p.tier AND r.signal = 'readers'
+       JOIN experience_sync_bars g ON g.sync_log_id = p.sync_log_id AND g.tier = p.tier AND g.signal = 'guided_readers'
+      WHERE l.source_id = $1 AND l.mode = 'live' AND p.tier = 'world' AND p.readers_from IS NOT NULL
+      ORDER BY p.sync_log_id DESC LIMIT 1`,
     [sourceId],
   );
-  const row = log.rows[0];
+  const kept = log.rows[0];
   const signals = await pool.query<
     Pick<SourceRecordsRow, 'external_id'> & Pick<MembershipFameRow, 'readers' | 'guide_editions'>
     & { readers_read: boolean; guides_read: boolean }
@@ -79,18 +88,45 @@ export async function readWorldMemory(sourceId: number): Promise<WorldMemory> {
   // cut's own (standsByVenues); the statement only narrows to the notes that name a venue.
   const notes = await pool.query<Pick<SourceRecordsRow, 'external_id'> & { note: string | null }>(
     `SELECT m.external_id, m.facts->>'admissionNote' AS note FROM ${MEMBERSHIPS} m
-      WHERE m.source_id = $1 AND m.admission = 'admitted' AND m.facts->>'tier' = 'surroundings'
+      WHERE m.source_id = $1 AND m.admission = 'admitted' AND m.tier = 'surroundings'
         AND m.facts->>'admissionNote' LIKE '%venue%'`,
     [sourceId],
   );
   const venued = new Set(notes.rows.filter((r) => standsByVenues(r.note)).map((r) => r.external_id));
-  return { bars: row ? keptBarsOf(row.id, row.world_bars) : null, readers, guided, venued };
+  const bars = kept
+    ? { readers: kept.readers, guidedReaders: kept.guided_readers, year: kept.year, logId: kept.log_id }
+    : null;
+  return { bars, readers, guided, venued };
 }
 
-/** Write the bars a run admits by on its sync log; a run with no log has nowhere to keep them. */
+/**
+ * Write the bars a run admits by, with the pool they were measured on, as its
+ * own (`experience_sync_pools`, `experience_sync_bars`); a run with no log has
+ * nowhere to keep them. Written whole: a bar the run no longer holds goes.
+ */
 export async function keepWorldBars(logId: number | null, bars: WorldBars): Promise<void> {
   if (logId === null) return;
-  await pool.query('UPDATE experience_sync_logs SET world_bars = $2::jsonb WHERE id = $1', [logId, JSON.stringify(bars)]);
+  const [from, until] = yearMonths(bars.year);
+  const signals = [['editions', bars.editions], ['readers', bars.readers], ['guided_readers', bars.guidedReaders]]
+    .filter((signal): signal is [string, number] => signal[1] !== null);
+  await pool.query(
+    `WITH kept AS (
+       INSERT INTO experience_sync_pools (sync_log_id, tier, pool_size, readers_from, readers_until, readers_kept_from_sync_log_id)
+       VALUES ($1, 'world', $2, $3::date, $4::date, $5)
+       ON CONFLICT (sync_log_id, tier) DO UPDATE SET
+         pool_size = EXCLUDED.pool_size, readers_from = EXCLUDED.readers_from,
+         readers_until = EXCLUDED.readers_until, readers_kept_from_sync_log_id = EXCLUDED.readers_kept_from_sync_log_id
+       RETURNING sync_log_id, tier
+     ), dropped AS (
+       DELETE FROM experience_sync_bars b USING kept
+        WHERE b.sync_log_id = kept.sync_log_id AND b.tier = kept.tier AND b.signal <> ALL($6::text[])
+     )
+     INSERT INTO experience_sync_bars (sync_log_id, tier, signal, value)
+     SELECT kept.sync_log_id, kept.tier, s.signal, s.value
+       FROM kept, unnest($6::text[], $7::real[]) AS s(signal, value)
+     ON CONFLICT (sync_log_id, tier, signal) DO UPDATE SET value = EXCLUDED.value`,
+    [logId, bars.pool, from, until, bars.keptFrom ?? null, signals.map(([signal]) => signal), signals.map(([, value]) => value)],
+  );
 }
 
 /** The source's world tier across runs, for its run with sync log `logId`. */

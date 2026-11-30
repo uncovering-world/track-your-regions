@@ -55,8 +55,6 @@ vi.mock('./admission.js', () => ({
   markRefused: vi.fn().mockResolvedValue([]),
   filePutBackTypes: vi.fn().mockResolvedValue([]),
   restoreAdmission: vi.fn().mockResolvedValue([]),
-  markIconic: vi.fn().mockResolvedValue([]),
-  unmarkIconic: vi.fn().mockResolvedValue([]),
   markNotAdmitted: vi.fn().mockResolvedValue([]),
 }));
 
@@ -70,7 +68,7 @@ vi.mock('./missingDetection.js', () => ({
 import { orchestrateSync, getSyncStatus, cancelSync, isCancellable } from './syncOrchestrator.js';
 import { runningSyncs, type SyncProgress } from './types.js';
 import { annotateClosedSyncLog, createSyncLog, updateSyncLog } from './syncUtils.js';
-import { restoreAdmission, markIconic } from './admission.js';
+import { restoreAdmission } from './admission.js';
 import { assignRegionsForExperiences } from './regionAssignmentService.js';
 import {
   TEST_SOURCE_ID, processed, makeProgress, makeConfig, resetOrchestratorMocks,
@@ -114,7 +112,6 @@ describe('orchestrateSync', () => {
   it('should handle cancellation during processing', async () => {
     const config = makeConfig({
       recomputesMembership: true,
-      badgesAdmitted: true,
       processItem: vi.fn().mockImplementation(async (_item, progress) => {
         progress.cancel = true; // Simulate cancel on first item
         return processed('created');
@@ -134,10 +131,8 @@ describe('orchestrateSync', () => {
     expect(status?.status).toBe('cancelled');
 
     // A cancel exits ahead of the admission step, so a row this run selected
-    // but had not yet re-admitted is left as it was -- refused and unbadged --
-    // rather than refused and badged, which the catalogue check reports (#760).
+    // but had not yet re-admitted is left as it was (#760).
     expect(restoreAdmission).not.toHaveBeenCalled();
-    expect(markIconic).not.toHaveBeenCalled();
   });
 
   it('should propagate fetch errors as sync failures', async () => {
@@ -182,7 +177,7 @@ describe('orchestrateSync', () => {
     await orchestrateSync(config, null);
 
     expect(config.afterItems).toHaveBeenCalledOnce();
-    expect(updateSyncLog).toHaveBeenCalledWith(TEST_SOURCE_ID, 42, 'success', expect.anything(), undefined);
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'success', expect.anything(), undefined);
   });
 
   it('should clean up runningSyncs after 30s delay', async () => {

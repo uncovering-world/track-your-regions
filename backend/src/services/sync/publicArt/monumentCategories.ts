@@ -16,7 +16,8 @@
  */
 
 import { latestStructure } from '../../dumps/wikipedia/structureTables.js';
-import { admittedWithFact, heldByOtherSources } from '../admission.js';
+import { heldByOtherSources } from '../admission.js';
+import { admittedCategories } from '../ruleReads.js';
 import { structureCategoriesOfItems, structureItemsInCategories } from '../wikipediaStructure.js';
 import type { SparqlFn } from '../wikidataQueries.js';
 import { fetchClassObjects, type ClassObject } from './monumentCategoryQueries.js';
@@ -30,9 +31,6 @@ const LOG_PREFIX = '[Landmark Sync]';
 /** The source that holds monuments: Monuments & memorials' (`experience_sources` id 6). */
 const MONUMENTS_SOURCE_ID = 6;
 
-/** The membership fact the categories that named a place are kept under (`WikidataLandmark.wikipediaCategories`). */
-const CATEGORIES_FACT = 'wikipediaCategories';
-
 /** The entrance's name on the kind's share (`KindShare.enteredBy`). */
 export const MONUMENTS_CATEGORY_ENTRANCE = 'English Wikipedia\'s monuments categories';
 
@@ -45,14 +43,11 @@ export const MONUMENTS_CATEGORY = '^Monuments_and_memorials_(in|of)_';
 
 /**
  * The places the source holds as admitted by the monuments categories, with
- * the categories that named them when last read (`facts.wikipediaCategories`).
+ * the categories that named them when last read (`record_rule_reads`).
  */
 export async function heldByCategory(): Promise<Map<string, string[]>> {
   const held = new Map<string, string[]>();
-  for (const [qid, value] of await admittedWithFact(MONUMENTS_SOURCE_ID, CATEGORIES_FACT)) {
-    const titles = Array.isArray(value) ? value.filter((title): title is string => typeof title === 'string') : [];
-    if (titles.length) held.set(qid, titles);
-  }
+  for (const [qid, titles] of await admittedCategories(MONUMENTS_SOURCE_ID)) held.set(qid, [...titles]);
   return held;
 }
 

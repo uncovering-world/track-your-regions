@@ -485,11 +485,6 @@ export function admissionAnsweredSql(alias = 'm'): string {
   return `(${admissionPinnedSql(alias)} OR ${alias}.admission_answered_at IS NOT NULL)`;
 }
 
-/** A curator's pin on the must-see badge. `alias` is the membership alias. */
-export function iconicPinnedSql(alias = 'm'): string {
-  return `${alias}.curated_fields ? 'is_iconic'`;
-}
-
 /**
  * The membership a place is shown under where the reader names no kind: its
  * group, its pin colour, the chip beside its name (ADR-0143 decision 6, #1893).

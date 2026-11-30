@@ -73,7 +73,7 @@ describe('a credit beside a picture a curator owns (#1353)', () => {
 describe('a field no reader is shown (#1834)', () => {
   it('passes every rewrite of an unseen key, an appearing value and one sent as null included', () => {
     expect(metadataPassesTheGate('creators', ['Ana'], ['Ana', 'Bo'], true)).toBe('unseen');
-    expect(metadataPassesTheGate('wikidataClasses', ['Q4989906'], ['Q4989906', 'Q575759'], true)).toBe('unseen');
+    expect(metadataPassesTheGate('admissionNote', null, 'Admitted for its guide alone.', true)).toBe('unseen');
     expect(metadataPassesTheGate('year', undefined, 1915, true)).toBe('unseen');
     expect(metadataPassesTheGate('year', 1915, null, true)).toBe('unseen');
   });

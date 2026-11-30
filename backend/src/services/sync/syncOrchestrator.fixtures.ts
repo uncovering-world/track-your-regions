@@ -20,7 +20,6 @@ import {
 } from './missingDetection.js';
 import {
   admissionSweepSkipReason, countAdmitted, markRefused, restoreAdmission, markNotAdmitted,
-  markIconic, unmarkIconic,
 } from './admission.js';
 
 export const TEST_SOURCE_ID = 999;
@@ -119,8 +118,6 @@ export function resetOrchestratorMocks(): void {
   (markRefused as ReturnType<typeof vi.fn>).mockResolvedValue([]);
   (restoreAdmission as ReturnType<typeof vi.fn>).mockResolvedValue([]);
   (markNotAdmitted as ReturnType<typeof vi.fn>).mockResolvedValue([]);
-  (markIconic as ReturnType<typeof vi.fn>).mockResolvedValue([]);
-  (unmarkIconic as ReturnType<typeof vi.fn>).mockResolvedValue([]);
   (countActiveExperiences as ReturnType<typeof vi.fn>).mockResolvedValue(0);
   (countSeenAmongActive as ReturnType<typeof vi.fn>).mockResolvedValue(0);
   vi.useFakeTimers();

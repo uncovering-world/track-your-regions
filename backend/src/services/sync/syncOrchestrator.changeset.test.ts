@@ -50,8 +50,6 @@ vi.mock('./admission.js', () => ({
   markRefused: vi.fn().mockResolvedValue([]),
   filePutBackTypes: vi.fn().mockResolvedValue([]),
   restoreAdmission: vi.fn().mockResolvedValue([]),
-  markIconic: vi.fn().mockResolvedValue([]),
-  unmarkIconic: vi.fn().mockResolvedValue([]),
   markNotAdmitted: vi.fn().mockResolvedValue([]),
 }));
 
@@ -68,7 +66,7 @@ import { recordSyncChanges } from './changeRecorder.js';
 import { missingDetectionSkipReason } from './missingDetection.js';
 import { UnplaceableRecord } from './itemOutcome.js';
 import {
-  TEST_SOURCE_ID, processed, makeConfig, resetOrchestratorMocks, restoreOrchestratorTimers,
+  processed, makeConfig, resetOrchestratorMocks, restoreOrchestratorTimers,
 } from './syncOrchestrator.fixtures.js';
 
 describe('orchestrateSync changeset recording', () => {
@@ -84,9 +82,7 @@ describe('orchestrateSync changeset recording', () => {
 
     await orchestrateSync(config, 1);
 
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID,
-      42,
+    expect(updateSyncLog).toHaveBeenCalledWith(42,
       'success',
       expect.objectContaining({ created: 0, updated: 1, unchanged: 1 }),
       undefined,
@@ -159,8 +155,7 @@ describe('orchestrateSync changeset recording', () => {
 
     await orchestrateSync(config, 1);
 
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, 42, 'success',
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'success',
       expect.objectContaining({ curatedConflicts: 2 }),
       undefined,
     );
@@ -247,8 +242,7 @@ describe('orchestrateSync changeset recording', () => {
 
     // `total_updated` counts rows that actually changed, and this one did not —
     // the museum did. Same rule a held row follows (#519): stored, not counted.
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, 42, 'success',
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'success',
       expect.objectContaining({ updated: 0, unchanged: 2 }),
       undefined,
     );

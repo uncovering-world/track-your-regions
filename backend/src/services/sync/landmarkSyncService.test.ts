@@ -227,15 +227,11 @@ beforeEach(() => {
 });
 
 describe('public art in the place pass', () => {
-  it('recomputes its membership every run, and belonging is the badge', async () => {
+  it('recomputes its membership every run', async () => {
     const config = await configOf();
     expect(config.sourceId).toBe(3);
     expect(config.sourceCompleteness).toBe('ranked');
     expect(config.recomputesMembership).toBe(true);
-    // Belonging is the badge for the world tier alone: a row the surroundings tier admits carries none (ADR-0048).
-    const badges = config.badgesAdmitted as (item: { tier?: 'surroundings' }) => boolean;
-    expect(badges({})).toBe(true);
-    expect(badges({ tier: 'surroundings' })).toBe(false);
   });
 
   it('hands the collection what the source already admits, and its refusals back', async () => {
@@ -430,15 +426,18 @@ describe('public art in the place pass', () => {
     expect(params.tags).toEqual(['outdoor', 'monument']);
     expect(params.metadata).toMatchObject({
       wikidataQid: 'Q337179',
-      wikidataClasses: ['Q4989906', 'Q893745'],
-      wikidataArtwork: false,
       creators: ['Kārlis Zāle'],
       sitelinksCount: 41,
     });
-    // A place the monuments categories named keeps them on its membership, for a run that cannot read them (#2171).
-    expect(params.metadata).not.toHaveProperty('wikipediaCategories');
+    // What the rule read, and the tier that admitted it, are the membership's (`ruleReads.ts`, #2650).
+    expect(params.ruleReads).toEqual({ wikidataClasses: ['Q4989906', 'Q893745'], answeredArtwork: false });
+    expect(params.tier).toBe('world');
+    for (const key of ['wikidataClasses', 'wikidataArtwork', 'wikipediaCategories', 'tier']) {
+      expect(params.metadata).not.toHaveProperty(key);
+    }
+    // A place the monuments categories named keeps them with its membership, for a run that cannot read them (#2171).
     await config.processItem(landmark({ qid: 'Q83497', wikipediaCategories: ['Monuments and memorials in South Dakota'] }), progress(), context);
-    expect(mockedUpsert.mock.calls[1][0].metadata).toMatchObject({ wikipediaCategories: ['Monuments and memorials in South Dakota'] });
+    expect(mockedUpsert.mock.calls[1][0].ruleReads).toMatchObject({ wikipediaCategories: ['Monuments and memorials in South Dakota'] });
   });
 
   it('reads whom each admitted place commemorates through the gather\'s door, and writes it as the place\'s own (#2144)', async () => {

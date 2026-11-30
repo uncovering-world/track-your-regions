@@ -94,7 +94,7 @@ const startServer = async () => {
   const { waitForDatabase } = await import('./db/waitForDatabase.js');
   await waitForDatabase(pool);
   // A run the previous process was in the middle of is closed with how far it
-  // got, and its source's last verdict with it (#1131).
+  // got (#1131).
   const { closeOrphanedSyncLogs, closeStoppedPlacements } = await import('./services/sync/syncUtils.js');
   const orphaned = await closeOrphanedSyncLogs();
   if (orphaned.closed > 0) {

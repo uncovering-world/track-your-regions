@@ -59,7 +59,7 @@ export async function recordChangesetOrMark(
  * - placement's — the run finished but placing what it moved did not. That one
  *   *is* a progress state, assigned later by `terminalStatus`.
  *
- * All three surface as `last_sync_status = 'partial'` and the same chip, so
+ * All three surface as a run of status `partial` and the same chip, so
  * the distinction lives only here. Worth keeping straight: a reader who
  * assumes one meaning finds the others' code inexplicable.
  */
@@ -243,7 +243,7 @@ export async function recordSyncFailure(
       errorDetails.push({ ...CHANGESET_LOST_MARKER, error: `Failed to record changeset: ${msg}` });
       console.error('%s Failed to record changeset:', config.logPrefix, msg);
     }
-    await updateSyncLog(config.sourceId, progress.logId, verdict, runCounters(
+    await updateSyncLog(progress.logId, verdict, runCounters(
       progress, progress.total, skipped,
     ), errorDetails);
     if (failed) progress.statusMessage = sentenceFor(err, 'its entry in the sync history has the cause.');

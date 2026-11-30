@@ -124,8 +124,7 @@ describe('a run that saw too little to say what left', () => {
     // It reported success once; it must not again.
     await orchestrateSync(shortRun(), 1);
 
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, 42, 'partial',
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'partial',
       expect.objectContaining({ errors: 0, unchanged: 2, withdrawalSkippedReason: REASON }),
       undefined,
     );
@@ -157,8 +156,7 @@ describe('a run that saw too little to say what left', () => {
       expect.anything(), expect.anything(),
       expect.objectContaining({ withdrawalSkippedReason: null }),
     );
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, 42, 'success',
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'success',
       expect.objectContaining({ withdrawalSkippedReason: null }),
       undefined,
     );
@@ -183,8 +181,7 @@ describe('a run that saw too little to say what left', () => {
       .mockResolvedValueOnce(unchanged())
       .mockRejectedValueOnce(new Error('boom'));
     await orchestrateSync(straggler, 1);
-    expect(updateSyncLog).toHaveBeenLastCalledWith(
-      TEST_SOURCE_ID, 42, 'partial',
+    expect(updateSyncLog).toHaveBeenLastCalledWith(42, 'partial',
       expect.objectContaining({ errors: 1, withdrawalSkippedReason: REASON }),
       expect.anything(),
     );
@@ -194,8 +191,7 @@ describe('a run that saw too little to say what left', () => {
     const broken = shortRun();
     (broken.processItem as ReturnType<typeof vi.fn>).mockRejectedValue(new Error('boom'));
     await orchestrateSync(broken, 1);
-    expect(updateSyncLog).toHaveBeenLastCalledWith(
-      TEST_SOURCE_ID, 42, 'failed', expect.anything(), expect.anything(),
+    expect(updateSyncLog).toHaveBeenLastCalledWith(42, 'failed', expect.anything(), expect.anything(),
     );
   });
 });
@@ -216,8 +212,7 @@ describe('a run that saw too little and then failed', () => {
 
     await expect(orchestrateSync(shortRun(), 1)).rejects.toThrow('db down');
 
-    expect(updateSyncLog).toHaveBeenLastCalledWith(
-      TEST_SOURCE_ID, 42, 'failed',
+    expect(updateSyncLog).toHaveBeenLastCalledWith(42, 'failed',
       expect.objectContaining({ withdrawalSkippedReason: REASON }),
       expect.anything(),
     );
@@ -228,8 +223,7 @@ describe('a run that saw too little and then failed', () => {
 
     await expect(orchestrateSync(config, 1)).rejects.toThrow('API down');
 
-    expect(updateSyncLog).toHaveBeenLastCalledWith(
-      TEST_SOURCE_ID, 42, 'failed',
+    expect(updateSyncLog).toHaveBeenLastCalledWith(42, 'failed',
       expect.objectContaining({ withdrawalSkippedReason: null }),
       expect.anything(),
     );
@@ -253,8 +247,7 @@ describe('a run whose detection was skipped and then failed', () => {
     await expect(orchestrateSync(shortRun({ recomputesMembership: true }), 1))
       .rejects.toThrow('db down');
 
-    expect(updateSyncLog).toHaveBeenLastCalledWith(
-      TEST_SOURCE_ID, 42, 'failed',
+    expect(updateSyncLog).toHaveBeenLastCalledWith(42, 'failed',
       expect.objectContaining({
         detectionSkippedReason: 'source is ranked', withdrawalSkippedReason: REASON,
       }),
@@ -282,8 +275,7 @@ describe('a run whose admission sweep was skipped', () => {
 
     await orchestrateSync(config, 1);
 
-    expect(updateSyncLog).toHaveBeenLastCalledWith(
-      TEST_SOURCE_ID, 42, 'partial',
+    expect(updateSyncLog).toHaveBeenLastCalledWith(42, 'partial',
       expect.objectContaining({ admissionSweepSkippedReason: sweepReason, withdrawalSkippedReason: null }),
       undefined,
     );
@@ -298,8 +290,7 @@ describe('a run whose admission sweep was skipped', () => {
       fetchItems: vi.fn().mockResolvedValue({ items: [{ id: '1', name: 'Louvre' }], fetchedCount: 1 }),
     }), 1);
 
-    expect(updateSyncLog).toHaveBeenLastCalledWith(
-      TEST_SOURCE_ID, 42, 'success',
+    expect(updateSyncLog).toHaveBeenLastCalledWith(42, 'success',
       expect.objectContaining({ admissionSweepSkippedReason: null }),
       undefined,
     );

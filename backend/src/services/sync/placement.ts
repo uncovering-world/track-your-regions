@@ -173,7 +173,7 @@ export async function recordPlacementFailure(
   const status = finishedStatus === 'complete' ? 'partial' : finishedStatus ?? 'failed';
 
   try {
-    await annotateClosedSyncLog(config.sourceId, progress.logId, status, errorDetails);
+    await annotateClosedSyncLog(progress.logId, status, errorDetails);
     return status;
   } catch (err) {
     console.error('%s Could not record the placement failure: %s',

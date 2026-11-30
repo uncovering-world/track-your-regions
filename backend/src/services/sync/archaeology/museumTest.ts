@@ -298,10 +298,7 @@ function noNatureVerdict(
  *
  * `findsForTheDoor` is how many finds this museum holds at or above the *find*
  * line — the second pair on the source row (ADR-0058 decision 5), applied by
- * the caller that counted them, hysteretically, as this door is. It is the
- * door's number and not the badge's: the item the caller builds carries
- * `findsAboveLine`, counted at the enter line alone, and the two are different
- * questions about the same finds, which is why they carry different names. One
+ * the caller that counted them, hysteretically, as this door is. One
  * such find carries a museum that passed the nature door below the place line:
  * Delphi at 15 sitelinks for the Charioteer, Olympia at 17 for the Hermes,
  * Heraklion at 21 for the Phaistos disc. It never admits a museum that failed

@@ -14,10 +14,10 @@ vi.mock('../../dumps/wikipedia/structureTables.js', () => ({ latestStructure: vi
 vi.mock('../wikipediaStructure.js', () => ({ structureItemsInCategories: vi.fn(async () => []) }));
 vi.mock('../admission.js', () => ({
   admittedExternalIds: vi.fn(async () => new Set()),
-  // The places Monuments & memorials holds by the monuments categories (#2171): none unless a test names one.
-  admittedWithFact: vi.fn(async () => new Map()),
   heldByOtherSources: vi.fn(async () => new Set()),
 }));
+// The places Monuments & memorials holds by the monuments categories (#2171): none unless a test names one.
+vi.mock('../ruleReads.js', () => ({ admittedCategories: vi.fn(async () => new Map()) }));
 
 import { classifyPublicArt, type EntranceReadings, type PublicArtShare } from './pipeline.js';
 import type { StreetArtReading } from './streetArtPlaces.js';
@@ -25,7 +25,7 @@ import { STREET_ART_ENTRANCE } from './entrances.js';
 import { MONUMENTS_CATEGORY_ENTRANCE, type MonumentCategoryReading } from './monumentCategories.js';
 import { latestStructure } from '../../dumps/wikipedia/structureTables.js';
 import { structureItemsInCategories } from '../wikipediaStructure.js';
-import { admittedWithFact } from '../admission.js';
+import { admittedCategories } from '../ruleReads.js';
 import { belowWorldBars, guidedBarNote, type WorldRead } from '../places/worldBars.js';
 import { MONUMENTS_RULE, PUBLIC_ART_RULE, type KindRule } from './kindRules.js';
 import { emptyFacts } from './queries.js';
@@ -769,7 +769,7 @@ describe('the monuments English Wikipedia files and Wikidata types as something 
       } else {
         vi.mocked(latestStructure).mockResolvedValueOnce(null);
       }
-      vi.mocked(admittedWithFact).mockResolvedValueOnce(heldByCategories);
+      vi.mocked(admittedCategories).mockResolvedValueOnce(heldByCategories);
       return gatherPublicArt(doorTo(world), held);
     };
     const stays = (rows: { items: { qid: string; readershipNote?: string; wikipediaCategories?: string[] }[] }) =>

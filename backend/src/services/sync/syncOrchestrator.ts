@@ -23,7 +23,7 @@ import {
   countSeenAmongActive,
 } from './missingDetection.js';
 import { recordItemOutcome, recordItemFailure, recordFilteredEntities, recordPutBackTypes } from './itemOutcome.js';
-import { applyAdmissionSweep, badgeAdmitted, questionPins } from './admissionStep.js';
+import { applyAdmissionSweep, questionPins } from './admissionStep.js';
 import { askVisitQuestions } from './visit/visitQuestions.js';
 import { proposeOpeningTimes } from './timeProposals.js';
 import { refreshWikipediaEditions } from './wikipediaEditions.js';
@@ -360,7 +360,6 @@ export async function orchestrateSync<T>(
     if (sweep.skipReason !== null) {
       console.log(`${logPrefix} Admission sweep skipped: ${sweep.skipReason}`);
     }
-    await badgeAdmitted(config, progress, seenExternalIds, items, sweep.swept, unread);
     await questionPins(config, progress, filtered ?? [], seenExternalIds, sweep, unread, options.askAboutPins === true, fetched.spareTier);
 
     changesRecorded = await recordChangesetOrMark(changes, errorDetails, progress, logPrefix);
@@ -403,7 +402,7 @@ export async function orchestrateSync<T>(
 
     // Stopped before the close, so no progress write lands behind it.
     await progressWriter.close();
-    await updateSyncLog(sourceId, progress.logId, finalStatus, runCounters(
+    await updateSyncLog(progress.logId, finalStatus, runCounters(
       progress, fetchedCount, skipped,
     ), errorDetails.length > 0 ? errorDetails : undefined);
 

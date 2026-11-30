@@ -37,25 +37,7 @@ import {
 import { closeListing, reopenListing } from '../../db/listingWriter.js';
 import type { SourcedDate } from '../../db/placePeriodsWriter.js';
 import type { CheckValue } from '../../db/schema.generated.js';
-import { CLEAR_ICONIC } from '../../services/sync/admission.js';
 import { heldFieldExistsSql, heldPartExistsSql } from './waitingCounts.js';
-
-/**
- * What a verdict on a refusal does to the must-see flag, appended to the
- * verdict's own `UPDATE`.
- *
- * A confirmed refusal drops the flag the way the run's own refusal writes do,
- * and a pinned one has to: the pin that statement writes is what keeps every
- * later run off the row, so whatever the flag holds after it is what it holds
- * for good (#760). A batch confirm pins nothing (ADR-0067) and leaves the row
- * to the next run's sweep. `override` leaves the flag where the refusal put
- * it — an admitted museum without the badge is a legitimate state (ADR-0045
- * decision 5), and what the badge should mean beyond works-first admission is
- * #603's question, not this write's.
- */
-function iconicAfterVerdictSql(admitted: boolean): string {
-  return admitted ? '' : `, ${CLEAR_ICONIC}`;
-}
 
 /**
  * The view a pin answered and the question closed, as a `SET` fragment
@@ -91,7 +73,7 @@ export interface AdmissionAnswer {
 
 /**
  * Write the answer to a refusal on the membership: the verdict, its reason,
- * the pin, the badge and, for an override of an arrival, the publication.
+ * the pin and, for an override of an arrival, the publication.
  *
  * The publication is built as a clause rather than as a `CASE` over a
  * parameter: a parameter used both as the value of a varchar column and as the
@@ -123,7 +105,7 @@ export async function answerAdmissionOnMembership(
             `COALESCE(m.admission_pin_verdict, 'refused')`,
             `CASE WHEN m.admission_pin_verdict IS NULL THEN m.admission_reason ELSE m.admission_pin_reason END`,
           )},
-          updated_at = NOW()${publishSet}${iconicAfterVerdictSql(admitted)}
+          updated_at = NOW()${publishSet}
       WHERE m.id = $1 AND m.experience_id = $5
     `, [
     membershipId, admitted ? 'admitted' : 'refused', reason,
@@ -144,9 +126,8 @@ export interface RuleVerdict {
  * decide once a run asked about it (#1367). The claim on `admission` comes off
  * with the view it answered and any question. A refusal is written with the
  * rule's reason and marked answered, so a run that still refuses it does not
- * ask again, while one whose rule now admits it admits it; the badge is
- * cleared the way a rule's refusal clears it. An admission is written as a run
- * writes one.
+ * ask again, while one whose rule now admits it admits it. An admission is
+ * written as a run writes one.
  */
 export async function releaseAdmissionPin(
   client: PoolClient,
@@ -161,7 +142,7 @@ export async function releaseAdmissionPin(
           curated_fields = m.curated_fields - 'admission',
           admission_answered_at = ${admitted ? 'NULL' : 'NOW()'},
           ${pinViewSql('false', 'NULL', 'NULL')},
-          updated_at = NOW()${iconicAfterVerdictSql(admitted)}
+          updated_at = NOW()
       WHERE m.id = $1 AND m.experience_id = $4
     `, [membershipId, admitted ? 'admitted' : 'refused', admitted ? null : reason, lock.id]);
   // A membership that is not this place's any more writes nothing, and the log
@@ -222,8 +203,7 @@ export async function keepAdmissionPin(
 
 /**
  * A curator's refusal of an arrival on the membership: the verdict, its reason
- * and the pin, the badge cleared the way a rule's refusal clears it (#760).
- * The pin answered an admission (#1367).
+ * and the pin. The pin answered an admission (#1367).
  */
 export async function refuseOnMembership(
   client: PoolClient,
@@ -238,8 +218,7 @@ export async function refuseOnMembership(
           admission_reason = $2,
           curated_fields = $3,
           ${pinViewSql(`$3::jsonb ? 'admission'`, `'admitted'`, 'NULL')},
-          updated_at = NOW(),
-          ${CLEAR_ICONIC}
+          updated_at = NOW()
       WHERE m.id = $1 AND m.experience_id = $4
     `, [membershipId, reason, JSON.stringify(curated), lock.id]);
 }

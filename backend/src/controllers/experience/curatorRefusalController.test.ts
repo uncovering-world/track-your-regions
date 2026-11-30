@@ -131,7 +131,6 @@ describe('refuseArrival', () => {
 
     const membership = client.queries.find(q => q.sql.includes('UPDATE source_records'));
     expect(membership?.sql).toContain("admission = 'refused'");
-    expect(membership?.sql).toContain('is_iconic = CASE');
     expect(membership?.params).toEqual([40, CURATOR_REFUSAL_REASON, JSON.stringify(['admission']), 5]);
     // Nobody passed it: the gate state is left as it is, and both facts are said.
     expect(membership?.sql).not.toContain('curation_state');
@@ -153,10 +152,10 @@ describe('refuseArrival', () => {
   });
 
   it('keeps an earlier pin beside the admission one', async () => {
-    const client = makeClient({ ...ARRIVAL, curated_fields: ['is_iconic'] });
+    const client = makeClient({ ...ARRIVAL, curated_fields: ['type'] });
     await answerRoute(postRefuseArrival, { params: { id: '5' }, user: CURATOR, body: TURNED_AWAY } as never, makeRes() as never);
     const membership = client.queries.find(q => q.sql.includes('UPDATE source_records'));
-    expect(JSON.parse(membership?.params?.[2] as string)).toEqual(['is_iconic', 'admission']);
+    expect(JSON.parse(membership?.params?.[2] as string)).toEqual(['type', 'admission']);
   });
 
   it.each([

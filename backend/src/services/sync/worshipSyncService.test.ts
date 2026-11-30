@@ -335,18 +335,17 @@ describe('what the worship run writes', () => {
       tags: ['worship', 'cathedral'],
       // The reason this membership exists, nameable: the treasure that admitted it.
       admittedFor: { qid: SHRINE, label: 'Shrine of the Three Kings' },
+      tier: 'world',
+      ruleReads: { wikidataClasses: ['Q2977', 'Q16970'], artworkCount: 1, totalArtworkSitelinks: 17 },
     });
     expect(params.metadata).toMatchObject({
       wikidataQid: COLOGNE,
-      wikidataClasses: ['Q2977', 'Q16970'],
       sitelinksCount: 96,
-      artworkCount: 1,
-      totalArtworkSitelinks: 17,
       website: 'https://www.koelner-dom.de/',
       wikipediaUrl: 'https://en.wikipedia.org/wiki/Cologne_Cathedral',
     });
-    // Which door admitted it is the run's own bookkeeping, and `admitted_for`
-    // already says whether a treasure opened one. A metadata key nothing reads
+    // Which door admitted it is the run's own bookkeeping, and the item its
+    // rule admitted it for already says whether a treasure opened one. A metadata key nothing reads
     // is a proposal a curator can be asked about.
     expect(params.metadata).not.toHaveProperty('door');
   });
@@ -488,7 +487,7 @@ describe('what the worship run writes', () => {
 });
 
 describe('what the worship run tells the orchestrator', () => {
-  it('is a ranked source that recomputes its membership and badges what it admits', async () => {
+  it('is a ranked source that recomputes its membership', async () => {
     const config = await configOf();
 
     expect(config.sourceId).toBe(4);
@@ -496,10 +495,6 @@ describe('what the worship run tells the orchestrator', () => {
     expect(config.recomputesMembership).toBe(true);
     // Both doors are the world tier (ADR-0045 decision 5): a place clears the
     // source's own fame line, or holds a treasure that clears it.
-    // The world tier's rows alone carry the badge; a surroundings-tier arrival carries none (ADR-0048).
-    const badges = config.badgesAdmitted as (place: { tier?: 'surroundings' }) => boolean;
-    expect(badges({})).toBe(true);
-    expect(badges({ tier: 'surroundings' })).toBe(false);
     expect(config.getItemName(place())).toBe('Cologne Cathedral');
     expect(config.getItemId(place())).toBe(COLOGNE);
   });

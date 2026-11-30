@@ -8,7 +8,6 @@ import { describe, it, expect } from 'vitest';
 import {
   MEMBERSHIPS,
   admissionPinnedSql,
-  iconicPinnedSql,
   membershipAdmittedSql,
   membershipCandidateSql,
   membershipOfferedSql,
@@ -115,7 +114,6 @@ describe('the curator\'s pins', () => {
     // No COALESCE, unlike the place's pins: the column is NOT NULL DEFAULT '[]',
     // so `?` answers false rather than NULL on a row nobody has curated.
     expect(admissionPinnedSql('m')).toBe("m.curated_fields ? 'admission'");
-    expect(iconicPinnedSql('m')).toBe("m.curated_fields ? 'is_iconic'");
     expect(admissionPinnedSql()).not.toContain('COALESCE');
   });
 });

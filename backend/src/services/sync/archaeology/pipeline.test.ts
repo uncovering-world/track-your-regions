@@ -249,27 +249,13 @@ describe('collectArchaeology', () => {
     expect(treasuresOf(out, 'Q636928')).toEqual(['Q1230882']);
   });
 
-  it('carries how many finds above the line each museum holds, for the badge', async () => {
-    const out = await collect(world());
-
-    // The count the verdict was taken on, kept on the item rather than left to
-    // be worked out again from the treasures and the line: it is what says
-    // whether the museum holds a masterpiece, and the badge is the masterpiece
-    // (ADR-0045 decision 5). Not `treasures.length` — a museum arrives with
-    // everything it holds, however famous.
-    expect(item(out, 'Q6373')?.findsAboveLine).toBe(1);
-    expect(item(out, 'Q636928')?.findsAboveLine).toBe(1);
-    // In the catalogue on its own 35 articles, holding nothing the run knows.
-    expect(item(out, 'Q1429003')?.findsAboveLine).toBe(0);
-  });
-
   it('credits nobody with a find three museums claim, and still lists it on each card', async () => {
     // The holder cap is one answer, and it has to be the same answer down every
     // road. `findJudged` asks `selectTier1`, which sends a unique work claimed
     // by more than two venues to a curator and admits none of them; the Louvre
     // and the British Museum are here by their class and their category anyway,
     // so before the cap bound `credited` too they were admitted below the place
-    // line and badged for a find the same run said admits nobody.
+    // line for a find the same run said admits nobody.
     //
     // And the card is untouched by it, as the art import's is: pieces of one
     // hoard split between three museums are a real thing to go and see in each
@@ -285,16 +271,15 @@ describe('collectArchaeology', () => {
     const out = await collect(w);
 
     for (const qid of ['Q6373', 'Q19675', 'Q1429003']) {
-      expect(item(out, qid)?.findsAboveLine).toBe(0);
       expect(item(out, qid)?.admittedFor).toBeUndefined();
       expect(treasuresOf(out, qid)).toContain('Q48584');
     }
   });
 
-  it('credits both museums with a find the two of them claim', async () => {
+  it('lists a find the two of them claim on both museums', async () => {
     // The other side of the cap: two venues is the most one visit can settle,
     // so the Rosetta Stone at the British Museum and the Louvre is a find of
-    // each, and each is badged for it.
+    // each.
     const w = world();
     w.finds.Q48584.statements = [
       { property: 'P195', venue: 'Q6373' },
@@ -304,19 +289,14 @@ describe('collectArchaeology', () => {
     const out = await collect(w);
 
     for (const qid of ['Q6373', 'Q19675']) {
-      expect(item(out, qid)?.findsAboveLine).toBe(1);
       expect(treasuresOf(out, qid)).toContain('Q48584');
     }
   });
 
-  it('keeps an admitted museum whose find slipped into the band, and badges it for nothing', async () => {
-    // The two questions the finds' line is asked, and they are not the same
-    // question. At 16 articles the Charioteer is below the finds' enter line of
-    // 18 and above their stay line of 15: the door forgives the slip, so Delphi
-    // stays in the catalogue and still names the Charioteer as what admitted
-    // it — and the badge does not, because the treasure writer will leave a
-    // find at 16 unbadged, and a museum marked must-see for a work shown
-    // without the mark is the disagreement ADR-0023 decision 2 forbids.
+  it('keeps an admitted museum whose find slipped into the band', async () => {
+    // At 16 articles the Charioteer is below the finds' enter line of 18 and
+    // above their stay line of 15: the door forgives the slip, so Delphi stays
+    // in the catalogue and still names the Charioteer as what admitted it.
     const w = world();
     w.finds.Q1230882.sitelinks = 16;
 
@@ -325,7 +305,6 @@ describe('collectArchaeology', () => {
     expect(item(out, 'Q636928')).toMatchObject({
       sitelinks: 15,
       admittedFor: { qid: 'Q1230882', label: 'Charioteer of Delphi' },
-      findsAboveLine: 0,
     });
   });
 
@@ -967,18 +946,18 @@ describe('collectArchaeology', () => {
     // Phaistos disc that way at 21 (#896).
     const kept = await collect(held(world()), { admitted: ['Q196982'] });
     expect(item(kept, 'Q196982')).toMatchObject({
-      sitelinks: 20, findsAboveLine: 1, admittedFor: named,
+      sitelinks: 20, admittedFor: named,
     });
 
     // And with the find itself in its own band — 16, below the finds' enter
     // line of 18 and above their stay line of 15 — the admitted museum still
     // names it: the find is read at the hysteretic finds' line, as the door
-    // reads it, and only the badge asks the enter line (`findsAboveLine`).
+    // reads it.
     const slipped = held(world());
     slipped.finds.Q24269542.sitelinks = 16;
     const both = await collect(slipped, { admitted: ['Q196982'] });
     expect(item(both, 'Q196982')).toMatchObject({
-      sitelinks: 20, findsAboveLine: 0, admittedFor: named,
+      sitelinks: 20, admittedFor: named,
     });
   });
 
@@ -992,7 +971,7 @@ describe('collectArchaeology', () => {
     w.finds.Q24269542.sitelinks = 14;
 
     const kept = await collect(w, { admitted: ['Q196982'] });
-    expect(item(kept, 'Q196982')).toMatchObject({ sitelinks: 20, findsAboveLine: 0 });
+    expect(item(kept, 'Q196982')).toMatchObject({ sitelinks: 20 });
     expect(item(kept, 'Q196982')?.admittedFor).toBeUndefined();
   });
 
@@ -1027,10 +1006,6 @@ describe('what an admitted museum holds, read from its own side (#890)', () => {
     // (Q12277) before `city gate` (Q82117), whatever order the answer arrived in.
     expect(gate).toMatchObject({ name: 'Ishtar Gate', treasureType: 'arch', year: -575, foundAt: null });
 
-    // And the badge follows: two finds above the finds' enter line of 18, where
-    // the pool alone left the museum with none — a museum a traveller visits
-    // for the Gate and the Altar is a must-see for them (ADR-0045 decision 5).
-    expect(pergamon?.findsAboveLine).toBe(2);
     // Admitted on its own 61 articles, so it names no find as its reason.
     expect(pergamon?.admittedFor).toBeUndefined();
   });

@@ -4,11 +4,9 @@
  *
  * **Whose.** A field is the place's or one kind's, by what it means (ADR-0153).
  * The place's name, picture, coordinate, outline, Wikidata item and website are
- * the place's whichever kind offers it. A monument's year and makers, the
- * classes a kind's rule read, the counts a run makes of a venue's works and the
+ * the place's whichever kind offers it. A monument's year and makers and the
  * question a run asks a curator are one kind's: Places of worship has nothing
- * to say about Charminar's year, and a count of the works Art Museums placed is
- * not Archaeology's. A kind's field lives on that kind's membership
+ * to say about Charminar's year. A kind's field lives on that kind's membership
  * (`source_records.facts`) and the place's on the place, so two
  * kinds of one place never write over each other. What UNESCO's list says of
  * an inscription is the World Heritage kind's, in tables of its own keyed by
@@ -132,21 +130,11 @@ export const PLACE_FIELDS: Readonly<Record<string, PlaceField>> = {
   'metadata.year': kind('unseen'),
   'metadata.creators': kind('unseen'),
 
-  // What a run computes about its own pass. Never diffed, so never asked about
-  // either way; marked so the mark is total.
-  'metadata.artworkCount': kind('unseen'),
-  'metadata.totalArtworkSitelinks': kind('unseen'),
-  'metadata.wikidataClasses': kind('unseen'),
-  'metadata.wikidataArtwork': kind('unseen'),
-  'metadata.archaeologyNature': kind('unseen'),
-  'metadata.wikipediaCategories': kind('unseen'),
   // The run's question to a curator about the place's admission: Archaeology's
-  // rule, or a readership door (ADR-0056).
+  // rule, or a readership door (ADR-0056). What the kind's rule read and the
+  // tier that admitted the place are no fields of the run's record: they are
+  // kept with its membership (record_rule_reads, source_records.tier, #2650).
   'metadata.admissionNote': kind('unseen'),
-  // The tier that admitted the row where it is not the world's: the
-  // surroundings tier of ADR-0171 (#2178, ADR-0178). Absent on a world-tier
-  // row, which the badge marks.
-  'metadata.tier': kind('unseen'),
 };
 
 /** The local names' prefix: `nameLocal.ko` is marked as `nameLocal`. */

@@ -4,16 +4,16 @@ import { KIND_FACT_KEYS, splitKindFacts, withOwnFacts } from './kindFacts.js';
 describe('a run record split between the place and its membership', () => {
   it('keeps the place\'s own keys on the place and a kind\'s on its membership', () => {
     // A monument's record: the item and the website are the place's whichever
-    // kind offers it; the year, the makers and the classes its rule read are
-    // Monuments & memorials' (ADR-0153).
+    // kind offers it; the year and the makers are Monuments & memorials'
+    // (ADR-0153). What its rule read is no key of the record (`ruleReads.ts`).
     const { place, facts } = splitKindFacts({
       wikidataQid: 'Q215380', website: 'https://example.org', sitelinksCount: 40,
-      year: 1591, creators: ['Muhammad Quli Qutb Shah'], wikidataClasses: ['Q4989906'], wikidataArtwork: false,
+      year: 1591, creators: ['Muhammad Quli Qutb Shah'],
     });
     expect(place).toEqual({ wikidataQid: 'Q215380', website: 'https://example.org', sitelinksCount: 40 });
-    expect(facts).toEqual({
-      year: 1591, creators: ['Muhammad Quli Qutb Shah'], wikidataClasses: ['Q4989906'], wikidataArtwork: false,
-    });
+    expect(facts).toEqual({ year: 1591, creators: ['Muhammad Quli Qutb Shah'] });
+    expect(KIND_FACT_KEYS).not.toEqual(expect.arrayContaining(['wikidataClasses']));
+    expect(KIND_FACT_KEYS).not.toEqual(expect.arrayContaining(['tier']));
   });
 
   it('keeps UNESCO\'s page on the place, and no key of the inscription among a kind\'s facts (#2648)', () => {

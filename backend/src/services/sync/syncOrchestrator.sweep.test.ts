@@ -50,8 +50,6 @@ vi.mock('./admission.js', () => ({
   markRefused: vi.fn().mockResolvedValue([]),
   filePutBackTypes: vi.fn().mockResolvedValue([]),
   restoreAdmission: vi.fn().mockResolvedValue([]),
-  markIconic: vi.fn().mockResolvedValue([]),
-  unmarkIconic: vi.fn().mockResolvedValue([]),
   markNotAdmitted: vi.fn().mockResolvedValue([]),
 }));
 
@@ -70,8 +68,8 @@ import {
   missingDetectionSkipReason, flagMissingExperiences, countSeenAmongActive,
 } from './missingDetection.js';
 import {
-  admissionSweepSkipReason, countAdmitted, markRefused, restoreAdmission, markIconic,
-  unmarkIconic, markNotAdmitted,
+  admissionSweepSkipReason, countAdmitted, markRefused, restoreAdmission,
+  markNotAdmitted,
 } from './admission.js';
 import {
   TEST_SOURCE_ID, processed, makeConfig, resetOrchestratorMocks, restoreOrchestratorTimers,
@@ -94,8 +92,7 @@ describe('orchestrateSync changeset recording', () => {
 
     // A collection answering a museum query is the filter working, not the run
     // breaking — status stays clean and the count lands in its own column
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, 42, 'success',
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'success',
       expect.objectContaining({ filtered: 1, errors: 0 }),
       undefined,
     );
@@ -159,27 +156,22 @@ describe('orchestrateSync changeset recording', () => {
     expect(recorded[0]).toMatchObject({ changeType: 'filtered', experienceId: 6205 });
   });
 
-  it('does not sweep, restore or badge for a source that fetches a published list', async () => {
+  it('does not sweep or restore for a source that fetches a published list', async () => {
     await orchestrateSync(makeConfig(), 1);
 
     expect(countAdmitted).not.toHaveBeenCalled();
     expect(restoreAdmission).not.toHaveBeenCalled();
-    expect(markIconic).not.toHaveBeenCalled();
     expect(markNotAdmitted).not.toHaveBeenCalled();
   });
 
-  it('lets a run that both filters and admits a venue end with it admitted, and badged', async () => {
-    // The orderings that carry weight. A venue can be named in the filtered
+  it('lets a run that both filters and admits a venue end with it admitted', async () => {
+    // The ordering that carries weight. A venue can be named in the filtered
     // list and still be one the run admits — a fold cycle produces exactly
     // that — and the run's own admission has to be the answer that
-    // stands, or the row ends the run hidden until the next one. And the badge
-    // is written where admission is a settled answer (#760): after the whole
-    // admission step, so a refusal this run lifted is admitted by the time it
-    // is asked and one a curator confirmed is not.
+    // stands, or the row ends the run hidden until the next one.
     const order: string[] = [];
     for (const [name, fn] of [
-      ['refuse', markRefused], ['restore', restoreAdmission],
-      ['sweep', markNotAdmitted], ['badge', markIconic],
+      ['refuse', markRefused], ['restore', restoreAdmission], ['sweep', markNotAdmitted],
     ] as const) {
       (fn as ReturnType<typeof vi.fn>).mockImplementation(async () => {
         order.push(name);
@@ -189,7 +181,6 @@ describe('orchestrateSync changeset recording', () => {
 
     await orchestrateSync(makeConfig({
       recomputesMembership: true,
-      badgesAdmitted: true,
       fetchItems: vi.fn().mockResolvedValue({
         items: [{ id: '1', name: 'Item 1' }],
         fetchedCount: 1,
@@ -197,117 +188,29 @@ describe('orchestrateSync changeset recording', () => {
       }),
     }), 1);
 
-    expect(order).toEqual(['refuse', 'restore', 'sweep', 'badge']);
-    // And restore and the badge are asked about the very id that was refused.
+    expect(order).toEqual(['refuse', 'restore', 'sweep']);
+    // And restore is asked about the very id that was refused.
     expect(restoreAdmission).toHaveBeenCalledWith(TEST_SOURCE_ID, ['1'], false);
-    expect(markIconic).toHaveBeenCalledWith(TEST_SOURCE_ID, ['1'], false);
   });
 
-  it('badges only the admitted rows a predicate passes, where belonging is not the badge', async () => {
-    // A kind whose world tier has a door that is not a masterpiece — archaeology
-    // admits a museum for what it is as well as for the famous find it holds
-    // (ADR-0058 decision 2) — badges the masterpiece only (ADR-0045 decision 5).
-    // The question is asked of the item the collector judged, because the row on
-    // disk does not carry the answer.
-    await orchestrateSync(makeConfig({
-      recomputesMembership: true,
-      badgesAdmitted: (item) => item.id === '2',
-    }), 1);
-
-    // Every id is still swept against, and only the one that passed is badged:
-    // an unbadged row is in the kind in full standing.
-    expect(markNotAdmitted).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, ['1', '2'], expect.any(String), false, undefined,
-    );
-    expect(markIconic).toHaveBeenCalledWith(TEST_SOURCE_ID, ['2'], false);
-  });
-
-  it('takes the badge back off an admitted row the predicate stopped passing', async () => {
-    // The other half of a predicate badge. An archaeology museum whose last
-    // famous find fell below the finds' line stays in the catalogue for what it
-    // is, and must stop wearing a must-see badge for a find it is no longer
-    // credited with. Nothing else reaches it: `CLEAR_ICONIC` fires when a row
-    // leaves the kind, and this row does not leave.
-    await orchestrateSync(makeConfig({
-      recomputesMembership: true,
-      badgesAdmitted: (item) => item.id === '2',
-    }), 1);
-
-    // Off the very list `markIconic` was handed, so the two statements cannot
-    // disagree about who is badged. The curator's pin on the badge is the
-    // clear's own guard (`unmarkIconic`).
-    expect(unmarkIconic).toHaveBeenCalledWith(TEST_SOURCE_ID, ['2'], false);
-  });
-
-  it('issues no clear where belonging is the badge, having nothing to take back', async () => {
-    // `badgesAdmitted: true` hands every admitted row to `markIconic`, so the
-    // leftover set is empty by construction and a statement would be a write
-    // that can only ever match nothing.
-    await orchestrateSync(makeConfig({ recomputesMembership: true, badgesAdmitted: true }), 1);
-
-    expect(markIconic).toHaveBeenCalledWith(TEST_SOURCE_ID, ['1', '2'], false);
-    expect(unmarkIconic).not.toHaveBeenCalled();
-  });
-
-  it('sweeps against the ids the run actually saw, and badges nothing without the flag', async () => {
+  it('sweeps against the ids the run actually saw', async () => {
     await orchestrateSync(makeConfig({ recomputesMembership: true }), 1);
 
     expect(markNotAdmitted).toHaveBeenCalledWith(
       TEST_SOURCE_ID, ['1', '2'], expect.any(String), false, undefined,
     );
-    // Recomputing membership buys the sweep, not the badge: that is a property
-    // of the source's admission rule (`badgesAdmitted`), declared on its own.
-    expect(markIconic).not.toHaveBeenCalled();
-    expect(unmarkIconic).not.toHaveBeenCalled();
   });
 
   it('still restores, but does not sweep, when a guard refuses', async () => {
     (admissionSweepSkipReason as ReturnType<typeof vi.fn>).mockReturnValue('run had 3 errors');
 
-    await orchestrateSync(makeConfig({ recomputesMembership: true, badgesAdmitted: true }), 1);
+    await orchestrateSync(makeConfig({ recomputesMembership: true }), 1);
 
     // Restoring is safe on any run: it can only widen what a reader sees.
     // Sweeping on a broken run empties a catalogue.
     expect(restoreAdmission).toHaveBeenCalled();
     expect(markNotAdmitted).not.toHaveBeenCalled();
-    // And badging is a statement about rows the run did admit, whatever the
-    // guard says about sweeping the rest.
-    expect(markIconic).toHaveBeenCalledWith(TEST_SOURCE_ID, ['1', '2'], false);
   });
-
-  it('takes no badge back on a run whose sweep a guard refused', async () => {
-    // The clear speaks about every admitted row the run did *not* name, which is
-    // the set the sweep just declined to touch. Sent anyway, one broken SPARQL
-    // day would strip the must-see badge off every archaeology museum the run
-    // failed to reach — the sweep's guard honoured in the admission column and
-    // broken in the badge one.
-    (admissionSweepSkipReason as ReturnType<typeof vi.fn>).mockReturnValue('run had 3 errors');
-
-    await orchestrateSync(makeConfig({
-      recomputesMembership: true,
-      badgesAdmitted: (item) => item.id === '2',
-    }), 1);
-
-    expect(markNotAdmitted).not.toHaveBeenCalled();
-    expect(markIconic).toHaveBeenCalledWith(TEST_SOURCE_ID, ['2'], false);
-    expect(unmarkIconic).not.toHaveBeenCalled();
-  });
-
-  it('takes no badge back for a source that sweeps nothing at all', async () => {
-    // No skip reason and no sweep either: a source that publishes a list rather
-    // than recomputing its membership never decides the rows it did not name, so
-    // "the reason is null" is not "the sweep ran" and the clear must not read it
-    // as one (`SweepOutcome`).
-    await orchestrateSync(makeConfig({
-      recomputesMembership: false,
-      badgesAdmitted: (item) => item.id === '2',
-    }), 1);
-
-    expect(markNotAdmitted).not.toHaveBeenCalled();
-    expect(markIconic).toHaveBeenCalledWith(TEST_SOURCE_ID, ['2'], false);
-    expect(unmarkIconic).not.toHaveBeenCalled();
-  });
-
 
   it('counts a swept row as filtered and records it against the row', async () => {
     (markNotAdmitted as ReturnType<typeof vi.fn>).mockResolvedValue([
@@ -319,8 +222,7 @@ describe('orchestrateSync changeset recording', () => {
     const recorded = (recordSyncChanges as ReturnType<typeof vi.fn>).mock.calls[0][0];
     const swept = recorded.find((c: { externalId: string }) => c.externalId === 'Q55685908');
     expect(swept).toMatchObject({ changeType: 'filtered', experienceId: 6288 });
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, 42, 'success', expect.objectContaining({ filtered: 1 }), undefined,
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'success', expect.objectContaining({ filtered: 1 }), undefined,
     );
   });
 
@@ -423,16 +325,15 @@ describe('orchestrateSync changeset recording', () => {
     expect(writePinQuestions).toHaveBeenCalledWith([], [], expect.anything(), false);
   });
 
-  it('keeps the badge on, and the pin question about, a row it could not read (#1462)', async () => {
-    // The badge's clear and the pin's view read `swept` as "the run decided every
-    // row it did not name"; a row the run could not read was not decided.
+  it('keeps the pin question about a row it could not read (#1462)', async () => {
+    // The pin's view reads `swept` as "the run decided every row it did not
+    // name"; a row the run could not read was not decided.
     vi.mocked(pinnedRows).mockResolvedValueOnce([{
       id: 9, externalId: 'Q9', name: 'A dig newer than the dump', membershipId: 90,
       answer: 'admitted', answeredVerdict: 'admitted', answeredReason: null, question: null,
     }]);
     await orchestrateSync(makeConfig({
       recomputesMembership: true,
-      badgesAdmitted: (item) => item.id === '2',
       fetchItems: vi.fn().mockResolvedValue({
         items: [{ id: '1', name: 'Item 1' }, { id: '2', name: 'Item 2' }],
         fetchedCount: 2,
@@ -440,7 +341,6 @@ describe('orchestrateSync changeset recording', () => {
       }),
     }), 1);
 
-    expect(unmarkIconic).toHaveBeenCalledWith(TEST_SOURCE_ID, ['2', 'Q9'], false);
     // Neither asked again nor settled: the run has no view of it.
     expect(writePinQuestions).toHaveBeenCalledWith([], [], expect.anything(), false);
   });
@@ -468,8 +368,7 @@ describe('orchestrateSync changeset recording', () => {
 
     await orchestrateSync(makeConfig(), 1);
 
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, 42, 'success',
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'success',
       expect.objectContaining({ missing: 1 }),
       undefined,
     );
@@ -481,8 +380,7 @@ describe('orchestrateSync changeset recording', () => {
     await orchestrateSync(makeConfig(), 1);
 
     expect(flagMissingExperiences).not.toHaveBeenCalled();
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, 42, 'success',
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'success',
       expect.objectContaining({ detectionSkippedReason: 'source is ranked' }),
       undefined,
     );

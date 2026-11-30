@@ -18,10 +18,10 @@ import { changedKeys } from './objectDiff';
 
 describe('changedKeys', () => {
   /**
-   * The Louvre's metadata, as museum run 64 found it. `admittedFor` lived in
-   * `metadata` when that run wrote it; #822 moved it onto the membership
-   * (`admitted_for`), and the util under test is key-agnostic — the fixture is
-   * the run's record, not the current shape.
+   * The Louvre's metadata, as museum run 64 found it. `admittedFor` and the
+   * counters lived in `metadata` when that run wrote it; they are kept with the
+   * membership now (#822, #2650), and the util under test is key-agnostic —
+   * the fixture is the run's record, not the current shape.
    */
   const louvre = {
     website: 'https://www.louvre.fr/zh-hans',
