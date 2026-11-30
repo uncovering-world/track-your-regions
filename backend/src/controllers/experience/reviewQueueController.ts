@@ -16,7 +16,7 @@ import { queueItemOf, type QueueRow } from './reviewQueueItem.js';
 import type { QueryResult } from 'pg';
 import { pool } from '../../db/index.js';
 import {
-  KINDS, MEMBERSHIPS, admissionAnsweredSql, keptAsFormerSql, placeSourceIdsSql, rowKindJoinSql,
+  KINDS, MEMBERSHIPS, admissionAnsweredSql, listKeptOutsideSql, placeSourceIdsSql, rowKindJoinSql,
 } from '../../db/membership.js';
 import type { reviewQueueMapQuerySchema, reviewQueueQuerySchema } from '../../types/index.js';
 import { CURATOR_SCOPED_REGIONS_CTE, curatorPlaceScopeExists } from '../../middleware/auth.js';
@@ -321,8 +321,8 @@ export async function getReviewQueue(
     const kinds = await pool.query(`${CURATOR_SCOPED_REGIONS_CTE}
     SELECT e.id, m.external_id, e.name, m.id AS membership_id, m.kind_id, kd.name AS kind_name, m.type AS kind_type,
            m.source_membership, e.gone, m.missing_since, ${seenInSql()} AS seen_in,
-           ${keptAsFormerSql('m')} AS kept_as_former, ${objectContextSelectSql()},
-           CASE WHEN ${keptAsFormerSql('m')} THEN m.external_id END AS kept_listing_site,
+           ${listKeptOutsideSql('m')} AS list_kept_outside, ${objectContextSelectSql()},
+           CASE WHEN ${listKeptOutsideSql('m')} THEN m.external_id END AS kept_listing_site,
            'missing' AS kind, NULL::jsonb AS proposed
     FROM experiences e
     JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id

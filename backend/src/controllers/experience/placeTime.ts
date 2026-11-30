@@ -1,0 +1,63 @@
+/**
+ * A place's time as its card reads it (#2649, mock V2, ADR-0217): the
+ * periods in which it stood and was used, and its standing in each kind it is
+ * offered in. The card writes them as its dates line, "Built in 1883.
+ * Destroyed on 5 December 1931. Rebuilt on 19 August 2000.", and shows nothing
+ * where a place holds no period. Closures and occurrences are a curator's
+ * entries the card does not print.
+ */
+
+import { KINDS, MEMBERSHIPS, membershipOfferedSql } from '../../db/membership.js';
+import { stoodPeriodSql } from '../../db/readerPredicates.js';
+import type { PlaceTime } from '../../api/responses/experiences.js';
+
+/** One period as `json`, over the `place_periods` alias `p`: its ends to their precision, and how it ended. */
+function periodJsonSql(p: string): string {
+  const end = (side: 'from' | 'until') => `CASE WHEN ${p}.${side}_year IS NULL THEN NULL ELSE json_build_object(
+      'year', ${p}.${side}_year, 'month', ${p}.${side}_month, 'day', ${p}.${side}_day,
+      'span', ${p}.${side}_span, 'circa', ${p}.${side}_circa) END`;
+  return `json_build_object('from', ${end('from')}, 'ended', ${p}.ended, 'until', ${end('until')}, 'ending', ${p}.ending)`;
+}
+
+/**
+ * The place's time as one `json` value: its own standing periods (`stood`), its
+ * uses (`used`), and per kind it is offered in, the periods its standing in
+ * that kind holds (`kinds`), each list in time order. `place` is the
+ * `experiences` alias.
+ */
+export function placeTimeSql(place = 'e'): string {
+  const own = (says: string) => `COALESCE((SELECT json_agg(${periodJsonSql('tp')} ORDER BY tp.ordinal)
+             FROM place_periods tp WHERE tp.experience_id = ${place}.id AND tp.kind_id IS NULL AND ${says}), '[]'::json)`;
+  return `json_build_object(
+      'stood', ${own(stoodPeriodSql('tp'))},
+      'used', ${own("tp.says = 'used'")},
+      'kinds', COALESCE((SELECT json_agg(json_build_object('kind_id', tm.kind_id, 'periods', kinds.periods)
+                                         ORDER BY tk.display_priority, tm.kind_id)
+                  FROM ${MEMBERSHIPS} tm
+                  JOIN ${KINDS} tk ON tk.id = tm.kind_id
+                  CROSS JOIN LATERAL (SELECT json_agg(${periodJsonSql('kp')} ORDER BY kp.ordinal) AS periods
+                                        FROM place_periods kp
+                                       WHERE kp.experience_id = ${place}.id AND kp.kind_id = tm.kind_id
+                                         AND ${stoodPeriodSql('kp')}) kinds
+                 WHERE tm.experience_id = ${place}.id AND ${membershipOfferedSql('tm')} AND kinds.periods IS NOT NULL),
+                '[]'::json))`;
+}
+
+type Stored = PlaceTime['stood'][number];
+
+/** One stored period, key by key: stored JSON reaches a reader only through the keys its schema names. */
+function periodOf(period: Stored): Stored {
+  const day = (end: Stored['from']) => (end
+    ? { year: end.year, month: end.month, day: end.day, span: end.span, circa: end.circa }
+    : null);
+  return { from: day(period.from), ended: period.ended, until: day(period.until), ending: period.ending };
+}
+
+/** The place's time as `placeTimeSql` builds it, in the answer's shape. */
+export function placeTimeOf(time: PlaceTime | null): PlaceTime {
+  return {
+    stood: (time?.stood ?? []).map(periodOf),
+    used: (time?.used ?? []).map(periodOf),
+    kinds: (time?.kinds ?? []).map(kind => ({ kind_id: kind.kind_id, periods: kind.periods.map(periodOf) })),
+  };
+}

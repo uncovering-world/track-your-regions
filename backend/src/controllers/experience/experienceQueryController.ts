@@ -12,28 +12,29 @@ import type {
 import { pool } from '../../db/index.js';
 import type { ExperienceKindsRow } from '../../db/schema.generated.js';
 import {
-  hideLostSql,
   readableByIdSql,
   placeOrPartOfferedSql,
   lifecycleSelectSql,
   readerPositionSql,
   readerRegionMembershipSql,
 } from '../../db/readerPredicates.js';
-import { includeLost } from './includeLost.js';
 import {
-  descriptionAdaptedSql, descriptionSourceSql, KINDS, MEMBERSHIPS, placeKindsSql, placeOfferedSql, placeShownSql,
-  rowKindJoinSql, rowKindSelectSql,
+  descriptionAdaptedSql, descriptionSourceSql, KINDS, MEMBERSHIPS, noLongerSql, placeKindsSql, placeListedTodaySql,
+  placeNoLongerSql, placeOfferedSql, placeShownSql, rowKindJoinSql, rowKindSelectSql,
 } from '../../db/membership.js';
 import { wholeOfSql } from '../../db/placePoints.js';
 import { inscribedYearSql } from '../../db/inscription.js';
 import { countedMembershipSql, countedMembershipsSql, kindCountSql } from './experienceCounts.js';
 import { buildRegionQueries } from './experienceRegionQuery.js';
+import { noLongerMarkSql, noLongerQuery } from './noLongerSection.js';
+import { placeTimeSql } from './placeTime.js';
 import { regionTailCountsQuery } from './experienceTailQuery.js';
 import { maySeeUnreadExperience } from './experienceScope.js';
 import { readerRegionsJsonSql } from './readerRegions.js';
 import { withDangerFields } from './experienceDanger.js';
 import {
-  experienceDetailOf, experienceOf, searchResultOf, type ExperienceDetailRow, type ExperienceListRow, type SearchRow,
+  experienceDetailOf, experienceOf, noLongerOf, searchResultOf,
+  type ExperienceDetailRow, type ExperienceListRow, type NoLongerRow, type SearchRow,
 } from './experienceAnswerRows.js';
 import { checkCuratorScope } from '../../middleware/auth.js';
 import { notFound } from '../../middleware/errorHandler.js';
@@ -172,6 +173,8 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       ${showsOwnPointSql('e.id')} AS has_own_point,
       -- The N of its "k of N": its offered leaves, null on a place with none (ADR-0206).
       ${leafCountSql('e.id')} AS leaf_count,
+      -- Its dates, as the card's dates line writes them (#2649).
+      ${placeTimeSql('e')} AS time,
       CASE WHEN pw.id IS NOT NULL THEN
         (SELECT min(own.id) FROM experience_locations own WHERE own.experience_id = e.id) END AS part_of_point_id,
       -- Every kind the place is offered in, none the primary one (#1245).
@@ -256,8 +259,9 @@ export async function getExperiencesByRegion(
 
   const curateAs = userRole === 'admin' || userRole === 'curator' ? userRole : undefined;
   const { query, countQuery, params } = buildRegionQueries({
-    regionId, includeChildren, showRejected, includeLostRows: includeLost(q), limit, offset, userId, curateAs,
+    regionId, includeChildren, showRejected, limit, offset, userId, curateAs,
   });
+  const section = noLongerQuery({ regionId, includeChildren, userId, curateAs });
 
   const result = await pool.query(query, params);
   // Counted rather than measured: `result.rows.length` is the size of the
@@ -272,10 +276,13 @@ export async function getExperiencesByRegion(
   // The server cannot tell those apart, because the difference is intent rather
   // than response shape.
   // Beside it, what the list leaves out of a crowded city, by kind and type
-  // (ADR-0172): the counts the list offers its tail by.
-  const [countResult, tailCounts] = await Promise.all([
+  // (ADR-0172): the counts the list offers its tail by; and each kind's
+  // section of what is no longer there or no longer listed (ADR-0217
+  // decision 7), which neither the list nor its count holds.
+  const [countResult, tailCounts, noLonger] = await Promise.all([
     pool.query(countQuery, [regionId]),
     pool.query<{ kind_id: number; type: string | null; count: number }>(regionTailCountsQuery(includeChildren), [regionId]),
+    pool.query(section.query, section.params),
   ]);
 
   // Get region info
@@ -294,13 +301,7 @@ export async function getExperiencesByRegion(
     // The driver's rows, read as the columns `buildRegionQueries` selects.
     experiences: result.rows.map(row => experienceOf(withDangerFields(row) as ExperienceListRow)),
     total: countResult.rows[0].total,
-    // How many this region holds that no longer exist *and is not showing*.
-    // Zero for almost every region, which is the point: the page offers the
-    // "show them" affordance only where there is something behind it, rather
-    // than a permanent control for a rare state. Zero also once they are being
-    // shown — nothing is hidden then, and a field that still counted them
-    // would have the page offering to reveal what is already on screen.
-    lostHidden: includeLost(q) ? 0 : countResult.rows[0].lost_hidden,
+    noLonger: noLonger.rows.map(row => noLongerOf(withDangerFields(row) as NoLongerRow)),
     crowdedOut: tailCounts.rows.map(row => ({ kindId: row.kind_id, type: row.type, count: row.count })),
     limit,
     offset,
@@ -329,8 +330,6 @@ export async function listKinds(): Promise<ExperienceKinds> {
       -- art museums where the catalogue offers 101 — the 27 rows the kind's
       -- own rule turned down (#503).
       --
-      -- Unconditional rather than includeLost-aware: this number labels a
-      -- kind, not a page, and no caller passes that parameter here.
       ${kindCountSql('k.id')} as experience_count
     FROM ${KINDS} k
     WHERE EXISTS (SELECT 1 FROM experience_sources s WHERE s.kind_id = k.id AND s.is_active = true)
@@ -388,7 +387,15 @@ export async function searchExperiences(
         similarity(e.name, $1) as relevance,
         -- In a crowded city's tail (ADR-0172): found, never counted, so the
         -- answer says so rather than leading to a list that does not hold it.
-        NOT ${placeShownSql('e')} AS in_tail,
+        ${placeListedTodaySql('e')} AND NOT ${placeShownSql('e')} AS in_tail,
+        -- Found only in a kind's section (ADR-0217 decision 7): which kind's,
+        -- and what ended, so the answer is marked as the section marks it.
+        CASE WHEN NOT ${placeListedTodaySql('e')} THEN
+          (SELECT ${noLongerMarkSql('nm', 'e')}::jsonb || jsonb_build_object('kind_id', nm.kind_id, 'kind_name', nk.name)
+             FROM ${MEMBERSHIPS} nm JOIN ${KINDS} nk ON nk.id = nm.kind_id
+            WHERE nm.experience_id = e.id AND ${noLongerSql('nm')}
+            ORDER BY nk.display_priority, nk.id LIMIT 1)
+        END AS no_longer,
         -- Named rather than repeated: the order is stated twice — once here,
         -- once outside, since a join does not carry a CTE's order — and two
         -- spellings of one rule are two things to keep in step.
@@ -396,11 +403,11 @@ export async function searchExperiences(
       FROM experiences e
       ${rowKindJoinSql('e', 'em', 'ek')}
       -- The two name matches are alternatives to each other, not to the
-      -- lifecycle filter: without the brackets, OR would re-admit every lost
-      -- object whose name happens to match by trigram.
+      -- lifecycle filter: without the brackets, OR would re-admit every
+      -- object whose name happens to match by trigram. Today's catalogue, and
+      -- what a kind's section holds, marked.
       WHERE (e.name ILIKE $2 OR e.name % $1)
-        AND ${hideLostSql()}
-        AND ${placeOfferedSql()}
+        AND (${placeListedTodaySql()} OR ${placeNoLongerSql()})
       -- A name that contains the query outranks one the trigram index merely
       -- thought similar; name_contains is never null, so DESC puts those
       -- first exactly as the CASE it replaces did.
@@ -429,6 +436,7 @@ export async function searchExperiences(
       m.focus,
       m.relevance,
       m.in_tail,
+      m.no_longer,
       -- Where this object can be opened. Published world views only: an
       -- unpublished one is not a place to send a reader, and this route carries
       -- no session, so "visible" can mean nothing else here. The list is the

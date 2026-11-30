@@ -286,7 +286,7 @@ export const experienceSearchQuerySchema = z.object({
  * `detail` is named rather than inferred: the handler receives
  * what Zod parsed, which strips whatever it does not name, so a
  * parameter missing here is a parameter the handler never sees — which is the
- * note `experiencesByRegionQuerySchema` below carries for `includeLost`, and
+ * mistake a parameter of `experiencesByRegionQuerySchema` once made, and
  * the same mistake would silently pin this endpoint to its overview tier.
  */
 export const worldPointsQuerySchema = z.object({
@@ -305,11 +305,6 @@ export const worldPointsQuerySchema = z.object({
 
 export const experiencesByRegionQuerySchema = z.object({
   includeChildren: booleanStringSchema.default('true'),
-  // Without this the parameter never reaches the handler, which receives the
-  // parsed object, and Zod strips what it does not name — so the whole "show
-  // what no longer exists" path would be dead over HTTP while passing every
-  // test that calls the handler directly.
-  includeLost: booleanStringSchema,
   // The whole region, at most: neither surface that reads a region paginates,
   // so a ceiling below the largest region truncated the list instead of paging
   // it — and because the rows are ordered by name, the loss was a tail of the
@@ -341,9 +336,8 @@ export const experiencePictureQuerySchema = z.object({
 });
 
 export const regionLocationsQuerySchema = z.object({
+  // Follows the list: markers for the rows it is showing and its sections'.
   includeChildren: booleanStringSchema.default('true'),
-  // Follows the list: markers for the rows it is showing.
-  includeLost: booleanStringSchema,
 });
 
 // Curation schemas: the region acts and the reasons are `curatorActSchemas.ts`'s.

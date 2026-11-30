@@ -222,13 +222,43 @@ export function membershipCrowdedSql(alias = 'm'): string {
 }
 
 /**
- * Offered, standing in its kind today and not crowded out: a membership a
- * list, the map and a count hold. A crowded-out one is still offered, so
+ * The membership's source lists it today (ADR-0217 decision 4): its listing
+ * periods say so, from which the schema derives `source_membership`. Liverpool
+ * – Maritime Mercantile City is not listed in World Heritage Sites since
+ * 21 July 2021, while the place stands. `alias` is the membership alias.
+ */
+export function membershipListedSql(alias = 'm'): string {
+  return `${alias}.source_membership = 'present'`;
+}
+
+/**
+ * Offered, standing in its kind today, listed and not crowded out: a
+ * membership a list, the map and a count hold, today's catalogue (ADR-0217
+ * decision 6: stands and is listed). A crowded-out one is still offered, so
  * search finds it and its card opens, but it is never counted (the
- * maintainer, 2026-11-01); one whose standing in the kind ended likewise.
+ * maintainer, 2026-11-01); one whose standing in the kind ended, or that is
+ * no longer listed, is in its kind's section (`noLongerSql`) or in none.
  */
 export function membershipShownSql(alias = 'm'): string {
-  return `${membershipOfferedSql(alias)} AND ${alias}.stands_today AND NOT ${membershipCrowdedSql(alias)}`;
+  return `${membershipOfferedSql(alias)} AND ${alias}.stands_today AND ${membershipListedSql(alias)}`
+    + ` AND NOT ${membershipCrowdedSql(alias)}`;
+}
+
+/**
+ * The membership is in its kind's section of what is no longer there or no
+ * longer listed (ADR-0217 decision 7): offered, and either gone in the kind —
+ * its place is gone (Nelson's Pillar), or its own standing in the kind ended
+ * (the Rodin Gallery as an art museum, 31 August 2016) — or no longer listed
+ * on a list kept outside the catalogue (Liverpool on the World Heritage List).
+ * A membership whose listing the catalogue ended by its kind's own rule is in
+ * no section (ADR-0224 decision 1): it is neither listed nor on a list kept
+ * outside. A refused one is not offered, and is in none either (Burgess
+ * Shale). `alias` is the membership alias.
+ */
+export function noLongerSql(alias = 'm'): string {
+  return `${membershipOfferedSql(alias)}
+      AND (${alias}.gone OR NOT ${membershipListedSql(alias)})
+      AND (${membershipListedSql(alias)} OR ${listKeptOutsideSql(alias)})`;
 }
 
 function someMembershipSql(experienceAlias: string, predicate: (alias: string) => string): string {
@@ -272,19 +302,47 @@ export function placeOfferedSql(alias = 'e'): string {
 }
 
 /**
- * Some membership of the place is offered, stands in its kind and is not
- * crowded out (`membershipShownSql`): the place is in a region's list, on the
- * map and in the counts: `placeOfferedSql` less the tail of a crowded city
- * (ADR-0172, #2201) and less what no longer stands, so a count is of what is
- * shown and a parent's count stays the sum of its children's. A church crowded
- * out of Rome's places of worship and offered as a tower is shown as a tower.
- * Search, the card and a traveller's claims keep `placeOfferedSql`: a
- * crowded-out place is found and can be marked visited, and is never counted
- * (the maintainer, 2026-11-01). `alias` is the `experiences` alias.
+ * The place stands today, and some membership of it is offered, stands in its
+ * kind, is listed and is not crowded out (`membershipShownSql`): the place is
+ * in a region's list, on the map and in the counts: `placeOfferedSql` less the
+ * tail of a crowded city (ADR-0172, #2201) and less what no longer stands or
+ * is no longer listed, so a count is of what is shown and a parent's count
+ * stays the sum of its children's. A church crowded out of Rome's places of
+ * worship and offered as a tower is shown as a tower. Search, the card and a
+ * traveller's claims keep `placeOfferedSql`: a crowded-out place is found and
+ * can be marked visited, and is never counted (the maintainer, 2026-11-01).
+ *
+ * A membership stands only where its place does (`refresh_standing()`), so
+ * the place's own `stands_today` restates what the memberships say. It is
+ * asked on the place's column all the same: a region's list then starts from
+ * the region's rows and drops a gone place before it asks its memberships,
+ * where a predicate held only inside the subquery left the planner to scan
+ * every place. Parenthesised, so `NOT` before it negates the whole.
+ * `alias` is the `experiences` alias.
  */
 export function placeShownSql(alias = 'e'): string {
+  const memberships = someMembershipSql(alias, inner =>
+    `${membershipAdmittedSql(inner)} AND ${membershipVisibleSql(inner)} AND ${inner}.stands_today`
+    + ` AND ${membershipListedSql(inner)} AND NOT ${membershipCrowdedSql(inner)}`);
+  return `(${alias}.stands_today AND ${memberships})`;
+}
+
+/** Some membership of the place is in its kind's section (`noLongerSql`). `alias` is the `experiences` alias. */
+export function placeNoLongerSql(alias = 'e'): string {
+  return someMembershipSql(alias, noLongerSql);
+}
+
+/**
+ * Some membership of the place is offered, stands in its kind and is listed,
+ * crowded out or not: the place is on today's catalogue. Search finds such a
+ * place, and a place in a kind's section (`placeNoLongerSql`), which it marks;
+ * a place whose every membership the catalogue's own rule stopped listing it
+ * does not find, as no list holds it (ADR-0224 decision 1). `alias` is the
+ * `experiences` alias.
+ */
+export function placeListedTodaySql(alias = 'e'): string {
   return someMembershipSql(alias, inner =>
-    `${membershipAdmittedSql(inner)} AND ${membershipVisibleSql(inner)} AND ${inner}.stands_today AND NOT ${membershipCrowdedSql(inner)}`);
+    `${membershipAdmittedSql(inner)} AND ${membershipVisibleSql(inner)} AND ${inner}.stands_today AND ${membershipListedSql(inner)}`);
 }
 
 /**
@@ -388,15 +446,16 @@ export function membershipToAnswerSql(
 
 /**
  * Whether the membership `alias` is of a kind whose list is kept outside the
- * catalogue, which keeps a place its source stopped listing, marked former,
- * rather than letting it go (#1264, ADR-0217 decision 4): a site UNESCO
- * delisted is still a former World Heritage Site — Dresden's Elbe Valley,
- * delisted in 2009, is worth knowing as one — while a place Wikidata no longer
- * classes as archaeology is simply not archaeology any more. The kind says so
- * itself (`experience_kinds.list_kept_outside`). Read wherever a curator's "no
- * longer this kind" is written or offered, so the card's button and the write agree.
+ * catalogue (`experience_kinds.list_kept_outside`, ADR-0217 decision 4): World
+ * Heritage, whose list UNESCO keeps. Such a list dates its listings, and a
+ * place that left it is in the section of what is no longer listed (decision
+ * 7): Liverpool, delisted on 21 July 2021, under "No longer listed" in the
+ * United Kingdom's World Heritage Sites. A membership of a kind the catalogue
+ * fills by its own rule leaves its list in no section when it is no longer
+ * listed (ADR-0224 decision 1). Read where a reader, or the card that asks a
+ * curator about it, says which of the two it is.
  */
-export function keptAsFormerSql(alias = 'm'): string {
+export function listKeptOutsideSql(alias = 'm'): string {
   // Uncorrelated, so the planner reads the kinds once per statement (a hashed
   // subplan), not once per membership row of a page.
   return `${alias}.kind_id IN (SELECT id FROM experience_kinds WHERE list_kept_outside)`;
@@ -547,10 +606,8 @@ export function rowKindSelectSql(membership = 'm', kind = 'k'): string {
  * `shownOnly` leaves out a kind that crowds the place out of a crowded city
  * (`membershipShownSql`, ADR-0172), for a list or a map that groups by kind:
  * the church crowded out of Rome's places of worship and offered as a tower
- * is in the towers' group alone. The card and search name every kind. A place
- * that does not stand today has no standing membership, and is in a list only
- * where a reader asked to see what is gone (`experienceShownWithGoneSql`): its
- * shown kinds are then the kinds that offer it, so it is grouped where it stood.
+ * is in the towers' group alone. The card and search name every kind, and so
+ * does a row of a kind's section, whose place may be shown in no kind.
  *
  * `withFame` adds each kind's `fame`, the membership's blended fame
  * (`membership_fame.score`, ADR-0172), null where the kind measures none or the
@@ -565,9 +622,7 @@ export function placeKindsSql(experience = 'e', shownOnly = false, withFame = fa
   return `(SELECT COALESCE(${kindsAggregateSql(withFame)}, '[]'::json)
          FROM ${MEMBERSHIPS} pk JOIN ${KINDS} pkk ON pkk.id = pk.kind_id
         WHERE pk.experience_id = ${experience}.id
-          AND ${shownOnly
-    ? `(${membershipShownSql('pk')} OR (${membershipOfferedSql('pk')} AND NOT ${experience}.stands_today))`
-    : membershipOfferedSql('pk')})`;
+          AND ${shownOnly ? membershipShownSql('pk') : membershipOfferedSql('pk')})`;
 }
 
 /** A place's kinds as `placeKindsSql` aggregates them over `pk` and `pkk`: one entry per membership, in the kinds' order. */
