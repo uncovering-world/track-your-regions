@@ -526,10 +526,11 @@ calls a listed building — and any a later path admits without running it. The
 check composes the rule's own lists (`classes.ts`) rather than a second copy in
 SQL, and that is the exception to the writer rule above turned the right way
 round: what it can catch is a row the lists never met, and a wrong list is not
-something a check reading the list's output could see. It reads the lists a
-constant can hold — the kill classes, the pinned worship floor, the pinned floor
-of the lost tree (`LOST_CLASSES`: a lost sculpture, a destroyed artwork — with the rule's one
-exception by name, `REMAINS_ON_SHOW`, left alone here as the rule leaves it), the buildings
+something a check reading the list's output could see. A lost or destroyed
+work is no refusal of the rule's, so the check names none: the work keeps its
+row and its standing ends (`workEnd` in `places/gone.ts`, `docs/tech/experiences.md`
+§ A place's periods). It reads the lists a
+constant can hold — the kill classes, the pinned worship floor, the buildings
 and cemeteries of the veto list, the kills a commemorative class lifts for Monuments & memorials
 (`MEMORIAL_LIFTED_KILLS`: an organisation, a hall of fame, a sculpture garden, the burial
 classes, #1989), read against the same pinned floor the rule reads (`COMMEMORATIVE_FLOOR`), and
