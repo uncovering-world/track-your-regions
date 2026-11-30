@@ -73,6 +73,20 @@ describe('orchestrateSync changeset recording', () => {
   beforeEach(resetOrchestratorMocks);
   afterEach(restoreOrchestratorTimers);
 
+  it('records what an admitted row holds under an id the run names again only as a refusal that stands (#2650)', async () => {
+    // A chapel the source refused before, named again under the bars, that an admitted basilica holds.
+    const chapel = { externalId: 'Q9870117', name: 'A chapel', why: why('below-world-bars', { editions: 2 }), standing: true as const };
+    const held = { externalId: 'Q9870117', name: 'A chapel', why: why('inside-a-venue', { container: 'Q9870118' }) };
+    const config = makeConfig({
+      fetchItems: vi.fn().mockResolvedValue({ items: [{ id: '1', name: 'Item 1' }], fetchedCount: 1, filtered: [chapel], refusedContents: [held] }),
+    });
+
+    await orchestrateSync(config, 1);
+
+    const recorded = (recordSyncChanges as ReturnType<typeof vi.fn>).mock.calls[0][0] as { externalId: string; changeType: string; error: string }[];
+    expect(recorded.filter((c) => c.changeType === 'filtered').map((c) => c.externalId)).toEqual(['Q9870117']);
+  });
+
   it('counts unchanged rows separately from updated ones', async () => {
     const config = makeConfig({
       processItem: vi.fn()

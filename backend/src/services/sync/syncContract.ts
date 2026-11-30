@@ -38,6 +38,28 @@ export interface FilteredEntity {
    * no vocabulary (`FetchResult.typeVocabulary`).
    */
   type?: string;
+  /**
+   * Named only because the source holds the membership refused (#2650): the
+   * run writes its code and figures, and neither counts it nor keeps a
+   * changeset row for it, since a refusal that stays one is no change.
+   */
+  standing?: true;
+}
+
+/**
+ * Name a refusal once in `named`, keyed by its id: the first one named, unless
+ * that one stands and this one is news, which a changeset has to keep (#2650).
+ */
+export function nameOnce<E extends FilteredEntity>(named: Map<string, E>, entry: E): void {
+  const first = named.get(entry.externalId);
+  if (!first || (first.standing && !entry.standing)) named.set(entry.externalId, entry);
+}
+
+/** How many refusals a run's line counts, with those named again only for their code (`FilteredEntity.standing`) apart. */
+export function refusedWords(refusals: readonly FilteredEntity[]): string {
+  const standing = refusals.filter((entry) => entry.standing).length;
+  const again = standing ? `, ${standing} still refused from before` : '';
+  return `${refusals.length - standing} refused${again}`;
 }
 
 export interface FetchResult<T> {

@@ -313,8 +313,9 @@ export async function orchestrateSync<T>(
     // once: a chapel the fame door refused that an admitted basilica's `P276`
     // names is in both lists, and two rows for one entity would count it
     // twice — every producer keeps that rule inside its own list, and this is
-    // where the two lists meet.
-    const named = new Set((filtered ?? []).map((entity) => entity.externalId));
+    // where the two lists meet. A refusal that stands is no row of its own, so
+    // it shadows none (#2650).
+    const named = new Set((filtered ?? []).filter((entity) => !entity.standing).map((entity) => entity.externalId));
     recordFilteredEntities(
       (fetched.refusedContents ?? []).filter((entity) => !named.has(entity.externalId)),
       progress, changes,

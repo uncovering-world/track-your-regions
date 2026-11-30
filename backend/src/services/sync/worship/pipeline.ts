@@ -61,7 +61,7 @@ import type { WorshipTrees, WorshipType } from './classes.js';
 import { contentsLine, type SourceLine } from '../sourceLine.js';
 import type { ClosureOptions } from '../classClosure.js';
 import { unique, type QueryRunner, type SparqlFn } from '../wikidataQueries.js';
-import type { FilteredEntity } from '../syncContract.js';
+import { nameOnce, refusedWords, type FilteredEntity } from '../syncContract.js';
 import type { ProcessedContent } from '../types.js';
 import { admittingWork, doorWhy, readContent, type DoorWork, type ReadershipDoor } from '../readershipDoor.js';
 import type { ArticleHoldingsReader } from '../museum/articleHoldings.js';
@@ -442,8 +442,7 @@ export async function collectPlacesOfWorship(deps: WorshipPipelineDeps): Promise
   // the Temple Mount is refused at both, and says so once.
   const filtered = new Map<string, FilteredEntity>();
   const add = (entry: FilteredEntity): void => {
-    if (admitted.has(entry.externalId) || filtered.has(entry.externalId)) return;
-    filtered.set(entry.externalId, entry);
+    if (!admitted.has(entry.externalId)) nameOnce(filtered, entry);
   };
   for (const entry of byFame.filtered) add(entry);
   for (const entry of [...refused, ...foldLosses(works, ours)]) add(entry);
@@ -457,7 +456,7 @@ export async function collectPlacesOfWorship(deps: WorshipPipelineDeps): Promise
     `${LOG_PREFIX} Admitted ${items.length} places: `
     + `${items.filter((i) => i.door !== 'work').length} for their own fame, `
     + `${items.filter((i) => i.door !== 'place').length} for what they hold; `
-    + `${filtered.size} refused, ${treasures} treasures to write`,
+    + `${refusedWords([...filtered.values()])}, ${treasures} treasures to write`,
   );
   const nameOf = (qid: string) =>
     byFame.places.get(qid)?.entity.label ?? works.graph.details.get(qid)?.label ?? qid;

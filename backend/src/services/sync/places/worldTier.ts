@@ -9,7 +9,7 @@
  */
 
 import type { AdmissionWhy } from '@tyr/shared/admission';
-import type { FilteredEntity } from '../syncContract.js';
+import { refusedWords, type FilteredEntity } from '../syncContract.js';
 import type { WikidataLandmark } from '../types.js';
 import type { SparqlFn } from '../wikidataQueries.js';
 import type { KindShare } from './gather.js';
@@ -165,6 +165,6 @@ export async function classifyByWorldBars<Trees, Type extends WikidataLandmark['
     const note = tier.noteOf(c, stands);
     items.push({ ...placeLandmark(entity, classes, verdict.type), ...(note ? { admissionWhy: note } : {}) });
   }
-  console.log(`${kind.logPrefix} Pool of ${pool.size}: ${items.length} admitted, ${filtered.length} refused`);
+  console.log(`${kind.logPrefix} Pool of ${pool.size}: ${items.length} admitted, ${refusedWords(filtered)}`);
   return { items, fetched: pool.size, filtered };
 }

@@ -45,7 +45,7 @@ import { WORLD_FRAME } from '../places/admissionRegister.js';
 import type { WorldCandidate } from '../places/worldBars.js';
 import { chainOf, ownersOf, type Containment } from '../places/containment.js';
 import type { SubjectFacts } from './subjects.js';
-import type { FilteredEntity } from '../syncContract.js';
+import { refusedWords, type FilteredEntity } from '../syncContract.js';
 import type { WikidataLandmark } from '../types.js';
 
 /**
@@ -486,7 +486,7 @@ export async function classifyPublicArt(
 
   const noted = items.filter((item) => item.admissionWhy).map((item) => item.label);
   console.log(
-    `[Landmark Sync] Pool of ${pool.size} for ${rule.noun}: ${items.length} admitted, ${filtered.length} refused`
+    `[Landmark Sync] Pool of ${pool.size} for ${rule.noun}: ${items.length} admitted, ${refusedWords(filtered)}`
     + (noted.length ? `; with a note for the curator: ${noted.join(', ')}` : ''),
   );
   return { items, fetched: pool.size, filtered, handOvers };

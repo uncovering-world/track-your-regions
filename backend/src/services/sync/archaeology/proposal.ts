@@ -13,7 +13,7 @@ import type { AdmissionWhy } from '@tyr/shared/admission';
 import type { OsmReaderName } from '../osm/types.js';
 import type { SiteCandidate, SiteRefusal } from './sites.js';
 import type { SiteRefusalGroup } from './siteTest.js';
-import type { FilteredEntity } from '../syncContract.js';
+import { nameOnce, type FilteredEntity } from '../syncContract.js';
 
 const LOG_PREFIX = '[Archaeology Sync]';
 
@@ -155,20 +155,15 @@ export function uniteDoors<M extends { qid: string }, R extends FilteredEntity>(
   const written = new Set(items.map((item) => item.qid));
   const filtered = new Map<string, FilteredEntity>();
   for (const entry of [...doors.museumRefusals, ...doors.siteRefusals]) {
-    if (written.has(entry.externalId)) continue;
-    if (filtered.has(entry.externalId)) continue;
-    filtered.set(entry.externalId, entry);
+    if (!written.has(entry.externalId)) nameOnce(filtered, entry);
   }
-  return {
-    items,
-    siteItems,
-    filtered: [...filtered.values()],
-    // One line per site, the first door's, as `filtered`: a site the
-    // surroundings tier held can be refused by both the world rule and the cut.
-    siteRefusals: [...new Map(doors.siteRefusals
-      .filter((entry) => !written.has(entry.externalId))
-      .reverse().map((entry) => [entry.externalId, entry] as const)).values()].reverse(),
-  };
+  // One line per site, named as `filtered` names it: a site the surroundings
+  // tier held can be refused by both the world rule and the cut.
+  const siteRefusals = new Map<string, R>();
+  for (const entry of doors.siteRefusals) {
+    if (!written.has(entry.externalId)) nameOnce(siteRefusals, entry);
+  }
+  return { items, siteItems, filtered: [...filtered.values()], siteRefusals: [...siteRefusals.values()] };
 }
 
 /**
