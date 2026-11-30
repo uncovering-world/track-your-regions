@@ -34,8 +34,8 @@ export type KindRow = Pick<CoverageKindsRow, 'slug' | 'name' | 'form' | 'status'
   /** For a kind of work, the finds' line a source row states: a find under it links to no venue. */
   find_enter_sitelinks: number | null;
   /**
-   * The editions bar of the kind's last real, closed run that read its pool (`world_bars` on its
-   * sync log), where the kind admits by the world bars and such a run exists; null otherwise. A
+   * The editions bar of the kind's last live, closed run that read its pool
+   * (`experience_sync_bars`), where the kind admits by the world bars and such a run exists; null otherwise. A
    * later run that read no pool writes no bars and keeps its places as they stand, so the bar
    * last read is the one they stand by (ADR-0175 decision 6).
    */
@@ -154,12 +154,13 @@ const KINDS_SQL = `
          (SELECT MIN((s.api_config->>'findEnterSitelinks')::int)
             FROM experience_sources s
            WHERE ck.form = 'work' AND s.is_active) AS find_enter_sitelinks,
-         (SELECT (l.world_bars->>'editions')::int
-            FROM experience_sync_logs l
+         (SELECT b.value::int
+            FROM experience_sync_bars b
+            JOIN experience_sync_logs l ON l.id = b.sync_log_id
             JOIN experience_sources s ON s.id = l.source_id
            WHERE s.kind_id = ck.experience_kind_id AND s.is_active
-             AND NOT l.is_dry_run AND l.status IN ('success', 'partial')
-             AND jsonb_typeof(l.world_bars->'editions') = 'number'
+             AND l.mode = 'live' AND l.status IN ('success', 'partial')
+             AND b.tier = 'world' AND b.signal = 'editions'
            ORDER BY l.id DESC LIMIT 1) AS world_editions,
          EXISTS (SELECT 1 FROM experience_sources s
                   WHERE s.kind_id = ck.experience_kind_id AND s.is_active AND s.id = ANY($1::int[])) AS by_world_bars,
@@ -468,7 +469,7 @@ const calibrationSql = (wholes: string) => `
     SELECT DISTINCT ON (s.kind_id) s.kind_id, l.id AS log_id
       FROM experience_sync_logs l
       JOIN experience_sources s ON s.id = l.source_id
-     WHERE NOT l.is_dry_run AND l.status IN ('success', 'partial') AND s.is_active
+     WHERE l.mode = 'live' AND l.status IN ('success', 'partial') AND s.is_active
      ORDER BY s.kind_id, l.id DESC
   ), holding AS (
     -- Admitted, crowded and held are said of the entry's own item; offered also of a

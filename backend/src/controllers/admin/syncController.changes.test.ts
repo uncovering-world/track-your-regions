@@ -47,7 +47,7 @@ const LOG_ROW = {
   id: 9, source_id: 1, source_name: 'UNESCO World Heritage Sites',
   started_at: new Date('2026-09-20T08:00:00Z'), completed_at: new Date('2026-09-20T08:14:00Z'), status: 'success',
   total_fetched: 1248, total_created: 0, total_updated: 3, total_unchanged: 1245, total_missing: 0,
-  total_curated_conflicts: 0, total_held: 0, total_filtered: 0, total_errors: 0, is_dry_run: false,
+  total_curated_conflicts: 0, total_held: 0, total_filtered: 0, total_errors: 0, mode: 'live',
   detection_skipped_reason: null, withdrawal_skipped_reason: null, admission_sweep_skipped_reason: null, triggered_by: 1, triggered_by_name: 'admin',
   has_changeset: true, changeset_lost: false, stopped_by_restart: false, error_details: null,
   pass_log_id: null, pass_source_name: null,
@@ -251,7 +251,7 @@ describe('getSyncLogChanges', () => {
     // `nameLocal.en` on the same row. Both fields weigh 'minor', the applied one makes
     // the row `updated`, and the first three terms of the filter drop it — the one row
     // in the run where a machine and a person disagreed. Not a counter beside the
-    // claim: `artworkCount` is sync-owned and reported nowhere (#571).
+    // claim: `sitelinksCount` is sync-owned and reported nowhere (#571).
     const conflictRow = {
       id: '11', experience_id: 6184, external_id: 'Q19675', name_snapshot: 'Louvre',
       change_type: 'updated', significance: 'minor',

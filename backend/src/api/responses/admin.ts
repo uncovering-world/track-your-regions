@@ -14,7 +14,7 @@
  * which also says why.
  */
 
-import { CLOSED_SYNC_STATUSES, SYNC_LOG_STATUSES } from '@tyr/shared/runStatuses';
+import { CLOSED_SYNC_STATUSES, SYNC_LOG_STATUSES, SYNC_RUN_MODES } from '@tyr/shared/runStatuses';
 import { CURATION_LOG_ACTIONS } from '@tyr/shared/curationLog';
 import { z } from 'zod/v4';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
@@ -47,8 +47,8 @@ export const ExperienceSource = z.strictObject({
   description: z.string().nullable(),
   is_active: z.boolean(),
   requires_curation: z.boolean().describe('Whether a run holds its new and changed content for review (ADR-0025).'),
-  last_sync_at: timestamp.nullable(),
-  last_sync_status: z.enum(CLOSED_SYNC_STATUSES).nullable(),
+  last_run_at: timestamp.nullable().describe('When the source\'s newest live run closed; null before its first. A preview is never it.'),
+  last_run_status: z.enum(CLOSED_SYNC_STATUSES).nullable().describe('How that run ended.'),
   display_priority: z.number().int(),
   created_at: timestamp.nullable(),
   enter_sitelinks: sitelinks.describe('Wikipedia languages an item needs to enter this kind; null for a source with no line.'),
@@ -286,7 +286,7 @@ export const SyncLog = z.strictObject({
   total_held: count.describe('Visible rows on which the gate kept a proposed change out, counted beside their own bucket: in `total_unchanged` where nothing was written, in `total_updated` where something passed beside the hold (#523, #1719).'),
   total_filtered: count,
   total_errors: count,
-  is_dry_run: z.boolean(),
+  mode: z.enum(SYNC_RUN_MODES).describe('live: the run wrote the catalogue; preview: it only recorded the changeset it would have written.'),
   detection_skipped_reason: z.string().nullable(),
   withdrawal_skipped_reason: z.string().nullable()
     .describe('Why the run marked none of the works its museums stopped holding: the works coverage floor refused it (ADR-0044).'),

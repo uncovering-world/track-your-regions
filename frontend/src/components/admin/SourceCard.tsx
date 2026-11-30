@@ -37,7 +37,7 @@ export function SourceCard({ source }: { source: ExperienceSource }) {
         </Box>
 
         <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-          Last synced: {formatDateTime(source.last_sync_at)}
+          Last synced: {formatDateTime(source.last_run_at)}
         </Typography>
 
         <SourceRunView run={run} />

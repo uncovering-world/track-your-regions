@@ -38,7 +38,7 @@ function log(overrides: Partial<SyncLog> = {}) {
     total_held: 0,
     total_filtered: 0,
     total_errors: 0,
-    is_dry_run: false,
+    mode: 'live',
     detection_skipped_reason: null,
     withdrawal_skipped_reason: null,
     admission_sweep_skipped_reason: null,

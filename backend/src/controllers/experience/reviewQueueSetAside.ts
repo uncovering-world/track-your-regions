@@ -20,10 +20,10 @@
  * with no open rows left in it, hides nothing anybody could otherwise see —
  * it is a row in a table nobody else reads, under a key nobody else can write.
  *
- * **A dry run is refused, as a 404.** `is_dry_run = TRUE` runs write no
- * changeset, no membership, nothing the review queue reads — a dry run raises
+ * **A preview is refused, as a 404.** A run of mode `preview` writes no
+ * changeset, no membership, nothing the review queue reads — a preview raises
  * no question, so there is nothing here to set aside. The insert's own
- * `WHERE l.id = $2 AND l.is_dry_run = FALSE` makes that answer indistinguishable
+ * `WHERE l.id = $2 AND l.mode = 'live'` makes that answer indistinguishable
  * from "no such run", rather than a second error shape for a run that exists
  * but was never a batch of questions.
  */
@@ -56,7 +56,7 @@ export async function setRunAside(
   const inserted = await pool.query(
     `INSERT INTO curator_queue_set_aside (user_id, sync_log_id)
      SELECT $1, l.id FROM experience_sync_logs l
-      WHERE l.id = $2 AND l.is_dry_run = FALSE
+      WHERE l.id = $2 AND l.mode = 'live'
      ON CONFLICT DO NOTHING
      RETURNING sync_log_id`,
     [userId, syncLogId],

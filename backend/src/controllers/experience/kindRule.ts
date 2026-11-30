@@ -8,8 +8,8 @@
  * - **Kept out**: what the kind's declaration refuses, in its own words, for a
  *   kind declared as data (Towers, Bridges & engineering marvels, Squares &
  *   streets); null for a kind whose rule is code of its own.
- * - **World**: the three bars the kind's last real run read off its pool
- *   (`experience_sync_logs.world_bars`, ADR-0175), with the quantiles and the
+ * - **World**: the three bars the kind's last live run read off its pool
+ *   (`experience_sync_pools`, `experience_sync_bars`, ADR-0175), with the quantiles and the
  *   stay share of `admissionRegister.ts`; null where no run read one.
  * - **Surroundings**: the surroundings tier's neighbourhood, floors and tests
  *   from the same register, with the conditions of a kind's own: Bridges'
@@ -27,12 +27,21 @@ import {
   ARCHAEOLOGY_SURROUNDINGS_REGISTER, ARCHAEOLOGY_WORLD_REGISTER, SURROUNDINGS_REGISTER, WORLD_FRAME,
 } from '../../services/sync/places/admissionRegister.js';
 import { keptOutOf, type PlaceKindDeclaration } from '../../services/sync/places/declaredKind.js';
-import type { WorldBars } from '../../services/sync/places/worldBars.js';
+import { yearInWordsSql } from '../../services/sync/places/worldMemory.js';
 import { SQUARES_DECLARATION } from '../../services/sync/squares/classes.js';
 import { SQUARES_SOURCE_ID } from '../../services/sync/squares/kind.js';
 import { TOWERS_DECLARATION } from '../../services/sync/towers/classes.js';
 import { TOWERS_SOURCE_ID } from '../../services/sync/towers/kind.js';
 import type { kindRuleParamSchema } from '../../types/kindRuleSchema.js';
+
+/** The world bars of a kind's last live run that read its pool, and the pool's size and readership year. */
+interface WorldRuleBars {
+  pool: number;
+  year: string | null;
+  editions: number;
+  readers: number | null;
+  guidedReaders: number | null;
+}
 
 /** The kinds whose rule is a declaration, by the source that runs it. */
 const DECLARED: ReadonlyMap<number, PlaceKindDeclaration<string>> = new Map<number, PlaceKindDeclaration<string>>([
@@ -74,24 +83,31 @@ function surroundingsOf(
 export async function getKindRule(
   { params: { kindId } }: { params: z.output<typeof kindRuleParamSchema> },
 ): Promise<KindRule> {
-  // $1 the kind. The bars are the last real, closed run's that read the pool,
+  // $1 the kind. The bars are the last live, closed run's that read the pool,
   // as the coverage report reads them (`reportQueries.ts`).
-  const found = await pool.query<{ source_ids: number[] | null; world_bars: WorldBars | null }>(
+  const found = await pool.query<{ source_ids: number[] | null; bars: WorldRuleBars | null }>(
     `SELECT (SELECT array_agg(s.id ORDER BY s.id) FROM experience_sources s
               WHERE s.kind_id = k.id AND s.is_active) AS source_ids,
-            (SELECT l.world_bars
-               FROM experience_sync_logs l
+            (SELECT json_build_object(
+                      'pool', p.pool_size, 'year', ${yearInWordsSql('p')},
+                      'editions', (SELECT b.value FROM experience_sync_bars b
+                                    WHERE b.sync_log_id = p.sync_log_id AND b.tier = p.tier AND b.signal = 'editions'),
+                      'readers', (SELECT b.value FROM experience_sync_bars b
+                                   WHERE b.sync_log_id = p.sync_log_id AND b.tier = p.tier AND b.signal = 'readers'),
+                      'guidedReaders', (SELECT b.value FROM experience_sync_bars b
+                                         WHERE b.sync_log_id = p.sync_log_id AND b.tier = p.tier AND b.signal = 'guided_readers'))
+               FROM experience_sync_pools p
+               JOIN experience_sync_logs l ON l.id = p.sync_log_id
                JOIN experience_sources s ON s.id = l.source_id
-              WHERE s.kind_id = k.id AND s.is_active
-                AND NOT l.is_dry_run AND l.status IN ('success', 'partial')
-                AND jsonb_typeof(l.world_bars->'editions') = 'number'
-              ORDER BY l.id DESC LIMIT 1) AS world_bars
+              WHERE s.kind_id = k.id AND s.is_active AND p.tier = 'world'
+                AND l.mode = 'live' AND l.status IN ('success', 'partial')
+              ORDER BY p.sync_log_id DESC LIMIT 1) AS bars
        FROM experience_kinds k
       WHERE k.id = $1`,
     [kindId],
   );
   if (found.rowCount === 0) throw notFound('Kind not found');
-  const { source_ids: sourceIds, world_bars: bars } = found.rows[0];
+  const { source_ids: sourceIds, bars } = found.rows[0];
   const sources = sourceIds ?? [];
   const declaration = sources.map((id) => DECLARED.get(id)).find(Boolean);
   const archaeology = sources.includes(ARCHAEOLOGY_SOURCE_ID);
@@ -101,11 +117,11 @@ export async function getKindRule(
       pool: bars.pool,
       editions: bars.editions,
       editionsQuantile: WORLD_FRAME.editionsQuantile,
-      readers: bars.readers ?? null,
+      readers: bars.readers,
       readersQuantile: WORLD_FRAME.readersQuantile,
-      guidedReaders: bars.guidedReaders ?? null,
+      guidedReaders: bars.guidedReaders,
       guidedQuantile: WORLD_FRAME.guidedQuantile,
-      year: bars.year ?? null,
+      year: bars.year,
       stayShare: WORLD_FRAME.stayShare,
       marks: [
         'wikivoyage' as const,

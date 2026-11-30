@@ -661,7 +661,7 @@ describe('getReviewQueue', () => {
     await answerRoute(getReviewQueue2, { user: ADMIN, query: {} } as never, makeRes() as never);
 
     const [conflictSql] = callMatching("'conflict' AS kind");
-    expect(conflictSql).toContain('l.is_dry_run = FALSE');
+    expect(conflictSql).toContain("l.mode = 'live'");
   });
 
   /**

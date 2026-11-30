@@ -6,10 +6,13 @@
  * OpenAPI spec version: 1.0.0
  */
 import { apiFetch } from './fetchUtils.ts';
-export type ExperienceSourceLastSyncStatus = typeof ExperienceSourceLastSyncStatus[keyof typeof ExperienceSourceLastSyncStatus] | null;
+/**
+ * How that run ended.
+ */
+export type ExperienceSourceLastRunStatus = typeof ExperienceSourceLastRunStatus[keyof typeof ExperienceSourceLastRunStatus] | null;
 
 
-export const ExperienceSourceLastSyncStatus = {
+export const ExperienceSourceLastRunStatus = {
   success: 'success',
   partial: 'partial',
   failed: 'failed',
@@ -66,8 +69,10 @@ export interface ExperienceSource {
   is_active: boolean;
   /** Whether a run holds its new and changed content for review (ADR-0025). */
   requires_curation: boolean;
-  last_sync_at: string | null;
-  last_sync_status: ExperienceSourceLastSyncStatus;
+  /** When the source's newest live run closed; null before its first. A preview is never it. */
+  last_run_at: string | null;
+  /** How that run ended. */
+  last_run_status: ExperienceSourceLastRunStatus;
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -1154,6 +1159,17 @@ export const SyncLogStatus = {
 } as const;
 
 /**
+ * live: the run wrote the catalogue; preview: it only recorded the changeset it would have written.
+ */
+export type SyncLogMode = typeof SyncLogMode[keyof typeof SyncLogMode];
+
+
+export const SyncLogMode = {
+  live: 'live',
+  preview: 'preview',
+} as const;
+
+/**
  * Each copy built from a dump that was in place when the run started (#2415), which no swap changes while the run is alive. Null for a run from before.
  */
 export type SyncLogCopiesRead = ({
@@ -1237,7 +1253,8 @@ export interface SyncLog {
      * @maximum 9007199254740991
      */
   total_errors: number;
-  is_dry_run: boolean;
+  /** live: the run wrote the catalogue; preview: it only recorded the changeset it would have written. */
+  mode: SyncLogMode;
   /** @nullable */
   detection_skipped_reason: string | null;
   /**
@@ -1302,6 +1319,17 @@ export const SyncLogDetailStatus = {
   partial: 'partial',
   failed: 'failed',
   cancelled: 'cancelled',
+} as const;
+
+/**
+ * live: the run wrote the catalogue; preview: it only recorded the changeset it would have written.
+ */
+export type SyncLogDetailMode = typeof SyncLogDetailMode[keyof typeof SyncLogDetailMode];
+
+
+export const SyncLogDetailMode = {
+  live: 'live',
+  preview: 'preview',
 } as const;
 
 /**
@@ -1445,7 +1473,8 @@ export interface SyncLogDetail {
      * @maximum 9007199254740991
      */
   total_errors: number;
-  is_dry_run: boolean;
+  /** live: the run wrote the catalogue; preview: it only recorded the changeset it would have written. */
+  mode: SyncLogDetailMode;
   /** @nullable */
   detection_skipped_reason: string | null;
   /**

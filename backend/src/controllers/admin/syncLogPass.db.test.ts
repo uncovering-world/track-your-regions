@@ -20,8 +20,8 @@ async function clear(): Promise<void> {
 
 async function run(sourceId: number, at: string, passLogId: number | null = null): Promise<number> {
   const row = await pool.query<{ id: number }>(
-    `INSERT INTO experience_sync_logs (source_id, status, started_at, completed_at, is_dry_run, pass_log_id)
-     VALUES ($1, 'success', $2::timestamptz, $2::timestamptz + interval '2 minutes', true, $3) RETURNING id`,
+    `INSERT INTO experience_sync_logs (source_id, status, started_at, completed_at, mode, pass_log_id)
+     VALUES ($1, 'success', $2::timestamptz, $2::timestamptz + interval '2 minutes', 'preview', $3) RETURNING id`,
     [sourceId, `${DAY}T${at}:00Z`, passLogId],
   );
   return row.rows[0].id;

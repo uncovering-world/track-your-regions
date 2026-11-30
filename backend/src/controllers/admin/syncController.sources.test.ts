@@ -41,7 +41,7 @@ const mockedCounts = waitingCountsBySource as unknown as ReturnType<typeof vi.fn
 function sourceRow(id: number, name: string, requiresCuration: boolean) {
   return {
     id, name, description: null, is_active: true, requires_curation: requiresCuration, wikidata_reader: 'live',
-    last_sync_at: new Date('2026-09-20T08:00:00Z'), last_sync_status: 'success', display_priority: id,
+    last_run_at: new Date('2026-09-20T08:00:00Z'), last_run_status: 'success', display_priority: id,
     created_at: new Date('2026-01-01T00:00:00Z'),
     enter_sitelinks: null, stay_sitelinks: null, find_enter_sitelinks: null, find_stay_sitelinks: null,
   };

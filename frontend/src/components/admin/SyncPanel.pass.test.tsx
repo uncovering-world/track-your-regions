@@ -32,7 +32,7 @@ vi.mock('./WikidataReaderControls', () => ({
 function source(id: number, name: string, pass: number[]): ExperienceSource {
   return {
     id, name, description: null, is_active: true, requires_curation: true,
-    last_sync_at: null, last_sync_status: null, display_priority: id, created_at: '2026-01-01T00:00:00Z',
+    last_run_at: null, last_run_status: null, display_priority: id, created_at: '2026-01-01T00:00:00Z',
     waiting: { arrivals: 0, held: 0, contents: 0 },
     enter_sitelinks: 22, stay_sitelinks: 18, find_enter_sitelinks: null, find_stay_sitelinks: null,
     caches: true, repairsPictures: false, findsComponentItems: false, wikidataReader: 'subset', subsetReady: true,

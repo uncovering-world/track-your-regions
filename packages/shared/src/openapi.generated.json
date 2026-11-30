@@ -28816,7 +28816,7 @@
             "type": "boolean",
             "description": "Whether a run holds its new and changed content for review (ADR-0025)."
           },
-          "last_sync_at": {
+          "last_run_at": {
             "anyOf": [
               {
                 "type": "string",
@@ -28826,9 +28826,10 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "When the source's newest live run closed; null before its first. A preview is never it."
           },
-          "last_sync_status": {
+          "last_run_status": {
             "anyOf": [
               {
                 "type": "string",
@@ -28842,7 +28843,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "How that run ended."
           },
           "display_priority": {
             "type": "integer",
@@ -28963,8 +28965,8 @@
           "description",
           "is_active",
           "requires_curation",
-          "last_sync_at",
-          "last_sync_status",
+          "last_run_at",
+          "last_run_status",
           "display_priority",
           "created_at",
           "enter_sitelinks",
@@ -45774,8 +45776,13 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
-          "is_dry_run": {
-            "type": "boolean"
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "preview"
+            ],
+            "description": "live: the run wrote the catalogue; preview: it only recorded the changeset it would have written."
           },
           "detection_skipped_reason": {
             "type": [
@@ -45915,7 +45922,7 @@
           "total_held",
           "total_filtered",
           "total_errors",
-          "is_dry_run",
+          "mode",
           "detection_skipped_reason",
           "withdrawal_skipped_reason",
           "admission_sweep_skipped_reason",
@@ -46028,8 +46035,13 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
-          "is_dry_run": {
-            "type": "boolean"
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "preview"
+            ],
+            "description": "live: the run wrote the catalogue; preview: it only recorded the changeset it would have written."
           },
           "detection_skipped_reason": {
             "type": [
@@ -46192,7 +46204,7 @@
           "total_held",
           "total_filtered",
           "total_errors",
-          "is_dry_run",
+          "mode",
           "detection_skipped_reason",
           "withdrawal_skipped_reason",
           "admission_sweep_skipped_reason",

@@ -55,13 +55,13 @@ export interface QuietOptions {
 }
 
 async function aliveRuns(client: PoolClient): Promise<AliveRun[]> {
-  const result = await client.query<{ id: number; name: string; is_dry_run: boolean }>(
-    `SELECT l.id, s.name, l.is_dry_run
+  const result = await client.query<{ id: number; name: string; mode: string }>(
+    `SELECT l.id, s.name, l.mode
        FROM experience_sync_logs l JOIN experience_sources s ON s.id = l.source_id
       WHERE l.status = 'running' AND COALESCE(l.progress_at, l.started_at) > NOW() - interval '5 minutes'
       ORDER BY l.started_at`,
   );
-  return result.rows.map(row => ({ logId: row.id, source: row.name, dryRun: row.is_dry_run }));
+  return result.rows.map(row => ({ logId: row.id, source: row.name, dryRun: row.mode === 'preview' }));
 }
 
 /** Let the lock go on `client`, and close the client where that fails: a session lock outlives its query. */
