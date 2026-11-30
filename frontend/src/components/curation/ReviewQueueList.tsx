@@ -46,6 +46,7 @@ const KIND_HEADING: Record<RowKind, string> = {
   'approximate-points': 'Components the World Heritage list placed only roughly — where are they?',
   'approximate-unhinted': 'Components placed only roughly that nothing says more about — keep or place them',
   'find-sites': 'Finds that may come from these places — are they from here?',
+  'held-periods': 'Places whose dates a source reads otherwise',
 };
 
 /** A group's heading a transition in `rows` opens — never computed for a row that continues its predecessor's group. */

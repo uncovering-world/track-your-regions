@@ -17,7 +17,7 @@ vi.mock('../../api/curation', async (original) => ({
 }));
 
 import { setExperienceState } from '../../api/curation';
-import { HeritageMissingAnswer, heritageMissingQuestion, listingDayOf } from './HeritageMissing';
+import { HeritageMissingAnswer, heritageMissingQuestion } from './HeritageMissing';
 
 const mockedState = vi.mocked(setExperienceState);
 beforeEach(() => {
@@ -25,7 +25,6 @@ beforeEach(() => {
 });
 
 const LIVERPOOL_ENDED = { year: 2021, month: 7, day: 21 };
-const NOTHING_TYPED = { year: '', month: '', day: '' };
 
 const item = (offer: { year: number; month: number | null; day: number | null; item: string; label: string | null } | null) => ({
   id: 9741, name: 'Liverpool – Maritime Mercantile City', missing_since: '2021-08-03T08:00:00Z',
@@ -48,25 +47,6 @@ function pick(words: RegExp) {
   fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Removed on' }));
   fireEvent.click(within(screen.getByRole('listbox')).getByText(words));
 }
-
-describe('listingDayOf', () => {
-  it('sends Wikidata\'s day, none where it is not known, and a typed day only once it is one', () => {
-    expect(listingDayOf('wikidata', LIVERPOOL_ENDED, NOTHING_TYPED)).toEqual(LIVERPOOL_ENDED);
-    expect(listingDayOf('unknown', LIVERPOOL_ENDED, NOTHING_TYPED)).toBeNull();
-    expect(listingDayOf('other', null, NOTHING_TYPED)).toBeUndefined();
-    // The Dresden Elbe Valley: Wikidata gives the year alone.
-    expect(listingDayOf('other', null, { year: '2009', month: '', day: '' })).toEqual({ year: 2009, month: null, day: null });
-    expect(listingDayOf('other', null, { year: '2021', month: '7', day: '21' })).toEqual(LIVERPOOL_ENDED);
-    // A day with no month is not kept, and a day past the 31st is not one.
-    expect(listingDayOf('other', null, { year: '2021', month: '', day: '21' })).toEqual({ year: 2021, month: null, day: null });
-    expect(listingDayOf('other', null, { year: '2021', month: '7', day: '32' })).toBeUndefined();
-    // A day the month does not have, the leap day of a common year, and a day still ahead.
-    expect(listingDayOf('other', null, { year: '2021', month: '2', day: '31' })).toBeUndefined();
-    expect(listingDayOf('other', null, { year: '2021', month: '2', day: '29' })).toBeUndefined();
-    expect(listingDayOf('other', null, { year: '2020', month: '2', day: '29' })).toEqual({ year: 2020, month: 2, day: 29 });
-    expect(listingDayOf('other', null, { year: '2999', month: '', day: '' })).toBeUndefined();
-  });
-});
 
 describe('the question a missing World Heritage Site asks', () => {
   it('opens with what it asks and the day the list was read without it', () => {

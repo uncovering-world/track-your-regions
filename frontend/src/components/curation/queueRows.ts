@@ -65,6 +65,7 @@ const QUESTION: Record<RowKind, string> = {
   'approximate-points': 'placed only roughly',
   'approximate-unhinted': 'placed only roughly, no hint',
   'find-sites': 'finds that may come from here',
+  'held-periods': 'dates a source reads otherwise',
 };
 
 /** The server's word for a question kind, mapped to this file's own — only `conflict` differs. */
@@ -82,6 +83,7 @@ const ROW_KIND: Record<QueueOrderEntry['kind'], RowKind> = {
   'approximate-points': 'approximate-points',
   'approximate-unhinted': 'approximate-unhinted',
   'find-sites': 'find-sites',
+  'held-periods': 'held-periods',
 };
 
 /**
@@ -185,6 +187,7 @@ export function queueRows(data: ReviewQueue | undefined): QueueRow[] {
     'approximate-points': byPlace(data.approximatePoints),
     'approximate-unhinted': byPlace(data.approximateUnhinted),
     'find-sites': byPlace(data.findSites),
+    'held-periods': byPlace(data.heldPeriods),
   };
 
   const rows: QueueRow[] = [];

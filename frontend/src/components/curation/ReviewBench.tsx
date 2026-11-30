@@ -16,6 +16,7 @@ import { PinQuestionCard } from './PinQuestionCard';
 import { VisitQuestionCard } from './VisitQuestionCard';
 import { ApproximatePointsCard } from './ApproximatePointsCard';
 import { FindSitesCard } from './FindSitesCard';
+import { HeldPeriodCard } from './HeldPeriodCard';
 import { SourcesCard } from './SourcesCard';
 import { ComponentItemsCard } from './ComponentItemsCard';
 import { MergeProposalsCard } from './MergeProposalsCard';
@@ -84,6 +85,8 @@ const KIND_NOTE: Record<RowKind, string> = {
     + 'on this place: the Code of Ur-Nammu at Ur, the Ishtar Gate at Babylon. A point can also be what a painting '
     + 'shows or where a lost original stood, so read each one. Say it comes from here, and it is listed on this '
     + 'place\'s card, or not, and it is not proposed again.',
+  'held-periods': 'A source reads this place\'s dates otherwise than readers see them. Nothing changes until you '
+    + 'answer. Take its dates, give your own, or keep what readers see.',
 };
 
 /** The note above a kind whose source stopped listing a place other sources still list (#1264). */
@@ -125,6 +128,7 @@ export function ReviewBench({ row, onDone }: {
       {row.kind === 'pin-question' && row.items && <PinQuestionCard items={row.items} onDone={onDone} />}
       {row.kind === 'visit-question' && row.items && <VisitQuestionCard items={row.items} onDone={onDone} />}
       {row.kind === 'find-sites' && row.item && <FindSitesCard item={row.item} onDone={onDone} />}
+      {row.kind === 'held-periods' && row.items && <HeldPeriodCard items={row.items} onDone={onDone} />}
       {(row.kind === 'approximate-points' || row.kind === 'approximate-unhinted') && row.item && (
         <ApproximatePointsCard item={row.item} onDone={onDone} />
       )}

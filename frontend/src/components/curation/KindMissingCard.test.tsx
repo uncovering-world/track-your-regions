@@ -82,7 +82,7 @@ describe('a kind whose source stopped listing a place', () => {
       membership: 'former',
       note: undefined,
       membershipId: 21,
-      expected: { membership: 'present', gone: false, flagged: true },
+      expected: { membership: 'present', flagged: true },
     }));
   });
 

@@ -40,7 +40,8 @@ export interface AnswerableRow {
 
 export type AnswerableKind =
   | 'arrival' | 'held' | 'contents' | 'conflicts' | 'sources' | 'refused' | 'missing' | 'withdrawn' | 'component-items'
-  | 'merge-proposals' | 'pin-question' | 'visit-question' | 'approximate-points' | 'approximate-unhinted' | 'find-sites';
+  | 'merge-proposals' | 'pin-question' | 'visit-question' | 'approximate-points' | 'approximate-unhinted' | 'find-sites'
+  | 'held-periods';
 
 export interface AnswerWords {
   /** What the row proposes, as the bar's expansion states it. */
@@ -148,6 +149,12 @@ export const ANSWER_WORDS: Record<AnswerableKind, AnswerWords> = {
     accept: 'Answer them on each card',
     reject: 'Answer them on each card',
   },
+  // A place's dates are a day and a word read off its card (#2649): the server refuses both.
+  'held-periods': {
+    proposes: 'take the dates a source reads for a place, or keep the ones readers see',
+    accept: 'Answer them on each card',
+    reject: 'Answer them on each card',
+  },
 };
 
 /** The plural noun the bar counts a kind by. */
@@ -167,6 +174,7 @@ export const KIND_NOUN: Record<AnswerableKind, [string, string]> = {
   'approximate-points': ['site placed only roughly', 'sites placed only roughly'],
   'approximate-unhinted': ['site placed only roughly, with no hint', 'sites placed only roughly, with no hint'],
   'find-sites': ['site a run proposed finds for', 'sites a run proposed finds for'],
+  'held-periods': ['place whose dates a source reads otherwise', 'places whose dates a source reads otherwise'],
 };
 
 /**

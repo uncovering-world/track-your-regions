@@ -15,7 +15,7 @@ import type {
   LocationStateResult, ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, MergeProposalTakenBack, MergeUndone, NearbyPictures, AdmissionPinHandedBack, AdmissionPins, PinQuestionAnswered, PointHintSuggestions, PointItemTakenBack, PublishResult,
   ViewsChosen, ViewSuggestions, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswered, RefuseArrivalResult, RefuseContentsResult, RegionMembershipResult, UnrefuseContentsResult, WorkEditResult,
   WebsiteChecks, PointNamesakesAnswer, KeptOutOfKind, KindAddedToPlace, ArrivalAnsweredWithKind, PlaceKindStandings, PictureClasses,
-  CommemorationCandidate,
+  CommemorationCandidate, ExperienceStandingResult, HeldPeriodAnswered, PlaceStanding,
 } from './client.generated';
 import {
   deleteExperiencesByIdAssignByRegionId, deleteExperiencesByIdRemoveFromRegionByRegionId,
@@ -26,6 +26,8 @@ import {
   postExperiencesByIdComponentItemSuggestions, postExperiencesByIdPointHintSuggestions,
   postExperiencesByIdMergeProposals, type AnswerMergeProposalsBody, postExperiencesByIdMergeProposalSuggestions,
   postExperiencesByIdVisitSuggestion, postExperiencesByIdVisitQuestion, type VisitQuestionAnswerBody,
+  getExperiencesByIdStanding, postExperiencesByIdStanding, type PlaceStandingBody, postExperiencesByIdHeldPeriods,
+  type HeldPeriodAnswerBody,
   postExperiencesByIdKindSuggestion, postExperiencesByIdPlannedKindAnswer, type PlannedKindAnswerBody,
   getExperiencesByIdKinds, postExperiencesByIdKeepOut, type KeepOutOfKindBody,
   postExperiencesByIdKinds, type AddToKindBody, postExperiencesByIdArrivalKind, type ArrivalKindBody,
@@ -62,6 +64,7 @@ export type {
   KeepOutOfKindBody, KeptOutOfKind, PlaceKindStanding, PlaceKindStandings,
   AddableKind, AddToKindBody, KindAddedToPlace, ArrivalKindBody, ArrivalAnsweredWithKind,
   CommemorationCandidate, EditExperienceBodyCommemoratesItem,
+  ExperienceStandingResult, HeldPeriod, HeldPeriodAnswerBody, HeldPeriodAnswered, PlaceStanding, PlaceStandingBody,
 } from './client.generated';
 
 /**
@@ -76,11 +79,11 @@ export async function rejectExperience(
 }
 
 /**
- * Record what a curator decided about an object's lifecycle.
+ * Record whether an object's sources still list it.
  *
  * Sending `membership: 'present'` on a row a run flagged is the "false alarm"
- * answer: the source hiccupped and nothing moved. `gone: true` is *lost*,
- * which closes the place's standing, and `gone: false` takes it back.
+ * answer: the source hiccupped and nothing moved. Whether the place still
+ * stands is its own answer (`setExperienceStanding`).
  */
 export async function setExperienceState(
   experienceId: number,
@@ -91,6 +94,23 @@ export async function setExperienceState(
   decision: PlaceStateBody,
 ): Promise<ExperienceStateResult> {
   return postExperiencesByIdState(experienceId, decision);
+}
+
+/**
+ * Record whether a place still stands (#2649): gone, on a day or none and told
+ * how, or standing again. The place's standing periods are written as the
+ * curator's, so a later run that reads other dates asks first.
+ */
+export async function setExperienceStanding(experienceId: number, body: PlaceStandingBody): Promise<ExperienceStandingResult> {
+  return postExperiencesByIdStanding(experienceId, body);
+}
+
+/**
+ * Answer a list of a place's dates a run held back (#2649): take the source's,
+ * with another day or word where the curator gives one, or keep what readers see.
+ */
+export async function answerHeldPeriod(experienceId: number, body: HeldPeriodAnswerBody): Promise<HeldPeriodAnswered> {
+  return postExperiencesByIdHeldPeriods(experienceId, body);
 }
 
 /**
@@ -691,4 +711,9 @@ export async function settlePlaceIdentifier(
   body: IdentifierVerdictBody,
 ): Promise<IdentifierSettled> {
   return postExperiencesByIdIdentifiers(experienceId, body);
+}
+
+/** A place's standing periods for the curate dialog's Dates section (#2649). */
+export async function fetchExperienceStanding(experienceId: number): Promise<PlaceStanding> {
+  return getExperiencesByIdStanding(experienceId);
 }

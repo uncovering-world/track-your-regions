@@ -16,7 +16,7 @@ import {
 } from '@mui/material';
 import { useMutation } from '@tanstack/react-query';
 import {
-  setExperienceState,
+  setExperienceState, setExperienceStanding,
   acceptSourceValue,
   declineSourceValue,
   type AcceptSourceResult,
@@ -62,24 +62,30 @@ export function MissingCard({ item, onDone }: { item: ReviewQueueItem; onDone: (
 function PlaceMissingCard({ item, onDone }: { item: ReviewQueueItem; onDone: (message?: string, experienceId?: number) => void }) {
   const [note, setNote] = useState('');
   const decide = useMutation({
-    mutationFn: (decision: { membership?: SourceMembership } | ({ gone: true } & Reasoned<typeof GONE_REASON_CODES>)) =>
-      setExperienceState(item.id, {
-        // Words written under "Other…" are the answer's; else the card's note.
-        note: note || undefined,
-        ...decision,
-        // What this card is showing, flag included. The server compares it
-        // with what is stored, which is the only way it can tell a card drawn
-        // before the question was answered from a correction made with the
-        // current state in view — and the second must stay possible, or a
-        // mis-clicked verdict could never be taken back. The flag matters on
-        // its own: a run that re-lists the object clears it and leaves both
-        // axes alone, so this card would otherwise still match.
-        expected: {
-          membership: item.source_membership,
-          gone: item.gone,
-          flagged: item.missing_since != null,
-        },
-      }),
+    mutationFn: async (decision: { membership: SourceMembership } | ({ gone: true } & Reasoned<typeof GONE_REASON_CODES>)): Promise<unknown> =>
+      'gone' in decision
+        // Lost is the place's standing, its own answer: it closes the standing
+        // periods, with the card's view of whether the place was gone.
+        ? setExperienceStanding(item.id, {
+          answer: 'gone', reasonCode: decision.reasonCode, note: decision.note ?? (note || undefined),
+          expected: { gone: item.gone },
+        })
+        : setExperienceState(item.id, {
+          // Words written under "Other…" are the answer's; else the card's note.
+          note: note || undefined,
+          membership: decision.membership,
+          // What this card is showing, flag included. The server compares it
+          // with what is stored, which is the only way it can tell a card drawn
+          // before the question was answered from a correction made with the
+          // current state in view — and the second must stay possible, or a
+          // mis-clicked verdict could never be taken back. The flag matters on
+          // its own: a run that re-lists the object clears it and leaves the
+          // listing alone, so this card would otherwise still match.
+          expected: {
+            membership: item.source_membership,
+            flagged: item.missing_since != null,
+          },
+        }),
     onSettled: (_data, error) => onDone(error ? messageFor(item, error) : undefined, item.id),
   });
 

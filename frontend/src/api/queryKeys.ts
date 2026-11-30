@@ -172,6 +172,8 @@ export const queryKeys = {
     placeKinds: (experienceId: Id) => ['curation', 'placeKinds', experienceId] as const,
     /** What the List says of a World Heritage Site, for the curator's card (#2648). A correction invalidates the place's. */
     placeHeritage: (experienceId: Id) => ['curation', 'placeHeritage', experienceId] as const,
+    /** A place's standing periods, for the curate dialog's Dates section (#2649). A standing answer invalidates the place's. */
+    placeStanding: (experienceId: Id) => ['curation', 'placeStanding', experienceId] as const,
     /** A place's parts and the wholes it is a part of (#2118). A word on a pair invalidates every place's, since it moves two cards. */
     placePartsAll: ['curation', 'placeParts'] as const,
     placeParts: (experienceId: Id) => ['curation', 'placeParts', experienceId] as const,
