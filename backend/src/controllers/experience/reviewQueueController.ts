@@ -34,6 +34,7 @@ import { queryMergeProposals } from './reviewQueueMergeProposals.js';
 import { queryPinQuestions } from './reviewQueuePinQuestions.js';
 import { queryVisitQuestions } from './reviewQueueVisitQuestions.js';
 import { queryHeldPeriods } from './heldPeriods.js';
+import { queryTimeProposals } from './timeProposals.js';
 import { queryFindSites } from './reviewQueueFindSites.js';
 import { queryApproximatePoints } from './reviewQueueApproximatePoints.js';
 import { queryConflicts } from './reviewQueueConflicts.js';
@@ -493,6 +494,11 @@ export async function getReviewQueue(
   const heldPeriods = await hydrate(heldPeriodsIds, () => queryHeldPeriods(
     heldPeriodsIds, { params, membershipSourceFilter, membershipScopeFilter },
   ));
+  // A closure or a season OpenStreetMap's opening hours propose (#2649), one card per proposal.
+  const timeProposalsIds = idsOf('time-proposals');
+  const timeProposals = await hydrate(timeProposalsIds, () => queryTimeProposals(
+    timeProposalsIds, { params, membershipSourceFilter, membershipScopeFilter },
+  ));
 
   // What counts as `arrival`: the reasoning is on `arrivalOpenSql`
   // (`reviewQueuePredicates.ts`).
@@ -660,6 +666,7 @@ export async function getReviewQueue(
     pinQuestions: cards(pinQuestions),
     visitQuestions: cards(visitQuestions),
     heldPeriods: cards(heldPeriods),
+    timeProposals: cards(timeProposals),
     approximatePoints: cards(approximatePoints),
     approximateUnhinted: cards(approximateUnhinted),
     findSites: cards(findSites),
@@ -700,7 +707,8 @@ export async function getReviewQueue(
 /** Every list of cards the page answers, each of which carries `crowding`. */
 const QUEUE_CARD_LISTS = [
   'missing', 'refused', 'keptOut', 'conflicts', 'sources', 'componentItems', 'mergeProposals', 'pinQuestions',
-  'visitQuestions', 'heldPeriods', 'approximatePoints', 'approximateUnhinted', 'findSites', 'arrivals', 'held', 'contents', 'withdrawn',
+  'visitQuestions', 'heldPeriods', 'timeProposals', 'approximatePoints', 'approximateUnhinted', 'findSites', 'arrivals', 'held',
+  'contents', 'withdrawn',
   'answeredWithdrawals', 'refusedParts',
 ] as const;
 

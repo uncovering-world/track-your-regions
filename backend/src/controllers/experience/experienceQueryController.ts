@@ -27,6 +27,7 @@ import { inscribedYearSql } from '../../db/inscription.js';
 import { countedMembershipSql, countedMembershipsSql, kindCountSql } from './experienceCounts.js';
 import { buildRegionQueries } from './experienceRegionQuery.js';
 import { noLongerMarkSql, noLongerQuery } from './noLongerSection.js';
+import { marksOf, marksOfPlace, withMarks } from './closureMarks.js';
 import { placeTimeSql } from './placeTime.js';
 import { regionTailCountsQuery } from './experienceTailQuery.js';
 import { maySeeUnreadExperience } from './experienceScope.js';
@@ -227,7 +228,8 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
     ORDER BY wv.name, r.name
   `, [id, isAdmin, maySeeUnread]);
 
-  return experienceDetailOf(result.rows[0], regionsResult.rows);
+  // A closure in force and a season, read by the place's id beside its card (#2649).
+  return experienceDetailOf(result.rows[0], regionsResult.rows, await marksOfPlace(id));
 }
 
 /**
@@ -278,11 +280,14 @@ export async function getExperiencesByRegion(
   // Beside it, what the list leaves out of a crowded city, by kind and type
   // (ADR-0172): the counts the list offers its tail by; and each kind's
   // section of what is no longer there or no longer listed (ADR-0217
-  // decision 7), which neither the list nor its count holds.
-  const [countResult, tailCounts, noLonger] = await Promise.all([
+  // decision 7), which neither the list nor its count holds; and the marks of
+  // the page's closures and seasons, by its ids, so the list's own plan does
+  // not move (#2649).
+  const [countResult, tailCounts, noLonger, marks] = await Promise.all([
     pool.query(countQuery, [regionId]),
     pool.query<{ kind_id: number; type: string | null; count: number }>(regionTailCountsQuery(includeChildren), [regionId]),
     pool.query(section.query, section.params),
+    marksOf(result.rows.map((row: { id: number }) => row.id)),
   ]);
 
   // Get region info
@@ -299,7 +304,7 @@ export async function getExperiencesByRegion(
   return {
     region: { id: region.id, name: region.name, world_view_name: region.world_view_name },
     // The driver's rows, read as the columns `buildRegionQueries` selects.
-    experiences: result.rows.map(row => experienceOf(withDangerFields(row) as ExperienceListRow)),
+    experiences: withMarks(result.rows.map(row => experienceOf(withDangerFields(row) as ExperienceListRow)), marks),
     total: countResult.rows[0].total,
     noLonger: noLonger.rows.map(row => noLongerOf(withDangerFields(row) as NoLongerRow)),
     crowdedOut: tailCounts.rows.map(row => ({ kindId: row.kind_id, type: row.type, count: row.count })),

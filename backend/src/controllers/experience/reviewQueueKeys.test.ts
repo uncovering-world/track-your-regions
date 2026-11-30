@@ -22,6 +22,7 @@ import {
   conflictChangeOpenSql, mergeProposalOpenSql, pairMembershipSql, visitQuestionOpenSql,
 } from './reviewQueuePredicates.js';
 import { contentsWaitingSql } from './waitingCounts.js';
+import { membershipOfferedSql } from '../../db/membership.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceCurationRoutes } from '../../routes/experienceRoutes.js';
 
@@ -114,11 +115,12 @@ describe('queryQueueKeys', () => {
     // (#1264) —, component items (#1272), near places with similar names
     // (#1249), pin questions (#1367), visit questions (#1770), and roughly
     // placed components with a hint (#1853) and with none (#1903), and sites a run
-    // proposed finds for (#2304), and places whose dates a run held back (#2649). The scope CTE's own join reads
+    // proposed finds for (#2304), places whose dates a run held back (#2649), and closures and seasons
+    // OpenStreetMap proposes (#2649). The scope CTE's own join reads
     // `r.parent_region_id = s.id`, so it is not counted here, and dropping the
     // predicate from one branch fails this.
     expect(lastCall()[0].match(/JOIN curator_scoped_regions s ON s\.id = er\.region_id/g))
-      .toHaveLength(17);
+      .toHaveLength(18);
   });
 
   it('dates a pair of near places by the newest proposal, anchors it on the lower id and scopes it by either place (#1249)', async () => {
@@ -178,11 +180,21 @@ describe('queryQueueKeys', () => {
     expect(KIND_RANK['find-sites']).toBe(KIND_RANK['held-periods'] - 1);
   });
 
-  it('files the places whose dates a run held back last of all, under no run (#2649)', async () => {
+  it('files the places whose dates a run held back after the finds, under no run (#2649)', async () => {
     await queryQueueKeys(base);
     const [sql] = lastCall();
     expect(sql).toContain(`'held-periods', ${KIND_RANK['held-periods']}, e.id, e.name, array_agg(DISTINCT m.source_id), NULL::int, max(rp.asked_at)`);
-    expect(Math.max(...Object.values(KIND_RANK))).toBe(KIND_RANK['held-periods']);
+    expect(KIND_RANK['held-periods']).toBe(KIND_RANK['time-proposals'] - 1);
+  });
+
+  it('files the closures and seasons OpenStreetMap proposes last of all, on places a kind offers (#2649)', async () => {
+    await queryQueueKeys(base);
+    const [sql] = lastCall();
+    const proposals = between(sql, "SELECT 'time-proposals'", ', searched AS (');
+    expect(proposals).toContain(`'time-proposals', ${KIND_RANK['time-proposals']}, e.id, e.name, array_agg(DISTINCT m.source_id), NULL::int, max(p.created_at)`);
+    expect(proposals).toContain('p.decided_at IS NULL AND p.refused_at IS NULL');
+    expect(proposals).toContain(membershipOfferedSql('m'));
+    expect(Math.max(...Object.values(KIND_RANK))).toBe(KIND_RANK['time-proposals']);
   });
 
   it('dates a site\'s candidate items by the newest proposal and files them under no run (#1272)', async () => {

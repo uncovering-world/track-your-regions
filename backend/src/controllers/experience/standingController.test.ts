@@ -17,10 +17,10 @@ vi.mock('../../db/index.js', () => ({
 import { pool } from '../../db/index.js';
 import { OBJECT_LOCK } from '../../db/locks.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
-import { experienceCurationRoutes } from '../../routes/experienceRoutes.js';
+import { experienceTimeRoutes } from '../../routes/experienceTimeRoutes.js';
 import { answerStandingUnderLock } from './standingController.js';
 
-const postStanding = routeAt(experienceCurationRoutes, '/:id/standing', 'post');
+const postStanding = routeAt(experienceTimeRoutes, '/:id/standing', 'post');
 
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
 const mockedConnect = pool.connect as unknown as ReturnType<typeof vi.fn>;

@@ -2624,6 +2624,62 @@ export const ExperienceSourceMembership = {
 } as const;
 
 /**
+ * Why it is closed, where a curator said: renovation, repair, safety.
+ */
+export type ClosureMarkWhy = typeof ClosureMarkWhy[keyof typeof ClosureMarkWhy] | null;
+
+
+export const ClosureMarkWhy = {
+  renovation: 'renovation',
+  repair: 'repair',
+  safety: 'safety',
+  other: 'other',
+} as const;
+
+/**
+ * Its last day, to the precision a curator confirmed: "Closed until 2027" on the Pergamon Museum, "Closed until December 2028" on Turku Cathedral. Null on a closure with no end known: "Closed for now".
+ */
+export type ClosureMarkUntil = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+
+/**
+ * A closure in force today (ADR-0217 decision 9, #2649): the place stays in every list and every count, greyed with this mark. One past its end is not sent.
+ */
+export interface ClosureMark {
+  /** Its last day, to the precision a curator confirmed: "Closed until 2027" on the Pergamon Museum, "Closed until December 2028" on Turku Cathedral. Null on a closure with no end known: "Closed for now". */
+  until: ClosureMarkUntil;
+  /** Why it is closed, where a curator said: renovation, repair, safety. */
+  why: ClosureMarkWhy;
+}
+
+/**
+ * The months of every year a place can be visited (ADR-0217 decision 9, #2649).
+ */
+export interface SeasonMark {
+  /**
+     * The first month it is open, 1 to 12: May on Verla.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  from_month: number;
+  /**
+     * The last month it is open: September on Verla.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  until_month: number;
+  /** The months move from year to year, and the mark reads "Usually open from …". */
+  shifts: boolean;
+}
+
+/**
  * One object in a region's list.
  */
 export interface Experience {
@@ -2723,6 +2779,10 @@ export interface Experience {
   missing_since: string | null;
   /** Whether the reader could first see this recently: published, and inside the kind's window or this reader's own week (#529). */
   is_new: boolean;
+  /** Only on a place closed today, in every kind or in this row's: the row is greyed and still counted (#2649). */
+  closure?: ClosureMark;
+  /** Only on a place open in some months of the year (#2649). */
+  season?: SeasonMark;
 }
 
 export type NoLongerExperienceSourceMembership = typeof NoLongerExperienceSourceMembership[keyof typeof NoLongerExperienceSourceMembership];
@@ -2904,6 +2964,10 @@ export interface NoLongerExperience {
   missing_since: string | null;
   /** Whether the reader could first see this recently: published, and inside the kind's window or this reader's own week (#529). */
   is_new: boolean;
+  /** Only on a place closed today, in every kind or in this row's: the row is greyed and still counted (#2649). */
+  closure?: ClosureMark;
+  /** Only on a place open in some months of the year (#2649). */
+  season?: SeasonMark;
   no_longer: NoLongerMark;
 }
 
@@ -3449,6 +3513,10 @@ export interface ExperienceDetail {
   /** How many offered leaves the place has, the N of a whole's "k of N" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, such as an edition, whose casts are its own points, or a whole whose parts all wait for a curator. */
   leaf_count: number | null;
   time: PlaceTime;
+  /** The closure in force today for every kind the place is in, or null. */
+  closure: ClosureMark | null;
+  /** Its season, or null where it is open all year or no curator confirmed one. */
+  season: SeasonMark | null;
 }
 
 /**
@@ -4144,6 +4212,9 @@ export const CurationLogEntryAction = {
   part_put_back: 'part_put_back',
   part_replaced: 'part_replaced',
   held_period_answered: 'held_period_answered',
+  time_proposal_answered: 'time_proposal_answered',
+  closure_changed: 'closure_changed',
+  season_changed: 'season_changed',
 } as const;
 
 /**
@@ -4384,6 +4455,7 @@ export const ReviewQueueItemKind = {
   'approximate-unhinted': 'approximate-unhinted',
   'find-sites': 'find-sites',
   'held-periods': 'held-periods',
+  'time-proposals': 'time-proposals',
 } as const;
 
 /**
@@ -5579,6 +5651,79 @@ export interface HeldPeriod {
   proposed: Period[];
 }
 
+export type TimeProposalWhat = typeof TimeProposalWhat[keyof typeof TimeProposalWhat];
+
+
+export const TimeProposalWhat = {
+  closure: 'closure',
+  season: 'season',
+} as const;
+
+/**
+ * A closure's first day, where stated: Turku Cathedral, 9 February 2026.
+ */
+export type TimeProposalFrom = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+
+/**
+ * A closure's last day, where stated: Turku Cathedral, 2 December 2028. Null on the Pergamon Museum's "off", which a curator completes.
+ */
+export type TimeProposalUntil = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+
+/**
+ * A closure or a season OpenStreetMap's opening hours propose for a place (#2649, ADR-0217 decision 13): nothing is shown until a curator confirms it.
+ */
+export interface TimeProposal {
+  /**
+     * Answered by id.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  proposalId: number;
+  what: TimeProposalWhat;
+  /** A closure's first day, where stated: Turku Cathedral, 9 February 2026. */
+  from: TimeProposalFrom;
+  /** A closure's last day, where stated: Turku Cathedral, 2 December 2028. Null on the Pergamon Museum's "off", which a curator completes. */
+  until: TimeProposalUntil;
+  /** A season's first open month: May on Verla. */
+  fromMonth: number | null;
+  /** A season's last open month: September on Verla. */
+  untilMonth: number | null;
+  /** The OpenStreetMap object it was read from, `way/313659704`, which the card links to. */
+  osmRef: string;
+  /** The object's `opening_hours` as it stands. */
+  openingHours: string;
+  /** @nullable */
+  osmName: string | null;
+  /**
+     * The object's description, or the comment in its opening hours.
+     * @nullable
+     */
+  osmDescription: string | null;
+  /**
+     * The day the layer it was read from is current to: the card's "OpenStreetMap, as of".
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+     */
+  layerAsOf: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
+  proposedAt: string;
+}
+
 /**
  * How crowded a membership's city is (ADR-0172, ADR-0180): on a review card, and on a kind of a place's curation dialog.
  */
@@ -5833,6 +5978,8 @@ export interface ReviewQueueItem {
   visit_question?: VisitQuestion | null;
   /** `held-periods` items only (#2649): one card per held list. */
   held_period?: HeldPeriod | null;
+  /** `time-proposals` items only (#2649): one card per proposal. */
+  time_proposal?: TimeProposal | null;
   /** How crowded the city of the membership this card asks about is (#2282), so the card offers the window over its type and says whether it is shadowed without reading the window. Null for a kind with no display rule, a type its kind exempts, a place holding a work a reader is shown, a place with no point, or a card about no membership. */
   crowding?: CardCrowding | null;
 }
@@ -5858,6 +6005,7 @@ export const QueueKind = {
   'approximate-unhinted': 'approximate-unhinted',
   'find-sites': 'find-sites',
   'held-periods': 'held-periods',
+  'time-proposals': 'time-proposals',
 } as const;
 
 /**
@@ -5907,6 +6055,7 @@ export const QueueFacetsKindItemKind = {
   'approximate-unhinted': 'approximate-unhinted',
   'find-sites': 'find-sites',
   'held-periods': 'held-periods',
+  'time-proposals': 'time-proposals',
   arrival: 'arrival',
   held: 'held',
   contents: 'contents',
@@ -6036,6 +6185,8 @@ export interface ReviewQueue {
   visitQuestions: ReviewQueueItem[];
   /** Lists of a place's periods a run held back for a curator, on places readers see (#2649). */
   heldPeriods: ReviewQueueItem[];
+  /** Closures and seasons OpenStreetMap's opening hours propose for places readers see (#2649). */
+  timeProposals: ReviewQueueItem[];
   /** Serial sites whose components the World Heritage list placed only roughly (#1853). */
   approximatePoints: ReviewQueueItem[];
   /** Serial sites with a component the World Heritage list placed only roughly and nothing says where else it may stand (#1903): kept or placed by hand. */
@@ -6160,6 +6311,7 @@ export const ReviewAnswerBodyRowsItemKind = {
   'approximate-unhinted': 'approximate-unhinted',
   'find-sites': 'find-sites',
   'held-periods': 'held-periods',
+  'time-proposals': 'time-proposals',
 } as const;
 
 export type ReviewAnswerBodyRowsItem = {
@@ -6869,232 +7021,6 @@ export interface ExperienceStateResult {
   experienceId: number;
   /** Whether the source still lists it: `former` once it has delisted it. */
   sourceMembership: ExperienceStateResultSourceMembership;
-}
-
-/**
- * A place's standing as the curate dialog shows it (#2649).
- */
-export interface PlaceStanding {
-  /** Whether the place is gone: it has standing periods and none is open. */
-  gone: boolean;
-  /** Its standing periods for every kind, in time order. */
-  periods: Period[];
-  /**
-     * The source whose view they are; null where none is held.
-     * @nullable
-     */
-  source: string | null;
-  /**
-     * The Wikidata item that source knows the place by, where its ids are Wikidata's.
-     * @nullable
-     */
-  item: string | null;
-  /** Whether a curator set them, or decided the source's view. */
-  byCurator: boolean;
-}
-
-export type PlaceStandingBodyAnswer = typeof PlaceStandingBodyAnswer[keyof typeof PlaceStandingBodyAnswer];
-
-
-export const PlaceStandingBodyAnswer = {
-  gone: 'gone',
-  stands: 'stands',
-} as const;
-
-/**
- * With gone: the day it ended, a year before the common era negative; null or absent where it is not known.
- */
-export type PlaceStandingBodyUntil = {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-} | null;
-
-/**
- * With gone: how it ended; null or absent where it is not known.
- */
-export type PlaceStandingBodyEnding = typeof PlaceStandingBodyEnding[keyof typeof PlaceStandingBodyEnding] | null;
-
-
-export const PlaceStandingBodyEnding = {
-  destroyed: 'destroyed',
-  demolished: 'demolished',
-  removed: 'removed',
-  collapsed: 'collapsed',
-} as const;
-
-/**
- * Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A gone answer's reasons, a correction's on a place already gone, a taken-back one's with stands.
- */
-export type PlaceStandingBodyReasonCode = typeof PlaceStandingBodyReasonCode[keyof typeof PlaceStandingBodyReasonCode];
-
-
-export const PlaceStandingBodyReasonCode = {
-  'missing-from-rule': 'missing-from-rule',
-  other: 'other',
-  'never-gone': 'never-gone',
-  rebuilt: 'rebuilt',
-  'source-page': 'source-page',
-  'place-history': 'place-history',
-  'official-notice': 'official-notice',
-} as const;
-
-export type PlaceStandingBodyExpected = {
-  gone: boolean;
-};
-
-export interface PlaceStandingBody {
-  answer: PlaceStandingBodyAnswer;
-  /** With gone: the day it ended, a year before the common era negative; null or absent where it is not known. */
-  until?: PlaceStandingBodyUntil;
-  /** With gone: how it ended; null or absent where it is not known. */
-  ending?: PlaceStandingBodyEnding;
-  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A gone answer's reasons, a correction's on a place already gone, a taken-back one's with stands. */
-  reasonCode: PlaceStandingBodyReasonCode;
-  /** @maxLength 1000 */
-  note?: string;
-  /**
-     * The region the curator had open when acting, recorded as where they were working; grants nothing.
-     * @maximum 2147483647
-     * @exclusiveMinimum 0
-     */
-  regionId?: number;
-  expected: PlaceStandingBodyExpected;
-}
-
-/**
- * Whether a place stands, as a curator's answer left it.
- */
-export interface ExperienceStandingResult {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  experienceId: number;
-  /** Whether it is gone: it has standing periods and none is open (ADR-0217 decision 5). A curator's gone closes them, and taking it back opens the last one again. */
-  gone: boolean;
-}
-
-export type HeldPeriodAnswerBodySays = typeof HeldPeriodAnswerBodySays[keyof typeof HeldPeriodAnswerBodySays];
-
-
-export const HeldPeriodAnswerBodySays = {
-  stood: 'stood',
-  used: 'used',
-  closed: 'closed',
-  held: 'held',
-} as const;
-
-export type HeldPeriodAnswerBodyAnswer = typeof HeldPeriodAnswerBodyAnswer[keyof typeof HeldPeriodAnswerBodyAnswer];
-
-
-export const HeldPeriodAnswerBodyAnswer = {
-  yes: 'yes',
-  no: 'no',
-} as const;
-
-/**
- * With yes: the day it ended instead of the source's; null where not known.
- */
-export type HeldPeriodAnswerBodyUntil = {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-} | null;
-
-/**
- * With yes, on the place's standing: how it ended instead of the source's word; null where not known.
- */
-export type HeldPeriodAnswerBodyEnding = typeof HeldPeriodAnswerBodyEnding[keyof typeof HeldPeriodAnswerBodyEnding] | null;
-
-
-export const HeldPeriodAnswerBodyEnding = {
-  destroyed: 'destroyed',
-  demolished: 'demolished',
-  removed: 'removed',
-  collapsed: 'collapsed',
-} as const;
-
-/**
- * With yes: the day it opened instead of the source's; null where not known.
- */
-export type HeldPeriodAnswerBodyFrom = {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  year: number;
-  month: number | null;
-  day: number | null;
-} | null;
-
-/**
- * Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A confirmation's reasons with yes, a refusal's with no.
- */
-export type HeldPeriodAnswerBodyReasonCode = typeof HeldPeriodAnswerBodyReasonCode[keyof typeof HeldPeriodAnswerBodyReasonCode];
-
-
-export const HeldPeriodAnswerBodyReasonCode = {
-  'official-notice': 'official-notice',
-  'place-history': 'place-history',
-  'own-website': 'own-website',
-  other: 'other',
-  'never-gone': 'never-gone',
-  rebuilt: 'rebuilt',
-  'source-page': 'source-page',
-} as const;
-
-export type HeldPeriodAnswerBodyExpected = {
-  askedAt: string;
-};
-
-export interface HeldPeriodAnswerBody {
-  /**
-     * @maximum 2147483647
-     * @exclusiveMinimum 0
-     */
-  recordId: number;
-  ofMembership: boolean;
-  says: HeldPeriodAnswerBodySays;
-  answer: HeldPeriodAnswerBodyAnswer;
-  /** With yes: the day it ended instead of the source's; null where not known. */
-  until?: HeldPeriodAnswerBodyUntil;
-  /** With yes, on the place's standing: how it ended instead of the source's word; null where not known. */
-  ending?: HeldPeriodAnswerBodyEnding;
-  /** With yes: the day it opened instead of the source's; null where not known. */
-  from?: HeldPeriodAnswerBodyFrom;
-  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A confirmation's reasons with yes, a refusal's with no. */
-  reasonCode: HeldPeriodAnswerBodyReasonCode;
-  /** @maxLength 1000 */
-  note?: string;
-  /**
-     * The region the curator had open when acting, recorded as where they were working; grants nothing.
-     * @maximum 2147483647
-     * @exclusiveMinimum 0
-     */
-  regionId?: number;
-  expected: HeldPeriodAnswerBodyExpected;
-}
-
-/**
- * A held list answered.
- */
-export interface HeldPeriodAnswered {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  experienceId: number;
-  /** Whether the place is gone once the answer is written. */
-  gone: boolean;
 }
 
 export type LifecycleStateBodyMembership = typeof LifecycleStateBodyMembership[keyof typeof LifecycleStateBodyMembership];
@@ -10065,6 +9991,542 @@ export interface HeritageCorrected {
   /** The facts this correction changed and claimed. */
   corrected: HeritageCorrectedCorrectedItem[];
 }
+
+/**
+ * A place's standing as the curate dialog shows it (#2649).
+ */
+export interface PlaceStanding {
+  /** Whether the place is gone: it has standing periods and none is open. */
+  gone: boolean;
+  /** Its standing periods for every kind, in time order. */
+  periods: Period[];
+  /**
+     * The source whose view they are; null where none is held.
+     * @nullable
+     */
+  source: string | null;
+  /**
+     * The Wikidata item that source knows the place by, where its ids are Wikidata's.
+     * @nullable
+     */
+  item: string | null;
+  /** Whether a curator set them, or decided the source's view. */
+  byCurator: boolean;
+}
+
+export type PlaceStandingBodyAnswer = typeof PlaceStandingBodyAnswer[keyof typeof PlaceStandingBodyAnswer];
+
+
+export const PlaceStandingBodyAnswer = {
+  gone: 'gone',
+  stands: 'stands',
+} as const;
+
+/**
+ * With gone: the day it ended, a year before the common era negative; null or absent where it is not known.
+ */
+export type PlaceStandingBodyUntil = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+
+/**
+ * With gone: how it ended; null or absent where it is not known.
+ */
+export type PlaceStandingBodyEnding = typeof PlaceStandingBodyEnding[keyof typeof PlaceStandingBodyEnding] | null;
+
+
+export const PlaceStandingBodyEnding = {
+  destroyed: 'destroyed',
+  demolished: 'demolished',
+  removed: 'removed',
+  collapsed: 'collapsed',
+} as const;
+
+/**
+ * Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A gone answer's reasons, a correction's on a place already gone, a taken-back one's with stands.
+ */
+export type PlaceStandingBodyReasonCode = typeof PlaceStandingBodyReasonCode[keyof typeof PlaceStandingBodyReasonCode];
+
+
+export const PlaceStandingBodyReasonCode = {
+  'missing-from-rule': 'missing-from-rule',
+  other: 'other',
+  'never-gone': 'never-gone',
+  rebuilt: 'rebuilt',
+  'source-page': 'source-page',
+  'place-history': 'place-history',
+  'official-notice': 'official-notice',
+} as const;
+
+export type PlaceStandingBodyExpected = {
+  gone: boolean;
+};
+
+export interface PlaceStandingBody {
+  answer: PlaceStandingBodyAnswer;
+  /** With gone: the day it ended, a year before the common era negative; null or absent where it is not known. */
+  until?: PlaceStandingBodyUntil;
+  /** With gone: how it ended; null or absent where it is not known. */
+  ending?: PlaceStandingBodyEnding;
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A gone answer's reasons, a correction's on a place already gone, a taken-back one's with stands. */
+  reasonCode: PlaceStandingBodyReasonCode;
+  /** @maxLength 1000 */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+  expected: PlaceStandingBodyExpected;
+}
+
+/**
+ * Whether a place stands, as a curator's answer left it.
+ */
+export interface ExperienceStandingResult {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  experienceId: number;
+  /** Whether it is gone: it has standing periods and none is open (ADR-0217 decision 5). A curator's gone closes them, and taking it back opens the last one again. */
+  gone: boolean;
+}
+
+export type HeldPeriodAnswerBodySays = typeof HeldPeriodAnswerBodySays[keyof typeof HeldPeriodAnswerBodySays];
+
+
+export const HeldPeriodAnswerBodySays = {
+  stood: 'stood',
+  used: 'used',
+  closed: 'closed',
+  held: 'held',
+} as const;
+
+export type HeldPeriodAnswerBodyAnswer = typeof HeldPeriodAnswerBodyAnswer[keyof typeof HeldPeriodAnswerBodyAnswer];
+
+
+export const HeldPeriodAnswerBodyAnswer = {
+  yes: 'yes',
+  no: 'no',
+} as const;
+
+/**
+ * With yes: the day it ended instead of the source's; null where not known.
+ */
+export type HeldPeriodAnswerBodyUntil = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+
+/**
+ * With yes, on the place's standing: how it ended instead of the source's word; null where not known.
+ */
+export type HeldPeriodAnswerBodyEnding = typeof HeldPeriodAnswerBodyEnding[keyof typeof HeldPeriodAnswerBodyEnding] | null;
+
+
+export const HeldPeriodAnswerBodyEnding = {
+  destroyed: 'destroyed',
+  demolished: 'demolished',
+  removed: 'removed',
+  collapsed: 'collapsed',
+} as const;
+
+/**
+ * With yes: the day it opened instead of the source's; null where not known.
+ */
+export type HeldPeriodAnswerBodyFrom = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+
+/**
+ * Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A confirmation's reasons with yes, a refusal's with no.
+ */
+export type HeldPeriodAnswerBodyReasonCode = typeof HeldPeriodAnswerBodyReasonCode[keyof typeof HeldPeriodAnswerBodyReasonCode];
+
+
+export const HeldPeriodAnswerBodyReasonCode = {
+  'official-notice': 'official-notice',
+  'place-history': 'place-history',
+  'own-website': 'own-website',
+  other: 'other',
+  'never-gone': 'never-gone',
+  rebuilt: 'rebuilt',
+  'source-page': 'source-page',
+} as const;
+
+export type HeldPeriodAnswerBodyExpected = {
+  askedAt: string;
+};
+
+export interface HeldPeriodAnswerBody {
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  recordId: number;
+  ofMembership: boolean;
+  says: HeldPeriodAnswerBodySays;
+  answer: HeldPeriodAnswerBodyAnswer;
+  /** With yes: the day it ended instead of the source's; null where not known. */
+  until?: HeldPeriodAnswerBodyUntil;
+  /** With yes, on the place's standing: how it ended instead of the source's word; null where not known. */
+  ending?: HeldPeriodAnswerBodyEnding;
+  /** With yes: the day it opened instead of the source's; null where not known. */
+  from?: HeldPeriodAnswerBodyFrom;
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A confirmation's reasons with yes, a refusal's with no. */
+  reasonCode: HeldPeriodAnswerBodyReasonCode;
+  /** @maxLength 1000 */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+  expected: HeldPeriodAnswerBodyExpected;
+}
+
+/**
+ * A held list answered.
+ */
+export interface HeldPeriodAnswered {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  experienceId: number;
+  /** Whether the place is gone once the answer is written. */
+  gone: boolean;
+}
+
+export type TimeProposalAnswerBodyAnswer = typeof TimeProposalAnswerBodyAnswer[keyof typeof TimeProposalAnswerBodyAnswer];
+
+
+export const TimeProposalAnswerBodyAnswer = {
+  yes: 'yes',
+  no: 'no',
+} as const;
+
+/**
+ * With yes on a closure: why it is closed.
+ */
+export type TimeProposalAnswerBodyWhy = typeof TimeProposalAnswerBodyWhy[keyof typeof TimeProposalAnswerBodyWhy] | null;
+
+
+export const TimeProposalAnswerBodyWhy = {
+  renovation: 'renovation',
+  repair: 'repair',
+  safety: 'safety',
+  other: 'other',
+} as const;
+
+/**
+ * With yes on a closure: its last day; null where no end is known, absent for the one proposed.
+ */
+export type TimeProposalAnswerBodyUntil = {
+  /**
+     * @minimum 1
+     * @maximum 9999
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+
+/**
+ * Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A confirmation's reasons with yes, a refusal's with no.
+ */
+export type TimeProposalAnswerBodyReasonCode = typeof TimeProposalAnswerBodyReasonCode[keyof typeof TimeProposalAnswerBodyReasonCode];
+
+
+export const TimeProposalAnswerBodyReasonCode = {
+  'own-website': 'own-website',
+  'official-notice': 'official-notice',
+  other: 'other',
+  'source-page': 'source-page',
+} as const;
+
+export interface TimeProposalAnswerBody {
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  proposalId: number;
+  answer: TimeProposalAnswerBodyAnswer;
+  /** With yes on a closure: why it is closed. */
+  why?: TimeProposalAnswerBodyWhy;
+  /** With yes on a closure: its last day; null where no end is known, absent for the one proposed. */
+  until?: TimeProposalAnswerBodyUntil;
+  /**
+     * With yes on a season: its first open month, absent for the one proposed.
+     * @minimum 1
+     * @maximum 12
+     */
+  fromMonth?: number;
+  /**
+     * With yes on a season: its last open month, absent for the one proposed.
+     * @minimum 1
+     * @maximum 12
+     */
+  untilMonth?: number;
+  /** With yes on a season: the months move from year to year. */
+  shifts?: boolean;
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A confirmation's reasons with yes, a refusal's with no. */
+  reasonCode: TimeProposalAnswerBodyReasonCode;
+  /** @maxLength 1000 */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+}
+
+/**
+ * A proposal answered.
+ */
+export interface TimeProposalAnswered {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  experienceId: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  proposalId: number;
+}
+
+export type PlaceClosureWhy = typeof PlaceClosureWhy[keyof typeof PlaceClosureWhy] | null;
+
+
+export const PlaceClosureWhy = {
+  renovation: 'renovation',
+  repair: 'repair',
+  safety: 'safety',
+  other: 'other',
+} as const;
+
+/**
+ * Null on one a curator entered without a proposal.
+ */
+export type PlaceClosureReadFrom = {
+  /** The OpenStreetMap object, `way/313659704`. */
+  osmRef: string;
+  /** Its `opening_hours` as it was read. */
+  openingHours: string;
+  /**
+     * The day the layer it was read from was current to.
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+     */
+  layerAsOf: string;
+} | null;
+
+export interface PlaceClosure {
+  /**
+     * Names the closure in an end or a correction; never reused.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  from: PeriodDate | null;
+  /** Its last day; null where no end is known. */
+  until: PeriodDate | null;
+  why: PlaceClosureWhy;
+  /** Whether it holds today: begun, and not past its last day. One that does not is not shown to readers. */
+  inForce: boolean;
+  /** Whether it has not begun yet: confirmed today for a renovation from 1 March 2027, shown to readers from that day. */
+  ahead: boolean;
+  /** Null on one a curator entered without a proposal. */
+  readFrom: PlaceClosureReadFrom;
+  /**
+     * The curator who confirmed or last corrected it, by name; null where unknown.
+     * @nullable
+     */
+  decidedBy: string | null;
+  decidedByYou: boolean;
+  decidedAt: string | null;
+}
+
+/**
+ * Null on one a curator entered without a proposal.
+ */
+export type PlaceSeasonReadFrom = {
+  /** The OpenStreetMap object, `way/313659704`. */
+  osmRef: string;
+  /** Its `opening_hours` as it was read. */
+  openingHours: string;
+  /**
+     * The day the layer it was read from was current to.
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+     */
+  layerAsOf: string;
+} | null;
+
+export interface PlaceSeason {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  fromMonth: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  untilMonth: number;
+  shifts: boolean;
+  /** Null on one a curator entered without a proposal. */
+  readFrom: PlaceSeasonReadFrom;
+  /**
+     * The curator who confirmed or last corrected it, by name; null where unknown.
+     * @nullable
+     */
+  decidedBy: string | null;
+  decidedByYou: boolean;
+  decidedAt: string | null;
+}
+
+/**
+ * A place's closures and seasons as the curate dialog shows them (#2649, mock C7).
+ */
+export interface PlaceClosuresAndSeasons {
+  /** Its closures, the latest first. */
+  closures: PlaceClosure[];
+  seasons: PlaceSeason[];
+}
+
+export type ClosureChangeBody = {
+  act: 'end';
+  /**
+     * The closure, as the closures read names it.
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  closureId: number;
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
+  reasonCode: 'reopened' | 'never-closed' | 'other';
+  /** @maxLength 1000 */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+} | {
+  act: 'correct';
+  /**
+     * The closure, as the closures read names it.
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  closureId: number;
+  why: 'renovation' | 'repair' | 'safety' | 'other' | null;
+  /** Its last day, or null where no end is known. */
+  until: {
+  /**
+     * @minimum 1
+     * @maximum 9999
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
+  reasonCode: 'own-website' | 'official-notice' | 'other';
+  /** @maxLength 1000 */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+};
+
+/**
+ * A closure or a season changed.
+ */
+export interface ClosuresChanged {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  experienceId: number;
+}
+
+export type SeasonChangeBody = {
+  act: 'correct';
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  seasonId: number;
+  /**
+     * @minimum 1
+     * @maximum 12
+     */
+  fromMonth: number;
+  /**
+     * @minimum 1
+     * @maximum 12
+     */
+  untilMonth: number;
+  shifts: boolean;
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
+  reasonCode: 'own-website' | 'other';
+  /** @maxLength 1000 */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+} | {
+  act: 'remove';
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  seasonId: number;
+  /** Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. */
+  reasonCode: 'no-longer-seasonal' | 'never-seasonal' | 'other';
+  /** @maxLength 1000 */
+  note?: string;
+  /**
+     * The region the curator had open when acting, recorded as where they were working; grants nothing.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId?: number;
+};
 
 /**
  * One place found by name.
@@ -15005,111 +15467,6 @@ return apiFetch<ExperienceStateResult>(getPostExperiencesByIdStateUrl(id),
 
 
 
-export const getGetExperiencesByIdStandingUrl = (id: number,) => {
-
-
-
-
-  return `/api/experiences/${encodeURIComponent(String(id))}/standing`
-}
-
-/**
- * Requires a curator or an admin.
- * @summary A place's standing periods, whose view they are and the item that source knows it by, for the curate dialog
- */
-export const getExperiencesByIdStanding = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<PlaceStanding> => {
-
-  return apiFetch<PlaceStanding>(getGetExperiencesByIdStandingUrl(id),
-  {
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-export const getPostExperiencesByIdStandingUrl = (id: number,) => {
-
-
-
-
-  return `/api/experiences/${encodeURIComponent(String(id))}/standing`
-}
-
-/**
- * Requires a curator or an admin.
- * @summary Record whether a place still stands, and when and how it ended, or take that back
- */
-export const postExperiencesByIdStanding = async (id: number,
-    placeStandingBody: PlaceStandingBody, options?: Parameters<typeof apiFetch>[1]): Promise<ExperienceStandingResult> => {
-
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return apiFetch<ExperienceStandingResult>(getPostExperiencesByIdStandingUrl(id),
-  {
-    ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(placeStandingBody)
-  }
-);}
-
-
-
-export const getPostExperiencesByIdHeldPeriodsUrl = (id: number,) => {
-
-
-
-
-  return `/api/experiences/${encodeURIComponent(String(id))}/held-periods`
-}
-
-/**
- * Requires a curator or an admin.
- * @summary Answer a list of a place's dates a run held back: take the source's, with another day or word, or keep what readers see
- */
-export const postExperiencesByIdHeldPeriods = async (id: number,
-    heldPeriodAnswerBody: HeldPeriodAnswerBody, options?: Parameters<typeof apiFetch>[1]): Promise<HeldPeriodAnswered> => {
-
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return apiFetch<HeldPeriodAnswered>(getPostExperiencesByIdHeldPeriodsUrl(id),
-  {
-    ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(heldPeriodAnswerBody)
-  }
-);}
-
-
-
 export const getPostExperiencesLocationsByLocationIdStateUrl = (locationId: number,) => {
 
 
@@ -16932,6 +17289,256 @@ return apiFetch<HeritageCorrected>(getPutExperiencesByIdHeritageUrl(id),
     method: 'PUT',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(heritageCorrectionBody)
+  }
+);}
+
+
+
+export const getGetExperiencesByIdStandingUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/standing`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary A place's standing periods, whose view they are and the item that source knows it by, for the curate dialog
+ */
+export const getExperiencesByIdStanding = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<PlaceStanding> => {
+
+  return apiFetch<PlaceStanding>(getGetExperiencesByIdStandingUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getPostExperiencesByIdStandingUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/standing`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Record whether a place still stands, and when and how it ended, or take that back
+ */
+export const postExperiencesByIdStanding = async (id: number,
+    placeStandingBody: PlaceStandingBody, options?: Parameters<typeof apiFetch>[1]): Promise<ExperienceStandingResult> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<ExperienceStandingResult>(getPostExperiencesByIdStandingUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(placeStandingBody)
+  }
+);}
+
+
+
+export const getPostExperiencesByIdHeldPeriodsUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/held-periods`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Answer a list of a place's dates a run held back: take the source's, with another day or word, or keep what readers see
+ */
+export const postExperiencesByIdHeldPeriods = async (id: number,
+    heldPeriodAnswerBody: HeldPeriodAnswerBody, options?: Parameters<typeof apiFetch>[1]): Promise<HeldPeriodAnswered> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<HeldPeriodAnswered>(getPostExperiencesByIdHeldPeriodsUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(heldPeriodAnswerBody)
+  }
+);}
+
+
+
+export const getPostExperiencesByIdTimeProposalsUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/time-proposals`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Answer a closure or a season OpenStreetMap's opening hours propose: confirm it, completed, or refuse it
+ */
+export const postExperiencesByIdTimeProposals = async (id: number,
+    timeProposalAnswerBody: TimeProposalAnswerBody, options?: Parameters<typeof apiFetch>[1]): Promise<TimeProposalAnswered> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<TimeProposalAnswered>(getPostExperiencesByIdTimeProposalsUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(timeProposalAnswerBody)
+  }
+);}
+
+
+
+export const getGetExperiencesByIdClosuresUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/closures`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary A place's closures and seasons, where each was read and who confirmed it, for the curate dialog
+ */
+export const getExperiencesByIdClosures = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<PlaceClosuresAndSeasons> => {
+
+  return apiFetch<PlaceClosuresAndSeasons>(getGetExperiencesByIdClosuresUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getPostExperiencesByIdClosuresUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/closures`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary End one of a place's closures, or correct its reason and end
+ */
+export const postExperiencesByIdClosures = async (id: number,
+    closureChangeBody: ClosureChangeBody, options?: Parameters<typeof apiFetch>[1]): Promise<ClosuresChanged> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<ClosuresChanged>(getPostExperiencesByIdClosuresUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(closureChangeBody)
+  }
+);}
+
+
+
+export const getPostExperiencesByIdSeasonsUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/seasons`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Correct the months of one of a place's seasons, or remove it
+ */
+export const postExperiencesByIdSeasons = async (id: number,
+    seasonChangeBody: SeasonChangeBody, options?: Parameters<typeof apiFetch>[1]): Promise<ClosuresChanged> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<ClosuresChanged>(getPostExperiencesByIdSeasonsUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(seasonChangeBody)
   }
 );}
 

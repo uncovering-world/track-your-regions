@@ -4,7 +4,7 @@
  */
 
 import { z } from 'zod/v4';
-import { DATE_SPANS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
+import { CLOSURE_REASONS, DATE_SPANS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
 
 /** One end of a period as a source or a curator states it (`db/placePeriodsWriter.ts`). */
 export const PeriodDate = z.strictObject({
@@ -34,3 +34,49 @@ export const PlaceStanding = z.strictObject({
   byCurator: z.boolean().describe('Whether a curator set them, or decided the source\'s view.'),
 }).describe("A place's standing as the curate dialog shows it (#2649).");
 export type PlaceStanding = z.infer<typeof PlaceStanding>;
+
+/** Where a closure or a season was read before a curator confirmed it (ADR-0059 decision 2). */
+const ReadFrom = z.strictObject({
+  osmRef: z.string().describe('The OpenStreetMap object, `way/313659704`.'),
+  openingHours: z.string().describe('Its `opening_hours` as it was read.'),
+  layerAsOf: z.iso.datetime({ offset: true }).describe('The day the layer it was read from was current to.'),
+}).nullable().describe('Null on one a curator entered without a proposal.');
+
+const Decided = {
+  decidedBy: z.string().nullable().describe('The curator who confirmed or last corrected it, by name; null where unknown.'),
+  decidedByYou: z.boolean(),
+  decidedAt: z.iso.datetime({ offset: true }).nullable(),
+};
+
+export const PlaceClosure = z.strictObject({
+  id: z.number().int().describe('Names the closure in an end or a correction; never reused.'),
+  from: PeriodDate.nullable(),
+  until: PeriodDate.nullable().describe('Its last day; null where no end is known.'),
+  why: z.enum(CLOSURE_REASONS).nullable(),
+  inForce: z.boolean().describe('Whether it holds today: begun, and not past its last day. One that does not is not shown to readers.'),
+  ahead: z.boolean().describe('Whether it has not begun yet: confirmed today for a renovation from 1 March 2027, shown to readers from that day.'),
+  readFrom: ReadFrom,
+  ...Decided,
+});
+export type PlaceClosure = z.infer<typeof PlaceClosure>;
+
+export const PlaceSeason = z.strictObject({
+  id: z.number().int(),
+  fromMonth: z.number().int(),
+  untilMonth: z.number().int(),
+  shifts: z.boolean(),
+  readFrom: ReadFrom,
+  ...Decided,
+});
+export type PlaceSeason = z.infer<typeof PlaceSeason>;
+
+export const PlaceClosuresAndSeasons = z.strictObject({
+  closures: z.array(PlaceClosure).describe('Its closures, the latest first.'),
+  seasons: z.array(PlaceSeason),
+}).describe("A place's closures and seasons as the curate dialog shows them (#2649, mock C7).");
+export type PlaceClosuresAndSeasons = z.infer<typeof PlaceClosuresAndSeasons>;
+
+export const ClosuresChanged = z.strictObject({
+  experienceId: z.number().int(),
+}).describe('A closure or a season changed.');
+export type ClosuresChanged = z.infer<typeof ClosuresChanged>;

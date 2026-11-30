@@ -453,6 +453,41 @@ export const HeldPeriodAnswered = z.strictObject({
 }).describe('A held list answered.');
 export type HeldPeriodAnswered = z.infer<typeof HeldPeriodAnswered>;
 
+/** A day as OpenStreetMap's `opening_hours` states it: a year, and its month and day where given. */
+const StatedDay = z.strictObject({
+  year: z.number().int(),
+  month: z.number().int().nullable(),
+  day: z.number().int().nullable(),
+});
+
+export const TimeProposal = z.strictObject({
+  proposalId: z.number().int().describe('Answered by id.'),
+  what: z.enum(['closure', 'season']),
+  from: StatedDay.nullable().describe('A closure\'s first day, where stated: Turku Cathedral, 9 February 2026.'),
+  until: StatedDay.nullable().describe(
+    'A closure\'s last day, where stated: Turku Cathedral, 2 December 2028. Null on the Pergamon Museum\'s "off",'
+    + ' which a curator completes.',
+  ),
+  fromMonth: z.number().int().nullable().describe('A season\'s first open month: May on Verla.'),
+  untilMonth: z.number().int().nullable().describe('A season\'s last open month: September on Verla.'),
+  osmRef: z.string().describe('The OpenStreetMap object it was read from, `way/313659704`, which the card links to.'),
+  openingHours: z.string().describe('The object\'s `opening_hours` as it stands.'),
+  osmName: z.string().nullable(),
+  osmDescription: z.string().nullable().describe('The object\'s description, or the comment in its opening hours.'),
+  layerAsOf: timestamp.describe('The day the layer it was read from is current to: the card\'s "OpenStreetMap, as of".'),
+  proposedAt: timestamp,
+}).describe(
+  "A closure or a season OpenStreetMap's opening hours propose for a place (#2649, ADR-0217 decision 13): nothing is"
+  + ' shown until a curator confirms it.',
+);
+export type TimeProposal = z.infer<typeof TimeProposal>;
+
+export const TimeProposalAnswered = z.strictObject({
+  experienceId: z.number().int(),
+  proposalId: z.number().int(),
+}).describe('A proposal answered.');
+export type TimeProposalAnswered = z.infer<typeof TimeProposalAnswered>;
+
 export const PartOf = z.strictObject({
   id: z.number().int().describe('The whole, which a card opens for curation by it (#2293).'),
   name: z.string(),
@@ -622,6 +657,7 @@ export const ReviewQueueItem = z.strictObject({
   pin_question: PinQuestion.nullable().optional().describe('`pin-question` items only (#1367).'),
   visit_question: VisitQuestion.nullable().optional().describe('`visit-question` items only (#1770).'),
   held_period: HeldPeriod.nullable().optional().describe('`held-periods` items only (#2649): one card per held list.'),
+  time_proposal: TimeProposal.nullable().optional().describe('`time-proposals` items only (#2649): one card per proposal.'),
   crowding: CardCrowding.nullable().optional().describe(
     'How crowded the city of the membership this card asks about is (#2282), so the card offers the window over'
     + ' its type and says whether it is shadowed without reading the window. Null for a kind with no display rule,'
@@ -701,6 +737,7 @@ export const ReviewQueue = z.strictObject({
   pinQuestions: z.array(ReviewQueueItem).describe("Curators' admission pins a run no longer agrees with (#1367)."),
   visitQuestions: z.array(ReviewQueueItem).describe('Offered places few witnesses vouch for and Jev reads as nothing to see (#1770).'),
   heldPeriods: z.array(ReviewQueueItem).describe("Lists of a place's periods a run held back for a curator, on places readers see (#2649)."),
+  timeProposals: z.array(ReviewQueueItem).describe("Closures and seasons OpenStreetMap's opening hours propose for places readers see (#2649)."),
   approximatePoints: z.array(ReviewQueueItem).describe('Serial sites whose components the World Heritage list placed only roughly (#1853).'),
   approximateUnhinted: z.array(ReviewQueueItem).describe('Serial sites with a component the World Heritage list placed only roughly and nothing says where else it may stand (#1903): kept or placed by hand.'),
   findSites: z.array(ReviewQueueItem).describe('Sites a run proposed finds for, from the finds\' own points, that no curator has answered (#2304).'),

@@ -70,6 +70,7 @@ import {
 } from './reviewQueuePredicates.js';
 import { answeringPlaceSql, pointsShownSql } from '../../db/placePoints.js';
 import { heldPeriodsKeysSql } from './heldPeriodPredicates.js';
+import { timeProposalsKeysSql } from './timeProposalPredicates.js';
 import { placeViewSourcesSql } from '../../db/sourceViews.js';
 
 /**
@@ -86,12 +87,14 @@ import { placeViewSourcesSql } from '../../db/sourceViews.js';
  * place is as a curator left it, and the question is whether that answer still
  * stands. Last, a place a kind offers that few witnesses vouch for and Jev
  * reads as nothing to see (#1770): a suggestion, which a curator confirms or
- * turns down, about a place no source disputes.
+ * turns down, about a place no source disputes. After it, a closure or a season
+ * OpenStreetMap's opening hours propose (#2649): readers see nothing of it
+ * until a curator says yes.
  */
 export const KIND_RANK: Record<QueueKind, number> = {
   conflict: 1, sources: 2, waiting: 3, withdrawn: 4, refused: 5, missing: 6, 'component-items': 7,
   'merge-proposals': 8, 'pin-question': 9, 'visit-question': 10, 'approximate-points': 11, 'approximate-unhinted': 12,
-  'find-sites': 13, 'held-periods': 14,
+  'find-sites': 13, 'held-periods': 14, 'time-proposals': 15,
 };
 
 // The words a `kind` chip may carry, and the only ones, are `QUEUE_KINDS` and
@@ -923,6 +926,7 @@ export function scopedQuestionsSql(
     UNION ALL${approximatePointsKeysSql(membershipScopeFilter, false)}
     UNION ALL${findSitesKeysSql(membershipScopeFilter)}
     UNION ALL${heldPeriodsKeysSql(KIND_RANK['held-periods'], membershipScopeFilter)}
+    UNION ALL${timeProposalsKeysSql(KIND_RANK['time-proposals'], membershipScopeFilter)}
   )
 , searched AS (
     SELECT k.kind, k.rank, k.id, k.name, k.source_ids, k.run_id, k.asked_at, k.subs

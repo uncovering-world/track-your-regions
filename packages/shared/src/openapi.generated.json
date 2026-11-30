@@ -6842,7 +6842,10 @@
                 "part_taken_out",
                 "part_put_back",
                 "part_replaced",
-                "held_period_answered"
+                "held_period_answered",
+                "time_proposal_answered",
+                "closure_changed",
+                "season_changed"
               ]
             }
           },
@@ -7007,7 +7010,10 @@
                 "part_taken_out",
                 "part_put_back",
                 "part_replaced",
-                "held_period_answered"
+                "held_period_answered",
+                "time_proposal_answered",
+                "closure_changed",
+                "season_changed"
               ]
             }
           },
@@ -14575,174 +14581,6 @@
         }
       }
     },
-    "/api/experiences/{id}/standing": {
-      "get": {
-        "operationId": "getExperiencesByIdStanding",
-        "summary": "A place's standing periods, whose view they are and the item that source knows it by, for the curate dialog",
-        "tags": [
-          "experiences"
-        ],
-        "description": "Requires a curator or an admin.",
-        "x-access": "curator",
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 2147483647
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The answer.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlaceStanding"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "A failure.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "operationId": "postExperiencesByIdStanding",
-        "summary": "Record whether a place still stands, and when and how it ended, or take that back",
-        "tags": [
-          "experiences"
-        ],
-        "description": "Requires a curator or an admin.",
-        "x-access": "curator",
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 2147483647
-            },
-            "required": true
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PlaceStandingBody"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "The answer.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ExperienceStandingResult"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "A failure.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/experiences/{id}/held-periods": {
-      "post": {
-        "operationId": "postExperiencesByIdHeldPeriods",
-        "summary": "Answer a list of a place's dates a run held back: take the source's, with another day or word, or keep what readers see",
-        "tags": [
-          "experiences"
-        ],
-        "description": "Requires a curator or an admin.",
-        "x-access": "curator",
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 2147483647
-            },
-            "required": true
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/HeldPeriodAnswerBody"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "The answer.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HeldPeriodAnswered"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "A failure.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/experiences/locations/{locationId}/state": {
       "post": {
         "operationId": "postExperiencesLocationsByLocationIdState",
@@ -17857,6 +17695,402 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HeritageCorrected"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/{id}/standing": {
+      "get": {
+        "operationId": "getExperiencesByIdStanding",
+        "summary": "A place's standing periods, whose view they are and the item that source knows it by, for the curate dialog",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceStanding"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "postExperiencesByIdStanding",
+        "summary": "Record whether a place still stands, and when and how it ended, or take that back",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlaceStandingBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExperienceStandingResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/{id}/held-periods": {
+      "post": {
+        "operationId": "postExperiencesByIdHeldPeriods",
+        "summary": "Answer a list of a place's dates a run held back: take the source's, with another day or word, or keep what readers see",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeldPeriodAnswerBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeldPeriodAnswered"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/{id}/time-proposals": {
+      "post": {
+        "operationId": "postExperiencesByIdTimeProposals",
+        "summary": "Answer a closure or a season OpenStreetMap's opening hours propose: confirm it, completed, or refuse it",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimeProposalAnswerBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimeProposalAnswered"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/{id}/closures": {
+      "get": {
+        "operationId": "getExperiencesByIdClosures",
+        "summary": "A place's closures and seasons, where each was read and who confirmed it, for the curate dialog",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceClosuresAndSeasons"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "postExperiencesByIdClosures",
+        "summary": "End one of a place's closures, or correct its reason and end",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClosureChangeBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClosuresChanged"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/{id}/seasons": {
+      "post": {
+        "operationId": "postExperiencesByIdSeasons",
+        "summary": "Correct the months of one of a place's seasons, or remove it",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SeasonChangeBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClosuresChanged"
                 }
               }
             }
@@ -21083,6 +21317,245 @@
           "choices"
         ]
       },
+      "ClosureChangeBody": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "act": {
+                "type": "string",
+                "const": "end"
+              },
+              "closureId": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991,
+                "description": "The closure, as the closures read names it."
+              },
+              "reasonCode": {
+                "type": "string",
+                "enum": [
+                  "reopened",
+                  "never-closed",
+                  "other"
+                ],
+                "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why."
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionId": {
+                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "act",
+              "closureId",
+              "reasonCode"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "act": {
+                "type": "string",
+                "const": "correct"
+              },
+              "closureId": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991,
+                "description": "The closure, as the closures read names it."
+              },
+              "why": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "renovation",
+                      "repair",
+                      "safety",
+                      "other"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "until": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "year": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9999
+                      },
+                      "month": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 12
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "day": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 31
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "year",
+                      "month",
+                      "day"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Its last day, or null where no end is known."
+              },
+              "reasonCode": {
+                "type": "string",
+                "enum": [
+                  "own-website",
+                  "official-notice",
+                  "other"
+                ],
+                "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why."
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionId": {
+                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "act",
+              "closureId",
+              "why",
+              "until",
+              "reasonCode"
+            ]
+          }
+        ],
+        "type": "object"
+      },
+      "ClosureMark": {
+        "type": "object",
+        "properties": {
+          "until": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "month": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "day": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Its last day, to the precision a curator confirmed: \"Closed until 2027\" on the Pergamon Museum, \"Closed until December 2028\" on Turku Cathedral. Null on a closure with no end known: \"Closed for now\"."
+          },
+          "why": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "renovation",
+                  "repair",
+                  "safety",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why it is closed, where a curator said: renovation, repair, safety."
+          }
+        },
+        "required": [
+          "until",
+          "why"
+        ],
+        "additionalProperties": false,
+        "description": "A closure in force today (ADR-0217 decision 9, #2649): the place stays in every list and every count, greyed with this mark. One past its end is not sent."
+      },
+      "ClosuresChanged": {
+        "type": "object",
+        "properties": {
+          "experienceId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "experienceId"
+        ],
+        "additionalProperties": false,
+        "description": "A closure or a season changed."
+      },
       "ClusterGeoInfo": {
         "type": "object",
         "properties": {
@@ -24096,7 +24569,10 @@
               "part_taken_out",
               "part_put_back",
               "part_replaced",
-              "held_period_answered"
+              "held_period_answered",
+              "time_proposal_answered",
+              "closure_changed",
+              "season_changed"
             ]
           },
           "region_id": {
@@ -24330,7 +24806,10 @@
               "part_taken_out",
               "part_put_back",
               "part_replaced",
-              "held_period_answered"
+              "held_period_answered",
+              "time_proposal_answered",
+              "closure_changed",
+              "season_changed"
             ]
           },
           "created_at": {
@@ -27060,6 +27539,14 @@
           "is_new": {
             "type": "boolean",
             "description": "Whether the reader could first see this recently: published, and inside the kind's window or this reader's own week (#529)."
+          },
+          "closure": {
+            "description": "Only on a place closed today, in every kind or in this row's: the row is greyed and still counted (#2649).",
+            "$ref": "#/components/schemas/ClosureMark"
+          },
+          "season": {
+            "description": "Only on a place open in some months of the year (#2649).",
+            "$ref": "#/components/schemas/SeasonMark"
           }
         },
         "required": [
@@ -27534,6 +28021,28 @@
           },
           "time": {
             "$ref": "#/components/schemas/PlaceTime"
+          },
+          "closure": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClosureMark"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The closure in force today for every kind the place is in, or null."
+          },
+          "season": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SeasonMark"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Its season, or null where it is open all year or no curator confirmed one."
           }
         },
         "required": [
@@ -27574,7 +28083,9 @@
           "part_of",
           "has_own_point",
           "leaf_count",
-          "time"
+          "time",
+          "closure",
+          "season"
         ],
         "additionalProperties": false,
         "description": "One object, as its own page reads it."
@@ -35088,6 +35599,14 @@
             "type": "boolean",
             "description": "Whether the reader could first see this recently: published, and inside the kind's window or this reader's own week (#529)."
           },
+          "closure": {
+            "description": "Only on a place closed today, in every kind or in this row's: the row is greyed and still counted (#2649).",
+            "$ref": "#/components/schemas/ClosureMark"
+          },
+          "season": {
+            "description": "Only on a place open in some months of the year (#2649).",
+            "$ref": "#/components/schemas/SeasonMark"
+          },
           "no_longer": {
             "$ref": "#/components/schemas/NoLongerMark"
           }
@@ -36631,6 +37150,154 @@
         "additionalProperties": false,
         "description": "What OpenStreetMap holds at a point: the object nearest it, at the level of a building (Nominatim's reverse lookup). Every field null where it holds nothing there. The data is OpenStreetMap contributors', under the ODbL."
       },
+      "PlaceClosure": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Names the closure in an end or a correction; never reused."
+          },
+          "from": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PeriodDate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "until": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PeriodDate"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Its last day; null where no end is known."
+          },
+          "why": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "renovation",
+                  "repair",
+                  "safety",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "inForce": {
+            "type": "boolean",
+            "description": "Whether it holds today: begun, and not past its last day. One that does not is not shown to readers."
+          },
+          "ahead": {
+            "type": "boolean",
+            "description": "Whether it has not begun yet: confirmed today for a renovation from 1 March 2027, shown to readers from that day."
+          },
+          "readFrom": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "osmRef": {
+                    "type": "string",
+                    "description": "The OpenStreetMap object, `way/313659704`."
+                  },
+                  "openingHours": {
+                    "type": "string",
+                    "description": "Its `opening_hours` as it was read."
+                  },
+                  "layerAsOf": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                    "description": "The day the layer it was read from was current to."
+                  }
+                },
+                "required": [
+                  "osmRef",
+                  "openingHours",
+                  "layerAsOf"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null on one a curator entered without a proposal."
+          },
+          "decidedBy": {
+            "description": "The curator who confirmed or last corrected it, by name; null where unknown.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "decidedByYou": {
+            "type": "boolean"
+          },
+          "decidedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "from",
+          "until",
+          "why",
+          "inForce",
+          "ahead",
+          "readFrom",
+          "decidedBy",
+          "decidedByYou",
+          "decidedAt"
+        ],
+        "additionalProperties": false
+      },
+      "PlaceClosuresAndSeasons": {
+        "type": "object",
+        "properties": {
+          "closures": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlaceClosure"
+            },
+            "description": "Its closures, the latest first."
+          },
+          "seasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlaceSeason"
+            }
+          }
+        },
+        "required": [
+          "closures",
+          "seasons"
+        ],
+        "additionalProperties": false,
+        "description": "A place's closures and seasons as the curate dialog shows them (#2649, mock C7)."
+      },
       "PlaceFocus": {
         "type": "object",
         "properties": {
@@ -37394,6 +38061,95 @@
         ],
         "additionalProperties": false,
         "description": "Places found by name."
+      },
+      "PlaceSeason": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "fromMonth": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "untilMonth": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "shifts": {
+            "type": "boolean"
+          },
+          "readFrom": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "osmRef": {
+                    "type": "string",
+                    "description": "The OpenStreetMap object, `way/313659704`."
+                  },
+                  "openingHours": {
+                    "type": "string",
+                    "description": "Its `opening_hours` as it was read."
+                  },
+                  "layerAsOf": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                    "description": "The day the layer it was read from was current to."
+                  }
+                },
+                "required": [
+                  "osmRef",
+                  "openingHours",
+                  "layerAsOf"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null on one a curator entered without a proposal."
+          },
+          "decidedBy": {
+            "description": "The curator who confirmed or last corrected it, by name; null where unknown.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "decidedByYou": {
+            "type": "boolean"
+          },
+          "decidedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "fromMonth",
+          "untilMonth",
+          "shifts",
+          "readFrom",
+          "decidedBy",
+          "decidedByYou",
+          "decidedAt"
+        ],
+        "additionalProperties": false
       },
       "PlaceStanding": {
         "type": "object",
@@ -39037,6 +39793,7 @@
                     "approximate-unhinted",
                     "find-sites",
                     "held-periods",
+                    "time-proposals",
                     "arrival",
                     "held",
                     "contents"
@@ -39252,7 +40009,8 @@
           "approximate-points",
           "approximate-unhinted",
           "find-sites",
-          "held-periods"
+          "held-periods",
+          "time-proposals"
         ],
         "description": "The class of an open question, which a batch answer names a row by."
       },
@@ -41536,7 +42294,8 @@
                     "approximate-points",
                     "approximate-unhinted",
                     "find-sites",
-                    "held-periods"
+                    "held-periods",
+                    "time-proposals"
                   ]
                 },
                 "id": {
@@ -41934,6 +42693,13 @@
             },
             "description": "Lists of a place's periods a run held back for a curator, on places readers see (#2649)."
           },
+          "timeProposals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewQueueItem"
+            },
+            "description": "Closures and seasons OpenStreetMap's opening hours propose for places readers see (#2649)."
+          },
           "approximatePoints": {
             "type": "array",
             "items": {
@@ -42112,6 +42878,7 @@
           "pinQuestions",
           "visitQuestions",
           "heldPeriods",
+          "timeProposals",
           "approximatePoints",
           "approximateUnhinted",
           "findSites",
@@ -42203,7 +42970,8 @@
               "approximate-points",
               "approximate-unhinted",
               "find-sites",
-              "held-periods"
+              "held-periods",
+              "time-proposals"
             ]
           },
           "membership_id": {
@@ -42836,6 +43604,17 @@
               }
             ]
           },
+          "time_proposal": {
+            "description": "`time-proposals` items only (#2649): one card per proposal.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TimeProposal"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "crowding": {
             "description": "How crowded the city of the membership this card asks about is (#2282), so the card offers the window over its type and says whether it is shadowed without reading the window. Null for a kind with no display rule, a type its kind exempts, a place holding a work a reader is shown, a place with no point, or a card about no membership.",
             "anyOf": [
@@ -43080,6 +43859,130 @@
         ],
         "additionalProperties": false,
         "description": "The parameters a region's hull was saved with."
+      },
+      "SeasonChangeBody": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "act": {
+                "type": "string",
+                "const": "correct"
+              },
+              "seasonId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              },
+              "fromMonth": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              },
+              "untilMonth": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              },
+              "shifts": {
+                "type": "boolean"
+              },
+              "reasonCode": {
+                "type": "string",
+                "enum": [
+                  "own-website",
+                  "other"
+                ],
+                "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why."
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionId": {
+                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "act",
+              "seasonId",
+              "fromMonth",
+              "untilMonth",
+              "shifts",
+              "reasonCode"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "act": {
+                "type": "string",
+                "const": "remove"
+              },
+              "seasonId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              },
+              "reasonCode": {
+                "type": "string",
+                "enum": [
+                  "no-longer-seasonal",
+                  "never-seasonal",
+                  "other"
+                ],
+                "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why."
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionId": {
+                "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "act",
+              "seasonId",
+              "reasonCode"
+            ]
+          }
+        ],
+        "type": "object"
+      },
+      "SeasonMark": {
+        "type": "object",
+        "properties": {
+          "from_month": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The first month it is open, 1 to 12: May on Verla."
+          },
+          "until_month": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The last month it is open: September on Verla."
+          },
+          "shifts": {
+            "type": "boolean",
+            "description": "The months move from year to year, and the mark reads \"Usually open from …\"."
+          }
+        },
+        "required": [
+          "from_month",
+          "until_month",
+          "shifts"
+        ],
+        "additionalProperties": false,
+        "description": "The months of every year a place can be visited (ADR-0217 decision 9, #2649)."
       },
       "SelectionAccepted": {
         "type": "object",
@@ -45607,6 +46510,337 @@
         ],
         "additionalProperties": false,
         "description": "A place a tick gave a visit it did not have."
+      },
+      "TimeProposal": {
+        "type": "object",
+        "properties": {
+          "proposalId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Answered by id."
+          },
+          "what": {
+            "type": "string",
+            "enum": [
+              "closure",
+              "season"
+            ]
+          },
+          "from": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "month": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "day": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A closure's first day, where stated: Turku Cathedral, 9 February 2026."
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "month": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "day": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A closure's last day, where stated: Turku Cathedral, 2 December 2028. Null on the Pergamon Museum's \"off\", which a curator completes."
+          },
+          "fromMonth": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A season's first open month: May on Verla."
+          },
+          "untilMonth": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A season's last open month: September on Verla."
+          },
+          "osmRef": {
+            "type": "string",
+            "description": "The OpenStreetMap object it was read from, `way/313659704`, which the card links to."
+          },
+          "openingHours": {
+            "type": "string",
+            "description": "The object's `opening_hours` as it stands."
+          },
+          "osmName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "osmDescription": {
+            "description": "The object's description, or the comment in its opening hours.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "layerAsOf": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+            "description": "The day the layer it was read from is current to: the card's \"OpenStreetMap, as of\"."
+          },
+          "proposedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          }
+        },
+        "required": [
+          "proposalId",
+          "what",
+          "from",
+          "until",
+          "fromMonth",
+          "untilMonth",
+          "osmRef",
+          "openingHours",
+          "osmName",
+          "osmDescription",
+          "layerAsOf",
+          "proposedAt"
+        ],
+        "additionalProperties": false,
+        "description": "A closure or a season OpenStreetMap's opening hours propose for a place (#2649, ADR-0217 decision 13): nothing is shown until a curator confirms it."
+      },
+      "TimeProposalAnswerBody": {
+        "type": "object",
+        "properties": {
+          "proposalId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647
+          },
+          "answer": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          },
+          "why": {
+            "description": "With yes on a closure: why it is closed.",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "renovation",
+                  "repair",
+                  "safety",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "until": {
+            "description": "With yes on a closure: its last day; null where no end is known, absent for the one proposed.",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9999
+                  },
+                  "month": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 12
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "day": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 31
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fromMonth": {
+            "description": "With yes on a season: its first open month, absent for the one proposed.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "untilMonth": {
+            "description": "With yes on a season: its last open month, absent for the one proposed.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "shifts": {
+            "description": "With yes on a season: the months move from year to year.",
+            "type": "boolean"
+          },
+          "reasonCode": {
+            "type": "string",
+            "enum": [
+              "own-website",
+              "official-notice",
+              "other",
+              "source-page"
+            ],
+            "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A confirmation's reasons with yes, a refusal's with no."
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "regionId": {
+            "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647
+          }
+        },
+        "required": [
+          "proposalId",
+          "answer",
+          "reasonCode"
+        ]
+      },
+      "TimeProposalAnswered": {
+        "type": "object",
+        "properties": {
+          "experienceId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "proposalId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "experienceId",
+          "proposalId"
+        ],
+        "additionalProperties": false,
+        "description": "A proposal answered."
       },
       "TokenUsage": {
         "type": "object",
