@@ -67,6 +67,12 @@ export interface SyncProgress {
    */
   askingVisitQuestions?: boolean;
   /**
+   * What the run proposed of its offered places' closures and seasons from
+   * OpenStreetMap's opening hours (#2649), once it has: nothing where no
+   * object of the layer carries any.
+   */
+  timeProposals?: TimeProposalTally;
+  /**
    * The step the run is on, of how many, and how far through it (#1356), for
    * a run that reports through the shared shape: the component item finder
    * and the picture repairs so far.
@@ -109,6 +115,18 @@ export interface VisitQuestionTally {
   /** Places the map or their article's lead could not be read for, left for the next run. */
   unread?: number;
   /** The asking failed (a source not answering, a write refused): nothing was asked, and the next run asks. */
+  failed?: boolean;
+}
+
+/** What a run proposed of its offered places' closures and seasons (#2649). */
+export interface TimeProposalTally {
+  /** The layer's objects with opening hours that carry an offered place's item. */
+  objects: number;
+  /** Proposals written for a curator (on a preview, those it would write). */
+  proposed: number;
+  /** Unanswered proposals taken back, as the objects no longer say them. */
+  withdrawn: number;
+  /** The step failed: nothing was proposed, and the next run proposes. */
   failed?: boolean;
 }
 

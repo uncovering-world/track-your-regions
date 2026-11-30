@@ -25,6 +25,7 @@ import {
 import { recordItemOutcome, recordItemFailure, recordFilteredEntities, recordPutBackTypes } from './itemOutcome.js';
 import { applyAdmissionSweep, badgeAdmitted, questionPins } from './admissionStep.js';
 import { askVisitQuestions } from './visit/visitQuestions.js';
+import { proposeOpeningTimes } from './timeProposals.js';
 import { refreshWikipediaEditions } from './wikipediaEditions.js';
 import { proposeFindSites } from './findSiteProposals.js';
 import {
@@ -363,6 +364,14 @@ export async function orchestrateSync<T>(
     await questionPins(config, progress, filtered ?? [], seenExternalIds, sweep, unread, options.askAboutPins === true, fetched.spareTier);
 
     changesRecorded = await recordChangesetOrMark(changes, errorDetails, progress, logPrefix);
+
+    // What the layer's opening hours propose of the offered places' closures
+    // and seasons (#2649): local and quick, a curator's question and never a
+    // write to a place, so a failure is logged and said in the closing line.
+    await proposeOpeningTimes(sourceId, progress).catch((error: unknown) => {
+      console.error('%s Proposing closures and seasons failed:', logPrefix, error);
+      progress.timeProposals = { objects: 0, proposed: 0, withdrawn: 0, failed: true };
+    });
 
     // After the changeset, so the run's own record is kept before its longest
     // tail. A question is the run's record, not its work: a failure — Wikidata
