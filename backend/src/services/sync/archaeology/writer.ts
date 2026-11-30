@@ -171,7 +171,7 @@ export function rememberRun(facts: {
  * word rather than a second copy of it in metadata (#814).
  *
  * The signal the nature was read off (`natureWhy`) is not stored: on a held row
- * the sentence a curator reads carries it already (`admissionNote`), and on an
+ * the reason a curator reads carries it already (`admissionWhy`), and on an
  * admitted one it is the run's own bookkeeping, re-derived every pass.
  */
 async function processMuseum(
@@ -181,10 +181,6 @@ async function processMuseum(
 ): Promise<ProcessItemResult> {
   const metadata = {
     wikidataQid: item.qid,
-    // The question a held row asks: the run's own note about its pass, so it
-    // goes past the gate and past a claim and no card is ever raised about it
-    // (`SYNC_OWNED_METADATA_KEYS`, #571).
-    admissionNote: item.admissionNote,
     sitelinksCount: item.sitelinks,
     website: item.website,
     wikipediaUrl: item.articleUrl || null,
@@ -211,6 +207,8 @@ async function processMuseum(
     imageUrl: item.imageUrl,
     itemPictures: item.itemPictures,
     metadata,
+    // Why the rule admits it, written on the membership as its code and evidence.
+    admissionWhy: item.admissionWhy ?? null,
     // Every class the rule read, what English Wikipedia files the article
     // under, the nature those two answered with and the works the pass placed:
     // the run's reading, kept with the membership (`ruleReads.ts`). Wikipedia's
@@ -312,11 +310,6 @@ async function processSite(
     // Kept separable, with the object, the tag, the date and the door beside
     // the value (ADR-0059 decision 2). Nothing else on this row comes from OSM.
     osm: { ...item.osm, door: item.osm.door ?? theOsmDoor() },
-    // The question a row the tree did not vouch for asks a curator (#895),
-    // under the museum row's key so the card reads both the same way. On the
-    // kind's membership, written whole every pass (`kindFacts.ts`), so a note
-    // leaves a site whose item has since gained a class.
-    admissionNote: item.admissionNote ?? null,
     ...creditPatch(item.qid, item.imageUrl),
   };
 
@@ -336,6 +329,8 @@ async function processSite(
     imageUrl: item.imageUrl,
     itemPictures: item.itemPictures,
     metadata,
+    // Why the rule admits it, written on the membership as its code and evidence.
+    admissionWhy: item.admissionWhy ?? null,
     // The shape a reader sees drawn around the place, where OSM has one. Null
     // for a site mapped as a point, which is most of them.
     boundaryWkt: item.extentWkt,

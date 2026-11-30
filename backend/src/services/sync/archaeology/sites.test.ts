@@ -14,6 +14,7 @@
  * `archaeological site` and under `human settlement` both. That is the pool
  * this wiring has to carry.
  */
+import { why } from '@tyr/shared/admission';
 import { describe, it, expect } from 'vitest';
 import { buildArchaeologyTrees, OSM_KEEP_WKT, SITE_ROOT } from './classes.js';
 import { ARCHAEOLOGY_SITE_KIND, collectSitesByFame, listingOpensTheDoors, OsmAnswerFloorError, type OsmReader, type SiteEntrance } from './sites.js';
@@ -259,7 +260,10 @@ describe('collectSitesByFame', () => {
 
     expect(answer.filtered).toHaveLength(1);
     expect(answer.filtered[0]).toMatchObject({ externalId: 'Q1524', name: 'Athens' });
-    expect(answer.filtered[0].reason).toContain('place=city on node/441183');
+    expect(answer.filtered[0].why).toEqual({
+      code: 'living-place',
+      evidence: { element: 'node/441183', mapped: 'town', population: true, tag: 'place=city' },
+    });
   });
 
   it('reads OpenStreetMap once, after the pool is known, about every candidate', async () => {
@@ -290,8 +294,14 @@ describe('collectSitesByFame', () => {
     );
     expect(answer.sites.has('Q1524')).toBe(false);
     const athens = answer.filtered.find((row) => row.externalId === 'Q1524')!;
-    expect(athens.reason).toContain('no ruin on the map');
-    expect(athens.reason).toContain('no OSM object carries this item');
+    expect(athens.why).toEqual({
+      code: 'no-ruin',
+      evidence: { objects: 0, place: 'city', population: true, weakTag: null },
+    });
+    expect(athens.why).toEqual({
+      code: 'no-ruin',
+      evidence: { objects: 0, place: 'city', population: true, weakTag: null },
+    });
   });
 
   it('gives a tree-named row no signal from an object that carried only an article', async () => {
@@ -313,7 +323,10 @@ describe('collectSitesByFame', () => {
     });
     expect(answer.sites.has('Q1524')).toBe(false);
     const athens = answer.filtered.find((row) => row.externalId === 'Q1524')!;
-    expect(athens.reason).toContain('a living place');
+    expect(athens.why).toEqual({
+      code: 'living-place',
+      evidence: { element: 'node/441183', mapped: 'town', population: true, tag: 'place=city' },
+    });
   });
 
   it('judges a pool row whose classes vanished on the object that carried only an article', async () => {
@@ -338,7 +351,10 @@ describe('collectSitesByFame', () => {
     });
     expect(answer.sites.has('Q1524')).toBe(false);
     const athens = answer.filtered.find((row) => row.externalId === 'Q1524');
-    expect(athens?.reason).toContain('only OpenStreetMap maps ruins here (historic=ruins on node/9)');
+    expect(athens?.why).toEqual({
+      code: 'living-place',
+      evidence: { namedElement: 'node/9', namedTag: 'historic=ruins', names: 'ruins', population: true },
+    });
   });
 
   it('counts every entity it named as fetched, refused and admitted alike', async () => {
@@ -358,8 +374,11 @@ describe('collectSitesByFame', () => {
       run, await shareFor(run, new Set<string>()), new Set<string>(), osmReader([]), NO_ENTRANCE, { read, bars: { ...BARS, editions: 130 } },
     );
     expect([...answer.sites.keys()].sort()).toEqual(['Q22647', 'Q43332']);
-    expect(answer.sites.get('Q43332')!.note).toBeUndefined();
-    expect(answer.sites.get('Q22647')!.note).toContain('In the world tier by a guide\'s mark');
+    expect(answer.sites.get('Q43332')!.why).toBeUndefined();
+    expect(answer.sites.get('Q22647')!.why).toEqual({
+      code: 'admitted-by-a-mark',
+      evidence: { atlas: false, editions: 121, guide: true, heritage: true, readers: 600000 },
+    });
   });
 
   it('refuses by name a held site under every stay bar, and keeps one at 0.8 of a bar', async () => {
@@ -375,11 +394,13 @@ describe('collectSitesByFame', () => {
     expect(falls.sites.size).toBe(0);
     expect(falls.filtered.find((row) => row.externalId === 'Q22647')).toEqual({
       externalId: 'Q22647', name: 'Troy', group: 'under-the-bars',
-      reason: belowWorldBars({ qid: 'Q22647', editions: 121 }, { ...READ, listed: new Set(['Q22647']) }, bars),
+      why: belowWorldBars({ qid: 'Q22647', editions: 121 }, { ...READ, listed: new Set(['Q22647']) }),
     });
     // Troy is on the World Heritage List, which this kind reads as a guide's mark (ADR-0185).
-    expect(falls.filtered.find((row) => row.externalId === 'Q22647')!.reason)
-      .toMatch(/the World Heritage List inscribes it: .* or the World Heritage List inscribes it;/);
+    expect(falls.filtered.find((row) => row.externalId === 'Q22647')!.why).toEqual({
+      code: 'below-world-bars',
+      evidence: { atlas: false, editions: 121, guide: false, guidesAsLastRead: false, heritage: true, readers: 0, readersAsLastRead: false },
+    });
     const fresh = await collect(run, await shareFor(run, new Set<string>()), new Set<string>(), osmReader([]), NO_ENTRANCE, { read: READ, bars });
     expect(fresh.filtered.map((row) => row.externalId)).toEqual(['Q1524']);
   });
@@ -391,7 +412,10 @@ describe('collectSitesByFame', () => {
     const held = new Set(['Q22647']);
     const answer = await collect(run, await shareFor(run, held), held, osmReader([]), NO_ENTRANCE, { read: READ });
     expect([...answer.sites.keys()]).toEqual(['Q22647']);
-    expect(answer.sites.get('Q22647')!.note).toContain('no pool was read to set the bars this run');
+    expect(answer.sites.get('Q22647')!.why).toEqual({
+      code: 'kept-as-last-read',
+      evidence: { editions: 121, unread: 'pool' },
+    });
   });
 
   it('fails the run when the mirror answers about almost nothing', async () => {
@@ -451,7 +475,7 @@ describe('collectSitesByFame', () => {
     expect(answer.filtered.find((row) => row.externalId === 'Q6373')).toEqual({
       externalId: 'Q6373',
       name: 'British Museum',
-      reason: 'no class under archaeological sites on Wikidata, and no OpenStreetMap object tagged as a dig carries it',
+      why: why('no-class', { osmDig: false }),
       group: 'class-or-name',
     });
     expect(seen.flatMap((call) => call.qids)).not.toContain('Q6373');
@@ -488,7 +512,7 @@ describe('collectSitesByFame', () => {
     expect(answer.filtered.find((row) => row.externalId === 'Q22647')).toEqual({
       externalId: 'Q22647',
       name: 'Troy',
-      reason: 'no class under archaeological sites on Wikidata, and no OpenStreetMap object tagged as a dig carries it',
+      why: why('no-class', { osmDig: false }),
       group: 'class-or-name',
     });
     expect(seen.flatMap((call) => call.qids)).not.toContain('Q22647');
@@ -571,10 +595,10 @@ describe('the OpenStreetMap entrance', () => {
     // Ajanta on the enumeration's object alone: the per-item read carried nothing.
     const ajanta = answer.sites.get('Q184427')!;
     expect(ajanta.osm.object).toBe('way/115567314');
-    expect(ajanta.note).toBe(
-      'no class of a site on Wikidata; OpenStreetMap maps an archaeological site here '
-      + '(historic=archaeological_site on way/115567314)',
-    );
+    expect(ajanta.why).toEqual({
+      code: 'osm-site',
+      evidence: { byCategory: false, element: 'way/115567314', names: 'dig', tag: 'historic=archaeological_site' },
+    });
     // Nemrut through the article the tumulus carried, merged with the item's own objects.
     expect(articlesAsked).toEqual([['tr:Nemrut Dağı', 'de:Nirgendwo']]);
     const nemrut = answer.sites.get('Q207917')!;
@@ -585,7 +609,7 @@ describe('the OpenStreetMap entrance', () => {
     // Potenza: the town the mapper linked, refused by name.
     expect(answer.filtered.find((row) => row.externalId === 'Q3543')).toMatchObject({ name: 'Potenza', group: 'living' });
     // Troy came in by class and is not a second row.
-    expect(answer.sites.get('Q22647')?.note).toBeUndefined();
+    expect(answer.sites.get('Q22647')?.why).toBeUndefined();
     // Rumi: the map's tag names a person with no coordinate. Nothing claimed
     // a place, so nothing is refused — silence, not a card (dry run 136
     // named 43 such rows, "tumulus" and "Nikola Tesla" among them).
@@ -630,7 +654,10 @@ describe('the OpenStreetMap entrance', () => {
     });
     const answer = await collect(run, await shareFor(run, new Set<string>()), new Set<string>(), osmReader([], MAPPED), doors);
     expect(titlesAsked).toEqual([['Jerash']]);
-    expect(answer.sites.get('Q31565')?.note).toContain('English Wikipedia files it under its archaeological sites');
+    expect(answer.sites.get('Q31565')?.why).toEqual({
+      code: 'osm-site',
+      evidence: { byCategory: true, element: 'way/28969503', names: 'dig', tag: 'historic=archaeological_site' },
+    });
   });
 });
 
@@ -657,7 +684,10 @@ describe('the OpenStreetMap entrance, on the rows the class pool named', () => {
     };
     const answer = await collect(merged, await shareFor(merged, new Set<string>()), new Set<string>(), osmReader([]), naming);
     expect(answer.filtered.map((row) => row.externalId)).not.toContain('Q22647');
-    expect(answer.sites.get('Q22647')?.note).toContain('OpenStreetMap maps an archaeological site here');
+    expect(answer.sites.get('Q22647')?.why).toEqual({
+      code: 'osm-site',
+      evidence: { byCategory: false, element: 'way/423938794', names: 'dig', tag: 'historic=archaeological_site' },
+    });
   });
 
   it('asks English Wikipedia\'s vote of a pool row the map names, when its classes vanished', async () => {
@@ -689,7 +719,10 @@ describe('the OpenStreetMap entrance, on the rows the class pool named', () => {
       },
     });
     expect(titlesAsked).toEqual([['Athens']]);
-    expect(answer.sites.get('Q1524')?.note).toContain('English Wikipedia files it under its archaeological sites');
+    expect(answer.sites.get('Q1524')?.why).toEqual({
+      code: 'osm-site',
+      evidence: { byCategory: true, element: 'way/1', names: 'dig', tag: 'historic=archaeological_site' },
+    });
   });
 
   it('keeps a row reached through an article alone out of the floor, and in the pool', async () => {

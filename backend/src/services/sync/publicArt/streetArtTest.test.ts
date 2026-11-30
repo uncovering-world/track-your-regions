@@ -6,6 +6,7 @@
  * cathedral, a painting, a commune.
  */
 
+import { why } from '@tyr/shared/admission';
 import { describe, expect, it } from 'vitest';
 import { buildTrees } from './classes.js';
 import { streetArtVerdict, type StreetArtFacts } from './streetArtTest.js';
@@ -30,7 +31,7 @@ const facts = (over: Partial<StreetArtFacts>): StreetArtFacts => ({
   admitted: false, onEarth: true, lat: 50.0862, lon: 14.4073, ...over,
 });
 
-const reasonOf = (v: ReturnType<typeof streetArtVerdict>) => ('reason' in v ? v.reason : null);
+const reasonOf = (v: ReturnType<typeof streetArtVerdict>) => ('why' in v ? v.why : null);
 
 describe('the street-art line (#2035)', () => {
   it('admits a newcomer with two of the three marks, whatever its class', () => {
@@ -54,10 +55,7 @@ describe('the street-art line (#2035)', () => {
   it('keeps a held place on one mark, and lets it fall with none', () => {
     const held = facts({ admitted: true, atlasObscura: false, guided: false });
     expect(streetArtVerdict({ ...held, readers: 10_000 }, trees)).toEqual({ pass: true, type: 'street-art' });
-    expect(reasonOf(streetArtVerdict({ ...held, readers: 3_210 }, trees))).toBe(
-      'no Atlas Obscura entry, no Wikivoyage guide and 3,210 readers a year: '
-      + 'below the street-art line (2 of those to enter, with 10,000 readers a year; 1 to stay)',
-    );
+    expect(reasonOf(streetArtVerdict({ ...held, readers: 3_210 }, trees))).toEqual(why('street-art-unmarked', { readers: 3_210 }));
   });
 
   it('keeps a held place whose guide cannot be read, and counts no unread guide toward a newcomer (ADR-0175 decision 6)', () => {
@@ -77,7 +75,7 @@ describe('the street-art line (#2035)', () => {
 
 describe('what a street-art place is not (#2035)', () => {
   it('refuses a place of worship through its tree', () => {
-    expect(reasonOf(streetArtVerdict(facts({ classes: [CATHEDRAL] }), trees))).toBe('a place of worship: not a street-art place');
+    expect(reasonOf(streetArtVerdict(facts({ classes: [CATHEDRAL] }), trees))).toEqual(why('street-art-kind', { kind: 'place of worship' }));
   });
 
   it('no longer refuses a lost work: its periods end instead (#2649)', () => {
@@ -86,20 +84,20 @@ describe('what a street-art place is not (#2035)', () => {
   });
 
   it('refuses a burial place by its class', () => {
-    expect(reasonOf(streetArtVerdict(facts({ classes: [TOMB] }), trees))).toBe('a tomb: not a street-art place');
+    expect(reasonOf(streetArtVerdict(facts({ classes: [TOMB] }), trees))).toEqual(why('street-art-kind', { kind: 'tomb' }));
   });
 
   it('names the excluded root a class is a kind of', () => {
     expect(reasonOf(streetArtVerdict(facts({ classes: [PAINTING], excludedRoots: [PAINTING] }), trees)))
-      .toBe('a painting: not a street-art place');
+      .toEqual(why('street-art-kind', { kind: 'painting' }));
     expect(reasonOf(streetArtVerdict(facts({ classes: ['Q2035001'], excludedRoots: [SETTLEMENT] }), trees)))
-      .toBe('a human settlement: not a street-art place');
+      .toEqual(why('street-art-kind', { kind: 'human settlement' }));
   });
 
   it('refuses a place with no coordinate, or off Earth, in that order', () => {
-    expect(reasonOf(streetArtVerdict(facts({ lat: null }), trees))).toBe('no coordinate (P625): nowhere to stand');
+    expect(reasonOf(streetArtVerdict(facts({ lat: null }), trees))).toEqual(why('no-coordinate'));
     expect(reasonOf(streetArtVerdict(facts({ onEarth: false }), trees)))
-      .toBe('not on Earth: its coordinate (P625) is on another globe');
+      .toEqual(why('off-earth'));
   });
 
   it('reads the line before what it is, so a category tail below the line is never refused', () => {

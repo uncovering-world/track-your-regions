@@ -8,6 +8,7 @@
  * may make, in what order, and what the changeset says about them.
  */
 
+import { why } from '@tyr/shared/admission';
 import type { ChangeRecord } from './changeRecorder.js';
 import { type Refusal, admissionSweepSkipReason, markNotAdmitted, restoreAdmission } from './admission.js';
 import { asksAgain, pinnedRows, stillAsks, writePinQuestions, type PinnedRow, type PinQuestion, type RunView } from './pinQuestion.js';
@@ -15,10 +16,12 @@ import type { SyncServiceConfig } from './syncContract.js';
 import type { PinTally, SyncProgress } from './types.js';
 
 /**
- * The reason recorded against a row the run simply did not admit, as opposed to
- * one it named and turned down. There is no rule to quote, because no rule ran
- * on it: nothing this run selected placed anything here.
+ * Why a row the run simply did not admit is out, as opposed to one it named and
+ * turned down (#2650): no rule ran on it, so there is nothing to quote but that
+ * nothing this run selected placed anything here. The run's changeset says so
+ * in words.
  */
+const NOT_IN_RUN = why('not-in-run');
 const NOT_ADMITTED_REASON =
   'this run selected nothing that belongs to it';
 
@@ -77,7 +80,7 @@ export async function applyAdmissionSweep<T>(
 
   // A row the run could not read is not one it stopped admitting (`FetchResult.unread`).
   const swept = await markNotAdmitted(
-    config.sourceId, [...admittedExternalIds, ...unread], NOT_ADMITTED_REASON, progress.dryRun, progress.logId, spareTier,
+    config.sourceId, [...admittedExternalIds, ...unread], NOT_IN_RUN, progress.dryRun, progress.logId, spareTier,
   );
   for (const row of swept) {
     progress.filtered++;
@@ -107,13 +110,13 @@ function runViewOf(
 ): (pin: PinnedRow) => RunView | null {
   const notRead = new Set(unread);
   const admitted = new Set(admittedExternalIds);
-  const refused = new Map(refusals.map((refusal) => [refusal.externalId, refusal.reason]));
+  const refused = new Map(refusals.map((refusal) => [refusal.externalId, refusal.why]));
   return (pin) => {
     if (notRead.has(pin.externalId) || (spareTier !== undefined && pin.tier === spareTier)) return null;
-    if (admitted.has(pin.externalId)) return { verdict: 'admitted', reason: null };
+    if (admitted.has(pin.externalId)) return { verdict: 'admitted', why: null };
     const reason = refused.get(pin.externalId);
-    if (reason !== undefined) return { verdict: 'refused', reason };
-    return sweep.swept ? { verdict: 'refused', reason: NOT_ADMITTED_REASON } : null;
+    if (reason !== undefined) return { verdict: 'refused', why: reason };
+    return sweep.swept ? { verdict: 'refused', why: NOT_IN_RUN } : null;
   };
 }
 
@@ -157,7 +160,7 @@ export async function questionPins<T>(
   for (const pin of await pinnedRows(config.sourceId)) {
     const now = viewOf(pin);
     if (now === null) continue;
-    const answered = pin.answeredVerdict === null ? null : { verdict: pin.answeredVerdict, reason: pin.answeredReason };
+    const answered = pin.answeredVerdict === null ? null : { verdict: pin.answeredVerdict, why: pin.answeredWhy };
     const disagrees = now.verdict !== pin.answer;
     // A question the run still says stays: one a run started to ask again
     // raised is a question an ordinary run would not have asked, and waits
@@ -165,7 +168,7 @@ export async function questionPins<T>(
     if (disagrees && (askAll || stillAsks(pin.question, now) || asksAgain({ answer: pin.answer, answered }, now))) {
       tally.asked += 1;
       asked.push({ membershipId: pin.membershipId, ...now, read: pin });
-      console.log(`${config.logPrefix} Asking again about the pin on ${pin.name} (${pin.externalId}): ${now.reason ?? 'admitted'}`);
+      console.log(`${config.logPrefix} Asking again about the pin on ${pin.name} (${pin.externalId}): ${now.why?.code ?? 'admitted'}`);
     } else {
       tally[disagrees ? 'standing' : 'agreed'] += 1;
       settled.push(pin.membershipId);

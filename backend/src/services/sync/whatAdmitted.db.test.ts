@@ -1,7 +1,8 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
+import { why } from '@tyr/shared/admission';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from './experienceUpsert.js';
-import { admittedExternalIds, countAdmitted, markRefused } from './admission.js';
+import { admittedExternalIds, countAdmitted, markRefused, restoreAdmission } from './admission.js';
 import { createSyncLog, lastLiveRunSql, updateSyncLog } from './syncUtils.js';
 import { keepWorldBars, readWorldMemory } from './places/worldMemory.js';
 
@@ -162,10 +163,33 @@ describe('what admitted a membership', () => {
       tier: 'world', ruleReads: { wikidataClasses: ['Q474'] },
     });
 
-    const refused = await markRefused(archaeology, [{ externalId: AQUA_CLAUDIA, reason: 'below the world bars' }], false, null);
+    const refused = await markRefused(archaeology, [{ externalId: AQUA_CLAUDIA, why: why('below-world-bars', { editions: 24 }) }], false, null);
 
     expect(refused.map((row) => row.externalId)).toEqual([AQUA_CLAUDIA]);
     expect(await membershipOf(AQUA_CLAUDIA)).toMatchObject({ tier: 'world', admission: 'refused', wikidata_classes: ['Q474'] });
+  });
+
+  it('holds why as a code and its figures, the run\'s door kept when a refusal is given back and a refusal\'s code not (#2650)', async () => {
+    const codeOf = async (externalId: string) => (await pool.query<{ admission: string; admission_code: string | null; admission_evidence: unknown }>(
+      'SELECT admission, admission_code, admission_evidence FROM source_records WHERE external_id = $1', [externalId],
+    )).rows[0];
+    // The Archaeological Museum of Delphi, held for the Charioteer alone: the question a curator is asked.
+    const door = why('held-work', { item: CHARIOTEER.qid, label: CHARIOTEER.label });
+    const delphi = { ...params(archaeology, DELPHI_MUSEUM, 'Archaeological Museum of Delphi', 22.5011, 38.4802), tier: 'world' as const, admissionWhy: door };
+    await upsertExperienceRecord(delphi);
+    expect(await codeOf(DELPHI_MUSEUM)).toEqual({ admission: 'admitted', admission_code: 'held-work', admission_evidence: door.evidence });
+
+    // Refused by one run and admitted by the next for the same door: the door is what stands.
+    await markRefused(archaeology, [{ externalId: DELPHI_MUSEUM, why: why('below-line', { sitelinks: 9, line: 12 }) }], false, null);
+    expect(await codeOf(DELPHI_MUSEUM)).toMatchObject({ admission: 'refused', admission_code: 'below-line' });
+    await upsertExperienceRecord(delphi);
+    // Aqua Claudia, refused below the bars and given back with no door of its own.
+    await upsertExperienceRecord({ ...params(archaeology, AQUA_CLAUDIA, 'Aqua Claudia', 12.5581, 41.8536), tier: 'world' });
+    await markRefused(archaeology, [{ externalId: AQUA_CLAUDIA, why: why('below-world-bars', { editions: 24 }) }], false, null);
+    await restoreAdmission(archaeology, [DELPHI_MUSEUM, AQUA_CLAUDIA], false);
+
+    expect(await codeOf(DELPHI_MUSEUM)).toEqual({ admission: 'admitted', admission_code: 'held-work', admission_evidence: door.evidence });
+    expect(await codeOf(AQUA_CLAUDIA)).toEqual({ admission: 'admitted', admission_code: null, admission_evidence: null });
   });
 });
 

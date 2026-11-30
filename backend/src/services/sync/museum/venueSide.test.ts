@@ -6,7 +6,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { keptElsewhere, readVenueSide, refusedHoldingReason, type HandOver } from './venueSide.js';
+import { keptElsewhere, readVenueSide, refusedHoldingWhy, type HandOver } from './venueSide.js';
 import type { ArticleHoldingsReader } from './articleHoldings.js';
 import {
   collectWorks, MUSEUM_BROAD_ROOTS, MUSEUM_WHOLE_ROOTS, MUSEUM_PINNED_CLASSES,
@@ -107,8 +107,10 @@ describe('readVenueSide', () => {
       classes: [{ qid: FILM, label: 'film' }], heldBy: [LOUVRE],
     });
     expect(collection.pool.has('Q900950')).toBe(false);
-    expect(refusedHoldingReason(film!, ART.noun, (qid) => collection.graph.details.get(qid)?.label ?? qid))
-      .toBe('not a work of art by its classes: film (Q11424) — held by Louvre Museum');
+    expect(refusedHoldingWhy(film!, ART.noun, (qid) => collection.graph.details.get(qid)?.label ?? qid)).toEqual({
+      code: 'not-a-museum-class',
+      evidence: { noun: ART.noun.work, classes: ['film'], classItems: ['Q11424'], heldBy: [LOUVRE], heldByLabels: ['Louvre Museum'] },
+    });
   });
 
   it('asks about a venue folded into an admitted one, and places its object at the survivor', async () => {

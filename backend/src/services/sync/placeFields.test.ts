@@ -78,7 +78,7 @@ describe('whose each field is', () => {
     // what a reader is shown of a kind -- the years a World Heritage Site was
     // listed and in danger -- is held in tables of its own (#2648).
     expect(KIND_FACT_KEYS.filter(key => placeFieldMark(`metadata.${key}`) === 'shown')).toEqual([]);
-    expect(KIND_FACT_KEYS).toEqual(expect.arrayContaining(['year', 'creators', 'admissionNote']));
+    expect(KIND_FACT_KEYS).toEqual(expect.arrayContaining(['year', 'creators']));
   });
 
   it('marks the listing and the stays shown, and the criteria and the area unseen (#2648)', () => {

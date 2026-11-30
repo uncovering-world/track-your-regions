@@ -74,6 +74,7 @@
  * unlocked SELECT and writes nothing.
  */
 
+import type { AdmissionWhy } from '@tyr/shared/admission';
 import type { PoolClient } from 'pg';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import {
@@ -84,14 +85,12 @@ import { shownByPartsSql } from '../../db/readerPredicates.js';
 import { pointHeldProposalAt } from './heldProposalPointer.js';
 import { withSubjectsOnOneLine } from './subjectLinesKept.js';
 import {
-  claimedMetadataKeys, computeChangeSet, METADATA_SET_KEYS, nothingProposed, passesAsUnseen, passingColumns, passingMetadataKeys, SYNC_OWNED_METADATA_KEYS,
+  claimedMetadataKeys, computeChangeSet, nothingProposed, passesAsUnseen, passingColumns, passingMetadataKeys, SYNC_OWNED_METADATA_KEYS,
   type BoundarySnapshot, type ChangeSetResult, type ExperienceSnapshot,
 } from './changeSet.js';
-import { capitalizedName, tidyLabel } from '@tyr/shared/labels';
-import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
+import { tidiedParams } from './upsertParamsTidy.js';
 import { distanceMeters, LOCATION_UNCHANGED_METERS, SHORT_MOVE_METERS } from '@tyr/shared/moves';
 import { shortMovePassesSql } from '../../db/shortMove.js';
-import { isCommonsPictureUrl } from '../../types/urlSafety.js';
 import { lockExperience, lockIdentifiedPlace, lockSourcedExperience, type LockedExperience } from '../../db/experienceWriter.js';
 import { heldPeriodsOf } from '../../db/placePeriodsWriter.js';
 import {
@@ -175,6 +174,13 @@ export interface ExperienceUpsertParams {
    * (World Heritage Sites, Art Museums). Written on the membership every pass.
    */
   tier?: 'world' | 'surroundings' | null;
+  /**
+   * Why the rule admits it, where a door alone let it in rather than the line:
+   * the code and the figures it read (#2650), the question a curator is asked.
+   * Written on the membership every pass (`admission_code`), none where the
+   * line admits it.
+   */
+  admissionWhy?: AdmissionWhy | null;
   /**
    * The place's extent as WKT in EPSG:4326, or null for a place that has none.
    *
@@ -659,89 +665,6 @@ async function previewUpsert(sent: ExperienceUpsertParams, lifetime: LifetimeVie
 }
 
 /**
- * A place's own website, asked of every source in one place as the picture is
- * below: never the World Heritage Centre's page about it (#1851), which is
- * `unescoUrl` and UNESCO's run's to write. Wikidata gives some heritage items
- * that page as their official website (P856), and the card would show it twice.
- * The collectors take another of the item's websites where there is one.
- */
-function withOwnWebsite(params: ExperienceUpsertParams): ExperienceUpsertParams {
-  const website = params.metadata.website;
-  if (typeof website !== 'string' || !isWorldHeritageCentreUrl(website)) return params;
-  const metadata = { ...params.metadata };
-  delete metadata.website;
-  return { ...params, metadata };
-}
-
-/**
- * What a run may put in `image_url`, asked of every source in one place.
- *
- * A run writes this column through no request schema at all — the rule a
- * curator's edit is held to never sees it — which is how 1260 rows came to
- * carry `whc.unesco.org/document/<id>`, a picture the World Heritage Centre's
- * terms do not let this product show, stored because the source called the
- * field an image and nothing asked ([ADR-0043](../../../../docs/decisions/0043-a-picture-we-show-is-one-we-may-show.md),
- * #557). Here rather than in each collector, for the same reason the invalidation
- * rule sits with the writer (#679): every source writes pictures, and a check
- * copied into each is a check one of them will be missing.
- *
- * The rule is the run's, `isCommonsPictureUrl`, and not the wider one a curator's
- * edit is held to: a source's picture is a Commons file by construction, and the
- * only writer of a `/images/…` path is a person, so a run offering one is
- * refused here as a source that started answering with something else would be.
- *
- * The credit is not decided here. `creditToWrite` (`imageCredit.ts`), which
- * every collector goes through, already treats a picture the run may not write
- * as no picture — so an unclaimed row arrives with no credit for it, and a
- * *claimed* row arrives with the credit of the curator's own photograph, resent
- * on purpose. Deleting the key here would turn that resend into a removal the
- * change set reports on every run, for a photograph the row keeps; the
- * statement below re-applies a claimed picture's stored credit as well, so the
- * column cannot lose it whatever the params say.
- *
- * Refusing is deliberately quiet in the report and loud in the log: the run's
- * counters are about rows, and a row whose picture was refused is still a row
- * the source offered and the catalogue holds. What says it out loud is the
- * picture's absence on the card, which is the honest thing for a picture the
- * product may not draw.
- */
-function withShowablePicture(params: ExperienceUpsertParams): ExperienceUpsertParams {
-  if (!params.imageUrl || isCommonsPictureUrl(params.imageUrl)) return params;
-  console.warn(
-    `[Sync] Refused a picture for ${params.sourceId}/${params.externalId}: ${params.imageUrl}`,
-  );
-  return { ...params, imageUrl: null };
-}
-
-/**
- * The names a run offers, as a person would type them (`tidyLabel`, #835), the
- * place's own name starting with a capital (`capitalizedName`, ADR-0160):
- * Wikidata's English labels lowercase a common noun, *place de la Concorde*.
- *
- * Here rather than in each collector, for the reason the picture rule is: three
- * sources write a name, every one of them reads it off a label service that
- * passes runs of whitespace through, and a rule copied into each is a rule one
- * of them will be missing. The place's own name, every language of its local
- * names, and the set-valued metadata lists that hold people's names — public
- * art's `creators` — are the strings a reader types into a filter. Before the
- * diff as well as the write, so a run compares tidied to tidied and never
- * reports a rename it only tidied.
- */
-function withTidyNames(params: ExperienceUpsertParams): ExperienceUpsertParams {
-  const nameLocal = Object.fromEntries(
-    Object.entries(params.nameLocal).map(([language, name]) => [language, tidyLabel(name)]),
-  );
-  const metadata = { ...params.metadata };
-  for (const key of METADATA_SET_KEYS) {
-    const names = metadata[key];
-    if (Array.isArray(names)) {
-      metadata[key] = names.map(name => (typeof name === 'string' ? tidyLabel(name) : name));
-    }
-  }
-  return { ...params, name: capitalizedName(tidyLabel(params.name)), nameLocal, metadata };
-}
-
-/**
  * The credit of the picture a run reports, as its view records it: the run's
  * credit where it is that picture's, and none where a curator claims the
  * place's picture, since the run then carries the curator's photograph's
@@ -860,7 +783,7 @@ export async function upsertExperienceRecord(
 ): Promise<UpsertOutcome> {
   // Before the dry-run branch, so a preview says what the run would do rather
   // than what the source proposed.
-  const params = withOwnWebsite(withShowablePicture(withTidyNames(rawParams)));
+  const params = tidiedParams(rawParams);
   const lifetime = options.lifetimes?.get(params.externalId);
   if (options.dryRun) return previewUpsert(params, lifetime, options.heritage);
 
@@ -993,6 +916,7 @@ async function writeUnderLock(
 
   const shortMove = stored !== null && await shortMovePasses(client, stored.id as number, stored, written, held);
   const { place: placeMetadata, facts, passing } = metadataToWrite(written, held ? stored : null);
+  const admittedWhy = params.admissionWhy ?? null;
 
   const result = await client.query(
     `WITH gate AS (
@@ -1175,7 +1099,7 @@ async function writeUnderLock(
         experience_id, kind_id, source_id, external_id, type, tier, curation_state, published_at,
         first_seen_sync_log_id, last_seen_sync_log_id, last_seen_at,
         reported_name, reported_subtitle, reported_image_url, reported_location, reported_image_credit,
-        reported_wikipedia_url, wikidata_items, reported_label, facts
+        reported_wikipedia_url, wikidata_items, reported_label, facts, admission_code, admission_evidence
       )
       SELECT ins.id,
              (SELECT kind_id FROM experience_sources WHERE id = $1),
@@ -1187,7 +1111,7 @@ async function writeUnderLock(
              CASE WHEN (SELECT requires_curation FROM gate) OR $38::boolean THEN NULL ELSE NOW() END,
              $15, $15, NOW(),
              $21, $22, $23, ST_SetSRID(ST_MakePoint($24, $25), 4326), $26::jsonb, $35::text, $27::text[], $36::text,
-             $37::jsonb
+             $37::jsonb, $39::text, $40::jsonb
         FROM ins
       ON CONFLICT (source_id, external_id) WHERE kind_id IS NOT NULL DO UPDATE SET
         tier = EXCLUDED.tier,
@@ -1216,6 +1140,14 @@ async function writeUnderLock(
         reported_wikipedia_url = EXCLUDED.reported_wikipedia_url,
         reported_label = EXCLUDED.reported_label,
         facts = EXCLUDED.facts,
+        -- Why the run admits it (#2650): the door that alone let it in, or none
+        -- for the line. Not over a curator's refusal, whose code is the
+        -- curator's; a refusal of the run's own is given back by the admission
+        -- step after this (restoreAdmission), which keeps this code.
+        admission_code = CASE WHEN ${MEMBERSHIPS}.admission = 'refused' AND ${MEMBERSHIPS}.curated_fields ? 'admission'
+                              THEN ${MEMBERSHIPS}.admission_code ELSE EXCLUDED.admission_code END,
+        admission_evidence = CASE WHEN ${MEMBERSHIPS}.admission = 'refused' AND ${MEMBERSHIPS}.curated_fields ? 'admission'
+                                  THEN ${MEMBERSHIPS}.admission_evidence ELSE EXCLUDED.admission_evidence END,
         wikidata_items = COALESCE(EXCLUDED.wikidata_items, ${MEMBERSHIPS}.wikidata_items),
         updated_at = NOW()
       RETURNING id AS membership_id, source_membership = 'former' AS membership_former, pending_change_sync_log_id
@@ -1275,6 +1207,8 @@ async function writeUnderLock(
       sent.name,
       JSON.stringify(facts),
       options.arrivesHeld ?? false,
+      admittedWhy?.code ?? null,
+      admittedWhy ? JSON.stringify(admittedWhy.evidence) : null,
     ]
   );
 

@@ -67,6 +67,7 @@
  * like, and what the run says at the end, are `proposal.ts`.
  */
 
+import { why } from '@tyr/shared/admission';
 import { diffPlacements, type PlacementDiff } from '../museum/placementDiff.js';
 import { museumRule } from '../museum/venueTest.js';
 import { applyFolds, survivorOf } from '../museum/venueGraph.js';
@@ -80,7 +81,7 @@ import {
   type WorksCollectorOptions,
 } from '../museum/worksCollector.js';
 import type { SharedWorks } from '../museum/worksGather.js';
-import { holdingReason, keptElsewhere, refusedHoldingReason, type HandOver } from '../museum/venueSide.js';
+import { holdingWhy, keptElsewhere, refusedHoldingWhy, type HandOver } from '../museum/venueSide.js';
 import { fetchWorksByIds } from '../museum/venueSideQueries.js';
 import type { ArticleHoldingsReader } from '../museum/articleHoldings.js';
 // The verdict and the fold decision to a fixed point, and the venue-side read
@@ -422,7 +423,7 @@ function foldedAway(works: WorksCollection): Map<string, FilteredEntity> {
   return new Map(Object.entries(works.folds).map(([qid, fold]) => [qid, {
     externalId: qid,
     name: nameOf(qid),
-    reason: `folded into ${nameOf(fold.into)} — ${fold.why}, ${fold.metres} m away`,
+    why: why('folded-into', { into: fold.into, intoLabel: nameOf(fold.into), why: fold.kind, metres: fold.metres }),
   }]));
 }
 
@@ -585,7 +586,7 @@ export async function collectArchaeology(
   const nameOf = (qid: string) => rows.get(qid)?.label ?? works.graph.details.get(qid)?.label ?? qid;
   reportProposal({
     museums: items.length,
-    held: items.filter((item) => item.admissionNote).map((item) => item.label),
+    held: items.filter((item) => item.admissionWhy).map((item) => item.label),
     forFind: items.flatMap((item) => (
       item.admittedFor ? [`${item.label} (${item.admittedFor.label})`] : []
     )),
@@ -618,14 +619,14 @@ export async function collectArchaeology(
       ...side.reported.map((refusal) => ({
         externalId: refusal.qid,
         name: refusal.label,
-        reason: refusedHoldingReason(refusal, { work: 'find' }, nameOf),
+        why: refusedHoldingWhy(refusal, { work: 'find' }, nameOf),
       })),
       ...keptElsewhere(side, current).map((refusal) => ({
         externalId: refusal.qid,
         name: refusal.label,
-        reason: holdingReason(refusal, works.unseen[refusal.qid]
-          ? `nobody can see it: ${works.unseen[refusal.qid].reason}`
-          : 'its own statements place it at no admitted museum', nameOf),
+        why: holdingWhy(refusal, works.unseen[refusal.qid]
+          ? why('works-unseen', { works: [refusal.label], unseen: [works.unseen[refusal.qid].reason] })
+          : why('placed-at-no-venue', { holder: 'museum' }), nameOf),
       })),
     ].filter((entry) => !union.items.some((item) => item.qid === entry.externalId)),
     diff: diffPlacements(deps.previousPlacements, current),

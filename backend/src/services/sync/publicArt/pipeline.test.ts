@@ -6,6 +6,7 @@
  * Wikidata holds and read what the catalogue would make of it.
  */
 
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { describe, it, expect, vi } from 'vitest';
 
 // The street-art entrance's reads of the database (#2035): no copy of English
@@ -40,7 +41,7 @@ import {
 const EDITIONS_BAR = BARS.editions;
 const STAYS_AT = 18;
 const noQuestion: SparqlFn = () => Promise.reject(new Error('the bars are handed in: no question is asked'));
-const below = (qid: string, editions: number, read: WorldRead = UNREAD) => belowWorldBars({ qid, editions }, read, BARS);
+const below = (qid: string, editions: number, read: WorldRead = UNREAD) => belowWorldBars({ qid, editions }, read);
 /**
  * The share with candidates under the shared pool's floor added, as the
  * admission pool brings them from the subset (ADR-0175, `places/gather.test.ts`):
@@ -144,7 +145,7 @@ describe('collectPublicArt', () => {
     ]]]);
     expect(outdoors.handOvers).toEqual([{
       externalId: 'Q18003128', name: 'The Thinker',
-      reason: 'taken as public art at its other casts; a cast inside Musée Rodin: a work of a museum, not public art',
+      why: why('inside-a-venue', { container: 'Q650519', containerLabel: 'Musée Rodin', holder: 'museum', takenAtOtherCasts: true }),
       heldIn: ['Q650519', 'Q845468'],
     }]);
 
@@ -159,7 +160,7 @@ describe('collectPublicArt', () => {
     expect(fell.filtered.map((f) => f.externalId)).toEqual(['Q18003128']);
     expect(fell.handOvers).toEqual([{
       externalId: 'Q18003128', name: 'The Thinker',
-      reason: 'inside Musée Rodin: a work of a museum, not public art',
+      why: why('inside-a-venue', { container: 'Q650519', containerLabel: 'Musée Rodin', holder: 'museum' }),
       heldIn: ['Q650519', 'Q845468'],
     }]);
 
@@ -169,8 +170,7 @@ describe('collectPublicArt', () => {
     expect(held.items).toEqual([]);
     expect(held.filtered).toEqual([{
       externalId: 'Q18003128', name: 'The Thinker',
-      reason: 'every cast is held — inside Musée Rodin: a work of a museum, not public art; '
-        + 'inside Kyoto National Museum: a work of a museum, not public art',
+      why: why('inside-a-venue', { container: 'Q650519', containerLabel: 'Musée Rodin', holder: 'museum', casts: 2, everyCast: true }),
       // The casts' holders, then the places the group's own statements name, for a museum's run to take it (ADR-0102).
       heldIn: ['Q650519', 'Q147286', 'Q845468'],
     }]);
@@ -197,11 +197,11 @@ describe('collectPublicArt', () => {
     expect(items).toEqual([]);
     expect(filtered).toEqual([
       {
-        externalId: 'Q235242', name: 'Pietà', reason: "inside St. Peter's Basilica: a work of a place of worship, not public art",
+        externalId: 'Q235242', name: 'Pietà', why: why('inside-a-venue', { container: 'Q12512', containerLabel: "St. Peter's Basilica", holder: 'worship' }),
         heldIn: ['Q12512'],
       },
-      { externalId: 'Q337179', name: 'Freedom Monument', reason: 'no public-art class' },
-      { externalId: 'Q1499912', name: 'Segovia Cathedral', reason: 'a place of worship, not public art' },
+      { externalId: 'Q337179', name: 'Freedom Monument', why: why('no-class') },
+      { externalId: 'Q1499912', name: 'Segovia Cathedral', why: why('not-this-kind', { label: 'place of worship' }) },
     ]);
   });
 
@@ -245,7 +245,7 @@ describe('collectPublicArt', () => {
     // An admitted row that fell under every stay bar is refused by name, with
     // its numbers; one that was never in is not a refusal and nothing is said.
     expect(filtered).toEqual([{
-      externalId: 'Q4', name: 'Fountain of Cybele', reason: below('Q4', STAYS_AT - 1),
+      externalId: 'Q4', name: 'Fountain of Cybele', why: below('Q4', STAYS_AT - 1),
       // A row the source admits carries the type its classes read, for a
       // curator's put-back to be filed under (ADR-0135).
       type: 'monument',
@@ -275,7 +275,7 @@ describe('collectPublicArt', () => {
     expect(items).toEqual([]);
     expect(filtered).toEqual([
       {
-        externalId: 'Q3100139', name: 'Dendera zodiac', reason: 'inside Room 325 (Louvre Palace): a work indoors, not public art',
+        externalId: 'Q3100139', name: 'Dendera zodiac', why: why('inside-a-venue', { container: 'Q19119449', containerLabel: 'Room 325', holder: 'indoors', building: 'Louvre Palace' }),
         // The room, and every place the walk reached above it, nearest first (ADR-0102).
         heldIn: ['Q19119449', 'Q7', 'Q17309954', 'Q1075988'],
         type: 'sculpture',
@@ -300,7 +300,7 @@ describe('collectPublicArt', () => {
     const { filtered } = await collectPublicArt(doorTo(world), new Set());
     expect(filtered).toEqual([
       {
-        externalId: 'Q9', name: 'A bust', reason: 'inside Room 12 (Palazzo Barberini): a work indoors, not public art',
+        externalId: 'Q9', name: 'A bust', why: why('inside-a-venue', { container: 'Q1', containerLabel: 'Room 12', holder: 'indoors', building: 'Palazzo Barberini' }),
         heldIn: ['Q1', 'Q2', 'Q220'],
       },
     ]);
@@ -333,7 +333,7 @@ describe('collectPublicArt', () => {
     const { filtered } = await collectPublicArt(doorTo(world), new Set());
     expect(filtered.filter((f) => f.externalId === 'Q8')).toEqual([{
       externalId: 'Q8', name: 'A bust',
-      reason: 'part of Pakistan Monument Museum: a work of a museum, not public art',
+      why: why('held-by', { owner: 'Q86452047', ownerLabel: 'Pakistan Monument Museum', holder: 'museum', how: 'part of' }),
       heldIn: ['Q86452047'],
     }]);
   });
@@ -356,7 +356,7 @@ describe('collectPublicArt', () => {
     const { items, filtered } = await collectPublicArt(doorTo(world), new Set());
     expect(items).toEqual([]);
     expect(filtered).toEqual([
-      { externalId: 'Q9', name: 'A bust', reason: 'inside A museum: a work of a museum, not public art', heldIn: ['Q2'] },
+      { externalId: 'Q9', name: 'A bust', why: why('inside-a-venue', { container: 'Q2', containerLabel: 'A museum', holder: 'museum' }), heldIn: ['Q2'] },
     ]);
   });
 
@@ -381,7 +381,7 @@ describe('collectPublicArt', () => {
       expect(items, parents.join(',')).toEqual([]);
       expect(filtered, parents.join(',')).toEqual([
         {
-          externalId: 'Q9', name: 'A bust', reason: 'inside A museum complex: a work of a museum, not public art',
+          externalId: 'Q9', name: 'A bust', why: why('inside-a-venue', { container: 'Q3', containerLabel: 'A museum complex', holder: 'museum' }),
           heldIn: ['Q3'],
         },
       ]);
@@ -413,7 +413,7 @@ describe('collectPublicArt', () => {
     expect(items.map((i) => i.qid)).toEqual(['Q2584017']);
     expect(filtered).toEqual([{
       externalId: 'Q4523656', name: 'Shigir Idol',
-      reason: 'in the collection of Sverdlovsk Regional Natural History Museum: a work of a museum, not public art',
+      why: why('held-by', { owner: 'Q4410161', ownerLabel: 'Sverdlovsk Regional Natural History Museum', holder: 'museum', how: 'in the collection of' }),
       heldIn: ['Q4410161'],
     }]);
   });
@@ -426,7 +426,7 @@ describe('collectPublicArt', () => {
     };
     const { items, filtered } = await collectPublicArt(doorTo(world), new Set(['Q8']), undefined, MONUMENTS_RULE);
     expect(items).toEqual([]);
-    expect(filtered).toEqual([{ externalId: 'Q8', name: 'A lost pin', reason: 'no coordinates of its own (P625)', type: 'monument' }]);
+    expect(filtered).toEqual([{ externalId: 'Q8', name: 'A lost pin', why: why('no-coordinate'), type: 'monument' }]);
   });
 
   it('fetches an admitted row the pool no longer names, so its refusal is named too', async () => {
@@ -440,7 +440,7 @@ describe('collectPublicArt', () => {
     };
     const { items, filtered } = await collectPublicArt(doorTo(world), new Set(['Q2736564']), undefined, MONUMENTS_RULE);
     expect(items).toEqual([]);
-    expect(filtered).toEqual([{ externalId: 'Q2736564', name: 'Fountain of Cybele', reason: below('Q2736564', 14), type: 'monument' }]);
+    expect(filtered).toEqual([{ externalId: 'Q2736564', name: 'Fountain of Cybele', why: below('Q2736564', 14), type: 'monument' }]);
   });
 
   it('makes one entity of a row two questions both offer', async () => {
@@ -537,17 +537,17 @@ describe('the world bars (ADR-0175)', () => {
   it('admits a work under the editions bar on its readers, and one a listing marks on fewer, with the curator\'s question', async () => {
     const gathered = withAdmissionPool(await gatherPublicArt(doorTo(world), new Set()), UNDER_THE_FLOOR);
     const { items, filtered } = await classifyAt(gathered, PUBLIC_ART_RULE, new Set(), { read });
-    expect(items.map((i) => [i.qid, i.readershipNote])).toEqual([
+    expect(items.map((i) => [i.qid, i.admissionWhy])).toEqual([
       [MAMAN, undefined],
       [KELPIES, undefined],
-      [PORCELLINO, guidedBarNote({ qid: PORCELLINO, editions: 9 }, read, BARS)],
-      [GLOCKENSPIEL, guidedBarNote({ qid: GLOCKENSPIEL, editions: 7 }, read, BARS)],
+      [PORCELLINO, guidedBarNote({ qid: PORCELLINO, editions: 9 }, read)],
+      [GLOCKENSPIEL, guidedBarNote({ qid: GLOCKENSPIEL, editions: 7 }, read)],
     ]);
     // The rule still refuses a work its readers would carry, and says so: the bars make the refusal news.
     // A work under every bar is never in, and nothing is said of it.
     expect(filtered).toEqual([{
       externalId: 'Q7', name: 'A statue in the basilica',
-      reason: "inside St. Peter's Basilica: a work of a place of worship, not public art", heldIn: ['Q12512'],
+      why: why('inside-a-venue', { container: 'Q12512', containerLabel: "St. Peter's Basilica", holder: 'worship' }), heldIn: ['Q12512'],
     }]);
   });
 
@@ -557,7 +557,7 @@ describe('the world bars (ADR-0175)', () => {
     const { items, filtered } = await classifyAt(await gatherPublicArt(doorTo(world), held), PUBLIC_ART_RULE, held, { read: fallen });
     // 80,000 readers is over 0.8 of 93,029.
     expect(items.map((i) => i.qid)).toContain(MAMAN);
-    expect(filtered).toContainEqual({ externalId: 'Q3', name: 'A statue nobody reads', reason: below('Q3', 17, fallen), type: 'sculpture' });
+    expect(filtered).toContainEqual({ externalId: 'Q3', name: 'A statue nobody reads', why: below('Q3', 17, fallen), type: 'sculpture' });
   });
 });
 
@@ -620,9 +620,9 @@ describe('the street-art places (#2035)', () => {
       [HOSIER_LANE, 'street-art', true],
     ]);
     expect(filtered).toEqual([
-      { externalId: 'Q9', name: 'A painted cathedral', reason: 'a place of worship: not a street-art place' },
+      { externalId: 'Q9', name: 'A painted cathedral', why: why('street-art-kind', { kind: 'place of worship' }) },
       // Named by a class of the kind too: it keeps the kind's reason.
-      { externalId: 'Q7', name: 'A sprayed monument', reason: 'no public-art class' },
+      { externalId: 'Q7', name: 'A sprayed monument', why: why('no-class') },
     ]);
   });
 
@@ -651,7 +651,7 @@ describe('the street-art places (#2035)', () => {
     }) });
     expect(fell.items.map((i) => i.qid)).not.toContain(LENNON_WALL);
     expect(fell.filtered).toContainEqual(expect.objectContaining({
-      externalId: LENNON_WALL, type: 'street-art', reason: expect.stringContaining('below the street-art line'),
+      externalId: LENNON_WALL, type: 'street-art', why: expect.objectContaining({ code: 'street-art-unmarked' }),
     }));
   });
 
@@ -676,7 +676,7 @@ describe('the street-art places (#2035)', () => {
       ...unbuilt, guidedAsLastRead: new Map([[LENNON_WALL, false]]),
     }) });
     expect(readWithout.filtered).toContainEqual(expect.objectContaining({
-      externalId: LENNON_WALL, reason: expect.stringContaining('below the street-art line'),
+      externalId: LENNON_WALL, why: expect.objectContaining({ code: 'street-art-unmarked' }),
     }));
   });
 
@@ -742,17 +742,17 @@ describe('the monuments English Wikipedia files and Wikidata types as something 
 
   it('admits for a curator what the frame admits, the category named in the note, and refuses a type of place by name', async () => {
     const { items, filtered } = await classifyAt(await gathered(), MONUMENTS_RULE, new Set(), { monuments });
-    expect(items.map((i) => [i.qid, i.type, i.artwork, i.readershipNote])).toEqual([
+    expect(items.map((i) => [i.qid, i.type, i.artwork, i.admissionWhy])).toEqual([
       [MOUNT_RUSHMORE, 'monument', true,
-        'Named by English Wikipedia\'s "Monuments and memorials in South Dakota"; no class of Wikidata names it a monument or memorial.'],
+        why('named-by-category', { category: ['Monuments and memorials in South Dakota'] })],
       ['Q2171002', 'memorial', false, undefined],
       [PATUXAI, 'monument', true,
-        'Named by English Wikipedia\'s "Monuments and memorials in Laos"; no class of Wikidata names it a monument or memorial.'],
+        why('named-by-category', { category: ['Monuments and memorials in Laos'] })],
     ]);
     // The category's long tail under every bar is out quietly; a refusal by the rule is named, since the category filed it.
     expect(filtered).toEqual([{
       externalId: KHACHKAR, name: 'khachkar',
-      reason: 'a type of place, not one place: Wikidata names 8,781 items as instances of it (#2248): not a monument or memorial',
+      why: why('type-not-place', { instances: 8781 }),
     }]);
   });
 
@@ -772,7 +772,7 @@ describe('the monuments English Wikipedia files and Wikidata types as something 
       vi.mocked(admittedCategories).mockResolvedValueOnce(heldByCategories);
       return gatherPublicArt(doorTo(world), held);
     };
-    const stays = (rows: { items: { qid: string; readershipNote?: string; wikipediaCategories?: string[] }[] }) =>
+    const stays = (rows: { items: { qid: string; admissionWhy?: AdmissionWhy | null; wikipediaCategories?: string[] }[] }) =>
       rows.items.find((i) => i.qid === MOUNT_RUSHMORE);
 
     it('stays when no copy of the categories is built, judged by the categories it was last read under', async () => {
@@ -781,13 +781,13 @@ describe('the monuments English Wikipedia files and Wikidata types as something 
       // Without the source's own record of it, the entrance does not name it, and its classes refuse it.
       const lost = await classifyAt(await gatherHeld(null, new Map()), MONUMENTS_RULE, held, { monuments: asLastRead });
       expect(stays(lost)).toBeUndefined();
-      expect(lost.filtered).toContainEqual(expect.objectContaining({ externalId: MOUNT_RUSHMORE, reason: 'no monument or memorial class' }));
+      expect(lost.filtered).toContainEqual(expect.objectContaining({ externalId: MOUNT_RUSHMORE, why: why('no-class') }));
     });
 
     it('stays when English Wikipedia no longer files it under a monuments category', async () => {
       expect(stays(await classifyAt(await gatherHeld([PATUXAI], lastRead), MONUMENTS_RULE, held, { monuments: asLastRead }))).toBeDefined();
       const lost = await classifyAt(await gatherHeld([PATUXAI], new Map()), MONUMENTS_RULE, held, { monuments: asLastRead });
-      expect(lost.filtered).toContainEqual(expect.objectContaining({ externalId: MOUNT_RUSHMORE, reason: 'no monument or memorial class' }));
+      expect(lost.filtered).toContainEqual(expect.objectContaining({ externalId: MOUNT_RUSHMORE, why: why('no-class') }));
     });
   });
 
@@ -825,11 +825,11 @@ describe('Monuments & memorials at the world bars (ADR-0175)', () => {
   it('admits a memorial a guide uses on its readers, for a curator, and keeps or drops a held row by the third bar', async () => {
     const gathered = await gatherPublicArt(doorTo(world), held);
     const { items, filtered } = await classifyAt(gathered, MONUMENTS_RULE, held, { read });
-    expect(items.map((i) => [i.qid, i.type, i.readershipNote])).toEqual([
-      ['Q963472', 'memorial', guidedBarNote({ qid: 'Q963472', editions: 20 }, read, BARS)],
+    expect(items.map((i) => [i.qid, i.type, i.admissionWhy])).toEqual([
+      ['Q963472', 'memorial', guidedBarNote({ qid: 'Q963472', editions: 20 }, read)],
       // 18,000 readers with a guide is over 0.8 of the 20,871 a marked work enters at.
-      ['Q5', 'memorial', guidedBarNote({ qid: 'Q5', editions: STAYS_AT - 1 }, read, BARS)],
+      ['Q5', 'memorial', guidedBarNote({ qid: 'Q5', editions: STAYS_AT - 1 }, read)],
     ]);
-    expect(filtered).toEqual([{ externalId: 'Q4', name: 'Fell', reason: below('Q4', STAYS_AT - 1, read), type: 'memorial' }]);
+    expect(filtered).toEqual([{ externalId: 'Q4', name: 'Fell', why: below('Q4', STAYS_AT - 1, read), type: 'memorial' }]);
   });
 });

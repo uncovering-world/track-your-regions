@@ -15,7 +15,8 @@
  */
 
 import type { PoolRoot } from '../places/gather.js';
-import type { PlaceKindDeclaration } from '../places/declaredKind.js';
+import { why } from '@tyr/shared/admission';
+import { notBuilt, noKindYet, notThis, type PlaceKindDeclaration } from '../places/declaredKind.js';
 import { typeValues, type PlaceTypeOf } from '@tyr/shared/placeTypes';
 
 /** The roots the candidates are asked by, in fame bands on the live service. */
@@ -60,15 +61,15 @@ const TYPE_ROOT: Readonly<Record<BridgeType, string>> = {
  * navigable aqueduct is an aqueduct, and a flight of locks, which Wikidata
  * files under canal, is a flight.
  */
-export const CANAL = { root: 'Q12284', reason: 'a canal: a long object, offered once long objects have a model of their own (#1948)' };
+export const CANAL = noKindYet('Q12284', 'canal');
 
 /** A power station (Q159719): a dam that is one is a dam, whatever lock it holds. */
 const POWER_STATION = 'Q159719';
 
 /** Never a place to visit, beside the gone and the unbuilt: a proposed tunnel, ruins. */
 const KILLS: PlaceKindDeclaration<BridgeType>['kills'] = {
-  proposedTunnel: { root: 'Q27464969', reason: 'proposed, not built' },
-  ruins: { root: 'Q109607', reason: 'ruins: an archaeological site, not a standing work' },
+  proposedTunnel: notBuilt('Q27464969', 'proposed tunnel'),
+  ruins: notThis('Q109607', 'ruins'),
 };
 
 /**
@@ -78,8 +79,8 @@ const KILLS: PlaceKindDeclaration<BridgeType>['kills'] = {
  * get about, not a sight.
  */
 const OTHER_KINDS: PlaceKindDeclaration<BridgeType>['others'] = {
-  river: { root: 'Q4022', reason: 'a river, not an engineering work' },
-  railwayLine: { root: 'Q728937', reason: 'a railway line, not a sight' },
+  river: notThis('Q4022', 'river'),
+  railwayLine: notThis('Q728937', 'railway line'),
 };
 
 /**
@@ -110,13 +111,13 @@ export const BRIDGES_DECLARATION: PlaceKindDeclaration<BridgeType> = {
   typeClasses: Object.fromEntries(Object.entries(TYPE_ROOT).map(([type, root]) => [type, { roots: [root] }])),
   kills: KILLS,
   others: OTHER_KINDS,
-  noClass: { reason: 'no bridge or engineering class', unless: [CANAL] },
+  noClass: { why: why('no-class'), unless: [CANAL] },
   trees: {
     archaeologicalSite: { roots: [ARCHAEOLOGICAL_SITE_ROOT] },
     powerStation: { roots: [POWER_STATION] },
   },
   exceptions: [
-    { refuse: 'untyped', when: 'archaeologicalSite', unlessTyped: ['bridge'], reason: 'an archaeological site, not a standing work' },
+    { refuse: 'untyped', when: 'archaeologicalSite', unlessTyped: ['bridge'], why: why('not-this-kind', { class: ARCHAEOLOGICAL_SITE_ROOT, label: 'archaeological site' }) },
   ],
   retype: { to: 'dam', from: WATERWAY_TYPES, whenTree: 'powerStation', whenType: 'dam' },
 };

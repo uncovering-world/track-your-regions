@@ -7,8 +7,9 @@
  * its department question.
  */
 
+import { why } from '@tyr/shared/admission';
 import { describe, it, expect } from 'vitest';
-import { collect, item, reason, world, ART_MUSEUM, type World } from './pipelineFixture.js';
+import { collect, item, whyOf, world, ART_MUSEUM, type World } from './pipelineFixture.js';
 
 describe('the department shelves and the map (#889)', () => {
   /**
@@ -39,15 +40,15 @@ describe('the department shelves and the map (#889)', () => {
   it('admits a museum the map calls archaeological, and says so', async () => {
     const out = await collect(shelved());
 
-    expect(item(out, 'Q156722')).toMatchObject({ nature: 'archaeological', natureWhy: 'map: museum=archaeological', admissionNote: null });
+    expect(item(out, 'Q156722')).toMatchObject({ nature: 'archaeological', natureWhy: 'map: museum=archaeological', admissionWhy: null });
   });
 
   it('refuses by name a department in what the map calls an art museum', async () => {
     const out = await collect(shelved());
 
     expect(item(out, 'Q657415')).toBeUndefined();
-    expect(reason(out, 'Q657415')).toBe(
-      'an antiquities department in an art museum (map: museum=art, category: Egyptological collections in the United States)',
+    expect(whyOf(out, 'Q657415')).toEqual(
+      why('antiquities-department', { artMuseum: 'map: museum=art', why: 'category: Egyptological collections in the United States' }),
     );
   });
 
@@ -56,7 +57,7 @@ describe('the department shelves and the map (#889)', () => {
     w.osm.Q132783 = [{ ref: 'way/3', tags: { tourism: 'museum', museum: 'art' } }];
     const out = await collect(w);
 
-    expect(item(out, 'Q132783')?.admissionNote).toContain('an antiquities department');
+    expect(item(out, 'Q132783')?.admissionWhy).toMatchObject({ code: 'antiquities-department' });
   });
 });
 

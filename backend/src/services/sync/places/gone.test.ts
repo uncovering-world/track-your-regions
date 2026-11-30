@@ -8,6 +8,7 @@
  * is never refused: its periods end. Only a place never built is refused.
  */
 
+import { why } from '@tyr/shared/admission';
 import { describe, it, expect } from 'vitest';
 import type { SparqlBinding } from '../wikidataUtils.js';
 import {
@@ -123,7 +124,8 @@ describe('siteEnd', () => {
 
 describe('neverBuiltReason', () => {
   it('refuses a place never built, whatever else it states', () => {
-    expect(neverBuiltReason(facts({ use: [PROPOSED], heritage: true }))).toBe("never built: Wikidata's state of use says proposed building or structure");
+    expect(neverBuiltReason(facts({ use: [PROPOSED], heritage: true })))
+      .toEqual({ code: 'not-built', evidence: { state: 'proposed building or structure' } });
   });
 
   it('never refuses a place that stood and went: its periods end instead', () => {
@@ -289,13 +291,13 @@ describe('refuseNeverBuilt', () => {
       { qid: 'Q381648', label: 'St. Francis Dam', type: 'dam' },
       { qid: 'Q204871', label: 'Charles Bridge', type: 'bridge' },
     ];
-    const filtered = [{ externalId: 'Q3907993', name: 'Polcevera Viaduct', reason: 'out of the kind' }];
+    const filtered = [{ externalId: 'Q3907993', name: 'Polcevera Viaduct', why: why('no-class') }];
     const refused = await refuseNeverBuilt(items, filtered, () => Promise.resolve(rows),
       { id: (i) => i.qid, name: (i) => i.label, type: (i) => i.type }, '[Bridges]');
     expect(refused).toBe(1);
     expect(items.map((i) => i.qid)).toEqual(['Q381648', 'Q204871']);
     expect(filtered).toContainEqual({
-      externalId: 'Q1', name: 'A proposed tower', reason: "never built: Wikidata's state of use says proposed building or structure", type: 'tower',
+      externalId: 'Q1', name: 'A proposed tower', why: { code: 'not-built', evidence: { state: 'proposed building or structure' } }, type: 'tower',
     });
   });
 });

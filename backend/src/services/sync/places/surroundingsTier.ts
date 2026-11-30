@@ -19,6 +19,7 @@
  * local subset answers and the query service cannot.
  */
 
+import type { AdmissionWhy } from '@tyr/shared/admission';
 import type { FilteredEntity } from '../syncContract.js';
 import type { WikidataLandmark } from '../types.js';
 import type { SparqlFn } from '../wikidataQueries.js';
@@ -38,8 +39,8 @@ import type { WorldMemory } from './worldBars.js';
  * the catalogue checks read the rule's own answer.
  */
 export type SurroundingsRuleVerdict =
-  | { pass: true; type: string; artwork?: boolean; creators?: string[]; note?: string; wikipediaCategories?: string[] }
-  | { pass: false; reason: string };
+  | { pass: true; type: string; artwork?: boolean; creators?: string[]; why?: AdmissionWhy; wikipediaCategories?: string[] }
+  | { pass: false; why: AdmissionWhy };
 
 /** A passing verdict, as a builder reads it. */
 export type SurroundingsPass = Extract<SurroundingsRuleVerdict, { pass: true }>;
@@ -95,21 +96,21 @@ export interface SurroundingsArrivals<T = WikidataLandmark> {
   skipped?: string;
 }
 
-/** A row of the kind's own shape from a survivor: the entity, the classes its rule read, the rule's verdict, the cut's note. */
-export type SurroundingsBuilder<T> = (entity: PoolEntity, classes: string[], verdict: SurroundingsPass, note: string) => T;
+/** A row of the kind's own shape from a survivor: the entity, the classes its rule read, the rule's verdict, the cut's reason. */
+export type SurroundingsBuilder<T> = (entity: PoolEntity, classes: string[], verdict: SurroundingsPass, why: AdmissionWhy | null) => T;
 
 /**
  * A landmark of the surroundings tier, as the place sources write one, with
- * what the kind's rule answered beside its type, and the rule's own note before
- * the cut's where it has one (the category that named it, #2171).
+ * what the kind's rule answered beside its type, and the rule's own reason
+ * (the category that named it, #2171) read into the cut's evidence.
  */
-export const surroundingsLandmark: SurroundingsBuilder<WikidataLandmark> = (entity, classes, verdict, note) => ({
+export const surroundingsLandmark: SurroundingsBuilder<WikidataLandmark> = (entity, classes, verdict, why) => ({
   ...placeLandmark(entity, classes, verdict.type as WikidataLandmark['type']),
   ...(verdict.artwork === undefined ? {} : { artwork: verdict.artwork }),
   ...(verdict.creators === undefined ? {} : { creators: verdict.creators }),
   ...(verdict.wikipediaCategories === undefined ? {} : { wikipediaCategories: verdict.wikipediaCategories }),
   tier: 'surroundings',
-  readershipNote: verdict.note ? `${verdict.note} ${note}` : note,
+  admissionWhy: withRulesWhy(why, verdict.why),
 });
 
 /** The surroundings tier as a classifier carries it: the kind's part, with its trees read off the pass's gather. */
@@ -260,14 +261,26 @@ function guidesClause(pool: SurroundingsPool, venues: boolean): string {
 }
 
 /** The candidates of the kind's classes, and the items it measures beside them, the cut admits, with the notes they clear it by. */
+/**
+ * The cut's reason with what the kind's rule read beside it: the rule's evidence
+ * joins the cut's under the cut's code, so a place a category named and the cut
+ * admitted keeps both (`category` and the doors it entered by). Either alone is
+ * itself; none is null.
+ */
+export function withRulesWhy(cut: AdmissionWhy | null, rule: AdmissionWhy | undefined): AdmissionWhy | null {
+  if (!rule) return cut;
+  if (!cut) return rule;
+  return { code: cut.code, evidence: { ...rule.evidence, ...cut.evidence } };
+}
+
 function survivorsOf<Trees>(
   surroundings: SurroundingsKind<Trees, unknown>, trees: Trees, worldAdmitted: ReadonlySet<string>, pool: SurroundingsPool,
   held: ReadonlySet<string>, cut: SurroundingsCut, memory?: WorldMemory, named: ReadonlySet<string> = new Set(),
-): { survivors: string[]; notes: Map<string, string>; fell: Map<string, string>; candidates: number } {
+): { survivors: string[]; notes: Map<string, AdmissionWhy>; fell: Map<string, AdmissionWhy>; candidates: number } {
   const classes = surroundings.classesOf(trees);
   const survivors: string[] = [];
-  const notes = new Map<string, string>();
-  const fell = new Map<string, string>();
+  const notes = new Map<string, AdmissionWhy>();
+  const fell = new Map<string, AdmissionWhy>();
   let candidates = 0;
   for (const row of pool.rows.values()) {
     if (worldAdmitted.has(row.qid) || !(row.classes.some((c) => classes.has(c)) || named.has(row.qid))) continue;
@@ -283,10 +296,10 @@ function survivorsOf<Trees>(
     const signals = candidateOf(row, pool, held.has(row.qid), memory);
     const { candidate, around } = surroundings.venues ? withVenues(row.qid, signals, near, pool, held.has(row.qid), memory) : { candidate: signals, around: near };
     const verdict = surroundingsVerdict(candidate, around, cut, held.has(row.qid));
-    if (verdict.in) { survivors.push(row.qid); notes.set(row.qid, verdict.note); }
+    if (verdict.in) { survivors.push(row.qid); notes.set(row.qid, verdict.why); }
     // A row this tier admitted before that no longer clears the cut falls with
     // the cut's own reason, rather than the sweep's generic one.
-    else if (held.has(row.qid)) fell.set(row.qid, verdict.reason);
+    else if (held.has(row.qid)) fell.set(row.qid, verdict.why);
   }
   return { survivors, notes, fell, candidates };
 }
@@ -314,7 +327,7 @@ async function guidedOnly<P extends { qid: string; entity: PoolEntity; verdict: 
   const refused: FilteredEntity[] = [];
   for (const place of passed) {
     const unguided = unguidedOf(place.qid, place.verdict.type, standing.get(place.qid)?.heritage === true);
-    if (unguided) refused.push({ externalId: place.qid, name: place.entity.label, reason: unguided });
+    if (unguided) refused.push({ externalId: place.qid, name: place.entity.label, why: unguided });
     else kept.push(place);
   }
   return { kept, refused };
@@ -390,16 +403,16 @@ export async function surroundingsArrivals<Trees, Context, T>(
     if (!entity) continue;
     const verdict = surroundings.verdict(entity, share, context);
     if (!verdict.pass) {
-      filtered.push({ externalId: qid, name: entity.label, reason: verdict.reason });
+      filtered.push({ externalId: qid, name: entity.label, why: verdict.why });
       continue;
     }
     passed.push({ qid, entity, verdict });
   }
   const { kept, refused } = await guidedOnly(passed, pool, held, yearly, memory);
   filtered.push(...refused);
-  for (const { qid, entity, verdict } of kept) items.push(build(entity, share.facts.get(qid)?.classes ?? [], verdict, notes.get(qid) ?? ''));
-  for (const [qid, reason] of fell) {
-    filtered.push({ externalId: qid, name: share.pool.get(qid)?.label ?? qid, reason });
+  for (const { qid, entity, verdict } of kept) items.push(build(entity, share.facts.get(qid)?.classes ?? [], verdict, notes.get(qid) ?? null));
+  for (const [qid, why] of fell) {
+    filtered.push({ externalId: qid, name: share.pool.get(qid)?.label ?? qid, why });
   }
   console.log(`${logPrefix} Surroundings tier: ${items.length} admitted by the kind's rule, ${filtered.length} refused`);
   return { items, filtered };

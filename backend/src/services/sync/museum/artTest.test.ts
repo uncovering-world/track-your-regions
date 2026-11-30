@@ -1,3 +1,4 @@
+import { why } from '@tyr/shared/admission';
 import { describe, it, expect } from 'vitest';
 import { artVerdict, isSculptural, ART_CLASSES, EDITORIAL_OUT } from './artTest.js';
 
@@ -14,7 +15,7 @@ describe('artVerdict', () => {
     // the Hermitage: bare `museum`, 34 famous paintings
     const v = artVerdict(['Q33506'], Array(34).fill(painting));
     expect(v.art).toBe(true);
-    expect(v.why).toContain('painting-share');
+    expect(v).toEqual({ art: true });
   });
 
   it('drops a museum whose famous holdings are sculpture', () => {
@@ -28,7 +29,7 @@ describe('artVerdict', () => {
 
   it('drops a military museum, a library or an archive without an art class, whatever paintings it holds', () => {
     // Imperial War Museum London (Q749808): military museum; national museum. Sargent's Gassed is a painting.
-    expect(artVerdict(['Q2772772', 'Q17431399'], [painting, painting])).toEqual({ art: false, why: 'another purpose: military museum' });
+    expect(artVerdict(['Q2772772', 'Q17431399'], [painting, painting])).toEqual({ art: false, why: why('another-purpose', { label: 'military museum' }) });
     // Harry Ransom Center (Q5671855): archives; library; museum.
     expect(artVerdict(['Q166118', 'Q7075', 'Q33506'], [painting]).art).toBe(false);
     // An art class still wins: the National Museum in Warsaw is an art museum and a history museum.
@@ -38,7 +39,7 @@ describe('artVerdict', () => {
   it('drops a natural history museum whose one famous holding is a jewel, and keeps a mixed one typed art museum (#2150)', () => {
     // A jewel is not sculpture, so the painting share alone would read one cut stone as 1 painting vs 0.
     const jewel = { sculptural: false };
-    expect(artVerdict(['Q1970365'], [jewel])).toEqual({ art: false, why: 'another purpose: natural history museum' });
+    expect(artVerdict(['Q1970365'], [jewel])).toEqual({ art: false, why: why('another-purpose', { label: 'natural history museum' }) });
     // National Museum Cardiff (Q1321874): national museum, art museum, natural history museum.
     expect(artVerdict(['Q24699794', 'Q17431399', 'Q207694', 'Q1970365'], []).art).toBe(true);
     // The Green Vault (Q707407) is typed bare museum, and its brilliant counts toward the share.

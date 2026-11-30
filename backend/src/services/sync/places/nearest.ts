@@ -12,7 +12,9 @@ export type PlaceTest = (qid: string) => boolean;
 /** The nearest place, or why there is none: two at one level, or nothing that qualifies. */
 export type Nearest =
   | { at: string; hops: number }
-  | { unresolved: string; why: 'ambiguous' | 'none' };
+  | { unresolved: string; why: 'none' }
+  /** Two or more passed at one level: `passing` are their item ids. */
+  | { unresolved: string; why: 'ambiguous'; passing: string[] };
 
 /** The next level up: every parent of the frontier no earlier level reached. */
 function nextLevel(frontier: string[], seen: Set<string>, parentsOf: (qid: string) => readonly string[]): string[] {
@@ -42,7 +44,7 @@ export function nearest(
     if (!frontier.length) break;
     const passing = frontier.filter(isTarget);
     if (passing.length === 1) return { at: passing[0], hops: hop };
-    if (passing.length > 1) return { unresolved: `two qualifying ancestors at hop ${hop}: ${passing.join(', ')}`, why: 'ambiguous' };
+    if (passing.length > 1) return { unresolved: `two qualifying ancestors at hop ${hop}: ${passing.join(', ')}`, why: 'ambiguous', passing };
   }
   return { unresolved: 'nothing up the chain qualifies', why: 'none' };
 }

@@ -80,10 +80,10 @@ describe('the site door, on the rows it was written from', () => {
     );
     expect(verdict.pass).toBe(false);
     if (verdict.pass || 'out' in verdict) throw new Error('Athens must be refused by name');
-    expect(verdict.reason).toBe(
-      'a living place — OSM maps a town here and Wikidata counts its people '
-      + '(place=city on node/441183)',
-    );
+    expect(verdict.why).toEqual({
+      code: 'living-place',
+      evidence: { element: 'node/441183', mapped: 'town', population: true, tag: 'place=city' },
+    });
   });
 
   it('refuses Populonia without claiming Wikidata counted anybody', () => {
@@ -97,10 +97,10 @@ describe('the site door, on the rows it was written from', () => {
     );
     expect(verdict.pass).toBe(false);
     if (verdict.pass || 'out' in verdict) throw new Error('Populonia must be refused by name');
-    expect(verdict.reason).toBe(
-      'a living place — OSM maps a town here and Wikidata gives it no class of a site '
-      + '(place=hamlet on node/2813463723)',
-    );
+    expect(verdict.why).toEqual({
+      code: 'living-place',
+      evidence: { element: 'node/2813463723', mapped: 'town', population: false, tag: 'place=hamlet' },
+    });
   });
 
   it('admits Pompeii: a named spot is not a living place, and the class says site', () => {
@@ -148,8 +148,10 @@ describe('the site door, on the rows it was written from', () => {
     );
     expect(verdict.pass).toBe(false);
     if (verdict.pass || 'out' in verdict) throw new Error('Asyut must be refused by name');
-    expect(verdict.reason).toContain('a living place');
-    expect(verdict.reason).toContain('node/6379231716');
+    expect(verdict.why).toEqual({
+      code: 'living-place',
+      evidence: { element: 'node/6379231716', mapped: 'town', population: true, tag: 'place=city' },
+    });
   });
 
   it('refuses the Aysén Region by name: a region of Chile mis-typed as a site', () => {
@@ -162,7 +164,10 @@ describe('the site door, on the rows it was written from', () => {
     );
     expect(verdict.pass).toBe(false);
     if (verdict.pass || 'out' in verdict) throw new Error('Aysén must be refused by name');
-    expect(verdict.reason).toMatch(/Aysén Region of Chile/);
+    expect(verdict.why).toEqual({
+      code: 'not-this-kind',
+      evidence: { class: 'Q2181', label: 'the Aysén Region of Chile, mis-typed on Wikidata as an archaeological site' },
+    });
   });
 
   it('refuses the Titanic: Wikidata types it a shipwreck', () => {
@@ -173,7 +178,10 @@ describe('the site door, on the rows it was written from', () => {
     );
     expect(verdict.pass).toBe(false);
     if (verdict.pass || 'out' in verdict) throw new Error('the Titanic must be refused by name');
-    expect(verdict.reason).toBe('Wikidata types it a shipwreck');
+    expect(verdict.why).toEqual({
+      code: 'not-this-kind',
+      evidence: { class: 'Q852190', label: 'shipwreck' },
+    });
   });
 
   it('admits Angkor on its class where OSM says only "heritage"', () => {
@@ -201,10 +209,10 @@ describe('the site door, on the rows it was written from', () => {
     );
     expect(verdict.pass).toBe(false);
     if (verdict.pass || 'out' in verdict) throw new Error('Rhodes must be refused by name');
-    expect(verdict.reason).toBe(
-      'an island Wikidata files under archaeological sites, with no ruin on the map '
-      + '(2 OSM objects carry it, none of them a ruin)',
-    );
+    expect(verdict.why).toEqual({
+      code: 'no-ruin',
+      evidence: { objects: 2, place: 'island', population: false, weakTag: null },
+    });
     expect(verdict.group).toBe('no-ruin');
   });
 
@@ -217,10 +225,10 @@ describe('the site door, on the rows it was written from', () => {
     );
     expect(verdict.pass).toBe(false);
     if (verdict.pass || 'out' in verdict) throw new Error('Sabratha must be refused by name');
-    expect(verdict.reason).toBe(
-      'a city Wikidata files under archaeological sites, with no ruin on the map '
-      + '(no OSM object carries this item)',
-    );
+    expect(verdict.why).toEqual({
+      code: 'no-ruin',
+      evidence: { objects: 0, place: 'city', population: true, weakTag: null },
+    });
     // A city, because nothing on the map says island: the two sentences are
     // told apart by the map's own tags and by nothing else.
     expect(verdict.group).toBe('no-ruin');
@@ -238,10 +246,10 @@ describe('the site door, on the rows it was written from', () => {
     );
     expect(verdict.pass).toBe(false);
     if (verdict.pass || 'out' in verdict) throw new Error('Constantinople must be refused by name');
-    expect(verdict.reason).toBe(
-      'a city Wikidata files under archaeological sites, with no ruin on the map '
-      + '(one OSM object carries it, and it is not a ruin)',
-    );
+    expect(verdict.why).toEqual({
+      code: 'no-ruin',
+      evidence: { objects: 1, place: 'city', population: false, weakTag: null },
+    });
   });
 
   it('refuses Lake Bled, which is a lake with no ruin mapped on it', () => {
@@ -254,7 +262,10 @@ describe('the site door, on the rows it was written from', () => {
     );
     expect(verdict.pass).toBe(false);
     if (verdict.pass || 'out' in verdict) throw new Error('Lake Bled must be refused by name');
-    expect(verdict.reason).toMatch(/^a lake/);
+    expect(verdict.why).toEqual({
+      code: 'not-this-kind',
+      evidence: { alsoSite: true, class: 'Q23397', label: 'lake' },
+    });
   });
 
   it('keeps Tassili n\'Ajjer, a mountain range that is a World Heritage site itself', () => {
@@ -296,7 +307,10 @@ describe('the site door, on the rows it was written from', () => {
     if (thinis.pass || 'out' in thinis) throw new Error('Thinis must be refused by name');
     // The sentence names the class and stops there: which of the two kinds of
     // lost city this one is, the row's own description says.
-    expect(thinis.reason).toBe('Wikidata files it as a lost city');
+    expect(thinis.why).toEqual({
+      code: 'not-this-kind',
+      evidence: { class: 'Q2974842', label: 'lost city' },
+    });
   });
 
   it('keeps Al-Hirah, the lost city Wikidata also calls a dig', () => {
@@ -328,7 +342,10 @@ describe('the site door, on the rows it was written from', () => {
     if (withoutTheSiteClass.pass || 'out' in withoutTheSiteClass) {
       throw new Error('the kill list is asked before the map');
     }
-    expect(withoutTheSiteClass.reason).toBe('Wikidata files it as a lost city');
+    expect(withoutTheSiteClass.why).toEqual({
+      code: 'not-this-kind',
+      evidence: { class: 'Q2974842', label: 'lost city' },
+    });
   });
 
   it('admits Petra, where the ruin beats the village beside it', () => {
@@ -456,7 +473,10 @@ describe('what the final pass of #581 changed', () => {
     );
     expect(verdict.pass).toBe(false);
     if (verdict.pass || 'out' in verdict) throw new Error('Qiandao Lake must be refused by name');
-    expect(verdict.reason).toMatch(/^a reservoir/);
+    expect(verdict.why).toEqual({
+      code: 'not-this-kind',
+      evidence: { alsoSite: true, class: 'Q131681', label: 'reservoir' },
+    });
     expect(verdict.group).toBe('class-or-name');
   });
 
@@ -471,7 +491,10 @@ describe('what the final pass of #581 changed', () => {
     );
     expect(verdict.pass).toBe(false);
     if (verdict.pass || 'out' in verdict) throw new Error('the Lop Desert must be refused by name');
-    expect(verdict.reason).toMatch(/^a desert/);
+    expect(verdict.why).toEqual({
+      code: 'not-this-kind',
+      evidence: { alsoSite: true, class: 'Q8514', label: 'desert' },
+    });
   });
 
   it('keeps both lifts on the widened natural kill: a ruin on it, or the Committee', () => {
@@ -508,10 +531,10 @@ describe('what the final pass of #581 changed', () => {
     );
     expect(verdict.pass).toBe(false);
     if (verdict.pass || 'out' in verdict) throw new Error('Acomita Lake must be refused by name');
-    expect(verdict.reason).toBe(
-      'a living place — OSM maps a counted population here and Wikidata counts its people '
-      + '(boundary=census on relation/171143)',
-    );
+    expect(verdict.why).toEqual({
+      code: 'living-place',
+      evidence: { element: 'relation/171143', mapped: 'counted population', population: true, tag: 'boundary=census' },
+    });
     expect(verdict.group).toBe('living');
   });
 
@@ -544,10 +567,10 @@ describe('what the final pass of #581 changed', () => {
     );
     expect(verdict.pass).toBe(false);
     if (verdict.pass || 'out' in verdict) throw new Error('Syracuse must be refused by name');
-    expect(verdict.reason).toBe(
-      'a city Wikidata files under archaeological sites, with no ruin on the map '
-      + '(one OSM object carries it, and it is not a ruin)',
-    );
+    expect(verdict.why).toEqual({
+      code: 'no-ruin',
+      evidence: { objects: 1, place: 'city', population: true, weakTag: null },
+    });
   });
 
   it('refuses Tyre as the living city it is mapped as, not at step 4', () => {
@@ -565,10 +588,10 @@ describe('what the final pass of #581 changed', () => {
     );
     expect(verdict.pass).toBe(false);
     if (verdict.pass || 'out' in verdict) throw new Error('Tyre must be refused by name');
-    expect(verdict.reason).toBe(
-      'a living place — OSM maps a town here and Wikidata counts its people '
-      + '(place=city on node/803018184)',
-    );
+    expect(verdict.why).toEqual({
+      code: 'living-place',
+      evidence: { element: 'node/803018184', mapped: 'town', population: true, tag: 'place=city' },
+    });
     expect(verdict.group).toBe('living');
   });
 
@@ -618,10 +641,10 @@ describe('a candidate only OpenStreetMap named', () => {
     expect(verdict.pass).toBe(true);
     if (!verdict.pass) return;
     expect(verdict.osm.tag).toBe('historic=archaeological_site');
-    expect(verdict.note).toBe(
-      'no class of a site on Wikidata; OpenStreetMap maps an archaeological site here '
-      + '(historic=archaeological_site on way/115567314)',
-    );
+    expect(verdict.why).toEqual({
+      code: 'osm-site',
+      evidence: { byCategory: false, element: 'way/115567314', names: 'dig', tag: 'historic=archaeological_site' },
+    });
   });
 
   it('admits Nemrut through the object that carried its article, not its item', () => {
@@ -657,11 +680,17 @@ describe('a candidate only OpenStreetMap named', () => {
     expect(verdict.pass).toBe(false);
     if (verdict.pass || 'out' in verdict) throw new Error('Reims Cathedral must be refused by name');
     expect(verdict.group).toBe('living');
-    expect(verdict.reason).toBe(
-      'in use today — OpenStreetMap maps it as a place of worship (amenity=place_of_worship on way/92294792), and'
-      + " Wikidata gives it no class of a site; only a mapper's tag calls it an archaeological site here"
-      + ' (historic=archaeological_site on node/7388163831)',
-    );
+    expect(verdict.why).toEqual({
+      code: 'in-use-today',
+      evidence: {
+        element: 'way/92294792',
+        namedElement: 'node/7388163831',
+        namedTag: 'historic=archaeological_site',
+        names: 'dig',
+        tag: 'amenity=place_of_worship',
+        use: 'place of worship',
+      },
+    });
   });
 
   it('refuses Prora, where people live in the blocks the map also calls ruins', () => {
@@ -674,7 +703,17 @@ describe('a candidate only OpenStreetMap named', () => {
     );
     expect(verdict.pass).toBe(false);
     if (verdict.pass || 'out' in verdict) throw new Error('Prora must be refused by name');
-    expect(verdict.reason).toMatch(/^in use today — OpenStreetMap maps it as homes \(building=apartments on way\/117783762\)/);
+    expect(verdict.why).toEqual({
+      code: 'in-use-today',
+      evidence: {
+        element: 'way/117783762',
+        namedElement: 'way/91181455',
+        namedTag: 'historic=ruins',
+        names: 'ruins',
+        tag: 'building=apartments',
+        use: 'homes',
+      },
+    });
   });
 
   it('admits Bamburgh Castle, a standing castle English Wikipedia files under its archaeological sites', () => {
@@ -716,10 +755,10 @@ describe('a candidate only OpenStreetMap named', () => {
     expect(verdict.pass).toBe(false);
     if (verdict.pass || 'out' in verdict) throw new Error('Potenza must be refused by name');
     expect(verdict.group).toBe('living');
-    expect(verdict.reason).toBe(
-      'a living place — Wikidata counts its people and gives it no class of a site; '
-      + 'only OpenStreetMap maps an archaeological site here (historic=archaeological_site on node/1687849903)',
-    );
+    expect(verdict.why).toEqual({
+      code: 'living-place',
+      evidence: { namedElement: 'node/1687849903', namedTag: 'historic=archaeological_site', names: 'dig', population: true },
+    });
   });
 
   it('names the ruins tag when that is what the map said of a living place', () => {
@@ -731,10 +770,10 @@ describe('a candidate only OpenStreetMap named', () => {
     );
     if (verdict.pass || 'out' in verdict) throw new Error('a counted town must be refused by name');
     expect(verdict.group).toBe('living');
-    expect(verdict.reason).toBe(
-      'a living place — Wikidata counts its people and gives it no class of a site; '
-      + 'only OpenStreetMap maps ruins here (historic=ruins on way/1)',
-    );
+    expect(verdict.why).toEqual({
+      code: 'living-place',
+      evidence: { namedElement: 'way/1', namedTag: 'historic=ruins', names: 'ruins', population: true },
+    });
   });
 
   it('admits Jerash on English Wikipedia\'s second vote', () => {
@@ -750,7 +789,10 @@ describe('a candidate only OpenStreetMap named', () => {
     );
     expect(verdict.pass).toBe(true);
     if (!verdict.pass) return;
-    expect(verdict.note).toContain('English Wikipedia files it under its archaeological sites');
+    expect(verdict.why).toEqual({
+      code: 'osm-site',
+      evidence: { byCategory: true, element: 'way/28969503', names: 'dig', tag: 'historic=archaeological_site' },
+    });
   });
 
   it('admits Delos: a population statement is outweighed by the listing itself', () => {
@@ -786,7 +828,10 @@ describe('a candidate only OpenStreetMap named', () => {
     );
     expect(verdict.pass).toBe(false);
     if (verdict.pass || 'out' in verdict) throw new Error('the Venus must be refused by name');
-    expect(verdict.reason).toBe('a find, not a place: Wikidata files it under archaeological artefacts');
+    expect(verdict.why).toEqual({
+      code: 'not-this-kind',
+      evidence: { label: 'archaeological artefact' },
+    });
   });
 
   it('refuses Devín Castle: ruins=yes on a castle is a condition, not a dig', () => {
@@ -798,9 +843,10 @@ describe('a candidate only OpenStreetMap named', () => {
     );
     expect(verdict.pass).toBe(false);
     if (verdict.pass || 'out' in verdict) throw new Error('Devín must be refused by name');
-    expect(verdict.reason).toBe(
-      'Wikidata files it as a fortification, and OpenStreetMap says only that it is in ruins (ruins=yes on way/23745380)',
-    );
+    expect(verdict.why).toEqual({
+      code: 'not-this-kind',
+      evidence: { element: 'way/23745380', label: 'fortification', tag: 'ruins=yes' },
+    });
   });
 
   it('admits Sigiriya: ruins on a settlement nobody is counted at', () => {
@@ -848,7 +894,10 @@ describe('a candidate only OpenStreetMap named, after dry run 136', () => {
     );
     expect(verdict.pass).toBe(false);
     if (verdict.pass || 'out' in verdict) throw new Error('Azovstal must be refused by name');
-    expect(verdict.reason).toBe('not a place to stand in: Wikidata files it as a business');
+    expect(verdict.why).toEqual({
+      code: 'not-a-place-to-visit',
+      evidence: { labels: ['business'] },
+    });
   });
 
   it('refuses the National Library of Serbia: a living institution whose old building is the ruin', () => {
@@ -864,7 +913,10 @@ describe('a candidate only OpenStreetMap named, after dry run 136', () => {
     );
     expect(verdict.pass).toBe(false);
     if (verdict.pass || 'out' in verdict) throw new Error('the library must be refused by name');
-    expect(verdict.reason).toBe('not a place to stand in: Wikidata files it as a national library');
+    expect(verdict.why).toEqual({
+      code: 'not-a-place-to-visit',
+      evidence: { labels: ['national library'] },
+    });
   });
 
   it('refuses the First Council of Nicaea: an event with a coordinate is not a dig', () => {
@@ -876,7 +928,10 @@ describe('a candidate only OpenStreetMap named, after dry run 136', () => {
     );
     expect(verdict.pass).toBe(false);
     if (verdict.pass || 'out' in verdict) throw new Error('the council must be refused by name');
-    expect(verdict.reason).toBe('not a place to stand in: Wikidata files it as an ecumenical council');
+    expect(verdict.why).toEqual({
+      code: 'not-a-place-to-visit',
+      evidence: { labels: ['ecumenical council'] },
+    });
   });
 
   it('refuses the Château de Blois: a château in ruins is a monument, and no tree holds it', () => {
@@ -888,9 +943,10 @@ describe('a candidate only OpenStreetMap named, after dry run 136', () => {
     );
     expect(verdict.pass).toBe(false);
     if (verdict.pass || 'out' in verdict) throw new Error('Blois must be refused by name');
-    expect(verdict.reason).toBe(
-      'Wikidata files it as a château, and OpenStreetMap says only that it is in ruins (ruins=yes on way/4650000000)',
-    );
+    expect(verdict.why).toEqual({
+      code: 'not-this-kind',
+      evidence: { element: 'way/4650000000', label: 'château', tag: 'ruins=yes' },
+    });
   });
 });
 
@@ -921,7 +977,10 @@ describe('a ruins key whose value says no', () => {
     });
     expect(verdict.pass).toBe(true);
     if (!verdict.pass) return;
-    expect(verdict.note).toContain('(ruins=yes on way/196493741)');
+    expect(verdict.why).toEqual({
+      code: 'osm-site',
+      evidence: { byCategory: false, element: 'way/196493741', names: 'ruins', tag: 'ruins=yes' },
+    });
     // And with only the `no` object the map names nothing: out, not a card.
     expect(siteVerdict({
       facts: facts({ qid: 'Q272153', classes: ['Q486972'] }),

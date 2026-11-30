@@ -127,7 +127,7 @@ describe('a place on a dense core\'s edge is measured against the edge (ADR-0181
     expect(around.groupSize).toBe(81);
     expect(around.topGuideEditions[0]).toBe(1);
     const v = surroundingsVerdict(vladychny, around);
-    expect(v.in && v.note.startsWith('In the surroundings tier by the guides: within 150 km, 81 places of its density:')).toBe(true);
+    expect(v.in && v.why).toMatchObject({ code: 'admitted-surroundings', evidence: { by: ['guides'], radius: 150, neighbours: 81 } });
 
     // In a plain circle of the same radius the core sets the references, and the monastery's one guide is under a quarter of six.
     const circle = surroundingsOf(moscow.index, moscow.signals, moscow.density, moscow.at, { ...shape, densityRatio: Infinity });
@@ -144,7 +144,7 @@ describe('a place on a dense core\'s edge is measured against the edge (ADR-0181
     expect(around.groupSize).toBe(81);
     // The guide reference is Lazio's two, and the abbey's one reaches a quarter of it; Rome's seven would ask for 1.75.
     const v = surroundingsVerdict(valvisciolo, around);
-    expect(v.in && v.note.startsWith('In the surroundings tier by the guides:')).toBe(true);
+    expect(v.in && v.why).toMatchObject({ code: 'admitted-surroundings', evidence: { by: ['guides'] } });
     expect(surroundingsVerdict(valvisciolo, surroundingsOf(lazio.index, lazio.signals, lazio.density, lazio.at, { ...shape, densityRatio: Infinity })).in).toBe(false);
   });
 

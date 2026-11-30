@@ -13,6 +13,7 @@
 
 import { pool } from '../../db/index.js';
 import { KINDS } from '../../db/membership.js';
+import { whyLine } from './whyLine.js';
 import type { FilteredEntity } from './syncContract.js';
 import type { HandOver } from './museum/venueSide.js';
 
@@ -46,7 +47,7 @@ export async function recordHandOvers(
       sourceId,
       held.map((entity) => entity.externalId),
       held.map((entity) => entity.name),
-      held.map((entity) => entity.reason),
+      held.map((entity) => whyLine(entity.why)),
       held.map((entity) => entity.heldIn!.join(' ')),
       syncLogId,
     ],

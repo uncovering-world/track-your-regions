@@ -25,6 +25,7 @@
  * the number ever being read.
  */
 
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import {
   CENSUS_BOUNDARY, LIVING_PLACE, OSM_DIG_HISTORIC, OSM_DIG_KEY,
   OSM_IN_USE, OSM_ONLY_NOT_A_PLACE, OSM_RUINS_HISTORIC, OSM_RUINS_KEY, PROTECTED_BOUNDARY, RUIN_HISTORIC,
@@ -96,12 +97,12 @@ export type SiteVerdict =
     type: 'site';
     osm: OsmSignal & { extentFrom: string | null };
     /**
-     * What a curator reads on the card of a row the tree did not vouch for:
-     * which signal carried it in (#895). Absent on a row admitted by class.
+     * What the card says of a row the tree did not vouch for: which signal
+     * carried it in (#895). Absent on a row admitted by class.
      */
-    note?: string;
+    why?: AdmissionWhy;
   }
-  | { pass: false; reason: string; group: SiteRefusalGroup }
+  | { pass: false; why: AdmissionWhy; group: SiteRefusalGroup }
   /** A row only the map named that nothing on the map names any more: it claimed nothing, and no refusal names it. */
   | { pass: false; out: true };
 
@@ -228,9 +229,9 @@ export function siteExtent(objects: OsmObject[]): { ref: string; wkt: string } |
 }
 
 /**
- * What a kept-out card says where OSM maps a town and nothing says ruin.
+ * What a kept-out card reads where OSM maps a town and nothing says ruin.
  *
- * The sentence names the two things the rule actually read, and only those. A
+ * The evidence names the two things the rule actually read, and only those. A
  * row that states a population is refused because people are counted there
  * (Athens 643,452, Asyut 562,061). A row that states none is refused because
  * nothing on the item says "dig" — Populonia, Baia, Tindari, Tus and Halki are
@@ -239,52 +240,35 @@ export function siteExtent(objects: OsmObject[]): { ref: string; wkt: string } |
  * Telling those five that "Wikidata counts its people" would put a fact in the
  * refusal that the rule never read.
  */
-function livingReason(facts: SiteFacts, signal: OsmSignal): string {
+function livingWhy(facts: SiteFacts, signal: OsmSignal): AdmissionWhy {
   // What OSM actually drew: a town, or the outline a statistical office put
   // around a population it counts (`boundary=census`, the four New Mexico rows).
-  const mapped = signal.tag?.startsWith('boundary=') ? 'a counted population' : 'a town';
-  const found = facts.statesPopulation ? 'counts its people' : 'gives it no class of a site';
-  return `a living place — OSM maps ${mapped} here and Wikidata ${found} `
-    + `(${signal.tag} on ${signal.object})`;
+  const mapped = signal.tag?.startsWith('boundary=') ? 'counted population' : 'town';
+  return why('living-place', { mapped, population: facts.statesPopulation, tag: signal.tag, element: signal.object });
 }
 
 /**
- * And where nothing on the map says anything at all — in the words of what the
- * row actually is.
+ * And where nothing on the map says anything at all — what the row actually is.
  *
  * "A city" is right for Sabratha, Akkad and Carthage and wrong for a quarter of
- * the rows it is written for: 17 of the 60 settlement-branch rows this sentence
- * refuses carry `place=island` in OSM and nothing else — Rhodes, Samos, Chios,
+ * the rows it is written for: 17 of the 60 settlement-branch rows this refusal
+ * covers carry `place=island` in OSM and nothing else — Rhodes, Samos, Chios,
  * Ithaca, Zakynthos, Milos, Salamis, Lefkada … the Aegean poleis, which are in
  * the pool because Wikidata types each an ancient `polis` (measured
  * 2026-09-14). Telling a curator that Ithaca is a city Wikidata files under
  * archaeological sites is telling them something false about the island in the
  * photograph beside it, and the fact was in the rule's own hand all along.
  */
-const NO_RUIN_REASON = 'a city Wikidata files under archaeological sites, with no ruin on the map';
-const NO_RUIN_ISLAND_REASON =
-  'an island Wikidata files under archaeological sites, with no ruin on the map';
-
-/** Which of the two the map's own tags call for. */
-const noRuinReason = (objects: OsmObject[]): string => (
-  objects.some((object) => object.tags.place === 'island')
-    ? NO_RUIN_ISLAND_REASON
-    : NO_RUIN_REASON
+const noRuinPlace = (objects: OsmObject[]): 'city' | 'island' => (
+  objects.some((object) => object.tags.place === 'island') ? 'island' : 'city'
 );
 
-/**
- * What the map had to offer, said the way a curator would say it.
- *
- * The singular is spelled out rather than assembled: 16 rows of the pool carry
- * exactly one object that says nothing this kind reads — Constantinople, Samos,
- * Chios among them — and "1 OSM object carries it, none of them a ruin" is not
- * a sentence anybody would write.
- */
-function osmNote(objects: OsmObject[]): string {
-  if (objects.length === 0) return 'no OSM object carries this item';
-  if (objects.length === 1) return 'one OSM object carries it, and it is not a ruin';
-  return `${objects.length} OSM objects carry it, none of them a ruin`;
+/** What the map had to offer, as figures: how many objects carry the item, none of them a ruin, and the weak tag that was all they said. */
+function noRuinWhy(objects: OsmObject[], weak: string | null, population: boolean): AdmissionWhy {
+  return why('no-ruin', { place: noRuinPlace(objects), objects: objects.length, weakTag: weak, population });
 }
+
+const plain = (words: string): string => words.replace(/^an? /, '');
 
 /** The first of the item's classes in a list, or null. */
 const firstIn = (classes: string[], list: Record<string, string>): string | null =>
@@ -312,24 +296,23 @@ const hasSiteClass = (facts: SiteFacts): boolean =>
  * lost city, in those words. A closure under `lake` would drag in every kind of
  * water body ever defined and refuse rows nobody measured.
  */
-function killed(facts: SiteFacts, signal: OsmSignal, trees: ArchaeologyTrees): string | null {
+function killed(facts: SiteFacts, signal: OsmSignal, trees: ArchaeologyTrees): AdmissionWhy | null {
   const byName = SITE_KILL_BY_NAME[facts.qid];
-  if (byName) return byName;
+  if (byName) return why('not-this-kind', { class: facts.qid, label: byName });
 
   // The wreck classes are read as a tree — `SHIPWRECK_ROOT`'s own closure, four
   // classes on 2026-09-14 — so a subclass of `shipwreck` is refused with the
   // sentence the root carries.
   if (facts.classes.some((cls) => trees.shipwreck.has(cls))) {
-    return `Wikidata types it ${SITE_KILL_CLASSES[SHIPWRECK_ROOT]}`;
+    return why('not-this-kind', { class: SHIPWRECK_ROOT, label: plain(SITE_KILL_CLASSES[SHIPWRECK_ROOT]) });
   }
 
   const lostCity = firstIn(facts.classes, SITE_KILL_UNLESS_SITE);
-  if (lostCity && !hasSiteClass(facts)) return SITE_KILL_UNLESS_SITE[lostCity];
+  if (lostCity && !hasSiteClass(facts)) return why('not-this-kind', { class: lostCity, label: 'lost city' });
 
   const natural = firstIn(facts.classes, SITE_KILL_NATURAL);
   if (natural && signal.verdict !== 'ruin' && !facts.worldHeritage) {
-    return `${SITE_KILL_NATURAL[natural]} Wikidata also files under archaeological sites, `
-      + 'with no ruin on the map';
+    return why('not-this-kind', { class: natural, label: plain(SITE_KILL_NATURAL[natural]), alsoSite: true });
   }
   return null;
 }
@@ -385,13 +368,13 @@ function osmNaming(objects: OsmObject[]): OsmNaming | null {
  * Thracian Tomb of Kazanlak come in. A building that no longer exists (the
  * Hanging Gardens) is no veto: its destroyed class ends its periods (#2649).
  */
-function osmOnlyVeto(facts: SiteFacts, naming: OsmNaming, trees: ArchaeologyTrees): string | null {
+function osmOnlyVeto(facts: SiteFacts, naming: OsmNaming, trees: ArchaeologyTrees): AdmissionWhy | null {
   if (facts.classes.some((cls) => trees.artefact.has(cls))) {
-    return 'a find, not a place: Wikidata files it under archaeological artefacts';
+    return why('not-this-kind', { label: 'archaeological artefact' });
   }
   const notAPlace = firstIn(facts.classes, OSM_ONLY_NOT_A_PLACE);
   if (notAPlace) {
-    return `not a place to stand in: Wikidata files it as ${OSM_ONLY_NOT_A_PLACE[notAPlace]}`;
+    return why('not-a-place-to-visit', { labels: [plain(OSM_ONLY_NOT_A_PLACE[notAPlace])] });
   }
   if (naming.names === 'ruins') {
     const monument = [
@@ -404,8 +387,7 @@ function osmOnlyVeto(facts: SiteFacts, naming: OsmNaming, trees: ArchaeologyTree
     const what = monument.find(([tree]) => facts.classes.some((cls) => tree.has(cls)))?.[1]
       ?? (flat ? RUINS_ONLY_MONUMENT_CLASSES[flat] : undefined);
     if (what) {
-      return `Wikidata files it as ${what}, and OpenStreetMap says only that it is in ruins `
-        + `(${naming.tag} on ${naming.object.ref})`;
+      return why('not-this-kind', { label: plain(what), tag: naming.tag, element: naming.object.ref });
     }
   }
   return null;
@@ -469,7 +451,7 @@ function osmNamedVerdict(
   facts: SiteFacts,
   objects: OsmObject[],
   trees: ArchaeologyTrees,
-  refuse: (reason: string, group: SiteRefusalGroup) => SiteVerdict,
+  refuse: (why: AdmissionWhy, group: SiteRefusalGroup) => SiteVerdict,
 ): SiteVerdict {
   const naming = osmNaming(objects);
   if (!naming) return { pass: false, out: true };
@@ -479,20 +461,19 @@ function osmNamedVerdict(
 
   // What the mapper wrote, as the card quotes it: a town under `historic=ruins`
   // was not called a dig by anyone.
-  const mapped = `${naming.names === 'dig' ? 'an archaeological site' : 'ruins'} here `
-    + `(${naming.tag} on ${naming.object.ref})`;
   const used = inUseAmong(objects);
   if (used && facts.namedByCategory !== true) {
     return refuse(
-      `in use today — OpenStreetMap maps it as ${used.what} (${used.tag} on ${used.ref}), and Wikidata gives it`
-        + ` no class of a site; only a mapper's tag calls it ${mapped}`,
+      why('in-use-today', {
+        use: plain(used.what), tag: used.tag, element: used.ref, names: naming.names, namedTag: naming.tag, namedElement: naming.object.ref,
+      }),
       'living',
     );
   }
   const vouched = facts.worldHeritage || facts.namedByCategory === true;
   if (facts.statesPopulation && !vouched) {
     return refuse(
-      `a living place — Wikidata counts its people and gives it no class of a site; only OpenStreetMap maps ${mapped}`,
+      why('living-place', { population: true, names: naming.names, namedTag: naming.tag, namedElement: naming.object.ref }),
       'living',
     );
   }
@@ -500,9 +481,13 @@ function osmNamedVerdict(
   const signal: OsmSignal = { verdict: 'ruin', object: naming.object.ref, tag: naming.tag };
   const admitted = admit(signal, objects);
   if (!admitted.pass) return admitted;
-  const note = `no class of a site on Wikidata; OpenStreetMap maps ${mapped}`
-    + (facts.namedByCategory ? '; English Wikipedia files it under its archaeological sites' : '');
-  return { ...admitted, note };
+  // No class of a site on Wikidata: the mapper's tag carried it in, and English Wikipedia's shelf where it names it.
+  return {
+    ...admitted,
+    why: why('osm-site', {
+      tag: naming.tag, element: naming.object.ref, names: naming.names, byCategory: facts.namedByCategory === true,
+    }),
+  };
 }
 
 /**
@@ -521,7 +506,7 @@ export function siteVerdict(input: {
 }): SiteVerdict {
   const { facts, objects, trees } = input;
   const signal = siteSignal(objects);
-  const refuse = (reason: string, group: SiteRefusalGroup): SiteVerdict => ({ pass: false, reason, group });
+  const refuse = (why: AdmissionWhy, group: SiteRefusalGroup): SiteVerdict => ({ pass: false, why, group });
 
   // 1. What the item is not.
   const kill = killed(facts, signal, trees);
@@ -556,7 +541,7 @@ export function siteVerdict(input: {
   //    Baalbek are the ruins the town grew into, and the Committee has said so.
   if (signal.verdict === 'living') {
     const lifted = facts.worldHeritage || (hasSiteClass(facts) && !facts.statesPopulation);
-    if (!lifted) return refuse(livingReason(facts, signal), 'living');
+    if (!lifted) return refuse(livingWhy(facts, signal), 'living');
     return admit(signal, objects);
   }
 
@@ -584,10 +569,7 @@ export function siteVerdict(input: {
   if (settlementBranch && !hasSiteClass(facts) && !facts.worldHeritage) {
     const weak = objects.map(weakTagOf).find((tag) => tag !== null) ?? null;
     if (weak && !facts.statesPopulation) return admit(signal, objects);
-    const why = weak
-      ? `${weak} is all OSM says, and Wikidata counts its people`
-      : osmNote(objects);
-    return refuse(`${noRuinReason(objects)} (${why})`, 'no-ruin');
+    return refuse(noRuinWhy(objects, weak, facts.statesPopulation), 'no-ruin');
   }
   return admit(signal, objects);
 }

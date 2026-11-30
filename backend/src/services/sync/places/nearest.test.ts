@@ -23,7 +23,7 @@ describe('nearest', () => {
   it('gives no answer when two places pass at one level', () => {
     const parents = chain({ Q1: ['Q2', 'Q3'] });
     expect(nearest('Q1', parents, () => true, 3)).toEqual({
-      unresolved: 'two qualifying ancestors at hop 1: Q2, Q3', why: 'ambiguous',
+      unresolved: 'two qualifying ancestors at hop 1: Q2, Q3', why: 'ambiguous', passing: ['Q2', 'Q3'],
     });
   });
 

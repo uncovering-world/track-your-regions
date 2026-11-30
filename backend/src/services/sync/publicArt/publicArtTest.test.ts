@@ -7,6 +7,8 @@
  * mistakes rather than on shapes invented for the test.
  */
 
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
+import { whyLine } from '../whyLine.js';
 import { describe, it, expect } from 'vitest';
 import { publicArtVerdict, type PublicArtFacts } from './publicArtTest.js';
 import type { ContainerFact } from '../places/containment.js';
@@ -80,7 +82,7 @@ const owned = (qid: string, label: string, classes: string[]): ContainerFact =>
 
 function reasonOf(v: ReturnType<typeof publicArtVerdict>): string {
   expect(v.pass).toBe(false);
-  return (v as { reason: string }).reason;
+  return whyLine((v as { why: AdmissionWhy }).why);
 }
 
 describe('publicArtVerdict — what it refuses', () => {
@@ -88,13 +90,13 @@ describe('publicArtVerdict — what it refuses', () => {
     // Segovia Cathedral: `Catholic cathedral, monument` — eleven Spanish
     // cathedrals arrived this way, "monument" being the heritage designation.
     const v = publicArtVerdict(facts({ classes: [CATHOLIC_CATHEDRAL, MONUMENT] }), trees, art);
-    expect(reasonOf(v)).toContain('place of worship');
+    expect(reasonOf(v)).toBe('not-this-kind: label place of worship');
   });
 
   it('refuses a shrine typed a war memorial', () => {
     // Yasukuni Shrine: Shinto shrine, chokusaisha, war memorial, gokoku shrine.
     const v = publicArtVerdict(facts({ classes: [SHINTO_SHRINE, 'Q175288', WAR_MEMORIAL, 'Q1534477'] }), trees, art);
-    expect(reasonOf(v)).toContain('place of worship');
+    expect(reasonOf(v)).toBe('not-this-kind: label place of worship');
   });
 
   it('lets a war memorial lift a cemetery\'s veto for Monuments & memorials, and nothing for Public art', () => {
@@ -102,7 +104,7 @@ describe('publicArtVerdict — what it refuses', () => {
     // Direct Reporting Unit — a cemetery a traveller visits as a memorial.
     const arlington = facts({ classes: ['Q1241568', 'Q1516659', 'Q39614', WAR_MEMORIAL, 'Q127701543'] });
     expect(publicArtVerdict(arlington, trees, monuments)).toMatchObject({ pass: true, type: 'memorial', artwork: true });
-    expect(reasonOf(publicArtVerdict(arlington, trees, art))).toBe('no public-art class');
+    expect(reasonOf(publicArtVerdict(arlington, trees, art))).toBe('no-class');
   });
 
   it('refuses a concentration camp typed a memorial and a museum', () => {
@@ -111,7 +113,7 @@ describe('publicArtVerdict — what it refuses', () => {
     const v = publicArtVerdict(
       facts({ classes: ['Q328468', MILITARY_MUSEUM, 'Q152081', MEMORIAL, 'Q1360677'] }), trees, art,
     );
-    expect(reasonOf(v)).toContain('camp');
+    expect(reasonOf(v)).toBe('not-this-kind: label Nazi concentration camp; concentration camp');
   });
 
   it('refuses a stadium', () => {
@@ -120,7 +122,7 @@ describe('publicArtVerdict — what it refuses', () => {
     const v = publicArtVerdict(
       facts({ classes: ['Q64722124', 'Q1049757', MONUMENT, 'Q589481', 'Q2310214', 'Q4728370'] }), trees, art,
     );
-    expect(reasonOf(v)).toContain('stadium');
+    expect(reasonOf(v)).toBe('not-this-kind: label Ancient Greek stadium; Olympic stadium; all-seater stadium; multi-purpose stadium; pitch');
   });
 
   it('refuses a museum typed a monument', () => {
@@ -129,7 +131,7 @@ describe('publicArtVerdict — what it refuses', () => {
     const v = publicArtVerdict(
       facts({ classes: [ART_MUSEUM, 'Q17431399', MONUMENT, 'Q64578911', 'Q2190251'] }), trees, monuments,
     );
-    expect(reasonOf(v)).toContain('museum');
+    expect(reasonOf(v)).toBe('typed-not-this-kind: labels museum; former hospital; arts center, unanswered memorial');
   });
 
   it('refuses a palace that is also a monument', () => {
@@ -137,7 +139,7 @@ describe('publicArtVerdict — what it refuses', () => {
     const v = publicArtVerdict(
       facts({ classes: ['Q16560', 'Q23413', 'Q7138926', MONUMENT, 'Q98795663'] }), trees, monuments,
     );
-    expect(reasonOf(v)).toContain('palace');
+    expect(reasonOf(v)).toBe('typed-not-this-kind: labels palace; castle; parliament building; fortified palace, unanswered memorial');
   });
 
   it('refuses a mausoleum, in words the review page passes through as they are', () => {
@@ -146,7 +148,7 @@ describe('publicArtVerdict — what it refuses', () => {
     // curatorial departments and museum networks, which is nobody's reason
     // for turning down a mausoleum. This form reaches the card untranslated.
     const v = publicArtVerdict(facts({ classes: ['Q162875', MEMORIAL] }), trees, art);
-    expect(reasonOf(v)).toBe('not public art: mausoleum');
+    expect(reasonOf(v)).toBe('not-this-kind: label mausoleum');
   });
 
   it('refuses an archaeological site, however famous', () => {
@@ -155,29 +157,28 @@ describe('publicArtVerdict — what it refuses', () => {
     const v = publicArtVerdict(
       facts({ classes: ['Q935773', MONUMENT, 'Q839954', 'Q16735822', 'Q1035294'] }), trees, art,
     );
-    expect(reasonOf(v)).toContain('archaeological site');
+    expect(reasonOf(v)).toBe('not-this-kind: label archaeological site');
   });
 
   it('refuses a sidewalk of stars', () => {
     // Hollywood Walk of Fame: monument, hall of fame, walk of fame.
     const v = publicArtVerdict(facts({ classes: [MONUMENT, 'Q1046088', 'Q47502370'] }), trees, art);
-    expect(reasonOf(v)).toContain('walk of fame');
+    expect(reasonOf(v)).toBe('not-this-kind: label hall of fame; walk of fame');
   });
 
   it('refuses a play', () => {
     // Mystery Play of Elche: liturgical drama, party, literary work.
     const v = publicArtVerdict(facts({ classes: ['Q1253136', 'Q200538', 'Q7725634'] }), trees, art);
-    expect(reasonOf(v)).toContain('liturgical drama');
+    expect(reasonOf(v)).toBe('not-this-kind: label literary work; liturgical drama; party');
   });
 
   it('refuses an event typed a memorial, for Monuments & memorials too (#2272)', () => {
     // The Gardelegen massacre on the subset of 2026-11-02: German war crimes,
     // memorial, memorial wall, war memorial. The memorial classes lift nothing.
     const gardelegen = facts({ classes: ['Q715434', MEMORIAL, 'Q116452632', WAR_MEMORIAL] });
-    expect(reasonOf(publicArtVerdict(gardelegen, trees, monuments))).toContain('German war crimes');
+    expect(reasonOf(publicArtVerdict(gardelegen, trees, monuments))).toBe('not-this-kind: label German war crimes');
     // The Oranienbaum Bridgehead: siege, war memorial.
-    expect(reasonOf(publicArtVerdict(facts({ classes: ['Q188055', WAR_MEMORIAL] }), trees, monuments)))
-      .toContain('siege');
+    expect(reasonOf(publicArtVerdict(facts({ classes: ['Q188055', WAR_MEMORIAL] }), trees, monuments))).toBe('not-this-kind: label siege');
   });
 
   it("admits Oradour-sur-Glane's war memorial, a memorial to an event that is an item of its own", () => {
@@ -190,13 +191,13 @@ describe('publicArtVerdict — what it refuses', () => {
     // "Stonehenge, Avebury and Associated Sites" on the subset of 2026-11-02:
     // megalith, monument, group of structures or buildings.
     const v = publicArtVerdict(facts({ classes: ['Q164240', MONUMENT, 'Q18247357'] }), trees, monuments);
-    expect(reasonOf(v)).toContain('megalith');
+    expect(reasonOf(v)).toBe('not-this-kind: label megalith');
   });
 
   it('refuses a French commune typed a memorial', () => {
     // Le Gua: commune of France, memorial.
     const v = publicArtVerdict(facts({ classes: ['Q484170', MEMORIAL] }), trees, art);
-    expect(reasonOf(v)).toContain('commune');
+    expect(reasonOf(v)).toBe('not-this-kind: label commune of France');
   });
 
   it('refuses a neighbourhood even though it names a statue', () => {
@@ -205,7 +206,7 @@ describe('publicArtVerdict — what it refuses', () => {
     const v = publicArtVerdict(
       facts({ classes: ['Q1529', 'Q61297932', MONUMENT, 'Q1112897', STATUE] }), trees, art,
     );
-    expect(reasonOf(v)).toContain('neighborhood');
+    expect(reasonOf(v)).toBe('not-this-kind: label neighborhood of Manhattan; traffic circle');
   });
 
   it('refuses an amusement park even though it names a sculpture', () => {
@@ -213,7 +214,7 @@ describe('publicArtVerdict — what it refuses', () => {
     const v = publicArtVerdict(
       facts({ classes: ['Q194195', 'Q974968', WAR_MEMORIAL, SCULPTURE] }), trees, art,
     );
-    expect(reasonOf(v)).toContain('amusement park');
+    expect(reasonOf(v)).toBe('not-this-kind: label amusement park; miniature park');
   });
 
   it('no longer refuses a work the source records as destroyed or lost: its periods end instead (#2649)', () => {
@@ -237,7 +238,7 @@ describe('publicArtVerdict — what it refuses', () => {
       classes: [SCULPTURE, 'Q2065736'],
       containers: [inside('Q12512', "St. Peter's Basilica", [BASILICA, 'Q16970'])],
     }), trees, art);
-    expect(reasonOf(v)).toContain("inside St. Peter's Basilica");
+    expect(reasonOf(v)).toBe(`inside-a-venue: container Q12512, containerLabel St. Peter's Basilica, holder worship`);
     // Where it is held, for the places of worship to take it (ADR-0102).
     expect(v).toMatchObject({ pass: false, heldIn: ['Q12512'] });
   });
@@ -249,7 +250,7 @@ describe('publicArtVerdict — what it refuses', () => {
         { qid: 'Q999999999', label: 'Q999999999', classes: [], relation: 'located in', unknown: true },
       ],
     }), trees, art);
-    expect(reasonOf(v)).toContain("inside St. Peter's Basilica");
+    expect(reasonOf(v)).toBe(`inside-a-venue: container Q12512, containerLabel St. Peter's Basilica, holder worship`);
   });
 
   it('does not take a work for one outdoors when where it stands could not be read (#1819)', () => {
@@ -257,14 +258,14 @@ describe('publicArtVerdict — what it refuses', () => {
     const v = publicArtVerdict(facts({
       containers: [{ qid: 'Q999999999', label: 'Q999999999', classes: [], relation: 'located in', unknown: true }],
     }), trees, art);
-    expect(v).toEqual({ pass: false, reason: 'where it stands could not be read (Q999999999): not taken for public art' });
+    expect(v).toEqual({ pass: false, why: why('container-unread', { item: 'Q999999999', what: 'where it stands' }) });
   });
 
   it('does not take a work for one outdoors when nothing places it and its owner could not be read (#1819)', () => {
     const v = publicArtVerdict(facts({
       collections: [{ qid: 'Q999999999', label: 'Q999999999', classes: [], relation: 'in the collection of', unknown: true }],
     }), trees, art);
-    expect(reasonOf(v)).toBe('whose it is could not be read (Q999999999): not taken for public art');
+    expect(reasonOf(v)).toBe('container-unread: item Q999999999, what whose it is');
   });
 
   it('refuses a work a museum holds, naming the museum', () => {
@@ -277,7 +278,7 @@ describe('publicArtVerdict — what it refuses', () => {
         inside('Q19675', 'Louvre', [ART_MUSEUM], undefined, 'Q19119449'),
       ],
     }), trees, art);
-    expect(reasonOf(v)).toContain('inside Louvre');
+    expect(reasonOf(v)).toBe('inside-a-venue: container Q19675, containerLabel Louvre, holder museum');
     // From the place the reason names outward: the museum, not the room below it.
     expect(v).toMatchObject({ pass: false, heldIn: ['Q19675'] });
   });
@@ -291,7 +292,7 @@ describe('publicArtVerdict — what it refuses', () => {
       classes: [SCULPTURE],
       containers: [partOf('Q637248', 'Naples National Archaeological Museum', ['Q3329412', MUSEUM])],
     }), trees, art);
-    expect(reasonOf(v)).toBe('part of Naples National Archaeological Museum: a work of a museum, not public art');
+    expect(reasonOf(v)).toBe('held-by: owner Q637248, ownerLabel Naples National Archaeological Museum, holder museum, how part of');
   });
 
   it('refuses a work part of an archaeological preserve, though a museum administers it', () => {
@@ -307,7 +308,7 @@ describe('publicArtVerdict — what it refuses', () => {
         partOf('Q12285540', 'Madara (Archeological Preserve)', ['Q839954']),
       ],
     }), trees, monuments);
-    expect(reasonOf(v)).toBe('part of Madara (Archeological Preserve): archaeological site, not a monument or memorial');
+    expect(reasonOf(v)).toBe('part-of-a-whole: whole Q12285540, wholeLabel Madara (Archeological Preserve), siteLabel archaeological site');
   });
 
   it('keeps a church typed a museum as a place, though the work is only part of it', () => {
@@ -322,7 +323,7 @@ describe('publicArtVerdict — what it refuses', () => {
         partOf('Q2', 'A former church, now a museum', [ART_MUSEUM, 'Q16970']),
       ],
     }), trees, art);
-    expect(reasonOf(v)).toBe('inside A former church, now a museum: a work of a museum, not public art');
+    expect(reasonOf(v)).toBe('inside-a-venue: container Q2, containerLabel A former church, now a museum, holder museum');
   });
 
   it('refuses a memorial typed a museum and a castle, for the castle', () => {
@@ -331,7 +332,7 @@ describe('publicArtVerdict — what it refuses', () => {
     // building's (`MEMORIAL_LIFTS`): a castle typed a memorial is still the
     // castle.
     const v = publicArtVerdict(facts({ classes: [MEMORIAL, MILITARY_MUSEUM, 'Q40357', 'Q23413'] }), trees, monuments);
-    expect(reasonOf(v)).toBe('not a memorial, and typed: castle');
+    expect(reasonOf(v)).toBe('typed-not-this-kind: labels castle, unanswered memorial');
   });
 
   it('refuses a place a monument class says nothing about, as belonging to no kind yet', () => {
@@ -339,10 +340,10 @@ describe('publicArtVerdict — what it refuses', () => {
     // memorial. The Anne Frank House: historic house museum, war memorial.
     // The Temple of Literature: monument, heritage site.
     const cases: [string[], string][] = [
-      [[LAKE, MONUMENT, 'Q1081138'], 'a lake, which no kind holds yet: not a monument or memorial'],
-      [[SQUARE, MEMORIAL], 'a square, which no kind holds yet: not a monument or memorial'],
-      [['Q2087181', WAR_MEMORIAL], 'a historic house museum, which no kind holds yet: not a monument or memorial'],
-      [[MONUMENT, 'Q358'], 'a heritage site, which no kind holds yet: not a monument or memorial'],
+      [[LAKE, MONUMENT, 'Q1081138'], 'no-kind-yet: label lake'],
+      [[SQUARE, MEMORIAL], 'no-kind-yet: label square'],
+      [['Q2087181', WAR_MEMORIAL], 'no-kind-yet: label historic house museum'],
+      [[MONUMENT, 'Q358'], 'no-kind-yet: label heritage site'],
     ];
     for (const [classes, reason] of cases) {
       expect(reasonOf(publicArtVerdict(facts({ classes }), trees, monuments))).toBe(reason);
@@ -354,8 +355,7 @@ describe('publicArtVerdict — what it refuses', () => {
     // garden, villa, fountain — its fountains are the villa's garden.
     expect(publicArtVerdict(facts({ classes: [SCULPTURE, 'Q358'] }), trees, art))
       .toMatchObject({ pass: true, type: 'sculpture' });
-    expect(reasonOf(publicArtVerdict(facts({ classes: ['Q12781', 'Q3950', FOUNTAIN] }), trees, art)))
-      .toBe("a Giardino all'italiana, which no kind holds yet: not public art");
+    expect(reasonOf(publicArtVerdict(facts({ classes: ['Q12781', 'Q3950', FOUNTAIN] }), trees, art))).toBe(`no-kind-yet: label Giardino all'italiana`);
   });
 
   it('refuses a museum the heritage register calls a monument', () => {
@@ -363,7 +363,7 @@ describe('publicArtVerdict — what it refuses', () => {
     // Spain's register calls a listed building. A designation is not a
     // memorial, and lifts nothing.
     const v = publicArtVerdict(facts({ classes: [ART_MUSEUM, MONUMENT] }), trees, monuments);
-    expect(reasonOf(v)).toBe('not a memorial, and typed: a museum');
+    expect(reasonOf(v)).toBe('typed-not-this-kind: labels museum, unanswered memorial');
   });
 
   it('refuses a work a museum owns when nothing says where it stands, naming the museum', () => {
@@ -381,9 +381,7 @@ describe('publicArtVerdict — what it refuses', () => {
         owned('Q105486673', 'Museum of History and Archaeology of the Middle Urals', [MUSEUM]),
       ],
     }), trees, art);
-    expect(reasonOf(v)).toBe(
-      'in the collection of Sverdlovsk Regional Natural History Museum: a work of a museum, not public art',
-    );
+    expect(reasonOf(v)).toBe('held-by: owner Q4410161, ownerLabel Sverdlovsk Regional Natural History Museum, holder museum, how in the collection of');
   });
 
   it('refuses a work a church owns when every location it had has ended', () => {
@@ -396,7 +394,7 @@ describe('publicArtVerdict — what it refuses', () => {
       classes: ['Q2293362'],
       collections: [owned('Q172988', "St Mark's Basilica", ['Q2977', BASILICA])],
     }), trees, art);
-    expect(reasonOf(v)).toBe("in the collection of St Mark's Basilica: a work of a place of worship, not public art");
+    expect(reasonOf(v)).toBe(`held-by: owner Q172988, ownerLabel St Mark's Basilica, holder worship, how in the collection of`);
     expect(v).toMatchObject({ pass: false, heldIn: ['Q172988'] });
   });
 
@@ -406,7 +404,7 @@ describe('publicArtVerdict — what it refuses', () => {
     // fountain closure and lifted the veto the tree then was. A building of
     // worship refuses outright, whatever else the entity carries.
     const v = publicArtVerdict(facts({ classes: ['Q1371047', 'Q2031836'] }), trees, art);
-    expect(reasonOf(v)).toContain('place of worship');
+    expect(reasonOf(v)).toBe('not-this-kind: label place of worship');
   });
 
   it('refuses a work in a room of a palace, naming the room and its own building', () => {
@@ -424,7 +422,7 @@ describe('publicArtVerdict — what it refuses', () => {
         inside('Q1075988', 'Louvre Palace', ['Q16560']),
       ],
     }), trees, art);
-    expect(reasonOf(v)).toBe('inside Room 325 (Louvre Palace): a work indoors, not public art');
+    expect(reasonOf(v)).toBe('inside-a-venue: container Q19119449, containerLabel Room 325, holder indoors, building Louvre Palace');
   });
 
   it('names a room alone when nothing above it was fetched', () => {
@@ -432,7 +430,7 @@ describe('publicArtVerdict — what it refuses', () => {
       classes: [SCULPTURE],
       containers: [inside('Q19119449', 'Room 325', ['Q180516'])],
     }), trees, art);
-    expect(reasonOf(v)).toBe('inside Room 325: a work indoors, not public art');
+    expect(reasonOf(v)).toBe('inside-a-venue: container Q19119449, containerLabel Room 325, holder indoors');
   });
 
   it('refuses a work that is part of an archaeological site', () => {
@@ -442,7 +440,7 @@ describe('publicArtVerdict — what it refuses', () => {
       classes: ['Q12277'],
       containers: [inside('Q5684', 'Babylon', ['Q839954', 'Q15661340'])],
     }), trees, monuments);
-    expect(reasonOf(v)).toBe('part of Babylon: archaeological site, not a monument or memorial');
+    expect(reasonOf(v)).toBe('part-of-a-whole: whole Q5684, wholeLabel Babylon, siteLabel archaeological site');
     // A site owns its parts, and no works kind holds a site: nothing is handed over.
     expect(v).not.toHaveProperty('heldIn');
   });
@@ -467,23 +465,23 @@ describe('publicArtVerdict — what it refuses', () => {
     // The Venus of Willendorf: Venus figurine, sculpture, archaeological find;
     // located in Austria. Nothing about a figurine is somewhere to stand.
     const v = publicArtVerdict(facts({ classes: ['Q248726', SCULPTURE, 'Q10855061'] }), trees, art);
-    expect(reasonOf(v)).toContain('Venus figurine');
+    expect(reasonOf(v)).toBe('not-this-kind: label Venus figurine; archaeological find');
   });
 
   it('refuses a sculpture that stands on the Moon', () => {
     // Fallen Astronaut: sculpture, monument; P625 on Q405.
     const v = publicArtVerdict(facts({ classes: [SCULPTURE, MONUMENT], onEarth: false }), trees, art);
-    expect(reasonOf(v)).toContain('not on Earth');
+    expect(reasonOf(v)).toBe('off-earth');
   });
 
   it('refuses an entity with no public-art class at all', () => {
     const v = publicArtVerdict(facts({ classes: ['Q515'] }), trees, art); // city
-    expect(reasonOf(v)).toContain('no public-art class');
+    expect(reasonOf(v)).toBe('no-class');
   });
 
   it('refuses an entity with no coordinates of its own', () => {
     const v = publicArtVerdict(facts({ lat: null, lon: null }), trees, art);
-    expect(reasonOf(v)).toContain('coordinates');
+    expect(reasonOf(v)).toBe('no-coordinate');
   });
 });
 
@@ -507,19 +505,19 @@ describe('publicArtVerdict — a work stranded outdoors on a venue no kind offer
 
   it('keeps refusing the Veiled Christ: a sculpture in a hall is the venue\'s, offered or not', () => {
     const v = publicArtVerdict(facts({ qid: 'Q3697674', classes: [SCULPTURE], containers: [SANSEVERO] }), trees, art, nothingOffered);
-    expect(reasonOf(v)).toBe('inside Cappella Sansevero: a work of a museum, not public art');
+    expect(reasonOf(v)).toBe('inside-a-venue: container Q897839, containerLabel Cappella Sansevero, holder museum');
   });
 
   it('keeps refusing a colossal statue at a venue a kind offers, which that kind takes (ADR-0102)', () => {
     const v = publicArtVerdict(facts({ qid: 'Q142917', classes: [COLOSSAL_STATUE], containers: [WAR_MUSEUM] }), trees, art, new Set(['Q2457600']));
-    expect(reasonOf(v)).toBe('inside National Museum of the History of Ukraine in World War II: a work of a museum, not public art');
+    expect(reasonOf(v)).toBe('inside-a-venue: container Q2457600, containerLabel National Museum of the History of Ukraine in World War II, holder museum');
   });
 
   it('still refuses a colossal statue its own statements put in a room of that museum', () => {
     const room = inside('Q2', 'Hall of Glory', ['Q180516'], 'National Museum of the History of Ukraine in World War II');
     const museum = inside('Q2457600', 'National Museum of the History of Ukraine in World War II', [MILITARY_MUSEUM], undefined, 'Q2');
     const v = publicArtVerdict(facts({ qid: 'Q1', classes: [COLOSSAL_STATUE], containers: [room, museum] }), trees, art, nothingOffered);
-    expect(reasonOf(v)).toBe('inside Hall of Glory (National Museum of the History of Ukraine in World War II): a work indoors, not public art');
+    expect(reasonOf(v)).toBe('inside-a-venue: container Q2, containerLabel Hall of Glory, holder indoors, building National Museum of the History of Ukraine in World War II');
   });
 
   it('refuses as before when the run states no offered places', () => {
@@ -548,17 +546,17 @@ describe('publicArtVerdict — a public clock with a show (#2136)', () => {
 
   it('leaves the Strasbourg astronomical clock to the cathedral it stands in, which Places of worship offers', () => {
     const v = publicArtVerdict(facts({ qid: 'Q2716513', classes: [ASTRONOMICAL_CLOCK], containers: [STRASBOURG_CATHEDRAL] }), trees, art, new Set(['Q745460']));
-    expect(reasonOf(v)).toBe('inside Cathedral of Our Lady of Strasbourg: a work of a place of worship, not public art');
+    expect(reasonOf(v)).toBe('inside-a-venue: container Q745460, containerLabel Cathedral of Our Lady of Strasbourg, holder worship');
   });
 
   it('leaves the Antikythera mechanism to the museum that offers it', () => {
     const v = publicArtVerdict(facts({ qid: 'Q182324', classes: [ASTRONOMICAL_CLOCK], containers: [ATHENS_MUSEUM] }), trees, art, new Set(['Q637187']));
-    expect(reasonOf(v)).toBe('inside National Archaeological Museum of Athens: a work of a museum, not public art');
+    expect(reasonOf(v)).toBe('inside-a-venue: container Q637187, containerLabel National Archaeological Museum of Athens, holder museum');
   });
 
   it('is no monument by its clock alone', () => {
     const v = publicArtVerdict(facts({ qid: 'Q729370', classes: [ASTRONOMICAL_CLOCK, BELL_TOWER] }), trees, monuments, nothingOffered);
-    expect(reasonOf(v)).toBe('no monument or memorial class');
+    expect(reasonOf(v)).toBe('no-class');
   });
 });
 
@@ -576,7 +574,9 @@ describe('publicArtVerdict — a group of casts is judged at each cast (#2036)',
     expect(publicArtVerdict(thinker([[RODIN], [BUENOS_AIRES]]), trees, art)).toEqual({
       pass: true, type: expect.any(String), artwork: true, openCasts: [1],
       // The cast in the museum is the museum's, and so is the group its statements place there.
-      handOver: { reason: 'inside Musée Rodin: a work of a museum, not public art', heldIn: ['Q650519'] },
+      handOver: {
+        why: why('inside-a-venue', { container: 'Q650519', containerLabel: 'Musée Rodin', holder: 'museum' }), heldIn: ['Q650519'],
+      },
     });
   });
 
@@ -590,7 +590,9 @@ describe('publicArtVerdict — a group of casts is judged at each cast (#2036)',
     });
     expect(publicArtVerdict(group, trees, art, new Set())).toEqual({
       pass: true, type: expect.any(String), artwork: true, openCasts: [1],
-      handOver: { reason: 'inside Cappella Sansevero: a work of a museum, not public art', heldIn: ['Q897839'] },
+      handOver: {
+        why: why('inside-a-venue', { container: 'Q897839', containerLabel: 'Cappella Sansevero', holder: 'museum' }), heldIn: ['Q897839'],
+      },
     });
   });
 
@@ -607,7 +609,8 @@ describe('publicArtVerdict — a group of casts is judged at each cast (#2036)',
   it("refuses the group when its one cast is held, as the cast would be, and hands it to the group's own museum too", () => {
     const v = publicArtVerdict(thinker([[KYOTO]]), trees, art);
     expect(v).toEqual({
-      pass: false, reason: 'inside Kyoto National Museum: a work of a museum, not public art', heldIn: ['Q147286', 'Q650519'],
+      pass: false, why: why('inside-a-venue', { container: 'Q147286', containerLabel: 'Kyoto National Museum', holder: 'museum' }),
+      heldIn: ['Q147286', 'Q650519'],
     });
   });
 
@@ -615,14 +618,16 @@ describe('publicArtVerdict — a group of casts is judged at each cast (#2036)',
     const v = publicArtVerdict(thinker([[RODIN], [KYOTO]]), trees, art);
     expect(v).toEqual({
       pass: false,
-      reason: 'every cast is held — inside Musée Rodin: a work of a museum, not public art; '
-        + 'inside Kyoto National Museum: a work of a museum, not public art',
+      // Several holders: the first's reason, and how many hold a cast; `heldIn` names every one.
+      why: why('inside-a-venue', {
+        container: 'Q650519', containerLabel: 'Musée Rodin', holder: 'museum', casts: 2, everyCast: true,
+      }),
       heldIn: ['Q650519', 'Q147286'],
     });
   });
 
   it('judges a group with no cast item at its own containers, as any work', () => {
-    expect(reasonOf(publicArtVerdict(thinker([]), trees, art))).toBe('inside Musée Rodin: a work of a museum, not public art');
+    expect(reasonOf(publicArtVerdict(thinker([]), trees, art))).toBe('inside-a-venue: container Q650519, containerLabel Musée Rodin, holder museum');
   });
 
   it('names no open casts for a work that is no group of casts', () => {
@@ -635,7 +640,7 @@ describe('publicArtVerdict — what it admits', () => {
     // Freedom Monument, Riga: monument.
     expect(publicArtVerdict(facts({ classes: [MONUMENT] }), trees, monuments))
       .toMatchObject({ pass: true, type: 'monument' });
-    expect(reasonOf(publicArtVerdict(facts({ classes: [MONUMENT] }), trees, art))).toBe('no public-art class');
+    expect(reasonOf(publicArtVerdict(facts({ classes: [MONUMENT] }), trees, art))).toBe('no-class');
   });
 
   it('admits a fountain with sculpture to Public art as a fountain', () => {
@@ -645,7 +650,7 @@ describe('publicArtVerdict — what it admits', () => {
       containers: [inside('Q2075166', 'Piazza di Trevi', ['Q174782'])],
     });
     expect(publicArtVerdict(trevi, trees, art)).toMatchObject({ pass: true, type: 'fountain' });
-    expect(reasonOf(publicArtVerdict(trevi, trees, monuments))).toBe('no monument or memorial class');
+    expect(reasonOf(publicArtVerdict(trevi, trees, monuments))).toBe('no-class');
   });
 
   it('admits a mural to Public art as street art', () => {
@@ -669,7 +674,7 @@ describe('publicArtVerdict — what it admits', () => {
 
   it('leaves a victory column to Monuments & memorials, unless Wikidata also types it a sculpture or a statue (#1918)', () => {
     // Nelson's Column and Pompey's Pillar: victory column alone.
-    expect(reasonOf(publicArtVerdict(facts({ classes: [VICTORY_COLUMN] }), trees, art))).toBe('no public-art class');
+    expect(reasonOf(publicArtVerdict(facts({ classes: [VICTORY_COLUMN] }), trees, art))).toBe('no-class');
     expect(publicArtVerdict(facts({ classes: [VICTORY_COLUMN] }), trees, monuments))
       .toMatchObject({ pass: true, type: 'column' });
     // The Colonne Vendôme: victory column, sculpture.
@@ -684,8 +689,7 @@ describe('publicArtVerdict — what it admits', () => {
     expect(publicArtVerdict(facts({ classes: [VICTORY_COLUMN], outrankedClasses: [STATUE] }), trees, monuments))
       .toMatchObject({ pass: true, type: 'column' });
     // An outranked statue alone admits nothing that is not such a column.
-    expect(reasonOf(publicArtVerdict(facts({ classes: [SQUARE], outrankedClasses: [STATUE] }), trees, art)))
-      .toBe('no public-art class');
+    expect(reasonOf(publicArtVerdict(facts({ classes: [SQUARE], outrankedClasses: [STATUE] }), trees, art))).toBe('no-class');
     expect(trees.sculptural.has(VICTORY_COLUMN)).toBe(false);
     expect(trees.artwork.has(VICTORY_COLUMN)).toBe(true);
   });
@@ -696,8 +700,7 @@ describe('publicArtVerdict — what it admits', () => {
     // the same and commemorates nobody — a building with a museum.
     expect(publicArtVerdict(facts({ classes: [US_NATIONAL_MEMORIAL], commemorates: ['Q11812'] }), trees, monuments))
       .toMatchObject({ pass: true, type: 'monument' });
-    expect(reasonOf(publicArtVerdict(facts({ classes: [US_NATIONAL_MEMORIAL] }), trees, monuments)))
-      .toBe('no monument or memorial class');
+    expect(reasonOf(publicArtVerdict(facts({ classes: [US_NATIONAL_MEMORIAL] }), trees, monuments))).toBe('no-class');
   });
 
   it('admits an equestrian statue to both kinds', () => {
@@ -734,12 +737,12 @@ describe('publicArtVerdict — what it admits', () => {
       classes: [SCULPTURE],
       containers: [inside('Q1', 'A chapel', [BASILICA]), inside('Q2', 'A museum complex', [MUSEUM])],
     }), trees, art);
-    expect(reasonOf(v)).toBe('inside A chapel: a work of a place of worship, not public art');
+    expect(reasonOf(v)).toBe('inside-a-venue: container Q1, containerLabel A chapel, holder worship');
     const w = publicArtVerdict(facts({
       classes: [SCULPTURE],
       containers: [inside('Q2', 'A museum', [MUSEUM]), inside('Q1', 'A cathedral', [CATHOLIC_CATHEDRAL])],
     }), trees, art);
-    expect(reasonOf(w)).toBe('inside A museum: a work of a museum, not public art');
+    expect(reasonOf(w)).toBe('inside-a-venue: container Q2, containerLabel A museum, holder museum');
   });
 
   it('lets an obelisk lift the veto a museum carries', () => {
@@ -756,8 +759,7 @@ describe('publicArtVerdict — what it admits', () => {
     expect(publicArtVerdict(horseman, trees, monuments)).toMatchObject({ pass: true, type: 'monument' });
     expect(publicArtVerdict(facts({ classes: [SCULPTURE], genres: [EQUESTRIAN_STATUE] }), trees, monuments))
       .toMatchObject({ pass: true, type: 'monument' });
-    expect(reasonOf(publicArtVerdict(facts({ classes: [SCULPTURE] }), trees, monuments)))
-      .toBe('no monument or memorial class');
+    expect(reasonOf(publicArtVerdict(facts({ classes: [SCULPTURE] }), trees, monuments))).toBe('no-class');
   });
 
   it('admits a monumental sculpture to Monuments & memorials, filed under that genre or typed it', () => {
@@ -784,13 +786,11 @@ describe('publicArtVerdict — what it admits', () => {
     expect(publicArtVerdict(facts({ classes: [COLOSSAL_STATUE], subjects: [{ classes: ['Q6256', 'Q3624078'], worshipped: false }] }), trees, monuments))
       .toMatchObject({ pass: true, type: 'monument' });
     for (const subject of [{ classes: ['Q5'], worshipped: true }, { classes: ['Q20643955', 'Q5'], worshipped: false }]) {
-      expect(reasonOf(publicArtVerdict(facts({ classes: [STATUE], subjects: [subject] }), trees, monuments)))
-        .toBe('no monument or memorial class');
+      expect(reasonOf(publicArtVerdict(facts({ classes: [STATUE], subjects: [subject] }), trees, monuments))).toBe('no-class');
     }
     // A person depicted by something no sculptural class names says nothing:
     // a mural of Brezhnev and Honecker is not a monument to them.
-    expect(reasonOf(publicArtVerdict(facts({ classes: [MURAL], subjects: [person] }), trees, monuments)))
-      .toBe('no monument or memorial class');
+    expect(reasonOf(publicArtVerdict(facts({ classes: [MURAL], subjects: [person] }), trees, monuments))).toBe('no-class');
   });
 
   it('admits the memorial classes no class question used to name (#1832)', () => {
@@ -803,7 +803,7 @@ describe('publicArtVerdict — what it admits', () => {
     expect(publicArtVerdict(facts({ classes: ['Q16052426'] }), trees, monuments)).toMatchObject({ pass: true, type: 'memorial' });
     expect(publicArtVerdict(facts({ classes: ['Q2532223', 'Q39614'] }), trees, monuments)).toMatchObject({ pass: true, type: 'memorial' });
     expect(publicArtVerdict(facts({ classes: [MUSEUM, 'Q130753722'] }), trees, monuments)).toMatchObject({ pass: true, type: 'memorial' });
-    expect(reasonOf(publicArtVerdict(facts({ classes: ['Q12327290'] }), trees, art))).toBe('no public-art class');
+    expect(reasonOf(publicArtVerdict(facts({ classes: ['Q12327290'] }), trees, art))).toBe('no-class');
   });
 
   it('lets a P547 statement lift the museum veto for Monuments & memorials', () => {
@@ -812,8 +812,7 @@ describe('publicArtVerdict — what it admits', () => {
     // classes are a museum.
     expect(publicArtVerdict(facts({ classes: [MILITARY_MUSEUM, US_NATIONAL_MEMORIAL, MONUMENT], commemorates: ['Q506022'] }), trees, monuments))
       .toMatchObject({ pass: true, type: 'monument' });
-    expect(reasonOf(publicArtVerdict(facts({ classes: [MILITARY_MUSEUM, US_NATIONAL_MEMORIAL, MONUMENT] }), trees, monuments)))
-      .toBe('not a memorial, and typed: a museum');
+    expect(reasonOf(publicArtVerdict(facts({ classes: [MILITARY_MUSEUM, US_NATIONAL_MEMORIAL, MONUMENT] }), trees, monuments))).toBe('typed-not-this-kind: labels museum, unanswered memorial');
   });
 
   it('lets a work filed under public art answer the museum and cemetery vetoes for Monuments & memorials', () => {
@@ -824,12 +823,10 @@ describe('publicArtVerdict — what it admits', () => {
     const tiergarten = { classes: ['Q39614', MILITARY_MUSEUM, MONUMENT] };
     expect(publicArtVerdict(facts({ ...tiergarten, genres: [PUBLIC_ART_GENRE] }), trees, monuments))
       .toMatchObject({ pass: true, type: 'monument', artwork: true });
-    expect(reasonOf(publicArtVerdict(facts(tiergarten), trees, monuments)))
-      .toBe('not a memorial, and typed: a museum; cemetery');
+    expect(reasonOf(publicArtVerdict(facts(tiergarten), trees, monuments))).toBe('typed-not-this-kind: labels museum; cemetery, unanswered memorial');
     expect(publicArtVerdict(facts({ classes: ['Q1081138', MONUMENT, MUSEUM], genres: [PUBLIC_ART_GENRE] }), trees, monuments))
       .toMatchObject({ pass: true, type: 'monument' });
-    expect(reasonOf(publicArtVerdict(facts({ classes: [ART_MUSEUM, MONUMENT] }), trees, monuments)))
-      .toBe('not a memorial, and typed: a museum');
+    expect(reasonOf(publicArtVerdict(facts({ classes: [ART_MUSEUM, MONUMENT] }), trees, monuments))).toBe('typed-not-this-kind: labels museum, unanswered memorial');
   });
 
   it('lets a commemorative form lift the burial kill for Monuments & memorials alone', () => {
@@ -837,9 +834,8 @@ describe('publicArtVerdict — what it admits', () => {
     // typed nothing commemorative stays what it is.
     const revolucion = facts({ classes: ['Q162875', TRIUMPHAL_ARCH] });
     expect(publicArtVerdict(revolucion, trees, monuments)).toMatchObject({ pass: true, type: 'arch' });
-    expect(reasonOf(publicArtVerdict(revolucion, trees, art))).toBe('not public art: mausoleum');
-    expect(reasonOf(publicArtVerdict(facts({ classes: ['Q162875', MONUMENT] }), trees, monuments)))
-      .toBe('not a monument or memorial: mausoleum');
+    expect(reasonOf(publicArtVerdict(revolucion, trees, art))).toBe('not-this-kind: label mausoleum');
+    expect(reasonOf(publicArtVerdict(facts({ classes: ['Q162875', MONUMENT] }), trees, monuments))).toBe('not-this-kind: label mausoleum');
   });
 
   it('lets a commemorative class lift the organisation, attraction and burial kills for Monuments & memorials (#1989)', () => {
@@ -849,7 +845,7 @@ describe('publicArtVerdict — what it admits', () => {
     // it is. Public art still refuses it, by the organisations it is.
     const yadVashem = facts({ classes: ['Q31855', 'Q166118', 'Q2945282', MEMORIAL, 'Q7247847', 'Q2085381', MUSEUM, HISTORY_MUSEUM, 'Q699386'] });
     expect(publicArtVerdict(yadVashem, trees, monuments)).toMatchObject({ pass: true, type: 'memorial' });
-    expect(reasonOf(publicArtVerdict(yadVashem, trees, art))).toMatch(/^not public art: research institute; archives/);
+    expect(reasonOf(publicArtVerdict(yadVashem, trees, art))).toBe('not-this-kind: label archives; documentation centre; production team; publishing house; research institute; statutory corporation');
     // The Australian War Memorial: Government body of Australia, production
     // company, national museum, military museum, historical cultural heritage
     // site, cemetery, memorial — the cemetery's veto lifted as before.
@@ -864,22 +860,17 @@ describe('publicArtVerdict — what it admits', () => {
     // The Hollywood Walk of Fame (monument, hall of fame, walk of fame): the
     // heritage sense of monument is no commemorative class, and a walk of fame
     // is lifted by nothing.
-    expect(reasonOf(publicArtVerdict(facts({ classes: [MONUMENT, 'Q1046088', 'Q47502370'] }), trees, monuments)))
-      .toBe('not a monument or memorial: hall of fame; walk of fame');
+    expect(reasonOf(publicArtVerdict(facts({ classes: [MONUMENT, 'Q1046088', 'Q47502370'] }), trees, monuments))).toBe('not-this-kind: label hall of fame; walk of fame');
     // Madurodam (amusement park, miniature park, war memorial, sculpture),
     // Stutthof (Nazi concentration camp, military museum, concentration camp,
     // memorial, crime scene) and the commune of Le Gua (commune of France,
     // memorial) are what they are: an attraction, a camp and a town.
-    expect(reasonOf(publicArtVerdict(facts({ classes: ['Q194195', 'Q974968', WAR_MEMORIAL, SCULPTURE] }), trees, monuments)))
-      .toBe('not a monument or memorial: amusement park; miniature park');
-    expect(reasonOf(publicArtVerdict(facts({ classes: ['Q328468', MILITARY_MUSEUM, 'Q152081', MEMORIAL, 'Q1194951'] }), trees, monuments)))
-      .toBe('not a monument or memorial: Nazi concentration camp; concentration camp');
-    expect(reasonOf(publicArtVerdict(facts({ classes: ['Q484170', MEMORIAL] }), trees, monuments)))
-      .toBe('not a monument or memorial: commune of France');
+    expect(reasonOf(publicArtVerdict(facts({ classes: ['Q194195', 'Q974968', WAR_MEMORIAL, SCULPTURE] }), trees, monuments))).toBe('not-this-kind: label amusement park; miniature park');
+    expect(reasonOf(publicArtVerdict(facts({ classes: ['Q328468', MILITARY_MUSEUM, 'Q152081', MEMORIAL, 'Q1194951'] }), trees, monuments))).toBe('not-this-kind: label Nazi concentration camp; concentration camp');
+    expect(reasonOf(publicArtVerdict(facts({ classes: ['Q484170', MEMORIAL] }), trees, monuments))).toBe('not-this-kind: label commune of France');
     // A `P547` statement lifts no kill: a foundation that commemorates someone
     // is not a place to stand in front of.
-    expect(reasonOf(publicArtVerdict(facts({ classes: ['Q163740'], commemorates: ['Q23'] }), trees, monuments)))
-      .toBe('not a monument or memorial: nonprofit organization');
+    expect(reasonOf(publicArtVerdict(facts({ classes: ['Q163740'], commemorates: ['Q23'] }), trees, monuments))).toBe('not-this-kind: label nonprofit organization');
   });
 
   it('lifts only kills, by classes that are not kills themselves', () => {
@@ -1018,7 +1009,7 @@ describe('publicArtVerdict — what it admits', () => {
         inside('Q3', 'A museum complex', [MUSEUM], undefined, 'Q1'),
       ],
     }), trees, monuments);
-    expect(reasonOf(w)).toBe('inside A museum complex: a work of a museum, not a monument or memorial');
+    expect(reasonOf(w)).toBe('inside-a-venue: container Q3, containerLabel A museum complex, holder museum');
   });
 
   it('reads a museum the work is part of as where it stands when it is located inside it', () => {
@@ -1033,7 +1024,7 @@ describe('publicArtVerdict — what it admits', () => {
         { qid: 'Q2', label: 'A museum', classes: [MUSEUM], relation: 'part of', via: ['Q4'] },
       ],
     }), trees, art);
-    expect(reasonOf(v)).toBe('inside A museum: a work of a museum, not public art');
+    expect(reasonOf(v)).toBe('inside-a-venue: container Q2, containerLabel A museum, holder museum');
   });
 
   it('keeps a place some route other than the institution reaches, whichever came first', () => {
@@ -1051,7 +1042,7 @@ describe('publicArtVerdict — what it admits', () => {
           inside('Q3', 'A museum complex', [MUSEUM], undefined, ...via),
         ],
       }), trees, monuments);
-      expect(reasonOf(v), via.join(',')).toBe('inside A museum complex: a work of a museum, not a monument or memorial');
+      expect(reasonOf(v), via.join(',')).toBe('inside-a-venue: container Q3, containerLabel A museum complex, holder museum');
     }
     // A route listed after the container it leads to — a later hop arriving
     // at something an earlier one reached — is read all the same.
@@ -1064,7 +1055,7 @@ describe('publicArtVerdict — what it admits', () => {
         inside('Q5', 'A block', ['Q123705'], undefined, 'Q1'),
       ],
     }), trees, monuments);
-    expect(reasonOf(late)).toBe('inside A museum complex: a work of a museum, not a monument or memorial');
+    expect(reasonOf(late)).toBe('inside-a-venue: container Q3, containerLabel A museum complex, holder museum');
   });
 
   it('treats a coordinate of zero as a position, not an absence', () => {

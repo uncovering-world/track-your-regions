@@ -76,6 +76,8 @@ import { updateSyncLog } from './syncUtils.js';
 import { recordSyncChanges } from './changeRecorder.js';
 import { markRefused } from './admission.js';
 import { recordHandOvers } from './handOvers.js';
+import { why } from '@tyr/shared/admission';
+import { whyLine } from './whyLine.js';
 
 const TEST_SOURCE_ID = 999;
 
@@ -124,7 +126,7 @@ describe('an object a row holds that the rule refused', () => {
       fetchedCount: 2,
       refusedContents: [{
         externalId: 'Q900950', name: 'Film in the Collection',
-        reason: 'not a work of art by its classes: film (Q11424) — held by Louvre Museum',
+        why: why('not-this-kind', { label: 'film', heldByLabels: ['Louvre Museum'] }),
       }],
     }), 1);
 
@@ -133,7 +135,7 @@ describe('an object a row holds that the rule refused', () => {
       changeType: 'filtered',
       nameSnapshot: 'Film in the Collection',
       experienceId: null,
-      error: 'not a work of art by its classes: film (Q11424) — held by Louvre Museum',
+      error: 'not-this-kind: label film, heldByLabels Louvre Museum',
     });
     expect(updateSyncLog).toHaveBeenCalledWith(42, 'success',
       expect.objectContaining({ filtered: 1, errors: 0 }),
@@ -142,14 +144,14 @@ describe('an object a row holds that the rule refused', () => {
   });
 
   it('is named once when both lists carry it, and the row it names is still marked', async () => {
-    const chapel = { externalId: 'Q900001', name: 'Chapel', reason: '17 sitelinks: below the line' };
+    const chapel = { externalId: 'Q900001', name: 'Chapel', why: why('below-line', { sitelinks: 17 }) };
     await orchestrateSync(runWith({
       items: [],
       fetchedCount: 2,
       filtered: [chapel],
       refusedContents: [
-        { externalId: 'Q900001', name: 'Chapel', reason: 'not a treasure by its classes: chapel — held by Basilica' },
-        { externalId: 'Q900002', name: 'Conclave', reason: 'not a treasure by its classes: conclave — held by Basilica' },
+        { externalId: 'Q900001', name: 'Chapel', why: why('not-this-kind', { label: 'chapel', heldByLabels: ['Basilica'] }) },
+        { externalId: 'Q900002', name: 'Conclave', why: why('not-this-kind', { label: 'conclave', heldByLabels: ['Basilica'] }) },
       ],
     }), 1);
 
@@ -157,7 +159,7 @@ describe('an object a row holds that the rule refused', () => {
     const rows = recorded();
     const named = rows.filter((r) => r.externalId === 'Q900001');
     expect(named).toHaveLength(1);
-    expect(named[0].error).toBe('17 sitelinks: below the line');
+    expect(named[0].error).toBe('below-line: sitelinks 17');
     expect(rows.filter((r) => r.externalId === 'Q900002')).toHaveLength(1);
     expect(updateSyncLog).toHaveBeenCalledWith(42, 'success',
       expect.objectContaining({ filtered: 2 }),
@@ -176,11 +178,11 @@ describe('a work the run admits that another place also holds (#2036)', () => {
     // The Thinker admitted through its cast in Buenos Aires; its cast in Musée Rodin is the museum's.
     const thinker = {
       externalId: 'Q18003128', name: 'The Thinker',
-      reason: 'taken as public art at its other casts; a cast inside Musée Rodin: a work of a museum, not public art', heldIn: ['Q650519'],
+      why: why('inside-a-venue', { containerLabel: 'Musée Rodin', holder: 'museum', takenAtOtherCasts: true }), heldIn: ['Q650519'],
     };
     const horseman = {
       externalId: 'Q680156', name: 'Bamberg Horseman',
-      reason: 'inside Bamberg Cathedral: a work of a place of worship, not public art', heldIn: ['Q5924'],
+      why: why('inside-a-venue', { containerLabel: 'Bamberg Cathedral', holder: 'worship' }), heldIn: ['Q5924'],
     };
     await orchestrateSync(runWith({
       items: [{ id: 'Q18003128', name: 'The Thinker' }],
@@ -191,6 +193,6 @@ describe('a work the run admits that another place also holds (#2036)', () => {
 
     expect(recordHandOvers).toHaveBeenCalledWith(TEST_SOURCE_ID, [horseman, thinker], 42, false);
     expect(markRefused).toHaveBeenCalledWith(TEST_SOURCE_ID, [horseman], false, 42);
-    expect(recorded().filter((r) => r.externalId === 'Q18003128').map((r) => r.error)).not.toContain(thinker.reason);
+    expect(recorded().filter((r) => r.externalId === 'Q18003128').map((r) => r.error)).not.toContain(whyLine(thinker.why));
   });
 });

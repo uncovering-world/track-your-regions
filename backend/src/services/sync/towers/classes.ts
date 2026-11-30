@@ -9,7 +9,8 @@
  */
 
 import type { PoolRoot } from '../places/gather.js';
-import type { PlaceKindDeclaration } from '../places/declaredKind.js';
+import { why } from '@tyr/shared/admission';
+import { notThis, type PlaceKindDeclaration } from '../places/declaredKind.js';
 import { PUBLIC_CLOCK_CLASSES } from '../publicArt/classes.js';
 import { typeValues, type PlaceTypeOf } from '@tyr/shared/placeTypes';
 
@@ -67,16 +68,16 @@ const TYPE_ROOTS: Readonly<Record<Exclude<TowerType, 'tower'>, readonly string[]
  * monument or public art; a skyscraper waits for Skyscrapers (#1857).
  */
 const OTHER_KINDS: PlaceKindDeclaration<TowerType>['others'] = {
-  lighthouse: { root: 'Q39715', reason: 'a lighthouse, not a tower' },
-  bridge: { root: 'Q12280', reason: 'a bridge, not a tower' },
-  gate: { root: 'Q82117', reason: 'a city gate, not a tower' },
-  gateTower: { root: 'Q685204', reason: 'a gate tower, not a tower' },
-  sculpture: { root: 'Q860861', reason: 'a sculpture, not a tower' },
+  lighthouse: notThis('Q39715', 'lighthouse'),
+  bridge: notThis('Q12280', 'bridge'),
+  gate: notThis('Q82117', 'city gate'),
+  gateTower: notThis('Q685204', 'gate tower'),
+  sculpture: notThis('Q860861', 'sculpture'),
   // A TV or observation tower Wikidata also calls a skyscraper is still a tower
   // (the Oriental Pearl Tower): its type names what it is visited for.
-  skyscraper: { root: 'Q11303', reason: 'a skyscraper, not a tower', unlessTyped: ['observation-tower'] },
-  officeBuilding: { root: 'Q1021645', reason: 'an office building, not a tower', unlessTyped: ['observation-tower'] },
-  towerBlock: { root: 'Q18142', reason: 'a tower block, not a tower', unlessTyped: ['observation-tower'] },
+  skyscraper: { ...notThis('Q11303', 'skyscraper'), unlessTyped: ['observation-tower'] },
+  officeBuilding: { ...notThis('Q1021645', 'office building'), unlessTyped: ['observation-tower'] },
+  towerBlock: { ...notThis('Q18142', 'tower block'), unlessTyped: ['observation-tower'] },
 };
 
 /**
@@ -84,7 +85,7 @@ const OTHER_KINDS: PlaceKindDeclaration<TowerType>['others'] = {
  * A mast is a tower of its own type, never refused for being one (#2275).
  */
 const KILLS: PlaceKindDeclaration<TowerType>['kills'] = {
-  ruins: { root: 'Q109607', reason: 'ruins: an archaeological site, not a tower' },
+  ruins: notThis('Q109607', 'ruins'),
 };
 
 /**
@@ -157,7 +158,7 @@ export const TOWERS_DECLARATION: PlaceKindDeclaration<TowerType> = {
   typeClasses: Object.fromEntries(Object.entries(TYPE_ROOTS).map(([type, roots]) => [type, { roots }])),
   kills: KILLS,
   others: OTHER_KINDS,
-  noClass: { reason: 'no tower class' },
+  noClass: { why: why('no-class') },
   trees: {
     publicClock: { classes: Object.keys(PUBLIC_CLOCK_CLASSES) },
     buildingComplex: { classes: [BUILDING_COMPLEX] },
@@ -168,10 +169,10 @@ export const TOWERS_DECLARATION: PlaceKindDeclaration<TowerType> = {
     archaeologicalSite: { roots: [ARCHAEOLOGICAL_SITE_ROOT] },
   },
   exceptions: [
-    { refuse: 'untyped', when: 'publicClock', unlessTyped: ['clock-tower'], reason: 'a public clock, which Public art offers, not a tower' },
-    { refuse: 'only', when: 'buildingComplex', only: 'plainTower', reason: 'a building complex, not a tower' },
-    { refuse: 'only', when: 'worship', outsideKind: true, only: 'worshipParts', reason: 'a place of worship with a tower, not a tower' },
-    { refuse: 'only', only: 'seaFort', reason: 'a sea fort, not a tower' },
-    { refuse: 'untyped', when: 'archaeologicalSite', reason: 'an archaeological site, not a tower' },
+    { refuse: 'untyped', when: 'publicClock', unlessTyped: ['clock-tower'], why: why('another-kind', { class: 'Q5275', label: 'astronomical clock', kindId: 3 }) },
+    { refuse: 'only', when: 'buildingComplex', only: 'plainTower', why: why('not-this-kind', { class: BUILDING_COMPLEX, label: 'building complex' }) },
+    { refuse: 'only', when: 'worship', outsideKind: true, only: 'worshipParts', why: why('not-this-kind', { class: WORSHIP_ROOT, label: 'place of worship with a tower' }) },
+    { refuse: 'only', only: 'seaFort', why: why('not-this-kind', { class: SEA_FORT_ROOT, label: 'sea fort' }) },
+    { refuse: 'untyped', when: 'archaeologicalSite', why: why('not-this-kind', { class: ARCHAEOLOGICAL_SITE_ROOT, label: 'archaeological site' }) },
   ],
 };

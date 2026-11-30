@@ -34,13 +34,14 @@
  * the world has heard of it.
  */
 
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import {
   DEPARTMENT_CATEGORIES,
   MUSEUM_ROOTS,
   NATURE_CATEGORY,
   type ArchaeologyTrees,
 } from './classes.js';
-import { belowLineReason, lineStanding, type SourceLine } from '../sourceLine.js';
+import { belowLineWhy, lineStanding, type SourceLine } from '../sourceLine.js';
 import { ART_CLASSES } from '../museum/artTest.js';
 
 export interface MuseumFacts {
@@ -86,7 +87,7 @@ export type MuseumNature =
   };
 
 /** A nature, or the one word that refuses the row whatever its nature would be. */
-export type MuseumNatureOrVeto = MuseumNature | { veto: string };
+export type MuseumNatureOrVeto = MuseumNature | { veto: AdmissionWhy };
 
 /**
  * What calls a museum an art museum, in the words a refusal quotes: the map
@@ -160,7 +161,7 @@ export function museumNature(facts: MuseumFacts, trees: ArchaeologyTrees): Museu
   // excavation with a ticket office is somewhere you walk around whatever
   // Wikipedia shelves it under, and the site door admits it on its own terms.
   if (facts.classes.some((c) => trees.park.has(c))) {
-    return { veto: 'an archaeological park: a site, not a museum' };
+    return { veto: why('site-not-venue', { classes: ['archaeological park'] }) };
   }
   if (!nature && !cls && !onTheMap && facts.classes.some((c) => trees.naturalHistory.has(c))) {
     return { nature: 'none', naturalHistory: true };
@@ -199,9 +200,7 @@ export function museumNature(facts: MuseumFacts, trees: ArchaeologyTrees): Museu
  * not this door's row — and names what the other door's pool actually is,
  * leaving a curator to see for themselves whether it turned up there.
  */
-export const NOT_A_MUSEUM = 'no museum class on Wikidata: a site, a castle or a city in '
-  + 'Wikipedia\'s category — not this door\'s. The site door judges what Wikidata files '
-  + 'under archaeological sites';
+export const NOT_A_MUSEUM: AdmissionWhy = why('not-a-museum-class', { noun: 'museum', byCategory: true });
 
 /**
  * Whether Wikidata calls this place a museum at all — the one thing a row the
@@ -250,11 +249,11 @@ export function isMuseumOnWikidata(
 export type MuseumVerdict =
   | { pass: true; held: false; type: 'museum' }
   | {
-    pass: true; held: true; note: string; type: 'museum';
+    pass: true; held: true; why: AdmissionWhy; type: 'museum';
     /** Held for a find no other kind shows, with no archaeological nature of its own (ADR-0103). */
     byFind?: true;
   }
-  | { pass: false; reason: string }
+  | { pass: false; why: AdmissionWhy }
   | { pass: false; out: true };
 
 /**
@@ -267,22 +266,19 @@ export type MuseumVerdict =
 function noNatureVerdict(
   nature: { naturalHistory?: true },
   n: number,
-  unshown: readonly string[],
+  unshown: readonly { qid: string; label: string }[],
 ): MuseumVerdict {
-  const word = (k: number) => (k === 1 ? 'find' : 'finds');
   const u = unshown.length;
   if (u > 0) {
-    const what = nature.naturalHistory ? 'a natural history museum' : 'not an archaeology museum by category or class';
-    const named = u === 1 ? unshown[0] : `${unshown[0]} and ${u - 1} more`;
+    // Held for the most famous find no other kind shows, and how many there are; `natural-history` says what the museum is by nature.
     return {
       pass: true, held: true, type: 'museum', byFind: true,
-      note: `${what}, but it holds ${u} famous ${word(u)} (${named}) no other kind shows; take it for ${u === 1 ? 'that find' : 'them'}?`,
+      why: why('held-work', { item: unshown[0].qid, label: unshown[0].label, finds: u, naturalHistory: nature.naturalHistory === true }),
     };
   }
-  if (nature.naturalHistory) return { pass: false, reason: 'a natural history museum, not an archaeology museum' };
-  const shown = n === 1 ? 'shown by another kind' : 'each shown by another kind';
-  const held = n === 0 ? 'no find above the line' : `${n} famous ${word(n)} held, ${shown}`;
-  return { pass: false, reason: `not an archaeology museum by category or class (${held})` };
+  if (nature.naturalHistory) return { pass: false, why: why('natural-history') };
+  // `held` is how many famous finds the museum holds, every one shown by another kind.
+  return { pass: false, why: why('not-archaeology-museum', { held: n }) };
 }
 
 /**
@@ -321,11 +317,11 @@ export function museumVerdict(input: {
    * The famous finds the door counted that no other kind shows a reader, most
    * famous first: what a museum of no nature is held for (ADR-0103).
    */
-  unshownFinds: readonly string[];
+  unshownFinds: readonly { qid: string; label: string }[];
 }): MuseumVerdict {
   const { facts, sitelinks, findsForTheDoor, nature, admitted, line } = input;
 
-  if ('veto' in nature) return { pass: false, reason: nature.veto };
+  if ('veto' in nature) return { pass: false, why: nature.veto };
 
   if (nature.nature === 'none') return noNatureVerdict(nature, findsForTheDoor, input.unshownFinds);
 
@@ -337,7 +333,7 @@ export function museumVerdict(input: {
   if (findsForTheDoor === 0) {
     const stands = lineStanding(sitelinks, admitted.has(facts.qid), line);
     if (stands === 'out') return { pass: false, out: true };
-    if (stands === 'fell') return { pass: false, reason: belowLineReason(sitelinks, line) };
+    if (stands === 'fell') return { pass: false, why: belowLineWhy(sitelinks, line) };
   }
 
   // In, and the one open question goes on the card. The source is gated
@@ -354,13 +350,13 @@ export function museumVerdict(input: {
     // curator was asked about before this rule — or a famous find carries it
     // over the line, which is a reason to ask of its own.
     if (nature.artMuseum && findsForTheDoor === 0 && !admitted.has(facts.qid)) {
-      return { pass: false, reason: `an antiquities department in an art museum (${nature.artMuseum}, ${nature.why})` };
+      return { pass: false, why: why('antiquities-department', { artMuseum: nature.artMuseum, why: nature.why }) };
     }
     return {
       pass: true,
       held: true,
       type: 'museum',
-      note: `an antiquities department (${nature.why}); is the exposition substantially archaeology?`,
+      why: why('antiquities-department', { artMuseum: null, why: nature.why }),
     };
   }
   return { pass: true, held: false, type: 'museum' };

@@ -1,5 +1,6 @@
+import type { AdmissionWhy } from '@tyr/shared/admission';
 import { describe, it, expect } from 'vitest';
-import { resolveVenue, READING_ROOM_REASON } from './resolveVenue.js';
+import { resolveVenue, READING_ROOM_WHY } from './resolveVenue.js';
 import { museumRule, type VenueFacts } from './venueTest.js';
 
 const MUSEUM_CLASSES = new Set(['Q207694']); // art museum
@@ -42,7 +43,7 @@ describe('resolveVenue', () => {
   it('refuses to choose between two qualifying ancestors at the same hop', () => {
     const r = resolveVenue('Q683074', facts, parents, museumRule(MUSEUM_CLASSES));
     expect('unresolved' in r).toBe(true);
-    expect((r as { unresolved: string }).unresolved).toContain('two qualifying ancestors');
+    expect((r as { unresolved: AdmissionWhy }).unresolved.code).toBe('ambiguous-venue');
   });
 
   it('gives up when nothing qualifies', () => {
@@ -73,7 +74,7 @@ describe('resolveVenue', () => {
 
   it('never climbs past a reading room, from the room itself or from a fonds inside it (#2150)', () => {
     const worship = { classes: new Set(['Q120560']), siteVeto: false, noun: 'place of worship', readingRooms: new Set(['Q7075']) };
-    const kept = { unresolved: READING_ROOM_REASON, readingRoom: true };
+    const kept = { unresolved: READING_ROOM_WHY, readingRoom: true };
     expect(resolveVenue('Q856419', facts, parents, worship)).toEqual(kept);
     expect(resolveVenue('Q960000', facts, parents, worship)).toEqual(kept);
     // Without the stop the same fonds climbs through the library to the basilica.
@@ -106,9 +107,9 @@ describe('resolveVenue — a museum network stands for the house at its coordina
 
   it('leaves a network with no house at its coordinate to the kill-list\'s reason', () => {
     expect(resolveVenue(TATE, factsOf, parentsOf, museumRule(MUSEUM_CLASSES), 3, houseOf))
-      .toEqual({ unresolved: 'kill-list: museum network — an umbrella, not a visit' });
+      .toEqual({ unresolved: { code: 'kill-list', evidence: { labels: ['museum network'] } } });
     // Without a house reader, as before.
     expect(resolveVenue(SOUMAYA, factsOf, parentsOf, museumRule(MUSEUM_CLASSES)))
-      .toEqual({ unresolved: 'kill-list: museum network — an umbrella, not a visit' });
+      .toEqual({ unresolved: { code: 'kill-list', evidence: { labels: ['museum network'] } } });
   });
 });

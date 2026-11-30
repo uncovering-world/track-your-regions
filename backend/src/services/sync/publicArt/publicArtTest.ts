@@ -17,6 +17,7 @@
  * own mistakes without a network.
  */
 
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import {
   BURIAL_CLASSES,
   COMMEMORATIVE_FLOOR,
@@ -125,11 +126,11 @@ export type PublicArtResult =
      * (ADR-0102), so the museum that holds a cast takes the work although
      * another cast makes it public art.
      */
-    handOver?: { reason: string; heldIn: string[] };
+    handOver?: { why: AdmissionWhy; heldIn: string[] };
   }
   | {
     pass: false;
-    reason: string;
+    why: AdmissionWhy;
     /**
      * Where the rule found the entity held, when it refused it as another
      * place's: item ids, nearest first — the Cornaro chapel, then Santa Maria
@@ -141,7 +142,7 @@ export type PublicArtResult =
 
 /** A refusal that names the places the entity is held in, nearest first. */
 interface HeldElsewhere {
-  reason: string;
+  why: AdmissionWhy;
   heldIn: string[];
   /** Whether the place is a museum or a place of worship, a venue a works kind holds. */
   venue?: true;
@@ -168,7 +169,7 @@ function named(classes: string[], of: Record<string, string>): string[] {
  * Sibelius Monument, which stands in a park — see `ownedElsewhere` for the
  * one case it is read.
  */
-function heldElsewhere(places: ContainerFact[], trees: PublicArtTrees, noun: string, venues = true): HeldElsewhere | null {
+function heldElsewhere(places: ContainerFact[], trees: PublicArtTrees, venues = true): HeldElsewhere | null {
   // The places from the one the reason names outward, nearest first: what a
   // works kind reads to find the venue it admits among them (ADR-0102).
   const from = (index: number): string[] => places.slice(index).map((c) => c.qid);
@@ -180,21 +181,25 @@ function heldElsewhere(places: ContainerFact[], trees: PublicArtTrees, noun: str
   // and is still asked about a room and a site.
   for (const [index, container] of venues ? places.entries() : []) {
     if (container.classes.some((c) => trees.museum.has(c))) {
-      return { reason: `inside ${container.label}: a work of a museum, not ${noun}`, heldIn: from(index), venue: true };
+      return { why: why('inside-a-venue', { container: container.qid, containerLabel: container.label, holder: 'museum' }), heldIn: from(index), venue: true };
     }
     if (container.classes.some((c) => trees.worship.has(c))) {
-      return { reason: `inside ${container.label}: a work of a place of worship, not ${noun}`, heldIn: from(index), venue: true };
+      return { why: why('inside-a-venue', { container: container.qid, containerLabel: container.label, holder: 'worship' }), heldIn: from(index), venue: true };
     }
   }
   for (const [index, container] of places.entries()) {
     if (container.classes.some((c) => INDOOR_CLASSES[c])) {
-      const where = container.building ? `${container.label} (${container.building})` : container.label;
-      return { reason: `inside ${where}: a work indoors, not ${noun}`, heldIn: from(index) };
+      return {
+        why: why('inside-a-venue', {
+          container: container.qid, containerLabel: container.label, holder: 'indoors', building: container.building ?? null,
+        }),
+        heldIn: from(index),
+      };
     }
     const site = named(container.classes, SITE_CLASSES);
     if (site.length) {
       // A site owns its parts; no works kind holds a site, so nothing is handed over.
-      return { reason: `part of ${container.label}: ${site[0]}, not ${noun}`, heldIn: [] };
+      return { why: why('part-of-a-whole', { whole: container.qid, wholeLabel: container.label, siteLabel: site[0] }), heldIn: [] };
     }
   }
   return null;
@@ -267,14 +272,14 @@ function placesAndOwners(
  * three of those an owner, and the fallback refuses exactly the two whose
  * owner is a museum or a basilica (#804).
  */
-function ownedElsewhere(owners: ContainerFact[], trees: PublicArtTrees, noun: string): HeldElsewhere | null {
+function ownedElsewhere(owners: ContainerFact[], trees: PublicArtTrees): HeldElsewhere | null {
   for (const owner of owners) {
     const how = owner.relation === 'part of' ? 'part of' : 'in the collection of';
     if (owner.classes.some((c) => trees.museum.has(c))) {
-      return { reason: `${how} ${owner.label}: a work of a museum, not ${noun}`, heldIn: [owner.qid] };
+      return { why: why('held-by', { owner: owner.qid, ownerLabel: owner.label, holder: 'museum', how }), heldIn: [owner.qid] };
     }
     if (owner.classes.some((c) => trees.worship.has(c))) {
-      return { reason: `${how} ${owner.label}: a work of a place of worship, not ${noun}`, heldIn: [owner.qid] };
+      return { why: why('held-by', { owner: owner.qid, ownerLabel: owner.label, holder: 'worship', how }), heldIn: [owner.qid] };
     }
   }
   return null;
@@ -296,7 +301,7 @@ function vetoes(e: PublicArtFacts, trees: PublicArtTrees, memorialLifts: boolean
     || (memorialLifts && e.commemorates.length > 0);
   const lifted = (c: string) => memorialLifts && memorial && Boolean(MEMORIAL_LIFTS[c]);
   return [
-    ...(!memorial && e.classes.some((c) => trees.museum.has(c)) ? ['a museum'] : []),
+    ...(!memorial && e.classes.some((c) => trees.museum.has(c)) ? ['museum'] : []),
     ...named(e.classes.filter((c) => !lifted(c)), VETO_CLASSES),
   ];
 }
@@ -348,15 +353,11 @@ function otherPlace(e: PublicArtFacts, trees: PublicArtTrees): string | null {
  * wreck, which no kind holds yet. A vessel the item also types a museum is
  * boarded, and stays.
  */
-function filedRefusal(e: PublicArtFacts, filed: FiledAsMonument, trees: PublicArtTrees, not: string): string | null {
+function filedRefusal(e: PublicArtFacts, filed: FiledAsMonument, trees: PublicArtTrees): AdmissionWhy | null {
   const { classObject, vessel } = filed;
-  if (classObject) {
-    const why = classObject.instances > 0
-      ? `Wikidata names ${classObject.instances.toLocaleString('en')} items as instances of it`
-      : 'Wikidata makes it a subclass of another class';
-    return `a type of place, not one place: ${why} (#2248): ${not}`;
-  }
-  if (vessel && !e.classes.some((c) => trees.museum.has(c))) return `a ${vessel}, which no kind holds yet: ${not}`;
+  // `instances` is how many items Wikidata names as instances of the class; 0 where it makes it a subclass of another class (#2248).
+  if (classObject) return why('type-not-place', { instances: classObject.instances });
+  if (vessel && !e.classes.some((c) => trees.museum.has(c))) return why('no-kind-yet', { label: vessel });
   return null;
 }
 
@@ -365,9 +366,9 @@ function filedRefusal(e: PublicArtFacts, filed: FiledAsMonument, trees: PublicAr
  * decided: the place it names may be the museum or the church the work is in,
  * so the work is not taken for one standing outdoors (#1819).
  */
-function unreadLink(links: ContainerFact[], what: 'where it stands' | 'whose it is', noun: string): HeldElsewhere | null {
+function unreadLink(links: ContainerFact[], what: 'where it stands' | 'whose it is'): HeldElsewhere | null {
   const unread = links.find((c) => c.unknown);
-  return unread ? { reason: `${what} could not be read (${unread.qid}): not taken for ${noun}`, heldIn: [] } : null;
+  return unread ? { why: why('container-unread', { item: unread.qid, what }), heldIn: [] } : null;
 }
 
 /**
@@ -375,22 +376,22 @@ function unreadLink(links: ContainerFact[], what: 'where it stands' | 'whose it 
  * nothing: a venue, a room or a site, or a link nobody could read.
  */
 function placedElsewhere(
-  places: ContainerFact[], classes: string[], trees: PublicArtTrees, noun: string, offered?: ReadonlySet<string>,
+  places: ContainerFact[], classes: string[], trees: PublicArtTrees, offered?: ReadonlySet<string>,
 ): HeldElsewhere | null {
-  const venue = heldElsewhere(places, trees, noun);
+  const venue = heldElsewhere(places, trees);
   // The room and the site are still asked of a work stranded outdoors: a
   // colossal statue in a museum's hall is the hall's.
-  if (venue && offered && strandedOutdoors(venue, classes, offered)) return heldElsewhere(places, trees, noun, false);
-  return venue ?? unreadLink(places, 'where it stands', noun);
+  if (venue && offered && strandedOutdoors(venue, classes, offered)) return heldElsewhere(places, trees, false);
+  return venue ?? unreadLink(places, 'where it stands');
 }
 
 /** What holds each cast of a group of casts, by where it stands; null for a cast a traveller can walk up to. */
 function castHolders(
-  casts: { containers: ContainerFact[]; classes?: string[] }[], classes: string[], trees: PublicArtTrees, noun: string, offered?: ReadonlySet<string>,
+  casts: { containers: ContainerFact[]; classes?: string[] }[], classes: string[], trees: PublicArtTrees, offered?: ReadonlySet<string>,
 ): (HeldElsewhere | null)[] {
   // Each cast by its own classes: the group's carry every cast's, and one cast
   // being a colossal statue must not keep another off a museum's grounds.
-  return casts.map((cast) => placedElsewhere(placesAndOwners(cast.containers, trees).places, cast.classes ?? classes, trees, noun, offered));
+  return casts.map((cast) => placedElsewhere(placesAndOwners(cast.containers, trees).places, cast.classes ?? classes, trees, offered));
 }
 
 /**
@@ -399,12 +400,12 @@ function castHolders(
  * where it stands.
  */
 function heldAsOne(
-  e: PublicArtFacts, trees: PublicArtTrees, noun: string, offered?: ReadonlySet<string>,
+  e: PublicArtFacts, trees: PublicArtTrees, offered?: ReadonlySet<string>,
 ): HeldElsewhere | null {
   const { places, owners } = placesAndOwners(e.containers, trees);
-  if (places.length) return placedElsewhere(places, e.classes, trees, noun, offered);
+  if (places.length) return placedElsewhere(places, e.classes, trees, offered);
   const allOwners = [...owners, ...e.collections];
-  return ownedElsewhere(allOwners, trees, noun) ?? unreadLink(allOwners, 'whose it is', noun);
+  return ownedElsewhere(allOwners, trees) ?? unreadLink(allOwners, 'whose it is');
 }
 
 /**
@@ -420,17 +421,18 @@ function heldAsOne(
  */
 function castsStanding(
   e: PublicArtFacts & { casts: NonNullable<PublicArtFacts['casts']> },
-  trees: PublicArtTrees, noun: string, offered?: ReadonlySet<string>,
+  trees: PublicArtTrees, offered?: ReadonlySet<string>,
 ): { open: number[]; held: HeldElsewhere | null } {
-  const holders = castHolders(e.casts, e.classes, trees, noun, offered);
+  const holders = castHolders(e.casts, e.classes, trees, offered);
   const open = holders.flatMap((at, i) => (at ? [] : [i]));
   const held = holders.filter((at): at is HeldElsewhere => at !== null);
   if (!held.length) return { open, held: null };
-  const own = heldAsOne(e, trees, noun, offered);
+  const own = heldAsOne(e, trees, offered);
   return {
     open,
     held: {
-      reason: held.length === 1 ? held[0].reason : held.map((h) => h.reason).join('; '),
+      // Several holders: the first's reason, with their number; `heldIn` names every one.
+      why: held.length === 1 ? held[0].why : { code: held[0].why.code, evidence: { ...held[0].why.evidence, casts: held.length } },
       heldIn: [...new Set([...held.flatMap((h) => h.heldIn), ...(own?.heldIn ?? [])])],
     },
   };
@@ -444,12 +446,12 @@ function castsStanding(
  * Kyoto National Museum.
  */
 function anothersWork(
-  e: PublicArtFacts, trees: PublicArtTrees, noun: string, offered?: ReadonlySet<string>,
+  e: PublicArtFacts, trees: PublicArtTrees, offered?: ReadonlySet<string>,
 ): HeldElsewhere | null {
-  if (!e.casts?.length) return heldAsOne(e, trees, noun, offered);
-  const { open, held } = castsStanding({ ...e, casts: e.casts }, trees, noun, offered);
+  if (!e.casts?.length) return heldAsOne(e, trees, offered);
+  const { open, held } = castsStanding({ ...e, casts: e.casts }, trees, offered);
   if (open.length || !held) return null;
-  return e.casts.length === 1 ? held : { ...held, reason: `every cast is held — ${held.reason}` };
+  return e.casts.length === 1 ? held : { ...held, why: { code: held.why.code, evidence: { ...held.why.evidence, everyCast: true } } };
 }
 
 /**
@@ -470,13 +472,13 @@ function strandedOutdoors(held: HeldElsewhere, classes: string[], offered: Reado
 
 /** What an admitted group of casts shows and hands over (#2036): nothing for any other work. */
 function castsShown(
-  e: PublicArtFacts, trees: PublicArtTrees, noun: string, offered?: ReadonlySet<string>,
-): { openCasts?: number[]; handOver?: { reason: string; heldIn: string[] } } {
+  e: PublicArtFacts, trees: PublicArtTrees, offered?: ReadonlySet<string>,
+): { openCasts?: number[]; handOver?: { why: AdmissionWhy; heldIn: string[] } } {
   if (!e.casts?.length) return {};
-  const { open, held } = castsStanding({ ...e, casts: e.casts }, trees, noun, offered);
+  const { open, held } = castsStanding({ ...e, casts: e.casts }, trees, offered);
   // The held casts' own reason: whether the kind then admits the work is the
   // fame line's to say, and the decision words the hand-over by it.
-  const handOver = held && { reason: held.reason, heldIn: held.heldIn };
+  const handOver = held && { why: held.why, heldIn: held.heldIn };
   return { openCasts: open, ...(handOver ? { handOver } : {}) };
 }
 
@@ -488,11 +490,11 @@ function castsShown(
  * networks, which is nobody's reason for turning down a mausoleum. This form
  * reaches the card as it is.
  */
-function whatItIs(e: PublicArtFacts, trees: PublicArtTrees, rule: KindRule, filed: boolean): string | null {
-  const not = `not ${rule.noun}`;
-  if (e.classes.some((c) => trees.worship.has(c))) return `a place of worship, ${not}`;
+function whatItIs(e: PublicArtFacts, trees: PublicArtTrees, rule: KindRule, filed: boolean): AdmissionWhy | null {
+  if (e.classes.some((c) => trees.worship.has(c))) return why('not-this-kind', { label: 'place of worship' });
   const killed = kills(e, rule, filed);
-  if (killed.length) return `${not}: ${killed.join('; ')}`;
+  // Sorted, so a pin is not asked again because Wikidata sent the classes in another order.
+  if (killed.length) return why('not-this-kind', { label: [...killed].sort().join('; ') });
   // A lost or destroyed work is no refusal: its class ends its periods (`workEnd`, #2649).
   return null;
 }
@@ -502,9 +504,9 @@ function whatItIs(e: PublicArtFacts, trees: PublicArtTrees, rule: KindRule, file
  * it — or, where the monuments categories name it in place of a class
  * (`filed`, #2171), it is a type or a vessel rather than one place.
  */
-function ofTheKind(e: PublicArtFacts, trees: PublicArtTrees, rule: KindRule, filed?: FiledAsMonument): string | null {
-  if (filed) return filedRefusal(e, filed, trees, `not ${rule.noun}`);
-  return rule.admits(e, trees) ? null : rule.noClass;
+function ofTheKind(e: PublicArtFacts, trees: PublicArtTrees, rule: KindRule, filed?: FiledAsMonument): AdmissionWhy | null {
+  if (filed) return filedRefusal(e, filed, trees);
+  return rule.admits(e, trees) ? null : why('no-class');
 }
 
 /**
@@ -526,24 +528,23 @@ function ofTheKind(e: PublicArtFacts, trees: PublicArtTrees, rule: KindRule, fil
 export function publicArtVerdict(
   e: PublicArtFacts, trees: PublicArtTrees, rule: KindRule, offered?: ReadonlySet<string>, filed?: FiledAsMonument,
 ): PublicArtResult {
-  const not = `not ${rule.noun}`;
   const refused = whatItIs(e, trees, rule, filed !== undefined) ?? ofTheKind(e, trees, rule, filed);
-  if (refused) return { pass: false, reason: refused };
+  if (refused) return { pass: false, why: refused };
 
   if (!e.onEarth) {
-    return { pass: false, reason: 'not on Earth: its coordinate (P625) is on another globe' };
+    return { pass: false, why: why('off-earth') };
   }
 
   const place = filed ? null : otherPlace(e, trees);
   if (place) {
-    return { pass: false, reason: `a ${place}, which no kind holds yet: ${not}` };
+    return { pass: false, why: why('no-kind-yet', { label: place }) };
   }
 
-  const another = anothersWork(e, trees, rule.noun, offered);
+  const another = anothersWork(e, trees, offered);
   if (another) {
     return another.heldIn.length
-      ? { pass: false, reason: another.reason, heldIn: another.heldIn }
-      : { pass: false, reason: another.reason };
+      ? { pass: false, why: another.why, heldIn: another.heldIn }
+      : { pass: false, why: another.why };
   }
 
   // The category answers a building's veto as an artwork class does, and the
@@ -556,7 +557,7 @@ export function publicArtVerdict(
   if (!answered) {
     const vetoed = vetoes(e, trees, rule.memorialLifts);
     if (vetoed.length) {
-      return { pass: false, reason: `${rule.unanswered}, and typed: ${vetoed.join('; ')}` };
+      return { pass: false, why: why('typed-not-this-kind', { labels: vetoed, unanswered: rule.unanswered.replace(/^not an? /, '') }) };
     }
   }
   // Answered by the kind: an artwork class, a one artist's garden, or a
@@ -565,8 +566,8 @@ export function publicArtVerdict(
 
   // Number.isFinite, not truthiness: a monument on the equator has a coordinate of 0.
   if (!Number.isFinite(e.lat) || !Number.isFinite(e.lon)) {
-    return { pass: false, reason: 'no coordinates of its own (P625)' };
+    return { pass: false, why: why('no-coordinate') };
   }
 
-  return { pass: true, type: rule.type(e, trees), artwork, ...castsShown(e, trees, rule.noun, offered) };
+  return { pass: true, type: rule.type(e, trees), artwork, ...castsShown(e, trees, offered) };
 }

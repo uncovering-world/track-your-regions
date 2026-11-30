@@ -92,8 +92,10 @@ describe('worldStanding', () => {
     expect(worldStanding(liangzhu, listed, WORSHIP, false)).toEqual({ by: 'guided' });
     expect(worldStanding(liangzhu, read({ Q15904183: 12_000 }), WORSHIP, false)).toBe('out');
     // A held one under every stay bar names the listing as its mark, and the bars name it too.
-    expect(belowWorldBars({ ...liangzhu, editions: 3 }, { ...read({ Q15904183: 500 }), listed: new Set(['Q15904183']) }, WORSHIP))
-      .toMatch(/the World Heritage List inscribes it: .* where a guide uses it, Atlas Obscura lists it or the World Heritage List inscribes it;/);
+    expect(belowWorldBars({ ...liangzhu, editions: 3 }, { ...read({ Q15904183: 500 }), listed: new Set(['Q15904183']) })).toEqual({
+      code: 'below-world-bars',
+      evidence: { editions: 3, readers: 500, readersAsLastRead: false, guide: false, atlas: false, heritage: true, guidesAsLastRead: false },
+    });
   });
 
   it('keeps a place the last run admitted at 0.8 of any bar, and names the bars when it falls under all', () => {
@@ -102,20 +104,20 @@ describe('worldStanding', () => {
     expect(worldStanding({ qid: 'Q4', editions: 13 }, read({ Q4: 1_000 }), WORSHIP, false)).toBe('out');
     // 40,000 readers is over 0.8 of 49,634.
     expect(worldStanding({ qid: 'Q5', editions: 5 }, read({ Q5: 40_000 }), WORSHIP, true)).toEqual({ by: 'readers' });
-    expect(worldStanding(VILLAGE, read({ Q100: 400 }), WORSHIP, true)).toEqual({ fell: belowWorldBars(VILLAGE, read({ Q100: 400 }), WORSHIP) });
+    expect(worldStanding(VILLAGE, read({ Q100: 400 }), WORSHIP, true)).toEqual({ fell: belowWorldBars(VILLAGE, read({ Q100: 400 })) });
   });
 
   it('never drops a held place for what the run could not read', () => {
     // No pool read: nothing enters, the held stay.
     expect(worldStanding(COLOGNE, read({}), null, false)).toBe('out');
-    expect(worldStanding(VILLAGE, read({}), null, true)).toEqual({ kept: 'no pool was read to set the bars this run' });
+    expect(worldStanding(VILLAGE, read({}), null, true)).toEqual({ kept: 'pool' });
     // No year of readers: the editions bar still admits, and a held place under it keeps its place.
     const noYear = { ...WORSHIP, readers: null, guidedReaders: null };
     expect(worldStanding(COLOGNE, read(null), noYear, false)).toEqual({ by: 'editions' });
-    expect(worldStanding(VILLAGE, read(null), noYear, true)).toEqual({ kept: 'no year of readers is read' });
+    expect(worldStanding(VILLAGE, read(null), noYear, true)).toEqual({ kept: 'readers' });
     // No usage build: a held place read over the third bar's stay is kept, one read under it falls.
     expect(worldStanding({ qid: 'Q6', editions: 5 }, read({ Q6: 9_000 }, null), WORSHIP, true))
-      .toEqual({ kept: 'no Wikivoyage usage is built to read whether a guide uses it' });
+      .toEqual({ kept: 'guides' });
     expect('fell' in (worldStanding({ qid: 'Q6', editions: 5 }, read({ Q6: 2_000 }, null), WORSHIP, true) as object)).toBe(true);
   });
 });
@@ -129,11 +131,11 @@ describe('reachesABar', () => {
 });
 
 describe('the words', () => {
-  it('names the signals and every bar in a fallen place\'s reason', () => {
-    expect(belowWorldBars(VILLAGE, read({ Q100: 400 }), WORSHIP)).toBe(
-      "4 Wikipedia editions and 400 readers a year, no guide uses it and Atlas Obscura does not list it: under the world tier's bars "
-      + '(16 Wikipedia editions, 49,634 readers a year, or 10,577 where a guide uses it or Atlas Obscura lists it; a place held stays at 0.8 of any)',
-    );
+  it('names the signals a fallen place was read by (the bars are the run\'s own)', () => {
+    expect(belowWorldBars(VILLAGE, read({ Q100: 400 }))).toEqual({
+      code: 'below-world-bars',
+      evidence: { editions: 4, readers: 400, readersAsLastRead: false, guide: false, atlas: false, heritage: false, guidesAsLastRead: false },
+    });
   });
 
   it('names the three bars as numbers in the run\'s line', () => {
@@ -179,7 +181,7 @@ describe('what a run cannot read (ADR-0175 decision 6)', () => {
     // not as last read: the Glockenspiel, unread this year and unlisted, falls.
     expect(worldStanding(COLOGNE, { ...fresh, readers: new Map([['Q4176', 2_147_381]]) }, WORSHIP, false)).toEqual({ by: 'editions' });
     expect(worldStanding(GLOCKENSPIEL, { ...fresh, readers: new Map() }, { ...ART, pool: 3_614 }, true))
-      .toEqual({ fell: expect.stringContaining('7 Wikipedia editions and 0 readers a year, no guide') });
+      .toEqual({ fell: { code: 'below-world-bars', evidence: expect.objectContaining({ editions: 7, readers: 0, guide: false, atlas: false }) } });
   });
 
   it('keeps a held place on its readers as last read, and lets one fall by them where they are under every bar', () => {
@@ -188,9 +190,9 @@ describe('what a run cannot read (ADR-0175 decision 6)', () => {
     expect(worldStanding(GLOCKENSPIEL, noYear({ atlas: new Set(['Q7295591']) }), bars, true)).toEqual({ by: 'guided' });
     // The village church, 400 readers a year as last read and 4 editions, is under every bar: it falls, and the reason says so.
     expect(worldStanding(VILLAGE, noYear(), bars, true))
-      .toEqual({ fell: expect.stringContaining('4 Wikipedia editions and 400 readers a year as last read') });
+      .toEqual({ fell: { code: 'below-world-bars', evidence: expect.objectContaining({ editions: 4, readers: 400, readersAsLastRead: true }) } });
     // A held place no year was ever read for is kept: unknown is not zero.
-    expect(worldStanding({ qid: 'Q9', editions: 4 }, noYear(), bars, true)).toEqual({ kept: 'no year of readers is read' });
+    expect(worldStanding({ qid: 'Q9', editions: 4 }, noYear(), bars, true)).toEqual({ kept: 'readers' });
     expect(worldStanding({ qid: 'Q9', editions: 4 }, noYear(), bars, false)).toBe('out');
   });
 
@@ -206,7 +208,7 @@ describe('what a run cannot read (ADR-0175 decision 6)', () => {
     expect(worldStanding(KRAMER, noBuild(new Map()), BRIDGES, false)).toBe('out');
     const read20k: WorldRead = { readers: new Map([['Q9', 20_000]]), guided: null, atlas: new Set(), memory: memory({ guided: new Map() }) };
     expect(worldStanding({ qid: 'Q9', editions: 5 }, read20k, BRIDGES, true))
-      .toEqual({ kept: 'no Wikivoyage usage is built to read whether a guide uses it' });
+      .toEqual({ kept: 'guides' });
   });
 
   it('asks Atlas Obscura of the places whose readers as last read could clear the third bar', async () => {

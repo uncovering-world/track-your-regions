@@ -3,6 +3,7 @@
  * kind's own pool, on the towers the frame was measured on.
  */
 
+import { why } from '@tyr/shared/admission';
 import { describe, it, expect, vi } from 'vitest';
 
 vi.mock('../../dumps/readership/workReadership.js', () => ({ readershipYear: vi.fn(), readWorks: vi.fn() }));
@@ -11,7 +12,7 @@ import type { PoolEntity } from '../publicArt/queries.js';
 import type { KindShare } from '../places/gather.js';
 import type { SparqlFn } from '../wikidataQueries.js';
 import { emptyContainment } from '../places/containment.js';
-import { belowWorldBars, guidedBarNote, keptNote, type WorldBars, type WorldRead } from '../places/worldBars.js';
+import { belowWorldBars, guidedBarNote, keptNote, type WorldRead } from '../places/worldBars.js';
 import { classifyTowers, type TowerTrees } from './kind.js';
 
 const TOWER = 'Q12518';
@@ -57,7 +58,6 @@ const READERS: Record<string, number> = {
   ...Object.fromEntries(TAIL.map((e) => [e.qid, 1_000])),
 };
 // The second highest editions (40) and readers (51,000), the sixth highest readers (20,000).
-const BARS: WorldBars = { editions: 40, readers: 51_000, guidedReaders: 20_000, pool: 51 };
 
 const share = (admissionPool = true): KindShare<TowerTrees> => {
   const rows: [PoolEntity, string[]][] = [
@@ -97,8 +97,8 @@ describe('classifyTowers', () => {
 
   it('asks the curator about a tower a guide\'s mark alone let in', async () => {
     const { items } = await classifyTowers(share(), held, sparql, signals());
-    const note = (qid: string) => items.find((item) => item.qid === qid)?.readershipNote;
-    expect(note(TORRAZZO.qid)).toBe(guidedBarNote({ qid: TORRAZZO.qid, editions: 14 }, signals(), BARS));
+    const note = (qid: string) => items.find((item) => item.qid === qid)?.admissionWhy;
+    expect(note(TORRAZZO.qid)).toEqual(guidedBarNote({ qid: TORRAZZO.qid, editions: 14 }, signals()));
     expect(note(ASINELLI.qid)).toBeUndefined();
     expect(note(GALATA.qid)).toBeUndefined();
   });
@@ -106,25 +106,25 @@ describe('classifyTowers', () => {
   it('names a held tower under every stay bar with its signals, and the rule\'s refusals worth naming', async () => {
     const { filtered } = await classifyTowers(share(), held, sparql, signals());
     expect(filtered).toEqual([
-      { externalId: BURJ.qid, name: 'Burj Khalifa', reason: 'a skyscraper, not a tower' },
-      { externalId: FALLEN.qid, name: FALLEN.label, reason: belowWorldBars({ qid: FALLEN.qid, editions: 20 }, signals(), BARS), type: 'tower' },
+      { externalId: BURJ.qid, name: 'Burj Khalifa', why: why('not-this-kind', { class: 'Q11303', label: 'skyscraper' }) },
+      { externalId: FALLEN.qid, name: FALLEN.label, why: belowWorldBars({ qid: FALLEN.qid, editions: 20 }, signals()), type: 'tower' },
     ]);
   });
 
   it('with no year of readers, admits by editions alone and keeps the held it cannot read', async () => {
     const { items } = await classifyTowers(share(), held, sparql, signals(null));
-    expect(items.map((item) => [item.qid, item.readershipNote])).toEqual([
+    expect(items.map((item) => [item.qid, item.admissionWhy])).toEqual([
       [GALATA.qid, undefined],
       [FORTY.qid, undefined],
       [KEPT.qid, undefined],
-      [FALLEN.qid, keptNote({ qid: FALLEN.qid, editions: 20 }, 'no year of readers is read')],
+      [FALLEN.qid, keptNote({ qid: FALLEN.qid, editions: 20 }, 'readers')],
     ]);
   });
 
   it('with no pool read, lets nothing new in and keeps the held towers with a note saying why', async () => {
     const { items, filtered } = await classifyTowers(share(false), held, sparql, signals());
-    const because = 'no pool was read to set the bars this run';
-    expect(items.map((item) => [item.qid, item.readershipNote])).toEqual([
+    const because = 'pool';
+    expect(items.map((item) => [item.qid, item.admissionWhy])).toEqual([
       [KEPT.qid, keptNote({ qid: KEPT.qid, editions: 32 }, because)],
       [FALLEN.qid, keptNote({ qid: FALLEN.qid, editions: 20 }, because)],
     ]);

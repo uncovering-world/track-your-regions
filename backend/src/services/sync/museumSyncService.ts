@@ -396,10 +396,6 @@ async function upsertMuseumExperience(
     // this run fetched, or the row's own credit where the picture has not
     // changed — never the one from a different photograph. See `creditToWrite`.
     ...creditPatch(museum.qid, details.imageUrl),
-    // The question a museum the readership door alone admitted puts to a
-    // curator (ADR-0056), null where it asks none. The kind's own, kept on its
-    // membership (`kindFacts.ts`).
-    admissionNote: museum.readershipNote ?? null,
   };
 
   // Store remote Wikimedia URL directly (thumbnailing handled by frontend)
@@ -424,6 +420,8 @@ async function upsertMuseumExperience(
     imageUrl,
     itemPictures: details.itemPictures,
     metadata,
+    // Why the rule admits it, written on the membership as its code and evidence.
+    admissionWhy: museum.admissionWhy ?? null,
     // Bookkeeping this run keeps about its own pass, kept with the membership
     // past the gate, and no card is ever raised about it (`ruleReads.ts`, #571).
     ruleReads: { artworkCount: museum.artworks.length, totalArtworkSitelinks: totalSitelinks },

@@ -22,6 +22,7 @@
  * flattens to two.
  */
 
+import { why } from '@tyr/shared/admission';
 import { describe, it, expect } from 'vitest';
 import { collectPlacesOfWorship, type CollectedWorship, type WorshipPipelineDeps } from './pipeline.js';
 import { WORSHIP_KIND } from './places.js';
@@ -29,7 +30,7 @@ import { gatherPlaces, shareOf } from '../places/gather.js';
 import { LOST_WORK_ROOT } from '../museum/worksCollector.js';
 import { POOL_MIN_SITELINKS } from '../publicArt/queries.js';
 import type { SourceLine } from '../sourceLine.js';
-import { belowWorldBars, type WorldBars, type WorldRead } from '../places/worldBars.js';
+import { type WorldBars, type WorldRead } from '../places/worldBars.js';
 import type { SparqlBinding } from '../wikidataUtils.js';
 import { isEnglishArticlesQuery, isWikipediaEditionsQuery, wikipediaEditionsRows } from '../wikipediaEditionsFixture.js';
 
@@ -524,8 +525,8 @@ function collect(w: World, opts: {
 }
 
 const item = (out: CollectedWorship, qid: string) => out.items.find((i) => i.qid === qid);
-const reason = (out: CollectedWorship, qid: string) =>
-  out.filtered.find((f) => f.externalId === qid)?.reason;
+const whyOf = (out: CollectedWorship, qid: string) =>
+  out.filtered.find((f) => f.externalId === qid)?.why;
 const worksOf = (out: CollectedWorship, qid: string) =>
   (item(out, qid)?.artworks ?? []).map((a) => a.externalId);
 
@@ -558,8 +559,14 @@ describe('collectPlacesOfWorship', () => {
 
     expect(worksOf(out, 'Q863593')).toEqual(['Q1333433']);
     expect(item(out, 'Q588885')).toBeUndefined();
-    expect(reason(out, 'Q588885')).toContain('folded into Santa Maria della Vittoria');
-    expect(reason(out, 'Q588885')).toContain('30 m away');
+    expect(whyOf(out, 'Q588885')).toEqual({
+      code: 'folded-into',
+      evidence: { into: 'Q863593', intoLabel: 'Santa Maria della Vittoria', metres: 30, why: 'door' },
+    });
+    expect(whyOf(out, 'Q588885')).toEqual({
+      code: 'folded-into',
+      evidence: { into: 'Q863593', intoLabel: 'Santa Maria della Vittoria', metres: 30, why: 'door' },
+    });
   });
 
   it('keeps the Cappella Paolina, whose Apostolic Palace the kind refuses', async () => {
@@ -582,8 +589,11 @@ describe('collectPlacesOfWorship', () => {
     // The palace is still refused, and not as a fold loss: nothing folded into
     // it, so nothing was lost there.
     expect(item(out, 'Q145093')).toBeUndefined();
-    expect(reason(out, 'Q145093')).toBe('not a place to visit: palace of the Popes');
-    expect(reason(out, 'Q1034868')).toBeUndefined();
+    expect(whyOf(out, 'Q145093')).toEqual({
+      code: 'not-a-place-to-visit',
+      evidence: { labels: ['palace of the Popes'] },
+    });
+    expect(whyOf(out, 'Q1034868')).toBeUndefined();
   });
 
   it('does not show a library’s codex in the basilica the library is part of (#2150)', async () => {
@@ -609,7 +619,10 @@ describe('collectPlacesOfWorship', () => {
     w.works.Q1333433.sitelinks = 20;
     const out = await collect(w);
 
-    expect(reason(out, 'Q588885')).toContain('folded into Santa Maria della Vittoria');
+    expect(whyOf(out, 'Q588885')).toEqual({
+      code: 'folded-into',
+      evidence: { into: 'Q863593', intoLabel: 'Santa Maria della Vittoria', metres: 30, why: 'door' },
+    });
     expect(item(out, 'Q588885')).toBeUndefined();
     expect(item(out, 'Q863593')).toBeUndefined();
   });
@@ -654,22 +667,31 @@ describe('collectPlacesOfWorship', () => {
     const out = await collect(w, { openDoor: async () => ({ opened, bar: 133_366, exit: 88_364 }) });
     const turin = item(out, 'Q958699');
     expect(turin).toMatchObject({ door: 'work', admittedFor: { qid: 'Q178331', label: 'Shroud of Turin' } });
-    expect(turin?.readershipNote).toContain('its year is a burst');
+    expect(turin?.admissionWhy).toEqual({
+      code: 'held-work',
+      evidence: { burst: true, item: 'Q178331', label: 'Shroud of Turin', views: 300000 },
+    });
     expect(turin?.artworks[0]?.readIconic).toBe(true);
     // A place its own fame admits is asked nothing about a work.
-    expect(item(out, 'Q12512')?.readershipNote).toBeUndefined();
+    expect(item(out, 'Q12512')?.admissionWhy).toBeUndefined();
   });
 
   it("refuses the Temple Mount and the Leaning Tower with the rule's own reasons", async () => {
     const out = await collect(world());
 
     expect(item(out, 'Q193163')).toBeUndefined();
-    expect(reason(out, 'Q193163')).toContain('hill');
+    expect(whyOf(out, 'Q193163')).toEqual({
+      code: 'not-a-place-to-visit',
+      evidence: { labels: ['hill'] },
+    });
     // A tower is refused and offered to nobody: it is not Pisa Cathedral's
     // second visit and it is not one of the cathedral's treasures either, so
     // the cathedral enters on its own fame with nothing of ours in it.
     expect(item(out, 'Q39054')).toBeUndefined();
-    expect(reason(out, 'Q39054')).toBe('a tower, not a place of worship: church tower');
+    expect(whyOf(out, 'Q39054')).toEqual({
+      code: 'tower-not-worship',
+      evidence: { labels: ['church tower'] },
+    });
     expect(item(out, 'Q1754247')).toMatchObject({ door: 'place', type: 'cathedral' });
     expect(worksOf(out, 'Q1754247')).toEqual([]);
   });
@@ -722,7 +744,10 @@ describe('collectPlacesOfWorship', () => {
     const out = await collect(w);
 
     expect(item(out, 'Q958699')).toBeUndefined();
-    expect(reason(out, 'Q958699')).toContain('hill');
+    expect(whyOf(out, 'Q958699')).toEqual({
+      code: 'not-a-place-to-visit',
+      evidence: { labels: ['hill'] },
+    });
   });
 
   it('reads the works\' line from the row: at 30 the relic still admits its church, and the places keep their bars', async () => {
@@ -747,7 +772,10 @@ describe('collectPlacesOfWorship', () => {
 
     expect(item(out, 'Q197019')).toMatchObject({ door: 'place' });
     expect(item(out, 'Q172077')).toBeUndefined();
-    expect(reason(out, 'Q172077')).toBe(belowWorldBars({ qid: 'Q172077', editions: 17 }, UNREAD, BARS));
+    expect(whyOf(out, 'Q172077')).toEqual({
+      code: 'below-world-bars',
+      evidence: { atlas: false, editions: 17, guide: false, guidesAsLastRead: false, heritage: false, readers: 0, readersAsLastRead: false },
+    });
   });
 
   it('says where the works it writes have moved since the last run', async () => {
@@ -777,12 +805,14 @@ describe('collectPlacesOfWorship', () => {
       {
         externalId: 'Q133999044',
         name: '2025 conclave',
-        reason: 'not a treasure by its classes: conclave (Q186431) — held by Sistine Chapel',
+        why: why('not-a-museum-class', {
+          noun: 'treasure', classes: ['conclave'], classItems: [CONCLAVE], heldBy: ['Q2943'], heldByLabels: ['Sistine Chapel'],
+        }),
       },
       {
         externalId: 'Q900993',
         name: 'Relic the Museum Owns',
-        reason: "the museum that holds it wins — held by St. Peter's Basilica",
+        why: why('held-by', { holder: 'museum', heldBy: ['Q12512'], heldByLabels: ["St. Peter's Basilica"] }),
       },
     ]);
     expect(worksOf(out, 'Q12512')).not.toContain('Q900993');

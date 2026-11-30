@@ -9,6 +9,7 @@
  * here reads Wikidata.
  */
 
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { placeArtwork } from '../museum/placement.js';
 import { museumRule } from '../museum/venueTest.js';
 import { makeResolver } from '../museum/venueGraph.js';
@@ -98,9 +99,8 @@ export function isItselfAPlace(
 }
 
 /**
- * Why a work the venue-side read kept by class is nobody's treasure here, in
- * the words of the rule that turned it away: this door's three rules, and
- * the placement's own silence.
+ * Why a work the venue-side read kept by class is nobody's treasure here: this
+ * door's three rules, and the placement's own silence.
  */
 export function whyNotOurs(
   qid: string,
@@ -108,18 +108,16 @@ export function whyNotOurs(
   ours: Record<string, string[]>,
   trees: WorshipTrees,
   placeClasses: Map<string, string[]>,
-): string {
+): AdmissionWhy {
   const unseen = works.unseen[qid];
-  if (unseen) return `nobody can see it: ${unseen.reason}`;
   const work = works.pool.get(qid);
-  if (work && isItselfAPlace(qid, work, trees, placeClasses)) {
-    return 'a place of worship itself, not a treasure';
-  }
+  if (unseen) return why('works-unseen', { works: [work?.label ?? qid], unseen: [unseen.reason] });
+  if (work && isItselfAPlace(qid, work, trees, placeClasses)) return why('not-this-kind', { label: 'place of worship' });
   // A museum won only where `ourWorks` left the work out: a work it kept can
   // still be written nowhere, when the placement — the owner before the
   // location — put it at a place the run admits by neither door.
-  if ((works.afterFolds[qid] ?? []).length && !ours[qid]) return 'the museum that holds it wins';
-  return 'its own statements place it at no admitted place';
+  if ((works.afterFolds[qid] ?? []).length && !ours[qid]) return why('held-by', { holder: 'museum' });
+  return why('placed-at-no-venue', { holder: 'worship' });
 }
 
 /**
@@ -141,6 +139,6 @@ export function foldLosses(works: WorksCollection, ours: Record<string, string[]
     .map(([qid, fold]) => ({
       externalId: qid,
       name: nameOf(qid),
-      reason: `folded into ${nameOf(fold.into)} — ${fold.why}, ${fold.metres} m away`,
+      why: why('folded-into', { into: fold.into, intoLabel: nameOf(fold.into), why: fold.kind, metres: fold.metres }),
     }));
 }

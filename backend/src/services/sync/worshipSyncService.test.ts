@@ -355,14 +355,14 @@ describe('what the worship run writes', () => {
     const context: SyncRunContext = {
       dryRun: false, syncLogId: 51, onLocationsChanged: vi.fn(), withdrawalSkippedReason: null,
     };
-    const note = 'Admitted for Mary, Untier of Knots, below the sitelinks line. Can a visitor see it there now?';
+    const why = { code: 'held-work' as const, evidence: { item: 'Q100003', label: 'Mary, Untier of Knots', views: 120_000, burst: false } };
 
-    await (await afterFetch()).processItem(place({ readershipNote: note }), progress(), context);
+    await (await afterFetch()).processItem(place({ admissionWhy: why }), progress(), context);
 
-    // On the run's membership (`kindFacts.ts`, ADR-0153): a place Archaeology
-    // also holds keeps Archaeology's question on Archaeology's (ADR-0056).
-    const { metadata } = mockedUpsert.mock.calls[0][0];
-    expect(metadata.admissionNote).toBe(note);
+    // On the run's membership (ADR-0153): a place Archaeology also holds keeps
+    // Archaeology's question on Archaeology's (ADR-0056).
+    const { admissionWhy, metadata } = mockedUpsert.mock.calls[0][0];
+    expect(admissionWhy).toEqual(why);
     expect(metadata).not.toHaveProperty('worshipReadershipNote');
   });
 

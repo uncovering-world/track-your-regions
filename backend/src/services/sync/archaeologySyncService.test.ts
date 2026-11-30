@@ -191,7 +191,7 @@ function museum(overrides: Partial<CollectedArchaeologyMuseum> = {}): CollectedA
     categories: ['Archaeological museums in London'],
     nature: 'archaeological',
     natureWhy: 'category: Archaeological museums in London',
-    admissionNote: null,
+    admissionWhy: null,
     treasures: [rosetta()],
     ...overrides,
   };
@@ -762,7 +762,6 @@ describe('what the archaeology run writes', () => {
     });
     expect(params.metadata).toMatchObject({
       wikidataQid: BRITISH_MUSEUM,
-      admissionNote: null,
       sitelinksCount: 93,
       website: 'https://www.britishmuseum.org/',
       wikipediaUrl: 'https://en.wikipedia.org/wiki/British_Museum',
@@ -838,20 +837,19 @@ describe('what the archaeology run writes', () => {
 
   it('carries a held museum\'s question to its card', async () => {
     wrote();
-    const note = 'an antiquities department (category: Egyptological collections in Russia); '
-      + 'is the exposition substantially archaeology?';
+    const why = { code: 'antiquities-department' as const, evidence: { artMuseum: null, why: 'category: Egyptological collections in Russia' } };
 
     await (await afterFetch()).processItem(museum({
       qid: HERMITAGE,
       label: 'State Hermitage Museum',
       nature: 'department',
       natureWhy: 'category: Egyptological collections in Russia',
-      admissionNote: note,
+      admissionWhy: why,
     }), progress(), writing());
 
-    // A department arrives held rather than refused, and the sentence the rule
+    // A department arrives held rather than refused, and the code the rule
     // wrote is the question a curator answers (ADR-0058 decision 2).
-    expect(mockedUpsert.mock.calls[0][0].metadata.admissionNote).toBe(note);
+    expect(mockedUpsert.mock.calls[0][0].admissionWhy).toEqual(why);
     expect(mockedUpsert.mock.calls[0][0].ruleReads.archaeologyNature).toBe('department');
   });
 

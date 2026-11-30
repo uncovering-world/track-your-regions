@@ -84,7 +84,7 @@ describe('orchestrateSync changeset recording', () => {
       fetchItems: vi.fn().mockResolvedValue({
         items: [{ id: '1', name: 'Item 1' }],
         fetchedCount: 2,
-        filtered: [{ externalId: 'Q1459037', name: 'Royal Collection', reason: 'not a place' }],
+        filtered: [{ externalId: 'Q1459037', name: 'Royal Collection', why: { code: 'not-a-place-to-visit', evidence: {} } }],
       }),
     });
 
@@ -103,7 +103,7 @@ describe('orchestrateSync changeset recording', () => {
       fetchItems: vi.fn().mockResolvedValue({
         items: [],
         fetchedCount: 1,
-        filtered: [{ externalId: 'Q1459037', name: 'Royal Collection', reason: 'not a place' }],
+        filtered: [{ externalId: 'Q1459037', name: 'Royal Collection', why: { code: 'not-a-place-to-visit', evidence: {} } }],
       }),
     });
 
@@ -125,7 +125,7 @@ describe('orchestrateSync changeset recording', () => {
       fetchItems: vi.fn().mockResolvedValue({
         items: [],
         fetchedCount: 1,
-        filtered: [{ externalId: 'Q6373', name: 'British Museum', reason: 'not an art museum' }],
+        filtered: [{ externalId: 'Q6373', name: 'British Museum', why: { code: 'not-a-museum-class', evidence: {} } }],
       }),
     });
 
@@ -133,7 +133,7 @@ describe('orchestrateSync changeset recording', () => {
 
     expect(markRefused).toHaveBeenCalledWith(
       TEST_SOURCE_ID,
-      [{ externalId: 'Q6373', name: 'British Museum', reason: 'not an art museum' }],
+      [{ externalId: 'Q6373', name: 'British Museum', why: { code: 'not-a-museum-class', evidence: {} } }],
       false,
       // The run, named on the change it logs (#2650).
       42,
@@ -148,7 +148,7 @@ describe('orchestrateSync changeset recording', () => {
       fetchItems: vi.fn().mockResolvedValue({
         items: [],
         fetchedCount: 1,
-        filtered: [{ externalId: 'Q6373', name: 'British Museum', reason: 'not an art museum' }],
+        filtered: [{ externalId: 'Q6373', name: 'British Museum', why: { code: 'not-a-museum-class', evidence: {} } }],
       }),
     });
 
@@ -186,7 +186,7 @@ describe('orchestrateSync changeset recording', () => {
       fetchItems: vi.fn().mockResolvedValue({
         items: [{ id: '1', name: 'Item 1' }],
         fetchedCount: 1,
-        filtered: [{ externalId: '1', name: 'Item 1', reason: 'folded' }],
+        filtered: [{ externalId: '1', name: 'Item 1', why: { code: 'folded-into', evidence: { into: 'Q2' } } }],
       }),
     }), 1);
 
@@ -199,7 +199,7 @@ describe('orchestrateSync changeset recording', () => {
     await orchestrateSync(makeConfig({ recomputesMembership: true }), 1);
 
     expect(markNotAdmitted).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, ['1', '2'], expect.any(String), false, 42, undefined,
+      TEST_SOURCE_ID, ['1', '2'], { code: 'not-in-run', evidence: {} }, false, 42, undefined,
     );
   });
 
@@ -288,7 +288,7 @@ describe('orchestrateSync changeset recording', () => {
     }), 1);
 
     expect(flagMissingExperiences).toHaveBeenCalledWith(TEST_SOURCE_ID, 42, false, ['1', '2', 'Q9']);
-    expect(markNotAdmitted).toHaveBeenCalledWith(TEST_SOURCE_ID, ['1', '2', 'Q9'], expect.any(String), false, 42, undefined);
+    expect(markNotAdmitted).toHaveBeenCalledWith(TEST_SOURCE_ID, ['1', '2', 'Q9'], { code: 'not-in-run', evidence: {} }, false, 42, undefined);
     expect(restoreAdmission).toHaveBeenCalledWith(TEST_SOURCE_ID, ['1', '2'], false);
   });
 
@@ -303,7 +303,7 @@ describe('orchestrateSync changeset recording', () => {
       }),
     }), 1);
 
-    expect(markNotAdmitted).toHaveBeenCalledWith(TEST_SOURCE_ID, ['1', '2'], expect.any(String), false, 42, 'surroundings');
+    expect(markNotAdmitted).toHaveBeenCalledWith(TEST_SOURCE_ID, ['1', '2'], { code: 'not-in-run', evidence: {} }, false, 42, 'surroundings');
     // And the floor's denominator leaves the tier out, so a surroundings-tier majority cannot skip the world tier's sweep.
     expect(countAdmitted).toHaveBeenCalledWith(TEST_SOURCE_ID, 'surroundings');
   });
@@ -313,7 +313,7 @@ describe('orchestrateSync changeset recording', () => {
     // row, and the pin's view is no view at all: nothing refused it, so nothing is asked again.
     vi.mocked(pinnedRows).mockResolvedValueOnce([{
       id: 9, externalId: 'Q9', name: 'Hirano Shrine', membershipId: 90,
-      answer: 'admitted', answeredVerdict: 'admitted', answeredReason: null, question: null, tier: 'surroundings',
+      answer: 'admitted', answeredVerdict: 'admitted', answeredWhy: null, question: null, tier: 'surroundings',
     }]);
     await orchestrateSync(makeConfig({
       recomputesMembership: true,
@@ -332,7 +332,7 @@ describe('orchestrateSync changeset recording', () => {
     // name"; a row the run could not read was not decided.
     vi.mocked(pinnedRows).mockResolvedValueOnce([{
       id: 9, externalId: 'Q9', name: 'A dig newer than the dump', membershipId: 90,
-      answer: 'admitted', answeredVerdict: 'admitted', answeredReason: null, question: null,
+      answer: 'admitted', answeredVerdict: 'admitted', answeredWhy: null, question: null,
     }]);
     await orchestrateSync(makeConfig({
       recomputesMembership: true,

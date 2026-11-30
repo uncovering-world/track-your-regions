@@ -15,6 +15,7 @@
  * nothing of it.
  */
 
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { latestStructure } from '../../dumps/wikipedia/structureTables.js';
 import { heldByOtherSources } from '../admission.js';
 import { admittedCategories } from '../ruleReads.js';
@@ -129,8 +130,7 @@ export function filedAsMonument(qid: string, classes: readonly string[], reading
   };
 }
 
-/** The note a curator reads on an arrival the category brought: which categories file it. */
-export function categoryNote(filed: FiledAsMonument): string {
-  const named = filed.categories.length ? filed.categories.map((title) => `"${title}"`).join(', ') : 'a monuments category';
-  return `Named by English Wikipedia's ${named}; no class of Wikidata names it a monument or memorial.`;
+/** What an arrival the category brought carries for the curator: which English Wikipedia categories file it (none read: an empty list). */
+export function categoryWhy(filed: FiledAsMonument): AdmissionWhy {
+  return why('named-by-category', { category: filed.categories });
 }

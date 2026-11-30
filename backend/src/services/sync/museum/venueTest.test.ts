@@ -1,3 +1,4 @@
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { describe, it, expect } from 'vitest';
 import { venueVerdict, museumRule, type VenueFacts, type VenueRule } from './venueTest.js';
 
@@ -18,7 +19,7 @@ describe('venueVerdict', () => {
     // the old "resolve only when coordinates are missing" rule never touched it.
     const v = venueVerdict(facts({ classes: ['Q7328910', 'Q11681271'] }), museumRule(MUSEUM_CLASSES));
     expect(v.pass).toBe(false);
-    expect((v as { reason: string }).reason).toContain('curatorial department');
+    expect((v as { why: AdmissionWhy }).why).toEqual(why('kill-list', { labels: ['art collection', 'curatorial department of the Louvre'] }));
   });
 
   it('reads no end of the venue: Bamberg Cathedral, dissolved in 1081 by its item, is a venue', () => {
@@ -35,7 +36,7 @@ describe('venueVerdict', () => {
   it('rejects an entity with no coordinates of its own', () => {
     const v = venueVerdict(facts({ lat: null, lon: null }), museumRule(MUSEUM_CLASSES));
     expect(v.pass).toBe(false);
-    expect((v as { reason: string }).reason).toContain('coordinates');
+    expect((v as { why: AdmissionWhy }).why).toEqual(why('no-coordinate'));
   });
 
   it('treats a coordinate of zero as a position, not an absence', () => {
@@ -45,7 +46,7 @@ describe('venueVerdict', () => {
   it('rejects an entity with no museum class at all', () => {
     const v = venueVerdict(facts({ classes: ['Q515'] }), museumRule(MUSEUM_CLASSES)); // city
     expect(v.pass).toBe(false);
-    expect((v as { reason: string }).reason).toContain('not a museum class');
+    expect((v as { why: AdmissionWhy }).why).toEqual(why('not-a-museum-class', { noun: 'museum' }));
   });
 
   it('admits a museum class mixed with unrelated classes', () => {
@@ -62,21 +63,21 @@ describe('venueVerdict', () => {
     // proposed building (Q811683, a kill class). Kill-list should take precedence.
     const v = venueVerdict(facts({ classes: ['Q207694', 'Q811683'] }), museumRule(MUSEUM_CLASSES));
     expect(v.pass).toBe(false);
-    expect((v as { reason: string }).reason).toContain('proposed building');
+    expect((v as { why: AdmissionWhy }).why).toEqual(why('kill-list', { labels: ['proposed building or structure'] }));
   });
 
   it('rejects an entity with only latitude, missing longitude', () => {
     // Regression: coordinates check must require *both* lat and lon, not just one.
     const v = venueVerdict(facts({ lat: 48.8, lon: null }), museumRule(MUSEUM_CLASSES));
     expect(v.pass).toBe(false);
-    expect((v as { reason: string }).reason).toContain('coordinates');
+    expect((v as { why: AdmissionWhy }).why).toEqual(why('no-coordinate'));
   });
 
   it('rejects a site class with no art class present', () => {
     // A villa typed museum and nothing that says the villa is the museum.
     const v = venueVerdict(facts({ classes: ['Q33506', 'Q3950'] }), museumRule(MUSEUM_CLASSES));
     expect(v.pass).toBe(false);
-    expect((v as { reason: string }).reason).toContain('villa');
+    expect((v as { why: AdmissionWhy }).why).toEqual(why('site-not-venue', { classes: ['villa'] }));
   });
 
   it('admits a villa Wikidata types the museum of its own building (#1614)', () => {
@@ -91,13 +92,13 @@ describe('venueVerdict', () => {
   it('still vetoes a church typed museum alone, and the grounds of a dig whatever museum it is', () => {
     // Antwerp Cathedral: church building; Catholic cathedral; museum
     const cathedral = venueVerdict(facts({ classes: ['Q16970', 'Q56242215', 'Q33506'] }), HOUSE_RULE);
-    expect(cathedral).toEqual({ pass: false, reason: 'site, not a venue: church building; Catholic cathedral' });
+    expect(cathedral).toEqual({ pass: false, why: why('site-not-venue', { classes: ['church building', 'Catholic cathedral'] }) });
     // The Blue Grotto: sea cave; archaeological park; historic house museum
     const grotto = venueVerdict(facts({ classes: ['Q3363945', 'Q2087181'] }), HOUSE_RULE);
-    expect(grotto).toEqual({ pass: false, reason: 'site, not a venue: archaeological park' });
+    expect(grotto).toEqual({ pass: false, why: why('site-not-venue', { classes: ['archaeological park'] }) });
     // Santa Maria Novella (Q51175): minor basilica; museum; religious museum. Places of worship shows it.
     const basilica = venueVerdict(facts({ classes: ['Q120560', 'Q33506', 'Q92755865'] }), HOUSE_RULE);
-    expect(basilica).toEqual({ pass: false, reason: 'site, not a venue: minor basilica' });
+    expect(basilica).toEqual({ pass: false, why: why('site-not-venue', { classes: ['minor basilica'] }) });
   });
 
   it('does not veto a site class when an art class is also present', () => {
@@ -122,7 +123,7 @@ describe('venueVerdict with a rule', () => {
   it('the museum rule still vetoes a church building without an art class', () => {
     const v = venueVerdict(facts({ classes: ['Q33506', 'Q16970'] }), museumRule(MUSEUM_CLASSES));
     expect(v.pass).toBe(false);
-    expect((v as { reason: string }).reason).toBe('site, not a venue: church building');
+    expect((v as { why: AdmissionWhy }).why).toEqual(why('site-not-venue', { classes: ['church building'] }));
   });
 
   it('a worship rule admits the same church building', () => {
@@ -131,7 +132,7 @@ describe('venueVerdict with a rule', () => {
 
   it('names the rule\'s noun when no class matches', () => {
     const v = venueVerdict(facts({ classes: ['Q999'] }), WORSHIP_RULE);
-    expect((v as { reason: string }).reason).toBe('not a place of worship class');
+    expect((v as { why: AdmissionWhy }).why).toEqual(why('not-a-museum-class', { noun: 'place of worship' }));
   });
 });
 
@@ -146,20 +147,20 @@ describe('venueVerdict — a holding that is also a museum (#1617)', () => {
   it('still refuses a holding with no museum class, no coordinates, or several houses', () => {
     // The Crozat Collection: an art collection and nothing else.
     expect(venueVerdict(facts({ classes: ['Q7328910'] }), museumRule(MUSEUM_CLASSES)))
-      .toEqual({ pass: false, reason: 'kill-list: art collection — a holding, not a place' });
+      .toEqual({ pass: false, why: why('kill-list', { labels: ['art collection'] }) });
     // A museum-typed collection with no coordinates of its own.
     expect(venueVerdict(facts({ classes: ['Q207694', 'Q7328910'], lat: null, lon: null }), museumRule(MUSEUM_CLASSES)))
-      .toEqual({ pass: false, reason: 'kill-list: art collection — a holding, not a place' });
+      .toEqual({ pass: false, why: why('kill-list', { labels: ['art collection'] }) });
     // The Bavarian State Painting Collections: an art museum by class, twenty houses apart.
     expect(venueVerdict(facts({ classes: ['Q207694', 'Q7328910'], housesApart: true }), museumRule(MUSEUM_CLASSES)))
-      .toEqual({ pass: false, reason: 'kill-list: art collection — a holding, not a place' });
+      .toEqual({ pass: false, why: why('kill-list', { labels: ['art collection'] }) });
   });
 
   it('refuses a museum network whatever else it carries: the house it stands for is the resolver\'s', () => {
     // The Museo Soumaya: museum network, three houses, coordinates on Plaza Carso.
     expect(venueVerdict(facts({ classes: ['Q88667167'], housesApart: true }), museumRule(MUSEUM_CLASSES)))
-      .toEqual({ pass: false, reason: 'kill-list: museum network — an umbrella, not a visit' });
+      .toEqual({ pass: false, why: why('kill-list', { labels: ['museum network'] }) });
     expect(venueVerdict(facts({ classes: ['Q88667167', 'Q207694'], housesApart: false }), museumRule(MUSEUM_CLASSES)))
-      .toEqual({ pass: false, reason: 'kill-list: museum network — an umbrella, not a visit' });
+      .toEqual({ pass: false, why: why('kill-list', { labels: ['museum network'] }) });
   });
 });

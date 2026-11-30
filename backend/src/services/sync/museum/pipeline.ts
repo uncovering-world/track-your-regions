@@ -14,6 +14,7 @@
  * admitted venue is worth a visit, and the wiring that composes the two halves.
  */
 
+import { why } from '@tyr/shared/admission';
 import { selectTier1, ICONIC_SITELINKS, ICONIC_RELEASE, type Tier1Result } from './tier1.js';
 import { diffPlacements, type PlacementDiff } from './placementDiff.js';
 import { artVerdict, isSculptural, EDITORIAL_OUT } from './artTest.js';
@@ -31,13 +32,13 @@ import {
   type WorksCollectorOptions,
 } from './worksCollector.js';
 import type { SharedWorks } from './worksGather.js';
-import { holdingReason, keptElsewhere, readVenueSide, refusedHoldingReason, type HandOver } from './venueSide.js';
+import { holdingWhy, keptElsewhere, readVenueSide, refusedHoldingWhy, type HandOver } from './venueSide.js';
 import { fetchMuseumClasses, type PoolWork, type RawStatement } from './queries.js';
 import type { ClosureOptions } from '../classClosure.js';
 import type { QueryRunner, SparqlFn } from '../wikidataQueries.js';
 import type { FilteredEntity } from '../syncContract.js';
 import type { CollectedMuseum } from '../types.js';
-import { admittingWork, doorNote, readContent, type DoorWork, type ReadershipDoor } from '../readershipDoor.js';
+import { admittingWork, doorWhy, readContent, type DoorWork, type ReadershipDoor } from '../readershipDoor.js';
 import type { ArticleHoldingsReader } from './articleHoldings.js';
 
 const LOG_PREFIX = '[Museum Sync]';
@@ -139,7 +140,7 @@ function applyArtTest(
     const name = graph.details.get(venue)?.label ?? venue;
     const editorial = EDITORIAL_OUT[venue];
     if (editorial) {
-      rejected.push({ externalId: venue, name, reason: `editorial exclusion: ${editorial}` });
+      rejected.push({ externalId: venue, name, why: why('editorial', { note: editorial }) });
       continue;
     }
     const classes = graph.facts(venue)?.classes ?? [];
@@ -148,7 +149,7 @@ function applyArtTest(
     if (verdict.art) {
       admitted.add(venue);
     } else {
-      rejected.push({ externalId: venue, name, reason: `not an art museum — ${verdict.why}` });
+      rejected.push({ externalId: venue, name, why: verdict.why });
     }
   }
 
@@ -183,7 +184,7 @@ function buildItems(
       qid: venue,
       label: row.label,
       admittedFor: admitting ? { qid: admitting.work.qid, label: admitting.work.label } : undefined,
-      ...(admitting?.read && door ? { readershipNote: doorNote(admitting.work.label, admitting.read, door) } : {}),
+      ...(admitting?.read && door ? { admissionWhy: doorWhy(admitting.work, admitting.read) } : {}),
       artworks: works.map((work) => readContent(work, door)),
       details: {
         museumQid: venue,
@@ -233,7 +234,7 @@ function nameFiltered(
       filtered.set(statement.venue, {
         externalId: statement.venue,
         name: nameOf(statement.venue),
-        reason: `${found.unresolved} — named by ${work.label} (${work.sitelinks} Wikipedia editions)`,
+        why: { code: found.unresolved.code, evidence: { ...found.unresolved.evidence, namedBy: work.label, namedByEditions: work.sitelinks } },
       });
     }
   }
@@ -243,7 +244,7 @@ function nameFiltered(
     filtered.set(qid, {
       externalId: qid,
       name: nameOf(qid),
-      reason: `folded into ${nameOf(fold.into)} — ${fold.why}, ${fold.metres} m away`,
+      why: why('folded-into', { into: fold.into, intoLabel: nameOf(fold.into), why: fold.kind, metres: fold.metres }),
     });
   }
   return [...filtered.values()];
@@ -305,12 +306,11 @@ function unseenLosses(
     const named = works
       .map((qid) => pool.get(qid))
       .filter((work): work is PoolWork => !!work)
-      .sort((a, b) => b.sitelinks - a.sitelinks)
-      .map((work) => `${work.label} (${unseen[work.qid].reason})`);
+      .sort((a, b) => b.sitelinks - a.sitelinks);
     losses.push({
       externalId: venue,
       name: graph.details.get(venue)?.label ?? venue,
-      reason: `its famous works cannot be seen — ${named.join(', ')}`,
+      why: why('works-unseen', { works: named.map((work) => work.label), unseen: named.map((work) => unseen[work.qid].reason) }),
     });
   }
   return losses;
@@ -459,9 +459,9 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
   const elsewhere = keptElsewhere(side, current).map((refusal) => ({
     externalId: refusal.qid,
     name: refusal.label,
-    reason: holdingReason(refusal, unseen[refusal.qid]
-      ? `nobody can see it: ${unseen[refusal.qid].reason}`
-      : 'its own statements place it at no admitted museum', nameOf),
+    why: holdingWhy(refusal, unseen[refusal.qid]
+      ? why('works-unseen', { works: [refusal.label], unseen: [unseen[refusal.qid].reason] })
+      : why('placed-at-no-venue', { holder: 'museum' }), nameOf),
   }));
   // A row this run admits is never also a refusal, whichever question refused
   // it — the rule every kind's `filtered` already keeps, kept here too for an
@@ -470,7 +470,7 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
     ...side.reported.map((refusal) => ({
       externalId: refusal.qid,
       name: refusal.label,
-      reason: refusedHoldingReason(refusal, MUSEUM_NOUN, nameOf),
+      why: refusedHoldingWhy(refusal, MUSEUM_NOUN, nameOf),
     })),
     ...elsewhere,
   ].filter((entry) => !admitted.has(entry.externalId));
