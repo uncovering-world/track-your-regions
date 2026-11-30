@@ -20,7 +20,7 @@
  */
 
 import type { AdmissionWhy } from '@tyr/shared/admission';
-import type { FilteredEntity } from '../syncContract.js';
+import { nameOnce, refusedWords, type FilteredEntity } from '../syncContract.js';
 import type { WikidataLandmark } from '../types.js';
 import type { SparqlFn } from '../wikidataQueries.js';
 import type { PoolEntity } from '../publicArt/queries.js';
@@ -155,7 +155,8 @@ const none = <T>(): SurroundingsArrivals<T> => ({ items: [], filtered: [] });
  * admitted row once, and no row both admitted and refused. A row the world
  * classifier refused that the surroundings tier admits is admitted (its refusal
  * dropped), and a refusal both tiers name is listed once — the world's, which
- * a candidate in the pool already carries — so the run never refuses and
+ * a candidate in the pool already carries, unless it only stands and the
+ * surroundings tier's is news (`nameOnce`) — so the run never refuses and
  * readmits the same place in one pass.
  *
  * A tier the run did not read leaves its memberships as they stand (ADR-0175
@@ -169,9 +170,11 @@ export function mergeSurroundings<T>(
 ): void {
   const admitted = new Set(surroundings.items.map(idOf));
   const unread = surroundings.skipped ? held : new Set<string>();
-  const kept = filtered.filter((entity) => !admitted.has(entity.externalId) && !unread.has(entity.externalId));
-  const refused = new Set(kept.map((entity) => entity.externalId));
-  filtered.splice(0, filtered.length, ...kept, ...surroundings.filtered.filter((entity) => !refused.has(entity.externalId)));
+  const named = new Map<string, FilteredEntity>();
+  for (const entity of [...filtered, ...surroundings.filtered]) {
+    if (!admitted.has(entity.externalId) && !unread.has(entity.externalId)) nameOnce(named, entity);
+  }
+  filtered.splice(0, filtered.length, ...named.values());
   items.push(...surroundings.items);
 }
 
@@ -260,7 +263,6 @@ function guidesClause(pool: SurroundingsPool, venues: boolean): string {
   return guides + unreadVenues;
 }
 
-/** The candidates of the kind's classes, and the items it measures beside them, the cut admits, with the notes they clear it by. */
 /**
  * The cut's reason with what the kind's rule read beside it: the rule's evidence
  * joins the cut's under the cut's code, so a place a category named and the cut
@@ -273,6 +275,43 @@ export function withRulesWhy(cut: AdmissionWhy | null, rule: AdmissionWhy | unde
   return { code: cut.code, evidence: { ...rule.evidence, ...cut.evidence } };
 }
 
+const NO_SURROUNDINGS = { groupSize: 0, topEditions: [], topGuideEditions: [], topReaders: [] };
+
+/**
+ * Where the cut's verdict leaves a row: in, out, or neither. A row with no
+ * surroundings read and not held (one the source refused) is judged as a
+ * newcomer, who without surroundings is no candidate: it never enters by them
+ * — the venues around it, say — and is named only where the cut refuses it.
+ */
+function standingOf(verdict: { in: boolean }, read: boolean): 'in' | 'out' | 'neither' {
+  if (!verdict.in) return 'out';
+  return read ? 'in' : 'neither';
+}
+
+/**
+ * Where the cut leaves one row of the kind's classes, and whether it counts as
+ * a candidate; null for a row with no surroundings read that the tier neither
+ * holds nor holds refused. A row this tier holds, admitted or refused, that has
+ * no surroundings any more (under the cut's languages, under the readers a held
+ * place stays at, or of no type where types decide) still meets the cut, so it
+ * falls with the cut's reason rather than the sweep's generic one.
+ */
+function judgedRow<Trees>(
+  surroundings: SurroundingsKind<Trees, unknown>, trees: Trees, row: SurroundingsPoolRow, pool: SurroundingsPool,
+  cut: SurroundingsCut, holds: { held: boolean; refused: boolean }, memory?: WorldMemory,
+): { standing: 'in' | 'out' | 'neither'; why: AdmissionWhy; counted: boolean } | null {
+  const key = surroundingsGroupKey(surroundings, trees, row.classes, cut);
+  const read = key === null ? undefined : pool.around.get(key)?.get(row.qid);
+  const near = read ?? (holds.held || holds.refused ? NO_SURROUNDINGS : undefined);
+  if (!near) return null;
+  const signals = candidateOf(row, pool, holds.held, memory);
+  const { candidate, around } = surroundings.venues ? withVenues(row.qid, signals, near, pool, holds.held, memory) : { candidate: signals, around: near };
+  const verdict = surroundingsVerdict(candidate, around, cut, holds.held);
+  const counted = read !== undefined || holds.held;
+  return { standing: standingOf(verdict, counted), why: verdict.why, counted };
+}
+
+/** The candidates of the kind's classes, and the items it measures beside them, the cut admits, with the notes they clear it by. */
 function survivorsOf<Trees>(
   surroundings: SurroundingsKind<Trees, unknown>, trees: Trees, worldAdmitted: ReadonlySet<string>, pool: SurroundingsPool,
   held: ReadonlySet<string>, cut: SurroundingsCut, memory?: WorldMemory, named: ReadonlySet<string> = new Set(),
@@ -281,25 +320,19 @@ function survivorsOf<Trees>(
   const survivors: string[] = [];
   const notes = new Map<string, AdmissionWhy>();
   const fell = new Map<string, AdmissionWhy>();
+  // What the source holds refused in this tier is judged as a newcomer, and named
+  // when it stays out, so its refusal carries this run's reason (#2650).
+  const refused = memory?.refused?.surroundings ?? new Set<string>();
   let candidates = 0;
   for (const row of pool.rows.values()) {
     if (worldAdmitted.has(row.qid) || !(row.classes.some((c) => classes.has(c)) || named.has(row.qid))) continue;
-    const key = surroundingsGroupKey(surroundings, trees, row.classes, cut);
-    // A row this tier held that has no surroundings any more (under the cut's
-    // languages, under the readers a held place stays at, or of no type where
-    // types decide) still meets the cut, so it
-    // falls with the cut's reason rather than the sweep's generic one.
-    const near = (key === null ? undefined : pool.around.get(key)?.get(row.qid))
-      ?? (held.has(row.qid) ? { groupSize: 0, topEditions: [], topGuideEditions: [], topReaders: [] } : undefined);
-    if (!near) continue;
-    candidates += 1;
-    const signals = candidateOf(row, pool, held.has(row.qid), memory);
-    const { candidate, around } = surroundings.venues ? withVenues(row.qid, signals, near, pool, held.has(row.qid), memory) : { candidate: signals, around: near };
-    const verdict = surroundingsVerdict(candidate, around, cut, held.has(row.qid));
-    if (verdict.in) { survivors.push(row.qid); notes.set(row.qid, verdict.why); }
-    // A row this tier admitted before that no longer clears the cut falls with
-    // the cut's own reason, rather than the sweep's generic one.
-    else if (held.has(row.qid)) fell.set(row.qid, verdict.why);
+    const holds = { held: held.has(row.qid), refused: refused.has(row.qid) };
+    const judged = judgedRow(surroundings, trees, row, pool, cut, holds, memory);
+    if (!judged) continue;
+    if (judged.counted) candidates += 1;
+    if (judged.standing === 'in') { survivors.push(row.qid); notes.set(row.qid, judged.why); }
+    // Out with the cut's own reason, rather than the sweep's generic one.
+    else if (judged.standing === 'out' && (holds.held || holds.refused)) fell.set(row.qid, judged.why);
   }
   return { survivors, notes, fell, candidates };
 }
@@ -331,6 +364,11 @@ async function guidedOnly<P extends { qid: string; entity: PoolEntity; verdict: 
     else kept.push(place);
   }
   return { kept, refused };
+}
+
+/** The refusal of a place out of the cut: one this tier admitted falls, one it held refused stays so, no change for the changeset (#2650). */
+function fellRefusal(qid: string, name: string, why: AdmissionWhy, admitted: boolean): FilteredEntity {
+  return admitted ? { externalId: qid, name, why } : { externalId: qid, name, why, standing: true };
 }
 
 /**
@@ -379,7 +417,7 @@ export async function surroundingsArrivals<Trees, Context, T>(
   );
   console.log(`${logPrefix} Surroundings tier: ${candidates.toLocaleString('en')} candidates of the kind's classes at ${yearly.minLanguages}+ editions `
     + `and ${(yearly.stayReadersShare * yearly.minReaders).toLocaleString('en')}+ readers (a floor of ${yearly.minReaders.toLocaleString('en')} this year), `
-    + `${survivors.length.toLocaleString('en')} clear the cut within ${yearly.radiusKm} km, ${fell.size} it held fell${guidesClause(pool, surroundings.venues === true)}`);
+    + `${survivors.length.toLocaleString('en')} clear the cut within ${yearly.radiusKm} km, ${[...fell.keys()].filter((qid) => held.has(qid)).length} it held fell${guidesClause(pool, surroundings.venues === true)}`);
   if (!survivors.length && !fell.size) return none<T>();
 
   // The survivors asked about by id, with everything the kind's rule reads of a
@@ -411,9 +449,7 @@ export async function surroundingsArrivals<Trees, Context, T>(
   const { kept, refused } = await guidedOnly(passed, pool, held, yearly, memory);
   filtered.push(...refused);
   for (const { qid, entity, verdict } of kept) items.push(build(entity, share.facts.get(qid)?.classes ?? [], verdict, notes.get(qid) ?? null));
-  for (const [qid, why] of fell) {
-    filtered.push({ externalId: qid, name: share.pool.get(qid)?.label ?? qid, why });
-  }
-  console.log(`${logPrefix} Surroundings tier: ${items.length} admitted by the kind's rule, ${filtered.length} refused`);
+  for (const [qid, why] of fell) filtered.push(fellRefusal(qid, share.pool.get(qid)?.label ?? qid, why, held.has(qid)));
+  console.log(`${logPrefix} Surroundings tier: ${items.length} admitted by the kind's rule, ${refusedWords(filtered)}`);
   return { items, filtered };
 }

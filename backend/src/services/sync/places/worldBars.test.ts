@@ -107,6 +107,21 @@ describe('worldStanding', () => {
     expect(worldStanding(VILLAGE, read({ Q100: 400 }), WORSHIP, true)).toEqual({ fell: belowWorldBars(VILLAGE, read({ Q100: 400 })) });
   });
 
+  it('names a place the source holds refused under the bars to enter, with its figures, as a refusal that stands (#2650)', () => {
+    // A church in 13 editions the source refused: 0.8 of the bar would keep a held one, so the bars to enter decide.
+    const church = { qid: 'Q9870101', editions: 13 };
+    const memory: WorldMemory = { bars: null, readers: new Map(), guided: new Map(), refused: { world: new Set([church.qid]), surroundings: new Set() } };
+    const refused: WorldRead = { ...read({ Q9870101: 1_000 }), memory };
+    expect(worldStanding(church, refused, WORSHIP, false)).toEqual({ fell: belowWorldBars(church, refused), standing: true });
+    expect(belowWorldBars(church, refused).evidence).toMatchObject({ editions: 13, readers: 1_000, guide: false, atlas: false });
+    // Over a bar to enter it is in again; with no pool read nothing is judged.
+    expect(worldStanding({ ...church, editions: 16 }, refused, WORSHIP, false)).toEqual({ by: 'editions' });
+    expect(worldStanding(church, refused, null, false)).toBe('out');
+    // One the surroundings tier refused is that tier's to name.
+    const theirs: WorldRead = { ...refused, memory: { ...memory, refused: { world: new Set(), surroundings: new Set([church.qid]) } } };
+    expect(worldStanding(church, theirs, WORSHIP, false)).toBe('out');
+  });
+
   it('never drops a held place for what the run could not read', () => {
     // No pool read: nothing enters, the held stay.
     expect(worldStanding(COLOGNE, read({}), null, false)).toBe('out');

@@ -45,14 +45,23 @@ export function inPool(
   return entity.lat !== null && entity.lon !== null && share.admissionPool !== null && share.admissionPool.has(qid);
 }
 
+/** How a refusal is named: as news, or as one that stands (`FilteredEntity.standing`). */
+export type RefusalNaming = Pick<FilteredEntity, 'standing'>;
+
+const STANDS: RefusalNaming = { standing: true };
+
 /**
- * Whether the rule's refusal of a candidate is named on the run: one the kind
- * holds, one the shared pool named at its floor as before the frame, or one a
- * bar would admit. The rest of the pool the rule refuses is its long tail,
- * and naming it would bury the refusals a curator reads.
+ * Whether the rule's refusal of a candidate is named on the run, and how: one
+ * the kind holds, one the shared pool named at its floor as before the frame,
+ * or one a bar would admit, as news; one the source holds refused
+ * (`WorldMemory.refused`) and would not name otherwise, as a refusal that
+ * stands, so its row carries this run's reason (#2650). The rest of the pool
+ * the rule refuses is its long tail, and naming it would bury the refusals a
+ * curator reads. Null where it is not named; spread into the refusal where it is.
  */
-export function namesRefusal(c: WorldCandidate, held: boolean, tier: WorldTier): boolean {
-  return held || c.editions >= POOL_MIN_SITELINKS || tier.reaches(c);
+export function namesRefusal(c: WorldCandidate, held: boolean, tier: WorldTier): RefusalNaming | null {
+  if (held || c.editions >= POOL_MIN_SITELINKS || tier.reaches(c)) return {};
+  return tier.read.memory?.refused?.world.has(c.qid) ? STANDS : null;
 }
 
 /**
@@ -153,13 +162,14 @@ export async function classifyByWorldBars<Trees, Type extends WikidataLandmark['
     const c = candidate(entity);
     const held = admitted.has(entity.qid);
     if (!verdict.pass) {
-      if (namesRefusal(c, held, tier)) filtered.push({ externalId: entity.qid, name: entity.label, why: verdict.why });
+      const naming = namesRefusal(c, held, tier);
+      if (naming) filtered.push({ externalId: entity.qid, name: entity.label, why: verdict.why, ...naming });
       continue;
     }
     const stands = tier.standing(c, held);
     if (stands === 'out') continue;
     if ('fell' in stands) {
-      filtered.push({ externalId: entity.qid, name: entity.label, why: stands.fell, type: verdict.type });
+      filtered.push({ externalId: entity.qid, name: entity.label, why: stands.fell, type: verdict.type, standing: stands.standing });
       continue;
     }
     const note = tier.noteOf(c, stands);

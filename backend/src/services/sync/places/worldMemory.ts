@@ -19,7 +19,9 @@
  *   whose layer keeps no venue keeps those places and no other.
  *
  * Every membership of the source is read, refused ones included: a place the
- * kind refused last time is judged again on what was last read of it.
+ * kind refused last time is judged again on what was last read of it, and
+ * named by the tier that last admitted it, so its refusal carries this run's
+ * reason (`WorldMemory.refused`, #2650).
  */
 
 import type { AdmissionCode, AdmissionEvidence } from '@tyr/shared/admission';
@@ -96,10 +98,17 @@ export async function readWorldMemory(sourceId: number): Promise<WorldMemory> {
   const venued = new Set(reasons.rows
     .filter((r) => standsByVenues({ code: r.admission_code as AdmissionCode, evidence: r.admission_evidence as AdmissionEvidence }))
     .map((r) => r.external_id));
+  // The places the source holds refused, by the tier that last admitted them (#2650).
+  const held = await pool.query<Pick<SourceRecordsRow, 'external_id' | 'tier'>>(
+    `SELECT m.external_id, m.tier FROM ${MEMBERSHIPS} m WHERE m.source_id = $1 AND m.admission = 'refused'`,
+    [sourceId],
+  );
+  const refused = { world: new Set<string>(), surroundings: new Set<string>() };
+  for (const row of held.rows) refused[row.tier === 'surroundings' ? 'surroundings' : 'world'].add(row.external_id);
   const bars = kept
     ? { readers: kept.readers, guidedReaders: kept.guided_readers, year: kept.year, logId: kept.log_id }
     : null;
-  return { bars, readers, guided, venued };
+  return { bars, readers, guided, venued, refused };
 }
 
 /**

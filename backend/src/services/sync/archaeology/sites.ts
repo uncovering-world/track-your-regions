@@ -482,8 +482,10 @@ function settle(
 ): SiteCandidate | SiteRefusal | null {
   const { held, tier } = input;
   const c = candidateOf(entity);
-  const refusal = (why: AdmissionWhy, group: SiteRefusalGroup): SiteRefusal | null =>
-    (namesRefusal(c, held, tier) ? { externalId: entity.qid, name: entity.label, why, group } : null);
+  const refusal = (why: AdmissionWhy, group: SiteRefusalGroup): SiteRefusal | null => {
+    const naming = namesRefusal(c, held, tier);
+    return naming ? { externalId: entity.qid, name: entity.label, why, group, ...naming } : null;
+  };
   if (!verdict.pass) return 'out' in verdict ? null : refusal(verdict.why, verdict.group);
   const at = placementOf(entity);
   if ('why' in at) {
@@ -496,15 +498,14 @@ function settle(
   }
   const stands = tier.standing(c, held);
   if (stands === 'out') return null;
-  if ('fell' in stands) return { externalId: entity.qid, name: entity.label, why: stands.fell, group: 'under-the-bars' };
+  if ('fell' in stands) return { externalId: entity.qid, name: entity.label, why: stands.fell, group: 'under-the-bars', standing: stands.standing };
   return siteCandidateOf(entity, verdict, { ...input, why: tier.noteOf(c, stands) });
 }
 
 /** The refusal of a retyped row (`retypedOf`), where the frame names one. */
 function retypedRefusal(entity: PoolEntity, held: boolean, tier: WorldTier): SiteRefusal | null {
-  return namesRefusal(candidateOf(entity), held, tier)
-    ? { externalId: entity.qid, name: entity.label, why: RETYPED_WHY, group: 'class-or-name' }
-    : null;
+  const naming = namesRefusal(candidateOf(entity), held, tier);
+  return naming ? { externalId: entity.qid, name: entity.label, why: RETYPED_WHY, group: 'class-or-name', ...naming } : null;
 }
 
 /**

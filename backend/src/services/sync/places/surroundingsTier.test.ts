@@ -292,6 +292,16 @@ describe('the surroundings tier over a kind', () => {
       });
     });
 
+    it('never admits by its venues a place the source refused that has no surroundings read, as it admits no newcomer so (#2650)', async () => {
+      const read = withVenues({ counts: new Map([['Q3', 40]]), around: new Map([['Q3', area]]) });
+      const unplaced: SurroundingsPool = { ...read, around: new Map() };
+      const memory = { bars: null, readers: new Map(), guided: new Map(), refused: { world: new Set<string>(), surroundings: new Set(['Q3']) } };
+      const { items, filtered } = await surroundingsReader(lively, ON).arrivals(run, sparql, gathered as never, new Set(['Q1']), unplaced, new Set(), memory);
+      expect(items).toEqual([]);
+      // Neither admitted nor refused by the cut: the sweep says why of it.
+      expect(filtered.map((f) => f.externalId)).not.toContain('Q3');
+    });
+
     it('lets no artery in by the venues along it, however lively', async () => {
       const alongArea = { groupSize: 30, topVenues: [9, 8, 7, 6, 5, 5, 4, 4, 4, 3], along: true };
       const read = withVenues({
@@ -375,6 +385,26 @@ describe('the surroundings tier over a kind', () => {
     });
   });
 
+  it('names a row the source holds refused in this tier with the cut\'s reason, as a refusal that stands (#2650)', async () => {
+    // Q3 (7 editions) and Q6 (1 edition, no surroundings read) were refused before; neither is held, both are named again.
+    const thinned: SurroundingsPool = { ...pool, rows: new Map([...pool.rows, ['Q6', row('Q6', TOWER, 1, 0)]]) };
+    gatherModule.shareOf.mockImplementation((g: unknown, k: { name?: string }) => (g === 'gathered-by-id'
+      ? { trees, pool: new Map([['Q2', entity('Q2', 'Asinelli Tower', 9)], ['Q3', entity('Q3', 'Torre Prendiparte', 7)],
+        ['Q4', entity('Q4', 'A mast', 12)], ['Q6', entity('Q6', 'Torre Scappi', 1)]]),
+        facts: new Map([['Q2', { classes: [TOWER] }], ['Q4', { classes: ['Q5622819'] }]]) }
+      : gathered.shares.get(k as never)));
+    const memory = { bars: null, readers: new Map(), guided: new Map(), refused: { world: new Set<string>(), surroundings: new Set(['Q3', 'Q6']) } };
+    const { filtered } = await surroundingsReader(surroundings, ON).arrivals(run, sparql, gathered as never, new Set(['Q1']), thinned, new Set(), memory);
+    expect(filtered.find((f) => f.externalId === 'Q3')).toEqual({
+      externalId: 'Q3', name: 'Torre Prendiparte', why: { code: 'below-surroundings-cut', evidence: expect.objectContaining({ radius: 150 }) }, standing: true,
+    });
+    expect(filtered.find((f) => f.externalId === 'Q6')).toEqual({
+      externalId: 'Q6', name: 'Torre Scappi', why: { code: 'under-surroundings-editions', evidence: { editions: 1, floor: 2 } }, standing: true,
+    });
+    // What it refuses of the survivors is news, as before: the mast was never held.
+    expect(filtered.find((f) => f.externalId === 'Q4')?.standing).toBeUndefined();
+  });
+
   it('measures what the kind names beside its classes, and hands its rule which survivors those are (#2171)', async () => {
     // Q9, Mount Rushmore as the pool holds it: typed a mountain, named by the kind's entrance.
     const MOUNTAIN = 'Q8502';
@@ -441,6 +471,13 @@ describe('merging the surroundings tier into the run', () => {
     mergeSurroundings(items, filtered, { items: [row('Q2')], filtered: [refusal('Q4', 'not-this-kind'), refusal('Q5', 'below-surroundings-cut')] }, (i) => i.qid);
     expect(items.map((i) => i.qid)).toEqual(['Q1', 'Q2']);
     expect(filtered.map((f) => f.externalId)).toEqual(['Q4', 'Q5']);
+  });
+
+  it('lists a refusal both tiers name as news where the world\'s only stands (#2650)', () => {
+    // Q8 the world bars refused before and name again; the surroundings tier's rule refuses it now, which is a change.
+    const filtered = [{ ...refusal('Q8', 'below-world-bars'), standing: true as const }];
+    mergeSurroundings([row('Q1')], filtered, { items: [], filtered: [refusal('Q8', 'needs-a-guide')] }, (i) => i.qid);
+    expect(filtered).toEqual([refusal('Q8', 'needs-a-guide')]);
   });
 
   it('leaves a row the surroundings tier holds as it stands when the run did not read that tier (ADR-0175 decision 6)', () => {

@@ -130,13 +130,14 @@ export async function classifyPlacesByFame(
     const c = candidateOf(entity);
     const held = admitted.has(entity.qid);
     if (!verdict.pass) {
-      if (namesRefusal(c, held, tier)) filtered.push({ externalId: entity.qid, name: entity.label, why: verdict.why });
+      const naming = namesRefusal(c, held, tier);
+      if (naming) filtered.push({ externalId: entity.qid, name: entity.label, why: verdict.why, ...naming });
       continue;
     }
     const stands = tier.standing(c, held);
     if (stands === 'out') continue;
     if ('fell' in stands) {
-      filtered.push({ externalId: entity.qid, name: entity.label, why: stands.fell });
+      filtered.push({ externalId: entity.qid, name: entity.label, why: stands.fell, standing: stands.standing });
       continue;
     }
     const why = tier.noteOf(c, stands);
