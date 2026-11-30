@@ -60,7 +60,9 @@ vi.mock('./missingDetection.js', () => ({
   countSeenAmongActive: vi.fn().mockResolvedValue(0),
 }));
 
+import { why } from '@tyr/shared/admission';
 import { orchestrateSync } from './syncOrchestrator.js';
+import { markNotAdmitted, markRefused } from './admission.js';
 import { updateSyncLog } from './syncUtils.js';
 import { recordSyncChanges } from './changeRecorder.js';
 import { missingDetectionSkipReason } from './missingDetection.js';
@@ -72,6 +74,25 @@ import {
 describe('orchestrateSync changeset recording', () => {
   beforeEach(resetOrchestratorMocks);
   afterEach(restoreOrchestratorTimers);
+
+  it('writes a refusal that stands with no changeset row, and keeps a new one (#2650)', async () => {
+    // A wayside shrine the source refused before, under the bars again; a church the rule refuses now.
+    const shrine = { externalId: 'Q9870106', name: 'Wayside shrine', why: why('below-world-bars', { editions: 3 }), standing: true as const };
+    const church = { externalId: 'Q9870107', name: 'Village church', why: why('not-this-kind', { class: 'Q16970' }) };
+    const config = makeConfig({
+      recomputesMembership: true,
+      fetchItems: vi.fn().mockResolvedValue({ items: [{ id: '1', name: 'Item 1' }], fetchedCount: 1, filtered: [shrine, church] }),
+    });
+
+    await orchestrateSync(config, 1);
+
+    // Both are written, and the sweep leaves both to their rules.
+    expect(vi.mocked(markRefused)).toHaveBeenCalledWith(config.sourceId, [shrine, church], false, 42);
+    expect(vi.mocked(markNotAdmitted).mock.calls[0][6]).toEqual(['Q9870106', 'Q9870107']);
+    const recorded = (recordSyncChanges as ReturnType<typeof vi.fn>).mock.calls[0][0] as { externalId: string; changeType: string }[];
+    expect(recorded.filter((c) => c.changeType === 'filtered').map((c) => c.externalId)).toEqual(['Q9870107']);
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'success', expect.objectContaining({ filtered: 1 }), undefined);
+  });
 
   it('records what an admitted row holds under an id the run names again only as a refusal that stands (#2650)', async () => {
     // A chapel the source refused before, named again under the bars, that an admitted basilica holds.

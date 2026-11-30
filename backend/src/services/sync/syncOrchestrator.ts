@@ -356,6 +356,7 @@ export async function orchestrateSync<T>(
 
     const sweep = await applyAdmissionSweep(
       config, progress, seenExternalIds, previousAdmittedCount, changes, unread, fetched.spareTier,
+      (filtered ?? []).map((entity) => entity.externalId),
     );
     skipped.admissionSweep = sweep.skipReason;
     if (sweep.skipReason !== null) {
