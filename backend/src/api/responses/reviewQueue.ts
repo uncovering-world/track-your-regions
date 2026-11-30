@@ -524,9 +524,10 @@ export const ReviewQueueItem = z.strictObject({
     + ' through another membership (#1264). Empty where the membership asked about is the whole place. An open refusal'
     + ' carries none, since it is asked only where no other kind offers the place (#1838).',
   ),
-  kept_as_former: z.boolean().optional().describe(
-    'On a kind its source stopped listing (#1264): whether that kind keeps a delisted place, marked former, rather than'
-    + ' letting it go. Absent on every other card.',
+  list_kept_outside: z.boolean().optional().describe(
+    'On a kind its source stopped listing (#1264): whether that kind\'s list is kept outside the catalogue (World Heritage),'
+    + ' so a former ends its listing and the place moves to the section of what is no longer listed, rather than being'
+    + ' taken out of the kind. Absent on every other card.',
   ),
   listing_end_offer: z.strictObject({
     wikidata: z.strictObject({

@@ -5,6 +5,13 @@
  * the Struve Geodetic Arc, and how much of it is left is its count
  * (`wholeProgress`), never a lesser state.
  */
+/**
+ * The first year a visit can be recorded in (ADR-0225 decision 44): a place
+ * that ended before it, as Old St. Peter's Basilica in 1505, takes no tick.
+ * The server answers it as `tickable`, and the web says why the box is gone.
+ */
+export const FIRST_VISIT_YEAR = 1900;
+
 export const VISITED_STATUSES = ['not_visited', 'visited'] as const;
 export type VisitedStatus = typeof VISITED_STATUSES[number];
 

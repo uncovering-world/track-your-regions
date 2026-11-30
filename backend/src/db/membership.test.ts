@@ -13,6 +13,9 @@ import {
   membershipCandidateSql,
   membershipOfferedSql,
   membershipShownSql,
+  membershipListedSql,
+  noLongerSql,
+  listKeptOutsideSql,
   membershipVisibleSql,
   placeAdmittedSql,
   placeOfferedSql,
@@ -36,6 +39,17 @@ describe('the membership-level predicates', () => {
     expect(membershipCandidateSql('x')).toBe(`${membershipAdmittedSql('x')} AND x.stands_today`);
     expect(membershipShownSql('x')).toContain('x.stands_today');
     expect(membershipOfferedSql('x')).not.toContain('stands_today');
+  });
+
+  it('show a membership only while it is listed, and keep in a section only what is gone or delisted from a list kept outside (ADR-0217 d6, d7)', () => {
+    // Liverpool, delisted on 21 July 2021: out of World Heritage Sites' list and count, under "No longer listed".
+    expect(membershipShownSql('x')).toContain(membershipListedSql('x'));
+    expect(membershipListedSql('x')).toBe("x.source_membership = 'present'");
+    const section = collapse(noLongerSql('x'));
+    expect(section).toContain(collapse(membershipOfferedSql('x')));
+    expect(section).toContain("AND (x.gone OR NOT x.source_membership = 'present')");
+    // A membership the kind's own rule stopped listing is in no section (ADR-0224 d1).
+    expect(section).toContain(`AND (x.source_membership = 'present' OR ${listKeptOutsideSql('x')})`);
   });
 
   it('compose the offered one from the two, on the same alias, in a kind', () => {

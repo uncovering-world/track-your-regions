@@ -2,8 +2,7 @@
  * Builds the two statements a region read needs.
  *
  * Its own file because the read has accumulated one conditional per feature —
- * curator scope, descendant rejections, the lifecycle filter, the reader's id
- * for the "New" chip — and it was the branching that grew rather than the work.
+ * curator scope, descendant rejections, the reader's id for the "New" chip — and it was the branching that grew rather than the work.
  * Leaving it inline pushed the controller past the 500-line guideline and its
  * handler past the complexity one; neither number is the point, but both were
  * measuring the same thing.
@@ -11,7 +10,6 @@
 
 import { canCurateExperienceSql } from '../../middleware/auth.js';
 import {
-  experienceShownWithGoneSql,
   lifecycleSelectSql,
   offeredLinkSql,
   offeredLocationSql,
@@ -24,7 +22,7 @@ import {
 // offers, each once, whatever kinds they belong to.
 import { countedPlacesSql } from './experienceCounts.js';
 import {
-  descriptionAdaptedSql, descriptionSourceSql, placeKindsSql, placeOfferedSql, placeShownSql, rowKindJoinSql, rowKindSelectSql,
+  descriptionAdaptedSql, descriptionSourceSql, placeKindsSql, placeShownSql, rowKindJoinSql, rowKindSelectSql,
 } from '../../db/membership.js';
 import { isNewSql, type NewBadgeReaderParam } from './experienceNewBadge.js';
 import { dangerSelectSql } from './experienceDanger.js';
@@ -143,7 +141,7 @@ export function rowColumnsSql(
  * The two statements a region read needs, and their parameters.
  *
  * Extracted because the handler had accumulated one conditional per feature —
- * curator scope, descendant rejections, the lifecycle filter, the reader's id —
+ * curator scope, descendant rejections, the reader's id —
  * and the branching was the part that grew, not the work.
  *
  * Both branches bind `regionId, limit, offset` in that order, and the reader's
@@ -154,14 +152,13 @@ export function buildRegionQueries(opts: {
   regionId: number;
   includeChildren: boolean;
   showRejected: boolean;
-  includeLostRows: boolean;
   limit: number;
   offset: number;
   userId?: number;
   /** Who asks, where the rows say whether the caller may curate each place (#613): an admin may curate every one. */
   curateAs?: 'admin' | 'curator';
 }): { query: string; countQuery: string; params: (number | string)[] } {
-  const { regionId, includeChildren, showRejected, includeLostRows, limit, offset, userId, curateAs } = opts;
+  const { regionId, includeChildren, showRejected, limit, offset, userId, curateAs } = opts;
   // Per row, whether the caller may curate the place itself (#613): the rule
   // the server's own check applies on every write, computed here only so the
   // UI offers nothing a write would refuse. The caller is `$4` in both branches.
@@ -174,49 +171,32 @@ export function buildRegionQueries(opts: {
   const simpleRejectionJoin = `LEFT JOIN experience_rejections rej ON rej.experience_id = e.id AND rej.region_id = $1`;
   const descendantRejectionJoin = `LEFT JOIN experience_rejections rej ON rej.experience_id = e.id AND rej.region_id IN (SELECT id FROM descendant_regions)`;
   const rejectionFilter = showRejected ? '' : ' AND rej.id IS NULL';
-  // `former` is deliberately absent here: it stays in the list, and the card
-  // labels it from the columns selected above.
+  // Today's catalogue: what stands and is listed (ADR-0217 decision 6). What
+  // no longer stands, or a list kept outside the catalogue no longer names, is
+  // in its kind's section, read beside the list (`noLongerSection.ts`), so
+  // neither the list nor its count holds it.
   //
-  // A refusal has no toggle and never gets one. `includeLostRows` exists so a
-  // reader can ask to see what no longer exists (`experienceShownWithGoneSql`); a row its kind's rule
-  // turned down is not something the reader is missing, it is something that
-  // should never have been offered (ADR-0024). The curation queue reads it
-  // through its own query.
+  // A refusal is in no list and no section: a row its kind's rule turned down
+  // is not something the reader is missing, it is something that should never
+  // have been offered (ADR-0024). The curation queue reads it through its own
+  // query.
   //
-  // The unread half has no toggle either, and for a different reason than
-  // refusal's: a region list is a *set*, and the curator relaxation
-  // (ADR-0025) stops at the three by-id reads precisely so a curator's set
-  // matches a reader's — see `maySeeUnreadExperience`. One question of the
-  // memberships, not two (`placeOfferedSql`, #1275): a place is listed where
-  // one membership is both admitted and passed, which is the kind it is
-  // listed under and the pin the map draws — and not crowded out of a crowded
-  // city (`placeShownSql`, ADR-0172).
-  const lifecyclePredicate = includeLostRows
-    ? experienceShownWithGoneSql()
-    : `${placeShownSql()}`;
+  // The unread half is not shown either: a region list is a *set*, and the
+  // curator relaxation (ADR-0025) stops at the three by-id reads precisely so
+  // a curator's set matches a reader's — see `maySeeUnreadExperience`. One
+  // question of the memberships, not two (#1275): a place is listed where one
+  // membership is offered, stands, is listed and is not crowded out of a
+  // crowded city (`placeShownSql`, ADR-0172), which is the kind it is listed
+  // under and the pin the map draws.
+  const lifecyclePredicate = placeShownSql();
   const lifecycleFilter = ` AND ${lifecyclePredicate}`;
-  // The same rule as an expression serves the count: one aggregate answers how
-  // many the list is showing and another how many it is holding back, so the
-  // page can offer the toggle only where there is something behind it.
-  //
-  // Refused rows are excluded here too. This number is an offer to reveal, and
-  // revealing would not bring back a row the other predicate still hides.
-  // Pending rows are excluded for the same reason: showing what is gone would
-  // not un-hide one that is also unread, so it must not be counted as
-  // something the toggle would reveal. Nor is a place whose opening day is
-  // still ahead, or one whose only membership no longer stands in its kind
-  // while the place stands: neither is gone (`experiences.gone`), and the toggle
-  // reveals only what is.
-  const lostHiddenPredicate = `e.gone AND ${placeOfferedSql()}`;
   // What puts an object in this region: a point a reader may see, as its row
   // says (#521, ADR-0197) — `readerRegionMembershipSql` says why a row alone
   // is not enough without that mark. It goes on the WHERE of all four
   // statements (the whole-region count asks it of the place, through
   // `placedInReaderRegionsSql`) rather than into `lifecyclePredicate`:
-  // membership is not a lifecycle question, and a count that carried it in
-  // one FILTER and not the other would offer to reveal rows the list could
-  // never show. A list and the count beside it disagreeing about the set is
-  // the same defect twice.
+  // membership is not a lifecycle question. A list and the count beside it
+  // disagreeing about the set is the same defect twice.
   const membershipFilter = ` AND ${readerRegionMembershipSql()}`;
   // The chip's personal half needs to know who is asking. Anonymous readers
   // bind nothing and fall back to the source's window, which is the whole rule
@@ -280,8 +260,7 @@ export function buildRegionQueries(opts: {
         JOIN descendant_regions dr ON r.parent_region_id = dr.id
       )
       SELECT
-        ${countedPlacesSql('e')} FILTER (WHERE ${lifecyclePredicate})::int AS total,
-        ${countedPlacesSql('e')} FILTER (WHERE ${lostHiddenPredicate})::int AS lost_hidden
+        ${countedPlacesSql('e')} FILTER (WHERE ${lifecyclePredicate})::int AS total
       FROM experiences e
       WHERE ${placedInReaderRegionsSql(regions)}
       ${showRejected ? '' : `AND ${notRejectedInSql(regions)}`}
@@ -307,8 +286,7 @@ export function buildRegionQueries(opts: {
     `;
     countQuery = `
       SELECT
-        ${countedPlacesSql('e')} FILTER (WHERE ${lifecyclePredicate})::int AS total,
-        ${countedPlacesSql('e')} FILTER (WHERE ${lostHiddenPredicate})::int AS lost_hidden
+        ${countedPlacesSql('e')} FILTER (WHERE ${lifecyclePredicate})::int AS total
       FROM experiences e
       JOIN experience_regions er ON e.id = er.experience_id
       ${simpleRejectionJoin}

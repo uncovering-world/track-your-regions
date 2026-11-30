@@ -352,7 +352,7 @@ export function curatorUnrestrictedScopeExists(
  * decision 6). `place` is an SQL expression naming the place's id; `$1` or `$4`
  * the curator, as for `curatorUnrestrictedScopeExists`.
  */
-export function curatorPlaceScopeExists(place: '$2' | `${string}.id`, user: '$1' | '$4' = '$1'): string {
+export function curatorPlaceScopeExists(place: '$2' | `${string}.id`, user: '$1' | '$2' | '$4' = '$1'): string {
   return `
     EXISTS (
       SELECT 1 FROM curator_assignments ca
@@ -376,7 +376,7 @@ export function curatorPlaceScopeExists(place: '$2' | `${string}.id`, user: '$1'
  * server's own check on every write stays what decides. `alias` names the
  * row's experience where a list calls it something else than `e`.
  */
-export function canCurateExperienceSql(user: '$1' | '$4', alias = 'e'): string {
+export function canCurateExperienceSql(user: '$1' | '$2' | '$4', alias = 'e'): string {
   const place: `${string}.id` = `${alias}.id`;
   return `(${curatorPlaceScopeExists(place, user)}
     OR EXISTS (

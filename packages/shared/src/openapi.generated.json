@@ -12673,18 +12673,6 @@
           },
           {
             "in": "query",
-            "name": "includeLost",
-            "schema": {
-              "default": "false",
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
-            }
-          },
-          {
-            "in": "query",
             "name": "limit",
             "schema": {
               "default": 100,
@@ -12851,18 +12839,6 @@
             "name": "includeChildren",
             "schema": {
               "default": "true",
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
-            }
-          },
-          {
-            "in": "query",
-            "name": "includeLost",
-            "schema": {
-              "default": "false",
               "type": "string",
               "enum": [
                 "true",
@@ -27555,6 +27531,9 @@
               }
             ],
             "description": "How many offered leaves the place has, the N of a whole's \"k of N\" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, such as an edition, whose casts are its own points, or a whole whose parts all wait for a curator."
+          },
+          "time": {
+            "$ref": "#/components/schemas/PlaceTime"
           }
         },
         "required": [
@@ -27594,7 +27573,8 @@
           "regions",
           "part_of",
           "has_own_point",
-          "leaf_count"
+          "leaf_count",
+          "time"
         ],
         "additionalProperties": false,
         "description": "One object, as its own page reads it."
@@ -28130,6 +28110,142 @@
             "type": "boolean",
             "description": "Whether a crowded city crowds the place out of every list it is in (ADR-0172): ten better-known places of its kind and type lie within 10 km, or a curator who weighed them keeps it in the shadow (ADR-0180). It is opened from its region's tail, never from the list itself."
           },
+          "no_longer": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "cause": {
+                    "type": "string",
+                    "enum": [
+                      "place",
+                      "kind",
+                      "delisted"
+                    ],
+                    "description": "What ended: the place itself no longer stands (Nelson's Pillar), its standing in this kind ended while the place stands (the Rodin Gallery as an art museum), or the list kept outside the catalogue struck it off (Liverpool on the World Heritage List). The place's end wins over the kind's, and either over a delisting."
+                  },
+                  "ending": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "destroyed",
+                          "demolished",
+                          "removed",
+                          "collapsed",
+                          "closed"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "How it stopped standing, where its source says; null on a delisting."
+                  },
+                  "until": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "year": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991,
+                            "description": "A year before the common era is negative."
+                          },
+                          "month": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "day": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "span": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "decade",
+                                  "century",
+                                  "millennium"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "A decade, century or millennium stated by one of its years."
+                          },
+                          "circa": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "year",
+                          "month",
+                          "day",
+                          "span",
+                          "circa"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "When it ended, to its precision; null where that is not known."
+                  },
+                  "tickable": {
+                    "type": "boolean",
+                    "description": "Whether a visit can be recorded: not where it ended before 1900 (ADR-0225 decision 44), as Old St. Peter's Basilica did in 1505."
+                  },
+                  "kept_outside": {
+                    "type": "boolean",
+                    "description": "Whether the kind's list is kept outside the catalogue (World Heritage): its section is headed \"No longer listed\", and \"No longer there\" otherwise."
+                  },
+                  "kind_id": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "kind_name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "cause",
+                  "ending",
+                  "until",
+                  "tickable",
+                  "kept_outside",
+                  "kind_id",
+                  "kind_name"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where the place is found only in a kind's section (ADR-0217 decision 7): which kind's, and what ended, as the section marks it. Nelson's Pillar is found under Dublin's Monuments & memorials, \"Destroyed in 1966\". Null on a place today's lists hold."
+          },
           "regions": {
             "type": "array",
             "items": {
@@ -28159,6 +28275,7 @@
           "latitude",
           "relevance",
           "in_tail",
+          "no_longer",
           "regions"
         ],
         "additionalProperties": false,
@@ -28793,13 +28910,15 @@
           "total": {
             "type": "integer",
             "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "lostHidden": {
-            "type": "integer",
-            "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "description": "How many objects this region holds that no longer exist and are not being shown."
+            "description": "How many places the list holds: what stands and is listed today, never a section's."
+          },
+          "noLonger": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NoLongerExperience"
+            },
+            "description": "The places of each kind's section (ADR-0217 decision 7): what no longer stands in the region, and what a list kept outside the catalogue no longer names, one row per kind, by kind and then name. Empty for almost every region."
           },
           "crowdedOut": {
             "type": "array",
@@ -28851,7 +28970,7 @@
           "region",
           "experiences",
           "total",
-          "lostHidden",
+          "noLonger",
           "crowdedOut",
           "limit",
           "offset"
@@ -34744,6 +34863,390 @@
           "experienceIds"
         ]
       },
+      "NoLongerExperience": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "external_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "subtitle": {
+            "description": "One line under the name that says what the place is, such as Wikidata's \"museum in Saint Petersburg, Russia\" (#1795). Null where no source gave one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "description": "The paragraph a reader opens: UNESCO's for a World Heritage site, or a curator's text (#1795).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description_source": {
+            "$ref": "#/components/schemas/DescriptionSource"
+          },
+          "description_adapted": {
+            "type": "boolean",
+            "description": "Whether the description is a curator's edit of its source's text, which the credit calls an adaptation (ADR-0149)."
+          },
+          "type": {
+            "description": "The type within the kind, such as `cultural` on a World Heritage site or `cathedral` on a place of worship. Null on a museum, whose kind has no types (ADR-0045).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind_id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The kind, off the row's membership (#819): what a colour and a group are decided by."
+          },
+          "country_codes": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null on a place created by hand without a country, which the columns allow."
+          },
+          "country_names": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "image_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image_credit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImageCredit"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043)."
+          },
+          "in_danger": {
+            "type": "boolean"
+          },
+          "danger_since": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The year the site was listed in danger. Null where the listing carries no year."
+          },
+          "longitude": {
+            "description": "Where a reader is sent: the place's own point, or the nearest of its points to its own coordinate. Null on a whole, which a reader is shown by its places (#2122).",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "latitude": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "focus": {
+            "description": "Only on a whole a reader is shown a place of: the frame of its places, which a map frames it by while it holds none of them.",
+            "$ref": "#/components/schemas/PlaceFocus"
+          },
+          "kind_name": {
+            "type": "string"
+          },
+          "kind_priority": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The kind's display order, which the list orders by."
+          },
+          "kinds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlaceKind"
+            },
+            "description": "Every kind the place is offered in, in display order (#1245). Empty where none is offered to this caller."
+          },
+          "location_count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "cast_points": {
+            "type": "boolean",
+            "description": "Its points are casts of one work: a visit to any cast marks the work visited (ADR-0145 decision 5)."
+          },
+          "has_parts": {
+            "type": "boolean",
+            "description": "A whole shown by its parts, such as a serial site: its visit is read from its parts, which are ticked one by one, so its row shows the state and ticks nothing (#2120)."
+          },
+          "leaf_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How many offered leaves the place has, the N of a whole's \"k of N\" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, such as an edition, whose casts are its own points, or a whole whose parts all wait for a curator."
+          },
+          "treasure_count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Offered and published links to works."
+          },
+          "finds_count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Finds dug up at this place, or taken from it by a confirmed link (#2242), and on view in a museum a reader may be sent to — the length of GET /:id/finds. Zero on a row with neither."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "is_rejected": {
+            "description": "Only for a curator whose scope reaches the region.",
+            "type": "boolean"
+          },
+          "can_curate": {
+            "description": "Only for a curator or admin: whether they may curate this place itself, by the rule the server applies on every write (#613).",
+            "type": "boolean"
+          },
+          "rejection_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_membership": {
+            "type": "string",
+            "enum": [
+              "present",
+              "former"
+            ]
+          },
+          "gone": {
+            "type": "boolean",
+            "description": "Whether the place is gone: it has standing periods and none is open (ADR-0217 decision 5), as its run read it (Nelson's Pillar, 1809 to 1966) or a curator judged it lost. A place whose opening day is still ahead is not."
+          },
+          "missing_since": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "is_new": {
+            "type": "boolean",
+            "description": "Whether the reader could first see this recently: published, and inside the kind's window or this reader's own week (#529)."
+          },
+          "no_longer": {
+            "$ref": "#/components/schemas/NoLongerMark"
+          }
+        },
+        "required": [
+          "id",
+          "external_id",
+          "name",
+          "subtitle",
+          "description",
+          "description_source",
+          "description_adapted",
+          "type",
+          "kind_id",
+          "country_codes",
+          "country_names",
+          "image_url",
+          "image_credit",
+          "in_danger",
+          "danger_since",
+          "longitude",
+          "latitude",
+          "kind_name",
+          "kind_priority",
+          "kinds",
+          "location_count",
+          "cast_points",
+          "has_parts",
+          "leaf_count",
+          "treasure_count",
+          "finds_count",
+          "source_membership",
+          "gone",
+          "missing_since",
+          "is_new",
+          "no_longer"
+        ],
+        "additionalProperties": false,
+        "description": "One place in a kind's section at the end of a region's list: the row's kind is the section's, and `kinds` names every kind the place is offered in."
+      },
+      "NoLongerMark": {
+        "type": "object",
+        "properties": {
+          "cause": {
+            "type": "string",
+            "enum": [
+              "place",
+              "kind",
+              "delisted"
+            ],
+            "description": "What ended: the place itself no longer stands (Nelson's Pillar), its standing in this kind ended while the place stands (the Rodin Gallery as an art museum), or the list kept outside the catalogue struck it off (Liverpool on the World Heritage List). The place's end wins over the kind's, and either over a delisting."
+          },
+          "ending": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "destroyed",
+                  "demolished",
+                  "removed",
+                  "collapsed",
+                  "closed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How it stopped standing, where its source says; null on a delisting."
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991,
+                    "description": "A year before the common era is negative."
+                  },
+                  "month": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "day": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "span": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "decade",
+                          "century",
+                          "millennium"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "A decade, century or millennium stated by one of its years."
+                  },
+                  "circa": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day",
+                  "span",
+                  "circa"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When it ended, to its precision; null where that is not known."
+          },
+          "tickable": {
+            "type": "boolean",
+            "description": "Whether a visit can be recorded: not where it ended before 1900 (ADR-0225 decision 44), as Old St. Peter's Basilica did in 1505."
+          },
+          "kept_outside": {
+            "type": "boolean",
+            "description": "Whether the kind's list is kept outside the catalogue (World Heritage): its section is headed \"No longer listed\", and \"No longer there\" otherwise."
+          }
+        },
+        "required": [
+          "cause",
+          "ending",
+          "until",
+          "tickable",
+          "kept_outside"
+        ],
+        "additionalProperties": false,
+        "description": "What ended for a place in its kind's section (ADR-0217 decision 7, #2649)."
+      },
       "OperationProgressAnswer": {
         "type": "object",
         "properties": {
@@ -37146,6 +37649,567 @@
           "membership",
           "expected"
         ]
+      },
+      "PlaceTime": {
+        "type": "object",
+        "properties": {
+          "stood": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "year": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "description": "A year before the common era is negative."
+                        },
+                        "month": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "day": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "span": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "enum": [
+                                "decade",
+                                "century",
+                                "millennium"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "A decade, century or millennium stated by one of its years."
+                        },
+                        "circa": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "year",
+                        "month",
+                        "day",
+                        "span",
+                        "circa"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "When it began, to its precision; null where that is not known."
+                },
+                "ended": {
+                  "type": "boolean"
+                },
+                "until": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "year": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "description": "A year before the common era is negative."
+                        },
+                        "month": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "day": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "span": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "enum": [
+                                "decade",
+                                "century",
+                                "millennium"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "A decade, century or millennium stated by one of its years."
+                        },
+                        "circa": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "year",
+                        "month",
+                        "day",
+                        "span",
+                        "circa"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "When it ended; null on an open period and on one that ended on a day not known."
+                },
+                "ending": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "destroyed",
+                        "demolished",
+                        "removed",
+                        "collapsed",
+                        "closed"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "How a standing period ended, where its source says."
+                }
+              },
+              "required": [
+                "from",
+                "ended",
+                "until",
+                "ending"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The periods the place itself stood, in time order (ADR-0217 decision 5)."
+          },
+          "used": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "year": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "description": "A year before the common era is negative."
+                        },
+                        "month": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "day": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "span": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "enum": [
+                                "decade",
+                                "century",
+                                "millennium"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "A decade, century or millennium stated by one of its years."
+                        },
+                        "circa": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "year",
+                        "month",
+                        "day",
+                        "span",
+                        "circa"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "When it began, to its precision; null where that is not known."
+                },
+                "ended": {
+                  "type": "boolean"
+                },
+                "until": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "year": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "description": "A year before the common era is negative."
+                        },
+                        "month": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "day": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "span": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "enum": [
+                                "decade",
+                                "century",
+                                "millennium"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "A decade, century or millennium stated by one of its years."
+                        },
+                        "circa": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "year",
+                        "month",
+                        "day",
+                        "span",
+                        "circa"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "When it ended; null on an open period and on one that ended on a day not known."
+                },
+                "ending": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "destroyed",
+                        "demolished",
+                        "removed",
+                        "collapsed",
+                        "closed"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "How a standing period ended, where its source says."
+                }
+              },
+              "required": [
+                "from",
+                "ended",
+                "until",
+                "ending"
+              ],
+              "additionalProperties": false
+            },
+            "description": "What it was used for and until when, in time order: Göbekli Tepe, abandoned about 7000 BC."
+          },
+          "kinds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind_id": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "periods": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "from": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "year": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991,
+                                "description": "A year before the common era is negative."
+                              },
+                              "month": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "day": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "span": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "enum": [
+                                      "decade",
+                                      "century",
+                                      "millennium"
+                                    ]
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "description": "A decade, century or millennium stated by one of its years."
+                              },
+                              "circa": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "year",
+                              "month",
+                              "day",
+                              "span",
+                              "circa"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "When it began, to its precision; null where that is not known."
+                      },
+                      "ended": {
+                        "type": "boolean"
+                      },
+                      "until": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "year": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991,
+                                "description": "A year before the common era is negative."
+                              },
+                              "month": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "day": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "span": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "enum": [
+                                      "decade",
+                                      "century",
+                                      "millennium"
+                                    ]
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "description": "A decade, century or millennium stated by one of its years."
+                              },
+                              "circa": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "year",
+                              "month",
+                              "day",
+                              "span",
+                              "circa"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "When it ended; null on an open period and on one that ended on a day not known."
+                      },
+                      "ending": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "destroyed",
+                              "demolished",
+                              "removed",
+                              "collapsed",
+                              "closed"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "How a standing period ended, where its source says."
+                      }
+                    },
+                    "required": [
+                      "from",
+                      "ended",
+                      "until",
+                      "ending"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "kind_id",
+                "periods"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Per kind the place is offered in, the periods its standing in that kind holds: Frick Madison, an art museum from 2021 until 3 March 2024. Only kinds with such periods."
+          }
+        },
+        "required": [
+          "stood",
+          "used",
+          "kinds"
+        ],
+        "additionalProperties": false,
+        "description": "A place's dates as its card's dates line writes them (#2649). Every list empty where it holds no period."
       },
       "PlacementCount": {
         "type": "object",
@@ -41260,8 +42324,8 @@
               "type": "string"
             }
           },
-          "kept_as_former": {
-            "description": "On a kind its source stopped listing (#1264): whether that kind keeps a delisted place, marked former, rather than letting it go. Absent on every other card.",
+          "list_kept_outside": {
+            "description": "On a kind its source stopped listing (#1264): whether that kind's list is kept outside the catalogue (World Heritage), so a former ends its listing and the place moves to the section of what is no longer listed, rather than being taken out of the kind. Absent on every other card.",
             "type": "boolean"
           },
           "listing_end_offer": {

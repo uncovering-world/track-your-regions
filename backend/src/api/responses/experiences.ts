@@ -12,6 +12,7 @@
 import { z } from 'zod/v4';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { TEXT_SOURCES } from '@tyr/shared/textCredits';
+import { DATE_SPANS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
 
 /** Whose text the description is, which the reader is shown beside it (ADR-0149). */
 export const DescriptionSource = z.enum(TEXT_SOURCES).nullable().describe(
@@ -303,12 +304,50 @@ export const Experience = z.strictObject({
 }).describe("One object in a region's list.");
 export type Experience = z.infer<typeof Experience>;
 
+/** The day an end falls on, to its precision: a place's or a listing's (`@tyr/shared/lifetime`). */
+const EndDay = z.strictObject({
+  year: z.number().int().describe('A year before the common era is negative.'),
+  month: z.number().int().nullable(),
+  day: z.number().int().nullable(),
+  span: z.enum(DATE_SPANS).nullable().describe('A decade, century or millennium stated by one of its years.'),
+  circa: z.boolean(),
+});
+
+export const NoLongerMark = z.strictObject({
+  cause: z.enum(['place', 'kind', 'delisted']).describe(
+    'What ended: the place itself no longer stands (Nelson\'s Pillar), its standing in this kind ended while the place'
+    + ' stands (the Rodin Gallery as an art museum), or the list kept outside the catalogue struck it off (Liverpool on'
+    + ' the World Heritage List). The place\'s end wins over the kind\'s, and either over a delisting.',
+  ),
+  ending: z.enum(PLACE_ENDINGS).nullable().describe('How it stopped standing, where its source says; null on a delisting.'),
+  until: EndDay.nullable().describe('When it ended, to its precision; null where that is not known.'),
+  tickable: z.boolean().describe(
+    'Whether a visit can be recorded: not where it ended before 1900 (ADR-0225 decision 44), as Old St. Peter\'s'
+    + ' Basilica did in 1505.',
+  ),
+  kept_outside: z.boolean().describe(
+    'Whether the kind\'s list is kept outside the catalogue (World Heritage): its section is headed "No longer listed",'
+    + ' and "No longer there" otherwise.',
+  ),
+}).describe("What ended for a place in its kind's section (ADR-0217 decision 7, #2649).");
+export type NoLongerMark = z.infer<typeof NoLongerMark>;
+
+export const NoLongerExperience = Experience.extend({
+  no_longer: NoLongerMark,
+}).describe(
+  "One place in a kind's section at the end of a region's list: the row's kind is the section's, and `kinds` names"
+  + ' every kind the place is offered in.',
+);
+export type NoLongerExperience = z.infer<typeof NoLongerExperience>;
+
 export const ExperiencesByRegionResponse = z.strictObject({
   region: z.strictObject({ id: z.number().int(), name: z.string(), world_view_name: z.string() }),
   experiences: z.array(Experience),
-  total: z.number().int(),
-  lostHidden: z.number().int()
-    .describe('How many objects this region holds that no longer exist and are not being shown.'),
+  total: z.number().int().describe("How many places the list holds: what stands and is listed today, never a section's."),
+  noLonger: z.array(NoLongerExperience).describe(
+    "The places of each kind's section (ADR-0217 decision 7): what no longer stands in the region, and what a list kept"
+    + ' outside the catalogue no longer names, one row per kind, by kind and then name. Empty for almost every region.',
+  ),
   crowdedOut: z.array(z.strictObject({
     kindId: z.number().int(),
     type: z.string().nullable(),
@@ -354,6 +393,23 @@ export const CommemoratedSubject = z.strictObject({
   ),
 }).describe('One person or event a place commemorates (#2144), or a person or figure a work depicts (#2404, #2436).');
 export type CommemoratedSubject = z.infer<typeof CommemoratedSubject>;
+
+const ReadPeriod = z.strictObject({
+  from: EndDay.nullable().describe('When it began, to its precision; null where that is not known.'),
+  ended: z.boolean(),
+  until: EndDay.nullable().describe('When it ended; null on an open period and on one that ended on a day not known.'),
+  ending: z.enum(PLACE_ENDINGS).nullable().describe('How a standing period ended, where its source says.'),
+});
+
+export const PlaceTime = z.strictObject({
+  stood: z.array(ReadPeriod).describe('The periods the place itself stood, in time order (ADR-0217 decision 5).'),
+  used: z.array(ReadPeriod).describe('What it was used for and until when, in time order: Göbekli Tepe, abandoned about 7000 BC.'),
+  kinds: z.array(z.strictObject({ kind_id: z.number().int(), periods: z.array(ReadPeriod) })).describe(
+    'Per kind the place is offered in, the periods its standing in that kind holds: Frick Madison, an art museum from'
+    + ' 2021 until 3 March 2024. Only kinds with such periods.',
+  ),
+}).describe("A place's dates as its card's dates line writes them (#2649). Every list empty where it holds no period.");
+export type PlaceTime = z.infer<typeof PlaceTime>;
 
 export const ExperienceDetail = z.strictObject({
   id: z.number().int(),
@@ -429,6 +485,7 @@ export const ExperienceDetail = z.strictObject({
     + ' offers no separate "visited, not sure which part" (#2120).',
   ),
   leaf_count: LeafCount,
+  time: PlaceTime,
 }).describe('One object, as its own page reads it.');
 export type ExperienceDetail = z.infer<typeof ExperienceDetail>;
 
@@ -463,6 +520,11 @@ export const ExperienceSearchResult = z.strictObject({
     'Whether a crowded city crowds the place out of every list it is in (ADR-0172): ten better-known places of its kind'
     + ' and type lie within 10 km, or a curator who weighed them keeps it in the shadow (ADR-0180). It is opened from'
     + ' its region\'s tail, never from the list itself.',
+  ),
+  no_longer: NoLongerMark.extend({ kind_id: z.number().int(), kind_name: z.string() }).nullable().describe(
+    "Where the place is found only in a kind's section (ADR-0217 decision 7): which kind's, and what ended, as the"
+    + ' section marks it. Nelson\'s Pillar is found under Dublin\'s Monuments & memorials, "Destroyed in 1966". Null on'
+    + ' a place today\'s lists hold.',
   ),
   regions: z.array(ExperienceRegionRef).describe(
     'The regions whose own lists hold the object, most specific first. Empty where nothing published places it, and'

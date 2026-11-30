@@ -17,16 +17,14 @@ import {
   overPlacePoints, placePointsSql, pointArticleSql, pointClaimsSql, pointItemSql, pointNameSql, pointOfPartSql, pointPictureSql,
   pointRoughSql, pointSubtitleSql,
 } from '../../db/placePoints.js';
-import { placeShownSql } from '../../db/membership.js';
+import { placeNoLongerSql, placeShownSql } from '../../db/membership.js';
 import type { CheckValue, ExperienceLocationsRow, ExperiencesRow } from '../../db/schema.generated.js';
 import {
-  experienceShownWithGoneSql,
   readableByIdSql,
   offeredLocationSql,
   publishedContentSql,
   readerRegionMembershipSql,
 } from '../../db/readerPredicates.js';
-import { includeLost } from './includeLost.js';
 import { maySeeUnreadExperience } from './experienceScope.js';
 import { notFound } from '../../middleware/errorHandler.js';
 import type {
@@ -121,19 +119,16 @@ export async function getRegionExperienceLocations(
 ): Promise<RegionExperienceLocationsResponse> {
   const includeChildren = q.includeChildren !== 'false';
 
-  // Follows the list. These are the markers for exactly the rows the list is
-  // showing, so a reader who asked to see what no longer exists would
-  // otherwise get the rows without their locations — no pins, and a
-  // "0 locations" count on every one of them.
+  // Follows the list and its sections. These are the markers for the rows the
+  // list is showing, and for the places of each kind's section (ADR-0217
+  // decision 7), which the map draws while the reader has that section open.
   //
   // The unread half has no toggle: the map feed is a set, like the list it
   // follows, and the curator relaxation (ADR-0025) stops at the three by-id
   // reads so the two never disagree on what is being shown. One question of
   // the memberships, as the list asks it (`placeShownSql`, #1275),
   // a crowded city's tail left out as the list leaves it (ADR-0172).
-  const lifecycleFilter = includeLost(q)
-    ? `AND ${experienceShownWithGoneSql()} `
-    : `AND ${placeShownSql()}`;
+  const lifecycleFilter = `AND (${placeShownSql()} OR ${placeNoLongerSql()})`;
 
   let query: string;
   const params: number[] = [regionId];

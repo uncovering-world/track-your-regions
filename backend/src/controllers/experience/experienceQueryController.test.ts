@@ -5,9 +5,11 @@ vi.mock('../../db/index.js', () => ({
 }));
 
 import { pool } from '../../db/index.js';
-import { membershipAdmittedSql, membershipCrowdedSql, membershipVisibleSql, placeOfferedSql, placeShownSql } from '../../db/membership.js';
 import {
-  experienceShownWithGoneSql,
+  membershipAdmittedSql, membershipCrowdedSql, membershipVisibleSql, noLongerSql, placeListedTodaySql, placeOfferedSql,
+  placeShownSql,
+} from '../../db/membership.js';
+import {
   readableByIdSql,
 } from '../../db/readerPredicates.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
@@ -59,6 +61,7 @@ const EXPERIENCE_ROW = {
   part_of_regions: null,
   has_own_point: true,
   leaf_count: null,
+  time: null,
 };
 
 // Mirrors the confirmed leak: experience 281 assigned to a region in hidden
@@ -75,7 +78,7 @@ const EXPERIENCE_ROW = {
 function answerEveryRead() {
   mockedQuery.mockImplementation(async (sql: string) => {
     const text = String(sql);
-    if (/AS lost_hidden|SELECT COUNT\(\*\) FROM/.test(text)) return { rows: [{ count: '0', total: 0, lost_hidden: 0 }] };
+    if (/AS total|SELECT COUNT\(\*\) FROM/.test(text)) return { rows: [{ count: '0', total: 0 }] };
     if (/wv\.name as world_view_name\s+FROM regions r/.test(text)) {
       return { rows: [{ id: 1, name: 'Europe', world_view_name: 'Administrative' }] };
     }
@@ -298,7 +301,7 @@ describe('lifecycle visibility across the read paths', () => {
       // The count that reported 128 art museums where the catalogue offers 101 —
       // the 27 rows the kind's own rule turned down (#503). It reads nothing
       // off the request, because the number labels a kind rather than a
-      // page: there is no `includeLost` here to widen it.
+      // page.
       name: 'the kind counts',
       filtersLost: true,
       countsMemberships: 'km',
@@ -350,7 +353,12 @@ describe('lifecycle visibility across the read paths', () => {
     });
   }
 
-  const placeFragment = (shows?: true) => (shows ? placeShownSql('e') : placeOfferedSql('e'));
+  // Search finds today's catalogue and a kind's section (`placeListedTodaySql`,
+  // `placeNoLongerSql`), every other read offered places.
+  const placeFragment = (shows?: true, name?: string) => {
+    if (shows) return placeShownSql('e');
+    return name === 'search' ? placeListedTodaySql('e') : placeOfferedSql('e');
+  };
 
   for (const { name, run, countsMemberships, shows } of paths) {
     it(`${shows ? 'hides' : 'keeps'} a crowded city's tail ${shows ? 'from' : 'in'} ${name}`, async () => {
@@ -384,10 +392,13 @@ describe('lifecycle visibility across the read paths', () => {
       // hides a refused place as it hides an unread one.
       for (const sql of reads) {
         // The tail's count reads the places the list leaves out (ADR-0172),
-        // which are offered and not shown.
+        // which are offered and not shown; a kind's section, the memberships
+        // its rule holds (`noLongerSql`, offered among them).
         const tail = /FROM membership_crowding c\s+JOIN/.test(sql);
-        const place = tail ? placeOfferedSql('e') : placeFragment(shows);
-        expect(sql).toContain(countsMemberships ? membershipAdmittedSql(countsMemberships) : place);
+        const section = sql.includes(noLongerSql('sm'));
+        const place = tail ? placeOfferedSql('e') : placeFragment(shows, name);
+        if (section) expect(sql).toContain(membershipAdmittedSql('sm'));
+        else expect(sql).toContain(countsMemberships ? membershipAdmittedSql(countsMemberships) : place);
       }
     });
   }
@@ -409,22 +420,22 @@ describe('lifecycle visibility across the read paths', () => {
       const list = String(mockedQuery.mock.calls[0][0]);
       expect(list).toContain(countsMemberships
         ? membershipVisibleSql(countsMemberships)
-        : placeFragment(shows));
+        : placeFragment(shows, name));
     });
   }
 
-  it('keeps a refused row hidden from a caller who asked to see what is gone', async () => {
-    // The discriminating case for two predicates rather than one: `includeLost`
-    // drops the standing filter and must leave admission alone (ADR-0024).
-    await answerRoute(routeAt(experienceReadRoutes, '/by-region/:regionId'), 
-      { params: { regionId: '1' }, query: { includeLost: 'true' }, user: undefined } as never,
+  it('keeps a refused row out of a kind\'s section, as out of the list (ADR-0024, ADR-0224 d1)', async () => {
+    await answerRoute(routeAt(experienceReadRoutes, '/by-region/:regionId'),
+      { params: { regionId: '1' }, query: {}, user: undefined } as never,
       makeRes() as never);
 
-    const sql = String(mockedQuery.mock.calls[0][0]);
-    // The gone places are let in only where a kind offers them.
-    expect(sql).toContain(experienceShownWithGoneSql('e'));
-    expect(sql).not.toContain(`AND ${placeShownSql('e')}`);
-    expect(sql).toContain("admission <> 'refused'");
+    const section = mockedQuery.mock.calls.map(c => String(c[0])).find(sql => sql.includes('AS no_longer'));
+    expect(section).toContain(noLongerSql('sm'));
+    expect(section).toContain("sm.admission <> 'refused'");
+    // The list itself holds what stands and is listed, never the section.
+    const list = String(mockedQuery.mock.calls[0][0]);
+    expect(list).toContain(`AND ${placeShownSql('e')}`);
+    expect(list).not.toContain('no_longer');
   });
 
   it('counts the same rows it lists, or the tree would disagree with itself', async () => {
@@ -464,61 +475,16 @@ describe('lifecycle visibility across the read paths', () => {
     expect(sql).toMatch(/WHERE \(e\.name ILIKE \$2 OR e\.name % \$1\)/);
   });
 
-  it('shows them when the caller asks for them', async () => {
-    await answerRoute(routeAt(experienceReadRoutes, '/by-region/:regionId'), 
-      { params: { regionId: '1' }, query: { includeLost: 'true' }, user: undefined } as never,
-      makeRes() as never);
-
-    const all = mockedQuery.mock.calls.map(c => String(c[0])).join('\n');
-    // A *point's* own `existence` is filtered here whatever the reader asked:
-    // "show what is gone" is an affordance about places, and a component a
-    // curator declared gone is never put back on the map — `offeredLocationSql`
-    // carries `el.existence <> 'lost'` beside the withdrawal flag (ADR-0026).
-    expect(all).toContain(experienceShownWithGoneSql('e'));
-    expect(all).not.toContain(`AND ${placeShownSql('e')}`);
-  });
-
-  it('says how many it is holding back, so the page can offer to show them', async () => {
-    await answerRoute(routeAt(experienceReadRoutes, '/by-region/:regionId'), 
-      { params: { regionId: '1' }, query: {}, user: undefined } as never, makeRes() as never);
-
-    // Answered by the count that was already running: a permanent "show lost"
-    // control for a state almost no region has is worse than none
-    const count = String(mockedQuery.mock.calls[1][0]);
-    // Only what the toggle can bring back: a gone place a kind offers.
-    expect(count).toContain(
-      `FILTER (WHERE e.gone AND ${placeOfferedSql('e')})`);
-    expect(count).toContain('lost_hidden');
-    // A refused row is not something the reader is being offered a look at:
-    // revealing the lost would not bring it back (ADR-0024). Same for a
-    // pending one: `curation_state` has no toggle here, unlike standing
-    // (ADR-0025), so it rides along in both FILTER expressions unconditionally.
-    expect(count).toContain(
-      `FILTER (WHERE ${placeShownSql('e')})`);
-  });
-
-  it('counts everything as shown once the caller asked for them', async () => {
-    await answerRoute(routeAt(experienceReadRoutes, '/by-region/:regionId'), 
-      { params: { regionId: '1' }, query: { includeLost: 'true' }, user: undefined } as never,
-      makeRes() as never);
-
-    // The total has to follow the list, or the page would say 40 and show 41.
-    // `includeLost` lets in the gone places and nothing else: admission and
-    // curation_state have no toggle, so both survive into a count the caller
-    // asked to widen.
-    expect(String(mockedQuery.mock.calls[1][0])).toContain(
-      `FILTER (WHERE ${experienceShownWithGoneSql('e')})`);
-  });
-
-  it('reports nothing hidden once it is showing them', async () => {
+  it('counts what stands and is listed, never a section\'s places (ADR-0217 d6)', async () => {
     const res = makeRes();
-    await answerRoute(routeAt(experienceReadRoutes, '/by-region/:regionId'), 
-      { params: { regionId: '1' }, query: { includeLost: 'true' }, user: undefined } as never,
-      res as never);
+    await answerRoute(routeAt(experienceReadRoutes, '/by-region/:regionId'),
+      { params: { regionId: '1' }, query: {}, user: undefined } as never, res as never);
 
-    // A count of "hidden" that still counted what is on screen would have the
-    // page offering to reveal rows the reader is already looking at
-    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ lostHidden: 0 }));
+    const count = String(mockedQuery.mock.calls[1][0]);
+    expect(count).toContain(`FILTER (WHERE ${placeShownSql('e')})`);
+    expect(count).not.toContain('gone');
+    // The sections come with the list, read by their own statement.
+    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ total: 0, noLonger: [] }));
   });
 
   it('binds the reader on $4, which is where both branches leave room', async () => {
@@ -646,15 +612,15 @@ describe('region membership a reader can see', () => {
     expect(sql).not.toMatch(/experience_location_regions/);
   });
 
-  it('keeps asking it of a reader who asked to see what is gone', async () => {
-    // `includeLost` widens one axis — objects that no longer exist — and says
-    // nothing about whether the region holds a point of them anybody may see.
-    await answerRoute(routeAt(experienceReadRoutes, '/by-region/:regionId'), 
-      { params: { regionId: '1' }, query: { includeLost: 'true' }, user: undefined } as never,
+  it('asks it of a kind\'s section too', async () => {
+    // A place gone from the region is in its section only where a point a
+    // reader may see put it there, as a row of the list is.
+    await answerRoute(routeAt(experienceReadRoutes, '/by-region/:regionId'),
+      { params: { regionId: '1' }, query: {}, user: undefined } as never,
       makeRes() as never);
 
-    expect(String(mockedQuery.mock.calls[0][0])).toMatch(MEMBERSHIP);
-    expect(String(mockedQuery.mock.calls[1][0])).toMatch(MEMBERSHIP);
+    const section = mockedQuery.mock.calls.map(c => String(c[0])).find(sql => sql.includes('AS no_longer'));
+    expect(section).toMatch(MEMBERSHIP);
   });
 
   it('names a region to a reader only where a point they may see put the object there', async () => {

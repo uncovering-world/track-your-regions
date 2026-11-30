@@ -32,7 +32,9 @@ import { MEMBERSHIPS, membershipShownSql } from '../../db/membership.js';
 
 /**
  * The memberships a kind's count counts, over a membership alias: shown by
- * the kind, standing in it today.
+ * the kind, standing in it and listed today (ADR-0217 decision 6). A kind's
+ * section is never counted: the United Kingdom's World Heritage count leaves
+ * Liverpool out.
  */
 export function countedMembershipSql(membership = 'm'): string {
   return membershipShownSql(membership);

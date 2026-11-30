@@ -11,12 +11,13 @@
  */
 
 import type {
-  CommemoratedSubject, Experience, ExperienceDetail, ExperienceRegionRef, ExperienceSearchResult, ExperienceTreasure, ImageCredit,
-  LinkedPlace, PlaceFocus, PlaceKind, SiteFind, WorkVenue,
+  CommemoratedSubject, Experience, ExperienceDetail, NoLongerExperience, NoLongerMark, ExperienceRegionRef, ExperienceSearchResult, ExperienceTreasure, ImageCredit,
+  LinkedPlace, PlaceFocus, PlaceKind, PlaceTime, SiteFind, WorkVenue,
 } from '../../api/responses/experiences.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 import type { TextSource } from '@tyr/shared/textCredits';
 import { commemoratesOf, depictsOf, type CommemoratedSubject as StoredSubject } from '@tyr/shared/commemorates';
+import { placeTimeOf } from './placeTime.js';
 
 type Membership = CheckValue<'experiences', 'source_membership'>;
 
@@ -180,6 +181,23 @@ export function experienceOf(row: ExperienceListRow): Experience {
   };
 }
 
+/** A row of a kind's section: a list's row, and the mark `noLongerMarkSql` builds. */
+export interface NoLongerRow extends ExperienceListRow {
+  no_longer: NoLongerMark;
+}
+
+/** A section's row, its mark key by key: stored JSON reaches a reader only through the keys its schema names. */
+export function noLongerOf(row: NoLongerRow): NoLongerExperience {
+  const { cause, ending, until, tickable, kept_outside: keptOutside } = row.no_longer;
+  return {
+    ...experienceOf(row),
+    no_longer: {
+      cause, ending, tickable, kept_outside: keptOutside,
+      until: until ? { year: until.year, month: until.month, day: until.day, span: until.span, circa: until.circa } : null,
+    },
+  };
+}
+
 /** The object's own read, before its regions are added. */
 export interface ExperienceDetailRow extends PlacePosition {
   id: number;
@@ -220,6 +238,7 @@ export interface ExperienceDetailRow extends PlacePosition {
   part_of_regions: ExperienceRegionRef[] | null;
   has_own_point: boolean;
   leaf_count: number | null;
+  time: PlaceTime | null;
 }
 
 export function experienceDetailOf(row: ExperienceDetailRow, regions: ExperienceRegionRef[]): ExperienceDetail {
@@ -265,6 +284,7 @@ export function experienceDetailOf(row: ExperienceDetailRow, regions: Experience
       },
     has_own_point: row.has_own_point,
     leaf_count: row.leaf_count,
+    time: placeTimeOf(row.time),
   };
 }
 
@@ -289,6 +309,7 @@ export interface SearchRow extends PlacePosition {
   missing_since: Date | null;
   relevance: number;
   in_tail: boolean;
+  no_longer: (NoLongerMark & { kind_id: number; kind_name: string }) | null;
   regions: ExperienceRegionRef[];
 }
 
@@ -313,6 +334,14 @@ export function searchResultOf(row: SearchRow): ExperienceSearchResult {
     ...positionOf(row),
     relevance: row.relevance,
     in_tail: row.in_tail,
+    no_longer: row.no_longer && {
+      kind_id: row.no_longer.kind_id, kind_name: row.no_longer.kind_name, cause: row.no_longer.cause,
+      ending: row.no_longer.ending, tickable: row.no_longer.tickable, kept_outside: row.no_longer.kept_outside,
+      until: row.no_longer.until && {
+        year: row.no_longer.until.year, month: row.no_longer.until.month, day: row.no_longer.until.day,
+        span: row.no_longer.until.span, circa: row.no_longer.until.circa,
+      },
+    },
     regions: row.regions,
   };
 }

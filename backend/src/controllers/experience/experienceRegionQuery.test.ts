@@ -23,7 +23,7 @@ function locationCountSql(includeChildren: boolean): string {
     regionId: 7,
     includeChildren,
     showRejected: false,
-    includeLostRows: false,
+   
     limit: 20,
     offset: 0,
   });
@@ -67,7 +67,7 @@ describe('treasure_count', () => {
       regionId: 7,
       includeChildren: true,
       showRejected: false,
-      includeLostRows: false,
+     
       limit: 20,
       offset: 0,
     });
@@ -82,7 +82,7 @@ describe('treasure_count', () => {
       regionId: 7,
       includeChildren: false,
       showRejected: false,
-      includeLostRows: false,
+     
       limit: 20,
       offset: 0,
     });
@@ -106,7 +106,7 @@ describe('the count statements carry no per-object columns', () => {
       regionId: 7,
       includeChildren: true,
       showRejected: false,
-      includeLostRows: false,
+     
       limit: 20,
       offset: 0,
     });
@@ -119,7 +119,7 @@ describe('the count statements carry no per-object columns', () => {
       regionId: 7,
       includeChildren: false,
       showRejected: false,
-      includeLostRows: false,
+     
       limit: 20,
       offset: 0,
     });
@@ -133,14 +133,14 @@ describe('the type a row is shown with', () => {
     // The type within a kind is the membership's (ADR-0084), read off the
     // row's own membership join.
     const { query } = buildRegionQueries({
-      regionId: 7, includeChildren: true, showRejected: false, includeLostRows: false, limit: 20, offset: 0,
+      regionId: 7, includeChildren: true, showRejected: false, limit: 20, offset: 0,
     });
     expect(query).toContain('m.type,');
   });
 });
 
 describe('a region read with its children (#1766)', () => {
-  const base = { regionId: 7, includeChildren: true, includeLostRows: false, limit: 20, offset: 0 };
+  const base = { regionId: 7, includeChildren: true, limit: 20, offset: 0 };
   const collapse = (sql: string) => sql.replace(/\s+/g, ' ');
 
   it('deduplicates the places by id before it reads their columns', () => {
@@ -185,7 +185,7 @@ describe('a region read with its children (#1766)', () => {
 });
 
 describe('whether the caller may curate each row (#613)', () => {
-  const base = { regionId: 7, showRejected: true, includeLostRows: false, limit: 20, offset: 0 };
+  const base = { regionId: 7, showRejected: true, limit: 20, offset: 0 };
 
   it('says yes to every row for an admin, without asking the assignments', () => {
     for (const includeChildren of [true, false]) {

@@ -50,10 +50,9 @@ import { dugUpAtSql, findOfSiteSql, venuesShowingSql } from './siteFinds.js';
  * The way back stays closed on purpose: a find on its museum's list names a
  * lost dig as words, not a link (`found_at_site` in
  * `experienceTreasureController.ts` keeps `hideLostSql`). A region's list
- * holds a lost place only for a reader who asked for what is gone
- * (`includeLost`), so a link from a museum would send everyone else to an
- * address whose card the list cannot open — while a lost dig's own card is
- * reached only by a reader who has already asked.
+ * holds a lost place only in its kind's section at the end, closed until the
+ * reader opens it, so a link from a museum would send a reader to an address
+ * whose card the list does not show them.
  *
  * A museum in two kinds can be two rows until the catalogue merges them
  * (#1247) — the Naples museum holds the Farnese Hercules as an art museum and

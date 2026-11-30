@@ -7,14 +7,13 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { placeAdmittedSql, placeOfferedSql, placeShownSql, placeVisibleSql } from './membership.js';
+import { placeAdmittedSql, placeOfferedSql, placeVisibleSql } from './membership.js';
 import {
   placeOrPartOfferedSql,
   hasPinSql,
   hideLostSql,
   lifecycleSelectSql,
   offeredLocationSql,
-  experienceShownWithGoneSql,
   pointNotLostSql,
   offeredLinkSql,
   linkedForReaderSql,
@@ -81,13 +80,6 @@ describe('hideLostSql', () => {
 });
 
 describe('the place that is gone', () => {
-  it('reveals with "show what is gone" only a gone place a kind offers, never one opening on a day ahead', () => {
-    // A place whose opening day is still ahead (the Jeddah Tower) does not
-    // stand today and has an open period: not gone, so never revealed.
-    expect(experienceShownWithGoneSql('e')).toBe(
-      `(${placeShownSql('e')} OR (e.gone AND ${placeOfferedSql('e')}))`);
-  });
-
   it('keeps a point\'s own verdict apart from its place\'s standing', () => {
     expect(pointNotLostSql('el')).toBe("el.existence <> 'lost'");
     expect(offeredLocationSql('el')).toContain(pointNotLostSql('el'));

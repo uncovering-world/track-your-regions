@@ -44,7 +44,7 @@ export interface QueueRow {
   /** Selected by the four membership cards (#1264). */
   membership_id?: number | null;
   seen_in?: string[];
-  kept_as_former?: boolean;
+  list_kept_outside?: boolean;
   /** On a missing card whose former ends a World Heritage listing: the day Wikidata states it ended, or null (#2648). */
   listing_end_offer?: { wikidata: (ListingEndOffer & { label: string | null }) | null };
   /** On a World Heritage arrival: what the List says of the site, as the run wrote it (#2648). */
@@ -212,7 +212,7 @@ export function queueItemOf(row: QueueRow): ReviewQueueItem {
     part_of: row.part_of,
     admission_note: row.admission_note,
     seen_in: row.seen_in,
-    kept_as_former: row.kept_as_former,
+    list_kept_outside: row.list_kept_outside,
     listing_end_offer: row.listing_end_offer,
     ...(row.heritage ? { heritage: row.heritage } : {}),
     in_danger: row.in_danger,

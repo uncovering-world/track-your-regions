@@ -28,16 +28,15 @@
  * A place's standing is its periods (`place_periods`, ADR-0217 decision 5):
  * a run writes the ones its source reports through the gate, and a curator's
  * *lost* closes the last one (`placePeriodsWriter.ts`). Whether its source
- * still lists it is the curator's *former* (ADR-0020, narrowed by ADR-0021).
- * The two are not symmetric, because the reasons behind them are not:
- *
- * - `former` — the source stopped listing it, but it is still standing. You can
- *   still go there, so it stays in every list and on the map; the card says so
- *   with a chip and nothing else changes.
- * - `lost` — it no longer exists. Offering it as somewhere to go would be a
- *   lie, so it leaves lists, map, search and counts. It does *not* leave a
- *   visit: someone who saw Palmyra before 2015 saw it, and a record of that
- *   cannot depend on the thing still standing.
+ * still lists it is each membership's listing periods (`record_listings`,
+ * ADR-0217 decision 4), from which the schema derives `source_membership`.
+ * Today's lists, the map and the counts hold what stands and is listed
+ * (decision 6). What no longer stands, and what a list kept outside the
+ * catalogue no longer names, is in its kind's section at the end of the list
+ * (decision 7, `noLongerSql`), and search finds it marked; a membership the
+ * catalogue's own rule ended is in no section (ADR-0224 decision 1). Neither
+ * leaves a visit: someone who saw Palmyra before 2015 saw it, and a record of
+ * that cannot depend on the thing still standing.
  *
  * An object carrying only `missing_since` — flagged by a run, not yet judged —
  * looks completely ordinary here. That is the point of leaving both verdicts to
@@ -52,7 +51,7 @@
  */
 
 import {
-  MEMBERSHIPS, partRecordListedSql, partRecordSql, placeOfferedSql, placeShownSql, rowKindJoinSql,
+  MEMBERSHIPS, partRecordListedSql, partRecordSql, placeOfferedSql, rowKindJoinSql,
 } from './membership.js';
 import { pointsShownSql, wholeFocusSql } from './placePoints.js';
 
@@ -76,6 +75,16 @@ import { pointsShownSql, wholeFocusSql } from './placePoints.js';
  */
 export function hideLostSql(alias = 'e'): string {
   return `${alias}.stands_today`;
+}
+
+/**
+ * A period that says the place, or its membership in a kind, stood (ADR-0217
+ * decision 5): the only periods a place's end is read from, and what a card's
+ * dates line says it was built and rebuilt by. `alias` is the `place_periods`
+ * alias.
+ */
+export function stoodPeriodSql(alias: string): string {
+  return `${alias}.says = 'stood'`;
 }
 
 /**
@@ -366,17 +375,6 @@ export function placeOrPartOfferedSql(alias = 'e'): string {
  */
 export function publishedContentSql(alias: string): string {
   return `${alias}.curation_state <> 'pending'`;
-}
-
-/**
- * What a region's list and its markers hold when a reader asks to see what is
- * gone (`includeLost`): the places `placeShownSql` holds, and the
- * places that are gone (`experiences.gone`) that a kind offers. A gone place's
- * memberships no longer stand, so it is in no list otherwise; it is never
- * crowded out, since only a standing membership is a candidate.
- */
-export function experienceShownWithGoneSql(alias = 'e'): string {
-  return `(${placeShownSql(alias)} OR (${alias}.gone AND ${placeOfferedSql(alias)}))`;
 }
 
 /**

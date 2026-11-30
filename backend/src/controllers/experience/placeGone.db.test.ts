@@ -2,8 +2,9 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { inTransaction, pool } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { writePlacePeriods, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
-import { CURATOR_SOURCE_ID, placeShownSql } from '../../db/membership.js';
-import { experienceShownWithGoneSql } from '../../db/readerPredicates.js';
+import { CURATOR_SOURCE_ID, placeNoLongerSql, placeShownSql } from '../../db/membership.js';
+import { noLongerMarkSql } from './noLongerSection.js';
+import { placeTimeOf, placeTimeSql } from './placeTime.js';
 import { writeLifetime, type LifetimeGate } from '../../services/sync/lifetimeWrites.js';
 import { flagMissingExperiences } from '../../services/sync/missingDetection.js';
 import { answerStandingUnderLock } from './standingController.js';
@@ -208,18 +209,59 @@ describe('a place its run reads as gone (#2584)', () => {
     expect(await standing(NELSON)).toEqual({ gone: true, stands: false, recordStands: false });
   });
 
-  it('is revealed when a reader asks for what is gone, and never otherwise', async () => {
+  it('is in its kind\'s section, marked by how and when it ended; a place yet to open is in none (ADR-0217 d7)', async () => {
     await runSays(NELSON, [{ from: year(1809), ended: true, until: { ...year(1966), property: 'P576' }, ending: 'destroyed', what: null }]);
     await runSays(JEDDAH, [open(year(2028))]);
 
-    const { rows } = await pool.query<{ id: number; shown: boolean; with_gone: boolean }>(
-      `SELECT e.id, ${placeShownSql('e')} AS shown, ${experienceShownWithGoneSql('e')} AS with_gone
+    const { rows } = await pool.query<{ id: number; shown: boolean; in_section: boolean; mark: unknown }>(
+      `SELECT e.id, ${placeShownSql('e')} AS shown, ${placeNoLongerSql('e')} AS in_section,
+              (SELECT ${noLongerMarkSql('m', 'e')} FROM source_records m WHERE m.experience_id = e.id AND m.kind_id IS NOT NULL) AS mark
          FROM experiences e WHERE e.id = ANY($1::int[]) ORDER BY e.id`, [[NELSON, JEDDAH]]);
-    // The Jeddah Tower stands nowhere yet and is not gone: it is in neither list.
+    // The Jeddah Tower stands nowhere yet and is not gone: it is in no list and no section.
     expect(rows).toEqual([
-      { id: NELSON, shown: false, with_gone: true },
-      { id: JEDDAH, shown: false, with_gone: false },
+      { id: NELSON, shown: false, in_section: true, mark: {
+        cause: 'place', ending: 'destroyed', until: { year: 1966, month: null, day: null, span: null, circa: false },
+        tickable: true, kept_outside: false,
+      } },
+      { id: JEDDAH, shown: false, in_section: false, mark: null },
     ]);
+  });
+
+  it('takes no tick where it ended before 1900: Old St. Peter\'s stood until 1505 (ADR-0225 d44)', async () => {
+    // The fixture's own place stands in for the basilica: from 326 until 1505, how it ended not said.
+    await runSays(NELSON, [{ from: year(326), ended: true, until: { ...year(1505), property: 'P576' }, ending: null, what: null }]);
+
+    const { rows } = await pool.query<{ mark: { tickable: boolean; ending: string | null } }>(
+      `SELECT (SELECT ${noLongerMarkSql('m', 'e')} FROM source_records m WHERE m.experience_id = e.id AND m.kind_id IS NOT NULL) AS mark
+         FROM experiences e WHERE e.id = $1`, [NELSON]);
+    expect(rows[0].mark).toMatchObject({ cause: 'place', ending: null, tickable: false, until: expect.objectContaining({ year: 1505 }) });
+  });
+
+  it("gives its card both periods of a place rebuilt: the Cathedral of Christ the Saviour's dates line (#2649)", async () => {
+    // The fixture's own place stands in for the cathedral: built 1883, destroyed on 5 December 1931, rebuilt 2000.
+    const day = (y: number, m: number, d: number): SourcedDate => ({ ...year(y), month: m, day: d, property: 'P576' });
+    await runSays(NELSON, [
+      { from: year(1883), ended: true, until: day(1931, 12, 5), ending: 'destroyed', what: null },
+      { from: year(2000), ended: false, until: null, ending: null, what: null },
+    ]);
+
+    const { rows } = await pool.query<{ time: Parameters<typeof placeTimeOf>[0] }>(
+      `SELECT ${placeTimeSql('e')} AS time FROM experiences e WHERE e.id = $1`, [NELSON]);
+    const at = (y: number, month: number | null = null, d: number | null = null) => ({ year: y, month, day: d, span: null, circa: false });
+    expect(placeTimeOf(rows[0].time)).toEqual({
+      stood: [
+        { from: at(1883), ended: true, until: at(1931, 12, 5), ending: 'destroyed' },
+        { from: at(2000), ended: false, until: null, ending: null },
+      ],
+      used: [],
+      kinds: [],
+    });
+  });
+
+  it('gives a card with no period an empty time, which draws no line', async () => {
+    const { rows } = await pool.query<{ time: Parameters<typeof placeTimeOf>[0] }>(
+      `SELECT ${placeTimeSql('e')} AS time FROM experiences e WHERE e.id = $1`, [KAKHOVKA]);
+    expect(placeTimeOf(rows[0].time)).toEqual({ stood: [], used: [], kinds: [] });
   });
 
   it('is never asked about when its source stops listing it, while a place yet to open is', async () => {

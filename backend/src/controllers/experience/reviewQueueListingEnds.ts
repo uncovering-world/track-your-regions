@@ -8,7 +8,7 @@
  * card links. The curator may pick it, give another day, or none.
  */
 
-import { MEMBERSHIPS, keptAsFormerSql } from '../../db/membership.js';
+import { MEMBERSHIPS, listKeptOutsideSql } from '../../db/membership.js';
 import { listingEndsOf, type ListingEndOffer } from '../../services/sync/heritageStatements.js';
 import { UNESCO_SOURCE_ID } from '../../db/inscription.js';
 import { termsOf } from '../../services/sync/subset/entities.js';
@@ -24,7 +24,7 @@ type LabelledOffer = ListingEndOffer & { label: string | null };
  */
 export function keptListingSiteSql(experience = 'e'): string {
   return `(SELECT k.external_id FROM ${MEMBERSHIPS} k
-            WHERE k.experience_id = ${experience}.id AND k.source_id = ${UNESCO_SOURCE_ID} AND ${keptAsFormerSql('k')}
+            WHERE k.experience_id = ${experience}.id AND k.source_id = ${UNESCO_SOURCE_ID} AND ${listKeptOutsideSql('k')}
               AND k.source_membership = 'present'
               AND NOT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} o
                                WHERE o.experience_id = k.experience_id AND o.kind_id IS NOT NULL AND o.id <> k.id)
