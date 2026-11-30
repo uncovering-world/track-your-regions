@@ -436,17 +436,18 @@ describe('the question the run wrote down', () => {
     );
   }
 
-  it('is on the card itself, beside the sentence saying what is being held', () => {
+  it('is the claim the card opens its question with', () => {
     renderArrival(arrival([{ kindId: 5, why: { code: 'antiquities-department', evidence: { artMuseum: null } } }]));
 
-    expect(screen.getByText(/The run asks:/)).toBeInTheDocument();
-    expect(screen.getByText(/An art museum with an antiquities department\./)).toBeInTheDocument();
+    const claim = screen.getByText(/An art museum with an antiquities department\./);
+    const question = screen.getByRole('heading', { name: /Archaeology|archaeolog/i });
+    expect(claim.compareDocumentPosition(question) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('says nothing on a row the rule admitted by itself', () => {
     renderArrival(arrival([]));
 
-    expect(screen.queryByText(/The run asks:/)).toBeNull();
+    expect(screen.queryByText(/antiquities department/)).toBeNull();
   });
 
 });

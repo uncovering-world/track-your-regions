@@ -1,5 +1,6 @@
 /**
- * Tests for a refusal of a place in two kinds (#1264).
+ * Tests for a refusal of a place in two kinds (#1264), and of one under every
+ * bar of the world tier (#2650).
  *
  * The Capitoline Museums with no kind offering them: the Archaeology rule and
  * the Places of worship rule have refused them, and Art Museums has too, so the
@@ -18,11 +19,14 @@ vi.mock('../../api/curation', async (original) => ({
   ...await original<typeof import('../../api/curation')>(),
   setExperienceAdmission: vi.fn(),
 }));
+vi.mock('../../api/admissionFigures', () => ({ fetchAdmissionFigures: vi.fn() }));
 
 import { setExperienceAdmission } from '../../api/curation';
+import { fetchAdmissionFigures, type AdmissionFigures } from '../../api/admissionFigures';
 import { KeptOutCard, RefusedCard } from './RefusedCards';
 
 const mockedAdmission = vi.mocked(setExperienceAdmission);
+const mockedFigures = vi.mocked(fetchAdmissionFigures);
 
 beforeEach(() => {
   mockedAdmission.mockReset().mockResolvedValue({} as Awaited<ReturnType<typeof setExperienceAdmission>>);
@@ -131,7 +135,7 @@ describe('a refusal a curator kept out', () => {
       </QueryClientProvider>,
     );
 
-    expect(screen.getByText('Readers still see this place under Art Museums; this keeps it out of Archaeology alone.'))
+    expect(screen.getByText('Readers still see this place under Art Museums. This keeps it out of Archaeology alone.'))
       .toBeInTheDocument();
   });
 
@@ -173,5 +177,93 @@ describe('a refusal a curator kept out', () => {
     expect(screen.getByText(/Kept out on .* — recorded by the system: released when the batch answer of 14 September 2026 was read/))
       .toBeInTheDocument();
     expect(screen.queryByText(/“/)).not.toBeInTheDocument();
+  });
+});
+
+/**
+ * Aqua Claudia, refused by Archaeology under every bar of run 1055's world
+ * tier (#2650): the claim, the question, its answers, then the figures folded,
+ * the place against each bar and the marks no guide or list gives it. The
+ * item is the fixture's own, not the aqueduct's.
+ */
+describe('a refusal under every bar of the world tier', () => {
+  const AQUA: AdmissionFigures = {
+    place: { editions: 24, readers: 45_185, guide: false, atlas: false, heritage: false },
+    bars: { editions: 34, readers: 147_700, guidedReaders: 24_927, year: '2025-11 to 2026-10' },
+    median: null,
+    item: 'Q9870001', wikipediaUrl: 'https://en.wikipedia.org/wiki/Aqua_Claudia',
+  };
+  const aqua = () => refusal({
+    id: 7702, external_id: 'Q9870001', name: 'Aqua Claudia', membership_id: 31,
+    admission_why: { code: 'below-world-bars', evidence: { editions: 24, readers: 45_185, guide: false, atlas: false, heritage: false } },
+  });
+
+  beforeEach(() => mockedFigures.mockReset().mockResolvedValue(AQUA));
+
+  it('claims it, asks the question and answers right under it', async () => {
+    renderCard([aqua()]);
+
+    const claim = screen.getByText('The rule took it out of Archaeology: it is under every bar of the world tier.');
+    const question = screen.getByRole('heading', { name: 'Should Aqua Claudia be in Archaeology?' });
+    expect(claim.compareDocumentPosition(question) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(question.nextElementSibling).toContainElement(screen.getByRole('button', { name: 'Keep out' }));
+    expect(mockedFigures).toHaveBeenCalledWith(31);
+  });
+
+  it('folds the place against each bar, a dash where a guide does not use it, and links each source', async () => {
+    renderCard([aqua()]);
+
+    // Closed until opened, as on the closure card: the claim and the question are what is read first.
+    const fold = await screen.findByRole('button', { name: 'What we read about it, and where' });
+    expect(fold).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText(/Readers are counted from/)).not.toBeVisible();
+    fireEvent.click(fold);
+    expect(fold).toHaveAttribute('aria-expanded', 'true');
+    const table = await screen.findByRole('table');
+    const rows = within(table).getAllByRole('row').map((row) => row.textContent);
+    expect(rows).toEqual([
+      'WhatAqua ClaudiaThe barSource',
+      'Wikipedia editions2434Wikipedia ↗',
+      'Readers a year45,185147,700Page views ↗',
+      'Readers a year, where a guide uses it—24,927Page views ↗',
+      'A travel guide uses itNoWikivoyage ↗',
+      'Atlas Obscura lists itNoAtlas Obscura ↗',
+      'On the World Heritage ListNoWorld Heritage List ↗',
+    ]);
+    expect(screen.getByText('The bars are those of the run that judged it. Readers are counted from November 2025 to October 2026.'))
+      .toBeInTheDocument();
+    expect(within(table).getByRole('link', { name: 'Wikivoyage ↗' }))
+      .toHaveAttribute('href', 'https://www.wikidata.org/wiki/Q9870001#sitelinks-wikivoyage');
+  });
+
+  it('puts it back as worth a visit, and says a remembered put-back asks again only on a new reason or mark', async () => {
+    renderCard([aqua()]);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Put back' }));
+    expect(screen.getByText('Why put it back?')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Worth a visit, though its figures are low' }));
+    expect(mockedAdmission).not.toHaveBeenCalled();
+    expect(screen.getByText(
+      'Later runs keep it in Archaeology. They ask you again only for another reason, or if a guide or a list starts or stops naming it.',
+    )).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Put back: worth a visit, though its figures are low' }));
+    await waitFor(() => expect(mockedAdmission).toHaveBeenCalledWith(7702, {
+      decision: 'override', reasonCode: 'missing-from-rule', membershipId: 31, remember: true,
+    }));
+  });
+
+  it('offers the same put-back words on the kept-out card, where the same figures fold', async () => {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={client}>
+        <KeptOutCard item={{ ...aqua(), answered_at: '2026-11-12T10:00:00Z' }} onDone={() => {}} />
+      </QueryClientProvider>,
+    );
+
+    expect(await screen.findByRole('button', { name: 'What we read about it, and where' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Put back' }));
+    expect(screen.getByText('Why put it back?')).toBeInTheDocument();
+    expect(screen.getByRole('menuitem', { name: 'Worth a visit, though its figures are low' })).toBeInTheDocument();
   });
 });

@@ -10,6 +10,7 @@
 import { admissionLine } from './admissionWords';
 import type { KindRule } from '../../api/kindRule';
 import { kindNoun, typeLabelFor, typeOptionsFor } from '../../utils/experienceTypes';
+import { readershipYearWords } from '../../utils/dateFormat';
 
 type KeptOut = NonNullable<KindRule['keptOut']>[number];
 type World = NonNullable<KindRule['world']>;
@@ -28,12 +29,6 @@ const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 /** "a", "a or b", "a, b or c". */
 const either = (words: readonly string[]) =>
   (words.length > 1 ? `${words.slice(0, -1).join(', ')} or ${words.at(-1)}` : words[0] ?? '');
-
-/** A readership year as a person says it: "2025-11 to 2026-10" reads "November 2025 to October 2026". */
-function monthsOf(year: string): string {
-  return year.replace(/(\d{4})-(\d{2})/g, (_, y: string, m: string) =>
-    `${new Date(Date.UTC(Number(y), Number(m) - 1, 1)).toLocaleString('en', { month: 'long', timeZone: 'UTC' })} ${y}`);
-}
 
 /** When a refusal does not hold, in words; empty where it always does. */
 function unlessWords(refusal: KeptOut, kindId: number, kindName: string): string {
@@ -66,7 +61,7 @@ function worldWords(world: World): string {
       + ` (the top ${top(world.guidedQuantile)})`);
   }
   const after = [
-    world.year && `Readers are counted from ${monthsOf(world.year)}.`,
+    world.year && `Readers are counted from ${readershipYearWords(world.year)}.`,
     `A place already in stays while it reaches ${Math.round(world.stayShare * 100)} % of a line.`,
   ].filter(Boolean).join(' ');
   return [`A place gets in on its fame among the ${count(world.pool)} places the last run read:`, ...lines, after].join('\n');
