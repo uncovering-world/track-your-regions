@@ -28,6 +28,7 @@
  * that existed came to disagree.
  */
 
+import { admissionLine, recordedWhy } from '../curation/admissionWords';
 import { POINT_VERDICT_ACTIONS, type CurationLogAction } from '@tyr/shared/curationLog';
 import { commemoratesOf, subjectLineParts } from '@tyr/shared/commemorates';
 import { fieldLabel } from '../curation/fieldMeaning';
@@ -476,7 +477,10 @@ function formatDeclinedHeld(d: Record<string, unknown>): string | null {
  */
 function formatAdmission(d: Record<string, unknown>): string | null {
   const lines: string[] = [];
-  if (d.reason) lines.push(`The rule said: ${d.reason}`);
+  // The rule's code in words (#2650); an act logged before the codes holds its sentence.
+  const why = recordedWhy(d.why);
+  if (why) lines.push(`The rule said: ${admissionLine(why).text}`);
+  else if (d.reason) lines.push(`The rule said: ${d.reason}`);
   if (d.note) lines.push(`“${d.note}”`);
   // A script's words about how the answer came about (the unread batch's pins,
   // read as a list, ADR-0096): the system's, so never in the curator's quotes (#2195).

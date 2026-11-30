@@ -110,7 +110,7 @@ function RefusalSection({ item, heading, onDone }: { item: ReviewQueueItem; head
         <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 1 }}>{heading}</Typography>
       )}
       <RefusalLine
-        reason={item.admission_reason}
+        why={item.admission_why}
         works={item.counted_works}
         held={item.counted_works_total}
         name={item.name}
@@ -190,7 +190,8 @@ export function KeptOutCard({ item, onDone }: { item: ReviewQueueItem; onDone: O
             list a mis-click is undone from, so it is the last place to make someone
             re-read the rule's own wording to work out what they are putting back. */}
         <RefusalLine
-          reason={item.admission_reason}
+          why={item.admission_why}
+          keptOut={{ reasonCode: item.answer_reason_code ?? null }}
           works={item.counted_works}
           held={item.counted_works_total}
           name={item.name}

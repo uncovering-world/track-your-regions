@@ -9,10 +9,9 @@
  * History in `note`, across the two value columns.
  */
 
-import { CURATOR_REFUSAL_REASON } from '@tyr/shared/lifecycle';
 import { AGAINST_THE_RULE_ACTIONS, type CurationLogAction } from '@tyr/shared/curationLog';
 import { fieldLabel as fieldWord } from '../curation/fieldMeaning';
-import { refusalSummary } from '../curation/refusalReason';
+import { admissionLine, recordedWhy } from '../curation/admissionWords';
 import { typeLabelFor } from '../../utils/experienceTypes';
 import { heritageValueText } from '../../utils/heritageWords';
 import { plural } from '../../utils/plural';
@@ -270,13 +269,16 @@ export function actNote(act: Act): string | null {
 }
 
 /**
- * Why the rule decided as it did, for a verdict on it: the rule's reason in
- * words (`refusalSummary`). A curator's own no has none; nor has an act no rule
- * decided.
+ * Why the rule decided as it did, for a verdict on it: the rule's code in
+ * words (`admissionLine`). An act logged before the codes holds the rule's
+ * sentence of the time, shown as it was recorded. A curator's own no has
+ * none; nor has an act no rule decided.
  */
 export function actWhy(act: Act): string | null {
   if (!['admission_overridden', 'admission_confirmed', 'admission_pin_released'].includes(act.action)) return null;
+  const why = recordedWhy(act.details?.why);
+  if (why) return why.code === 'curator' ? null : admissionLine(why).text;
   const reason = text(act.details?.reason);
-  if (!reason || reason === CURATOR_REFUSAL_REASON) return null;
-  return refusalSummary(reason).text;
+  if (!reason || reason.startsWith('kept out by a curator')) return null;
+  return reason;
 }

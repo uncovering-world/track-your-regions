@@ -188,7 +188,7 @@ describe("an arrival's card asks its kind's question first (#2185)", () => {
     mockedLead.mockResolvedValue(null);
     mockedNeighbours.mockResolvedValue({
       kept: { placeId: 40682, name: 'Pagoda of Fogong Temple', imageUrl: null, imageCredit: null },
-      refused: { placeId: 15020, name: 'Mast of a radio station', imageUrl: null, imageCredit: null, reason: 'kept out by a curator' },
+      refused: { placeId: 15020, name: 'Mast of a radio station', imageUrl: null, imageCredit: null, why: { code: 'curator', evidence: {} }, answerReasonCode: null },
     });
     renderCard(arrival());
 
@@ -205,13 +205,13 @@ describe("an arrival's card asks its kind's question first (#2185)", () => {
       kept: null,
       refused: {
         placeId: 51230, name: 'Torre Scappi', imageUrl: null, imageCredit: null,
-        reason: '1 Wikipedia editions, under the 2 the surroundings tier asks for',
+        why: { code: 'under-surroundings-editions', evidence: { editions: 1, floor: 2 } }, answerReasonCode: null,
       },
     });
     renderCard(arrival());
 
     const block = await screen.findByRole('region', { name: 'Towers in the catalogue' });
-    expect(await within(block).findByText(/— kept out: /)).toBeInTheDocument();
+    expect(await within(block).findByText('— 1 Wikipedia edition, too few for its surroundings')).toBeInTheDocument();
     expect(within(block).queryByText(/not a tower/)).toBeNull();
   });
 
@@ -219,7 +219,7 @@ describe("an arrival's card asks its kind's question first (#2185)", () => {
     mockedLead.mockResolvedValue(null);
     mockedNeighbours.mockResolvedValue({
       kept: null,
-      refused: { placeId: 51231, name: 'Old Water Tower', imageUrl: null, imageCredit: null, reason: 'editorial exclusion: a water tank, not a tower to visit' },
+      refused: { placeId: 51231, name: 'Old Water Tower', imageUrl: null, imageCredit: null, why: { code: 'editorial', evidence: { note: 'a water tank, not a tower to visit' } }, answerReasonCode: null },
     });
     renderCard(arrival());
 
@@ -235,7 +235,7 @@ describe("an arrival's card asks its kind's question first (#2185)", () => {
 
   it("keeps the heading with the kind's rule behind ⓘ where no neighbour was answered yet", async () => {
     mockedLead.mockResolvedValue(null);
-    mockedRule.mockResolvedValue({ keptOut: [{ reason: 'a lighthouse, not a tower', unless: null, unlessTypes: [] }], world: null, surroundings: null });
+    mockedRule.mockResolvedValue({ keptOut: [{ why: { code: 'not-this-kind', evidence: { label: 'lighthouse' } }, unless: null, unlessTypes: [] }], world: null, surroundings: null });
     renderCard(arrival());
 
     const block = await screen.findByRole('region', { name: 'Towers in the catalogue' });

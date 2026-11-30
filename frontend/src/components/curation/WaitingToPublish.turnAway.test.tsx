@@ -52,7 +52,7 @@ function renderCard(item: ReviewQueueItem = arrival()) {
 }
 
 beforeEach(() => {
-  mockedRefuse.mockReset().mockResolvedValue({ experienceId: DORMITION.id, admission: 'refused', reason: 'kept out by a curator' });
+  mockedRefuse.mockReset().mockResolvedValue({ experienceId: DORMITION.id, admission: 'refused', why: { code: 'curator', evidence: {} } });
 });
 
 describe('an arrival turned away (#863)', () => {

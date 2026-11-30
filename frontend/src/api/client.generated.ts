@@ -4299,6 +4299,86 @@ export const AdmissionPinAnswer = {
 } as const;
 
 /**
+ * Why, from the closed list of `@tyr/shared/admission`.
+ */
+export type AdmissionWhyCode = typeof AdmissionWhyCode[keyof typeof AdmissionWhyCode];
+
+
+export const AdmissionWhyCode = {
+  'below-world-bars': 'below-world-bars',
+  'admitted-by-a-mark': 'admitted-by-a-mark',
+  'kept-as-last-read': 'kept-as-last-read',
+  'admitted-surroundings': 'admitted-surroundings',
+  'stays-surroundings': 'stays-surroundings',
+  'kept-surroundings-unread': 'kept-surroundings-unread',
+  'below-surroundings-cut': 'below-surroundings-cut',
+  'under-surroundings-editions': 'under-surroundings-editions',
+  'under-surroundings-readers': 'under-surroundings-readers',
+  'too-few-neighbours': 'too-few-neighbours',
+  'needs-a-guide': 'needs-a-guide',
+  'no-class': 'no-class',
+  'not-this-kind': 'not-this-kind',
+  'another-kind': 'another-kind',
+  'no-kind-yet': 'no-kind-yet',
+  'not-built': 'not-built',
+  'not-a-place-to-visit': 'not-a-place-to-visit',
+  'no-coordinate': 'no-coordinate',
+  'off-earth': 'off-earth',
+  'inside-a-venue': 'inside-a-venue',
+  'held-by': 'held-by',
+  'part-of-a-whole': 'part-of-a-whole',
+  'folded-into': 'folded-into',
+  'container-unread': 'container-unread',
+  'typed-not-this-kind': 'typed-not-this-kind',
+  'type-not-place': 'type-not-place',
+  'placed-at-no-venue': 'placed-at-no-venue',
+  'ambiguous-venue': 'ambiguous-venue',
+  'painting-share': 'painting-share',
+  'another-purpose': 'another-purpose',
+  'nothing-to-judge': 'nothing-to-judge',
+  'site-not-venue': 'site-not-venue',
+  'kill-list': 'kill-list',
+  'not-a-museum-class': 'not-a-museum-class',
+  'works-unseen': 'works-unseen',
+  editorial: 'editorial',
+  'no-row': 'no-row',
+  'natural-history': 'natural-history',
+  'not-archaeology-museum': 'not-archaeology-museum',
+  'antiquities-department': 'antiquities-department',
+  'below-line': 'below-line',
+  'held-part': 'held-part',
+  'in-use-today': 'in-use-today',
+  'living-place': 'living-place',
+  'no-ruin': 'no-ruin',
+  'retreat-center': 'retreat-center',
+  'tower-not-worship': 'tower-not-worship',
+  'street-art-kind': 'street-art-kind',
+  'street-art-unmarked': 'street-art-unmarked',
+  'held-work': 'held-work',
+  'named-by-category': 'named-by-category',
+  'osm-site': 'osm-site',
+  'not-in-run': 'not-in-run',
+  curator: 'curator',
+  'no-longer-listed': 'no-longer-listed',
+  'nothing-to-see': 'nothing-to-see',
+} as const;
+
+/**
+ * The figures and names the rule read, by name: counts, labels, Wikidata items, flags. Printed, never filtered.
+ */
+export type AdmissionWhyEvidence = {[key: string]: string | number | boolean | null | readonly (string | number)[]};
+
+/**
+ * Why a kind's rule admitted or refused a membership: a code, and what the rule read (#2650).
+ */
+export interface AdmissionWhy {
+  /** Why, from the closed list of `@tyr/shared/admission`. */
+  code: AdmissionWhyCode;
+  /** The figures and names the rule read, by name: counts, labels, Wikidata items, flags. Printed, never filtered. */
+  evidence: AdmissionWhyEvidence;
+}
+
+/**
  * A curator's admission pin on one membership (#1369).
  */
 export interface AdmissionPin {
@@ -4316,11 +4396,8 @@ export interface AdmissionPin {
   kindName: string;
   /** The curator's answer the pin holds: put back (`admitted`) or kept out (`refused`). */
   answer: AdmissionPinAnswer;
-  /**
-     * The rule's reason the answer was given to: the refusal a put-back overrode, or the one a kept-out answer agreed with; null where the pin answered the run's admission (a curator's own refusal of an arrival).
-     * @nullable
-     */
-  answeredReason: string | null;
+  /** Why the rule refused it when the answer was given: the refusal a put-back overrode, or the one a kept-out answer agreed with; null where the pin answered the run's admission (a curator's own refusal of an arrival), or was answered before the codes (#2650). */
+  answeredWhy: AdmissionWhy | null;
   /** When the answer was given. */
   answeredAt: string | null;
   /**
@@ -4593,6 +4670,34 @@ export interface HeritageFacts {
   /** The stays on the List of World Heritage in Danger. */
   stays: HeritageFactsStaysItem[];
 }
+
+/**
+ * The reason the curator gave on keeping it out, the curation log's (#863). Kept-out items only.
+ */
+export type ReviewQueueItemAnswerReasonCode = typeof ReviewQueueItemAnswerReasonCode[keyof typeof ReviewQueueItemAnswerReasonCode] | null;
+
+
+export const ReviewQueueItemAnswerReasonCode = {
+  'not-this-kind': 'not-this-kind',
+  'not-worth-a-visit': 'not-worth-a-visit',
+  'not-one-place': 'not-one-place',
+  'wrong-place': 'wrong-place',
+  duplicate: 'duplicate',
+  gone: 'gone',
+  'source-text': 'source-text',
+  'missing-from-rule': 'missing-from-rule',
+  'never-gone': 'never-gone',
+  rebuilt: 'rebuilt',
+  'source-page': 'source-page',
+  'place-history': 'place-history',
+  'own-website': 'own-website',
+  'official-notice': 'official-notice',
+  reopened: 'reopened',
+  'never-closed': 'never-closed',
+  'no-longer-seasonal': 'no-longer-seasonal',
+  'never-seasonal': 'never-seasonal',
+  other: 'other',
+} as const;
 
 export type ProposedFieldSignificance = typeof ProposedFieldSignificance[keyof typeof ProposedFieldSignificance];
 
@@ -5482,24 +5587,18 @@ export interface PinQuestion {
   answer: PinQuestionAnswer;
   /** What the run said when the curator answered. */
   answeredVerdict: PinQuestionAnsweredVerdict;
-  /**
-     * That run's reason for a refusal, in the rule's words.
-     * @nullable
-     */
-  answeredReason: string | null;
+  /** Why that run refused it; null for an admission, or a pin answered before the codes (#2650). */
+  answeredWhy: AdmissionWhy | null;
   /** What a run says now. */
   askedVerdict: PinQuestionAskedVerdict;
-  /**
-     * Its reason for a refusal; null for an admission.
-     * @nullable
-     */
-  askedReason: string | null;
+  /** Why it refuses it now; null for an admission. */
+  askedWhy: AdmissionWhy | null;
   /**
      * When a run first asked this question.
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
      */
   askedAt: string;
-  /** The run says what the curator answered over, in the same words: asked again on request after a rule changed (#1370), not because the rule moved. */
+  /** The run says what the curator answered over, the same verdict for the same reason (`sameQuestion`): asked again on request after a rule changed (#1370), not because the rule moved. */
   restated: boolean;
   /** When the curator gave the answer the pin stands on. */
   answeredAt: string | null;
@@ -5791,6 +5890,18 @@ export type ReviewQueueItemListingEndOffer = {
 };
 
 /**
+ * Each kind's question about a row a door alone admitted, its code and figures (ADR-0058, #2650): one per kind whose source still lists it; null where none asks.
+ */
+export type ReviewQueueItemAdmissionWhys = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  kindId: number;
+  why: AdmissionWhy;
+}[] | null;
+
+/**
  * An object waiting on a curator, or one a curator can take a verdict back from.
  */
 export interface ReviewQueueItem {
@@ -5855,19 +5966,15 @@ export interface ReviewQueueItem {
   listing_end_offer?: ReviewQueueItemListingEndOffer;
   /** On a World Heritage arrival: what the List says of the site, each fact with where it came from. */
   heritage?: HeritageFacts;
-  /**
-     * The run's own question about a row it could not settle by its rule (ADR-0058).
-     * @nullable
-     */
-  admission_note?: string | null;
+  /** Each kind's question about a row a door alone admitted, its code and figures (ADR-0058, #2650): one per kind whose source still lists it; null where none asks. */
+  admission_whys?: ReviewQueueItemAdmissionWhys;
   in_danger?: boolean;
   /** The year the site was listed in danger. */
   danger_since?: number | null;
-  /**
-     * Why this kind turned the row down, in the rule's own words.
-     * @nullable
-     */
-  admission_reason?: string | null;
+  /** Why this kind turned the row down: the rule's code and the figures it read, or a curator's code (#2650). */
+  admission_why?: AdmissionWhy | null;
+  /** The reason the curator gave on keeping it out, the curation log's (#863). Kept-out items only. */
+  answer_reason_code?: ReviewQueueItemAnswerReasonCode;
   /** When a curator answered, read from the curation log. Kept-out items only. */
   answered_at?: string | null;
   /**
@@ -7529,9 +7636,78 @@ export const PinQuestionAnswerBodyAskedVerdict = {
   refused: 'refused',
 } as const;
 
+export type PinQuestionAnswerBodyAskedWhyCode = typeof PinQuestionAnswerBodyAskedWhyCode[keyof typeof PinQuestionAnswerBodyAskedWhyCode];
+
+
+export const PinQuestionAnswerBodyAskedWhyCode = {
+  'below-world-bars': 'below-world-bars',
+  'admitted-by-a-mark': 'admitted-by-a-mark',
+  'kept-as-last-read': 'kept-as-last-read',
+  'admitted-surroundings': 'admitted-surroundings',
+  'stays-surroundings': 'stays-surroundings',
+  'kept-surroundings-unread': 'kept-surroundings-unread',
+  'below-surroundings-cut': 'below-surroundings-cut',
+  'under-surroundings-editions': 'under-surroundings-editions',
+  'under-surroundings-readers': 'under-surroundings-readers',
+  'too-few-neighbours': 'too-few-neighbours',
+  'needs-a-guide': 'needs-a-guide',
+  'no-class': 'no-class',
+  'not-this-kind': 'not-this-kind',
+  'another-kind': 'another-kind',
+  'no-kind-yet': 'no-kind-yet',
+  'not-built': 'not-built',
+  'not-a-place-to-visit': 'not-a-place-to-visit',
+  'no-coordinate': 'no-coordinate',
+  'off-earth': 'off-earth',
+  'inside-a-venue': 'inside-a-venue',
+  'held-by': 'held-by',
+  'part-of-a-whole': 'part-of-a-whole',
+  'folded-into': 'folded-into',
+  'container-unread': 'container-unread',
+  'typed-not-this-kind': 'typed-not-this-kind',
+  'type-not-place': 'type-not-place',
+  'placed-at-no-venue': 'placed-at-no-venue',
+  'ambiguous-venue': 'ambiguous-venue',
+  'painting-share': 'painting-share',
+  'another-purpose': 'another-purpose',
+  'nothing-to-judge': 'nothing-to-judge',
+  'site-not-venue': 'site-not-venue',
+  'kill-list': 'kill-list',
+  'not-a-museum-class': 'not-a-museum-class',
+  'works-unseen': 'works-unseen',
+  editorial: 'editorial',
+  'no-row': 'no-row',
+  'natural-history': 'natural-history',
+  'not-archaeology-museum': 'not-archaeology-museum',
+  'antiquities-department': 'antiquities-department',
+  'below-line': 'below-line',
+  'held-part': 'held-part',
+  'in-use-today': 'in-use-today',
+  'living-place': 'living-place',
+  'no-ruin': 'no-ruin',
+  'retreat-center': 'retreat-center',
+  'tower-not-worship': 'tower-not-worship',
+  'street-art-kind': 'street-art-kind',
+  'street-art-unmarked': 'street-art-unmarked',
+  'held-work': 'held-work',
+  'named-by-category': 'named-by-category',
+  'osm-site': 'osm-site',
+  'not-in-run': 'not-in-run',
+  curator: 'curator',
+  'no-longer-listed': 'no-longer-listed',
+  'nothing-to-see': 'nothing-to-see',
+} as const;
+
+export type PinQuestionAnswerBodyAskedWhyEvidence = {[key: string]: string | number | boolean | null | readonly (string | number)[]};
+
+export type PinQuestionAnswerBodyAskedWhy = {
+  code: PinQuestionAnswerBodyAskedWhyCode;
+  evidence: PinQuestionAnswerBodyAskedWhyEvidence;
+} | null;
+
 export type PinQuestionAnswerBodyAsked = {
   verdict: PinQuestionAnswerBodyAskedVerdict;
-  reason: string | null;
+  why: PinQuestionAnswerBodyAskedWhy;
 };
 
 export interface PinQuestionAnswerBody {
@@ -7759,6 +7935,34 @@ export const PlaceKindState = {
 } as const;
 
 /**
+ * The reason the curator gave on keeping it out (#863), the curation log's; null where none was given.
+ */
+export type PlaceKindStandingAnswerReasonCode = typeof PlaceKindStandingAnswerReasonCode[keyof typeof PlaceKindStandingAnswerReasonCode] | null;
+
+
+export const PlaceKindStandingAnswerReasonCode = {
+  'not-this-kind': 'not-this-kind',
+  'not-worth-a-visit': 'not-worth-a-visit',
+  'not-one-place': 'not-one-place',
+  'wrong-place': 'wrong-place',
+  duplicate: 'duplicate',
+  gone: 'gone',
+  'source-text': 'source-text',
+  'missing-from-rule': 'missing-from-rule',
+  'never-gone': 'never-gone',
+  rebuilt: 'rebuilt',
+  'source-page': 'source-page',
+  'place-history': 'place-history',
+  'own-website': 'own-website',
+  'official-notice': 'official-notice',
+  reopened: 'reopened',
+  'never-closed': 'never-closed',
+  'no-longer-seasonal': 'no-longer-seasonal',
+  'never-seasonal': 'never-seasonal',
+  other: 'other',
+} as const;
+
+/**
  * One kind of a place, with where it stands (#2022).
  */
 export interface PlaceKindStanding {
@@ -7780,11 +7984,10 @@ export interface PlaceKindStanding {
   type: string | null;
   /** offered: readers find the place in this kind; waiting: an arrival a curator has not passed; kept-out: a curator's refusal, pinned; refused: the kind's rule refuses it. */
   state: PlaceKindState;
-  /**
-     * The reason a refused or kept-out membership carries.
-     * @nullable
-     */
-  reason: string | null;
+  /** Why a refused or kept-out membership is out: the rule's code and figures, or a curator's (`curator`, `nothing-to-see`, `no-longer-listed`); null where none is recorded yet. */
+  why: AdmissionWhy | null;
+  /** The reason the curator gave on keeping it out (#863), the curation log's; null where none was given. */
+  answerReasonCode: PlaceKindStandingAnswerReasonCode;
   /** Whether a curator put the place into this kind by hand, no run offering it there (#2035). */
   added: boolean;
   /** When a curator kept it out, or added it. */
@@ -8460,8 +8663,8 @@ export interface RefuseArrivalResult {
      */
   experienceId: number;
   admission: 'refused';
-  /** The reason the kept-out list shows. */
-  reason: string;
+  /** A curator's refusal: the code the membership now holds. */
+  why: AdmissionWhy;
 }
 
 /**
@@ -9665,6 +9868,34 @@ export type KindNeighboursKept = {
 } | null;
 
 /**
+ * The reason the curator gave with the refusal, the curation log's (#863); null where none was given.
+ */
+export type KindNeighboursRefusedAnswerReasonCode = typeof KindNeighboursRefusedAnswerReasonCode[keyof typeof KindNeighboursRefusedAnswerReasonCode] | null;
+
+
+export const KindNeighboursRefusedAnswerReasonCode = {
+  'not-this-kind': 'not-this-kind',
+  'not-worth-a-visit': 'not-worth-a-visit',
+  'not-one-place': 'not-one-place',
+  'wrong-place': 'wrong-place',
+  duplicate: 'duplicate',
+  gone: 'gone',
+  'source-text': 'source-text',
+  'missing-from-rule': 'missing-from-rule',
+  'never-gone': 'never-gone',
+  rebuilt: 'rebuilt',
+  'source-page': 'source-page',
+  'place-history': 'place-history',
+  'own-website': 'own-website',
+  'official-notice': 'official-notice',
+  reopened: 'reopened',
+  'never-closed': 'never-closed',
+  'no-longer-seasonal': 'no-longer-seasonal',
+  'never-seasonal': 'never-seasonal',
+  other: 'other',
+} as const;
+
+/**
  * The place of the same kind and type a curator turned away from the kind most recently, one the caller may be shown; null where none is.
  */
 export type KindNeighboursRefused = {
@@ -9677,11 +9908,10 @@ export type KindNeighboursRefused = {
   /** @nullable */
   imageUrl: string | null;
   imageCredit: ImageCredit | null;
-  /**
-     * Why the place is out of the kind, as the membership records it: a curator's "kept out by a curator", or the rule's own reason a curator upheld, which may be about the place's fame or state rather than its kind.
-     * @nullable
-     */
-  reason: string | null;
+  /** Why the place is out of the kind, as the membership records it: a curator's code, or the rule's code and figures a curator upheld, which may be about the place's fame or state rather than its kind. */
+  why: AdmissionWhy | null;
+  /** The reason the curator gave with the refusal, the curation log's (#863); null where none was given. */
+  answerReasonCode: KindNeighboursRefusedAnswerReasonCode;
 } | null;
 
 /**
@@ -9698,7 +9928,8 @@ export interface KindNeighbours {
  * What the kind's declaration keeps out, in its own words ("a lighthouse, not a tower"); null for a kind whose rule is not declared as data.
  */
 export type KindRuleKeptOut = ({
-  reason: string;
+  /** What the refusal says, as a run records it (#2650): the code and the class it reads. */
+  why: AdmissionWhy;
   /** When the refusal does not hold: a type of `unlessTypes` names the place, any type of the kind does, a class of the kind's own names it too, or another class of the kind's own does; null where it always holds. */
   unless: 'types' | 'anyType' | 'ownClass' | 'anotherClass' | null;
   unlessTypes: string[];

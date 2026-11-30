@@ -136,9 +136,9 @@ describe('queueRows', () => {
     const rows = queueRows(queue({
       refused: [
         item({ id: 6214, name: 'Capitoline Museums', kind: 'refused', kind_name: 'Archaeology', membership_id: 21,
-          admission_reason: 'not an archaeological site' }),
+          admission_why: { code: 'not-this-kind', evidence: { label: 'museum' } } }),
         item({ id: 6214, name: 'Capitoline Museums', kind: 'refused', kind_name: 'Places of worship', membership_id: 22,
-          admission_reason: 'not a place of worship' }),
+          admission_why: { code: 'kill-list', evidence: { labels: ['art collection'] } } }),
       ],
       order: [orderEntry({ kind: 'refused', id: 6214 })],
     }));
@@ -147,7 +147,7 @@ describe('queueRows', () => {
     expect(rows[0].items?.map(one => one.membership_id)).toEqual([21, 22]);
     expect(rows[0].placeKind).toBe('Archaeology, Places of worship');
     expect(rows[0].specific)
-      .toBe('Archaeology: not an archaeological site; Places of worship: not a place of worship');
+      .toBe('Archaeology: A museum, not a place of this kind. Places of worship: Not a place you visit: art collection.');
   });
 
   it('says where readers still see a place one kind\'s source stopped listing (#1264)', () => {
@@ -256,15 +256,15 @@ describe('queueRows', () => {
     expect(rows[0].specific).toBe('12 works arrived, 3 new points');
   });
 
-  it('a refused row carries the rule\'s own reason', () => {
+  it('a refused row carries the rule\'s reason in words', () => {
     const rows = queueRows(queue({
       refused: [item({
-        id: 3, name: 'British Museum', kind: 'refused', admission_reason: 'inside a place of worship',
+        id: 3, name: 'British Museum', kind: 'refused', admission_why: { code: 'another-purpose', evidence: { label: 'archaeology museum' } },
       })],
       order: [orderEntry({ kind: 'refused', id: 3 })],
     }));
 
-    expect(rows[0].specific).toBe('inside a place of worship');
+    expect(rows[0].specific).toBe('An archaeology museum, not an art museum.');
   });
 
   it('a conflict row names the field the source disagrees on, humanised', () => {

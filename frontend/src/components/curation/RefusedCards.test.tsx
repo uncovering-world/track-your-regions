@@ -38,8 +38,8 @@ function refusal(over: Partial<ReviewQueueItem>): ReviewQueueItem {
 }
 
 const ITEMS = [
-  refusal({ membership_id: 21, admission_reason: 'not an archaeological site' }),
-  refusal({ membership_id: 22, kind_id: 4, kind_name: 'Places of worship', kind_type: null, admission_reason: 'not a place of worship' }),
+  refusal({ membership_id: 21, admission_why: { code: 'not-this-kind', evidence: { label: 'Roman bath' } } }),
+  refusal({ membership_id: 22, kind_id: 4, kind_name: 'Places of worship', kind_type: null, admission_why: { code: 'not-this-kind', evidence: { label: 'bell tower' } } }),
 ];
 
 function renderCard(items: ReviewQueueItem[]) {
@@ -114,7 +114,7 @@ describe('a place two kinds\' rules refused', () => {
   });
 
   it('draws a refusal of the whole place as before, with no heading and no other kind', () => {
-    renderCard([refusal({ membership_id: 21, admission_reason: 'not an archaeological site', seen_in: [] })]);
+    renderCard([refusal({ membership_id: 21, admission_why: { code: 'not-this-kind', evidence: { label: 'Roman bath' } }, seen_in: [] })]);
 
     expect(screen.queryByText(/rule turned it down/)).toBeNull();
     expect(screen.queryByText(/Readers still see this place/)).toBeNull();
@@ -127,7 +127,7 @@ describe('a refusal a curator kept out', () => {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(
       <QueryClientProvider client={client}>
-        <KeptOutCard item={refusal({ membership_id: 21, admission_reason: 'not an archaeological site', seen_in: ['Art Museums'] })} onDone={() => {}} />
+        <KeptOutCard item={refusal({ membership_id: 21, admission_why: { code: 'not-this-kind', evidence: { label: 'Roman bath' } }, seen_in: ['Art Museums'] })} onDone={() => {}} />
       </QueryClientProvider>,
     );
 
@@ -139,7 +139,7 @@ describe('a refusal a curator kept out', () => {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(
       <QueryClientProvider client={client}>
-        <KeptOutCard item={refusal({ membership_id: 21, admission_reason: 'kept out by a curator' })} onDone={() => {}} />
+        <KeptOutCard item={refusal({ membership_id: 21, admission_why: { code: 'curator', evidence: {} }, answer_reason_code: 'not-this-kind' })} onDone={() => {}} />
       </QueryClientProvider>,
     );
 
@@ -162,7 +162,7 @@ describe('a refusal a curator kept out', () => {
       <QueryClientProvider client={client}>
         <KeptOutCard
           item={refusal({
-            membership_id: 21, admission_reason: 'not an archaeological site', answered_at: '2026-10-12T10:00:00Z',
+            membership_id: 21, admission_why: { code: 'not-this-kind', evidence: { label: 'Roman bath' } }, answered_at: '2026-10-12T10:00:00Z',
             answer_note: null, answer_system_note: 'released when the batch answer of 14 September 2026 was read',
           })}
           onDone={() => {}}

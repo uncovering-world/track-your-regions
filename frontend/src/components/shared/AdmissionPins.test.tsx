@@ -20,12 +20,12 @@ const mockedHandBack = handBackAdmissionPin as unknown as ReturnType<typeof vi.f
 
 const FARNESINA: AdmissionPin = {
   experienceId: 6287, name: 'Villa Farnesina', membershipId: 6260, kindName: 'Art Museums', answer: 'admitted',
-  answeredReason: 'probe: site class villa', answeredAt: '2026-08-08T18:29:09Z', note: 'Raphael’s frescoes',
+  answeredWhy: { code: 'site-not-venue', evidence: { classes: ['villa'] } }, answeredAt: '2026-08-08T18:29:09Z', note: 'Raphael’s frescoes',
   systemNote: null, curatorName: 'Ada', added: false, questioned: false, canHandBack: true,
 };
 const BRITISH: AdmissionPin = {
   ...FARNESINA, experienceId: 6205, name: 'British Museum', membershipId: 6178, answer: 'refused',
-  answeredReason: 'editorial exclusion: British Museum', note: null, curatorName: null, questioned: true,
+  answeredWhy: { code: 'editorial', evidence: { note: 'British Museum' } }, note: null, curatorName: null, questioned: true,
 };
 
 function show(ui: React.ReactElement) {
@@ -61,7 +61,7 @@ describe('admission pins', () => {
   it('says a curator added a place no rule turned down, once a run lists it', async () => {
     mockedPins.mockResolvedValue({ pins: [{
       ...FARNESINA, experienceId: 6285, name: 'East Side Gallery', membershipId: 41450, kindName: 'Public art',
-      answeredReason: null, note: 'A mile of murals on the Berlin Wall', added: true,
+      answeredWhy: null, note: 'A mile of murals on the Berlin Wall', added: true,
     }], more: false });
     show(<PlacePins experienceId={6285} regionId={5} />);
 
@@ -98,7 +98,7 @@ describe('admission pins', () => {
   });
 
   it("offers no hand-back on a curator's own refusal of an arrival, and says the put-back is its way back", async () => {
-    mockedPins.mockResolvedValue({ pins: [{ ...BRITISH, answer: 'refused', answeredReason: null, canHandBack: false }], more: false });
+    mockedPins.mockResolvedValue({ pins: [{ ...BRITISH, answer: 'refused', answeredWhy: null, canHandBack: false }], more: false });
     show(<PlacePins experienceId={6205} regionId={null} />);
 
     expect(await screen.findByText(/put it back from the place’s Kinds or the kept-out list/)).toBeTruthy();

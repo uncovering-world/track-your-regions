@@ -9,6 +9,7 @@
  * other's.
  */
 
+import { admissionLine } from './admissionWords';
 import { useState } from 'react';
 import {
   Box, Typography, Button, Stack, Divider, Link, Collapse,
@@ -90,12 +91,12 @@ export function GatedSection({ group, heading, onDone }: {
 }) {
   const { arrival, held, contents } = group;
   const item = arrival ?? held ?? contents!;
-  // Trimmed before it is asked about: a note of blanks is a note nobody wrote,
-  // and drawing "The run asks:" over nothing tells a curator a question was
-  // asked and then withholds it.
+  // Each kind's question, its code in words (#2650): why a door alone let it in.
   // A kind's run asks it of its own membership, so the place's section, which
   // speaks for several kinds, does not repeat it (#1599).
-  const askedNote = group.sharedBy ? undefined : item.admission_note?.trim();
+  const askedNote = group.sharedBy || !item.admission_whys?.length
+    ? undefined
+    : item.admission_whys.map(({ why }) => admissionLine(why, { name: item.name }).text).join(' ');
   const queryClient = useQueryClient();
   // Which part is open. Nothing a curator opened here outlives the section:
   // `GatedCard` keys each section on its place and membership, so moving to

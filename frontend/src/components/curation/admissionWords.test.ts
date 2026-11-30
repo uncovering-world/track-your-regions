@@ -1,0 +1,103 @@
+/**
+ * Tests for why a kind admitted or refused a place, in a curator's words (#2650).
+ *
+ * The run records a code and the figures it read. A curator reads nineteen of these at a
+ * sitting, so the line says what was found, and how the rule decides goes behind ⓘ. Every
+ * case below names a place the catalogue holds.
+ */
+
+import { describe, it, expect } from 'vitest';
+import { ADMISSION_CODES, type AdmissionWhy } from '@tyr/shared/admission';
+import { admissionHelp, admissionLine, recordedWhy } from './admissionWords';
+
+const why = (code: AdmissionWhy['code'], evidence: AdmissionWhy['evidence'] = {}): AdmissionWhy => ({ code, evidence });
+
+describe('admissionLine', () => {
+  it('names what the count is of, and bends with it', () => {
+    expect(admissionLine(why('painting-share', { paintings: 0, sculptures: 5 })).text)
+      .toBe('None of the 5 famous works listed here is a painting. It reads as sculpture or antiquities.');
+    expect(admissionLine(why('painting-share', { paintings: 2, sculptures: 9 })).text)
+      .toBe('Only 2 of the 11 famous works listed here are paintings.');
+    // Twelve of the twenty-two refusals here weigh exactly one work.
+    expect(admissionLine(why('painting-share', { paintings: 0, sculptures: 1 })).text)
+      .toBe('The one famous work listed here is a sculpture, not a painting.');
+  });
+
+  it('explains a building that a famous work pulled into the list, and hovers the work', () => {
+    const line = admissionLine(why('site-not-venue', { classes: ['church building', 'Catholic cathedral'], namedBy: 'The Elevation of the Cross' }));
+    expect(line.text).toBe('A church building, not a museum. It is listed because The Elevation of the Cross is kept there.');
+    expect(line.namedWork).toBe('The Elevation of the Cross');
+  });
+
+  it('puts every highlighted phrase inside its sentence, for every code', () => {
+    // The card finds the phrase with an exact `indexOf` and skips the hover when it misses.
+    const evidence = { paintings: 1, sculptures: 2, works: ['Venus of Willendorf'], label: 'Venus of Willendorf', namedBy: 'Galatea' };
+    for (const code of ADMISSION_CODES) {
+      const { text, highlight } = admissionLine(why(code, evidence));
+      expect(text, code).not.toBe('');
+      if (highlight) expect(text, code).toContain(highlight);
+    }
+  });
+
+  it('names each famous work that cannot be seen with why', () => {
+    // The Isabella Stewart Gardner Museum, whose Rembrandt and Vermeer were stolen in 1990.
+    expect(admissionLine(why('works-unseen', {
+      works: ['The Storm on the Sea of Galilee', 'The Concert'], unseen: ['whereabouts unknown', 'whereabouts unknown'],
+    })).text).toBe('Its famous works cannot be seen: The Storm on the Sea of Galilee (whereabouts unknown), The Concert (whereabouts unknown).');
+  });
+
+  it('drops the place\'s own name from a hand-written note that opens with it', () => {
+    const line = admissionLine(
+      why('editorial', { note: 'British Museum — typed art museum on Wikidata, returns with the archaeology import' }),
+      { name: 'British Museum' },
+    );
+    expect(line.text).toBe('Kept out by hand: typed art museum on Wikidata, returns with the archaeology import.');
+  });
+
+  it('reads a class the rule named as the opening of a sentence', () => {
+    expect(admissionLine(why('not-this-kind', { class: 'Q9400004', label: 'lighthouse' })).text).toBe('A lighthouse, not a place of this kind.');
+    expect(admissionLine(why('another-purpose', { label: 'archaeological park' })).text).toBe('An archaeological park, not an art museum.');
+  });
+
+  it('says a rule\'s refusal with no code yet waits on its source\'s next run', () => {
+    expect(admissionLine(null).text).toBe('No reason recorded. The next run that turns it down records one.');
+  });
+
+  it('words a curator\'s refusal from the curator\'s reason, never as waiting on a run', () => {
+    // The Concord Monument, kept out of Archaeology by a curator as not that kind of place:
+    // the membership holds the code `curator`, the log holds the reason.
+    expect(admissionLine(why('curator'), { keptOut: { reasonCode: 'not-this-kind' } }).text)
+      .toBe('Kept out by a curator: not this kind of place.');
+    // A curator's confirmation of a rule's refusal that predates the codes holds no code:
+    // still the curator's, from the log.
+    expect(admissionLine(null, { keptOut: { reasonCode: 'not-worth-a-visit' } }).text)
+      .toBe('Kept out by a curator: nothing to see.');
+    expect(admissionLine(null, { keptOut: { reasonCode: null } }).text).toBe('Kept out by a curator.');
+    expect(admissionLine(why('curator')).text).toBe('Kept out by a curator.');
+    expect(admissionLine(why('nothing-to-see')).text).toBe('Kept out by a curator: there is nothing to see.');
+    expect(admissionLine(why('no-longer-listed')).text).toBe('Kept out by a curator: its source no longer lists it.');
+  });
+
+  it('words a door that alone let a place in as its question', () => {
+    const line = admissionLine(why('held-work', { item: 'Q9400003', label: 'Venus of Willendorf' }));
+    expect(line.text).toBe('In for Venus of Willendorf, a work kept here.');
+    expect(line.namedWork).toBe('Venus of Willendorf');
+  });
+});
+
+describe('admissionHelp', () => {
+  it('explains how the art test decides, and only where a curator checks a rule by it', () => {
+    expect(admissionHelp(why('painting-share', { paintings: 2, sculptures: 9 }))).toContain('at least half are paintings');
+    expect(admissionHelp(why('below-world-bars'))).toBeNull();
+    expect(admissionHelp(null)).toBeNull();
+  });
+});
+
+describe('recordedWhy', () => {
+  it('reads a code a curation-log act recorded, and nothing else', () => {
+    expect(recordedWhy({ code: 'below-world-bars', evidence: { editions: 24 } })).toEqual(why('below-world-bars', { editions: 24 }));
+    expect(recordedWhy({ code: 'a sentence of old' })).toBeNull();
+    expect(recordedWhy('below the bars')).toBeNull();
+    expect(recordedWhy(null)).toBeNull();
+  });
+});

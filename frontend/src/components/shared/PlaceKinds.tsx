@@ -19,6 +19,7 @@
  * cities* tab, open on the place (`crowdedPlaceUrl`, #2487).
  */
 
+import { admissionLine } from '../curation/admissionWords';
 import { Link as RouterLink } from 'react-router';
 import { Alert, Box, Button, Chip, Stack, Tooltip, Typography } from '@mui/material';
 import type { Theme } from '@mui/material/styles';
@@ -43,7 +44,7 @@ function standingLine(kind: PlaceKindStanding): string {
   switch (kind.state) {
     case 'offered': return `${type}offered`;
     case 'waiting': return `${type}waiting for a curator, on the review page`;
-    case 'refused': return [`${type}kept out by its rule`, kind.reason].filter(Boolean).join(': ');
+    case 'refused': return `${type}kept out by its rule: ${admissionLine(kind.why).text.replace(/\.$/, '')}`;
     case 'kept-out': return `${type}kept out`;
   }
 }

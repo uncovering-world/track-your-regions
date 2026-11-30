@@ -8,19 +8,23 @@
  */
 
 import { Box, Stack, Typography } from '@mui/material';
-import { refusalSummary, refusalHelp } from './refusalReason';
+import type { AdmissionWhy } from '@tyr/shared/admission';
+import { admissionHelp, admissionLine, type KeptOutBy } from './admissionWords';
 import { WorksPreview, type CountedWork } from './WorksPreview';
 import { HelpHint } from './HelpHint';
 
-export function RefusalLine({ reason, works, held, name }: {
-  reason: string | null | undefined;
+export function RefusalLine({ why, keptOut, works, held, name }: {
+  /** Why the rule refused it, or a curator's code; null where no run has recorded it yet. */
+  why: AdmissionWhy | null | undefined;
+  /** A curator's refusal standing on it, with the reason they gave: worded as theirs, never as a rule's. */
+  keptOut?: KeptOutBy | null;
   works?: CountedWork[] | null;
   /** How many the catalogue holds, since `works` is capped and cannot say. */
   held?: number | null;
   /** The object's own name, so a note that opens by naming it need not repeat the heading. */
   name?: string;
 }) {
-  const { text, highlight, worksTotal, namedWork } = refusalSummary(reason, name);
+  const { text, highlight, worksTotal, namedWork } = admissionLine(why, { keptOut, name });
   const at = highlight ? text.indexOf(highlight) : -1;
 
   return (
@@ -51,7 +55,7 @@ export function RefusalLine({ reason, works, held, name }: {
           </>
         )}
       </Typography>
-      <HelpHint text={refusalHelp(reason)} label="how this rule decides" />
+      <HelpHint text={admissionHelp(why)} label="how this rule decides" />
     </Stack>
   );
 }

@@ -7,6 +7,7 @@
  * the run applies, never a summary that would lead them to refuse what it lets in.
  */
 
+import { admissionLine } from './admissionWords';
 import type { KindRule } from '../../api/kindRule';
 import { kindNoun, typeLabelFor, typeOptionsFor } from '../../utils/experienceTypes';
 
@@ -17,8 +18,11 @@ type Near = NonNullable<KindRule['surroundings']>;
 const count = (n: number) => n.toLocaleString('en');
 /** The share of the pool a quantile lets in: 0.97 reads "3 %". */
 const top = (quantile: number) => `${Math.round((1 - quantile) * 100)} %`;
-/** A declaration's reason without the issue it cites: a curator reads the rule, not its ticket. */
-const withoutTicket = (reason: string) => reason.replace(/ \(#\d+\)/g, '');
+/** A refusal the declaration names, in the words its card uses (`admissionLine`), without the full stop. */
+const refusalWords = (refusal: KeptOut, kindId: number) => {
+  const line = admissionLine(refusal.why, { kindNoun: kindNoun(kindId) }).text.replace(/\.$/, '');
+  return line.charAt(0).toLowerCase() + line.slice(1);
+};
 const withArticle = (word: string) => (/^[aeiou]/i.test(word) ? `an ${word}` : `a ${word}`);
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 /** "a", "a or b", "a, b or c". */
@@ -115,7 +119,7 @@ export function kindRuleWords(rule: KindRule | undefined, kindId: number, kindNa
   const types = typeOptionsFor(kindId).map((option) => option.label.toLowerCase());
   if (types.length) paragraphs.push(`${kindName} files a place as one of: ${types.join(', ')}.`);
   if (rule?.keptOut?.length) {
-    const bullets = rule.keptOut.map((refusal) => '• ' + withoutTicket(refusal.reason) + unlessWords(refusal, kindId, kindName));
+    const bullets = rule.keptOut.map((refusal) => '• ' + refusalWords(refusal, kindId) + unlessWords(refusal, kindId, kindName));
     paragraphs.push(['It keeps out:', ...bullets].join('\n'));
   }
   if (rule?.world) paragraphs.push(worldWords(rule.world));

@@ -57,8 +57,6 @@ export const SCREEN_TEXT_ALLOWANCE = {
   'src/components/curation/fieldMeaning.tsx': { breaches: 41, slice: '#2444' },
   'src/components/curation/publishOutcome.ts': { breaches: 5, slice: '#2444' },
   'src/components/curation/queueCard.tsx': { breaches: 1, slice: '#2444' },
-  'src/components/curation/refusalReason.ts': { breaches: 19, slice: '#2444' },
-  'src/components/curation/reviewQueueFixtures.tsx': { breaches: 1, slice: '#2444' },
   'src/components/curation/selection/SelectionBar.tsx': { breaches: 1, slice: '#2444' },
   'src/components/curation/selection/SelectionSummary.tsx': { breaches: 2, slice: '#2444' },
   'src/components/curation/selection/answerNotice.ts': { breaches: 3, slice: '#2444' },

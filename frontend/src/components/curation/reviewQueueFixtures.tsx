@@ -157,7 +157,7 @@ export const REFUSED = {
   kind_name: 'Art Museums',
   kind: 'refused' as const,
   missing_since: null,
-  admission_reason: 'not an art museum — archaeology',
+  admission_why: { code: 'another-purpose' as const, evidence: { label: 'archaeology museum' } },
 };
 
 export const KEPT_OUT = {
@@ -165,6 +165,7 @@ export const KEPT_OUT = {
   kind: 'kept-out' as const,
   answered_at: '2026-08-08T09:00:00Z',
   answer_note: 'archaeology, comes back with that import',
+  answer_reason_code: 'not-this-kind' as const,
 };
 
 /**
