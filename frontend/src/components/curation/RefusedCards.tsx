@@ -21,6 +21,8 @@ import { publishOutcomeFor } from './publishOutcome';
 import { formatDateTime } from '../../utils/dateFormat';
 import { ItemHeader, messageFor } from './queueCard';
 import { RefusalLine } from './RefusalLine';
+import { AdmissionFiguresFold, FiguresUnread, useAdmissionFigures } from './AdmissionFiguresFold';
+import { HelpHint } from './HelpHint';
 import { ReasonedButton } from '../shared/ReasonPick';
 import { ADDITION_REASON_CODES } from '@tyr/shared/curationLog';
 
@@ -39,7 +41,7 @@ function SeenElsewhere({ item }: { item: ReviewQueueItem }) {
   const kinds = seen.length > 1 ? `${seen.slice(0, -1).join(', ')} and ${seen[seen.length - 1]}` : seen[0];
   return (
     <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-      Readers still see this place under {kinds}; this keeps it out of {item.kind_name} alone.
+      Readers still see this place under {kinds}. This keeps it out of {item.kind_name} alone.
     </Typography>
   );
 }
@@ -86,6 +88,7 @@ function RefusalSection({ item, heading, onDone }: { item: ReviewQueueItem; head
   // read this one row, which is what a pin stands for.
   const [remember, setRemember] = useState(true);
   const [puttingBack, setPuttingBack] = useState(false);
+  const underBars = isUnderBars(item);
   // A keep-out agrees with the rule and gives no reason; a put-back goes
   // against it and always gives one (#863). Words typed under "Other…" are the
   // note; else the note field's.
@@ -109,40 +112,10 @@ function RefusalSection({ item, heading, onDone }: { item: ReviewQueueItem; head
       {heading && (
         <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 1 }}>{heading}</Typography>
       )}
-      <RefusalLine
-        why={item.admission_why}
-        works={item.counted_works}
-        held={item.counted_works_total}
-        name={item.name}
-      />
-
-      {/* This one really is read again, and soon: a kept-out row shows its note in the
-          list at the foot of the page, which is where someone decides whether the
-          refusal was a mis-click. Saying so is what makes writing one worth the time. */}
-      <TextField
-        size="small"
-        fullWidth
-        label="Note (optional)"
-        helperText="Shown beside this row in the kept-out list, and in its curation history."
-        value={note}
-        onChange={(e) => setNote(e.target.value)}
-        sx={{ mb: 1 }}
-      />
-
-      {/* Whether a put-back is remembered belongs to that answer, so it shows once a reason to put back is picked. */}
-      {puttingBack && (
-        <Box sx={{ mb: 2 }}>
-          <FormControlLabel
-            control={<Checkbox size="small" checked={remember} onChange={(e) => setRemember(e.target.checked)} />}
-            label={<Typography variant="body2">Remember a put-back on later runs</Typography>}
-          />
-          <Typography variant="caption" color="text.secondary" sx={{ display: 'block', ml: 4 }}>
-            {remember
-              ? `Later runs keep it in ${item.kind_name} while the rule turns it down for this same reason; a new reason asks you again.`
-              : `It is back for now: the next run applies the rule again, and asks you again if it still turns it down.`}
-          </Typography>
-        </Box>
-      )}
+      {/* The claim, the question, the answers right under it, then what the rule read, folded
+          (the maintainer, 2026-11-30); the note and the put-back's memory follow, being the answer's. */}
+      <RefusalClaim item={item} />
+      <Typography variant="h6" component="h3" sx={{ mb: 1.5 }}>Should {item.name} be in {item.kind_name}?</Typography>
 
       <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
         <Button
@@ -155,14 +128,90 @@ function RefusalSection({ item, heading, onDone }: { item: ReviewQueueItem; head
         <ReasonedButton
           label="Put back"
           reasons={ADDITION_REASON_CODES}
+          words={underBars ? UNDER_BARS_WORDS : undefined}
+          heading="Why put it back?"
           color="warning"
           disabled={decide.isPending}
           onPick={() => setPuttingBack(true)}
           onRecord={(reasonCode, words) => decide.mutate({ decision: 'override', reasonCode, note: words })}
         />
       </Stack>
+      <RefusalFigures item={item} />
+
+      {/* This one really is read again, and soon: a kept-out row shows its note in the
+          list at the foot of the page, which is where someone decides whether the
+          refusal was a mis-click. Saying so is what makes writing one worth the time. */}
+      <TextField
+        size="small"
+        fullWidth
+        label="Note (optional)"
+        helperText="Shown beside this row in the kept-out list, and in its curation history."
+        value={note}
+        onChange={(e) => setNote(e.target.value)}
+        sx={{ mt: 2 }}
+      />
+
+      {/* Whether a put-back is remembered belongs to that answer, so it shows once a reason to put back is picked. */}
+      {puttingBack && (
+        <Box sx={{ mt: 1 }}>
+          <FormControlLabel
+            control={<Checkbox size="small" checked={remember} onChange={(e) => setRemember(e.target.checked)} />}
+            label={<Typography variant="body2">Remember a put-back on later runs</Typography>}
+          />
+          <Stack direction="row" spacing={0.5} alignItems="center" sx={{ ml: 4 }}>
+            <Typography variant="caption" color="text.secondary">
+              {remember ? rememberedWords(item.kind_name, underBars) : 'It is back for now: the next run applies the rule again, and asks you again if it still turns it down.'}
+            </Typography>
+            {remember && underBars && <HelpHint text="A bar that moves or a count that ticks asks you nothing." label="what asks again" />}
+          </Stack>
+        </Box>
+      )}
     </Stack>
   );
+}
+
+/**
+ * What a remembered put-back means: later runs keep it while the rule's reason
+ * and what that reason names stay the same (`ASKED_EVIDENCE`), so a class, a
+ * container or a note that changes asks again. Under the bars that is the
+ * marks a guide or a list gives, never the counts or the bars.
+ */
+function rememberedWords(kindName: string, underBars: boolean): string {
+  if (!underBars) return `Later runs keep it in ${kindName} while the rule turns it down for this same reason. A new reason asks you again.`;
+  return `Later runs keep it in ${kindName}. They ask you again only for another reason, or if a guide or a list starts or stops naming it.`;
+}
+
+/** A refusal under every bar of the world tier (`below-world-bars`): the card the figures answer. */
+const isUnderBars = (item: ReviewQueueItem): boolean => item.admission_why?.code === 'below-world-bars';
+
+/** A put-back of a place under the bars, in the card's words: its figures are low, and it is worth it all the same. */
+const UNDER_BARS_WORDS = { 'missing-from-rule': 'Worth a visit, though its figures are low' } as const;
+
+/**
+ * The claim above the question: a refusal under every bar of the world tier
+ * in the card's words, the rule's ⓘ beside it; any other refusal in its
+ * code's words with the works it names (`RefusalLine`).
+ */
+function RefusalClaim({ item }: { item: ReviewQueueItem }) {
+  if (!isUnderBars(item)) {
+    return <RefusalLine why={item.admission_why} works={item.counted_works} held={item.counted_works_total} name={item.name} />;
+  }
+  return (
+    <Stack direction="row" spacing={0.5} alignItems="center" sx={{ mb: 0.5 }}>
+      <Typography variant="body1" color="text.secondary">
+        The rule took it out of {item.kind_name}: it is under every bar of the world tier.
+      </Typography>
+      <HelpHint text="A place already in may stay a little under a bar, but not this far under." label="how this rule decides" />
+    </Stack>
+  );
+}
+
+/** What the rule read, folded: the place against the bars, with the marks a guide or a list gives. */
+function RefusalFigures({ item }: { item: ReviewQueueItem }) {
+  const read = useAdmissionFigures(isUnderBars(item) ? item.membership_id : null);
+  if (read.isError) return <FiguresUnread onRetry={read.refetch} />;
+  if (!read.data) return null;
+  return <AdmissionFiguresFold figures={read.data} name={item.name} marks />;
 }
 
 /**
@@ -207,11 +256,14 @@ export function KeptOutCard({ item, onDone }: { item: ReviewQueueItem; onDone: O
         <ReasonedButton
           label="Put back"
           reasons={ADDITION_REASON_CODES}
+          words={isUnderBars(item) ? UNDER_BARS_WORDS : undefined}
+          heading="Why put it back?"
           size="small"
           color="warning"
           disabled={putBack.isPending}
           onRecord={(reasonCode, note) => putBack.mutate({ reasonCode, note })}
         />
+        <RefusalFigures item={item} />
       </CardContent>
     </Card>
   );

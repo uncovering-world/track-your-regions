@@ -102,7 +102,9 @@ export function GatedCard({ sections, onDone }: { sections: GatedGroup[]; onDone
   return (
     <Card variant="outlined">
       <CardContent>
-        {arrival && !several && (
+        {/* An arrival in a kind asks its question in its section, under its claim (`GatedSection`);
+            a World Heritage arrival asks it here, above its own words. */}
+        {arrival?.heritage && !several && (
           <Typography variant="h6" component="h3" sx={{ mb: 1 }}>{kindQuestion(arrival.kind_id, arrival.kind_name)}</Typography>
         )}
         <ItemHeader

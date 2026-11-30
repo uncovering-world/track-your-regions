@@ -45,6 +45,16 @@ export function formatApproximateDate({ year, month, day }: ApproximateDay, alwa
   return date.toLocaleDateString(undefined, dayOf(date, alwaysYear));
 }
 
+/**
+ * A readership year as a person says it, the run's "2025-11 to 2026-10"
+ * reading "November 2025 to October 2026": what a kind's rule and a card's
+ * figures say the readers were counted over.
+ */
+export function readershipYearWords(year: string): string {
+  return year.replace(/(\d{4})-(\d{2})/g, (_, y: string, m: string) =>
+    `${new Date(Date.UTC(Number(y), Number(m) - 1, 1)).toLocaleString('en', { month: 'long', timeZone: 'UTC' })} ${y}`);
+}
+
 /** The months of a year by name in the reader's locale, January first: what a month select lists. */
 export function monthNames(): string[] {
   return Array.from({ length: 12 }, (_, i) => new Date(2000, i, 1).toLocaleDateString(undefined, { month: 'long' }));

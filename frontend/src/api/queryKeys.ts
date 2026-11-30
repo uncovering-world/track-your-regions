@@ -201,6 +201,8 @@ export const queryKeys = {
     kindNeighbours: (membershipId: number) => ['curation', 'reviewQueue', 'kindNeighbours', membershipId] as const,
     /** Outside `reviewQueueAll`: an answer changes no kind's rule, only a run does. */
     kindRule: (kindId: number) => ['curation', 'kindRule', kindId] as const,
+    /** Under `reviewQueueAll`: a run moves a membership's figures and bars, and an answer that publishes or refuses a place moves its kind's median. */
+    admissionFigures: (membershipId: number) => ['curation', 'reviewQueue', 'admissionFigures', membershipId] as const,
   },
 
   /** Per user: each key names the caller. */
