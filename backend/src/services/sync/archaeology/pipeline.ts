@@ -591,9 +591,10 @@ export async function collectArchaeology(
       item.admittedFor ? [`${item.label} (${item.admittedFor.label})`] : []
     )),
     sites: union.siteItems,
-    refused: union.filtered.length,
+    // A refusal named again only for its code is no news for the run's line (#2650).
+    refused: union.filtered.filter((entry) => !entry.standing).length,
     treasures: Object.values(current).filter((placed) => placed.length).length,
-    siteRefusals: union.siteRefusals,
+    siteRefusals: union.siteRefusals.filter((entry) => !entry.standing),
     venueSide: {
       kept: [...side.kept.values()].map((find) => find.label),
       refused: side.refused.length,

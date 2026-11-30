@@ -230,6 +230,7 @@ export function recordItemFailure<T>(
  * `refused` are the rows the source already held under one of those ids, now
  * marked (ADR-0024). Keying the changeset entry to the row is what lets a
  * curator get from "the run turned this down" to the thing it turned down.
+ * A standing refusal (`FilteredEntity.standing`) is no change, and is left out.
  */
 export function recordFilteredEntities(
   filtered: FilteredEntity[],
@@ -239,6 +240,7 @@ export function recordFilteredEntities(
 ): void {
   const rowByExternalId = new Map(refused.map((row) => [row.externalId, row.id]));
   for (const entity of filtered) {
+    if (entity.standing) continue;
     progress.filtered++;
     if (progress.logId === null) continue;
     changes.push({
