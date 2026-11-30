@@ -18,8 +18,7 @@
 
 import { useState, type ReactNode } from 'react';
 import {
-  Box, Button, Card, CardContent, Checkbox, Chip, Collapse, FormControlLabel, Link, Stack, Table, TableBody, TableCell,
-  TableHead, TableRow, Typography,
+  Box, Button, Card, CardContent, Checkbox, Chip, FormControlLabel, Link, Stack, Typography,
 } from '@mui/material';
 import { useMutation } from '@tanstack/react-query';
 import {
@@ -38,6 +37,7 @@ import { AnswerChoice, ReasonPick, saveLabel, type PickedReason } from '../share
 import { ClosureEndFields, ClosureReasonField, endOf, SeasonMonthsFields, type PickedEnd } from '../shared/ClosureFields';
 import { CheckedWebsite } from './CheckedWebsite';
 import { HelpHint } from './HelpHint';
+import { ReadFold } from './ReadFold';
 import { messageFor } from './queueCard';
 import {
   claimLine, closedMonths, closedWords, endDateWords, monthsWords, openWords, siteName,
@@ -131,49 +131,26 @@ function OsmObject({ proposal }: { proposal: TimeProposal }) {
 }
 
 /**
- * What we read about the place, and where, folded: each fact, what it says and
- * the object it was read from. The day it was read and OpenStreetMap's credit
- * stand under it, unfolded.
+ * What we read about the place, and where, folded (`ReadFold`): each fact,
+ * what it says and the object it was read from. The day it was read and
+ * OpenStreetMap's credit stand under it, unfolded.
  */
 function WhatWeRead({ proposal }: { proposal: TimeProposal }) {
-  const [open, setOpen] = useState(false);
   const readOn = new Date(proposal.layerAsOf).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
-  const head = { color: 'text.secondary', fontWeight: 500, whiteSpace: 'nowrap' } as const;
   return (
-    <Box sx={{ mt: 1.5 }}>
-      <Link component="button" type="button" variant="body2" underline="hover" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-        What we read about it, and where
-      </Link>
-      <Collapse in={open}>
-        <Box sx={{ overflowX: 'auto' }}>
-          <Table size="small" sx={{ mt: 0.75 }}>
-            <TableHead>
-              <TableRow>
-                <TableCell sx={{ ...head, pl: 0 }}>What</TableCell>
-                <TableCell sx={head}>Says</TableCell>
-                <TableCell sx={head}>Source</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {readRows(proposal).map(([label, value]) => (
-                <TableRow key={label}>
-                  <TableCell sx={{ color: 'text.secondary', whiteSpace: 'nowrap', width: '1%', pl: 0 }}>{label}</TableCell>
-                  <TableCell>{value}</TableCell>
-                  <TableCell sx={{ whiteSpace: 'nowrap', width: '1%' }}><OsmObject proposal={proposal} /></TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </Box>
-      </Collapse>
-      {/* ADR-0059 decision 3: the credit stands where OpenStreetMap's words do, visible without a click. */}
-      <Typography variant="caption" color="text.secondary" component="p" sx={{ mt: 0.5 }}>
-        Read on {readOn}.{' '}
-        <Link href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" color="inherit" underline="hover">
-          © OpenStreetMap contributors
-        </Link>
-      </Typography>
-    </Box>
+    <ReadFold
+      columns={['Says']}
+      rows={readRows(proposal).map(([label, value]) => ({ label, cells: [value], source: <OsmObject proposal={proposal} /> }))}
+      footer={(
+        // ADR-0059 decision 3: the credit stands where OpenStreetMap's words do, visible without a click.
+        <Typography variant="caption" color="text.secondary" component="p" sx={{ mt: 0.5 }}>
+          Read on {readOn}.{' '}
+          <Link href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" color="inherit" underline="hover">
+            © OpenStreetMap contributors
+          </Link>
+        </Typography>
+      )}
+    />
   );
 }
 
