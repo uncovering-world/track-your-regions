@@ -16,7 +16,7 @@ import {
 } from '@mui/material';
 import type { BatchReason, ReviewAnswer } from '../../../api/reviewQueue';
 import { GONE_REASON_CODES, REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
-import { ReasonMenu } from '../../shared/ReasonMenu';
+import { ReasonedButton } from '../../shared/ReasonPick';
 import type { QueueRow } from '../queueRows';
 import {
   ANSWER_WORDS, countLine, KIND_NOUN, type AnswerableKind,
@@ -158,8 +158,9 @@ export function goneAsks(reach: Array<{ kind: AnswerableKind; count: number }>):
 
 /**
  * One answer, and the toggle that says what it does. The toggle names the
- * explanation as what it controls; the answer button answers on its click,
- * or, where the answer asks why, on the reason picked from its list. It is
+ * explanation as what it controls; the answer button answers on its click.
+ * Where the answer asks why, its ▾ only picks the reason, and the button it
+ * becomes, "Turn away 12: gone or not built", answers (#2673). It is
  * the page, not this bar, that asks first where the batch reaches past one
  * page or past the loaded rows (`useAnswerSelection`).
  */
@@ -178,7 +179,7 @@ function AnswerButton({
   return (
     <Stack direction="row" spacing={0.5} alignItems="center">
       {asks ? (
-        <ReasonMenu
+        <ReasonedButton
           label={label}
           heading={asks.heading}
           reasons={asks.reasons}
@@ -186,7 +187,7 @@ function AnswerButton({
           variant="contained"
           color={color}
           disabled={busy}
-          onChoose={(reasonCode, note) => onAnswer(answer, { reasonCode, note })}
+          onRecord={(reasonCode, note) => onAnswer(answer, { reasonCode, note })}
         />
       ) : (
         <Button

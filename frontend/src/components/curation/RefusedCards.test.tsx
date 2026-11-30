@@ -79,12 +79,19 @@ describe('a place two kinds\' rules refused', () => {
 
   it('puts one back with the reason picked, remembered by default (#863)', async () => {
     renderCard(ITEMS);
+    const section = sectionOf('Archaeology’s rule turned it down');
+    // Remembering belongs to a put-back, so it shows once that answer is chosen.
+    expect(within(section).queryByLabelText('Remember a put-back on later runs')).toBeNull();
 
-    fireEvent.click(within(sectionOf('Archaeology’s rule turned it down')).getByRole('button', { name: 'Put back' }));
+    fireEvent.click(within(section).getByRole('button', { name: 'Put back' }));
     const lines = within(screen.getByRole('menu')).getAllByRole('menuitem').map(line => line.textContent);
     expect(lines).toEqual(['The rule missed it', 'Other…']);
     fireEvent.click(screen.getByRole('menuitem', { name: 'The rule missed it' }));
+    // The pick only chooses (#2673).
+    expect(mockedAdmission).not.toHaveBeenCalled();
+    expect(within(section).getByLabelText('Remember a put-back on later runs')).toBeChecked();
 
+    fireEvent.click(within(section).getByRole('button', { name: 'Put back: the rule missed it' }));
     await waitFor(() => expect(mockedAdmission).toHaveBeenCalledWith(6214, {
       decision: 'override', reasonCode: 'missing-from-rule', membershipId: 21, remember: true,
     }));
@@ -97,7 +104,9 @@ describe('a place two kinds\' rules refused', () => {
     fireEvent.click(screen.getByRole('menuitem', { name: 'Other…' }));
     const dialog = screen.getByRole('dialog');
     fireEvent.change(within(dialog).getByLabelText('A few words'), { target: { value: 'the forum lies under it' } });
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Put back' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Done' }));
+    expect(mockedAdmission).not.toHaveBeenCalled();
+    fireEvent.click(await screen.findByRole('button', { name: 'Put back: another reason' }));
 
     await waitFor(() => expect(mockedAdmission).toHaveBeenCalledWith(6214, {
       decision: 'override', reasonCode: 'other', note: 'the forum lies under it', membershipId: 21, remember: true,
@@ -136,6 +145,9 @@ describe('a refusal a curator kept out', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Put back' }));
     fireEvent.click(screen.getByRole('menuitem', { name: 'The rule missed it' }));
+    // The pick only chooses (#2673).
+    expect(mockedAdmission).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Put back: the rule missed it' }));
 
     await waitFor(() => expect(mockedAdmission).toHaveBeenCalledWith(6214, {
       decision: 'override', reasonCode: 'missing-from-rule', membershipId: 21,

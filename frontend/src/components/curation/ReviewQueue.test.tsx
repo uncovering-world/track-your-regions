@@ -83,7 +83,7 @@ describe('ReviewQueue', () => {
 
     expect(await screen.findByRole('button', { name: /former/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /lost/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /false alarm/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Still listed' })).toBeInTheDocument();
   });
 
   it('tells the server what the card was showing', async () => {
@@ -124,6 +124,9 @@ describe('ReviewQueue', () => {
     expect(lines).toEqual(['The rule missed it', 'Other…']);
     expect(mockedState).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('menuitem', { name: 'The rule missed it' }));
+    // The pick only chooses; the button it becomes records (#2673).
+    expect(mockedStanding).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Lost — no longer exists: the rule missed it' }));
 
     await waitFor(() => {
       expect(mockedStanding).toHaveBeenCalledWith(77, expect.objectContaining({ answer: 'gone', reasonCode: 'missing-from-rule', expected: { gone: false } }));
@@ -131,11 +134,11 @@ describe('ReviewQueue', () => {
     expect(mockedState).not.toHaveBeenCalled();
   });
 
-  it('treats "false alarm" as restoring presence, which clears the flag', async () => {
+  it('treats "Still listed" as restoring presence, which clears the flag', async () => {
     renderQueue();
     await openRow(/Dresden Elbe Valley/);
 
-    fireEvent.click(await screen.findByRole('button', { name: /false alarm/i }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Still listed' }));
 
     await waitFor(() => {
       expect(mockedState).toHaveBeenCalledWith(77, expect.objectContaining({ membership: 'present' }));

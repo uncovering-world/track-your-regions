@@ -1,8 +1,9 @@
 /**
  * An arrival turned away says why (#863). The Dormition Cathedral in Kharkiv
  * arrived as a tower: "Not a tower" is itself the reason, and "Turn away"
- * opens the other reasons a refusal offers, one click on a line turning the
- * place away with that reason.
+ * opens the other reasons a refusal offers. A line only picks the reason; the
+ * button it becomes, "Turn away: not one place", turns the place away (#2673).
+ * Liverpool, a delisted World Heritage Site, is kept out the same way.
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -40,9 +41,8 @@ function arrival(): ReviewQueueItem {
   };
 }
 
-function renderCard() {
-  const item = arrival();
-  const sections: GatedGroup[] = [{ ...DORMITION, membershipId: item.membership_id ?? null, arrival: item }];
+function renderCard(item: ReviewQueueItem = arrival()) {
+  const sections: GatedGroup[] = [{ id: item.id, name: item.name, membershipId: item.membership_id ?? null, arrival: item }];
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={client}>
@@ -70,10 +70,13 @@ describe('an arrival turned away (#863)', () => {
     expect(lines).toEqual(['Nothing to see', 'Not one place', 'Gone or not built', 'Same as another', 'Wrong place', 'Other…']);
   });
 
-  it('one click on a line turns it away with that reason', async () => {
+  it('a line only picks the reason, and the button it becomes turns it away with that reason', async () => {
     renderCard();
     fireEvent.click(screen.getByRole('button', { name: 'Turn away' }));
     fireEvent.click(screen.getByRole('menuitem', { name: 'Not one place' }));
+    expect(mockedRefuse).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Turn away: not one place' }));
     await waitFor(() => expect(mockedRefuse)
       .toHaveBeenCalledWith(DORMITION.id, { membershipId: 88, reasonCode: 'not-one-place' }));
   });
@@ -84,9 +87,36 @@ describe('an arrival turned away (#863)', () => {
     fireEvent.click(screen.getByRole('menuitem', { name: 'Other…' }));
     const dialog = screen.getByRole('dialog');
     fireEvent.change(within(dialog).getByLabelText('A few words'), { target: { value: 'a crossing into occupied Crimea' } });
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Turn away' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Done' }));
+    expect(mockedRefuse).not.toHaveBeenCalled();
+    fireEvent.click(await screen.findByRole('button', { name: 'Turn away: another reason' }));
     await waitFor(() => expect(mockedRefuse).toHaveBeenCalledWith(DORMITION.id, {
       membershipId: 88, reasonCode: 'other', note: 'a crossing into occupied Crimea',
     }));
+  });
+});
+
+describe('a World Heritage arrival kept out (#2673)', () => {
+  const LIVERPOOL: ReviewQueueItem = {
+    ...arrival(), id: 50211, external_id: '1150', name: 'Liverpool – Maritime Mercantile City', kind_id: 1,
+    kind_name: 'World Heritage Sites', kind_type: 'cultural', membership_id: 91,
+    heritage: {
+      criteria: ['(ii)', '(iii)', '(iv)'], area_ha: 136, stays: [],
+      listings: [{
+        from: { year: 2004, month: null, day: null, statement: null }, ended: true,
+        until: { year: 2021, month: 7, day: 21, statement: null }, ending: 'delisted',
+      }],
+    },
+  };
+
+  it('picks why in the card\'s words, and keeps it out only from the button that says so', async () => {
+    renderCard(LIVERPOOL);
+    fireEvent.click(screen.getByRole('button', { name: 'Keep out' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Never a World Heritage Site' }));
+    expect(mockedRefuse).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Keep out: never a World Heritage Site' }));
+    await waitFor(() => expect(mockedRefuse)
+      .toHaveBeenCalledWith(50211, { membershipId: 91, reasonCode: 'not-this-kind' }));
   });
 });

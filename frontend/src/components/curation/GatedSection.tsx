@@ -48,7 +48,7 @@ import { ArrivalKindChoice } from './ArrivalKindChoice';
 import { KindNeighbours } from './KindNeighbours';
 import { notOfKind, typeOptionsFor, typeWordFor } from '../../utils/experienceTypes';
 import { CrowdingWayIn } from './crowding/CrowdingWayIn';
-import { ReasonMenu } from '../shared/ReasonMenu';
+import { ReasonedButton } from '../shared/ReasonPick';
 import { REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
 
 type TurnAwayReason = (typeof REFUSAL_REASON_CODES)[number];
@@ -406,14 +406,14 @@ export function GatedSection({ group, heading, onDone }: {
             one of those twice. "Not a <kind>" is itself the reason; every
             other reason is a line under "Turn away" (#863). */}
         {arrival && heritage && (
-          <ReasonMenu
+          <ReasonedButton
             label="Keep out"
             reasons={HERITAGE_KEEP_OUT_REASONS}
             words={HERITAGE_KEEP_OUT_WORDS}
             heading="Why keep it out?"
             color="warning"
             disabled={answering}
-            onChoose={(reasonCode, note) => keepOut.mutate({ reasonCode, note })}
+            onRecord={(reasonCode, note) => keepOut.mutate({ reasonCode, note })}
           />
         )}
         {arrival && !heritage && (
@@ -427,12 +427,12 @@ export function GatedSection({ group, heading, onDone }: {
           </Button>
         )}
         {arrival && !heritage && (
-          <ReasonMenu
+          <ReasonedButton
             label="Turn away"
             reasons={TURN_AWAY_REASONS}
             color="warning"
             disabled={answering}
-            onChoose={(reasonCode, note) => keepOut.mutate({ reasonCode, note })}
+            onRecord={(reasonCode, note) => keepOut.mutate({ reasonCode, note })}
           />
         )}
         {/* The arrival's third answer (#2213): the kind it belongs in instead. */}
