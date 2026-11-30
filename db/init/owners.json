@@ -125,6 +125,24 @@
    "when": "a run's write of its view of a place's periods, and a curator's no to that view, under the place's lock"
   },
   {
+   "table": "record_rule_reads",
+   "writer": "services/sync/ruleReads.ts",
+   "reader": "controllers/admin/dataAssertions/objectAssertions.ts",
+   "when": "a run's upsert of a place, in the place's transaction: what its kind's rule read of the place, written whole"
+  },
+  {
+   "table": "experience_sync_pools",
+   "writer": "services/sync/places/worldMemory.ts",
+   "reader": "controllers/experience/kindRule.ts",
+   "when": "a place kind's run, when its world tier opens: the pool it measured its bars on"
+  },
+  {
+   "table": "experience_sync_bars",
+   "writer": "services/sync/places/worldMemory.ts",
+   "reader": "controllers/experience/kindRule.ts",
+   "when": "a place kind's run, with its pool: the bars a place enters by"
+  },
+  {
    "table": "record_heritage_inscriptions",
    "writer": "db/heritageWriter.ts",
    "reader": "db/inscription.ts",

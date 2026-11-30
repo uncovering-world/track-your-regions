@@ -82,8 +82,8 @@ beforeEach(async () => {
     [CAPITOLINE],
   )).rows[0]);
   runId = (await pool.query<{ id: number }>(
-    `INSERT INTO experience_sync_logs (source_id, status, completed_at, is_dry_run)
-     SELECT s.id, 'success', NOW(), false FROM experience_sources s WHERE s.name = 'Archaeology' RETURNING id`,
+    `INSERT INTO experience_sync_logs (source_id, status, completed_at, mode)
+     SELECT s.id, 'success', NOW(), 'live' FROM experience_sources s WHERE s.name = 'Archaeology' RETURNING id`,
   )).rows[0].id;
   ({ id: arrival, kind_id: archaeologyKind } = (await pool.query<{ id: number; kind_id: number }>(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, first_seen_sync_log_id)

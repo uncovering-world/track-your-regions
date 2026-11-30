@@ -65,7 +65,7 @@ afterAll(async () => {
 describe("the pictures a place's review card shows (#2192)", () => {
   it("reads the place's own, the source's, the proposals' for the place and its works, then the works', each with what it is of", async () => {
     const log = await pool.query<{ id: number }>(
-      `INSERT INTO experience_sync_logs (source_id, status, completed_at, is_dry_run) VALUES (2, 'success', NOW(), false) RETURNING id`,
+      `INSERT INTO experience_sync_logs (source_id, status, completed_at, mode) VALUES (2, 'success', NOW(), 'live') RETURNING id`,
     );
     syncLogs.push(log.rows[0].id);
     await pool.query(

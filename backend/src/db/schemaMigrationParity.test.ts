@@ -163,7 +163,7 @@ const sourceSeeds = schema.match(/INSERT INTO experience_sources .*?ON CONFLICT 
  * One `CREATE TABLE` block of a collapsed file, from its opening to the `);`
  * that ends it — so a column can be asserted present or absent *in that table*
  * rather than anywhere in a file that declares the same name on three others
- * (`curation_state` lives on four tables, `is_iconic` on two).
+ * (`curation_state` lives on four tables).
  */
 function createTable(sql: string, table: string): string {
   const opener = `CREATE TABLE IF NOT EXISTS ${table} (`;
@@ -909,7 +909,7 @@ describe('a withdrawn link and a skipped withdrawal have columns in both schema 
  */
 describe('a kind and a membership exist in both schema homes', () => {
   const MOVED_COLUMNS = [
-    'admission', 'admission_reason', 'is_iconic',
+    'admission', 'admission_reason',
     'curation_state', 'published_at', 'pending_change_sync_log_id',
   ];
   // Kind 3 under the name each file seeds it by: migration 144 renamed it

@@ -91,8 +91,8 @@ beforeEach(async () => {
   wasGated ??= source.requires_curation;
   await pool.query('UPDATE experience_sources SET requires_curation = TRUE WHERE id = $1', [archaeology]);
   logId = (await pool.query<{ id: number }>(
-    `INSERT INTO experience_sync_logs (source_id, status, started_at, is_dry_run)
-     VALUES ($1, 'running', NOW(), FALSE) RETURNING id`, [archaeology],
+    `INSERT INTO experience_sync_logs (source_id, status, started_at, mode)
+     VALUES ($1, 'running', NOW(), 'live') RETURNING id`, [archaeology],
   )).rows[0].id;
 });
 

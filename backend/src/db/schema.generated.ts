@@ -698,9 +698,6 @@ export interface ExperienceSourcesRow {
   api_endpoint: string | null;
   api_config: unknown | null;
   is_active: boolean | null;
-  last_sync_at: Date | null;
-  last_sync_status: string | null;
-  last_sync_error: string | null;
   display_priority: number;
   kind_id: number | null;
   created_at: Date | null;
@@ -745,13 +742,9 @@ export interface ExperienceSubjectsRow {
 /** The table `experience_sync_bars`. */
 export interface ExperienceSyncBarsRow {
   sync_log_id: number;
-  kind_id: number;
   tier: string;
   signal: string;
-  statistic: string;
   value: number;
-  readers_year: number | null;
-  kept_from_sync_log_id: number | null;
 }
 
 /** The table `experience_sync_changes`. */
@@ -790,14 +783,12 @@ export interface ExperienceSyncLogsRow {
   total_unchanged: number | null;
   total_missing: number | null;
   total_curated_conflicts: number | null;
-  is_dry_run: boolean;
   detection_skipped_reason: string | null;
   component_items: unknown | null;
   total_filtered: number | null;
   total_held: number | null;
   withdrawal_skipped_reason: string | null;
   admission_sweep_skipped_reason: string | null;
-  world_bars: unknown | null;
   copies_read: unknown | null;
   phase: string | null;
   status_message: string | null;
@@ -813,6 +804,17 @@ export interface ExperienceSyncLogsRow {
   subset_dumped_at: Date | null;
   total_pins_agreeing: number;
   total_pins_asked: number;
+  mode: string;
+}
+
+/** The table `experience_sync_pools`. */
+export interface ExperienceSyncPoolsRow {
+  sync_log_id: number;
+  tier: string;
+  pool_size: number;
+  readers_from: Date | null;
+  readers_until: Date | null;
+  readers_kept_from_sync_log_id: number | null;
 }
 
 /** The table `experience_time_proposals`. */
@@ -1425,6 +1427,8 @@ export interface RecordRuleReadsRow {
   artwork_count: number | null;
   total_artwork_sitelinks: number | null;
   answered_artwork: boolean | null;
+  admitted_for_item: string | null;
+  admitted_for_label: string | null;
   read_at: Date;
 }
 
@@ -1665,8 +1669,6 @@ export interface SourceRecordsRow {
   admission_question_reason: string | null;
   admission_questioned_at: Date | null;
   admission_question_sync_log_id: number | null;
-  admitted_for: unknown | null;
-  is_iconic: boolean;
   curated_fields: unknown;
   curation_state: string;
   published_at: Date | null;
@@ -1695,8 +1697,6 @@ export interface SourceRecordsRow {
   admission_decided_by: number | null;
   admission_evidence: unknown | null;
   admission_pin_evidence: unknown | null;
-  admitted_for_item: string | null;
-  admitted_for_label: string | null;
   part_role: string | null;
   refused_at: Date | null;
   refused_by: number | null;
@@ -1705,12 +1705,12 @@ export interface SourceRecordsRow {
   reported_region_codes: string[] | null;
   reported_region_items: string[] | null;
   reported_region_labels: string[] | null;
-  tier: string | null;
   visitor_finds: string;
   visitor_finds_decided_at: Date | null;
   visitor_finds_decided_by: number | null;
   visitor_finds_signal: string | null;
   visitor_finds_source_id: number | null;
+  tier: string | null;
   gone: boolean;
 }
 
@@ -2086,6 +2086,7 @@ export const RELATION_SCHEMAS = {
   experience_sync_bars: "public",
   experience_sync_changes: "public",
   experience_sync_logs: "public",
+  experience_sync_pools: "public",
   experience_time_proposals: "public",
   experience_treasure_period_views: "public",
   experience_treasure_periods: "public",
@@ -2372,7 +2373,6 @@ export const COLUMN_WIDTHS = {
   experience_sources: {
     name: 255,
     api_endpoint: 1000,
-    last_sync_status: 50,
     wikidata_reader: 10,
     id_scheme: 20,
     licence: 20,
@@ -2394,8 +2394,7 @@ export const COLUMN_WIDTHS = {
   },
   experience_sync_bars: {
     tier: 12,
-    signal: 10,
-    statistic: 8,
+    signal: 16,
   },
   experience_sync_changes: {
     external_id: 255,
@@ -2407,6 +2406,10 @@ export const COLUMN_WIDTHS = {
     status: 50,
     phase: 20,
     code_version: 40,
+    mode: 8,
+  },
+  experience_sync_pools: {
+    tier: 12,
   },
   experience_time_proposals: {
     what: 7,
@@ -2539,7 +2542,8 @@ export const COLUMN_WIDTHS = {
     ending: 12,
   },
   record_rule_reads: {
-    archaeology_nature: 20,
+    archaeology_nature: 14,
+    admitted_for_item: 16,
   },
   refresh_tokens: {
     token_hash: 255,
@@ -2589,13 +2593,12 @@ export const COLUMN_WIDTHS = {
     source_membership: 10,
     reported_location_rough: 12,
     crowding_pin: 10,
-    admitted_for_item: 20,
     part_role: 10,
     reported_region_codes: 3,
     reported_region_items: 20,
-    tier: 12,
     visitor_finds: 10,
     visitor_finds_signal: 13,
+    tier: 12,
   },
   treasures: {
     external_id: 255,
@@ -2736,7 +2739,6 @@ export const CHECK_VALUES = {
   },
   experience_sources: {
     id_scheme: ["whc-site", "whc-component", "wikidata", "wikidata-statement", "curator"],
-    last_sync_status: ["success", "partial", "failed", "cancelled"],
     licence: ["CC0 1.0", "CC BY-SA 4.0", "CC BY 4.0", "ODbL 1.0", "OGL 3.0", "own"],
     wikidata_reader: ["live", "subset"],
   },
@@ -2749,17 +2751,19 @@ export const CHECK_VALUES = {
     read_from: ["statement", "osm-tag", "lead-reading", "curator"],
   },
   experience_sync_bars: {
-    signal: ["editions", "readers", "guides"],
-    statistic: ["enter", "stay", "median"],
-    tier: ["world", "surroundings"],
+    signal: ["editions", "readers", "guided_readers"],
   },
   experience_sync_changes: {
     change_type: ["created", "updated", "conflict", "held", "contents", "missing", "returned", "failed", "filtered"],
     significance: ["major", "minor"],
   },
   experience_sync_logs: {
+    mode: ["live", "preview"],
     phase: ["fetching", "processing", "assigning"],
     status: ["running", "success", "partial", "failed", "cancelled"],
+  },
+  experience_sync_pools: {
+    tier: ["world", "surroundings"],
   },
   experience_time_proposals: {
     what: ["closure", "season"],
@@ -2849,6 +2853,9 @@ export const CHECK_VALUES = {
     says: ["stood", "used", "closed", "held"],
     until_span: ["decade", "century", "millennium"],
   },
+  record_rule_reads: {
+    archaeology_nature: ["archaeological", "department", "find"],
+  },
   region_changes: {
     act: ["deleted", "merged", "flattened", "pruned", "split", "gained_children", "view_replaced", "closed"],
     kind: ["redrawn", "replaced"],
@@ -2873,7 +2880,7 @@ export const CHECK_VALUES = {
     part_role: ["part", "copy", "section"],
     reported_location_rough: ["whole-minute", "shared"],
     source_membership: ["present", "former"],
-    tier: ["world", "surroundings", "regional"],
+    tier: ["world", "surroundings"],
     visitor_finds: ["something", "unknown", "nothing"],
     visitor_finds_signal: ["other_kind", "own_article", "picture", "mapped_object", "traveller"],
   },
