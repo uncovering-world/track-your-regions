@@ -2,10 +2,9 @@
  * The location batch is the cache most easily forgotten, because nothing about
  * it looks like a list: it answers "where are the pins", not "what is here".
  * But it answers for exactly the rows the list is showing, so anything that
- * changes that set leaves it wrong — and its key carries `includeLost` and
- * `includeChildren`, so there are several entries to reach rather than one —
- * three with call sites today, and the prefix must not depend on which
- * combinations happen to have them.
+ * changes that set leaves it wrong — and its key carries `includeChildren`,
+ * so there are two entries to reach rather than one, and the prefix must not
+ * depend on which of them happen to be cached.
  */
 
 import { describe, it, expect, vi } from 'vitest';
@@ -51,11 +50,10 @@ describe('invalidateExperiences', () => {
 
     invalidateExperiences(client as never, { regionId: 7 });
 
-    // The full key is ['region-locations', regionId, includeLost, includeChildren]
-    // — Map mode reads a region without its descendants under either
-    // `includeLost`, Discover reads it with them. A key naming any of those
-    // elements would invalidate one entry and leave the rest to answer the next
-    // question from the pre-correction set.
+    // The full key is ['region-locations', regionId, includeChildren] — Map
+    // mode reads a region without its descendants, Discover reads it with them.
+    // A key naming the flag would invalidate one entry and leave the other to
+    // answer the next question from the pre-correction set.
     const batch = keys.find(k => k[0] === 'region-locations');
     expect(batch).toHaveLength(2);
   });
@@ -67,23 +65,18 @@ describe('invalidateExperiences', () => {
     // prefix matching. Asserted against a real client, so the guarantee is the
     // library's actual behaviour rather than our reading of it.
     const client = new QueryClient();
-    // Every `includeLost` × `includeChildren` combination, whichever of them
-    // have call sites today: a prefix must not depend on that.
-    client.setQueryData(['region-locations', 7, false, false], ['pin']);
-    client.setQueryData(['region-locations', 7, true, false], ['pin', 'lost pin']);
-    client.setQueryData(['region-locations', 7, false, true], ['pin', 'descendant pin']);
-    client.setQueryData(['region-locations', 7, true, true], ['pin', 'lost pin', 'descendant pin']);
-    client.setQueryData(['region-locations', 8, false, false], ['another region']);
+    // Both `includeChildren` variants: a prefix must not depend on which is cached.
+    client.setQueryData(['region-locations', 7, false], ['pin']);
+    client.setQueryData(['region-locations', 7, true], ['pin', 'descendant pin']);
+    client.setQueryData(['region-locations', 8, false], ['another region']);
 
     invalidateExperiences(client, { regionId: 7 });
 
-    expect(client.getQueryState(['region-locations', 7, false, false])?.isInvalidated).toBe(true);
-    expect(client.getQueryState(['region-locations', 7, true, false])?.isInvalidated).toBe(true);
-    expect(client.getQueryState(['region-locations', 7, false, true])?.isInvalidated).toBe(true);
-    expect(client.getQueryState(['region-locations', 7, true, true])?.isInvalidated).toBe(true);
+    expect(client.getQueryState(['region-locations', 7, false])?.isInvalidated).toBe(true);
+    expect(client.getQueryState(['region-locations', 7, true])?.isInvalidated).toBe(true);
     // The other half of "prefix": broad enough to catch every variant, narrow
     // enough that one region's edit does not refetch every region's pins.
-    expect(client.getQueryState(['region-locations', 8, false, false])?.isInvalidated).toBe(false);
+    expect(client.getQueryState(['region-locations', 8, false])?.isInvalidated).toBe(false);
   });
 
   it("reaches the object's own points and works, which a publication is about", () => {

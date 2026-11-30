@@ -39,6 +39,7 @@ function sectionFor(open: boolean, opts: { type?: string; keepId?: number | null
 const shape = (rows: ReturnType<typeof flattenGroups>) => rows.map(row => {
   if (row.kind === 'header') return `H ${row.group.kindName}`;
   if (row.kind === 'tail') return `T ${row.section.label}`;
+  if (row.kind === 'gone') return `G ${row.section.heading}`;
   return `${row.kind === 'tail-place' ? 'p' : 'e'} ${row.exp.name}`;
 });
 

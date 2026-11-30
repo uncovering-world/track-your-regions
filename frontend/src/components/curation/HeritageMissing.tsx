@@ -2,8 +2,9 @@
  * A World Heritage Site UNESCO's list stopped naming, and the one question
  * that leaves (#2648): was it removed from the List?
  *
- * "Yes, removed" keeps the site under World Heritage Sites as former and ends
- * its listing on the day the curator picks from a pop-up list: the day
+ * "Yes, removed" ends its listing, which moves the site to its country's
+ * "No longer listed" section of World Heritage Sites (ADR-0217 decision 7),
+ * on the day the curator picks from a pop-up list: the day
  * Wikidata states the designation ended, where it states one (Liverpool –
  * Maritime Mercantile City, 21 July 2021), another day typed in, or none
  * known. "No, still listed" says the source missed it, and the listing stays

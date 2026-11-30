@@ -1,0 +1,104 @@
+import { describe, expect, it } from 'vitest';
+import type { NoLongerMark, PlaceTime } from '../../api/experiences';
+import { formatApproximateDate } from '../../utils/dateFormat';
+import { datesLine, noLongerSectionWords, noLongerWords } from './noLongerWords';
+
+type Day = NonNullable<NoLongerMark['until']>;
+const on = (year: number, rest: Partial<Day> = {}): Day => ({ year, month: null, day: null, span: null, circa: false, ...rest });
+const mark = (rest: Partial<NoLongerMark>): NoLongerMark =>
+  ({ cause: 'place', ending: null, until: null, tickable: true, kept_outside: false, ...rest });
+const period = (from: Day | null, until: Day | null, ending: PlaceTime['stood'][number]['ending'] = null, ended = until !== null) =>
+  ({ from, ended, until, ending });
+const noTime: PlaceTime = { stood: [], used: [], kinds: [] };
+const kindNames = new Map([[2, 'Art Museums'], [6, 'Monuments & memorials']]);
+
+describe('noLongerWords', () => {
+  it("reads Nelson's Pillar: destroyed in 1966 on the chip, on 8 March 1966 in the tooltip", () => {
+    const words = noLongerWords(mark({ ending: 'destroyed', until: on(1966, { month: 3, day: 8 }) }), 6, 'Monuments & memorials');
+    expect(words).toEqual({
+      label: 'Destroyed in 1966',
+      title: `Destroyed on ${formatApproximateDate({ year: 1966, month: 3, day: 8 })}.`,
+    });
+  });
+
+  it('reads Liverpool as UNESCO delisting it', () => {
+    const words = noLongerWords(
+      mark({ cause: 'delisted', until: on(2021, { month: 7, day: 21 }), kept_outside: true }), 1, 'World Heritage Sites',
+    );
+    expect(words).toEqual({
+      label: 'Delisted in 2021',
+      title: `UNESCO delisted it on ${formatApproximateDate({ year: 2021, month: 7, day: 21 })}.`,
+    });
+  });
+
+  it('reads Frick Madison as closed as an art museum', () => {
+    const words = noLongerWords(mark({ cause: 'kind', ending: 'closed', until: on(2024, { month: 3, day: 3 }) }), 2, 'Art Museums');
+    expect(words).toEqual({
+      label: 'Closed in 2024',
+      title: `Closed as an art museum on ${formatApproximateDate({ year: 2024, month: 3, day: 3 })}.`,
+    });
+  });
+
+  it("reads Old St. Peter's, an end with no word for how, as stood until 1505", () => {
+    expect(noLongerWords(mark({ until: on(1505), tickable: false }), 4, 'Places of worship'))
+      .toEqual({ label: 'Stood until 1505', title: 'Stood until 1505.' });
+  });
+
+  it('writes a span as one and circa as around', () => {
+    const words = noLongerWords(mark({ until: on(-7000, { span: 'millennium', circa: true }) }), 5, 'Archaeology');
+    expect(words.label).toBe('Stood until around the 7th millennium BC');
+  });
+
+  it('says so where the end has no date', () => {
+    expect(noLongerWords(mark({ ending: 'demolished' }), 6, 'Monuments & memorials'))
+      .toEqual({ label: 'Demolished', title: 'Demolished. The date is not known.' });
+  });
+});
+
+describe('noLongerSectionWords', () => {
+  it('heads a list kept outside the catalogue "No longer listed", any other "No longer there"', () => {
+    expect(noLongerSectionWords(true, 1)).toEqual({
+      heading: 'No longer listed', info: 'Sites UNESCO delisted. Opening this shows them on the map.',
+    });
+    expect(noLongerSectionWords(false, 6)).toEqual({
+      heading: 'No longer there', info: 'Places that stood here once. Opening this shows them on the map.',
+    });
+  });
+});
+
+describe('datesLine', () => {
+  it('shows nothing where the place holds no period: Liverpool', () => {
+    expect(datesLine(noTime, kindNames)).toBeNull();
+    expect(datesLine(undefined, kindNames)).toBeNull();
+  });
+
+  it('reads the Cathedral of Christ the Saviour: both of its periods', () => {
+    const time: PlaceTime = {
+      ...noTime,
+      stood: [
+        period(on(1883), on(1931, { month: 12, day: 5 }), 'destroyed'),
+        period(on(2000, { month: 8, day: 19 }), null),
+      ],
+    };
+    expect(datesLine(time, kindNames)).toBe(
+      `Built in 1883. Destroyed on ${formatApproximateDate({ year: 1931, month: 12, day: 5 })}.`
+      + ` Rebuilt on ${formatApproximateDate({ year: 2000, month: 8, day: 19 })}.`,
+    );
+  });
+
+  it('reads Göbekli Tepe in millennia', () => {
+    const time: PlaceTime = {
+      ...noTime,
+      stood: [period(on(-9500, { span: 'millennium', circa: true }), null)],
+      used: [period(null, on(-6500, { span: 'millennium' }))],
+    };
+    expect(datesLine(time, kindNames)).toBe('Built around the 10th millennium BC. In use until the 7th millennium BC.');
+  });
+
+  it("reads Frick Madison's standing as an art museum", () => {
+    const time: PlaceTime = { ...noTime, kinds: [{ kind_id: 2, periods: [period(on(2021), on(2024, { month: 3, day: 3 }), 'closed')] }] };
+    expect(datesLine(time, kindNames)).toBe(
+      `Opened as an art museum in 2021. Closed on ${formatApproximateDate({ year: 2024, month: 3, day: 3 })}.`,
+    );
+  });
+});

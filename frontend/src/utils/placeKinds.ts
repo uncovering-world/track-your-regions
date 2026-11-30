@@ -42,9 +42,9 @@ export function kindToOpenIn(row: Pick<WithKinds, 'kind_id' | 'kinds'>): number 
 /**
  * The row as `kindId` shows it, or null where the place is not offered in that
  * kind. The row's own kind fields are replaced by that kind's, so everything
- * that reads them — the colour, the type chip, the group, the **Former** mark —
- * reads the kind the reader is looking at: a site UNESCO delisted is former under
- * World Heritage Sites and current under a kind that still lists it (#1289).
+ * that reads them — the colour, the type chip, the group — reads the kind the
+ * reader is looking at. A kind that no longer lists the place shows it in that
+ * kind's section instead (ADR-0217 decision 7), a row of its own.
  */
 export function shownInKind<T extends WithKinds>(row: T, kindId: number): T | null {
   // `?? []`: a row cached from an answer older than the field carries none.
@@ -56,13 +56,7 @@ export function shownInKind<T extends WithKinds>(row: T, kindId: number): T | nu
     kind_name: kind.kind_name,
     kind_priority: kind.kind_priority,
     type: kind.type,
-    ...(formerIn(kind) ? { source_membership: 'former' as const } : {}),
   };
-}
-
-/** Whether readers see the place as former in this kind: its source no longer lists it there. */
-export function formerIn(kind: Pick<PlaceKind, 'source_membership'>): boolean {
-  return kind.source_membership === 'former';
 }
 
 /**

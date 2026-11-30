@@ -9,11 +9,13 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import TuneIcon from '@mui/icons-material/Tune';
 import BlockIcon from '@mui/icons-material/Block';
 import PlaceIcon from '@mui/icons-material/Place';
+import InfoOutlined from '@mui/icons-material/InfoOutlined';
 import { extractImageUrl, toThumbnailUrl } from '../../hooks/useExperienceContext';
 import { experienceColors, shortKindName } from '../../utils/kindColors';
 import { inDangerLabel } from '../../utils/dangerLabel';
-import type { Experience } from '../../api/experiences';
-import { LifecycleChip } from '../shared/LifecycleChip';
+import type { Experience, NoLongerMark } from '../../api/experiences';
+import { NoLongerChip } from '../shared/NoLongerChip';
+import { NO_TICK_BEFORE_1900 } from '../shared/noLongerWords';
 import { TreasuresInsideChip } from '../shared/TreasuresInsideChip';
 import { FindsOnViewChip } from '../shared/FindsOnViewChip';
 import { PlaceSubtitle } from '../shared/PlaceSubtitle';
@@ -78,6 +80,8 @@ interface ExperienceCardProps {
   showCheckbox: boolean;
   /** Curator: opens curation dialog */
   onCurate?: () => void;
+  /** What ended, on a card of its kind's section (ADR-0217 decision 7): its chip, and no tick before 1900. */
+  mark?: NoLongerMark;
 }
 
 export function ExperienceCard({
@@ -93,7 +97,9 @@ export function ExperienceCard({
   visitDisabled = false,
   showCheckbox,
   onCurate,
+  mark,
 }: ExperienceCardProps) {
+  const tickable = !mark || mark.tickable;
   // A whole visited at one of its places reads visited like any place, and
   // its count says how much of it is left (ADR-0206).
   const visitState: VisitedStatus = isVisited ? 'visited' : 'not_visited';
@@ -237,7 +243,7 @@ export function ExperienceCard({
               }}
             />
           )}
-          <LifecycleChip state={experience} />
+          {mark && <NoLongerChip mark={mark} kindId={experience.kind_id} kindName={experience.kind_name} />}
           <TreasuresInsideChip count={experience.treasure_count} kindId={experience.kind_id} />
           <FindsOnViewChip count={experience.finds_count} />
           {count && (
@@ -314,12 +320,17 @@ export function ExperienceCard({
         )}
         {/* A whole is ticked by its parts, on its panel: its card shows the
             state and ticks nothing, as Map mode's row does (#2120). */}
-        {showCheckbox && experience.has_parts && (
+        {showCheckbox && !tickable && (
+          <Tooltip title={NO_TICK_BEFORE_1900}>
+            <InfoOutlined fontSize="small" aria-label={NO_TICK_BEFORE_1900} sx={{ color: 'text.secondary', m: 0.25 }} />
+          </Tooltip>
+        )}
+        {showCheckbox && tickable && experience.has_parts && (
           <Box sx={{ display: 'inline-flex', m: '-7px' }}>
             <VisitStatusMark status={visitState} size={20} />
           </Box>
         )}
-        {showCheckbox && !experience.has_parts && (
+        {showCheckbox && tickable && !experience.has_parts && (
           <Checkbox
             checked={isVisited}
             disabled={visitDisabled}

@@ -154,21 +154,11 @@ describe('the locations batch follows what the list is showing', () => {
     setAccessToken(null);
   });
 
-  it('asks for lost rows when the list is revealing them', async () => {
-    await fetchRegionExperienceLocations(6737, { includeChildren: false, includeLost: true });
-
-    // Without it the revealed row arrives with no markers and a confident
-    // "0/N in region": the denominator comes from the experience, the
-    // numerator from this batch
-    expect(fetchSpy).toHaveBeenCalledTimes(1);
-    expect(String(fetchSpy.mock.calls[0][0])).toContain('includeLost=true');
-  });
-
-  it('does not ask by default', async () => {
+  it('asks for the region alone unless told otherwise, the sections\' points with it', async () => {
     await fetchRegionExperienceLocations(6737, { includeChildren: false });
 
     expect(fetchSpy).toHaveBeenCalledTimes(1);
-    expect(String(fetchSpy.mock.calls[0][0])).not.toContain('includeLost');
+    expect(String(fetchSpy.mock.calls[0][0])).toContain('includeChildren=false');
   });
 });
 

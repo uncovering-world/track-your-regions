@@ -28,7 +28,8 @@ export type {
   CommemoratedSubject, Experience, ExperienceDetail, ExperienceKind, ExperienceKinds, ExperienceLocationsResponse, ExperiencePicture,
   ExperienceLocationWithState, ExperienceRegionRef, ExperienceSearch, ExperienceSearchResult,
   ExperiencesByRegionResponse, ExperiencesByRegionResponseCrowdedOutItem, ExperienceTreasure,
-  ExperienceTreasuresResponse, ImageCredit, LinkedPlace, NewBadgesSeen, RegionExperienceCount,
+  ExperienceTreasuresResponse, ImageCredit, LinkedPlace, NewBadgesSeen, NoLongerExperience, NoLongerMark, PlaceTime,
+  RegionExperienceCount,
   RegionExperienceCounts, RegionExperienceLocation, RegionExperienceLocationsResponse, RegionTailResponse,
   SiteFind, SiteFindsResponse, WorkVenue,
 } from './client.generated';
@@ -70,8 +71,6 @@ export async function fetchExperiencesByRegion(
     includeChildren?: boolean;
     limit?: number;
     offset?: number;
-    /** Objects that no longer exist. Off unless the reader asked. */
-    includeLost?: boolean;
   }
 ): Promise<ExperiencesByRegionResponse> {
   // Each is sent only when it moves off the route's default.
@@ -79,7 +78,6 @@ export async function fetchExperiencesByRegion(
     includeChildren: options?.includeChildren === false ? 'false' : undefined,
     limit: options?.limit || undefined,
     offset: options?.offset || undefined,
-    includeLost: options?.includeLost ? 'true' : undefined,
   });
 }
 
@@ -147,11 +145,12 @@ export async function fetchExperienceLocations(
  */
 export async function fetchRegionExperienceLocations(
   regionId: number,
-  options?: { includeChildren?: boolean; includeLost?: boolean }
+  options?: { includeChildren?: boolean }
 ): Promise<RegionExperienceLocationsResponse> {
-  // `includeLost` has to follow the list. A row the list is showing but this batch is not
-  // arrives with no markers and a confident "0/N in region" — the denominator
-  // comes from the experience, the numerator from here.
+  // Follows the list and its sections (ADR-0217 decision 7): a row the list
+  // is showing but this batch is not arrives with no markers and a confident
+  // "0/N in region" — the denominator comes from the experience, the numerator
+  // from here.
   // Authenticated for the same reason as fetchExperiencesByRegion, plus a
   // sharper one: the route names its region's world view as its `scope`, and a
   // hidden world view answers an anonymous caller with 404. Sent unauthenticated, the batch
@@ -160,7 +159,6 @@ export async function fetchRegionExperienceLocations(
   // total falls back to `experience.location_count`.
   return getExperiencesByRegionByRegionIdLocations(regionId, {
     includeChildren: options?.includeChildren === false ? 'false' : undefined,
-    includeLost: options?.includeLost ? 'true' : undefined,
   });
 }
 

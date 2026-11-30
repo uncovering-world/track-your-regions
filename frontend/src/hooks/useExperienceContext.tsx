@@ -26,6 +26,7 @@ import { useAppAddress } from './useAppAddress';
 import { useFoldedCard } from './useFoldedCard';
 import { HoverProvider } from './useHoverContext';
 import { useRegionTail, type RegionTail } from './useRegionTail';
+import { useNoLonger, type RegionNoLonger } from './useNoLonger';
 import { useTailLocations } from './useTailLocations';
 import type { ViewBounds } from '../utils/viewBounds';
 import { effectiveKindTypes, kindTypeIndex, type KindTypeEntry } from '../utils/kindTypeIndex';
@@ -39,13 +40,15 @@ interface ExperienceContextType {
   // Experiences for current region
   experiences: Experience[];
   experiencesLoading: boolean;
-  /** How many the region holds that no longer exist and are not being shown. */
-  lostHidden: number;
   /** Whether the caller may curate the region itself — add to it, see what it rejected (#613). */
   curatesRegion: boolean;
-  showLost: boolean;
-  setShowLost: (show: boolean) => void;
   totalExperiences: number;
+  /**
+   * Each kind's section (ADR-0217 decision 7): the places that no longer stand
+   * here or are no longer listed, the kinds whose section is open, and the
+   * places the map draws while it is (`useNoLonger`).
+   */
+  noLonger: RegionNoLonger;
 
   // Current region ID (for filtering locations)
   regionId: number | null;
@@ -185,25 +188,11 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     [regionId],
   );
 
-  // Objects that no longer exist are off by default and come back only when
-  // the reader asks. The ask belongs to the region — it answers "what else was
-  // here", a question about this place, not a standing preference — so it is
-  // stored as *which* region it was made for rather than as a flag reset by an
-  // effect. An effect runs after render, which leaves a window where the first
-  // query for the new region goes out still asking for the old one's lost
-  // rows; deriving it cannot have that window.
-  const [lostShownFor, setLostShownFor] = useState<number | null>(null);
-  const showLost = lostShownFor !== null && lostShownFor === regionId;
-  const setShowLost = useCallback(
-    (show: boolean) => setLostShownFor(show ? regionId ?? null : null),
-    [regionId],
-  );
-
-  // Fetch experiences for the selected region
+  // Fetch experiences for the selected region, with each kind's section
   const { data, isLoading } = useQuery({
-    queryKey: queryKeys.experiences.byRegion(regionId, showLost),
+    queryKey: queryKeys.experiences.byRegion(regionId),
     queryFn: () => fetchExperiencesByRegion(regionId!, {
-      includeChildren: false, limit: WHOLE_REGION_LIMIT, includeLost: showLost,
+      includeChildren: false, limit: WHOLE_REGION_LIMIT,
     }),
     enabled: !!regionId,
     staleTime: 300000, // 5 minutes
@@ -235,13 +224,19 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   // And except a card the region's tail holds (ADR-0172, #2201): a crowded-out
   // place search found, which the list leaves out by design. The tail is asked
   // before the card is called missing (`useRegionTail`).
+  //
+  // And except a card a kind's section holds (ADR-0217 decision 7): Nelson's
+  // Pillar, found by search, opens in Dublin's Monuments & memorials section.
   const listHoldsSelected = selectedExperienceId !== null && experiences.some(e => e.id === selectedExperienceId);
   const tail = useRegionTail({
     regionId, counts: data?.crowdedOut, selectedExperienceId, listHoldsSelected,
   });
+  const noLonger = useNoLonger({ regionId, rows: data?.noLonger, selectedExperienceId, listHoldsSelected });
+  const sectionCard = selectedExperienceId === null || listHoldsSelected ? undefined : noLonger.find(selectedExperienceId);
   const tailPoints = useTailLocations(regionId, tail.card?.id ?? null);
   const cardMissing = address !== null && onAddressedRegion && data !== undefined
-    && selectedExperienceId !== null && !listHoldsSelected && tail.settled && tail.card === null;
+    && selectedExperienceId !== null && !listHoldsSelected && sectionCard === undefined
+    && tail.settled && tail.card === null;
   const foldedInto = useFoldedCard(selectedExperienceId, cardMissing);
   useEffect(() => {
     if (address === null || !cardMissing || foldedInto === undefined) return;
@@ -257,7 +252,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   // region's name and not the card's. In place: a correction, not a step.
   const openCard = selectedExperienceId === null
     ? undefined
-    : experiences.find(e => e.id === selectedExperienceId) ?? tail.card ?? undefined;
+    : experiences.find(e => e.id === selectedExperienceId) ?? sectionCard ?? tail.card ?? undefined;
   useEffect(() => {
     if (address === null || !openCard?.name) return;
     go(address, { replace: true, names: { experience: openCard.name } });
@@ -279,11 +274,11 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   // on them, and rebuild everything they draw when those change.
   const addressRef = useRef(address);
   addressRef.current = address;
-  // A place by id: the list's, or one a tail read holds — never added to the
-  // list, so it counts toward nothing the list counts.
+  // A place by id: the list's, or one a section or a tail read holds — never
+  // added to the list, so it counts toward nothing the list counts.
   const placeById = useCallback(
-    (id: number) => experiences.find(exp => exp.id === id) ?? tail.find(id),
-    [experiences, tail],
+    (id: number): Experience | undefined => experiences.find(exp => exp.id === id) ?? noLonger.find(id) ?? tail.find(id),
+    [experiences, noLonger, tail],
   );
   const placeByIdRef = useRef(placeById);
   placeByIdRef.current = placeById;
@@ -317,9 +312,6 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     go(at2 => ({ ...at2, pointId: null }), { replace: true });
   }, [go]);
 
-  // Zero for almost every region; the list offers the toggle only above zero.
-  const lostHidden = data?.lostHidden ?? 0;
-
   // Nothing preloads a region's pictures here: a fetch of
   // `extractImageUrl(exp.image_url)` — the original — for every experience the
   // moment a region is explored is hundreds of requests for Europe, of full-size
@@ -349,11 +341,9 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   const value = useMemo<ExperienceContextType>(() => ({
     experiences,
     experiencesLoading: isLoading,
-    lostHidden,
     curatesRegion: data?.curatesRegion ?? false,
-    showLost,
-    setShowLost,
     totalExperiences: data?.total || 0,
+    noLonger,
     regionId,
     isExploring,
     viewBounds,
@@ -380,7 +370,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     tailPoints,
     artworkPreview,
     setArtworkPreview,
-  }), [data, isLoading, experiences, lostHidden, showLost, setShowLost, regionId, isExploring, viewBounds, setViewBounds, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, arrivedAtExperienceId, settleArrival, flyToExperienceId, triggerFlyTo, clearFlyTo, getExperienceById, expandedKindNames, kindTypes, typeIndex, setKindType, tail, tailPoints, artworkPreview]);
+  }), [data, isLoading, experiences, noLonger, regionId, isExploring, viewBounds, setViewBounds, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, arrivedAtExperienceId, settleArrival, flyToExperienceId, triggerFlyTo, clearFlyTo, getExperienceById, expandedKindNames, kindTypes, typeIndex, setKindType, tail, tailPoints, artworkPreview]);
 
   return (
     <ExperienceContext.Provider value={value}>

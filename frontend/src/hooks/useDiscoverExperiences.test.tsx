@@ -18,7 +18,7 @@ import { renderHook, act, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, useLocation, useNavigationType } from 'react-router';
-import type { Experience, ExperienceLocationsResponse } from '../api/experiences';
+import type { Experience, ExperienceLocationsResponse, NoLongerExperience } from '../api/experiences';
 
 const { mockFetchWorldViews, mockFetchRegionAncestors, countsSpy, mockFetchByRegion, mockFetchOne, mockFetchTail, authState } = vi.hoisted(() => ({
   mockFetchTail: vi.fn(),
@@ -103,7 +103,7 @@ beforeEach(() => {
   countsSpy.mockReset();
   countsSpy.mockResolvedValue([]);
   mockFetchByRegion.mockReset();
-  mockFetchByRegion.mockResolvedValue({ experiences: [STONEHENGE], total: 1, lostHidden: 0 });
+  mockFetchByRegion.mockResolvedValue({ experiences: [STONEHENGE], total: 1, noLonger: [] });
   mockFetchTail.mockReset();
   mockFetchTail.mockResolvedValue({ experiences: [] });
   mockFetchOne.mockReset();
@@ -350,83 +350,57 @@ describe('useDiscoverExperiences — the world view underneath it', () => {
   });
 });
 
-describe('useDiscoverExperiences — a place former in one of its kinds (#1289)', () => {
-  /** Dresden Elbe Valley, delisted by UNESCO in 2009, as it would read were a second kind also to list it. */
-  const SAXONY = { id: 7200, worldViewId: 5, name: 'Saxony', parentRegionId: 6737, color: null, hasSubregions: false };
-  const DRESDEN = {
-    id: 1156, name: 'Dresden Elbe Valley', type: 'cultural', kind_id: 1, kind_name: 'World Heritage Sites',
-    kind_priority: 1, source_membership: 'present',
-    kinds: [
-      { kind_id: 1, kind_name: 'World Heritage Sites', kind_priority: 1, type: 'cultural', source_id: 1,
-        external_id: '1156', source_membership: 'former' },
-      { kind_id: 2, kind_name: 'Art Museums', kind_priority: 2, type: null, source_id: 2,
-        external_id: 'dresden-elbe-valley', source_membership: 'present' },
-    ],
-  } as Experience;
-
-  it('lists it former under that kind, and hands a curator the place itself', async () => {
-    mockFetchRegionAncestors.mockImplementation(async (id: number) => (id === 6737 ? [EUROPE] : [EUROPE, SAXONY]));
-    mockFetchByRegion.mockResolvedValue({ experiences: [DRESDEN], total: 1, lostHidden: 0 });
-    const { result } = renderAt('/discover/wv/5/r/7200?kind=1');
-
-    await waitFor(() => expect(result.current.discover.experiences).toHaveLength(1));
-    const shown = result.current.discover.experiences[0];
-    expect(shown.source_membership).toBe('former');
-    // The dialog answers the place, whose own listing is present.
-    expect(result.current.discover.placeRowOf(shown).source_membership).toBe('present');
-  });
-});
-
-describe('useDiscoverExperiences — places that no longer exist (#609)', () => {
-  const kindRow = (id: number, name: string, kindId: number, kindName: string, gone: boolean) => ({
-    id, name, type: null, kind_id: kindId, kind_name: kindName, kind_priority: kindId, gone,
+describe("useDiscoverExperiences — the kind's section (ADR-0217 decision 7, #2649)", () => {
+  const kindRow = (id: number, name: string, kindId: number, kindName: string) => ({
+    id, name, type: null, kind_id: kindId, kind_name: kindName, kind_priority: kindId,
     kinds: [{ kind_id: kindId, kind_name: kindName, kind_priority: kindId, type: null, source_id: kindId, external_id: String(id) }],
   } as unknown as Experience);
-  // Valletta: the Triton Fountain stands; the Royal Opera House was destroyed in 1942.
-  const TRITON = kindRow(9101, 'Triton Fountain', 3, 'Public art', false);
-  const OPERA = kindRow(9102, 'Royal Opera House, Valletta', 3, 'Public art', true);
-  const TEMPLES = kindRow(9103, 'Megalithic Temples of Malta', 1, 'World Heritage Sites', false);
+  // Dublin, its monuments read as public art for the test's kinds: the Spire
+  // stands; Nelson's Pillar was destroyed on 8 March 1966.
+  const SPIRE = kindRow(9101, 'Spire of Dublin', 3, 'Public art');
+  const PILLAR = {
+    ...kindRow(9102, "Nelson's Pillar", 3, 'Public art'),
+    no_longer: { cause: 'place', ending: 'destroyed', until: { year: 1966, month: 3, day: 8, span: null, circa: false }, tickable: true, kept_outside: false },
+  } as unknown as NoLongerExperience;
+  const TRINITY = kindRow(9103, 'Old Library, Trinity College', 2, 'Art Museums');
 
   beforeEach(() => {
-    mockFetchByRegion.mockResolvedValue({ experiences: [TRITON, OPERA, TEMPLES], total: 3, lostHidden: 0 });
+    mockFetchByRegion.mockResolvedValue({ experiences: [SPIRE, TRINITY], total: 2, noLonger: [PILLAR] });
   });
 
-  it('asks for them, holds them back, and counts what the open kind would gain', async () => {
+  it("holds the open kind's section beside its list, folded, and counts it in no list", async () => {
     const { result } = renderAt('/discover/wv/5/r/7100?kind=3');
 
-    await waitFor(() => expect(result.current.discover.experiences.map(e => e.name)).toEqual(['Triton Fountain']));
-    expect(result.current.discover.lostInKind).toBe(1);
-    expect(result.current.discover.showLost).toBe(false);
-    expect(mockFetchByRegion).toHaveBeenCalledWith(7100, expect.objectContaining({ includeLost: true }));
+    await waitFor(() => expect(result.current.discover.experiences.map(e => e.name)).toEqual(['Spire of Dublin']));
+    expect(result.current.discover.noLonger.rows.map(e => e.name)).toEqual(["Nelson's Pillar"]);
+    expect(result.current.discover.noLonger.shown).toEqual([]);
   });
 
-  it('shows them when asked, without asking the server again', async () => {
+  it('opens it without asking the server again, and keeps the set a map frames', async () => {
     const { result } = renderAt('/discover/wv/5/r/7100?kind=3');
-    await waitFor(() => expect(result.current.discover.experiences).toHaveLength(1));
+    await waitFor(() => expect(result.current.discover.noLonger.rows).toHaveLength(1));
     const calls = mockFetchByRegion.mock.calls.length;
-
-    act(() => result.current.discover.setShowLost(true));
-
-    expect(result.current.discover.experiences.map(e => e.name)).toEqual(['Triton Fountain', 'Royal Opera House, Valletta']);
-    expect(mockFetchByRegion.mock.calls.length).toBe(calls);
-  });
-
-  it('keeps the set a map frames when they are shown, so the map does not fly back out', async () => {
-    const { result } = renderAt('/discover/wv/5/r/7100?kind=3');
-    await waitFor(() => expect(result.current.discover.experiences).toHaveLength(1));
     const set = result.current.discover.experienceSet;
 
-    act(() => result.current.discover.setShowLost(true));
+    act(() => result.current.discover.noLonger.toggle(3));
 
-    expect(result.current.discover.experiences).toHaveLength(2);
+    expect(result.current.discover.noLonger.shown.map(e => e.name)).toEqual(["Nelson's Pillar"]);
+    expect(mockFetchByRegion.mock.calls.length).toBe(calls);
     expect(result.current.discover.experienceSet).toBe(set);
   });
 
-  it("offers nothing under a kind whose places all stand, whatever another kind holds", async () => {
-    const { result } = renderAt('/discover/wv/5/r/7100?kind=1');
+  it('holds no section under a kind whose places all stand', async () => {
+    const { result } = renderAt('/discover/wv/5/r/7100?kind=2');
 
-    await waitFor(() => expect(result.current.discover.experiences.map(e => e.name)).toEqual(['Megalithic Temples of Malta']));
-    expect(result.current.discover.lostInKind).toBe(0);
+    await waitFor(() => expect(result.current.discover.experiences.map(e => e.name)).toEqual(['Old Library, Trinity College']));
+    expect(result.current.discover.noLonger.rows).toEqual([]);
+  });
+
+  it('opens a card the section holds, its section with it, rather than dropping it', async () => {
+    const { result } = renderAt('/discover/wv/5/r/7100/e/9102?kind=3');
+
+    await waitFor(() => expect(result.current.discover.noLonger.shown.map(e => e.id)).toEqual([9102]));
+    expect(result.current.discover.selectedExperienceId).toBe(9102);
   });
 });
 
@@ -439,7 +413,7 @@ describe("useDiscoverExperiences — a crowded city's tail (#2224)", () => {
 
   it('keeps a card only the open kind\'s tail holds, and opens that tail read with the subregions', async () => {
     mockFetchByRegion.mockResolvedValue({
-      experiences: [STONEHENGE], total: 1, lostHidden: 0, crowdedOut: [{ kindId: 1, type: 'cultural', count: 1 }],
+      experiences: [STONEHENGE], total: 1, noLonger: [], crowdedOut: [{ kindId: 1, type: 'cultural', count: 1 }],
     });
     mockFetchTail.mockResolvedValue({ experiences: [HYPOGEUM] });
     const { result } = renderAt('/discover/wv/5/r/7100/e/1300?kind=1');
@@ -456,7 +430,7 @@ describe("useDiscoverExperiences — a crowded city's tail (#2224)", () => {
     // What the header writes on the way from the map: the card, no kind. The
     // region's list lacks it; every kind's tail is asked, and its kind is the place's.
     mockFetchByRegion.mockResolvedValue({
-      experiences: [STONEHENGE], total: 1, lostHidden: 0, crowdedOut: [{ kindId: 1, type: 'cultural', count: 1 }],
+      experiences: [STONEHENGE], total: 1, noLonger: [], crowdedOut: [{ kindId: 1, type: 'cultural', count: 1 }],
     });
     mockFetchTail.mockResolvedValue({ experiences: [HYPOGEUM] });
     const { result } = renderAt('/discover/wv/5/r/7100/e/1300');
@@ -469,7 +443,7 @@ describe("useDiscoverExperiences — a crowded city's tail (#2224)", () => {
 
   it('drops a card without a kind that neither the list nor any tail holds', async () => {
     mockFetchByRegion.mockResolvedValue({
-      experiences: [STONEHENGE], total: 1, lostHidden: 0, crowdedOut: [{ kindId: 1, type: 'cultural', count: 1 }],
+      experiences: [STONEHENGE], total: 1, noLonger: [], crowdedOut: [{ kindId: 1, type: 'cultural', count: 1 }],
     });
     mockFetchTail.mockResolvedValue({ experiences: [] });
     const { result } = renderAt('/discover/wv/5/r/7100/e/1300');
@@ -485,7 +459,7 @@ describe("useDiscoverExperiences — a crowded city's tail (#2224)", () => {
     }) as Experience;
     mockFetchByRegion.mockResolvedValue({
       experiences: [famed(1, 'Abbey', 3), famed(2, 'Basilica', 9), famed(3, 'Chapel', null)],
-      total: 3, lostHidden: 0,
+      total: 3, noLonger: [],
       crowdedOut: [{ kindId: 1, type: 'cultural', count: 4 }, { kindId: 3, type: 'statue', count: 2 }],
     });
     const { result } = renderAt('/discover/wv/5/r/7100?kind=1');

@@ -103,7 +103,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     getExperienceById,
     expandedKindNames,
     kindTypes,
-    showLost,
+    noLonger,
     tail,
     tailPoints,
   } = useExperienceContext();
@@ -116,7 +116,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
   // with the points of the tail's cards the reader opened, which the batch leaves
   // out: the list reads the same answer (`useTailLocations`), and a tail's place
   // made of parts is drawn by them, having no point of its own (#2122).
-  const { locationsByExperience: regionPoints } = useRegionLocations(regionId, showLost);
+  const { locationsByExperience: regionPoints } = useRegionLocations(regionId);
   const locationsByExperience = useMemo(
     () => ({ ...tailPoints, ...regionPoints }),
     [tailPoints, regionPoints],
@@ -160,12 +160,15 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
   // opened is drawn by that card's points in the region (`tailPoints`), a place
   // made of parts by them alone; any other is one pin at the point its row
   // carries.
-  const markers = useMemo(
-    () => buildExperienceMarkers(
-      [...experiences, ...tailPins(experiences, tail.places)],
-      locationsByExperience, expandedKindNames, null, kindTypes),
-    [experiences, tail.places, locationsByExperience, expandedKindNames, kindTypes],
-  );
+  //
+  // And an open section's places (ADR-0217 decision 7), from the region batch,
+  // which holds them: opening "No longer there" is what shows them on the map.
+  const markers = useMemo(() => {
+    const listed = [...experiences, ...tailPins(experiences, tail.places)];
+    return buildExperienceMarkers(
+      [...listed, ...tailPins(listed, new Map([[0, [...noLonger.shown]]]))],
+      locationsByExperience, expandedKindNames, null, kindTypes);
+  }, [experiences, tail.places, noLonger.shown, locationsByExperience, expandedKindNames, kindTypes]);
 
   // The outline of whichever place the reader is looking at, written straight
   // to its source: this component is the map's sources and layers, so a hover

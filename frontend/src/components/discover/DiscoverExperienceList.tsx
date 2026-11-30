@@ -21,7 +21,7 @@ import ClearIcon from '@mui/icons-material/Clear';
 import PlaylistAddIcon from '@mui/icons-material/PlaylistAdd';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import type { WholeProgress } from '@tyr/shared/visits';
-import type { Experience } from '../../api/experiences';
+import type { Experience, NoLongerExperience, NoLongerMark } from '../../api/experiences';
 import type { ActiveView } from '../../hooks/useDiscoverExperiences';
 import { subscribeToHoverTarget, useHoverActions, useHoverSelector } from '../../hooks/useHoverContext';
 import { useSeenWindowIds } from '../../hooks/useSeenWindowIds';
@@ -30,8 +30,7 @@ import { useAuth } from '../../hooks/useAuth';
 import { LoadingSpinner } from '../shared/LoadingSpinner';
 import { EmptyState } from '../shared/EmptyState';
 import { VirtualRow } from '../shared/VirtualRow';
-import { NoticeLink } from '../shared/NoticeLink';
-import { HIDE_LOST_LABEL, lostHiddenLabel } from '../shared/lostNotice';
+import { NoLongerPlace, NoLongerRow, type NoLongerRowSection } from '../shared/NoLongerRow';
 import { ExperienceCard } from './ExperienceCard';
 import { TailPlace, TailRow } from '../ExperienceList/TailRow';
 import type { TailSection } from '../ExperienceList/tailRows';
@@ -57,6 +56,8 @@ interface DiscoverExperienceRowProps {
   onHoverLeave: () => void;
   onVisitedToggle: (experienceId: number, visited: boolean, e: React.MouseEvent) => void;
   onCurate: (experience: Experience) => void;
+  /** What ended, on a row of the kind's section (ADR-0217 decision 7). */
+  mark?: NoLongerMark;
 }
 
 /**
@@ -78,6 +79,7 @@ export const DiscoverExperienceRow = memo(function DiscoverExperienceRow({
   onHoverLeave,
   onVisitedToggle,
   onCurate,
+  mark,
 }: DiscoverExperienceRowProps) {
   const isHovered = useHoverSelector(s => s.hoveredExperienceId === experience.id);
   return (
@@ -95,6 +97,7 @@ export const DiscoverExperienceRow = memo(function DiscoverExperienceRow({
       showCheckbox={showCheckbox}
       visitDisabled={visitDisabled}
       onCurate={canCurate ? () => onCurate(experience) : undefined}
+      mark={mark}
     />
     {showCheckbox && <LazyVisitDateLine at={experience.id} />}
     </>
@@ -123,16 +126,19 @@ function useTailRead(places: readonly Experience[], key: string): readonly Exper
 
 const EMPTY_READ: ReadonlyMap<number, Experience> = new Map();
 
-/** A row of the window: a place of the list, the tail's folded row, or a place in the tail. */
+/** A row of the window: a place of the list, the tail's folded row or a place in it, the section's row or a place in it. */
 type ListRow =
   | { kind: 'place'; exp: Experience }
   | { kind: 'tail' }
-  | { kind: 'tail-place'; exp: Experience };
+  | { kind: 'tail-place'; exp: Experience }
+  | { kind: 'gone' }
+  | { kind: 'gone-place'; exp: NoLongerExperience };
 
 function rowKey(row: ListRow | undefined, index: number): string | number {
   if (!row) return index;
   if (row.kind === 'place') return row.exp.id;
-  return row.kind === 'tail' ? 'tail' : `tail:${row.exp.id}`;
+  if (row.kind === 'tail' || row.kind === 'gone') return row.kind;
+  return row.kind === 'tail-place' ? `tail:${row.exp.id}` : `gone:${row.exp.id}`;
 }
 
 /** Whether the list says it is empty: always without a tail, and over one only where a typed name matches nothing it shows. */
@@ -151,10 +157,12 @@ interface DiscoverExperienceListProps {
   tailPlaces?: readonly Experience[];
   onTailToggle: (kindId: number) => void;
   isLoading: boolean;
-  /** Places of the open kind that no longer exist, held back unless `showLost` (#609). */
-  lostInKind: number;
-  showLost: boolean;
-  onShowLost: (show: boolean) => void;
+  /**
+   * The kind's section, the last row of its list (ADR-0217 decision 7), or
+   * null where the region holds none: its row, and while open its places.
+   */
+  noLonger: (NoLongerRowSection & { places: NoLongerExperience[] }) | null;
+  onNoLongerToggle: (kindId: number) => void;
   search: string;
   setSearch: (value: string) => void;
   /** The types the list can be narrowed to, with how many rows each keeps; empty for none (#589). */
@@ -188,9 +196,8 @@ export function DiscoverExperienceList({
   tailPlaces = NO_PLACES,
   onTailToggle,
   isLoading,
-  lostInKind,
-  showLost,
-  onShowLost,
+  noLonger,
+  onNoLongerToggle,
   search,
   setSearch,
   types,
@@ -223,7 +230,9 @@ export function DiscoverExperienceList({
     ...filteredExperiences.map(exp => ({ kind: 'place' as const, exp })),
     ...(tail ? [{ kind: 'tail' as const }] : []),
     ...(tail?.places ?? []).map(exp => ({ kind: 'tail-place' as const, exp })),
-  ], [filteredExperiences, tail]);
+    ...(noLonger ? [{ kind: 'gone' as const }] : []),
+    ...(noLonger?.open ? noLonger.places : []).map(exp => ({ kind: 'gone-place' as const, exp })),
+  ], [filteredExperiences, tail, noLonger]);
 
   // A row's identity, not its position: the name filter removes rows above,
   // and a height measured for "row 40" handed to whatever moved into slot 40
@@ -237,7 +246,7 @@ export function DiscoverExperienceList({
     // a fourth where the place has a subtitle, padding — so unlike map mode's
     // rows there is no open state to swallow the estimate. `measureElement`
     // still corrects each row as it mounts.
-    estimateSize: (index) => (rows[index]?.kind === 'tail' ? 36 : 84),
+    estimateSize: (index) => (rows[index]?.kind === 'tail' || rows[index]?.kind === 'gone' ? 36 : 84),
     getItemKey: getRowKey,
     overscan: 8,
   });
@@ -291,7 +300,7 @@ export function DiscoverExperienceList({
   // never mounted, stamped as seen (the map-mode list states the same rule).
   const range = virtualizer.range;
   const idsInVisibleRange = !isLoading && range
-    ? rows.slice(range.startIndex, range.endIndex + 1).flatMap(row => (row.kind === 'tail' ? [] : [row.exp.id]))
+    ? rows.slice(range.startIndex, range.endIndex + 1).flatMap(row => ('exp' in row ? [row.exp.id] : []))
     : [];
   const seenIds = useSeenWindowIds(
     idsInVisibleRange, `${activeView.regionId}:${activeView.kindId}`);
@@ -426,7 +435,7 @@ export function DiscoverExperienceList({
             {/* Not over a tail that may hold the places, unless a name is typed and the tail,
                 folded or opened without it, shows no place it matches: its row counts the
                 type, never the name. */}
-            {!isLoading && filteredExperiences.length === 0 && emptyBesideTail(tail, search) && (
+            {!isLoading && filteredExperiences.length === 0 && noLonger === null && emptyBesideTail(tail, search) && (
               <EmptyState message={search || typeFilter ? 'No experiences match your filter.' : 'No experiences found.'} />
             )}
             {!isLoading && rows.length > 0 && (
@@ -437,7 +446,7 @@ export function DiscoverExperienceList({
                 {virtualItems.map((virtualRow) => {
                   const row = rows[virtualRow.index];
                   if (!row) return null;
-                  const exp = row.kind === 'tail' ? null : row.exp;
+                  const exp = 'exp' in row ? row.exp : null;
                   const card = exp && (
                     <DiscoverExperienceRow
                       experience={exp}
@@ -452,6 +461,7 @@ export function DiscoverExperienceList({
                       onHoverLeave={onCardMouseLeave}
                       onVisitedToggle={onVisitedToggle}
                       onCurate={onCurate}
+                      mark={row.kind === 'gone-place' ? row.exp.no_longer : undefined}
                     />
                   );
                   return (
@@ -466,23 +476,14 @@ export function DiscoverExperienceList({
                           set apart by the row's indent. */}
                       {row.kind === 'tail' && tail && <TailRow section={tail} onToggle={onTailToggle} />}
                       {row.kind === 'tail-place' && <TailPlace>{card}</TailPlace>}
+                      {/* The kind's section, at the very end of its list. */}
+                      {row.kind === 'gone' && noLonger && <NoLongerRow section={noLonger} onToggle={onNoLongerToggle} />}
+                      {row.kind === 'gone-place' && <NoLongerPlace>{card}</NoLongerPlace>}
                       {row.kind === 'place' && card}
                     </VirtualRow>
                   );
                 })}
               </List>
-            )}
-            {/* The way back to places that no longer exist, at the end of the
-                list as in Map mode: under the rows rather than beside the kind
-                tags and the name filter, which choose what the list is about,
-                where this only adds to it (#609). Offered only where the open kind
-                holds one: `lostInKind` counts them shown or not, and the ask is the
-                region's, so a kind with none must not offer to hide them. */}
-            {!isLoading && lostInKind > 0 && (
-              <NoticeLink
-                label={showLost ? HIDE_LOST_LABEL : lostHiddenLabel(lostInKind)}
-                onClick={() => onShowLost(!showLost)}
-              />
             )}
           </Box>
         </Box>

@@ -51,7 +51,7 @@ describe('useInViewFilter', () => {
   });
 
   it('does not carry the ask into another region', () => {
-    // The same shape as `showLost`: the ask answers "let me see the rest of *this*
+    // The same shape as a section's open kinds: the ask answers "let me see the rest of *this*
     // place". Stored as a flag it would follow the reader into the next region and
     // silently disable the filter there.
     const { result, rerender } = render(PRAGUE);

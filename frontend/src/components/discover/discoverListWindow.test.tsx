@@ -16,7 +16,8 @@
 
 import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import type { Experience } from '../../api/experiences';
+import type { ComponentProps } from 'react';
+import type { Experience, NoLongerExperience } from '../../api/experiences';
 import { HoverProvider, useHoverActions } from '../../hooks/useHoverContext';
 import { DiscoverExperienceList, DiscoverExperienceRow } from './DiscoverExperienceList';
 import type { TailSection } from '../ExperienceList/tailRows';
@@ -63,9 +64,9 @@ vi.mock('../../hooks/useAuth', () => ({
 const cardRenders: Record<number, number> = {};
 
 vi.mock('./ExperienceCard', () => ({
-  ExperienceCard: ({ experience, isHovered }: { experience: Experience; isHovered?: boolean }) => {
+  ExperienceCard: ({ experience, isHovered, mark }: { experience: Experience; isHovered?: boolean; mark?: { cause: string } }) => {
     cardRenders[experience.id] = (cardRenders[experience.id] ?? 0) + 1;
-    return <span data-testid={`card-${experience.id}`}>{isHovered ? 'on' : 'off'}</span>;
+    return <span data-testid={`card-${experience.id}`} data-mark={mark?.cause}>{isHovered ? 'on' : 'off'}</span>;
   },
 }));
 
@@ -84,7 +85,7 @@ function GrabActions() {
 
 function renderList(
   count: number,
-  lost: { lostInKind?: number; showLost?: boolean; onShowLost?: (show: boolean) => void } = {},
+  ended: { noLonger?: ComponentProps<typeof DiscoverExperienceList>['noLonger']; onNoLongerToggle?: (kindId: number) => void } = {},
   typed: {
     types?: { type: string; count: number }[];
     typeFilter?: string | null;
@@ -111,9 +112,8 @@ function renderList(
         typeFilter={typed.typeFilter ?? null}
         setTypeFilter={typed.setTypeFilter ?? noop}
         isLoading={false}
-        lostInKind={lost.lostInKind ?? 0}
-        showLost={lost.showLost ?? false}
-        onShowLost={lost.onShowLost ?? noop}
+        noLonger={ended.noLonger ?? null}
+        onNoLongerToggle={ended.onNoLongerToggle ?? noop}
         search={search}
         setSearch={noop}
         shortKindName="UNESCO"
@@ -203,29 +203,35 @@ describe('the windowed Discover card list', () => {
   });
 });
 
-describe("the Discover list's way back to places that no longer exist (#609)", () => {
-  it('offers nothing where the kind holds none', () => {
+describe("the Discover list's section of what no longer stands (ADR-0217 decision 7, #2649)", () => {
+  const pillar = {
+    ...experienceOf(90),
+    name: "Nelson's Pillar",
+    no_longer: { cause: 'place', ending: 'destroyed', until: { year: 1966, month: 3, day: 8, span: null, circa: false }, tickable: true, kept_outside: false },
+  } as unknown as NoLongerExperience;
+  const section = (open: boolean) => ({
+    kindId: 1, heading: 'No longer there', info: 'Places that stood here once. Opening this shows them on the map.',
+    count: 1, open, places: [pillar],
+  });
+
+  it('draws no section where the kind holds none', () => {
     renderList(3);
-    expect(screen.queryByText(/no longer exist/)).toBeNull();
+    expect(screen.queryByText(/No longer/)).toBeNull();
   });
 
-  it('counts what revealing would add, and asks for it', () => {
-    const onShowLost = vi.fn();
-    renderList(3, { lostInKind: 2, onShowLost });
-    fireEvent.click(screen.getByRole('button', { name: '2 in this region no longer exist — show them' }));
-    expect(onShowLost).toHaveBeenCalledWith(true);
+  it('ends the list with the folded section, its count beside the heading, and opens it on a click', () => {
+    const onNoLongerToggle = vi.fn();
+    renderList(3, { noLonger: section(false), onNoLongerToggle });
+    expect(screen.getByText('No longer there · 1')).toBeInTheDocument();
+    expect(screen.queryByTestId('card-90')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /No longer there/ }));
+    expect(onNoLongerToggle).toHaveBeenCalledWith(1);
   });
 
-  it('offers nothing under a kind with none, even once the region has them shown', () => {
-    renderList(3, { lostInKind: 0, showLost: true });
-    expect(screen.queryByText(/no longer exist/)).toBeNull();
-  });
-
-  it('turns into the way to hide them again once shown', () => {
-    const onShowLost = vi.fn();
-    renderList(3, { lostInKind: 2, showLost: true, onShowLost });
-    fireEvent.click(screen.getByRole('button', { name: 'Hide places that no longer exist' }));
-    expect(onShowLost).toHaveBeenCalledWith(false);
+  it('draws its places under it while open, marked with what ended', () => {
+    renderList(3, { noLonger: section(true) });
+    expect(screen.getByTestId('card-90')).toHaveAttribute('data-mark', 'place');
+    expect(screen.getByTestId('card-1')).not.toHaveAttribute('data-mark');
   });
 });
 

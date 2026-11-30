@@ -76,7 +76,6 @@ export const SCREEN_TEXT_ALLOWANCE = {
   'src/components/shared/WorkCorrection.tsx': { breaches: 4, slice: '#2444' },
   'src/components/shared/WorkReach.tsx': { breaches: 3, slice: '#2444' },
   'src/components/shared/curationLog.ts': { breaches: 5, slice: '#2444' },
-  'src/components/shared/lostNotice.ts': { breaches: 1, slice: '#2444' },
   'src/components/shared/tailNotice.ts': { breaches: 2, slice: '#2444' },
   'src/utils/experienceTypes.ts': { breaches: 21, slice: '#2444' },
   'src/utils/moveDescription.ts': { breaches: 3, slice: '#2444' },

@@ -28,14 +28,14 @@ function kind(over: Partial<ReviewQueueItem>): ReviewQueueItem {
   return {
     id: 6214, external_id: 'Q207694', name: 'Capitoline Museums', kind_id: 5, kind_name: 'Archaeology', kind_type: null,
     missing_since: '2026-10-01T10:00:00Z', source_membership: 'present', gone: false,
-    kind: 'missing', proposed: null, membership_id: 21, seen_in: ['Art Museums'], kept_as_former: false,
+    kind: 'missing', proposed: null, membership_id: 21, seen_in: ['Art Museums'], list_kept_outside: false,
     ...over,
   };
 }
 
 const ITEMS = [
   kind({}),
-  kind({ membership_id: 23, kind_id: 1, kind_name: 'World Heritage Sites', kind_type: null, kept_as_former: true }),
+  kind({ membership_id: 23, kind_id: 1, kind_name: 'World Heritage Sites', kind_type: null, list_kept_outside: true }),
 ];
 
 function renderCard(items: ReviewQueueItem[]) {
@@ -90,7 +90,7 @@ describe('a kind whose source stopped listing a place', () => {
     // Liverpool: Wikidata states its designation ended on 21 July 2021.
     renderCard([kind({
       id: 9741, name: 'Liverpool – Maritime Mercantile City', membership_id: 23, kind_id: 1, kind_name: 'World Heritage Sites',
-      kept_as_former: true, seen_in: [],
+      list_kept_outside: true, seen_in: [],
       listing_end_offer: { wikidata: { year: 2021, month: 7, day: 21, item: 'Q2021552', label: 'Liverpool – Maritime Mercantile City' } },
     })]);
 

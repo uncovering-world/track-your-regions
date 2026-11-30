@@ -561,8 +561,8 @@ const MEANINGS: Record<string, FieldMeaning> = {
       if (was.length > 0 && wasStart !== undefined && nowStart !== undefined && wasStart !== nowStart) {
         return 'A listing year does not move. Check the source page before you publish.';
       }
-      if (was.at(-1)?.ended && now.at(-1) && !now.at(-1)?.ended) return 'Back on the List. Readers no longer see it as former.';
-      if (now.at(-1)?.ended && !was.at(-1)?.ended) return 'Removed from the List. Readers see it as a former World Heritage Site.';
+      if (was.at(-1)?.ended && now.at(-1) && !now.at(-1)?.ended) return 'Back on the List. Readers see it in the country’s list again.';
+      if (now.at(-1)?.ended && !was.at(-1)?.ended) return 'Removed from the List. Readers see it under “No longer listed”.';
       return was.length === 0 && nowStart !== undefined ? `Inscribed in ${yearLabel(nowStart)}.` : null;
     },
   },

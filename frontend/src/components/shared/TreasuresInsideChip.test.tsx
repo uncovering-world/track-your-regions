@@ -53,7 +53,7 @@ describe('TreasuresInsideChip', () => {
     expect(icon).toHaveAttribute('aria-hidden', 'true');
   });
 
-  it('is sized like LifecycleChip (18px), not MUI\'s default small chip (24px)', () => {
+  it('is sized like NoLongerChip (18px), not MUI\'s default small chip (24px)', () => {
     // The computed style of this chip, so the figure is the one its own rule
     // resolves to — not "18px" anywhere in the emitted CSS, which
     // `MuiChip-avatarSmall` carries on every chip, size override or not.

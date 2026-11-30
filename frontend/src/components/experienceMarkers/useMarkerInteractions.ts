@@ -89,7 +89,7 @@ export function useMarkerInteractions({
   selectedExpIdRef.current = selectedExperienceId;
   // A ref for the same reason as the three above, and one worth naming: this one
   // is `useCallback(…, [experiences])`, so it changes whenever the region's
-  // experiences do — a curation edit, a `showLost` toggle. As a dependency it
+  // experiences do — a curation edit, a section opened. As a dependency it
   // tore the listeners down and rebuilt them, which takes the popup and the
   // preview card off a marker the pointer is resting on while the row stays
   // highlighted, until the next `mousemove` puts them back.

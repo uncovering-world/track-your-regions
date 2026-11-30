@@ -37,7 +37,7 @@ const itemOf = (statement: string | null | undefined): string | null => statemen
 export const arrivesRemoved = (heritage: HeritageFacts): boolean => heritage.listings.at(-1)?.ended === true;
 
 /** The arrival's yes, in the card's words. */
-export const heritagePublishLabel = (heritage: HeritageFacts): string => (arrivesRemoved(heritage) ? 'Publish as former' : 'Publish');
+export const heritagePublishLabel = (heritage: HeritageFacts): string => (arrivesRemoved(heritage) ? 'Publish as delisted' : 'Publish');
 
 /**
  * The card's question and the one line under it. `seenIn` names the kinds
@@ -48,7 +48,7 @@ export function heritageArrivalQuestion(name: string, heritage: HeritageFacts, s
   const kinds = seenIn.length > 1 ? `${seenIn.slice(0, -1).join(', ')} and ${seenIn.at(-1)}` : seenIn[0];
   const readers = kinds ? `Readers see it only under ${kinds} until you publish.` : 'Readers don’t see it until you publish.';
   return arrivesRemoved(heritage)
-    ? { question: `Publish ${name} as a former World Heritage Site?`, line: `UNESCO’s list no longer names it. ${readers}` }
+    ? { question: `Publish ${name} as a delisted World Heritage Site?`, line: `UNESCO’s list no longer names it. ${readers}` }
     : { question: `Publish ${name} as a World Heritage Site?`, line: readers };
 }
 

@@ -51,7 +51,7 @@ vi.mock('../hooks/useExperienceContext', async (importOriginal) => ({
     clearFlyTo: () => {},
     getExperienceById: () => state.place,
     expandedKindNames: new Set<string>(),
-    showLost: false,
+    noLonger: { shown: [] },
     tail: { places: new Map() },
     tailPoints: {},
   }),
