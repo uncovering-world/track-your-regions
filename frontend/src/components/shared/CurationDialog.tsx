@@ -70,6 +70,7 @@ import { mayBeFindOrigin, standsInWorldHeritage } from '../../utils/placeKinds';
 import { HeritageFactsSection } from './HeritageFactsSection';
 import { KindSeparation } from './KindSeparation';
 import { PlaceDatesSection } from './PlaceDatesSection';
+import { ClosuresSection } from './ClosuresSection';
 import { PlaceKinds } from './PlaceKinds';
 import { ReasonMenu, type Reasoned } from './ReasonMenu';
 import { REGION_REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
@@ -594,6 +595,9 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
           regionId={regionId}
           onAnswered={invalidateCaches}
         />
+
+        {/* Its closures and seasons a curator confirmed from OpenStreetMap (#2649): ended, corrected or removed here. */}
+        <ClosuresSection key={`closures-${experience.id}`} experienceId={experience.id} regionId={regionId} onAnswered={invalidateCaches} />
 
         {/* Taking a delisting back. The review queue lists only rows a run
             flagged, so it lets go of an object the moment it is answered: this

@@ -111,6 +111,7 @@ const ACT: Record<Kind, (answer: ReviewAnswer, rows: Rows) => string> = {
   'find-sites': (_answer, rows) => `${plural(rows.length, 'site')} answered`,
   // Answered on the card, one list at a time (#2649): the server refuses both.
   'held-periods': (_answer, rows) => `${plural(rows.length, 'place')} answered`,
+  'time-proposals': (_answer, rows) => `${plural(rows.length, 'place')} answered`,
   missing: (answer, rows) => missingAct(answer, rows.length),
   // A withdrawn row is answered point by point, and a point that moved under
   // the batch refuses on its own while the row still counts as answered — so

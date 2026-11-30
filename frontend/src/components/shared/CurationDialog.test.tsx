@@ -64,6 +64,13 @@ vi.mock('../../api/findSiteLinks', () => ({
   searchFindSiteCandidates: vi.fn(),
 }));
 
+// Closures and seasons have their own test (ClosuresSection.test.tsx); here a place holds none.
+vi.mock('../../api/closures', () => ({
+  fetchPlaceClosures: vi.fn(async () => ({ closures: [], seasons: [] })),
+  changePlaceClosure: vi.fn(),
+  changePlaceSeason: vi.fn(),
+}));
+
 // The point dialog has its own test; here it only has to say which place it holds.
 vi.mock('./PointPreviewDialog', () => ({
   PointPreviewDialog: ({ correction }: { correction?: { place: { locationId: number } } }) => (

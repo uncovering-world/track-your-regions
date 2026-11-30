@@ -79,6 +79,8 @@ export const TitleText = styled(Typography)(({ theme }) => ({
     textDecoration: 'line-through',
     color: theme.palette.text.secondary,
   },
+  // A place closed today stays in the list and its count, greyed (#2649).
+  '&[data-closed="true"]': { color: theme.palette.text.secondary },
 }));
 
 export const CountChip = styled(Chip)({

@@ -17,6 +17,7 @@ import { VisitQuestionCard } from './VisitQuestionCard';
 import { ApproximatePointsCard } from './ApproximatePointsCard';
 import { FindSitesCard } from './FindSitesCard';
 import { HeldPeriodCard } from './HeldPeriodCard';
+import { TimeProposalCard } from './TimeProposalCard';
 import { SourcesCard } from './SourcesCard';
 import { ComponentItemsCard } from './ComponentItemsCard';
 import { MergeProposalsCard } from './MergeProposalsCard';
@@ -87,6 +88,8 @@ const KIND_NOTE: Record<RowKind, string> = {
     + 'place\'s card, or not, and it is not proposed again.',
   'held-periods': 'A source reads this place\'s dates otherwise than readers see them. Nothing changes until you '
     + 'answer. Take its dates, give your own, or keep what readers see.',
+  'time-proposals': 'OpenStreetMap says this place is closed, or open only in some months. Readers see nothing of it '
+    + 'until you answer. Check its own website, complete what OpenStreetMap leaves out, or say it is not so.',
 };
 
 /** The note above a kind whose source stopped listing a place other sources still list (#1264). */
@@ -129,6 +132,7 @@ export function ReviewBench({ row, onDone }: {
       {row.kind === 'visit-question' && row.items && <VisitQuestionCard items={row.items} onDone={onDone} />}
       {row.kind === 'find-sites' && row.item && <FindSitesCard item={row.item} onDone={onDone} />}
       {row.kind === 'held-periods' && row.items && <HeldPeriodCard items={row.items} onDone={onDone} />}
+      {row.kind === 'time-proposals' && row.items && <TimeProposalCard items={row.items} onDone={onDone} />}
       {(row.kind === 'approximate-points' || row.kind === 'approximate-unhinted') && row.item && (
         <ApproximatePointsCard item={row.item} onDone={onDone} />
       )}

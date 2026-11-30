@@ -47,6 +47,7 @@ const KIND_HEADING: Record<RowKind, string> = {
   'approximate-unhinted': 'Components placed only roughly that nothing says more about — keep or place them',
   'find-sites': 'Finds that may come from these places — are they from here?',
   'held-periods': 'Places whose dates a source reads otherwise',
+  'time-proposals': 'Places OpenStreetMap says are closed or open only in some months',
 };
 
 /** A group's heading a transition in `rows` opens — never computed for a row that continues its predecessor's group. */

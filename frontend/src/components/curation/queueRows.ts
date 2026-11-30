@@ -66,6 +66,7 @@ const QUESTION: Record<RowKind, string> = {
   'approximate-unhinted': 'placed only roughly, no hint',
   'find-sites': 'finds that may come from here',
   'held-periods': 'dates a source reads otherwise',
+  'time-proposals': 'closed or seasonal, says OpenStreetMap',
 };
 
 /** The server's word for a question kind, mapped to this file's own — only `conflict` differs. */
@@ -84,6 +85,7 @@ const ROW_KIND: Record<QueueOrderEntry['kind'], RowKind> = {
   'approximate-unhinted': 'approximate-unhinted',
   'find-sites': 'find-sites',
   'held-periods': 'held-periods',
+  'time-proposals': 'time-proposals',
 };
 
 /**
@@ -136,6 +138,11 @@ function waitingRow(entry: QueueOrderEntry, sections: GatedGroup[]): QueueRow {
   };
 }
 
+/** The kinds whose card answers every item of the place at once, so the row carries them all. */
+const GROUPED: ReadonlySet<RowKind> = new Set<RowKind>([
+  'refused', 'missing', 'pin-question', 'visit-question', 'held-periods', 'time-proposals',
+]);
+
 function itemRow(kind: Exclude<RowKind, 'waiting'>, entry: QueueOrderEntry, items: ReviewQueueItem[]): QueueRow {
   const [item] = items;
   return {
@@ -152,7 +159,7 @@ function itemRow(kind: Exclude<RowKind, 'waiting'>, entry: QueueOrderEntry, item
     specific: rowSpecific({ kind, item, items }),
     subs: entry.subs,
     item,
-    ...(kind === 'refused' || kind === 'missing' || kind === 'pin-question' || kind === 'visit-question' ? { items } : {}),
+    ...(GROUPED.has(kind) ? { items } : {}),
   };
 }
 
@@ -188,6 +195,7 @@ export function queueRows(data: ReviewQueue | undefined): QueueRow[] {
     'approximate-unhinted': byPlace(data.approximateUnhinted),
     'find-sites': byPlace(data.findSites),
     'held-periods': byPlace(data.heldPeriods),
+    'time-proposals': byPlace(data.timeProposals),
   };
 
   const rows: QueueRow[] = [];

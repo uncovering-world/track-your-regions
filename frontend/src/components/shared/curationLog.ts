@@ -38,6 +38,7 @@ import { typeLabelFor } from '../../utils/experienceTypes';
 import { creditSentence } from './ImageCreditLine';
 import type { ImageCredit } from '../../api/experiences';
 import type { CurationLogEntry } from '../../api/curation';
+import { formatClosureChanged, formatSeasonChanged, formatTimeProposalAnswered } from './closureLogWords';
 
 // Six hues, and the sense each carries. The colour is the reader's first cue down a
 // column of chips, so two acts that mean opposite things must not share one.
@@ -138,6 +139,11 @@ export const ACTION_LABELS: Record<CurationLogAction, { label: string; color: st
   // to see (#1770): refused from the kind, or kept.
   visit_question_answered: { label: 'Visit answered', color: BLUE },
   held_period_answered: { label: 'Dates answered', color: BLUE },
+  // A closure or a season OpenStreetMap proposed, answered; and the curate
+  // dialog's end, correction or removal of one (#2649).
+  time_proposal_answered: { label: 'Closure or season answered', color: BLUE },
+  closure_changed: { label: 'Closure changed', color: BLUE },
+  season_changed: { label: 'Season changed', color: BLUE },
   // A published place taken out of one kind from its own card, with no
   // question asked (#2022): red like the other refusals, named for the kind.
   kept_out: { label: 'Taken out of a kind', color: RED },
@@ -563,6 +569,9 @@ const PLACE_ACT_DETAILS: Record<string, (d: Record<string, unknown>) => string |
   merge_proposal_taken_back: d => formatMergeProposalTakenBack(d),
   visit_question_answered: d => formatVisitQuestionAnswered(d),
   held_period_answered: d => formatHeldPeriodAnswered(d),
+  time_proposal_answered: d => formatTimeProposalAnswered(d),
+  closure_changed: d => formatClosureChanged(d),
+  season_changed: d => formatSeasonChanged(d),
   kept_out: d => formatKeptOut(d),
   kind_added: d => formatKindAdded(d),
   find_site_answered: d => formatFindSiteAnswered(d),

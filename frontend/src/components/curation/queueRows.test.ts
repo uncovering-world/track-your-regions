@@ -52,7 +52,7 @@ function heldPart(over: Partial<HeldPart> = {}): HeldPart {
 function queue(over: Partial<ReviewQueue> = {}): ReviewQueue {
   return {
     missing: [], refused: [], keptOut: [], conflicts: [], sources: [], componentItems: [], mergeProposals: [],
-    pinQuestions: [], visitQuestions: [], heldPeriods: [], approximatePoints: [], approximateUnhinted: [], findSites: [], arrivals: [], held: [], contents: [], withdrawn: [], answeredWithdrawals: [],
+    pinQuestions: [], visitQuestions: [], heldPeriods: [], timeProposals: [], approximatePoints: [], approximateUnhinted: [], findSites: [], arrivals: [], held: [], contents: [], withdrawn: [], answeredWithdrawals: [],
     refusedParts: [],
     limit: 25,
     order: [],
@@ -118,6 +118,18 @@ describe('queueRows', () => {
     expect(rows[0].sections?.[0].arrival).toBeDefined();
     expect(rows[0].sections?.[1]).toMatchObject({ held: expect.anything(), contents: expect.anything() });
     expect(rowQuestionWord(rows[0])).toBe('2 questions');
+  });
+
+  it('hands a closure or a dates question every item of its place, which its card answers (#2649)', () => {
+    // The Pergamon Museum: OpenStreetMap's closure, and the dates a run held back.
+    const pergamon = { id: 14539, name: 'Pergamon Museum', kind_name: 'Archaeology' };
+    const rows = queueRows(queue({
+      timeProposals: [item({ ...pergamon, kind: 'time-proposals' })],
+      heldPeriods: [item({ ...pergamon, kind: 'held-periods' })],
+      order: [orderEntry({ kind: 'time-proposals', id: 14539 }), orderEntry({ kind: 'held-periods', id: 14539 })],
+    }));
+
+    expect(rows.map(row => [row.kind, row.items?.length])).toEqual([['time-proposals', 1], ['held-periods', 1]]);
   });
 
   it('gives a place two kinds\' rules refused one row, naming each reason (#1264)', () => {

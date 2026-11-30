@@ -15,6 +15,7 @@ import { experienceColors, shortKindName } from '../../utils/kindColors';
 import { inDangerLabel } from '../../utils/dangerLabel';
 import type { Experience, NoLongerMark } from '../../api/experiences';
 import { NoLongerChip } from '../shared/NoLongerChip';
+import { OpeningMarks } from '../shared/OpeningMarks';
 import { NO_TICK_BEFORE_1900 } from '../shared/noLongerWords';
 import { TreasuresInsideChip } from '../shared/TreasuresInsideChip';
 import { FindsOnViewChip } from '../shared/FindsOnViewChip';
@@ -27,6 +28,8 @@ import { placesCount, wholeCountLabel, type VisitCount } from '../shared/visitWo
 interface CardSurfaceInputs {
   isRejected: boolean | undefined;
   isVisited: boolean;
+  /** Closed today (#2649): greyed, still counted. */
+  isClosed: boolean;
   isHovered: boolean;
   isSelected: boolean;
   catStyle: { border: string };
@@ -40,7 +43,7 @@ interface CardSurfaceStyle {
 }
 
 function computeCardSurfaceStyle(input: CardSurfaceInputs): CardSurfaceStyle {
-  const { isRejected, isVisited, isHovered, isSelected, catStyle } = input;
+  const { isRejected, isVisited, isClosed, isHovered, isSelected, catStyle } = input;
 
   let bgcolor = 'transparent';
   if (isRejected) bgcolor = 'rgba(239, 68, 68, 0.04)';
@@ -58,7 +61,7 @@ function computeCardSurfaceStyle(input: CardSurfaceInputs): CardSurfaceStyle {
 
   let titleColor = 'text.primary';
   if (isRejected) titleColor = 'error.main';
-  else if (isVisited) titleColor = 'text.secondary';
+  else if (isVisited || isClosed) titleColor = 'text.secondary';
 
   return { bgcolor, borderLeftColor, cardOpacity, titleColor };
 }
@@ -115,7 +118,9 @@ export function ExperienceCard({
   const colors = experienceColors(experience.kind_id, experience.type);
   const catStyle = { bg: colors.bg, text: colors.text, border: colors.primary };
 
-  const cardStyle = computeCardSurfaceStyle({ isRejected, isVisited, isHovered, isSelected, catStyle });
+  const cardStyle = computeCardSurfaceStyle({
+    isRejected, isVisited, isClosed: Boolean(experience.closure), isHovered, isSelected, catStyle,
+  });
   const { bgcolor, borderLeftColor, cardOpacity, titleColor } = cardStyle;
 
   return (
@@ -244,6 +249,7 @@ export function ExperienceCard({
             />
           )}
           {mark && <NoLongerChip mark={mark} kindId={experience.kind_id} kindName={experience.kind_name} />}
+          <OpeningMarks closure={experience.closure} season={experience.season} />
           <TreasuresInsideChip count={experience.treasure_count} kindId={experience.kind_id} />
           <FindsOnViewChip count={experience.finds_count} />
           {count && (

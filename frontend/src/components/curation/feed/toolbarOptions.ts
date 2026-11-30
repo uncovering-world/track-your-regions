@@ -122,6 +122,12 @@ const KIND_OPTIONS: Array<{ key: string; label: string; short: string; swatch: s
     short: 'dates differ',
     swatch: KIND_COLOR['held-periods'],
   },
+  {
+    key: 'time-proposals',
+    label: 'Closed or seasonal, says OpenStreetMap',
+    short: 'closed or seasonal?',
+    swatch: KIND_COLOR['time-proposals'],
+  },
 ];
 
 /** What the question chip says once a kind is picked: its short word, never the API's. */
