@@ -44,6 +44,10 @@ describe('readWorldMemory', () => {
         // Bauman Street, in by the venues around it; a street in by its readers, whose evidence counts its cafés too.
         { external_id: 'Q1593247', admission_code: 'admitted-surroundings', admission_evidence: { by: ['venues'], radius: 150, neighbours: 805 } },
         { external_id: 'fixture-readers-street', admission_code: 'admitted-surroundings', admission_evidence: { by: ['readers'], radius: 150, venues: 5 } },
+      ] })
+      .mockResolvedValueOnce({ rows: [
+        // A bridge the world bars refused, and a footbridge the surroundings cut did (#2650).
+        { external_id: 'Q9870108', tier: 'world' }, { external_id: 'Q9870109', tier: 'surroundings' },
       ] });
     const memory = await readWorldMemory(8);
     expect(memory.bars).toEqual({ readers: 56_955, guidedReaders: 13_757, year: '2025-10 to 2026-09', logId: 812 });
@@ -58,11 +62,17 @@ describe('readWorldMemory', () => {
     expect([...memory.venued!]).toEqual(['Q1593247']);
     expect(query.mock.calls[2][0]).toMatch(/m\.admission_code IN \('admitted-surroundings', 'stays-surroundings', 'kept-surroundings-unread'\)/);
     expect(query.mock.calls[2][0]).toMatch(/m\.tier = 'surroundings'/);
+    // What the source holds refused, by the tier that last admitted it, for each tier to name again.
+    expect(memory.refused).toEqual({ world: new Set(['Q9870108']), surroundings: new Set(['Q9870109']) });
+    expect(query.mock.calls[3][0]).toMatch(/m\.admission = 'refused'/);
+    expect(query.mock.calls[3][1]).toEqual([8]);
   });
 
   it('holds no bars where no run of the source read a year', async () => {
-    query.mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] });
-    expect(await readWorldMemory(8)).toEqual({ bars: null, readers: new Map(), guided: new Map(), venued: new Set() });
+    query.mockResolvedValue({ rows: [] });
+    expect(await readWorldMemory(8)).toEqual({
+      bars: null, readers: new Map(), guided: new Map(), venued: new Set(), refused: { world: new Set(), surroundings: new Set() },
+    });
   });
 });
 

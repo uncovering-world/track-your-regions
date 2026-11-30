@@ -40,7 +40,7 @@ import {
 import type { KindFacts, KindRule } from './kindRules.js';
 import { CAST_GROUP, emptyFacts, type PoolEntity, type EntityFacts } from './queries.js';
 import type { PlaceKind } from '../places/gather.js';
-import { inPool, namesRefusal, openWorldTier, type WorldOptions, type WorldTier } from '../places/worldTier.js';
+import { inPool, namesRefusal, openWorldTier, type RefusalNaming, type WorldOptions, type WorldTier } from '../places/worldTier.js';
 import { WORLD_FRAME } from '../places/admissionRegister.js';
 import type { WorldCandidate } from '../places/worldBars.js';
 import { chainOf, ownersOf, type Containment } from '../places/containment.js';
@@ -332,6 +332,11 @@ function streetArtDecision(
   return { refused: { externalId: entity.qid, name: entity.label, why: says.why, ...(held ? { type: 'street-art' } : {}) } };
 }
 
+/** How the rule's refusal of a candidate is named: as news where an entrance the kind reads named it, else as the frame names one. */
+function refusalNaming(c: WorldCandidate, held: boolean, tier: WorldTier, entered: boolean): RefusalNaming | null {
+  return entered ? {} : namesRefusal(c, held, tier);
+}
+
 /**
  * The kind's own decision on a candidate: its verdict, then the world bars. A
  * candidate only an entrance the kind does not read named is not the kind's:
@@ -358,9 +363,10 @@ function kindDecision(
   const c = candidateOf(entity);
   if (!verdict.pass) {
     // What an entrance the kind reads named is named back: a category filed it.
-    if (!namesRefusal(c, held, tier) && !entered.has(entity.qid)) return null;
+    const naming = refusalNaming(c, held, tier, entered.has(entity.qid));
+    if (!naming) return null;
     return { refused: {
-      externalId: entity.qid, name: entity.label, why: verdict.why, ...type,
+      externalId: entity.qid, name: entity.label, why: verdict.why, ...type, ...naming,
       // Where it is held, for the kind that holds that place to take it (ADR-0102).
       ...(verdict.heldIn ? { heldIn: verdict.heldIn } : {}),
     } };
@@ -373,7 +379,7 @@ function kindDecision(
   const stands = tier.standing(c, held);
   if (stands === 'out') return handOver;
   if ('fell' in stands) {
-    return { refused: { externalId: entity.qid, name: entity.label, why: stands.fell, ...type }, ...handOver };
+    return { refused: { externalId: entity.qid, name: entity.label, why: stands.fell, ...type, standing: stands.standing }, ...handOver };
   }
   const why = withRulesWhy(tier.noteOf(c, stands) ?? null, filed ? categoryWhy(filed) : undefined);
   // The museum's changeset names the reason, and here this kind admits the

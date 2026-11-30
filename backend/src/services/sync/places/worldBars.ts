@@ -58,6 +58,12 @@ export interface WorldMemory {
    * run that reads no venue keeps; none where the source keeps none.
    */
   venued?: ReadonlySet<string>;
+  /**
+   * The places the source holds refused, by the tier that last admitted them
+   * (#2650): each tier names those it reads, so the refusal carries this run's
+   * reason and figures, and none counts them as held.
+   */
+  refused?: { world: ReadonlySet<string>; surroundings: ReadonlySet<string> };
 }
 
 /**
@@ -121,7 +127,8 @@ export type WorldBar = 'editions' | 'readers' | 'guided';
  * Where a candidate stands: in by a bar (or kept where a held place's bar cannot
  * be read this run, with the note why), out, or fallen with the reason.
  */
-export type WorldStanding = { by: WorldBar; kept?: undefined } | { kept: WorldUnread; by?: undefined } | 'out' | { fell: AdmissionWhy };
+export type WorldStanding = { by: WorldBar; kept?: undefined } | { kept: WorldUnread; by?: undefined } | 'out'
+  | { fell: AdmissionWhy; standing?: true };
 
 /** What a run could not read, so that a held place is kept as last read: the pool of its bars, a year of readers, or the guides' usage. */
 export type WorldUnread = 'pool' | 'readers' | 'guides';
@@ -185,6 +192,8 @@ function clears(c: WorldCandidate, read: WorldRead, bars: WorldBars, share: numb
  * place: with no bars (no pool read), no readers' bar kept, readers never read,
  * or no usage build where the guide would decide, it keeps its place with a
  * note naming what was not read, and nothing new enters but by what was read.
+ * A place the source holds refused (`WorldMemory.refused`) enters by the bars
+ * to enter alone, and otherwise falls again as a standing refusal.
  */
 export function worldStanding(
   c: WorldCandidate, read: WorldRead, bars: WorldBars | null, held: boolean, frame: WorldFrame = WORLD_FRAME,
@@ -192,7 +201,9 @@ export function worldStanding(
   if (!bars) return held ? { kept: 'pool' } : 'out';
   const enters = clears(c, read, bars, 1);
   if (enters) return { by: enters };
-  if (!held) return 'out';
+  // A place the source holds refused stays out under the bars to enter, with
+  // this run's figures; its refusal stands, so it is no change (#2650).
+  if (!held) return read.memory?.refused?.world.has(c.qid) ? { fell: belowWorldBars(c, read), standing: true } : 'out';
   const stays = clears(c, read, bars, frame.stayShare);
   if (stays) return { by: stays };
   const { readers, guide, atlas } = signalsOf(c, read);
