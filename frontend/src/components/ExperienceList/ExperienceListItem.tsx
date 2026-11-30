@@ -17,6 +17,7 @@ import type {
   NoLongerMark,
 } from '../../api/experiences';
 import { NoLongerChip } from '../shared/NoLongerChip';
+import { OpeningMarks } from '../shared/OpeningMarks';
 import { NO_TICK_BEFORE_1900 } from '../shared/noLongerWords';
 import { TreasuresInsideChip } from '../shared/TreasuresInsideChip';
 import { FindsOnViewChip } from '../shared/FindsOnViewChip';
@@ -433,10 +434,12 @@ function ExperienceListItemComponent({
                 variant="body2"
                 data-selected={isSelected || isMarked}
                 data-visited={isVisited}
+                data-closed={Boolean(experience.closure)}
               >
                 {experience.name}
               </TitleText>
               {mark && <NoLongerChip mark={mark} kindId={experience.kind_id} kindName={experience.kind_name} />}
+              <OpeningMarks closure={experience.closure} season={experience.season} />
               <TreasuresInsideChip count={experience.treasure_count} kindId={experience.kind_id} />
               <FindsOnViewChip count={experience.finds_count} />
               {experience.is_new && (

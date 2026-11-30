@@ -44,6 +44,7 @@ export const KIND_COLOR: Record<RowKind | 'arrival' | 'contents', string> = {
   'approximate-unhinted': '#78909C',
   'find-sites': '#8D6E63',
   'held-periods': '#5D4037',
+  'time-proposals': '#6D4C41',
 };
 
 /** The question word a row prints in bold, ahead of its specific text. */
@@ -64,6 +65,7 @@ export const KIND_SHORT: Record<RowKind | 'arrival' | 'contents', string> = {
   'approximate-unhinted': 'roughly placed',
   'find-sites': 'from here?',
   'held-periods': 'dates differ',
+  'time-proposals': 'closed or seasonal?',
 };
 
 /** Jev's reading a visit question was raised on (#1770), as a row says it in a few words. */

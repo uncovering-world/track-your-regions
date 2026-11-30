@@ -42,6 +42,7 @@ import { ExtentLine } from '../shared/ExtentLine';
 import { CommemoratesLine } from '../shared/CommemoratesLine';
 import { DescriptionText } from '../shared/DescriptionText';
 import { DatesLine } from '../shared/DatesLine';
+import { OpeningMarksLine } from '../shared/OpeningMarks';
 import { PartOfLine } from '../shared/PartOfLine';
 import { LazyPlaceParts } from '../curation/parts/LazyPlaceParts';
 import { PlaceLinks } from '../shared/PlaceLinks';
@@ -368,6 +369,7 @@ function ExperienceExpandedDetailsComponent({
       </Box>
 
       {/* When it stood, and when it opened and closed as what its kind holds (#2649). */}
+      <OpeningMarksLine closure={details?.closure} season={details?.season} />
       <DatesLine details={details} />
 
       {/* Description: the paragraph; the subtitle is on the row above the card */}

@@ -1,0 +1,39 @@
+/**
+ * The marks on a row and a card (#2649, mock V3): a closure in the warning
+ * colour with its reason on hover, a season beside it, and nothing where the
+ * place holds neither, as most places do.
+ */
+
+import { describe, expect, it } from 'vitest';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { OpeningMarks, OpeningMarksLine } from './OpeningMarks';
+
+describe('OpeningMarks', () => {
+  it("draws the Pergamon Museum's closure and a season beside it", () => {
+    render(<OpeningMarks closure={{ until: { year: 2027, month: null, day: null }, why: 'renovation' }} season={{ from_month: 5, until_month: 9, shifts: false }} />);
+    expect(screen.getByText('Closed until 2027')).toBeTruthy();
+    expect(screen.getByText(/^Open from /)).toBeTruthy();
+  });
+
+  it('lets a keyboard reach the reason, and keeps the label the chip\'s name', async () => {
+    render(<OpeningMarks closure={{ until: { year: 2027, month: null, day: null }, why: 'renovation' }} />);
+    const chip = screen.getByText('Closed until 2027').closest('.MuiChip-root') as HTMLElement;
+    expect(chip.getAttribute('tabindex')).toBe('0');
+    // A tooltip opens on a keyboard's focus, not a pointer's.
+    fireEvent.keyDown(document.body, { key: 'Tab' });
+    act(() => chip.focus());
+    expect(await screen.findByRole('tooltip')).toBeTruthy();
+    expect(chip.getAttribute('aria-describedby')).toBeTruthy();
+  });
+
+  it('takes no focus where the closure gives no reason', () => {
+    render(<OpeningMarks closure={{ until: null, why: null }} />);
+    const chip = screen.getByText('Closed for now').closest('.MuiChip-root') as HTMLElement;
+    expect(chip.getAttribute('tabindex')).toBeNull();
+  });
+
+  it('draws nothing where the place holds neither', () => {
+    const { container } = render(<OpeningMarksLine closure={null} season={null} />);
+    expect(container.innerHTML).toBe('');
+  });
+});

@@ -29,6 +29,7 @@ export type {
   ExperienceLocationWithState, ExperienceRegionRef, ExperienceSearch, ExperienceSearchResult,
   ExperiencesByRegionResponse, ExperiencesByRegionResponseCrowdedOutItem, ExperienceTreasure,
   ExperienceTreasuresResponse, ImageCredit, LinkedPlace, NewBadgesSeen, NoLongerExperience, NoLongerMark, PlaceTime,
+  ClosureMark, SeasonMark,
   RegionExperienceCount,
   RegionExperienceCounts, RegionExperienceLocation, RegionExperienceLocationsResponse, RegionTailResponse,
   SiteFind, SiteFindsResponse, WorkVenue,
