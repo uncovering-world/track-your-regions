@@ -382,7 +382,7 @@ export interface WikidataLandmark {
   tier?: 'surroundings';
   /**
    * Every `P31` the entity carries, as the rule read them. Stored on the run's
-   * membership (`facts.wikidataClasses`) so that Catalogue Checks can ask, of what is
+   * membership's rule reads (`ruleReads.ts`) so that Catalogue Checks can ask, of what is
    * admitted, whether a class the rule refuses is among them.
    */
   classes: string[];
@@ -390,8 +390,8 @@ export interface WikidataLandmark {
    * Whether an artwork class answered the rule — the sculptural and fountain
    * closures or a pinned structure, what lifts a building's veto — or the
    * street-art rule admitted the place for the art painted on it (#2035).
-   * Stored as the membership's `facts.wikidataArtwork`, so the check reads the rule's own
-   * answer.
+   * Stored with the membership's rule reads (`ruleReads.ts`), so the check reads the
+   * rule's own answer.
    */
   artwork: boolean;
   articleUrl: string | null;
@@ -407,7 +407,7 @@ export interface WikidataLandmark {
   /**
    * The English Wikipedia categories that named the place where no class of
    * the kind does (#2171): Monuments & memorials' monuments categories.
-   * Stored as the membership's `facts.wikipediaCategories`, so a later run
+   * Stored with the membership's rule reads (`ruleReads.ts`), so a later run
    * keeps the place by them when it cannot read the categories again.
    */
   wikipediaCategories?: string[];

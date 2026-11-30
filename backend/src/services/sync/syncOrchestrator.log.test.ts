@@ -51,8 +51,6 @@ vi.mock('./admission.js', () => ({
   markRefused: vi.fn().mockResolvedValue([]),
   filePutBackTypes: vi.fn().mockResolvedValue([]),
   restoreAdmission: vi.fn().mockResolvedValue([]),
-  markIconic: vi.fn().mockResolvedValue([]),
-  unmarkIconic: vi.fn().mockResolvedValue([]),
   markNotAdmitted: vi.fn().mockResolvedValue([]),
 }));
 
@@ -87,9 +85,7 @@ describe('orchestrateSync', () => {
     expect(config.fetchItems).toHaveBeenCalledOnce();
     expect(config.processItem).toHaveBeenCalledTimes(2);
     expect(createSyncLog).toHaveBeenCalledWith(TEST_SOURCE_ID, 1, false, null);
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID,
-      42,
+    expect(updateSyncLog).toHaveBeenCalledWith(42,
       'success',
       expect.objectContaining({ fetched: 2, created: 1, updated: 1, errors: 0 }),
       undefined,
@@ -105,9 +101,7 @@ describe('orchestrateSync', () => {
 
     await orchestrateSync(config, null);
 
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID,
-      42,
+    expect(updateSyncLog).toHaveBeenCalledWith(42,
       'partial',
       expect.objectContaining({ fetched: 2, created: 1, updated: 0, errors: 1 }),
       [{ externalId: '2', error: 'item failed' }],
@@ -121,9 +115,7 @@ describe('orchestrateSync', () => {
 
     await orchestrateSync(config, null);
 
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID,
-      42,
+    expect(updateSyncLog).toHaveBeenCalledWith(42,
       'failed',
       expect.objectContaining({ fetched: 2, created: 0, updated: 0, errors: 2 }),
       expect.arrayContaining([
@@ -146,9 +138,7 @@ describe('orchestrateSync', () => {
     await orchestrateSync(config, null);
 
     // Pre-processing error should be reflected in progress.errors and final status
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID,
-      42,
+    expect(updateSyncLog).toHaveBeenCalledWith(42,
       'partial', // 1 error + 1 created = partial
       expect.objectContaining({ fetched: 2, created: 1, updated: 0, errors: 1 }),
       [{ externalId: 'bad-1', error: 'no coordinates' }],
@@ -180,8 +170,7 @@ describe('orchestrateSync changeset recording', () => {
 
     // The run card tells a lost record apart from a pre-provenance run by this
     // marker; without it on this path, a failed run is labelled as ancient
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, 42, 'failed', expect.anything(),
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'failed', expect.anything(),
       expect.arrayContaining([expect.objectContaining({ externalId: 'changeset' })]),
     );
   });
@@ -192,8 +181,7 @@ describe('orchestrateSync changeset recording', () => {
     await orchestrateSync(makeConfig(), 1);
 
     // A run whose per-object record never landed is not a clean run
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, 42, 'partial', expect.objectContaining({ errors: 1 }),
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'partial', expect.objectContaining({ errors: 1 }),
       expect.arrayContaining([
         expect.objectContaining({ externalId: 'changeset' }),
       ]),
@@ -259,8 +247,7 @@ describe('orchestrateSync changeset recording', () => {
 
     await orchestrateSync(config, 1);
 
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, 42, 'partial',
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'partial',
       expect.objectContaining({ unchanged: 1, errors: 1 }),
       expect.anything(),
     );
@@ -326,7 +313,7 @@ describe('orchestrateSync progress on the log row', () => {
     await expect(orchestrateSync(config, 1)).rejects.toThrow('API down');
     await vi.advanceTimersByTimeAsync(60000);
 
-    expect(close).toHaveBeenCalledWith(TEST_SOURCE_ID, 42, 'failed', expect.anything(), expect.anything());
+    expect(close).toHaveBeenCalledWith(42, 'failed', expect.anything(), expect.anything());
     expect(progressWrite.mock.invocationCallOrder.at(-1)).toBeLessThan(close.mock.invocationCallOrder[0]);
   });
 

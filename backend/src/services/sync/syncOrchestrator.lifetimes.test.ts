@@ -49,8 +49,6 @@ vi.mock('./admission.js', () => ({
   markRefused: vi.fn().mockResolvedValue([]),
   filePutBackTypes: vi.fn().mockResolvedValue([]),
   restoreAdmission: vi.fn().mockResolvedValue([]),
-  markIconic: vi.fn().mockResolvedValue([]),
-  unmarkIconic: vi.fn().mockResolvedValue([]),
   markNotAdmitted: vi.fn().mockResolvedValue([]),
 }));
 

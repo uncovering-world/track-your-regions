@@ -10,7 +10,7 @@
 // ADR-0064: raw parameterized SQL on the pool, typed by the generated rows.
 import type { ComponentItems } from '../../api/responses/admin.js';
 import type { ClosedSyncStatus } from '@tyr/shared/runStatuses';
-import { pool, rollbackQuietly } from '../../db/index.js';
+import { pool } from '../../db/index.js';
 import type { CheckValue, ExperienceSyncLogsRow } from '../../db/schema.generated.js';
 import {
   ORPHANED_RUN_MARKER, PLACEMENT_FAILED_MARKER, PLACEMENT_STOPPED_MARKER, placementStoppedByRestartSql,
@@ -71,10 +71,10 @@ export async function createSyncLog(
   // reads, so no copy is swapped in under a run that has started (#2415).
   return openRunLog(async client => {
     const result = await client.query<{ id: number }>(
-      `INSERT INTO experience_sync_logs (source_id, triggered_by, status, is_dry_run, pass_log_id)
+      `INSERT INTO experience_sync_logs (source_id, triggered_by, status, mode, pass_log_id)
        VALUES ($1, $2, 'running', $3, $4)
        RETURNING id`,
-      [sourceId, triggeredBy, isDryRun, passLogId]
+      [sourceId, triggeredBy, isDryRun ? 'preview' : 'live', passLogId]
     );
     return result.rows[0].id;
   });
@@ -160,7 +160,7 @@ export async function readUnplacedExperiences(
   const { rows } = await pool.query<Pick<ExperienceSyncLogsRow, 'id' | 'unplaced_experience_ids'>>(
     `SELECT id, unplaced_experience_ids
        FROM experience_sync_logs
-      WHERE source_id = $1 AND id < $2 AND status <> 'running' AND NOT is_dry_run
+      WHERE source_id = $1 AND id < $2 AND status <> 'running' AND mode = 'live'
         AND cardinality(unplaced_experience_ids) > 0
       ORDER BY id`,
     [sourceId, beforeLogId],
@@ -204,20 +204,16 @@ export interface SyncLogStats {
 }
 
 /**
- * Update a sync log entry with final status and stats.
- *
- * Also updates the experience_sources table with last sync info — except
- * after a dry run, which synced nothing. Claiming otherwise there would make
- * the source's own record of its last sync a lie.
+ * Update a sync log entry with final status and stats. A source's last run is
+ * its newest live, closed log (`lastLiveRunSql`), so nothing else is written.
  */
 export async function updateSyncLog(
-  sourceId: number,
   logId: number,
   status: ClosedSyncStatus,
   stats: SyncLogStats,
   errorDetails?: unknown[],
 ): Promise<void> {
-  const result = await pool.query(
+  await pool.query(
     `UPDATE experience_sync_logs SET
       completed_at = NOW(),
       status = $2,
@@ -234,30 +230,18 @@ export async function updateSyncLog(
       total_held = $13,
       withdrawal_skipped_reason = $14,
       admission_sweep_skipped_reason = $15
-     WHERE id = $1
-     RETURNING is_dry_run`,
+     WHERE id = $1`,
     [logId, status, stats.fetched, stats.created, stats.updated, stats.errors,
      errorDetails ? JSON.stringify(errorDetails) : null,
      stats.unchanged, stats.missing, stats.curatedConflicts,
      stats.detectionSkippedReason ?? null, stats.filtered, stats.held,
      stats.withdrawalSkippedReason ?? null, stats.admissionSweepSkippedReason ?? null]
   );
-
-  if (result.rows[0]?.is_dry_run) return;
-
-  await pool.query(
-    `UPDATE experience_sources SET
-      last_sync_at = NOW(),
-      last_sync_status = $2,
-      last_sync_error = $3
-     WHERE id = $1`,
-    [sourceId, status, status === 'failed' ? 'See sync log for details' : null]
-  );
 }
 
 /** A source's newest run as the status endpoint reads it (`readLatestSyncLog`). */
 export type LatestSyncLogRow = Pick<ExperienceSyncLogsRow,
-  'id' | 'status' | 'is_dry_run' | 'started_at' | 'completed_at' | 'phase' | 'status_message'
+  'id' | 'status' | 'mode' | 'started_at' | 'completed_at' | 'phase' | 'status_message'
   | 'current_item' | 'progress_done' | 'progress_total' | 'progress_at' | 'total_fetched'
   | 'total_created' | 'total_updated' | 'total_unchanged' | 'total_missing'
   | 'total_curated_conflicts' | 'total_held' | 'total_filtered' | 'total_errors'> & {
@@ -279,7 +263,7 @@ export type LatestSyncLogRow = Pick<ExperienceSyncLogsRow,
  */
 export async function readLatestSyncLog(sourceId: number): Promise<LatestSyncLogRow | null> {
   const { rows } = await pool.query<LatestSyncLogRow>(
-    `SELECT l.id, l.status, l.is_dry_run, l.started_at, l.completed_at, l.phase, l.status_message,
+    `SELECT l.id, l.status, l.mode, l.started_at, l.completed_at, l.phase, l.status_message,
             l.current_item, l.progress_done, l.progress_total, l.progress_at, l.total_fetched,
             l.total_created, l.total_updated, l.total_unchanged, l.total_missing,
             l.total_curated_conflicts, l.total_held, l.total_filtered, l.total_errors,
@@ -287,10 +271,10 @@ export async function readLatestSyncLog(sourceId: number): Promise<LatestSyncLog
             -- The source's waiting objects, not this row's: what the next real
             -- run takes over is every closed real row's list, so a preview run
             -- since (its own list is empty) does not hide them.
-            CASE WHEN l.unplaced_experience_ids IS NULL AND NOT l.is_dry_run THEN NULL
+            CASE WHEN l.unplaced_experience_ids IS NULL AND l.mode = 'live' THEN NULL
                  ELSE (SELECT count(DISTINCT waiting.id)::int
                          FROM experience_sync_logs w, unnest(w.unplaced_experience_ids) AS waiting(id)
-                        WHERE w.source_id = l.source_id AND NOT w.is_dry_run AND w.status <> 'running')
+                        WHERE w.source_id = l.source_id AND w.mode = 'live' AND w.status <> 'running')
             END AS unplaced,
             ${placementStoppedByRestartSql('l')} AS placement_stopped_by_restart
        FROM experience_sync_logs l
@@ -303,53 +287,40 @@ export async function readLatestSyncLog(sourceId: number): Promise<LatestSyncLog
 }
 
 /**
+ * The newest live, closed run of the source `source` is an alias of, as one
+ * row of a `LEFT JOIN LATERAL ... ON true`: what the admin panel calls the
+ * source's last run (`run_id`, `completed_at`, `status`; the id is named so it
+ * never collides with the source's own). A preview synced nothing and is never
+ * it, and a run still going is not one yet.
+ */
+export const lastLiveRunSql = (source: string): string => `(
+  SELECT r.id AS run_id, r.completed_at, r.status FROM experience_sync_logs r
+   WHERE r.source_id = ${source}.id AND r.mode = 'live' AND r.status <> 'running'
+   ORDER BY r.id DESC LIMIT 1)`;
+
+/**
  * Close the runs a dead process left `running`, at startup (#1131).
  *
  * Each is closed `failed` with the orphaned-run marker the review queue and
  * the run card read, and with how far it got: the counts and the phase its
  * progress writes left stand, and `total_fetched` becomes the items it had
- * been given, the figure a failed run closes with. A source whose newest real
- * run is one of these gets the same verdict as its last sync, as
- * `updateSyncLog` would have given it, so the card and the history agree; a
- * preview synced nothing and leaves the source alone.
+ * been given, the figure a failed run closes with. A source's last run is read
+ * from the log (`lastLiveRunSql`), so the card and the history agree.
  *
- * One statement, so the log and the source can never disagree about a run.
  * It closes every running row, which is right only while one backend process
  * runs the syncs: a second process starting would close the first's live runs.
  */
-export async function closeOrphanedSyncLogs(): Promise<{ closed: number; sourcesMarked: number }> {
-  const { rows: [counts] } = await pool.query<{ closed: number; sources_marked: number }>(
-    `WITH closed AS (
-       UPDATE experience_sync_logs SET
-         status = 'failed',
-         completed_at = NOW(),
-         error_details = jsonb_build_array($1::jsonb),
-         total_fetched = COALESCE(progress_total, total_fetched)
-       WHERE status = 'running'
-       RETURNING id, source_id, is_dry_run, completed_at
-     ), newest AS (
-       SELECT DISTINCT ON (source_id) id, source_id, completed_at
-       FROM closed
-       WHERE NOT is_dry_run
-       ORDER BY source_id, id DESC
-     ), marked AS (
-       UPDATE experience_sources s SET
-         last_sync_at = newest.completed_at,
-         last_sync_status = 'failed',
-         last_sync_error = $2
-       FROM newest
-       WHERE s.id = newest.source_id
-         AND NOT EXISTS (
-           SELECT 1 FROM experience_sync_logs later
-           WHERE later.source_id = newest.source_id AND NOT later.is_dry_run AND later.id > newest.id
-         )
-       RETURNING s.id
-     )
-     SELECT (SELECT COUNT(*) FROM closed)::int AS closed,
-            (SELECT COUNT(*) FROM marked)::int AS sources_marked`,
-    [JSON.stringify(ORPHANED_RUN_MARKER), 'See sync log for details'],
+export async function closeOrphanedSyncLogs(): Promise<{ closed: number }> {
+  const result = await pool.query(
+    `UPDATE experience_sync_logs SET
+       status = 'failed',
+       completed_at = NOW(),
+       error_details = jsonb_build_array($1::jsonb),
+       total_fetched = COALESCE(progress_total, total_fetched)
+     WHERE status = 'running'`,
+    [JSON.stringify(ORPHANED_RUN_MARKER)],
   );
-  return { closed: counts.closed, sourcesMarked: counts.sources_marked };
+  return { closed: result.rowCount ?? 0 };
 }
 
 /**
@@ -360,16 +331,13 @@ export async function closeOrphanedSyncLogs(): Promise<{ closed: number; sources
  * closed row — usually `success` — that still names objects it moved and
  * never placed. Each such run gets the placement-stopped marker, and a
  * successful one becomes `partial`, the verdict a failed placement gives it;
- * a run that closed `failed` or `cancelled` keeps that fact. A source whose
- * newest real run is one of those downgraded gets `partial` too, as
- * `annotateClosedSyncLog` would have given it. The list stays on the row: the
- * source's next real run takes it over and places it.
+ * a run that closed `failed` or `cancelled` keeps that fact. The list stays on
+ * the row: the source's next live run takes it over and places it.
  *
  * Left alone: a preview, which names nothing; a run the orphan sweep closed,
  * whose marker already says the restart stopped it; and a run already
  * carrying a placement marker, whether its placement failed or this sweep has
- * been by, which also makes the sweep safe to run again. One statement, so
- * the log and the source can never disagree about a run.
+ * been by, which also makes the sweep safe to run again.
  *
  * What it reads is "a list outlived its run". A restart is by far the likeliest
  * cause; a placement that succeeded but whose clearing write failed, or one
@@ -377,34 +345,19 @@ export async function closeOrphanedSyncLogs(): Promise<{ closed: number; sources
  * and is marked the same way. Either way the next run places what the list
  * names.
  */
-export async function closeStoppedPlacements(): Promise<{ marked: number; sourcesMarked: number }> {
-  const { rows: [counts] } = await pool.query<{ marked: number; sources_marked: number }>(
-    `WITH stopped AS (
-       UPDATE experience_sync_logs l SET
-         status = CASE WHEN l.status = 'success' THEN 'partial' ELSE l.status END,
-         error_details = COALESCE(l.error_details, '[]'::jsonb) || jsonb_build_array($1::jsonb)
-       WHERE l.status <> 'running'
-         AND NOT l.is_dry_run
-         AND cardinality(l.unplaced_experience_ids) > 0
-         AND NOT COALESCE(l.error_details @> jsonb_build_array($2::jsonb), FALSE)
-         AND NOT ${stoppedByRestartSql('l')}
-       RETURNING l.id, l.source_id, l.status
-     ), marked AS (
-       UPDATE experience_sources s SET last_sync_status = 'partial', last_sync_error = NULL
-       FROM stopped
-       WHERE s.id = stopped.source_id
-         AND stopped.status = 'partial'
-         AND NOT EXISTS (
-           SELECT 1 FROM experience_sync_logs later
-           WHERE later.source_id = stopped.source_id AND NOT later.is_dry_run AND later.id > stopped.id
-         )
-       RETURNING s.id
-     )
-     SELECT (SELECT COUNT(*) FROM stopped)::int AS marked,
-            (SELECT COUNT(*) FROM marked)::int AS sources_marked`,
+export async function closeStoppedPlacements(): Promise<{ marked: number }> {
+  const result = await pool.query(
+    `UPDATE experience_sync_logs l SET
+       status = CASE WHEN l.status = 'success' THEN 'partial' ELSE l.status END,
+       error_details = COALESCE(l.error_details, '[]'::jsonb) || jsonb_build_array($1::jsonb)
+     WHERE l.status <> 'running'
+       AND l.mode = 'live'
+       AND cardinality(l.unplaced_experience_ids) > 0
+       AND NOT COALESCE(l.error_details @> jsonb_build_array($2::jsonb), FALSE)
+       AND NOT ${stoppedByRestartSql('l')}`,
     [JSON.stringify(PLACEMENT_STOPPED_MARKER), JSON.stringify(PLACEMENT_FAILED_MARKER)],
   );
-  return { marked: counts.marked, sourcesMarked: counts.sources_marked };
+  return { marked: result.rowCount ?? 0 };
 }
 
 /**
@@ -420,51 +373,18 @@ export async function closeStoppedPlacements(): Promise<{ marked: number; source
  * collector's floor inside `fetchItems` (ADR-0044) — neither of which a later
  * caller has any way to recompute.
  *
- * Touches only `status` and `error_details`, and mirrors the status onto the
- * source the same way `updateSyncLog` does, since that is what both admin
- * surfaces read.
+ * Touches only `status` and `error_details`; the source's last run is read
+ * from the log, so both admin surfaces see the new status.
  */
 export async function annotateClosedSyncLog(
-  sourceId: number,
   logId: number,
   status: ClosedSyncStatus,
   errorDetails: unknown[],
 ): Promise<void> {
-  // One transaction, because the two rows are one statement of fact: the log
-  // marked and the source not would leave the admin surfaces disagreeing
-  // about the run they both read. Pinned to one client: `pool.query('BEGIN')`
-  // would leave the two updates free to land on other connections.
-  const client = await pool.connect();
-  let unusable: Error | undefined;
-  try {
-    await client.query('BEGIN');
-    const { rows: [log] } = await client.query<Pick<ExperienceSyncLogsRow, 'is_dry_run'>>(
-      `UPDATE experience_sync_logs SET status = $2, error_details = $3
-       WHERE id = $1
-       RETURNING is_dry_run`,
-      [logId, status, JSON.stringify(errorDetails)],
-    );
-
-    // A dry run synced nothing, so the source's record of its last sync is
-    // not this run's to touch.
-    if (!log?.is_dry_run) {
-      // `last_sync_error` carries the same mapping `updateSyncLog` applies, or
-      // a downgrade would leave a stale message from an earlier failed run
-      // standing next to this run's new status.
-      await client.query(
-        `UPDATE experience_sources SET last_sync_status = $2, last_sync_error = $3
-         WHERE id = $1`,
-        [sourceId, status, status === 'failed' ? 'See sync log for details' : null],
-      );
-    }
-    await client.query('COMMIT');
-  } catch (error) {
-    // A client whose ROLLBACK also failed must be destroyed, not pooled.
-    unusable = await rollbackQuietly(client);
-    throw error;
-  } finally {
-    client.release(unusable);
-  }
+  await pool.query(
+    'UPDATE experience_sync_logs SET status = $2, error_details = $3 WHERE id = $1',
+    [logId, status, JSON.stringify(errorDetails)],
+  );
 }
 
 /** How a World Heritage run's components resolved to Wikidata items (#1269): the shape the run's details answer. */

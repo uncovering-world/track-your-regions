@@ -2,7 +2,7 @@
  * Admission — whether a kind accepts a place, independent of whether the
  * source still lists it (ADR-0024). Written on the place's membership in the
  * kind since #822 (ADR-0045 decision 4), and on the membership the run's own
- * source brought: a run refuses, restores and badges what it brought, and
+ * source brought: a run refuses and restores what it brought, and
  * nothing another source did.
  *
  * The two axes ADR-0020 defined are statements about the world: `former` says
@@ -21,7 +21,7 @@
  * `admission` in the membership's `curated_fields`, and every write to
  * `admission` here skips the row.
  *
- * Five operations, and the order they run in matters:
+ * Three operations, and the order they run in matters:
  *
  *   1. `markRefused` — the run named it and a rule said no. Unconditional: no
  *      coverage floor or error count makes a named refusal less true.
@@ -30,34 +30,16 @@
  *      membership each run. Guarded, because "not in the admitted set" is the
  *      ambiguous kind of statement again: a broken SPARQL day must not blank a
  *      catalogue.
- *   4. `markIconic` — the must-see badge on the memberships the run admits, for
- *      a source whose admission rule is the badge — or, where only one of its
- *      doors is, on the rows the orchestrator picked out of them
- *      (`badgesAdmitted`). The one write here that is
- *      about the flag rather than about admission, and so honours the flag's
- *      own pin rather than admission's: a membership a curator overrode is
- *      badged, since the curator admitted it and the rule would badge it.
- *   5. `unmarkIconic` — the same badge taken back, where the kind's badge is a
- *      predicate and an admitted row has stopped passing it. Only then: where
- *      the badge is the admission rule there is nothing to take back, and a
- *      row that leaves the kind altogether is cleared by the writer that puts
- *      it out (`CLEAR_ICONIC`). Runs straight after step 4, off the same list —
- *      and only on a run whose step 3 actually ran, since it speaks about the
- *      rows the run did not name and those are the sweep's to decide.
- *
  * Steps 2 and 3 are order-independent: restore matches `admission = 'refused'
  * AND external_id = ANY(seen)` and the sweep matches `admission = 'admitted' AND
  * external_id <> ALL(seen)`, so the two can never see the same row whichever
  * runs first.
  *
- * Two orders *are* load-bearing. `markRefused` before `restoreAdmission`: those
+ * One order *is* load-bearing: `markRefused` before `restoreAdmission`. Those
  * two can collide — a venue can be named in a run's filtered list and also be
  * one the run admits, which is what an unbroken fold cycle produces — and when
  * they do, the run's own admission has to be the answer that stands. Reversed,
- * the row would end the run refused and hidden until the next one. And
- * `restoreAdmission` before `markIconic`: the badge reads `admission`, and
- * reads it as a settled answer only once the refusals this run lifts are
- * lifted (#760).
+ * the row would end the run refused and hidden until the next one.
  *
  * The sweep is what reaches a row whose *identity* moved. `Roman Forum and the
  * Palatine` (Q55685908) was placed by one run and refused by the next under a
@@ -72,12 +54,12 @@
  */
 
 import { pool } from '../../db/index.js';
-import { MEMBERSHIPS, admissionPinnedSql, iconicPinnedSql, kindRecordSql, sourcePlacesSql } from '../../db/membership.js';
+import { MEMBERSHIPS, admissionPinnedSql, kindRecordSql, sourcePlacesSql } from '../../db/membership.js';
 
-// The pins are the membership's since #822 and are spelled in db/membership.ts,
-// where every reader of them can reach them; re-exported here so the writers
-// and their guards keep one import.
-export { admissionPinnedSql, iconicPinnedSql };
+// The pin is the membership's since #822 and is spelled in db/membership.ts,
+// where every reader of it can reach it; re-exported here so the writers and
+// their guards keep one import.
+export { admissionPinnedSql };
 
 /** An object the run named and a rule turned down. */
 export interface Refusal {
@@ -153,19 +135,21 @@ export async function countAdmitted(sourceId: number, spareTier?: 'surroundings'
      FROM ${SOURCE_MEMBERSHIPS}
      WHERE m.source_id = $1
        AND m.admission = 'admitted'
-       AND e.is_manual = FALSE${spareTier === 'surroundings' ? "\n       AND coalesce(m.facts->>'tier', 'world') <> 'surroundings'" : ''}`,
+       AND e.is_manual = FALSE${spareTier === 'surroundings' ? "\n       AND m.tier IS DISTINCT FROM 'surroundings'" : ''}`,
     [sourceId]
   );
   return Number(result.rows[0]?.count ?? 0);
 }
 
 /**
- * Which tier admitted a row (ADR-0048): the world tier's rows carry no
- * `tier` fact, the surroundings tier's carry `facts.tier = 'surroundings'` (ADR-0171,
- * #2178). A world classifier asks after its own rows alone, so a row the
- * surroundings tier admitted is never held to the world line's stay line — it
- * would either be promoted to the world tier with the badge, or refused by
- * the line and readmitted by the cut on every pass.
+ * Which tier admitted a row (ADR-0048, ADR-0171, #2178): the membership's
+ * `tier`, world or surroundings on a kind with tiers. A membership no run has
+ * judged yet — a curator's, put into the kind from the place's card — holds
+ * none and counts with the world tier, as the sweep's floor counts it. A world
+ * classifier asks
+ * after its own rows alone, so a row the surroundings tier admitted is never
+ * held to the world line's stay line — it would either be promoted to the
+ * world tier, or refused by the line and readmitted by the cut on every pass.
  */
 export type AdmittedTier = 'world' | 'surroundings';
 
@@ -190,29 +174,10 @@ export async function admittedExternalIds(sourceId: number, type?: string, tier?
        AND m.admission = 'admitted'
        AND e.is_manual = FALSE
        AND ($2::text IS NULL OR m.type = $2)
-       AND ($3::text IS NULL OR coalesce(m.facts->>'tier', 'world') = $3)`,
+       AND ($3::text IS NULL OR COALESCE(m.tier, 'world') = $3)`,
     [sourceId, type ?? null, tier ?? null]
   );
   return new Set(result.rows.map((row: { external_id: string }) => row.external_id));
-}
-
-/**
- * Each row `sourceId` holds as admitted whose membership carries the fact
- * `key`, with that fact's value: what an entrance admitted the row by, for the
- * entrance to keep it in place when it cannot read that again (ADR-0175
- * decision 6) — the monuments categories that named a monument (#2171).
- */
-export async function admittedWithFact(sourceId: number, key: string): Promise<Map<string, unknown>> {
-  const result = await pool.query<{ external_id: string; value: unknown }>(
-    `SELECT m.external_id, m.facts -> $2 AS value
-     FROM ${SOURCE_MEMBERSHIPS}
-     WHERE m.source_id = $1
-       AND m.admission = 'admitted'
-       AND e.is_manual = FALSE
-       AND m.facts ? $2`,
-    [sourceId, key],
-  );
-  return new Map(result.rows.map((row) => [row.external_id, row.value]));
 }
 
 /**
@@ -257,146 +222,6 @@ function rowsFrom(result: { rows: { id: number; external_id: string; name: strin
 }
 
 /**
- * Clearing the must-see flag alongside a refusal, on the membership `m`.
- *
- * A museum carries `is_iconic` because it holds a work above the threshold, and
- * a kind that has turned the membership down is no longer making that claim.
- * It is invisible while the membership stays hidden — and wrong the moment a
- * curator puts it back, which would restore a highlight for a work the row no
- * longer holds.
- *
- * The flag has its own curator pin, honoured separately from admission's: a
- * person who marked this must-see goes on saying so, whatever the rule decided.
- *
- * Shared with the curator's two refusal writes in `membershipWriter.ts` — the
- * confirmation of a refusal (`setExperienceAdmission`, written by
- * `answerAdmissionOnMembership`) and the refusal of an arrival
- * (`refuseOnMembership`). A pinned one — the card's confirm and every refusal
- * of an arrival — is a write after which no run reaches the row: its pin is
- * what `UNPROTECTED` honours, so whatever the flag holds at that moment is
- * what it holds for good. A batch confirm pins nothing (ADR-0067) and leaves
- * the row to the next run's sweep. Eight museums refused on the day these
- * writes landed kept the flag exactly that way until migration 042 cleared
- * them (#760); `refused-row-wearing-iconic` in Catalogue Checks is what would name
- * the next one.
- */
-export const CLEAR_ICONIC = `is_iconic = CASE
-        WHEN ${iconicPinnedSql('m')} THEN m.is_iconic
-        ELSE false END`;
-
-/**
- * Badge the memberships this run admits — the fourth writer of the flag, kept
- * beside the three that take it away with a row's membership and the one
- * (`unmarkIconic`) that takes it back from a row that stays, and run after
- * `restoreAdmission` on purpose.
- *
- * Every museum works-first admits holds a work above the fame line, so the flag
- * is a property of belonging to the kind rather than a field the source
- * proposes. Where a kind's world tier has a second door that is not a
- * masterpiece — an archaeology museum enters for what it is as well as for the
- * find it holds — only the rows holding one are handed over, and the flag is a
- * property of that half of the rule (`badgeAdmitted`, ADR-0045 decision 5).
- * Either way it is the rule and not a proposal — which is why it is written
- * here and not through the
- * curated_fields-aware upsert, and outside the changeset: nothing sets it by
- * hand yet, but the moment a curation surface does, a run writing `true` over
- * a curator's `false` would show up in no record of its own, so the pin is
- * honoured now (`iconicPinnedSql`).
- *
- * After the restore step rather than per item, because that is when
- * `admission` is a settled answer. Mid-run it is stale two ways: a refusal
- * nobody confirmed that this run selects again is still `refused` until
- * `restoreAdmission` lifts it, and a refusal a curator confirmed stays
- * `refused` for good — the collector reads live Wikidata and consults
- * `admission` nowhere, so a later run can select such a museum, and the
- * per-item write this replaces badged it. Asked here, `admission = 'admitted'`
- * covers both: the lifted refusal is admitted by now, the confirmed one is
- * not. And a run that stops before this step — a cancel exits ahead of the
- * sweep step, as does any throw — writes no badge at all, rather than one on
- * a row whose admission it never settled; the next complete run writes it,
- * which is the one-run delay ADR-0045 decision 5 already calls a legitimate
- * state (#760).
- *
- * A preview writes no row and reports none, as the per-item write did not.
- */
-export async function markIconic(
-  sourceId: number,
-  admittedExternalIds: string[],
-  dryRun: boolean,
-): Promise<AdmissionRow[]> {
-  if (admittedExternalIds.length === 0 || dryRun) return [];
-
-  const result = await pool.query(
-    `UPDATE ${MEMBERSHIPS} m SET is_iconic = true, updated_at = NOW()
-       FROM experiences e
-      WHERE e.id = m.experience_id
-        AND m.source_id = $1
-        AND m.external_id = ANY($2::text[])
-        AND m.admission = 'admitted'
-        AND NOT m.is_iconic
-        AND NOT ${iconicPinnedSql('m')}
-  RETURNING ${RETURNING}`,
-    [sourceId, admittedExternalIds],
-  );
-  return rowsFrom(result);
-}
-
-/**
- * Take the badge back off the memberships this run admits and no longer calls
- * must-see — the fifth writer of the flag, and the other half of `markIconic`.
- *
- * Only a kind whose badge is a predicate needs it (`badgesAdmitted` a function,
- * `badgeAdmitted`): where the badge *is* the admission rule, every admitted row
- * is handed to `markIconic` and there is nothing left over to clear. Where the
- * kind has a second door — an archaeology museum enters for what it is, and
- * wears the badge only while it holds a famous find — the two sets come apart,
- * and a museum whose last famous find fell below the finds' line would otherwise
- * wear a must-see badge no rule of this run would give it. The three writers
- * that clear the flag (`CLEAR_ICONIC`) all fire when a row *leaves* the kind, so
- * none of them ever reaches it.
- *
- * `keepExternalIds` is what `markIconic` was handed, so the two statements
- * cannot disagree about who is badged: everything this source admits and this
- * run did not name is cleared.
- *
- * That set includes rows the run never selected at all, which is why the caller
- * sends this **only on a run whose admission sweep ran** (`badgeAdmitted`): the
- * sweep is what decides those rows, clearing the flag with the admission
- * (`CLEAR_ICONIC`), and on a run where its guard refused — an empty answer, a
- * collapse to under half the previous membership — it deliberately leaves them
- * standing. Sent anyway, this statement would take the badge off every one of
- * them while their admission was being protected, which is the sweep's guard
- * honoured in one column and broken in the other.
- *
- * The curator's pin is honoured, exactly as `CLEAR_ICONIC` honours it: a person
- * who marked this must-see goes on saying so. Admission's own pin does not
- * protect the badge — they are two answers and two pins (`iconicPinnedSql`).
- *
- * A preview writes no row and reports none, as `markIconic` does not.
- */
-export async function unmarkIconic(
-  sourceId: number,
-  keepExternalIds: string[],
-  dryRun: boolean,
-): Promise<AdmissionRow[]> {
-  if (dryRun) return [];
-
-  const result = await pool.query(
-    `UPDATE ${MEMBERSHIPS} m SET is_iconic = false, updated_at = NOW()
-       FROM experiences e
-      WHERE e.id = m.experience_id
-        AND m.source_id = $1
-        AND NOT (m.external_id = ANY($2::text[]))
-        AND m.admission = 'admitted'
-        AND m.is_iconic
-        AND NOT ${iconicPinnedSql('m')}
-  RETURNING ${RETURNING}`,
-    [sourceId, keepExternalIds],
-  );
-  return rowsFrom(result);
-}
-
-/**
  * Refuse the rows this run named and turned down, each with the rule's own
  * reason.
  *
@@ -430,7 +255,6 @@ export async function markRefused(
                 -- new question (ADR-0067); one that stands is still answered.
                 admission_answered_at = CASE WHEN m.admission = 'admitted'
                   THEN NULL ELSE m.admission_answered_at END,
-                ${CLEAR_ICONIC},
                 updated_at = NOW()
            FROM experiences e, ${named}
           WHERE e.id = m.experience_id
@@ -565,7 +389,7 @@ export async function markNotAdmitted(
   // A tier the run did not read (`FetchResult.spareTier`, #2178) keeps its
   // admitted memberships: a tier not read is not a refusal of what it
   // admitted. The one value is a literal of this module's, never input.
-  const spared = spareTier === 'surroundings' ? "\n      AND coalesce(m.facts->>'tier', 'world') <> 'surroundings'" : '';
+  const spared = spareTier === 'surroundings' ? "\n      AND m.tier IS DISTINCT FROM 'surroundings'" : '';
   const predicate = `m.source_id = $1
       AND m.admission = 'admitted'
       AND ${UNPROTECTED}
@@ -582,7 +406,6 @@ export async function markNotAdmitted(
                 -- Every row here was admitted: its refusal is a new question
                 -- (ADR-0067).
                 admission_answered_at = NULL,
-                ${CLEAR_ICONIC},
                 updated_at = NOW()
            FROM experiences e
           WHERE e.id = m.experience_id

@@ -8,7 +8,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
-import { CLEAR_ICONIC } from '../../services/sync/admission.js';
 import {
   answerAdmissionOnMembership, clearHeldPointer, insertManualMembership, publishMembership, refuseOnMembership,
   keepAdmissionPin, releaseAdmissionPin,
@@ -32,7 +31,7 @@ function fakeClient() {
 const collapse = (sql: string) => sql.replace(/\s+/g, ' ');
 
 describe('answering a refusal', () => {
-  it('confirms unpinned: marks the answer, keeps the reason, clears the flag, publishes nothing', async () => {
+  it('confirms unpinned: marks the answer, keeps the reason, publishes nothing', async () => {
     const { client, queries } = fakeClient();
     await answerAdmissionOnMembership(client, KUNSTHALLE, MEMBERSHIP, {
       admitted: false, pin: false, publishes: false, reason: 'no works of its own', curated: [],
@@ -40,12 +39,11 @@ describe('answering a refusal', () => {
     const sql = collapse(queries[0].sql);
     expect(sql).toContain('UPDATE source_records m');
     expect(sql).toContain('admission_answered_at = NOW()');
-    expect(sql).toContain(collapse(CLEAR_ICONIC));
     expect(sql).not.toContain('published_at');
     expect(queries[0].params).toEqual([MEMBERSHIP, 'refused', 'no works of its own', '[]', KUNSTHALLE.id]);
   });
 
-  it('overrides an arrival: admits, publishes, and leaves the flag alone', async () => {
+  it('overrides an arrival: admits and publishes', async () => {
     const { client, queries } = fakeClient();
     await answerAdmissionOnMembership(client, KUNSTHALLE, MEMBERSHIP, {
       admitted: true, pin: true, publishes: true, reason: null, curated: ['admission'],
@@ -53,13 +51,12 @@ describe('answering a refusal', () => {
     const sql = collapse(queries[0].sql);
     expect(sql).toContain('admission_answered_at = NULL');
     expect(sql).toContain("curation_state = 'verified', published_at = COALESCE(published_at, NOW())");
-    expect(sql).not.toContain('is_iconic');
     expect(queries[0].params).toEqual([MEMBERSHIP, 'admitted', null, '["admission"]', KUNSTHALLE.id]);
   });
 });
 
 describe('the other curator writes', () => {
-  it("releases a batch's pin: the rule's verdict, the claim off, answered, the flag cleared (#1365)", async () => {
+  it("releases a batch's pin: the rule's verdict, the claim off, answered (#1365)", async () => {
     const { client, queries } = fakeClient();
     vi.mocked(client.query).mockImplementationOnce((async (sql: string, params: unknown[] = []) => {
       queries.push({ sql, params });
@@ -73,7 +70,6 @@ describe('the other curator writes', () => {
     expect(sql).toContain("curated_fields = m.curated_fields - 'admission'");
     expect(sql).toContain('admission_answered_at = NOW()');
     expect(sql).toContain('admission_questioned_at = NULL');
-    expect(sql).toContain(collapse(CLEAR_ICONIC));
     expect(queries[0].params).toEqual([
       MEMBERSHIP, 'refused', 'not an art museum — painting-share: 0 painting(s) vs 2 sculptural work(s)', KUNSTHALLE.id,
     ]);
@@ -88,7 +84,6 @@ describe('the other curator writes', () => {
     await releaseAdmissionPin(client, KUNSTHALLE, MEMBERSHIP, { admitted: true, reason: 'ignored' });
     const sql = collapse(queries[0].sql);
     expect(sql).toContain('admission_answered_at = NULL');
-    expect(sql).not.toContain('is_iconic');
     expect(queries[0].params).toEqual([MEMBERSHIP, 'admitted', null, KUNSTHALLE.id]);
   });
 
@@ -110,10 +105,10 @@ describe('the other curator writes', () => {
     await expect(releaseAdmissionPin(client, KUNSTHALLE, MEMBERSHIP, { admitted: false, reason: 'a reason' })).rejects.toThrow(/was not released/);
   });
 
-  it('refuses an arrival with the pin and the flag cleared', async () => {
+  it('refuses an arrival with the pin', async () => {
     const { client, queries } = fakeClient();
     await refuseOnMembership(client, KUNSTHALLE, MEMBERSHIP, 'kept out by a curator', ['admission']);
-    expect(collapse(queries[0].sql)).toContain(collapse(CLEAR_ICONIC));
+    expect(collapse(queries[0].sql)).toContain("SET admission = 'refused'");
     expect(queries[0].params).toEqual([MEMBERSHIP, 'kept out by a curator', '["admission"]', KUNSTHALLE.id]);
   });
 

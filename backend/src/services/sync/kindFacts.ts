@@ -5,8 +5,7 @@
  *
  * A run sends one record about a place. Most of it is the place's — its name,
  * picture, item, website — and some of it is only its kind's: a monument's
- * year and makers, the classes the kind's rule read, the counts a run makes of
- * a venue's works, the question it asks a curator. Stored on the place, those
+ * year and makers, the question it asks a curator. Stored on the place, those
  * were written over by every other kind's run of it, and stood there after the
  * kind that wrote them refused the place: Charminar kept Monuments & memorials'
  * 1591 under Places of worship. On the membership no other run writes them, and
@@ -15,7 +14,8 @@
  * Whose a field is is its entry in `@tyr/shared/placeFields`. No reader is
  * shown a kind's fact, so a run writes them whole past the gate. What the list
  * says of a World Heritage Site is the kind's too, in tables of its own
- * (`heritageWrites.ts`, #2648).
+ * (`heritageWrites.ts`, #2648), and so is what its rule read and the tier that
+ * admitted it, which are no keys of the record (`ruleReads.ts`, #2650).
  */
 
 import { PLACE_FIELDS } from '@tyr/shared/placeFields';

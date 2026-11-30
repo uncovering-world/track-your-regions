@@ -161,25 +161,6 @@ export interface SyncServiceConfig<T> {
    * ambiguous silence ADR-0020 was written about (ADR-0024).
    */
   recomputesMembership?: boolean;
-  /**
-   * Whether belonging to the source *is* the must-see badge: the source's
-   * admission rule is a fame threshold, so every row it admits holds a work
-   * above the line and carries `is_iconic` for that (works-first museums,
-   * ADR-0023). A listing, or a source whose rule is not fame, badges nothing
-   * however its membership is computed — the badge is a property of the rule,
-   * not of recomputing (ADR-0045 decision 5). Read after the admission step,
-   * once every row of the run has the admission it will keep (#760).
-   *
-   * A predicate where the world tier has a door that is not a masterpiece:
-   * the kind admits a place for what it *is* as well as for what it holds, and
-   * only the second is the badge. Archaeology is that shape — a museum enters
-   * on its own fame or on a find above the finds' line (ADR-0058 decision 2) —
-   * so it badges the museum holding the find and leaves the other in the kind
-   * in full standing without one (ADR-0045 decision 5). The question is asked
-   * of the item the collector judged, because the row on disk does not carry
-   * the answer: `true` is the same rule with every admitted item passing.
-   */
-  badgesAdmitted?: boolean | ((item: T) => boolean);
   /** Fetch and prepare items for processing. Can append to errorDetails for pre-processing errors. */
   fetchItems: (progress: SyncProgress, errorDetails: ErrorDetail[]) => Promise<FetchResult<T>>;
   /** Process a single item and describe what happened to it. Throw to count as error. */

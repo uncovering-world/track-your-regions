@@ -1,26 +1,28 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
-import { clearUnplacedExperiences, closeStoppedPlacements, readLatestSyncLog, readUnplacedExperiences } from './syncUtils.js';
+import {
+  clearUnplacedExperiences, closeStoppedPlacements, lastLiveRunSql, readLatestSyncLog, readUnplacedExperiences,
+} from './syncUtils.js';
 import { ORPHANED_RUN_MARKER, PLACEMENT_FAILED_MARKER, PLACEMENT_STOPPED_MARKER } from './syncLogMarkers.js';
 
 /**
  * What a run moved and did not place, on its log row (#1152), executed
  * against PostgreSQL: which closed runs the startup sweep marks as stopped
- * while placing, which sources it downgrades, and which rows the next run
- * takes over and empties, are what only the real statements can say.
+ * while placing, what a source's last run then reads (`lastLiveRunSql`), and
+ * which rows the next run takes over and empties, are what only the real
+ * statements can say.
  *
  * Three sources, looked up by name:
  * - Art Museums: a run whose placement failed on its own, one the orphan
  *   sweep closed, one that placed everything, a preview, and — newest — a
  *   successful run still naming two objects. Only the last is marked, and
- *   the source reads `partial`.
+ *   the source's last run reads `partial`.
  * - Public art: a cancelled run still naming an object, marked
  *   and left cancelled, and a run still going in another process.
  * - UNESCO World Heritage Sites: a successful run still naming an object,
- *   marked, with a newer real run after it, so the source keeps its verdict.
+ *   marked, with a newer live run after it, which is the source's last.
  *
- * The log ids are the spec's own, above any the sequence hands out here; the
- * sources' last-sync columns are read before and put back after.
+ * The log ids are the spec's own, above any the sequence hands out here.
  */
 
 const MUSEUMS_PLACEMENT_FAILED = 9750;
@@ -38,16 +40,14 @@ const LOG_IDS = [
 ];
 const AFTER_FIXTURE = 9759;
 const SOURCE_NAMES = ['Art Museums', 'Public art', 'UNESCO World Heritage Sites'];
-const EARLIER = '2026-09-01T10:00:00Z';
 const PLACEMENT_FAILED = { ...PLACEMENT_FAILED_MARKER, error: 'Region assignment failed after the run closed: world view 5: boom' };
 const CANCELLED_NOTE = { externalId: 'system', error: 'Sync cancelled' };
 
 interface SourceState {
   id: number;
   name: string;
-  last_sync_at: Date | null;
-  last_sync_status: string | null;
-  last_sync_error: string | null;
+  /** How the source's newest live run that closed ended. */
+  status: string | null;
 }
 
 interface LogState {
@@ -56,13 +56,14 @@ interface LogState {
   unplaced_experience_ids: number[] | null;
 }
 
-let saved: SourceState[] = [];
 const sourceId: Record<string, number> = {};
 
 async function sources(): Promise<Record<string, SourceState>> {
   const { rows } = await pool.query<SourceState>(
-    `SELECT id, name, last_sync_at, last_sync_status, last_sync_error
-       FROM experience_sources WHERE name = ANY($1::text[])`,
+    `SELECT s.id, s.name, last_run.status
+       FROM experience_sources s
+       LEFT JOIN LATERAL ${lastLiveRunSql('s')} AS last_run ON true
+      WHERE s.name = ANY($1::text[])`,
     [SOURCE_NAMES],
   );
   return Object.fromEntries(rows.map(row => [row.name, row]));
@@ -85,79 +86,68 @@ const ours = (logIds: number[]) => logIds.filter(id => LOG_IDS.includes(id));
 
 beforeAll(async () => {
   await clearLogs();
-  saved = Object.values(await sources());
-  expect(saved).toHaveLength(3);
-  for (const row of saved) sourceId[row.name] = row.id;
+  const found = Object.values(await sources());
+  expect(found).toHaveLength(3);
+  for (const row of found) sourceId[row.name] = row.id;
 
-  await pool.query(
-    `UPDATE experience_sources SET last_sync_at = $2, last_sync_status = 'success', last_sync_error = NULL
-      WHERE id = ANY($1::int[])`,
-    [saved.map(row => row.id), EARLIER],
-  );
   const museums = sourceId['Art Museums'];
   const publicArt = sourceId['Public art'];
   const unesco = sourceId['UNESCO World Heritage Sites'];
-  const rows: [number, number, string, boolean, unknown, number[]][] = [
-    [MUSEUMS_PLACEMENT_FAILED, museums, 'partial', false, [PLACEMENT_FAILED], [103]],
-    [MUSEUMS_ORPHANED, museums, 'failed', false, [ORPHANED_RUN_MARKER], [104]],
-    [MUSEUMS_PLACED, museums, 'success', false, null, []],
-    [MUSEUMS_PREVIEW, museums, 'success', true, null, [105]],
-    [MUSEUMS_STOPPED, museums, 'success', false, null, [101, 102]],
-    [PUBLIC_ART_CANCELLED, publicArt, 'cancelled', false, [CANCELLED_NOTE], [201]],
-    [UNESCO_STOPPED, unesco, 'success', false, null, [301]],
-    [UNESCO_NEWER, unesco, 'success', false, null, []],
-    [PUBLIC_ART_RUNNING, publicArt, 'running', false, null, [202]],
+  const rows: [number, number, string, 'live' | 'preview', unknown, number[]][] = [
+    [MUSEUMS_PLACEMENT_FAILED, museums, 'partial', 'live', [PLACEMENT_FAILED], [103]],
+    [MUSEUMS_ORPHANED, museums, 'failed', 'live', [ORPHANED_RUN_MARKER], [104]],
+    [MUSEUMS_PLACED, museums, 'success', 'live', null, []],
+    [MUSEUMS_PREVIEW, museums, 'success', 'preview', null, [105]],
+    [MUSEUMS_STOPPED, museums, 'success', 'live', null, [101, 102]],
+    [PUBLIC_ART_CANCELLED, publicArt, 'cancelled', 'live', [CANCELLED_NOTE], [201]],
+    [UNESCO_STOPPED, unesco, 'success', 'live', null, [301]],
+    [UNESCO_NEWER, unesco, 'success', 'live', null, []],
+    [PUBLIC_ART_RUNNING, publicArt, 'running', 'live', null, [202]],
   ];
-  for (const [id, source, status, dryRun, details, unplaced] of rows) {
+  for (const [id, source, status, mode, details, unplaced] of rows) {
     await pool.query(
       `INSERT INTO experience_sync_logs
-         (id, source_id, status, started_at, completed_at, is_dry_run, error_details, unplaced_experience_ids)
+         (id, source_id, status, started_at, completed_at, mode, error_details, unplaced_experience_ids)
        VALUES ($1, $2, $3::varchar, NOW(), CASE WHEN $3::varchar = 'running' THEN NULL ELSE NOW() END,
                $4, $5, $6::int[])`,
-      [id, source, status, dryRun, details === null ? null : JSON.stringify(details), unplaced],
+      [id, source, status, mode, details === null ? null : JSON.stringify(details), unplaced],
     );
   }
 });
 
 afterAll(async () => {
   await clearLogs();
-  for (const row of saved) {
-    await pool.query(
-      `UPDATE experience_sources SET last_sync_at = $2, last_sync_status = $3, last_sync_error = $4
-        WHERE id = $1`,
-      [row.id, row.last_sync_at, row.last_sync_status, row.last_sync_error],
-    );
-  }
   await pool.end();
 });
 
 describe('closeStoppedPlacements', () => {
-  it('marks the closed runs still naming what they moved, and the sources whose verdict it changed', async () => {
+  it('marks the closed runs still naming what they moved', async () => {
     const answer = await closeStoppedPlacements();
 
-    // At least the spec's three, and the Art Museums source at least: the
-    // lane's database may hold rows of its own, which the sweep reads the same.
+    // At least the spec's three: the lane's database may hold rows of its
+    // own, which the sweep reads the same.
     expect(answer.marked).toBeGreaterThanOrEqual(3);
-    expect(answer.sourcesMarked).toBeGreaterThanOrEqual(1);
   });
 
   it('downgrades a successful run to partial, with the marker, and keeps what it names', async () => {
     expect(await logOf(MUSEUMS_STOPPED)).toEqual({
       status: 'partial', error_details: [PLACEMENT_STOPPED_MARKER], unplaced_experience_ids: [101, 102],
     });
-    expect((await sources())['Art Museums']).toMatchObject({ last_sync_status: 'partial', last_sync_error: null });
+    // The source's last live run, past the newer preview, now reads partial.
+    expect((await sources())['Art Museums'].status).toBe('partial');
   });
 
   it('keeps a cancelled run cancelled, and adds the marker after what it already said', async () => {
     expect(await logOf(PUBLIC_ART_CANCELLED)).toMatchObject({
       status: 'cancelled', error_details: [CANCELLED_NOTE, PLACEMENT_STOPPED_MARKER],
     });
-    expect((await sources())['Public art'].last_sync_status).toBe('success');
+    // Its last closed run, not the one still going.
+    expect((await sources())['Public art'].status).toBe('cancelled');
   });
 
-  it('leaves a source alone whose newer real run closed after the stopped one', async () => {
+  it('reads a newer live run that closed after the stopped one as its source\'s last', async () => {
     expect(await logOf(UNESCO_STOPPED)).toMatchObject({ status: 'partial', error_details: [PLACEMENT_STOPPED_MARKER] });
-    expect((await sources())['UNESCO World Heritage Sites'].last_sync_status).toBe('success');
+    expect((await sources())['UNESCO World Heritage Sites'].status).toBe('success');
   });
 
   it('leaves alone a failed placement, an orphaned run, a preview, a placed run and a running one', async () => {

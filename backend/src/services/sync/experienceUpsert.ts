@@ -22,7 +22,7 @@
  *
  * **The membership rides in the same statement.** A place a run creates gets
  * its membership in the same `INSERT`: the kind its source fills, the source,
- * the work that qualified a museum (`admitted_for`), and the gate state —
+ * the tier of the kind that admitted it, and the gate state —
  * `pending` with no `published_at` under a gate, `auto` and now otherwise. On
  * conflict the membership keeps its state — publishing is a curator's act —
  * and takes only the run's own bookkeeping and the pointer rule: a held
@@ -99,6 +99,7 @@ import {
 } from './lifetimeWrites.js';
 import { keptForFamilies, otherFamiliesFields } from './fieldFamilies.js';
 import { isKindFact, splitKindFacts, withOwnFacts } from './kindFacts.js';
+import { writeRuleReads, type AdmittedFor, type RuleReads } from './ruleReads.js';
 import { heritageOf } from '../../db/heritageWriter.js';
 import { reopenDropped } from '../../db/listingWriter.js';
 import { decideHeritage, withHeritageChanges, writeHeritage, type HeritageDecision, type HeritageReading } from './heritageWrites.js';
@@ -156,12 +157,24 @@ export interface ExperienceUpsertParams {
   itemPictures?: readonly string[];
   metadata: Record<string, unknown>;
   /**
-   * The work whose fame qualified a museum for the works-first source
-   * (ADR-0023): the reason the membership exists, written on it. A run's own
-   * bookkeeping, never proposed to a curator (#571); absent for a source whose
-   * rule is not a work.
+   * The item whose fame admitted the membership where the place's own did not
+   * (ADR-0023, ADR-0225 decision 13): Delphi's Archaeology museum for the
+   * Charioteer of Delphi. Kept with what the rule read (`ruleReads.ts`), never
+   * proposed to a curator (#571); absent for a source whose rule is not a work.
    */
-  admittedFor?: { qid: string; label: string } | null;
+  admittedFor?: AdmittedFor | null;
+  /**
+   * What the kind's rule read of the place (`ruleReads.ts`): its classes, the
+   * categories it read, a museum's nature and the counts of a venue's works.
+   * Written whole on the run's membership every pass; absent writes none.
+   */
+  ruleReads?: RuleReads | null;
+  /**
+   * The tier of the kind whose rule judged the place (ADR-0048, ADR-0171):
+   * `world` or `surroundings` on a kind with tiers, absent on one without
+   * (World Heritage Sites, Art Museums). Written on the membership every pass.
+   */
+  tier?: 'world' | 'surroundings' | null;
   /**
    * The place's extent as WKT in EPSG:4326, or null for a place that has none.
    *
@@ -1159,7 +1172,7 @@ async function writeUnderLock(
       -- So is the source's view of the place: what it reported, written every
       -- run whatever the place itself kept (ADR-0084, #1246).
       INSERT INTO ${MEMBERSHIPS} (
-        experience_id, kind_id, source_id, external_id, type, admitted_for, curation_state, published_at,
+        experience_id, kind_id, source_id, external_id, type, tier, curation_state, published_at,
         first_seen_sync_log_id, last_seen_sync_log_id, last_seen_at,
         reported_name, reported_subtitle, reported_image_url, reported_location, reported_image_credit,
         reported_wikipedia_url, wikidata_items, reported_label, facts
@@ -1169,7 +1182,7 @@ async function writeUnderLock(
              $1,
              $2,
              $7,
-             $18::jsonb,
+             $18::varchar,
              CASE WHEN (SELECT requires_curation FROM gate) OR $38::boolean THEN 'pending' ELSE 'auto' END,
              CASE WHEN (SELECT requires_curation FROM gate) OR $38::boolean THEN NULL ELSE NOW() END,
              $15, $15, NOW(),
@@ -1177,7 +1190,7 @@ async function writeUnderLock(
              $37::jsonb
         FROM ins
       ON CONFLICT (source_id, external_id) WHERE kind_id IS NOT NULL DO UPDATE SET
-        admitted_for = EXCLUDED.admitted_for,
+        tier = EXCLUDED.tier,
         -- The type within the kind is the membership's (ADR-0084), behind the
         -- membership's own claim and behind the gate, as the place's content is
         -- -- except a type that is a word of the kind's vocabulary ($31), which
@@ -1230,7 +1243,7 @@ async function writeUnderLock(
       // `changeSet.ts` stays the only place these names are written down.
       [...SYNC_OWNED_METADATA_KEYS],
       held,
-      params.admittedFor ? JSON.stringify(params.admittedFor) : null,
+      params.tier ?? null,
       params.boundaryWkt ?? null,
       locked?.id ?? null,
       // The run's own view of the place, as it reported it rather than as the
@@ -1271,6 +1284,7 @@ async function writeUnderLock(
   const dates = await writeOwnLifetime(client, locked, row, params, lifetime, Boolean(stored?.seen));
   const heritage = await writeOwnHeritage(client, locked, row, params, options.heritage, held);
   await relistOwnMembership(client, locked, row);
+  await writeRuleReads(client, row.membership_id as number, params.ruleReads, params.admittedFor);
   const changeSet = withHeritageChanges(withDates(
     proposedBy(stored, computeChangeSet(before, incoming, withTypeClaim(row.curated_fields, stored?.type_claimed), held)), dates,
   ), heritage);

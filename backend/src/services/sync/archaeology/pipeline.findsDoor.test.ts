@@ -44,7 +44,6 @@ describe('the finds readership door (ADR-0164)', () => {
 
     const delphi = item(out, 'Q636928');
     expect(delphi?.admittedFor).toEqual({ qid: 'Q1230882', label: 'Charioteer of Delphi' });
-    expect(delphi?.findsAboveLine).toBe(1);
     expect(delphi?.treasures.find((t) => t.externalId === 'Q1230882')?.readIconic).toBe(true);
     expect(delphi?.admissionNote).toContain('read 61,204 times this year');
     expect(delphi?.admissionNote).toContain('the readership door\'s bar is 26,222');

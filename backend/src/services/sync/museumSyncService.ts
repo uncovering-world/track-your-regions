@@ -391,11 +391,6 @@ async function upsertMuseumExperience(
     wikidataQid: museum.qid,
     website: details.website,
     wikipediaUrl: details.articleUrl || null,
-    // Bookkeeping this run keeps about its own pass, so it goes past the gate
-    // and past a claim, and no card is ever raised about it
-    // (`SYNC_OWNED_METADATA_KEYS`, #571).
-    artworkCount: museum.artworks.length,
-    totalArtworkSitelinks: totalSitelinks,
     // The picture is served from Commons and taken by somebody, usually under a
     // licence that asks for them to be named. What goes here is what
     // this run fetched, or the row's own credit where the picture has not
@@ -403,7 +398,7 @@ async function upsertMuseumExperience(
     ...creditPatch(museum.qid, details.imageUrl),
     // The question a museum the readership door alone admitted puts to a
     // curator (ADR-0056), null where it asks none. The kind's own, kept on its
-    // membership beside the counts above (`kindFacts.ts`).
+    // membership (`kindFacts.ts`).
     admissionNote: museum.readershipNote ?? null,
   };
 
@@ -429,9 +424,11 @@ async function upsertMuseumExperience(
     imageUrl,
     itemPictures: details.itemPictures,
     metadata,
+    // Bookkeeping this run keeps about its own pass, kept with the membership
+    // past the gate, and no card is ever raised about it (`ruleReads.ts`, #571).
+    ruleReads: { artworkCount: museum.artworks.length, totalArtworkSitelinks: totalSitelinks },
     // The reason this membership exists, nameable: the most famous iconic work
-    // the museum holds. On the membership rather than in metadata since #822 —
-    // it is what the kind says about the place, not the place.
+    // the museum holds — what the kind says about the place, not the place.
     admittedFor: museum.admittedFor ?? null,
   }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes });
 
@@ -440,11 +437,6 @@ async function upsertMuseumExperience(
   let locations: ContentsDelta | undefined;
 
   if (!context.dryRun) {
-    // The must-see flag is not written here. Every museum admitted here holds a work above the
-    // iconic threshold, so the flag is a property of belonging to this source rather than a
-    // field the source proposes — and it is written where belonging is settled, after the run's
-    // restore step (`markIconic`, admission.ts), so a cancelled run never badges a row it did
-    // not re-admit (#760).
     // At the coordinate the record reports, chosen among the item's for this place (ADR-0204).
     const written = await upsertSingleLocation(
       experienceId, museum.qid, location?.lon ?? details.lon!, location?.lat ?? details.lat!,
@@ -532,10 +524,6 @@ export function museumSource(
     // different question from whether the place still exists, and is why both
     // lines stand together.
     recomputesMembership: true,
-    // And belonging is the badge: a museum is admitted for holding a work above
-    // the fame line, so every row this run admits carries is_iconic for that
-    // (ADR-0023) — written once admission is settled, not per museum (#760).
-    badgesAdmitted: true,
     // The one place the run's options reach the collection: everything else the
     // orchestrator threads for us, but the cache is a property of *this* run
     // rather than of the source.

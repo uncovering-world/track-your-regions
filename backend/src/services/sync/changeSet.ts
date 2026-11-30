@@ -212,17 +212,14 @@ export interface ChangeSetResult {
 /**
  * Metadata keys a run computes about its own pass, not facts about the object.
  *
- * The rule they name: *a field the import computes about its own run is not a
- * field a person is asked about.* `artworkCount` is how many works the pass just
- * placed in the venue, `totalArtworkSitelinks` the sum of those works' sitelink
- * counts — a fame measure the run records about the venue it just filled.
- * Nothing reads either one today: which museums are admitted and in what order
- * is decided inside the run, off live Wikidata (`museum/pipeline.ts`), never off
- * the stored copy. A sum over some 2500 works
- * moves whenever anybody anywhere adds a language link to any painting a museum
- * holds, so under a gated source every move became a held proposal: the Louvre's
- * card read `totalArtworkSitelinks: 2363 → 2365`, and the next run raised the
- * same card again, for essentially every museum, for ever (#571).
+ * The rule they name, stated by the maintainer on #570: **a person is asked
+ * only about what a reader can eventually see; what the import works out on
+ * the way there is not a question.** `sitelinksCount` is how many Wikipedia
+ * editions have an article about the item, which is what the import ranks by:
+ * it moves whenever anybody anywhere adds a language link, so under a gated
+ * source every move became a held proposal — the Louvre's card read a sum of
+ * its works' editions `2363 → 2365`, and the next run raised the same card
+ * again, for essentially every museum, for ever (#571).
  *
  * Held out of the diff on **both sides**: a run that moved nothing else is
  * `unchanged` and raises no card, and a run that also changed something real
@@ -236,60 +233,29 @@ export interface ChangeSetResult {
  * it.
  *
  * `experienceUpsert.ts` writes these keys past the gate for the same reason
- * the membership's `last_seen_at` goes past it, and the two halves have to agree. Ignored in the
- * diff but refused by the write would leave the counter frozen at whatever it
- * read when the gate went up — which is exactly what the Louvre's stored 2363
- * already was: a number the queue kept asking about and no run could land, so
- * the stored copy said one thing and every run since computed another. No
- * reader saw that, because no reader reads it; the first thing that does would
- * have.
+ * the membership's `last_seen_at` goes past it, and the two halves have to
+ * agree: ignored in the diff but refused by the write would leave the counter
+ * frozen at whatever it read when the gate went up. One level down the same
+ * rule is already SQL: the treasures upsert writes `sitelinks_count`
+ * unconditionally, "a measurement, not a judgement".
  *
- * One level down the same rule is already SQL: the treasures upsert writes
- * `sitelinks_count` unconditionally, "a measurement, not a judgement".
- *
- * The rule's general form, stated by the maintainer on #570: **a person is
- * asked only about what a reader can eventually see; what the import works out
- * on the way there is not a question.** Two more keys fall under it than #571
- * named. `sitelinksCount` on a landmark is the same measurement as the museums'
- * sum, one object up — how many Wikipedia editions have an article, which is
- * what the import ranks by, and a move in it would otherwise reach a curator's
- * card. `admittedFor` — "the reason the row exists", the work with the most
- * language links among the ones the pass placed, which no reader sees and
- * which the admission rule re-decides every pass — is not on the row at all:
- * it is what the kind says about the place, so it is written on the membership
- * (`admitted_for`, #822) and never enters metadata or this diff.
- * `wikidataClasses` and `wikidataArtwork` on a landmark are the
- * same shape one source over (#754): every class the public-art rule read,
- * and whether an artwork class answered it, kept so that Catalogue Checks can
- * ask what an admitted row is typed as; the rule re-reads them every run and
- * files its own refusal when they stop passing.
- *
- * The archaeology run adds three of the same shape (ADR-0058 decision 2), and
- * they are the run's working-out written down rather than facts about the
- * museum. `wikipediaCategories` is what English Wikipedia files the article
- * under, read because the class tree is silent about half the canon — the
- * British Museum is no `archaeological museum` to Wikidata and is
- * `Archaeological museums in London` to Wikipedia; editors re-file articles
- * constantly, and each re-filing would be a card asking a curator to approve a
- * category list nobody displays. `archaeologyNature` is what that reading
- * produced — `archaeological`, `department`, or `find` for a museum of no
- * nature held for a famous find no other kind shows (ADR-0103) — and
- * `admissionNote` the sentence the rule wrote for the curator screen — about a
- * museum it held for a person to decide, or (#895, ADR-0060 decision 2) about a site it admitted
- * on the map's word alone, with no class of a site on the item to vouch for
- * it. All three are re-derived from
- * live Wikidata and Wikipedia on every pass, so a stored copy is never what
- * decides anything — and a question a run answers again every time it runs is
- * not a question to put to a person.
+ * What a kind's rule read of the place — its classes, the categories it read,
+ * a museum's nature, the counts of a venue's works, the item it admitted the
+ * place for — is the same shape and is no key of the record at all: it is
+ * kept with the membership (`ruleReads.ts`, #2650) and never enters metadata
+ * or this diff. `admissionNote` is the sentence the rule wrote for the curator
+ * screen — about a museum it held for a person to decide, or (#895, ADR-0060
+ * decision 2) about a site it admitted on the map's word alone — re-derived on
+ * every pass, and a question a run answers again every time it runs is not a
+ * question to put to a person.
  */
 export const SYNC_OWNED_METADATA_KEYS = [
-  'artworkCount', 'totalArtworkSitelinks', 'sitelinksCount',
-  'wikidataClasses', 'wikidataArtwork',
+  'sitelinksCount',
   // The question a kind's run asks a curator about the place's admission:
   // Archaeology's rule, or a readership door on a place it alone admitted
   // (ADR-0056). On the kind's own membership (`kindFacts.ts`), so a place two
   // kinds hold carries both kinds' questions.
-  'archaeologyNature', 'admissionNote', 'wikipediaCategories',
+  'admissionNote',
   // What OpenStreetMap said about a site, and when (ADR-0059 decision 2). The
   // run's own reading, re-derived every pass and stamped with the date it was
   // read: a curator cannot be right about which object carried the tag, and a

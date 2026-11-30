@@ -102,6 +102,7 @@ function writtenRow(overrides: Record<string, unknown> = {}) {
     country_names: PARAMS.countryNames,
     image_url: PARAMS.imageUrl,
     metadata: PARAMS.metadata,
+    membership_id: 70,
     // Returned so an unchanged row with nothing held costs no further
     // statement; a test that omitted it would exercise the wrong branch.
     pending_change_sync_log_id: null,
@@ -701,7 +702,7 @@ describe('the keys a run computes about its own pass go past both guards', () =>
     // whether a new membership waits for a curator whatever the gate (#2648).
     expect(params).toHaveLength(38);
     expect(params.slice(31)).toEqual([[], null, false, null, PARAMS.name, FACTS, false]);
-    expect(sql).not.toContain("'artworkCount'");
+    expect(sql).not.toContain("'sitelinksCount'");
   });
 
   it('merges the run-owned slice over the arm that refuses everything else', async () => {
@@ -715,7 +716,7 @@ describe('the keys a run computes about its own pass go past both guards', () =>
     expect(arm).toMatch(/THEN COALESCE\(experiences\.metadata, '\{\}'::jsonb\) \|\|\s*COALESCE\(\(\s*SELECT jsonb_object_agg\(owned\.k/);
     // Read off EXCLUDED, not off the stored row: the point is the value this run
     // computed. And guarded by presence, or a source that sends neither key —
-    // every UNESCO and landmark row — would have `"artworkCount": null` merged
+    // every UNESCO row — would have `"sitelinksCount": null` merged
     // in, since jsonb_object_agg refuses a null key and accepts a null value.
     expect(arm).toContain('EXCLUDED.metadata -> owned.k');
     expect(arm).toContain('WHERE EXCLUDED.metadata ? owned.k');
@@ -734,19 +735,16 @@ describe('the membership the run writes beside the place', () => {
     // Found again by the id its source knows the place by (ADR-0084), which
     // the membership carries from the statement that creates it.
     expect(cte).toContain('ON CONFLICT (source_id, external_id) WHERE kind_id IS NOT NULL DO UPDATE SET');
-    expect(cte).toMatch(/source_id, external_id, type, admitted_for/);
+    expect(cte).toMatch(/source_id, external_id, type, tier,/);
     expect(cte).toContain('FROM ins');
   });
 
-  it('carries the work that qualified a museum, and nothing for a source with no such work', async () => {
-    await upsertExperienceRecord(
-      { ...PARAMS, admittedFor: { qid: 'Q12418', label: 'Mona Lisa' } }, { syncLogId: 42 },
-    );
-    expect(upsert()[1][17]).toBe(JSON.stringify({ qid: 'Q12418', label: 'Mona Lisa' }));
-    expect(membershipCteOf(upsert()[0])).toContain('$18::jsonb');
-    // The run's own bookkeeping, taken every run — never a question for a
-    // curator (#571), so never in metadata and never in the diff.
-    expect(membershipSetListOf(upsert()[0])).toMatch(/admitted_for = EXCLUDED\.admitted_for/);
+  it('writes the tier that admitted the place, and none for a kind with no tiers', async () => {
+    await upsertExperienceRecord({ ...PARAMS, tier: 'surroundings' }, { syncLogId: 42 });
+    expect(upsert()[1][17]).toBe('surroundings');
+    expect(membershipCteOf(upsert()[0])).toContain('$18::varchar');
+    // The run's own verdict, taken every run — never a question for a curator.
+    expect(membershipSetListOf(upsert()[0])).toMatch(/tier = EXCLUDED\.tier/);
 
     client.query.mockClear();
     await upsertExperienceRecord(PARAMS, { syncLogId: 42 });

@@ -193,9 +193,6 @@ function museum(overrides: Partial<CollectedArchaeologyMuseum> = {}): CollectedA
     natureWhy: 'category: Archaeological museums in London',
     admissionNote: null,
     treasures: [rosetta()],
-    // The Rosetta Stone is one find above the finds' line, which is what the
-    // badge reads (ADR-0045 decision 5).
-    findsAboveLine: 1,
     ...overrides,
   };
 }
@@ -751,21 +748,28 @@ describe('what the archaeology run writes', () => {
       countryNames: ['United Kingdom'],
       // Admitted for its own fame: no find carried it over the line.
       admittedFor: null,
+      tier: 'world',
+      // What the rule read, kept with the membership (`ruleReads.ts`): both
+      // halves of the nature rule, what English Wikipedia files the article
+      // under and the answer the rule read off it (ADR-0058 decision 2).
+      ruleReads: {
+        wikidataClasses: ['Q3329412', 'Q33506'],
+        wikipediaCategories: ['Archaeological museums in London'],
+        archaeologyNature: 'archaeological',
+        artworkCount: 1,
+        totalArtworkSitelinks: 90,
+      },
     });
     expect(params.metadata).toMatchObject({
       wikidataQid: BRITISH_MUSEUM,
-      wikidataClasses: ['Q3329412', 'Q33506'],
-      // Both halves of the nature rule: what English Wikipedia files the
-      // article under, and the answer the rule read off it (ADR-0058 decision 2).
-      wikipediaCategories: ['Archaeological museums in London'],
-      archaeologyNature: 'archaeological',
       admissionNote: null,
       sitelinksCount: 93,
-      artworkCount: 1,
-      totalArtworkSitelinks: 90,
       website: 'https://www.britishmuseum.org/',
       wikipediaUrl: 'https://en.wikipedia.org/wiki/British_Museum',
     });
+    for (const key of ['wikidataClasses', 'wikipediaCategories', 'archaeologyNature', 'artworkCount', 'totalArtworkSitelinks']) {
+      expect(params.metadata).not.toHaveProperty(key);
+    }
   });
 
   it('writes the site with the outline OpenStreetMap drew, and what OSM said about it', async () => {
@@ -787,6 +791,7 @@ describe('what the archaeology run writes', () => {
       // A site enters on its own fame and is admitted for nothing else
       // (ADR-0058 decision 4).
       admittedFor: null,
+      ruleReads: { wikidataClasses: ['Q839954'] },
     });
     // The reading kept whole and separable, the object, the tag and the door
     // beside the verdict, so what the run read off somebody else's map stays
@@ -794,7 +799,6 @@ describe('what the archaeology run writes', () => {
     expect(params.metadata.osm).toEqual({ ...site().osm, door: 'qlever' });
     expect(params.metadata).toMatchObject({
       wikidataQid: TROY,
-      wikidataClasses: ['Q839954'],
       sitelinksCount: 96,
       wikipediaUrl: 'https://en.wikipedia.org/wiki/Troy',
     });
@@ -803,7 +807,7 @@ describe('what the archaeology run writes', () => {
     expect(mockedWriter).not.toHaveBeenCalled();
   });
 
-  it('writes the tier of a site the surroundings tier admitted, and none for a world-tier site (ADR-0179)', async () => {
+  it('writes the tier of a site the surroundings tier admitted, and the world\'s for a world-tier site (ADR-0179)', async () => {
     wrote();
     const fetched = await afterFetch([site()]);
 
@@ -812,8 +816,9 @@ describe('what the archaeology run writes', () => {
     await fetched.processItem(site({ qid: 'Q1418543', label: 'Tipón', tier: 'surroundings' }), progress(), writing());
     await fetched.processItem(site(), progress(), writing());
 
-    expect(mockedUpsert.mock.calls[0][0].metadata.tier).toBe('surroundings');
-    // A world-tier row carries no tier: the reads default its absence to the world's.
+    expect(mockedUpsert.mock.calls[0][0].tier).toBe('surroundings');
+    // A world-tier row says so: the membership's tier is never left to a default.
+    expect(mockedUpsert.mock.calls[1][0].tier).toBe('world');
     expect(mockedUpsert.mock.calls[1][0].metadata).not.toHaveProperty('tier');
   });
 
@@ -847,7 +852,7 @@ describe('what the archaeology run writes', () => {
     // A department arrives held rather than refused, and the sentence the rule
     // wrote is the question a curator answers (ADR-0058 decision 2).
     expect(mockedUpsert.mock.calls[0][0].metadata.admissionNote).toBe(note);
-    expect(mockedUpsert.mock.calls[0][0].metadata.archaeologyNature).toBe('department');
+    expect(mockedUpsert.mock.calls[0][0].ruleReads.archaeologyNature).toBe('department');
   });
 
   it('names the find that admitted a museum below the line', async () => {
@@ -955,31 +960,5 @@ describe('what the archaeology run tells the orchestrator', () => {
     expect(config.recomputesMembership).toBe(true);
     expect(config.getItemName(museum())).toBe('British Museum');
     expect(config.getItemId(museum())).toBe(BRITISH_MUSEUM);
-  });
-
-  it('badges every site, for belonging to the kind at all', async () => {
-    const badges = (await configOf()).badgesAdmitted as (item: CollectedArchaeologyItem) => boolean;
-
-    // A site is admitted for being one of the world's archaeological sites,
-    // which is exactly what the badge says (ADR-0045 decision 5): Pompeii is
-    // badged for being Pompeii. The museum door's rule is the one below.
-    expect(badges(site())).toBe(true);
-  });
-
-  it('badges the museum that holds a famous find, and not the one admitted for what it is', async () => {
-    const badges = (await configOf()).badgesAdmitted;
-    expect(typeof badges).toBe('function');
-    const holdsOne = badges as (item: CollectedArchaeologyMuseum) => boolean;
-
-    // Belonging is not the badge for this kind, as it is for art museums: a
-    // museum enters for what it is and never for a find (ADR-0058 decision 2),
-    // so the badge marks the one that holds a masterpiece (ADR-0045 decision
-    // 5). The British Museum has the Rosetta Stone; the Bardo is in the
-    // catalogue on its own 35 articles, holding nothing above the finds' line,
-    // and stands in the kind in full standing without a badge.
-    expect(holdsOne(museum())).toBe(true);
-    expect(holdsOne(museum({
-      qid: BARDO, label: 'Bardo National Museum', treasures: [], findsAboveLine: 0,
-    }))).toBe(false);
   });
 });

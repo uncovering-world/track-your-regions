@@ -135,8 +135,7 @@ describe('an object a row holds that the rule refused', () => {
       experienceId: null,
       error: 'not a work of art by its classes: film (Q11424) — held by Louvre Museum',
     });
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, 42, 'success',
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'success',
       expect.objectContaining({ filtered: 1, errors: 0 }),
       undefined,
     );
@@ -160,8 +159,7 @@ describe('an object a row holds that the rule refused', () => {
     expect(named).toHaveLength(1);
     expect(named[0].error).toBe('17 sitelinks: below the line');
     expect(rows.filter((r) => r.externalId === 'Q900002')).toHaveLength(1);
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, 42, 'success',
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'success',
       expect.objectContaining({ filtered: 2 }),
       undefined,
     );

@@ -400,7 +400,7 @@ describe('a metadata key claimed per key', () => {
  * the upsert binds and the diff reads, so the two cannot disagree about a key.
  */
 describe('claimedMetadataKeys', () => {
-  const stored = { unescoUrl: 'https://whc.unesco.org/en/list/156', website: 'https://curator.example', artworkCount: 122, cleared: null };
+  const stored = { unescoUrl: 'https://whc.unesco.org/en/list/156', website: 'https://curator.example', sitelinksCount: 122, cleared: null };
 
   it('holds every claimed key the row holds', () => {
     expect(claimedMetadataKeys(['metadata.unescoUrl', 'metadata.website'], stored))
@@ -408,7 +408,7 @@ describe('claimedMetadataKeys', () => {
   });
 
   it('holds no key the run computes about its own pass', () => {
-    expect(claimedMetadataKeys(['metadata.artworkCount'], stored)).toEqual([]);
+    expect(claimedMetadataKeys(['metadata.sitelinksCount'], stored)).toEqual([]);
   });
 
   it('holds a key by its presence on the row, a cleared one included', () => {
@@ -573,36 +573,23 @@ describe('whom a place commemorates, which is a set of items (#2144)', () => {
 });
 
 describe('a metadata key the run computes about its own pass', () => {
-  // Run 64's Louvre card, as it stood: 122 works, and a sum over them that two
+  // The Louvre as a run writes it: the editions of its article, which two
   // language links somewhere in the world had just moved.
-  const museum = (totalArtworkSitelinks: number, extra: Record<string, unknown> = {}) => snapshot({
+  const museum = (sitelinksCount: number, extra: Record<string, unknown> = {}) => snapshot({
     name: 'Louvre Museum',
     metadata: {
       wikidataQid: 'Q19675',
       website: 'https://www.louvre.fr/zh-hans',
-      artworkCount: 122,
-      totalArtworkSitelinks,
+      sitelinksCount,
       ...extra,
     },
-  });
-
-  it('asks nobody about the classes the public-art rule read', () => {
-    // The rule re-reads every class each run and files its own refusal if the
-    // row stops passing; what Wikidata types a monument is the run's note to
-    // itself and to Catalogue Checks, not a field a curator decides.
-    const before = snapshot({ metadata: { wikidataQid: 'Q337179', wikidataClasses: ['Q4989906'], wikidataArtwork: false } });
-    const after = snapshot({ metadata: { wikidataQid: 'Q337179', wikidataClasses: ['Q4989906', 'Q893745'], wikidataArtwork: true } });
-    const result = computeChangeSet(before, after, [], HELD);
-
-    expect(result.changedFields).toEqual([]);
-    expect(result.heldFields).toEqual([]);
   });
 
   it('is not a change, so a run that moved only the counters raises no card', () => {
     const result = computeChangeSet(museum(2363), museum(2365), [], HELD);
 
     // The whole point of #571: a card in the review queue saying
-    // `totalArtworkSitelinks: 2363 → 2365`, and the same card again next run.
+    // `2363 → 2365`, and the same card again next run.
     expect(result.changedFields).toEqual([]);
     expect(result.heldFields).toEqual([]);
     expect(result.changeType).toBe('unchanged');
@@ -622,8 +609,7 @@ describe('a metadata key the run computes about its own pass', () => {
     expect(result.heldFields[0].new).toBe('https://www.louvre.fr/en');
     const named = [...result.heldFields, ...result.changedFields, ...result.curatedConflicts]
       .map(f => f.field);
-    expect(named).not.toContain('metadata.artworkCount');
-    expect(named).not.toContain('metadata.totalArtworkSitelinks');
+    expect(named).not.toContain('metadata.sitelinksCount');
   });
 
   it('asks nobody about what OpenStreetMap said at a site, or when it was read', () => {
@@ -669,13 +655,15 @@ describe('a metadata key the run computes about its own pass', () => {
     expect(SYNC_OWNED_METADATA_KEYS).toContain('unesco');
   });
 
-  it('never meets the work that did the qualifying, which is the membership\'s', () => {
-    // `admittedFor` is written on the place's membership (`admitted_for`,
-    // #822) and enters neither the row's metadata nor this diff — so it is not
-    // in the run-owned list either (#570), and a run that put it into metadata would be proposing
-    // it to a curator, which is the question this list exists to keep from
-    // being asked.
-    expect(SYNC_OWNED_METADATA_KEYS).not.toContain('admittedFor');
+  it('never meets what the rule read or the work that did the qualifying, which are the membership\'s', () => {
+    // Kept with the place's membership (`ruleReads.ts`, #2650), they enter
+    // neither the row's metadata nor this diff — so they are not in the
+    // run-owned list either (#570), and a run that put them into metadata would
+    // be proposing them to a curator, which is the question this list exists
+    // to keep from being asked.
+    for (const key of ['admittedFor', 'wikidataClasses', 'wikipediaCategories', 'artworkCount', 'tier']) {
+      expect(SYNC_OWNED_METADATA_KEYS).not.toContain(key);
+    }
   });
 
   it('applies the same rule to a landmark\'s language-edition count', () => {
@@ -699,7 +687,7 @@ describe('a metadata key the run computes about its own pass', () => {
     // here would offer a curator "accept source" over a value the same
     // statement had already written.
     const result = computeChangeSet(
-      museum(2363), museum(2365), ['metadata.totalArtworkSitelinks'], HELD);
+      museum(2363), museum(2365), ['metadata.sitelinksCount'], HELD);
 
     expect(result.curatedConflicts).toEqual([]);
     expect(result.changeType).toBe('unchanged');

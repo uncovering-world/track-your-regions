@@ -302,16 +302,6 @@ export function archaeologySource(
     // list, so absence from the admitted set is this source's own decision and
     // belongs on the admission axis (ADR-0024).
     recomputesMembership: true,
-    // Belonging is the badge for a site, and a find is the badge for a museum
-    // (ADR-0045 decision 5, the world tier). A site is admitted for being one
-    // of the world's archaeological sites, which is exactly what the badge
-    // says; a museum is here for what it is, and wears the badge only for
-    // holding a find the world knows (ADR-0058 decision 2). The British Museum
-    // is badged for the Rosetta Stone, Pompeii for being Pompeii, and the Bardo
-    // stands in the kind in full standing without one. A surroundings-tier arrival
-    // carries none (ADR-0048). Written once admission is settled, not per item
-    // (#760).
-    badgesAdmitted: (item) => (item.type === 'site' ? item.tier !== 'surroundings' : item.findsAboveLine > 0),
     // The one place the run's options reach the collection: the cache is a
     // property of *this* run rather than of the source.
     fetchItems: (progress) => fetchArchaeologyItems(progress, gather, options.refreshCache === true),

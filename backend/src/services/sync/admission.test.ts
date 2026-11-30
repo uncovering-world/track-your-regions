@@ -20,12 +20,9 @@ import {
   admissionSweepSkipReason,
   admittedExternalIds,
   countAdmitted,
-  iconicPinnedSql,
-  markIconic,
   markNotAdmitted,
   markRefused,
   restoreAdmission,
-  unmarkIconic,
   ADMISSION_SWEEP_MIN_SHARE,
   type AdmissionSweepInput,
 } from './admission.js';
@@ -144,21 +141,6 @@ describe('markRefused', () => {
     expect(lastSql()).toContain('e.is_manual = FALSE');
   });
 
-  it('drops the must-see flag along with the admission', async () => {
-    await markRefused(2, [{ externalId: 'Q6373', reason: 'why' }], false);
-
-    // Invisible while the row is hidden, and wrong the moment a curator puts it
-    // back: a highlight for a work the row no longer holds.
-    expect(lastSql()).toContain('is_iconic = CASE');
-  });
-
-  it('leaves the must-see flag alone when a curator pinned that one', async () => {
-    await markRefused(2, [{ externalId: 'Q6373', reason: 'why' }], false);
-
-    // Its own pin, honoured separately from admission's.
-    expect(lastSql()).toContain(iconicPinnedSql('m'));
-  });
-
   it('writes nothing in a dry run, but reports what it would have written', async () => {
     mockedQuery.mockResolvedValue({ rows: [{ id: 7, external_id: 'Q6373', name: 'British Museum' }] });
 
@@ -201,7 +183,7 @@ describe('countAdmitted over the tiers a run read (#2178)', () => {
   it('leaves a spared tier out of the sweep floor\'s denominator', async () => {
     mockedQuery.mockResolvedValue({ rows: [{ count: 3 }] });
     await countAdmitted(4, 'surroundings');
-    expect(lastSql()).toContain("coalesce(m.facts->>'tier', 'world') <> 'surroundings'");
+    expect(lastSql()).toContain("m.tier IS DISTINCT FROM 'surroundings'");
     await countAdmitted(4);
     expect(lastSql()).not.toContain("<> 'surroundings'");
   });
@@ -240,17 +222,11 @@ describe('markNotAdmitted', () => {
   it('leaves a tier the run did not read as it is (#2178)', async () => {
     // The surroundings tier switched off, or a run on the live service: its admitted rows are not refused.
     await markNotAdmitted(4, ['Q12512'], 'reason', false, 'surroundings');
-    expect(lastSql()).toContain("coalesce(m.facts->>'tier', 'world') <> 'surroundings'");
+    expect(lastSql()).toContain("m.tier IS DISTINCT FROM 'surroundings'");
     expect(lastParams()).toEqual([4, ['Q12512'], 'reason']);
     // And sweeps every admitted row otherwise.
     await markNotAdmitted(4, ['Q12512'], 'reason', false);
     expect(lastSql()).not.toContain("<> 'surroundings'");
-  });
-
-  it('drops the must-see flag on a swept row too', async () => {
-    await markNotAdmitted(2, ['Q19675'], 'reason', false);
-
-    expect(lastSql()).toContain('is_iconic = CASE');
   });
 
   it('writes nothing in a dry run', async () => {
@@ -258,89 +234,6 @@ describe('markNotAdmitted', () => {
 
     expect(lastSql()).toContain('SELECT');
     expect(lastSql()).not.toContain('UPDATE');
-  });
-});
-
-describe('markIconic', () => {
-  it('writes nothing for an empty admitted set, and nothing in a preview', async () => {
-    expect(await markIconic(2, [], false)).toEqual([]);
-    expect(await markIconic(2, ['Q19675'], true)).toEqual([]);
-
-    expect(mockedQuery).not.toHaveBeenCalled();
-  });
-
-  it('badges the rows this run admits, and only those not already badged', async () => {
-    mockedQuery.mockResolvedValue({ rows: [{ id: 6184, external_id: 'Q19675', name: 'Louvre Museum' }] });
-
-    const badged = await markIconic(2, ['Q19675', 'Q160236'], false);
-
-    expect(lastSql()).toContain('UPDATE source_records m SET is_iconic = true');
-    expect(lastSql()).toContain('m.external_id = ANY($2::text[])');
-    expect(lastSql()).toContain('AND NOT m.is_iconic');
-    expect(lastParams()).toEqual([2, ['Q19675', 'Q160236']]);
-    expect(badged).toEqual([{ id: 6184, externalId: 'Q19675', name: 'Louvre Museum' }]);
-  });
-
-  it('leaves a flag a curator pinned alone, through the same guard as the writes that clear it', async () => {
-    await markIconic(2, ['Q19675'], false);
-
-    expect(lastSql()).toContain(`AND NOT ${iconicPinnedSql('m')}`);
-  });
-
-  it('asks admission as it stands after the restore step, and nothing subtler', async () => {
-    // Written after `restoreAdmission`, so `admission = 'admitted'` is a settled
-    // answer: a refusal nobody confirmed that this run selected again has been
-    // lifted by now, and one a curator confirmed has not -- the collector
-    // consults admission nowhere, so a later run can select such a museum, and
-    // the per-item write this replaces badged it (#760). A run that stops
-    // before that step writes no badge at all.
-    await markIconic(2, ['Q19675'], false);
-
-    expect(lastSql()).toContain("AND m.admission = 'admitted'");
-  });
-
-  it('honours the pin restoreAdmission honours, through the one spelling of it', async () => {
-    await restoreAdmission(2, ['Q55685908'], false);
-
-    expect(lastSql()).toContain(`NOT ${admissionPinnedSql('m')}`);
-  });
-});
-
-describe('unmarkIconic', () => {
-  it('writes nothing in a preview', async () => {
-    expect(await unmarkIconic(5, ['Q636928'], true)).toEqual([]);
-
-    expect(mockedQuery).not.toHaveBeenCalled();
-  });
-
-  it('clears the badge on every admitted row the run did not badge', async () => {
-    // An empty keep list is a real answer and not an empty write, which is why
-    // this one does not return early the way `markIconic` does: a run that
-    // badges nobody has to take the badge off everybody it admits.
-    mockedQuery.mockResolvedValue({
-      rows: [{ id: 7301, external_id: 'Q636928', name: 'Delphi Archaeological Museum' }],
-    });
-
-    const cleared = await unmarkIconic(5, ['Q6373'], false);
-
-    expect(lastSql()).toContain('UPDATE source_records m SET is_iconic = false');
-    expect(lastSql()).toContain('AND NOT (m.external_id = ANY($2::text[]))');
-    expect(lastSql()).toContain("AND m.admission = 'admitted'");
-    expect(lastSql()).toContain('AND m.is_iconic');
-    expect(lastParams()).toEqual([5, ['Q6373']]);
-    expect(cleared).toEqual([
-      { id: 7301, externalId: 'Q636928', name: 'Delphi Archaeological Museum' },
-    ]);
-  });
-
-  it('leaves a flag a curator pinned alone, through the same guard the adds use', async () => {
-    // The badge's own pin and not admission's: a curator who called this
-    // must-see goes on saying so, and a pin on `admission` answers a different
-    // question.
-    await unmarkIconic(5, ['Q6373'], false);
-
-    expect(lastSql()).toContain(`AND NOT ${iconicPinnedSql('m')}`);
-    expect(lastSql()).not.toContain(admissionPinnedSql('m'));
   });
 });
 
@@ -376,8 +269,10 @@ describe('admittedExternalIds', () => {
 
     await admittedExternalIds(4, undefined, 'world');
 
-    // A world row carries no tier fact; a surroundings one carries 'surroundings'.
-    expect(lastSql()).toContain("coalesce(m.facts->>'tier', 'world') = $3");
+    // The membership's typed tier: world or surroundings on a kind with tiers,
+    // and a curator's membership no run has judged yet counted as world, as
+    // the sweep's floor counts it.
+    expect(lastSql()).toContain("COALESCE(m.tier, 'world') = $3");
     expect(mockedQuery.mock.calls[0][1]).toEqual([4, null, 'world']);
   });
 

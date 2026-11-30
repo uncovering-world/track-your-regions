@@ -49,8 +49,6 @@ vi.mock('./admission.js', () => ({
   markRefused: vi.fn().mockResolvedValue([]),
   filePutBackTypes: vi.fn().mockResolvedValue([]),
   restoreAdmission: vi.fn().mockResolvedValue([]),
-  markIconic: vi.fn().mockResolvedValue([]),
-  unmarkIconic: vi.fn().mockResolvedValue([]),
   markNotAdmitted: vi.fn().mockResolvedValue([]),
 }));
 
@@ -65,7 +63,7 @@ import { orchestrateSync } from './syncOrchestrator.js';
 import { updateSyncLog } from './syncUtils.js';
 import { recordSyncChanges } from './changeRecorder.js';
 import {
-  TEST_SOURCE_ID, processed, HELD_FIELD, heldRun, makeConfig, resetOrchestratorMocks,
+  processed, HELD_FIELD, heldRun, makeConfig, resetOrchestratorMocks,
   restoreOrchestratorTimers,
 } from './syncOrchestrator.fixtures.js';
 
@@ -81,8 +79,7 @@ describe('orchestrateSync changeset recording', () => {
     // `total_updated` counts rows that actually changed, and the hold wrote
     // nothing — a run reporting two updates over two rows it did not touch is
     // the report saying the opposite of what the catalogue holds (#519).
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, 42, 'success',
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'success',
       expect.objectContaining({ updated: 0, unchanged: 2 }),
       undefined,
     );
@@ -95,8 +92,7 @@ describe('orchestrateSync changeset recording', () => {
 
     // That counter means "a person had claimed this field". Nobody has looked at
     // a held one, which is the whole difference the two words carry.
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, 42, 'success',
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'success',
       expect.objectContaining({ curatedConflicts: 0 }),
       undefined,
     );
@@ -112,8 +108,7 @@ describe('orchestrateSync changeset recording', () => {
     // nothing. Held stays inside `unchanged` — nothing about the row moved, and
     // that counter's meaning is already fixed — and is counted again here, per
     // row, where `curatedConflicts` counts per claimed field.
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, 42, 'success',
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'success',
       expect.objectContaining({ held: 2, unchanged: 2, updated: 0 }),
       undefined,
     );
@@ -133,8 +128,7 @@ describe('orchestrateSync changeset recording', () => {
 
     await orchestrateSync(config, 1);
 
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, 42, 'success',
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'success',
       expect.objectContaining({ held: 2, updated: 2, unchanged: 0 }),
       undefined,
     );
@@ -155,8 +149,7 @@ describe('orchestrateSync changeset recording', () => {
     // A claim has had its answer — the curator's value won on purpose — so
     // nothing is waiting, and a count of the decisions the run left open must
     // not include it.
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, 42, 'success',
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'success',
       expect.objectContaining({ held: 0, curatedConflicts: 2, unchanged: 2 }),
       undefined,
     );
@@ -177,8 +170,7 @@ describe('orchestrateSync changeset recording', () => {
     // An arrival under a gate lands unread rather than refused: `created`
     // already reports it and the queue raises an `arrival` card for it.
     // Counting it here too would report the run's news twice.
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, 42, 'success',
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'success',
       expect.objectContaining({ created: 2, held: 0 }),
       undefined,
     );
@@ -216,8 +208,7 @@ describe('orchestrateSync changeset recording', () => {
     // rows they recorded, so the number and the rows have to be one decision:
     // the increment and the row's word come from the same predicate.
     expect(heldRows).toBe(2);
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, 42, 'success',
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'success',
       expect.objectContaining({ held: heldRows, unchanged: 4, created: 1, updated: 1 }),
       undefined,
     );
@@ -235,8 +226,7 @@ describe('orchestrateSync changeset recording', () => {
 
     // The failure path writes its own stats, and a proposal the run held before
     // it stopped is still waiting on somebody.
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, 42, 'cancelled',
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'cancelled',
       expect.objectContaining({ held: 1, unchanged: 1 }),
       expect.anything(),
     );
@@ -350,8 +340,7 @@ describe('orchestrateSync changeset recording', () => {
     // proposal sits at. And the row files as `held` rather than `contents`,
     // because the held half is the one nobody has answered, and the admin
     // report's `?type=held` filter is where a curator would look for it.
-    expect(updateSyncLog).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, 42, 'success',
+    expect(updateSyncLog).toHaveBeenCalledWith(42, 'success',
       expect.objectContaining({ held: 1, unchanged: 2, updated: 0 }),
       undefined,
     );

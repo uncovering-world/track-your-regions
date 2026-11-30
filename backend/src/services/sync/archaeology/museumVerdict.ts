@@ -59,21 +59,6 @@ export interface CollectedArchaeologyMuseum {
   admissionNote: string | null;
   /** What it holds that the world knows, with where each was dug up. */
   treasures: ProcessedContent[];
-  /**
-   * How many of those finds are at or above the finds' **enter** line, kept
-   * rather than left to be worked out again from `treasures` and a line this
-   * item does not carry.
-   *
-   * It is what says whether the museum holds a masterpiece, and the badge is
-   * the masterpiece (ADR-0045 decision 5): the run badges a museum with one and
-   * leaves the Bardo, in the catalogue on its own 35 articles, in the kind
-   * without a badge. Not `treasures.length`: a museum arrives with everything
-   * it holds, however famous. And not the count the *verdict* was taken on,
-   * which forgives a slip to the stay line so an admitted museum does not fall
-   * out — the badge grants nothing for a slip, because the same enter line
-   * decides each find's own flag where the treasures are written (`judgeOne`).
-   */
-  findsAboveLine: number;
   /** The most famous find it holds, where a find is what carried it over the line. */
   admittedFor?: { qid: string; label: string };
 }
@@ -182,12 +167,11 @@ function itemOf(input: {
   nature: AdmittedNature;
   note: string | null;
   finds: PoolWork[];
-  findsAboveLine: number;
   admittedFor: PoolWork | undefined;
   findFacts: Map<string, FindFacts>;
   findsDoor: ReadershipDoor | null;
 }): CollectedArchaeologyMuseum {
-  const { qid, row, at, facts, nature, note, finds, findsAboveLine, admittedFor, findFacts, findsDoor } = input;
+  const { qid, row, at, facts, nature, note, finds, admittedFor, findFacts, findsDoor } = input;
   return {
     qid,
     label: row.label,
@@ -207,7 +191,6 @@ function itemOf(input: {
     natureWhy: nature.why,
     admissionNote: note,
     treasures: finds.map((find) => treasureOf(find, findFacts, findsDoor)),
-    findsAboveLine,
     admittedFor: admittedFor ? { qid: admittedFor.qid, label: admittedFor.label } : undefined,
   };
 }
@@ -263,39 +246,21 @@ function judgeOne(
   // Everything the finds place here is listed and written as this museum's
   // treasures, as the art import lists `heldBy` whatever `selectTier1` did with
   // it: a group of sculptures split between Athens and London is worth seeing in
-  // both rooms. The three counts come off `credited` instead — the door's
-  // `famous`, the badge's `aboveEnter`, and the `admittedFor` a museum below the
-  // place line is carried in by — because a find claimed by more venues than the
-  // cap allows admits none of them through `findJudged`, and a museum that
-  // arrived by its class or its category must not be admitted and badged for the
-  // very find the same run says admits nobody.
+  // both rooms. The counts come off `credited` instead — the door's `famous` and
+  // the `admittedFor` a museum below the place line is carried in by — because a
+  // find claimed by more venues than the cap allows admits none of them through
+  // `findJudged`, and a museum that arrived by its class or its category must not
+  // be admitted for the very find the same run says admits nobody.
   const finds = ctx.held.get(qid) ?? [];
   const credited = ctx.credited.get(qid) ?? [];
   // The find door is hysteretic too: a museum the source already admits keeps
   // its find while the find is above the finds' *stay* line, so Delphi does not
   // fall out the first time the Charioteer slips from 18 articles to 17.
   const above = ctx.admitted.has(qid) ? ctx.findLine.staySitelinks : ctx.findLine.enterSitelinks;
-  // A find its readers carry under the line counts as one at it, for the door
-  // and for the badge alike, as the treasure writer badges it (ADR-0164).
+  // A find its readers carry under the line counts as one at it, as the
+  // treasure writer badges it (ADR-0164).
   const read = (find: PoolWork) => !!ctx.findsDoor?.opened.has(find.qid);
   const famous = credited.filter((find) => find.sitelinks >= above || read(find));
-  // And the badge counts at the *enter* line, hysteresis or none. Two
-  // questions, two numbers: whether the museum stays is the door's, and it
-  // forgives a slip; whether it wears the must-see badge is the masterpiece's,
-  // and the same enter line decides the find's own flag in the treasure writer.
-  // Counted hysteretically, an admitted museum would be badged for a find at 16
-  // that the writer leaves unbadged — a museum marked must-see for a work shown
-  // without the mark, which ADR-0045 decision 5 and ADR-0023 decision 2 forbid
-  // between them.
-  //
-  // The band the other way is accepted as under-badging: a find that slips from
-  // 18 to 16 keeps its own flag (the writer's stay line holds it) while the
-  // museum stops counting it, so the museum can stand unbadged beside a badged
-  // find. That way round misses a badge; the other claims one the catalogue
-  // cannot show.
-  const aboveEnter = credited.filter(
-    (find) => find.sitelinks >= ctx.findLine.enterSitelinks || read(find),
-  ).length;
 
   // What a museum of no nature would be held for: the famous finds no other
   // kind shows a reader (ADR-0103).
@@ -329,11 +294,6 @@ function judgeOne(
       nature: admittedNature,
       note,
       finds,
-      // The badge's count, not the door's: the verdict above was taken on the
-      // hysteretic one, and this is the one the treasure writer will read of
-      // each find (ADR-0045 decision 5). Carried rather than worked out again
-      // from the treasures, which arrive without a line to measure against.
-      findsAboveLine: aboveEnter,
       // A find is what got it in only where the museum's own fame did not
       // (ADR-0058 decision 2), and then the card names the most famous of them.
       //

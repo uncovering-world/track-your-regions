@@ -181,20 +181,11 @@ async function processMuseum(
 ): Promise<ProcessItemResult> {
   const metadata = {
     wikidataQid: item.qid,
-    // Every class the rule read, what English Wikipedia files the article
-    // under, the nature those two answered with, and the question a held row
-    // asks: the run's own notes about its pass, so they go past the gate and
-    // past a claim and no card is ever raised about them
-    // (`SYNC_OWNED_METADATA_KEYS`, #571). Wikipedia's editors re-file articles
-    // constantly, and a curator asked to approve each re-filing would be
-    // answering for the rule rather than about the museum.
-    wikidataClasses: item.classes,
-    wikipediaCategories: item.categories,
-    archaeologyNature: item.nature,
+    // The question a held row asks: the run's own note about its pass, so it
+    // goes past the gate and past a claim and no card is ever raised about it
+    // (`SYNC_OWNED_METADATA_KEYS`, #571).
     admissionNote: item.admissionNote,
     sitelinksCount: item.sitelinks,
-    artworkCount: item.treasures.length,
-    totalArtworkSitelinks: item.treasures.reduce((sum, t) => sum + t.sitelinksCount, 0),
     website: item.website,
     wikipediaUrl: item.articleUrl || null,
     // The picture comes from Commons and was taken by somebody, usually under a
@@ -220,6 +211,20 @@ async function processMuseum(
     imageUrl: item.imageUrl,
     itemPictures: item.itemPictures,
     metadata,
+    // Every class the rule read, what English Wikipedia files the article
+    // under, the nature those two answered with and the works the pass placed:
+    // the run's reading, kept with the membership (`ruleReads.ts`). Wikipedia's
+    // editors re-file articles constantly, and a curator asked to approve each
+    // re-filing would be answering for the rule rather than about the museum.
+    ruleReads: {
+      wikidataClasses: item.classes,
+      wikipediaCategories: item.categories,
+      archaeologyNature: item.nature,
+      artworkCount: item.treasures.length,
+      totalArtworkSitelinks: item.treasures.reduce((sum, t) => sum + t.sitelinksCount, 0),
+    },
+    // A museum is judged by the world tier's rule alone (ADR-0058).
+    tier: 'world',
     // The reason this membership exists, nameable: the most famous find the
     // museum holds, where a find is what carried it over the line. A museum
     // known in its own right is admitted for its own fame and names nothing.
@@ -232,12 +237,6 @@ async function processMuseum(
   let treasures: ContentsDelta | undefined;
 
   if (!context.dryRun) {
-    // The must-see flag is not written here. It is a property of the find the
-    // museum holds rather than a field the source proposes — the collector
-    // counted them (`findsAboveLine`) and the orchestrator asks that count once
-    // admission is settled, after the run's restore step (`markIconic`,
-    // admission.ts), so a cancelled run never badges a row it did not re-admit
-    // (#760).
     // At the coordinate the record reports, chosen among the item's for this place (ADR-0204).
     const written = await upsertSingleLocation(
       experienceId, item.qid, location?.lon ?? item.lon, location?.lat ?? item.lat,
@@ -307,7 +306,6 @@ async function processSite(
 ): Promise<ProcessItemResult> {
   const metadata = {
     wikidataQid: item.qid,
-    wikidataClasses: item.classes,
     sitelinksCount: item.sitelinks,
     website: item.website,
     wikipediaUrl: item.articleUrl || null,
@@ -319,9 +317,6 @@ async function processSite(
     // kind's membership, written whole every pass (`kindFacts.ts`), so a note
     // leaves a site whose item has since gained a class.
     admissionNote: item.admissionNote ?? null,
-    // The tier that admitted it, on a surroundings-tier row only: every tier
-    // read defaults a row without it to the world's (ADR-0171, ADR-0179).
-    ...(item.tier ? { tier: item.tier } : {}),
     ...creditPatch(item.qid, item.imageUrl),
   };
 
@@ -347,6 +342,10 @@ async function processSite(
     // The site door reads extents, so a site whose outline OSM no longer has
     // loses the one this source drew (ADR-0146, #1968).
     readsExtents: true,
+    // The classes the rule read, kept with the membership (`ruleReads.ts`).
+    ruleReads: { wikidataClasses: item.classes },
+    // The tier that admitted it (ADR-0171, ADR-0179).
+    tier: item.tier ?? 'world',
     // A site enters on its own fame and is admitted for nothing else
     // (ADR-0058 decision 4).
     admittedFor: null,

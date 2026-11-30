@@ -312,11 +312,8 @@ async function upsertLandmarkExperience(
 
   const metadata = {
     wikidataQid: landmark.qid,
-    // Every class the rule read, and whether an artwork class answered it, for
-    // the check that asks what an admitted row is typed as, and the monument's
-    // year and makers: the kind's own, on its membership (`kindFacts.ts`).
-    wikidataClasses: landmark.classes,
-    wikidataArtwork: landmark.artwork,
+    // The monument's year and makers: the kind's own, on its membership
+    // (`kindFacts.ts`).
     creators: landmark.creators,
     year: landmark.year,
     sitelinksCount: landmark.sitelinks,
@@ -330,12 +327,6 @@ async function upsertLandmarkExperience(
     // are written whole every pass (`kindFacts.ts`), so a note the door no
     // longer asks leaves with the pass that stops sending it.
     ...(landmark.readershipNote ? { admissionNote: landmark.readershipNote } : {}),
-    // The monuments categories that named a place no class of the kind does
-    // (#2171): what the entrance keeps it in place by on a run that cannot
-    // read them (`heldByCategory`).
-    ...(landmark.wikipediaCategories ? { wikipediaCategories: landmark.wikipediaCategories } : {}),
-    // The tier that admitted it, where it is not the world's (ADR-0171).
-    ...(landmark.tier ? { tier: landmark.tier } : {}),
     ...readingFields(landmark),
     // `creator` is who made the sculpture; this is who photographed it. Two
     // different people, and only one of them has ever been named on the card.
@@ -377,6 +368,18 @@ async function upsertLandmarkExperience(
     castPoints: casts !== null,
     countryCodes: [],
     countryNames,
+    // Every class the rule read, and whether an artwork class answered it, for
+    // the check that asks what an admitted row is typed as, and the monuments
+    // categories that named a place no class of the kind does (#2171): what
+    // the entrance keeps it in place by on a run that cannot read them
+    // (`heldByCategory`). Kept with the membership (`ruleReads.ts`).
+    ruleReads: {
+      wikidataClasses: landmark.classes,
+      answeredArtwork: landmark.artwork,
+      ...(landmark.wikipediaCategories ? { wikipediaCategories: landmark.wikipediaCategories } : {}),
+    },
+    // The tier that admitted it (ADR-0171).
+    tier: landmark.tier ?? 'world',
     imageUrl,
     itemPictures: landmark.itemPictures,
     metadata,
@@ -539,11 +542,6 @@ export function placeSource(
     // fetching a published list, so absence from the admitted set is this
     // source's own decision and belongs on the admission axis (ADR-0024).
     recomputesMembership: true,
-    // Belonging is the badge: the world tier is what clears the world bars, and
-    // every row this run admits by it carries is_iconic for that (ADR-0045
-    // decision 5) — written once admission is settled, not per landmark (#760).
-    // A row the surroundings tier admits carries none (ADR-0048 decision 3).
-    badgesAdmitted: (item) => item.tier !== 'surroundings',
     // Nothing appends to the orchestrator's error list any more: a collection
     // that fails throws, and fails the run.
     fetchItems: (progress) => fetchLandmarkItems(sourceId, classifier, credits, gather, progress),

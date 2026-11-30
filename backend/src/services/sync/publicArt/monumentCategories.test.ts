@@ -18,10 +18,11 @@ const mocks = vi.hoisted(() => ({
   structureCategoriesOfItems: vi.fn(),
   fetchClassObjects: vi.fn(),
   fetchRootsOfClasses: vi.fn(),
-  admittedWithFact: vi.fn(),
+  admittedCategories: vi.fn(),
   heldByOtherSources: vi.fn(),
 }));
-vi.mock('../admission.js', () => ({ admittedWithFact: mocks.admittedWithFact, heldByOtherSources: mocks.heldByOtherSources }));
+vi.mock('../admission.js', () => ({ heldByOtherSources: mocks.heldByOtherSources }));
+vi.mock('../ruleReads.js', () => ({ admittedCategories: mocks.admittedCategories }));
 vi.mock('../../dumps/wikipedia/structureTables.js', () => ({ latestStructure: mocks.latestStructure }));
 vi.mock('../wikipediaStructure.js', () => ({
   structureItemsInCategories: mocks.structureItemsInCategories,
@@ -46,7 +47,7 @@ const SOUTH_DAKOTA = ['Monuments and memorials in South Dakota'];
 beforeEach(() => {
   vi.clearAllMocks();
   vi.spyOn(console, 'log').mockImplementation(() => {});
-  mocks.admittedWithFact.mockResolvedValue(new Map());
+  mocks.admittedCategories.mockResolvedValue(new Map());
   mocks.heldByOtherSources.mockResolvedValue(new Set());
 });
 
@@ -72,7 +73,7 @@ describe('the monuments-category entrance (#2171)', () => {
     expect(await enterMonumentCategories()).toEqual(['Q83497']);
     expect(mocks.heldByOtherSources).toHaveBeenCalledWith(6, ['Q83497', 'Q129143', 'Q25225']);
     // A place Monuments & memorials itself holds by the categories is named whatever other kind holds it too.
-    mocks.admittedWithFact.mockResolvedValue(new Map([['Q129143', ['Monuments and memorials in London']]]));
+    mocks.admittedCategories.mockResolvedValue(new Map([['Q129143', ['Monuments and memorials in London']]]));
     expect((await enterMonumentCategories()).sort()).toEqual(['Q129143', 'Q83497']);
   });
 
@@ -85,14 +86,14 @@ describe('the monuments-category entrance (#2171)', () => {
 
   it('names every place the source holds by the categories, whether or not the copy files it now (ADR-0175 decision 6)', async () => {
     // Mount Rushmore, published by a curator through the entrance; Patuxai, filed now.
-    mocks.admittedWithFact.mockResolvedValue(new Map<string, unknown>([['Q83497', SOUTH_DAKOTA], ['Q2171009', []], ['Q2171010', 'not a list']]));
+    mocks.admittedCategories.mockResolvedValue(new Map([['Q83497', SOUTH_DAKOTA]]));
     mocks.latestStructure.mockResolvedValue(null);
     expect(await enterMonumentCategories()).toEqual(['Q83497']);
     mocks.latestStructure.mockResolvedValue({ dumpDate: '2026-10-01' });
     mocks.structureItemsInCategories.mockResolvedValue(['Q1442518']);
     expect(await enterMonumentCategories()).toEqual(['Q1442518', 'Q83497']);
-    // Monuments & memorials' own rows, by the fact the run writes beside its note.
-    expect(mocks.admittedWithFact).toHaveBeenCalledWith(6, 'wikipediaCategories');
+    // Monuments & memorials' own rows, by the categories its rule read (`record_rule_reads`).
+    expect(mocks.admittedCategories).toHaveBeenCalledWith(6);
     expect([...await heldByCategory()]).toEqual([['Q83497', SOUTH_DAKOTA]]);
   });
 });
@@ -118,7 +119,7 @@ describe('what the verdict reads of the category\'s candidates (#2171)', () => {
   });
 
   it('keeps a held place\'s last-read categories where the copy files it no more, or is not built', async () => {
-    mocks.admittedWithFact.mockResolvedValue(new Map([['Q83497', SOUTH_DAKOTA], ['Q1442518', ['Monuments and memorials in Vientiane']]]));
+    mocks.admittedCategories.mockResolvedValue(new Map([['Q83497', SOUTH_DAKOTA], ['Q1442518', ['Monuments and memorials in Vientiane']]]));
     mocks.fetchClassObjects.mockResolvedValue(new Map());
     mocks.fetchRootsOfClasses.mockResolvedValue(new Map());
     // The copy files Patuxai under Laos now, and Mount Rushmore under nothing that matches.

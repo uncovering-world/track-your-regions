@@ -59,7 +59,6 @@ vi.mock('./admission.js', () => ({
   markRefused: vi.fn().mockResolvedValue([]),
   filePutBackTypes: vi.fn().mockResolvedValue([]),
   restoreAdmission: vi.fn().mockResolvedValue([]),
-  markIconic: vi.fn().mockResolvedValue([]),
   markNotAdmitted: vi.fn().mockResolvedValue([]),
 }));
 
@@ -207,8 +206,8 @@ describe('placing what moved', () => {
     // only, an operator would have no way to know that experience_regions is
     // stale for what this run moved, or that a full re-assignment fixes it.
     const note = (annotateClosedSyncLog as ReturnType<typeof vi.fn>).mock.calls.at(-1);
-    expect(note?.[2]).toBe('partial');
-    expect(JSON.stringify(note?.[3])).toContain('region-assignment');
+    expect(note?.[1]).toBe('partial');
+    expect(JSON.stringify(note?.[2])).toContain('region-assignment');
   });
 
   it('keeps a cancelled run cancelled, even when placement then fails', async () => {
@@ -229,8 +228,8 @@ describe('placing what moved', () => {
     await expect(orchestrateSync(config, null)).rejects.toThrow();
 
     const note = (annotateClosedSyncLog as ReturnType<typeof vi.fn>).mock.calls.at(-1);
-    expect(note?.[2]).toBe('cancelled');
-    expect(JSON.stringify(note?.[3])).toContain('region-assignment');
+    expect(note?.[1]).toBe('cancelled');
+    expect(JSON.stringify(note?.[2])).toContain('region-assignment');
   });
 
   it('does not let a failed assignment fail the run', async () => {
@@ -384,7 +383,7 @@ describe('what earlier runs moved and never placed (#1152)', () => {
 
     expect(clear).not.toHaveBeenCalled();
     const note = (annotateClosedSyncLog as ReturnType<typeof vi.fn>).mock.calls.at(-1);
-    expect(note?.[2]).toBe('partial');
+    expect(note?.[1]).toBe('partial');
   });
 
   it('neither takes over nor empties anything on a preview', async () => {
