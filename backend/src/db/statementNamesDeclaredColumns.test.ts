@@ -16,7 +16,8 @@ import ts from 'typescript';
  * by grep.
  *
  * This holds every SQL string literal in `backend/src` to the columns
- * `db/init/01-schema.sql` declares, the way `schemaMigrationParity.test.ts`
+ * the init files of `db/init/` declare (`01-schema.sql` and each domain file,
+ * ADR-0227, which add columns to its tables: `05-time.sql`'s `gone`), the way `schemaMigrationParity.test.ts`
  * holds the migrations to the same file. The extractor is deliberately narrow, and
  * the boundary is what it can resolve without a parser:
  *
@@ -38,7 +39,7 @@ import ts from 'typescript';
  */
 
 const SRC = backendSrc;
-const SCHEMA_PATH = repoFile('db', 'init', '01-schema.sql');
+const INIT_DIR = repoFile('db', 'init');
 
 type Schema = Map<string, Set<string>>;
 
@@ -340,7 +341,9 @@ function sqlLiterals(name: string): { text: string; line: number }[] {
 }
 
 // eslint-disable-next-line security/detect-non-literal-fs-filename -- path is built from the repository root and literals
-const schema = readFileSync(SCHEMA_PATH, 'utf8');
+const schema = readdirSync(INIT_DIR).filter((name) => name.endsWith('.sql')).sort()
+  // eslint-disable-next-line security/detect-non-literal-fs-filename -- the names are listed from the repository's own db/init
+  .map((name) => readFileSync(join(INIT_DIR, name), 'utf8')).join('\n');
 const tables = declaredColumns(schema);
 
 describe('the schema as read', () => {

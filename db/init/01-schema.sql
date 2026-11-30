@@ -3480,176 +3480,17 @@ CREATE TRIGGER trg_source_record_fits_scheme
     FOR EACH ROW EXECUTE FUNCTION source_record_fits_scheme();
 
 -- =============================================================================
--- Time is held as periods (#2578, ADR-0217)
+-- A place's standing, as the readers of this file ask it
 -- =============================================================================
--- A period says that something was so from one date until another. A place
--- holds its periods (place_periods), each saying one of four things: it stood,
--- it was used, it was closed, or it was held there. Each source's view of the
--- same is on its record (record_periods, ADR-0084).
---
--- Each end of a period is a date, or is not known (a NULL year). A date is not
--- a Postgres date, which stops at 4713 BC while Göbekli Tepe begins about
--- 10,000 BC: it is a year with a month and a day where known, a span (decade,
--- century, millennium) where the source knows it no closer, and whether it is
--- circa. The year is numbered as the Wikidata subset gives it, from Wikidata's
--- JSON: 250 BC is -250, and there is no year zero; a day is a day of the
--- proleptic Gregorian calendar. A period also says whether it has an end: an
--- open one still holds with no end in sight, and an end may have no date, for
--- a place a curator knows is gone without knowing when. The Cathedral of
--- Christ the Saviour in Moscow stood from 1883 until 5 December 1931 and
--- stands again since 2000: two periods, the second open. Nelson's Pillar in
--- Dublin stood from 1809 until 8 March 1966 and has no open period.
---
--- Beside its ends a period keeps the outer days it may cover: the first day
--- its start may be (from_first) and the last day its end may be (until_last),
--- as the count of days @tyr/shared/lifetime orders dates by (periodOf). The
--- writer writes them from that rule, period_ok() holds them to its SQL twins
--- (date_first, date_last), and a read as of a date compares them.
---
--- A stood or a closed period may name a kind (kind_id): it then holds for the
--- place's membership in that kind only. Frick Madison was an art museum from
--- 2021 until 3 March 2024 while the building stands: its Art Museums
--- membership ended, the place did not.
---
--- A place stands today when its stood periods that name no kind are none, or
--- one is open and has begun: experiences.stands_today. A membership stands
--- when its place does and its kind's own stood periods say the same:
--- source_records.stands_today. Both are derived below and written by nothing
--- else; a period that begins on a day still ahead moves them on that day.
---
--- What a period says, the spans and the endings are the vocabularies
--- @tyr/shared/lifetime declares; curationLogActions.test.ts holds the two to
--- each other. Both tables are written by db/placePeriodsWriter.ts alone
--- (ADR-0069).
-
-CREATE TABLE IF NOT EXISTS place_periods (
-    id SERIAL CONSTRAINT place_periods_pkey PRIMARY KEY,
-    experience_id INTEGER NOT NULL CONSTRAINT place_periods_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
-    kind_id INTEGER CONSTRAINT place_periods_kind_id_fkey REFERENCES experience_kinds(id),
-    says VARCHAR(8) NOT NULL CONSTRAINT place_periods_says_check CHECK (says IN ('stood', 'used', 'closed', 'held')),
-    ordinal SMALLINT NOT NULL CONSTRAINT place_periods_ordinal_check CHECK (ordinal > 0),
-    from_year INTEGER,
-    from_month SMALLINT,
-    from_day SMALLINT,
-    from_span VARCHAR(10) CONSTRAINT place_periods_from_span_check CHECK (from_span IN ('decade', 'century', 'millennium')),
-    from_circa BOOLEAN NOT NULL DEFAULT false,
-    from_property VARCHAR(12) CONSTRAINT place_periods_from_property_check CHECK (from_property ~ '^P[1-9][0-9]*$'),
-    from_statement TEXT CONSTRAINT place_periods_from_statement_check CHECK (source_id_fits_scheme('wikidata-statement', from_statement)),
-    ended BOOLEAN NOT NULL DEFAULT false,
-    until_year INTEGER,
-    until_month SMALLINT,
-    until_day SMALLINT,
-    until_span VARCHAR(10) CONSTRAINT place_periods_until_span_check CHECK (until_span IN ('decade', 'century', 'millennium')),
-    until_circa BOOLEAN NOT NULL DEFAULT false,
-    until_property VARCHAR(12) CONSTRAINT place_periods_until_property_check CHECK (until_property ~ '^P[1-9][0-9]*$'),
-    until_statement TEXT CONSTRAINT place_periods_until_statement_check CHECK (source_id_fits_scheme('wikidata-statement', until_statement)),
-    ending VARCHAR(12) CONSTRAINT place_periods_ending_check CHECK (ending IN ('destroyed', 'demolished', 'removed', 'collapsed')),
-    use_item TEXT CONSTRAINT place_periods_use_item_check CHECK (source_id_fits_scheme('wikidata', use_item)),
-    what TEXT,
-    from_first INTEGER,
-    until_last INTEGER,
-    source_id INTEGER NOT NULL CONSTRAINT place_periods_source_id_fkey REFERENCES experience_sources(id),
-    decided_by INTEGER CONSTRAINT place_periods_decided_by_fkey REFERENCES users(id) ON DELETE SET NULL,
-    decided_at TIMESTAMPTZ,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    CONSTRAINT place_periods_period CHECK (period_ok(
-        from_year, from_month, from_day, from_span, from_circa, ended,
-        until_year, until_month, until_day, until_span, until_circa, from_first, until_last)),
-    CONSTRAINT place_periods_ending_of_standing CHECK (ending IS NULL OR (says = 'stood' AND ended)),
-    CONSTRAINT place_periods_what_of_use CHECK (what IS NULL OR (says IN ('used', 'closed') AND btrim(what) <> '')),
-    CONSTRAINT place_periods_use_item_of_use CHECK (use_item IS NULL OR says = 'used'),
-    CONSTRAINT place_periods_kind_of_standing CHECK (kind_id IS NULL OR says IN ('stood', 'closed')),
-    -- A named use is never a fill (ADR-0217 decision 3): only an answered row names one.
-    CONSTRAINT place_periods_use_is_answered CHECK (says <> 'used' OR (use_item IS NULL AND what IS NULL) OR decided_at IS NOT NULL),
-    -- A curator's own row is a decided one; the act outlives the account (decided_by set null).
-    CONSTRAINT place_periods_curator_decides CHECK (source_id <> 11 OR decided_at IS NOT NULL),
-    CONSTRAINT place_periods_decided_pair CHECK (decided_by IS NULL OR decided_at IS NOT NULL),
-    -- A period of a kind belongs to the place's membership in it: when the
-    -- membership moves (a merge, a separation) its periods move with it, and
-    -- when it goes they go. MATCH SIMPLE skips the rows that name no kind.
-    CONSTRAINT place_periods_of_membership FOREIGN KEY (experience_id, kind_id)
-        REFERENCES source_records (experience_id, kind_id) ON UPDATE CASCADE ON DELETE CASCADE
-);
--- Time order per place, kind (or none) and what a period says.
-CREATE UNIQUE INDEX IF NOT EXISTS place_periods_order ON place_periods (experience_id, kind_id, says, ordinal) NULLS NOT DISTINCT;
--- One open standing period per place, and per membership (ADR-0217 decisions 2 and 5).
-CREATE UNIQUE INDEX IF NOT EXISTS idx_place_periods_open_standing ON place_periods (experience_id, kind_id) NULLS NOT DISTINCT
-    WHERE says = 'stood' AND NOT ended;
-DROP INDEX IF EXISTS idx_place_periods_standing;
--- The standing sweep finds the open standing periods that have begun.
-CREATE INDEX IF NOT EXISTS idx_place_periods_begins ON place_periods (from_first) WHERE says = 'stood' AND NOT ended AND from_first IS NOT NULL;
-CREATE INDEX IF NOT EXISTS idx_place_periods_closures ON place_periods (experience_id) WHERE says = 'closed';
-CREATE INDEX IF NOT EXISTS idx_place_periods_decided_by ON place_periods(decided_by) WHERE decided_by IS NOT NULL;
-
-COMMENT ON TABLE place_periods IS 'A place''s periods (#2578, ADR-0217): one row per period, saying that the place stood, was used, was closed or was held from one date until another, numbered in time order within the place, its kind (or none) and what it says. A place stands today when its stood periods that name no kind are none or one is open and has begun (experiences.stands_today); a membership when its kind''s own say the same (source_records.stands_today). Written by db/placePeriodsWriter.ts alone (ADR-0069).';
-COMMENT ON COLUMN place_periods.kind_id IS 'NULL: the period holds for the place in every kind. Set: for its membership in that kind only (Frick Madison in Art Museums, 2021 until 3 March 2024). Only on stood and closed periods; moves and goes with the membership (place_periods_of_membership).';
-COMMENT ON COLUMN place_periods.says IS 'What was so in the period: stood (the place itself stood), used (what it housed or was used for), closed (it could not be visited), held (an event took place there). The vocabulary is PERIOD_SAYS in @tyr/shared/lifetime. Only a stood period that ends takes the place, or its membership in the period''s kind, off today''s lists.';
-COMMENT ON COLUMN place_periods.ordinal IS 'The period''s place in time order among the place''s periods of the same kind (or none) that say the same, from 1, numbered by the writer.';
-COMMENT ON COLUMN place_periods.from_year IS 'The year the period began, signed as the Wikidata subset gives it from Wikidata''s JSON: 250 BC is -250, and there is no year zero. A day is a day of the proleptic Gregorian calendar. NULL where the start is not known.';
-COMMENT ON COLUMN place_periods.from_span IS 'How coarsely the year is known, where coarser than a year: decade, century or millennium; month and day are then NULL.';
-COMMENT ON COLUMN place_periods.from_circa IS 'The source dates the start approximately (Wikidata''s circa qualifier, or a curator''s about).';
-COMMENT ON COLUMN place_periods.from_property IS 'The Wikidata property the start was read from (P571 inception, P1619 official opening, ...); NULL for a curator''s date.';
-COMMENT ON COLUMN place_periods.from_statement IS 'The Wikidata statement the start was read from (Q194474$...), so a curator can find it; NULL for a curator''s date.';
-COMMENT ON COLUMN place_periods.ended IS 'Whether the period has an end. false: it still holds with no end in sight, and the until columns are NULL. true with a NULL until_year: it ended, and when is not known. A standing period or a use that has an end ended in the past; a closure or an occurrence may end on a day still ahead.';
-COMMENT ON COLUMN place_periods.until_year IS 'The year the period ended, numbered as from_year; NULL on an open period and on one that ended at a date not known.';
-COMMENT ON COLUMN place_periods.ending IS 'On a stood period that ended, how the place stopped standing, where the source says: destroyed, demolished, removed or collapsed.';
-COMMENT ON COLUMN place_periods.use_item IS 'The class or use a used period names, as its Wikidata item (Q32815, mosque, for Hagia Sophia 1453 to 1931); only on an answered row.';
-COMMENT ON COLUMN place_periods.what IS 'A curator''s words for a use (mosque, capital) or for why the place is closed; NULL on a period a run wrote.';
-COMMENT ON COLUMN place_periods.from_first IS 'The first day the start may be, as the count of days periodOf (@tyr/shared/lifetime) orders dates by; NULL where the start is not known. Held to date_first() by period_ok(); a read as of a date compares it.';
-COMMENT ON COLUMN place_periods.until_last IS 'The last day the end may be, counted as from_first; NULL on an open period and on an end with no date. Held to date_last() by period_ok().';
-COMMENT ON COLUMN place_periods.source_id IS 'The source whose view of the place the period was taken from; Curators (11) for a period a curator set.';
-COMMENT ON COLUMN place_periods.decided_by IS 'The curator who set the period; NULL for a period a run wrote, and once the account is gone.';
-COMMENT ON COLUMN place_periods.decided_at IS 'When a curator set the period; NULL where a run wrote it. Required on a curator''s row and on a use that names what it was.';
-
-CREATE TABLE IF NOT EXISTS record_periods (
-    record_id INTEGER NOT NULL CONSTRAINT record_periods_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
-    of_membership BOOLEAN NOT NULL DEFAULT false,
-    says VARCHAR(8) NOT NULL CONSTRAINT record_periods_says_check CHECK (says IN ('stood', 'used', 'closed', 'held')),
-    ordinal SMALLINT NOT NULL CONSTRAINT record_periods_ordinal_check CHECK (ordinal > 0),
-    from_year INTEGER,
-    from_month SMALLINT,
-    from_day SMALLINT,
-    from_span VARCHAR(10) CONSTRAINT record_periods_from_span_check CHECK (from_span IN ('decade', 'century', 'millennium')),
-    from_circa BOOLEAN NOT NULL DEFAULT false,
-    from_property VARCHAR(12) CONSTRAINT record_periods_from_property_check CHECK (from_property ~ '^P[1-9][0-9]*$'),
-    from_statement TEXT CONSTRAINT record_periods_from_statement_check CHECK (source_id_fits_scheme('wikidata-statement', from_statement)),
-    ended BOOLEAN NOT NULL DEFAULT false,
-    until_year INTEGER,
-    until_month SMALLINT,
-    until_day SMALLINT,
-    until_span VARCHAR(10) CONSTRAINT record_periods_until_span_check CHECK (until_span IN ('decade', 'century', 'millennium')),
-    until_circa BOOLEAN NOT NULL DEFAULT false,
-    until_property VARCHAR(12) CONSTRAINT record_periods_until_property_check CHECK (until_property ~ '^P[1-9][0-9]*$'),
-    until_statement TEXT CONSTRAINT record_periods_until_statement_check CHECK (source_id_fits_scheme('wikidata-statement', until_statement)),
-    ending VARCHAR(12) CONSTRAINT record_periods_ending_check CHECK (ending IN ('destroyed', 'demolished', 'removed', 'collapsed')),
-    use_item TEXT CONSTRAINT record_periods_use_item_check CHECK (source_id_fits_scheme('wikidata', use_item)),
-    what TEXT,
-    from_first INTEGER,
-    until_last INTEGER,
-    refused_by INTEGER CONSTRAINT record_periods_refused_by_fkey REFERENCES users(id) ON DELETE SET NULL,
-    refused_at TIMESTAMPTZ,
-    read_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    CONSTRAINT record_periods_pkey PRIMARY KEY (record_id, of_membership, says, ordinal),
-    CONSTRAINT record_periods_period CHECK (period_ok(
-        from_year, from_month, from_day, from_span, from_circa, ended,
-        until_year, until_month, until_day, until_span, until_circa, from_first, until_last)),
-    CONSTRAINT record_periods_ending_of_standing CHECK (ending IS NULL OR (says = 'stood' AND ended)),
-    CONSTRAINT record_periods_what_of_use CHECK (what IS NULL OR (says IN ('used', 'closed') AND btrim(what) <> '')),
-    CONSTRAINT record_periods_use_item_of_use CHECK (use_item IS NULL OR says = 'used'),
-    CONSTRAINT record_periods_membership_of_standing CHECK (NOT of_membership OR says IN ('stood', 'closed')),
-    CONSTRAINT record_periods_refused_pair CHECK (refused_by IS NULL OR refused_at IS NOT NULL)
-);
-CREATE INDEX IF NOT EXISTS idx_record_periods_refused ON record_periods (record_id) WHERE refused_at IS NOT NULL;
-
-COMMENT ON TABLE record_periods IS 'Each source''s view of a place''s periods (#2578, ADR-0217 decision 3, ADR-0084): the periods the record''s source last reported, in the shape of place_periods, written whole by the run beside the record''s reported_* columns. Written by db/placePeriodsWriter.ts alone (ADR-0069).';
-COMMENT ON COLUMN record_periods.of_membership IS 'true: the period is the membership''s own standing in the record''s kind (the Art Museums record of Frick Madison reporting the museum closed on 3 March 2024); false: the place''s standing as a thing. Only on stood and closed periods.';
+-- Time is held as periods in db/init/05-time.sql (#2578, #2649, ADR-0217): the
+-- tables, and every function that derives the columns below from them. The
+-- two standing columns stay declared here because crowding_above() reads them
+-- and is LANGUAGE sql in this file, so they must exist when it is created.
 
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS stands_today BOOLEAN NOT NULL DEFAULT true;
-CREATE INDEX IF NOT EXISTS idx_experiences_gone ON experiences(id) WHERE NOT stands_today;
 COMMENT ON COLUMN experiences.stands_today IS 'Whether the place stands today: its stood periods that name no kind are none, or one is open and has begun (ADR-0217 decisions 2 and 5). Derived from place_periods by refresh_standing() and the standing sweep, and stands_today_is_derived() refuses any other value. A reader asks it through hideLostSql (db/readerPredicates.ts).';
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS stands_today BOOLEAN NOT NULL DEFAULT true;
-COMMENT ON COLUMN source_records.stands_today IS 'Whether the membership stands today: its place does, and its kind''s own stood periods are none or one is open and has begun (Frick Madison''s Art Museums membership, ended 3 March 2024: false). True on a record in a whole. Derived like experiences.stands_today and guarded by record_stands_is_derived(); a reader asks it through membershipStandsSql (db/membership.ts).';
+COMMENT ON COLUMN source_records.stands_today IS 'Whether the membership stands today: its place does, and its kind''s own stood periods are none or one is open and has begun (Frick Madison''s Art Museums membership, ended 3 March 2024: false). True on a record in a whole. Derived like experiences.stands_today and guarded by record_stands_is_derived(); a reader asks it through membershipShownSql, placeShownSql and membershipCandidateSql (db/membership.ts).';
 
 -- The memberships a reader may be shown: admitted and passed, the predicate
 -- membershipAdmittedSql and membershipVisibleSql spell (db/membership.ts), so
@@ -3660,227 +3501,12 @@ COMMENT ON COLUMN source_records.stands_today IS 'Whether the membership stands 
 -- or the crowding, which are asked of other tables, nor on the standing, which
 -- a card and search do not ask; id is carried so a read's crowding check stays
 -- inside the index, and stands_today so a list's, a count's and the map's
--- (membershipStandsSql) does too: without it every probe fetched the
+-- (membershipShownSql) does too: without it every probe fetched the
 -- membership from the heap. Declared after stands_today, which it carries.
 CREATE INDEX IF NOT EXISTS idx_source_records_reader
     ON source_records(experience_id, kind_id) INCLUDE (id, stands_today)
     WHERE admission <> 'refused' AND curation_state <> 'pending';
 
--- Whether a place stands on a day (ADR-0217 decisions 2 and 5): its stood rows
--- that name no kind are none, or one of them is open and has begun on or
--- before the day; and, where a kind is given, the same of that kind's own
--- stood rows. Only 'stood' is read: a use (Göbekli Tepe, abandoned about
--- 7000 BC), a closure or an occurrence never moves it. PL/pgSQL, so its probes
--- keep their plans across the calls of a run.
-CREATE OR REPLACE FUNCTION stands_on_day(rec INTEGER, kind INTEGER, day INTEGER) RETURNS BOOLEAN AS $$
-BEGIN
-    RETURN (NOT EXISTS (SELECT 1 FROM place_periods p WHERE p.experience_id = rec AND p.kind_id IS NULL AND p.says = 'stood')
-            OR EXISTS (SELECT 1 FROM place_periods p WHERE p.experience_id = rec AND p.kind_id IS NULL AND p.says = 'stood'
-                         AND NOT p.ended AND (p.from_first IS NULL OR p.from_first <= day)))
-       AND (kind IS NULL
-            OR NOT EXISTS (SELECT 1 FROM place_periods p WHERE p.experience_id = rec AND p.kind_id = kind AND p.says = 'stood')
-            OR EXISTS (SELECT 1 FROM place_periods p WHERE p.experience_id = rec AND p.kind_id = kind AND p.says = 'stood'
-                         AND NOT p.ended AND (p.from_first IS NULL OR p.from_first <= day)));
-END;
-$$ LANGUAGE plpgsql STABLE;
-
--- Rewrites the two derived standing columns of these places, only where they
--- differ: experiences.stands_today from the stood rows that name no kind
--- (Nelson's Pillar, stood until 8 March 1966: false), and each membership's
--- source_records.stands_today from those and its kind's own (Frick Madison's
--- Art Museums membership, ended 3 March 2024: false, while the building
--- stands). A record in a whole (no kind) is true: standing is its place's own.
-CREATE OR REPLACE FUNCTION refresh_standing(recs INTEGER[]) RETURNS void AS $$
-DECLARE
-    today INTEGER := current_day_index();
-BEGIN
-    UPDATE experiences e
-       SET stands_today = x.stands
-      FROM (SELECT r AS id, stands_on_day(r, NULL, today) AS stands
-              FROM unnest(recs) AS r WHERE r IS NOT NULL) x
-     WHERE e.id = x.id AND e.stands_today IS DISTINCT FROM x.stands;
-
-    UPDATE source_records s
-       SET stands_today = x.stands
-      FROM (SELECT sr.id, CASE WHEN sr.kind_id IS NULL THEN true
-                               ELSE stands_on_day(sr.experience_id, sr.kind_id, today) END AS stands
-              FROM source_records sr
-             WHERE sr.experience_id = ANY (recs)) x
-     WHERE s.id = x.id AND s.stands_today IS DISTINCT FROM x.stands;
-END;
-$$ LANGUAGE plpgsql;
-
--- After every write to place_periods, re-derives standing for the places whose
--- stood rows changed. One trigger per event, since PostgreSQL refuses
--- transition tables on a trigger with several events or a column list; the
--- update keeps the rows whose place, kind, what they say, end or outer days
--- changed, so a write of a use's words costs one join and no refresh. A merge
--- moving a membership carries its kind's rows (ON UPDATE CASCADE from
--- source_records) and re-derives both places.
-CREATE OR REPLACE FUNCTION place_periods_follow() RETURNS trigger AS $$
-DECLARE
-    stood_recs INTEGER[];
-BEGIN
-    IF TG_OP = 'INSERT' THEN
-        SELECT array_agg(DISTINCT experience_id) FILTER (WHERE says = 'stood') INTO stood_recs FROM new_periods;
-    ELSIF TG_OP = 'DELETE' THEN
-        SELECT array_agg(DISTINCT experience_id) FILTER (WHERE says = 'stood') INTO stood_recs FROM old_periods;
-    ELSE
-        WITH changed AS (
-            SELECT o.experience_id AS rec, o.says AS was, n.experience_id AS rec_now, n.says AS now_says
-              FROM old_periods o JOIN new_periods n ON n.id = o.id
-             WHERE (o.experience_id, o.kind_id, o.says, o.ended, o.from_first, o.until_last)
-                   IS DISTINCT FROM (n.experience_id, n.kind_id, n.says, n.ended, n.from_first, n.until_last))
-        SELECT array_agg(DISTINCT rec) INTO stood_recs
-          FROM (SELECT rec FROM changed WHERE was = 'stood'
-                UNION ALL
-                SELECT rec_now FROM changed WHERE now_says = 'stood') x;
-    END IF;
-    IF stood_recs IS NOT NULL THEN
-        PERFORM refresh_standing(stood_recs);
-    END IF;
-    RETURN NULL;
-END;
-$$ LANGUAGE plpgsql;
-
-DROP TRIGGER IF EXISTS trg_derive_stands_today ON place_periods;
-DROP TRIGGER IF EXISTS trg_derive_standing_insert ON place_periods;
-CREATE TRIGGER trg_derive_standing_insert
-    AFTER INSERT ON place_periods
-    REFERENCING NEW TABLE AS new_periods
-    FOR EACH STATEMENT EXECUTE FUNCTION place_periods_follow();
-DROP TRIGGER IF EXISTS trg_derive_standing_update ON place_periods;
-CREATE TRIGGER trg_derive_standing_update
-    AFTER UPDATE ON place_periods
-    REFERENCING OLD TABLE AS old_periods NEW TABLE AS new_periods
-    FOR EACH STATEMENT EXECUTE FUNCTION place_periods_follow();
-DROP TRIGGER IF EXISTS trg_derive_standing_delete ON place_periods;
-CREATE TRIGGER trg_derive_standing_delete
-    AFTER DELETE ON place_periods
-    REFERENCING OLD TABLE AS old_periods
-    FOR EACH STATEMENT EXECUTE FUNCTION place_periods_follow();
-DROP FUNCTION IF EXISTS derive_stands_today();
-
--- The writer stamps updated_at (db/placePeriodsWriter.ts, ADR-0069); a write
--- that changes a row and leaves it unstamped is refused, so a period's last
--- change is always dated. A membership moved by a merge or a separation
--- carries its kind's rows by ON UPDATE CASCADE, which changes experience_id
--- (and kind_id) alone: that is the move's, not a period's change, and passes.
--- So does the deletion of the account that decided a period, whose
--- ON DELETE SET NULL clears decided_by alone: the act outlives the account,
--- and decided_at still dates it.
-CREATE OR REPLACE FUNCTION place_periods_stamped() RETURNS trigger AS $$
-BEGIN
-    IF (to_jsonb(NEW) - 'experience_id' - 'kind_id' - 'decided_by') IS DISTINCT FROM (to_jsonb(OLD) - 'experience_id' - 'kind_id' - 'decided_by')
-       OR (NEW.decided_by IS NOT NULL AND NEW.decided_by IS DISTINCT FROM OLD.decided_by) THEN
-        RAISE EXCEPTION 'place_periods row % changed without a new updated_at: the writer stamps it (placePeriodsWriter)',
-            NEW.id USING ERRCODE = 'check_violation';
-    END IF;
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-DROP TRIGGER IF EXISTS trg_place_periods_stamp ON place_periods;
-CREATE TRIGGER trg_place_periods_stamp
-    BEFORE UPDATE ON place_periods
-    FOR EACH ROW WHEN (OLD.updated_at = NEW.updated_at)
-    EXECUTE FUNCTION place_periods_stamped();
-
--- A membership takes its standing when it is written or moved: Nelson's
--- Pillar, gone since 1966, gaining a Monuments & memorials membership has it
--- written false at once, not at the next period write. A record in a whole is
--- true (standing is its place's own).
-CREATE OR REPLACE FUNCTION source_record_stands() RETURNS trigger AS $$
-BEGIN
-    NEW.stands_today := CASE WHEN NEW.kind_id IS NULL THEN true
-                             ELSE stands_on_day(NEW.experience_id, NEW.kind_id, current_day_index()) END;
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-DROP TRIGGER IF EXISTS trg_source_record_stands ON source_records;
-CREATE TRIGGER trg_source_record_stands
-    BEFORE INSERT OR UPDATE OF experience_id, kind_id ON source_records
-    FOR EACH ROW EXECUTE FUNCTION source_record_stands();
-
--- source_records.stands_today is derived and never set (ADR-0217 decision 5):
--- an update may write only what the periods say, which is what
--- refresh_standing() and trg_source_record_stands write.
-CREATE OR REPLACE FUNCTION record_stands_is_derived() RETURNS trigger AS $$
-DECLARE
-    derived BOOLEAN := CASE WHEN NEW.kind_id IS NULL THEN true
-                            ELSE stands_on_day(NEW.experience_id, NEW.kind_id, current_day_index()) END;
-BEGIN
-    IF NEW.stands_today IS DISTINCT FROM derived THEN
-        RAISE EXCEPTION 'source_records.stands_today is derived from place_periods: record % says %',
-            NEW.id, derived USING ERRCODE = 'check_violation';
-    END IF;
-    RETURN NULL;
-END;
-$$ LANGUAGE plpgsql;
-
-DROP TRIGGER IF EXISTS trg_record_stands_is_derived ON source_records;
-CREATE TRIGGER trg_record_stands_is_derived
-    AFTER UPDATE OF stands_today ON source_records
-    FOR EACH ROW WHEN (OLD.stands_today IS DISTINCT FROM NEW.stands_today)
-    EXECUTE FUNCTION record_stands_is_derived();
-
--- experiences.stands_today is derived and never set: a new place holds no
--- period and so stands, and an update may only write what the periods say,
--- which is what refresh_standing() writes. The two triggers fire after the row
--- is written, as every trigger on experiences does, and only for a statement
--- that names a value other than the one the row would hold anyway.
-CREATE OR REPLACE FUNCTION stands_today_is_derived() RETURNS trigger AS $$
-DECLARE
-    derived BOOLEAN := stands_on_day(NEW.id, NULL, current_day_index());
-BEGIN
-    IF NEW.stands_today IS DISTINCT FROM derived THEN
-        RAISE EXCEPTION 'experiences.stands_today is derived from place_periods: the periods of place % say %',
-            NEW.id, derived USING ERRCODE = 'check_violation';
-    END IF;
-    RETURN NULL;
-END;
-$$ LANGUAGE plpgsql;
-
-DROP TRIGGER IF EXISTS trg_new_place_stands ON experiences;
-CREATE TRIGGER trg_new_place_stands
-    AFTER INSERT
-    ON experiences
-    FOR EACH ROW WHEN (NOT NEW.stands_today) EXECUTE FUNCTION stands_today_is_derived();
-
-DROP TRIGGER IF EXISTS trg_stands_today_is_derived ON experiences;
-CREATE TRIGGER trg_stands_today_is_derived
-    AFTER UPDATE OF stands_today
-    ON experiences
-    FOR EACH ROW WHEN (OLD.stands_today IS DISTINCT FROM NEW.stands_today) EXECUTE FUNCTION stands_today_is_derived();
-DROP FUNCTION IF EXISTS place_stands(INTEGER);
-
--- A standing period may begin on a day still ahead (ADR-0217 decision 2: a
--- place opens on its opening day), so the derived columns move on that day
--- with no write to the periods. Run every hour by the backend's standing sweep
--- (services/standingSweep.ts): re-derives every place with an open stood row
--- that has begun (idx_place_periods_begins) while the place, or its
--- membership in the row's kind, is still stored as not standing, only where a
--- column differs. Read from what is stored rather than from a window of days,
--- so an opening is caught however long ago its day passed: a sweep that
--- missed an hour, a day or a year opens it at the next.
-CREATE OR REPLACE FUNCTION refresh_standing_due() RETURNS void AS $$
-DECLARE
-    today INTEGER := current_day_index();
-    due INTEGER[];
-BEGIN
-    SELECT array_agg(DISTINCT p.experience_id) INTO due
-      FROM place_periods p
-     WHERE p.says = 'stood' AND NOT p.ended AND p.from_first IS NOT NULL AND p.from_first <= today
-       AND CASE WHEN p.kind_id IS NULL
-                THEN EXISTS (SELECT 1 FROM experiences e WHERE e.id = p.experience_id AND NOT e.stands_today)
-                ELSE EXISTS (SELECT 1 FROM source_records s
-                              WHERE s.experience_id = p.experience_id AND s.kind_id = p.kind_id AND NOT s.stands_today) END;
-    IF due IS NOT NULL THEN
-        PERFORM refresh_standing(due);
-    END IF;
-END;
-$$ LANGUAGE plpgsql;
 
 -- Per-object record of what a run did. 'unchanged' is deliberately NOT stored;
 -- it is only counted, or every UNESCO run would write 1247 rows of noise.
@@ -4816,7 +4442,7 @@ CREATE TABLE IF NOT EXISTS experience_curation_log (
     experience_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
     -- Null on the catalogue's own merge alone (ADR-0086): the check below.
     curator_id INTEGER REFERENCES users(id),
-    action VARCHAR(30) NOT NULL CHECK (action IN ('created', 'rejected', 'unrejected', 'edited', 'added_to_region', 'removed_from_region', 'marked_former', 'marked_lost', 'state_restored', 'accepted_source', 'declined_source', 'declined_held', 'missing_dismissed', 'admission_confirmed', 'admission_overridden', 'published', 'location_marked_former', 'location_marked_lost', 'location_state_restored', 'location_missing_dismissed', 'location_edited', 'work_edited', 'arrival_refused', 'contents_refused', 'contents_unrefused', 'merged', 'merge_undone', 'views_chosen', 'component_items_answered', 'component_item_taken_back', 'admission_pin_released', 'admission_pin_kept', 'admission_pin_handed_back', 'merge_proposal_answered', 'visit_question_answered', 'identifier_settled', 'separated', 'kept_out', 'merge_proposal_taken_back', 'kind_added', 'find_site_answered', 'crowding_answered', 'part_added', 'part_taken_out', 'part_put_back', 'part_replaced')),
+    action VARCHAR(30) NOT NULL CHECK (action IN ('created', 'rejected', 'unrejected', 'edited', 'added_to_region', 'removed_from_region', 'marked_former', 'marked_lost', 'state_restored', 'accepted_source', 'declined_source', 'declined_held', 'missing_dismissed', 'admission_confirmed', 'admission_overridden', 'published', 'location_marked_former', 'location_marked_lost', 'location_state_restored', 'location_missing_dismissed', 'location_edited', 'work_edited', 'arrival_refused', 'contents_refused', 'contents_unrefused', 'merged', 'merge_undone', 'views_chosen', 'component_items_answered', 'component_item_taken_back', 'admission_pin_released', 'admission_pin_kept', 'admission_pin_handed_back', 'merge_proposal_answered', 'visit_question_answered', 'identifier_settled', 'separated', 'kept_out', 'merge_proposal_taken_back', 'kind_added', 'find_site_answered', 'crowding_answered', 'part_added', 'part_taken_out', 'part_put_back', 'part_replaced', 'held_period_answered')),
     region_id INTEGER REFERENCES regions(id) ON DELETE SET NULL,
     details JSONB,
     created_at TIMESTAMPTZ DEFAULT NOW()
@@ -4836,7 +4462,7 @@ CREATE TABLE IF NOT EXISTS experience_curation_log (
 -- schema change and not a code-only one.
 ALTER TABLE experience_curation_log DROP CONSTRAINT IF EXISTS experience_curation_log_action_check;
 ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_action_check
-    CHECK (action IN ('created', 'rejected', 'unrejected', 'edited', 'added_to_region', 'removed_from_region', 'marked_former', 'marked_lost', 'state_restored', 'accepted_source', 'declined_source', 'declined_held', 'missing_dismissed', 'admission_confirmed', 'admission_overridden', 'published', 'location_marked_former', 'location_marked_lost', 'location_state_restored', 'location_missing_dismissed', 'location_edited', 'work_edited', 'arrival_refused', 'contents_refused', 'contents_unrefused', 'merged', 'merge_undone', 'views_chosen', 'component_items_answered', 'component_item_taken_back', 'admission_pin_released', 'admission_pin_kept', 'admission_pin_handed_back', 'merge_proposal_answered', 'visit_question_answered', 'identifier_settled', 'separated', 'kept_out', 'merge_proposal_taken_back', 'kind_added', 'find_site_answered', 'crowding_answered', 'part_added', 'part_taken_out', 'part_put_back', 'part_replaced'));
+    CHECK (action IN ('created', 'rejected', 'unrejected', 'edited', 'added_to_region', 'removed_from_region', 'marked_former', 'marked_lost', 'state_restored', 'accepted_source', 'declined_source', 'declined_held', 'missing_dismissed', 'admission_confirmed', 'admission_overridden', 'published', 'location_marked_former', 'location_marked_lost', 'location_state_restored', 'location_missing_dismissed', 'location_edited', 'work_edited', 'arrival_refused', 'contents_refused', 'contents_unrefused', 'merged', 'merge_undone', 'views_chosen', 'component_items_answered', 'component_item_taken_back', 'admission_pin_released', 'admission_pin_kept', 'admission_pin_handed_back', 'merge_proposal_answered', 'visit_question_answered', 'identifier_settled', 'separated', 'kept_out', 'merge_proposal_taken_back', 'kind_added', 'find_site_answered', 'crowding_answered', 'part_added', 'part_taken_out', 'part_put_back', 'part_replaced', 'held_period_answered'));
 
 -- An existing database's NOT NULL goes with migration 076; a fresh one never had it.
 -- Two acts are the catalogue's own and name no curator: a merge of two places
@@ -8446,7 +8072,7 @@ LANGUAGE sql STABLE PARALLEL SAFE AS $$
    WHERE d.kind_id = of_kind AND d.type IS NOT DISTINCT FROM of_type AND d.id <> of_member
      AND de.location && crowding_box(at_point, within_km)
      AND ST_DWithin(de.location::geography, at_point::geography, within_km * 1000)
-     AND d.admission <> 'refused' AND de.stands_today AND d.stands_today
+     AND d.admission <> 'refused' AND d.stands_today
      AND d.crowding_pin IS DISTINCT FROM 'shadow'
      AND (d.crowding_pin = 'list' OR df.score > above_score)
      AND NOT place_shows_works(de.id)
@@ -8479,10 +8105,10 @@ $$;
 
 -- Recount the crowded-out memberships of every place within its kind's radius
 -- of `near`, or of the whole catalogue when `near` is null. A candidate is an
--- admitted membership of a kind that declares the rule, standing in it today,
--- on a place that stands today and has a point, of a type the
+-- admitted membership of a kind that declares the rule, standing in it today
+-- (which its place's standing is part of), on a place that has a point, of a type the
 -- kind does not exempt; db/membership.ts states the same set
--- (membershipAdmittedSql, membershipStandsSql, hideLostSql). Nelson's Pillar,
+-- (membershipCandidateSql). Nelson's Pillar,
 -- gone since 1966, and Frick Madison in Art Museums, ended in 2024, take no
 -- slot of a standing neighbour.
 -- It is crowded out when a curator keeps it in the shadow, or when it has a
@@ -8513,7 +8139,7 @@ BEGIN
     JOIN experiences ce ON ce.id = c.experience_id
     LEFT JOIN membership_fame cf ON cf.membership_id = c.id
     CROSS JOIN LATERAL crowding_better(c.kind_id, c.type, c.id, ce.location, k.crowding_radius_km, cf.score) n
-   WHERE c.admission <> 'refused' AND ce.stands_today AND c.stands_today
+   WHERE c.admission <> 'refused' AND c.stands_today
      AND ce.location IS NOT NULL
      AND (c.type IS NULL OR c.type <> ALL(k.crowding_exempt_types))
      AND (near IS NULL
@@ -8539,7 +8165,7 @@ BEGIN
       JOIN source_records m ON m.id = f.membership_id
       JOIN experience_kinds k ON k.id = m.kind_id AND k.crowding_limit IS NOT NULL
       JOIN experiences e ON e.id = m.experience_id
-     WHERE m.admission <> 'refused' AND e.stands_today AND m.stands_today
+     WHERE m.admission <> 'refused' AND m.stands_today
        AND e.location IS NOT NULL
        AND (m.type IS NULL OR m.type <> ALL(k.crowding_exempt_types))
   ), scored AS (
@@ -9054,7 +8680,7 @@ BEGIN
     ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_batch_id_sync_log_id_check CHECK (((batch_id IS NULL) OR (sync_log_id IS NULL)));
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_curation_log_reason_code_check' AND conrelid = 'experience_curation_log'::regclass) THEN
-    ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_reason_code_check CHECK ((reason_code IN ('not-this-kind', 'not-worth-a-visit', 'not-one-place', 'wrong-place', 'duplicate', 'gone', 'source-text', 'missing-from-rule', 'never-gone', 'rebuilt', 'source-page', 'other')));
+    ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_reason_code_check CHECK ((reason_code IN ('not-this-kind', 'not-worth-a-visit', 'not-one-place', 'wrong-place', 'duplicate', 'gone', 'source-text', 'missing-from-rule', 'never-gone', 'rebuilt', 'source-page', 'place-history', 'own-website', 'official-notice', 'other')));
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_parts_role_check' AND conrelid = 'experience_parts'::regclass) THEN
     ALTER TABLE experience_parts ADD CONSTRAINT experience_parts_role_check CHECK ((role IN ('part', 'copy', 'section')));
