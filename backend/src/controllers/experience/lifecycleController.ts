@@ -425,14 +425,14 @@ export async function answerAdmissionUnderLock(
     // `setExperienceState` guards the same gap.
     const locked = await lockExperience(client, experienceId);
     if (!locked) return await refuse({ status: 404, error: 'Experience not found' });
-    // The verdict, its reason, the pin and the gate state are the membership's
+    // The verdict, its code, the pin and the gate state are the membership's
     // (#822), read in the statement after the place's lock — the one every
     // writer of the membership takes. Its own statement because a statement's
     // snapshot is taken before it waits for the lock, and only the locked row
     // is re-read once it is granted (`db/locks.ts`). Which membership: the one
     // the card named (#1264), or the refused one where it named none.
     const read = await client.query(
-      `SELECT m.id AS membership_id, m.kind_id, m.admission, m.admission_reason, m.curated_fields,
+      `SELECT m.id AS membership_id, m.kind_id, m.admission, m.admission_code, m.admission_evidence, m.curated_fields,
               m.curation_state, m.id IS NOT NULL AND ${admissionAnsweredSql('m')} AS answered
          FROM experiences e
          LEFT JOIN ${MEMBERSHIPS} m ON m.id = ${membershipToAnswerSql('e.id', 'refused', '$2::int')}
@@ -472,16 +472,11 @@ export async function answerAdmissionUnderLock(
     }
 
     const curated = curatedAfterAnswer(before.curated_fields as string[] | null, pin);
-    // The reason is resolved here rather than in a CASE over $2. Postgres has to
-    // deduce one type per placeholder, and a parameter used both as the value of
-    // a varchar column and as the left side of a text comparison gives it two —
-    // "inconsistent types deduced for parameter $2", which no mocked-pool test
-    // can see and the first real click found immediately.
-    //
-    // Kept on a confirmed row: it is the record of what the rule objected to,
-    // and the archaeology kind will be built by reading exactly these.
-    // Cleared on an override, where it has stopped being true.
-    const nextReason = admitted ? null : before.admission_reason;
+    // What the rule objected to, its code and figures (#2650): kept on a
+    // confirmed row as the record of it, cleared on an override, where it has
+    // stopped being true (`answerAdmissionOnMembership`). The log keeps it either way.
+    const ruleSaid = before.admission_code === null
+      ? null : { code: before.admission_code, evidence: before.admission_evidence ?? {} };
 
     // A refusal overridden is a publication (ADR-0025 § 4.5): otherwise the
     // button says "Put back" and puts nothing anywhere — the curator
@@ -511,7 +506,7 @@ export async function answerAdmissionUnderLock(
     // makes it offered (contentsReached).
     const reach = publishes ? await contentsReached(client, experienceId, { membershipId }) : null;
     await answerAdmissionOnMembership(client, locked.lock, membershipId, {
-      admitted, pin, publishes, reason: nextReason, curated,
+      admitted, pin, publishes, curated,
     });
 
     ({ locationsPublished, treasureLinksPublished, treasuresPublished, withdrawalsReleased } =
@@ -542,7 +537,7 @@ export async function answerAdmissionUnderLock(
       experienceId, curatorId: userId, action: admitted ? 'admission_overridden' : 'admission_confirmed',
       regionId: logRegionId, membership: membershipRead(before), reasonCode, batchId,
       details: {
-        reason: before.admission_reason, note: note ?? null, published: publishes, pinned: pin,
+        why: ruleSaid, note: note ?? null, published: publishes, pinned: pin,
         locations: locationsPublished, treasureLinks: treasureLinksPublished,
         treasures: treasuresPublished, withdrawalsReleased,
       },

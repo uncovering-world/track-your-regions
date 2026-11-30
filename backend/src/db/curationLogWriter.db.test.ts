@@ -123,12 +123,13 @@ describe('an act about a membership', () => {
     const kept = await entry(CAPITOLINE, 'kept_out');
     expect(kept).toMatchObject({
       region_id: LAZIO, record_id: artMembership, kind_id: artKind, reason_code: 'not-this-kind',
-      details: { reason: 'kept out by a curator', note: 'a museum of antiquities' },
+      details: { note: 'a museum of antiquities' },
     });
     expect(kept.details).not.toHaveProperty('membershipId');
-    // The membership's own reason stays the constant (ADR-0053 decision 1).
-    const membership = await pool.query('SELECT admission_reason FROM source_records WHERE id = $1', [artMembership]);
-    expect(membership.rows[0].admission_reason).toBe('kept out by a curator');
+    expect(kept.details).not.toHaveProperty('reason');
+    // The membership's code says a curator refused it; the curator's why is the entry's reason code (#2650).
+    const membership = await pool.query('SELECT admission_code FROM source_records WHERE id = $1', [artMembership]);
+    expect(membership.rows[0].admission_code).toBe('curator');
   });
 });
 
@@ -248,7 +249,7 @@ describe('the reason an act that must give one gives (#863)', () => {
 
   it('a put-back keeps the reason the curator picked', async () => {
     await pool.query(
-      "UPDATE source_records SET admission = 'refused', admission_reason = 'not a museum class' WHERE id = $1", [artMembership],
+      "UPDATE source_records SET admission = 'refused', admission_code = 'not-a-museum-class' WHERE id = $1", [artMembership],
     );
 
     const { refusal } = await answerAdmissionUnderLock(CAPITOLINE, admin, LAZIO, {
@@ -257,7 +258,9 @@ describe('the reason an act that must give one gives (#863)', () => {
 
     expect(refusal).toBeUndefined();
     expect(await entry(CAPITOLINE, 'admission_overridden')).toMatchObject({
-      record_id: artMembership, kind_id: artKind, reason_code: 'missing-from-rule', details: { reason: 'not a museum class' },
+      record_id: artMembership, kind_id: artKind, reason_code: 'missing-from-rule',
+      // What the answer was about: the rule's code, never its sentence (#2650).
+      details: { why: { code: 'not-a-museum-class', evidence: {} } },
     });
   });
 });

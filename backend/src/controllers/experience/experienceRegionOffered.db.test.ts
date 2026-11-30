@@ -39,9 +39,9 @@ beforeEach(async () => {
   // Archaeology admitted but unread; Art Museums passed but refused by its rule.
   await pool.query(
     `INSERT INTO source_records
-            (experience_id, kind_id, source_id, external_id, curation_state, published_at, admission, admission_reason)
+            (experience_id, kind_id, source_id, external_id, curation_state, published_at, admission, admission_code)
      SELECT $1, s.kind_id, s.id, $2, v.state, CASE WHEN v.state = 'auto' THEN NOW() END, v.admission, v.reason
-       FROM (VALUES ('Archaeology', 'pending', 'admitted', NULL), ('Art Museums', 'auto', 'refused', 'not an art museum'))
+       FROM (VALUES ('Archaeology', 'pending', 'admitted', NULL), ('Art Museums', 'auto', 'refused', 'painting-share'))
             AS v(source, state, admission, reason)
        JOIN experience_sources s ON s.name = v.source`,
     [PLACE, QID],
@@ -76,7 +76,7 @@ describe("a region's list and the place no membership offers (#1275)", () => {
 
   it('lists the place under the kind whose membership offers it, once one does', async () => {
     await pool.query(
-      `UPDATE source_records SET admission = 'admitted', admission_reason = NULL
+      `UPDATE source_records SET admission = 'admitted', admission_code = NULL
         WHERE experience_id = $1 AND source_id = $2`,
       [PLACE, artSource],
     );

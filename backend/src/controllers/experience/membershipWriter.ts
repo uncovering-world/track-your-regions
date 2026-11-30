@@ -28,7 +28,8 @@
  * verdict is, stays with the handler that decided it.
  */
 
-import { CURATOR_REFUSAL_REASON, type SourceMembership } from '@tyr/shared/lifecycle';
+import type { AdmissionWhy } from '@tyr/shared/admission';
+import type { SourceMembership } from '@tyr/shared/lifecycle';
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import {
@@ -41,19 +42,21 @@ import { heldFieldExistsSql, heldPartExistsSql } from './waitingCounts.js';
 
 /**
  * The view a pin answered and the question closed, as a `SET` fragment
- * (#1367): when `pinned` holds, the pin answered `verdict` for `reason`;
- * otherwise there is no pin and no view. Every write that pins or unpins
- * `admission` closes an open question with it.
+ * (#1367): when `pinned` holds, the pin answered `verdict` for the code `code`
+ * with the figures `evidence` (#2650); otherwise there is no pin and no view.
+ * Every write that pins or unpins `admission` closes an open question with it.
  */
-function pinViewSql(pinned: string, verdict: string, reason: string): string {
+function pinViewSql(pinned: string, verdict: string, code: string, evidence: string): string {
   return `admission_pin_verdict = CASE WHEN ${pinned} THEN ${verdict} END,
-          admission_pin_reason = CASE WHEN ${pinned} THEN ${reason} END,
+          admission_pin_code = CASE WHEN ${pinned} THEN ${code} END,
+          admission_pin_evidence = CASE WHEN ${pinned} THEN (${evidence})::jsonb END,
           ${CLEAR_QUESTION}`;
 }
 
 /** No open question about the pin. */
 const CLEAR_QUESTION = `admission_question_verdict = NULL,
-          admission_question_reason = NULL,
+          admission_question_code = NULL,
+          admission_question_evidence = NULL,
           admission_questioned_at = NULL,
           admission_question_sync_log_id = NULL`;
 
@@ -65,15 +68,14 @@ export interface AdmissionAnswer {
   pin: boolean;
   /** An override of a `pending` row publishes it (ADR-0025 § 4.5). */
   publishes: boolean;
-  /** The reason kept on a confirmed row, null on an override. */
-  reason: unknown;
   /** The membership's claimed fields after the answer. */
   curated: string[];
 }
 
 /**
- * Write the answer to a refusal on the membership: the verdict, its reason,
- * the pin and, for an override of an arrival, the publication.
+ * Write the answer to a refusal on the membership: the verdict, the pin and,
+ * for an override of an arrival, the publication. A confirmation keeps the
+ * rule's code and figures on the row; an override admits it and clears them.
  *
  * The publication is built as a clause rather than as a `CASE` over a
  * parameter: a parameter used both as the value of a varchar column and as the
@@ -84,7 +86,7 @@ export async function answerAdmissionOnMembership(
   client: PoolClient,
   lock: LockedExperience,
   membershipId: number,
-  { admitted, pin, publishes, reason, curated }: AdmissionAnswer,
+  { admitted, pin, publishes, curated }: AdmissionAnswer,
 ): Promise<void> {
   const publishSet = publishes
     ? `, curation_state = 'verified', published_at = COALESCE(published_at, NOW())`
@@ -97,17 +99,19 @@ export async function answerAdmissionOnMembership(
   await client.query(`
       UPDATE ${MEMBERSHIPS} m
       SET admission = $2,
-          admission_reason = $3,
+          admission_code = CASE WHEN $3 THEN NULL ELSE m.admission_code END,
+          admission_evidence = CASE WHEN $3 THEN NULL ELSE m.admission_evidence END,
           curated_fields = $4,
           ${pinViewSql(
             `$4::jsonb ? 'admission'`,
             `COALESCE(m.admission_pin_verdict, 'refused')`,
-            `CASE WHEN m.admission_pin_verdict IS NULL THEN m.admission_reason ELSE m.admission_pin_reason END`,
+            `CASE WHEN m.admission_pin_verdict IS NULL THEN m.admission_code ELSE m.admission_pin_code END`,
+            `CASE WHEN m.admission_pin_verdict IS NULL THEN m.admission_evidence ELSE m.admission_pin_evidence END`,
           )},
           updated_at = NOW()${publishSet}
       WHERE m.id = $1 AND m.experience_id = $5
     `, [
-    membershipId, admitted ? 'admitted' : 'refused', reason,
+    membershipId, admitted ? 'admitted' : 'refused', admitted,
     JSON.stringify(curated), lock.id,
   ]);
 }
@@ -115,8 +119,8 @@ export async function answerAdmissionOnMembership(
 /** The rule's verdict on a membership, written in a released pin's place. */
 export interface RuleVerdict {
   admitted: boolean;
-  /** The rule's reason for a refusal; null for an admission. */
-  reason: string | null;
+  /** Why the rule refuses it, its code and figures; null for an admission. */
+  why: AdmissionWhy | null;
 }
 
 /**
@@ -132,17 +136,22 @@ export async function releaseAdmissionPin(
   client: PoolClient,
   lock: LockedExperience,
   membershipId: number,
-  { admitted, reason }: RuleVerdict,
+  { admitted, why }: RuleVerdict,
 ): Promise<void> {
+  const refusal = admitted ? null : why;
   const result = await client.query(`
       UPDATE ${MEMBERSHIPS} m
       SET admission = $2,
-          admission_reason = $3,
+          admission_code = $3,
+          admission_evidence = $5,
           curated_fields = m.curated_fields - 'admission',
-          ${pinViewSql('false', 'NULL', 'NULL')},
+          ${pinViewSql('false', 'NULL', 'NULL', 'NULL')},
           updated_at = NOW()
       WHERE m.id = $1 AND m.experience_id = $4
-    `, [membershipId, admitted ? 'admitted' : 'refused', admitted ? null : reason, lock.id]);
+    `, [
+    membershipId, admitted ? 'admitted' : 'refused', refusal?.code ?? null, lock.id,
+    refusal ? JSON.stringify(refusal.evidence) : null,
+  ]);
   // A membership that is not this place's any more writes nothing, and the log
   // row beside it must not say it was released.
   if (result.rowCount !== 1) throw new Error(`membership ${membershipId} was not released on place ${lock.id}`);
@@ -167,7 +176,7 @@ export async function handBackAdmissionPin(
   const result = await client.query(`
       UPDATE ${MEMBERSHIPS} m
       SET curated_fields = m.curated_fields - 'admission',
-          ${pinViewSql('false', 'NULL', 'NULL')},
+          ${pinViewSql('false', 'NULL', 'NULL', 'NULL')},
           updated_at = NOW()
       WHERE m.id = $1 AND m.experience_id = $2 AND m.curated_fields ? 'admission'
     `, [membershipId, lock.id]);
@@ -189,7 +198,8 @@ export async function keepAdmissionPin(
   const result = await client.query(`
       UPDATE ${MEMBERSHIPS} m
       SET admission_pin_verdict = m.admission_question_verdict,
-          admission_pin_reason = m.admission_question_reason,
+          admission_pin_code = m.admission_question_code,
+          admission_pin_evidence = m.admission_question_evidence,
           ${CLEAR_QUESTION},
           updated_at = NOW()
       WHERE m.id = $1 AND m.experience_id = $2
@@ -198,30 +208,33 @@ export async function keepAdmissionPin(
   if (result.rowCount !== 1) throw new Error(`membership ${membershipId} holds no asked pin on place ${lock.id}`);
 }
 
+/** The codes of a curator's own refusal: kept out, no longer listed by its source, nothing to see (#2650). */
+export type CuratorRefusalCode = 'curator' | 'no-longer-listed' | 'nothing-to-see';
+
 /**
- * A curator's refusal of an arrival on the membership: the verdict, its reason
- * and the pin. The pin answered an admission (#1367).
+ * A curator's refusal of an arrival on the membership: the verdict, its code
+ * and the pin. The pin answered an admission (#1367). The curator's own words
+ * and reason code are the log's (`arrival_refused`, `kept_out`), so the
+ * membership names only whose refusal it is, never a rule's.
  */
 export async function refuseOnMembership(
   client: PoolClient,
   lock: LockedExperience,
   membershipId: number,
-  reason: string,
+  code: CuratorRefusalCode,
   curated: string[],
 ): Promise<void> {
   await client.query(`
       UPDATE ${MEMBERSHIPS} m
       SET admission = 'refused',
-          admission_reason = $2,
+          admission_code = $2,
+          admission_evidence = NULL,
           curated_fields = $3,
-          ${pinViewSql(`$3::jsonb ? 'admission'`, `'admitted'`, 'NULL')},
+          ${pinViewSql(`$3::jsonb ? 'admission'`, `'admitted'`, 'NULL', 'NULL')},
           updated_at = NOW()
       WHERE m.id = $1 AND m.experience_id = $4
-    `, [membershipId, reason, JSON.stringify(curated), lock.id]);
+    `, [membershipId, code, JSON.stringify(curated), lock.id]);
 }
-
-/** The reason a curator's refusal carries, declared once for both sides (`@tyr/shared/lifecycle`). */
-export { CURATOR_REFUSAL_REASON };
 
 /** What a curator answers about a serial site's parts nobody has read, or turned down. */
 export type PartRecordAnswer = 'publish' | 'refuse' | 'restore';
@@ -236,8 +249,7 @@ export type PartRecordAnswer = 'publish' | 'refuse' | 'restore';
  * not name among them: the caller writes them in the same statement
  * (`answerPoints`, `experienceLocationWriter.ts`), which is why this is the
  * statement's text, a data-modifying `WITH` item, rather than a statement of
- * its own. `$1` is the place's id in the caller's statement, and `bind` binds
- * the refusal's reason there. Only a record the answer is open on is written:
+ * its own. `$1` is the place's id in the caller's statement. Only a record the answer is open on is written:
  * an unread one for a publish or a refusal, a turned down one for a take-back.
  * The statement answers each record it changed, as `(experience_id, whole_id)`.
  */
@@ -245,7 +257,6 @@ export function partRecordAnswerSql(
   _lock: LockedExperience,
   answer: PartRecordAnswer,
   points: string,
-  bind: (value: unknown) => string,
 ): string {
   const write = {
     publish: {
@@ -253,16 +264,15 @@ export function partRecordAnswerSql(
       open: partRecordUnreadSql('rec'),
     },
     refuse: {
-      set: () => `admission = 'refused', admission_reason = ${bind(CURATOR_REFUSAL_REASON)}`,
+      set: "admission = 'refused', admission_code = 'curator', admission_evidence = NULL",
       open: partRecordUnreadSql('rec'),
     },
     restore: {
-      set: "admission = 'admitted', admission_reason = NULL",
+      set: "admission = 'admitted', admission_code = NULL, admission_evidence = NULL",
       open: `NOT ${membershipAdmittedSql('rec')}`,
     },
   }[answer];
-  const set = typeof write.set === 'function' ? write.set() : write.set;
-  return `UPDATE ${MEMBERSHIPS} rec SET ${set}, updated_at = NOW()
+  return `UPDATE ${MEMBERSHIPS} rec SET ${write.set}, updated_at = NOW()
       WHERE ${partRecordSql('rec')} AND (rec.whole_id = $1 OR rec.experience_id = $1) AND ${write.open}
         AND EXISTS (SELECT 1 FROM experience_locations line
                      WHERE line.experience_id = rec.experience_id AND is_part_line_point(line.id, rec.whole_id)

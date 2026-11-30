@@ -35,8 +35,6 @@ import { visitQuestionOpenSql } from './reviewQueuePredicates.js';
 
 type VisitAnswer = z.output<typeof visitQuestionAnswerBodySchema>;
 
-/** The reason a refusal answering the question carries, in the words the kept-out list shows. */
-export const VISIT_REFUSAL_REASON = 'kept out by a curator: not a place a visitor goes to';
 
 export async function answerVisitQuestion(
   { params: { id: experienceId }, body, caller }: {
@@ -101,7 +99,7 @@ export async function answerVisitQuestionUnderLock(
     if (answer === 'refused') {
       // Pinned, so no run puts it back, and in the kept-out list where one click does.
       const curated = [...new Set([...(question.curated_fields ?? []), 'admission'])];
-      await refuseOnMembership(client, locked.lock, membershipId, VISIT_REFUSAL_REASON, curated);
+      await refuseOnMembership(client, locked.lock, membershipId, 'nothing-to-see', curated);
     }
     await client.query(
       `UPDATE experience_visit_questions SET answer = $2, answered_by = $3, answered_at = NOW()

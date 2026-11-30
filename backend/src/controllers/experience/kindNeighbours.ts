@@ -28,7 +28,9 @@ import type { z } from 'zod/v4';
 import type { KindNeighbours } from '../../api/responses/kindNeighbours.js';
 import type { ImageCredit } from '../../api/responses/experiences.js';
 import { pool } from '../../db/index.js';
-import { MEMBERSHIPS, membershipAdmittedSql, placeOfferedSql } from '../../db/membership.js';
+import { MEMBERSHIPS, admissionWhySql, membershipAdmittedSql, placeOfferedSql } from '../../db/membership.js';
+import type { AdmissionWhy } from '@tyr/shared/admission';
+import type { CurationReasonCode } from '@tyr/shared/curationLog';
 import { notFound } from '../../middleware/errorHandler.js';
 import type { guideArticlesParamSchema } from '../../types/guideArticlesSchema.js';
 import { shownToCallerSql, type CallerParams } from './partRecordRead.js';
@@ -38,7 +40,8 @@ interface NeighbourRow {
   name: string;
   image_url: string | null;
   image_credit: z.infer<typeof ImageCredit> | null;
-  reason?: string | null;
+  why?: AdmissionWhy | null;
+  answer_reason_code?: CurationReasonCode | null;
 }
 
 const neighbourOf = (row: NeighbourRow | undefined): KindNeighbours['kept'] => (row ? {
@@ -77,7 +80,7 @@ export async function getKindNeighbours(
     ),
     pool.query<NeighbourRow>(
       `${askedCte('$2')}
-       SELECT ${NEIGHBOUR_COLUMNS}, n.admission_reason AS reason
+       SELECT ${NEIGHBOUR_COLUMNS}, ${admissionWhySql('n', 'admission')} AS why, l.reason_code AS answer_reason_code
          FROM asked
          JOIN experience_curation_log l ON l.action IN ('arrival_refused', 'admission_confirmed')
          JOIN ${MEMBERSHIPS} n ON n.id = l.record_id
@@ -91,6 +94,8 @@ export async function getKindNeighbours(
   const refusedRow = refused.rows[0];
   return {
     kept: neighbourOf(kept.rows[0]),
-    refused: refusedRow ? { ...neighbourOf(refusedRow)!, reason: refusedRow.reason ?? null } : null,
+    refused: refusedRow
+      ? { ...neighbourOf(refusedRow)!, why: refusedRow.why ?? null, answerReasonCode: refusedRow.answer_reason_code ?? null }
+      : null,
   };
 }

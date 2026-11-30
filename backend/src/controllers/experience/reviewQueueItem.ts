@@ -18,6 +18,8 @@ import type {
 import type { ImageCredit } from '../../api/responses/experiences.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 import type { QueueItemKind } from './reviewQueueVocabulary.js';
+import { sameQuestion, type AdmissionWhy } from '@tyr/shared/admission';
+import type { CurationReasonCode } from '@tyr/shared/curationLog';
 import type { TextSource } from '@tyr/shared/textCredits';
 import type { ListingEndOffer } from '../../services/sync/heritageStatements.js';
 import type { HeritageFacts } from '../../api/responses/reviewQueue.js';
@@ -68,10 +70,11 @@ export interface QueueRow {
   top_region_names?: string[] | null;
   /** The serial site the object is a component of (#2158). */
   part_of?: PartOf | null;
-  admission_note?: string | null;
+  admission_whys?: Array<{ kindId: number; why: AdmissionWhy }> | null;
   in_danger?: boolean;
   danger_since?: number | null;
-  admission_reason?: string | null;
+  admission_why?: AdmissionWhy | null;
+  answer_reason_code?: CurationReasonCode | null;
   answered_at?: Date | null;
   answer_note?: string | null;
   /** What the system recorded about how the kept-out answer came about (#2195). */
@@ -113,8 +116,11 @@ export interface QueueRow {
   find_proposals?: number | null;
   /** The open pairs of a `merge-proposals` card (#1249). */
   merge_pairs?: MergePair[] | null;
-  /** Postgres's jsonb renders the dates as strings, in the schema's shape. */
-  pin_question?: PinQuestion | null;
+  /**
+   * Postgres's jsonb renders the dates as strings, in the schema's shape;
+   * `restated` is worked out here, as a run compares two reasons (`sameQuestion`).
+   */
+  pin_question?: Omit<PinQuestion, 'restated'> | null;
   /** The question of a `visit-question` card (#1770), dated as `pin_question` is. */
   visit_question?: VisitQuestion | null;
   /** The list of a `held-periods` card (#2649), dated as `pin_question` is. */
@@ -212,14 +218,15 @@ export function queueItemOf(row: QueueRow): ReviewQueueItem {
     region_names: row.region_names,
     top_region_names: row.top_region_names,
     part_of: row.part_of,
-    admission_note: row.admission_note,
+    admission_whys: row.admission_whys,
     seen_in: row.seen_in,
     list_kept_outside: row.list_kept_outside,
     listing_end_offer: row.listing_end_offer,
     ...(row.heritage ? { heritage: row.heritage } : {}),
     in_danger: row.in_danger,
     danger_since: row.danger_since,
-    admission_reason: row.admission_reason,
+    admission_why: row.admission_why,
+    answer_reason_code: row.answer_reason_code,
     answered_at: iso(row.answered_at),
     answer_note: row.answer_note,
     answer_system_note: row.answer_system_note,
@@ -258,7 +265,13 @@ export function queueItemOf(row: QueueRow): ReviewQueueItem {
     approximate_points: row.approximate_points,
     find_proposals: row.find_proposals,
     merge_pairs: row.merge_pairs,
-    pin_question: row.pin_question,
+    pin_question: row.pin_question && {
+      ...row.pin_question,
+      // The run says the answered verdict for the same reason again: a question raised by a
+      // run started to ask again about the pins (#1370), not a change.
+      restated: row.pin_question.askedVerdict === row.pin_question.answeredVerdict
+        && sameQuestion(row.pin_question.askedWhy, row.pin_question.answeredWhy),
+    },
     visit_question: row.visit_question,
     held_period: row.held_period,
     time_proposal: row.time_proposal,

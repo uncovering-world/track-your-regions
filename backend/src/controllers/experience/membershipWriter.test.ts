@@ -6,6 +6,7 @@
  */
 
 import { describe, expect, it, vi } from 'vitest';
+import { why } from '@tyr/shared/admission';
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import {
@@ -31,26 +32,26 @@ function fakeClient() {
 const collapse = (sql: string) => sql.replace(/\s+/g, ' ');
 
 describe('answering a refusal', () => {
-  it('confirms unpinned: keeps the reason, publishes nothing, and leaves the answer to the log (#2650)', async () => {
+  it("confirms unpinned: keeps the rule's code, publishes nothing, and leaves the answer to the log (#2650)", async () => {
     const { client, queries } = fakeClient();
     await answerAdmissionOnMembership(client, KUNSTHALLE, MEMBERSHIP, {
-      admitted: false, pin: false, publishes: false, reason: 'no works of its own', curated: [],
+      admitted: false, pin: false, publishes: false, curated: [],
     });
     const sql = collapse(queries[0].sql);
     expect(sql).toContain('UPDATE source_records m');
     expect(sql).not.toContain('answered');
     expect(sql).not.toContain('published_at');
-    expect(queries[0].params).toEqual([MEMBERSHIP, 'refused', 'no works of its own', '[]', KUNSTHALLE.id]);
+    expect(queries[0].params).toEqual([MEMBERSHIP, 'refused', false, '[]', KUNSTHALLE.id]);
   });
 
   it('overrides an arrival: admits and publishes', async () => {
     const { client, queries } = fakeClient();
     await answerAdmissionOnMembership(client, KUNSTHALLE, MEMBERSHIP, {
-      admitted: true, pin: true, publishes: true, reason: null, curated: ['admission'],
+      admitted: true, pin: true, publishes: true, curated: ['admission'],
     });
     const sql = collapse(queries[0].sql);
     expect(sql).toContain("curation_state = 'verified', published_at = COALESCE(published_at, NOW())");
-    expect(queries[0].params).toEqual([MEMBERSHIP, 'admitted', null, '["admission"]', KUNSTHALLE.id]);
+    expect(queries[0].params).toEqual([MEMBERSHIP, 'admitted', true, '["admission"]', KUNSTHALLE.id]);
   });
 });
 
@@ -62,7 +63,7 @@ describe('the other curator writes', () => {
       return { rows: [], rowCount: 1 };
     }) as never);
     await releaseAdmissionPin(client, KUNSTHALLE, MEMBERSHIP, {
-      admitted: false, reason: 'not an art museum — painting-share: 0 painting(s) vs 2 sculptural work(s)',
+      admitted: false, why: why('painting-share', { paintings: 0, sculptures: 2 }),
     });
     const sql = collapse(queries[0].sql);
     expect(sql).toContain('SET admission = $2');
@@ -70,7 +71,7 @@ describe('the other curator writes', () => {
     expect(sql).not.toContain('answered');
     expect(sql).toContain('admission_questioned_at = NULL');
     expect(queries[0].params).toEqual([
-      MEMBERSHIP, 'refused', 'not an art museum — painting-share: 0 painting(s) vs 2 sculptural work(s)', KUNSTHALLE.id,
+      MEMBERSHIP, 'refused', 'painting-share', KUNSTHALLE.id, '{"paintings":0,"sculptures":2}',
     ]);
   });
 
@@ -80,9 +81,9 @@ describe('the other curator writes', () => {
       queries.push({ sql, params });
       return { rows: [], rowCount: 1 };
     }) as never);
-    await releaseAdmissionPin(client, KUNSTHALLE, MEMBERSHIP, { admitted: true, reason: 'ignored' });
+    await releaseAdmissionPin(client, KUNSTHALLE, MEMBERSHIP, { admitted: true, why: why('no-class') });
     expect(collapse(queries[0].sql)).toContain('SET admission = $2');
-    expect(queries[0].params).toEqual([MEMBERSHIP, 'admitted', null, KUNSTHALLE.id]);
+    expect(queries[0].params).toEqual([MEMBERSHIP, 'admitted', null, KUNSTHALLE.id, null]);
   });
 
   it("keeps an asked pin as the answer to what the run now says, and only an asked one (#1367)", async () => {
@@ -100,14 +101,14 @@ describe('the other curator writes', () => {
 
   it('says so, rather than logging a release, where the membership is not the place\'s any more', async () => {
     const { client } = fakeClient();
-    await expect(releaseAdmissionPin(client, KUNSTHALLE, MEMBERSHIP, { admitted: false, reason: 'a reason' })).rejects.toThrow(/was not released/);
+    await expect(releaseAdmissionPin(client, KUNSTHALLE, MEMBERSHIP, { admitted: false, why: why('no-class') })).rejects.toThrow(/was not released/);
   });
 
   it('refuses an arrival with the pin', async () => {
     const { client, queries } = fakeClient();
-    await refuseOnMembership(client, KUNSTHALLE, MEMBERSHIP, 'kept out by a curator', ['admission']);
+    await refuseOnMembership(client, KUNSTHALLE, MEMBERSHIP, 'curator', ['admission']);
     expect(collapse(queries[0].sql)).toContain("SET admission = 'refused'");
-    expect(queries[0].params).toEqual([MEMBERSHIP, 'kept out by a curator', '["admission"]', KUNSTHALLE.id]);
+    expect(queries[0].params).toEqual([MEMBERSHIP, 'curator', '["admission"]', KUNSTHALLE.id]);
   });
 
   it('publishes with the assignments it was handed, the timestamp last', async () => {

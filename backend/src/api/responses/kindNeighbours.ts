@@ -13,6 +13,8 @@
  */
 
 import { z } from 'zod/v4';
+import { CURATION_REASON_CODES } from '@tyr/shared/curationLog';
+import { AdmissionWhy } from './admission.js';
 import { ImageCredit } from './experiences.js';
 
 const KindNeighbour = z.strictObject({
@@ -27,9 +29,12 @@ export const KindNeighbours = z.strictObject({
     'The place of the same kind and type a curator kept most recently, readers offered it; null where none is.',
   ),
   refused: KindNeighbour.extend({
-    reason: z.string().nullable().describe(
-      'Why the place is out of the kind, as the membership records it: a curator\'s "kept out by a curator", or the '
-      + 'rule\'s own reason a curator upheld, which may be about the place\'s fame or state rather than its kind.',
+    why: AdmissionWhy.nullable().describe(
+      'Why the place is out of the kind, as the membership records it: a curator\'s code, or the rule\'s code and '
+      + 'figures a curator upheld, which may be about the place\'s fame or state rather than its kind.',
+    ),
+    answerReasonCode: z.enum(CURATION_REASON_CODES).nullable().describe(
+      "The reason the curator gave with the refusal, the curation log's (#863); null where none was given.",
     ),
   }).nullable().describe(
     'The place of the same kind and type a curator turned away from the kind most recently, one the caller may be shown; '

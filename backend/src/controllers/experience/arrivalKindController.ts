@@ -36,7 +36,6 @@ import { lockExperience } from '../../db/experienceWriter.js';
 import { KINDS, MEMBERSHIPS, membershipToAnswerSql } from '../../db/membership.js';
 import { badRequest, createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import type { arrivalKindBodySchema, idParamSchema } from '../../types/index.js';
-import { CURATOR_REFUSAL_REASON } from './membershipWriter.js';
 import { answeredSourceId, resolveExperienceScope } from './experienceScope.js';
 import { addKindWithin, INSCRIBED_KIND_ID, kindSourceSql } from './kindAddController.js';
 import type { AnswerRefusal } from './lifecycleController.js';
@@ -139,16 +138,16 @@ export async function moveArrivalUnderLock(
 
     if (!stays) {
       // The arrival's no, as a curator's no to an arrival is written: the
-      // verdict, its reason and the pin, so the arriving kind's later runs
+      // verdict, its code and the pin, so the arriving kind's later runs
       // leave it out; who decided and the note in the curation log.
       const curated = [...new Set([...((arrival.curated_fields as string[]) ?? []), 'admission'])];
-      await refuseOnMembership(client, locked.lock, arrivalMembershipId, CURATOR_REFUSAL_REASON, curated);
+      await refuseOnMembership(client, locked.lock, arrivalMembershipId, 'curator', curated);
       // Answered with another kind, the arrival's why is that it is not of its own.
       await logCurationAct(client, {
         experienceId, curatorId: userId, action: 'arrival_refused', regionId: logRegionId,
         membership: { id: arrivalMembershipId, kindId: arrival.kind_id as number }, reasonCode: 'not-this-kind',
         details: {
-          reason: CURATOR_REFUSAL_REASON, note: note ?? null,
+          note: note ?? null,
           movedTo: { membershipId: added.membershipId, kindId, kind: added.kind, type: type ?? null },
         },
       });

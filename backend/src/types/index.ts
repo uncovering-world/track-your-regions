@@ -13,6 +13,7 @@ import { CHECK_VALUES, COLUMN_WIDTHS } from '../db/schema.generated.js';
 import { foldLabel, tidyLabel } from '@tyr/shared/labels';
 import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
 import { CURATION_LOG_ACTIONS, GONE_REASON_CODES, REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
+import { admissionWhyBodySchema } from './admissionWhyBody.js';
 import { safeImageUrlSchema, safeUrlSchema } from './urlSchemas.js';
 import { instantSchema } from './instants.js';
 import { ARTICLE_PATTERN, BBOX_PATTERN, commonsFileUrlSchema, LANGUAGES_PATTERN, TWO_SEARCHED } from './queryPatterns.js';
@@ -732,16 +733,17 @@ export const handBackPinBodySchema = z.object({
 /**
  * A curator's answer to a run that asked again about their admission pin
  * (#1367): `keep` makes the pin answer what the run now says, `release` lets
- * the rule decide. `asked` is what the card showed the run saying, compared
- * under the lock with what is asked now, so an answer never closes a question
- * the curator did not read.
+ * the rule decide. `asked` is what the card showed the run saying, its
+ * verdict and why (#2650), compared under the lock with what is asked now as a
+ * run compares one (`sameQuestion`), so an answer never closes a question the
+ * curator did not read.
  */
 export const pinQuestionAnswerBodySchema = z.object({
   decision: z.enum(['keep', 'release']),
   membershipId: bodyRowIdSchema,
   asked: z.object({
     verdict: z.enum(['admitted', 'refused']),
-    reason: z.string().max(2000).nullable(),
+    why: admissionWhyBodySchema.nullable(),
   }),
   note: z.string().max(1000).optional(),
 });

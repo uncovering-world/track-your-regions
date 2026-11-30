@@ -1,4 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
+import { admissionWhySql } from '../../db/membership.js';
 import { pool } from '../../db/index.js';
 import { reviewQueueQuerySchema } from '../../types/index.js';
 import { answerPinQuestionUnderLock } from './pinQuestionController.js';
@@ -12,15 +14,15 @@ import { getReviewQueue } from './reviewQueueController.js';
  * The fixture is Villa Farnesina as the development catalogue held it on
  * 2026-10-12: put back into Art Museums on 2026-08-08 over the rule's "probe:
  * site class villa", while the run of 2026-10-07 refuses it as "site, not a
- * venue: villa — named by Galatea (25 sitelinks)". Ids are the fixture's own,
+ * venue: villa", named by Galatea. Ids are the fixture's own,
  * deleted before and after.
  */
 
 const FARNESINA = 9530;
 const QID = 'Q9530001';
 const NAME = 'Villa Farnesina (pin fixture)';
-const ANSWERED = 'probe: site class villa — put back by the kept-out card';
-const ASKED = 'site, not a venue: villa — named by Galatea (25 sitelinks)';
+const ANSWERED = why('site-not-venue', { classes: ['villa'] });
+const ASKED = why('site-not-venue', { classes: ['villa'], namedBy: 'Galatea' });
 const ADMIN = '00000000-0000-4000-8000-000000009530';
 
 let adminId = 0;
@@ -44,16 +46,16 @@ beforeEach(async () => {
   );
   membershipId = (await pool.query<{ id: number }>(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curated_fields,
-       admission_pin_verdict, admission_pin_reason,
-       admission_question_verdict, admission_question_reason, admission_questioned_at)
-     SELECT $1, s.kind_id, s.id, $2, 'admitted', '["admission"]', 'refused', $3, 'refused', $4, NOW()
+       admission_pin_verdict, admission_pin_code, admission_pin_evidence,
+       admission_question_verdict, admission_question_code, admission_question_evidence, admission_questioned_at)
+     SELECT $1, s.kind_id, s.id, $2, 'admitted', '["admission"]', 'refused', $3, $4, 'refused', $5, $6, NOW()
        FROM experience_sources s WHERE s.name = 'Art Museums' RETURNING id`,
-    [FARNESINA, QID, ANSWERED, ASKED],
+    [FARNESINA, QID, ANSWERED.code, JSON.stringify(ANSWERED.evidence), ASKED.code, JSON.stringify(ASKED.evidence)],
   )).rows[0].id;
   await pool.query(
     `INSERT INTO experience_curation_log (experience_id, curator_id, action, record_id, kind_id, details)
      SELECT $1, $2, 'admission_overridden', m.id, m.kind_id, $4 FROM source_records m WHERE m.id = $3`,
-    [FARNESINA, adminId, membershipId, JSON.stringify({ reason: ANSWERED, note: 'Raphael’s frescoes are the point' })],
+    [FARNESINA, adminId, membershipId, JSON.stringify({ why: ANSWERED, note: 'Raphael’s frescoes are the point' })],
   );
 });
 
@@ -63,16 +65,17 @@ afterAll(async () => {
 });
 
 const membership = async () => (await pool.query<{
-  admission: string; pinned: boolean; admission_reason: string | null; admission_pin_reason: string | null;
+  admission: string; pinned: boolean; why: AdmissionWhy | null; pin_why: AdmissionWhy | null;
   admission_question_verdict: string | null;
 }>(
-  `SELECT admission, curated_fields ? 'admission' AS pinned, admission_reason, admission_pin_reason,
+  `SELECT admission, curated_fields ? 'admission' AS pinned,
+          ${admissionWhySql('source_records', 'admission')} AS why, ${admissionWhySql('source_records', 'admission_pin')} AS pin_why,
           admission_question_verdict
      FROM source_records WHERE id = $1`,
   [membershipId],
 )).rows[0];
 
-const answer = (decision: 'keep' | 'release', asked = { verdict: 'refused' as const, reason: ASKED as string | null }) =>
+const answer = (decision: 'keep' | 'release', asked: { verdict: 'refused'; why: AdmissionWhy | null } = { verdict: 'refused', why: ASKED }) =>
   answerPinQuestionUnderLock(FARNESINA, adminId, null, { decision, membershipId, asked, note: 'read again' });
 
 describe("a run's question about a pin, in the queue", () => {
@@ -86,7 +89,7 @@ describe("a run's question about a pin, in the queue", () => {
     expect(queue.pinQuestions).toEqual([expect.objectContaining({
       id: FARNESINA, membership_id: membershipId,
       pin_question: expect.objectContaining({
-        answer: 'admitted', answeredReason: ANSWERED, askedVerdict: 'refused', askedReason: ASKED,
+        answer: 'admitted', answeredWhy: ANSWERED, askedVerdict: 'refused', askedWhy: ASKED,
         note: 'Raphael’s frescoes are the point', systemNote: null, restated: false,
       }),
     })]);
@@ -99,7 +102,7 @@ describe("a run's question about a pin, in the queue", () => {
       `INSERT INTO experience_curation_log (experience_id, curator_id, action, record_id, kind_id, details)
        SELECT $1, $2, 'admission_overridden', m.id, m.kind_id, $4 FROM source_records m WHERE m.id = $3`,
       [FARNESINA, adminId, membershipId, JSON.stringify({
-        reason: ANSWERED, systemNote: 'kept when the batch answer of 14 September 2026 was read',
+        why: ANSWERED, systemNote: 'kept when the batch answer of 14 September 2026 was read',
       })],
     );
 
@@ -116,8 +119,8 @@ describe("a run's question about a pin, in the queue", () => {
   it('says when the run asks again in the words the curator answered over (#1370)', async () => {
     // A run started to ask again about the pins: the same refusal, its counts aside.
     await pool.query(
-      `UPDATE source_records SET admission_pin_reason = '17 sitelinks: below the line',
-              admission_question_reason = '19 sitelinks: below the line' WHERE id = $1`,
+      `UPDATE source_records SET admission_pin_code = 'below-line', admission_pin_evidence = '{"sitelinks": 17}',
+              admission_question_code = 'below-line', admission_question_evidence = '{"sitelinks": 19}' WHERE id = $1`,
       [membershipId],
     );
     const queue = await getReviewQueue({
@@ -134,12 +137,12 @@ describe("a curator's answer to it", () => {
 
     expect(outcome.result).toEqual({ experienceId: FARNESINA, membershipId, admission: 'admitted', pinned: true });
     expect(await membership()).toMatchObject({
-      admission: 'admitted', pinned: true, admission_pin_reason: ASKED, admission_question_verdict: null,
+      admission: 'admitted', pinned: true, pin_why: ASKED, admission_question_verdict: null,
     });
     const log = await pool.query(
       "SELECT record_id, details FROM experience_curation_log WHERE experience_id = $1 AND action = 'admission_pin_kept'", [FARNESINA],
     );
-    expect(log.rows[0]).toMatchObject({ record_id: membershipId, details: { reason: ASKED, note: 'read again' } });
+    expect(log.rows[0]).toMatchObject({ record_id: membershipId, details: { why: ASKED, note: 'read again' } });
   });
 
   it("lets the rule decide: the run's refusal written in the pin's place", async () => {
@@ -147,13 +150,13 @@ describe("a curator's answer to it", () => {
 
     expect(outcome.result).toMatchObject({ admission: 'refused', pinned: false });
     expect(await membership()).toMatchObject({
-      admission: 'refused', pinned: false, admission_reason: ASKED, admission_pin_reason: null,
+      admission: 'refused', pinned: false, why: ASKED, pin_why: null,
       admission_question_verdict: null,
     });
   });
 
   it('refuses an answer to a question the run has changed since the card was read', async () => {
-    const outcome = await answer('keep', { verdict: 'refused', reason: ANSWERED });
+    const outcome = await answer('keep', { verdict: 'refused', why: ANSWERED });
 
     expect(outcome.refusal).toMatchObject({ status: 409 });
     expect((await membership()).admission_question_verdict).toBe('refused');

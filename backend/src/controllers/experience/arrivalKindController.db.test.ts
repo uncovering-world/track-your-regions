@@ -60,7 +60,7 @@ afterAll(async () => {
 const move = (body: { kindId: number; type?: string; stays: boolean; note?: string }) =>
   moveArrivalUnderLock(MONUMENT, adminId, null, monuments.id, body);
 const membership = async (id: number) => (await pool.query(
-  `SELECT kind_id, type, admission, admission_reason, curated_fields, curation_state, published_at IS NOT NULL AS published
+  `SELECT kind_id, type, admission, admission_code, curated_fields, curation_state, published_at IS NOT NULL AS published
      FROM source_records WHERE id = $1`, [id],
 )).rows[0];
 const logged = async () => (await pool.query(
@@ -78,12 +78,12 @@ describe('an arrival answered with the kind it belongs in', () => {
 
     // The chosen kind's membership: admitted, published and pinned with its type, as a curator's add is.
     expect(await membership(result!.membershipId)).toEqual({
-      kind_id: monuments.kind_id, type: 'monument', admission: 'admitted', admission_reason: null,
+      kind_id: monuments.kind_id, type: 'monument', admission: 'admitted', admission_code: null,
       curated_fields: ['admission', 'type'], curation_state: 'verified', published: true,
     });
     // The arrival: refused and pinned, as a curator's no to an arrival is, so later runs leave it out.
     expect(await membership(arrival)).toMatchObject({
-      admission: 'refused', admission_reason: 'kept out by a curator', curated_fields: ['admission'],
+      admission: 'refused', admission_code: 'curator', curated_fields: ['admission'],
     });
 
     // Each half recorded the way it always is, each naming the other kind: the pair the rule review reads.
@@ -91,7 +91,7 @@ describe('an arrival answered with the kind it belongs in', () => {
       {
         action: 'arrival_refused', record_id: arrival, kind_id: publicArt.kind_id, reason_code: 'not-this-kind',
         details: {
-          reason: 'kept out by a curator', note: 'a monument to a person',
+          note: 'a monument to a person',
           movedTo: { membershipId: result!.membershipId, kindId: monuments.kind_id, kind: 'Monuments & memorials', type: 'monument' },
         },
       },

@@ -466,9 +466,9 @@ describe('unread contents of each membership that placed them (#1290)', () => {
     await pool.query('DELETE FROM source_records WHERE experience_id = $1', [PLACE]);
     await pool.query(
       `INSERT INTO source_records
-              (experience_id, kind_id, source_id, external_id, curation_state, published_at, admission, admission_reason)
+              (experience_id, kind_id, source_id, external_id, curation_state, published_at, admission, admission_code)
        SELECT $1, s.kind_id, s.id, $2, v.state, CASE WHEN v.state = 'auto' THEN NOW() END, v.admission, v.reason
-         FROM (VALUES ('Art Museums', 'pending', 'refused', 'not a museum'), ('Archaeology', 'auto', 'admitted', NULL))
+         FROM (VALUES ('Art Museums', 'pending', 'refused', 'not-a-museum-class'), ('Archaeology', 'auto', 'admitted', NULL))
               AS v(source, state, admission, reason)
          JOIN experience_sources s ON s.name = v.source`,
       [PLACE, QID],
@@ -509,7 +509,7 @@ describe('a refusal of each membership (#1264)', () => {
   async function refuseArchaeology(): Promise<number> {
     const archaeology = await membershipOf(archaeologySource);
     await pool.query(
-      `UPDATE source_records SET admission = 'refused', admission_reason = 'not an archaeological site'
+      `UPDATE source_records SET admission = 'refused', admission_code = 'not-this-kind'
         WHERE id = $1`,
       [archaeology],
     );
@@ -543,7 +543,7 @@ describe('a refusal of each membership (#1264)', () => {
   it('asks it under the kind whose rule refused once no other kind offers the place', async () => {
     const archaeology = await refuseArchaeology();
     await pool.query(
-      `UPDATE source_records SET admission = 'refused', admission_reason = 'not a museum' WHERE id = $1`,
+      `UPDATE source_records SET admission = 'refused', admission_code = 'not-a-museum-class' WHERE id = $1`,
       [await membershipOf(artSource)],
     );
 
@@ -582,7 +582,7 @@ describe('a refusal of each membership (#1264)', () => {
     const archaeology = await refuseArchaeology();
     const art = await membershipOf(artSource);
     await pool.query(
-      `UPDATE source_records SET admission = 'refused', admission_reason = 'not an art museum'
+      `UPDATE source_records SET admission = 'refused', admission_code = 'painting-share'
         WHERE id = $1`,
       [art],
     );
@@ -608,7 +608,6 @@ describe('a refusal of each membership (#1264)', () => {
       `INSERT INTO experience_curation_log (experience_id, curator_id, action, record_id, kind_id, details)
        SELECT $1, $2, 'admission_pin_released', m.id, m.kind_id, $4 FROM source_records m WHERE m.id = $3`,
       [PLACE, adminId, archaeology, JSON.stringify({
-        reason: 'not an archaeological site',
         systemNote: 'released when the batch answer of 14 September 2026 was read',
       })],
     );

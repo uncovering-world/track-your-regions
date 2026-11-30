@@ -60,8 +60,8 @@ beforeEach(async () => {
   await place(GALLERY, 'East Side Gallery (add fixture)');
   await pool.query(
     `INSERT INTO source_records
-       (experience_id, kind_id, source_id, external_id, admission, admission_reason, curation_state, published_at)
-     VALUES ($1, $2, $3, $4, 'refused', 'a stretch of the Berlin Wall that Wikidata types art museum', 'auto', NOW())`,
+       (experience_id, kind_id, source_id, external_id, admission, admission_code, admission_evidence, curation_state, published_at)
+     VALUES ($1, $2, $3, $4, 'refused', 'editorial', '{"note": "a stretch of the Berlin Wall that Wikidata types art museum"}', 'auto', NOW())`,
     [GALLERY, artMuseums.kind_id, artMuseums.id, QID],
   );
 });

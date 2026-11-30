@@ -26,16 +26,17 @@
  */
 
 import type { z } from 'zod/v4';
+import type { AdmissionWhy } from '@tyr/shared/admission';
+import type { CurationReasonCode } from '@tyr/shared/curationLog';
 import type { KeptOutOfKind, PlaceKindStandings } from '../../api/responses/curation.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { lockExperience, type UnderLock } from '../../db/experienceWriter.js';
 import {
-  KINDS, MEMBERSHIPS, admissionPinnedSql, membershipAdmittedSql, membershipOfferedSql,
+  KINDS, MEMBERSHIPS, admissionPinnedSql, admissionWhySql, membershipAdmittedSql, membershipOfferedSql,
 } from '../../db/membership.js';
 import { CURATOR_SCOPED_REGIONS_CTE, curatorUnrestrictedScopeExists, loggedRegion } from '../../middleware/auth.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import type { idParamSchema, keepOutOfKindBodySchema } from '../../types/index.js';
-import { CURATOR_REFUSAL_REASON } from './membershipWriter.js';
 import { answeredSourceId, resolveExperienceScope } from './experienceScope.js';
 import { addableKinds } from './kindAddController.js';
 import type { AnswerRefusal } from './lifecycleController.js';
@@ -109,11 +110,11 @@ export async function keepOutUnderLock(
 
     // Pinned, so no run puts it back, and in the kept-out list where one click does.
     const curated = [...new Set([...(membership.curated_fields ?? []), 'admission'])];
-    await refuseOnMembership(client, locked.lock, membershipId, CURATOR_REFUSAL_REASON, curated);
+    await refuseOnMembership(client, locked.lock, membershipId, 'curator', curated);
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: 'kept_out', regionId: logRegionId,
       membership: { id: membershipId, kindId: membership.kind_id }, reasonCode,
-      details: { kind: membership.kind, reason: CURATOR_REFUSAL_REASON, note: note ?? null },
+      details: { kind: membership.kind, note: note ?? null },
     });
     await alsoUnderLock?.(client, locked.lock);
     await client.query('COMMIT');
@@ -156,7 +157,8 @@ export async function listPlaceKinds(
   const answered = `((${keptOut}) OR (${added}))`;
   const result = await pool.query<{
     membership_id: number; kind_id: number; kind_name: string; type: string | null;
-    state: 'offered' | 'waiting' | 'kept-out' | 'refused'; reason: string | null; added: boolean;
+    state: 'offered' | 'waiting' | 'kept-out' | 'refused'; why: AdmissionWhy | null; answer_reason_code: CurationReasonCode | null;
+    added: boolean;
     answered_at: Date | null; note: string | null; curator_name: string | null; can_answer: boolean;
   }>(`${CURATOR_SCOPED_REGIONS_CTE}
     SELECT m.id AS membership_id, kd.id AS kind_id, kd.name AS kind_name, m.type,
@@ -164,7 +166,9 @@ export async function listPlaceKinds(
                 WHEN ${membershipAdmittedSql('m')} THEN 'waiting'
                 WHEN ${admissionPinnedSql('m')} THEN 'kept-out'
                 ELSE 'refused' END AS state,
-           CASE WHEN m.admission = 'refused' THEN m.admission_reason END AS reason,
+           CASE WHEN m.admission = 'refused' THEN ${admissionWhySql('m', 'admission')} END AS why,
+           -- A curator's refusal is worded from the curator's own reason (#863), the log's.
+           CASE WHEN ${keptOut} THEN pinned_by.reason_code END AS answer_reason_code,
            COALESCE(${added}, FALSE) AS added,
            ${answer('at')} AS answered_at,
            -- The words stay with the scope, as the pins list keeps a pin out of view outside it.
@@ -191,7 +195,8 @@ export async function listPlaceKinds(
       kindName: row.kind_name,
       type: row.type,
       state: row.state,
-      reason: row.reason,
+      why: row.why,
+      answerReasonCode: row.answer_reason_code,
       added: row.added,
       answeredAt: row.answered_at?.toISOString() ?? null,
       note: row.note,

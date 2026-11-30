@@ -1,7 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { reviewQueueQuerySchema } from '../../types/index.js';
-import { CURATOR_REFUSAL_REASON } from './membershipWriter.js';
 import { keepOutUnderLock, listPlaceKinds } from './keepOutController.js';
 import { answerAdmissionUnderLock } from './lifecycleController.js';
 import { getReviewQueue } from './reviewQueueController.js';
@@ -73,7 +72,7 @@ const arriving = async (): Promise<void> => {
 const caller = () => ({ id: adminId, role: 'admin' } as Express.User);
 const kinds = async () => (await listPlaceKinds({ params: { id: CONCORD }, caller: caller() })).kinds;
 const keepOut = (membershipId: number) =>
-  keepOutUnderLock(CONCORD, adminId, null, { membershipId, note: 'Not a must: only the podium is left' });
+  keepOutUnderLock(CONCORD, adminId, null, { membershipId, note: 'Not a must: only the podium is left', reasonCode: 'not-worth-a-visit' });
 
 describe('where each kind of a place stands', () => {
   it('lists every kind, offered, each one the caller may answer', async () => {
@@ -95,7 +94,7 @@ describe('where each kind of a place stands', () => {
 
   it('says an arrival is waiting', async () => {
     await arriving();
-    expect((await kinds()).find(k => k.membershipId === worship)).toMatchObject({ state: 'waiting', reason: null });
+    expect((await kinds()).find(k => k.membershipId === worship)).toMatchObject({ state: 'waiting', why: null });
   });
 });
 
@@ -103,36 +102,39 @@ describe('taking a published place out of one kind', () => {
   it('refuses that membership as a curator does, pinned, and leaves the other kind offered', async () => {
     expect((await keepOut(archaeology)).result).toEqual({ experienceId: CONCORD, membershipId: archaeology, admission: 'refused' });
 
-    const row = (await pool.query<{ admission: string; pinned: boolean; admission_reason: string }>(
-      "SELECT admission, curated_fields ? 'admission' AS pinned, admission_reason FROM source_records WHERE id = $1",
+    const row = (await pool.query<{ admission: string; pinned: boolean; admission_code: string }>(
+      "SELECT admission, curated_fields ? 'admission' AS pinned, admission_code FROM source_records WHERE id = $1",
       [archaeology],
     )).rows[0];
-    expect(row).toEqual({ admission: 'refused', pinned: true, admission_reason: CURATOR_REFUSAL_REASON });
+    expect(row).toEqual({ admission: 'refused', pinned: true, admission_code: 'curator' });
 
     const log = await pool.query(
-      "SELECT record_id, kind_id, details FROM experience_curation_log WHERE experience_id = $1 AND action = 'kept_out'", [CONCORD],
+      "SELECT record_id, kind_id, reason_code, details FROM experience_curation_log WHERE experience_id = $1 AND action = 'kept_out'", [CONCORD],
     );
     expect(log.rows).toEqual([{
       record_id: archaeology, kind_id: (await pool.query<{ kind_id: number }>(
         'SELECT kind_id FROM source_records WHERE id = $1', [archaeology],
       )).rows[0].kind_id,
-      details: { kind: 'Archaeology', reason: CURATOR_REFUSAL_REASON, note: 'Not a must: only the podium is left' },
+      reason_code: 'not-worth-a-visit',
+      details: { kind: 'Archaeology', note: 'Not a must: only the podium is left' },
     }]);
 
     expect(await kinds()).toEqual(expect.arrayContaining([
       expect.objectContaining({ membershipId: worship, state: 'offered', note: null }),
       expect.objectContaining({
-        membershipId: archaeology, state: 'kept-out', reason: CURATOR_REFUSAL_REASON,
+        membershipId: archaeology, state: 'kept-out', why: { code: 'curator', evidence: {} }, answerReasonCode: 'not-worth-a-visit',
         note: 'Not a must: only the podium is left', curatorName: 'An admin', answeredAt: expect.any(String),
       }),
     ]));
   });
 
-  it("is in the review page's kept-out list, with the curator's words", async () => {
+  // A curator's refusal is read as the curator's, with the reason picked: the
+  // card words it from these two, never as a rule's reason still to be read (#2650).
+  it("is in the review page's kept-out list, with the curator's reason and words", async () => {
     await keepOut(archaeology);
     const read = await getReviewQueue({ query: reviewQueueQuerySchema.parse({ q: NAME }), caller: caller() });
     expect(read.keptOut).toEqual([expect.objectContaining({
-      id: CONCORD, membership_id: archaeology, admission_reason: CURATOR_REFUSAL_REASON,
+      id: CONCORD, membership_id: archaeology, admission_why: { code: 'curator', evidence: {} }, answer_reason_code: 'not-worth-a-visit',
       answer_note: 'Not a must: only the podium is left',
     })]);
   });

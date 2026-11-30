@@ -13,11 +13,10 @@
 import type { QueryResult } from 'pg';
 import { pool } from '../../db/index.js';
 import { CURATOR_SCOPED_REGIONS_CTE } from '../../middleware/auth.js';
-import { KINDS, MEMBERSHIPS } from '../../db/membership.js';
+import { KINDS, MEMBERSHIPS, actOnMembershipSql, admissionWhySql } from '../../db/membership.js';
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
 import { objectContextSelectSql } from './reviewQueueContext.js';
 import { pinQuestionOpenSql } from './reviewQueuePredicates.js';
-import { foldedReasonSql } from '../../services/sync/pinQuestion.js';
 
 /** The filters every card statement of the page carries, and the parameters they bind. */
 export interface PinQuestionContext {
@@ -41,7 +40,7 @@ export interface PinQuestionContext {
  */
 export const PINNED_BY = `LEFT JOIN LATERAL (
       SELECT cl.created_at AS at, cl.details->>'note' AS note, cl.details->>'systemNote' AS system_note,
-             cl.curator_id, cl.region_id, cl.action
+             cl.curator_id, cl.region_id, cl.action, cl.reason_code
         FROM experience_curation_log cl
        WHERE (cl.action IN ('admission_overridden', 'admission_confirmed', 'arrival_refused', 'admission_pin_kept', 'kept_out',
                             'kind_added')
@@ -51,7 +50,7 @@ export const PINNED_BY = `LEFT JOIN LATERAL (
               OR (cl.action = 'visit_question_answered' AND cl.details->>'answer' = 'refused'))
          -- The record's own acts wherever it now stands (a merge moves it), or an act
          -- logged on the place before the log named a record.
-         AND (cl.record_id = m.id OR (cl.experience_id = e.id AND cl.record_id IS NULL AND cl.kind_id IS NULL))
+         AND ${actOnMembershipSql('cl', 'm', 'e.id')}
        ORDER BY cl.created_at DESC, cl.id DESC
        LIMIT 1
     ) pinned_by ON TRUE`;
@@ -90,14 +89,10 @@ export async function queryPinQuestions(ids: number[], ctx: PinQuestionContext):
            jsonb_build_object(
              'answer', m.admission,
              'answeredVerdict', m.admission_pin_verdict,
-             'answeredReason', m.admission_pin_reason,
+             'answeredWhy', ${admissionWhySql('m', 'admission_pin')},
              'askedVerdict', m.admission_question_verdict,
-             'askedReason', m.admission_question_reason,
+             'askedWhy', ${admissionWhySql('m', 'admission_question')},
              'askedAt', m.admission_questioned_at,
-             -- The run says the answered words again: a question raised by a
-             -- run started to ask again about the pins (#1370), not a change.
-             'restated', m.admission_question_verdict IS NOT DISTINCT FROM m.admission_pin_verdict
-                         AND ${foldedReasonSql('m.admission_question_reason')} IS NOT DISTINCT FROM ${foldedReasonSql('m.admission_pin_reason')},
              'answeredAt', pinned_by.at,
              'note', pinned_by.note,
              'systemNote', pinned_by.system_note

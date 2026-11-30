@@ -120,7 +120,7 @@ describe('getReviewQueue', () => {
     // Every membership a rule refused, each in scope by its own source (#1264).
     expect(refusedSql).toMatch(/JOIN source_records m ON m\.experience_id = e\.id\s/);
     expect(refusedSql).not.toContain('m.source_id = e.source_id');
-    expect(refusedSql).toContain('m.admission_reason');
+    expect(refusedSql).toContain("jsonb_build_object('code', m.admission_code");
   });
 
   it('names a curator with a blank display name as "a curator", in the claim and in the decisions before (#998)', async () => {
@@ -156,7 +156,7 @@ describe('getReviewQueue', () => {
   it('returns the confirmed refusals under their own key', async () => {
     const res = makeRes();
     mockQueue(sql => (sql.includes("'kept-out' AS kind")
-      ? [{ id: 6205, name: 'British Museum', admission_reason: 'not an art museum' }]
+      ? [{ id: 6205, name: 'British Museum', admission_why: { code: 'curator', evidence: {} }, answer_reason_code: 'not-this-kind' }]
       : []));
 
     await answerRoute(getReviewQueue2, { user: ADMIN, query: {} } as never, res as never);
@@ -181,13 +181,13 @@ describe('getReviewQueue', () => {
     // Anchored on the card's own label rather than on `m.admission = 'refused'`,
     // which the kept-out statement and the keys union both carry as well.
     mockQueue(sql => (sql.includes("'refused' AS kind")
-      ? [{ id: 6205, name: 'British Museum', admission_reason: 'not an art museum' }]
+      ? [{ id: 6205, name: 'British Museum', admission_why: { code: 'painting-share', evidence: { paintings: 0, sculptures: 5 } } }]
       : []));
 
     await answerRoute(getReviewQueue2, { user: ADMIN, query: {} } as never, res as never);
 
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
-      refused: [expect.objectContaining({ admission_reason: 'not an art museum' })],
+      refused: [expect.objectContaining({ admission_why: { code: 'painting-share', evidence: { paintings: 0, sculptures: 5 } } })],
     }));
   });
 
@@ -376,7 +376,8 @@ describe('getReviewQueue', () => {
     // the exposition is substantially archaeology is nobody's class to answer.
     // The card is where that gets answered, and where a batch can dispose of
     // the row without the object ever being opened (#852), so the note travels
-    // with the rest of the object's context on every card. Through the shared fragment, which is why it
+    // with the rest of the object's context on every card, as the code and figures of why the rule
+    // let it in (#2650). Through the shared fragment, which is why it
     // is asserted on more than the one kind that carries it today: a column
     // added to one query is exactly the drift `objectContextSelectSql` exists
     // to prevent.
@@ -385,7 +386,7 @@ describe('getReviewQueue', () => {
       // Every kind's question off its own membership (ADR-0153), so a place two
       // kinds doubt carries both, and only off a membership its source still
       // lists, whose run can still take the question back.
-      expect(sql).toMatch(/string_agg\(note_m\.facts->>'admissionNote', ' ' ORDER BY note_m\.source_id\), ''\)\s+FROM source_records note_m\s+WHERE note_m\.experience_id = \S+\.id AND note_m\.missing_since IS NULL AND note_m\.source_membership = 'present'\) AS admission_note/);
+      expect(sql).toMatch(/jsonb_agg\(jsonb_build_object\('kindId', note_m\.kind_id, 'why', CASE WHEN note_m\.admission_code IS NULL[\s\S]*?ORDER BY note_m\.source_id\)\s+FROM source_records note_m\s+WHERE note_m\.experience_id = \S+\.id AND [\s\S]*?note_m\.admission = 'admitted' AND note_m\.admission_code IS NOT NULL\) AS admission_whys/);
     }
   });
 
