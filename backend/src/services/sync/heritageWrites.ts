@@ -44,9 +44,10 @@ import { criteriaSet, HERITAGE_FIELDS, type HeritageCriterion, type HeritageFiel
 import { placeFieldUnseen } from '@tyr/shared/placeFields';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import {
-  heritageOf, writeDangerStays, writeInscription, writeListings,
-  type HeldHeritage, type HeritagePeriod, type Inscription, type ListingPeriod, type StoredListing, type StoredStay,
+  heritageOf, writeDangerStays, writeInscription,
+  type HeldHeritage, type HeritagePeriod, type Inscription, type StoredStay,
 } from '../../db/heritageWriter.js';
+import { writeListings, type ListingPeriod, type StoredListing } from '../../db/listingWriter.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import type { SourcedDate } from '../../db/placePeriodsWriter.js';
 import { REMEASURED_SHARE, type ChangeSetResult, type FieldChange, type GatePass } from './changeSet.js';
@@ -203,13 +204,24 @@ export const samePeriods = (a: readonly HeritagePeriod[], b: readonly HeritagePe
 };
 
 /**
- * The listings the run proposes: the list's own where the record holds none;
- * the last one opened again where the list names a site it had ended; the open
- * one with the start the list gives.
+ * An ended listing that holds no date and that no curator decided: the shape
+ * migration 272 gave a site held as former, whose dates the run has not read
+ * yet. The list's own dates are its first ones.
+ */
+const undatedEnd = (listing: StoredListing): boolean =>
+  listing.ended && listing.from === null && listing.until === null && listing.decidedBy === null
+  && listing.sourceId !== CURATOR_SOURCE_ID;
+
+/**
+ * The listings the run proposes: the list's own where the record holds none,
+ * or only an undated end it ends too; the last one opened again where the list
+ * names a site it had ended; the open one with the start the list gives.
  */
 function listingsOf(reading: HeritageReading, stored: readonly StoredListing[]): { listings: StoredListing[]; pass?: GatePass; always?: boolean } {
   const last = stored.at(-1);
-  if (!last) return { listings: [{ ...reading.listing, sourceId: UNESCO_SOURCE_ID, decidedBy: null }], pass: 'first-date' };
+  const first = { ...reading.listing, sourceId: UNESCO_SOURCE_ID, decidedBy: null };
+  if (!last) return { listings: [first], pass: 'first-date' };
+  if (stored.length === 1 && reading.listing.ended && undatedEnd(last)) return { listings: [first], pass: 'first-date' };
   if (last.ended && !reading.listing.ended) {
     return { listings: [...stored.slice(0, -1), { ...last, ended: false, until: null, ending: null, decidedBy: null, sourceId: UNESCO_SOURCE_ID }], always: true };
   }

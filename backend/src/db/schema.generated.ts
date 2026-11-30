@@ -1233,42 +1233,6 @@ export interface PlaceIdentifiersRow {
   recorded_at: Date;
 }
 
-/** The table `place_past_position_regions`. */
-export interface PlacePastPositionRegionsRow {
-  position_id: number;
-  region_id: number;
-}
-
-/** The table `place_past_positions`. */
-export interface PlacePastPositionsRow {
-  id: number;
-  experience_id: number;
-  location: string;
-  from_year: number | null;
-  from_month: number | null;
-  from_day: number | null;
-  from_span: string | null;
-  from_circa: boolean;
-  from_property: string | null;
-  from_statement: string | null;
-  ended: boolean;
-  until_year: number | null;
-  until_month: number | null;
-  until_day: number | null;
-  until_span: string | null;
-  until_circa: boolean;
-  until_property: string | null;
-  until_statement: string | null;
-  from_first: number | null;
-  until_last: number | null;
-  location_statement: string | null;
-  source_id: number;
-  decided_by: number | null;
-  decided_at: Date;
-  created_at: Date;
-  updated_at: Date;
-}
-
 /** The table `place_periods`. */
 export interface PlacePeriodsRow {
   id: number;
@@ -1446,9 +1410,9 @@ export interface RecordListingsRow {
   until_circa: boolean;
   until_property: string | null;
   until_statement: string | null;
+  ending: string | null;
   from_first: number | null;
   until_last: number | null;
-  ending: string | null;
   source_id: number;
   decided_by: number | null;
   decided_at: Date | null;
@@ -2180,8 +2144,6 @@ export const RELATION_SCHEMAS = {
   place_arrival_points: "public",
   place_identifier_verdicts: "public",
   place_identifiers: "public",
-  place_past_position_regions: "public",
-  place_past_positions: "public",
   place_periods: "public",
   place_seasons: "public",
   place_venues: "public",
@@ -2580,12 +2542,6 @@ export const COLUMN_WIDTHS = {
     scheme: 12,
     value: 64,
   },
-  place_past_positions: {
-    from_span: 10,
-    from_property: 12,
-    until_span: 10,
-    until_property: 12,
-  },
   place_periods: {
     says: 8,
     from_span: 10,
@@ -2919,10 +2875,6 @@ export const CHECK_VALUES = {
   },
   place_identifiers: {
     scheme: ["wikidata", "whc", "osm"],
-  },
-  place_past_positions: {
-    from_span: ["decade", "century", "millennium"],
-    until_span: ["decade", "century", "millennium"],
   },
   place_periods: {
     ending: ["destroyed", "demolished", "removed", "collapsed", "closed"],

@@ -77,7 +77,7 @@
 import type { PoolClient } from 'pg';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import {
-  keptAsFormerSql, MEMBERSHIPS, membershipAdmittedSql, membershipVisibleSql, placeOfferedSql, placeVisibleSql, sourcePlacesSql,
+  MEMBERSHIPS, membershipAdmittedSql, membershipVisibleSql, placeOfferedSql, placeVisibleSql, sourcePlacesSql,
   withTypeClaim,
 } from '../../db/membership.js';
 import { shownByPartsSql } from '../../db/readerPredicates.js';
@@ -100,6 +100,7 @@ import {
 import { keptForFamilies, otherFamiliesFields } from './fieldFamilies.js';
 import { isKindFact, splitKindFacts, withOwnFacts } from './kindFacts.js';
 import { heritageOf } from '../../db/heritageWriter.js';
+import { reopenDropped } from '../../db/listingWriter.js';
 import { decideHeritage, withHeritageChanges, writeHeritage, type HeritageDecision, type HeritageReading } from './heritageWrites.js';
 import { fieldsKeptAsStored, keptAsStored, reportedArticle } from './sourceView.js';
 import { catalogueName, type NamedRecord } from './nameTwins.js';
@@ -797,6 +798,21 @@ async function writeOwnLifetime(
 }
 
 /**
+ * The source listing a place is evidence about its membership, exactly as its
+ * absence was: a listing that ended because the source stopped listing it
+ * opens again, and the schema derives the membership present from it. Only
+ * ever toward more visibility, so a source outage still cannot hide anything
+ * (ADR-0020). A listing the list itself ended (delisted) stays: on a kind whose
+ * list is kept outside the catalogue only that list's dates answer it
+ * (`heritageWrites.ts`). A new place holds no listing to open.
+ */
+async function relistOwnMembership(
+  client: PoolClient, locked: LockedExperience | null, row: Record<string, unknown>,
+): Promise<void> {
+  if (locked && row.membership_former) await reopenDropped(client, locked, [row.membership_id as number]);
+}
+
+/**
  * What the list says of a World Heritage Site, through the gate onto the run's
  * own membership (`heritageWrites.ts`), under the lock the upsert holds, as
  * the place's periods are written above.
@@ -1179,19 +1195,6 @@ async function writeUnderLock(
         last_seen_sync_log_id = COALESCE(EXCLUDED.last_seen_sync_log_id, ${MEMBERSHIPS}.last_seen_sync_log_id),
         last_seen_at = NOW(),
         missing_since = NULL,
-        -- The source listing a place is evidence about its membership, exactly
-        -- as its absence was. A curator's 'former' was a claim about the
-        -- source's collection, and the source has just contradicted it;
-        -- leaving it would mark as delisted a place the source currently
-        -- offers, with nothing anywhere to say so. Standing is untouched: a
-        -- listing says nothing about whether the thing still stands. Only ever
-        -- toward more visibility, so a source outage still cannot hide
-        -- anything (ADR-0020). On a kind whose list is kept outside the catalogue
-        -- the listings say it instead, which the schema derives it from
-        -- (listing_derives_membership): the run's write of them reopens a
-        -- listing the list names again (heritageWrites.ts).
-        source_membership = CASE WHEN ${keptAsFormerSql(MEMBERSHIPS)}
-                                 THEN ${MEMBERSHIPS}.source_membership ELSE 'present' END,
         reported_name = EXCLUDED.reported_name,
         reported_subtitle = EXCLUDED.reported_subtitle,
         reported_image_url = EXCLUDED.reported_image_url,
@@ -1202,9 +1205,9 @@ async function writeUnderLock(
         facts = EXCLUDED.facts,
         wikidata_items = COALESCE(EXCLUDED.wikidata_items, ${MEMBERSHIPS}.wikidata_items),
         updated_at = NOW()
-      RETURNING pending_change_sync_log_id
+      RETURNING id AS membership_id, source_membership = 'former' AS membership_former, pending_change_sync_log_id
     )
-    SELECT ins.*, membership.pending_change_sync_log_id
+    SELECT ins.*, membership.membership_id, membership.membership_former, membership.pending_change_sync_log_id
     FROM ins, membership`,
     [
       params.sourceId,
@@ -1267,6 +1270,7 @@ async function writeUnderLock(
   const incoming = snapshotFromParams(written, await incomingOutline(client, params, stored ?? null), shortMove);
   const dates = await writeOwnLifetime(client, locked, row, params, lifetime, Boolean(stored?.seen));
   const heritage = await writeOwnHeritage(client, locked, row, params, options.heritage, held);
+  await relistOwnMembership(client, locked, row);
   const changeSet = withHeritageChanges(withDates(
     proposedBy(stored, computeChangeSet(before, incoming, withTypeClaim(row.curated_fields, stored?.type_claimed), held)), dates,
   ), heritage);

@@ -28,7 +28,7 @@ import type { experienceAdmissionBodySchema, idParamSchema, placeStateBodySchema
 import { answeredSourceId, resolveExperienceScope } from './experienceScope.js';
 import { contentsReached, publishContents, placeAfterRelease } from './publishContents.js';
 import { placementReport } from './placementReport.js';
-import { answerAdmissionOnMembership, setListingVerdict } from './membershipWriter.js';
+import { answerAdmissionOnMembership, answerListings } from './membershipWriter.js';
 import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
 import { answerKindListingUnderLock, sourcedDay, type ListingDay } from './kindListingController.js';
 import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
@@ -203,7 +203,25 @@ export async function answerStateUnderLock(
       actions.push('missing_dismissed');
     }
 
-    await setListingVerdict(client, locked.lock, membership, { curatorId: userId, listingEnd: sourcedDay(answer.listingEnded) });
+    // The verdict is asked of the place, whose own listing reads former only
+    // once every record does (`derive_place_listing()`), so it answers each of
+    // them. A false alarm over a place judged former lists every record again;
+    // over a place still listed it leaves alone a kind a curator already
+    // answered former (`answerKindListingUnderLock`, #1264): the place's
+    // sources hiccupped, but that kind's had dropped it before.
+    const records = await client.query<{ id: number; source_membership: string }>(
+      `SELECT id, source_membership FROM ${MEMBERSHIPS} WHERE experience_id = $1`, [experienceId],
+    );
+    const answered = membership === 'present' && before.source_membership !== 'former'
+      ? records.rows.filter((row) => row.source_membership === 'present')
+      : records.rows;
+    // The flag is each record's (ADR-0084), and the verdict answers it on every
+    // record it answered. A kind answered former keeps its flag through a false
+    // alarm: missing detection never flags a former record again, and the place
+    // reads missing only once every record's flag is set.
+    await answerListings(client, locked.lock, answered.map((row) => row.id), membership, {
+      curatorId: userId, listingEnd: sourcedDay(answer.listingEnded), clearFlag: true,
+    });
 
     // A verdict on the place as a whole: about no one membership.
     for (const action of actions) {

@@ -96,6 +96,14 @@ function makeClient(state?: Record<string, unknown>) {
           }] };
         }
         if (sql.includes('array_agg(el.id)')) return { rows: [{ points: [21, 22], works: [31] }] };
+        // The place's records, one present and one a curator already answered
+        // former, and the ones of them the lock's place holds.
+        if (sql.includes('SELECT id, source_membership FROM source_records WHERE experience_id')) {
+          return { rows: [{ id: 31, source_membership: 'present' }, { id: 32, source_membership: 'former' }] };
+        }
+        if (sql.includes('SELECT id FROM source_records WHERE id = ANY')) {
+          return { rows: (params?.[0] as number[]).map((id) => ({ id })) };
+        }
         return { rows: [] };
       }),
       release: vi.fn(),
@@ -160,7 +168,7 @@ describe('setExperienceState', () => {
     expect(res.status).toHaveBeenCalledWith(403);
   });
 
-  it('clears missing_since on every verdict, including a false alarm', async () => {
+  it('clears missing_since on a false alarm, but not on a kind answered former', async () => {
     mockedQuery.mockResolvedValueOnce({ rows: [{ id: 5, source_id: 1, source_membership: 'present' }] });
     const { client, queries } = makeClient();
     mockedConnect.mockResolvedValue(client);
@@ -171,17 +179,16 @@ describe('setExperienceState', () => {
       makeRes() as never,
     );
 
-    // The flag is each membership's (ADR-0084), so the verdict clears it on
-    // every membership of the place; the place's own copy follows from them.
+    // The flag is each record's (ADR-0084). A false alarm leaves a kind a
+    // curator already answered former alone (#1264): its flag stays, and only
+    // the present record's listings are read, and none reopens.
     const update = queries.find(q => q.sql.includes('UPDATE source_records'));
     expect(update?.sql).toContain('missing_since = NULL');
-    expect(update?.sql).toContain('WHERE m.experience_id = $1');
-    // A false alarm leaves a kind a curator already answered former alone (#1264).
-    expect(update?.params).toEqual([5, 'present', true]);
-    expect(update?.sql).toContain("NOT $3 OR m.source_membership = 'present'");
-    // And a kind whose list is kept outside the catalogue answers through its
-    // listings, which the schema derives the column from (#2648).
-    expect(update?.sql).toContain('THEN m.source_membership ELSE $2 END');
+    expect(update?.params).toEqual([[31], 5]);
+    const read = queries.filter(q => q.sql.includes('FROM record_listings')).map(q => q.params[0]);
+    expect(read).toEqual([31]);
+    // Whether a record is listed is its listings', never a write of the column (#2649).
+    expect(queries.some(q => /SET[^;]*source_membership\s*=/.test(q.sql))).toBe(false);
     // The place's flag follows from its memberships, and a false alarm moves no standing period.
     expect(queries.some(q => q.sql.includes('UPDATE experiences'))).toBe(false);
     expect(queries.some(q => q.sql.includes('INSERT INTO place_periods'))).toBe(false);
@@ -194,9 +201,17 @@ describe('setExperienceState', () => {
     mockedQuery.mockResolvedValueOnce({ rows: [{ id: 5, source_id: 1, source_membership: 'present' }] });
     const { client, queries } = makeClient();
     const answered = client.query.getMockImplementation()!;
-    client.query.mockImplementation(async (sql: string, params?: unknown[]) => (
-      sql.includes('UPDATE source_records m') ? (queries.push({ sql, params: params ?? [] }), { rows: [{ id: 31, kept: true }] }) : answered(sql, params)
-    ));
+    client.query.mockImplementation(async (sql: string, params?: unknown[]) => {
+      if (sql.includes('SELECT id, source_membership FROM source_records WHERE experience_id')) {
+        queries.push({ sql, params: params ?? [] });
+        return { rows: [{ id: 31, source_membership: 'present' }] };
+      }
+      if (sql.includes('list_kept_outside')) {
+        queries.push({ sql, params: params ?? [] });
+        return { rows: [{ kept: true }] };
+      }
+      return answered(sql, params);
+    });
     mockedConnect.mockResolvedValue(client);
 
     await answerRoute(postState, { user: ADMIN, params: { id: '5' }, body: {
@@ -287,7 +302,7 @@ describe('setExperienceState', () => {
 
     expect(queries[0].sql).toBe('BEGIN');
     expect(queries[1].sql).toContain(OBJECT_LOCK);
-    expect(queries.findIndex(q => q.sql.includes('UPDATE source_records'))).toBeGreaterThan(1);
+    expect(queries.findIndex(q => q.sql.includes('INSERT INTO record_listings'))).toBeGreaterThan(1);
   });
 
   it('still records a false alarm the curator did assert', async () => {

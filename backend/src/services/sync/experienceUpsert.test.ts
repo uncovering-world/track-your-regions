@@ -357,16 +357,19 @@ describe('upsertExperienceRecord', () => {
   });
 
   it('puts a former row back to present, since the source now lists it', async () => {
-    given(storedRow({ source_membership: 'former' }));
+    given(storedRow({ source_membership: 'former' }), writtenRow({ membership_id: 77, membership_former: true }));
 
     const result = await upsertExperienceRecord(PARAMS, { syncLogId: 9 });
 
     expect(result.returnedFromMissing).toBe(true);
     const [sql] = upsert();
-    // Back to present, but on a kind whose list is kept outside the catalogue,
-    // where the listings say it (#2648).
-    expect(sql).toContain("THEN source_records.source_membership ELSE 'present' END");
-    expect(sql).toContain('WHERE list_kept_outside');
+    // Back to present through its listing, which opens where its source had
+    // dropped it; the schema derives the column, so the run never writes it
+    // (ADR-0217 decision 4, #2649).
+    expect(membershipSetListOf(sql)).not.toContain('source_membership');
+    const [reopen, params] = callMatching(/UPDATE record_listings/);
+    expect(reopen).toContain("l.ending = 'dropped'");
+    expect(params).toEqual([[77], 501]);
     // Existence is deliberately untouched: a listing says nothing about
     // whether the thing still stands. Asserting the absence of one particular
     // assignment would pass on any other — reject the column outright.
@@ -1033,11 +1036,9 @@ describe('a gated run holds a visible place\'s content, not an unread one\'s', (
     // What those assignments have to say, not merely that they are unguarded.
     expect(onMembership.get('last_seen_at')).toBe('NOW(),');
     expect(onMembership.get('missing_since')).toBe('NULL,');
-    // Present by the gate's leave, on every kind but one whose list is kept
-    // outside the catalogue, where the listings say it (#2648).
-    expect(onMembership.get('source_membership')).toBe(
-      "CASE WHEN source_records.kind_id IN (SELECT id FROM experience_kinds WHERE list_kept_outside)\nTHEN source_records.source_membership ELSE 'present' END,",
-    );
+    // Whether it is listed is its listings', from which the schema derives
+    // the column (ADR-0217 decision 4, #2649).
+    expect(onMembership.has('source_membership')).toBe(false);
 
     // The place's own copy is derived from its memberships by a trigger, so
     // the run writes none of it there.

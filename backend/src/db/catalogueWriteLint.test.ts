@@ -32,7 +32,8 @@ const POINT_WRITE = /^experience_locations and experience_location_placements ar
 const WORK_WRITE = /^treasures, experience_treasures and experience_treasure_placements are written by their writer modules only/;
 const REGION_WRITE = /^regions is written by its writer modules only/;
 const PERIOD_WRITE = /^place_periods and record_periods are written by their writer module only/;
-const HERITAGE_WRITE = /^record_heritage_inscriptions, record_danger_periods and record_listings are written by their writer module only/;
+const HERITAGE_WRITE = /^record_heritage_inscriptions and record_danger_periods are written by their writer module only/;
+const LISTING_WRITE = /^record_listings is written by its writer module only/;
 
 describe('the catalogue lint rules', () => {
   // The first lint in a worker loads the whole config and its plugins; pay it
@@ -159,7 +160,6 @@ describe('the catalogue lint rules', () => {
   });
 
   it.each([
-    ['a listing closed in a controller', 'export const q = `UPDATE record_listings SET ended = true WHERE record_id = $1`;\n', 'src/controllers/experience/lint-fixture.ts'],
     ['a stay written in the run\'s upsert', 'export const q = `INSERT INTO record_danger_periods (record_id, ordinal) VALUES ($1, 1)`;\n', 'src/services/sync/experienceUpsert.ts'],
     ['an inscription taken off in a sync service', "export const q = 'delete from record_heritage_inscriptions where record_id = $1';\n", 'src/services/sync/lint-fixture.ts'],
   ])('refuses a write to a site\'s inscription outside its writer (#2648): %s', async (_, code, file) => {
@@ -167,10 +167,26 @@ describe('the catalogue lint rules', () => {
   });
 
   it.each([
-    ['a read', 'export const q = `SELECT from_year FROM record_listings WHERE record_id = $1`;\n', 'src/db/inscription.ts'],
-    ['the writer module', 'export const q = `UPDATE record_listings SET ended = true WHERE record_id = $1`;\n', 'src/db/heritageWriter.ts'],
-    ['the seed', 'export const q = `INSERT INTO record_listings (record_id, ordinal) VALUES ($1, 1)`;\n', 'src/db/seed/lint-fixture.ts'],
+    ['a read', 'export const q = `SELECT criteria FROM record_heritage_inscriptions WHERE record_id = $1`;\n', 'src/db/inscription.ts'],
+    ['the writer module', 'export const q = `UPDATE record_danger_periods SET ended = true WHERE record_id = $1`;\n', 'src/db/heritageWriter.ts'],
+    ['the seed', 'export const q = `INSERT INTO record_danger_periods (record_id, ordinal) VALUES ($1, 1)`;\n', 'src/db/seed/lint-fixture.ts'],
   ])('lets a write to a site\'s inscription stand where it belongs, or a statement that is no write: %s', async (_, code, file) => {
     expect((await reported(code, file)).some(m => HERITAGE_WRITE.test(m))).toBe(false);
+  });
+
+  it.each([
+    ['a listing closed in a controller', 'export const q = `UPDATE record_listings SET ended = true WHERE record_id = $1`;\n', 'src/controllers/experience/lint-fixture.ts'],
+    ['a listing opened in the run\'s upsert', 'export const q = `INSERT INTO record_listings (record_id, ordinal) VALUES ($1, 1)`;\n', 'src/services/sync/experienceUpsert.ts'],
+    ['a listing written in the heritage writer', 'export const q = `UPDATE record_listings SET ended = true WHERE record_id = $1`;\n', 'src/db/heritageWriter.ts'],
+  ])('refuses a write to a record\'s listings outside its writer (#2649): %s', async (_, code, file) => {
+    expect((await reported(code, file)).some(m => LISTING_WRITE.test(m))).toBe(true);
+  });
+
+  it.each([
+    ['a read', 'export const q = `SELECT from_year FROM record_listings WHERE record_id = $1`;\n', 'src/db/inscription.ts'],
+    ['the writer module', 'export const q = `UPDATE record_listings SET ended = true WHERE record_id = $1`;\n', 'src/db/listingWriter.ts'],
+    ['the seed', 'export const q = `INSERT INTO record_listings (record_id, ordinal) VALUES ($1, 1)`;\n', 'src/db/seed/lint-fixture.ts'],
+  ])('lets a write to a record\'s listings stand where it belongs, or a statement that is no write: %s', async (_, code, file) => {
+    expect((await reported(code, file)).some(m => LISTING_WRITE.test(m))).toBe(false);
   });
 });

@@ -1,6 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from './experienceUpsert.js';
+import { recordIds, setListed } from '../../testSupport/listings.js';
 
 /**
  * A place whose label another place of the catalogue carries is named apart,
@@ -137,9 +138,7 @@ describe('a twin is named apart across the catalogue (#1967)', () => {
   it('keeps the label bare once the source of its twin says it no longer lists it', async () => {
     await seed(TREPTOWER, TREPTOWER_ID, [publicArt, monuments], NAMED_APART, 'pending');
     await seed(TIERGARTEN, TIERGARTEN_ID, [monuments], LABEL);
-    await pool.query(
-      "UPDATE source_records SET source_membership = 'former' WHERE experience_id = $1", [TIERGARTEN],
-    );
+    await setListed(await recordIds('r.experience_id = $1', [TIERGARTEN]), 'former');
 
     await upsertExperienceRecord(record(monuments));
 

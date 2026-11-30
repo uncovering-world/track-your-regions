@@ -84,6 +84,12 @@
    "kind": "invariant"
   },
   {
+   "trigger": "trg_new_record_listing_is_derived",
+   "table": "source_records",
+   "function": "membership_listing_is_derived",
+   "kind": "invariant"
+  },
+  {
    "trigger": "trg_inscription_area_marks_pairing",
    "table": "record_heritage_inscriptions",
    "function": "inscription_area_marks_pairing",
@@ -132,9 +138,9 @@
   },
   {
    "table": "record_listings",
-   "writer": "db/heritageWriter.ts",
+   "writer": "db/listingWriter.ts",
    "reader": "db/inscription.ts",
-   "when": "the UNESCO run's write of a site, and a curator's former or present, under the place's lock"
+   "when": "a run's write of a membership or a part's record, and a curator's former or present, under the place's lock"
   }
  ],
  "column_writers": [
@@ -146,6 +152,14 @@
    ],
    "writer": "refresh_standing",
    "why": "whether a place stands today and whether it is gone are derived from its standing periods (ADR-0217 decision 5); stands_today_is_derived refuses any other value"
+  },
+  {
+   "table": "source_records",
+   "columns": [
+    "source_membership"
+   ],
+   "writer": "listing_derives_membership",
+   "why": "whether a membership, or a part's record in its whole, is listed today is derived from its listing periods (ADR-0217 decision 4); membership_listing_is_derived refuses any other value"
   }
  ]
 }

@@ -3500,11 +3500,12 @@ COMMENT ON COLUMN source_records.stands_today IS 'Whether the membership stands 
 -- each one. Partial on the two terms a predicate can imply, never on the kind
 -- or the crowding, which are asked of other tables, nor on the standing, which
 -- a card and search do not ask; id is carried so a read's crowding check stays
--- inside the index, and stands_today so a list's, a count's and the map's
--- (membershipShownSql) does too: without it every probe fetched the
--- membership from the heap. Declared after stands_today, which it carries.
+-- inside the index, and stands_today and source_membership so a list's, a
+-- count's and the map's (membershipShownSql: standing and listed) does too:
+-- without them every probe fetched the membership from the heap. Declared
+-- after stands_today, which it carries.
 CREATE INDEX IF NOT EXISTS idx_source_records_reader
-    ON source_records(experience_id, kind_id) INCLUDE (id, stands_today)
+    ON source_records(experience_id, kind_id) INCLUDE (id, stands_today, source_membership)
     WHERE admission <> 'refused' AND curation_state <> 'pending';
 
 
@@ -9160,56 +9161,6 @@ CREATE TABLE IF NOT EXISTS place_seasons (
 CREATE INDEX IF NOT EXISTS idx_place_seasons_of ON place_seasons (experience_id);
 CREATE INDEX IF NOT EXISTS idx_place_seasons_at ON place_seasons (at_experience_id) WHERE at_experience_id IS NOT NULL;
 
-CREATE TABLE IF NOT EXISTS place_past_positions (
-    id               SERIAL CONSTRAINT place_past_positions_pkey PRIMARY KEY,
-    experience_id    INTEGER NOT NULL CONSTRAINT place_past_positions_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
-        -- the record that moved: the Arch of Neutrality in Ashgabat.
-    location         geometry(Point, 4326) NOT NULL,
-        -- where it stood then: 37.9369, 58.3800 (the city centre). Today's point stays experiences.location.
-    -- the period block, the same seventeen columns and comments as place_periods:
-    from_year INTEGER, from_month SMALLINT, from_day SMALLINT,
-    from_span VARCHAR(10) CONSTRAINT place_past_positions_from_span_check CHECK (from_span IN ('decade', 'century', 'millennium')),
-    from_circa BOOLEAN NOT NULL DEFAULT false,
-    from_property VARCHAR(12) CONSTRAINT place_past_positions_from_property_check CHECK (from_property ~ '^P[1-9][0-9]*$'),
-    from_statement TEXT CONSTRAINT place_past_positions_from_statement_check CHECK (source_id_fits_scheme('wikidata-statement', from_statement)),
-    ended BOOLEAN NOT NULL DEFAULT false,
-    until_year INTEGER, until_month SMALLINT, until_day SMALLINT,
-    until_span VARCHAR(10) CONSTRAINT place_past_positions_until_span_check CHECK (until_span IN ('decade', 'century', 'millennium')),
-    until_circa BOOLEAN NOT NULL DEFAULT false,
-    until_property VARCHAR(12) CONSTRAINT place_past_positions_until_property_check CHECK (until_property ~ '^P[1-9][0-9]*$'),
-    until_statement TEXT CONSTRAINT place_past_positions_until_statement_check CHECK (source_id_fits_scheme('wikidata-statement', until_statement)),
-    from_first INTEGER, until_last INTEGER,
-        -- 1998 -> 2010, ended. A record that moved keeps one stood period (ADR-0217 d11).
-    location_statement TEXT CONSTRAINT place_past_positions_location_statement_check CHECK (source_id_fits_scheme('wikidata-statement', location_statement)),
-        -- the P625 statement with an end time it was proposed from.
-    source_id        INTEGER NOT NULL CONSTRAINT place_past_positions_source_id_fkey REFERENCES experience_sources(id),
-    decided_by       INTEGER CONSTRAINT place_past_positions_decided_by_fkey REFERENCES users(id) ON DELETE SET NULL,
-    decided_at       TIMESTAMPTZ NOT NULL,
-        -- a past position is a proposal a curator answers (ADR-0217 d11, d13).
-    created_at       TIMESTAMPTZ NOT NULL DEFAULT now(),
-    updated_at       TIMESTAMPTZ NOT NULL DEFAULT now(),
-    CONSTRAINT place_past_positions_period CHECK (period_ok(
-        from_year, from_month, from_day, from_span, from_circa, ended,
-        until_year, until_month, until_day, until_span, until_circa, from_first, until_last)),
-    CONSTRAINT place_past_positions_ended CHECK (ended)
-);
-CREATE INDEX IF NOT EXISTS idx_place_past_positions_of ON place_past_positions (experience_id);
--- ADR-0217 decision 11: the catalogue as of a date is read with its past positions — lists, kinds and counts —
--- so a past position is placed in regions and searched by place like today's pin. London Bridge (in London until
--- 1968, at Lake Havasu City since 1971) counts in London as of 1965; the Arch of Neutrality is drawn at the city
--- centre for a date before 2010. The as-of reader takes the position whose period meets the date, else the pin.
-CREATE INDEX IF NOT EXISTS idx_place_past_positions_location ON place_past_positions USING GIST (location);
-
--- Derived: the open leaf regions each past position lies in, written only by
--- refresh_place_shape_regions() (with its slice of #2458), with the record's shape regions, from the same placement rule applied to
--- the past point. Read by the as-of lists and counts.
-CREATE TABLE IF NOT EXISTS place_past_position_regions (
-    position_id integer NOT NULL CONSTRAINT place_past_position_regions_position_id_fkey REFERENCES place_past_positions(id) ON DELETE CASCADE,
-    region_id   integer NOT NULL CONSTRAINT place_past_position_regions_region_id_fkey REFERENCES regions(id) ON DELETE CASCADE,
-    CONSTRAINT place_past_position_regions_pkey PRIMARY KEY (position_id, region_id)
-);
-CREATE INDEX IF NOT EXISTS idx_place_past_position_regions_region ON place_past_position_regions (region_id);
-
 CREATE TABLE IF NOT EXISTS experience_time_proposals (
     id               SERIAL CONSTRAINT experience_time_proposals_pkey PRIMARY KEY,
     experience_id    INTEGER NOT NULL CONSTRAINT experience_time_proposals_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
@@ -9267,7 +9218,7 @@ CREATE TABLE IF NOT EXISTS experience_time_proposals (
     refused_by       INTEGER CONSTRAINT experience_time_proposals_refused_by_fkey REFERENCES users(id) ON DELETE SET NULL,
     refused_at       TIMESTAMPTZ,
         -- the answer: decided (its completed row was written to place_periods, place_seasons,
-        -- record_listings or place_past_positions) or refused (nothing written; Wikidata's stale
+        -- or record_listings) or refused (nothing written; Wikidata's stale
         -- 'temporarily closed' on the Ipiranga Museum would be refused, were it read).
     created_at       TIMESTAMPTZ NOT NULL DEFAULT now(),
     CONSTRAINT experience_time_proposals_period CHECK (period_ok(

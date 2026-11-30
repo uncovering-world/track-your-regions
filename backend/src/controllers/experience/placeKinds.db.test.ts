@@ -2,6 +2,7 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { placeKindsSql } from '../../db/membership.js';
 import { getWorldPoints } from './worldPointsController.js';
+import { recordIds, setListed } from '../../testSupport/listings.js';
 
 /**
  * A place in several kinds is found in each of them (#1245, ADR-0084), executed
@@ -83,10 +84,10 @@ describe('a place in several kinds (ADR-0084)', () => {
 
   it('carries each kind\'s own listing, so a kind its source delisted reads former alone (#1289)', async () => {
     await pool.query(
-      `UPDATE source_records SET source_membership = 'former', missing_since = NOW()
-        WHERE experience_id = $1 AND source_id = $2`,
+      'UPDATE source_records SET missing_since = NOW() WHERE experience_id = $1 AND source_id = $2',
       [CAPITOLINE, archaeology.id],
     );
+    await setListed(await recordIds('r.experience_id = $1 AND r.source_id = $2', [CAPITOLINE, archaeology.id]), 'former');
 
     const result = await pool.query(
       `SELECT e.source_membership, ${placeKindsSql('e')} AS kinds FROM experiences e WHERE e.id = $1`, [CAPITOLINE],
