@@ -144,6 +144,8 @@ export const ACTION_LABELS: Record<CurationLogAction, { label: string; color: st
   time_proposal_answered: { label: 'Closure or season answered', color: BLUE },
   closure_changed: { label: 'Closure changed', color: BLUE },
   season_changed: { label: 'Season changed', color: BLUE },
+  // A run that refuses a place it had let in, which asks the curator again (#2650).
+  admission_changed: { label: 'Taken out by a run', color: AMBER },
   // A published place taken out of one kind from its own card, with no
   // question asked (#2022): red like the other refusals, named for the kind.
   kept_out: { label: 'Taken out of a kind', color: RED },
@@ -558,7 +560,7 @@ function formatPartEdit(
  * The acts about the place as a whole across sources — a merge, its undo, a
  * choice between two sources' views — and the one about its components' items.
  */
-const PLACE_ACT_DETAILS: Record<string, (d: Record<string, unknown>) => string | null> = {
+const PLACE_ACT_DETAILS: Record<string, (d: Record<string, unknown>, entry: CurationLogEntry) => string | null> = {
   merged: d => formatMerge('merged', d),
   merge_undone: d => formatMerge('merge_undone', d),
   separated: d => formatSeparation(d),
@@ -573,7 +575,7 @@ const PLACE_ACT_DETAILS: Record<string, (d: Record<string, unknown>) => string |
   closure_changed: d => formatClosureChanged(d),
   season_changed: d => formatSeasonChanged(d),
   kept_out: d => formatKeptOut(d),
-  kind_added: d => formatKindAdded(d),
+  kind_added: (d, entry) => formatKindAdded(d, entry.kind_id ?? null),
   find_site_answered: d => formatFindSiteAnswered(d),
   crowding_answered: d => formatCrowdingAnswered(d),
   identifier_settled: d => formatIdentifierSettled(d),
@@ -625,7 +627,7 @@ export function formatLogDetails(entry: CurationLogEntry): string | null {
   if (entry.action === 'declined_held') return formatDeclinedHeld(d);
   if (KEEP_OUT_ACTIONS.has(entry.action)) return formatKeepOut(entry.action, d);
   const ofPlaces = PLACE_ACT_DETAILS[entry.action];
-  if (ofPlaces) return ofPlaces(d);
+  if (ofPlaces) return ofPlaces(d, entry);
   // `unrejected`, `added_to_region` and `removed_from_region` never reach this line:
   // their writers insert no `details` at all, and the region their act was about is
   // already rendered beside the curator's name from the entry's own `region_name`.
@@ -788,10 +790,10 @@ function formatFindSiteAnswered(d: Record<string, unknown>): string | null {
   return null;
 }
 
-function formatKindAdded(d: Record<string, unknown>): string | null {
+function formatKindAdded(d: Record<string, unknown>, kindId: number | null): string | null {
   const kind = typeof d.kind === 'string' ? d.kind : 'a kind';
-  const type = typeof d.type === 'string' && typeof d.kindId === 'number'
-    ? typeLabelFor(d.kindId, d.type).toLowerCase() : null;
+  const type = typeof d.type === 'string' && kindId !== null
+    ? typeLabelFor(kindId, d.type).toLowerCase() : null;
   // An arrival answered with this kind instead (#2213): where it came from, and what was asked of it
   // there. A stay is the curator's request, not its outcome: the arrival's publish follows the
   // commit and can be refused, and its own entry says whether it was published.
@@ -960,11 +962,13 @@ export function catalogueMerge(entry: { action: string; details?: unknown }): bo
  * Who a history row names when the catalogue made it rather than a curator,
  * or null for a curator's row: its own merge of two places on one Wikidata
  * item (ADR-0086), its own acceptance of component candidates of the
- * point's own name at the point (ADR-0141), and its own *part of* read off
- * Wikidata's statement (ADR-0150).
+ * point's own name at the point (ADR-0141), its own *part of* read off
+ * Wikidata's statement (ADR-0150), and a run that refused a place it had let
+ * in (#2650).
  */
 export function catalogueActor(entry: { action: string; details?: unknown }): string | null {
   if (catalogueMerge(entry)) return 'The catalogue — one Wikidata item';
+  if (entry.action === 'admission_changed') return 'A run';
   const details = entry.details as { catalogue?: unknown } | null | undefined;
   if (entry.action === 'component_items_answered' && details?.catalogue === 'exact') {
     return 'The catalogue — the same name at the point';

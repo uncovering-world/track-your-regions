@@ -82,6 +82,14 @@ describe('the curation activity feed (#611)', () => {
     expect(await screen.findByRole('option', { name: 'A former curator' })).toBeInTheDocument();
   });
 
+  it("offers no run's own act among the actions, since the feed leaves them out (#2650)", async () => {
+    renderPanel();
+    await screen.findByText('Villa Farnesina');
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Action' }));
+    expect(await screen.findByRole('option', { name: 'Published' })).toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: 'Taken out by a run' })).not.toBeInTheDocument();
+  });
+
   it('asks for one action and one curator, an admin among them, back at the first page', async () => {
     renderPanel();
     await screen.findByText('Villa Farnesina');

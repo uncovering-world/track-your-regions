@@ -21,8 +21,8 @@ import {
 } from './curationLog';
 
 /** An entry as the controllers write it. */
-function entry(action: string, details: Record<string, unknown>) {
-  return { id: 1, action, details, curator_id: 1, created_at: '2026-08-15T09:12:00Z' } as never;
+function entry(action: string, details: Record<string, unknown>, kindId: number | null = null) {
+  return { id: 1, action, details, curator_id: 1, kind_id: kindId, created_at: '2026-08-15T09:12:00Z' } as never;
 }
 
 describe('a point verdict in the object’s history', () => {
@@ -163,7 +163,6 @@ describe('a verdict on the whole object', () => {
       membership: { old: 'present', new: 'present' },
       gone: { old: false, new: true },
       note: 'Blown up on 6 June 2023',
-      reasonCode: 'missing-from-rule',
     }))).toBe('“Blown up on 6 June 2023”');
     expect(formatLogDetails(entry('marked_former', {
       membership: { old: 'present', new: 'former' },
@@ -185,13 +184,13 @@ describe('an arrival answered with the kind it belongs in (#2213)', () => {
   it('names the other kind on both of its rows', () => {
     // The Monument to Peter I: arrived in Public art, belongs in Monuments & memorials.
     expect(formatLogDetails(entry('kind_added', {
-      kind: 'Monuments & memorials', kindId: 6, type: 'monument', note: 'a monument to a person',
+      kind: 'Monuments & memorials', type: 'monument', note: 'a monument to a person',
       fromArrival: { kind: 'Public art', kindId: 3, stays: false },
-    }))).toBe('Into Monuments & memorials · monument — from its arrival in Public art, kept out there — “a monument to a person”');
+    }, 6))).toBe('Into Monuments & memorials · monument — from its arrival in Public art, kept out there — “a monument to a person”');
     expect(formatLogDetails(entry('kind_added', {
-      kind: 'Monuments & memorials', kindId: 6, type: 'monument',
+      kind: 'Monuments & memorials', type: 'monument',
       fromArrival: { kind: 'Public art', kindId: 3, stays: true },
-    }))).toBe('Into Monuments & memorials · monument — from its arrival in Public art, asked to be published there too');
+    }, 6))).toBe('Into Monuments & memorials · monument — from its arrival in Public art, asked to be published there too');
     expect(formatLogDetails(entry('arrival_refused', {
       note: 'a monument to a person', movedTo: { kind: 'Monuments & memorials', kindId: 6, type: 'monument' },
     }))).toBe('It belongs in Monuments & memorials instead — “a monument to a person”');
@@ -284,7 +283,6 @@ describe('a correction of World Heritage facts (#2648)', () => {
     const line = formatLogDetails(entry('edited', {
       'heritage.criteria': { old: ['(i)', '(ii)', '(iii)'], new: ['(i)', '(ii)', '(iii)', '(vi)'] },
       'heritage.area': { old: null, new: 12 },
-      reasonCode: 'source-page',
     })) as string;
 
     expect(line.split('\n')).toEqual([
@@ -552,6 +550,9 @@ describe("the catalogue's own acts in the history (ADR-0086, ADR-0141)", () => {
       .toBe('The catalogue — the same name at the point');
     expect(catalogueActor({ action: 'component_items_answered', details: { accepted: [], refused: [] } })).toBeNull();
     expect(catalogueActor({ action: 'merged', details: { reason: 'curator', mergeId: 2 } })).toBeNull();
+    // Aqua Claudia refused by the Archaeology run that had let it in (#2650).
+    expect(catalogueActor({ action: 'admission_changed', details: null })).toBe('A run');
+    expect(actionLabel('admission_changed')?.label).toBe('Taken out by a run');
   });
 });
 

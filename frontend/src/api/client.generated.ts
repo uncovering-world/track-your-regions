@@ -4215,6 +4215,7 @@ export const CurationLogEntryAction = {
   time_proposal_answered: 'time_proposal_answered',
   closure_changed: 'closure_changed',
   season_changed: 'season_changed',
+  admission_changed: 'admission_changed',
 } as const;
 
 /**
@@ -4250,8 +4251,10 @@ export interface CurationLogEntry {
      * @nullable
      */
   folded_name: string | null;
+  /** The kind the act was about; null where it names none. */
+  kind_id: number | null;
   /**
-     * The kind the act was about, by the membership its details name; null where it names none.
+     * The kind the act was about, by name; null where it names none.
      * @nullable
      */
   kind_name: string | null;
