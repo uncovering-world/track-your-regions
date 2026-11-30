@@ -178,26 +178,27 @@ describe("a run started to ask again about the source's pins (#1370)", () => {
   };
 
   it('asks about a pin it disagrees with in the very words the curator answered', async () => {
-    expect(await runWith([{ externalId: QID, why: ANSWERED }], [], true)).toEqual({ asked: 1, agreed: 0, standing: 0 });
+    expect(await runWith([{ externalId: QID, why: ANSWERED }], [], true)).toEqual({ asked: 1, waiting: 0, agreed: 0, standing: 0 });
     expect(await membership()).toMatchObject({
       admission: 'admitted', admission_question_verdict: 'refused', admission_question_why: ANSWERED,
     });
   });
 
   it('leaves such a pin standing on an ordinary run, and counts it', async () => {
-    expect(await runWith([{ externalId: QID, why: ANSWERED }], [], false)).toEqual({ asked: 0, agreed: 0, standing: 1 });
+    expect(await runWith([{ externalId: QID, why: ANSWERED }], [], false)).toEqual({ asked: 0, waiting: 0, agreed: 0, standing: 1 });
     expect((await membership()).admission_question_verdict).toBeNull();
   });
 
   it('keeps the question it raised through the ordinary runs after it, until a curator answers', async () => {
     await runWith([{ externalId: QID, why: ANSWERED }], [], true);
     const raised = await membership();
-    expect(await runWith([{ externalId: QID, why: ANSWERED }], [], false)).toEqual({ asked: 1, agreed: 0, standing: 0 });
+    // Still asked, and counted as such: nothing new reaches the curator.
+    expect(await runWith([{ externalId: QID, why: ANSWERED }], [], false)).toEqual({ asked: 0, waiting: 1, agreed: 0, standing: 0 });
     expect(await membership()).toMatchObject({
       admission_question_verdict: 'refused', admission_question_why: ANSWERED, admission_questioned_at: raised.admission_questioned_at,
     });
     // Once the rule comes round to the curator, the question closes as any does.
-    expect(await runWith([], [QID], false)).toEqual({ asked: 0, agreed: 1, standing: 0 });
+    expect(await runWith([], [QID], false)).toEqual({ asked: 0, waiting: 0, agreed: 1, standing: 0 });
     expect((await membership()).admission_question_verdict).toBeNull();
   });
 
@@ -205,12 +206,12 @@ describe("a run started to ask again about the source's pins (#1370)", () => {
     // Reason A answered; a run refuses for B and asks; the next refuses for A again.
     await runWith([{ externalId: QID, why: MUSEUM_SITE }], [], false);
     expect((await membership()).admission_question_why).toEqual(MUSEUM_SITE);
-    expect(await runWith([{ externalId: QID, why: ANSWERED }], [], false)).toEqual({ asked: 0, agreed: 0, standing: 1 });
+    expect(await runWith([{ externalId: QID, why: ANSWERED }], [], false)).toEqual({ asked: 0, waiting: 0, agreed: 0, standing: 1 });
     expect((await membership()).admission_question_verdict).toBeNull();
   });
 
   it('asks nothing about a pin it agrees with, and counts it', async () => {
-    expect(await runWith([], [QID], true)).toEqual({ asked: 0, agreed: 1, standing: 0 });
+    expect(await runWith([], [QID], true)).toEqual({ asked: 0, waiting: 0, agreed: 1, standing: 0 });
     expect((await membership()).admission_question_verdict).toBeNull();
   });
 });
