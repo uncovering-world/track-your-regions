@@ -7726,7 +7726,29 @@ did), all skipping a membership whose `curated_fields` holds
   Wikidata item for the same ground. Guarded by the run finishing clean and uncancelled and by
   the admitted set holding at least half the previous one — looser than missing detection's
   90 %, because that floor guards a listing and this one guards a rule, and a rule is meant to
-  move the set.
+  move the set. It is also what holds every refusal of the source to this run's reason (#2650):
+  a refused membership the run neither admitted nor named gets the sweep's code, `not-in-run`,
+  whatever an earlier run wrote there or nothing at all. A refusal the run named keeps its rule's
+  code (the named ids are handed to the sweep), and one already holding the sweep's code is not
+  written again.
+
+**Each tier names what the source holds refused in it**, so the refusal carries the rule's code
+and this run's figures rather than the sweep's (#2650). `readWorldMemory`
+(`places/worldMemory.ts`) reads the source's refused memberships by the tier that last admitted
+them (`WorldMemory.refused`). The world tier's `worldStanding` judges one by the bars to enter,
+never the stay share, and lets it fall again under them as `below-world-bars` with its
+figures; `namesRefusal` names the rule's refusal of one the long tail would otherwise leave
+unnamed. The surroundings tier's `survivorsOf` judges one as a newcomer and names it with the
+cut's reason. These are refusals that stand (`FilteredEntity.standing`): `markRefused` writes
+their code and evidence, and the changeset neither counts them nor keeps a row for them
+(`recordFilteredEntities`), since a refusal that stays one is no change. A refusal a tier
+names as news (a row the kind admitted, one at the pool's floor, one a bar would admit) is
+recorded as before. Where two doors or tiers name one id, a refusal that is news wins over one
+that stands (`nameOnce` in `syncContract.ts`), and a standing refusal shadows no refusal of a
+held object (`refusedContents`); a run's log line counts the standing ones apart
+(`refusedWords`). A refused row with no surroundings read is no candidate, as a newcomer so
+placed is none: the surroundings never admit it, and it is named only where the cut refuses it.
+A refused membership no tier reads any more, out of the pool, is the sweep's.
 
 `markRefused` and the sweep refuse in one transaction with the curation log: a membership the
 run had admitted and now refuses gets the run's own act, `admission_changed` (actor
@@ -7735,7 +7757,7 @@ earlier answer to it no longer answers it and the review queue asks again (ADR-0
 `admissionAnsweredSql`). A refusal that stands logs nothing and stays answered.
 
 Restore and the sweep are order-independent — restore only sees refused rows the run admits,
-the sweep only admitted rows it does not — but both must run after `markRefused`, so a venue a
+the sweep only rows it does not — but both must run after `markRefused`, so a venue a
 run both names as filtered and admits ends that run admitted rather than hidden until the next
 one.
 
@@ -8895,7 +8917,10 @@ reason as `sameQuestion` compares one), and one it has moved off closes as befor
 question (`restated` on `pin_question`, the same comparison, made where the queue's row is shaped, `reviewQueueItem.ts`), and the card says the run
 was asked to look again and still says what the curator answered over, rather than "says something
 else" over the very words they answered. Every run tallies what it said of the pins it read (`progress.pins`: asked about
-again, agreed with, left as the curator answered) and closes its line with it (`pinsSentence`,
+again, still asked from an earlier run, agreed with, left as the curator answered) and closes its line with it. A
+question standing from an earlier run that this run still says (`stillAsks`) is counted and logged
+as still asked ("Still asking about the pin on …"), not as asked anew, since nothing new reaches the
+curator (#2650) (`pinsSentence`,
 `runLog.ts`), which the run's log row keeps as its status message. A dry run counts the questions,
 writes none, and says they would be asked.
 
