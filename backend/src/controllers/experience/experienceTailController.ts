@@ -12,6 +12,7 @@ import type { RegionTailResponse } from '../../api/responses/experiences.js';
 import { pool } from '../../db/index.js';
 import type { regionIdParamSchema, regionTailQuerySchema } from '../../types/index.js';
 import { experienceOf, type ExperienceListRow } from './experienceAnswerRows.js';
+import { marksOf, withMarks } from './closureMarks.js';
 import { withDangerFields } from './experienceDanger.js';
 import { buildRegionTailQueries } from './experienceTailQuery.js';
 
@@ -38,7 +39,10 @@ export async function getRegionTail(
     pool.query<{ total: number }>(countQuery, countParams),
   ]);
   return {
-    experiences: rows.rows.map(row => experienceOf(withDangerFields(row) as ExperienceListRow)),
+    experiences: withMarks(
+      rows.rows.map(row => experienceOf(withDangerFields(row) as ExperienceListRow)),
+      await marksOf(rows.rows.map((row: { id: number }) => row.id)),
+    ),
     total: count.rows[0].total,
     limit,
     offset,

@@ -29,6 +29,8 @@ export * from './worldViewImportSchemas.js';
 export * from './reviewQueueMapNamesSchema.js';
 // Why a curator acted, and the region acts (#863).
 export * from './curatorActSchemas.js';
+// A curator's word on a place's closures and seasons (#2649).
+export * from './closureSchemas.js';
 import {
   additionReasonSchema, answeredMembershipSchema, openRegionSchema, reasonsOf, sourceAnswerReasonSchema,
 } from './curatorActSchemas.js';

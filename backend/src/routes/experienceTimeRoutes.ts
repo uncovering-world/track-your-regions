@@ -1,0 +1,79 @@
+/**
+ * A place's time, read and answered from the curate dialog and the review
+ * page (#2649, ADR-0217), mounted at /api/experiences with the curation
+ * routes (ADR-0071): whether it still stands, a list of its dates a run held
+ * back, a closure or a season OpenStreetMap proposes, and the closures and
+ * seasons a curator confirmed. Every write is limited as the curator's other
+ * writes are.
+ */
+
+import { defineRoute } from '../api/route.js';
+import { ExperienceStandingResult } from '../api/responses/curation.js';
+import { ClosuresChanged, PlaceClosuresAndSeasons, PlaceStanding } from '../api/responses/periods.js';
+import { HeldPeriodAnswered, TimeProposalAnswered } from '../api/responses/reviewQueue.js';
+import { getExperienceStanding, setExperienceStanding } from '../controllers/experience/standingController.js';
+import { answerHeldPeriod } from '../controllers/experience/heldPeriods.js';
+import { answerTimeProposalRoute } from '../controllers/experience/timeProposals.js';
+import { changePlaceClosure, changePlaceSeason, getPlaceClosures } from '../controllers/experience/closuresController.js';
+import { authenticatedLimiter } from '../middleware/rateLimiter.js';
+import {
+  closureChangeBodySchema, heldPeriodAnswerBodySchema, idParamSchema, placeStandingBodySchema, seasonChangeBodySchema,
+  timeProposalAnswerBodySchema,
+} from '../types/index.js';
+
+export const experienceTimeRoutes = [
+  defineRoute({
+    method: 'get', path: '/:id/standing', access: 'curator', cache: 'no-store',
+    summary: "A place's standing periods, whose view they are and the item that source knows it by, for the curate dialog",
+    params: idParamSchema,
+    response: PlaceStanding,
+    handler: getExperienceStanding,
+  }),
+  defineRoute({
+    method: 'post', path: '/:id/standing', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
+    summary: 'Record whether a place still stands, and when and how it ended, or take that back',
+    params: idParamSchema,
+    body: placeStandingBodySchema,
+    response: ExperienceStandingResult,
+    handler: setExperienceStanding,
+  }),
+  defineRoute({
+    method: 'post', path: '/:id/held-periods', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
+    summary: "Answer a list of a place's dates a run held back: take the source's, with another day or word, or keep what readers see",
+    params: idParamSchema,
+    body: heldPeriodAnswerBodySchema,
+    response: HeldPeriodAnswered,
+    handler: answerHeldPeriod,
+  }),
+  defineRoute({
+    method: 'post', path: '/:id/time-proposals', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
+    summary: "Answer a closure or a season OpenStreetMap's opening hours propose: confirm it, completed, or refuse it",
+    params: idParamSchema,
+    body: timeProposalAnswerBodySchema,
+    response: TimeProposalAnswered,
+    handler: answerTimeProposalRoute,
+  }),
+  defineRoute({
+    method: 'get', path: '/:id/closures', access: 'curator', cache: 'no-store',
+    summary: "A place's closures and seasons, where each was read and who confirmed it, for the curate dialog",
+    params: idParamSchema,
+    response: PlaceClosuresAndSeasons,
+    handler: getPlaceClosures,
+  }),
+  defineRoute({
+    method: 'post', path: '/:id/closures', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
+    summary: "End one of a place's closures, or correct its reason and end",
+    params: idParamSchema,
+    body: closureChangeBodySchema,
+    response: ClosuresChanged,
+    handler: changePlaceClosure,
+  }),
+  defineRoute({
+    method: 'post', path: '/:id/seasons', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
+    summary: "Correct the months of one of a place's seasons, or remove it",
+    params: idParamSchema,
+    body: seasonChangeBodySchema,
+    response: ClosuresChanged,
+    handler: changePlaceSeason,
+  }),
+];

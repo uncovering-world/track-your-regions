@@ -18,6 +18,7 @@ import type { CheckValue } from '../../db/schema.generated.js';
 import type { TextSource } from '@tyr/shared/textCredits';
 import { commemoratesOf, depictsOf, type CommemoratedSubject as StoredSubject } from '@tyr/shared/commemorates';
 import { placeTimeOf } from './placeTime.js';
+import type { PlaceMarks } from './closureMarks.js';
 
 type Membership = CheckValue<'experiences', 'source_membership'>;
 
@@ -241,7 +242,9 @@ export interface ExperienceDetailRow extends PlacePosition {
   time: PlaceTime | null;
 }
 
-export function experienceDetailOf(row: ExperienceDetailRow, regions: ExperienceRegionRef[]): ExperienceDetail {
+export function experienceDetailOf(
+  row: ExperienceDetailRow, regions: ExperienceRegionRef[], marks: PlaceMarks = { closure: null, season: null },
+): ExperienceDetail {
   return {
     id: row.id,
     source_id: row.source_id,
@@ -285,6 +288,8 @@ export function experienceDetailOf(row: ExperienceDetailRow, regions: Experience
     has_own_point: row.has_own_point,
     leaf_count: row.leaf_count,
     time: placeTimeOf(row.time),
+    closure: marks.closure,
+    season: marks.season,
   };
 }
 

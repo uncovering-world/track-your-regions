@@ -3,6 +3,14 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 vi.mock('../../db/index.js', () => ({
   pool: { query: vi.fn() },
 }));
+// The marks of a closure and a season are read in statements of their own beside
+// each read (`closureMarks.ts`, held by `closures.db.test.ts`); these tests queue the reads'
+// statements in order, so the marks answer none.
+vi.mock('./closureMarks.js', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./closureMarks.js')>()),
+  marksOf: vi.fn(async () => new Map()),
+  marksOfPlace: vi.fn(async () => ({ closure: null, season: null })),
+}));
 
 import { pool } from '../../db/index.js';
 import {

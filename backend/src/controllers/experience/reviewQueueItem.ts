@@ -13,7 +13,7 @@ import type {
   ApproximatePoint, ChangedField, ComponentItemProposal, CountedWork, AnsweredPoint, HeldPart, MergePair, PartOf,
   PendingPoint, PendingWork,
   PinQuestion, ProposedField, QuietField, RefusedPoint, RefusedWork, ReviewQueueItem, SitePoint, SourceViewField,
-  HeldPeriod, VisitQuestion, WithdrawnPoint,
+  HeldPeriod, TimeProposal, VisitQuestion, WithdrawnPoint,
 } from '../../api/responses/reviewQueue.js';
 import type { ImageCredit } from '../../api/responses/experiences.js';
 import type { CheckValue } from '../../db/schema.generated.js';
@@ -119,6 +119,8 @@ export interface QueueRow {
   visit_question?: VisitQuestion | null;
   /** The list of a `held-periods` card (#2649), dated as `pin_question` is. */
   held_period?: HeldPeriod | null;
+  /** The proposal of a `time-proposals` card (#2649), dated as `pin_question` is. */
+  time_proposal?: TimeProposal | null;
 }
 
 /**
@@ -259,5 +261,6 @@ export function queueItemOf(row: QueueRow): ReviewQueueItem {
     pin_question: row.pin_question,
     visit_question: row.visit_question,
     held_period: row.held_period,
+    time_proposal: row.time_proposal,
   };
 }

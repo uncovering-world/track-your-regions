@@ -12,7 +12,7 @@
 import { z } from 'zod/v4';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { TEXT_SOURCES } from '@tyr/shared/textCredits';
-import { DATE_SPANS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
+import { CLOSURE_REASONS, DATE_SPANS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
 
 /** Whose text the description is, which the reader is shown beside it (ADR-0149). */
 export const DescriptionSource = z.enum(TEXT_SOURCES).nullable().describe(
@@ -239,6 +239,29 @@ export const PlaceFocus = z.strictObject({
 );
 export type PlaceFocus = z.infer<typeof PlaceFocus>;
 
+export const ClosureMark = z.strictObject({
+  until: z.strictObject({
+    year: z.number().int(),
+    month: z.number().int().nullable(),
+    day: z.number().int().nullable(),
+  }).nullable().describe(
+    'Its last day, to the precision a curator confirmed: "Closed until 2027" on the Pergamon Museum, "Closed until'
+    + ' December 2028" on Turku Cathedral. Null on a closure with no end known: "Closed for now".',
+  ),
+  why: z.enum(CLOSURE_REASONS).nullable().describe('Why it is closed, where a curator said: renovation, repair, safety.'),
+}).describe(
+  'A closure in force today (ADR-0217 decision 9, #2649): the place stays in every list and every count, greyed with'
+  + ' this mark. One past its end is not sent.',
+);
+export type ClosureMark = z.infer<typeof ClosureMark>;
+
+export const SeasonMark = z.strictObject({
+  from_month: z.number().int().describe('The first month it is open, 1 to 12: May on Verla.'),
+  until_month: z.number().int().describe('The last month it is open: September on Verla.'),
+  shifts: z.boolean().describe('The months move from year to year, and the mark reads "Usually open from …".'),
+}).describe('The months of every year a place can be visited (ADR-0217 decision 9, #2649).');
+export type SeasonMark = z.infer<typeof SeasonMark>;
+
 export const Experience = z.strictObject({
   id: z.number().int(),
   external_id: z.string(),
@@ -301,6 +324,10 @@ export const Experience = z.strictObject({
     'Whether the reader could first see this recently: published, and inside the kind\'s window or this reader\'s own'
     + ' week (#529).',
   ),
+  closure: ClosureMark.optional().describe(
+    'Only on a place closed today, in every kind or in this row\'s: the row is greyed and still counted (#2649).',
+  ),
+  season: SeasonMark.optional().describe('Only on a place open in some months of the year (#2649).'),
 }).describe("One object in a region's list.");
 export type Experience = z.infer<typeof Experience>;
 
@@ -486,6 +513,8 @@ export const ExperienceDetail = z.strictObject({
   ),
   leaf_count: LeafCount,
   time: PlaceTime,
+  closure: ClosureMark.nullable().describe('The closure in force today for every kind the place is in, or null.'),
+  season: SeasonMark.nullable().describe('Its season, or null where it is open all year or no curator confirmed one.'),
 }).describe('One object, as its own page reads it.');
 export type ExperienceDetail = z.infer<typeof ExperienceDetail>;
 

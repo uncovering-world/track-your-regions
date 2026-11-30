@@ -82,6 +82,7 @@ import { workAssertions } from './workAssertions.js';
 import { regionGeometryAssertions } from './regionGeometryAssertions.js';
 import { borderPlacementAssertions } from './borderPlacementAssertions.js';
 import { unplacedAssertions } from './unplacedAssertions.js';
+import { closureAssertions } from './closureAssertions.js';
 
 export type { AnyAssertion, AssertionRow, CatalogueAssertion } from './assertion.js';
 
@@ -661,6 +662,7 @@ export const catalogueAssertions: CatalogueAssertion[] = [
   ...identifierAssertions,
   ...roughPointAssertions,
   ...workAssertions,
+  ...closureAssertions,
   pictureTheProductMayNotShow,
   pictureWithNobodyCredited,
 ];
