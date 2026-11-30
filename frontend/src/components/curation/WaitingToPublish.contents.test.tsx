@@ -415,7 +415,7 @@ describe('a card moving to the next object', () => {
  */
 describe('the question the run wrote down', () => {
   /** An arrival held for a curator, with or without a note from the run. */
-  function arrival(admission_note: string | null): ReviewQueueItem {
+  function arrival(admission_whys: ReviewQueueItem['admission_whys']): ReviewQueueItem {
     return {
       id: 7311, external_id: 'Q4238', name: 'Pushkin Museum',
       kind_id: 5, kind_name: 'Archaeology', kind_type: null,
@@ -423,7 +423,7 @@ describe('the question the run wrote down', () => {
       kind: 'arrival', proposed: null,
       pending_locations: 0, pending_treasures: 0,
       pending_points: [], pending_works: [],
-      admission_note,
+      admission_whys,
     };
   }
 
@@ -437,26 +437,16 @@ describe('the question the run wrote down', () => {
   }
 
   it('is on the card itself, beside the sentence saying what is being held', () => {
-    renderArrival(arrival(
-      'an antiquities department (category: Egyptological collections in Russia);'
-      + ' is the exposition substantially archaeology?',
-    ));
+    renderArrival(arrival([{ kindId: 5, why: { code: 'antiquities-department', evidence: { artMuseum: null } } }]));
 
     expect(screen.getByText(/The run asks:/)).toBeInTheDocument();
-    expect(screen.getByText(/is the exposition substantially archaeology\?/)).toBeInTheDocument();
+    expect(screen.getByText(/An art museum with an antiquities department\./)).toBeInTheDocument();
   });
 
   it('says nothing on a row the rule admitted by itself', () => {
-    renderArrival(arrival(null));
+    renderArrival(arrival([]));
 
     expect(screen.queryByText(/The run asks:/)).toBeNull();
   });
 
-  it('says nothing for a note of blanks', () => {
-    // A label drawn over nothing tells a curator a question was asked and then
-    // withholds it.
-    renderArrival(arrival('   '));
-
-    expect(screen.queryByText(/The run asks:/)).toBeNull();
-  });
 });

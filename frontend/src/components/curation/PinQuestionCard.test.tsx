@@ -21,8 +21,8 @@ const FARNESINA = {
   id: 6287, external_id: 'Q1145530', name: 'Villa Farnesina', kind_name: 'Art Museums', kind: 'pin-question',
   membership_id: 6260, proposed: null,
   pin_question: {
-    answer: 'admitted', answeredVerdict: 'refused', answeredReason: 'probe: site class villa — put back by the kept-out card',
-    askedVerdict: 'refused', askedReason: 'site, not a venue: villa — named by Galatea (25 sitelinks)',
+    answer: 'admitted', answeredVerdict: 'refused', answeredWhy: { code: 'site-not-venue', evidence: { classes: ['villa'] } },
+    askedVerdict: 'refused', askedWhy: { code: 'site-not-venue', evidence: { classes: ['villa'], namedBy: 'Galatea' } },
     askedAt: '2026-10-07T09:12:00Z', restated: false, answeredAt: '2026-08-08T14:00:00Z', note: 'Raphael’s frescoes are the point',
     systemNote: null,
   },
@@ -57,8 +57,8 @@ describe('a pin a run no longer agrees with', () => {
       ...FARNESINA, name: 'Karl Marx Monument', kind_name: 'Public art',
       pin_question: {
         ...FARNESINA.pin_question!, answer: 'refused',
-        answeredReason: "17 Wikipedia editions: below the world tier's line (22 to enter, 18 to stay)",
-        askedVerdict: 'admitted', askedReason: null,
+        answeredWhy: { code: 'below-line', evidence: { sitelinks: 17 } },
+        askedVerdict: 'admitted', askedWhy: null,
       },
     } as ReviewQueueItem]);
     expect(screen.getByText('as the rule did then:')).toBeTruthy();
@@ -86,7 +86,7 @@ describe('a pin a run no longer agrees with', () => {
 
     await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(6287, {
       decision: 'keep', membershipId: 6260,
-      asked: { verdict: 'refused', reason: 'site, not a venue: villa — named by Galatea (25 sitelinks)' },
+      asked: { verdict: 'refused', why: { code: 'site-not-venue', evidence: { classes: ['villa'], namedBy: 'Galatea' } } },
       note: undefined,
     }));
     await waitFor(() => expect(onDone).toHaveBeenCalledWith('Villa Farnesina: your answer stands in Art Museums', 6287));
@@ -103,7 +103,7 @@ describe('a pin a run no longer agrees with', () => {
   it('offers to admit where the rule would now take in what a curator kept out', () => {
     show([{
       ...FARNESINA, name: 'British Museum',
-      pin_question: { ...FARNESINA.pin_question!, answer: 'refused', askedVerdict: 'admitted', askedReason: null },
+      pin_question: { ...FARNESINA.pin_question!, answer: 'refused', askedVerdict: 'admitted', askedWhy: null },
     } as ReviewQueueItem]);
     expect(screen.getByText(/You kept it out/)).toBeTruthy();
     expect(screen.getByText('The rule would now admit it to Art Museums.')).toBeTruthy();
@@ -113,10 +113,10 @@ describe('a pin a run no longer agrees with', () => {
   it('says a question asked again on request is the answered words, not a change (#1370)', () => {
     // The Gardner: put back over "its famous works cannot be seen", and an admin's run to ask
     // again about the pins says the same.
-    const reason = 'its famous works cannot be seen — The Storm on the Sea of Galilee (whereabouts unknown)';
+    const reason = { code: 'works-unseen', evidence: { works: ['The Storm on the Sea of Galilee'] } };
     show([{
       ...FARNESINA, name: 'Isabella Stewart Gardner Museum',
-      pin_question: { ...FARNESINA.pin_question!, answeredReason: reason, askedReason: reason, restated: true },
+      pin_question: { ...FARNESINA.pin_question!, answeredWhy: reason, askedWhy: reason, restated: true },
     } as ReviewQueueItem]);
     expect(screen.getByText(/was asked to look again at the answers pinned against the rule, and still says what you answered over/)).toBeTruthy();
     expect(screen.queryByText(/says something else/)).toBeNull();
@@ -128,8 +128,8 @@ describe('a pin a run no longer agrees with', () => {
     show([{
       ...FARNESINA, name: 'British Museum',
       pin_question: {
-        ...FARNESINA.pin_question!, answer: 'refused', answeredVerdict: 'admitted', answeredReason: null,
-        askedVerdict: 'admitted', askedReason: null, restated: true,
+        ...FARNESINA.pin_question!, answer: 'refused', answeredVerdict: 'admitted', answeredWhy: null,
+        askedVerdict: 'admitted', askedWhy: null, restated: true,
       },
     } as ReviewQueueItem]);
     expect(screen.getByText(/still says what you answered over/)).toBeTruthy();

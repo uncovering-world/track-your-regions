@@ -13,11 +13,10 @@
 
 import { Box, Stack, Typography } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
-import { fetchKindNeighbours, type KindNeighbour } from '../../api/kindNeighbours';
+import { fetchKindNeighbours, type KindNeighbour, type KindNeighbours as Neighbours } from '../../api/kindNeighbours';
 import { fetchKindRule } from '../../api/kindRule';
 import { queryKeys } from '../../api/queryKeys';
-import { CURATOR_REFUSAL_REASON } from '@tyr/shared/lifecycle';
-import { refusalSummary } from './refusalReason';
+import { admissionLine } from './admissionWords';
 import { DenseThumbnail } from '../shared/DenseThumbnail';
 import { CuratePlaceButton } from './CuratePlaceButton';
 import { HelpHint } from './HelpHint';
@@ -27,15 +26,12 @@ import { kindRuleWords } from './kindRuleWords';
 const RULE_STALE_MS = 10 * 60_000;
 
 /**
- * What the refused neighbour's answer says, in words: a curator's no, or the
- * rule's reason a curator upheld. A reason `refusalSummary` words says why the
- * place is out already ("Kept out by hand: …", "Not a place you visit: …");
- * one it leaves as recorded is introduced as what kept it out.
+ * What the refused neighbour's answer says, in words: a curator's no in the
+ * curator's own reason, or the rule's code a curator upheld (`admissionLine`).
+ * A curator refused it either way, so it never reads as waiting on a run.
  */
-function refusedWords(reason: string | null): string {
-  if (!reason || reason === CURATOR_REFUSAL_REASON) return CURATOR_REFUSAL_REASON;
-  const text = refusalSummary(reason).text;
-  const line = (text === reason ? `kept out: ${reason}` : text).replace(/\.$/, '');
+function refusedWords(neighbour: NonNullable<Neighbours['refused']>): string {
+  const line = admissionLine(neighbour.why, { keptOut: { reasonCode: neighbour.answerReasonCode } }).text.replace(/\.$/, '');
   return `${line.charAt(0).toLowerCase()}${line.slice(1)}`;
 }
 
@@ -77,7 +73,7 @@ export function KindNeighbours({ membershipId, kindId, kindName }: {
       </Typography>
       <Stack spacing={0.75}>
         {kept && <NeighbourRow neighbour={kept} answer="kept" />}
-        {refused && <NeighbourRow neighbour={refused} answer={refusedWords(refused.reason)} />}
+        {refused && <NeighbourRow neighbour={refused} answer={refusedWords(refused)} />}
       </Stack>
     </Box>
   );

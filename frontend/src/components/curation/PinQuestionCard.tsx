@@ -85,7 +85,7 @@ function PinSection({ item, membershipId, question, heading, onDone }: {
     mutationFn: (decision: 'keep' | 'release') => answerPinQuestion(item.id, {
       decision,
       membershipId,
-      asked: { verdict: question.askedVerdict, reason: question.askedReason },
+      asked: { verdict: question.askedVerdict, why: question.askedWhy },
       note: note || undefined,
     }),
     onSettled: (data, error) => onDone(error || !data ? messageFor(item, error) : outcomeFor(item, data), item.id),
@@ -107,10 +107,10 @@ function PinSection({ item, membershipId, question, heading, onDone }: {
       {question.systemNote && (
         <Typography variant="caption" color="text.secondary">Recorded by the system: {question.systemNote}</Typography>
       )}
-      {question.answeredVerdict === 'refused' && question.answeredReason && (
+      {question.answeredVerdict === 'refused' && question.answeredWhy && (
         <Stack sx={{ mb: 1 }}>
           <Typography variant="caption" color="text.secondary">{ruleThenWords(question)}</Typography>
-          <RefusalLine reason={question.answeredReason} name={item.name} />
+          <RefusalLine why={question.answeredWhy} name={item.name} />
         </Stack>
       )}
 
@@ -136,7 +136,7 @@ function PinSection({ item, membershipId, question, heading, onDone }: {
           The rule would now admit it to {item.kind_name}.
         </Typography>
       )}
-      {!admits && !question.restated && <RefusalLine reason={question.askedReason} name={item.name} />}
+      {!admits && !question.restated && <RefusalLine why={question.askedWhy} name={item.name} />}
 
       <TextField
         size="small"

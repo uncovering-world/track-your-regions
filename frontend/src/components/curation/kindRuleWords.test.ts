@@ -11,12 +11,12 @@ const NEAR = {
 /** Towers' rule as the read answers it on dev after the run of 2026-11-16, its refusals cut to a sample. */
 const TOWERS: KindRule = {
   keptOut: [
-    { reason: 'destroyed or demolished', unless: null, unlessTypes: [] },
-    { reason: 'a lighthouse, not a tower', unless: null, unlessTypes: [] },
-    { reason: 'a skyscraper, not a tower', unless: 'types', unlessTypes: ['observation-tower'] },
-    { reason: 'a sea fort, not a tower', unless: 'anotherClass', unlessTypes: [] },
-    { reason: 'an archaeological site, not a tower', unless: 'anyType', unlessTypes: [] },
-    { reason: 'a canal: a long object, offered once long objects have a model of their own (#1948)', unless: 'ownClass', unlessTypes: [] },
+    { why: { code: 'not-built', evidence: { state: 'demolished' } }, unless: null, unlessTypes: [] },
+    { why: { code: 'not-this-kind', evidence: { class: 'Q9400010', label: 'lighthouse' } }, unless: null, unlessTypes: [] },
+    { why: { code: 'not-this-kind', evidence: { class: 'Q9400011', label: 'skyscraper' } }, unless: 'types', unlessTypes: ['observation-tower'] },
+    { why: { code: 'not-this-kind', evidence: { class: 'Q9400012', label: 'sea fort' } }, unless: 'anotherClass', unlessTypes: [] },
+    { why: { code: 'not-this-kind', evidence: { class: 'Q9400013', label: 'archaeological site' } }, unless: 'anyType', unlessTypes: [] },
+    { why: { code: 'no-kind-yet', evidence: { class: 'Q9400014', label: 'canal' } }, unless: 'ownClass', unlessTypes: [] },
   ],
   world: {
     pool: 3103, editions: 19, editionsQuantile: 0.97, readers: 65076, readersQuantile: 0.98,
@@ -43,7 +43,7 @@ describe("a kind's rule in plain words (#2185)", () => {
     expect(text).toContain('• a skyscraper, not a tower — unless it is also an observation tower');
     expect(text).toContain('• a sea fort, not a tower — unless Wikidata also calls it another kind of tower');
     expect(text).toContain('• an archaeological site, not a tower — unless it is also one of the types above');
-    expect(text).toContain('• a canal: a long object, offered once long objects have a model of their own — unless Wikidata also calls it a tower');
+    expect(text).toContain('• a canal. No kind offers these yet — unless Wikidata also calls it a tower');
   });
 
   it("says the surroundings tier's reference and its three tests at their shares", () => {

@@ -30,7 +30,7 @@ const mockedAdd = vi.mocked(addToKind);
 
 const WORSHIP: PlaceKindStanding = {
   membershipId: 3529, kindId: 4, kindName: 'Places of worship', type: 'temple', state: 'offered',
-  reason: null, added: false, answeredAt: null, note: null, curatorName: null, canAnswer: true, crowding: null,
+  why: null, answerReasonCode: null, added: false, answeredAt: null, note: null, curatorName: null, canAnswer: true, crowding: null,
 };
 const ARCHAEOLOGY: PlaceKindStanding = {
   ...WORSHIP, membershipId: 5039, kindId: 5, kindName: 'Archaeology', type: null,
@@ -152,7 +152,7 @@ describe("a place's kinds on its curation dialog", () => {
 
   it('says who kept a kind out and why, and puts it back with the override and the reason picked', async () => {
     mockedKinds.mockResolvedValue({ kinds: [WORSHIP, {
-      ...ARCHAEOLOGY, state: 'kept-out', reason: 'kept out by a curator', answeredAt: '2026-10-25T12:00:00Z',
+      ...ARCHAEOLOGY, state: 'kept-out', why: { code: 'curator', evidence: {} }, answerReasonCode: 'not-worth-a-visit', answeredAt: '2026-10-25T12:00:00Z',
       note: 'Not a must: only the podium is left', curatorName: 'Ada',
     }], addable: [] });
     mockedPutBack.mockResolvedValue({} as Awaited<ReturnType<typeof setExperienceAdmission>>);
@@ -171,12 +171,12 @@ describe("a place's kinds on its curation dialog", () => {
     mockedKinds.mockResolvedValue({ kinds: [
       { ...WORSHIP, canAnswer: false },
       { ...ARCHAEOLOGY, state: 'waiting' },
-      { ...ARCHAEOLOGY, membershipId: 1, kindName: 'Public art', state: 'refused', reason: 'no public art class' },
+      { ...ARCHAEOLOGY, membershipId: 1, kindName: 'Public art', state: 'refused', why: { code: 'no-class', evidence: {} } },
     ], addable: [] });
     show();
 
     expect(await screen.findByText('waiting for a curator, on the review page')).toBeTruthy();
-    expect(screen.getByText('kept out by its rule: no public art class')).toBeTruthy();
+    expect(screen.getByText('kept out by its rule: Wikidata gives it no class this kind reads')).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Take out' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Put back' })).toBeNull();
   });
@@ -184,7 +184,7 @@ describe("a place's kinds on its curation dialog", () => {
   describe('adding the place to a kind no run offers it in', () => {
     const ART_MUSEUMS: PlaceKindStanding = {
       ...WORSHIP, membershipId: 6301, kindId: 2, kindName: 'Art Museums', type: null, state: 'refused',
-      reason: 'a stretch of the Berlin Wall that Wikidata types art museum',
+      why: { code: 'editorial', evidence: { note: 'a stretch of the Berlin Wall that Wikidata types art museum' } },
     };
     const ADDABLE = [{ kindId: 3, kindName: 'Public art' }, { kindId: 6, kindName: 'Monuments & memorials' }];
 

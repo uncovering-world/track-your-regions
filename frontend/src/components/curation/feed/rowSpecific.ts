@@ -9,6 +9,7 @@
  * writes `import { KIND_COLOR, KIND_SHORT, rowSpecific } from './queueRows'`.
  */
 
+import { admissionLine } from '../admissionWords';
 import type { HeldPart, ReviewQueueItem } from '../../../api/reviewQueue';
 import { sectionLabel, type GatedGroup } from '../gatedGroup';
 import type { RowKind } from '../queueRowTypes';
@@ -180,6 +181,14 @@ function waitingSpecific(sections: readonly GatedGroup[]): string {
     .join('; ');
 }
 
+/** Why a rule refused the place, each kind's reason named where two kinds' rules refused it (#1264). */
+function refusedSpecific(item: ReviewQueueItem | undefined, items: readonly ReviewQueueItem[] | undefined): string {
+  if (items && items.length > 1) {
+    return items.map(one => `${one.kind_name}: ${admissionLine(one.admission_why).text}`).join(' ');
+  }
+  return item ? admissionLine(item.admission_why).text : '';
+}
+
 /**
  * The text after a row's question word — the word already says what kind of question this
  * is, so this says which one: which fields, how many places, why refused. `''` for a kind
@@ -198,11 +207,7 @@ export function rowSpecific(row: {
       return seen.length > 0 ? `still under ${seen.join(', ')}` : '';
     }
     case 'refused':
-      // Each kind's reason, named, where two kinds' rules refused the place (#1264).
-      if (row.items && row.items.length > 1) {
-        return row.items.map(item => `${item.kind_name}: ${item.admission_reason ?? ''}`).join('; ');
-      }
-      return row.item?.admission_reason ?? '';
+      return refusedSpecific(row.item, row.items);
     case 'conflicts':
       return askedFields(row.item?.proposed ?? []).map(f => humaniseField(f.field)).join(', ');
     case 'sources':
@@ -229,7 +234,7 @@ export function rowSpecific(row: {
       // What the run says now, per kind where two pins are asked (#1367).
       return (row.items ?? []).map(item => {
         const asked = item.pin_question;
-        const says = asked?.askedVerdict === 'admitted' ? 'the rule would admit it' : (asked?.askedReason ?? '');
+        const says = asked?.askedVerdict === 'admitted' ? 'the rule would admit it' : admissionLine(asked?.askedWhy).text;
         return row.items && row.items.length > 1 ? `${item.kind_name}: ${says}` : says;
       }).join('; ');
     case 'visit-question':

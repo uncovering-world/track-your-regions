@@ -62,12 +62,12 @@ function PinRow({ pin, regionId, showName }: { pin: AdmissionPin; regionId: numb
     <Box sx={{ border: 1, borderColor: 'divider', borderRadius: 1, p: 1.5 }}>
       {showName && <Typography variant="subtitle2">{pin.name}</Typography>}
       <Typography variant="body2">{answeredLine(pin)}</Typography>
-      {pin.answeredReason && (
+      {pin.answeredWhy && (
         <Stack sx={{ mt: 0.5 }}>
           <Typography variant="caption" color="text.secondary">
             {pin.answer === 'admitted' ? 'against the rule’s objection:' : 'as the rule had decided:'}
           </Typography>
-          <RefusalLine reason={pin.answeredReason} name={pin.name} />
+          <RefusalLine why={pin.answeredWhy} name={pin.name} />
         </Stack>
       )}
       {pin.questioned && (
