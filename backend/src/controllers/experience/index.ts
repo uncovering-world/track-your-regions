@@ -43,5 +43,6 @@ export * from './experienceNewBadge.js';
 export { getPlaceIdentifiers, settlePlaceIdentifier } from './placeIdentifierController.js';
 export { getGuideArticles } from './guideArticlesController.js';
 export { getReviewArticleLeads } from './reviewArticleLeads.js';
+export { getAdmissionFigures } from './admissionFigures.js';
 export { getKindNeighbours } from './kindNeighbours.js';
 export { getKindRule } from './kindRule.js';
