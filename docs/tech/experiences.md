@@ -496,15 +496,18 @@ every one with opening hours by season, and every window covers the whole year, 
 **The proposal card** (`timeProposals.ts`, `TimeProposalCard`, queue kind `time-proposals`). Each
 open proposal on a place readers see is a question on the review page, in the scope of the place's
 offered memberships (`timeProposalsKeysSql`), last in the queue's order. It is laid out as a fact
-check (#2673, the mock accepted on 2026-11-30): a compact head (the picture, the name, the kind,
-the place), one line of what OpenStreetMap says ("OpenStreetMap says it is closed, with no end
-date."), the question, and its answers right under it with the place's website to check: *Is
-Pergamon Museum closed?* [*Yes, closed*] [*No, it is open*] [*Not sure*]; *Is it closed from
-November to April?* [*Yes*] [*Other months…*] [*No, open all year*] [*Not sure*]. *What the map
-says exactly* opens a table: the object, linked; a closure's value as mapped, its note and its end;
-a season's open and closed days in words (`timeProposalWords.ts`: "1 May to 31 October, Tuesday to
-Sunday and holidays, 10:00 to 17:30") and its value as mapped; the day the layer was read; and
-OpenStreetMap's credit. A pick opens what that answer needs: a closure's yes asks *Until when?* (a
+check (#2673, #2677, the mock accepted on 2026-11-30): a compact head (the picture, the name, the
+kind, the place, and *Wikipedia ↗* to the place's article where it has one, through `safeHref`), one
+line of what OpenStreetMap says ("OpenStreetMap says it is closed, with no end date."), the question,
+and its answers right under it with the place's website to check: *Is Pergamon Museum closed?*
+[*Yes, closed*] [*No, it is open*] [*Not sure*]; *Is it closed from November to April?* [*Yes*]
+[*Other months…*] [*No, open all year*] [*Not sure*]. *What we read about it, and where* opens a
+table of three columns, *What*, *Says* and *Source*: a closure's opening hours as written, its note
+and its end; a season's open and closed days in words (`timeProposalWords.ts`: "1 May to 31 October,
+Tuesday to Sunday and holidays, 10:00 to 17:30") and its value *As written there*; each row's source
+the object it was read from, *OpenStreetMap ↗*, linked at `openstreetmap.org` and named on hover.
+Under it, unfolded, "Read on 29 November 2026." and OpenStreetMap's credit (ADR-0059 decision 3).
+A pick opens what that answer needs: a closure's yes asks *Until when?* (a
 year and a month, or *No end date known*), *Why closed* and *How do you know?*; a season's yes asks
 whether the months shift, *Other months…* the months too, and a no asks only *How do you know?*.
 One button records it, naming what: *Save: closed until 2027*, *Save: open all year*. *Not sure*

@@ -215,6 +215,13 @@ Picking *Yes, closed* opens *Until when?* (a year and a month, or *No end date k
 closed* and *How do you know?*, and the button reads *Save: closed until 2027*. *Not sure* writes
 nothing and opens the next question.
 
+The detail stays out of the way and says where each fact came from (#2677). The head carries
+*Wikipedia ↗* beside the place line, the article a curator opens to check before answering. Under
+the answers, *What we read about it, and where* opens a table, *What* | *Says* | *Source*, whose
+last column links the object each row was read from, *OpenStreetMap ↗*, so a second source adds
+rows rather than a second fold. Under it, always shown, "Read on 29 November 2026. © OpenStreetMap
+contributors": the credit is not folded away with the words it credits.
+
 ## Icon buttons
 
 A screen reader announces a button by its accessible name and nothing else, and an `IconButton` whose child is only an icon has no name of its own (#564). Every one carries an `aria-label` phrased as the action it takes — "Close", "Delete part", "Copy hierarchy to clipboard" — or, for a toggle, the action it will take now (`{isExpanded ? 'Collapse' : 'Expand'}`).

@@ -3,11 +3,12 @@
  * maintainer accepted on 2026-11-30): a closure or a season OpenStreetMap's
  * opening hours propose for a place readers see.
  *
- * A compact head names the place. One line says what OpenStreetMap says, the
- * question follows, and its answers sit right under it, with the place's own
- * website to check on the same line: "Is Pergamon Museum closed? [Yes,
- * closed] [No, it is open] [Not sure]   Check smb.museum ↗". What the map says
- * exactly, the value as mapped among it, opens on demand. A pick only
+ * A compact head names the place and links its Wikipedia article (#2677). One
+ * line says what OpenStreetMap says, the question follows, and its answers
+ * sit right under it, with the place's own website to check on the same line:
+ * "Is Pergamon Museum closed? [Yes, closed] [No, it is open] [Not sure]
+ * Check smb.museum ↗". What we read about it, and where, opens on demand: a
+ * table of each fact, what it says and the object at its source. A pick only
  * chooses: it opens what that answer needs, the end and why for a closure,
  * how the curator knows for every answer, and one button records it, saying
  * what: "Save: closed until 2027". "Not sure" writes nothing and moves on.
@@ -18,7 +19,7 @@
 import { useState, type ReactNode } from 'react';
 import {
   Box, Button, Card, CardContent, Checkbox, Chip, Collapse, FormControlLabel, Link, Stack, Table, TableBody, TableCell,
-  TableRow, Typography,
+  TableHead, TableRow, Typography,
 } from '@mui/material';
 import { useMutation } from '@tanstack/react-query';
 import {
@@ -32,6 +33,7 @@ import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { formatApproximateDate } from '../../utils/dateFormat';
 import { safeHref } from '../../utils/safeHref';
 import { DenseThumbnail } from '../shared/DenseThumbnail';
+import { ReaderEditionBeside } from '../shared/WikipediaArticleLink';
 import { AnswerChoice, ReasonPick, saveLabel, type PickedReason } from '../shared/ReasonPick';
 import { ClosureEndFields, ClosureReasonField, endOf, SeasonMonthsFields, type PickedEnd } from '../shared/ClosureFields';
 import { CheckedWebsite } from './CheckedWebsite';
@@ -64,9 +66,11 @@ export function placeLine(item: Pick<ReviewQueueItem, 'region_names' | 'top_regi
   return [...narrow, ...[...top].reverse()].slice(0, 3).join(', ');
 }
 
-/** The head: the picture, with its credit as a © badge, the name, the kind and the place. */
+/** The head: the picture, with its credit as a © badge, the name, the kind, the place and its article. */
 function Head({ item }: { item: ReviewQueueItem }) {
   const place = placeLine(item);
+  // A sync writes the article through no request schema: a refused address is not linked.
+  const articleHref = safeHref(item.wikipedia_url);
   return (
     <Stack direction="row" spacing={1.25} alignItems="center" sx={{ mb: 1.75 }}>
       <DenseThumbnail imageUrl={item.image_url} title={item.name} credit={item.image_credit} width={56} height={42} />
@@ -75,7 +79,16 @@ function Head({ item }: { item: ReviewQueueItem }) {
           <Typography variant="subtitle1" component="h2" sx={{ fontWeight: 600 }}>{item.name}</Typography>
           {item.kind_name && <Chip label={item.kind_name} size="small" variant="outlined" />}
         </Stack>
-        {place && <Typography variant="caption" color="text.secondary">{place}</Typography>}
+        {(place || articleHref) && (
+          <Stack direction="row" spacing={1.5} alignItems="baseline" flexWrap="wrap" useFlexGap>
+            {place && <Typography variant="caption" color="text.secondary">{place}</Typography>}
+            {articleHref && (
+              <Link href={articleHref} target="_blank" rel="noopener noreferrer" variant="caption" underline="hover">Wikipedia ↗</Link>
+            )}
+            {/* The English article stays the reference; the reader's edition is offered beside it (#2209). */}
+            {articleHref && <ReaderEditionBeside article={item.wikipedia_url} />}
+          </Stack>
+        )}
       </div>
     </Stack>
   );
@@ -96,46 +109,66 @@ function CheckSite({ item }: { item: ReviewQueueItem }) {
   );
 }
 
-/** The table's rows: the value in words and as mapped, a closure's note and end, a season's open and closed days. */
-function mapRows(proposal: TimeProposal): Array<[string, ReactNode]> {
-  const mapped = <Box component="code" sx={{ fontSize: '0.875em' }}>{proposal.openingHours}</Box>;
+/** The table's rows, what and what it says: a closure's hours as written, note and end; a season's open and closed days in words, and as written. */
+function readRows(proposal: TimeProposal): Array<[string, ReactNode]> {
+  const written = <Box component="code" sx={{ fontSize: '0.875em' }}>{proposal.openingHours}</Box>;
   if (proposal.what === 'season') {
-    return [['Open', openWords(proposal)], ['Closed', closedWords(proposal)], ['As mapped', mapped]];
+    return [['Open', openWords(proposal)], ['Closed', closedWords(proposal)], ['As written there', written]];
   }
   // A mapper's note speaks of access on a closure ("Not open to the public"); on a season it is about the building.
   const note: Array<[string, ReactNode]> = proposal.osmDescription ? [['Note', proposal.osmDescription]] : [];
-  return [['Opening hours', mapped], ...note, ['End date', endDateWords(proposal)]];
+  return [['Opening hours', written], ...note, ['End date', endDateWords(proposal)]];
 }
 
-/** What the map says exactly, folded: the object, the value in words and as mapped, and the day it was read; OpenStreetMap's credit under it, unfolded. */
-function MapSays({ proposal }: { proposal: TimeProposal }) {
+/** "OpenStreetMap ↗": the object a row was read from, at its source, named on hover. */
+function OsmObject({ proposal }: { proposal: TimeProposal }) {
+  return (
+    <Link href={`https://www.openstreetmap.org/${proposal.osmRef}`} target="_blank" rel="noopener noreferrer"
+      title={proposal.osmName ?? undefined}>
+      OpenStreetMap ↗
+    </Link>
+  );
+}
+
+/**
+ * What we read about the place, and where, folded: each fact, what it says and
+ * the object it was read from. The day it was read and OpenStreetMap's credit
+ * stand under it, unfolded.
+ */
+function WhatWeRead({ proposal }: { proposal: TimeProposal }) {
   const [open, setOpen] = useState(false);
-  const rows: Array<[string, ReactNode]> = [
-    ['Object on the map', (
-      <Link key="object" href={`https://www.openstreetmap.org/${proposal.osmRef}`} target="_blank" rel="noopener noreferrer">{proposal.osmName ?? proposal.osmRef} ↗</Link>
-    )],
-    ...mapRows(proposal),
-    ['Read on', new Date(proposal.layerAsOf).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })],
-  ];
+  const readOn = new Date(proposal.layerAsOf).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+  const head = { color: 'text.secondary', fontWeight: 500, whiteSpace: 'nowrap' } as const;
   return (
     <Box sx={{ mt: 1.5 }}>
       <Link component="button" type="button" variant="body2" underline="hover" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-        What the map says exactly
+        What we read about it, and where
       </Link>
       <Collapse in={open}>
-        <Table size="small" sx={{ mt: 0.75 }}>
-          <TableBody>
-            {rows.map(([label, value]) => (
-              <TableRow key={label}>
-                <TableCell sx={{ color: 'text.secondary', whiteSpace: 'nowrap', width: '1%', pl: 0 }}>{label}</TableCell>
-                <TableCell>{value}</TableCell>
+        <Box sx={{ overflowX: 'auto' }}>
+          <Table size="small" sx={{ mt: 0.75 }}>
+            <TableHead>
+              <TableRow>
+                <TableCell sx={{ ...head, pl: 0 }}>What</TableCell>
+                <TableCell sx={head}>Says</TableCell>
+                <TableCell sx={head}>Source</TableCell>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHead>
+            <TableBody>
+              {readRows(proposal).map(([label, value]) => (
+                <TableRow key={label}>
+                  <TableCell sx={{ color: 'text.secondary', whiteSpace: 'nowrap', width: '1%', pl: 0 }}>{label}</TableCell>
+                  <TableCell>{value}</TableCell>
+                  <TableCell sx={{ whiteSpace: 'nowrap', width: '1%' }}><OsmObject proposal={proposal} /></TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </Box>
       </Collapse>
       {/* ADR-0059 decision 3: the credit stands where OpenStreetMap's words do, visible without a click. */}
       <Typography variant="caption" color="text.secondary" component="p" sx={{ mt: 0.5 }}>
+        Read on {readOn}.{' '}
         <Link href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" color="inherit" underline="hover">
           © OpenStreetMap contributors
         </Link>
@@ -154,7 +187,7 @@ function Ask({ proposal, question, children }: { proposal: TimeProposal; questio
         <HelpHint label="who sees this" text={UNSEEN} />
       </Stack>
       {children}
-      <MapSays proposal={proposal} />
+      <WhatWeRead proposal={proposal} />
     </div>
   );
 }

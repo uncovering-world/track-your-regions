@@ -1,13 +1,14 @@
 /**
  * The proposal card (#2649), laid out as a fact check (#2673). The Pergamon
- * Museum's OpenStreetMap object says "off" with no end. Turku Cathedral's
- * object gives its ends, which a yes keeps as they stand. The Sanssouci
+ * Museum's OpenStreetMap object says "off" with no end; its head links its
+ * Wikipedia article, and every fact read names its source (#2677). Turku
+ * Cathedral's object gives its ends, which a yes keeps as they stand. The Sanssouci
  * Picture Gallery's says May to October. An answer is only chosen until its
  * one button records it, and "Not sure" writes nothing.
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
+import { cleanup, render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 
@@ -32,11 +33,12 @@ const PERGAMON = {
   id: 14539, external_id: 'Q154282', name: 'Pergamon Museum', kind_name: 'Archaeology', kind: 'time-proposals',
   membership_id: 4307, proposed: null, time_proposal: proposal,
   website_url: 'https://www.smb.museum/museen-einrichtungen/pergamonmuseum/',
+  wikipedia_url: 'https://en.wikipedia.org/wiki/Pergamon_Museum',
   region_names: ['Berlin', 'Europe', 'Germany'], top_region_names: ['Europe', 'Germany'],
 } as unknown as ReviewQueueItem;
 
 const TURKU = {
-  ...PERGAMON, id: 9001, name: 'Turku Cathedral', kind_name: 'Places of worship', website_url: null,
+  ...PERGAMON, id: 9001, name: 'Turku Cathedral', kind_name: 'Places of worship', website_url: null, wikipedia_url: null,
   time_proposal: {
     ...proposal, proposalId: 32, openingHours: '2026 Feb 09-2028 Dec 02 off', osmDescription: null,
     from: { year: 2026, month: 2, day: 9 }, until: { year: 2028, month: 12, day: 2 },
@@ -90,21 +92,41 @@ describe('a proposed closure', () => {
     expect(screen.queryByRole('button', { name: /^Save/ })).toBeNull();
   });
 
-  it('credits OpenStreetMap where its words are shown, without a click (ADR-0059 decision 3)', () => {
+  it("links the place's Wikipedia article beside its place line", () => {
     show([PERGAMON]);
-    const credit = screen.getByRole('link', { name: '© OpenStreetMap contributors' });
-    expect(credit.closest('.MuiCollapse-root')).toBeNull();
-    expect(screen.getByRole('button', { name: 'What the map says exactly' })).toHaveAttribute('aria-expanded', 'false');
+    const article = screen.getByRole('link', { name: 'Wikipedia ↗' });
+    expect(article.getAttribute('href')).toBe('https://en.wikipedia.org/wiki/Pergamon_Museum');
+    expect(article.parentElement).toBe(screen.getByText('Berlin, Germany, Europe').parentElement);
   });
 
-  it('folds what the map says exactly, the value as mapped and the note among it', () => {
+  it('links no article where the place has none, or where the stored address is refused', () => {
+    show([TURKU]);
+    expect(screen.queryByRole('link', { name: 'Wikipedia ↗' })).toBeNull();
+    cleanup();
+    show([{ ...PERGAMON, wikipedia_url: 'javascript:alert(1)' } as ReviewQueueItem]);
+    expect(screen.queryByRole('link', { name: 'Wikipedia ↗' })).toBeNull();
+  });
+
+  it('says the day it read the place and credits OpenStreetMap, without a click (ADR-0059 decision 3)', () => {
     show([PERGAMON]);
-    fireEvent.click(screen.getByRole('button', { name: 'What the map says exactly' }));
-    expect(within(row('Object on the map')).getByRole('link', { name: 'Pergamonmuseum ↗' }).getAttribute('href'))
-      .toBe('https://www.openstreetmap.org/way/313659704');
+    expect(screen.getByRole('button', { name: 'What we read about it, and where' })).toHaveAttribute('aria-expanded', 'false');
+    const credit = screen.getByRole('link', { name: '© OpenStreetMap contributors' });
+    expect(credit.closest('.MuiCollapse-root')).toBeNull();
+    expect(credit.closest('p')?.textContent).toMatch(/^Read on (29 November 2026|November 29, 2026)\. © OpenStreetMap contributors$/);
+  });
+
+  it('folds what it read as a table that names the source of every row', () => {
+    show([PERGAMON]);
+    fireEvent.click(screen.getByRole('button', { name: 'What we read about it, and where' }));
+    expect(screen.getAllByRole('columnheader').map((h) => h.textContent)).toEqual(['What', 'Says', 'Source']);
+    for (const what of ['Opening hours', 'Note', 'End date']) {
+      expect(within(row(what)).getByRole('link', { name: 'OpenStreetMap ↗' }).getAttribute('href'))
+        .toBe('https://www.openstreetmap.org/way/313659704');
+    }
     expect(within(row('Opening hours')).getByText('off')).toBeTruthy();
     expect(within(row('Note')).getByText('Closed due to renovations')).toBeTruthy();
     expect(within(row('End date')).getByText('none given')).toBeTruthy();
+    expect(screen.queryByText('Object on the map')).toBeNull();
   });
 
   it('asks a yes for its end, why and how the curator knows, and records nothing until its button', async () => {
@@ -218,13 +240,13 @@ describe('a proposed season', () => {
     expect(answers.getAllByRole('button').map((b) => b.textContent)).toEqual(['Yes', 'Other months…', 'No, open all year']);
   });
 
-  it("says the season in words, with its days and hours, and the value as mapped, without the mapper's note", () => {
+  it("says the season in words, with its days and hours, and the value as written there, without the mapper's note", () => {
     show([SANSSOUCI]);
-    fireEvent.click(screen.getByRole('button', { name: 'What the map says exactly' }));
+    fireEvent.click(screen.getByRole('button', { name: 'What we read about it, and where' }));
     expect(row('Open').textContent)
-      .toMatch(/^Open(1 May|May 1) to (31 October|October 31), Tuesday to Sunday and holidays, 10:00 to 17:30$/);
-    expect(row('Closed').textContent).toMatch(/^Closed(1 November|November 1) to (30 April|April 30)$/);
-    expect(within(row('As mapped')).getByText('May 01-Oct 31 PH,Tu-Su 10:00-17:30; Nov 01-Apr 30 off')).toBeTruthy();
+      .toMatch(/^Open(1 May|May 1) to (31 October|October 31), Tuesday to Sunday and holidays, 10:00 to 17:30OpenStreetMap ↗$/);
+    expect(row('Closed').textContent).toMatch(/^Closed(1 November|November 1) to (30 April|April 30)OpenStreetMap ↗$/);
+    expect(within(row('As written there')).getByText('May 01-Oct 31 PH,Tu-Su 10:00-17:30; Nov 01-Apr 30 off')).toBeTruthy();
     expect(screen.queryByText('Note')).toBeNull();
   });
 
