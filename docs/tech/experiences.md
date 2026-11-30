@@ -65,10 +65,10 @@ A place has two text fields, named after what they hold since migration 140 (#17
 
 What follows from the split, in the code as it stands:
 
-- **A reader-facing read asks admission and the gate of the place through its memberships.** `db/membership.ts` is the one spelling: `placeAdmittedSql` (some membership admitted), `placeVisibleSql` (some membership passed) and `placeOfferedSql` (both, of *one* membership — the composition matters the day a place has two, since one membership admitted and another passed is offered by no single kind). `experienceOfferedToReaderSql` in `db/readerPredicates.ts` delegates to `placeOfferedSql`; every reader-facing list, count, search, map feed and review-queue guard on a place readers see composes it — one membership both admitted and passed (#1275) — and the three by-id reads `readableByIdSql`, which serves a curator whose scope reaches the place a place unread or refused (ADR-0025, ADR-0222). Since merges (#1247) a place may hold several memberships, and the Capitoline Museums with an Archaeology membership admitted but unread and an Art Museums one passed but refused is in no list, on no map and in no kind.
+- **A reader-facing read asks admission and the gate of the place through its memberships.** `db/membership.ts` is the one spelling: `placeAdmittedSql` (some membership admitted), `placeVisibleSql` (some membership passed) and `placeOfferedSql` (both, of *one* membership — the composition matters the day a place has two, since one membership admitted and another passed is offered by no single kind). Every reader-facing list, count, search, map feed and review-queue guard on a place readers see composes it — one membership both admitted and passed (#1275) — and the three by-id reads `readableByIdSql`, which serves a curator whose scope reaches the place a place unread or refused (ADR-0025, ADR-0222). Since merges (#1247) a place may hold several memberships, and the Capitoline Museums with an Archaeology membership admitted but unread and an Art Museums one passed but refused is in no list, on no map and in no kind.
 - **A run writes the membership beside the place** (`experienceUpsert.ts`): the kind read off the source, the source and the id it knows the place by, `admitted_for`, and the gate state of the arrival — `pending` with no `published_at` under a gate, `auto` and now otherwise. The hold (a gated source may not overwrite what a reader can see) is a question about the memberships now, which is why the upsert became one transaction per object that locks the place in a statement of its own and reads the hold in the next — see § Change provenance. The admission writes (`admission.ts`), the held-proposal pointer and the curator-pass decay target the membership the run's own source brought.
 - **A run finds its place through its own membership** (ADR-0084, #1244). A place belongs to no source, so the id a source knows a place by is the membership's `external_id`, unique per source, and the place's own `source_id` / `external_id` only say which source first brought the row. `lockSourcedExperience` (`db/experienceWriter.ts`) looks the membership up, locks the place it names and reads the membership again once the lock is held, so a merge that moved it during the wait is followed rather than missed; the upsert's conflict target is the place's `id` the lock found, and the membership's is `(source_id, external_id)`. The admission sweep (`admission.ts`) and missing detection (`missingDetection.ts`) match the membership's id, and every enumeration a run makes of its own places — the museum run's previous placements, the picture repairs, the stored credits, the World Heritage run's index of what it holds — goes through `sourcePlacesSql` (`db/membership.ts`); a region rebuild narrowed to one source reads the source's memberships and the points those places show (`ONE_SOURCE_PLACES`, `ONE_SOURCE_POINTS` in `regionAssignmentService.ts`). On a place a second source's membership is folded onto (#1247), each run therefore finds the place, admits and refuses only its own membership, and names the place by its own id. **Where its own membership finds nothing, a Wikidata source's run looks its item up in the identifier registry before it creates a place** (ADR-0143 decision 3, #1894): `lockIdentifiedPlace` follows an identifying row of `place_identifiers` to a place that holds no membership in the run's kind yet, and the run then writes as a second source of that place writes — its membership arrives under its gate (a pending membership on a published place, whose card says the kinds the place is already seen in), and the place's content is held, kept or written by the rules that govern a second source's view (`sourceView.ts`, `fieldFamilies.ts`). It reads the registry first without the item's keys and locks the place as any writer does, row before keys; only a read that found nothing takes the keys (`lock_place_identifiers`) and reads again, so two runs reading one new item make one place. Where that second read finds a place another run created meanwhile, the row is locked after the keys, and a cycle with a writer of that place ends in PostgreSQL aborting one (40P01): the run records the item as failed, and its next run writes it. An item that only refers to places (a serial site's items, an item two places claim) is never followed, and the run creates its place as before. The items are widened to those Wikidata redirected to or from them first (`withRedirects`, the `wikidata-redirects` keeper, #1895), and a run whose own membership is keyed by an item Wikidata has since redirected to the one it reads finds it by the old key and moves the key to the new item under the lock, filed on its changeset as `external_id`; `docs/tech/dumps.md` § Wikidata's item redirects. The dry run reports the same place. A curator's create carries no item, and the museum import and the place pass write through the same upsert. On the development catalogue on 2026-10-23 the branch's dry run joined 400 of 400 items another kind's place identifies (200 previewed as Towers, 200 as Places of worship), and 42 of the 43 equal-item merges of 2026-10-22 and 2026-10-23 were of a copy it would have joined at once; the 43rd, the Minaret of Jam, is an item two places claim. A work link records the memberships that place it (#1252) and the type within a kind is the membership's (#1253); and a point records the memberships that place it (#1256).
-- **Whether a source still lists the place is its membership's** (ADR-0084, #1251). A membership carries ADR-0020's first axis — `missing_since` (a clean run of an authoritative source did not list it) and `source_membership` (`former` once a curator says the source stopped listing it) — and the run's record of when its source first and last saw the place (`first_seen_sync_log_id`, `last_seen_sync_log_id`, `last_seen_at`). Missing detection marks the run's own membership, and the upsert clears its own mark and its own `former` when the source lists the place again. The place keeps `missing_since` and `source_membership` as a derivation, written only by the trigger `derive_place_listing()` (`db/init/01-schema.sql`): missing once every membership is, at the latest of their flags, and `former` once every membership is. A curator's verdict on the place answers every membership of it (`setListingVerdict`, `membershipWriter.ts`), while whether the place is gone is its standing periods' (`setPlaceGone`, § A place's periods); a verdict on one kind whose source alone dropped the place is that membership's (`setMembershipListingVerdict`, § The gate's own three kinds), and a false alarm on the place leaves a kind already answered former as it was. A conflict a source proposed is withdrawn only by a later landed run of that same source (`conflictChangeOpenSql`, which the queue, accept-source and decline-source all compose), and an arrival is dated by its membership's `first_seen_sync_log_id`. Until a merge makes a place with two memberships, the place's flags are its one membership's. The catalogue check `place-listing-disagrees-with-memberships` states the derivation.
+- **Whether a source still lists the place is its membership's** (ADR-0084, #1251). A membership carries ADR-0020's first axis — `missing_since` (a clean run of an authoritative source did not list it) and `source_membership` (`former` once a curator says the source stopped listing it) — and the run's record of when its source first and last saw the place (`first_seen_sync_log_id`, `last_seen_sync_log_id`, `last_seen_at`). Missing detection marks the run's own membership, and the upsert clears its own mark and its own `former` when the source lists the place again. The place keeps `missing_since` and `source_membership` as a derivation, written only by the trigger `derive_place_listing()` (`db/init/01-schema.sql`): missing once every membership is, at the latest of their flags, and `former` once every membership is. A curator's verdict on the place answers every membership of it (`setListingVerdict`, `membershipWriter.ts`), while whether the place is gone is its standing periods' (`setPlaceStanding`, on its own endpoint, § A place's periods); a verdict on one kind whose source alone dropped the place is that membership's (`setMembershipListingVerdict`, § The gate's own three kinds), and a false alarm on the place leaves a kind already answered former as it was. A conflict a source proposed is withdrawn only by a later landed run of that same source (`conflictChangeOpenSql`, which the queue, accept-source and decline-source all compose), and an arrival is dated by its membership's `first_seen_sync_log_id`. Until a merge makes a place with two memberships, the place's flags are its one membership's. The catalogue check `place-listing-disagrees-with-memberships` states the derivation.
 - **The type within a kind is the membership's** (ADR-0084, #1253): the Pantheon is a church as a place of worship and a site as archaeology. A run writes its own membership's `type` behind the membership's own claim (`curated_fields ? 'type'` on the membership) and behind the gate, as it writes the place's content; the diff honours that claim beside the place's (`withTypeClaim`, `db/membership.ts`). A curator's edit writes the type, and claims it, on the membership the row is shown under (`setTypeOnSourceMembership`, `membershipWriter.ts`); accepting a source's conflicting type writes it on the proposing source's membership and releases the claim there; publishing a held type writes it on the membership being published (`publishTypeOnMembership`); and the conflict queue, accept-source and decline-source read the claims a proposal meets through `claimsFacingSql` (`db/membership.ts`). Every reader reads `m.type` off the membership it shows the row under, and a find is matched to its site through the Archaeology membership's `type = 'site'` and `external_id` (`findOfSiteSql`, `siteFinds.ts`), so a site another source wrote first keeps its finds.
 - **No source owns the place's name, subtitle, picture, coordinate or Wikipedia article** (ADR-0084, #1246, #1975). Every run writes its source's view of them on its own membership (`reported_*`), from what the source reported rather than from what the place kept (the article is `metadata.wikipediaUrl` on the place, `reportedArticle`). Before it writes the place, the upsert asks which of those five fields another source of the same place contradicts (`contestedFields`, `services/sync/sourceView.ts`): a source that knows the place by another id — a World Heritage id beside a Wikidata item, two different data sources — whose membership still lists the place, whose kind admits it (a kind that refused the place is no source of it, #2212), and whose view of the field differs — two texts or two articles that are not equal, two pictures that are not the same file, two coordinates more than ADR-0027's ten metres apart. Two coordinates closer than `SHORT_MOVE_METERS` (250 m) are kept as the place holds them but raise no question ([ADR-0140](../decisions/0140-a-short-move-passes-the-gate.md)): `viewDisagreementsSql` takes the distance, ten metres where the run decides what to keep and 250 m where a curator is asked. A view left empty contradicts nothing, so a source with no picture of the Gol Stave Church leaves the other's winter photograph to be written, and takes nothing away either: a field the run reports empty where another view reports a value is kept as the place holds it too (`viewSilencesSql`), and raises no question. A contested field is written as the place already holds it (`keptAsStored`), its picture credit with it: the place keeps its value, and the run neither writes, holds nor files a change for the field, so neither source overwrites the other. A field nobody contradicts follows the claims and the gate as before. **A serial site's part counts UNESCO's view too** (#2061): its record in its whole — the name and coordinate the World Heritage list gives the component — is a view of the part's name and location while the site's membership stands and the list gives the component, beside the memberships of other ids (`otherViewsSql`, `db/sourceViews.ts`). It holds no subtitle, picture or article, so those follow the gate as before. The Archäologische Zone's Praetorium, a component of the Frontiers of the Roman Empire whose record is bound to the item of Roman Cologne as a whole, keeps the name *Köln-Praetorium* and UNESCO's point when the Archaeology run reaches it with *Colonia Claudia Ara Agrippinensium* and the city's coordinate, where before the run renamed and moved it. The UNESCO run itself is not contested by its own component view. The question which view stands is the sources card's, like any other (#2063, **Two sources** below). The rule is one SQL expression over two views (`viewDisagreementsSql`, `db/sourceViews.ts`). Two sources that know the place by one Wikidata item never contest it ([ADR-0085](../decisions/0085-one-wikidata-item-is-one-reading-whichever-source-reads-it.md), narrowing ADR-0084 decision 4): they read one item, and every Wikidata reader keeps one picture and one coordinate of it — the first picture by its Commons URL, which is UNESCO's `MIN(?img)`, and, before the run knows the place, a coordinate chosen from the set of them whatever order the rows arrive in: of the points on this planet, the first by latitude, then longitude, and of the points within a short move of it (one spot written more than once) the most finely written (`preferredPicture`, `preferredCoordinate`, `wikidataUtils.ts`, folded over every row in `publicArt/queries.ts` `parsePool`, `museum/queries.ts` `fetchEntityDetails` and the works pool) — so where their views differ one of them read the item before an edit, and the newer reading is written. **Where the item carries several coordinates, the run chooses among them for the place it writes** ([ADR-0204](../decisions/0204-a-run-chooses-among-its-items-coordinates-by-the-places-outline-and-other-views.md), `withChosenCoordinate` and `chooseItemCoordinate` in `itemCoordinate.ts`, called by `upsertExperienceRecord` under the place's lock and by its preview): it reads the item's best-rank coordinates from the local Wikidata copy beside the one it sends, and takes, among coordinates more than a short move apart (`SHORT_MOVE_METERS`), the one nearest the place's outline (inside counting as zero, an outline over a kilometre away counting for nothing), else the one nearest another source's view under another id, a view counting only within a short move of a coordinate, else the one it reported last, then the one the place shows, then the first; within a short move the one the place shows. How finely far-apart coordinates are written decides nothing: Pergamon's item holds the acropolis and, to six decimals, a whole arc-minute in the town 1.4 km off, and the site's outline picks the acropolis; Messene's outline picks its excavation at Mavromati over a point 15.6 km off. The record reports the chosen coordinate, and each kind writes the place's point there (`location` in `UpsertOutcome`, passed to `upsertSingleLocation`); a move it makes is proposed through the gate as any other (ADR-0140). An anchor and an edition's casts are never chosen among (`choosesItsCoordinate`), nor a record known by another id than an item. What nothing decides the catalogue check `item-coordinates-disagree` puts to a curator. The country comes from the same reading (`countryOfPlace`, `publicArt/countryOfPlace.ts`, read by `publicArt/queries.ts`, the pool Archaeology and Places of worship read too, and its subset twin, #1533): where the kept point's statement names the part of the place it applies to (`P518`), the country is the first of the place's own that such a part stands in, and none when no part agrees — Louise Bourgeois's *Maman*, cast in Bilbao, Ottawa, London and Tokyo with four countries tied to none of them, is named in the country of the cast it is drawn at rather than in whichever country came first. A point naming no part keeps the first country. Before either, the countries are narrowed to the ones that stand today (`standingCountries`, #757): a `P17` statement with an end time (`P582`), or one naming a state with a dissolution date (`P576`), drops out while another country stands, so the Stutthof camp reads Poland rather than Nazi Germany, the Moslavina monument Croatia rather than Yugoslavia, and Ephesus Turkey rather than whichever of its empires came first; where the statements still leave the country open, the point settles it (`settleCountriesByPoint`, `publicArt/countryByPoint.ts`, #1564), after both readers and the same for both: the GADM country that holds the point — found in its leaf division and walked up to the division under a continent, 2 ms against 3.3 s for testing a point against Italy's own polygon — names the place. Among several standing countries it is the one matching that GADM country by any label the local subset keeps for its item, folded and without diacritics (Wikidata lists Russia before Italy on the Basilica of Sant'Ambrogio in Milan; the point says Italy); when none matches, the readers' choice stays. Where no country stands it is the GADM country itself, so Mediolanum, stated only in Ancient Rome, reads Italy — written as the sovereign state (best-rank `P31` Q3624078, some two hundred in the local subset) one of whose labels is GADM's name, in the label the readers give it, so Chang'an reads "People's Republic of China" like every Chinese place, not GADM's "China", whichever batch it is read in; in GADM's spelling only when no state matches. The country is the division under a continent root, or a root that is no continent (`GADM_CONTINENTS`): Australia is filed at the root with its states under it, and is the country itself. The leaf is picked in id order, so a point on the shared edge of two leaves names one country every run. A point in no GADM country changes nothing; a territory GADM files under another country (the Faroe Islands under Norway) inherits that filing on this branch alone, where no country stands. The live query reads each best-rank `P17` statement with its end time and its state's dissolution where there are any (`?countryEnded`, `?countryDissolved`); the subset reads the end time off the statements' qualifiers and the dissolution from the claims table (`dissolvedAmong`). Art Museums read the country through their own query and are left as they were: on 2026-10-16 no admitted museum on the development catalogue named a gone state. Wikidata often holds several values at equal rank: measured on 2026-10-05 over the 2,587 places the Wikidata sources hold, 201 carried several pictures and 171 several coordinates (the Dome of the Rock three pictures, the Gol Stave Church a summer and a winter photograph, the Cave of Altamira two coordinates 752 m apart), and before the rule each reader kept whichever row SPARQL returned first. Applying it moved the stored point of 80 of those places by more than ten metres, once, through the gate like any other change; the stored picture moves only where the place holds none of its item's pictures, as the next sentence says. **A place keeps a picture its item still carries** (`keepsItsPicture`, `sourceView.ts`, ADR-0130): every Wikidata reader hands the upsert all of the item's best-ranked pictures beside the one it keeps (`itemPictures`: `picturesOf` over the subset's `P18` statements, `foldPreferred` over a live query's rows, and `GROUP_CONCAT` of `wdt:P18` in UNESCO's lookup), and where the place holds another of them the run writes it as stored, credit and all, through `keptAsStored` (`fieldsKeptAsStored`, which a dry run asks too), so it neither writes, holds nor files a picture change. Without this a place that took another of its item's pictures, under the rule's predecessor or from another source, was asked on every run to swap one valid picture for another: the Art Institute of Chicago held one of its item's two and Art Museums proposed the other from run 158 to 177, and on 2026-10-21 130 places on the development catalogue held a picture of their item that was not its first. A picture that left the item is a real change on Wikidata and is still proposed. The swaps already held close with each source's next run: it proposes nothing about the picture, so the held pointer moves to a change set without it, or is cleared. Between different data sources a contested field stands until the sources agree. The question which of two data sources' views stands is the review queue's `sources` card (§ Review Queue, **Two sources**); the run records the credit of the picture it reports beside it (`reported_image_credit`), so the card can show each source's photograph with its photographer. Until a merge (#1247) a place has one membership, whose view migration 075 filled from the place, so no field is contested. The article was the last writer's until #1975: the Statue of Liberty, which the World Heritage list knows as Liberty Island and the Wikidata kinds as the statue, linked *Liberty Island*, and the Public art and Monuments & memorials runs proposed *Statue of Liberty* on every pass. Migration 175 filled each membership's article from what its source last proposed (the newest change record naming `metadata.wikipediaUrl`), else from the place its source brought under that id, else from the place itself, so the card asks on its first read; on the development catalogue it filled 4 720 of 5 047 memberships, and the Statue of Liberty and Pisa's Piazza del Duomo (*Piazza dei Miracoli* against *Pisa Cathedral*) became questions. The card shows each article's title, with a link to read it beside the row. The picture repairs (`pictureRepair.ts`) fill a place that has no showable picture and record no view; the source's next run does.
 - **A place's countries are shown to no reader and asked of no curator** (#1579). `country_codes` and `country_names` stay stored: UNESCO's states party is matched against, and the planned points of view on disputed territories (#587) will read them. No visitor screen draws them (the Discover card, its detail panel, Map mode's expanded card, the search result's subtitle, which names the region the open world view places the result in instead, or the smallest region any world view does where the open one places it nowhere) and Discover's text filter does not match them. The world view the reader browses is what says where a place is. Both are marked `unseen` in `@tyr/shared/placeFields`, so a run writes a change to either past the gate as the `unseen` class (§ Review Queue, *A rewrite a visitor would not notice passes the gate*), and such a change is no reason to retire a curator's verification (`passesAsUnseen`, kept out of the upsert's `wroteContent`); a curator's claim still keeps it. Which state a vanished or a disputed place belongs to (Stutthof, Salamis, the Mount of Olives) is not a question a curator can settle card by card.
@@ -146,14 +146,15 @@ statement it was read from.
 
 **A period.** `ended` says whether the period has an end: an open period still holds and has no end
 date, and an end may have no date either, for a place known gone with no date. A `stood` period
-that ended may say how (`ending`: `destroyed`, `demolished`, `removed`, `collapsed`), and a use or
+that ended may say how (`ending`: `destroyed`, `demolished`, `removed`, `collapsed`, and `closed`
+for a membership's own standing only: Frick Madison closed as a museum), and a use or
 a closure may carry a curator's words (`what`). The row names the source its view was taken from
 (`source_id`, Curators with `decided_by` for a curator's).
 
 Beside its ends a period keeps the outer days it may cover: `from_first`, the first day its start
 may be, and `until_last`, the last day its end may be, in the count of days `periodOf` orders dates
-by. The writer writes them from `outerDaysOf` (`@tyr/shared/lifetime`), and the schema holds them to
-its SQL twins `date_first()` and `date_last()` (#1719), which `lifetimeTwin.db.test.ts` holds to
+by. They are generated from the date by `periodOf`'s SQL twins `date_first()` and `date_last()`
+(`db/init/05-time.sql`, #1719), so no write names them, and `lifetimeTwin.db.test.ts` holds the twins to
 `periodOf` on fixed dates from the millennium of 9500 BC to a leap day; `current_day_index()` is
 the twin of `latestDayOnEarth`, today at UTC+14. A read as of a date compares them: a trip of 1980 falls after the `until_last` of the
 cathedral's first period and before the `from_first` of its second.
@@ -161,11 +162,13 @@ cathedral's first period and before the `from_first` of its second.
 **The shape is held three times, each by what it can say.**
 
 - The schema: `period_ok()` is the one CHECK of a period on both tables (each end a date by
-  `approx_date_ok()`, an end date only on a period that has one, each outer day the one its date
-  gives, the start's first day never after the end's last), beside the CHECK lists of `says`, the
-  spans and the endings, and `idx_place_periods_open_standing`, which lets a place, and each of its
-  memberships, hold one open standing period at most. A named use carries a curator's decision
-  (`use_is_answered`), a curator's row the moment of it (`curator_decides`, `decided_pair`), and a
+  `approx_date_ok()`, an end date only on a period that has one, the start's first day never after
+  the end's last), beside the CHECK lists of `says`, the spans and the endings, and
+  `idx_place_periods_open_standing`, which lets a place, and each of its memberships, hold one open
+  standing period at most. How it ended is said only of a standing period that ended
+  (`ending_of_standing`), *closed* only of a membership's (`closed_of_membership`), words only of a
+  use or a closure (`what_of_use`); a curator's row carries the moment of it (`curator_decides`,
+  `decided_pair`), and a
   period of a kind a membership the place holds (`place_periods_of_membership`, which carries the
   periods with the membership when a merge moves it and drops them with it). A change of a row
   stamps `updated_at`, or the trigger `place_periods_stamped()` refuses it.
@@ -191,13 +194,18 @@ cathedral's first period and before the `from_first` of its second.
 **A place stands today when it has no standing period, or one that is open and has begun** (ADR-0217
 decision 5, #1719). `experiences.stands_today` is that statement of the place's own periods, and
 `source_records.stands_today` of a membership's: the place stands, and the kind's own periods, if
-any, say the same. `stands_on_day()` is the rule, `refresh_standing()` writes both columns where they
-differ, after every write to `place_periods` (`place_periods_follow()`, one statement-level trigger
-per event) and on a membership's insert or move (`source_record_stands()`); `stands_today_is_derived()`
-and `record_stands_is_derived()` refuse any other write. Nelson's Pillar in Dublin (1809 → 8 March
-1966) reads false; the Cathedral of Christ the Saviour, 1883 → 1931 and 2000 → open, stands; Frick
-Madison stands while its Art Museums membership does not; a place with no period, or with only a
-use that ended, stands. A period that begins on a day still ahead turns the columns true on that
+any, say the same. A place is **gone** when it holds standing periods and none is open, and a
+membership when its place or its kind's own standing is (`experiences.gone`, `source_records.gone`,
+ADR-0217 decision 5); a place whose opening day is still ahead neither stands today nor is gone, and
+a CHECK holds that nothing is both gone and standing (`experiences_gone_not_standing`,
+`source_records_gone_not_standing`). `stands_on_day()` and `gone_by_periods()` are the rules,
+`refresh_standing()` writes the four columns where they differ, after every write to
+`place_periods` (`place_periods_inserted()`, `place_periods_updated()` and `place_periods_deleted()`, one statement-level trigger and function per event) and on a
+membership's insert or move (`source_record_stands()`); `stands_today_is_derived()` and
+`record_stands_is_derived()` refuse any other write (`db/init/05-time.sql`). Nelson's Pillar in
+Dublin (1809 → 8 March 1966) reads false and gone; the Cathedral of Christ the Saviour, 1883 → 1931
+and 2000 → open, stands; Frick Madison stands while its Art Museums membership does not, and is
+gone from that kind; a place with no period, or with only a use that ended, stands. A period that begins on a day still ahead turns the columns true on that
 day with no write: `refresh_standing_due()` re-derives the places whose open standing period has
 begun while the place, or its membership in the period's kind, is still stored as not standing, so a
 sweep missed for a day or a year opens it at the next; the backend runs it at boot and every hour
@@ -206,46 +214,91 @@ sweep missed for a day or a year opens it at the next; the backend runs it at bo
 1 May 2027 is asked, not filled, since the view takes it off today's lists until that day.
 
 The readers read them: `hideLostSql` (`db/readerPredicates.ts`) hides a place that does not stand
-today, and `membershipStandsSql` (`db/membership.ts`), composed into `membershipShownSql`
+today, and the membership's own `stands_today` (`db/membership.ts`), asked by `membershipShownSql`
 and `placeShownSql`, keeps a membership whose standing ended out of a kind's lists, the map and the
-counts, while its card still opens. A place is **gone** when it holds standing periods and none is open
-(ADR-0217 decision 5, `placeGoneSql`), whether its run read them so (Nelson's Pillar, 1809 to 1966) or
-a curator judged it lost; a place whose opening day is still ahead does not stand today and is not
-gone. A list's "show what is gone" (`includeLost`) reveals the gone places a kind offers
+counts, while its card still opens; a membership's standing includes its place's, so a reader that
+asks a membership's never asks `hideLostSql` beside it. Every reader of whether a place is gone reads
+the column (`e.gone`), whether its run read it so (Nelson's Pillar, 1809 to 1966) or a curator
+judged it lost. A list's "show what is gone" (`includeLost`) reveals the gone places a kind offers
 (`experienceShownWithGoneSql`), and its offer counts them (`lost_hidden`); a read answers `gone` on
 each row (`lifecycleSelectSql`), which the *Lost* chip and the curation dialog read. A source's
-missing detection excuses a gone place (`placeGoneSql`): a place whose opening day is still ahead
-is one the source may drop and be asked about. Crowding counts neither a place that does
-not stand nor a membership whose standing ended (`crowding_above()`, `recount_crowding()`,
+missing detection excuses a gone place, and the queue asks no missing question of one
+(`missingOpenSql`): whether the source still lists a place that went is no traveller's question, and
+a curator's *lost* closes a missing card through the standing alone. A place whose opening day is
+still ahead is one the source may drop and be asked about. Crowding counts only a membership that is
+admitted and stands (`membershipCandidateSql`, `crowding_above()`, `recount_crowding()`,
 `refresh_crowding()`), and a change of a membership's standing recounts around it. A point keeps its own verdict alone (`pointNotLostSql`). The
 backend lint refuses `stands_today`, and a read of a standing period (`says = 'stood'`), spelled
 anywhere else.
 
 **A curator's *lost* is the end of the place's standing** (ADR-0217 decision 5, ADR-0225 slice B2,
-#2584). `POST /api/experiences/:id/state` takes `gone: true` for *lost* and `gone: false` to take it
-back, beside `membership`, each with a `reasonCode` (§ What a log entry records); `setPlaceGone` (`db/placePeriodsWriter.ts`) writes the place's standing
-periods whole as the curator's (source 11, `decided_by` and `decided_at`), so a run that reports
-another view keeps them (§ How a run writes a place's periods). *Lost* ends the open period at a
-date not known, keeping its start (the Kakhovka Dam, standing since 1956, ends with its start
-kept), drops one that begins on a day still ahead, and gives a place with no period one that
-ended, its dates not known; taking it back opens the last period again, and turns a list that only
-said the place ended into one period open since a date not known (`standingTakenBack`): a list of
-none would be no one's, and the next run would write its view of the place as gone over it. A
-verdict that does not move the standing (a false alarm, `former`) writes no
-period. The place keeps no decision of its own: who decided, when and the note are the curation
-log's (`marked_lost`, `state_restored`, with `gone` old and new), and an admission answer's note
-is its log entry's, which the kept-out list reads as `answer_note`.
+#2584, #2649). Whether a place still stands is its own answer, apart from whether its sources still
+list it: `POST /api/experiences/:id/standing` (`standingController.ts`) takes `answer: 'gone'`, with
+the day it ended where known (a year before the common era negative: the Colossus of Rhodes, 226 BC)
+and how it ended where known, or `answer: 'stands'` to take it back, each with a `reasonCode` from
+its own list (§ What a log entry records: a gone answer's, a correction's on a place already gone,
+a taken-back one's), and `expected.gone`, compared under the place's lock. `POST /:id/state` is the
+listing alone. `setPlaceStanding` (`db/placePeriodsWriter.ts`) writes the place's standing periods
+whole as the curator's (source 11, `decided_by` and `decided_at`), so a run that reports another
+view keeps them and asks (§ How a run writes a place's periods). A day that would leave the list
+out of order (`periodsFault`: an end of 1931 on a place standing since 2000) is refused with a
+400 that asks for a day after the place began, and nothing is written. *Lost* ends the open period on the
+curator's day and word, or at a date not known, keeping its start (`closedStanding`: the Kakhovka
+Dam, standing since 1956, ends on 6 June 2023, destroyed), drops one that begins on a day still
+ahead, and gives a place with no period one that ended; on a place already gone it replaces the end
+with the curator's (Nelson's Pillar's 8 March 1966), a day not known among them, so an end dated
+wrong is taken back to none, and an answer that tells the end already held is refused as one that
+changes nothing. Taking it back opens the last period again, and turns a list that
+only said the place ended into one period open since a date not known (`standingTakenBack`): a list
+of none would be no one's, and the next run would write its view of the place as gone over it. The
+answer also answers the views of its standing a run held for a curator (`refuseAskedStanding`), so
+the held-period card does not ask again what the curator just said. An answer that moves nothing is
+refused (409). The place keeps no decision of its own: who decided, when and the note are the
+curation log's (`marked_lost`, `state_restored`, with `gone` old and new, the day and the word), and
+an admission answer's note is its log entry's, which the kept-out list reads as `answer_note`. A
+missing card's *lost* (`reviewAnswerDispatch.ts`) is the same answer under the same lock. `GET
+/:id/standing` reads the place's standing periods, whose view they are and the item that source
+knows the place by, for the curate dialog's Dates section (`PlaceDatesSection`).
 
-Both tables are serving tables (ADR-0124). A curator writes a place's standing only through *lost*
-and taking it back (above); the runs write them as § How a run writes a place's periods says.
+Both tables are serving tables (ADR-0124). A curator writes a place's standing through *lost* and
+taking it back (above) and a held list's answer (§ How a run writes a place's periods); the runs
+write them as that section says.
 
 **How a source's view is read from Wikidata** (`services/sync/places/lifetime.ts`). `lifetimeOf`
-derives a record's periods from the statements the gone rules already read (`fetchStandingFacts`,
-whose answer carries every best-rank dated statement, `dated`, and every dated event of a
-destruction or a rebuilding, `datedEvents`, through the subset's reader `subset/standing.ts` or its
-live twin in `places/gone.ts`), given the gone rules' reason for the place. It writes nothing
-itself. It reads the place's beginning, every end and every start after one, and reports them as
-the periods in which the place stood and the end of a use.
+derives a record's periods from the item's standing facts (`fetchStandingFacts`, whose answer
+carries every best-rank dated statement, `dated`, and every dated event of a destruction or a
+rebuilding, `datedEvents`, through the subset's reader `subset/standing.ts` or its live twin in
+`places/gone.ts`), given how the kind's end rule reads the place's end (§ How a kind reads that a
+place ended). It writes nothing itself. It reads the place's beginning, every end and every start
+after one, and reports them as the periods in which the place stood and the end of a use.
+
+**How a kind reads that a place ended** (`places/gone.ts`, #2649). A place that stood and went is
+never refused: its record is kept and its last standing period ends. Each kind reads the end by
+its own rule (`EndRule`, named in its run's `lifetimeReading`), from the item's state of use and
+of conservation, its heritage designation, its end statements (`P576`, `P3999`), its destruction
+events and whether a class it carries is under *destroyed building or structure* (`Q19860854`)
+or, for a work, *lost artwork* (`Q4140840`, unless its remains are on show):
+
+| Rule | Kinds | Ends the place on | Example |
+|---|---|---|---|
+| `structureEnd` | Towers, Bridges & engineering marvels, Squares & streets | an end statement, a destruction event or a destroyed class, unless a designation or a state of conservation says what stands | the Francis Scott Key Bridge, ended 26 March 2024, with no word for how |
+| `buildingEnd` | Places of worship | a destroyed class unless a ruin; an end statement where its state of use closed it or its conservation says demolished; asked where the item says nothing either way | Old St. Peter's Basilica, 1505; the Babri Masjid, a *destroyed mosque*, 6 December 1992; St. Nicholas Church, Hamburg, ended 1943 with its tower standing, asked |
+| `siteEnd` | Archaeology | a destroyed class or a demolished state only, since a site is visited as the ruin its end left | Pompeii's 79 ends no site |
+| `workEnd` | Public art, Monuments & memorials | a destroyed or lost class, or an end the item does not say it outlived, read as *destroyed* or *removed* | Nelson's Pillar, destroyed; the Utah monolith, removed |
+| `venueEnd` | Art Museums | as `buildingEnd`, save that a museum's own end statement closes the museum, never the building | the World Trade Center, destroyed (its demolition ran to 31 May 2002); the Berlin Palace, 1950; the Rodin Gallery's building stands |
+| none | World Heritage Sites | no end of the place | Basilica Aemilia's 410 ends a use of a ruin that stands |
+
+Every rule ends a place whose state of use says *demolished or destroyed*, and a work out of service
+in ruins (the St. Francis Dam). Art Museums also reads its membership's own standing
+(`membership: { house: MUSEUM_ROOT }`): where the venue's item is itself a museum, a museum that
+closes for good ends its kind's period, *closed*, while the building stands (the Rodin Gallery,
+31 August 2016). A venue whose item is of another kind takes no end of its membership from its
+building's dates: Bamberg Cathedral's 1081, the fire of the church before it, closes no museum, and
+`venueEnd` reads the cathedral as the building it is. An end the rule cannot settle is asked
+(`asked`), on a place readers see: the run writes it as standing and puts the view on the review
+page. The only refusal left is a place never built (`refuseNeverBuilt`: a proposal, a cancelled or
+abandoned project); `noGoneRefusal.test.ts` fails on a gone class or an end among any kind's
+refusals or in the facts any verdict reads.
 
 - The beginning is the earliest inception (`P571`) or official opening (`P1619`), so Notre-Dame's
   reopening of 7 December 2024 never reads as its beginning (1163).
@@ -274,13 +327,14 @@ the periods in which the place stood and the end of a use.
   - An event that names a part (`P518`) says nothing of the place: Hirano Shrine's destruction of
     2018 is its worship hall's.
   - A rebuilding is no beginning, and a destruction that no start follows ends neither the place
-    nor a use: the Buddhas of Bamiyan are read as gone only once a gone rule reads the event
+    nor a use: the Buddhas of Bamiyan are read as gone only once a kind's end rule reads the event
     (#2585).
-- The end of the place is read only where the gone rules read the place as gone: its last
+- The end of the place is read only where the kind's end rule reads the place as ended: its last
   standing period ends at its latest end (`P576`, `P3999`, or a destruction event) or at no date,
-  and says how where the reason does. Nelson's Pillar "destroyed in 1966" stood until 8 March 1966, destroyed. A start
-  wholly after that end is no rebuild of a place read as gone.
-- The end of a use is the latest end no start follows on a place not read as gone, reported as a
+  and says how where the rule does. Nelson's Pillar stood until 8 March 1966, destroyed. An end
+  that a start wholly after it follows is outlived, and no end of the place whatever the rule
+  reads, in every kind: the Cathedral of Christ the Saviour, rebuilt in 2000, stands.
+- The end of a use is the latest end no start follows on a place not read as ended, reported as a
   use that ended then and began at a date not known: Göbekli Tepe, standing from about the 10th
   millennium BC, is in use until the 7th; the Registan's 1420 ends a role.
 - An end before the beginning ends an earlier building and is dropped: Bath Abbey stands from
@@ -300,10 +354,10 @@ the periods in which the place stood and the end of a use.
   beside an opening in 1952 leaves the place standing from 1952.
 - A date still ahead has not come (`readDated`, `readEvents`, against `latestDayOnEarth`): a
   demolition announced for next month or next year is no end yet, so the place keeps its beginning and its
-  standing period stays open. Where no end has come, an end still ahead also overrules the gone
-  rules, which read the item's state and not its dates: an item marked demolished whose only end
+  standing period stays open. Where no end has come, an end still ahead also overrules the end
+  rule, which reads the item's state and not its dates: an item marked demolished whose only end
   is dated ahead stands until that day, and the run after it reads the end. An end that has come
-  keeps the place gone, whatever is dated after it. A list `periodsFault` refuses all the same is
+  keeps the place gone unless a start wholly after it follows. A list `periodsFault` refuses all the same is
   not reported.
 
 A time becomes a date as precisely as the item states it, a precision coarser than a year being a
@@ -331,27 +385,34 @@ The orchestrator reads every item's periods once, before the first item is writt
 (`runLifetimes` in `syncOrchestrator.ts`, `readLifetimes`), through the source's own door to
 Wikidata, from the item the source names (`lifetimeItem`): the six place kinds, Art Museums and
 Archaeology read each place's own item, and World Heritage the site's one item, the one its picture
-comes from; a site of several items has no one lifetime. Only a kind that runs a gone rule
-(`lifetimeGone`: the five landmark kinds, Places of worship) can derive an end of the place, which
-Archaeology and World Heritage never do, since Basilica Aemilia's end of 410 ends a use of a ruin
-that stands. A door that does not answer leaves every record as it stands, and the run goes on.
+comes from; a site of several items has no one lifetime. How a kind reads an end is its
+`lifetimeReading` (§ How a kind reads that a place ended): World Heritage reads none, since
+Basilica Aemilia's end of 410 ends a use of a ruin that stands, and Art Museums reads its venue as a
+building (`venueEnd`) and a museum's own closing as its membership's. A door that does not answer leaves every record as it stands, and the
+run goes on.
 
 The upsert then writes, under the place's lock, the run's view on its own record
-(`writeRecordPeriods`) and the place's periods through the gate (`decideLifetime`). The gate
-decides a list whole per thing it says, the standing periods as one field (`stood`) and the use as
-another (`used`):
+(`writeRecordPeriods`, the membership's own standing with `ofMembership`) and the place's periods
+through the gate (`decideLifetime`). The gate decides a list whole per thing it says, the standing
+periods as one field (`stood`), the use as another (`used`) and a membership's own standing as a
+third:
 
 - a view that only fills in what the place holds is written and filed as passed (`first-date`):
   it has no period fewer, keeps every start the place holds as a start and every end as an end,
   told the same way where the place says how it ended, and leaves the place standing or not as it
   was. The cathedral held as "1883 → open" and reported as "1883 → 1931, 2000 → open" is one;
-- any other difference on a place a reader sees, under a gated source, is held back: not written,
-  its record keeps the view it reports, and the run's log names nothing for a curator yet. A view
-  that drops a held date, moves 1883 to 1881 or tells an end another way is one;
-- the end of the place's last standing period is never a fill, since it takes the place off
-  today's lists: under a gated source it is held back on a place a reader sees, and written with
-  the arrival on a place no reader sees yet, as Nelson's Pillar arrives with its end of 1966. A
-  trusted source writes it on either;
+- any other difference on a place a reader sees, under a gated source, is held back and asked:
+  not written, its record keeps the view it reports and marks the list asked (`asked_at`), which
+  the held-period card reads. A view that drops a held date, moves 1883 to 1881 or tells an end
+  another way is one;
+- the end of the last standing period, the place's or a membership's, is never a fill, since it
+  takes the place off today's lists: it is asked on a place a reader sees whatever the source,
+  since three of six museum end dates read on 2026-11-17 dated the prison or the station the museum
+  is in, and written with the arrival on a place no reader sees yet, as Nelson's Pillar arrives
+  with its end of 1966;
+- an end the kind's rule cannot settle (`LifetimeView.asked`, St. Nicholas Church in Hamburg) is never written:
+  the run writes the place standing, its record holds the end, and it is asked on a place a reader
+  sees;
 - a gap in the place's standing longer than a century (`LONGEST_GAP_FILLED`, `opensLongGap`) is
   never a fill either, and goes the same way: held back on a place a reader sees, written with the
   arrival or by a trusted source. An item cannot say what stood in so long a gap. The Odeon of
@@ -361,12 +422,28 @@ another (`used`):
   day the next may have begun, a gap the place already holds is not asked again, and a gap with
   an end not known has no length. Of the 40 gaps the reader derives on the development subset
   four are that long, and the 36 others are of 86 years or less;
-- a curator's admission pin on the run's membership keeps the place standing: the run reads its
-  last standing period as open, whatever end its source reports;
-- periods another source set, a curator set or a curator claimed (`curated_fields` names `stood`
-  or `used`) are left as they are;
+- periods another source set or a curator set are left as they are, and only an end of the place's
+  standing is asked over them: a curator's *it still stands* (the Barmaley Fountain's replica,
+  standing since 2013) is no run's to take back;
 - periods the source no longer reports are taken off only where the source wrote them, by the same
   gate.
+
+**The held-period card** (`heldPeriods.ts`, `HeldPeriodCard`, queue kind `held-periods`, #2649).
+Each list a run held back on a place readers see is one question on the review page, read from
+the record's view and what the place holds (`heldPeriodOpenSql`: asked, not refused, on an offered
+membership), last in the queue's order. Its shape follows the list (`heldShape`): *Is the Kakhovka
+Dam gone?* with the day and how it ended to take or change; *Did Frick Madison close?* for a
+membership's closing; *Was anything of the Odeon of Herodes Atticus left to see from 267 to 1953?*
+for a gap over a century, where a ruin that stood answers no; an opening still ahead; or the two
+lists side by side. `POST /api/experiences/:id/held-periods` answers one list, with
+`expected.askedAt` compared to the millisecond under the place's lock: a yes writes the source's
+list as it stands, as the source's and decided by the curator, or, with the curator's own day or
+word, as the curator's, and unmarks it (a day that leaves the list out of order is a 400, as on
+`/:id/standing`); a no keeps what readers see and marks the list refused
+(`refused_at`), which a run clears once the source reports another view. Each answer gives its
+reason from its own list (`PERIOD_CONFIRM_REASON_CODES`, `PERIOD_REFUSE_REASON_CODES`) and is
+logged as `held_period_answered`. A batch answer is refused: the day and the word are read off
+each card.
 
 A list written onto the place is filed on the run's change set beside its other fields, the list
 the place held and the list written, so an object whose only write is a period reads as updated;
@@ -496,7 +573,7 @@ own for its site's kind, so the membership predicates never offer it; `partOffer
 (`backend/src/db/readerPredicates.ts`) offers it where its whole is offered and its own point is one a
 reader may be shown. It is composed into the by-id gate (`readableByIdSql`, which serves a curator in
 scope a part whose whole holds a membership of any admission, ADR-0222) and into the claims a traveller records about one place
-(`claimablePlaceSql`, `claimableToReaderSql`), never into a set: no list, count, search or map offers a
+(`placeOrPartOfferedSql`, `claimableToReaderSql`), never into a set: no list, count, search or map offers a
 part as a place of its own until it holds a kind of its own. So `GET /api/experiences/:id` answers the
 Temple of Karnak's own card: shown under Ancient Thebes' kind, with `part_of` naming the site and the
 part's point, the id the site's card opens it at; a curator's scope over a part is asked through its
@@ -606,7 +683,7 @@ the two readings to each other until the points go (#2124). Two readers ask the 
   *withdrawn* card asks each line point of a part whose record is withdrawn and not judged
   (`withdrawnPointOpenSql`), dated by the record (`withdrawnSinceSql`). The answer is written
   beside the point's (`locationStateController.ts`): *former* on the record, the point taking the
-  record's mark, which hides the part; *lost* on the part's standing (`setPlaceGone`), the record
+  record's mark, which hides the part; *lost* on the part's standing (`setPlaceStanding`), the record
   keeping its mark; a false alarm clears the record's mark, and the site's next run marks it again
   while its list leaves the line out. A verdict taken back from the card's answered list is
   written back the same way: *still listed* sets the record present and clears its mark, *still
@@ -1118,7 +1195,7 @@ location:
   `curation_state` predicate at all, so a guessed id for a `pending` row got its name echoed back
   and a `user_visited_experiences` row written for a row no read had ever shown the caller — a
   thirteenth reader-facing read, reached by manufacturing history instead of by any GET. It now
-  carries `experienceOfferedToReaderSql` — the refusal predicate as well as the gate, which is the
+  carries `placeOfferedSql` — the refusal predicate as well as the gate, which is the
   experience-level half of what `markLocationVisited` carries and the whole of what
   `markNewBadgesSeen` does. The first attempt carried the gate alone and a later review found it:
   the same hole one column over, since a refused row is equally absent from every read and equally
@@ -1242,7 +1319,8 @@ Three consequences worth stating, because each is a rule and not a detail:
   verdicts on a rule's refusal (`admission_confirmed`,
   `admission_overridden`), `published`, the lifecycle verdicts on the object
   (`marked_former`, `marked_lost`, `state_restored`, `missing_dismissed`) and on one of
-  its points (the same four, `location_`-prefixed, plus `location_edited`), and the
+  its points (the same four, `location_`-prefixed, plus `location_edited`), the answer to a
+  list of a place's periods a run held back (`held_period_answered`, #2649), and the
   corrections to what an object *holds* rather than to the object — `work_edited`, a
   curator putting a work's makers, title, year or picture right (ADR-0040, ADR-0049). The list is
   closed by a CHECK in `db/init/01-schema.sql`, so an action cannot be recorded until it
@@ -1318,11 +1396,14 @@ chooser offers it (`ReasonMenu`), and the surfaces that offer them. An endpoint 
 | `wrong-place` | Wrong place | a refusal; a region act (`REGION_REFUSAL_REASON_CODES`); an answer to a source's value (`SOURCE_ANSWER_REASON_CODES`) |
 | `duplicate` | Same as another | a refusal; a region act |
 | `gone` | Gone or not built | a refusal; a region act |
-| `source-page` | The source's own page says otherwise | a correction of World Heritage facts (`HERITAGE_CORRECTION_REASON_CODES`), as *UNESCO's own page says otherwise* |
+| `source-page` | The source's own page says otherwise | a correction of World Heritage facts (`HERITAGE_CORRECTION_REASON_CODES`), as *UNESCO's own page says otherwise*; a curator's own end of a place already gone (`PERIOD_CORRECTION_REASON_CODES`); a no to a held list of a place's periods (`PERIOD_REFUSE_REASON_CODES`) |
 | `source-text` | Source wording unusable as written | an answer to a source's value; a correction of World Heritage facts, as *UNESCO's data can't be used as written* |
 | `missing-from-rule` | The rule missed it | an addition: a put-back, a place added to a kind, created or placed in a region by hand (`ADDITION_REASON_CODES`); a place recorded as gone by hand (`GONE_REASON_CODES`), the rule that reads a place as gone having missed it |
-| `never-gone` | It was never gone | a place's gone taken back (`STANDS_REASON_CODES`): the verdict misread it |
-| `rebuilt` | Rebuilt since | a place's gone taken back: it stands again, as Ponte Santa Trinita in Florence does after 1944 |
+| `never-gone` | It was never gone | a place's gone taken back (`STANDS_REASON_CODES`): the verdict misread it; a no to a held list |
+| `rebuilt` | Rebuilt since | a place's gone taken back: it stands again, as Ponte Santa Trinita in Florence does after 1944; a no to a held list |
+| `place-history` | The place's history says so | a yes or a no to a held list (`PERIOD_CONFIRM_REASON_CODES`, `PERIOD_REFUSE_REASON_CODES`); a curator's own end of a place already gone |
+| `own-website` | The place's own website says so | a yes or a no to a held list: the Rodin Gallery's own site says it closed |
+| `official-notice` | News or a notice says so | a yes or a no to a held list; a curator's own end of a place already gone |
 | `other` | Other | every surface |
 
 `not-worth-a-visit` (*Nothing to see*) is a region act's too. A region act, a place rejected
@@ -1341,11 +1422,13 @@ These acts must give a reason, and the request without one is a 400:
   (`/:id/assign`);
 - a place rejected from a region (`/:id/reject`) or removed from it
   (`DELETE /:id/remove-from-region/:regionId`);
-- a place recorded as gone, or its gone taken back (`/:id/state` with `gone`; a `lost` of
-  `/review/answer` that reaches a place, whose batch refuses each place it reaches without one).
-  The verdict's writer (`answerStateUnderLock`) refuses a move of the place's standing without a
-  reason, and the reason rides on the `marked_lost` or `state_restored` entry only, never on a
-  `marked_former` decided beside it. A point's verdict asks none until the point tables go.
+- a place recorded as gone, its end changed, or its gone taken back (`/:id/standing`; a `lost`
+  of `/review/answer` that reaches a place, whose batch refuses each place it reaches without
+  one). The writer (`answerStandingUnderLock`) refuses a move of the place's standing without a
+  reason, and the reason rides on the `marked_lost` or `state_restored` entry; a listing verdict
+  (`/:id/state`) takes none. A point's verdict asks none until the point tables go;
+- a yes or a no to a list of a place's periods a run held back (`/:id/held-periods`), on its
+  `held_period_answered` entry.
 
 These take one optionally:
 
@@ -1675,11 +1758,11 @@ A Wikidata kind is filled by a source of its own, and sources whose kinds are dr
 
 Measured on the development subset on 2026-11-04, read-only on the dev box, with the surroundings pool left unread on both sides (its arrivals hold no works): the gather of works and main's separate gathers proposed the same places, the same works on each with every field alike, type included, and the same refusals, by item id, for all three kinds (Places of worship 4,579 places and 85 works, Archaeology 1,309 items and 320 works, Art Museums 176 museums and 1,370 works). Only the order of equally placed treasures inside four of Archaeology's museums differed. The pass's three works kinds read in about 1,400 s against about 1,500 s, Art Museums in 96 s against 161 s.
 
-**A place Wikidata says is gone is refused** (#2259, `places/gone.ts`), beside each kind's own refusals: once a run of Public art, Monuments & memorials, Places of worship, Towers, Bridges & engineering marvels or Squares & streets has decided, whichever tier or door admitted a place, the run reads what the item states of itself (`fetchStandingFacts`, through the run's own door: `subset/standing.ts` on the subset) and refuses by name (`refuseGone`, `goneReason`) a place whose state of use (`P5817`) says *demolished or destroyed* (the St. Francis Dam) or that it was never built (*proposed building or structure*, *cancelled*, *abandoned project*); one whose end of existence (`P576`) a state of use agrees with — closed, temporarily or for good, out of service, decommissioned, abandoned — where no heritage designation (`P1435`) still holds and no state of conservation (`P5816`) says *preserved*, *ruinous* or *partially destroyed* (the Francis Scott Key Bridge, Old St. Peter's Basilica); and a work out of service or decommissioned whose state of conservation is ruinous (the Teton Dam). A heritage designation that still holds spares a place from the last two tests. An end of existence alone is never read as gone: it is as often the end of what a building housed as of the building — Bath Abbey's monastery was dissolved, Hagia Sophia ceased to be a church, the Registan and Coventry's bombed cathedral carry one — and a state of conservation of *demolished or destroyed* sits on churches rebuilt since (the Cathedral of Christ the Saviour, St Michael's Golden-Domed Monastery) and on ruins worth the journey (Fountains Abbey). The Frauenkirche in Dresden and the Parthenon stay. On every membership of the six kinds on the development subset (2026-11-02), the end-of-existence test names the Francis Scott Key Bridge and Old St. Peter's Basilica alone, and no held place carries a state of use that says demolished or never built. A place the catalogue already offers that the run now refuses is refused as any is: held for a curator, never deleted.
+**A place Wikidata says was never built is refused; a place that went is not** (#2259, #2649, `places/gone.ts`). Once a run of Public art, Monuments & memorials, Places of worship, Towers, Bridges & engineering marvels or Squares & streets has decided, whichever tier or door admitted a place, the run reads what the item states of itself (`fetchStandingFacts`, through the run's own door: `subset/standing.ts` on the subset) and refuses by name (`refuseNeverBuilt`, `neverBuiltReason`) a place whose state of use (`P5817`) says it was never built (*proposed building or structure*, *cancelled*, *abandoned project*). A place that stood and went — the St. Francis Dam, the Francis Scott Key Bridge, Old St. Peter's Basilica — keeps its record, and its last standing period ends by its kind's end rule (§ A place's periods, How a kind reads that a place ended): an end of existence alone is often the end of what a building housed rather than of the building (Bath Abbey's monastery, Hagia Sophia's church), so each kind reads it its own way, and a designation or a state of conservation that says what stands keeps the place standing (the Frauenkirche in Dresden, the Parthenon, Fountains Abbey).
 
-**A work no longer where its point is is refused** (#2280, `removedWorkReason` in `places/gone.ts`): Public art and Monuments & memorials read a gone place through `goneWorkReason` (the classifier's `gone`, handed to `refuseGone`), which asks #2259's test first and then a work's. A statue, a column or an installation houses nothing, so its end of existence (`P576`) is its removal unless the item says it stands after it: an inception (`P571`) after the end (the Swedish lion in Narva, ended 1944 and set up again in 2000; the Catherine II Monument in Krasnodar, ended 1920 and restored in 2006), or one in the same period as the end beside an earlier inception (the Arch of Neutrality, 1998 and 2010, ended 2010), since a lone inception in the end's own year is the work set up and taken down within it, a coordinate (`P625`) placed there since the end (the Arch of Neutrality, moved in 2010), or a heritage designation (`P1435`) that still holds and is not known to be older than the end — a register that listed the work after it ended, or states no start, lists what stands there now (the Moscow Triumphal Gate in St Petersburg and the Triumphal Arch of Moscow, both ended in 1936 and rebuilt), while one older than the end says only what stood then (the Empress Joséphine, inscribed in 1992 and pulled down in 2020; the Charlottesville Lee, listed from 1982, melted down in 2023). Two times are compared as precisely as the coarser of them is stated (`StatedTime`, read with its precision from the subset in `subset/standing.ts` and from `psv:`/`pqv:` on the live service). The reason says why in words: *destroyed in 1966* where an event (`P793` with an item of `DESTROYED_EVENTS`, `subset/standing.ts`: a demolition, a destruction or a building implosion) or the state of conservation says so (Nelson's Pillar, the Arch of Reunification), *a temporary work, taken down in 1976* where the work stood less than a year (Running Fence), *removed in 2020* otherwise (the Utah monolith, the Monument to the founders of Odesa). Measured on the 1,531 admitted memberships of the two kinds on the development subset (2026-11-03), it refuses 13 memberships of nine works — Nelson's Pillar, the Arch of Reunification, the Utah monolith, the Monument to the founders of Odesa, the Empress Joséphine, the Charlottesville Lee, El Colotero, Budapest's Timewheel (taken off its site in Városliget in 2021) and the Barmaley Fountain — and keeps the Moscow Triumphal Gate, the Triumphal Arch of Moscow, the Catherine II Monument and the Arch of Neutrality. The Barmaley Fountain's refusal is a fact about its item, not a fault of the rule: the replica set up in Volgograd in 2013 stands, but the item describes the fountain of 1930 and states only that it was destroyed in 1951, so a curator's put-back pin keeps it, and a second inception stated on Wikidata keeps it on the next run. A work removed whose item states no end — the Nathan Bedford Forrest Statue, the Statue of Francisco Franco in Melilla, both arriving for a curator — is no refusal of the rule: Jev's reading on the arrival's card (#1768) is the curator's question there. A work already published that was removed and still has two visit witnesses, its photographs and a heritage designation, is not asked by the run's visit questions (#1770), which read only places short of two witnesses; asking about it is a separate product question.
+**A work no longer where its point is ends its periods** (#2280, #2649, `workEnd` in `places/gone.ts`): Public art and Monuments & memorials read a work's end through the classifier's `end`, which asks what every kind reads as gone first and then a work's. A statue, a column or an installation houses nothing, so its end of existence (`P576`) is its removal unless the item says it stands after it: an inception (`P571`) after the end (the Swedish lion in Narva, ended 1944 and set up again in 2000; the Catherine II Monument in Krasnodar, ended 1920 and restored in 2006), or one in the same period as the end beside an earlier inception (the Arch of Neutrality, 1998 and 2010, ended 2010), since a lone inception in the end's own year is the work set up and taken down within it, a coordinate (`P625`) placed there since the end (the Arch of Neutrality, moved in 2010), or a heritage designation (`P1435`) that still holds and is not known to be older than the end — a register that listed the work after it ended, or states no start, lists what stands there now (the Moscow Triumphal Gate in St Petersburg and the Triumphal Arch of Moscow, both ended in 1936 and rebuilt), while one older than the end says only what stood then (the Empress Joséphine, inscribed in 1992 and pulled down in 2020; the Charlottesville Lee, listed from 1982, melted down in 2023). Two times are compared as precisely as the coarser of them is stated (`StatedTime`, read with its precision from the subset in `subset/standing.ts` and from `psv:`/`pqv:` on the live service). The period ends *destroyed* where an event (`P793` with an item of `DESTROYED_EVENTS`, `subset/standing.ts`: a demolition, a destruction or a building implosion), the state of conservation or a destroyed class says so (Nelson's Pillar, the Arch of Reunification, the Georgia Guidestones), and *removed* otherwise (the Utah monolith, the Monument to the founders of Odesa, Running Fence); a lost work ends with no word, unless its remains are what a traveller stands in front of (`REMAINS_ON_SHOW`). The Moscow Triumphal Gate, the Triumphal Arch of Moscow, the Catherine II Monument and the Arch of Neutrality stand. The Barmaley Fountain's end is a fact about its item, not a fault of the rule: the replica set up in Volgograd in 2013 stands, but the item describes the fountain of 1930 and states only that it was destroyed in 1951, so a curator's *it still stands* keeps it standing, and a second inception stated on Wikidata reads it standing on the next run. A work removed whose item states no end — the Nathan Bedford Forrest Statue, the Statue of Francisco Franco in Melilla, both arriving for a curator — is no end the rule reads: Jev's reading on the arrival's card (#1768) is the curator's question there. A work already published that was removed and still has two visit witnesses, its photographs and a heritage designation, is not asked by the run's visit questions (#1770), which read only places short of two witnesses; asking about it is a separate product question.
 
-Adding a place kind is a declaration and its seed. A kind of one-point places whose rule reads its classes alone is a `PlaceKindDeclaration` (`places/declaredKind.ts`, #2318): its pool roots, what names a candidate, its types in the order they are read and the classes each is read from, what else is no place to visit for it beside the gone and the unbuilt every declared kind refuses (`GONE`), what another kind offers (unless a type of its own names it), what it shares with another kind (refused unless a class of its own names it), and its exceptions, each a line of data: refused where no type names it (`untyped`: Squares' canal, Towers' public clock and archaeological site, Bridges' archaeological site), and refused where only certain classes of the kind name it (`only`: Towers' building complex, a place of worship's minaret and the sea fort, Parks' archaeological site and residence). `declaredKind()` builds its class trees, each root asked once, its verdict, in one order for every kind, and the `PlaceKind`, the classifier and the surroundings kind the pass reads. Squares & streets, Towers, Bridges & engineering marvels and the proposed Parks & gardens are declared so (`<kind>/classes.ts`, `<kind>/kind.ts`). Places of worship, Public art, Monuments & memorials and Archaeology are not: their rules read more than a candidate's classes (what it holds or depicts, what holds it, the works a venue shows, the map), which a declaration of classes cannot say. With the declaration come its source row and kind row, and its entry in `passKinds()` (`places/placePass.ts`, `pointKind` for a kind of one-point places) with its source in `PLACE_PASS`. It has no fetchers, run or service of its own. Towers was the first kind added that way, then Bridges & engineering marvels and Squares & streets: their members are `placeSource(7, gather, TOWERS_CLASSIFIER)`, `placeSource(8, gather, BRIDGES_CLASSIFIER)` and `placeSource(9, gather, SQUARES_CLASSIFIER)`, the run Public art and Monuments & memorials have, over a `PlaceClassifier` of its own (`landmarkSyncService.ts`), which names its types and its tag. The source is then registered where every Wikidata source is: the run registry (`syncController.ts`), the field families (`fieldFamilies.ts`), the subset's ready sources (`SUBSET_READY_SOURCES`), the visit questions (`ASKING_SOURCES`), its cache kinds (`CACHED_KINDS_BY_SOURCE`), the coverage report's type rule (`TYPE_RULES` in `catalogueCoverage/entryTypes.ts`, without which every survey entry under the kind is filed under no type), its types (`TYPE_VOCABULARIES` in `@tyr/shared/placeTypes`, which the landmark record's type and the reader's words both read) and, on the web, its colour (`kindColors.ts`) and its kind id (`experienceTypes.ts`).
+Adding a place kind is a declaration and its seed. A kind of one-point places whose rule reads its classes alone is a `PlaceKindDeclaration` (`places/declaredKind.ts`, #2318): its pool roots, what names a candidate, its types in the order they are read and the classes each is read from, what else is no place to visit for it beside the unbuilt every declared kind refuses (`UNBUILT`), what another kind offers (unless a type of its own names it), what it shares with another kind (refused unless a class of its own names it), and its exceptions, each a line of data: refused where no type names it (`untyped`: Squares' canal, Towers' public clock and archaeological site, Bridges' archaeological site), and refused where only certain classes of the kind name it (`only`: Towers' building complex, a place of worship's minaret and the sea fort, Parks' archaeological site and residence). `declaredKind()` builds its class trees, each root asked once, its verdict, in one order for every kind, and the `PlaceKind`, the classifier and the surroundings kind the pass reads. Squares & streets, Towers, Bridges & engineering marvels and the proposed Parks & gardens are declared so (`<kind>/classes.ts`, `<kind>/kind.ts`). Places of worship, Public art, Monuments & memorials and Archaeology are not: their rules read more than a candidate's classes (what it holds or depicts, what holds it, the works a venue shows, the map), which a declaration of classes cannot say. With the declaration come its source row and kind row, and its entry in `passKinds()` (`places/placePass.ts`, `pointKind` for a kind of one-point places) with its source in `PLACE_PASS`. It has no fetchers, run or service of its own. Towers was the first kind added that way, then Bridges & engineering marvels and Squares & streets: their members are `placeSource(7, gather, TOWERS_CLASSIFIER)`, `placeSource(8, gather, BRIDGES_CLASSIFIER)` and `placeSource(9, gather, SQUARES_CLASSIFIER)`, the run Public art and Monuments & memorials have, over a `PlaceClassifier` of its own (`landmarkSyncService.ts`), which names its types and its tag. The source is then registered where every Wikidata source is: the run registry (`syncController.ts`), the field families (`fieldFamilies.ts`), the subset's ready sources (`SUBSET_READY_SOURCES`), the visit questions (`ASKING_SOURCES`), its cache kinds (`CACHED_KINDS_BY_SOURCE`), the coverage report's type rule (`TYPE_RULES` in `catalogueCoverage/entryTypes.ts`, without which every survey entry under the kind is filed under no type), its types (`TYPE_VOCABULARIES` in `@tyr/shared/placeTypes`, which the landmark record's type and the reader's words both read) and, on the web, its colour (`kindColors.ts`) and its kind id (`experienceTypes.ts`).
 
 Measured on the development subset on 2026-10-22, read-only in the dev container: the place gather and main's separate gathers proposed the same places and the same refusals, by item id and reason, for all three kinds (Public art 92 and 404, Monuments & memorials 116 and 358, Places of worship 1,078 and 71). Only the order of equally famous places of worship differed. The pool named 2,722 entities: 554 public-art candidates, 2,229 places-of-worship candidates and 61 shared. The gather took 48 to 73 s over three runs and the two separate gathers 44 to 68 s, so on the subset one gather saves no time while the kinds barely overlap. What it saves is the second set of fetchers.
 
@@ -3959,12 +4042,8 @@ question (ADR-0030), wired in `publicArt/pipeline.ts`:
    collection that does is the Donald M. Kendall Sculpture Gardens, its four recorded works all
    Henry Moore's; Betlém and the Kendall gardens sit below the admission pool's floor); the floor rather
    than the walked commemorative tree, so the catalogue check (`objectAssertions.ts`) reads the
-   same list — and so is a lost or destroyed *work* — a class of the `P279*` tree under
-   `lost artwork` (`LOST_WORK_ROOT`, the tree § Art Museums names under *Lost*, fetched by the
-   same `fetchClassTree` and cached per source), "nothing to stand in front of", so a `destroyed
-   artwork` without `lost sculpture` beside it is refused here as it is refused there, with the
-   same one exception by name (`REMAINS_ON_SHOW`) and the tree floored by `LOST_CLASSES` so the
-   catalogue check can name what it refuses (#872);
+   same list. A lost or destroyed *work* is not refused here: it keeps its record, and its
+   standing ends (`workEnd` in `places/gone.ts`, #2649);
    **where it stands** — a container in the museum or worship tree, walked up as above,
    refuses it as `inside St. Peter's Basilica: a work of a place of worship, not public art`
    (`inside Louvre Museum` for the Venus de Milo), a room or a wing as `inside Room 325 (Louvre
@@ -4238,9 +4317,9 @@ heavy cruiser, USS Oklahoma a battleship), unless the item is also typed a museu
 ship is boarded — a wreck a visitor can reach is no kind's yet (#2341); a museum's work, by the
 rule's own containers (*David*, located in the Galleria dell'Accademia); and a place with no point
 on Earth (Last Address and Skopje 2014, a project and a collection of many places, carry no
-coordinate and are no class on the subset). A place Wikidata says is gone is refused after the
-tiers as every gone work is (`goneWorkReason`): the Georgi Dimitrov Mausoleum, whose end is stated
-for 1999. The Armenian Cemetery in Julfa, destroyed by 2006, states no end of existence and is typed
+coordinate and are no class on the subset). A place whose item states its end arrives with its
+periods ended, as every gone work does (`workEnd`): the Georgi Dimitrov Mausoleum, removed in
+1999. The Armenian Cemetery in Julfa, destroyed by 2006, states no end of existence and is typed
 a former cemetery, which no rule reads, so it arrives for a curator. A memorial a class of the kind
 names, which a category also files, is the kind's own and carries no category note.
 
@@ -5326,7 +5405,7 @@ Royal Cemetery at Ur — because following that relation is a source read of the
 and this read is built from rows the two doors already write; a spot that is a city (Rome), a
 region (Nubia) or a place of worship (the Ramesseum, a source-4 row by the same id) stays words.
 Every row of the answer is one a reader may open: the museum admitted, passed and still standing
-(`experienceOfferedToReaderSql`, `hideLostSql`), the link still placed and passed
+(`placeOfferedSql`, `hideLostSql`), the link still placed and passed
 (`offeredLinkSql`, `publishedContentSql`), the work passed — never widened for a curator, since a
 link is a claim a reader acts on — and a find no such museum holds is not listed. A museum in two
 kinds is two rows until #755, so the venues are one per `external_id`, the row of the site's own
@@ -5652,7 +5731,7 @@ rather than a defect: the fold is a claim about the world — these two names ar
 curator who says the Hermitage is not an archaeology museum has said the collection folded into it
 does not belong to this kind either. The fold itself stands on the run's own verdict — neither fold
 filter reads what a curator decided — and what takes the finds off a reader's screen is the
-contents rule: a refused membership hides the museum and its works go with it (`experienceOfferedToReaderSql`,
+contents rule: a refused membership hides the museum and its works go with it (`placeOfferedSql`,
 ADR-0024), and an admission put back brings them back.
 
 **What a find is** (`archaeology/finds.ts`, ADR-0058 decision 3). A find is something that was **dug
@@ -6093,7 +6172,7 @@ and a TV tower is an observation tower, since its deck is what it is visited for
 tall from the ground is a reason to go, so Towers keeps the masts under a type of their own rather
 than refusing them. Wikidata's classes cannot tell one from a tower people go up: the KXTV/KOVR and
 KDLT masts carry exactly the class Almaty Tower, Avala Tower, the Rheinturm and Tallinn's TV tower
-carry. So once the tiers and the gone refusal have decided (the classifier's `retype`, called by
+carry. So once the tiers and the never-built refusal have decided (the classifier's `retype`, called by
 `fetchLandmarkItems` in `landmarkSyncService.ts`), the run reads again each admitted tower its
 classes filed as an `observation-tower` or a `tower` (`RETYPED`; a pagoda, a minaret, a clock, bell
 or fortified tower keeps its type whatever stands beside it) and files it `mast` where `mastSign`
@@ -6320,7 +6399,7 @@ Marco Polo, who described it, and neither commemorates them.
 
 **The reading** (`places/commemorates.ts`, `readCommemorates`) runs in `fetchLandmarkItems` for the
 two public-art sources once the kind has decided,
-after the gone refusal and any retyping, over the run's admitted places. The first step that names
+after the never-built refusal and any retyping, over the run's admitted places. The first step that names
 anyone answers, and a later step is not read for that place, except that a later statement may
 widen a category's reading (step 2, below). A run keeps at most
 `MAX_COMMEMORATED_SUBJECTS` (`@tyr/shared/commemorates`) of the subjects a step yields, in the order
@@ -7077,7 +7156,7 @@ Maggiore, and crowds out 51 more of its churches.
 - **`membership_crowding` holds only the crowded-out**, with how many outrank each. Absent means
   shown. A membership whose fame was measured after the last refresh has no score yet. It is
   neither crowded out nor counted as better known.
-- **Who reads it.** `membershipShownSql`, `placeShownSql` and `experienceShownToReaderSql` are the
+- **Who reads it.** `membershipShownSql` and `placeShownSql` are the
   offered predicates less the crowded-out. They are composed into:
   - the region list and its count (`experienceRegionQuery.ts`);
   - the region locations;
@@ -7087,7 +7166,7 @@ Maggiore, and crowds out 51 more of its churches.
     nothing in the queue's sections until it rises into the ten; the crowded cities' arrivals read
     asks it (below).
 
-  Search, the card (`readableByIdSql`) and a visit (`claimablePlaceSql`) keep the offered set. A
+  Search, the card (`readableByIdSql`) and a visit (`placeOrPartOfferedSql`) keep the offered set. A
   crowded-out place is found and opened, and a visit to it is recorded, but it counts toward
   nothing. A search answer says it is in the tail (`in_tail`).
 - **The tail is read on its own.** The region's list answers how many places each kind and type
@@ -7424,7 +7503,7 @@ search and the counts, even when its membership is also `former`. It does **not*
 it, and that record cannot depend on the thing still standing. A traveller's visit record keeps all
 three of those exemptions — whether the place stands, `admission` and `missing_since` — which is what lets the
 counts elsewhere shrink without erasing anything. The fourth is kept out at the write instead:
-`markVisited` refuses a row this reader was never offered (`experienceOfferedToReaderSql`), so an
+`markVisited` refuses a row this reader was never offered (`placeOfferedSql`), so an
 unread row never gets a visit to hide.
 
 **A by-id read is the documented exception, and it is gone only.** `getExperience` and its
@@ -7464,7 +7543,7 @@ A place's standing periods, `admission`, `missing_since` and `curation_state` an
 compose rather than collapse: merging any two into one column is forbidden, because it would make
 it impossible to ask about either again.
 
-Every reader-facing read now honours it. `experienceOfferedToReaderSql()` gates a place — one
+Every reader-facing read now honours it. `placeOfferedSql()` gates a place — one
 membership of it both admitted and passed (`placeOfferedSql`), which search, the card, every
 writer of a reader's claim and review-queue guard on a place readers see composes (#1275); every
 list, count and map feed composes `placeShownSql`, the same less a crowded city's tail (ADR-0172)
@@ -7804,7 +7883,7 @@ with no region takes the whole's row and its leaves'). Every bulk write and unti
 the places with a point the traveller is shown, as *Mark all* finds them (`claimablePointsSql` in
 `locationVisitController.ts`, composed from `claimableToReaderSql`), and so does the untick of one
 point: a visit on a part whose points were withdrawn or are unread stays, and a page left open on a
-place since folded or refused clears nothing there (`claimablePlaceSql` on the place itself). Every visit
+place since folded or refused clears nothing there (`placeOrPartOfferedSql` on the place itself). Every visit
 write reads the point or place it writes for inside its own statement, under a share lock
 (`pointPlaceAtWriteSql` and `placeAtWriteSql` in `db/visits.ts`): a tick and an untick on a point or
 a place, *Mark all*, *Unmark all* in both scopes, the whole's own tick and its take-back, and the
@@ -7979,8 +8058,11 @@ Every endpoint `frontend/src/api/curation.ts` calls answers through a schema in 
 | GET | `/api/experiences/review/queue/map/names?ids=` | The names of the places a short list on the map shows (#2501), which the map's read leaves out. `ids` is a comma-separated list of place ids, each a row id, taken once, at most `QUEUE_MAP_NAMES_MAX` (100, `@tyr/shared/reviewQueue`); anything else is 400. The answer is `ReviewQueueMapNames`: `names`, `{ placeId, name }` by id, for the asked places the caller has an open question about under their scope, set-aside batches included and no chip applied. Any other id is left out, never refused. Curator only, `no-store` |
 | PUT | `/api/experiences/review/set-aside/:syncLogId` | No body. Puts a run's whole batch of open questions aside, for this curator alone ([ADR-0051](../decisions/0051-the-review-queue-is-one-list-of-dated-questions.md) decision 4) — one row in `curator_queue_set_aside`, whose `user_id` is taken from the token and never from the request, answering `{ syncLogId, setAside: true }` (`RunSetAside`, ADR-0066). `ON CONFLICT DO NOTHING`, so a second press answers what the first one did: the response states the state the caller asked for rather than whether a row moved. A run that does not exist and a **dry** run — which writes no changeset and so raises no question to put aside — are both 404, indistinguishably, rather than a second error shape for a run that was never a batch. Carries `authenticatedLimiter` |
 | DELETE | `/api/experiences/review/set-aside/:syncLogId` | No body. Brings the batch back — `{ syncLogId, setAside: false }` whether or not a row was there, because the caller is asking for a state and not for a deletion: a 404 for a batch already brought back would make the chip a one-shot. Carries `authenticatedLimiter` |
-| POST | `/api/experiences/:id/state` | `{ membership?: 'present' \| 'former', gone?: boolean, reasonCode?, note?, regionId?, membershipId?, expected: { membership, gone, flagged } }` — a verdict on one or both axes; at least one required. `gone: true` is *lost* and asks a reason from `GONE_REASON_CODES`, `gone: false` takes it back and asks one from `STANDS_REASON_CODES`, and a listing verdict alone takes none (400 otherwise, § What a log entry records); `regionId` is the region the curator has open, which the log names (`loggedRegion`). `expected` is **not** optional: it is the row as the caller saw it, compared under the write lock, and without it the server cannot tell a stale view from a deliberate correction |
-| POST | `/api/experiences/locations/:locationId/state` | `{ membership?: 'present' \| 'former', existence?: 'extant' \| 'lost', note?, expected: { membership, existence, flagged } }`, about one point inside the object (ADR-0026): a point keeps its own `existence` until the point tables go (ADR-0225), and its verdict asks no reason. That holds where the verdict reaches a serial site's part as well: *lost* on a withdrawn part line closes the part's standing, and taking it back opens it (`answerPartLine`, `setPlaceGone`), with the point's note in the point's log entry and no reason, as before the part's lost was a period. Answers whether a point the source stopped offering is delisted, gone, or was never gone. Three things differ from the object-level verdict. Scope: a point carries none of its own, so the id is resolved to its containing experience server-side and `resolveExperienceScope` is asked about that. `missing_since`: only the false alarm (`present` + `extant`) clears it, because on a location that column is *one of the two terms* a reader-facing read carries (ADR-0026 decision 7), and each verdict is held by a different one — `former` by the flag, which is why clearing it would put back a pin for a place the source no longer lists; `lost` by its own axis, whatever the flag says, which is what makes that verdict outlive a run and also makes it the one answer here that can hide a point readers could see. Leaving the flag standing is what takes an answered row out of the queue without any read learning a filter for the queue's sake. A source that lists the point again takes the delisting back, in one direction only and wherever that point is — every arm of the writer that matches an offered row writes `source_membership = 'present'`, the one that gives a withdrawn point its place back and the one that keeps a point never withdrawn, and the fast path counts a delisted-but-listed row as unmatched so one of them is reached at all (ADR-0026 decision 6). Never the reverse, as the experience upsert has it (ADR-0021); `existence` is untouched, because a listing says nothing about whether the thing still stands. Without that the point would come back visible while recorded as delisted, and its next departure would raise no card at all, since the queue reads the axes as "nobody has answered". The one answer with no transition to name is the false alarm, and it is the *only* one: re-sending a verdict a row already carries answers 409 rather than writing a dismissal into the trail beside a flag nothing dismissed. And the audit row hangs off the *experience*, with the point named in `details.locationId`, so a serial site's seven components cannot record seven indistinguishable verdicts. The response says `offeredToReaders`, rather than leaving a client to infer visibility from two axes — and, where the answer changed what a reader sees and re-placing the point failed, `placementFailed`/`placementFailedWorldViews`, named as the sibling endpoints name them: a verdict is a placement event in either direction, because a withdrawn point holds no `auto` region rows and a `lost` one must hold none, so a curator has to be told when the regions are out of date. Needs migration 024 applied, or the audit insert violates the `action` CHECK and the whole call 500s |
+| POST | `/api/experiences/:id/state` | `{ membership: 'present' \| 'former', note?, regionId?, membershipId?, listingEnded?, expected: { membership, flagged } }` — whether the place's sources still list it, the place as a whole or, with `membershipId`, one kind; a listing verdict takes no reason. Whether the place still stands is its own answer, `/:id/standing` below. `regionId` is the region the curator has open, which the log names (`loggedRegion`). `expected` is **not** optional: it is the row as the caller saw it, compared under the write lock, and without it the server cannot tell a stale view from a deliberate correction |
+| POST | `/api/experiences/:id/standing` | `{ answer: 'gone' \| 'stands', until?, ending?, reasonCode, note?, regionId?, expected: { gone } }` (#2649, `standingController.ts`) — whether the place still stands: `gone` closes its standing periods on the day given (a year before the common era negative; a day that exists and is not ahead) and in the word given, or changes the end of a place already gone; `stands` opens them again. The reason comes from `GONE_REASON_CODES`, `PERIOD_CORRECTION_REASON_CODES` on a place already gone, or `STANDS_REASON_CODES` (400 otherwise). `expected.gone` is compared under the place's lock (409 when another curator answered first), and an answer that moves nothing is refused (409). Answers `{ experienceId, gone }`. Records `marked_lost` or `state_restored`. Curator scope as `/state`; carries `authenticatedLimiter` |
+| GET | `/api/experiences/:id/standing` | The place's standing periods for the curate dialog's Dates section (#2649): `{ gone, periods, source, item, byCurator }` — the periods as the place holds them, the source whose view they are and the item that source knows the place by (null where they are a curator's), and whether a curator set or confirmed them. Curator scope as `/state` |
+| POST | `/api/experiences/:id/held-periods` | `{ recordId, ofMembership, says, answer: 'yes' \| 'no', until?, ending?, from?, reasonCode, note?, regionId?, expected: { askedAt } }` (#2649, `heldPeriods.ts`) — a curator's answer to one list of a place's periods a run held back (§ A place's periods, The held-period card): yes writes the source's list, or the curator's day or word on it; no keeps what readers see. The reason comes from `PERIOD_CONFIRM_REASON_CODES` or `PERIOD_REFUSE_REASON_CODES` (400 otherwise); `expected.askedAt` is compared to the millisecond under the place's lock (409 when the source said something else since or another curator answered). Answers `{ experienceId, gone }`. Records `held_period_answered`. Scope is the record's source's curators'; carries `authenticatedLimiter` |
+| POST | `/api/experiences/locations/:locationId/state` | `{ membership?: 'present' \| 'former', existence?: 'extant' \| 'lost', note?, expected: { membership, existence, flagged } }`, about one point inside the object (ADR-0026): a point keeps its own `existence` until the point tables go (ADR-0225), and its verdict asks no reason. That holds where the verdict reaches a serial site's part as well: *lost* on a withdrawn part line closes the part's standing, and taking it back opens it (`answerPartLine`, `setPlaceStanding`), with the point's note in the point's log entry and no reason, as before the part's lost was a period. Answers whether a point the source stopped offering is delisted, gone, or was never gone. Three things differ from the object-level verdict. Scope: a point carries none of its own, so the id is resolved to its containing experience server-side and `resolveExperienceScope` is asked about that. `missing_since`: only the false alarm (`present` + `extant`) clears it, because on a location that column is *one of the two terms* a reader-facing read carries (ADR-0026 decision 7), and each verdict is held by a different one — `former` by the flag, which is why clearing it would put back a pin for a place the source no longer lists; `lost` by its own axis, whatever the flag says, which is what makes that verdict outlive a run and also makes it the one answer here that can hide a point readers could see. Leaving the flag standing is what takes an answered row out of the queue without any read learning a filter for the queue's sake. A source that lists the point again takes the delisting back, in one direction only and wherever that point is — every arm of the writer that matches an offered row writes `source_membership = 'present'`, the one that gives a withdrawn point its place back and the one that keeps a point never withdrawn, and the fast path counts a delisted-but-listed row as unmatched so one of them is reached at all (ADR-0026 decision 6). Never the reverse, as the experience upsert has it (ADR-0021); `existence` is untouched, because a listing says nothing about whether the thing still stands. Without that the point would come back visible while recorded as delisted, and its next departure would raise no card at all, since the queue reads the axes as "nobody has answered". The one answer with no transition to name is the false alarm, and it is the *only* one: re-sending a verdict a row already carries answers 409 rather than writing a dismissal into the trail beside a flag nothing dismissed. And the audit row hangs off the *experience*, with the point named in `details.locationId`, so a serial site's seven components cannot record seven indistinguishable verdicts. The response says `offeredToReaders`, rather than leaving a client to infer visibility from two axes — and, where the answer changed what a reader sees and re-placing the point failed, `placementFailed`/`placementFailedWorldViews`, named as the sibling endpoints name them: a verdict is a placement event in either direction, because a withdrawn point holds no `auto` region rows and a `lost` one must hold none, so a curator has to be told when the regions are out of date. Needs migration 024 applied, or the audit insert violates the `action` CHECK and the whole call 500s |
 | PATCH | `/api/experiences/locations/:locationId/edit` | `{ name?, latitude?, longitude?, imageUrl?, description? }` — a curator's *correction* to one point (the picture and the description only on a serial site's part's point), as against the verdict above about its standing. The coordinate arrives as a pair or not at all: half a move is not a place, and on a single-point object it is where the object itself would go. Each value written also writes a claim on that column (`experience_locations.curated_fields`, migration 027), which is what makes the correction survive the next run — every arm of `locationWriter` otherwise writes the source's name and coordinate over whatever is stored. The claim set is re-read under the write lock and *added to*; the one path that takes a key back off a point's claims is `accept-source` on the object's `location`, which releases the coordinate on the point and the object together, since the two are one fact and releasing half of it puts the object's coordinate on the source's pin and its only visible point on the curator's (ADR-0029 § Consequences); and `external_ref` and `ordinal` are never claimable, because the pairing reads both to decide whether a point moved or was replaced. **The object's anchor follows the point where the object holds exactly one point a reader is positioned over — offered, published, and this one**, claimed there too: ADR-0028 positions a reader at the place nearest the object's own coordinate, so with one place the reader already follows the edit while the object's published coordinate stays behind — the disagreement #550 is about, 106 objects and 191 km at its worst. Both the count and the edited row's own membership are inside the statement's own `WHERE` rather than a read before it: a second point arriving in between cannot leave the anchor moved for a reason that stopped being true, and counting the visible points without asking whether *this* is one of them would move the object onto a coordinate no reader is ever sent to — by correcting a withdrawn, `lost` or unread sibling. A gated arrival's only point is `pending`, so correcting it moves nothing until publication, which is the same rule read consistently rather than an omission. Scope is resolved through the containing experience, as the verdict above does. A move re-places the experience into regions after the commit — answering `placementFailed`/`placementFailedWorldViews` where that failed, as the sibling `/state` route does and for the same reason: the remedy is admin-only, so a curator has to be told which world view is out of date rather than that something is. A rename places nothing, since region rows are computed from coordinates. **A part's own picture and description** (#1270) are corrected the way a work's picture is: `imageUrl` is `safeImageUrlSchema`, `creditForOneImage` resolves its photographer before the transaction opens and `writePartFields` writes `image_url` and `metadata.imageCredit` on the part's row with the description as its `subtitle` (ADR-0156 decision 3), `''` takes the picture off with its credit — the point then shows its object's picture — and `''` clears the description; each claims its field on the part (`image_url`, `subtitle`), which the run's point content writer then never writes, and the reply carries `imageCredit` where the picture changed. A point of any other place holds neither (#2117): an edit that names either is refused with 400 before Commons is asked or anything is locked. The form offers the two fields only for a part's point, where the surface that opened it knows the stored values — the object screen's `CurationPlaces`, whose read carries both and says which points are parts (`is_part`) — since a field opened empty over a stored value would read as none. **A point with no picture of its own is offered the Commons files geotagged near it** (#1341): *Pick a picture from Commons nearby* asks `GET /api/experiences/locations/:locationId/nearby-pictures` (`nearbyPicturesController.ts`, in this edit's scope, `authenticatedLimiter`), which asks Commons once — the `geosearch` generator in the File namespace within `NEARBY_RADIUS_M` (300 m) of the point's stored coordinate, never one the client names, with each file's distance and `extmetadata` credit in the same answer (`commonsPicturesNear`, `services/sync/commonsNearby.ts`) — and answers up to `NEARBY_SHOWN` (12) picture files, nearest first, as the catalogue stores a picture (`commonsFilePath`). The form draws them as tiles, each with its distance and its credit under it (`CommonsNearbyPicker`); a tile picked fills the Picture field and the preview shows Commons' credit for it, and nothing is written until Save sends it as `imageUrl` through this edit, which claims it, resolves its credit and logs it like any picture a curator names. A geotag is where the camera stood, not what it shows — Paimio Sanatorium's nearest files are of its dining room and lobby — so the offer is read, never applied. Records `location_edited` naming both sides of what changed and whether the anchor moved — needs migration 028, or the audit insert violates the `action` CHECK and the whole call 500s. **Its screen is one dialog, offered wherever a curator whose scope reaches the place is looking at it** (#583, #613): `PointPreviewDialog` (`components/shared/`) opens on `PointCorrection` wherever a caller offers a correction — the map already on the place, the source's own position left as a faded pin, the pin draggable, Save asleep until something changed — and the form sends only what changed and reads the outcome off the reply — `anchorMoved` is never promised, since a pending or withdrawn place moves nothing whatever the count. It opens from every row that shows a place: the review page's unread points, held location parts, withdrawn and answered points; `CurationPlaces` on the object screen, which is the only row a single-place object's place has anywhere (1178 of 1671 objects, every museum and monument among them); and a place's row on an open card in Map mode and in Discover. A corrected row says so through `claimLabel` (`utils/placeClaims.ts`) off the `curated_fields` every one of those reads now carries. The take-back is not on this screen: `accept-source` needs a live conflict proposal and is offered where one exists, the conflict card |
 | PATCH | `/api/experiences/:id/works/:treasureId/edit` | `{ name?, artists?, year?, imageUrl? }` — `''` for `imageUrl` takes the picture off and its credit with it — a curator's correction to one work, the same act the point's route above is for and the answer the gate has no button for: its two are "take the source's" and "keep what is here", and neither says *this instead*. The museum is in the path because a work hangs in more than one and carries no scope of its own; the link is what proves it hangs in this one, and its absence is a 404 rather than a 403 — the caller may well curate this museum, it simply holds no such work. Scope is resolved through that museum, the object is locked before the work (`OBJECT_LOCK`), and each value written also writes a claim on its column (`treasures.curated_fields`), which is what makes the correction survive the next run. The claim set is re-read under the write lock and added to. An **empty** `artists` is a value a curator can mean — *Salvator Mundi* reading "Leonardeschi" is worse than reading nothing — so it is not folded into absence, and the statement carries a boolean per column saying which of the two the request was. Sending `artists` *unchanged* is also a request, and the common one: the stored order is a query planner's (ADR-0040), so claiming the column is usually a curator vouching for an order that was already right, which is what `work-makers-unconfirmed` counts. `year`'s floor is −200000, a bound the stored rows set rather than a guess about art history — −4000 refused nine works the museum run had already written, the oldest the Lion man of the Hohlenstein Stadel at 38000 BC in Museum Ulm, and a curator cannot be refused a value the screen is showing them (#731). `imageUrl` **is** writable, and only because the credit is written with it (ADR-0049, narrowing ADR-0040 decision 6): `creditForOneImage` resolves the photographer from Commons *before* the transaction opens — a lock held across somebody else's server is held for as long as they take — and `image_url` and `metadata.imageCredit` move in one statement, so no row holds one photograph under another photographer's name (ADR-0043). `''` takes the picture off and drops the credit with it. One claim, not two: `treasureWriter` keeps the row's own `metadata` whenever `image_url` is claimed, so a credit key would be one nothing reads. The reach is ADR-0025 decision 2's rather than this endpoint's — a work is passed once, globally, so the row a correction changes is the row every museum holding the work carries, and the screen says so before Save from the `venue_count` its rows carry. That count is of museums the work *hangs* in and deliberately not of museums a reader can reach today: a refused or still-gated museum holds the work all the same and carries the corrected row the moment it is shown, so `venueCountSql` applies the withdrawn-link term alone and its docblock says why. Records `work_edited` naming only the fields the edit touched, under their column names — needs migration 040, or the audit insert violates the `action` CHECK and the whole call 500s. **Its screen is one dialog, offered wherever a curator whose scope reaches its place is looking at a work** (#731, #613): `WorkPreviewDialog` (`components/shared/`) opens on `WorkCorrection` — the makers as rows to drag or step through with arrows (`MakerList`), the year as digits plus AD/BC (`YearField`), the picture with the credit that belongs to the file that is stored, and Save asleep until something changed. It opens from the works waiting to publish on the review page, from a held work part (`PartPreviewDialog`), and from a work's row on an open card in Map mode (`ArtworksList`) and in Discover (`ContentTile`). A corrected row says so through `claimLabel` (`utils/workClaims.ts`) off the `curated_fields` those reads now carry |
 | GET | `/api/experiences/:id/find-links` | The finds a run proposed as coming from a site, then the links confirmed (#2242, `findSiteLinksController.ts`, § Archaeology), for a curator in the site's scope: a find passed itself and shown by a museum a reader may be sent to, with those museums, `origin` and `distance_m`; a refused pair is not listed |
@@ -8655,7 +8737,7 @@ reconciles against the sentence's own number where there is one, and against
 **Kept out** — the refusals a curator confirmed, returned as `keptOut` and collapsed at the
 foot of the page. They are answered, so they are not work; they are here because this is the
 only surface they appear on at all. Every other verdict is taken back where the object is —
-`former` never hides it, `lost` has a reader toggle that reveals it — but `experienceOfferedToReaderSql`
+`former` never hides it, `lost` has a reader toggle that reveals it — but `placeOfferedSql`
 rides on no toggle, so a confirmed refusal answers 404 by id and shows up in no list. Without
 this list, one mis-click would put an object out of the product for good. `override` is
 therefore allowed on a confirmed row while `confirm` is not: the way back must not be
@@ -8756,7 +8838,7 @@ anything — which no card in the product sends, and which is therefore the docu
 endpoint's other clients.
 
 Unlike every kind that asks something, it carries **no object-level lifecycle guard**.
-`experienceOfferedToReaderSql` and `e.missing_since IS NULL` are on the questions so
+`placeOfferedSql` and `e.missing_since IS NULL` are on the questions so
 that one row never raises two cards whose answers contradict each other; this asks nothing,
 and each of those guards hides the *object* from readers, which makes the point inside it
 more unreachable rather than less. Scope stays, being about who may look.
@@ -8777,7 +8859,7 @@ would name a curator whose act the log endpoint would drop for this reader.
 
 **Missing objects** — rows the machine flagged `missing_since` and nobody has judged yet
 (`source_membership = 'present'`, and not refused, and — since ADR-0025 — not `pending` either:
-`experienceOfferedToReaderSql()` excludes a row no reader has ever seen, because there is no verdict to give
+`placeOfferedSql()` excludes a row no reader has ever seen, because there is no verdict to give
 about whether it disappeared from in front of anyone. That row is not silently dropped: it
 raises no `missing` card and no `arrivals` card either, the latter guarded by
 `missing_since IS NULL` — the two predicates are what makes it raise the right number of cards,
@@ -8788,7 +8870,7 @@ would put the object back in the queue after every run, which is how a queue sto
 read. Clearing the flag is necessary but not sufficient for *lost*: the source will go on
 not listing the object, so detection would stamp it again on the next clean run and the only
 exit would be answering a different question. Detection therefore skips a place that is gone
-(`placeGoneSql`) — a judged object is not asked about again — and drops them from the coverage ratio on
+(`experiences.gone`) — a judged object is not asked about again — and drops them from the coverage ratio on
 both sides, since a row that can never be seen would otherwise drag the source toward the
 90 % floor that switches detection off. That the two axes stay independent is the point: a
 *lost* verdict says nothing about whether the source still lists it, and coupling them would
@@ -8867,7 +8949,7 @@ module — by the two lock functions and the manual create's insert — and ever
 - `updateExperienceColumns` (the edit, accept-source, a published proposal);
 - `anchorToItsPoint`.
 
-A curator's *lost* writes no column of `experiences`: `setPlaceGone` (`db/placePeriodsWriter.ts`)
+A curator's *lost* writes no column of `experiences`: `setPlaceStanding` (`db/placePeriodsWriter.ts`)
 writes the place's standing periods under the same token.
 
 So a write issued before the lock, or on a path that never took it, does not compile.
@@ -9664,6 +9746,14 @@ records who gave it, which is what Jev's usage panel compares with the reading
 refusal holds only by pinning `admission`, and a batch answer pins nothing (ADR-0067 decision 2):
 each refusal is given on its card.
 
+**Dates a source reads otherwise** (#2649) — the `held-periods` row: a list of a place's periods
+a run held back on a place readers see, asked and not refused (`heldPeriodOpenSql`, read by
+`heldPeriods.ts` for the keys phase and the hydration alike). One card per place, a question per
+list, in scope by the record's source, last of all classes. The card (`HeldPeriodCard`) and its
+answers are § A place's periods, **The held-period card**. Every batch answer is refused: a yes may
+carry the curator's own day and word, and a gap's yes and no read the other way round from the
+words on its buttons, so each list is answered on its card.
+
 **Pinned answers** (#1369) — every admission pin in the caller's scope, read by
 `GET /api/experiences/review/pins` (`admissionPinController.ts`, `listAdmissionPins`) and shown in
 two places from one component (`AdmissionPins.tsx`): collapsed at the foot of the review page
@@ -9945,7 +10035,7 @@ change to an object readers can already see will not be published there.
 
 The four kinds above predate the per-source curation gate. These three are the open questions
 it leaves — a row a gated source wrote that nobody has passed, and the two ways an
-already-visible row can still be holding something unread. All three carry `experienceOfferedToReaderSql()`, the offered half of which is the refusal's:
+already-visible row can still be holding something unread. All three carry `placeOfferedSql()`, the offered half of which is the refusal's:
 a refused row is already invisible for a reason with its own card above, and asking "may a
 reader see this?" about it would ask the second question before the first is settled — a refused
 row shaped like each of the three below raises no card in any of them. All three also
@@ -10053,7 +10143,7 @@ of which keeps the group and hands `jsonb_agg` an empty set). In the `conflict` 
 load-bearing, because there it wraps a correlated subquery that does return NULL for a row that exists
 — the two look alike and work differently, which is why both say so at the call site.
 
-**Contents** — a visible experience (`experienceOfferedToReaderSql()`) holding unread points or works of its
+**Contents** — a visible experience (`placeOfferedSql()`) holding unread points or works of its
 own, each gated independently of the container (ADR-0025 decision 2): a published museum can
 hold newly-arrived paintings, and a published UNESCO site can hold a newly-arrived component.
 Counted **and** listed: `pending_locations`/`pending_treasures` carry the whole number, and
@@ -10064,7 +10154,7 @@ alone would be worse at the other end, since the largest serial nomination — t
 Mediterranean Basin on the Iberian Peninsula — holds hundreds of points, so the
 cap stays and the card says *"the first 25 are listed"* beside the whole count rather than letting
 a short list stand for a long one. Each listed work carries `sitelinks`, the number of Wikipedia
-editions writing about it (ADR-0082), which is the number the works pool's line held it to. `experienceOfferedToReaderSql()` on
+editions writing about it (ADR-0082), which is the number the works pool's line held it to. `placeOfferedSql()` on
 the container is what keeps a refused museum's newly-arrived paintings from raising a card here
 too — the museum already has its own card in `refused`, and its contents are not a second
 question.
@@ -10782,7 +10872,7 @@ marked `verified` — a coordinate no card ever showed a curator, recorded as on
 **A refused row cannot be published** — 409, naming the order to work in. ADR-0025 decision 4:
 admission is asked before publication, so whether anyone has looked at an object is a question asked
 only once its kind's own rule has answered yes (ADR-0024). All three of the gate's queue kinds
-carry `experienceOfferedToReaderSql()` for the same reason, and the consequence of allowing it is not cosmetic:
+carry `placeOfferedSql()` for the same reason, and the consequence of allowing it is not cosmetic:
 nothing returns a `verified` row to `pending`, so the row would leave `arrivals` for ever and a
 later `override` would put it in front of readers with nobody having reviewed its contents. The way
 through is `POST /:id/admission` with `override`, which publishes in the same transaction — see
