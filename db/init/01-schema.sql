@@ -3204,13 +3204,11 @@ CREATE TABLE IF NOT EXISTS source_records (
     external_id VARCHAR(255) NOT NULL,
     type VARCHAR(100),
     admission VARCHAR(10) NOT NULL DEFAULT 'admitted' CHECK (admission IN ('admitted', 'refused')),
-    admission_reason TEXT,
     -- What a curator's admission pin answered, and what a later run asks
-    -- about it (#1367): the constraints below the table.
+    -- about it (#1367): the constraints below the table. Why, as a code and
+    -- what the rule read, is db/init/03-admission.sql's (#2650).
     admission_pin_verdict VARCHAR(10),
-    admission_pin_reason TEXT,
     admission_question_verdict VARCHAR(10),
-    admission_question_reason TEXT,
     admission_questioned_at TIMESTAMPTZ,
     admission_question_sync_log_id INTEGER REFERENCES experience_sync_logs(id) ON DELETE SET NULL,
     curated_fields JSONB NOT NULL DEFAULT '[]'::jsonb,
@@ -3283,11 +3281,9 @@ ALTER TABLE source_records ADD COLUMN IF NOT EXISTS wikidata_items TEXT[];
 -- db/migrations/178-a-kind-keeps-its-own-facts.sql for a database whose places
 -- still hold them.
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS facts JSONB NOT NULL DEFAULT '{}'::jsonb;
-COMMENT ON COLUMN source_records.facts IS 'The kind''s own facts about the place (a monument''s year and creators, and the run''s admissionNote), written by the source''s run every pass; no reader is shown them. No other kind''s run writes them, and a refused membership keeps its own (ADR-0153, ADR-0154, #1775). What the kind''s rule read is in record_rule_reads and the tier that admitted it in source_records.tier (db/init/03-admission.sql, #2650). A World Heritage Site''s inscription is in tables of its own (db/init/10-world-heritage.sql, #2648).';
+COMMENT ON COLUMN source_records.facts IS 'The kind''s own facts about the place (a monument''s year and creators), written by the source''s run every pass; no reader is shown them. No other kind''s run writes them, and a refused membership keeps its own (ADR-0153, ADR-0154, #1775). What the kind''s rule read is in record_rule_reads, the tier that admitted it in source_records.tier, and why it admitted or refused it in source_records.admission_code (db/init/03-admission.sql, #2650). A World Heritage Site''s inscription is in tables of its own (db/init/10-world-heritage.sql, #2648).';
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_pin_verdict VARCHAR(10);
-ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_pin_reason TEXT;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_question_verdict VARCHAR(10);
-ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_question_reason TEXT;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_questioned_at TIMESTAMPTZ;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_question_sync_log_id INTEGER
     REFERENCES experience_sync_logs(id) ON DELETE SET NULL;
@@ -3349,11 +3345,8 @@ COMMENT ON COLUMN source_records.reported_location IS 'The coordinate this membe
 COMMENT ON COLUMN source_records.reported_location_rough IS 'How roughly the list placed the line this record stands for, on a record of World Heritage components (#1853, ADR-0213): whole-minute, a coordinate to the whole minute (the Longmen Grottoes, 10 km off), or shared, one another line of the site under another reference also stands on (Echmiatsin''s cathedral, church and cemetery). Written with reported_location by the site''s run (approximateReasons, @tyr/shared/precision) whatever a curator made of the place; NULL where the list gives the line to the second, where it no longer gives the line, and where the line stands for its whole site of an area ten cells of its minute or more (listingRoughSql, partFieldsWriter.ts, #1903), resolved by the run that knows the area. Whether the place stands only roughly is read from it by pointRoughSql (placePoints.ts), never stored.';
 COMMENT ON COLUMN source_records.listing_ordinal IS 'Where the line this record stands for comes in its source''s list, on a record of World Heritage components (ADR-0200): the ordinal the run paired the line''s point by, written with the record''s view. NULL on a record in a kind, and where the list gives the line no point.';
 COMMENT ON COLUMN source_records.admission IS 'admitted or refused. Whether this kind accepts the place, independent of whether the source still lists it (ADR-0024). The machine sets this one: a refusal is our own rule applied to an object the run named, not an observation. A place with no admitted membership is hidden from every read that offers somewhere to go, and from none that records a visit.';
-COMMENT ON COLUMN source_records.admission_reason IS 'Why the kind refused it, stated verbatim to the curator. Here rather than in experience_sync_changes because a changeset is keyed by the external id the run named, which is not always this row''s.';
-COMMENT ON COLUMN source_records.admission_pin_verdict IS 'The run''s verdict a curator''s admission pin answered (#1367): refused for a put-back or a confirmed refusal, admitted for a refused arrival. With admission_pin_reason, the view a later run is compared with; NULL on a row with no pin.';
-COMMENT ON COLUMN source_records.admission_pin_reason IS 'The run''s reason a curator''s admission pin answered (#1367), compared with a later run''s with its numbers folded; NULL for an admission.';
-COMMENT ON COLUMN source_records.admission_question_verdict IS 'What a run said about a pinned row against the curator''s answer (#1367): its verdict, with admission_question_reason. The row''s admission is untouched; the review queue asks the curator. NULL when nothing is asked.';
-COMMENT ON COLUMN source_records.admission_question_reason IS 'The asking run''s reason for a refusal; NULL for an admission (#1367).';
+COMMENT ON COLUMN source_records.admission_pin_verdict IS 'The run''s verdict a curator''s admission pin answered (#1367): refused for a put-back or a confirmed refusal, admitted for a refused arrival. With admission_pin_code and admission_pin_evidence, the view a later run is compared with; NULL on a row with no pin.';
+COMMENT ON COLUMN source_records.admission_question_verdict IS 'What a run said about a pinned row against the curator''s answer (#1367): its verdict, with admission_question_code and admission_question_evidence. The row''s admission is untouched; the review queue asks the curator. NULL when nothing is asked.';
 COMMENT ON COLUMN source_records.admission_questioned_at IS 'When a run first asked the open question about this row''s pin (#1367); a later run that asks the same keeps it, one that agrees again clears it.';
 COMMENT ON COLUMN source_records.admission_question_sync_log_id IS 'The run that last asked about this row''s pin (#1367).';
 COMMENT ON COLUMN source_records.curated_fields IS 'Field names a curator has pinned on this record -- admission (a confirmed or overridden refusal), type, on a record of World Heritage components wikidata_items (a confirmed item, ADR-0200), and on a World Heritage record heritage.criteria, heritage.area and heritage.danger (a corrected fact, #2648) -- in the shape of experiences.curated_fields. A pinned field is skipped by every run.';
@@ -5717,19 +5710,20 @@ BEGIN
                      IN (('pending', 'verified'), ('auto', 'verified'), ('verified', 'auto'))
                 THEN gate.curation_state ELSE rec.curation_state END AS curation_state,
            CASE WHEN gate.refused THEN 'refused' ELSE 'admitted' END AS admission,
-           CASE WHEN gate.refused THEN 'kept out by a curator' END AS admission_reason
+           CASE WHEN gate.refused THEN 'curator' END AS admission_code
       FROM gate JOIN source_records rec ON rec.id = gate.record_id
   )
   UPDATE source_records rec
      SET curation_state = wanted.curation_state,
          admission = wanted.admission,
-         admission_reason = wanted.admission_reason,
+         admission_code = wanted.admission_code,
+         admission_evidence = NULL,
          updated_at = NOW()
     FROM wanted
    WHERE rec.id = wanted.id
-     AND (rec.curation_state, rec.admission, rec.admission_reason)
+     AND (rec.curation_state, rec.admission, rec.admission_code)
          IS DISTINCT FROM
-         (wanted.curation_state, wanted.admission, wanted.admission_reason);
+         (wanted.curation_state, wanted.admission, wanted.admission_code);
 END;
 $$;
 
@@ -8419,8 +8413,6 @@ ALTER TABLE regions ADD COLUMN IF NOT EXISTS until_year integer;
 
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_decided_at timestamp with time zone;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_decided_by integer;
-ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_evidence jsonb;
-ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_pin_evidence jsonb;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS part_role character varying(10);
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS refused_at timestamp with time zone;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS refused_by integer;

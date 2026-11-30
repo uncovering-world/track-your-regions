@@ -6,7 +6,6 @@ import {
   markUnreadPointsRefused, publishUnreadPoints, restoreRefusedPoints,
 } from '../controllers/experience/experienceLocationWriter.js';
 import { partAssertions } from '../controllers/admin/dataAssertions/partAssertions.js';
-import { CURATOR_REFUSAL_REASON } from '../controllers/experience/membershipWriter.js';
 import { queryQueueKeys } from '../controllers/experience/reviewQueueKeys.js';
 import { arrivalOpenSql } from '../controllers/experience/reviewQueuePredicates.js';
 import { partOfferedSql } from './readerPredicates.js';
@@ -40,7 +39,7 @@ interface Gate {
   part_id: number;
   curation_state: string;
   admission: string;
-  admission_reason: string | null;
+  admission_code: string | null;
   missing: boolean;
   source_membership: string;
 }
@@ -74,7 +73,7 @@ async function partOf(ref: string): Promise<number> {
 
 async function gate(ref: string): Promise<Gate> {
   return (await pool.query<Gate>(
-    `SELECT experience_id AS part_id, curation_state, admission, admission_reason,
+    `SELECT experience_id AS part_id, curation_state, admission, admission_code,
             missing_since IS NOT NULL AS missing, source_membership
        FROM source_records WHERE source_id = 10 AND whole_id = $1 AND external_id = $2`,
     [SITE, ref],
@@ -152,12 +151,12 @@ describe('the record follows its line points while the writers write the points'
   it('is turned down as an arrival is while its point is refused, and taken back with it', async () => {
     await setPoint(QUARRY.ref, 'refused_at = NOW()');
     expect(await gate(QUARRY.ref)).toMatchObject({
-      curation_state: 'pending', admission: 'refused', admission_reason: CURATOR_REFUSAL_REASON,
+      curation_state: 'pending', admission: 'refused', admission_code: 'curator',
     });
     expect(await outOfStep()).toEqual([]);
 
     await setPoint(QUARRY.ref, 'refused_at = NULL');
-    expect(await gate(QUARRY.ref)).toMatchObject({ curation_state: 'pending', admission: 'admitted', admission_reason: null });
+    expect(await gate(QUARRY.ref)).toMatchObject({ curation_state: 'pending', admission: 'admitted', admission_code: null });
   });
 
   it('leaves the record\'s listing to the run and the curator: a withdrawn point withdraws no record', async () => {
@@ -412,11 +411,11 @@ describe('a curator\'s answer about a part is written on its record, and its poi
 
     expect(refused).toBe(2);
     const record = (await pool.query(
-      `SELECT admission, admission_reason FROM source_records
+      `SELECT admission, admission_code FROM source_records
         WHERE source_id = $1 AND whole_id = $2 AND external_id = $3`,
       [COMPONENTS_SOURCE, SITE, QUARRY.ref],
     )).rows[0];
-    expect(record).toMatchObject({ admission: 'refused', admission_reason: CURATOR_REFUSAL_REASON });
+    expect(record).toMatchObject({ admission: 'refused', admission_code: 'curator' });
     // Every line point at the one answer: the moment the curator turned the part down.
     const refusedAt = (await quarryPoints()).map(point => point.refused_at?.toISOString());
     expect(refusedAt[0]).toBeDefined();
@@ -425,7 +424,7 @@ describe('a curator\'s answer about a part is written on its record, and its poi
 
     await answer((client, lock) => restoreRefusedPoints(client, lock));
 
-    expect(await gate(QUARRY.ref)).toMatchObject({ admission: 'admitted', admission_reason: null });
+    expect(await gate(QUARRY.ref)).toMatchObject({ admission: 'admitted', admission_code: null });
     expect((await quarryPoints()).map(point => point.refused_at)).toEqual([null, null]);
   });
 

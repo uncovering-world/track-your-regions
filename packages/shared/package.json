@@ -6,6 +6,7 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
+    "./admission": "./src/admission.ts",
     "./approximateDates": "./src/approximateDates.ts",
     "./auth": "./src/auth.ts",
     "./catalogue": "./src/catalogue.ts",

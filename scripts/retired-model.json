@@ -172,10 +172,10 @@
     },
     {
       "id": "membership-facts",
-      "what": "a membership's facts JSON; World Heritage's keys went to its inscription in S1 (#2648), and what a rule read and the tier that admitted it to record_rule_reads and source_records.tier in S3 (#2650); a monument's year and creators and a run's admissionNote remain, until the question moves in S3 and the year and creators in S4: the reference model holds kind facts as typed claims and tables",
+      "what": "a membership's facts JSON; World Heritage's keys went to its inscription in S1 (#2648), what a rule read and the tier that admitted it to record_rule_reads and source_records.tier, and a run's question to a curator to source_records.admission_code, in S3 (#2650); a monument's year and creators remain until S4: the reference model holds kind facts as typed claims and tables",
       "pattern": "\\b(?:m|sr|mem|rec|record|membership|source_records|wh)\\.facts\\b|\\bfacts\\s*(?:->>?|#>>?|\\?\\|?|\\?&|@>|\\|\\|)|['\"]facts['\"]|\\bfacts\\s+JSONB\\b",
-      "slice": "S3",
-      "issue": 2650,
+      "slice": "S4",
+      "issue": 2651,
       "state": "pending",
       "floor": true
     },
@@ -196,6 +196,22 @@
       "names": [
         "admission_answered_at",
         "admissionAnsweredAt"
+      ],
+      "slice": "S3",
+      "issue": 2650,
+      "state": "retired"
+    },
+    {
+      "id": "admission-reason-text",
+      "what": "why a rule admitted or refused a membership as a sentence (admission_reason, the pin's and the question's, a run's admissionNote) and the folding that compared two sentences; a code and the figures it read (source_records.admission_code, admission_evidence), worded by the web",
+      "names": [
+        "admission_reason",
+        "admission_pin_reason",
+        "admission_question_reason",
+        "admissionNote",
+        "foldedReason",
+        "refusalSummary",
+        "CURATOR_REFUSAL_REASON"
       ],
       "slice": "S3",
       "issue": 2650,
@@ -429,6 +445,16 @@
     }
   ],
   "allow": [
+    {
+      "entry": "admission-reason-text",
+      "path": "backend/src/db/schemaMigrationParity.test.ts",
+      "why": "the parity spec of migration 055, which moved admission_reason from the place to the membership: it holds that the column left the place, and that the schema file no longer has it"
+    },
+    {
+      "entry": "admission-reason-text",
+      "path": "db/init/01-schema.sql",
+      "why": "the check that keeps every kind's fact off a place's metadata names the keys runs once wrote there, admissionNote among them, so none comes back"
+    },
     {
       "entry": "point-visits-table",
       "path": "backend/src/db/visitFoldMigration.db.test.ts",

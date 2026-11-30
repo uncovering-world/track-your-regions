@@ -129,12 +129,6 @@ export const PLACE_FIELDS: Readonly<Record<string, PlaceField>> = {
   // marking it shown.
   'metadata.year': kind('unseen'),
   'metadata.creators': kind('unseen'),
-
-  // The run's question to a curator about the place's admission: Archaeology's
-  // rule, or a readership door (ADR-0056). What the kind's rule read and the
-  // tier that admitted the place are no fields of the run's record: they are
-  // kept with its membership (record_rule_reads, source_records.tier, #2650).
-  'metadata.admissionNote': kind('unseen'),
 };
 
 /** The local names' prefix: `nameLocal.ko` is marked as `nameLocal`. */

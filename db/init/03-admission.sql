@@ -17,6 +17,76 @@ ALTER TABLE source_records ADD COLUMN IF NOT EXISTS tier varchar(12);
 ALTER TABLE source_records DROP CONSTRAINT IF EXISTS source_records_tier_check;
 ALTER TABLE source_records ADD CONSTRAINT source_records_tier_check CHECK (tier IN ('world', 'surroundings'));
 
+-- Why the kind's rule admitted or refused the membership (#2650, ADR-0225 decision 7): a code
+-- from the closed list of @tyr/shared/admission, and the figures and names the rule read. Aqua
+-- Claudia's refusal is below-world-bars with its editions, readers and marks; the card words the
+-- two, and the bars it was measured against are its run's (experience_sync_bars). The evidence is
+-- printed, never filtered into. Written by the run's admission step (services/sync/admission.ts)
+-- and, for a curator's refusal (curator, no-longer-listed, nothing-to-see), by the curator's
+-- writers (controllers/experience/membershipWriter.ts); NULL where no rule has said why yet.
+ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_code varchar(40);
+ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_evidence jsonb;
+-- The view a curator's pin answered, and the view a later run asks about it with (#1367): the
+-- code and the figures beside admission_pin_verdict and admission_question_verdict. A run asks
+-- again when its code differs or one of the code's asked figures moved (ASKED_EVIDENCE), never
+-- when a count ticked or the rule was reworded (#2430).
+ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_pin_code varchar(40);
+ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_pin_evidence jsonb;
+ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_question_code varchar(40);
+ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_question_evidence jsonb;
+ALTER TABLE source_records DROP CONSTRAINT IF EXISTS source_records_admission_code_check;
+ALTER TABLE source_records ADD CONSTRAINT source_records_admission_code_check CHECK (
+  admission_code IN (
+    'below-world-bars', 'admitted-by-a-mark', 'kept-as-last-read', 'admitted-surroundings',
+    'stays-surroundings', 'kept-surroundings-unread', 'below-surroundings-cut',
+    'under-surroundings-editions', 'under-surroundings-readers', 'too-few-neighbours',
+    'needs-a-guide', 'no-class', 'not-this-kind', 'another-kind', 'no-kind-yet', 'not-built',
+    'not-a-place-to-visit', 'no-coordinate', 'off-earth', 'inside-a-venue', 'held-by',
+    'part-of-a-whole', 'folded-into', 'container-unread', 'typed-not-this-kind',
+    'type-not-place', 'placed-at-no-venue', 'ambiguous-venue', 'painting-share',
+    'another-purpose', 'nothing-to-judge', 'site-not-venue', 'kill-list', 'not-a-museum-class',
+    'works-unseen', 'editorial', 'no-row', 'natural-history', 'not-archaeology-museum',
+    'antiquities-department', 'below-line', 'held-part', 'in-use-today', 'living-place',
+    'no-ruin', 'retreat-center', 'tower-not-worship', 'street-art-kind', 'street-art-unmarked',
+    'held-work', 'named-by-category', 'osm-site', 'not-in-run', 'curator', 'no-longer-listed',
+    'nothing-to-see'));
+ALTER TABLE source_records DROP CONSTRAINT IF EXISTS source_records_admission_pin_code_check;
+ALTER TABLE source_records ADD CONSTRAINT source_records_admission_pin_code_check CHECK (
+  admission_pin_code IN (
+    'below-world-bars', 'admitted-by-a-mark', 'kept-as-last-read', 'admitted-surroundings',
+    'stays-surroundings', 'kept-surroundings-unread', 'below-surroundings-cut',
+    'under-surroundings-editions', 'under-surroundings-readers', 'too-few-neighbours',
+    'needs-a-guide', 'no-class', 'not-this-kind', 'another-kind', 'no-kind-yet', 'not-built',
+    'not-a-place-to-visit', 'no-coordinate', 'off-earth', 'inside-a-venue', 'held-by',
+    'part-of-a-whole', 'folded-into', 'container-unread', 'typed-not-this-kind',
+    'type-not-place', 'placed-at-no-venue', 'ambiguous-venue', 'painting-share',
+    'another-purpose', 'nothing-to-judge', 'site-not-venue', 'kill-list', 'not-a-museum-class',
+    'works-unseen', 'editorial', 'no-row', 'natural-history', 'not-archaeology-museum',
+    'antiquities-department', 'below-line', 'held-part', 'in-use-today', 'living-place',
+    'no-ruin', 'retreat-center', 'tower-not-worship', 'street-art-kind', 'street-art-unmarked',
+    'held-work', 'named-by-category', 'osm-site', 'not-in-run', 'curator', 'no-longer-listed',
+    'nothing-to-see'));
+ALTER TABLE source_records DROP CONSTRAINT IF EXISTS source_records_admission_question_code_check;
+ALTER TABLE source_records ADD CONSTRAINT source_records_admission_question_code_check CHECK (
+  admission_question_code IN (
+    'below-world-bars', 'admitted-by-a-mark', 'kept-as-last-read', 'admitted-surroundings',
+    'stays-surroundings', 'kept-surroundings-unread', 'below-surroundings-cut',
+    'under-surroundings-editions', 'under-surroundings-readers', 'too-few-neighbours',
+    'needs-a-guide', 'no-class', 'not-this-kind', 'another-kind', 'no-kind-yet', 'not-built',
+    'not-a-place-to-visit', 'no-coordinate', 'off-earth', 'inside-a-venue', 'held-by',
+    'part-of-a-whole', 'folded-into', 'container-unread', 'typed-not-this-kind',
+    'type-not-place', 'placed-at-no-venue', 'ambiguous-venue', 'painting-share',
+    'another-purpose', 'nothing-to-judge', 'site-not-venue', 'kill-list', 'not-a-museum-class',
+    'works-unseen', 'editorial', 'no-row', 'natural-history', 'not-archaeology-museum',
+    'antiquities-department', 'below-line', 'held-part', 'in-use-today', 'living-place',
+    'no-ruin', 'retreat-center', 'tower-not-worship', 'street-art-kind', 'street-art-unmarked',
+    'held-work', 'named-by-category', 'osm-site', 'not-in-run', 'curator', 'no-longer-listed',
+    'nothing-to-see'));
+ALTER TABLE source_records DROP CONSTRAINT IF EXISTS source_records_admission_evidence_check;
+ALTER TABLE source_records ADD CONSTRAINT source_records_admission_evidence_check CHECK (
+  jsonb_typeof(admission_evidence) = 'object' AND jsonb_typeof(admission_pin_evidence) = 'object'
+  AND jsonb_typeof(admission_question_evidence) = 'object');
+
 -- Whether a run wrote the catalogue (live) or only recorded the changeset it would have written
 -- (preview). A preview names no place as placed, moves no admission and is never "the last run"
 -- of its source. Written by the run's log (services/sync/syncUtils.ts createSyncLog) when it opens.
