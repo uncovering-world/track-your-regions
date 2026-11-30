@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { QueueKind, WaitingSub } from '../api/client.generated';
+import type { RowKind } from '../components/curation/queueRowTypes';
 import {
   buildAppUrl,
   buildReviewUrl,
@@ -260,6 +262,15 @@ describe('review address', () => {
       });
     });
 
+    it('reads every kind word the queue filters by, the closures and the held dates among them', () => {
+      expect(parseReviewUrl('?kind=time-proposals,held-periods')).toEqual({
+        ...EMPTY_REVIEW, kinds: ['time-proposals', 'held-periods'],
+      });
+      // The Question chip offers a waiting row's sub-kinds, never the group itself.
+      const words = [...Object.values(QueueKind).filter(k => k !== 'waiting'), ...Object.values(WaitingSub)];
+      expect(parseReviewUrl(`?kind=${words.join(',')}`).kinds).toEqual(words);
+    });
+
     it('reads region as none or a positive int, otherwise absent', () => {
       expect(parseReviewUrl('?region=none')).toEqual({ ...EMPTY_REVIEW, regionId: 'none' });
       expect(parseReviewUrl('?region=6737')).toEqual({ ...EMPTY_REVIEW, regionId: 6737 });
@@ -286,10 +297,24 @@ describe('review address', () => {
       expect(parseReviewUrl('?row=conflicts:1')).toEqual({ ...EMPTY_REVIEW, row: 'conflicts:1' });
       expect(parseReviewUrl('?row=conflict:1')).toEqual(EMPTY_REVIEW);
       expect(parseReviewUrl('?row=nonsense')).toEqual(EMPTY_REVIEW);
-      // `arrival` is a sub-kind of `waiting`, not one of the five list kinds.
+      // `arrival` is a sub-kind of `waiting`, not one of the list kinds.
       expect(parseReviewUrl('?row=arrival:5')).toEqual(EMPTY_REVIEW);
       expect(parseReviewUrl('?row=waiting:0')).toEqual(EMPTY_REVIEW);
       expect(parseReviewUrl('?row=')).toEqual(EMPTY_REVIEW);
+    });
+
+    it('reads a row of every kind the list draws', () => {
+      // A record over `RowKind`, so a kind the list gains fails to compile here until it has a row.
+      const rows: Record<RowKind, string> = {
+        missing: 'missing:1', refused: 'refused:2', conflicts: 'conflicts:3', sources: 'sources:4',
+        waiting: 'waiting:11586', withdrawn: 'withdrawn:5', 'component-items': 'component-items:6',
+        'merge-proposals': 'merge-proposals:7', 'pin-question': 'pin-question:8', 'visit-question': 'visit-question:9',
+        'approximate-points': 'approximate-points:10', 'approximate-unhinted': 'approximate-unhinted:11',
+        'find-sites': 'find-sites:12', 'held-periods': 'held-periods:939', 'time-proposals': 'time-proposals:13575',
+      };
+      for (const row of Object.values(rows)) {
+        expect(parseReviewUrl(`?row=${row}`).row).toBe(row);
+      }
     });
 
     it('reads the rest of the query when one field is unreadable', () => {

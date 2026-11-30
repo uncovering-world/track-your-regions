@@ -28,6 +28,9 @@
  * per ADR-0051 decision 5.
  */
 
+import { QueueKind, WaitingSub } from '../api/client.generated';
+import { ROW_KINDS } from '../components/curation/queueRowTypes';
+
 export type AppMode = 'map' | 'discover';
 
 export interface AppAddress {
@@ -329,14 +332,17 @@ export function normaliseReviewQ(raw: string): string {
   return raw.trim().slice(0, REVIEW_Q_MAX);
 }
 
-/** The API's own words for a question's kind, plus the three sub-kinds `waiting` groups. */
-const REVIEW_KIND_WORDS = new Set([
-  'conflict', 'sources', 'withdrawn', 'refused', 'missing', 'component-items', 'merge-proposals', 'pin-question',
-  'visit-question', 'approximate-points', 'approximate-unhinted', 'find-sites', 'arrival', 'held', 'contents',
+/**
+ * The API's own words for a question's kind, read from the client generated off the queue's
+ * schema, so a kind the queue gains is read here the day it ships. `waiting` itself is left
+ * out: the Question chip offers the three sub-kinds it groups, never the group.
+ */
+const REVIEW_KIND_WORDS = new Set<string>([
+  ...Object.values(QueueKind).filter(k => k !== QueueKind.waiting), ...Object.values(WaitingSub),
 ]);
 
 /**
- * The list kinds a `row` can name — `waiting` is the grouped gated row.
+ * The list kinds a `row` can name (`ROW_KINDS`) — `waiting` is the grouped gated row.
  *
  * The *list's* words, not the API's, which differ in one: `row` carries a `QueueRow` key
  * (`queueRows.ts`), and the row a `?kind=conflict` filter leaves is keyed `conflicts:88`.
@@ -344,7 +350,8 @@ const REVIEW_KIND_WORDS = new Set([
  * a row on the page — and matching the API's word here would produce a `row` the page can
  * never find.
  */
-const REVIEW_ROW = /^(conflicts|sources|waiting|withdrawn|refused|missing|component-items|merge-proposals|pin-question|visit-question|approximate-points|approximate-unhinted|find-sites):(\d+)$/;
+const REVIEW_ROW_KINDS: ReadonlySet<string> = new Set(ROW_KINDS);
+const REVIEW_ROW = /^([a-z-]+):(\d+)$/;
 
 /**
  * A crowded city's group as the address names it: its leaf region (`none` for
@@ -404,7 +411,7 @@ function csv(raw: string | null): string[] {
 function readRow(raw: string | null): string | null {
   if (!raw) return null;
   const match = REVIEW_ROW.exec(raw);
-  if (!match) return null;
+  if (!match || !REVIEW_ROW_KINDS.has(match[1])) return null;
   const id = Number(match[2]);
   return Number.isSafeInteger(id) && id > 0 ? raw : null;
 }
