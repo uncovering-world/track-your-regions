@@ -30,6 +30,7 @@ import {
   ExperienceEditResult,
   CommemorationCandidates,
   ExperienceStateResult,
+  ExperienceStandingResult,
   LocationEditResult,
   LocationStateResult,
   ManualExperienceCreated,
@@ -66,8 +67,12 @@ import { getWebsiteChecks } from '../controllers/experience/websiteChecksControl
 import { searchCommemorationSubjects } from '../controllers/experience/commemorationSearch.js';
 import { getPictureClasses } from '../controllers/experience/pictureClassesController.js';
 import { getRegionTail } from '../controllers/experience/experienceTailController.js';
+import { getExperienceStanding, setExperienceStanding } from '../controllers/experience/standingController.js';
+import { PlaceStanding } from '../api/responses/periods.js';
+import { answerHeldPeriod } from '../controllers/experience/heldPeriods.js';
 import {
   ReviewAnswerResult, ReviewQueue, ReviewQueueMap, ReviewQueueMapNames, ReviewRegionSearchResults, RunSetAside,
+  HeldPeriodAnswered,
 } from '../api/responses/reviewQueue.js';
 import { CrowdingAnswered, CrowdingGroup, CrowdingPlaceView, ShadowedArrivals } from '../api/responses/crowding.js';
 import {
@@ -184,6 +189,8 @@ import {
   newBadgesSeenBodySchema,
   lifecycleStateBodySchema,
   placeStateBodySchema,
+  placeStandingBodySchema,
+  heldPeriodAnswerBodySchema,
   editLocationBodySchema,
   editWorkBodySchema,
   workEditParamsSchema,
@@ -605,11 +612,34 @@ export const experienceCurationRoutes = [
   }),
   defineRoute({
     method: 'post', path: '/:id/state', access: 'curator', cache: 'no-store',
-    summary: 'Record whether an experience is still listed and still stands, or take a verdict back',
+    summary: 'Record whether an experience is still listed, or take a verdict back',
     params: idParamSchema,
     body: placeStateBodySchema,
     response: ExperienceStateResult,
     handler: setExperienceState,
+  }),
+  defineRoute({
+    method: 'get', path: '/:id/standing', access: 'curator', cache: 'no-store',
+    summary: "A place's standing periods, whose view they are and the item that source knows it by, for the curate dialog",
+    params: idParamSchema,
+    response: PlaceStanding,
+    handler: getExperienceStanding,
+  }),
+  defineRoute({
+    method: 'post', path: '/:id/standing', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
+    summary: 'Record whether a place still stands, and when and how it ended, or take that back',
+    params: idParamSchema,
+    body: placeStandingBodySchema,
+    response: ExperienceStandingResult,
+    handler: setExperienceStanding,
+  }),
+  defineRoute({
+    method: 'post', path: '/:id/held-periods', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
+    summary: "Answer a list of a place's dates a run held back: take the source's, with another day or word, or keep what readers see",
+    params: idParamSchema,
+    body: heldPeriodAnswerBodySchema,
+    response: HeldPeriodAnswered,
+    handler: answerHeldPeriod,
   }),
   // The same question about one point inside the object (ADR-0026, #541). Three
   // segments, so it cannot collide with `/:id/state` above.

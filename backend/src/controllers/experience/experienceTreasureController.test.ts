@@ -22,7 +22,6 @@ vi.mock('../../db/index.js', () => ({
 
 import { pool } from '../../db/index.js';
 import {
-  experienceOfferedToReaderSql,
   hideLostSql,
   linkedForReaderSql,
   readableByIdSql,
@@ -31,7 +30,7 @@ import {
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceReadRoutes } from '../../routes/experienceRoutes.js';
 import { userRoutes } from '../../routes/userRoutes.js';
-import { linkKindsSql, membershipOfferedSql } from '../../db/membership.js';
+import { linkKindsSql, membershipOfferedSql, placeOfferedSql } from '../../db/membership.js';
 
 /** The user routes these specs answer through (ADR-0071). */
 const postViewedTreasure = routeAt(userRoutes, '/me/viewed-treasures/:treasureId', 'post');
@@ -183,7 +182,7 @@ describe('getExperienceTreasures gate', () => {
     // The Archaeology membership's type and id (ADR-0084).
     expect(sql).toMatch(/site_member\.experience_id = site\.id\s+AND site_member\.type = 'site'\s+AND site_member\.external_id = t\.metadata->'foundAt'->>'qid'/);
     expect(sql).toContain(`AND ${membershipOfferedSql('site_member')})`);
-    expect(sql).toContain(experienceOfferedToReaderSql('site'));
+    expect(sql).toContain(placeOfferedSql('site'));
     expect(sql).toContain(hideLostSql('site'));
     expect(sql).toMatch(/WHERE er\.experience_id = site\.id/);
     expect(sql).toMatch(/ORDER BY r\.geom_area_km2 ASC NULLS LAST, r\.id/);
@@ -341,7 +340,7 @@ describe('markTreasureViewed auto-mark — #520', () => {
     );
 
     const [linkSql] = mockedQuery.mock.calls[2] as [string, unknown[]];
-    expect(linkSql).toContain(experienceOfferedToReaderSql('e'));
+    expect(linkSql).toContain(placeOfferedSql('e'));
     expect(linkSql).toMatch(/et\.curation_state <> 'pending'/);
     // The treasure was already checked at the lookup above; re-checking it
     // here would just repeat that predicate under an alias this statement

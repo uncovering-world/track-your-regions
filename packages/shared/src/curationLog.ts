@@ -59,6 +59,7 @@ export const CURATION_LOG_ACTIONS = [
   'part_taken_out',
   'part_put_back',
   'part_replaced',
+  'held_period_answered',
 ] as const;
 
 /** One act of the curation log. */
@@ -118,6 +119,9 @@ export const CURATION_REASON_CODES = [
   'never-gone',
   'rebuilt',
   'source-page',
+  'place-history',
+  'own-website',
+  'official-notice',
   'other',
 ] as const;
 
@@ -141,6 +145,9 @@ export const CURATION_REASON_WORDS = {
   'never-gone': 'It was never gone',
   'rebuilt': 'Rebuilt since',
   'source-page': "The source's own page says otherwise",
+  'place-history': "The place's history says so",
+  'own-website': "The place's own website says so",
+  'official-notice': 'News or a notice says so',
   'other': 'Other',
 } as const satisfies Record<CurationReasonCode, string>;
 
@@ -197,6 +204,42 @@ export const GONE_REASON_CODES = [
 export const STANDS_REASON_CODES = [
   'never-gone',
   'rebuilt',
+  'other',
+] as const satisfies readonly CurationReasonCode[];
+
+/**
+ * The reasons a curator gives for agreeing with what a source says of a
+ * place's time (#2649): the Kakhovka Dam is gone, the Rodin Gallery closed, a
+ * place under construction is open. Each card offers the ones that fit it.
+ */
+export const PERIOD_CONFIRM_REASON_CODES = [
+  'official-notice',
+  'place-history',
+  'own-website',
+  'other',
+] as const satisfies readonly CurationReasonCode[];
+
+/**
+ * The reasons a curator gives for answering no to what a source says of a
+ * place's time (#2649): the place was never gone, it was rebuilt, its own
+ * website or the source's own page says otherwise, a history of the place
+ * says what stood in a gap (the Odeon of Herodes Atticus, 267 to 1953).
+ */
+export const PERIOD_REFUSE_REASON_CODES = [
+  'never-gone',
+  'rebuilt',
+  'own-website',
+  'source-page',
+  'place-history',
+  'official-notice',
+  'other',
+] as const satisfies readonly CurationReasonCode[];
+
+/** The reasons a curator gives for an end date of their own, apart from the source's (#2649). */
+export const PERIOD_CORRECTION_REASON_CODES = [
+  'source-page',
+  'place-history',
+  'official-notice',
   'other',
 ] as const satisfies readonly CurationReasonCode[];
 

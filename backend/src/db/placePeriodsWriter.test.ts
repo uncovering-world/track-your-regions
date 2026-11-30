@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { closedStanding, reopenedStanding, standingTakenBack, type SourcedDate, type SourcedPeriod } from './placePeriodsWriter.js';
+import { closedStanding, standingTakenBack, type SourcedDate, type SourcedPeriod } from './placePeriodsWriter.js';
 
 /**
  * A curator's *lost*, and taking it back, as standing periods (ADR-0217
@@ -34,33 +34,26 @@ describe('closedStanding', () => {
     expect(closedStanding([open(on(2028))], TODAY)).toEqual([UNDATED_END]);
   });
 
-  it('restates a list that already ended', () => {
+  it('takes the day of a list that already ended back to none when the curator gives none', () => {
     const pillar = [ended(on(1809), on(1966))];
-    expect(closedStanding(pillar, TODAY)).toEqual(pillar);
-  });
-});
-
-describe('reopenedStanding', () => {
-  it('opens the last period again, keeping its start', () => {
-    expect(reopenedStanding([ended(on(1956), null)])).toEqual([open(on(1956))]);
-    expect(reopenedStanding([ended(on(1883), on(1931)), ended(on(2000), null)]))
-      .toEqual([ended(on(1883), on(1931)), open(on(2000))]);
+    expect(closedStanding(pillar, TODAY)).toEqual([ended(on(1809), null)]);
   });
 
-  it('drops a list that only said the place ended, as an admission pin reads it on every run', () => {
-    expect(reopenedStanding([UNDATED_END])).toEqual([]);
-  });
-
-  it('leaves a list with an open period as it is', () => {
-    const cathedral = [ended(on(1883), on(1931)), open(on(2000))];
-    expect(reopenedStanding(cathedral)).toBe(cathedral);
-    expect(reopenedStanding([])).toEqual([]);
+  it('ends the last period on the curator\'s day and word, and changes the end of a place already gone', () => {
+    const day = { year: 2023, month: 6, day: 6, span: null, circa: false, property: null, statement: null };
+    expect(closedStanding([open(on(1956))], TODAY, { until: day, ending: 'destroyed' }))
+      .toEqual([{ ...open(on(1956)), ended: true, until: day, ending: 'destroyed' }]);
+    const pillar = [ended(on(1809), on(1966))];
+    expect(closedStanding(pillar, TODAY, { until: null, ending: 'destroyed' }))
+      .toEqual([{ ...pillar[0], until: null, ending: 'destroyed' }]);
   });
 });
 
 describe('standingTakenBack', () => {
-  it('opens the last period again, as reopenedStanding does', () => {
+  it('opens the last period again, keeping its start', () => {
     expect(standingTakenBack([ended(on(1956), null)])).toEqual([open(on(1956))]);
+    expect(standingTakenBack([ended(on(1883), on(1931)), ended(on(2000), null)]))
+      .toEqual([ended(on(1883), on(1931)), open(on(2000))]);
   });
 
   it('keeps an open period of the curator\'s where only an undated end was held, so a run cannot undo it', () => {

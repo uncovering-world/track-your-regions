@@ -22,21 +22,20 @@
  * a transaction and rolling it back.
  *
  * A membership a kind counts is one it shows: admitted, passed and not crowded
- * out of a crowded city (`membershipShownSql`, ADR-0172), of a place still
- * standing (`hideLostSql`) — the same questions every list under the header
- * asks, so the number labels the list it sits above. A crowded-out place is
- * found by search and never counted.
+ * out of a crowded city (`membershipShownSql`, ADR-0172), standing in its kind
+ * today, which its place's standing is part of (`stands_today`) — the same
+ * questions every list under the header asks, so the number labels the list it
+ * sits above. A crowded-out place is found by search and never counted.
  */
 
 import { MEMBERSHIPS, membershipShownSql } from '../../db/membership.js';
-import { hideLostSql } from '../../db/readerPredicates.js';
 
 /**
- * The memberships a kind's count counts, over a membership alias and its
- * place's alias: shown by the kind, of a place still standing.
+ * The memberships a kind's count counts, over a membership alias: shown by
+ * the kind, standing in it today.
  */
-export function countedMembershipSql(membership = 'm', experience = 'e'): string {
-  return `${membershipShownSql(membership)} AND ${hideLostSql(experience)}`;
+export function countedMembershipSql(membership = 'm'): string {
+  return membershipShownSql(membership);
 }
 
 /** A kind's count: the memberships under `membership`, each once. */
@@ -63,5 +62,5 @@ export function kindCountSql(kindIdExpr: string): string {
         FROM ${MEMBERSHIPS} km
         JOIN experiences ke ON ke.id = km.experience_id
         WHERE km.kind_id = ${kindIdExpr}
-          AND ${countedMembershipSql('km', 'ke')})`;
+          AND ${countedMembershipSql('km')})`;
 }

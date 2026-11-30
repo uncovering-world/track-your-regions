@@ -58,7 +58,7 @@ import type { PointsDetail } from './worldPointsVocabulary.js';
 import { pool } from '../../db/index.js';
 import { catalogueKindJoinSql, kindMembershipJoinSql, placeKindsSql, placeShownSql, shownKindsByPlaceSql } from '../../db/membership.js';
 import { bboxIntersectsSql, parseBbox } from '../../db/bboxEnvelopes.js';
-import { hideLostSql, offeredLocationSql, publishedContentSql } from '../../db/readerPredicates.js';
+import { offeredLocationSql, publishedContentSql } from '../../db/readerPredicates.js';
 import { overPlacePoints, pointNameSql, pointRoughSql, type PlacePointArm } from '../../db/placePoints.js';
 
 /**
@@ -162,21 +162,20 @@ function selectSql(detail: PointsDetail, arm: number, placeId: string, kindsJoin
 /**
  * Everything that must be true of a place before this endpoint draws it.
  *
- * The four questions of `db/readerPredicates.ts`, in the order that file asks
- * them: does the source still offer this point and does it still stand, has
- * anyone looked at it — which is also what hides a point a curator turned down,
- * since a refusal leaves curation_state pending (ADR-0053) — does the object
- * still stand, and is some membership of it both admitted and passed and not
- * crowded out of a crowded city (`placeShownSql`, ADR-0172).
+ * Three questions, in the order `db/readerPredicates.ts` asks them: does the
+ * source still offer this point and does it still stand, has anyone looked at
+ * it — which is also what hides a point a curator turned down, since a refusal
+ * leaves curation_state pending (ADR-0053) — and is some membership of the
+ * place admitted, passed, standing today and not crowded out of a crowded city
+ * (`placeShownSql`, ADR-0172), the place still standing included.
  *
  * Composed, never spelled: six predicates in this family were each written as a
  * subset of themselves during ADR-0025's review, which is the note
- * `experienceOfferedToReaderSql` carries and the reason the fragments exist.
+ * `placeOfferedSql` carries and the reason the fragments exist.
  */
 function readerGuardsSql(): string {
   return `${offeredLocationSql('el')}
         AND ${publishedContentSql('el')}
-        AND ${hideLostSql('e')}
         AND ${placeShownSql('e')}`;
 }
 

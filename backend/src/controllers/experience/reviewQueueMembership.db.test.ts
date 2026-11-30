@@ -679,7 +679,7 @@ describe('a kind whose source stopped listing the place (#1264)', () => {
     const archaeology = await archaeologyDropped();
 
     const outcome = await answerStateUnderLock(PLACE, adminId, null, {
-      membership: 'present', expected: { membership: 'present', gone: false, flagged: true }, membershipId: archaeology,
+      membership: 'present', expected: { membership: 'present', flagged: true }, membershipId: archaeology,
     });
 
     expect(outcome.refusal).toBeUndefined();
@@ -703,7 +703,7 @@ describe('a kind whose source stopped listing the place (#1264)', () => {
     expect(queue.missing).toEqual([expect.objectContaining({ membership_id: membershipId, kept_as_former: true })]);
 
     const outcome = await answerStateUnderLock(PLACE, adminId, null, {
-      membership: 'former', expected: { membership: 'present', gone: false, flagged: true }, membershipId,
+      membership: 'former', expected: { membership: 'present', flagged: true }, membershipId,
       listingEnded: { year: 2021, month: 7, day: 21 },
     });
 
@@ -726,7 +726,7 @@ describe('a kind whose source stopped listing the place (#1264)', () => {
     // place's own question, not a kind's.
     const archaeology = await archaeologyDropped();
     await answerStateUnderLock(PLACE, adminId, null, {
-      membership: 'former', expected: { membership: 'present', gone: false, flagged: true }, membershipId: archaeology,
+      membership: 'former', expected: { membership: 'present', flagged: true }, membershipId: archaeology,
     });
     await pool.query('UPDATE source_records SET missing_since = NOW() WHERE id = $1', [await membershipOf(artSource)]);
 
@@ -742,7 +742,7 @@ describe('a kind whose source stopped listing the place (#1264)', () => {
     await pool.query('UPDATE source_records SET missing_since = NOW() WHERE id = $1', [await membershipOf(artSource)]);
 
     const outcome = await answerStateUnderLock(PLACE, adminId, null, {
-      membership: 'former', expected: { membership: 'present', gone: false, flagged: true }, membershipId: archaeology,
+      membership: 'former', expected: { membership: 'present', flagged: true }, membershipId: archaeology,
     });
 
     expect(outcome.refusal).toMatchObject({ status: 409 });
@@ -754,13 +754,13 @@ describe('a kind whose source stopped listing the place (#1264)', () => {
     // Archaeology answer stands.
     const archaeology = await archaeologyDropped();
     await answerStateUnderLock(PLACE, adminId, null, {
-      membership: 'former', expected: { membership: 'present', gone: false, flagged: true }, membershipId: archaeology,
+      membership: 'former', expected: { membership: 'present', flagged: true }, membershipId: archaeology,
     });
     const art = await membershipOf(artSource);
     await pool.query('UPDATE source_records SET missing_since = NOW() WHERE id = $1', [art]);
 
     const outcome = await answerStateUnderLock(PLACE, adminId, null, {
-      membership: 'present', expected: { membership: 'present', gone: false, flagged: true },
+      membership: 'present', expected: { membership: 'present', flagged: true },
     });
 
     expect(outcome.refusal).toBeUndefined();

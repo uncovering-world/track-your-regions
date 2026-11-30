@@ -58,12 +58,14 @@ import { pointsShownSql, wholeFocusSql } from './placePoints.js';
 
 /**
  * Hides a place that does not stand today (`stands_today`, derived from
- * `place_periods`, ADR-0217 decision 5): one that is gone (`placeGoneSql`),
- * whether its run read it so (Nelson's Pillar, blown up in 1966) or a curator
- * judged it lost (the Kakhovka Dam), and one whose opening day is still ahead.
+ * `place_periods`, ADR-0217 decision 5): one that is gone (`experiences.gone`,
+ * derived by `refresh_standing` in `db/init/05-time.sql`: standing periods,
+ * none open), whether its run read it so (Nelson's Pillar, blown up in 1966)
+ * or a curator judged it lost (the Kakhovka Dam), and one whose opening day is
+ * still ahead (the Jeddah Tower, which is not gone).
  * `alias` is the `experiences` alias in the query. A membership whose own
- * standing ended, while the place stands, is `membershipStandsSql`'s
- * (`db/membership.ts`).
+ * standing ended, while the place stands, is the membership's own (`stands_today` on
+ * a record, asked through `db/membership.ts`).
  *
  * Written as a fragment rather than a boolean because it has to go into a
  * dozen queries that already build their WHERE by concatenation, and the one
@@ -74,26 +76,6 @@ import { pointsShownSql, wholeFocusSql } from './placePoints.js';
  */
 export function hideLostSql(alias = 'e'): string {
   return `${alias}.stands_today`;
-}
-
-/**
- * A place that is gone (ADR-0217 decision 5): it has standing periods that
- * name no kind and none of them is open. Nelson's Pillar, stood 1809 until
- * 8 March 1966; the Kakhovka Dam once a curator answered *lost*, which closes
- * its standing. A place whose only standing period opens on a day still ahead
- * (the Jeddah Tower) does not stand today and is not gone. `alias` is the
- * `experiences` alias.
- *
- * What a list's "show what is gone" reveals (`experienceShownWithGoneSql`),
- * what a card names *lost* (`lifecycleSelectSql`), and what a source's missing
- * detection leaves out (`services/sync/missingDetection.ts`): whether its
- * source still lists a place that is gone asks nothing a reader would see.
- * Asked only where the place does not stand today, so the probe of its open
- * period (`idx_place_periods_open_standing`) runs for the few that do not.
- */
-export function placeGoneSql(alias = 'e'): string {
-  return `(NOT ${alias}.stands_today AND NOT EXISTS (SELECT 1 FROM place_periods gone_p
-      WHERE gone_p.experience_id = ${alias}.id AND gone_p.kind_id IS NULL AND gone_p.says = 'stood' AND NOT gone_p.ended))`;
 }
 
 /**
@@ -278,14 +260,14 @@ export function readerPositionSql(alias = 'e', maySeeUnreadParam?: string): stri
 /**
  * Columns a card needs to label what it is showing.
  *
- * `gone` (`placeGoneSql`) travels even where a place that is gone is filtered
+ * `gone` (`experiences.gone`) travels even where a place that is gone is filtered
  * out: the same select feeds visit history, where it is not. `missing_since` travels for a
  * different reason — a curator correcting a verdict has to send the row as they
  * saw it, flag included, and inferring it from the verdict would be an
  * assumption where the truth is one column away.
  */
 export function lifecycleSelectSql(alias = 'e'): string {
-  return `${alias}.source_membership, ${placeGoneSql(alias)} AS gone, ${alias}.missing_since`;
+  return `${alias}.source_membership, ${alias}.gone, ${alias}.missing_since`;
 }
 
 /**
@@ -297,7 +279,7 @@ export function lifecycleSelectSql(alias = 'e'): string {
  * has a kind to name; a place a merge folded into another holds none, and its
  * id answers with the survivor. Everyone else is
  * served a place only where a membership offers it, as the lists do
- * (`experienceOfferedToReaderSql`, #1275), so a reader following a list to a
+ * (`placeOfferedSql`, #1275), so a reader following a list to a
  * card and a reader opening a card by its id get the same answer, and a refused
  * place answers a reader 404 (ADR-0024).
  *
@@ -360,26 +342,19 @@ export function partRecordShownSql(rec: string, part: string): string {
 
 /**
  * Offered in a kind of its own, or as a part of a place that is: a place a
- * reader is shown, a serial site's part through its site (ADR-0100).
+ * reader is shown, a serial site's part through its site (ADR-0100), and the
+ * place a reader may record a claim about — a visit — by its id. A visit to the
+ * Temple of Karnak is the traveller's own record of the part (ADR-0100
+ * decision 5).
  */
 export function placeOrPartOfferedSql(alias = 'e'): string {
   return `(${placeOfferedSql(alias)} OR ${partOfferedSql(alias)})`;
 }
 
 /**
- * A place a reader may record a claim about — a visit — by its id: offered in
- * a kind of its own (`experienceOfferedToReaderSql`), or a part of a place
- * that is (`partOfferedSql`). A visit to the Temple of Karnak is the
- * traveller's own record of the part (ADR-0100 decision 5).
- */
-export function claimablePlaceSql(alias = 'e'): string {
-  return placeOrPartOfferedSql(alias);
-}
-
-/**
  * Has anyone looked at this row? — asked of a content row — a location, a
  * treasure link, a treasure — rather than of the experience that holds it,
- * whose unread half `experienceOfferedToReaderSql` asks through its
+ * whose unread half `placeOfferedSql` asks through its
  * memberships (ADR-0025).
  *
  * A separate fragment from the place's rather than a shared one taking
@@ -394,59 +369,14 @@ export function publishedContentSql(alias: string): string {
 }
 
 /**
- * Everything that must be true of an *experience* before a reader may claim
- * anything about it: the catalogue accepts it, and a curator has passed it.
- *
- * The experience-level half of the two composites below, and the whole
- * predicate for the two writers whose claim is about an experience rather than
- * a point or a work — `markVisited` and `markNewBadgesSeen`. It is one fragment
- * because a hand-spelled subset of it is a hole: a writer carrying
- * the unread half alone answers 200 to a guessed id for a refused row, echoes
- * the row's name, and writes a visit that outlives the catalogue's verdict on
- * purpose (ADR-0022), so nothing else clears the row. A conjunction spelled in
- * one place cannot be spelled partly.
- *
- * One `EXISTS` over the memberships rather than `placeAdmittedSql` and
- * `placeVisibleSql` joined with `AND`, and the difference is the day a place has two memberships
- * (#755): one admitted and another passed satisfies each fragment on its own
- * and offers a place no single kind offers. `db/membership.ts` says so.
- *
- * The set rule every reader-facing list, count, feed and search composes too
- * (#1275): the region list, the search, the map feed, a traveller's ticks,
- * the progress denominators and the review queue's guards on a place readers
- * see — so the Capitoline Museums with an Archaeology membership admitted but
- * unread and an Art Museums one passed but refused is in no list, as it is on
- * no map and in no kind. The by-id reads compose `readableByIdSql`, which
- * serves a curator in scope a place unread or refused (ADR-0222).
- */
-export function experienceOfferedToReaderSql(alias = 'e'): string {
-  return placeOfferedSql(alias);
-}
-
-/**
- * `experienceOfferedToReaderSql` less the tail of a crowded city (ADR-0172,
- * #2201): some membership of the place is offered and not crowded out by ten
- * better-known places of its kind and type within 10 km, nor kept in the
- * shadow by a curator (ADR-0180). The set a region's
- * list, the map's points and the region counts hold, so a count is of what is
- * shown and a parent's count stays the sum of its children's. Search, the card
- * and a traveller's claims keep `experienceOfferedToReaderSql`: a crowded-out
- * place is found and can be marked visited, and is never counted (the
- * maintainer, 2026-11-01).
- */
-export function experienceShownToReaderSql(alias = 'e'): string {
-  return placeShownSql(alias);
-}
-
-/**
  * What a region's list and its markers hold when a reader asks to see what is
- * gone (`includeLost`): the places `experienceShownToReaderSql` holds, and the
- * places that are gone (`placeGoneSql`) that a kind offers. A gone place's
+ * gone (`includeLost`): the places `placeShownSql` holds, and the
+ * places that are gone (`experiences.gone`) that a kind offers. A gone place's
  * memberships no longer stand, so it is in no list otherwise; it is never
  * crowded out, since only a standing membership is a candidate.
  */
 export function experienceShownWithGoneSql(alias = 'e'): string {
-  return `(${experienceShownToReaderSql(alias)} OR (${placeGoneSql(alias)} AND ${experienceOfferedToReaderSql(alias)}))`;
+  return `(${placeShownSql(alias)} OR (${alias}.gone AND ${placeOfferedSql(alias)}))`;
 }
 
 /**
@@ -474,7 +404,7 @@ export function experienceShownWithGoneSql(alias = 'e'): string {
  */
 export function offeredToReaderSql(experienceAlias = 'e', locationAlias = 'el'): string {
   return [
-    experienceOfferedToReaderSql(experienceAlias),
+    placeOfferedSql(experienceAlias),
     offeredLocationSql(locationAlias),
     publishedContentSql(locationAlias),
   ].join(' AND ');
@@ -483,12 +413,12 @@ export function offeredToReaderSql(experienceAlias = 'e', locationAlias = 'el'):
 /**
  * `offeredToReaderSql` for a traveller's own claim about one place: the place
  * may also be a part of a serial site, offered where its whole is
- * (`claimablePlaceSql`, ADR-0100), so a tick on the Temple of Karnak's point
+ * (`placeOrPartOfferedSql`, ADR-0100), so a tick on the Temple of Karnak's point
  * is answered under the temple as well as under Ancient Thebes.
  */
 export function claimableToReaderSql(experienceAlias = 'e', locationAlias = 'el'): string {
   return [
-    claimablePlaceSql(experienceAlias),
+    placeOrPartOfferedSql(experienceAlias),
     offeredLocationSql(locationAlias),
     publishedContentSql(locationAlias),
   ].join(' AND ');
@@ -665,7 +595,7 @@ export function venuesSql(alias = 't'): string {
  */
 export function linkedForReaderSql(experienceAlias = 'e', linkAlias = 'et'): string {
   return [
-    experienceOfferedToReaderSql(experienceAlias),
+    placeOfferedSql(experienceAlias),
     publishedContentSql(linkAlias),
     offeredLinkSql(linkAlias),
   ].join(' AND ');

@@ -9,9 +9,8 @@ import type { ExperienceTreasuresResponse } from '../../api/responses/experience
 import type { TreasureViewMarked, TreasureViewUnmarked, ViewedTreasureIds } from '../../api/responses/visited.js';
 import { pool } from '../../db/index.js';
 import type { TreasuresRow, UserViewedTreasuresRow } from '../../db/schema.generated.js';
-import { MEMBERSHIPS, linkKindsSql, membershipOfferedSql, rowKindJoinSql } from '../../db/membership.js';
+import { MEMBERSHIPS, linkKindsSql, membershipOfferedSql, placeOfferedSql, rowKindJoinSql } from '../../db/membership.js';
 import {
-  experienceOfferedToReaderSql,
   hideLostSql,
   readableByIdSql,
   linkedForReaderSql,
@@ -99,7 +98,7 @@ export async function getExperienceTreasures(
                          AND site_member.type = 'site'
                          AND site_member.external_id = t.metadata->'foundAt'->>'qid'
                          AND ${membershipOfferedSql('site_member')})
-          AND ${experienceOfferedToReaderSql('site')}
+          AND ${placeOfferedSql('site')}
           AND ${hideLostSql('site')}
         ORDER BY site.id
         LIMIT 1) AS found_at_site,
@@ -117,7 +116,7 @@ export async function getExperienceTreasures(
           -- Only where the item names no find spot: one a later run reads
           -- off the item is the row's own claim, and the link stands behind it.
           AND t.metadata->'foundAt' IS NULL
-          AND ${experienceOfferedToReaderSql('site')}
+          AND ${placeOfferedSql('site')}
           AND ${hideLostSql('site')}
         ORDER BY site.id
         LIMIT 1) AS from_site

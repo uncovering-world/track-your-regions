@@ -19,8 +19,7 @@ import type { z } from 'zod/v4';
 import type { SiteFindsResponse } from '../../api/responses/experiences.js';
 import type { idParamSchema } from '../../types/index.js';
 import { pool } from '../../db/index.js';
-import { MEMBERSHIPS, kindRecordSql } from '../../db/membership.js';
-import { experienceOfferedToReaderSql } from '../../db/readerPredicates.js';
+import { MEMBERSHIPS, kindRecordSql, placeOfferedSql } from '../../db/membership.js';
 import { siteFindOf, type SiteFindRow } from './experienceAnswerRows.js';
 import { readerRegionsJsonSql } from './readerRegions.js';
 // What a find of a site on view is, shared with the count on the site's row in
@@ -98,7 +97,7 @@ export async function getSiteFinds(
     FROM experiences e
     JOIN treasures t ON ${findOfSiteSql('e', 't')}
     WHERE e.id = $1
-      AND ${experienceOfferedToReaderSql('e')}
+      AND ${placeOfferedSql('e')}
     ORDER BY t.sitelinks_count DESC, t.id
   `, [experienceId]);
 

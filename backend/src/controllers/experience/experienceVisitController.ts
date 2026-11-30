@@ -10,7 +10,7 @@ import type {
 } from '../../api/responses/visited.js';
 import { pool } from '../../db/index.js';
 import type { ExperiencesRow, UserVisitedExperiencesRow } from '../../db/schema.generated.js';
-import { claimablePlaceSql } from '../../db/readerPredicates.js';
+import { placeOrPartOfferedSql } from '../../db/readerPredicates.js';
 import { placeHasKindSql } from '../../db/membership.js';
 import {
   placeAtWriteSql, removedVisitsOf, removeVisits, showsOwnPointSql, tickedPlaceJsonSql, visitStatesSql,
@@ -37,7 +37,7 @@ export async function markVisited(
   const rating = body.rating ?? null;
 
   // Verify the experience exists *and* is one this reader could have been
-  // shown — `experienceOfferedToReaderSql`, the same predicate the other
+  // shown — `placeOfferedSql`, the same predicate the other
   // experience-level claim-writer (`markNewBadgesSeen`) carries and the
   // experience-level half of what `markLocationVisited` carries. Both halves
   // matter and for the same reason (#520): a row that is unread, or that this
@@ -53,7 +53,7 @@ export async function markVisited(
   // A part of a serial site is a place a traveller visits (ADR-0100 decision
   // 5): offered where its whole is. The whole reads it from the part (#2120).
   const expResult = await pool.query<Pick<ExperiencesRow, 'name'> & { ticked: TickedPlace | null }>(
-    `SELECT e.id, e.name, ${tickedPlaceJsonSql('e')} AS ticked FROM experiences e WHERE e.id = $1 AND ${claimablePlaceSql()}`,
+    `SELECT e.id, e.name, ${tickedPlaceJsonSql('e')} AS ticked FROM experiences e WHERE e.id = $1 AND ${placeOrPartOfferedSql()}`,
     [experienceId],
   );
   if (expResult.rows.length === 0) throw notFound('Experience not found');
@@ -107,7 +107,7 @@ export async function unmarkVisited(
   // (#2120). The visit goes with its trips, which the answer carries so the
   // untick can be undone in place (#2120).
   const visit = `SELECT v.id FROM user_visited_experiences v
-      JOIN (${placeAtWriteSql('$2', 'e.id', claimablePlaceSql())}) pl ON v.experience_id = pl.id
+      JOIN (${placeAtWriteSql('$2', 'e.id', placeOrPartOfferedSql())}) pl ON v.experience_id = pl.id
      WHERE v.user_id = $1 FOR UPDATE OF v`;
   const rows = await removeVisits(visit, [caller.id, experienceId]);
   return { success: true, experienceId, removed: removedVisitsOf(rows) };

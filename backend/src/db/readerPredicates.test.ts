@@ -7,20 +7,17 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { placeAdmittedSql, placeOfferedSql, placeVisibleSql } from './membership.js';
+import { placeAdmittedSql, placeOfferedSql, placeShownSql, placeVisibleSql } from './membership.js';
 import {
-  claimablePlaceSql,
+  placeOrPartOfferedSql,
   hasPinSql,
   hideLostSql,
   lifecycleSelectSql,
   offeredLocationSql,
-  placeGoneSql,
   experienceShownWithGoneSql,
-  experienceShownToReaderSql,
   pointNotLostSql,
   offeredLinkSql,
   linkedForReaderSql,
-  experienceOfferedToReaderSql,
   partOfferedSql,
   publishedContentSql,
   readerPositionSql,
@@ -83,18 +80,12 @@ describe('hideLostSql', () => {
   });
 });
 
-describe('placeGoneSql', () => {
-  it('reads gone off the place\'s standing periods: some, and none open (ADR-0217 decision 5)', () => {
-    const sql = placeGoneSql('e');
-    expect(sql).toContain('NOT e.stands_today');
-    expect(sql).toMatch(/NOT EXISTS \(SELECT 1 FROM place_periods gone_p\s+WHERE gone_p\.experience_id = e\.id AND gone_p\.kind_id IS NULL AND gone_p\.says = 'stood' AND NOT gone_p\.ended\)/);
-  });
-
+describe('the place that is gone', () => {
   it('reveals with "show what is gone" only a gone place a kind offers, never one opening on a day ahead', () => {
     // A place whose opening day is still ahead (the Jeddah Tower) does not
     // stand today and has an open period: not gone, so never revealed.
     expect(experienceShownWithGoneSql('e')).toBe(
-      `(${experienceShownToReaderSql('e')} OR (${placeGoneSql('e')} AND ${experienceOfferedToReaderSql('e')}))`);
+      `(${placeShownSql('e')} OR (e.gone AND ${placeOfferedSql('e')}))`);
   });
 
   it('keeps a point\'s own verdict apart from its place\'s standing', () => {
@@ -113,7 +104,7 @@ describe('lifecycleSelectSql', () => {
     const sql = lifecycleSelectSql();
 
     expect(sql).toContain('source_membership');
-    expect(sql).toContain(`${placeGoneSql('e')} AS gone`);
+    expect(sql).toContain('e.gone');
   });
 
   it('carries the flag, so a correction can send the row as it was seen', () => {
@@ -151,7 +142,7 @@ describe('linkedForReaderSql', () => {
     // reader is shown, so a reader may not claim to have looked at the work
     // *here* through it, exactly as a visit is not offered on a withdrawn point.
     const sql = linkedForReaderSql();
-    expect(sql).toContain(experienceOfferedToReaderSql());
+    expect(sql).toContain(placeOfferedSql());
     expect(sql).toContain(publishedContentSql('et'));
     expect(sql).toContain(offeredLinkSql('et'));
   });
@@ -164,17 +155,6 @@ describe('linkedForReaderSql', () => {
   });
 });
 
-describe('experienceOfferedToReaderSql', () => {
-  it('asks both questions of one membership, not each of any', () => {
-    // A place with one membership admitted and another passed satisfies
-    // placeAdmittedSql and placeVisibleSql on their own and is offered by no
-    // single kind (#755); the writers that record a reader's claim compose
-    // this one, which asks both of the same row.
-    expect(experienceOfferedToReaderSql('x')).toBe(placeOfferedSql('x'));
-    expect(experienceOfferedToReaderSql('x'))
-      .not.toBe(`${placeAdmittedSql('x')} AND ${placeVisibleSql('x')}`);
-  });
-});
 
 describe('readableByIdSql', () => {
   it('serves a curator in scope a place refused or unread (ADR-0222), and a reader only an offered one (#1275)', () => {
@@ -185,7 +165,7 @@ describe('readableByIdSql', () => {
     // The reader's arm is the lists' rule, one membership both admitted and
     // passed, never the two one-sided fragments side by side, or a part
     // offered where its whole is (ADR-0100).
-    expect(sql).toContain(`OR (${experienceOfferedToReaderSql('x')} OR ${partOfferedSql('x')}))`);
+    expect(sql).toContain(`OR (${placeOfferedSql('x')} OR ${partOfferedSql('x')}))`);
     expect(sql).not.toContain(placeVisibleSql('x'));
   });
 });
@@ -196,11 +176,11 @@ describe('partOfferedSql', () => {
     expect(sql).toContain('WHERE po.part_id = x.id');
     expect(sql).toContain(placeOfferedSql('pw'));
     expect(sql).toContain(`${offeredLocationSql('pel')} AND ${publishedContentSql('pel')}`);
-    expect(claimablePlaceSql('x')).toBe(`(${placeOfferedSql('x')} OR ${sql})`);
+    expect(placeOrPartOfferedSql('x')).toBe(`(${placeOfferedSql('x')} OR ${sql})`);
   });
 
   it('is no part of the set every list composes: a part is reached through its whole', () => {
-    expect(experienceOfferedToReaderSql('x')).not.toContain('experience_parts');
+    expect(placeOfferedSql('x')).not.toContain('experience_parts');
   });
 });
 

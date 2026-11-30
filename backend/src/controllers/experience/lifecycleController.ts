@@ -32,7 +32,6 @@ import { answerAdmissionOnMembership, setListingVerdict } from './membershipWrit
 import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
 import { answerKindListingUnderLock, sourcedDay, type ListingDay } from './kindListingController.js';
 import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
-import { placeGoneUnderLock, setPlaceGone } from '../../db/placePeriodsWriter.js';
 import { logCurationAct, membershipRead } from '../../db/curationLogWriter.js';
 import type { CurationLogAction, CurationReasonCode } from '@tyr/shared/curationLog';
 
@@ -40,20 +39,16 @@ import type { CurationLogAction, CurationReasonCode } from '@tyr/shared/curation
 type Membership = CheckValue<'experiences', 'source_membership'>;
 
 /** The verdicts on a place as a whole, in the curation log's words. */
-type PlaceVerdictAction = Extract<CurationLogAction, 'marked_former' | 'marked_lost' | 'state_restored' | 'missing_dismissed'>;
+type PlaceVerdictAction = Extract<CurationLogAction, 'marked_former' | 'state_restored' | 'missing_dismissed'>;
 
 /**
  * What a curator sends about an object's lifecycle, and the row they were
- * looking at: whether its sources still list it, and whether it is gone
- * (its standing periods, ADR-0217 decision 5).
+ * looking at: whether its sources still list it and whether it was flagged.
  */
 export interface StateAnswer {
-  membership?: Membership;
-  gone?: boolean;
+  membership: Membership;
   note?: string;
-  /** Why the place is gone, or not (#863): required where the verdict moves whether it is. */
-  reasonCode?: CurationReasonCode;
-  expected: { membership: Membership; gone: boolean; flagged: boolean };
+  expected: { membership: Membership; flagged: boolean };
   /** One kind whose source stopped listing the place (#1264); the place as a whole where absent. */
   membershipId?: number;
   /** With a former on a kind whose list is kept outside the catalogue: the day its listing ended, null where not known. */
@@ -71,32 +66,12 @@ export interface AnswerRefusal {
   [detail: string]: unknown;
 }
 
-/** The refusal of a verdict that moves whether a place is gone without saying why, or none. */
-function unreasonedGone(nextGone: boolean, reasonCode: CurationReasonCode | undefined): AnswerRefusal | undefined {
-  if (reasonCode !== undefined) return undefined;
-  return {
-    status: 400,
-    error: nextGone
-      ? 'Recording a place as gone needs a reason, chosen under Lost'
-      : 'Saying a gone place still stands needs a reason',
-  };
-}
-
-/** The reason an entry keeps: the gone verdict's own; a delisting and a false alarm ask none. */
-function goneVerdictReason(action: PlaceVerdictAction, reasonCode: CurationReasonCode | undefined): CurationReasonCode | undefined {
-  return action === 'marked_lost' || action === 'state_restored' ? reasonCode : undefined;
-}
-
 /**
- * Record what a curator decided about an object's lifecycle.
+ * Record whether an object's sources still list it.
  * POST /api/experiences/:id/state
- * Body: { membership?: 'present'|'former', gone?: boolean, note?: string,
- *         expected: { membership, gone, flagged } }
+ * Body: { membership: 'present'|'former', note?: string, expected: { membership, flagged } }
  *
- * `gone: true` is the curator's *lost*: it closes the place's standing, as
- * the curator's periods (`setPlaceGone`, ADR-0217 decision 5), and
- * `gone: false` takes it back, or says a place its run read as gone still
- * stands.
+ * Whether the place still stands is its own answer (`standingController.ts`).
  *
  * `expected` is required — the row as the caller was looking at it. Compared
  * under the write lock; see the comment on that comparison for why nothing
@@ -104,8 +79,9 @@ function goneVerdictReason(action: PlaceVerdictAction, reasonCode: CurationReaso
  *
  * Clearing `missing_since` is part of every answer: whichever verdict the
  * curator reaches, the machine's observation has been dealt with and should
- * stop appearing in the queue. Sending `membership: 'present'` alone is the
- * "false alarm" case — the source hiccupped and the object never went anywhere.
+ * stop appearing in the queue. Sending `membership: 'present'` over a listed
+ * place is the "false alarm" case — the source hiccupped and the object never
+ * went anywhere.
  */
 export async function setExperienceState(
   { params: { id: experienceId }, body, caller }: {
@@ -155,15 +131,12 @@ export async function answerStateUnderLock(
   if (answer.membershipId !== undefined) {
     return answerKindListingUnderLock(experienceId, userId, logRegionId, { ...answer, membershipId: answer.membershipId });
   }
-  const { membership, gone, note, reasonCode, expected } = answer;
+  const { membership, note, expected } = answer;
   // One client, not pool.query('BEGIN') — see the note in curationEditController:
   // pg.Pool hands out an arbitrary idle client per call, so a transaction has
   // to be pinned or its statements land on different connections.
   const client = await pool.connect();
   let unusable: Error | undefined;
-  let nextMembership: Membership;
-  let nextGone: boolean;
-  let before: { source_membership: string; gone: boolean; missing_since?: Date | null };
   try {
     await client.query('BEGIN');
 
@@ -175,16 +148,10 @@ export async function answerStateUnderLock(
       return { refusal };
     };
 
-    // Both axes are written whatever the curator sent, the unsent one
-    // defaulting to what is already there — so the axis nobody decided has to
-    // be read under the lock that writes it. Two curators on one item is the
-    // normal case, not a corner: every region-scoped curator covering any of
-    // its regions sees it, as do its source's curator and every admin. From an
-    // unlocked read, a verdict on one axis silently reverts a verdict on the
-    // other, and the log would then assert `former` beside a column saying
-    // `present`. Reverting `lost` costs more still: the place is no longer
-    // gone (`placeGoneSql`), so the next clean run's missing detection
-    // re-flags it and the item returns to the queue for good.
+    // Two curators on one item is the normal case, not a corner: every
+    // region-scoped curator covering any of its regions sees it, as do its
+    // source's curator and every admin. So the listing and the flag are read
+    // under the lock that writes them.
     const locked = await lockExperience<{ source_membership: string; missing_since: Date | null }>(
       client, experienceId, 'source_membership, missing_since',
     );
@@ -192,9 +159,7 @@ export async function answerStateUnderLock(
     // in time. A row deleted in that window leaves nothing to lock, and the
     // true answer is 404 — `setExperienceAdmission` guards the same gap.
     if (!locked) return await refuse({ status: 404, error: 'Experience not found' });
-    before = { ...locked.row, gone: await placeGoneUnderLock(client, locked.lock) };
-    nextMembership = membership ?? (before.source_membership as Membership);
-    nextGone = gone ?? before.gone;
+    const before = locked.row;
 
     // Does the row still look the way the curator saw it? Only the request can
     // say — a card drawn before the question was answered is otherwise
@@ -203,28 +168,26 @@ export async function answerStateUnderLock(
     // real transition, so no check on the verdict alone catches it.
     //
     // The flag is part of that picture, not a separate concern. A run that
-    // finds the object again clears `missing_since` and touches neither axis
-    // (`experienceUpsert.ts`), so a stale queue card matches on both while the
-    // question it asks has been withdrawn — and answering "former" there
-    // records as delisted an object the source currently lists, which no
+    // finds the object again clears `missing_since` and touches the listing
+    // not at all (`experienceUpsert.ts`), so a stale queue card matches it
+    // while the question it asks has been withdrawn — and answering "former"
+    // there records as delisted an object the source currently lists, which no
     // detection predicate will ever raise again.
     //
     // Comparing state rather than refusing every decided row is what keeps a
-    // verdict correctable. Refusing them wholesale made `former` and `lost`
-    // terminal: detection re-flags neither, so one mis-click would remove an
-    // object from the product with no remedy short of SQL.
+    // verdict correctable. Refusing them wholesale made `former` terminal:
+    // detection re-flags nothing, so one mis-click would remove an object from
+    // the product with no remedy short of SQL.
     if (before.source_membership !== expected.membership
-      || before.gone !== expected.gone
       || (before.missing_since != null) !== expected.flagged) {
       return await refuse({
         status: 409,
         error: 'Someone else answered this first — reload to see where it stands',
         sourceMembership: before.source_membership,
-        gone: before.gone,
       });
     }
 
-    const actions = decidedActions(before, nextMembership, nextGone);
+    const actions = decidedActions(before, membership);
     if (actions.length === 0) {
       // Nothing moved, and the state is the one the curator saw. With a flag
       // standing that is the false alarm — the one verdict with no transition
@@ -235,35 +198,19 @@ export async function answerStateUnderLock(
           status: 409,
           error: 'Already answered: this object is not waiting on a decision',
           sourceMembership: before.source_membership,
-          gone: before.gone,
         });
       }
       actions.push('missing_dismissed');
     }
 
-    // A verdict that moves whether the place is gone goes against the rule
-    // that reads it, so it says why, as every hand-made act against a rule
-    // does (#863). The card's schema asks it; this holds a batch's lost too.
-    const goneMoves = nextGone !== before.gone;
-    const unreasoned = goneMoves ? unreasonedGone(nextGone, reasonCode) : undefined;
-    if (unreasoned) return await refuse(unreasoned);
-
-    // Only a verdict that moves the place's standing writes its periods: a
-    // false alarm or a listing verdict leaves them, and whose they are, as
-    // they stand.
-    if (goneMoves) {
-      await setPlaceGone(client, locked.lock, nextGone, userId);
-    }
-    await setListingVerdict(client, locked.lock, nextMembership, { curatorId: userId, listingEnd: sourcedDay(answer.listingEnded) });
+    await setListingVerdict(client, locked.lock, membership, { curatorId: userId, listingEnd: sourcedDay(answer.listingEnded) });
 
     // A verdict on the place as a whole: about no one membership.
     for (const action of actions) {
       await logCurationAct(client, {
         experienceId, curatorId: userId, action, regionId: logRegionId,
-        reasonCode: goneMoves ? goneVerdictReason(action, reasonCode) : undefined,
         details: {
-          membership: { old: before.source_membership, new: nextMembership },
-          gone: { old: before.gone, new: nextGone },
+          membership: { old: before.source_membership, new: membership },
           note: note ?? null,
         },
       });
@@ -278,13 +225,7 @@ export async function answerStateUnderLock(
     client.release(unusable);
   }
 
-  return {
-    result: {
-      experienceId,
-      sourceMembership: nextMembership,
-      gone: nextGone,
-    },
-  };
+  return { result: { experienceId, sourceMembership: membership } };
 }
 
 /**
@@ -350,7 +291,7 @@ async function publishArrivalContents(
  * back that an earlier click can close is not a way back — the one thing this
  * endpoint must never become is the one-way door `setExperienceState` reasoned
  * itself out of. Confirmed rows are reachable in the queue's own kept-out list,
- * since `experienceOfferedToReaderSql` leaves them visible nowhere else.
+ * since `placeOfferedSql` leaves them visible nowhere else.
  *
  * No `expected` block here, unlike `setExperienceState`. `confirm` uses the pin
  * as its concurrency check — it hides, so a second curator on a stale card must
@@ -662,17 +603,10 @@ async function placeAfterAdmissionRelease(
  * this curator's to log a second time.
  */
 function decidedActions(
-  existing: { source_membership: string; gone: boolean },
+  existing: { source_membership: string },
   membership: Membership,
-  gone: boolean,
 ): PlaceVerdictAction[] {
-  const actions: PlaceVerdictAction[] = [];
-  if (membership === 'former' && existing.source_membership !== 'former') actions.push('marked_former');
-  if (gone && !existing.gone) actions.push('marked_lost');
-  // One restoration however many axes it undid — two identical rows would read
-  // as two separate decisions.
-  const restored = (membership === 'present' && existing.source_membership === 'former')
-    || (!gone && existing.gone);
-  if (restored) actions.push('state_restored');
-  return actions;
+  if (membership === 'former' && existing.source_membership !== 'former') return ['marked_former'];
+  if (membership === 'present' && existing.source_membership === 'former') return ['state_restored'];
+  return [];
 }

@@ -23,13 +23,13 @@ import { resolveExperienceScope } from './experienceScope.js';
 import { placeAfterRelease } from './publishContents.js';
 import { placementReport } from './placementReport.js';
 import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
-import { setPlaceGone } from '../../db/placePeriodsWriter.js';
+import { END_NOT_KNOWN, setPlaceStanding } from '../../db/placePeriodsWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import type { POINT_VERDICT_ACTIONS } from '@tyr/shared/curationLog';
 import { setPointVerdict } from './experienceLocationWriter.js';
 import { setPartRecordListingVerdict } from './membershipWriter.js';
 import { MEMBERSHIPS, partRecordSql, partRecordWithdrawnSql } from '../../db/membership.js';
-import { hideLostSql, partOfferedSql, placeGoneSql } from '../../db/readerPredicates.js';
+import { hideLostSql, partOfferedSql } from '../../db/readerPredicates.js';
 import { answeringPlaceSql } from '../../db/placePoints.js';
 
 /** The point's two axes, as the columns' CHECK lists spell them. */
@@ -181,7 +181,7 @@ interface PartLine {
   source_membership: string;
   /** Withdrawn by the list and not yet judged (`partRecordWithdrawnSql`). */
   withdrawn: boolean;
-  /** The part is gone (`placeGoneSql`): its standing periods say so. */
+  /** The part is gone (`experiences.gone`): its standing periods say so. */
   part_gone: boolean;
 }
 
@@ -193,7 +193,7 @@ interface PartLine {
 async function partLineOf(client: PoolClient, locationId: number): Promise<PartLine | null> {
   const found = await client.query<PartLine>(
     `SELECT rec.id, rec.experience_id AS part, rec.missing_since, rec.source_membership,
-            ${partRecordWithdrawnSql('rec')} AS withdrawn, ${placeGoneSql('part')} AS part_gone
+            ${partRecordWithdrawnSql('rec')} AS withdrawn, part.gone AS part_gone
        FROM ${MEMBERSHIPS} rec
        JOIN experiences part ON part.id = rec.experience_id
        JOIN experience_locations el ON el.id = $1 AND el.experience_id = rec.experience_id
@@ -223,7 +223,7 @@ async function partShown(client: PoolClient, part: number): Promise<boolean> {
  * the record keeps its mark, and the site's card asks again. A verdict on a
  * point the list moved is the point's.
  * *Lost*, and taking it back, are written on the part's standing periods
- * (`setPlaceGone`), under its own lock taken after its site's (a whole
+ * (`setPlaceStanding`), under its own lock taken after its site's (a whole
  * before its parts, `db/locks.ts`).
  */
 async function answerPartLine(
@@ -246,7 +246,7 @@ async function answerPartLine(
   if (!lostNow && !backNow) return;
   const part = await lockExperience(client, line.part);
   if (part) {
-    await setPlaceGone(client, part.lock, lostNow, verdict.userId);
+    await setPlaceStanding(client, part.lock, lostNow ? { gone: true, end: END_NOT_KNOWN } : { gone: false }, verdict.userId);
   }
 }
 

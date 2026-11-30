@@ -20,12 +20,11 @@
 import { approximatePointOpenSql } from '../../services/sync/pointHints.js';
 import {
   MEMBERSHIPS, admissionAnsweredSql, admissionPinnedSql, membershipAdmittedSql, membershipCrowdedSql, membershipOfferedSql,
-  placeHoldsKindSql, kindRecordSql, partRecordSql, partRecordWithdrawnSql,
+  placeHoldsKindSql, placeOfferedSql, kindRecordSql, partRecordSql, partRecordWithdrawnSql,
 } from '../../db/membership.js';
 import { openViewFieldsSql } from '../../db/sourceViews.js';
 import { CHANGESET_LANDED_SQL } from '../../services/sync/syncLogMarkers.js';
 import {
-  experienceOfferedToReaderSql,
   hideLostSql,
   offeredLocationSql,
   placeOrPartOfferedSql,
@@ -48,14 +47,18 @@ import { COPIED_COORDINATE_M } from '../../services/sync/componentItemMatching.j
  * too (ADR-0025 § 3.6): nobody has ever seen it, so there is no verdict to
  * give about whether it disappeared from in front of anyone. A row readers
  * see is one a membership offers — one both admitted and passed
- * (`experienceOfferedToReaderSql`, #1275), the rule every reader-facing read
+ * (`placeOfferedSql`, #1275), the rule every reader-facing read
  * asks — so a place with one membership admitted but unread and another
- * passed but refused raises no card here: no reader ever saw it.
+ * passed but refused raises no card here: no reader ever saw it. A place that
+ * is gone (`experiences.gone`) asks nothing either: whether its source still
+ * lists it changes nothing a reader sees, so a curator's *lost* answers the
+ * card through the place's standing alone (`standingController.ts`).
  */
 export function missingOpenSql(e = 'e'): string {
   return `${e}.missing_since IS NOT NULL
     AND ${e}.source_membership = 'present'
-    AND ${experienceOfferedToReaderSql(e)}`;
+    AND NOT ${e}.gone
+    AND ${placeOfferedSql(e)}`;
 }
 
 /**
@@ -203,7 +206,7 @@ export function withdrawnSinceSql(el = 'el'): string {
  * disappearance is `missing`'s question, answered before this one.
  */
 export function withdrawnContainerOpenSql(e = 'e'): string {
-  return `${experienceOfferedToReaderSql(e)} AND ${e}.missing_since IS NULL`;
+  return `${placeOfferedSql(e)} AND ${e}.missing_since IS NULL`;
 }
 
 /**
@@ -335,7 +338,7 @@ export function approximatePointAskedSql(hinted: boolean, el = 'el'): string {
  */
 export function approximatePointsOpenSql(e = 'e', hinted = true): string {
   const site = e + '.id';
-  return `${experienceOfferedToReaderSql(e)} AND ${e}.missing_since IS NULL
+  return `${placeOfferedSql(e)} AND ${e}.missing_since IS NULL
     AND ${somePointShownSql(site, 'el', approximatePointAskedSql(hinted, 'el'))}`;
 }
 
@@ -348,7 +351,7 @@ export function approximatePointsOpenSql(e = 'e', hinted = true): string {
 export function componentItemsOpenSql(e = 'e'): string {
   const candidates = 'JOIN experience_component_item_proposals p ON p.location_id = el.id';
   const site = `${e}.id`;
-  return `${experienceOfferedToReaderSql(e)} AND ${e}.missing_since IS NULL
+  return `${placeOfferedSql(e)} AND ${e}.missing_since IS NULL
     AND ${somePointShownSql(site, 'el', openProposalSql('p', 'el'), candidates)}`;
 }
 

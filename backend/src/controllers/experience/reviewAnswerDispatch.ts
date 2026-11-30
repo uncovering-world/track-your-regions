@@ -24,6 +24,7 @@
  * | approximate-points | refused: where a component stands is read off its card's map | refused, the same | — |
  * | approximate-unhinted | refused, as approximate-points | refused, the same | — |
  * | find-sites | refused: where a find comes from is read one find at a time | refused, the same | — |
+ * | held-periods | refused: a place's dates are read off its card, one list at a time | refused, the same | — |
  * | refused | keep it out (confirm, unpinned) | put it back for now (override, unpinned; publishes an arrival) | — |
  * | missing | former: delisted, still there | the object stays: false alarm | no longer exists |
  * | missing, one kind (#1264) | no longer that kind (former, or out of the kind) | it stays in the kind | — |
@@ -53,6 +54,7 @@ import {
   answerAdmissionUnderLock, answerStateUnderLock, type AnswerRefusal,
 } from './lifecycleController.js';
 import { answerLocationStateUnderLock } from './locationStateController.js';
+import { answerStandingUnderLock } from './standingController.js';
 import { publishUnderLock } from './publishController.js';
 import {
   membershipMissingOpenSql, missingOpenSql, refusedOpenSql, withdrawnContainerOpenSql, withdrawnPointOpenSql, withdrawnSinceSql,
@@ -65,7 +67,6 @@ import type { PlacementFailure, PublishResult } from '../../api/responses/curati
 import type { ReviewAnswerDid } from '../../api/responses/reviewQueue.js';
 import type { QueueKind as AnswerKind, ReviewAnswer as Answer } from './reviewQueueVocabulary.js';
 import type { Existence, SourceMembership } from '@tyr/shared/lifecycle';
-import { placeGoneSql } from '../../db/readerPredicates.js';
 import type { CurationReasonCode } from '@tyr/shared/curationLog';
 import { shownBySql } from '../../db/placePoints.js';
 
@@ -142,6 +143,8 @@ export async function answerRow(
     // A find's point says where it comes from, what a painting shows or where a
     // lost original stood: each is read on its own, never a batch's verdict (#2304).
     case 'find-sites': return refused(409, 'Where a find comes from is answered on its card, one find at a time');
+    // A place's time is a date and a word read off its card, never a batch's verdict (#2649).
+    case 'held-periods': return refused(409, "A place's dates are answered on their card, one list at a time");
     case 'refused': return answerRefused(who, answer);
     case 'missing': return answerMissing(who, answer);
     case 'withdrawn': return answerWithdrawn(who, answer);
@@ -425,14 +428,13 @@ async function answerRefused(who: Answerer, answer: Answer): Promise<Outcome> {
   };
 }
 
-/** A place's two axes as the queue showed them: its listing, and whether it is gone (`placeGoneSql`). */
+/** A place's listing as the queue showed it, and whether it is gone (`experiences.gone`). */
 type PlaceAxes = { source_membership: SourceMembership; gone: boolean; missing_since: Date | null };
 /** A point's two axes, which keeps its own `existence` until the point tables go (ADR-0225). */
 type PointAxes = { source_membership: SourceMembership; existence: Existence; missing_since: Date | null };
 
-/** The verdict the answer names on a place. */
-function placeVerdictFor(answer: Answer): { membership?: SourceMembership; gone?: true } {
-  if (answer === 'lost') return { gone: true };
+/** The listing verdict the answer names on a place: accept is *former*, reject the false alarm. */
+function placeVerdictFor(answer: Exclude<Answer, 'lost'>): { membership: SourceMembership } {
   return { membership: answer === 'accept' ? 'former' : 'present' };
 }
 
@@ -442,9 +444,9 @@ function pointVerdictFor(answer: Answer): { membership?: SourceMembership; exist
   return { membership: answer === 'accept' ? 'former' : 'present' };
 }
 
-/** The `expected` block an open place means — the row as the queue showed it. */
+/** The `expected` block an open place's listing means — the row as the queue showed it. */
 function placeExpectedOf(row: PlaceAxes) {
-  return { membership: row.source_membership, gone: row.gone, flagged: row.missing_since != null };
+  return { membership: row.source_membership, flagged: row.missing_since != null };
 }
 
 /** The `expected` block an open point means. */
@@ -456,18 +458,25 @@ async function answerMissing(who: Answerer, answer: Answer): Promise<Outcome> {
   const { experienceId, userId, logRegionId, membershipId } = who;
   if (membershipId !== null) return answerKindMissing(who, answer, membershipId);
   const open = await pool.query(
-    `SELECT e.source_membership, ${placeGoneSql('e')} AS gone, e.missing_since
+    `SELECT e.source_membership, e.gone, e.missing_since
        FROM experiences e
       WHERE e.id = $1 AND ${missingOpenSql('e')}`,
     [experienceId],
   );
   const row = open.rows[0] as PlaceAxes | undefined;
   if (!row) return refused(409, 'Already answered: this object is not waiting on a decision');
-  // A place recorded as lost says why, the batch's one reason for every place
-  // it reaches; the writer refuses one without (#863).
+  if (answer === 'lost') {
+    // Lost is the place's standing, not its listing: it closes the standing
+    // periods, and a place gone asks no listing question (`missingOpenSql`).
+    // It says why, the batch's one reason for every place it reaches (#863).
+    if (who.reasonCode === undefined) return refused(400, 'Recording a place as gone needs a reason, chosen under Lost');
+    const outcome = await answerStandingUnderLock(experienceId, userId, logRegionId, {
+      answer: 'gone', reasonCode: who.reasonCode, note: who.note, expected: { gone: row.gone },
+    });
+    return outcome.refusal ? refusedBy(outcome.refusal) : { did: {} };
+  }
   const outcome = await answerStateUnderLock(experienceId, userId, logRegionId, {
     ...placeVerdictFor(answer), expected: placeExpectedOf(row),
-    ...(answer === 'lost' ? { reasonCode: who.reasonCode, note: who.note } : {}),
   });
   return outcome.refusal ? refusedBy(outcome.refusal) : { did: {} };
 }
@@ -483,7 +492,7 @@ async function answerKindMissing(who: Answerer, answer: Answer, membershipId: nu
     return refused(409, 'Other sources still list this place, so it is not answered as lost here');
   }
   const open = await pool.query(
-    `SELECT m.source_membership, ${placeGoneSql('e')} AS gone, m.missing_since
+    `SELECT m.source_membership, e.gone, m.missing_since
        FROM experiences e JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id
       WHERE e.id = $1 AND m.id = $2 AND ${membershipMissingOpenSql('m', 'e')}`,
     [experienceId, membershipId],

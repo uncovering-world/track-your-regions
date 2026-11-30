@@ -132,7 +132,7 @@ export interface ExperienceListRow extends PlacePosition {
   treasure_count: number;
   finds_count: number;
   source_membership: Membership;
-  /** Gone: standing periods, none open (`placeGoneSql`). */
+  /** Gone: standing periods, none open (`experiences.gone`). */
   gone: boolean;
   missing_since: Date | null;
   is_new: boolean;
@@ -201,7 +201,7 @@ export interface ExperienceDetailRow extends PlacePosition {
   created_at: Date | null;
   updated_at: Date | null;
   source_membership: Membership;
-  /** Gone: standing periods, none open (`placeGoneSql`). */
+  /** Gone: standing periods, none open (`experiences.gone`). */
   gone: boolean;
   missing_since: Date | null;
   boundary_geojson: ExperienceDetail['boundary_geojson'];
@@ -284,7 +284,7 @@ export interface SearchRow extends PlacePosition {
   image_url: string | null;
   image_credit: ImageCredit | null;
   source_membership: Membership;
-  /** Gone: standing periods, none open (`placeGoneSql`). */
+  /** Gone: standing periods, none open (`experiences.gone`). */
   gone: boolean;
   missing_since: Date | null;
   relevance: number;

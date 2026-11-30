@@ -20,7 +20,7 @@ import {
 } from '../../db/membership.js';
 import type { reviewQueueMapQuerySchema, reviewQueueQuerySchema } from '../../types/index.js';
 import { CURATOR_SCOPED_REGIONS_CTE, curatorPlaceScopeExists } from '../../middleware/auth.js';
-import { lifecycleSelectSql, placeGoneSql } from '../../db/readerPredicates.js';
+import { lifecycleSelectSql } from '../../db/readerPredicates.js';
 import {
   objectContextSelectSql, countedWorksSelectSql,
 } from './reviewQueueContext.js';
@@ -33,6 +33,7 @@ import { queryComponentItems } from './reviewQueueComponentItems.js';
 import { queryMergeProposals } from './reviewQueueMergeProposals.js';
 import { queryPinQuestions } from './reviewQueuePinQuestions.js';
 import { queryVisitQuestions } from './reviewQueueVisitQuestions.js';
+import { queryHeldPeriods } from './heldPeriods.js';
 import { queryFindSites } from './reviewQueueFindSites.js';
 import { queryApproximatePoints } from './reviewQueueApproximatePoints.js';
 import { queryConflicts } from './reviewQueueConflicts.js';
@@ -319,7 +320,7 @@ export async function getReviewQueue(
   `, [...params, missingIds]);
     const kinds = await pool.query(`${CURATOR_SCOPED_REGIONS_CTE}
     SELECT e.id, m.external_id, e.name, m.id AS membership_id, m.kind_id, kd.name AS kind_name, m.type AS kind_type,
-           m.source_membership, ${placeGoneSql('e')} AS gone, m.missing_since, ${seenInSql()} AS seen_in,
+           m.source_membership, e.gone, m.missing_since, ${seenInSql()} AS seen_in,
            ${keptAsFormerSql('m')} AS kept_as_former, ${objectContextSelectSql()},
            CASE WHEN ${keptAsFormerSql('m')} THEN m.external_id END AS kept_listing_site,
            'missing' AS kind, NULL::jsonb AS proposed
@@ -370,7 +371,7 @@ export async function getReviewQueue(
   //
   // Every other verdict is taken back where the object is: `former` never
   // hides it, and `lost` has a reader toggle that reveals it. A confirmed
-  // refusal has neither — `experienceOfferedToReaderSql` is on every read and rides on no
+  // refusal has neither — `placeOfferedSql` is on every read and rides on no
   // toggle, so the row answers 404 by id and appears in no list. Without this
   // query one mis-click would put an object out of the product for good, which
   // is the shape `setExperienceState` (`lifecycleController.ts`) reasoned
@@ -487,6 +488,11 @@ export async function getReviewQueue(
   // site; its questions are the place dialog's, which the card reads itself.
   const findSitesIds = idsOf('find-sites');
   const findSites = await hydrate(findSitesIds, () => queryFindSites(findSitesIds));
+  // A list of a place's periods a run held back for a curator (#2649), one card per list.
+  const heldPeriodsIds = idsOf('held-periods');
+  const heldPeriods = await hydrate(heldPeriodsIds, () => queryHeldPeriods(
+    heldPeriodsIds, { params, membershipSourceFilter, membershipScopeFilter },
+  ));
 
   // What counts as `arrival`: the reasoning is on `arrivalOpenSql`
   // (`reviewQueuePredicates.ts`).
@@ -653,6 +659,7 @@ export async function getReviewQueue(
     mergeProposals: cards(mergeProposals),
     pinQuestions: cards(pinQuestions),
     visitQuestions: cards(visitQuestions),
+    heldPeriods: cards(heldPeriods),
     approximatePoints: cards(approximatePoints),
     approximateUnhinted: cards(approximateUnhinted),
     findSites: cards(findSites),
@@ -693,7 +700,7 @@ export async function getReviewQueue(
 /** Every list of cards the page answers, each of which carries `crowding`. */
 const QUEUE_CARD_LISTS = [
   'missing', 'refused', 'keptOut', 'conflicts', 'sources', 'componentItems', 'mergeProposals', 'pinQuestions',
-  'visitQuestions', 'approximatePoints', 'approximateUnhinted', 'findSites', 'arrivals', 'held', 'contents', 'withdrawn',
+  'visitQuestions', 'heldPeriods', 'approximatePoints', 'approximateUnhinted', 'findSites', 'arrivals', 'held', 'contents', 'withdrawn',
   'answeredWithdrawals', 'refusedParts',
 ] as const;
 

@@ -17,10 +17,9 @@ import {
   overPlacePoints, placePointsSql, pointArticleSql, pointClaimsSql, pointItemSql, pointNameSql, pointOfPartSql, pointPictureSql,
   pointRoughSql, pointSubtitleSql,
 } from '../../db/placePoints.js';
+import { placeShownSql } from '../../db/membership.js';
 import type { CheckValue, ExperienceLocationsRow, ExperiencesRow } from '../../db/schema.generated.js';
 import {
-  hideLostSql,
-  experienceShownToReaderSql,
   experienceShownWithGoneSql,
   readableByIdSql,
   offeredLocationSql,
@@ -130,11 +129,11 @@ export async function getRegionExperienceLocations(
   // The unread half has no toggle: the map feed is a set, like the list it
   // follows, and the curator relaxation (ADR-0025) stops at the three by-id
   // reads so the two never disagree on what is being shown. One question of
-  // the memberships, as the list asks it (`experienceShownToReaderSql`, #1275),
+  // the memberships, as the list asks it (`placeShownSql`, #1275),
   // a crowded city's tail left out as the list leaves it (ADR-0172).
   const lifecycleFilter = includeLost(q)
     ? `AND ${experienceShownWithGoneSql()} `
-    : `AND ${experienceShownToReaderSql()} AND ${hideLostSql()}`;
+    : `AND ${placeShownSql()}`;
 
   let query: string;
   const params: number[] = [regionId];

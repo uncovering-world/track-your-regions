@@ -56,9 +56,8 @@ import type { z } from 'zod/v4';
 import type { NewBadgesSeen } from '../../api/responses/experiences.js';
 import { pool } from '../../db/index.js';
 import type { UserNewBadgeViewsRow } from '../../db/schema.generated.js';
-import { MEMBERSHIPS } from '../../db/membership.js';
+import { MEMBERSHIPS, placeOfferedSql } from '../../db/membership.js';
 import type { newBadgesSeenBodySchema } from '../../types/index.js';
-import { experienceOfferedToReaderSql } from '../../db/readerPredicates.js';
 
 /**
  * Where the reader's id comes from: a bind placeholder, or `NULL` for an
@@ -136,7 +135,7 @@ export async function markNewBadgesSeen(
     `INSERT INTO user_new_badge_views (user_id, experience_id)
      SELECT $1, id FROM experiences
       WHERE id = ANY($2::int[])
-        AND ${experienceOfferedToReaderSql('experiences')}
+        AND ${placeOfferedSql('experiences')}
      ON CONFLICT (user_id, experience_id) DO NOTHING
      RETURNING experience_id`,
     [userId, experienceIds],

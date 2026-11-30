@@ -2,11 +2,11 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { inTransaction, pool } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { writePlacePeriods, type SourcedDate, type SourcedPeriod } from '../../db/placePeriodsWriter.js';
-import { CURATOR_SOURCE_ID } from '../../db/membership.js';
-import { experienceShownToReaderSql, experienceShownWithGoneSql, placeGoneSql } from '../../db/readerPredicates.js';
+import { CURATOR_SOURCE_ID, placeShownSql } from '../../db/membership.js';
+import { experienceShownWithGoneSql } from '../../db/readerPredicates.js';
 import { writeLifetime, type LifetimeGate } from '../../services/sync/lifetimeWrites.js';
 import { flagMissingExperiences } from '../../services/sync/missingDetection.js';
-import { answerStateUnderLock } from './lifecycleController.js';
+import { answerStandingUnderLock } from './standingController.js';
 
 /**
  * A place's state is its standing periods (ADR-0217 decision 5, ADR-0225
@@ -42,7 +42,7 @@ interface Standing {
 
 async function standing(id: number): Promise<Standing> {
   const { rows } = await pool.query<Standing>(
-    `SELECT ${placeGoneSql('e')} AS gone, e.stands_today AS stands, m.stands_today AS "recordStands"
+    `SELECT e.gone, e.stands_today AS stands, m.stands_today AS "recordStands"
        FROM experiences e JOIN source_records m ON m.experience_id = e.id AND m.kind_id IS NOT NULL
       WHERE e.id = $1`, [id]);
   return rows[0];
@@ -61,9 +61,11 @@ async function periods(id: number) {
 async function runReads(id: number, stood: SourcedPeriod[], gate: Partial<LifetimeGate> = {}): Promise<void> {
   await inTransaction(async (client) => {
     const locked = await lockExperience(client, id);
-    const record = await client.query<{ id: number }>('SELECT id FROM source_records WHERE experience_id = $1 AND source_id = $2', [id, runSource]);
-    await writeLifetime(client, locked!.lock, record.rows[0].id, { stood }, {
-      sourceId: runSource, gated: true, held: true, claimed: [], pinned: false, ...gate,
+    const record = await client.query<{ id: number; kindId: number }>(
+      'SELECT id, kind_id AS "kindId" FROM source_records WHERE experience_id = $1 AND source_id = $2', [id, runSource],
+    );
+    await writeLifetime(client, locked!.lock, record.rows[0], { place: { stood } }, {
+      sourceId: runSource, gated: true, held: true, ...gate,
     });
   });
 }
@@ -113,19 +115,18 @@ afterAll(async () => {
   await pool.end();
 });
 
-describe("a curator's lost is the end of the place's standing (#2584)", () => {
-  const unflagged = { membership: 'present' as const, gone: false, flagged: false };
+describe("a curator's lost is the end of the place's standing (#2584, #2649)", () => {
 
   it('closes the run\'s open period as the curator\'s, and the place stands nowhere', async () => {
     await runSays(KAKHOVKA, [open(year(1956))]);
     expect(await standing(KAKHOVKA)).toEqual({ gone: false, stands: true, recordStands: true });
 
-    const outcome = await answerStateUnderLock(KAKHOVKA, userId, null, {
-      gone: true, reasonCode: 'missing-from-rule', note: 'Breached on 6 June 2023', expected: unflagged,
+    const outcome = await answerStandingUnderLock(KAKHOVKA, userId, null, {
+      answer: 'gone', reasonCode: 'missing-from-rule', note: 'Breached on 6 June 2023', expected: { gone: false },
     });
 
     expect(outcome.refusal).toBeUndefined();
-    expect(outcome.result).toMatchObject({ gone: true, sourceMembership: 'present' });
+    expect(outcome.result).toEqual({ experienceId: KAKHOVKA, gone: true });
     expect(await standing(KAKHOVKA)).toEqual({ gone: true, stands: false, recordStands: false });
     // The start the run read is kept; the end's date is not known, so none is written.
     expect(await periods(KAKHOVKA)).toEqual([
@@ -140,10 +141,10 @@ describe("a curator's lost is the end of the place's standing (#2584)", () => {
 
   it('opens it again when the verdict is taken back, still the curator\'s', async () => {
     await runSays(KAKHOVKA, [open(year(1956))]);
-    await answerStateUnderLock(KAKHOVKA, userId, null, { gone: true, reasonCode: 'missing-from-rule', expected: unflagged });
+    await answerStandingUnderLock(KAKHOVKA, userId, null, { answer: 'gone', reasonCode: 'missing-from-rule', expected: { gone: false } });
 
-    const taken = await answerStateUnderLock(KAKHOVKA, userId, null, {
-      gone: false, reasonCode: 'never-gone', expected: { membership: 'present', gone: true, flagged: false },
+    const taken = await answerStandingUnderLock(KAKHOVKA, userId, null, {
+      answer: 'stands', reasonCode: 'never-gone', expected: { gone: true },
     });
 
     expect(taken.refusal).toBeUndefined();
@@ -157,14 +158,14 @@ describe("a curator's lost is the end of the place's standing (#2584)", () => {
   });
 
   it('gives a place with no periods one that ended, and taking it back leaves one open, the curator\'s', async () => {
-    await answerStateUnderLock(KAKHOVKA, userId, null, { gone: true, reasonCode: 'missing-from-rule', expected: unflagged });
+    await answerStandingUnderLock(KAKHOVKA, userId, null, { answer: 'gone', reasonCode: 'missing-from-rule', expected: { gone: false } });
     expect(await periods(KAKHOVKA)).toEqual([
       { from_year: null, ended: true, until_year: null, source_id: CURATOR_SOURCE_ID, decided_by: userId, decided: true },
     ]);
     expect(await standing(KAKHOVKA)).toMatchObject({ gone: true, stands: false });
 
-    await answerStateUnderLock(KAKHOVKA, userId, null, {
-      gone: false, reasonCode: 'never-gone', expected: { membership: 'present', gone: true, flagged: false },
+    await answerStandingUnderLock(KAKHOVKA, userId, null, {
+      answer: 'stands', reasonCode: 'never-gone', expected: { gone: true },
     });
     expect(await periods(KAKHOVKA)).toEqual([
       { from_year: null, ended: false, until_year: null, source_id: CURATOR_SOURCE_ID, decided_by: userId, decided: true },
@@ -179,8 +180,8 @@ describe("a curator's lost is the end of the place's standing (#2584)", () => {
     await runReads(KAKHOVKA, [goneUndated], { held: false });
     expect(await standing(KAKHOVKA)).toMatchObject({ gone: true, stands: false });
 
-    await answerStateUnderLock(KAKHOVKA, userId, null, {
-      gone: false, reasonCode: 'never-gone', expected: { membership: 'present', gone: true, flagged: false },
+    await answerStandingUnderLock(KAKHOVKA, userId, null, {
+      answer: 'stands', reasonCode: 'never-gone', expected: { gone: true },
     });
     // A trusted source would write its view over a list of none: the curator's open period is what it keeps.
     await runReads(KAKHOVKA, [goneUndated], { gated: false });
@@ -192,9 +193,9 @@ describe("a curator's lost is the end of the place's standing (#2584)", () => {
   });
 
   it('refuses an answer drawn before someone else judged it', async () => {
-    await answerStateUnderLock(KAKHOVKA, userId, null, { gone: true, reasonCode: 'missing-from-rule', expected: unflagged });
+    await answerStandingUnderLock(KAKHOVKA, userId, null, { answer: 'gone', reasonCode: 'missing-from-rule', expected: { gone: false } });
 
-    const late = await answerStateUnderLock(KAKHOVKA, userId, null, { gone: true, reasonCode: 'missing-from-rule', expected: unflagged });
+    const late = await answerStandingUnderLock(KAKHOVKA, userId, null, { answer: 'gone', reasonCode: 'missing-from-rule', expected: { gone: false } });
 
     expect(late.refusal).toMatchObject({ status: 409, gone: true });
   });
@@ -212,7 +213,7 @@ describe('a place its run reads as gone (#2584)', () => {
     await runSays(JEDDAH, [open(year(2028))]);
 
     const { rows } = await pool.query<{ id: number; shown: boolean; with_gone: boolean }>(
-      `SELECT e.id, ${experienceShownToReaderSql('e')} AS shown, ${experienceShownWithGoneSql('e')} AS with_gone
+      `SELECT e.id, ${placeShownSql('e')} AS shown, ${experienceShownWithGoneSql('e')} AS with_gone
          FROM experiences e WHERE e.id = ANY($1::int[]) ORDER BY e.id`, [[NELSON, JEDDAH]]);
     // The Jeddah Tower stands nowhere yet and is not gone: it is in neither list.
     expect(rows).toEqual([

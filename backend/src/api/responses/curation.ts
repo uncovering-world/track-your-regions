@@ -338,12 +338,17 @@ const SourceMembership = z.enum(CHECK_VALUES.experiences.source_membership)
 export const ExperienceStateResult = z.strictObject({
   experienceId: z.number().int(),
   sourceMembership: SourceMembership,
+}).describe("An object's listing as a curator's verdict left it.");
+export type ExperienceStateResult = z.infer<typeof ExperienceStateResult>;
+
+export const ExperienceStandingResult = z.strictObject({
+  experienceId: z.number().int(),
   gone: z.boolean().describe(
-    'Whether it is gone: it has standing periods and none is open (ADR-0217 decision 5). A curator\'s *lost* closes'
+    'Whether it is gone: it has standing periods and none is open (ADR-0217 decision 5). A curator\'s gone closes'
     + ' them, and taking it back opens the last one again.',
   ),
-}).describe("An object's lifecycle as a curator's verdict left it.");
-export type ExperienceStateResult = z.infer<typeof ExperienceStateResult>;
+}).describe("Whether a place stands, as a curator's answer left it.");
+export type ExperienceStandingResult = z.infer<typeof ExperienceStandingResult>;
 
 export const LocationStateResult = placement.extend({
   locationId: z.number().int(),

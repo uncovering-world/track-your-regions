@@ -15,9 +15,9 @@
  */
 
 import {
-  CROWDING, KINDS, MEMBERSHIPS, membershipCrowdedSql, membershipOfferedSql,
+  CROWDING, KINDS, MEMBERSHIPS, membershipCrowdedSql, membershipOfferedSql, placeOfferedSql,
 } from '../../db/membership.js';
-import { experienceOfferedToReaderSql, placedInReaderRegionsSql } from '../../db/readerPredicates.js';
+import { placedInReaderRegionsSql } from '../../db/readerPredicates.js';
 import { canCurateExperienceSql } from '../../middleware/auth.js';
 import { notRejectedInSql, rowColumnsSql } from './experienceRegionQuery.js';
 
@@ -41,7 +41,7 @@ function regionScopeSql(includeChildren: boolean): string {
  */
 const placeInRegionSql = `${placedInReaderRegionsSql('SELECT id FROM scope_regions')}
         AND ${notRejectedInSql('SELECT id FROM scope_regions')}
-        AND ${experienceOfferedToReaderSql()}`;
+        AND ${placeOfferedSql()}`;
 
 /**
  * How many places each kind and type crowds out of the region's list: one row

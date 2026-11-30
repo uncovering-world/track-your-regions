@@ -69,6 +69,7 @@ import {
   sourcesOpenSql, visitQuestionOpenSql, withdrawnContainerOpenSql, withdrawnPointOpenSql, withdrawnSinceSql,
 } from './reviewQueuePredicates.js';
 import { answeringPlaceSql, pointsShownSql } from '../../db/placePoints.js';
+import { heldPeriodsKeysSql } from './heldPeriodPredicates.js';
 import { placeViewSourcesSql } from '../../db/sourceViews.js';
 
 /**
@@ -90,7 +91,7 @@ import { placeViewSourcesSql } from '../../db/sourceViews.js';
 export const KIND_RANK: Record<QueueKind, number> = {
   conflict: 1, sources: 2, waiting: 3, withdrawn: 4, refused: 5, missing: 6, 'component-items': 7,
   'merge-proposals': 8, 'pin-question': 9, 'visit-question': 10, 'approximate-points': 11, 'approximate-unhinted': 12,
-  'find-sites': 13,
+  'find-sites': 13, 'held-periods': 14,
 };
 
 // The words a `kind` chip may carry, and the only ones, are `QUEUE_KINDS` and
@@ -921,6 +922,7 @@ export function scopedQuestionsSql(
     UNION ALL${approximatePointsKeysSql(membershipScopeFilter, true)}
     UNION ALL${approximatePointsKeysSql(membershipScopeFilter, false)}
     UNION ALL${findSitesKeysSql(membershipScopeFilter)}
+    UNION ALL${heldPeriodsKeysSql(KIND_RANK['held-periods'], membershipScopeFilter)}
   )
 , searched AS (
     SELECT k.kind, k.rank, k.id, k.name, k.source_ids, k.run_id, k.asked_at, k.subs
