@@ -7,7 +7,7 @@ vi.mock('../../db/index.js', () => ({
 import { pool } from '../../db/index.js';
 import { membershipAdmittedSql, membershipCrowdedSql, membershipVisibleSql, placeOfferedSql, placeShownSql } from '../../db/membership.js';
 import {
-  experienceOfferedToReaderSql, experienceShownToReaderSql, experienceShownWithGoneSql, hideLostSql, placeGoneSql,
+  experienceShownWithGoneSql,
   readableByIdSql,
 } from '../../db/readerPredicates.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
@@ -329,13 +329,13 @@ describe('lifecycle visibility across the read paths', () => {
       await run();
 
       const all = mockedQuery.mock.calls.map(c => String(c[0])).join('\n');
-      // Alias-anchored: every path above reads `experiences` as `e`, and an
-      // unanchored match would pass for a predicate on the wrong table. What it
-      // still cannot see is *where* the predicate landed — that a `listKinds`
-      // filter sits inside the `experience_count` subquery and not in the outer
-      // WHERE is Postgres's answer, not a mock's.
+      // The standing is the membership's own (`stands_today`, which its place's
+      // is part of), asked wherever a path reads a membership, under whatever
+      // alias. What it still cannot see is *where* the predicate landed — that
+      // a `listKinds` filter sits inside the `experience_count` subquery and
+      // not in the outer WHERE is Postgres's answer, not a mock's.
       if (filtersLost) {
-        expect(all).toMatch(/(?:AND|WHERE)\s+k?e\.stands_today/);
+        expect(all).toMatch(/(?:AND|WHERE)\s+\w+\.stands_today/);
       } else {
         // Pinned so this path stays in step with the sibling by-id reads in
         // experienceLocationController.test.ts, not because leaving `lost`
@@ -423,7 +423,7 @@ describe('lifecycle visibility across the read paths', () => {
     const sql = String(mockedQuery.mock.calls[0][0]);
     // The gone places are let in only where a kind offers them.
     expect(sql).toContain(experienceShownWithGoneSql('e'));
-    expect(sql).not.toContain(`AND ${hideLostSql('e')}`);
+    expect(sql).not.toContain(`AND ${placeShownSql('e')}`);
     expect(sql).toContain("admission <> 'refused'");
   });
 
@@ -432,8 +432,8 @@ describe('lifecycle visibility across the read paths', () => {
       { params: { regionId: '1' }, query: {}, user: undefined } as never, makeRes() as never);
 
     const [list, count] = mockedQuery.mock.calls.map(c => String(c[0]));
-    expect(list).toContain(`AND ${hideLostSql('e')}`);
-    expect(count).toContain(`AND ${hideLostSql('e')}`);
+    expect(list).toContain(`AND ${placeShownSql('e')}`);
+    expect(count).toContain(`FILTER (WHERE ${placeShownSql('e')})`);
   });
 
   it('gates the same rows it lists, or the tree would disagree with itself', async () => {
@@ -451,8 +451,8 @@ describe('lifecycle visibility across the read paths', () => {
     // predicate (`publishedContentSql('el')`), and an unanchored check would
     // pass on that alone even with the container-level gate missing — which
     // is exactly what happened here until this was anchored.
-    expect(list).toContain(experienceShownToReaderSql('e'));
-    expect(count).toContain(experienceShownToReaderSql('e'));
+    expect(list).toContain(placeShownSql('e'));
+    expect(count).toContain(placeShownSql('e'));
   });
 
   it('keeps search brackets round the name alternatives', async () => {
@@ -475,7 +475,7 @@ describe('lifecycle visibility across the read paths', () => {
     // curator declared gone is never put back on the map — `offeredLocationSql`
     // carries `el.existence <> 'lost'` beside the withdrawal flag (ADR-0026).
     expect(all).toContain(experienceShownWithGoneSql('e'));
-    expect(all).not.toContain(`AND ${hideLostSql('e')}`);
+    expect(all).not.toContain(`AND ${placeShownSql('e')}`);
   });
 
   it('says how many it is holding back, so the page can offer to show them', async () => {
@@ -487,14 +487,14 @@ describe('lifecycle visibility across the read paths', () => {
     const count = String(mockedQuery.mock.calls[1][0]);
     // Only what the toggle can bring back: a gone place a kind offers.
     expect(count).toContain(
-      `FILTER (WHERE ${placeGoneSql('e')} AND ${experienceOfferedToReaderSql('e')})`);
+      `FILTER (WHERE e.gone AND ${placeOfferedSql('e')})`);
     expect(count).toContain('lost_hidden');
     // A refused row is not something the reader is being offered a look at:
     // revealing the lost would not bring it back (ADR-0024). Same for a
     // pending one: `curation_state` has no toggle here, unlike standing
     // (ADR-0025), so it rides along in both FILTER expressions unconditionally.
     expect(count).toContain(
-      `FILTER (WHERE ${experienceShownToReaderSql('e')} AND ${hideLostSql('e')})`);
+      `FILTER (WHERE ${placeShownSql('e')})`);
   });
 
   it('counts everything as shown once the caller asked for them', async () => {

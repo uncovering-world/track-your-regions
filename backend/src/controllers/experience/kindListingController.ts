@@ -23,7 +23,6 @@ import { logCurationAct } from '../../db/curationLogWriter.js';
 import { MEMBERSHIPS, keptAsFormerSql } from '../../db/membership.js';
 import type { SourceMembership } from '@tyr/shared/lifecycle';
 import type { SourcedDate } from '../../db/placePeriodsWriter.js';
-import { placeGoneUnderLock } from '../../db/placePeriodsWriter.js';
 import { refuseOnMembership, setMembershipListingVerdict } from './membershipWriter.js';
 
 /** A day a curator gives as the end of a listing: a year, or its month, or its day. */
@@ -42,11 +41,10 @@ export const NO_LONGER_LISTED_REASON = 'no longer listed by its source';
 
 export interface KindListingAnswer {
   membershipId: number;
-  membership?: SourceMembership;
-  gone?: boolean;
+  membership: SourceMembership;
   note?: string;
-  /** The membership as the curator was looking at it; `gone` is the place's. */
-  expected: { membership: SourceMembership; gone: boolean; flagged: boolean };
+  /** The membership as the curator was looking at it. */
+  expected: { membership: SourceMembership; flagged: boolean };
   /** With a former on a kind whose list is kept outside the catalogue: the day its listing ended, null where not known. */
   listingEnded?: ListingDay | null;
 }
@@ -60,7 +58,6 @@ interface Refusal {
 interface Answered {
   experienceId: number;
   sourceMembership: SourceMembership;
-  gone: boolean;
 }
 
 /** The verdict on one kind, in one transaction under the place's lock. */
@@ -68,17 +65,8 @@ export async function answerKindListingUnderLock(
   experienceId: number,
   userId: number,
   logRegionId: number | null,
-  { membershipId, membership, gone, note, expected, listingEnded }: KindListingAnswer,
+  { membershipId, membership, note, expected, listingEnded }: KindListingAnswer,
 ): Promise<{ result?: Answered; refusal?: Refusal }> {
-  if (membership === undefined || (gone !== undefined && gone !== expected.gone)) {
-    return {
-      refusal: {
-        status: 409,
-        error: 'Other sources still list this place, so whether it still stands is not asked here — '
-          + 'answer whether it is still of this kind',
-      },
-    };
-  }
   const client = await pool.connect();
   let unusable: Error | undefined;
   try {
@@ -137,9 +125,8 @@ export async function answerKindListingUnderLock(
       details: { takenOutOfKind: takesOut, note: note ?? null },
     });
 
-    const gone = await placeGoneUnderLock(client, locked.lock);
     await client.query('COMMIT');
-    return { result: { experienceId, sourceMembership: membership, gone } };
+    return { result: { experienceId, sourceMembership: membership } };
   } catch (error) {
     unusable = await rollbackQuietly(client);
     throw error;

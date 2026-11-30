@@ -6841,7 +6841,8 @@
                 "part_added",
                 "part_taken_out",
                 "part_put_back",
-                "part_replaced"
+                "part_replaced",
+                "held_period_answered"
               ]
             }
           },
@@ -7005,7 +7006,8 @@
                 "part_added",
                 "part_taken_out",
                 "part_put_back",
-                "part_replaced"
+                "part_replaced",
+                "held_period_answered"
               ]
             }
           },
@@ -14540,7 +14542,7 @@
     "/api/experiences/{id}/state": {
       "post": {
         "operationId": "postExperiencesByIdState",
-        "summary": "Record whether an experience is still listed and still stands, or take a verdict back",
+        "summary": "Record whether an experience is still listed, or take a verdict back",
         "tags": [
           "experiences"
         ],
@@ -14580,6 +14582,174 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ExperienceStateResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/{id}/standing": {
+      "get": {
+        "operationId": "getExperiencesByIdStanding",
+        "summary": "A place's standing periods, whose view they are and the item that source knows it by, for the curate dialog",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceStanding"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "postExperiencesByIdStanding",
+        "summary": "Record whether a place still stands, and when and how it ended, or take that back",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlaceStandingBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExperienceStandingResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/{id}/held-periods": {
+      "post": {
+        "operationId": "postExperiencesByIdHeldPeriods",
+        "summary": "Answer a list of a place's dates a run held back: take the source's, with another day or word, or keep what readers see",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeldPeriodAnswerBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeldPeriodAnswered"
                 }
               }
             }
@@ -23949,7 +24119,8 @@
               "part_added",
               "part_taken_out",
               "part_put_back",
-              "part_replaced"
+              "part_replaced",
+              "held_period_answered"
             ]
           },
           "region_id": {
@@ -24182,7 +24353,8 @@
               "part_added",
               "part_taken_out",
               "part_put_back",
-              "part_replaced"
+              "part_replaced",
+              "held_period_answered"
             ]
           },
           "created_at": {
@@ -28189,6 +28361,26 @@
         },
         "description": "The active sources, in display order."
       },
+      "ExperienceStandingResult": {
+        "type": "object",
+        "properties": {
+          "experienceId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "gone": {
+            "type": "boolean",
+            "description": "Whether it is gone: it has standing periods and none is open (ADR-0217 decision 5). A curator's gone closes them, and taking it back opens the last one again."
+          }
+        },
+        "required": [
+          "experienceId",
+          "gone"
+        ],
+        "additionalProperties": false,
+        "description": "Whether a place stands, as a curator's answer left it."
+      },
       "ExperienceStateResult": {
         "type": "object",
         "properties": {
@@ -28204,19 +28396,14 @@
               "former"
             ],
             "description": "Whether the source still lists it: `former` once it has delisted it."
-          },
-          "gone": {
-            "type": "boolean",
-            "description": "Whether it is gone: it has standing periods and none is open (ADR-0217 decision 5). A curator's *lost* closes them, and taking it back opens the last one again."
           }
         },
         "required": [
           "experienceId",
-          "sourceMembership",
-          "gone"
+          "sourceMembership"
         ],
         "additionalProperties": false,
-        "description": "An object's lifecycle as a curator's verdict left it."
+        "description": "An object's listing as a curator's verdict left it."
       },
       "ExperienceTreasure": {
         "type": "object",
@@ -29930,6 +30117,276 @@
         ],
         "additionalProperties": false,
         "description": "One part of an object whose field a gated run held (ADR-0037), with what the stored row adds. The row's fields are null where no offered row answers to the record."
+      },
+      "HeldPeriod": {
+        "type": "object",
+        "properties": {
+          "recordId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The membership whose source reported the list, answered by id."
+          },
+          "ofMembership": {
+            "type": "boolean",
+            "description": "The membership's own standing in its kind (a museum's closing), or the place's."
+          },
+          "says": {
+            "type": "string",
+            "enum": [
+              "stood",
+              "used",
+              "closed",
+              "held"
+            ],
+            "description": "What the periods say: that the place stood, or was used."
+          },
+          "source": {
+            "type": "string",
+            "description": "The source that reported the list."
+          },
+          "askedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+            "description": "When the run held it back; sent back as `expected.askedAt` with the answer."
+          },
+          "current": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Period"
+            },
+            "description": "What the place holds of it now, in time order: what readers see."
+          },
+          "proposed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Period"
+            },
+            "description": "What the source says, in time order."
+          }
+        },
+        "required": [
+          "recordId",
+          "ofMembership",
+          "says",
+          "source",
+          "askedAt",
+          "current",
+          "proposed"
+        ],
+        "additionalProperties": false,
+        "description": "A list of a place's periods a run held back for a curator (#2649, ADR-0217 decision 3)."
+      },
+      "HeldPeriodAnswerBody": {
+        "type": "object",
+        "properties": {
+          "recordId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647
+          },
+          "ofMembership": {
+            "type": "boolean"
+          },
+          "says": {
+            "type": "string",
+            "enum": [
+              "stood",
+              "used",
+              "closed",
+              "held"
+            ]
+          },
+          "answer": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          },
+          "until": {
+            "description": "With yes: the day it ended instead of the source's; null where not known.",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "month": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 12
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "day": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 31
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ending": {
+            "description": "With yes, on the place's standing: how it ended instead of the source's word; null where not known.",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "destroyed",
+                  "demolished",
+                  "removed",
+                  "collapsed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "from": {
+            "description": "With yes: the day it opened instead of the source's; null where not known.",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "month": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 12
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "day": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 31
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reasonCode": {
+            "type": "string",
+            "enum": [
+              "official-notice",
+              "place-history",
+              "own-website",
+              "other",
+              "never-gone",
+              "rebuilt",
+              "source-page"
+            ],
+            "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A confirmation's reasons with yes, a refusal's with no."
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "regionId": {
+            "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647
+          },
+          "expected": {
+            "type": "object",
+            "properties": {
+              "askedAt": {
+                "type": "string",
+                "allOf": [
+                  {
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                  },
+                  {
+                    "pattern": "^(?:000[2-9]|00[1-9]\\d|0[1-9]\\d{2}|[1-8]\\d{3}|9[0-8]\\d{2}|99[0-8]\\d|999[0-8])-.*(?:Z|[+-](?:(?:0\\d|1[0-3])(?::?[0-5]\\d)?|14(?::?00)?))$"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "askedAt"
+            ]
+          }
+        },
+        "required": [
+          "recordId",
+          "ofMembership",
+          "says",
+          "answer",
+          "reasonCode",
+          "expected"
+        ]
+      },
+      "HeldPeriodAnswered": {
+        "type": "object",
+        "properties": {
+          "experienceId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "gone": {
+            "type": "boolean",
+            "description": "Whether the place is gone once the answer is written."
+          }
+        },
+        "required": [
+          "experienceId",
+          "gone"
+        ],
+        "additionalProperties": false,
+        "description": "A held list answered."
       },
       "HeritageCorrected": {
         "type": "object",
@@ -35212,6 +35669,139 @@
         "additionalProperties": false,
         "description": "An unread work under a row readers already see."
       },
+      "Period": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PeriodDate"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When it began; null where that is not known."
+          },
+          "ended": {
+            "type": "boolean"
+          },
+          "until": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PeriodDate"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When it ended; null on an open period and on one that ended on a day not known."
+          },
+          "ending": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "destroyed",
+                  "demolished",
+                  "removed",
+                  "collapsed",
+                  "closed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How the place stopped standing, on a standing period that ended."
+          }
+        },
+        "required": [
+          "from",
+          "ended",
+          "until",
+          "ending"
+        ],
+        "additionalProperties": false
+      },
+      "PeriodDate": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "A year before the common era is negative."
+          },
+          "month": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "day": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "span": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "decade",
+                  "century",
+                  "millennium"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A decade, century or millennium stated by one of its years."
+          },
+          "circa": {
+            "type": "boolean"
+          },
+          "property": {
+            "description": "The Wikidata property it was read from (`P576`), or null.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "statement": {
+            "description": "The Wikidata statement it was read from, or null.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "year",
+          "month",
+          "day",
+          "span",
+          "circa",
+          "property",
+          "statement"
+        ],
+        "additionalProperties": false
+      },
       "PictureClassResult": {
         "type": "object",
         "properties": {
@@ -36302,6 +36892,164 @@
         "additionalProperties": false,
         "description": "Places found by name."
       },
+      "PlaceStanding": {
+        "type": "object",
+        "properties": {
+          "gone": {
+            "type": "boolean",
+            "description": "Whether the place is gone: it has standing periods and none is open."
+          },
+          "periods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Period"
+            },
+            "description": "Its standing periods for every kind, in time order."
+          },
+          "source": {
+            "description": "The source whose view they are; null where none is held.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "item": {
+            "description": "The Wikidata item that source knows the place by, where its ids are Wikidata's.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "byCurator": {
+            "type": "boolean",
+            "description": "Whether a curator set them, or decided the source's view."
+          }
+        },
+        "required": [
+          "gone",
+          "periods",
+          "source",
+          "item",
+          "byCurator"
+        ],
+        "additionalProperties": false,
+        "description": "A place's standing as the curate dialog shows it (#2649)."
+      },
+      "PlaceStandingBody": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string",
+            "enum": [
+              "gone",
+              "stands"
+            ]
+          },
+          "until": {
+            "description": "With gone: the day it ended, a year before the common era negative; null or absent where it is not known.",
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "month": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 12
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "day": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 31
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ending": {
+            "description": "With gone: how it ended; null or absent where it is not known.",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "destroyed",
+                  "demolished",
+                  "removed",
+                  "collapsed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reasonCode": {
+            "type": "string",
+            "enum": [
+              "missing-from-rule",
+              "other",
+              "never-gone",
+              "rebuilt",
+              "source-page",
+              "place-history",
+              "official-notice"
+            ],
+            "description": "Why the curator acted, kept in the log entry the act writes. Every screen that takes this act asks why. A gone answer's reasons, a correction's on a place already gone, a taken-back one's with stands."
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "regionId": {
+            "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647
+          },
+          "expected": {
+            "type": "object",
+            "properties": {
+              "gone": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "gone"
+            ]
+          }
+        },
+        "required": [
+          "answer",
+          "reasonCode",
+          "expected"
+        ]
+      },
       "PlaceStateBody": {
         "type": "object",
         "properties": {
@@ -36312,22 +37060,9 @@
               "former"
             ]
           },
-          "gone": {
-            "type": "boolean"
-          },
           "note": {
             "type": "string",
             "maxLength": 1000
-          },
-          "reasonCode": {
-            "description": "Why the curator acted, kept in the log entry the act writes. Required with `gone`: a gone answer's reasons with true, a taken-back one's with false.",
-            "type": "string",
-            "enum": [
-              "missing-from-rule",
-              "other",
-              "never-gone",
-              "rebuilt"
-            ]
           },
           "regionId": {
             "description": "The region the curator had open when acting, recorded as where they were working; grants nothing.",
@@ -36345,16 +37080,12 @@
                   "former"
                 ]
               },
-              "gone": {
-                "type": "boolean"
-              },
               "flagged": {
                 "type": "boolean"
               }
             },
             "required": [
               "membership",
-              "gone",
               "flagged"
             ]
           },
@@ -36412,6 +37143,7 @@
           }
         },
         "required": [
+          "membership",
           "expected"
         ]
       },
@@ -37240,6 +37972,7 @@
                     "approximate-points",
                     "approximate-unhinted",
                     "find-sites",
+                    "held-periods",
                     "arrival",
                     "held",
                     "contents"
@@ -37454,7 +38187,8 @@
           "visit-question",
           "approximate-points",
           "approximate-unhinted",
-          "find-sites"
+          "find-sites",
+          "held-periods"
         ],
         "description": "The class of an open question, which a batch answer names a row by."
       },
@@ -39737,7 +40471,8 @@
                     "visit-question",
                     "approximate-points",
                     "approximate-unhinted",
-                    "find-sites"
+                    "find-sites",
+                    "held-periods"
                   ]
                 },
                 "id": {
@@ -40128,6 +40863,13 @@
             },
             "description": "Offered places few witnesses vouch for and Jev reads as nothing to see (#1770)."
           },
+          "heldPeriods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewQueueItem"
+            },
+            "description": "Lists of a place's periods a run held back for a curator, on places readers see (#2649)."
+          },
           "approximatePoints": {
             "type": "array",
             "items": {
@@ -40305,6 +41047,7 @@
           "mergeProposals",
           "pinQuestions",
           "visitQuestions",
+          "heldPeriods",
           "approximatePoints",
           "approximateUnhinted",
           "findSites",
@@ -40395,7 +41138,8 @@
               "visit-question",
               "approximate-points",
               "approximate-unhinted",
-              "find-sites"
+              "find-sites",
+              "held-periods"
             ]
           },
           "membership_id": {
@@ -41011,6 +41755,17 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/VisitQuestion"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "held_period": {
+            "description": "`held-periods` items only (#2649): one card per held list.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HeldPeriod"
               },
               {
                 "type": "null"

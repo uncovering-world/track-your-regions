@@ -6,8 +6,8 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { membershipCrowdedSql, membershipOfferedSql, placeShownSql } from '../../db/membership.js';
-import { experienceOfferedToReaderSql, placedInReaderRegionsSql } from '../../db/readerPredicates.js';
+import { membershipCrowdedSql, membershipOfferedSql, placeOfferedSql, placeShownSql } from '../../db/membership.js';
+import { placedInReaderRegionsSql } from '../../db/readerPredicates.js';
 import { notRejectedInSql } from './experienceRegionQuery.js';
 import { buildRegionTailQueries, regionTailCountsQuery } from './experienceTailQuery.js';
 
@@ -18,7 +18,7 @@ describe('the tail of a crowded city', () => {
   it('reads the region\'s offered places a crowded membership names, as the list places them', () => {
     const { query, countQuery } = tail();
     for (const sql of [query, countQuery, regionTailCountsQuery(true)]) {
-      expect(sql).toContain(experienceOfferedToReaderSql());
+      expect(sql).toContain(placeOfferedSql());
       expect(sql).toContain(placedInReaderRegionsSql('SELECT id FROM scope_regions'));
       expect(sql).toContain(notRejectedInSql('SELECT id FROM scope_regions'));
       // Asked of the place, never joined from its region rows.

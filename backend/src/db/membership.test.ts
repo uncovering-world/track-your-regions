@@ -10,9 +10,9 @@ import {
   admissionPinnedSql,
   iconicPinnedSql,
   membershipAdmittedSql,
+  membershipCandidateSql,
   membershipOfferedSql,
   membershipShownSql,
-  membershipStandsSql,
   membershipVisibleSql,
   placeAdmittedSql,
   placeOfferedSql,
@@ -33,8 +33,8 @@ describe('the membership-level predicates', () => {
 
   it('show a membership only while it stands in its kind, and still offer it (#1719)', () => {
     // Frick Madison's Art Museums membership ended in 2024: out of the kind's lists and counts, its card still open.
-    expect(membershipStandsSql('x')).toBe('x.stands_today');
-    expect(membershipShownSql('x')).toContain(membershipStandsSql('x'));
+    expect(membershipCandidateSql('x')).toBe(`${membershipAdmittedSql('x')} AND x.stands_today`);
+    expect(membershipShownSql('x')).toContain('x.stands_today');
     expect(membershipOfferedSql('x')).not.toContain('stands_today');
   });
 

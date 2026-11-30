@@ -7,7 +7,7 @@
  * The same sentence held for a *refused* row one round longer than it should
  * have: the first fix carried `curation_state` alone while its four siblings
  * carried the refusal predicate too. Hence the predicate is now asserted as the
- * composed whole — `experienceOfferedToReaderSql` — rather than by naming the
+ * composed whole — `placeOfferedSql` — rather than by naming the
  * fragments, which is what let half of it pass review.
  *
  * Asserted on the SQL each handler sends, the way its siblings are: the
@@ -23,8 +23,8 @@ vi.mock('../../db/index.js', () => ({
 }));
 
 import { pool } from '../../db/index.js';
-import { claimablePlaceSql, experienceOfferedToReaderSql } from '../../db/readerPredicates.js';
-import { placeHasKindSql } from '../../db/membership.js';
+import { placeOrPartOfferedSql } from '../../db/readerPredicates.js';
+import { placeHasKindSql, placeOfferedSql } from '../../db/membership.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { userRoutes } from '../../routes/userRoutes.js';
 
@@ -59,7 +59,7 @@ describe('markVisited — #520', () => {
     // shape, pinned where it is spelled (`membership.test.ts`) — not re-derived
     // here from two substrings that two separate EXISTS, one membership
     // admitted and another visible, would satisfy just as well.
-    expect(sql).toContain(experienceOfferedToReaderSql());
+    expect(sql).toContain(placeOfferedSql());
   });
 
   it('404s a row that fails either half, and writes nothing', async () => {
@@ -133,7 +133,7 @@ describe('unmarkVisited', () => {
     const [remove, ids] = calls[2];
     expect(lock).toMatch(/FOR SHARE OF e[\s\S]*FOR UPDATE OF v/);
     expect(lock).not.toMatch(/DELETE FROM/);
-    expect(lock).toContain(claimablePlaceSql());
+    expect(lock).toContain(placeOrPartOfferedSql());
     expect(params).toEqual([5, 281]);
     expect(remove).toMatch(/DELETE FROM user_visited_experiences/);
     expect(ids).toEqual([[3]]);

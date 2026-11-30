@@ -11,14 +11,10 @@
 
 import { canCurateExperienceSql } from '../../middleware/auth.js';
 import {
-  experienceOfferedToReaderSql,
-  experienceShownToReaderSql,
   experienceShownWithGoneSql,
-  hideLostSql,
   lifecycleSelectSql,
   offeredLinkSql,
   offeredLocationSql,
-  placeGoneSql,
   publishedContentSql,
   placedInReaderRegionsSql,
   readerPositionSql,
@@ -27,7 +23,9 @@ import {
 // A region's count is of places (ADR-0046 decision 8, #822): the cards it
 // offers, each once, whatever kinds they belong to.
 import { countedPlacesSql } from './experienceCounts.js';
-import { descriptionAdaptedSql, descriptionSourceSql, placeKindsSql, rowKindJoinSql, rowKindSelectSql } from '../../db/membership.js';
+import {
+  descriptionAdaptedSql, descriptionSourceSql, placeKindsSql, placeOfferedSql, placeShownSql, rowKindJoinSql, rowKindSelectSql,
+} from '../../db/membership.js';
 import { isNewSql, type NewBadgeReaderParam } from './experienceNewBadge.js';
 import { dangerSelectSql } from './experienceDanger.js';
 import { findsOnViewCountSql } from './siteFinds.js';
@@ -189,13 +187,13 @@ export function buildRegionQueries(opts: {
   // refusal's: a region list is a *set*, and the curator relaxation
   // (ADR-0025) stops at the three by-id reads precisely so a curator's set
   // matches a reader's — see `maySeeUnreadExperience`. One question of the
-  // memberships, not two (`experienceOfferedToReaderSql`, #1275): a place is listed where
+  // memberships, not two (`placeOfferedSql`, #1275): a place is listed where
   // one membership is both admitted and passed, which is the kind it is
   // listed under and the pin the map draws — and not crowded out of a crowded
-  // city (`experienceShownToReaderSql`, ADR-0172).
+  // city (`placeShownSql`, ADR-0172).
   const lifecyclePredicate = includeLostRows
     ? experienceShownWithGoneSql()
-    : `${experienceShownToReaderSql()} AND ${hideLostSql()}`;
+    : `${placeShownSql()}`;
   const lifecycleFilter = ` AND ${lifecyclePredicate}`;
   // The same rule as an expression serves the count: one aggregate answers how
   // many the list is showing and another how many it is holding back, so the
@@ -207,9 +205,9 @@ export function buildRegionQueries(opts: {
   // not un-hide one that is also unread, so it must not be counted as
   // something the toggle would reveal. Nor is a place whose opening day is
   // still ahead, or one whose only membership no longer stands in its kind
-  // while the place stands: neither is gone (`placeGoneSql`), and the toggle
+  // while the place stands: neither is gone (`experiences.gone`), and the toggle
   // reveals only what is.
-  const lostHiddenPredicate = `${placeGoneSql()} AND ${experienceOfferedToReaderSql()}`;
+  const lostHiddenPredicate = `e.gone AND ${placeOfferedSql()}`;
   // What puts an object in this region: a point a reader may see, as its row
   // says (#521, ADR-0197) — `readerRegionMembershipSql` says why a row alone
   // is not enough without that mark. It goes on the WHERE of all four

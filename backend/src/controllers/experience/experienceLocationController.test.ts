@@ -33,7 +33,8 @@ vi.mock('../../db/index.js', () => ({
 }));
 
 import { pool } from '../../db/index.js';
-import { claimablePlaceSql, claimableToReaderSql, experienceOfferedToReaderSql, experienceShownToReaderSql, readableByIdSql } from '../../db/readerPredicates.js';
+import { placeOfferedSql, placeShownSql } from '../../db/membership.js';
+import { placeOrPartOfferedSql, claimableToReaderSql, readableByIdSql } from '../../db/readerPredicates.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceReadRoutes } from '../../routes/experienceRoutes.js';
 import { userRoutes } from '../../routes/userRoutes.js';
@@ -267,8 +268,8 @@ describe('reads that show a point', () => {
     // (`db/seed/e2eFixture.ts` is one such writer). An `auto` location under
     // a `pending` experience is reachable by every column on the location
     // row itself, so only this container predicate, from `lifecycleFilter`'s
-    // `experienceShownToReaderSql()`, keeps that pin off the map (#1275).
-    expect(locationRead()).toContain(experienceShownToReaderSql('e'));
+    // `placeShownSql()`, keeps that pin off the map (#1275).
+    expect(locationRead()).toContain(placeShownSql('e'));
   });
 
   it('leaves it out whether or not the region asks for its children', async () => {
@@ -358,7 +359,7 @@ describe('a visit outlives the point', () => {
     // selects at once, so both the container's state and the location's own
     // have to be checked before any of them is written. The container's two
     // questions are asked of one membership together (#822).
-    expect(locationRead()).toContain(experienceOfferedToReaderSql('e'));
+    expect(locationRead()).toContain(placeOfferedSql('e'));
     expect(locationRead()).toMatch(/el\.curation_state <> 'pending'/);
   });
 
@@ -371,7 +372,7 @@ describe('a visit outlives the point', () => {
 
     // Two branches build this query; one being right proves nothing about
     // the other; see the note on the unregioned branch just above.
-    expect(locationRead()).toContain(experienceOfferedToReaderSql('e'));
+    expect(locationRead()).toContain(placeOfferedSql('e'));
     expect(locationRead()).toMatch(/el\.curation_state <> 'pending'/);
   });
 
@@ -388,7 +389,7 @@ describe('a visit outlives the point', () => {
     const [lock] = lockThenDelete();
     expect(lock).toContain(claimableToReaderSql());
     expect(lock).toMatch(/SELECT place\.experience_id FROM place UNION SELECT shown\.experience_id FROM shown/);
-    expect(lock).toContain(claimablePlaceSql());
+    expect(lock).toContain(placeOrPartOfferedSql());
     // Every place and point the delete takes back a visit for is read under a
     // share lock, as every visit write reads what it writes for.
     expect(lock).toMatch(/FOR SHARE OF el\)/);
@@ -538,7 +539,7 @@ describe('the single-mark write and the visited-ids read — #520', () => {
     expect(mockedQuery).toHaveBeenCalledTimes(1);
 
     const [sql] = mockedQuery.mock.calls[0] as [string, unknown[]];
-    expect(sql).toContain(experienceOfferedToReaderSql('e'));
+    expect(sql).toContain(placeOfferedSql('e'));
     expect(sql).toMatch(/el\.curation_state <> 'pending'/);
   });
 
@@ -577,7 +578,7 @@ describe('the single-mark write and the visited-ids read — #520', () => {
     // traveller's own record. Three of them were missing when the gate was
     // added, which is how that disagreement arrived (#520).
     const [sql] = mockedQuery.mock.calls[0] as [string, unknown[]];
-    expect(sql, 'a refused or unread experience keeps its ticks').toContain(experienceOfferedToReaderSql('e'));
+    expect(sql, 'a refused or unread experience keeps its ticks').toContain(placeOfferedSql('e'));
     expect(sql, 'a withdrawn point keeps its tick').toMatch(/el\.missing_since IS NULL/);
     expect(sql, 'an unread point keeps its tick').toMatch(/el\.curation_state <> 'pending'/);
   });
@@ -599,7 +600,7 @@ describe('the single-mark write and the visited-ids read — #520', () => {
     // uses, the numerator uses too. A predicate added to one and forgotten on
     // the other fails here rather than in someone's progress bar.
     for (const fragment of [
-      experienceOfferedToReaderSql('e'),
+      placeOfferedSql('e'),
       'el.missing_since IS NULL',
       "el.curation_state <> 'pending'",
     ]) {
@@ -725,7 +726,7 @@ describe('the by-id reads and a refused row', () => {
     // — coordinates, ordinals, a `totalLocations` — while `/:id` and
     // `/:id/locations` both answered 404. Anchored on the alias, as the
     // query-controller table is.
-    expect(locationRead()).toContain(experienceOfferedToReaderSql('e'));
+    expect(locationRead()).toContain(placeOfferedSql('e'));
     // Inner, and that word is load-bearing: a LEFT JOIN carrying the same
     // predicate parses, runs, and hands back every row — it would only null out
     // columns nothing here selects.
@@ -761,7 +762,7 @@ describe('the by-id reads and a refused row', () => {
     // ADR-0025 widens — a curator viewing their own visited status gets the
     // same denominator as anyone else, unconditionally, on both the container
     // and the point.
-    expect(locationRead()).toContain(experienceOfferedToReaderSql('e'));
+    expect(locationRead()).toContain(placeOfferedSql('e'));
     expect(locationRead()).toMatch(/el\.curation_state <> 'pending'/);
     expect(locationRead()).not.toMatch(/::boolean OR/);
   });

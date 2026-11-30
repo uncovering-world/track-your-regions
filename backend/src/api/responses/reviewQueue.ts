@@ -18,6 +18,8 @@
 import { VIEW_FIELDS } from '../../db/sourceViews.js';
 import { GATE_PASSES } from '../../services/sync/changeSet.js';
 import { z } from 'zod/v4';
+import { PERIOD_SAYS } from '@tyr/shared/lifetime';
+import { Period } from './periods.js';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { WITNESSES } from '../../services/sync/visit/witnesses.js';
 import {
@@ -434,6 +436,23 @@ export const VisitQuestion = z.strictObject({
 }).describe('An offered place few witnesses vouch for and Jev reads as nothing to see (#1770): the suggested answer is to refuse it from the kind.');
 export type VisitQuestion = z.infer<typeof VisitQuestion>;
 
+export const HeldPeriod = z.strictObject({
+  recordId: z.number().int().describe('The membership whose source reported the list, answered by id.'),
+  ofMembership: z.boolean().describe('The membership\'s own standing in its kind (a museum\'s closing), or the place\'s.'),
+  says: z.enum(PERIOD_SAYS).describe('What the periods say: that the place stood, or was used.'),
+  source: z.string().describe('The source that reported the list.'),
+  askedAt: timestamp.describe('When the run held it back; sent back as `expected.askedAt` with the answer.'),
+  current: z.array(Period).describe('What the place holds of it now, in time order: what readers see.'),
+  proposed: z.array(Period).describe('What the source says, in time order.'),
+}).describe("A list of a place's periods a run held back for a curator (#2649, ADR-0217 decision 3).");
+export type HeldPeriod = z.infer<typeof HeldPeriod>;
+
+export const HeldPeriodAnswered = z.strictObject({
+  experienceId: z.number().int(),
+  gone: z.boolean().describe('Whether the place is gone once the answer is written.'),
+}).describe('A held list answered.');
+export type HeldPeriodAnswered = z.infer<typeof HeldPeriodAnswered>;
+
 export const PartOf = z.strictObject({
   id: z.number().int().describe('The whole, which a card opens for curation by it (#2293).'),
   name: z.string(),
@@ -601,6 +620,7 @@ export const ReviewQueueItem = z.strictObject({
   ),
   pin_question: PinQuestion.nullable().optional().describe('`pin-question` items only (#1367).'),
   visit_question: VisitQuestion.nullable().optional().describe('`visit-question` items only (#1770).'),
+  held_period: HeldPeriod.nullable().optional().describe('`held-periods` items only (#2649): one card per held list.'),
   crowding: CardCrowding.nullable().optional().describe(
     'How crowded the city of the membership this card asks about is (#2282), so the card offers the window over'
     + ' its type and says whether it is shadowed without reading the window. Null for a kind with no display rule,'
@@ -679,6 +699,7 @@ export const ReviewQueue = z.strictObject({
   mergeProposals: z.array(ReviewQueueItem).describe('Places with a near place of a similar name nobody has answered (#1249).'),
   pinQuestions: z.array(ReviewQueueItem).describe("Curators' admission pins a run no longer agrees with (#1367)."),
   visitQuestions: z.array(ReviewQueueItem).describe('Offered places few witnesses vouch for and Jev reads as nothing to see (#1770).'),
+  heldPeriods: z.array(ReviewQueueItem).describe("Lists of a place's periods a run held back for a curator, on places readers see (#2649)."),
   approximatePoints: z.array(ReviewQueueItem).describe('Serial sites whose components the World Heritage list placed only roughly (#1853).'),
   approximateUnhinted: z.array(ReviewQueueItem).describe('Serial sites with a component the World Heritage list placed only roughly and nothing says where else it may stand (#1903): kept or placed by hand.'),
   findSites: z.array(ReviewQueueItem).describe('Sites a run proposed finds for, from the finds\' own points, that no curator has answered (#2304).'),

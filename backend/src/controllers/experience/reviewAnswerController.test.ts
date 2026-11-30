@@ -33,6 +33,9 @@ vi.mock('./lifecycleController.js', () => ({
   answerAdmissionUnderLock: vi.fn(), answerStateUnderLock: vi.fn(),
 }));
 vi.mock('./locationStateController.js', () => ({ answerLocationStateUnderLock: vi.fn() }));
+vi.mock('./standingController.js', () => ({
+  answerStandingUnderLock: vi.fn(), getExperienceStanding: vi.fn(), setExperienceStanding: vi.fn(),
+}));
 vi.mock('./componentItemController.js', () => ({
   answerComponentItems: vi.fn(), answerComponentItemsUnderLock: vi.fn(), candidateItems: vi.fn(),
   componentItemsScope: vi.fn(), openCandidates: vi.fn(), readItemContents: vi.fn(),
@@ -54,6 +57,7 @@ import { acceptSourceUnderLock } from './acceptSourceController.js';
 import { declineSourceUnderLock } from './declineSourceController.js';
 import { answerAdmissionUnderLock, answerStateUnderLock } from './lifecycleController.js';
 import { answerLocationStateUnderLock } from './locationStateController.js';
+import { answerStandingUnderLock } from './standingController.js';
 import { missingOpenSql, refusedOpenSql, withdrawnPointOpenSql } from './reviewQueuePredicates.js';
 import { arrivalWaitingSql, contentsWaitingSql, heldWaitingSql } from './waitingCounts.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
@@ -77,6 +81,7 @@ const mockedDeclineSource = declineSourceUnderLock as unknown as Mock;
 const mockedAdmission = answerAdmissionUnderLock as unknown as Mock;
 const mockedState = answerStateUnderLock as unknown as Mock;
 const mockedLocationState = answerLocationStateUnderLock as unknown as Mock;
+const mockedStanding = answerStandingUnderLock as unknown as Mock;
 
 const CURATOR = { id: 7, role: 'curator' as const };
 
@@ -135,6 +140,7 @@ beforeEach(() => {
     result: { published: true, locationsPublished: 1, treasureLinksPublished: 0, treasuresPublished: 0, withdrawalsReleased: 0 },
   });
   mockedState.mockResolvedValue({ result: { experienceId: 5 } });
+  mockedStanding.mockResolvedValue({ result: { experienceId: 5, gone: true } });
   mockedLocationState.mockResolvedValue({ result: { locationId: 1 } });
   poolAnswers();
 });
@@ -293,22 +299,29 @@ describe('the dispatch table', () => {
   it.each([
     ['accept', { membership: 'former' }],
     ['reject', { membership: 'present' }],
-    ['lost', { gone: true }],
   ])('answers a missing row with the verdict "%s" names and the row as the queue showed it', async (answer, verdict) => {
     await answerRoute(postReviewAnswer, req([{ kind: 'missing', id: 5 }], answer), makeRes() as never);
     expect(mockedState).toHaveBeenCalledWith(5, 7, 12, {
-      ...verdict, expected: { membership: 'present', gone: false, flagged: true },
+      ...verdict, expected: { membership: 'present', flagged: true },
     });
+    expect(mockedStanding).not.toHaveBeenCalled();
   });
 
-  it('records a missing place as lost with the batch\'s one reason and words (#863)', async () => {
+  it('records a missing place as lost through its standing, with the batch\'s one reason and words (#863, #2649)', async () => {
     const res = makeRes();
     await answerRoute(postReviewAnswer,
       req([{ kind: 'missing', id: 5 }], 'lost', { reasonCode: 'missing-from-rule', note: 'blown up in 2023' }), res as never);
-    expect(mockedState).toHaveBeenCalledWith(5, 7, 12, {
-      gone: true, reasonCode: 'missing-from-rule', note: 'blown up in 2023',
-      expected: { membership: 'present', gone: false, flagged: true },
+    expect(mockedStanding).toHaveBeenCalledWith(5, 7, 12, {
+      answer: 'gone', reasonCode: 'missing-from-rule', note: 'blown up in 2023', expected: { gone: false },
     });
+    expect(mockedState).not.toHaveBeenCalled();
+  });
+
+  it('refuses a lost answer that gives no reason, before the place is locked', async () => {
+    const res = makeRes();
+    await answerRoute(postReviewAnswer, req([{ kind: 'missing', id: 5 }], 'lost'), res as never);
+    expect(mockedStanding).not.toHaveBeenCalled();
+    expect(res.json.mock.calls[0][0].refused).toHaveLength(1);
   });
 
   it('answers every open point of a withdrawn row, each through the point writer', async () => {

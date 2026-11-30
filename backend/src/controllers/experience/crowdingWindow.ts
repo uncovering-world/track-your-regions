@@ -31,10 +31,10 @@ import type {
 import type { ImageCredit } from '../../api/responses/experiences.js';
 import { pool } from '../../db/index.js';
 import {
-  FAME, KINDS, kindRecordSql, MEMBERSHIPS, membershipAdmittedSql, membershipCrowdedSql, membershipStandsSql,
+  FAME, KINDS, kindRecordSql, MEMBERSHIPS, membershipCandidateSql, membershipCrowdedSql,
   membershipVisibleSql,
 } from '../../db/membership.js';
-import { hasPinSql, hideLostSql } from '../../db/readerPredicates.js';
+import { hasPinSql } from '../../db/readerPredicates.js';
 import { CURATOR_SCOPED_REGIONS_CTE } from '../../middleware/auth.js';
 import { notFound, Refusal } from '../../middleware/errorHandler.js';
 import type {
@@ -101,17 +101,17 @@ export interface AroundAt { kind: string; point: string; radiusKm: string }
 
 /**
  * Every place of the kind within the radius of a point, admitted and standing
- * today, itself and in the kind (`hideLostSql`, `membershipStandsSql`: the
- * candidates `crowding_above()` counts among), over the aliases `m` and `e`, with the scope's prelude bound. A place's
- * circle reads it around the place (`$2`, `centre.point`, `$4`); a review
- * card's count reads it around the card's place (`reviewQueueCrowding.ts`),
+ * in the kind today (`membershipCandidateSql`: the candidates
+ * `crowding_above()` counts among), over the aliases `m` and `e`, with the
+ * scope's prelude bound. A place's circle reads it around the place (`$2`,
+ * `centre.point`, `$4`); a review card's count reads it around the card's place (`reviewQueueCrowding.ts`),
  * so the button's number is the circle's.
  */
 export function aroundSql(isAdmin: boolean, at: AroundAt = { kind: '$2', point: 'centre.point', radiusKm: '$4' }): string {
   return `m.kind_id = ${at.kind}
      AND e.location && crowding_box(${at.point}, ${at.radiusKm})
      AND ST_DWithin(e.location::geography, ${at.point}::geography, ${at.radiusKm} * 1000)
-     AND ${membershipAdmittedSql('m')} AND ${hideLostSql('e')} AND ${membershipStandsSql('m')}
+     AND ${membershipCandidateSql('m')}
      AND ${listedSql(isAdmin)}`;
 }
 
@@ -339,7 +339,7 @@ export async function getCrowdingGroup(
       ${joins}
       ${leaf}
      WHERE m.kind_id = $2 AND m.type IS NOT DISTINCT FROM $3::text AND ${hasPinSql('e')}
-       AND ${membershipAdmittedSql('m')} AND ${hideLostSql('e')} AND ${listedSql(isAdmin)}
+       AND ${membershipCandidateSql('m')} AND ${listedSql(isAdmin)}
        AND ${inRegion}
      ORDER BY f.score DESC NULLS LAST, e.name, m.id
      LIMIT ${GROUP_PLACES_MAX + 1}`,
@@ -403,7 +403,7 @@ export async function getCrowdingPlace(
         JOIN experiences e ON e.id = m.experience_id
         ${joins}
         ${groupLeafSql({ isAdmin: '$3', worldView: '$5', within: false })}
-       WHERE m.id = $2 AND ${membershipAdmittedSql('m')} AND ${hideLostSql('e')} AND ${membershipStandsSql('m')}
+       WHERE m.id = $2 AND ${membershipCandidateSql('m')}
          AND ${listedSql(isAdmin)}`,
     [caller.id, membershipId, isAdmin, kind.crowding_radius_km, query.worldViewId ?? null]),
     // $1 the caller, $2 the kind, $3 the place, $4 the radius, $5 the type, $6 the membership.
@@ -497,8 +497,8 @@ export async function listShadowedArrivals(
       JOIN experiences e ON e.id = m.experience_id
       JOIN ${KINDS} k ON k.id = m.kind_id AND k.crowding_limit IS NOT NULL
       ${groupLeafSql({ isAdmin: '$3', worldView: '$2', within })}
-     WHERE m.curation_state = 'pending' AND ${membershipAdmittedSql('m')} AND e.missing_since IS NULL
-       AND ${hideLostSql('e')} AND ${membershipCrowdedSql('m')}
+     WHERE m.curation_state = 'pending' AND ${membershipCandidateSql('m')} AND e.missing_since IS NULL
+       AND ${membershipCrowdedSql('m')}
        AND ${queueScopeSql(isAdmin, 'm.source_id')} AND ${regionKept}
        AND (leaf.region_id IS NULL OR ${notRejectedInSql('leaf.region_id')})
      GROUP BY leaf.region_id, leaf.region_name, leaf.world_view_id, m.kind_id, k.name, k.display_priority, m.type

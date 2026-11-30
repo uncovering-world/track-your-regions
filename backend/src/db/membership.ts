@@ -22,7 +22,7 @@
  * one membership admitted and another passed is not offered by either alone,
  * which is why `placeOfferedSql` asks both of *one* membership and is what
  * every write that records a reader's claim composes
- * (`experienceOfferedToReaderSql`). #819 then switches each reader to the
+ * (`placeOfferedSql`). #819 then switches each reader to the
  * membership row it means.
  *
  * In `db/` for the reason `db/locks.ts` gives: the sync services ask the same
@@ -185,20 +185,22 @@ export function placeHoldsKindSql(place: string): string {
 }
 
 /**
- * The membership stands today in its kind (ADR-0217 decision 5): its place
- * stands, and the kind's own standing periods say the same. Frick Madison's
- * Art Museums membership ended on 3 March 2024 while the building stands, so
- * it is not among Art Museums today. Derived from `place_periods` into
- * `source_records.stands_today`; a record in a whole always stands, its part
- * answering for itself. `alias` is the membership alias.
+ * A membership the crowding rule counts among (ADR-0172): admitted, and
+ * standing today in its kind (ADR-0217 decision 5) — its place stands, and the
+ * kind's own standing periods say the same, so the place's own standing is not
+ * asked beside it. Frick Madison's Art Museums membership ended on 3 March 2024
+ * while the building stands, so it is not among Art Museums today. Derived
+ * from `place_periods` into `source_records.stands_today`; a record in a whole
+ * always stands, its part answering for itself. The set `crowding_above()` and
+ * `recount_crowding()` read. `alias` is the membership alias.
  *
- * Composed into what a list, the map and a count hold (`membershipShownSql`,
- * `placeShownSql`), and not into `membershipOfferedSql`: a reader's claim
- * about the place, its card and search keep it, as they keep a place
- * crowded out.
+ * What a list, the map and a count hold asks the standing too, through
+ * `membershipShownSql` and `placeShownSql`; `membershipOfferedSql` does not: a
+ * reader's claim about the place, its card and search keep it, as they keep a
+ * place crowded out.
  */
-export function membershipStandsSql(alias = 'm'): string {
-  return `${alias}.stands_today`;
+export function membershipCandidateSql(alias = 'm'): string {
+  return `${membershipAdmittedSql(alias)} AND ${alias}.stands_today`;
 }
 
 /** Both of the above, of the same membership, in a kind. */
@@ -212,8 +214,8 @@ export function membershipOfferedSql(alias = 'm'): string {
  * the shadow (ADR-0180), so it is in the tail of a crowded city (ADR-0172,
  * #2201); a place holding such a work never is (ADR-0173).
  * The schema keeps the answer (`membership_crowding`, recounted by
- * `recount_crowding()` over the candidates `membershipAdmittedSql` and
- * `hideLostSql` name); absent means shown. `alias` is the membership alias.
+ * `recount_crowding()` over the candidates `membershipCandidateSql` names);
+ * absent means shown. `alias` is the membership alias.
  */
 export function membershipCrowdedSql(alias = 'm'): string {
   return `EXISTS (SELECT 1 FROM ${CROWDING} crowded WHERE crowded.membership_id = ${alias}.id)`;
@@ -226,7 +228,7 @@ export function membershipCrowdedSql(alias = 'm'): string {
  * maintainer, 2026-11-01); one whose standing in the kind ended likewise.
  */
 export function membershipShownSql(alias = 'm'): string {
-  return `${membershipOfferedSql(alias)} AND ${membershipStandsSql(alias)} AND NOT ${membershipCrowdedSql(alias)}`;
+  return `${membershipOfferedSql(alias)} AND ${alias}.stands_today AND NOT ${membershipCrowdedSql(alias)}`;
 }
 
 function someMembershipSql(experienceAlias: string, predicate: (alias: string) => string): string {
@@ -246,7 +248,24 @@ export function placeVisibleSql(alias = 'e'): string {
 
 /**
  * Some membership of the place is both admitted and passed — the one predicate
- * a read that offers the place, or records a reader's claim about it, asks.
+ * a read that offers the place, or records a reader's claim about it, asks:
+ * everything that must be true of a place before a reader may claim anything
+ * about it, and the set rule every reader-facing list, count, feed and search
+ * composes (#1275): the region list, the search, the map feed, a traveller's
+ * ticks, the progress denominators and the review queue's guards on a place
+ * readers see.
+ *
+ * One `EXISTS` over the memberships rather than `placeAdmittedSql` and
+ * `placeVisibleSql` joined with `AND`, and the difference is the day a place
+ * has two memberships (#755): one admitted and another passed satisfies each
+ * fragment on its own and offers a place no single kind offers. The Capitoline
+ * Museums, with an Archaeology membership admitted but unread and an Art
+ * Museums one passed but refused, is in no list, on no map and in no kind. A
+ * hand-spelled subset of it is a hole: a writer carrying the unread half alone
+ * answers 200 to a guessed id for a refused row, and writes a visit that
+ * outlives the catalogue's verdict on purpose (ADR-0022). The by-id reads
+ * compose `readableByIdSql`, which serves a curator in scope a place unread or
+ * refused (ADR-0222).
  */
 export function placeOfferedSql(alias = 'e'): string {
   return someMembershipSql(alias, inner => `${membershipAdmittedSql(inner)} AND ${membershipVisibleSql(inner)}`);
@@ -255,12 +274,17 @@ export function placeOfferedSql(alias = 'e'): string {
 /**
  * Some membership of the place is offered, stands in its kind and is not
  * crowded out (`membershipShownSql`): the place is in a region's list, on the
- * map and in the counts. A church crowded out of Rome's places of worship and offered as
- * a tower is shown as a tower. `alias` is the `experiences` alias.
+ * map and in the counts: `placeOfferedSql` less the tail of a crowded city
+ * (ADR-0172, #2201) and less what no longer stands, so a count is of what is
+ * shown and a parent's count stays the sum of its children's. A church crowded
+ * out of Rome's places of worship and offered as a tower is shown as a tower.
+ * Search, the card and a traveller's claims keep `placeOfferedSql`: a
+ * crowded-out place is found and can be marked visited, and is never counted
+ * (the maintainer, 2026-11-01). `alias` is the `experiences` alias.
  */
 export function placeShownSql(alias = 'e'): string {
   return someMembershipSql(alias, inner =>
-    `${membershipAdmittedSql(inner)} AND ${membershipVisibleSql(inner)} AND ${membershipStandsSql(inner)} AND NOT ${membershipCrowdedSql(inner)}`);
+    `${membershipAdmittedSql(inner)} AND ${membershipVisibleSql(inner)} AND ${inner}.stands_today AND NOT ${membershipCrowdedSql(inner)}`);
 }
 
 /**

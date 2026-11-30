@@ -1,6 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
-import { partOfferedSql, placeGoneSql } from '../../db/readerPredicates.js';
+import { partOfferedSql } from '../../db/readerPredicates.js';
 import { writeExperienceLocations, type LocationWriteRun } from '../../services/sync/locationWriter.js';
 import { withdrawnPointOpenSql } from './reviewQueuePredicates.js';
 import { answerLocationStateUnderLock } from './locationStateController.js';
@@ -75,7 +75,7 @@ async function necropolis() {
 
 /** Whether the part is gone: its standing periods say so (ADR-0217 decision 5). */
 async function partGone(partId: number): Promise<boolean> {
-  const { rows } = await pool.query<{ gone: boolean }>(`SELECT ${placeGoneSql('e')} AS gone FROM experiences e WHERE e.id = $1`, [partId]);
+  const { rows } = await pool.query<{ gone: boolean }>(`SELECT e.gone FROM experiences e WHERE e.id = $1`, [partId]);
   return rows[0].gone;
 }
 

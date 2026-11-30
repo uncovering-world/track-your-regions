@@ -13,7 +13,7 @@ import type {
   ApproximatePoint, ChangedField, ComponentItemProposal, CountedWork, AnsweredPoint, HeldPart, MergePair, PartOf,
   PendingPoint, PendingWork,
   PinQuestion, ProposedField, QuietField, RefusedPoint, RefusedWork, ReviewQueueItem, SitePoint, SourceViewField,
-  VisitQuestion, WithdrawnPoint,
+  HeldPeriod, VisitQuestion, WithdrawnPoint,
 } from '../../api/responses/reviewQueue.js';
 import type { ImageCredit } from '../../api/responses/experiences.js';
 import type { CheckValue } from '../../db/schema.generated.js';
@@ -38,7 +38,7 @@ export interface QueueRow {
   kind_type?: string | null;
   missing_since: Date | null;
   source_membership: CheckValue<'experiences', 'source_membership'>;
-  /** Gone: standing periods, none open (`placeGoneSql`). */
+  /** Gone: standing periods, none open (`experiences.gone`). */
   gone: boolean;
   kind: QueueItemKind;
   /** Selected by the four membership cards (#1264). */
@@ -117,6 +117,8 @@ export interface QueueRow {
   pin_question?: PinQuestion | null;
   /** The question of a `visit-question` card (#1770), dated as `pin_question` is. */
   visit_question?: VisitQuestion | null;
+  /** The list of a `held-periods` card (#2649), dated as `pin_question` is. */
+  held_period?: HeldPeriod | null;
 }
 
 /**
@@ -256,5 +258,6 @@ export function queueItemOf(row: QueueRow): ReviewQueueItem {
     merge_pairs: row.merge_pairs,
     pin_question: row.pin_question,
     visit_question: row.visit_question,
+    held_period: row.held_period,
   };
 }

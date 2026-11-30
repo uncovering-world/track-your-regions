@@ -17,11 +17,15 @@
 import { z } from 'zod/v4';
 import {
   ADDITION_REASON_CODES, GONE_REASON_CODES, REFUSAL_REASON_CODES, REGION_REFUSAL_REASON_CODES,
-  SOURCE_ANSWER_REASON_CODES, STANDS_REASON_CODES, type CurationReasonCode,
+  PERIOD_CONFIRM_REASON_CODES, PERIOD_CORRECTION_REASON_CODES, PERIOD_REFUSE_REASON_CODES, SOURCE_ANSWER_REASON_CODES,
+  STANDS_REASON_CODES, type CurationReasonCode,
 } from '@tyr/shared/curationLog';
 import { CHECK_VALUES } from '../db/schema.generated.js';
-import { isValidPlaceDate, latestDayOnEarth, periodOf } from '@tyr/shared/lifetime';
+import {
+  isValidPlaceDate, latestDayOnEarth, MEMBERSHIP_ENDING, PERIOD_SAYS, periodOf, PLACE_ENDINGS, type PlaceEnding,
+} from '@tyr/shared/lifetime';
 import { bodyRowIdSchema } from './rowId.js';
+import { instantSchema } from './instants.js';
 
 const REASON_CODE = 'Why the curator acted, kept in the log entry the act writes.';
 const ALWAYS = `${REASON_CODE} Every screen that takes this act asks why.`;
@@ -156,39 +160,27 @@ export const unassignQuerySchema = z.object({
 });
 
 /**
- * A lifecycle verdict on an object: whether its sources still list it, and
- * whether it is gone. Every answer clears its `missing_since`. `gone` is not a
- * column: a place is gone when it has standing periods and none is open
- * (ADR-0217 decision 5), so `gone: true` closes its standing as the curator's
- * periods, and `gone: false` opens it again (`setPlaceGone`).
- *
- * A verdict that sends `gone` says why, as every hand-made act against a rule
- * does (#863): `gone: true` from a gone answer's reasons, since the rule that
- * reads a place as gone missed it, and `gone: false` from a taken-back one's.
- * A listing verdict alone asks nothing.
+ * A listing verdict on an object: whether its sources still list it. Every
+ * answer clears its `missing_since`. Whether the place still stands is its
+ * own answer (`placeStandingBodySchema`): the two share nothing but the lock.
  */
 export const placeStateBodySchema = z.object({
-  membership: z.enum(CHECK_VALUES.experiences.source_membership).optional(),
-  gone: z.boolean().optional(),
+  membership: z.enum(CHECK_VALUES.experiences.source_membership),
   note: NOTE,
-  reasonCode: z.enum(reasonsOf(GONE_REASON_CODES, STANDS_REASON_CODES)).optional()
-    .describe(`${REASON_CODE} Required with \`gone\`: a gone answer's reasons with true, a taken-back one's with false.`),
   regionId: openRegionSchema,
   /**
-   * The row as the curator was looking at it: both axes and whether it was
+   * The row as the curator was looking at it: its listing and whether it was
    * flagged, compared under the write lock, for the reason the point's
    * verdict compares it.
    */
   expected: z.object({
     membership: z.enum(CHECK_VALUES.experiences.source_membership),
-    gone: z.boolean(),
     flagged: z.boolean(),
   }),
   /**
    * One kind whose source stopped listing the place while another still lists
    * it (#1264): the verdict is that membership's, and `expected` is its own
-   * listing and flag beside whether the place is gone. Absent, the verdict is
-   * the place's.
+   * listing and flag. Absent, the verdict is the place's.
    */
   membershipId: bodyRowIdSchema.optional(),
   /**
@@ -201,21 +193,64 @@ export const placeStateBodySchema = z.object({
     year: z.number().int().min(1).max(9999),
     month: z.number().int().min(1).max(12).nullable(),
     day: z.number().int().min(1).max(31).nullable(),
-  }).refine((d) => isValidPlaceDate({ ...d, span: null, circa: false }, latestDayOnEarth(new Date()).year)
-      && periodOf({ ...d, span: null, circa: false }).first <= periodOf({ ...latestDayOnEarth(new Date()), span: null, circa: false }).first, {
+  }).refine((d) => isPastDay(d), {
       message: 'A listing ends on a day that exists and is not still ahead',
     })
     .nullable().optional()
     .describe('With former on a World Heritage membership: the day its listing ended, or null where it is not known.'),
-}).refine(b => b.membership !== undefined || b.gone !== undefined, {
-  message: 'Pass membership, gone, or both',
 }).refine(b => b.listingEnded === undefined || b.membership === 'former', {
   message: 'A listing ends only with a former verdict',
   path: ['listingEnded'],
-}).refine(b => goneReasonFits(b.gone, b.reasonCode), {
-  message: 'A gone verdict says why from its own reasons, and a listing verdict alone takes none',
-  path: ['reasonCode'],
 });
+
+/** Whether a day a curator gives exists and is not still ahead. */
+function isPastDay(d: { year: number; month: number | null; day: number | null }): boolean {
+  const today = latestDayOnEarth(new Date());
+  const date = { ...d, span: null, circa: false };
+  return isValidPlaceDate(date, today.year) && periodOf(date).first <= periodOf({ ...today, span: null, circa: false }).first;
+}
+
+/**
+ * A curator's word on whether a place still stands (ADR-0217 decision 5,
+ * #2649): `gone` closes its standing on the day the curator gives, or on none,
+ * told how it ended, or not; `stands` opens it again. On a place already gone,
+ * `gone` with another day or word corrects its end (Nelson's Pillar's
+ * 8 March 1966). A year before the common era is negative (the Colossus of
+ * Rhodes, 226 BC).
+ *
+ * Each answer says why from its own reasons (#863): a place recorded as gone
+ * from a gone answer's, its end corrected from a correction's, a gone place
+ * that stands from a taken-back one's. Which fits is read under the lock
+ * against what the curator saw (`expected.gone`).
+ */
+export const placeStandingBodySchema = z.object({
+  answer: z.enum(['gone', 'stands']),
+  until: z.object({
+    year: z.number().int(),
+    month: z.number().int().min(1).max(12).nullable(),
+    day: z.number().int().min(1).max(31).nullable(),
+  }).refine((d) => isPastDay(d), { message: 'A place ends on a day that exists and is not still ahead' })
+    .nullable().optional()
+    .describe('With gone: the day it ended, a year before the common era negative; null or absent where it is not known.'),
+  ending: z.enum(PLACE_ENDINGS.filter((ending) => ending !== MEMBERSHIP_ENDING) as [PlaceEnding, ...PlaceEnding[]])
+    .nullable().optional()
+    .describe('With gone: how it ended; null or absent where it is not known.'),
+  reasonCode: z.enum(reasonsOf(reasonsOf(GONE_REASON_CODES, STANDS_REASON_CODES), PERIOD_CORRECTION_REASON_CODES))
+    .describe(`${ALWAYS} A gone answer's reasons, a correction's on a place already gone, a taken-back one's with stands.`),
+  note: NOTE,
+  regionId: openRegionSchema,
+  /** Whether the place was gone as the curator saw it, compared under the write lock. */
+  expected: z.object({ gone: z.boolean() }),
+}).refine(b => b.answer === 'gone' || (b.until == null && b.ending == null), {
+  message: 'Only a gone answer gives a day or says how it ended',
+  path: ['until'],
+});
+
+/** The reasons a standing answer offers, by the answer and whether the place was gone. */
+export function standingReasons(answer: 'gone' | 'stands', wasGone: boolean): readonly CurationReasonCode[] {
+  if (answer === 'stands') return STANDS_REASON_CODES;
+  return wasGone ? PERIOD_CORRECTION_REASON_CODES : GONE_REASON_CODES;
+}
 
 /** Two surfaces' reasons as one list, each code once, for a body that takes either. */
 export function reasonsOf<A extends readonly CurationReasonCode[], B extends readonly CurationReasonCode[]>(
@@ -224,13 +259,40 @@ export function reasonsOf<A extends readonly CurationReasonCode[], B extends rea
   return [...new Set<A[number] | B[number]>([...a, ...b])];
 }
 
+/** A day a curator gives for a held list, a year before the common era negative. */
+const heldDaySchema = z.object({
+  year: z.number().int(),
+  month: z.number().int().min(1).max(12).nullable(),
+  day: z.number().int().min(1).max(31).nullable(),
+}).refine((d) => isPastDay(d), { message: 'A day that exists and is not still ahead' });
+
 /**
- * Whether a reason fits the gone verdict it rides with: one of the gone
- * answer's reasons with `gone: true`, of the taken-back one's with
- * `gone: false`, and none without `gone`.
+ * A curator's answer to a list of a place's periods a run held back (#2649,
+ * `controllers/experience/heldPeriods.ts`): yes writes the source's list, with
+ * the day it ended, how it ended or the day it opened the curator gave
+ * instead where one is given (null: not known); no keeps what the place holds.
+ * `expected.askedAt` is the day the card says the list was asked, compared
+ * under the lock, so a card drawn before the source said something else
+ * answers nothing.
  */
-export function goneReasonFits(gone: boolean | undefined, reasonCode: string | undefined): boolean {
-  if (gone === undefined) return reasonCode === undefined;
-  const offered: readonly string[] = gone ? GONE_REASON_CODES : STANDS_REASON_CODES;
-  return reasonCode !== undefined && offered.includes(reasonCode);
-}
+export const heldPeriodAnswerBodySchema = z.object({
+  recordId: bodyRowIdSchema,
+  ofMembership: z.boolean(),
+  says: z.enum(PERIOD_SAYS),
+  answer: z.enum(['yes', 'no']),
+  until: heldDaySchema.nullable().optional().describe('With yes: the day it ended instead of the source\'s; null where not known.'),
+  ending: z.enum(PLACE_ENDINGS.filter((ending) => ending !== MEMBERSHIP_ENDING) as [PlaceEnding, ...PlaceEnding[]])
+    .nullable().optional().describe('With yes, on the place\'s standing: how it ended instead of the source\'s word; null where not known.'),
+  from: heldDaySchema.nullable().optional().describe('With yes: the day it opened instead of the source\'s; null where not known.'),
+  reasonCode: z.enum(reasonsOf(PERIOD_CONFIRM_REASON_CODES, PERIOD_REFUSE_REASON_CODES))
+    .describe(`${ALWAYS} A confirmation's reasons with yes, a refusal's with no.`),
+  note: NOTE,
+  regionId: openRegionSchema,
+  expected: z.object({ askedAt: instantSchema }),
+}).refine(b => b.answer === 'yes' || (b.until === undefined && b.ending === undefined && b.from === undefined), {
+  message: 'Only a yes gives a day or says how it ended',
+  path: ['answer'],
+}).refine(b => !b.ofMembership || b.ending === undefined, {
+  message: 'A kind\'s own standing ends by closing, and takes no other word',
+  path: ['ending'],
+});

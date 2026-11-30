@@ -71,7 +71,7 @@ export const SCREEN_TEXT_ALLOWANCE = {
   'src/controllers/experience/curatorRefusalController.ts': { breaches: 2, slice: '#2447' },
   'src/controllers/experience/keepOutController.ts': { breaches: 1, slice: '#2447' },
   'src/controllers/experience/kindAddController.ts': { breaches: 1, slice: '#2447' },
-  'src/controllers/experience/kindListingController.ts': { breaches: 4, slice: '#2447' },
+  'src/controllers/experience/kindListingController.ts': { breaches: 3, slice: '#2447' },
   'src/controllers/experience/lifecycleController.ts': { breaches: 2, slice: '#2447' },
   'src/controllers/experience/locationStateController.ts': { breaches: 1, slice: '#2447' },
   'src/controllers/experience/membershipSeparation.ts': { breaches: 1, slice: '#2447' },

@@ -13,7 +13,6 @@ import { pool } from '../../db/index.js';
 import type { ExperienceKindsRow } from '../../db/schema.generated.js';
 import {
   hideLostSql,
-  experienceOfferedToReaderSql,
   readableByIdSql,
   placeOrPartOfferedSql,
   lifecycleSelectSql,
@@ -401,7 +400,7 @@ export async function searchExperiences(
       -- object whose name happens to match by trigram.
       WHERE (e.name ILIKE $2 OR e.name % $1)
         AND ${hideLostSql()}
-        AND ${experienceOfferedToReaderSql()}
+        AND ${placeOfferedSql()}
       -- A name that contains the query outranks one the trigram index merely
       -- thought similar; name_contains is never null, so DESC puts those
       -- first exactly as the CASE it replaces did.
@@ -487,7 +486,7 @@ export async function getExperienceRegionCounts(
     WHERE r.world_view_id = $1
       AND ${parentRegionId ? 'r.parent_region_id = $2' : 'r.parent_region_id IS NULL'}
       AND rej.id IS NULL
-      AND ${countedMembershipSql('m', 'e')}
+      AND ${countedMembershipSql('m')}
       -- Counted the way the region's own list counts them (#521): a number on
       -- the tree that includes an object placed here by a point nobody may see
       -- sends a reader into a region to find one fewer thing than the tree

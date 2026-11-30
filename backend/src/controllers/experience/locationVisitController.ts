@@ -19,7 +19,7 @@ import { pool, rollbackQuietly } from '../../db/index.js';
 import { placePointsSql, pointNameSql } from '../../db/placePoints.js';
 import type { ExperienceLocationsRow, ExperiencesRow, UserVisitedExperiencesRow } from '../../db/schema.generated.js';
 import {
-  claimablePlaceSql,
+  placeOrPartOfferedSql,
   claimableToReaderSql,
   offeredLocationSql,
   publishedContentSql,
@@ -67,7 +67,7 @@ export async function getVisitedLocationIds(
     JOIN experience_locations el ON el.experience_id = uv.experience_id
     JOIN ${placePointsSql()} pp ON pp.location_id = el.id
     JOIN experiences e ON e.id = pp.place_id
-    WHERE ${claimablePlaceSql()}
+    WHERE ${placeOrPartOfferedSql()}
       AND ${offeredLocationSql('el')} AND ${publishedContentSql('el')}
   `;
 
@@ -326,7 +326,7 @@ export async function unmarkAllLocationsVisited(
     const shown = `${claimablePointsSql('$2', regionId ? '$3' : null)} FOR SHARE OF el`;
     // The place itself, whose card the click is on, only while a reader may
     // be shown it: a stale page never clears a folded or refused place's visit.
-    const place = placeAtWriteSql('$2', 'e.id AS experience_id', claimablePlaceSql());
+    const place = placeAtWriteSql('$2', 'e.id AS experience_id', placeOrPartOfferedSql());
     const places = regionId
       ? 'SELECT shown.experience_id FROM shown'
       : 'SELECT place.experience_id FROM place UNION SELECT shown.experience_id FROM shown';
@@ -405,7 +405,7 @@ export async function getExperienceVisitedStatus(
     -- admission and the gate, as the place's own read asks them (ADR-0024,
     -- ADR-0025, #503). A part of a serial site is asked about as its whole
     -- offers it (ADR-0100).
-    JOIN experiences e ON e.id = pp.place_id AND ${claimablePlaceSql()}
+    JOIN experiences e ON e.id = pp.place_id AND ${placeOrPartOfferedSql()}
     LEFT JOIN ${liveVisitsSql('$2')} uv ON uv.experience_id = el.experience_id
     WHERE pp.place_id = $1
       -- Offered points only, like every other read that shows a place: a
