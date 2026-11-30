@@ -298,7 +298,10 @@ diffs, `dumps/osm/planetCurrent.ts`).
   the page documents the files for programs.
 - *Code:* bot UA, file names worked out by date, not by walking the listings, md5 checked, up to 8
   ranged connections (our own choice).
-- *Complies.*
+- *Complies.* The layer built from these files is read with no call of its own: the runs'
+  proposal pass of closures and seasons (`services/sync/timeProposals.ts`, #2649) reads the
+  `opening_hours` tag from `osm_objects` alone, and the proposal card credits "© OpenStreetMap
+  contributors" beside the value it quotes (ADR-0059).
 
 ## Other services
 

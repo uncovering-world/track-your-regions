@@ -65,6 +65,7 @@ accepted debt, and a fresh checkout of the code inherits none.
 | places | Two places of one object on offer under one reference, within ten metres of each other | invariant |
 | places | An object offered to readers with no place a reader can see | invariant |
 | places | Visits recorded against a place no reader-facing read offers | watch |
+| places | A place closed with no end that nobody has checked for six months | invariant |
 | regions | An object offered to readers that no region holds | invariant |
 | regions | A place the source still offers that no region holds | invariant |
 | regions | A place whose outline lies away from its point | invariant |
@@ -553,6 +554,14 @@ one the writers leave alone: an admission a curator pinned by overriding the
 refusal, since naming that row every run would be the rule arguing back. The
 remedy is a live run of the source, which refuses the row with the reason and
 puts it in front of a curator.
+
+**A closure with no end** (`closure-with-no-end-unchecked`, `closureAssertions.ts`, #2649) lists
+every closure of a place that has begun, has no end, and was confirmed by a curator more than six
+months ago (`OPEN_CLOSURE_RECHECK`). A closure with an end stops showing the day after it, read at
+the read (`docs/tech/experiences.md` § A place's closures and seasons); one with none reads
+"Closed for now" on every list until a curator ends it, and a museum closed for renovation reopens
+without anyone telling the catalogue. The remedy is the curate dialog's Closures and seasons: end
+it, or give it the end the place now announces.
 
 **The two membership rules** (`place-without-membership`,
 `membership-source-disagrees-with-row`) state what every reader rests on since

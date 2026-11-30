@@ -449,6 +449,87 @@ A list written onto the place is filed on the run's change set beside its other 
 the place held and the list written, so an object whose only write is a period reads as updated;
 a preview files the same without writing.
 
+### A place's closures and seasons (#2649, [ADR-0217](../decisions/0217-time-in-the-catalogue-is-held-as-periods-and-the-catalogue-is-read-as-of-a-date.md) decisions 9 and 13)
+
+A closure is a period of the place that says `closed` (`kind_id` null: the place is closed in
+whatever kind it sits in), with its reason in `what` from a closed list (`CLOSURE_REASONS`,
+`@tyr/shared/lifetime`: renovation, repair, safety, other) and the proposal it was confirmed from
+(`proposal_id`). A season is a row of `place_seasons`: the months of every year the place can be
+visited, from one to another and wrapping over the new year where they do, and whether they shift
+from year to year (`shifts`). Neither is written by a run. A source proposes them, and only a
+curator's yes writes one (decision 13): both are claims about the place on the day a traveller
+goes, and an `opening_hours` tag is a mapper's word, not a fact a run may publish.
+
+**The proposal pass** (`services/sync/timeProposals.ts`, `osm/openingHours.ts`). After every run
+of any source, the orchestrator reads the `opening_hours` of the OpenStreetMap objects in the
+local layer (`osm_objects`, no outside call) that carry an item of a place the source offers, and
+proposes what three shapes say. The items are the place's in the registry (`place_identifiers`
+that claim it, ADR-0143 decision 2, a curator's word included), which every membership feeds, so
+two sources that offer one place read the same objects and neither takes back the other's
+proposal, and one church of a serial site tagged `off` says nothing of the whole site.
+
+| `opening_hours` | proposes | example |
+|---|---|---|
+| `off` or `closed`, whole, with or without a comment | a closure with no end | the Pergamon Museum's `off`; the Royal Museums of Fine Arts of Belgium's `off "Not open to the public"` |
+| a dated range `off` whose end is not past | a closure with both ends | Turku Cathedral's `2026 Feb 09 - 2028 Dec 02 off` |
+| whole months `off` that leave one run open | a season | Verla's `Oct-Apr: off`, May to September; the Sanssouci Picture Gallery's `Nov 01-Apr 30 off`, May to October |
+
+Anything else proposes nothing: a timetable, a holiday, free words, a range already over (the
+Catacomb of Callixtus' `2025 Jan 15-2025 Feb 12 off`), part months (the Verona Arena's
+`Jan 07-Mar 20 off`), and a closing rule a later rule of opening hours may open again, since a later
+rule overrides an earlier one (`Jan-Mar off; Feb 15-Feb 28 Mo-Su 10:00-12:00`, or
+`Oct-Apr off; Mo-Fr 10:00-18:00, Sa off`; Verla's timetable comes before its months off). Each proposal is a row of `experience_time_proposals`, written by
+`db/timeProposalWriter.ts` alone, with its provenance (ADR-0059): the object (`osm_ref`), the value
+read, the object's name and description or the value's comment, the layer's date and the run. A
+proposal is keyed by its place, what it proposes and its fingerprint, the object and its value: a
+refused fingerprint is never proposed again, and another value of the tag is another proposal. An
+open proposal whose object no longer says it is taken back (withdrawn), and only where the layer is
+current (`layerVouches`), so a stale layer takes nothing back. The pass returns at once where no
+layer is in place; a dry run only counts. The run's message says what it proposed and took back,
+and a failure of the pass is said there and leaves the run as it ended. Wikivoyage is not read,
+and neither are Wikidata's P3027/P3028 (open and closed periods): 11 offered places carry them,
+every one with opening hours by season, and every window covers the whole year, which is no season.
+
+**The proposal card** (`timeProposals.ts`, `TimeProposalCard`, queue kind `time-proposals`). Each
+open proposal on a place readers see is a question on the review page, in the scope of the place's
+offered memberships (`timeProposalsKeysSql`), last in the queue's order. *Is the Pergamon Museum
+closed?* quotes OpenStreetMap's value and note with the object's name, links the object, credits
+OpenStreetMap, and asks
+why and until when from pop-up lists: closed until then, closed with no end known, or not closed.
+*Is Verla open only from May to September?* asks yes, other months, or not seasonal, with whether
+the months shift. `POST /api/experiences/:id/time-proposals` answers one proposal under the
+place's lock; a proposal no longer open is a 409. A yes to a closure writes it as the curator's
+(`writeClosure`), with the end OpenStreetMap stated or the curator's, refusing an end already
+past; a yes to a season replaces the place's season (`writeSeason`); a no marks the proposal
+refused. Each answer gives its reason from its own list (`CLOSURE_CONFIRM_REASON_CODES`,
+`SEASON_CONFIRM_REASON_CODES`, `TIME_PROPOSAL_REFUSE_REASON_CODES`) and is logged as
+`time_proposal_answered`. A batch answer is refused: the end and the months are read off each card.
+
+**The curate dialog's Closures and seasons** (`closuresController.ts`, `ClosuresSection`, mock
+C7). `GET /api/experiences/:id/closures` lists the place's closures and seasons, each with where it
+was read, who confirmed it and when, and whether a closure is in force or has not begun ("Closed
+from March 2027 until June 2027", which readers see from its first day). `POST /:id/closures` ends a
+closure (reopened or another reason: its end becomes yesterday; never closed: it is taken off, the
+one end a closure not begun takes) or corrects its reason and end, keeping the stated day where the
+curator leaves the year and month as they were; `POST /:id/seasons` corrects a season's months or removes it. Each is
+logged (`closure_changed`, `season_changed`) with its reason.
+
+**The marks** (`closureMarks.ts`, `OpeningMarks`, mock V3). A closure in force reads "Closed until
+2027" on the Pergamon Museum, "Closed until December 2028" on Turku Cathedral, "Closed for now"
+where no end is known, in the warning colour with its reason on hover and the row's name greyed;
+a season reads "Open from May to September", or "Usually open from …" where the months shift. A
+closure is in force from its first day (or always, with none) to its last day, read at the read
+(`closureInForceSql`, against `current_day_index()`), so an expired closure stops showing with no
+write. A closure never hides a place and never changes a count. The region read, the tail and the
+place's card read the marks in two statements of their own over the page's ids (`marksOf`,
+`marksOfPlace`), so the list's own statement is untouched; a place with neither carries no field
+on a list's row and null on its card.
+
+**A closure with no end is checked again.** One with an end stops showing on its own; one with
+none stays until a curator ends it. Catalogue Checks' `closure-with-no-end-unchecked` lists every
+closure with no end that has begun (its first day, where it states one, is not after today) and
+that a curator confirmed more than six months ago.
+
 ### Location model
 
 An experience can have zero, one, or many locations. Location-bound experiences (museums, monuments) have physical coordinates; non-location-bound ones (books, films) are tied to regions conceptually. Multi-location experiences (UNESCO serial nominations) have independently trackable child locations.
