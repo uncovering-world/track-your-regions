@@ -130,7 +130,7 @@ describe('orchestrateSync changeset recording', () => {
     expect(recorded[0]).toMatchObject({
       changeType: 'filtered',
       experienceId: null,
-      error: 'UNESCO sends this site with no point and no component',
+      error: 'no-coordinate',
     });
     expect(vi.mocked(missingDetectionSkipReason)).toHaveBeenCalledWith(expect.objectContaining({ errors: 0 }));
   });

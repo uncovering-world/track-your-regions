@@ -1026,8 +1026,8 @@ export const item = (out: CollectedArchaeology, qid: string): CollectedArchaeolo
   const found = out.items.find((i) => i.qid === qid);
   return found && found.type === 'museum' ? found : undefined;
 };
-export const reason = (out: CollectedArchaeology, qid: string) =>
-  out.filtered.find((f) => f.externalId === qid)?.reason;
+export const whyOf = (out: CollectedArchaeology, qid: string) =>
+  out.filtered.find((f) => f.externalId === qid)?.why;
 
 /**
  * The site kind's share of the place gather, asked for this kind alone, as the

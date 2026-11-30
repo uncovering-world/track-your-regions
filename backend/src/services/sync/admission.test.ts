@@ -16,6 +16,7 @@ vi.mock('../../db/index.js', () => {
   return { pool: { query }, inTransaction: vi.fn((work: (client: unknown) => unknown) => work({ query })) };
 });
 
+import { ADMITTED_CODES, why } from '@tyr/shared/admission';
 import { pool } from '../../db/index.js';
 import {
   admissionPinnedSql,
@@ -115,22 +116,23 @@ describe('markRefused', () => {
     expect(mockedQuery).not.toHaveBeenCalled();
   });
 
-  it('writes the rule\'s own reason against each external id', async () => {
+  it('writes the rule\'s code and figures against each external id', async () => {
     await markRefused(2, [
-      { externalId: 'Q6373', reason: 'not an art museum — archaeology' },
-      { externalId: 'Q313746', reason: 'not a museum class — a stretch of wall' },
+      { externalId: 'Q6373', why: why('painting-share', { paintings: 0, sculptures: 5 }) },
+      { externalId: 'Q313746', why: why('not-a-museum-class') },
     ], false, 900);
 
-    expect(lastSql()).toContain("SET admission = 'refused', admission_reason = v.reason");
+    expect(lastSql()).toContain("SET admission = 'refused', admission_code = v.code, admission_evidence = v.evidence");
     expect(lastParams()).toEqual([
       2,
       ['Q6373', 'Q313746'],
-      ['not an art museum — archaeology', 'not a museum class — a stretch of wall'],
+      ['painting-share', 'not-a-museum-class'],
+      ['{"paintings":0,"sculptures":5}', '{}'],
     ]);
   });
 
   it('skips a row whose admission a curator pinned', async () => {
-    await markRefused(2, [{ externalId: 'Q6373', reason: 'why' }], false, 900);
+    await markRefused(2, [{ externalId: 'Q6373', why: why('no-class') }], false, 900);
 
     // The membership's pin, through the one spelling of it (db/membership.ts):
     // the writers and the checks that read it cannot drift apart.
@@ -138,7 +140,7 @@ describe('markRefused', () => {
   });
 
   it('never refuses a curator-created row', async () => {
-    await markRefused(2, [{ externalId: 'Q6373', reason: 'why' }], false, 900);
+    await markRefused(2, [{ externalId: 'Q6373', why: why('no-class') }], false, 900);
 
     expect(lastSql()).toContain('e.is_manual = FALSE');
   });
@@ -153,7 +155,7 @@ describe('markRefused', () => {
       ],
     });
     const rows = await markRefused(5, [
-      { externalId: 'Q1046328', reason: 'below the bars' }, { externalId: 'Q215918', reason: 'in use today' },
+      { externalId: 'Q1046328', why: why('below-world-bars', { editions: 24 }) }, { externalId: 'Q215918', why: why('in-use-today') },
     ], false, 1055);
 
     expect(rows.map((row) => row.name)).toEqual(['Aqua Claudia', 'Dome of the Rock']);
@@ -173,7 +175,7 @@ describe('markRefused', () => {
   it('writes nothing in a dry run, but reports what it would have written', async () => {
     mockedQuery.mockResolvedValue({ rows: [{ id: 7, external_id: 'Q6373', name: 'British Museum' }] });
 
-    const rows = await markRefused(2, [{ externalId: 'Q6373', reason: 'why' }], true, 900);
+    const rows = await markRefused(2, [{ externalId: 'Q6373', why: why('no-class') }], true, 900);
 
     expect(lastSql()).toContain('SELECT');
     expect(lastSql()).not.toContain('UPDATE');
@@ -188,10 +190,12 @@ describe('restoreAdmission', () => {
     expect(mockedQuery).not.toHaveBeenCalled();
   });
 
-  it('clears the reason along with the refusal', async () => {
+  it('drops a refusal\'s code with the refusal, and keeps why the run let it in', async () => {
     await restoreAdmission(2, ['Q19675'], false);
 
-    expect(lastSql()).toContain("SET admission = 'admitted', admission_reason = NULL");
+    expect(lastSql()).toContain("SET admission = 'admitted'");
+    expect(lastSql()).toContain('admission_code = CASE WHEN m.admission_code = ANY($3::text[]) THEN m.admission_code END');
+    expect(lastParams()).toEqual([2, ['Q19675'], [...ADMITTED_CODES]]);
   });
 
   it('only reaches rows that are actually refused', async () => {
@@ -222,13 +226,13 @@ describe('markNotAdmitted', () => {
   it('refuses to run against an empty admitted set', async () => {
     // `external_id <> ALL('{}')` is true of every row, so this would refuse the
     // whole source. The guard says so too; this is the second lock.
-    await markNotAdmitted(2, [], 'reason', false, 900);
+    await markNotAdmitted(2, [], why('not-in-run'), false, 900);
 
     expect(mockedQuery).not.toHaveBeenCalled();
   });
 
   it('only touches rows the source still admits', async () => {
-    await markNotAdmitted(2, ['Q19675'], 'nothing placed here', false, 900);
+    await markNotAdmitted(2, ['Q19675'], why('not-in-run'), false, 900);
 
     // Scoped to `admitted`, so a row refused by name earlier in the same run
     // keeps its specific reason instead of this generic one.
@@ -237,29 +241,29 @@ describe('markNotAdmitted', () => {
   });
 
   it('never sweeps a curator-created row out of the source', async () => {
-    await markNotAdmitted(2, ['Q19675'], 'reason', false, 900);
+    await markNotAdmitted(2, ['Q19675'], why('not-in-run'), false, 900);
 
     expect(lastSql()).toContain('e.is_manual = FALSE');
   });
 
-  it('records the generic reason it was given', async () => {
-    await markNotAdmitted(2, ['Q19675'], 'nothing placed here', false, 900);
+  it('records the code it was given', async () => {
+    await markNotAdmitted(2, ['Q19675'], why('not-in-run'), false, 900);
 
-    expect(lastParams()).toEqual([2, ['Q19675'], 'nothing placed here']);
+    expect(lastParams()).toEqual([2, ['Q19675'], 'not-in-run', '{}']);
   });
 
   it('leaves a tier the run did not read as it is (#2178)', async () => {
     // The surroundings tier switched off, or a run on the live service: its admitted rows are not refused.
-    await markNotAdmitted(4, ['Q12512'], 'reason', false, 900, 'surroundings');
+    await markNotAdmitted(4, ['Q12512'], why('not-in-run'), false, 900, 'surroundings');
     expect(lastSql()).toContain("m.tier IS DISTINCT FROM 'surroundings'");
-    expect(lastParams()).toEqual([4, ['Q12512'], 'reason']);
+    expect(lastParams()).toEqual([4, ['Q12512'], 'not-in-run', '{}']);
     // And sweeps every admitted row otherwise.
-    await markNotAdmitted(4, ['Q12512'], 'reason', false, 900);
+    await markNotAdmitted(4, ['Q12512'], why('not-in-run'), false, 900);
     expect(lastSql()).not.toContain("<> 'surroundings'");
   });
 
   it('writes nothing in a dry run', async () => {
-    await markNotAdmitted(2, ['Q19675'], 'reason', true, 900);
+    await markNotAdmitted(2, ['Q19675'], why('not-in-run'), true, 900);
 
     expect(lastSql()).toContain('SELECT');
     expect(lastSql()).not.toContain('UPDATE');

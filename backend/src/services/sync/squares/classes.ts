@@ -9,7 +9,8 @@
  */
 
 import type { PoolRoot } from '../places/gather.js';
-import type { PlaceKindDeclaration } from '../places/declaredKind.js';
+import { why } from '@tyr/shared/admission';
+import { notThis, type PlaceKindDeclaration } from '../places/declaredKind.js';
 import { typeValues, type PlaceTypeOf } from '@tyr/shared/placeTypes';
 
 /**
@@ -71,16 +72,16 @@ const TYPE_ROOTS: Readonly<Record<SquareType, readonly string[]>> = {
  * agora, the ancient Greek public space, and Archaeology's to offer (#2136).
  */
 const OTHER_KINDS: PlaceKindDeclaration<SquareType>['others'] = {
-  worship: { root: 'Q1370598', reason: 'a place of worship, not a square' },
-  palace: { root: 'Q16560', reason: 'a palace, not a square' },
-  bridge: { root: 'Q12280', reason: 'a bridge, not a street' },
-  archaeologicalSite: { root: 'Q839954', reason: 'an archaeological site, not a square' },
-  agora: { root: 'Q187909', reason: 'an ancient agora: an archaeological site, not a square' },
+  worship: notThis('Q1370598', 'place of worship'),
+  palace: notThis('Q16560', 'palace'),
+  bridge: notThis('Q12280', 'bridge'),
+  archaeologicalSite: notThis('Q839954', 'archaeological site'),
+  agora: notThis('Q187909', 'ancient agora'),
   // A bullring is a plaza de toros to Wikidata.
-  bullring: { root: 'Q1193438', reason: 'a bullring, not a square' },
-  railwayLine: { root: 'Q728937', reason: 'a railway line, not a street' },
-  motorway: { root: 'Q46622', reason: 'a motorway, not a street a visitor walks' },
-  river: { root: 'Q4022', reason: 'a river, not a street' },
+  bullring: notThis('Q1193438', 'bullring'),
+  railwayLine: notThis('Q728937', 'railway line'),
+  motorway: notThis('Q46622', 'motorway'),
+  river: notThis('Q4022', 'river'),
 };
 
 /**
@@ -116,7 +117,7 @@ export const SQUARES_DECLARATION: PlaceKindDeclaration<SquareType> = {
   place: { roots: Object.values(TYPE_ROOTS).flat(), classes: [THOROUGHFARE, DESCENT] },
   typeClasses: Object.fromEntries(Object.entries(TYPE_ROOTS).map(([type, roots]) => [type, { roots }])),
   others: OTHER_KINDS,
-  noClass: { reason: 'no square or street class' },
+  noClass: { why: why('no-class') },
   trees: { canal: { roots: [CANAL_ROOT] } },
-  exceptions: [{ refuse: 'untyped', when: 'canal', reason: 'a canal, not a street' }],
+  exceptions: [{ refuse: 'untyped', when: 'canal', why: why('not-this-kind', { class: CANAL_ROOT, label: 'canal' }) }],
 };

@@ -33,11 +33,12 @@
  * asked about, through the run's own doors.
  */
 
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import type { PoolEntity } from '../publicArt/queries.js';
 import type { SubjectRunner } from '../publicArt/subjects.js';
 import type { SparqlFn } from '../wikidataQueries.js';
 import type { KindShare } from '../places/gather.js';
-import { surroundingsArrivals, type SurroundingsKind, type SurroundingsRuleVerdict } from '../places/surroundingsTier.js';
+import { surroundingsArrivals, withRulesWhy, type SurroundingsKind, type SurroundingsRuleVerdict } from '../places/surroundingsTier.js';
 import { SURROUNDINGS_CUT, type SurroundingsCut } from '../places/surroundingsCut.js';
 import type { SurroundingsPool } from '../places/surroundingsPool.js';
 import type { WorldMemory } from '../places/worldBars.js';
@@ -47,7 +48,7 @@ import { namedRuinsNear, type NamedRuin, type NamedRuins, type PlaceAt } from '.
 import { OSM_KEEP_WKT, type ArchaeologyTrees } from './classes.js';
 import type { SiteRefusalGroup } from './siteTest.js';
 import {
-  ARCHAEOLOGY_SITE_KIND, collectFacts, emptyFacts, judgeSite, listingOpensTheDoors, placementOf, RETYPED_REASON, siteCandidateOf,
+  ARCHAEOLOGY_SITE_KIND, collectFacts, emptyFacts, judgeSite, listingOpensTheDoors, placementOf, RETYPED_WHY, siteCandidateOf,
   type JudgedSite, type OsmReader, type SiteCandidate, type SiteReading, type SiteRefusal,
 } from './sites.js';
 
@@ -107,26 +108,24 @@ export interface SurroundingsSites {
 }
 
 /** A survivor's answer: the row to write, or the refusal with its group. */
-type Decided = { pass: true; judged: JudgedSite; namedRuin?: NamedRuin } | { pass: false; reason: string; group: SiteRefusalGroup };
+type Decided = { pass: true; judged: JudgedSite; namedRuin?: NamedRuin } | { pass: false; why: AdmissionWhy; group: SiteRefusalGroup };
 
-/** Why a surroundings-tier site the map does not show is refused (ADR-0179). */
-export const UNMAPPED_REASON = 'no OpenStreetMap object carrying its item maps a ruin or a dig there: '
-  + 'a site the surroundings tier admits is one the map shows (ADR-0179)';
+/** Why a surroundings-tier site the map does not show is refused: no object carrying its item maps a ruin or a dig there (ADR-0179). */
+export const UNMAPPED_WHY: AdmissionWhy = why('no-ruin', { objects: 0, mapped: false });
 
-/** What the card says of a site the map shows only by a ruin under its name (ADR-0188). */
-export function namedRuinNote(ruin: NamedRuin): string {
-  return `OpenStreetMap maps no object carrying its item, and maps ${ruin.name} (${ruin.ref}) nearby under its name (ADR-0188).`;
+/** What the card says of a site the map shows only by a ruin under its name (ADR-0188): the ruin and its element. */
+export function namedRuinWhy(ruin: NamedRuin): AdmissionWhy {
+  return why('osm-site', { namedRuin: ruin.name, element: ruin.ref });
 }
 
-/** Why a listed surroundings-tier site with a part the kind holds is refused (ADR-0185). */
-export function heldPartReason(part: string): string {
-  return `the World Heritage listing of a place whose part ${part} Archaeology holds: no ruin on the map is its own, `
-    + 'and the listing beside its part is the same visit twice (ADR-0185)';
+/** Why a listed surroundings-tier site with a part the kind holds is refused: the listing beside its part is the same visit twice (ADR-0185). */
+export function heldPartWhy(part: string, partLabel: string): AdmissionWhy {
+  return why('held-part', { part, partLabel });
 }
 
-/** Why a surroundings-tier site that is part of a place the kind holds is refused (ADR-0179). */
-export function partOfReason(whole: string): string {
-  return `part of ${whole} (P361), which Archaeology holds: in the surroundings tier a part is the whole's visit, not a place of its own (ADR-0179)`;
+/** Why a surroundings-tier site that is part of a place the kind holds is refused: a part is the whole's visit (ADR-0179). */
+export function partOfWhy(whole: string, wholeLabel: string): AdmissionWhy {
+  return why('part-of-a-whole', { whole, wholeLabel });
 }
 
 /** A survivor as judged: the rule's verdict and the map, and whether the World Heritage List inscribes it. */
@@ -177,8 +176,7 @@ function listedForTheMap({ judged, listed }: Judged): boolean {
 
 /** A place by its name and item where the run knows the name, by its item otherwise. */
 function named(qid: string, nameOf: (qid: string) => string | undefined): string {
-  const name = nameOf(qid);
-  return name ? `${name} (${qid})` : qid;
+  return nameOf(qid) ?? qid;
 }
 
 /** Whether a survivor is one the map does not show by its item (ADR-0179). */
@@ -196,9 +194,9 @@ function unmappedRefusal(one: Judged, nameOf: (qid: string) => string | undefine
   if (!ARCHAEOLOGY_SURROUNDINGS_REGISTER.mapped.value || !unmappedByItem(one)) return null;
   if (!listedForTheMap(one)) {
     // With no layer to read a named ruin, a held site keeps the standing the map gave it when last read.
-    return one.namedRuin || one.namedRuinUnread ? null : { pass: false, reason: UNMAPPED_REASON, group: 'surroundings' };
+    return one.namedRuin || one.namedRuinUnread ? null : { pass: false, why: UNMAPPED_WHY, group: 'surroundings' };
   }
-  return heldPart ? { pass: false, reason: heldPartReason(named(heldPart, nameOf)), group: 'surroundings' } : null;
+  return heldPart ? { pass: false, why: heldPartWhy(heldPart, named(heldPart, nameOf)), group: 'surroundings' } : null;
 }
 
 /** One survivor's answer: the rule's, then where it stands, the two conditions of ADR-0179 and the listing's of ADR-0185. */
@@ -206,12 +204,12 @@ function decideOne(
   one: Judged, whole: string | undefined, nameOf: (qid: string) => string | undefined, heldPart?: string,
 ): Decided {
   const { verdict } = one.judged;
-  if (!verdict.pass) return 'out' in verdict ? { pass: false, reason: RETYPED_REASON, group: 'class-or-name' } : verdict;
+  if (!verdict.pass) return 'out' in verdict ? { pass: false, why: RETYPED_WHY, group: 'class-or-name' } : verdict;
   const at = placementOf(one.entity);
-  if ('reason' in at) return { pass: false, reason: at.reason, group: 'placeless' };
+  if ('why' in at) return { pass: false, why: at.why, group: 'placeless' };
   const unmapped = unmappedRefusal(one, nameOf, heldPart);
   if (unmapped) return unmapped;
-  if (whole) return { pass: false, reason: partOfReason(named(whole, nameOf)), group: 'surroundings' };
+  if (whole) return { pass: false, why: partOfWhy(whole, named(whole, nameOf)), group: 'surroundings' };
   return { pass: true, judged: one.judged, ...(one.namedRuin && unmappedByItem(one) ? { namedRuin: one.namedRuin } : {}) };
 }
 
@@ -288,18 +286,18 @@ export async function collectSurroundingsSites(input: SurroundingsSitesInput): P
     },
     verdict: (entity): SurroundingsRuleVerdict => {
       const answer = decided.get(entity.qid);
-      if (!answer) return { pass: false, reason: RETYPED_REASON };
-      return answer.pass ? { pass: true, type: 'site' } : { pass: false, reason: answer.reason };
+      if (!answer) return { pass: false, why: RETYPED_WHY };
+      return answer.pass ? { pass: true, type: 'site' } : { pass: false, why: answer.why };
     },
     logPrefix: LOG_PREFIX,
   };
   const arrivals = await surroundingsArrivals(
     input.run, input.sparql, surroundings, input.trees, input.admitted,
-    (entity, classes, _verdict, note) => {
+    (entity, classes, _verdict, why) => {
       const answer = decided.get(entity.qid);
       if (!answer?.pass || !answer.judged.verdict.pass) throw new Error(`A surroundings-tier site the rule did not pass reached the writer: ${entity.qid}`);
-      const shown = answer.namedRuin ? `${note} ${namedRuinNote(answer.namedRuin)}` : note;
-      return siteCandidateOf(entity, answer.judged.verdict, { classes, objects: answer.judged.objects, readAt: input.read.readAt, note: shown });
+      const shown = answer.namedRuin ? withRulesWhy(why, namedRuinWhy(answer.namedRuin)) : why;
+      return siteCandidateOf(entity, answer.judged.verdict, { classes, objects: answer.judged.objects, readAt: input.read.readAt, why: shown });
     },
     input.pool, input.held, input.cut ?? SURROUNDINGS_CUT, input.memory,
   );

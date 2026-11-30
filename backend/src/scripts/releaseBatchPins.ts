@@ -98,7 +98,9 @@ async function answer(pin: BatchPin, keep: boolean, curatorId: number): Promise<
       await client.query('COMMIT');
       return;
     }
-    if (!keep) await releaseAdmissionPin(client, locked.lock, pin.membershipId, { admitted: false, reason: pin.reason });
+    // The batch's log rows hold the rule's sentence, not its code (#2650): the
+    // refusal is released with none, and the next run of its source writes it.
+    if (!keep) await releaseAdmissionPin(client, locked.lock, pin.membershipId, { admitted: false, why: null });
     // The membership named, as the kept-out list reads a refusal's note by it.
     await logCurationAct(client, {
       experienceId: pin.placeId, curatorId, action: keep ? 'admission_overridden' : 'admission_pin_released',

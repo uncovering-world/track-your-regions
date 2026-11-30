@@ -1,5 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { questionPins } from './admissionStep.js';
 import { writePinQuestions } from './pinQuestion.js';
 import type { SyncServiceConfig } from './syncContract.js';
@@ -18,7 +19,15 @@ import type { SyncProgress } from './types.js';
 
 const GARDNER = 9520;
 const QID = 'Q9520001';
-const ANSWERED = 'its famous works cannot be seen — The Storm on the Sea of Galilee (whereabouts unknown)';
+const ANSWERED = why('works-unseen', { works: ['The Storm on the Sea of Galilee'], unseen: ['whereabouts unknown'] });
+/** A reason other than the one the curator answered, so the run asks about the pin again. */
+const MUSEUM_SITE = why('site-not-venue', { classes: ['museum'] });
+
+/** Sets the view the pin answered, as a curator's earlier answer left it. */
+const pinAnswered = (answered: AdmissionWhy) => pool.query(
+  'UPDATE source_records SET admission_pin_code = $2, admission_pin_evidence = $3 WHERE experience_id = $1',
+  [GARDNER, answered.code, JSON.stringify(answered.evidence)],
+);
 
 let sourceId = 0;
 let syncLogId = 0;
@@ -43,9 +52,9 @@ beforeEach(async () => {
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curated_fields,
-       admission_pin_verdict, admission_pin_reason)
-     SELECT $1, s.kind_id, s.id, $2, 'admitted', '["admission"]', 'refused', $3 FROM experience_sources s WHERE s.id = $4`,
-    [GARDNER, QID, ANSWERED, sourceId],
+       admission_pin_verdict, admission_pin_code, admission_pin_evidence)
+     SELECT $1, s.kind_id, s.id, $2, 'admitted', '["admission"]', 'refused', $3, $5 FROM experience_sources s WHERE s.id = $4`,
+    [GARDNER, QID, ANSWERED.code, sourceId, JSON.stringify(ANSWERED.evidence)],
   );
 });
 
@@ -55,7 +64,7 @@ afterAll(async () => {
 });
 
 const config = { sourceId: 0, recomputesMembership: true, logPrefix: '[fixture]' } as unknown as SyncServiceConfig<unknown>;
-const run = (refusals: { externalId: string; reason: string }[], admitted: string[]) => questionPins(
+const run = (refusals: { externalId: string; why: AdmissionWhy }[], admitted: string[]) => questionPins(
   { ...config, sourceId },
   { logId: syncLogId, dryRun: false } as SyncProgress,
   refusals, admitted, { swept: false, skipReason: null },
@@ -63,10 +72,14 @@ const run = (refusals: { externalId: string; reason: string }[], admitted: strin
 
 async function membership() {
   return (await pool.query<{
-    admission: string; admission_question_verdict: string | null; admission_question_reason: string | null;
+    admission: string; admission_question_verdict: string | null; admission_question_why: AdmissionWhy | null;
     admission_questioned_at: Date | null; admission_question_sync_log_id: number | null;
   }>(
-    `SELECT admission, admission_question_verdict, admission_question_reason, admission_questioned_at,
+    `SELECT admission, admission_question_verdict,
+            CASE WHEN admission_question_code IS NOT NULL
+                 THEN jsonb_build_object('code', admission_question_code, 'evidence', admission_question_evidence) END
+              AS admission_question_why,
+            admission_questioned_at,
             admission_question_sync_log_id
        FROM source_records WHERE experience_id = $1`,
     [GARDNER],
@@ -75,71 +88,56 @@ async function membership() {
 
 describe("a run's question about a curator's admission pin (#1367)", () => {
   it('asks when the rule refuses the put-back for another reason, and leaves the admission alone', async () => {
-    await run([{ externalId: QID, reason: 'site, not a venue: museum' }], []);
+    await run([{ externalId: QID, why: MUSEUM_SITE }], []);
 
     expect(await membership()).toMatchObject({
       admission: 'admitted', admission_question_verdict: 'refused',
-      admission_question_reason: 'site, not a venue: museum', admission_question_sync_log_id: syncLogId,
+      admission_question_why: MUSEUM_SITE, admission_question_sync_log_id: syncLogId,
     });
   });
 
   it('keeps the date a question was first asked while runs ask the same', async () => {
-    await run([{ externalId: QID, reason: 'site, not a venue: museum' }], []);
+    await run([{ externalId: QID, why: MUSEUM_SITE }], []);
     const first = (await membership()).admission_questioned_at;
-    await run([{ externalId: QID, reason: 'site, not a venue: museum' }], []);
+    await run([{ externalId: QID, why: MUSEUM_SITE }], []);
 
     expect((await membership()).admission_questioned_at).toEqual(first);
   });
 
   it('asks nothing while the rule refuses for the reason the pin answered, a count aside', async () => {
-    await run([{ externalId: QID, reason: ANSWERED }], []);
+    await run([{ externalId: QID, why: ANSWERED }], []);
     expect((await membership()).admission_question_verdict).toBeNull();
 
-    await pool.query(
-      `UPDATE source_records SET admission_pin_reason = $2 WHERE experience_id = $1`,
-      [GARDNER, "17 sitelinks: below the world tier's line (22 to enter, 18 to stay)"],
-    );
-    await run([{ externalId: QID, reason: "19 sitelinks: below the world tier's line (22 to enter, 18 to stay)" }], []);
+    // The Warsaw Uprising Monument's pin, answered at 17 Wikipedia editions; the run reads 19.
+    await pinAnswered(why('below-line', { sitelinks: 17 }));
+    await run([{ externalId: QID, why: why('below-line', { sitelinks: 19 }) }], []);
     expect((await membership()).admission_question_verdict).toBeNull();
   });
 
-  it("asks nothing when only the rule's word for the measure changed (#1589)", async () => {
-    // The Warsaw Uprising Monument's pin, answered before #1240 renamed the measure.
-    await pool.query(
-      `UPDATE source_records SET admission_pin_reason = $2 WHERE experience_id = $1`,
-      [GARDNER, "17 sitelinks: below the world tier's line (22 to enter, 18 to stay)"],
-    );
-    await run([{ externalId: QID, reason: "16 Wikipedia editions: below the world tier's line (22 to enter, 18 to stay)" }], []);
-
-    expect((await membership()).admission_question_verdict).toBeNull();
-  });
-
-  it("asks nothing when only the rule's bars or a signal read as last read changed (#2430)", async () => {
-    // Aqua Claudia's pin and the reason run 18:38 on 10 Nov gave, the bars' list grown and the readers as last read.
-    await pool.query(
-      `UPDATE source_records SET admission_pin_reason = $2 WHERE experience_id = $1`,
-      [GARDNER, "24 Wikipedia editions and 46,234 readers a year, no guide uses it and Atlas Obscura does not list it: under the world tier's bars (34 Wikipedia editions, 150,543 readers a year, or 25,421 where a guide uses it or Atlas Obscura lists it; a place held stays at 0.8 of any)"],
-    );
-    await run([{ externalId: QID, reason: "24 Wikipedia editions and 45,185 readers a year, no guide uses it and Atlas Obscura does not list it: under the world tier's bars (34 Wikipedia editions, 147,764 readers a year, or 24,931 where a guide uses it, Atlas Obscura lists it or the World Heritage List inscribes it; a place held stays at 0.8 of any)".replace('45,185 readers a year', '45,185 readers a year as last read') }], []);
+  it("asks nothing when only a count or a signal read as last read changed (#2430)", async () => {
+    // Aqua Claudia's pin, and the figures run 18:38 on 10 Nov read, the readers as last read.
+    const signals = { guide: false, atlas: false, heritage: false };
+    await pinAnswered(why('below-world-bars', { editions: 24, readers: 46234, ...signals }));
+    await run([{ externalId: QID, why: why('below-world-bars', { editions: 24, readers: 45185, readersAsLastRead: true, ...signals }) }], []);
 
     expect((await membership()).admission_question_verdict).toBeNull();
   });
 
   it('closes the question once the rule admits what the curator put back', async () => {
-    await run([{ externalId: QID, reason: 'site, not a venue: museum' }], []);
+    await run([{ externalId: QID, why: MUSEUM_SITE }], []);
     await run([], [QID]);
 
     expect(await membership()).toMatchObject({ admission_question_verdict: null, admission_questioned_at: null });
   });
 
   it('keeps the date while the question stands and only a count in it ticks', async () => {
-    await run([{ externalId: QID, reason: 'not an art museum — painting-share: 0 painting(s) vs 2 sculptural work(s)' }], []);
+    await run([{ externalId: QID, why: why('painting-share', { paintings: 0, sculptures: 2 }) }], []);
     const first = (await membership()).admission_questioned_at;
-    await run([{ externalId: QID, reason: 'not an art museum — painting-share: 0 painting(s) vs 3 sculptural work(s)' }], []);
+    await run([{ externalId: QID, why: why('painting-share', { paintings: 0, sculptures: 3 }) }], []);
 
     expect(await membership()).toMatchObject({
       admission_questioned_at: first,
-      admission_question_reason: 'not an art museum — painting-share: 0 painting(s) vs 3 sculptural work(s)',
+      admission_question_why: why('painting-share', { paintings: 0, sculptures: 3 }),
     });
   });
 
@@ -148,20 +146,17 @@ describe("a run's question about a curator's admission pin (#1367)", () => {
       'SELECT id FROM source_records WHERE experience_id = $1', [GARDNER],
     )).rows[0].id;
     // The curator kept the pin over another reason in between: the view the run read is not the pin's any more.
-    await pool.query(
-      "UPDATE source_records SET admission_pin_reason = 'site, not a venue: museum' WHERE id = $1",
-      [membershipId],
-    );
+    await pinAnswered(MUSEUM_SITE);
     await writePinQuestions([{
-      membershipId, verdict: 'refused', reason: 'site, not a venue: museum',
-      read: { answer: 'admitted', answeredVerdict: 'refused', answeredReason: ANSWERED },
+      membershipId, verdict: 'refused', why: MUSEUM_SITE,
+      read: { answer: 'admitted', answeredVerdict: 'refused', answeredWhy: ANSWERED, question: null },
     }], [], syncLogId, false);
 
     expect((await membership()).admission_question_verdict).toBeNull();
   });
 
   it('keeps a question the run said nothing about this time', async () => {
-    await run([{ externalId: QID, reason: 'site, not a venue: museum' }], []);
+    await run([{ externalId: QID, why: MUSEUM_SITE }], []);
     await run([], []);
 
     expect((await membership()).admission_question_verdict).toBe('refused');
@@ -169,37 +164,37 @@ describe("a run's question about a curator's admission pin (#1367)", () => {
 
   it('asks nothing about a row whose pin was handed back while the run ran', async () => {
     await pool.query("UPDATE source_records SET curated_fields = '[]' WHERE experience_id = $1", [GARDNER]);
-    await run([{ externalId: QID, reason: 'site, not a venue: museum' }], []);
+    await run([{ externalId: QID, why: MUSEUM_SITE }], []);
 
     expect((await membership()).admission_question_verdict).toBeNull();
   });
 });
 
 describe("a run started to ask again about the source's pins (#1370)", () => {
-  const runWith = async (refusals: { externalId: string; reason: string }[], admitted: string[], askAll: boolean) => {
+  const runWith = async (refusals: { externalId: string; why: AdmissionWhy }[], admitted: string[], askAll: boolean) => {
     const progress = { logId: syncLogId, dryRun: false } as SyncProgress;
     await questionPins({ ...config, sourceId }, progress, refusals, admitted, { swept: false, skipReason: null }, [], askAll);
     return progress.pins;
   };
 
   it('asks about a pin it disagrees with in the very words the curator answered', async () => {
-    expect(await runWith([{ externalId: QID, reason: ANSWERED }], [], true)).toEqual({ asked: 1, agreed: 0, standing: 0 });
+    expect(await runWith([{ externalId: QID, why: ANSWERED }], [], true)).toEqual({ asked: 1, agreed: 0, standing: 0 });
     expect(await membership()).toMatchObject({
-      admission: 'admitted', admission_question_verdict: 'refused', admission_question_reason: ANSWERED,
+      admission: 'admitted', admission_question_verdict: 'refused', admission_question_why: ANSWERED,
     });
   });
 
   it('leaves such a pin standing on an ordinary run, and counts it', async () => {
-    expect(await runWith([{ externalId: QID, reason: ANSWERED }], [], false)).toEqual({ asked: 0, agreed: 0, standing: 1 });
+    expect(await runWith([{ externalId: QID, why: ANSWERED }], [], false)).toEqual({ asked: 0, agreed: 0, standing: 1 });
     expect((await membership()).admission_question_verdict).toBeNull();
   });
 
   it('keeps the question it raised through the ordinary runs after it, until a curator answers', async () => {
-    await runWith([{ externalId: QID, reason: ANSWERED }], [], true);
+    await runWith([{ externalId: QID, why: ANSWERED }], [], true);
     const raised = await membership();
-    expect(await runWith([{ externalId: QID, reason: ANSWERED }], [], false)).toEqual({ asked: 1, agreed: 0, standing: 0 });
+    expect(await runWith([{ externalId: QID, why: ANSWERED }], [], false)).toEqual({ asked: 1, agreed: 0, standing: 0 });
     expect(await membership()).toMatchObject({
-      admission_question_verdict: 'refused', admission_question_reason: ANSWERED, admission_questioned_at: raised.admission_questioned_at,
+      admission_question_verdict: 'refused', admission_question_why: ANSWERED, admission_questioned_at: raised.admission_questioned_at,
     });
     // Once the rule comes round to the curator, the question closes as any does.
     expect(await runWith([], [QID], false)).toEqual({ asked: 0, agreed: 1, standing: 0 });
@@ -208,9 +203,9 @@ describe("a run started to ask again about the source's pins (#1370)", () => {
 
   it('closes a question an ordinary run raised once a run says the answered words again', async () => {
     // Reason A answered; a run refuses for B and asks; the next refuses for A again.
-    await runWith([{ externalId: QID, reason: 'site, not a venue: museum' }], [], false);
-    expect((await membership()).admission_question_reason).toBe('site, not a venue: museum');
-    expect(await runWith([{ externalId: QID, reason: ANSWERED }], [], false)).toEqual({ asked: 0, agreed: 0, standing: 1 });
+    await runWith([{ externalId: QID, why: MUSEUM_SITE }], [], false);
+    expect((await membership()).admission_question_why).toEqual(MUSEUM_SITE);
+    expect(await runWith([{ externalId: QID, why: ANSWERED }], [], false)).toEqual({ asked: 0, agreed: 0, standing: 1 });
     expect((await membership()).admission_question_verdict).toBeNull();
   });
 

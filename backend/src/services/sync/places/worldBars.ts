@@ -14,6 +14,7 @@
  * candidates; what is read and decided is here, once.
  */
 
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import type { SparqlFn } from '../wikidataQueries.js';
 import { chunk } from '../wikidataQueries.js';
 import { readershipYear, readWorks, type ReadershipYear } from '../../dumps/readership/workReadership.js';
@@ -120,7 +121,10 @@ export type WorldBar = 'editions' | 'readers' | 'guided';
  * Where a candidate stands: in by a bar (or kept where a held place's bar cannot
  * be read this run, with the note why), out, or fallen with the reason.
  */
-export type WorldStanding = { by: WorldBar; kept?: undefined } | { kept: string; by?: undefined } | 'out' | { fell: string };
+export type WorldStanding = { by: WorldBar; kept?: undefined } | { kept: WorldUnread; by?: undefined } | 'out' | { fell: AdmissionWhy };
+
+/** What a run could not read, so that a held place is kept as last read: the pool of its bars, a year of readers, or the guides' usage. */
+export type WorldUnread = 'pool' | 'readers' | 'guides';
 
 const fmt = (n: number) => Math.round(n).toLocaleString('en');
 
@@ -185,7 +189,7 @@ function clears(c: WorldCandidate, read: WorldRead, bars: WorldBars, share: numb
 export function worldStanding(
   c: WorldCandidate, read: WorldRead, bars: WorldBars | null, held: boolean, frame: WorldFrame = WORLD_FRAME,
 ): WorldStanding {
-  if (!bars) return held ? { kept: 'no pool was read to set the bars this run' } : 'out';
+  if (!bars) return held ? { kept: 'pool' } : 'out';
   const enters = clears(c, read, bars, 1);
   if (enters) return { by: enters };
   if (!held) return 'out';
@@ -193,11 +197,11 @@ export function worldStanding(
   if (stays) return { by: stays };
   const { readers, guide, atlas } = signalsOf(c, read);
   // Unknown readers, or no readers' bar to hold them to: never a fall.
-  if (readers === null || bars.readers === null) return { kept: 'no year of readers is read' };
+  if (readers === null || bars.readers === null) return { kept: 'readers' };
   if (guide === null && !atlas && bars.guidedReaders !== null && readers >= frame.stayShare * bars.guidedReaders) {
-    return { kept: 'no Wikivoyage usage is built to read whether a guide uses it' };
+    return { kept: 'guides' };
   }
-  return { fell: belowWorldBars(c, read, bars, frame) };
+  return { fell: belowWorldBars(c, read) };
 }
 
 /** Whether a candidate reaches a bar to enter: a rule's refusal of one that does is news, of one that does not, not. */
@@ -205,7 +209,7 @@ export function reachesABar(c: WorldCandidate, read: WorldRead, bars: WorldBars 
   return bars !== null && clears(c, read, bars, 1) !== null;
 }
 
-/** The bars in words, for a reason and the run's log. */
+/** The bars in words, for the run's log. */
 export function barsInWords(bars: WorldBars, readsListings = false): string {
   const marks = readsListings ? 'a guide uses it, Atlas Obscura lists it or the World Heritage List inscribes it'
     : 'a guide uses it or Atlas Obscura lists it';
@@ -214,34 +218,24 @@ export function barsInWords(bars: WorldBars, readsListings = false): string {
   return `${bars.editions} Wikipedia editions, ${readers}`;
 }
 
-/** A World Heritage listing as a mark, in a reason's and a note's words (ADR-0185). */
-const WORLD_HERITAGE_MARK = 'the World Heritage List inscribes it';
-
-/** The refusal of a held place under every stay bar, with its signals and the bars named. */
-export function belowWorldBars(c: WorldCandidate, read: WorldRead, bars: WorldBars, frame: WorldFrame = WORLD_FRAME): string {
-  const { readers, marked, guide, atlas } = signalsOf(c, read);
-  let read_ = 'no year of readers read';
-  if (readers !== null) read_ = `${fmt(readers)} readers a year${read.readers === null ? ' as last read' : ''}`;
-  let marks = 'no guide uses it and Atlas Obscura does not list it';
-  if (marked) marks = guide ? 'a Wikivoyage guide uses it' : (atlas && 'Atlas Obscura lists it') || WORLD_HERITAGE_MARK;
-  if (read.guided === null && guide !== null) marks += ' (the guides as last read)';
-  return `${c.editions} Wikipedia editions and ${read_}, ${marks}: under the world tier's bars `
-    + `(${barsInWords(bars, read.listed !== undefined)}; a place held stays at ${frame.stayShare} of any)`;
-}
-
-/** The curator's note on a place in by the third bar alone: the guide's mark, the readers, the bar. */
-export function guidedBarNote(c: WorldCandidate, read: WorldRead, bars: WorldBars): string {
+/** The refusal of a held place under every stay bar, with its signals; the bars are the run's, read off its record (#2650). */
+export function belowWorldBars(c: WorldCandidate, read: WorldRead): AdmissionWhy {
   const { readers, guide, atlas, listed } = signalsOf(c, read);
-  const marks = [
-    ...(guide ? ['a Wikivoyage guide uses it'] : []), ...(atlas ? ['Atlas Obscura lists it'] : []), ...(listed ? [WORLD_HERITAGE_MARK] : []),
-  ].join(' and ');
-  return `In the world tier by a guide's mark (${c.editions} Wikipedia editions, ${fmt(readers ?? 0)} readers a year): `
-    + `${marks}, over the bar of ${fmt(bars.guidedReaders ?? 0)} for a marked place. Can a visitor see it there now?`;
+  return why('below-world-bars', {
+    editions: c.editions, readers, readersAsLastRead: readers !== null && read.readers === null,
+    guide: guide === true, atlas, heritage: listed, guidesAsLastRead: read.guided === null && guide !== null,
+  });
 }
 
-/** The note on a held place kept because the run could not read what would decide it. */
-export function keptNote(c: WorldCandidate, because: string): string {
-  return `Kept in the world tier (${c.editions} Wikipedia editions): ${because}`;
+/** The note on a place in by the third bar alone: the marks that admitted it, and its figures. */
+export function guidedBarNote(c: WorldCandidate, read: WorldRead): AdmissionWhy {
+  const { readers, guide, atlas, listed } = signalsOf(c, read);
+  return why('admitted-by-a-mark', { editions: c.editions, readers: readers ?? 0, guide: guide === true, atlas, heritage: listed });
+}
+
+/** The note on a held place kept because the run could not read what would decide it: `unread` names what. */
+export function keptNote(c: WorldCandidate, unread: WorldUnread): AdmissionWhy {
+  return why('kept-as-last-read', { editions: c.editions, unread });
 }
 
 /**

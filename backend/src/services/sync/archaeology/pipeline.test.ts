@@ -12,6 +12,8 @@
  * rows are real and which are the fixture's own.
  */
 
+import { why } from '@tyr/shared/admission';
+import { whyLine } from '../whyLine.js';
 import { describe, it, expect, vi } from 'vitest';
 import {
   collectArchaeology,
@@ -21,7 +23,7 @@ import {
   answer,
   collect,
   item,
-  reason,
+  whyOf,
   LINE,
   SHOWN,
   categoryDoor,
@@ -54,7 +56,7 @@ describe('collectArchaeology', () => {
       sitelinks: 169,
       nature: 'archaeological',
       natureWhy: 'class: archaeological museum',
-      admissionNote: null,
+      admissionWhy: null,
     });
     // Admitted for what it is: nothing it holds had to say so, and this
     // fixture's Louvre holds no find at all.
@@ -85,7 +87,7 @@ describe('collectArchaeology', () => {
       classes: [MUSEUM],
       nature: 'archaeological',
       natureWhy: 'category: Archaeological museums in Tunisia',
-      admissionNote: null,
+      admissionWhy: null,
       lat: 36.80944,
       lon: 10.13444,
     });
@@ -109,7 +111,7 @@ describe('collectArchaeology', () => {
     // And the door it was sent to is in this same run, so what the museum rule
     // said about it is not what a curator is shown: the site door admits it and
     // the refusal goes with the row. The site half of this is asserted below.
-    expect(reason(out, 'Q43332')).toBeUndefined();
+    expect(whyOf(out, 'Q43332')).toBeUndefined();
     // And a find that names the dig as where it stands does not excuse it. The
     // venue graph holds every entity a work's `P276` points at, refused venues
     // included, so "the graph knows it" is not one of the roads a museum comes
@@ -134,7 +136,7 @@ describe('collectArchaeology', () => {
     expect(item(out, 'Q272777')).toBeUndefined();
     const villa = out.items.find((i) => i.qid === 'Q272777');
     expect(villa?.type).toBe('site');
-    expect(reason(out, 'Q272777')).toBeUndefined();
+    expect(whyOf(out, 'Q272777')).toBeUndefined();
     // And it arrives with what OSM drew around it: way/152327656, the measured
     // object, carrying two ruin signals and the outline. A row the museum door
     // refused, admitted by the map rather than by its class alone, with an
@@ -158,7 +160,7 @@ describe('collectArchaeology', () => {
     const out = await collect(world());
 
     expect(item(out, 'Q3485394')).toBeUndefined();
-    expect(reason(out, 'Q3485394')).toBeUndefined();
+    expect(whyOf(out, 'Q3485394')).toBeUndefined();
   });
 
   it('does not judge a member Wikidata answers about without an English article', async () => {
@@ -169,7 +171,7 @@ describe('collectArchaeology', () => {
     const out = await collect(world());
 
     expect(item(out, 'Q1109031')).toBeUndefined();
-    expect(reason(out, 'Q1109031')).toBeUndefined();
+    expect(whyOf(out, 'Q1109031')).toBeUndefined();
   });
 
   it('leaves a member below the place line out, and says nothing about it', async () => {
@@ -181,7 +183,7 @@ describe('collectArchaeology', () => {
     // world has not heard enough of is out, and naming it would bury the
     // refusals a curator reads under every museum in sixty countries.
     expect(item(out, 'Q196982')).toBeUndefined();
-    expect(reason(out, 'Q196982')).toBeUndefined();
+    expect(whyOf(out, 'Q196982')).toBeUndefined();
   });
 
   it('asks Wikidata about the members no pool of this run already carries', async () => {
@@ -317,8 +319,10 @@ describe('collectArchaeology', () => {
       natureWhy: 'category: Egyptological collections in Russia',
       sitelinks: 86,
     });
-    expect(hermitage?.admissionNote).toContain('an antiquities department');
-    expect(hermitage?.admissionNote).toContain('is the exposition substantially archaeology?');
+    expect(hermitage?.admissionWhy).toEqual({
+      code: 'antiquities-department',
+      evidence: { artMuseum: null, why: 'category: Egyptological collections in Russia' },
+    });
     // Held is admitted: it arrives with the find it holds, for the curator to
     // read beside the question.
     expect(treasuresOf(out, 'Q132783')).toEqual(['Q2513086']);
@@ -347,8 +351,10 @@ describe('collectArchaeology', () => {
     const out = await collect(world());
 
     expect(item(out, 'Q51252')).toBeUndefined();
-    expect(reason(out, 'Q51252'))
-      .toBe('not an archaeology museum by category or class (1 famous find held, shown by another kind)');
+    expect(whyOf(out, 'Q51252')).toEqual({
+      code: 'not-archaeology-museum',
+      evidence: { held: 1 },
+    });
   });
 
   it('holds the Uffizi for its find when no card shows the find (ADR-0103)', async () => {
@@ -356,10 +362,10 @@ describe('collectArchaeology', () => {
 
     expect(item(out, 'Q51252')).toMatchObject({
       nature: 'find',
-      admissionNote: expect.stringContaining('no other kind shows; take it for that find?'),
+      admissionWhy: expect.objectContaining({ code: 'held-work', evidence: expect.objectContaining({ item: 'Q774967', finds: 1 }) }),
     });
     expect(item(out, 'Q51252')?.admittedFor).toEqual({ qid: 'Q774967', label: "Venus de' Medici" });
-    expect(reason(out, 'Q51252')).toBeUndefined();
+    expect(whyOf(out, 'Q51252')).toBeUndefined();
   });
 
   it('names no row the rules never ran on', async () => {
@@ -407,10 +413,19 @@ describe('collectArchaeology', () => {
     // under the name a traveller is looking for.
     expect(treasuresOf(out, 'Q182955')).toEqual(['Q465762']);
     expect(item(out, 'Q182955')?.nature).toBe('department');
-    expect(item(out, 'Q182955')?.admissionNote).toContain('an antiquities department');
+    expect(item(out, 'Q182955')?.admissionWhy).toEqual({
+      code: 'antiquities-department',
+      evidence: { artMuseum: null, why: 'category: Museums of ancient Greece' },
+    });
     expect(item(out, 'Q1439912')).toBeUndefined();
-    expect(reason(out, 'Q1439912')).toContain('folded into Vatican Museums');
-    expect(reason(out, 'Q1439912')).toContain('86 m away');
+    expect(whyOf(out, 'Q1439912')).toEqual({
+      code: 'folded-into',
+      evidence: { into: 'Q182955', intoLabel: 'Vatican Museums', metres: 86, why: 'door' },
+    });
+    expect(whyOf(out, 'Q1439912')).toEqual({
+      code: 'folded-into',
+      evidence: { into: 'Q182955', intoLabel: 'Vatican Museums', metres: 86, why: 'door' },
+    });
   });
 
   it('keeps a fold onto a survivor whose only signal is the category', async () => {
@@ -425,7 +440,7 @@ describe('collectArchaeology', () => {
     expect(item(out, 'Q182955')).toMatchObject({
       nature: 'archaeological',
       natureWhy: 'category: Archaeological museums in Vatican City',
-      admissionNote: null,
+      admissionWhy: null,
     });
     expect(treasuresOf(out, 'Q182955')).toEqual(['Q465762']);
     expect(item(out, 'Q1439912')).toBeUndefined();
@@ -507,8 +522,8 @@ describe('collectArchaeology', () => {
   const foldLinesNameWrittenMuseums = (out: CollectedArchaeology): void => {
     const written = new Set(out.items.map((i) => i.label));
     for (const entry of out.filtered) {
-      const into = /^folded into (.+?) — /.exec(entry.reason)?.[1];
-      if (into !== undefined) expect(written.has(into), entry.reason).toBe(true);
+      const into = entry.why.code === 'folded-into' ? entry.why.evidence.intoLabel : undefined;
+      if (into !== undefined) expect(written.has(String(into)), whyLine(entry.why)).toBe(true);
     }
   };
 
@@ -653,7 +668,7 @@ describe('collectArchaeology', () => {
     // institution are often one venue before a fold is ever computed, and the
     // three-venue reading the finding assumes does not survive placement here.
     // The widening is carried on the argument in `candidatesOf`, not on this.
-    expect(out.filtered.filter((f) => f.reason.startsWith('no row to judge'))).toEqual([]);
+    expect(out.filtered.filter((f) => f.why.code === 'no-row')).toEqual([]);
     // And the museum inside the palace is judged and admitted for the find the
     // partial set hands it — 4 articles, carried over the place line by the
     // Laocoön alone (ADR-0058 decision 2).
@@ -676,18 +691,22 @@ describe('collectArchaeology', () => {
     // Exactly one fold stands, the Vorderasiatisches Museum's into the
     // Pergamon, whatever the Vatican does (#890): asserted by name, so a
     // second fold into the Pergamon could not hide behind the first.
-    expect(out.filtered.filter((f) => f.reason.startsWith('folded into')).map((f) => f.externalId))
+    expect(out.filtered.filter((f) => f.why.code === 'folded-into').map((f) => f.externalId))
       .toEqual(['Q542084']);
-    expect(reason(out, 'Q542084')).toContain('folded into Pergamon Museum');
+    expect(whyOf(out, 'Q542084')).toEqual({
+      code: 'folded-into',
+      evidence: { into: 'Q157298', intoLabel: 'Pergamon Museum', metres: 65, why: 'door' },
+    });
     // The fold dropped in the last round, so the museum stands on its own 30
     // articles and keeps the find it held.
     expect(item(out, 'Q3330142')).toMatchObject({ sitelinks: 30 });
     expect(treasuresOf(out, 'Q3330142')).toEqual(['Q465762']);
     // And the museum the band find had carried has fallen by name.
     expect(item(out, 'Q1135392')).toBeUndefined();
-    expect(reason(out, 'Q1135392')).toBe(
-      "15 Wikipedia editions: below the world tier's line (22 to enter, 18 to stay)",
-    );
+    expect(whyOf(out, 'Q1135392')).toEqual({
+      code: 'below-line',
+      evidence: { line: 22, sitelinks: 15, stay: 18 },
+    });
   });
 
   it('keeps both folds where the container is carried by the find they hand it', async () => {
@@ -722,9 +741,12 @@ describe('collectArchaeology', () => {
     // Exactly one fold stands, the Vorderasiatisches Museum's into the
     // Pergamon, whatever the Vatican does (#890): asserted by name, so a
     // second fold into the Pergamon could not hide behind the first.
-    expect(out.filtered.filter((f) => f.reason.startsWith('folded into')).map((f) => f.externalId))
+    expect(out.filtered.filter((f) => f.why.code === 'folded-into').map((f) => f.externalId))
       .toEqual(['Q542084']);
-    expect(reason(out, 'Q542084')).toContain('folded into Pergamon Museum');
+    expect(whyOf(out, 'Q542084')).toEqual({
+      code: 'folded-into',
+      evidence: { into: 'Q157298', intoLabel: 'Pergamon Museum', metres: 65, why: 'door' },
+    });
     foldLinesNameWrittenMuseums(out);
     // A contested find admits nobody, here as anywhere: the two departments have
     // it back and neither is carried over the line by it.
@@ -779,9 +801,10 @@ describe('collectArchaeology', () => {
     // fold means the survivor is *the* name for both, so this one is reported by
     // where it went and by nothing else.
     expect(item(out, 'Q1439912')).toBeUndefined();
-    expect(reason(out, 'Q1439912')).toBe(
-      'folded into Vatican Museums — inside its P361 container, 86 m away',
-    );
+    expect(whyOf(out, 'Q1439912')).toEqual({
+      code: 'folded-into',
+      evidence: { into: 'Q182955', intoLabel: 'Vatican Museums', metres: 86, why: 'container' },
+    });
   });
 
   it('drops a fold onto a museum this kind does not admit, and judges the collection instead', async () => {
@@ -805,11 +828,11 @@ describe('collectArchaeology', () => {
     expect(item(out, 'Q1439912')?.treasures[0]).toMatchObject({
       name: 'Laocoön and His Sons', foundAt: { qid: 'Q220', label: 'Rome' },
     });
-    expect(reason(out, 'Q1439912')).toBeUndefined();
+    expect(whyOf(out, 'Q1439912')).toBeUndefined();
     // And the museum the fold would have handed it to is judged by nothing: it
     // is not in the pool and holds no find of ours, so no rule ran on it.
     expect(item(out, 'Q182955')).toBeUndefined();
-    expect(reason(out, 'Q182955')).toBeUndefined();
+    expect(whyOf(out, 'Q182955')).toBeUndefined();
   });
 
   it('asks Wikidata what a museum is only where the venue graph cannot say', async () => {
@@ -866,7 +889,7 @@ describe('collectArchaeology', () => {
     const out = await collect(w);
     expect(item(out, 'Q636928')).toBeUndefined();
     // Never admitted and below the place line: out, not refused by name.
-    expect(reason(out, 'Q636928')).toBeUndefined();
+    expect(whyOf(out, 'Q636928')).toBeUndefined();
   });
 
   it('asks English Wikipedia once for the articles of the museums it judges', async () => {
@@ -912,14 +935,16 @@ describe('collectArchaeology', () => {
     fallen.museums.Q19675.sitelinks = 17;
     const out = await collect(fallen, { admitted: ['Q19675'] });
     expect(item(out, 'Q19675')).toBeUndefined();
-    expect(reason(out, 'Q19675'))
-      .toBe("17 Wikipedia editions: below the world tier's line (22 to enter, 18 to stay)");
+    expect(whyOf(out, 'Q19675')).toEqual({
+      code: 'below-line',
+      evidence: { line: 22, sitelinks: 17, stay: 18 },
+    });
 
     // The same museum at the same count that the source never admitted is
     // simply out: no rule ran on it, so no refusal is reported.
     const unknown = await collect(fallen);
     expect(item(unknown, 'Q19675')).toBeUndefined();
-    expect(reason(unknown, 'Q19675')).toBeUndefined();
+    expect(whyOf(unknown, 'Q19675')).toBeUndefined();
   });
 
   it('names the find for a museum below the enter line on every run, not only its first', async () => {
@@ -990,7 +1015,10 @@ describe('what an admitted museum holds, read from its own side (#890)', () => {
     // read, holding one pool find through the department that folds into it.
     const pergamon = item(out, 'Q157298');
     expect(pergamon).toMatchObject({ nature: 'archaeological', natureWhy: 'category: Archaeological museums in Berlin' });
-    expect(reason(out, 'Q542084')).toContain('folded into Pergamon Museum');
+    expect(whyOf(out, 'Q542084')).toEqual({
+      code: 'folded-into',
+      evidence: { into: 'Q157298', intoLabel: 'Pergamon Museum', metres: 65, why: 'door' },
+    });
 
     // The stele from the pool; the Altar by its discovery place, read at the
     // Pergamon itself; the Ishtar Gate by its date, read at the Vorderasiatisches
@@ -1019,7 +1047,9 @@ describe('what an admitted museum holds, read from its own side (#890)', () => {
     expect(out.refusedContents).toContainEqual({
       externalId: 'Q19613356',
       name: 'Bardo National Museum attack',
-      reason: 'not a find by its classes: mass murder (Q750215) — held by Bardo National Museum',
+      why: why('not-a-museum-class', {
+        noun: 'find', classes: ['mass murder'], classItems: ['Q750215'], heldBy: ['Q1429003'], heldByLabels: ['Bardo National Museum'],
+      }),
     });
     // An item Wikidata does not type at all is read the same way and refused
     // for that — with a date the finds rule would otherwise have taken — and
@@ -1027,7 +1057,7 @@ describe('what an admitted museum holds, read from its own side (#890)', () => {
     expect(out.refusedContents).toContainEqual({
       externalId: 'Q900814',
       name: 'Untyped Object of the Pergamon',
-      reason: 'not a find by its classes: no class at all — held by Pergamon Museum',
+      why: why('not-a-museum-class', { noun: 'find', classes: [], classItems: [], heldBy: ['Q157298'], heldByLabels: ['Pergamon Museum'] }),
     });
     expect(treasuresOf(out, 'Q157298')).not.toContain('Q900814');
     // Three refusals in all: these two, and the attack two museums name (the
@@ -1083,9 +1113,16 @@ describe('what an admitted museum holds, read from its own side (#890)', () => {
     expect(out.refusedContents.filter((r) => r.externalId === 'Q19613356')).toHaveLength(1);
     const twice = out.refusedContents.filter((r) => r.externalId === 'Q900813');
     expect(twice).toHaveLength(1);
-    expect(twice[0].reason).toBe(
-      'not a find by its classes: mass murder (Q750215) — held by Pergamon Museum, Museum of the Second Round',
-    );
+    expect(twice[0].why).toEqual({
+      code: 'not-a-museum-class',
+      evidence: {
+        classItems: ['Q750215'],
+        classes: ['mass murder'],
+        heldBy: ['Q157298', 'Q900810'],
+        heldByLabels: ['Pergamon Museum', 'Museum of the Second Round'],
+        noun: 'find',
+      },
+    });
     const byId = sent.filter((q) => q.includes('OPTIONAL { ?w wdt:P31 ?cls }') && q.includes('wd:Q900813'));
     expect(byId).toHaveLength(1);
   });
@@ -1165,11 +1202,17 @@ describe('the site door, beside the museums', () => {
 
     expect(result.items.some((i) => i.qid === 'Q1524')).toBe(false);
     const athens = result.filtered.find((f) => f.externalId === 'Q1524');
-    expect(athens?.reason).toContain('a living place');
+    expect(athens?.why).toEqual({
+      code: 'living-place',
+      evidence: { element: 'node/441183', mapped: 'town', population: true, tag: 'place=city' },
+    });
 
     // And the wreck, which is in the tree and is not a place to stand.
     const titanic = result.filtered.find((f) => f.externalId === 'Q25173');
-    expect(titanic?.reason).toBe('Wikidata types it a shipwreck');
+    expect(titanic?.why).toEqual({
+      code: 'not-this-kind',
+      evidence: { class: 'Q852190', label: 'shipwreck' },
+    });
   });
 
   it('reports Pompeii once, as the site it is, and not as the museum it is not', async () => {
@@ -1293,12 +1336,11 @@ describe('the site pool\'s second entrance, through the whole run', () => {
     const { items } = await collect(w);
     const ajanta = items.find((item) => item.qid === 'Q184427');
     expect(ajanta?.type).toBe('site');
-    expect(ajanta && 'admissionNote' in ajanta ? ajanta.admissionNote : undefined).toBe(
-      'no class of a site on Wikidata; OpenStreetMap maps an archaeological site here '
-      + '(historic=archaeological_site on way/115567314)',
+    expect(ajanta && 'admissionWhy' in ajanta ? ajanta.admissionWhy : undefined).toEqual(
+      why('osm-site', { tag: 'historic=archaeological_site', element: 'way/115567314', names: 'dig', byCategory: false }),
     );
     // Pompeii, admitted by class, carries no such question.
     const pompeii = items.find((item) => item.qid === 'Q43332');
-    expect(pompeii && 'admissionNote' in pompeii ? pompeii.admissionNote : undefined).toBeUndefined();
+    expect(pompeii && 'admissionWhy' in pompeii ? pompeii.admissionWhy : undefined).toBeUndefined();
   });
 });

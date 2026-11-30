@@ -10,7 +10,8 @@
  */
 
 import type { PoolRoot } from '../places/gather.js';
-import type { PlaceKindDeclaration } from '../places/declaredKind.js';
+import { why } from '@tyr/shared/admission';
+import { anotherKind, notThis, type PlaceKindDeclaration } from '../places/declaredKind.js';
 import { typeValues, type PlaceTypeOf } from '@tyr/shared/placeTypes';
 
 const PARK = 'Q22698';
@@ -56,11 +57,11 @@ export type ParkType = PlaceTypeOf<'parks-and-gardens'>;
  * (Ohlsdorf, Munich's Waldfriedhof).
  */
 const OTHER_KINDS: PlaceKindDeclaration<ParkType>['others'] = {
-  nationalPark: { root: 'Q46169', reason: 'a national park: a reserve, not a park' },
-  statePark: { root: 'Q1761072', reason: 'a state park: a reserve, not a park' },
-  provincialPark: { root: 'Q52063214', reason: 'a provincial park: a reserve, not a park' },
-  worship: { root: 'Q1370598', reason: 'a place of worship, not a garden' },
-  cemetery: { root: 'Q39614', reason: 'a cemetery, not a park' },
+  nationalPark: notThis('Q46169', 'national park'),
+  statePark: notThis('Q1761072', 'state park'),
+  provincialPark: notThis('Q52063214', 'provincial park'),
+  worship: notThis('Q1370598', 'place of worship'),
+  cemetery: notThis('Q39614', 'cemetery'),
 };
 
 /**
@@ -77,20 +78,20 @@ const OTHER_KINDS: PlaceKindDeclaration<ParkType>['others'] = {
  * a theme park, does not.
  */
 const SHARED: PlaceKindDeclaration<ParkType>['shared'] = {
-  protectedArea: { root: 'Q473972', reason: 'a protected area, not a park' },
-  zoo: { root: 'Q43501', reason: 'a zoo, not a park' },
-  amusementPark: { root: 'Q194195', reason: 'an amusement park, not a park' },
-  miniaturePark: { root: 'Q974968', reason: 'a miniature park, not a park' },
-  square: { root: 'Q174782', reason: 'a square, which Squares & streets offers' },
-  sportsVenue: { root: 'Q1076486', reason: 'a sports venue, not a park' },
-  sportsPark: { root: 'Q16363669', reason: 'a sports park, not a park' },
-  outdoorGym: { root: 'Q692630', reason: 'an outdoor gym, not a park' },
-  golfCourse: { root: 'Q1048525', reason: 'a golf course, not a park' },
-  businessPark: { root: 'Q338313', reason: 'a business park, not a park' },
-  industrialPark: { root: 'Q1662100', reason: 'an industrial park, not a park' },
-  sittingOutArea: { root: 'Q125573159', reason: 'a sitting-out area, not a park' },
-  allotment: { root: 'Q4404694', reason: 'an allotment, not a garden a visitor walks in' },
-  communityGarden: { root: 'Q251958', reason: 'a community garden, not a garden a visitor walks in' },
+  protectedArea: notThis('Q473972', 'protected area'),
+  zoo: notThis('Q43501', 'zoo'),
+  amusementPark: notThis('Q194195', 'amusement park'),
+  miniaturePark: notThis('Q974968', 'miniature park'),
+  square: anotherKind('Q174782', 'square', 9),
+  sportsVenue: notThis('Q1076486', 'sports venue'),
+  sportsPark: notThis('Q16363669', 'sports park'),
+  outdoorGym: notThis('Q692630', 'outdoor gym'),
+  golfCourse: notThis('Q1048525', 'golf course'),
+  businessPark: notThis('Q338313', 'business park'),
+  industrialPark: notThis('Q1662100', 'industrial park'),
+  sittingOutArea: notThis('Q125573159', 'sitting-out area'),
+  allotment: notThis('Q4404694', 'allotment'),
+  communityGarden: notThis('Q251958', 'community garden'),
 };
 
 /**
@@ -139,7 +140,7 @@ export const PARKS_DECLARATION: PlaceKindDeclaration<ParkType> = {
     garden: { roots: [GARDEN], minus: { roots: [PARK, BOTANICAL_GARDEN] } },
   },
   others: OTHER_KINDS,
-  noClass: { reason: 'no park or garden class' },
+  noClass: { why: why('no-class') },
   shared: SHARED,
   trees: {
     archaeologicalSite: { roots: [ARCHAEOLOGICAL_SITE] },
@@ -149,7 +150,7 @@ export const PARKS_DECLARATION: PlaceKindDeclaration<ParkType> = {
   },
   notOwn: ['archaeologicalSite'],
   exceptions: [
-    { refuse: 'only', when: 'archaeologicalSite', only: 'plain', reason: 'an archaeological site, not a park' },
-    { refuse: 'only', when: 'residence', only: 'plainGarden', reason: 'a palace, a house or a castle with its garden, not a garden' },
+    { refuse: 'only', when: 'archaeologicalSite', only: 'plain', why: why('not-this-kind', { class: ARCHAEOLOGICAL_SITE, label: 'archaeological site' }) },
+    { refuse: 'only', when: 'residence', only: 'plainGarden', why: why('not-this-kind', { class: RESIDENCE_ROOTS[0], label: 'palace, house or castle with its garden' }) },
   ],
 };

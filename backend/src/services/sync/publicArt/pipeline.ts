@@ -12,6 +12,7 @@
  * are `places/worldBars.ts`. This file is the wiring.
  */
 
+import { withRulesWhy } from '../places/surroundingsTier.js';
 import { boundedClosure } from '../classClosure.js';
 // The works-first kinds' root for a lost or destroyed work, read here too (#872).
 import {
@@ -34,7 +35,7 @@ import { streetArtVerdict } from './streetArtTest.js';
 import { streetArtGuideOf, type StreetArtReading } from './streetArtPlaces.js';
 import { PUBLIC_ART_EDITIONS, PUBLIC_ART_ENTRANCES, STREET_ART_ENTRANCE } from './entrances.js';
 import {
-  categoryNote, filedAsMonument, MONUMENTS_CATEGORY_ENTRANCE, type MonumentCategoryReading,
+  categoryWhy, filedAsMonument, MONUMENTS_CATEGORY_ENTRANCE, type MonumentCategoryReading,
 } from './monumentCategories.js';
 import type { KindFacts, KindRule } from './kindRules.js';
 import { CAST_GROUP, emptyFacts, type PoolEntity, type EntityFacts } from './queries.js';
@@ -328,7 +329,7 @@ function streetArtDecision(
     return { item: landmarkOf(entity, entity.lat, entity.lon, known, { type: says.type, artwork: true }) };
   }
   if (says.quiet) return null;
-  return { refused: { externalId: entity.qid, name: entity.label, reason: says.reason, ...(held ? { type: 'street-art' } : {}) } };
+  return { refused: { externalId: entity.qid, name: entity.label, why: says.why, ...(held ? { type: 'street-art' } : {}) } };
 }
 
 /**
@@ -359,7 +360,7 @@ function kindDecision(
     // What an entrance the kind reads named is named back: a category filed it.
     if (!namesRefusal(c, held, tier) && !entered.has(entity.qid)) return null;
     return { refused: {
-      externalId: entity.qid, name: entity.label, reason: verdict.reason, ...type,
+      externalId: entity.qid, name: entity.label, why: verdict.why, ...type,
       // Where it is held, for the kind that holds that place to take it (ADR-0102).
       ...(verdict.heldIn ? { heldIn: verdict.heldIn } : {}),
     } };
@@ -372,16 +373,21 @@ function kindDecision(
   const stands = tier.standing(c, held);
   if (stands === 'out') return handOver;
   if ('fell' in stands) {
-    return { refused: { externalId: entity.qid, name: entity.label, reason: stands.fell, ...type }, ...handOver };
+    return { refused: { externalId: entity.qid, name: entity.label, why: stands.fell, ...type }, ...handOver };
   }
-  const note = [filed ? categoryNote(filed) : undefined, tier.noteOf(c, stands)].filter(Boolean).join(' ');
+  const why = withRulesWhy(tier.noteOf(c, stands) ?? null, filed ? categoryWhy(filed) : undefined);
   // The museum's changeset names the reason, and here this kind admits the
   // work: the reason says so rather than reading as a refusal.
-  const admitted = handOver && { handOver: { ...handOver.handOver, reason: `taken as ${rule.noun} at its other casts; a cast ${handOver.handOver.reason}` } };
+  const admitted = handOver && {
+    handOver: {
+      ...handOver.handOver,
+      why: { code: handOver.handOver.why.code, evidence: { ...handOver.handOver.why.evidence, takenAtOtherCasts: true } },
+    },
+  };
   return {
     item: {
       ...landmarkOf(entity, entity.lat, entity.lon, known, verdict),
-      ...(note ? { readershipNote: note } : {}),
+      ...(why ? { admissionWhy: why } : {}),
       ...(filed ? { wikipediaCategories: filed.categories } : {}),
     },
     ...admitted,
@@ -478,7 +484,7 @@ export async function classifyPublicArt(
     if (decision?.handOver) handOvers.push(decision.handOver);
   }
 
-  const noted = items.filter((item) => item.readershipNote).map((item) => item.label);
+  const noted = items.filter((item) => item.admissionWhy).map((item) => item.label);
   console.log(
     `[Landmark Sync] Pool of ${pool.size} for ${rule.noun}: ${items.length} admitted, ${filtered.length} refused`
     + (noted.length ? `; with a note for the curator: ${noted.join(', ')}` : ''),

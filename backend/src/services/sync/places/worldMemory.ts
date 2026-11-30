@@ -14,7 +14,7 @@
  *   ranked at before its first reading is no reading.
  *
  * - Whether a place last stood in the surroundings tier by the venue test is
- *   the note its membership records (`admissionNote`, `standsByVenues`,
+ *   the code and evidence its membership records (`standsByVenues`,
  *   ADR-0192), so a run
  *   whose layer keeps no venue keeps those places and no other.
  *
@@ -22,6 +22,7 @@
  * kind refused last time is judged again on what was last read of it.
  */
 
+import type { AdmissionCode, AdmissionEvidence } from '@tyr/shared/admission';
 import { pool } from '../../../db/index.js';
 import { MEMBERSHIPS } from '../../../db/membership.js';
 import type { SourceRecordsRow, MembershipFameRow } from '../../../db/schema.generated.js';
@@ -84,15 +85,17 @@ export async function readWorldMemory(sourceId: number): Promise<WorldMemory> {
     if (signal.readers_read) readers.set(signal.external_id, signal.readers);
     if (signal.guides_read) guided.set(signal.external_id, signal.guide_editions >= WORLD_FRAME.guideEditions);
   }
-  // The note the run wrote for the curator is the membership's `admissionNote` fact. Its words are the
-  // cut's own (standsByVenues); the statement only narrows to the notes that name a venue.
-  const notes = await pool.query<Pick<SourceRecordsRow, 'external_id'> & { note: string | null }>(
-    `SELECT m.external_id, m.facts->>'admissionNote' AS note FROM ${MEMBERSHIPS} m
+  // What admitted the membership is its code and evidence (`admission_code`, `admission_evidence`, #2650);
+  // the statement narrows to the codes the surroundings tier writes, `standsByVenues` reads them.
+  const reasons = await pool.query<Pick<SourceRecordsRow, 'external_id' | 'admission_evidence'> & { admission_code: string | null }>(
+    `SELECT m.external_id, m.admission_code, m.admission_evidence FROM ${MEMBERSHIPS} m
       WHERE m.source_id = $1 AND m.admission = 'admitted' AND m.tier = 'surroundings'
-        AND m.facts->>'admissionNote' LIKE '%venue%'`,
+        AND m.admission_code IN ('admitted-surroundings', 'stays-surroundings', 'kept-surroundings-unread')`,
     [sourceId],
   );
-  const venued = new Set(notes.rows.filter((r) => standsByVenues(r.note)).map((r) => r.external_id));
+  const venued = new Set(reasons.rows
+    .filter((r) => standsByVenues({ code: r.admission_code as AdmissionCode, evidence: r.admission_evidence as AdmissionEvidence }))
+    .map((r) => r.external_id));
   const bars = kept
     ? { readers: kept.readers, guidedReaders: kept.guided_readers, year: kept.year, logId: kept.log_id }
     : null;

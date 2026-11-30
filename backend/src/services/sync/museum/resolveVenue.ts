@@ -1,3 +1,4 @@
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { isUmbrella, venueVerdict, type VenueFacts, type VenueRule } from './venueTest.js';
 import { nearest } from '../places/nearest.js';
 
@@ -11,10 +12,10 @@ import { nearest } from '../places/nearest.js';
  */
 export type Resolution =
   | { venue: string; hops: number; /** Resolved through the house at the entity's coordinate, not to the entity itself. */ house?: true }
-  | { unresolved: string; readingRoom?: true };
+  | { unresolved: AdmissionWhy; readingRoom?: true };
 
 /** Why a work kept in a reading room is placed nowhere (`VenueRule.readingRooms`). */
-export const READING_ROOM_REASON = 'kept in a library or an archive, not shown in what it is part of';
+export const READING_ROOM_WHY: AdmissionWhy = why('not-this-kind', { label: 'library or archive' });
 
 export function resolveVenue(
   start: string,
@@ -37,7 +38,7 @@ export function resolveVenue(
     if (house !== undefined && known && venueVerdict(known, rule).pass) return { venue: house, hops: 1, house: true };
   }
   const isReadingRoom = (qid: string) => facts(qid)?.classes.some((c) => rule.readingRooms?.has(c)) ?? false;
-  if (isReadingRoom(start)) return { unresolved: READING_ROOM_REASON, readingRoom: true };
+  if (isReadingRoom(start)) return { unresolved: READING_ROOM_WHY, readingRoom: true };
   // A department or a fonds of a reading room stops there too: the walk does not climb past one.
   let stoppedAtRoom = false;
   const climb = (qid: string) => {
@@ -52,11 +53,11 @@ export function resolveVenue(
   };
   const found = nearest(start, climb, isVenue, maxHops);
   if ('at' in found) return { venue: found.at, hops: found.hops };
-  if (found.why === 'ambiguous') return { unresolved: found.unresolved };
-  if (stoppedAtRoom) return { unresolved: READING_ROOM_REASON, readingRoom: true };
+  if (found.why === 'ambiguous') return { unresolved: why('ambiguous-venue', { venues: found.passing }) };
+  if (stoppedAtRoom) return { unresolved: READING_ROOM_WHY, readingRoom: true };
   // Nothing up the chain qualifies: the start's own reason, which is what a
   // curator reads beside an unplaced work.
-  if (!own) return { unresolved: 'no facts' };
+  if (!own) return { unresolved: why('no-row', { item: start }) };
   const verdict = venueVerdict(own, rule);
-  return { unresolved: verdict.pass ? 'unreachable' : verdict.reason };
+  return { unresolved: verdict.pass ? why('no-row', { item: start }) : verdict.why };
 }

@@ -8,6 +8,7 @@
  * rule and a type.
  */
 
+import type { AdmissionWhy } from '@tyr/shared/admission';
 import type { FilteredEntity } from '../syncContract.js';
 import type { WikidataLandmark } from '../types.js';
 import type { SparqlFn } from '../wikidataQueries.js';
@@ -29,7 +30,7 @@ export interface WorldTier {
   /** Whether a candidate reaches a bar to enter, so that the rule's refusal of it is named. */
   reaches(c: WorldCandidate): boolean;
   /** The note a row in by `standing` carries, where one is asked: the guide's mark, or why a held place was kept. */
-  noteOf(c: WorldCandidate, standing: Exclude<WorldStanding, 'out' | { fell: string }>): string | undefined;
+  noteOf(c: WorldCandidate, standing: Exclude<WorldStanding, 'out' | { fell: AdmissionWhy }>): AdmissionWhy | undefined;
 }
 
 /**
@@ -100,13 +101,13 @@ export async function openWorldTier(
     reaches: (c) => reachesABar(c, signals, bars),
     noteOf: (c, stands) => {
       if (stands.kept) return keptNote(c, stands.kept);
-      return stands.by === 'guided' && bars ? guidedBarNote(c, signals, bars) : undefined;
+      return stands.by === 'guided' && bars ? guidedBarNote(c, signals) : undefined;
     },
   };
 }
 
 /** A kind's verdict on one candidate: the type it is filed under, or why it is refused. */
-export type PlaceVerdict<Type extends WikidataLandmark['type']> = { pass: true; type: Type } | { pass: false; reason: string };
+export type PlaceVerdict<Type extends WikidataLandmark['type']> = { pass: true; type: Type } | { pass: false; why: AdmissionWhy };
 
 /** What a kind with one rule and one type decides by. */
 export interface WorldKind<Trees, Type extends WikidataLandmark['type']> {
@@ -152,17 +153,17 @@ export async function classifyByWorldBars<Trees, Type extends WikidataLandmark['
     const c = candidate(entity);
     const held = admitted.has(entity.qid);
     if (!verdict.pass) {
-      if (namesRefusal(c, held, tier)) filtered.push({ externalId: entity.qid, name: entity.label, reason: verdict.reason });
+      if (namesRefusal(c, held, tier)) filtered.push({ externalId: entity.qid, name: entity.label, why: verdict.why });
       continue;
     }
     const stands = tier.standing(c, held);
     if (stands === 'out') continue;
     if ('fell' in stands) {
-      filtered.push({ externalId: entity.qid, name: entity.label, reason: stands.fell, type: verdict.type });
+      filtered.push({ externalId: entity.qid, name: entity.label, why: stands.fell, type: verdict.type });
       continue;
     }
     const note = tier.noteOf(c, stands);
-    items.push({ ...placeLandmark(entity, classes, verdict.type), ...(note ? { readershipNote: note } : {}) });
+    items.push({ ...placeLandmark(entity, classes, verdict.type), ...(note ? { admissionWhy: note } : {}) });
   }
   console.log(`${kind.logPrefix} Pool of ${pool.size}: ${items.length} admitted, ${filtered.length} refused`);
   return { items, fetched: pool.size, filtered };

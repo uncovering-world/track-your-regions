@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  doorOf, doorNote, percentile, type ReadershipDoor,
+  doorOf, doorWhy, percentile,
 } from './readershipDoor.js';
 import { ART_MUSEUM_DOOR } from './museum/tier1.js';
 
@@ -66,19 +66,15 @@ describe('the readership door (ADR-0056)', () => {
     expect(door.opened.size).toBe(0);
   });
 
-  it('names the work, its year and the bar to the curator, and the burst where there is one', () => {
-    const door: ReadershipDoor = { opened: new Map(), bar: 133_366, exit: 88_364 };
-    const note = doorNote('Veiled Christ', { views: 276_677, burst: false }, door);
-    expect(note).toBe('Admitted for Veiled Christ, below the sitelinks line but read 276,677 times this year in every '
-      + "counted edition (the readership door's bar is 133,366). Can a visitor see it there now?");
-    expect(doorNote('Veiled Christ', { views: 276_677, burst: true }, door)).toContain('its year is a burst');
+  it('names the work and its year, and the burst where there is one', () => {
+    const veiled = { qid: 'Q100001', label: 'Veiled Christ' };
+    expect(doorWhy(veiled, { views: 276_677, burst: false }))
+      .toEqual({ code: 'held-work', evidence: { item: 'Q100001', label: 'Veiled Christ', views: 276_677, burst: false } });
+    expect(doorWhy(veiled, { views: 276_677, burst: true }).evidence.burst).toBe(true);
   });
 
-  it("names a source's own bar as the door's, never as the tier's median (ADR-0162)", () => {
-    // Art Museums' bar is the 12th percentile, 48,323 on the dump of 2026-10-19; the median is 142,750.
-    const door: ReadershipDoor = { opened: new Map(), bar: 48_323, exit: 41_248 };
-    const note = doorNote('Young Hare', { views: 127_000, burst: false }, door);
-    expect(note).toContain("(the readership door's bar is 48,323)");
-    expect(note).not.toContain('median');
+  it("holds no bar in the evidence: a source's own bar is the run's, never the tier's median (ADR-0162)", () => {
+    const why = doorWhy({ qid: 'Q100002', label: 'Young Hare' }, { views: 127_000, burst: false });
+    expect(Object.keys(why.evidence).sort()).toEqual(['burst', 'item', 'label', 'views']);
   });
 });

@@ -699,9 +699,10 @@ describe('the keys a run computes about its own pass go past both guards', () =>
     // whether the source reads extents, unsaid (ADR-0146), and the article the
     // run reports, its view's (#1975), and the label it sent, before a twin's
     // suffix (#1967), the kind's own facts for its membership (ADR-0153), and
-    // whether a new membership waits for a curator whatever the gate (#2648).
-    expect(params).toHaveLength(38);
-    expect(params.slice(31)).toEqual([[], null, false, null, PARAMS.name, FACTS, false]);
+    // whether a new membership waits for a curator whatever the gate (#2648),
+    // and the code and figures of the door that alone admitted it, none here (#2650).
+    expect(params).toHaveLength(40);
+    expect(params.slice(31)).toEqual([[], null, false, null, PARAMS.name, FACTS, false, null, null]);
     expect(sql).not.toContain("'sitelinksCount'");
   });
 
@@ -784,7 +785,9 @@ describe('the membership the run writes beside the place', () => {
     // "New" chip. On the text, because an assignment can be written mid-line;
     // as substrings rather than a built regex, which the linter reads as a
     // hazard, and a guard about the schema has no business being the exception.
-    const setList = membershipSetListOf(upsert()[0]);
+    // A qualified column is a read, as the code's arm reads whether a refusal
+    // is a curator's (`source_records.admission = 'refused'`), and is left out.
+    const setList = membershipSetListOf(upsert()[0]).replaceAll(/\b[a-z_]+\.[a-z_]+\b/g, '');
     for (const column of ['curation_state', 'published_at', 'admission', 'is_iconic', 'kind_id', 'source_id']) {
       expect(setList, `${column} is assigned on conflict`).not.toContain(`${column} =`);
       expect(setList, `${column} is assigned on conflict`).not.toContain(`${column}=`);

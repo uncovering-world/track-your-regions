@@ -2,6 +2,7 @@
  * Types for experience sync services
  */
 
+import type { AdmissionWhy } from '@tyr/shared/admission';
 import type { PlaceTypeOf, TypedKindSlug } from '@tyr/shared/placeTypes';
 import type { Commemorates, Depicts } from '@tyr/shared/commemorates';
 import type { Operation } from '../operationProgress.js';
@@ -318,9 +319,9 @@ export interface CollectedMuseum {
   admittedFor?: { qid: string; label: string };
   /**
    * The curator's question on a museum only the readership door admitted
-   * (ADR-0056): the work, its year, the bar and its burst flag.
+   * (ADR-0056): the work and what it read, as a code and its evidence (#2650).
    */
-  readershipNote?: string;
+  admissionWhy?: AdmissionWhy | null;
 }
 
 // =============================================================================
@@ -401,9 +402,9 @@ export interface WikidataLandmark {
    * the line: the readership door's, a work's year against the bar (#2033),
    * or the guide door's, that a Wikivoyage guide uses the place (the third bar of ADR-0175
    * decision 1, which the guide door of ADR-0167 became).
-   * Absent on a row the line admits.
+   * Absent on a row the line admits. A code and its evidence (#2650).
    */
-  readershipNote?: string;
+  admissionWhy?: AdmissionWhy | null;
   /**
    * The English Wikipedia categories that named the place where no class of
    * the kind does (#2171): Monuments & memorials' monuments categories.

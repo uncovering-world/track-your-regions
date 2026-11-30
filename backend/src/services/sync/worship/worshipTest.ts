@@ -15,6 +15,7 @@
  * own mistakes without a network.
  */
 
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import {
   RETREAT_CLASSES,
   WORSHIP_KILL_CLASSES,
@@ -44,7 +45,7 @@ export interface WorshipFacts {
 
 export type WorshipResult =
   | { pass: true; type: WorshipType | null }
-  | { pass: false; reason: string };
+  | { pass: false; why: AdmissionWhy };
 
 export function worshipVerdict(e: WorshipFacts, trees: WorshipTrees): WorshipResult {
   // What it is, before whether it is ours: a kill class names the thing better
@@ -59,7 +60,7 @@ export function worshipVerdict(e: WorshipFacts, trees: WorshipTrees): WorshipRes
     .filter((c) => WORSHIP_KILL_CLASSES[c] && !(holy && LANDFORM_CLASSES[c]))
     .map((c) => WORSHIP_KILL_CLASSES[c]);
   if (killed.length) {
-    return { pass: false, reason: `not a place to visit: ${killed.join('; ')}` };
+    return { pass: false, why: why('not-a-place-to-visit', { labels: killed }) };
   }
 
   // The same set on both sides: `buildWorshipTrees` takes the parts out of the
@@ -75,28 +76,28 @@ export function worshipVerdict(e: WorshipFacts, trees: WorshipTrees): WorshipRes
   // so the rule does not ask about containers and the refusal names the tower
   // rather than a church to hand the row to: Towers is the kind that has it.
   if (parts.length && !worship.length) {
-    return { pass: false, reason: `a tower, not a place of worship: ${parts.join('; ')}` };
+    return { pass: false, why: why('tower-not-worship', { labels: parts }) };
   }
   // A retreat center is a place to stay; a monastery that takes guests keeps
   // its own worship class and is the place (`RETREAT_CLASSES`).
   if (!worship.length && e.classes.some((c) => RETREAT_CLASSES[c])) {
-    return { pass: false, reason: 'a retreat center: a place to stay, not a place of worship' };
+    return { pass: false, why: why('retreat-center') };
   }
   if (!worship.length) {
-    return { pass: false, reason: 'no place-of-worship class' };
+    return { pass: false, why: why('no-class') };
   }
   if (!e.classes.some((c) => trees.buildings.has(c))) {
     const refusal = holyPlaceRefusal(e, trees);
-    if (refusal) return { pass: false, reason: refusal };
+    if (refusal) return { pass: false, why: refusal };
   }
 
   if (!e.onEarth) {
-    return { pass: false, reason: 'not on Earth: its coordinate (P625) is on another globe' };
+    return { pass: false, why: why('off-earth') };
   }
   // Number.isFinite, not truthiness: a church on the prime meridian has a
   // longitude of 0.
   if (!Number.isFinite(e.lat) || !Number.isFinite(e.lon)) {
-    return { pass: false, reason: 'no coordinates of its own (P625)' };
+    return { pass: false, why: why('no-coordinate') };
   }
 
   return { pass: true, type: typeOf(e.classes, trees) };
@@ -117,20 +118,24 @@ export function worshipVerdict(e: WorshipFacts, trees: WorshipTrees): WorshipRes
  *   (`WORSHIP_EVIDENCE_CLASSES`): Kanchenjunga and Rainier are held sacred and
  *   left alone, while Kailash names its four faiths.
  */
-function holyPlaceRefusal(e: WorshipFacts, trees: WorshipTrees): string | null {
+function holyPlaceRefusal(e: WorshipFacts, trees: WorshipTrees): AdmissionWhy | null {
   const settled = e.classes.filter((c) => HOLY_SITE_KILL_CLASSES[c]).map((c) => HOLY_SITE_KILL_CLASSES[c]);
-  if (settled.length) return `a holy place that is a ${settled.join('; ')}, not a place of worship`;
+  if (settled.length) return why('not-a-place-to-visit', { labels: settled });
 
   const keeper = (e.locatedIn ?? [])
     .find((place) => place.classes.some((c) => trees.buildings.has(c) || trees.museums.has(c)));
-  if (keeper) return `kept inside ${keeper.label}, which is the place to visit`;
+  if (keeper) {
+    return why('inside-a-venue', {
+      containerLabel: keeper.label, holder: keeper.classes.some((c) => trees.buildings.has(c)) ? 'worship' : 'museum',
+    });
+  }
 
   const mountains = trees.types.get('sacred mountain');
   const landform = e.classes.find((c) => LANDFORM_CLASSES[c]);
   const isLandform = landform !== undefined || e.classes.some((c) => mountains?.has(c));
   const worshipped = (e.religions?.length ?? 0) > 0 || e.classes.some((c) => WORSHIP_EVIDENCE_CLASSES[c]);
   if (!isLandform || worshipped) return null;
-  return `a holy ${landform ? LANDFORM_CLASSES[landform] : 'mountain'} no faith or pilgrimage is named for (P140)`;
+  return why('not-a-place-to-visit', { labels: [`holy ${landform ? LANDFORM_CLASSES[landform] : 'mountain'}`], unnamedFaith: true });
 }
 
 /**

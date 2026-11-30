@@ -19,6 +19,7 @@
  * kind's `fallback` where none does (`retype` aside).
  */
 
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { fetchClassTree, type QueryRunner, type SparqlFn } from '../wikidataQueries.js';
 import { shareOf, type GatheredPlaces, type KindShare, type PlaceKind, type PoolRoot } from './gather.js';
 import { classifyByWorldBars } from './worldTier.js';
@@ -35,11 +36,20 @@ export interface ClassRef {
   classes?: readonly string[];
 }
 
-/** A tree whose classes refuse a candidate, and the sentence the refusal names it by. */
+/** A tree whose classes refuse a candidate, and the code and the class the refusal reads (#2650). */
 export interface Refusal {
   root: string;
-  reason: string;
+  why: AdmissionWhy;
 }
+
+/** A refusal of a class that is no place of the kind: a lighthouse for Towers. `label` is the class in plain words. */
+export const notThis = (root: string, label: string): Refusal => ({ root, why: why('not-this-kind', { class: root, label }) });
+/** A refusal of a class another kind offers (`kindId`, the register's id): a square for Parks & gardens. */
+export const anotherKind = (root: string, label: string, kindId: number): Refusal => ({ root, why: why('another-kind', { class: root, label, kindId }) });
+/** A refusal of a class no kind has a model for yet: a canal. */
+export const noKindYet = (root: string, label: string): Refusal => ({ root, why: why('no-kind-yet', { class: root, label }) });
+/** A refusal of a class that is no place yet or any more: a proposal, a building under construction. */
+export const notBuilt = (root: string, label: string): Refusal => ({ root, why: why('not-built', { class: root, label }) });
 
 /**
  * The unbuilt, refused by every kind before anything else: a tower that is a
@@ -49,8 +59,8 @@ export interface Refusal {
  * destroyed class ends its periods (`places/gone.ts`, #2649).
  */
 export const UNBUILT: Readonly<Record<string, Refusal>> = {
-  proposed: { root: 'Q811683', reason: 'proposed, not built' },
-  underConstruction: { root: 'Q12377751', reason: 'under construction' },
+  proposed: notBuilt('Q811683', 'proposed'),
+  underConstruction: notBuilt('Q12377751', 'under construction'),
 };
 
 /** A kind's exception, read after the classes of the kind named the candidate. */
@@ -59,13 +69,13 @@ export type KindException<Type extends string> =
    * Refused when it carries a class of `when` and no type of `unlessTyped` names it, any type
    * of the kind's where that is absent: Venice's Grand Canal is a canal and a bare thoroughfare.
    */
-  | { refuse: 'untyped'; when: string; unlessTyped?: readonly Type[]; reason: string }
+  | { refuse: 'untyped'; when: string; unlessTyped?: readonly Type[]; why: AdmissionWhy }
   /**
    * Refused when every class of the kind's own that names it is one of `only`, and, where
    * `when` is given, it carries a class of that tree too (outside the kind's classes where
    * `outsideKind`): Cœur Défense is a building complex only the plain `tower` names.
    */
-  | { refuse: 'only'; only: string; when?: string; outsideKind?: boolean; reason: string };
+  | { refuse: 'only'; only: string; when?: string; outsideKind?: boolean; why: AdmissionWhy };
 
 /** A place kind, as data. `Type` is its vocabulary (`@tyr/shared/placeTypes`). */
 export interface PlaceKindDeclaration<Type extends string> {
@@ -94,7 +104,7 @@ export interface PlaceKindDeclaration<Type extends string> {
   /** What another kind offers, unless a type of `unlessTyped` names it. */
   others: Readonly<Record<string, Refusal & { unlessTyped?: readonly Type[] }>>;
   /** The refusal of a candidate no class of the kind names, and the trees that name a better reason for it. */
-  noClass: { reason: string; unless?: readonly Refusal[] };
+  noClass: { why: AdmissionWhy; unless?: readonly Refusal[] };
   /** What the kind's tree also holds that is another kind's, refused unless a class of the kind's own names it. */
   shared?: Readonly<Record<string, Refusal>>;
   /** Further trees the exceptions name, by name. */
@@ -127,7 +137,7 @@ export interface PlaceFacts {
 
 export type DeclaredVerdict<Type extends string> =
   | { pass: true; type: Type }
-  | { pass: false; reason: string };
+  | { pass: false; why: AdmissionWhy };
 
 const EMPTY: ReadonlySet<string> = new Set();
 const carries = (classes: readonly string[], set: ReadonlySet<string> | undefined) => !!set && classes.some((c) => set.has(c));
@@ -145,17 +155,17 @@ const killsOf = <Type extends string>(decl: PlaceKindDeclaration<Type>) => ({ ..
  */
 export type KeptOutUnless = 'types' | 'anyType' | 'ownClass' | 'anotherClass';
 
-/** One refusal of a declaration, in its own words, with when it does not hold. */
+/** One refusal of a declaration, as a code and the class it reads, with when it does not hold. */
 export interface KeptOut {
-  reason: string;
+  why: AdmissionWhy;
   unless: KeptOutUnless | null;
   /** The types that lift it, where `unless` is `types`. */
   unlessTypes: readonly string[];
 }
 
-const always = (reason: string): KeptOut => ({ reason, unless: null, unlessTypes: [] });
-const unlessTyped = (reason: string, types: readonly string[] | undefined): KeptOut =>
-  (types ? { reason, unless: 'types', unlessTypes: types } : { reason, unless: 'anyType', unlessTypes: [] });
+const always = (why: AdmissionWhy): KeptOut => ({ why, unless: null, unlessTypes: [] });
+const unlessTyped = (why: AdmissionWhy, types: readonly string[] | undefined): KeptOut =>
+  (types ? { why, unless: 'types', unlessTypes: types } : { why, unless: 'anyType', unlessTypes: [] });
 
 /**
  * Everything the declaration keeps out, in its own words, each with the
@@ -169,18 +179,20 @@ const unlessTyped = (reason: string, types: readonly string[] | undefined): Kept
  */
 export function keptOutOf<Type extends string>(decl: PlaceKindDeclaration<Type>): KeptOut[] {
   const refusals: KeptOut[] = [
-    ...Object.values(killsOf(decl)).map(({ reason }) => always(reason)),
-    ...Object.values(decl.others).map(({ reason, unlessTyped: types }) => (types ? unlessTyped(reason, types) : always(reason))),
-    ...Object.values(decl.shared ?? {}).map(({ reason }): KeptOut => ({ reason, unless: 'ownClass', unlessTypes: [] })),
+    ...Object.values(killsOf(decl)).map((refusal) => always(refusal.why)),
+    ...Object.values(decl.others).map(({ why, unlessTyped: types }) => (types ? unlessTyped(why, types) : always(why))),
+    ...Object.values(decl.shared ?? {}).map(({ why }): KeptOut => ({ why, unless: 'ownClass', unlessTypes: [] })),
     ...(decl.exceptions ?? []).map((exception): KeptOut => (exception.refuse === 'untyped'
-      ? unlessTyped(exception.reason, exception.unlessTyped)
-      : { reason: exception.reason, unless: 'anotherClass', unlessTypes: [] })),
+      ? unlessTyped(exception.why, exception.unlessTyped)
+      : { why: exception.why, unless: 'anotherClass', unlessTypes: [] })),
     // Read only of a candidate no class of the kind names (`refusedByItsClasses`): a flight of
     // locks Wikidata files under canal is a flight.
-    ...(decl.noClass.unless ?? []).map(({ reason }): KeptOut => ({ reason, unless: 'ownClass', unlessTypes: [] })),
+    ...(decl.noClass.unless ?? []).map(({ why }): KeptOut => ({ why, unless: 'ownClass', unlessTypes: [] })),
   ];
   const seen = new Set<string>();
-  return refusals.filter(({ reason }) => !seen.has(reason) && seen.add(reason));
+  // One refusal per code and class: two entries that read the same class say the same thing.
+  const keyOf = ({ why }: KeptOut) => `${why.code} ${String(why.evidence.class ?? '')}`;
+  return refusals.filter((refusal) => !seen.has(keyOf(refusal)) && seen.add(keyOf(refusal)));
 }
 
 /** Walk every tree the declaration names, each root asked once, each its own step. */
@@ -241,14 +253,14 @@ function typed<Type extends string>(decl: PlaceKindDeclaration<Type>, classes: r
 }
 
 /** Why the classes a candidate carries refuse it before the kind's own are read: no place to visit, another kind's, no class of the kind. */
-function refusedByItsClasses<Type extends string>(decl: PlaceKindDeclaration<Type>, classes: readonly string[], trees: DeclaredTrees<Type>): string | null {
+function refusedByItsClasses<Type extends string>(decl: PlaceKindDeclaration<Type>, classes: readonly string[], trees: DeclaredTrees<Type>): AdmissionWhy | null {
   const kill = Object.entries(killsOf(decl)).find(([key]) => carries(classes, trees.kills[key]));
-  if (kill) return kill[1].reason;
+  if (kill) return kill[1].why;
   const other = Object.entries(decl.others).find(([key, { unlessTyped }]) =>
     carries(classes, trees.others[key]) && !(unlessTyped && typed(decl, classes, trees, unlessTyped)));
-  if (other) return other[1].reason;
+  if (other) return other[1].why;
   if (carries(classes, trees.place)) return null;
-  return (decl.noClass.unless ?? []).find(({ root }) => carries(classes, trees.noClass[root]))?.reason ?? decl.noClass.reason;
+  return (decl.noClass.unless ?? []).find(({ root }) => carries(classes, trees.noClass[root]))?.why ?? decl.noClass.why;
 }
 
 /** Whether an exception refuses a candidate whose own classes of the kind are `own`. */
@@ -263,19 +275,19 @@ function exceptionRefuses<Type extends string>(
 }
 
 /** Why the kind refuses a candidate its classes name: what it shares with another kind, or one of its exceptions. */
-function refusedByTheKind<Type extends string>(decl: PlaceKindDeclaration<Type>, classes: readonly string[], trees: DeclaredTrees<Type>): string | null {
+function refusedByTheKind<Type extends string>(decl: PlaceKindDeclaration<Type>, classes: readonly string[], trees: DeclaredTrees<Type>): AdmissionWhy | null {
   const notOwn = [...Object.values(trees.shared), ...(decl.notOwn ?? []).map((name) => trees.named[name] ?? EMPTY)];
   const own = classes.filter((c) => trees.place.has(c) && !notOwn.some((set) => set.has(c)));
   const shared = Object.entries(decl.shared ?? {}).find(([key]) => carries(classes, trees.shared[key]));
-  if (shared && own.length === 0) return shared[1].reason;
-  return (decl.exceptions ?? []).find((exception) => exceptionRefuses(decl, exception, classes, own, trees))?.reason ?? null;
+  if (shared && own.length === 0) return shared[1].why;
+  return (decl.exceptions ?? []).find((exception) => exceptionRefuses(decl, exception, classes, own, trees))?.why ?? null;
 }
 
 /** Whether a candidate is a place of the kind a traveller visits, and the type it is filed under (the order is the module's). */
 export function declaredVerdict<Type extends string>(decl: PlaceKindDeclaration<Type>, facts: PlaceFacts, trees: DeclaredTrees<Type>): DeclaredVerdict<Type> {
-  const reason = refusedByItsClasses(decl, facts.classes, trees) ?? refusedByTheKind(decl, facts.classes, trees);
-  if (reason) return { pass: false, reason };
-  if (!facts.onEarth || facts.lat === null || facts.lon === null) return { pass: false, reason: 'no point on Earth' };
+  const refused = refusedByItsClasses(decl, facts.classes, trees) ?? refusedByTheKind(decl, facts.classes, trees);
+  if (refused) return { pass: false, why: refused };
+  if (!facts.onEarth || facts.lat === null || facts.lon === null) return { pass: false, why: facts.onEarth ? why('no-coordinate') : why('off-earth') };
   return { pass: true, type: declaredType(decl, facts.classes, trees) };
 }
 

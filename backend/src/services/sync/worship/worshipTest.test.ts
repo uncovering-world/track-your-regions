@@ -9,6 +9,8 @@
  * tower, and the rule has to say the right thing about all of it.
  */
 
+import type { AdmissionWhy } from '@tyr/shared/admission';
+import { whyLine } from '../whyLine.js';
 import { describe, it, expect } from 'vitest';
 import { worshipVerdict, typeOf, type WorshipFacts } from './worshipTest.js';
 import {
@@ -145,7 +147,7 @@ const facts = (classes: string[], over: Partial<WorshipFacts> = {}): WorshipFact
 
 function reasonOf(v: ReturnType<typeof worshipVerdict>): string {
   expect(v.pass).toBe(false);
-  return (v as { reason: string }).reason;
+  return whyLine((v as { why: AdmissionWhy }).why);
 }
 
 describe('worshipVerdict — what it admits', () => {
@@ -213,8 +215,7 @@ describe('worshipVerdict — what it admits', () => {
     // structure, civil basilica, archaeological site`. Its destroyed class ends
     // its periods rather than refusing it (#2649); the civil basilica is what
     // keeps it out. The Basilica Julia is the same row.
-    expect(reasonOf(worshipVerdict(facts([DESTROYED, CIVIL_BASILICA, 'Q839954']), trees)))
-      .toBe('not a place to visit: civil basilica');
+    expect(reasonOf(worshipVerdict(facts([DESTROYED, CIVIL_BASILICA, 'Q839954']), trees))).toBe('not-a-place-to-visit: labels civil basilica');
   });
 
   it('refuses the Basilica of Maxentius: a Roman law court, not a church', () => {
@@ -223,8 +224,7 @@ describe('worshipVerdict — what it admits', () => {
     // `basilica` and so under `church building`. A basilica became a church
     // when Constantine borrowed the floor plan; the hall in the Forum did not.
     // Q1266234, the Basilica Ulpia (23), is the same row.
-    expect(reasonOf(worshipVerdict(facts([CIVIL_BASILICA, 'Q839954']), trees)))
-      .toBe('not a place to visit: civil basilica');
+    expect(reasonOf(worshipVerdict(facts([CIVIL_BASILICA, 'Q839954']), trees))).toBe('not-a-place-to-visit: labels civil basilica');
   });
 
   it("refuses the Auberge de Castille: the Prime Minister of Malta's office", () => {
@@ -232,16 +232,14 @@ describe('worshipVerdict — what it admits', () => {
     // 102 carrying the class, admitted and typed `monastery` because an auberge
     // is filed under `monastery`. The Knights Hospitaller were a religious
     // order; their inn was never somewhere anybody went to pray.
-    expect(reasonOf(worshipVerdict(facts([AUBERGE]), trees)))
-      .toBe('not a place to visit: auberge');
+    expect(reasonOf(worshipVerdict(facts([AUBERGE]), trees))).toBe('not-a-place-to-visit: labels auberge');
   });
 
   it('refuses a ruined chapel on a hill as the hill, ruin class or not', () => {
     // The lift is `destroyed building or structure` alone: every other kill
     // class still refuses whatever else the row carries, which is the rule the
     // Temple Mount is here for.
-    expect(reasonOf(worshipVerdict(facts([CHAPEL, RELIGIOUS_RUIN, DESTROYED, HILL]), trees)))
-      .toBe('not a place to visit: hill');
+    expect(reasonOf(worshipVerdict(facts([CHAPEL, RELIGIOUS_RUIN, DESTROYED, HILL]), trees))).toBe('not-a-place-to-visit: labels hill');
   });
 
   it('admits a place of worship on the equator and the prime meridian', () => {
@@ -261,16 +259,14 @@ describe('worshipVerdict — what it refuses', () => {
   it("refuses Solomon's Temple, which no class of worship names, not for having gone", () => {
     // Q223644: `destroyed building or structure`, and nothing else. The
     // destroyed class refuses nothing (#2649); no place-of-worship class does.
-    expect(reasonOf(worshipVerdict(facts([DESTROYED]), trees)))
-      .toBe('no place-of-worship class');
+    expect(reasonOf(worshipVerdict(facts([DESTROYED]), trees))).toBe('no-class');
   });
 
   it('refuses the Temple Mount as a neighbourhood, whatever else stands on it', () => {
     // Q193163: `hill, sacred mountain, compound, mosque, neighborhood`. The
     // mosque class does not save it: a kill class refuses whatever else the
     // row carries. The holy class lifts the hill and nothing else.
-    expect(reasonOf(worshipVerdict(facts([HILL, SACRED_MOUNTAIN, COMPOUND, MOSQUE, NEIGHBORHOOD]), trees)))
-      .toBe('not a place to visit: neighborhood');
+    expect(reasonOf(worshipVerdict(facts([HILL, SACRED_MOUNTAIN, COMPOUND, MOSQUE, NEIGHBORHOOD]), trees))).toBe('not-a-place-to-visit: labels neighborhood');
   });
 
   it('refuses the Leaning Tower of Pisa: a tower, not a place of worship', () => {
@@ -279,8 +275,7 @@ describe('worshipVerdict — what it refuses', () => {
     // its campanile, and nobody calls the campanile a place of worship: it is
     // a visit of a kind the catalogue does not carry yet.
     expect(reasonOf(worshipVerdict(facts([
-      'Q570116', MUSEUM, CHURCH_TOWER, 'Q797765', 'Q92755865', 'Q127038589']), trees)))
-      .toBe('a tower, not a place of worship: church tower');
+      'Q570116', MUSEUM, CHURCH_TOWER, 'Q797765', 'Q92755865', 'Q127038589']), trees))).toBe('tower-not-worship: labels church tower');
   });
 
   it('refuses the Kalyan Minaret and the Minaret of Jam in the same words', () => {
@@ -291,10 +286,8 @@ describe('worshipVerdict — what it refuses', () => {
     // the rule does not ask and both read alike — as do the Qutb Minar
     // (Q187635), the Hassan Tower (Q579331) and the Burana Tower (Q852032),
     // each of them `minaret` and nothing else.
-    expect(reasonOf(worshipVerdict(facts([MINARET]), trees)))
-      .toBe('a tower, not a place of worship: minaret');
-    expect(reasonOf(worshipVerdict(facts([MINARET, ARCHAEOLOGICAL_SITE]), trees)))
-      .toBe('a tower, not a place of worship: minaret');
+    expect(reasonOf(worshipVerdict(facts([MINARET]), trees))).toBe('tower-not-worship: labels minaret');
+    expect(reasonOf(worshipVerdict(facts([MINARET, ARCHAEOLOGICAL_SITE]), trees))).toBe('tower-not-worship: labels minaret');
   });
 
   it("refuses Giotto's Campanile, and Big Ben, which Wikidata types a steeple", () => {
@@ -304,27 +297,23 @@ describe('worshipVerdict — what it refuses', () => {
     // steeple, clock bell, bell`, and `part of` the Palace of Westminster — a
     // parliament, not a church. One tower is a cathedral's and one is a
     // parliament's, and the same sentence is true of both.
-    expect(reasonOf(worshipVerdict(facts([BELL_TOWER, 'Q12518']), trees)))
-      .toBe('a tower, not a place of worship: bell tower');
+    expect(reasonOf(worshipVerdict(facts([BELL_TOWER, 'Q12518']), trees))).toBe('tower-not-worship: labels bell tower');
     expect(reasonOf(worshipVerdict(facts([
       'Q3139104', 'Q1128637', 'Q1480017', 'Q391414', 'Q797765', 'Q853854',
-      'Q815448', STEEPLE, 'Q138800422', 'Q101401']), trees)))
-      .toBe('a tower, not a place of worship: steeple');
+      'Q815448', STEEPLE, 'Q138800422', 'Q101401']), trees))).toBe('tower-not-worship: labels steeple');
   });
 
   it('refuses Christ the Redeemer: a pilgrimage site is a designation, not a building', () => {
     // Q79961: `colossal statue of Jesus, pilgrimage site, colossal statue,
     // statue, monument`. It is Public art' already.
     expect(reasonOf(worshipVerdict(facts([
-      'Q29168169', PILGRIMAGE_SITE, 'Q1779653', STATUE, 'Q4989906']), trees)))
-      .toBe('no place-of-worship class');
+      'Q29168169', PILGRIMAGE_SITE, 'Q1779653', STATUE, 'Q4989906']), trees))).toBe('no-class');
   });
 
   it('refuses Rancho de San Rafael: a retreat center is a place to stay, not a place of worship', () => {
     // Q133504290 on the subset of 2026-11-02 (#2272): `real property,
     // geographic location, retreat center`, and a deprecated `ranch`.
-    expect(reasonOf(worshipVerdict(facts([REAL_PROPERTY, GEOGRAPHIC_LOCATION, RETREAT_CENTER]), trees)))
-      .toBe('a retreat center: a place to stay, not a place of worship');
+    expect(reasonOf(worshipVerdict(facts([REAL_PROPERTY, GEOGRAPHIC_LOCATION, RETREAT_CENTER]), trees))).toBe('retreat-center');
   });
 
   it('admits the Sāsanārakkha Buddhist Sanctuary, a vihāra that is a retreat center too', () => {
@@ -334,10 +323,8 @@ describe('worshipVerdict — what it refuses', () => {
   });
 
   it('refuses a place of worship on another globe, or without coordinates', () => {
-    expect(reasonOf(worshipVerdict(facts([MOSQUE], { onEarth: false }), trees)))
-      .toBe('not on Earth: its coordinate (P625) is on another globe');
-    expect(reasonOf(worshipVerdict(facts([MOSQUE], { lat: null, lon: null }), trees)))
-      .toBe('no coordinates of its own (P625)');
+    expect(reasonOf(worshipVerdict(facts([MOSQUE], { onEarth: false }), trees))).toBe('off-earth');
+    expect(reasonOf(worshipVerdict(facts([MOSQUE], { lat: null, lon: null }), trees))).toBe('no-coordinate');
   });
 
   // The two lists in full, written out. A table driven from the constant
@@ -349,31 +336,27 @@ describe('worshipVerdict — what it refuses', () => {
     // `structure of worship`. Four rows arrived on it in the first dry run —
     // Gehenna (47 sitelinks), Prague (29), the Mount of Olives (27), Sarajevo
     // (23) — and a traveller visits every one of them, none of them to pray.
-    expect(reasonOf(worshipVerdict(facts([JEWISH_CEMETERY]), trees)))
-      .toBe('not a place to visit: Jewish cemetery');
+    expect(reasonOf(worshipVerdict(facts([JEWISH_CEMETERY]), trees))).toBe('not-a-place-to-visit: labels Jewish cemetery');
   });
 
   it('refuses Powązki Cemetery, which Wikidata files under the worship tree too', () => {
     // Q109239160, `Latin Rite Catholic cemetery`: the same shape under a
     // different parent, which is why the two are listed separately.
-    expect(reasonOf(worshipVerdict(facts(['Q811165', CATHOLIC_CEMETERY]), trees)))
-      .toBe('not a place to visit: Latin Rite Catholic cemetery');
+    expect(reasonOf(worshipVerdict(facts(['Q811165', CATHOLIC_CEMETERY]), trees))).toBe('not-a-place-to-visit: labels Latin Rite Catholic cemetery');
   });
 
   it('refuses the Holy Trinity Column in Olomouc: a monument in a square', () => {
     // Q11741382 `Holy Trinity column`, Q26789694 `plague column`. The first is
     // under the worship tree and admitted it (40 sitelinks) and Vienna's
     // Pestsäule (22); the second is not under the tree and admits nothing.
-    expect(reasonOf(worshipVerdict(facts([TRINITY_COLUMN, 'Q26789694']), trees)))
-      .toBe('not a place to visit: Holy Trinity column');
+    expect(reasonOf(worshipVerdict(facts([TRINITY_COLUMN, 'Q26789694']), trees))).toBe('not-a-place-to-visit: labels Holy Trinity column');
   });
 
   it('refuses the Palais des Papes: a palace with a chapel in it is a palace', () => {
     // Q83400038 `palace of the Popes` is filed under `religious building` and
     // admitted the Apostolic Palace (59), Avignon (46) and Castel Gandolfo (23).
     // The Sistine Chapel enters on its own fame; the palace around it does not.
-    expect(reasonOf(worshipVerdict(facts(['Q16560', 'Q207694', PAPAL_PALACE]), trees)))
-      .toBe('not a place to visit: palace of the Popes');
+    expect(reasonOf(worshipVerdict(facts(['Q16560', 'Q207694', PAPAL_PALACE]), trees))).toBe('not-a-place-to-visit: labels palace of the Popes');
   });
 
   it('admits Boudhanath, a stupa Wikidata also calls a human settlement', () => {
@@ -404,8 +387,7 @@ describe('worshipVerdict — what it refuses', () => {
     // is what admits it, so the altar class is what refuses it — the visit is
     // the Museo dell'Ara Pacis, which is a museum. Measured on log 102's own
     // collection: the Ara Pacis is the only row in the run carrying it.
-    expect(reasonOf(worshipVerdict(facts([ARCHAEOLOGICAL_SITE, MUSEUM, 'Q97621821', SHRINE]), trees)))
-      .toBe('not a place to visit: arula (altar)');
+    expect(reasonOf(worshipVerdict(facts([ARCHAEOLOGICAL_SITE, MUSEUM, 'Q97621821', SHRINE]), trees))).toBe('not-a-place-to-visit: labels arula (altar)');
   });
 
   it('admits a holy place the building tree does not reach, as a holy site', () => {
@@ -432,47 +414,41 @@ describe('worshipVerdict — what it refuses', () => {
     // Mount Fuji (Q39231) names no faith but is a kami's mountain (`shintaisan`).
     expect(worshipVerdict(facts([MOUNTAIN, SACRED_MOUNTAIN, SHINTAISAN]), trees).pass).toBe(true);
     // A mountain no one holds holy is still a mountain.
-    expect(reasonOf(worshipVerdict(facts([MOUNTAIN]), trees))).toBe('not a place to visit: mountain');
+    expect(reasonOf(worshipVerdict(facts([MOUNTAIN]), trees))).toBe('not-a-place-to-visit: labels mountain');
   });
 
   it('refuses a holy mountain no faith or pilgrimage is named for', () => {
     // Kanchenjunga (Q82019): `mountain, sacred mountain`, and nothing more.
-    expect(reasonOf(worshipVerdict(facts([MOUNTAIN, SACRED_MOUNTAIN]), trees)))
-      .toBe('a holy mountain no faith or pilgrimage is named for (P140)');
+    expect(reasonOf(worshipVerdict(facts([MOUNTAIN, SACRED_MOUNTAIN]), trees))).toBe('not-a-place-to-visit: labels holy mountain, unnamedFaith true');
     // A holy valley is named as one: Muzdalifah (Q1788735) passes only for its faith.
-    expect(reasonOf(worshipVerdict(facts([VALLEY, SACRED_PLACE]), trees)))
-      .toBe('a holy valley no faith or pilgrimage is named for (P140)');
+    expect(reasonOf(worshipVerdict(facts([VALLEY, SACRED_PLACE]), trees))).toBe('not-a-place-to-visit: labels holy valley, unnamedFaith true');
   });
 
   it('refuses a holy object kept inside a building of worship or a museum', () => {
     // The Black Stone (Q715286) is located in the Masjid al-Haram.
     expect(reasonOf(worshipVerdict(facts([SACRED_PLACE],
-      { locatedIn: [{ label: 'Al-Masjid Al-Haram', classes: [MOSQUE] }] }), trees)))
-      .toBe('kept inside Al-Masjid Al-Haram, which is the place to visit');
+      { locatedIn: [{ label: 'Al-Masjid Al-Haram', classes: [MOSQUE] }] }), trees))).toBe('inside-a-venue: containerLabel Al-Masjid Al-Haram, holder worship');
     // The Pergamon Altar (Q158058) is located in the Pergamon Museum.
     expect(reasonOf(worshipVerdict(facts([SACRED_PLACE],
-      { locatedIn: [{ label: 'Pergamon Museum', classes: [MUSEUM] }] }), trees)))
-      .toBe('kept inside Pergamon Museum, which is the place to visit');
+      { locatedIn: [{ label: 'Pergamon Museum', classes: [MUSEUM] }] }), trees))).toBe('inside-a-venue: containerLabel Pergamon Museum, holder museum');
   });
 
   it('refuses a holy city and a holy city wall', () => {
     // Anuradhapura (Q5724): `sacred place, city, archaeological site`.
-    expect(reasonOf(worshipVerdict(facts([SACRED_PLACE, CITY, ARCHAEOLOGICAL_SITE]), trees)))
-      .toBe('a holy place that is a city, not a place of worship');
+    expect(reasonOf(worshipVerdict(facts([SACRED_PLACE, CITY, ARCHAEOLOGICAL_SITE]), trees))).toBe('not-a-place-to-visit: labels city');
   });
 
   it('refuses a holy river, a line no traveller stands at', () => {
     // The Ganges (Q5089): `river, sacred river`.
-    expect(reasonOf(worshipVerdict(facts([RIVER, SACRED_RIVER]), trees))).toBe('not a place to visit: river');
+    expect(reasonOf(worshipVerdict(facts([RIVER, SACRED_RIVER]), trees))).toBe('not-a-place-to-visit: labels river');
   });
 
   it.each(Object.entries(WORSHIP_KILL_CLASSES))('refuses a row typed only %s (%s)', (qid, label) => {
-    expect(reasonOf(worshipVerdict(facts([qid]), trees))).toBe(`not a place to visit: ${label}`);
+    expect(reasonOf(worshipVerdict(facts([qid]), trees))).toBe(`not-a-place-to-visit: labels ${label}`);
   });
 
   it.each(Object.entries(WORSHIP_PART_CLASSES))('refuses a bare %s (%s) as a tower', (qid, label) => {
-    expect(reasonOf(worshipVerdict(facts([qid]), trees)))
-      .toBe(`a tower, not a place of worship: ${label}`);
+    expect(reasonOf(worshipVerdict(facts([qid]), trees))).toBe(`tower-not-worship: labels ${label}`);
   });
 });
 

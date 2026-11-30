@@ -8,6 +8,7 @@
  * that runs the loop, which would be a cycle.
  */
 
+import type { AdmissionWhy } from '@tyr/shared/admission';
 import type { ChangeSetResult } from './changeSet.js';
 import type { SourceCompleteness } from './missingDetection.js';
 import type { SyncProgress, ErrorDetail, ContentsByKind } from './types.js';
@@ -22,7 +23,8 @@ import type { LifetimeReading } from './places/lifetime.js';
 export interface FilteredEntity {
   externalId: string;
   name: string;
-  reason: string;
+  /** The rule's code and what it read (#2650). */
+  why: AdmissionWhy;
   /**
    * Where the rule found it held, when it refused it as another place's:
    * item ids, nearest first (ADR-0102). Written on the refusal, where a works

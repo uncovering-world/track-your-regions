@@ -12,6 +12,7 @@
  * below the institution that owns it, and a fold map chains.
  */
 
+import { why } from '@tyr/shared/admission';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { collectTier1Museums } from './pipeline.js';
 import { fetchBroadPool, fetchClassPool, POOL_BANDS } from './queries.js';
@@ -49,11 +50,13 @@ describe('collectTier1Museums', () => {
     expect(out.refusedContents).toEqual([
       {
         externalId: 'Q900950', name: 'Film in the Collection',
-        reason: 'not a work of art by its classes: film (Q11424) — held by Louvre Museum',
+        why: why('not-a-museum-class', {
+          noun: 'work of art', classes: ['film'], classItems: ['Q11424'], heldBy: ['Q19675'], heldByLabels: ['Louvre Museum'],
+        }),
       },
       {
         externalId: 'Q900953', name: 'Lost Fresco of the Louvre',
-        reason: 'nobody can see it: lost painting — held by Louvre Museum',
+        why: why('works-unseen', { works: ['Lost Fresco of the Louvre'], unseen: ['lost painting'], heldBy: ['Q19675'], heldByLabels: ['Louvre Museum'] }),
       },
     ]);
     expect(louvre.artworks[0]).toMatchObject({
@@ -99,8 +102,7 @@ describe('collectTier1Museums', () => {
     const church = out.filtered.find((f) => f.externalId === 'Q1876');
     expect(church).toBeDefined();
     expect(church!.name).toBe('Santa Maria delle Grazie');
-    expect(church!.reason).toContain('not a museum class');
-    expect(church!.reason).toContain('The Last Supper');
+    expect(church!.why).toMatchObject({ code: 'not-a-museum-class', evidence: { noun: 'museum', namedBy: 'The Last Supper' } });
     // The department and the room both resolve to the Louvre, so neither is a loss.
     expect(out.filtered.map((f) => f.externalId)).not.toContain('Q3044768');
     expect(out.filtered.map((f) => f.externalId)).not.toContain('Q10292830');
@@ -130,9 +132,9 @@ describe('collectTier1Museums', () => {
     expect(out.items.map((i) => i.qid)).not.toContain('Q900012');
     expect(out.items.map((i) => i.qid)).not.toContain('Q900013');
 
-    const folded = out.filtered.filter((f) => f.reason.includes('inside its P361 container'));
+    const folded = out.filtered.filter((f) => f.why.code === 'folded-into' && f.why.evidence.why === 'container');
     expect(folded.map((f) => f.externalId).sort()).toEqual(['Q900012', 'Q900013']);
-    expect(folded.find((f) => f.externalId === 'Q900013')!.reason).toContain('Galleria');
+    expect(folded.find((f) => f.externalId === 'Q900013')!.why.evidence.intoLabel).toContain('Galleria');
   });
 
   it('names the class a work was collected under as its treasure type', async () => {
@@ -228,11 +230,11 @@ describe('collectTier1Museums', () => {
     expect(openDoor.mock.calls[0][0]).toContainEqual({ qid: 'Q900402', sitelinks: 20 });
     const almost = out.items.find((i) => i.qid === 'Q900311')!;
     expect(almost.admittedFor).toEqual({ qid: 'Q900402', label: 'Work Below the Threshold' });
-    expect(almost.readershipNote).toContain('read 276,677 times this year');
+    expect(almost.admissionWhy).toEqual(why('held-work', { item: 'Q900402', label: 'Work Below the Threshold', views: 276_677, burst: false }));
     expect(almost.artworks.find((a) => a.externalId === 'Q900402')?.readIconic).toBe(true);
     // A museum the line admits is asked nothing, and its works are badged by the line.
     const louvre = out.items.find((i) => i.qid === 'Q19675')!;
-    expect(louvre.readershipNote).toBeUndefined();
+    expect(louvre.admissionWhy).toBeUndefined();
     expect(louvre.artworks[0].readIconic).toBeUndefined();
   });
 
@@ -261,8 +263,7 @@ describe('collectTier1Museums', () => {
     expect(out.items.map((i) => i.qid)).not.toContain('Q866498');
 
     const palatina = out.filtered.find((f) => f.externalId === 'Q866498');
-    expect(palatina?.reason).toContain('folded into Palazzo Pitti');
-    expect(palatina?.reason).toContain('housed in');
+    expect(palatina?.why).toMatchObject({ code: 'folded-into', evidence: { intoLabel: 'Palazzo Pitti', why: 'door' } });
   });
 
   it('reports the collection that folded, not the door the walk went on from', async () => {
@@ -291,8 +292,7 @@ describe('collectTier1Museums', () => {
     expect(out.filtered).toContainEqual({
       externalId: 'Q49135',
       name: 'Isabella Stewart Gardner Museum',
-      reason: 'its famous works cannot be seen — The Storm on the Sea of Galilee (whereabouts unknown), '
-        + 'The Concert (whereabouts unknown)',
+      why: why('works-unseen', { works: ['The Storm on the Sea of Galilee', 'The Concert'], unseen: ['whereabouts unknown', 'whereabouts unknown'] }),
     });
     const linked = out.items.flatMap((i) => i.artworks.map((a) => a.externalId));
     expect(linked).not.toContain('Q2246489');
@@ -305,7 +305,7 @@ describe('collectTier1Museums', () => {
     // The MuseumsQuartier holds a work of unknown whereabouts and nothing else of ours; it is
     // an editorial exclusion, so the reason it is out is that one, not the missing work.
     const quarter = out.filtered.filter((f) => f.externalId === 'Q699943');
-    expect(quarter.map((f) => f.reason).join(' ')).not.toContain('cannot be seen');
+    expect(quarter.map((f) => f.why.code)).not.toContain('works-unseen');
   });
 
   it('judges the loss on what the venue would hold whole, not on the unseen work alone', async () => {
@@ -316,7 +316,7 @@ describe('collectTier1Museums', () => {
     // would be one, and would be told its famous works cannot be seen.
     expect(out.items.map((i) => i.qid)).not.toContain('Q900901');
     const hall = out.filtered.filter((f) => f.externalId === 'Q900901');
-    expect(hall.map((f) => f.reason).join(' ')).not.toContain('cannot be seen');
+    expect(hall.map((f) => f.why.code)).not.toContain('works-unseen');
   });
 
   it('folds the counterfactual as the run would, so a collection in an admitted palace is no loss', async () => {

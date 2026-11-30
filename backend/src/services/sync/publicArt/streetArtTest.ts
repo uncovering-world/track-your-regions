@@ -23,6 +23,7 @@
  * Pure: every fact is handed in.
  */
 
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { BURIAL_CLASSES, KILL_CLASSES, type PublicArtTrees } from './classes.js';
 import type { PublicArtType } from './kindRules.js';
 
@@ -90,7 +91,7 @@ export type StreetArtResult =
   | { pass: true; type: Extract<PublicArtType, 'street-art'> }
   /** Not refused, and not admitted either: a newcomer below the line, which the run never names. */
   | { pass: false; quiet: true }
-  | { pass: false; quiet?: false; reason: string };
+  | { pass: false; quiet?: false; why: AdmissionWhy };
 
 /** The marks a candidate carries, in words, for a refusal to name. */
 function marksOf(e: StreetArtFacts): string[] {
@@ -101,13 +102,13 @@ function marksOf(e: StreetArtFacts): string[] {
   ];
 }
 
-/** What a candidate is, when that is a place or a work of another kind; null when it is not. */
+/** What a candidate is, in plain words, when that is a place or a work of another kind; null when it is not. */
 function otherKind(e: StreetArtFacts, trees: PublicArtTrees): string | null {
-  if (e.classes.some((c) => trees.worship.has(c))) return 'a place of worship';
+  if (e.classes.some((c) => trees.worship.has(c))) return 'place of worship';
   const killed = e.classes.map((c) => KILL_CLASSES[c] ?? BURIAL_CLASSES[c]).find(Boolean);
-  if (killed) return `a ${killed}`;
+  if (killed) return killed;
   const root = e.excludedRoots.find((qid) => NOT_A_STREET_ART_PLACE[qid]);
-  return root ? NOT_A_STREET_ART_PLACE[root] : null;
+  return root ? NOT_A_STREET_ART_PLACE[root].replace(/^an? /, '') : null;
 }
 
 /**
@@ -125,17 +126,12 @@ export function streetArtVerdict(e: StreetArtFacts, trees: PublicArtTrees): Stre
   if (!e.admitted && (e.readers === null || marks.length < ENTER_MARKS)) return { pass: false, quiet: true };
 
   const kind = otherKind(e, trees);
-  if (kind) return { pass: false, reason: `${kind}: not a street-art place` };
-  if (e.lat === null || e.lon === null) return { pass: false, reason: 'no coordinate (P625): nowhere to stand' };
-  if (!e.onEarth) return { pass: false, reason: 'not on Earth: its coordinate (P625) is on another globe' };
+  if (kind) return { pass: false, why: why('street-art-kind', { kind }) };
+  if (e.lat === null || e.lon === null) return { pass: false, why: why('no-coordinate') };
+  if (!e.onEarth) return { pass: false, why: why('off-earth') };
 
   if (e.admitted && marks.length < STAY_MARKS && e.readers !== null && e.guided !== null) {
-    return {
-      pass: false,
-      reason: `no Atlas Obscura entry, no Wikivoyage guide and ${e.readers.toLocaleString('en')} readers a year: `
-        + `below the street-art line (${ENTER_MARKS} of those to enter, with ${e.readersMark.toLocaleString('en')} `
-        + `readers a year; ${STAY_MARKS} to stay)`,
-    };
+    return { pass: false, why: why('street-art-unmarked', { readers: e.readers }) };
   }
   return { pass: true, type: 'street-art' };
 }

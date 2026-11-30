@@ -12,6 +12,7 @@
  * and 78 m from it. It is kept from being a door only because it is named.
  */
 
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { ART_CLASSES } from './artTest.js';
 
 export interface VenueFacts {
@@ -104,7 +105,7 @@ export const HOUSE_MUSEUM_CLASSES: Record<string, string> = {
   Q5755620: 'historic house museum',
 };
 
-export type VenueResult = { pass: true } | { pass: false; reason: string };
+export type VenueResult = { pass: true } | { pass: false; why: AdmissionWhy };
 
 /**
  * What a kind counts as a venue: the classes an entity must carry one of, and
@@ -115,7 +116,7 @@ export type VenueResult = { pass: true } | { pass: false; reason: string };
 export interface VenueRule {
   classes: ReadonlySet<string>;
   siteVeto: boolean;
-  /** The word in the reason: `not a museum class`. */
+  /** The word in the reason: `not-a-museum-class` with this noun. */
   noun: string;
   /**
    * The library and archives trees: a work whose location is a reading room, or a department of
@@ -148,23 +149,23 @@ export function venueVerdict(e: VenueFacts, rule: VenueRule): VenueResult {
   const forgiven = museumDespiteHolding(e, rule);
   const killed = e.classes.filter((c) => KILL_CLASSES[c] && !(forgiven && HOLDING_CLASSES[c]));
   if (killed.length) {
-    return { pass: false, reason: `kill-list: ${killed.map((c) => KILL_CLASSES[c]).join('; ')}` };
+    return { pass: false, why: why('kill-list', { labels: killed.map((c) => KILL_CLASSES[c].split(' — ')[0]) }) };
   }
   // A venue whose item ends its existence is not refused: a museum's own end is
   // its closing, read as its membership's own standing, and any other venue's is
   // its building's, read by the building rule (`venueEnd`), which leaves Bamberg
   // Cathedral standing past the fire of 1081 (#2649).
   if (!e.classes.some((c) => rule.classes.has(c))) {
-    return { pass: false, reason: `not a ${rule.noun} class` };
+    return { pass: false, why: why('not-a-museum-class', { noun: rule.noun }) };
   }
   const houseMuseum = e.classes.some((c) => HOUSE_MUSEUM_CLASSES[c]);
   const site = e.classes.filter((c) => SITE_CLASSES[c] && !(houseMuseum && BUILDING_SITE_CLASSES.has(c)));
   if (rule.siteVeto && site.length && !e.classes.some((c) => ART_CLASSES[c])) {
-    return { pass: false, reason: `site, not a venue: ${site.map((c) => SITE_CLASSES[c]).join('; ')}` };
+    return { pass: false, why: why('site-not-venue', { classes: site.map((c) => SITE_CLASSES[c]) }) };
   }
   // Number.isFinite, not truthiness: a museum on the equator has a coordinate of 0.
   if (!Number.isFinite(e.lat) || !Number.isFinite(e.lon)) {
-    return { pass: false, reason: 'no coordinates of its own (P625)' };
+    return { pass: false, why: why('no-coordinate') };
   }
   return { pass: true };
 }

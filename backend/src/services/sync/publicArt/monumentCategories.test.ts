@@ -8,6 +8,7 @@
  * development subset of 2026-10-19 holds for it, read on 2026-11-04.
  */
 
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SparqlFn } from '../wikidataQueries.js';
 import type { EntityFacts } from './queries.js';
@@ -32,7 +33,7 @@ vi.mock('./monumentCategoryQueries.js', () => ({ fetchClassObjects: mocks.fetchC
 vi.mock('./streetArtQueries.js', () => ({ fetchRootsOfClasses: mocks.fetchRootsOfClasses }));
 
 import {
-  categoryNote, enterMonumentCategories, filedAsMonument, heldByCategory, MONUMENTS_CATEGORY, readMonumentCategories,
+  categoryWhy, enterMonumentCategories, filedAsMonument, heldByCategory, MONUMENTS_CATEGORY, readMonumentCategories,
   type MonumentCategoryReading,
 } from './monumentCategories.js';
 import { publicArtVerdict, type FiledAsMonument, type PublicArtFacts } from './publicArtTest.js';
@@ -140,9 +141,9 @@ describe('what the verdict reads of the category\'s candidates (#2171)', () => {
     expect(mocks.structureCategoriesOfItems).not.toHaveBeenCalled();
   });
 
-  it('names the categories in the curator\'s note', () => {
-    expect(categoryNote({ categories: ['Monuments and memorials in South Dakota'] }))
-      .toBe('Named by English Wikipedia\'s "Monuments and memorials in South Dakota"; no class of Wikidata names it a monument or memorial.');
+  it('names the categories in the curator\'s reason', () => {
+    expect(categoryWhy({ categories: ['Monuments and memorials in South Dakota'] }))
+      .toEqual({ code: 'named-by-category', evidence: { category: ['Monuments and memorials in South Dakota'] } });
   });
 });
 
@@ -197,10 +198,10 @@ const reading: MonumentCategoryReading = {
 };
 const filed = (e: PublicArtFacts): FiledAsMonument => filedAsMonument(e.qid, e.classes, reading);
 const verdictOf = (e: PublicArtFacts) => publicArtVerdict(e, trees, MONUMENTS_RULE, undefined, filed(e));
-const reasonOf = (e: PublicArtFacts): string => {
+const whyOf = (e: PublicArtFacts): AdmissionWhy => {
   const v = verdictOf(e);
   expect(v.pass).toBe(false);
-  return (v as { reason: string }).reason;
+  return (v as { why: AdmissionWhy }).why;
 };
 
 describe('what the category answers for a candidate no class of the kind names (#2171)', () => {
@@ -238,42 +239,42 @@ describe('what the category does not answer (#2171)', () => {
       containers: [{ qid: 'Q10855544', label: 'Galleria dell\'Accademia', classes: [ART_MUSEUM, MUSEUM_OF_ITALY, MUSEUM], relation: 'located in' }],
     });
     expect(verdictOf(david)).toEqual({
-      pass: false, reason: 'inside Galleria dell\'Accademia: a work of a museum, not a monument or memorial', heldIn: ['Q10855544'],
+      pass: false, why: why('inside-a-venue', { container: 'Q10855544', containerLabel: 'Galleria dell\'Accademia', holder: 'museum' }), heldIn: ['Q10855544'],
     });
   });
 
   it('refuses the khachkar as a type of place, not one place (#2248)', () => {
-    expect(reasonOf(facts({ qid: 'Q654476', classes: [GENRE_OF_SCULPTURE], lat: null, lon: null })))
-      .toBe('a type of place, not one place: Wikidata names 8,781 items as instances of it (#2248): not a monument or memorial');
+    expect(whyOf(facts({ qid: 'Q654476', classes: [GENRE_OF_SCULPTURE], lat: null, lon: null })))
+      .toEqual(why('type-not-place', { instances: 8781 }));
     // A class with no instance the subset holds is a type all the same.
     const subclass = filedAsMonument('Q7321974', [], { ...reading, classObjects: new Map([['Q7321974', { instances: 0, subclass: true }]]) });
     expect(publicArtVerdict(facts({ qid: 'Q7321974' }), trees, MONUMENTS_RULE, undefined, subclass))
-      .toEqual({ pass: false, reason: 'a type of place, not one place: Wikidata makes it a subclass of another class (#2248): not a monument or memorial' });
+      .toEqual({ pass: false, why: why('type-not-place', { instances: 0 }) });
   });
 
   it('refuses Last Address, which is no class on the subset, for having no point of its own', () => {
-    expect(reasonOf(facts({ qid: 'Q18408321', classes: [COMMUNITY_ACTION_GROUP], lat: null, lon: null })))
-      .toBe('no coordinates of its own (P625)');
+    expect(whyOf(facts({ qid: 'Q18408321', classes: [COMMUNITY_ACTION_GROUP], lat: null, lon: null })))
+      .toEqual(why('no-coordinate'));
   });
 
   it('refuses the Woodrow Wilson International Center for Scholars as an institution, by the kind\'s kill', () => {
-    expect(reasonOf(facts({ qid: 'Q872975', classes: [THINK_TANK, NONPROFIT], lat: null, lon: null })))
-      .toBe('not a monument or memorial: nonprofit organization');
+    expect(whyOf(facts({ qid: 'Q872975', classes: [THINK_TANK, NONPROFIT], lat: null, lon: null })))
+      .toEqual(why('not-this-kind', { label: 'nonprofit organization' }));
   });
 
   it('refuses ValuJet Flight 592 as an event', () => {
-    expect(reasonOf(facts({ qid: 'Q947452', classes: [AVIATION_ACCIDENT], lat: 25.9131, lon: -80.5781 })))
-      .toBe('not a monument or memorial: aviation accident');
+    expect(whyOf(facts({ qid: 'Q947452', classes: [AVIATION_ACCIDENT], lat: 25.9131, lon: -80.5781 })))
+      .toEqual(why('not-this-kind', { label: 'aviation accident' }));
     // The pulling down of Saddam Hussein's statue in 2003 is filed as a monument of Baghdad.
-    expect(reasonOf(facts({ qid: 'Q5451242', classes: ['Q17781833'], lat: 33.3149, lon: 44.4194 })))
-      .toBe('not a monument or memorial: destruction');
+    expect(whyOf(facts({ qid: 'Q5451242', classes: ['Q17781833'], lat: 33.3149, lon: 44.4194 })))
+      .toEqual(why('not-this-kind', { label: 'destruction' }));
   });
 
   it('refuses USS Indianapolis and USS Oklahoma as ships whose wrecks no kind holds, and keeps a museum ship', () => {
-    expect(reasonOf(facts({ qid: 'Q600180', classes: [HEAVY_CRUISER], lat: 12.0333, lon: 134.8 })))
-      .toBe('a ship, which no kind holds yet: not a monument or memorial');
-    expect(reasonOf(facts({ qid: 'Q948229', classes: [BATTLESHIP], lat: 24.9667, lon: -150.1 })))
-      .toBe('a ship, which no kind holds yet: not a monument or memorial');
+    expect(whyOf(facts({ qid: 'Q600180', classes: [HEAVY_CRUISER], lat: 12.0333, lon: 134.8 })))
+      .toEqual(why('no-kind-yet', { label: 'ship' }));
+    expect(whyOf(facts({ qid: 'Q948229', classes: [BATTLESHIP], lat: 24.9667, lon: -150.1 })))
+      .toEqual(why('no-kind-yet', { label: 'ship' }));
     // A vessel the item also types a museum is boarded: USS LST-325 is a museum ship.
     const museumShip = facts({ qid: 'Q6119988', classes: [BATTLESHIP, MUSEUM], lat: 37.97, lon: -87.57 });
     expect(publicArtVerdict(museumShip, trees, MONUMENTS_RULE, undefined, filed(museumShip)).pass).toBe(true);

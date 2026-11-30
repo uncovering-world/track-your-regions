@@ -14,7 +14,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { belowLineReason, contentsLine, lineStanding, parseSourceLine } from './sourceLine.js';
+import { belowLineWhy, contentsLine, lineStanding, parseSourceLine } from './sourceLine.js';
 
 describe('parseSourceLine', () => {
   it('reads the pair off api_config', () => {
@@ -114,9 +114,9 @@ describe('lineStanding', () => {
   });
 });
 
-describe('belowLineReason', () => {
-  it('gives every kind the same sentence, with both numbers in it', () => {
-    expect(belowLineReason(17, { enterSitelinks: 22, staySitelinks: 18 }))
-      .toBe("17 Wikipedia editions: below the world tier's line (22 to enter, 18 to stay)");
+describe('belowLineWhy', () => {
+  it('gives every kind the same code, with the editions and both numbers of the line', () => {
+    expect(belowLineWhy(17, { enterSitelinks: 22, staySitelinks: 18 }))
+      .toEqual({ code: 'below-line', evidence: { sitelinks: 17, line: 22, stay: 18 } });
   });
 });

@@ -5,7 +5,7 @@ import type { KindShare } from '../places/gather.js';
 import type { WorshipTrees, WorshipType } from './classes.js';
 import type { PoolEntity } from '../publicArt/queries.js';
 import type { SparqlFn } from '../wikidataQueries.js';
-import { belowWorldBars, keptNote, type WorldBars, type WorldRead } from '../places/worldBars.js';
+import { belowWorldBars, keptNote, type WorldRead } from '../places/worldBars.js';
 
 const MONASTERY = 'Q44613';
 
@@ -32,7 +32,6 @@ const READERS = new Map<string, number>([
   ...TAIL.map((r): [string, number] => [r.qid, 400]),
 ]);
 // The second highest editions (30) and readers (200,000), the sixth highest readers (10,000).
-const BARS: WorldBars = { editions: 30, readers: 200_000, guidedReaders: 10_000, pool: 51 };
 
 function share(admissionPool = true): KindShare<WorshipTrees> {
   const pool = new Map(ROWS.map((r) => [r.qid, { ...r, onEarth: true, lat: 50.94, lon: 6.96 } as PoolEntity]));
@@ -51,8 +50,8 @@ describe('classifyPlacesByFame, the world bars (ADR-0175)', () => {
     const { places } = await classifyPlacesByFame(share(), new Set(), sparql, { read: read() });
     // Mont-Saint-Michel Abbey is under the editions bar and over none of the readers' — 181,451 against 200,000.
     expect([...places.keys()]).toEqual([COLOGNE.qid, SECOND.qid, WELL_READ[0].qid]);
-    expect(places.get(WELL_READ[0].qid)?.note).toMatch(/^In the world tier by a guide's mark/);
-    expect(places.get(COLOGNE.qid)?.note).toBeUndefined();
+    expect(places.get(WELL_READ[0].qid)?.why).toMatchObject({ code: 'admitted-by-a-mark', evidence: { guide: true } });
+    expect(places.get(COLOGNE.qid)?.why).toBeUndefined();
   });
 
   it('keeps a held place at 0.8 of a bar, and refuses one under every stay bar by name', async () => {
@@ -61,14 +60,14 @@ describe('classifyPlacesByFame, the world bars (ADR-0175)', () => {
     expect(places.has(HELD.qid)).toBe(true);
     expect(places.has(MONT_SAINT_MICHEL.qid)).toBe(true);
     expect(filtered).toEqual([
-      { externalId: FALLEN.qid, name: FALLEN.label, reason: belowWorldBars({ qid: FALLEN.qid, editions: 12 }, read(), BARS) },
+      { externalId: FALLEN.qid, name: FALLEN.label, why: belowWorldBars({ qid: FALLEN.qid, editions: 12 }, read()) },
     ]);
   });
 
   it('decides on editions alone when no year of readers can be read, and keeps the held it cannot read', async () => {
     const { places } = await classifyPlacesByFame(share(), new Set([FALLEN.qid]), sparql, { read: read(null) });
     expect([...places.keys()]).toEqual([COLOGNE.qid, SECOND.qid, FALLEN.qid]);
-    expect(places.get(FALLEN.qid)?.note).toBe(keptNote({ qid: FALLEN.qid, editions: 12 }, 'no year of readers is read'));
+    expect(places.get(FALLEN.qid)?.why).toEqual(keptNote({ qid: FALLEN.qid, editions: 12 }, 'readers'));
   });
 
   it('decides by the readers\' bars and the readers it last read when no year can be read (ADR-0175 decision 6)', async () => {
@@ -84,9 +83,9 @@ describe('classifyPlacesByFame, the world bars (ADR-0175)', () => {
     // with no note, as it would with the year, and the chapel a guide uses enters on its 10,000; the abbey in
     // 12 editions read 2,000 times falls by them, said so.
     expect([...places.keys()]).toEqual([COLOGNE.qid, SECOND.qid, MONT_SAINT_MICHEL.qid, WELL_READ[0].qid]);
-    expect(places.get(MONT_SAINT_MICHEL.qid)?.note).toBeUndefined();
-    expect(filtered.map((f) => [f.externalId, f.reason])).toEqual([
-      [FALLEN.qid, expect.stringContaining('12 Wikipedia editions and 2,000 readers a year as last read')],
+    expect(places.get(MONT_SAINT_MICHEL.qid)?.why).toBeUndefined();
+    expect(filtered.map((f) => [f.externalId, f.why])).toEqual([
+      [FALLEN.qid, { code: 'below-world-bars', evidence: expect.objectContaining({ editions: 12, readers: 2_000, readersAsLastRead: true }) }],
     ]);
   });
 

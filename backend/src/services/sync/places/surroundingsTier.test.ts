@@ -5,6 +5,7 @@
  * where the run read the live service and no pool could be read.
  */
 
+import { why, type AdmissionCode } from '@tyr/shared/admission';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const gatherModule = vi.hoisted(() => ({ gatherPlaces: vi.fn(), shareOf: vi.fn() }));
@@ -32,7 +33,7 @@ const surroundings: SurroundingsKind<typeof trees> = {
   // The rule's own type: a bell tower before a plain tower, as towerType files them; a tower of no type is a 'tower'.
   typeOf: (classes, t) => (classes.some((c) => t.types['bell-tower'].has(c)) ? 'bell-tower' : 'tower'),
   verdict: (e, share) => ((share.facts.get(e.qid)?.classes ?? []).includes(TOWER)
-    ? { pass: true, type: 'tower' } : { pass: false, reason: 'not a tower: a mast' }),
+    ? { pass: true, type: 'tower' } : { pass: false, why: why('not-this-kind', { label: 'mast' }) }),
   logPrefix: '[test]',
 };
 const run = { sparql: vi.fn(), phase: vi.fn(), step: vi.fn() };
@@ -77,8 +78,8 @@ describe('the surroundings tier over a kind', () => {
     expect([...requests[0].admitted]).toEqual(['Q2', 'Q4']);
     expect(requests[0].kind.poolClasses()).toEqual({ broad: [], narrow: [] });
     expect(items.map((i) => [i.qid, i.tier, i.type])).toEqual([['Q2', 'surroundings', 'tower']]);
-    expect(items[0].readershipNote).toMatch(/^In the surroundings tier by the guides: within 150 km, 30 places of its density/);
-    expect(filtered).toEqual([{ externalId: 'Q4', name: 'A mast', reason: 'not a tower: a mast' }]);
+    expect(items[0].admissionWhy).toMatchObject({ code: 'admitted-surroundings', evidence: { by: ['guides'], radius: 150, neighbours: 30 } });
+    expect(filtered).toEqual([{ externalId: 'Q4', name: 'A mast', why: why('not-this-kind', { label: 'mast' }) }]);
   });
 
   it('asks the survivors by id with no candidate of the kind\'s editions, but with what they attach to the facts (#2037)', async () => {
@@ -134,7 +135,7 @@ describe('the surroundings tier over a kind', () => {
       : gathered.shares.get(k as never)));
     const { items, filtered } = await surroundingsReader(tunnels, ON).arrivals(run, sparql, gathered as never, new Set(), bored, new Set());
     expect(items.map((i) => [i.qid, i.type])).toEqual([['Q5450940', 'tunnel']]);
-    expect(filtered).toEqual([{ externalId: 'Q646091', name: 'Warnow Tunnel', reason: expect.stringMatching(/^a tunnel enters the surroundings tier only while a Wikivoyage edition uses it, and none does/) }]);
+    expect(filtered).toEqual([{ externalId: 'Q646091', name: 'Warnow Tunnel', why: { code: 'needs-a-guide', evidence: { type: 'tunnel', held: false, unread: false } } }]);
   });
 
   it('refuses a bridge no guide uses unless a heritage designation holds, read of those bridges alone (#2324)', async () => {
@@ -155,7 +156,7 @@ describe('the surroundings tier over a kind', () => {
     standingModule.subsetStandingFacts.mockResolvedValue(new Map([['Q1873911', { heritage: true }], ['Q706082', { heritage: false }]]));
     const { items, filtered } = await surroundingsReader(bridges, ON).arrivals(run, sparql, gathered as never, new Set(), crossings, new Set());
     expect(items.map((i) => i.qid).sort()).toEqual(['Q1873911', 'Q3397523']);
-    expect(filtered).toEqual([{ externalId: 'Q706082', name: 'Astoria–Megler Bridge', reason: expect.stringMatching(/^a bridge enters the surroundings tier only while a Wikivoyage edition uses it, and none does/) }]);
+    expect(filtered).toEqual([{ externalId: 'Q706082', name: 'Astoria–Megler Bridge', why: { code: 'needs-a-guide', evidence: { type: 'bridge', held: false, unread: false } } }]);
     // Asked of the two no guide uses, never of the one a guide does.
     expect(standingModule.subsetStandingFacts).toHaveBeenCalledWith(['Q1873911', 'Q706082']);
   });
@@ -196,9 +197,9 @@ describe('the surroundings tier over a kind', () => {
       const { items, filtered } = await surroundingsReader(typed, ON)
         .arrivals(run, sparql, gathered as never, new Set(), unbuilt, new Set([FINSE, ESCHBACH]), memory);
       expect(items.map((i) => [i.qid, i.type])).toEqual([[FINSE, 'tunnel'], [ESCHBACH, 'dam']]);
-      expect(items[0].readershipNote).toMatch(/^Kept in the surroundings tier, the guides' test unread: within 150 km, 1,089 places of its density: .*a Wikivoyage edition used this place when last read/);
+      expect(items[0].admissionWhy).toMatchObject({ code: 'kept-surroundings-unread', evidence: { unread: 'guides', radius: 150, neighbours: 1_089, guidedAsLastRead: true } });
       // The Warnow Tunnel enters by its editions, and is no sight while nothing the run read says a guide uses it.
-      expect(filtered).toEqual([{ externalId: WARNOW, name: 'Warnow Tunnel', reason: expect.stringMatching(/^a tunnel enters the surroundings tier only when a Wikivoyage edition uses it, and no Wikivoyage usage is built/) }]);
+      expect(filtered).toEqual([{ externalId: WARNOW, name: 'Warnow Tunnel', why: { code: 'needs-a-guide', evidence: { type: 'tunnel', held: false, unread: true } } }]);
       expect(log.mock.calls.map(([line]) => String(line)).some((line) => line.includes('no Wikivoyage usage is built, so the guides of the places it holds are as last read'))).toBe(true);
       log.mockRestore();
     });
@@ -215,7 +216,7 @@ describe('the surroundings tier over a kind', () => {
       const { items, filtered } = await surroundingsReader(typed, ON).arrivals(run, sparql, gathered as never, new Set([WARNOW]), unbuilt,
         new Set([FINSE]), { ...memory, guided: new Map([[FINSE, false]]) });
       expect(items).toEqual([]);
-      expect(filtered).toEqual([{ externalId: FINSE, name: 'Finse Tunnel', reason: expect.stringMatching(/^below the surroundings tier's cut: .*no Wikivoyage edition used this place when last read$/) }]);
+      expect(filtered).toEqual([{ externalId: FINSE, name: 'Finse Tunnel', why: { code: 'below-surroundings-cut', evidence: expect.objectContaining({ guidedAsLastRead: false }) } }]);
     });
 
     it('reads the build, not the memory, where the build is in place', async () => {
@@ -230,8 +231,8 @@ describe('the surroundings tier over a kind', () => {
       };
       const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
       const { items, filtered } = await surroundingsReader(typed, ON).arrivals(run, sparql, gathered as never, new Set(), built, new Set([FINSE]), memory);
-      expect(items.map((i) => [i.qid, i.readershipNote])).toEqual([[FINSE, expect.stringMatching(/^In the surroundings tier by the guides: /)]]);
-      expect(filtered).toEqual([{ externalId: WARNOW, name: 'Warnow Tunnel', reason: expect.stringMatching(/^a tunnel enters the surroundings tier only while a Wikivoyage edition uses it, and none does/) }]);
+      expect(items.map((i) => [i.qid, i.admissionWhy?.code, i.admissionWhy?.evidence.by])).toEqual([[FINSE, 'admitted-surroundings', ['guides']]]);
+      expect(filtered).toEqual([{ externalId: WARNOW, name: 'Warnow Tunnel', why: { code: 'needs-a-guide', evidence: { type: 'tunnel', held: false, unread: false } } }]);
       expect(log.mock.calls.map(([line]) => String(line)).some((line) => line.includes('as last read'))).toBe(false);
       log.mockRestore();
     });
@@ -267,8 +268,10 @@ describe('the surroundings tier over a kind', () => {
       const read = withVenues({ counts: new Map([['Q3', 40]]), around: new Map([['Q3', area]]) });
       const { items } = await surroundingsReader(lively, ON).arrivals(run, sparql, gathered as never, new Set(['Q1']), read, new Set());
       expect(items.map((i) => i.qid)).toEqual(['Q3']);
-      expect(items[0].readershipNote).toMatch(/^In the surroundings tier by the venues around it: /);
-      expect(items[0].readershipNote).toContain('40 cafés, restaurants and bars within 200 m of this place, the 10 liveliest of the 30 places of its kind within 150 km 46.5 at the median');
+      expect(items[0].admissionWhy).toMatchObject({
+        code: 'admitted-surroundings',
+        evidence: { by: ['venues'], venues: 40, venueRadiusM: 200, venueNeighbours: 30, best: 10, radius: 150, venueReference: 46.5 },
+      });
       // The same pool read for a kind that reads no venues leaves Q3 under the cut.
       const { items: none } = await surroundingsReader(surroundings, ON).arrivals(run, sparql, gathered as never, new Set(['Q1', 'Q2', 'Q4']), read, new Set());
       expect(none).toEqual([]);
@@ -283,8 +286,10 @@ describe('the surroundings tier over a kind', () => {
       });
       const { items } = await surroundingsReader(lively, ON).arrivals(run, sparql, gathered as never, new Set(['Q1']), read, new Set());
       expect(items.map((i) => i.qid)).toEqual(['Q3']);
-      expect(items[0].readershipNote).toContain('4.5 cafés, restaurants and bars per 100 m along its 1,308 m of street, '
-        + 'the 10 liveliest of the 30 streets of its kind read along their lines within 150 km 5 at the median');
+      expect(items[0].admissionWhy).toMatchObject({
+        code: 'admitted-surroundings',
+        evidence: { by: ['venues'], venues: 4.5, venuesAlongMetres: 1_308, venueNeighbours: 30, best: 10, radius: 150, venueReference: 5 },
+      });
     });
 
     it('lets no artery in by the venues along it, however lively', async () => {
@@ -310,7 +315,7 @@ describe('the surroundings tier over a kind', () => {
       const unread = withVenues({ unread: 'The OpenStreetMap layer in place was cut before it kept the cafés' });
       const memory = { bars: null, readers: new Map(), guided: new Map(), venued: new Set(['Q3']) };
       const kept = await surroundingsReader(lively, ON).arrivals(run, sparql, gathered as never, new Set(['Q1', 'Q2', 'Q4']), unread, new Set(['Q3']), memory);
-      expect(kept.items.map((i) => [i.qid, i.readershipNote?.startsWith('Kept in the surroundings tier, the venue test unread')])).toEqual([['Q3', true]]);
+      expect(kept.items.map((i) => [i.qid, i.admissionWhy?.code === 'kept-surroundings-unread' && i.admissionWhy.evidence.unread === 'venues'])).toEqual([['Q3', true]]);
       const fell = await surroundingsReader(lively, ON).arrivals(run, sparql, gathered as never, new Set(['Q1', 'Q2', 'Q4']), unread, new Set(['Q3']),
         { ...memory, venued: new Set() });
       expect(fell.items).toEqual([]);
@@ -350,7 +355,7 @@ describe('the surroundings tier over a kind', () => {
     expect([...requests[0].admitted].sort()).toEqual(['Q2', 'Q3', 'Q4']);
     expect(items.map((i) => i.qid)).toEqual(['Q2']);
     expect(filtered.find((f) => f.externalId === 'Q3')).toEqual({
-      externalId: 'Q3', name: 'Torre Prendiparte', reason: expect.stringMatching(/^below the surroundings tier's cut: within 150 km/),
+      externalId: 'Q3', name: 'Torre Prendiparte', why: { code: 'below-surroundings-cut', evidence: expect.objectContaining({ radius: 150 }) },
     });
   });
 
@@ -366,7 +371,7 @@ describe('the surroundings tier over a kind', () => {
       : gathered.shares.get(k as never)));
     const { filtered } = await surroundingsReader(surroundings, ON).arrivals(run, sparql, gathered as never, new Set(['Q1']), thinned, new Set(['Q6']));
     expect(filtered.find((f) => f.externalId === 'Q6')).toEqual({
-      externalId: 'Q6', name: 'Torre Scappi', reason: '1 Wikipedia editions, under the 2 the surroundings tier asks for',
+      externalId: 'Q6', name: 'Torre Scappi', why: { code: 'under-surroundings-editions', evidence: { editions: 1, floor: 2 } },
     });
   });
 
@@ -388,7 +393,7 @@ describe('the surroundings tier over a kind', () => {
       named: () => new Set(['Q9']),
       context,
       verdict: (e, _share, filed) => (filed.has(e.qid)
-        ? { pass: true, type: 'tower', note: 'Named by a category.' }
+        ? { pass: true, type: 'tower', why: why('named-by-category', { category: ['Monuments and memorials in Utah'] }) }
         : { pass: true, type: 'tower' }),
     };
     const reader = surroundingsReader(byEntrance, ON);
@@ -397,8 +402,10 @@ describe('the surroundings tier over a kind', () => {
     const [, requests] = gatherModule.gatherPlaces.mock.calls[0];
     expect([...requests[0].admitted].sort()).toEqual(['Q2', 'Q4', 'Q9']);
     expect([...context.mock.calls[0][3]]).toEqual(['Q9']);
-    // The rule's note before the cut's.
-    expect(items.find((i) => i.qid === 'Q9')?.readershipNote).toMatch(/^Named by a category\. In the surroundings tier by /);
+    // The rule's evidence beside the cut's, under the cut's code.
+    expect(items.find((i) => i.qid === 'Q9')?.admissionWhy).toMatchObject({
+      code: 'admitted-surroundings', evidence: { category: ['Monuments and memorials in Utah'] },
+    });
     // Without the entrance, a mountain is no candidate of the kind.
     gatherModule.gatherPlaces.mockClear();
     await surroundingsReader(surroundings, ON).arrivals(run, sparql, gathered as never, new Set(['Q1']), named, new Set());
@@ -425,24 +432,24 @@ describe('the surroundings tier over a kind', () => {
 
 describe('merging the surroundings tier into the run', () => {
   const row = (qid: string) => ({ qid });
-  const refusal = (qid: string, reason: string) => ({ externalId: qid, name: qid, reason });
+  const refusal = (qid: string, code: AdmissionCode) => ({ externalId: qid, name: qid, why: why(code) });
 
   it('never admits and refuses the same place in one pass, and lists a refusal once', () => {
     // The world line refused Q2 ('below the line'); the surroundings tier admits it. Q4 was refused by both.
     const items = [row('Q1')];
-    const filtered = [refusal('Q2', 'below the line'), refusal('Q4', 'not a tower: a mast')];
-    mergeSurroundings(items, filtered, { items: [row('Q2')], filtered: [refusal('Q4', 'not a tower: a mast'), refusal('Q5', 'below the surroundings tier\'s cut')] }, (i) => i.qid);
+    const filtered = [refusal('Q2', 'below-world-bars'), refusal('Q4', 'not-this-kind')];
+    mergeSurroundings(items, filtered, { items: [row('Q2')], filtered: [refusal('Q4', 'not-this-kind'), refusal('Q5', 'below-surroundings-cut')] }, (i) => i.qid);
     expect(items.map((i) => i.qid)).toEqual(['Q1', 'Q2']);
     expect(filtered.map((f) => f.externalId)).toEqual(['Q4', 'Q5']);
   });
 
   it('leaves a row the surroundings tier holds as it stands when the run did not read that tier (ADR-0175 decision 6)', () => {
     // Q6, a surroundings-tier tower, is refused by the world rule this run; the surroundings step was switched off.
-    const filtered = [refusal('Q6', 'not a tower: a mast'), refusal('Q4', 'not a tower: a mast')];
+    const filtered = [refusal('Q6', 'not-this-kind'), refusal('Q4', 'not-this-kind')];
     mergeSurroundings([row('Q1')], filtered, { items: [], filtered: [], skipped: 'switched off' }, (i) => i.qid, new Set(['Q6']));
     expect(filtered.map((f) => f.externalId)).toEqual(['Q4']);
     // Read, the same refusal stands: the tier that holds the row was asked.
-    const read = [refusal('Q6', 'not a tower: a mast')];
+    const read = [refusal('Q6', 'not-this-kind')];
     mergeSurroundings([row('Q1')], read, { items: [], filtered: [] }, (i) => i.qid, new Set(['Q6']));
     expect(read.map((f) => f.externalId)).toEqual(['Q6']);
   });
@@ -451,12 +458,12 @@ describe('merging the surroundings tier into the run', () => {
 describe('a landmark of the surroundings tier', () => {
   it('carries what the kind\'s rule answered beside its type — the artwork answer and the makers — and the tier', () => {
     const row = surroundingsLandmark(entity('Q7', 'Fontana della Terrina', 4), ['Q483453'],
-      { pass: true, type: 'fountain', artwork: true, creators: ['Q1'] }, 'In the surroundings tier by the guides: …');
-    expect(row).toMatchObject({ qid: 'Q7', type: 'fountain', artwork: true, creators: ['Q1'], tier: 'surroundings', readershipNote: 'In the surroundings tier by the guides: …' });
+      { pass: true, type: 'fountain', artwork: true, creators: ['Q1'] }, why('admitted-surroundings', { by: ['guides'] }));
+    expect(row).toMatchObject({ qid: 'Q7', type: 'fountain', artwork: true, creators: ['Q1'], tier: 'surroundings', admissionWhy: why('admitted-surroundings', { by: ['guides'] }) });
   });
 
   it('keeps the place\'s defaults where the rule answers a type alone', () => {
-    const row = surroundingsLandmark(entity('Q8', 'Torre Prendiparte', 3), [TOWER], { pass: true, type: 'tower' }, 'note');
+    const row = surroundingsLandmark(entity('Q8', 'Torre Prendiparte', 3), [TOWER], { pass: true, type: 'tower' }, null);
     expect(row).toMatchObject({ artwork: false, creators: [], tier: 'surroundings' });
   });
 });

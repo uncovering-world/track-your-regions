@@ -44,7 +44,7 @@ vi.mock('./publicArt/pipeline.js', () => ({
 // What the monuments categories' candidates are read for (#2171); its own spec is monumentCategories.test.ts.
 vi.mock('./publicArt/monumentCategories.js', () => ({
   readMonumentCategories: vi.fn(async () => ({ categories: new Map(), classObjects: new Map(), roots: new Map() })),
-  filedAsMonument: vi.fn(), categoryNote: vi.fn(),
+  filedAsMonument: vi.fn(), categoryWhy: vi.fn(),
 }));
 // The surroundings tier is its own module's (`surroundingsTier.test.ts`); here it brings nothing.
 const surroundingsArrivals = vi.hoisted(() => vi.fn(async () => ({ items: [], filtered: [] } as { items: never[]; filtered: never[]; skipped?: string })));
@@ -501,16 +501,14 @@ describe('public art in the place pass', () => {
     const context: SyncRunContext = {
       dryRun: false, syncLogId: 9, onLocationsChanged: vi.fn(), withdrawalSkippedReason: null,
     };
-    const note = 'Admitted below the sitelinks line, read 193,801 times this year in every counted edition, '
-      + "over the readership door's bar of 115,121. Can a visitor see it there now?";
-    const kelpies = landmark({ qid: 'Q16988858', label: 'The Kelpies', sitelinks: 17, readershipNote: note });
+    const why = { code: 'held-work' as const, evidence: { item: 'Q16988858', label: 'The Kelpies', views: 193_801, burst: false } };
+    const kelpies = landmark({ qid: 'Q16988858', label: 'The Kelpies', sitelinks: 17, admissionWhy: why });
 
     await (await configOf()).processItem(kelpies, progress(), context);
-    expect(mockedUpsert.mock.calls[0][0].metadata.admissionNote).toBe(note);
-    // Absent where the line admitted the work: the kind's facts are written
-    // whole (`kindFacts.ts`), so a question answered once does not linger.
+    expect(mockedUpsert.mock.calls[0][0].admissionWhy).toEqual(why);
+    // Null where the line admitted the work, so a question answered once does not linger.
     await (await configOf()).processItem(landmark(), progress(), context);
-    expect(mockedUpsert.mock.calls[1][0].metadata).not.toHaveProperty('admissionNote');
+    expect(mockedUpsert.mock.calls[1][0].admissionWhy).toBeNull();
     // A Monuments & memorials item the line admits carries no door's question
     // (the third bar asks one only under the line, ADR-0175 decision 1); and what it
     // writes lands on its own membership, never on Public art's, so it could

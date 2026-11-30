@@ -4,6 +4,7 @@
  * (the canals on the subset of 2026-11-02, #2272).
  */
 
+import { why } from '@tyr/shared/admission';
 import { describe, it, expect } from 'vitest';
 import { squareVerdict, type SquareFacts, type SquareTrees } from './kind.js';
 import { DESCENT, SQUARES_DECLARATION } from './classes.js';
@@ -81,21 +82,21 @@ describe('squareVerdict', () => {
   });
 
   it.each([
-    ['the Gemonian stairs, an archaeological site whatever its end', [STAIRS, ARCHAEOLOGICAL_SITE, DESTROYED], 'an archaeological site, not a square'],
-    ['the Charles Bridge, which Prague files as a street', [STONE_BRIDGE, STREET], 'a bridge, not a street'],
-    ['Al-Aqsa, a mosque Wikidata files under squares', [MOSQUE], 'a place of worship, not a square'],
-    ['the Roman Forum', [SQUARE, ARCHAEOLOGICAL_SITE], 'an archaeological site, not a square'],
-    ['the Roman Agora of Athens, a square and an agora', [SQUARE, AGORA], 'an ancient agora: an archaeological site, not a square'],
-    ['Las Ventas, a plaza de toros', [BULLRING], 'a bullring, not a square'],
-    ['the M25', [MOTORWAY], 'a motorway, not a street a visitor walks'],
-    ['a road no class of the kind names', [ROAD], 'no square or street class'],
-    ['Venice\'s Grand Canal, a canal and a bare thoroughfare', [CANAL, THOROUGHFARE], 'a canal, not a street'],
+    ['the Gemonian stairs, an archaeological site whatever its end', [STAIRS, ARCHAEOLOGICAL_SITE, DESTROYED], why('not-this-kind', { class: 'Q839954', label: 'archaeological site' })],
+    ['the Charles Bridge, which Prague files as a street', [STONE_BRIDGE, STREET], why('not-this-kind', { class: 'Q12280', label: 'bridge' })],
+    ['Al-Aqsa, a mosque Wikidata files under squares', [MOSQUE], why('not-this-kind', { class: 'Q1370598', label: 'place of worship' })],
+    ['the Roman Forum', [SQUARE, ARCHAEOLOGICAL_SITE], why('not-this-kind', { class: 'Q839954', label: 'archaeological site' })],
+    ['the Roman Agora of Athens, a square and an agora', [SQUARE, AGORA], why('not-this-kind', { class: 'Q187909', label: 'ancient agora' })],
+    ['Las Ventas, a plaza de toros', [BULLRING], why('not-this-kind', { class: 'Q1193438', label: 'bullring' })],
+    ['the M25', [MOTORWAY], why('not-this-kind', { class: 'Q46622', label: 'motorway' })],
+    ['a road no class of the kind names', [ROAD], why('no-class')],
+    ['Venice\'s Grand Canal, a canal and a bare thoroughfare', [CANAL, THOROUGHFARE], why('not-this-kind', { class: 'Q12284', label: 'canal' })],
   ])('refuses %s', (_name, classes, reason) => {
-    expect(squareVerdict(at(classes), trees)).toEqual({ pass: false, reason });
+    expect(squareVerdict(at(classes), trees)).toEqual({ pass: false, why: reason });
   });
 
   it('refuses a place with no point on Earth', () => {
     expect(squareVerdict({ classes: [SQUARE], onEarth: true, lat: null, lon: null }, trees))
-      .toEqual({ pass: false, reason: 'no point on Earth' });
+      .toEqual({ pass: false, why: why('no-coordinate') });
   });
 });

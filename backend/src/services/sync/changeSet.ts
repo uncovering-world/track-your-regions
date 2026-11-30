@@ -243,19 +243,11 @@ export interface ChangeSetResult {
  * a museum's nature, the counts of a venue's works, the item it admitted the
  * place for — is the same shape and is no key of the record at all: it is
  * kept with the membership (`ruleReads.ts`, #2650) and never enters metadata
- * or this diff. `admissionNote` is the sentence the rule wrote for the curator
- * screen — about a museum it held for a person to decide, or (#895, ADR-0060
- * decision 2) about a site it admitted on the map's word alone — re-derived on
- * every pass, and a question a run answers again every time it runs is not a
- * question to put to a person.
+ * or this diff, and so is why the rule admitted it, its code and figures
+ * (`admission_code`, #2650).
  */
 export const SYNC_OWNED_METADATA_KEYS = [
   'sitelinksCount',
-  // The question a kind's run asks a curator about the place's admission:
-  // Archaeology's rule, or a readership door on a place it alone admitted
-  // (ADR-0056). On the kind's own membership (`kindFacts.ts`), so a place two
-  // kinds hold carries both kinds' questions.
-  'admissionNote',
   // What OpenStreetMap said about a site, and when (ADR-0059 decision 2). The
   // run's own reading, re-derived every pass and stamped with the date it was
   // read: a curator cannot be right about which object carried the tag, and a

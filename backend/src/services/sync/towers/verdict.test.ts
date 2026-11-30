@@ -6,6 +6,7 @@
  * a traveller would name.
  */
 
+import { why } from '@tyr/shared/admission';
 import { describe, it, expect } from 'vitest';
 import { PUBLIC_CLOCK_CLASSES } from '../publicArt/classes.js';
 import { towerVerdict, type TowerFacts, type TowerTrees } from './kind.js';
@@ -120,17 +121,17 @@ describe('towerVerdict', () => {
   });
 
   it.each([
-    ['the Tower of Hercules, a lighthouse', [ANCIENT_LIGHTHOUSE, MONUMENT, FORTIFIED_TOWER, LIGHTHOUSE], 'a lighthouse, not a tower'],
-    ['the Burj Khalifa, a skyscraper', [SKYSCRAPER, LANDMARK], 'a skyscraper, not a tower'],
-    ['Hagia Sophia, a mosque with minarets', [MINOR_BASILICA, MOSQUE, MUSEUM, CHURCH_BUILDING, MINARET], 'a place of worship with a tower, not a tower'],
-    ['Su Nuraxi, a nuraghe', [ARCHAEOLOGICAL_SITE, NURAGHE, MUSEUM], 'an archaeological site, not a tower'],
-    ['a monument no tower class names', [MONUMENT], 'no tower class'],
-    ['Cœur Défense, a complex of office towers', [TOWER, BUILDING_COMPLEX], 'a building complex, not a tower'],
-    ['the Prague Astronomical Clock, filed as a bell tower for its bells', [ASTRONOMICAL_CLOCK, BELL_TOWER], 'a public clock, which Public art offers, not a tower'],
-    ['HM Fort Roughs, the sea fort of "Sealand"', [MAUNSELL_FORT], 'a sea fort, not a tower'],
-    ['the Red Sands Fort, a Maunsell fort', [MAUNSELL_FORT], 'a sea fort, not a tower'],
+    ['the Tower of Hercules, a lighthouse', [ANCIENT_LIGHTHOUSE, MONUMENT, FORTIFIED_TOWER, LIGHTHOUSE], why('not-this-kind', { class: 'Q39715', label: 'lighthouse' })],
+    ['the Burj Khalifa, a skyscraper', [SKYSCRAPER, LANDMARK], why('not-this-kind', { class: 'Q11303', label: 'skyscraper' })],
+    ['Hagia Sophia, a mosque with minarets', [MINOR_BASILICA, MOSQUE, MUSEUM, CHURCH_BUILDING, MINARET], why('not-this-kind', { class: 'Q1370598', label: 'place of worship with a tower' })],
+    ['Su Nuraxi, a nuraghe', [ARCHAEOLOGICAL_SITE, NURAGHE, MUSEUM], why('not-this-kind', { class: 'Q839954', label: 'archaeological site' })],
+    ['a monument no tower class names', [MONUMENT], why('no-class')],
+    ['Cœur Défense, a complex of office towers', [TOWER, BUILDING_COMPLEX], why('not-this-kind', { class: 'Q1497364', label: 'building complex' })],
+    ['the Prague Astronomical Clock, filed as a bell tower for its bells', [ASTRONOMICAL_CLOCK, BELL_TOWER], why('another-kind', { class: 'Q5275', label: 'astronomical clock', kindId: 3 })],
+    ['HM Fort Roughs, the sea fort of "Sealand"', [MAUNSELL_FORT], why('not-this-kind', { class: 'Q20097897', label: 'sea fort' })],
+    ['the Red Sands Fort, a Maunsell fort', [MAUNSELL_FORT], why('not-this-kind', { class: 'Q20097897', label: 'sea fort' })],
   ])('refuses %s', (_name, classes, reason) => {
-    expect(towerVerdict(at(classes), trees)).toEqual({ pass: false, reason });
+    expect(towerVerdict(at(classes), trees)).toEqual({ pass: false, why: reason });
   });
 
   it('admits the Warsaw radio mast, collapsed in 1991: a tower that went keeps its record, and its periods end (#2649)', () => {
@@ -139,8 +140,8 @@ describe('towerVerdict', () => {
 
   it('refuses a tower with no point on Earth', () => {
     expect(towerVerdict({ classes: [TOWER], onEarth: true, lat: null, lon: null }, trees))
-      .toEqual({ pass: false, reason: 'no point on Earth' });
+      .toEqual({ pass: false, why: why('no-coordinate') });
     expect(towerVerdict({ classes: [TOWER], onEarth: false, lat: 1, lon: 1 }, trees))
-      .toEqual({ pass: false, reason: 'no point on Earth' });
+      .toEqual({ pass: false, why: why('off-earth') });
   });
 });

@@ -1,3 +1,5 @@
+import type { AdmissionWhy } from '@tyr/shared/admission';
+import { whyLine } from '../whyLine.js';
 import { describe, expect, it, vi } from 'vitest';
 
 const { subsetItemStatements } = vi.hoisted(() => ({ subsetItemStatements: vi.fn() }));
@@ -49,7 +51,7 @@ const facts = (over: Partial<PublicArtFacts>): PublicArtFacts => ({
 
 function reasonOf(v: ReturnType<typeof publicArtVerdict>): string {
   expect(v.pass).toBe(false);
-  return (v as { reason: string }).reason;
+  return whyLine((v as { why: AdmissionWhy }).why);
 }
 
 describe('isOneArtistsGarden', () => {
@@ -162,28 +164,24 @@ describe('the verdict on a sculpture garden', () => {
     const vigeland = facts({ classes: [GARDEN], heldMakers: [[VIGELAND], [VIGELAND], [], [VIGELAND], [], [VIGELAND]] });
     expect(publicArtVerdict(vigeland, trees, art)).toMatchObject({ pass: true, type: 'sculpture', artwork: true });
     // Monuments & memorials takes no garden for its maker: it is no memorial.
-    expect(reasonOf(publicArtVerdict(vigeland, trees, monuments))).toBe('not a monument or memorial: sculpture garden');
+    expect(reasonOf(publicArtVerdict(vigeland, trees, monuments))).toBe('not-this-kind: label sculpture garden');
     // It takes Nagasaki Peace Park (Q93490), a sculpture garden and a memorial
     // park, and there the garden's class still answers as an artwork's.
     expect(publicArtVerdict(facts({ qid: 'Q93490', classes: [GARDEN, 'Q12327290'] }), trees, monuments))
       .toMatchObject({ pass: true, artwork: true });
     // Storm King holds one work Wikidata gives a maker, Andy Goldsworthy's: one is not enough.
-    expect(reasonOf(publicArtVerdict(facts({ classes: [GARDEN], heldMakers: [['Q357126'], []] }), trees, art)))
-      .toBe('not public art: sculpture garden');
+    expect(reasonOf(publicArtVerdict(facts({ classes: [GARDEN], heldMakers: [['Q357126'], []] }), trees, art))).toBe('not-this-kind: label sculpture garden');
     // The Hakone Open-Air Museum's works name Picasso and Tumarkin.
-    expect(reasonOf(publicArtVerdict(facts({ classes: [GARDEN], heldMakers: [['Q5593'], ['Q777441']] }), trees, art)))
-      .toBe('not public art: sculpture garden');
+    expect(reasonOf(publicArtVerdict(facts({ classes: [GARDEN], heldMakers: [['Q5593'], ['Q777441']] }), trees, art))).toBe('not-this-kind: label sculpture garden');
     // A work naming two makers names two.
-    expect(reasonOf(publicArtVerdict(facts({ classes: [GARDEN], heldMakers: [[VIGELAND], [VIGELAND, 'Q5593']] }), trees, art)))
-      .toBe('not public art: sculpture garden');
+    expect(reasonOf(publicArtVerdict(facts({ classes: [GARDEN], heldMakers: [[VIGELAND], [VIGELAND, 'Q5593']] }), trees, art))).toBe('not-this-kind: label sculpture garden');
     // Bomarzo: no work of it names anyone, so nothing tells.
-    expect(reasonOf(publicArtVerdict(facts({ classes: [GARDEN] }), trees, art))).toBe('not public art: sculpture garden');
+    expect(reasonOf(publicArtVerdict(facts({ classes: [GARDEN] }), trees, art))).toBe('not-this-kind: label sculpture garden');
     // Millesgården is Carl Milles's and an art museum: his garden all the same.
     expect(publicArtVerdict(facts({ classes: [GARDEN, ART_MUSEUM], heldMakers: [['Q48548'], ['Q48548']] }), trees, art))
       .toMatchObject({ pass: true, type: 'sculpture', artwork: true });
     // A collection typed a museum stays refused as a garden: the Hakone Open-Air Museum.
-    expect(reasonOf(publicArtVerdict(facts({ classes: [GARDEN, ART_MUSEUM], heldMakers: [['Q5593'], ['Q777441']] }), trees, art)))
-      .toBe('not public art: sculpture garden');
+    expect(reasonOf(publicArtVerdict(facts({ classes: [GARDEN, ART_MUSEUM], heldMakers: [['Q5593'], ['Q777441']] }), trees, art))).toBe('not-this-kind: label sculpture garden');
     // Park Güell is a sculpture garden and a park, and both works Wikidata
     // places in it are Gaudí's: a park refuses nothing here.
     expect(publicArtVerdict(facts({ classes: [GARDEN, 'Q22698'], heldMakers: [['Q25328'], ['Q25328']] }), trees, art))
@@ -194,8 +192,7 @@ describe('the verdict on a sculpture garden', () => {
     expect(publicArtVerdict(tarot, trees, art))
       .toMatchObject({ pass: true, type: 'sculpture', artwork: true });
     // A garden that is also a hall of fame keeps that kill.
-    expect(reasonOf(publicArtVerdict(facts({ classes: [GARDEN, 'Q1046088'], heldMakers: [[VIGELAND], [VIGELAND]] }), trees, art)))
-      .toBe('not public art: hall of fame');
+    expect(reasonOf(publicArtVerdict(facts({ classes: [GARDEN, 'Q1046088'], heldMakers: [[VIGELAND], [VIGELAND]] }), trees, art))).toBe('not-this-kind: label hall of fame');
   });
 
 });

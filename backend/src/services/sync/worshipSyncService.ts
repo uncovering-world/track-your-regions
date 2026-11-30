@@ -261,11 +261,11 @@ async function fetchWorshipItems(
   const { gathered, run, surroundings: surroundingsPool } = await gather(progress);
   const surroundingsHeld = await admittedExternalIds(WORSHIP_SOURCE_ID, undefined, 'surroundings');
   const surroundings = await surroundingsArrivals(run, sparql, WORSHIP_SURROUNDINGS, shareOf(gathered, WORSHIP_KIND).trees, new Set(items.map((p) => p.qid)),
-    (entity, classes, { type }, note): CollectedPlaceOfWorship => ({
+    (entity, classes, { type }, why): CollectedPlaceOfWorship => ({
       qid: entity.qid, label: entity.label, description: entity.description, lat: entity.lat!, lon: entity.lon!,
       imageUrl: entity.imageUrl, itemPictures: entity.itemPictures, sitelinks: entity.sitelinks, countryLabel: entity.countryLabel,
       articleUrl: entity.articleUrl, website: entity.website, type: (type || null) as CollectedPlaceOfWorship['type'], classes,
-      artworks: [], door: 'place', readershipNote: note, tier: 'surroundings',
+      artworks: [], door: 'place', admissionWhy: why, tier: 'surroundings',
     }), await surroundingsPool(), surroundingsHeld, undefined, history.memory);
   mergeSurroundings(items, filtered, surroundings, (place) => place.qid, surroundingsHeld);
   // Not read this run (`surroundings.skipped`): its rows stay as they are.
@@ -359,10 +359,6 @@ async function processPlace(
     // fetched, or the row's own credit where the picture has not changed —
     // never the one from a different photograph. See `creditToWrite`.
     ...creditPatch(place.qid, place.imageUrl),
-    // The question a place the readership door alone admitted puts to a curator
-    // (ADR-0056), null where it asks none. The kind's own, kept on its
-    // membership (`kindFacts.ts`).
-    admissionNote: place.readershipNote ?? null,
   };
 
   const { experienceId, changeSet, nameSnapshot, returnedFromMissing, location } = await upsertExperienceRecord({
@@ -381,6 +377,8 @@ async function processPlace(
     imageUrl: place.imageUrl,
     itemPictures: place.itemPictures,
     metadata,
+    // Why the rule admits it, written on the membership as its code and evidence.
+    admissionWhy: place.admissionWhy ?? null,
     // Every class the rule read and the treasures the pass placed: the run's
     // reading, kept with the membership (`ruleReads.ts`).
     ruleReads: {

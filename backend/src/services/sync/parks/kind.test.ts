@@ -3,6 +3,7 @@
  * off the kind's own pool, as for the live kinds (#2254).
  */
 
+import { why } from '@tyr/shared/admission';
 import { describe, it, expect, vi } from 'vitest';
 
 vi.mock('../../dumps/readership/workReadership.js', () => ({ readershipYear: vi.fn(), readWorks: vi.fn() }));
@@ -73,6 +74,6 @@ describe('classifyParks', () => {
     expect(result.items.map((item) => [item.qid, item.type])).toEqual([
       ['Q160409', 'park'], ['Q9000005', 'park'], ['Q9000003', 'park'], ['Q9000004', 'park'],
     ]);
-    expect(result.filtered).toEqual([{ externalId: 'Q562211', name: 'Ohlsdorf Cemetery', reason: 'a cemetery, not a park' }]);
+    expect(result.filtered).toEqual([{ externalId: 'Q562211', name: 'Ohlsdorf Cemetery', why: why('not-this-kind', { class: 'Q39614', label: 'cemetery' }) }]);
   });
 });

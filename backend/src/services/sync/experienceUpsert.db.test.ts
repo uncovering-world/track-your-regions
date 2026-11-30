@@ -1,6 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from './experienceUpsert.js';
+import { why } from '@tyr/shared/admission';
 import { markNotAdmitted } from './admission.js';
 import { countSeenAmongActive, flagMissingExperiences } from './missingDetection.js';
 import { lockSourcedExperience } from '../../db/experienceWriter.js';
@@ -182,7 +183,7 @@ describe('a run reaches its places through its own membership (ADR-0084)', () =>
   });
 
   it('keeps admitted the membership the sweep\'s run still names, on that place', async () => {
-    await markNotAdmitted(archaeology, [LOUVRE_QID], 'not in the admitted set', false, null);
+    await markNotAdmitted(archaeology, [LOUVRE_QID], why('not-in-run'), false, null);
 
     const memberships = await pool.query(
       `SELECT source_id, admission FROM source_records WHERE experience_id = $1 ORDER BY source_id`,
@@ -195,7 +196,7 @@ describe('a run reaches its places through its own membership (ADR-0084)', () =>
   });
 
   it('refuses only its own membership when the run stops admitting the place', async () => {
-    await markNotAdmitted(archaeology, ['some-other-site'], 'not in the admitted set', false, null);
+    await markNotAdmitted(archaeology, ['some-other-site'], why('not-in-run'), false, null);
 
     const memberships = await pool.query(
       `SELECT source_id, admission FROM source_records WHERE experience_id = $1 ORDER BY source_id`,
@@ -926,8 +927,8 @@ describe("a kind's own fact, on its membership (ADR-0153, #1775)", () => {
     'SELECT facts FROM source_records WHERE experience_id = $1 AND source_id = $2', [LOUVRE, sourceId],
   )).rows[0].facts;
 
-  // The question a readership door alone asks of the Louvre: a kind's own fact (ADR-0056).
-  const NOTE = 'Admitted by its readers alone: is it an art museum?';
+  // The year Monuments & memorials reads, and the Louvre's opening is the year a kind would read: a kind's own fact.
+  const YEAR = 1793;
 
   it('is written on the run\'s membership and left off the place', async () => {
     // An ungated run, whose write lands rather than waiting for a curator: a
@@ -937,24 +938,24 @@ describe("a kind's own fact, on its membership (ADR-0153, #1775)", () => {
     try {
       await upsertExperienceRecord({
         ...params(artMuseums, LOUVRE_QID, 'Louvre Museum'),
-        metadata: { wikidataQid: LOUVRE_QID, website: 'https://www.louvre.fr/', admissionNote: NOTE },
+        metadata: { wikidataQid: LOUVRE_QID, website: 'https://www.louvre.fr/', year: YEAR },
       });
 
       const place = (await pool.query<{ metadata: Record<string, unknown> }>(
         'SELECT metadata FROM experiences WHERE id = $1', [LOUVRE],
       )).rows[0].metadata;
       expect(place).toMatchObject({ website: 'https://www.louvre.fr/' });
-      expect(place).not.toHaveProperty('admissionNote');
-      expect(await factsOf(artMuseums)).toEqual({ admissionNote: NOTE });
+      expect(place).not.toHaveProperty('year');
+      expect(await factsOf(artMuseums)).toEqual({ year: YEAR });
       // The other kind's membership of the place holds none of it.
       expect(await factsOf(archaeology)).toEqual({});
 
       // The run's facts are compared with its own membership's: the same pass again changes nothing.
       const again = await upsertExperienceRecord({
         ...params(artMuseums, LOUVRE_QID, 'Louvre Museum'),
-        metadata: { wikidataQid: LOUVRE_QID, website: 'https://www.louvre.fr/', admissionNote: NOTE },
+        metadata: { wikidataQid: LOUVRE_QID, website: 'https://www.louvre.fr/', year: YEAR },
       });
-      expect(again.changeSet.changedFields.map(f => f.field)).not.toContain('metadata.admissionNote');
+      expect(again.changeSet.changedFields.map(f => f.field)).not.toContain('metadata.year');
     } finally {
       await pool.query('UPDATE experience_sources SET requires_curation = $2 WHERE id = $1', [artMuseums, gated]);
     }

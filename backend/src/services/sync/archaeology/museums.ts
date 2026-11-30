@@ -18,6 +18,7 @@
  * decision rather than two.
  */
 
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { placedUnderCap, selectTier1 } from '../museum/tier1.js';
 import { heldBy, type WorksCollection } from '../museum/worksCollector.js';
 import type { PoolWork } from '../museum/queries.js';
@@ -431,12 +432,12 @@ export function factsOf(
  * kind refuses a placeless row with, and refused rather than dropped: a row the
  * source holds deserves a reason of its own.
  */
-export function placementOf(row: MuseumRow): { lat: number; lon: number } | { reason: string } {
+export function placementOf(row: MuseumRow): { lat: number; lon: number } | { why: AdmissionWhy } {
   if (!row.onEarth) {
-    return { reason: 'not on Earth: its coordinate (P625) is on another globe' };
+    return { why: why('off-earth') };
   }
   if (row.lat === null || row.lon === null) {
-    return { reason: 'no coordinates of its own (P625)' };
+    return { why: why('no-coordinate') };
   }
   return { lat: row.lat, lon: row.lon };
 }

@@ -9,11 +9,13 @@
  * (East Side Gallery) that no class rule can reach. This module is what the dry run had.
  */
 
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
+
 export interface WorkFact {
   sculptural: boolean;
 }
 
-export type ArtResult = { art: true; why: string } | { art: false; why: string };
+export type ArtResult = { art: true } | { art: false; why: AdmissionWhy };
 
 /**
  * Thirteen classes broad enough to name an institution's purpose rather than its contents, each
@@ -101,19 +103,18 @@ export const isSculptural = (type: string): boolean => SCULPTURAL.test(type);
 export function artVerdict(classes: string[], works: WorkFact[]): ArtResult {
   const artClass = classes.find((c) => ART_CLASSES[c]);
   if (artClass) {
-    return { art: true, why: `art class: ${ART_CLASSES[artClass]}` };
+    return { art: true };
   }
 
   const purpose = classes.find((c) => OTHER_PURPOSE_CLASSES[c]);
   if (purpose) {
-    return { art: false, why: `another purpose: ${OTHER_PURPOSE_CLASSES[purpose]}` };
+    return { art: false, why: why('another-purpose', { label: OTHER_PURPOSE_CLASSES[purpose] }) };
   }
 
   if (!works.length) {
-    return { art: false, why: 'no famous holding to judge by' };
+    return { art: false, why: why('nothing-to-judge') };
   }
   const sculptures = works.filter((w) => w.sculptural).length;
   const paintings = works.length - sculptures;
-  const why = `painting-share: ${paintings} painting(s) vs ${sculptures} sculptural work(s)`;
-  return paintings >= sculptures ? { art: true, why } : { art: false, why };
+  return paintings >= sculptures ? { art: true } : { art: false, why: why('painting-share', { paintings, sculptures }) };
 }

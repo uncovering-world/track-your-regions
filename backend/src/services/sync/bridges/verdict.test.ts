@@ -4,6 +4,7 @@
  * 2026-10-22, and for the locks and lifts on 2026-10-24 (the local subset).
  */
 
+import { why } from '@tyr/shared/admission';
 import { describe, it, expect } from 'vitest';
 import { CANAL as CANAL_REFUSAL } from './classes.js';
 import { bridgeVerdict, type BridgeFacts, type BridgeTrees } from './kind.js';
@@ -95,16 +96,16 @@ describe('bridgeVerdict', () => {
   });
 
   it.each([
-    ['the Brenner Base Tunnel, not open yet', [RAILWAY_TUNNEL, PROPOSED_TUNNEL], 'proposed, not built'],
-    ['the Fehmarn Belt link, being built', [RAILWAY_TUNNEL, UNDER_CONSTRUCTION], 'under construction'],
-    ['the Amstel, a river', [RIVER, GRACHT], 'a river, not an engineering work'],
-    ['the Waterloo & City line', [RAPID_TRANSIT_LINE, METRO_TUNNEL], 'a railway line, not a sight'],
-    ['Aqua Marcia, an aqueduct that stands only as a site', [ROMAN_AQUEDUCT, ARCHAEOLOGICAL_SITE], 'an archaeological site, not a standing work'],
-    ['a street no class of the kind names', [STREET], 'no bridge or engineering class'],
-    ['the Panama Canal, a long object (#1948)', [SHIP_CANAL], CANAL_REFUSAL.reason],
-    ['the Canal du Midi', [CANAL], CANAL_REFUSAL.reason],
+    ['the Brenner Base Tunnel, not open yet', [RAILWAY_TUNNEL, PROPOSED_TUNNEL], why('not-built', { class: 'Q27464969', label: 'proposed tunnel' })],
+    ['the Fehmarn Belt link, being built', [RAILWAY_TUNNEL, UNDER_CONSTRUCTION], why('not-built', { class: 'Q12377751', label: 'under construction' })],
+    ['the Amstel, a river', [RIVER, GRACHT], why('not-this-kind', { class: 'Q4022', label: 'river' })],
+    ['the Waterloo & City line', [RAPID_TRANSIT_LINE, METRO_TUNNEL], why('not-this-kind', { class: 'Q728937', label: 'railway line' })],
+    ['Aqua Marcia, an aqueduct that stands only as a site', [ROMAN_AQUEDUCT, ARCHAEOLOGICAL_SITE], why('not-this-kind', { class: 'Q839954', label: 'archaeological site' })],
+    ['a street no class of the kind names', [STREET], why('no-class')],
+    ['the Panama Canal, a long object (#1948)', [SHIP_CANAL], CANAL_REFUSAL.why],
+    ['the Canal du Midi', [CANAL], CANAL_REFUSAL.why],
   ])('refuses %s', (_name, classes, reason) => {
-    expect(bridgeVerdict(at(classes), trees)).toEqual({ pass: false, reason });
+    expect(bridgeVerdict(at(classes), trees)).toEqual({ pass: false, why: reason });
   });
 
   it('admits the Polcevera Viaduct, collapsed in 2018: a work that went keeps its record, and its periods end (#2649)', () => {
@@ -113,6 +114,6 @@ describe('bridgeVerdict', () => {
 
   it('refuses a work with no point on Earth', () => {
     expect(bridgeVerdict({ classes: [BRIDGE], onEarth: true, lat: null, lon: null }, trees))
-      .toEqual({ pass: false, reason: 'no point on Earth' });
+      .toEqual({ pass: false, why: why('no-coordinate') });
   });
 });

@@ -34,6 +34,7 @@
  * sitelinks is on its museum's card whichever road found it.
  */
 
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { placeArtwork } from './placement.js';
 import { extendVenueGraph, makeResolver, applyFolds, survivorOf } from './venueGraph.js';
 import { fetchVenueStatements, POOL_MIN_SITELINKS, type PoolWork, type RawStatement } from './queries.js';
@@ -87,6 +88,7 @@ export interface VenueSideRead {
 export interface HandOver {
   /** The refusing kind's name. */
   by: string;
+  /** The refusing kind's code and what it read, as `whyLine` (`../whyLine.ts`) prints them (`recordHandOvers`). */
   reason: string;
   /** Item ids, nearest first: the Cornaro chapel, then Santa Maria della Vittoria. */
   heldIn: readonly string[];
@@ -644,27 +646,27 @@ export function keptElsewhere(
   return out;
 }
 
-/** One sentence for the changeset: the reason, then which of the run's rows hold the object. */
-export function holdingReason(
+/** The reason, with which of the run's rows hold the object: their item ids (`heldBy`) and names (`heldByLabels`). */
+export function holdingWhy(
   refusal: RefusedHolding,
-  reason: string,
+  reason: AdmissionWhy,
   nameOf: (qid: string) => string,
-): string {
-  return `${reason} — held by ${refusal.heldBy.map(nameOf).join(', ')}`;
+): AdmissionWhy {
+  return { code: reason.code, evidence: { ...reason.evidence, heldBy: refusal.heldBy, heldByLabels: refusal.heldBy.map(nameOf) } };
 }
 
 /**
- * The sentence a refusal is reported with: what the object is by its classes,
- * and which of the run's rows hold it. The names are the caller's, since the
- * admitted venues are the kind's rows and the graph need not know them.
+ * What a refusal is reported with: that the object is no work of the kind by its
+ * classes (named, with their items), and which of the run's rows hold it. The
+ * names are the caller's, since the admitted venues are the kind's rows and the
+ * graph need not know them.
  */
-export function refusedHoldingReason(
+export function refusedHoldingWhy(
   refusal: RefusedHolding,
   noun: { work: string },
   nameOf: (qid: string) => string,
-): string {
-  const classes = refusal.classes.length
-    ? refusal.classes.map((c) => `${c.label} (${c.qid})`).join(', ')
-    : 'no class at all';
-  return holdingReason(refusal, `not a ${noun.work} by its classes: ${classes}`, nameOf);
+): AdmissionWhy {
+  return holdingWhy(refusal, why('not-a-museum-class', {
+    noun: noun.work, classes: refusal.classes.map((c) => c.label), classItems: refusal.classes.map((c) => c.qid),
+  }), nameOf);
 }

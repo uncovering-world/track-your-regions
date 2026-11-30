@@ -18,6 +18,8 @@
  * This file is the wiring.
  */
 
+import { withRulesWhy } from '../places/surroundingsTier.js';
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { chunk, type QueryRunner } from '../wikidataQueries.js';
 import type { PoolEntity } from '../publicArt/queries.js';
 import type { KindShare, PlaceKind } from '../places/gather.js';
@@ -119,11 +121,11 @@ export interface SiteCandidate {
   extentWkt: string | null;
   /**
    * What the card says: which signal carried in a row the tree did not vouch
-   * for (#895), and the frame's note where it asks one — a guide's mark, a
+   * for (#895), and the frame's reason where it asks one — a guide's mark, a
    * held place kept while a bar could not be read, or where the surroundings tier
    * measured it. Absent where none speaks.
    */
-  note?: string;
+  why?: AdmissionWhy;
 }
 
 /**
@@ -287,7 +289,7 @@ function retypedOf(
  * vouched for and Wikidata has retyped, and one the map once named and no
  * longer does (#895) — a row the map still names never reaches it.
  */
-export const RETYPED_REASON = 'no class under archaeological sites on Wikidata, and no OpenStreetMap object tagged as a dig carries it';
+export const RETYPED_WHY: AdmissionWhy = why('no-class', { osmDig: false });
 
 /**
  * What each candidate is, in batches of fifty: the classes and the two disputed
@@ -362,12 +364,12 @@ function siteFactsOf(entity: PoolEntity, row: SiteFactsRow): SiteFacts {
 }
 
 /** Where a candidate stands, or why it cannot be a pin at all. */
-export function placementOf(entity: PoolEntity): { lat: number; lon: number } | { reason: string } {
+export function placementOf(entity: PoolEntity): { lat: number; lon: number } | { why: AdmissionWhy } {
   if (!entity.onEarth) {
-    return { reason: 'not on Earth: its coordinate (P625) is on another globe' };
+    return { why: why('off-earth') };
   }
   if (entity.lat === null || entity.lon === null) {
-    return { reason: 'no coordinates of its own (P625)' };
+    return { why: why('no-coordinate') };
   }
   return { lat: entity.lat, lon: entity.lon };
 }
@@ -448,17 +450,18 @@ export function judgeSite(
 export function siteCandidateOf(
   entity: PoolEntity,
   verdict: Extract<SiteVerdict, { pass: true }>,
-  input: { classes: string[]; objects: OsmObject[]; readAt: string; note?: string },
+  input: { classes: string[]; objects: OsmObject[]; readAt: string; why?: AdmissionWhy | null },
 ): SiteCandidate {
   const { objects, readAt } = input;
   const extent = siteExtent(objects);
-  const note = [verdict.note, input.note].filter(Boolean).join(' ');
+  // The frame's reason leads, with what the map said beside it.
+  const admissionWhy = withRulesWhy(input.why ?? null, verdict.why);
   return {
     entity,
     classes: input.classes,
     osm: { ...verdict.osm, ...provenanceOf(objects, verdict.osm.object, readAt), ...extentProvenanceOf(objects, verdict.osm, readAt) },
     extentWkt: extent ? extent.wkt : null,
-    ...(note ? { note } : {}),
+    ...(admissionWhy ? { why: admissionWhy } : {}),
   };
 }
 
@@ -479,28 +482,28 @@ function settle(
 ): SiteCandidate | SiteRefusal | null {
   const { held, tier } = input;
   const c = candidateOf(entity);
-  const refusal = (reason: string, group: SiteRefusalGroup): SiteRefusal | null =>
-    (namesRefusal(c, held, tier) ? { externalId: entity.qid, name: entity.label, reason, group } : null);
-  if (!verdict.pass) return 'out' in verdict ? null : refusal(verdict.reason, verdict.group);
+  const refusal = (why: AdmissionWhy, group: SiteRefusalGroup): SiteRefusal | null =>
+    (namesRefusal(c, held, tier) ? { externalId: entity.qid, name: entity.label, why, group } : null);
+  if (!verdict.pass) return 'out' in verdict ? null : refusal(verdict.why, verdict.group);
   const at = placementOf(entity);
-  if ('reason' in at) {
+  if ('why' in at) {
     // A row only the map named that has no coordinate claimed no place — a
     // mapper's tag naming a person, a class, an event — and is out, never
     // refused: dry run 136 named 43 such rows, "tumulus" and "Nikola Tesla"
     // among them. A held row that lost its coordinate is still named.
     if (input.osmOnly && !held) return null;
-    return refusal(at.reason, 'placeless');
+    return refusal(at.why, 'placeless');
   }
   const stands = tier.standing(c, held);
   if (stands === 'out') return null;
-  if ('fell' in stands) return { externalId: entity.qid, name: entity.label, reason: stands.fell, group: 'under-the-bars' };
-  return siteCandidateOf(entity, verdict, { ...input, note: tier.noteOf(c, stands) });
+  if ('fell' in stands) return { externalId: entity.qid, name: entity.label, why: stands.fell, group: 'under-the-bars' };
+  return siteCandidateOf(entity, verdict, { ...input, why: tier.noteOf(c, stands) });
 }
 
 /** The refusal of a retyped row (`retypedOf`), where the frame names one. */
 function retypedRefusal(entity: PoolEntity, held: boolean, tier: WorldTier): SiteRefusal | null {
   return namesRefusal(candidateOf(entity), held, tier)
-    ? { externalId: entity.qid, name: entity.label, reason: RETYPED_REASON, group: 'class-or-name' }
+    ? { externalId: entity.qid, name: entity.label, why: RETYPED_WHY, group: 'class-or-name' }
     : null;
 }
 

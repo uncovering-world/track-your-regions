@@ -7,9 +7,11 @@
  * once, by the run log (`runLog.ts`).
  */
 
+import { why } from '@tyr/shared/admission';
 import type { ChangeRecord } from './changeRecorder.js';
 import { typePass } from './changeSet.js';
 import type { AdmissionRow, PutBackType } from './admission.js';
+import { whyLine } from './whyLine.js';
 import type { FilteredEntity, ProcessItemResult, SyncServiceConfig } from './syncContract.js';
 import type { SyncProgress, ErrorDetail, ContentsByKind } from './types.js';
 import { contentsHeld, recordedContents } from './types.js';
@@ -168,7 +170,7 @@ export function recordItemOutcome<T>(
  * A record the source lists with nothing the run can place, thrown before any
  * write: the UNESCO dataset sends the Routes of Santiago de Compostela in France
  * (868) with no point and no component (#1814). It is no failure of the run. The
- * record is filtered with its reason, still counts as seen, so its place is not
+ * record is filtered as `no-coordinate`, still counts as seen, so its place is not
  * marked missing, and it leaves missing detection to run, which an error stops.
  */
 export class UnplaceableRecord extends Error {
@@ -195,7 +197,7 @@ export function recordItemFailure<T>(
 ): void {
   if (err instanceof UnplaceableRecord) {
     recordFilteredEntities(
-      [{ externalId: config.getItemId(item), name: config.getItemName(item), reason: err.message }], progress, changes,
+      [{ externalId: config.getItemId(item), name: config.getItemName(item), why: why('no-coordinate') }], progress, changes,
     );
     return;
   }
@@ -248,7 +250,7 @@ export function recordFilteredEntities(
       changedFields: null,
       contents: null,
       significance: null,
-      error: entity.reason,
+      error: whyLine(entity.why),
     });
   }
 }

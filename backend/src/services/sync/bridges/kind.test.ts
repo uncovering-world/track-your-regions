@@ -4,6 +4,7 @@
  * for in, a water-supply dam out, whatever a guide says of it.
  */
 
+import { why } from '@tyr/shared/admission';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { readershipYear, readWorks } from '../../dumps/readership/workReadership.js';
 import { latestUsage, usedByAGuide } from '../../dumps/wikivoyage/usageTables.js';
@@ -93,10 +94,10 @@ describe('classifyBridges', () => {
     expect(result.items.map((item) => [item.qid, item.type])).toEqual([
       [CHARLES.qid, 'bridge'], [FORTY.qid, 'bridge'], [HELD.qid, 'bridge'], [KHAJU.qid, 'bridge'], [KUROBE.qid, 'dam'],
     ]);
-    expect(result.items.find((item) => item.qid === KUROBE.qid)?.readershipNote)
-      .toBe(guidedBarNote({ qid: KUROBE.qid, editions: 15 }, signals, BARS));
+    expect(result.items.find((item) => item.qid === KUROBE.qid)?.admissionWhy)
+      .toEqual(guidedBarNote({ qid: KUROBE.qid, editions: 15 }, signals));
     expect(result.fetched).toBe(52);
-    expect(result.filtered).toEqual([{ externalId: UNBUILT_BRIDGE.qid, name: UNBUILT_BRIDGE.label, reason: 'proposed, not built' }]);
+    expect(result.filtered).toEqual([{ externalId: UNBUILT_BRIDGE.qid, name: UNBUILT_BRIDGE.label, why: why('not-built', { class: 'Q811683', label: 'proposed' }) }]);
   });
 
   it('reads the year and the guides itself, and keeps a held work a guide would decide while no usage build is in place', async () => {
@@ -105,9 +106,9 @@ describe('classifyBridges', () => {
       ({ views: new Map(qids.filter((q) => READERS[q]).map((q) => [q, READERS[q]])) }) as never);
     vi.mocked(latestUsage).mockResolvedValue(null);
     const result = await classifyBridges(share(), new Set([HELD.qid, KHAJU.qid]), sparql);
-    expect(result.items.map((item) => [item.qid, item.readershipNote])).toEqual([
+    expect(result.items.map((item) => [item.qid, item.admissionWhy])).toEqual([
       [CHARLES.qid, undefined], [FORTY.qid, undefined], [HELD.qid, undefined],
-      [KHAJU.qid, keptNote({ qid: KHAJU.qid, editions: 25 }, 'no Wikivoyage usage is built to read whether a guide uses it')],
+      [KHAJU.qid, keptNote({ qid: KHAJU.qid, editions: 25 }, 'guides')],
     ]);
     expect(usedByAGuide).not.toHaveBeenCalled();
   });
@@ -171,9 +172,9 @@ describe('classifyBridges when a run cannot read a signal (ADR-0175 decision 6)'
     vi.mocked(usedByAGuide).mockResolvedValue(new Set(GUIDED));
     const result = await classifyBridges(share(), new Set([HELD.qid, KUROBE.qid]), sparql, undefined, history(null));
     // The held dam has no readers' bar to stay on and is kept, with the note why; nothing enters on readers.
-    expect(result.items.map((item) => [item.qid, item.readershipNote])).toEqual([
+    expect(result.items.map((item) => [item.qid, item.admissionWhy])).toEqual([
       [CHARLES.qid, undefined], [FORTY.qid, undefined], [HELD.qid, undefined],
-      [KUROBE.qid, keptNote({ qid: KUROBE.qid, editions: 15 }, 'no year of readers is read')],
+      [KUROBE.qid, keptNote({ qid: KUROBE.qid, editions: 15 }, 'readers')],
     ]);
   });
 });

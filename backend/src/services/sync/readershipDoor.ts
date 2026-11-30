@@ -19,6 +19,7 @@
  * them first, and only those are asked of Wikidata.
  */
 
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { pool } from '../../db/index.js';
 import { burstsAmong, readAtLeast, readershipYear, readWorks } from '../dumps/readership/workReadership.js';
 import { toContent } from './museum/worksCollector.js';
@@ -221,12 +222,11 @@ export function readContent(work: PoolWork, door: ReadershipDoor | null): Proces
   return door?.opened.has(work.qid) ? { ...toContent(work), readIconic: true } : toContent(work);
 }
 
-const roundViews = (n: number) => Math.round(n).toLocaleString('en-US');
-const BURST_CLAUSE = '; its year is a burst (a quarter in one week, or months that swing), so check the reading holds';
-
-/** The curator's question on a venue the door alone admitted: the work, its year and the bar. */
-export function doorNote(label: string, work: OpenedWork, door: ReadershipDoor): string {
-  return `Admitted for ${label}, below the sitelinks line but read ${roundViews(work.views)} times this year `
-    + `in every counted edition (the readership door's bar is ${roundViews(door.bar)})${work.burst ? BURST_CLAUSE : ''}. `
-    + 'Can a visitor see it there now?';
+/**
+ * What a venue the door alone admitted is admitted for: the work and the year
+ * it was read, with the burst flag. The door's bar is the run's, read off its
+ * record, not evidence (#2650).
+ */
+export function doorWhy(work: { qid: string; label: string }, read: OpenedWork): AdmissionWhy {
+  return why('held-work', { item: work.qid, label: work.label, views: Math.round(read.views), burst: read.burst });
 }

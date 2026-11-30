@@ -4,6 +4,7 @@
  * on 2026-11-03.
  */
 
+import { why } from '@tyr/shared/admission';
 import { describe, it, expect } from 'vitest';
 import { parkVerdict, type ParkFacts, type ParkTrees } from './kind.js';
 
@@ -96,18 +97,18 @@ describe('parkVerdict', () => {
   });
 
   it.each([
-    ['the Simien Mountains National Park, a national park and a park', [NATIONAL_PARK, PARK], 'a national park: a reserve, not a park'],
-    ['Kinkaku-ji, a Japanese garden and a Buddhist temple', [JAPANESE_GARDEN, BUDDHIST_TEMPLE], 'a place of worship, not a garden'],
-    ['Ohlsdorf Cemetery, a cemetery and a park', [CEMETERY, PARK], 'a cemetery, not a park'],
-    ['Russell Square, a garden square', [GARDEN_SQUARE], 'a square, which Squares & streets offers'],
-    ['Disneyland, a theme park', [THEME_PARK], 'an amusement park, not a park'],
-    ['the Jardin d\'Acclimatation, an amusement park and a zoo', [AMUSEMENT_PARK, ZOO], 'a zoo, not a park'],
-    ['Alacahöyük, a site and a tell Wikidata files as a park', [ARCHAEOLOGICAL_SITE, TELL, PARK], 'an archaeological site, not a park'],
-    ['the Alhambra, a palace and a garden', [ARCHITECTURAL_ENSEMBLE, PALACE, GARDEN], 'a palace, a house or a castle with its garden, not a garden'],
-    ['Blenheim Palace, a country house and a garden', [HISTORIC_HOUSE_MUSEUM, ENGLISH_COUNTRY_HOUSE, GARDEN], 'a palace, a house or a castle with its garden, not a garden'],
-    ['a road no class of the kind names', [ROAD], 'no park or garden class'],
+    ['the Simien Mountains National Park, a national park and a park', [NATIONAL_PARK, PARK], why('not-this-kind', { class: 'Q46169', label: 'national park' })],
+    ['Kinkaku-ji, a Japanese garden and a Buddhist temple', [JAPANESE_GARDEN, BUDDHIST_TEMPLE], why('not-this-kind', { class: 'Q1370598', label: 'place of worship' })],
+    ['Ohlsdorf Cemetery, a cemetery and a park', [CEMETERY, PARK], why('not-this-kind', { class: 'Q39614', label: 'cemetery' })],
+    ['Russell Square, a garden square', [GARDEN_SQUARE], why('another-kind', { class: 'Q174782', label: 'square', kindId: 9 })],
+    ['Disneyland, a theme park', [THEME_PARK], why('not-this-kind', { class: 'Q194195', label: 'amusement park' })],
+    ['the Jardin d\'Acclimatation, an amusement park and a zoo', [AMUSEMENT_PARK, ZOO], why('not-this-kind', { class: 'Q43501', label: 'zoo' })],
+    ['Alacahöyük, a site and a tell Wikidata files as a park', [ARCHAEOLOGICAL_SITE, TELL, PARK], why('not-this-kind', { class: 'Q839954', label: 'archaeological site' })],
+    ['the Alhambra, a palace and a garden', [ARCHITECTURAL_ENSEMBLE, PALACE, GARDEN], why('not-this-kind', { class: 'Q16560', label: 'palace, house or castle with its garden' })],
+    ['Blenheim Palace, a country house and a garden', [HISTORIC_HOUSE_MUSEUM, ENGLISH_COUNTRY_HOUSE, GARDEN], why('not-this-kind', { class: 'Q16560', label: 'palace, house or castle with its garden' })],
+    ['a road no class of the kind names', [ROAD], why('no-class')],
   ])('refuses %s', (_name, classes, reason) => {
-    expect(parkVerdict(at(classes), trees)).toEqual({ pass: false, reason });
+    expect(parkVerdict(at(classes), trees)).toEqual({ pass: false, why: reason });
   });
 
   it('admits the Hanging Gardens of Babylon, destroyed: a garden that went keeps its record, and its periods end (#2649)', () => {
@@ -116,6 +117,6 @@ describe('parkVerdict', () => {
 
   it('refuses a place with no point on Earth', () => {
     expect(parkVerdict({ classes: [URBAN_PARK], onEarth: true, lat: null, lon: null }, trees))
-      .toEqual({ pass: false, reason: 'no point on Earth' });
+      .toEqual({ pass: false, why: why('no-coordinate') });
   });
 });

@@ -12,6 +12,7 @@
  * over the sets `classes.ts` composes. This file is the wiring.
  */
 
+import type { AdmissionWhy } from '@tyr/shared/admission';
 import type { PoolEntity } from '../publicArt/queries.js';
 import type { KindShare, PlaceKind } from '../places/gather.js';
 import type { SparqlFn } from '../wikidataQueries.js';
@@ -31,8 +32,8 @@ export interface PlaceCandidate {
   /** Every `P31` it carries, as the catalogue stores them. */
   classes: string[];
   type: WorshipType | null;
-  /** The curator's note, where the bars ask one: in by a guide's mark, or kept while a bar could not be read. */
-  note?: string;
+  /** The reason the bars give where they ask one: in by a guide's mark, or kept while a bar could not be read. */
+  why?: AdmissionWhy;
 }
 
 export interface PlacesByFame {
@@ -129,17 +130,17 @@ export async function classifyPlacesByFame(
     const c = candidateOf(entity);
     const held = admitted.has(entity.qid);
     if (!verdict.pass) {
-      if (namesRefusal(c, held, tier)) filtered.push({ externalId: entity.qid, name: entity.label, reason: verdict.reason });
+      if (namesRefusal(c, held, tier)) filtered.push({ externalId: entity.qid, name: entity.label, why: verdict.why });
       continue;
     }
     const stands = tier.standing(c, held);
     if (stands === 'out') continue;
     if ('fell' in stands) {
-      filtered.push({ externalId: entity.qid, name: entity.label, reason: stands.fell });
+      filtered.push({ externalId: entity.qid, name: entity.label, why: stands.fell });
       continue;
     }
-    const note = tier.noteOf(c, stands);
-    places.set(entity.qid, { entity, classes: classesOf.get(entity.qid) ?? [], type: verdict.type, ...(note ? { note } : {}) });
+    const why = tier.noteOf(c, stands);
+    places.set(entity.qid, { entity, classes: classesOf.get(entity.qid) ?? [], type: verdict.type, ...(why ? { why } : {}) });
   }
   return { places, filtered, classesOf };
 }

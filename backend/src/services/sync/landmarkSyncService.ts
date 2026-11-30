@@ -29,7 +29,7 @@ import {
   classifyPublicArt, monumentCategoryCandidates, noClassAdmits, PUBLIC_ART_KIND, publicArtVerdictOf, streetArtCandidates,
   type GatheredPublicArt,
 } from './publicArt/pipeline.js';
-import { categoryNote, filedAsMonument, readMonumentCategories } from './publicArt/monumentCategories.js';
+import { categoryWhy, filedAsMonument, readMonumentCategories } from './publicArt/monumentCategories.js';
 import type { FiledAsMonument } from './publicArt/publicArtTest.js';
 import { mergeSurroundings, surroundingsReader, type SurroundingsKind, type SurroundingsReader } from './places/surroundingsTier.js';
 import { refuseNeverBuilt, structureEnd, workEnd, type EndRule } from './places/gone.js';
@@ -162,7 +162,7 @@ export function publicArtSurroundings(rule: KindRule): SurroundingsKind<PublicAr
       return verdict.pass
         ? {
           pass: true, type: verdict.type, artwork: verdict.artwork, creators: share.facts.get(entity.qid)?.creators ?? [],
-          ...(asFiled ? { note: categoryNote(asFiled), wikipediaCategories: asFiled.categories } : {}),
+          ...(asFiled ? { why: categoryWhy(asFiled), wikipediaCategories: asFiled.categories } : {}),
         }
         : verdict;
     },
@@ -323,10 +323,6 @@ async function upsertLandmarkExperience(
     // key from the stored rows.
     wikipediaUrl: landmark.articleUrl || null,
     website: landmark.website || null,
-    // The source's question to a curator, where it asks one. The kind's facts
-    // are written whole every pass (`kindFacts.ts`), so a note the door no
-    // longer asks leaves with the pass that stops sending it.
-    ...(landmark.readershipNote ? { admissionNote: landmark.readershipNote } : {}),
     ...readingFields(landmark),
     // `creator` is who made the sculpture; this is who photographed it. Two
     // different people, and only one of them has ever been named on the card.
@@ -380,6 +376,8 @@ async function upsertLandmarkExperience(
     },
     // The tier that admitted it (ADR-0171).
     tier: landmark.tier ?? 'world',
+    // Why the rule admits it, written on the membership as its code and evidence.
+    admissionWhy: landmark.admissionWhy ?? null,
     imageUrl,
     itemPictures: landmark.itemPictures,
     metadata,

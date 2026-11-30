@@ -51,6 +51,7 @@
  * the year's items, so its count follows the level of readership (ADR-0184).
  */
 
+import { why, type AdmissionEvidence, type AdmissionWhy } from '@tyr/shared/admission';
 import { SURROUNDINGS_REGISTER } from './admissionRegister.js';
 
 /**
@@ -190,21 +191,20 @@ export interface SurroundingsCandidate {
 /**
  * Whether a place's recorded reason says it stood in the surroundings tier by
  * the venue test (ADR-0192): it entered or stayed by the venues around it, or
- * was kept while the venue test was unread. The reason is the cut's own note
- * (`surroundingsVerdict`), so its words are read here and nowhere else.
+ * was kept while the venue test was unread. A kind's rule may put its own note
+ * beside the cut's (`surroundingsLandmark`), which leaves the cut's code and
+ * its doors as they are.
  */
-export function standsByVenues(reason: string | null): boolean {
-  if (reason === null) return false;
-  // A kind's rule may put its own note before the cut's (`surroundingsLandmark`).
-  if (reason.includes(VENUES_UNREAD_NOTE)) return true;
-  const doors = /(?:^|\s)(?:In|Stays in) the surroundings tier ([^:]*):/.exec(reason)?.[1] ?? '';
-  return doors.split(', the readers test read at')[0].includes(`by ${VENUES_DOOR}`);
+export function standsByVenues(why: AdmissionWhy | null): boolean {
+  if (why === null) return false;
+  if (why.code === 'kept-surroundings-unread') return why.evidence.unread === 'venues';
+  if (why.code !== 'admitted-surroundings' && why.code !== 'stays-surroundings') return false;
+  const by = why.evidence.by;
+  return Array.isArray(by) && by.includes(VENUES_DOOR);
 }
 
-/** The venue test's door, as a note names it. */
-const VENUES_DOOR = 'the venues around it';
-/** How a note opens where a held place was kept for the venue test the run could not read. */
-const VENUES_UNREAD_NOTE = 'Kept in the surroundings tier, the venue test unread';
+/** The venue test's door, as a reason names it. */
+const VENUES_DOOR = 'venues';
 
 /** A place's own kind's places within the radius, for the venue test (ADR-0192): how many, and their best venue counts, highest first. */
 export interface VenueSurroundings {
@@ -237,8 +237,8 @@ export interface SurroundingsReferences {
 }
 
 export type SurroundingsVerdict =
-  | { in: true; note: string; reference: SurroundingsReferences }
-  | { in: false; reason: string };
+  | { in: true; why: AdmissionWhy; reference: SurroundingsReferences }
+  | { in: false; why: AdmissionWhy };
 
 /** The median of a list of counts, highest first or not; null for none. */
 export function medianOf(values: readonly number[]): number | null {
@@ -248,7 +248,6 @@ export function medianOf(values: readonly number[]): number | null {
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
 
-const fmt = (n: number) => n.toLocaleString('en', { maximumFractionDigits: 1 });
 
 /** The tests a candidate passes against its references, the editions, readers and venue tests read at the shares given. */
 function doorsOf(
@@ -257,22 +256,16 @@ function doorsOf(
 ): string[] {
   const doors: string[] = [];
   if (around.groupSize >= cut.editionsGroupFloor && reference.editions !== null
-    && candidate.editions >= editionsShare * reference.editions) doors.push('its editions');
+    && candidate.editions >= editionsShare * reference.editions) doors.push('editions');
   if (around.groupSize >= cut.readersGroupFloor && reference.readers !== null && candidate.readers > 0
-    && candidate.readers >= readersShare * reference.readers) doors.push('its readers');
+    && candidate.readers >= readersShare * reference.readers) doors.push('readers');
   if (around.groupSize >= cut.guideGroupFloor && reference.guide !== null && candidate.guideEditions !== null
-    && candidate.guideEditions > 0 && candidate.guideEditions >= cut.guideShare * reference.guide) doors.push('the guides');
+    && candidate.guideEditions > 0 && candidate.guideEditions >= cut.guideShare * reference.guide) doors.push('guides');
   // An artery is driven through, and the venues along it say nothing of a street walked for its life (ADR-0194).
   if ((around.venues?.groupSize ?? 0) >= cut.venueGroupFloor && typeof reference.venues === 'number' && typeof candidate.venues === 'number'
     && candidate.artery !== true
     && candidate.venues > 0 && candidate.venues >= venueShare * reference.venues) doors.push(VENUES_DOOR);
   return doors;
-}
-
-/** The tests in words: "by its editions", "by its editions and by the guides", "by its editions, by its readers and by the guides". */
-function doorsInWords(doors: readonly string[]): string {
-  const by = doors.map((door) => `by ${door}`);
-  return by.length > 1 ? `${by.slice(0, -1).join(', ')} and ${by[by.length - 1]}` : by[0];
 }
 
 /**
@@ -286,25 +279,24 @@ export function surroundingsVerdict(
   candidate: SurroundingsCandidate, around: Surroundings, cut: SurroundingsCut = SURROUNDINGS_CUT, held = false,
 ): SurroundingsVerdict {
   if (candidate.editions < cut.minLanguages) {
-    return { in: false, reason: `${candidate.editions} Wikipedia editions, under the ${cut.minLanguages} the surroundings tier asks for` };
+    return { in: false, why: why('under-surroundings-editions', { editions: candidate.editions, floor: cut.minLanguages }) };
   }
   const floor = (held ? cut.stayReadersShare : 1) * cut.minReaders;
   if (candidate.readers < floor) {
-    return { in: false, reason: `${fmt(candidate.readers)} readers a year, under the ${fmt(floor)} the surroundings tier asks for`
-      + (held ? ' of a place it holds' : '') };
+    return { in: false, why: why('under-surroundings-readers', { readers: Math.round(candidate.readers), floor: Math.round(floor), held }) };
   }
   const smallest = Math.min(cut.guideGroupFloor, cut.editionsGroupFloor, cut.readersGroupFloor);
   if (around.groupSize < smallest && !venuesDecide(candidate, around, cut, held)) {
-    return { in: false, reason: `${around.groupSize} places of its density within ${cut.radiusKm} km, under the floor of ${smallest}: too few to measure against` };
+    return { in: false, why: why('too-few-neighbours', { neighbours: around.groupSize, radius: cut.radiusKm, floor: smallest }) };
   }
   const reference = referencesOf(candidate, around, cut);
-  const within = surroundingsInWords(candidate, around, reference, cut, held);
+  const within = surroundingsEvidence(candidate, around, reference, cut, held);
   const enters = doorsOf(candidate, around, reference, cut, { editionsShare: cut.editionsShare, readersShare: cut.readersShare, venueShare: cut.venueShare });
-  // A held place under the new-place floor is kept by the stay alone, and its note says so.
+  // A held place under the new-place floor is kept by the stay alone, and says so.
   const underFloor = candidate.readers < cut.minReaders;
-  if (enters.length && !underFloor) return { in: true, reference, note: `In the surroundings tier ${doorsInWords(enters)}: ${within} (ADR-0171, ADR-0175, ADR-0181)` };
+  if (enters.length && !underFloor) return { in: true, reference, why: why('admitted-surroundings', { by: enters, ...within }) };
   return (held ? heldVerdict(candidate, around, reference, cut, within) : null)
-    ?? { in: false, reason: `below the surroundings tier's cut: ${within}` };
+    ?? { in: false, why: why('below-surroundings-cut', within) };
 }
 
 /**
@@ -324,8 +316,11 @@ function venuesDecide(candidate: SurroundingsCandidate, around: Surroundings, cu
  * test read at its stay share, or because the test it may stand by is one the
  * run could not read; null where it falls.
  */
+/** A share as evidence: the product of two shares, without its floating-point tail. */
+const roundShare = (share: number): number => Math.round(share * 1000) / 1000;
+
 function heldVerdict(
-  candidate: SurroundingsCandidate, around: Surroundings, reference: SurroundingsReferences, cut: SurroundingsCut, within: string,
+  candidate: SurroundingsCandidate, around: Surroundings, reference: SurroundingsReferences, cut: SurroundingsCut, within: AdmissionEvidence,
 ): SurroundingsVerdict | null {
   const stay = {
     editionsShare: cut.stayEditionsShare * cut.editionsShare, readersShare: cut.stayReadersShare * cut.readersShare,
@@ -333,25 +328,25 @@ function heldVerdict(
   };
   const stays = doorsOf(candidate, around, reference, cut, stay);
   if (stays.length) {
-    const venueStay = candidate.venues === undefined ? '' : ` and the venue test at ${fmt(stay.venueShare)}`;
-    return { in: true, reference, note: `Stays in the surroundings tier ${doorsInWords(stays)}, the readers test read at `
-      + `${fmt(stay.readersShare)} times the reference and the editions test at ${fmt(stay.editionsShare)}${venueStay} for a place it holds: `
-      + `${within} (ADR-0175, ADR-0181)` };
+    return { in: true, reference, why: why('stays-surroundings', {
+      by: stays, ...within, readersShare: roundShare(stay.readersShare), editionsShare: roundShare(stay.editionsShare),
+      ...(candidate.venues === undefined ? {} : { venueShare: roundShare(stay.venueShare) }),
+    }) };
   }
   // The venue test is the one the run could not read: a held place that last
   // stood by it keeps its place until a layer that keeps the venues is in;
   // one that stood by another test falls by the tests the run did read. Read
-  // before the guides' keep: the note is the venue test's only memory, while
+  // before the guides' keep: the reason is the venue test's only memory, while
   // the guides' is kept apart (`membership_fame`), so a street kept by its
-  // guide's note would lose its venue mark at the next run.
+  // guide's reason would lose its venue mark at the next run.
   if (candidate.venues === null && candidate.venuedAsLastRead === true) {
-    return { in: true, reference, note: `${VENUES_UNREAD_NOTE}: ${within} (ADR-0175 decision 6, ADR-0192)` };
+    return { in: true, reference, why: why('kept-surroundings-unread', { unread: 'venues', ...within }) };
   }
   // The guides' test is the one the run could not read: a held place a guide
   // used when last read, or that no build was ever read for, keeps its place
   // where the test reads its area; one no guide used when last read falls.
   if (candidate.guideEditions === null && candidate.guidedAsLastRead !== false && around.groupSize >= cut.guideGroupFloor) {
-    return { in: true, reference, note: `Kept in the surroundings tier, the guides' test unread: ${within} (ADR-0175 decision 6, ADR-0181)` };
+    return { in: true, reference, why: why('kept-surroundings-unread', { unread: 'guides', ...within }) };
   }
   return null;
 }
@@ -372,42 +367,22 @@ function referencesOf(candidate: SurroundingsCandidate, around: Surroundings, cu
   return { ...references, venues: candidate.venues === null || !around.venues ? null : best(around.venues.topVenues) };
 }
 
-/** The candidate against its references in words, for the note and the reason. */
-function surroundingsInWords(
+/** The candidate against its references, as figures: what the cut read of the place and of the best around it. */
+function surroundingsEvidence(
   candidate: SurroundingsCandidate, around: Surroundings, reference: SurroundingsReferences, cut: SurroundingsCut, held: boolean,
-): string {
-  const editions = reference.editions === null ? 'no place is read in any Wikipedia edition'
-    : `the ${cut.best} best are read in ${fmt(reference.editions)} Wikipedia editions at the median`;
-  const readers = reference.readers === null ? 'no place has a reader'
-    : `the best have ${fmt(reference.readers)} readers a year at the median`;
-  let guide = reference.guide === null ? 'no Wikivoyage edition uses any place here'
-    : `the best are used by ${fmt(reference.guide)} Wikivoyage editions at the median, this place by ${fmt(candidate.guideEditions ?? 0)}`;
-  if (candidate.guideEditions === null) guide = `no Wikivoyage usage is built, so no guide's use is read${held ? guidesAsLastRead(candidate.guidedAsLastRead) : ''}`;
-  return `within ${cut.radiusKm} km, ${fmt(around.groupSize)} places of its density: ${editions}, this place in ${fmt(candidate.editions)}; `
-    + `${readers}, this place ${fmt(candidate.readers)}; ${guide}${venuesInWords(candidate, around, reference, cut)}`;
-}
-
-/** The venue test's clause, for a kind that reads venues (ADR-0192): what lies around the place, and around the liveliest of its kind. */
-function venuesInWords(candidate: SurroundingsCandidate, around: Surroundings, reference: SurroundingsReferences, cut: SurroundingsCut): string {
-  if (candidate.venues === undefined) return '';
-  if (candidate.venues === null) return '; the OpenStreetMap layer in place keeps no café, restaurant or bar, so no venue is read (ADR-0191)';
-  const along = candidate.venuesAlong;
-  const artery = candidate.artery === true ? ', an artery the venue test lets in by nothing' : '';
-  const own = along
-    ? `${fmt(candidate.venues)} cafés, restaurants and bars per 100 m along its ${fmt(along.metres)} m of street${artery}`
-    : `${fmt(candidate.venues)} cafés, restaurants and bars within ${fmt(cut.venueRadiusM)} m of this place${artery}`;
-  const group = along ? 'streets of its kind read along their lines' : 'places of its kind';
-  const anyOne = along ? 'any street of its kind read along its line' : 'any place of its kind';
-  if (typeof reference.venues !== 'number') return `; ${own}, and none around ${anyOne} within ${cut.radiusKm} km`;
-  return `; ${own}, the ${cut.best} liveliest of the ${fmt(around.venues?.groupSize ?? 0)} ${group} within ${cut.radiusKm} km `
-    + `${fmt(reference.venues)} at the median`;
-}
-
-/** A held place's guide mark as last read, as the clause the cut's words close on where no guide's use is read this run. */
-function guidesAsLastRead(guided: boolean | null | undefined): string {
-  if (guided === true) return '; a Wikivoyage edition used this place when last read';
-  if (guided === false) return '; no Wikivoyage edition used this place when last read';
-  return '; no guide\'s use was ever read of this place';
+): AdmissionEvidence {
+  const venues: AdmissionEvidence = candidate.venues === undefined ? {} : {
+    venues: candidate.venues, venueReference: typeof reference.venues === 'number' ? reference.venues : null,
+    venueNeighbours: around.venues?.groupSize ?? 0, venueRadiusM: cut.venueRadiusM,
+    venuesAlongMetres: candidate.venuesAlong?.metres ?? null, artery: candidate.artery === true,
+  };
+  return {
+    radius: cut.radiusKm, neighbours: around.groupSize, best: cut.best,
+    editions: candidate.editions, readers: Math.round(candidate.readers), guideEditions: candidate.guideEditions,
+    editionsReference: reference.editions, readersReference: reference.readers, guideReference: reference.guide,
+    ...(candidate.guideEditions === null && held ? { guidedAsLastRead: candidate.guidedAsLastRead ?? null } : {}),
+    ...venues,
+  };
 }
 
 /**
@@ -425,18 +400,12 @@ function guidesAsLastRead(guided: boolean | null | undefined): string {
 export function needsAGuide(
   type: string, guide: Pick<SurroundingsCandidate, 'guideEditions' | 'guidedAsLastRead'>, held = false,
   cut: SurroundingsCut = SURROUNDINGS_CUT, heritage = false,
-): string | null {
+): AdmissionWhy | null {
   if (!cut.guideForTypes.includes(type)) return null;
   if (heritage && cut.heritageForTypes.includes(type)) return null;
-  const why = 'the readership of its article does not say people go to see it (ADR-0175)';
-  if (guide.guideEditions !== null) {
-    return guide.guideEditions > 0 ? null : `a ${type} enters the surroundings tier only while a Wikivoyage edition uses it, and none does: ${why}`;
-  }
-  if (!held) {
-    return `a ${type} enters the surroundings tier only when a Wikivoyage edition uses it, and no Wikivoyage usage is built `
-      + `to read whether one does: ${why}; nothing new enters by a guide the run did not read (ADR-0175 decision 6)`;
-  }
+  // `unread`: no Wikivoyage usage is built, so whether a guide uses the place is not read this run.
+  if (guide.guideEditions !== null) return guide.guideEditions > 0 ? null : why('needs-a-guide', { type, held, unread: false });
+  if (!held) return why('needs-a-guide', { type, held, unread: true });
   if (guide.guidedAsLastRead !== false) return null;
-  return `a ${type} stays in the surroundings tier only while a Wikivoyage edition uses it, and none did when last read `
-    + `(no Wikivoyage usage is built this run): ${why}`;
+  return why('needs-a-guide', { type, held, unread: true, guidedAsLastRead: false });
 }

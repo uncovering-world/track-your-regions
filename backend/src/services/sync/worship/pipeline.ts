@@ -30,6 +30,7 @@
  * work hangs (`museum/placement.ts`).
  */
 
+import type { AdmissionWhy } from '@tyr/shared/admission';
 import { selectTier1, type Tier1Result } from '../museum/tier1.js';
 import { diffPlacements, type PlacementDiff } from '../museum/placementDiff.js';
 import type { VenueRule } from '../museum/venueTest.js';
@@ -47,7 +48,7 @@ import {
 } from '../museum/worksCollector.js';
 import type { SharedWorks, WorksRequest } from '../museum/worksGather.js';
 import {
-  holdingReason, keptElsewhere, readVenueSide, refusedHoldingReason, type HandOver,
+  holdingWhy, keptElsewhere, readVenueSide, refusedHoldingWhy, type HandOver,
 } from '../museum/venueSide.js';
 import { fetchTreasureClasses } from './queries.js';
 import type { KindShare } from '../places/gather.js';
@@ -62,7 +63,7 @@ import type { ClosureOptions } from '../classClosure.js';
 import { unique, type QueryRunner, type SparqlFn } from '../wikidataQueries.js';
 import type { FilteredEntity } from '../syncContract.js';
 import type { ProcessedContent } from '../types.js';
-import { admittingWork, doorNote, readContent, type DoorWork, type ReadershipDoor } from '../readershipDoor.js';
+import { admittingWork, doorWhy, readContent, type DoorWork, type ReadershipDoor } from '../readershipDoor.js';
 import type { ArticleHoldingsReader } from '../museum/articleHoldings.js';
 import type { WorldOptions } from '../places/worldTier.js';
 
@@ -97,7 +98,7 @@ export interface CollectedPlaceOfWorship {
    * (ADR-0056), the work, its year, the bar and its burst flag; on a place in
    * by a guide's mark (ADR-0175), the mark and its readers.
    */
-  readershipNote?: string;
+  admissionWhy?: AdmissionWhy | null;
   /** The tier that admitted it where it is not the world's: ADR-0171's surroundings tier (#2178). */
   tier?: 'surroundings';
 }
@@ -206,7 +207,7 @@ function admitVenues(
     const verdict = graphVerdict(qid, graph, trees, faithsOf);
     if (!verdict) continue;
     if (!verdict.pass) {
-      refused.push({ externalId: qid, name: graph.details.get(qid)?.label ?? qid, reason: verdict.reason });
+      refused.push({ externalId: qid, name: graph.details.get(qid)?.label ?? qid, why: verdict.why });
       continue;
     }
     venues.set(qid, { iconic, type: verdict.type });
@@ -323,9 +324,9 @@ function itemOf(
     door,
     // A place its own fame admits needs no question about a work; one a
     // guide's mark admitted carries the bars' note instead.
-    ...(byFame?.note ? { readershipNote: byFame.note } : {}),
+    ...(byFame?.why ? { admissionWhy: byFame.why } : {}),
     ...(admitting?.read && readership && !byFame
-      ? { readershipNote: doorNote(admitting.work.label, admitting.read, readership) } : {}),
+      ? { admissionWhy: doorWhy(admitting.work, admitting.read) } : {}),
   };
 }
 
@@ -467,13 +468,13 @@ export async function collectPlacesOfWorship(deps: WorshipPipelineDeps): Promise
   const elsewhere = keptElsewhere(side, current).map((refusal) => ({
     externalId: refusal.qid,
     name: refusal.label,
-    reason: holdingReason(refusal, whyNotOurs(refusal.qid, works, ours, trees, classesOf), nameOf),
+    why: holdingWhy(refusal, whyNotOurs(refusal.qid, works, ours, trees, classesOf), nameOf),
   }));
   const refusedContents = [
     ...side.reported.map((refusal) => ({
       externalId: refusal.qid,
       name: refusal.label,
-      reason: refusedHoldingReason(refusal, WORSHIP_NOUN, nameOf),
+      why: refusedHoldingWhy(refusal, WORSHIP_NOUN, nameOf),
     })),
     ...elsewhere,
   ].filter((entry) => !admitted.has(entry.externalId));

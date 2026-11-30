@@ -1,3 +1,4 @@
+import { why } from '@tyr/shared/admission';
 import { describe, it, expect } from 'vitest';
 import { isMuseumOnWikidata, museumNature, museumVerdict, NOT_A_MUSEUM } from './museumTest.js';
 import { buildArchaeologyTrees } from './classes.js';
@@ -69,11 +70,11 @@ describe('museumNature', () => {
     // and nothing else, with no English article to carry a category (checked on
     // 2026-09-13): the open-air Roman town a traveller walks around, which the
     // site door admits on its own terms.
-    expect(museumNature({ qid: 'Q316385', classes: [PARK], categories: [], ...at(51.667, 6.451) }, trees)).toEqual({ veto: 'an archaeological park: a site, not a museum' });
+    expect(museumNature({ qid: 'Q316385', classes: [PARK], categories: [], ...at(51.667, 6.451) }, trees)).toEqual({ veto: why('site-not-venue', { classes: ['archaeological park'] }) });
     // And the veto is read before either signal of the nature, so a park also
     // typed an archaeological museum is still a park. An unnamed row: no real
     // park is asked here to carry a class it does not.
-    expect(museumNature({ qid: 'Q1', classes: [PARK, ARCH_MUSEUM], categories: [], ...at(51.667, 6.451) }, trees)).toEqual({ veto: 'an archaeological park: a site, not a museum' });
+    expect(museumNature({ qid: 'Q1', classes: [PARK, ARCH_MUSEUM], categories: [], ...at(51.667, 6.451) }, trees)).toEqual({ veto: why('site-not-venue', { classes: ['archaeological park'] }) });
   });
   it('a park under the root, with an archaeology category, is still a park', () => {
     // `Fudoki no oka` is filed under `archaeological park` and carries no park
@@ -81,7 +82,7 @@ describe('museumNature', () => {
     // would otherwise let it in as a museum.
     const parkTrees = buildArchaeologyTrees({ museum: [ARCH_MUSEUM], park: [PARK, 'Q11665453'], naturalHistory: [NAT_HIST], artefact: [] });
     expect(museumNature({ qid: 'Q11665453', classes: ['Q11665453'], categories: ['Archaeological museums in Japan'], ...at(31.8, 130.7) }, parkTrees))
-      .toEqual({ veto: 'an archaeological park: a site, not a museum' });
+      .toEqual({ veto: why('site-not-venue', { classes: ['archaeological park'] }) });
   });
 });
 
@@ -100,13 +101,11 @@ describe('isMuseumOnWikidata', () => {
       { qid: 'Q43332', classes: ['Q839954', 'Q15661340'], categories: [], ...at(40.75, 14.49) },
       museumClasses,
     )).toBe(false);
-    // And the sentence claims nothing about where the row went: the site door
+    // And the reason claims nothing about where the row went: the site door
     // judges Wikidata's `archaeological site` tree, and a row outside it — Chaco
     // Culture National Historical Park, in dry run 121 — is judged by neither
-    // door. Saying "the site door's" of that row was a promise nobody kept.
-    expect(NOT_A_MUSEUM).toContain('not this door\'s');
-    expect(NOT_A_MUSEUM).toContain('The site door judges what Wikidata files under '
-      + 'archaeological sites');
+    // door. It is a row no museum class names, and says only so.
+    expect(NOT_A_MUSEUM).toEqual({ code: 'not-a-museum-class', evidence: { noun: 'museum', byCategory: true } });
   });
 });
 
@@ -127,47 +126,47 @@ describe('museumVerdict', () => {
   });
   it('refuses by name a museum the source held that fell below the stay line', () => {
     const v = museumVerdict({ facts, sitelinks: 17, findsForTheDoor: 0, nature, admitted: new Set(['Q636928']), line, unshownFinds: [] });
-    expect(v).toEqual({ pass: false, reason: '17 Wikipedia editions: below the world tier\'s line (22 to enter, 18 to stay)' });
+    expect(v).toEqual({ pass: false, why: why('below-line', { sitelinks: 17, line: 22, stay: 18 }) });
   });
   it('holds a museum with only an antiquities department, with the question for a curator', () => {
     const v = museumVerdict({ facts: { ...facts, qid: 'Q132783' }, sitelinks: 86, findsForTheDoor: 4, nature: { nature: 'department', why: 'category: Egyptological collections in Russia' }, admitted: new Set(), line, unshownFinds: [] });
-    expect(v).toEqual({ pass: true, held: true, type: 'museum', note: 'an antiquities department (category: Egyptological collections in Russia); is the exposition substantially archaeology?' });
+    expect(v).toEqual({ pass: true, held: true, type: 'museum', why: why('antiquities-department', { artMuseum: null, why: 'category: Egyptological collections in Russia' }) });
   });
   it('refuses a museum of neither nature whose famous find another kind shows', () => {
     // The Uffizi's Venus de' Medici is on the Uffizi's art-museum card.
     const v = museumVerdict({ facts: { ...facts, qid: 'Q51252' }, sitelinks: 73, findsForTheDoor: 1, nature: { nature: 'none' }, admitted: new Set(), line, unshownFinds: [] });
-    expect(v).toEqual({ pass: false, reason: 'not an archaeology museum by category or class (1 famous find held, shown by another kind)' });
+    expect(v).toEqual({ pass: false, why: why('not-archaeology-museum', { held: 1 }) });
   });
   it('holds a museum of neither nature for a find no other kind shows (ADR-0103)', () => {
     // The Natural History Museum in Vienna (Q688704) holds the Venus of
     // Willendorf, and no card of the catalogue shows it.
-    const v = museumVerdict({ facts: { ...facts, qid: 'Q688704' }, sitelinks: 60, findsForTheDoor: 1, nature: { nature: 'none', naturalHistory: true }, admitted: new Set(), line, unshownFinds: ['Venus of Willendorf'] });
+    const v = museumVerdict({ facts: { ...facts, qid: 'Q688704' }, sitelinks: 60, findsForTheDoor: 1, nature: { nature: 'none', naturalHistory: true }, admitted: new Set(), line, unshownFinds: [{ qid: 'Q100010', label: 'Venus of Willendorf' }] });
     expect(v).toEqual({
       pass: true, held: true, type: 'museum', byFind: true,
-      note: 'a natural history museum, but it holds 1 famous find (Venus of Willendorf) no other kind shows; take it for that find?',
+      why: why('held-work', { item: 'Q100010', label: 'Venus of Willendorf', finds: 1, naturalHistory: true }),
     });
   });
   it('counts only the finds no card shows, and names the most famous of them', () => {
     // The Viking Ship Museum's three famous finds, one of them on another card.
-    const v = museumVerdict({ facts: { ...facts, qid: 'Q961220' }, sitelinks: 50, findsForTheDoor: 3, nature: { nature: 'none' }, admitted: new Set(), line, unshownFinds: ['Oseberg ship', 'Gokstad ship'] });
-    expect(v).toMatchObject({ held: true, note: 'not an archaeology museum by category or class, but it holds 2 famous finds (Oseberg ship and 1 more) no other kind shows; take it for them?' });
+    const v = museumVerdict({ facts: { ...facts, qid: 'Q961220' }, sitelinks: 50, findsForTheDoor: 3, nature: { nature: 'none' }, admitted: new Set(), line, unshownFinds: [{ qid: 'Q100011', label: 'Oseberg ship' }, { qid: 'Q100012', label: 'Gokstad ship' }] });
+    expect(v).toMatchObject({ held: true, why: why('held-work', { item: 'Q100011', label: 'Oseberg ship', finds: 2, naturalHistory: false }) });
   });
   it('refuses a natural history museum whose finds another kind shows, as one', () => {
     const v = museumVerdict({ facts: { ...facts, qid: 'Q688704' }, sitelinks: 60, findsForTheDoor: 1, nature: { nature: 'none', naturalHistory: true }, admitted: new Set(), line, unshownFinds: [] });
-    expect(v).toEqual({ pass: false, reason: 'a natural history museum, not an archaeology museum' });
+    expect(v).toEqual({ pass: false, why: why('natural-history') });
   });
   it('says each of several famous finds is shown elsewhere', () => {
     const v = museumVerdict({ facts: { ...facts, qid: 'Q51252' }, sitelinks: 73, findsForTheDoor: 2, nature: { nature: 'none' }, admitted: new Set(), line, unshownFinds: [] });
-    expect(v).toEqual({ pass: false, reason: 'not an archaeology museum by category or class (2 famous finds held, each shown by another kind)' });
+    expect(v).toEqual({ pass: false, why: why('not-archaeology-museum', { held: 2 }) });
   });
   it('refuses a museum of neither nature that holds no find, without counting to zero', () => {
     const v = museumVerdict({ facts: { ...facts, qid: 'Q51252' }, sitelinks: 73, findsForTheDoor: 0, nature: { nature: 'none' }, admitted: new Set(), line, unshownFinds: [] });
-    expect(v).toEqual({ pass: false, reason: 'not an archaeology museum by category or class (no find above the line)' });
+    expect(v).toEqual({ pass: false, why: why('not-archaeology-museum', { held: 0 }) });
   });
   it('refuses a department in an art museum that holds no find and was never admitted (#889)', () => {
     const cleveland = { nature: 'department' as const, why: 'category: Egyptological collections in the United States', artMuseum: 'map: museum=art' };
     expect(museumVerdict({ facts: { ...facts, qid: 'Q657415' }, sitelinks: 32, findsForTheDoor: 0, nature: cleveland, admitted: new Set(), line, unshownFinds: [] }))
-      .toEqual({ pass: false, reason: 'an antiquities department in an art museum (map: museum=art, category: Egyptological collections in the United States)' });
+      .toEqual({ pass: false, why: why('antiquities-department', { artMuseum: 'map: museum=art', why: 'category: Egyptological collections in the United States' }) });
     // Admitted already, or carried by a find, it is asked as before.
     expect(museumVerdict({ facts: { ...facts, qid: 'Q657415' }, sitelinks: 32, findsForTheDoor: 0, nature: cleveland, admitted: new Set(['Q657415']), line, unshownFinds: [] }))
       .toMatchObject({ pass: true, held: true });
@@ -175,7 +174,7 @@ describe('museumVerdict', () => {
       .toMatchObject({ pass: true, held: true });
   });
   it('refuses a vetoed museum with the veto', () => {
-    expect(museumVerdict({ facts, sitelinks: 43, findsForTheDoor: 1, nature: { veto: 'a natural history museum, not an archaeology museum' }, admitted: new Set(), line, unshownFinds: [] }))
-      .toEqual({ pass: false, reason: 'a natural history museum, not an archaeology museum' });
+    expect(museumVerdict({ facts, sitelinks: 43, findsForTheDoor: 1, nature: { veto: why('natural-history') }, admitted: new Set(), line, unshownFinds: [] }))
+      .toEqual({ pass: false, why: why('natural-history') });
   });
 });

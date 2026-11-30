@@ -47,6 +47,7 @@
  * of the place (`places/lifetime.ts`): it stands again.
  */
 
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import type { PlaceEnding } from '@tyr/shared/lifetime';
 import type { FilteredEntity } from '../syncContract.js';
 import { chunk, values, type SparqlFn } from '../wikidataQueries.js';
@@ -120,9 +121,9 @@ const RUINOUS = 'Q56557159';
 const named = (ids: readonly string[], words: Readonly<Record<string, string>>) => ids.filter((id) => words[id]).map((id) => words[id]);
 
 /** Why the place was never built, from its state of use, or null: the one reading a kind refuses for (`refuseNeverBuilt`). */
-export function neverBuiltReason(facts: StandingFacts): string | null {
+export function neverBuiltReason(facts: StandingFacts): AdmissionWhy | null {
   const unbuilt = named(facts.use, NEVER_BUILT);
-  return unbuilt.length ? `never built: Wikidata's state of use says ${unbuilt[0]}` : null;
+  return unbuilt.length ? why('not-built', { state: unbuilt[0] }) : null;
 }
 
 /** A designation that still holds, or a state of conservation, says what is there to see. */
@@ -480,7 +481,7 @@ export async function refuseNeverBuilt<T>(
     const reason = known ? neverBuiltReason(known) : null;
     if (!reason) { kept.push(item); continue; }
     const type = of.type?.(item);
-    filtered.push({ externalId: of.id(item), name: of.name(item), reason, ...(type ? { type } : {}) });
+    filtered.push({ externalId: of.id(item), name: of.name(item), why: reason, ...(type ? { type } : {}) });
     unbuilt.push(of.name(item));
   }
   items.splice(0, items.length, ...kept);

@@ -53,6 +53,7 @@
  * on and the name a curator reads.
  */
 
+import { ADMITTED_CODES, type AdmissionWhy } from '@tyr/shared/admission';
 import type { QueryResult } from 'pg';
 import { inTransaction, pool } from '../../db/index.js';
 import { logCurationActs } from '../../db/curationLogWriter.js';
@@ -63,11 +64,12 @@ import { MEMBERSHIPS, admissionPinnedSql, kindRecordSql, sourcePlacesSql } from 
 // their guards keep one import.
 export { admissionPinnedSql };
 
-/** An object the run named and a rule turned down. */
+/** An object the run named and a rule turned down, with the rule's code and what it read (#2650). */
 export interface Refusal {
   externalId: string;
-  reason: string;
+  why: AdmissionWhy;
 }
+
 
 /** A row one of these operations moved, enough to key a changeset entry to it. */
 export interface AdmissionRow {
@@ -263,12 +265,12 @@ async function refuseAndLog(syncLogId: number | null, sql: string, params: unkno
 }
 
 /**
- * Refuse the rows this run named and turned down, each with the rule's own
- * reason.
+ * Refuse the rows this run named and turned down, each with the rule's code
+ * and the figures it read (#2650).
  *
- * The reason lands on the membership rather than only in
- * `experience_sync_changes`, because a changeset entry is keyed by the external
- * id the run named and the curator reads it from the row.
+ * Both land on the membership rather than only in `experience_sync_changes`,
+ * because a changeset entry is keyed by the external id the run named and the
+ * curator reads why from the row.
  */
 export async function markRefused(
   sourceId: number,
@@ -279,8 +281,9 @@ export async function markRefused(
   if (refusals.length === 0) return [];
 
   const externalIds = refusals.map((r) => r.externalId);
-  const reasons = refusals.map((r) => r.reason);
-  const named = `(SELECT UNNEST($2::text[]) AS external_id, UNNEST($3::text[]) AS reason) v`;
+  const codes = refusals.map((r) => r.why.code);
+  const evidence = refusals.map((r) => JSON.stringify(r.why.evidence));
+  const named = `(SELECT UNNEST($2::text[]) AS external_id, UNNEST($3::text[]) AS code, UNNEST($4::jsonb[]) AS evidence) v`;
   const predicate = `m.source_id = $1
       AND m.external_id = v.external_id
       AND ${UNPROTECTED}`;
@@ -289,17 +292,17 @@ export async function markRefused(
   const result = dryRun
     ? await pool.query(
         `SELECT ${RETURNING} FROM ${sourceAndNamed} WHERE ${predicate}`,
-        [sourceId, externalIds, reasons]
+        [sourceId, externalIds, codes, evidence]
       )
     : await refuseAndLog(syncLogId,
         `${lockedBefore(sourceAndNamed, predicate)}
          UPDATE ${MEMBERSHIPS} m
-            SET admission = 'refused', admission_reason = v.reason, updated_at = NOW()
+            SET admission = 'refused', admission_code = v.code, admission_evidence = v.evidence, updated_at = NOW()
            FROM experiences e, ${named}, old
           WHERE e.id = m.experience_id AND old.id = m.id
             AND ${predicate}
       RETURNING ${RETURNING_REFUSED}`,
-        [sourceId, externalIds, reasons]
+        [sourceId, externalIds, codes, evidence]
       );
 
   return rowsFrom(result);
@@ -392,12 +395,16 @@ export async function restoreAdmission(
       )
     : await pool.query(
         `UPDATE ${MEMBERSHIPS} m
-            SET admission = 'admitted', admission_reason = NULL, updated_at = NOW()
+            SET admission = 'admitted',
+                -- Why it is in, where this run's upsert wrote it; a refusal's code goes with the refusal.
+                admission_code = CASE WHEN m.admission_code = ANY($3::text[]) THEN m.admission_code END,
+                admission_evidence = CASE WHEN m.admission_code = ANY($3::text[]) THEN m.admission_evidence END,
+                updated_at = NOW()
            FROM experiences e
           WHERE e.id = m.experience_id
             AND ${predicate}
       RETURNING ${RETURNING}`,
-        [sourceId, admittedExternalIds]
+        [sourceId, admittedExternalIds, [...ADMITTED_CODES]]
       );
 
   return rowsFrom(result);
@@ -407,8 +414,8 @@ export async function restoreAdmission(
  * The sweep: refuse every row the source still admits that this run did not.
  *
  * Scoped to memberships currently `admitted`, so a row refused by name earlier
- * in the same run keeps the specific reason its rule gave rather than having
- * it overwritten by this generic one.
+ * in the same run keeps the code its rule gave rather than having it
+ * overwritten by this generic one (`not-in-run`).
  *
  * Call only when `admissionSweepSkipReason` returns null, and only for a source
  * that recomputes its whole membership. An empty admitted set is refused here
@@ -418,7 +425,7 @@ export async function restoreAdmission(
 export async function markNotAdmitted(
   sourceId: number,
   admittedExternalIds: string[],
-  reason: string,
+  reason: AdmissionWhy,
   dryRun: boolean,
   syncLogId: number | null,
   spareTier?: 'surroundings',
@@ -442,12 +449,12 @@ export async function markNotAdmitted(
     : await refuseAndLog(syncLogId,
         `${lockedBefore(SOURCE_MEMBERSHIPS, predicate)}
          UPDATE ${MEMBERSHIPS} m
-            SET admission = 'refused', admission_reason = $3, updated_at = NOW()
+            SET admission = 'refused', admission_code = $3, admission_evidence = $4, updated_at = NOW()
            FROM experiences e, old
           WHERE e.id = m.experience_id AND old.id = m.id
             AND ${predicate}
       RETURNING ${RETURNING_REFUSED}`,
-        [sourceId, admittedExternalIds, reason]
+        [sourceId, admittedExternalIds, reason.code, JSON.stringify(reason.evidence)]
       );
 
   return rowsFrom(result);

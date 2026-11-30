@@ -25,6 +25,7 @@
  * exactly as it did before.
  */
 
+import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { pool } from '../../db/index.js';
 
 /** One hysteretic line: the count a row enters on, and the count it stays on. */
@@ -143,10 +144,9 @@ export function lineStanding(
   return sitelinks >= line.staySitelinks ? 'in' : 'fell';
 }
 
-/** The sentence a curator reads beside a row that fell: one wording for every kind. */
-export function belowLineReason(sitelinks: number, line: LinePair): string {
-  return `${sitelinks} Wikipedia editions: below the world tier's line `
-    + `(${line.enterSitelinks} to enter, ${line.staySitelinks} to stay)`;
+/** What a row that fell reads: its editions and the line's two numbers, one code for every kind. */
+export function belowLineWhy(sitelinks: number, line: LinePair): AdmissionWhy {
+  return why('below-line', { sitelinks, line: line.enterSitelinks, stay: line.staySitelinks });
 }
 
 export async function readSourceLine(sourceId: number): Promise<SourceLine> {

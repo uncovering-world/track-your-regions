@@ -13,7 +13,6 @@
  */
 import { describe, expect, it } from 'vitest';
 import { ARCHAEOLOGICAL_MUSEUM, ARCHAEOLOGICAL_SITE, collect, world, type World } from './pipelineFixture.js';
-import { heldPartReason, namedRuinNote, partOfReason, UNMAPPED_REASON } from './surroundingsSites.js';
 import type { SurroundingsPool, SurroundingsPoolRow } from '../places/surroundingsPool.js';
 import type { CollectedArchaeologySite } from './proposal.js';
 
@@ -142,7 +141,21 @@ describe('Archaeology\'s sites in the frame (ADR-0179)', () => {
     const tipon = siteOf(out.items, TIPON);
     expect(tipon?.tier).toBe('surroundings');
     expect(tipon?.osm.tag).toBe('historic=archaeological_site');
-    expect(tipon?.admissionNote).toContain('In the surroundings tier by');
+    expect(tipon?.admissionWhy).toEqual({
+      code: 'admitted-surroundings',
+      evidence: {
+        best: 10,
+        by: ['editions', 'guides'],
+        editions: 13,
+        editionsReference: 13,
+        guideEditions: 2,
+        guideReference: 2,
+        neighbours: 30,
+        radius: 150,
+        readers: 9398,
+        readersReference: 9398,
+      },
+    });
     expect(out.surroundingsSkipped).toBeUndefined();
   });
 
@@ -156,13 +169,19 @@ describe('Archaeology\'s sites in the frame (ADR-0179)', () => {
   it('refuses the Forum of Pompeii in the surroundings tier: part of Pompeii, which the kind holds', async () => {
     const out = await collect(surroundingsWorld(), { admittedSites: [POMPEII], surroundings: async () => ({ pool: POOL, held: new Set() }) });
     expect(siteOf(out.items, FORUM_OF_POMPEII)).toBeUndefined();
-    expect(out.filtered.find((row) => row.externalId === FORUM_OF_POMPEII)?.reason).toBe(partOfReason(`Pompeii (${POMPEII})`));
+    expect(out.filtered.find((row) => row.externalId === FORUM_OF_POMPEII)?.why).toEqual({
+      code: 'part-of-a-whole',
+      evidence: { whole: 'Q43332', wholeLabel: 'Pompeii' },
+    });
   });
 
   it('refuses Diepkloof Rock Shelter in the surroundings tier: the map shows no ruin or dig there', async () => {
     const out = await collect(surroundingsWorld(), { admittedSites: [POMPEII], surroundings: async () => ({ pool: POOL, held: new Set() }) });
     expect(siteOf(out.items, DIEPKLOOF)).toBeUndefined();
-    expect(out.filtered.find((row) => row.externalId === DIEPKLOOF)?.reason).toBe(UNMAPPED_REASON);
+    expect(out.filtered.find((row) => row.externalId === DIEPKLOOF)?.why).toEqual({
+      code: 'no-ruin',
+      evidence: { mapped: false, objects: 0 },
+    });
   });
 
   it('admits Sabratha to the surroundings tier: the World Heritage List stands in for a map that shows no ruin (ADR-0185)', async () => {
@@ -175,8 +194,10 @@ describe('Archaeology\'s sites in the frame (ADR-0179)', () => {
       admittedSites: [POMPEII, MERIDA_THEATRE], surroundings: async () => ({ pool: POOL, held: new Set() }),
     });
     expect(siteOf(out.items, MERIDA)).toBeUndefined();
-    expect(out.filtered.find((row) => row.externalId === MERIDA)?.reason)
-      .toBe(heldPartReason(`Roman Theatre, Amphitheatre, the Amphitheatre House (${MERIDA_THEATRE})`));
+    expect(out.filtered.find((row) => row.externalId === MERIDA)?.why).toEqual({
+      code: 'held-part',
+      evidence: { part: 'Q64850369', partLabel: 'Roman Theatre, Amphitheatre, the Amphitheatre House' },
+    });
     // With no part of it held, the listing enters as Sabratha does.
     const alone = await collect(surroundingsWorld(), { admittedSites: [POMPEII], surroundings: async () => ({ pool: POOL, held: new Set() }) });
     expect(siteOf(alone.items, MERIDA)?.tier).toBe('surroundings');
@@ -208,8 +229,10 @@ describe('Archaeology\'s sites in the frame (ADR-0179)', () => {
     const out = await collect(w, { admittedSites: [POMPEII], surroundings: async () => ({ pool: both, held: new Set() }) });
     expect(siteOf(out.items, MERIDA)?.tier).toBe('surroundings');
     expect(siteOf(out.items, MERIDA_THEATRE)).toBeUndefined();
-    expect(out.filtered.find((row) => row.externalId === MERIDA_THEATRE)?.reason)
-      .toBe(partOfReason(`Archaeological Ensemble of Mérida (${MERIDA})`));
+    expect(out.filtered.find((row) => row.externalId === MERIDA_THEATRE)?.why).toEqual({
+      code: 'part-of-a-whole',
+      evidence: { whole: 'Q15233334', wholeLabel: 'Archaeological Ensemble of Mérida' },
+    });
   });
 
   it('admits Abellinum where the map shows a ruin near it under its name, and says so on its card (ADR-0188)', async () => {
@@ -218,12 +241,31 @@ describe('Archaeology\'s sites in the frame (ADR-0179)', () => {
     // No object carries the item; the map has the excavation under its name.
     const unnamed = await collect(w, { admittedSites: [POMPEII], surroundings: async () => ({ pool: POOL, held: new Set() }) });
     expect(siteOf(unnamed.items, ABELLINUM)).toBeUndefined();
-    expect(unnamed.filtered.find((row) => row.externalId === ABELLINUM)?.reason).toBe(UNMAPPED_REASON);
+    expect(unnamed.filtered.find((row) => row.externalId === ABELLINUM)?.why).toEqual({
+      code: 'no-ruin',
+      evidence: { mapped: false, objects: 0 },
+    });
     w.namedRuins = { [ABELLINUM]: ruin };
     const out = await collect(w, { admittedSites: [POMPEII], surroundings: async () => ({ pool: POOL, held: new Set() }) });
     const site = siteOf(out.items, ABELLINUM);
     expect(site?.tier).toBe('surroundings');
-    expect(site?.admissionNote).toContain(namedRuinNote(ruin));
+    expect(site?.admissionWhy).toEqual({
+      code: 'admitted-surroundings',
+      evidence: {
+        best: 10,
+        by: ['editions', 'guides'],
+        editions: 5,
+        editionsReference: 5,
+        element: 'way/228022534',
+        guideEditions: 1,
+        guideReference: 1,
+        namedRuin: 'Area archeologica dell\'antica Abellinum',
+        neighbours: 30,
+        radius: 150,
+        readers: 6000,
+        readersReference: 6000,
+      },
+    });
   });
 
   it('shows no archaeology museum by a ruin of its name: the Museum of Paestum stays out beside Paestum (ADR-0188)', async () => {

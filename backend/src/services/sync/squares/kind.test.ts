@@ -3,6 +3,7 @@
  * read off the kind's own pool.
  */
 
+import { why } from '@tyr/shared/admission';
 import { describe, it, expect, vi } from 'vitest';
 
 vi.mock('../../dumps/readership/workReadership.js', () => ({ readershipYear: vi.fn(), readWorks: vi.fn() }));
@@ -70,6 +71,6 @@ describe('classifySquares', () => {
     expect(result.items.map((item) => [item.qid, item.type])).toEqual([
       ['Q41116', 'square'], ['Q9000005', 'square'], ['Q9000003', 'square'], ['Q9000004', 'square'],
     ]);
-    expect(result.filtered).toEqual([{ externalId: 'Q756621', name: 'Las Ventas', reason: 'a bullring, not a square' }]);
+    expect(result.filtered).toEqual([{ externalId: 'Q756621', name: 'Las Ventas', why: why('not-this-kind', { class: 'Q1193438', label: 'bullring' }) }]);
   });
 });
