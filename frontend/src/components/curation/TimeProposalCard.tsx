@@ -55,11 +55,11 @@ function saysLine(proposal: TimeProposal): string {
   return `${who} says "${proposal.openingHours}"${note}.`;
 }
 
-/** The ends OpenStreetMap states: "It gives 9 February 2026 to 2 December 2028.", or none. */
+/** The ends OpenStreetMap states: "It gives 9 Feb 2026 to 2 Dec 2028.", or none. */
 function statedEnds(proposal: TimeProposal): string {
   if (!proposal.until) return 'It gives no end.';
-  const until = formatApproximateDate(proposal.until);
-  return proposal.from ? `It gives ${formatApproximateDate(proposal.from)} to ${until}.` : `It gives an end, ${until}.`;
+  const until = formatApproximateDate(proposal.until, true);
+  return proposal.from ? `It gives ${formatApproximateDate(proposal.from, true)} to ${until}.` : `It gives an end, ${until}.`;
 }
 
 /** A note typed after "Other…", sent only where there is one. */

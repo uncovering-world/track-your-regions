@@ -4,11 +4,12 @@
 
 /**
  * A day and a month in words, "2 Nov", with the year only where it is not this
- * one, "2 Nov 2025": a date in numbers reads as two different days on either
- * side of the Atlantic (docs/tech/interface-writing.md, rule 5).
+ * one, "2 Nov 2025" (or in this one too, with `alwaysYear`): a date in numbers
+ * reads as two different days on either side of the Atlantic
+ * (docs/tech/interface-writing.md, rule 5).
  */
-function dayOf(date: Date): Intl.DateTimeFormatOptions {
-  const thisYear = date.getFullYear() === new Date().getFullYear();
+function dayOf(date: Date, alwaysYear = false): Intl.DateTimeFormatOptions {
+  const thisYear = !alwaysYear && date.getFullYear() === new Date().getFullYear();
   return thisYear ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' };
 }
 
@@ -33,13 +34,15 @@ export interface ApproximateDay {
  * A trip's date as precisely as it is known (#2120), in the reader's locale:
  * "12 Nov" (or "12 Nov 2025" in another year), "March 2022", "2015", and
  * "Date not remembered" for a trip whose date the traveller does not know.
+ * With `alwaysYear`, a day carries its year in this year too, "12 Nov 2026": the
+ * two ends of a stated range, where a bare "12 Nov" reads as the other end's year.
  */
-export function formatApproximateDate({ year, month, day }: ApproximateDay): string {
+export function formatApproximateDate({ year, month, day }: ApproximateDay, alwaysYear = false): string {
   if (year === null) return 'Date not remembered';
   if (month === null) return String(year);
   const date = new Date(year, month - 1, day ?? 1);
   if (day === null) return date.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
-  return date.toLocaleDateString(undefined, dayOf(date));
+  return date.toLocaleDateString(undefined, dayOf(date, alwaysYear));
 }
 
 /** The months of a year by name in the reader's locale, January first: what a month select lists. */

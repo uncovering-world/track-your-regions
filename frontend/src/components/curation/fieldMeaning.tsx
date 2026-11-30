@@ -41,7 +41,7 @@ import { creators } from '../../utils/creatorList';
 import { typeVocabularyOf } from '../../utils/experienceTypes';
 import { describeProposedMove } from '../../utils/moveDescription';
 import { yearLabel } from '../../utils/yearLabel';
-import { formatApproximateDate } from '../../utils/dateFormat';
+import { spanText } from '../../utils/heritageWords';
 import { extentLabel } from '../shared/ExtentLine';
 import { PictureFact } from './PictureFact';
 import { MoveFact } from './MoveFact';
@@ -158,18 +158,11 @@ function periodsOf(value: unknown): FiledPeriod[] {
   return Array.isArray(value) ? value.filter((period): period is FiledPeriod => isRecord(period) && typeof period.ended === 'boolean') : [];
 }
 
-/** "2004 – 21 Jul 2021": a period's two ends, an unknown one as "not known" and an open one as "Since 1987". */
-function spanLabel(period: FiledPeriod): string {
-  const from = period.from ? formatApproximateDate(period.from) : 'not known';
-  if (!period.ended) return `Since ${from}`;
-  return `${from} – ${period.until ? formatApproximateDate(period.until) : 'not known'}`;
-}
-
 /** A site's listings as a person reads them, one a line: "2004 – 21 Jul 2021, removed". */
 function listingLabel(value: unknown): ReactNode {
   const periods = periodsOf(value);
   if (periods.length === 0) return 'None';
-  return <Lines lines={periods.map((period) => `${spanLabel(period)}${period.ending === 'delisted' ? ', removed' : ''}`)} />;
+  return <Lines lines={periods.map((period) => `${spanText(period)}${period.ending === 'delisted' ? ', removed' : ''}`)} />;
 }
 
 /**
@@ -181,7 +174,7 @@ function stayLabel(value: unknown, context: ChangeContext, side?: FactSide): Rea
   const periods = periodsOf(value);
   if (periods.length === 0) return 'None';
   const open = periods.find((stay) => !stay.ended);
-  const past = periods.filter((stay) => stay.ended).map(spanLabel);
+  const past = periods.filter((stay) => stay.ended).map(spanText);
   return (
     <Stack spacing={0.5} alignItems="flex-start">
       {open && <Chip size="small" color="error" label={inDangerLabel(open.from?.year ?? (side === 'before' ? context.dangerSince ?? null : null))} />}
