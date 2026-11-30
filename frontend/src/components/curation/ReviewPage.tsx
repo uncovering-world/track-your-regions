@@ -37,7 +37,7 @@ import { buildReviewUrl, isFilteredReview } from '../../utils/appUrl';
 import { plural } from '../../utils/plural';
 import { useReviewAddress, type ReviewPatch } from '../../hooks/useReviewAddress';
 import type { ReviewAddress } from '../../utils/appUrl';
-import { nextSelection, type QueueRow, type RowKind } from './queueRows';
+import { nextSelection, skipTarget, type QueueRow, type RowKind } from './queueRows';
 import { useReviewQueue } from './useReviewQueue';
 import { queryKeys } from '../../api/queryKeys';
 import { ReviewQueueList } from './ReviewQueueList';
@@ -134,6 +134,12 @@ function TabLabel({ name, count }: { name: string; count: number | undefined }) 
       )}
     </Box>
   );
+}
+
+/** A card's "Not sure": the next question opened, or none where there is no other to open. */
+function skipHandler(rows: QueueRow[], openIndex: number, go: (patch: { row: string }) => void): (() => void) | undefined {
+  const to = skipTarget(rows, openIndex);
+  return to === undefined ? undefined : () => go({ row: to });
 }
 
 export function ReviewPage() {
@@ -280,6 +286,9 @@ export function ReviewPage() {
       return sameList ? patch : { ...patch, row: null };
     });
   }, [go]);
+
+  // "Not sure" on a card (#2673): nothing is written, and the next question opens.
+  const skip = skipHandler(rows, selectedIndex, go);
 
   // Refetch whether the call succeeded or not: a failure is often the server saying the
   // item is already answered, which means this page is the stale one. `experienceId`
@@ -596,7 +605,7 @@ export function ReviewPage() {
                   )
                   // Keyed by the row: a card's unsaved answers are about its own object,
                   // and another row of the same question must not inherit them (#1397).
-                  : <ReviewBench key={onBench?.key} row={onBench} onDone={refresh} />}
+                  : <ReviewBench key={onBench?.key} row={onBench} onDone={refresh} onSkip={skip} />}
               </Box>
             </Stack>
           )}

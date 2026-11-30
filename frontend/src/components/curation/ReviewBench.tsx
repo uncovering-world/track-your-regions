@@ -88,17 +88,19 @@ const KIND_NOTE: Record<RowKind, string> = {
     + 'place\'s card, or not, and it is not proposed again.',
   'held-periods': 'A source reads this place\'s dates otherwise than readers see them. Nothing changes until you '
     + 'answer. Take its dates, give your own, or keep what readers see.',
-  'time-proposals': 'OpenStreetMap says this place is closed, or open only in some months. Readers see nothing of it '
-    + 'until you answer. Check its own website, complete what OpenStreetMap leaves out, or say it is not so.',
+  // The card says what OpenStreetMap says above its question, and who sees it behind the question's ⓘ (#2673).
+  'time-proposals': '',
 };
 
 /** The note above a kind whose source stopped listing a place other sources still list (#1264). */
 const KIND_MISSING_NOTE = 'One of the sources that list this place stopped finding it, while the others still '
   + 'list it. So the question is not whether the place still stands — it is whether it is still of that kind.';
 
-export function ReviewBench({ row, onDone }: {
+export function ReviewBench({ row, onDone, onSkip }: {
   row: QueueRow | undefined;
   onDone: (message?: string, experienceId?: number) => void;
+  /** Opens the next question without answering this one: a card's "Not sure". */
+  onSkip?: () => void;
 }) {
   if (!row) {
     return (
@@ -120,9 +122,11 @@ export function ReviewBench({ row, onDone }: {
 
   return (
     <Box sx={{ p: 3 }}>
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-        {note}
-      </Typography>
+      {note && (
+        <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+          {note}
+        </Typography>
+      )}
       {row.kind === 'conflicts' && row.item && <ConflictCard item={row.item} onDone={onDone} />}
       {row.kind === 'sources' && row.item && <SourcesCard item={row.item} onDone={onDone} />}
       {row.kind === 'component-items' && row.item && <ComponentItemsCard item={row.item} onDone={onDone} />}
@@ -132,7 +136,7 @@ export function ReviewBench({ row, onDone }: {
       {row.kind === 'visit-question' && row.items && <VisitQuestionCard items={row.items} onDone={onDone} />}
       {row.kind === 'find-sites' && row.item && <FindSitesCard item={row.item} onDone={onDone} />}
       {row.kind === 'held-periods' && row.items && <HeldPeriodCard items={row.items} onDone={onDone} />}
-      {row.kind === 'time-proposals' && row.items && <TimeProposalCard items={row.items} onDone={onDone} />}
+      {row.kind === 'time-proposals' && row.items && <TimeProposalCard items={row.items} onDone={onDone} onSkip={onSkip} />}
       {(row.kind === 'approximate-points' || row.kind === 'approximate-unhinted') && row.item && (
         <ApproximatePointsCard item={row.item} onDone={onDone} />
       )}
