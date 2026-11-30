@@ -140,7 +140,10 @@ export interface KeptGatherNote {
 
 /** What a run said of the source's pins on admission (#1370). */
 export interface PinTally {
+  /** Asked anew this run. */
   asked: number;
+  /** A question standing from an earlier run that this run still asks (`stillAsks`). */
+  waiting: number;
   agreed: number;
   standing: number;
 }

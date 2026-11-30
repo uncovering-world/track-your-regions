@@ -123,6 +123,21 @@ function runViewOf(
 }
 
 /**
+ * What a run says of one pin it read, as its tally counts it: a question asked
+ * anew, one standing that it still asks, agreement, or a disagreement it
+ * leaves as the curator answered. A question the run still says stays: one a
+ * run started to ask again raised is a question an ordinary run would not have
+ * asked, and waits for its curator rather than being withdrawn (`stillAsks`).
+ * It is told apart from one asked anew, since nothing new reaches the curator.
+ */
+function whatTheRunSays(pin: PinnedRow, now: RunView, askAll: boolean): keyof PinTally {
+  if (now.verdict === pin.answer) return 'agreed';
+  if (stillAsks(pin.question, now)) return 'waiting';
+  const answered = pin.answeredVerdict === null ? null : { verdict: pin.answeredVerdict, why: pin.answeredWhy };
+  return askAll || asksAgain({ answer: pin.answer, answered }, now) ? 'asked' : 'standing';
+}
+
+/**
  * Ask a curator again about each pin this run disagrees with, and close the
  * questions it no longer does (#1367): the last step of admission, once the
  * run has said everything it will about the source's rows.
@@ -158,21 +173,17 @@ export async function questionPins<T>(
 
   const asked: PinQuestion[] = [];
   const settled: number[] = [];
-  const tally: PinTally = { asked: 0, agreed: 0, standing: 0 };
+  const tally: PinTally = { asked: 0, waiting: 0, agreed: 0, standing: 0 };
   for (const pin of await pinnedRows(config.sourceId)) {
     const now = viewOf(pin);
     if (now === null) continue;
-    const answered = pin.answeredVerdict === null ? null : { verdict: pin.answeredVerdict, why: pin.answeredWhy };
-    const disagrees = now.verdict !== pin.answer;
-    // A question the run still says stays: one a run started to ask again
-    // raised is a question an ordinary run would not have asked, and waits
-    // for its curator rather than being withdrawn (`stillAsks`).
-    if (disagrees && (askAll || stillAsks(pin.question, now) || asksAgain({ answer: pin.answer, answered }, now))) {
-      tally.asked += 1;
+    const said = whatTheRunSays(pin, now, askAll);
+    tally[said] += 1;
+    if (said === 'asked' || said === 'waiting') {
       asked.push({ membershipId: pin.membershipId, ...now, read: pin });
-      console.log(`${config.logPrefix} Asking again about the pin on ${pin.name} (${pin.externalId}): ${now.why?.code ?? 'admitted'}`);
+      const line = said === 'waiting' ? 'Still asking about the pin on' : 'Asking again about the pin on';
+      console.log(`${config.logPrefix} ${line} ${pin.name} (${pin.externalId}): ${now.why?.code ?? 'admitted'}`);
     } else {
-      tally[disagrees ? 'standing' : 'agreed'] += 1;
       settled.push(pin.membershipId);
     }
   }

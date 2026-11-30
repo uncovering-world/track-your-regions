@@ -161,10 +161,11 @@ function keptGatherSentence(note: KeptGatherNote | undefined): string {
  * line: nothing where the source has no pin the run read.
  */
 export function pinsSentence(pins: PinTally | undefined, dryRun = false): string {
-  if (!pins || pins.asked + pins.agreed + pins.standing === 0) return '';
+  if (!pins || pins.asked + pins.waiting + pins.agreed + pins.standing === 0) return '';
+  const waiting = pins.waiting ? `, ${pins.waiting} still asked from an earlier run` : '';
   const standing = pins.standing ? `, ${pins.standing} left as the curator answered` : '';
   // A preview writes no question, so its history says what it would have asked.
-  return `; pins: ${pins.asked} ${dryRun ? 'would be asked' : 'asked'} about again, ${pins.agreed} agreed with${standing}`;
+  return `; pins: ${pins.asked} ${dryRun ? 'would be asked' : 'asked'} about again${waiting}, ${pins.agreed} agreed with${standing}`;
 }
 
 /**
