@@ -13,7 +13,7 @@
  */
 
 import {
-  MEMBERSHIPS, admissionPinnedSql, iconicPinnedSql, membershipAdmittedSql, kindRecordSql,
+  MEMBERSHIPS, admissionPinnedSql, membershipAdmittedSql, kindRecordSql,
 } from '../../../db/membership.js';
 import {
   BURIAL_CLASSES, COMMEMORATIVE_FLOOR, KILL_CLASSES, MEMORIAL_LIFTED_KILLS, SCULPTURE_GARDEN, VETO_CLASSES,
@@ -25,74 +25,6 @@ import { PROPOSAL_ROWS_SQL } from '../../../services/sync/mergeProposalFinder.js
 import { count, text } from './assertion.js';
 import type { CatalogueAssertion } from './assertion.js';
 import { offeredLocationSql, publishedContentSql } from '../../../db/readerPredicates.js';
-
-/**
- * A row its source turned away, still badged as a must-see.
- *
- * A museum carries `is_iconic` because it holds a work above the fame line: the
- * run sets it where that is true of the row and clears it with a refusal,
- * whether the rule named the row or the sweep reached it (`admission.ts`,
- * `CLEAR_ICONIC`). For the works-first museums it has been a synonym of
- * belonging, every one of them having been admitted for exactly that
- * (ADR-0023); an archaeology museum enters for what it *is* as well, and one
- * admitted that way is in the kind without the badge (ADR-0045 decision 5). The
- * invariant is the same either way -- a refused row wears no badge -- and this
- * is why it is that, and not "an admitted row wears one". Nothing reads a
- * museum's own flag yet --
- * the badge the list draws is a *work's* -- but the Iconic filter (#589) and an
- * export (#591) will read it on its own, with no admission predicate beside it,
- * and the flag as stored is what they would hand a reader. So it is the stored
- * value that is asked here, not a reader composite: whether one column moved
- * without the other.
- *
- * How a row got here is the case #760 found. Eight museums created by run 48,
- * before the art test, were refused by runs 52 and 53 on the day the admission
- * writes landed, with the flag surviving -- and then *confirmed* by a curator,
- * whose pin on `admission` is what takes the row out of every later run's
- * reach, so the badge was frozen on. The confirmation clears the flag since
- * #760 and migration 042 cleared the eight; the run's own badge write moved
- * behind the restore step since the same issue (`markIconic`), where before it
- * badged a row mid-run whatever its admission -- a confirmed refusal a later
- * run selected again included, and any row a cancelled run had not yet
- * re-admitted. A row appearing from here means a refusal path wrote
- * `admission` without the clear, or a writer of the flag reached a row already
- * refused.
- *
- * The one row left alone is the one the writers leave alone: a flag a curator
- * pinned. No curation surface sets `is_iconic` today -- the run does, and it
- * honours the same pin -- so this is an exclusion against the day one does
- * rather than a case the catalogue holds, and it is the writers' own guard,
- * imported rather than spelled again.
- */
-const refusedRowWearingIconic: CatalogueAssertion = {
-  id: 'refused-row-wearing-iconic',
-  area: 'objects',
-  title: 'A row its source turned away, still badged as a must-see',
-  kind: 'invariant',
-  meaning:
-    'The row is refused — hidden from readers by its source\'s own rule — and still carries '
-    + 'the Iconic flag, which a read of the flag on its own (the Iconic filter, an export) would '
-    + 'hand a reader as a must-see the catalogue has turned away. The run\'s refusal writes and a '
-    + 'curator\'s confirmation both clear the flag, so a row here was refused by a path that did '
-    + 'not, or had the flag set afterwards. Rows refused before those writes cleared the flag '
-    + 'are what db/migrations/042-refused-row-keeps-no-iconic-badge.sql clears.',
-  sql: `SELECT e.id AS experience_id,
-               e.name AS experience_name,
-               c.name AS source_name
-          FROM ${MEMBERSHIPS} m
-          JOIN experiences e ON e.id = m.experience_id
-          JOIN experience_sources c ON c.id = m.source_id
-         WHERE m.admission = 'refused'
-           AND m.is_iconic
-           -- A flag a curator pinned outranks the rule here exactly as it does
-           -- for the writers: the pin is the one thing that keeps the badge on
-           -- a refused membership on purpose.
-           AND NOT ${iconicPinnedSql('m')}
-         ORDER BY e.name`,
-  describe: row =>
-    `${text(row, 'experience_name')}: turned away from ${text(row, 'source_name')} `
-    + `and still badged as a must-see (experience ${count(row, 'experience_id')})`,
-};
 
 /**
  * A work naming several makers in an order nobody has confirmed.
@@ -212,7 +144,7 @@ const BURIAL = qidArray(Object.keys(BURIAL_CLASSES));
  * building, a cemetery or a place unless the kind's classes answer it — an
  * artwork class, and for Monuments & memorials a memorial too. It runs on every candidate every
  * run, and it stores what it read on the kind's membership
- * (`facts.wikidataClasses`, ADR-0153).
+ * (`record_rule_reads.wikidata_classes`, #2650).
  * This asks the stored rows the same question, for the rows the rule never
  * reached: the 205 created before it existed (eleven Spanish cathedrals among
  * them, typed `Catholic cathedral, monument`), or any a later path admits
@@ -229,11 +161,10 @@ const BURIAL = qidArray(Object.keys(BURIAL_CLASSES));
  * not, so a museum typed only by a class outside these lists is the rule's to
  * find, not this check's. Whether an artwork class answered a building's veto
  * is not approximated at all: each kind's rule stores its own answer on its
- * membership (`facts.wikidataArtwork`), which is what a check that cannot
- * hold the
- * closures reads — a holy well built into a building is in the fountain
- * closure, and no constant here could say so. A row written before that key
- * existed reads as no answer, which is the conservative reading.
+ * membership (`record_rule_reads.answered_artwork`), which is what a check
+ * that cannot hold the closures reads — a holy well built into a building is
+ * in the fountain closure, and no constant here could say so. No answer is
+ * read as none, which is the conservative reading.
  *
  * The one row left alone is the one the writers leave alone: an admission a
  * curator pinned. An override says the rule was wrong about this row, and
@@ -256,43 +187,45 @@ const publicArtRowTypedABuilding: CatalogueAssertion = {
   sql: `SELECT e.id AS experience_id,
                e.name AS experience_name,
                (SELECT string_agg(c, ', ' ORDER BY c)
-                  FROM jsonb_array_elements_text(m.facts->'wikidataClasses') c
+                  FROM unnest(m.classes) c
                  WHERE c = ANY(${REFUSED_OUTRIGHT}) OR c = ANY(${REFUSED_UNLESS_ARTWORK}) OR c = ANY(${LIFTED_KILLS})
                     OR c = ANY(${BURIAL})) AS classes
           FROM experiences e
           -- The first admitting membership of the pass's sources (#822,
           -- ADR-0132) whose rule's reading trips: the classes and the artwork
-          -- answer are that kind's own (ADR-0153), and the admission is its
-          -- rule's. Once per place, however many of the two kinds admit it.
+          -- answer are that kind's own (record_rule_reads, #2650), and the
+          -- admission is its rule's. Once per place, however many of the two
+          -- kinds admit it. A membership the run never wrote its reads for is
+          -- one the rule never reached, and the question has no answer yet
+          -- rather than a clean one: it is counted by its absence from every
+          -- run, not here.
           CROSS JOIN LATERAL (
-            SELECT m.facts FROM ${MEMBERSHIPS} m
+            SELECT r.wikidata_classes AS classes
+              FROM ${MEMBERSHIPS} m
+              JOIN record_rule_reads r ON r.record_id = m.id
              WHERE m.experience_id = e.id AND m.source_id IN (3, 6)
                AND m.admission = 'admitted'
                AND NOT ${admissionPinnedSql('m')}
-               -- A row the run never wrote classes onto is a row the rule never
-               -- reached, and the question has no answer yet rather than a clean
-               -- one: it is counted by its absence from every run, not here.
-               AND jsonb_typeof(m.facts->'wikidataClasses') = 'array'
                AND (
-                 m.facts->'wikidataClasses' ?| ${REFUSED_OUTRIGHT}
+                 r.wikidata_classes && ${REFUSED_OUTRIGHT}
                  OR (
-                   m.facts->'wikidataClasses' ?| ${REFUSED_UNLESS_ARTWORK}
-                   -- The rule's own answer to whether an artwork class lifted the
-                   -- veto; a row written before the key existed has none, and is
-                   -- read as if none did.
-                   AND NOT COALESCE((m.facts->>'wikidataArtwork')::boolean, FALSE)
+                   r.wikidata_classes && ${REFUSED_UNLESS_ARTWORK}
+                   -- The rule's own answer to whether an artwork class lifted
+                   -- the veto; none is read as if none did.
+                   AND NOT COALESCE(r.answered_artwork, FALSE)
                  )
                  OR (
                    -- An organisation or an attraction: Public art lifts none
                    -- but one artist's sculpture garden, which its stored
                    -- artwork answer says, and Monuments & memorials only where
                    -- a commemorative class stands with it.
-                   m.facts->'wikidataClasses' ?| ${LIFTED_KILLS}
-                   AND (m.source_id = 3 OR NOT m.facts->'wikidataClasses' ?| ${COMMEMORATIVE})
+                   r.wikidata_classes && ${LIFTED_KILLS}
+                   AND (m.source_id = 3 OR NOT (r.wikidata_classes && ${COMMEMORATIVE}))
                    AND NOT (
                      m.source_id = 3
-                     AND COALESCE((m.facts->>'wikidataArtwork')::boolean, FALSE)
-                     AND NOT (m.facts->'wikidataClasses') - ${ONE_ARTISTS_GARDEN} ?| ${LIFTED_KILLS}
+                     AND COALESCE(r.answered_artwork, FALSE)
+                     AND NOT EXISTS (SELECT 1 FROM unnest(r.wikidata_classes) c
+                                      WHERE c = ANY(${LIFTED_KILLS}) AND c <> ALL(${ONE_ARTISTS_GARDEN}))
                    )
                  )
                  OR (
@@ -300,10 +233,10 @@ const publicArtRowTypedABuilding: CatalogueAssertion = {
                    -- memorials only where a commemorative class stands with it,
                    -- or a form or the monuments categories, which its stored
                    -- answer says.
-                   m.facts->'wikidataClasses' ?| ${BURIAL}
+                   r.wikidata_classes && ${BURIAL}
                    AND (m.source_id = 3 OR NOT (
-                     COALESCE((m.facts->>'wikidataArtwork')::boolean, FALSE)
-                     OR m.facts->'wikidataClasses' ?| ${COMMEMORATIVE}
+                     COALESCE(r.answered_artwork, FALSE)
+                     OR r.wikidata_classes && ${COMMEMORATIVE}
                    ))
                  )
                )
@@ -818,7 +751,6 @@ const nearPlacesUnanswered: CatalogueAssertion = {
  * apart, then the name a filter cannot find.
  */
 export const objectAssertions: CatalogueAssertion[] = [
-  refusedRowWearingIconic,
   workMakersUnconfirmed,
   publicArtRowTypedABuilding,
   archaeologySiteTwinOfWorldHeritage,

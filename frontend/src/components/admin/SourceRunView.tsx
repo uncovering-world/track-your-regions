@@ -7,7 +7,6 @@ import { Box, Typography, LinearProgress, Chip, Alert } from '@mui/material';
 import SyncIcon from '@mui/icons-material/Sync';
 import CheckIcon from '@mui/icons-material/CheckCircle';
 import ErrorIcon from '@mui/icons-material/Error';
-import ScheduleIcon from '@mui/icons-material/Schedule';
 import CancelIcon from '@mui/icons-material/Cancel';
 import type { ExperienceSource, SyncStatus } from '../../api/admin';
 import { SourceLastRunNote } from './SourceLastRunNote';
@@ -44,7 +43,7 @@ export function RunStatusChip({ source, run }: { source: ExperienceSource; run: 
   }
   // Every way a run can end (`ClosedSyncStatus`): the switch is exhaustive,
   // so a status the vocabulary gains without a chip here is a type error.
-  switch (source.last_sync_status) {
+  switch (source.last_run_status) {
     case 'success':
       return <Chip icon={<CheckIcon />} label="Success" color="success" size="small" />;
     case 'partial':
@@ -54,11 +53,9 @@ export function RunStatusChip({ source, run }: { source: ExperienceSource; run: 
     case 'cancelled':
       return <Chip icon={<CancelIcon />} label="Cancelled" color="default" size="small" />;
     case null:
-      return source.last_sync_at
-        ? <Chip icon={<ScheduleIcon />} label="Completed" color="default" size="small" />
-        : <Chip label="Never synced" color="default" size="small" />;
+      return <Chip label="Never synced" color="default" size="small" />;
     default: {
-      const unhandled: never = source.last_sync_status;
+      const unhandled: never = source.last_run_status;
       return <Chip label={String(unhandled)} size="small" />;
     }
   }

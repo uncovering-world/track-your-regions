@@ -53,7 +53,7 @@ const AROUND_MAX = 500;
 
 /**
  * The source of the run in progress whose end measures fame again: every run
- * that is not a dry run measures every place of a kind with the rule in its
+ * that is not a preview measures every place of a kind with the rule in its
  * after-step (`refreshCrowding`), so a place not measured yet waits for the
  * first such run to end (#2420). Alive as the swap of a dump copy reads it:
  * `running`, with its progress written in the last five minutes. Null where
@@ -64,7 +64,7 @@ export async function measuringRun(): Promise<string | null> {
   const result = await pool.query<{ name: string }>(
     `SELECT s.name
        FROM experience_sync_logs l JOIN experience_sources s ON s.id = l.source_id
-      WHERE l.status = 'running' AND NOT l.is_dry_run
+      WHERE l.status = 'running' AND l.mode = 'live'
         AND COALESCE(l.progress_at, l.started_at) > NOW() - interval '5 minutes'
       ORDER BY l.started_at
       LIMIT 1`);

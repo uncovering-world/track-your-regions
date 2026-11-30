@@ -52,12 +52,12 @@ describe('setRunAside', () => {
       { user: CURATOR, params: { syncLogId: 98 } } as never, makeRes() as never);
 
     const sql = String(mockedQuery.mock.calls[0][0]);
-    // The whole predicate, to the end of its line: `toContain('is_dry_run = FALSE')` is
+    // The whole predicate, to the end of its line: `toContain("mode = 'live'")` is
     // satisfied by a statement that goes on to say `OR TRUE`, which is exactly the
     // weakening this case exists to catch. It costs the assertion its indifference to how
     // the statement is laid out — deliberate here, and here only: this is the one clause
     // the module's docblock spends a paragraph on.
-    expect(sql).toMatch(/WHERE\s+l\.id = \$2\s+AND\s+l\.is_dry_run = FALSE\s*$/m);
+    expect(sql).toMatch(/WHERE\s+l\.id = \$2\s+AND\s+l\.mode = 'live'\s*$/m);
   });
 
   it('answers 404 when the run does not exist (and a dry run reads the same way)', async () => {

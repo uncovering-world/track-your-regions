@@ -23,12 +23,12 @@ import type { LatestSyncLogRow } from '../../services/sync/syncUtils.js';
 const statusRoute = routeAt(adminDeclaredRoutes, '/sync/sources/:sourceId/status', 'get');
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
 
-const SOURCE = { last_sync_at: new Date('2026-09-29T21:00:00Z'), last_sync_status: 'failed' };
+const SOURCE = { completed_at: new Date('2026-09-29T21:00:00Z'), status: 'failed' };
 
 /** A museum run 412 of 1,083 objects in, as its progress writes left its row. */
 function row(overrides: Partial<LatestSyncLogRow> = {}): LatestSyncLogRow {
   return {
-    id: 140, status: 'running', is_dry_run: false,
+    id: 140, status: 'running', mode: 'live',
     started_at: new Date('2026-09-29T20:40:00Z'), completed_at: null,
     phase: 'processing', status_message: 'Processing 412/1083: Rijksmuseum', current_item: 'Rijksmuseum',
     progress_done: 412, progress_total: 1083, progress_at: new Date('2026-09-29T20:58:14Z'),
@@ -146,10 +146,10 @@ describe('getSyncStatus', () => {
 
   it('carries the newest run even when it was a preview, which the source\'s own verdict leaves out', async () => {
     const preview = row({
-      status: 'failed', is_dry_run: true, phase: 'fetching', progress_done: 0, progress_total: 0,
+      status: 'failed', mode: 'preview', phase: 'fetching', progress_done: 0, progress_total: 0,
       total_created: 0, total_updated: 0, completed_at: new Date('2026-09-29T21:00:00Z'), stopped_by_restart: true,
     });
-    mockedQuery.mockResolvedValueOnce({ rows: [{ ...SOURCE, last_sync_status: 'success' }] })
+    mockedQuery.mockResolvedValueOnce({ rows: [{ ...SOURCE, status: 'success' }] })
       .mockResolvedValueOnce({ rows: [preview] });
 
     const { body } = await statusOf();
@@ -159,7 +159,7 @@ describe('getSyncStatus', () => {
   });
 
   it('sends no last run for a source never run', async () => {
-    mockedQuery.mockResolvedValueOnce({ rows: [{ last_sync_at: null, last_sync_status: null }] })
+    mockedQuery.mockResolvedValueOnce({ rows: [{ completed_at: null, status: null }] })
       .mockResolvedValueOnce({ rows: [] });
 
     const { body } = await statusOf();
@@ -176,7 +176,7 @@ describe('getSyncStatus', () => {
     expect(params).toEqual([5]);
     expect(sql).toMatch(/ORDER BY l\.id DESC\s+LIMIT 1/);
     expect(sql).toContain('"error":"Server restarted while sync was running"');
-    expect(sql).toMatch(/unnest\(w\.unplaced_experience_ids\) AS waiting\(id\)[\s\S]*NOT w\.is_dry_run AND w\.status <> 'running'/);
+    expect(sql).toMatch(/unnest\(w\.unplaced_experience_ids\) AS waiting\(id\)[\s\S]*w\.mode = 'live' AND w\.status <> 'running'/);
     expect(sql).toContain('"error":"Server restarted while the run was placing what it moved"');
   });
 

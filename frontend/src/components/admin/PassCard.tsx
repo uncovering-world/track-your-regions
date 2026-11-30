@@ -94,7 +94,7 @@ export function PassCard({ sources }: { sources: ExperienceSource[] }) {
   const held = run.isRunning || later.some((source) => reports[source.id]?.running);
   const runningStatus = firstSyncing ? run.status : goingLater?.status ?? null;
   const lastSynced = sources
-    .map((source) => source.last_sync_at)
+    .map((source) => source.last_run_at)
     .filter((at): at is string => at !== null)
     .sort()
     .at(-1) ?? null;

@@ -10,7 +10,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const db = vi.hoisted(() => {
   const taken: boolean[] = [];
-  const alive: Array<Array<{ id: number; name: string; is_dry_run: boolean }>> = [];
+  const alive: Array<Array<{ id: number; name: string; mode: string }>> = [];
   const calls: string[] = [];
   const release = vi.fn();
   let unlockFails = false;
@@ -42,7 +42,7 @@ describe('a swap waiting for the runs that read the copy (#2415)', () => {
   it('asks again while a pass holds the lock or a run is alive, and swaps once neither does', async () => {
     // A pass holds the lock; then the lock is free but a dry run is alive; then both have ended.
     db.taken.push(false, true, true);
-    db.alive.push([], [{ id: 851, name: 'Public art', is_dry_run: true }], []);
+    db.alive.push([], [{ id: 851, name: 'Public art', mode: 'preview' }], []);
     const told: unknown[] = [];
     const swap = vi.fn(async () => 'swapped');
     await expect(swapWhenNoRunReads({ signal: new AbortController().signal, onWaitForRuns: wait => told.push(wait), askEveryMs: 1 }, swap))

@@ -32,7 +32,7 @@ beforeEach(() => {
 
 describe("a kind's rule, read from its code and its last run (#2185)", () => {
   it("gives a declared kind's refusals in its own words and the bars its last run read", async () => {
-    kindRow({ source_ids: [7], world_bars: TOWERS_BARS });
+    kindRow({ source_ids: [7], bars: TOWERS_BARS });
     const { status, body } = await read('7');
 
     expect(status).toBe(200);
@@ -57,7 +57,7 @@ describe("a kind's rule, read from its code and its last run (#2185)", () => {
   });
 
   it('says when a refusal an exception lifts does not hold: a skyscraper an observation-tower class names is a tower', async () => {
-    kindRow({ source_ids: [7], world_bars: TOWERS_BARS });
+    kindRow({ source_ids: [7], bars: TOWERS_BARS });
     const { body } = await read('7');
     expect(body.keptOut).toContainEqual({ reason: 'a skyscraper, not a tower', unless: 'types', unlessTypes: ['observation-tower'] });
     expect(body.keptOut).toContainEqual({ reason: 'a sea fort, not a tower', unless: 'anotherClass', unlessTypes: [] });
@@ -65,43 +65,44 @@ describe("a kind's rule, read from its code and its last run (#2185)", () => {
   });
 
   it("says a canal is kept out only where no class of the kind names it, as a flight of locks Wikidata files under canal is a flight", async () => {
-    kindRow({ source_ids: [8], world_bars: TOWERS_BARS });
+    kindRow({ source_ids: [8], bars: TOWERS_BARS });
     const { body } = await read('8');
     expect(body.keptOut).toContainEqual(expect.objectContaining({ reason: expect.stringMatching(/^a canal/), unless: 'ownClass' }));
   });
 
   it("names Bridges' types that need a guide nearby, Squares' venue test and Archaeology's map and listing", async () => {
-    kindRow({ source_ids: [8], world_bars: TOWERS_BARS });
+    kindRow({ source_ids: [8], bars: TOWERS_BARS });
     expect((await read('8')).body.surroundings).toMatchObject({
       guideOnlyTypes: ['tunnel', 'dam', 'lock', 'bridge'], heritageTypes: ['bridge'], venues: null, mapped: null,
     });
-    kindRow({ source_ids: [9], world_bars: TOWERS_BARS });
+    kindRow({ source_ids: [9], bars: TOWERS_BARS });
     expect((await read('9')).body.surroundings).toMatchObject({ guideOnlyTypes: [], venues: { radiusM: 200, share: 0.5, groupFloor: 25 } });
-    kindRow({ source_ids: [5], world_bars: TOWERS_BARS });
+    kindRow({ source_ids: [5], bars: TOWERS_BARS });
     const archaeology = (await read('5')).body;
     expect(archaeology.surroundings).toMatchObject({ mapped: { listedStands: true, namedRuinWithinM: 2000 }, venues: null });
     expect(archaeology.world.marks).toEqual(['wikivoyage', 'atlasObscura', 'worldHeritageList']);
   });
 
-  it('reads the bars of the last real, closed run of the kind, as the coverage report does', async () => {
-    kindRow({ source_ids: [7], world_bars: TOWERS_BARS });
+  it('reads the bars of the last live, closed run of the kind, as the coverage report does', async () => {
+    kindRow({ source_ids: [7], bars: TOWERS_BARS });
     await read('7');
     const [sql, params] = query.mock.calls[0] as unknown as [string, unknown[]];
-    expect(sql).toContain('NOT l.is_dry_run');
+    expect(sql).toContain("l.mode = 'live'");
+    expect(sql).toContain('FROM experience_sync_pools p');
     expect(sql).toContain("l.status IN ('success', 'partial')");
-    expect(sql).toContain('ORDER BY l.id DESC LIMIT 1');
+    expect(sql).toContain('ORDER BY p.sync_log_id DESC LIMIT 1');
     expect(params).toEqual([7]);
   });
 
   it("names no refusals for a kind whose rule is code of its own, and keeps its bars", async () => {
-    kindRow({ source_ids: [4], world_bars: { pool: 56990, editions: 16, readers: null, guidedReaders: null } });
+    kindRow({ source_ids: [4], bars: { pool: 56990, editions: 16, readers: null, guidedReaders: null, year: null } });
     const { body } = await read('4');
     expect(body.keptOut).toBeNull();
     expect(body.world).toMatchObject({ editions: 16, readers: null, guidedReaders: null, year: null });
   });
 
   it('answers no lines for a kind no run admitted by fame', async () => {
-    kindRow({ source_ids: [2], world_bars: null });
+    kindRow({ source_ids: [2], bars: null });
     expect((await read('2')).body).toEqual({ keptOut: null, world: null, surroundings: null });
   });
 

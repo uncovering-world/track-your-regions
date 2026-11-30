@@ -25,7 +25,7 @@ const KINDS: KindRow[] = [
   kind({}),
   kind({ slug: 'world-heritage', name: 'World Heritage Sites', experience_kind_id: 1, enter_sitelinks: null }),
   kind({ slug: 'art-museums', name: 'Art Museums', experience_kind_id: 2, enter_sitelinks: null }),
-  // The editions bar Public art's last run admitted by (`world_bars` on its sync log).
+  // The editions bar Public art's last live run admitted by (`experience_sync_bars`).
   kind({ slug: 'public-art', name: 'Public art', experience_kind_id: 3, enter_sitelinks: null, world_editions: 17, by_world_bars: true }),
   kind({ slug: 'notable-works', name: 'Notable works', form: 'work', experience_kind_id: null, in_venue: true, enter_sitelinks: null }),
   kind({ slug: 'markets', name: 'Markets', status: 'proposed', experience_kind_id: null, enter_sitelinks: null }),
@@ -781,9 +781,9 @@ describe('the statements', () => {
     expect(sql).toContain("wc.property IN ('P361', 'P276')");
     expect(sql).toContain("wc.property = 'P527'");
     expect(sql).not.toMatch(/EXISTS \(SELECT 1 FROM known_as/);
-    // A refusal is a changeset row of the latest real, closed run, never a membership.
+    // A refusal is a changeset row of the latest live, closed run, never a membership.
     expect(sql).toContain("ch.change_type = 'filtered'");
-    expect(sql).toContain("NOT l.is_dry_run AND l.status IN ('success', 'partial')");
+    expect(sql).toContain("l.mode = 'live' AND l.status IN ('success', 'partial')");
     // A kind of work stands by the treasure its item names, shown by a venue a reader may go to (#1988).
     expect(sql).toContain("JOIN coverage_kinds ck ON ck.slug = c.kind_slug AND ck.form = 'work' JOIN treasures t ON t.external_id = c.wikidata_id");
     expect(sql).toContain(collapse(`${publishedContentSql('t')} AND EXISTS (SELECT 1 ${venuesShowingSql('t')})`));

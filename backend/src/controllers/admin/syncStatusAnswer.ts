@@ -11,7 +11,8 @@
  */
 
 import type { SyncLastRun, SyncStatus } from '../../api/responses/admin.js';
-import type { CheckValue, ExperienceSourcesRow } from '../../db/schema.generated.js';
+import type { ClosedSyncStatus } from '@tyr/shared/runStatuses';
+import type { CheckValue } from '../../db/schema.generated.js';
 import type { LatestSyncLogRow } from '../../services/sync/syncUtils.js';
 import { operationAnswer } from '../../services/operationProgress.js';
 import { isCancellable } from '../../services/sync/syncOrchestrator.js';
@@ -78,7 +79,7 @@ export function rowRunStatusOf(row: LatestSyncLogRow): SyncStatus {
     errors: row.total_errors ?? 0,
     currentItem: row.current_item ?? '',
     logId: row.id,
-    dryRun: row.is_dry_run,
+    dryRun: row.mode === 'preview',
     ...(progressAt === null ? {} : { progressAt: progressAt.toISOString() }),
   };
 }
@@ -89,8 +90,8 @@ export function lastRunOf(row: LatestSyncLogRow): SyncLastRun {
     logId: row.id,
     // The CHECK is what makes the stored text one of the statuses, and the
     // caller answers a running row with `rowRunStatusOf` instead.
-    status: row.status as CheckValue<'experience_sources', 'last_sync_status'>,
-    dryRun: row.is_dry_run,
+    status: row.status as ClosedSyncStatus,
+    dryRun: row.mode === 'preview',
     startedAt: row.started_at === null ? null : row.started_at.toISOString(),
     completedAt: row.completed_at === null ? null : row.completed_at.toISOString(),
     phase: row.phase as CheckValue<'experience_sync_logs', 'phase'> | null,
@@ -106,16 +107,18 @@ export function lastRunOf(row: LatestSyncLogRow): SyncLastRun {
   };
 }
 
-/** No run going: the source's last real run, and the newest run's row when there is one. */
-export function idleStatusOf(
-  source: Pick<ExperienceSourcesRow, 'last_sync_at' | 'last_sync_status'>,
-  latest: LatestSyncLogRow | null,
-): SyncStatus {
+/** A source's newest live, closed run, as `lastLiveRunSql` reads it: none before its first. */
+export interface LastLiveRun {
+  completed_at: Date | null;
+  status: ClosedSyncStatus | null;
+}
+
+/** No run going: the source's last live run, and the newest run's row when there is one. */
+export function idleStatusOf(source: LastLiveRun, latest: LatestSyncLogRow | null): SyncStatus {
   return {
     running: false,
-    lastSyncAt: source.last_sync_at === null ? null : source.last_sync_at.toISOString(),
-    // The CHECK is what makes the stored text one of the closing statuses.
-    lastSyncStatus: source.last_sync_status as CheckValue<'experience_sources', 'last_sync_status'> | null,
+    lastSyncAt: source.completed_at === null ? null : source.completed_at.toISOString(),
+    lastSyncStatus: source.status,
     ...(latest === null ? {} : { lastRun: lastRunOf(latest) }),
   };
 }

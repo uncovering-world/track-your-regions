@@ -38,9 +38,9 @@ import {
   type SyncLogRow,
 } from './syncAnswerRows.js';
 import { isTerminalSyncStatus, type SyncRunOptions } from '../../services/sync/types.js';
-import { heldRunStatusOf, idleStatusOf, rowRunStatusOf } from './syncStatusAnswer.js';
+import { heldRunStatusOf, idleStatusOf, rowRunStatusOf, type LastLiveRun } from './syncStatusAnswer.js';
 import { CHANGESET_LOST_MARKER, stoppedByRestartSql } from '../../services/sync/syncLogMarkers.js';
-import { readLatestSyncLog } from '../../services/sync/syncUtils.js';
+import { lastLiveRunSql, readLatestSyncLog } from '../../services/sync/syncUtils.js';
 import { findUnescoComponentItems } from '../../services/sync/componentItemJob.js';
 import { acceptExactCandidates } from '../experience/exactCandidates.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
@@ -320,8 +320,11 @@ export async function getSyncStatus({ params: { sourceId } }: { params: SourcePa
   const status = getServiceSyncStatus(sourceId);
   if (status) return withWaitingBuilds(heldRunStatusOf(status));
 
-  const source = await pool.query<Pick<ExperienceSourcesRow, 'last_sync_at' | 'last_sync_status'>>(
-    'SELECT last_sync_at, last_sync_status FROM experience_sources WHERE id = $1',
+  const source = await pool.query<LastLiveRun>(
+    `SELECT last_run.completed_at, last_run.status
+       FROM experience_sources s
+       LEFT JOIN LATERAL ${lastLiveRunSql('s')} AS last_run ON true
+      WHERE s.id = $1`,
     [sourceId]
   );
   if (source.rows.length === 0) throw notFound('Source not found');
@@ -473,7 +476,7 @@ const SYNC_LOG_COLUMNS_SQL = `
       COALESCE(l.total_held, 0) AS total_held,
       COALESCE(l.total_filtered, 0) AS total_filtered,
       COALESCE(l.total_errors, 0) AS total_errors,
-      l.is_dry_run,
+      l.mode,
       l.detection_skipped_reason,
       l.withdrawal_skipped_reason,
       l.admission_sweep_skipped_reason,
@@ -693,8 +696,8 @@ export async function getSources(): Promise<ExperienceSources> {
       is_active,
       requires_curation,
       wikidata_reader,
-      last_sync_at,
-      last_sync_status,
+      last_run.completed_at AS last_run_at,
+      last_run.status AS last_run_status,
       display_priority,
       created_at,
       (api_config->>'enterSitelinks')::int AS enter_sitelinks,
@@ -709,6 +712,7 @@ export async function getSources(): Promise<ExperienceSources> {
       (api_config->>'findEnterSitelinks')::int AS find_enter_sitelinks,
       (api_config->>'findStaySitelinks')::int AS find_stay_sitelinks
     FROM experience_sources
+    LEFT JOIN LATERAL ${lastLiveRunSql('experience_sources')} AS last_run ON true
     WHERE is_active = true
       -- A source that fills no kind has no run of its own: the World Heritage
       -- run writes the components' records in their wholes (ADR-0198), so it

@@ -5,7 +5,7 @@
  * the literal passes when both copies drift together.
  */
 import { describe, it, expect } from 'vitest';
-import { MEMBERSHIPS, admissionPinnedSql, iconicPinnedSql } from '../../../db/membership.js';
+import { MEMBERSHIPS, admissionPinnedSql } from '../../../db/membership.js';
 import {
   BURIAL_CLASSES, KILL_CLASSES, VETO_CLASSES, WORSHIP_CLASSES, COMMEMORATIVE_FORMS, SCULPTURAL_CLASSES, FOUNTAIN_ROOT, LOST_CLASSES,
   COMMEMORATIVE_FLOOR, MEMORIAL_LIFTED_KILLS,
@@ -33,41 +33,6 @@ describe('the object assertions', () => {
   });
 });
 
-describe('a refused row still wearing the Iconic badge', () => {
-  const assertion = byId('refused-row-wearing-iconic');
-  const sql = collapse(assertion.sql);
-
-  it('asks the admission axis and the flag together, on the membership itself', () => {
-    // Both are columns of the membership (#822), written by the same refusal
-    // paths, so the question is whether one moved without the other (#760).
-    // The flag as stored is what a read of it on its own -- the Iconic filter,
-    // an export -- would hand a reader, so it is the stored value that is
-    // asked, not a reader composite.
-    expect(sql).toContain('FROM source_records m');
-    expect(sql).toContain("WHERE m.admission = 'refused' AND m.is_iconic");
-    expect(sql).toContain('JOIN experience_sources c ON c.id = m.source_id');
-    expect(assertion.kind).toBe('invariant');
-  });
-
-  it('leaves alone the one row the writers leave alone: a flag a curator pinned', () => {
-    // The refusal writes keep a pinned flag (`CLEAR_ICONIC`), so a pinned
-    // refused row is the badge kept on purpose rather than a defect. The guard
-    // is the writers' own, imported, so the two cannot drift apart.
-    expect(sql).toContain(`AND NOT ${iconicPinnedSql('m')}`);
-  });
-
-  it('names the row and the source that turned it away', () => {
-    expect(assertion.describe({
-      experience_id: 6205, experience_name: 'British Museum', source_name: 'Art Museums',
-    })).toBe('British Museum: turned away from Art Museums and still badged as a must-see '
-      + '(experience 6205)');
-  });
-
-  it('sends the admin to the migration for the rows refused before the writers cleared the flag', () => {
-    expect(assertion.meaning).toContain('042');
-  });
-});
-
 describe('an admitted public-art row typed as a building', () => {
   const assertion = byId('public-art-row-typed-a-building');
   const sql = collapse(assertion.sql);
@@ -76,7 +41,10 @@ describe('an admitted public-art row typed as a building', () => {
     // The memberships Public art and Monuments & memorials brought (#822,
     // ADR-0132): their classes and their admission are those sources',
     // whatever else the place belongs to, and a place both admit is one row.
-    expect(sql).toContain('CROSS JOIN LATERAL ( SELECT m.facts FROM source_records m');
+    expect(sql).toContain(
+      'CROSS JOIN LATERAL ( SELECT r.wikidata_classes AS classes FROM source_records m '
+      + 'JOIN record_rule_reads r ON r.record_id = m.id',
+    );
     expect(sql).toContain('m.experience_id = e.id AND m.source_id IN (3, 6)');
     expect(sql).toContain('ORDER BY m.source_id LIMIT 1 ) m');
     expect(sql).toContain("m.admission = 'admitted'");
@@ -89,9 +57,10 @@ describe('an admitted public-art row typed as a building', () => {
     // data-assertions doc warns about: what this catches is a row the rule
     // never reached — created before the test, or admitted by a path without
     // it — not a wrong rule, which no check reading its output could see.
-    // Each kind's own reading, off its membership (ADR-0153): the place's
+    // Each kind's own reading, kept with its membership (#2650): the place's
     // metadata holds none of it.
-    expect(sql).toContain("m.facts->'wikidataClasses'");
+    expect(sql).toContain('r.wikidata_classes &&');
+    expect(sql).not.toContain('m.facts');
     expect(sql).not.toContain('e.metadata');
     for (const qid of [...Object.keys(KILL_CLASSES), ...Object.keys(WORSHIP_CLASSES)]) {
       expect(sql).toContain(`'${qid}'`);
@@ -110,19 +79,20 @@ describe('an admitted public-art row typed as a building', () => {
     // answer says, and a garden that is also a hall of fame stays refused.
     const array = (qids: string[]) => 'ARRAY[' + qids.map((qid) => "'" + qid + "'").join(', ') + ']';
     const outright = Object.keys(KILL_CLASSES).filter((qid) => !MEMORIAL_LIFTED_KILLS[qid]);
-    expect(sql).toContain(`?| ${array([...Object.keys(WORSHIP_CLASSES), ...outright])} OR`);
-    expect(sql).toContain(`?| ${array(Object.keys(VETO_CLASSES))} -- The rule's own answer`);
+    expect(sql).toContain(`r.wikidata_classes && ${array([...Object.keys(WORSHIP_CLASSES), ...outright])} OR`);
+    expect(sql).toContain(`r.wikidata_classes && ${array(Object.keys(VETO_CLASSES))} -- The rule's own answer`);
     const lifted = Object.keys(MEMORIAL_LIFTED_KILLS).filter((qid) => !BURIAL_CLASSES[qid]);
     const floor = array(Object.keys(COMMEMORATIVE_FLOOR));
     expect(sql).toContain(
-      `?| ${array(lifted)} AND (m.source_id = 3 OR NOT m.facts->'wikidataClasses' ?| ${floor}) AND NOT ( `
-      + "m.source_id = 3 AND COALESCE((m.facts->>'wikidataArtwork')::boolean, FALSE) "
-      + `AND NOT (m.facts->'wikidataClasses') - ARRAY['Q1759852'] ?| ${array(lifted)} ) )`,
+      `r.wikidata_classes && ${array(lifted)} AND (m.source_id = 3 OR NOT (r.wikidata_classes && ${floor})) AND NOT ( `
+      + 'm.source_id = 3 AND COALESCE(r.answered_artwork, FALSE) '
+      + 'AND NOT EXISTS (SELECT 1 FROM unnest(r.wikidata_classes) c '
+      + `WHERE c = ANY(${array(lifted)}) AND c <> ALL(ARRAY['Q1759852'])) ) )`,
     );
     expect(lifted).toContain('Q1759852');
     expect(sql).toContain(
-      `?| ${array(Object.keys(BURIAL_CLASSES))} AND (m.source_id = 3 OR NOT ( `
-      + `COALESCE((m.facts->>'wikidataArtwork')::boolean, FALSE) OR m.facts->'wikidataClasses' ?| ${floor} )) ) )`,
+      `r.wikidata_classes && ${array(Object.keys(BURIAL_CLASSES))} AND (m.source_id = 3 OR NOT ( `
+      + `COALESCE(r.answered_artwork, FALSE) OR r.wikidata_classes && ${floor} )) ) )`,
     );
     expect(Object.keys(BURIAL_CLASSES)).toContain('Q162875');
     expect(lifted).toContain('Q166118');
@@ -140,11 +110,11 @@ describe('an admitted public-art row typed as a building', () => {
   it('lets an artwork class answer a building class by the rule\'s own answer, not an approximation', () => {
     // The Hermannsdenkmal is a sculpture and a tower; Monas an obelisk and a
     // museum; a holy well built into a building is in the fountain closure.
-    // The rule stores whether an artwork class answered (`wikidataArtwork`),
+    // The rule stores whether an artwork class answered (`answered_artwork`),
     // and the check reads that rather than the row's type or a pinned list,
     // which cannot hold the closures the rule reads at run time. COALESCE,
-    // because a row the run wrote before the key existed carries none.
-    expect(sql).toContain("NOT COALESCE((m.facts->>'wikidataArtwork')::boolean, FALSE)");
+    // because a kind that asks no such question stores none.
+    expect(sql).toContain('NOT COALESCE(r.answered_artwork, FALSE)');
     expect(sql).not.toContain("e.type IS DISTINCT FROM");
     expect(sql).not.toContain("e.type <>");
     for (const qid of [...Object.keys(COMMEMORATIVE_FORMS), ...Object.keys(SCULPTURAL_CLASSES), FOUNTAIN_ROOT]) {

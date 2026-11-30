@@ -233,7 +233,7 @@ export function withdrawnContainerOpenSql(e = 'e'): string {
  * the one piece both can, the `COALESCE` itself.
  */
 export function conflictChangeOpenSql(e = 'e', ch = 'ch', l = 'l'): string {
-  return `${l}.is_dry_run = FALSE
+  return `${l}.mode = 'live'
     AND ${ch}.changed_fields @> '[{"curatedConflict": true}]'
     AND NOT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} seen
                       JOIN experience_sync_logs prev ON prev.id = seen.last_seen_sync_log_id

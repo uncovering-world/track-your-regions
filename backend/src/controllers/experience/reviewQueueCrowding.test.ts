@@ -76,7 +76,7 @@ describe('crowdingOf (#2282)', () => {
     // The Russian Church in Florence, arrived after the last run measured fame.
     const found = await crowdingOf([14], { userId: 7, isAdmin: false });
 
-    expect(String(mockedQuery.mock.calls[1][0])).toMatch(/status = 'running' AND NOT l\.is_dry_run/);
+    expect(String(mockedQuery.mock.calls[1][0])).toMatch(/status = 'running' AND l\.mode = 'live'/);
     expect(found.get(14)).toMatchObject({ measured: false, betterKnown: null, measuringRun: 'Places of worship' });
     // A place not measured yet is counted by the rule alone, which counts the curator's list pins with no score.
     expect(String(mockedQuery.mock.calls[0][0])).toMatch(/CASE WHEN cf\.score IS NULL THEN crowding_outranked_by\(c\.id\)/);

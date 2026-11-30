@@ -204,7 +204,7 @@ function SyncLogRow({ log, onViewDetails }: SyncLogRowProps) {
       <TableCell>{getStatusChip()}</TableCell>
       <TableCell>
         {log.source_name}
-        {log.is_dry_run && (
+        {log.mode === 'preview' && (
           <Chip label="Preview" size="small" color="info" variant="outlined" sx={{ ml: 1 }} />
         )}
         <PassNote log={log} />
@@ -420,7 +420,7 @@ function SyncLogDialog({ logId, onClose }: SyncLogDialogProps) {
               </Box>
             </Box>
 
-            {log.is_dry_run && (
+            {log.mode === 'preview' && (
               <Chip label="Preview — nothing was written" color="info" sx={{ mb: 2 }} />
             )}
 

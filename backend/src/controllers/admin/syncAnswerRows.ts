@@ -23,6 +23,7 @@ import type {
   ExperienceSyncLogsRow,
   UsersRow,
 } from '../../db/schema.generated.js';
+import type { ClosedSyncStatus, SyncRunMode } from '@tyr/shared/runStatuses';
 import { changedFieldOf, type StoredProposal } from '../experience/reviewQueueItem.js';
 import { DUMPS } from '../../services/dumps/catalog.js';
 import { keeperOf } from '../../services/dumps/keepers.js';
@@ -41,8 +42,11 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 /** A source as `getSources` selects it, its lines read out of `api_config`. */
 export type SourceRow = Pick<ExperienceSourcesRow,
-  'id' | 'name' | 'description' | 'is_active' | 'requires_curation' | 'wikidata_reader' | 'last_sync_at'
-  | 'last_sync_status' | 'display_priority' | 'created_at'> & {
+  'id' | 'name' | 'description' | 'is_active' | 'requires_curation' | 'wikidata_reader'
+  | 'display_priority' | 'created_at'> & {
+  /** The source's newest live, closed run (`lastLiveRunSql`): when it closed and how. */
+  last_run_at: Date | null;
+  last_run_status: ClosedSyncStatus | null;
   enter_sitelinks: number | null;
   stay_sitelinks: number | null;
   find_enter_sitelinks: number | null;
@@ -63,8 +67,8 @@ export function experienceSourceOf(
     is_active: row.is_active === true,
     requires_curation: row.requires_curation,
     wikidataReader: row.wikidata_reader as CheckValue<'experience_sources', 'wikidata_reader'>,
-    last_sync_at: isoOf(row.last_sync_at),
-    last_sync_status: row.last_sync_status as CheckValue<'experience_sources', 'last_sync_status'> | null,
+    last_run_at: isoOf(row.last_run_at),
+    last_run_status: row.last_run_status,
     display_priority: row.display_priority,
     created_at: isoOf(row.created_at),
     enter_sitelinks: row.enter_sitelinks,
@@ -86,8 +90,10 @@ export function experienceSourceOf(
 
 /** A run as the log reads select it (`SYNC_LOG_COLUMNS_SQL` in `syncController.ts`). */
 export type SyncLogRow = Pick<ExperienceSyncLogsRow,
-  'id' | 'source_id' | 'started_at' | 'completed_at' | 'status' | 'is_dry_run' | 'detection_skipped_reason'
+  'id' | 'source_id' | 'started_at' | 'completed_at' | 'status' | 'detection_skipped_reason'
   | 'withdrawal_skipped_reason' | 'admission_sweep_skipped_reason' | 'triggered_by' | 'pass_log_id' | 'copies_read'> & {
+  /** The CHECK makes the stored text one of the modes. */
+  mode: SyncRunMode;
   /** Read through `COALESCE(…, 0)`: nullable columns that no writer leaves null. */
   total_fetched: number;
   total_created: number;
@@ -134,7 +140,7 @@ export function syncLogOf(row: SyncLogRow): SyncLog {
     total_held: row.total_held,
     total_filtered: row.total_filtered,
     total_errors: row.total_errors,
-    is_dry_run: row.is_dry_run,
+    mode: row.mode,
     detection_skipped_reason: row.detection_skipped_reason,
     withdrawal_skipped_reason: row.withdrawal_skipped_reason,
     admission_sweep_skipped_reason: row.admission_sweep_skipped_reason,

@@ -205,27 +205,33 @@ async function files(): Promise<CoverageFiles> {
 
 let runLogId: number;
 
-/** The latest real, closed Archaeology run, refusing one item of the list; an older run that refused another says nothing. */
-async function runs(): Promise<void> {
-  const older = await pool.query<{ id: number }>(
-    `INSERT INTO experience_sync_logs (source_id, status, completed_at, is_dry_run, world_bars) VALUES (5, 'success', NOW() - interval '1 day', false, '{"editions": 30}') RETURNING id`,
+/** A closed Archaeology run of `mode`, with the editions bar its world tier admitted by (`experience_sync_bars`). */
+async function closedRun(mode: 'live' | 'preview', completed: string, editions: number): Promise<number> {
+  const log = await pool.query<{ id: number }>(
+    `INSERT INTO experience_sync_logs (source_id, status, completed_at, mode) VALUES (5, 'success', ${completed}, $1) RETURNING id`,
+    [mode],
   );
+  const id = log.rows[0].id;
+  await pool.query(`INSERT INTO experience_sync_pools (sync_log_id, tier, pool_size) VALUES ($1, 'world', 41000)`, [id]);
+  await pool.query(`INSERT INTO experience_sync_bars (sync_log_id, tier, signal, value) VALUES ($1, 'world', 'editions', $2)`, [id, editions]);
+  return id;
+}
+
+/** The latest live, closed Archaeology run, refusing one item of the list; an older run that refused another says nothing. */
+async function runs(): Promise<void> {
+  const older = await closedRun('live', "NOW() - interval '1 day'", 30);
   await pool.query(
     `INSERT INTO experience_sync_changes (sync_log_id, external_id, name_snapshot, change_type, error) VALUES ($1, $2, 'Out of reach', 'filtered', 'an older run said so')`,
-    [older.rows[0].id, TOPS.outOfReach],
+    [older, TOPS.outOfReach],
   );
-  // The bars the kind's last real run admitted by (#2321); a later preview's are its own.
-  const latest = await pool.query<{ id: number }>(
-    `INSERT INTO experience_sync_logs (source_id, status, completed_at, is_dry_run, world_bars) VALUES (5, 'success', NOW(), false, '{"editions": 20}') RETURNING id`,
-  );
-  await pool.query(
-    `INSERT INTO experience_sync_logs (source_id, status, completed_at, is_dry_run, world_bars) VALUES (5, 'success', NOW(), true, '{"editions": 5}')`,
-  );
+  // The bars the kind's last live run admitted by (#2321); a later preview's are its own.
+  const latest = await closedRun('live', 'NOW()', 20);
+  await closedRun('preview', 'NOW()', 5);
   await pool.query(
     `INSERT INTO experience_sync_changes (sync_log_id, external_id, name_snapshot, change_type, error) VALUES ($1, $2, 'Refused by the run', 'filtered', 'a water system, not a site')`,
-    [latest.rows[0].id, TOPS.refusedByRun],
+    [latest, TOPS.refusedByRun],
   );
-  runLogId = older.rows[0].id;
+  runLogId = older;
 }
 
 let report: CoverageReport;
