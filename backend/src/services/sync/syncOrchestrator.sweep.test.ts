@@ -135,6 +135,8 @@ describe('orchestrateSync changeset recording', () => {
       TEST_SOURCE_ID,
       [{ externalId: 'Q6373', name: 'British Museum', reason: 'not an art museum' }],
       false,
+      // The run, named on the change it logs (#2650).
+      42,
     );
   });
 
@@ -197,7 +199,7 @@ describe('orchestrateSync changeset recording', () => {
     await orchestrateSync(makeConfig({ recomputesMembership: true }), 1);
 
     expect(markNotAdmitted).toHaveBeenCalledWith(
-      TEST_SOURCE_ID, ['1', '2'], expect.any(String), false, undefined,
+      TEST_SOURCE_ID, ['1', '2'], expect.any(String), false, 42, undefined,
     );
   });
 
@@ -286,7 +288,7 @@ describe('orchestrateSync changeset recording', () => {
     }), 1);
 
     expect(flagMissingExperiences).toHaveBeenCalledWith(TEST_SOURCE_ID, 42, false, ['1', '2', 'Q9']);
-    expect(markNotAdmitted).toHaveBeenCalledWith(TEST_SOURCE_ID, ['1', '2', 'Q9'], expect.any(String), false, undefined);
+    expect(markNotAdmitted).toHaveBeenCalledWith(TEST_SOURCE_ID, ['1', '2', 'Q9'], expect.any(String), false, 42, undefined);
     expect(restoreAdmission).toHaveBeenCalledWith(TEST_SOURCE_ID, ['1', '2'], false);
   });
 
@@ -301,7 +303,7 @@ describe('orchestrateSync changeset recording', () => {
       }),
     }), 1);
 
-    expect(markNotAdmitted).toHaveBeenCalledWith(TEST_SOURCE_ID, ['1', '2'], expect.any(String), false, 'surroundings');
+    expect(markNotAdmitted).toHaveBeenCalledWith(TEST_SOURCE_ID, ['1', '2'], expect.any(String), false, 42, 'surroundings');
     // And the floor's denominator leaves the tier out, so a surroundings-tier majority cannot skip the world tier's sweep.
     expect(countAdmitted).toHaveBeenCalledWith(TEST_SOURCE_ID, 'surroundings');
   });

@@ -28,6 +28,7 @@
  * *falsely*: the whole point of the check is that a person looked.
  */
 
+import { randomUUID } from 'node:crypto';
 import type { z } from 'zod/v4';
 import { pool } from '../../db/index.js';
 import { MEMBERSHIPS } from '../../db/membership.js';
@@ -81,6 +82,8 @@ export async function publishWaiting(
   const published: PublishedWaitingObject[] = [];
   const refused: RefusedWaitingObject[] = [];
   let outOfScope = 0;
+  // One click over a whole source's backlog is one batch: each of its acts names it (#863).
+  const batchId = randomUUID();
 
   for (const row of waiting.rows) {
     const experienceId = row.id as number;
@@ -120,8 +123,7 @@ export async function publishWaiting(
       // whichever of the place's the single-card picker would choose.
       const membershipId = row.membership_id as number;
       const body = row.kind === 'arrival' ? { membershipId } : { contentsOnly: true as const, membershipId };
-      // One click over a whole source's backlog: each entry is marked bulk (#863).
-      outcome = await publishUnderLock(experienceId, userId, logRegionId, body, undefined, { bulk: true });
+      outcome = await publishUnderLock(experienceId, userId, logRegionId, body, undefined, { batchId });
     } catch (error) {
       // Logged here because nothing else will: on the single-object path the throw
       // propagates to `errorHandler`, which logs it, and swallowing it to keep the

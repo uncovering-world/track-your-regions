@@ -118,6 +118,7 @@ export async function getCurationLog(
       u.display_name as curator_name,
       p.folded_id,
       f.name as folded_name,
+      cl.kind_id,
       ${actKindNameSql('cl')} AS kind_name
     FROM log_places p
     JOIN experience_curation_log cl ON cl.experience_id = p.id
@@ -148,12 +149,13 @@ export async function getCurationLog(
     curator_name: row.curator_name,
     folded_id: row.folded_id,
     folded_name: row.folded_name,
+    kind_id: row.kind_id,
     kind_name: row.kind_name,
   }));
 }
 
 /** One row of the log read, as the driver hands it over. */
-type CurationLogRow = Pick<ExperienceCurationLogRow, 'id' | 'action' | 'region_id' | 'details' | 'created_at'> & {
+type CurationLogRow = Pick<ExperienceCurationLogRow, 'id' | 'action' | 'region_id' | 'details' | 'created_at' | 'kind_id'> & {
   region_name: RegionsRow['name'] | null;
   curator_name: UsersRow['display_name'];
   folded_id: ExperiencesRow['id'] | null;

@@ -141,10 +141,10 @@ export async function refuseArrivalUnderLock(
   experienceId: number,
   userId: number,
   logRegionId: number | null,
-  { note, membershipId: namedMembershipId, reasonCode, bulk }: {
+  { note, membershipId: namedMembershipId, reasonCode, batchId }: {
     note?: string; membershipId?: number; reasonCode?: CurationReasonCode;
     /** Set when one answer turned away a selection of many (#863). */
-    bulk?: { syncLogId: number | null };
+    batchId?: string;
   },
   alsoUnderLock?: UnderLock,
 ): Promise<{ result?: RefuseArrivalResult; refusal?: AnswerRefusal }> {
@@ -196,7 +196,7 @@ export async function refuseArrivalUnderLock(
     // entry's reason code (#863).
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: 'arrival_refused', regionId: logRegionId,
-      membership: { id: membershipId, kindId: before.kind_id as number }, reasonCode, bulk,
+      membership: { id: membershipId, kindId: before.kind_id as number }, reasonCode, batchId,
       details: { reason: CURATOR_REFUSAL_REASON, note: note ?? null },
     });
     await alsoUnderLock?.(client, locked.lock);
@@ -230,10 +230,10 @@ export async function refuseContentsUnderLock(
   experienceId: number,
   userId: number,
   logRegionId: number | null,
-  { locationIds, treasureIds, note, membershipId, bulk }: {
+  { locationIds, treasureIds, note, membershipId, batchId }: {
     locationIds?: number[]; treasureIds?: number[]; note?: string; membershipId?: number;
     /** Set when one answer refused the contents of a selection of many (#863). */
-    bulk?: { syncLogId: number | null };
+    batchId?: string;
   },
 ): Promise<{ result?: RefuseContentsResult; refusal?: AnswerRefusal }> {
   const anyNamed = locationIds !== undefined || treasureIds !== undefined;
@@ -308,7 +308,7 @@ export async function refuseContentsUnderLock(
 
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: 'contents_refused', regionId: logRegionId,
-      membership: { id: answering, kindId: before.kind_id as number }, bulk,
+      membership: { id: answering, kindId: before.kind_id as number }, batchId,
       details: {
         locations: locationsRefused,
         treasureLinks: treasureLinksRefused,

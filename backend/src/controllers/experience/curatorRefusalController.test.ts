@@ -141,11 +141,9 @@ describe('refuseArrival', () => {
     const log = client.queries.find(q => q.sql.includes('experience_curation_log'));
     expect(log?.params[2]).toBe('arrival_refused');
     expect(log?.params?.[3]).toBe(12);
-    // The membership kept out and its kind ride in the details, which the kept-out card reads (#1264, #863).
-    expect(JSON.parse(log?.params?.[4] as string))
-      .toEqual({
-        membershipId: 40, kindId: 4, reasonCode: 'not-this-kind', reason: CURATOR_REFUSAL_REASON, note: 'a parish church',
-      });
+    // The membership kept out, its kind and the reason are the entry's columns, which the kept-out card reads (#1264, #2650).
+    expect(log?.params.slice(6, 9)).toEqual([40, 4, 'not-this-kind']);
+    expect(JSON.parse(log?.params?.[4] as string)).toEqual({ reason: CURATOR_REFUSAL_REASON, note: 'a parish church' });
 
     expect(client.query).toHaveBeenCalledWith('COMMIT');
     expect(res.json).toHaveBeenCalledWith({ experienceId: 5, admission: 'refused', reason: CURATOR_REFUSAL_REASON });
@@ -202,9 +200,8 @@ describe('refuseContents', () => {
 
     const log = client.queries.find(q => q.sql.includes('experience_curation_log'));
     expect(log?.params[2]).toBe('contents_refused');
-    expect(JSON.parse(log?.params?.[4] as string)).toEqual({
-      locations: 1, treasureLinks: 1, note: null, membershipId: 40, kindId: 4,
-    });
+    expect(log?.params.slice(6, 8)).toEqual([40, 4]);
+    expect(JSON.parse(log?.params?.[4] as string)).toEqual({ locations: 1, treasureLinks: 1, note: null });
     expect(res.json).toHaveBeenCalledWith({
       experienceId: 5, locationsRefused: 1, treasureLinksRefused: 1,
     });

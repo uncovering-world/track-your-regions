@@ -447,12 +447,13 @@ describe('answers applied together', () => {
     expect(shadowed).not.toContain('Kottbusser Tor');
     expect(shadowed).toContain('Hackescher Markt');
 
-    const log = await pool.query<{ action: string; details: Record<string, unknown> }>(
-      `SELECT action, details FROM experience_curation_log WHERE experience_id = $1 ORDER BY id`,
+    const log = await pool.query<{ action: string; record_id: number | null; details: Record<string, unknown> }>(
+      `SELECT action, record_id, details FROM experience_curation_log WHERE experience_id = $1 ORDER BY id`,
       [squares.get('Kottbusser Tor')!.place]);
     expect(log.rows.map(row => row.action)).toEqual(['published', 'crowding_answered']);
+    expect(log.rows[1].record_id).toBe(id('Kottbusser Tor'));
     expect(log.rows[1].details).toMatchObject({
-      membershipId: id('Kottbusser Tor'), answer: 'list', pin: 'list', before: null,
+      answer: 'list', pin: 'list', before: null,
       outrankedBy: 14, ruleCrowded: true, note: 'Judged on the window',
     });
   });

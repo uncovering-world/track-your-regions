@@ -64,7 +64,7 @@ const membership = async (id: number) => (await pool.query(
      FROM source_records WHERE id = $1`, [id],
 )).rows[0];
 const logged = async () => (await pool.query(
-  'SELECT action, details FROM experience_curation_log WHERE experience_id = $1 ORDER BY id', [MONUMENT],
+  'SELECT action, record_id, kind_id, reason_code, details FROM experience_curation_log WHERE experience_id = $1 ORDER BY id', [MONUMENT],
 )).rows;
 
 describe('an arrival answered with the kind it belongs in', () => {
@@ -89,17 +89,16 @@ describe('an arrival answered with the kind it belongs in', () => {
     // Each half recorded the way it always is, each naming the other kind: the pair the rule review reads.
     expect(await logged()).toEqual([
       {
-        action: 'arrival_refused',
+        action: 'arrival_refused', record_id: arrival, kind_id: publicArt.kind_id, reason_code: 'not-this-kind',
         details: {
-          membershipId: arrival, kindId: publicArt.kind_id, reasonCode: 'not-this-kind',
           reason: 'kept out by a curator', note: 'a monument to a person',
           movedTo: { membershipId: result!.membershipId, kindId: monuments.kind_id, kind: 'Monuments & memorials', type: 'monument' },
         },
       },
       {
-        action: 'kind_added',
+        action: 'kind_added', record_id: result!.membershipId, kind_id: monuments.kind_id, reason_code: null,
         details: {
-          membershipId: result!.membershipId, kindId: monuments.kind_id, kind: 'Monuments & memorials', type: 'monument',
+          kind: 'Monuments & memorials', type: 'monument',
           note: 'a monument to a person',
           fromArrival: { membershipId: arrival, kindId: publicArt.kind_id, kind: 'Public art', stays: false },
         },

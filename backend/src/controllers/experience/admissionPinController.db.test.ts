@@ -1,5 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
+import { admissionAnsweredSql } from '../../db/membership.js';
 import { handBackPinUnderLock, listAdmissionPins } from './admissionPinController.js';
 import { answerAdmissionUnderLock } from './lifecycleController.js';
 
@@ -39,9 +40,10 @@ async function pinned(id: number, name: string, admission: 'admitted' | 'refused
     [id, `Q${id}001`, admission, reason],
   )).rows[0].id;
   await pool.query(
-    `INSERT INTO experience_curation_log (experience_id, curator_id, action, details) VALUES ($1, $2, $3, $4)`,
-    [id, adminId, admission === 'admitted' ? 'admission_overridden' : 'admission_confirmed',
-      JSON.stringify({ membershipId: memberships[id], reason, note: `${name} note` })],
+    `INSERT INTO experience_curation_log (experience_id, curator_id, action, record_id, kind_id, details)
+     SELECT $1, $2, $3, m.id, m.kind_id, $5 FROM source_records m WHERE m.id = $4`,
+    [id, adminId, admission === 'admitted' ? 'admission_overridden' : 'admission_confirmed', memberships[id],
+      JSON.stringify({ reason, note: `${name} note` })],
   );
 }
 
@@ -63,9 +65,9 @@ const caller = () => ({ id: adminId, role: 'admin' }) as Express.User;
 const membership = async (id: number) => (await pool.query<{
   admission: string; pinned: boolean; answered: boolean; pin_reason: string | null;
 }>(
-  `SELECT admission, curated_fields ? 'admission' AS pinned, admission_answered_at IS NOT NULL AS answered,
+  `SELECT admission, curated_fields ? 'admission' AS pinned, ${admissionAnsweredSql('m')} AS answered,
           admission_pin_reason AS pin_reason
-     FROM source_records WHERE id = $1`,
+     FROM source_records m WHERE id = $1`,
   [memberships[id]],
 )).rows[0];
 
@@ -82,9 +84,10 @@ describe("a curator's admission pins", () => {
 
   it("lists what the system recorded about an answer apart from the curator's words (#2195)", async () => {
     await pool.query(
-      `INSERT INTO experience_curation_log (experience_id, curator_id, action, details) VALUES ($1, $2, 'admission_overridden', $3)`,
-      [FARNESINA, adminId, JSON.stringify({
-        membershipId: memberships[FARNESINA], reason: 'probe: site class villa',
+      `INSERT INTO experience_curation_log (experience_id, curator_id, action, record_id, kind_id, details)
+       SELECT $1, $2, 'admission_overridden', m.id, m.kind_id, $4 FROM source_records m WHERE m.id = $3`,
+      [FARNESINA, adminId, memberships[FARNESINA], JSON.stringify({
+        reason: 'probe: site class villa',
         systemNote: 'kept when the batch answer of 14 September 2026 was read',
       })],
     );
@@ -98,10 +101,10 @@ describe("a curator's admission pins", () => {
     expect(outcome.result).toEqual({ experienceId: FARNESINA, membershipId: memberships[FARNESINA], admission: 'admitted' });
     expect(await membership(FARNESINA)).toEqual({ admission: 'admitted', pinned: false, answered: false, pin_reason: null });
     const log = await pool.query(
-      "SELECT details FROM experience_curation_log WHERE experience_id = $1 AND action = 'admission_pin_handed_back'",
+      "SELECT record_id, details FROM experience_curation_log WHERE experience_id = $1 AND action = 'admission_pin_handed_back'",
       [FARNESINA],
     );
-    expect(log.rows[0].details).toMatchObject({ membershipId: memberships[FARNESINA], answer: 'admitted' });
+    expect(log.rows[0]).toMatchObject({ record_id: memberships[FARNESINA], details: { answer: 'admitted' } });
     expect((await listAdmissionPins({ query: { experienceId: FARNESINA }, caller: caller() })).pins).toEqual([]);
   });
 
@@ -142,9 +145,9 @@ describe("a curator's admission pins", () => {
 
   it('names the listing verdict that took a place out of its kind as the act the pin stands on', async () => {
     await pool.query(
-      `INSERT INTO experience_curation_log (experience_id, curator_id, action, details, created_at)
-       VALUES ($1, $2, 'marked_former', $3, NOW() + interval '1 minute')`,
-      [BRITISH, adminId, JSON.stringify({ membershipId: memberships[BRITISH], takenOutOfKind: true, note: 'gone from the list' })],
+      `INSERT INTO experience_curation_log (experience_id, curator_id, action, record_id, kind_id, details, created_at)
+       SELECT $1, $2, 'marked_former', m.id, m.kind_id, $4, NOW() + interval '1 minute' FROM source_records m WHERE m.id = $3`,
+      [BRITISH, adminId, memberships[BRITISH], JSON.stringify({ takenOutOfKind: true, note: 'gone from the list' })],
     );
     const { pins } = await listAdmissionPins({ query: { experienceId: BRITISH }, caller: caller() });
 

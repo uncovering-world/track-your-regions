@@ -80,8 +80,8 @@ export function membershipMissingOpenSql(m = 'm', e = 'e'): string {
 /**
  * `refused`: a rule turned this membership down (ADR-0024) and nobody has
  * answered it. A card's answer pins `admission` in the membership's
- * `curated_fields` (#822); a batch's confirmation pins nothing and marks
- * `admission_answered_at` instead (ADR-0067). `admissionAnsweredSql` is either,
+ * `curated_fields` (#822); a batch's confirmation pins nothing and is read
+ * off the curation log instead (ADR-0067). `admissionAnsweredSql` is either,
  * and `keptOut` is the mirror that shows the answered rows instead of hiding
  * them.
  *

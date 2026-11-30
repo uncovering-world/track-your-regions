@@ -35,9 +35,9 @@ async function clear(): Promise<void> {
 
 async function act(name: string, experienceId: number, curatorId: number | null, action: string, at: string, regionId: number | null = null) {
   const row = await pool.query<{ id: number }>(
-    `INSERT INTO experience_curation_log (experience_id, curator_id, action, region_id, created_at)
-     VALUES ($1, $2, $3, $4, $5) RETURNING id`,
-    [experienceId, curatorId, action, regionId, at],
+    `INSERT INTO experience_curation_log (experience_id, curator_id, actor, action, region_id, created_at)
+     VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
+    [experienceId, curatorId, curatorId === null ? 'catalogue' : 'curator', action, regionId, at],
   );
   logIds[name] = row.rows[0].id;
 }
@@ -97,6 +97,31 @@ describe('the curation activity feed (#611)', () => {
     expect(answer.activity[0]).toMatchObject({ curator_id: admin, curator_name: 'An admin', experience_id: COLOGNE });
     expect(answer.activity[2]).toMatchObject({ action: 'merged', curator_id: null, curator_name: null });
     expect(answer.activity[1]).toMatchObject({ region_id: KYOTO, region_name: 'Kyoto (activity fixture)' });
+  });
+
+  it("leaves a run's own refusal out, one migration 275 restated without its run too (#2650)", async () => {
+    const run = (await pool.query<{ id: number }>(
+      `INSERT INTO experience_sync_logs (source_id, status, completed_at, mode)
+       SELECT s.id, 'success', NOW(), 'live' FROM experience_sources s WHERE s.name = 'Archaeology' RETURNING id`,
+    )).rows[0].id;
+    try {
+      await pool.query(
+        `WITH record AS (
+           INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, admission_reason)
+           SELECT $1, s.kind_id, s.id, 'Q97130013', 'refused', 'below the bars'
+             FROM experience_sources s WHERE s.name = 'Archaeology' RETURNING id, kind_id)
+         INSERT INTO experience_curation_log (experience_id, actor, action, record_id, kind_id, sync_log_id, created_at)
+         SELECT $1, 'catalogue', 'admission_changed', record.id, record.kind_id, run.id, '2001-10-08T09:00:00Z'
+           FROM record, (VALUES ($2::int), (NULL)) AS run(id)`,
+        [COLOGNE, run],
+      );
+      const answer = await feed();
+      expect(named(answer)).toEqual(['publishedToo', 'added', 'merged', 'edited', 'published']);
+      expect(answer.total).toBe(5);
+    } finally {
+      await pool.query('DELETE FROM experiences WHERE id = $1', [COLOGNE]);
+      await pool.query('DELETE FROM experience_sync_logs WHERE id = $1', [run]);
+    }
   });
 
   it('names everyone who has acted, a curator whose scope was revoked included', async () => {

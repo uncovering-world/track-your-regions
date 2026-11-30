@@ -135,7 +135,7 @@ describe("a curator's lost is the end of the place's standing (#2584, #2649)", (
     ]);
     // The note and the reason live in the curation log, the place keeps neither.
     const log = await pool.query<{ action: string; note: string; reason: string }>(
-      `SELECT action, details->>'note' AS note, details->>'reasonCode' AS reason
+      `SELECT action, details->>'note' AS note, reason_code AS reason
          FROM experience_curation_log WHERE experience_id = $1`, [KAKHOVKA]);
     expect(log.rows).toEqual([{ action: 'marked_lost', note: 'Breached on 6 June 2023', reason: 'missing-from-rule' }]);
   });

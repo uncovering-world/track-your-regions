@@ -77,7 +77,7 @@ export async function applyAdmissionSweep<T>(
 
   // A row the run could not read is not one it stopped admitting (`FetchResult.unread`).
   const swept = await markNotAdmitted(
-    config.sourceId, [...admittedExternalIds, ...unread], NOT_ADMITTED_REASON, progress.dryRun, spareTier,
+    config.sourceId, [...admittedExternalIds, ...unread], NOT_ADMITTED_REASON, progress.dryRun, progress.logId, spareTier,
   );
   for (const row of swept) {
     progress.filtered++;

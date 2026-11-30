@@ -101,12 +101,11 @@ type Answerer = {
   /** The membership the row named (#1264), or null for the one each writer picks. */
   membershipId: number | null;
   /**
-   * Whether the answer is one of a selection of many (#863). Every arm that
-   * publishes, turns away, puts back or answers a source's value marks its log
-   * entry bulk then, with the row's run, so a considered act is told from a
-   * batch's in one query.
+   * The batch an answer over a selection of many is one of (#863). Every arm
+   * that publishes, turns away, puts back or answers a source's value names it
+   * on its log entry, so a considered act is told from a batch's in one query.
    */
-  bulk?: boolean;
+  batchId?: string;
   /**
    * Why a rejection turns an arrival away, or why a lost answer's places are
    * gone, and the curator's words: one for every row (#863).
@@ -115,10 +114,6 @@ type Answerer = {
   note?: string;
 };
 
-/** The bulk mark an arm's writer takes: the row's run, on an answer over a selection of many. */
-function bulkOf(who: Answerer): { syncLogId: number | null } | undefined {
-  return who.bulk ? { syncLogId: who.runId } : undefined;
-}
 
 /** Answer one row; the caller has resolved the scope and catches what throws. */
 export async function answerRow(
@@ -216,10 +211,10 @@ function publishBodyFor(subs: WaitingSubs, runId: number | null) {
 }
 
 async function acceptWaiting(who: Answerer, subs: WaitingSubs): Promise<Outcome> {
-  const { experienceId, userId, logRegionId, runId, membershipId, bulk } = who;
+  const { experienceId, userId, logRegionId, runId, membershipId, batchId } = who;
   const outcome = await publishUnderLock(experienceId, userId, logRegionId, {
     ...publishBodyFor(subs, runId), ...named(membershipId),
-  }, undefined, { bulk });
+  }, undefined, { batchId });
   if (outcome.refusal) return refusedBy(outcome.refusal);
   const r = outcome.result!;
   // `fields` only where the row held a proposal: the report tells an arrival,
@@ -246,7 +241,7 @@ async function turnArrivalAway(who: Answerer): Promise<Outcome> {
   const { experienceId, userId, logRegionId, membershipId, reasonCode, note } = who;
   if (reasonCode === undefined) return refused(400, 'Turning an arrival away needs a reason, chosen under Turn away');
   const outcome = await refuseArrivalUnderLock(experienceId, userId, logRegionId, {
-    ...named(membershipId), reasonCode, note, bulk: bulkOf(who),
+    ...named(membershipId), reasonCode, note, batchId: who.batchId,
   });
   return outcome.refusal ? refusedBy(outcome.refusal) : { did: { published: 0 } };
 }
@@ -258,7 +253,7 @@ async function rejectWaiting(who: Answerer, subs: WaitingSubs): Promise<Outcome>
   let placement: Placement | undefined;
   if (subs.held) {
     const outcome = await refuseUnderLock(
-      experienceId, userId, logRegionId, null, runId as number, membershipId, bulkOf(who),
+      experienceId, userId, logRegionId, null, runId as number, membershipId, who.batchId,
     );
     if (outcome.refusal) return refusedBy(outcome.refusal);
     // Every held row refused, the object's own fields and the parts' alike —
@@ -272,7 +267,7 @@ async function rejectWaiting(who: Answerer, subs: WaitingSubs): Promise<Outcome>
   }
   if (subs.contents) {
     const outcome = await refuseContentsUnderLock(experienceId, userId, logRegionId, {
-      ...named(membershipId), bulk: bulkOf(who),
+      ...named(membershipId), batchId: who.batchId,
     });
     // A held refusal that landed is an answer even where the contents moved
     // in between; only a row with nothing else to answer reports the miss.
@@ -288,7 +283,7 @@ async function answerConflict(who: Answerer, answer: Answer): Promise<Outcome> {
   const { experienceId, userId, logRegionId, runId } = who;
   if (runId === null) return refused(409, RELOAD_RUN);
   if (answer === 'accept') {
-    const outcome = await acceptSourceUnderLock(experienceId, userId, logRegionId, 'all', runId, bulkOf(who));
+    const outcome = await acceptSourceUnderLock(experienceId, userId, logRegionId, 'all', runId, who.batchId);
     if (outcome.refusal) return refusedBy(outcome.refusal);
     const r = outcome.result!;
     return {
@@ -296,7 +291,7 @@ async function answerConflict(who: Answerer, answer: Answer): Promise<Outcome> {
       placement: placementOf(r),
     };
   }
-  const outcome = await declineSourceUnderLock(experienceId, userId, logRegionId, 'all', runId, undefined, bulkOf(who));
+  const outcome = await declineSourceUnderLock(experienceId, userId, logRegionId, 'all', runId, undefined, who.batchId);
   if (outcome.refusal) return refusedBy(outcome.refusal);
   return { did: { fields: outcome.result!.declined.length } };
 }
@@ -416,7 +411,7 @@ async function answerRefused(who: Answerer, answer: Answer): Promise<Outcome> {
     decision: answer === 'accept' ? 'confirm' : 'override',
     pin: false,
     ...named(membershipId),
-    bulk: bulkOf(who),
+    batchId: who.batchId,
   });
   if (outcome.refusal) return refusedBy(outcome.refusal);
   const r = outcome.result!;

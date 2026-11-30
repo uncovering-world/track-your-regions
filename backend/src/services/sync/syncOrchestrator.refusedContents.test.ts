@@ -128,7 +128,7 @@ describe('an object a row holds that the rule refused', () => {
       }],
     }), 1);
 
-    expect(markRefused).toHaveBeenCalledWith(TEST_SOURCE_ID, [], false);
+    expect(markRefused).toHaveBeenCalledWith(TEST_SOURCE_ID, [], false, 42);
     expect(recorded().find((r) => r.externalId === 'Q900950')).toMatchObject({
       changeType: 'filtered',
       nameSnapshot: 'Film in the Collection',
@@ -153,7 +153,7 @@ describe('an object a row holds that the rule refused', () => {
       ],
     }), 1);
 
-    expect(markRefused).toHaveBeenCalledWith(TEST_SOURCE_ID, [chapel], false);
+    expect(markRefused).toHaveBeenCalledWith(TEST_SOURCE_ID, [chapel], false, 42);
     const rows = recorded();
     const named = rows.filter((r) => r.externalId === 'Q900001');
     expect(named).toHaveLength(1);
@@ -190,7 +190,7 @@ describe('a work the run admits that another place also holds (#2036)', () => {
     }), 1);
 
     expect(recordHandOvers).toHaveBeenCalledWith(TEST_SOURCE_ID, [horseman, thinker], 42, false);
-    expect(markRefused).toHaveBeenCalledWith(TEST_SOURCE_ID, [horseman], false);
+    expect(markRefused).toHaveBeenCalledWith(TEST_SOURCE_ID, [horseman], false, 42);
     expect(recorded().filter((r) => r.externalId === 'Q18003128').map((r) => r.error)).not.toContain(thinker.reason);
   });
 });

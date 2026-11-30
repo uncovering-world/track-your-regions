@@ -391,9 +391,8 @@ export async function getReviewQueue(
     SELECT e.id, m.external_id, e.name, m.id AS membership_id, m.kind_id, kd.name AS kind_name, m.type AS kind_type,
            m.admission_reason, ${seenInSql()} AS seen_in,
            -- When this membership's refusal was answered, and the note given
-           -- (#1264): the latest confirmation or kept-out arrival the log
-           -- records for it, else a batch's answer, which carries no note.
-           COALESCE(answer.at, m.admission_answered_at) AS answered_at,
+           -- (#1264): the latest answer the log records on it.
+           answer.at AS answered_at,
            answer.note AS answer_note,
            -- What a script recorded about how the answer came about (the unread
            -- batch's pins, read as a list): the system's words, never the
@@ -408,9 +407,12 @@ export async function getReviewQueue(
     LEFT JOIN LATERAL (
       SELECT cl.created_at AS at, cl.details->>'note' AS note, cl.details->>'systemNote' AS system_note
         FROM experience_curation_log cl
-       WHERE cl.experience_id = e.id AND (cl.action IN ('admission_confirmed', 'arrival_refused', 'kept_out', 'marked_former', 'admission_pin_released', 'admission_pin_kept')
+       WHERE (cl.action IN ('admission_confirmed', 'arrival_refused', 'kept_out', 'marked_former', 'admission_pin_released', 'admission_pin_kept',
+                            'admission_pin_handed_back')
               OR (cl.action = 'visit_question_answered' AND cl.details->>'answer' = 'refused'))
-         AND (cl.details->>'membershipId')::int = m.id
+         -- The record's own acts wherever it now stands (a merge moves it), or an act
+         -- logged on the place before the log named a record.
+         AND (cl.record_id = m.id OR (cl.experience_id = e.id AND cl.record_id IS NULL AND cl.kind_id IS NULL))
        ORDER BY cl.created_at DESC
        LIMIT 1
     ) answer ON TRUE
@@ -419,7 +421,7 @@ export async function getReviewQueue(
       ${membershipSourceFilter}
       ${nameFilter}
       AND ${membershipScopeFilter}
-    ORDER BY COALESCE(answer.at, m.admission_answered_at) DESC NULLS LAST, e.id, m.id
+    ORDER BY answer.at DESC NULLS LAST, e.id, m.id
     LIMIT $${answeredParams.length + 1} OFFSET $${answeredParams.length + 2}
   `, [...answeredParams, pageSize, offsets.keptOut]);
 

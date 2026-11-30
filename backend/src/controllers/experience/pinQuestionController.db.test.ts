@@ -51,9 +51,9 @@ beforeEach(async () => {
     [FARNESINA, QID, ANSWERED, ASKED],
   )).rows[0].id;
   await pool.query(
-    `INSERT INTO experience_curation_log (experience_id, curator_id, action, details)
-     VALUES ($1, $2, 'admission_overridden', $3)`,
-    [FARNESINA, adminId, JSON.stringify({ membershipId, reason: ANSWERED, note: 'Raphael’s frescoes are the point' })],
+    `INSERT INTO experience_curation_log (experience_id, curator_id, action, record_id, kind_id, details)
+     SELECT $1, $2, 'admission_overridden', m.id, m.kind_id, $4 FROM source_records m WHERE m.id = $3`,
+    [FARNESINA, adminId, membershipId, JSON.stringify({ reason: ANSWERED, note: 'Raphael’s frescoes are the point' })],
   );
 });
 
@@ -96,10 +96,10 @@ describe("a run's question about a pin, in the queue", () => {
     // A script answered on the curator's behalf (the unread batch answer's pins, read as a
     // list, ADR-0096) and recorded how: its sentence is the system's, never the curator's note.
     await pool.query(
-      `INSERT INTO experience_curation_log (experience_id, curator_id, action, details)
-       VALUES ($1, $2, 'admission_overridden', $3)`,
-      [FARNESINA, adminId, JSON.stringify({
-        membershipId, reason: ANSWERED, systemNote: 'kept when the batch answer of 14 September 2026 was read',
+      `INSERT INTO experience_curation_log (experience_id, curator_id, action, record_id, kind_id, details)
+       SELECT $1, $2, 'admission_overridden', m.id, m.kind_id, $4 FROM source_records m WHERE m.id = $3`,
+      [FARNESINA, adminId, membershipId, JSON.stringify({
+        reason: ANSWERED, systemNote: 'kept when the batch answer of 14 September 2026 was read',
       })],
     );
 
@@ -137,9 +137,9 @@ describe("a curator's answer to it", () => {
       admission: 'admitted', pinned: true, admission_pin_reason: ASKED, admission_question_verdict: null,
     });
     const log = await pool.query(
-      "SELECT details FROM experience_curation_log WHERE experience_id = $1 AND action = 'admission_pin_kept'", [FARNESINA],
+      "SELECT record_id, details FROM experience_curation_log WHERE experience_id = $1 AND action = 'admission_pin_kept'", [FARNESINA],
     );
-    expect(log.rows[0].details).toMatchObject({ membershipId, reason: ASKED, note: 'read again' });
+    expect(log.rows[0]).toMatchObject({ record_id: membershipId, details: { reason: ASKED, note: 'read again' } });
   });
 
   it("lets the rule decide: the run's refusal written in the pin's place", async () => {

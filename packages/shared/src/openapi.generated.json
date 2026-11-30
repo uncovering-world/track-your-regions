@@ -6845,7 +6845,8 @@
                 "held_period_answered",
                 "time_proposal_answered",
                 "closure_changed",
-                "season_changed"
+                "season_changed",
+                "admission_changed"
               ]
             }
           },
@@ -7013,7 +7014,8 @@
                 "held_period_answered",
                 "time_proposal_answered",
                 "closure_changed",
-                "season_changed"
+                "season_changed",
+                "admission_changed"
               ]
             }
           },
@@ -24572,7 +24574,8 @@
               "held_period_answered",
               "time_proposal_answered",
               "closure_changed",
-              "season_changed"
+              "season_changed",
+              "admission_changed"
             ]
           },
           "region_id": {
@@ -24647,8 +24650,21 @@
               "null"
             ]
           },
+          "kind_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The kind the act was about; null where it names none."
+          },
           "kind_name": {
-            "description": "The kind the act was about, by the membership its details name; null where it names none.",
+            "description": "The kind the act was about, by name; null where it names none.",
             "type": [
               "string",
               "null"
@@ -24665,6 +24681,7 @@
           "curator_name",
           "folded_id",
           "folded_name",
+          "kind_id",
           "kind_name"
         ],
         "additionalProperties": false,
@@ -24809,7 +24826,8 @@
               "held_period_answered",
               "time_proposal_answered",
               "closure_changed",
-              "season_changed"
+              "season_changed",
+              "admission_changed"
             ]
           },
           "created_at": {
@@ -24865,8 +24883,21 @@
             ],
             "description": "The picture's credit, shown with it (ADR-0043)."
           },
+          "kind_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The kind the act was about; null where it names none."
+          },
           "kind_name": {
-            "description": "The kind the act was about, by the membership its details name; null where it names none.",
+            "description": "The kind the act was about, by name; null where it names none.",
             "type": [
               "string",
               "null"
@@ -24950,6 +24981,7 @@
           "experience_name",
           "experience_image_url",
           "experience_image_credit",
+          "kind_id",
           "kind_name",
           "batch",
           "region_id",

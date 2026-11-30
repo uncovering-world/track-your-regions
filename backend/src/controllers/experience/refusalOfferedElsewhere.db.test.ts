@@ -59,11 +59,12 @@ afterAll(async () => {
 describe("a kind's refusal of a place another kind offers (#1838)", () => {
   it('asks nothing while the other kind offers the place, and writes nothing to say so', async () => {
     expect(await asked()).toBe(false);
-    const row = await pool.query<{ admission: string; pinned: boolean; answered_at: Date | null }>(
-      `SELECT admission, curated_fields ? 'admission' AS pinned, admission_answered_at AS answered_at
-         FROM source_records WHERE id = $1`, [archaeologyMembership],
+    const row = await pool.query<{ admission: string; pinned: boolean; logged: number }>(
+      `SELECT admission, curated_fields ? 'admission' AS pinned,
+              (SELECT count(*)::int FROM experience_curation_log l WHERE l.record_id = m.id) AS logged
+         FROM source_records m WHERE id = $1`, [archaeologyMembership],
     );
-    expect(row.rows[0]).toEqual({ admission: 'refused', pinned: false, answered_at: null });
+    expect(row.rows[0]).toEqual({ admission: 'refused', pinned: false, logged: 0 });
   });
 
   it('asks nothing while the other kind\'s source has stopped listing the place and nobody has judged it', async () => {

@@ -299,7 +299,7 @@ export async function orchestrateSync<T>(
     // Unconditional, and before anything else touches admission: the run named
     // these and a rule turned them down, which no coverage floor or error count
     // can make less true (ADR-0024).
-    const refusedRows = await markRefused(sourceId, filtered ?? [], dryRun);
+    const refusedRows = await markRefused(sourceId, filtered ?? [], dryRun, progress.logId);
     // What a curator put back stays admitted through the refusal, and the run
     // writes nothing else of it, so its type is filed here (ADR-0135).
     recordPutBackTypes(await filePutBackTypes(sourceId, filtered ?? [], fetched.typeVocabulary, dryRun), fetched.typeVocabulary, progress, changes);

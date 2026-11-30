@@ -162,7 +162,7 @@ describe('what admitted a membership', () => {
       tier: 'world', ruleReads: { wikidataClasses: ['Q474'] },
     });
 
-    const refused = await markRefused(archaeology, [{ externalId: AQUA_CLAUDIA, reason: 'below the world bars' }], false);
+    const refused = await markRefused(archaeology, [{ externalId: AQUA_CLAUDIA, reason: 'below the world bars' }], false, null);
 
     expect(refused.map((row) => row.externalId)).toEqual([AQUA_CLAUDIA]);
     expect(await membershipOf(AQUA_CLAUDIA)).toMatchObject({ tier: 'world', admission: 'refused', wikidata_classes: ['Q474'] });

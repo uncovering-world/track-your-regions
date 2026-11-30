@@ -190,8 +190,8 @@ describe('unrefuseContents', () => {
     // the only place a part that has come and gone can be followed.
     expect(JSON.parse(log?.params?.[4] as string)).toEqual({
       locations: 2, treasureLinks: 1, locationIds: [31, 32], treasureIds: [88], note: 'mis-click',
-      membershipId: 40, kindId: 4,
     });
+    expect(log?.params?.slice(6, 8)).toEqual([40, 4]);
   });
 
   it('touches no point when only works are named, and no work when only points are', async () => {

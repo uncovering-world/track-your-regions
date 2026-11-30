@@ -150,8 +150,8 @@ describe('the dispatch table', () => {
     const res = makeRes();
     await answerRoute(postReviewAnswer, req([{ kind: 'waiting', id: 5, runId: 105 }], 'accept'), res as never);
 
-    // A selection of one is the card's own answer, not a bulk publish (#863).
-    expect(mockedPublish).toHaveBeenCalledWith(5, 7, 12, {}, undefined, { bulk: false });
+    // A selection of one is the card's own answer, not a batch's publish (#863, #2650).
+    expect(mockedPublish).toHaveBeenCalledWith(5, 7, 12, {}, undefined, { batchId: undefined });
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
       answer: 'accept',
       answered: [expect.objectContaining({
@@ -165,21 +165,23 @@ describe('the dispatch table', () => {
   it('accepts a held object against the run the curator saw', async () => {
     poolAnswers({ subs: { arrival: false, held: true, contents: true } });
     await answerRoute(postReviewAnswer, req([{ kind: 'waiting', id: 5, runId: 105 }], 'accept'), makeRes() as never);
-    expect(mockedPublish).toHaveBeenCalledWith(5, 7, 12, { expectedSyncLogId: 105 }, undefined, { bulk: false });
+    expect(mockedPublish).toHaveBeenCalledWith(5, 7, 12, { expectedSyncLogId: 105 }, undefined, { batchId: undefined });
   });
 
-  it('marks a publish bulk when one answer covers a selection of many (#863)', async () => {
+  it('names the batch on every publish one answer over a selection of many makes (#863, #2650)', async () => {
     poolAnswers({ names: [{ id: 5, name: 'Chartres Cathedral', source_id: 4 }, { id: 6, name: 'Reims Cathedral', source_id: 4 }] });
     await answerRoute(postReviewAnswer,
       req([{ kind: 'waiting', id: 5, runId: 105 }, { kind: 'waiting', id: 6, runId: 105 }], 'accept'), makeRes() as never);
-    expect(mockedPublish).toHaveBeenCalledWith(5, 7, 12, {}, undefined, { bulk: true });
-    expect(mockedPublish).toHaveBeenCalledWith(6, 7, 12, {}, undefined, { bulk: true });
+    const batches = mockedPublish.mock.calls.map(call => (call[5] as { batchId?: string }).batchId);
+    expect(batches).toHaveLength(2);
+    expect(batches[0]).toMatch(/^[0-9a-f-]{36}$/);
+    expect(batches[1]).toBe(batches[0]);
   });
 
   it('accepts unread contents alone with a contents publish', async () => {
     poolAnswers({ subs: { arrival: false, held: false, contents: true } });
     await answerRoute(postReviewAnswer, req([{ kind: 'waiting', id: 5 }], 'accept'), makeRes() as never);
-    expect(mockedPublish).toHaveBeenCalledWith(5, 7, 12, { contentsOnly: true }, undefined, { bulk: false });
+    expect(mockedPublish).toHaveBeenCalledWith(5, 7, 12, { contentsOnly: true }, undefined, { batchId: undefined });
   });
 
   it('refuses a held row that names no run rather than guessing one', async () => {
@@ -261,7 +263,7 @@ describe('the dispatch table', () => {
     expect(res.json.mock.calls[0][0].refused[0].error).toContain('not waiting');
   });
 
-  // A selection of one is the card's own answer, so neither writer gets a bulk mark.
+  // A selection of one is the card's own answer, so neither writer gets a batch.
   it.each([
     ['accept', mockedAcceptSource, [5, 7, 12, 'all', 98, undefined]],
     ['reject', mockedDeclineSource, [5, 7, 12, 'all', 98, undefined, undefined]],
@@ -270,12 +272,14 @@ describe('the dispatch table', () => {
     expect(writer.mock.calls[0]).toEqual(args);
   });
 
-  it('marks every answer of a selection of many bulk, with the row its run', async () => {
+  it('names one batch on every answer of a selection of many', async () => {
     poolAnswers({ names: [{ id: 5, name: 'Chartres Cathedral', source_id: 4 }, { id: 6, name: 'Reims Cathedral', source_id: 4 }] });
     await answerRoute(postReviewAnswer, req(
       [{ kind: 'conflict', id: 5, runId: 98 }, { kind: 'conflict', id: 6, runId: 99 }], 'reject',
     ), makeRes() as never);
-    expect(mockedDeclineSource.mock.calls.map(call => call[6])).toEqual([{ syncLogId: 98 }, { syncLogId: 99 }]);
+    const [first, second] = mockedDeclineSource.mock.calls.map(call => call[6]);
+    expect(first).toMatch(/^[0-9a-f-]{36}$/);
+    expect(second).toBe(first);
   });
 
   // A refusal card proposes the refusal: accepting it keeps the row out, and

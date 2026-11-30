@@ -24,6 +24,7 @@
  * turned-down point that counts toward no region any more.
  */
 
+import { randomUUID } from 'node:crypto';
 import type { z } from 'zod/v4';
 import type { ReviewAnswerResult } from '../../api/responses/reviewQueue.js';
 import { pool } from '../../db/index.js';
@@ -85,6 +86,8 @@ export async function answerReviewRows(
   const userRole = caller.role;
 
   const distinct = dedupe(rows);
+  // One answer over a selection of many is one batch: each of its acts names it (#863).
+  const batchId = distinct.length > 1 ? randomUUID() : undefined;
   const found = await pool.query(
     `SELECT id, name FROM experiences WHERE id = ANY($1::int[])`,
     [distinct.map(r => r.id)],
@@ -117,9 +120,7 @@ export async function answerReviewRows(
         {
           experienceId: row.id, userId, logRegionId, runId: row.runId, membershipId: row.membershipId,
           scopedSourceIds: sourceIds,
-          // One answer over a selection of many is a bulk act; a selection of
-          // one is the card's own answer (#863).
-          bulk: distinct.length > 1,
+          batchId,
           reasonCode, note,
         },
         row.kind, answer);

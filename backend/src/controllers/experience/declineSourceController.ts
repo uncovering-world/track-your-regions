@@ -90,7 +90,7 @@ export async function declineSourceUnderLock(
   expectedSyncLogId: number,
   reasonCode?: CurationReasonCode,
   /** Set when one answer declined the values of a selection of many (#863). */
-  bulk?: { syncLogId: number | null },
+  batchId?: string,
 ): Promise<{
   result?: DeclineSourceResult;
   refusal?: { status?: number; error: string; fromSyncLogId?: number };
@@ -98,7 +98,7 @@ export async function declineSourceUnderLock(
   // A corrected World Heritage fact is the World Heritage membership's (#2648): the
   // caller's UNESCO scope, resolved before the transaction and applied to `open` under it.
   const heritageAllowed = await mayAnswerHeritage(experienceId, userId, fields);
-  const outcome = await recordRefusals(experienceId, userId, logRegionId, fields, expectedSyncLogId, reasonCode, bulk, heritageAllowed);
+  const outcome = await recordRefusals(experienceId, userId, logRegionId, fields, expectedSyncLogId, reasonCode, batchId, heritageAllowed);
   if (outcome.refusal) return { refusal: outcome.refusal };
   return { result: { experienceId, declined: outcome.declined, fromSyncLogId: outcome.fromSyncLogId } };
 }
@@ -123,7 +123,7 @@ async function recordRefusals(
   fields: string[] | 'all',
   expectedSyncLogId: number,
   reasonCode: CurationReasonCode | undefined,
-  bulk: { syncLogId: number | null } | undefined,
+  batchId: string | undefined,
   heritageAllowed: boolean,
 ): Promise<{
   declined: string[];
@@ -194,7 +194,7 @@ async function recordRefusals(
 
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: 'declined_source', regionId: logRegionId,
-      membership: membershipRead(proposal.rows[0]), reasonCode, bulk,
+      membership: membershipRead(proposal.rows[0]), reasonCode, batchId,
       details: { fields: open.map(p => ({ field: p.field, declined: p.new })) },
     });
     await client.query('COMMIT');

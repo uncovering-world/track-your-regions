@@ -182,7 +182,7 @@ describe('a run reaches its places through its own membership (ADR-0084)', () =>
   });
 
   it('keeps admitted the membership the sweep\'s run still names, on that place', async () => {
-    await markNotAdmitted(archaeology, [LOUVRE_QID], 'not in the admitted set', false);
+    await markNotAdmitted(archaeology, [LOUVRE_QID], 'not in the admitted set', false, null);
 
     const memberships = await pool.query(
       `SELECT source_id, admission FROM source_records WHERE experience_id = $1 ORDER BY source_id`,
@@ -195,7 +195,7 @@ describe('a run reaches its places through its own membership (ADR-0084)', () =>
   });
 
   it('refuses only its own membership when the run stops admitting the place', async () => {
-    await markNotAdmitted(archaeology, ['some-other-site'], 'not in the admitted set', false);
+    await markNotAdmitted(archaeology, ['some-other-site'], 'not in the admitted set', false, null);
 
     const memberships = await pool.query(
       `SELECT source_id, admission FROM source_records WHERE experience_id = $1 ORDER BY source_id`,
