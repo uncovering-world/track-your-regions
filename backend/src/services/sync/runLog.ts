@@ -13,7 +13,7 @@ import { sentenceFor } from '../../api/readerFacingError.js';
 import { recordSyncChanges, type ChangeRecord } from './changeRecorder.js';
 import { CHANGESET_LOST_MARKER } from './syncLogMarkers.js';
 import type { SyncServiceConfig } from './syncContract.js';
-import type { SyncProgress, RunVerdict, ErrorDetail, PinTally, VisitQuestionTally, KeptGatherNote } from './types.js';
+import type { SyncProgress, RunVerdict, ErrorDetail, PinTally, VisitQuestionTally, KeptGatherNote, TimeProposalTally } from './types.js';
 
 /**
  * Persist the per-object changeset, or leave a marker saying it was lost.
@@ -138,6 +138,7 @@ export function completionMessage(
     + `${progress.unchanged} unchanged (${progress.held} held), ${progress.missing} missing, `
     + `${progress.errors} errors${skipped}${pinsSentence(progress.pins, progress.dryRun)}`
     + visitQuestionsSentence(progress.visitQuestions, progress.dryRun)
+    + timeProposalsSentence(progress.timeProposals, progress.dryRun)
     + (progress.alone ? '; run alone, from the pass\'s whole gather: the pass\'s other kinds did not run' : '')
     + keptGatherSentence(progress.keptGather);
 }
@@ -178,6 +179,19 @@ export function visitQuestionsSentence(tally: VisitQuestionTally | undefined, dr
     + `of ${tally.short} that fewer than two witnesses vouch for among ${tally.read} read`
     + (tally.unread ? `, ${tally.unread} left for the next run as OpenStreetMap or Wikipedia did not answer` : '')
     + (tally.stopped ? ', stopped by Cancel' : '');
+}
+
+/**
+ * What the run proposed of its offered places' closures and seasons (#2649),
+ * for its closing line, which the run's row keeps: a curator's count of
+ * proposals traces to the run that wrote them. Nothing where no object of the
+ * layer carries opening hours for the places it offers.
+ */
+export function timeProposalsSentence(tally: TimeProposalTally | undefined, dryRun = false): string {
+  if (tally?.failed) return '. Closures and seasons were not proposed, as the step failed. The next run proposes them';
+  if (!tally) return '';
+  return `. Closures and seasons: ${tally.proposed} ${dryRun ? 'read' : 'proposed to a curator'}, `
+    + `${tally.withdrawn} taken back, from ${tally.objects} OpenStreetMap objects with opening hours`;
 }
 
 export async function recordSyncFailure(
