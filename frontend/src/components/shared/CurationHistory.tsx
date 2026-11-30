@@ -122,6 +122,7 @@ function actEntryOf(entry: CurationLogEntry): ActEntry {
     id: entry.id,
     action: entry.action,
     details: entry.details,
+    kind_id: entry.kind_id,
     kind_name: entry.kind_name,
     created_at: entry.created_at,
     // A curator who set no display name, or a blank one, is still somebody; the

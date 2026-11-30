@@ -11,17 +11,17 @@ import { CurationActTable, type ActEntry } from './CurationActTable';
 const YEAR = new Date().getFullYear();
 const at = (day: number, hour: number, minute: number) => new Date(YEAR, 10, day, hour, minute).toISOString();
 const LENA: ActEntry = {
-  id: 3, action: 'arrival_refused', kind_name: 'Bridges & engineering marvels', created_at: at(16, 10, 15), who: 'Ada',
-  details: { reason: 'kept out by a curator', membershipId: 155469, note: null },
+  id: 3, action: 'arrival_refused', kind_id: 8, kind_name: 'Bridges & engineering marvels', created_at: at(16, 10, 15), who: 'Ada',
+  details: { reason: 'kept out by a curator', note: null },
   place: { id: 50622, name: 'Lena Bridge', imageUrl: null, credit: null },
 };
 const RYBINSK: ActEntry = {
-  id: 2, action: 'admission_overridden', kind_name: 'Places of worship', created_at: at(10, 18, 8), who: 'Ada',
-  details: { reason: 'no place-of-worship class', pinned: true, membershipId: 152296, note: null },
+  id: 2, action: 'admission_overridden', kind_id: 4, kind_name: 'Places of worship', created_at: at(10, 18, 8), who: 'Ada',
+  details: { reason: 'no place-of-worship class', pinned: true, note: null },
   place: { id: 49442, name: 'Roman Catholic church in Rybinsk, Russia', imageUrl: null, credit: null },
 };
 const NEUE_WACHE: ActEntry = {
-  id: 1, action: 'edited', kind_name: null, created_at: at(10, 14, 53), who: 'Ada',
+  id: 1, action: 'edited', kind_id: null, kind_name: null, created_at: at(10, 14, 53), who: 'Ada',
   details: { 'metadata.commemorates': { old: null, new: { via: 'curator', subjects: [{ item: 'Q814235', label: 'German campaign of 1813' }] } } },
   place: { id: 1532, name: 'Neue Wache', imageUrl: null, credit: null },
 };

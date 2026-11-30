@@ -38,8 +38,12 @@ function midnightOf(date: string, days = 0): string | undefined {
   return day.toISOString();
 }
 
-/** The actions an admin picks from, by the name the History gives each. */
+/**
+ * The actions an admin picks from, by the name the History gives each. A run's own act
+ * is not one: the feed leaves out what a run did, which its history and the place's hold.
+ */
 const ACTIONS = (Object.entries(ACTION_LABELS) as Array<[CurationLogAction, { label: string }]>)
+  .filter(([action]) => action !== 'admission_changed')
   .sort(([, a], [, b]) => a.label.localeCompare(b.label));
 
 export function CurationActivityPanel() {

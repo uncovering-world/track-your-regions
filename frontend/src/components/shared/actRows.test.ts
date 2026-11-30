@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { actNote, actRecord, actRows, actWhy, againstTheRule, type Act } from './actRows';
 
 /** Acts as dev's curation log holds them (2026-11-17). */
-const act = (action: Act['action'], details: Record<string, unknown> | null, kind_name: string | null = null): Act =>
-  ({ action, details, kind_name });
+const act = (action: Act['action'], details: Record<string, unknown> | null, kind_name: string | null = null, kind_id: number | null = null): Act =>
+  ({ action, details, kind_id, kind_name });
 
 describe('an act of the curation log as rows of an audit table (#956)', () => {
   it("lays an edit out as its fact before and after, and the run's proposal it turned down", () => {
@@ -50,21 +50,21 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
   });
 
   it('reads a verdict as the place in or out of its kind, and marks the calls against the rule', () => {
-    const putBack = act('admission_overridden', { reason: 'below the surroundings tier’s cut', pinned: true, membershipId: 152296 }, 'Places of worship');
+    const putBack = act('admission_overridden', { reason: 'below the surroundings tier’s cut', pinned: true }, 'Places of worship');
     expect(actRows(putBack)).toEqual([
       { fact: 'Places of worship', before: 'Out, by the rule', after: 'In' },
       { fact: null, note: 'Remembered on later runs' },
     ]);
     expect(againstTheRule(putBack)).toBe(true);
 
-    const refused = act('arrival_refused', { reason: 'kept out by a curator', membershipId: 155469, note: null }, 'Bridges & engineering marvels');
+    const refused = act('arrival_refused', { reason: 'kept out by a curator', note: null }, 'Bridges & engineering marvels');
     expect(actRows(refused)).toEqual([{ fact: 'Bridges & engineering marvels', before: 'In, by the rule', after: 'Out' }]);
     // An arrival turned away is the gate's routine review, not a dispute with the rule.
     expect(againstTheRule(refused)).toBe(false);
     expect(againstTheRule(act('kept_out', { kind: 'Archaeology' }, 'Archaeology'))).toBe(true);
     expect(actWhy(refused)).toBeNull();
 
-    const confirmed = act('admission_confirmed', { reason: 'no monument or memorial class', membershipId: 1 }, 'Monuments & memorials');
+    const confirmed = act('admission_confirmed', { reason: 'no monument or memorial class' }, 'Monuments & memorials');
     expect(actRows(confirmed)[0]).toMatchObject({ before: 'Out, by the rule', after: 'Out' });
     expect(againstTheRule(confirmed)).toBe(false);
     expect(actWhy(confirmed)).toBeTruthy();
@@ -76,7 +76,7 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
   });
 
   it('names where an arrival went when a curator answered that it belongs in another kind', () => {
-    const [row] = actRows(act('arrival_refused', { movedTo: { kind: 'Monuments & memorials' }, membershipId: 1 }, 'Public art'));
+    const [row] = actRows(act('arrival_refused', { movedTo: { kind: 'Monuments & memorials' } }, 'Public art'));
     expect(row.after).toBe('Out, into Monuments & memorials');
   });
 
@@ -130,13 +130,19 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
     expect(notes).toEqual(expect.arrayContaining(['Kept as the curator wrote it', 'Left waiting: 1']));
   });
 
+  it("lays a run's refusal of a place it had let in out as in, then out, by the rule (#2650)", () => {
+    expect(actRows(act('admission_changed', null, 'Archaeology', 5))).toEqual([
+      { fact: 'Archaeology', before: 'In, by the rule', after: 'Out, by the rule' },
+    ]);
+  });
+
   it('says whether a put-back is remembered on later runs or lasts until the next one', () => {
     expect(actRows(act('admission_overridden', { pinned: true }, 'Places of worship'))[1].note).toBe('Remembered on later runs');
     expect(actRows(act('admission_overridden', { pinned: false }, 'Places of worship'))[1].note).toBe('For now: the next run applies the rule again');
   });
 
   it('keeps the whole record of an act whose rows lay out only part of it', () => {
-    const added = act('kind_added', { kind: 'Monuments & memorials', kindId: 6, type: 'monument', fromArrival: { kind: 'Public art', stays: false } });
+    const added = act('kind_added', { kind: 'Monuments & memorials', type: 'monument', fromArrival: { kind: 'Public art', stays: false } }, null, 6);
     expect(actRecord(added)).toMatch(/from its arrival in Public art/i);
     expect(actRecord(act('merged', { foldedId: 1, foldedName: 'A', survivorId: 2, survivorName: 'B' }))).toBeNull();
   });
@@ -153,8 +159,8 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
     });
     expect(actRows(moved).map((r) => r.note)).toContain('Arch of Galerius and Rotunda kept out while a source still names it');
     // keepOutController's details: the row says it all, and More has nothing to add.
-    expect(actRecord(act('kept_out', { membershipId: 5278, kind: 'Archaeology', reason: 'kept out by a curator', note: 'Nothing to see' }, 'Archaeology'))).toBeNull();
-    expect(actRecord(act('kind_added', { membershipId: 1, kind: 'Monuments & memorials', kindId: 6, type: 'monument', note: null }))).toBeNull();
+    expect(actRecord(act('kept_out', { kind: 'Archaeology', reason: 'kept out by a curator', note: 'Nothing to see' }, 'Archaeology'))).toBeNull();
+    expect(actRecord(act('kind_added', { kind: 'Monuments & memorials', type: 'monument', note: null }, null, 6))).toBeNull();
   });
 
   it("keeps every part of a gated run's proposal turned down, and what the card still holds open", () => {
@@ -193,7 +199,7 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
   it('says nothing twice: an edit has no record beyond its rows, and a verdict none beyond its reason, note and pin', () => {
     expect(actRecord(act('edited', { name: { old: 'Bulguksa', new: 'Bulguksa Temple' } }))).toBeNull();
     expect(actRecord(act('admission_overridden', { reason: 'not an artwork', note: 'A guardhouse that is the memorial', pinned: true }))).toBeNull();
-    const batch = actRecord(act('admission_pin_released', { membershipId: 42223, kind: 'Monuments & memorials', reason: 'no monument class', systemNote: 'released when the batch answer of 14 September 2026 was read', note: null }));
+    const batch = actRecord(act('admission_pin_released', { kind: 'Monuments & memorials', reason: 'no monument class', systemNote: 'released when the batch answer of 14 September 2026 was read', note: null }));
     expect(batch).toContain('released when the batch answer');
     expect(batch).not.toContain('no monument class');
   });

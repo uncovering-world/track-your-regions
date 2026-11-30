@@ -24,6 +24,7 @@ function actEntryOf(entry: CuratorActivityEntry): ActEntry {
     id: entry.id,
     action: entry.action,
     details: entry.details,
+    kind_id: entry.kind_id,
     kind_name: entry.kind_name,
     created_at: entry.created_at,
     who: actorName(entry),

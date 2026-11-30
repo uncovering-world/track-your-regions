@@ -28,6 +28,7 @@ const factValue = (field: string, value: unknown) => heritageValueText(field, va
 export interface Act {
   action: CurationLogAction;
   details: Record<string, unknown> | null;
+  kind_id: number | null;
   kind_name: string | null;
 }
 
@@ -165,7 +166,7 @@ function arrivalRefused(act: Act, d: Record<string, unknown>): ActRow[] {
 }
 
 function kindAdded(act: Act, d: Record<string, unknown>): ActRow[] {
-  const type = text(d.type) && typeof d.kindId === 'number' ? typeLabelFor(d.kindId, String(d.type)) : null;
+  const type = text(d.type) && act.kind_id !== null ? typeLabelFor(act.kind_id, String(d.type)) : null;
   return [{ fact: kindOf(act), before: 'Out', after: type ? `In, as ${type.toLowerCase()}` : 'In' }];
 }
 
@@ -203,6 +204,8 @@ const ROWS: Partial<Record<CurationLogAction, RowsOf>> = {
   admission_overridden: (act) => verdictRows(act, OUT_BY_THE_RULE, 'In'),
   admission_confirmed: (act) => verdictRows(act, OUT_BY_THE_RULE, 'Out'),
   admission_pin_released: (act) => verdictRows(act, 'Pinned', 'The rule decides'),
+  // A run that refuses a place it had let in asks the curator again (#2650).
+  admission_changed: (act) => verdictRows(act, IN_BY_THE_RULE, OUT_BY_THE_RULE),
   arrival_refused: arrivalRefused,
   kept_out: (act) => verdictRows(act, 'In', 'Out'),
   kind_added: kindAdded,
@@ -243,6 +246,7 @@ const BEYOND_ROWS: Partial<Record<CurationLogAction, (d: Record<string, unknown>
   admission_overridden: (d) => [...systemNoteOf(d), ...publishedWith(d)],
   admission_confirmed: (d) => [...systemNoteOf(d), ...publishedWith(d)],
   admission_pin_released: (d) => systemNoteOf(d),
+  admission_changed: (d) => systemNoteOf(d),
   kind_added: (d) => {
     const from = d.fromArrival as { kind?: unknown; stays?: unknown } | undefined;
     if (!from || typeof from.kind !== 'string') return [];

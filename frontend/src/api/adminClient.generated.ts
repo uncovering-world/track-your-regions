@@ -2215,6 +2215,7 @@ export const CuratorActivityEntryAction = {
   time_proposal_answered: 'time_proposal_answered',
   closure_changed: 'closure_changed',
   season_changed: 'season_changed',
+  admission_changed: 'admission_changed',
 } as const;
 
 /**
@@ -2290,8 +2291,10 @@ export interface CuratorActivityEntry {
   experience_image_url: string | null;
   /** The picture's credit, shown with it (ADR-0043). */
   experience_image_credit: ImageCredit | null;
+  /** The kind the act was about; null where it names none. */
+  kind_id: number | null;
   /**
-     * The kind the act was about, by the membership its details name; null where it names none.
+     * The kind the act was about, by name; null where it names none.
      * @nullable
      */
   kind_name: string | null;
@@ -6322,6 +6325,7 @@ export const GetAdminCuratorsByUserIdActivityAction = {
   time_proposal_answered: 'time_proposal_answered',
   closure_changed: 'closure_changed',
   season_changed: 'season_changed',
+  admission_changed: 'admission_changed',
 } as const;
 
 export type GetAdminCurationActivityParams = {
@@ -6410,6 +6414,7 @@ export const GetAdminCurationActivityAction = {
   time_proposal_answered: 'time_proposal_answered',
   closure_changed: 'closure_changed',
   season_changed: 'season_changed',
+  admission_changed: 'admission_changed',
 } as const;
 
 export type GetAdminUsersSearchParams = {
