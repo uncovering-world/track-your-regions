@@ -29,6 +29,7 @@ import type { PoolClient } from 'pg';
 import type { ApproximateReason } from '@tyr/shared/precision';
 import type { LockedExperience } from './experienceWriter.js';
 import { inscribedAreaSql } from './inscription.js';
+import { reopenDropped } from './listingWriter.js';
 import {
   COMPONENT_SOURCE_ID, MEMBERSHIPS, WORLD_HERITAGE_SOURCE_ID, componentRecordSql, kindRecordSql, partRecordSql,
   placeHoldsKindSql, siteMembershipSql,
@@ -396,11 +397,12 @@ export function partListingChangesSql(listed: string, standing: string): string 
   const rough = listingRoughSql('rec', 'l', standing);
   const missing = `CASE WHEN rec.whole_id = rec.experience_id OR NOT given.line THEN rec.missing_since
                         WHEN given.listed THEN NULL ELSE COALESCE(rec.missing_since, NOW()) END`;
-  const membership = `CASE WHEN rec.whole_id <> rec.experience_id AND given.line AND given.listed THEN 'present'
-                           ELSE rec.source_membership END`;
+  // A part's record its site judged former whose line the list gives again:
+  // its listing opens (`reopenDropped`), and the schema derives it present.
+  const relists = `(rec.whole_id <> rec.experience_id AND given.line AND given.listed AND rec.source_membership = 'former')`;
   return `SELECT rec.id, l.name,
                  CASE WHEN l.record_id IS NOT NULL THEN ST_SetSRID(ST_MakePoint(l.lon, l.lat), 4326) END AS location,
-                 l.ordinal, ${rough} AS rough, ${missing} AS missing_since, ${membership} AS source_membership
+                 l.ordinal, ${rough} AS rough, ${missing} AS missing_since, ${relists} AS relists
             FROM ${MEMBERSHIPS} rec
             JOIN experiences rough_site ON rough_site.id = rec.whole_id
             LEFT JOIN ${listed} l ON l.record_id = rec.id
@@ -423,7 +425,7 @@ export function partListingChangesSql(listed: string, standing: string): string 
                   OR NOT ST_Equals(rec.reported_location, ST_SetSRID(ST_MakePoint(l.lon, l.lat), 4326))
                   OR rec.reported_location_rough IS DISTINCT FROM ${rough}
                   OR (rec.missing_since IS NULL) <> (${missing} IS NULL)
-                  OR rec.source_membership IS DISTINCT FROM ${membership})`;
+                  OR ${relists})`;
 }
 
 /**
@@ -456,11 +458,12 @@ export async function writePartListings(
      UPDATE ${MEMBERSHIPS} rec
         SET reported_name = view.name, reported_location = view.location, reported_location_rough = view.rough,
             listing_ordinal = view.ordinal,
-            missing_since = view.missing_since, source_membership = view.source_membership,
-            updated_at = NOW()
+            missing_since = view.missing_since, updated_at = NOW()
        FROM view
-      WHERE rec.id = view.id`,
+      WHERE rec.id = view.id
+      RETURNING rec.id, view.relists`,
     [lock.id, JSON.stringify(rows), standing],
   );
+  await reopenDropped(client, lock, result.rows.filter((row) => row.relists).map((row) => row.id as number));
   return result.rowCount ?? 0;
 }

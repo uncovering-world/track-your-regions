@@ -1,9 +1,10 @@
 -- World Heritage (#2648, ADR-0227): what UNESCO's list says of a site, held on the site's World
--- Heritage membership (its record in source_records) and on nothing else. Three tables: the
--- inscription's criteria and area, the stays on the List of World Heritage in Danger, and the
--- periods the membership is on the list (ADR-0217 decision 4). The UNESCO run fills them and a
--- curator answers them, both through db/heritageWriter.ts under the place's lock (ADR-0069). The
--- tables are created empty and filled by the run (docs/tech/model-transition.md rule 3).
+-- Heritage membership (its record in source_records) and on nothing else. Two tables: the
+-- inscription's criteria and area, and the stays on the List of World Heritage in Danger. The
+-- periods the membership is on the List are its listings, which every membership holds
+-- (record_listings, 05-time.sql). The UNESCO run fills them and a curator answers them, both
+-- through db/heritageWriter.ts under the place's lock (ADR-0069). The tables are created empty and
+-- filled by the run (docs/tech/model-transition.md rule 3).
 
 -- What UNESCO's list says of an inscription: one row per World Heritage membership. Writer:
 -- db/heritageWriter.ts, for the UNESCO run (services/sync/unescoSyncService.ts) and for a curator's
@@ -57,49 +58,6 @@ CREATE TABLE IF NOT EXISTS record_danger_periods (
     CONSTRAINT record_danger_periods_decided_pair CHECK (decided_by IS NULL OR decided_at IS NOT NULL)
 );
 CREATE UNIQUE INDEX IF NOT EXISTS idx_record_danger_periods_open ON record_danger_periods (record_id) WHERE NOT ended;
-
--- The periods a membership is on a list kept outside the catalogue (ADR-0217 decision 4), in the
--- period block place_periods uses: Liverpool's World Heritage record 2004 -> 21 July 2021, delisted.
--- A record with none is listed; one with periods is former once none is open, which
--- source_records.source_membership follows (listing_derives_membership). The start is the list's own
--- (UNESCO's year of inscription); the end is a curator's, confirmed on the former card, or the
--- statement's on a delisted site taken in from Wikidata. Writer: db/heritageWriter.ts, for the UNESCO
--- run and a curator's former and present. Reader: db/inscription.ts (the year a card says it was
--- inscribed).
-CREATE TABLE IF NOT EXISTS record_listings (
-    record_id integer NOT NULL CONSTRAINT record_listings_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
-    -- Time order of the record's listings; a site listed again after a gap would hold 2.
-    ordinal smallint NOT NULL CONSTRAINT record_listings_ordinal_check CHECK (ordinal > 0),
-    from_year integer, from_month smallint, from_day smallint,
-    from_span varchar(10) CONSTRAINT record_listings_from_span_check CHECK (from_span IN ('decade', 'century', 'millennium')),
-    from_circa boolean NOT NULL DEFAULT false,
-    from_property varchar(12) CONSTRAINT record_listings_from_property_check CHECK (from_property ~ '^P[1-9][0-9]*$'),
-    from_statement text CONSTRAINT record_listings_from_statement_check CHECK (source_id_fits_scheme('wikidata-statement', from_statement)),
-    ended boolean NOT NULL DEFAULT false,
-    until_year integer, until_month smallint, until_day smallint,
-    until_span varchar(10) CONSTRAINT record_listings_until_span_check CHECK (until_span IN ('decade', 'century', 'millennium')),
-    until_circa boolean NOT NULL DEFAULT false,
-    until_property varchar(12) CONSTRAINT record_listings_until_property_check CHECK (until_property ~ '^P[1-9][0-9]*$'),
-    until_statement text CONSTRAINT record_listings_until_statement_check CHECK (source_id_fits_scheme('wikidata-statement', until_statement)),
-    from_first integer, until_last integer,
-    -- 'delisted': the list struck the whole site off (Dresden Elbe Valley, 2009).
-    ending varchar(10) CONSTRAINT record_listings_ending_check CHECK (ending IN ('delisted', 'dropped')),
-    -- UNESCO (1) for the run's row, Curators (11) for a period a curator wrote.
-    source_id integer NOT NULL CONSTRAINT record_listings_source_id_fkey REFERENCES experience_sources(id),
-    -- The curator who closed (former) or reopened the listing, and when.
-    decided_by integer CONSTRAINT record_listings_decided_by_fkey REFERENCES users(id) ON DELETE SET NULL,
-    decided_at timestamptz,
-    created_at timestamptz NOT NULL DEFAULT now(),
-    updated_at timestamptz NOT NULL DEFAULT now(),
-    CONSTRAINT record_listings_pkey PRIMARY KEY (record_id, ordinal),
-    CONSTRAINT record_listings_period CHECK (period_ok(
-        from_year, from_month, from_day, from_span, from_circa, ended,
-        until_year, until_month, until_day, until_span, until_circa, from_first, until_last)),
-    CONSTRAINT record_listings_ending_of_end CHECK (ending IS NULL OR ended),
-    CONSTRAINT record_listings_curator_decides CHECK (source_id <> 11 OR decided_at IS NOT NULL),
-    CONSTRAINT record_listings_decided_pair CHECK (decided_by IS NULL OR decided_at IS NOT NULL)
-);
-CREATE UNIQUE INDEX IF NOT EXISTS idx_record_listings_open ON record_listings (record_id) WHERE NOT ended;
 
 -- Class (a): an inscription or a stay on the Danger List stands only on a membership of source 1 in a kind
 -- whose list is kept outside the catalogue, which a CHECK cannot read off another row: Cologne
@@ -178,63 +136,6 @@ CREATE CONSTRAINT TRIGGER trg_danger_periods_hold
     AFTER INSERT OR UPDATE ON record_danger_periods
     DEFERRABLE INITIALLY DEFERRED
     FOR EACH ROW EXECUTE FUNCTION danger_periods_hold();
-
--- Class (b): what a membership's listing periods say of it today, the value the derivation below
--- keeps and the refusal after it compares: 'present' where the record holds no listing or an open
--- one, 'former' where every listing ended (Liverpool after 21 July 2021).
-CREATE OR REPLACE FUNCTION listing_says(rec integer) RETURNS varchar
-LANGUAGE sql STABLE AS $$
-    SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM public.record_listings l WHERE l.record_id = rec)
-                  OR EXISTS (SELECT 1 FROM public.record_listings l WHERE l.record_id = rec AND NOT l.ended)
-                THEN 'present' ELSE 'former' END
-$$;
-
--- Class (b): a membership's source_membership follows its listing periods on every write of them
--- (ADR-0217 decision 4): a curator closing Liverpool's listing makes it former, a run opening a new
--- listing makes it present again. Only where the value differs.
-CREATE OR REPLACE FUNCTION listing_derives_membership() RETURNS trigger
-LANGUAGE plpgsql AS $$
-DECLARE
-  rec integer := CASE WHEN TG_OP = 'DELETE' THEN OLD.record_id ELSE NEW.record_id END;
-BEGIN
-  UPDATE source_records r
-     SET source_membership = listing_says(r.id), updated_at = now()
-   WHERE r.id = rec AND r.source_membership IS DISTINCT FROM listing_says(r.id);
-  RETURN NULL;
-END;
-$$;
-
-DROP TRIGGER IF EXISTS trg_listing_derives_membership ON record_listings;
-CREATE TRIGGER trg_listing_derives_membership
-    AFTER INSERT OR UPDATE OR DELETE ON record_listings
-    FOR EACH ROW EXECUTE FUNCTION listing_derives_membership();
-
--- Class (a): on a membership of a kind whose list is kept outside the catalogue, source_membership
--- is derived from its listing periods and never set: a write of another value is refused at the
--- commit, by which a writer has written the listing that says it (a run that lists a former site
--- again opens a listing in the same transaction as its upsert).
-CREATE OR REPLACE FUNCTION membership_listing_is_derived() RETURNS trigger
-LANGUAGE plpgsql AS $$
-DECLARE
-  stored varchar;
-BEGIN
-  SELECT r.source_membership INTO stored
-    FROM source_records r JOIN experience_kinds k ON k.id = r.kind_id
-   WHERE r.id = NEW.id AND k.list_kept_outside;
-  IF FOUND AND stored IS DISTINCT FROM listing_says(NEW.id) THEN
-    RAISE EXCEPTION 'source_records.source_membership is derived from record_listings: record % says %', NEW.id, listing_says(NEW.id)
-      USING ERRCODE = 'check_violation';
-  END IF;
-  RETURN NULL;
-END;
-$$;
-
-DROP TRIGGER IF EXISTS trg_membership_listing_is_derived ON source_records;
-CREATE CONSTRAINT TRIGGER trg_membership_listing_is_derived
-    AFTER UPDATE OF source_membership ON source_records
-    DEFERRABLE INITIALLY DEFERRED
-    FOR EACH ROW WHEN (OLD.source_membership IS DISTINCT FROM NEW.source_membership)
-    EXECUTE FUNCTION membership_listing_is_derived();
 
 -- Class (b): the pairing pass's due set follows its inputs, and an inscribed area is one: the reach
 -- a site's area gives decides how far its points pair (candidatePairsSql), so a new area marks the

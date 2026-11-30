@@ -28,13 +28,13 @@
  * verdict is, stays with the handler that decided it.
  */
 
-import { CURATOR_REFUSAL_REASON } from '@tyr/shared/lifecycle';
+import { CURATOR_REFUSAL_REASON, type SourceMembership } from '@tyr/shared/lifecycle';
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import {
-  CURATOR_SOURCE_ID, MEMBERSHIP_CLAIMS, MEMBERSHIPS, componentRecordSql, keptAsFormerSql, membershipAdmittedSql, partRecordSql, partRecordUnreadSql,
+  CURATOR_SOURCE_ID, MEMBERSHIP_CLAIMS, MEMBERSHIPS, componentRecordSql, membershipAdmittedSql, partRecordSql, partRecordUnreadSql,
 } from '../../db/membership.js';
-import { closeListing, reopenListing } from '../../db/heritageWriter.js';
+import { closeListing, reopenListing } from '../../db/listingWriter.js';
 import type { SourcedDate } from '../../db/placePeriodsWriter.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 import { CLEAR_ICONIC } from '../../services/sync/admission.js';
@@ -403,103 +403,60 @@ export async function clearAnsweredHeldPointers(client: PoolClient, lock: Locked
   );
 }
 
-/**
- * A curator's verdict on whether the place's sources still list it (ADR-0020),
- * on the memberships of the place: the verdict is asked of the place, whose
- * own flag reads missing only once every source has stopped listing it
- * (`derive_place_listing()`), so it answers each of them. Clears
- * `missing_since`, because a verdict answers the flag: the flag is a question,
- * and a curator has now said what it meant. A false alarm leaves alone a kind
- * a curator already answered former (`setMembershipListingVerdict`, #1264):
- * the place's sources hiccupped, but that kind's source had dropped it before,
- * and the answer given then stands.
- */
-export async function setListingVerdict(
-  client: PoolClient,
-  lock: LockedExperience,
-  sourceMembership: string,
-  by: ListingVerdictBy,
-): Promise<void> {
-  const answered = await client.query<{ id: number; kept: boolean }>(`
-    UPDATE ${MEMBERSHIPS} m
-    SET source_membership = CASE WHEN ${keptAsFormerSql('m')} THEN m.source_membership ELSE $2 END,
-        missing_since = NULL, updated_at = NOW()
-    WHERE m.experience_id = $1 AND (NOT $3 OR m.source_membership = 'present')
-    RETURNING m.id, ${keptAsFormerSql('m')} AS kept
-  `, [lock.id, sourceMembership, sourceMembership === 'present']);
-  await answerKeptListings(client, lock, answered.rows.filter((row) => row.kept).map((row) => row.id), sourceMembership, by);
-}
-
-/** Who answered a listing, and the day a list kept outside the catalogue ended it, where they gave one. */
-export interface ListingVerdictBy {
+/** Who answered a listing, and the day it ended where they gave one. */
+export interface ListingAnswerBy {
   curatorId: number;
   /** The day the listing ended, with a former: Wikidata's or the curator's own; null where it is not known. */
   listingEnd?: SourcedDate | null;
+  /** Whether the answer also clears the records' `missing_since`: it answers the flag the run raised. */
+  clearFlag: boolean;
 }
 
 /**
- * The verdict on a membership of a kind whose list is kept outside the
- * catalogue, written as its listing rather than as its `source_membership`,
- * which the schema derives from it (ADR-0217 decision 4): `former` ends the
- * open listing on the day the curator chose, delisted (Liverpool, 21 July
- * 2021); `present`, a false alarm on a site judged former, opens it again.
+ * A curator's word on whether a record's source still lists it (ADR-0020,
+ * ADR-0217 decision 4), on records of the place the lock holds: its
+ * memberships, or its parts' records in it. Written as the records' listings
+ * (`listingWriter.ts`), from which the schema derives `source_membership`, in
+ * every kind: `former` ends the open listing on the day the curator chose
+ * (Liverpool, 21 July 2021), or writes one ended listing whose start is not
+ * known on a record with none; `present`, a false alarm on a record judged
+ * former, opens it again. A record named that the place does not hold is left
+ * alone.
  */
-async function answerKeptListings(
-  client: PoolClient, lock: LockedExperience, recordIds: readonly number[], sourceMembership: string, by: ListingVerdictBy,
+export async function answerListings(
+  client: PoolClient,
+  lock: LockedExperience,
+  recordIds: readonly number[],
+  answer: SourceMembership,
+  by: ListingAnswerBy,
 ): Promise<void> {
-  for (const recordId of recordIds) {
-    if (sourceMembership === 'former') await closeListing(client, lock, recordId, by.listingEnd ?? null, by.curatorId);
-    else await reopenListing(client, lock, recordId, by.curatorId);
+  const held = await client.query<{ id: number }>(
+    `SELECT id FROM ${MEMBERSHIPS} WHERE id = ANY($1::int[]) AND (experience_id = $2 OR whole_id = $2) ORDER BY id`,
+    [recordIds, lock.id],
+  );
+  const ids = held.rows.map((row) => row.id);
+  for (const id of ids) {
+    if (answer === 'former') await closeListing(client, lock, id, by.listingEnd ?? null, by.curatorId);
+    else await reopenListing(client, lock, id, by.curatorId);
   }
+  if (by.clearFlag) await clearMissingFlags(client, lock, ids);
 }
 
 /**
- * A curator's verdict on whether one kind's source still lists the place
- * (#1264), on that membership alone: the place's other sources still list it,
- * so the place's own flag never read missing. A false alarm clears the
- * membership's `missing_since`; `former` keeps it, because the source still
- * does not list the place: the place reads missing once every membership's
- * flag is set (`derive_place_listing()`), so when the last source drops it too
- * the place's own card — whether it still stands — is asked.
+ * Clear the flag a run raised on the place's records (`missing_since`): a
+ * curator's answer to "the source no longer lists it", whichever it is, closes
+ * the question on every record it was asked of. Records of another place than
+ * the one the lock holds are left as they are.
  */
-export async function setMembershipListingVerdict(
-  client: PoolClient,
-  lock: LockedExperience,
-  membershipId: number,
-  sourceMembership: string,
-  by: ListingVerdictBy,
+async function clearMissingFlags(
+  client: PoolClient, lock: LockedExperience, recordIds: readonly number[],
 ): Promise<void> {
-  const answered = await client.query<{ kept: boolean }>(`
-    UPDATE ${MEMBERSHIPS} m
-    SET source_membership = CASE WHEN ${keptAsFormerSql('m')} THEN m.source_membership ELSE $2 END,
-        missing_since = CASE WHEN $4 THEN NULL ELSE m.missing_since END,
-        updated_at = NOW()
-    WHERE m.id = $1 AND m.experience_id = $3
-    RETURNING ${keptAsFormerSql('m')} AS kept
-  `, [membershipId, sourceMembership, lock.id, sourceMembership === 'present']);
-  if (answered.rows[0]?.kept) await answerKeptListings(client, lock, [membershipId], sourceMembership, by);
-}
-
-/**
- * A curator's verdict on a serial site's part whose line the list withdrew,
- * on the part's record in the site the lock holds (ADR-0216): `former`, the
- * list no longer gives it, keeping the mark; `present`, a false alarm,
- * clearing it. Whether the part still stands is the part's own
- * standing periods' (`setPlaceStanding`). The record's line points are the caller's to hide.
- */
-export async function setPartRecordListingVerdict(
-  client: PoolClient,
-  lock: LockedExperience,
-  recordId: number,
-  sourceMembership: string,
-): Promise<void> {
-  await client.query(`
-    UPDATE ${MEMBERSHIPS} rec
-    SET source_membership = $2,
-        missing_since = CASE WHEN $4 THEN NULL ELSE missing_since END,
-        updated_at = NOW()
-    WHERE rec.id = $1 AND rec.whole_id = $3 AND ${partRecordSql('rec')}
-  `, [recordId, sourceMembership, lock.id, sourceMembership === 'present']);
+  if (recordIds.length === 0) return;
+  await client.query(
+    `UPDATE ${MEMBERSHIPS} SET missing_since = NULL, updated_at = NOW()
+      WHERE id = ANY($1::int[]) AND (experience_id = $2 OR whole_id = $2) AND missing_since IS NOT NULL`,
+    [recordIds, lock.id],
+  );
 }
 
 /**

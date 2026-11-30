@@ -645,7 +645,7 @@ describe('a kind whose source stopped listing the place (#1264)', () => {
 
     const queue = await queueFor();
     expect(queue.missing).toEqual([expect.objectContaining({
-      id: PLACE, membership_id: archaeology, kind_name: 'Archaeology', seen_in: ['Art Museums'], kept_as_former: false,
+      id: PLACE, membership_id: archaeology, kind_name: 'Archaeology', seen_in: ['Art Museums'], list_kept_outside: false,
     })]);
   });
 
@@ -663,8 +663,10 @@ describe('a kind whose source stopped listing the place (#1264)', () => {
       [PLACE],
     );
     const byId = Object.fromEntries(rows.rows.map(row => [row.id, row]));
-    // Former keeps the flag: the source still does not list the place.
-    expect(byId[archaeology]).toMatchObject({ admission: 'refused', source_membership: 'former' });
+    // Refused rather than ended: the kept-out list can take a refusal back, and
+    // the record's listing stays as the source last gave it. The flag stays:
+    // the source still does not list the place.
+    expect(byId[archaeology]).toMatchObject({ admission: 'refused', source_membership: 'present' });
     expect(byId[archaeology].missing_since).not.toBeNull();
     expect(byId[await membershipOf(artSource)]).toMatchObject({ admission: 'admitted', source_membership: 'present' });
 
@@ -700,7 +702,7 @@ describe('a kind whose source stopped listing the place (#1264)', () => {
     );
     const membershipId = added.rows[0].id;
     const queue = await queueFor();
-    expect(queue.missing).toEqual([expect.objectContaining({ membership_id: membershipId, kept_as_former: true })]);
+    expect(queue.missing).toEqual([expect.objectContaining({ membership_id: membershipId, list_kept_outside: true })]);
 
     const outcome = await answerStateUnderLock(PLACE, adminId, null, {
       membership: 'former', expected: { membership: 'present', flagged: true }, membershipId,
@@ -718,6 +720,42 @@ describe('a kind whose source stopped listing the place (#1264)', () => {
       `SELECT ended, until_year, until_month, until_day, ending, decided_by FROM record_listings WHERE record_id = $1`, [membershipId],
     );
     expect(listing.rows).toEqual([{ ended: true, until_year: 2021, until_month: 7, until_day: 21, ending: 'delisted', decided_by: adminId }]);
+  });
+
+  it('keeps the flag of a delisted World Heritage Site through a false alarm on the place', async () => {
+    // Liverpool answered delisted keeps its flag, since no run flags a former
+    // record again; then every other source seemed to drop the place, and the
+    // place's card was answered as a false alarm.
+    const heritage = await sourceId('UNESCO World Heritage Sites');
+    const membershipId = (await pool.query<{ id: number }>(
+      `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state,
+              published_at, missing_since)
+       SELECT $1, s.kind_id, s.id, '9600', 'verified', NOW(), NOW() FROM experience_sources s WHERE s.id = $2
+       RETURNING id`,
+      [PLACE, heritage],
+    )).rows[0].id;
+    await answerStateUnderLock(PLACE, adminId, null, {
+      membership: 'former', expected: { membership: 'present', flagged: true }, membershipId,
+      listingEnded: { year: 2021, month: 7, day: 21 },
+    });
+    await pool.query('UPDATE source_records SET missing_since = NOW() WHERE experience_id = $1 AND id <> $2', [PLACE, membershipId]);
+    const place = await pool.query('SELECT missing_since FROM experiences WHERE id = $1', [PLACE]);
+    expect(place.rows[0].missing_since).not.toBeNull();
+
+    const outcome = await answerStateUnderLock(PLACE, adminId, null, {
+      membership: 'present', expected: { membership: 'present', flagged: true },
+    });
+
+    expect(outcome.refusal).toBeUndefined();
+    const rows = await pool.query<{ id: number; source_membership: string; flagged: boolean }>(
+      'SELECT id, source_membership, missing_since IS NOT NULL AS flagged FROM source_records WHERE experience_id = $1 ORDER BY id',
+      [PLACE],
+    );
+    const byId = Object.fromEntries(rows.rows.map((row) => [row.id, row]));
+    expect(byId[membershipId]).toMatchObject({ source_membership: 'former', flagged: true });
+    const others = rows.rows.filter((row) => row.id !== membershipId);
+    expect(others.length).toBeGreaterThan(0);
+    expect(others.every((row) => !row.flagged)).toBe(true);
   });
 
   it('asks the place itself once the last source drops it too', async () => {
@@ -749,9 +787,9 @@ describe('a kind whose source stopped listing the place (#1264)', () => {
   });
 
   it('keeps a kind answered former when the place\'s own question turns out a false alarm', async () => {
-    // Archaeology answered "no longer this kind"; then every source seemed to
-    // drop the place, and the place's card was answered as a false alarm. The
-    // Archaeology answer stands.
+    // Archaeology answered "no longer this kind", which kept it out of the
+    // kind; then every source seemed to drop the place, and the place's card
+    // was answered as a false alarm. The Archaeology answer stands.
     const archaeology = await archaeologyDropped();
     await answerStateUnderLock(PLACE, adminId, null, {
       membership: 'former', expected: { membership: 'present', flagged: true }, membershipId: archaeology,
@@ -764,10 +802,10 @@ describe('a kind whose source stopped listing the place (#1264)', () => {
     });
 
     expect(outcome.refusal).toBeUndefined();
-    const rows = await pool.query<{ id: number; source_membership: string }>(
-      'SELECT id, source_membership FROM source_records WHERE experience_id = $1', [PLACE],
+    const rows = await pool.query<{ id: number; admission: string }>(
+      'SELECT id, admission FROM source_records WHERE experience_id = $1', [PLACE],
     );
-    const listing = Object.fromEntries(rows.rows.map(row => [row.id, row.source_membership]));
-    expect(listing).toEqual({ [archaeology]: 'former', [art]: 'present' });
+    const admission = Object.fromEntries(rows.rows.map(row => [row.id, row.admission]));
+    expect(admission).toEqual({ [archaeology]: 'refused', [art]: 'admitted' });
   });
 });

@@ -11,19 +11,22 @@
  *
  * Two answers. A false alarm keeps it there. "No longer this kind" takes it out
  * of that kind's list — a curator's refusal of the membership, which the
- * kept-out list can take back — except for a kind that keeps a delisted place
- * as former (`experience_kinds.list_kept_outside`): a site UNESCO delisted stays a former
- * World Heritage Site. Whether the place still stands is not asked here: other
- * sources still list it.
+ * kept-out list can take back, and which puts it in no section of the kind's
+ * list (ADR-0224 decision 1: nothing happened on the ground) — except for a
+ * kind whose list is kept outside the catalogue
+ * (`experience_kinds.list_kept_outside`): there the membership's listing ends
+ * (`answerListings`), and a site UNESCO delisted is in the section of what is
+ * no longer listed (ADR-0217 decision 7). Whether the place still stands is not
+ * asked here: other sources still list it.
  */
 
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
-import { MEMBERSHIPS, keptAsFormerSql } from '../../db/membership.js';
+import { KINDS, MEMBERSHIPS } from '../../db/membership.js';
 import type { SourceMembership } from '@tyr/shared/lifecycle';
 import type { SourcedDate } from '../../db/placePeriodsWriter.js';
-import { refuseOnMembership, setMembershipListingVerdict } from './membershipWriter.js';
+import { answerListings, refuseOnMembership } from './membershipWriter.js';
 
 /** A day a curator gives as the end of a listing: a year, or its month, or its day. */
 export interface ListingDay {
@@ -86,8 +89,8 @@ export async function answerKindListingUnderLock(
       });
     }
     const read = await client.query(
-      `SELECT m.kind_id, m.source_membership, m.missing_since, m.curated_fields, ${keptAsFormerSql('m')} AS kept
-         FROM ${MEMBERSHIPS} m WHERE m.id = $1 AND m.experience_id = $2`,
+      `SELECT m.kind_id, m.source_membership, m.missing_since, m.curated_fields, k.list_kept_outside AS kept
+         FROM ${MEMBERSHIPS} m JOIN ${KINDS} k ON k.id = m.kind_id WHERE m.id = $1 AND m.experience_id = $2`,
       [membershipId, experienceId],
     );
     const before = read.rows[0];
@@ -111,9 +114,16 @@ export async function answerKindListingUnderLock(
       return await refuse({ status: 409, error: 'Already answered: this kind is not waiting on a decision' });
     }
 
-    await setMembershipListingVerdict(client, locked.lock, membershipId, membership, { curatorId: userId, listingEnd: sourcedDay(listingEnded) });
     const takesOut = membership === 'former' && before.kept !== true;
-    if (takesOut) {
+    if (!takesOut) {
+      // `former` keeps the flag: the source still does not list the place, and
+      // the place reads missing once every membership's flag is set
+      // (`derive_place_listing()`), so when the last source drops it too the
+      // place's own card is asked.
+      await answerListings(client, locked.lock, [membershipId], membership, {
+        curatorId: userId, listingEnd: sourcedDay(listingEnded), clearFlag: membership === 'present',
+      });
+    } else {
       // Out of the kind the way a curator's refusal of an arrival is: pinned,
       // so no run puts it back, and in the kept-out list where one click does.
       const curated = [...new Set([...((before.curated_fields as string[]) ?? []), 'admission'])];

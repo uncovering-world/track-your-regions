@@ -11,6 +11,7 @@ import { queryQueueKeys } from '../controllers/experience/reviewQueueKeys.js';
 import { arrivalOpenSql } from '../controllers/experience/reviewQueuePredicates.js';
 import { partOfferedSql } from './readerPredicates.js';
 import { waitingCountsBySource } from '../controllers/experience/waitingCounts.js';
+import { recordIds, setListed } from '../testSupport/listings.js';
 
 /**
  * A part's gate is its record in its whole (ADR-0213, #2123), against
@@ -296,14 +297,13 @@ describe('the review queue and a reader ask a part\'s gate of its record (ADR-02
     );
     expect(await partOffered(QUARRY.ref)).toBe(true);
 
-    await pool.query(
-      `UPDATE source_records SET source_membership = 'former' WHERE source_id = $1 AND whole_id = $2 AND external_id = $3`,
-      [COMPONENTS_SOURCE, SITE, QUARRY.ref],
-    );
+    const quarry = await recordIds('r.source_id = $1 AND r.whole_id = $2 AND r.external_id = $3', [COMPONENTS_SOURCE, SITE, QUARRY.ref]);
+    await setListed(quarry, 'former');
     expect(await partOffered(QUARRY.ref)).toBe(false);
 
+    await setListed(quarry, 'present');
     await pool.query(
-      `UPDATE source_records SET missing_since = NULL, source_membership = 'present', admission = 'refused'
+      `UPDATE source_records SET missing_since = NULL, admission = 'refused'
         WHERE source_id = $1 AND whole_id = $2 AND external_id = $3`,
       [COMPONENTS_SOURCE, SITE, QUARRY.ref],
     );
@@ -454,10 +454,11 @@ describe('a part whose record and points disagree (part-gate-out-of-step)', () =
   it('names a part whose record did not follow its points', async () => {
     // A record judged former behind its verdict's back, while its line stands.
     await pool.query(
-      `UPDATE source_records SET missing_since = NOW(), source_membership = 'former'
+      `UPDATE source_records SET missing_since = NOW()
         WHERE source_id = 10 AND whole_id = $1 AND external_id = '294-001'`,
       [SITE],
     );
+    await setListed(await recordIds("r.source_id = 10 AND r.whole_id = $1 AND r.external_id = '294-001'", [SITE]), 'former');
     const temples = await partOf(TEMPLES.ref);
 
     const rows = await outOfStep();

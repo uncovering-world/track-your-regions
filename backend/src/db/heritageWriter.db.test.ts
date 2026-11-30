@@ -2,10 +2,8 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import type { PoolClient } from 'pg';
 import { pool } from './index.js';
 import { lockExperience, type LockedExperience } from './experienceWriter.js';
-import {
-  closeListing, heritageOf, reopenListing, writeDangerStays, writeInscription, writeListings,
-  type StoredListing, type StoredStay,
-} from './heritageWriter.js';
+import { heritageOf, writeDangerStays, writeInscription, type StoredStay } from './heritageWriter.js';
+import { writeListings, type StoredListing } from './listingWriter.js';
 import type { SourcedDate } from './placePeriodsWriter.js';
 import { dangerSinceSql, inDangerSql, inscribedYearSql } from './inscription.js';
 
@@ -69,10 +67,6 @@ async function underLock(id: number, write: (client: PoolClient, lock: LockedExp
   }
 }
 
-const listingOf = async (id: number) => (await pool.query<{ source_membership: string }>(
-  'SELECT source_membership FROM source_records WHERE id = $1', [id],
-)).rows[0].source_membership;
-
 beforeEach(async () => {
   await clear();
   record = await place(LIVERPOOL, 'UNESCO World Heritage Sites', '1150');
@@ -129,36 +123,6 @@ describe('a site\'s stays on the Danger List', () => {
       stay(on(2004), { ended: true, until: on(2006), sourceId: CURATORS, decidedBy: curator }),
     ]));
     expect((await heritageOf(pool as unknown as PoolClient, record)).stays).toHaveLength(1);
-  });
-});
-
-describe('a site\'s listing, which its source_membership follows', () => {
-  it('reads present with no listing and with one open, and former once the last one ended', async () => {
-    expect(await listingOf(record)).toBe('present');
-    await underLock(LIVERPOOL, (client, lock) => writeListings(client, lock, record, [listing(on(2004))]));
-    expect(await listingOf(record)).toBe('present');
-
-    await underLock(LIVERPOOL, (client, lock) => closeListing(client, lock, record, on(2021, 7, 21), curator));
-    expect(await listingOf(record)).toBe('former');
-    const [ended] = (await heritageOf(pool as unknown as PoolClient, record)).listings;
-    expect(ended).toMatchObject({ ended: true, until: expect.objectContaining({ year: 2021, month: 7, day: 21 }), ending: 'delisted', decidedBy: curator });
-
-    await underLock(LIVERPOOL, (client, lock) => reopenListing(client, lock, record, null));
-    expect(await listingOf(record)).toBe('present');
-  });
-
-  it('refuses a write of the column that disagrees with the listings', async () => {
-    await expect(pool.query("UPDATE source_records SET source_membership = 'former' WHERE id = $1", [record])).rejects.toThrow();
-    // Another kind's column is the run's and the curator's to write.
-    await pool.query("UPDATE source_records SET source_membership = 'former' WHERE id = $1", [otherRecord]);
-    expect(await listingOf(otherRecord)).toBe('former');
-  });
-
-  it('ends a listing a curator closes with no listing held, its start not known', async () => {
-    await underLock(LIVERPOOL, (client, lock) => closeListing(client, lock, record, null, curator));
-    expect((await heritageOf(pool as unknown as PoolClient, record)).listings)
-      .toEqual([expect.objectContaining({ from: null, ended: true, until: null, sourceId: CURATORS })]);
-    expect(await listingOf(record)).toBe('former');
   });
 });
 

@@ -27,7 +27,7 @@ import { END_NOT_KNOWN, setPlaceStanding } from '../../db/placePeriodsWriter.js'
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import type { POINT_VERDICT_ACTIONS } from '@tyr/shared/curationLog';
 import { setPointVerdict } from './experienceLocationWriter.js';
-import { setPartRecordListingVerdict } from './membershipWriter.js';
+import { answerListings } from './membershipWriter.js';
 import { MEMBERSHIPS, partRecordSql, partRecordWithdrawnSql } from '../../db/membership.js';
 import { hideLostSql, partOfferedSql } from '../../db/readerPredicates.js';
 import { answeringPlaceSql } from '../../db/placePoints.js';
@@ -239,7 +239,10 @@ async function answerPartLine(
     ? verdict.nextMembership === 'former' || (verdict.clearFlag && !verdict.wasLost)
     : verdict.clearFlag && line.source_membership === 'former';
   if (listingAnswered) {
-    await setPartRecordListingVerdict(client, siteLock, line.id, verdict.nextMembership);
+    const answer = verdict.nextMembership === 'former' ? 'former' : 'present';
+    await answerListings(client, siteLock, [line.id], answer, {
+      curatorId: verdict.userId, clearFlag: answer === 'present',
+    });
   }
   const lostNow = verdict.nextExistence === 'lost' && line.withdrawn && !line.part_gone;
   const backNow = verdict.nextExistence === 'extant' && line.part_gone;

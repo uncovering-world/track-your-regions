@@ -1,7 +1,8 @@
 -- A place's time (#2578, #2649, ADR-0217, ADR-0227): the periods in which it stood, was used, was
--- closed or was held, and each source's view of them, with the columns derived from them that say
--- whether a place and each of its memberships stand today and whether they are gone. The tables are
--- created empty and filled by the runs (docs/tech/model-transition.md rule 3).
+-- closed or was held, each source's view of them and the periods each membership is listed, with
+-- the columns derived from them that say whether a place and each of its memberships stand today,
+-- whether they are gone and whether they are listed. The tables are created empty and filled by
+-- the runs (docs/tech/model-transition.md rule 3).
 --
 -- A period says that something was so from one date until another. Each end is a date, or is not
 -- known (a NULL year). A date is not a Postgres date, which stops at 4713 BC while Göbekli Tepe
@@ -28,6 +29,11 @@
 -- kind's own (source_records.stands_today, source_records.gone). A place whose only standing period
 -- begins on a day still ahead neither stands nor is gone: it opens on that day. The four columns
 -- are derived here and written by nothing else.
+--
+-- A membership, and a part's record in its whole, is also listed or not: its listing periods
+-- (record_listings) say when its source listed it, and source_records.source_membership is
+-- derived from them here, in every kind. A listing's dates are the list's and never the place's:
+-- Liverpool left the World Heritage List on 21 July 2021 and stands.
 --
 -- What a period says, the spans and the endings are the vocabularies @tyr/shared/lifetime declares;
 -- curationLogActions.test.ts holds the two to each other.
@@ -151,6 +157,122 @@ CREATE INDEX IF NOT EXISTS idx_record_periods_refused ON record_periods (record_
 CREATE INDEX IF NOT EXISTS idx_record_periods_asked ON record_periods (record_id) WHERE asked_at IS NOT NULL AND refused_at IS NULL;
 
 COMMENT ON TABLE record_periods IS 'Each source''s view of a place''s periods (#2578, #2649, ADR-0217 decision 3, ADR-0084), written whole by the run. Written by db/placePeriodsWriter.ts alone (ADR-0069); read by controllers/experience/heldPeriods.ts.';
+
+-- The periods a membership is listed in its kind, and a part's record in its whole (ADR-0217
+-- decision 4), in the period block place_periods uses. A record with none is listed at every date:
+-- a bridge is a bridge whenever it stood. One with periods is former once none is open, which
+-- source_records.source_membership follows (listing_derives_membership). Liverpool's World Heritage
+-- record: 2004 -> 21 July 2021, delisted. A list kept outside the catalogue dates its listings (the
+-- start is UNESCO's year of inscription); a curator's former on a record with none writes one ended
+-- period whose start is not known; a run that lists a former record again opens a new one. Writer:
+-- db/listingWriter.ts, for the runs and a curator's former and present, under the place's lock.
+-- Readers: db/inscription.ts (the year a card says a site was inscribed) and the section of what is
+-- no longer there (controllers/experience/noLongerSection.ts).
+CREATE TABLE IF NOT EXISTS record_listings (
+    record_id integer NOT NULL CONSTRAINT record_listings_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
+    -- Time order of the record's listings; a site listed again after a gap would hold 2.
+    ordinal smallint NOT NULL CONSTRAINT record_listings_ordinal_check CHECK (ordinal > 0),
+    from_year integer,
+    from_month smallint,
+    from_day smallint,
+    from_span varchar(10) CONSTRAINT record_listings_from_span_check CHECK (from_span IN ('decade', 'century', 'millennium')),
+    from_circa boolean NOT NULL DEFAULT false,
+    from_property varchar(12) CONSTRAINT record_listings_from_property_check CHECK (from_property ~ '^P[1-9][0-9]*$'),
+    from_statement text CONSTRAINT record_listings_from_statement_check CHECK (source_id_fits_scheme('wikidata-statement', from_statement)),
+    ended boolean NOT NULL DEFAULT false,
+    until_year integer,
+    until_month smallint,
+    until_day smallint,
+    until_span varchar(10) CONSTRAINT record_listings_until_span_check CHECK (until_span IN ('decade', 'century', 'millennium')),
+    until_circa boolean NOT NULL DEFAULT false,
+    until_property varchar(12) CONSTRAINT record_listings_until_property_check CHECK (until_property ~ '^P[1-9][0-9]*$'),
+    until_statement text CONSTRAINT record_listings_until_statement_check CHECK (source_id_fits_scheme('wikidata-statement', until_statement)),
+    -- How the listing ended: 'delisted', the list struck the whole site off (Dresden Elbe Valley,
+    -- 2009); 'dropped', the source stopped listing the record (a component a site's list no longer
+    -- gives, an art museum its run no longer finds). NULL on an open listing.
+    ending varchar(10) CONSTRAINT record_listings_ending_check CHECK (ending IN ('delisted', 'dropped')),
+    from_first integer GENERATED ALWAYS AS (public.date_first(from_year, from_month, from_day, from_span)) STORED,
+    until_last integer GENERATED ALWAYS AS (public.date_last(until_year, until_month, until_day, until_span)) STORED,
+    -- The record's own source for the run's row, Curators (11) for a period a curator wrote.
+    source_id integer NOT NULL CONSTRAINT record_listings_source_id_fkey REFERENCES experience_sources(id),
+    -- The curator who closed (former) or reopened the listing, and when.
+    decided_by integer CONSTRAINT record_listings_decided_by_fkey REFERENCES users(id) ON DELETE SET NULL,
+    decided_at timestamptz,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT record_listings_pkey PRIMARY KEY (record_id, ordinal),
+    CONSTRAINT record_listings_period CHECK (period_ok(
+        from_year, from_month, from_day, from_span, from_circa, ended,
+        until_year, until_month, until_day, until_span, until_circa, from_first, until_last)),
+    CONSTRAINT record_listings_ending_of_end CHECK (ending IS NULL OR ended),
+    CONSTRAINT record_listings_curator_decides CHECK (source_id <> 11 OR decided_at IS NOT NULL),
+    CONSTRAINT record_listings_decided_pair CHECK (decided_by IS NULL OR decided_at IS NOT NULL)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_record_listings_open ON record_listings (record_id) WHERE NOT ended;
+
+COMMENT ON TABLE record_listings IS 'The periods a membership, or a part''s record in its whole, is listed (#2649, ADR-0217 decision 4); source_records.source_membership is derived from them. Written by db/listingWriter.ts alone (ADR-0069); read by db/inscription.ts and controllers/experience/noLongerSection.ts.';
+
+-- Class (b): what a record's listing periods say of it today, the value the derivation below keeps
+-- and the refusal after it compares: 'present' where the record holds no listing or an open one,
+-- 'former' where every listing ended (Liverpool after 21 July 2021).
+CREATE OR REPLACE FUNCTION listing_says(rec integer) RETURNS varchar
+LANGUAGE sql STABLE AS $$
+    SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM public.record_listings l WHERE l.record_id = rec)
+                  OR EXISTS (SELECT 1 FROM public.record_listings l WHERE l.record_id = rec AND NOT l.ended)
+                THEN 'present' ELSE 'former' END
+$$;
+
+-- Class (b): a record's source_membership follows its listing periods on every write of them
+-- (ADR-0217 decision 4), in every kind and on a part's record in its whole: a curator closing
+-- Liverpool's listing makes it former, a run opening a new listing makes it present again. Only
+-- where the value differs.
+CREATE OR REPLACE FUNCTION listing_derives_membership() RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE
+  rec integer := CASE WHEN TG_OP = 'DELETE' THEN OLD.record_id ELSE NEW.record_id END;
+BEGIN
+  UPDATE source_records r
+     SET source_membership = listing_says(r.id), updated_at = now()
+   WHERE r.id = rec AND r.source_membership IS DISTINCT FROM listing_says(r.id);
+  RETURN NULL;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_listing_derives_membership ON record_listings;
+CREATE TRIGGER trg_listing_derives_membership
+    AFTER INSERT OR UPDATE OR DELETE ON record_listings
+    FOR EACH ROW EXECUTE FUNCTION listing_derives_membership();
+
+-- Class (a): source_membership is derived from the record's listing periods and never set, in
+-- every kind and on a part's record: a write of another value, or a new record written former, is
+-- refused at the commit, by which a writer has written the listing that says it.
+CREATE OR REPLACE FUNCTION membership_listing_is_derived() RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE
+  stored varchar;
+BEGIN
+  SELECT r.source_membership INTO stored FROM source_records r WHERE r.id = NEW.id;
+  IF FOUND AND stored IS DISTINCT FROM listing_says(NEW.id) THEN
+    RAISE EXCEPTION 'source_records.source_membership is derived from record_listings: record % says %', NEW.id, listing_says(NEW.id)
+      USING ERRCODE = 'check_violation';
+  END IF;
+  RETURN NULL;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_membership_listing_is_derived ON source_records;
+CREATE CONSTRAINT TRIGGER trg_membership_listing_is_derived
+    AFTER UPDATE OF source_membership ON source_records
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW WHEN (OLD.source_membership IS DISTINCT FROM NEW.source_membership)
+    EXECUTE FUNCTION membership_listing_is_derived();
+
+DROP TRIGGER IF EXISTS trg_new_record_listing_is_derived ON source_records;
+CREATE CONSTRAINT TRIGGER trg_new_record_listing_is_derived
+    AFTER INSERT ON source_records
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW WHEN (NEW.source_membership <> 'present')
+    EXECUTE FUNCTION membership_listing_is_derived();
 
 -- Whether a place, and each membership, is gone: it has standing periods and none of them is open.
 -- Only a write of the periods moves it, since an ended period is always past. Nelson's Pillar,

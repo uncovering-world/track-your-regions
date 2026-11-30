@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { HeldHeritage, HeritagePeriod, StoredListing, StoredStay } from '../../db/heritageWriter.js';
+import type { HeldHeritage, HeritagePeriod, StoredStay } from '../../db/heritageWriter.js';
+import type { StoredListing } from '../../db/listingWriter.js';
 import type { SourcedDate } from '../../db/placePeriodsWriter.js';
 import { CURATOR_SOURCE_ID } from '../../db/membership.js';
 import { decideHeritage, siteStays, staysOf, withHeritageChanges, type HeritageReading } from './heritageWrites.js';
@@ -129,6 +130,18 @@ describe('a delisted site taken in again', () => {
     expect(decision.listings).toBeUndefined();
     expect(decision.stays).toBeUndefined();
     expect(decision.written.map((c) => c.field)).not.toContain('heritage.listing');
+  });
+
+  it('dates the undated end migration 272 gave a site held as former, as its first dates', () => {
+    const stored: HeldHeritage = { ...nothing, listings: [listing(null, null, 'delisted')] };
+    const decision = decideHeritage(stored, liverpool(day(2021, 7, 21)), gatedHeld);
+    expect(decision.listings).toEqual([expect.objectContaining({ from: day(2004), until: day(2021, 7, 21), ending: 'delisted' })]);
+    expect(decision.written.find((c) => c.field === 'heritage.listing')?.passedTheGate).toBe('first-date');
+  });
+
+  it('leaves an undated end a curator decided as they left it', () => {
+    const stored: HeldHeritage = { ...nothing, listings: [{ ...listing(null, null, 'delisted'), sourceId: CURATOR_SOURCE_ID, decidedBy: 7 }] };
+    expect(decideHeritage(stored, liverpool(day(2021, 7, 21)), gatedHeld).listings).toBeUndefined();
   });
 
   it('never proposes again a listing end a curator decided, whatever day Wikidata now gives', () => {

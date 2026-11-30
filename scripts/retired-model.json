@@ -145,11 +145,11 @@
     },
     {
       "id": "listing-writes",
-      "what": "writes of source_membership; the days a source listed a place are derived from what its records state (memberships.listed_days in the reference model)",
+      "what": "writes of source_membership: a membership's, and a part's record's, listing is its listing periods (record_listings), from which the schema derives source_membership in every kind (listing_derives_membership, db/init/05-time.sql); a point's own listing (experience_locations.source_membership) is S5's",
       "pattern": "\\bSET\\s+(?:\\w+\\.)?source_membership\\s*=|\\bsource_membership\\s*=\\s*EXCLUDED\\.|^\\s*source_membership\\s*=\\s*(?:\\$\\d+|'(?:present|former)'|CASE\\b)",
       "slice": "S2",
       "issue": 2649,
-      "state": "pending",
+      "state": "retired",
       "floor": true
     },
     {
@@ -415,6 +415,31 @@
       "entry": "point-visits-table",
       "path": "backend/src/db/visitFoldMigration.db.test.ts",
       "why": "the spec of migration 235, which folds a traveller's ticks on points into visits on their places and drops the table: it builds the table whose drop it tests"
+    },
+    {
+      "entry": "listing-writes",
+      "path": "db/init/05-time.sql",
+      "why": "listing_derives_membership, the one writer of source_records.source_membership: it derives the column from the record's listings"
+    },
+    {
+      "entry": "listing-writes",
+      "path": "backend/src/controllers/experience/experienceLocationWriter.ts",
+      "why": "experience_locations.source_membership, a point's own listing, which S5 retires with the point tables (point-tables, point-state-verdict)"
+    },
+    {
+      "entry": "listing-writes",
+      "path": "backend/src/services/sync/locationWriter.ts",
+      "why": "experience_locations.source_membership, a point's own listing, which S5 retires with the point tables (point-tables, point-state-verdict)"
+    },
+    {
+      "entry": "listing-writes",
+      "path": "backend/src/db/listingWriter.db.test.ts",
+      "why": "the negative cases of the derivation: a write of source_records.source_membership that disagrees with the listings is refused, in every kind"
+    },
+    {
+      "entry": "listing-writes",
+      "path": "backend/src/db/listingsMigration.db.test.ts",
+      "why": "the spec of migration 272: it writes a former on the column as the old writer did, to show the migration restates it as a listing"
     }
   ]
 }

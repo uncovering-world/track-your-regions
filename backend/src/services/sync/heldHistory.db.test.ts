@@ -2,6 +2,7 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { writeHeldHistory } from './heldHistory.js';
 import type { HeritageReading } from './heritageWrites.js';
+import { setListed } from '../../testSupport/listings.js';
 
 /**
  * A World Heritage Site the catalogue holds as former, with no history after
@@ -36,10 +37,12 @@ beforeEach(async () => {
     [PLACE, SITE],
   );
   recordId = (await pool.query<{ id: number }>(
-    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, source_membership)
-     VALUES ($1, 1, 1, $2, 'former') RETURNING id`,
+    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id)
+     VALUES ($1, 1, 1, $2) RETURNING id`,
     [PLACE, SITE],
   )).rows[0].id;
+  // Held as former with no dates, as migration 272 leaves it: one delisting, its day not known.
+  await setListed([recordId], 'former', 'delisted');
 });
 
 afterAll(async () => {
