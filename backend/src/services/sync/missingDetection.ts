@@ -19,7 +19,6 @@ import { pool, rollbackQuietly } from '../../db/index.js';
 import { OBJECT_LOCK, placeLockOrderSql } from '../../db/locks.js';
 import { MEMBERSHIPS, membershipAdmittedSql, sourcePlacesSql } from '../../db/membership.js';
 import type { ChangeRecord } from './changeRecorder.js';
-import { placeGoneSql } from '../../db/readerPredicates.js';
 
 /**
  * The places a run is expected to see again, as `e` with the run's membership
@@ -37,7 +36,7 @@ import { placeGoneSql } from '../../db/readerPredicates.js';
  * never appear in a source listing, so measuring it against one would report
  * every clean run as having delisted the curator's own work.
  *
- * A place that is gone (`placeGoneSql`) is answered, whatever the source
+ * A place that is gone (`experiences.gone`) is answered, whatever the source
  * still says: a curator judged it lost, or its periods say it ended (Nelson's
  * Pillar). Asking every run would put it back in the review queue for good —
  * the only way out would be to answer a different question — and leaving it
@@ -52,7 +51,7 @@ const EXPECTED = `sm.source_id = $1
        AND sm.source_membership = 'present'
        AND sm.missing_since IS NULL
        AND e.is_manual = FALSE
-       AND NOT ${placeGoneSql('e')}
+       AND NOT e.gone
        AND ${membershipAdmittedSql('sm')}`;
 
 export type SourceCompleteness = 'authoritative' | 'ranked';

@@ -32,6 +32,8 @@ export interface StandingFacts {
   endedYear: number | null;
   /** Its time, where the statement gives one, for comparing with the times below. */
   endedAt: StatedTime | null;
+  /** What it is an instance of (`P31`), read for a class that says it went (`places/lifetime.ts`). */
+  classes: readonly string[];
   /** The state of use (`P5817`). */
   use: readonly string[];
   /** The state of conservation (`P5816`). */
@@ -198,6 +200,7 @@ export function standingFactsOf(claims: Record<string, CompactStatement[]>): Sta
     ended: ends.length > 0,
     endedYear: ends.map((statement) => yearOf(statement.value)).find((year) => year !== null) ?? null,
     endedAt: timesOf(ends.map((statement) => statement.value))[0] ?? null,
+    classes: itemsOf(bestStatements(claims.P31)),
     use: itemsOf(bestStatements(claims.P5817)),
     conservation: itemsOf(bestStatements(claims.P5816)),
     heritage: designations.length > 0,

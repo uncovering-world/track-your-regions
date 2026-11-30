@@ -39,6 +39,7 @@ vi.mock('./wikidataQueries.js', async (importOriginal) => ({
   fetchWikipediaEditions: editions.fetchWikipediaEditions,
 }));
 vi.mock('./museum/pipeline.js', () => ({ collectTier1Museums: vi.fn() }));
+vi.mock('./places/gone.js', () => ({ venueEnd: vi.fn() }));
 vi.mock('./museum/queries.js', () => ({ fetchEntityDetails: vi.fn(), isQid: vi.fn(), POOL_MIN_SITELINKS: 10 }));
 vi.mock('./wikidataUtils.js', () => ({
   delay: vi.fn(),

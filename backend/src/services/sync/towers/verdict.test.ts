@@ -73,7 +73,7 @@ const trees: TowerTrees = {
     skyscraper: new Set([SKYSCRAPER]),
     officeBuilding: none, towerBlock: none,
   },
-  kills: { destroyed: new Set([DESTROYED]), proposed: none, ruins: none },
+  kills: { proposed: none, ruins: none },
   noClass: {}, shared: {},
   named: {
     publicClock: new Set(Object.keys(PUBLIC_CLOCK_CLASSES)),
@@ -120,7 +120,6 @@ describe('towerVerdict', () => {
   });
 
   it.each([
-    ['the Warsaw radio mast, collapsed in 1991', [TOWER, GUYED_MAST, DESTROYED], 'destroyed or demolished'],
     ['the Tower of Hercules, a lighthouse', [ANCIENT_LIGHTHOUSE, MONUMENT, FORTIFIED_TOWER, LIGHTHOUSE], 'a lighthouse, not a tower'],
     ['the Burj Khalifa, a skyscraper', [SKYSCRAPER, LANDMARK], 'a skyscraper, not a tower'],
     ['Hagia Sophia, a mosque with minarets', [MINOR_BASILICA, MOSQUE, MUSEUM, CHURCH_BUILDING, MINARET], 'a place of worship with a tower, not a tower'],
@@ -132,6 +131,10 @@ describe('towerVerdict', () => {
     ['the Red Sands Fort, a Maunsell fort', [MAUNSELL_FORT], 'a sea fort, not a tower'],
   ])('refuses %s', (_name, classes, reason) => {
     expect(towerVerdict(at(classes), trees)).toEqual({ pass: false, reason });
+  });
+
+  it('admits the Warsaw radio mast, collapsed in 1991: a tower that went keeps its record, and its periods end (#2649)', () => {
+    expect(towerVerdict(at([TOWER, GUYED_MAST, DESTROYED]), trees)).toEqual({ pass: true, type: 'mast' });
   });
 
   it('refuses a tower with no point on Earth', () => {

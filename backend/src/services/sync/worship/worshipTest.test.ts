@@ -208,14 +208,13 @@ describe('worshipVerdict — what it admits', () => {
       .toEqual({ pass: true, type: 'church' });
   });
 
-  it('still refuses the Basilica Aemilia, destroyed with no ruin class of its own', () => {
+  it('still refuses the Basilica Aemilia, as the Roman law court it was, not for having gone', () => {
     // Q522924, in the order Wikidata states its classes: `destroyed building or
-    // structure, civil basilica, archaeological site`. Twenty-two of the
-    // twenty-five rows the first dry run refused as destroyed buildings carry
-    // no ruin class, and the destroyed reason is unchanged; the Roman law court
-    // it also is now names itself beside it. The Basilica Julia is the same row.
+    // structure, civil basilica, archaeological site`. Its destroyed class ends
+    // its periods rather than refusing it (#2649); the civil basilica is what
+    // keeps it out. The Basilica Julia is the same row.
     expect(reasonOf(worshipVerdict(facts([DESTROYED, CIVIL_BASILICA, 'Q839954']), trees)))
-      .toBe('not a place to visit: destroyed building or structure; civil basilica');
+      .toBe('not a place to visit: civil basilica');
   });
 
   it('refuses the Basilica of Maxentius: a Roman law court, not a church', () => {
@@ -259,11 +258,11 @@ describe('worshipVerdict — what it admits', () => {
 });
 
 describe('worshipVerdict — what it refuses', () => {
-  it("refuses Solomon's Temple: a destroyed building", () => {
-    // Q223644: `destroyed building or structure`, and nothing else — there is
-    // nothing left in Jerusalem to stand in front of.
+  it("refuses Solomon's Temple, which no class of worship names, not for having gone", () => {
+    // Q223644: `destroyed building or structure`, and nothing else. The
+    // destroyed class refuses nothing (#2649); no place-of-worship class does.
     expect(reasonOf(worshipVerdict(facts([DESTROYED]), trees)))
-      .toBe('not a place to visit: destroyed building or structure');
+      .toBe('no place-of-worship class');
   });
 
   it('refuses the Temple Mount as a neighbourhood, whatever else stands on it', () => {
@@ -389,7 +388,7 @@ describe('worshipVerdict — what it refuses', () => {
   it('refuses exactly these, and names each one', () => {
     expect(Object.values(WORSHIP_KILL_CLASSES)).toEqual([
       'river', 'term', 'mythical location', 'relic', 'Christian relic', 'relic associated with Jesus',
-      'destroyed building or structure', 'hill', 'mountain', 'neighborhood',
+      'hill', 'mountain', 'neighborhood',
       'ancient city', 'polis', 'tell', 'Jewish cemetery',
       'Latin Rite Catholic cemetery', 'Holy Trinity column', 'palace of the Popes',
       'civil basilica', 'auberge', 'arula (altar)',

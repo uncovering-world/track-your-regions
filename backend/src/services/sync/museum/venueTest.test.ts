@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { DISSOLVED_UNKNOWN, venueVerdict, museumRule, type VenueFacts, type VenueRule } from './venueTest.js';
+import { venueVerdict, museumRule, type VenueFacts, type VenueRule } from './venueTest.js';
 
 const MUSEUM_CLASSES = new Set(['Q33506', 'Q207694']); // museum, art museum
 // The museum classes as the run reads them, under `museum`: palazzo and historic house museum among them
 const HOUSE_RULE = museumRule(new Set([...MUSEUM_CLASSES, 'Q112132542', 'Q2087181']));
 const facts = (over: Partial<VenueFacts>): VenueFacts =>
-  ({ qid: 'Q1', classes: ['Q207694'], lat: 48.8, lon: 2.3, dissolved: null, ...over });
+  ({ qid: 'Q1', classes: ['Q207694'], lat: 48.8, lon: 2.3, ...over });
 
 describe('venueVerdict', () => {
   it('admits a museum class with its own coordinates', () => {
@@ -21,16 +21,15 @@ describe('venueVerdict', () => {
     expect((v as { reason: string }).reason).toContain('curatorial department');
   });
 
-  it('rejects a dissolved collection', () => {
-    // Frans Buffa & sons, dissolved 1951
-    const v = venueVerdict(facts({ dissolved: '1951-01-01' }), museumRule(MUSEUM_CLASSES));
-    expect(v.pass).toBe(false);
-    expect((v as { reason: string }).reason).toContain('dissolved');
-  });
-
-  it('rejects a collection dissolved on an unknown date, and says so', () => {
-    const v = venueVerdict(facts({ dissolved: DISSOLVED_UNKNOWN }), museumRule(MUSEUM_CLASSES));
-    expect(v).toEqual({ pass: false, reason: 'dissolved, date unknown (P576)' });
+  it('reads no end of the venue: Bamberg Cathedral, dissolved in 1081 by its item, is a venue', () => {
+    // Bamberg Cathedral (Q5924) states an end of existence in 1081, the fire of
+    // the earlier building; the cathedral consecrated in 1237 stands and holds
+    // the Bamberg Horseman, and was refused on that end until #2649. The facts a
+    // verdict reads carry no end at all: a museum that closed reads as its
+    // membership's closing (`places/lifetime.ts`), never as no venue.
+    const bamberg = facts({ qid: 'Q5924', lat: 49.8908, lon: 10.8823 });
+    expect(Object.keys(bamberg).sort()).toEqual(['classes', 'lat', 'lon', 'qid']);
+    expect(venueVerdict(bamberg, museumRule(MUSEUM_CLASSES))).toEqual({ pass: true });
   });
 
   it('rejects an entity with no coordinates of its own', () => {

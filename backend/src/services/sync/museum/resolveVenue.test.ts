@@ -5,27 +5,27 @@ import { museumRule, type VenueFacts } from './venueTest.js';
 const MUSEUM_CLASSES = new Set(['Q207694']); // art museum
 const world: Record<string, VenueFacts & { parents: string[] }> = {
   // Department of Paintings of the Louvre: has coordinates, is not a venue, P361 -> Louvre
-  Q3044768: { qid: 'Q3044768', classes: ['Q11681271'], lat: 48.86, lon: 2.33, dissolved: null, parents: ['Q19675'] },
-  Q19675: { qid: 'Q19675', classes: ['Q207694'], lat: 48.86, lon: 2.33, dissolved: null, parents: [] },
+  Q3044768: { qid: 'Q3044768', classes: ['Q11681271'], lat: 48.86, lon: 2.33, parents: ['Q19675'] },
+  Q19675: { qid: 'Q19675', classes: ['Q207694'], lat: 48.86, lon: 2.33, parents: [] },
   // Borghese Collection: two qualifying ancestors one hop up
-  Q683074: { qid: 'Q683074', classes: ['Q7328910'], lat: null, lon: null, dissolved: null, parents: ['Q19675', 'Q841506'] },
-  Q841506: { qid: 'Q841506', classes: ['Q207694'], lat: 41.9, lon: 12.5, dissolved: null, parents: [] },
+  Q683074: { qid: 'Q683074', classes: ['Q7328910'], lat: null, lon: null, parents: ['Q19675', 'Q841506'] },
+  Q841506: { qid: 'Q841506', classes: ['Q207694'], lat: 41.9, lon: 12.5, parents: [] },
   // a city: no qualifying ancestor anywhere
-  Q239: { qid: 'Q239', classes: ['Q515'], lat: 50.8, lon: 4.3, dissolved: null, parents: [] },
+  Q239: { qid: 'Q239', classes: ['Q515'], lat: 50.8, lon: 4.3, parents: [] },
   // Chain: entity -> skip -> skip -> venue at hop 2 (to test maxHops boundary)
-  Q900000: { qid: 'Q900000', classes: ['Q7328910'], lat: null, lon: null, dissolved: null, parents: ['Q900001'] },
-  Q900001: { qid: 'Q900001', classes: ['Q7328910'], lat: null, lon: null, dissolved: null, parents: ['Q900002'] },
-  Q900002: { qid: 'Q900002', classes: ['Q207694'], lat: 45.0, lon: 10.0, dissolved: null, parents: [] },
+  Q900000: { qid: 'Q900000', classes: ['Q7328910'], lat: null, lon: null, parents: ['Q900001'] },
+  Q900001: { qid: 'Q900001', classes: ['Q7328910'], lat: null, lon: null, parents: ['Q900002'] },
+  Q900002: { qid: 'Q900002', classes: ['Q207694'], lat: 45.0, lon: 10.0, parents: [] },
   // Sibling ancestors at different hops: start has two parents, one qualifies immediately, other only at hop 2
   // Deep branch listed first to test breadth-first, not depth-first
-  Q950000: { qid: 'Q950000', classes: ['Q7328910'], lat: null, lon: null, dissolved: null, parents: ['Q950001', 'Q950003'] },
-  Q950001: { qid: 'Q950001', classes: ['Q7328910'], lat: null, lon: null, dissolved: null, parents: ['Q950002'] },
-  Q950002: { qid: 'Q950002', classes: ['Q207694'], lat: 35.0, lon: 20.0, dissolved: null, parents: [] },
-  Q950003: { qid: 'Q950003', classes: ['Q207694'], lat: 40.0, lon: 25.0, dissolved: null, parents: [] },
+  Q950000: { qid: 'Q950000', classes: ['Q7328910'], lat: null, lon: null, parents: ['Q950001', 'Q950003'] },
+  Q950001: { qid: 'Q950001', classes: ['Q7328910'], lat: null, lon: null, parents: ['Q950002'] },
+  Q950002: { qid: 'Q950002', classes: ['Q207694'], lat: 35.0, lon: 20.0, parents: [] },
+  Q950003: { qid: 'Q950003', classes: ['Q207694'], lat: 40.0, lon: 25.0, parents: [] },
   // The Laurentian Library, part of San Lorenzo, and a fonds of the library (#2150).
-  Q573881: { qid: 'Q573881', classes: ['Q120560'], lat: 43.7749, lon: 11.2537, dissolved: null, parents: [] },
-  Q856419: { qid: 'Q856419', classes: ['Q7075'], lat: 43.7746, lon: 11.2539, dissolved: null, parents: ['Q573881'] },
-  Q960000: { qid: 'Q960000', classes: ['Q7328910'], lat: null, lon: null, dissolved: null, parents: ['Q856419'] },
+  Q573881: { qid: 'Q573881', classes: ['Q120560'], lat: 43.7749, lon: 11.2537, parents: [] },
+  Q856419: { qid: 'Q856419', classes: ['Q7075'], lat: 43.7746, lon: 11.2539, parents: ['Q573881'] },
+  Q960000: { qid: 'Q960000', classes: ['Q7328910'], lat: null, lon: null, parents: ['Q856419'] },
 };
 const facts = (q: string) => world[q];
 const parents = (q: string) => world[q]?.parents ?? [];
@@ -90,9 +90,9 @@ describe('resolveVenue — a museum network stands for the house at its coordina
   const PLAZA_CARSO = 'Q5970021';
   const TATE = 'Q430682';
   const networks: Record<string, VenueFacts & { parents: string[] }> = {
-    [SOUMAYA]: { qid: SOUMAYA, classes: ['Q88667167'], lat: 19.4406, lon: -99.2047, dissolved: null, housesApart: true, parents: [] },
-    [PLAZA_CARSO]: { qid: PLAZA_CARSO, classes: ['Q207694'], lat: 19.4406, lon: -99.2048, dissolved: null, parents: [SOUMAYA] },
-    [TATE]: { qid: TATE, classes: ['Q88667167'], lat: 51.4911, lon: -0.1278, dissolved: null, housesApart: true, parents: [] },
+    [SOUMAYA]: { qid: SOUMAYA, classes: ['Q88667167'], lat: 19.4406, lon: -99.2047, housesApart: true, parents: [] },
+    [PLAZA_CARSO]: { qid: PLAZA_CARSO, classes: ['Q207694'], lat: 19.4406, lon: -99.2048, parents: [SOUMAYA] },
+    [TATE]: { qid: TATE, classes: ['Q88667167'], lat: 51.4911, lon: -0.1278, housesApart: true, parents: [] },
   };
   const factsOf = (q: string) => networks[q];
   const parentsOf = (q: string) => networks[q]?.parents ?? [];

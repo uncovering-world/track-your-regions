@@ -22,7 +22,8 @@
  * distance are what say which of the two a row is.
  */
 
-import { experienceOfferedToReaderSql, hideLostSql, offeredLocationSql } from '../../../db/readerPredicates.js';
+import { placeOfferedSql } from '../../../db/membership.js';
+import { hideLostSql, offeredLocationSql } from '../../../db/readerPredicates.js';
 import { answeringPlaceSql } from '../../../db/placePoints.js';
 import { count, text } from './assertion.js';
 import type { AssertionRow, CatalogueAssertion } from './assertion.js';
@@ -130,7 +131,7 @@ const heldByNoRegion: CatalogueAssertion = {
           FROM experiences e
           LEFT JOIN LATERAL (${nearestLeavesSql}) near ON true
          WHERE ${hideLostSql()}
-           AND ${experienceOfferedToReaderSql()}
+           AND ${placeOfferedSql()}
            AND NOT EXISTS (SELECT 1 FROM experience_regions er
                             WHERE er.experience_id = e.id)
          ORDER BY near.nearest_metres NULLS LAST, e.name`,

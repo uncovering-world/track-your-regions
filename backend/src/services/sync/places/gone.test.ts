@@ -1,13 +1,19 @@
+
+
 /**
- * #2259: a place Wikidata says is gone is refused, read from its own
- * statements, on the places the rule was measured on (development subset,
+ * #2259, #2649: how each kind reads that a place ended, from its own
+ * statements, on the places the rules were measured on (development subset,
  * 2026-11-02): what each item states of its end, its state of use, its state
- * of conservation and its heritage designation.
+ * of conservation and its heritage designation. A place that stood and went
+ * is never refused: its periods end. Only a place never built is refused.
  */
 
 import { describe, it, expect } from 'vitest';
 import type { SparqlBinding } from '../wikidataUtils.js';
-import { fetchStandingFacts, goneReason, refuseGone, removedWorkReason, type StandingFacts } from './gone.js';
+import {
+  buildingEnd, fetchStandingFacts, neverBuiltReason, refuseNeverBuilt, siteEnd, structureEnd, venueEnd, workEnd,
+  type EndFacts, type EndRule, type StandingFacts,
+} from './gone.js';
 
 const DEMOLISHED = 'Q56556915';
 const PERMANENTLY_CLOSED = 'Q104664889';
@@ -18,50 +24,118 @@ const RUINOUS = 'Q56557159';
 const PRESERVED = 'Q56557591';
 const PROPOSED = 'Q811683';
 
-const facts = (over: Partial<StandingFacts>): StandingFacts => ({
-  ended: false, endedYear: null, endedAt: null, use: [], conservation: [], heritage: false,
-  designatedSince: [], inceptions: [], placedSince: [], events: [], dated: [], datedEvents: [], ...over,
+const facts = (over: Partial<EndFacts>): EndFacts => ({
+  ended: false, endedYear: null, endedAt: null, use: [], conservation: [], heritage: false, classes: [],
+  designatedSince: [], inceptions: [], placedSince: [], events: [], dated: [], datedEvents: [],
+  destroyedClass: false, lostClass: false, ...over,
 });
+const RULES: readonly [string, EndRule][] = [
+  ['structureEnd', structureEnd], ['buildingEnd', buildingEnd], ['siteEnd', siteEnd], ['workEnd', workEnd], ['venueEnd', venueEnd],
+];
 
-describe('goneReason', () => {
-  it('refuses the four places a world bar would admit for the disaster their articles tell of', () => {
-    // The Francis Scott Key Bridge: ended 2024-03-26, temporarily closed, no designation.
-    expect(goneReason(facts({ ended: true, endedYear: 2024, use: [TEMPORARILY_CLOSED] })))
-      .toBe('gone: Wikidata ends its existence in 2024, its state of use says temporarily closed, and nothing says it stands');
-    // The St. Francis Dam: its state of use says demolished or destroyed.
-    expect(goneReason(facts({ use: [DEMOLISHED] }))).toBe("gone: Wikidata's state of use says demolished or destroyed");
-    // The Teton Dam: out of service, and ruinous.
-    expect(goneReason(facts({ use: [OUT_OF_SERVICE], conservation: [RUINOUS] })))
-      .toBe("gone: Wikidata's state of use says out of service, and its state of conservation ruinous");
-    // The reason names the state that refused it, whatever the item states first.
-    expect(goneReason(facts({ use: [TEMPORARILY_CLOSED, OUT_OF_SERVICE], conservation: [RUINOUS] })))
-      .toBe("gone: Wikidata's state of use says out of service, and its state of conservation ruinous");
-    // Old St. Peter's Basilica: ended 1505, permanently closed, demolished, no designation.
-    expect(goneReason(facts({ ended: true, endedYear: 1505, use: [PERMANENTLY_CLOSED], conservation: [DEMOLISHED] })))
-      .toMatch(/^gone: Wikidata ends its existence in 1505, its state of use says permanently closed/);
+describe('every kind\'s end rule', () => {
+  it('ends what every kind reads as gone, with no word for how where the item gives none', () => {
+    for (const [, rule] of RULES) {
+      // The St. Francis Dam: its state of use says demolished or destroyed.
+      expect(rule(facts({ use: [DEMOLISHED] }))).toEqual({ ending: null, asked: false });
+      // The Teton Dam: out of service, and ruinous.
+      expect(rule(facts({ use: [OUT_OF_SERVICE], conservation: [RUINOUS] }))).toEqual({ ending: null, asked: false });
+    }
   });
 
-  it('keeps a place rebuilt or a ruin worth seeing: the Frauenkirche, the Parthenon', () => {
-    // The Frauenkirche in Dresden: preserved, designated; no end of its own.
-    expect(goneReason(facts({ conservation: [PRESERVED], heritage: true }))).toBeNull();
-    // The Parthenon: open to the public, designated.
-    expect(goneReason(facts({ use: [OPEN_TO_THE_PUBLIC], heritage: true }))).toBeNull();
+  it('keeps standing a place rebuilt or a ruin worth seeing: the Frauenkirche, the Parthenon', () => {
+    for (const [, rule] of RULES) {
+      // The Frauenkirche in Dresden: preserved, designated; no end of its own.
+      expect(rule(facts({ conservation: [PRESERVED], heritage: true }))).toBeNull();
+      // The Parthenon: open to the public, designated.
+      expect(rule(facts({ use: [OPEN_TO_THE_PUBLIC], heritage: true }))).toBeNull();
+    }
+  });
+
+  it('reads no end where the item states none', () => {
+    for (const [, rule] of RULES) expect(rule(facts({ use: [TEMPORARILY_CLOSED] }))).toBeNull();
+  });
+});
+
+describe('structureEnd', () => {
+  it('ends a structure on its end statement: the Francis Scott Key Bridge, with no word for how', () => {
+    expect(structureEnd(facts({ ended: true, endedYear: 2024, use: [TEMPORARILY_CLOSED] }))).toEqual({ ending: null, asked: false });
+  });
+
+  it('says destroyed where a destroyed class says so', () => {
+    expect(structureEnd(facts({ destroyedClass: true }))).toEqual({ ending: 'destroyed', asked: false });
+  });
+});
+
+describe('buildingEnd', () => {
+  it('ends a building whose state of use closed it with its end: Old St. Peter\'s Basilica, 1505', () => {
+    expect(buildingEnd(facts({ ended: true, endedYear: 1505, use: [PERMANENTLY_CLOSED], conservation: [DEMOLISHED] })))
+      .toEqual({ ending: null, asked: false });
   });
 
   it('never reads an end of existence alone as gone: the end of what a building housed is not the end of the building', () => {
     // Hagia Sophia: ended as a church, preserved, designated.
-    expect(goneReason(facts({ ended: true, conservation: [PRESERVED], heritage: true }))).toBeNull();
+    expect(buildingEnd(facts({ ended: true, conservation: [PRESERVED], heritage: true }))).toBeNull();
     // The Registan and Coventry's bombed cathedral: ended, designated, no state of use.
-    expect(goneReason(facts({ ended: true, heritage: true }))).toBeNull();
+    expect(buildingEnd(facts({ ended: true, heritage: true }))).toBeNull();
     // Fountains Abbey: dissolved, closed as a monastery, a demolished structure — and a designated ruin a visitor walks.
-    expect(goneReason(facts({ ended: true, use: [PERMANENTLY_CLOSED], conservation: [DEMOLISHED], heritage: true }))).toBeNull();
-    // St Michael's Golden-Domed Monastery: ended and demolished, rebuilt since; no state of use agrees that it closed.
-    expect(goneReason(facts({ ended: true, conservation: [DEMOLISHED] }))).toBeNull();
+    expect(buildingEnd(facts({ ended: true, use: [PERMANENTLY_CLOSED], conservation: [DEMOLISHED], heritage: true }))).toBeNull();
   });
 
-  it('refuses a place never built, whatever else it states', () => {
-    expect(goneReason(facts({ use: [PROPOSED], heritage: true }))).toBe("never built: Wikidata's state of use says proposed building or structure");
+  it('asks an end statement with nothing either way: St. Nicholas Church, Hamburg', () => {
+    expect(buildingEnd(facts({ ended: true, endedYear: 1943 }))).toEqual({ ending: null, asked: true });
   });
+
+  it('ends a destroyed building unless the item calls it a ruin: the Babri Masjid, a destroyed mosque', () => {
+    expect(buildingEnd(facts({ destroyedClass: true }))).toEqual({ ending: 'destroyed', asked: false });
+  });
+});
+
+describe('venueEnd', () => {
+  const P3999_ON = (year: number): EndFacts['dated'][number] => ({
+    property: 'P3999', statement: 'Q9000001$aa01', julian: false, circa: false, time: { year, month: 0, day: 0, precision: 9 },
+  });
+
+  it('reads a museum\'s own end as its closing, never the building\'s: the Rodin Gallery, 2016', () => {
+    expect(venueEnd(facts({ house: true, ended: true, endedYear: 2016 }))).toBeNull();
+    expect(venueEnd(facts({ house: true, dated: [P3999_ON(2016)] }))).toBeNull();
+    // The same item read as a building would be asked.
+    expect(venueEnd(facts({ ended: true, endedYear: 2016 }))).toEqual({ ending: null, asked: true });
+  });
+
+  it('still ends a museum whose building went, by what says so', () => {
+    expect(venueEnd(facts({ house: true, ended: true, destroyedClass: true }))).toEqual({ ending: 'destroyed', asked: false });
+    expect(venueEnd(facts({ house: true, use: [DEMOLISHED] }))).toEqual({ ending: null, asked: false });
+  });
+
+  it('reads a venue of another kind as a building: the Berlin Palace ends, Bamberg Cathedral stands', () => {
+    expect(venueEnd(facts({ ended: true, endedYear: 1950, destroyedClass: true }))).toEqual({ ending: 'destroyed', asked: false });
+    expect(venueEnd(facts({ ended: true, endedYear: 1081, heritage: true }))).toBeNull();
+  });
+});
+
+describe('siteEnd', () => {
+  it('reads no end statement of a site as gone, since a site is visited as the ruin its end left', () => {
+    expect(siteEnd(facts({ ended: true, endedYear: 79 }))).toBeNull();
+    expect(siteEnd(facts({ destroyedClass: true }))).toEqual({ ending: 'destroyed', asked: false });
+  });
+});
+
+describe('neverBuiltReason', () => {
+  it('refuses a place never built, whatever else it states', () => {
+    expect(neverBuiltReason(facts({ use: [PROPOSED], heritage: true }))).toBe("never built: Wikidata's state of use says proposed building or structure");
+  });
+
+  it('never refuses a place that stood and went: its periods end instead', () => {
+    expect(neverBuiltReason(facts({ use: [DEMOLISHED] }))).toBeNull();
+    expect(neverBuiltReason(facts({ ended: true, endedYear: 2024, use: [TEMPORARILY_CLOSED] }))).toBeNull();
+  });
+});
+
+/** The facts as the service reads them, before a kind's rule adds what a class says. */
+const standing = (over: Partial<StandingFacts>): StandingFacts => ({
+  ended: false, endedYear: null, endedAt: null, use: [], conservation: [], heritage: false, classes: [],
+  designatedSince: [], inceptions: [], placedSince: [], events: [], dated: [], datedEvents: [], ...over,
 });
 
 describe('fetchStandingFacts on the live service', () => {
@@ -72,10 +146,10 @@ describe('fetchStandingFacts on the live service', () => {
       { e: e('Q10288'), use: e(OPEN_TO_THE_PUBLIC), herit: e('Q29048715') },
     ] as SparqlBinding[];
     const answer = await fetchStandingFacts(() => Promise.resolve(rows), ['Q5482413', 'Q10288']);
-    expect(answer.get('Q5482413')).toEqual(facts({
+    expect(answer.get('Q5482413')).toEqual(standing({
       ended: true, endedYear: 2024, endedAt: { year: 2024, month: 3, day: 26, precision: 9 }, use: [TEMPORARILY_CLOSED],
     }));
-    expect(answer.get('Q10288')).toEqual(facts({ use: [OPEN_TO_THE_PUBLIC], heritage: true, designatedSince: [null] }));
+    expect(answer.get('Q10288')).toEqual(standing({ use: [OPEN_TO_THE_PUBLIC], heritage: true, designatedSince: [null] }));
   });
 
   it('reads the year of an end the service writes with its sign', async () => {
@@ -102,11 +176,11 @@ describe('fetchStandingFacts on the live service', () => {
     ] as SparqlBinding[];
     const answer = await fetchStandingFacts(() => Promise.resolve(rows), ['Q2564552', 'Q15272827']);
     const y2010 = { year: 2010, month: 1, day: 1, precision: 9 };
-    expect(answer.get('Q2564552')).toEqual(facts({
+    expect(answer.get('Q2564552')).toEqual(standing({
       ended: true, endedYear: 2010, endedAt: y2010,
       inceptions: [{ year: 1998, month: 1, day: 1, precision: 9 }, y2010], placedSince: [y2010],
     }));
-    expect(answer.get('Q15272827')).toEqual(facts({
+    expect(answer.get('Q15272827')).toEqual(standing({
       heritage: true, designatedSince: [{ year: 1997, month: 5, day: 16, precision: 11 }], events: ['Q331483'],
     }));
   });
@@ -188,33 +262,40 @@ describe('the dated events of a destruction or a rebuilding on the live service 
       { ...dated('Q738971', 'Q1370468', 'Q738971-73ed2d85', 'P582', '2021-09-01T00:00:00Z', '10'), eventPart: e('Q3125745') },
     ] as SparqlBinding[];
     const answer = await fetchStandingFacts(() => Promise.resolve(rows), ['Q738971']);
-    expect(answer.get('Q738971')).toEqual(facts({}));
+    expect(answer.get('Q738971')).toEqual(standing({}));
   });
 });
 
-describe('a work a dated or undated event says was destroyed', () => {
-  it('reads a building implosion as a destruction, as a demolition is', () => {
+describe('workEnd: a work a dated or undated event says was destroyed', () => {
+  it('reads a building implosion as a destruction, as a demolition is, and any other end as a removal', () => {
     const blownUp = { ended: true, endedYear: 1931, endedAt: { year: 1931, month: 12, day: 5, precision: 11 } };
-    expect(removedWorkReason(facts({ ...blownUp, events: ['Q1650581'] }))).toBe('destroyed in 1931');
-    expect(removedWorkReason(facts({ ...blownUp, events: ['Q678146'] }))).toBe('removed in 1931');
+    expect(workEnd(facts({ ...blownUp, events: ['Q1650581'] }))).toEqual({ ending: 'destroyed', asked: false });
+    expect(workEnd(facts({ ...blownUp, events: ['Q678146'] }))).toEqual({ ending: 'removed', asked: false });
+  });
+
+  it('ends a lost work, and a destroyed one whose remains are not what a traveller sees', () => {
+    expect(workEnd(facts({ lostClass: true }))).toEqual({ ending: null, asked: false });
+    expect(workEnd(facts({ destroyedClass: true }))).toEqual({ ending: 'destroyed', asked: false });
+    expect(workEnd(facts({ destroyedClass: true, heritage: true }))).toBeNull();
   });
 });
 
-describe('refuseGone', () => {
-  it('moves a gone place from the run\'s items to its refusals, with the reason and its type', async () => {
+describe('refuseNeverBuilt', () => {
+  it('moves a place never built from the run\'s items to its refusals, and leaves a gone one to its periods', async () => {
     const e = (qid: string) => ({ type: 'uri', value: `http://www.wikidata.org/entity/${qid}` });
-    const rows = [{ e: e('Q381648'), use: e(DEMOLISHED) }] as SparqlBinding[];
+    const rows = [{ e: e('Q1'), use: e(PROPOSED) }, { e: e('Q381648'), use: e(DEMOLISHED) }] as SparqlBinding[];
     const items = [
+      { qid: 'Q1', label: 'A proposed tower', type: 'tower' },
       { qid: 'Q381648', label: 'St. Francis Dam', type: 'dam' },
       { qid: 'Q204871', label: 'Charles Bridge', type: 'bridge' },
     ];
-    const filtered = [{ externalId: 'Q3907993', name: 'Polcevera Viaduct', reason: 'destroyed or demolished' }];
-    const refused = await refuseGone(items, filtered, () => Promise.resolve(rows),
+    const filtered = [{ externalId: 'Q3907993', name: 'Polcevera Viaduct', reason: 'out of the kind' }];
+    const refused = await refuseNeverBuilt(items, filtered, () => Promise.resolve(rows),
       { id: (i) => i.qid, name: (i) => i.label, type: (i) => i.type }, '[Bridges]');
     expect(refused).toBe(1);
-    expect(items.map((i) => i.qid)).toEqual(['Q204871']);
+    expect(items.map((i) => i.qid)).toEqual(['Q381648', 'Q204871']);
     expect(filtered).toContainEqual({
-      externalId: 'Q381648', name: 'St. Francis Dam', reason: "gone: Wikidata's state of use says demolished or destroyed", type: 'dam',
+      externalId: 'Q1', name: 'A proposed tower', reason: "never built: Wikidata's state of use says proposed building or structure", type: 'tower',
     });
   });
 });

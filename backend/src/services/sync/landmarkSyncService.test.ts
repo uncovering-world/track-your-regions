@@ -58,7 +58,7 @@ const history = vi.hoisted(() => ({ memory: { bars: null, readers: new Map(), gu
 vi.mock('./places/worldMemory.js', () => ({ worldHistory: vi.fn(async () => history) }));
 vi.mock('./places/surroundingsPool.js', () => ({ readSurroundingsPool: vi.fn(async () => ({ rows: new Map(), around: new Map(), seconds: 0 })) }));
 // Whether a place still stands is its own module's (`places/gone.test.ts`, #2259); here nothing is gone.
-vi.mock('./places/gone.js', () => ({ refuseGone: vi.fn(async () => 0), goneWorkReason: vi.fn(() => null), goneReason: vi.fn(() => null) }));
+vi.mock('./places/gone.js', () => ({ refuseNeverBuilt: vi.fn(async () => 0), workEnd: vi.fn(() => null), structureEnd: vi.fn(() => null) }));
 // Whom or what a place commemorates is its own module's (`places/commemorates.test.ts`, #2144); here it names nobody.
 const readCommemorates = vi.hoisted(() => vi.fn(async () => new Map()));
 vi.mock('./places/commemorates.js', () => ({ readCommemorates, commemorationWiki: vi.fn(async () => ({})) }));
@@ -273,11 +273,11 @@ describe('public art in the place pass', () => {
     expect(mockedCollect.mock.calls[0][5]).toEqual({ streetArt: STREET_ART_READ, monuments: null });
     expect(fetched.fetchedCount).toBe(5);
     expect(fetched.filtered).toEqual([refusal]);
-    // And what it admits is asked whether it still stands, through the gather's door (#2259).
-    const { goneWorkReason, refuseGone } = await import('./places/gone.js');
-    expect((vi.mocked(refuseGone).mock.calls[0][0] as WikidataLandmark[]).map((i) => i.qid)).toEqual(['Q337179']);
-    // Read as works are: an end of existence is a removal unless the item says it stands again (#2280).
-    expect(vi.mocked(refuseGone).mock.calls[0][5]).toBe(goneWorkReason);
+    // And what it admits is asked whether it was ever built, through the gather's door (#2259); a work
+    // that stood and went is not refused, its periods end, read as works are (#2280, #2649).
+    const { refuseNeverBuilt, workEnd } = await import('./places/gone.js');
+    expect((vi.mocked(refuseNeverBuilt).mock.calls[0][0] as WikidataLandmark[]).map((i) => i.qid)).toEqual(['Q337179']);
+    expect(config.lifetimeReading).toEqual({ end: workEnd });
     expect(fetched.items.map((i) => i.qid)).toEqual(['Q337179']);
   });
 

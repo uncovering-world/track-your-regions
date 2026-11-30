@@ -45,9 +45,29 @@
 export const DATE_SPANS = ['decade', 'century', 'millennium'] as const;
 export type DateSpan = (typeof DATE_SPANS)[number];
 
-/** How a place stopped standing, where its source says. */
-export const PLACE_ENDINGS = ['destroyed', 'demolished', 'removed', 'collapsed'] as const;
+/**
+ * How a place stopped standing, where its source says, and `closed` for a
+ * membership whose own standing ended while the place stands: the Rodin Gallery
+ * in Seoul closed as a museum on 31 August 2016.
+ */
+export const PLACE_ENDINGS = ['destroyed', 'demolished', 'removed', 'collapsed', 'closed'] as const;
 export type PlaceEnding = (typeof PLACE_ENDINGS)[number];
+
+/** The ending a membership's own standing period ends with: what ended is the museum, not the building. */
+export const MEMBERSHIP_ENDING: PlaceEnding = 'closed';
+
+/**
+ * Each ending as a mark and a choice print it: "Destroyed in 1966", "Closed on
+ * 3 March 2024". One word for one thing on every screen, the curator's choice
+ * of how a place ended among them; an end the source does not tell has no word.
+ */
+export const ENDING_WORDS = {
+  destroyed: 'Destroyed',
+  demolished: 'Demolished',
+  removed: 'Removed',
+  collapsed: 'Collapsed',
+  closed: 'Closed',
+} as const satisfies Record<PlaceEnding, string>;
 
 /**
  * The earliest year a place may begin. The Cave of Altamira's paintings are

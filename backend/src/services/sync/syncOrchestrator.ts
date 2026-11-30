@@ -40,7 +40,7 @@ import type { SyncProgress, RunVerdict, ErrorDetail, SyncRunOptions } from './ty
 import { runningSyncs, isTerminalSyncStatus } from './types.js';
 import { passOf } from './passes.js';
 import { refreshRobotsForRun } from '../robots/robotsSignals.js';
-import type { RecordPeriods } from '../../db/placePeriodsWriter.js';
+import type { LifetimeView } from './lifetimeWrites.js';
 import { readLifetimes } from './places/lifetime.js';
 import { wikidataRunDoor } from './subset/runDoor.js';
 import { SPARQL_WAIT_BUDGET_MS, WaitBudget, wikidataDoor } from './wikidataUtils.js';
@@ -95,7 +95,7 @@ function initSyncProgress(dryRun: boolean): SyncProgress {
  * door that does not answer leaves every record's view as it stands: the run
  * goes on, as for any answer Wikidata did not give.
  */
-async function runLifetimes<T>(config: SyncServiceConfig<T>, items: T[], progress: SyncProgress): Promise<ReadonlyMap<string, RecordPeriods>> {
+async function runLifetimes<T>(config: SyncServiceConfig<T>, items: T[], progress: SyncProgress): Promise<ReadonlyMap<string, LifetimeView>> {
   const { lifetimeItem } = config;
   if (!lifetimeItem) return new Map();
   const asked = items.flatMap((item) => {
@@ -104,14 +104,14 @@ async function runLifetimes<T>(config: SyncServiceConfig<T>, items: T[], progres
   });
   // An item the source read and found no one item for has an empty view, so
   // the dates its source wrote before are taken off through the gate.
-  const empty = items.filter((item) => lifetimeItem(item) === null).map((item) => [config.getItemId(item), {}] as const);
+  const empty = items.filter((item) => lifetimeItem(item) === null).map((item) => [config.getItemId(item), { place: {} }] as const);
   try {
     progress.statusMessage = 'Reading when each place began and ended...';
     const sparql = await wikidataRunDoor(config.sourceId, progress, () => {
       const door = wikidataDoor(progress, new WaitBudget(SPARQL_WAIT_BUDGET_MS), config.logPrefix);
       return (query) => door(query);
     });
-    return new Map([...empty, ...await readLifetimes(sparql, asked, config.lifetimeGone)]);
+    return new Map([...empty, ...await readLifetimes(sparql, asked, config.lifetimeReading)]);
   } catch (error) {
     console.error('%s Could not read the places\' lifetimes; their records keep what they hold:', config.logPrefix, error);
     return new Map();

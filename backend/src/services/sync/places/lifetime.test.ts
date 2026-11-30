@@ -20,7 +20,7 @@ vi.mock('../subset/entities.js', () => ({
 }));
 
 import { subsetStandingFacts } from '../subset/standing.js';
-import { goneReason, goneWorkReason } from './gone.js';
+import { structureEnd, venueEnd, workEnd, type EndReading, type EndRule } from './gone.js';
 import { lifetimeOf, readLifetimes } from './lifetime.js';
 
 const JULIAN = 'http://www.wikidata.org/entity/Q1985786';
@@ -122,6 +122,14 @@ const STATEMENTS: Record<string, Record<string, unknown>> = {
   Q9719018: {"P571": [{"id": "Q9719018$aa47", "value": {"time": "+1900-00-00T00:00:00Z", "precision": 9}}], "P576": [{"id": "Q9719018$aa48", "value": {"time": "+1940-00-00T00:00:00Z", "precision": 9}}], "P793": [{"id": "Q9719018$aa49", "value": "Q17781833", "qualifiers": {"P585": [{"time": "+1945-03-02T00:00:00Z", "precision": 11}]}}, {"id": "Q9719018$aa50", "value": "Q1370468", "qualifiers": {"P585": [{"time": "+1960-00-00T00:00:00Z", "precision": 9}]}}]},
   // Not an item: the Tomb of the Unknown Soldier's 11 November 1920, stated to ten thousand years.
   Q9719003: {"P571": [{"id": "Q9719003$aa04", "value": {"time": "+1920-11-11T00:00:00Z", "precision": 5}}]},
+  // Rodin Gallery
+  Q7356779: {"P31": [{"id": "Q7356779$A9694F97-708C-4612-A1E8-918AF46D7ACA", "value": "Q207694"}], "P571": [{"id": "Q7356779$07185F87-E1F6-49D9-9CDF-4299962C25BF", "value": {"time": "+1999-00-00T00:00:00Z", "precision": 9}}], "P1619": [{"id": "Q7356779$60B88816-09FC-45C3-88D9-636C39B4FF12", "value": {"time": "+1999-05-14T00:00:00Z", "precision": 11}}], "P576": [{"id": "Q7356779$e97c4d42-4ba6-55b8-e064-d84a0b368d45", "value": {"time": "+2016-08-31T00:00:00Z", "precision": 11}}]},
+  // Bamberg Cathedral
+  Q5924: {"P31": [{"id": "q5924$C7F89ABC-E92F-4010-BF38-70BAF28C5AC3", "value": "Q56242215"}], "P571": [{"id": "Q5924$05F27A30-97BE-4B61-86E6-217C05420F37", "value": {"time": "+1004-00-00T00:00:00Z", "precision": 9, "calendarmodel": "http://www.wikidata.org/entity/Q1985786"}}], "P576": [{"id": "Q5924$DD70CCD3-600D-4CC7-B871-5018992D0D40", "value": {"time": "+1081-00-00T00:00:00Z", "precision": 9}}], "P1435": [{"id": "Q5924$B74D3BC0-F051-4142-8BD1-18874D16C60F", "value": "Q17297633"}]},
+  // World Trade Center
+  Q11235: {"P31": [{"id": "Q11235$26a20f86-4cb8-2aa9-97ee-936dca01841d", "value": "Q1497364"}, {"id": "Q11235$ca6d93d1-4d16-fd0e-2ebc-5126e6a6f200", "value": "Q19860854"}], "P571": [{"id": "Q11235$e44b06e4-40b9-1458-2beb-32eee7263087", "value": {"time": "+1966-08-25T00:00:00Z", "precision": 11}}], "P576": [{"id": "Q11235$d167935a-4740-15cc-2ed6-45eb05de48e0", "value": {"time": "+2001-09-11T00:00:00Z", "precision": 11}}], "P5816": [{"id": "Q11235$108FDE20-3662-49AC-9F31-A5895FCA06BF", "value": "Q56556915"}], "P793": [{"id": "Q11235$535f0ec1-401e-c946-0324-f7fdcc4d1e4c", "value": "Q1068633", "qualifiers": {"P585": [{"time": "+1966-08-25T00:00:00Z", "precision": 11}]}}, {"id": "Q11235$4131942a-4969-a275-8ce5-407deada6439", "value": "Q385378", "qualifiers": {"P580": [{"time": "+1968-08-01T00:00:00Z", "precision": 10}], "P582": [{"time": "+1987-05-01T00:00:00Z", "precision": 10}]}}, {"id": "Q11235$cb793761-4f1c-2240-caba-81d16e2ae86f", "value": "Q15051339", "qualifiers": {"P585": [{"time": "+1973-04-04T00:00:00Z", "precision": 11}]}}, {"id": "Q11235$3e15d173-4bb5-e296-57a2-e4775bd7b4ab", "value": "Q2223653", "qualifiers": {"P585": [{"time": "+1993-02-26T00:00:00Z", "precision": 11}]}}, {"id": "Q11235$cd081e00-404e-f96b-0470-59d35ee86736", "value": "Q2223653", "qualifiers": {"P585": [{"time": "+2001-09-11T00:00:00Z", "precision": 11}]}}, {"id": "Q11235$83edf30f-44e6-9309-7b51-d065ebf02bd0", "value": "Q331483", "qualifiers": {"P580": [{"time": "+2001-09-11T00:00:00Z", "precision": 11}], "P582": [{"time": "+2002-05-31T00:00:00Z", "precision": 11}]}}]},
+  // Berlin Palace
+  Q170119: {"P31": [{"id": "Q170119$CACE2AF5-27E1-450F-BA6C-C4286538C2B6", "value": "Q15848826"}, {"id": "Q170119$ebaf3b65-4268-d4e8-c056-118bd6a0fa99", "value": "Q751876"}, {"id": "Q170119$F2D8CD10-3187-40A8-86B6-4737210D3CE6", "value": "Q2519340"}, {"id": "Q170119$8bf79aa0-41c5-2581-f43e-6bd2b11d9287", "value": "Q19860854"}], "P571": [{"id": "Q170119$ED74BF08-D3CA-4691-9362-D9EBE2B7561B", "value": {"time": "+1451-00-00T00:00:00Z", "precision": 9, "calendarmodel": "http://www.wikidata.org/entity/Q1985786"}}], "P576": [{"id": "Q170119$7e9f6e2a-4153-e2b1-9985-12baf3eb3e05", "value": {"time": "+1950-00-00T00:00:00Z", "precision": 9}}], "P5816": [{"id": "Q170119$F774694C-9B8A-4883-B926-F6E4EB83E21D", "value": "Q56556915"}], "P793": [{"id": "Q170119$16847f02-4120-1906-fd6d-ab6edd75d653", "value": "Q27136782", "qualifiers": {"P585": [{"time": "+1443-00-00T00:00:00Z", "precision": 9}]}}, {"id": "Q170119$dbbaa17e-4950-0871-61c7-767f02bbbf44", "value": "Q18752057", "qualifiers": {"P585": [{"time": "+1443-07-31T00:00:00Z", "precision": 11}]}}, {"id": "Q170119$181f4a37-430c-38cb-94c4-040e4b4a2c1b", "value": "Q821839", "qualifiers": {"P580": [{"time": "+1440-00-00T00:00:00Z", "precision": 9}]}}, {"id": "Q170119$1e7365bf-464c-64c5-c4ac-81fedf29528d", "value": "Q385378", "qualifiers": {"P580": [{"time": "+1443-00-00T00:00:00Z", "precision": 9}], "P582": [{"time": "+1451-00-00T00:00:00Z", "precision": 9}]}}, {"id": "Q170119$b5611b52-4b11-3a06-1cba-b8efb332bc49", "value": "Q19841649", "qualifiers": {"P518": ["Q50333422"], "P585": [{"time": "+1465-00-00T00:00:00Z", "precision": 9}]}}, {"id": "Q170119$ebcdf430-4c55-8fee-0d6c-e75bba44eb13", "value": "Q2238935", "qualifiers": {"P585": [{"time": "+1537-00-00T00:00:00Z", "precision": 9}]}}, {"id": "Q170119$e66a0415-4d2e-a8b2-5686-2d4518401ab2", "value": "Q3875186", "qualifiers": {"P585": [{"time": "+1600-00-00T00:00:00Z", "precision": 7}]}}, {"id": "Q170119$c419c287-4fea-ed3f-dc73-66101e0f87a7", "value": "Q19841649", "qualifiers": {"P518": ["Q1125776", "Q1622859"], "P585": [{"time": "+1600-00-00T00:00:00Z", "precision": 7}]}}, {"id": "Q170119$51dedd77-4729-4d92-8163-c0144bbe6437", "value": "Q2144402"}, {"id": "Q170119$bd3d700d-4e99-1001-5912-5e2ae25231d5", "value": "Q106334491", "qualifiers": {"P585": [{"time": "+1800-00-00T00:00:00Z", "precision": 7}]}}, {"id": "Q170119$c6e0e940-42c5-a09b-1d43-6a27028e5ec6", "value": "Q3875186", "qualifiers": {"P585": [{"time": "+1800-00-00T00:00:00Z", "precision": 7}]}}, {"id": "Q170119$4ab9b91d-45e7-6275-e315-2784f1d74451", "value": "Q19841649", "qualifiers": {"P518": ["Q12518"], "P585": [{"time": "+1800-00-00T00:00:00Z", "precision": 7}]}}, {"id": "Q170119$ecd06459-476a-d2ad-05cd-1097bec0f628", "value": "Q19841649", "qualifiers": {"P518": ["Q12493"], "P580": [{"time": "+1845-00-00T00:00:00Z", "precision": 9}], "P582": [{"time": "+1853-00-00T00:00:00Z", "precision": 9}]}}, {"id": "Q170119$5ddf0c6f-4e5b-2304-095c-a20766274d53", "value": "Q19841649", "qualifiers": {"P518": ["Q641406"], "P580": [{"time": "+1844-00-00T00:00:00Z", "precision": 9}], "P582": [{"time": "+1846-00-00T00:00:00Z", "precision": 9}]}}]},
 };
 
 beforeEach(() => {
@@ -131,13 +139,22 @@ beforeEach(() => {
 
 const TODAY = { year: 2026, month: 11, day: 16 };
 
-/** Each item's periods as the run would report them: a place kind's gone rule, or a works kind's. */
-async function lifetimes(qids: string[], works = false) {
+/** How a rule reads an end it settles: how the place ended, never asked. */
+const gone = (ending: EndReading['ending']): EndReading => ({ ending, asked: false });
+
+/**
+ * Each item's periods as the run would write them on a new place, read with
+ * no end rule (the dates alone) or with a kind's. An end the rule cannot settle is asked
+ * (`buildingEnd`), never on the rules these read with.
+ */
+async function lifetimes(qids: string[], rule: EndRule | null = null) {
   const facts = await subsetStandingFacts(qids);
   return Object.fromEntries(qids.map((qid) => {
     const known = facts.get(qid);
     if (!known) return [qid, 'unread'];
-    return [qid, lifetimeOf(known, works ? goneWorkReason(known) : goneReason(known), TODAY)];
+    const view = lifetimeOf(known, rule ? rule({ ...known, destroyedClass: false, lostClass: false }) : null, TODAY);
+    expect([qid, view.asked]).toEqual([qid, undefined]);
+    return [qid, view.place];
   }));
 }
 
@@ -160,7 +177,7 @@ describe('a place\'s periods as its item states them (#2578, #1719)', () => {
   });
 
   it('reads the end of Nelson\'s Pillar and of the Arch of Reunification as the end of their standing, how they went with it', async () => {
-    const read = await lifetimes(['Q2350741', 'Q94731'], true);
+    const read = await lifetimes(['Q2350741', 'Q94731'], workEnd);
     expect(read.Q2350741).toEqual({
       stood: [until(on(1808, { property: 'P571' }), on(1966, { month: 3, day: 8, property: 'P576' }), 'destroyed')],
     });
@@ -193,10 +210,14 @@ describe('a place\'s periods as its item states them (#2578, #1719)', () => {
     expect((await lifetimes(['Q334399'])).Q334399).toEqual({ stood: [open(on(1572, { property: 'P571' }))] });
   });
 
-  it('reads the Kakhovka Dam\'s destruction as an end of use, since no gone rule reads its state of conservation', async () => {
+  it('reads the Kakhovka Dam\'s end as an end of use read without a rule, and as its end under a structure\'s rule', async () => {
     expect((await lifetimes(['Q119210467'])).Q119210467).toEqual({
       stood: [open(on(1950, { property: 'P571' }))],
       used: [until(null, on(2023, { month: 6, day: 6, property: 'P576' }))],
+    });
+    // A structure's rule (Bridges & engineering marvels) reads its end statement as the dam's end: gone on 6 June 2023.
+    expect((await lifetimes(['Q119210467'], structureEnd)).Q119210467).toEqual({
+      stood: [until(on(1950, { property: 'P571' }), on(2023, { month: 6, day: 6, property: 'P576' }))],
     });
   });
 
@@ -231,13 +252,16 @@ describe('a place\'s periods as its item states them (#2578, #1719)', () => {
     });
   });
 
-  it('reads a gap before the end of a place that is gone, and no rebuild from a start after that end', async () => {
+  it('reads a gap before an end, and a start wholly after the last end as a rebuild: an end outlived is no end of the place', async () => {
+    // Read with a rule that calls the place destroyed, the start of 2000 still follows the end of
+    // 1990, as the Cathedral of Christ the Saviour's of 2000 follows its demolition of 1931: the
+    // place stands again, and the rule's word holds no end.
     const facts = await subsetStandingFacts(['Q9719013', 'Q9719014']);
-    const read = (qid: string) => lifetimeOf(facts.get(qid) as NonNullable<ReturnType<typeof facts.get>>, 'destroyed in 1990', TODAY);
+    const read = (qid: string) => lifetimeOf(facts.get(qid) as NonNullable<ReturnType<typeof facts.get>>, gone('destroyed'), TODAY).place;
     expect(read('Q9719013')).toEqual({
-      stood: [until(on(1900), on(1950)), until(on(1960), on(1990, { property: 'P576' }), 'destroyed')],
+      stood: [until(on(1900), on(1950)), until(on(1960), on(1990, { property: 'P576' })), open(on(2000))],
     });
-    expect(read('Q9719014')).toEqual({ stood: [until(on(1900), on(1990), 'destroyed')] });
+    expect(read('Q9719014')).toEqual({ stood: [until(on(1900), on(1990)), open(on(2000))] });
   });
 
   it('reads an end still ahead as no end yet, later this year or next: the place stands from its beginning', async () => {
@@ -245,16 +269,16 @@ describe('a place\'s periods as its item states them (#2578, #1719)', () => {
     for (const qid of ['Q9719015', 'Q9719016']) {
       const known = facts.get(qid) as NonNullable<ReturnType<typeof facts.get>>;
       // An announced demolition, on a place the gone rules do not read as gone: no end, and no end of use.
-      expect([qid, lifetimeOf(known, null, TODAY)]).toEqual([qid, { stood: [open(on(1900))] }]);
+      expect([qid, lifetimeOf(known, null, TODAY).place]).toEqual([qid, { stood: [open(on(1900))] }]);
       // And on one whose state they read as gone already: its only end lies ahead, so it stands until then.
-      expect([qid, lifetimeOf(known, 'destroyed', TODAY)]).toEqual([qid, { stood: [open(on(1900))] }]);
+      expect([qid, lifetimeOf(known, gone('destroyed'), TODAY).place]).toEqual([qid, { stood: [open(on(1900))] }]);
     }
     // Read on the day itself, the end has come.
     const known = facts.get('Q9719015') as NonNullable<ReturnType<typeof facts.get>>;
-    expect(lifetimeOf(known, 'destroyed', { year: 2026, month: 12, day: 25 })).toEqual({
+    expect(lifetimeOf(known, gone('destroyed'), { year: 2026, month: 12, day: 25 }).place).toEqual({
       stood: [until(on(1900), on(2026, { month: 12, day: 25 }), 'destroyed')],
     });
-    expect(lifetimeOf(known, null, { year: 2026, month: 12, day: 25 })).toEqual({
+    expect(lifetimeOf(known, null, { year: 2026, month: 12, day: 25 }).place).toEqual({
       stood: [open(on(1900))], used: [until(null, on(2026, { month: 12, day: 25 }))],
     });
   });
@@ -263,22 +287,22 @@ describe('a place\'s periods as its item states them (#2578, #1719)', () => {
     // Nelson's Pillar's end of 1966 has come: gone, whatever day it is read on.
     const facts = await subsetStandingFacts(['Q2350741']);
     const known = facts.get('Q2350741') as NonNullable<ReturnType<typeof facts.get>>;
-    expect(lifetimeOf(known, 'destroyed in 1966', TODAY).stood).toEqual([
+    expect(lifetimeOf(known, gone('destroyed'), TODAY).place.stood).toEqual([
       until(on(1808), on(1966, { month: 3, day: 8 }), 'destroyed'),
     ]);
     // A second end dated to 2027 beside it changes nothing: the end of 1966 has come.
     const later = { ...known.dated.find((d) => d.property === 'P576') as (typeof known.dated)[number] };
     later.time = { ...later.time, year: 2027, month: 0, day: 0, precision: 9 };
-    expect(lifetimeOf({ ...known, dated: [...known.dated, later] }, 'destroyed in 1966', TODAY).stood).toEqual([
+    expect(lifetimeOf({ ...known, dated: [...known.dated, later] }, gone('destroyed'), TODAY).place.stood).toEqual([
       until(on(1808), on(1966, { month: 3, day: 8 }), 'destroyed'),
     ]);
     // Gone with no dated end at all stays gone, when is not known.
-    expect(lifetimeOf({ ...known, dated: known.dated.filter((d) => d.property === 'P571') }, 'destroyed', TODAY).stood)
+    expect(lifetimeOf({ ...known, dated: known.dated.filter((d) => d.property === 'P571') }, gone('destroyed'), TODAY).place.stood)
       .toEqual([until(on(1808), null, 'destroyed')]);
   });
 
   it('keeps an end in the same period as the beginning: a work set up in 2019 and removed on 14 June 2019', async () => {
-    expect((await lifetimes(['Q9719007'], true)).Q9719007).toEqual({
+    expect((await lifetimes(['Q9719007'], workEnd)).Q9719007).toEqual({
       stood: [until(on(2019, { property: 'P571' }), on(2019, { month: 6, day: 14, property: 'P576' }), 'removed')],
     });
   });
@@ -302,6 +326,47 @@ describe('a place\'s periods as its item states them (#2578, #1719)', () => {
 
   it('reads a recent date stated to ten thousand years as its year', async () => {
     expect((await lifetimes(['Q9719003'])).Q9719003).toEqual({ stood: [open(on(1920, { property: 'P571' }))] });
+  });
+});
+
+describe('a museum venue\'s periods, the building\'s and the museum\'s apart (#2649)', () => {
+  /** Art museum, and destroyed building or structure: what the class trees say of these items. */
+  const MUSEUM_CLASS = 'Q207694';
+  const DESTROYED_ROOT = 'Q19860854';
+
+  /** A venue's view as an Art Museums run reads it: the building by `venueEnd`, and the museum's closing where the item is the museum. */
+  async function venue(qid: string) {
+    const facts = await subsetStandingFacts([qid]);
+    const known = facts.get(qid) as NonNullable<ReturnType<typeof facts.get>>;
+    const house = known.classes.includes(MUSEUM_CLASS);
+    const end = venueEnd({ ...known, destroyedClass: known.classes.includes(DESTROYED_ROOT), lostClass: false, house });
+    return lifetimeOf(known, end, TODAY, house ? 'house' : 'venue');
+  }
+
+  it('closes the Rodin Gallery as a museum on 31 August 2016, and leaves its building standing', async () => {
+    const view = await venue('Q7356779');
+    expect(view.asked).toBeUndefined();
+    expect(view.place.stood).toEqual([open(on(1999, { property: 'P571' }))]);
+    expect(view.membership).toEqual([until(on(1999, { property: 'P571' }), on(2016, { month: 8, day: 31, property: 'P576' }), 'closed')]);
+  });
+
+  it('takes no closing of a museum from Bamberg Cathedral\'s 1081, the fire of the church before it', async () => {
+    // Its item is a cathedral, not a museum, and its designation holds: the building stands from 1004.
+    const view = await venue('Q5924');
+    expect(view.asked).toBeUndefined();
+    expect(view.place.stood).toEqual([open(on(1004, { property: 'P571' }))]);
+    expect(view.membership).toEqual([]);
+  });
+
+  it('reads the World Trade Center and the Berlin Palace gone, destroyed buildings, with no museum closing', async () => {
+    // The World Trade Center's item states its demolition from 11 September 2001 to 31 May 2002, and a
+    // destruction event ends a place at its end, in every kind.
+    const wtc = await venue('Q11235');
+    expect(wtc.place.stood).toEqual([until(on(1966, { month: 8, day: 25, property: 'P571' }), on(2002, { month: 5, day: 31, property: 'P793' }), 'destroyed')]);
+    expect(wtc.membership).toEqual([]);
+    const palace = await venue('Q170119');
+    expect(palace.place.stood).toEqual([until(on(1451, { property: 'P571' }), on(1950, { property: 'P576' }), 'destroyed')]);
+    expect(palace.membership).toEqual([]);
   });
 });
 
@@ -423,7 +488,7 @@ describe('every gap of a place\'s standing (#2578)', () => {
     });
     // The same for a place read as gone, whose one period would run from the 1600s until 1550.
     const facts = await subsetStandingFacts(['Q9719009']);
-    expect(lifetimeOf(facts.get('Q9719009') as NonNullable<ReturnType<typeof facts.get>>, 'removed in 1550', TODAY)).toEqual({
+    expect(lifetimeOf(facts.get('Q9719009') as NonNullable<ReturnType<typeof facts.get>>, gone('removed'), TODAY).place).toEqual({
       stood: [until(null, on(1550, { property: 'P576' }), 'removed')],
     });
   });
@@ -433,10 +498,10 @@ describe('every gap of a place\'s standing (#2578)', () => {
     expect((await lifetimes(['Q9719021'])).Q9719021).toEqual({
       stood: [until(on(1800), on(1900, { property: 'P576' })), open(on(1952, { property: 'P1619' }))],
     });
-    // Read as gone, it ended in the 1950s, and the opening of 1952 is no start before that end.
+    // Read as gone, the opening of 1970 still follows the end of the 1950s: the end is outlived, as read without a rule.
     const facts = await subsetStandingFacts(['Q9719021']);
-    expect(lifetimeOf(facts.get('Q9719021') as NonNullable<ReturnType<typeof facts.get>>, 'destroyed', TODAY)).toEqual({
-      stood: [until(on(1800), on(1950, { span: 'decade', property: 'P576' }), 'destroyed')],
+    expect(lifetimeOf(facts.get('Q9719021') as NonNullable<ReturnType<typeof facts.get>>, gone('destroyed'), TODAY).place).toEqual({
+      stood: [until(on(1800), on(1900, { property: 'P576' })), open(on(1952, { property: 'P1619' }))],
     });
   });
 
@@ -444,16 +509,16 @@ describe('every gap of a place\'s standing (#2578)', () => {
     expect((await lifetimes(['Q9719017'])).Q9719017).toEqual({ stood: [open(on(1800, { property: 'P571' }))] });
   });
 
-  it('ends a gone place at the latest end its item states, a destruction among them, whatever is dated after it', async () => {
+  it('ends a gone place at the latest end its item states, a destruction among them, and stands it again from a rebuilding after it', async () => {
     const facts = await subsetStandingFacts(['Q9719018']);
-    expect(lifetimeOf(facts.get('Q9719018') as NonNullable<ReturnType<typeof facts.get>>, 'destroyed in 1940', TODAY)).toEqual({
-      stood: [destroyed(on(1900), on(1945, { month: 3, day: 2, ...event }))],
+    expect(lifetimeOf(facts.get('Q9719018') as NonNullable<ReturnType<typeof facts.get>>, gone('destroyed'), TODAY).place).toEqual({
+      stood: [destroyed(on(1900), on(1945, { month: 3, day: 2, ...event })), open(on(1960, { property: 'P793' }))],
     });
   });
 
   it('keeps a place gone by a destruction that has come, whatever end its item dates ahead', async () => {
     const facts = await subsetStandingFacts(['Q9719020', 'Q9719016']);
-    const read = (qid: string) => lifetimeOf(facts.get(qid) as NonNullable<ReturnType<typeof facts.get>>, 'destroyed', TODAY);
+    const read = (qid: string) => lifetimeOf(facts.get(qid) as NonNullable<ReturnType<typeof facts.get>>, gone('destroyed'), TODAY).place;
     expect(read('Q9719020')).toEqual({ stood: [destroyed(on(1800), on(1945, event))] });
     // With no end that has come, of either kind, the end still ahead keeps the place standing.
     expect(read('Q9719016')).toEqual({ stood: [open(on(1900))] });
@@ -481,8 +546,41 @@ describe('the lifetimes a run reads on the live service (#1719)', () => {
     // Q9719201 exists and states no date any more; Q9719202 is a redirect, which the service answers with no row.
     const sparql = vi.fn(async () => [{ e: e('Q9719201'), known: { type: 'literal', value: '3' } }]);
     const read = await readLifetimes(sparql, [{ key: 'kept', qid: 'Q9719201' }, { key: 'gone', qid: 'Q9719202' }]);
-    expect(read.get('kept')).toEqual({});
+    expect(read.get('kept')).toEqual({ place: {} });
     expect(read.has('gone')).toBe(false);
+  });
+
+  it('closes a museum\'s membership only where its item is the museum, and reads every venue\'s building by the kind\'s rule (#2649)', async () => {
+    const e = (qid: string) => ({ type: 'uri', value: `http://www.wikidata.org/entity/${qid}` });
+    const lit = (value: string) => ({ type: 'literal', value });
+    const node = (id: string) => ({ type: 'uri', value: `http://www.wikidata.org/entity/statement/${id}` });
+    const dated = (qid: string, property: string, at: string, precision: string) =>
+      ({ e: e(qid), datedProperty: lit(property), datedStatement: node(`${qid}-${property}`), dated: lit(at), datedPrecision: lit(precision) });
+    // The museum tree holds art museum; the destroyed tree holds itself.
+    const trees: Record<string, string[]> = { Q33506: ['Q33506', 'Q207694'], Q19860854: ['Q19860854'], Q4140840: ['Q4140840'] };
+    const sparql = vi.fn(async (query: string, options?: { kind?: string }) => {
+      if (options?.kind === 'classes') {
+        const root = /wd:(Q\d+)/.exec(query)?.[1] as string;
+        return (trees[root] ?? []).map((qid) => ({ c: e(qid) }));
+      }
+      return [
+        // The Rodin Gallery, an art museum, 1999 to 31 August 2016.
+        { e: e('Q7356779'), known: lit('9') }, { e: e('Q7356779'), class: e('Q207694') },
+        dated('Q7356779', 'P571', '1999-01-01T00:00:00Z', '9'), dated('Q7356779', 'P576', '2016-08-31T00:00:00Z', '11'),
+        // A palace typed a destroyed building, 1451 to 1950, which a museum once named as a venue.
+        { e: e('Q170119'), known: lit('9') }, { e: e('Q170119'), class: e('Q15848826') }, { e: e('Q170119'), class: e('Q19860854') },
+        dated('Q170119', 'P571', '1451-01-01T00:00:00Z', '9'), dated('Q170119', 'P576', '1950-01-01T00:00:00Z', '9'),
+      ];
+    });
+    const read = await readLifetimes(sparql, [{ key: 'gallery', qid: 'Q7356779' }, { key: 'palace', qid: 'Q170119' }], {
+      end: venueEnd, membership: { house: 'Q33506' },
+    });
+    const gallery = read.get('gallery');
+    expect(gallery?.place.stood).toEqual([open(on(1999, { property: 'P571' }))]);
+    expect(gallery?.membership).toEqual([until(on(1999, { property: 'P571' }), on(2016, { month: 8, day: 31, property: 'P576' }), 'closed')]);
+    const palace = read.get('palace');
+    expect(palace?.place.stood).toEqual([until(on(1451, { property: 'P571' }), on(1950, { property: 'P576' }), 'destroyed')]);
+    expect(palace?.membership).toEqual([]);
   });
 
   it('reads the Old Bridge in Mostar from the service\'s rows as the subset reads it from the item (#2578)', async () => {
@@ -504,10 +602,10 @@ describe('the lifetimes a run reads on the live service (#1719)', () => {
       { e: e('Q188528'), datedEvent: e('Q1370468'), eventStatement: rebuilding, eventQualifier: lit('P582'), eventAt: lit('2004-07-23T00:00:00Z'), eventAtPrecision: lit('11') },
       { e: e('Q188528'), datedEvent: e('Q1370468'), eventStatement: rebuilding, eventQualifier: lit('P582'), eventAt: lit('2004-07-23T00:00:00Z'), eventAtPrecision: lit('11') },
     ]);
-    const live = (await readLifetimes(sparql, [{ key: 'bridge', qid: 'Q188528' }], goneReason)).get('bridge');
+    const live = (await readLifetimes(sparql, [{ key: 'bridge', qid: 'Q188528' }])).get('bridge');
     const subset = await subsetStandingFacts(['Q188528']);
     expect(live).toEqual(lifetimeOf(subset.get('Q188528') as NonNullable<ReturnType<typeof subset.get>>, null));
-    expect(live?.stood).toHaveLength(2);
+    expect(live?.place.stood).toHaveLength(2);
     // One query, as before: the events are two more branches of it, each from the item to its own event
     // statements by fixed predicates.
     expect(sparql).toHaveBeenCalledTimes(1);

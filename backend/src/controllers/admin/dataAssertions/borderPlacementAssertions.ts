@@ -59,8 +59,8 @@
  * under load.
  */
 
-import { experienceOfferedToReaderSql, hasPinSql, hideLostSql } from '../../../db/readerPredicates.js';
-import { MEMBERSHIPS } from '../../../db/membership.js';
+import { hasPinSql, hideLostSql } from '../../../db/readerPredicates.js';
+import { MEMBERSHIPS, placeOfferedSql } from '../../../db/membership.js';
 import { count, text } from './assertion.js';
 import type { CatalogueAssertion } from './assertion.js';
 
@@ -107,7 +107,7 @@ const nearBorderUnconfirmed: CatalogueAssertion = {
             JOIN regions r ON r.id = er.region_id AND r.is_leaf
            WHERE ${hasPinSql('e')}
              AND ${hideLostSql()}
-             AND ${experienceOfferedToReaderSql()}
+             AND ${placeOfferedSql()}
              AND EXISTS (SELECT 1 FROM region_geom_pieces p
                           WHERE p.region_id = r.id AND ST_Contains(p.geom, e.location))
              -- A curator's answer stands: a removal the next run undid, or a place set by hand.

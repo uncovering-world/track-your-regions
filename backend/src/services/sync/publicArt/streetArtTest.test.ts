@@ -23,12 +23,11 @@ const TOMB = 'Q381885';
 const trees = buildTrees({
   sculptural: [], fountain: [], commemorative: [], museum: [],
   worship: [WORSHIP, CATHEDRAL],
-  lost: [LOST_ARTWORK],
 });
 
 const facts = (over: Partial<StreetArtFacts>): StreetArtFacts => ({
   qid: 'Q1630131', classes: [WALL], excludedRoots: [], atlasObscura: true, guided: true, readers: 40_000, readersMark: 10_000,
-  ended: false, admitted: false, onEarth: true, lat: 50.0862, lon: 14.4073, ...over,
+  admitted: false, onEarth: true, lat: 50.0862, lon: 14.4073, ...over,
 });
 
 const reasonOf = (v: ReturnType<typeof streetArtVerdict>) => ('reason' in v ? v.reason : null);
@@ -77,9 +76,13 @@ describe('the street-art line (#2035)', () => {
 });
 
 describe('what a street-art place is not (#2035)', () => {
-  it('refuses a place of worship or a lost work through its tree', () => {
+  it('refuses a place of worship through its tree', () => {
     expect(reasonOf(streetArtVerdict(facts({ classes: [CATHEDRAL] }), trees))).toBe('a place of worship: not a street-art place');
-    expect(reasonOf(streetArtVerdict(facts({ classes: [LOST_ARTWORK] }), trees))).toBe('a lost or destroyed work: not a street-art place');
+  });
+
+  it('no longer refuses a lost work: its periods end instead (#2649)', () => {
+    // A place with P576 reads the same: the verdict no longer asks it.
+    expect(streetArtVerdict(facts({ classes: [LOST_ARTWORK] }), trees)).toEqual({ pass: true, type: 'street-art' });
   });
 
   it('refuses a burial place by its class', () => {
@@ -93,9 +96,7 @@ describe('what a street-art place is not (#2035)', () => {
       .toBe('a human settlement: not a street-art place');
   });
 
-  it('refuses a place that is gone, has no coordinate, or is off Earth, in that order', () => {
-    expect(reasonOf(streetArtVerdict(facts({ ended: true, lat: null }), trees)))
-      .toBe('demolished or dissolved (P576): nothing to stand in front of');
+  it('refuses a place with no coordinate, or off Earth, in that order', () => {
     expect(reasonOf(streetArtVerdict(facts({ lat: null }), trees))).toBe('no coordinate (P625): nowhere to stand');
     expect(reasonOf(streetArtVerdict(facts({ onEarth: false }), trees)))
       .toBe('not on Earth: its coordinate (P625) is on another globe');

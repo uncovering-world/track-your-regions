@@ -45,7 +45,6 @@ import {
 } from '../wikidataQueries.js';
 import { readsSubset } from '../subset/reader.js';
 import { inceptionYearOf } from '../wikidataYears.js';
-import { DISSOLVED_UNKNOWN } from './venueTest.js';
 import {
   subsetEntityDetails, subsetEntityEdges, subsetMuseumParts, subsetVenueStatements, subsetWorkPool,
 } from '../subset/museum.js';
@@ -497,7 +496,6 @@ export interface EntityDetails {
   website: string | null;
   articleUrl: string | null;
   sitelinks: number;
-  dissolved: string | null;
 }
 
 /** The multi-valued edges, fetched by UNION so classes, parents and locations do not cross-multiply. */
@@ -524,19 +522,12 @@ export async function fetchEntityDetails(
   return out;
 }
 
-/** A dissolution as the query service answers it, an unknown value read as one of unknown date. */
-function dissolvedValue(value: string | undefined): string | null {
-  if (!value) return null;
-  return value.startsWith(UNKNOWN_VALUE_PREFIX) ? DISSOLVED_UNKNOWN : value;
-}
-
 async function liveEntityDetails(sparql: SparqlFn, qids: string[]): Promise<Map<string, EntityDetails>> {
   const out = new Map<string, EntityDetails>();
   const rows = await sparql(`
-    SELECT ?e ?eLabel ?eDescription ?coord ?dissolved ?img ?site ?article ?sl ?countryLabel WHERE {
+    SELECT ?e ?eLabel ?eDescription ?coord ?img ?site ?article ?sl ?countryLabel WHERE {
       VALUES ?e { ${values(qids)} }
       OPTIONAL { ?e wdt:P625 ?coord }
-      OPTIONAL { ?e wdt:P576 ?dissolved }
       OPTIONAL { ?e wdt:P18 ?img }
       # An official website that is not the World Heritage Centre's page (#1851).
       OPTIONAL { ?e wdt:P856 ?site FILTER(!REGEX(STR(?site), "^https?://whc\\\\.unesco\\\\.org([/:?#]|$)", "i")) }
@@ -570,7 +561,6 @@ async function liveEntityDetails(sparql: SparqlFn, qids: string[]): Promise<Map<
       website: row.site?.value || null,
       articleUrl: row.article?.value || null,
       sitelinks: parseInt(row.sl?.value || '0', 10),
-      dissolved: dissolvedValue(row.dissolved?.value),
     });
   }
   applyPreferred(out, kept);
@@ -630,8 +620,10 @@ export interface MuseumPart {
  * Kunstsammlungen Dresden list fifteen museums, the Grassi Museum in Leipzig
  * among them, 99 km away; Palazzo Pitti lists two, both inside it.
  *
- * Only the parts that stand today (#1617): a part whose statement has ended,
- * or that is itself dissolved, is no house of the whole any more. The Frick
+ * Only the parts that stand today (#1617, #2649): a part whose statement has
+ * ended, or that closed for good (an end of existence or an official closure
+ * that no inception or opening follows, `closedForGood` in the subset's
+ * twin), is no house of the whole any more. The Frick
  * Collection listed Frick Madison, its home from 2021 to 2024 while the
  * mansion was rebuilt; read with it, the Frick was an organisation of two
  * houses a mile apart, and a holding rather than the museum it is.
@@ -649,7 +641,10 @@ export async function fetchMuseumParts(
       VALUES ?e { ${values(qids)} }
       { ${standing('?e', 'P527', '?part')} } UNION { ${standing('?part', 'P361', '?e')} }
       ?part wdt:P31/wdt:P279* wd:${MUSEUM_ROOT} ; wdt:P625 ?coord .
-      FILTER NOT EXISTS { ?part wdt:P576 ?gone }
+      FILTER NOT EXISTS {
+        ?part wdt:P576|wdt:P3999 ?gone .
+        FILTER NOT EXISTS { ?part wdt:P571|wdt:P1619 ?again . FILTER(?again > ?gone) }
+      }
     }`, { kind: 'edges', label: `museum parts of ${qids.length} entities` });
   for (const row of rows) {
     const parts = out.get(extractQid(row.e?.value ?? ''));

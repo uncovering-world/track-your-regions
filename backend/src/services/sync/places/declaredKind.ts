@@ -8,7 +8,7 @@
  * proposed Parks & gardens (#2254).
  *
  * The verdict reads, in order, the same for every kind:
- * 1. what is no place to visit (`GONE` and the kind's own `kills`);
+ * 1. what is no place to visit (`UNBUILT` and the kind's own `kills`);
  * 2. what another kind offers (`others`), unless a type of the kind's names it;
  * 3. a candidate no class of the kind names (`noClass`);
  * 4. what the kind shares with another kind, refused unless a class of the
@@ -42,13 +42,13 @@ export interface Refusal {
 }
 
 /**
- * The gone and the unbuilt, refused by every kind before anything else: the
- * Hanging Gardens of Babylon are destroyed, a tower that is a proposal is no
- * tower to climb. Declared once (#2318); a kind adds what else is no place to
- * visit for it (ruins) in its own `kills`.
+ * The unbuilt, refused by every kind before anything else: a tower that is a
+ * proposal is no tower to climb, and one under construction none yet.
+ * Declared once (#2318); a kind adds what else is no place to visit for it
+ * (ruins) in its own `kills`. A place that stood and went is not refused: a
+ * destroyed class ends its periods (`places/gone.ts`, #2649).
  */
-export const GONE: Readonly<Record<string, Refusal>> = {
-  destroyed: { root: 'Q19860854', reason: 'destroyed or demolished' },
+export const UNBUILT: Readonly<Record<string, Refusal>> = {
   proposed: { root: 'Q811683', reason: 'proposed, not built' },
   underConstruction: { root: 'Q12377751', reason: 'under construction' },
 };
@@ -89,7 +89,7 @@ export interface PlaceKindDeclaration<Type extends string> {
   place: ClassRef;
   /** The classes each type is read from; a type absent here has none of its own (the last). */
   typeClasses: Readonly<Partial<Record<Type, ClassRef & { minus?: ClassRef }>>>;
-  /** What else is no place to visit for this kind, after `GONE`. */
+  /** What else is no place to visit for this kind, after `UNBUILT`. */
   kills?: Readonly<Record<string, Refusal>>;
   /** What another kind offers, unless a type of `unlessTyped` names it. */
   others: Readonly<Record<string, Refusal & { unlessTyped?: readonly Type[] }>>;
@@ -132,8 +132,8 @@ export type DeclaredVerdict<Type extends string> =
 const EMPTY: ReadonlySet<string> = new Set();
 const carries = (classes: readonly string[], set: ReadonlySet<string> | undefined) => !!set && classes.some((c) => set.has(c));
 
-/** Every refusal before the kind's classes are read: the gone, then the kind's own kills. */
-const killsOf = <Type extends string>(decl: PlaceKindDeclaration<Type>) => ({ ...GONE, ...decl.kills });
+/** Every refusal before the kind's classes are read: the unbuilt, then the kind's own kills. */
+const killsOf = <Type extends string>(decl: PlaceKindDeclaration<Type>) => ({ ...UNBUILT, ...decl.kills });
 
 /**
  * When a refusal of the declaration does not hold: `types` where a type of
@@ -160,7 +160,7 @@ const unlessTyped = (reason: string, types: readonly string[] | undefined): Kept
 /**
  * Everything the declaration keeps out, in its own words, each with the
  * condition the verdict reads it under (`refusedByItsClasses`,
- * `refusedByTheKind`), in the order the verdict tries them: the gone and the
+ * `refusedByTheKind`), in the order the verdict tries them: the unbuilt and the
  * kind's kills, the other kinds' classes, the classes it shares with another
  * kind, its exceptions, and what it tells apart from having no class of its
  * own. A curator reads it behind ⓘ on an arrival's card (#2185), so a refusal

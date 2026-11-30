@@ -83,8 +83,8 @@ const ROUTE_REGISTRY_RULES = [
 
 /**
  * A reader predicate spelled out rather than composed (#791). Whether a row is
- * one a reader may see is asked by a named fragment — `experienceOfferedToReaderSql`,
- * `publishedContentSql` and `hideLostSql` in `src/db/readerPredicates.ts`,
+ * one a reader may see is asked by a named fragment — `publishedContentSql`
+ * and `hideLostSql` in `src/db/readerPredicates.ts`, `placeOfferedSql` and
  * `membershipVisibleSql` in `src/db/membership.ts` — and those two files are
  * the only ones that may spell the SQL. A copy elsewhere is the one that
  * misses the next term the question gains. Read in a string's text or a
@@ -106,8 +106,8 @@ const ROUTE_REGISTRY_RULES = [
  * another table's `location` tested for being there is named apart or left
  * to the join that already asks it.
  */
-const READER_PREDICATE = 'A reader predicate is composed, not spelled: use publishedContentSql / experienceOfferedToReaderSql / hideLostSql / '
-  + 'placeGoneSql / offeredLocationSql (src/db/readerPredicates.ts) or membershipVisibleSql / membershipStandsSql (src/db/membership.ts) '
+const READER_PREDICATE = 'A reader predicate is composed, not spelled: use publishedContentSql / hideLostSql / '
+  + 'offeredLocationSql (src/db/readerPredicates.ts), the experiences.gone column, or membershipVisibleSql / placeOfferedSql / placeShownSql / membershipCandidateSql (src/db/membership.ts) '
   + '(#791, #2584).';
 const READER_PREDICATE_TEXT = "/curation_state\\s*<>\\s*'pending'|existence\\s*<>\\s*'lost'|\\bstands_today\\b|\\bsays\\s*=\\s*'stood'/";
 const RECORD_SHAPE = 'A record\'s shape is composed, not spelled: use shownByPartsSql / hasPinSql (src/db/readerPredicates.ts), '

@@ -131,14 +131,10 @@ describe('an admitted public-art row typed as a building', () => {
     expect(sql).toContain(`OR c = ANY(${array(lifted)}) OR c = ANY(${array(Object.keys(BURIAL_CLASSES))})`);
   });
 
-  it('refuses a lost work but not the one whose remains are on show, as the rule does', () => {
-    // The Colossus of Constantine is a destroyed artwork the rule lets through
-    // by name (REMAINS_ON_SHOW); naming it here would be the check arguing
-    // with the rule it composes.
-    for (const qid of Object.keys(LOST_CLASSES)) expect(sql).toContain(`'${qid}'`);
-    expect(sql).toContain(
-      "?| ARRAY['Q4140840', 'Q21745157', 'Q26883973', 'Q104438958'] AND NOT e.external_id = ANY(ARRAY['Q1289781'])",
-    );
+  it('names no lost work, since the rule refuses none and ends its periods instead (#2649)', () => {
+    // Nelson's Pillar is a work destroyed in 1966, never a row the rule should
+    // have refused: a check that named it would argue with the rule it composes.
+    for (const qid of Object.keys(LOST_CLASSES)) expect(sql).not.toContain(`'${qid}'`);
   });
 
   it('lets an artwork class answer a building class by the rule\'s own answer, not an approximation', () => {

@@ -1,34 +1,53 @@
 /**
- * #2259: a place kind refuses a place Wikidata says is gone — collapsed,
- * demolished or never built — read from the item's own statements, never from
- * an event its article tells of.
+ * How each kind reads that a place ended, from the item's own statements,
+ * never from an event its article tells of (#2259, #2280, #2649). A place
+ * that ended is not refused: its last standing period ends, and it is gone
+ * (`places/lifetime.ts`). No rule of any kind refuses a place only because it
+ * is gone; only a place never built is refused (`refuseNeverBuilt`).
  *
- * Every rule of the six place kinds reads what an item is (its classes); none
- * reads whether it still stands, and an article read for a disaster carries a
- * place a traveller cannot visit over a fame bar: the Francis Scott Key Bridge
- * (collapsed in 2024), the St. Francis Dam (failed in 1928), the Teton Dam
- * (collapsed in 1976), Old St. Peter's Basilica (pulled down for the new one).
+ * No single statement says *gone*, and what an end of existence (`P576`) or
+ * an official closure (`P3999`) ends depends on what the place is, measured on
+ * the admitted memberships of 2026-11-29 (#2649, the calibration in its pull
+ * request):
  *
- * No single statement says *gone*. An end of existence (`P576`) is as often
- * the end of what a building housed as the end of the building: Bath Abbey's
- * monastery was dissolved, Hagia Sophia ceased to be a church, the Registan
- * carries one, and Coventry's bombed cathedral is a ruin a visitor walks
- * through. A state of conservation of *demolished or destroyed* sits on
- * churches rebuilt since (the Cathedral of Christ the Saviour, St Michael's
- * Golden-Domed Monastery) and on ruins worth the journey (Fountains Abbey). So
- * an end of existence counts as gone only where the item's state of use agrees
- * that it closed for good, and nothing — a heritage designation that still
- * holds, a state of conservation that says what stands — says it is there to
- * see. Measured on every membership of the six kinds on the development
- * subset of 2026-11-02, that names the Francis Scott Key Bridge and Old
- * St. Peter's Basilica and nothing else.
+ * - **A structure** — a tower, a bridge, a dam, a square — houses nothing, so
+ *   an end is the structure's (`structureEnd`): Watkin's Tower in 1907, the
+ *   Kakhovka Dam on 6 June 2023, the Francis Scott Key Bridge on 26 March
+ *   2024. Sixteen of the nineteen read were right; the Goethe Tower, the
+ *   Dharahara and Longteng Bridge are ruins or rebuilt, and a curator answers
+ *   them on the card.
+ * - **A building** — a place of worship — is where an end is as often the
+ *   parish's or the order's as the building's: Bath Abbey's monastery was
+ *   dissolved and the church stands (`buildingEnd`). Fifty-two of the
+ *   sixty-seven read stand. So an end ends the building only where the item
+ *   agrees it went: a state of use that closed it, or a state of conservation
+ *   of *demolished or destroyed*. An end with nothing that says either way is
+ *   asked of a curator on a place readers see (St. Nicholas Church in
+ *   Hamburg, ended in 1943, the year it was bombed, while its tower and ruin
+ *   stand as a memorial), never decided. A destroyed class says it went: the
+ *   Babri Masjid, a *destroyed mosque*, ends on 6 December 1992.
+ * - **A work** — a statue, a column, a temporary installation — houses
+ *   nothing, so its end of existence is its removal unless the item says it
+ *   stands again (`workEnd`, #2280).
+ * - **An archaeological site** is often abandoned and visited as a ruin, so
+ *   only a destroyed class or a demolished state ends it (`siteEnd`).
+ * - **A museum's venue** is a building, read as one (`venueEnd`), save that a
+ *   museum's own item ends the museum and not the building: the Rodin Gallery
+ *   closed on 31 August 2016 and its building stands. A venue whose item is
+ *   of another kind ends as a building: the World Trade Center ends
+ *   destroyed on the day its item gives the demolition's end (31 May 2002,
+ *   when the clearing of the site ended), while Bamberg Cathedral's 1081, the
+ *   fire of the church before it, ends nothing that a designation that holds
+ *   still lists.
  *
- * #2280: a work — a statue, a column, a temporary installation — houses
- * nothing, so its end of existence is its removal unless the item says it
- * stands again (`removedWorkReason`), and Public art and Monuments & memorials
- * read it so (`goneWorkReason`).
+ * Every kind reads a state of use of *demolished or destroyed*, a work out of
+ * service in ruins, and a destroyed class (`Q19860854`) as gone, unless a
+ * heritage designation that holds or a state of conservation says what is
+ * there to see (Fountains Abbey). An end that a start follows is not the end
+ * of the place (`places/lifetime.ts`): it stands again.
  */
 
+import type { PlaceEnding } from '@tyr/shared/lifetime';
 import type { FilteredEntity } from '../syncContract.js';
 import { chunk, values, type SparqlFn } from '../wikidataQueries.js';
 import { extractQid, isQid, type SparqlBinding } from '../wikidataUtils.js';
@@ -37,12 +56,38 @@ import {
   APPLIES_TO_PART, CIRCA, DESTROYED_EVENTS, EVENT_DATE_QUALIFIERS, LIFETIME_PROPERTIES, REBUILT_EVENTS, statedTime, subsetStandingFacts,
   type DatedEvent, type DatedStatement, type EventDateQualifier, type LifetimeProperty, type StandingFacts, type StatedTime,
 } from '../subset/standing.js';
+import { RUIN_CLASSES } from '../worship/classes.js';
 import { itemYearOf } from '../wikidataYears.js';
 
 export type { StandingFacts };
 
-/** A state of use that says nothing is left. */
-const DEMOLISHED: Readonly<Record<string, string>> = { Q56556915: 'demolished or destroyed' };
+/** What a kind's rule reads beside the item's statements: whether a class it carries says the place went. */
+export interface EndFacts extends StandingFacts {
+  /** A class under *destroyed building or structure* (`Q19860854`). */
+  destroyedClass: boolean;
+  /** A class under *lost artwork* (`Q4140840`), on a work whose remains are not on show. */
+  lostClass: boolean;
+  /**
+   * The item is itself the house a kind's membership is of, a museum's own
+   * item (`LifetimeReading.membership`): its end statement closes the
+   * membership, not the building.
+   */
+  house?: boolean;
+}
+
+/** How a kind reads that a place ended: told how where the item says, or asked of a curator. */
+export interface EndReading {
+  ending: PlaceEnding | null;
+  /** The rule cannot settle whether the place went: the end is asked, never written. */
+  asked: boolean;
+}
+
+/** A kind's reading of whether a place ended; null for a place it reads as standing. */
+export type EndRule = (facts: EndFacts) => EndReading | null;
+
+/** The state of use and of conservation that say nothing is left. */
+const DEMOLISHED_STATE = 'Q56556915';
+const DEMOLISHED: Readonly<Record<string, string>> = { [DEMOLISHED_STATE]: 'demolished or destroyed' };
 
 /** A state of use that says the place was never built. */
 const NEVER_BUILT: Readonly<Record<string, string>> = {
@@ -74,26 +119,89 @@ const RUINOUS = 'Q56557159';
 
 const named = (ids: readonly string[], words: Readonly<Record<string, string>>) => ids.filter((id) => words[id]).map((id) => words[id]);
 
-/** Why the place is gone, from its own statements, or null for a place nothing says is gone. */
-export function goneReason(facts: StandingFacts): string | null {
-  const demolished = named(facts.use, DEMOLISHED);
-  if (demolished.length) return `gone: Wikidata's state of use says ${demolished[0]}`;
+/** Why the place was never built, from its state of use, or null: the one reading a kind refuses for (`refuseNeverBuilt`). */
+export function neverBuiltReason(facts: StandingFacts): string | null {
   const unbuilt = named(facts.use, NEVER_BUILT);
-  if (unbuilt.length) return `never built: Wikidata's state of use says ${unbuilt[0]}`;
-  // A designation that still holds, or a state of conservation, says what is there to see.
-  if (facts.heritage) return null;
-  const closed = named(facts.use, CLOSED);
-  const stands = named(facts.conservation, STANDS);
-  if (facts.ended && closed.length && !stands.length) {
-    const when = facts.endedYear === null ? '' : ` in ${facts.endedYear}`;
-    return `gone: Wikidata ends its existence${when}, its state of use says ${closed[0]}, and nothing says it stands`;
-  }
-  // A work out of service in ruins is the failure itself, not a ruin kept to be seen.
-  if (facts.use.some((id) => OUT_OF_SERVICE.has(id)) && facts.conservation.includes(RUINOUS)) {
-    const outOfService = facts.use.find((id) => OUT_OF_SERVICE.has(id)) as string;
-    return `gone: Wikidata's state of use says ${CLOSED[outOfService]}, and its state of conservation ruinous`;
+  return unbuilt.length ? `never built: Wikidata's state of use says ${unbuilt[0]}` : null;
+}
+
+/** A designation that still holds, or a state of conservation, says what is there to see. */
+const holds = (facts: StandingFacts): boolean => facts.heritage || named(facts.conservation, STANDS).length > 0;
+
+/** An end stated as one: an end of existence (`P576`) or an official closure (`P3999`). */
+const endStated = (facts: StandingFacts): boolean => facts.ended || facts.dated.some((statement) => statement.property === 'P3999');
+
+/** *Destroyed* where an event says so, or a destroyed class; no word otherwise. */
+const destroyedWord = (facts: EndFacts): PlaceEnding | null =>
+  (facts.destroyedClass || facts.events.some((event) => DESTROYED_EVENTS[event]) ? 'destroyed' : null);
+
+const ended = (ending: PlaceEnding | null): EndReading => ({ ending, asked: false });
+
+/**
+ * What every kind reads as gone whatever else the item says: a state of use
+ * of *demolished or destroyed*, and a work out of service in ruins, which is
+ * the failure itself and not a ruin kept to be seen (the St. Francis Dam).
+ */
+function plainlyGone(facts: EndFacts): EndReading | null {
+  if (named(facts.use, DEMOLISHED).length) return ended(destroyedWord(facts));
+  if (facts.use.some((id) => OUT_OF_SERVICE.has(id)) && facts.conservation.includes(RUINOUS)) return ended(destroyedWord(facts));
+  return null;
+}
+
+/**
+ * A structure's end (Towers, Bridges & engineering marvels, Squares &
+ * streets): an end statement, a destruction event or a destroyed class ends
+ * it, unless what is there to see is said (the Goethe Tower's ruin is a
+ * curator's to answer).
+ */
+export function structureEnd(facts: EndFacts): EndReading | null {
+  const plain = plainlyGone(facts);
+  if (plain) return plain;
+  if (holds(facts)) return null;
+  if (facts.destroyedClass || endStated(facts) || facts.events.some((event) => DESTROYED_EVENTS[event])) {
+    return ended(destroyedWord(facts));
   }
   return null;
+}
+
+/**
+ * A building's end (Places of worship): a destroyed class ends it unless the
+ * item calls it a ruin; an end statement does where its state of use closed
+ * it or its state of conservation says *demolished or destroyed* (Old St.
+ * Peter's Basilica, 1505); an end statement with nothing either way is asked
+ * (St. Nicholas Church, Hamburg, 1943). A designation that holds, or a state of conservation
+ * that says what stands, keeps it standing: the end is then a use's.
+ */
+export function buildingEnd(facts: EndFacts): EndReading | null {
+  const plain = plainlyGone(facts);
+  if (plain) return plain;
+  if (holds(facts)) return null;
+  if (facts.destroyedClass && !facts.classes.some((cls) => RUIN_CLASSES[cls])) return ended('destroyed');
+  if (!endStated(facts)) return null;
+  if (named(facts.use, CLOSED).length > 0 || facts.conservation.includes(DEMOLISHED_STATE)) return ended(destroyedWord(facts));
+  return { ending: null, asked: true };
+}
+
+/**
+ * A museum venue's end (Art Museums): a building's (`buildingEnd`), save that
+ * the end statement of a museum's own item is the museum's closing, read as
+ * its membership's (`places/lifetime.ts`), and never the building's: the
+ * Rodin Gallery's 2016 closes the museum, and the building stands. What says
+ * the building went still ends it, and a venue of another kind, a cathedral
+ * or a palace, ends as any building: the Berlin Palace, a destroyed building,
+ * in 1950.
+ */
+export function venueEnd(facts: EndFacts): EndReading | null {
+  if (!facts.house) return buildingEnd(facts);
+  return buildingEnd({ ...facts, ended: false, dated: facts.dated.filter((statement) => statement.property !== 'P3999') });
+}
+
+/** An archaeological site's end: only a destroyed class or a demolished state, since a site is often visited as the ruin its end left. */
+export function siteEnd(facts: EndFacts): EndReading | null {
+  const plain = plainlyGone(facts);
+  if (plain) return plain;
+  if (holds(facts)) return null;
+  return facts.destroyedClass ? ended('destroyed') : null;
 }
 
 /**
@@ -108,10 +216,6 @@ function isEarlier(a: StatedTime, b: StatedTime): boolean {
   if (a.month !== b.month || precision < 11) return a.month < b.month;
   return a.day < b.day;
 }
-
-/** The months from `a` to `b`, where both are stated to the month or finer; null otherwise. */
-const monthsBetween = (a: StatedTime, b: StatedTime): number | null =>
-  (a.precision >= 10 && b.precision >= 10 ? (b.year - a.year) * 12 + (b.month - a.month) : null);
 
 /**
  * Whether the item says the work stands after its end: an inception after the
@@ -140,37 +244,37 @@ function standsAfter(facts: StandingFacts): boolean {
 }
 
 /**
- * #2280: why a work is no longer where its point is, from its own statements,
- * or null. A work houses nothing, so an end of existence is its removal
- * unless the item says it stands again (`standsAfter`), in the words a curator
- * reads: "destroyed in 1966" where an event (`P793`) or the state of
- * conservation says it was destroyed (Nelson's Pillar, the Arch of
- * Reunification), "a temporary work, taken down in 1976" where it stood less
- * than a year (Running Fence), "removed in 2020" otherwise (the Empress
- * Joséphine, the Utah monolith).
+ * #2280: how a work stopped being where its point is, from its own
+ * statements, or null. A work houses nothing, so an end of existence is its
+ * removal unless the item says it stands again (`standsAfter`): *destroyed*
+ * where an event (`P793`) or the state of conservation says so (Nelson's
+ * Pillar, the Arch of Reunification), *removed* otherwise, a temporary work
+ * taken down among them (Running Fence, the Empress Joséphine, the Utah
+ * monolith).
  *
  * Read from statements alone, so an item that describes the original and says
- * nothing of the replica standing today is refused: the Barmaley Fountain's
- * states only its end in 1951 and that it was destroyed. A curator's pin puts
- * such a work back.
+ * nothing of the replica standing today reads as ended: the Barmaley
+ * Fountain's states only its end in 1951 and that it was destroyed, and a
+ * curator's *it still stands* answers it once.
  */
-export function removedWorkReason(facts: StandingFacts): string | null {
+function removedWorkEnd(facts: EndFacts): EndReading | null {
   if (!facts.ended || standsAfter(facts)) return null;
-  const when = facts.endedYear === null ? '' : ` in ${facts.endedYear}`;
-  const end = facts.endedAt;
-  // The latest inception before the end: what was taken down is what was set up last.
-  const lastInception = end === null ? null : facts.inceptions
-    .filter((time) => isEarlier(time, end))
-    .reduce<StatedTime | null>((latest, time) => (latest && !isEarlier(latest, time) ? latest : time), null);
-  const months = end && lastInception ? monthsBetween(lastInception, end) : null;
-  if (months !== null && months < 12) return `a temporary work, taken down${when}`;
   const destroyed = facts.events.some((event) => DESTROYED_EVENTS[event]) || facts.conservation.some((state) => DEMOLISHED[state]);
-  return `${destroyed ? 'destroyed' : 'removed'}${when}`;
+  return ended(destroyed ? 'destroyed' : 'removed');
 }
 
-/** Public art's and Monuments & memorials' reading of a gone work: a place's (#2259), then a work's (#2280). */
-export function goneWorkReason(facts: StandingFacts): string | null {
-  return goneReason(facts) ?? removedWorkReason(facts);
+/**
+ * Public art's and Monuments & memorials' reading of a work's end: what every
+ * kind reads as gone, a destroyed or lost class unless the remains are what a
+ * traveller stands in front of, then a work's removal (#2280). The Georgia
+ * Guidestones, filed as destroyed and bombed on 6 July 2022, read *destroyed*.
+ */
+export function workEnd(facts: EndFacts): EndReading | null {
+  const plain = plainlyGone(facts);
+  if (plain) return plain;
+  if (facts.destroyedClass && !holds(facts)) return ended('destroyed');
+  if (facts.lostClass) return ended(destroyedWord(facts));
+  return removedWorkEnd(facts);
 }
 
 const BATCH = 100;
@@ -191,6 +295,7 @@ interface LiveFacts {
   ended: boolean;
   endedYear: number | null;
   endedAt: StatedTime | null;
+  classes: Set<string>;
   use: Set<string>;
   conservation: Set<string>;
   /** By designation and start, so a designation the answer names twice counts once. */
@@ -260,6 +365,7 @@ function addRow(facts: LiveFacts, row: SparqlBinding): void {
     if (endedAt && facts.endedYear === null) facts.endedYear = endedAt.year;
     facts.endedAt ??= endedAt;
   }
+  if (row.class?.value) facts.classes.add(extractQid(row.class.value));
   if (row.use?.value) facts.use.add(extractQid(row.use.value));
   if (row.cons?.value) facts.conservation.add(extractQid(row.cons.value));
   if (row.herit?.value) facts.designations.set(`${row.herit.value} ${row.heritSince?.value ?? ''}`, liveTime(row.heritSince, row.heritSincePrecision));
@@ -311,13 +417,14 @@ const LIFETIME_VALUES = LIFETIME_PROPERTIES.map((property) => `("${property}" p:
  */
 async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<string, StandingFacts>> {
   const rows = await sparql(`
-    SELECT ?e ?end ?endPrecision ?use ?cons ?herit ?heritSince ?heritSincePrecision
+    SELECT ?e ?end ?endPrecision ?class ?use ?cons ?herit ?heritSince ?heritSincePrecision
            ?inception ?inceptionPrecision ?placedSince ?placedSincePrecision ?event
            ?datedProperty ?datedStatement ?dated ?datedPrecision ?datedCirca
            ?datedEvent ?eventStatement ?eventQualifier ?eventAt ?eventAtPrecision ?eventPart ?eventCirca WHERE {
       VALUES ?e { ${values(qids)} }
       { ?e p:P576 ?n . ?n a wikibase:BestRank ; ps:P576 ?end .
         OPTIONAL { ?n psv:P576 [ wikibase:timePrecision ?endPrecision ] } }
+      UNION { ?e wdt:P31 ?class }
       UNION { ?e wdt:P5817 ?use }
       UNION { ?e wdt:P5816 ?cons }
       UNION { ?e p:P1435 ?h . ?h a wikibase:BestRank ; ps:P1435 ?herit . FILTER NOT EXISTS { ?h pq:P582 ?hEnded }
@@ -337,7 +444,7 @@ async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<
     const qid = extractQid(row.e?.value ?? '');
     if (!isQid(qid)) continue;
     const facts = out.get(qid) ?? {
-      ended: false, endedYear: null, endedAt: null, use: new Set<string>(), conservation: new Set<string>(),
+      ended: false, endedYear: null, endedAt: null, classes: new Set<string>(), use: new Set<string>(), conservation: new Set<string>(),
       designations: new Map<string, StatedTime | null>(), inceptions: [], placedSince: [], events: new Set<string>(),
       dated: new Map<string, DatedStatement>(), datedEvents: new Map<string, DatedEvent>(),
     };
@@ -345,7 +452,7 @@ async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<
     out.set(qid, facts);
   }
   return new Map([...out].map(([qid, { designations, dated, datedEvents, ...f }]) => [qid, {
-    ...f, use: [...f.use], conservation: [...f.conservation], events: [...f.events],
+    ...f, classes: [...f.classes], use: [...f.use], conservation: [...f.conservation], events: [...f.events],
     heritage: designations.size > 0, designatedSince: [...designations.values()], dated: [...dated.values()],
     datedEvents: [...datedEvents.values()],
   }]));
@@ -353,31 +460,30 @@ async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<
 
 /**
  * Refuse, by name and with the reason, every item the run would write that
- * Wikidata says is gone, after the kind's rule and its tiers have decided: the
- * items leave `items` and join `filtered`, so a place the catalogue already
- * offers is refused as any refusal of it is — held for a curator, never
- * deleted. `reasonOf` is the kind's reading: a place's (`goneReason`) unless
- * the kind holds works (`goneWorkReason`). Returns how many it refused, for
- * the run's log.
+ * Wikidata says was never built (a proposal, a cancelled or abandoned
+ * project), after the kind's rule and its tiers have decided: the items leave
+ * `items` and join `filtered`, so a place the catalogue already offers is
+ * refused as any refusal of it is — held for a curator, never deleted. A place
+ * that stood and went is never refused here: its periods say it ended.
+ * Returns how many it refused, for the run's log.
  */
-export async function refuseGone<T>(
+export async function refuseNeverBuilt<T>(
   items: T[], filtered: FilteredEntity[], sparql: SparqlFn,
   of: { id: (item: T) => string; name: (item: T) => string; type?: (item: T) => string | null | undefined },
   logPrefix: string,
-  reasonOf: (facts: StandingFacts) => string | null = goneReason,
 ): Promise<number> {
   const facts = await fetchStandingFacts(sparql, items.map(of.id));
   const kept: T[] = [];
-  const gone: string[] = [];
+  const unbuilt: string[] = [];
   for (const item of items) {
     const known = facts.get(of.id(item));
-    const reason = known ? reasonOf(known) : null;
+    const reason = known ? neverBuiltReason(known) : null;
     if (!reason) { kept.push(item); continue; }
     const type = of.type?.(item);
     filtered.push({ externalId: of.id(item), name: of.name(item), reason, ...(type ? { type } : {}) });
-    gone.push(of.name(item));
+    unbuilt.push(of.name(item));
   }
   items.splice(0, items.length, ...kept);
-  if (gone.length) console.log(`${logPrefix} Refused as gone: ${gone.join(', ')}`);
-  return gone.length;
+  if (unbuilt.length) console.log(`${logPrefix} Refused as never built: ${unbuilt.join(', ')}`);
+  return unbuilt.length;
 }

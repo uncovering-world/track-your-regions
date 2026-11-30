@@ -77,7 +77,7 @@
 import type { PoolClient } from 'pg';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import {
-  admissionPinnedSql, keptAsFormerSql, MEMBERSHIPS, membershipAdmittedSql, membershipVisibleSql, placeOfferedSql, placeVisibleSql, sourcePlacesSql,
+  keptAsFormerSql, MEMBERSHIPS, membershipAdmittedSql, membershipVisibleSql, placeOfferedSql, placeVisibleSql, sourcePlacesSql,
   withTypeClaim,
 } from '../../db/membership.js';
 import { shownByPartsSql } from '../../db/readerPredicates.js';
@@ -93,9 +93,9 @@ import { distanceMeters, LOCATION_UNCHANGED_METERS, SHORT_MOVE_METERS } from '@t
 import { shortMovePassesSql } from '../../db/shortMove.js';
 import { isCommonsPictureUrl } from '../../types/urlSafety.js';
 import { lockExperience, lockIdentifiedPlace, lockSourcedExperience, type LockedExperience } from '../../db/experienceWriter.js';
-import { heldPeriodsOf, type RecordPeriods } from '../../db/placePeriodsWriter.js';
+import { heldPeriodsOf } from '../../db/placePeriodsWriter.js';
 import {
-  decideLifetime, withLifetimeChanges, writeLifetime, type LifetimeDecision, type LifetimeGate,
+  decideLifetime, withLifetimeChanges, writeLifetime, type LifetimeDecision, type LifetimeGate, type LifetimeView,
 } from './lifetimeWrites.js';
 import { keptForFamilies, otherFamiliesFields } from './fieldFamilies.js';
 import { isKindFact, splitKindFacts, withOwnFacts } from './kindFacts.js';
@@ -227,6 +227,13 @@ export const GATE = '(SELECT requires_curation FROM experience_sources WHERE id 
 const OWN_REFUSED = `COALESCE(NOT ${membershipAdmittedSql('sm')}, false)`;
 export const PLACE_HELD = `(${GATE} AND (${placeOfferedSql('e')} OR (${OWN_REFUSED} AND ${placeVisibleSql('e')})))`;
 /**
+ * A reader sees the place now, whatever the source: the end of its standing
+ * is asked over under any source (`lifetimeWrites.ts`, #2649). A place hidden
+ * behind its own membership's refusal is not seen, so a run that now admits
+ * it writes its end as an arrival's and it stays off today's lists.
+ */
+const PLACE_SEEN = placeOfferedSql('e');
+/**
  * A gated run whose own membership refuses the place stands behind none of
  * the place's fields (#2391): on a place a curator has passed it keeps them
  * as the place holds them, as the hold does, and it proposes none of its
@@ -309,10 +316,9 @@ function proposedBy(stored: Record<string, unknown> | null, changeSet: ChangeSet
 function storedPlaceSql(place: string, externalId: string): string {
   return `SELECT e.id, e.curated_fields, sm.missing_since, sm.source_membership,
          ${snapshotSelect('e.')}, ${MEMBERSHIP_TYPE_SELECT}, sm.facts AS own_facts,
-         (${admissionPinnedSql('sm')} AND ${membershipAdmittedSql('sm')}) AS kept_by_pin,
          (SELECT requires_curation FROM experience_sources WHERE id = $1) AS gated,
          ST_X(e.location) AS lon, ST_Y(e.location) AS lat,
-         ${PLACE_HELD} AS was_held, ${REFUSED_WRITER} AS refused_writer
+         ${PLACE_HELD} AS was_held, ${PLACE_SEEN} AS seen, ${REFUSED_WRITER} AS refused_writer
     FROM experiences e
     LEFT JOIN ${MEMBERSHIPS} sm ON sm.experience_id = e.id AND sm.source_id = $1 AND sm.external_id = ${externalId}
    WHERE e.id = ${place}`;
@@ -532,7 +538,7 @@ const namedRecord = (params: ExperienceUpsertParams): NamedRecord => ({ sourceId
 export interface UpsertOptions {
   dryRun?: boolean;
   syncLogId?: number | null;
-  lifetimes?: ReadonlyMap<string, RecordPeriods>;
+  lifetimes?: ReadonlyMap<string, LifetimeView>;
   /** What the list says of a World Heritage Site (`heritageWrites.ts`), on the run's own membership. */
   heritage?: HeritageReading;
   /** A new membership waits for a curator whatever its source's gate: a delisted site taken in from Wikidata (`delistedSites.ts`). */
@@ -560,7 +566,7 @@ async function previewHeritage(
   return withHeritageChanges(changeSet, decideHeritage(stored, reading, { gated, held, claimed: record?.curated_fields ?? [] }));
 }
 
-async function previewUpsert(sent: ExperienceUpsertParams, lifetime: RecordPeriods | undefined, heritage: HeritageReading | undefined): Promise<UpsertOutcome> {
+async function previewUpsert(sent: ExperienceUpsertParams, lifetime: LifetimeView | undefined, heritage: HeritageReading | undefined): Promise<UpsertOutcome> {
   // The place the run would write: its own membership's, or else the one an
   // item identifies, as the run finds it (unlocked, since nothing is written).
   const result = await pool.query(
@@ -625,7 +631,10 @@ async function previewUpsert(sent: ExperienceUpsertParams, lifetime: RecordPerio
     // rides along so it lands in the bucket that says it was refused.
     changeSet: await previewHeritage(withDates(
       proposedBy(row, computeChangeSet(snapshotFromRow(row), incoming, curatedFields, heldFromView)),
-      lifetime && decideLifetime(await heldPeriodsOf(pool, row.id), lifetime, storedPlaceGate(params.sourceId, row, curatedFields)),
+      lifetime && decideLifetime(
+        await heldPeriodsOf(pool, row.id), lifetime, storedPlaceGate(params.sourceId, row), undefined,
+        lifetime.membership ? await membershipStandingOf(row.id, params.sourceId) : undefined,
+      ),
     ), params, heritage, heldFromView),
     nameSnapshot: curatedFields.includes('name') || heldFromView
       ? (row.name as string)
@@ -739,18 +748,21 @@ async function sourceIsGated(sourceId: number): Promise<boolean> {
   return result.rows[0]?.requires_curation ?? false;
 }
 
-/** The lifetime gate over a place the run creates: no reader sees it, no curator has claimed or pinned it. */
-const newPlaceGate = (sourceId: number, gated: boolean): LifetimeGate =>
-  ({ sourceId, gated, held: false, claimed: [], pinned: false });
+/** The lifetime gate over a place the run creates: no reader sees it. */
+const newPlaceGate = (sourceId: number, gated: boolean): LifetimeGate => ({ sourceId, gated, held: false });
 
-/** The lifetime gate over a stored place, as its locked read (`storedPlaceSql`) answers it. */
-const storedPlaceGate = (sourceId: number, stored: Record<string, unknown>, claimed: readonly string[]): LifetimeGate => ({
+/** The lifetime gate over a stored place, as its read (`storedPlaceSql`) answers it. */
+const storedPlaceGate = (sourceId: number, stored: Record<string, unknown>): LifetimeGate => ({
   sourceId,
   gated: Boolean(stored.gated),
-  held: Boolean(stored.was_held),
-  claimed,
-  pinned: Boolean(stored.kept_by_pin),
+  held: Boolean(stored.seen),
 });
+
+/** What the place's membership in the source's kind holds of its own standing, for a preview of the gate. */
+async function membershipStandingOf(placeId: number, sourceId: number) {
+  const kind = (await pool.query<{ kind_id: number | null }>('SELECT kind_id FROM experience_sources WHERE id = $1', [sourceId])).rows[0]?.kind_id;
+  return kind ? (await heldPeriodsOf(pool, placeId, kind)).stood : undefined;
+}
 
 /** The change set with what the run wrote of the place's periods, where it read any. */
 const withDates = (changeSet: ChangeSetResult, dates: LifetimeDecision | undefined): ChangeSetResult =>
@@ -767,21 +779,20 @@ async function writeOwnLifetime(
   locked: LockedExperience | null,
   row: Record<string, unknown>,
   params: ExperienceUpsertParams,
-  lifetime: RecordPeriods | undefined,
-  held: boolean,
+  lifetime: LifetimeView | undefined,
+  seen: boolean,
 ): Promise<LifetimeDecision | undefined> {
   if (lifetime === undefined) return undefined;
   const lock = locked ?? (await lockExperience(client, row.id as number))?.lock;
-  const record = (await client.query<{ id: number; kept_by_pin: boolean; gated: boolean }>(
-    `SELECT m.id, (${admissionPinnedSql('m')} AND ${membershipAdmittedSql('m')}) AS kept_by_pin, s.requires_curation AS gated
+  const record = (await client.query<{ id: number; kind_id: number; gated: boolean }>(
+    `SELECT m.id, m.kind_id, s.requires_curation AS gated
        FROM ${MEMBERSHIPS} m JOIN experience_sources s ON s.id = m.source_id
       WHERE m.source_id = $1 AND m.external_id = $2 AND m.kind_id IS NOT NULL`,
     [params.sourceId, params.externalId],
   )).rows[0];
   if (!lock || !record) throw new Error(`The run's record of ${params.externalId} is not where its upsert wrote it`);
-  const claimed = Array.isArray(row.curated_fields) ? row.curated_fields as string[] : [];
-  return writeLifetime(client, lock, record.id, lifetime, {
-    sourceId: params.sourceId, gated: record.gated, held, claimed, pinned: record.kept_by_pin,
+  return writeLifetime(client, lock, { id: record.id, kindId: record.kind_id }, lifetime, {
+    sourceId: params.sourceId, gated: record.gated, held: seen,
   });
 }
 
@@ -909,7 +920,7 @@ async function writeUnderLock(
   client: PoolClient,
   sent: ExperienceUpsertParams,
   options: UpsertOptions,
-  lifetime: RecordPeriods | undefined,
+  lifetime: LifetimeView | undefined,
 ): Promise<UpsertOutcome> {
   const syncLogId = options.syncLogId ?? null;
   // The lock first, in a statement of its own — the mode every curator write
@@ -1254,7 +1265,7 @@ async function writeUnderLock(
   const row = result.rows[0];
   const before = stored && !row.inserted ? snapshotFromRow(stored) : null;
   const incoming = snapshotFromParams(written, await incomingOutline(client, params, stored ?? null), shortMove);
-  const dates = await writeOwnLifetime(client, locked, row, params, lifetime, held);
+  const dates = await writeOwnLifetime(client, locked, row, params, lifetime, Boolean(stored?.seen));
   const heritage = await writeOwnHeritage(client, locked, row, params, options.heritage, held);
   const changeSet = withHeritageChanges(withDates(
     proposedBy(stored, computeChangeSet(before, incoming, withTypeClaim(row.curated_fields, stored?.type_claimed), held)), dates,

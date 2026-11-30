@@ -17,6 +17,7 @@ import { orchestrateSync, getSyncStatus, cancelSync } from './syncOrchestrator.j
 import type { FilteredEntity, ProcessItemResult, SyncRunContext, SyncServiceConfig } from './syncContract.js';
 import type { PlaceGather } from './places/gather.js';
 import { sharedWorksOf } from './places/sharedWorks.js';
+import { venueEnd } from './places/gone.js';
 import type { SharedWorks } from './museum/worksGather.js';
 import type { ChangeSetResult } from './changeSet.js';
 import type {
@@ -39,7 +40,7 @@ import {
 } from './wikidataUtils.js';
 import { upsertVenueTreasures } from './museum/treasureWriter.js';
 import { POOL_MIN_SITELINKS } from './museum/queries.js';
-import { fetchWikipediaEditions, type SparqlFn } from './wikidataQueries.js';
+import { fetchWikipediaEditions, MUSEUM_ROOT, type SparqlFn } from './wikidataQueries.js';
 import { measureWorksCoverage, worksCoverageSkipReason } from './museum/worksCoverage.js';
 import {
   fetchCommonsCredits,
@@ -542,7 +543,9 @@ export function museumSource(
       progress, options.refreshCache === true, gather ? sharedWorksOf(gather, progress) : undefined,
     ),
     processItem: processMuseum,
-    // Each museum's lifetime, from its own item, with no end of the place (#1719).
+    // Each venue's lifetime, from its own item: the building read as a building,
+    // and a museum's own closing as its Art Museums membership's (#1719, #2649).
+    lifetimeReading: { end: venueEnd, membership: { house: MUSEUM_ROOT } },
     lifetimeItem: (m) => m.qid,
     getItemName: (m) => m.details?.museumLabel || m.label,
     getItemId: (m) => m.qid,

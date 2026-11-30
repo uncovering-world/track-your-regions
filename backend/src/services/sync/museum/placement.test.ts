@@ -220,11 +220,11 @@ describe('a work filed under a department and a room (the Louvre, 2026)', () => 
   // Louvre *Palace* rather than the museum, which is a building and no venue —
   // so the location side resolves to nothing and the department carries it.
   const world: Record<string, VenueFacts & { parents: string[] }> = {
-    Q19675: { qid: 'Q19675', classes: ['Q207694'], lat: 48.86, lon: 2.34, dissolved: null, parents: [] },
-    Q3044768: { qid: 'Q3044768', classes: ['Q11681271'], lat: null, lon: null, dissolved: null, parents: ['Q19675'] },
-    Q4032340: { qid: 'Q4032340', classes: ['Q667276'], lat: null, lon: null, dissolved: null, parents: ['Q14619172'] },
-    Q14619172: { qid: 'Q14619172', classes: ['Q667276'], lat: null, lon: null, dissolved: null, parents: ['Q1075988'] },
-    Q1075988: { qid: 'Q1075988', classes: ['Q16560'], lat: 48.86, lon: 2.33, dissolved: null, parents: [] },
+    Q19675: { qid: 'Q19675', classes: ['Q207694'], lat: 48.86, lon: 2.34, parents: [] },
+    Q3044768: { qid: 'Q3044768', classes: ['Q11681271'], lat: null, lon: null, parents: ['Q19675'] },
+    Q4032340: { qid: 'Q4032340', classes: ['Q667276'], lat: null, lon: null, parents: ['Q14619172'] },
+    Q14619172: { qid: 'Q14619172', classes: ['Q667276'], lat: null, lon: null, parents: ['Q1075988'] },
+    Q1075988: { qid: 'Q1075988', classes: ['Q16560'], lat: 48.86, lon: 2.33, parents: [] },
   };
   const facts = (q: string) => world[q];
   const parentsOf = (q: string) => world[q]?.parents ?? [];
@@ -264,7 +264,7 @@ describe('a work filed under a department and a room (the Louvre, 2026)', () => 
     // Room 345 is P361 of the museum itself rather than of the palace, so this
     // one resolves on the location side — the same answer by the other road.
     world.Q19060517 = {
-      qid: 'Q19060517', classes: ['Q667276'], lat: null, lon: null, dissolved: null, parents: ['Q19675'],
+      qid: 'Q19060517', classes: ['Q667276'], lat: null, lon: null, parents: ['Q19675'],
     };
     expect(placeArtwork([s('Q19060517', 'P276')], resolveThroughAncestry, ancestryOf)).toEqual(['Q19675']);
   });

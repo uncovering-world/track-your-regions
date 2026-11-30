@@ -19,7 +19,6 @@ export interface VenueFacts {
   classes: string[];
   lat: number | null;
   lon: number | null;
-  dissolved: string | null;
   /**
    * Whether the entity is an organisation of several houses (#798,
    * `VenueGraph.isOrganisation`): a museum it counts among its parts stands
@@ -133,12 +132,6 @@ export function museumRule(classes: ReadonlySet<string>): VenueRule {
 }
 
 /**
- * What a dissolution of unknown date is read as: Wikidata says the venue
- * closed and nobody can say when, which refuses it as surely as a date does.
- */
-export const DISSOLVED_UNKNOWN = 'unknown';
-
-/**
  * Whether a holding class is forgiven (#1617): the entity also carries a class
  * of the rule, stands somewhere of its own and is one house, not an umbrella of
  * several. The Frick Collection and the Carnegie Museum of Art are museums
@@ -157,10 +150,10 @@ export function venueVerdict(e: VenueFacts, rule: VenueRule): VenueResult {
   if (killed.length) {
     return { pass: false, reason: `kill-list: ${killed.map((c) => KILL_CLASSES[c]).join('; ')}` };
   }
-  if (e.dissolved) {
-    const when = e.dissolved === DISSOLVED_UNKNOWN ? ', date unknown' : ` ${e.dissolved.slice(0, 10)}`;
-    return { pass: false, reason: `dissolved${when} (P576)` };
-  }
+  // A venue whose item ends its existence is not refused: a museum's own end is
+  // its closing, read as its membership's own standing, and any other venue's is
+  // its building's, read by the building rule (`venueEnd`), which leaves Bamberg
+  // Cathedral standing past the fire of 1081 (#2649).
   if (!e.classes.some((c) => rule.classes.has(c))) {
     return { pass: false, reason: `not a ${rule.noun} class` };
   }
