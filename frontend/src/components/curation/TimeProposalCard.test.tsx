@@ -89,8 +89,11 @@ describe('a proposed closure', () => {
   });
 
   it("states Turku Cathedral's two ends, and keeps them as they stand on a yes", async () => {
-    show([TURKU]);
-    expect(screen.getByText(/It gives .+ to .+2028\./)).toBeTruthy();
+    // Today is in 2026, the year of the start: it still names that year, or "Feb 9" reads as 2028's.
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 10, 30));
+    try { show([TURKU]); } finally { vi.useRealTimers(); }
+    expect(screen.getByText(/It gives (9 Feb 2026|Feb 9, 2026) to (2 Dec 2028|Dec 2, 2028)\./)).toBeTruthy();
     choose('Closed until then', /News or a notice/);
     await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(9001, { proposalId: 32, answer: 'yes', reasonCode: 'official-notice' }));
   });

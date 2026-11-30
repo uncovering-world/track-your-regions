@@ -16,12 +16,15 @@ export interface HeritageDay { year: number; month: number | null; day: number |
 /** A period on a list: when it began, whether it ended, and when. */
 export interface HeritageSpan { from: HeritageDay | null; ended: boolean; until: HeritageDay | null }
 
-const dayText = (date: HeritageDay | null): string => (date ? formatApproximateDate(date) : 'not known');
+const dayText = (date: HeritageDay | null, alwaysYear = false): string => (date ? formatApproximateDate(date, alwaysYear) : 'not known');
 
-/** "2004 – 21 Jul 2021": a period's two ends, an open one as "Since 1987". */
+/**
+ * "2004 – 21 Jul 2021": a period's two ends, an open one as "Since 1987". Where
+ * both ends show, each names its year, or a bare "9 Feb" reads as the other end's.
+ */
 export function spanText(period: HeritageSpan): string {
   if (!period.ended) return `Since ${dayText(period.from)}`;
-  return `${dayText(period.from)} – ${dayText(period.until)}`;
+  return `${dayText(period.from, true)} – ${dayText(period.until, true)}`;
 }
 
 /**

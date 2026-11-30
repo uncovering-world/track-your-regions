@@ -8,7 +8,7 @@
  * person whose job is to catch false statements.
  */
 
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import {
   fieldLabel, keyMeaningOf, languageName, meaningOf, tagLabel, type ChangeContext,
@@ -140,6 +140,20 @@ describe('values as readers see them', () => {
     cleanup();
     render(<>{meaningOf('heritage.criteria').render?.(['(i)'], cologne, 'before')}</>);
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
+  });
+
+  describe('a range of days in the year it starts', () => {
+    afterEach(() => vi.useRealTimers());
+
+    it('names the year of both ends, or the start reads as the end year', () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date(2026, 10, 30));
+      const day = (year: number, month: number, d: number) => ({ year, month, day: d });
+      const span = { from: day(2026, 2, 9), ended: true, until: day(2028, 12, 2) };
+      expect(said('heritage.listing', [span])).toMatch(/^(9 Feb 2026|Feb 9, 2026) – (2 Dec 2028|Dec 2, 2028)$/);
+      // An open stay has one end: this year's day stays as it reads elsewhere.
+      expect(said('heritage.listing', [{ ...span, ended: false, until: null }])).toMatch(/^Since (9 Feb|Feb 9)$/);
+    });
   });
 
   it('reads a listing as its span, and a delisting as one', () => {
