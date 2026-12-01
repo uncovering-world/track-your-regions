@@ -1172,8 +1172,8 @@ replaces it in the reference model (`what`), the area slice and the issue that r
 - **`pending`**: the slice is still to come. Its mentions are the slice's debt, printed as a count
   per entry, and never fail.
 
-An entry finds a mention by `names`, each matched as a whole identifier (`part_kind` is not
-found in `part_kinds`), and, where a name alone cannot say it, by `pattern`, a regular
+An entry finds a mention by `names`, each matched as a whole identifier (`kind_id` is not
+found in `kind_ids`), and, where a name alone cannot say it, by `pattern`, a regular
 expression tested line by line. A pattern is written
 for the use it retires and nothing else: a point's `existence` is found as a column, a value or a
 type, never as the word in "the existence check" or Wikivoyage's `pageExistence`. A `floor`

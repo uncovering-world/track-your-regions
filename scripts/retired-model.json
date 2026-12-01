@@ -251,15 +251,15 @@
       ],
       "slice": "S3",
       "issue": 2650,
-      "state": "pending"
+      "state": "retired"
     },
     {
       "id": "claims-as-jsonb",
       "what": "a claim read off curated_fields as JSON; the reference model holds a curator's word as a claim (claims, claim_versions)",
-      "pattern": "\\bcurated_fields\\s*(?:\\?\\|?|\\?&|@>|->>?|#>>?)",
+      "pattern": "\\bcurated_fields\\s*(?:\\?(?![?.:])\\|?|\\?&|@>|->>?|#>>?)",
       "slice": "S3",
       "issue": 2650,
-      "state": "pending"
+      "state": "retired"
     },
     {
       "id": "run-flag-and-bars",
