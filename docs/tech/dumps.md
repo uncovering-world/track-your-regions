@@ -475,7 +475,10 @@ which reads the file twice through `readDump`, each pass verified:
    depicts or commemorates (P180, P547, `SUBJECT_PROPERTIES`, one hop and one
    way: Sardar Vallabhbhai Patel, whom the Statue of Unity depicts, has no
    coordinate, #1832; measured on 2026-10-23 at about 38 300 items and
-   2.5 GB, 1.35% of the kept bytes), every item that
+   2.5 GB, 1.35% of the kept bytes), the people a seed names as its creator
+   or architect (P170, P84, `MAKER_PROPERTIES`, the same way: the card links
+   Bernini, Saint Peter's Square's architect, to his English article, #2712;
+   kept apart from `SUBJECT_PROPERTIES`, which `keepsSubjects` reads), every item that
    names a seed through one of those place properties, every item whose chain of P276, P361 and
    P195 reaches a coordinate within `CHAIN_DEPTH` steps with every item on the
    way, and every property. A cast with a coordinate keeps the group it is based on through
