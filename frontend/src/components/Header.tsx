@@ -13,6 +13,11 @@ import { useAppAddress } from '../hooks/useAppAddress';
 import { useNavigation } from '../hooks/useNavigation';
 import type { AppMode } from '../utils/appUrl';
 
+/** Out of sight but still the page's name to a screen reader: on a phone the bar has no room for it. */
+const PHONE_HIDDEN = {
+  position: 'absolute', width: '1px', height: '1px', margin: 0, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap',
+} as const;
+
 export function Header() {
   const { mode, toggleMode } = useAppTheme();
   const navigate = useNavigate();
@@ -51,11 +56,12 @@ export function Header() {
     <AppBar position="static" color="primary" elevation={1}>
       <Toolbar>
         <PublicIcon sx={{ mr: 2 }} />
-        <Typography variant="h6" component="h1" sx={{ mr: 3 }}>
+        <Typography variant="h6" component="h1" sx={theme => ({ mr: 3, [theme.breakpoints.down('sm')]: PHONE_HIDDEN })}>
           Track Your Regions
         </Typography>
-        {/* View toggle */}
-        <Box sx={{ display: 'flex', gap: 0.5, mr: 'auto' }}>
+        {/* View toggle. On a phone the buttons drop their icons, as the title drops out of
+            sight above: at 400 px the bar was 516 px wide and pushed the page sideways (#2700). */}
+        <Box sx={{ display: 'flex', gap: 0.5, mr: 'auto', '& .MuiButton-startIcon': { display: { xs: 'none', sm: 'inherit' } } }}>
           <Button
             color="inherit"
             size="small"
