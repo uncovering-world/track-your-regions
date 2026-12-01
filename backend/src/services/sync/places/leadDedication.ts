@@ -39,7 +39,12 @@
  * is asked about a lead only where no answer of its own holds the lead's
  * current revision, and a lead that did not change keeps its reading from one
  * pass to the next. A failed call keeps nothing, and the place is asked again
- * on the next pass. A deployment without both keys reads no lead.
+ * on the next pass. Until then a model that could not be asked stands by its
+ * answer about the lead's last revision, where it holds one and the other
+ * model names the same link: a failed call says nothing new of the lead. A
+ * lead neither reading answers is unread, and the run leaves the place's line
+ * as it is (`SubjectReading.unread`). A deployment without both keys reads no
+ * lead, and leaves every line the step would have read as it is.
  */
 
 // ADR-0064: raw parameterized SQL on the pool, typed by the generated rows.
@@ -78,6 +83,14 @@ const ENGLISH: Edition = { wiki: 'enwiki', host: 'en', language: null };
 
 /** How many places are asked about at once, each of them of both models together. */
 const CONCURRENT_PLACES = 4;
+
+/**
+ * The form a link's title is offered to a model in. A strict structured
+ * output refuses a double quote inside an enum's string (OpenAI: "\" is not
+ * allowed in string literals"), so one is offered as a typographic quote, in
+ * the lead's mark and the answer's shape alike, and read back as the title.
+ */
+export const offeredTitle = (title: string): string => title.replace(/"/g, '\u201D');
 
 /** The answer's shape: whether a dedication is stated, and which of the lead's links names it, or none. */
 export function dedicationSchema(titles: readonly string[]): Record<string, unknown> {
@@ -125,14 +138,25 @@ export function dedicationQuestion(name: string, lead: string, titles: readonly 
 /**
  * A lead as the models read it: the marked prose with what could close its
  * fence or break a line taken out (a lead keeps its paragraphs), cut at
- * `MAX_LEAD_CHARS`, and the titles of the marks left whole in it.
+ * `MAX_LEAD_CHARS`, and the titles of the marks left whole in it, each with
+ * the form it is offered in (`offeredTitle`), in the same order. A title whose
+ * offered form another title already has is not offered.
  */
-export function promptLead(wikitext: string): { text: string; titles: string[] } {
+export function promptLead(wikitext: string): { text: string; titles: string[]; offered: string[] } {
   const marked = markedLead(wikitext);
-  const text = marked.text
+  let text = marked.text
     .replace(/[\u0000-\u0009\u000B-\u001F\u007F-\u009F<>]/g, ' ')
     .slice(0, MAX_LEAD_CHARS);
-  return { text, titles: marked.titles.filter((title) => text.includes(`→${title}⟧`)) };
+  const titles: string[] = [];
+  const offered: string[] = [];
+  for (const title of marked.titles.filter((t) => text.includes(`→${t}⟧`))) {
+    const shown = offeredTitle(title);
+    if (offered.includes(shown)) continue;
+    if (shown !== title) text = text.replaceAll(`→${title}⟧`, `→${shown}⟧`);
+    titles.push(title);
+    offered.push(shown);
+  }
+  return { text, titles, offered };
 }
 
 /** One field of a parsed answer, or undefined where the answer is no object. */
@@ -240,41 +264,76 @@ interface Asked {
   revid: number;
   text: string;
   titles: string[];
+  /** Each title in the form a model is offered it (`offeredTitle`), in the order of `titles`. */
+  offered: string[];
   wiki: string;
   language: string | null;
+}
+
+/** One model's answer about one lead: the article it names, whether it answered, and whether that answer is about an older revision. */
+interface ModelAnswer {
+  link: string | null;
+  read: boolean;
+  stale?: true;
+}
+
+/** A kept answer's article, where the lead still links it. */
+const keptLink = (kept: KeptAnswer, asked: Asked): string | null => (kept.link && asked.titles.includes(kept.link) ? kept.link : null);
+
+/**
+ * The answer of a model that could not be asked about the lead as it stands:
+ * its kept answer about an older revision of it, marked as such, or none.
+ */
+function lastAnswer(asked: Asked, model: DedicationModel, kept: KeptAnswer | undefined, why: string): ModelAnswer {
+  const stands = kept ? `its answer about revision ${kept.revid} stands` : 'the lead stays unread';
+  console.warn(`[Commemorates] ${model.model} did not read the lead of ${asked.title} (${asked.wiki}) for a dedication: ${why}; ${stands}`);
+  return kept ? { link: keptLink(kept, asked), read: true, stale: true } : { link: null, read: false };
 }
 
 /**
  * The article a model names for one lead: its kept answer where that holds the
  * lead's revision, otherwise asked and kept. An answer that cannot be read (a
- * refusal, one cut at the limit, one outside the asked shape) is not kept and
- * leaves the lead unread, so the next pass asks again and no other lead of the
- * place is read in its stead on this one.
+ * failed call, a refusal, one cut at the limit, one outside the asked shape)
+ * is not kept, so the next pass asks again; on this one the model's answer
+ * about an older revision stands in for it (`lastAnswer`), and without one the
+ * lead is unread and no other lead of the place is read in its stead.
  */
-async function linkOf(
-  asked: Asked, model: DedicationModel, kept: KeptAnswer | undefined, store: LeadAnswerStore,
-): Promise<{ link: string | null; read: boolean }> {
-  if (kept?.revid === asked.revid) return { link: kept.link && asked.titles.includes(kept.link) ? kept.link : null, read: true };
-  const answer = await model.ask(dedicationQuestion(asked.name, asked.text, asked.titles, asked.language));
-  if (answer === null || !withinShape(answer, asked.titles)) return { link: null, read: false };
-  const link = linkNamed(answer, asked.titles);
-  await store.keep(asked.wiki, asked.title, model.model, { revid: asked.revid, link });
+async function linkOf(asked: Asked, model: DedicationModel, kept: KeptAnswer | undefined, reader: LeadDedicationReader): Promise<ModelAnswer> {
+  if (kept?.revid === asked.revid) return { link: keptLink(kept, asked), read: true };
+  let answer: unknown;
+  try {
+    answer = await model.ask(dedicationQuestion(asked.name, asked.text, asked.offered, asked.language));
+  } catch (error) {
+    if (reader.isCancelled?.()) throw error;
+    return lastAnswer(asked, model, kept, error instanceof Error ? error.message : String(error));
+  }
+  if (answer === null || !withinShape(answer, asked.offered)) return lastAnswer(asked, model, kept, 'no readable answer');
+  const offered = linkNamed(answer, asked.offered);
+  const link = offered === null ? null : asked.titles[asked.offered.indexOf(offered)];
+  await reader.store.keep(asked.wiki, asked.title, model.model, { revid: asked.revid, link });
   return { link, read: true };
 }
 
-/** The article both models name for one lead, or null; a failed call or an unreadable answer names none and leaves the lead unread. */
+/**
+ * The article both models name for one lead, or null. A model's answer about
+ * an older revision counts only where the other names the same article: it
+ * says nothing new of the lead, so where they differ, or agree on none, the
+ * lead is unread, as it is where a model has no answer at all.
+ */
 async function agreedOf(
   asked: Asked, reader: LeadDedicationReader, kept: ReadonlyMap<string, KeptAnswer> | undefined,
 ): Promise<{ link: string | null; read: boolean }> {
   try {
     // Both calls settle before a failure is passed on, so neither is left uncounted.
-    const settled = await Promise.allSettled(reader.models.map((model) => linkOf(asked, model, kept?.get(model.model), reader.store)));
+    const settled = await Promise.allSettled(reader.models.map((model) => linkOf(asked, model, kept?.get(model.model), reader)));
     const answers = settled.map((result) => {
       if (result.status === 'rejected') throw result.reason;
       return result.value;
     });
     if (answers.some((answer) => !answer.read)) return { link: null, read: false };
-    return { link: agreedLink(answers.map((answer) => answer.link)), read: true };
+    const link = agreedLink(answers.map((answer) => answer.link));
+    if (!link && answers.some((answer) => answer.stale)) return { link: null, read: false };
+    return { link, read: true };
   } catch (error) {
     if (reader.isCancelled?.()) throw error;
     console.warn(`[Commemorates] the lead of ${asked.title} (${asked.wiki}) was not read for a dedication: ${error instanceof Error ? error.message : String(error)}`);
@@ -373,8 +432,8 @@ async function readEdition(edition: Edition, titleOf: ReadonlyMap<string, string
   const leads = english ? await pass.wiki.leads(titles, true) : await pass.wiki.leads(titles, true, edition.host);
   const nameOf = new Map([...titleOf].map(([qid, title]) => [title, pass.places.get(qid)?.label ?? title] as const));
   const asked = [...leads].flatMap(([title, { wikitext, revid }]): Asked[] => {
-    const { text, titles: linked } = promptLead(wikitext);
-    return linked.length ? [{ title, name: nameOf.get(title) ?? title, revid, text, titles: linked, wiki: edition.wiki, language: edition.language }] : [];
+    const { text, titles: linked, offered } = promptLead(wikitext);
+    return linked.length ? [{ title, name: nameOf.get(title) ?? title, revid, text, titles: linked, offered, wiki: edition.wiki, language: edition.language }] : [];
   });
   pass.asked += asked.length;
   const { agreed, unread } = await agreedLinks(asked, pass.reader, edition.wiki);
@@ -403,7 +462,8 @@ function byEdition(own: ReadonlyMap<string, OwnArticle>): Array<[Edition, Map<st
  * lead that cannot be read or one that links nothing is not asked. `kinds`
  * and `articles` learn the items named; `wikidata` is the run's door to what
  * a subject is, to a place's own-language article and to an item's English
- * article.
+ * article. Answers the places whose lead a failed fetch or call left unread,
+ * of whom the pass knows nothing new; a cancelled pass answers none.
  */
 export async function readLeadDedications(
   places: readonly CommemorationPlace[],
@@ -412,7 +472,7 @@ export async function readLeadDedications(
   wiki: CommemorationWiki,
   wikidata: LeadWikidata,
   reader: LeadDedicationReader,
-): Promise<void> {
+): Promise<Set<string>> {
   const pass: Pass = { places: new Map(places.map((place) => [place.qid, place])), readings, stores, wiki, wikidata, reader, asked: 0 };
   const unanswered = (qid: string) => !readings.get(qid)?.commemorates;
   const englishTitles = new Map(places.flatMap((place) => {
@@ -422,11 +482,12 @@ export async function readLeadDedications(
   try {
     const unread = englishTitles.size ? await readEdition(ENGLISH, englishTitles, pass) : new Set<string>();
     const rest = [...pass.places.keys()].filter((qid) => unanswered(qid) && !unread.has(qid));
-    if (!rest.length || reader.isCancelled?.()) return;
+    if (!rest.length || reader.isCancelled?.()) return unread;
     for (const [edition, titleOf] of byEdition(await wikidata.ownArticles(rest))) {
-      if (reader.isCancelled?.()) return;
-      await readEdition(edition, titleOf, pass);
+      if (reader.isCancelled?.()) return unread;
+      for (const qid of await readEdition(edition, titleOf, pass)) unread.add(qid);
     }
+    return unread;
   } finally {
     // A cancelled pass has paid for the calls it made too.
     await Promise.all(reader.models.map((model) => model.logUsage(`Dedications read from ${pass.asked} leads`)));

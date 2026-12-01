@@ -81,6 +81,37 @@ describe('a run writing a place\'s lines', () => {
   });
 });
 
+describe('a line the pass could not read', () => {
+  // The Soviet War Memorial in the Tiergarten (Q32660126): its lead names the Battle of Berlin (Q154182),
+  // which two models read alike; on a pass whose model calls failed, nothing new is known of it.
+  const BATTLE_OF_BERLIN: CommemoratedSubject = { item: 'Q154182', label: 'Battle of Berlin', articleUrl: null, readFrom: 'lead-reading' };
+  const stored: HeldLines = { commemorates: held(line('lead', BATTLE_OF_BERLIN)) };
+  const unread = { commemorates: null, depicts: null, unread: ['commemorates'] as const };
+
+  it('stands as the place holds it, with nothing written, held or filed, on a place a reader sees or not', () => {
+    const nothing = { write: {}, written: [], held: [], claimed: [] };
+    expect(decideSubjects(stored, unread, open)).toEqual(nothing);
+    expect(decideSubjects(stored, unread, gated)).toEqual(nothing);
+    expect(decideSubjects({}, unread, open)).toEqual(nothing);
+  });
+
+  it('files again the proposal an earlier pass held and nobody answered, so the curator is still asked', () => {
+    const proposed = line('lead', BATTLE_OF_BERLIN);
+    expect(decideSubjects({}, unread, gated, { commemorates: proposed }).held.map((change) => [change.field, change.old, change.new, change.held]))
+      .toEqual([['subjects.commemorates', null, proposed, true]]);
+    // Nothing is held where the gate no longer holds the place, the line is claimed, or the place already holds what was proposed.
+    expect(decideSubjects({}, unread, open, { commemorates: proposed }).held).toEqual([]);
+    expect(decideSubjects(stored, unread, { ...gated, claimed: ['subjects.commemorates'] }, { commemorates: null }).held).toEqual([]);
+    expect(decideSubjects(stored, unread, gated, { commemorates: line('commemorates', BATTLE_OF_BERLIN) }).held).toEqual([]);
+  });
+
+  it('still lets the line the pass read through, less whoever the standing line lists', () => {
+    const depicts = shows('depicts', { ...BATTLE_OF_BERLIN, readFrom: 'statement', statement: 'Q32660126$0a1b2c3d-0000-4000-8000-000000000004' }, GARUDA);
+    const decision = decideSubjects(stored, { ...unread, depicts }, open);
+    expect(decision.write).toEqual({ depicts: { value: shows('depicts', GARUDA), sourceId: MONUMENTS } });
+  });
+});
+
 describe('a line no reader stands behind (ADR-0190)', () => {
   it('is read as nobody, and taken off through the gate', () => {
     const stored: HeldLines = { commemorates: held(line('commemorates', LINCOLN)) };

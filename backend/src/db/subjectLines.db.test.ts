@@ -5,6 +5,7 @@ import { lockExperience, type LockedExperience } from './experienceWriter.js';
 import { isSubjectOnBothLines, placeSubjectLines, subjectLinesOf, writeSubjectLines } from './subjectWriter.js';
 import { CURATOR_SOURCE_ID } from './membership.js';
 import { nobodyStandsBehind, writeSubjects } from '../services/sync/subjectWrites.js';
+import { insertChange } from '../testSupport/changes.js';
 
 /**
  * A place's subject lines as rows (`db/init/04-subjects.sql`, #2650), executed
@@ -211,6 +212,33 @@ describe('a place\'s subject lines as rows (#2650)', () => {
       expect(removal.written.map((change) => [change.field, change.new])).toEqual([['subjects.commemorates', null]]);
       expect(await placeSubjectLines(client, LINCOLN_MEMORIAL)).toEqual({});
       expect(await nobodyStandsBehind(client, LINCOLN_MEMORIAL, worship)).toBe(false);
+    });
+  });
+
+  it('keeps a held proposal asked through a pass that could not read the line, under that pass (#2690)', async () => {
+    await inTransaction(async (client, lock) => {
+      // Shaheed Minar, shown under Monuments & memorials, and an earlier pass's held proposal of its dedication.
+      await client.query(
+        `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curation_state)
+         SELECT $1, s.kind_id, s.id, 'Q9633001', 'admitted', 'verified' FROM experience_sources s WHERE s.id = $2`,
+        [SHAHEED_MINAR, MONUMENTS],
+      );
+      const earlier = (await client.query<{ id: number }>(
+        `INSERT INTO experience_sync_logs (source_id, status, completed_at) VALUES ($1, 'success', NOW()) RETURNING id`, [MONUMENTS],
+      )).rows[0].id;
+      const proposed = { via: 'lead', subjects: [LANGUAGE_MOVEMENT] };
+      await insertChange(client, {
+        syncLogId: earlier, experienceId: SHAHEED_MINAR, externalId: 'Q9633001', changeType: 'held',
+        fields: [{ field: 'subjects.commemorates', old: null, new: proposed, held: true }],
+      });
+      await client.query('UPDATE source_records SET pending_change_sync_log_id = $2 WHERE experience_id = $1', [SHAHEED_MINAR, earlier]);
+      // This pass's models could not be asked about the lead: the line stands, and the question is filed again.
+      const decision = await writeSubjects(client, await lock(SHAHEED_MINAR), { commemorates: null, depicts: null, unread: ['commemorates'] }, {
+        sourceId: MONUMENTS, held: true, claimed: [],
+      });
+      expect(decision.write).toEqual({});
+      expect(decision.held.map((change) => [change.field, change.old, change.new])).toEqual([['subjects.commemorates', null, proposed]]);
+      expect(await placeSubjectLines(client, SHAHEED_MINAR)).toEqual({});
     });
   });
 

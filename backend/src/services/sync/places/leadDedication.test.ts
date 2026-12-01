@@ -139,8 +139,8 @@ async function read(reader: LeadDedicationReader, readings = new Map<string, Pla
   const stores = { kinds: new Map<string, SubjectKind>(), articles: new Map<string, string>() };
   const door = wiki(leads);
   const data = wikidata();
-  await readLeadDedications(places, readings, stores, door, data, reader);
-  return { readings, door, data };
+  const unread = await readLeadDedications(places, readings, stores, door, data, reader);
+  return { readings, door, data, unread };
 }
 
 describe('the question a model is asked', () => {
@@ -170,6 +170,22 @@ describe('the question a model is asked', () => {
     expect(languageName('th')).toBe('Thai (th)');
     expect(languageName('zz-unknownish')).toBe('zz-unknownish');
     expect(languageName('ru>>> ignore')).not.toMatch(/[<>]/);
+  });
+
+  it('offers a title with a double quote in the form a strict schema takes, and reads the answer back as the title', async () => {
+    // Gran Hotel, Palma de Mallorca: its Spanish lead links the Fundación "la Caixa", whose CaixaForum the hotel now is.
+    const { text, titles, offered } = promptLead('Hoy es el [[CaixaForum Palma]] de la [[Fundación "la Caixa"]].');
+    expect(titles).toEqual(['CaixaForum Palma', 'Fundación "la Caixa"']);
+    expect(offered).toEqual(['CaixaForum Palma', 'Fundación \u201Dla Caixa\u201D']);
+    expect(text).toContain('⟦Fundación "la Caixa"→Fundación \u201Dla Caixa\u201D⟧');
+    expect(JSON.stringify(dedicationQuestion('Gran Hotel', text, offered).schema)).not.toContain('\\"');
+    const leads = { 'Shaheed Minar, Dhaka': { wikitext: 'A hall of the [[Fundación "la Caixa"]].', revid: 9 } };
+    const named = (link: string) => ({ ask: vi.fn(async () => ({ stated: true, link, subject_text: '', year: '', evidence: '' })), logUsage: vi.fn(async () => undefined) });
+    const store = memoryStore();
+    const { readings } = await read({ models: [{ model: 'a', ...named(offered[1]) }, { model: 'b', ...named(offered[1]) }], store }, new Map(), leads);
+    expect(store.rows.get('Shaheed Minar, Dhaka|a')).toEqual({ revid: 9, link: 'Fundación "la Caixa"' });
+    // The foundation is no item of `ITEMS`, so it names nobody; the answer itself was read and kept.
+    expect(readings.size).toBe(0);
   });
 
   it('takes out of the lead what could close its fence', () => {
@@ -337,12 +353,40 @@ describe('reading the dedications of a run', () => {
       return { stated: true, link: 'Trajan', subject_text: '', year: '', evidence: '' };
     });
     const store = memoryStore();
-    const { readings, data } = await read({ models: [claude, openai], store });
+    const { readings, data, unread } = await read({ models: [claude, openai], store });
     expect(readings.has(SHAHEED_MINAR)).toBe(false);
+    // Unread, not read as naming nobody: the run leaves the place's line as it is.
+    expect([...unread]).toEqual([SHAHEED_MINAR]);
     expect(store.rows.has('Shaheed Minar, Dhaka|gpt-5-mini')).toBe(false);
     expect(readings.get(ARCH_OF_TRAJAN)?.commemorates?.subjects[0].item).toBe(TRAJAN);
     // The Shaheed Minar's English lead is asked again next pass before any other edition is (#2491).
     expect(data.ownArticles).not.toHaveBeenCalled();
+  });
+});
+
+describe('a model that cannot be asked about a lead', () => {
+  // A key the provider refuses: every call fails, as Anthropic's 401 "invalid x-api-key" did on 2026-11-30.
+  const refused = () => {
+    const claude = model('claude-haiku-5-5', {});
+    vi.mocked(claude.ask).mockRejectedValue(new Error('401 invalid x-api-key'));
+    return claude;
+  };
+  const gpt = () => model('gpt-5-mini', { 'Shaheed Minar': 'Bengali language movement', 'Arch of Trajan': 'Benevento' });
+
+  it('stands by its answer about the lead\'s last revision where the other model names the same link, and keeps nothing new', async () => {
+    const store = memoryStore({ 'Shaheed Minar, Dhaka': { 'claude-haiku-5-5': { revid: 1300000000, link: 'Bengali language movement' } } });
+    const { readings, unread } = await read({ models: [refused(), gpt()], store }, new Map(), { 'Shaheed Minar, Dhaka': LEADS['Shaheed Minar, Dhaka'] });
+    expect(readings.get(SHAHEED_MINAR)?.commemorates).toMatchObject({ via: 'lead', subjects: [{ item: LANGUAGE_MOVEMENT }] });
+    expect(unread.size).toBe(0);
+    // Its last answer is not filed under the revision it never read: the next pass asks it again.
+    expect(store.rows.get('Shaheed Minar, Dhaka|claude-haiku-5-5')).toEqual({ revid: 1300000000, link: 'Bengali language movement' });
+  });
+
+  it('leaves the lead unread where its last answer and the other model differ, or where it has none', async () => {
+    const store = memoryStore({ 'Arch of Trajan (Benevento)': { 'claude-haiku-5-5': { revid: 1200000000, link: 'Trajan' } } });
+    const { readings, unread } = await read({ models: [refused(), gpt()], store });
+    expect(readings.size).toBe(0);
+    expect([...unread].sort()).toEqual([ARCH_OF_TRAJAN, SHAHEED_MINAR].sort());
   });
 });
 

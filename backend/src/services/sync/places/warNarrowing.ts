@@ -366,7 +366,9 @@ function personShown(evidence: WarEvidence, kinds: ReadonlyMap<string, SubjectKi
  * item is learnt through `kindsOf`, the run's reading of what a subject is.
  * A link the place's name carries is asked of English Wikipedia's categories
  * too, where the run does not know it as a human: it may be the person a bust
- * shows. `kinds` and `articles` learn the linked items.
+ * shows. `kinds` and `articles` learn the linked items. Answers the places
+ * whose lead could not be read this pass: their war stays as the reading
+ * named it, which says nothing new of whom the place commemorates.
  */
 export async function narrowWarReadings(
   places: readonly CommemorationPlace[],
@@ -375,15 +377,17 @@ export async function narrowWarReadings(
   stores: { kinds: Map<string, SubjectKind>; articles: Map<string, string> },
   wiki: CommemorationWiki,
   kindsOf: (items: string[]) => Promise<Map<string, SubjectKind>>,
-): Promise<void> {
+): Promise<Set<string>> {
   const { kinds, articles } = stores;
   const asked = places.filter((place) => readings.get(place.qid)?.commemorates?.subjects.some((subject) => kinds.get(subject.item)?.war));
-  if (!asked.length) return;
+  if (!asked.length) return new Set();
   const titleOf = new Map(asked.flatMap((place) => {
     const title = enwikiTitleOf(place.articleUrl);
     return title ? [[place.qid, title] as const] : [];
   }));
-  const leads = titleOf.size ? await wiki.leads([...new Set(titleOf.values())]) : new Map<string, Lead>();
+  const leads: Map<string, Lead> & { readonly failed?: ReadonlySet<string> } = titleOf.size
+    ? await wiki.leads([...new Set(titleOf.values())])
+    : new Map<string, Lead>();
   const linksOfPlace = new Map([...titleOf].flatMap(([qid, title]) => {
     const lead = leads.get(title)?.wikitext;
     return lead ? [[qid, { dedicated: dedicationLinks(lead), linked: leadLinks(lead) }] as const] : [];
@@ -413,6 +417,7 @@ export async function narrowWarReadings(
       biographies,
     }, kinds, articles);
   }
+  return new Set([...titleOf].filter(([, title]) => leads.failed?.has(title)).map(([qid]) => qid));
 }
 
 /**

@@ -456,6 +456,15 @@ describe('reading the places of a run', () => {
     expect(found.get(ATATURK_BUST)?.depicts).toBeNull();
   });
 
+  it('keeps under Depicts the person a war narrows to where the lead could not be read, as its line stands', async () => {
+    const read = wiki({ 'Atatürk bust': ['World War II memorials in Turkey'] }, { 'World War II': WW2 });
+    vi.mocked(read.leads).mockResolvedValue(Object.assign(new Map<string, Lead>(), { failed: new Set(['Atatürk bust']) }));
+    const found = await readCommemorates([{ qid: ATATURK_BUST, articleUrl: article('Atatürk_bust'), label: 'Atatürk bust' }], subsetOnlyDoor(), read);
+    // The Commemorates line is not this pass's to change, so whom it names is the stored line's, and the gate reads Depicts against that.
+    expect([...found.unread]).toEqual([ATATURK_BUST]);
+    expect(found.get(ATATURK_BUST)?.depicts?.subjects.map((subject) => subject.item)).toEqual([REPUBLIC_FOUNDERS[0]]);
+  });
+
   it('narrows a war its categories read to the significant event Wikidata names for the place', async () => {
     const read = wiki({ 'Hiroshima Peace Memorial': ['World War II memorials in Japan'] }, { 'World War II': WW2 });
     vi.mocked(read.leads).mockResolvedValue(new Map([['Hiroshima Peace Memorial', lead('The ruin serves as a memorial to the people killed in the bombing.')]]));
@@ -488,6 +497,23 @@ describe('reading the places of a run', () => {
     expect(found.get(SHAHEED_MINAR)?.commemorates?.subjects[0]).not.toHaveProperty('statement');
     expect(found.get(LINCOLN_MEMORIAL)?.commemorates?.via).toBe('commemorates');
     expect(found.get(LINCOLN_MEMORIAL)?.commemorates?.subjects[0]).toMatchObject({ readFrom: 'statement', statement: LINCOLN_STATEMENT });
+  });
+
+  it('names the places whose Commemorates it could not read, so the run leaves their lines as they are', async () => {
+    const read = wiki({}, { 'Battle of Berlin': BATTLE_OF_BERLIN });
+    // Treptow's lead could not be fetched this pass: its war stays, and nothing new is known of it.
+    vi.mocked(read.leads).mockResolvedValue(Object.assign(new Map<string, Lead>(), { failed: new Set(['Soviet War Memorial (Treptower Park)']) }));
+    const treptow = { qid: TREPTOW_MEMORIAL, articleUrl: article('Soviet_War_Memorial_(Treptower_Park)') };
+    const lincoln = { qid: LINCOLN_MEMORIAL, articleUrl: article('Lincoln_Memorial') };
+    const brandenburg = { qid: BRANDENBURG_GATE, articleUrl: article('Brandenburg_Gate') };
+    const models = ['claude-haiku-5-5', 'gpt-5-mini'].map((model) => ({ model, ask: vi.fn(async () => null), logUsage: vi.fn(async () => undefined) }));
+    const store = { kept: vi.fn(async () => new Map()), keep: vi.fn(async () => undefined) };
+    const keyed = await readCommemorates([treptow, lincoln], subsetOnlyDoor(), read, { models, store });
+    expect([...keyed.unread]).toEqual([TREPTOW_MEMORIAL]);
+    // Without both keys no lead is read (ADR-0201 decision 7): every place no other step names is unread.
+    const unkeyed = await readCommemorates([lincoln, brandenburg], subsetOnlyDoor(), wiki({}, {}));
+    expect([...unkeyed.unread]).toEqual([BRANDENBURG_GATE]);
+    expect(unkeyed.has(BRANDENBURG_GATE)).toBe(false);
   });
 
   it('names the subject of a memorials category with a place after it (#2434)', async () => {

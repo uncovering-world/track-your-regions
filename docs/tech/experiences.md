@@ -6627,7 +6627,10 @@ OpenAI model AI Settings names for `lead_dedication`, gpt-5-mini by default. Bot
 instructions (`leadInstructions`, #2472's measured prompt, with the repository's untrusted-data
 rule) and answer in one JSON shape (structured outputs) whose link is one of the lead's own titles
 or "none" (`dedicationSchema`); an answer naming any other title is refused on our side
-(`linkNamed`). A dedication is written only where
+(`linkNamed`). A strict structured output refuses a double quote inside an enum's string, so a
+title holding one is offered with a typographic quote, in the lead's mark and the shape alike, and
+read back as the title (`offeredTitle`): the Gran Hotel in Palma's Spanish lead links the
+Fundación "la Caixa". A dedication is written only where
 
 1. both models name the same article (`agreedLink`),
 2. that title resolves to an item, as a category's title does, and
@@ -6642,6 +6645,24 @@ place visitors see is held wherever the source holds its changes, and the review
 lead's two models read it (`COMMEMORATION_SOURCE` in `fieldMeaning.tsx`). A curator's claim on the
 line still wins. A work it names a dedication
 for is no religious statue.
+
+**A lead the pass could not read says nothing new.** Each model's answer is kept with the lead's
+revision (`workbench.lead_dedication_readings`) and asked again once the lead changes. A model
+whose call fails, or whose answer cannot be read, keeps nothing and is asked again on the next
+pass; on this one its answer about the lead's last revision stands, where it holds one and the
+other model names the same link (`lastAnswer`, `agreedOf`). The Soviet War Memorial in the
+Tiergarten is the case: its lead was edited for a typo on 2026-11-18, gpt-5-mini read the new
+revision as the Battle of Berlin, and Claude, whose calls were refused with a 401, had read the
+old one the same way. Where the two differ, or a model has no answer at all, the lead is unread.
+So is a war whose lead could not be fetched (`narrowWarReadings`), and every place no step names
+on a deployment without both keys (ADR-0201 decision 7). The pass names those places
+(`CommemorationReadings.unread`), the run sends their *Commemorates* as unread
+(`WikidataLandmark.commemoratesUnread`, `SubjectReading.unread`), and the gate leaves the line the
+place holds as it is: nothing is written or taken off for it (`decideSubjects`). A proposal of the
+line an earlier pass held and nobody answered is filed again under this run (`openHeldLines`), so
+the pointer that moves to this run, or would be cleared, still finds the question. The *Depicts*
+the pass did read gives way to it as to a curator's claimed line. A key's outage therefore takes
+no line off a place and asks a curator nothing new.
 
 **The lead in the country's language** (`places/ownLanguage.ts`, #2491,
 [ADR-0208](../decisions/0208-a-monuments-dedication-is-also-read-from-its-lead-in-its-countrys-language.md)).
@@ -6696,10 +6717,11 @@ is, and the subject's article is the item's English article (`fetchEnglishArticl
 or the own-language edition, `ruwiki`): a model is asked only where no answer of its
 own holds the lead's current revision on that edition, so a lead that did not change keeps its reading from one
 pass to the next and costs nothing. A failed call keeps no answer, and the place is asked again on
-the next pass. Four places are asked at once. Each model's calls of a pass are logged once to the
+the next pass; until then the place's line stands (§ A lead the pass could not read says nothing
+new, above). Four places are asked at once. Each model's calls of a pass are logged once to the
 AI usage log under `lead_dedication`, Claude's priced at `CLAUDE_USD_PER_MILLION_TOKENS`. Without
 `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` the step reads nothing, said once in the backend's log, and
-nothing else changes.
+the line of every place no other step names stands as it is, as an unread lead's does.
 
 Statements are read at their best rank, in the item's order, and a category's subjects by item
 id. A person is `P31` human (Q5); an event carries a point in time (`P585`), a start (`P580`) or an
@@ -6779,7 +6801,9 @@ on its own as a field, `subjects.commemorates` and `subjects.depicts` (`SUBJECT_
   curator and not written; anywhere else it is written. Two lines are the same when they name the
   same items in the same roles (`sameSubjects`): another order, a label Wikidata re-words, or
   another step naming the same people asks nothing, and refreshes the label where the gate lets it.
-  A reading that names nobody takes off a line the runs wrote, through the same gate.
+  A reading that names nobody takes off a line the runs wrote, through the same gate; a line the
+  pass could not read is no such reading, and stands, its open proposal filed again under the run
+  (`SubjectReading.unread`, `openHeldLines`).
 - *A refusing run proposes nothing* (#2391): where its own membership refuses a place a curator
   passed, the line is held and nothing asked, as for every field of the place (`proposedBy`).
 - *A line is kept while a reader stands behind it* ([ADR-0190](../decisions/0190-a-place-field-some-sources-read-is-kept-while-one-of-them-stands.md)):

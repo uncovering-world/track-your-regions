@@ -60,7 +60,10 @@ vi.mock('./places/surroundingsPool.js', () => ({ readSurroundingsPool: vi.fn(asy
 // Whether a place still stands is its own module's (`places/gone.test.ts`, #2259); here nothing is gone.
 vi.mock('./places/gone.js', () => ({ refuseNeverBuilt: vi.fn(async () => 0), workEnd: vi.fn(() => null), structureEnd: vi.fn(() => null) }));
 // Whom or what a place commemorates is its own module's (`places/commemorates.test.ts`, #2144); here it names nobody.
-const readCommemorates = vi.hoisted(() => vi.fn(async () => new Map()));
+/** A pass's readings, as `CommemorationReadings` holds them: these places' readings, and the ones it could not read. */
+const readingsOf = vi.hoisted(() => (entries: Array<[string, unknown]> = [], unread: string[] = []) =>
+  Object.assign(new Map(entries), { unread: new Set(unread) }));
+const readCommemorates = vi.hoisted(() => vi.fn(async () => readingsOf()));
 vi.mock('./places/commemorates.js', () => ({ readCommemorates, commemorationWiki: vi.fn(async () => ({})) }));
 // The museum tree joins the pool's classes (ADR-0171); the spec asks Wikidata nothing.
 vi.mock('./wikidataQueries.js', async (importOriginal) => ({ ...(await importOriginal<typeof import('./wikidataQueries.js')>()), fetchClassTree: vi.fn(async () => new Set<string>()) }));
@@ -442,7 +445,7 @@ describe('public art in the place pass', () => {
 
   it('reads whom each admitted place commemorates through the gather\'s door, and sends it as the place\'s line (#2144)', async () => {
     const lincoln = { via: 'commemorates', subjects: [{ item: 'Q91', label: 'Abraham Lincoln', articleUrl: 'https://en.wikipedia.org/wiki/Abraham_Lincoln' }] };
-    readCommemorates.mockResolvedValueOnce(new Map([['Q337179', { commemorates: lincoln, depicts: null }]]));
+    readCommemorates.mockResolvedValueOnce(readingsOf([['Q337179', { commemorates: lincoln, depicts: null }]]));
     const config = await configOf();
     const fetched = await config.fetchItems(progress(), []);
     expect((readCommemorates.mock.calls[0] as unknown[])[0]).toEqual([expect.objectContaining({ qid: 'Q337179' })]);
@@ -457,10 +460,20 @@ describe('public art in the place pass', () => {
     expect(mockedUpsert.mock.calls[1][0].subjects).toEqual({ commemorates: null, depicts: null });
   });
 
+  it('sends a line the pass could not read as unread, so the place keeps the one it holds', async () => {
+    // A pass whose lead models could not be asked about the place: nothing new is known of whom it commemorates.
+    readCommemorates.mockResolvedValueOnce(readingsOf([], ['Q337179']));
+    const config = await configOf();
+    const fetched = await config.fetchItems(progress(), []);
+    const context: SyncRunContext = { dryRun: false, syncLogId: 9, onLocationsChanged: vi.fn(), withdrawalSkippedReason: null };
+    await config.processItem(fetched.items[0], progress(), context);
+    expect(mockedUpsert.mock.calls[0][0].subjects).toEqual({ commemorates: null, depicts: null, unread: ['commemorates'] });
+  });
+
   it('writes the holy figure a religious work depicts beside whom it commemorates, never as it (#2404)', async () => {
     // Christ the Redeemer (Q79961) is about Jesus Christ (Q302).
     const jesus = { via: 'main-subject', subjects: [{ item: 'Q302', label: 'Jesus Christ', articleUrl: 'https://en.wikipedia.org/wiki/Jesus' }] };
-    readCommemorates.mockResolvedValueOnce(new Map([['Q337179', { commemorates: null, depicts: jesus }]]));
+    readCommemorates.mockResolvedValueOnce(readingsOf([['Q337179', { commemorates: null, depicts: jesus }]]));
     const config = await configOf();
     const fetched = await config.fetchItems(progress(), []);
     expect(fetched.items[0]).not.toHaveProperty('commemorates');
