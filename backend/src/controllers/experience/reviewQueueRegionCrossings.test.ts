@@ -67,25 +67,28 @@ describe('attachRegionCrossings', () => {
     // A moved point that stays in its leaf crosses nothing; an added point is no move.
     expect(items[1].pending_points![0].regionCrossings).toEqual([]);
     expect(items[1].pending_points![1].regionCrossings).toBeUndefined();
-    // Only the object's own coordinate names where it would go, and with no
-    // catalogue place near, by the region it lands in.
+    // Only the object's own coordinate names where it stands and where it would
+    // go, and with no catalogue place near, by the region each is in (#2703).
+    expect(items[0].proposed![1].currentNear).toEqual({ name: 'Savanes', what: 'region' });
     expect(items[0].proposed![1].proposedNear).toEqual({ name: 'Zanzan', what: 'region' });
     expect(items[0].proposed![0].proposedNear).toBeUndefined();
     expect('proposedNear' in items[1].pending_points![0]).toBe(false);
+    expect('currentNear' in items[1].pending_points![0]).toBe(false);
   });
 
-  it('names the catalogue place near a proposed coordinate in preference to its region, and asks only for the object\'s own', async () => {
-    mockedPlaced.mockResolvedValue([hit(2, ADMIN, 11, 'Zanzan')]);
-    mockedQuery.mockResolvedValue({ rows: [{ id: 2, name: 'Comoé Gate' }] });
+  it('names the catalogue place near each point in preference to its region, and asks only for the object\'s own', async () => {
+    mockedPlaced.mockResolvedValue([hit(1, ADMIN, 10, 'Savanes'), hit(2, ADMIN, 11, 'Zanzan')]);
+    mockedQuery.mockResolvedValue({ rows: [{ id: 1, name: 'Kong Mosque' }, { id: 2, name: 'Comoé Gate' }] });
     const items = cards();
 
     await attachRegionCrossings(items);
 
+    expect(items[0].proposed![1].currentNear).toEqual({ name: 'Kong Mosque', what: 'place' });
     expect(items[0].proposed![1].proposedNear).toEqual({ name: 'Comoé Gate', what: 'place' });
-    // One question for the page: the one place whose own coordinate moves, the point it moves to.
+    // One question for the page: the one place whose own coordinate moves, both of its points.
     expect(mockedQuery).toHaveBeenCalledTimes(1);
     const [, params] = mockedQuery.mock.calls[0];
-    expect(params).toEqual([[2], [-3.758], [9.077], [1]]);
+    expect(params).toEqual([[1, 2], [-4, -3.758], [9, 9.077], [1, 1]]);
   });
 
   it('leaves the proposed coordinate unnamed where neither a place nor a region holds it', async () => {
@@ -95,6 +98,7 @@ describe('attachRegionCrossings', () => {
     await attachRegionCrossings(items);
 
     expect(items[0].proposed![1].proposedNear).toBeNull();
+    expect(items[0].proposed![1].currentNear).toBeNull();
   });
 
   it('names a move out of a hierarchy\'s regions, as Aegospotami\'s old point at sea comes into one', async () => {
