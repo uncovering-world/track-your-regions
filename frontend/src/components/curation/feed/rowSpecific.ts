@@ -102,7 +102,6 @@ const FIELD_LABEL: Record<string, string> = {
   'metadata.foundAt': 'find spot',
   imageUrl: 'picture',
   location: 'coordinates',
-  'metadata.creators': 'makers',
   countryNames: 'countries',
   'subjects.commemorates': 'what it commemorates',
   'subjects.depicts': 'what it depicts',

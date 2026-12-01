@@ -92,9 +92,17 @@ describe('tag and language names', () => {
 
 describe('values as readers see them', () => {
   it('reads a negative year as BC, grouped when it is Palaeolithic', () => {
-    expect(said('metadata.year', 1967)).toBe('1967');
-    expect(said('metadata.year', -1000)).toBe('1,000 BC');
-    expect(said('metadata.year', -400000)).toBe('400,000 BC');
+    expect(said('year', 1967)).toBe('1967');
+    expect(said('year', -1000)).toBe('1,000 BC');
+    expect(said('year', -400000)).toBe('400,000 BC');
+  });
+
+  it('names a place\'s makers by role, as its card lists them (#2651)', () => {
+    // The Lincoln Memorial.
+    expect(said('makers', [
+      { item: 'Q720910', label: 'Daniel Chester French', role: 'creator' }, { item: 'Q2530379', label: 'Henry Bacon', role: 'architect' },
+    ])).toBe('Made by: Daniel Chester French; Architect: Henry Bacon');
+    expect(said('makers', null)).toBe('nobody recorded');
   });
 
   it('puts the unit a traveller thinks in beside the hectares', () => {
@@ -402,11 +410,6 @@ describe('what a change means, in one line', () => {
   it('says criteria arriving as what readers see, and a change as a likely correction', () => {
     expect(change('heritage.criteria', null, ['(i)', '(ii)'])).toBe('Readers see no criteria for this site today.');
     expect(change('heritage.criteria', ['(i)'], ['(i)', '(ii)'])).toBe('Criteria rarely change, so this is likely a correction in UNESCO’s data.');
-  });
-
-  it('flags a change of centuries on a work’s year, and lets a few years pass', () => {
-    expect(change('metadata.year', 1967, 1968)).toBeNull();
-    expect(change('metadata.year', -1000, 710)).toBe('Centuries apart — check it is the same object.');
   });
 
   it('has no sentence for a text a person simply rewrote', () => {

@@ -145,9 +145,8 @@ function creditFoldsIntoPicture(proposed: ReadonlyArray<Proposal>): boolean {
 
 /**
  * Whether a fact is empty on both sides — null, absent, `''` or `[]` — and so moves
- * nothing. A museum run proposes `metadata.creators` with an empty list stored and no
- * value of its own (the Reina Sofía's held card, run 177); such a fact is no question
- * for a curator and makes no row.
+ * nothing. A run can propose a list with an empty list stored and no value of its own;
+ * such a fact is no question for a curator and makes no row.
  */
 function movesNothing(before: unknown, after: unknown): boolean {
   return isEmptyValue(before) && isEmptyValue(after);

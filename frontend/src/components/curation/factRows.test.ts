@@ -122,10 +122,10 @@ describe('rowsFor', () => {
   });
 
   it('makes no row for a fact that is empty on both sides', () => {
-    // The Reina Sofía's held card from Art Museums run 177: an empty list stored,
-    // and no value of the run's own. Nothing moves, so nothing is asked.
+    // An empty list of makers stored, and no value of the run's own. Nothing
+    // moves, so nothing is asked.
     const reinaSofia = [
-      { field: 'metadata.creators', old: [], new: undefined },
+      { field: 'makers', old: [], new: undefined },
       { field: 'description', old: '', new: null },
       { field: 'metadata.wikipediaUrl', old: null, new: 'https://en.wikipedia.org/wiki/Museo_Reina_Sof%C3%ADa' },
     ];
@@ -149,7 +149,7 @@ describe('summarize', () => {
   });
 
   it('does not count a fact that moves nothing as new', () => {
-    const byKind = summarize(rowsFor([{ field: 'metadata.creators', old: [], new: undefined }], NO_CONTEXT));
+    const byKind = summarize(rowsFor([{ field: 'makers', old: [], new: undefined }], NO_CONTEXT));
     expect(byKind.new).toEqual([]);
   });
 });

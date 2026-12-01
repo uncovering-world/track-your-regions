@@ -136,9 +136,9 @@ const OSM_OBJECT = /^(node|way|relation)\/[1-9]\d*$/;
 
 /** A Wikidata property as the card says it: its English label, then its id. */
 const PROPERTY_WORDS: Record<string, string> = {
-  P17: 'country', P18: 'image', P31: 'instance of', P138: 'named after', P170: 'creator', P180: 'depicts',
-  P547: 'commemorates', P571: 'inception', P625: 'coordinates', P793: 'significant event', P856: 'official website',
-  P921: 'main subject',
+  P17: 'country', P18: 'image', P31: 'instance of', P84: 'architect', P138: 'named after', P170: 'creator',
+  P180: 'depicts', P547: 'commemorates', P571: 'inception', P625: 'coordinates', P793: 'significant event',
+  P856: 'official website', P921: 'main subject',
 };
 
 /** What else of an item a value is read from: its label, its description, its Wikipedia link. */
@@ -146,11 +146,23 @@ const ITEM_PARTS: Record<string, string> = {
   label: 'its label', description: 'its description', sitelink: 'its English Wikipedia link',
 };
 
+/**
+ * The properties a statement names: one (`P625`), or several read together
+ * (`P170 and P84`, a place's makers); none where it names something else.
+ */
+function propertiesOf(statement: string): string[] {
+  const parts = statement.split(' and ');
+  return parts.every(part => WIKIDATA_PROPERTY.test(part)) ? parts : [];
+}
+
+function propertyWords(property: string): string {
+  const words = PROPERTY_WORDS[property];
+  return words ? `${words} (${property})` : property;
+}
+
 function statementWords(statement: string): string {
-  if (WIKIDATA_PROPERTY.test(statement)) {
-    const words = PROPERTY_WORDS[statement];
-    return words ? `${words} (${statement})` : statement;
-  }
+  const properties = propertiesOf(statement);
+  if (properties.length > 0) return properties.map(propertyWords).join(' and ');
   return ITEM_PARTS[statement] ?? statement;
 }
 
@@ -166,7 +178,8 @@ function wikidataPage(item: string, property: string | null | undefined): string
 /** The page a value was read on and how the card names it, or null where the evidence names no page we can build. */
 export function evidenceSource(evidence: FieldEvidence): ReadFrom | null {
   if (evidence.door === 'wikidata' && WIKIDATA_ITEM.test(evidence.of)) {
-    const property = WIKIDATA_PROPERTY.test(evidence.statement) ? evidence.statement : null;
+    // The page opens at the first statement named: a place's makers at its creators.
+    const property = propertiesOf(evidence.statement)[0] ?? null;
     return {
       label: `Wikidata ${evidence.of}`,
       href: wikidataPage(evidence.of, property),

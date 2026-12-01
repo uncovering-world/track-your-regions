@@ -38,6 +38,7 @@ import { inDangerLabel } from '../../utils/dangerLabel';
 import { safeHref } from '../../utils/safeHref';
 import { wikidataItemUrl } from '../../utils/wikidataLinks';
 import { creators } from '../../utils/creatorList';
+import { makersSentence } from '../../utils/makerList';
 import { typeVocabularyOf } from '../../utils/experienceTypes';
 import { describeProposedMove } from '../../utils/moveDescription';
 import { yearLabel } from '../../utils/yearLabel';
@@ -684,22 +685,11 @@ const MEANINGS: Record<string, FieldMeaning> = {
     what: 'The sum of those works’ Wikipedia language editions — the run’s ranking input.',
     whenItChanges: 'Never a question: the run writes it without asking.',
   },
-  'metadata.creators': {
-    label: 'attribution',
-    what: 'Everyone Wikidata records as having made it — the sculptors, the architect, sometimes the foundry. Missing for more than half the monuments: anonymous, ancient, or simply unrecorded. Christ the Redeemer is two people, the Fountain of Cybele seven.',
-    whenItChanges: 'An attribution changed on Wikidata: research, or a fix. A name added or dropped, since restating the same people in another order is not reported. Plausible; check the article if a name is unfamiliar.',
-    render: value => (Array.isArray(value) ? creators(value.map(String)) ?? 'unknown' : 'unknown'),
-  },
-  'metadata.year': {
-    label: 'year',
-    what: 'The year the work was made or unveiled, from Wikidata’s “inception”. Negative years are BC.',
-    whenItChanges: 'Dates get corrected on Wikidata; a change of a few years is routine, a change of centuries is a different object.',
-    render: renderYear,
-    describeChange: (before, after) => (
-      typeof before === 'number' && typeof after === 'number' && Math.abs(after - before) >= 100
-        ? 'Centuries apart — check it is the same object.'
-        : null
-    ),
+  makers: {
+    label: 'makers',
+    what: 'Who made the place and the part each played: made by, architect, engineer, cast by. Read from Wikidata’s “creator” and “architect”. The Arc de Triomphe has four architects; the Lincoln Memorial was made by Daniel Chester French to Henry Bacon’s design.',
+    whenItChanges: 'A maker added or dropped on Wikidata, or given another role. Check that a foundry is not named as the maker: Rodin made The Thinker, and the foundry only cast this copy.',
+    render: value => makersSentence(value) ?? 'nobody recorded',
   },
   'metadata.sitelinksCount': {
     label: 'language editions',
