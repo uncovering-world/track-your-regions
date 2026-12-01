@@ -4,9 +4,9 @@ import { MakersList } from './MakersList';
 
 // The Statue of Liberty as a curator corrects it: Bartholdi made it, Eiffel engineered it, Hunt designed its pedestal.
 const LIBERTY = [
-  { qid: null, label: 'Frédéric Auguste Bartholdi', role: 'creator' as const },
-  { qid: null, label: 'Gustave Eiffel', role: 'engineer' as const },
-  { qid: null, label: 'Richard Morris Hunt', role: 'architect' as const },
+  { qid: null, label: 'Frédéric Auguste Bartholdi', role: 'creator' as const, article_url: null },
+  { qid: null, label: 'Gustave Eiffel', role: 'engineer' as const, article_url: null },
+  { qid: null, label: 'Richard Morris Hunt', role: 'architect' as const, article_url: null },
 ];
 
 describe('MakersList', () => {
@@ -20,7 +20,7 @@ describe('MakersList', () => {
 
   it('names a role in the plural over several makers', () => {
     const arc = ['Jean Chalgrin', 'Louis-Robert Goust', 'Jean-Nicolas Huyot', 'Abel Blouet']
-      .map(label => ({ qid: null, label, role: 'architect' as const }));
+      .map(label => ({ qid: null, label, role: 'architect' as const, article_url: null }));
     render(<MakersList details={{ makers: arc }} />);
     expect(screen.getByRole('term').textContent).toBe('Architects');
     expect(screen.getByRole('definition').textContent).toBe('Jean Chalgrin, Louis-Robert Goust, Jean-Nicolas Huyot, Abel Blouet');
@@ -30,7 +30,7 @@ describe('MakersList', () => {
   });
 
   it('shows a role\'s hint on hover', async () => {
-    render(<MakersList details={{ makers: [{ qid: null, label: 'Fonderie Hébrard', role: 'cast_by' }] }} />);
+    render(<MakersList details={{ makers: [{ qid: null, label: 'Fonderie Hébrard', role: 'cast_by', article_url: null }] }} />);
     fireEvent.mouseOver(screen.getByText('Cast by'));
     expect(await screen.findByRole('tooltip')).toHaveTextContent(
       'Cast by: the foundry that poured the metal for this copy. It did not design the work.',
@@ -44,6 +44,25 @@ describe('MakersList', () => {
     expect(await screen.findByRole('tooltip')).toHaveTextContent(
       'Engineer: the person who worked out how it stands up: its frame and its metal.',
     );
+  });
+
+  it('links a name to its English Wikipedia article, and leaves a name with none plain (#2712)', () => {
+    // Saint Peter's Square's architect as the run reads him (Q160538), and Carlo Maderno, who built its
+    // northern fountain, typed by a curator with no item.
+    render(<MakersList details={{ makers: [
+      { qid: 'Q160538', label: 'Gian Lorenzo Bernini', role: 'architect', article_url: 'https://en.wikipedia.org/wiki/Gian_Lorenzo_Bernini' },
+      { qid: null, label: 'Carlo Maderno', role: 'architect', article_url: null },
+    ] }} />);
+    const link = screen.getByRole('link', { name: 'Gian Lorenzo Bernini' });
+    expect(link).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Gian_Lorenzo_Bernini');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(screen.queryByRole('link', { name: 'Carlo Maderno' })).toBeNull();
+    expect(screen.getByRole('definition').textContent).toBe('Gian Lorenzo Bernini, Carlo Maderno');
+  });
+
+  it('draws no link for an address that is no web page', () => {
+    render(<MakersList details={{ makers: [{ qid: 'Q160538', label: 'Gian Lorenzo Bernini', role: 'architect', article_url: 'javascript:alert(1)' }] }} />);
+    expect(screen.queryByRole('link')).toBeNull();
   });
 
   it('draws nothing where the place names no maker, or its read is on its way', () => {

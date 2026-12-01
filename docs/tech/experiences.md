@@ -6566,16 +6566,22 @@ Chalgrin, Louis-Robert Goust, Jean-Nicolas Huyot, Abel Blouet". The roles and th
 `@tyr/shared/makers` (`MAKER_ROLES`, `MAKER_ROLE_WORDS`): *Made by* (`creator`), *Architect*,
 *Engineer* and *Cast by* (`cast_by`), each with a one-line hint in plain English that the role's
 dotted-underlined name shows on hover and on focus. A role over several makers takes its plural.
+Each name links to its English Wikipedia article where the maker's item has one (#2712), as the
+Commemorates line links its subjects: "Architect Gian Lorenzo Bernini" on Saint Peter's Square
+opens his article, and a name with no article stays plain. The address passes `safeHref` where it
+meets the page.
 No hover card shows the list: a hover card is a glance, and who made a place is not glance
 information. The answer is `makers` on the place's read (`GET /api/experiences/:id`), each
-`{ qid, label, role }`, `qid` null for a maker a curator typed.
+`{ qid, label, role, article_url }`, `qid` null for a maker a curator typed and `article_url` null
+where there is no English article.
 
 **Where it is held.** `experience_makers` (`db/init/07-makers.sql`), one row per maker in the
-list's order (`ordinal`), with its Wikidata item where it was read from one, its label and its
-role; a maker holds a role once (`experience_makers_once`). The list is the place's, whichever kind
+list's order (`ordinal`), with its Wikidata item where it was read from one, its label, its role
+and the item's English Wikipedia article (`maker_article_url`, held to an `en.wikipedia.org/wiki/`
+address and to a maker with an item); a maker holds a role once (`experience_makers_once`). The list is the place's, whichever kind
 offers it. Its writer is `db/makerWriter.ts` alone (`MAKER_WRITE_RULES` in the backend lint), which
 writes a list whole under the place's lock. Each source's view of the list is on its membership,
-`source_records.reported_makers`, a JSON list compared as a set and never filtered in SQL: null for
+`source_records.reported_makers`, a JSON list (`{ item, label, role, article }`) compared as a set and never filtered in SQL: null for
 a source that reads no makers (Art Museums, UNESCO), an empty list for one that read none.
 
 **The reading** (`places/makers.ts`). The place pass's gather reads each item's creators (`P170`,
@@ -6597,7 +6603,12 @@ after another, as the arch was built. A curator's list keeps the curator's order
 attach each record's makers after the kind has decided (`attachMakers`): Public art, Monuments &
 memorials, Towers, Bridges and Squares & streets (`landmarkSyncService.ts`), Places of worship and
 Archaeology's sites; a museum and a World Heritage Site are read by none, and their runs leave the
-list alone.
+list alone. The same step asks each admitted record's makers' English articles through the gather's
+door (`fetchEnglishArticles`, the enwiki sitelink), once per item for the pass whichever source asks
+(#2712). The subset holds a maker's sitelinks because its scope keeps the people a seed names as
+its creator or architect (`MAKER_PROPERTIES`, § The local Wikidata subset in `dumps.md`); a copy
+built before that scope holds them for few makers (112 of the 2164 on the dev catalogue on
+2026-12-01), and those makers stay plain until the subset is rebuilt.
 
 Wikidata's roles are rough, and the card shows them as they come until a curator corrects them.
 The Statue of Liberty's creators are Bartholdi, Eiffel and Hunt, and only Bartholdi's statement
@@ -6623,7 +6634,11 @@ raises a held card on each membership, as every place field does (#1264); one an
 since the answer is matched by the place and the value. An unchanged set is no change: the same makers in the same roles (`sameMakers`,
 by item or folded name, in any order) ask nothing and leave the list in its stored order. A name
 Wikidata re-worded for the same item is written in its row, held or not and without a question, so
-a label corrected there reaches the card; the same names in another order write nothing. A curator's standing answer is matched to a proposal the same way, as a set
+a label corrected there reaches the card, and so is an item's English article that arrived, moved
+or went (#2712), since it is the item's and no claim about the place; the same names in another
+order write nothing. For that reason an article also reaches a list a curator claimed, and one
+another source's view contradicts: each stored maker the reading names by its item takes the
+reading's article under the stored wording and role, and nothing else of the list moves. A curator's standing answer is matched to a proposal the same way, as a set
 (`answeredValueSql`, read by the queue's conflict and held reads and by `heldDecisions.ts`): the
 live service answers a list in no fixed order, and a reading the curator said no to is not a new
 question for coming back in another.
@@ -6635,7 +6650,10 @@ one the place holds with an item, so a name typed over drops the item and typing
 gives it back. The list is sent whole as `makers` on `PATCH /api/experiences/:id/edit`
 (`makersSchemas.ts`: at most 50, each name tidied and at most 250 characters, a role of the four, one
 maker once per role), written through `writeMakers` under the lock and claimed as `makers`, an
-empty list too. The trail records the list before and after, and answers a held list the edit has
+empty list too. The body carries no article: each maker with an item takes the one the place holds
+for that item, in its rows or a source's view (`withHeldArticles`), so Bernini kept on Saint Peter's
+Square still links, and a name typed by hand stays plain. The rows answer for an item they name, an
+item whose article a run took off included, and a view only for an item they do not. The trail records the list before and after, and answers a held list the edit has
 just set (`sameAsProposed`).
 
 ### Whom or what a place commemorates (#2144)

@@ -429,6 +429,10 @@ export const PlaceMaker = z.strictObject({
   qid: z.string().nullable().describe('The maker\'s Wikidata item; null for a maker a curator named by hand.'),
   label: z.string(),
   role: z.enum(MAKER_ROLES).describe('The part they played (`@tyr/shared/makers`): made it, designed it, engineered it, or cast this copy.'),
+  article_url: z.string().nullable().describe(
+    'The maker\'s English Wikipedia article, which the card links the name to (#2712): Gian Lorenzo Bernini\'s on Saint Peter\'s'
+    + ' Square. Null for a maker with no item, or whose item has no English article.',
+  ),
 }).describe('One person or firm who made a place, in the role they had (#2651).');
 export type PlaceMaker = z.infer<typeof PlaceMaker>;
 

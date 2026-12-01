@@ -202,7 +202,7 @@ async function fetchArchaeologyItems(
   });
   const { items, fetched, filtered, refusedContents, surroundingsSkipped } = collected;
   // Who made each admitted site, as the pass's gather read its item (#2651); a museum is read by none.
-  attachMakers(items.filter((item): item is CollectedArchaeologySite => item.type !== 'museum'), (await gather(progress)).gathered);
+  await attachMakers(items.filter((item): item is CollectedArchaeologySite => item.type !== 'museum'), await gather(progress));
 
   // The works floor is a question about museums and their finds (ADR-0044). A
   // site holds none, so counting sites here would compare what the catalogue

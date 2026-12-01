@@ -31,7 +31,7 @@ import {
 } from '@tyr/shared/commemorates';
 import { isSubjectOnBothLines, placeSubjectLines, writeSubjectLines, type HeldLines } from '../../db/subjectWriter.js';
 import { MAKERS_FIELD, type Maker } from '@tyr/shared/makers';
-import { placeMakers, writeMakers } from '../../db/makerWriter.js';
+import { placeMakers, withHeldArticles, writeMakers } from '../../db/makerWriter.js';
 
 type IdParams = z.output<typeof idParamSchema>;
 
@@ -340,9 +340,13 @@ async function writeEditedLines(
   }
 }
 
-/** Write the curator's makers whole under the lock, where the edit sets them (#2651). */
+/**
+ * Write the curator's makers whole under the lock, where the edit sets them
+ * (#2651), each maker with an item linked to the article the place holds for
+ * it (#2712).
+ */
 async function writeEditedMakers(client: PoolClient, lock: LockedExperience, makers: Maker[] | undefined): Promise<void> {
-  if (makers !== undefined) await writeMakers(client, lock, makers);
+  if (makers !== undefined) await writeMakers(client, lock, await withHeldArticles(client, lock.id, makers));
 }
 
 /** The words of the one-line refusal, naming the subject the index found on both lines where the edit lists it. */

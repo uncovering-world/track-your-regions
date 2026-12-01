@@ -488,7 +488,7 @@ async function fetchLandmarkItems(
   await refuseNeverBuilt(items, filtered, sparql, { id: (item) => item.qid, name: (item) => item.label, type: (item) => item.type }, LOG_PREFIX);
   await classifier.retype?.(items, sparql);
   // Who made each admitted place, read once for the pass whichever kind asked (#2651).
-  attachMakers(items, gathered);
+  await attachMakers(items, { gathered, run });
   // Whom or what each admitted place commemorates, and the people and figures
   // it depicts, once the kinds have decided (#2144, #2404, #2436): Public
   // art's and Monuments & memorials' alone. Every other kind leaves the lines.

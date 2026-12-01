@@ -2,6 +2,8 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from './experienceUpsert.js';
 import { answeredValueSql } from './makerWrites.js';
+import { lockExperience } from '../../db/experienceWriter.js';
+import { placeMakers as heldMakers, withHeldArticles, writeMakers } from '../../db/makerWriter.js';
 
 /**
  * A place's makers through a run's upsert (#2651), executed against
@@ -173,6 +175,85 @@ describe("a place's makers (#2651)", () => {
     const removed = await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [] });
     expect(removed.changeSet.heldFields).toEqual([expect.objectContaining({ field: 'makers', old: [BUILDER], new: null })]);
     expect(await placeMakers()).toEqual([{ maker_item: BUILDER.item, maker_label: BUILDER.label, role: 'architect' }]);
+  });
+
+  // The fixture item's article: an address of the right shape, never a real page.
+  const BUILDER_ARTICLE = 'https://en.wikipedia.org/wiki/Fixture_Builder';
+  const SCULPTOR_ARTICLE = 'https://en.wikipedia.org/wiki/Fixture_Sculptor';
+
+  it('writes a maker\'s article in its row, and an article that arrives for the same makers asks nobody (#2712)', async () => {
+    // The fixture place is published under gated Art Museums: a changed list would be held, an article is not.
+    await ungated(async () => {
+      await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [BUILDER, SCULPTOR] });
+    });
+    const result = await upsertExperienceRecord({
+      ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [{ ...BUILDER, article: BUILDER_ARTICLE }, SCULPTOR],
+    });
+    expect(result.changeSet.heldFields.map(f => f.field)).not.toContain('makers');
+    expect((await pool.query<{ maker_item: string; maker_article_url: string | null }>(
+      'SELECT maker_item, maker_article_url FROM experience_makers WHERE experience_id = $1 ORDER BY ordinal', [PLACE],
+    )).rows).toEqual([
+      { maker_item: BUILDER.item, maker_article_url: BUILDER_ARTICLE },
+      { maker_item: SCULPTOR.item, maker_article_url: null },
+    ]);
+    expect(await viewOf(artMuseums)).toEqual([{ ...BUILDER, article: BUILDER_ARTICLE }, SCULPTOR]);
+  });
+
+  it('writes an article that arrives on a list a curator claimed, and keeps the curator\'s list (#2712)', async () => {
+    await ungated(async () => {
+      await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [BUILDER] });
+      await pool.query(`UPDATE experiences SET curated_fields = ARRAY['makers']::varchar[] WHERE id = $1`, [PLACE]);
+      const result = await upsertExperienceRecord({
+        ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [{ ...BUILDER, article: BUILDER_ARTICLE }, SCULPTOR],
+      });
+      expect((await pool.query<{ maker_item: string; maker_article_url: string | null }>(
+        'SELECT maker_item, maker_article_url FROM experience_makers WHERE experience_id = $1 ORDER BY ordinal', [PLACE],
+      )).rows).toEqual([{ maker_item: BUILDER.item, maker_article_url: BUILDER_ARTICLE }]);
+      expect(result.changeSet.curatedConflicts).toEqual([expect.objectContaining({ field: 'makers', curatedConflict: true })]);
+    });
+  });
+
+  it('gives a curator\'s maker with an item the article the place holds for it, and a typed name none (#2712)', async () => {
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      const locked = await lockExperience(client, PLACE);
+      if (!locked) throw new Error('fixture place not found');
+      await writeMakers(client, locked.lock, [{ ...BUILDER, article: BUILDER_ARTICLE }]);
+      // The dialog sends the item it kept and no address; a name typed by hand has no item.
+      const sent = [{ item: BUILDER.item, label: BUILDER.label, role: 'architect' as const }, { label: 'Fixture Mason', role: 'engineer' as const }];
+      const filled = await withHeldArticles(client, PLACE, sent);
+      expect(filled).toEqual([{ ...sent[0], article: BUILDER_ARTICLE }, sent[1]]);
+      await writeMakers(client, locked.lock, filled);
+      expect(await heldMakers(client, PLACE)).toEqual(filled);
+      // A run took the article off the row while a source's view still names it: the row answers.
+      // An item the rows do not name takes the view's.
+      await writeMakers(client, locked.lock, [sent[0]]);
+      await client.query(
+        `UPDATE source_records SET reported_makers = $2::jsonb WHERE experience_id = $1 AND kind_id IS NOT NULL`,
+        [PLACE, JSON.stringify([{ ...BUILDER, article: BUILDER_ARTICLE }, { ...SCULPTOR, article: SCULPTOR_ARTICLE }])],
+      );
+      expect(await withHeldArticles(client, PLACE, [sent[0], SCULPTOR])).toEqual([sent[0], { ...SCULPTOR, article: SCULPTOR_ARTICLE }]);
+      await client.query('COMMIT');
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
+    } finally {
+      client.release();
+    }
+  });
+
+  it('refuses an article that is no English Wikipedia page, or one on a maker with no item', async () => {
+    await pool.query(
+      `INSERT INTO experience_makers (experience_id, ordinal, maker_item, maker_label, role) VALUES ($1, 0, $2, 'Fixture Builder', 'architect')`,
+      [PLACE, BUILDER.item],
+    );
+    await expect(pool.query(
+      `UPDATE experience_makers SET maker_article_url = 'https://fr.wikipedia.org/wiki/X' WHERE experience_id = $1`, [PLACE],
+    )).rejects.toMatchObject({ code: '23514' });
+    await expect(pool.query(
+      `UPDATE experience_makers SET maker_item = NULL, maker_article_url = $2 WHERE experience_id = $1`, [PLACE, BUILDER_ARTICLE],
+    )).rejects.toMatchObject({ code: '23514' });
   });
 
   it('matches a curator\'s answer to the same makers in another order, and to nothing else', async () => {

@@ -30,15 +30,29 @@ CREATE TABLE IF NOT EXISTS experience_makers (
     -- MAX_MAKERS of @tyr/shared/makers
     CONSTRAINT experience_makers_cap CHECK (ordinal < 50)
 );
+-- The maker's English Wikipedia article, the item's enwiki sitelink, which the card links the name
+-- to (#2712): Gian Lorenzo Bernini's on Saint Peter's Square. NULL for a maker with no item, or an
+-- item with no English article. Read by the run with the list; a curator's maker with an item takes
+-- the article the place holds for that item. Added here rather than in the table so a database that
+-- already holds the table gains it when the file is re-applied.
+ALTER TABLE experience_makers ADD COLUMN IF NOT EXISTS maker_article_url varchar(1000);
+ALTER TABLE experience_makers DROP CONSTRAINT IF EXISTS experience_makers_maker_article_url_check;
+ALTER TABLE experience_makers ADD CONSTRAINT experience_makers_maker_article_url_check
+    CHECK (maker_article_url ~ '^https://en\.wikipedia\.org/wiki/.+');
+ALTER TABLE experience_makers DROP CONSTRAINT IF EXISTS experience_makers_article_has_item;
+ALTER TABLE experience_makers ADD CONSTRAINT experience_makers_article_has_item
+    CHECK (maker_article_url IS NULL OR maker_item IS NOT NULL);
+
 -- A maker holds a role once on a place: the Statue of Liberty names Bartholdi as its maker once.
 CREATE UNIQUE INDEX IF NOT EXISTS experience_makers_once
     ON experience_makers (experience_id, maker_item, role) WHERE maker_item IS NOT NULL;
 
 -- A source's view of the place's makers, as its run last read them: a list of {item, label,
--- role}, written whole by the run's upsert (services/sync/experienceUpsert.ts) every pass and
--- compared as a set with another source's view (services/sync/makerWrites.ts), never filtered in
--- SQL. Where two standing sources' views differ, the place keeps the list it holds (#1246). NULL:
--- the source reads no makers (Art Museums, UNESCO); an empty list: it read none.
+-- role, article}, the article where the item has an English one, written whole by the run's
+-- upsert (services/sync/experienceUpsert.ts) every pass and compared as a set with another
+-- source's view (services/sync/makerWrites.ts), never filtered in SQL. Where two standing
+-- sources' views differ, the place keeps the list it holds (#1246). NULL: the source reads no
+-- makers (Art Museums, UNESCO); an empty list: it read none.
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_makers jsonb;
 ALTER TABLE source_records DROP CONSTRAINT IF EXISTS source_records_reported_makers_check;
 ALTER TABLE source_records ADD CONSTRAINT source_records_reported_makers_check

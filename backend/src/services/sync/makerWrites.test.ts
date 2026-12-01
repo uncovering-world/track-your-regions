@@ -78,6 +78,17 @@ describe('decideMakers', () => {
     expect(decision.held).toEqual([expect.objectContaining({ old: [FRENCH, BACON], new: null, held: true })]);
   });
 
+  it('writes an article that arrived for the same makers in its row, and asks nobody, held or not (#2712)', () => {
+    // French's English article arrives on a list stored without it: the item's, not a claim about the place.
+    const linked: Maker = { ...FRENCH, article: 'https://en.wikipedia.org/wiki/Daniel_Chester_French' };
+    for (const gate of [open, { ...open, held: true }]) {
+      expect(decideMakers([BACON, FRENCH], [linked, BACON], gate)).toEqual({ write: [BACON, linked], written: [], held: [], claimed: [] });
+      // And one that went is taken off the same way.
+      expect(decideMakers([BACON, linked], [FRENCH, BACON], gate)).toEqual({ write: [BACON, FRENCH], written: [], held: [], claimed: [] });
+    }
+    expect(decideMakers([BACON, linked], [linked, BACON], open)).toEqual({ write: null, written: [], held: [], claimed: [] });
+  });
+
   it('holds another list on a place a reader sees, for a curator', () => {
     const decision = decideMakers([CHALGRIN], [CHALGRIN, BLOUET], { ...open, held: true });
     expect(decision.write).toBeNull();
@@ -93,6 +104,21 @@ describe('decideMakers', () => {
 
   it('leaves the list as it stands while another source reads it otherwise (#1246)', () => {
     expect(decideMakers([], [FRENCH], { ...open, contradicted: true })).toEqual({ write: null, written: [], held: [], claimed: [] });
+  });
+
+  it('carries an article onto a list a curator claimed, under the curator\'s wording, and onto a contradicted one (#2712)', () => {
+    // A curator saved "Henry Bacon (architect)" before his article arrived; the run then reads it.
+    const curated: Maker = { ...BACON, label: 'Henry Bacon (architect)' };
+    const linked: Maker = { ...BACON, article: 'https://en.wikipedia.org/wiki/Henry_Bacon' };
+    const claimed = decideMakers([FRENCH, curated], [linked], { ...open, claimed: ['makers'] });
+    expect(claimed.write).toEqual([FRENCH, { ...curated, article: linked.article }]);
+    expect(claimed.claimed).toEqual([expect.objectContaining({ curatedConflict: true })]);
+    expect(decideMakers([curated], [BACON], { ...open, claimed: ['makers'] }).write).toBeNull();
+    // Another source reads other makers: the list stays, and the article it shares with the reading arrives.
+    expect(decideMakers([BACON], [linked, FRENCH], { ...open, contradicted: true }).write).toEqual([linked]);
+    // A role the curator changed keeps the article coming: it is the item's.
+    const engineer: Maker = { ...BACON, role: 'engineer' };
+    expect(decideMakers([engineer], [linked], { ...open, claimed: ['makers'] }).write).toEqual([{ ...engineer, article: linked.article }]);
   });
 
   it('files the removal of every maker as a list made empty', () => {
