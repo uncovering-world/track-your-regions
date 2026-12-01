@@ -42,6 +42,7 @@ const renamedSince = (sql: string) =>
   sql.replace(/experience_categories/g, 'experience_sources').replace(/\bcategory_id\b/g, 'source_id')
     .replace(/experience_kind_memberships/g, 'source_records');
 const schema = collapse(readFileSync(repoFile('db', 'init', '01-schema.sql'), 'utf8'));
+const gate = collapse(readFileSync(repoFile('db', 'init', '02-gate.sql'), 'utf8'));
 const migration = collapse(renamedSince(
   readFileSync(repoFile('db', 'migrations', '018-curation-gate.sql'), 'utf8'),
 ));
@@ -115,7 +116,6 @@ const contentsMigrationRaw = readFileSync(
   repoFile('db', 'migrations', '023-contents-delta.sql'),
   'utf8',
 );
-const contentsMigration = collapse(contentsMigrationRaw);
 const locationVerdictMigrationRaw = readFileSync(
   repoFile('db', 'migrations', '024-location-verdicts.sql'),
   'utf8',
@@ -350,10 +350,10 @@ describe('the changeset accepts every type a run records', () => {
   const quoted = CHANGE_TYPES.map(type => `'${type}'`).join(', ');
   const typeCheck = `CHECK (change_type IN (${quoted}))`;
 
-  it('01-schema.sql names them in both of its two copies', () => {
-    // Counted, because `toContain` is satisfied by either copy alone, and the
-    // inline one is the only thing a fresh database ever reads.
-    expect(schema.split(typeCheck)).toHaveLength(3);
+  it('02-gate.sql names them on the table it creates (#2650)', () => {
+    // Once: the domain file creates the table empty and is re-applied whole, so
+    // there is no second copy for an existing database to read.
+    expect(gate.split(typeCheck)).toHaveLength(2);
   });
 
   it('the newest type migration names the same list', () => {
@@ -671,53 +671,35 @@ describe('a held withdrawal has a column in both schema homes', () => {
   });
 });
 
-/**
- * Where a run records what the object holds, in both schema homes (ADR-0026).
- *
- * Missing from `01-schema.sql`, a fresh database takes every insert of a run that
- * moved any contents and fails on an unknown column — every object of every run,
- * since the recorder names the column unconditionally. Missing from the migration,
- * the dev database does the same while a fresh one is fine, which is the harder
- * direction to find.
- */
-describe('the contents delta has a column in both schema homes', () => {
-  const addColumn = 'ALTER TABLE experience_sync_changes ADD COLUMN IF NOT EXISTS contents JSONB;';
-
-  it('both files add the column', () => {
-    // Stated as an ALTER in `01-schema.sql` as well as in the CREATE TABLE:
-    // `CREATE TABLE IF NOT EXISTS` is a no-op on a database that already holds
-    // the table, so re-applying that file is the only way an existing database
-    // gains a column and the ALTER is what carries it.
-    expect(schema).toContain(addColumn);
-    expect(contentsMigration).toContain(addColumn);
-  });
-
-  it('both files say what NULL means, because the data cannot', () => {
-    // A row written before this column existed is indistinguishable from a run
-    // that moved nothing, and only one of those is true. Nothing can be
-    // backfilled — `experience_locations.created_at` was overwritten wholesale on
-    // 2026-08-04 — so the column comment is where that warning lives, in both
-    // files, or a later reader counts absent deltas as quiet runs.
-    for (const sql of [schema, contentsMigration]) {
-      expect(sql).toContain('COMMENT ON COLUMN experience_sync_changes.contents IS');
-      expect(sql).toContain('NULL means the run recorded nothing here');
-    }
-  });
-
-  it('the column is added before it is commented on', () => {
-    // On a database that already holds the table, the COMMENT is the statement
-    // that would fail: the column reaches it through the ALTER above, and a file
-    // that commented first would abort there and never run the ALTER at all.
-    for (const sql of [schema, contentsMigration]) {
-      expect(sql.indexOf(addColumn))
-        .toBeLessThan(sql.indexOf('COMMENT ON COLUMN experience_sync_changes.contents'));
-    }
-  });
-
+/** Migration 023, which gave the changeset its contents column, run as it must be. */
+describe('the contents delta migration', () => {
   it('migration 023 is not defeated by how it is invoked', () => {
     // db/migrations/README.md: psql exits 0 when a statement in a piped script
     // fails, so the file sets this itself rather than trusting the caller.
     expect(contentsMigrationRaw).toMatch(/^\\set ON_ERROR_STOP on$/m);
+  });
+});
+
+/**
+ * Migration 277 drops the claims a membership's pin question stands on (#2650).
+ * `source_records_question_check` holds a standing question to the membership's
+ * admission claim, so a question left behind when the claims go would make the
+ * re-applied schema refuse its own constraint on the development database, where
+ * runs have asked such questions. The fixture `db:migrate-on-rows` seeds has none.
+ */
+describe('migration 277 clears a pin question with the claim it stands on', () => {
+  const m277 = collapse(readFileSync(repoFile('db', 'migrations', '277-the-gate-at-the-grain-of-a-field.sql'), 'utf8'));
+
+  it('still finds the constraint that ties a question to the claim', () => {
+    expect(schema).toContain("AND (admission_questioned_at IS NULL OR 'admission' = ANY(curated_fields))");
+  });
+
+  it('clears the pin and its question before it drops the claims', () => {
+    const cleared = m277.indexOf('admission_questioned_at = NULL');
+    const dropped = m277.indexOf('DROP COLUMN curated_fields');
+    expect(cleared).toBeGreaterThan(-1);
+    expect(dropped).toBeGreaterThan(cleared);
+    expect(m277).toContain('admission_pin_verdict = NULL, admission_question_verdict = NULL');
   });
 });
 
@@ -966,12 +948,14 @@ describe('a kind and a membership exist in both schema homes', () => {
     expect(membershipTable(splitMigration)).toContain('kind_id INTEGER NOT NULL REFERENCES experience_kinds(id)');
     expect(membershipTable(schema)).toContain('kind_id INTEGER REFERENCES experience_kinds(id)');
     expect(membershipTable(schema)).toContain('CONSTRAINT source_records_kind_or_whole CHECK (num_nonnulls(kind_id, whole_id) = 1)');
+    // A curator's claims are words since #2650; the split migration made them a JSON list.
+    expect(membershipTable(schema)).toContain("curated_fields VARCHAR(40)[] NOT NULL DEFAULT '{}'");
+    expect(membershipTable(splitMigration)).toContain("curated_fields JSONB NOT NULL DEFAULT '[]'::jsonb");
     for (const sql of [schema, splitMigration]) {
       const table = membershipTable(sql);
       expect(table).toContain('experience_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE');
       expect(table).toContain('source_id INTEGER NOT NULL REFERENCES experience_sources(id) ON DELETE CASCADE');
       expect(table).toContain("admission VARCHAR(10) NOT NULL DEFAULT 'admitted' CHECK (admission IN ('admitted', 'refused'))");
-      expect(table).toContain("curated_fields JSONB NOT NULL DEFAULT '[]'::jsonb");
       expect(table).toContain('pending_change_sync_log_id INTEGER REFERENCES experience_sync_logs(id) ON DELETE SET NULL');
       expect(table).toContain('UNIQUE (experience_id, kind_id)');
     }

@@ -81,7 +81,7 @@ async function refusedWithNoCode(externalId: string, name: string, tier: 'world'
   await client.query(
     `UPDATE source_records
         SET admission = 'refused', admission_code = NULL, admission_evidence = NULL,
-            curated_fields = CASE WHEN $3 THEN '["admission"]'::jsonb ELSE curated_fields END
+            curated_fields = CASE WHEN $3 THEN ARRAY['admission']::varchar(40)[] ELSE curated_fields END
       WHERE source_id = $1 AND external_id = $2`,
     [sourceId, externalId, pinned],
   );

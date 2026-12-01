@@ -130,10 +130,17 @@ describe('a CHECK constraint is a value list when it is one list on one column',
 
   it('reads a list behind IS NULL OR, the shape a nullable vocabulary takes', () => {
     expect(parseValueList(check(
-      'experience_held_decisions',
-      "CHECK (((part_kind IS NULL) OR ((part_kind)::text = ANY ((ARRAY['locations'::character varying, "
-        + "'treasures'::character varying])::text[]))))",
-    ))).toEqual({ table: 'experience_held_decisions', column: 'part_kind', values: ['locations', 'treasures'] });
+      'source_records',
+      "CHECK (((reported_location_rough IS NULL) OR ((reported_location_rough)::text = ANY ((ARRAY['whole-minute'::character varying, "
+        + "'shared'::character varying])::text[]))))",
+    ))).toEqual({ table: 'source_records', column: 'reported_location_rough', values: ['whole-minute', 'shared'] });
+  });
+
+  it('reads the words an array column is held to, the shape a curator\'s claims take', () => {
+    expect(parseValueList(check(
+      'experience_locations',
+      "CHECK ((curated_fields <@ (ARRAY['name'::character varying, 'location'::character varying])::character varying[]))",
+    ))).toEqual({ table: 'experience_locations', column: 'curated_fields', values: ['name', 'location'] });
   });
 
   it.each([
@@ -141,7 +148,7 @@ describe('a CHECK constraint is a value list when it is one list on one column',
     ['a presence rule', 'CHECK ((not_available OR (geom IS NOT NULL)))'],
     ['a rule over several columns', "CHECK (((((scope_type)::text = 'global'::text) AND (region_id IS NULL)) OR "
       + "(((scope_type)::text = 'region'::text) AND (region_id IS NOT NULL))))"],
-    ['a list guarded by another column', "CHECK (((kind IS NULL) OR ((part_kind)::text = ANY ((ARRAY['a'::character varying])::text[]))))"],
+    ['a list guarded by another column', "CHECK (((kind IS NULL) OR ((other_kind)::text = ANY ((ARRAY['a'::character varying])::text[]))))"],
   ])('passes over %s', (_what, definition) => {
     expect(parseValueList(check('t', definition))).toBeNull();
   });
