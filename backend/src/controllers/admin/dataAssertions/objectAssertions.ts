@@ -541,13 +541,10 @@ const nameCarriesWhitespaceNobodyTyped: CatalogueAssertion = {
              WHERE jsonb_typeof(kv.value) = 'string'
                AND ${untidy("(kv.value #>> '{}')")}
             UNION ALL
-            SELECT DISTINCT 'place', e.id, e.name, 'creators'
+            SELECT DISTINCT 'place', e.id, e.name, 'makers'
               FROM experiences e
-              JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id
-             WHERE jsonb_typeof(m.facts->'creators') = 'array'
-               AND EXISTS (SELECT 1 FROM jsonb_array_elements(m.facts->'creators') c
-                            WHERE jsonb_typeof(c.value) = 'string'
-                              AND ${untidy("(c.value #>> '{}')")})
+              JOIN experience_makers mk ON mk.experience_id = e.id
+             WHERE ${untidy('mk.maker_label')}
             UNION ALL
             SELECT 'point', el.id, el.name, 'name'
               FROM experience_locations el

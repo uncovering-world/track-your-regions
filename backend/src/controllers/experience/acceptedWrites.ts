@@ -11,11 +11,9 @@
  * and `metadata` and `name_local` are merged per key over what is stored.
  *
  * The type is not here: it is the proposing source's membership's (ADR-0084),
- * written by `acceptTypeOnSourceMembership`. Neither is a kind's own fact, which
- * lives on that membership too (ADR-0153) and no curator edit claims; one such
- * entry is released and left to the kind's next run, as every field was before.
- * A dispersed whole's coordinate is released without a write as well: it holds
- * none (ADR-0210, `releasedOnTheWhole`).
+ * written by `acceptTypeOnSourceMembership`, nor are the subject lines and the
+ * makers, rows of their own the caller writes. A dispersed whole's coordinate
+ * is released without a write: it holds none (ADR-0210, `releasedOnTheWhole`).
  *
  * A value no writer may store — a picture from a host this catalogue may not
  * show, a coordinate that is not a pair — is named as unwritable, and the
@@ -25,7 +23,7 @@
  */
 
 import {
-  assignmentFor, isKindFactField, isMetadataField, isNameLocalField, nextMetadata, nextNameLocal, releasedOnTheWhole,
+  assignmentFor, isMetadataField, isNameLocalField, nextMetadata, nextNameLocal, releasedOnTheWhole,
   type CreditPin, type ProposedField,
 } from './publishHeldFields.js';
 
@@ -75,7 +73,7 @@ export function acceptedWrites(
   for (const entry of accepted) {
     if (entry.field === 'type') {
       writes.written.push(entry.field);
-    } else if (isKindFactField(entry.field) || releasedOnTheWhole(entry.field, stored.shown_by_parts)) {
+    } else if (releasedOnTheWhole(entry.field, stored.shown_by_parts)) {
       writes.released.push(entry.field);
     } else if (isMetadataField(entry.field) || isNameLocalField(entry.field)) {
       merged.push(entry);

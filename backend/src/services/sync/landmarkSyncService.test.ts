@@ -198,7 +198,7 @@ const mockedUpsert = upsertExperienceRecord as unknown as ReturnType<typeof vi.f
 function landmark(over: Partial<WikidataLandmark> = {}): WikidataLandmark {
   return {
     qid: 'Q337179', label: 'Freedom Monument', description: 'monument in Riga', lat: 56.95, lon: 24.11,
-    imageUrl: null, itemPictures: [], creators: ['Kārlis Zāle'], year: 1935, sitelinks: 41, countryLabel: 'Latvia',
+    imageUrl: null, itemPictures: [], makers: [{ label: 'Kārlis Zāle', role: 'creator' }], sitelinks: 41, countryLabel: 'Latvia',
     type: 'monument', classes: ['Q4989906'], artwork: false, articleUrl: null, website: null, ...over,
   };
 }
@@ -429,9 +429,11 @@ describe('public art in the place pass', () => {
     expect(params.tags).toEqual(['outdoor', 'monument']);
     expect(params.metadata).toMatchObject({
       wikidataQid: 'Q337179',
-      creators: ['Kārlis Zāle'],
       sitelinksCount: 41,
     });
+    // Who made it is the place's rows, sent beside its metadata (#2651).
+    expect(params.metadata).not.toHaveProperty('creators');
+    expect(params.makers).toEqual([{ label: 'Kārlis Zāle', role: 'creator' }]);
     // What the rule read, and the tier that admitted it, are the membership's (`ruleReads.ts`, #2650).
     expect(params.ruleReads).toEqual({ wikidataClasses: ['Q4989906', 'Q893745'], answeredArtwork: false });
     expect(params.tier).toBe('world');

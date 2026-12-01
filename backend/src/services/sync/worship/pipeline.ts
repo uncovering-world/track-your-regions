@@ -31,6 +31,7 @@
  */
 
 import type { AdmissionWhy } from '@tyr/shared/admission';
+import type { Maker } from '@tyr/shared/makers';
 import { selectTier1, type Tier1Result } from '../museum/tier1.js';
 import { diffPlacements, type PlacementDiff } from '../museum/placementDiff.js';
 import type { VenueRule } from '../museum/venueTest.js';
@@ -101,6 +102,8 @@ export interface CollectedPlaceOfWorship {
   admissionWhy?: AdmissionWhy | null;
   /** The tier that admitted it where it is not the world's: ADR-0171's surroundings tier (#2178). */
   tier?: 'surroundings';
+  /** Who made it and in what role, as the pass's gather read its item (`places/makers.ts`, #2651). */
+  makers?: Maker[];
 }
 
 export interface CollectedWorship {

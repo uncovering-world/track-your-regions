@@ -60,7 +60,6 @@ describe('an admitted public-art row typed as a building', () => {
     // Each kind's own reading, kept with its membership (#2650): the place's
     // metadata holds none of it.
     expect(sql).toContain('r.wikidata_classes &&');
-    expect(sql).not.toContain('m.facts');
     expect(sql).not.toContain('e.metadata');
     for (const qid of [...Object.keys(KILL_CLASSES), ...Object.keys(WORSHIP_CLASSES)]) {
       expect(sql).toContain(`'${qid}'`);
@@ -291,10 +290,10 @@ describe('the name a filter cannot find', () => {
     expect(sql).toContain(collapse(`(kv.value #>> '{}') <> ${tidyLabelSql("(kv.value #>> '{}')")}`));
     // The strings of the list only: a non-string element is not a name, and
     // read as text it would be asked a question about a value it is not.
-    // The makers are a kind's reading (ADR-0153), so they are read off each
-    // membership, and a place two kinds name the makers of is one row.
-    expect(sql).toContain("SELECT DISTINCT 'place', e.id, e.name, 'creators' FROM experiences e JOIN source_records m ON m.experience_id = e.id");
-    expect(sql).toContain("jsonb_array_elements(m.facts->'creators') c WHERE jsonb_typeof(c.value) = 'string'");
+    // A place's makers are rows of its own (#2651), and a place two of whose
+    // makers' names are untidy is one row.
+    expect(sql).toContain("SELECT DISTINCT 'place', e.id, e.name, 'makers' FROM experiences e JOIN experience_makers mk ON mk.experience_id = e.id");
+    expect(sql).toContain(collapse(`mk.maker_label <> ${tidyLabelSql('mk.maker_label')}`));
     expect(sql).toContain(collapse(`el.name <> ${tidyLabelSql('el.name')}`));
     expect(sql).toContain(collapse(`t.name <> ${tidyLabelSql('t.name')}`));
     expect(sql).toContain('unnest(t.artists)');

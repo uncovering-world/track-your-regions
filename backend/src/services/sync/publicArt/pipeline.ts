@@ -172,8 +172,6 @@ function landmarkOf(
     } : {}),
     imageUrl: entity.imageUrl,
     itemPictures: entity.itemPictures,
-    creators: known.creators,
-    year: entity.year,
     sitelinks: entity.sitelinks,
     countryLabel: entity.countryLabel,
     type: verdict.type,

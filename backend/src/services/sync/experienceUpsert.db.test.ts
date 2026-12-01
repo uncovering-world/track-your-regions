@@ -5,7 +5,6 @@ import { why } from '@tyr/shared/admission';
 import { markNotAdmitted } from './admission.js';
 import { countSeenAmongActive, flagMissingExperiences } from './missingDetection.js';
 import { lockSourcedExperience } from '../../db/experienceWriter.js';
-import { KIND_FACT_KEYS } from './kindFacts.js';
 
 /**
  * A run finds its place through its own membership (#1244, ADR-0084), executed
@@ -497,16 +496,16 @@ describe('a rewrite a visitor would not notice passes the gate (#1353)', () => {
 
   it('writes a field no reader is shown and a typographic rewrite, and asks about the rest (#1834)', async () => {
     // Gondwana Rainforests of Australia's description, one apostrophe apart, beside
-    // a local name and a year no reader is shown.
+    // a local name no reader is shown.
     const text = 'situated along the Great Escarpment on Australia\u2019s east coast';
     const created = await upsertExperienceRecord(site({}));
     const stored = (await pool.query<{ metadata: Record<string, unknown> }>(
       'SELECT metadata FROM experiences WHERE id = $1', [created.experienceId],
     )).rows[0].metadata;
-    const record = (description: string, nameLocal: Record<string, string>, year: number) => ({
-      ...site({ ...stored, year }), description, nameLocal,
+    const record = (description: string, nameLocal: Record<string, string>) => ({
+      ...site({ ...stored }), description, nameLocal,
     });
-    await upsertExperienceRecord(record(text, { ar: 'old' }, 1915));
+    await upsertExperienceRecord(record(text, { ar: 'old' }));
     await pool.query(
       `UPDATE source_records SET curation_state = 'verified', published_at = NOW()
         WHERE experience_id = $1 AND source_id = $2`,
@@ -517,9 +516,9 @@ describe('a rewrite a visitor would not notice passes the gate (#1353)', () => {
        VALUES ($1, 'running', NOW(), 'live') RETURNING id`, [archaeology],
     )).rows[0].id;
     const state = async () => (await pool.query<{
-      description: string; ar: string; year: number; pointer: number | null; state: string;
+      description: string; ar: string; pointer: number | null; state: string;
     }>(
-      `SELECT e.description, e.name_local ->> 'ar' AS ar, (m.facts ->> 'year')::int AS year,
+      `SELECT e.description, e.name_local ->> 'ar' AS ar,
               m.pending_change_sync_log_id AS pointer, m.curation_state AS state
          FROM experiences e JOIN source_records m ON m.experience_id = e.id AND m.source_id = $2
         WHERE e.id = $1`,
@@ -527,33 +526,23 @@ describe('a rewrite a visitor would not notice passes the gate (#1353)', () => {
     )).rows[0];
     const straight = text.replace('\u2019', "'");
     try {
-      const passed = await upsertExperienceRecord(record(straight, { ar: 'new' }, 1945), { syncLogId: log });
+      const passed = await upsertExperienceRecord(record(straight, { ar: 'new' }), { syncLogId: log });
       expect(passed.changeSet.heldFields).toEqual([]);
       expect(passed.changeSet.changedFields.map(f => [f.field, f.passedTheGate])).toEqual([
-        ['description', 'typography'], ['nameLocal.ar', 'unseen'], ['metadata.year', 'unseen'],
+        ['description', 'typography'], ['nameLocal.ar', 'unseen'],
       ]);
-      expect(await state()).toEqual({ description: straight, ar: 'new', year: 1945, pointer: null, state: 'verified' });
+      expect(await state()).toEqual({ description: straight, ar: 'new', pointer: null, state: 'verified' });
 
       // Another paragraph is asked; the local name beside it is still written.
-      const held = await upsertExperienceRecord(record('Another paragraph.', { ar: 'newer' }, 1945), { syncLogId: log });
+      const held = await upsertExperienceRecord(record('Another paragraph.', { ar: 'newer' }), { syncLogId: log });
       expect(held.changeSet.heldFields.map(f => f.field)).toEqual(['description']);
-      expect(await state()).toEqual({ description: straight, ar: 'newer', year: 1945, pointer: log, state: 'verified' });
-
-      // A year the record no longer carries is the kind's fact gone: its facts
-      // are written whole onto its membership, and nothing is asked (ADR-0153).
-      const removed = await upsertExperienceRecord(
-        { ...record(straight, { ar: 'newer' }, 1945), metadata: { ...stored } }, { syncLogId: log },
-      );
-      expect(removed.changeSet.heldFields).toEqual([]);
-      expect(removed.changeSet.changedFields.map(f => [f.field, f.passedTheGate]))
-        .toContainEqual(['metadata.year', 'unseen']);
-      expect((await state()).year).toBeNull();
+      expect(await state()).toEqual({ description: straight, ar: 'newer', pointer: log, state: 'verified' });
 
       // A curator's claim keeps the local names.
       await pool.query(
         `UPDATE experiences SET curated_fields = '{name_local}' WHERE id = $1`, [created.experienceId],
       );
-      const claimed = await upsertExperienceRecord(record(straight, { ar: 'newest' }, 1945), { syncLogId: log });
+      const claimed = await upsertExperienceRecord(record(straight, { ar: 'newest' }), { syncLogId: log });
       expect(claimed.changeSet.curatedConflicts.map(f => f.field)).toEqual(['nameLocal.ar']);
       expect((await state()).ar).toBe('newer');
     } finally {
@@ -676,8 +665,8 @@ describe('a field another family of sources brings (ADR-0109, #1534)', () => {
     );
     await pool.query(
       `INSERT INTO source_records
-         (experience_id, kind_id, source_id, external_id, curation_state, published_at, facts)
-       VALUES ($1, $2, $3, $4, 'auto', NOW(), '{}'), ($1, $5, $6, $7, 'auto', NOW(), '{}')`,
+         (experience_id, kind_id, source_id, external_id, curation_state, published_at)
+       VALUES ($1, $2, $3, $4, 'auto', NOW()), ($1, $5, $6, $7, 'auto', NOW())`,
       [ACROPOLIS, unesco.kind_id, unesco.id, ACROPOLIS_WHC, arch.kind_id, arch.id, ACROPOLIS_QID],
     );
     await pool.query(`INSERT INTO record_rule_reads (record_id, wikidata_classes)
@@ -919,54 +908,5 @@ describe("a place's outline belongs to the source that drew it (ADR-0146, #1968)
     const created = await upsertExperienceRecord({ ...params(archaeology, NEW_SITE_QID, 'A new site'), boundaryWkt: DRAWN, readsExtents: true });
     const row = (await pool.query<{ owner: number | null }>('SELECT boundary_source_id AS owner FROM experiences WHERE id = $1', [created.experienceId])).rows[0];
     expect(row.owner).toBe(archaeology);
-  });
-});
-
-describe("a kind's own fact, on its membership (ADR-0153, #1775)", () => {
-  const factsOf = async (sourceId: number) => (await pool.query<{ facts: Record<string, unknown> }>(
-    'SELECT facts FROM source_records WHERE experience_id = $1 AND source_id = $2', [LOUVRE, sourceId],
-  )).rows[0].facts;
-
-  // The year Monuments & memorials reads, and the Louvre's opening is the year a kind would read: a kind's own fact.
-  const YEAR = 1793;
-
-  it('is written on the run\'s membership and left off the place', async () => {
-    // An ungated run, whose write lands rather than waiting for a curator: a
-    // fresh database seeds Art Museums gated (#2335), so the spec ungates it.
-    const gated = (await pool.query<{ r: boolean }>('SELECT requires_curation AS r FROM experience_sources WHERE id = $1', [artMuseums])).rows[0].r;
-    await pool.query('UPDATE experience_sources SET requires_curation = FALSE WHERE id = $1', [artMuseums]);
-    try {
-      await upsertExperienceRecord({
-        ...params(artMuseums, LOUVRE_QID, 'Louvre Museum'),
-        metadata: { wikidataQid: LOUVRE_QID, website: 'https://www.louvre.fr/', year: YEAR },
-      });
-
-      const place = (await pool.query<{ metadata: Record<string, unknown> }>(
-        'SELECT metadata FROM experiences WHERE id = $1', [LOUVRE],
-      )).rows[0].metadata;
-      expect(place).toMatchObject({ website: 'https://www.louvre.fr/' });
-      expect(place).not.toHaveProperty('year');
-      expect(await factsOf(artMuseums)).toEqual({ year: YEAR });
-      // The other kind's membership of the place holds none of it.
-      expect(await factsOf(archaeology)).toEqual({});
-
-      // The run's facts are compared with its own membership's: the same pass again changes nothing.
-      const again = await upsertExperienceRecord({
-        ...params(artMuseums, LOUVRE_QID, 'Louvre Museum'),
-        metadata: { wikidataQid: LOUVRE_QID, website: 'https://www.louvre.fr/', year: YEAR },
-      });
-      expect(again.changeSet.changedFields.map(f => f.field)).not.toContain('metadata.year');
-    } finally {
-      await pool.query('UPDATE experience_sources SET requires_curation = $2 WHERE id = $1', [artMuseums, gated]);
-    }
-  });
-
-  it('is refused on the place by the database, every key of it', async () => {
-    for (const key of KIND_FACT_KEYS) {
-      await expect(pool.query(
-        `UPDATE experiences SET metadata = COALESCE(metadata, '{}'::jsonb) || jsonb_build_object($2::text, 1) WHERE id = $1`,
-        [LOUVRE, key],
-      )).rejects.toMatchObject({ code: '23514' });
-    }
   });
 });

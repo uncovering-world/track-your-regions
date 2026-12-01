@@ -16,6 +16,7 @@ import { claimsFacingSql, rowKindJoinSql } from '../../db/membership.js';
 import { CURATOR_SCOPED_REGIONS_CTE } from '../../middleware/auth.js';
 import type { QueryResult } from 'pg';
 import { CLAIM_KEY_BY_FAMILY, CURATED_KEY_BY_FIELD } from '../../services/sync/changeSet.js';
+import { answeredValueSql } from '../../services/sync/makerWrites.js';
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
 import { objectContextSelectSql } from './reviewQueueContext.js';
 import { claimKeySql, conflictChangeOpenSql } from './reviewQueuePredicates.js';
@@ -165,7 +166,7 @@ export async function queryConflicts(
                    SELECT 1 FROM experience_conflict_decisions d
                     WHERE d.experience_id = e.id
                       AND d.field = f->>'field'
-                      AND d.declined = COALESCE(f->'new', 'null'::jsonb))
+                      AND ${answeredValueSql("f->>'field'", 'd.declined', "f->'new'")})
              ) AS proposed
       FROM experience_sync_changes ch
       JOIN experiences e ON e.id = ch.experience_id

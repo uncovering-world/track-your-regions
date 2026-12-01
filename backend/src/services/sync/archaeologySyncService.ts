@@ -54,6 +54,7 @@ import {
   type CollectedArchaeologyItem,
   type CollectedArchaeologyMuseum,
 } from './archaeology/pipeline.js';
+import type { CollectedArchaeologySite } from './archaeology/proposal.js';
 import { chooseOsmReader, OSM_READER_VARIABLE } from './osm/readerChoice.js';
 import { freshLayerInPlace } from './osm/localOsm.js';
 import { readThroughOneDoor } from './osm/oneDoorPerRun.js';
@@ -92,6 +93,7 @@ import { wikipediaStructureFor } from './wikipediaStructure.js';
 import { readershipDoorFor, readUnderFloor, type UnderFloorReader } from './readershipDoor.js';
 import { POOL_MIN_SITELINKS as WORKS_POOL_FLOOR } from './museum/queries.js';
 import { worldHistory } from './places/worldMemory.js';
+import { attachMakers } from './places/makers.js';
 
 // =============================================================================
 // Fetch
@@ -199,6 +201,8 @@ async function fetchArchaeologyItems(
     },
   });
   const { items, fetched, filtered, refusedContents, surroundingsSkipped } = collected;
+  // Who made each admitted site, as the pass's gather read its item (#2651); a museum is read by none.
+  attachMakers(items.filter((item): item is CollectedArchaeologySite => item.type !== 'museum'), (await gather(progress)).gathered);
 
   // The works floor is a question about museums and their finds (ADR-0044). A
   // site holds none, so counting sites here would compare what the catalogue

@@ -482,9 +482,10 @@ describe('getReviewQueue', () => {
     // Asserted as one predicate rather than as three substrings that could each be
     // satisfied by a sibling fragment of the same statement — the whole point is that
     // the field and the value are tested *together*, on the same row.
+    // A place's makers are compared as a set (`answeredValueSql`), every other field as stored.
     const [conflictSql] = callMatching("'conflict' AS kind");
     expect(conflictSql).toMatch(
-      /NOT EXISTS \(\s*SELECT 1 FROM experience_conflict_decisions d\s+WHERE d\.experience_id = e\.id\s+AND d\.field = f->>'field'\s+AND d\.declined = COALESCE\(f->'new', 'null'::jsonb\)\)/,
+      /NOT EXISTS \(\s*SELECT 1 FROM experience_conflict_decisions d\s+WHERE d\.experience_id = e\.id\s+AND d\.field = f->>'field'\s+AND \(CASE WHEN f->>'field' = 'makers' THEN [\s\S]+? ELSE d\.declined = COALESCE\(f->'new', 'null'::jsonb\) END\)\)/,
     );
   });
 

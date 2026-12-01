@@ -11,6 +11,7 @@ import type {
 } from '../../api/responses/experiences.js';
 import { pool } from '../../db/index.js';
 import { placeSubjectLines } from '../../db/subjectWriter.js';
+import { placeMakers } from '../../db/makerWriter.js';
 import type { ExperienceKindsRow } from '../../db/schema.generated.js';
 import {
   readableByIdSql,
@@ -229,8 +230,10 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
     ORDER BY wv.name, r.name
   `, [id, isAdmin, maySeeUnread]);
 
-  // A closure in force and a season, and its subject lines, read by the place's id beside its card (#2649, #2650).
-  return experienceDetailOf(result.rows[0], regionsResult.rows, await marksOfPlace(id), await placeSubjectLines(pool, id));
+  // A closure in force and a season, its subject lines and its makers, read by the place's id beside its card (#2649, #2650, #2651).
+  return experienceDetailOf(
+    result.rows[0], regionsResult.rows, await marksOfPlace(id), await placeSubjectLines(pool, id), await placeMakers(pool, id),
+  );
 }
 
 /**

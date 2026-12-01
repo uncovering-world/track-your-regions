@@ -219,7 +219,7 @@ describe('Public Art read from the subset (#1459)', () => {
     expect(louvre).toMatchObject({
       qid: LOUVRE, label: 'Louvre', description: 'art museum in Paris', lat: 48.861, lon: 2.3358, onEarth: true,
       imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/Louvre%20Museum%20Wikimedia%20Commons.jpg',
-      countryLabel: 'France', articleUrl: 'https://en.wikipedia.org/wiki/Louvre', website: 'https://www.louvre.fr/', year: 1793,
+      countryLabel: 'France', articleUrl: 'https://en.wikipedia.org/wiki/Louvre', website: 'https://www.louvre.fr/',
     });
     expect(await fetchClassPool(door, [PAINTING])).toEqual([]);
   });
@@ -272,7 +272,7 @@ describe('Public Art read from the subset (#1459)', () => {
   it('reads where a work stands today, who made it, whom it depicts and its genre', async () => {
     expect((await fetchEntityFacts(door, [MONA_LISA])).get(MONA_LISA)).toEqual({
       classes: [PAINTING], outrankedClasses: [], locations: [LOUVRE], parents: [], collections: [],
-      creators: ['Leonardo da Vinci'],
+      makers: [{ item: LEONARDO, label: 'Leonardo da Vinci', role: 'creator' }],
       commemorates: [], depicts: [LISA_DEL_GIOCONDO], genres: [PORTRAIT],
     });
   });

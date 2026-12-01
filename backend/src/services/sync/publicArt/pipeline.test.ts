@@ -55,7 +55,7 @@ function withAdmissionPool(
   for (const { qid, label, sitelinks, classes } of rows) {
     pool.set(qid, {
       qid, label, description: null, lat: 43.77, lon: 11.25, onEarth: true, imageUrl: null, itemPictures: [],
-      sitelinks, countryLabel: null, articleUrl: null, website: null, year: null,
+      sitelinks, countryLabel: null, articleUrl: null, website: null,
     });
     facts.set(qid, { ...emptyFacts(), classes });
   }
@@ -190,7 +190,7 @@ describe('collectPublicArt', () => {
     };
     const monuments = await collectPublicArt(doorTo(world), new Set(), undefined, MONUMENTS_RULE);
     expect(monuments.items.map((i) => i.qid)).toEqual(['Q337179']);
-    expect(monuments.items[0]).toMatchObject({ type: 'monument', classes: [MONUMENT], creators: [], artwork: false });
+    expect(monuments.items[0]).toMatchObject({ type: 'monument', classes: [MONUMENT], artwork: false });
     expect(monuments.fetched).toBe(3);
 
     const { items, filtered } = await collectPublicArt(doorTo(world), new Set());
@@ -458,7 +458,7 @@ describe('collectPublicArt', () => {
     expect(items[0]).toMatchObject({ qid: 'Q79961', type: 'sculpture' });
   });
 
-  it('types a row from the sculptural closure and carries its makers', async () => {
+  it('types a row from the sculptural closure', async () => {
     const world: World = {
       children: { [SCULPTURE]: ['Q1779653'] },
       entities: [
@@ -468,7 +468,7 @@ describe('collectPublicArt', () => {
     };
     const { items } = await collectPublicArt(doorTo(world), new Set());
     expect(items[0]).toMatchObject({
-      type: 'sculpture', creators: ['Yevgeny Vuchetich', 'Nikolai Nikitin'],
+      type: 'sculpture',
       classes: ['Q1779653', MONUMENT, 'Q179700'],
       // The rule's own answer to "did an artwork class answer", carried for the check.
       artwork: true,

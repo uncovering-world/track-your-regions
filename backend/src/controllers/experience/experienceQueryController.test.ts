@@ -17,6 +17,11 @@ vi.mock('../../db/subjectWriter.js', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../db/subjectWriter.js')>()),
   placeSubjectLines: vi.fn(async () => ({})),
 }));
+// And so are its makers (`makerWriter.ts`, held by `experienceUpsert.db.test.ts`).
+vi.mock('../../db/makerWriter.js', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../db/makerWriter.js')>()),
+  placeMakers: vi.fn(async () => []),
+}));
 
 import { pool } from '../../db/index.js';
 import {

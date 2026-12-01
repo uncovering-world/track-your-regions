@@ -5,6 +5,7 @@
 import type { AdmissionWhy } from '@tyr/shared/admission';
 import type { PlaceTypeOf, TypedKindSlug } from '@tyr/shared/placeTypes';
 import type { Commemorates, Depicts } from '@tyr/shared/commemorates';
+import type { Maker } from '@tyr/shared/makers';
 import type { Operation } from '../operationProgress.js';
 import type { FieldChange } from './changeSet.js';
 
@@ -366,14 +367,11 @@ export interface WikidataLandmark {
   /** Every picture the item carries at its best rank, `imageUrl` among them (#1778). */
   itemPictures: readonly string[];
   /**
-   * Every maker the source names, in no asserted order. Empty where none is recorded.
-   *
-   * A list for the reason a work's is (#720): 19 of the 83 stored monuments with
-   * a creator have more than one, and Christ the Redeemer is Landowski's statue
-   * on Oswald's design.
+   * Who made it and in what role, as the pass's gather read its item
+   * (`places/makers.ts attachMakers`, #2651). Absent where the gather read
+   * none of it, and the place's list then stands as it is.
    */
-  creators: string[];
-  year: number | null;
+  makers?: Maker[];
   sitelinks: number;
   countryLabel: string | null;
   /**

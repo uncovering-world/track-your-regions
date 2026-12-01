@@ -1,0 +1,89 @@
+import { describe, expect, it } from 'vitest';
+import type { Maker } from '@tyr/shared/makers';
+import { decideMakers, sameMakers, withMakerChanges } from './makerWrites.js';
+import type { ChangeSetResult } from './changeSet.js';
+
+/**
+ * The gate over a place's makers (#2651), on the places the plan names. The
+ * items are Wikidata's as the dev catalogue's subset holds them for the
+ * Lincoln Memorial (Q213559); the Arc de Triomphe's architects are named
+ * without items, as a curator would type them.
+ */
+
+const FRENCH: Maker = { item: 'Q720910', label: 'Daniel Chester French', role: 'creator' };
+const BACON: Maker = { item: 'Q2530379', label: 'Henry Bacon', role: 'architect' };
+const CHALGRIN: Maker = { label: 'Jean Chalgrin', role: 'architect' };
+const BLOUET: Maker = { label: 'Abel Blouet', role: 'architect' };
+
+const open = { sourceId: 6, held: false, claimed: [] as string[], contradicted: false };
+
+describe('sameMakers', () => {
+  it('reads the same makers in the same roles as the same list, whatever their order and spelling', () => {
+    expect(sameMakers([FRENCH, BACON], [BACON, { ...FRENCH, label: 'Daniel C. French' }])).toBe(true);
+    expect(sameMakers([CHALGRIN], [{ label: 'jean  chalgrin', role: 'architect' }])).toBe(true);
+  });
+
+  it('reads a maker in another role, or one more maker, as another list', () => {
+    expect(sameMakers([FRENCH, BACON], [FRENCH, { ...BACON, role: 'engineer' }])).toBe(false);
+    expect(sameMakers([CHALGRIN], [CHALGRIN, BLOUET])).toBe(false);
+  });
+});
+
+describe('decideMakers', () => {
+  it('writes a first reading and files it as written', () => {
+    const decision = decideMakers([], [FRENCH, BACON], open);
+    expect(decision.write).toEqual([FRENCH, BACON]);
+    expect(decision.written).toEqual([expect.objectContaining({ field: 'makers', old: null, new: [FRENCH, BACON] })]);
+  });
+
+  it('writes nothing for the same makers in another order', () => {
+    const nothing = { write: null, written: [], held: [], claimed: [] };
+    expect(decideMakers([FRENCH, BACON], [FRENCH, BACON], open)).toEqual(nothing);
+    // The Arc's architects as stored, in the order they worked, read back in another.
+    expect(decideMakers([CHALGRIN, BLOUET], [BLOUET, CHALGRIN], open)).toEqual(nothing);
+    expect(decideMakers([FRENCH, BACON], [BACON, FRENCH], { ...open, held: true })).toEqual(nothing);
+  });
+
+  it('writes a re-worded name in its row, in the stored order, and asks nobody, held or not', () => {
+    // Wikidata corrects a misspelt label: the card takes the fix, the order and the gate as they were.
+    const misspelt: Maker = { ...FRENCH, label: 'Daniel Chester Frech' };
+    for (const gate of [open, { ...open, held: true }]) {
+      expect(decideMakers([BACON, misspelt], [FRENCH, BACON], gate)).toEqual({ write: [BACON, FRENCH], written: [], held: [], claimed: [] });
+    }
+  });
+
+  it('holds another list on a place a reader sees, for a curator', () => {
+    const decision = decideMakers([CHALGRIN], [CHALGRIN, BLOUET], { ...open, held: true });
+    expect(decision.write).toBeNull();
+    expect(decision.held).toEqual([expect.objectContaining({ field: 'makers', old: [CHALGRIN], new: [CHALGRIN, BLOUET], held: true })]);
+  });
+
+  it('keeps a curator\'s list and files another reading as a conflict', () => {
+    const decision = decideMakers([CHALGRIN, BLOUET], [CHALGRIN], { ...open, claimed: ['makers'] });
+    expect(decision.write).toBeNull();
+    expect(decision.claimed).toEqual([expect.objectContaining({ old: [CHALGRIN, BLOUET], new: [CHALGRIN], curatedConflict: true })]);
+    expect(decideMakers([CHALGRIN], [CHALGRIN], { ...open, claimed: ['makers'] }).claimed).toEqual([]);
+  });
+
+  it('leaves the list as it stands while another source reads it otherwise (#1246)', () => {
+    expect(decideMakers([], [FRENCH], { ...open, contradicted: true })).toEqual({ write: null, written: [], held: [], claimed: [] });
+  });
+
+  it('files the removal of every maker as a list made empty', () => {
+    const decision = decideMakers([FRENCH], [], open);
+    expect(decision.write).toEqual([]);
+    expect(decision.written).toEqual([expect.objectContaining({ old: [FRENCH], new: null })]);
+  });
+});
+
+describe('withMakerChanges', () => {
+  const unchanged: ChangeSetResult = {
+    changeType: 'unchanged', changedFields: [], heldFields: [], curatedConflicts: [], significance: null,
+  };
+
+  it('makes an unchanged row updated only where it wrote', () => {
+    expect(withMakerChanges(unchanged, decideMakers([], [FRENCH], open)).changeType).toBe('updated');
+    expect(withMakerChanges(unchanged, decideMakers([], [FRENCH], { ...open, held: true })).changeType).toBe('unchanged');
+    expect(withMakerChanges(unchanged, undefined)).toBe(unchanged);
+  });
+});

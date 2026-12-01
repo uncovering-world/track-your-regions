@@ -100,19 +100,24 @@ describe('the metadata column, which no single entry describes', () => {
     expect(none(queries, 'pending_change_sync_log_id = NULL')).toBe(true);
   });
 
-  it('publishes nothing onto the place about a monument\'s makers, which are its kind\'s (ADR-0153)', async () => {
+  it('publishes a place\'s makers as its rows, and nothing of them onto its metadata (#2651)', async () => {
     grantScope();
-    // The Statue of Liberty's card, held for a list the run read. The kind's
-    // run writes the makers onto its membership every pass, so publishing
-    // writes the place's own keys only.
+    // The Statue of Liberty's card, held for a list the run read: the makers
+    // are rows of their own, written whole after the place's columns.
+    const makers = [{ label: 'Frédéric Auguste Bartholdi', role: 'creator' }, { label: 'Gustave Eiffel', role: 'creator' }];
     const { client, queries } = heldKeys({ metadata: { sitelinksCount: 120 } }, [
-      { field: 'metadata.creators', old: [], new: ['Auguste  Bartholdi'], held: true },
+      { field: 'makers', old: null, new: makers, held: true },
       { field: 'metadata.website', old: null, new: 'https://example.org', held: true },
     ]);
 
-    await publish({ heldFields: ['metadata.creators', 'metadata.website'], expectedSyncLogId: 53 }, client);
+    await publish({ heldFields: ['makers', 'metadata.website'], expectedSyncLogId: 53 }, client);
 
     expect(written(queries)).toEqual({ sitelinksCount: 120, website: 'https://example.org' });
+    const insert = queries.find(q => q.sql.includes('INSERT INTO experience_makers'));
+    expect(JSON.parse(insert?.params?.[1] as string)).toEqual([
+      { ordinal: 0, item: null, label: 'Frédéric Auguste Bartholdi', role: 'creator' },
+      { ordinal: 1, item: null, label: 'Gustave Eiffel', role: 'creator' },
+    ]);
   });
 
   it('writes the credit where the run offers the picture the row already has', async () => {

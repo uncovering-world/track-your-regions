@@ -329,6 +329,8 @@ async function processSite(
     imageUrl: item.imageUrl,
     itemPictures: item.itemPictures,
     metadata,
+    // Who made it and in what role, as the pass's gather read its item (#2651).
+    makers: item.makers,
     // Why the rule admits it, written on the membership as its code and evidence.
     admissionWhy: item.admissionWhy ?? null,
     // The shape a reader sees drawn around the place, where OSM has one. Null

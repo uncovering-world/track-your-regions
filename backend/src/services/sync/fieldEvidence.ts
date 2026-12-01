@@ -49,8 +49,7 @@ const WIKIDATA_STATEMENTS: Readonly<Record<string, string>> = {
   'metadata.wikipediaUrl': 'sitelink',
   'subjects.commemorates': 'P547',
   'subjects.depicts': 'P180',
-  'metadata.year': 'P571',
-  'metadata.creators': 'P170',
+  makers: 'P170 and P84',
 };
 
 /** The field of UNESCO's `whc001` each field the World Heritage run takes from it is read from. */

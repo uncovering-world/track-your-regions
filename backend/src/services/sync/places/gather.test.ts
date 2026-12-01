@@ -41,13 +41,13 @@ const MONUMENT = 'Q4989906';
 function entity(qid: string, sitelinks = 30): PoolEntity {
   return {
     qid, label: qid, description: null, lat: 1, lon: 1, onEarth: true, imageUrl: null, itemPictures: [],
-    sitelinks, countryLabel: null, articleUrl: null, website: null, year: null,
+    sitelinks, countryLabel: null, articleUrl: null, website: null,
   };
 }
 
 function facts(classes: string[], locations: string[] = []): EntityFacts {
   return {
-    classes, outrankedClasses: [], locations, parents: [], collections: [], creators: [], commemorates: [], depicts: [], genres: [],
+    classes, outrankedClasses: [], locations, parents: [], collections: [], makers: [], commemorates: [], depicts: [], genres: [],
   };
 }
 

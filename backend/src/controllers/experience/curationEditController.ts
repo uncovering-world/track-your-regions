@@ -30,6 +30,8 @@ import {
   CURATOR_COMMEMORATION, SUBJECT_LINE_FIELDS, SUBJECT_LINES, type CommemoratedSubject, type Commemorates, type SubjectLine,
 } from '@tyr/shared/commemorates';
 import { isSubjectOnBothLines, placeSubjectLines, writeSubjectLines, type HeldLines } from '../../db/subjectWriter.js';
+import { MAKERS_FIELD, type Maker } from '@tyr/shared/makers';
+import { placeMakers, writeMakers } from '../../db/makerWriter.js';
 
 type IdParams = z.output<typeof idParamSchema>;
 
@@ -51,6 +53,8 @@ interface EditPayload {
   commemorates: CommemoratedSubject[] | undefined;
   /** The curator's list of the figures the work depicts, whole, undefined where the edit does not touch it (#2421). */
   depicts: CommemoratedSubject[] | undefined;
+  /** The curator's list of the place's makers, whole, undefined where the edit does not touch it (#2651). */
+  makers: Maker[] | undefined;
   /**
    * Whose picture the *new* one is, resolved before the write.
    *
@@ -91,6 +95,7 @@ function parseEditPayload(body: Record<string, unknown>): EditPayload {
     descriptionAdapted: body.descriptionAdapted as boolean | undefined,
     commemorates: body.commemorates as CommemoratedSubject[] | undefined,
     depicts: body.depicts as CommemoratedSubject[] | undefined,
+    makers: body.makers as Maker[] | undefined,
   };
 }
 
@@ -102,7 +107,7 @@ function validateEditPayload(payload: EditPayload): string | null {
     ?? refusalFor(imageUrl, isDisplayablePictureUrl, DISPLAYABLE_PICTURE_URL_MESSAGE);
   if (refusal) return refusal;
   const hasMetadataUpdate = hasWebsiteUpdate || hasWikipediaUpdate || payload.descriptionAdapted !== undefined
-    || payload.commemorates !== undefined || payload.depicts !== undefined;
+    || payload.commemorates !== undefined || payload.depicts !== undefined || payload.makers !== undefined;
   if (updates.length === 0 && !hasMetadataUpdate) {
     return 'No fields to update';
   }
@@ -218,6 +223,8 @@ function buildUpdateQuery(
       .filter(([key, value]) => key !== 'imageCredit' || (value !== null && value !== undefined))
       .map(([key]) => `${METADATA_CLAIM_PREFIX}${key}`),
     ...Object.keys(editedLines(payload)).map((line) => SUBJECT_LINE_FIELDS[line as SubjectLine]),
+    // The makers' list, the empty one too: the curator's word that the place names none.
+    ...(payload.makers !== undefined ? [MAKERS_FIELD] : []),
   ];
   const newCurated = [...new Set([...existingCurated, ...curatedFieldNames])];
   setClauses.push(`curated_fields = $${paramIdx}::varchar[]`);
@@ -268,6 +275,7 @@ function buildEditAuditDetails(
   payload: EditPayload,
   existing: Record<string, unknown>,
   lines: HeldLines,
+  makers: readonly Maker[],
 ): Record<string, { old: unknown; new: unknown }> {
   const details: Record<string, { old: unknown; new: unknown }> = {};
   for (const upd of payload.updates) {
@@ -283,8 +291,12 @@ function buildEditAuditDetails(
   for (const [line, value] of Object.entries(editedLines(payload)) as Array<[SubjectLine, Commemorates]>) {
     details[SUBJECT_LINE_FIELDS[line]] = { old: lines[line]?.value ?? null, new: value };
   }
+  if (payload.makers !== undefined) details[MAKERS_FIELD] = { old: listOrNull(makers), new: listOrNull(payload.makers) };
   return details;
 }
+
+/** A list as the trail and the changeset write one: null where it is empty. */
+const listOrNull = <T>(list: readonly T[]): T[] | null => (list.length > 0 ? [...list] : null);
 
 /** The changeset's name for each column an edit writes: `image_url` is the object's `imageUrl`. */
 const FIELD_BY_COLUMN = new Map(Object.entries(CURATED_KEY_BY_FIELD).map(([field, column]) => [column, field]));
@@ -305,6 +317,7 @@ function editedFields(payload: EditPayload): Map<string, unknown> {
   for (const [line, value] of Object.entries(editedLines(payload)) as Array<[SubjectLine, Commemorates]>) {
     edited.set(SUBJECT_LINE_FIELDS[line], value);
   }
+  if (payload.makers !== undefined) edited.set(MAKERS_FIELD, listOrNull(payload.makers));
   return edited;
 }
 
@@ -327,6 +340,11 @@ async function writeEditedLines(
   }
 }
 
+/** Write the curator's makers whole under the lock, where the edit sets them (#2651). */
+async function writeEditedMakers(client: PoolClient, lock: LockedExperience, makers: Maker[] | undefined): Promise<void> {
+  if (makers !== undefined) await writeMakers(client, lock, makers);
+}
+
 /** The words of the one-line refusal, naming the subject the index found on both lines where the edit lists it. */
 export function oneLineRefusal(error: unknown, payload: Pick<EditPayload, 'commemorates' | 'depicts'>): string {
   const item = /\(\d+, (Q\d+)\)/.exec(String((error as { detail?: unknown }).detail ?? ''))?.[1];
@@ -337,7 +355,7 @@ export function oneLineRefusal(error: unknown, payload: Pick<EditPayload, 'comme
 /**
  * Edit an experience's fields
  * PATCH /api/experiences/:id/edit
- * Body: { name?, description?, subtitle?, type?, imageUrl?, tags?, websiteUrl?, wikipediaUrl?, descriptionAdapted?, commemorates?, depicts? }
+ * Body: { name?, description?, subtitle?, type?, imageUrl?, tags?, websiteUrl?, wikipediaUrl?, descriptionAdapted?, commemorates?, depicts?, makers? }
  * An empty string clears the field: the column is stored as NULL, and the
  * clearing is claimed like any other edit (`clearedToNull`).
  *
@@ -419,6 +437,7 @@ export async function editExperience(
     // below rolls the transaction back.
     if (!locked) throw notFound('Experience not found');
     const linesBefore = await placeSubjectLines(client, locked.lock.id);
+    const makersBefore = await placeMakers(client, locked.lock.id);
     const before: Record<string, unknown> = { ...locked.row };
     // The type within the kind is the membership's (ADR-0084), claimed there:
     // for a type edit the shown membership read above, whose source's scope the
@@ -438,8 +457,9 @@ export async function editExperience(
     const built = buildUpdateQuery(placePayload, (before.curated_fields as string[]) || []);
     newCurated = built.newCurated;
     await writeEditedLines(client, locked.lock, payload);
+    await writeEditedMakers(client, locked.lock, payload.makers);
     if (placePayload.updates.length > 0 || metadataPatchOf(placePayload) !== null
-        || Object.keys(editedLines(placePayload)).length > 0) {
+        || Object.keys(editedLines(placePayload)).length > 0 || payload.makers !== undefined) {
       await updateExperienceColumns(client, locked.lock, built.assignments, built.values);
       // A part named for its article, or a site's part named for the site, is
       // named anew with what the edit changed (`followTheirPoints`).
@@ -454,7 +474,7 @@ export async function editExperience(
     const heldSettled = await settleHeldByEdit(
       client, locked.lock, userId, editedFields(payload), typeEdit ? shownSource : undefined,
     );
-    const details = { ...buildEditAuditDetails(payload, before, linesBefore), ...heldSettledDetails(heldSettled) };
+    const details = { ...buildEditAuditDetails(payload, before, linesBefore, makersBefore), ...heldSettledDetails(heldSettled) };
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: 'edited', regionId: logRegionId, membership: typeMembership, details,
     });

@@ -35,6 +35,7 @@ import { acceptHeritage, isHeritageField } from '../../services/sync/heritageWri
 import {
   isSubjectLineField, otherLinesWritten, proposedLines, writeTakenLines, type ProposedLines,
 } from '../../services/sync/subjectWrites.js';
+import { isMakersField, writeTakenMakers } from '../../services/sync/makerWrites.js';
 import { subjectLineOf } from '@tyr/shared/commemorates';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import { lockExperience, updateExperienceColumns } from '../../db/experienceWriter.js';
@@ -123,8 +124,7 @@ export async function acceptSourceUnderLock(
   return { result: {
     experienceId,
     applied,
-    // A kind's own fact, released without a write: the kind's next run
-    // applies the source's value through the ordinary upsert.
+    // A dispersed whole's coordinate, released without a write: it holds none (ADR-0210).
     released,
     // The points whose own claim on `location` went with the object's, named
     // rather than counted: a curator who corrected a pin is entitled to know
@@ -225,10 +225,20 @@ async function heldOpenLines(
   return proposedLines(held.filter(f => !answered.has(heldRowKey({ kind: null, ref: null, name: null, field: f.field }))));
 }
 
+/** Write the makers the proposal offers, where the curator took them (#2651), and name the field written. */
+async function acceptMakers(
+  client: PoolClient, lock: LockedExperience, open: ReadonlyArray<{ field: string; new: unknown }>,
+): Promise<string[]> {
+  const taken = open.find(p => isMakersField(p.field));
+  if (!taken) return [];
+  await writeTakenMakers(client, lock, taken.new);
+  return [taken.field];
+}
+
 /**
  * The trail's entry per field: the value written, or `appliesAtNextSync` on a
- * kind's own fact, the one entry an answer releases without writing
- * (`acceptedWrites`).
+ * dispersed whole's coordinate, the one entry an answer releases without
+ * writing (`acceptedWrites`).
  */
 function loggedFields(open: ReadonlyArray<{ field: string; new: unknown }>, written: readonly string[]) {
   return open.map(p => (written.includes(p.field)
@@ -251,8 +261,8 @@ function loggedFields(open: ReadonlyArray<{ field: string; new: unknown }>, writ
  *   down, so the reader's position and the object's move together (#550). See
  *   the two blocks below, which is where that argument lives.
  *
- * A kind's own fact is the one entry released without a write, to the kind's
- * next run (`acceptedWrites` says why).
+ * A dispersed whole's coordinate is the one entry released without a write
+ * (`acceptedWrites` says why).
  *
  * Everything the decision rests on is read inside the transaction that writes,
  * under the row lock: `curated_fields`, and the proposal itself. Resolving the
@@ -357,10 +367,10 @@ async function applyProposedFields(
     if (refused) return await refuse(refused.error, undefined, refused.status);
 
     // The type is written on the membership, its claim released there, and so
-    // are World Heritage facts; a subject line is rows of its own (#2650);
-    // every other field is the place's columns.
+    // are World Heritage facts; a subject line and the makers are rows of their
+    // own (#2650, #2651); every other field is the place's columns.
     const typeAccepted = open.find(p => p.field === 'type');
-    const placeOpen = open.filter(p => !isHeritageField(p.field) && !isSubjectLineField(p.field));
+    const placeOpen = open.filter(p => !isHeritageField(p.field) && !isSubjectLineField(p.field) && !isMakersField(p.field));
     const linesTaken = proposedLines(open);
     let remaining = placeClaims.filter(k => !open.some(p => claimKeyFor(p.field) === k));
 
@@ -443,8 +453,8 @@ async function applyProposedFields(
     if (writes.unwritable.length > 0) {
       return await refuse(`The source's ${writes.unwritable.join(', ')} cannot be stored here: keep the current value`);
     }
-    // The claims released go with the columns, a subject line's among them.
-    if (placeOpen.length > 0 || Object.keys(linesTaken).length > 0) {
+    // The claims released go with the columns, a subject line's and the makers' among them.
+    if (placeOpen.length > 0 || Object.keys(linesTaken).length > 0 || open.some(p => isMakersField(p.field))) {
       await updateExperienceColumns(client, locked.lock, [
         ...writes.assignments,
         `curated_fields = $${values.length + 2}::varchar[]`,
@@ -458,7 +468,11 @@ async function applyProposedFields(
     ));
     // The other line, where the write moved a subject off it, is written too; the trail names it apart (#2476).
     const reconciled = otherLinesWritten(lineWrites, linesTaken);
-    const written = [...writes.written, ...heritageWritten, ...open.filter(p => isSubjectLineField(p.field)).map(p => p.field)];
+    const written = [
+      ...writes.written, ...heritageWritten, ...open.filter(p => isSubjectLineField(p.field)).map(p => p.field),
+      // The run's makers, as it proposed them (#2651).
+      ...await acceptMakers(client, locked.lock, open),
+    ];
     const movesPlace = writes.written.includes('location');
 
     // **And each released pin goes onto the source's coordinate for it, here.**

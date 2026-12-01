@@ -35,11 +35,11 @@ describe('a metadata rewrite a visitor would not notice', () => {
     expect(passingMetadataKeys({}, { imageCredit: credit('A') }, ['image_url'], true)).toEqual([]);
   });
 
-  it('re-measures no metadata key: a monument\'s year is a number, and a different statement', () => {
+  it('re-measures no metadata key: an article\'s editions are a count, and a different statement', () => {
     // Passed all the same, as a field no reader is shown (#1834), never as re-measured;
     // the one measurement a run re-takes, a site's area, is its inscription's (heritageWrites.ts).
-    expect(metadataPassesTheGate('year', 1935, 2100, true)).toBe('unseen');
-    expect(metadataPassesTheGate('year', 1935, 1936, true)).toBe('unseen');
+    expect(metadataPassesTheGate('sitelinksCount', 40, 400, true)).toBe('unseen');
+    expect(metadataPassesTheGate('sitelinksCount', 40, 41, true)).toBe('unseen');
   });
 });
 
@@ -72,19 +72,15 @@ describe('a credit beside a picture a curator owns (#1353)', () => {
 
 describe('a field no reader is shown (#1834)', () => {
   it('passes every rewrite of an unseen key, an appearing value and one sent as null included', () => {
-    expect(metadataPassesTheGate('creators', ['Ana'], ['Ana', 'Bo'], true)).toBe('unseen');
-    expect(metadataPassesTheGate('year', undefined, 1915, true)).toBe('unseen');
-    expect(metadataPassesTheGate('year', 1915, null, true)).toBe('unseen');
+    expect(metadataPassesTheGate('sitelinksCount', 40, 41, true)).toBe('unseen');
+    expect(metadataPassesTheGate('sitelinksCount', undefined, 41, true)).toBe('unseen');
+    expect(metadataPassesTheGate('sitelinksCount', 41, null, true)).toBe('unseen');
   });
 
   it('holds a key the incoming record lacks, which the held row would not take', () => {
     // A run that sends no count; the held metadata arm merges only the keys sent.
     expect(metadataPassesTheGate('sitelinksCount', 40, undefined, true)).toBeNull();
     expect(passingMetadataKeys({ sitelinksCount: 40 }, {}, [], true)).toEqual([]);
-  });
-
-  it('passes a kind\'s own fact the record no longer carries: its facts are written whole (ADR-0153)', () => {
-    expect(metadataPassesTheGate('year', 1915, undefined, true)).toBe('unseen');
   });
 
   it('holds a key a reader is shown, and a key with no mark', () => {
@@ -95,10 +91,5 @@ describe('a field no reader is shown (#1834)', () => {
 
   it('holds another Wikidata item, which no reader is shown either: the row may describe another object', () => {
     expect(metadataPassesTheGate('wikidataQid', 'Q184427', 'Q1', true)).toBeNull();
-  });
-
-  it('writes a curator\'s claimed unseen key as the curator\'s', () => {
-    expect(passingMetadataKeys({ year: 1915 }, { year: 1945 }, ['metadata.year'], true)).toEqual([]);
-    expect(passingMetadataKeys({ year: 1915 }, { year: 1945 }, [], true)).toEqual(['year']);
   });
 });

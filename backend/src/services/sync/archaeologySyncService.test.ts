@@ -250,7 +250,7 @@ function lineRow(): { rows: { api_config: unknown }[] } {
 async function configOf(placesDoor: unknown = vi.fn()): Promise<SyncServiceConfig<CollectedArchaeologyItem>> {
   // The pipeline is mocked, so the pass's gather is asked only for the door
   // it read the sites through: the live service unless a test says otherwise.
-  return archaeologySource(vi.fn(async () => ({ gathered: {}, sparql: placesDoor })) as never, {});
+  return archaeologySource(vi.fn(async () => ({ gathered: { shares: new Map() }, sparql: placesDoor })) as never, {});
 }
 
 /**

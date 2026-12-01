@@ -13,10 +13,9 @@
  * the claims as before, and the fields of a source's view (`VIEW_FIELDS`)
  * follow the source views (`sourceView.ts`, ADR-0084).
  *
- * A kind's own field needs none of this: it lives on the kind's membership
- * (`kindFacts.ts`, ADR-0153), where no other run writes, and UNESCO's facts
- * about an inscription are one (#2068). What is left here are the place's
- * fields one family brings.
+ * A kind's own field needs none of this: UNESCO's facts about an inscription
+ * are tables of their own (#2648), where no other run writes. What is left
+ * here are the place's fields one family brings.
  */
 
 import type { PoolClient } from 'pg';

@@ -11,8 +11,6 @@
  */
 
 import { isEmptyValue, jsonEquals } from '@tyr/shared/equality';
-import { sameLabelSet } from './labelFold.js';
-import { isKindFact } from './kindFacts.js';
 import { sameTypography } from '@tyr/shared/labels';
 import { distanceMeters, LOCATION_MAJOR_METERS, LOCATION_UNCHANGED_METERS, SHORT_MOVE_METERS } from '@tyr/shared/moves';
 import { placeFieldUnseen } from '@tyr/shared/placeFields';
@@ -160,10 +158,6 @@ export function metadataPassesTheGate(key: string, old: unknown, next: unknown, 
 
 /** Whether a rewrite of a metadata key no reader is shown passes the gate. */
 function metadataKeyPassesUnseen(key: string, next: unknown): boolean {
-  // A kind's own fact no reader is shown is written whole onto its membership
-  // every pass, a removal with the rest (`kindFacts.ts`, ADR-0153). A shown one,
-  // such as the danger listing, is held like a field of the place.
-  if (isKindFact(key) && passesAsUnseen(`${METADATA_CLAIM_PREFIX}${key}`)) return true;
   // A key the incoming record lacks is no rewrite the held row can take: the
   // upsert merges only the keys the record carries (`PASSING_SLICE`), so a
   // removal stays a question. A key sent as null is written.
@@ -208,8 +202,6 @@ export interface ChangeSetResult {
   /** Fields the gate refused. Proposed, recorded, and waiting on a curator. */
   heldFields: FieldChange[];
 }
-
-
 
 /**
  * Metadata keys a run computes about its own pass, not facts about the object.
@@ -265,33 +257,6 @@ export const SYNC_OWNED_METADATA_KEYS = [
 /** Whether a metadata key belongs to the run rather than to the object. */
 function isSyncOwned(key: string): boolean {
   return (SYNC_OWNED_METADATA_KEYS as readonly string[]).includes(key);
-}
-
-/**
- * The metadata keys whose value is a *set* of names rather than a list.
- *
- * `creators` is the one, and it is public art's half of ADR-0040: the source
- * says who made a monument and not in what order, so a run restating the same
- * seven people in another order has changed nothing about it. `jsonEquals`
- * compares arrays positionally and would report that as a change — and under the
- * gate raise a held card asking a curator to choose between two orderings of one
- * fact, which is the card ADR-0040 exists to remove.
- *
- * Folded, as the works comparison is: the same rule, so the two levels cannot
- * disagree about whether two lists name the same people.
- */
-export const METADATA_SET_KEYS: ReadonlySet<string> = new Set(['creators']);
-
-/**
- * Whether a metadata key's two values say the same thing: asked of every key,
- * a curator's claimed ones included, so a run restating a claimed value in
- * other words is no conflict either.
- */
-function sameMetadataValue(key: string, before: unknown, after: unknown): boolean {
-  if (METADATA_SET_KEYS.has(key) && Array.isArray(before) && Array.isArray(after)) {
-    return sameLabelSet(before.map(String), after.map(String));
-  }
-  return jsonEquals(before, after);
 }
 
 /**
@@ -534,7 +499,7 @@ function metadataChanges(
 
   // A claimed key, reported here rather than by the generic loop below.
   for (const key of claimed) {
-    if (!sameMetadataValue(key, ownValue(left, key), ownValue(right, key))) {
+    if (!jsonEquals(ownValue(left, key), ownValue(right, key))) {
       changes.push({
         field: `${METADATA_CLAIM_PREFIX}${key}`,
         old: ownValue(left, key),
@@ -564,7 +529,7 @@ function metadataChanges(
   const reported = new Set(ignoredKeys);
   for (const key of [...new Set([...Object.keys(left), ...Object.keys(right)])].sort()) {
     if (reported.has(key)) continue;
-    if (sameMetadataValue(key, ownValue(left, key), ownValue(right, key))) continue;
+    if (jsonEquals(ownValue(left, key), ownValue(right, key))) continue;
     const passed = metadataPassesTheGate(key, ownValue(left, key), ownValue(right, key), sameImage);
     changes.push({
       field: `${METADATA_CLAIM_PREFIX}${key}`,

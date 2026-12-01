@@ -62,6 +62,7 @@ import { CURATOR_SCOPED_REGIONS_CTE, curatorPlaceScopeExists, curatorUnrestricte
 import { offeredLinkSql } from '../../db/readerPredicates.js';
 import { contentsWaitingSql, linkMembershipSql, pointAskedUnreadSql, pointMembershipSql, unreadLinkSql } from './waitingCounts.js';
 import { CLAIM_KEY_BY_FAMILY, CURATED_KEY_BY_FIELD } from '../../services/sync/changeSet.js';
+import { answeredValueSql } from '../../services/sync/makerWrites.js';
 import {
   approximatePointAskedSql, approximatePointsOpenSql, arrivalOpenSql, claimKeySql, componentItemsOpenSql,
   conflictChangeOpenSql, heldOpenSql,
@@ -226,7 +227,7 @@ function conflictKeysSql(scopeFilter: string, claimKey: (field: string) => strin
         AND ${claimKey('cf.field')} = ANY(q.curated_fields)
         AND NOT EXISTS (SELECT 1 FROM experience_conflict_decisions d
                         WHERE d.experience_id = q.id AND d.field = cf.field
-                          AND d.declined = COALESCE(cf.new, 'null'::jsonb)))`;
+                          AND ${answeredValueSql('cf.field', 'd.declined', 'cf.new')}))`;
 }
 
 /**

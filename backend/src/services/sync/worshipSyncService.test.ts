@@ -156,7 +156,7 @@ function lineRow(): { rows: { api_config: unknown }[] } {
  */
 async function configOf(placesDoor: unknown = vi.fn()): Promise<SyncServiceConfig<CollectedPlaceOfWorship>> {
   // No surroundings pool in the spec: the tier is its own module's (`surroundingsTier.test.ts`).
-  return worshipSource(vi.fn(async () => ({ gathered: {}, sparql: placesDoor, surroundings: async () => null })) as never, {});
+  return worshipSource(vi.fn(async () => ({ gathered: { shares: new Map() }, sparql: placesDoor, surroundings: async () => null })) as never, {});
 }
 
 /**

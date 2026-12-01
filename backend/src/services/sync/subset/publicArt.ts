@@ -18,7 +18,7 @@
  * query reads one.
  */
 
-import { foldLabel } from '@tyr/shared/labels';
+import { ROLE_QUALIFIER_PROPERTIES } from '@tyr/shared/makers';
 import { pool } from '../../../db/index.js';
 import type { ContainerFacts, EntityFacts, PoolCast, PoolEntity } from '../publicArt/queries.js';
 import { namingPart } from '../publicArt/castNaming.js';
@@ -28,10 +28,11 @@ import { parseWktPoint, preferredCoordinate, preferredPicture, withCoordinate } 
 import { BEST, entitiesOf, termsOf, type Kept, type Terms } from './entities.js';
 import {
   articleUrl, bestStatements, hasEnded, itemOf, itemsOf, outrankedStatements, picturesOf, standingStatements, textOf,
-  wktOf, yearOf,
+  wktOf,
 } from './values.js';
 import type { CompactStatement } from '../../dumps/wikidata/compactEntity.js';
 import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
+import { creatorRoleOf, makersOfStatements, type MakerStatement } from '../places/makers.js';
 
 /** The pool row's facts about one kept entity; null for one with no point where a point is required. */
 function poolEntity(
@@ -105,8 +106,21 @@ function poolEntity(
     },
     articleUrl: enwiki ? articleUrl(enwiki) : null,
     website: bestStatements(claims.P856).map(s => textOf(s.value)).find(url => url && !isWorldHeritageCentreUrl(url)) ?? null,
-    year: bestStatements(claims.P571).map(s => yearOf(s.value)).find(year => year !== null) ?? null,
   };
+}
+
+/** The items a creator statement's role qualifiers name, as the live reader asks them (`ROLE_QUALIFIER_PROPERTIES`). */
+function rolesOf(statement: CompactStatement): string[] {
+  return ROLE_QUALIFIER_PROPERTIES.flatMap((property) => (statement.qualifiers?.[property] ?? []).map(itemOf))
+    .filter((id): id is string => id !== null);
+}
+
+/** A maker statement's start time (`pq:P580`) as the dump spells it, where it states one. */
+function startOf(statement: CompactStatement): string | undefined {
+  const value = statement.qualifiers?.P580?.[0];
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
+  const { time } = value as { time?: unknown };
+  return typeof time === 'string' ? time : undefined;
 }
 
 /** The items a coordinate statement says it applies to (`pq:P518`). */
@@ -196,19 +210,19 @@ export async function subsetPoolOfIds(ids: string[]): Promise<PoolEntity[]> {
 /** The multi-valued facts about each entity, as `fetchEntityFacts` answers. */
 export async function subsetEntityFacts(ids: string[]): Promise<Map<string, EntityFacts>> {
   const kept = await entitiesOf(ids);
-  const makers = [...kept.values()].flatMap(({ entity }) => itemsOf(bestStatements(entity.claims.P170)));
-  const terms = await termsOf(makers);
+  const named = [...kept.values()].flatMap(({ entity }) => [
+    ...itemsOf(bestStatements(entity.claims.P170)), ...itemsOf(bestStatements(entity.claims.P84)),
+  ]);
+  const terms = await termsOf(named);
   const out = new Map<string, EntityFacts>();
   for (const id of ids) {
     const claims = kept.get(id)?.entity.claims ?? {};
-    const seen = new Set<string>();
-    const creators: string[] = [];
-    for (const maker of itemsOf(bestStatements(claims.P170))) {
-      const label = terms.get(maker)?.label;
-      if (!label || seen.has(foldLabel(label))) continue;
-      seen.add(foldLabel(label));
-      creators.push(label);
-    }
+    const read = (property: 'P170' | 'P84') => bestStatements(claims[property]).flatMap((statement): MakerStatement[] => {
+      const item = itemOf(statement.value);
+      const role = property === 'P84' ? 'architect' : creatorRoleOf(rolesOf(statement));
+      return item ? [{ item, label: terms.get(item)?.label, role, start: startOf(statement) }] : [];
+    });
+    const makers = makersOfStatements([...read('P170'), ...read('P84')]);
     const religions = itemsOf(bestStatements(claims.P140));
     out.set(id, {
       classes: itemsOf(bestStatements(claims.P31)),
@@ -216,7 +230,7 @@ export async function subsetEntityFacts(ids: string[]): Promise<Map<string, Enti
       locations: itemsOf(standingStatements(claims.P276)),
       parents: itemsOf(standingStatements(claims.P361)),
       collections: itemsOf(standingStatements(claims.P195)),
-      creators,
+      makers,
       commemorates: itemsOf(bestStatements(claims.P547)),
       depicts: itemsOf(bestStatements(claims.P180)),
       genres: itemsOf(bestStatements(claims.P136)),

@@ -1,0 +1,152 @@
+import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { pool } from '../../db/index.js';
+import { upsertExperienceRecord, type ExperienceUpsertParams } from './experienceUpsert.js';
+import { answeredValueSql } from './makerWrites.js';
+
+/**
+ * A place's makers through a run's upsert (#2651), executed against
+ * PostgreSQL: the rows, the run's view on its membership, a curator's claim
+ * and another source's standing view decide what the statements write. The
+ * fixture is one place held by Art Museums and Archaeology, both published;
+ * its ids and items are the fixture's own, deleted before and after.
+ */
+
+const PLACE = 9450;
+const PLACE_QID = 'Q9450001';
+
+let artMuseums = 0;
+let archaeology = 0;
+
+const params = (sourceId: number, externalId: string, name: string): ExperienceUpsertParams => ({
+  sourceId, externalId, name, nameLocal: { en: name }, subtitle: null, description: null, type: null, tags: [],
+  lon: 2.3376, lat: 48.8606, countryCodes: ['FR'], countryNames: ['France'], imageUrl: null, metadata: { wikidataQid: externalId },
+});
+
+async function clear(): Promise<void> {
+  await pool.query('DELETE FROM experiences WHERE id = $1 OR external_id = $2', [PLACE, PLACE_QID]);
+}
+
+async function sourceNamed(name: string): Promise<{ id: number; kind_id: number }> {
+  const result = await pool.query<{ id: number; kind_id: number }>('SELECT id, kind_id FROM experience_sources WHERE name = $1', [name]);
+  expect(result.rowCount).toBe(1);
+  return result.rows[0];
+}
+
+beforeEach(async () => {
+  await clear();
+  const art = await sourceNamed('Art Museums');
+  const arch = await sourceNamed('Archaeology');
+  artMuseums = art.id;
+  archaeology = arch.id;
+  await pool.query(
+    `INSERT INTO experiences (id, source_id, external_id, name, location)
+     VALUES ($1, $2, $3, 'Fixture Memorial', ST_SetSRID(ST_MakePoint(2.3376, 48.8606), 4326))`,
+    [PLACE, artMuseums, PLACE_QID],
+  );
+  await pool.query(
+    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
+     VALUES ($1, $2, $3, $4, 'auto', NOW()), ($1, $5, $6, $4, 'auto', NOW())`,
+    [PLACE, art.kind_id, artMuseums, PLACE_QID, arch.kind_id, archaeology],
+  );
+});
+
+afterAll(async () => {
+  await clear();
+  await pool.end();
+});
+
+describe("a place's makers (#2651)", () => {
+  // The fixture's own items, never real ones: a maker read by a run, and a second one.
+  const BUILDER = { item: 'Q9450101', label: 'Fixture Builder', role: 'architect' } as const;
+  const SCULPTOR = { item: 'Q9450102', label: 'Fixture Sculptor', role: 'creator' } as const;
+
+  const placeMakers = async () => (await pool.query<{ maker_item: string | null; maker_label: string; role: string }>(
+    'SELECT maker_item, maker_label, role FROM experience_makers WHERE experience_id = $1 ORDER BY ordinal', [PLACE],
+  )).rows;
+  const viewOf = async (sourceId: number) => (await pool.query<{ reported_makers: unknown }>(
+    'SELECT reported_makers FROM source_records WHERE experience_id = $1 AND source_id = $2', [PLACE, sourceId],
+  )).rows[0].reported_makers;
+
+  /** Run `body` with Art Museums ungated, whose write lands rather than waiting for a curator (#2335). */
+  async function ungated(body: () => Promise<void>): Promise<void> {
+    const gated = (await pool.query<{ r: boolean }>('SELECT requires_curation AS r FROM experience_sources WHERE id = $1', [artMuseums])).rows[0].r;
+    await pool.query('UPDATE experience_sources SET requires_curation = FALSE WHERE id = $1', [artMuseums]);
+    try {
+      await body();
+    } finally {
+      await pool.query('UPDATE experience_sources SET requires_curation = $2 WHERE id = $1', [artMuseums, gated]);
+    }
+  }
+
+  it('writes the reading as the place\'s rows and as the run\'s view on its membership', async () => {
+    await ungated(async () => {
+      const result = await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [BUILDER, SCULPTOR] });
+      expect(await placeMakers()).toEqual([
+        { maker_item: BUILDER.item, maker_label: BUILDER.label, role: 'architect' },
+        { maker_item: SCULPTOR.item, maker_label: SCULPTOR.label, role: 'creator' },
+      ]);
+      expect(await viewOf(artMuseums)).toEqual([BUILDER, SCULPTOR]);
+      expect(result.changeSet.changedFields.map(f => f.field)).toContain('makers');
+
+      // The same makers in another order are no change: nothing is asked, and nothing is written.
+      const again = await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [SCULPTOR, BUILDER] });
+      expect(again.changeSet.changedFields.map(f => f.field)).not.toContain('makers');
+      expect(await placeMakers()).toEqual([
+        { maker_item: BUILDER.item, maker_label: BUILDER.label, role: 'architect' },
+        { maker_item: SCULPTOR.item, maker_label: SCULPTOR.label, role: 'creator' },
+      ]);
+      // A run that reads none leaves the list alone, and says so on its view.
+      await upsertExperienceRecord(params(artMuseums, PLACE_QID, 'Fixture Memorial'));
+      expect(await placeMakers()).toHaveLength(2);
+      expect(await viewOf(artMuseums)).toBeNull();
+    });
+  });
+
+  it('keeps a curator\'s list and files another reading as a conflict', async () => {
+    await ungated(async () => {
+      await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [BUILDER] });
+      await pool.query(`UPDATE experiences SET curated_fields = ARRAY['makers']::varchar[] WHERE id = $1`, [PLACE]);
+      const result = await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [SCULPTOR] });
+      expect(await placeMakers()).toEqual([{ maker_item: BUILDER.item, maker_label: BUILDER.label, role: 'architect' }]);
+      expect(result.changeSet.curatedConflicts).toEqual([
+        expect.objectContaining({ field: 'makers', old: [BUILDER], new: [SCULPTOR], curatedConflict: true }),
+      ]);
+    });
+  });
+
+  it('leaves the list as it stands while another standing source reads it otherwise (#1246)', async () => {
+    await pool.query(
+      'UPDATE source_records SET reported_makers = $3::jsonb WHERE experience_id = $1 AND source_id = $2',
+      [PLACE, archaeology, JSON.stringify([SCULPTOR])],
+    );
+    await ungated(async () => {
+      const result = await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [BUILDER] });
+      expect(await placeMakers()).toEqual([]);
+      expect(await viewOf(artMuseums)).toEqual([BUILDER]);
+      expect([...result.changeSet.changedFields, ...result.changeSet.heldFields].map(f => f.field)).not.toContain('makers');
+    });
+  });
+
+  it('matches a curator\'s answer to the same makers in another order, and to nothing else', async () => {
+    const answers = async (field: string, answered: unknown, proposed: unknown) => (await pool.query<{ same: boolean }>(
+      `SELECT ${answeredValueSql('$1::text', '$2::jsonb', '$3::jsonb')} AS same`,
+      [field, JSON.stringify(answered), proposed === undefined ? null : JSON.stringify(proposed)],
+    )).rows[0].same;
+    expect(await answers('makers', [BUILDER, SCULPTOR], [SCULPTOR, BUILDER])).toBe(true);
+    expect(await answers('makers', [BUILDER, SCULPTOR], [{ ...SCULPTOR, label: 'Fixture Sculptor (re-worded)' }, BUILDER])).toBe(true);
+    expect(await answers('makers', [BUILDER, SCULPTOR], [BUILDER])).toBe(false);
+    expect(await answers('makers', [BUILDER], [{ ...BUILDER, role: 'engineer' }])).toBe(false);
+    expect(await answers('makers', null, undefined)).toBe(true);
+    // Every other field is matched as it was, by its value as stored.
+    expect(await answers('subjects.depicts', ['Q1', 'Q2'], ['Q2', 'Q1'])).toBe(false);
+  });
+
+  it('is refused on the place\'s metadata by the database, as every kind\'s own fact was', async () => {
+    for (const key of ['year', 'creators']) {
+      await expect(pool.query(
+        `UPDATE experiences SET metadata = COALESCE(metadata, '{}'::jsonb) || jsonb_build_object($2::text, 1) WHERE id = $1`,
+        [PLACE, key],
+      )).rejects.toMatchObject({ code: '23514' });
+    }
+  });
+});

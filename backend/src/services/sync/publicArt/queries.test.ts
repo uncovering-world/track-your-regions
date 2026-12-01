@@ -27,28 +27,6 @@ const ref = (qid: string) => ({ value: `${ENTITY}${qid}` });
 /** One canned answer, and the recount every fetcher now asks answered from its own counts. */
 const answer = (rows: SparqlBinding[]): SparqlFn => answeringWith(rows);
 
-describe("an entity's year read live (#2564)", () => {
-  // The Lion Capital of Ashoka (Q3595955): an inception of 250 BC to the year,
-  // which the query service gives as -249.
-  const lionCapital = (precision: string): SparqlBinding => ({
-    e: ref('Q3595955'), eLabel: { value: 'Lion Capital of Ashoka' }, coord: { value: 'Point(83.0244 25.3811)' },
-    sl: { value: '30' }, year: { value: '-249' }, inceptionPrecision: { value: precision },
-  });
-
-  it('reads a BC year given to the year in the item\'s own numbering, and one given to the century as it came', async () => {
-    expect((await fetchClassPool(answer([lionCapital('9')]), ['Q860861']))[0].year).toBe(-250);
-    expect((await fetchClassPool(answer([lionCapital('7')]), ['Q860861']))[0].year).toBe(-249);
-  });
-
-  it('reads an AD year as it came, and no year where none was bound', async () => {
-    const statue = { ...lionCapital('11'), year: { value: '1886' } };
-    expect((await fetchClassPool(answer([statue]), ['Q860861']))[0].year).toBe(1886);
-    const undated = lionCapital('9');
-    delete undated.year;
-    expect((await fetchClassPool(answer([undated]), ['Q860861']))[0].year).toBeNull();
-  });
-});
-
 describe('fetchClassPool', () => {
   it('makes one entity of the rows an answer repeats', async () => {
     const rows: SparqlBinding[] = [
@@ -255,10 +233,10 @@ describe('fetchEntityFacts', () => {
       { e: ref('Q235242'), cls: ref('Q860861') },
       { e: ref('Q235242'), cls: ref('Q2065736') },
       { e: ref('Q235242'), loc: ref('Q12512') },
-      { e: ref('Q235242'), creator: ref('Q5592'), creatorLabel: { value: 'Michelangelo' } },
+      { e: ref('Q235242'), creatorStatement: { value: 's1' }, creator: ref('Q5592'), creatorLabel: { value: 'Michelangelo' } },
       { e: ref('Q79961'), cls: ref('Q1779653') },
-      { e: ref('Q79961'), creator: ref('Q451797'), creatorLabel: { value: 'Paul Landowski' } },
-      { e: ref('Q79961'), creator: ref('Q5041289'), creatorLabel: { value: 'Carlos Oswald' } },
+      { e: ref('Q79961'), creatorStatement: { value: 's2' }, creator: ref('Q451797'), creatorLabel: { value: 'Paul Landowski' } },
+      { e: ref('Q79961'), creatorStatement: { value: 's3' }, creator: ref('Q5041289'), creatorLabel: { value: 'Carlos Oswald' } },
       { e: ref('Q79961'), parent: ref('Q2') },
       { e: ref('Q79961'), coll: ref('Q5710459') },
       // The Jefferson Memorial commemorates Thomas Jefferson; the Bronze
@@ -276,14 +254,14 @@ describe('fetchEntityFacts', () => {
     const facts = await fetchEntityFacts(answer(rows), ['Q235242', 'Q79961', 'Q326183', 'Q672444', 'Q265384']);
     expect(facts.get('Q235242')).toEqual({
       classes: ['Q860861', 'Q2065736'], outrankedClasses: [], locations: ['Q12512'], parents: [], collections: [],
-      creators: ['Michelangelo'], commemorates: [], depicts: [], genres: [],
+      makers: [{ item: 'Q5592', label: 'Michelangelo', role: 'creator' }], commemorates: [], depicts: [], genres: [],
     });
     expect(facts.get('Q326183')?.commemorates).toEqual(['Q11812']);
     expect(facts.get('Q265384')).toMatchObject({ classes: ['Q1930585'], outrankedClasses: ['Q179700'] });
     expect(facts.get('Q672444')).toMatchObject({ depicts: ['Q8479'], genres: ['Q659396'] });
     expect(facts.get('Q79961')).toMatchObject({
       classes: ['Q1779653'], parents: ['Q2'], collections: ['Q5710459'],
-      creators: ['Paul Landowski', 'Carlos Oswald'],
+      makers: [{ item: 'Q451797', label: 'Paul Landowski', role: 'creator' }, { item: 'Q5041289', label: 'Carlos Oswald', role: 'creator' }],
     });
   });
 
@@ -307,18 +285,66 @@ describe('fetchEntityFacts', () => {
 
   it('counts a maker once, and never a bare QID the label service answered with', async () => {
     const rows: SparqlBinding[] = [
-      { e: ref('Q1'), creator: ref('Q5592'), creatorLabel: { value: 'Michelangelo' } },
-      { e: ref('Q1'), creator: ref('Q5592'), creatorLabel: { value: 'Michelangelo' } },
-      { e: ref('Q1'), creator: ref('Q999'), creatorLabel: { value: 'Q999' } },
+      { e: ref('Q1'), creatorStatement: { value: 's1' }, creator: ref('Q5592'), creatorLabel: { value: 'Michelangelo' } },
+      { e: ref('Q1'), creatorStatement: { value: 's1' }, creator: ref('Q5592'), creatorLabel: { value: 'Michelangelo' } },
+      { e: ref('Q1'), creatorStatement: { value: 's2' }, creator: ref('Q999'), creatorLabel: { value: 'Q999' } },
     ];
     const facts = await fetchEntityFacts(answer(rows), ['Q1']);
-    expect(facts.get('Q1')?.creators).toEqual(['Michelangelo']);
+    expect(facts.get('Q1')?.makers).toEqual([{ item: 'Q5592', label: 'Michelangelo', role: 'creator' }]);
+  });
+
+  it('reads the Lincoln Memorial\'s maker and its architect, and a creator typed an architect as one (#2651)', async () => {
+    // Q213559: P170 Daniel Chester French (Q720910), P84 Henry Bacon (Q2530379). A creator statement
+    // whose role qualifier names an architect (Q42973) files its maker there,
+    // and the role is gathered across the rows that repeat the statement.
+    const rows: SparqlBinding[] = [
+      { e: ref('Q213559'), creatorStatement: { value: 's1' }, creator: ref('Q720910'), creatorLabel: { value: 'Daniel Chester French' } },
+      { e: ref('Q213559'), architectStatement: { value: 'a1' }, architect: ref('Q2530379'), architectLabel: { value: 'Henry Bacon' } },
+      { e: ref('Q2'), creatorStatement: { value: 's2' }, creator: ref('Q3'), creatorLabel: { value: 'Pierre Fontaine' }, creatorRole: ref('Q1281618') },
+      { e: ref('Q2'), creatorStatement: { value: 's2' }, creator: ref('Q3'), creatorLabel: { value: 'Pierre Fontaine' }, creatorRole: ref('Q42973') },
+    ];
+    const facts = await fetchEntityFacts(answer(rows), ['Q213559', 'Q2']);
+    expect(facts.get('Q213559')?.makers).toEqual([
+      { item: 'Q720910', label: 'Daniel Chester French', role: 'creator' },
+      { item: 'Q2530379', label: 'Henry Bacon', role: 'architect' },
+    ]);
+    expect(facts.get('Q2')?.makers).toEqual([{ item: 'Q3', label: 'Pierre Fontaine', role: 'architect' }]);
+  });
+
+  it('lists the Arc de Triomphe\'s architects in the order they worked, whatever order the answer has (#2651)', async () => {
+    // Q64436's four P84 statements, each with its start (P580): Chalgrin 1806, Goust 1811, Huyot 1823, Blouet 1832.
+    const architect = (statement: string, item: string, label: string, start: string): SparqlBinding => ({
+      e: ref('Q64436'), architectStatement: { value: statement }, architect: ref(item), architectLabel: { value: label },
+      architectStart: { value: start },
+    });
+    const rows: SparqlBinding[] = [
+      architect('a4', 'Q3119629', 'Guillaume Abel Blouet', '1832-01-01T00:00:00Z'),
+      architect('a2', 'Q3260862', 'Louis-Robert Goust', '1811-01-01T00:00:00Z'),
+      architect('a1', 'Q525487', 'Jean-François Chalgrin', '1806-01-01T00:00:00Z'),
+      architect('a3', 'Q3168208', 'Jean-Nicolas Huyot', '1823-01-01T00:00:00Z'),
+    ];
+    const facts = await fetchEntityFacts(answer(rows), ['Q64436']);
+    expect(facts.get('Q64436')?.makers.map(maker => maker.label)).toEqual([
+      'Jean-François Chalgrin', 'Louis-Robert Goust', 'Jean-Nicolas Huyot', 'Guillaume Abel Blouet',
+    ]);
+  });
+
+  it('asks each creator statement for its role qualifiers, and each maker statement for its start', async () => {
+    let sent = '';
+    const sparql: SparqlFn = (q) => { sent = q; return Promise.resolve([]); };
+    await fetchEntityFacts(sparql, ['Q1']);
+    const flat = sent.replace(/\s+/g, ' ');
+    expect(flat).toContain('?e p:P170 ?creatorStatement . ?creatorStatement ps:P170 ?creator ; a wikibase:BestRank .');
+    expect(flat).toContain('OPTIONAL { ?creatorStatement pq:P3831|pq:P2868 ?creatorRole }');
+    expect(flat).toContain('OPTIONAL { ?creatorStatement pq:P580 ?creatorStart }');
+    expect(flat).toContain('?e p:P84 ?architectStatement . ?architectStatement ps:P84 ?architect ; a wikibase:BestRank .');
+    expect(flat).toContain('OPTIONAL { ?architectStatement pq:P580 ?architectStart }');
   });
 
   it('answers for every entity asked about, facts or none', async () => {
     const facts = await fetchEntityFacts(answer([]), ['Q1']);
     expect(facts.get('Q1')).toEqual({
-      classes: [], outrankedClasses: [], locations: [], parents: [], collections: [], creators: [], commemorates: [],
+      classes: [], outrankedClasses: [], locations: [], parents: [], collections: [], makers: [], commemorates: [],
       depicts: [], genres: [],
     });
   });

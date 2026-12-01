@@ -20,10 +20,10 @@ import { changeFieldsSql } from '../../db/changeFields.js';
 import {
   CURATED_KEY_BY_FIELD, METADATA_CLAIM_PREFIX, NAME_LOCAL_CLAIM_PREFIX, claimKeyFor, claimedMetadataKeys,
 } from '../../services/sync/changeSet.js';
-import { KIND_FACT_KEYS, isKindFact } from '../../services/sync/kindFacts.js';
 import type { ContentsByKind } from '../../services/sync/types.js';
 import { isHeritageField } from '../../services/sync/heritageWrites.js';
 import { isSubjectLineField, proposedLines, type PublishedLines } from '../../services/sync/subjectWrites.js';
+import { isMakersField } from '../../services/sync/makerWrites.js';
 import type { HeritageField } from '@tyr/shared/heritage';
 import {
   answeredHeldRows, heldRowKey, type HeldAnswer, type HeldRowRef,
@@ -320,10 +320,7 @@ export function nextMetadata(
   claimed: string[],
   pin: CreditPin,
 ): Record<string, unknown> | null {
-  // A kind's own fact is not the place's (ADR-0153): its entry is published
-  // onto the kind's membership (`nextFacts`), and never onto the place: its
-  // entries are left out here and its keys stripped after the merge below.
-  const entries = published.filter(field => isMetadataField(field.field) && !isKindFactField(field.field));
+  const entries = published.filter(field => isMetadataField(field.field));
   const storedCredit = creditOf(stored);
   // A pin can force a write with no metadata entry selected at all: publishing
   // the picture alone has to carry the credit the run fetched for it.
@@ -333,7 +330,6 @@ export function nextMetadata(
 
   const left = (stored ?? {}) as Record<string, unknown>;
   const next = mergedFromEntries(left, entries, METADATA_CLAIM_PREFIX);
-  for (const key of KIND_FACT_KEYS) delete next[key];
 
   // The credit, where and only where leaving it to the entries would make it
   // describe a picture the row does not show (#722). The picture and the credit
@@ -358,11 +354,6 @@ export function nextMetadata(
   // (`claimedMetadataKeys`), so publishing and the run honour one list.
   for (const key of claimedMetadataKeys(claimed, left)) next[key] = left[key];
   return next;
-}
-
-/** Whether a proposal's entry is one of a kind's own facts, `metadata.<fact>`. */
-export function isKindFactField(field: string): boolean {
-  return field.startsWith(METADATA_CLAIM_PREFIX) && isKindFact(field.slice(METADATA_CLAIM_PREFIX.length));
 }
 
 /**
@@ -424,6 +415,8 @@ export interface HeldFieldWrites {
    * #2650), with the other line as the proposal still offers it.
    */
   subjects?: PublishedLines;
+  /** The place's makers, where this call publishes them (`writeTakenMakers`, #2651): the list the run proposed. */
+  makers?: { value: unknown };
   /** `$1` is the experience id; the rest is whatever the assignments bound. */
   params: unknown[];
   applied: string[];
@@ -522,6 +515,12 @@ function writeOneHeld(
   }
   // A subject line is rows of its own (#2650), written after the place's columns.
   if (isSubjectLineField(field.field)) {
+    writes.applied.push(field.field);
+    return;
+  }
+  // So are the place's makers (#2651).
+  if (isMakersField(field.field)) {
+    writes.makers = { value: field.new ?? null };
     writes.applied.push(field.field);
     return;
   }
@@ -659,7 +658,7 @@ export async function heldFieldWrites(
   if (Object.keys(taken).length > 0) writes.subjects = { taken, open: openLines(open, selected, claimed) };
   if (metadata !== null) {
     writes.assignments.push(`metadata = ${bind(JSON.stringify(metadata))}::jsonb`);
-    writes.applied.push(...writable.filter(field => isMetadataField(field.field) && !isKindFactField(field.field))
+    writes.applied.push(...writable.filter(field => isMetadataField(field.field))
       .map(f => f.field));
   }
   // The other column an entry cannot assign (#728). Unlike metadata's, this one

@@ -86,6 +86,8 @@ import { pointHeldProposalAt } from './heldProposalPointer.js';
 import {
   nobodyStandsBehind, previewSubjects, withSubjectChanges, writeSubjects, type SubjectDecision, type SubjectReading,
 } from './subjectWrites.js';
+import { previewMakers, reportedMakers, withMakerChanges, writeUpsertMakers, type UpsertedPlace } from './makerWrites.js';
+import type { Maker } from '@tyr/shared/makers';
 import {
   claimedMetadataKeys, computeChangeSet, nothingProposed, passesAsUnseen, passingColumns, passingMetadataKeys, SYNC_OWNED_METADATA_KEYS,
   type BoundarySnapshot, type ChangeSetResult, type ExperienceSnapshot,
@@ -100,7 +102,6 @@ import {
 } from './lifetimeWrites.js';
 import { entersGone, logEnteredGone } from './goneArrival.js';
 import { keptForFamilies, otherFamiliesFields } from './fieldFamilies.js';
-import { isKindFact, splitKindFacts, withOwnFacts } from './kindFacts.js';
 import { writeRuleReads, type AdmittedFor, type RuleReads } from './ruleReads.js';
 import { heritageOf } from '../../db/heritageWriter.js';
 import { reopenDropped } from '../../db/listingWriter.js';
@@ -166,6 +167,13 @@ export interface ExperienceUpsertParams {
    * #2144, #2404). Absent from every other run, which leaves the lines alone.
    */
   subjects?: SubjectReading;
+  /**
+   * Who made the place and in what role, as the run read them (`makerWrites.ts`,
+   * #2651): its view, written on its membership every pass, and through the gate
+   * the place's list. Absent from a run that reads none (Art Museums, UNESCO),
+   * which leaves the list alone.
+   */
+  makers?: Maker[];
   /**
    * The item whose fame admitted the membership where the place's own did not
    * (ADR-0023, ADR-0225 decision 13): Delphi's Archaeology museum for the
@@ -351,12 +359,11 @@ function proposedBy(stored: Record<string, unknown> | null, changeSet: ChangeSet
  * by. The run's own membership is joined where it has one; a place the run
  * joins by its identifier (ADR-0143 decision 3) has none yet, and is read as
  * the place another source's run left it, the state the run's second visit
- * would find after a merge. The kind's facts are the membership's too
- * (`kindFacts.ts`, ADR-0153).
+ * would find after a merge.
  */
 function storedPlaceSql(place: string, externalId: string): string {
   return `SELECT e.id, e.curated_fields, sm.missing_since, sm.source_membership,
-         ${snapshotSelect('e.')}, ${MEMBERSHIP_TYPE_SELECT}, sm.facts AS own_facts,
+         ${snapshotSelect('e.')}, ${MEMBERSHIP_TYPE_SELECT},
          (SELECT requires_curation FROM experience_sources WHERE id = $1) AS gated,
          ST_X(e.location) AS lon, ST_Y(e.location) AS lat,
          ${PLACE_HELD} AS was_held, ${PLACE_SEEN} AS seen, ${REFUSED_WRITER} AS refused_writer
@@ -508,12 +515,7 @@ function snapshotFromRow(row: Record<string, unknown>): ExperienceSnapshot {
     countryCodes: (row.country_codes as string[] | null) ?? null,
     countryNames: (row.country_names as string[] | null) ?? null,
     imageUrl: (row.image_url as string | null) ?? null,
-    // The run's own kind's facts beside the place's metadata, as its record
-    // names them (`withOwnFacts`).
-    metadata: withOwnFacts(
-      (row.metadata as Record<string, unknown> | null) ?? null,
-      (row.own_facts as Record<string, unknown> | null | undefined) ?? null,
-    ),
+    metadata: (row.metadata as Record<string, unknown> | null) ?? null,
   };
 }
 
@@ -638,10 +640,10 @@ async function previewUpsert(sent: ExperienceUpsertParams, lifetime: LifetimeVie
       experienceId: 0,
       // No stored row, so nothing to hold: the insert writes every column, and
       // `pending` is what the gate does about a new membership.
-      changeSet: await previewSubjects(
+      changeSet: await previewMakers(pool, null, await previewSubjects(
         pool, null, await previewHeritage(withDates(computeChangeSet(null, incoming, [], false), dates), params, heritage, false),
         params.subjects, { sourceId: params.sourceId, held: false, claimed: [] },
-      ),
+      ), params.makers, { sourceId: params.sourceId, held: false, claimed: [] }),
       nameSnapshot: params.name,
       returnedFromMissing: false,
       location: { lon: params.lon, lat: params.lat },
@@ -675,10 +677,10 @@ async function previewUpsert(sent: ExperienceUpsertParams, lifetime: LifetimeVie
     // that reported "nothing would change" would hide the question. The hold
     // rides along so it lands in the bucket that says it was refused.
     changeSet: await previewHeritage(withDates(
-      proposedBy(row, await previewSubjects(
+      proposedBy(row, await previewMakers(pool, row.id, await previewSubjects(
         pool, row.id, computeChangeSet(snapshotFromRow(row), incoming, curatedFields, heldFromView),
         params.subjects, { sourceId: params.sourceId, held: heldFromView, claimed: row.curated_fields ?? [] },
-      )),
+      ), params.makers, { sourceId: params.sourceId, held: heldFromView, claimed: row.curated_fields ?? [] })),
       lifetime && decideLifetime(
         await heldPeriodsOf(pool, row.id), lifetime, storedPlaceGate(params.sourceId, row), undefined,
         lifetime.membership ? await membershipStandingOf(row.id, params.sourceId) : undefined,
@@ -878,26 +880,18 @@ function fileKeyMove(changeSet: ChangeSetResult, from: string | undefined, to: s
 /** What `metadataToWrite` reads of the place as it stood under the lock. */
 interface HeldMetadata {
   metadata: Record<string, unknown> | null;
-  own_facts?: Record<string, unknown> | null;
   curated_fields: string[] | null;
   image_url: string | null;
 }
 
 /**
- * The run's metadata split for its write. The kind's own facts go to the run's
- * membership, where no other run writes them, whole on every pass: no reader is
- * shown one. The keys whose rewrite passes the gate are read over the place's
- * metadata and the membership's facts together, as the diff files them.
- * `held` is the stored place when the gate holds it, null otherwise.
+ * The keys of the run's metadata whose rewrite passes the gate, read over the
+ * place's metadata as the diff files them. `held` is the stored place when the
+ * gate holds it, null otherwise.
  */
-function metadataToWrite(written: ExperienceUpsertParams, held: HeldMetadata | null) {
-  const { place, facts } = splitKindFacts(written.metadata);
-  if (held === null) return { place, facts, passing: [] as string[] };
-  const passing = passingMetadataKeys(
-    withOwnFacts(held.metadata, held.own_facts ?? null), withOwnFacts(place, facts),
-    held.curated_fields ?? [], held.image_url === written.imageUrl,
-  );
-  return { place, facts, passing };
+function passingMetadataOf(written: ExperienceUpsertParams, held: HeldMetadata | null): string[] {
+  if (held === null) return [];
+  return passingMetadataKeys(held.metadata, written.metadata, held.curated_fields ?? [], held.image_url === written.imageUrl);
 }
 
 async function writeUnderLock(
@@ -946,7 +940,7 @@ async function writeUnderLock(
     ), stored);
 
   const shortMove = stored !== null && await shortMovePasses(client, stored.id as number, stored, written, held);
-  const { place: placeMetadata, facts, passing } = metadataToWrite(written, held ? stored : null);
+  const passing = passingMetadataOf(written, held ? stored : null);
   const admittedWhy = params.admissionWhy ?? null;
   const goneSince = await entersGone(client, locked, storedPlaceGate(params.sourceId, stored), lifetime);
 
@@ -1131,7 +1125,7 @@ async function writeUnderLock(
         experience_id, kind_id, source_id, external_id, type, tier, curation_state, published_at,
         first_seen_sync_log_id, last_seen_sync_log_id, last_seen_at,
         reported_name, reported_subtitle, reported_image_url, reported_location, reported_image_credit,
-        reported_wikipedia_url, wikidata_items, reported_label, facts, admission_code, admission_evidence
+        reported_wikipedia_url, wikidata_items, reported_label, reported_makers, admission_code, admission_evidence
       )
       SELECT ins.id,
              (SELECT kind_id FROM experience_sources WHERE id = $1),
@@ -1171,7 +1165,7 @@ async function writeUnderLock(
         reported_image_credit = EXCLUDED.reported_image_credit,
         reported_wikipedia_url = EXCLUDED.reported_wikipedia_url,
         reported_label = EXCLUDED.reported_label,
-        facts = EXCLUDED.facts,
+        reported_makers = EXCLUDED.reported_makers,
         -- Why the run admits it (#2650): the door that alone let it in, or none
         -- for the line. Not over a curator's refusal, whose code is the
         -- curator's; a refusal of the run's own is given back by the admission
@@ -1200,7 +1194,7 @@ async function writeUnderLock(
       written.countryCodes,
       written.countryNames,
       written.imageUrl,
-      JSON.stringify(placeMetadata),
+      JSON.stringify(written.metadata),
       syncLogId,
       // The key list the refusing metadata arm merges, bound. A text[] rather
       // than a literal built into the statement, so the constant in
@@ -1224,7 +1218,7 @@ async function writeUnderLock(
       reportedCreditOf(params, stored?.curated_fields),
       params.wikidataItems ?? null,
       params.locationIsAnchor ?? false,
-      passing.filter(key => !isKindFact(key)),
+      passing,
       // The metadata keys the claims hold, off the locked row: the declaration
       // the diff below reads too (ADR-0077 decision 2).
       claimedMetadataKeys(stored?.curated_fields ?? [], stored?.metadata ?? null),
@@ -1237,7 +1231,8 @@ async function writeUnderLock(
       // The label before a twin's suffix, which the next record's twin check
       // compares (#1967).
       sent.name,
-      JSON.stringify(facts),
+      // The run's view of the place's makers, as it read them (#2651); none from a run that reads none.
+      reportedMakers(params.makers),
       options.arrivesHeld ?? false,
       admittedWhy?.code ?? null,
       admittedWhy ? JSON.stringify(admittedWhy.evidence) : null,
@@ -1252,12 +1247,13 @@ async function writeUnderLock(
   const dates = await writeOwnLifetime(client, locked, row, params, lifetime, Boolean(stored?.seen));
   const heritage = await writeOwnHeritage(client, locked, row, params, options.heritage, held);
   const subjects = await writeOwnSubjects(client, locked, row, params, held);
+  const makers = await writeUpsertMakers(client, locked, row as UpsertedPlace, params.makers, { sourceId: params.sourceId, held });
   await relistOwnMembership(client, locked, row);
   await writeRuleReads(client, row.membership_id as number, params.ruleReads, params.admittedFor);
-  // A refusing run proposes none of its subject lines either (#2391): they are the place's fields.
-  const changeSet = withHeritageChanges(withDates(proposedBy(stored, withSubjectChanges(
+  // A refusing run proposes none of its subject lines or makers either (#2391): they are the place's fields.
+  const changeSet = withHeritageChanges(withDates(proposedBy(stored, withMakerChanges(withSubjectChanges(
     computeChangeSet(before, incoming, withTypeClaim(row.curated_fields, stored?.type_claimed), held), subjects,
-  )), dates), heritage);
+  ), makers)), dates), heritage);
   fileKeyMove(changeSet, redirectedFrom, params.externalId);
 
   // A curator's pass covered the object that was there; a changed object has not

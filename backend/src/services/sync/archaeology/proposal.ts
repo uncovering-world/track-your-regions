@@ -10,6 +10,7 @@
  */
 
 import type { AdmissionWhy } from '@tyr/shared/admission';
+import type { Maker } from '@tyr/shared/makers';
 import type { OsmReaderName } from '../osm/types.js';
 import type { SiteCandidate, SiteRefusal } from './sites.js';
 import type { SiteRefusalGroup } from './siteTest.js';
@@ -62,6 +63,8 @@ export interface CollectedArchaeologySite {
   admissionWhy?: AdmissionWhy;
   /** The tier that admitted it, where it is not the world's (ADR-0171, ADR-0179). */
   tier?: 'surroundings';
+  /** Who made it and in what role, as the pass's gather read its item (`places/makers.ts`, #2651). */
+  makers?: Maker[];
 }
 
 /** A candidate the site door admitted, as the run will write it. */
