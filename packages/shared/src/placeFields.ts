@@ -3,15 +3,12 @@
  * reader is shown it (ADR-0153, ADR-0139).
  *
  * **Whose.** A field is the place's or one kind's, by what it means (ADR-0153).
- * The place's name, picture, coordinate, outline, Wikidata item and website are
- * the place's whichever kind offers it. A monument's year and makers and the
- * question a run asks a curator are one kind's: Places of worship has nothing
- * to say about Charminar's year. A kind's field lives on that kind's membership
- * (`source_records.facts`) and the place's on the place, so two
- * kinds of one place never write over each other. What UNESCO's list says of
+ * The place's name, picture, coordinate, outline, Wikidata item, website and
+ * makers are the place's whichever kind offers it. What UNESCO's list says of
  * an inscription is the World Heritage kind's, in tables of its own keyed by
- * its membership (`heritage.*`, `@tyr/shared/heritage`, #2648), and UNESCO's
- * page about a site is the place's, like a website (ADR-0138).
+ * its membership (`heritage.*`, `@tyr/shared/heritage`, #2648), so two kinds
+ * of one place never write over each other, and UNESCO's page about a site is
+ * the place's, like a website (ADR-0138).
  *
  * **Shown.** A gated source may not overwrite what a reader can already see
  * (ADR-0025), so the gate asks a curator about a rewrite of a field a reader is
@@ -35,8 +32,7 @@
  *
  * Keyed by the name a run's change record gives the field: a column as
  * `computeChangeSet` names it, `metadata.<key>` for a key of the run's record,
- * which a kind's field keeps although it is stored on the membership,
- * `heritage.<fact>` for what the list says of a World Heritage Site,
+ * `makers` for the place's makers (`@tyr/shared/makers`), `heritage.<fact>` for what the list says of a World Heritage Site,
  * `subjects.<line>` for a monument's subject lines, and
  * `nameLocal` for every language of the local names, which are reported as
  * `nameLocal.<lang>`. A field a run writes with no entry here fails
@@ -124,12 +120,10 @@ export const PLACE_FIELDS: Readonly<Record<string, PlaceField>> = {
   'heritage.criteria': kind('unseen'),
   'heritage.area': kind('unseen'),
 
-  // A monument's inception year and its makers. A place's year is the item's
-  // inception (`P571`), which for a memorial in an older building is the
-  // building's year: the Genbaku Dome reads 1915. Settle what it means before
-  // marking it shown.
-  'metadata.year': kind('unseen'),
-  'metadata.creators': kind('unseen'),
+  // Who made the place and in what role, the card's makers list (#2651):
+  // the place's, read by the seven place kinds' runs from `P170` and `P84`
+  // as rows of its own (`@tyr/shared/makers`, `makerWrites.ts`).
+  makers: place('shown'),
 };
 
 /**
@@ -149,6 +143,8 @@ export const CLAIM_FIELDS = {
     // Whom the place commemorates and what it depicts, as its subject lines
     // hold them (#2650's dedication slice).
     'subjects.commemorates', 'subjects.depicts',
+    // Who made it and in what role, as its makers list holds them (#2651).
+    'makers',
   ],
   // A membership's: its admission, its type within the kind, a part's
   // confirmed Wikidata items (ADR-0200), and what the List says of a World
