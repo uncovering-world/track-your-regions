@@ -102,6 +102,8 @@ export const TABLE_TIERS: Record<RelationName, Tier> = {
   experience_sync_change_fields: 'serving',
   experience_sync_logs: 'serving',
   experience_sync_pools: 'serving',
+  experience_treasure_period_views: 'serving',
+  experience_treasure_periods: 'serving',
   experience_treasure_placements: 'serving',
   experience_treasures: 'serving',
   experience_view_choices: 'serving',

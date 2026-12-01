@@ -145,6 +145,31 @@
    "function": "crowding_follows_work",
    "kind": "adr-held derivation",
    "adr": "ADR-0173"
+  },
+  {
+   "trigger": "link_periods_hold",
+   "table": "experience_treasure_periods",
+   "function": "link_periods_hold",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "link_here_today",
+   "table": "experience_treasure_periods",
+   "function": "link_here_today",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0217 d4"
+  },
+  {
+   "trigger": "new_link_here_today",
+   "table": "experience_treasures",
+   "function": "link_here_today_is_derived",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "link_here_today_is_derived",
+   "table": "experience_treasures",
+   "function": "link_here_today_is_derived",
+   "kind": "invariant"
   }
  ],
  "entry_points": [
@@ -285,6 +310,18 @@
    "writer": "services/sync/handOvers.ts",
    "reader": "services/sync/museum/venueSide.ts",
    "when": "the refusing source's run, of each work its rule refused as held by another place"
+  },
+  {
+   "table": "experience_treasure_periods",
+   "writer": "db/linkPeriodsWriter.ts",
+   "reader": "controllers/experience/experienceTreasureController.ts",
+   "when": "a works run's fill of a link's periods and a curator's answer to a held one, under the place's lock"
+  },
+  {
+   "table": "experience_treasure_period_views",
+   "writer": "db/linkPeriodsWriter.ts",
+   "reader": "controllers/experience/publishHeldParts.ts",
+   "when": "a works run's write of its view of a link's periods, every pass, under the place's lock"
   }
  ],
  "column_writers": [
@@ -312,6 +349,14 @@
    ],
    "writer": "stamp_field_first_asked",
    "why": "the run a held or claimed value was first proposed in is derived from the source's previous live run for the place (ADR-0174), so no writer can date a question differently"
+  },
+  {
+   "table": "experience_treasures",
+   "columns": [
+    "here_today"
+   ],
+   "writer": "refresh_link_here_today",
+   "why": "whether a work is at its place today is derived from the link's periods (ADR-0217 decision 4); link_here_today_is_derived refuses any other value"
   }
  ]
 }
