@@ -18,8 +18,8 @@
  *   no pool.
  * - **The kind's median**: over the kind's memberships readers are offered,
  *   measured, computed per read: a curator's read is rare, and Places of
- *   worship, the largest kind, holds about 8,700 (`admissionFigures.db.test.ts`
- *   measures it).
+ *   worship, the largest kind, holds about 8,700, at which size the read was
+ *   measured on #2680.
  */
 
 import type { z } from 'zod/v4';

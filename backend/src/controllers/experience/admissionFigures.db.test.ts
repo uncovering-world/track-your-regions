@@ -15,20 +15,21 @@ import { readAdmissionFigures } from './admissionFigures.js';
  *   reason, not its fame as measured since.
  * - Turin Cathedral, arriving in Places of worship over run 1054's bars: 33
  *   editions and 89,050 readers against 16 and 48,299, beside the kind's
- *   median over the places readers are offered in it. The kind is filled to
- *   the size of the largest one, about 8,700 places, so the median's cost is
- *   measured where it is highest.
+ *   median over the places readers are offered in it. The kind is filled with
+ *   a thousand such places, enough for the median to be read over a kind
+ *   rather than a handful, and few enough for the setup to fit its hook. The
+ *   cost at the largest kind's size, about 8,700 places, is recorded on #2680.
  *
  * Ids and items are the fixture's own. Every row but the two runs is written
- * in one transaction the spec rolls back, so the 8,700 places leave as they
- * came, with no cascade of deletes; the runs, written by the run's own
- * helpers on the pool, are deleted before and after.
+ * in one transaction the spec rolls back, so the places leave as they came,
+ * with no cascade of deletes; the runs, written by the run's own helpers on
+ * the pool, are deleted before and after.
  */
 
 const AQUA_CLAUDIA = 9_870_001;
 const TURIN = 9_870_002;
 const FIRST_NEIGHBOUR = 9_871_001;
-const NEIGHBOURS = 8_700;
+const NEIGHBOURS = 1_000;
 const ADMIN = '00000000-0000-4000-8000-000000009870';
 const CURATOR = '00000000-0000-4000-8000-000000009871';
 
@@ -101,7 +102,7 @@ beforeAll(async () => {
      VALUES ($1, 89050, 2, 33, NOW(), NOW())`, [memberships.turin],
   );
 
-  // The kind, filled to the largest kind's size with places readers are offered.
+  // The kind, filled with places readers are offered.
   await db.query(
     `INSERT INTO experiences (id, source_id, external_id, name, location)
      SELECT i, $1, 'Q' || i, 'Chapel ' || i, ST_SetSRID(ST_MakePoint(7.68, 45.07), 4326)
@@ -166,7 +167,7 @@ describe('the figures a kind\'s rule weighed a membership by', () => {
     expect(await readAdmissionFigures(db, memberships.aqua, curator())).toBeNull();
   });
 
-  it('answers within a curator\'s click on the largest kind', async () => {
+  it('answers within a curator\'s click over a filled kind', async () => {
     const timings: number[] = [];
     for (let run = 0; run < 5; run += 1) {
       const started = performance.now();
@@ -174,7 +175,7 @@ describe('the figures a kind\'s rule weighed a membership by', () => {
       timings.push(performance.now() - started);
     }
     const best = Math.min(...timings);
-    // The figure the pull request reports; the bound only catches a plan gone wrong, a timing on a shared runner being noise.
+    // A note for the reader of the log; the bound only catches a plan gone wrong, a timing on a shared runner being noise.
     console.info(`admission figures over ${NEIGHBOURS} places of worship: best ${best.toFixed(1)} ms of ${timings.map((t) => t.toFixed(1)).join(', ')}`);
     expect(best).toBeLessThan(1_000);
   });

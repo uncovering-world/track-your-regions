@@ -8837,8 +8837,8 @@ them where its code carries them (`below-world-bars`, `admitted-by-a-mark`), els
 measured, its readers and guide's mark only where a reading is dated; the world bars of the run that
 last saw the membership (`last_seen_sync_log_id`, `experience_sync_bars`), none where that run read
 no pool; and, on an arrival, the kind's median over its offered memberships, computed on each read
-(`percentile_cont`; the largest kind, Places of worship, about 8,700 places, is measured in
-`admissionFigures.db.test.ts`). A figure not read, or a bar no run read, is a dash. Each row names its
+(`percentile_cont`; its cost at the largest kind's size, about 8,700 places of worship, is
+recorded on #2680, and `admissionFigures.db.test.ts` times it over a filled kind). A figure not read, or a bar no run read, is a dash. Each row names its
 source, linked: *Wikipedia* at the item's sitelinks, *Page views* at the article's readers in every
 language, and on a refusal under the bars or an arrival a mark let in the readers bar a guide
 opens, *Wikivoyage*, *Atlas Obscura* and *World Heritage List* at the item's statements. A read
