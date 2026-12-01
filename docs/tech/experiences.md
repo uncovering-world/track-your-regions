@@ -6714,38 +6714,72 @@ Jesus*, so Drobytsky Yar commemorates the Holocaust and Our Lady of the Rockies 
 The live API does not say which titles it redirected, so that door takes every answer as the title's
 own.
 
-**Where it is stored.** `metadata.commemorates` on the place, `{ via, subjects: [{ item, label,
-articleUrl, role? }] }` (the role below), with `via` naming the step that answered (`COMMEMORATION_STEPS` in
+**Where it is stored.** Whom the place commemorates and what it depicts are its two subject
+lines, rows of their own (`db/init/04-subjects.sql`, #2650, ADR-0225 decisions 7 and 11), never
+keys of its metadata, which a `CHECK` refuses them as. `experience_subject_lines` holds a line,
+`commemorates` or `depicts`, with `via` naming the step that answered (`COMMEMORATION_STEPS` in
 `@tyr/shared/commemorates`), one of the war narrowings (`WarNarrowing`: `war-narrowed-by-event`,
 `war-narrowed-by-lead`, `war-narrowed-to-person`) where one replaced its war, or `curator`
-(`CURATOR_COMMEMORATION`) for a curator's list. What a work depicts is
-`metadata.depicts` in the same shape, its `via` one of `DEPICTION_STEPS` (`depictsOf`): written
-by the same runs, kept by the same rule (`WRITTEN_BY_SOURCES`), compared by its items and
-their roles (`sameSubjects`), served as `ExperienceDetail.depicts` and drawn as "Depicts: …" by the same
-line (`CommemoratesLine` with `word="Depicts"`). A curator corrects it as they correct
-*Commemorates* (#2421, below), and their list is `{ via: 'curator', subjects }` there too. It is
-absent where no step names anyone and no curator listed anyone. It is a field of the place,
-shown (`@tyr/shared/placeFields`): a memorial church keeps it under Places of worship whichever kind's
-run read it. The object read serves it as `ExperienceDetail.commemorates`, `[{ qid, label,
-article_url, role }]`, empty where the place holds none (`commemoratedOf` in `experienceAnswerRows.ts`).
+(`CURATOR_COMMEMORATION`) for a curator's list. `experience_subjects` holds its subjects in order:
+the item, the label, the English article, the role (below), the source whose run read it (or the
+curator's, 11), and where it was read (`read_from`, `SUBJECT_READ_FROM`):
 
-**The gate.** Under a gated source a new, changed or removed value is a held proposal, as a website
-is. Two values are the same when they name the same items in the same roles (`sameSubjects`, read by
-`sameMetadataValue` in `changeSet.ts`): a label or an article Wikidata re-words, another order, or
-another step naming the same people proposes nothing. The review card names the subjects as the
-card does and says who a proposal adds and drops and which step read them (`metadata.commemorates`
-in `fieldMeaning.tsx`).
+| `read_from` | What was read | Example |
+|---|---|---|
+| `statement` | a best-rank statement of the place's item, its id kept in `statement` | the Lincoln Memorial's `P547` names Abraham Lincoln |
+| `category` | a category of the place's English article | the Statue of Unity, filed under *Monuments and memorials to Vallabhbhai Patel* |
+| `lead-reading` | the lead of its article, by two models alike or as the event a war is narrowed to | Shaheed Minar in Dhaka: the Bengali language movement |
+| `curator` | a curator's list | Big Vishnu's *Depicts: Vishnu, Garuda* |
 
-**The keep rule.** Only Public art's and Monuments & memorials' runs write the field, and every
-Wikidata source is one family, so it is kept per source rather than per family:
-`WRITTEN_BY_SOURCES` in `fieldFamilies.ts` names the sources that write a key
-(`SUBJECT_LINE_SOURCE_IDS` from `@tyr/shared/commemorates` for this one), and a run of any other source writes it as the place holds
-it while a membership of one of those sources stands on the place and admits it (`fieldsOfOthers`,
-[ADR-0190](../decisions/0190-a-place-field-some-sources-read-is-kept-while-one-of-them-stands.md)).
-A memorial church's Places of worship run or a Towers run of a memorial tower therefore never
-proposes removing what Monuments & memorials' run wrote. Once neither kind admits the place — a
-refusal leaves the membership listed — the other run's record, which has no subjects, goes to the
-gate as a removal.
+Where a subject was read is decided once the reading is done (`provenanceOf` in
+`places/commemorates.ts`): the statement of the step that named the line where that step reads one,
+or, on *Depicts*, the figure's `P180` statement, since that line adds every figure `P180` names to
+the ones a category or a main subject named first; a category where the step read one, any other statement of the place naming the subject, and else
+the lead. The statements are read with the claims, by property and item (`withStatement` in
+`places/subjectStatements.ts`): from the subset's statement ids, and live as `p:`/`ps:` with
+`wikibase:BestRank`. A subject stands on one line: a unique index on the place and the item refuses
+it on both (`experience_subjects_one_line`). The writer of both tables is `db/subjectWriter.ts`,
+under the place's lock, and a line is written whole: every line a call names is taken off, then its
+subjects written. A line no step names anyone on is not written; a run's line always names someone,
+and only a curator's may be empty. ADR-0225 decision 7 keeps "read, and nobody" apart from "never
+read" with a line of no subjects; no reader or screen asks that yet, so a run writes no such line,
+and the distinction arrives with the first reader that needs it, a curator's "what does this
+commemorate?" question for one. A place's own line is the place's whichever kind offers it: a
+memorial church keeps it under Places of worship. The object read serves the lines as
+`ExperienceDetail.commemorates` and `ExperienceDetail.depicts`, `[{ qid, label, article_url, role }]`,
+empty where the place holds none (`placeSubjectLines` in `experienceQueryController.ts`), and
+`CommemoratesLine` draws them as "Commemorates: …" and "Depicts: …".
+
+**The run's step** (`services/sync/subjectWrites.ts`). Only Public art's and Monuments & memorials'
+runs read the lines (`SUBJECT_LINE_SOURCE_IDS`), and they send them beside the record, not in its
+metadata (`subjects` on `ExperienceUpsertParams`); every other run sends none, so a memorial
+church's Places of worship run or a Towers run proposes removing a line only once no reader stands
+behind it (below). The
+upsert writes them under its lock, as it writes a place's periods (`writeOwnSubjects`), each line
+on its own as a field, `subjects.commemorates` and `subjects.depicts` (`SUBJECT_LINE_FIELDS`):
+
+- *A curator's claimed line is theirs*: the run writes nothing over it, and a reading naming other
+  subjects is filed as a conflict (`curatedConflicts`), answered through `accept-source`. India
+  Gate's empty curator's line is one.
+- *Beside a curator's claimed line*, the line the run writes leaves out whoever the claimed line
+  lists, and is not written where that leaves nobody (#2436). Big Vishnu's curator listed Vishnu
+  under *Depicts*, so a run reading Vishnu and Garuda as commemorated writes *Commemorates: Garuda*.
+- *Under the gate*, a reading naming other subjects than a line a reader sees is held for a
+  curator and not written; anywhere else it is written. Two lines are the same when they name the
+  same items in the same roles (`sameSubjects`): another order, a label Wikidata re-words, or
+  another step naming the same people asks nothing, and refreshes the label where the gate lets it.
+  A reading that names nobody takes off a line the runs wrote, through the same gate.
+- *A refusing run proposes nothing* (#2391): where its own membership refuses a place a curator
+  passed, the line is held and nothing asked, as for every field of the place (`proposedBy`).
+- *A line is kept while a reader stands behind it* ([ADR-0190](../decisions/0190-a-place-field-some-sources-read-is-kept-while-one-of-them-stands.md)):
+  once no Public art or Monuments & memorials membership stands on the place and admits it, a
+  run of another source that holds the place proposes taking off the lines the runs wrote, through
+  the same gate, as a removal (`nobodyStandsBehind`, `readingOfNobody`). A memorial church
+  Monuments & memorials refused keeps no *Commemorates* line under Places of worship that no run
+  would ever correct; a curator's claimed line stays.
+
+The review card names the subjects as the card does and says who a proposal adds and drops and which
+step read them (`subjects.commemorates` in `fieldMeaning.tsx`).
 
 **A curator's correction.** The reading is not always clean: India Gate's `P547` names World War I
 and also a person a traveller would not take for its subject. The place's curation dialog lists
@@ -6755,54 +6789,47 @@ person or event* finds one on Wikidata by name. The edit (`PATCH /api/experience
 subject to the shape a run stores (`commemoratesSchemas.ts`): an item `Q` and its number, a label
 tidied as every stored name is and within Wikidata's limit on one, and an article that is an
 `https://en.wikipedia.org/wiki/…` page or null (`isEnglishWikipediaArticleUrl` in
-`urlSafety.ts`), each item once. `editExperience` stores `{ via: 'curator', subjects }` and claims
-`metadata.commemorates` in `curated_fields` as it claims a website, under the place's lock, with
-the old and new lists on the `edited` row of the curation log, which the history names
-(`curationLog.ts`); a held proposal of the field is answered by the items it names and
-their roles (`sameAsProposed` in `heldSettledByEdit.ts`).
+`urlSafety.ts`), each item once. `editExperience` writes the line as the curator's (`via: 'curator'`,
+`read_from: 'curator'`) through `subjectWriter.ts` under the place's lock, and claims
+`subjects.commemorates` in `curated_fields`, with the old and new lists on the `edited` row of the
+curation log, which the history names (`curationLog.ts`); a held proposal of the line is answered by
+the items it names and their roles (`sameAsProposed` in `heldSettledByEdit.ts`). A curator who
+removes every subject writes the line with no subjects, the curator's word that the place
+commemorates nobody the runs can name, which the claim keeps through every run; it names nobody, so
+the card draws no line and the object read serves no subject.
 
 *Depicts* is corrected the same way (#2421). The dialog shows its field on a place a source that
 reads it holds, Public art or Monuments & memorials, or where the line is already there
 (`carriesDepicts` in `CurationDialog.tsx`). The edit sends `depicts` beside `commemorates`, held to
-the same shape. `editExperience` stores the list as the curator's and claims `metadata.depicts`.
-Big Vishnu, read as "Depicts: Garuda" from its main subject, gets Vishnu added. Each chip can
-also be moved to the other line (`SubjectLinesFields`), so a holy figure the reading named as commemorated
-is listed under *Depicts*, and the other way round. A move sends both lists, so both are claimed.
-A subject stands on one line in what a curator writes: the form never offers one the other line
-lists, and the edit is refused when a subject would stand on both, the line it does not send read as
-the place holds it (`refuseSubjectOnBothLines`). A run keeps apart its own two readings
-(`dedicatedTo` in `places/commemorates.ts`), and beside a curator's claimed line it leaves out of
-the line it writes whoever the claimed line lists (`withSubjectsOnOneLine` in
-`sync/subjectLinesKept.ts`, #2436). Big Vishnu's curator listed Vishnu under *Depicts*, so a run
-reading Vishnu and Garuda as commemorated writes *Commemorates: Garuda*, and on an arrival that
-waits for a curator, which a run writes directly, too. Publishing a held line, from the review card
-or by accepting the source, does the same against the line it leaves (`keepSubjectsOnOneLine` in
-`subjectLines.ts`, over `onBothLines` in `@tyr/shared/commemorates`). Where the same held change
-still proposes the other line and that answer is open, the line is read as the change proposes it,
-so publishing the two one at a time leaves what publishing them together does (#2476): Republic
-Monument's *Depicts*, published before its *Commemorates* moved from its five figures to Atatürk,
-keeps the four others. A line a curator claimed is read as the curator's, since no publish writes it.
-One order still matters: a line published while its twin is open, and the twin's change then
-declined, leaves the place's older twin beside it, since a decline writes no metadata; a subject can
-then stand on both lines until a curator edits one, which `refuseSubjectOnBothLines` then asks for. The dialog's two lists open only once the stored ones are read, and
-its *Depicts* field also shows where a reading source holds the place still waiting for a curator. An emptied *Depicts* is stored as an empty curator's list,
-which `depictsOf` keeps, as `commemoratesOf` keeps one: the work shows no named figure.
+the same shape, and claims `subjects.depicts`. Big Vishnu, read as "Depicts: Garuda" from its main
+subject, gets Vishnu added. Each chip can also be moved to the other line (`SubjectLinesFields`), so
+a holy figure the reading named as commemorated is listed under *Depicts*, and the other way round.
+A move sends both lists, so both are claimed, and both lines are taken off before either is written.
+The form never offers a subject the other line lists; an edit that would still leave one on both,
+the line it does not send read as the place holds it, is refused by the one-line index, and the
+refusal names the subject: "Garuda would be listed under both Commemorates and Depicts. Nothing was
+saved: list it under one of them." (`oneLineRefusal` in `curationEditController.ts`).
 
-A curator who removes every subject stores `{ via: 'curator', subjects: [] }`, not an absent
-key: a claim holds only a key the stored row carries (`claimedMetadataKeys` in `changeSet.ts`), so
-"nobody" has to be a value for the next run to keep it. `commemoratesOf` answers that value with
-an empty list where a reading's empty list is none; it names nobody, so the card draws no line, the
-object read serves no subject and `sameSubjects` reads it as no value. A run comparing a claimed
-list compares it by its items and their roles as it does an unclaimed one (`sameMetadataValue`): the same people in
-a run's own words or step raise nothing, nor does a run reading nobody against a curator's nobody,
-and a run naming someone else is filed as the curator's (`curatedConflicts`) while the upsert puts
-the claimed value back.
+Publishing a held line, from the review card or by accepting the source, writes it as the proposing
+run would have, under that membership's source (`takenLineWrites` in `subjectWrites.ts`). Where it
+publishes one line and not the other, it leaves out whoever the other lists. Where the same held
+change still proposes the other line and that answer is open, the other line is read as the change
+proposes it, and gives up now the subjects the published line takes, so publishing the two one at a
+time leaves what publishing them together does (#2476): Republic Monument's *Depicts*, published
+before its *Commemorates* moved from its five figures to Atatürk, keeps the four others, and the
+dedication drops them. The `published` or `accepted_source` row of the curation log names the
+other line apart where the write changed it, as written (`reconciled`, `otherLinesWritten`): its
+own held change stays open, so the curator is not told it was applied, and the History says
+why that line changed ("commemorates: now "Mustafa Kemal Atatürk", without the subjects listed
+under Depicts", `reconciledLines` in `curationLog.ts`). A line a curator claimed is read as the curator's, since no publish writes it.
 
 **The form a figure is shown in** (#2485). A subject may carry a role, stored without the "as"
 the card puts before it: `{ item, label, articleUrl, role }`, the role a short phrase of at most
 `MAX_SUBJECT_ROLE_LENGTH` characters such as `women` or `equestrian`. A subject without one has
 no `role` key, the shape every row stored before roles had, and reads as it always did
-(`commemoratesOf`, `depictsOf`, which tidy a stored role with `tidyRole`). The object read serves
+(`commemoratesOf`, `depictsOf`, which tidy a stored role with `tidyRole`). It is a column of the
+subject's row on either line, since a figure the dedication names may be shown in a form too: the
+Lady Godiva statue in Coventry commemorates Lady Godiva as an equestrian. The object read serves
 it as `role` on each subject, null where none is said.
 
 - *Where a run reads it.* The Public art and Monuments & memorials run reads it from the `P3831`

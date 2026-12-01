@@ -219,11 +219,15 @@
     },
     {
       "id": "dedication-metadata",
-      "what": "a monument's dedication in metadata (commemorates); the reference model's commemorates field among the kind facts",
-      "pattern": "metadata\\s*->>?\\s*'commemorates'|\\bmetadata\\??\\.commemorates\\b",
+      "what": "a monument's dedication and a work's depicted subjects in metadata (commemorates, depicts), and the rule that kept them while a writer stood; the reference model's subject lines (experience_subject_lines, experience_subjects)",
+      "names": [
+        "WRITTEN_BY_SOURCES",
+        "refuseSubjectOnBothLines"
+      ],
+      "pattern": "metadata\\s*->>?\\s*'(?:commemorates|depicts)'|\\bmetadata\\??\\.(?:commemorates|depicts)\\b",
       "slice": "S3",
       "issue": 2650,
-      "state": "pending"
+      "state": "retired"
     },
     {
       "id": "membership-iconic",
@@ -293,8 +297,8 @@
     },
     {
       "id": "maker-subject-metadata",
-      "what": "makers and depicted subjects in metadata (creators, depicts); the reference model's makers (works.makers and a place field) and the depicts field",
-      "pattern": "metadata\\s*->>?\\s*'(?:creators|depicts)'|\\bmetadata\\??\\.(?:creators|depicts)\\b",
+      "what": "makers in metadata (creators); the reference model's makers (works.makers and a place field)",
+      "pattern": "metadata\\s*->>?\\s*'creators'|\\bmetadata\\??\\.creators\\b",
       "slice": "S4",
       "issue": 2651,
       "state": "pending"
