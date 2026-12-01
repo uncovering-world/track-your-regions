@@ -312,7 +312,7 @@ export interface ExperienceComponentItemSuggestionsRow {
 
 /** The table `experience_conflict_decisions`. */
 export interface ExperienceConflictDecisionsRow {
-  id: string;
+  id: number;
   experience_id: number;
   field: string;
   declined: unknown;
@@ -355,19 +355,17 @@ export interface ExperienceHandOversRow {
 
 /** The table `experience_held_decisions`. */
 export interface ExperienceHeldDecisionsRow {
-  id: string;
+  id: number;
   experience_id: number;
-  part_kind: string | null;
-  part_ref: string | null;
-  part_name: string | null;
+  record_id: number | null;
+  treasure_id: number | null;
+  location_id: number | null;
   field: string;
   answer: string;
   value: unknown;
+  source_id: number | null;
   decided_by: number | null;
   decided_at: Date;
-  source_id: number | null;
-  record_id: number | null;
-  treasure_id: number | null;
 }
 
 /** The table `experience_kind_suggestions`. */
@@ -438,7 +436,7 @@ export interface ExperienceLocationsRow {
   missing_since: Date | null;
   curation_state: string;
   refused_at: Date | null;
-  curated_fields: unknown;
+  curated_fields: string[];
   withdrawal_deferred_for_location_id: number | null;
   source_membership: string;
   existence: string;
@@ -741,23 +739,33 @@ export interface ExperienceSyncBarsRow {
   value: number;
 }
 
+/** The table `experience_sync_change_fields`. */
+export interface ExperienceSyncChangeFieldsRow {
+  change_id: string;
+  field: string;
+  old: unknown | null;
+  new: unknown | null;
+  significance: string;
+  curated_conflict: boolean;
+  held: boolean;
+  passed_as: string | null;
+  first_asked_sync_log_id: number | null;
+  evidence: unknown | null;
+}
+
 /** The table `experience_sync_changes`. */
 export interface ExperienceSyncChangesRow {
   id: string;
   sync_log_id: number;
   experience_id: number | null;
+  record_id: number | null;
   external_id: string;
   name_snapshot: string | null;
   change_type: string;
-  changed_fields: unknown | null;
   contents: unknown | null;
   significance: string | null;
   error: string | null;
-  created_at: Date | null;
-  first_asked: unknown | null;
-  held_first_sync_log_id: number | null;
-  conflict_first_sync_log_id: number | null;
-  record_id: number | null;
+  created_at: Date;
 }
 
 /** The table `experience_sync_logs`. */
@@ -999,7 +1007,7 @@ export interface ExperiencesRow {
   metadata: unknown | null;
   is_manual: boolean;
   created_by: number | null;
-  curated_fields: unknown | null;
+  curated_fields: string[];
   status: string;
   created_at: Date | null;
   updated_at: Date | null;
@@ -1659,7 +1667,7 @@ export interface SourceRecordsRow {
   admission_question_verdict: string | null;
   admission_questioned_at: Date | null;
   admission_question_sync_log_id: number | null;
-  curated_fields: unknown;
+  curated_fields: string[];
   curation_state: string;
   published_at: Date | null;
   pending_change_sync_log_id: number | null;
@@ -1723,7 +1731,7 @@ export interface TreasuresRow {
   updated_at: Date | null;
   artists: string[];
   curation_state: string;
-  curated_fields: unknown;
+  curated_fields: string[];
   wikipedia_url: string | null;
   wikipedia_read_at: Date | null;
   candidate_venue_items: string[];
@@ -2078,6 +2086,7 @@ export const RELATION_SCHEMAS = {
   experience_subject_lines: "public",
   experience_subjects: "public",
   experience_sync_bars: "public",
+  experience_sync_change_fields: "public",
   experience_sync_changes: "public",
   experience_sync_logs: "public",
   experience_sync_pools: "public",
@@ -2262,7 +2271,7 @@ export const COLUMN_WIDTHS = {
     model: 40,
   },
   experience_conflict_decisions: {
-    field: 100,
+    field: 40,
   },
   experience_curation_log: {
     action: 30,
@@ -2273,10 +2282,7 @@ export const COLUMN_WIDTHS = {
     external_id: 255,
   },
   experience_held_decisions: {
-    part_kind: 20,
-    part_ref: 255,
-    part_name: 500,
-    field: 100,
+    field: 40,
     answer: 10,
   },
   experience_kind_suggestions: {
@@ -2300,6 +2306,7 @@ export const COLUMN_WIDTHS = {
     name: 500,
     external_ref: 255,
     curation_state: 10,
+    curated_fields: 40,
     source_membership: 10,
     existence: 10,
     approximate: 12,
@@ -2389,6 +2396,11 @@ export const COLUMN_WIDTHS = {
     tier: 12,
     signal: 16,
   },
+  experience_sync_change_fields: {
+    field: 40,
+    significance: 5,
+    passed_as: 24,
+  },
   experience_sync_changes: {
     external_id: 255,
     name_snapshot: 500,
@@ -2454,6 +2466,7 @@ export const COLUMN_WIDTHS = {
     country_codes: 10,
     country_names: 255,
     image_url: 1000,
+    curated_fields: 40,
     status: 20,
     source_membership: 10,
     shape: 5,
@@ -2582,6 +2595,7 @@ export const COLUMN_WIDTHS = {
     admission: 10,
     admission_pin_verdict: 10,
     admission_question_verdict: 10,
+    curated_fields: 40,
     curation_state: 10,
     source_membership: 10,
     reported_location_rough: 12,
@@ -2603,6 +2617,7 @@ export const COLUMN_WIDTHS = {
     image_url: 1000,
     artists: 500,
     curation_state: 10,
+    curated_fields: 40,
     wikipedia_url: 1000,
     candidate_venue_items: 40,
     found_at_item: 20,
@@ -2672,7 +2687,6 @@ export const CHECK_VALUES = {
   },
   experience_held_decisions: {
     answer: ["published", "refused"],
-    part_kind: ["locations", "treasures"],
   },
   experience_kind_suggestions: {
     reading: ["live", "planned", "none"],
@@ -2687,6 +2701,7 @@ export const CHECK_VALUES = {
   },
   experience_locations: {
     approximate: ["whole-minute", "shared"],
+    curated_fields: ["name", "location"],
     curation_state: ["pending", "auto", "verified"],
     existence: ["extant", "lost"],
     source_membership: ["present", "former"],
@@ -2749,6 +2764,10 @@ export const CHECK_VALUES = {
   experience_sync_bars: {
     signal: ["editions", "readers", "guided_readers"],
   },
+  experience_sync_change_fields: {
+    passed_as: ["qualifier", "same-file-credit", "remeasured", "own-item", "first-subtitle", "type-outside-vocabulary", "type-within-vocabulary", "unseen", "typography", "short-move", "first-date"],
+    significance: ["major", "minor"],
+  },
   experience_sync_changes: {
     change_type: ["created", "updated", "conflict", "held", "contents", "missing", "returned", "failed", "filtered"],
     significance: ["major", "minor"],
@@ -2790,6 +2809,7 @@ export const CHECK_VALUES = {
   experience_visit_questions: {
     answer: ["kept", "refused"],
     reading: ["nothing", "not-a-place", "object"],
+    witnesses: ["guide", "photos", "formal", "map"],
   },
   experience_visit_suggestions: {
     reading: ["visit", "part", "object", "nothing", "not-a-place", "other-kind"],
@@ -2797,6 +2817,7 @@ export const CHECK_VALUES = {
   experiences: {
     access: ["open", "restricted", "none"],
     access_reason: ["men_only", "permit", "guided_only", "outside_only"],
+    curated_fields: ["name", "name_local", "subtitle", "description", "tags", "location", "boundary", "path", "country_codes", "country_names", "image_url", "metadata.website", "metadata.wikipediaUrl", "metadata.imageCredit", "metadata.descriptionAdaptedFrom", "metadata.unescoUrl", "subjects.commemorates", "subjects.depicts"],
     shape: ["point", "area", "line", "none"],
     source_membership: ["present", "former"],
     status: ["active", "draft", "archived"],
@@ -2875,6 +2896,7 @@ export const CHECK_VALUES = {
     admission_pin_code: ["below-world-bars", "admitted-by-a-mark", "kept-as-last-read", "admitted-surroundings", "stays-surroundings", "kept-surroundings-unread", "below-surroundings-cut", "under-surroundings-editions", "under-surroundings-readers", "too-few-neighbours", "needs-a-guide", "no-class", "not-this-kind", "another-kind", "no-kind-yet", "not-built", "not-a-place-to-visit", "no-coordinate", "off-earth", "inside-a-venue", "held-by", "part-of-a-whole", "folded-into", "container-unread", "typed-not-this-kind", "type-not-place", "placed-at-no-venue", "ambiguous-venue", "painting-share", "another-purpose", "nothing-to-judge", "site-not-venue", "kill-list", "not-a-museum-class", "works-unseen", "editorial", "no-row", "natural-history", "not-archaeology-museum", "antiquities-department", "below-line", "held-part", "in-use-today", "living-place", "no-ruin", "retreat-center", "tower-not-worship", "street-art-kind", "street-art-unmarked", "held-work", "named-by-category", "osm-site", "not-in-run", "curator", "no-longer-listed", "nothing-to-see"],
     admission_question_code: ["below-world-bars", "admitted-by-a-mark", "kept-as-last-read", "admitted-surroundings", "stays-surroundings", "kept-surroundings-unread", "below-surroundings-cut", "under-surroundings-editions", "under-surroundings-readers", "too-few-neighbours", "needs-a-guide", "no-class", "not-this-kind", "another-kind", "no-kind-yet", "not-built", "not-a-place-to-visit", "no-coordinate", "off-earth", "inside-a-venue", "held-by", "part-of-a-whole", "folded-into", "container-unread", "typed-not-this-kind", "type-not-place", "placed-at-no-venue", "ambiguous-venue", "painting-share", "another-purpose", "nothing-to-judge", "site-not-venue", "kill-list", "not-a-museum-class", "works-unseen", "editorial", "no-row", "natural-history", "not-archaeology-museum", "antiquities-department", "below-line", "held-part", "in-use-today", "living-place", "no-ruin", "retreat-center", "tower-not-worship", "street-art-kind", "street-art-unmarked", "held-work", "named-by-category", "osm-site", "not-in-run", "curator", "no-longer-listed", "nothing-to-see"],
     crowding_pin: ["list", "shadow"],
+    curated_fields: ["admission", "type", "wikidata_items", "heritage.criteria", "heritage.area", "heritage.danger"],
     curation_state: ["pending", "auto", "verified"],
     part_role: ["part", "copy", "section"],
     reported_location_rough: ["whole-minute", "shared"],
@@ -2884,6 +2906,7 @@ export const CHECK_VALUES = {
     visitor_finds_signal: ["other_kind", "own_article", "picture", "mapped_object", "traveller"],
   },
   treasures: {
+    curated_fields: ["name", "artists", "year", "image_url"],
     curation_state: ["pending", "auto", "verified"],
     iconic_by: ["editions", "readership"],
   },

@@ -1,7 +1,11 @@
 -- The curation gate (#2650, ADR-0225, ADR-0227): who answered what, and when. The curation log
 -- (experience_curation_log, created in 01-schema.sql with its act vocabulary) is carried whole and
 -- altered in place, never recreated (ADR-0225 decision 16): what an act was about and how it came
--- about are typed columns a reader filters by, and details keeps only what the act prints.
+-- about are typed columns a reader filters by, and details keeps only what the act prints. A
+-- curator's claims on a row are a list of words from a closed list; what a run proposed is one row
+-- per run and object with one row per field, each with what it was read from; a curator's answer
+-- to a held field is keyed by the record or the work it is about. The changeset and the answers are
+-- created empty and filled by the runs and the curators (docs/tech/model-transition.md rule 3).
 
 -- What an act was about and how it came about. record_id is the membership (a place's record in a
 -- kind) the act answered, kept while the record lives; kind_id is that kind, kept after a merge or
@@ -70,3 +74,274 @@ CREATE INDEX IF NOT EXISTS idx_curation_log_record ON experience_curation_log (r
     WHERE record_id IS NOT NULL;
 -- What one batch call did, read back as one act.
 CREATE INDEX IF NOT EXISTS idx_curation_log_batch ON experience_curation_log (batch_id) WHERE batch_id IS NOT NULL;
+
+-- A curator's claims (ADR-0225 decision 7): the fields of the row whose stored value every run keeps,
+-- each a word of the table's closed list (CLAIM_FIELDS of @tyr/shared/placeFields, held to these
+-- lists by a type in the backend). The Colosseum's curator-placed point is 'location' on its row; a
+-- confirmed refusal is 'admission' on its membership. A claim on metadata names its key, never the
+-- bare column (ADR-0077 decision 3). Read through backend/src/db/claims.ts. The column is declared at
+-- each table in 01-schema.sql.
+ALTER TABLE experiences DROP CONSTRAINT IF EXISTS experiences_curated_fields_check;
+ALTER TABLE experiences ADD CONSTRAINT experiences_curated_fields_check CHECK (curated_fields <@ ARRAY[
+    'name', 'name_local', 'subtitle', 'description', 'tags', 'location', 'boundary', 'path',
+    'country_codes', 'country_names', 'image_url',
+    'metadata.website', 'metadata.wikipediaUrl', 'metadata.imageCredit', 'metadata.descriptionAdaptedFrom',
+    'metadata.unescoUrl',
+    'subjects.commemorates', 'subjects.depicts']::varchar[]);
+ALTER TABLE source_records DROP CONSTRAINT IF EXISTS source_records_curated_fields_check;
+ALTER TABLE source_records ADD CONSTRAINT source_records_curated_fields_check CHECK (curated_fields <@ ARRAY[
+    'admission', 'type', 'wikidata_items', 'heritage.criteria', 'heritage.area', 'heritage.danger']::varchar[]);
+ALTER TABLE experience_locations DROP CONSTRAINT IF EXISTS experience_locations_curated_fields_check;
+ALTER TABLE experience_locations ADD CONSTRAINT experience_locations_curated_fields_check CHECK (curated_fields <@ ARRAY[
+    'name', 'location']::varchar[]);
+ALTER TABLE treasures DROP CONSTRAINT IF EXISTS treasures_curated_fields_check;
+ALTER TABLE treasures ADD CONSTRAINT treasures_curated_fields_check CHECK (curated_fields <@ ARRAY[
+    'name', 'artists', 'year', 'image_url']::varchar[]);
+
+-- What one run did to one object (ADR-0020, ADR-0026): a place created, changed, held, gone,
+-- returned, failed or filtered out, written once and never rewritten. A run that left a place as it
+-- stood writes no row, or every UNESCO run would write a row per site. The row names the membership
+-- the run read the object as (record_id, ADR-0225 decision 3), where it has one: a filtered
+-- candidate the kind never took in has none. What the object holds that moved (its points, a
+-- museum's works) is in contents, keyed by kind (ADR-0026 decision 4); each changed part's fields
+-- carry their own flags and, on a held or claimed field, the run it was first proposed in
+-- (firstAsked, stamp_first_asked()). Writer: services/sync/changeRecorder.ts, which also moves a
+-- place's rows to the place a merge folds it into. Reader: controllers/experience/reviewQueueController.ts.
+CREATE TABLE IF NOT EXISTS experience_sync_changes (
+    id bigserial CONSTRAINT experience_sync_changes_pkey PRIMARY KEY,
+    sync_log_id integer NOT NULL
+        CONSTRAINT experience_sync_changes_sync_log_id_fkey REFERENCES experience_sync_logs(id) ON DELETE CASCADE,
+    experience_id integer CONSTRAINT experience_sync_changes_experience_id_fkey REFERENCES experiences(id) ON DELETE SET NULL,
+    record_id integer CONSTRAINT experience_sync_changes_record_id_fkey REFERENCES source_records(id) ON DELETE SET NULL,
+    external_id varchar(255) NOT NULL,
+    -- The name at the time of the run, so the record stays readable once the row is renamed or gone.
+    name_snapshot varchar(500),
+    change_type varchar(20) NOT NULL CONSTRAINT experience_sync_changes_change_type_check
+        CHECK (change_type IN ('created', 'updated', 'conflict', 'held', 'contents', 'missing', 'returned', 'failed', 'filtered')),
+    contents jsonb CONSTRAINT experience_sync_changes_contents_check CHECK (jsonb_typeof(contents) = 'object'),
+    significance varchar(10) CONSTRAINT experience_sync_changes_significance_check CHECK (significance IN ('major', 'minor')),
+    error text,
+    created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_sync_changes_log ON experience_sync_changes (sync_log_id, change_type);
+CREATE INDEX IF NOT EXISTS idx_sync_changes_exp ON experience_sync_changes (experience_id, sync_log_id);
+CREATE INDEX IF NOT EXISTS idx_sync_changes_record ON experience_sync_changes (record_id) WHERE record_id IS NOT NULL;
+
+-- One field a run proposed for the object itself: what it found, what the source offered, and why
+-- it was not written where it was not. curated_conflict: a curator had claimed the field, so the
+-- stored value won on purpose (answered by accepting the source); held: the source's gate kept it out
+-- of a place a reader sees (answered by publishing). Neither on a field the run wrote; passed_as says
+-- why a field written on a held place was asked of no one (GATE_PASSES, services/sync/changeSet.ts,
+-- #1353). old is NULL where the place held no value, new where the source dropped one; a value is
+-- compared by equality, never filtered into. evidence is what the run read the value from, printed on
+-- the curator's card: the door, the item, dataset row or object, the statement, and the day it was
+-- read (FieldEvidence, services/sync/fieldEvidence.ts): Aqua Virgo's proposed point is Wikidata
+-- Q600139's coordinate (P625). Writer: services/sync/changeRecorder.ts, with its change row.
+CREATE TABLE IF NOT EXISTS experience_sync_change_fields (
+    change_id bigint NOT NULL
+        CONSTRAINT experience_sync_change_fields_change_id_fkey REFERENCES experience_sync_changes(id) ON DELETE CASCADE,
+    field varchar(40) NOT NULL,
+    old jsonb,
+    new jsonb,
+    significance varchar(5) NOT NULL CONSTRAINT experience_sync_change_fields_significance_check
+        CHECK (significance IN ('major', 'minor')),
+    curated_conflict boolean NOT NULL DEFAULT false,
+    held boolean NOT NULL DEFAULT false,
+    passed_as varchar(24) CONSTRAINT experience_sync_change_fields_passed_as_check CHECK (passed_as IN (
+        'qualifier', 'same-file-credit', 'remeasured', 'own-item', 'first-subtitle', 'type-outside-vocabulary',
+        'type-within-vocabulary', 'unseen', 'typography', 'short-move', 'first-date')),
+    -- The run a held or claimed value was first proposed in, the date its card carries (ADR-0174):
+    -- stamped on insert by stamp_field_first_asked() and written by nothing else.
+    first_asked_sync_log_id integer
+        CONSTRAINT experience_sync_change_fields_first_asked_fkey REFERENCES experience_sync_logs(id) ON DELETE SET NULL,
+    evidence jsonb CONSTRAINT experience_sync_change_fields_evidence_check CHECK (jsonb_typeof(evidence) = 'object'),
+    CONSTRAINT experience_sync_change_fields_pkey PRIMARY KEY (change_id, field),
+    -- The two refusals are answered by different endpoints, so one field never carries both.
+    CONSTRAINT experience_sync_change_fields_one_refusal CHECK (NOT (curated_conflict AND held)),
+    CONSTRAINT experience_sync_change_fields_passed_written CHECK (passed_as IS NULL OR NOT (curated_conflict OR held))
+);
+-- The fields a curator is asked about, read by the queue and the panel's counts.
+CREATE INDEX IF NOT EXISTS idx_sync_change_fields_asked ON experience_sync_change_fields (change_id)
+    WHERE held OR curated_conflict;
+
+-- Class (b): the run a held or claimed field's value was first proposed in, which every card dates
+-- its question by (ADR-0174, #2229): the value the source's previous live run for the place proposed
+-- the same, under the same refusal, keeps that run's first run; any other value starts at this run.
+-- A run that wrote no row for the place in between leaves the value standing, and a preview is no run.
+-- Where that run wrote more than one row for the place, its newest is read, as every reader reads it.
+CREATE OR REPLACE FUNCTION stamp_field_first_asked() RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE
+  run integer;
+  place integer;
+  source integer;
+  run_mode varchar;
+  prev_change bigint;
+  prev_run integer;
+BEGIN
+  SELECT c.sync_log_id, c.experience_id, l.source_id, l.mode INTO run, place, source, run_mode
+    FROM experience_sync_changes c JOIN experience_sync_logs l ON l.id = c.sync_log_id
+   WHERE c.id = NEW.change_id;
+  NEW.first_asked_sync_log_id := run;
+  IF place IS NULL OR run_mode <> 'live' THEN
+    RETURN NEW;
+  END IF;
+  SELECT p.id, p.sync_log_id INTO prev_change, prev_run
+    FROM experience_sync_changes p JOIN experience_sync_logs pl ON pl.id = p.sync_log_id
+   WHERE p.experience_id = place AND pl.source_id = source AND pl.mode = 'live' AND p.sync_log_id < run
+   ORDER BY p.sync_log_id DESC, p.id DESC
+   LIMIT 1;
+  NEW.first_asked_sync_log_id := COALESCE(
+    (SELECT COALESCE(f.first_asked_sync_log_id, prev_run)
+       FROM experience_sync_change_fields f
+      WHERE f.change_id = prev_change AND f.field = NEW.field
+        AND f.held = NEW.held AND f.curated_conflict = NEW.curated_conflict
+        AND f.new IS NOT DISTINCT FROM NEW.new),
+    run);
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_stamp_field_first_asked ON experience_sync_change_fields;
+CREATE TRIGGER trg_stamp_field_first_asked
+  BEFORE INSERT ON experience_sync_change_fields
+  FOR EACH ROW WHEN (NEW.held OR NEW.curated_conflict) EXECUTE FUNCTION stamp_field_first_asked();
+
+-- Class (b): the held or claimed fields of an object's parts, the values stamp_first_asked() dates and
+-- the card's date is read from: one row per field and refusal, keyed by the part's kind and the
+-- reference its source knows it by (the item itself where it has none), so a renamed part keeps its
+-- date. Aqua Virgo has no parts; a serial site's component renamed by UNESCO keeps its question's day.
+CREATE OR REPLACE FUNCTION part_proposals(contents jsonb)
+RETURNS TABLE (key text, flag text, value jsonb, first_asked integer)
+LANGUAGE sql IMMUTABLE AS $$
+  SELECT k.key || ':' || COALESCE(c->'item'->>'ref', (c->'item')::text) || ':' || (fl->>'field'),
+         CASE WHEN (fl->>'held')::boolean THEN 'held' ELSE 'curatedConflict' END,
+         COALESCE(fl->'new', 'null'::jsonb), (fl->>'firstAsked')::integer
+    FROM jsonb_each(CASE WHEN jsonb_typeof(contents) = 'object' THEN contents ELSE '{}'::jsonb END) k
+   CROSS JOIN LATERAL jsonb_array_elements(CASE WHEN jsonb_typeof(k.value->'changed') = 'array'
+                                                THEN k.value->'changed' ELSE '[]'::jsonb END) c
+   CROSS JOIN LATERAL jsonb_array_elements(CASE WHEN jsonb_typeof(c->'fields') = 'array'
+                                                THEN c->'fields' ELSE '[]'::jsonb END) fl
+   WHERE (fl->>'held')::boolean OR (fl->>'curatedConflict')::boolean
+$$;
+
+-- Class (b): one part's fields with the run each held or claimed one was first proposed in written
+-- into it (firstAsked), from firsts (part_proposals' key and flag to a run), else this run.
+CREATE OR REPLACE FUNCTION stamp_part_fields(kind text, item jsonb, fields jsonb, firsts jsonb, run integer)
+RETURNS jsonb
+LANGUAGE sql IMMUTABLE AS $$
+  SELECT COALESCE(jsonb_agg(
+           CASE WHEN (fl->>'held')::boolean OR (fl->>'curatedConflict')::boolean
+                THEN fl || jsonb_build_object('firstAsked', COALESCE(
+                       firsts->>(kind || ':' || COALESCE(item->>'ref', item::text) || ':' || (fl->>'field') || ':'
+                                 || CASE WHEN (fl->>'held')::boolean THEN 'held' ELSE 'curatedConflict' END),
+                       run::text)::integer)
+                ELSE fl END ORDER BY o), '[]'::jsonb)
+    FROM jsonb_array_elements(fields) WITH ORDINALITY AS x(fl, o)
+$$;
+
+-- Class (b): an object's contents with every changed part's fields stamped (stamp_part_fields).
+CREATE OR REPLACE FUNCTION stamp_parts(contents jsonb, firsts jsonb, run integer)
+RETURNS jsonb
+LANGUAGE sql IMMUTABLE AS $$
+  SELECT jsonb_object_agg(k.key, CASE WHEN jsonb_typeof(k.value->'changed') <> 'array' THEN k.value
+    ELSE jsonb_set(k.value, '{changed}', (
+      SELECT COALESCE(jsonb_agg(CASE WHEN jsonb_typeof(c->'fields') = 'array'
+                                     THEN jsonb_set(c, '{fields}', stamp_part_fields(k.key, c->'item', c->'fields', firsts, run))
+                                     ELSE c END ORDER BY o), '[]'::jsonb)
+        FROM jsonb_array_elements(k.value->'changed') WITH ORDINALITY AS y(c, o))) END)
+    FROM jsonb_each(contents) k
+$$;
+
+-- Class (b): the run each held or claimed field of an object's parts was first proposed in, by the
+-- rule stamp_field_first_asked() keeps for the object's own fields, written into the part's entry.
+CREATE OR REPLACE FUNCTION stamp_first_asked() RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE
+  source integer;
+  run_mode varchar;
+  prev_contents jsonb;
+  prev_run integer;
+  firsts jsonb;
+BEGIN
+  -- Most rows of a changeset hold no part's question: no lookup.
+  IF NOT EXISTS (SELECT 1 FROM part_proposals(NEW.contents)) THEN
+    RETURN NEW;
+  END IF;
+  SELECT l.source_id, l.mode INTO source, run_mode FROM experience_sync_logs l WHERE l.id = NEW.sync_log_id;
+  IF NEW.experience_id IS NOT NULL AND run_mode = 'live' THEN
+    SELECT p.contents, p.sync_log_id INTO prev_contents, prev_run
+      FROM experience_sync_changes p JOIN experience_sync_logs pl ON pl.id = p.sync_log_id
+     WHERE p.experience_id = NEW.experience_id AND pl.source_id = source AND pl.mode = 'live'
+       AND p.sync_log_id < NEW.sync_log_id
+     ORDER BY p.sync_log_id DESC, p.id DESC
+     LIMIT 1;
+  END IF;
+  SELECT jsonb_object_agg(e.key || ':' || e.flag, COALESCE(p.first_asked, prev_run)) INTO firsts
+    FROM part_proposals(NEW.contents) e
+    JOIN part_proposals(prev_contents) p ON p.key = e.key AND p.flag = e.flag AND p.value = e.value;
+  NEW.contents := stamp_parts(NEW.contents, COALESCE(firsts, '{}'::jsonb), NEW.sync_log_id);
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_stamp_first_asked ON experience_sync_changes;
+CREATE TRIGGER trg_stamp_first_asked
+  BEFORE INSERT ON experience_sync_changes
+  FOR EACH ROW EXECUTE FUNCTION stamp_first_asked();
+
+-- A curator's no to a source's change of a field they claimed, by the value refused: the queue stops
+-- asking while the source proposes the same value, and asks again the day it proposes another
+-- (Aksum's description arrived three times in two days before this). One row per place and field,
+-- the standing answer, replaced rather than appended; the history is the curation log's. Deleted when
+-- the claim is released by accepting the source. Writer: controllers/experience/conflictDecisions.ts,
+-- under the place's lock.
+CREATE TABLE IF NOT EXISTS experience_conflict_decisions (
+    id serial CONSTRAINT experience_conflict_decisions_pkey PRIMARY KEY,
+    experience_id integer NOT NULL
+        CONSTRAINT experience_conflict_decisions_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
+    field varchar(40) NOT NULL,
+    declined jsonb NOT NULL,
+    decided_by integer CONSTRAINT experience_conflict_decisions_decided_by_fkey REFERENCES users(id) ON DELETE SET NULL,
+    decided_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT experience_conflict_decisions_experience_id_field_key UNIQUE (experience_id, field)
+);
+
+-- A curator's answer to one held field (ADR-0038), by the value answered: published (a curator's
+-- click wrote it) or refused (not this, and nothing was written). The readers suppress a field only
+-- while the proposal is equal to the value answered, so a source that changes its mind asks again.
+-- Keyed by what the field is of (ADR-0225 decision 3, narrowing ADR-0038 decision 3): the place's own
+-- field by neither, a serial site's part by its record in the site (record_id, ADR-0213 decision 4),
+-- so a line UNESCO renumbers or renames keeps its answer, a museum's work by the work
+-- (treasure_id), and any other place's point by the point (location_id): Maman's casts in Bilbao,
+-- Tokyo and London share the item Q180887 as their reference, and a curator's no to the name one
+-- of them was proposed settles that cast alone. The point is the one the card opens and publishing
+-- writes (recordedLocationSql). An answer about a fact of the place or a work is about the value,
+-- whichever kind's run proposed it (#1599): a no to the Apollo's year AD 120 answers Archaeology's AD
+-- 120 too. The type within a kind is the membership's (ADR-0125), so its answer names the proposing
+-- source (source_id, set on the type alone): Manneken Pis's type answered for Public art answers no
+-- Monuments & memorials run. NULLS NOT DISTINCT makes the place's own field one row. Writer:
+-- controllers/experience/heldDecisions.ts, under the place's lock.
+CREATE TABLE IF NOT EXISTS experience_held_decisions (
+    id serial CONSTRAINT experience_held_decisions_pkey PRIMARY KEY,
+    experience_id integer NOT NULL
+        CONSTRAINT experience_held_decisions_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
+    record_id integer CONSTRAINT experience_held_decisions_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
+    treasure_id integer CONSTRAINT experience_held_decisions_treasure_id_fkey REFERENCES treasures(id) ON DELETE CASCADE,
+    location_id integer
+        CONSTRAINT experience_held_decisions_location_id_fkey REFERENCES experience_locations(id) ON DELETE CASCADE,
+    field varchar(40) NOT NULL,
+    answer varchar(10) NOT NULL CONSTRAINT experience_held_decisions_answer_check CHECK (answer IN ('published', 'refused')),
+    -- Read off the locked proposal, never off the request.
+    value jsonb NOT NULL,
+    source_id integer
+        CONSTRAINT experience_held_decisions_source_id_fkey REFERENCES experience_sources(id) ON DELETE CASCADE,
+    decided_by integer CONSTRAINT experience_held_decisions_decided_by_fkey REFERENCES users(id) ON DELETE SET NULL,
+    decided_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT experience_held_decisions_one_object CHECK (num_nonnulls(record_id, treasure_id, location_id) <= 1),
+    -- The kind's fields (KIND_FIELDS in heldDecisions.ts) and nothing else name their source.
+    CONSTRAINT experience_held_decisions_kind_source CHECK (
+        (source_id IS NOT NULL) = (field = 'type' AND num_nonnulls(record_id, treasure_id, location_id) = 0)),
+    CONSTRAINT experience_held_decisions_key
+        UNIQUE NULLS NOT DISTINCT (experience_id, record_id, treasure_id, location_id, field, source_id)
+);

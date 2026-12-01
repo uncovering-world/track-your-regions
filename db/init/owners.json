@@ -100,6 +100,18 @@
    "table": "record_heritage_inscriptions",
    "function": "inscription_area_marks_pairing",
    "kind": "mark"
+  },
+  {
+   "trigger": "trg_stamp_first_asked",
+   "table": "experience_sync_changes",
+   "function": "stamp_first_asked",
+   "kind": "local derivation"
+  },
+  {
+   "trigger": "trg_stamp_field_first_asked",
+   "table": "experience_sync_change_fields",
+   "function": "stamp_field_first_asked",
+   "kind": "local derivation"
   }
  ],
  "entry_points": [
@@ -183,6 +195,27 @@
    "writer": "db/seasonWriter.ts",
    "reader": "controllers/experience/closureMarks.ts",
    "when": "a curator's yes to a proposed season, and a curator's correction or removal, under the place's lock"
+  },
+  {
+   "table": "experience_sync_changes",
+   "writer": "services/sync/changeRecorder.ts",
+   "reader": "controllers/experience/reviewQueueController.ts",
+   "when": "a run's record of what it did to one object, written once at the end of its pass; a merge moves a place's rows with the place"
+  },
+  {
+   "table": "experience_sync_change_fields",
+   "writer": "services/sync/changeRecorder.ts",
+   "when": "with its change row: each field the run proposed for the object, with why it was not written and what it was read from"
+  },
+  {
+   "table": "experience_conflict_decisions",
+   "writer": "controllers/experience/conflictDecisions.ts",
+   "when": "a curator's no to a source's change of a claimed field, under the place's lock"
+  },
+  {
+   "table": "experience_held_decisions",
+   "writer": "controllers/experience/heldDecisions.ts",
+   "when": "a curator's answer to one held field, under the place's lock; a merge moves a place's answers with the place"
   }
  ],
  "column_writers": [
@@ -202,6 +235,14 @@
    ],
    "writer": "listing_derives_membership",
    "why": "whether a membership, or a part's record in its whole, is listed today is derived from its listing periods (ADR-0217 decision 4); membership_listing_is_derived refuses any other value"
+  },
+  {
+   "table": "experience_sync_change_fields",
+   "columns": [
+    "first_asked_sync_log_id"
+   ],
+   "writer": "stamp_field_first_asked",
+   "why": "the run a held or claimed value was first proposed in is derived from the source's previous live run for the place (ADR-0174), so no writer can date a question differently"
   }
  ]
 }

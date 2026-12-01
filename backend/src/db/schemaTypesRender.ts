@@ -158,8 +158,12 @@ export function columnWidth(column: CatalogColumn): number | undefined {
  * Postgres restates `col IN ('a', 'b')` as
  * `(col)::text = ANY ((ARRAY['a'::character varying, 'b'::character varying])::text[])`
  * on a VARCHAR column and as `col = ANY (ARRAY['a'::text, 'b'::text])` on a
- * TEXT one. Recognised: exactly one such list, on its own or behind
- * `col IS NULL OR` for the same column. A range (`rating >= 1 AND rating <= 5`),
+ * TEXT one, and a list of words a column of an array type is held to,
+ * `col <@ ARRAY['a', 'b']::varchar[]`, as
+ * `(col <@ (ARRAY['a'::character varying, 'b'::character varying])::character varying[])`:
+ * each element is one of the values (a curator's claims, #2650). Recognised:
+ * exactly one such list, on its own or behind `col IS NULL OR` for the same
+ * column. A range (`rating >= 1 AND rating <= 5`),
  * a presence rule (`not_available OR geom IS NOT NULL`) and a constraint over
  * several columns (`valid_scope`) say nothing a TypeScript union could carry
  * and are passed over — not an error, since every such constraint is a
@@ -172,13 +176,14 @@ export function columnWidth(column: CatalogColumn): number | undefined {
 export function parseValueList(check: CatalogCheck): ValueList | null {
   const body = check.definition.replace(/^CHECK \(/, '').replace(/\)$/, '');
   const anyAt = body.indexOf(' = ANY (');
-  const arrayAt = body.indexOf('ARRAY[', anyAt);
+  const opAt = anyAt === -1 ? body.indexOf(' <@ ') : anyAt;
+  const arrayAt = body.indexOf('ARRAY[', opAt);
   const arrayEnd = body.indexOf(']', arrayAt);
-  if (anyAt === -1 || arrayAt === -1 || arrayEnd === -1) return null;
+  if (opAt === -1 || arrayAt === -1 || arrayEnd === -1) return null;
 
-  // The column is the word just before `= ANY`, once its casts and
+  // The column is the word just before the operator, once its casts and
   // parentheses are peeled: `(change_type)::text` or plain `signoff_status`.
-  const left = body.slice(0, anyAt).replace(/::text$/, '').replace(/\)$/, '');
+  const left = body.slice(0, opAt).replace(/::text$/, '').replace(/\)$/, '');
   const column = left.slice(Math.max(left.lastIndexOf('('), left.lastIndexOf(' ')) + 1);
   if (!IDENTIFIER.test(column)) return null;
 
@@ -191,9 +196,9 @@ export function parseValueList(check: CatalogCheck): ValueList | null {
   // constraint that says more than a list, or one whose guard is on another
   // column, and neither is a vocabulary.
   const remainder = (body.slice(0, arrayAt) + body.slice(arrayEnd + 1))
-    .replace(/::text\[\]/g, '')
+    .replace(/::(?:text|character varying)\[\]/g, '')
     .replace(/::text/g, '')
-    .replace(/= ANY/g, '')
+    .replace(/= ANY|<@/g, '')
     .replace(/[\s()]/g, '');
   if (remainder !== column && remainder !== `${column}ISNULLOR${column}`) return null;
   return { table: check.table, column, values };

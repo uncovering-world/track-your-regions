@@ -42,6 +42,8 @@ import { ADMISSION_CODES, type AdmissionCode } from '@tyr/shared/admission';
 import {
   DATE_SPANS, PERIOD_SAYS, PLACE_ENDINGS, type DateSpan, type PeriodSays, type PlaceEnding,
 } from '@tyr/shared/lifetime';
+import { CLAIM_FIELDS, type ClaimField, type ClaimTable } from '@tyr/shared/placeFields';
+import { GATE_PASSES, type GatePass } from '../services/sync/changeSet.js';
 import {
   COMMEMORATION_STEPS, CURATOR_COMMEMORATION, SUBJECT_LINES, SUBJECT_READ_FROM, WARS_NARROWED_BY_EVENT, WARS_NARROWED_BY_LEAD,
   WARS_NARROWED_TO_PERSON, type CommemorationVia, type SubjectLine, type SubjectReadFrom,
@@ -159,5 +161,22 @@ describe('the subject vocabularies both sides import (#2650)', () => {
       ...COMMEMORATION_STEPS, WARS_NARROWED_BY_EVENT, WARS_NARROWED_BY_LEAD, WARS_NARROWED_TO_PERSON, CURATOR_COMMEMORATION,
     ]).toEqual([...CHECK_VALUES.experience_subject_lines.via]);
     expect([...SUBJECT_READ_FROM]).toEqual([...CHECK_VALUES.experience_subjects.read_from]);
+  });
+});
+
+describe('the claims and the gate passes the schema holds (#2650)', () => {
+  it("name exactly the words each table's curated_fields may hold", () => {
+    for (const table of Object.keys(CLAIM_FIELDS) as ClaimTable[]) {
+      expect([...CLAIM_FIELDS[table]]).toEqual([...CHECK_VALUES[table].curated_fields]);
+    }
+    expectTypeOf<ClaimField<'experiences'>>().toEqualTypeOf<CheckValue<'experiences', 'curated_fields'>>();
+    expectTypeOf<ClaimField<'source_records'>>().toEqualTypeOf<CheckValue<'source_records', 'curated_fields'>>();
+    expectTypeOf<ClaimField<'experience_locations'>>().toEqualTypeOf<CheckValue<'experience_locations', 'curated_fields'>>();
+    expectTypeOf<ClaimField<'treasures'>>().toEqualTypeOf<CheckValue<'treasures', 'curated_fields'>>();
+  });
+
+  it('name exactly why a field written on a held place was asked of no one', () => {
+    expectTypeOf<GatePass>().toEqualTypeOf<CheckValue<'experience_sync_change_fields', 'passed_as'>>();
+    expect([...GATE_PASSES]).toEqual([...CHECK_VALUES.experience_sync_change_fields.passed_as]);
   });
 });

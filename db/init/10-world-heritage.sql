@@ -123,7 +123,7 @@ BEGIN
   IF EXISTS (SELECT 1 FROM record_danger_periods d
               WHERE d.record_id = NEW.record_id AND d.ordinal = NEW.ordinal AND d.source_id = 11)
      AND NOT EXISTS (SELECT 1 FROM source_records s
-                      WHERE s.id = NEW.record_id AND s.curated_fields ? 'heritage.danger') THEN
+                      WHERE s.id = NEW.record_id AND 'heritage.danger' = ANY(s.curated_fields)) THEN
     RAISE EXCEPTION 'a curator''s danger stay on record % needs the record''s claim on ''heritage.danger'' (curated_fields)', NEW.record_id
       USING ERRCODE = 'check_violation';
   END IF;

@@ -132,6 +132,37 @@ export const PLACE_FIELDS: Readonly<Record<string, PlaceField>> = {
   'metadata.creators': kind('unseen'),
 };
 
+/**
+ * The fields a curator can claim, per table that holds a claim (`curated_fields`,
+ * ADR-0225 decision 7): a claimed field keeps the curator's value, and every
+ * run keeps it. A column by its name, a metadata key as `metadata.<key>` (never
+ * the bare column, ADR-0077 decision 3), a World Heritage fact as
+ * `heritage.<fact>`. The schema's CHECK on each table is the same list
+ * (`db/init/02-gate.sql`), held to this one by a type in the backend.
+ */
+export const CLAIM_FIELDS = {
+  experiences: [
+    'name', 'name_local', 'subtitle', 'description', 'tags', 'location', 'boundary', 'path',
+    'country_codes', 'country_names', 'image_url',
+    'metadata.website', 'metadata.wikipediaUrl', 'metadata.imageCredit', 'metadata.descriptionAdaptedFrom',
+    'metadata.unescoUrl',
+    // Whom the place commemorates and what it depicts, as its subject lines
+    // hold them (#2650's dedication slice).
+    'subjects.commemorates', 'subjects.depicts',
+  ],
+  // A membership's: its admission, its type within the kind, a part's
+  // confirmed Wikidata items (ADR-0200), and what the List says of a World
+  // Heritage Site (#2648).
+  source_records: [
+    'admission', 'type', 'wikidata_items', 'heritage.criteria', 'heritage.area', 'heritage.danger',
+  ],
+  experience_locations: ['name', 'location'],
+  treasures: ['name', 'artists', 'year', 'image_url'],
+} as const;
+
+export type ClaimTable = keyof typeof CLAIM_FIELDS;
+export type ClaimField<T extends ClaimTable> = (typeof CLAIM_FIELDS)[T][number];
+
 /** The local names' prefix: `nameLocal.ko` is marked as `nameLocal`. */
 const NAME_LOCAL_PREFIX = 'nameLocal.';
 
