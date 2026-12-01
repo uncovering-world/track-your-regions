@@ -10012,78 +10012,6 @@ export interface ReviewArticleLeads {
 }
 
 /**
- * The place of the same kind and type a curator kept most recently, readers offered it; null where none is.
- */
-export type KindNeighboursKept = {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  placeId: number;
-  name: string;
-  /** @nullable */
-  imageUrl: string | null;
-  imageCredit: ImageCredit | null;
-} | null;
-
-/**
- * The reason the curator gave with the refusal, the curation log's (#863); null where none was given.
- */
-export type KindNeighboursRefusedAnswerReasonCode = typeof KindNeighboursRefusedAnswerReasonCode[keyof typeof KindNeighboursRefusedAnswerReasonCode] | null;
-
-
-export const KindNeighboursRefusedAnswerReasonCode = {
-  'not-this-kind': 'not-this-kind',
-  'not-worth-a-visit': 'not-worth-a-visit',
-  'not-one-place': 'not-one-place',
-  'wrong-place': 'wrong-place',
-  duplicate: 'duplicate',
-  gone: 'gone',
-  'source-text': 'source-text',
-  'missing-from-rule': 'missing-from-rule',
-  'never-gone': 'never-gone',
-  rebuilt: 'rebuilt',
-  'source-page': 'source-page',
-  'place-history': 'place-history',
-  'own-website': 'own-website',
-  'official-notice': 'official-notice',
-  reopened: 'reopened',
-  'never-closed': 'never-closed',
-  'no-longer-seasonal': 'no-longer-seasonal',
-  'never-seasonal': 'never-seasonal',
-  other: 'other',
-} as const;
-
-/**
- * The place of the same kind and type a curator turned away from the kind most recently, one the caller may be shown; null where none is.
- */
-export type KindNeighboursRefused = {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  placeId: number;
-  name: string;
-  /** @nullable */
-  imageUrl: string | null;
-  imageCredit: ImageCredit | null;
-  /** Why the place is out of the kind, as the membership records it: a curator's code, or the rule's code and figures a curator upheld, which may be about the place's fame or state rather than its kind. */
-  why: AdmissionWhy | null;
-  /** The reason the curator gave with the refusal, the curation log's (#863); null where none was given. */
-  answerReasonCode: KindNeighboursRefusedAnswerReasonCode;
-} | null;
-
-/**
- * An arrival's answered neighbours in its kind and type, one kept and one refused (#2185).
- */
-export interface KindNeighbours {
-  /** The place of the same kind and type a curator kept most recently, readers offered it; null where none is. */
-  kept: KindNeighboursKept;
-  /** The place of the same kind and type a curator turned away from the kind most recently, one the caller may be shown; null where none is. */
-  refused: KindNeighboursRefused;
-}
-
-/**
  * The place's own figures: what the rule read where its code carries them, else as last measured.
  */
 export type AdmissionFiguresPlace = {
@@ -17639,31 +17567,6 @@ export const getGetExperiencesReviewArticleLeadsUrl = (params: GetExperiencesRev
 export const getExperiencesReviewArticleLeads = async (params: GetExperiencesReviewArticleLeadsParams, options?: Parameters<typeof apiFetch>[1]): Promise<ReviewArticleLeads> => {
 
   return apiFetch<ReviewArticleLeads>(getGetExperiencesReviewArticleLeadsUrl(params),
-  {
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-export const getGetExperiencesReviewKindNeighboursByMembershipIdUrl = (membershipId: number,) => {
-
-
-
-
-  return `/api/experiences/review/kind-neighbours/${encodeURIComponent(String(membershipId))}`
-}
-
-/**
- * Requires a curator or an admin.
- * @summary One place of an arrival's kind and type a curator kept, and one a curator turned away
- */
-export const getExperiencesReviewKindNeighboursByMembershipId = async (membershipId: number, options?: Parameters<typeof apiFetch>[1]): Promise<KindNeighbours> => {
-
-  return apiFetch<KindNeighbours>(getGetExperiencesReviewKindNeighboursByMembershipIdUrl(membershipId),
   {
     ...options,
     method: 'GET'
