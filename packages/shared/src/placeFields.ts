@@ -36,7 +36,8 @@
  * Keyed by the name a run's change record gives the field: a column as
  * `computeChangeSet` names it, `metadata.<key>` for a key of the run's record,
  * which a kind's field keeps although it is stored on the membership,
- * `heritage.<fact>` for what the list says of a World Heritage Site, and
+ * `heritage.<fact>` for what the list says of a World Heritage Site,
+ * `subjects.<line>` for a monument's subject lines, and
  * `nameLocal` for every language of the local names, which are reported as
  * `nameLocal.<lang>`. A field a run writes with no entry here fails
  * `placeFields.test.ts` in the backend.
@@ -94,14 +95,13 @@ export const PLACE_FIELDS: Readonly<Record<string, PlaceField>> = {
   // Whom or what the place commemorates, the line "Commemorates: Abraham
   // Lincoln" on its card in Map mode and in Discover (#2144): the place's,
   // whichever kind's run read it, so a memorial church keeps it under Places of
-  // worship. Only Public art's and Monuments & memorials' runs write it, and
-  // every other source keeps it as the place holds it while one of theirs
-  // admits the place (`WRITTEN_BY_SOURCES`, ADR-0190).
-  'metadata.commemorates': place('shown'),
+  // worship. Only Public art's and Monuments & memorials' runs write it, as rows
+  // of its own (`@tyr/shared/commemorates`, #2650); no other run touches it.
+  'subjects.commemorates': place('shown'),
   // The people and figures a work depicts, the line "Depicts: Jesus Christ" on
   // Christ the Redeemer's card (#2404, #2436): read and kept as whom it
   // commemorates is, and never said as a dedication.
-  'metadata.depicts': place('shown'),
+  'subjects.depicts': place('shown'),
 
   // A place's periods (#2578, ADR-0217): what a run reports of them, the
   // periods in which the place stood and the end of a use, each a whole list

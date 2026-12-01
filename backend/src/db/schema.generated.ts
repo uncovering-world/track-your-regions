@@ -724,20 +724,13 @@ export interface ExperienceSubjectsRow {
   experience_id: number;
   line: string;
   ordinal: number;
-  item: string | null;
-  words: string | null;
+  item: string;
   label: string;
   article_url: string | null;
   role: string | null;
-  life_event: string | null;
   source_id: number;
   read_from: string;
   statement: string | null;
-  decided_at: Date | null;
-  decided_by: number | null;
-  refused_at: Date | null;
-  refused_by: number | null;
-  created_at: Date;
 }
 
 /** The table `experience_sync_bars`. */
@@ -2386,12 +2379,10 @@ export const COLUMN_WIDTHS = {
   experience_subjects: {
     line: 12,
     item: 16,
-    words: 250,
     label: 250,
     article_url: 1000,
     role: 60,
-    life_event: 8,
-    read_from: 14,
+    read_from: 12,
     statement: 80,
   },
   experience_sync_bars: {
@@ -2753,8 +2744,7 @@ export const CHECK_VALUES = {
     via: ["commemorates", "memorials-category", "main-subject", "named-after", "statues-category", "depicts", "lead", "war-narrowed-by-event", "war-narrowed-by-lead", "war-narrowed-to-person", "curator"],
   },
   experience_subjects: {
-    life_event: ["born", "lived", "studied", "worked", "created", "died"],
-    read_from: ["statement", "osm-tag", "lead-reading", "curator"],
+    read_from: ["statement", "category", "lead-reading", "curator"],
   },
   experience_sync_bars: {
     signal: ["editions", "readers", "guided_readers"],
