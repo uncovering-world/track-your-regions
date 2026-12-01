@@ -56,11 +56,11 @@ const MURAL = 'Q219423';
 const ROAD = 'Q34442';
 
 const work = (qid: string, label: string, sitelinks: number, imageUrl: string | null = `https://commons.wikimedia.org/wiki/Special:FilePath/${qid}.jpg`): PoolWork => ({
-  qid, label, sitelinks, imageUrl, creators: [], year: 1990, type: 'mural', typeQid: MURAL,
+  qid, label, sitelinks, imageUrl, creators: [], made: { year: 1990, month: null, day: null, span: null, circa: false }, type: 'mural', typeQid: MURAL,
 });
 const details = (w: PoolWork, classes: string[] = [MURAL]): WorkDetails => ({ work: w, classes: new Map(classes.map((c) => [c, c])) });
 const content = (qid: string, name: string, sitelinksCount: number): ProcessedContent => ({
-  externalId: qid, name, treasureType: 'mural', artists: [], year: null, imageUrl: null, sitelinksCount,
+  externalId: qid, name, treasureType: 'mural', artists: [], made: null, imageUrl: null, sitelinksCount,
 });
 const landmark = (qid: string, label: string, type: string): WikidataLandmark =>
   ({ qid, label, type, lat: 52.5, lon: 13.44 }) as unknown as WikidataLandmark;

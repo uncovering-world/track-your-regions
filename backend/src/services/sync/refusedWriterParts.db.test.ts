@@ -32,7 +32,7 @@ const WORK: ProcessedContent = {
   name: 'Christ Carrying the Cross',
   treasureType: 'painting',
   artists: ['Hieronymus Bosch'],
-  year: 1510,
+  made: { year: 1510, month: null, day: null, span: null, circa: false },
   imageUrl: null,
   sitelinksCount: 20,
 };
@@ -120,9 +120,9 @@ const works = (source: Source, work: ProcessedContent) => upsertVenueTreasures(
   { syncLogId: logs[source.id], withdrawalSkippedReason: 'a fixture of one work', sourceId: source.id }, [],
 );
 
-const year = async () => (await pool.query<{ year: number }>(
-  'SELECT year FROM treasures WHERE external_id = $1', [WORK_QID],
-)).rows[0].year;
+const year = async () => (await pool.query<{ made_year: number }>(
+  'SELECT made_year FROM treasures WHERE external_id = $1', [WORK_QID],
+)).rows[0].made_year;
 
 beforeEach(async () => {
   await clear();
@@ -169,7 +169,7 @@ describe("a work's change on a refused membership (#2393)", () => {
     // The museum as the dev catalogue holds it: Art Museums alone, refused.
     await ghent([[sources.artMuseums, 'refused']]);
 
-    const outcome = await works(sources.artMuseums, { ...WORK, year: 1515 });
+    const outcome = await works(sources.artMuseums, { ...WORK, made: { year: 1515, month: null, day: null, span: null, circa: false } });
 
     expect(asked(outcome)).toEqual([]);
     expect(await year()).toBe(1510);
@@ -180,9 +180,9 @@ describe("a work's change on a refused membership (#2393)", () => {
     const { artMuseums, archaeology } = sources;
     await ghent([[artMuseums, 'refused'], [archaeology, 'admitted']]);
 
-    const outcome = await works(artMuseums, { ...WORK, year: 1515 });
+    const outcome = await works(artMuseums, { ...WORK, made: { year: 1515, month: null, day: null, span: null, circa: false } });
 
-    expect(asked(outcome)).toEqual(['year']);
+    expect(asked(outcome)).toEqual(['made']);
     expect(await year()).toBe(1510);
     expect(await pointers(GHENT)).toEqual({ [artMuseums.id]: logs[artMuseums.id], [archaeology.id]: null });
   });

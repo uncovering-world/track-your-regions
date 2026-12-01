@@ -23,7 +23,8 @@ import { WEBSITE_OUTCOMES, WEBSITE_REASONS } from '../../services/websiteCheck/c
 import { PICTURE_CLASSES } from '../../services/pictureClass/classifyPicture.js';
 import { placementTogether } from '../placementTogether.js';
 import { AdmissionWhy } from './admission.js';
-import { ImageCredit, LinkedPlace } from './experiences.js';
+import { ImageCredit, LinkedPlace, MadeDate } from './experiences.js';
+import { CLAIM_FIELDS } from '@tyr/shared/placeFields';
 
 export const ContentKind = z.enum(CONTENT_KINDS)
   .describe("Which of an object's contents a part is: one of its points (`locations`) or one of its works (`treasures`).");
@@ -390,7 +391,7 @@ export type LocationEditResult = z.infer<typeof LocationEditResult>;
 export const WorkEditResult = z.strictObject({
   success: z.literal(true),
   treasureId: z.number().int(),
-  claimed: z.array(z.enum(['name', 'artists', 'year', 'image_url']))
+  claimed: z.array(z.enum(CLAIM_FIELDS.treasures))
     .describe('The columns this edit took ownership of, which a later run no longer touches.'),
   imageCredit: ImageCredit.nullable().optional().describe(
     'Who is named under the new picture. Present only where the picture changed, and null where Commons named nobody'
@@ -403,7 +404,7 @@ export const FindSiteLink = z.strictObject({
   treasure_id: z.number().int(),
   name: z.string(),
   treasure_type: z.string(),
-  year: z.number().int().nullable(),
+  made: MadeDate.nullable(),
   state: z.enum(['proposed', 'confirmed'])
     .describe('Proposed by a run and not answered yet, or confirmed by a curator; a refused pair is not listed.'),
   origin: z.enum(['coordinate', 'curator']).describe("Proposed from the find's own coordinate, or made by a curator."),
@@ -420,7 +421,7 @@ export const FindSiteLinks = z.strictObject({
 export type FindSiteLinks = z.infer<typeof FindSiteLinks>;
 
 export const FindSiteCandidate = FindSiteLink.pick({
-  treasure_id: true, name: true, treasure_type: true, year: true, shown_at: true,
+  treasure_id: true, name: true, treasure_type: true, made: true, shown_at: true,
 }).describe('A find a curator may link to the site by hand (#2242).');
 
 export const FindSiteCandidates = z.strictObject({

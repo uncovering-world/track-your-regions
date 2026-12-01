@@ -23259,12 +23259,10 @@
               }
             ]
           },
-          "year": {
+          "made": {
             "anyOf": [
               {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
+                "$ref": "#/components/schemas/MadeDate"
               },
               {
                 "type": "null"
@@ -23282,7 +23280,7 @@
           "artists",
           "artistsCurated",
           "imageUrl",
-          "year",
+          "made",
           "externalId"
         ],
         "additionalProperties": false,
@@ -27680,12 +27678,47 @@
               "type": "string"
             }
           },
-          "year": {
+          "made": {
             "anyOf": [
               {
-                "type": "integer",
-                "minimum": -200000,
-                "maximum": 2200
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "month": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 12
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "day": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 31
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day"
+                ],
+                "additionalProperties": false
               },
               {
                 "type": "null"
@@ -29528,12 +29561,10 @@
             ],
             "description": "Those museums, named, for a caller who may correct the work. Null for a reader."
           },
-          "year": {
+          "made": {
             "anyOf": [
               {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
+                "$ref": "#/components/schemas/MadeDate"
               },
               {
                 "type": "null"
@@ -29641,7 +29672,7 @@
           "curated_fields",
           "venue_count",
           "venues",
-          "year",
+          "made",
           "image_url",
           "image_credit",
           "is_iconic",
@@ -30218,12 +30249,10 @@
           "treasure_type": {
             "type": "string"
           },
-          "year": {
+          "made": {
             "anyOf": [
               {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
+                "$ref": "#/components/schemas/MadeDate"
               },
               {
                 "type": "null"
@@ -30242,7 +30271,7 @@
           "treasure_id",
           "name",
           "treasure_type",
-          "year",
+          "made",
           "shown_at"
         ],
         "additionalProperties": false,
@@ -30284,12 +30313,10 @@
           "treasure_type": {
             "type": "string"
           },
-          "year": {
+          "made": {
             "anyOf": [
               {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
+                "$ref": "#/components/schemas/MadeDate"
               },
               {
                 "type": "null"
@@ -30355,7 +30382,7 @@
           "treasure_id",
           "name",
           "treasure_type",
-          "year",
+          "made",
           "state",
           "origin",
           "distance_m",
@@ -31167,12 +31194,10 @@
               }
             ]
           },
-          "year": {
+          "made": {
             "anyOf": [
               {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
+                "$ref": "#/components/schemas/MadeDate"
               },
               {
                 "type": "null"
@@ -34141,6 +34166,69 @@
           "password"
         ]
       },
+      "MadeDate": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "A year before the common era is negative."
+          },
+          "month": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "day": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "span": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "decade",
+                  "century",
+                  "millennium"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A decade, century or millennium stated by one of its years."
+          },
+          "circa": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "year",
+          "month",
+          "day",
+          "span",
+          "circa"
+        ],
+        "additionalProperties": false,
+        "description": "When the work was made, as precisely as its source states it (#2651)."
+      },
       "ManualExperienceCreated": {
         "type": "object",
         "properties": {
@@ -37076,12 +37164,10 @@
           "artistsCurated": {
             "type": "boolean"
           },
-          "year": {
+          "made": {
             "anyOf": [
               {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
+                "$ref": "#/components/schemas/MadeDate"
               },
               {
                 "type": "null"
@@ -37168,7 +37254,7 @@
             ]
           },
           "placedBy": {
-            "description": "Set where only English Wikipedia's collection shelf places the work here, Wikidata naming no holder (ADR-0166).",
+            "description": "Set where only English Wikipedia's collection shelf places the work here, Wikidata naming no holder (ADR-0166): read off this museum's placement of the work.",
             "anyOf": [
               {
                 "type": "string",
@@ -37198,7 +37284,7 @@
           "name",
           "artists",
           "artistsCurated",
-          "year",
+          "made",
           "imageUrl",
           "iconic"
         ],
@@ -41204,12 +41290,10 @@
           "artistsCurated": {
             "type": "boolean"
           },
-          "year": {
+          "made": {
             "anyOf": [
               {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
+                "$ref": "#/components/schemas/MadeDate"
               },
               {
                 "type": "null"
@@ -41287,7 +41371,7 @@
           "name",
           "artists",
           "artistsCurated",
-          "year",
+          "made",
           "refusedAt",
           "refusedBy",
           "note",
@@ -45104,12 +45188,10 @@
           "treasure_type": {
             "type": "string"
           },
-          "year": {
+          "made": {
             "anyOf": [
               {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
+                "$ref": "#/components/schemas/MadeDate"
               },
               {
                 "type": "null"
@@ -45161,7 +45243,7 @@
           "external_id",
           "name",
           "treasure_type",
-          "year",
+          "made",
           "image_url",
           "image_credit",
           "is_iconic",
@@ -49484,7 +49566,7 @@
               "enum": [
                 "name",
                 "artists",
-                "year",
+                "made",
                 "image_url"
               ]
             },

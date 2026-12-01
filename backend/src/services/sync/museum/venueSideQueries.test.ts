@@ -116,12 +116,12 @@ describe('fetchWorksByIds', () => {
     // one row per class, and the answer's order is the planner's, not ours.
     const out = await fetchWorksByIds(answering([
       // 575 BC to the year in Wikidata (-0575, precision 9), which the query service gives as -574.
-      detail('Q26082', 'Ishtar Gate', { qid: 'Q82117', label: 'city gate' }, { year: { value: '-574' }, inceptionPrecision: { value: '9' } }),
-      detail('Q26082', 'Ishtar Gate', { qid: 'Q12277', label: 'arch' }, { year: { value: '-574' }, inceptionPrecision: { value: '9' } }),
+      detail('Q26082', 'Ishtar Gate', { qid: 'Q82117', label: 'city gate' }, { inception: { value: '-0574-01-01T00:00:00Z' }, inceptionPrecision: { value: '9' } }),
+      detail('Q26082', 'Ishtar Gate', { qid: 'Q12277', label: 'arch' }, { inception: { value: '-0574-01-01T00:00:00Z' }, inceptionPrecision: { value: '9' } }),
     ]), ['Q26082']);
     const gate = out.get('Q26082');
     expect([...gate!.classes]).toEqual([['Q82117', 'city gate'], ['Q12277', 'arch']]);
-    expect(gate!.work).toMatchObject({ label: 'Ishtar Gate', type: 'arch', typeQid: 'Q12277', year: -575, sitelinks: 55 });
+    expect(gate!.work).toMatchObject({ label: 'Ishtar Gate', type: 'arch', typeQid: 'Q12277', made: { year: -575, month: null, day: null, span: null, circa: false }, sitelinks: 55 });
   });
 
   it('keeps every maker across the class rows, once', async () => {

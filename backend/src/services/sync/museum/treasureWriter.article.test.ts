@@ -24,7 +24,7 @@ const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
 
 const MONA_LISA: ProcessedContent = {
   externalId: 'Q12418', name: 'Mona Lisa', treasureType: 'painting', artists: ['Leonardo da Vinci'],
-  year: 1503, imageUrl: null, sitelinksCount: 140,
+  made: { year: 1503, month: null, day: null, span: null, circa: false }, imageUrl: null, sitelinksCount: 140,
 };
 
 /** What the upsert of one work bound for the article: the URL, and whether the run asked. */
@@ -65,31 +65,41 @@ describe("a work's English article", () => {
   });
 });
 
-describe("a work's shelf mark (ADR-0166)", () => {
-  const metadataSent = (): unknown => {
-    const [, params] = mockedQuery.mock.calls[1] as [string, unknown[]];
-    const metadata = params[8];
-    return typeof metadata === 'string' ? JSON.parse(metadata) : metadata;
+describe("what placed a link, on its placement (ADR-0225 narrowing ADR-0166 decision 3)", () => {
+  /** What the link statement bound for the placement: its evidence and the source that handed the work over. */
+  const placementSent = (): { sql: string; evidence: unknown; handedBy: unknown } => {
+    const [sql, params] = mockedQuery.mock.calls[2] as [string, unknown[]];
+    return { sql, evidence: params[4], handedBy: params[5] };
   };
 
-  it('is spelled in three states in both arms, as the find spot is', async () => {
-    const { sql } = await articleSent({});
-    const update = sql.slice(sql.indexOf('DO UPDATE SET'));
-    // Kept where the patch carries no key, removed where it carries null, replaced otherwise.
-    expect(update.match(/jsonb_build_object\('placedBy', treasures\.metadata -> 'placedBy'\)/g)).toHaveLength(2);
-    // The key comes off the arm's base before the CASE puts back what stands: `-` binds
-    // tighter than `||`, so subtracted after the CASE it would never leave the base.
-    expect(update.match(/, '\{\}'::jsonb\) - 'placedBy'\) \|\| CASE/g)).toHaveLength(2);
-    expect(update).not.toMatch(/END\s*- CASE WHEN \$9::jsonb -> 'placedBy'/);
-    expect(update.match(/jsonb_build_object\('placedBy', \$9::jsonb -> 'placedBy'\)/g)).toHaveLength(2);
+  it('says the shelf where only English Wikipedia files the work at the museum (the Dead Sea Scrolls)', async () => {
+    await articleSent({ placedBy: 'shelf' });
+    expect(placementSent()).toMatchObject({ evidence: 'shelf', handedBy: null });
   });
 
-  it('is sent where English Wikipedia placed the work, sent as null where a run that read the shelves placed it by Wikidata, and left out where the run read none', async () => {
-    await articleSent({ placedBy: 'wikipedia' });
-    expect(metadataSent()).toMatchObject({ placedBy: 'wikipedia' });
-    await articleSent({ placedBy: null });
-    expect(metadataSent()).toMatchObject({ placedBy: null });
+  it("says the venue's side where the venue's statements found the work (the Pergamon Altar, typed altar)", async () => {
+    await articleSent({ placedBy: 'venue_side' });
+    expect(placementSent()).toMatchObject({ evidence: 'venue_side', handedBy: null });
+  });
+
+  it('names the source that handed the work over (the Ecstasy of Saint Teresa, refused by Public art)', async () => {
+    await articleSent({ handedBy: { sourceId: 3, words: 'Public art: held in the Cornaro Chapel' }, placedBy: 'venue_side' });
+    expect(placementSent()).toMatchObject({ evidence: 'hand_over', handedBy: 3 });
+  });
+
+  it("says the work's own statement otherwise (the Mona Lisa), and a later run's answer replaces the stored one", async () => {
     await articleSent({});
-    expect(metadataSent()).toBeNull();
+    const sent = placementSent();
+    expect(sent).toMatchObject({ evidence: 'statement', handedBy: null });
+    expect(sent.sql.replace(/\s+/g, ' ')).toContain(
+      'ON CONFLICT (link_id, membership_id) DO UPDATE SET evidence = EXCLUDED.evidence, handed_by_source_id = EXCLUDED.handed_by_source_id',
+    );
+  });
+
+  it('keeps no shelf mark in the metadata, which holds the credit alone', async () => {
+    const { sql } = await articleSent({ placedBy: 'shelf' });
+    const [, params] = mockedQuery.mock.calls[1] as [string, unknown[]];
+    expect(params[8]).toBeNull();
+    expect(sql).not.toContain('placedBy');
   });
 });

@@ -1,4 +1,5 @@
 import type { SparqlBinding } from './wikidataUtils.js';
+import { statedTime, type StatedTime } from './subset/standing.js';
 
 /**
  * A year the Wikidata Query Service gives, in the item's own numbering (#2564,
@@ -30,14 +31,14 @@ export function itemYearOf(serviceYear: number, precision: number | null | undef
 }
 
 /**
- * The year of an inception a live pool query bound as `?year` (`YEAR(?inception)`)
- * beside its `?inceptionPrecision`, in the item's own numbering, or null where
- * it bound none (#2564): the Lion Capital of Ashoka's -249 at year precision
- * reads -250, as the subset reads it.
+ * A time the live service bound, with the precision bound beside it, or null
+ * where none was bound, its year in the item's own numbering (`itemYearOf`):
+ * the Lion Capital of Ashoka's `-0249-01-01T00:00:00Z` at year precision is
+ * 250 BC, as the subset reads it. The service writes a Julian date to the day
+ * as the Gregorian day it is, so a time read here is never Julian.
  */
-export function inceptionYearOf(row: SparqlBinding): number | null {
-  const year = row.year?.value;
-  if (!year) return null;
-  const precision = row.inceptionPrecision?.value;
-  return itemYearOf(parseInt(year, 10), precision ? parseInt(precision, 10) : null);
+export function liveTimeOf(value: SparqlBinding[string] | undefined, precision: SparqlBinding[string] | undefined): StatedTime | null {
+  if (!value?.value) return null;
+  const time = statedTime(value.value, precision?.value === undefined ? undefined : Number(precision.value));
+  return time && { ...time, year: itemYearOf(time.year, time.precision) };
 }

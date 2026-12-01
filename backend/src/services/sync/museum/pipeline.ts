@@ -423,7 +423,7 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
     // A pool work the art test placed nowhere that the venue-side read then
     // placed at an admitted museum — by a shelf (ADR-0166) or handed over by
     // another kind (ADR-0112) — has its placement from the read, not the test.
-    const readPlaced = work.placedBy === 'wikipedia' || work.handedBy !== undefined;
+    const readPlaced = work.placedBy === 'shelf' || work.handedBy !== undefined;
     const venues = (readPlaced ? afterFolds[qid] : afterArtTest[qid] ?? afterFolds[qid]) ?? [];
     current[qid] = venues.filter((venue) => admitted.has(venue));
   }

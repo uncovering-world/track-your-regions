@@ -40,6 +40,7 @@ import { withdrawnContainerOpenSql, withdrawnPointOpenSql, withdrawnSinceSql } f
 import { answeringPlaceSql, pointOfComponentSql, pointsShownSql } from '../../db/placePoints.js';
 import { someoneVisitedPointSql } from '../../db/visits.js';
 import { claimedSql } from '../../db/claims.js';
+import { madeJsonSql } from '../../db/workColumns.js';
 
 /**
  * The held fields of an object's parts, as the held card carries them.
@@ -101,7 +102,7 @@ export function heldPartsSelectSql(changes = 'ch', experience = 'e'): string {
                         'locationId', loc.id, 'latitude', loc.latitude, 'longitude', loc.longitude,
                         'ordinal', loc.ordinal, 'curatedFields', loc.curated_fields,
                         'treasureId', work.id, 'artists', work.artists,
-                        'artistsCurated', work.artists_curated, 'year', work.year,
+                        'artistsCurated', work.artists_curated, 'made', work.made,
                         'imageUrl', work.image_url, 'imageCredit', work.image_credit,
                         -- The two the correction needs beside the values it is
                         -- correcting (#731): what a curator already claimed on
@@ -341,7 +342,7 @@ export async function queryContents(
                'name', name,
                'artists', artists,
                'artistsCurated', artists_curated,
-               'year', year,
+               'made', made,
                'imageUrl', image_url,
                'imageCredit', image_credit,
                'treasureType', treasure_type,
@@ -357,7 +358,8 @@ export async function queryContents(
                -- How many Wikipedia editions write about it (ADR-0082): the
                -- number the pool's line held it to, said on its row.
                -- Who placed it here when not Wikidata: a curator weighs a
-               -- shelf's word differently from a statement (ADR-0166).
+               -- shelf's word differently from a statement (ADR-0166), read
+               -- off this museum's placement of the work.
                'placedBy', placed_by,
                'sitelinks', sitelinks_count,
                'iconic', is_iconic,
@@ -373,10 +375,13 @@ export async function queryContents(
         -- is a question. A work turned down globally leaves every venue at once,
         -- which is why the two are separate columns (ADR-0025).
         SELECT t.id, t.name, t.artists, ${claimedSql('t', 'artists')} AS artists_curated,
-               t.year, t.image_url, t.is_iconic, t.sitelinks_count, t.external_id,
+               ${madeJsonSql('t')} AS made, t.image_url, t.is_iconic, t.sitelinks_count, t.external_id,
                t.treasure_type, t.curated_fields,
                t.metadata->'imageCredit' AS image_credit,
-               t.metadata->>'placedBy' AS placed_by,
+               CASE WHEN EXISTS (SELECT 1 FROM experience_treasure_placements shelf
+                                  WHERE shelf.link_id = et.id AND shelf.membership_id = m.id
+                                    AND shelf.evidence = 'shelf')
+                    THEN 'wikipedia' END AS placed_by,
                ${venueCountSql('t')} AS venue_count,
                ${venuesSql('t')} AS venues,
                -- Whether readers already see the work in another museum: then

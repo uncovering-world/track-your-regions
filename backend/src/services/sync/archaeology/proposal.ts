@@ -23,7 +23,7 @@ const LOG_PREFIX = '[Archaeology Sync]';
  *
  * It holds no finds and names no `admittedFor`: a site enters on its own fame,
  * and what was dug up there is in a museum somewhere else — the link from a
- * find's `foundAt` to the site row it names is its own ticket.
+ * find's find spot to the site row it names is its own ticket.
  */
 export interface CollectedArchaeologySite {
   qid: string;

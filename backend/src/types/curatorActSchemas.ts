@@ -22,7 +22,8 @@ import {
 } from '@tyr/shared/curationLog';
 import { CHECK_VALUES } from '../db/schema.generated.js';
 import {
-  isValidPlaceDate, latestDayOnEarth, MEMBERSHIP_ENDING, PERIOD_SAYS, periodOf, PLACE_ENDINGS, type PlaceEnding,
+  EARLIEST_MADE_YEAR, EARLIEST_PLACE_YEAR, isValidPlaceDate, latestDayOnEarth, MEMBERSHIP_ENDING, PERIOD_SAYS, periodOf,
+  PLACE_ENDINGS, type PlaceEnding,
 } from '@tyr/shared/lifetime';
 import { bodyRowIdSchema } from './rowId.js';
 import { instantSchema } from './instants.js';
@@ -203,11 +204,14 @@ export const placeStateBodySchema = z.object({
   path: ['listingEnded'],
 });
 
-/** Whether a day a curator gives exists and is not still ahead. */
-function isPastDay(d: { year: number; month: number | null; day: number | null }): boolean {
+/** Whether a day a curator gives exists, falls no earlier than `earliestYear` and is not still ahead. */
+function isPastDay(
+  d: { year: number; month: number | null; day: number | null }, earliestYear = EARLIEST_PLACE_YEAR,
+): boolean {
   const today = latestDayOnEarth(new Date());
   const date = { ...d, span: null, circa: false };
-  return isValidPlaceDate(date, today.year) && periodOf(date).first <= periodOf({ ...today, span: null, circa: false }).first;
+  return isValidPlaceDate(date, today.year, earliestYear)
+    && periodOf(date).first <= periodOf({ ...today, span: null, circa: false }).first;
 }
 
 /**
@@ -258,6 +262,18 @@ export function reasonsOf<A extends readonly CurationReasonCode[], B extends rea
 ): Array<A[number] | B[number]> {
   return [...new Set<A[number] | B[number]>([...a, ...b])];
 }
+
+/**
+ * When a work was made, as precisely as the curator knows it (#2651): a year, or its month, or its
+ * day, from the oldest tools on (`EARLIEST_MADE_YEAR`, so the Clacton Spear's 400,000 BC is
+ * sayable). Never a span or circa, which a source states and a curator does not type: strict, so
+ * either is refused rather than dropped.
+ */
+export const workMadeDaySchema = z.strictObject({
+  year: z.number().int(),
+  month: z.number().int().min(1).max(12).nullable(),
+  day: z.number().int().min(1).max(31).nullable(),
+}).refine((d) => isPastDay(d, EARLIEST_MADE_YEAR), { message: 'A work is made on a day that exists and is not still ahead' });
 
 /** A day a curator gives for a held list, a year before the common era negative. */
 const heldDaySchema = z.object({

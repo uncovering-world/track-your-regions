@@ -225,7 +225,7 @@ describe('collectArchaeology', () => {
       name: 'Rosetta Stone',
       treasureType: 'stele',
       sitelinksCount: 101,
-      foundAt: { qid: 'Q3077898', label: 'Fort Julien' },
+      findSpot: { qid: 'Q3077898', label: 'Fort Julien' },
     });
   });
 
@@ -818,7 +818,7 @@ describe('collectArchaeology', () => {
       admittedFor: { qid: 'Q465762', label: 'Laocoön and His Sons' },
     });
     expect(item(out, 'Q1439912')?.treasures[0]).toMatchObject({
-      name: 'Laocoön and His Sons', foundAt: { qid: 'Q220', label: 'Rome' },
+      name: 'Laocoön and His Sons', findSpot: { qid: 'Q220', label: 'Rome' },
     });
     expect(whyOf(out, 'Q1439912')).toBeUndefined();
     // And the museum the fold would have handed it to is judged by nothing: it
@@ -1019,12 +1019,14 @@ describe('what an admitted museum holds, read from its own side (#890)', () => {
     expect(treasuresOf(out, 'Q157298').sort()).toEqual(['Q158058', 'Q258695', 'Q26082']);
     const altar = pergamon?.treasures.find((t) => t.externalId === 'Q158058');
     expect(altar).toMatchObject({
-      name: 'Pergamon Altar', treasureType: 'altar', foundAt: { qid: 'Q18986', label: 'Pergamon' },
+      name: 'Pergamon Altar', treasureType: 'altar', findSpot: { qid: 'Q18986', label: 'Pergamon' },
+      // Placed by the venue's own statements, not by the altar's: its placement says so.
+      placedBy: 'venue_side',
     });
     const gate = pergamon?.treasures.find((t) => t.externalId === 'Q26082');
     // Typed by the lowest-numbered of its classes, deterministically: `arch`
     // (Q12277) before `city gate` (Q82117), whatever order the answer arrived in.
-    expect(gate).toMatchObject({ name: 'Ishtar Gate', treasureType: 'arch', year: -575, foundAt: null });
+    expect(gate).toMatchObject({ name: 'Ishtar Gate', treasureType: 'arch', made: { year: -575, month: null, day: null, span: null, circa: false }, findSpot: null });
 
     // Admitted on its own 61 articles, so it names no find as its reason.
     expect(pergamon?.admittedFor).toBeUndefined();

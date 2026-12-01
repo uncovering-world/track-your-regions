@@ -193,6 +193,13 @@ function isJulian(value: CompactValue): boolean {
   return typeof model === 'string' && model.endsWith(`/${JULIAN_CALENDAR}`);
 }
 
+/** A statement's time as a date reads it (`StatedDate`, `../statedDate.ts`), or null where it gives none. */
+export function statedDateOf(statement: CompactStatement): { time: StatedTime; julian: boolean; circa: boolean } | null {
+  const time = timeOf(statement.value);
+  if (!time) return null;
+  return { time, julian: isJulian(statement.value), circa: (statement.qualifiers?.P1480 ?? []).includes(CIRCA) };
+}
+
 /**
  * The end properties whose unknown value is dated by its point in time (`P585`):
  * Donetsk International Airport's end of existence is *unknown value*, in 2014.

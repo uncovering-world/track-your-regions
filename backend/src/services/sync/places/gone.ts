@@ -64,11 +64,11 @@ import { chunk, values, type SparqlFn } from '../wikidataQueries.js';
 import { extractQid, isQid, statementIdOf, type SparqlBinding } from '../wikidataUtils.js';
 import { readsSubset } from '../subset/reader.js';
 import {
-  APPLIES_TO_PART, CIRCA, DESTROYED_EVENTS, END_DATED_BY_QUALIFIER, EVENT_DATE_QUALIFIERS, eventWordOf, LIFETIME_PROPERTIES, statedTime,
+  APPLIES_TO_PART, CIRCA, DESTROYED_EVENTS, END_DATED_BY_QUALIFIER, EVENT_DATE_QUALIFIERS, eventWordOf, LIFETIME_PROPERTIES,
   subsetStandingFacts,
   type DatedEvent, type DatedStatement, type EventDateQualifier, type LifetimeProperty, type StandingFacts, type StatedTime,
 } from '../subset/standing.js';
-import { itemYearOf } from '../wikidataYears.js';
+import { liveTimeOf } from '../wikidataYears.js';
 
 export type { StandingFacts };
 
@@ -340,17 +340,6 @@ interface LiveFacts {
   datedEvents: Map<string, DatedEvent>;
 }
 
-/**
- * A time the live service bound, with the precision bound beside it, or null
- * where none was bound, its year in the item's own numbering (`itemYearOf`):
- * the service writes a BC date known to the year or finer astronomically.
- */
-function liveTime(value: SparqlBinding[string] | undefined, precision: SparqlBinding[string] | undefined): StatedTime | null {
-  if (!value?.value) return null;
-  const time = statedTime(value.value, precision?.value === undefined ? undefined : Number(precision.value));
-  return time && { ...time, year: itemYearOf(time.year, time.precision) };
-}
-
 /** The lifetime property a row's statement was read under, or null. */
 const lifetimePropertyOf = (value: string | undefined): LifetimeProperty | null =>
   (LIFETIME_PROPERTIES as readonly string[]).includes(value ?? '') ? value as LifetimeProperty : null;
@@ -367,7 +356,7 @@ const eventQualifierOf = (value: string | undefined): EventDateQualifier | null 
  */
 function addEventRow(facts: LiveFacts, row: SparqlBinding): void {
   const qualifier = eventQualifierOf(row.eventQualifier?.value);
-  const time = liveTime(row.eventAt, row.eventAtPrecision);
+  const time = liveTimeOf(row.eventAt, row.eventAtPrecision);
   if (!qualifier || !time || !row.datedEvent?.value || !row.eventStatement?.value || row.eventPart?.value) return;
   const event = eventWordOf(extractQid(row.datedEvent.value), row.eventClass?.value ? [extractQid(row.eventClass.value)] : []);
   if (!event) return;
@@ -385,21 +374,21 @@ function addEventRow(facts: LiveFacts, row: SparqlBinding): void {
 function addRow(facts: LiveFacts, row: SparqlBinding): void {
   if (row.end?.value) {
     facts.ended = true;
-    const endedAt = liveTime(row.end, row.endPrecision);
+    const endedAt = liveTimeOf(row.end, row.endPrecision);
     if (endedAt && facts.endedYear === null) facts.endedYear = endedAt.year;
     facts.endedAt ??= endedAt;
   }
   if (row.class?.value) facts.classes.add(extractQid(row.class.value));
   if (row.use?.value) facts.use.add(extractQid(row.use.value));
   if (row.cons?.value) facts.conservation.add(extractQid(row.cons.value));
-  if (row.herit?.value) facts.designations.set(`${row.herit.value} ${row.heritSince?.value ?? ''}`, liveTime(row.heritSince, row.heritSincePrecision));
-  const inception = liveTime(row.inception, row.inceptionPrecision);
+  if (row.herit?.value) facts.designations.set(`${row.herit.value} ${row.heritSince?.value ?? ''}`, liveTimeOf(row.heritSince, row.heritSincePrecision));
+  const inception = liveTimeOf(row.inception, row.inceptionPrecision);
   if (inception) facts.inceptions.push(inception);
-  const placed = liveTime(row.placedSince, row.placedSincePrecision);
+  const placed = liveTimeOf(row.placedSince, row.placedSincePrecision);
   if (placed) facts.placedSince.push(placed);
   if (row.event?.value) facts.events.add(extractQid(row.event.value));
   const property = lifetimePropertyOf(row.datedProperty?.value);
-  const dated = liveTime(row.dated, row.datedPrecision);
+  const dated = liveTimeOf(row.dated, row.datedPrecision);
   if (property && dated && row.datedStatement?.value) {
     const statement = statementIdOf(row.datedStatement.value);
     const known = facts.dated.get(statement);

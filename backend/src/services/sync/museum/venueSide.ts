@@ -86,6 +86,8 @@ export interface VenueSideRead {
 
 /** A work another kind refused as held at a place (ADR-0102): who refused it, why, and where it found it held. */
 export interface HandOver {
+  /** The refusing kind's source, which the placement it makes names (`handed_by_source_id`). */
+  sourceId: number;
   /** The refusing kind's name. */
   by: string;
   /** The refusing kind's code and what it read, as `whyLine` (`../whyLine.ts`) prints them (`recordHandOvers`). */
@@ -299,19 +301,6 @@ function holdShelvesToFloor(
   return details;
 }
 
-/**
- * A run that read the shelves says of every work the shelf did not place that
- * Wikidata placed it, so a mark a shelf once set goes once Wikidata names the
- * holder; a run that read none says nothing, and the stored mark stays
- * (ADR-0166, `ProcessedContent.placedBy`).
- */
-function sayWikidataPlaced(pool: Map<string, PoolWork>, shelvesRead: boolean): void {
-  if (!shelvesRead) return;
-  for (const [qid, work] of pool) {
-    if (work.placedBy === undefined) pool.set(qid, { ...work, placedBy: null });
-  }
-}
-
 /** The pool works a shelf alone placed, named in the run's log as the kept objects are. */
 function nameShelfPlacements(labels: string[], logPrefix: string): void {
   if (labels.length) console.log(`${logPrefix} Placed by English Wikipedia's shelves alone: ${labels.join(', ')}`);
@@ -321,7 +310,7 @@ function nameShelfPlacements(labels: string[], logPrefix: string): void {
  * The statements a kept work is placed by, and the work as it is placed:
  * Wikidata's statements, or, where it makes none and English Wikipedia files
  * the work at a venue, that venue as a statement Wikipedia makes (ADR-0166),
- * with the work marked as placed by Wikipedia.
+ * with the work marked as placed by the shelf.
  */
 function placementOf(
   work: PoolWork, wikidata: RawStatement[], held: Held | undefined,
@@ -329,7 +318,7 @@ function placementOf(
   if (wikidata.length || !held?.viaWikipedia.size) return { statements: wikidata, work };
   return {
     statements: [...held.viaWikipedia].map((venue) => ({ work: work.qid, venue, property: 'P276', rank: 'normal', via: 'wikipedia' })),
-    work: { ...work, placedBy: 'wikipedia' },
+    work: { ...work, placedBy: 'shelf' },
   };
 }
 
@@ -402,6 +391,10 @@ function handOverAt(
   return [...at.venues, ...at.heldBy].some((venue) => named.has(venue)) ? handOver : undefined;
 }
 
+/** What a hand-over says on the work it placed: the source that handed it and the line the changeset shows. */
+const handedByOf = (handOver: HandOver): NonNullable<PoolWork['handedBy']> =>
+  ({ sourceId: handOver.sourceId, words: `${handOver.by}: ${handOver.reason}` });
+
 /**
  * Each object the venues hold: kept by the kind's rule, kept because another
  * kind handed it over here, or refused with its classes and holders named.
@@ -417,11 +410,11 @@ function judgeHoldings(
   for (const [qid, row] of details) {
     const { work, keeps, handOver } = judge(qid, row);
     if (keeps) {
-      kept.set(qid, work);
+      kept.set(qid, { ...work, placedBy: 'venue_side' });
     } else if (handOver) {
-      const handedBy = `${handOver.by}: ${handOver.reason}`;
+      const handedBy = handedByOf(handOver);
       kept.set(qid, { ...work, handedBy });
-      handedOver.set(qid, handedBy);
+      handedOver.set(qid, handedBy.words);
     } else {
       refused.push({
         qid,
@@ -568,7 +561,7 @@ export async function readVenueSide(
   const poolHandOvers = handedOverPoolWorks(collection, venueSide.handedOver, admitted, placed, unseen);
   for (const { qid, venues, handOver } of poolHandOvers) {
     // Says so on the venue's changeset, as a work the read kept for a hand-over does (ADR-0102).
-    pool.set(qid, { ...pool.get(qid)!, handedBy: `${handOver.by}: ${handOver.reason}` });
+    pool.set(qid, { ...pool.get(qid)!, handedBy: handedByOf(handOver) });
     placed[qid] = venues;
     arrived[qid] = venues;
   }
@@ -579,13 +572,12 @@ export async function readVenueSide(
     ),
   );
   for (const { qid, statements: byShelf, venues: placedAt } of poolShelved) {
-    pool.set(qid, { ...pool.get(qid)!, placedBy: 'wikipedia' });
+    pool.set(qid, { ...pool.get(qid)!, placedBy: 'shelf' });
     allStatements.set(qid, byShelf);
     placed[qid] = placedAt;
     arrived[qid] = placedAt;
   }
   nameShelfPlacements(poolShelved.map(({ qid }) => pool.get(qid)?.label ?? qid), opts.logPrefix);
-  sayWikidataPlaced(pool, venueSide.articleHoldings !== undefined);
   const afterFolds = { ...collection.afterFolds, ...applyFolds(arrived, collection.folds) };
 
   const reported = refused.filter((refusal) => refusal.sitelinks >= reportFloor);

@@ -36,6 +36,8 @@ import { linkableFindSql, mayBeFindOriginSql, venuesShowingSql } from './siteFin
 import { likeParam } from './reviewQueueKeys.js';
 import type { ImageCredit, LinkedPlace } from '../../api/responses/experiences.js';
 import { creditOf } from './experienceAnswerRows.js';
+import { madeJsonSql } from '../../db/workColumns.js';
+import type { PlaceDate } from '@tyr/shared/lifetime';
 
 /**
  * The caller may curate the place `id`, which exists; throws otherwise. The
@@ -55,7 +57,7 @@ interface FindSiteLinkRow {
   image_credit: ImageCredit | null;
   name: string;
   treasure_type: string;
-  year: number | null;
+  made: PlaceDate | null;
   state: 'proposed' | 'confirmed';
   origin: 'coordinate' | 'curator';
   distance_m: number | null;
@@ -67,7 +69,7 @@ export async function getFindSiteLinks(
 ): Promise<FindSiteLinks> {
   await requireSiteScope(id, caller);
   const result = await pool.query<FindSiteLinkRow>(`
-    SELECT fsl.treasure_id, t.name, t.treasure_type, t.year,
+    SELECT fsl.treasure_id, t.name, t.treasure_type, ${madeJsonSql('t')} AS made,
            fsl.state, fsl.origin, fsl.distance_m,
            -- The find's own picture and its credit: what a curator who does not know the
            -- object looks at before saying where it comes from (#2304).
@@ -99,7 +101,7 @@ export async function getFindSiteLinks(
       treasure_id: row.treasure_id,
       name: row.name,
       treasure_type: row.treasure_type,
-      year: row.year,
+      made: row.made,
       state: row.state,
       origin: row.origin,
       distance_m: row.distance_m,
@@ -183,7 +185,7 @@ export async function getFindSiteCandidates(
   const origin = await pool.query(`SELECT 1 FROM experiences site WHERE site.id = $1 AND ${mayBeFindOriginSql('site')}`, [id]);
   if (origin.rowCount === 0) throw notFound('A find cannot come from this place');
   const result = await pool.query<Omit<FindSiteLinkRow, 'state' | 'origin' | 'distance_m'>>(`
-    SELECT t.id AS treasure_id, t.name, t.treasure_type, t.year,
+    SELECT t.id AS treasure_id, t.name, t.treasure_type, ${madeJsonSql('t')} AS made,
            (SELECT COALESCE(json_agg(json_build_object(
                      'id', v.id, 'name', v.name, 'kind_id', v.kind_id,
                      'regions', ${readerRegionsJsonSql('v.id')})
@@ -208,7 +210,7 @@ export async function getFindSiteCandidates(
       treasure_id: row.treasure_id,
       name: row.name,
       treasure_type: row.treasure_type,
-      year: row.year,
+      made: row.made,
       shown_at: row.shown_at,
     })),
   };

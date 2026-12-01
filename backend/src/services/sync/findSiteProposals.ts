@@ -3,7 +3,7 @@
  * proposal a curator confirms (#2242).
  *
  * A site's card lists the finds dug up there through the find's Wikidata
- * "location of discovery" (`metadata.foundAt`), and many finds carry none. The
+ * "location of discovery" (`found_at_item`), and many finds carry none. The
  * Dendera zodiac, cut from a chapel ceiling of the Temple of Hathor and held by
  * the Louvre, has no `P189`, but its own coordinate (`P625`) stands on the
  * temple, 3,637 km from the Louvre. So the end of every real run proposes, for
@@ -65,7 +65,7 @@ export async function proposeFindSites(): Promise<number | null> {
          JOIN experience_treasures et ON et.treasure_id = t.id AND et.missing_since IS NULL
          JOIN source_records mm ON mm.experience_id = et.experience_id
               AND mm.kind_id = $1 AND mm.admission = 'admitted'
-        WHERE t.metadata->'foundAt' IS NULL AND t.treasure_type <> 'painting'
+        WHERE t.found_at_item IS NULL AND t.treasure_type <> 'painting'
           AND NOT EXISTS (SELECT 1 FROM find_site_links l WHERE l.treasure_id = t.id)
           AND NOT EXISTS (SELECT 1 FROM wikidata_claims c WHERE c.subject = t.external_id AND c.property = 'P31'
                            AND c.value_item = $5 AND c.rank >= 0)

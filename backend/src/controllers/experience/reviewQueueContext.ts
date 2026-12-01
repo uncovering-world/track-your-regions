@@ -15,6 +15,7 @@ import { dangerSelectSql } from './experienceDanger.js';
 import { partOfFactsSql, pointsShownSql } from '../../db/placePoints.js';
 import { viewStandsSql } from '../../db/sourceViews.js';
 import { claimedSql } from '../../db/claims.js';
+import { madeJsonSql } from '../../db/workColumns.js';
 
 /**
  * How many items a queue page holds by default.
@@ -194,7 +195,7 @@ export function countedWorksSelectSql(alias = 'e'): string {
              FROM (SELECT jsonb_build_object(
                             'name', t.name, 'type', t.treasure_type, 'artists', t.artists,
                             'artistsCurated', ${claimedSql('t', 'artists')},
-                            'imageUrl', t.image_url, 'year', t.year,
+                            'imageUrl', t.image_url, 'made', ${madeJsonSql('t')},
                             -- The works preview draws these at 48 px inside a tooltip,
                             -- with no enlargement to move the obligation onto -- unlike
                             -- the card above, which opens a dialog. So the credit has to

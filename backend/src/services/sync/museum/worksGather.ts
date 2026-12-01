@@ -170,7 +170,7 @@ export function mergeWork(existing: PoolWork, incoming: PoolWork, broadTypes: Re
   // answers are the same work's `P170` statements, and a short one can only come
   // from a truncated pool, which `failIfTruncated` refuses outright.
   if (existing.creators.length === 0) existing.creators = incoming.creators;
-  if (existing.year === null) existing.year = incoming.year;
+  if (existing.made === null) existing.made = incoming.made;
   if (incoming.sitelinks > existing.sitelinks) existing.sitelinks = incoming.sitelinks;
   existing.classes = mergeClasses(existing.classes, incoming.classes);
 }

@@ -128,7 +128,7 @@ function place(overrides: Partial<CollectedPlaceOfWorship> = {}): CollectedPlace
     classes: ['Q2977', 'Q16970'],
     artworks: [{
       externalId: SHRINE, name: 'Shrine of the Three Kings', treasureType: 'reliquary',
-      artists: ['Nicholas of Verdun'], year: 1225, imageUrl: null, sitelinksCount: 17,
+      artists: ['Nicholas of Verdun'], made: { year: 1225, month: null, day: null, span: null, circa: false }, imageUrl: null, sitelinksCount: 17,
     }],
     admittedFor: { qid: SHRINE, label: 'Shrine of the Three Kings' },
     door: 'both',
@@ -288,7 +288,7 @@ describe('what the worship run fetches', () => {
     mockedQuery.mockResolvedValueOnce(lineRow()).mockResolvedValueOnce({ rows: STORED });
     // One of the ten offered treasures placed again: run 42's shape.
     collected([place({ artworks: [{
-      externalId: 'Q1000', name: 'Q1000', treasureType: 'reliquary', artists: [], year: null,
+      externalId: 'Q1000', name: 'Q1000', treasureType: 'reliquary', artists: [], made: null,
       imageUrl: null, sitelinksCount: 30,
     }] })]);
 
@@ -305,7 +305,7 @@ describe('what the worship run fetches', () => {
   it('vouches for a run that placed the treasures again', async () => {
     mockedQuery.mockResolvedValueOnce(lineRow()).mockResolvedValueOnce({ rows: STORED });
     collected([place({ artworks: STORED.map(({ work }) => ({
-      externalId: work, name: work, treasureType: 'reliquary', artists: [], year: null,
+      externalId: work, name: work, treasureType: 'reliquary', artists: [], made: null,
       imageUrl: null, sitelinksCount: 30,
     })) })]);
 
@@ -443,7 +443,7 @@ describe('what the worship run writes', () => {
     const cologne = place();
     const basilica = place({
       qid: BASILICA, label: 'Basilica of Saint-Denis', artworks: ['Q1001', 'Q1002'].map((work) => ({
-        externalId: work, name: work, treasureType: 'tomb', artists: [], year: null,
+        externalId: work, name: work, treasureType: 'tomb', artists: [], made: null,
         imageUrl: null, sitelinksCount: 25,
       })),
     });

@@ -44,7 +44,10 @@ import {
   type SparqlFn,
 } from '../wikidataQueries.js';
 import { readsSubset } from '../subset/reader.js';
-import { inceptionYearOf } from '../wikidataYears.js';
+import { liveTimeOf } from '../wikidataYears.js';
+import { madeDateOf } from '../statedDate.js';
+import { CIRCA } from '../subset/standing.js';
+import type { PlaceDate } from '@tyr/shared/lifetime';
 import {
   subsetEntityDetails, subsetEntityEdges, subsetMuseumParts, subsetVenueStatements, subsetWorkPool,
 } from '../subset/museum.js';
@@ -96,7 +99,8 @@ export interface PoolWork {
    * edit endpoint and counted by a Catalogue Checks watch until it is made.
    */
   creators: string[];
-  year: number | null;
+  /** When it was made, as precisely as its best-rank inception states it (`madeDateOf`, #2651). */
+  made: PlaceDate | null;
   /** The class the work was collected under, as a reader sees it: `painting`, `fresco`, `icon`. */
   type: string;
   /**
@@ -107,15 +111,18 @@ export interface PoolWork {
   typeQid: string | null;
   /**
    * The kind that handed the work over, and its reason, where the venue-side
-   * read kept it because another kind refused it as held here (ADR-0102).
+   * read kept it because another kind refused it as held here (ADR-0102), with
+   * that kind's source, which its placement names (`handed_by_source_id`).
    */
-  handedBy?: string;
+  handedBy?: { sourceId: number; words: string };
   /**
-   * Who placed the work (ADR-0166): `'wikipedia'` where only English Wikipedia's
-   * collection shelf names its venue, `null` where a run that read the shelves
-   * placed it by Wikidata's statements, absent where the run read no shelves.
+   * What placed the work where its own statements did not (the placement's
+   * `evidence`, ADR-0225 narrowing ADR-0166 decision 3): `'shelf'` where only
+   * English Wikipedia's collection shelf names its venue, `'venue_side'` where
+   * the venue's statements about what it holds found it (#890). Absent: the
+   * work's own location or collection statement placed it.
    */
-  placedBy?: 'wikipedia' | null;
+  placedBy?: 'shelf' | 'venue_side';
   /**
    * The classes the pool knows the work by, for the one gather of works
    * (`worksGather.ts`, #1821): each kind's share of a pool gathered for several
@@ -178,10 +185,21 @@ export const POOL_BANDS: Band[] = [
 export const POOL_DETAILS = `
       OPTIONAL { ?w wdt:P18 ?img }
       OPTIONAL { ?w wdt:P170 ?creator . FILTER(STRSTARTS(STR(?creator), "${ENTITY_PREFIX}Q")) }
-      # The best-ranked inception with its precision, so a BC year comes back in the item's own numbering (#2564).
+      # The best-ranked inception with its precision, so a BC year comes back in the item's own numbering (#2564),
+      # and whether it is circa: the made date as precisely as it is stated (#2651).
       OPTIONAL { ?w p:P571 ?inceptionStatement . ?inceptionStatement a wikibase:BestRank ;
-                 psv:P571 [ wikibase:timeValue ?inception ; wikibase:timePrecision ?inceptionPrecision ] }
+                 psv:P571 [ wikibase:timeValue ?inception ; wikibase:timePrecision ?inceptionPrecision ] .
+                 OPTIONAL { ?inceptionStatement pq:P1480 ?inceptionCirca . FILTER(?inceptionCirca = wd:${CIRCA}) } }
       SERVICE wikibase:label { bd:serviceParam wikibase:language "${LABEL_LANGS}" }`;
+
+/**
+ * The made date a pool row's inception gives (`madeDateOf`): the service writes
+ * a Julian day as the Gregorian day it is, so a time read here is never Julian.
+ */
+function liveMadeOf(row: SparqlBinding): PlaceDate | null {
+  const time = liveTimeOf(row.inception, row.inceptionPrecision);
+  return time && madeDateOf([{ time, julian: false, circa: row.inceptionCirca?.value !== undefined }]);
+}
 
 /**
  * One band of one broad class.
@@ -195,7 +213,7 @@ export const POOL_DETAILS = `
  */
 function bandedPoolQuery(rootQid: string, band: Band, limit: number): string {
   return `${HINT_PREFIX}
-    SELECT ?w ?wLabel ?sl ?img ?creator ?creatorLabel (YEAR(?inception) AS ?year) ?inceptionPrecision WHERE {
+    SELECT ?w ?wLabel ?sl ?img ?creator ?creatorLabel ?inception ?inceptionPrecision ?inceptionCirca WHERE {
       hint:Query hint:optimizer "None" .
       ?w wikibase:sitelinks ?sl .
       hint:Prior hint:rangeSafe true .
@@ -215,7 +233,7 @@ function bandedPoolQuery(rootQid: string, band: Band, limit: number): string {
  */
 function classPoolQuery(classQids: string[], limit: number): string {
   return `
-    SELECT ?w ?wLabel ?sl ?img ?creator ?creatorLabel (YEAR(?inception) AS ?year) ?inceptionPrecision ?cls ?clsLabel WHERE {
+    SELECT ?w ?wLabel ?sl ?img ?creator ?creatorLabel ?inception ?inceptionPrecision ?inceptionCirca ?cls ?clsLabel WHERE {
       VALUES ?cls { ${values(classQids)} }
       ?w wdt:P31 ?cls ; wikibase:sitelinks ?sl .
       FILTER(?sl >= ${POOL_MIN_SITELINKS})${POOL_DETAILS}
@@ -315,7 +333,7 @@ export function parsePool(rows: SparqlBinding[], fallbackType: string, fallbackQ
         sitelinks: parseInt(row.sl?.value || '0', 10),
         imageUrl: row.img?.value || null,
         creators: [],
-        year: inceptionYearOf(row),
+        made: liveMadeOf(row),
         type: typeOf(row, fallbackType),
         typeQid: typeQidOf(row, fallbackQid),
       };

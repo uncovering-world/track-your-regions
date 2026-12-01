@@ -35,7 +35,7 @@ export * from './curatorActSchemas.js';
 // A curator's word on a place's closures and seasons (#2649).
 export * from './closureSchemas.js';
 import {
-  additionReasonSchema, answeredMembershipSchema, openRegionSchema, reasonsOf, sourceAnswerReasonSchema,
+  additionReasonSchema, answeredMembershipSchema, openRegionSchema, reasonsOf, sourceAnswerReasonSchema, workMadeDaySchema,
 } from './curatorActSchemas.js';
 
 // =============================================================================
@@ -229,14 +229,10 @@ export const pointNamesakesParamsSchema = z.object({
  * Twenty is a bound rather than a judgement: the most any stored work names is
  * the Moon Museum's six, and the Fountain of Cybele's seven among monuments.
  *
- * `year` accepts null for the same reason: a date withdrawn is an answer. Its
- * floor is not a guess about art history but a bound the stored rows had to
- * clear: −4000 refused nine works the museum run had already written, the
- * oldest being the Lion man of the Hohlenstein Stadel at 38000 BC in Museum
- * Ulm, with five palaeolithic Venuses, the Swimming Reindeer, the Shigir Idol
- * and the Ain Sakhri lovers behind it. A curator cannot be refused a value the
- * catalogue is showing them, so the floor sits far enough below the oldest
- * worked object a museum displays to stay a typo guard and nothing else.
+ * `made` accepts null for the same reason: a date withdrawn is an answer. It is a
+ * year, or its month, or its day, as precisely as the curator knows it, and never
+ * a span or circa (#2651). Its floor is the oldest tools (`EARLIEST_MADE_YEAR`): a
+ * curator cannot be refused the Clacton Spear's 400,000 BC the catalogue shows.
  *
  * `imageUrl` is `safeImageUrlSchema`, the same field `editExperienceBodySchema`
  * takes: a Commons file or an `/images/` path we host, normalised to the
@@ -247,12 +243,12 @@ export const pointNamesakesParamsSchema = z.object({
 export const editWorkBodySchema = z.object({
   name: storedName(COLUMN_WIDTHS.treasures.name).optional(),
   artists: z.array(storedName(COLUMN_WIDTHS.treasures.artists)).max(20).optional(),
-  year: z.number().int().min(-200000).max(2200).nullable().optional(),
+  made: workMadeDaySchema.nullable().optional(),
   imageUrl: safeImageUrlSchema,
 }).refine(
   body => body.name !== undefined || body.artists !== undefined
-    || body.year !== undefined || body.imageUrl !== undefined,
-  { message: 'Nothing to change: pass a name, the makers, a year, a picture, or any of them' },
+    || body.made !== undefined || body.imageUrl !== undefined,
+  { message: 'Nothing to change: pass a name, the makers, when it was made, a picture, or any of them' },
 ).refine(
   // The importer dedupes by entity and by folded label, so a stored list never
   // names the same person twice; without this an edit could store what no run

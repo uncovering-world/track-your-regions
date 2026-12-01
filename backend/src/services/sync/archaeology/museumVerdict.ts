@@ -101,7 +101,7 @@ function admittedNatureOf(
  */
 const treasureOf = (find: PoolWork, facts: Map<string, FindFacts>, door: ReadershipDoor | null): ProcessedContent => ({
   ...readContent(find, door),
-  foundAt: facts.get(find.qid)?.discoveryPlace ?? null,
+  findSpot: facts.get(find.qid)?.discoveryPlace ?? null,
 });
 
 /**

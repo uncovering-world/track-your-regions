@@ -30,7 +30,7 @@
  * collected whole in fame bands and then cut down to the finds in it, before
  * the venue statements are read, so a sculpture nobody dug up costs no query.
  * Nothing here writes anything — what a find becomes as a treasure, and where
- * `foundAt` is stored, is the pipeline's and the writer's.
+ * its find spot is stored, is the pipeline's and the writer's.
  */
 
 import {
@@ -95,7 +95,7 @@ export function findReason(
   const found = classes.find((cls) => FIND_CLASSES[cls]);
   if (found) return FIND_CLASSES[found];
   if (facts?.discoveryPlace) return `found at ${facts.discoveryPlace.label}`;
-  if (work.year !== null && work.year < ANCIENT_CUTOFF_YEAR) return 'made before AD 500';
+  if (work.made !== null && work.made.year < ANCIENT_CUTOFF_YEAR) return 'made before AD 500';
   return null;
 }
 

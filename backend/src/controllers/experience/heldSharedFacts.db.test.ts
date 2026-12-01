@@ -7,7 +7,7 @@ import { refuseUnderLock } from './declineHeldController.js';
 /**
  * A fact two kinds' runs both propose is settled by one answer (#1599),
  * against PostgreSQL. The fixture is a made-up museum in Art Museums and
- * Archaeology, holding a made-up statue whose year both kinds' last runs
+ * Archaeology, holding a made-up statue whose made date both kinds' last runs
  * propose to change from 350 BC to AD 120, the Vatican Museums' Apollo
  * Belvedere in miniature. Deleted before and after.
  */
@@ -30,7 +30,7 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM users WHERE uuid = $1', [USER_UUID]);
 }
 
-/** A run of `source` that held the statue's new year, and the place's own fields given. */
+/** A run of `source` that held the statue's new made date, and the place's own fields given. */
 async function heldRun(source: number, placeFields: SpecField[] = []): Promise<number> {
   const log = await pool.query<{ id: number }>(
     `INSERT INTO experience_sync_logs (source_id, status, completed_at) VALUES ($1, 'success', NOW()) RETURNING id`,
@@ -40,7 +40,7 @@ async function heldRun(source: number, placeFields: SpecField[] = []): Promise<n
   syncLogs.push(logId);
   const changed = [{
     item: { ref: STATUE, name: 'Apollo' },
-    fields: [{ field: 'year', old: -350, new: 120, significance: 'minor', curatedConflict: false, held: true }],
+    fields: [{ field: 'made', old: { year: -350, month: null, day: null, span: null, circa: false }, new: { year: 120, month: null, day: null, span: null, circa: false }, significance: 'minor', curatedConflict: false, held: true }],
   }];
   await insertChange(pool, {
     syncLogId: logId, experienceId: MUSEUM, externalId: 'Q9460001', changeType: 'held', fields: placeFields,
@@ -63,9 +63,9 @@ const typeOf = async (membership: number) => (await pool.query<{ type: string | 
 )).rows[0].type;
 
 const statueYear = async () =>
-  (await pool.query<{ year: number }>('SELECT year FROM treasures WHERE external_id = $1', [STATUE])).rows[0].year;
+  (await pool.query<{ made_year: number }>('SELECT made_year FROM treasures WHERE external_id = $1', [STATUE])).rows[0].made_year;
 
-const theYear = { kind: 'treasures' as const, ref: STATUE, name: 'Apollo', fields: ['year'] };
+const theYear = { kind: 'treasures' as const, ref: STATUE, name: 'Apollo', fields: ['made'] };
 
 beforeEach(async () => {
   await clear();
@@ -88,7 +88,7 @@ beforeEach(async () => {
     memberships[key] = row.rows[0].id;
   }
   const statue = await pool.query<{ id: number }>(
-    `INSERT INTO treasures (external_id, name, treasure_type, year, curation_state)
+    `INSERT INTO treasures (external_id, name, treasure_type, made_year, curation_state)
      VALUES ($1, 'Apollo', 'sculpture', -350, 'verified') RETURNING id`,
     [STATUE],
   );

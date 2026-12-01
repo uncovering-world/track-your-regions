@@ -127,13 +127,13 @@ describe('creditOf', () => {
 });
 
 describe('treasureOf', () => {
-  it('serves a stored credit and find spot by their declared keys only', () => {
+  it('serves a stored credit by its declared keys only, and the made date and find spot as read', () => {
     const work = treasureOf({
       id: 3452, external_id: 'Q1126741', name: 'Mask of Agamemnon', treasure_type: 'funerary mask', artists: [],
-      artists_curated: false, year: -1600, curated_fields: [], venue_count: 1, venues: null, image_url: null, sitelinks_count: 40,
+      artists_curated: false, made: { year: -1600, month: null, day: null, span: null, circa: true }, curated_fields: [], venue_count: 1, venues: null, image_url: null, sitelinks_count: 40,
       is_iconic: true,
       image_credit: { author: 'A photographer', license: 'CC BY 2.0', licenseUrl: null, detailsUrl: null, fetchedAt: '2026-09-13' },
-      found_at: { qid: 'Q131594', label: 'Mycenae', source: 'P189' },
+      found_at: { qid: 'Q131594', label: 'Mycenae' },
       found_at_site: null,
       from_site: null,
       kind_ids: [5],
@@ -142,6 +142,7 @@ describe('treasureOf', () => {
     } as TreasureRow);
     expect(work.image_credit).toEqual({ author: 'A photographer', license: 'CC BY 2.0', licenseUrl: null, detailsUrl: null, attributionRequired: null });
     expect(work.found_at).toEqual({ qid: 'Q131594', label: 'Mycenae' });
+    expect(work.made).toEqual({ year: -1600, month: null, day: null, span: null, circa: true });
     expect(work.wikipedia_url).toBe('https://en.wikipedia.org/wiki/Mask_of_Agamemnon');
     expect(work.wikipedia_read).toBe(true);
   });

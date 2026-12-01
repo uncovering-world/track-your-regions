@@ -129,28 +129,45 @@ describe('the pool parse', () => {
   });
 });
 
-describe("a work's year read live (#2564)", () => {
+describe("a work's made date read live (#2564, #2651)", () => {
   // The Lion Capital of Ashoka (Q3595955) states an inception of -0250, 250 BC,
   // to the year; the query service numbers that year astronomically, -249.
-  const lionCapital = (precision: string) => ({
-    ...row('Q3595955', 'Lion Capital of Ashoka'), year: { value: '-249' }, inceptionPrecision: { value: precision },
+  const lionCapital = (precision: string, circa = false) => ({
+    ...row('Q3595955', 'Lion Capital of Ashoka'), inception: { value: '-0249-01-01T00:00:00Z' },
+    inceptionPrecision: { value: precision },
+    ...(circa ? { inceptionCirca: { value: 'http://www.wikidata.org/entity/Q5727902' } } : {}),
   });
 
   it('reads a BC year given to the year in the item\'s own numbering', async () => {
     const [work] = await fetchClassPool(answering([lionCapital('9')]), ['Q3305213']);
-    expect(work.year).toBe(-250);
+    expect(work.made).toEqual({ year: -250, month: null, day: null, span: null, circa: false });
   });
 
-  it('keeps a BC year given to the century as the service gave it', async () => {
+  it('keeps a BC date given to the century as the service gave it, as a century', async () => {
     const [work] = await fetchClassPool(answering([lionCapital('7')]), ['Q3305213']);
-    expect(work.year).toBe(-249);
+    expect(work.made).toEqual({ year: -249, month: null, day: null, span: 'century', circa: false });
+  });
+
+  it('says about where the statement says circa', async () => {
+    const [work] = await fetchClassPool(answering([lionCapital('9', true)]), ['Q3305213']);
+    expect(work.made).toMatchObject({ year: -250, circa: true });
+  });
+
+  it('reads the Mona Lisa as Wikidata states it, 1503 to the decade, and a work nobody dates as none', async () => {
+    const [mona, undated] = await fetchClassPool(answering([
+      { ...row('Q12418', 'Mona Lisa'), inception: { value: '1503-01-01T00:00:00Z' }, inceptionPrecision: { value: '8' } },
+      row('Q1', 'Undated'),
+    ]), ['Q3305213']);
+    expect(mona.made).toEqual({ year: 1503, month: null, day: null, span: 'decade', circa: false });
+    expect(undated.made).toBeNull();
   });
 
   it('asks for the precision beside the best-ranked inception', async () => {
     const asked: string[] = [];
     await fetchClassPool((query) => { asked.push(query); return answering([])(query); }, ['Q3305213']);
-    const pool = asked.find((query) => query.includes('YEAR(?inception)'));
-    expect(pool).toMatch(/SELECT[^{]*\(YEAR\(\?inception\) AS \?year\) \?inceptionPrecision/);
+    const pool = asked.find((query) => query.includes('?inceptionPrecision'));
+    expect(pool).toMatch(/SELECT[^{]*\?inception \?inceptionPrecision \?inceptionCirca/);
+    expect(pool).toContain('pq:P1480 ?inceptionCirca');
     expect(pool).toContain('a wikibase:BestRank');
     expect(pool).toContain('wikibase:timePrecision ?inceptionPrecision');
   });

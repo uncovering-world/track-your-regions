@@ -28,6 +28,7 @@ import type {
 } from '../../types/index.js';
 import { placeAtWriteSql } from '../../db/visits.js';
 import { claimedSql } from '../../db/claims.js';
+import { findSpotJsonSql, madeJsonSql } from '../../db/workColumns.js';
 
 /**
  * Get contents (treasures) for an experience
@@ -49,9 +50,9 @@ export async function getExperienceTreasures(
       -- Whether anyone has vouched for the order the makers are stored in. The
       -- stored order is a query planner's, not the source's (ADR-0040), so a row
       -- leads with a name only where a curator claimed the column.
-      ${claimedSql('t', 'artists')} AS artists_curated, t.year,
+      ${claimedSql('t', 'artists')} AS artists_curated, ${madeJsonSql('t')} AS made,
       -- And the whole set beside it, for the curator's half of the same row: a
-      -- title or a year a curator corrected reads as the source's unless the row
+      -- title or a date a curator corrected reads as the source's unless the row
       -- says otherwise, and the correction is offered from this list (#731).
       -- Read, never derived — the claim is a fact on the row.
       t.curated_fields,
@@ -81,7 +82,7 @@ export async function getExperienceTreasures(
       -- Rashid the run stores from its discovery place -- and a row naming
       -- only the museum tells a traveller the smaller half. Null on every
       -- work no run wrote it for — a painting has a maker, not a find spot.
-      t.metadata->'foundAt' AS found_at,
+      ${findSpotJsonSql('t')} AS found_at,
       -- And the site row that spot names, where the catalogue holds one, so
       -- "found at Mycenae" is a way to Mycenae rather than a name (#894): the
       -- Archaeology site with that Wikidata id, if a reader may open it, with
@@ -97,7 +98,7 @@ export async function getExperienceTreasures(
         WHERE EXISTS (SELECT 1 FROM ${MEMBERSHIPS} site_member
                        WHERE site_member.experience_id = site.id
                          AND site_member.type = 'site'
-                         AND site_member.external_id = t.metadata->'foundAt'->>'qid'
+                         AND site_member.external_id = t.found_at_item
                          AND ${membershipOfferedSql('site_member')})
           AND ${placeOfferedSql('site')}
           AND ${hideLostSql('site')}
@@ -116,7 +117,7 @@ export async function getExperienceTreasures(
         WHERE fsl.treasure_id = t.id AND fsl.state = 'confirmed'
           -- Only where the item names no find spot: one a later run reads
           -- off the item is the row's own claim, and the link stands behind it.
-          AND t.metadata->'foundAt' IS NULL
+          AND t.found_at_item IS NULL
           AND ${placeOfferedSql('site')}
           AND ${hideLostSql('site')}
         ORDER BY site.id

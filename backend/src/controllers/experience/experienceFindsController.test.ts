@@ -3,7 +3,7 @@
  * show them. What these pin is the shape that makes every row a link a reader
  * can follow — the museum and its link gated as a reader's list gates them,
  * the museum's regions sent the way the search read sends them, one row per
- * building — and the join itself: the find's `foundAt` against the site's own
+ * building — and the join itself: the find's `found_at_item` against the site's own
  * id, on a site and nothing else.
  */
 
@@ -44,7 +44,7 @@ describe('getSiteFinds', () => {
     // a site another source wrote first keeps its finds; the type is the one
     // only the Archaeology kind has — a QID a find names is a place somebody
     // dug in, and a museum row with the same id is not the spot.
-    expect(sql).toMatch(/site_member\.experience_id = e\.id\s+AND site_member\.type = 'site'\s+AND site_member\.external_id = t\.metadata->'foundAt'->>'qid'/);
+    expect(sql).toMatch(/site_member\.experience_id = e\.id\s+AND site_member\.type = 'site'\s+AND site_member\.external_id = t\.found_at_item/);
     // And that membership offered itself, not the place through another kind.
     expect(sql).toContain(`AND ${membershipOfferedSql('site_member')})`);
     const [, params] = mockedQuery.mock.calls[0] as [string, unknown[]];
@@ -103,7 +103,7 @@ describe('getSiteFinds', () => {
   it('answers the finds with the credit each picture owes, best known first', async () => {
     const find = {
       id: 8802, external_id: 'Q1546519', name: 'Mask of Agamemnon', treasure_type: 'death mask',
-      year: -1550, image_url: 'https://commons.wikimedia.org/wiki/Special:FilePath/MaskOfAgamemnon.jpg',
+      made: { year: -1550, month: null, day: null, span: null, circa: true }, image_url: 'https://commons.wikimedia.org/wiki/Special:FilePath/MaskOfAgamemnon.jpg',
       is_iconic: true, sitelinks_count: 41,
       image_credit: { author: 'Xuan Che', license: 'CC BY 2.0', licenseUrl: null, detailsUrl: null },
       shown_at: [{ id: 14551, name: 'National Archaeological Museum of Athens', kind_id: 5,

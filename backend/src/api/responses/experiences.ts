@@ -341,6 +341,9 @@ const EndDay = z.strictObject({
   circa: z.boolean(),
 });
 
+/** When a work was made, to the precision its source states (`treasures.made_*`, #2651): 1503, the 16th century, about 100 BC. */
+export const MadeDate = EndDay.describe('When the work was made, as precisely as its source states it (#2651).');
+
 export const NoLongerMark = z.strictObject({
   cause: z.enum(['place', 'kind', 'delisted']).describe(
     'What ended: the place itself no longer stands (Nelson\'s Pillar), its standing in this kind ended while the place'
@@ -611,7 +614,7 @@ export const ExperienceTreasure = z.strictObject({
   venue_count: z.number().int().describe('How many museums hang this work (ADR-0025 decision 2).'),
   venues: z.array(WorkVenue).nullable()
     .describe('Those museums, named, for a caller who may correct the work. Null for a reader.'),
-  year: z.number().int().nullable(),
+  made: MadeDate.nullable(),
   image_url: z.string().nullable(),
   image_credit: ImageCredit.nullable(),
   is_iconic: z.boolean(),
@@ -644,7 +647,7 @@ export const SiteFind = z.strictObject({
   external_id: z.string(),
   name: z.string(),
   treasure_type: z.string(),
-  year: z.number().int().nullable(),
+  made: MadeDate.nullable(),
   image_url: z.string().nullable(),
   image_credit: ImageCredit.nullable(),
   is_iconic: z.boolean(),
