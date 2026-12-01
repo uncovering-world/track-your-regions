@@ -423,7 +423,8 @@ export interface WikidataLandmark {
   commemorates?: Commemorates;
   /**
    * Whether the pass could not read whom the place commemorates: a lead it
-   * could not fetch, or a model could not answer about (`CommemorationReadings`).
+   * could not fetch, a model could not answer about, or the two models read
+   * differently (`CommemorationReadings`).
    * The run leaves the place's *Commemorates* as it is.
    */
   commemoratesUnread?: true;

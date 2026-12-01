@@ -601,11 +601,12 @@ const NONE: FiledSubjects = { memorials: [], concerning: [], statues: [], statue
 
 /**
  * The readings of a pass, by the place's item, and the places whose
- * *Commemorates* it could not read (`unread`): a lead it could not fetch or a
- * model could not answer about, or one a deployment without both keys does
- * not ask. Of those the pass knows nothing new, so the run leaves the line
- * the place holds as it is (`SubjectReading.unread`) rather than reading a
- * key's outage as a monument that commemorates nobody.
+ * *Commemorates* it could not read (`unread`): a lead it could not fetch, a
+ * model could not answer about or the two models read differently, or one a
+ * deployment without both keys does not ask. Of those the pass knows nothing
+ * new, so the run leaves the line the place holds as it is
+ * (`SubjectReading.unread`) rather than reading a key's outage, or two
+ * models' disagreement, as a monument that commemorates nobody.
  */
 export class CommemorationReadings extends Map<string, PlaceReading> {
   readonly unread = new Set<string>();

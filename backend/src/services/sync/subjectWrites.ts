@@ -25,10 +25,13 @@
  *   runs wrote, through the same gate: a run's line always names someone, and
  *   only a curator's may be empty.
  * - **A line the pass could not read stands** (`SubjectReading.unread`): a
- *   lead its models could not be asked about says nothing new, so the place's
- *   line is neither written nor taken off. A proposal of it an earlier pass
- *   held and nobody has answered is filed again under this run, so the
- *   curator's question stays asked where the pointer moves.
+ *   lead its models could not be asked about, or read differently (#2692),
+ *   says nothing new, so the place's line is neither written nor taken off:
+ *   only an agreed reading changes it, an agreed "nobody" included. A typo
+ *   fixed in the Soviet War Memorial's lead takes no line off the memorial.
+ *   A proposal of it an earlier pass held and nobody has answered is filed
+ *   again under this run, so the curator's question stays asked where the
+ *   pointer moves.
  * - **A line is kept while a reader stands behind it** (ADR-0190): a run of a
  *   source that reads no line sends none and leaves the place's lines alone
  *   while a Public art or Monuments & memorials membership stands on the place
@@ -57,7 +60,8 @@ export interface SubjectReading {
   depicts: Depicts | null;
   /**
    * The lines the pass could not read: a lead a failed fetch or a model's
-   * failed call left unread (`CommemorationReadings.unread`). Of those it
+   * failed call left unread, or one the two models read differently
+   * (`CommemorationReadings.unread`). Of those it
    * knows nothing new, so the place's line stands: nothing is written or
    * taken off, and only a proposal an earlier pass held is filed again
    * (`openHeldLines`). The other line gives way to it as to a claimed one.

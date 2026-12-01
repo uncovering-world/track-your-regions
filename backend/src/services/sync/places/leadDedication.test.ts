@@ -10,14 +10,18 @@
  * the Great (Q8479, *Пётр I*), and the Democracy Monument (Q1186076), whose
  * Thai lead links the Siamese revolution of 1932 (Q2120252). The leads and the
  * own-language titles are short ones written for the test, in the shape of a
- * lead; no model and no wiki is asked.
+ * lead; no model and no wiki is asked. A lead the two models read
+ * differently is followed through the run's gate (`decideSubjects`, #2692).
  */
 
 import { describe, expect, it, vi, type Mock } from 'vitest';
+import type { Commemorates } from '@tyr/shared/commemorates';
 
 vi.mock('../../../db/index.js', () => ({ pool: { query: vi.fn(async () => ({ rows: [] })) } }));
 
 import { pool } from '../../../db/index.js';
+import type { HeldLines } from '../../../db/subjectWriter.js';
+import { decideSubjects, type SubjectGate, type SubjectReading } from '../subjectWrites.js';
 import { leadInstructions, type DedicationModel } from '../../ai/leadDedicationModels.js';
 import { UNTRUSTED_DATA_RULE } from '../../ai/openaiShared.js';
 import type { CommemorationWiki, PlaceReading, ResolvedArticle, SubjectKind } from './commemorates.js';
@@ -246,12 +250,14 @@ describe('reading the dedications of a run', () => {
     for (const m of reader.models) expect(m.logUsage).toHaveBeenCalledTimes(1);
   });
 
-  it('names nothing where the models disagree', async () => {
+  it('names nothing where the models disagree, and leaves the lead unread', async () => {
     const reader = {
       models: [model('claude-haiku-5-5', { 'Arch of Trajan': 'Trajan' }), model('gpt-5-mini', { 'Arch of Trajan': 'Benevento' })],
       store: memoryStore(),
     };
-    expect((await read(reader)).readings.size).toBe(0);
+    const { readings, unread } = await read(reader);
+    expect(readings.size).toBe(0);
+    expect([...unread]).toEqual([ARCH_OF_TRAJAN]);
   });
 
   it('names nothing where both name an item that is no person, occurrence or group', async () => {
@@ -390,6 +396,60 @@ describe('a model that cannot be asked about a lead', () => {
   });
 });
 
+describe('a lead the two models read differently (#2692)', () => {
+  // The Shaheed Minar's line, as both models read its lead at an earlier revision.
+  const MOVEMENT_LINE: Commemorates = {
+    via: 'lead', subjects: [{ item: LANGUAGE_MOVEMENT, label: 'Bengali language movement', articleUrl: article('Bengali_language_movement') }],
+  };
+  const MONUMENTS = 6;
+  const holding: HeldLines = { commemorates: { value: MOVEMENT_LINE, sourceIds: [MONUMENTS] } };
+  const gated: SubjectGate = { sourceId: MONUMENTS, held: true, claimed: [] };
+  const open: SubjectGate = { ...gated, held: false };
+  const agreedEarlier = () => memoryStore({
+    'Shaheed Minar, Dhaka': {
+      'claude-haiku-5-5': { revid: 1300000000, link: 'Bengali language movement' },
+      'gpt-5-mini': { revid: 1300000000, link: 'Bengali language movement' },
+    },
+  });
+  // Its lead now stands at a later revision (`LEADS`).
+  const edited = { 'Shaheed Minar, Dhaka': LEADS['Shaheed Minar, Dhaka'] };
+
+  /** What the gate does with the place's line once the run sends the pass's reading of it. */
+  async function gateAfter(reader: LeadDedicationReader, stored: HeldLines, gate: SubjectGate) {
+    const { readings, unread } = await read(reader, new Map(), edited);
+    const reading: SubjectReading = {
+      commemorates: readings.get(SHAHEED_MINAR)?.commemorates ?? null, depicts: null, ...(unread.has(SHAHEED_MINAR) ? { unread: ['commemorates'] as const } : {}),
+    };
+    return Object.assign(decideSubjects(stored, reading, gate), { unread: unread.has(SHAHEED_MINAR) });
+  }
+
+  const nothing = { write: {}, written: [], held: [], claimed: [], unread: true };
+
+  it('leaves the line an earlier agreed revision gave where the models read the edited lead differently, on this pass and the next', async () => {
+    const store = agreedEarlier();
+    const split = () => [model('claude-haiku-5-5', { 'Shaheed Minar': 'Bengali language movement' }), model('gpt-5-mini', { 'Shaheed Minar': 'East Pakistan' })];
+    expect(await gateAfter({ models: split(), store }, holding, gated)).toEqual(nothing);
+    expect(await gateAfter({ models: split(), store }, holding, open)).toEqual(nothing);
+    // The next pass reads the kept answers about the revision as it stands, asks no model, and still leaves the line.
+    const again = split();
+    expect(await gateAfter({ models: again, store }, holding, open)).toEqual(nothing);
+    for (const m of again) expect(m.ask).not.toHaveBeenCalled();
+  });
+
+  it('takes the line off where both models read the edited lead as naming nobody, held on a place a reader sees', async () => {
+    const none = () => [model('claude-haiku-5-5', {}), model('gpt-5-mini', {})];
+    const held = await gateAfter({ models: none(), store: agreedEarlier() }, holding, gated);
+    expect([held.unread, held.write]).toEqual([false, {}]);
+    expect(held.held.map((change) => [change.field, change.old, change.new])).toEqual([['subjects.commemorates', MOVEMENT_LINE, null]]);
+    expect((await gateAfter({ models: none(), store: agreedEarlier() }, holding, open)).write).toEqual({ commemorates: { value: null, sourceId: MONUMENTS } });
+  });
+
+  it('writes no line where the models read a lead never read before differently', async () => {
+    const split = [model('claude-haiku-5-5', { 'Shaheed Minar': 'Bengali language movement' }), model('gpt-5-mini', {})];
+    expect(await gateAfter({ models: split, store: memoryStore() }, {}, open)).toEqual(nothing);
+  });
+});
+
 describe('reading the lead in the language of the place\'s country (#2491)', () => {
   const peter = { qid: PETER_MONUMENT, articleUrl: null, label: 'Monument to Peter the Great' };
   const democracy = { qid: DEMOCRACY_MONUMENT, articleUrl: article('Democracy_Monument'), label: 'Democracy Monument' };
@@ -408,8 +468,8 @@ describe('reading the lead in the language of the place\'s country (#2491)', () 
     const readings = new Map<string, PlaceReading>();
     const door = wiki(OWN_LEADS);
     const data = wikidata(own, english);
-    await readLeadDedications([peter, democracy], readings, { kinds: new Map(), articles: new Map() }, door, data, reader);
-    return { readings, door, data };
+    const unread = await readLeadDedications([peter, democracy], readings, { kinds: new Map(), articles: new Map() }, door, data, reader);
+    return { readings, door, data, unread };
   }
 
   it('reads the Russian lead of a place with no English article, resolves the link on that edition, and keeps the answer under it', async () => {
@@ -440,6 +500,22 @@ describe('reading the lead in the language of the place\'s country (#2491)', () 
     });
     // The English lead was asked about first, and its "none" kept under English Wikipedia.
     expect(reader.store.keep).toHaveBeenCalledWith('enwiki', 'Democracy Monument', 'gpt-5-mini', { revid: 11, link: null });
+  });
+
+  it('reads the Thai lead where the models read the English one differently, and leaves the place unread where the Thai lead names nobody (#2692)', async () => {
+    /** A model that names `english` for the Democracy Monument's English lead and `thai` for its Thai one, or none. */
+    const reads = (id: string, english: string | null, thai: string | null): DedicationModel => {
+      const inEnglish = model(id, english ? { 'Democracy Monument': english } : {});
+      const inThai = model(id, thai ? { 'Democracy Monument': thai } : {});
+      return { ...inEnglish, ask: vi.fn(async (q) => (q.user.includes('Language of the lead') ? inThai.ask(q) : inEnglish.ask(q))) };
+    };
+    const own = { [DEMOCRACY_MONUMENT]: DEMOCRACY_OWN };
+    const agreeing = await readOwn({ models: [reads('a', 'Bangkok', THAI_REVOLUTION_TITLE), reads('b', null, THAI_REVOLUTION_TITLE)], store: memoryStore() }, own);
+    expect(agreeing.readings.get(DEMOCRACY_MONUMENT)?.commemorates?.subjects[0].item).toBe(SIAMESE_REVOLUTION);
+    expect(agreeing.unread.size).toBe(0);
+    const silent = await readOwn({ models: [reads('a', 'Bangkok', null), reads('b', null, null)], store: memoryStore() }, own);
+    expect(silent.readings.size).toBe(0);
+    expect([...silent.unread]).toEqual([DEMOCRACY_MONUMENT]);
   });
 
   it('reads no other lead on a pass whose English lead could not be fetched, and reads it where a host refused the English one', async () => {

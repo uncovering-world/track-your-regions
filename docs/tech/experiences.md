@@ -6664,6 +6664,18 @@ the pointer that moves to this run, or would be cleared, still finds the questio
 the pass did read gives way to it as to a curator's claimed line. A key's outage therefore takes
 no line off a place and asks a curator nothing new.
 
+**Two models that read a lead differently say nothing new either** (#2692). Only an agreed reading
+of the lead as it stands changes a line: both models naming the same link, or both naming none. Two
+answers about the lead's current revision that differ, one naming a link and the other none
+included, are a split (`agreedOf`). A typo fixed in an article does not change what a memorial
+commemorates, so a split is no reading of nobody. Each answer is kept per revision, so a split
+stands from one pass to the next until the lead changes again. The record of the earlier agreement
+is the line the place holds. A split English lead is no failure: the lead in the country's language
+is still read, and a link both models name there is written. A place whose split no lead answers
+with a link is unread, as above, so its line stands. A place read for the first time holds no
+line and gets none. A line an earlier step wrote, whose statement has since gone, also stands while
+the lead is split.
+
 **The lead in the country's language** (`places/ownLanguage.ts`, #2491,
 [ADR-0208](../decisions/0208-a-monuments-dedication-is-also-read-from-its-lead-in-its-countrys-language.md)).
 After the English leads, every place still without a dedication — no English article, an English

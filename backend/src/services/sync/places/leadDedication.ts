@@ -45,6 +45,15 @@
  * lead neither reading answers is unread, and the run leaves the place's line
  * as it is (`SubjectReading.unread`). A deployment without both keys reads no
  * lead, and leaves every line the step would have read as it is.
+ *
+ * Only an agreed reading changes a line, an agreed "none" included (#2692).
+ * Two answers about the lead as it stands that name different links are a
+ * split: the lead is read differently, not read as naming nobody, so a typo
+ * fixed in an article does not take a memorial's dedication off. A place
+ * whose split no other lead answers with a link is unread too, so the line an
+ * earlier agreed revision gave stands; a split is kept as any answer is, and
+ * stands from one pass to the next until the lead changes again. A split
+ * English lead is no failure: the lead in the country's language is still read.
  */
 
 // ADR-0064: raw parameterized SQL on the pool, typed by the generated rows.
@@ -314,15 +323,24 @@ async function linkOf(asked: Asked, model: DedicationModel, kept: KeptAnswer | u
   return { link, read: true };
 }
 
+/** What both models' answers about one lead come to: the article both name or null, whether it was read, and whether they named different ones. */
+interface LeadOutcome {
+  link: string | null;
+  read: boolean;
+  split?: true;
+}
+
 /**
  * The article both models name for one lead, or null. A model's answer about
  * an older revision counts only where the other names the same article: it
  * says nothing new of the lead, so where they differ, or agree on none, the
- * lead is unread, as it is where a model has no answer at all.
+ * lead is unread, as it is where a model has no answer at all. Two answers
+ * about the lead as it stands that differ are a split, and only both naming
+ * none is a reading of nobody.
  */
 async function agreedOf(
   asked: Asked, reader: LeadDedicationReader, kept: ReadonlyMap<string, KeptAnswer> | undefined,
-): Promise<{ link: string | null; read: boolean }> {
+): Promise<LeadOutcome> {
   try {
     // Both calls settle before a failure is passed on, so neither is left uncounted.
     const settled = await Promise.allSettled(reader.models.map((model) => linkOf(asked, model, kept?.get(model.model), reader)));
@@ -332,8 +350,9 @@ async function agreedOf(
     });
     if (answers.some((answer) => !answer.read)) return { link: null, read: false };
     const link = agreedLink(answers.map((answer) => answer.link));
-    if (!link && answers.some((answer) => answer.stale)) return { link: null, read: false };
-    return { link, read: true };
+    if (link) return { link, read: true };
+    if (answers.some((answer) => answer.stale)) return { link: null, read: false };
+    return answers.some((answer) => answer.link) ? { link: null, read: true, split: true } : { link: null, read: true };
   } catch (error) {
     if (reader.isCancelled?.()) throw error;
     console.warn(`[Commemorates] the lead of ${asked.title} (${asked.wiki}) was not read for a dedication: ${error instanceof Error ? error.message : String(error)}`);
@@ -342,29 +361,32 @@ async function agreedOf(
 }
 
 /**
- * Each lead's agreed article, by title, and the titles a failed call left
- * unread, `CONCURRENT_PLACES` leads at a time; a cancelled run stops asking.
+ * Each lead's agreed article, by title, the titles a failed call left unread
+ * and those the models read differently, `CONCURRENT_PLACES` leads at a time;
+ * a cancelled run stops asking.
  */
 async function agreedLinks(
   asked: readonly Asked[], reader: LeadDedicationReader, wiki: string,
-): Promise<{ agreed: Map<string, string>; unread: Set<string> }> {
+): Promise<{ agreed: Map<string, string>; unread: Set<string>; split: Set<string> }> {
   const kept = await reader.store.kept(wiki, asked.map((a) => a.title));
   const agreed = new Map<string, string>();
   const unread = new Set<string>();
+  const split = new Set<string>();
   let next = 0;
   const work = async () => {
     while (next < asked.length && !reader.isCancelled?.()) {
       const one = asked[next++];
-      const { link, read } = await agreedOf(one, reader, kept.get(one.title));
-      if (link) agreed.set(one.title, link);
-      if (!read) unread.add(one.title);
+      const outcome = await agreedOf(one, reader, kept.get(one.title));
+      if (outcome.link) agreed.set(one.title, outcome.link);
+      if (!outcome.read) unread.add(one.title);
+      if (outcome.split) split.add(one.title);
     }
   };
   // Every worker settles before a failure is passed on, so the calls still in flight are counted in the usage logged.
   const settled = await Promise.allSettled(Array.from({ length: Math.min(CONCURRENT_PLACES, asked.length) }, work));
   const failed = settled.find((result): result is PromiseRejectedResult => result.status === 'rejected');
   if (failed) throw failed.reason;
-  return { agreed, unread };
+  return { agreed, unread, split };
 }
 
 /** What the step reads of Wikidata through the run's door. */
@@ -386,6 +408,8 @@ interface Pass {
   wikidata: LeadWikidata;
   reader: LeadDedicationReader;
   asked: number;
+  /** The places one of whose leads, on any edition, the two models read differently. */
+  split: Set<string>;
 }
 
 /** What the run's reading says each item is, and, off English Wikipedia, each item's English article, where the pass does not know them yet. */
@@ -424,7 +448,8 @@ async function writeAgreed(edition: Edition, titleOf: ReadonlyMap<string, string
 /**
  * The leads of one edition, by the place each is the article of, read and
  * written: the places whose lead a failed fetch or call, or a model's
- * unreadable answer, left unread are answered.
+ * unreadable answer, left unread are answered, and those whose lead the models
+ * read differently are added to the pass's `split`.
  */
 async function readEdition(edition: Edition, titleOf: ReadonlyMap<string, string>, pass: Pass): Promise<Set<string>> {
   const english = edition.wiki === ENGLISH.wiki;
@@ -436,8 +461,9 @@ async function readEdition(edition: Edition, titleOf: ReadonlyMap<string, string
     return linked.length ? [{ title, name: nameOf.get(title) ?? title, revid, text, titles: linked, offered, wiki: edition.wiki, language: edition.language }] : [];
   });
   pass.asked += asked.length;
-  const { agreed, unread } = await agreedLinks(asked, pass.reader, edition.wiki);
+  const { agreed, unread, split } = await agreedLinks(asked, pass.reader, edition.wiki);
   if (agreed.size) await writeAgreed(edition, titleOf, agreed, pass);
+  for (const [qid, title] of titleOf) if (split.has(title)) pass.split.add(qid);
   // A lead whose fetch failed is unread as one whose call failed is; a lead a host refused is none.
   const failed = leads.failed ?? new Set<string>();
   return new Set([...titleOf].filter(([, title]) => unread.has(title) || failed.has(title)).map(([qid]) => qid));
@@ -463,7 +489,8 @@ function byEdition(own: ReadonlyMap<string, OwnArticle>): Array<[Edition, Map<st
  * and `articles` learn the items named; `wikidata` is the run's door to what
  * a subject is, to a place's own-language article and to an item's English
  * article. Answers the places whose lead a failed fetch or call left unread,
- * of whom the pass knows nothing new; a cancelled pass answers none.
+ * or the models read differently with no other lead naming a link, of whom
+ * the pass knows nothing new; a cancelled pass answers none.
  */
 export async function readLeadDedications(
   places: readonly CommemorationPlace[],
@@ -473,7 +500,9 @@ export async function readLeadDedications(
   wikidata: LeadWikidata,
   reader: LeadDedicationReader,
 ): Promise<Set<string>> {
-  const pass: Pass = { places: new Map(places.map((place) => [place.qid, place])), readings, stores, wiki, wikidata, reader, asked: 0 };
+  const pass: Pass = {
+    places: new Map(places.map((place) => [place.qid, place])), readings, stores, wiki, wikidata, reader, asked: 0, split: new Set(),
+  };
   const unanswered = (qid: string) => !readings.get(qid)?.commemorates;
   const englishTitles = new Map(places.flatMap((place) => {
     const title = unanswered(place.qid) ? enwikiTitleOf(place.articleUrl) : null;
@@ -482,11 +511,13 @@ export async function readLeadDedications(
   try {
     const unread = englishTitles.size ? await readEdition(ENGLISH, englishTitles, pass) : new Set<string>();
     const rest = [...pass.places.keys()].filter((qid) => unanswered(qid) && !unread.has(qid));
-    if (!rest.length || reader.isCancelled?.()) return unread;
-    for (const [edition, titleOf] of byEdition(await wikidata.ownArticles(rest))) {
-      if (reader.isCancelled?.()) return unread;
+    const own = rest.length && !reader.isCancelled?.() ? byEdition(await wikidata.ownArticles(rest)) : [];
+    for (const [edition, titleOf] of own) {
+      if (reader.isCancelled?.()) break;
       for (const qid of await readEdition(edition, titleOf, pass)) unread.add(qid);
     }
+    // A lead the models read differently, and no other lead answered with a link, says nothing new of the place.
+    for (const qid of pass.split) if (unanswered(qid)) unread.add(qid);
     return unread;
   } finally {
     // A cancelled pass has paid for the calls it made too.
