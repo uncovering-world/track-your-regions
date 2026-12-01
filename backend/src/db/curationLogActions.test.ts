@@ -48,6 +48,7 @@ import {
   COMMEMORATION_STEPS, CURATOR_COMMEMORATION, SUBJECT_LINES, SUBJECT_READ_FROM, WARS_NARROWED_BY_EVENT, WARS_NARROWED_BY_LEAD,
   WARS_NARROWED_TO_PERSON, type CommemorationVia, type SubjectLine, type SubjectReadFrom,
 } from '@tyr/shared/commemorates';
+import { MAKER_ROLES, type MakerRole } from '@tyr/shared/makers';
 import {
   CHECK_VALUES,
   type AuthProvider as SchemaAuthProvider,
@@ -178,5 +179,12 @@ describe('the claims and the gate passes the schema holds (#2650)', () => {
   it('name exactly why a field written on a held place was asked of no one', () => {
     expectTypeOf<GatePass>().toEqualTypeOf<CheckValue<'experience_sync_change_fields', 'passed_as'>>();
     expect([...GATE_PASSES]).toEqual([...CHECK_VALUES.experience_sync_change_fields.passed_as]);
+  });
+});
+
+describe('the maker roles both sides import (#2651)', () => {
+  it('name exactly the roles a maker may hold', () => {
+    expectTypeOf<MakerRole>().toEqualTypeOf<CheckValue<'experience_makers', 'role'>>();
+    expect([...MAKER_ROLES]).toEqual([...CHECK_VALUES.experience_makers.role]);
   });
 });

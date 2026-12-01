@@ -2815,12 +2815,12 @@ COMMENT ON COLUMN experiences.name_local IS 'Multilingual names: {"en": "...", "
 COMMENT ON COLUMN experiences.location IS 'The record''s coordinate. Held to its shape by experiences_shape_holds (ADR-0218): none on a record of shape none, which is its parts and has no point of its own.';
 COMMENT ON COLUMN experiences.boundary IS 'Optional boundary polygon for experiences with defined areas';
 COMMENT ON COLUMN experiences.country_codes IS 'ISO country codes, array for transboundary sites';
-COMMENT ON COLUMN experiences.metadata IS 'The place''s own source data (website, Wikipedia article, picture credit, UNESCO page); a kind''s facts are on its membership (ADR-0153)';
+COMMENT ON COLUMN experiences.metadata IS 'The place''s own source data (website, Wikipedia article, picture credit, UNESCO page); a kind''s facts are tables of their own (ADR-0225 decision 11)';
 COMMENT ON COLUMN experiences.curated_fields IS 'What a curator has claimed on this place, so every run keeps the stored value: column names (name, subtitle, description, image_url, ...) and, for metadata, one entry per key (metadata.website, metadata.wikipediaUrl), from the closed list of db/init/02-gate.sql (ADR-0225 decision 7). Never the bare name metadata (ADR-0077 decision 3): a claim is in the grain the run records, so every key it protects is a key a curator can be asked about.';
 
--- A kind's own fact is never the place's (ADR-0153): it lives on the kind's
--- membership (`source_records.facts`), where no other kind's run
--- writes over it. The readership notes are the keys three runs once kept them
+-- A kind's own fact is never the place's metadata (ADR-0153, ADR-0225 decision
+-- 11): a place's makers are rows (db/init/07-makers.sql), and what a rule read
+-- is its record's (db/init/03-admission.sql). The readership notes are the keys three runs once kept them
 -- under. The tier that admitted a row, where it is the surroundings one, is
 -- the kind's too (ADR-0171, ADR-0178, #2178). db/migrations/178-a-kind-keeps-its-own-facts.sql,
 -- 180-the-inscription-is-the-world-heritage-kinds.sql and
@@ -3227,10 +3227,6 @@ CREATE TABLE IF NOT EXISTS source_records (
     -- The label the source sent, before a twin's suffix (#1967).
     reported_label TEXT,
     wikidata_items TEXT[],
-    -- The kind's own facts about the place, written by its run every pass: a
-    -- monument's year and makers, the classes its rule read, a World Heritage
-    -- Site's inscription (ADR-0153). A shown one waits behind the gate.
-    facts JSONB NOT NULL DEFAULT '{}'::jsonb,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     UNIQUE (experience_id, kind_id),
@@ -3267,10 +3263,6 @@ ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_image_credit JSONB;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_wikipedia_url TEXT;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_label TEXT;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS wikidata_items TEXT[];
--- db/migrations/178-a-kind-keeps-its-own-facts.sql for a database whose places
--- still hold them.
-ALTER TABLE source_records ADD COLUMN IF NOT EXISTS facts JSONB NOT NULL DEFAULT '{}'::jsonb;
-COMMENT ON COLUMN source_records.facts IS 'The kind''s own facts about the place (a monument''s year and creators), written by the source''s run every pass; no reader is shown them. No other kind''s run writes them, and a refused membership keeps its own (ADR-0153, ADR-0154, #1775). What the kind''s rule read is in record_rule_reads, the tier that admitted it in source_records.tier, and why it admitted or refused it in source_records.admission_code (db/init/03-admission.sql, #2650). A World Heritage Site''s inscription is in tables of its own (db/init/10-world-heritage.sql, #2648).';
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_pin_verdict VARCHAR(10);
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_question_verdict VARCHAR(10);
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_questioned_at TIMESTAMPTZ;
@@ -8147,7 +8139,6 @@ ALTER TABLE source_records ADD COLUMN IF NOT EXISTS part_role character varying(
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS refused_at timestamp with time zone;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS refused_by integer;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_length_m integer;
-ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_makers jsonb;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_region_codes character(3)[];
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_region_items character varying(20)[];
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_region_labels text[];
@@ -8651,21 +8642,6 @@ CREATE TABLE IF NOT EXISTS experience_websites (
     CONSTRAINT experience_websites_not_whc CHECK (url !~* '^https?://([a-z0-9-]+\.)*whc\.unesco\.org')
         -- never the Centre's page as "official"; that is unesco_url
 );
-
-CREATE TABLE IF NOT EXISTS experience_makers (
-    experience_id integer NOT NULL CONSTRAINT experience_makers_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
-    ordinal       smallint NOT NULL CONSTRAINT experience_makers_ordinal_check CHECK (ordinal >= 0),
-        -- the source's order: Nelson's Pillar 0 = its architect, 1 = its sculptor
-    maker_item    varchar(16) CONSTRAINT experience_makers_maker_item_check CHECK (maker_item ~ '^Q[1-9][0-9]*$'),
-        -- the maker's Wikidata item; NULL for a maker known only by name
-    maker_label   varchar(250) NOT NULL,
-        -- 'William Wilkins' (architect of Nelson's Pillar); 'Thomas Kirk' (its statue)
-    role          varchar(9) NOT NULL CONSTRAINT experience_makers_role_check CHECK (role IN ('creator', 'architect')),
-        -- MAKER_ROLES in @tyr/shared/makers: P170 → creator, P84 → architect
-    CONSTRAINT experience_makers_pkey PRIMARY KEY (experience_id, ordinal),
-    CONSTRAINT experience_makers_label_stored CHECK (maker_label = btrim(maker_label) AND maker_label <> '')
-);
-CREATE UNIQUE INDEX IF NOT EXISTS experience_makers_once ON experience_makers (experience_id, maker_item, role) WHERE maker_item IS NOT NULL;
 
 -- #2125: derived from geometry, unlike "part of". A visit to the
 -- inner record reads the outer as visited, and the outer is not counted in "k of N".

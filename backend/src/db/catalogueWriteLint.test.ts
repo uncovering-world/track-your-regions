@@ -34,6 +34,7 @@ const REGION_WRITE = /^regions is written by its writer modules only/;
 const PERIOD_WRITE = /^place_periods and record_periods are written by their writer module only/;
 const HERITAGE_WRITE = /^record_heritage_inscriptions and record_danger_periods are written by their writer module only/;
 const SUBJECT_WRITE = /^experience_subject_lines and experience_subjects are written by their writer module only/;
+const MAKER_WRITE = /^experience_makers is written by its writer module only/;
 const LISTING_WRITE = /^record_listings is written by its writer module only/;
 const PROPOSAL_WRITE = /^experience_time_proposals is written by its writer module only/;
 const SEASON_WRITE = /^place_seasons is written by its writer module only/;
@@ -191,6 +192,21 @@ describe('the catalogue lint rules', () => {
     ['the seed', 'export const q = `INSERT INTO experience_subjects (experience_id, line, ordinal) VALUES ($1, $2, 0)`;\n', 'src/db/seed/lint-fixture.ts'],
   ])('lets a write to a place\'s subject lines stand where it belongs, or a statement that is no write: %s', async (_, code, file) => {
     expect((await reported(code, file)).some(m => SUBJECT_WRITE.test(m))).toBe(false);
+  });
+
+  it.each([
+    ['a maker written in the run\'s upsert', 'export const q = `INSERT INTO experience_makers (experience_id, ordinal, maker_label, role) VALUES ($1, 0, $2, $3)`;\n', 'src/services/sync/experienceUpsert.ts'],
+    ['a list taken off in the curator\'s edit', 'export const q = `DELETE FROM experience_makers WHERE experience_id = $1`;\n', 'src/controllers/experience/curationEditController.ts'],
+    ['a role changed in a sync service', "export const q = 'update experience_makers set role = $2 where experience_id = $1';\n", 'src/services/sync/lint-fixture.ts'],
+  ])('refuses a write to a place\'s makers outside its writer (#2651): %s', async (_, code, file) => {
+    expect((await reported(code, file)).some(m => MAKER_WRITE.test(m))).toBe(true);
+  });
+
+  it.each([
+    ['a read', 'export const q = `SELECT maker_label, role FROM experience_makers WHERE experience_id = $1`;\n', 'src/controllers/experience/experienceQueryController.ts'],
+    ['the writer module', 'export const q = `DELETE FROM experience_makers WHERE experience_id = $1`;\n', 'src/db/makerWriter.ts'],
+  ])('lets a write to a place\'s makers stand where it belongs, or a statement that is no write: %s', async (_, code, file) => {
+    expect((await reported(code, file)).some(m => MAKER_WRITE.test(m))).toBe(false);
   });
 
   it.each([

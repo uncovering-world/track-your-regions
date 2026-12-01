@@ -90,7 +90,7 @@ ALTER TABLE experiences ADD CONSTRAINT experiences_curated_fields_check CHECK (c
     'country_codes', 'country_names', 'image_url',
     'metadata.website', 'metadata.wikipediaUrl', 'metadata.imageCredit', 'metadata.descriptionAdaptedFrom',
     'metadata.unescoUrl',
-    'subjects.commemorates', 'subjects.depicts']::varchar[]);
+    'subjects.commemorates', 'subjects.depicts', 'makers']::varchar[]);
 ALTER TABLE source_records DROP CONSTRAINT IF EXISTS source_records_curated_fields_check;
 ALTER TABLE source_records ADD CONSTRAINT source_records_curated_fields_check CHECK (curated_fields <@ ARRAY[
     'admission', 'type', 'wikidata_items', 'heritage.criteria', 'heritage.area', 'heritage.danger']::varchar[]);

@@ -1684,7 +1684,6 @@ export interface SourceRecordsRow {
   reported_wikipedia_url: string | null;
   reported_label: string | null;
   wikidata_items: string[] | null;
-  facts: unknown;
   created_at: Date;
   updated_at: Date;
   reported_location_rough: string | null;
@@ -1697,7 +1696,6 @@ export interface SourceRecordsRow {
   refused_at: Date | null;
   refused_by: number | null;
   reported_length_m: number | null;
-  reported_makers: unknown | null;
   reported_region_codes: string[] | null;
   reported_region_items: string[] | null;
   reported_region_labels: string[] | null;
@@ -1714,6 +1712,7 @@ export interface SourceRecordsRow {
   admission_question_code: string | null;
   admission_question_evidence: unknown | null;
   gone: boolean;
+  reported_makers: unknown | null;
 }
 
 /** The table `treasures`. */
@@ -2707,7 +2706,7 @@ export const CHECK_VALUES = {
     source_membership: ["present", "former"],
   },
   experience_makers: {
-    role: ["creator", "architect"],
+    role: ["creator", "architect", "engineer", "cast_by"],
   },
   experience_merge_proposals: {
     answer: ["one", "two", "part_of"],
@@ -2817,7 +2816,7 @@ export const CHECK_VALUES = {
   experiences: {
     access: ["open", "restricted", "none"],
     access_reason: ["men_only", "permit", "guided_only", "outside_only"],
-    curated_fields: ["name", "name_local", "subtitle", "description", "tags", "location", "boundary", "path", "country_codes", "country_names", "image_url", "metadata.website", "metadata.wikipediaUrl", "metadata.imageCredit", "metadata.descriptionAdaptedFrom", "metadata.unescoUrl", "subjects.commemorates", "subjects.depicts"],
+    curated_fields: ["name", "name_local", "subtitle", "description", "tags", "location", "boundary", "path", "country_codes", "country_names", "image_url", "metadata.website", "metadata.wikipediaUrl", "metadata.imageCredit", "metadata.descriptionAdaptedFrom", "metadata.unescoUrl", "subjects.commemorates", "subjects.depicts", "makers"],
     shape: ["point", "area", "line", "none"],
     source_membership: ["present", "former"],
     status: ["active", "draft", "archived"],

@@ -21,6 +21,7 @@
     "./lifecycle": "./src/lifecycle.ts",
     "./lifetime": "./src/lifetime.ts",
     "./links": "./src/links.ts",
+    "./makers": "./src/makers.ts",
     "./moves": "./src/moves.ts",
     "./openapi": "./src/openapi.generated.json",
     "./pictures": "./src/pictures.ts",

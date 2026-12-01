@@ -1,0 +1,65 @@
+/**
+ * The writes to a place's makers (#2651, ADR-0225 decisions 7 and 11): who
+ * made it and in what role (`experience_makers`, `db/init/07-makers.sql`), a
+ * list in its order.
+ *
+ * The table's writer is this module alone, which the backend lint holds
+ * (`MAKER_WRITE_RULES`, ADR-0069). Every write is made under the place's lock
+ * and requires its `LockedExperience`, so a run writing a place and a curator
+ * editing it never interleave. Whether to write (the gate, a curator's claim,
+ * another source's view) is the caller's: `services/sync/makerWrites.ts` for a
+ * run, the publish of a held list and a curator's accept of the source's,
+ * `curationEditController.ts` for a curator's edit.
+ *
+ * A list is written whole: the place's rows are taken off and the list then
+ * written in its order, so a write leaves exactly the list it was given.
+ */
+
+import type { PoolClient } from 'pg';
+import { isMakerRole, type Maker } from '@tyr/shared/makers';
+import type { LockedExperience } from './experienceWriter.js';
+
+/** Write the place's makers whole: the list in its order, or none for an empty list. */
+export async function writeMakers(client: PoolClient, lock: LockedExperience, makers: readonly Maker[]): Promise<void> {
+  await client.query('DELETE FROM experience_makers WHERE experience_id = $1', [lock.id]);
+  if (makers.length === 0) return;
+  await client.query(
+    `INSERT INTO experience_makers (experience_id, ordinal, maker_item, maker_label, role)
+     SELECT $1, m.ordinal, m.item, m.label, m.role
+       FROM jsonb_to_recordset($2::jsonb) AS m(ordinal smallint, item text, label text, role text)`,
+    [lock.id, JSON.stringify(makers.map((maker, ordinal) => ({ ordinal, item: maker.item ?? null, label: maker.label, role: maker.role })))],
+  );
+}
+
+interface MakerRow {
+  experience_id: number;
+  maker_item: string | null;
+  maker_label: string;
+  role: string;
+}
+
+/**
+ * The makers each place holds, in their order, read on the caller's
+ * connection: under the place's lock where the caller writes after it. A place
+ * that holds none has no entry.
+ */
+async function makersOfPlaces(client: Pick<PoolClient, 'query'>, placeIds: readonly number[]): Promise<Map<number, Maker[]>> {
+  const out = new Map<number, Maker[]>();
+  if (placeIds.length === 0) return out;
+  const result = await client.query<MakerRow>(
+    `SELECT experience_id, maker_item, maker_label, role FROM experience_makers
+      WHERE experience_id = ANY($1::int[]) ORDER BY experience_id, ordinal`,
+    [placeIds],
+  );
+  for (const row of result.rows) {
+    if (!isMakerRole(row.role)) continue;
+    const maker: Maker = { ...(row.maker_item ? { item: row.maker_item } : {}), label: row.maker_label, role: row.role };
+    out.set(row.experience_id, [...out.get(row.experience_id) ?? [], maker]);
+  }
+  return out;
+}
+
+/** The makers one place holds, in their order. */
+export async function placeMakers(client: Pick<PoolClient, 'query'>, placeId: number): Promise<Maker[]> {
+  return (await makersOfPlaces(client, [placeId])).get(placeId) ?? [];
+}

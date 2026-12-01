@@ -167,6 +167,12 @@
    "when": "with its line, written whole"
   },
   {
+   "table": "experience_makers",
+   "writer": "db/makerWriter.ts",
+   "reader": "controllers/experience/experienceQueryController.ts",
+   "when": "a run of the seven place kinds, a curator's edit and the publish of a held list, under the place's lock"
+  },
+  {
    "table": "record_heritage_inscriptions",
    "writer": "db/heritageWriter.ts",
    "reader": "db/inscription.ts",
