@@ -144,6 +144,13 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
     expect(notes).toEqual(expect.arrayContaining(['Kept as the curator wrote it', 'Left waiting: 1']));
   });
 
+  it('lays an arrival a run let in, gone at a dated end, out as out, then in under "No longer there" (#2682)', () => {
+    expect(actRows(act('published', { catalogue: 'dated-end', endProperty: 'P576', endYear: 2007 }, 'Bridges & engineering marvels'))).toEqual([
+      { fact: 'Bridges & engineering marvels', before: 'Out', after: 'In, under “No longer there”' },
+      { fact: null, note: 'Gone since 2007, as Wikidata dates it' },
+    ]);
+  });
+
   it("lays a run's refusal of a place it had let in out as in, then out, by the rule (#2650)", () => {
     expect(actRows(act('admission_changed', null, 'Archaeology', 5))).toEqual([
       { fact: 'Archaeology', before: 'In, by the rule', after: 'Out, by the rule' },

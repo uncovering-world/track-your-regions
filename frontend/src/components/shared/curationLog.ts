@@ -34,6 +34,7 @@ import { commemoratesOf, subjectLineParts } from '@tyr/shared/commemorates';
 import { fieldLabel } from '../curation/fieldMeaning';
 import { heritageValueText } from '../../utils/heritageWords';
 import { plural } from '../../utils/plural';
+import { yearLabel } from '../../utils/yearLabel';
 import { creators } from '../../utils/creatorList';
 import { typeLabelFor } from '../../utils/experienceTypes';
 import { creditSentence } from './ImageCreditLine';
@@ -383,6 +384,12 @@ export function releasedContents(d: Record<string, unknown>): string[] {
   return lines;
 }
 
+/** What a run read in letting in a place gone at a dated end, unasked (ADR-0228): "Gone since 2007, as Wikidata dates it". */
+export function datedEndLine(d: Record<string, unknown>): string | null {
+  if (d.catalogue !== 'dated-end' || typeof d.endYear !== 'number') return null;
+  return `Gone since ${yearLabel(d.endYear)}, as Wikidata dates it`;
+}
+
 /**
  * A publication, in what it wrote and what it made visible.
  *
@@ -394,6 +401,8 @@ export function releasedContents(d: Record<string, unknown>): string[] {
  */
 function formatPublished(d: Record<string, unknown>): string | null {
   const lines: string[] = [];
+  const datedEnd = datedEndLine(d);
+  if (datedEnd) lines.push(datedEnd);
   const applied = fieldNames(d.fields);
   const kept = fieldNames(d.claimedFieldsSkipped);
   if (applied.length > 0) lines.push(`Applied: ${applied.map(fieldLabel).join(', ')}`);
@@ -987,13 +996,15 @@ export function catalogueMerge(entry: { action: string; details?: unknown }): bo
  * or null for a curator's row: its own merge of two places on one Wikidata
  * item (ADR-0086), its own acceptance of component candidates of the
  * point's own name at the point (ADR-0141), its own *part of* read off
- * Wikidata's statement (ADR-0150), and a run that refused a place it had let
- * in (#2650).
+ * Wikidata's statement (ADR-0150), a run that refused a place it had let in
+ * (#2650), and a run that let in a place gone at a date its source gives
+ * (ADR-0228).
  */
 export function catalogueActor(entry: { action: string; details?: unknown }): string | null {
   if (catalogueMerge(entry)) return 'The catalogue — one Wikidata item';
   if (entry.action === 'admission_changed') return 'A run';
   const details = entry.details as { catalogue?: unknown } | null | undefined;
+  if (entry.action === 'published' && details?.catalogue === 'dated-end') return 'A run';
   if (entry.action === 'component_items_answered' && details?.catalogue === 'exact') {
     return 'The catalogue — the same name at the point';
   }
