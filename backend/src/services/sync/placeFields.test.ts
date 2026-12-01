@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { PLACE_FIELDS, placeFieldMark } from '@tyr/shared/placeFields';
 import { computeChangeSet, SYNC_OWNED_METADATA_KEYS, type ExperienceSnapshot } from './changeSet.js';
-import { FAMILY_FIELDS, WRITTEN_BY_SOURCES } from './fieldFamilies.js';
+import { FAMILY_FIELDS } from './fieldFamilies.js';
 import { KIND_FACT_KEYS } from './kindFacts.js';
 import { REPORTED_SAYS } from '@tyr/shared/lifetime';
 import { HERITAGE_FIELDS } from '@tyr/shared/heritage';
+import { SUBJECT_LINE_FIELDS } from '@tyr/shared/commemorates';
 
 /**
  * Every field a run writes carries a mark saying whether a reader is shown it
@@ -25,13 +26,12 @@ const OTHER_VALUES: ExperienceSnapshot = {
 
 /**
  * The metadata keys the runs write: each family's own on the place
- * (`FAMILY_FIELDS`), the keys only some sources write (`WRITTEN_BY_SOURCES`),
- * the keys a kind's run keeps on its membership, the keys a run computes about
+ * (`FAMILY_FIELDS`), the keys a kind's run keeps on its membership, the keys a run computes about
  * its pass, and the two both families write and neither owns, the Wikipedia
  * article and the picture's credit.
  */
 const METADATA_KEYS = [...new Set([
-  ...FAMILY_FIELDS.unesco.metadata, ...FAMILY_FIELDS.wikidata.metadata, ...Object.keys(WRITTEN_BY_SOURCES), ...KIND_FACT_KEYS,
+  ...FAMILY_FIELDS.unesco.metadata, ...FAMILY_FIELDS.wikidata.metadata, ...KIND_FACT_KEYS,
   ...SYNC_OWNED_METADATA_KEYS, 'wikipediaUrl', 'imageCredit',
 ])];
 
@@ -58,6 +58,8 @@ describe('the reader mark of every field a run writes', () => {
       ...REPORTED_SAYS,
       // What the List says of a World Heritage Site, which the run files beside it (`heritageWrites.ts`, #2648).
       ...Object.values(HERITAGE_FIELDS),
+      // A monument's subject lines, which the run files beside it (`subjectWrites.ts`, #2650).
+      ...Object.values(SUBJECT_LINE_FIELDS),
     ]);
     expect(Object.keys(PLACE_FIELDS).filter(field => !written.has(field))).toEqual([]);
   });

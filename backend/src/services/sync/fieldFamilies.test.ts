@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FAMILY_FIELDS, fieldsOfOthers, keptForFamilies, WRITTEN_BY_SOURCES } from './fieldFamilies.js';
+import { FAMILY_FIELDS, fieldsOfOthers, keptForFamilies } from './fieldFamilies.js';
 
 /**
  * A run writes another family's fields as the place holds them (ADR-0109,
@@ -67,37 +67,5 @@ describe('a kind\'s own field, which no family keeps (ADR-0153)', () => {
         expect([sourceId, key, kept.includes(key)]).toEqual([sourceId, key, false]);
       }
     }
-  });
-});
-
-describe('whom or what a place commemorates, which only Public art and Monuments & memorials read (#2144)', () => {
-  const LINCOLN = { via: 'commemorates', subjects: [{ item: 'Q91', label: 'Abraham Lincoln', articleUrl: null }] };
-
-  it('is written by Public art and Monuments & memorials, and kept by another source while one of them stands', () => {
-    expect([...WRITTEN_BY_SOURCES.commemorates]).toEqual([3, 6]);
-    for (const sourceId of [3, 6]) expect([sourceId, fieldsOfOthers(sourceId, [4]).metadata.includes('commemorates')]).toEqual([sourceId, false]);
-    // A memorial church's worship run, UNESCO's and Towers' runs keep it while a writer's membership stands.
-    for (const [sourceId, others] of [[4, [6]], [1, [3]], [7, [6]], [4, [3, 6]]] as const) {
-      expect([sourceId, fieldsOfOthers(sourceId, others).metadata.includes('commemorates')]).toEqual([sourceId, true]);
-    }
-    // Once Monuments & memorials refused the place, or never held it, no writer stands behind the value:
-    // the run's own record, which has none, goes to the gate as a removal (ADR-0190).
-    for (const [sourceId, others] of [[4, []], [5, [4]], [2, []], [8, [7]], [9, []]] as const) {
-      expect([sourceId, fieldsOfOthers(sourceId, others).metadata.includes('commemorates')]).toEqual([sourceId, false]);
-    }
-    // A refusal leaves the membership listed: Monuments & memorials still lists the memorial church,
-    // and refused it, so it stands behind nothing it wrote.
-    expect(fieldsOfOthers(4, [6], []).metadata).not.toContain('commemorates');
-    expect(fieldsOfOthers(4, [3, 6], [3]).metadata).toContain('commemorates');
-    // The family fields still follow every standing membership, admitted or not.
-    expect(fieldsOfOthers(2, [1], []).metadata).toContain('unescoUrl');
-  });
-
-  it('is put back as the place holds it under a run that does not write it, and left out where the place holds none', () => {
-    const stored = { ...STORED, metadata: { ...STORED.metadata, commemorates: LINCOLN } };
-    const worship = fieldsOfOthers(4, [6]);
-    expect(keptForFamilies(RUN, stored, worship).metadata).toHaveProperty('commemorates', LINCOLN);
-    expect(keptForFamilies({ ...RUN, metadata: { ...RUN.metadata, commemorates: LINCOLN } }, STORED, worship).metadata)
-      .not.toHaveProperty('commemorates');
   });
 });

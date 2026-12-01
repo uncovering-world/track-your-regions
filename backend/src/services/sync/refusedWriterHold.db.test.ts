@@ -1,5 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
+import { placeSubjectLines } from '../../db/subjectWriter.js';
+import type { Commemorates } from '@tyr/shared/commemorates';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from './experienceUpsert.js';
 
 /**
@@ -10,17 +12,18 @@ import { upsertExperienceRecord, type ExperienceUpsertParams } from './experienc
  * The fixture is the Karl Marx Monument in Chemnitz as the dev catalogue held
  * it on 2026-11-09: refused by Public art, which a curator passed, and offered
  * by Monuments & memorials. Both sources are gated and both read whom the
- * place commemorates (ADR-0190). Ids are the fixture's own, deleted before
- * and after.
+ * place commemorates, a line of its own (#2650). Ids are the fixture's own,
+ * deleted before and after.
  */
 
 const MONUMENT = 9460;
 const MONUMENT_QID = 'Q9460902';
 
-const MARX = { item: 'Q9061', label: 'Karl Marx', articleUrl: null };
-const ENGELS = { item: 'Q34666', label: 'Friedrich Engels', articleUrl: null };
+// Read from the monument's P547 statements; the ids are in Wikidata's shape, not the live ones.
+const MARX = { item: 'Q9061', label: 'Karl Marx', articleUrl: null, readFrom: 'statement' as const, statement: 'Q9460902$0A1B2C3D-0000-4000-8000-000000000001' };
+const ENGELS = { item: 'Q34666', label: 'Friedrich Engels', articleUrl: null, readFrom: 'statement' as const, statement: 'Q9460902$0A1B2C3D-0000-4000-8000-000000000002' };
 const STORED = { via: 'commemorates', subjects: [MARX] };
-const RUN = { via: 'commemorates', subjects: [MARX, ENGELS] };
+const RUN: Commemorates = { via: 'commemorates', subjects: [MARX, ENGELS] };
 /** An outline around the monument, which no source holds yet. */
 const OUTLINE = 'POLYGON((12.9200 50.8350, 12.9212 50.8350, 12.9212 50.8364, 12.9200 50.8364, 12.9200 50.8350))';
 
@@ -51,7 +54,8 @@ const record = (sourceId: number): ExperienceUpsertParams => ({
   countryCodes: ['DE'],
   countryNames: ['Germany'],
   imageUrl: null,
-  metadata: { wikidataQid: MONUMENT_QID, commemorates: RUN },
+  metadata: { wikidataQid: MONUMENT_QID },
+  subjects: { commemorates: RUN, depicts: null },
 });
 
 async function clear(): Promise<void> {
@@ -74,7 +78,14 @@ async function given(memberships: { publicArt: [string, string]; monuments: [str
   await pool.query(
     `INSERT INTO experiences (id, source_id, external_id, name, metadata, location)
      VALUES ($1, $2, $3, 'Karl Marx Monument', $4, ST_SetSRID(ST_MakePoint(12.9206, 50.8357), 4326))`,
-    [MONUMENT, mon.id, MONUMENT_QID, JSON.stringify({ wikidataQid: MONUMENT_QID, commemorates: STORED })],
+    [MONUMENT, mon.id, MONUMENT_QID, JSON.stringify({ wikidataQid: MONUMENT_QID })],
+  );
+  // The line Monuments & memorials' run wrote: Karl Marx alone.
+  await pool.query(`INSERT INTO experience_subject_lines (experience_id, line, via) VALUES ($1, 'commemorates', 'commemorates')`, [MONUMENT]);
+  await pool.query(
+    `INSERT INTO experience_subjects (experience_id, line, ordinal, item, label, source_id, read_from, statement)
+     VALUES ($1, 'commemorates', 0, $2, $3, $4, 'statement', $5)`,
+    [MONUMENT, MARX.item, MARX.label, mon.id, MARX.statement],
   );
   const passed = (state: string) => (state === 'pending' ? null : new Date());
   await pool.query(
@@ -92,9 +103,7 @@ async function given(memberships: { publicArt: [string, string]; monuments: [str
   }
 }
 
-const commemorates = async () => (await pool.query<{ value: unknown }>(
-  `SELECT metadata -> 'commemorates' AS value FROM experiences WHERE id = $1`, [MONUMENT],
-)).rows[0].value;
+const commemorates = async () => (await placeSubjectLines(pool, MONUMENT)).commemorates?.value;
 
 const pointers = async () => Object.fromEntries((await pool.query<{ source_id: number; pointer: number | null }>(
   `SELECT source_id, pending_change_sync_log_id AS pointer FROM source_records WHERE experience_id = $1`,
@@ -122,13 +131,13 @@ describe("a place field's change on a refused membership (#2391)", () => {
     // and the place keeps what it holds.
     expect(asked(preview)).toEqual([]);
     expect(asked(refusing)).toEqual([]);
-    expect(refusing.changeSet.changedFields.map(f => f.field)).not.toContain('metadata.commemorates');
+    expect(refusing.changeSet.changedFields.map(f => f.field)).not.toContain('subjects.commemorates');
     expect(await commemorates()).toEqual(STORED);
     expect((await pointers())[publicArt]).toBeNull();
 
     // The kind that offers it asks, once.
     const offering = await upsertExperienceRecord(record(monuments), { syncLogId: logs[monuments] });
-    expect(asked(offering)).toEqual(['metadata.commemorates']);
+    expect(asked(offering)).toEqual(['subjects.commemorates']);
     expect(await commemorates()).toEqual(STORED);
     expect(await pointers()).toEqual({ [publicArt]: null, [monuments]: logs[monuments] });
   });

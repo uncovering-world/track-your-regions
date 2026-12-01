@@ -1,0 +1,225 @@
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import type { PoolClient } from 'pg';
+import { pool } from './index.js';
+import { lockExperience, type LockedExperience } from './experienceWriter.js';
+import { isSubjectOnBothLines, placeSubjectLines, subjectLinesOf, writeSubjectLines } from './subjectWriter.js';
+import { CURATOR_SOURCE_ID } from './membership.js';
+import { nobodyStandsBehind, writeSubjects } from '../services/sync/subjectWrites.js';
+
+/**
+ * A place's subject lines as rows (`db/init/04-subjects.sql`, #2650), executed
+ * against PostgreSQL on places a traveller knows. Each test runs in a
+ * transaction of its own and rolls it back, so nothing it writes outlives it.
+ * The statement ids of the Neptune Fountain are Wikidata's own; the others are
+ * in Wikidata's shape. Each place's own key is the fixture's (`Q` with its id
+ * and three digits), so no row of the smoke fixture is met.
+ */
+
+// The seeded sources, looked up by name before the specs run.
+let MONUMENTS = 0;
+let PUBLIC_ART = 0;
+
+// The Lincoln Memorial (Q213559) commemorates Abraham Lincoln (Q91), by its P547 statement.
+const LINCOLN = {
+  item: 'Q91', label: 'Abraham Lincoln', articleUrl: 'https://en.wikipedia.org/wiki/Abraham_Lincoln',
+  readFrom: 'statement' as const, statement: 'Q213559$0A1B2C3D-0000-4000-8000-000000000001',
+};
+// The Neptune Fountain in Berlin (Q650657) depicts Neptune (Q3954) and Triton (Q148030), by its P180 statements.
+const NEPTUNE = {
+  item: 'Q3954', label: 'Neptune', articleUrl: 'https://en.wikipedia.org/wiki/Neptune_(mythology)',
+  readFrom: 'statement' as const, statement: 'Q650657$05cebce1-44a3-39e0-f1eb-bbcf3e03b7f6',
+};
+const TRITON = {
+  item: 'Q148030', label: 'Triton', articleUrl: 'https://en.wikipedia.org/wiki/Triton_(mythology)',
+  readFrom: 'statement' as const, statement: 'Q650657$ad41e862-49be-5bec-5ee4-e56f317f9708',
+};
+// Shaheed Minar in Dhaka (Q2425991) commemorates the Bengali language movement (Q1975418), read from its article's lead.
+const LANGUAGE_MOVEMENT = {
+  item: 'Q1975418', label: 'Bengali language movement', articleUrl: 'https://en.wikipedia.org/wiki/Bengali_language_movement',
+  readFrom: 'lead-reading' as const,
+};
+// Big Vishnu (Q12498977): Vishnu (Q11380) riding Garuda (Q188676).
+const VISHNU = { item: 'Q11380', label: 'Vishnu', articleUrl: null };
+const GARUDA = { item: 'Q188676', label: 'Garuda', articleUrl: null, readFrom: 'statement' as const, statement: 'Q12498977$0A1B2C3D-0000-4000-8000-000000000002' };
+
+const LINCOLN_MEMORIAL = 9631;
+const NEPTUNE_FOUNTAIN = 9632;
+const SHAHEED_MINAR = 9633;
+const BIG_VISHNU = 9634;
+const INDIA_GATE = 9635;
+const GODIVA_STATUE = 9636;
+
+/** Run `test` in a transaction holding the fixture places, rolled back whatever it does. */
+async function inTransaction(test: (client: PoolClient, lock: (id: number) => Promise<LockedExperience>) => Promise<void>): Promise<void> {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query(
+      `INSERT INTO experiences (id, source_id, external_id, name, location)
+       SELECT p.id, $2, p.qid, p.name, ST_SetSRID(ST_MakePoint(p.lon, p.lat), 4326)
+         FROM jsonb_to_recordset($1::jsonb) AS p(id int, qid text, name text, lon float8, lat float8)`,
+      [JSON.stringify([
+        { id: LINCOLN_MEMORIAL, qid: 'Q9631001', name: 'Lincoln Memorial', lon: -77.0502, lat: 38.8893 },
+        { id: NEPTUNE_FOUNTAIN, qid: 'Q9632001', name: 'Neptune Fountain', lon: 13.4064, lat: 52.5192 },
+        { id: SHAHEED_MINAR, qid: 'Q9633001', name: 'Shaheed Minar', lon: 90.3958, lat: 23.7270 },
+        { id: BIG_VISHNU, qid: 'Q9634001', name: 'Garuda Wisnu Kencana statue', lon: 115.1664, lat: -8.8104 },
+        { id: INDIA_GATE, qid: 'Q9635001', name: 'India Gate', lon: 77.2295, lat: 28.6129 },
+        { id: GODIVA_STATUE, qid: 'Q9636001', name: 'Lady Godiva', lon: -1.5085, lat: 52.4081 },
+      ]), MONUMENTS],
+    );
+    await test(client, async (id) => {
+      const locked = await lockExperience(client, id);
+      if (!locked) throw new Error(`no place ${id}`);
+      return locked.lock;
+    });
+  } finally {
+    await client.query('ROLLBACK');
+    client.release();
+  }
+}
+
+/** Whether a statement is refused by the schema, inside a savepoint so the transaction goes on. */
+async function refused(client: PoolClient, write: () => Promise<unknown>): Promise<unknown> {
+  await client.query('SAVEPOINT attempt');
+  try {
+    await write();
+    await client.query('RELEASE SAVEPOINT attempt');
+    return null;
+  } catch (error) {
+    await client.query('ROLLBACK TO SAVEPOINT attempt');
+    return error;
+  }
+}
+
+beforeAll(async () => {
+  const sources = await pool.query<{ id: number; name: string }>(
+    `SELECT id, name FROM experience_sources WHERE name IN ('Monuments & memorials', 'Public art')`,
+  );
+  MONUMENTS = sources.rows.find((s) => s.name === 'Monuments & memorials')!.id;
+  PUBLIC_ART = sources.rows.find((s) => s.name === 'Public art')!.id;
+});
+
+afterAll(async () => {
+  await pool.end();
+});
+
+describe('a place\'s subject lines as rows (#2650)', () => {
+  it('reads back each line as the run wrote it, with where each subject was read', async () => {
+    await inTransaction(async (client, lock) => {
+      await writeSubjectLines(client, await lock(LINCOLN_MEMORIAL), {
+        commemorates: { value: { via: 'commemorates', subjects: [LINCOLN] }, sourceId: MONUMENTS },
+      });
+      await writeSubjectLines(client, await lock(NEPTUNE_FOUNTAIN), {
+        depicts: { value: { via: 'depicts', subjects: [NEPTUNE, TRITON] }, sourceId: PUBLIC_ART },
+      });
+      await writeSubjectLines(client, await lock(SHAHEED_MINAR), {
+        commemorates: { value: { via: 'lead', subjects: [LANGUAGE_MOVEMENT] }, sourceId: MONUMENTS },
+      });
+      const lines = await subjectLinesOf(client, [LINCOLN_MEMORIAL, NEPTUNE_FOUNTAIN, SHAHEED_MINAR]);
+      expect(lines.get(LINCOLN_MEMORIAL)).toEqual({ commemorates: { value: { via: 'commemorates', subjects: [LINCOLN] }, sourceIds: [MONUMENTS] } });
+      expect(lines.get(NEPTUNE_FOUNTAIN)?.depicts?.value.subjects.map((s) => [s.label, s.statement])).toEqual([
+        ['Neptune', NEPTUNE.statement], ['Triton', TRITON.statement],
+      ]);
+      expect(lines.get(SHAHEED_MINAR)?.commemorates?.value).toEqual({ via: 'lead', subjects: [LANGUAGE_MOVEMENT] });
+    });
+  });
+
+  it('keeps the form a figure is shown in, on whichever line the figure stands (#2485)', async () => {
+    await inTransaction(async (client, lock) => {
+      // The Lady Godiva statue in Coventry (Q17540305) shows Lady Godiva (Q106077) as an equestrian
+      // (P3831); the reading names her as its dedication, read from its depicts statement.
+      const godiva = { item: 'Q106077', label: 'Lady Godiva', articleUrl: null, role: 'equestrian', readFrom: 'statement' as const,
+        statement: 'Q17540305$0A1B2C3D-0000-4000-8000-000000000005' };
+      await writeSubjectLines(client, await lock(GODIVA_STATUE), {
+        commemorates: { value: { via: 'depicts', subjects: [godiva] }, sourceId: PUBLIC_ART },
+      });
+      expect((await placeSubjectLines(client, GODIVA_STATUE)).commemorates?.value.subjects).toEqual([godiva]);
+    });
+  });
+
+  it('refuses a subject read from a statement that names none, and one from the lead that names one', async () => {
+    await inTransaction(async (client, lock) => {
+      const minar = await lock(SHAHEED_MINAR);
+      const unstated = await refused(client, () => writeSubjectLines(client, minar, {
+        commemorates: { value: { via: 'lead', subjects: [{ ...LANGUAGE_MOVEMENT, readFrom: 'lead-reading', statement: 'Q2425991$0A1B2C3D-0000-4000-8000-000000000003' }] }, sourceId: MONUMENTS },
+      }));
+      // The writer drops a statement a lead reading carries, so the row is written without it.
+      expect(unstated).toBeNull();
+      expect((await placeSubjectLines(client, SHAHEED_MINAR)).commemorates?.value.subjects[0]).not.toHaveProperty('statement');
+      const bare = await refused(client, () => client.query(
+        `INSERT INTO experience_subjects (experience_id, line, ordinal, item, label, source_id, read_from)
+         VALUES ($1, 'commemorates', 1, 'Q91', 'Abraham Lincoln', $2, 'statement')`, [SHAHEED_MINAR, MONUMENTS],
+      ));
+      expect((bare as { constraint?: string })?.constraint).toBe('experience_subjects_statement_read');
+    });
+  });
+
+  it('refuses Garuda on both of Big Vishnu\'s lines, by the one-line index', async () => {
+    await inTransaction(async (client, lock) => {
+      const statue = await lock(BIG_VISHNU);
+      await writeSubjectLines(client, statue, { commemorates: { value: { via: 'main-subject', subjects: [GARUDA] }, sourceId: MONUMENTS } });
+      const doubled = await refused(client, () => writeSubjectLines(client, statue, {
+        depicts: { value: { via: 'curator', subjects: [VISHNU, GARUDA] }, sourceId: CURATOR_SOURCE_ID },
+      }));
+      expect(isSubjectOnBothLines(doubled)).toBe(true);
+      // Moved in one write, both lines named, Garuda stands on one.
+      await writeSubjectLines(client, statue, {
+        commemorates: { value: { via: 'curator', subjects: [] }, sourceId: CURATOR_SOURCE_ID },
+        depicts: { value: { via: 'curator', subjects: [VISHNU, GARUDA] }, sourceId: CURATOR_SOURCE_ID },
+      });
+      const lines = await placeSubjectLines(client, BIG_VISHNU);
+      expect(lines.commemorates).toEqual({ value: { via: 'curator', subjects: [] }, sourceIds: [] });
+      expect(lines.depicts?.value.subjects.map((s) => s.label)).toEqual(['Vishnu', 'Garuda']);
+      expect(lines.depicts?.sourceIds).toEqual([CURATOR_SOURCE_ID]);
+    });
+  });
+
+  it('keeps a curator\'s empty line through a run that names someone, and files the reading as a conflict', async () => {
+    await inTransaction(async (client, lock) => {
+      const gate = await lock(INDIA_GATE);
+      await writeSubjectLines(client, gate, { commemorates: { value: { via: 'curator', subjects: [] }, sourceId: CURATOR_SOURCE_ID } });
+      const war = { item: 'Q361', label: 'World War I', articleUrl: null, readFrom: 'statement' as const, statement: 'Q245347$0A1B2C3D-0000-4000-8000-000000000004' };
+      const decision = await writeSubjects(client, gate, { commemorates: { via: 'commemorates', subjects: [war] }, depicts: null }, {
+        sourceId: MONUMENTS, held: false, claimed: ['subjects.commemorates'],
+      });
+      expect(decision.claimed.map((change) => change.field)).toEqual(['subjects.commemorates']);
+      expect(await placeSubjectLines(client, INDIA_GATE)).toEqual({ commemorates: { value: { via: 'curator', subjects: [] }, sourceIds: [] } });
+    });
+  });
+
+  it('takes off a line no reading source stands behind, through the run of another source, and keeps a curator\'s (ADR-0190)', async () => {
+    await inTransaction(async (client, lock) => {
+      // The Lincoln Memorial as Monuments & memorials and, for this case, Places of worship list it.
+      const records = await client.query<{ source_id: number; id: number }>(
+        `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission)
+         SELECT $1, s.kind_id, s.id, 'Q9631001', 'admitted' FROM experience_sources s
+          WHERE s.name IN ('Monuments & memorials', 'Places of worship') RETURNING source_id, id`, [LINCOLN_MEMORIAL],
+      );
+      const worship = records.rows.find((row) => row.source_id !== MONUMENTS)!.source_id;
+      const memorial = await lock(LINCOLN_MEMORIAL);
+      await writeSubjectLines(client, memorial, { commemorates: { value: { via: 'commemorates', subjects: [LINCOLN] }, sourceId: MONUMENTS } });
+      const gate = { sourceId: worship, held: false, claimed: [] };
+      // While Monuments & memorials admits it, the Places of worship run leaves the line alone; its own run never asks.
+      expect([await nobodyStandsBehind(client, LINCOLN_MEMORIAL, worship), await nobodyStandsBehind(client, LINCOLN_MEMORIAL, MONUMENTS)])
+        .toEqual([false, false]);
+      await client.query(`UPDATE source_records SET admission = 'refused' WHERE experience_id = $1 AND source_id = $2`, [LINCOLN_MEMORIAL, MONUMENTS]);
+      expect(await nobodyStandsBehind(client, LINCOLN_MEMORIAL, worship)).toBe(true);
+      // A curator's claimed line is theirs, whoever stands.
+      const claimed = await writeSubjects(client, memorial, undefined, { ...gate, claimed: ['subjects.commemorates'] });
+      expect([claimed.write, claimed.claimed]).toEqual([{}, []]);
+      const removal = await writeSubjects(client, memorial, undefined, gate);
+      expect(removal.written.map((change) => [change.field, change.new])).toEqual([['subjects.commemorates', null]]);
+      expect(await placeSubjectLines(client, LINCOLN_MEMORIAL)).toEqual({});
+      expect(await nobodyStandsBehind(client, LINCOLN_MEMORIAL, worship)).toBe(false);
+    });
+  });
+
+  it('refuses either line as a key of the place\'s metadata', async () => {
+    await inTransaction(async (client) => {
+      const error = await refused(client, () => client.query(
+        `UPDATE experiences SET metadata = '{"commemorates": {"via": "commemorates", "subjects": []}}'::jsonb WHERE id = $1`, [LINCOLN_MEMORIAL],
+      ));
+      expect((error as { constraint?: string })?.constraint).toBe('experiences_metadata_holds_no_subject_line_check');
+    });
+  });
+});

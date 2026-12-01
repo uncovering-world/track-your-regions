@@ -95,8 +95,9 @@ export const PLACE_FIELDS: Readonly<Record<string, PlaceField>> = {
   // Whom or what the place commemorates, the line "Commemorates: Abraham
   // Lincoln" on its card in Map mode and in Discover (#2144): the place's,
   // whichever kind's run read it, so a memorial church keeps it under Places of
-  // worship. Only Public art's and Monuments & memorials' runs write it, as rows
-  // of its own (`@tyr/shared/commemorates`, #2650); no other run touches it.
+  // worship. Only Public art's and Monuments & memorials' runs read it, as rows
+  // of its own (`@tyr/shared/commemorates`, #2650); another run takes it off
+  // only once neither stands behind it (ADR-0190).
   'subjects.commemorates': place('shown'),
   // The people and figures a work depicts, the line "Depicts: Jesus Christ" on
   // Christ the Redeemer's card (#2404, #2436): read and kept as whom it

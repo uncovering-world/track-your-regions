@@ -4,7 +4,7 @@
  * read in seven steps, the first that names anyone answering. A later step is
  * not read for a place an earlier one answered, except that steps 3 and 4 may
  * widen what step 2 read (below). Towers, Bridges & engineering
- * marvels and Squares & streets read none of it (`WRITTEN_BY_SOURCES`): their
+ * marvels and Squares & streets read none of it (`SUBJECT_LINE_SOURCE_IDS`): their
  * namesake is the engineer or the patron, and the Eiffel Tower does not
  * commemorate Gustave Eiffel.
  *
@@ -91,15 +91,16 @@
 
 import {
   DEPICTION_STEPS, MAX_COMMEMORATED_SUBJECTS, MAX_SUBJECT_ROLE_LENGTH, tidyRole, type CommemoratedSubject, type Commemorates,
-  type CommemorationStep, type Depicts, type DepictionStep,
+  type CommemorationStep, type CommemorationVia, type Depicts, type DepictionStep, type SubjectLine,
 } from '@tyr/shared/commemorates';
 import { chunk, fetchEnglishArticles, values, type SparqlFn } from '../wikidataQueries.js';
 import {
-  delay, extractQid, isQid, LABEL_LANGS, SPARQL_DELAY_MS, SPARQL_WAIT_BUDGET_MS, WaitBudget, waitMessage, WIKIDATA_USER_AGENT,
-  type SparqlBinding,
+  delay, extractQid, isQid, LABEL_LANGS, SPARQL_DELAY_MS, SPARQL_WAIT_BUDGET_MS, statementIdOf, WaitBudget, waitMessage,
+  WIKIDATA_USER_AGENT, type SparqlBinding,
 } from '../wikidataUtils.js';
 import { readsSubset } from '../subset/reader.js';
 import { CLASSICAL_MYTHOLOGY_CLASSES } from '../publicArt/classes.js';
+import { CLAIM_PROPERTIES, withStatement, type SubjectProperty } from './subjectStatements.js';
 import { DEITY, FIGURE_CLASSES, GROUP_CLASSES, OCCURRENCE, spanOf, subsetSubjectClaims, subsetSubjectKinds, WAR } from '../subset/commemorates.js';
 import { articleUrl } from '../subset/values.js';
 import { latestStructure } from '../../dumps/wikipedia/structureTables.js';
@@ -134,10 +135,16 @@ export interface SubjectClaims {
    * English label (#2485): Lady Godiva → equestrian.
    */
   roles?: Record<string, string>;
+  /**
+   * The id of the best-rank statement that names each item, by property and
+   * item (`Q…$…`): where a subject was read, kept on its row (#2650).
+   */
+  statements?: Partial<Record<SubjectProperty, Record<string, string>>>;
 }
 
 /** The claims that list items, each read from a column of the live answer. */
-type ClaimList = Exclude<keyof SubjectClaims, 'roles'>;
+export type ClaimList = Exclude<keyof SubjectClaims, 'roles' | 'statements'>;
+
 
 /** What a value is: its label, whether it is a person or an event, and whether it is a holy figure. */
 export interface SubjectKind {
@@ -414,7 +421,10 @@ const roleItemOf = new WeakMap<SubjectClaims, Map<string, string>>();
 function addClaim(claims: SubjectClaims, row: SparqlBinding): void {
   for (const [column, list] of CLAIM_COLUMNS) {
     const value = extractQid(row[column]?.value ?? '');
-    if (isQid(value)) claims[list].push(value);
+    if (!isQid(value)) continue;
+    // Two statements may name one item: it is listed once, under the first.
+    if (!claims[list].includes(value)) claims[list].push(value);
+    if (row.st?.value) withStatement(claims, CLAIM_PROPERTIES[list], value, statementIdOf(row.st.value));
   }
   const shown = extractQid(row.shown?.value ?? '');
   const role = extractQid(row.role?.value ?? '');
@@ -434,10 +444,13 @@ export async function fetchSubjectClaims(sparql: SparqlFn, qids: string[]): Prom
   const out = new Map<string, SubjectClaims>();
   for (const batch of chunk(qids, BATCH)) {
     const rows = await sparql(`
-      SELECT ?e ?commemorates ?subject ?namesake ?depicts ?happened ?shown ?role ?roleLabel WHERE {
+      SELECT ?e ?st ?commemorates ?subject ?namesake ?depicts ?happened ?shown ?role ?roleLabel WHERE {
         VALUES ?e { ${values(batch)} }
-        { ?e wdt:P547 ?commemorates } UNION { ?e wdt:P921 ?subject } UNION { ?e wdt:P138 ?namesake } UNION { ?e wdt:P180 ?depicts }
-        UNION { ?e wdt:P793 ?happened }
+        { ?e p:P547 ?st . ?st a wikibase:BestRank ; ps:P547 ?commemorates }
+        UNION { ?e p:P921 ?st . ?st a wikibase:BestRank ; ps:P921 ?subject }
+        UNION { ?e p:P138 ?st . ?st a wikibase:BestRank ; ps:P138 ?namesake }
+        UNION { ?e p:P180 ?st . ?st a wikibase:BestRank ; ps:P180 ?depicts }
+        UNION { ?e p:P793 ?st . ?st a wikibase:BestRank ; ps:P793 ?happened }
         UNION {
           ?e p:P180 ?statement . ?statement a wikibase:BestRank ; ps:P180 ?shown ; pq:P3831 ?role .
           ?role rdfs:label ?roleLabel . FILTER(LANG(?roleLabel) = "en")
@@ -625,7 +638,7 @@ export async function readCommemorates(
     }, leads);
   }
   for (const reading of out.values()) withoutDedicated(reading);
-  for (const [qid, reading] of out) out.set(qid, withRoles(reading, claims.get(qid)?.roles));
+  for (const [qid, reading] of out) out.set(qid, withProvenance(withRoles(reading, claims.get(qid)?.roles), claims.get(qid)?.statements));
   return out;
 }
 
@@ -649,6 +662,54 @@ export function withRoles(reading: PlaceReading, roles: Readonly<Record<string, 
     };
   };
   return { ...reading, commemorates: roled(reading.commemorates), depicts: roled(reading.depicts) };
+}
+
+/** The property a step reads, where it reads a statement. */
+const STEP_PROPERTY: Partial<Record<CommemorationVia, SubjectProperty>> = {
+  'commemorates': 'P547', 'main-subject': 'P921', 'named-after': 'P138', 'depicts': 'P180',
+  'war-narrowed-by-event': 'P793', 'war-narrowed-to-person': 'P180',
+};
+
+/** The steps that read a category of the place's English article. */
+const BY_CATEGORY: ReadonlySet<CommemorationVia> = new Set<CommemorationVia>(['memorials-category', 'statues-category']);
+
+/** The properties a subject's statement is looked for under, after its own step's. */
+const ANY_STATEMENT: readonly SubjectProperty[] = ['P547', 'P921', 'P138', 'P180', 'P793'];
+
+/**
+ * The property a line's own statements are read under whichever step named
+ * it: *Depicts* adds every figure `P180` names to the figures a category or a
+ * main subject named first.
+ */
+const LINE_PROPERTY: Readonly<Record<SubjectLine, SubjectProperty | undefined>> = { commemorates: undefined, depicts: 'P180' };
+
+/**
+ * Where one subject of a line was read (#2650): the statement of the step that
+ * named the line, or of the line's own property, where it names this subject
+ * (a figure `P180` adds to a line a *Statues of …* category named is read from
+ * its statement, not the category); a category where the step read one; any
+ * other statement of the place that names it (a subject a war's narrowing
+ * kept); and else the lead of the place's article, which a dedication read by
+ * two models and a war narrowed to what the lead links are read from.
+ */
+export function provenanceOf(
+  via: CommemorationVia, item: string, statements: SubjectClaims['statements'], line: SubjectLine = 'commemorates',
+): Pick<CommemoratedSubject, 'readFrom' | 'statement'> {
+  const ownStatement = [STEP_PROPERTY[via], LINE_PROPERTY[line]]
+    .map((property) => (property ? statements?.[property]?.[item] : undefined)).find(Boolean);
+  if (ownStatement) return { readFrom: 'statement', statement: ownStatement };
+  if (BY_CATEGORY.has(via)) return { readFrom: 'category' };
+  const stated = ANY_STATEMENT.map((property) => statements?.[property]?.[item]).find(Boolean);
+  return stated ? { readFrom: 'statement', statement: stated } : { readFrom: 'lead-reading' };
+}
+
+/** The reading with each subject saying where it was read (`provenanceOf`). */
+export function withProvenance(reading: PlaceReading, statements: SubjectClaims['statements']): PlaceReading {
+  const read = <T extends Commemorates | Depicts>(value: T | null, line: SubjectLine): T | null => value && {
+    ...value,
+    subjects: value.subjects.map((subject) => ({ ...subject, ...provenanceOf(value.via, subject.item, statements, line) })),
+  };
+  return { ...reading, commemorates: read(reading.commemorates, 'commemorates'), depicts: read(reading.depicts, 'depicts') };
 }
 
 /**

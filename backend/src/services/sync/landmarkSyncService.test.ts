@@ -359,7 +359,7 @@ describe('public art in the place pass', () => {
     expect(fetched.items.map((i) => i.qid)).toEqual(['Q91274']);
   });
 
-  it('reads no subjects for Towers and writes no commemorates, which every run but the public-art kinds\' keeps (#2144)', async () => {
+  it('reads no subjects for Towers and sends none, so its run leaves the lines the public-art kinds wrote (#2144)', async () => {
     const towers = await configOf({}, 7);
     vi.clearAllMocks();
     mockedAdmitted.mockResolvedValue(new Set(['Q91274']));
@@ -371,7 +371,7 @@ describe('public art in the place pass', () => {
     expect(fetched.items[0]).not.toHaveProperty('commemorates');
     const context: SyncRunContext = { dryRun: false, syncLogId: 9, onLocationsChanged: vi.fn(), withdrawalSkippedReason: null };
     await towers.processItem(fetched.items[0], progress(), context);
-    expect(mockedUpsert.mock.calls[0][0].metadata).not.toHaveProperty('commemorates');
+    expect(mockedUpsert.mock.calls[0][0].subjects).toBeUndefined();
   });
 
   it('keeps its answers by default and asks the source afresh when told to', async () => {
@@ -440,7 +440,7 @@ describe('public art in the place pass', () => {
     expect(mockedUpsert.mock.calls[1][0].ruleReads).toMatchObject({ wikipediaCategories: ['Monuments and memorials in South Dakota'] });
   });
 
-  it('reads whom each admitted place commemorates through the gather\'s door, and writes it as the place\'s own (#2144)', async () => {
+  it('reads whom each admitted place commemorates through the gather\'s door, and sends it as the place\'s line (#2144)', async () => {
     const lincoln = { via: 'commemorates', subjects: [{ item: 'Q91', label: 'Abraham Lincoln', articleUrl: 'https://en.wikipedia.org/wiki/Abraham_Lincoln' }] };
     readCommemorates.mockResolvedValueOnce(new Map([['Q337179', { commemorates: lincoln, depicts: null }]]));
     const config = await configOf();
@@ -450,11 +450,11 @@ describe('public art in the place pass', () => {
     expect(fetched.items[0].commemorates).toEqual(lincoln);
     const context: SyncRunContext = { dryRun: false, syncLogId: 9, onLocationsChanged: vi.fn(), withdrawalSkippedReason: null };
     await config.processItem(fetched.items[0], progress(), context);
-    expect(mockedUpsert.mock.calls[0][0].metadata.commemorates).toEqual(lincoln);
-    expect(mockedUpsert.mock.calls[0][0].metadata).not.toHaveProperty('depicts');
-    // A place the reading names nobody for sends no value.
+    expect(mockedUpsert.mock.calls[0][0].subjects).toEqual({ commemorates: lincoln, depicts: null });
+    expect(mockedUpsert.mock.calls[0][0].metadata).not.toHaveProperty('commemorates');
+    // A place the reading names nobody for sends both lines as nobody, which takes off a line the runs wrote.
     await config.processItem(landmark({ qid: 'Q82425' }), progress(), context);
-    expect(mockedUpsert.mock.calls[1][0].metadata).not.toHaveProperty('commemorates');
+    expect(mockedUpsert.mock.calls[1][0].subjects).toEqual({ commemorates: null, depicts: null });
   });
 
   it('writes the holy figure a religious work depicts beside whom it commemorates, never as it (#2404)', async () => {
@@ -466,8 +466,7 @@ describe('public art in the place pass', () => {
     expect(fetched.items[0]).not.toHaveProperty('commemorates');
     const context: SyncRunContext = { dryRun: false, syncLogId: 9, onLocationsChanged: vi.fn(), withdrawalSkippedReason: null };
     await config.processItem(fetched.items[0], progress(), context);
-    expect(mockedUpsert.mock.calls[0][0].metadata).toMatchObject({ depicts: jesus });
-    expect(mockedUpsert.mock.calls[0][0].metadata).not.toHaveProperty('commemorates');
+    expect(mockedUpsert.mock.calls[0][0].subjects).toEqual({ commemorates: null, depicts: jesus });
   });
 
   it('reads and writes what a street-art place holds in Public art alone, its pictures credited (#2055)', async () => {

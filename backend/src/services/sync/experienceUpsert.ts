@@ -83,7 +83,9 @@ import {
 } from '../../db/membership.js';
 import { shownByPartsSql } from '../../db/readerPredicates.js';
 import { pointHeldProposalAt } from './heldProposalPointer.js';
-import { withSubjectsOnOneLine } from './subjectLinesKept.js';
+import {
+  nobodyStandsBehind, previewSubjects, withSubjectChanges, writeSubjects, type SubjectDecision, type SubjectReading,
+} from './subjectWrites.js';
 import {
   claimedMetadataKeys, computeChangeSet, nothingProposed, passesAsUnseen, passingColumns, passingMetadataKeys, SYNC_OWNED_METADATA_KEYS,
   type BoundarySnapshot, type ChangeSetResult, type ExperienceSnapshot,
@@ -155,6 +157,12 @@ export interface ExperienceUpsertParams {
    */
   itemPictures?: readonly string[];
   metadata: Record<string, unknown>;
+  /**
+   * Whom or what the place commemorates and the people and figures it depicts,
+   * as a Public art or Monuments & memorials run read them (`subjectWrites.ts`,
+   * #2144, #2404). Absent from every other run, which leaves the lines alone.
+   */
+  subjects?: SubjectReading;
   /**
    * The item whose fame admitted the membership where the place's own did not
    * (ADR-0023, ADR-0225 decision 13): Delphi's Archaeology museum for the
@@ -615,7 +623,10 @@ async function previewUpsert(sent: ExperienceUpsertParams, lifetime: LifetimeVie
       experienceId: 0,
       // No stored row, so nothing to hold: the insert writes every column, and
       // `pending` is what the gate does about a new membership.
-      changeSet: await previewHeritage(withDates(computeChangeSet(null, incoming, [], false), dates), params, heritage, false),
+      changeSet: await previewSubjects(
+        pool, null, await previewHeritage(withDates(computeChangeSet(null, incoming, [], false), dates), params, heritage, false),
+        params.subjects, { sourceId: params.sourceId, held: false, claimed: [] },
+      ),
       nameSnapshot: params.name,
       returnedFromMissing: false,
       location: { lon: params.lon, lat: params.lat },
@@ -625,12 +636,11 @@ async function previewUpsert(sent: ExperienceUpsertParams, lifetime: LifetimeVie
   const row = result.rows[0];
   const curatedFields = withTypeClaim(row.curated_fields, row.type_claimed);
   // What another source of the place contradicts is no proposal of this run's,
-  // asked of the same views the run would ask (`sourceView.ts`), and the
-  // subject lines kept apart as the run keeps them (#2436).
-  const written = withSubjectsOnOneLine(withKeptOutlineSource(keptForFamilies(
+  // asked of the same views the run would ask (`sourceView.ts`).
+  const written = withKeptOutlineSource(keptForFamilies(
     keptAsStored(params, row, await fieldsKeptAsStored(pool, row.id, params, row)),
     row, await otherFamiliesFields(pool, row.id, params.sourceId),
-  ), row), row);
+  ), row);
   const incoming = snapshotFromParams(
     written, await incomingOutline(pool, params, row),
     await shortMovePasses(pool, row.id, row, written, Boolean(row.was_held)),
@@ -650,7 +660,10 @@ async function previewUpsert(sent: ExperienceUpsertParams, lifetime: LifetimeVie
     // that reported "nothing would change" would hide the question. The hold
     // rides along so it lands in the bucket that says it was refused.
     changeSet: await previewHeritage(withDates(
-      proposedBy(row, computeChangeSet(snapshotFromRow(row), incoming, curatedFields, heldFromView)),
+      proposedBy(row, await previewSubjects(
+        pool, row.id, computeChangeSet(snapshotFromRow(row), incoming, curatedFields, heldFromView),
+        params.subjects, { sourceId: params.sourceId, held: heldFromView, claimed: row.curated_fields ?? [] },
+      )),
       lifetime && decideLifetime(
         await heldPeriodsOf(pool, row.id), lifetime, storedPlaceGate(params.sourceId, row), undefined,
         lifetime.membership ? await membershipStandingOf(row.id, params.sourceId) : undefined,
@@ -766,6 +779,19 @@ async function writeOwnHeritage(
   const record = await ownRecord(client, params);
   if (!lock || !record) throw new Error(`The run's record of ${params.externalId} is not where its upsert wrote it`);
   return writeHeritage(client, lock, record.id, reading, { gated: record.gated, held, claimed: record.curated_fields ?? [] });
+}
+
+/**
+ * The place's subject lines through the gate (`subjectWrites.ts`), where the
+ * run read them, under the lock the upsert holds, as its periods are written.
+ */
+async function writeOwnSubjects(
+  client: PoolClient, locked: LockedExperience | null, row: Record<string, unknown>, params: ExperienceUpsertParams, held: boolean,
+): Promise<SubjectDecision | undefined> {
+  if (params.subjects === undefined && !(await nobodyStandsBehind(client, row.id as number, params.sourceId))) return undefined;
+  const lock = locked ?? (await lockExperience(client, row.id as number))?.lock;
+  if (!lock) throw new Error(`The place of ${params.externalId} is not where its upsert wrote it`);
+  return writeSubjects(client, lock, params.subjects, { sourceId: params.sourceId, held, claimed: (row.curated_fields as string[] | null) ?? [] });
 }
 
 /**
@@ -906,13 +932,12 @@ async function writeUnderLock(
   // place contradicts is kept as the place holds it (`sourceView.ts`), and so is
   // a field another family of sources brings (`fieldFamilies.ts`). The run's own
   // view is still recorded on its membership, from `params`.
-  // A subject a curator's claimed line lists is left out of the other (#2436).
   const written = locked === null || stored === null
     ? params
-    : withSubjectsOnOneLine(withKeptOutlineSource(keptForFamilies(
+    : withKeptOutlineSource(keptForFamilies(
       keptAsStored(params, stored, await fieldsKeptAsStored(client, locked.id, params, stored)),
       stored, await otherFamiliesFields(client, locked.id, params.sourceId),
-    ), stored), stored);
+    ), stored);
 
   const shortMove = stored !== null && await shortMovePasses(client, stored.id as number, stored, written, held);
   const { place: placeMetadata, facts, passing } = metadataToWrite(written, held ? stored : null);
@@ -1217,11 +1242,13 @@ async function writeUnderLock(
   const incoming = snapshotFromParams(written, await incomingOutline(client, params, stored ?? null), shortMove);
   const dates = await writeOwnLifetime(client, locked, row, params, lifetime, Boolean(stored?.seen));
   const heritage = await writeOwnHeritage(client, locked, row, params, options.heritage, held);
+  const subjects = await writeOwnSubjects(client, locked, row, params, held);
   await relistOwnMembership(client, locked, row);
   await writeRuleReads(client, row.membership_id as number, params.ruleReads, params.admittedFor);
-  const changeSet = withHeritageChanges(withDates(
-    proposedBy(stored, computeChangeSet(before, incoming, withTypeClaim(row.curated_fields, stored?.type_claimed), held)), dates,
-  ), heritage);
+  // A refusing run proposes none of its subject lines either (#2391): they are the place's fields.
+  const changeSet = withHeritageChanges(withDates(proposedBy(stored, withSubjectChanges(
+    computeChangeSet(before, incoming, withTypeClaim(row.curated_fields, stored?.type_claimed), held), subjects,
+  )), dates), heritage);
   fileKeyMove(changeSet, redirectedFrom, params.externalId);
 
   // A curator's pass covered the object that was there; a changed object has not
