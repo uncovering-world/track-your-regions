@@ -40,7 +40,7 @@ import {
 } from '@tyr/shared/lifecycle';
 import { ADMISSION_CODES, type AdmissionCode } from '@tyr/shared/admission';
 import {
-  DATE_SPANS, PERIOD_SAYS, PLACE_ENDINGS, type DateSpan, type PeriodSays, type PlaceEnding,
+  DATE_SPANS, LINK_ENDINGS, PERIOD_SAYS, PLACE_ENDINGS, type DateSpan, type LinkEnding, type PeriodSays, type PlaceEnding,
 } from '@tyr/shared/lifetime';
 import { CLAIM_FIELDS, type ClaimField, type ClaimTable } from '@tyr/shared/placeFields';
 import { GATE_PASSES, type GatePass } from '../services/sync/changeSet.js';
@@ -148,6 +148,14 @@ describe('the period vocabularies both sides import (#2578)', () => {
       expect([...DATE_SPANS]).toEqual([...CHECK_VALUES[table].from_span]);
       expect([...DATE_SPANS]).toEqual([...CHECK_VALUES[table].until_span]);
       expect([...PLACE_ENDINGS]).toEqual([...CHECK_VALUES[table].ending]);
+    }
+  });
+
+  it('name exactly how a work\'s time at a place may end, on the link\'s periods and on each view (#2622)', () => {
+    expectTypeOf<LinkEnding>().toEqualTypeOf<CheckValue<'experience_treasure_periods', 'ending'>>();
+    for (const table of ['experience_treasure_periods', 'experience_treasure_period_views'] as const) {
+      expect([...LINK_ENDINGS]).toEqual([...CHECK_VALUES[table].ending]);
+      expect([...DATE_SPANS]).toEqual([...CHECK_VALUES[table].from_span]);
     }
   });
 });

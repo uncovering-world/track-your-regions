@@ -7526,7 +7526,8 @@ LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
 $$;
 
 -- Does the place hold a work a reader is shown: a link the source still
--- places, neither the link nor the work unread (ADR-0044, ADR-0025). Such a
+-- places, of a work here today (here_today, #2622), neither the link nor the
+-- work unread (ADR-0044, ADR-0025). Such a
 -- place is never crowded out and does not take one of the ten, since what
 -- hangs inside it is not in the fame of its own article (ADR-0173): San
 -- Luigi dei Francesi, known for three Caravaggios, ranks under fifteen
@@ -7542,7 +7543,7 @@ LANGUAGE sql STABLE PARALLEL SAFE AS $$
   SELECT EXISTS (
     SELECT 1 FROM experience_treasures et
       JOIN treasures t ON t.id = et.treasure_id
-     WHERE et.experience_id = place AND et.missing_since IS NULL
+     WHERE et.experience_id = place AND et.missing_since IS NULL AND et.here_today
        AND et.curation_state <> 'pending' AND t.curation_state <> 'pending')
 $$;
 RESET check_function_bodies;

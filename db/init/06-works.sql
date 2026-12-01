@@ -74,8 +74,9 @@ CREATE INDEX IF NOT EXISTS idx_treasures_found_at ON treasures (found_at_item) W
 -- A work at a place (ADR-0025): passed as being here (curation_state), refused by a curator while
 -- unread (refused_at, ADR-0053), and marked once no run places it here any more (missing_since,
 -- ADR-0044), never deleted, since a traveller's record points at it. here_today is whether the work
--- is here today by the link's periods; with no period the work is here, which is every link's state
--- until its periods are built (#2622). Writer: services/sync/museum/treasureWriter.ts, the run's
+-- is here today by the link's periods (experience_treasure_periods below), derived by
+-- refresh_link_here_today() and written by nothing else: a link with no period is here, The Concert
+-- at the Gardner, stolen in 1990, is not. Writer: services/sync/museum/treasureWriter.ts, the run's
 -- insert, with services/sync/museum/linkWithdrawal.ts marking and restoring it; a curator's answer
 -- and a merge through controllers/experience/workWriter.ts. Reader:
 -- controllers/experience/experienceTreasureController.ts, through offeredLinkSql.
@@ -170,6 +171,192 @@ CREATE TABLE IF NOT EXISTS experience_hand_overs (
     CONSTRAINT experience_hand_overs_pkey PRIMARY KEY (source_id, external_id)
 );
 
+-- When a work was at a place (#2622, ADR-0217 decision 4, ADR-0225 decision 27): the periods of a
+-- link, in the period block of 05-time.sql, as the catalogue holds them. The Concert hung in the
+-- Isabella Stewart Gardner Museum from 1892 until 18 March 1990, when it was stolen; Guernica was in
+-- New York from 1939 until 1981 and is in Madrid since 1992, two links with a period each. A link
+-- with no period is here at every date, which is what most links hold: Wikidata dates few of them.
+-- How a period ended is LINK_ENDINGS of @tyr/shared/lifetime: moved, stolen, lost (where it went is
+-- not known), destroyed. Read from Wikidata's dated location and collection statements by the works
+-- runs and settled through the gate as a place's periods are (services/sync/museum/
+-- linkPeriodWrites.ts): a view that only fills in passes, an end that takes a link a reader sees off
+-- today's list is asked. Writer: db/linkPeriodsWriter.ts, for a run's fill and a curator's answer,
+-- under the place's lock. Readers: offeredLinkSql and linkStoodOnSql (db/readerPredicates.ts)
+-- through here_today and the outer days, and the works answer's section of what is no longer here
+-- (controllers/experience/experienceTreasureController.ts).
+CREATE TABLE IF NOT EXISTS experience_treasure_periods (
+    link_id integer NOT NULL
+        CONSTRAINT experience_treasure_periods_link_id_fkey REFERENCES experience_treasures(id) ON DELETE CASCADE,
+    -- time order among the link's periods, from 1
+    ordinal smallint NOT NULL CONSTRAINT experience_treasure_periods_ordinal_check CHECK (ordinal > 0),
+    from_year integer, from_month smallint, from_day smallint,
+    from_span varchar(10) CONSTRAINT experience_treasure_periods_from_span_check CHECK (from_span IN ('decade', 'century', 'millennium')),
+    from_circa boolean NOT NULL DEFAULT false,
+    -- the statement's property (P276 location, P195 collection) and the statement a date was read from
+    from_property varchar(12) CONSTRAINT experience_treasure_periods_from_property_check CHECK (from_property ~ '^P[1-9][0-9]*$'),
+    from_statement text CONSTRAINT experience_treasure_periods_from_statement_check CHECK (source_id_fits_scheme('wikidata-statement', from_statement)),
+    ended boolean NOT NULL DEFAULT false,
+    until_year integer, until_month smallint, until_day smallint,
+    until_span varchar(10) CONSTRAINT experience_treasure_periods_until_span_check CHECK (until_span IN ('decade', 'century', 'millennium')),
+    until_circa boolean NOT NULL DEFAULT false,
+    until_property varchar(12) CONSTRAINT experience_treasure_periods_until_property_check CHECK (until_property ~ '^P[1-9][0-9]*$'),
+    until_statement text CONSTRAINT experience_treasure_periods_until_statement_check CHECK (source_id_fits_scheme('wikidata-statement', until_statement)),
+    ending varchar(10) CONSTRAINT experience_treasure_periods_ending_check CHECK (ending IN ('moved', 'stolen', 'lost', 'destroyed')),
+    from_first integer GENERATED ALWAYS AS (public.date_first(from_year, from_month, from_day, from_span)) STORED,
+    until_last integer GENERATED ALWAYS AS (public.date_last(until_year, until_month, until_day, until_span)) STORED,
+    -- The source whose view the periods were taken from; Curators (11) for a curator's.
+    source_id integer NOT NULL
+        CONSTRAINT experience_treasure_periods_source_id_fkey REFERENCES experience_sources(id),
+    decided_by integer CONSTRAINT experience_treasure_periods_decided_by_fkey REFERENCES users(id) ON DELETE SET NULL,
+    decided_at timestamptz,
+    CONSTRAINT experience_treasure_periods_pkey PRIMARY KEY (link_id, ordinal),
+    CONSTRAINT experience_treasure_periods_period CHECK (public.period_ok(
+        from_year, from_month, from_day, from_span, from_circa, ended,
+        until_year, until_month, until_day, until_span, until_circa, from_first, until_last)),
+    CONSTRAINT experience_treasure_periods_ending_of_end CHECK (ending IS NULL OR ended),
+    CONSTRAINT experience_treasure_periods_curator_decides CHECK (source_id <> 11 OR decided_at IS NOT NULL),
+    CONSTRAINT experience_treasure_periods_decided_pair CHECK (decided_by IS NULL OR decided_at IS NOT NULL)
+);
+CREATE INDEX IF NOT EXISTS idx_experience_treasure_periods_decided_by
+    ON experience_treasure_periods (decided_by) WHERE decided_by IS NOT NULL;
+
+COMMENT ON TABLE experience_treasure_periods IS 'When a work was at a place (#2622, ADR-0217 decision 4): a link''s periods as the catalogue holds them. Written by db/linkPeriodsWriter.ts alone (ADR-0069); read through offeredLinkSql and linkStoodOnSql, and by controllers/experience/experienceTreasureController.ts.';
+
+-- Each source's view of a link's periods (ADR-0217 decision 3, ADR-0084), in the shape of the
+-- link's own, written whole by the source's run on every pass: the Art Museums run and the
+-- Archaeology run both place an antiquity in the Louvre, and each says when it was there. Writer:
+-- db/linkPeriodsWriter.ts. Reader: controllers/experience/publishHeldParts.ts, which writes the
+-- proposing source's view onto the link on a curator's yes.
+CREATE TABLE IF NOT EXISTS experience_treasure_period_views (
+    link_id integer NOT NULL
+        CONSTRAINT experience_treasure_period_views_link_id_fkey REFERENCES experience_treasures(id) ON DELETE CASCADE,
+    source_id integer NOT NULL
+        CONSTRAINT experience_treasure_period_views_source_id_fkey REFERENCES experience_sources(id),
+    ordinal smallint NOT NULL CONSTRAINT experience_treasure_period_views_ordinal_check CHECK (ordinal > 0),
+    from_year integer, from_month smallint, from_day smallint,
+    from_span varchar(10) CONSTRAINT experience_treasure_period_views_from_span_check CHECK (from_span IN ('decade', 'century', 'millennium')),
+    from_circa boolean NOT NULL DEFAULT false,
+    from_property varchar(12) CONSTRAINT experience_treasure_period_views_from_property_check CHECK (from_property ~ '^P[1-9][0-9]*$'),
+    from_statement text CONSTRAINT experience_treasure_period_views_from_statement_check CHECK (source_id_fits_scheme('wikidata-statement', from_statement)),
+    ended boolean NOT NULL DEFAULT false,
+    until_year integer, until_month smallint, until_day smallint,
+    until_span varchar(10) CONSTRAINT experience_treasure_period_views_until_span_check CHECK (until_span IN ('decade', 'century', 'millennium')),
+    until_circa boolean NOT NULL DEFAULT false,
+    until_property varchar(12) CONSTRAINT experience_treasure_period_views_until_property_check CHECK (until_property ~ '^P[1-9][0-9]*$'),
+    until_statement text CONSTRAINT experience_treasure_period_views_until_statement_check CHECK (source_id_fits_scheme('wikidata-statement', until_statement)),
+    ending varchar(10) CONSTRAINT experience_treasure_period_views_ending_check CHECK (ending IN ('moved', 'stolen', 'lost', 'destroyed')),
+    from_first integer GENERATED ALWAYS AS (public.date_first(from_year, from_month, from_day, from_span)) STORED,
+    until_last integer GENERATED ALWAYS AS (public.date_last(until_year, until_month, until_day, until_span)) STORED,
+    CONSTRAINT experience_treasure_period_views_pkey PRIMARY KEY (link_id, source_id, ordinal),
+    CONSTRAINT experience_treasure_period_views_period CHECK (public.period_ok(
+        from_year, from_month, from_day, from_span, from_circa, ended,
+        until_year, until_month, until_day, until_span, until_circa, from_first, until_last)),
+    CONSTRAINT experience_treasure_period_views_ending_of_end CHECK (ending IS NULL OR ended)
+);
+
+COMMENT ON TABLE experience_treasure_period_views IS 'Each source''s view of a link''s periods (#2622, ADR-0217 decision 3, ADR-0084), written whole by its run. Written by db/linkPeriodsWriter.ts alone (ADR-0069); read by controllers/experience/publishHeldParts.ts.';
+
+-- Class (a): a link's periods are one history: none overlapping another by the days its dates may
+-- cover, each but the last ended, and none lying after today, since a work's time at a place is what
+-- happened (ADR-0217 decision 2's rule, for links). Guernica's link to MoMA holds 1939 to 1981 and
+-- no second period from 1958; an end in a year still ahead is refused. A start or an end that is not
+-- known reaches as far as it may. Deferred, so a writer may renumber a link's periods inside one
+-- transaction.
+CREATE OR REPLACE FUNCTION link_periods_hold() RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE
+  today integer := current_day_index();
+  clash record;
+BEGIN
+  IF EXISTS (SELECT 1 FROM experience_treasure_periods p
+              WHERE p.link_id = NEW.link_id AND (p.until_last > today OR p.from_first > today)) THEN
+    RAISE EXCEPTION 'a period of work link % lies after today', NEW.link_id USING ERRCODE = 'check_violation';
+  END IF;
+  SELECT a.ordinal AS one, b.ordinal AS other INTO clash
+    FROM experience_treasure_periods a
+    JOIN experience_treasure_periods b ON b.link_id = a.link_id AND b.ordinal > a.ordinal
+   WHERE a.link_id = NEW.link_id
+     AND (NOT a.ended OR COALESCE(b.from_first, -2147483648) <= COALESCE(a.until_last, 2147483647))
+   LIMIT 1;
+  IF FOUND THEN
+    RAISE EXCEPTION 'periods % and % of work link % overlap', clash.one, clash.other, NEW.link_id
+      USING ERRCODE = 'exclusion_violation';
+  END IF;
+  RETURN NULL;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS link_periods_hold ON experience_treasure_periods;
+CREATE CONSTRAINT TRIGGER link_periods_hold
+    AFTER INSERT OR UPDATE ON experience_treasure_periods
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW EXECUTE FUNCTION link_periods_hold();
+
+-- Class (b): whether a work is at its place today (experience_treasures.here_today), derived from
+-- the link's periods: a link with none is here at every date, one with an open period is here, and
+-- one whose periods have all ended is not (The Concert at the Gardner, stolen in 1990). No period
+-- lies after today (link_periods_hold), so the day alone never moves it. Only where it differs.
+CREATE OR REPLACE FUNCTION refresh_link_here_today(links integer[]) RETURNS void
+LANGUAGE sql AS $$
+  WITH wanted AS (
+    SELECT l.id,
+           NOT EXISTS (SELECT 1 FROM public.experience_treasure_periods p WHERE p.link_id = l.id)
+           OR EXISTS (SELECT 1 FROM public.experience_treasure_periods p WHERE p.link_id = l.id AND NOT p.ended) AS here
+      FROM unnest(links) AS l(id))
+  UPDATE public.experience_treasures et SET here_today = w.here
+    FROM wanted w
+   WHERE et.id = w.id AND et.here_today IS DISTINCT FROM w.here
+$$;
+
+-- Class (b): after every write to a link's periods, here_today follows for the link written.
+CREATE OR REPLACE FUNCTION link_here_today() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  IF TG_OP = 'INSERT' THEN
+    PERFORM refresh_link_here_today(ARRAY[NEW.link_id]);
+  ELSIF TG_OP = 'DELETE' THEN
+    PERFORM refresh_link_here_today(ARRAY[OLD.link_id]);
+  ELSE
+    PERFORM refresh_link_here_today(ARRAY[OLD.link_id, NEW.link_id]);
+  END IF;
+  RETURN NULL;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS link_here_today ON experience_treasure_periods;
+CREATE TRIGGER link_here_today
+    AFTER INSERT OR UPDATE OR DELETE ON experience_treasure_periods
+    FOR EACH ROW EXECUTE FUNCTION link_here_today();
+
+-- Class (a): experience_treasures.here_today is derived and never set: a new link holds no period,
+-- so it is here, and an update may only write what the periods say, which is what
+-- refresh_link_here_today() writes. Fires only for a statement that names a value other than the
+-- one the row would hold anyway, after the row is written.
+CREATE OR REPLACE FUNCTION link_here_today_is_derived() RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE
+  here boolean := NOT EXISTS (SELECT 1 FROM public.experience_treasure_periods p WHERE p.link_id = NEW.id)
+                  OR EXISTS (SELECT 1 FROM public.experience_treasure_periods p WHERE p.link_id = NEW.id AND NOT p.ended);
+BEGIN
+  IF NEW.here_today IS DISTINCT FROM here THEN
+    RAISE EXCEPTION 'experience_treasures.here_today is derived from experience_treasure_periods: link % is here %',
+      NEW.id, here USING ERRCODE = 'check_violation';
+  END IF;
+  RETURN NULL;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS new_link_here_today ON experience_treasures;
+CREATE TRIGGER new_link_here_today
+    AFTER INSERT ON experience_treasures
+    FOR EACH ROW WHEN (NOT NEW.here_today) EXECUTE FUNCTION link_here_today_is_derived();
+
+DROP TRIGGER IF EXISTS link_here_today_is_derived ON experience_treasures;
+CREATE TRIGGER link_here_today_is_derived
+    AFTER UPDATE OF here_today ON experience_treasures
+    FOR EACH ROW WHEN (OLD.here_today IS DISTINCT FROM NEW.here_today)
+    EXECUTE FUNCTION link_here_today_is_derived();
+
 -- A curation_state move the gate does not allow is refused (ADR-0070): guard_curation_state_move() of
 -- 01-schema.sql holds the moves @tyr/shared/lifecycle lists for a work and for a link.
 DROP TRIGGER IF EXISTS guard_curation_state_move ON treasures;
@@ -189,10 +376,11 @@ CREATE TRIGGER guard_curation_state_move
 -- 01-schema.sql, which read place_shows_works()).
 DROP TRIGGER IF EXISTS crowding_follows_link_change ON experience_treasures;
 CREATE CONSTRAINT TRIGGER crowding_follows_link_change
-  AFTER UPDATE OF missing_since, curation_state, experience_id, treasure_id ON experience_treasures
+  AFTER UPDATE OF missing_since, here_today, curation_state, experience_id, treasure_id ON experience_treasures
   DEFERRABLE INITIALLY DEFERRED
   FOR EACH ROW
   WHEN ((OLD.missing_since IS NULL) IS DISTINCT FROM (NEW.missing_since IS NULL)
+        OR OLD.here_today IS DISTINCT FROM NEW.here_today
         OR (OLD.curation_state = 'pending') IS DISTINCT FROM (NEW.curation_state = 'pending')
         OR OLD.experience_id IS DISTINCT FROM NEW.experience_id OR OLD.treasure_id IS DISTINCT FROM NEW.treasure_id)
   EXECUTE FUNCTION crowding_follows_link();

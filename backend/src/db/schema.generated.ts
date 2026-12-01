@@ -844,6 +844,58 @@ export interface ExperienceTimeProposalsRow {
   created_at: Date;
 }
 
+/** The table `experience_treasure_period_views`. */
+export interface ExperienceTreasurePeriodViewsRow {
+  link_id: number;
+  source_id: number;
+  ordinal: number;
+  from_year: number | null;
+  from_month: number | null;
+  from_day: number | null;
+  from_span: string | null;
+  from_circa: boolean;
+  from_property: string | null;
+  from_statement: string | null;
+  ended: boolean;
+  until_year: number | null;
+  until_month: number | null;
+  until_day: number | null;
+  until_span: string | null;
+  until_circa: boolean;
+  until_property: string | null;
+  until_statement: string | null;
+  ending: string | null;
+  from_first: number | null;
+  until_last: number | null;
+}
+
+/** The table `experience_treasure_periods`. */
+export interface ExperienceTreasurePeriodsRow {
+  link_id: number;
+  ordinal: number;
+  from_year: number | null;
+  from_month: number | null;
+  from_day: number | null;
+  from_span: string | null;
+  from_circa: boolean;
+  from_property: string | null;
+  from_statement: string | null;
+  ended: boolean;
+  until_year: number | null;
+  until_month: number | null;
+  until_day: number | null;
+  until_span: string | null;
+  until_circa: boolean;
+  until_property: string | null;
+  until_statement: string | null;
+  ending: string | null;
+  from_first: number | null;
+  until_last: number | null;
+  source_id: number;
+  decided_by: number | null;
+  decided_at: Date | null;
+}
+
 /** The table `experience_treasure_placements`. */
 export interface ExperienceTreasurePlacementsRow {
   link_id: number;
@@ -2015,6 +2067,8 @@ export const RELATION_SCHEMAS = {
   experience_sync_logs: "public",
   experience_sync_pools: "public",
   experience_time_proposals: "public",
+  experience_treasure_period_views: "public",
+  experience_treasure_periods: "public",
   experience_treasure_placements: "public",
   experience_treasures: "public",
   experience_view_choices: "public",
@@ -2341,6 +2395,20 @@ export const COLUMN_WIDTHS = {
   },
   experience_time_proposals: {
     what: 7,
+  },
+  experience_treasure_period_views: {
+    from_span: 10,
+    from_property: 12,
+    until_span: 10,
+    until_property: 12,
+    ending: 10,
+  },
+  experience_treasure_periods: {
+    from_span: 10,
+    from_property: 12,
+    until_span: 10,
+    until_property: 12,
+    ending: 10,
   },
   experience_treasure_placements: {
     evidence: 12,
@@ -2685,6 +2753,16 @@ export const CHECK_VALUES = {
   },
   experience_time_proposals: {
     what: ["closure", "season"],
+  },
+  experience_treasure_period_views: {
+    ending: ["moved", "stolen", "lost", "destroyed"],
+    from_span: ["decade", "century", "millennium"],
+    until_span: ["decade", "century", "millennium"],
+  },
+  experience_treasure_periods: {
+    ending: ["moved", "stolen", "lost", "destroyed"],
+    from_span: ["decade", "century", "millennium"],
+    until_span: ["decade", "century", "millennium"],
   },
   experience_treasure_placements: {
     evidence: ["statement", "venue_side", "shelf", "hand_over"],

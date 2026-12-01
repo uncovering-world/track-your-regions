@@ -70,6 +70,23 @@ export const ENDING_WORDS = {
 } as const satisfies Record<PlaceEnding, string>;
 
 /**
+ * How a work's time at a place ended (#2622, `experience_treasure_periods`):
+ * it moved to another place (Guernica left New York for Madrid in 1981), it was
+ * stolen, it was lost, where nobody can say where it went since (The Concert,
+ * gone from the Isabella Stewart Gardner Museum on 18 March 1990), or it was
+ * destroyed. An end the source does not tell has none.
+ */
+export const LINK_ENDINGS = ['moved', 'stolen', 'lost', 'destroyed'] as const;
+export type LinkEnding = (typeof LINK_ENDINGS)[number];
+
+/**
+ * The field a link's periods are proposed, asked and answered under, as one of
+ * a work's part fields on its museum's change row: the run files it, the review
+ * card asks it, publishing writes it.
+ */
+export const LINK_PERIODS_FIELD = 'periods';
+
+/**
  * Why a place is closed for a time (#2649, mock C6): a closed list, so that a
  * curator's answers can be counted. The Pergamon Museum is closed for
  * renovation. The schema keeps a closure's reason in `place_periods.what` and
