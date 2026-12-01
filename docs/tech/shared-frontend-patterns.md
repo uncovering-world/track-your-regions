@@ -52,6 +52,7 @@ Quick-reference for reusable components and utilities. Use these instead of writ
 | `AnswerChoice` (`ReasonPick.tsx`) | A question's own answers on a review card, right under it, as outlined buttons that only choose (#2673): the one chosen is `aria-pressed`, and a pick shows the fields that answer needs and records nothing. `children` follow on the same line (*Not sure*, the page to check). `saveLabel(records)` is the one button's label: "Save" until an answer is chosen, then "Save: open" | `<AnswerChoice label={question} value={answer} onChange={setAnswer} answers={[{ value: 'yes', label: 'Yes, closed' }, { value: 'no', label: 'No, it is open' }]} />` on the proposal and held-dates cards |
 | `ReasonPick` (`ReasonPick.tsx`) | An answer's reason as a pop-up list among its other fields (#2673): a `TextField` select labelled with what it answers ("How do you know?"), the reasons in their words, *Other…* last, which asks for the words first and keeps the earlier reason where they are cancelled. Sets a `PickedReason` (`{ reasonCode, note? }`) and writes nothing. Props: `label`, `reasons`, `value`, `onChange`, `disabled?`, `words?` | The proposal card and the held-dates card |
 | `ReasonedButton` (`ReasonPick.tsx`) | An act that says why, among a card's other buttons, as a split button (#2673): before a reason is picked it is a ▾ that opens the list and records nothing; after, `[Keep it out: gone or not built][▾]`, its main part the act with that reason (`onRecord`) and its ▾ the way to pick again. `onPick?` tells the card of a pick, where a field belongs to the act (the refusal card's *Remember a put-back*). Props as `ReasonMenu`'s, with `onRecord` for `onChoose` | *Keep it out* and a World Heritage *Keep out* on an arrival's card; *Put back* on the refusal card and the kept-out list; *Lost — no longer exists* on a missing place's card; *Turn away N*, *Reject the proposed changes* and *Lost* on the selection bar |
+| `AnswerButton`, `AnswerRefusal` (`AnswerButton.tsx`) | The pressed answer and the refused one (#2718, § An answer shows at once that it was taken). `AnswerButton` is an MUI `Button` with `busy` (the card's `useReviewAnswer().busy`): the one pressed marks itself, keeps its label and shows a small spinner before it with `aria-busy`, while the card's other `AnswerButton`s are disabled; it lets go of the press once `busy` clears. `ReasonedButton` and `ReasonMenu` take the same `busy`. `AnswerRefusal` is the refusal's one line, *Not saved.* and the reason, in the ink and the current value's grey, `role="alert"`; nothing where `reason` is null. `usePressedAnswer(busy)` is the mark, for a button drawn another way | Every answer on a review card, in the curate dialog and in its history: `<AnswerButton busy={answer.busy} onClick={…}>Let it in</AnswerButton>` |
 | `WorkPreviewDialog` | The one dialog a work is corrected in: the name linking to the source item, the museum and kind beside it, and `WorkCorrection` as the body. No read-only mode — every caller is a curator screen, and a held record naming a row that no longer exists is not opened at all (`openable` gives it no door, since a preview would be drawn from the row that is gone) | `<WorkPreviewDialog work={workToCorrect(museum, row)} onClose onDone />` |
 | `WorkCorrection` | The body: title, `MakerList`, *Made* in `DayChoice` (the stored date as precisely as it is stored, `offerLabel`: "16th century", never a year standing for it), the picture with the credit of the file that is stored, the reach where a work hangs in more than one museum (`WorkReach`: the museums named with their kinds where the read carries `venues`, and one museum listed under two kinds said to be one), the claim-cost caption, Save. Sends only what changed — plus the makers *unchanged*, which is how a curator vouches for an order that was already right — and reads the credit off the reply. Owns its mutation and its invalidation. `workToCorrect` maps a contents row to `WorkToCorrect`, once, for the surfaces that share it | Rendered by `WorkPreviewDialog` |
 | `MakerList` | The makers as objects rather than text: a grip that drags (`@dnd-kit`), ↑ ↓ ✕ on hover and focus for the keyboard, an add field that refuses a repeat the way the endpoint does, and an empty state that says what an empty list *means* | Rendered by `WorkCorrection`; reuse wherever an ordered list of names is edited |
@@ -158,6 +159,7 @@ Quick-reference for reusable components and utilities. Use these instead of writ
 | Mark a place in its kind's section | `<NoLongerChip mark={row.no_longer} … />` | Reading `gone` / `source_membership` inline: the mark's precedence (the place's end, then its kind's, then its listing) is the server's (`noLongerMarkSql`) |
 | Decide which verdict a row carries | `verdictOf(experience)` | Re-deriving it beside a lifecycle write, which is how the precedence rule ends up stated twice and drifting |
 | Take an answer on the review page | `AnswerChoice` or the card's own buttons to choose, `ReasonPick` or `ReasonedButton` for the reason, and one button whose label says what it records (§ An answer is recorded by one button) | A `ReasonMenu` there, or any menu, list or radio that writes on the pick: a curator who opens a list to read it answers by accident |
+| Send an answer on the review page or in the curate dialog | `useReviewAnswer` (`hooks/useReviewAnswer.tsx`), one per card, each press naming its call, its `said` where it settles the card, and its `outcome`; `AnswerButton` for its buttons and `AnswerRefusal` above them (§ An answer shows at once that it was taken) | A `useMutation` of the card's own, which shows nothing until the server and the queue's re-read have both answered: `no-restricted-imports` refuses one under `components/curation/`, in `CurationDialog` and `CurationHistory`, and in `SiteFindQuestions` |
 | Scroll element to top | `scrollToTop(container, el)` | Manual scroll math |
 | Say a site is in danger, and since when | `inDangerLabel(experience.danger_since)` | A literal `"In Danger"`, which drops the year the listing carries. The badge is dated on the server (`danger_since`, read out of UNESCO's `"Y 2013"`) and the date is most of what it means on the ground: the Ancient City of Aleppo has been on that list since 2013, which is a thirteen-year emergency rather than a label. The field is optional as well as nullable, so a check written against `null` alone renders "In Danger since undefined" for a payload that omits it |
 | Say "N things" | `plural(n, noun)` | **Any suffix computed from the count inline** — `n === 1 ? '' : 's'`, `n !== 1 ? 's' : ''`, `n > 1 ? 's' : ''`, in a template or in JSX. One sweep target, but **not one behaviour**: `> 1` reads "0 thing" at zero where the other two read "0 things", so replacing those is a fix and not a no-op, and each needs checking for whether zero can reach it. The `=== 1` form is right until a count arrives uncast from `COUNT(*)` and `'1' === 1` is false. A noun whose plural is not a suffix ("batch" → "batches", in `RunChip`) is spelled out where it is used, since `plural()` takes none |
@@ -234,6 +236,50 @@ Picking *No, it is open* opens one field, *How do you know?*, and one button, *S
 Picking *Yes, closed* opens *Until when?* (a year and a month, or *No end date known*), *Why
 closed* and *How do you know?*, and the button reads *Save: closed until 2027*. *Not sure* writes
 nothing and opens the next question.
+
+## An answer shows at once that it was taken
+
+An answer takes the server about half a second and the queue's re-read about a second more (#2719).
+Nothing a curator sees waits for either (#2718). Every answer on the review page and in the curate
+dialog goes through `useReviewAnswer` (`hooks/useReviewAnswer.tsx`), one hook per card, and the
+lint refuses a `useMutation` of its own under `components/curation/`, in `CurationDialog` and
+`CurationHistory`, and in `SiteFindQuestions`, which a review card draws too (`ANSWER_SURFACES` in
+`frontend/eslint.config.mjs`).
+
+- **The pressed button works within the render the press causes.** It keeps its label and shows a
+  small spinner before it, and the card's other answers are disabled, so no second press goes out
+  (`AnswerButton`). A press while one is in flight sends nothing.
+- **An answer that settles the card steps it aside** (`said`, in the words of `SAID` in
+  `curation/selection/answerWords.ts`). On the bench the row leaves the list and the counts at once,
+  one quiet line names the answer, *Let in · Statue of Liberty (Seattle)*, and the next question
+  opens below it (`SteppedAside`). The line keeps a spinner until the server answers, shows a tick
+  once it has said yes, and goes once a read of the queue started after that yes is on screen.
+- **The step aside is an overlay, not an edit of the cached pages.** The page keeps the rows its
+  answers stepped aside (`useAnswerStage`), and `useReviewQueue` leaves them out of the list and out
+  of the total and the chips (`countsWithout`: the question, the run and the run's source; a row's
+  regions are not on it, so the region chip moves at the re-read). A row stops being left out once a
+  read of the first page that started after its answer was saved is on screen, or once its answer is
+  refused (`settle`). The yes and each read of the first page take a mark from one order
+  (`nextMark`), not a time, since both can fall in one millisecond. A later answer invalidates the
+  queue, which cancels a read in flight and puts no newer first page on screen, so it never brings
+  the answered card back; nor does another filter's list kept on screen while the new one loads.
+  *Show more* waits while the list is read (`loadingMore`): pressed then, it would cancel the
+  answer's read to add a page to the pages from before the answer, and the line would stay until
+  some later read.
+- **The next card takes no click meant for the one before.** Its answers land where the answered
+  card's were, under a pointer that has not moved, so for a moment after a card takes the bench it
+  ignores the pointer (`BenchHolder` in `ReviewBench.tsx`): no hover lights its button, and a
+  double click answers one card, not two. The answered card's button leaves the page with the focus
+  on it, and the focus goes to the bench as a whole, with the theme's focus ring.
+- **An answer that leaves the card standing does not step it aside.** One field of three, a part, a
+  point: its button works until the queue has been read again, since until then the card would
+  offer the answered field again. The curate dialog does not wait for the re-read
+  (`waitsForQueue: false`).
+- **A refusal brings the card back as it was.** The row returns to its place in the list, opens
+  again, its answers enabled, and the counts go back up. The reason is one plain line above the
+  answers (`AnswerRefusal`): the server's own sentence, or *The server did not answer. Try again.*
+  where it sent none (`refusalLine`). The page's notice line at the top is kept for what an answer
+  did beyond itself, such as "Readers still see it under Monuments".
 
 ## Icon buttons
 
