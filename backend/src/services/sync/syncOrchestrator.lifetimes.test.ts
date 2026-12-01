@@ -60,7 +60,7 @@ vi.mock('./missingDetection.js', () => ({
 }));
 
 // The door and the reader of lifetimes: what each spec here asserts on.
-vi.mock('./subset/runDoor.js', () => ({ wikidataRunDoor: vi.fn(async () => vi.fn()) }));
+vi.mock('./subset/runDoor.js', () => ({ wikidataRunDoor: vi.fn(async () => vi.fn()), wikidataReadDay: vi.fn(async () => '2026-11-30') }));
 vi.mock('./places/lifetime.js', () => ({ readLifetimes: vi.fn() }));
 
 import { orchestrateSync } from './syncOrchestrator.js';

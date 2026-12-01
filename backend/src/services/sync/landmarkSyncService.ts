@@ -381,7 +381,7 @@ async function upsertLandmarkExperience(
     itemPictures: landmark.itemPictures,
     metadata,
     subjects: subjectsOf(sourceId, landmark),
-  }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes });
+  }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt });
 
   let contents: ContentsByKind | undefined;
   if (!context.dryRun) {

@@ -189,7 +189,7 @@ describe('writeExperienceLocations — when a stored point is the incoming one',
     // A claimed row pairs at any distance, so it compares the reference exactly:
     // the window that tells Pompeii from Getbol cannot speak for it.
     const candidateSql = String(all.find(s => /candidate AS \(/.test(s)));
-    const claimedTerm = candidateSql.slice(candidateSql.indexOf("curated_fields ? 'location'"));
+    const claimedTerm = candidateSql.slice(candidateSql.indexOf("('location' = ANY("));
     expect(claimedTerm.slice(0, 200)).toContain('el.external_ref IS NOT DISTINCT FROM i.external_ref');
     expect(claimedTerm.slice(0, 200)).not.toContain('whc_ref_bare');
     const candidate = candidateSql;
@@ -271,8 +271,8 @@ describe('writeExperienceLocations — when a stored point is the incoming one',
         : RESURRECT.test(s)))));
       // The claim opens the CASE on both arms; the keeping arm carries the gate's
       // term after it (ADR-0037), which the describe block at the foot pins.
-      expect(sql).toMatch(/CASE WHEN el\.curated_fields \? 'name'[\s\S]*?THEN el\.name/);
-      expect(sql).toContain("CASE WHEN el.curated_fields ? 'location' THEN el.location");
+      expect(sql).toMatch(/CASE WHEN \('name' = ANY\(el\.curated_fields\)\)[\s\S]*?THEN el\.name/);
+      expect(sql).toContain("CASE WHEN ('location' = ANY(el.curated_fields)) THEN el.location");
     }
 
     // And not on the source's handle: `external_ref` and `ordinal` are what the

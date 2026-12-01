@@ -16,6 +16,7 @@ import { isKindFact } from './kindFacts.js';
 import { sameTypography } from '@tyr/shared/labels';
 import { distanceMeters, LOCATION_MAJOR_METERS, LOCATION_UNCHANGED_METERS, SHORT_MOVE_METERS } from '@tyr/shared/moves';
 import { placeFieldUnseen } from '@tyr/shared/placeFields';
+import type { FieldEvidence } from './fieldEvidence.js';
 
 /**
  * The outline a row holds, as the diff compares it: a hash of the geometry the
@@ -195,6 +196,8 @@ export interface FieldChange {
    * why no one was asked.
    */
   passedTheGate?: GatePass;
+  /** What the run read the proposed value from (`fieldEvidence.ts`), where it knows. */
+  evidence?: FieldEvidence;
 }
 
 export interface ChangeSetResult {
@@ -352,7 +355,7 @@ export const CURATED_KEY_BY_FIELD: Record<string, string> = {
  * name in its own right and no column at all (#488) — so a family rule sending
  * every `metadata.*` to `metadata` would answer a whole-column question of a
  * per-key claim. Nothing claims one language of `name_local`: the upsert's guard
- * is `curated_fields ? 'name_local'` and keeps or replaces the map whole
+ * is `claimedSql(..., 'name_local')` and keeps or replaces the map whole
  * (`experienceUpsert.ts`), and no editor writes the column at all, so the claim on a
  * language is the claim on all of them.
  *
@@ -811,7 +814,7 @@ function filed(
   // would offer a curator their own value back as though a source had sent it.
   // Named field by field rather than spread: `protectedByClaim` is how
   // `metadataChanges` answers a question a field name cannot, and it is nobody
-  // else's. Spread, it was stored in `changed_fields` on every per-key metadata
+  // else's. Spread, it was stored with the run's fields on every per-key metadata
   // entry — an internal flag in provenance that is never deleted, and on an API
   // shape `FieldChange` does not declare. Listing what a reported change is
   // keeps the next internal field off the wire too, which a destructure would

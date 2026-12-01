@@ -121,6 +121,7 @@ import {
   lineWithdrawnOnItsRecordSql, listingRoughness, listingsDrift, partsBehind, writeParts,
 } from './componentListings.js';
 import { completePairing } from './locationMatching.js';
+import { claimedSql } from '../../db/claims.js';
 
 
 /** Which rows the write touched, so assignment can be limited to them. */
@@ -198,7 +199,7 @@ const APPROXIMATE_REASONS = `(SELECT p.id AS point_id,
  * placement is not approximate, and the run's point under a claim stands
  * elsewhere, so a claimed point never drifts.
  */
-const APPROXIMATE_DRIFTS = `NOT el.curated_fields ? 'location' AND el.approximate IS DISTINCT FROM r.reason`;
+const APPROXIMATE_DRIFTS = `NOT ${claimedSql('el', 'location')} AND el.approximate IS DISTINCT FROM r.reason`;
 
 /** The parameters `APPROXIMATE_REASONS` reads. */
 function approximateParams(experienceId: number, incoming: readonly IncomingLocation[], sourceId: number): unknown[] {
@@ -552,7 +553,7 @@ export async function writeExperienceLocations(
                 -- Written differently, the two would disagree on exactly that row —
                 -- a transaction every run, recording nothing.
                 AND (el.name IS NOT DISTINCT FROM i.name
-                     OR (el.curated_fields ? 'name' AND COALESCE(i.name, '') = ''))
+                     OR (${claimedSql('el', 'name')} AND COALESCE(i.name, '') = ''))
                 -- A row the source lists while recorded as delisted is *not* matched:
                 -- it needs the one-direction restore below, and this comparison is how
                 -- the writer decides there is nothing to do. Without the term the fast

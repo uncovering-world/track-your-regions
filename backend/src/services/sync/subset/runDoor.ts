@@ -17,6 +17,16 @@ export async function wikidataRunDoor(sourceId: number, progress: SyncProgress, 
   return (await subsetRunDoor(sourceId, progress)) ?? live();
 }
 
+/**
+ * The day a run of the source reads Wikidata as of, `YYYY-MM-DD`: the dump the
+ * subset was built from for a source switched to it, today for one that asks
+ * the live service. What a field was read from carries it (`fieldEvidence.ts`).
+ */
+export async function wikidataReadDay(sourceId: number): Promise<string> {
+  const subset = await wikidataReaderOf(sourceId) === 'subset' ? await latestSubset() : null;
+  return subset?.dumpDate ?? new Date().toISOString().slice(0, 10);
+}
+
 /** The subset's door for a source switched to it, or null for one that reads the live service. */
 export async function subsetRunDoor(sourceId: number, progress: SyncProgress): Promise<SparqlFn | null> {
   if (await wikidataReaderOf(sourceId) !== 'subset') return null;

@@ -150,6 +150,13 @@ export interface SyncRunContext {
    * is left as it stands.
    */
   lifetimes?: ReadonlyMap<string, LifetimeView>;
+  /**
+   * The day the run read its Wikidata answers, `YYYY-MM-DD`: the subset's dump
+   * day for a source that reads the subset, the run's own day otherwise. Each
+   * field the run proposes carries it with what it was read from
+   * (`fieldEvidence.ts`, #2650).
+   */
+  readAt?: string;
 }
 
 export interface ProcessItemResult {

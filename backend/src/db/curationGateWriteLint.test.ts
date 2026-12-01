@@ -29,7 +29,7 @@ async function reported(code: string, filePath: string): Promise<string[]> {
 
 const CONFLICT = /^experience_conflict_decisions is written by its writer module only/;
 const HELD = /^experience_held_decisions is written by its writer module only/;
-const SYNC_CHANGE = /^experience_sync_changes is written by its writer module only/;
+const SYNC_CHANGE = /^experience_sync_changes and experience_sync_change_fields are written by their writer module only/;
 const MEMBERSHIP = /^source_records is written by its writer modules only/;
 const EXPERIENCE = /^experiences is written by its writer modules only/;
 const REGION = /^regions is written by its writer modules only/;
@@ -69,6 +69,9 @@ describe('the curation gate lint rules', () => {
     ['a lower-case change record in the run log', SYNC_CHANGE,
       'export const q = "insert into experience_sync_changes (sync_log_id) values ($1)";\n',
       'src/services/sync/runLog.ts'],
+    ['a field row rewritten by a handler', SYNC_CHANGE,
+      'export const q = `UPDATE experience_sync_change_fields SET held = false WHERE change_id = $1`;\n',
+      'src/controllers/experience/publishController.ts'],
     ['an interpolated membership update in a handler', MEMBERSHIP,
       MEMBERSHIPS_IMPORT + 'export const q = `\n  UPDATE ${MEMBERSHIPS} m SET admission = $2 WHERE m.id = $1`;\n',
       'src/controllers/experience/lifecycleController.ts'],

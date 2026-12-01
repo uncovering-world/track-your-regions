@@ -141,7 +141,7 @@ describe("a part's name rewritten only in its typesetting (#1834)", () => {
 
   it('keeps a curator\'s name over a typographic rewrite', async () => {
     await pool.query(
-      `UPDATE experience_locations SET name = 'Maltepe Tumulus\u2019', curated_fields = '["name"]'::jsonb WHERE experience_id = $1`,
+      `UPDATE experience_locations SET name = 'Maltepe Tumulus\u2019', curated_fields = '{name}' WHERE experience_id = $1`,
       [CHURCHES],
     );
     await writeExperienceLocations(CHURCHES, [{ ...POINT, name: "Maltepe Tumulus'" }], { syncLogId: null, sourceId: archaeology });

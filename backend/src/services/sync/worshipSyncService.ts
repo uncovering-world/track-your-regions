@@ -392,7 +392,7 @@ async function processPlace(
     // place holds, where a treasure is what admitted it. A place through door
     // one is admitted for its own fame and names nothing.
     admittedFor: place.admittedFor ?? null,
-  }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes });
+  }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt });
 
   // Undefined on a preview, which writes no point and so has none to report — as
   // against an empty delta, which says the question was asked (ADR-0026).

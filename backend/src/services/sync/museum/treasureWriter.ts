@@ -28,6 +28,7 @@ import { reconcileLinks } from './linkWithdrawal.js';
 import { publishedContentSql } from '../../../db/readerPredicates.js';
 import { lockExperience } from '../../../db/experienceWriter.js';
 import { MEMBERSHIPS } from '../../../db/membership.js';
+import { claimedSql } from '../../../db/claims.js';
 
 /**
  * The hold, as one SQL expression over the stored row: a gated source may not
@@ -563,7 +564,7 @@ export async function upsertVenueTreasures(
         -- columns do, and the record below says so. treasure_type stays the
         -- source's: a class label the pipeline collected the work under, not a
         -- fact a curator is asked about, and nothing reports a change to it.
-        name = CASE WHEN treasures.curated_fields ? 'name' OR ${HELD_WORK}
+        name = CASE WHEN ${claimedSql('treasures', 'name')} OR ${HELD_WORK}
                     THEN treasures.name ELSE EXCLUDED.name END,
         treasure_type = EXCLUDED.treasure_type,
         -- The makers, with one arm the other columns have no use for: where the
@@ -578,12 +579,12 @@ export async function upsertVenueTreasures(
         -- typographic edit *and* moves position would have been reported as no
         -- change and written anyway. One rule, asked once, in one runtime.
         artists = CASE
-          WHEN treasures.curated_fields ? 'artists' OR ${HELD_WORK} THEN treasures.artists
+          WHEN ${claimedSql('treasures', 'artists')} OR ${HELD_WORK} THEN treasures.artists
           WHEN $13::boolean THEN treasures.artists
           ELSE EXCLUDED.artists END,
-        year = CASE WHEN treasures.curated_fields ? 'year' OR ${HELD_WORK}
+        year = CASE WHEN ${claimedSql('treasures', 'year')} OR ${HELD_WORK}
                     THEN treasures.year ELSE EXCLUDED.year END,
-        image_url = CASE WHEN treasures.curated_fields ? 'image_url' OR ${HELD_WORK}
+        image_url = CASE WHEN ${claimedSql('treasures', 'image_url')} OR ${HELD_WORK}
                          THEN treasures.image_url ELSE EXCLUDED.image_url END,
         sitelinks_count = EXCLUDED.sitelinks_count,
         -- The English article is a measurement too (#1608): written by a run that
@@ -636,7 +637,7 @@ export async function upsertVenueTreasures(
         -- to, and a P189 correction reaches a work whose photograph a curator
         -- chose. What the claim still freezes whole is everything else in there,
         -- which today is the credit alone (#887).
-        metadata = CASE WHEN treasures.curated_fields ? 'image_url'
+        metadata = CASE WHEN ${claimedSql('treasures', 'image_url')}
                              OR (${HELD_WORK}
                                  AND treasures.image_url IS DISTINCT FROM EXCLUDED.image_url)
                         THEN ${metadataWithFindSpot('treasures.metadata')}

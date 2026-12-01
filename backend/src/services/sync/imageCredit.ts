@@ -46,6 +46,7 @@ import { sourcePlacesSql } from '../../db/membership.js';
 import { isCommonsPictureUrl, isStorableHttpUrl } from '../../types/urlSafety.js';
 import { assertRobotsAllow } from '../robots/robotsSignals.js';
 import { authorText, creditText, requestedAuthor, storedAuthor } from './creditAuthor.js';
+import { claimedSql } from '../../db/claims.js';
 
 const LOG_PREFIX = '[Image Credit]';
 
@@ -377,7 +378,7 @@ export interface CreditOptions {
 const STORED_CREDIT_COLUMNS = `SELECT external_id, image_url,
             metadata->'imageCredit' AS credit,
             metadata ? 'imageCredit' AS has_credit,
-            curated_fields ? 'image_url' AS image_claimed`;
+            ${claimedSql('stored', 'image_url')} AS image_claimed`;
 
 interface StoredCreditRow {
   external_id: string; image_url: string | null;
@@ -431,7 +432,7 @@ export async function readStoredCredits(sourceId: number): Promise<Map<string, S
  * `external_id`, rather than asking per work.
  */
 export async function readStoredTreasureCredits(): Promise<Map<string, StoredCredit>> {
-  const result = await pool.query(`${STORED_CREDIT_COLUMNS} FROM treasures`);
+  const result = await pool.query(`${STORED_CREDIT_COLUMNS} FROM treasures AS stored`);
   return creditsByExternalId(result.rows as StoredCreditRow[]);
 }
 

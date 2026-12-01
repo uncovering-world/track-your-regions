@@ -58,9 +58,9 @@ beforeEach(async () => {
     );
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, type, curated_fields)
-       SELECT $1, s.kind_id, s.id, $2, $3::text, $4, $5::jsonb
+       SELECT $1, s.kind_id, s.id, $2, $3::text, $4, $5::varchar[]
          FROM experience_sources s WHERE s.name = 'Monuments & memorials'`,
-      [FIRST + i, qid(i), f.admission, f.type, JSON.stringify(f.curated)],
+      [FIRST + i, qid(i), f.admission, f.type, f.curated],
     );
   }
 });

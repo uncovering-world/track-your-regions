@@ -2,14 +2,18 @@
  * Changeset persistence for sync runs.
  *
  * One row per object a run touched — created, changed, gone, returned, or
- * failed. Rows that passed through unchanged are counted on the log and not
- * written here: a UNESCO run would otherwise store 1247 rows of noise to
- * preserve the few dozen that carry information.
+ * failed — and one row per field it proposed for the object
+ * (`experience_sync_change_fields`, #2650), each with why it was not written
+ * where it was not and what it was read from. Rows that passed through
+ * unchanged are counted on the log and not written here: a UNESCO run would
+ * otherwise store 1247 rows of noise to preserve the few dozen that carry
+ * information.
  */
 
 import type { PoolClient } from 'pg';
-import { pool } from '../../db/index.js';
+import { inTransaction } from '../../db/index.js';
 import type { LockedExperience } from '../../db/experienceWriter.js';
+import { kindRecordSql, MEMBERSHIPS } from '../../db/membership.js';
 import { COLUMN_WIDTHS, type CheckValue } from '../../db/schema.generated.js';
 import type { FieldChange } from './changeSet.js';
 import type { ContentsByKind } from './types.js';
@@ -53,37 +57,75 @@ export interface ChangeRecord {
 /** A snapshot is cut to what `experience_sync_changes.name_snapshot` holds. */
 const NAME_SNAPSHOT_LIMIT = COLUMN_WIDTHS.experience_sync_changes.name_snapshot;
 
-/** Postgres caps a statement at 65535 parameters; 500 rows × 9 stays far below. */
+/** Rows per transaction: a run's record lands batch by batch, each whole with its fields. */
 export const CHANGE_INSERT_BATCH_SIZE = 500;
 
-const COLUMNS_PER_ROW = 9;
+/**
+ * A field's value as the column holds it: SQL NULL where the side held none
+ * (`undefined`, which JSON drops), a JSON value, `null` included, otherwise.
+ */
+function valueOf(value: unknown): string | null {
+  return value === undefined ? null : JSON.stringify(value);
+}
 
-async function insertBatch(batch: ChangeRecord[]): Promise<void> {
-  const values: unknown[] = [];
-  const tuples = batch.map((record, index) => {
-    const base = index * COLUMNS_PER_ROW;
-    values.push(
-      record.syncLogId,
-      record.experienceId,
-      record.externalId,
-      record.nameSnapshot?.slice(0, NAME_SNAPSHOT_LIMIT) ?? null,
-      record.changeType,
-      record.changedFields ? JSON.stringify(record.changedFields) : null,
+/**
+ * One batch, as two statements in one transaction: the change rows under ids
+ * taken first, then their fields by those ids. Bound as one array per column,
+ * so no batch nears Postgres's cap on parameters however many fields a row has.
+ */
+async function insertBatch(client: PoolClient, batch: ChangeRecord[]): Promise<void> {
+  const ids = (await client.query<{ id: string }>(
+    `SELECT nextval(pg_get_serial_sequence('experience_sync_changes', 'id')) AS id FROM generate_series(1, $1)`,
+    [batch.length],
+  )).rows.map(row => row.id);
+
+  // The row names the membership the run read the object as (ADR-0225
+  // decision 3): its source's record in a kind under the id the run knows the
+  // place by. A filtered candidate its kind never took in has none.
+  await client.query(
+    `INSERT INTO experience_sync_changes
+       (id, sync_log_id, experience_id, record_id, external_id, name_snapshot, change_type, contents, significance, error)
+     SELECT c.id, c.sync_log_id, c.experience_id,
+            (SELECT m.id FROM ${MEMBERSHIPS} m JOIN experience_sync_logs l ON l.id = c.sync_log_id
+              WHERE m.source_id = l.source_id AND m.external_id = c.external_id AND ${kindRecordSql('m')}),
+            c.external_id, c.name_snapshot, c.change_type, c.contents, c.significance, c.error
+       FROM unnest($1::bigint[], $2::int[], $3::int[], $4::varchar[], $5::varchar[], $6::varchar[],
+                   $7::jsonb[], $8::varchar[], $9::text[])
+            AS c(id, sync_log_id, experience_id, external_id, name_snapshot, change_type, contents, significance, error)`,
+    [
+      ids,
+      batch.map(r => r.syncLogId),
+      batch.map(r => r.experienceId),
+      batch.map(r => r.externalId),
+      batch.map(r => r.nameSnapshot?.slice(0, NAME_SNAPSHOT_LIMIT) ?? null),
+      batch.map(r => r.changeType),
       // `null` rather than `JSON.stringify(null)`, which is the string 'null' and
       // which `::jsonb` stores as a jsonb null — a value `IS NULL` does not find
       // and a reader cannot tell from a recorded delta.
-      record.contents ? JSON.stringify(record.contents) : null,
-      record.significance,
-      record.error,
-    );
-    return `($${base + 1}, $${base + 2}, $${base + 3}, $${base + 4}, $${base + 5}, $${base + 6}::jsonb, $${base + 7}::jsonb, $${base + 8}, $${base + 9})`;
-  });
+      batch.map(r => (r.contents ? JSON.stringify(r.contents) : null)),
+      batch.map(r => r.significance),
+      batch.map(r => r.error),
+    ],
+  );
 
-  await pool.query(
-    `INSERT INTO experience_sync_changes
-       (sync_log_id, experience_id, external_id, name_snapshot, change_type, changed_fields, contents, significance, error)
-     VALUES ${tuples.join(', ')}`,
-    values
+  const fields = batch.flatMap((r, i) => (r.changedFields ?? []).map(f => ({ change: ids[i], f })));
+  if (fields.length === 0) return;
+  await client.query(
+    `INSERT INTO experience_sync_change_fields
+       (change_id, field, old, new, significance, curated_conflict, held, passed_as, evidence)
+     SELECT * FROM unnest($1::bigint[], $2::varchar[], $3::jsonb[], $4::jsonb[], $5::varchar[], $6::boolean[],
+                          $7::boolean[], $8::varchar[], $9::jsonb[])`,
+    [
+      fields.map(x => x.change),
+      fields.map(x => x.f.field),
+      fields.map(x => valueOf(x.f.old)),
+      fields.map(x => valueOf(x.f.new)),
+      fields.map(x => x.f.significance),
+      fields.map(x => x.f.curatedConflict),
+      fields.map(x => x.f.held),
+      fields.map(x => x.f.passedTheGate ?? null),
+      fields.map(x => (x.f.evidence ? JSON.stringify(x.f.evidence) : null)),
+    ],
   );
 }
 
@@ -92,7 +134,8 @@ async function insertBatch(batch: ChangeRecord[]): Promise<void> {
  */
 export async function recordSyncChanges(records: ChangeRecord[]): Promise<void> {
   for (let i = 0; i < records.length; i += CHANGE_INSERT_BATCH_SIZE) {
-    await insertBatch(records.slice(i, i + CHANGE_INSERT_BATCH_SIZE));
+    const batch = records.slice(i, i + CHANGE_INSERT_BATCH_SIZE);
+    await inTransaction(client => insertBatch(client, batch));
   }
 }
 
@@ -100,7 +143,8 @@ export async function recordSyncChanges(records: ChangeRecord[]): Promise<void> 
  * Move a place's changeset rows to another place on a merge, or the ones a
  * merge moved back on its undo (ADR-0086): a membership's held proposal is
  * read from its run's row on the place it hangs on, so the rows go where the
- * membership goes. Two runs never share a row, so nothing collides.
+ * membership goes. Two runs never share a row, so nothing collides. A row's
+ * fields hang on the row and move with it.
  */
 export async function moveChangesOfPlace(
   client: PoolClient,
