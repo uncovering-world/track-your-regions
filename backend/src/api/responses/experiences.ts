@@ -13,6 +13,7 @@ import { z } from 'zod/v4';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { TEXT_SOURCES } from '@tyr/shared/textCredits';
 import { CLOSURE_REASONS, DATE_SPANS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
+import { MAKER_ROLES } from '@tyr/shared/makers';
 
 /** Whose text the description is, which the reader is shown beside it (ADR-0149). */
 export const DescriptionSource = z.enum(TEXT_SOURCES).nullable().describe(
@@ -421,6 +422,13 @@ export const CommemoratedSubject = z.strictObject({
 }).describe('One person or event a place commemorates (#2144), or a person or figure a work depicts (#2404, #2436).');
 export type CommemoratedSubject = z.infer<typeof CommemoratedSubject>;
 
+export const PlaceMaker = z.strictObject({
+  qid: z.string().nullable().describe('The maker\'s Wikidata item; null for a maker a curator named by hand.'),
+  label: z.string(),
+  role: z.enum(MAKER_ROLES).describe('The part they played (`@tyr/shared/makers`): made it, designed it, engineered it, or cast this copy.'),
+}).describe('One person or firm who made a place, in the role they had (#2651).');
+export type PlaceMaker = z.infer<typeof PlaceMaker>;
+
 const ReadPeriod = z.strictObject({
   from: EndDay.nullable().describe('When it began, to its precision; null where that is not known.'),
   ended: z.boolean(),
@@ -468,6 +476,10 @@ export const ExperienceDetail = z.strictObject({
     + ' Christ, the Republic Monument its five founders. Nobody the place commemorates is named again. A curator\'s list'
     + ' where they corrected it (#2421). Empty where the reading names none, and where the curator said it shows no'
     + ' named figure.',
+  ),
+  makers: z.array(PlaceMaker).describe(
+    'Who made the place and in what role, in the list\'s order (#2651): the Arc de Triomphe names four architects, the'
+    + ' Lincoln Memorial Daniel Chester French as its maker and Henry Bacon as its architect. Empty where none is named.',
   ),
   created_at: timestamp,
   updated_at: timestamp,

@@ -22,7 +22,7 @@ const UNREAD = 'Q999999999';
 const PALEOLITHIC = 'Q40203';
 
 const facts = (over: Partial<EntityFacts>): EntityFacts => ({
-  classes: [], outrankedClasses: [], locations: [], parents: [], collections: [], creators: [], commemorates: [], depicts: [],
+  classes: [], outrankedClasses: [], locations: [], parents: [], collections: [], makers: [], commemorates: [], depicts: [],
   genres: [], ...over,
 });
 const run = { sparql: vi.fn() as never, phase: vi.fn(), step: vi.fn(async () => {}) };

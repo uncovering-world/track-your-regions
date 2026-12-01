@@ -20,6 +20,7 @@ import { instantSchema } from './instants.js';
 import { ARTICLE_PATTERN, BBOX_PATTERN, commonsFileUrlSchema, LANGUAGES_PATTERN, TWO_SEARCHED } from './queryPatterns.js';
 import { isStorableHttpUrl, STORABLE_HTTP_URL_MESSAGE } from './urlSafety.js';
 import { commemoratesListSchema } from './commemoratesSchemas.js';
+import { makersListSchema } from './makersSchemas.js';
 import { POINTS_DETAILS } from '../controllers/experience/worldPointsVocabulary.js';
 import { QUEUE_KINDS } from '../controllers/experience/reviewQueueVocabulary.js';
 import { DUMP_KEYS } from '../services/dumps/catalog.js';
@@ -369,6 +370,8 @@ export const editExperienceBodySchema = z.object({
   commemorates: commemoratesListSchema.optional(),
   // The figures a work depicts, the curator's list whole, kept the same way (#2421).
   depicts: commemoratesListSchema.optional(),
+  // Who made the place and in what role, the curator's list whole (#2651), kept the same way.
+  makers: makersListSchema.optional(),
 }).refine(
   body => !body.commemorates || !body.depicts
     || !body.commemorates.some(subject => body.depicts?.some(shown => shown.item === subject.item)),

@@ -39,7 +39,7 @@ import type { WorldMemory } from './worldBars.js';
  * the catalogue checks read the rule's own answer.
  */
 export type SurroundingsRuleVerdict =
-  | { pass: true; type: string; artwork?: boolean; creators?: string[]; why?: AdmissionWhy; wikipediaCategories?: string[] }
+  | { pass: true; type: string; artwork?: boolean; why?: AdmissionWhy; wikipediaCategories?: string[] }
   | { pass: false; why: AdmissionWhy };
 
 /** A passing verdict, as a builder reads it. */
@@ -107,7 +107,6 @@ export type SurroundingsBuilder<T> = (entity: PoolEntity, classes: string[], ver
 export const surroundingsLandmark: SurroundingsBuilder<WikidataLandmark> = (entity, classes, verdict, why) => ({
   ...placeLandmark(entity, classes, verdict.type as WikidataLandmark['type']),
   ...(verdict.artwork === undefined ? {} : { artwork: verdict.artwork }),
-  ...(verdict.creators === undefined ? {} : { creators: verdict.creators }),
   ...(verdict.wikipediaCategories === undefined ? {} : { wikipediaCategories: verdict.wikipediaCategories }),
   tier: 'surroundings',
   admissionWhy: withRulesWhy(why, verdict.why),

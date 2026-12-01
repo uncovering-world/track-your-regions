@@ -71,7 +71,10 @@ function factsOf(world: World, query: string): SparqlBinding[] {
     ...(f.locations ?? []).map((l) => ({ e: ref(f.qid), loc: ref(l) })),
     ...(f.parents ?? []).map((p) => ({ e: ref(f.qid), parent: ref(p) })),
     ...(f.collections ?? []).map((c) => ({ e: ref(f.qid), coll: ref(c) })),
-    ...(f.creators ?? []).map((name) => ({ e: ref(f.qid), creator: ref('Q0'), creatorLabel: { value: name } })),
+    // Each maker its own creator statement, under an item of the fixture's own.
+    ...(f.creators ?? []).map((name, i) => ({
+      e: ref(f.qid), creatorStatement: { value: `${f.qid}-${i}` }, creator: ref(`Q9000${i + 1}`), creatorLabel: { value: name },
+    })),
   ]);
 }
 

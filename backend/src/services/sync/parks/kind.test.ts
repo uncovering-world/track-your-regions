@@ -34,7 +34,7 @@ describe('classifyParks', () => {
   };
   const entity = (qid: string, label: string, sitelinks: number): PoolEntity => ({
     qid, label, description: null, lat: 41, lon: 12, onEarth: true, imageUrl: null, itemPictures: [],
-    sitelinks, countryLabel: null, articleUrl: null, website: null, year: null,
+    sitelinks, countryLabel: null, articleUrl: null, website: null,
   });
   // 51 parks the rule passes: the bars are the second highest editions and readers, the sixth highest readers.
   const CENTRAL_PARK = entity('Q160409', 'Central Park', 87);

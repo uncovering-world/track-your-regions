@@ -54,6 +54,7 @@ import type { CheckValue } from '../../db/schema.generated.js';
 import type { ContentKind } from '../../services/sync/types.js';
 import { tidyLabel } from '@tyr/shared/labels';
 import { tidyLabelSql } from '../../services/sync/labelFold.js';
+import { answeredValueSql } from '../../services/sync/makerWrites.js';
 import { MEMBERSHIPS, partRecordSql } from '../../db/membership.js';
 import { CHANGE_FIELDS } from '../../db/changeFields.js';
 import { recordedLocationSql } from './partRecord.js';
@@ -119,7 +120,7 @@ function objectAnswerSql(experience: string, syncLog: string, cf: string): strin
   return `d.experience_id = ${experience}
          AND d.record_id IS NULL AND d.treasure_id IS NULL AND d.location_id IS NULL
          AND d.field = ${cf}.field
-         AND d.value = COALESCE(${cf}.new, 'null'::jsonb)
+         AND ${answeredValueSql(`${cf}.field`, 'd.value', `${cf}.new`)}
          AND ${answersThisRunSql(syncLog)}`;
 }
 
@@ -307,9 +308,9 @@ export async function answeredHeldRows(
   ]));
 }
 
-/** Whether a field's value is a name: the object's, a language of its local names, its makers, a part's. */
+/** Whether a field's value is a name: the object's, a language of its local names, a work's makers, a part's. */
 function namesAName(field: string): boolean {
-  return field === 'name' || field === 'artists' || field === 'metadata.creators' || field.startsWith('nameLocal.');
+  return field === 'name' || field === 'artists' || field.startsWith('nameLocal.');
 }
 
 /**

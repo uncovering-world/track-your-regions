@@ -54,9 +54,6 @@ const PARAMS: ExperienceUpsertParams = {
   metadata: { unescoUrl: 'https://whc.unesco.org/en/list/156' },
 };
 
-/** The run's record's kind facts, which its membership stores: UNESCO sends none (#2648). */
-const FACTS = JSON.stringify({});
-
 /** The row the read after the lock returns: the place as it stood, and the hold decided on it. */
 function storedRow(overrides: Record<string, unknown> = {}) {
   return {
@@ -255,7 +252,7 @@ describe('upsertExperienceRecord', () => {
     // migration 047 made it so — and the source goes on offering the runs.
     const tidy = { en: 'St. John on Patmos', ar: 'يوحنا في بطمس' };
     given(
-      storedRow({ name: 'St. John on Patmos', name_local: tidy, metadata: { ...PARAMS.metadata, creators: ['Ivan Shishkin'] } }),
+      storedRow({ name: 'St. John on Patmos', name_local: tidy }),
       writtenRow({ name: 'St. John on Patmos' }),
     );
 
@@ -263,7 +260,6 @@ describe('upsertExperienceRecord', () => {
       ...PARAMS,
       name: ' St. John  on Patmos ',
       nameLocal: { en: 'St. John  on Patmos', ar: 'يوحنا\u00a0في بطمس' },
-      metadata: { ...PARAMS.metadata, creators: ['Ivan  Shishkin'] },
     });
 
     expect(result.changeSet.changeType).toBe('unchanged');
@@ -272,7 +268,6 @@ describe('upsertExperienceRecord', () => {
     expect(params).toContain('St. John on Patmos');
     expect(params).toContain(JSON.stringify(tidy));
     const bound = params.filter((p): p is string => typeof p === 'string');
-    expect(bound.some(p => p.includes('"Ivan Shishkin"'))).toBe(true);
     expect(bound.filter(p => /\s\s|\u00a0/.test(p))).toEqual([]);
   });
 
@@ -698,12 +693,12 @@ describe('the keys a run computes about its own pass go past both guards', () =>
     // the columns a held row takes (`passingColumns`, #1834), casts, unsaid (ADR-0145),
     // whether the source reads extents, unsaid (ADR-0146), and the article the
     // run reports, its view's (#1975), and the label it sent, before a twin's
-    // suffix (#1967), the kind's own facts for its membership (ADR-0153), and
+    // suffix (#1967), the run's view of the makers, none here (#2651), and
     // whether a new membership waits for a curator whatever the gate (#2648),
     // the code and figures of the door that alone admitted it, none here (#2650), and whether the
     // place arrives gone at a dated end, which it does not (#2682).
     expect(params).toHaveLength(41);
-    expect(params.slice(31)).toEqual([[], null, false, null, PARAMS.name, FACTS, false, null, null, false]);
+    expect(params.slice(31)).toEqual([[], null, false, null, PARAMS.name, null, false, null, null, false]);
     expect(sql).not.toContain("'sitelinksCount'");
   });
 

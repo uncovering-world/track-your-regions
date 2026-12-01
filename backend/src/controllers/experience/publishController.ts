@@ -58,6 +58,7 @@ import {
 } from './membershipWriter.js';
 import { publishHeritage } from '../../services/sync/heritageWrites.js';
 import { publishSubjects, type ReconciledLine } from '../../services/sync/subjectWrites.js';
+import { publishMakers } from '../../services/sync/makerWrites.js';
 import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
 
 /**
@@ -540,9 +541,6 @@ export async function publishUnderLock(
       // map as it stands under this lock rather than assigning the run's whole
       // map over the five languages nobody answered.
       //
-      // `m.facts` for the same reason: a held fact of the kind, the danger flag
-      // say, merges onto the facts the membership holds (#2068).
-      //
       // The state, the verdict and the pointer are the membership's (#822),
       // read beside the place in the statement after the place's lock — the
       // lock every writer of the membership takes, so nothing moves it between
@@ -651,6 +649,8 @@ export async function publishUnderLock(
       await publishHeritage(client, locked.lock, membershipId, write.heritage);
       // The other line a published line moved a subject off is written too, and named on the trail apart (#2476).
       reconciled = await publishSubjects(client, locked.lock, before.membership_source_id as number, write.subjects);
+      // The place's makers, as the run proposed them (#2651).
+      await publishMakers(client, locked.lock, write.makers);
       await publishMembership(client, locked.lock, membershipId, publicationAssignments(before, heldLeftOpen));
 
       // The parts, after the object and in the same transaction: a held

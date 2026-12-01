@@ -22,7 +22,7 @@ const TOWER = 'Q12518';
 const CHURCH = 'Q16970';
 const entity = (qid: string, label: string, sitelinks: number): PoolEntity => ({
   qid, label, description: null, lat: 44.49, lon: 11.35, onEarth: true, imageUrl: null, itemPictures: [],
-  sitelinks, countryLabel: null, articleUrl: null, website: null, year: null,
+  sitelinks, countryLabel: null, articleUrl: null, website: null,
 });
 const kind = { name: 'towers', trees: vi.fn(), poolClasses: vi.fn(), readsContainers: false };
 const BELL = 'Q200334';
@@ -493,14 +493,14 @@ describe('merging the surroundings tier into the run', () => {
 });
 
 describe('a landmark of the surroundings tier', () => {
-  it('carries what the kind\'s rule answered beside its type — the artwork answer and the makers — and the tier', () => {
+  it('carries what the kind\'s rule answered beside its type — the artwork answer — and the tier', () => {
     const row = surroundingsLandmark(entity('Q7', 'Fontana della Terrina', 4), ['Q483453'],
-      { pass: true, type: 'fountain', artwork: true, creators: ['Q1'] }, why('admitted-surroundings', { by: ['guides'] }));
-    expect(row).toMatchObject({ qid: 'Q7', type: 'fountain', artwork: true, creators: ['Q1'], tier: 'surroundings', admissionWhy: why('admitted-surroundings', { by: ['guides'] }) });
+      { pass: true, type: 'fountain', artwork: true }, why('admitted-surroundings', { by: ['guides'] }));
+    expect(row).toMatchObject({ qid: 'Q7', type: 'fountain', artwork: true, tier: 'surroundings', admissionWhy: why('admitted-surroundings', { by: ['guides'] }) });
   });
 
   it('keeps the place\'s defaults where the rule answers a type alone', () => {
     const row = surroundingsLandmark(entity('Q8', 'Torre Prendiparte', 3), [TOWER], { pass: true, type: 'tower' }, null);
-    expect(row).toMatchObject({ artwork: false, creators: [], tier: 'surroundings' });
+    expect(row).toMatchObject({ artwork: false, tier: 'surroundings' });
   });
 });

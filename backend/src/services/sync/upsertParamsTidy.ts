@@ -8,7 +8,6 @@
 import { capitalizedName, tidyLabel } from '@tyr/shared/labels';
 import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
 import { isCommonsPictureUrl } from '../../types/urlSafety.js';
-import { METADATA_SET_KEYS } from './changeSet.js';
 import type { ExperienceUpsertParams } from './experienceUpsert.js';
 
 /** The params a run sends, with every rule below applied. */
@@ -80,21 +79,14 @@ function withShowablePicture(params: ExperienceUpsertParams): ExperienceUpsertPa
  * sources write a name, every one of them reads it off a label service that
  * passes runs of whitespace through, and a rule copied into each is a rule one
  * of them will be missing. The place's own name, every language of its local
- * names, and the set-valued metadata lists that hold people's names — public
- * art's `creators` — are the strings a reader types into a filter. Before the
- * diff as well as the write, so a run compares tidied to tidied and never
- * reports a rename it only tidied.
+ * names, and its makers' names are the strings a reader types into a filter.
+ * Before the diff as well as the write, so a run compares tidied to tidied and
+ * never reports a rename it only tidied.
  */
 function withTidyNames(params: ExperienceUpsertParams): ExperienceUpsertParams {
   const nameLocal = Object.fromEntries(
     Object.entries(params.nameLocal).map(([language, name]) => [language, tidyLabel(name)]),
   );
-  const metadata = { ...params.metadata };
-  for (const key of METADATA_SET_KEYS) {
-    const names = metadata[key];
-    if (Array.isArray(names)) {
-      metadata[key] = names.map(name => (typeof name === 'string' ? tidyLabel(name) : name));
-    }
-  }
-  return { ...params, name: capitalizedName(tidyLabel(params.name)), nameLocal, metadata };
+  const makers = params.makers?.map(maker => ({ ...maker, label: tidyLabel(maker.label) }));
+  return { ...params, name: capitalizedName(tidyLabel(params.name)), nameLocal, ...(makers ? { makers } : {}) };
 }

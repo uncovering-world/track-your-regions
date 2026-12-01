@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { PLACE_FIELDS, placeFieldMark } from '@tyr/shared/placeFields';
 import { computeChangeSet, SYNC_OWNED_METADATA_KEYS, type ExperienceSnapshot } from './changeSet.js';
 import { FAMILY_FIELDS } from './fieldFamilies.js';
-import { KIND_FACT_KEYS } from './kindFacts.js';
 import { REPORTED_SAYS } from '@tyr/shared/lifetime';
 import { HERITAGE_FIELDS } from '@tyr/shared/heritage';
 import { SUBJECT_LINE_FIELDS } from '@tyr/shared/commemorates';
+import { MAKERS_FIELD } from '@tyr/shared/makers';
 
 /**
  * Every field a run writes carries a mark saying whether a reader is shown it
@@ -26,12 +26,12 @@ const OTHER_VALUES: ExperienceSnapshot = {
 
 /**
  * The metadata keys the runs write: each family's own on the place
- * (`FAMILY_FIELDS`), the keys a kind's run keeps on its membership, the keys a run computes about
+ * (`FAMILY_FIELDS`), the keys a run computes about
  * its pass, and the two both families write and neither owns, the Wikipedia
  * article and the picture's credit.
  */
 const METADATA_KEYS = [...new Set([
-  ...FAMILY_FIELDS.unesco.metadata, ...FAMILY_FIELDS.wikidata.metadata, ...KIND_FACT_KEYS,
+  ...FAMILY_FIELDS.unesco.metadata, ...FAMILY_FIELDS.wikidata.metadata,
   ...SYNC_OWNED_METADATA_KEYS, 'wikipediaUrl', 'imageCredit',
 ])];
 
@@ -60,6 +60,8 @@ describe('the reader mark of every field a run writes', () => {
       ...Object.values(HERITAGE_FIELDS),
       // A monument's subject lines, which the run files beside it (`subjectWrites.ts`, #2650).
       ...Object.values(SUBJECT_LINE_FIELDS),
+      // A place's makers, which the run files beside it (`makerWrites.ts`, #2651).
+      MAKERS_FIELD,
     ]);
     expect(Object.keys(PLACE_FIELDS).filter(field => !written.has(field))).toEqual([]);
   });
@@ -75,12 +77,8 @@ describe('whose each field is', () => {
     }
   });
 
-  it('shows a reader none of the facts a membership stores', () => {
-    // The membership's facts are written as the run read them, held or not:
-    // what a reader is shown of a kind -- the years a World Heritage Site was
-    // listed and in danger -- is held in tables of its own (#2648).
-    expect(KIND_FACT_KEYS.filter(key => placeFieldMark(`metadata.${key}`) === 'shown')).toEqual([]);
-    expect(KIND_FACT_KEYS).toEqual(expect.arrayContaining(['year', 'creators']));
+  it('marks the place\'s makers shown and claimable (#2651)', () => {
+    expect(placeFieldMark('makers')).toBe('shown');
   });
 
   it('marks the listing and the stays shown, and the criteria and the area unseen (#2648)', () => {

@@ -18,6 +18,7 @@ import type { CheckValue } from '../../db/schema.generated.js';
 import type { TextSource } from '@tyr/shared/textCredits';
 import type { CommemoratedSubject as StoredSubject } from '@tyr/shared/commemorates';
 import type { HeldLines } from '../../db/subjectWriter.js';
+import type { Maker } from '@tyr/shared/makers';
 import { placeTimeOf } from './placeTime.js';
 import type { PlaceMarks } from './closureMarks.js';
 
@@ -236,7 +237,7 @@ export interface ExperienceDetailRow extends PlacePosition {
 
 export function experienceDetailOf(
   row: ExperienceDetailRow, regions: ExperienceRegionRef[], marks: PlaceMarks = { closure: null, season: null },
-  lines: HeldLines = {},
+  lines: HeldLines = {}, makers: readonly Maker[] = [],
 ): ExperienceDetail {
   return {
     id: row.id,
@@ -258,6 +259,8 @@ export function experienceDetailOf(
     // Whom the place commemorates and what it depicts, read from its lines (#2144, #2404, #2650).
     commemorates: servedSubjects(lines.commemorates?.value.subjects),
     depicts: servedSubjects(lines.depicts?.value.subjects),
+    // Who made it, in what role, read from its rows (#2651).
+    makers: makers.map(maker => ({ qid: maker.item ?? null, label: maker.label, role: maker.role })),
     created_at: iso(row.created_at),
     updated_at: iso(row.updated_at),
     source_membership: row.source_membership,

@@ -59,6 +59,7 @@ import { sharedWorksOf } from './places/sharedWorks.js';
 import { WORSHIP_KIND } from './worship/places.js';
 import { mergeSurroundings, surroundingsArrivals, type SurroundingsKind } from './places/surroundingsTier.js';
 import { buildingEnd, refuseNeverBuilt } from './places/gone.js';
+import { attachMakers } from './places/makers.js';
 import { worldHistory } from './places/worldMemory.js';
 import { typeOf, worshipVerdict } from './worship/worshipTest.js';
 import type { WorshipTrees } from './worship/classes.js';
@@ -268,6 +269,8 @@ async function fetchWorshipItems(
       artworks: [], door: 'place', admissionWhy: why, tier: 'surroundings',
     }), await surroundingsPool(), surroundingsHeld, undefined, history.memory);
   mergeSurroundings(items, filtered, surroundings, (place) => place.qid, surroundingsHeld);
+  // Who made each admitted place, as the pass's gather read its item (#2651).
+  attachMakers(items, gathered);
   // Not read this run (`surroundings.skipped`): its rows stay as they are.
   const spareTier = surroundings.skipped ? 'surroundings' as const : undefined;
   // A place Wikidata says was never built is refused whichever door or tier admitted it (#2259);
@@ -377,6 +380,8 @@ async function processPlace(
     imageUrl: place.imageUrl,
     itemPictures: place.itemPictures,
     metadata,
+    // Who made it and in what role, as the pass's gather read its item (#2651).
+    makers: place.makers,
     // Why the rule admits it, written on the membership as its code and evidence.
     admissionWhy: place.admissionWhy ?? null,
     // Every class the rule read and the treasures the pass placed: the run's

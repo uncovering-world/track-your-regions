@@ -33,6 +33,7 @@ import { categoryWhy, filedAsMonument, readMonumentCategories } from './publicAr
 import type { FiledAsMonument } from './publicArt/publicArtTest.js';
 import { mergeSurroundings, surroundingsReader, type SurroundingsKind, type SurroundingsReader } from './places/surroundingsTier.js';
 import { refuseNeverBuilt, structureEnd, workEnd, type EndRule } from './places/gone.js';
+import { attachMakers } from './places/makers.js';
 import { commemorationWiki, readCommemorates } from './places/commemorates.js';
 import { leadDedicationReader } from './places/leadDedication.js';
 import type { SubjectReading } from './subjectWrites.js';
@@ -162,7 +163,7 @@ export function publicArtSurroundings(rule: KindRule): SurroundingsKind<PublicAr
       const verdict = publicArtVerdictOf(entity, share as GatheredPublicArt, rule, offered, asFiled);
       return verdict.pass
         ? {
-          pass: true, type: verdict.type, artwork: verdict.artwork, creators: share.facts.get(entity.qid)?.creators ?? [],
+          pass: true, type: verdict.type, artwork: verdict.artwork,
           ...(asFiled ? { why: categoryWhy(asFiled), wikipediaCategories: asFiled.categories } : {}),
         }
         : verdict;
@@ -317,10 +318,6 @@ async function upsertLandmarkExperience(
 
   const metadata = {
     wikidataQid: landmark.qid,
-    // The monument's year and makers: the kind's own, on its membership
-    // (`kindFacts.ts`).
-    creators: landmark.creators,
-    year: landmark.year,
     sitelinksCount: landmark.sitelinks,
     // Not `type` here: the column is the type, and storing it twice made every
     // run propose the same change twice — 124 of 1,685 public-art proposals on
@@ -386,6 +383,8 @@ async function upsertLandmarkExperience(
     itemPictures: landmark.itemPictures,
     metadata,
     subjects: subjectsOf(sourceId, landmark),
+    // Who made it and in what role, as the pass's gather read its item (#2651).
+    makers: landmark.makers,
   }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt });
 
   let contents: ContentsByKind | undefined;
@@ -488,6 +487,8 @@ async function fetchLandmarkItems(
   // ended (#2280, #2649).
   await refuseNeverBuilt(items, filtered, sparql, { id: (item) => item.qid, name: (item) => item.label, type: (item) => item.type }, LOG_PREFIX);
   await classifier.retype?.(items, sparql);
+  // Who made each admitted place, read once for the pass whichever kind asked (#2651).
+  attachMakers(items, gathered);
   // Whom or what each admitted place commemorates, and the people and figures
   // it depicts, once the kinds have decided (#2144, #2404, #2436): Public
   // art's and Monuments & memorials' alone. Every other kind leaves the lines.

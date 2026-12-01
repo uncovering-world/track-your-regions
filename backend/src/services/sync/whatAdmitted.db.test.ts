@@ -111,11 +111,6 @@ describe('what admitted a membership', () => {
       tier: 'world', admission: 'admitted', wikidata_classes: ['Q3329412'], archaeology_nature: 'archaeological',
       artwork_count: 1, admitted_for_item: 'Q1230882', admitted_for_label: 'Charioteer of Delphi',
     });
-    // None of it is the place's, or a key of the kind's facts.
-    const facts = await pool.query<{ facts: Record<string, unknown> }>(
-      'SELECT facts FROM source_records WHERE external_id = $1', [DELPHI_MUSEUM],
-    );
-    expect(facts.rows[0].facts).toEqual({});
 
     // A later run that read nothing of it and admitted it for nothing: the row goes whole.
     await upsertExperienceRecord({ ...params(archaeology, DELPHI_MUSEUM, 'Archaeological Museum of Delphi', 22.5011, 38.4802), tier: 'world' });

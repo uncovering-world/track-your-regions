@@ -40,6 +40,8 @@ import { changeFieldsSql } from '../../db/changeFields.js';
 import type { PoolClient } from 'pg';
 import { isEmptyValue, jsonEquals } from '@tyr/shared/equality';
 import { sameSubjects, subjectLineOf } from '@tyr/shared/commemorates';
+import { makersOf } from '@tyr/shared/makers';
+import { isMakersField, sameMakers } from '../../services/sync/makerWrites.js';
 import { HELD_CREDIT_FIELD, pictureCreditPartner } from '@tyr/shared/pictures';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import { MEMBERSHIPS } from '../../db/membership.js';
@@ -61,9 +63,12 @@ export interface HeldSettled {
  * items it names and the role of each (`sameSubjects`), since the curator's list
  * is stored as theirs. A run's reading without the role a curator gave a figure
  * is refused, so it is not offered again over the curator's line (#2485).
+ * The makers are the same where they name the same makers in the same roles
+ * (`sameMakers`, #2651), whatever their order.
  */
 export function sameAsProposed(field: string, proposed: unknown, stored: unknown): boolean {
   if (subjectLineOf(field) !== null) return sameSubjects(proposed, stored);
+  if (isMakersField(field)) return sameMakers(makersOf(proposed) ?? [], makersOf(stored) ?? []);
   if (isEmptyValue(proposed) && isEmptyValue(stored)) return true;
   return jsonEquals(tidyNameValue(field, proposed), tidyNameValue(field, stored));
 }

@@ -16,7 +16,7 @@
 import {
   applyPreferred, extractQid, foldPreferred, isQid, parseWktPoint, preferredCoordinate, withCoordinate, LABEL_LANGS, type PreferredValues, type SparqlBinding,
 } from '../wikidataUtils.js';
-import { foldLabel } from '@tyr/shared/labels';
+import { ROLE_QUALIFIER_PROPERTIES, type Maker } from '@tyr/shared/makers';
 import {
   ENTITY_PREFIX,
   HINT_PREFIX,
@@ -34,7 +34,6 @@ import {
   standing,
 } from '../wikidataQueries.js';
 import { readsSubset } from '../subset/reader.js';
-import { inceptionYearOf } from '../wikidataYears.js';
 import {
   subsetContainerFacts, subsetEntityFacts, subsetIdsOfClasses, subsetPlacedPoolOfIds, subsetPoolOfClasses, subsetPoolOfIds,
 } from '../subset/publicArt.js';
@@ -45,6 +44,7 @@ import {
 import { settleCountriesByPoint } from './countryByPoint.js';
 import { namingPart } from './castNaming.js';
 import { castPattern } from './castGroups.js';
+import { creatorRoleOf, makersOfStatements, type MakerStatement } from '../places/makers.js';
 
 /**
  * The floor of the shared pool, in Wikipedia editions, that every kind of the
@@ -131,15 +131,11 @@ export interface PoolEntity {
   countryOptions?: CountryOptions | null;
   articleUrl: string | null;
   website: string | null;
-  year: number | null;
 }
 
 /** What the pool asks about each entity besides why it was collected. */
 const POOL_DETAILS = `
       OPTIONAL { ?e wdt:P18 ?img }
-      # The best-ranked inception with its precision, so a BC year comes back in the item's own numbering (#2564).
-      OPTIONAL { ?e p:P571 ?inceptionStatement . ?inceptionStatement a wikibase:BestRank ;
-                 psv:P571 [ wikibase:timeValue ?inception ; wikibase:timePrecision ?inceptionPrecision ] }
       OPTIONAL { ?e p:P17 ?countryStatement . ?countryStatement a wikibase:BestRank ; ps:P17 ?country .
                  OPTIONAL { ?countryStatement pq:P582 ?countryEnded }
                  OPTIONAL { ?country wdt:P576 ?countryDissolved } }
@@ -150,7 +146,7 @@ const POOL_DETAILS = `
       OPTIONAL { ?article schema:about ?e ; schema:isPartOf <https://en.wikipedia.org/> }
       SERVICE wikibase:label { bd:serviceParam wikibase:language "${LABEL_LANGS}" }`;
 
-const POOL_COLUMNS = '?e ?eLabel ?eDescription ?coord ?sl ?img ?country ?countryLabel ?countryEnded ?countryDissolved ?part ?partLabel ?partCountryLabel ?article ?site (YEAR(?inception) AS ?year) ?inceptionPrecision';
+const POOL_COLUMNS = '?e ?eLabel ?eDescription ?coord ?sl ?img ?country ?countryLabel ?countryEnded ?countryDissolved ?part ?partLabel ?partCountryLabel ?article ?site';
 
 function bandedPoolQuery(rootQid: string, band: Band, limit: number): string {
   return `${HINT_PREFIX}
@@ -307,7 +303,6 @@ function parsePool(rows: SparqlBinding[], options: { placeless?: boolean } = {})
       countryLabel: null,
       articleUrl: row.article?.value || null,
       website: row.site?.value || null,
-      year: inceptionYearOf(row),
     });
   }
   applyPreferred(out, kept);
@@ -502,8 +497,11 @@ export interface EntityFacts {
   parents: string[];
   /** `P195`, a statement carrying an end time dropped: whose collection it is in today. */
   collections: string[];
-  /** Every maker the source names, deduped, in the order the answer arrived (ADR-0040). */
-  creators: string[];
+  /**
+   * Who made it and in what role: its creators (`P170`) and its architects
+   * (`P84`), deduped per role, in the order they worked (`places/makers.ts`, #2651).
+   */
+  makers: Maker[];
   /** `P547`: whom or what it commemorates, which admits it to Monuments & memorials (#1807). */
   commemorates: string[];
   /** `P180`: what it depicts — a figure on a square makes the square a monument's site. */
@@ -534,7 +532,7 @@ export interface EntityFacts {
 }
 
 export const emptyFacts = (): EntityFacts => ({
-  classes: [], outrankedClasses: [], locations: [], parents: [], collections: [], creators: [], commemorates: [], depicts: [],
+  classes: [], outrankedClasses: [], locations: [], parents: [], collections: [], makers: [], commemorates: [], depicts: [],
   genres: [],
 });
 
@@ -546,17 +544,48 @@ function pushEntity(into: string[], binding: SparqlBinding[string]): void {
 }
 
 /**
- * Add one row's maker, if it says anything new: deduped by folded label, and
- * never a label that *is* a QID — the label service answering for an entity
- * it has no name for in any of the eight languages, which names nobody.
+ * A creator or architect statement of one entity as the answer's rows name it:
+ * the maker, its start time, and every role a creator's qualifiers state.
  */
-function addCreator(into: EntityFacts, seen: Set<string>, row: SparqlBinding): void {
-  const label = row.creatorLabel?.value;
-  if (!label || isQid(label)) return;
-  const key = foldLabel(label);
-  if (seen.has(key)) return;
-  seen.add(key);
-  into.creators.push(label);
+interface MakerRowStatement {
+  qid: string;
+  item: string;
+  label: string | undefined;
+  architect: boolean;
+  start: string | undefined;
+  roles: string[];
+}
+
+/** The makers one answer names, by statement, gathered across the rows that repeat one. */
+type MakerRows = Map<string, MakerRowStatement>;
+
+/** Add one row's creator or architect statement, its role qualifiers and its start gathered across the rows that repeat it. */
+function addMakerRow(into: MakerRows, qid: string, row: SparqlBinding): void {
+  const architect = row.architectStatement !== undefined;
+  const key = (architect ? row.architectStatement : row.creatorStatement)?.value;
+  const item = extractQid((architect ? row.architect : row.creator)?.value ?? '');
+  if (!key || !isQid(item)) return;
+  const label = (architect ? row.architectLabel : row.creatorLabel)?.value;
+  const statement = into.get(key) ?? { qid, item, label, architect, start: undefined, roles: [] };
+  into.set(key, statement);
+  statement.start ??= (architect ? row.architectStart : row.creatorStart)?.value;
+  const role = row.creatorRole ? extractQid(row.creatorRole.value) : '';
+  if (isQid(role) && !statement.roles.includes(role)) statement.roles.push(role);
+}
+
+/** File each entity's makers in the order they worked (`makersOfStatements`), each under the role its statement states. */
+function fileMakers(out: Map<string, EntityFacts>, rows: MakerRows): void {
+  const byEntity = new Map<string, MakerStatement[]>();
+  for (const statement of rows.values()) {
+    const role = statement.architect ? 'architect' : creatorRoleOf(statement.roles);
+    const read = byEntity.get(statement.qid) ?? [];
+    read.push({ item: statement.item, label: statement.label, role, start: statement.start });
+    byEntity.set(statement.qid, read);
+  }
+  for (const [qid, read] of byEntity) {
+    const facts = out.get(qid);
+    if (facts) facts.makers = makersOfStatements(read);
+  }
 }
 
 export async function fetchEntityFacts(
@@ -567,14 +596,16 @@ export async function fetchEntityFacts(
   const out = new Map<string, EntityFacts>();
   if (!qids.length) return out;
   for (const qid of qids) out.set(qid, emptyFacts());
-  const seenCreators = new Map<string, Set<string>>();
+  const makers: MakerRows = new Map();
 
   // Where it stands, what it is part of and whose it is are read as what
   // still holds (`standing`): a location, a whole or a collection the entity
   // has left says nothing about where it is today — the Horses of Saint Mark
   // carry nine ended locations and one collection that stands.
   const rows = await sparql(`
-    SELECT ?e ?cls ?normalCls ?loc ?parent ?coll ?creator ?creatorLabel ?commemorates ?depicts ?genre ?religion WHERE {
+    SELECT ?e ?cls ?normalCls ?loc ?parent ?coll ?creatorStatement ?creator ?creatorLabel ?creatorRole ?creatorStart
+           ?architectStatement ?architect ?architectLabel ?architectStart
+           ?commemorates ?depicts ?genre ?religion WHERE {
       VALUES ?e { ${values(qids)} }
       { ?e wdt:P31 ?cls } UNION {
         ?e p:P31 [ ps:P31 ?normalCls ; wikibase:rank wikibase:NormalRank ]
@@ -585,7 +616,14 @@ export async function fetchEntityFacts(
       } UNION {
         ${standing('?e', 'P195', '?coll')}
       } UNION {
-        ?e wdt:P170 ?creator . FILTER(STRSTARTS(STR(?creator), "${ENTITY_PREFIX}Q"))
+        ?e p:P170 ?creatorStatement . ?creatorStatement ps:P170 ?creator ; a wikibase:BestRank .
+        FILTER(STRSTARTS(STR(?creator), "${ENTITY_PREFIX}Q"))
+        OPTIONAL { ?creatorStatement pq:${ROLE_QUALIFIER_PROPERTIES[0]}|pq:${ROLE_QUALIFIER_PROPERTIES[1]} ?creatorRole }
+        OPTIONAL { ?creatorStatement pq:P580 ?creatorStart }
+      } UNION {
+        ?e p:P84 ?architectStatement . ?architectStatement ps:P84 ?architect ; a wikibase:BestRank .
+        FILTER(STRSTARTS(STR(?architect), "${ENTITY_PREFIX}Q"))
+        OPTIONAL { ?architectStatement pq:P580 ?architectStart }
       } UNION {
         ?e wdt:P547 ?commemorates
       } UNION {
@@ -596,7 +634,7 @@ export async function fetchEntityFacts(
         ?e wdt:P140 ?religion
       }
       SERVICE wikibase:label { bd:serviceParam wikibase:language "${LABEL_LANGS}" }
-    }`, { kind: 'edges', label: `classes, containers, owners, makers, subjects, genres and faiths of ${qids.length} entities` });
+    }`, { kind: 'edges', label: `classes, containers, owners, makers, architects, subjects, genres and faiths of ${qids.length} entities` });
 
   for (const row of rows) {
     const qid = extractQid(row.e?.value ?? '');
@@ -614,12 +652,9 @@ export async function fetchEntityFacts(
       facts.religions ??= [];
       pushEntity(facts.religions, row.religion);
     }
-    if (row.creatorLabel) {
-      let seen = seenCreators.get(qid);
-      if (!seen) { seen = new Set(); seenCreators.set(qid, seen); }
-      addCreator(facts, seen, row);
-    }
+    addMakerRow(makers, qid, row);
   }
+  fileMakers(out, makers);
   // A normal-rank class is outranked only where it is not one `wdt:` reads.
   for (const facts of out.values()) {
     facts.outrankedClasses = facts.outrankedClasses.filter((cls) => !facts.classes.includes(cls));

@@ -92,7 +92,7 @@ describe('fetchCastItems', () => {
 describe('attachCasts', () => {
   const entity = (over: Partial<PoolEntity> = {}): PoolEntity => ({
     qid: BURGHERS, label: 'The Burghers of Calais', description: null, lat: 50.9524, lon: 1.8533, onEarth: true,
-    imageUrl: null, itemPictures: [], sitelinks: 30, countryLabel: 'France', articleUrl: null, website: null, year: 1889, ...over,
+    imageUrl: null, itemPictures: [], sitelinks: 30, countryLabel: 'France', articleUrl: null, website: null, ...over,
   });
   const casts = [
     { qid: 'Q29273401', lat: 50.9523, lon: 1.8535, name: 'Calais', countryLabel: 'France', classes: ['Q2293362'], placements: ['Q6454'] },

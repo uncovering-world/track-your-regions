@@ -18923,7 +18923,7 @@
             "items": {
               "type": "string"
             },
-            "description": "A kind's own facts whose claim was given up without a write: the kind's next run brings the source's value."
+            "description": "Fields whose claim was given up without a write: a dispersed whole's coordinate, which it holds none of."
           },
           "releasedPoints": {
             "type": "array",
@@ -27608,6 +27608,37 @@
               ],
               "additionalProperties": false
             }
+          },
+          "makers": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "maxLength": 16,
+                  "pattern": "^Q[1-9]\\d*$"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "creator",
+                    "architect",
+                    "engineer",
+                    "cast_by"
+                  ]
+                }
+              },
+              "required": [
+                "label",
+                "role"
+              ],
+              "additionalProperties": false
+            }
           }
         }
       },
@@ -28208,6 +28239,13 @@
             },
             "description": "The people and figures a work depicts, off its subject line (#2404, #2436, #2650): Christ the Redeemer names Jesus Christ, the Republic Monument its five founders. Nobody the place commemorates is named again. A curator's list where they corrected it (#2421). Empty where the reading names none, and where the curator said it shows no named figure."
           },
+          "makers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlaceMaker"
+            },
+            "description": "Who made the place and in what role, in the list's order (#2651): the Arc de Triomphe names four architects, the Lincoln Memorial Daniel Chester French as its maker and Henry Bacon as its architect. Empty where none is named."
+          },
           "created_at": {
             "anyOf": [
               {
@@ -28463,6 +28501,7 @@
           "date_inscribed",
           "commemorates",
           "depicts",
+          "makers",
           "created_at",
           "updated_at",
           "source_membership",
@@ -38256,6 +38295,38 @@
           "kept-out",
           "refused"
         ]
+      },
+      "PlaceMaker": {
+        "type": "object",
+        "properties": {
+          "qid": {
+            "description": "The maker's Wikidata item; null for a maker a curator named by hand.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "creator",
+              "architect",
+              "engineer",
+              "cast_by"
+            ],
+            "description": "The part they played (`@tyr/shared/makers`): made it, designed it, engineered it, or cast this copy."
+          }
+        },
+        "required": [
+          "qid",
+          "label",
+          "role"
+        ],
+        "additionalProperties": false,
+        "description": "One person or firm who made a place, in the role they had (#2651)."
       },
       "PlaceNear": {
         "type": "object",
