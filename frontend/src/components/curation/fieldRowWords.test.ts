@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { FieldEvidence, ProposedField } from '../../api/reviewQueue';
 import {
   answerWords, directionWord, distanceWords, evidenceSource, fieldName, footLine, metresBetween, moveNote, proposedOf,
-  readFromOf, rowsByField,
+  readFromOf, rowsByField, standsNote,
 } from './fieldRowWords';
 import type { FactRow } from './factRows';
 
@@ -35,6 +35,19 @@ describe('the note under a moved point', () => {
     expect(moveNote(field({ new: 'not a point' }))).toBeNull();
     // The Genbaku Dome's held point, 5 cm from the one it named (#1846).
     expect(moveNote(field({ new: { lat: TREVI.lat + 0.0000005, lon: TREVI.lon } }))).toBe('not a move: the same place, within 10 m');
+  });
+});
+
+describe('the note under a moved point\'s current value (#2703)', () => {
+  it('names where the point stands now as the proposed side names where it goes', () => {
+    expect(standsNote(field({ currentNear: { name: 'Lazio', what: 'region' } }))).toBe('in Lazio');
+    expect(standsNote(field({ currentNear: { name: 'Trevi Fountain', what: 'place' } }))).toBe('near Trevi Fountain');
+  });
+
+  it('says nothing where nothing names it, or where the two points are one', () => {
+    expect(standsNote(field({ currentNear: null }))).toBeNull();
+    expect(standsNote(field({ currentNear: { name: 'Lazio', what: 'region' }, new: { lat: TREVI.lat + 0.0000005, lon: TREVI.lon } })))
+      .toBeNull();
   });
 });
 

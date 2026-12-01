@@ -26,7 +26,7 @@ import type { FactRow } from './factRows';
 import { MoveFact } from './MoveFact';
 import { ProvenanceTrail } from './ProvenanceTrail';
 import { KEEP_SETTLES } from './selection/answerWords';
-import { answerWords, fieldName, moveNote, readFromOf, type ReadPlace } from './fieldRowWords';
+import { answerWords, fieldName, moveNote, readFromOf, standsNote, type ReadPlace } from './fieldRowWords';
 
 /** One field of the place, as the queue proposes it, and the rows it makes. */
 export interface FieldRowsField {
@@ -106,6 +106,13 @@ function SideValue({ row, side }: { row: FactRow; side: 'before' | 'after' }) {
       <FactValue row={row} side={side} />
     </Box>
   );
+}
+
+/** The note under the current value: where a moved point stands now, as the proposed side says where it goes. */
+function CurrentNote({ field }: { field: ProposedField }) {
+  const note = field.field === 'location' ? standsNote(field) : null;
+  if (!note) return null;
+  return <Typography variant="body2" color="text.secondary" component="div" sx={{ ...SMALL, mt: 0.5 }}>{note}</Typography>;
 }
 
 /** The note under the proposed value: where a point goes and the way to both on the map, or the row's own sentence. */
@@ -211,6 +218,7 @@ export function FieldRows({ fields, place, placeId, busy, onKeep, onTake }: {
                       <Box key={row.id}>
                         <RowName row={row} several={several} />
                         <SideValue row={row} side="before" />
+                        <CurrentNote field={field} />
                         {/* On a conflict, who claimed the value readers see, and what was answered before. */}
                         {row.provenance && <ProvenanceTrail field={row.provenance} />}
                       </Box>
