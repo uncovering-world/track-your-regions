@@ -113,7 +113,7 @@ import {
 } from './locationPairing.js';
 import { offeredLocationSql, publishedContentSql } from '../../db/readerPredicates.js';
 import { lockExperience, lockPartsAndRegionKeys } from '../../db/experienceWriter.js';
-import { MEMBERSHIPS, componentRecordSql } from '../../db/membership.js';
+import { MEMBERSHIPS, componentRecordSql, contentArrivesHeldSql } from '../../db/membership.js';
 import { inscribedAreaSql } from '../../db/inscription.js';
 import { foldedPointsSql, pointItemClaimedSql, pointItemSql, shownBySql } from '../../db/placePoints.js';
 import { writePartItems } from '../../db/partFieldsWriter.js';
@@ -899,8 +899,8 @@ export async function writeExperienceLocations(
               -- curator nothing to review for an arrival.
               --
               -- The run's own source: a place two sources fill is gated per
-              -- source (ADR-0084).
-              CASE WHEN (SELECT requires_curation FROM experience_sources WHERE id = ${sourceParam})
+              -- source (ADR-0084); one let in at a dated end brings them (ADR-0228).
+              CASE WHEN ${contentArrivesHeldSql('$1', sourceParam, `$${withSource.length + 1}::int`)}
                    THEN 'pending' ELSE 'auto' END
        FROM incoming i
        -- Read from the same decided pairing the keeping arms use, not from the
@@ -928,7 +928,7 @@ export async function writeExperienceLocations(
          SELECT ordinal, id, 0 FROM ins
        )
        SELECT id, curation_state, name, external_ref FROM ins`,
-      withSource,
+      [...withSource, run.syncLogId],
     );
 
     // **The run places every point it paired or inserted** (ADR-0084): its

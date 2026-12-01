@@ -13,7 +13,7 @@ import type {
 import type {
   curationActivityQuerySchema, curatorActivityQuerySchema, userIdParamSchema,
 } from '../../types/index.js';
-import { AGAINST_THE_RULE_ACTIONS, EDITED_BY_HAND_ACTIONS } from '@tyr/shared/curationLog';
+import { AGAINST_THE_RULE_ACTIONS, EDITED_BY_HAND_ACTIONS, RUN_ACTIONS } from '@tyr/shared/curationLog';
 import { actKindNameSql } from '../../db/actKind.js';
 import { likeParam } from '../experience/reviewQueueKeys.js';
 
@@ -95,18 +95,19 @@ const BATCH_NAMES = 12;
  * own (`kind_id`, #863, #2650), and a place's first source is not the kind it
  * was published in (Belém Tower, brought by UNESCO, published in Towers).
  * A run's own acts are left out: the feed is the curators' and the
- * catalogue's merges, not what each run refused.
+ * catalogue's merges, not what each run refused or let in.
  */
 async function readCurationActivity(
   { curatorId, action, regionId, since, before, q, limit, offset }: ActivityFilters,
 ): Promise<CuratorActivity> {
-  // A run's refusal of what it had admitted (#2650) is the run's report's, read in its
-  // history and the place's: one sweep that refuses hundreds of places would bury the
-  // curators' acts this feed is for. Read by the act, not by `sync_log_id`: the ones
-  // migration 275 restated name no run.
-  const where: string[] = [`cl.action <> 'admission_changed'`];
+  // A run's own acts (#2650, #2682), its refusal of what it had admitted and the
+  // arrivals it let in because their end is dated, are the run's report's, read in its
+  // history and the place's: one run that refuses or lets in hundreds of places would
+  // bury the curators' acts this feed is for. Read by who acted and the act, not by
+  // `sync_log_id`: the refusals migration 275 restated name no run.
   const values: unknown[] = [];
   const param = (value: unknown) => { values.push(value); return `$${values.length}`; };
+  const where: string[] = [`NOT (cl.actor = 'catalogue' AND cl.action = ANY(${param(RUN_ACTIONS)}::text[]))`];
   if (curatorId !== undefined) where.push(`cl.curator_id = ${param(curatorId)}`);
   if (action !== undefined) where.push(`cl.action = ${param(action)}`);
   if (since !== undefined) where.push(`cl.created_at >= ${param(since)}::timestamptz`);

@@ -2,6 +2,7 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import type { RecordPeriods, SourcedDate, SourcedPeriod } from '../../db/placePeriodsWriter.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from './experienceUpsert.js';
+import { upsertSingleLocation } from './syncUtils.js';
 
 /**
  * A run writes a place's periods through the gate (#2578, ADR-0217
@@ -209,5 +210,53 @@ describe('a run writes a place\'s periods through the gate (#2578)', () => {
       ['stood', 'first-date'], ['used', 'first-date'],
     ]);
     expect(await placePeriods()).toEqual([]);
+  });
+});
+
+describe('an arrival gone at a dated end enters without the arrival question (#2682, ADR-0228)', () => {
+  /** The run's membership, and the state of the point it writes after the upsert, as the run does. */
+  const membership = async () => {
+    const { rows: [row] } = await pool.query<{ experience_id: number; curation_state: string; published: boolean }>(
+      `SELECT experience_id, curation_state, published_at IS NOT NULL AS published FROM source_records
+        WHERE source_id = $1 AND external_id = $2`,
+      [archaeology, QID],
+    );
+    await upsertSingleLocation(row.experience_id, QID, 38.9224, 37.2233, { syncLogId: logId, sourceId: archaeology });
+    const { rows: [point] } = await pool.query<{ curation_state: string }>(
+      'SELECT curation_state FROM experience_locations WHERE experience_id = $1 AND missing_since IS NULL', [row.experience_id],
+    );
+    return { curation_state: row.curation_state, published: row.published, point: point?.curation_state };
+  };
+  const acts = async () => (await pool.query(
+    `SELECT cl.action, cl.actor, cl.sync_log_id = $3 AS by_the_run, cl.record_id = m.id AS on_the_record, cl.details
+       FROM experience_curation_log cl JOIN source_records m ON m.experience_id = cl.experience_id
+      WHERE m.source_id = $1 AND m.external_id = $2`,
+    [archaeology, QID, logId],
+  )).rows;
+  const DESTROYED = on(-7000, { span: 'millennium', property: 'P576' });
+
+  it('is let in under a gated source, gone, and the run logs its act with the property and the year', async () => {
+    await write({ stood: [until(BEGAN, DESTROYED, 'destroyed')] });
+    expect(await membership()).toEqual({ curation_state: 'auto', published: true, point: 'auto' });
+    expect(await standsToday()).toBe(false);
+    expect(await acts()).toEqual([{
+      action: 'published', actor: 'catalogue', by_the_run: true, on_the_record: true,
+      details: { catalogue: 'dated-end', endProperty: 'P576', endYear: -7000 },
+    }]);
+    // The next run finds the membership it let in and logs nothing again.
+    await write({ stood: [until(BEGAN, DESTROYED, 'destroyed')] });
+    expect(await acts()).toHaveLength(1);
+  });
+
+  it('waits for a curator where the end has no date: the Colossus of Rhodes, typed destroyed', async () => {
+    await write({ stood: [until(BEGAN, null, 'destroyed')] });
+    expect(await membership()).toEqual({ curation_state: 'pending', published: false, point: 'pending' });
+    expect(await acts()).toEqual([]);
+  });
+
+  it('waits for a curator where the place stands, as every arrival under a gated source does', async () => {
+    await write(GOBEKLI);
+    expect(await membership()).toEqual({ curation_state: 'pending', published: false, point: 'pending' });
+    expect(await acts()).toEqual([]);
   });
 });

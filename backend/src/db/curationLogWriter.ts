@@ -1,6 +1,6 @@
 /**
  * The curation log's one writer (#863): every act a curator takes on a place,
- * and the four the catalogue takes in its own name, is recorded here, inside
+ * and those the catalogue takes in its own name, is recorded here, inside
  * the caller's transaction, so an act and its record stand or fall together.
  * The lint refuses a write to `experience_curation_log` anywhere else.
  *
@@ -22,31 +22,36 @@
  *   publish of everything waiting, or one answer over a selection of many in
  *   the review feed (`reviewAnswerDispatch.ts`), so a considered act is told
  *   from a bulk one in one query; and the run whose own act it is
- *   (`sync_log_id`), on a run's refusal of a membership it had admitted. A
- *   considered act carries neither.
+ *   (`sync_log_id`), on a run's refusal of a membership it had admitted and
+ *   on an arrival it let in unasked. A considered act carries neither.
  *
  * `details` keeps what the act prints, and is null where it prints nothing.
  */
 
 import type { PoolClient } from 'pg';
-import type { CATALOGUE_ACTIONS, CurationLogAction, CurationReasonCode } from '@tyr/shared/curationLog';
+import type { CATALOGUE_ACTIONS, CurationLogAction, CurationReasonCode, RUN_ACTIONS } from '@tyr/shared/curationLog';
 
 /**
  * The acts the schema lets name no curator (`experience_curation_log_curator_check`):
  * a merge of two places on one Wikidata item, an exact component candidate
- * accepted by its rule, a near pair Wikidata answers "part of", and a run's
- * refusal of a membership it had admitted.
+ * accepted by its rule, a near pair Wikidata answers "part of", a run's
+ * refusal of a membership it had admitted, and a run's publication of an
+ * arrival whose end its source dates (#2682).
  */
 type CatalogueOwnAction = (typeof CATALOGUE_ACTIONS)[number];
 
+/** The acts a run takes in its own name, naming the run. */
+type RunAction = (typeof RUN_ACTIONS)[number];
+
 /**
  * Who acted: a curator always, but on the catalogue's own acts, which name no
- * curator when the catalogue took them; a run's own act names its run.
+ * curator when the catalogue took them; a run's own act names its run. A
+ * publication is a curator's or a run's.
  */
 type ByWhom =
-  | { action: Exclude<CatalogueOwnAction, 'admission_changed'>; curatorId: number | null }
-  | { action: 'admission_changed'; curatorId: null; syncLogId: number | null }
-  | { action: Exclude<CurationLogAction, CatalogueOwnAction>; curatorId: number };
+  | { action: Exclude<CatalogueOwnAction, RunAction>; curatorId: number | null }
+  | { action: RunAction; curatorId: null; syncLogId: number | null }
+  | { action: Exclude<CurationLogAction, Exclude<CatalogueOwnAction, 'published'>>; curatorId: number };
 
 /** The membership an act is about: a place's record in a kind (`source_records`), and that kind. */
 export interface ActMembership {

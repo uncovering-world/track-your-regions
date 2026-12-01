@@ -96,8 +96,9 @@ import { shortMovePassesSql } from '../../db/shortMove.js';
 import { lockExperience, lockIdentifiedPlace, lockSourcedExperience, type LockedExperience } from '../../db/experienceWriter.js';
 import { heldPeriodsOf } from '../../db/placePeriodsWriter.js';
 import {
-  decideLifetime, withLifetimeChanges, writeLifetime, type LifetimeDecision, type LifetimeGate, type LifetimeView,
+  decideLifetime, newPlaceGate, storedPlaceGate, withLifetimeChanges, writeLifetime, type LifetimeDecision, type LifetimeView,
 } from './lifetimeWrites.js';
+import { entersGone, logEnteredGone } from './goneArrival.js';
 import { keptForFamilies, otherFamiliesFields } from './fieldFamilies.js';
 import { isKindFact, splitKindFacts, withOwnFacts } from './kindFacts.js';
 import { writeRuleReads, type AdmittedFor, type RuleReads } from './ruleReads.js';
@@ -278,6 +279,16 @@ const REFUSED_WRITER = `(${GATE} AND ${OWN_REFUSED})`;
  * off its own CTE, so every guard below and the membership arm read one value.
  */
 const HELD = '(SELECT held FROM hold)';
+
+/**
+ * A new membership waits for a curator: one a curator must see first (`$38`,
+ * `arrivesHeld`) whatever the source, and any other under a gated source,
+ * but for an arrival whose place no longer stands and whose end its source
+ * dates (`$41`, `entersGone`, ADR-0228).
+ */
+const ARRIVES_HELD = '($38::boolean OR ((SELECT requires_curation FROM gate) AND NOT $41::boolean))';
+/** A membership the statement inserted that the gate would have held, let in because its source dates its end. */
+const ENTERED_GONE = '(xmax = 0 AND $41::boolean AND (SELECT requires_curation FROM gate) AND NOT $38::boolean)';
 
 /**
  * The part of the incoming metadata this run owns outright, as an object to
@@ -702,16 +713,6 @@ async function sourceIsGated(sourceId: number): Promise<boolean> {
   return result.rows[0]?.requires_curation ?? false;
 }
 
-/** The lifetime gate over a place the run creates: no reader sees it. */
-const newPlaceGate = (sourceId: number, gated: boolean): LifetimeGate => ({ sourceId, gated, held: false });
-
-/** The lifetime gate over a stored place, as its read (`storedPlaceSql`) answers it. */
-const storedPlaceGate = (sourceId: number, stored: Record<string, unknown>): LifetimeGate => ({
-  sourceId,
-  gated: Boolean(stored.gated),
-  held: Boolean(stored.seen),
-});
-
 /** What the place's membership in the source's kind holds of its own standing, for a preview of the gate. */
 async function membershipStandingOf(placeId: number, sourceId: number) {
   const kind = (await pool.query<{ kind_id: number | null }>('SELECT kind_id FROM experience_sources WHERE id = $1', [sourceId])).rows[0]?.kind_id;
@@ -947,6 +948,7 @@ async function writeUnderLock(
   const shortMove = stored !== null && await shortMovePasses(client, stored.id as number, stored, written, held);
   const { place: placeMetadata, facts, passing } = metadataToWrite(written, held ? stored : null);
   const admittedWhy = params.admissionWhy ?? null;
+  const goneSince = await entersGone(client, locked, storedPlaceGate(params.sourceId, stored), lifetime);
 
   const result = await client.query(
     `WITH gate AS (
@@ -1109,7 +1111,7 @@ async function writeUnderLock(
       -- decision 4). A new place arrives with its gate state: a gated source's
       -- arrival waits for a person, a trusted source's is live the moment it
       -- lands and says so (ADR-0025) -- read from the source rather than
-      -- passed in, so the check and the write cannot disagree. An existing
+      -- passed in, so the check and the write cannot disagree (ARRIVES_HELD). An existing
       -- membership keeps its state and its badge -- publishing is a curator's
       -- act, the badge is the admission step's -- and takes the run's own
       -- bookkeeping. The pointer says which run's proposal is being held; this
@@ -1137,8 +1139,8 @@ async function writeUnderLock(
              $2,
              $7,
              $18::varchar,
-             CASE WHEN (SELECT requires_curation FROM gate) OR $38::boolean THEN 'pending' ELSE 'auto' END,
-             CASE WHEN (SELECT requires_curation FROM gate) OR $38::boolean THEN NULL ELSE NOW() END,
+             CASE WHEN ${ARRIVES_HELD} THEN 'pending' ELSE 'auto' END,
+             CASE WHEN ${ARRIVES_HELD} THEN NULL ELSE NOW() END,
              $15, $15, NOW(),
              $21, $22, $23, ST_SetSRID(ST_MakePoint($24, $25), 4326), $26::jsonb, $35::text, $27::text[], $36::text,
              $37::jsonb, $39::text, $40::jsonb
@@ -1180,10 +1182,10 @@ async function writeUnderLock(
                                   THEN ${MEMBERSHIPS}.admission_evidence ELSE EXCLUDED.admission_evidence END,
         wikidata_items = COALESCE(EXCLUDED.wikidata_items, ${MEMBERSHIPS}.wikidata_items),
         updated_at = NOW()
-      RETURNING id AS membership_id, source_membership = 'former' AS membership_former, pending_change_sync_log_id
+      RETURNING id AS membership_id, kind_id AS membership_kind_id, source_membership = 'former' AS membership_former,
+                pending_change_sync_log_id, ${ENTERED_GONE} AS entered_gone
     )
-    SELECT ins.*, membership.membership_id, membership.membership_former, membership.pending_change_sync_log_id
-    FROM ins, membership`,
+    SELECT ins.*, membership.* FROM ins, membership`,
     [
       params.sourceId,
       params.externalId,
@@ -1239,10 +1241,12 @@ async function writeUnderLock(
       options.arrivesHeld ?? false,
       admittedWhy?.code ?? null,
       admittedWhy ? JSON.stringify(admittedWhy.evidence) : null,
+      goneSince !== null,
     ]
   );
 
   const row = result.rows[0];
+  await logEnteredGone(client, row, goneSince, syncLogId);
   const before = stored && !row.inserted ? snapshotFromRow(stored) : null;
   const incoming = snapshotFromParams(written, await incomingOutline(client, params, stored ?? null), shortMove);
   const dates = await writeOwnLifetime(client, locked, row, params, lifetime, Boolean(stored?.seen));

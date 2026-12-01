@@ -14,9 +14,9 @@
 -- (@tyr/shared/curationLog), with their own words in reason_text or details.note. An act one
 -- click made over many rows names its scope, at most one: batch_id, one batch call's rows (one
 -- answer over a selection on the review page, a publish of everything waiting); sync_log_id, the
--- run whose own act it is (a run that refused a membership it had admitted, admission_changed). A
--- considered act carries neither. Writer: db/curationLogWriter.ts, in the step it logs; nothing
--- else writes the log.
+-- run whose own act it is (a run that refused a membership it had admitted, admission_changed, or
+-- let in unasked an arrival whose end its source dates, published). A considered act carries
+-- neither. Writer: db/curationLogWriter.ts, in the step it logs; nothing else writes the log.
 ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS record_id integer;
 ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS kind_id integer;
 ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS reason_code varchar(20);
@@ -26,8 +26,9 @@ ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS sync_log_id integer
 -- Who acted: a curator, named by curator_id, or the catalogue, which names no one and takes only
 -- its own acts (CATALOGUE_ACTIONS): a merge of two places on one Wikidata item (ADR-0086), an exact
 -- component candidate its rule accepts (ADR-0141), a near pair Wikidata answers "part of"
--- (ADR-0150), and a run's refusal of a membership it had admitted, which asks the curator again
--- (admission_changed, ADR-0067).
+-- (ADR-0150), a run's refusal of a membership it had admitted, which asks the curator again
+-- (admission_changed, ADR-0067), and a run's publication of an arrival whose place no longer stands
+-- and whose end its source dates (published, ADR-0228).
 ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS actor varchar(10) NOT NULL DEFAULT 'curator';
 
 ALTER TABLE experience_curation_log DROP CONSTRAINT IF EXISTS experience_curation_log_actor_check;
@@ -36,7 +37,8 @@ ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_actor
 ALTER TABLE experience_curation_log DROP CONSTRAINT IF EXISTS experience_curation_log_curator_check;
 ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_curator_check
     CHECK ((actor = 'curator') = (curator_id IS NOT NULL)
-       AND (actor = 'curator' OR action IN ('merged', 'component_items_answered', 'merge_proposal_answered', 'admission_changed')));
+       AND (actor = 'curator' OR action IN ('merged', 'component_items_answered', 'merge_proposal_answered', 'admission_changed',
+                                         'published')));
 ALTER TABLE experience_curation_log DROP CONSTRAINT IF EXISTS experience_curation_log_reason_code_check;
 ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_reason_code_check
     CHECK (reason_code IN ('not-this-kind', 'not-worth-a-visit', 'not-one-place', 'wrong-place', 'duplicate', 'gone',
@@ -53,10 +55,11 @@ ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_batch
 ALTER TABLE experience_curation_log DROP CONSTRAINT IF EXISTS experience_curation_log_record_has_kind;
 ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_record_has_kind
     CHECK (record_id IS NULL OR kind_id IS NOT NULL);
--- Only a run's own act names a run; one whose run was deleted since names none.
+-- Only a run's own act names a run, and it is the catalogue's: a curator's
+-- publication never does. One whose run was deleted since names none.
 ALTER TABLE experience_curation_log DROP CONSTRAINT IF EXISTS experience_curation_log_run_act;
 ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_run_act
-    CHECK (sync_log_id IS NULL OR action = 'admission_changed');
+    CHECK (sync_log_id IS NULL OR (actor = 'catalogue' AND action IN ('admission_changed', 'published')));
 
 ALTER TABLE experience_curation_log DROP CONSTRAINT IF EXISTS experience_curation_log_record_id_fkey;
 ALTER TABLE experience_curation_log ADD CONSTRAINT experience_curation_log_record_id_fkey
