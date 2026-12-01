@@ -3158,6 +3158,33 @@ export interface CommemoratedSubject {
 }
 
 /**
+ * The part they played (`@tyr/shared/makers`): made it, designed it, engineered it, or cast this copy.
+ */
+export type PlaceMakerRole = typeof PlaceMakerRole[keyof typeof PlaceMakerRole];
+
+
+export const PlaceMakerRole = {
+  creator: 'creator',
+  architect: 'architect',
+  engineer: 'engineer',
+  cast_by: 'cast_by',
+} as const;
+
+/**
+ * One person or firm who made a place, in the role they had (#2651).
+ */
+export interface PlaceMaker {
+  /**
+     * The maker's Wikidata item; null for a maker a curator named by hand.
+     * @nullable
+     */
+  qid: string | null;
+  label: string;
+  /** The part they played (`@tyr/shared/makers`): made it, designed it, engineered it, or cast this copy. */
+  role: PlaceMakerRole;
+}
+
+/**
  * A decade, century or millennium stated by one of its years.
  */
 export type PlaceTimeStoodItemFromSpan = typeof PlaceTimeStoodItemFromSpan[keyof typeof PlaceTimeStoodItemFromSpan] | null;
@@ -3469,6 +3496,8 @@ export interface ExperienceDetail {
   commemorates: CommemoratedSubject[];
   /** The people and figures a work depicts, off its subject line (#2404, #2436, #2650): Christ the Redeemer names Jesus Christ, the Republic Monument its five founders. Nobody the place commemorates is named again. A curator's list where they corrected it (#2421). Empty where the reading names none, and where the curator said it shows no named figure. */
   depicts: CommemoratedSubject[];
+  /** Who made the place and in what role, in the list's order (#2651): the Arc de Triomphe names four architects, the Lincoln Memorial Daniel Chester French as its maker and Henry Bacon as its architect. Empty where none is named. */
+  makers: PlaceMaker[];
   created_at: string | null;
   updated_at: string | null;
   source_membership: ExperienceDetailSourceMembership;
@@ -4004,6 +4033,26 @@ export type EditExperienceBodyDepictsItem = {
   role?: string;
 };
 
+export type EditExperienceBodyMakersItemRole = typeof EditExperienceBodyMakersItemRole[keyof typeof EditExperienceBodyMakersItemRole];
+
+
+export const EditExperienceBodyMakersItemRole = {
+  creator: 'creator',
+  architect: 'architect',
+  engineer: 'engineer',
+  cast_by: 'cast_by',
+} as const;
+
+export type EditExperienceBodyMakersItem = {
+  /**
+     * @maxLength 16
+     * @pattern ^Q[1-9]\d*$
+     */
+  item?: string;
+  label: string;
+  role: EditExperienceBodyMakersItemRole;
+};
+
 export interface EditExperienceBody {
   name?: string;
   /** @maxLength 10000 */
@@ -4025,6 +4074,8 @@ export interface EditExperienceBody {
   commemorates?: EditExperienceBodyCommemoratesItem[];
   /** @maxItems 50 */
   depicts?: EditExperienceBodyDepictsItem[];
+  /** @maxItems 50 */
+  makers?: EditExperienceBodyMakersItem[];
 }
 
 /**
@@ -8282,7 +8333,7 @@ export interface AcceptSourceResult {
   experienceId: number;
   /** The fields now holding the source's value. */
   applied: string[];
-  /** A kind's own facts whose claim was given up without a write: the kind's next run brings the source's value. */
+  /** Fields whose claim was given up without a write: a dispersed whole's coordinate, which it holds none of. */
   released: string[];
   /**
      * The points whose own claim on the coordinate went with the object's, because the object's coordinate and its one visible point's are the same fact.

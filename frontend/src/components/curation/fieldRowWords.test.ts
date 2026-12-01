@@ -51,7 +51,7 @@ describe('the field and its answers', () => {
     expect(answerWords('description', 'changed')).toEqual({ keep: 'Keep', take: 'Use new text' });
     expect(answerWords('imageUrl', 'changed')).toEqual({ keep: 'Keep', take: 'Use new picture' });
     expect(answerWords('metadata.website', 'removed')).toEqual({ keep: 'Keep', take: 'Remove' });
-    expect(answerWords('metadata.year', 'changed')).toEqual({ keep: 'Keep', take: 'Replace' });
+    expect(answerWords('makers', 'changed')).toEqual({ keep: 'Keep', take: 'Replace' });
     expect(answerWords('name', 'changed')).toEqual({ keep: 'Keep', take: 'Use new name' });
   });
 });
@@ -82,6 +82,13 @@ describe('where it was read', () => {
   it('links a Wikidata item at its property, the property in words', () => {
     expect(evidenceSource(READ)).toEqual({
       label: 'Wikidata Q600139', href: 'https://www.wikidata.org/wiki/Q600139#P625', detail: 'coordinates (P625)',
+    });
+  });
+
+  it('names both statements a place\'s makers are read from, and links the first (#2651)', () => {
+    // The Lincoln Memorial's sculptor is its creator (P170), Henry Bacon its architect (P84).
+    expect(evidenceSource({ door: 'wikidata', of: 'Q213559', statement: 'P170 and P84', readAt: '2026-12-01' })).toEqual({
+      label: 'Wikidata Q213559', href: 'https://www.wikidata.org/wiki/Q213559#P170', detail: 'creator (P170) and architect (P84)',
     });
   });
 

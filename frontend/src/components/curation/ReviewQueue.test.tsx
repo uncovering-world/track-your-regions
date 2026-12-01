@@ -169,7 +169,7 @@ describe('ReviewQueue', () => {
     mockedFetch.mockResolvedValue({
       missing: [],
       conflicts: [{ ...CONFLICT, proposed: [
-        { field: 'metadata.creators', old: [], new: undefined, claim: { by: 'Dana', at: '2026-08-04T12:29:32Z' } },
+        { field: 'makers', old: [], new: undefined, claim: { by: 'Dana', at: '2026-08-04T12:29:32Z' } },
       ] }],
       refused: [], keptOut: [], arrivals: [], held: [], contents: [], limit: 25,
     });
@@ -376,7 +376,7 @@ describe('ReviewQueue', () => {
       missing: [],
       conflicts: [{ ...CONFLICT, proposed: [
         { field: 'description', old: 'Mine', new: 'Theirs' },
-        { field: 'metadata.creators', old: [], new: undefined },
+        { field: 'makers', old: [], new: undefined },
       ] }],
       limit: 25,
     });
@@ -385,7 +385,7 @@ describe('ReviewQueue', () => {
     expect(await screen.findByRole('button', { name: 'Use new text' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Keep all current' }));
 
-    await waitFor(() => expect(mockedDecline).toHaveBeenCalledWith(88, ['description', 'metadata.creators'], 41));
+    await waitFor(() => expect(mockedDecline).toHaveBeenCalledWith(88, ['description', 'makers'], 41));
   });
 
   it('names each fact over its value where one field makes several rows (#2700)', async () => {

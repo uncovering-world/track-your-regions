@@ -71,25 +71,25 @@ describe('a held row names only the facts its card asks about (#1774)', () => {
 
 
   it('leaves out a fact empty on both sides', () => {
-    // The Reina Sofía's held card from Art Museums run 177: an empty list of makers
-    // stored and none proposed, beside a year the run no longer gives.
+    // An empty list of makers stored and none proposed, beside a Wikipedia link
+    // the run no longer gives.
     const held = contents({
       id: 1438, name: 'Museo Nacional Centro de Arte Reina Sofía', kind: 'held', kind_name: 'Art Museums', kind_type: null,
-      proposed: [{ field: 'metadata.creators', old: [], new: undefined }, { field: 'metadata.year', old: 1992, new: null }],
+      proposed: [{ field: 'makers', old: [], new: undefined }, { field: 'metadata.wikipediaUrl', old: 'https://en.wikipedia.org/wiki/Museo_Reina_Sof%C3%ADa', new: null }],
     });
-    expect(rowSpecific({ kind: 'waiting', sections: [{ id: 1438, name: held.name, held }] })).toBe('year');
+    expect(rowSpecific({ kind: 'waiting', sections: [{ id: 1438, name: held.name, held }] })).toBe('Wikipedia link');
   });
 
   it('counts only the parts the card draws a group for', () => {
     const held = contents({
       id: 1438, name: 'Museo Nacional Centro de Arte Reina Sofía', kind: 'held', kind_name: 'Art Museums', kind_type: null,
-      proposed: [{ field: 'metadata.year', old: 1992, new: null }],
+      proposed: [{ field: 'metadata.wikipediaUrl', old: 'https://en.wikipedia.org/wiki/Museo_Reina_Sof%C3%ADa', new: null }],
       proposed_parts: [{
         kind: 'treasures', item: { name: 'Guernica', ref: 'Q175036' },
         fields: [{ field: 'artists', old: [], new: undefined }],
       }] as ReviewQueueItem['proposed_parts'],
     });
-    expect(rowSpecific({ kind: 'waiting', sections: [{ id: 1438, name: held.name, held }] })).toBe('year');
+    expect(rowSpecific({ kind: 'waiting', sections: [{ id: 1438, name: held.name, held }] })).toBe('Wikipedia link');
   });
 
   it('does not call a held section that asks nothing a new arrival', () => {
@@ -98,7 +98,7 @@ describe('a held row names only the facts its card asks about (#1774)', () => {
     const arrival = contents({ name: 'Capitoline Museums', kind: 'arrival', kind_name: 'Archaeology' });
     const held = contents({
       name: 'Capitoline Museums', kind: 'held', kind_name: 'Art Museums', kind_type: null,
-      proposed: [{ field: 'metadata.creators', old: [], new: undefined }],
+      proposed: [{ field: 'makers', old: [], new: undefined }],
     });
     expect(rowSpecific({
       kind: 'waiting',

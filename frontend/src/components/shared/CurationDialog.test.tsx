@@ -695,3 +695,39 @@ describe('CurationDialog and what a work depicts (#2421)', () => {
     await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(bigVishnu.id, { depicts: [] }));
   });
 });
+
+describe('CurationDialog and who made a place (#2651)', () => {
+  // The Thinker (Q18003128), read with Rodin (Q30755) and the Hébrard foundry (Q3075740) both as its makers.
+  const rodin = { qid: 'Q30755', label: 'Auguste Rodin', role: 'creator' as const };
+  const hebrard = { qid: 'Q3075740', label: 'Fonderie Hébrard', role: 'creator' as const };
+
+  beforeEach(() => {
+    mockedEdit.mockReset();
+    mockedDetail.mockReset();
+  });
+
+  it('sends the whole list once a role changes: the foundry cast this copy', async () => {
+    mockedDetail.mockResolvedValue({ ...bamiyan, metadata: {}, commemorates: [], depicts: [], makers: [rodin, hebrard] });
+    mockedEdit.mockResolvedValue({ success: true, experienceId: bamiyan.id, curatedFields: ['makers'] });
+    renderDialog();
+
+    fireEvent.mouseDown(await screen.findByRole('combobox', { name: 'Maker 2: role' }));
+    fireEvent.click(within(screen.getByRole('listbox')).getByText('Cast by'));
+    save();
+
+    await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(bamiyan.id, {
+      makers: [
+        { item: 'Q30755', label: 'Auguste Rodin', role: 'creator' },
+        { item: 'Q3075740', label: 'Fonderie Hébrard', role: 'cast_by' },
+      ],
+    }));
+  });
+
+  it('sends nothing of a row added and left without a name', async () => {
+    mockedDetail.mockResolvedValue({ ...bamiyan, metadata: {}, commemorates: [], depicts: [], makers: [rodin] });
+    renderDialog();
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Add a maker' }));
+    expect(screen.getByRole('button', { name: 'Save Changes' })).toBeDisabled();
+  });
+});

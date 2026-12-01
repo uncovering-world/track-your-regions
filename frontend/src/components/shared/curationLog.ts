@@ -36,6 +36,7 @@ import { heritageValueText } from '../../utils/heritageWords';
 import { plural } from '../../utils/plural';
 import { yearLabel } from '../../utils/yearLabel';
 import { creators } from '../../utils/creatorList';
+import { makersSentence } from '../../utils/makerList';
 import { typeLabelFor } from '../../utils/experienceTypes';
 import { creditSentence } from './ImageCreditLine';
 import type { ImageCredit } from '../../api/experiences';
@@ -250,6 +251,9 @@ export function logValue(value: unknown, max = 40): string {
     && typeof pair.lat === 'number' && typeof pair.lon === 'number') {
     return `${pair.lat}, ${pair.lon}`;
   }
+  // A place's makers are a list of names in roles (#2651), written as the card groups them.
+  const makers = makersSentence(value);
+  if (makers !== null) return makers;
   // A work's makers are a list (#720), and `String(['a', 'b'])` is "a,b" — a shape
   // no other line in the product uses for the same fact. Through the shared
   // sentence, so a corrected attribution reads here as it reads on the card it

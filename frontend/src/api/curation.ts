@@ -63,7 +63,7 @@ export type {
   RegionMembershipResult, UnrefuseContentsResult, WorkEditResult,
   KeepOutOfKindBody, KeptOutOfKind, PlaceKindStanding, PlaceKindStandings,
   AddableKind, AddToKindBody, KindAddedToPlace, ArrivalKindBody, ArrivalAnsweredWithKind,
-  CommemorationCandidate, EditExperienceBodyCommemoratesItem,
+  CommemorationCandidate, EditExperienceBodyCommemoratesItem, EditExperienceBodyMakersItem,
   ExperienceStandingResult, HeldPeriod, HeldPeriodAnswerBody, HeldPeriodAnswered, PlaceStanding, PlaceStandingBody,
 } from './client.generated';
 

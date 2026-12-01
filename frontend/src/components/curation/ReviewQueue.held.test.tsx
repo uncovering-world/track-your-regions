@@ -191,11 +191,11 @@ describe('ReviewQueue', () => {
     });
 
     it('says what a card holding only a fact with no value on either side is (#1774)', async () => {
-      // The Reina Sofía's card without its year: no makers stored and none proposed.
+      // A card holding no makers stored and none proposed.
       // The fact makes no row, and the card must not read "proposes nothing".
       mockedFetch.mockResolvedValue({
         missing: [], refused: [], conflicts: [], contents: [], limit: 25,
-        held: [{ ...HELD, proposed: [{ field: 'metadata.creators', old: [], new: undefined, held: true }] }],
+        held: [{ ...HELD, proposed: [{ field: 'makers', old: [], new: undefined, held: true }] }],
       });
       renderQueue();
 

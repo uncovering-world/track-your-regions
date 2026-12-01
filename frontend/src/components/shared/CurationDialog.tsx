@@ -63,6 +63,7 @@ import { DescriptionCreditLine } from './DescriptionText';
 import { CurationPlaces } from './CurationPlaces';
 import { CurationHistory } from './CurationHistory';
 import { SubjectLinesFields, subjectValues } from './SubjectLinesFields';
+import { MakersField, makerValues, tidyMakers } from './MakersField';
 import { PlacePins } from './AdmissionPins';
 import { PlaceIdentifiers } from './PlaceIdentifiers';
 import { SiteFindQuestions } from './SiteFindQuestions';
@@ -125,7 +126,7 @@ function creditForPreview(editImageUrl: string, row: CurationTarget): ImageCredi
 /** What the edit form holds, named by the request body's keys (ADR-0076). */
 type EditFields = Required<Pick<Parameters<typeof editExperience>[1],
   'name' | 'subtitle' | 'description' | 'type' | 'imageUrl' | 'websiteUrl' | 'wikipediaUrl' | 'descriptionAdapted'
-  | 'commemorates' | 'depicts'>>;
+  | 'commemorates' | 'depicts' | 'makers'>>;
 
 /** The source whose run writes a place's description (ADR-0149). */
 const UNESCO_SOURCE_ID = 1;
@@ -242,9 +243,11 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
       commemorates: subjectValues(detailQuery.data?.commemorates),
       // The figures the work depicts, the same way (#2421).
       depicts: subjectValues(detailQuery.data?.depicts),
+      // Who made it and in what role, the same way (#2651).
+      makers: makerValues(detailQuery.data?.makers),
     },
     resetKey: experience?.id ?? null,
-    tidy: { name: tidyLabel },
+    tidy: { name: tidyLabel, makers: tidyMakers },
     required: ['name'],
   });
   // The place's kinds as the dialog's kind rows read them, waiting ones included (#2022).
@@ -483,6 +486,14 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
             onChange={(line, subjects) => form.set(line, subjects)}
             showsDepicts={showsDepicts}
             // Editable only once the stored lists are read: an unread list is not an empty one.
+            disabled={isPending || !detailQuery.isSuccess}
+          />
+          <MakersField
+            makers={form.values.makers}
+            read={makerValues(detailQuery.data?.makers)}
+            onChange={makers => form.set('makers', makers)}
+            error={form.errors.makers}
+            // Editable only once the stored list is read, as the subject lines are.
             disabled={isPending || !detailQuery.isSuccess}
           />
         </Box>
