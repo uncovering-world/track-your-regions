@@ -15,7 +15,7 @@ import { admissionLine, recordedWhy } from '../curation/admissionWords';
 import { typeLabelFor } from '../../utils/experienceTypes';
 import { heritageValueText } from '../../utils/heritageWords';
 import { plural } from '../../utils/plural';
-import { formatLogDetails, logValue as clippedValue, reconciledLines, releasedContents } from './curationLog';
+import { datedEndLine, formatLogDetails, logValue as clippedValue, reconciledLines, releasedContents } from './curationLog';
 
 /** A value whole: an audit table compares two values, and a clipped pair can read the same. */
 const logValue = (value: unknown) => clippedValue(value, Number.POSITIVE_INFINITY);
@@ -148,7 +148,10 @@ const stringsOf = (value: unknown) => (Array.isArray(value) ? value.filter((f): 
  * what it released.
  */
 function published(act: Act, d: Record<string, unknown>): ActRow[] {
-  const rows: ActRow[] = stringsOf(d.fields).map((field) => ({ fact: fieldLabel(field), before: 'Waiting', after: 'Shown to readers' }));
+  // A run's own: an arrival it let in unasked, gone at the date its source gives (ADR-0228).
+  const datedEnd = datedEndLine(d);
+  if (datedEnd) return [{ fact: kindOf(act) ?? 'The place', before: 'Out', after: 'In, under “No longer there”' }, { fact: null, note: datedEnd }];
+  const rows: ActRow[] =stringsOf(d.fields).map((field) => ({ fact: fieldLabel(field), before: 'Waiting', after: 'Shown to readers' }));
   rows.push(...stringsOf(d.claimedFieldsSkipped).map((field) => ({ fact: fieldLabel(field), note: 'Kept as the curator wrote it' })));
   rows.push(...reconciledRows(d));
   // A part's fields the publication applied, named with the part ("The Surrender of Breda · Name").

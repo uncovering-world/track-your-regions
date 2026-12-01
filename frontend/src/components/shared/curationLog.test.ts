@@ -566,6 +566,12 @@ describe("the catalogue's own acts in the history (ADR-0086, ADR-0141)", () => {
     // Aqua Claudia refused by the Archaeology run that had let it in (#2650).
     expect(catalogueActor({ action: 'admission_changed', details: null })).toBe('A run');
     expect(actionLabel('admission_changed')?.label).toBe('Taken out by a run');
+    // The I-35W Mississippi River bridge let in by the Bridges run, gone since 2007 (#2682).
+    const datedEnd = { catalogue: 'dated-end', endProperty: 'P576', endYear: 2007 };
+    expect(catalogueActor({ action: 'published', details: datedEnd })).toBe('A run');
+    expect(catalogueActor({ action: 'published', details: { fields: [] } })).toBeNull();
+    expect(formatLogDetails(entry('published', datedEnd))).toBe('Gone since 2007, as Wikidata dates it');
+    expect(formatLogDetails(entry('published', { ...datedEnd, endYear: -226 }))).toBe('Gone since 226 BC, as Wikidata dates it');
   });
 });
 
