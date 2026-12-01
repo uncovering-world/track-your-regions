@@ -12,10 +12,13 @@ import {
   Alert, Box, Button, Checkbox, FormControl, FormControlLabel, InputLabel, MenuItem, Select, Stack, TextField, Typography,
 } from '@mui/material';
 import { alpha } from '@mui/material/styles';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { answerArrivalWithKind, fetchPlaceKinds, type ArrivalAnsweredWithKind } from '../../api/curation';
 import { queryKeys } from '../../api/queryKeys';
 import { typeLabelFor, typeOptionsFor } from '../../utils/experienceTypes';
+import type { ReviewAnswer } from '../../hooks/useReviewAnswer';
+import { AnswerButton } from '../shared/AnswerButton';
+import { movedToKind } from './selection/answerWords';
 
 /** What the curator is told once the answer landed. */
 export function arrivalKindOutcome(name: string, kindId: number, type: string | null, result: ArrivalAnsweredWithKind): string {
@@ -25,7 +28,7 @@ export function arrivalKindOutcome(name: string, kindId: number, type: string | 
   return `${name}: added to ${into}; its arrival in ${result.fromKind} still waits — ${result.arrivalWaits ?? 'the publish was refused'}`;
 }
 
-export function ArrivalKindForm({ experienceId, name, membershipId, arrivingKind, initialKindId, disabled, onDone, onCancel }: {
+export function ArrivalKindForm({ experienceId, name, membershipId, arrivingKind, initialKindId, answer, onCancel }: {
   experienceId: number;
   name: string;
   /** The arrival's membership, the one the answer is about. */
@@ -34,8 +37,8 @@ export function ArrivalKindForm({ experienceId, name, membershipId, arrivingKind
   arrivingKind: string;
   /** The kind chosen when the form opens; chosen only where the place can be put into it. */
   initialKindId?: number;
-  disabled: boolean;
-  onDone: (message: string) => void;
+  /** The card's answer (#2718): the move steps the card aside, and a refusal is said on the card. */
+  answer: ReviewAnswer;
   onCancel: () => void;
 }) {
   const kindLabel = useId();
@@ -55,17 +58,16 @@ export function ArrivalKindForm({ experienceId, name, membershipId, arrivingKind
   // A kind with a vocabulary is filed under one of its types, as a run files every place it brings.
   const ready = kind !== undefined && (typeOptions.length === 0 || type !== '');
   const verb = stays ? 'Add to' : 'Move to';
-  const answer = useMutation({
-    mutationFn: () => answerArrivalWithKind(experienceId, {
+  const move = () => answer.press({
+    send: () => answerArrivalWithKind(experienceId, {
       kindId: kindId as number, type: type || undefined, stays, note: note.trim() || undefined,
       ...(membershipId ? { membershipId } : {}),
     }),
-    onSuccess: (result) => {
-      // The kinds this form read are stale now, and the place's edit dialog reads the same
-      // ones: left cached, it would offer the kind just added and answer the add with a 409.
-      queryClient.invalidateQueries({ queryKey: queryKeys.curation.placeKinds(experienceId) });
-      onDone(arrivalKindOutcome(name, kindId as number, type || null, result));
-    },
+    said: kind ? movedToKind(kind.kindName, stays) : undefined,
+    outcome: result => arrivalKindOutcome(name, kindId as number, type || null, result),
+    // The kinds this form read are stale now, and the place's edit dialog reads the same
+    // ones: left cached, it would offer the kind just added and answer the add with a 409.
+    onSaved: () => { queryClient.invalidateQueries({ queryKey: queryKeys.curation.placeKinds(experienceId) }); },
   });
 
   return (
@@ -122,12 +124,11 @@ export function ArrivalKindForm({ experienceId, name, membershipId, arrivingKind
           inputProps={{ maxLength: 1000 }}
         />
         <Stack direction="row" spacing={1}>
-          <Button size="small" variant="contained" disabled={!ready || answer.isPending || disabled} onClick={() => answer.mutate()}>
+          <AnswerButton size="small" variant="contained" busy={answer.busy} disabled={!ready} onClick={move}>
             {kind ? `${verb} ${kind.kindName}` : 'Move'}
-          </Button>
-          <Button size="small" disabled={answer.isPending} onClick={onCancel}>Cancel</Button>
+          </AnswerButton>
+          <Button size="small" disabled={answer.busy} onClick={onCancel}>Cancel</Button>
         </Stack>
-        {answer.error && <Alert severity="error" sx={{ py: 0 }}>{(answer.error as Error).message}</Alert>}
       </Stack>
     </Box>
   );

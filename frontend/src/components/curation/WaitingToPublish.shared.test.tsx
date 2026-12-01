@@ -162,10 +162,15 @@ describe('a fact two kinds propose alike', () => {
       </QueryClientProvider>,
     );
 
+    const invalidate = vi.spyOn(client, 'invalidateQueries');
     fireEvent.click(screen.getByRole('button', { name: 'Publish everything Archaeology asks' }));
 
+    // What landed is the notice's, and why the rest did not is the card's own line.
     await waitFor(() => expect(done).toHaveBeenCalled());
-    expect(done.mock.calls[0][0]).toMatch(/subtitle[\s\S]*The works could not be released/i);
+    expect(done.mock.calls[0][0]).toMatch(/subtitle/i);
+    expect(await screen.findByRole('alert')).toHaveTextContent('Not saved. The works could not be released');
+    // The held half is written, so the place is read again rather than offering it once more.
+    expect(invalidate).toHaveBeenCalledWith(expect.objectContaining({ queryKey: ['experience', PLACE.id] }));
   });
 
   it('counts as one question on the list, and is answered in a batch under the first kind once', () => {

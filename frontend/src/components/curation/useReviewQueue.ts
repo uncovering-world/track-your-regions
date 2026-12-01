@@ -37,6 +37,8 @@ import {
 import type { ReviewAddress } from '../../utils/appUrl';
 import { queueRows, serverRowOf, type QueueRow } from './queueRows';
 import { queryKeys } from '../../api/queryKeys';
+import { countsWithout } from './asideCounts';
+import { nextMark } from './useAnswerStage';
 
 /** Where a page of questions starts: after a cursor, or, for a linked list's first page, at a row. */
 interface QueuePageParam {
@@ -76,10 +78,19 @@ export interface ReviewQueueRead {
    * longer names. Anything that would *write* from these rows has to wait for it to clear.
    */
   stale: boolean;
+  /**
+   * Where the first page on screen was read in the order of the answers' yeses (`nextMark`), or
+   * null while the rows are another filter's. *Show more* adds a page and moves nothing here.
+   */
+  readMark: number | null;
   isLoading: boolean;
   isError: boolean;
   error: unknown;
   hasMore: boolean;
+  /**
+   * The list is being read, a next page or the whole of it. *Show more* waits: pressed during
+   * an answer's re-read it would cancel it, and the answer's line would stay until another read.
+   */
   loadingMore: boolean;
   more: () => void;
   /** Where one answered list is paged to, and whether more waits behind it. */
@@ -104,7 +115,14 @@ export interface ReviewQueueRead {
   settling: boolean;
 }
 
-export function useReviewQueue(address: ReviewAddress): ReviewQueueRead {
+const NONE_ASIDE: ReadonlySet<string> = new Set();
+
+/**
+ * `aside` is the rows an answer has stepped aside (#2718, `useAnswerStage`): left out of the
+ * list and the counts while their answers are in flight, and never looked for as a row that
+ * moved, since the server holds them until it has answered.
+ */
+export function useReviewQueue(address: ReviewAddress, aside: ReadonlySet<string> = NONE_ASIDE): ReviewQueueRead {
   // One offset per answered list, and only those three — see the docblock.
   const [offsets, setOffsets] = useState<Partial<Record<ReviewQueueKind, number>>>({});
   const keptOutOffset = offsets.keptOut ?? 0;
@@ -151,13 +169,15 @@ export function useReviewQueue(address: ReviewAddress): ReviewQueueRead {
 
   const {
     data, isLoading, isPlaceholderData, isError, error,
-    hasNextPage, isFetchingNextPage, fetchNextPage, refetch,
+    hasNextPage, isFetching, fetchNextPage, refetch,
   } = useInfiniteQuery({
     // `row` is out of the key deliberately: opening a question must not re-read the list
     // it was opened from. `opening` is in it, and moves only for a link (below). The object is hashed by value, so the address re-rendering with
     // an equal one refetches nothing.
     queryKey: queryKeys.curation.reviewQueue('questions', filters, opening),
     queryFn: async ({ pageParam }) => {
+      // Before the request goes: a yes given while it is out is not in its answer.
+      const mark = nextMark();
       const firstOfLink = pageParam.anchor !== undefined;
       const from = firstOfLink && fromRef.current?.list === list ? fromRef.current.from : undefined;
       const anchor = from ? undefined : pageParam.anchor;
@@ -169,10 +189,10 @@ export function useReviewQueue(address: ReviewAddress): ReviewQueueRead {
       if (from && queueRows(page).length === 0 && page.total > 0) {
         fromRef.current = null;
         setReadAt(null);
-        return fetchReviewQueue({ ...filters, cursor: pageParam.cursor });
+        return { ...await fetchReviewQueue({ ...filters, cursor: pageParam.cursor }), mark };
       }
       if (firstOfLink && page.paging?.from) fromRef.current = { list, from: page.paging.from };
-      return page;
+      return { ...page, mark };
     },
     // A link names its row (ADR-0051 decision 5), and the row is often past the first
     // page: the first page of a list opened with one asks for the page one key before
@@ -193,8 +213,13 @@ export function useReviewQueue(address: ReviewAddress): ReviewQueueRead {
   });
 
   const pages = data?.pages;
-  const rows = useMemo(() => (pages ?? []).flatMap(page => queueRows(page)), [pages]);
+  const held = useMemo(() => (pages ?? []).flatMap(page => queueRows(page)), [pages]);
+  const rows = useMemo(() => (aside.size === 0 ? held : held.filter(row => !aside.has(row.key))), [held, aside]);
   const first = pages?.[0];
+  const counts = useMemo(
+    () => countsWithout(first?.total ?? 0, first?.facets, aside.size === 0 ? [] : held.filter(row => aside.has(row.key))),
+    [first, held, aside],
+  );
 
   // A new address row the list does not hold is a link — a click picks a loaded row, and
   // the page's own move after an answer picks one too — so the list is read again
@@ -202,7 +227,7 @@ export function useReviewQueue(address: ReviewAddress): ReviewQueueRead {
   // filter above, so the page never writes a row out of the list the link replaced.
   if (address.row !== lastRow) {
     setLastRow(address.row);
-    if (address.row !== null && !rows.some(row => row.key === address.row)) setOpening(address.row);
+    if (address.row !== null && !held.some(row => row.key === address.row)) setOpening(address.row);
   }
 
   // The selected row gone from the loaded pages after a re-read is one of two things, and
@@ -217,7 +242,7 @@ export function useReviewQueue(address: ReviewAddress): ReviewQueueRead {
   const [probe, setProbe] = useState<{ key: string; gone: boolean } | null>(null);
   const sought = address.row;
   const missing = sought !== null && data !== undefined && !isPlaceholderData
-    && !rows.some(row => row.key === sought);
+    && !held.some(row => row.key === sought);
   const asking = missing && readAt !== serverRowOf(sought) && !(probe?.key === sought && probe.gone);
   // Found again in the list, whatever was decided about it before (a top read marks it
   // gone): a later answer that moves it is asked about afresh.
@@ -275,19 +300,20 @@ export function useReviewQueue(address: ReviewAddress): ReviewQueueRead {
 
   return {
     rows,
-    total: first?.total ?? 0,
+    total: counts.total,
     pageSize: first?.limit ?? 25,
-    facets: first?.facets,
+    facets: counts.facets,
     keptOut: sourceOf('keptOut')?.keptOut ?? [],
     answeredWithdrawals: sourceOf('answeredWithdrawals')?.answeredWithdrawals ?? [],
     refusedParts: sourceOf('refusedParts')?.refusedParts ?? [],
     filterKey,
     stale: isPlaceholderData,
+    readMark: isPlaceholderData ? null : first?.mark ?? null,
     isLoading,
     isError,
     error,
     hasMore: hasNextPage,
-    loadingMore: isFetchingNextPage,
+    loadingMore: isFetching,
     more: () => { void fetchNextPage(); },
     pageOf: kind => sourceOf(kind)?.paging?.[kind] ?? { offset: offsets[kind] ?? 0, hasMore: false },
     answeredFailed: kind => (offsets[kind] ?? 0) > 0 && answeredError,

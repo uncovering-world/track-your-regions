@@ -180,7 +180,7 @@ describe('two near places with similar names', () => {
     expect(screen.getByRole('button', { name: 'One place: Durham Castle and Cathedral' })).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(screen.getByRole('button', { name: 'Save 1 answer' }));
     await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(1225, [{ proposalId: 42, answer: 'one' }]));
-    await waitFor(() => expect(onDone).toHaveBeenCalledWith('Durham Castle and Cathedral: 1 place merged into it', 1225));
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith('Durham Castle and Cathedral: 1 place merged into it'));
   });
 
   it('records which place is the part, the other place first and turned round on a click', async () => {
@@ -192,7 +192,7 @@ describe('two near places with similar names', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Durham Castle and Cathedral is part of Durham Cathedral' }));
     fireEvent.click(screen.getByRole('button', { name: 'Save 1 answer' }));
     await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(1225, [{ proposalId: 41, answer: 'part_of', partId: 1225 }]));
-    await waitFor(() => expect(onDone).toHaveBeenCalledWith('Durham Castle and Cathedral: 1 pair recorded as part of the other', 1225));
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith('Durham Castle and Cathedral: 1 pair recorded as part of the other'));
   });
 
   it('keeps a pair as two places, and says so once saved', async () => {
@@ -205,7 +205,7 @@ describe('two near places with similar names', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Two places: Durham Cathedral' }));
     fireEvent.click(screen.getByRole('button', { name: 'Save 1 answer' }));
     await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(1225, [{ proposalId: 41, answer: 'two' }]));
-    await waitFor(() => expect(onDone).toHaveBeenCalledWith('Durham Castle and Cathedral: 1 pair kept as two places', 1225));
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith('Durham Castle and Cathedral: 1 pair kept as two places'));
   });
 
   it('says a merged pair whose answer went unrecorded once, as a merge with a note, never as a refusal beside it', async () => {
@@ -218,7 +218,6 @@ describe('two near places with similar names', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Save 1 answer' }));
     await waitFor(() => expect(onDone).toHaveBeenCalledWith(
       'Durham Castle and Cathedral: 1 place merged into it (1 with the answer unrecorded: Merged, but the answer could not be recorded: This pair was answered already — reload to see where it stands)',
-      1225,
     ));
   });
 
@@ -233,8 +232,29 @@ describe('two near places with similar names', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Save 2 answers' }));
     await waitFor(() => expect(onDone).toHaveBeenCalledWith(
       'Durham Castle and Cathedral: 1 pair kept as two places, 1 pair refused: Both places belong to the same kind, which one place cannot hold twice',
-      1225,
     ));
+  });
+
+  it('works on the save pressed at once, and holds the one-button answer until it lands (#2718)', async () => {
+    let land: (value: unknown) => void = () => {};
+    mockedAnswer.mockReturnValue(new Promise(resolve => { land = resolve; }));
+    renderCard();
+    fireEvent.click(screen.getByRole('button', { name: 'Two places: Durham Cathedral' }));
+    const save = screen.getByRole('button', { name: 'Save 1 answer' });
+    fireEvent.click(save);
+    expect(save.getAttribute('aria-busy')).toBe('true');
+    expect(screen.getByRole('button', { name: 'One place for the exact pair' })).toBeDisabled();
+    land({ experienceId: 1225, merged: [], two: 1, partOf: 0, refused: [] });
+    await waitFor(() => expect(save.getAttribute('aria-busy')).toBeNull());
+  });
+
+  it('says on the card why the answers were not saved, and tells nothing as done (#2718)', async () => {
+    mockedAnswer.mockRejectedValue(new Error('This pair was answered already.'));
+    const onDone = renderCard();
+    fireEvent.click(screen.getByRole('button', { name: 'Two places: Durham Cathedral' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save 1 answer' }));
+    expect((await screen.findByRole('alert')).textContent).toBe('Not saved. This pair was answered already.');
+    expect(onDone).not.toHaveBeenCalled();
   });
 });
 

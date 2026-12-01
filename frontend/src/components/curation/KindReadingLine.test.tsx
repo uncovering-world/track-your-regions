@@ -117,6 +117,49 @@ describe("Jev's reading of an arriving place's kind", () => {
   });
 });
 
+/**
+ * A yes or no on a planned kind shows at once that it was taken (#2718), and a refusal
+ * comes back as one line under the reading. It moves no question, so the queue is not
+ * read again: only the stored reading is.
+ */
+describe('an answer about a planned kind, while it is sent', () => {
+  it('marks the pressed answer as working and holds the other', async () => {
+    mockedSuggest.mockResolvedValue(planned(null));
+    mockedAnswer.mockImplementation(() => new Promise(() => {}));
+    renderLine(54996, 'Cellular Jail');
+
+    const yes = await screen.findByRole('button', { name: 'It belongs there' });
+    fireEvent.click(yes);
+
+    await waitFor(() => expect(yes).toHaveAttribute('aria-busy', 'true'));
+    expect(screen.getByRole('button', { name: 'It does not' })).toBeDisabled();
+  });
+
+  it('says under the reading why an answer was not saved', async () => {
+    mockedSuggest.mockResolvedValue(planned(null));
+    mockedAnswer.mockRejectedValue(new Error('This place has changed since the card was drawn.'));
+    renderLine(54996, 'Cellular Jail');
+
+    fireEvent.click(await screen.findByRole('button', { name: 'It does not' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Not saved. This place has changed since the card was drawn.');
+    expect(screen.getByRole('button', { name: 'It does not' })).toBeEnabled();
+  });
+
+  it('reads the stored reading again, and not the queue', async () => {
+    mockedSuggest.mockResolvedValue(planned(null));
+    mockedAnswer.mockResolvedValue({ experienceId: 54996, plannedKind: 'historical-sites', belongs: false });
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const invalidate = vi.spyOn(client, 'invalidateQueries');
+    renderLine(54996, 'Cellular Jail', client);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'It does not' }));
+
+    await waitFor(() => expect(invalidate).toHaveBeenCalledWith({ queryKey: queryKeys.experience.kindSuggestion(54996, 'Cellular Jail') }));
+    expect(invalidate).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe('the kind "Another kind ▾" opens with', () => {
   const live = (id: number, held: 'offered' | 'arriving' | 'kept_out' | null, confidence = 0.92) =>
     ({ reading: 'live' as const, kind: { id, name: 'Towers', held }, plannedKind: null, confidence });

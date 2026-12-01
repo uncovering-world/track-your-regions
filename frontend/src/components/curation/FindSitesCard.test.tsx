@@ -11,12 +11,13 @@ import { MemoryRouter } from 'react-router';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { answerFindSiteLink, fetchFindSiteLinks } from '../../api/findSiteLinks';
 import { FindSitesCard } from './FindSitesCard';
+import { AnswerBenchContext, type AnswerRow } from '../../hooks/useReviewAnswer';
 
 vi.mock('../../api/findSiteLinks', () => ({
   fetchFindSiteLinks: vi.fn(), answerFindSiteLink: vi.fn(), searchFindSiteCandidates: vi.fn(),
 }));
 vi.mock('../../hooks/useDebouncedValue', () => ({ useDebouncedValue: <T,>(value: T) => value }));
-vi.mock('../../utils/queryInvalidation', () => ({ invalidateFindSiteLink: vi.fn() }));
+vi.mock('../../utils/queryInvalidation', () => ({ invalidateFindSiteLink: vi.fn(), invalidateExperiences: vi.fn() }));
 vi.mock('./CuratePlaceButton', () => ({ CuratePlaceButton: () => null }));
 vi.mock('../../hooks/useNavigation', () => ({
   useNavigation: () => ({ selectedWorldView: { id: 5, name: 'Administrative', isDefault: false }, isCustomWorldView: true }),
@@ -63,6 +64,38 @@ describe('the card for a site a run proposed finds for (#2304)', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Not from here: Code of Ur-Nammu' }));
 
     await waitFor(() => expect(answerFindSiteLink).toHaveBeenCalledWith(UR.id, 812, 'refused'));
-    await waitFor(() => expect(onDone).toHaveBeenCalledWith(`${UR.name}: Code of Ur-Nammu is not from here`, UR.id));
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith(`${UR.name}: Code of Ur-Nammu is not from here`));
+  });
+
+  it('works on the button pressed, and steps the card aside on its last proposal (#2718)', async () => {
+    vi.mocked(answerFindSiteLink).mockReturnValue(new Promise(() => {}));
+    const stage = {
+      stepAside: vi.fn((row: AnswerRow, said: string) => ({ id: 1, row, said, saved: false, savedMark: null })),
+      saved: vi.fn(), refused: vi.fn(), refusalFor: vi.fn(() => null), clearRefusal: vi.fn(),
+    };
+    render(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <MemoryRouter>
+          <AnswerBenchContext.Provider value={{ row: { key: 'find-sites:1469', id: UR.id, name: UR.name }, stage }}>
+            <FindSitesCard item={UR} onDone={vi.fn()} />
+          </AnswerBenchContext.Provider>
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
+    fireEvent.click(await screen.findByRole('button', { name: 'Comes from here: Code of Ur-Nammu' }));
+
+    await waitFor(() => expect(stage.stepAside).toHaveBeenCalledWith(expect.objectContaining({ id: UR.id }), 'Saved'));
+    expect(screen.getByRole('button', { name: 'Comes from here: Code of Ur-Nammu' })).toHaveAttribute('aria-busy', 'true');
+    expect(screen.getByRole('button', { name: 'Not from here: Code of Ur-Nammu' })).toBeDisabled();
+  });
+
+  it('says a refused answer on the card, and tells the notice nothing', async () => {
+    vi.mocked(answerFindSiteLink).mockRejectedValue(new Error('This find is already answered.'));
+    const onDone = renderCard();
+    fireEvent.click(await screen.findByRole('button', { name: 'Not from here: Code of Ur-Nammu' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Not saved. This find is already answered.');
+    expect(onDone).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Not from here: Code of Ur-Nammu' })).toBeEnabled();
   });
 });

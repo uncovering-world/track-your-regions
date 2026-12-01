@@ -18,6 +18,7 @@ import {
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { CURATION_REASON_WORDS, type CurationReasonCode } from '@tyr/shared/curationLog';
 import { reasonWords, useReasonList } from './ReasonMenu';
+import { AnswerSpinner, usePressedAnswer } from './AnswerButton';
 
 /** A reason as picked: the code, and the curator's words where "Other…" was picked. */
 export interface PickedReason<C extends CurationReasonCode> {
@@ -128,7 +129,7 @@ export function ReasonPick<C extends CurationReasonCode>({
  * part records the act with that reason, its label saying so.
  */
 export function ReasonedButton<C extends CurationReasonCode>({
-  label, reasons, onRecord, onPick, disabled = false, color = 'inherit', variant = 'outlined', size, heading, words,
+  label, reasons, onRecord, onPick, disabled = false, busy = false, color = 'inherit', variant = 'outlined', size, heading, words,
 }: {
   /** The act: "Keep it out". */
   label: string;
@@ -138,6 +139,11 @@ export function ReasonedButton<C extends CurationReasonCode>({
   /** Told of each pick, where the card shows a field that belongs to the act. */
   onPick?: (picked: PickedReason<C>) => void;
   disabled?: boolean;
+  /**
+   * The card's answer is in flight (#2718): the button that recorded it works, with a spinner
+   * beside its label, and is otherwise disabled like the card's other answers.
+   */
+  busy?: boolean;
   color?: ButtonProps['color'];
   variant?: ButtonProps['variant'];
   size?: ButtonProps['size'];
@@ -146,6 +152,7 @@ export function ReasonedButton<C extends CurationReasonCode>({
   words?: Partial<Record<C, string>>;
 }) {
   const [picked, setPicked] = useState<PickedReason<C> | null>(null);
+  const pressed = usePressedAnswer(busy);
   const list = useReasonList({
     reasons, heading, words, title: label, confirm: CHOOSE_WORDS, confirmColor: color,
     onPick: (reasonCode, note) => {
@@ -158,7 +165,7 @@ export function ReasonedButton<C extends CurationReasonCode>({
     return (
       <>
         <Button
-          variant={variant} color={color} size={size} disabled={disabled} endIcon={<ArrowDropDownIcon />}
+          variant={variant} color={color} size={size} disabled={disabled || busy} endIcon={<ArrowDropDownIcon />}
           aria-haspopup="menu" aria-expanded={list.expanded} onClick={(event) => list.open(event.currentTarget)}
         >
           {label}
@@ -170,11 +177,21 @@ export function ReasonedButton<C extends CurationReasonCode>({
   return (
     <>
       {/* Filled once it records something: the card's other answers stay as they were drawn. */}
-      <ButtonGroup variant="contained" color={color} size={size} disabled={disabled}>
-        <Button onClick={() => onRecord(picked.reasonCode, picked.note)}>
+      <ButtonGroup variant="contained" color={color} size={size} disabled={disabled || pressed.disabled}>
+        <Button
+          aria-busy={pressed.working || undefined}
+          startIcon={pressed.working ? <AnswerSpinner /> : undefined}
+          sx={pressed.working ? { cursor: 'progress' } : undefined}
+          onClick={() => {
+            if (pressed.working) return;
+            pressed.mark();
+            onRecord(picked.reasonCode, picked.note);
+          }}
+        >
           {label}: {reasonTail(picked, words)}
         </Button>
         <Button
+          disabled={pressed.working}
           aria-label={`Change the reason (${label})`}
           aria-haspopup="menu" aria-expanded={list.expanded}
           onClick={(event) => list.open(event.currentTarget)}

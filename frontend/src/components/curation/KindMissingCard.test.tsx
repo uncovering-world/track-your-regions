@@ -17,6 +17,7 @@ vi.mock('../../api/curation', async (original) => ({
 import { setExperienceState } from '../../api/curation';
 import { KindMissingCard } from './KindMissingCard';
 import { asksOfKinds } from './kindQuestions';
+import { AnswerBenchContext, type AnswerRow } from '../../hooks/useReviewAnswer';
 
 const mockedState = vi.mocked(setExperienceState);
 
@@ -109,5 +110,79 @@ describe('a kind whose source stopped listing a place', () => {
   it('tells a kind\'s row from the place\'s own', () => {
     expect(asksOfKinds(ITEMS)).toBe(true);
     expect(asksOfKinds([kind({ membership_id: undefined })])).toBe(false);
+  });
+});
+
+/**
+ * The answer shows at once that it was taken (#2718): the pressed button works, the
+ * card's other answers wait, and a refusal comes back as one line on the card.
+ */
+describe('an answer to a kind that lost a place, while it is sent', () => {
+  function fakeStage() {
+    return {
+      stepAside: vi.fn((row: AnswerRow, said: string) => ({ id: 1, row, said, saved: false, savedMark: null })),
+      saved: vi.fn(), refused: vi.fn(),
+      refusalFor: vi.fn(() => null), clearRefusal: vi.fn(),
+    };
+  }
+
+  function onBench(items: ReviewQueueItem[], stage: ReturnType<typeof fakeStage>) {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    return render(
+      <QueryClientProvider client={client}>
+        <AnswerBenchContext.Provider value={{ row: { key: 'missing:6214', id: 6214, name: 'Capitoline Museums' }, stage }}>
+          <KindMissingCard items={items} onDone={() => {}} />
+        </AnswerBenchContext.Provider>
+      </QueryClientProvider>,
+    );
+  }
+
+  it('marks the pressed answer as working and holds the other', async () => {
+    mockedState.mockImplementation(() => new Promise(() => {}));
+    renderCard([kind({})]);
+
+    const out = screen.getByRole('button', { name: /^No longer Archaeology/ });
+    fireEvent.click(out);
+
+    await waitFor(() => expect(out).toHaveAttribute('aria-busy', 'true'));
+    expect(screen.getByRole('button', { name: /^False alarm/ })).toBeDisabled();
+  });
+
+  it('says on the card why an answer was not saved, and tells the page nothing', async () => {
+    mockedState.mockRejectedValue(new Error('This place has changed since the card was drawn.'));
+    const onDone = vi.fn();
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={client}>
+        <KindMissingCard items={[kind({})]} onDone={onDone} />
+      </QueryClientProvider>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /^False alarm/ }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Not saved. This place has changed since the card was drawn.');
+    expect(onDone).not.toHaveBeenCalled();
+  });
+
+  it('steps a one-kind card aside under the answer given', async () => {
+    mockedState.mockImplementation(() => new Promise(() => {}));
+    const stage = fakeStage();
+    onBench([kind({})], stage);
+
+    fireEvent.click(screen.getByRole('button', { name: /^No longer Archaeology/ }));
+
+    await waitFor(() => expect(stage.stepAside).toHaveBeenCalledWith(expect.objectContaining({ id: 6214 }), 'Taken out'));
+  });
+
+  it('keeps a card of two kinds standing, the World Heritage section included', async () => {
+    mockedState.mockImplementation(() => new Promise(() => {}));
+    const stage = fakeStage();
+    onBench(ITEMS, stage);
+
+    const stillListed = screen.getByRole('button', { name: 'No, still listed' });
+    fireEvent.click(stillListed);
+
+    await waitFor(() => expect(stillListed).toHaveAttribute('aria-busy', 'true'));
+    expect(stage.stepAside).not.toHaveBeenCalled();
   });
 });

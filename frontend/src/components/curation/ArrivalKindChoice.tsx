@@ -20,10 +20,11 @@ import { Button } from '@mui/material';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { lazyChunk } from '../../utils/lazyChunk';
 import { ChunkBoundary } from '../shared/ChunkBoundary';
+import type { ReviewAnswer } from '../../hooks/useReviewAnswer';
 
 const ArrivalKindForm = lazyChunk(() => import('./ArrivalKindForm').then(m => ({ default: m.ArrivalKindForm })));
 
-export function ArrivalKindChoice({ disabled, open, onOpen, onClose, ...form }: {
+export function ArrivalKindChoice({ open, onOpen, onClose, ...form }: {
   experienceId: number;
   name: string;
   /** The arrival's membership, the one the answer is about. */
@@ -32,15 +33,15 @@ export function ArrivalKindChoice({ disabled, open, onOpen, onClose, ...form }: 
   arrivingKind: string;
   /** The kind chosen when the form opens, where Jev's reading named one; none otherwise. */
   initialKindId?: number;
-  disabled: boolean;
+  /** The card's answer, which the form's move goes through (#2718). */
+  answer: ReviewAnswer;
   open: boolean;
   onOpen: () => void;
   onClose: () => void;
-  onDone: (message: string) => void;
 }) {
   if (!open) {
     return (
-      <Button variant="outlined" color="inherit" disabled={disabled} onClick={onOpen} endIcon={<ArrowDropDownIcon />}>
+      <Button variant="outlined" color="inherit" disabled={form.answer.busy} onClick={onOpen} endIcon={<ArrowDropDownIcon />}>
         Another kind
       </Button>
     );
@@ -48,7 +49,7 @@ export function ArrivalKindChoice({ disabled, open, onOpen, onClose, ...form }: 
   return (
     <ChunkBoundary>
       {/* Keyed by the kind chosen, so following Jev's reading with the form open starts it again with that kind. */}
-      <ArrivalKindForm key={form.initialKindId ?? 'none'} {...form} disabled={disabled} onCancel={onClose} />
+      <ArrivalKindForm key={form.initialKindId ?? 'none'} {...form} onCancel={onClose} />
     </ChunkBoundary>
   );
 }

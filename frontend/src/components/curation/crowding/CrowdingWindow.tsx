@@ -25,10 +25,12 @@
 
 import { useEffect, useRef, useState, type Dispatch, type ReactNode, type RefObject, type SetStateAction } from 'react';
 import { Alert, Box, Button, Link, Stack, Typography, type SxProps, type Theme } from '@mui/material';
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { CrowdingAnswer, CrowdingAnswerRow, CrowdingGroup, CrowdingPlaceView } from '../../../api/crowding';
 import { answerCrowding, CrowdingPartlyApplied, fetchCrowdingGroup, fetchCrowdingPlace } from '../../../api/crowdingAnswers';
 import { queryKeys } from '../../../api/queryKeys';
+import { useReviewAnswer } from '../../../hooks/useReviewAnswer';
+import { invalidateExperiences } from '../../../utils/queryInvalidation';
 import { crowdKeyOf, type CrowdGroupRef } from '../../../utils/appUrl';
 import { plural } from '../../../utils/plural';
 import { LoadingSpinner } from '../../shared/LoadingSpinner';
@@ -278,26 +280,36 @@ export function CrowdingWindow({
 
   // The rows sent are the staging as it stood at the press: an answer staged while the
   // pages go is not among them, and stays staged when they settle.
-  const apply = useMutation({
-    mutationFn: (rows: CrowdingAnswerRow[]) => answerCrowding(rows),
-    onSuccess: (result, rows) => {
+  // The Apply's report is its own (`CrowdingReport`), so the card's refusal line is not drawn:
+  // the window says what a page settled and why the rest did not. The places and the queue its
+  // answers changed are re-read behind it, the window's groups and circles in `settle`.
+  const answer = useReviewAnswer({
+    scope: 'crowding',
+    waitsForQueue: false,
+    reread: client => { invalidateExperiences(client); return Promise.resolve(); },
+  });
+  const applying = answer.busy;
+  const apply = (rows: CrowdingAnswerRow[]) => answer.press({
+    send: () => answerCrowding(rows),
+    onSaved: result => {
       // A place not taken is in no list any more: its circle gives way to the region's.
       if (result.answered.some(row => row.membershipId === selected && row.refused)) onSelect(null);
       settle(outcomeLines(result), undefined, sentAnswers(rows));
     },
-    onError: (error: unknown, rows) => {
+    onRefused: (error: unknown) => {
       if (error instanceof CrowdingPartlyApplied) {
         // Only the answers a page settled leave the staging; the ones never sent stay staged to send again.
         const settled = new Set([...error.applied.answered, ...error.applied.refused].map(entry => entry.membershipId));
         // The pages that went may have refused the open place: its circle gives way to the region's.
         if (error.applied.answered.some(row => row.membershipId === selected && row.refused)) onSelect(null);
         settle(outcomeLines(error.applied), error.message, sentAnswers(rows.filter(row => settled.has(row.membershipId))));
+        invalidateExperiences(queryClient);
       }
       else setOutcome({ lines: [], error: error instanceof Error ? error.message : 'The answers could not be applied' });
     },
   });
 
-  useEffect(() => { onApplying?.(apply.isPending); }, [apply.isPending, onApplying]);
+  useEffect(() => { onApplying?.(applying); }, [applying, onApplying]);
   // A window left while its Apply runs (Back to another group) does not hold the frame's way out.
   useEffect(() => () => onApplying?.(false), [onApplying]);
 
@@ -340,10 +352,10 @@ export function CrowdingWindow({
   const actions = (
     <ApplyBar
       summary={staging.size > 0 && read && rule ? applySummary(staging, read.places, rule) : null}
-      limit={rule?.limit ?? 10} staged={staging.size} applying={apply.isPending}
-      onReset={() => onStaging(new Map())} onApply={() => apply.mutate(answerRows(staging))}
+      limit={rule?.limit ?? 10} staged={staging.size} applying={applying}
+      onReset={() => onStaging(new Map())} onApply={() => apply(answerRows(staging))}
     />
   );
 
-  return frame({ heading, body, outcome: report, actions, applying: apply.isPending });
+  return frame({ heading, body, outcome: report, actions, applying });
 }

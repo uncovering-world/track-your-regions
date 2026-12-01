@@ -11,34 +11,35 @@
 
 import { admissionLine } from './admissionWords';
 import { useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { HELD_CREDIT_FIELD } from '@tyr/shared/pictures';
 import {
-  Box, Typography, Button, Stack, Divider, Link, Collapse,
+  Box, Typography, Stack, Divider, Link, Collapse,
 } from '@mui/material';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   declineHeld,
   publishExperience,
   refuseArrival,
   refuseContents,
   type PublishRequest,
-  type PublishResult,
   type RefuseContentsBody,
 } from '../../api/curation';
 import { namedMembership } from '../../utils/namedMembership';
 import type { HeldPart, ProposedField, ReviewQueueItem } from '../../api/reviewQueue';
-import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { plural } from '../../utils/plural';
 import { worldViewList } from '../../utils/worldViewList';
-import { CHANGE_ANSWERS, CHANGE_COLUMNS } from './selection/answerWords';
-import { GatedRow, messageFor } from './queueCard';
+import { CHANGE_ANSWERS, CHANGE_COLUMNS, SAID } from './selection/answerWords';
+import { useReviewAnswer } from '../../hooks/useReviewAnswer';
+import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
+import { GatedRow } from './queueCard';
 import { FactTable, ProposalSummary } from './FactTable';
 import { askedSince } from './askedSince';
 import { partGroups, ROWLESS_PROPOSAL, rowsFor, type FactRow } from './factRows';
 import { HeldAnswer, wholeHeldSelection, type HeldSelection } from './HeldAnswer';
 import { FieldRows } from './FieldRows';
 import { footLine, proposedOf, rowsByField } from './fieldRowWords';
-import { heldRefusalOutcomeFor, mergedPublishResult, PartlyPublished, publishOutcomeFor } from './publishOutcome';
+import { heldRefusalOutcomeFor, mergedPublishResult, publishOutcomeFor } from './publishOutcome';
 import { PartPreviewDialog } from './PartPreviewDialog';
 import { ArrivedTable, RowAnswer } from './ArrivedTable';
 import {
@@ -76,10 +77,11 @@ function count(value: number | undefined): number {
  * that answer it. A place in two kinds can be asked by both (#1264), and each
  * answer is that kind's membership's alone, so each kind gets its own section.
  *
- * Follows `MissingCard`'s idiom, `onSettled` included — the refetch runs whether
- * the call succeeded or not, because a failure usually means the server has
- * already answered and this page is the stale one, and a card left standing
- * would let every further click repeat the same refusal.
+ * Its answers go through `useReviewAnswer` (#2718): an answer that settles the
+ * card steps it aside at the press, and a refusal brings it back unchanged with
+ * the reason on it, re-reading nothing, since the server wrote nothing. The one
+ * refusal after which the server did write something is a narrowed section's
+ * second request (`publish` in `useSectionAnswers`), which re-reads the place.
  */
 export function GatedSection({ group, heading, onDone }: {
   group: GatedGroup;
@@ -95,7 +97,6 @@ export function GatedSection({ group, heading, onDone }: {
   const askedNote = group.sharedBy || !item.admission_whys?.length
     ? undefined
     : item.admission_whys.map(({ why }) => admissionLine(why, { name: item.name }).text).join(' ');
-  const queryClient = useQueryClient();
   // Which part is open. Nothing a curator opened here outlives the section:
   // `GatedCard` keys each section on its place and membership, so moving to
   // the next waiting row remounts it, and a part of one object is never
@@ -134,99 +135,8 @@ export function GatedSection({ group, heading, onDone }: {
   const points = count(contents?.pending_locations) - count(contents?.pending_moved_locations);
   const [showHow, setShowHow] = useState(false);
 
-  const publish = useMutation({
-    // The membership the section is about (#1264): a held field's answer is
-    // the held proposal's, anything else the arrival's where there is one, and
-    // unread contents the membership whose run placed them (#1290).
-    mutationFn: async (body?: PublishRequest) => {
-      // A narrowed kind section names its rows (#1599), and a selection cannot
-      // release contents in the same request, so its unread points and works
-      // follow in a second one: the button still takes everything it shows.
-      if (body === undefined && group.narrowed && contents) {
-        const heldHalf = await publishExperience(group.id, { ...publishBodyFor(group), ...namedMembership(held?.membership_id) });
-        try {
-          const contentsHalf = await publishExperience(group.id, { contentsOnly: true, ...namedMembership(contents.membership_id) });
-          return mergedPublishResult(heldHalf, contentsHalf);
-        } catch (failure) {
-          throw new PartlyPublished(heldHalf, failure);
-        }
-      }
-      return publishExperience(group.id, {
-        ...(body ?? publishBodyFor(group)),
-        ...namedMembership(body?.heldFields !== undefined || body?.heldParts !== undefined
-          ? held?.membership_id
-          : (arrival ?? held ?? contents)?.membership_id),
-      });
-    },
-    // Say what landed. The refetch takes the card away, so this is the only
-    // place a released withdrawal or a failed re-placement can be reported —
-    // and a publication whose regions went stale must not read as an
-    // unqualified success.
-    onSettled: (data, error) => {
-      // The object's own caches, not only this queue: a publication changes the
-      // fields, the points, the works and the counts every other surface reads,
-      // and the object's own read (`experience.one`) shares its cache key with
-      // Discover and `CurationDialog`. Without this a
-      // publish that succeeded is followed by the pre-publish snapshot for as
-      // long as the global 60s `staleTime` lasts. Runs on failure too, for the
-      // reason the queue's own refetch does: a refusal usually means the server
-      // has already moved and this page is the stale one.
-      invalidateExperiences(queryClient, { experienceId: group.id });
-      onDone(settledMessage(item, data, error));
-    },
-  });
-
-  // The other answer to one row (#722), and its own mutation because it is its
-  // own act: publishing writes columns, releases contents and can re-place the
-  // object, while refusing writes nothing to the row at all and closes the
-  // question for that value alone.
-  const refuse = useMutation({
-    mutationFn: (selection: HeldSelection) =>
-      declineHeld(group.id, { ...selection, ...namedMembership(held?.membership_id) }, held?.sync_log_id ?? 0),
-    onSettled: (data, error) => {
-      // Refusing writes nothing, so nothing about the object needs re-reading —
-      // the one gap it opens is a later publish's to make, not this call's (the
-      // caption says so) — but the queue's own counts do, and they ride on the same
-      // invalidation the publish path uses rather than a second, narrower one
-      // that would drift from it.
-      invalidateExperiences(queryClient, { experienceId: group.id });
-      onDone(error ? messageFor(item, error) : heldRefusalOutcomeFor(item, data));
-    },
-  });
-  // Either answer in flight disables *every* button on the card, the object-level
-  // ones included. Both endpoints take OBJECT_LOCK, and an object publish with no
-  // selection writes every row still open: start refusing one field, click
-  // "Publish everything on this card" before it lands, and if the publish wins the lock it
-  // writes the value being refused and clears the pointer — the refusal then finds
-  // no proposal, answers 409, and the value is on the site with no card left to
-  // answer. Guarding only the per-row buttons would leave the two that publish the
-  // most as the way to lose the answer being given.
-  // An arrival kept out (#852, ADR-0053) — written the way a rule's refusal
-  // is, so the kept-out list is where it comes back from. Its own mutation for
-  // the reason the held refusal is: it writes the membership and nothing else.
-  const keepOut = useMutation({
-    mutationFn: ({ reasonCode, note }: { reasonCode: TurnAwayReason; note?: string }) =>
-      refuseArrival(group.id, { ...namedMembership(arrival?.membership_id), reasonCode, note }),
-    onSettled: (_data, error) => {
-      invalidateExperiences(queryClient, { experienceId: group.id });
-      onDone(error ? messageFor(item, error) : keptOutOutcomeFor(item, true, {}));
-    },
-  });
-  // A no to unread rows — one work, one point, or the arrived section's all —
-  // which stay hidden and stop being asked about. Refusing a point re-places
-  // the object, since the point counts toward no region now; a moved point's
-  // pin stays where readers see it (ADR-0083).
-  const turnDown = useMutation({
-    // Through the section's membership (#1290): the no reaches the rows this
-    // kind placed and no other section's.
-    mutationFn: (body: RefuseContentsBody) =>
-      refuseContents(group.id, { ...body, ...namedMembership(contents?.membership_id) }),
-    onSettled: (data, error) => {
-      invalidateExperiences(queryClient, { experienceId: group.id });
-      onDone(error ? messageFor(item, error) : keptOutOutcomeFor(item, false, data));
-    },
-  });
-  const answering = publish.isPending || refuse.isPending || keepOut.isPending || turnDown.isPending;
+  const { answer, publish, refuse, keepOut, turnDown } = useSectionAnswers(group, item, heading, onDone);
+  const answering = answer.busy;
   // A World Heritage arrival asks its own question, in its own words (#2648).
   const heritage = arrival?.heritage ?? null;
   const heritageAsks = heritage && arrival ? heritageArrivalQuestion(item.name, heritage, seenIn(arrival)) : null;
@@ -238,10 +148,16 @@ export function GatedSection({ group, heading, onDone }: {
   const figures = figuresRead.data;
   const { claimed, byAMark } = arrivalDoor(group, item);
 
+  const partFields = (held?.proposed_parts ?? []).flatMap(part => part.fields).length;
   const { heldOnly, rowsAnswerAll } = wholeAnswers({
     others: { arrival, heading, points, works, moved: moved.length },
-    proposed, rows, partRows, partFields: (held?.proposed_parts ?? []).flatMap(part => part.fields).length,
+    proposed, rows, partRows, partFields,
   });
+  // A field row's answer settles the card where it is the last thing the card asks.
+  const lastField = (field: string, said: string) => (
+    heldOnly && partFields === 0 && proposed.every(f => f.field === HELD_CREDIT_FIELD || f.field === field) ? said : undefined
+  );
+  const wholeSaid = wholeAnswerSaid(Boolean(arrival), heldOnly && points === 0 && works === 0);
 
   // The card's answers, one record each, after the tables. Current first, as on every
   // change card (#2650), and none coloured: an arrival nobody let in is kept out now.
@@ -256,30 +172,30 @@ export function GatedSection({ group, heading, onDone }: {
           reasons={heritage ? HERITAGE_KEEP_OUT_REASONS : REFUSAL_REASON_CODES}
           words={heritage ? HERITAGE_KEEP_OUT_WORDS : { 'not-this-kind': notOfKind(arrival.kind_id, arrival.kind_name) }}
           heading="Why keep it out?"
-          disabled={answering}
-          onRecord={(reasonCode, note) => keepOut.mutate({ reasonCode, note })}
+          busy={answering}
+          onRecord={(reasonCode, note) => keepOut({ reasonCode, note })}
         />
       )}
       {heldOnly && (
-        <Button
+        <AnswerButton
           variant="outlined"
           color="inherit"
-          disabled={answering}
-          onClick={() => refuse.mutate(wholeHeldSelection(proposed, held?.proposed_parts ?? []))}
+          busy={answering}
+          onClick={() => refuse(wholeHeldSelection(proposed, held?.proposed_parts ?? []), SAID.keptCurrent)}
         >
           {CHANGE_ANSWERS.keepAll}
-        </Button>
+        </AnswerButton>
       )}
       {/* Neither of a change's answers is coloured, as on the conflict card:
           the screen must not recommend one. */}
-      <Button
+      <AnswerButton
         variant="outlined"
         color="inherit"
-        disabled={answering}
-        onClick={() => publish.mutate(undefined)}
+        busy={answering}
+        onClick={() => publish(undefined, wholeSaid)}
       >
         {heritage ? heritagePublishLabel(heritage) : publishLabel(group, heading !== undefined, points === 0 && works === 0)}
-      </Button>
+      </AnswerButton>
       {/* The arrival's third answer (#2213): the kind it belongs in instead. */}
       {arrival && !heritage && (
         <ArrivalKindChoice
@@ -291,8 +207,7 @@ export function GatedSection({ group, heading, onDone }: {
           open={kindChoice !== null}
           onOpen={() => setKindChoice({ kindId: suggestedKindOf(kindReading, arrival.kind_id) })}
           onClose={() => setKindChoice(null)}
-          disabled={answering}
-          onDone={message => { invalidateExperiences(queryClient, { experienceId: group.id }); onDone(message); }}
+          answer={answer}
         />
       )}
     </Stack>
@@ -348,8 +263,8 @@ export function GatedSection({ group, heading, onDone }: {
             place={{ wikidataItem: item.external_id, wikipediaUrl: item.wikipedia_url ?? null }}
             placeId={group.id}
             busy={answering}
-            onKeep={field => refuse.mutate({ fields: [field] })}
-            onTake={field => publish.mutate({ heldFields: [field], expectedSyncLogId: held?.sync_log_id ?? 0 })}
+            onKeep={field => refuse({ fields: [field] }, lastField(field, SAID.keptCurrent))}
+            onTake={field => publish({ heldFields: [field], expectedSyncLogId: held?.sync_log_id ?? 0 }, lastField(field, SAID.usedProposed))}
           />
         )}
 
@@ -381,20 +296,20 @@ export function GatedSection({ group, heading, onDone }: {
                 <RowAnswer
                   asChange
                   busy={answering}
-                  onPublish={() => publish.mutate({ locationIds: [subject.movedPointId!] })}
-                  onRefuse={() => turnDown.mutate({ locationIds: [subject.movedPointId!] })}
+                  onPublish={() => publish({ locationIds: [subject.movedPointId!] })}
+                  onRefuse={() => turnDown({ locationIds: [subject.movedPointId!] })}
                 />
               ) : (
                 <HeldAnswer
                   subject={subject}
                   field={field}
                   busy={answering}
-                  onPublish={selection => publish.mutate({
+                  onPublish={selection => publish({
                     heldFields: selection.fields,
                     heldParts: selection.parts,
                     expectedSyncLogId: held?.sync_log_id ?? 0,
                   })}
-                  onRefuse={selection => refuse.mutate(selection)}
+                  onRefuse={selection => refuse(selection)}
                 />
               ))}
             />
@@ -432,14 +347,15 @@ export function GatedSection({ group, heading, onDone }: {
               works={works}
               points={points}
               busy={answering}
-              onPublish={body => publish.mutate(body)}
-              onRefuse={body => turnDown.mutate(body)}
+              onPublish={body => publish(body)}
+              onRefuse={body => turnDown(body)}
               onDone={onDone}
             />
           </GatedRow>
         )}
       </Stack>
 
+      <AnswerRefusal reason={answer.refusal} />
       {!rowsAnswerAll && answers}
 
       {!heritage && (
@@ -483,15 +399,97 @@ export function GatedSection({ group, heading, onDone }: {
   );
 }
 
-/**
- * What a publish says when it settles: its outcome, its error, or — where the
- * held half landed and the contents half did not (#1599) — both, in that order.
- */
-function settledMessage(item: { name: string }, data: PublishResult | undefined, error: unknown): string | undefined {
-  if (error instanceof PartlyPublished) {
-    return [publishOutcomeFor(item, error.published), messageFor(item, error.failure)].filter(Boolean).join(' ');
-  }
-  return error ? messageFor(item, error) : publishOutcomeFor(item, data);
+/** The section's answers: one hook for all of them, whichever call each makes (#2718). */
+function useSectionAnswers(group: GatedGroup, item: ReviewQueueItem, heading: string | undefined, onDone: (message?: string) => void) {
+  const { arrival, held, contents } = group;
+  // One answer for the section, whichever call it makes (#2718). Every one re-reads the
+  // object's own caches, not only this queue: a publication changes the fields, the points,
+  // the works and the counts every other surface reads, and the object's own read
+  // (`experience.one`) shares its cache key with Discover and `CurationDialog`.
+  //
+  // Either answer in flight disables *every* button on the card, the object-level ones
+  // included. Both endpoints take OBJECT_LOCK, and an object publish with no selection writes
+  // every row still open: start refusing one field, click "Publish everything on this card"
+  // before it lands, and if the publish wins the lock it writes the value being refused and
+  // clears the pointer — the refusal then finds no proposal, answers 409, and the value is on
+  // the site with no card left to answer. Guarding only the per-row buttons would leave the
+  // two that publish the most as the way to lose the answer being given.
+  const answer = useReviewAnswer({ placeId: group.id, onDone, scope: heading === undefined ? 'card' : `section:${group.membershipId ?? group.id}` });
+  const queryClient = useQueryClient();
+  // Only a card's one section steps the card aside: on a card two kinds ask on, the other's
+  // question stays.
+  const alone = heading === undefined;
+
+  const publish = (body: PublishRequest | undefined, said?: string) => answer.press({
+    // The membership the section is about (#1264): a held field's answer is
+    // the held proposal's, anything else the arrival's where there is one, and
+    // unread contents the membership whose run placed them (#1290).
+    send: async () => {
+      // A narrowed kind section names its rows (#1599), and a selection cannot
+      // release contents in the same request, so its unread points and works
+      // follow in a second one: the button still takes everything it shows.
+      if (body === undefined && group.narrowed && contents) {
+        const heldHalf = await publishExperience(group.id, { ...publishBodyFor(group), ...namedMembership(held?.membership_id) });
+        try {
+          const contentsHalf = await publishExperience(group.id, { contentsOnly: true, ...namedMembership(contents.membership_id) });
+          return mergedPublishResult(heldHalf, contentsHalf);
+        } catch (failure) {
+          // What landed is said in the notice line, and why the rest did not on the card. The
+          // held half is written, so the card comes back read again rather than offering it.
+          onDone(publishOutcomeFor(item, heldHalf));
+          invalidateExperiences(queryClient, { experienceId: group.id });
+          throw failure;
+        }
+      }
+      return publishExperience(group.id, {
+        ...(body ?? publishBodyFor(group)),
+        ...namedMembership(body?.heldFields !== undefined || body?.heldParts !== undefined
+          ? held?.membership_id
+          : (arrival ?? held ?? contents)?.membership_id),
+      });
+    },
+    said: alone ? said : undefined,
+    // Say what landed. The card steps aside, so this is the only place a released
+    // withdrawal or a failed re-placement can be reported — and a publication whose
+    // regions went stale must not read as an unqualified success.
+    outcome: data => publishOutcomeFor(item, data),
+  });
+
+  // The other answer to one row (#722), its own call because it is its own act: publishing
+  // writes columns, releases contents and can re-place the object, while refusing writes
+  // nothing to the row at all and closes the question for that value alone. Refusing writes
+  // nothing, so the object's caches need no re-read, but the queue's counts do, and they ride
+  // on the same re-read the publish path uses rather than a second, narrower one.
+  const refuse = (selection: HeldSelection, said?: string) => answer.press({
+    send: () => declineHeld(group.id, { ...selection, ...namedMembership(held?.membership_id) }, held?.sync_log_id ?? 0),
+    said: alone ? said : undefined,
+    outcome: data => heldRefusalOutcomeFor(item, data),
+  });
+  // An arrival kept out (#852, ADR-0053) — written the way a rule's refusal
+  // is, so the kept-out list is where it comes back from. Its own call for
+  // the reason the held refusal is: it writes the membership and nothing else.
+  const keepOut = ({ reasonCode, note }: { reasonCode: TurnAwayReason; note?: string }) => answer.press({
+    send: () => refuseArrival(group.id, { ...namedMembership(arrival?.membership_id), reasonCode, note }),
+    said: alone ? SAID.keptOut : undefined,
+    outcome: () => keptOutOutcomeFor(item, true, {}),
+  });
+  // A no to unread rows — one work, one point, or the arrived section's all —
+  // which stay hidden and stop being asked about. Refusing a point re-places
+  // the object, since the point counts toward no region now; a moved point's
+  // pin stays where readers see it (ADR-0083). Through the section's membership
+  // (#1290): the no reaches the rows this kind placed and no other section's.
+  // A part's no leaves the card asking about the rest, so it never steps the card aside.
+  const turnDown = (body: RefuseContentsBody) => answer.press({
+    send: () => refuseContents(group.id, { ...body, ...namedMembership(contents?.membership_id) }),
+    outcome: data => keptOutOutcomeFor(item, false, data),
+  });
+  return { answer, publish, refuse, keepOut, turnDown };
+}
+
+/** The quiet line for a section's whole publish: an arrival let in, a change used, or a card published. */
+function wholeAnswerSaid(arrival: boolean, changesOnly: boolean): string {
+  if (arrival) return SAID.letIn;
+  return changesOnly ? SAID.usedProposed : SAID.published;
 }
 
 /**

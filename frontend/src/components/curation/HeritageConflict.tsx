@@ -20,7 +20,8 @@
 
 import type { ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Box, Button, Card, CardContent, Link, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
+import { Box, Card, CardContent, Link, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
+import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { HERITAGE_FIELDS } from '@tyr/shared/heritage';
 import { fetchPlaceHeritage, type HeritageRecord } from '../../api/heritage';
 import { queryKeys } from '../../api/queryKeys';
@@ -179,9 +180,11 @@ function dayOf(iso: string): { year: number; month: number; day: number } {
   return { year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate() };
 }
 
-export function HeritageConflictCard({ item, busy, onKeep, onUse }: {
+export function HeritageConflictCard({ item, busy, refusal, onKeep, onUse }: {
   item: ReviewQueueItem;
   busy: boolean;
+  /** Why the last answer was not saved (#2718), above the answers. */
+  refusal: string | null;
   onKeep: (fields: string[]) => void;
   onUse: (fields: string[]) => void;
 }) {
@@ -255,14 +258,14 @@ export function HeritageConflictCard({ item, busy, onKeep, onUse }: {
                     {several && (
                       <TableCell sx={{ verticalAlign: 'top' }}>
                         <Stack direction="row" spacing={0.5} flexWrap="wrap" useFlexGap>
-                          <Button
-                            size="small" disabled={busy || !known} aria-label={`Keep ${whoseOf(entry)} ${FACT_NAMES[entry.field].question}`}
+                          <AnswerButton
+                            size="small" busy={busy} disabled={!known} aria-label={`Keep ${whoseOf(entry)} ${FACT_NAMES[entry.field].question}`}
                             onClick={() => onKeep([entry.field])}
-                          >Keep</Button>
-                          <Button
-                            size="small" color="inherit" disabled={busy} aria-label={`Use UNESCO’s ${FACT_NAMES[entry.field].question}`}
+                          >Keep</AnswerButton>
+                          <AnswerButton
+                            size="small" color="inherit" busy={busy} aria-label={`Use UNESCO’s ${FACT_NAMES[entry.field].question}`}
                             onClick={() => onUse([entry.field])}
-                          >Use UNESCO’s</Button>
+                          >Use UNESCO’s</AnswerButton>
                         </Stack>
                       </TableCell>
                     )}
@@ -272,9 +275,10 @@ export function HeritageConflictCard({ item, busy, onKeep, onUse }: {
             </TableBody>
           </Table>
         </Box>
+        <AnswerRefusal reason={refusal} />
         <Stack direction="row" spacing={1} sx={{ mt: 1.5 }} flexWrap="wrap" useFlexGap>
-          <Button variant="outlined" disabled={busy || !known} onClick={() => onKeep(fields)}>{keepAll}</Button>
-          <Button variant="outlined" color="inherit" disabled={busy} onClick={() => onUse(fields)}>{useAll}</Button>
+          <AnswerButton variant="outlined" busy={busy} disabled={!known} onClick={() => onKeep(fields)}>{keepAll}</AnswerButton>
+          <AnswerButton variant="outlined" color="inherit" busy={busy} onClick={() => onUse(fields)}>{useAll}</AnswerButton>
         </Stack>
       </CardContent>
     </Card>

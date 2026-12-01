@@ -37,6 +37,29 @@ const ICONS_INDEX = {
   message: "Import each icon by its path ('@mui/icons-material/Delete'), never the package index (#1377).",
 };
 
+// The admin operations' generated module, imported from src/api/admin/ alone (#1850).
+const ADMIN_CLIENT = {
+  group: ['**/adminClient.generated'],
+  message: 'Only src/api/admin/ imports the admin client (#1850): call the admin module that wraps the operation.',
+};
+
+// Where a curator answers: the review page's cards and the curate dialog. Every
+// answer there goes through useReviewAnswer (#2718), which is what shows the
+// pressed button working, steps the card aside and says a refusal on the card;
+// a useMutation of its own skips all three.
+const ANSWER_SURFACES = [
+  'src/components/curation/**/*.{ts,tsx}',
+  'src/components/shared/CurationDialog.tsx',
+  'src/components/shared/CurationHistory.tsx',
+  // Drawn on a review card (`FindSitesCard`) as well as in the dialog.
+  'src/components/shared/SiteFindQuestions.tsx',
+];
+const OWN_MUTATION = {
+  name: '@tanstack/react-query',
+  importNames: ['useMutation'],
+  message: 'An answer on the review page or in the curate dialog goes through useReviewAnswer (src/hooks/useReviewAnswer.tsx, #2718), not a useMutation of its own.',
+};
+
 export default [
   {
     // Orval's output (ADR-0073) is generated, and api:client holds it to the document.
@@ -110,13 +133,7 @@ export default [
       // module loads with the admin screens (#1850): imported from anywhere
       // else, every admin endpoint is back in the chunk every visitor's page
       // loads at startup. Allowed below for src/api/admin/ alone.
-      'no-restricted-imports': ['error', {
-        paths: [ICONS_INDEX],
-        patterns: [{
-          group: ['**/adminClient.generated'],
-          message: 'Only src/api/admin/ imports the admin client (#1850): call the admin module that wraps the operation.',
-        }],
-      }],
+      'no-restricted-imports': ['error', { paths: [ICONS_INDEX], patterns: [ADMIN_CLIENT] }],
       // A TanStack Query key is built by the factory in src/api/queryKeys.ts
       // (#790): a literal array beside it is a second spelling of the
       // vocabulary, and a key and its invalidation spelled apart drift apart
@@ -155,6 +172,14 @@ export default [
       react: {
         version: 'detect',
       },
+    },
+  },
+  // The review page's cards and the curate dialog answer through one hook (ANSWER_SURFACES).
+  {
+    files: ANSWER_SURFACES,
+    ignores: ['src/**/*.test.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': ['error', { paths: [ICONS_INDEX, OWN_MUTATION], patterns: [ADMIN_CLIENT] }],
     },
   },
   // The admin screens' API modules, and the spec that pins how the client

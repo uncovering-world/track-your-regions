@@ -22,22 +22,25 @@
 
 import { useState, type ReactNode } from 'react';
 import { alpha, type Theme } from '@mui/material/styles';
-import { Box, Button, Card, CardContent, Link, Stack, Typography } from '@mui/material';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { Box, Card, CardContent, Link, Stack, Typography } from '@mui/material';
+import { useQuery } from '@tanstack/react-query';
 import { onWholeMinute } from '@tyr/shared/precision';
 import { chooseSourceViews, suggestSourceViews } from '../../api/curation';
 import { queryKeys } from '../../api/queryKeys';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
+import { useReviewAnswer } from '../../hooks/useReviewAnswer';
 import { distanceLabel } from '../../utils/moveDescription';
 import { safeHref } from '../../utils/safeHref';
 import { wikidataItemUrl, wikipediaArticleTitle } from '../../utils/wikidataLinks';
+import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { PictureWithCredit } from '../shared/PictureWithCredit';
 import { PointPreviewDialog } from '../shared/PointPreviewDialog';
 import type { MapPin } from '../shared/PointPreviewPins';
 import { VIEW_FIELD_WORD } from './feed/rowSpecific';
 import { minuteCellSize } from './minuteCell';
-import { ItemHeader, messageFor } from './queueCard';
+import { ItemHeader } from './queueCard';
 import { JEV_SURE } from './ComponentItemsCard';
+import { SAID } from './selection/answerWords';
 import { sourceIdHref, worldHeritagePartsHref } from './SourceId';
 import { kindsOf, recordsOf, viewGroups, type SourceView, type SourceViewField, type ViewGroup } from './sourceGroups';
 import { PictureClassMark } from './PictureClassMark';
@@ -261,7 +264,7 @@ const cell = {
 
 export function SourcesCard({ item, onDone }: {
   item: ReviewQueueItem;
-  onDone: (message?: string, experienceId?: number) => void;
+  onDone: (message?: string) => void;
 }) {
   const fields = item.source_views ?? [];
   const kinds = kindsOf(fields);
@@ -277,18 +280,21 @@ export function SourcesCard({ item, onDone }: {
     return pick != null && !field.views.find(view => view.membership_id === pick)?.shown;
   }).length;
 
-  // The choices to send are handed in, since a pin on the map answers with
-  // the choices as they stand plus its own point, before the state has moved.
-  const save = useMutation({
-    mutationFn: (picks: Record<string, number | null>) => chooseSourceViews(item.id, fields.map(field => ({
+  // Every answer writes the whole card's choices, so each settles it. The choices
+  // to send are handed in, since a pin on the map answers with the choices as they
+  // stand plus its own point, before the state has moved.
+  const answer = useReviewAnswer({ placeId: item.id, onDone });
+  const save = (picks: Record<string, number | null>, said: string) => answer.press({
+    send: () => chooseSourceViews(item.id, fields.map(field => ({
       field: field.field, membershipId: picks[field.field] ?? null,
     }))),
-    onSettled: (data, error) => onDone(error ? messageFor(item, error) : outcomeOf(item.name, data?.changed ?? []), item.id),
+    said,
+    outcome: data => outcomeOf(item.name, data.changed),
   });
   const keepPoint = (membershipId: number) => {
     const picks = { ...chosen, location: membershipId };
     setChosen(picks);
-    save.mutate(picks);
+    save(picks, SAID.saved);
   };
 
   // Jev's suggestion, where this deployment asks Jev (#1260): a mark where it is
@@ -338,7 +344,7 @@ export function SourcesCard({ item, onDone }: {
                       </Box>
                     )}
                     {field.field === 'location' && (
-                      <BothPoints name={item.name} placeId={item.id} groups={groups} onKeep={keepPoint} pending={save.isPending} />
+                      <BothPoints name={item.name} placeId={item.id} groups={groups} onKeep={keepPoint} pending={answer.busy} />
                     )}
                   </Box>
                   {columns.map((column) => {
@@ -368,14 +374,15 @@ export function SourcesCard({ item, onDone }: {
 
         {quiet && <Typography color="text.secondary" sx={{ ...SMALL, mt: 1 }}>{quiet}</Typography>}
 
+        <AnswerRefusal reason={answer.refusal} />
         {/* Current first, and neither coloured (#2650). */}
         <Stack direction="row" spacing={1} sx={{ mt: 2 }} flexWrap="wrap" useFlexGap>
-          <Button variant="outlined" color="inherit" disabled={save.isPending} onClick={() => { setChosen(readersSee); save.mutate(readersSee); }}>
+          <AnswerButton variant="outlined" color="inherit" busy={answer.busy} onClick={() => { setChosen(readersSee); save(readersSee, SAID.keptCurrent); }}>
             Keep what readers see
-          </Button>
-          <Button variant="outlined" color="inherit" disabled={save.isPending || changes === 0} onClick={() => save.mutate(chosen)}>
+          </AnswerButton>
+          <AnswerButton variant="outlined" color="inherit" busy={answer.busy} disabled={changes === 0} onClick={() => save(chosen, SAID.saved)}>
             Save my choices
-          </Button>
+          </AnswerButton>
         </Stack>
       </CardContent>
     </Card>

@@ -19,16 +19,17 @@
 import { useState } from 'react';
 import { Alert, Box, Button, IconButton, Snackbar, Typography } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError } from '../../../api/fetchUtils';
 import {
   addPart, fetchPlaceParts, replacePartLine, takeOutPart,
   type PartCandidate, type PartLineMoved, type PartRow as Row, type PartWordAnswered,
 } from '../../../api/parts';
 import { queryKeys } from '../../../api/queryKeys';
+import { refusalLine, useReviewAnswer } from '../../../hooks/useReviewAnswer';
 import { plural } from '../../../utils/plural';
-import { invalidateExperiences } from '../../../utils/queryInvalidation';
-import { PartFailure, PartRow } from './PartRow';
+import { AnswerButton, AnswerRefusal } from '../../shared/AnswerButton';
+import { PartRow } from './PartRow';
 import { PartSearch } from './PartSearch';
 
 /**
@@ -96,16 +97,17 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
   const parts = useParts(experienceId);
   const [said, setSaid] = useState<Said | null>(null);
   const [opened, setOpened] = useState<'whole' | 'part' | null>(null);
-  const [needsWhole, setNeedsWhole] = useState<Word | null>(null);
+  // The word the server asked to confirm, and its sentence, kept while it is sent again.
+  const [needsWhole, setNeedsWhole] = useState<{ word: Word; why: string } | null>(null);
   const [allParts, setAllParts] = useState(false);
 
   // A word moves two cards: this place's and the other end's, whose "Part of"
-  // line or list of places changes with it.
+  // line or list of places changes with it. This place's own caches and the
+  // queue are the answer's re-read (`useReviewAnswer`); the rest is read here.
   const settled = ({ wholeId, partId, withId }: Word) => {
     queryClient.invalidateQueries({ queryKey: queryKeys.curation.placePartsAll });
     queryClient.invalidateQueries({ queryKey: queryKeys.curation.partCandidatesAll });
     queryClient.invalidateQueries({ queryKey: queryKeys.experience.curationLogAll });
-    invalidateExperiences(queryClient, { regionId, experienceId });
     const others = [wholeId === experienceId ? partId : wholeId, ...(withId === undefined ? [] : [withId])];
     for (const other of others) {
       queryClient.invalidateQueries({ queryKey: queryKeys.experience.one(other) });
@@ -117,8 +119,12 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
     queryClient.invalidateQueries({ queryKey: queryKeys.visited.statusAll });
     queryClient.invalidateQueries({ queryKey: queryKeys.visited.locationsAll });
   };
-  const word = useMutation({
-    mutationFn: ({ act, ...w }: Word & { act: Act }): Promise<PartWordAnswered | PartLineMoved> => {
+  // The curate dialog's answer: it steps nothing aside and shows its own result,
+  // so its button works only until the server answers. Its own scope, since the
+  // dialog may be opened from a card on the review page's bench.
+  const word = useReviewAnswer({ placeId: experienceId, regionId, scope: 'parts', waitsForQueue: false });
+  const send = ({ act, ...w }: Word & { act: Act }) => word.press({
+    send: (): Promise<PartWordAnswered | PartLineMoved> => {
       if (act === 'replace') {
         return replacePartLine(w.wholeId, {
           partId: w.partId, withId: w.withId!, reference: w.reference!, undoes: w.undoes, note: w.note || undefined,
@@ -128,7 +134,7 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
         ? addPart(w.wholeId, { partId: w.partId, note: w.note || undefined, makesWhole: w.makesWhole })
         : takeOutPart(w.wholeId, { partId: w.partId, note: w.note || undefined });
     },
-    onSuccess: (answer, { act, ...w }) => {
+    onSaved: answer => {
       settled(w);
       setNeedsWhole(null);
       if (act === 'replace') {
@@ -150,10 +156,10 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
         setSaid({ message, undo: { ...w, note: undefined, act: 'take-out' } });
       }
     },
-    onError: (error, { act, ...w }) => {
+    onRefused: error => {
       // A whole found by name may stand in a kind of its own: say what its first part does, then ask
       // again. Any other refusal replaces that question, so its button is never left on a new one.
-      setNeedsWhole(act === 'add' && error instanceof ApiError && error.code === 'makes-whole' ? w : null);
+      setNeedsWhole(act === 'add' && error instanceof ApiError && error.code === 'makes-whole' ? { word: w, why: refusalLine(error) } : null);
     },
   });
   const data = parts.data;
@@ -165,7 +171,7 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
     );
   }
   if (!data) return null;
-  const say = (w: Word, act: Act) => { setSaid(null); word.mutate({ ...w, act }); };
+  const say = (w: Word, act: Act) => { setSaid(null); send({ ...w, act }); };
   const standing = data.parts.filter(row => row.standing);
   const shownParts = allParts ? standing : standing.slice(0, FIRST_PARTS);
   const hiddenParts = standing.length - shownParts.length;
@@ -185,7 +191,7 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
         side={side}
         wholeId={pair.wholeId}
         wholeName={side === 'parts' ? data.name : row.place.name}
-        pending={word.isPending}
+        pending={word.busy}
         onTakeOut={note => say({ ...pair, note }, 'take-out')}
         onPutBack={() => say(pair, 'add')}
         onReplace={side === 'parts' && row.list
@@ -204,7 +210,7 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
       ) : (
         <>
           {firstPartAsks && <FirstPartNote name={data.name} />}
-          <PartSearch experienceId={experienceId} selfName={data.name} role="part" pending={word.isPending} onChoose={addPartOf} />
+          <PartSearch experienceId={experienceId} selfName={data.name} role="part" pending={word.busy} onChoose={addPartOf} />
         </>
       )}
     </Box>
@@ -236,7 +242,7 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
         {rowsOf(data.wholes, 'wholes')}
         <Box sx={{ p: 1.25, borderTop: data.wholes.length > 0 ? 1 : 0, borderColor: 'divider' }}>
           {opened === 'whole'
-            ? <PartSearch experienceId={experienceId} selfName={data.name} role="whole" pending={word.isPending} onChoose={addToWhole} />
+            ? <PartSearch experienceId={experienceId} selfName={data.name} role="whole" pending={word.busy} onChoose={addToWhole} />
             : <Button size="small" onClick={() => setOpened('whole')}>Add it to a whole…</Button>}
         </Box>
         {!isWhole && !isSite && (
@@ -250,15 +256,15 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
           severity="warning"
           sx={{ py: 0, mt: 1 }}
           action={(
-            <Button size="small" color="inherit" disabled={word.isPending} onClick={() => say({ ...needsWhole, makesWhole: true }, 'add')}>
+            <AnswerButton size="small" color="inherit" busy={word.busy} onClick={() => say({ ...needsWhole.word, makesWhole: true }, 'add')}>
               Add all the same
-            </Button>
+            </AnswerButton>
           )}
         >
-          {(word.error as Error | null)?.message}
+          {needsWhole.why}
         </Alert>
       )}
-      {!needsWhole && <PartFailure error={word.error} />}
+      {!needsWhole && <AnswerRefusal reason={word.refusal} />}
       <Snackbar
         open={said !== null}
         autoHideDuration={8000}
@@ -267,9 +273,9 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
         action={(
           <>
             {said?.undo && (
-              <Button size="small" color="inherit" disabled={word.isPending} onClick={() => said.undo && say(said.undo, said.undo.act)}>
+              <AnswerButton size="small" color="inherit" busy={word.busy} onClick={() => said.undo && say(said.undo, said.undo.act)}>
                 Undo
-              </Button>
+              </AnswerButton>
             )}
             <IconButton size="small" color="inherit" aria-label="Close" onClick={() => setSaid(null)}>
               <CloseIcon fontSize="small" />

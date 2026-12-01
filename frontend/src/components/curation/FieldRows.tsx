@@ -18,7 +18,8 @@
 
 import { useState, type ReactNode } from 'react';
 import { alpha, type Theme } from '@mui/material/styles';
-import { Box, Button, Link, Stack, Tooltip, Typography } from '@mui/material';
+import { Box, Link, Stack, Tooltip, Typography } from '@mui/material';
+import { AnswerButton } from '../shared/AnswerButton';
 import type { ProposedField } from '../../api/reviewQueue';
 import { safeHref } from '../../utils/safeHref';
 import { FactValue, isTextChange, Term } from './FactTable';
@@ -246,13 +247,13 @@ export function FieldRows({ fields, place, placeId, busy, onKeep, onTake }: {
                     {/* Current first, and neither coloured (#2650): a wrong proposal reaches
                         the card as often as a right one, and the tint already marks the change. */}
                     <Tooltip title={KEEP_SETTLES} enterDelay={400} describeChild>
-                      <Button size="small" variant="outlined" color="inherit" disabled={busy} onClick={() => onKeep(field.field)}>
+                      <AnswerButton size="small" variant="outlined" color="inherit" busy={busy} onClick={() => onKeep(field.field)}>
                         {words.keep}
-                      </Button>
+                      </AnswerButton>
                     </Tooltip>
-                    <Button size="small" variant="outlined" color="inherit" disabled={busy} onClick={() => onTake(field.field)}>
+                    <AnswerButton size="small" variant="outlined" color="inherit" busy={busy} onClick={() => onTake(field.field)}>
                       {words.take}
-                    </Button>
+                    </AnswerButton>
                   </Stack>
                 </Box>
               </Box>

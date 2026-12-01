@@ -29,6 +29,7 @@ vi.mock('../shared/PointPreviewDialog', () => ({
 }));
 
 import { chooseSourceViews, suggestSourceViews } from '../../api/curation';
+import { AnswerBenchContext, type AnswerRow, type AnswerStage } from '../../hooks/useReviewAnswer';
 import { SourcesCard } from './SourcesCard';
 
 const mockedChoose = chooseSourceViews as unknown as ReturnType<typeof vi.fn>;
@@ -270,7 +271,7 @@ describe('a place two sources describe differently', () => {
       { field: 'name', membershipId: 3045 },
       { field: 'location', membershipId: 3045 },
     ]));
-    await waitFor(() => expect(onDone).toHaveBeenCalledWith('Rila Monastery: now shows name, where it is from the source you chose', 450));
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith('Rila Monastery: now shows name, where it is from the source you chose'));
     expect(screen.queryByTestId('the-map-dialog')).toBeNull();
   });
 
@@ -305,7 +306,7 @@ describe('a place two sources describe differently', () => {
       { field: 'name', membershipId: 3045 }, { field: 'imageUrl', membershipId: 379 },
     ]));
     await waitFor(() => expect(onDone).toHaveBeenCalledWith(
-      'Rila Monastery: now shows name from the source you chose', 450,
+      'Rila Monastery: now shows name from the source you chose',
     ));
   });
 
@@ -332,5 +333,53 @@ describe('a place two sources describe differently', () => {
     fireEvent.click(radio('Wikipedia article: Public art'));
     fireEvent.click(screen.getByRole('button', { name: 'Save my choices' }));
     await waitFor(() => expect(mockedChoose).toHaveBeenCalledWith(382, [{ field: 'wikipediaUrl', membershipId: 542 }]));
+  });
+});
+
+describe('an answer on the sources card (#2718)', () => {
+  beforeEach(() => {
+    mockedChoose.mockReset();
+    mockedSuggest.mockReset();
+    mockedSuggest.mockResolvedValue({ configured: false, suggestions: [] });
+  });
+
+  it('works on the button pressed at once, and holds the other answer until it lands', async () => {
+    let land: (value: unknown) => void = () => {};
+    mockedChoose.mockReturnValue(new Promise(resolve => { land = resolve; }));
+    renderCard();
+    fireEvent.click(screen.getByRole('radio', { name: 'Name: Places of worship' }));
+    const save = screen.getByRole('button', { name: 'Save my choices' });
+    fireEvent.click(save);
+    expect(save.getAttribute('aria-busy')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Keep what readers see' })).toBeDisabled();
+    land({ changed: ['name'] });
+    await waitFor(() => expect(save.getAttribute('aria-busy')).toBeNull());
+  });
+
+  it('says on the card why an answer was not saved, and tells nothing as done', async () => {
+    mockedChoose.mockRejectedValue(new Error('Another curator answered this place a moment ago.'));
+    const onDone = renderCard();
+    fireEvent.click(screen.getByRole('button', { name: 'Keep what readers see' }));
+    expect((await screen.findByRole('alert')).textContent)
+      .toBe('Not saved. Another curator answered this place a moment ago.');
+    expect(onDone).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Keep what readers see' })).toBeEnabled();
+  });
+
+  it('steps the card aside on the review page under the answer given', async () => {
+    mockedChoose.mockResolvedValue({ changed: [] });
+    const stepAside = vi.fn((row: AnswerRow, said: string) => ({ id: 1, row, said, saved: false, savedMark: null }));
+    const stage: AnswerStage = {
+      stepAside, saved: vi.fn(), refused: vi.fn(), refusalFor: () => null, clearRefusal: vi.fn(),
+    };
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <AnswerBenchContext.Provider value={{ row: { key: 'sources:450', id: 450, name: 'Rila Monastery' }, stage }}>
+          <SourcesCard item={RILA} onDone={vi.fn()} />
+        </AnswerBenchContext.Provider>
+      </QueryClientProvider>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Keep what readers see' }));
+    await waitFor(() => expect(stepAside).toHaveBeenCalledWith(expect.objectContaining({ id: 450 }), 'Kept what readers see'));
   });
 });

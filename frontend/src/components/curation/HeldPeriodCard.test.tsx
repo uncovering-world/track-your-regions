@@ -109,3 +109,47 @@ describe('a gap in a place\'s standing', () => {
     await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(302, expect.objectContaining({ answer: 'no', reasonCode: 'place-history' })));
   });
 });
+
+describe('an answer on a card of two questions (#2718)', () => {
+  // The Kakhovka Dam asked twice: its end, and a gap a second source reads in its standing.
+  const GAP = { ...ODEON, id: 301, name: 'Kakhovka Dam' } as ReviewQueueItem;
+  const onDone = vi.fn();
+
+  function showBoth() {
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <HeldPeriodCard items={[KAKHOVKA, GAP]} onDone={onDone} />
+      </QueryClientProvider>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'No, it stands' }));
+    fireEvent.mouseDown(screen.getAllByRole('combobox', { name: 'How do you know?' })[0]);
+    fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: /Rebuilt since/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, its ruin stood' }));
+    fireEvent.mouseDown(screen.getAllByRole('combobox', { name: 'How do you know?' })[1]);
+    fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: /history says so/ }));
+  }
+
+  beforeEach(() => onDone.mockReset());
+
+  it('works on the button pressed at once, and holds the other question until it lands', async () => {
+    let land: (value: Awaited<ReturnType<typeof answerHeldPeriod>>) => void = () => {};
+    mockedAnswer.mockReturnValue(new Promise(resolve => { land = resolve; }));
+    showBoth();
+    const stands = screen.getByRole('button', { name: 'Save: it stands' });
+    expect(screen.getByRole('button', { name: 'Save: its ruin stood' })).toBeEnabled();
+    fireEvent.click(stands);
+    expect(stands.getAttribute('aria-busy')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Save: its ruin stood' })).toBeDisabled();
+    land({} as Awaited<ReturnType<typeof answerHeldPeriod>>);
+    await waitFor(() => expect(stands.getAttribute('aria-busy')).toBeNull());
+  });
+
+  it('says why an answer was not saved on the question that sent it, and tells nothing as done', async () => {
+    mockedAnswer.mockRejectedValue(new Error('A curator answered this list a moment ago.'));
+    showBoth();
+    fireEvent.click(screen.getByRole('button', { name: 'Save: it stands' }));
+    expect((await screen.findByRole('alert')).textContent).toBe('Not saved. A curator answered this list a moment ago.');
+    expect(screen.getAllByRole('alert')).toHaveLength(1);
+    expect(onDone).not.toHaveBeenCalled();
+  });
+});

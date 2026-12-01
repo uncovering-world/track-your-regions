@@ -24,6 +24,7 @@ import {
   type ButtonProps,
 } from '@mui/material';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+import { AnswerSpinner, usePressedAnswer } from './AnswerButton';
 import { CURATION_REASON_WORDS, type CurationReasonCode } from '@tyr/shared/curationLog';
 
 /** What "Other…" asks for, and the most a note holds, as every act's `note` takes it. */
@@ -126,7 +127,7 @@ export function useReasonList<C extends CurationReasonCode>({
 }
 
 export function ReasonMenu<C extends CurationReasonCode>({
-  label, reasons, onChoose, disabled = false, color = 'inherit', variant = 'outlined', size, heading, words,
+  label, reasons, onChoose, disabled = false, busy = false, color = 'inherit', variant = 'outlined', size, heading, words,
 }: {
   /** The act, as the button names it; the chevron is drawn beside it. */
   label: string;
@@ -135,6 +136,11 @@ export function ReasonMenu<C extends CurationReasonCode>({
   /** The act, taken with the reason picked, and with the curator's words where "Other…" was picked. */
   onChoose: (reasonCode: C | 'other', note?: string) => void;
   disabled?: boolean;
+  /**
+   * The surface's answer is in flight (#2718): the menu whose pick sent it shows a spinner
+   * beside its label, and the others are disabled.
+   */
+  busy?: boolean;
   color?: ButtonProps['color'];
   variant?: ButtonProps['variant'];
   size?: ButtonProps['size'];
@@ -147,18 +153,24 @@ export function ReasonMenu<C extends CurationReasonCode>({
    */
   words?: Partial<Record<C, string>>;
 }) {
-  const list = useReasonList({ reasons, heading, words, title: label, confirm: label, confirmColor: color, onPick: onChoose });
+  const pressed = usePressedAnswer(busy);
+  const list = useReasonList({
+    reasons, heading, words, title: label, confirm: label, confirmColor: color,
+    onPick: (...picked) => { pressed.mark(); onChoose(...picked); },
+  });
   return (
     <>
       <Button
         variant={variant}
         color={color}
         size={size}
-        disabled={disabled}
+        disabled={disabled || pressed.disabled}
+        aria-busy={pressed.working || undefined}
+        startIcon={pressed.working ? <AnswerSpinner /> : undefined}
         endIcon={<ArrowDropDownIcon />}
         aria-haspopup="menu"
         aria-expanded={list.expanded}
-        onClick={(event) => list.open(event.currentTarget)}
+        onClick={(event) => { if (!pressed.working) list.open(event.currentTarget); }}
       >
         {label}
       </Button>

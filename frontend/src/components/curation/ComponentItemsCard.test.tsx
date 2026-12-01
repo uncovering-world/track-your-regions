@@ -17,6 +17,7 @@ vi.mock('../../hooks/useAuth', () => ({ useAuth: () => auth }));
 
 import { answerComponentItems, suggestComponentItems } from '../../api/curation';
 import { findComponentItems } from '../../api/admin';
+import { AnswerBenchContext, type AnswerRow, type AnswerStage } from '../../hooks/useReviewAnswer';
 import { ComponentItemsCard } from './ComponentItemsCard';
 
 const mockedAnswer = answerComponentItems as unknown as ReturnType<typeof vi.fn>;
@@ -150,7 +151,7 @@ describe("a site's candidate component items", () => {
 
     await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(9850, [{ proposalId: 31, answer: 'accepted' }]));
     await waitFor(() => expect(onDone).toHaveBeenCalledWith(
-      'Frontiers of the Roman Empire – Dacia: 1 item confirmed (1 with a picture)', 9850,
+      'Frontiers of the Roman Empire – Dacia: 1 item confirmed (1 with a picture)',
     ));
   });
 
@@ -175,8 +176,57 @@ describe("a site's candidate component items", () => {
       { proposalId: 32, answer: 'accepted' }, { proposalId: 33, answer: 'refused' },
     ]));
     await waitFor(() => expect(onDone).toHaveBeenCalledWith(
-      'Frontiers of the Roman Empire – Dacia: 1 item confirmed, 1 candidate turned down', 9850,
+      'Frontiers of the Roman Empire – Dacia: 1 item confirmed, 1 candidate turned down',
     ));
+  });
+
+  it('works on the save pressed at once, and holds the one-button confirmations until it lands (#2718)', async () => {
+    let land: (value: unknown) => void = () => {};
+    mockedAnswer.mockReturnValue(new Promise(resolve => { land = resolve; }));
+    renderCard();
+    fireEvent.click(screen.getByRole('button', { name: 'Same place: Castrul Buciumi' }));
+    const save = screen.getByRole('button', { name: 'Save 1 answer' });
+    fireEvent.click(save);
+    expect(save.getAttribute('aria-busy')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Confirm the exact match' })).toBeDisabled();
+    land({ experienceId: 9850, accepted: 1, refused: 0, pictured: 0 });
+    await waitFor(() => expect(save.getAttribute('aria-busy')).toBeNull());
+  });
+
+  it('says on the card why the answers were not saved, and tells nothing as done (#2718)', async () => {
+    mockedAnswer.mockRejectedValue(new Error('This candidate was answered already.'));
+    const onDone = renderCard();
+    fireEvent.click(screen.getByRole('button', { name: 'Same place: Castrul Buciumi' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save 1 answer' }));
+    expect((await screen.findByRole('alert')).textContent).toBe('Not saved. This candidate was answered already.');
+    expect(onDone).not.toHaveBeenCalled();
+  });
+
+  it('steps the card aside on the review page only once every candidate is answered (#2718)', async () => {
+    mockedAnswer.mockResolvedValue({ experienceId: 9850, accepted: 0, refused: 5, pictured: 0 });
+    const stepAside = vi.fn((row: AnswerRow, said: string) => ({ id: 1, row, said, saved: false, savedMark: null }));
+    const stage: AnswerStage = {
+      stepAside, saved: vi.fn(), refused: vi.fn(), refusalFor: () => null, clearRefusal: vi.fn(),
+    };
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <AnswerBenchContext.Provider value={{ row: { key: 'component-items:9850', id: 9850, name: DACIA.name }, stage }}>
+          <ComponentItemsCard item={DACIA} onDone={vi.fn()} />
+        </AnswerBenchContext.Provider>
+      </QueryClientProvider>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Not it: Castrul Buciumi' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save 1 answer' }));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledTimes(1));
+    expect(stepAside).not.toHaveBeenCalled();
+
+    // The card stays standing, its button working until the queue is read again.
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Save 1 answer' })).not.toHaveAttribute('aria-busy'));
+    for (const button of screen.getAllByRole('button', { name: /^Not it: / })) {
+      if (button.getAttribute('aria-pressed') !== 'true') fireEvent.click(button);
+    }
+    fireEvent.click(screen.getByRole('button', { name: 'Save 5 answers' }));
+    await waitFor(() => expect(stepAside).toHaveBeenCalledWith(expect.objectContaining({ id: 9850 }), 'Saved'));
   });
 });
 
@@ -195,6 +245,19 @@ describe("searching one site's components again (#1429)", () => {
     await waitFor(() => expect(findComponentItems).toHaveBeenCalledWith(1, 9850));
     expect(await screen.findByText(/Searching this site's components/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Search this site again' })).toBeDisabled();
+  });
+
+  it('says why the search did not start, and lets it be asked again', async () => {
+    auth.isAdmin = true;
+    vi.mocked(findComponentItems).mockRejectedValue(new Error('A pass of this source is already running.'));
+    renderCard();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Search this site again' }));
+
+    expect(await screen.findByText('A pass of this source is already running.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Search this site again' })).toBeEnabled();
+    // A search is not an answer: the card's own answers are not held by it.
+    expect(screen.queryByText(/Not saved/)).toBeNull();
   });
 
   it('offers it to no one the whole pass is not offered to', () => {

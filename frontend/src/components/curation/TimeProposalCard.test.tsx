@@ -141,7 +141,7 @@ describe('a proposed closure', () => {
     await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(14539, {
       proposalId: 31, answer: 'yes', reasonCode: 'own-website', why: 'renovation', until: { year: 2027, month: null, day: null },
     }));
-    await waitFor(() => expect(onDone).toHaveBeenCalledWith(undefined, 14539));
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith(undefined));
   });
 
   it('sends a closure with no end known as null, from the box that says so', async () => {
@@ -219,6 +219,31 @@ describe('a proposed closure', () => {
     pick('How do you know?', /News or a notice/);
     fireEvent.click(save(/^Save: closed until (2 Dec 2028|Dec 2, 2028)$/));
     await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(9001, { proposalId: 32, answer: 'yes', reasonCode: 'official-notice' }));
+  });
+
+  it('works on the button pressed at once, and holds "Not sure" until it lands (#2718)', async () => {
+    let land: (value: unknown) => void = () => {};
+    mockedAnswer.mockReturnValue(new Promise(resolve => { land = resolve; }));
+    show([PERGAMON], vi.fn());
+    fireEvent.click(screen.getByRole('button', { name: 'No, it is open' }));
+    pick('How do you know?', 'Their website');
+    const open = save('Save: open');
+    fireEvent.click(open);
+    expect(open.getAttribute('aria-busy')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Not sure' })).toBeDisabled();
+    land({ experienceId: 14539, proposalId: 31 });
+    await waitFor(() => expect(open.getAttribute('aria-busy')).toBeNull());
+  });
+
+  it('says on the card why an answer was not saved, and tells nothing as done (#2718)', async () => {
+    mockedAnswer.mockRejectedValue(new Error('This proposal was answered already.'));
+    const onDone = show([PERGAMON]);
+    fireEvent.click(screen.getByRole('button', { name: 'No, it is open' }));
+    pick('How do you know?', 'Their website');
+    fireEvent.click(save('Save: open'));
+    expect((await screen.findByRole('alert')).textContent).toBe('Not saved. This proposal was answered already.');
+    expect(onDone).not.toHaveBeenCalled();
+    expect(save('Save: open')).toBeEnabled();
   });
 });
 

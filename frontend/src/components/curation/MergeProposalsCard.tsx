@@ -17,22 +17,25 @@
 
 import { useState } from 'react';
 import { Box, Button, Card, CardContent, Chip, Link, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import {
   answerMergeProposals, suggestMergeProposals, type AnswerMergeProposalsBody, type MergeProposalsAnswered,
   type MergeProposalSuggestions,
 } from '../../api/curation';
 import { queryKeys } from '../../api/queryKeys';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
+import { useReviewAnswer } from '../../hooks/useReviewAnswer';
 import { distanceLabel } from '../../utils/moveDescription';
 import { plural } from '../../utils/plural';
 import { wikidataItemUrl } from '../../utils/wikidataLinks';
+import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { DenseThumbnail } from '../shared/DenseThumbnail';
 import { PointPreviewDialog } from '../shared/PointPreviewDialog';
 import type { MapPin } from '../shared/PointPreviewPins';
 import { JEV_SURE } from './ComponentItemsCard';
-import { ItemHeader, messageFor, partOfLead } from './queueCard';
+import { ItemHeader, partOfLead } from './queueCard';
 import { CuratePlaceButton } from './CuratePlaceButton';
+import { SAID } from './selection/answerWords';
 
 type Pair = NonNullable<ReviewQueueItem['merge_pairs']>[number];
 type Answer = AnswerMergeProposalsBody['answers'][number]['answer'];
@@ -318,7 +321,7 @@ function outcomeOf(name: string, result: MergeProposalsAnswered): string {
 
 export function MergeProposalsCard({ item, onDone }: {
   item: ReviewQueueItem;
-  onDone: (message?: string, experienceId?: number) => void;
+  onDone: (message?: string) => void;
 }) {
   const pairs = item.merge_pairs ?? [];
   const [answers, setAnswers] = useState<Record<number, PairAnswer>>({});
@@ -357,9 +360,13 @@ export function MergeProposalsCard({ item, onDone }: {
   });
   const sureLeft = sure.filter(pair => answers[pair.proposalId]?.answer !== 'one').length;
 
-  const save = useMutation({
-    mutationFn: () => answerMergeProposals(item.id, answered),
-    onSettled: (data, error) => onDone(error ? messageFor(item, error) : outcomeOf(item.name, data!), item.id),
+  // The card's question is settled once every pair has an answer; a save of fewer
+  // leaves the card standing on the pairs still open.
+  const answer = useReviewAnswer({ placeId: item.id, onDone });
+  const save = () => answer.press({
+    send: () => answerMergeProposals(item.id, answered),
+    said: answered.length === pairs.length ? SAID.saved : undefined,
+    outcome: data => outcomeOf(item.name, data),
   });
 
   const set = (proposalId: number, answer: PairAnswer | undefined) => setAnswers(previous => {
@@ -396,17 +403,19 @@ export function MergeProposalsCard({ item, onDone }: {
           ))}
         </Stack>
 
+        <AnswerRefusal reason={answer.refusal} />
         <Stack direction="row" spacing={1.5} sx={{ mt: 2 }} flexWrap="wrap" alignItems="center">
-          <Button variant="contained" disabled={answered.length === 0 || save.isPending} onClick={() => save.mutate()}>
+          <AnswerButton variant="contained" busy={answer.busy} disabled={answered.length === 0} onClick={save}>
             {answered.length === 0 ? 'Save answers' : `Save ${plural(answered.length, 'answer')}`}
-          </Button>
+          </AnswerButton>
+          {/* These two only pick: nothing is sent until the save. */}
           {exact.length > 0 && (
-            <Button variant="outlined" disabled={exactLeft === 0 || save.isPending} onClick={confirmOne(exact)}>
+            <Button variant="outlined" disabled={exactLeft === 0 || answer.busy} onClick={confirmOne(exact)}>
               One place for {exact.length === 1 ? 'the exact pair' : `all ${exact.length} exact pairs`}
             </Button>
           )}
           {sure.length > 0 && (
-            <Button variant="outlined" disabled={sureLeft === 0 || save.isPending} onClick={confirmOne(sure)}>
+            <Button variant="outlined" disabled={sureLeft === 0 || answer.busy} onClick={confirmOne(sure)}>
               One place for {sure.length === 1 ? 'the pair' : `the ${sure.length} pairs`} Jev is sure of
             </Button>
           )}

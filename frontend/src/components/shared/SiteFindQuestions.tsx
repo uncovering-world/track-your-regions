@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState, type ReactNode } from 'react';
 import { Box, Button, TextField, Typography } from '@mui/material';
 import {
@@ -10,6 +10,9 @@ import { queryKeys } from '../../api/queryKeys';
 import { distanceLabel } from '../../utils/moveDescription';
 import { madeWords } from './periodWords';
 import { invalidateFindSiteLink } from '../../utils/queryInvalidation';
+import { useReviewAnswer } from '../../hooks/useReviewAnswer';
+import { SAID } from '../curation/selection/answerWords';
+import { AnswerButton, AnswerRefusal } from './AnswerButton';
 import { PictureWithCredit } from './PictureWithCredit';
 
 
@@ -38,7 +41,7 @@ export function SiteFindQuestions({ siteId, onAnswered }: {
   siteId: number;
   /**
    * Told of each answer saved, by the review page's card (#2304), which says
-   * it in the page's notice and reads the queue again.
+   * it in the page's notice.
    */
   onAnswered?: (find: string, answer: FindSiteAnswer) => void;
 }) {
@@ -47,20 +50,25 @@ export function SiteFindQuestions({ siteId, onAnswered }: {
     queryKey: queryKeys.experience.findSiteLinks(siteId),
     queryFn: () => fetchFindSiteLinks(siteId),
   });
-  const answer = useMutation({
-    mutationFn: ({ link, value }: { link: FindSiteCandidate; value: FindSiteAnswer }) =>
-      answerFindSiteLink(siteId, link.treasure_id, value),
-    onSuccess: (_result, { link, value }) => {
+  const links = data?.links ?? [];
+  const proposed = links.filter((link) => link.state === 'proposed');
+  const confirmed = links.filter((link) => link.state === 'confirmed');
+
+  // On the review page's card (`onAnswered`) the card stays until the queue is read again,
+  // unless the answer is to its last proposal, which settles it (#2718). In the place's dialog,
+  // which may be opened from that card, nothing waits on the queue and nothing steps aside.
+  const onBench = onAnswered !== undefined;
+  const answer = useReviewAnswer({ placeId: siteId, scope: 'finds', waitsForQueue: onBench });
+  const send = (link: FindSiteCandidate, value: FindSiteAnswer) => answer.press({
+    send: () => answerFindSiteLink(siteId, link.treasure_id, value),
+    said: onBench && proposed.length === 1 && proposed[0].treasure_id === link.treasure_id ? SAID.saved : undefined,
+    onSaved: () => {
       invalidateFindSiteLink(queryClient, siteId, link.shown_at.map((venue) => venue.id));
       onAnswered?.(link.name, value);
     },
   });
 
-  const links = data?.links ?? [];
-  const proposed = links.filter((link) => link.state === 'proposed');
-  const confirmed = links.filter((link) => link.state === 'confirmed');
-
-  const busy = answer.isPending;
+  const busy = answer.busy;
   return (
     <Box sx={{ mt: 2 }}>
       <Typography variant="subtitle2" sx={{ mb: 0.5 }}>Finds from this place</Typography>
@@ -78,14 +86,14 @@ export function SiteFindQuestions({ siteId, onAnswered }: {
                 </Typography>
               )}
               <Box sx={{ display: 'flex', gap: 1, mt: 0.5 }}>
-                <Button size="small" variant="outlined" disabled={busy} aria-label={`Comes from here: ${link.name}`}
-                  onClick={() => answer.mutate({ link, value: 'confirmed' })}>
+                <AnswerButton size="small" variant="outlined" busy={busy} aria-label={`Comes from here: ${link.name}`}
+                  onClick={() => send(link, 'confirmed')}>
                   Comes from here
-                </Button>
-                <Button size="small" color="inherit" disabled={busy} aria-label={`Not from here: ${link.name}`}
-                  onClick={() => answer.mutate({ link, value: 'refused' })}>
+                </AnswerButton>
+                <AnswerButton size="small" color="inherit" busy={busy} aria-label={`Not from here: ${link.name}`}
+                  onClick={() => send(link, 'refused')}>
                   Not from here
-                </Button>
+                </AnswerButton>
               </Box>
             </FindRow>
           ))}
@@ -95,20 +103,16 @@ export function SiteFindQuestions({ siteId, onAnswered }: {
         <QuestionGroup title={`Linked as from here (${confirmed.length})`}>
           {confirmed.map((link) => (
             <FindRow key={link.treasure_id} find={link}>
-              <Button size="small" color="inherit" disabled={busy} sx={{ mt: 0.5 }} aria-label={`Unlink: ${link.name}`}
-                onClick={() => answer.mutate({ link, value: 'refused' })}>
+              <AnswerButton size="small" color="inherit" busy={busy} sx={{ mt: 0.5 }} aria-label={`Unlink: ${link.name}`}
+                onClick={() => send(link, 'refused')}>
                 Unlink
-              </Button>
+              </AnswerButton>
             </FindRow>
           ))}
         </QuestionGroup>
       )}
-      <LinkByHand siteId={siteId} busy={busy} onLink={(link) => answer.mutate({ link, value: 'confirmed' })} />
-      {answer.isError && (
-        <Typography variant="caption" color="error" display="block">
-          The answer was not saved. Try again.
-        </Typography>
-      )}
+      <LinkByHand siteId={siteId} busy={busy} onLink={(link) => send(link, 'confirmed')} />
+      <AnswerRefusal reason={answer.refusal} />
     </Box>
   );
 }
@@ -177,10 +181,10 @@ function LinkByHand({ siteId, busy, onLink }: {
         <QuestionGroup title="Found">
           {candidates.map((find) => (
             <FindRow key={find.treasure_id} find={find}>
-              <Button size="small" variant="outlined" disabled={busy} sx={{ mt: 0.5 }} aria-label={`Comes from here: ${find.name}`}
+              <AnswerButton size="small" variant="outlined" busy={busy} sx={{ mt: 0.5 }} aria-label={`Comes from here: ${find.name}`}
                 onClick={() => { onLink(find); setWords(''); }}>
                 Comes from here
-              </Button>
+              </AnswerButton>
             </FindRow>
           ))}
         </QuestionGroup>

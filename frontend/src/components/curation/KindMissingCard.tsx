@@ -12,18 +12,20 @@
 
 import { useState } from 'react';
 import {
-  Typography, Card, CardContent, Button, Stack, TextField,
+  Typography, Card, CardContent, Stack, TextField,
 } from '@mui/material';
-import { useMutation } from '@tanstack/react-query';
 import { setExperienceState } from '../../api/curation';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import type { SourceMembership } from '@tyr/shared/lifecycle';
 import { formatDateTime } from '../../utils/dateFormat';
-import { ItemHeader, messageFor } from './queueCard';
+import { ItemHeader } from './queueCard';
 import { CrowdingWayIn } from './crowding/CrowdingWayIn';
 import { HeritageMissingAnswer } from './HeritageMissing';
+import { useReviewAnswer } from '../../hooks/useReviewAnswer';
+import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
+import { SAID } from './selection/answerWords';
 
-type OnDone = (message?: string, experienceId?: number) => void;
+type OnDone = (message?: string) => void;
 
 export function KindMissingCard({ items, onDone }: { items: ReviewQueueItem[]; onDone: OnDone }) {
   return (
@@ -32,7 +34,7 @@ export function KindMissingCard({ items, onDone }: { items: ReviewQueueItem[]; o
         <ItemHeader item={items[0]} kinds={items.length > 1 ? items : undefined} />
         <Stack spacing={2}>
           {items.map(item => (
-            <KindSection key={`${item.id}:${item.membership_id ?? ''}`} item={item} onDone={onDone} />
+            <KindSection key={`${item.id}:${item.membership_id ?? ''}`} item={item} settles={items.length === 1} onDone={onDone} />
           ))}
         </Stack>
       </CardContent>
@@ -40,25 +42,28 @@ export function KindMissingCard({ items, onDone }: { items: ReviewQueueItem[]; o
   );
 }
 
-function KindSection({ item, onDone }: { item: ReviewQueueItem; onDone: OnDone }) {
+/** One kind's question. On a card of several kinds an answer leaves the others asked, so the card stays (`settles` false). */
+function KindSection({ item, settles, onDone }: { item: ReviewQueueItem; settles: boolean; onDone: OnDone }) {
   // A World Heritage Site asks whether the List removed it, and on which day (#2648).
   if (item.list_kept_outside === true) {
     return (
       <Stack sx={{ border: 1, borderColor: 'divider', borderRadius: 1, p: 2 }}>
-        <HeritageMissingAnswer item={item} onDone={onDone} membershipId={item.membership_id ?? undefined} />
+        <HeritageMissingAnswer item={item} onDone={onDone} membershipId={item.membership_id ?? undefined} settles={settles} />
         <CrowdingWayIn item={item} />
       </Stack>
     );
   }
-  return <ListedKindSection item={item} onDone={onDone} />;
+  return <ListedKindSection item={item} settles={settles} onDone={onDone} />;
 }
 
-function ListedKindSection({ item, onDone }: { item: ReviewQueueItem; onDone: OnDone }) {
+function ListedKindSection({ item, settles, onDone }: { item: ReviewQueueItem; settles: boolean; onDone: OnDone }) {
   const [note, setNote] = useState('');
   const kind = item.kind_name;
   const seen = item.seen_in ?? [];
-  const decide = useMutation({
-    mutationFn: (membership: SourceMembership) => setExperienceState(item.id, {
+  const answer = useReviewAnswer({ placeId: item.id, onDone, scope: `kind:${item.membership_id ?? ''}` });
+  const decide = (membership: SourceMembership, said: string) => answer.press({
+    said: settles ? said : undefined,
+    send: () => setExperienceState(item.id, {
       membership,
       note: note || undefined,
       membershipId: item.membership_id ?? undefined,
@@ -67,7 +72,6 @@ function ListedKindSection({ item, onDone }: { item: ReviewQueueItem; onDone: On
       // would take out a place its source lists again.
       expected: { membership: item.source_membership, flagged: item.missing_since != null },
     }),
-    onSettled: (_data, error) => onDone(error ? messageFor(item, error) : undefined, item.id),
   });
 
   return (
@@ -88,13 +92,14 @@ function ListedKindSection({ item, onDone }: { item: ReviewQueueItem; onDone: On
         onChange={(e) => setNote(e.target.value)}
         sx={{ mb: 2 }}
       />
+      <AnswerRefusal reason={answer.refusal} />
       <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-        <Button variant="outlined" disabled={decide.isPending} onClick={() => decide.mutate('former')}>
+        <AnswerButton variant="outlined" busy={answer.busy} onClick={() => decide('former', SAID.takenOut)}>
           No longer {kind} — take it out of that list
-        </Button>
-        <Button variant="text" disabled={decide.isPending} onClick={() => decide.mutate('present')}>
+        </AnswerButton>
+        <AnswerButton variant="text" busy={answer.busy} onClick={() => decide('present', SAID.stillListed)}>
           False alarm — it stays under {kind}
-        </Button>
+        </AnswerButton>
       </Stack>
       <CrowdingWayIn item={item} />
     </Stack>

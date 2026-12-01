@@ -15,17 +15,19 @@
  */
 
 import { Fragment, useState } from 'react';
-import { Button, Card, CardContent, Stack, TextField, Typography } from '@mui/material';
-import { useMutation } from '@tanstack/react-query';
+import { Card, CardContent, Stack, TextField, Typography } from '@mui/material';
 import { answerVisitQuestion, type VisitQuestionAnswered } from '../../api/curation';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { formatDateTime } from '../../utils/dateFormat';
-import { ItemHeader, messageFor } from './queueCard';
+import { ItemHeader } from './queueCard';
 import { readingWords } from './VisitReadingLine';
 import { CrowdingWayIn } from './crowding/CrowdingWayIn';
 import { GuideArticlesButton } from '../shared/GuideArticlesButton';
+import { useReviewAnswer } from '../../hooks/useReviewAnswer';
+import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
+import { SAID } from './selection/answerWords';
 
-type OnDone = (message?: string, experienceId?: number) => void;
+type OnDone = (message?: string) => void;
 type VisitQuestion = NonNullable<ReviewQueueItem['visit_question']>;
 type Witness = VisitQuestion['witnesses'][number];
 
@@ -89,6 +91,7 @@ export function VisitQuestionCard({ items, onDone }: { items: ReviewQueueItem[];
               membershipId={item.membership_id}
               question={item.visit_question}
               heading={several ? item.kind_name : undefined}
+              settles={!several}
               onDone={onDone}
             />
           ))}
@@ -98,20 +101,22 @@ export function VisitQuestionCard({ items, onDone }: { items: ReviewQueueItem[];
   );
 }
 
-function VisitSection({ item, membershipId, question, heading, onDone }: {
+/** One kind's question. On a card of several kinds an answer leaves the others asked, so the card stays (`settles` false). */
+function VisitSection({ item, membershipId, question, heading, settles, onDone }: {
   item: ReviewQueueItem;
   membershipId: number;
   question: VisitQuestion;
   heading?: string;
+  settles: boolean;
   onDone: OnDone;
 }) {
   const [note, setNote] = useState('');
   const witnesses = witnessLines(question.witnesses);
-  const answer = useMutation({
-    mutationFn: (decision: 'keep' | 'refuse') => answerVisitQuestion(item.id, {
-      decision, membershipId, note: note || undefined,
-    }),
-    onSettled: (data, error) => onDone(error || !data ? messageFor(item, error) : outcomeFor(item, data), item.id),
+  const answer = useReviewAnswer({ placeId: item.id, onDone, scope: `kind:${membershipId}` });
+  const decide = (decision: 'keep' | 'refuse', said: string) => answer.press({
+    said: settles ? said : undefined,
+    send: () => answerVisitQuestion(item.id, { decision, membershipId, note: note || undefined }),
+    outcome: data => outcomeFor(item, data),
   });
 
   return (
@@ -147,13 +152,14 @@ function VisitSection({ item, membershipId, question, heading, onDone }: {
         onChange={(e) => setNote(e.target.value)}
         sx={{ my: 2 }}
       />
+      <AnswerRefusal reason={answer.refusal} />
       <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-        <Button variant="contained" color="warning" disabled={answer.isPending} onClick={() => answer.mutate('refuse')}>
+        <AnswerButton variant="contained" color="warning" busy={answer.busy} onClick={() => decide('refuse', SAID.refused)}>
           Refuse from {item.kind_name}
-        </Button>
-        <Button variant="outlined" disabled={answer.isPending} onClick={() => answer.mutate('keep')}>
+        </AnswerButton>
+        <AnswerButton variant="outlined" busy={answer.busy} onClick={() => decide('keep', SAID.kept)}>
           Keep it
-        </Button>
+        </AnswerButton>
       </Stack>
       <CrowdingWayIn item={item} />
     </Stack>
