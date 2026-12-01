@@ -31,6 +31,8 @@ describe('readPreviousPlacements', () => {
     // counted, it could never be withdrawn again and would drag the coverage
     // ratio down on every later run for works nobody sees.
     expect(sql).toContain('et.missing_since IS NULL');
+    // Nor is a link of a work that left on a known day (#2622): the Concert is no Gardner placement to see again.
+    expect(sql).toContain('et.here_today');
     // This source's places are the ones it has a membership on, and a venue is
     // named by the id the source knows it by (ADR-0084).
     expect(sql).toContain('sm.source_id = $1');

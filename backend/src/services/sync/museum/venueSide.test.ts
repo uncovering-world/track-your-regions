@@ -75,7 +75,11 @@ describe('readVenueSide, what English Wikipedia files in a venue\'s collection (
     // A pool work Wikidata places nowhere is placed by the shelf too, and marked.
     expect(collection.pool.get('Q900957')?.placedBy).toBe('shelf');
     expect(collection.afterFolds.Q900957).toEqual([LOUVRE]);
-    expect(collection.statements.get('Q900957')?.[0]?.via).toBe('wikipedia');
+    // Wikidata's ended statement stays beside the shelf's, for when the work was at Pitti (#2622).
+    expect(collection.statements.get('Q900957')).toEqual([
+      expect.objectContaining({ venue: PITTI, property: 'P276', ended: true }),
+      { work: 'Q900957', venue: LOUVRE, property: 'P276', rank: 'normal', via: 'wikipedia' },
+    ]);
     // A pool work the kind calls a place is not placed by the shelf either.
     expect(collection.pool.get('Q900959')?.placedBy).toBeUndefined();
     expect(collection.afterFolds.Q900959 ?? []).toEqual([]);

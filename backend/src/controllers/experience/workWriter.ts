@@ -37,7 +37,7 @@
 
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
-import { offeredLinkSql } from '../../db/readerPredicates.js';
+import { placedLinkSql } from '../../db/readerPredicates.js';
 import { MADE_COLUMNS, madeJsonSql, madeParams } from '../../db/workColumns.js';
 import type { PlaceDate } from '@tyr/shared/lifetime';
 import { linkAnsweredBySql, linkNotRefusedSql, unreadLinkSql } from './waitingCounts.js';
@@ -104,7 +104,7 @@ export async function lockWorksToPublish(
     pendingSql = `t.curation_state = 'pending' AND EXISTS (
           SELECT 1 FROM experience_treasures et
            WHERE et.treasure_id = t.id AND et.experience_id = $1
-             AND ${offeredLinkSql('et')} AND ${linkNotRefusedSql('et')}
+             AND ${placedLinkSql('et')} AND ${linkNotRefusedSql('et')}
              ${named}
         )`;
   }
@@ -137,7 +137,7 @@ export async function publishUnreadLinks(
     `UPDATE experience_treasures SET curation_state = 'verified'
       WHERE experience_id = $1 AND curation_state = 'pending'
         AND ${linkNotRefusedSql('experience_treasures')}
-        AND ${offeredLinkSql('experience_treasures')}
+        AND ${placedLinkSql('experience_treasures')}
       ${named.sql}`,
     [lock.id, ...named.params],
   );
@@ -164,7 +164,7 @@ export async function publishUnreadWorks(
         AND EXISTS (
           SELECT 1 FROM experience_treasures et
            WHERE et.treasure_id = treasures.id AND et.experience_id = $1
-             AND ${offeredLinkSql('et')} AND ${linkNotRefusedSql('et')}
+             AND ${placedLinkSql('et')} AND ${linkNotRefusedSql('et')}
              ${named.sql}
         )`,
     [lock.id, ...named.params],
@@ -197,7 +197,7 @@ export async function markUnreadLinksRefused(
     `UPDATE experience_treasures et SET refused_at = NOW(), curation_state = 'pending'
        FROM treasures t
       WHERE t.id = et.treasure_id AND et.experience_id = $1
-        AND ${unreadLinkSql('et', 't')} AND ${offeredLinkSql('et')}
+        AND ${unreadLinkSql('et', 't')} AND ${placedLinkSql('et')}
       ${named.sql}`,
     [lock.id, ...named.params],
   );
@@ -256,7 +256,7 @@ export async function lockWork(
       WHERE t.id = $1
         AND EXISTS (
           SELECT 1 FROM experience_treasures et
-           WHERE et.treasure_id = t.id AND et.experience_id = $2 AND ${offeredLinkSql('et')}
+           WHERE et.treasure_id = t.id AND et.experience_id = $2 AND ${placedLinkSql('et')}
         )
       FOR UPDATE`,
     [treasureId, lock.id],

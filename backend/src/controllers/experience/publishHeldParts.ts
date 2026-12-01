@@ -35,6 +35,8 @@ import type { AppliedPart, PartNotFound } from '../../api/responses/curation.js'
 import { isHeldPointField, writeHeldPointFields, HELD_POINT_FIELDS, type HeldPointField } from './experienceLocationWriter.js';
 import { HELD_WORK_FIELDS, isHeldWorkField, writeHeldWorkFields, type HeldWorkField } from './workWriter.js';
 import type { LockedExperience } from '../../db/experienceWriter.js';
+import { LINK_PERIODS_FIELD } from '@tyr/shared/lifetime';
+import { linkPeriodsOfValue, writeLinkPeriods, type LinkPeriod } from '../../db/linkPeriodsWriter.js';
 
 /**
  * One write the plan will make, with the part it is about: a point's held
@@ -46,6 +48,8 @@ interface PlannedWrite {
   part: AppliedPart;
   point?: { id: number; fields: Array<{ field: HeldPointField; value: unknown }> };
   work?: { id: number; fields: Array<{ field: HeldWorkField; value: unknown }> };
+  /** A work's time at the place (#2622): the periods the card showed, written onto the link as the proposing source's. */
+  link?: { id: number; sourceId: number; periods: LinkPeriod[] };
 }
 
 export interface HeldPartPlan {
@@ -78,7 +82,8 @@ const WRITABLE: Record<ContentKind, ReadonlySet<string>> = {
   // claim's to refuse — so a record carrying one is a shape this code has never
   // seen, and refusing it is the safety net the object's own writer has.
   locations: HELD_POINT_FIELDS,
-  treasures: HELD_WORK_FIELDS,
+  // A work's own columns, and its time at this place, which is the link's (#2622).
+  treasures: new Set([...HELD_WORK_FIELDS, LINK_PERIODS_FIELD]),
 };
 
 /** The claim a field answers to: the credit is the picture's, as `accept-source` releases them together. */
@@ -266,6 +271,7 @@ async function planOnePart(
   kind: ContentKind,
   entry: ContentItemChange,
   selected: ContentItemChange['fields'],
+  proposingSourceId: number | null,
 ): Promise<PartPlan> {
   const name = labelOf(entry);
   const unwritable = selected.filter(field => !WRITABLE[kind].has(field.field));
@@ -295,10 +301,31 @@ async function planOnePart(
     claimedFieldsSkipped: claimed.map(field => field.field),
   };
   const write = writeFor(kind, row.id, writable);
+  const periods = writable.find(field => field.field === LINK_PERIODS_FIELD);
+  const link = kind === 'treasures' && periods
+    ? await linkOf(client, experienceId, row.id, proposingSourceId, linkPeriodsOfValue(periods.new))
+    : undefined;
+  if (link === null) return { notFound: { kind, name, reason: 'withdrawn' } };
   return {
-    write: { part, point: write?.point, work: write?.work },
+    write: { part, point: write?.point, work: write?.work, link },
     written: writable.map(field => ({ row: partRow(kind, entry, field.field), value: field.new })),
   };
+}
+
+/**
+ * The link a held time of a work is written onto, locked, with the source
+ * whose view it writes: the run's that proposed it. Null where the place no
+ * longer links the work, or no run is named.
+ */
+async function linkOf(
+  client: PoolClient, experienceId: number, treasureId: number, proposingSourceId: number | null, periods: LinkPeriod[],
+): Promise<{ id: number; sourceId: number; periods: LinkPeriod[] } | null> {
+  if (proposingSourceId === null) return null;
+  const { rows: [link] } = await client.query<{ id: number }>(
+    'SELECT id FROM experience_treasures WHERE experience_id = $1 AND treasure_id = $2 FOR UPDATE',
+    [experienceId, treasureId],
+  );
+  return link ? { id: link.id, sourceId: proposingSourceId, periods } : null;
 }
 
 /**
@@ -378,6 +405,7 @@ export async function planHeldPartWrites(
   contents: ContentsByKind | null,
   answered: ReadonlyMap<string, HeldAnswer> = new Map(),
   selection: HeldSelection | null = null,
+  pointer: number | null = null,
 ): Promise<HeldPartPlan> {
   const plan: HeldPartPlan = {
     writes: [], notFound: [], unwritable: [], heldAny: false,
@@ -385,6 +413,10 @@ export async function planHeldPartWrites(
   };
   const names = selectedFilter(selection);
   const reached = new Set<string>();
+  // The source whose view a held time of a work is: the proposing run's.
+  const proposingSourceId = pointer === null ? null : (await client.query<{ source_id: number }>(
+    'SELECT source_id FROM experience_sync_logs WHERE id = $1', [pointer],
+  )).rows[0]?.source_id ?? null;
 
   for (const { kind, entry } of heldEntriesByKind(contents, answered)) {
     plan.heldAny = true;
@@ -392,7 +424,7 @@ export async function planHeldPartWrites(
     plan.leftOpen.push(...leftOpen);
     if (selected.length === 0) continue;
     for (const field of selected) reached.add(heldRowKey(partRow(kind, entry, field.field)));
-    merge(plan, await planOnePart(client, experienceId, kind, entry, selected));
+    merge(plan, await planOnePart(client, experienceId, kind, entry, selected, proposingSourceId));
   }
 
   plan.unmatched = unmatchedParts(selection, reached);
@@ -404,12 +436,16 @@ export async function planHeldPartWrites(
  * written to.
  */
 export async function applyHeldPartWrites(
-  client: PoolClient, lock: LockedExperience, plan: HeldPartPlan,
+  client: PoolClient, lock: LockedExperience, plan: HeldPartPlan, decidedBy: number,
 ): Promise<AppliedPart[]> {
   const applied: AppliedPart[] = [];
   for (const write of plan.writes) {
     if (write.point) await writeHeldPointFields(client, lock, write.point.id, write.point.fields);
     else if (write.work) await writeHeldWorkFields(client, lock, write.work.id, write.work.fields);
+    // The periods the curator was shown, decided by them, which the runs then keep (`linkPeriodWrites.ts`).
+    if (write.link) {
+      await writeLinkPeriods(client, lock, write.link.id, write.link.periods, { sourceId: write.link.sourceId, decidedBy });
+    }
     applied.push(write.part);
   }
   return applied;

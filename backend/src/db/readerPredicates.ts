@@ -54,6 +54,7 @@ import {
   MEMBERSHIPS, partRecordListedSql, partRecordSql, placeOfferedSql, rowKindJoinSql,
 } from './membership.js';
 import { pointsShownSql, wholeFocusSql } from './placePoints.js';
+import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 
 /**
  * Hides a place that does not stand today (`stands_today`, derived from
@@ -482,8 +483,21 @@ export function placedInReaderRegionsSql(regionsSql: string, experienceAlias = '
 }
 
 /**
- * Hides a link the source has stopped placing here. `alias` is the
- * `experience_treasures` alias.
+ * A link the source still places here, today or as a work that left on a
+ * stated day (#2622): what a curator answers, corrects and publishes, since a
+ * museum's "No longer here" shows such a link once it is passed. Readers of
+ * what hangs today ask `offeredLinkSql`. `alias` is the `experience_treasures`
+ * alias.
+ */
+export function placedLinkSql(alias = 'et'): string {
+  return `${alias}.missing_since IS NULL`;
+}
+
+/**
+ * Hides a link the source has stopped placing here, and a work that is not
+ * here today (`here_today`, derived from the link's periods, #2622): The
+ * Concert, stolen from the Gardner in 1990, is in the museum's "No longer
+ * here", never among its works. `alias` is the `experience_treasures` alias.
  *
  * The treasures half of `offeredLocationSql` (ADR-0044): a run that saw enough
  * of the works its museums hold marks the link of a work it now places elsewhere
@@ -500,7 +514,24 @@ export function placedInReaderRegionsSql(regionsSql: string, experienceAlias = '
  * publishable wherever the work now hangs.
  */
 export function offeredLinkSql(alias = 'et'): string {
-  return `${alias}.missing_since IS NULL`;
+  return `${placedLinkSql(alias)} AND ${alias}.here_today`;
+}
+
+/**
+ * Whether the link stood on `day`, a day index in the count `periodOf`
+ * (`@tyr/shared/lifetime`) and the schema's `date_first` order days by
+ * (ADR-0217 decision 4): a link with no period stands at every date, one with
+ * a period that may meet the day stands then. The Gardner held *The Concert*
+ * and *The Storm on the Sea of Galilee* in 1985 and neither in 2000. A link
+ * the source no longer places is out at every date. Read as of a date; no
+ * screen picks one yet (#2008).
+ */
+export function linkStoodOnSql(alias: string, day: string): string {
+  return `(${placedLinkSql(alias)}
+          AND (NOT EXISTS (SELECT 1 FROM experience_treasure_periods lp WHERE lp.link_id = ${alias}.id)
+               OR EXISTS (SELECT 1 FROM experience_treasure_periods lp
+                           WHERE lp.link_id = ${alias}.id
+                             AND period_meets(lp.from_first, lp.ended, lp.until_last, ${day}, ${day}))))`;
 }
 
 /**
@@ -597,4 +628,19 @@ export function linkedForReaderSql(experienceAlias = 'e', linkAlias = 'et'): str
     publishedContentSql(linkAlias),
     offeredLinkSql(linkAlias),
   ].join(' AND ');
+}
+
+/**
+ * Whether a reader may record having seen the work at the place: what
+ * `linkedForReaderSql` asks, or, for a work in the place's "No longer here"
+ * (#2622), that it was there on a day since 1900 (`FIRST_VISIT_YEAR`, ADR-0225
+ * decision 44). A traveller who saw *The Concert* at the Gardner in 1985 ticks
+ * it there; nobody ticks a work that left the National Gallery in 1897.
+ */
+export function linkSeenOnVisitSql(experienceAlias = 'e', linkAlias = 'et'): string {
+  return `${placeOfferedSql(experienceAlias)} AND ${publishedContentSql(linkAlias)} AND ${placedLinkSql(linkAlias)}
+          AND (${linkAlias}.here_today OR EXISTS (
+                 SELECT 1 FROM experience_treasure_periods lp
+                  WHERE lp.link_id = ${linkAlias}.id
+                    AND (lp.until_last IS NULL OR lp.until_last >= date_first(${FIRST_VISIT_YEAR}, NULL, NULL, NULL))))`;
 }

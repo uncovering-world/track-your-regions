@@ -24,10 +24,12 @@ import type {
 import { ICONIC_SITELINKS, ICONIC_RELEASE } from './tier1.js';
 import type { LinePair } from '../sourceLine.js';
 import { isCommonsPictureUrl } from '../../../types/urlSafety.js';
-import { reconcileLinks } from './linkWithdrawal.js';
+import { reconcileLinks, restoreLinks } from './linkWithdrawal.js';
 import { publishedContentSql } from '../../../db/readerPredicates.js';
-import { lockExperience } from '../../../db/experienceWriter.js';
-import { MEMBERSHIPS, contentArrivesHeldSql } from '../../../db/membership.js';
+import { lockExperience, type LockedExperience } from '../../../db/experienceWriter.js';
+import { withLinkTimes, writeLinkTimes, type LinkView } from './linkPeriodWrites.js';
+import { hereBy } from '../../../db/linkPeriodsWriter.js';
+import { MEMBERSHIPS, contentArrivesHeldSql, placeOfferedSql } from '../../../db/membership.js';
 import { claimedSql } from '../../../db/claims.js';
 import { MADE_COLUMNS, madeOfRow, madeParams } from '../../../db/workColumns.js';
 import type { CheckValue } from '../../../db/schema.generated.js';
@@ -85,6 +87,8 @@ export interface TreasureWriteRun extends WriteRun {
    * default reason would never mark one.
    */
   withdrawalSkippedReason: string | null;
+  /** The day the run read its Wikidata answers (`SyncRunContext.readAt`), what a link's periods were read on; absent, today. */
+  readAt?: string;
   /**
    * The source whose gate the treasure's curation_state reads, and whose
    * links the withdrawal arm reconciles.
@@ -357,6 +361,10 @@ export async function upsertVenueTreasures(
   // Every work the run offers here, by the id the upsert answered with: what
   // `reconcileLinks` compares the museum's links against after the loop.
   const offeredIds: number[] = [];
+  // Each link's view of when the work was there, written under the museum's lock once every work is (#2622).
+  const times: LinkView[] = [];
+  // The works the run reads as gone from here, linked under that lock with their periods.
+  const departures: Departure[] = [];
 
   // What the run is about to write over, read once for the whole museum rather
   // than once per work. The upsert cannot answer this itself — it is a single
@@ -559,10 +567,18 @@ export async function upsertVenueTreasures(
 
     const stored = treasureResult.rows[0];
     const treasureId = stored.id;
-    offeredIds.push(treasureId);
 
     const rewrite = was && rewriteOf(was, artwork, patch, Boolean(stored.was_held));
     if (rewrite) changed.push(rewrite);
+
+    // A work the run reads as gone from here on a stated day (#2622) is linked
+    // under the museum's lock with its ended period, in one transaction, so it
+    // never stands on today's list in between: not offered, not an arrival.
+    if (leftHere(artwork)) {
+      departures.push({ treasureId, name: stored.name, artwork, placement });
+      continue;
+    }
+    offeredIds.push(treasureId);
 
     // Step 2: Link treasure to experience via junction table. The gate is the
     // run's own source (`run.sourceId`), as for the treasure above: a place two
@@ -579,29 +595,7 @@ export async function upsertVenueTreasures(
     // The placement says what placed the link this run, and a later run's
     // answer replaces it: a shelf's word gives way once Wikidata names the
     // holder.
-    const link = await pool.query(
-      `WITH ins AS (
-         INSERT INTO experience_treasures (experience_id, treasure_id, curation_state)
-         VALUES ($1, $2, CASE WHEN ${contentArrivesHeldSql('$1', '$3', '$4::int')} THEN 'pending' ELSE 'auto' END)
-         ON CONFLICT (experience_id, treasure_id) DO NOTHING
-         RETURNING id, treasure_id
-       ), this_link AS (
-         SELECT id FROM ins
-         UNION ALL
-         SELECT et.id FROM experience_treasures et
-          WHERE et.experience_id = $1 AND et.treasure_id = $2
-            AND NOT EXISTS (SELECT 1 FROM ins)
-       ), placed AS (
-         INSERT INTO experience_treasure_placements (link_id, membership_id, evidence, handed_by_source_id)
-         SELECT this_link.id, m.id, $5, $6
-           FROM this_link
-           JOIN ${MEMBERSHIPS} m ON m.experience_id = $1 AND m.source_id = $3
-         ON CONFLICT (link_id, membership_id) DO UPDATE
-           SET evidence = EXCLUDED.evidence, handed_by_source_id = EXCLUDED.handed_by_source_id
-       )
-       SELECT treasure_id FROM ins`,
-      [experienceId, treasureId, run.sourceId, run.syncLogId, placement.evidence, placement.handedBySourceId]
-    );
+    const linked = await writeLink(pool, { experienceId, treasureId, run, placement });
     // `DO NOTHING` returns no row when the link was already there, so this is
     // "the museum gained a work", not "the run mentioned one".
     //
@@ -610,10 +604,11 @@ export async function upsertVenueTreasures(
     // one a reader will see is the stored one. Reporting the source's title for a
     // link to a work the catalogue calls something else names a work nobody can
     // find.
-    if (link.rows.length > 0) {
+    if (linked?.inserted) {
       // A work another kind handed over says so (ADR-0102).
       added.push(addedLink(stored.name, artwork));
     }
+    times.push(...linkTimeOf(linked, treasureId, stored.name, artwork));
   }
 
   // The museum's other links, once every work is written and not before: a
@@ -624,6 +619,7 @@ export async function upsertVenueTreasures(
   const { returned, withdrawn } = await reconcileLinks(experienceId, {
     sourceId: run.sourceId,
     offered: offeredIds,
+    kept: departures.map(departure => departure.treasureId),
     placedElsewhere,
     withdraw: run.withdrawalSkippedReason === null,
   });
@@ -637,20 +633,7 @@ export async function upsertVenueTreasures(
   // finds it through the museum's pointer (ADR-0037). Once for the museum, after
   // the works: the pointer names the run, not the work, and twelve held
   // attributions are one card.
-  const pointAtRun = changed.some(entry => entry.fields.some(field => field.held));
-  let proposed = changed;
-  // Both under the museum's lock, taken first in a statement of its own
-  // (`db/locks.ts`): each chooses the membership rows it writes by their
-  // state, and a statement's snapshot predates the lock it waits for — a lock
-  // folded into the UPDATE itself waits for a publish in flight and then skips
-  // the very membership that publish passed. The rest of this writer stays on
-  // the pool, one statement per transaction.
-  if (retirePass || pointAtRun) {
-    await underMuseumLock(experienceId, async client => {
-      if (retirePass) await retirePassAfterNewContent(client, experienceId);
-      if (pointAtRun) proposed = await proposeHeldParts(client, experienceId, run, changed);
-    });
-  }
+  const proposed = await settleUnderLock(experienceId, run, { retirePass, changed, times, departures });
 
   // `changed` is expected to be empty most runs and is still computed. Re-asking
   // a museum's works of Wikidata weeks after importing them turned up no
@@ -665,6 +648,165 @@ export async function upsertVenueTreasures(
   return { added, withdrawn, returned, changed: proposed };
 }
 
+/** Who placed a link, as the link statement records it (`placementEvidence`). */
+type Placement = ReturnType<typeof placementEvidence>;
+
+/**
+ * Link the work to the museum, or find the link, and record the run's
+ * placement on it in the same statement: its id, whether it was new, and
+ * whether a reader saw it before. On the pool for a work here today; on the
+ * museum's locked client for one that left, whose period follows it.
+ */
+async function writeLink(
+  db: Pick<PoolClient, 'query'>,
+  { experienceId, treasureId, run, placement }: { experienceId: number; treasureId: number; run: TreasureWriteRun; placement: Placement },
+): Promise<LinkedRow | undefined> {
+  const { rows: [linked] } = await db.query<LinkedRow>(
+    `WITH ins AS (
+       INSERT INTO experience_treasures (experience_id, treasure_id, curation_state)
+       VALUES ($1, $2, CASE WHEN ${contentArrivesHeldSql('$1', '$3', '$4::int')} THEN 'pending' ELSE 'auto' END)
+       ON CONFLICT (experience_id, treasure_id) DO NOTHING
+       RETURNING id, treasure_id
+     ), this_link AS (
+       SELECT id FROM ins
+       UNION ALL
+       SELECT et.id FROM experience_treasures et
+        WHERE et.experience_id = $1 AND et.treasure_id = $2
+          AND NOT EXISTS (SELECT 1 FROM ins)
+     ), placed AS (
+       INSERT INTO experience_treasure_placements (link_id, membership_id, evidence, handed_by_source_id)
+       SELECT this_link.id, m.id, $5, $6
+         FROM this_link
+         JOIN ${MEMBERSHIPS} m ON m.experience_id = $1 AND m.source_id = $3
+       ON CONFLICT (link_id, membership_id) DO UPDATE
+         SET evidence = EXCLUDED.evidence, handed_by_source_id = EXCLUDED.handed_by_source_id
+     )
+     -- Whether the link is new to readers this run, for the gate over its periods (#2622):
+     -- inserted, or hidden by a mark until now. Whether a reader sees it is read under the lock.
+     SELECT this_link.id AS link_id, EXISTS (SELECT 1 FROM ins) AS inserted,
+            COALESCE((SELECT et.missing_since IS NOT NULL FROM experience_treasures et WHERE et.id = this_link.id), false) AS hidden
+       FROM this_link`,
+    [experienceId, treasureId, run.sourceId, run.syncLogId, placement.evidence, placement.handedBySourceId]
+  );
+  return linked;
+}
+
+/** The link the statement wrote or found: its id, whether it was new, and whether a mark hid it until now. */
+interface LinkedRow {
+  link_id: number;
+  inserted: boolean;
+  hidden: boolean;
+}
+
+/** The link's view of when the work was here, where the run read one (#2622); none otherwise. */
+function linkTimeOf(linked: LinkedRow | undefined, treasureId: number, name: string, artwork: ProcessedContent): LinkView[] {
+  if (!linked || artwork.linkPeriods === undefined) return [];
+  return [{
+    linkId: linked.link_id, treasureId, name, ref: artwork.externalId,
+    seen: false, fresh: linked.inserted || linked.hidden, periods: artwork.linkPeriods,
+  }];
+}
+
+/** A work the run reads as gone from the museum on a stated day, linked with its periods under the lock. */
+interface Departure {
+  treasureId: number;
+  name: string;
+  artwork: ProcessedContent;
+  placement: Placement;
+}
+
+/** Whether the run read the work as here once and gone from here on a stated day: periods, none open. */
+const leftHere = (artwork: ProcessedContent): boolean =>
+  artwork.linkPeriods !== undefined && artwork.linkPeriods.length > 0 && !hereBy(artwork.linkPeriods);
+
+/** Whether any field of the entries is held for a curator. */
+const holdsAny = (entries: readonly ContentItemChange[]): boolean => entries.some(entry => entry.fields.some(field => field.held));
+
+/**
+ * Link each work that left the museum, or find its link, on the locked client:
+ * the periods written next in the same transaction say it is gone, so a new
+ * link is on no reader's today list in between. A link a mark hid was seen by
+ * no reader, so its end is written, not asked; its mark stays until then
+ * (`unhideDeparted`).
+ */
+async function linkDepartures(
+  client: PoolClient, experienceId: number, run: TreasureWriteRun, departures: readonly Departure[],
+): Promise<LinkView[]> {
+  const views: LinkView[] = [];
+  for (const { treasureId, name, artwork, placement } of departures) {
+    const linked = await writeLink(client, { experienceId, treasureId, run, placement });
+    views.push(...linkTimeOf(linked, treasureId, name, artwork));
+  }
+  return views;
+}
+
+/**
+ * Take back the mark on a departed work's link once its periods say it left:
+ * it is then listed under "No longer here", never on today's list. A link whose
+ * periods still say it is here (a curator's list the gate kept) stays marked,
+ * as the run that stopped placing it left it, so the source's word that the
+ * work left never puts it back on today's list unasked.
+ */
+async function unhideDeparted(client: PoolClient, experienceId: number, departures: readonly Departure[]): Promise<void> {
+  if (departures.length === 0) return;
+  const { rows } = await client.query<{ treasure_id: number }>(
+    `SELECT treasure_id FROM experience_treasures
+      WHERE experience_id = $1 AND treasure_id = ANY($2::int[]) AND missing_since IS NOT NULL AND NOT here_today`,
+    [experienceId, departures.map(departure => departure.treasureId)],
+  );
+  if (rows.length > 0) await restoreLinks(client, experienceId, rows.map(row => row.treasure_id));
+}
+
+/**
+ * Whether a reader sees each link, read under the museum's lock so a publish
+ * that committed while the run wrote the works is counted: placed, the link and
+ * the work published, the museum offered. A link new to readers this run
+ * (inserted, or hidden by a mark until now) was seen by none, whatever it is now.
+ */
+async function seenUnderLock(client: PoolClient, views: LinkView[]): Promise<LinkView[]> {
+  const asked = views.filter(view => !view.fresh).map(view => view.linkId);
+  if (asked.length === 0) return views;
+  const { rows } = await client.query<{ id: number }>(
+    `SELECT et.id FROM experience_treasures et
+       JOIN treasures t ON t.id = et.treasure_id
+       JOIN experiences e ON e.id = et.experience_id
+      WHERE et.id = ANY($1::int[]) AND et.missing_since IS NULL
+        AND ${publishedContentSql('et')} AND ${publishedContentSql('t')} AND ${placeOfferedSql('e')}`,
+    [asked],
+  );
+  const seen = new Set(rows.map(row => row.id));
+  return views.map(view => ({ ...view, seen: !view.fresh && seen.has(view.linkId) }));
+}
+
+/**
+ * The writes after the works, all under the museum's lock, taken first in a
+ * statement of its own (`db/locks.ts`): each chooses the membership rows it
+ * writes by their state, and a statement's snapshot predates the lock it waits
+ * for — a lock folded into the UPDATE itself waits for a publish in flight and
+ * then skips the very membership that publish passed. The links' periods are
+ * written there too, as every write of them is (`db/linkPeriodsWriter.ts`), and
+ * filed with the works' rewrites. Answers what the run proposes of them.
+ */
+async function settleUnderLock(
+  experienceId: number,
+  run: TreasureWriteRun,
+  { retirePass, changed, times, departures }: {
+    retirePass: boolean; changed: ContentItemChange[]; times: LinkView[]; departures: Departure[];
+  },
+): Promise<ContentItemChange[]> {
+  if (!retirePass && times.length === 0 && departures.length === 0 && !holdsAny(changed)) return changed;
+  let proposed = changed;
+  await underMuseumLock(experienceId, async (client, lock) => {
+    if (retirePass) await retirePassAfterNewContent(client, experienceId);
+    const left = await linkDepartures(client, experienceId, run, departures);
+    const views = await seenUnderLock(client, [...times, ...left]);
+    proposed = withLinkTimes(changed, await writeLinkTimes(client, lock, run, views));
+    await unhideDeparted(client, experienceId, departures);
+    if (holdsAny(proposed)) proposed = await proposeHeldParts(client, experienceId, run, proposed);
+  });
+  return proposed;
+}
+
 /**
  * One transaction holding the museum's lock for the writes that choose
  * membership rows by their state — the museum first, as every writer of an
@@ -675,14 +817,15 @@ export async function upsertVenueTreasures(
  */
 async function underMuseumLock(
   experienceId: number,
-  write: (client: PoolClient) => Promise<void>,
+  write: (client: PoolClient, lock: LockedExperience) => Promise<void>,
 ): Promise<void> {
   const client = await pool.connect();
   let unusable: Error | undefined;
   try {
     await client.query('BEGIN');
-    await lockExperience(client, experienceId);
-    await write(client);
+    const locked = await lockExperience(client, experienceId);
+    if (!locked) throw new Error(`treasureWriter: museum ${experienceId} is gone`);
+    await write(client, locked.lock);
     await client.query('COMMIT');
   } catch (error) {
     unusable = await rollbackQuietly(client);

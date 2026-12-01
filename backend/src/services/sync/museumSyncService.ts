@@ -39,6 +39,7 @@ import {
   type SparqlBinding,
 } from './wikidataUtils.js';
 import { upsertVenueTreasures } from './museum/treasureWriter.js';
+import { hereBy } from '../../db/linkPeriodsWriter.js';
 import { POOL_MIN_SITELINKS } from './museum/queries.js';
 import { fetchWikipediaEditions, MUSEUM_ROOT, type SparqlFn } from './wikidataQueries.js';
 import { measureWorksCoverage, worksCoverageSkipReason } from './museum/worksCoverage.js';
@@ -168,6 +169,8 @@ export async function readPreviousPlacements(sourceId: number): Promise<Record<s
        JOIN ${MEMBERSHIPS} sm ON sm.experience_id = et.experience_id
       WHERE sm.source_id = $1
         AND et.missing_since IS NULL
+        -- There today (#2622): a work its museum lists as no longer here is no placement to see again.
+        AND et.here_today
         -- The source's own placement (#1536): a work another kind placed at the
         -- same venue is that kind's to see again, not this run's. A link no
         -- membership places is the run's as well, the scope the withdrawal arm
@@ -300,7 +303,8 @@ async function fetchMuseumItems(
   // floor first, withdrawal second — out of this file's hands.
   const coverage = {
     stored: previousPlacements,
-    admitted: items.map((m) => ({ qid: m.qid, works: m.artworks.map((a) => a.externalId) })),
+    // What hangs there today: a work a museum lists as no longer here is placed elsewhere or nowhere.
+    admitted: items.map((m) => ({ qid: m.qid, works: m.artworks.filter((a) => hereBy(a.linkPeriods)).map((a) => a.externalId) })),
   };
   placedThisRun = new Map();
   for (const museum of coverage.admitted) {
@@ -385,7 +389,8 @@ async function upsertMuseumExperience(
   // A fame measure over the works this pass placed, recorded on the venue and
   // read back by nothing: which museums are admitted and in what order is
   // decided inside the run, off live Wikidata (`museum/pipeline.ts`).
-  const totalSitelinks = museum.artworks.reduce((sum, a) => sum + a.sitelinksCount, 0);
+  const hanging = museum.artworks.filter((a) => hereBy(a.linkPeriods));
+  const totalSitelinks = hanging.reduce((sum, a) => sum + a.sitelinksCount, 0);
 
   const metadata = {
     wikidataQid: museum.qid,
@@ -424,7 +429,7 @@ async function upsertMuseumExperience(
     admissionWhy: museum.admissionWhy ?? null,
     // Bookkeeping this run keeps about its own pass, kept with the membership
     // past the gate, and no card is ever raised about it (`ruleReads.ts`, #571).
-    ruleReads: { artworkCount: museum.artworks.length, totalArtworkSitelinks: totalSitelinks },
+    ruleReads: { artworkCount: hanging.length, totalArtworkSitelinks: totalSitelinks },
     // The reason this membership exists, nameable: the most famous iconic work
     // the museum holds — what the kind says about the place, not the place.
     admittedFor: museum.admittedFor ?? null,
@@ -476,6 +481,7 @@ async function processMuseum(
         syncLogId: context.syncLogId,
         withdrawalSkippedReason: context.withdrawalSkippedReason,
         sourceId: MUSEUM_SOURCE_ID,
+        readAt: context.readAt,
       },
       placedElsewhereFor(museum.qid),
     );

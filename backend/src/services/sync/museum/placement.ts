@@ -22,6 +22,17 @@ export interface VenueStatement {
   venue: string | null;
   property: 'P195' | 'P276';
   rank: 'preferred' | 'normal';
+  /** The statement carries an end time: where the work was, never where it is (#2622). */
+  ended?: boolean;
+}
+
+/**
+ * The statements that still hold: none that carries an end time. Every
+ * question this module asks reads only these; the ended ones say when the work
+ * was somewhere else (`linkPeriods.ts`).
+ */
+export function standing<S extends VenueStatement>(statements: readonly S[]): S[] {
+  return statements.filter((s) => !s.ended);
 }
 
 /**
@@ -37,15 +48,15 @@ export interface VenueStatement {
  * says only that the owner is anonymous — *Nude, Green Leaves and Bust* hangs at Tate Modern on
  * loan — and a preferred named location beside a normal unknown one is Wikidata's own answer
  * that the named one is current. An ended unknown value (*The Parsonage Garden at Nuenen*,
- * recovered 2023) never arrives: the query drops every ended statement.
+ * recovered 2023) says nothing of where the work is: an ended statement is never read here (`standing`).
  */
 export function whereaboutsUnknown(statements: VenueStatement[]): boolean {
-  const locations = statements.filter((s) => s.property === 'P276');
+  const locations = standing(statements).filter((s) => s.property === 'P276');
   const bestLocations = locations.some((s) => s.rank === 'preferred')
     ? locations.filter((s) => s.rank === 'preferred')
     : locations;
   if (bestLocations.some((s) => s.venue === null)) return true;
-  return statements.some((s) => s.property === 'P195' && s.rank === 'preferred' && s.venue === null);
+  return standing(statements).some((s) => s.property === 'P195' && s.rank === 'preferred' && s.venue === null);
 }
 
 /**
@@ -57,7 +68,7 @@ export function whereaboutsUnknown(statements: VenueStatement[]): boolean {
 export function currentValues(statements: VenueStatement[], property: VenueStatement['property'],
                        resolve: (q: string) => string | null): string[] {
   // An unknown value is not a venue to resolve or to fall back to.
-  const ofProperty = statements.filter((s) => s.property === property);
+  const ofProperty = standing(statements).filter((s) => s.property === property);
   const preferred = ofProperty.filter((s) => s.rank === 'preferred');
   const named = (list: VenueStatement[]) => list.map((s) => s.venue).filter((v): v is string => v !== null);
   return named(preferred).some((v) => resolve(v)) ? named(preferred) : named(ofProperty);

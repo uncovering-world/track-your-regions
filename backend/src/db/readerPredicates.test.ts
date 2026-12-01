@@ -16,6 +16,9 @@ import {
   offeredLocationSql,
   pointNotLostSql,
   offeredLinkSql,
+  placedLinkSql,
+  linkStoodOnSql,
+  linkSeenOnVisitSql,
   linkedForReaderSql,
   partOfferedSql,
   publishedContentSql,
@@ -120,11 +123,31 @@ describe('offeredLinkSql', () => {
     // A link has the one axis a point's first term is: the mark a run leaves
     // (ADR-0044). No existence term, because nobody declares a work gone from
     // the world through its link — the work is global, the link says "here".
-    expect(offeredLinkSql('et')).toBe('et.missing_since IS NULL');
+    expect(placedLinkSql('et')).toBe('et.missing_since IS NULL');
+  });
+
+  it('offers what hangs there today: placed, and not a work that left on a stated day (#2622)', () => {
+    expect(offeredLinkSql('et')).toBe('et.missing_since IS NULL AND et.here_today');
   });
 
   it('defaults to the alias the link queries use', () => {
-    expect(offeredLinkSql()).toBe('et.missing_since IS NULL');
+    expect(offeredLinkSql()).toBe('et.missing_since IS NULL AND et.here_today');
+  });
+});
+
+describe('a work that left (#2622)', () => {
+  it('reads as of a day by the link\'s periods, a link with none standing at every date', () => {
+    const sql = linkStoodOnSql('et', '$2').replace(/\s+/g, ' ');
+    expect(sql).toContain('et.missing_since IS NULL');
+    expect(sql).toContain('NOT EXISTS (SELECT 1 FROM experience_treasure_periods lp WHERE lp.link_id = et.id)');
+    expect(sql).toContain('period_meets(lp.from_first, lp.ended, lp.until_last, $2, $2)');
+  });
+
+  it('lets a visit be recorded of a work that left, unless every period ended before 1900', () => {
+    const sql = linkSeenOnVisitSql('e', 'et').replace(/\s+/g, ' ');
+    expect(sql).toContain('et.here_today OR EXISTS');
+    expect(sql).toContain('lp.until_last >= date_first(1900, NULL, NULL, NULL)');
+    expect(sql).not.toContain('AND et.here_today');
   });
 });
 

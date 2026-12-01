@@ -386,7 +386,7 @@ async function planHeldAnswer(
   // half already read — one query, one lock, and no chance of the two halves
   // disagreeing about what is still open.
   const parts = await planHeldPartWrites(
-    client, experienceId, write.contents, write.answered, selection,
+    client, experienceId, write.contents, write.answered, selection, pointer,
   );
 
   const staleness = staleProposalRefusal(write, parts.heldAny, pointer, expectedSyncLogId);
@@ -656,7 +656,7 @@ export async function publishUnderLock(
       // The parts, after the object and in the same transaction: a held
       // attribution published while the pointer that named it stayed would be
       // a proposal answered and still asked.
-      appliedParts = await applyHeldPartWrites(client, locked.lock, parts);
+      appliedParts = await applyHeldPartWrites(client, locked.lock, parts, userId);
       partsNotFound = parts.notFound;
 
       // What was answered, by value, in the same transaction as the write it

@@ -27,7 +27,7 @@ import { KINDS, MEMBERSHIPS, rowKindJoinSql } from '../../db/membership.js';
 import { CURATOR_SCOPED_REGIONS_CTE } from '../../middleware/auth.js';
 import type { QueryResult } from 'pg';
 import {
-  lifecycleSelectSql, linkedForReaderSql, offeredLinkSql, offeredLocationSql, publishedContentSql, venueCountSql, venuesSql,
+  lifecycleSelectSql, linkedForReaderSql, offeredLocationSql, placedLinkSql, publishedContentSql, venueCountSql, venuesSql,
 } from '../../db/readerPredicates.js';
 import { contentsWaitingSql, linkMembershipSql, pointAskedUnreadSql, pointMembershipSql, unreadLinkSql } from './waitingCounts.js';
 import { objectContextSelectSql, QUEUE_PAGE_SIZE } from './reviewQueueContext.js';
@@ -417,7 +417,7 @@ export async function queryContents(
           -- And still placed here by the source: a withdrawn link can never be
           -- published, so a card counting it would ask a question its own
           -- button cannot answer (ADR-0044).
-          AND ${offeredLinkSql('et')}
+          AND ${placedLinkSql('et')}
           AND ${unreadLinkSql('et', 't')}
           AND ${linkMembershipSql('et')} = m.id
       ) t

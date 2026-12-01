@@ -35,7 +35,7 @@
  */
 
 import { why, type AdmissionWhy } from '@tyr/shared/admission';
-import { placeArtwork } from './placement.js';
+import { placeArtwork, standing } from './placement.js';
 import { extendVenueGraph, makeResolver, applyFolds, survivorOf } from './venueGraph.js';
 import { fetchVenueStatements, POOL_MIN_SITELINKS, type PoolWork, type RawStatement } from './queries.js';
 import { fetchVenueHoldings, fetchWorksByIds, lowestClass, type VenueHolding, type WorkDetails } from './venueSideQueries.js';
@@ -268,7 +268,7 @@ async function shelvedPoolWorks(
   place: (statements: RawStatement[]) => string[],
 ): Promise<Array<{ qid: string; statements: RawStatement[]; venues: string[] }>> {
   const homeless = [...shelved].filter(([qid]) => collection.pool.has(qid) && !unseen[qid]
-    && !(placed[qid] ?? []).length && !(collection.statements.get(qid) ?? []).length);
+    && !(placed[qid] ?? []).length && !standing(collection.statements.get(qid) ?? []).length);
   if (!homeless.length) return [];
   // The pool knows a work by the class it was collected under; whether it is a
   // place of the kind is read off every class it carries, as a fresh object's is.
@@ -276,8 +276,10 @@ async function shelvedPoolWorks(
   return homeless.flatMap(([qid, shelves]) => {
     const classes = details.get(qid)?.classes;
     if (classes && isPlace?.(classes) === true) return [];
-    const statements: RawStatement[] = [...shelves].map((venue) => ({ work: qid, venue, property: 'P276', rank: 'normal', via: 'wikipedia' }));
-    const venues = place(statements);
+    const shelf: RawStatement[] = [...shelves].map((venue) => ({ work: qid, venue, property: 'P276', rank: 'normal', via: 'wikipedia' }));
+    const venues = place(shelf);
+    // Wikidata's ended statements stay beside the shelf's, for when the work was elsewhere (#2622).
+    const statements = [...(collection.statements.get(qid) ?? []).filter((s) => s.ended), ...shelf];
     return venues.length ? [{ qid, statements, venues }] : [];
   });
 }
@@ -308,16 +310,21 @@ function nameShelfPlacements(labels: string[], logPrefix: string): void {
 
 /**
  * The statements a kept work is placed by, and the work as it is placed:
- * Wikidata's statements, or, where it makes none and English Wikipedia files
+ * Wikidata's statements, or, where none of them holds and English Wikipedia files
  * the work at a venue, that venue as a statement Wikipedia makes (ADR-0166),
- * with the work marked as placed by the shelf.
+ * with the work marked as placed by the shelf. Wikidata's ended statements stay
+ * beside the shelf's: placement reads only what stands, and when the work was
+ * elsewhere is read off them (#2622).
  */
 function placementOf(
   work: PoolWork, wikidata: RawStatement[], held: Held | undefined,
 ): { statements: RawStatement[]; work: PoolWork } {
-  if (wikidata.length || !held?.viaWikipedia.size) return { statements: wikidata, work };
+  if (standing(wikidata).length || !held?.viaWikipedia.size) return { statements: wikidata, work };
   return {
-    statements: [...held.viaWikipedia].map((venue) => ({ work: work.qid, venue, property: 'P276', rank: 'normal', via: 'wikipedia' })),
+    statements: [
+      ...wikidata.filter((s) => s.ended),
+      ...[...held.viaWikipedia].map((venue): RawStatement => ({ work: work.qid, venue, property: 'P276', rank: 'normal', via: 'wikipedia' })),
+    ],
     work: { ...work, placedBy: 'shelf' },
   };
 }

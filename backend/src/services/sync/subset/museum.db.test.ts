@@ -138,12 +138,19 @@ describe('Art Museums read from the subset (#1460)', () => {
     expect(await fetchClassPool(door, [FRANCE])).toEqual([]);
   });
 
-  it('reads where a work says it is: no ended or deprecated statement, an unknown one with no venue', async () => {
+  it('reads where a work says and said it is: an ended statement with its end, no deprecated one, an unknown one with no venue', async () => {
+    // A statement's own dates are what a link's periods are read from (#2622);
+    // placement keeps only the ones that still stand.
+    const held = (statement: string, until: number | null = null) => ({
+      statement, from: null, causes: [],
+      until: until === null ? null : { year: until, month: null, day: null, span: null, circa: false },
+    });
     expect(await fetchVenueStatements(door, [MONA_LISA])).toEqual([
-      { work: MONA_LISA, venue: LOUVRE, property: 'P195', rank: 'preferred' },
-      { work: MONA_LISA, venue: LOUVRE, property: 'P276', rank: 'normal' },
-      { work: MONA_LISA, venue: null, property: 'P276', rank: 'normal' },
-      { work: MONA_LISA, venue: PALACE, property: 'P276', rank: 'normal' },
+      { work: MONA_LISA, venue: LOUVRE, property: 'P195', rank: 'preferred', ended: false, held: held('M2') },
+      { work: MONA_LISA, venue: LOUVRE, property: 'P276', rank: 'normal', ended: false, held: held('M3') },
+      { work: MONA_LISA, venue: PALACE, property: 'P276', rank: 'normal', ended: true, held: held('M4', 1800) },
+      { work: MONA_LISA, venue: null, property: 'P276', rank: 'normal', ended: false, held: held('M6') },
+      { work: MONA_LISA, venue: PALACE, property: 'P276', rank: 'normal', ended: false, held: held('M11') },
     ]);
   });
 

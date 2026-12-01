@@ -253,10 +253,35 @@ describe('the venue statements', () => {
       statement('Q1169395', 'P195', `${ENTITY}Q49135`),
     ]), ['Q1169395']);
 
+    const undated = { statement: '', from: null, until: null, causes: [] };
     expect(read).toEqual([
-      { work: 'Q1169395', venue: null, property: 'P276', rank: 'preferred' },
-      { work: 'Q1169395', venue: 'Q49135', property: 'P195', rank: 'normal' },
+      { work: 'Q1169395', venue: null, property: 'P276', rank: 'preferred', ended: false, held: undated },
+      { work: 'Q1169395', venue: 'Q49135', property: 'P195', rank: 'normal', ended: false, held: undated },
     ]);
+  });
+
+  it('keeps an ended statement, dated, one statement however many rows its qualifiers make (#2622)', async () => {
+    // The Concert's location in the Gardner: from 1892 to the theft, with an end
+    // cause answered twice; the service names the statement `wds:Q1169395-…`.
+    const st = { value: 'http://www.wikidata.org/entity/statement/Q1169395-5D3E0D4A' };
+    const timed = (cause: string): SparqlBinding => ({
+      ...statement('Q1169395', 'P276', `${ENTITY}Q49135`), st,
+      from: { value: '1892-01-01T00:00:00Z' }, fromPrecision: { value: '9' },
+      ended: { value: '1990-03-18T00:00:00Z' },
+      until: { value: '1990-03-18T00:00:00Z' }, untilPrecision: { value: '11' },
+      cause: { value: `${ENTITY}${cause}` },
+    });
+    const read = await fetchVenueStatements(answering([timed('Q2727213'), timed('Q2727213')]), ['Q1169395']);
+
+    expect(read).toEqual([{
+      work: 'Q1169395', venue: 'Q49135', property: 'P276', rank: 'normal', ended: true,
+      held: {
+        statement: 'Q1169395$5D3E0D4A',
+        from: { year: 1892, month: null, day: null, span: null, circa: false },
+        until: { year: 1990, month: 3, day: 18, span: null, circa: false },
+        causes: ['Q2727213'],
+      },
+    }]);
   });
 
   it('still drops a deprecated statement, unknown value or not', async () => {

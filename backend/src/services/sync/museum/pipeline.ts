@@ -21,7 +21,9 @@ import { artVerdict, isSculptural, EDITORIAL_OUT } from './artTest.js';
 import { museumRule, type VenueRule } from './venueTest.js';
 import type { Fold } from './venueFolds.js';
 import type { Resolution } from './resolveVenue.js';
-import { applyFolds, foldVenues, type VenueGraph } from './venueGraph.js';
+import { applyFolds, foldVenues, survivorOf, type VenueGraph } from './venueGraph.js';
+import { linkTimesOf, type LinkTimes } from './linkPeriods.js';
+import type { LinkPeriod } from '../../../db/linkPeriodsWriter.js';
 import {
   collectWorks,
   heldBy,
@@ -170,8 +172,10 @@ function buildItems(
   placements: Record<string, string[]>,
   graph: VenueGraph,
   door: ReadershipDoor | null,
+  times: LinkTimes,
 ): CollectedMuseum[] {
   const held = heldBy(pool, placements);
+  const left = leftBy(pool, times);
   const items: CollectedMuseum[] = [];
 
   for (const [venue, iconic] of tier.museums) {
@@ -185,7 +189,11 @@ function buildItems(
       label: row.label,
       admittedFor: admitting ? { qid: admitting.work.qid, label: admitting.work.label } : undefined,
       ...(admitting?.read && door ? { admissionWhy: doorWhy(admitting.work, admitting.read) } : {}),
-      artworks: works.map((work) => readContent(work, door)),
+      // What hangs here with when it came, then what left on a stated day (#2622).
+      artworks: [
+        ...works.map((work) => ({ ...readContent(work, door), linkPeriods: times.at(work.qid, venue) })),
+        ...(left.get(venue) ?? []).map(({ work, periods }) => ({ ...readContent(work, door), linkPeriods: periods })),
+      ],
       details: {
         museumQid: venue,
         museumLabel: row.label,
@@ -201,6 +209,15 @@ function buildItems(
     });
   }
   return items.sort((a, b) => b.artworks.length - a.artworks.length);
+}
+
+/** The works each admitted venue holds no longer, with the view of when each was there. */
+function leftBy(pool: Map<string, PoolWork>, times: LinkTimes): Map<string, Array<{ work: PoolWork; periods: LinkPeriod[] }>> {
+  const left = new Map<string, Array<{ work: PoolWork; periods: LinkPeriod[] }>>();
+  for (const work of pool.values()) {
+    for (const [venue, periods] of times.left(work.qid)) left.set(venue, [...left.get(venue) ?? [], { work, periods }]);
+  }
+  return left;
 }
 
 /**
@@ -227,8 +244,8 @@ function nameFiltered(
   for (const work of pool.values()) {
     if (!admits(work)) continue;
     for (const statement of statements.get(work.qid) ?? []) {
-      // An unknown value named no venue to resolve.
-      if (statement.venue === null) continue;
+      // An unknown value named no venue to resolve, and a venue the work left is no candidate.
+      if (statement.venue === null || statement.ended) continue;
       const found = resolution(statement.venue);
       if ('venue' in found || filtered.has(statement.venue)) continue;
       filtered.set(statement.venue, {
@@ -428,7 +445,17 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
     current[qid] = venues.filter((venue) => admitted.has(venue));
   }
 
-  const items = buildItems(tier, pool, current, graph, door);
+  const times = linkTimesOf({
+    statements,
+    venueOf: (qid) => {
+      const venue = resolver.resolve(qid);
+      return venue === null ? null : survivorOf(folds, venue);
+    },
+    placedToday: afterFolds,
+    written: current,
+    admitted,
+  });
+  const items = buildItems(tier, pool, current, graph, door, times);
   await withEnglishArticles(run, items.flatMap((item) => item.artworks));
   const venues = new Set(Object.values(placed).flat());
   // A venue named once: the unseen losses come last, so a venue the resolver or the art test

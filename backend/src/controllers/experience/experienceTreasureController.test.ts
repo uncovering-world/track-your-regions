@@ -23,7 +23,7 @@ vi.mock('../../db/index.js', () => ({
 import { pool } from '../../db/index.js';
 import {
   hideLostSql,
-  linkedForReaderSql,
+  linkSeenOnVisitSql,
   readableByIdSql,
   venuesSql,
 } from '../../db/readerPredicates.js';
@@ -51,7 +51,7 @@ function workRow(over: Record<string, unknown>): Record<string, unknown> {
   return {
     treasure_type: 'painting', artists: [], artists_curated: false, made: null, curated_fields: [], venue_count: 1,
     venues: null, image_url: null, sitelinks_count: 0, is_iconic: false, image_credit: null, found_at: null, found_at_site: null, from_site: null,
-    kind_ids: [], wikipedia_url: null, wikipedia_read: false,
+    kind_ids: [], wikipedia_url: null, wikipedia_read: false, here_today: true, left_at: null,
     ...over,
   };
 }
@@ -97,6 +97,28 @@ describe('getExperienceTreasures gate', () => {
     expect(res.json.mock.calls[0][0].treasures[0]).toMatchObject({
       curated_fields: ['name'], venue_count: 11,
     });
+  });
+
+  it('answers the works that left on a stated day apart from the works there today (#2622)', async () => {
+    // The Gardner: two works hang there, and the Concert left in the theft of
+    // 18 March 1990; a work whose link ended on no stated day is on neither list.
+    const theft = { year: 1990, month: 3, day: 18, span: null, circa: false };
+    mockedQuery.mockResolvedValueOnce({ rows: [
+      workRow({ id: 1, external_id: 'Q1', name: 'El Jaleo' }),
+      workRow({ id: 2, external_id: 'Q1169395', name: 'The Concert', here_today: false, left_at: { ending: 'lost', until: theft, tickable: true } }),
+      workRow({ id: 3, external_id: 'Q3', name: 'Undated', here_today: false, left_at: { ending: null, until: null, tickable: true } }),
+    ] });
+    const res = makeRes();
+
+    await answerRoute(routeAt(experienceReadRoutes, '/:id/treasures'), { params: { id: '49135' } } as never, res as never);
+
+    const sql = String(mockedQuery.mock.calls[0][0]);
+    expect(sql).toContain('et.missing_since IS NULL');
+    expect(sql).not.toContain('AND et.here_today');
+    const body = res.json.mock.calls[0][0];
+    expect(body.treasures.map((work: { name: string }) => work.name)).toEqual(['El Jaleo']);
+    expect(body.total).toBe(1);
+    expect(body.noLonger).toEqual([expect.objectContaining({ name: 'The Concert', left: { ending: 'lost', until: theft, tickable: true } })]);
   });
 
   it('marks each work with the kinds that hold it here, once per work (#1263)', async () => {
@@ -294,7 +316,7 @@ describe('a viewed claim can only be added for a link that was showable', () => 
 
     const linkSql = String((mockedQuery.mock.calls.find(
       (call) => String(call[0]).includes('experience_treasures et')) as [string, unknown[]])[0]);
-    expect(linkSql).toContain(linkedForReaderSql());
+    expect(linkSql).toContain(linkSeenOnVisitSql());
   });
 });
 

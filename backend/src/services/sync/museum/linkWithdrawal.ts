@@ -46,6 +46,12 @@ export interface LinkReconciliation {
   /** Every work the run offers here, by the id the upsert answered with. */
   offered: number[];
   /**
+   * The works the run reads as gone from here on a stated day (#2622): the run
+   * still places them, so none is marked, and none is restored here, since the
+   * museum's lock links each with its ended period in one transaction.
+   */
+  kept?: number[];
+  /**
    * Works this run places at another admitted museum and not here, by the
    * source's own id — the ones whose visible link is held while their new
    * place is not yet readable (decision 5). From the run's proposal, not the
@@ -87,7 +93,7 @@ const runMembershipSql = (sourceParam: string) =>
  * as a returned point is. Named from the stored work rather than the offer,
  * because a claimed name is the one a reader will find.
  */
-async function restore(
+export async function restoreLinks(
   client: PoolClient, experienceId: number, offered: number[],
 ): Promise<ContentItem[]> {
   const result = await client.query(
@@ -234,7 +240,7 @@ async function mark(
  */
 export async function reconcileLinks(
   experienceId: number,
-  { sourceId, offered, placedElsewhere, withdraw }: LinkReconciliation,
+  { sourceId, offered, kept = [], placedElsewhere, withdraw }: LinkReconciliation,
 ): Promise<LinkDelta> {
   const client = await pool.connect();
   let unusable: Error | undefined;
@@ -249,8 +255,8 @@ export async function reconcileLinks(
     // outside the rule for the reason `locks.ts` gives — each of its
     // statements is its own transaction.
     await lockExperience(client, experienceId);
-    const returned = await restore(client, experienceId, offered);
-    const withdrawn = withdraw ? await mark(client, experienceId, sourceId, offered, placedElsewhere) : [];
+    const returned = await restoreLinks(client, experienceId, offered);
+    const withdrawn = withdraw ? await mark(client, experienceId, sourceId, [...offered, ...kept], placedElsewhere) : [];
     await client.query('COMMIT');
     return { returned, withdrawn };
   } catch (error) {

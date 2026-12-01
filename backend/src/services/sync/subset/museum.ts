@@ -25,8 +25,9 @@ import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
 import {
   articleUrl, bestStatements, hasEnded, itemOf, itemsOf, picturesOf, standingStatements, textOf, wktOf,
 } from './values.js';
-import { statedDateOf } from './standing.js';
-import { madeDateOf } from '../statedDate.js';
+import { JULIAN_CALENDAR, statedDateOf, statedTime } from './standing.js';
+import { madeDateOf, type StatedDate } from '../statedDate.js';
+import { statementTimeOf } from '../museum/linkPeriods.js';
 
 /** Wikidata's *unknown value*, which WDQS writes as a skolem node. */
 const isUnknown = (value: CompactValue): boolean =>
@@ -126,13 +127,32 @@ export async function subsetVenueStatements(works: string[]): Promise<RawStateme
   });
 }
 
-/** One statement read as a venue statement, or none: deprecated, ended, or naming no item. */
+/** A qualifier's times as dates are read: its value with its precision and its calendar. */
+function qualifierDates(values: readonly unknown[] | undefined): StatedDate[] {
+  return (values ?? []).flatMap((value) => {
+    const time = value as { time?: string; precision?: number; calendarmodel?: string } | null;
+    const stated = statedTime(time?.time, time?.precision);
+    return stated ? [{ time: stated, julian: Boolean(time?.calendarmodel?.endsWith(`/${JULIAN_CALENDAR}`)), circa: false }] : [];
+  });
+}
+
+/**
+ * One statement read as a venue statement, or none: deprecated, or naming no
+ * item. An ended one is kept and marked, with when it held, as the live door
+ * reads it (`fetchVenueStatements`).
+ */
 function venueStatement(work: string, property: 'P195' | 'P276', statement: CompactStatement): RawStatement[] {
-  if (statement.rank === 'deprecated' || hasEnded(statement)) return [];
+  if (statement.rank === 'deprecated') return [];
   const unknown = isUnknown(statement.value);
   const venue = itemOf(statement.value);
   if (!unknown && !venue) return [];
-  return [{ work, venue: unknown ? null : venue, property, rank: statement.rank === 'preferred' ? 'preferred' : 'normal' }];
+  const qualifiers = statement.qualifiers ?? {};
+  const causes = (qualifiers.P1534 ?? []).map((value) => itemOf(value)).filter((item): item is string => item !== null);
+  return [{
+    work, venue: unknown ? null : venue, property, rank: statement.rank === 'preferred' ? 'preferred' : 'normal',
+    ended: hasEnded(statement),
+    held: statementTimeOf(statement.id, qualifierDates(qualifiers.P580), qualifierDates(qualifiers.P582), causes),
+  }];
 }
 
 /** A time value's year, month and day, signed as Wikidata's JSON writes them, or null for none. */

@@ -12,7 +12,7 @@
 import { z } from 'zod/v4';
 import { CHECK_VALUES } from '../../db/schema.generated.js';
 import { TEXT_SOURCES } from '@tyr/shared/textCredits';
-import { CLOSURE_REASONS, DATE_SPANS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
+import { CLOSURE_REASONS, DATE_SPANS, LINK_ENDINGS, PLACE_ENDINGS } from '@tyr/shared/lifetime';
 import { MAKER_ROLES } from '@tyr/shared/makers';
 
 /** Whose text the description is, which the reader is shown beside it (ADR-0149). */
@@ -639,10 +639,30 @@ export const ExperienceTreasure = z.strictObject({
 }).describe('A work inside an object: an artwork, an artifact.');
 export type ExperienceTreasure = z.infer<typeof ExperienceTreasure>;
 
+export const WorkLeft = z.strictObject({
+  ending: z.enum(LINK_ENDINGS).nullable().describe(
+    'How the work left, where its source says: moved to another place, stolen, lost (where it went is not known), or destroyed.',
+  ),
+  until: EndDay.nullable().describe('When it left, to its precision.'),
+  tickable: z.boolean().describe(
+    'Whether seeing it here can be recorded: not where it left before 1900 (ADR-0225 decision 44).',
+  ),
+}).describe('When and how a work left the place (#2622).');
+export type WorkLeft = z.infer<typeof WorkLeft>;
+
+export const NoLongerWork = ExperienceTreasure.extend({
+  left: WorkLeft,
+}).describe('A work that was at the place and left on a stated day (#2622).');
+export type NoLongerWork = z.infer<typeof NoLongerWork>;
+
 export const ExperienceTreasuresResponse = z.strictObject({
   experienceId: z.number().int(),
-  treasures: z.array(ExperienceTreasure),
-  total: z.number().int(),
+  treasures: z.array(ExperienceTreasure).describe('What is here today.'),
+  total: z.number().int().describe('How many works are here today, never the ones that left.'),
+  noLonger: z.array(NoLongerWork).describe(
+    'The works that left on a stated day, for the section at the end of the list (#2622): The Concert, stolen from'
+    + ' the Isabella Stewart Gardner Museum in 1990. A work its source merely stopped placing is in neither list.',
+  ),
 }).describe('The works an object holds.');
 export type ExperienceTreasuresResponse = z.infer<typeof ExperienceTreasuresResponse>;
 

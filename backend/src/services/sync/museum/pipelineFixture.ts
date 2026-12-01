@@ -48,7 +48,8 @@ interface FixtureWork {
   artists?: string[];
   year?: number;
   /** `venue: UNKNOWN` is a statement whose value is Wikidata's *unknown value* (#868). */
-  statements: { property: 'P195' | 'P276'; venue: string; rank?: 'preferred' | 'normal' }[];
+  /** `ended` is a statement carrying an end time (`pq:P582`): a venue the work left (#2622). */
+  statements: { property: 'P195' | 'P276'; venue: string; rank?: 'preferred' | 'normal'; ended?: boolean }[];
   /**
    * Every `P31` the item carries, as the venue-side by-id question answers
    * (#890); `cls` alone where absent. A class no museum root reaches keeps the
@@ -406,12 +407,12 @@ export const WORKS: Record<string, FixtureWork> = {
     classes: [{ qid: SIDE_CLASS, label: 'wall decoration' }, { qid: FRESCO, label: 'fresco' }],
     statements: [],
   },
-  // A pool work Wikidata places nowhere: a fresco the closure collects, with no
-  // statement, that a shelf files at the Louvre (ADR-0166).
+  // A pool work Wikidata places nowhere today: a fresco the closure collects,
+  // whose one statement ended, that a shelf files at the Louvre (ADR-0166).
   Q900957: {
     label: 'Pool Fresco Only Wikipedia Places', sitelinks: 24, cls: FRESCO, clsLabel: 'fresco',
     classes: [{ qid: FRESCO, label: 'fresco' }],
-    statements: [],
+    statements: [{ property: 'P276', venue: 'Q29286', ended: true }],
   },
   // A pool work typed a site beside its class, placed nowhere, filed on a shelf:
   // the kind's place test keeps it out of the shelf's placement too (ADR-0166).
@@ -522,6 +523,7 @@ function statementRows(qids: string[]): SparqlBinding[] {
         rel: { value: s.property },
         venue: s.venue === UNKNOWN ? { value: UNKNOWN_VALUE } : uri(s.venue),
         rank: { value: `${RANK}${s.rank === 'preferred' ? 'Preferred' : 'Normal'}Rank` },
+        ...(s.ended ? { ended: { value: '_:unknown' } } : {}),
       });
     }
   }
@@ -574,7 +576,7 @@ function holdingRows(venues: string[], floor: number): SparqlBinding[] {
   for (const [qid, work] of Object.entries(WORKS)) {
     if (work.sitelinks < floor) continue;
     for (const s of work.statements) {
-      if (s.venue === UNKNOWN || !venues.includes(s.venue)) continue;
+      if (s.venue === UNKNOWN || s.ended || !venues.includes(s.venue)) continue;
       rows.push({
         w: uri(qid),
         sl: { value: String(work.sitelinks) },
