@@ -16,7 +16,8 @@ import type {
 } from '../../api/responses/experiences.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 import type { TextSource } from '@tyr/shared/textCredits';
-import { commemoratesOf, depictsOf, type CommemoratedSubject as StoredSubject } from '@tyr/shared/commemorates';
+import type { CommemoratedSubject as StoredSubject } from '@tyr/shared/commemorates';
+import type { HeldLines } from '../../db/subjectWriter.js';
 import { placeTimeOf } from './placeTime.js';
 import type { PlaceMarks } from './closureMarks.js';
 
@@ -43,18 +44,9 @@ export function creditOf(credit: ImageCredit | null): ImageCredit | null {
 }
 
 /**
- * Whom or what a place commemorates, as `metadata.commemorates` stores it, key
- * by key (`commemoratesOf`): none where the place holds no such value.
+ * A line's subjects as the answer names them (`subjectWriter.ts`, #2650): none
+ * where the place holds no line, or a curator's line naming nobody.
  */
-function commemoratedOf(metadata: Record<string, unknown> | null): CommemoratedSubject[] {
-  return servedSubjects(commemoratesOf(metadata?.commemorates)?.subjects);
-}
-
-/** The people and figures a work depicts, as `metadata.depicts` stores it (#2404, #2436): none where it holds none. */
-function depictedOf(metadata: Record<string, unknown> | null): CommemoratedSubject[] {
-  return servedSubjects(depictsOf(metadata?.depicts)?.subjects);
-}
-
 function servedSubjects(subjects: StoredSubject[] | undefined): CommemoratedSubject[] {
   return (subjects ?? []).map(subject => ({
     qid: subject.item, label: subject.label, article_url: subject.articleUrl, role: subject.role ?? null,
@@ -244,6 +236,7 @@ export interface ExperienceDetailRow extends PlacePosition {
 
 export function experienceDetailOf(
   row: ExperienceDetailRow, regions: ExperienceRegionRef[], marks: PlaceMarks = { closure: null, season: null },
+  lines: HeldLines = {},
 ): ExperienceDetail {
   return {
     id: row.id,
@@ -262,8 +255,9 @@ export function experienceDetailOf(
     image_credit: creditOf(row.image_credit),
     metadata: row.metadata,
     date_inscribed: row.date_inscribed,
-    commemorates: commemoratedOf(row.metadata),
-    depicts: depictedOf(row.metadata),
+    // Whom the place commemorates and what it depicts, read from its lines (#2144, #2404, #2650).
+    commemorates: servedSubjects(lines.commemorates?.value.subjects),
+    depicts: servedSubjects(lines.depicts?.value.subjects),
     created_at: iso(row.created_at),
     updated_at: iso(row.updated_at),
     source_membership: row.source_membership,

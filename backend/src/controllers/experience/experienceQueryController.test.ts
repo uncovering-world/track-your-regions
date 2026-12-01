@@ -11,6 +11,12 @@ vi.mock('./closureMarks.js', async (importOriginal) => ({
   marksOf: vi.fn(async () => new Map()),
   marksOfPlace: vi.fn(async () => ({ closure: null, season: null })),
 }));
+// A place's subject lines are read in a statement of their own beside the card
+// (`subjectWriter.ts`, held by `subjectLines.db.test.ts`), so they answer none here.
+vi.mock('../../db/subjectWriter.js', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../db/subjectWriter.js')>()),
+  placeSubjectLines: vi.fn(async () => ({})),
+}));
 
 import { pool } from '../../db/index.js';
 import {

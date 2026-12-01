@@ -22,6 +22,7 @@ import {
 import { KIND_FACT_KEYS, isKindFact } from '../../services/sync/kindFacts.js';
 import type { ContentsByKind } from '../../services/sync/types.js';
 import { isHeritageField } from '../../services/sync/heritageWrites.js';
+import { isSubjectLineField, proposedLines, type PublishedLines } from '../../services/sync/subjectWrites.js';
 import type { HeritageField } from '@tyr/shared/heritage';
 import {
   answeredHeldRows, heldRowKey, type HeldAnswer, type HeldRowRef,
@@ -30,7 +31,6 @@ import { namedRowReached, selectedFilter, type HeldSelection } from './heldSelec
 import type { PoolClient } from 'pg';
 import { isDisplayablePictureUrl } from '../../types/urlSafety.js';
 import { tidyLabel } from '@tyr/shared/labels';
-import { keepSubjectsOnOneLine, SUBJECT_LINES, type OpenLines } from './subjectLines.js';
 
 /** One entry of a run's `changed_fields`, as the changeset stores it. */
 export interface ProposedField {
@@ -514,6 +514,11 @@ export interface HeldFieldWrites {
    * written on the membership being published (`publishHeritage`, #2648).
    */
   heritage?: Array<{ field: HeritageField; value: unknown }>;
+  /**
+   * The place's subject lines, where this call publishes one (`publishSubjects`,
+   * #2650), with the other line as the proposal still offers it.
+   */
+  subjects?: PublishedLines;
   /** `$1` is the experience id; the rest is whatever the assignments bound. */
   params: unknown[];
   applied: string[];
@@ -585,11 +590,9 @@ function objectRow(field: string): HeldRowRef {
  * publishes, as it proposes them (#2476). A line a curator claimed is not
  * among them: no publish writes it, so the curator's list is the one that stays.
  */
-function openLines(open: ProposedField[], selected: ProposedField[], claimed: string[]): OpenLines {
-  return Object.fromEntries(open
-    .filter(field => !selected.includes(field) && (SUBJECT_LINES as readonly string[]).includes(field.field)
-      && !claimed.includes(claimKeyFor(field.field)))
-    .map(field => [field.field, field.new]));
+function openLines(open: ProposedField[], selected: ProposedField[], claimed: string[]): PublishedLines['open'] {
+  return proposedLines(open.filter(field => !selected.includes(field) && isSubjectLineField(field.field)
+    && !claimed.includes(claimKeyFor(field.field))));
 }
 
 /**
@@ -609,6 +612,11 @@ function writeOneHeld(
   }
   if (isHeritageField(field.field)) {
     writes.heritage = [...writes.heritage ?? [], { field: field.field, value: field.new ?? null }];
+    writes.applied.push(field.field);
+    return;
+  }
+  // A subject line is rows of its own (#2650), written after the place's columns.
+  if (isSubjectLineField(field.field)) {
     writes.applied.push(field.field);
     return;
   }
@@ -744,8 +752,9 @@ export async function heldFieldWrites(
     { imageUrl: before.image_url, credit: creditOf(before.metadata) },
     writes.applied.includes('imageUrl'),
   );
-  const next = nextMetadata(before.metadata, writable, claimed, pin);
-  const metadata = next && keepSubjectsOnOneLine(next, writable.map(field => field.field), openLines(open, selected, claimed));
+  const metadata = nextMetadata(before.metadata, writable, claimed, pin);
+  const taken = proposedLines(writable);
+  if (Object.keys(taken).length > 0) writes.subjects = { taken, open: openLines(open, selected, claimed) };
   if (metadata !== null) {
     writes.assignments.push(`metadata = ${bind(JSON.stringify(metadata))}::jsonb`);
     writes.applied.push(...writable.filter(field => isMetadataField(field.field) && !isKindFactField(field.field))

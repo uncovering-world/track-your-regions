@@ -1,11 +1,13 @@
 /**
  * Publishing a run's two subject lines one at a time (#2476): each line is
  * reconciled against the other as the same proposal leaves it, so the order of
- * the two answers does not decide what the card says. Istanbul's Republic
- * Monument (Q1143790) is the case: run 919 proposed its dedication as Atatürk,
- * read from its memorials category, in place of the five people it depicts,
- * and the four others under *Depicts*. Published *Depicts* first, the four were
- * read as doubled by the dedication being replaced, and the line was lost.
+ * the two answers does not decide what the card says, and no subject ever
+ * stands on both lines, which the one-line index refuses (#2650). Istanbul's
+ * Republic Monument (Q1143790) is the case: run 919 proposed its dedication as
+ * Atatürk, read from its memorials category, in place of the five people it
+ * depicts, and the four others under *Depicts*. Published *Depicts* first, the
+ * four were read as doubled by the dedication being replaced, and the line was
+ * lost.
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -27,35 +29,29 @@ vi.mock('../../services/sync/regionAssignmentService.js', () => ({
   assignRegionsForExperiences: vi.fn(async () => 3),
 }));
 
-import { grantScope, makeClient, mockedConnect, mockedQuery, only, publish } from './publishController.fixtures.js';
+import { grantScope, makeClient, mockedConnect, mockedQuery, publish } from './publishController.fixtures.js';
+import { takenLineWrites } from '../../services/sync/subjectWrites.js';
+import type { HeldLines } from '../../db/subjectWriter.js';
+import type { Commemorates, Depicts } from '@tyr/shared/commemorates';
 
 // The five figures as Wikidata's depicts statements name them, read off run 919's change.
-const subject = (item: string, label: string) => ({ item, label, articleUrl: null });
+const subject = (item: string, label: string) => ({ item, label, articleUrl: null, readFrom: 'category' as const });
 const ATATURK = subject('Q5152', 'Mustafa Kemal Atatürk');
 const FOUR = [
   subject('Q2636506', 'Semyon Aralov'), subject('Q186185', 'Kliment Voroshilov'),
   subject('Q328331', 'Fevzi Çakmak'), subject('Q183297', 'İsmet İnönü'),
 ];
-const OLD_DEDICATION = { via: 'depicts', subjects: [ATATURK, ...FOUR] };
-const NEW_DEDICATION = { via: 'memorials-category', subjects: [ATATURK] };
-const NEW_DEPICTS = { via: 'depicts', subjects: FOUR };
+const OLD_DEDICATION: Commemorates = { via: 'depicts', subjects: [ATATURK, ...FOUR] };
+const NEW_DEDICATION: Commemorates = { via: 'memorials-category', subjects: [ATATURK] };
+const NEW_DEPICTS: Depicts = { via: 'depicts', subjects: FOUR };
+const FOUR_NAMES = FOUR.map((s) => s.label);
 
-/** The place before the publish, and run 919's change of both lines. */
-const republicMonument = (
-  metadata: Record<string, unknown>, open: Array<'metadata.commemorates' | 'metadata.depicts'>, curated: string[] = [],
-) => makeClient({
-  row: { curation_state: 'verified', pending_change_sync_log_id: 53, metadata, curated_fields: curated },
-  proposal: [
-    { field: 'metadata.commemorates', old: OLD_DEDICATION, new: NEW_DEDICATION, held: true },
-    { field: 'metadata.depicts', old: undefined, new: NEW_DEPICTS, held: true },
-  ].filter(field => open.includes(field.field as never)),
-});
+/** The place's dedication, as Monuments & memorials' run wrote it. */
+const holding = (commemorates = OLD_DEDICATION, sourceIds = [6]): HeldLines => ({ commemorates: { value: commemorates, sourceIds } });
 
-const written = (queries: Array<{ sql: string; params: unknown[] }>) => {
-  const update = only(queries, 'UPDATE experiences');
-  const index = Number(/metadata = \$(\d+)/.exec(update.sql)![1]) - 1;
-  return JSON.parse(String(update.params[index]));
-};
+/** What a publish writes, as each line's subjects by name. */
+const names = (write: ReturnType<typeof takenLineWrites>) => Object.fromEntries(Object.entries(write)
+  .map(([line, value]) => [line, value?.value ? value.value.subjects.map((s) => s.label) : null]));
 
 beforeEach(() => {
   mockedQuery.mockReset();
@@ -63,51 +59,49 @@ beforeEach(() => {
 });
 
 describe('two subject lines published one at a time (#2476)', () => {
-  it('keeps the depicted people when Depicts is published before the dedication that still names them changes', async () => {
-    grantScope(6);
-    const { client, queries } = republicMonument({ commemorates: OLD_DEDICATION }, ['metadata.commemorates', 'metadata.depicts']);
-
-    await publish({ heldFields: ['metadata.depicts'], expectedSyncLogId: 53 }, client);
-
-    // Read against the proposed dedication, Atatürk alone, none of the four is doubled.
-    expect(written(queries)).toEqual({ commemorates: OLD_DEDICATION, depicts: NEW_DEPICTS });
+  it('moves the depicted people off the dedication that still names them, when Depicts is published first', () => {
+    // Read against the proposed dedication, Atatürk alone, none of the four is
+    // doubled; the dedication gives them up now, as its open change does.
+    const write = takenLineWrites(holding(), 6, { depicts: NEW_DEPICTS }, { commemorates: NEW_DEDICATION });
+    expect(names(write)).toEqual({ depicts: FOUR_NAMES, commemorates: ['Mustafa Kemal Atatürk'] });
   });
 
-  it('leaves the same card in either order', async () => {
-    grantScope(6);
-    const first = republicMonument({ commemorates: OLD_DEDICATION }, ['metadata.commemorates', 'metadata.depicts']);
-    await publish({ heldFields: ['metadata.commemorates'], expectedSyncLogId: 53 }, first.client);
-    expect(written(first.queries)).toEqual({ commemorates: NEW_DEDICATION });
-
-    grantScope(6);
-    const second = republicMonument({ commemorates: NEW_DEDICATION }, ['metadata.depicts']);
-    await publish({ heldFields: ['metadata.depicts'], expectedSyncLogId: 53 }, second.client);
-    expect(written(second.queries)).toEqual({ commemorates: NEW_DEDICATION, depicts: NEW_DEPICTS });
+  it('leaves the same card in either order, and as publishing both together does', () => {
+    const together = takenLineWrites(holding(), 6, { commemorates: NEW_DEDICATION, depicts: NEW_DEPICTS });
+    expect(names(together)).toEqual({ commemorates: ['Mustafa Kemal Atatürk'], depicts: FOUR_NAMES });
+    const first = takenLineWrites(holding(), 6, { commemorates: NEW_DEDICATION }, { depicts: NEW_DEPICTS });
+    expect(names(first)).toEqual({ commemorates: ['Mustafa Kemal Atatürk'] });
+    const second = takenLineWrites(holding(NEW_DEDICATION), 6, { depicts: NEW_DEPICTS });
+    expect(names(second)).toEqual({ depicts: FOUR_NAMES });
   });
 
-  it("reads a dedication a curator claimed as the curator's, not as the run proposes it", async () => {
-    grantScope(6);
-    // A curator kept the five as whom it commemorates: no publish writes that
-    // line, so Depicts is cleared against it whether published alone or together.
-    const curators = { via: 'curator', subjects: [ATATURK, ...FOUR] };
-    const alone = republicMonument({ commemorates: curators }, ['metadata.commemorates', 'metadata.depicts'], ['metadata.commemorates']);
-    await publish({ heldFields: ['metadata.depicts'], expectedSyncLogId: 53 }, alone.client);
-    expect(written(alone.queries)).toEqual({ commemorates: curators });
-
-    grantScope(6);
-    const together = republicMonument({ commemorates: curators }, ['metadata.commemorates', 'metadata.depicts'], ['metadata.commemorates']);
-    await publish({ heldFields: ['metadata.commemorates', 'metadata.depicts'], expectedSyncLogId: 53 }, together.client);
-    expect(written(together.queries)).toEqual({ commemorates: curators });
+  it("reads a dedication a curator claimed as the curator's, and never writes it", () => {
+    // A curator kept the five as whom it commemorates: no publish takes that
+    // line, so it is not open, and Depicts is cleared against it.
+    const curators: Commemorates = { via: 'curator', subjects: [ATATURK, ...FOUR] };
+    expect(names(takenLineWrites(holding(curators, [11]), 6, { depicts: NEW_DEPICTS }))).toEqual({ depicts: null });
   });
 
-  it('still reads the dedication the place holds once its change is answered', async () => {
+  it('still reads the dedication the place holds once its change is answered', () => {
+    expect(names(takenLineWrites(holding(), 6, { depicts: NEW_DEPICTS }))).toEqual({ depicts: null });
+  });
+});
+
+describe('what the publish hands the subject writer', () => {
+  it("writes the line it takes as the membership's source read it, and no metadata", async () => {
     grantScope(6);
-    // The curator kept the old dedication: its change is no longer open, so
-    // the published line is cleared of the people it names, as before.
-    const { client, queries } = republicMonument({ commemorates: OLD_DEDICATION }, ['metadata.depicts']);
-
-    await publish({ heldFields: ['metadata.depicts'], expectedSyncLogId: 53 }, client);
-
-    expect(written(queries)).toEqual({ commemorates: OLD_DEDICATION });
+    const { client, queries } = makeClient({
+      row: { curation_state: 'verified', pending_change_sync_log_id: 53, metadata: {}, curated_fields: [], membership_source_id: 6 },
+      proposal: [
+        { field: 'subjects.commemorates', old: OLD_DEDICATION, new: NEW_DEDICATION, held: true },
+        { field: 'subjects.depicts', old: undefined, new: NEW_DEPICTS, held: true },
+      ],
+    });
+    await publish({ heldFields: ['subjects.depicts'], expectedSyncLogId: 53 }, client);
+    // The fake place holds no line, so the depicts line is written whole, by Monuments & memorials.
+    const inserted = queries.find((q) => q.sql.includes('INSERT INTO experience_subjects '));
+    expect(JSON.parse(String(inserted?.params[1])).map((row: { label: string; source_id: number }) => [row.label, row.source_id]))
+      .toEqual(FOUR.map((s) => [s.label, 6]));
+    expect(queries.some((q) => /UPDATE experiences[\s\S]*metadata =/.test(q.sql))).toBe(false);
   });
 });

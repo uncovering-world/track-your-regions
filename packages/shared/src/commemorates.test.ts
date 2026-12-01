@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  commemoratesOf, depictsOf, onBothLines, sameSubjects, subjectGroups, subjectLineParts, tidyRole, type SubjectLinePart,
+  commemoratesOf, depictsOf, sameSubjects, subjectGroups, subjectLineParts, tidyRole, type SubjectLinePart,
 } from './commemorates.js';
 
 // The Monument to Minin and Pozharsky (Q187531) depicts Dmitry Pozharsky (Q15756) and Kuzma Minin (Q469785).
@@ -62,18 +62,6 @@ describe('the figures a work depicts, as stored (#2404, #2421)', () => {
   it("finds a curator's list that names the run's figures the same", () => {
     expect(sameSubjects({ via: 'curator', subjects: [GARUDA] }, { via: 'main-subject', subjects: [GARUDA] })).toBe(true);
     expect(sameSubjects({ via: 'curator', subjects: [VISHNU, GARUDA] }, { via: 'main-subject', subjects: [GARUDA] })).toBe(false);
-  });
-});
-
-describe('a subject on both lines (#2421)', () => {
-  // Big Vishnu: Garuda (Q188676) read as commemorated, Vishnu (Q11380) and Garuda listed as depicted.
-  const VISHNU = { item: 'Q11380', label: 'Vishnu', articleUrl: null };
-  const GARUDA = { item: 'Q188676', label: 'Garuda', articleUrl: null };
-
-  it('names the items both lines list, a curator\'s list on either side included', () => {
-    expect(onBothLines({ via: 'statues-category', subjects: [GARUDA] }, { via: 'curator', subjects: [VISHNU, GARUDA] })).toEqual(['Q188676']);
-    expect(onBothLines({ via: 'curator', subjects: [GARUDA] }, { via: 'main-subject', subjects: [VISHNU] })).toEqual([]);
-    expect(onBothLines(undefined, { via: 'curator', subjects: [] })).toEqual([]);
   });
 });
 

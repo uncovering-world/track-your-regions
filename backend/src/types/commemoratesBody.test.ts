@@ -53,6 +53,15 @@ describe("a curator's list of whom a place commemorates", () => {
   it('refuses one subject named twice', () => {
     expect(parse([LINCOLN, { ...LINCOLN, label: 'Lincoln' }]).success).toBe(false);
   });
+
+  it("refuses an item or an article longer than the subject's row holds, rather than failing the write (#2650)", () => {
+    expect(parse([{ ...LINCOLN, item: `Q${'1'.repeat(15)}` }]).success).toBe(true);
+    expect(parse([{ ...LINCOLN, item: `Q${'1'.repeat(16)}` }]).success).toBe(false);
+    // A fragment passes as an English article, and is kept with it.
+    const fragment = (length: number) => `${LINCOLN.articleUrl}#${'a'.repeat(length - LINCOLN.articleUrl.length - 1)}`;
+    expect(parse([{ ...LINCOLN, articleUrl: fragment(1000) }]).success).toBe(true);
+    expect(parse([{ ...LINCOLN, articleUrl: fragment(1001) }]).success).toBe(false);
+  });
 });
 
 describe('an English Wikipedia article', () => {

@@ -17,14 +17,14 @@ const GODIVA = { item: 'Q106077', label: 'Lady Godiva', articleUrl: 'https://en.
 describe('a held line of subjects answered by an edit', () => {
   it("refuses the run's reading without the role the curator gave a figure", () => {
     const stored = { via: 'curator', subjects: [{ ...GODIVA, role: 'equestrian' }] };
-    expect(sameAsProposed('metadata.depicts', { via: 'depicts', subjects: [GODIVA] }, stored)).toBe(false);
-    expect(sameAsProposed('metadata.commemorates', { via: 'depicts', subjects: [GODIVA] }, stored)).toBe(false);
+    expect(sameAsProposed('subjects.depicts', { via: 'depicts', subjects: [GODIVA] }, stored)).toBe(false);
+    expect(sameAsProposed('subjects.commemorates', { via: 'depicts', subjects: [GODIVA] }, stored)).toBe(false);
   });
 
   it('publishes a reading that names the same figure in the same role', () => {
     const stored = { via: 'curator', subjects: [{ ...GODIVA, role: 'equestrian' }] };
-    expect(sameAsProposed('metadata.depicts', { via: 'depicts', subjects: [{ ...GODIVA, role: 'equestrian' }] }, stored)).toBe(true);
+    expect(sameAsProposed('subjects.depicts', { via: 'depicts', subjects: [{ ...GODIVA, role: 'equestrian' }] }, stored)).toBe(true);
     // A line with no role on either side is answered as it always was.
-    expect(sameAsProposed('metadata.depicts', { via: 'depicts', subjects: [GODIVA] }, { via: 'curator', subjects: [GODIVA] })).toBe(true);
+    expect(sameAsProposed('subjects.depicts', { via: 'depicts', subjects: [GODIVA] }, { via: 'curator', subjects: [GODIVA] })).toBe(true);
   });
 });
