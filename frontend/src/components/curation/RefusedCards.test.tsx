@@ -174,7 +174,7 @@ describe('a refusal a curator kept out', () => {
       </QueryClientProvider>,
     );
 
-    expect(screen.getByText(/Kept out on .* — recorded by the system: released when the batch answer of 14 September 2026 was read/))
+    expect(screen.getByText(/Kept out on .*\. Recorded by the system: released when the batch answer of 14 September 2026 was read/))
       .toBeInTheDocument();
     expect(screen.queryByText(/“/)).not.toBeInTheDocument();
   });
@@ -200,29 +200,32 @@ describe('a refusal under every bar of the world tier', () => {
 
   beforeEach(() => mockedFigures.mockReset().mockResolvedValue(AQUA));
 
-  it('claims it, asks the question and answers right under it', async () => {
+  it('says why it is out in its table, and answers under it, current first (#2703)', async () => {
     renderCard([aqua()]);
 
-    const claim = screen.getByText('The rule took it out of Archaeology: it is under every bar of the world tier.');
-    const question = screen.getByRole('heading', { name: 'Should Aqua Claudia be in Archaeology?' });
-    expect(claim.compareDocumentPosition(question) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(question.nextElementSibling).toContainElement(screen.getByRole('button', { name: 'Keep out' }));
+    const why = screen.getByText('Why it is out').closest('tr') as HTMLElement;
+    expect(within(why).getByText('Under every bar of the world tier')).toBeInTheDocument();
+    expect(within(why).getByText('the kind’s rule')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /Should Aqua Claudia be in/ })).toBeNull();
+    const keep = screen.getByRole('button', { name: 'Keep out' });
+    expect(why.compareDocumentPosition(keep) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(keep.compareDocumentPosition(screen.getByRole('button', { name: 'Put back' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(mockedFigures).toHaveBeenCalledWith(31);
   });
 
   it('folds the place against each bar, a dash where a guide does not use it, and links each source', async () => {
     renderCard([aqua()]);
 
-    // Closed until opened, as on the closure card: the claim and the question are what is read first.
+    // Closed until opened: the card's own table and its answers are what is read first.
     const fold = await screen.findByRole('button', { name: 'What we read about it, and where' });
     expect(fold).toHaveAttribute('aria-expanded', 'false');
     expect(screen.queryByText(/Readers are counted from/)).not.toBeVisible();
     fireEvent.click(fold);
     expect(fold).toHaveAttribute('aria-expanded', 'true');
-    const table = await screen.findByRole('table');
+    const table = (await screen.findAllByRole('table'))[1];
     const rows = within(table).getAllByRole('row').map((row) => row.textContent);
     expect(rows).toEqual([
-      'WhatAqua ClaudiaThe barSource',
+      'FieldAqua ClaudiaThe barRead from',
       'Wikipedia editions2434Wikipedia ↗',
       'Readers a year45,185147,700Page views ↗',
       'Readers a year, where a guide uses it—24,927Page views ↗',

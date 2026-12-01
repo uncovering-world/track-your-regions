@@ -1,31 +1,29 @@
 /**
- * An arrival's card shows the place itself and asks the kind's question
- * (#2185): the Dormition Cathedral in Kharkiv in its article's first sentence,
- * then "Is this a tower?" with the three answers in the question's words right
- * under it, and what the rule read folded below them (#2650): Turin Cathedral
- * against its run's bars and the kind's median.
+ * An arrival's card shows the place itself (#2185), then a table of what it was
+ * read as (#2703): the Dormition Cathedral in Kharkiv in its article's first
+ * sentence, then "Kind | Towers · Bell tower | Wikidata", why the rule let it in
+ * and where it stands, and the answers under the table, current first. What the
+ * rule weighed folds below them (#2650): Turin Cathedral against its run's bars
+ * and the kind's median.
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 
 vi.mock('../../api/articleLeads', () => ({ fetchArticleLead: vi.fn() }));
-vi.mock('../../api/kindNeighbours', () => ({ fetchKindNeighbours: vi.fn() }));
 vi.mock('../../api/kindRule', () => ({ fetchKindRule: vi.fn() }));
 vi.mock('../../api/admissionFigures', () => ({ fetchAdmissionFigures: vi.fn() }));
 
 import { fetchArticleLead } from '../../api/articleLeads';
-import { fetchKindNeighbours } from '../../api/kindNeighbours';
 import { fetchKindRule } from '../../api/kindRule';
 import { fetchAdmissionFigures, type AdmissionFigures } from '../../api/admissionFigures';
 import { GatedCard, leadStaleTime } from './WaitingToPublish';
-import { queryKeys } from '../../api/queryKeys';
 import type { GatedGroup } from './gatedGroup';
 
 const mockedLead = vi.mocked(fetchArticleLead);
-const mockedNeighbours = vi.mocked(fetchKindNeighbours);
 const mockedRule = vi.mocked(fetchKindRule);
 const mockedFigures = vi.mocked(fetchAdmissionFigures);
 
@@ -57,51 +55,63 @@ function renderCard(item: ReviewQueueItem, reuse?: QueryClient) {
   const sections: GatedGroup[] = [{ ...DORMITION, membershipId: item.membership_id ?? null, arrival: item }];
   client = reuse ?? new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
-    <QueryClientProvider client={client}>
-      <GatedCard sections={sections} onDone={() => {}} />
-    </QueryClientProvider>,
+    <MemoryRouter>
+      <QueryClientProvider client={client}>
+        <GatedCard sections={sections} onDone={() => {}} />
+      </QueryClientProvider>
+    </MemoryRouter>,
   );
+}
+
+/** A row of the card's own table, the first one on the card. */
+const factRow = (label: string) => within(screen.getAllByRole('table')[0]).getByText(label).closest('tr') as HTMLElement;
+/** The table the fold opens, under the card's own. */
+async function foldTable() {
+  await vi.waitFor(() => expect(screen.getAllByRole('table')).toHaveLength(2));
+  return screen.getAllByRole('table')[1];
 }
 
 beforeEach(() => {
   mockedLead.mockReset();
-  mockedNeighbours.mockReset().mockResolvedValue({ kept: null, refused: null });
   mockedRule.mockReset().mockResolvedValue({ keptOut: null, world: null, surroundings: null });
   mockedFigures.mockReset().mockResolvedValue({ ...TURIN, bars: null, median: null });
 });
 
-describe("an arrival's card asks its kind's question, its answers right under it (#2185, #2650)", () => {
-  it('asks "Is this a tower?" under the place, with nothing between the question and its answers', async () => {
+describe("an arrival's card is a table of what it was read as, its answers under it (#2185, #2650, #2703)", () => {
+  it('shows the place, the table, then the answers current first, and the day it arrived', async () => {
     mockedLead.mockResolvedValue(null);
-    renderCard(arrival());
+    renderCard(arrival({ latitude: 49.9921, longitude: 36.2307, first_asked_at: '2026-11-03T10:00:00Z' }));
 
-    const question = screen.getByRole('heading', { name: 'Is this a tower?' });
-    const place = screen.getByText('Dormition Cathedral, Kharkiv');
-    expect(place.compareDocumentPosition(question) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    const keep = screen.getByRole('button', { name: 'Keep' });
-    expect(question.nextElementSibling).toContainElement(keep);
-    // The object's line and the kind's neighbours come after the answers.
-    const object = screen.getByText(/Nobody has passed this yet/);
-    expect(keep.compareDocumentPosition(object) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'Is this a tower?' })).toBeNull();
+    expect(within(factRow('Kind')).getByText('Towers · Bell tower')).toBeInTheDocument();
+    expect(within(factRow('Kind')).getByRole('link', { name: 'Wikidata' }))
+      .toHaveAttribute('href', 'https://www.wikidata.org/wiki/Q4129512#P31');
+    expect(factRow('Location').textContent).toContain('49.9921, 36.2307');
+    const place = screen.getByRole('heading', { name: 'Dormition Cathedral, Kharkiv' });
+    const keep = screen.getByRole('button', { name: 'Keep it out' });
+    expect(place.compareDocumentPosition(keep) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const answers = keep.parentElement!;
+    expect(within(answers).getAllByRole('button').map(button => button.textContent)).toEqual(['Keep it out', 'Let it in', 'Another kind']);
+    expect(screen.getByText(/^Arrived (3 Nov 2026|Nov 3, 2026)\. Nobody but a curator sees it until it is let in\.$/)).toBeInTheDocument();
+    expect(screen.queryByText(/run \d/i)).toBeNull();
     expect(mockedLead).toHaveBeenCalledWith(DORMITION.id);
   });
 
-  it("claims the rule let Turin Cathedral in over the bars, and folds its figures against the bar and the kind's median", async () => {
+  it("says the rule let Turin Cathedral in over the bars, and folds its figures against the bar and the kind's median", async () => {
     mockedLead.mockResolvedValue(null);
     mockedFigures.mockResolvedValue(TURIN);
     renderCard(arrival({ name: 'Turin Cathedral', kind_id: 4, kind_name: 'Places of worship', kind_type: null }));
 
-    const claim = await screen.findByText('The rule lets it in: it is over the world tier’s bars.');
-    const question = screen.getByRole('heading', { name: /place of worship/ });
-    expect(claim.compareDocumentPosition(question) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(await screen.findByText('Over the world tier’s bars')).toBeInTheDocument();
+    expect(within(factRow('Why it is in')).getByText('the kind’s rule')).toBeInTheDocument();
     expect(mockedFigures).toHaveBeenCalledWith(88);
 
     const fold = screen.getByRole('button', { name: 'What we read about it, and where' });
     expect(fold).toHaveAttribute('aria-expanded', 'false');
     fold.click();
-    const table = await screen.findByRole('table');
+    const table = await foldTable();
     const rows = within(table).getAllByRole('row').map((row) => row.textContent);
-    expect(rows[0]).toMatch(/^WhatTurin CathedralThe barKind’s median.*Source$/);
+    expect(rows[0]).toMatch(/^FieldTurin CathedralThe barKind’s median.*Read from$/);
     expect(rows[1]).toBe('Wikipedia editions33169Wikipedia ↗');
     expect(rows[2]).toBe('Readers a year89,05048,29911,076Page views ↗');
     expect(within(table).getByRole('link', { name: 'Wikipedia ↗' }))
@@ -118,7 +128,7 @@ describe("an arrival's card asks its kind's question, its answers right under it
     }));
 
     fireEvent.click(await screen.findByRole('button', { name: 'What we read about it, and where' }));
-    const rows = within(await screen.findByRole('table')).getAllByRole('row').map((row) => row.textContent);
+    const rows = within(await foldTable()).getAllByRole('row').map((row) => row.textContent);
     expect(rows).toContain('Readers a year, where a guide uses it12,00010,351Page views ↗');
     expect(rows).toContain('A travel guide uses itYesWikivoyage ↗');
   });
@@ -131,9 +141,9 @@ describe("an arrival's card asks its kind's question, its answers right under it
       admission_whys: [{ kindId: 6, why: { code: 'admitted-by-a-mark', evidence: { editions: 9, readers: 12_000, guide: true, atlas: false, heritage: false } } }],
     }));
 
-    expect(await screen.findByText('The rule lets it in: it is over the world tier’s bars.')).toBeInTheDocument();
+    expect(await screen.findByText('Over the world tier’s bars')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'What we read about it, and where' }));
-    const rows = within(await screen.findByRole('table')).getAllByRole('row').map((row) => row.textContent);
+    const rows = within(await foldTable()).getAllByRole('row').map((row) => row.textContent);
     expect(rows).toHaveLength(3);
   });
 
@@ -143,7 +153,7 @@ describe("an arrival's card asks its kind's question, its answers right under it
     renderCard(arrival({ name: 'Turin Cathedral', kind_id: 4, kind_name: 'Places of worship', kind_type: null }));
 
     expect(await screen.findByText(/The figures the rule read could not be loaded\./)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Keep' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Let it in' })).toBeEnabled();
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(await screen.findByRole('button', { name: 'What we read about it, and where' })).toBeInTheDocument();
   });
@@ -153,13 +163,13 @@ describe("an arrival's card asks its kind's question, its answers right under it
     renderCard(arrival({ name: 'Turin Cathedral', kind_id: 4, kind_name: 'Places of worship', kind_type: null }));
 
     const fold = await screen.findByRole('button', { name: 'What we read about it, and where' });
-    expect(screen.queryByText(/The rule lets it in/)).toBeNull();
+    expect(screen.queryByText('Why it is in')).toBeNull();
     fold.click();
-    const rows = within(await screen.findByRole('table')).getAllByRole('row').map((row) => row.textContent);
+    const rows = within(await foldTable()).getAllByRole('row').map((row) => row.textContent);
     expect(rows[1]).toBe('Wikipedia editions33——Wikipedia ↗');
   });
 
-  it("shows the place in its article's first sentence, the article named by its title", async () => {
+  it("shows the place in its article's first sentence, the article linked once from the head's links", async () => {
     mockedLead.mockResolvedValue({
       placeId: DORMITION.id, title: 'Dormition Cathedral, Kharkiv', url: ARTICLE,
       sentence: 'The Dormition Cathedral is an Orthodox cathedral in Kharkiv, with a 90 m bell tower.',
@@ -167,9 +177,9 @@ describe("an arrival's card asks its kind's question, its answers right under it
     renderCard(arrival());
 
     expect(await screen.findByText(/The Dormition Cathedral is an Orthodox cathedral in Kharkiv/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Dormition Cathedral, Kharkiv ↗' })).toHaveAttribute('href', ARTICLE);
-    // The article is linked once, by its title, and the source's description gives way to the sentence.
-    expect(screen.queryByRole('link', { name: 'Wikipedia' })).toBeNull();
+    // The article is linked once, and the source's description gives way to the sentence.
+    expect(screen.getAllByRole('link', { name: 'Wikipedia' })).toHaveLength(1);
+    expect(screen.getByRole('link', { name: 'Wikipedia' })).toHaveAttribute('href', ARTICLE);
     expect(screen.queryByText('cathedral in Kharkiv, Ukraine')).toBeNull();
   });
 
@@ -203,12 +213,14 @@ describe("an arrival's card asks its kind's question, its answers right under it
     expect(await screen.findByText(/The Dormition Cathedral is an Orthodox cathedral/)).toBeInTheDocument();
 
     rerender(
-      <QueryClientProvider client={client}>
-        <GatedCard sections={[{ ...DORMITION, membershipId: 88, arrival: arrival({ wikipedia_url: null }) }]} onDone={() => {}} />
-      </QueryClientProvider>,
+      <MemoryRouter>
+        <QueryClientProvider client={client}>
+          <GatedCard sections={[{ ...DORMITION, membershipId: 88, arrival: arrival({ wikipedia_url: null }) }]} onDone={() => {}} />
+        </QueryClientProvider>
+      </MemoryRouter>,
     );
     expect(screen.queryByText(/The Dormition Cathedral is an Orthodox cathedral/)).toBeNull();
-    expect(screen.queryByRole('link', { name: 'Dormition Cathedral, Kharkiv ↗' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Wikipedia' })).toBeNull();
     expect(screen.getByText('cathedral in Kharkiv, Ukraine')).toBeInTheDocument();
   });
 
@@ -246,100 +258,70 @@ describe("an arrival's card asks its kind's question, its answers right under it
     expect(mockedLead).not.toHaveBeenCalled();
   });
 
-  it('says its type and answers Keep, Not a tower or Another kind', async () => {
-    mockedLead.mockResolvedValue(null);
-    renderCard(arrival());
-
-    expect(screen.getByText('Type: Bell tower')).toBeInTheDocument();
-    const answers = screen.getAllByRole('button').map(button => button.textContent);
-    expect(answers).toEqual(expect.arrayContaining(['Keep', 'Not a tower', 'Another kind…']));
-  });
-
-  it('asks a square or street, and a kind with no types says none', async () => {
+  it('keeps it out of a square or street with "Not a square or street" first among the reasons', async () => {
     mockedLead.mockResolvedValue(null);
     renderCard(arrival({
       id: 51004, name: 'Boulevard Périphérique', kind_id: 9, kind_name: 'Squares & streets', kind_type: 'street',
     }));
-    expect(screen.getByRole('heading', { name: 'Is this a square or street?' })).toBeInTheDocument();
-    expect(within(screen.getByRole('heading', { name: 'Is this a square or street?' }).parentElement!)
-      .getByRole('button', { name: 'Not a square or street' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Keep it out' }));
+    expect(within(screen.getByRole('menu')).getAllByRole('menuitem')[0]).toHaveTextContent('Not a square or street');
   });
 
-  it('asks an art museum, with no type line for a kind that files none', async () => {
+  it('names an art museum by its kind alone, which files no types', async () => {
     mockedLead.mockResolvedValue(null);
     renderCard(arrival({
       id: 4012, name: 'Buckingham Palace', kind_id: 2, kind_name: 'Art Museums', kind_type: null,
     }));
-    expect(screen.getByRole('heading', { name: 'Is this an art museum?' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Not an art museum' })).toBeInTheDocument();
-    expect(screen.queryByText(/^Type:/)).toBeNull();
+    expect(within(factRow('Kind')).getByText('Art Museums')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Keep it out' }));
+    expect(screen.getByRole('menuitem', { name: 'Not an art museum' })).toBeInTheDocument();
   });
 
-  it("shows a kept and a refused place of its kind and type, each opening its own card", async () => {
+  it("credits a point another kind's place already holds to the catalogue, not to this record", () => {
     mockedLead.mockResolvedValue(null);
-    mockedNeighbours.mockResolvedValue({
-      kept: { placeId: 40682, name: 'Pagoda of Fogong Temple', imageUrl: null, imageCredit: null },
-      refused: { placeId: 15020, name: 'Mast of a radio station', imageUrl: null, imageCredit: null, why: { code: 'curator', evidence: {} }, answerReasonCode: null },
-    });
-    renderCard(arrival());
+    renderCard(arrival({ latitude: 49.9921, longitude: 36.2307, seen_in: ['Places of worship'] }));
 
-    const block = await screen.findByRole('region', { name: 'Towers in the catalogue' });
-    expect(await within(block).findByText('— kept')).toBeInTheDocument();
-    expect(within(block).getByText('— kept out by a curator')).toBeInTheDocument();
-    expect(within(block).getByRole('button', { name: 'Curate Pagoda of Fogong Temple' })).toBeInTheDocument();
-    expect(mockedNeighbours).toHaveBeenCalledWith(88);
+    expect(within(factRow('Location')).getByText('the catalogue')).toBeInTheDocument();
+    expect(within(factRow('Location')).queryByRole('link', { name: 'Wikidata' })).toBeNull();
   });
 
-  it("says a refused neighbour's own reason, never \"not a tower\" for a refusal about its fame", async () => {
+  it('links the places of its type it was measured against, and says how it stands among them', async () => {
     mockedLead.mockResolvedValue(null);
-    mockedNeighbours.mockResolvedValue({
-      kept: null,
-      refused: {
-        placeId: 51230, name: 'Torre Scappi', imageUrl: null, imageCredit: null,
-        why: { code: 'under-surroundings-editions', evidence: { editions: 1, floor: 2 } }, answerReasonCode: null,
+    renderCard(arrival({
+      crowding: {
+        limit: 10, radiusKm: 10, around: 3, shadowed: false, outrankedBy: null,
+        measured: true, betterKnown: 0, measuringRun: null, measurable: true,
       },
-    });
-    renderCard(arrival());
+    } as Partial<ReviewQueueItem>));
 
-    const block = await screen.findByRole('region', { name: 'Towers in the catalogue' });
-    expect(await within(block).findByText('— 1 Wikipedia edition, too few for its surroundings')).toBeInTheDocument();
-    expect(within(block).queryByText(/not a tower/)).toBeNull();
+    const why = factRow('Why it is in');
+    expect(within(why).getByRole('link', { name: /^3 .* within 10 km$/ })).toBeInTheDocument();
+    expect(within(why).getByText(/^No better-known .* stands within 10 km of it\.$/)).toBeInTheDocument();
   });
 
-  it('says a hand-written refusal once, with no second "kept out"', async () => {
+  it('counts no neighbours for a place no run has measured yet, and says so', async () => {
     mockedLead.mockResolvedValue(null);
-    mockedNeighbours.mockResolvedValue({
-      kept: null,
-      refused: { placeId: 51231, name: 'Old Water Tower', imageUrl: null, imageCredit: null, why: { code: 'editorial', evidence: { note: 'a water tank, not a tower to visit' } }, answerReasonCode: null },
-    });
-    renderCard(arrival());
+    renderCard(arrival({
+      crowding: {
+        limit: 10, radiusKm: 10, around: 0, shadowed: false, outrankedBy: null,
+        measured: false, betterKnown: 0, measuringRun: null, measurable: true,
+      },
+    } as Partial<ReviewQueueItem>));
 
-    const block = await screen.findByRole('region', { name: 'Towers in the catalogue' });
-    expect(await within(block).findByText(/— kept out by hand: a water tank/i)).toBeInTheDocument();
-    expect(within(block).queryByText(/kept out: kept out/i)).toBeNull();
+    const why = factRow('Why it is in');
+    expect(within(why).queryByRole('link', { name: /within 10 km/ })).toBeNull();
+    expect(within(why).getByText(/^Not measured yet/)).toBeInTheDocument();
   });
 
-  it("keys the neighbours under the queue's key, so an answer or a closed card reads them again", () => {
-    const queue = queryKeys.curation.reviewQueueAll;
-    expect(queryKeys.curation.kindNeighbours(88).slice(0, queue.length)).toEqual([...queue]);
-  });
-
-  it("keeps the heading with the kind's rule behind ⓘ where no neighbour was answered yet", async () => {
+  it("puts the kind's rule behind ⓘ beside where the reason was read", async () => {
     mockedLead.mockResolvedValue(null);
     mockedRule.mockResolvedValue({ keptOut: [{ why: { code: 'not-this-kind', evidence: { label: 'lighthouse' } }, unless: null, unlessTypes: [] }], world: null, surroundings: null });
+    mockedFigures.mockResolvedValue(TURIN);
     renderCard(arrival());
 
-    const block = await screen.findByRole('region', { name: 'Towers in the catalogue' });
-    expect(within(block).getByRole('button', { name: 'how Towers decides' })).toBeInTheDocument();
+    const why = await screen.findByText('Over the world tier’s bars');
+    const row = why.closest('tr') as HTMLElement;
+    expect(await within(row).findByRole('button', { name: 'how Towers decides' })).toBeInTheDocument();
     expect(mockedRule).toHaveBeenCalledWith(7);
-    expect(within(block).queryByText(/— kept/)).toBeNull();
-  });
-
-  it('draws no block for a kind with no types, no rule read and no answered neighbour', async () => {
-    mockedLead.mockResolvedValue(null);
-    renderCard(arrival({ id: 4012, name: 'Buckingham Palace', kind_id: 2, kind_name: 'Art Museums', kind_type: null }));
-    await vi.waitFor(() => expect(mockedRule).toHaveBeenCalled());
-    await vi.waitFor(() => expect(mockedNeighbours).toHaveBeenCalled());
-    expect(screen.queryByRole('region', { name: 'Art Museums in the catalogue' })).toBeNull();
   });
 });

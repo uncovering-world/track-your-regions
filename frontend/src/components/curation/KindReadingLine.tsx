@@ -5,9 +5,10 @@
  * where it belongs instead, or that no kind does.
  *
  * Shown only where Jev names something other than the kind the place is
- * arriving in, as the visit reading is (#1926): an echo of the card is a line
- * a curator learns to skip. The line is words alone. A live kind is chosen
- * when the curator opens the arrival's own "Another kind…"
+ * arriving in and is sure of it (`JEV_SURE`), as the visit reading is (#1926,
+ * #2703): an echo of the card, or a near coin toss, is a line a curator learns
+ * to skip. The line is words alone, with no figure. A live kind is chosen
+ * when the curator opens the arrival's own "Another kind ▾"
  * (`suggestedKindOf`), so one control moves a place; the line promises
  * nothing of it, since the form offers only the kinds the curator's scope
  * reaches, and opens with nothing chosen otherwise. Where the place has a
@@ -22,6 +23,7 @@ import { Box, Button, Stack, Typography } from '@mui/material';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { answerPlannedKind, suggestKind, type KindSuggestion } from '../../api/curation';
 import { queryKeys } from '../../api/queryKeys';
+import { JEV_SURE } from './ComponentItemsCard';
 
 type Reading = NonNullable<KindSuggestion['suggestion']>;
 type Held = NonNullable<NonNullable<Reading['kind']>['held']>;
@@ -38,26 +40,15 @@ function namedWords(reading: Reading): string {
   if (reading.kind) return reading.kind.name;
   if (reading.plannedKind) {
     const issue = reading.plannedKind.issue ? `, issue #${reading.plannedKind.issue}` : '';
-    return `${reading.plannedKind.name} — a kind not built yet${issue}`;
+    return `${reading.plannedKind.name}, a kind not built yet${issue}`;
   }
   return 'no kind of the catalogue, built or planned';
 }
 
 /**
- * Jev's confidence is the margin over its other options, so a low one is a
- * near coin toss rather than a weak yes: said as leaning, not as reading.
- */
-function kindReadingWords(reading: Reading): string {
-  const percent = `${Math.round(reading.confidence * 100)} %`;
-  return reading.confidence < 0.5
-    ? `Jev is unsure which kind this is, leans to ${namedWords(reading)} · ${percent}`
-    : `Jev reads this as ${namedWords(reading)} · ${percent}`;
-}
-
-/**
  * The stored reading of a place, asked of Jev the first time (the server
  * answers for the place as it stands): one query the line and the card's
- * "Another kind…" share, keyed by the place's name as well as its
+ * "Another kind ▾" share, keyed by the place's name as well as its
  * id, so a card showing it renamed asks again.
  */
 export function useKindReading(experienceId: number, name: string, enabled = true): Reading | null {
@@ -72,13 +63,14 @@ export function useKindReading(experienceId: number, name: string, enabled = tru
 }
 
 /**
- * The live kind "Another kind…" opens with: the one Jev names,
- * unless it is the kind the place arrives in or one the place is in already,
- * which the form cannot offer.
+ * The live kind "Another kind ▾" opens with: the one Jev names where it is
+ * sure, as the line shows it (`JEV_SURE`), unless it is the kind the place
+ * arrives in or one the place is in already, which the form cannot offer.
  */
 export function suggestedKindOf(reading: Reading | null, arrivingKindId: number): number | undefined {
   const kind = reading?.kind;
-  return kind && !kind.held && kind.id !== arrivingKindId ? kind.id : undefined;
+  if (!kind || reading.confidence < JEV_SURE) return undefined;
+  return !kind.held && kind.id !== arrivingKindId ? kind.id : undefined;
 }
 
 /** The planned kind's question, or the answer the curator gave. */
@@ -117,7 +109,7 @@ function PlannedAnswer({ experienceId, name, planned }: {
 }
 
 /**
- * The line, where this deployment asks Jev and it named another kind or none;
+ * The line, where this deployment asks Jev and it surely named another kind or none;
  * nothing otherwise, and nothing while it is asked or after a failed read.
  */
 export function KindReadingLine({ experienceId, name, arrivingKindId }: {
@@ -127,11 +119,11 @@ export function KindReadingLine({ experienceId, name, arrivingKindId }: {
   arrivingKindId: number;
 }) {
   const reading = useKindReading(experienceId, name);
-  if (!reading || reading.kind?.id === arrivingKindId) return null;
+  if (!reading || reading.kind?.id === arrivingKindId || reading.confidence < JEV_SURE) return null;
   const { kind } = reading;
   return (
     <Typography variant="caption" color="text.secondary" display="block" role="note" sx={{ mt: 0.5 }}>
-      <Box component="span">{kindReadingWords(reading)}</Box>
+      <Box component="span">{`Jev reads this as ${namedWords(reading)}`}</Box>
       {kind?.held && <Box component="span">{` · ${HELD_WORDS[kind.held](kind.name)}`}</Box>}
       {reading.plannedKind && <PlannedAnswer experienceId={experienceId} name={name} planned={reading.plannedKind} />}
     </Typography>

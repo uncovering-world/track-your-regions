@@ -1,12 +1,12 @@
 /**
  * A reason chosen on the review page, which writes nothing (#2673). There a
  * menu or a choice only chooses, and one button records the answer, its label
- * saying what it records: "Save: open", "Turn away: gone or not built".
+ * saying what it records: "Save: open", "Keep it out: gone or not built".
  *
  * `ReasonPick` is the reason as a field of an answer: "How do you know?
  * [The place's own website says so ▾]". `ReasonedButton` is an act among a
- * card's other buttons: "Turn away ▾" opens the list, and once a reason is
- * picked it reads [Turn away: gone or not built][▾], its main part the one
+ * card's other buttons: "Keep it out ▾" opens the list, and once a reason is
+ * picked it reads [Keep it out: gone or not built][▾], its main part the one
  * that records and the ▾ the way to pick again. The list and its "Other…"
  * words are `ReasonMenu`'s (`useReasonList`).
  */
@@ -63,8 +63,9 @@ export function AnswerChoice<A extends string>({ label, value, onChange, answers
         const on = a.value === value;
         return (
           <Button
-            key={a.value} variant="outlined" disabled={disabled} aria-pressed={on} onClick={() => onChange(a.value)}
-            sx={{ textTransform: 'none', ...(on ? { bgcolor: 'action.selected', borderColor: 'primary.main' } : {}) }}
+            // One neutral style for every answer, the picked one marked (#2703): the screen recommends none.
+            key={a.value} variant="outlined" color="inherit" disabled={disabled} aria-pressed={on} onClick={() => onChange(a.value)}
+            sx={{ textTransform: 'none', ...(on ? { bgcolor: 'action.selected', borderColor: 'text.primary' } : {}) }}
           >
             {a.label}
           </Button>
@@ -129,7 +130,7 @@ export function ReasonPick<C extends CurationReasonCode>({
 export function ReasonedButton<C extends CurationReasonCode>({
   label, reasons, onRecord, onPick, disabled = false, color = 'inherit', variant = 'outlined', size, heading, words,
 }: {
-  /** The act: "Turn away". */
+  /** The act: "Keep it out". */
   label: string;
   reasons: readonly C[];
   /** The act, taken with the reason picked; called only by the button that names it. */

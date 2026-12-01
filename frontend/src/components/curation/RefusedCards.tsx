@@ -21,6 +21,9 @@ import { publishOutcomeFor } from './publishOutcome';
 import { formatDateTime } from '../../utils/dateFormat';
 import { ItemHeader, messageFor } from './queueCard';
 import { RefusalLine } from './RefusalLine';
+import { CURATOR_CODES, type KeptOutBy } from './admissionWords';
+import { PlaceFacts } from './ArrivalFacts';
+import type { ReadRow } from './ReadFold';
 import { AdmissionFiguresFold, FiguresUnread, useAdmissionFigures } from './AdmissionFiguresFold';
 import { HelpHint } from './HelpHint';
 import { ReasonedButton } from '../shared/ReasonPick';
@@ -40,7 +43,7 @@ function SeenElsewhere({ item }: { item: ReviewQueueItem }) {
   if (seen.length === 0) return null;
   const kinds = seen.length > 1 ? `${seen.slice(0, -1).join(', ')} and ${seen[seen.length - 1]}` : seen[0];
   return (
-    <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+    <Typography color="text.secondary" sx={{ fontSize: 13, mt: 1.5 }}>
       Readers still see this place under {kinds}. This keeps it out of {item.kind_name} alone.
     </Typography>
   );
@@ -110,16 +113,17 @@ function RefusalSection({ item, heading, onDone }: { item: ReviewQueueItem; head
   return (
     <Stack sx={heading ? { border: 1, borderColor: 'divider', borderRadius: 1, p: 2 } : undefined}>
       {heading && (
-        <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 1 }}>{heading}</Typography>
+        <Typography component="h3" sx={{ fontSize: 15, fontWeight: 600, mb: 1 }}>{heading}</Typography>
       )}
-      {/* The claim, the question, the answers right under it, then what the rule read, folded
-          (the maintainer, 2026-11-30); the note and the put-back's memory follow, being the answer's. */}
-      <RefusalClaim item={item} />
-      <Typography variant="h6" component="h3" sx={{ mb: 1.5 }}>Should {item.name} be in {item.kind_name}?</Typography>
+      {/* What the rule read, as the arrival's table (#2703), then the answers, current first and
+          neither coloured; the note and the put-back's memory follow, being the answer's. */}
+      <PlaceFacts item={item} why={whyOut(item)} />
+      <RefusalFigures item={item} />
 
-      <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+      <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mt: 2 }}>
         <Button
           variant="outlined"
+          color="inherit"
           disabled={decide.isPending}
           onClick={() => decide.mutate({ decision: 'confirm' })}
         >
@@ -130,13 +134,12 @@ function RefusalSection({ item, heading, onDone }: { item: ReviewQueueItem; head
           reasons={ADDITION_REASON_CODES}
           words={underBars ? UNDER_BARS_WORDS : undefined}
           heading="Why put it back?"
-          color="warning"
+          color="inherit"
           disabled={decide.isPending}
           onPick={() => setPuttingBack(true)}
           onRecord={(reasonCode, words) => decide.mutate({ decision: 'override', reasonCode, note: words })}
         />
       </Stack>
-      <RefusalFigures item={item} />
 
       {/* This one really is read again, and soon: a kept-out row shows its note in the
           list at the foot of the page, which is where someone decides whether the
@@ -188,22 +191,31 @@ const isUnderBars = (item: ReviewQueueItem): boolean => item.admission_why?.code
 const UNDER_BARS_WORDS = { 'missing-from-rule': 'Worth a visit, though its figures are low' } as const;
 
 /**
- * The claim above the question: a refusal under every bar of the world tier
- * in the card's words, the rule's ⓘ beside it; any other refusal in its
- * code's words with the works it names (`RefusalLine`).
+ * Why the rule kept it out, as the table's row: a refusal under every bar of
+ * the world tier in the card's words, the rule's ⓘ beside it; any other in its
+ * code's words with the works it names (`RefusalLine`), or a curator's.
  */
-function RefusalClaim({ item }: { item: ReviewQueueItem }) {
-  if (!isUnderBars(item)) {
-    return <RefusalLine why={item.admission_why} works={item.counted_works} held={item.counted_works_total} name={item.name} />;
-  }
-  return (
-    <Stack direction="row" spacing={0.5} alignItems="center" sx={{ mb: 0.5 }}>
-      <Typography variant="body1" color="text.secondary">
-        The rule took it out of {item.kind_name}: it is under every bar of the world tier.
-      </Typography>
-      <HelpHint text="A place already in may stay a little under a bar, but not this far under." label="how this rule decides" />
-    </Stack>
-  );
+function whyOut(item: ReviewQueueItem, keptOut?: KeptOutBy): ReadRow {
+  const cell = isUnderBars(item) && !keptOut
+    ? (
+      <Stack key="why" direction="row" spacing={0.5} alignItems="center">
+        <span>Under every bar of the world tier</span>
+        <HelpHint text="A place already in may stay a little under a bar, but not this far under." label="how this rule decides" />
+      </Stack>
+    )
+    : <RefusalLine key="why" why={item.admission_why} keptOut={keptOut} works={item.counted_works} held={item.counted_works_total} name={item.name} inCell />;
+  return {
+    label: 'Why it is out',
+    cells: [cell],
+    source: <Box component="span" sx={{ fontSize: 13, color: 'text.secondary' }}>{outBy(item, keptOut)}</Box>,
+  };
+}
+
+/** Who decided it is out: a curator, the source's own run, or the kind's rule. */
+function outBy(item: ReviewQueueItem, keptOut?: KeptOutBy): string {
+  const code = item.admission_why?.code;
+  if (keptOut || (code && CURATOR_CODES.has(code))) return 'a curator';
+  return code === 'not-in-run' ? 'its source’s last run' : 'the kind’s rule';
 }
 
 /** What the rule read, folded: the place against the bars, with the marks a guide or a list gives. */
@@ -235,35 +247,30 @@ export function KeptOutCard({ item, onDone }: { item: ReviewQueueItem; onDone: O
     <Card variant="outlined">
       <CardContent>
         <ItemHeader item={item} />
-        {/* The same sentence and the same evidence as the open card above. This is the
+        {/* The same table and the same evidence as the open card above. This is the
             list a mis-click is undone from, so it is the last place to make someone
             re-read the rule's own wording to work out what they are putting back. */}
-        <RefusalLine
-          why={item.admission_why}
-          keptOut={{ reasonCode: item.answer_reason_code ?? null }}
-          works={item.counted_works}
-          held={item.counted_works_total}
-          name={item.name}
-        />
-        <SeenElsewhere item={item} />
-        <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 2 }}>
+        <PlaceFacts item={item} why={whyOut(item, { reasonCode: item.answer_reason_code ?? null })} />
+        <RefusalFigures item={item} />
+        <Box sx={{ mt: 2 }}>
+          <ReasonedButton
+            label="Put back"
+            reasons={ADDITION_REASON_CODES}
+            words={isUnderBars(item) ? UNDER_BARS_WORDS : undefined}
+            heading="Why put it back?"
+            color="inherit"
+            disabled={putBack.isPending}
+            onRecord={(reasonCode, note) => putBack.mutate({ reasonCode, note })}
+          />
+        </Box>
+        <Typography color="text.secondary" sx={{ fontSize: 13, mt: 1.5 }}>
           Kept out{item.answered_at ? ` on ${formatDateTime(item.answered_at)}` : ''}
-          {item.answer_note ? ` — “${item.answer_note}”` : ''}
+          {item.answer_note ? `: “${item.answer_note}”` : ''}.
           {/* A script's words about how the answer came about: the system's, never
               in the curator's quotes (#2195), as on the pin card. */}
-          {item.answer_system_note ? ` — recorded by the system: ${item.answer_system_note}` : ''}
+          {item.answer_system_note ? ` Recorded by the system: ${item.answer_system_note}` : ''}
         </Typography>
-        <ReasonedButton
-          label="Put back"
-          reasons={ADDITION_REASON_CODES}
-          words={isUnderBars(item) ? UNDER_BARS_WORDS : undefined}
-          heading="Why put it back?"
-          size="small"
-          color="warning"
-          disabled={putBack.isPending}
-          onRecord={(reasonCode, note) => putBack.mutate({ reasonCode, note })}
-        />
-        <RefusalFigures item={item} />
+        <SeenElsewhere item={item} />
       </CardContent>
     </Card>
   );

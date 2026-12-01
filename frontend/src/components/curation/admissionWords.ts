@@ -47,7 +47,7 @@ export interface AdmissionContext {
 const NOT_READ_YET = 'No reason recorded. The next run that turns it down records one.';
 
 /** The codes a curator's refusal is written with; every other code is a rule's. */
-const CURATOR_CODES = new Set<AdmissionWhy['code']>(['curator', 'no-longer-listed', 'nothing-to-see']);
+export const CURATOR_CODES = new Set<AdmissionWhy['code']>(['curator', 'no-longer-listed', 'nothing-to-see']);
 
 const text = (value: EvidenceValue | undefined): string | null =>
   (typeof value === 'string' && value.trim() ? value.trim() : null);

@@ -73,7 +73,7 @@ describe('a place two kinds ask about', () => {
     renderCard();
 
     expect(screen.getAllByText('Capitoline Museums')).toHaveLength(1);
-    expect(screen.getByText('Is this an archaeological site or museum?')).toBeInTheDocument();
+    expect(screen.getByText('Arrives in Archaeology')).toBeInTheDocument();
     expect(screen.getByText('Art Museums asks')).toBeInTheDocument();
     // The header is the object; a button opening it again repeated it (#1780).
     expect(screen.queryByRole('button', { name: 'Look at the object' })).toBeNull();
@@ -82,17 +82,16 @@ describe('a place two kinds ask about', () => {
   it('says readers see the place under its other kind, not that nobody can see it', () => {
     renderCard();
 
-    const archaeology = within(sectionOf('Is this an archaeological site or museum?'));
-    expect(archaeology.getByText(/Readers already see this place under Art Museums\. Nobody has passed it under Archaeology yet/))
-      .toBeInTheDocument();
-    expect(archaeology.getByText('Until you keep it, readers see it only under Art Museums.')).toBeInTheDocument();
+    const archaeology = within(sectionOf('Arrives in Archaeology'));
+    expect(archaeology.getByText(/Readers see it only under Art Museums until it is let in\./)).toBeInTheDocument();
+    expect(archaeology.queryByText(/Nobody but a curator/)).toBeNull();
     expect(screen.queryByText(/readers see nothing at its address/)).toBeNull();
   });
 
   it('answers each section under its own kind\'s membership', async () => {
     renderCard();
 
-    fireEvent.click(within(sectionOf('Is this an archaeological site or museum?')).getByRole('button', { name: 'Keep' }));
+    fireEvent.click(within(sectionOf('Arrives in Archaeology')).getByRole('button', { name: 'Let it in' }));
     await waitFor(() => expect(mockedPublish).toHaveBeenCalledWith(6214, { membershipId: 21 }));
 
     fireEvent.click(within(sectionOf('Art Museums asks')).getByRole('button', { name: 'Publish everything Art Museums asks' }));

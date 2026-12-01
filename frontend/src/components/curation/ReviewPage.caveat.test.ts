@@ -51,6 +51,6 @@ describe('visibilityCaveat', () => {
     // One clause per kind, joined — not a single phrase covering them, which is how one
     // of the two facts comes to be described in the other's words.
     expect(tail).toContain(', and ');
-    expect(tail.startsWith(' — except ')).toBe(true);
+    expect(tail.startsWith(', except ')).toBe(true);
   });
 });

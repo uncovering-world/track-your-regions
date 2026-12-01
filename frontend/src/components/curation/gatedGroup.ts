@@ -21,11 +21,11 @@ export interface GatedGroup {
   contents?: ReviewQueueItem;
   /**
    * On the "This place" section alone (`liftSharedFacts`, #1599): every kind
-   * whose run proposes the facts it holds, with that run. Its answers go under
+   * whose run proposes the facts it holds. Its answers go under
    * `membershipId`, the one of them that holds every lifted fact.
    */
   sharedBy?: Array<{
-    kindName: string; kindId: number; kindType: string | null; runId: number | null; membershipId: number | null; proposesAll: boolean;
+    kindName: string; kindId: number; kindType: string | null; membershipId: number | null; proposesAll: boolean;
   }>;
   /**
    * On a kind's section some of whose rows were lifted into "This place"

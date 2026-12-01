@@ -27,11 +27,10 @@
  * `conflict` card: the same museum can legitimately appear under both.
  */
 
-import { Card, CardContent, Stack, Typography } from '@mui/material';
+import { Card, CardContent, Stack } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import { fetchArticleLead } from '../../api/articleLeads';
 import { queryKeys } from '../../api/queryKeys';
-import { kindQuestion } from '../../utils/experienceTypes';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { ItemHeader } from './queueCard';
 import { GatedSection } from './GatedSection';
@@ -84,12 +83,14 @@ export function leadStaleTime(query: { state: { data: unknown } }): number {
  * One place's card: its header once, then a section per kind that asks. Each
  * section is keyed on its place and membership and starts afresh on the next row.
  */
-export function GatedCard({ sections, onDone }: { sections: GatedGroup[]; onDone: (message?: string) => void }) {
+export function GatedCard({ sections, onDone }: {
+  sections: GatedGroup[];
+  onDone: (message?: string) => void;
+}) {
   const first = sections[0];
   const item = (first.arrival ?? first.held ?? first.contents)!;
   const several = sections.length > 1;
-  // A card that asks whether a place belongs in a kind opens with that question, then shows the place
-  // in its article's first sentence (#2185); a card of several kinds asks each in its own section.
+  // An arrival's head says what the place is in its article's first sentence (#2185).
   const arrival = sections.find(group => group.arrival)?.arrival;
   // Keyed by the article too: a curator who corrects the place's Wikipedia URL reads the new article's sentence.
   const lead = useQuery({
@@ -102,11 +103,6 @@ export function GatedCard({ sections, onDone }: { sections: GatedGroup[]; onDone
   return (
     <Card variant="outlined">
       <CardContent>
-        {/* An arrival in a kind asks its question in its section, under its claim (`GatedSection`);
-            a World Heritage arrival asks it here, above its own words. */}
-        {arrival?.heritage && !several && (
-          <Typography variant="h6" component="h3" sx={{ mb: 1 }}>{kindQuestion(arrival.kind_id, arrival.kind_name)}</Typography>
-        )}
         <ItemHeader
           item={item}
           kinds={several || first.sharedBy ? sectionsMemberships(sections) : undefined}
@@ -129,8 +125,8 @@ export function GatedCard({ sections, onDone }: { sections: GatedGroup[]; onDone
   );
 }
 
-/** A section's heading on a card with several: the place's own facts, or the kind that asks. */
+/** A section's heading on a card with several: the place's own facts, the kind it arrives in, or the kind that asks. */
 function headingOf(group: GatedGroup): string {
   if (group.sharedBy) return sectionLabel(group);
-  return group.arrival ? kindQuestion(group.arrival.kind_id, group.arrival.kind_name) : `${sectionKind(group)} asks`;
+  return group.arrival ? `Arrives in ${group.arrival.kind_name}` : `${sectionKind(group)} asks`;
 }

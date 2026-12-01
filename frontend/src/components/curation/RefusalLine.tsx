@@ -13,7 +13,7 @@ import { admissionHelp, admissionLine, type KeptOutBy } from './admissionWords';
 import { WorksPreview, type CountedWork } from './WorksPreview';
 import { HelpHint } from './HelpHint';
 
-export function RefusalLine({ why, keptOut, works, held, name }: {
+export function RefusalLine({ why, keptOut, works, held, name, inCell = false }: {
   /** Why the rule refused it, or a curator's code; null where no run has recorded it yet. */
   why: AdmissionWhy | null | undefined;
   /** A curator's refusal standing on it, with the reason they gave: worded as theirs, never as a rule's. */
@@ -23,12 +23,14 @@ export function RefusalLine({ why, keptOut, works, held, name }: {
   held?: number | null;
   /** The object's own name, so a note that opens by naming it need not repeat the heading. */
   name?: string;
+  /** Whether it stands in a table's cell, which spaces it, rather than above what follows. */
+  inCell?: boolean;
 }) {
   const { text, highlight, worksTotal, namedWork } = admissionLine(why, { keptOut, name });
   const at = highlight ? text.indexOf(highlight) : -1;
 
   return (
-    <Stack direction="row" spacing={0.5} alignItems="baseline" sx={{ mb: 2 }}>
+    <Stack direction="row" spacing={0.5} alignItems="baseline" sx={{ mb: inCell ? 0 : 2 }}>
       <Typography variant="body2">
         {at < 0 ? text : (
           <>

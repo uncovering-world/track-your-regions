@@ -1,8 +1,8 @@
 /**
- * An arrival turned away says why (#863). The Dormition Cathedral in Kharkiv
- * arrived as a tower: "Not a tower" is itself the reason, and "Turn away"
- * opens the other reasons a refusal offers. A line only picks the reason; the
- * button it becomes, "Turn away: not one place", turns the place away (#2673).
+ * An arrival kept out says why (#863). The Dormition Cathedral in Kharkiv
+ * arrived as a tower: "Keep it out" opens the reasons a refusal offers, "Not a
+ * tower" first (#2703). A line only picks the reason; the button it becomes,
+ * "Keep it out: not one place", keeps the place out (#2673).
  * Liverpool, a delisted World Heritage Site, is kept out the same way.
  */
 
@@ -12,7 +12,6 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 
 vi.mock('../../api/articleLeads', () => ({ fetchArticleLead: vi.fn().mockResolvedValue(null) }));
-vi.mock('../../api/kindNeighbours', () => ({ fetchKindNeighbours: vi.fn().mockResolvedValue({ kept: null, refused: null }) }));
 vi.mock('../../api/kindRule', () => ({
   fetchKindRule: vi.fn().mockResolvedValue({ keptOut: null, world: null, surroundings: null }),
 }));
@@ -55,41 +54,34 @@ beforeEach(() => {
   mockedRefuse.mockReset().mockResolvedValue({ experienceId: DORMITION.id, admission: 'refused', why: { code: 'curator', evidence: {} } });
 });
 
-describe('an arrival turned away (#863)', () => {
-  it('"Not a tower" turns it away as not of the kind', async () => {
+describe('an arrival kept out (#863)', () => {
+  it('"Keep it out" offers every reason a refusal has, "Not a tower" first and Other last', () => {
     renderCard();
-    fireEvent.click(screen.getByRole('button', { name: 'Not a tower' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Keep it out' }));
+    const lines = within(screen.getByRole('menu')).getAllByRole('menuitem').map(line => line.textContent);
+    expect(lines).toEqual(['Not a tower', 'Nothing to see', 'Not one place', 'Gone or not built', 'Same as another', 'Wrong place', 'Other…']);
+  });
+
+  it('a line only picks the reason, and the button it becomes keeps it out with that reason', async () => {
+    renderCard();
+    fireEvent.click(screen.getByRole('button', { name: 'Keep it out' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Not a tower' }));
+    expect(mockedRefuse).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Keep it out: not a tower' }));
     await waitFor(() => expect(mockedRefuse)
       .toHaveBeenCalledWith(DORMITION.id, { membershipId: 88, reasonCode: 'not-this-kind' }));
   });
 
-  it('"Turn away" offers every other reason a refusal has, in order, with Other last', () => {
-    renderCard();
-    fireEvent.click(screen.getByRole('button', { name: 'Turn away' }));
-    const lines = within(screen.getByRole('menu')).getAllByRole('menuitem').map(line => line.textContent);
-    expect(lines).toEqual(['Nothing to see', 'Not one place', 'Gone or not built', 'Same as another', 'Wrong place', 'Other…']);
-  });
-
-  it('a line only picks the reason, and the button it becomes turns it away with that reason', async () => {
-    renderCard();
-    fireEvent.click(screen.getByRole('button', { name: 'Turn away' }));
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Not one place' }));
-    expect(mockedRefuse).not.toHaveBeenCalled();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Turn away: not one place' }));
-    await waitFor(() => expect(mockedRefuse)
-      .toHaveBeenCalledWith(DORMITION.id, { membershipId: 88, reasonCode: 'not-one-place' }));
-  });
-
   it('Other sends the words typed with it', async () => {
     renderCard();
-    fireEvent.click(screen.getByRole('button', { name: 'Turn away' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Keep it out' }));
     fireEvent.click(screen.getByRole('menuitem', { name: 'Other…' }));
     const dialog = screen.getByRole('dialog');
     fireEvent.change(within(dialog).getByLabelText('A few words'), { target: { value: 'a crossing into occupied Crimea' } });
     fireEvent.click(within(dialog).getByRole('button', { name: 'Done' }));
     expect(mockedRefuse).not.toHaveBeenCalled();
-    fireEvent.click(await screen.findByRole('button', { name: 'Turn away: another reason' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Keep it out: another reason' }));
     await waitFor(() => expect(mockedRefuse).toHaveBeenCalledWith(DORMITION.id, {
       membershipId: 88, reasonCode: 'other', note: 'a crossing into occupied Crimea',
     }));

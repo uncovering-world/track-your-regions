@@ -87,7 +87,7 @@ export function visibilityCaveat(kinds: Set<RowKind>): string {
       + ' and say why');
   }
   if (clauses.length === 0) return '.';
-  return ` — except ${clauses.join(', and ')}.`;
+  return `, except ${clauses.join(', and ')}.`;
 }
 
 /**

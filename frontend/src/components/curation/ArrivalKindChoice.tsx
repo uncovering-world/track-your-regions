@@ -17,6 +17,7 @@
  */
 
 import { Button } from '@mui/material';
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { lazyChunk } from '../../utils/lazyChunk';
 import { ChunkBoundary } from '../shared/ChunkBoundary';
 
@@ -39,8 +40,8 @@ export function ArrivalKindChoice({ disabled, open, onOpen, onClose, ...form }: 
 }) {
   if (!open) {
     return (
-      <Button variant="outlined" color="inherit" disabled={disabled} onClick={onOpen}>
-        Another kind…
+      <Button variant="outlined" color="inherit" disabled={disabled} onClick={onOpen} endIcon={<ArrowDropDownIcon />}>
+        Another kind
       </Button>
     );
   }

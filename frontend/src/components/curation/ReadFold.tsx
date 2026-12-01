@@ -6,8 +6,10 @@
  * (`caption`); what must be visible without a click, a source's credit, stands
  * under it as `footer`.
  *
- * The closure card reads one column, what OpenStreetMap says; the admission
- * cards read the place against the bar and the kind's median.
+ * The admission cards read the place against the bar and the kind's median.
+ * Unfolded (`folded={false}`) it is a card's own table of what was read
+ * (#2703): Field | Read | Read from, on the closure and arrival cards, whose
+ * facts are what the curator answers about and so wait behind no click.
  */
 
 import { useState, type ReactNode } from 'react';
@@ -24,35 +26,56 @@ export interface ReadRow {
 
 const HEAD = { color: 'text.secondary', fontWeight: 500, whiteSpace: 'nowrap' } as const;
 
-export function ReadFold({ columns, rows, caption, footer }: {
+/**
+ * A narrow card (a phone) draws a one-column table as a list: each fact's name, then
+ * what it says, then where it was read, rather than three columns a word wide.
+ * A table of several columns compares across them, so it keeps its grid and scrolls.
+ */
+const NARROW = '@container (max-width: 520px)';
+const LISTED = {
+  [NARROW]: {
+    display: 'block',
+    '& thead': { display: 'none' },
+    '& tbody, & tr': { display: 'block' },
+    '& tr': { py: 1, borderBottom: 1, borderColor: 'divider' },
+    '& td': { display: 'block', border: 0, p: 0, width: 'auto', whiteSpace: 'normal' },
+    '& td + td': { mt: 0.25 },
+  },
+} as const;
+
+export function ReadFold({ columns, rows, caption, footer, folded = true }: {
   /** The headings of the columns between the fact and its source: "Says"; "Aqua Claudia", "The bar". */
   columns: ReactNode[];
   rows: ReadRow[];
   caption?: ReactNode;
   footer?: ReactNode;
+  /** Whether the table waits behind "What we read about it, and where"; unfolded it is the card's own table. */
+  folded?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   return (
-    <Box sx={{ mt: 1.5 }}>
-      <Link component="button" type="button" variant="body2" underline="hover" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-        What we read about it, and where
-      </Link>
-      <Collapse in={open}>
-        <Box sx={{ overflowX: 'auto' }}>
-          <Table size="small" sx={{ mt: 0.75 }}>
+    <Box sx={{ mt: folded ? 1.5 : 0 }}>
+      {folded && (
+        <Link component="button" type="button" variant="body2" underline="hover" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+          What we read about it, and where
+        </Link>
+      )}
+      <Collapse in={!folded || open}>
+        <Box sx={{ overflowX: 'auto', containerType: 'inline-size' }}>
+          <Table size="small" sx={{ mt: 0.75, ...(columns.length === 1 ? LISTED : {}) }}>
             <TableHead>
               <TableRow>
-                <TableCell sx={{ ...HEAD, pl: 0 }}>What</TableCell>
+                <TableCell sx={{ ...HEAD, pl: 0 }}>Field</TableCell>
                 {columns.map((column, i) => <TableCell key={i} sx={HEAD}>{column}</TableCell>)}
-                <TableCell sx={HEAD}>Source</TableCell>
+                <TableCell sx={HEAD}>Read from</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {rows.map((row, i) => (
                 <TableRow key={i}>
-                  <TableCell sx={{ color: 'text.secondary', whiteSpace: 'nowrap', width: '1%', pl: 0 }}>{row.label}</TableCell>
-                  {row.cells.map((cell, j) => <TableCell key={j}>{cell}</TableCell>)}
-                  <TableCell sx={{ whiteSpace: 'nowrap', width: '1%' }}>{row.source}</TableCell>
+                  <TableCell sx={{ fontWeight: 600, whiteSpace: 'nowrap', width: '1%', pl: 0, verticalAlign: 'top' }}>{row.label}</TableCell>
+                  {row.cells.map((cell, j) => <TableCell key={j} sx={{ verticalAlign: 'top' }}>{cell}</TableCell>)}
+                  <TableCell sx={{ whiteSpace: 'nowrap', width: '1%', verticalAlign: 'top' }}>{row.source}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

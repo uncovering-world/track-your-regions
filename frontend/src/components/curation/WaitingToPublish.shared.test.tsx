@@ -85,7 +85,7 @@ describe('a fact two kinds propose alike', () => {
     const place = within(screen.getByText('This place').parentElement!);
     // Over its works' table; the place's own facts are rows that name no run (#2700).
     expect(place.queryByText(/propose these facts of the place/)).toBeNull();
-    expect(place.getByText('Art Museums run 170 and Archaeology run 169 propose')).toBeInTheDocument();
+    expect(place.getByText('Art Museums and Archaeology propose')).toBeInTheDocument();
 
     fireEvent.click(place.getByRole('button', { name: 'Publish what Art Museums and Archaeology propose alike' }));
 
