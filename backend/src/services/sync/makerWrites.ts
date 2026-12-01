@@ -17,8 +17,15 @@
  *   (#1246): while another admitted source's standing view names other makers,
  *   the place keeps what it holds, and nothing is proposed.
  * - **Under the gate**, on a place a reader sees, a reading naming other
- *   makers than the place holds is held for a curator and not written;
- *   anywhere else it is written.
+ *   makers than the place shows is held for a curator and not written;
+ *   anywhere else it is written. The first list on a place that shows none
+ *   only fills in a blank, so it is written past the gate and filed as passed
+ *   (`first-makers`), as a first subtitle and a first date are (ADR-0133,
+ *   ADR-0217 decision 3): the Arc de Triomphe's four architects arrive on a
+ *   card that named nobody. A change to a shown list, or its removal, stays
+ *   held, and so does a first list a curator has already said no to (their
+ *   standing refusal of that very list): the queue keeps not asking it. The second of a place's kinds then finds the list written and asks
+ *   nothing: the Statue of Liberty is in Public art and Monuments & memorials.
  * - **An unchanged set is no change**: a reading naming the same makers in
  *   the same roles (`sameMakers`) asks nothing and leaves the list in its
  *   stored order, since the live service answers in no fixed one. A name
@@ -45,6 +52,8 @@ export interface MakerGate {
   claimed: readonly string[];
   /** Another admitted source's standing view names other makers than this run read. */
   contradicted: boolean;
+  /** A curator's standing answer refused this very list (`experience_held_decisions`), matched as a set. */
+  refused: boolean;
 }
 
 export interface MakerDecision {
@@ -72,8 +81,9 @@ export function sameMakers(a: readonly Maker[], b: readonly Maker[]): boolean {
 
 const shown = (makers: readonly Maker[]): Maker[] | null => (makers.length > 0 ? [...makers] : null);
 
-const entry = (old: readonly Maker[], next: readonly Maker[], buckets: Pick<FieldChange, 'curatedConflict' | 'held'>): FieldChange =>
-  ({ field: MAKERS_FIELD, old: shown(old), new: shown(next), significance: 'minor', ...buckets });
+const entry = (
+  old: readonly Maker[], next: readonly Maker[], buckets: Pick<FieldChange, 'curatedConflict' | 'held' | 'passedTheGate'>,
+): FieldChange => ({ field: MAKERS_FIELD, old: shown(old), new: shown(next), significance: 'minor', ...buckets });
 
 /**
  * The stored list, each maker the reading names by its item under the label
@@ -104,12 +114,16 @@ export function decideMakers(stored: readonly Maker[], reading: readonly Maker[]
     if (relabelled.some((maker, i) => maker.label !== stored[i].label)) decision.write = relabelled;
     return decision;
   }
-  if (gate.held) {
+  // A first list only fills in a blank, unless a curator has already refused it.
+  const first = stored.length === 0 && !gate.refused;
+  if (gate.held && !first) {
     decision.held.push(entry(stored, reading, { curatedConflict: false, held: true }));
     return decision;
   }
   decision.write = [...reading];
-  decision.written.push(entry(stored, reading, { curatedConflict: false, held: false }));
+  decision.written.push(entry(stored, reading, {
+    curatedConflict: false, held: false, ...(gate.held && first ? { passedTheGate: 'first-makers' as const } : {}),
+  }));
   return decision;
 }
 
@@ -130,11 +144,33 @@ async function otherViewDiffers(
   return rows.some((row) => !sameMakers(makersOf(row.reported_makers) ?? [], reading));
 }
 
+/**
+ * Whether a curator's standing answer to the place's held makers refused this
+ * very list, by the set (`answeredValueSql`). Asked only of a list arriving
+ * where the place shows none, the one case a refusal would otherwise not hold.
+ */
+async function refusedBefore(query: Pick<PoolClient, 'query'>, placeId: number, reading: readonly Maker[]): Promise<boolean> {
+  const { rows } = await query.query(
+    `SELECT 1 FROM experience_held_decisions d
+      WHERE d.experience_id = $1 AND d.record_id IS NULL AND d.treasure_id IS NULL AND d.location_id IS NULL
+        AND d.field = $2 AND d.answer = 'refused' AND ${answeredValueSql('d.field', 'd.value', '$3::jsonb')}
+      LIMIT 1`,
+    [placeId, MAKERS_FIELD, JSON.stringify(reading)],
+  );
+  return rows.length > 0;
+}
+
 /** The run's gate over a place's makers, its contradiction asked of the views stored beside its own. */
 async function gateOf(
-  query: Pick<PoolClient, 'query'>, placeId: number, reading: readonly Maker[], gate: Omit<MakerGate, 'contradicted'>,
+  query: Pick<PoolClient, 'query'>, placeId: number, stored: readonly Maker[], reading: readonly Maker[],
+  gate: Omit<MakerGate, 'contradicted' | 'refused'>,
 ): Promise<MakerGate> {
-  return { ...gate, contradicted: await otherViewDiffers(query, placeId, gate.sourceId, reading) };
+  const asksFirst = gate.held && stored.length === 0 && reading.length > 0;
+  return {
+    ...gate,
+    contradicted: await otherViewDiffers(query, placeId, gate.sourceId, reading),
+    refused: asksFirst && await refusedBefore(query, placeId, reading),
+  };
 }
 
 /**
@@ -143,10 +179,10 @@ async function gateOf(
  * change set.
  */
 async function writeRunMakers(
-  client: PoolClient, lock: LockedExperience, reading: readonly Maker[], gate: Omit<MakerGate, 'contradicted'>,
+  client: PoolClient, lock: LockedExperience, reading: readonly Maker[], gate: Omit<MakerGate, 'contradicted' | 'refused'>,
 ): Promise<MakerDecision> {
   const stored = await placeMakers(client, lock.id);
-  const decision = decideMakers(stored, reading, await gateOf(client, lock.id, reading, gate));
+  const decision = decideMakers(stored, reading, await gateOf(client, lock.id, stored, reading, gate));
   if (decision.write) await writeMakers(client, lock, decision.write);
   return decision;
 }
@@ -197,11 +233,12 @@ export function withMakerChanges(changeSet: ChangeSetResult, decision: MakerDeci
  */
 export async function previewMakers(
   query: Pick<PoolClient, 'query'>, placeId: number | null, changeSet: ChangeSetResult,
-  reading: readonly Maker[] | undefined, gate: Omit<MakerGate, 'contradicted'>,
+  reading: readonly Maker[] | undefined, gate: Omit<MakerGate, 'contradicted' | 'refused'>,
 ): Promise<ChangeSetResult> {
   if (!reading) return changeSet;
-  if (placeId === null) return withMakerChanges(changeSet, decideMakers([], reading, { ...gate, contradicted: false }));
-  return withMakerChanges(changeSet, decideMakers(await placeMakers(query, placeId), reading, await gateOf(query, placeId, reading, gate)));
+  if (placeId === null) return withMakerChanges(changeSet, decideMakers([], reading, { ...gate, contradicted: false, refused: false }));
+  const stored = await placeMakers(query, placeId);
+  return withMakerChanges(changeSet, decideMakers(stored, reading, await gateOf(query, placeId, stored, reading, gate)));
 }
 
 /**

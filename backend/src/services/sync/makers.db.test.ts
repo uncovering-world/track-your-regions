@@ -127,6 +127,54 @@ describe("a place's makers (#2651)", () => {
     });
   });
 
+  // The fixture place is published under both gated sources, as a verified place is.
+  const heldOf = (result: Awaited<ReturnType<typeof upsertExperienceRecord>>) => result.changeSet.heldFields.map(f => f.field);
+
+  it('writes the first list on a place a reader sees past the gate, filed as passed (first-makers)', async () => {
+    // The Arc de Triomphe's case: a verified place showing no makers, and a gated run reading its architects.
+    const result = await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [BUILDER, SCULPTOR] });
+    expect(await placeMakers()).toEqual([
+      { maker_item: BUILDER.item, maker_label: BUILDER.label, role: 'architect' },
+      { maker_item: SCULPTOR.item, maker_label: SCULPTOR.label, role: 'creator' },
+    ]);
+    expect(heldOf(result)).not.toContain('makers');
+    expect(result.changeSet.changedFields).toEqual(expect.arrayContaining([
+      expect.objectContaining({ field: 'makers', old: null, new: [BUILDER, SCULPTOR], passedTheGate: 'first-makers' }),
+    ]));
+  });
+
+  it('holds a first list a curator has already refused, in any order, and writes another', async () => {
+    await pool.query(
+      `INSERT INTO experience_held_decisions (experience_id, field, answer, value) VALUES ($1, 'makers', 'refused', $2::jsonb)`,
+      [PLACE, JSON.stringify([BUILDER, SCULPTOR])],
+    );
+    const refused = await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [SCULPTOR, BUILDER] });
+    expect(heldOf(refused)).toContain('makers');
+    expect(await placeMakers()).toEqual([]);
+    const other = await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [BUILDER] });
+    expect(heldOf(other)).not.toContain('makers');
+    expect(await placeMakers()).toEqual([{ maker_item: BUILDER.item, maker_label: BUILDER.label, role: 'architect' }]);
+  });
+
+  it('asks once of a place in two gated kinds: the second run finds the list written (the Statue of Liberty)', async () => {
+    await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [BUILDER, SCULPTOR] });
+    const second = await upsertExperienceRecord({ ...params(archaeology, PLACE_QID, 'Fixture Memorial'), makers: [SCULPTOR, BUILDER] });
+    expect(second.changeSet.changedFields.map(f => f.field)).not.toContain('makers');
+    expect(heldOf(second)).not.toContain('makers');
+    expect(await placeMakers()).toHaveLength(2);
+  });
+
+  it('holds a change to a shown list, and its removal, for a curator', async () => {
+    await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [BUILDER] });
+    const changed = await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [SCULPTOR] });
+    expect(changed.changeSet.heldFields).toEqual([
+      expect.objectContaining({ field: 'makers', old: [BUILDER], new: [SCULPTOR], held: true }),
+    ]);
+    const removed = await upsertExperienceRecord({ ...params(artMuseums, PLACE_QID, 'Fixture Memorial'), makers: [] });
+    expect(removed.changeSet.heldFields).toEqual([expect.objectContaining({ field: 'makers', old: [BUILDER], new: null })]);
+    expect(await placeMakers()).toEqual([{ maker_item: BUILDER.item, maker_label: BUILDER.label, role: 'architect' }]);
+  });
+
   it('matches a curator\'s answer to the same makers in another order, and to nothing else', async () => {
     const answers = async (field: string, answered: unknown, proposed: unknown) => (await pool.query<{ same: boolean }>(
       `SELECT ${answeredValueSql('$1::text', '$2::jsonb', '$3::jsonb')} AS same`,
