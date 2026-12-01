@@ -348,9 +348,6 @@ export interface ExperienceHandOversRow {
   held_in: string[];
   sync_log_id: number | null;
   recorded_at: Date;
-  container_id: number | null;
-  decided_at: Date | null;
-  decided_by: number | null;
 }
 
 /** The table `experience_held_decisions`. */
@@ -846,68 +843,13 @@ export interface ExperienceTimeProposalsRow {
   created_at: Date;
 }
 
-/** The table `experience_treasure_period_views`. */
-export interface ExperienceTreasurePeriodViewsRow {
-  link_id: number;
-  source_id: number;
-  ordinal: number;
-  from_year: number | null;
-  from_month: number | null;
-  from_day: number | null;
-  from_span: string | null;
-  from_circa: boolean;
-  from_property: string | null;
-  from_statement: string | null;
-  ended: boolean;
-  until_year: number | null;
-  until_month: number | null;
-  until_day: number | null;
-  until_span: string | null;
-  until_circa: boolean;
-  until_property: string | null;
-  until_statement: string | null;
-  from_first: number | null;
-  until_last: number | null;
-  ending: string | null;
-  sync_log_id: number | null;
-}
-
-/** The table `experience_treasure_periods`. */
-export interface ExperienceTreasurePeriodsRow {
-  link_id: number;
-  ordinal: number;
-  from_year: number | null;
-  from_month: number | null;
-  from_day: number | null;
-  from_span: string | null;
-  from_circa: boolean;
-  from_property: string | null;
-  from_statement: string | null;
-  ended: boolean;
-  until_year: number | null;
-  until_month: number | null;
-  until_day: number | null;
-  until_span: string | null;
-  until_circa: boolean;
-  until_property: string | null;
-  until_statement: string | null;
-  from_first: number | null;
-  until_last: number | null;
-  ending: string | null;
-  says: string;
-  source_id: number;
-  decided_at: Date | null;
-  decided_by: number | null;
-  created_at: Date;
-}
-
 /** The table `experience_treasure_placements`. */
 export interface ExperienceTreasurePlacementsRow {
   link_id: number;
   membership_id: number;
-  created_at: Date;
   evidence: string;
   handed_by_source_id: number | null;
+  created_at: Date;
 }
 
 /** The table `experience_treasures`. */
@@ -919,12 +861,7 @@ export interface ExperienceTreasuresRow {
   curation_state: string;
   refused_at: Date | null;
   missing_since: Date | null;
-  copy_item: string | null;
-  decided_at: Date | null;
-  decided_by: number | null;
-  first_seen_sync_log_id: number | null;
   here_today: boolean;
-  refused_by: number | null;
 }
 
 /** The table `experience_view_choices`. */
@@ -1721,37 +1658,24 @@ export interface TreasuresRow {
   external_id: string;
   name: string;
   treasure_type: string;
-  year: number | null;
+  artists: string[];
+  made_year: number | null;
+  made_month: number | null;
+  made_day: number | null;
+  made_span: string | null;
+  made_circa: boolean;
+  found_at_item: string | null;
+  found_at_label: string | null;
   image_url: string | null;
   sitelinks_count: number;
   is_iconic: boolean;
   metadata: unknown | null;
-  created_at: Date | null;
-  updated_at: Date | null;
-  artists: string[];
   curation_state: string;
   curated_fields: string[];
   wikipedia_url: string | null;
   wikipedia_read_at: Date | null;
-  candidate_venue_items: string[];
-  found_at_item: string | null;
-  found_at_label: string | null;
-  iconic_by: string | null;
-  is_wikidata_item: boolean | null;
-  kind_answer_slug: string | null;
-  kind_answered_at: Date | null;
-  kind_answered_by: number | null;
-  made_circa: boolean;
-  made_day: number | null;
-  made_month: number | null;
-  made_span: string | null;
-  made_year: number | null;
-  readers_12m: number | null;
-  readers_through_month: Date | null;
-  same_object_id: number | null;
-  shown_nowhere_at: Date | null;
-  shown_nowhere_by: number | null;
-  version_of_item: string | null;
+  created_at: Date | null;
+  updated_at: Date | null;
 }
 
 /** The table `user_auth_providers`. */
@@ -2090,8 +2014,6 @@ export const RELATION_SCHEMAS = {
   experience_sync_logs: "public",
   experience_sync_pools: "public",
   experience_time_proposals: "public",
-  experience_treasure_period_views: "public",
-  experience_treasure_periods: "public",
   experience_treasure_placements: "public",
   experience_treasures: "public",
   experience_view_choices: "public",
@@ -2418,27 +2340,11 @@ export const COLUMN_WIDTHS = {
   experience_time_proposals: {
     what: 7,
   },
-  experience_treasure_period_views: {
-    from_span: 10,
-    from_property: 12,
-    until_span: 10,
-    until_property: 12,
-    ending: 10,
-  },
-  experience_treasure_periods: {
-    from_span: 10,
-    from_property: 12,
-    until_span: 10,
-    until_property: 12,
-    ending: 10,
-    says: 8,
-  },
   experience_treasure_placements: {
     evidence: 12,
   },
   experience_treasures: {
     curation_state: 10,
-    copy_item: 20,
   },
   experience_view_choices: {
     field: 20,
@@ -2613,18 +2519,14 @@ export const COLUMN_WIDTHS = {
     external_id: 255,
     name: 500,
     treasure_type: 50,
-    image_url: 1000,
     artists: 500,
+    made_span: 10,
+    found_at_item: 20,
+    found_at_label: 500,
+    image_url: 1000,
     curation_state: 10,
     curated_fields: 40,
     wikipedia_url: 1000,
-    candidate_venue_items: 40,
-    found_at_item: 20,
-    found_at_label: 500,
-    iconic_by: 12,
-    kind_answer_slug: 80,
-    made_span: 10,
-    version_of_item: 20,
   },
   user_auth_providers: {
     provider_id: 255,
@@ -2782,17 +2684,6 @@ export const CHECK_VALUES = {
   experience_time_proposals: {
     what: ["closure", "season"],
   },
-  experience_treasure_period_views: {
-    ending: ["moved", "stolen", "lost", "destroyed"],
-    from_span: ["decade", "century", "millennium"],
-    until_span: ["decade", "century", "millennium"],
-  },
-  experience_treasure_periods: {
-    ending: ["moved", "stolen", "lost", "destroyed"],
-    from_span: ["decade", "century", "millennium"],
-    says: ["there", "off_view"],
-    until_span: ["decade", "century", "millennium"],
-  },
   experience_treasure_placements: {
     evidence: ["statement", "venue_side", "shelf", "hand_over"],
   },
@@ -2905,9 +2796,9 @@ export const CHECK_VALUES = {
     visitor_finds_signal: ["other_kind", "own_article", "picture", "mapped_object", "traveller"],
   },
   treasures: {
-    curated_fields: ["name", "artists", "year", "image_url"],
+    curated_fields: ["name", "artists", "made", "image_url"],
     curation_state: ["pending", "auto", "verified"],
-    iconic_by: ["editions", "readership"],
+    made_span: ["decade", "century", "millennium"],
   },
   wikidata_claims: {
     rank: ["-1"],

@@ -136,6 +136,12 @@ const PART_GATE_COLUMNS: Array<[table: string, column: string]> = [
   ['experience_treasures', 'curation_state'],
   ['treasures', 'curation_state'],
 ];
+/**
+ * The works and their links, which `db/init/06-works.sql` creates with the state
+ * inline (#2651): the legacy schema no longer adds a column to them, and the
+ * domain file is held by the SQL gates and the fresh load rather than by text.
+ */
+const IN_A_DOMAIN_FILE = new Set(['experience_treasures', 'treasures']);
 const splitMigrationRaw = readFileSync(
   repoFile('db', 'migrations', '046-a-kind-is-its-own-table-and-a-membership-its-own-row.sql'),
   'utf8',
@@ -152,8 +158,8 @@ const UNGATED_SOURCES = ['UNESCO World Heritage Sites', 'World Heritage componen
 
 /** Where 018 constrained the state column: the object and its three parts. */
 const STATE_TABLES = ['experiences', 'experience_locations', 'experience_treasures', 'treasures'];
-/** Where the schema file constrains it today: the parts; the object's is inline on its membership. */
-const PART_STATE_TABLES = STATE_TABLES.filter(table => table !== 'experiences');
+/** Where the schema file constrains it today: the points; the object's is inline on its membership. */
+const PART_STATE_TABLES = STATE_TABLES.filter(table => table !== 'experiences' && !IN_A_DOMAIN_FILE.has(table));
 const STATE_CHECK = "CHECK (curation_state IN ('pending', 'auto', 'verified'))";
 
 /** The seed INSERTs of `01-schema.sql` — what a fresh database learns the rows from. */
@@ -188,9 +194,11 @@ const membershipTable = (sql: string) => createTable(sql, 'source_records');
 
 describe('the curation gate exists in both schema homes', () => {
   for (const [table, column] of PART_GATE_COLUMNS) {
-    it(`01-schema.sql adds ${table}.${column}`, () => {
-      expect(schema).toContain(`ALTER TABLE ${table} ADD COLUMN IF NOT EXISTS ${column}`);
-    });
+    if (!IN_A_DOMAIN_FILE.has(table)) {
+      it(`01-schema.sql adds ${table}.${column}`, () => {
+        expect(schema).toContain(`ALTER TABLE ${table} ADD COLUMN IF NOT EXISTS ${column}`);
+      });
+    }
 
     it(`migration 018 adds ${table}.${column}`, () => {
       expect(migration).toContain(`ALTER TABLE ${table} ADD COLUMN IF NOT EXISTS ${column}`);
@@ -554,22 +562,12 @@ describe('a turned-down part is indexed in both schema homes', () => {
   const pointsIndex =
     'CREATE INDEX IF NOT EXISTS idx_experience_locations_refused '
     + 'ON experience_locations(experience_id) WHERE refused_at IS NOT NULL;';
-  const worksIndex =
-    'CREATE INDEX IF NOT EXISTS idx_experience_treasures_refused '
-    + 'ON experience_treasures(experience_id) WHERE refused_at IS NOT NULL;';
 
   it('both files index the refused points the same way, partially', () => {
     // Partial for the reason every other mark's index is: the column is NULL on
     // all but a handful of rows, and no read wants the unmarked ones through it.
     expect(schema).toContain(pointsIndex);
     expect(refusedIndexMigration).toContain(pointsIndex);
-  });
-
-  it('both files index the refused work links the same way', () => {
-    // The other half of the same list, and it has to arrive with the first:
-    // a card that lists points quickly and works slowly is one slow card.
-    expect(schema).toContain(worksIndex);
-    expect(refusedIndexMigration).toContain(worksIndex);
   });
 });
 
@@ -809,30 +807,18 @@ describe('a withdrawn link and a skipped withdrawal have columns in both schema 
     'utf8',
   );
   const withdrawalMigration = collapse(withdrawalMigrationRaw);
-  const markColumn =
-    'ALTER TABLE experience_treasures ADD COLUMN IF NOT EXISTS missing_since TIMESTAMPTZ;';
   const reasonColumn =
     'ALTER TABLE experience_sync_logs ADD COLUMN IF NOT EXISTS withdrawal_skipped_reason TEXT;';
-  const offeredIndex =
-    'CREATE INDEX IF NOT EXISTS idx_experience_treasures_offered '
-    + 'ON experience_treasures(experience_id) WHERE missing_since IS NULL;';
 
-  it('both files add the mark on a link', () => {
-    expect(schema).toContain(markColumn);
-    expect(withdrawalMigration).toContain(markColumn);
+  it('migration 041 adds the mark on a link, which 06-works.sql now declares on the table', () => {
+    expect(withdrawalMigration).toContain(
+      'ALTER TABLE experience_treasures ADD COLUMN IF NOT EXISTS missing_since TIMESTAMPTZ;',
+    );
   });
 
   it('both files add the reason on a run', () => {
     expect(schema).toContain(reasonColumn);
     expect(withdrawalMigration).toContain(reasonColumn);
-  });
-
-  it('both files index the links still offered, the way the points are indexed', () => {
-    // Every reader-facing read of a museum's works now carries the predicate, and
-    // the withdrawal arm asks it per museum on every run. Partial, because no
-    // read asks for the marked rows alone.
-    expect(schema).toContain(offeredIndex);
-    expect(withdrawalMigration).toContain(offeredIndex);
   });
 
   /**
@@ -852,24 +838,16 @@ describe('a withdrawn link and a skipped withdrawal have columns in both schema 
     return sql.slice(start, end + 2);
   }
 
-  it('both files say the mark is an observation and the reason is a refusal, each on its own column', () => {
-    // The two columns most likely to be misread: a link's missing_since looks
-    // like a verdict and is not, and a NULL reason looks like "nothing left" and
-    // means only that nothing was refused. Each phrase is asserted inside its
-    // own statement: a point's missing_since carries the first phrase too, so a
-    // file-wide match would stay green after the link's comment lost it.
+  it('both files say the reason is a refusal', () => {
+    // A NULL reason looks like "nothing left" and means only that nothing was refused.
     for (const sql of [schema, withdrawalMigration]) {
-      expect(commentOn(sql, 'experience_treasures.missing_since'))
-        .toContain('A machine observation, not a verdict');
       expect(commentOn(sql, 'experience_sync_logs.withdrawal_skipped_reason'))
         .toContain('worksCoverageSkipReason()');
     }
   });
 
-  it('each column is added before it is commented on', () => {
+  it('each file adds the column before it comments on it', () => {
     for (const sql of [schema, withdrawalMigration]) {
-      expect(sql.indexOf(markColumn))
-        .toBeLessThan(sql.indexOf('COMMENT ON COLUMN experience_treasures.missing_since'));
       expect(sql.indexOf(reasonColumn))
         .toBeLessThan(sql.indexOf('COMMENT ON COLUMN experience_sync_logs.withdrawal_skipped_reason'));
     }

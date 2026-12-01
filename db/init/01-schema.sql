@@ -3629,7 +3629,8 @@ CREATE INDEX IF NOT EXISTS idx_experience_locations_refused ON experience_locati
 -- `locationWriter` writes the source's name and coordinate over whatever is
 -- stored, so before this the answer to "that pin is in the wrong place" lasted
 -- until the source was asked again. Same shape as `experiences.curated_fields`
--- (#488), NOT NULL for the reason given on `treasures.curated_fields`. See
+-- (#488), NOT NULL because the guard is SQL: 'name' = ANY of a NULL is NULL, not
+-- false, which would take the source's value on every unclaimed row. See
 -- db/migrations/027.
 ALTER TABLE experience_locations ADD COLUMN IF NOT EXISTS curated_fields VARCHAR(40)[] NOT NULL DEFAULT '{}';
 COMMENT ON COLUMN experience_locations.curated_fields IS 'Column names a curator has claimed on this point: name and location, respected by every run. A curator''s confirmed item is a claim on the point''s record (wikidata_items in source_records.curated_fields, ADR-0200). Never external_ref or ordinal — those are the source''s handle on the row and its place in the source''s list, and a claim on them would break the pairing that decides whether a point moved or was replaced.';
@@ -3940,94 +3941,6 @@ ALTER TABLE experience_sources DROP CONSTRAINT IF EXISTS experience_sources_fill
 ALTER TABLE experience_sources ADD CONSTRAINT experience_sources_fills_kind_or_wholes
     CHECK ((kind_id IS NULL) = (id_scheme IN ('whc-component', 'wikidata-statement', 'curator')));
 
--- =============================================================================
--- Treasures (artworks, artifacts — can belong to multiple venues)
--- =============================================================================
--- Globally unique items (e.g., Mona Lisa) linked to experiences via junction table.
--- A treasure can appear in multiple venues (many-to-many).
-
-CREATE TABLE IF NOT EXISTS treasures (
-    id SERIAL PRIMARY KEY,
-    external_id VARCHAR(255) NOT NULL UNIQUE, -- Wikidata QID (e.g., "Q12418") — globally unique
-    name VARCHAR(500) NOT NULL,               -- "Mona Lisa"
-    -- The Wikidata class the work was collected under, as a label: 'painting',
-    -- 'fresco', 'woodblock print', 'painting series'. Not an enum — the museum
-    -- pipeline clips to this width because a class label can be longer than it
-    -- (Q574422 is 68 characters), and a clipped display string is a cheaper
-    -- failure than an insert that takes the whole museum down with it.
-    treasure_type VARCHAR(50) NOT NULL,
-    year INTEGER,                              -- 1503
-    image_url VARCHAR(1000),                   -- Wikimedia Commons URL (not downloaded)
-    sitelinks_count INTEGER NOT NULL DEFAULT 0,
-    is_iconic BOOLEAN NOT NULL DEFAULT FALSE,
-    metadata JSONB,
-    created_at TIMESTAMPTZ DEFAULT NOW(),
-    updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
-COMMENT ON TABLE treasures IS 'Notable treasures (artworks, artifacts) that can belong to multiple venues';
-COMMENT ON COLUMN treasures.external_id IS 'Wikidata QID for the artwork/item — globally unique';
-COMMENT ON COLUMN treasures.sitelinks_count IS 'Wikipedia sitelinks count - proxy for fame/notability';
-COMMENT ON COLUMN treasures.is_iconic IS 'Whether this treasure is considered iconic/must-see';
-
--- Every maker the source names (#720, ADR-0040).
---
--- A list because most works have one maker and a minority have several, and the
--- minority is where the catalogue was wrong rather than incomplete: `Morning in
--- a Pine Forest` is Shishkin's forest and Savitsky's bears, and a single column
--- made which of the two a reader was told an accident of which row the endpoint
--- answered with first. Measured on 2026-08-31, 30 of the 1232 stored works with
--- a creator have more than one, up to the Moon Museum's six.
---
--- **The stored order is not the source's**, which is what the column comment
--- below says and what the ADR measured: SPARQL exposes no statement order at
--- all, the banded pool answers in reverse of Wikidata's own on all eight works
--- sampled, and the narrow-class pool beside it answers in statement order — so
--- which order a work is stored in depends on which query found it. Who leads is
--- a curator's judgement, recorded by claiming this column.
---
--- NOT NULL with an empty default rather than nullable: "no maker recorded" is
--- 114 works, and giving it a second shape would put a COALESCE in front of every
--- read. Each element keeps `artist`'s old width, which is the label's bound.
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS artists VARCHAR(500)[] NOT NULL DEFAULT '{}';
-COMMENT ON COLUMN treasures.artists IS 'Every creator the source names for the work. The stored order is not the source''s and asserts nothing; a curator confirms it by claiming the column (ADR-0040).';
-
-CREATE INDEX IF NOT EXISTS idx_treasures_type ON treasures(treasure_type);
-CREATE INDEX IF NOT EXISTS idx_treasures_sitelinks ON treasures(sitelinks_count DESC);
-CREATE INDEX IF NOT EXISTS idx_treasures_iconic ON treasures(is_iconic) WHERE is_iconic = true;
--- The finds of a site: a treasure whose discovery place names the site's item
--- (ADR-0058 decision 3), asked per site row by a region's list for its "finds
--- on view" count (#907) and by a site's own list. Without it every site row in
--- a region's list scans the table: 346 scans in Europe's list on 2026-09-29.
-CREATE INDEX IF NOT EXISTS idx_treasures_found_at ON treasures ((metadata->'foundAt'->>'qid'));
-
--- A work carries state here and its link carries state too, and they answer
--- different questions (ADR-0025): this one says the work is real and correctly
--- described, checked once globally; the link says it is here, which is the fact
--- that changes as works are sold, moved and lent.
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS curation_state VARCHAR(10) NOT NULL DEFAULT 'auto';
-COMMENT ON COLUMN treasures.curation_state IS 'Whether this work has been passed by a curator — checked once, globally (ADR-0025).';
-
--- A verdict on a work needs somewhere to survive: the upsert sets every column
--- from EXCLUDED, so before this a curator's correction lasted until the next
--- run. Same shape and same reading as `experiences.curated_fields` (#488), and
--- NOT NULL because the guard is SQL — `'name' = ANY(...)` on a NULL is NULL, not
--- false, which would take the source's value on every unclaimed row. See
--- db/migrations/027.
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS curated_fields VARCHAR(40)[] NOT NULL DEFAULT '{}';
-COMMENT ON COLUMN treasures.curated_fields IS 'Column names a curator has claimed on this work: name, artists, year, image_url. Not sitelinks_count or is_iconic, which are a measurement and a threshold rather than a judgement, and not external_id, which is identity.';
-
--- The work's English Wikipedia article, as the last works run read it (#1608):
--- an article (wikipedia_url), none (wikipedia_read_at set, no URL), or not yet
--- asked (wikipedia_read_at NULL), which keeps the card's redirect link. A
--- measurement like sitelinks_count: no curator claims it and no gate holds it.
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS wikipedia_url VARCHAR(1000);
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS wikipedia_read_at TIMESTAMPTZ;
-COMMENT ON COLUMN treasures.wikipedia_url IS
-    'The work''s English Wikipedia article, as the last works run read it (#1608); NULL with wikipedia_read_at set means none';
-COMMENT ON COLUMN treasures.wikipedia_read_at IS
-    'When a works run last read the English article (#1608); NULL means never, and the card keeps the redirect link';
-
 -- Every Wikipedia edition's article about the items the catalogue's places and
 -- works link (#2209): what a reader's languages choose among. Serving (ADR-0124):
 -- a precomputed copy of the local Wikidata subset's sitelinks, which no reader
@@ -4041,103 +3954,16 @@ CREATE TABLE IF NOT EXISTS wikipedia_editions (
 CREATE INDEX IF NOT EXISTS idx_wikipedia_editions_title ON wikipedia_editions (wiki, title);
 COMMENT ON TABLE wikipedia_editions IS 'Every Wikipedia edition''s article about each item whose English article a place, a part or a work links (#2209): the item (QID), the edition (enwiki, ruwiki, ...) and its title as the edition writes it. A place''s article is found by its English title (wiki = ''enwiki''), and the item''s other rows are its other languages. Replaced at the end of every real run from the local Wikidata subset (refreshWikipediaEditions, backend/src/services/sync/wikipediaEditions.ts); left as it is where the subset holds no sitelinks.';
 
--- Where a find came from when its Wikidata item names no place of discovery
--- (#2242): a link from a museum's work to the archaeological or World Heritage
--- site its own coordinate stands on, proposed by a run and confirmed or refused
--- by a curator. A coordinate is a reason to propose, not a link: Harmodius and
--- Aristogeiton's stands where the lost original stood. Serving (ADR-0124).
-CREATE TABLE IF NOT EXISTS find_site_links (
-    id SERIAL PRIMARY KEY,
-    treasure_id INTEGER NOT NULL REFERENCES treasures(id) ON DELETE CASCADE,
-    site_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
-    state TEXT NOT NULL CHECK (state IN ('proposed', 'confirmed', 'refused')),
-    origin TEXT NOT NULL CHECK (origin IN ('coordinate', 'curator')),
-    distance_m INTEGER,
-    proposed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    decided_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
-    decided_at TIMESTAMPTZ,
-    UNIQUE (treasure_id, site_id)
-);
-CREATE INDEX IF NOT EXISTS idx_find_site_links_site ON find_site_links (site_id, state);
-COMMENT ON TABLE find_site_links IS 'A museum''s find linked to the site it came from where its Wikidata item names no place of discovery (#2242): proposed by a run from the find''s own coordinate (origin coordinate, distance_m from the site''s point) or made by a curator (origin curator), then confirmed or refused by a curator. A refused pair is never proposed again. Written by proposeFindSites (backend/src/services/sync/findSiteProposals.ts) and the curator''s answer.';
-
--- Junction table: many-to-many between experiences and treasures
-CREATE TABLE IF NOT EXISTS experience_treasures (
-    id SERIAL PRIMARY KEY,
-    experience_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
-    treasure_id INTEGER NOT NULL REFERENCES treasures(id) ON DELETE CASCADE,
-    created_at TIMESTAMPTZ DEFAULT NOW(),
-    UNIQUE(experience_id, treasure_id)
-);
-
-COMMENT ON TABLE experience_treasures IS 'Links treasures to experiences (many-to-many: one treasure can be in multiple venues)';
-
-CREATE INDEX IF NOT EXISTS idx_experience_treasures_experience ON experience_treasures(experience_id);
-CREATE INDEX IF NOT EXISTS idx_experience_treasures_treasure ON experience_treasures(treasure_id);
-
-ALTER TABLE experience_treasures ADD COLUMN IF NOT EXISTS curation_state VARCHAR(10) NOT NULL DEFAULT 'auto';
-COMMENT ON COLUMN experience_treasures.curation_state IS 'Whether this work has been passed as being HERE. A link may be offered to a reader only when neither it nor its work is pending (ADR-0025).';
-
--- A curator's no to an unread work, on the link and not on the work (#852,
--- ADR-0053): the refusal is "not this work here", the same axis the link's
--- own state is on, and the work stays askable at every other venue that
--- holds it. Same shape as `experience_locations.refused_at`.
-ALTER TABLE experience_treasures ADD COLUMN IF NOT EXISTS refused_at TIMESTAMPTZ;
-COMMENT ON COLUMN experience_treasures.refused_at IS 'When a curator refused this unread link (ADR-0053). Written together with curation_state = pending on the link itself, since a link can be unread on the work''s axis alone and readers hide by that word, never by this mark. The queue and the publish stop asking about it. NULL = not refused.';
-
--- The turned-down list's other half, asked per object exactly as the points'
--- index above is (#859).
-CREATE INDEX IF NOT EXISTS idx_experience_treasures_refused ON experience_treasures(experience_id) WHERE refused_at IS NOT NULL;
-
--- A link the source stops placing here is marked, never deleted -- the same
--- observation a point carries (ADR-0022), for the same reason: the row is what
--- a person's viewed record points at. Written only by a run that has seen enough
--- of the works its museums hold to be believed (the coverage floor, ADR-0044).
-ALTER TABLE experience_treasures ADD COLUMN IF NOT EXISTS missing_since TIMESTAMPTZ;
-COMMENT ON COLUMN experience_treasures.missing_since IS 'When a run first placed this work somewhere other than here, or nowhere, having seen enough of the works its museums hold to be believed (the coverage floor, ADR-0044). A machine observation, not a verdict. NULL = the source still places the work here; every reader-facing read of a museum''s works carries missing_since IS NULL. A run that places the work here again clears it.';
-
--- Every reader-facing read of a museum's works carries `missing_since IS NULL`,
--- and the withdrawal arm asks it per museum on every run. Partial, like the
--- points' index, because no read ever asks for the marked rows alone.
-CREATE INDEX IF NOT EXISTS idx_experience_treasures_offered
-    ON experience_treasures(experience_id) WHERE missing_since IS NULL;
-
--- Which memberships place a link (ADR-0084, #1252). A place two sources fill
--- holds the works each source places there, and a work both place is one link:
--- the Louvre holds its paintings through Art Museums and its finds through
--- Archaeology. A run adds its own placement on every link it offers and, past
--- the coverage floor, takes away its own from a link it no longer offers; the
--- link is marked missing only once no placement is left
--- (services/sync/museum/linkWithdrawal.ts). Deleted rather than marked, unlike
--- the link: a placement is the run's bookkeeping, and the link it leaves is
--- what a reader's record points at.
-CREATE TABLE IF NOT EXISTS experience_treasure_placements (
-    link_id INTEGER NOT NULL REFERENCES experience_treasures(id) ON DELETE CASCADE,
-    membership_id INTEGER NOT NULL REFERENCES source_records(id) ON DELETE CASCADE,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    PRIMARY KEY (link_id, membership_id)
-);
-COMMENT ON TABLE experience_treasure_placements IS 'Which memberships place a work link (ADR-0084): a run adds and takes away only its own, and the link is marked missing once none is left.';
-CREATE INDEX IF NOT EXISTS idx_experience_treasure_placements_membership
-    ON experience_treasure_placements(membership_id);
-
 -- Guarded rather than dropped-and-added: these are new constraints, not widened
 -- ones, so the drop/add idiom used for the changeset's change_type check would
 -- be doing nothing on a fresh database and hiding a failure on an old one.
 -- The object's own state is on its membership (#822), whose CREATE TABLE
--- carries the CHECK inline; the three parts keep theirs here.
+-- carries the CHECK inline, as a work's and a link's do (db/init/06-works.sql);
+-- a point keeps its own here.
 DO $$
 BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_locations_curation_state_check') THEN
         ALTER TABLE experience_locations ADD CONSTRAINT experience_locations_curation_state_check
-            CHECK (curation_state IN ('pending', 'auto', 'verified'));
-    END IF;
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_treasures_curation_state_check') THEN
-        ALTER TABLE experience_treasures ADD CONSTRAINT experience_treasures_curation_state_check
-            CHECK (curation_state IN ('pending', 'auto', 'verified'));
-    END IF;
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'treasures_curation_state_check') THEN
-        ALTER TABLE treasures ADD CONSTRAINT treasures_curation_state_check
             CHECK (curation_state IN ('pending', 'auto', 'verified'));
     END IF;
 END $$;
@@ -4175,6 +4001,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
+-- A work's and a link's triggers are created with the works (db/init/06-works.sql).
 DROP TRIGGER IF EXISTS guard_curation_state_move ON source_records;
 CREATE TRIGGER guard_curation_state_move
   BEFORE UPDATE OF curation_state ON source_records
@@ -4185,27 +4012,19 @@ CREATE TRIGGER guard_curation_state_move
   BEFORE UPDATE OF curation_state ON experience_locations
   FOR EACH ROW WHEN (OLD.curation_state IS DISTINCT FROM NEW.curation_state)
   EXECUTE FUNCTION guard_curation_state_move();
-DROP TRIGGER IF EXISTS guard_curation_state_move ON treasures;
-CREATE TRIGGER guard_curation_state_move
-  BEFORE UPDATE OF curation_state ON treasures
-  FOR EACH ROW WHEN (OLD.curation_state IS DISTINCT FROM NEW.curation_state)
-  EXECUTE FUNCTION guard_curation_state_move();
-DROP TRIGGER IF EXISTS guard_curation_state_move ON experience_treasures;
-CREATE TRIGGER guard_curation_state_move
-  BEFORE UPDATE OF curation_state ON experience_treasures
-  FOR EACH ROW WHEN (OLD.curation_state IS DISTINCT FROM NEW.curation_state)
-  EXECUTE FUNCTION guard_curation_state_move();
 
 -- =============================================================================
 -- User Viewed Treasures (artwork "seen" tracking)
 -- =============================================================================
 -- Tracks which treasures a user has seen.
 -- Marking a treasure as viewed auto-marks the parent experience as visited.
+-- Its key to treasures is added by db/init/06-works.sql, which creates the works
+-- after this file (#2651).
 
 CREATE TABLE IF NOT EXISTS user_viewed_treasures (
     id SERIAL PRIMARY KEY,
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    treasure_id INTEGER NOT NULL REFERENCES treasures(id) ON DELETE CASCADE,
+    treasure_id INTEGER NOT NULL,
     viewed_at TIMESTAMPTZ DEFAULT NOW(),
     notes TEXT,
     UNIQUE(user_id, treasure_id)
@@ -5053,23 +4872,6 @@ CREATE TRIGGER pairing_due_part AFTER INSERT OR DELETE ON experience_parts
 DROP TRIGGER IF EXISTS pairing_due_separation ON experience_separations;
 CREATE TRIGGER pairing_due_separation AFTER INSERT OR UPDATE OF undone_at ON experience_separations
   FOR EACH ROW EXECUTE FUNCTION mark_pairing_due();
-
--- What a kind's rule refused as another place's, and where it found it held
--- (ADR-0102): Public Art refuses the Bamberg Horseman as inside Bamberg
--- Cathedral. Written by the refusing source's run from what it filtered,
--- whether or not the source ever held the work as a row; a works kind that
--- admits one of the places takes the work. See db/migrations/097.
-CREATE TABLE IF NOT EXISTS experience_hand_overs (
-    source_id INTEGER NOT NULL REFERENCES experience_sources(id) ON DELETE CASCADE,
-    external_id VARCHAR(255) NOT NULL,
-    name TEXT,
-    reason TEXT NOT NULL,
-    held_in TEXT[] NOT NULL CHECK (cardinality(held_in) > 0),
-    sync_log_id INTEGER REFERENCES experience_sync_logs(id) ON DELETE SET NULL,
-    recorded_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    PRIMARY KEY (source_id, external_id)
-);
-COMMENT ON TABLE experience_hand_overs IS 'A work a source''s rule refused as held by another place (ADR-0102): the reason, and the places it found it held in, item ids nearest first (the Cornaro chapel, then Santa Maria della Vittoria). The refusing run writes what it filtered and, on a complete run, drops what it no longer refuses this way; a works kind admitting one of the places takes the work.';
 
 -- A name as a comparison of two names reads it: markup, accents, case and
 -- punctuation dropped, so "Château de Chambord" and "chateau de chambord" are
@@ -7730,6 +7532,11 @@ $$;
 -- Luigi dei Francesi, known for three Caravaggios, ranks under fifteen
 -- churches of Rome known for themselves. experienceRegionQuery.ts counts the
 -- same set as the row's works-inside mark (treasure_count).
+-- Created with check_function_bodies off: a SQL function's body is checked against the tables
+-- when it is created, and this one reads experience_treasures and treasures, which
+-- db/init/06-works.sql creates after this file (#2651). The body is checked at its first call
+-- instead; crowding_above() below inlines it as before.
+SET check_function_bodies = off;
 CREATE OR REPLACE FUNCTION place_shows_works(place integer) RETURNS boolean
 LANGUAGE sql STABLE PARALLEL SAFE AS $$
   SELECT EXISTS (
@@ -7738,6 +7545,7 @@ LANGUAGE sql STABLE PARALLEL SAFE AS $$
      WHERE et.experience_id = place AND et.missing_since IS NULL
        AND et.curation_state <> 'pending' AND t.curation_state <> 'pending')
 $$;
+RESET check_function_bodies;
 
 -- The candidates of a kind and type within `within_km` of `at_point` that
 -- count above a membership whose fame is `above_score`: the better known and
@@ -7975,22 +7783,6 @@ BEGIN
   RETURN NULL;
 END $$;
 
-DROP TRIGGER IF EXISTS crowding_follows_link_change ON experience_treasures;
-CREATE CONSTRAINT TRIGGER crowding_follows_link_change
-  AFTER UPDATE OF missing_since, curation_state, experience_id, treasure_id ON experience_treasures
-  DEFERRABLE INITIALLY DEFERRED
-  FOR EACH ROW
-  WHEN ((OLD.missing_since IS NULL) IS DISTINCT FROM (NEW.missing_since IS NULL)
-        OR (OLD.curation_state = 'pending') IS DISTINCT FROM (NEW.curation_state = 'pending')
-        OR OLD.experience_id IS DISTINCT FROM NEW.experience_id OR OLD.treasure_id IS DISTINCT FROM NEW.treasure_id)
-  EXECUTE FUNCTION crowding_follows_link();
-
-DROP TRIGGER IF EXISTS crowding_follows_link_insert ON experience_treasures;
-CREATE CONSTRAINT TRIGGER crowding_follows_link_insert
-  AFTER INSERT OR DELETE ON experience_treasures
-  DEFERRABLE INITIALLY DEFERRED
-  FOR EACH ROW EXECUTE FUNCTION crowding_follows_link();
-
 -- A work is passed by a curator: recount around every place that holds it.
 CREATE OR REPLACE FUNCTION crowding_follows_work() RETURNS trigger
 LANGUAGE plpgsql AS $$
@@ -8001,14 +7793,6 @@ BEGIN
   END LOOP;
   RETURN NULL;
 END $$;
-
-DROP TRIGGER IF EXISTS crowding_follows_work_change ON treasures;
-CREATE CONSTRAINT TRIGGER crowding_follows_work_change
-  AFTER UPDATE OF curation_state ON treasures
-  DEFERRABLE INITIALLY DEFERRED
-  FOR EACH ROW
-  WHEN ((OLD.curation_state = 'pending') IS DISTINCT FROM (NEW.curation_state = 'pending'))
-  EXECUTE FUNCTION crowding_follows_work();
 
 
 -- =============================================================================
@@ -8031,10 +7815,6 @@ CREATE CONSTRAINT TRIGGER crowding_follows_work_change
 ALTER TABLE administrative_divisions ADD COLUMN IF NOT EXISTS gadm_country character(3);
 
 ALTER TABLE experience_curation_log ADD COLUMN IF NOT EXISTS undoes_log_id integer;
-
-ALTER TABLE experience_hand_overs ADD COLUMN IF NOT EXISTS container_id integer;
-ALTER TABLE experience_hand_overs ADD COLUMN IF NOT EXISTS decided_at timestamp with time zone;
-ALTER TABLE experience_hand_overs ADD COLUMN IF NOT EXISTS decided_by integer;
 
 
 ALTER TABLE experience_kinds ADD COLUMN IF NOT EXISTS form character varying(20) DEFAULT 'place'::character varying NOT NULL;
@@ -8065,16 +7845,6 @@ ALTER TABLE experience_sync_logs ADD COLUMN IF NOT EXISTS reused_from_sync_log_i
 ALTER TABLE experience_sync_logs ADD COLUMN IF NOT EXISTS subset_dumped_at timestamp with time zone;
 ALTER TABLE experience_sync_logs ADD COLUMN IF NOT EXISTS total_pins_agreeing integer DEFAULT 0 NOT NULL;
 ALTER TABLE experience_sync_logs ADD COLUMN IF NOT EXISTS total_pins_asked integer DEFAULT 0 NOT NULL;
-
-ALTER TABLE experience_treasure_placements ADD COLUMN IF NOT EXISTS evidence character varying(12) DEFAULT 'statement'::character varying NOT NULL;
-ALTER TABLE experience_treasure_placements ADD COLUMN IF NOT EXISTS handed_by_source_id integer;
-
-ALTER TABLE experience_treasures ADD COLUMN IF NOT EXISTS copy_item character varying(20);
-ALTER TABLE experience_treasures ADD COLUMN IF NOT EXISTS decided_at timestamp with time zone;
-ALTER TABLE experience_treasures ADD COLUMN IF NOT EXISTS decided_by integer;
-ALTER TABLE experience_treasures ADD COLUMN IF NOT EXISTS first_seen_sync_log_id integer;
-ALTER TABLE experience_treasures ADD COLUMN IF NOT EXISTS here_today boolean DEFAULT true NOT NULL;
-ALTER TABLE experience_treasures ADD COLUMN IF NOT EXISTS refused_by integer;
 
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS access character varying(10) DEFAULT 'open'::character varying NOT NULL;
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS access_decided_at timestamp with time zone;
@@ -8147,26 +7917,6 @@ ALTER TABLE source_records ADD COLUMN IF NOT EXISTS visitor_finds_decided_at tim
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS visitor_finds_decided_by integer;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS visitor_finds_signal character varying(13);
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS visitor_finds_source_id integer;
-
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS candidate_venue_items character varying(40)[] DEFAULT '{}'::character varying[] NOT NULL;
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS found_at_item character varying(20);
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS found_at_label character varying(500);
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS iconic_by character varying(12);
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS is_wikidata_item boolean GENERATED ALWAYS AS ((external_id)::text ~ '^Q[1-9][0-9]*$'::text) STORED;
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS kind_answer_slug character varying(80);
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS kind_answered_at timestamp with time zone;
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS kind_answered_by integer;
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS made_circa boolean DEFAULT false NOT NULL;
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS made_day smallint;
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS made_month smallint;
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS made_span character varying(10);
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS made_year integer;
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS readers_12m integer;
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS readers_through_month date;
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS same_object_id integer;
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS shown_nowhere_at timestamp with time zone;
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS shown_nowhere_by integer;
-ALTER TABLE treasures ADD COLUMN IF NOT EXISTS version_of_item character varying(20);
 
 ALTER TABLE user_visit_trips ADD COLUMN IF NOT EXISTS at_link_id integer;
 ALTER TABLE user_visit_trips ADD COLUMN IF NOT EXISTS updated_at timestamp with time zone DEFAULT now() NOT NULL;
@@ -8358,63 +8108,6 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_merge_proposals_found_by_shared_item_check' AND conrelid = 'experience_merge_proposals'::regclass) THEN
     ALTER TABLE experience_merge_proposals ADD CONSTRAINT experience_merge_proposals_found_by_shared_item_check CHECK ((((found_by)::text = 'shared_item'::text) = (shared_item IS NOT NULL)));
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'treasures_readers_12m_check' AND conrelid = 'treasures'::regclass) THEN
-    ALTER TABLE treasures ADD CONSTRAINT treasures_readers_12m_check CHECK ((readers_12m >= 0));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'treasures_shown_nowhere_pair' AND conrelid = 'treasures'::regclass) THEN
-    ALTER TABLE treasures ADD CONSTRAINT treasures_shown_nowhere_pair CHECK (((shown_nowhere_by IS NULL) OR (shown_nowhere_at IS NOT NULL)));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'treasures_iconic_by_check' AND conrelid = 'treasures'::regclass) THEN
-    ALTER TABLE treasures ADD CONSTRAINT treasures_iconic_by_check CHECK ((iconic_by IN ('editions', 'readership')));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'treasures_readers_through_month_check' AND conrelid = 'treasures'::regclass) THEN
-    ALTER TABLE treasures ADD CONSTRAINT treasures_readers_through_month_check CHECK ((readers_through_month = (date_trunc('month'::text, (readers_through_month)::timestamp with time zone))::date));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'treasures_found_at_item_check' AND conrelid = 'treasures'::regclass) THEN
-    ALTER TABLE treasures ADD CONSTRAINT treasures_found_at_item_check CHECK (((found_at_item)::text ~ '^Q[1-9][0-9]*$'::text));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'treasures_version_of_item_check' AND conrelid = 'treasures'::regclass) THEN
-    ALTER TABLE treasures ADD CONSTRAINT treasures_version_of_item_check CHECK (((version_of_item)::text ~ '^Q[1-9][0-9]*$'::text));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'treasures_kind_answer_slug_check' AND conrelid = 'treasures'::regclass) THEN
-    ALTER TABLE treasures ADD CONSTRAINT treasures_kind_answer_slug_check CHECK (((kind_answer_slug)::text ~ '^[a-z0-9][a-z0-9-]*$'::text));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'treasures_made_ok' AND conrelid = 'treasures'::regclass) THEN
-    ALTER TABLE treasures ADD CONSTRAINT treasures_made_ok CHECK ((approx_date_ok(made_year, made_month, made_day, (made_span)::text, made_circa) AND ((made_year IS NULL) OR (made_year >= '-200000'::integer))));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'treasures_readers_pair' AND conrelid = 'treasures'::regclass) THEN
-    ALTER TABLE treasures ADD CONSTRAINT treasures_readers_pair CHECK (((readers_12m IS NULL) = (readers_through_month IS NULL)));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'treasures_found_at_label' AND conrelid = 'treasures'::regclass) THEN
-    ALTER TABLE treasures ADD CONSTRAINT treasures_found_at_label CHECK (((found_at_item IS NULL) OR (found_at_label IS NOT NULL)));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'treasures_kind_answer_pair' AND conrelid = 'treasures'::regclass) THEN
-    ALTER TABLE treasures ADD CONSTRAINT treasures_kind_answer_pair CHECK ((((kind_answer_slug IS NULL) = (kind_answered_at IS NULL)) AND ((kind_answered_by IS NULL) OR (kind_answered_at IS NOT NULL))));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'treasures_same_object_id_key' AND conrelid = 'treasures'::regclass) THEN
-    ALTER TABLE treasures ADD CONSTRAINT treasures_same_object_id_key UNIQUE (same_object_id);
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_treasures_copy_item_check' AND conrelid = 'experience_treasures'::regclass) THEN
-    ALTER TABLE experience_treasures ADD CONSTRAINT experience_treasures_copy_item_check CHECK (((copy_item)::text ~ '^Q[1-9][0-9]*$'::text));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_treasures_refusal_pair' AND conrelid = 'experience_treasures'::regclass) THEN
-    ALTER TABLE experience_treasures ADD CONSTRAINT experience_treasures_refusal_pair CHECK (((refused_by IS NULL) OR (refused_at IS NOT NULL)));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_treasures_decided_pair' AND conrelid = 'experience_treasures'::regclass) THEN
-    ALTER TABLE experience_treasures ADD CONSTRAINT experience_treasures_decided_pair CHECK (((decided_by IS NULL) OR (decided_at IS NOT NULL)));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_treasure_placements_evidence_check' AND conrelid = 'experience_treasure_placements'::regclass) THEN
-    ALTER TABLE experience_treasure_placements ADD CONSTRAINT experience_treasure_placements_evidence_check CHECK ((evidence IN ('statement', 'venue_side', 'shelf', 'hand_over')));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_treasure_placements_hand_over' AND conrelid = 'experience_treasure_placements'::regclass) THEN
-    ALTER TABLE experience_treasure_placements ADD CONSTRAINT experience_treasure_placements_hand_over CHECK ((((evidence)::text = 'hand_over'::text) = (handed_by_source_id IS NOT NULL)));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_hand_overs_container_is_answer' AND conrelid = 'experience_hand_overs'::regclass) THEN
-    ALTER TABLE experience_hand_overs ADD CONSTRAINT experience_hand_overs_container_is_answer CHECK (((container_id IS NULL) OR (decided_at IS NOT NULL)));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_hand_overs_decided_pair' AND conrelid = 'experience_hand_overs'::regclass) THEN
-    ALTER TABLE experience_hand_overs ADD CONSTRAINT experience_hand_overs_decided_pair CHECK (((decided_by IS NULL) OR (decided_at IS NOT NULL)));
-  END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'user_visit_trips_id_visit_id_key' AND conrelid = 'user_visit_trips'::regclass) THEN
     ALTER TABLE user_visit_trips ADD CONSTRAINT user_visit_trips_id_visit_id_key UNIQUE (id, visit_id);
   END IF;
@@ -8445,36 +8138,6 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_merge_proposals_with_part_id_fkey' AND conrelid = 'experience_merge_proposals'::regclass) THEN
     ALTER TABLE experience_merge_proposals ADD CONSTRAINT experience_merge_proposals_with_part_id_fkey FOREIGN KEY (with_part_id) REFERENCES experiences(id);
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_treasures_first_seen_sync_log_id_fkey' AND conrelid = 'experience_treasures'::regclass) THEN
-    ALTER TABLE experience_treasures ADD CONSTRAINT experience_treasures_first_seen_sync_log_id_fkey FOREIGN KEY (first_seen_sync_log_id) REFERENCES experience_sync_logs(id) ON DELETE SET NULL;
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_treasures_decided_by_fkey' AND conrelid = 'experience_treasures'::regclass) THEN
-    ALTER TABLE experience_treasures ADD CONSTRAINT experience_treasures_decided_by_fkey FOREIGN KEY (decided_by) REFERENCES users(id) ON DELETE SET NULL;
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'treasures_shown_nowhere_by_fkey' AND conrelid = 'treasures'::regclass) THEN
-    ALTER TABLE treasures ADD CONSTRAINT treasures_shown_nowhere_by_fkey FOREIGN KEY (shown_nowhere_by) REFERENCES users(id) ON DELETE SET NULL;
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'treasures_kind_answered_by_fkey' AND conrelid = 'treasures'::regclass) THEN
-    ALTER TABLE treasures ADD CONSTRAINT treasures_kind_answered_by_fkey FOREIGN KEY (kind_answered_by) REFERENCES users(id) ON DELETE SET NULL;
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'treasures_same_object_id_fkey' AND conrelid = 'treasures'::regclass) THEN
-    ALTER TABLE treasures ADD CONSTRAINT treasures_same_object_id_fkey FOREIGN KEY (same_object_id) REFERENCES experiences(id) ON DELETE SET NULL;
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_treasures_refused_by_fkey' AND conrelid = 'experience_treasures'::regclass) THEN
-    ALTER TABLE experience_treasures ADD CONSTRAINT experience_treasures_refused_by_fkey FOREIGN KEY (refused_by) REFERENCES users(id) ON DELETE SET NULL;
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_treasure_placements_handed_by_source_id_fkey' AND conrelid = 'experience_treasure_placements'::regclass) THEN
-    ALTER TABLE experience_treasure_placements ADD CONSTRAINT experience_treasure_placements_handed_by_source_id_fkey FOREIGN KEY (handed_by_source_id) REFERENCES experience_sources(id);
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_hand_overs_container_id_fkey' AND conrelid = 'experience_hand_overs'::regclass) THEN
-    ALTER TABLE experience_hand_overs ADD CONSTRAINT experience_hand_overs_container_id_fkey FOREIGN KEY (container_id) REFERENCES experiences(id) ON DELETE CASCADE;
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_hand_overs_decided_by_fkey' AND conrelid = 'experience_hand_overs'::regclass) THEN
-    ALTER TABLE experience_hand_overs ADD CONSTRAINT experience_hand_overs_decided_by_fkey FOREIGN KEY (decided_by) REFERENCES users(id) ON DELETE SET NULL;
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'user_visit_trips_at_link_id_fkey' AND conrelid = 'user_visit_trips'::regclass) THEN
-    ALTER TABLE user_visit_trips ADD CONSTRAINT user_visit_trips_at_link_id_fkey FOREIGN KEY (at_link_id) REFERENCES experience_treasures(id);
-  END IF;
 END $$;
 
 -- ---------------------------------------------------------------------------
@@ -8486,9 +8149,6 @@ CREATE UNIQUE INDEX IF NOT EXISTS curation_log_undone_once ON experience_curatio
 CREATE INDEX IF NOT EXISTS idx_experience_parts_order ON experience_parts USING btree (whole_id, ordinal);
 CREATE INDEX IF NOT EXISTS idx_experience_regions_asking ON experience_regions USING btree (region_id) WHERE (offered_region_ids IS NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_experience_sync_logs_triggered_by ON experience_sync_logs USING btree (triggered_by) WHERE (triggered_by IS NOT NULL);
-CREATE INDEX IF NOT EXISTS idx_experience_treasures_decided_by ON experience_treasures USING btree (decided_by) WHERE (decided_by IS NOT NULL);
-CREATE INDEX IF NOT EXISTS idx_experience_treasures_left ON experience_treasures USING btree (experience_id) WHERE (NOT here_today);
-CREATE INDEX IF NOT EXISTS idx_experience_treasures_refused_by ON experience_treasures USING btree (refused_by) WHERE (refused_by IS NOT NULL);
 CREATE UNIQUE INDEX IF NOT EXISTS experiences_boundary_view_once ON experiences USING btree (boundary_view_id) WHERE (boundary_view_id IS NOT NULL);
 CREATE UNIQUE INDEX IF NOT EXISTS experiences_path_view_once ON experiences USING btree (path_view_id) WHERE (path_view_id IS NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_experiences_access_decided_by ON experiences USING btree (access_decided_by) WHERE (access_decided_by IS NOT NULL);
@@ -8509,10 +8169,6 @@ CREATE INDEX IF NOT EXISTS idx_source_records_finds_decided_by ON source_records
 CREATE INDEX IF NOT EXISTS idx_source_records_finds ON source_records USING btree (whole_id) WHERE ((visitor_finds)::text <> 'unknown'::text);
 CREATE INDEX IF NOT EXISTS idx_source_records_refused_by ON source_records USING btree (refused_by) WHERE (refused_by IS NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_source_records_region ON source_records USING gin (reported_region_items) WHERE (reported_region_items IS NOT NULL);
-CREATE INDEX IF NOT EXISTS idx_treasures_homeless ON treasures USING btree (id) WHERE ((candidate_venue_items <> '{}'::character varying[]) AND (shown_nowhere_at IS NULL));
-CREATE INDEX IF NOT EXISTS idx_treasures_kind_answered_by ON treasures USING btree (kind_answered_by) WHERE (kind_answered_by IS NOT NULL);
-CREATE INDEX IF NOT EXISTS idx_treasures_shown_nowhere_by ON treasures USING btree (shown_nowhere_by) WHERE (shown_nowhere_by IS NOT NULL);
-CREATE INDEX IF NOT EXISTS idx_treasures_versions ON treasures USING btree (version_of_item) WHERE (version_of_item IS NOT NULL);
 CREATE INDEX IF NOT EXISTS user_visit_trips_at_link ON user_visit_trips USING btree (at_link_id) WHERE (at_link_id IS NOT NULL);
 CREATE INDEX IF NOT EXISTS users_deletion_due ON users USING btree (deletion_requested_at) WHERE (deletion_requested_at IS NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_world_views_ground_missing ON world_views USING btree (id) WHERE (ground_missing_count > 0);
@@ -8790,85 +8446,6 @@ CREATE TABLE IF NOT EXISTS experience_series_proposals (
     CONSTRAINT experience_series_proposals_found_by_answer_check CHECK (found_by <> 'curator' OR answer = 'series')
 );
 
-CREATE TABLE IF NOT EXISTS experience_treasure_periods (
-  link_id      integer  NOT NULL CONSTRAINT experience_treasure_periods_link_id_fkey REFERENCES experience_treasures(id) ON DELETE CASCADE,
-  ordinal      smallint NOT NULL CONSTRAINT experience_treasure_periods_ordinal_check CHECK (ordinal >= 1),
-  -- the period block, whole and under these names:
-  from_year integer, from_month smallint, from_day smallint,
-  from_span varchar(10) CONSTRAINT experience_treasure_periods_from_span_check CHECK (from_span IN ('decade', 'century', 'millennium')),
-  from_circa boolean NOT NULL DEFAULT false,
-  from_property varchar(12) CONSTRAINT experience_treasure_periods_from_property_check CHECK (from_property ~ '^P[1-9][0-9]*$'),
-  from_statement text CONSTRAINT experience_treasure_periods_from_statement_check CHECK (source_id_fits_scheme('wikidata-statement', from_statement)),
-  ended boolean NOT NULL DEFAULT false,
-  until_year integer, until_month smallint, until_day smallint,
-  until_span varchar(10) CONSTRAINT experience_treasure_periods_until_span_check CHECK (until_span IN ('decade', 'century', 'millennium')),
-  until_circa boolean NOT NULL DEFAULT false,
-  until_property varchar(12) CONSTRAINT experience_treasure_periods_until_property_check CHECK (until_property ~ '^P[1-9][0-9]*$'),
-  until_statement text CONSTRAINT experience_treasure_periods_until_statement_check CHECK (source_id_fits_scheme('wikidata-statement', until_statement)),
-  from_first integer, until_last integer,
-  CONSTRAINT experience_treasure_periods_period CHECK (period_ok(from_year, from_month, from_day, from_span, from_circa, ended,
-      until_year, until_month, until_day, until_span, until_circa, from_first, until_last)),
-  -- How the period ended (the card's words "until 1990, stolen"), from the end cause (P1534) of
-  -- the statement or a curator's answer: 'moved' (Guernica, New York until 1981, sale and
-  -- restitution included), 'stolen' (The Concert, 1990), 'lost' (whereabouts unknown), 'destroyed'
-  -- (a work burnt with the Museu Nacional in 2018). NULL on an open period or an end not told.
-  ending       varchar(10) CONSTRAINT experience_treasure_periods_ending_check CHECK (ending IN ('moved', 'stolen', 'lost', 'destroyed')),
-  -- What the period says of the work at this venue: 'there' (held and on view: the Ishtar Gate in the
-  -- Pergamon Museum's north wing once it reopens) or 'off_view' (held, not on view: the south wing's works while it
-  -- stays closed into the 2030s). here_today is false while an off_view period covers today; a trip inside an
-  -- off_view period is not refused by the trip check of its slice of #2458 (the venue's closure is what refuses it).
-  says         varchar(8) NOT NULL DEFAULT 'there',
-  -- Who proposed the row: the run's source, or 11 (Curators) for a curator's own.
-  source_id    integer NOT NULL CONSTRAINT experience_treasure_periods_source_id_fkey REFERENCES experience_sources(id),
-  -- A curator's answer that wrote or confirmed it; NULL where it passed as a fill.
-  decided_at   timestamptz,
-  decided_by   integer CONSTRAINT experience_treasure_periods_decided_by_fkey REFERENCES users(id) ON DELETE SET NULL,
-  created_at   timestamptz NOT NULL DEFAULT now(),
-  CONSTRAINT experience_treasure_periods_pkey PRIMARY KEY (link_id, ordinal),
-  CONSTRAINT experience_treasure_periods_ending CHECK (ending IS NULL OR ended),
-  CONSTRAINT experience_treasure_periods_says CHECK (says IN ('there', 'off_view')),
-  -- off_view is a curator's answer or a source's statement, never a fill.
-  CONSTRAINT experience_treasure_periods_off_view_answered CHECK (says = 'there' OR source_id <> 11 OR decided_at IS NOT NULL),
-  CONSTRAINT experience_treasure_periods_off_view_no_ending CHECK (says = 'there' OR ending IS NULL),
-  CONSTRAINT experience_treasure_periods_decided_pair CHECK (decided_by IS NULL OR decided_at IS NOT NULL)
-);
--- Examples: (The Concert @ Gardner) ordinal 1: from not known (from_* NULL), until 18 March 1990,
--- ended, ending 'stolen': the first cut, which holds only an end. (Guernica @ MoMA)
--- 1 period 1939 -> 1981, 'moved'; (Guernica @ Reina Sofia) 1992 -> open.
--- Triggers:
---   link_periods_do_not_overlap  constraint trigger: the 'there' periods of one link do not overlap by outer
---                                days, and none ends in the future (ADR-0217 d2's rule, for links).
---   link_here_today              AFTER INSERT/UPDATE/DELETE: experience_treasures.here_today :=
---                                (no 'there' period, or one that is open) and no off_view period covers today.
---                                Its only writer.
-
-CREATE TABLE IF NOT EXISTS experience_treasure_period_views (
-  link_id      integer  NOT NULL CONSTRAINT experience_treasure_period_views_link_id_fkey REFERENCES experience_treasures(id) ON DELETE CASCADE,
-  source_id    integer  NOT NULL CONSTRAINT experience_treasure_period_views_source_id_fkey REFERENCES experience_sources(id),
-  ordinal      smallint NOT NULL CONSTRAINT experience_treasure_period_views_ordinal_check CHECK (ordinal >= 1),
-  -- the period block, whole and under these names:
-  from_year integer, from_month smallint, from_day smallint,
-  from_span varchar(10) CONSTRAINT experience_treasure_period_views_from_span_check CHECK (from_span IN ('decade', 'century', 'millennium')),
-  from_circa boolean NOT NULL DEFAULT false,
-  from_property varchar(12) CONSTRAINT experience_treasure_period_views_from_property_check CHECK (from_property ~ '^P[1-9][0-9]*$'),
-  from_statement text CONSTRAINT experience_treasure_period_views_from_statement_check CHECK (source_id_fits_scheme('wikidata-statement', from_statement)),
-  ended boolean NOT NULL DEFAULT false,
-  until_year integer, until_month smallint, until_day smallint,
-  until_span varchar(10) CONSTRAINT experience_treasure_period_views_until_span_check CHECK (until_span IN ('decade', 'century', 'millennium')),
-  until_circa boolean NOT NULL DEFAULT false,
-  until_property varchar(12) CONSTRAINT experience_treasure_period_views_until_property_check CHECK (until_property ~ '^P[1-9][0-9]*$'),
-  until_statement text CONSTRAINT experience_treasure_period_views_until_statement_check CHECK (source_id_fits_scheme('wikidata-statement', until_statement)),
-  from_first integer, until_last integer,
-  CONSTRAINT experience_treasure_period_views_period CHECK (period_ok(from_year, from_month, from_day, from_span, from_circa, ended,
-      until_year, until_month, until_day, until_span, until_circa, from_first, until_last)),  -- from_property/until_property 'P580'/'P582' on a P195 or P276 statement
-  ending       varchar(10) CONSTRAINT experience_treasure_period_views_ending_check CHECK (ending IN ('moved', 'stolen', 'lost', 'destroyed')),
-  sync_log_id  integer CONSTRAINT experience_treasure_period_views_sync_log_id_fkey REFERENCES experience_sync_logs(id) ON DELETE SET NULL,
-  CONSTRAINT experience_treasure_period_views_pkey PRIMARY KEY (link_id, source_id, ordinal),
-  CONSTRAINT experience_treasure_period_views_ending CHECK (ending IS NULL OR ended)
-);
--- Example: Art Museums' view of (Guernica @ MoMA): 1939 -> 1981, ended, ending 'moved',
--- until_property 'P582', until_statement the id of Guernica's P276 statement naming MoMA.
-
 CREATE TABLE IF NOT EXISTS place_arrival_points (
     id            serial CONSTRAINT place_arrival_points_pkey PRIMARY KEY,
     -- The record one arrives at, of any shape but none (a serial site holds none; each of its
@@ -8949,10 +8526,6 @@ CREATE TABLE IF NOT EXISTS settlement_names (
 );
 CREATE INDEX IF NOT EXISTS settlement_names_trgm ON settlement_names USING gin (name gin_trgm_ops);
 
--- The daily here-today pass and link_here_today() find a link's off-view periods without its 'there' rows.
-CREATE INDEX IF NOT EXISTS idx_experience_treasure_periods_off_view
-    ON experience_treasure_periods (link_id) WHERE says = 'off_view';
-
 -- ---------------------------------------------------------------------------
 -- The triggers that guard the new tables' own rows
 -- ---------------------------------------------------------------------------
@@ -8991,82 +8564,6 @@ BEGIN
   IF FOUND THEN
     RAISE EXCEPTION 'periods % and % of relation % overlap', clash.one, clash.other, NEW.relation_id
       USING ERRCODE = 'exclusion_violation';
-  END IF;
-  RETURN NULL;
-END;
-$$;
-
--- The 'there' periods of one link do not overlap by outer days, and none ends after today (ADR-0217
--- d2's rule, for links): Guernica's MoMA link holds 1939 -> 1981, its Reina Sofia link 1992 -> open; The
--- Concert at the Gardner, from unknown to 18 March 1990, stolen. Bounds as relation_periods_no_overlap()
--- reads them. An 'off_view' period (the Ishtar Gate while the Pergamon Museum's wing is closed) is not
--- read. Deferred, so a writer may renumber a link's periods inside one transaction.
-CREATE OR REPLACE FUNCTION link_periods_do_not_overlap() RETURNS trigger
-LANGUAGE plpgsql AS $$
-DECLARE
-  clash record;
-BEGIN
-  IF EXISTS (SELECT 1 FROM experience_treasure_periods p
-              WHERE p.link_id = NEW.link_id AND p.says = 'there' AND p.ended
-                AND p.until_last > current_day_index()) THEN
-    RAISE EXCEPTION 'a period of work link % ends after today', NEW.link_id
-      USING ERRCODE = 'check_violation';
-  END IF;
-  SELECT a.ordinal AS one, b.ordinal AS other INTO clash
-    FROM experience_treasure_periods a
-    JOIN experience_treasure_periods b ON b.link_id = a.link_id AND b.ordinal > a.ordinal AND b.says = 'there'
-   WHERE a.link_id = NEW.link_id AND a.says = 'there'
-     AND COALESCE(a.from_first, -2147483648)
-         <= CASE WHEN NOT b.ended THEN 2147483647 ELSE COALESCE(b.until_last, b.from_first, 2147483647) END
-     AND COALESCE(b.from_first, -2147483648)
-         <= CASE WHEN NOT a.ended THEN 2147483647 ELSE COALESCE(a.until_last, a.from_first, 2147483647) END
-   LIMIT 1;
-  IF FOUND THEN
-    RAISE EXCEPTION 'periods % and % of work link % overlap', clash.one, clash.other, NEW.link_id
-      USING ERRCODE = 'exclusion_violation';
-  END IF;
-  RETURN NULL;
-END;
-$$;
-
--- The only writer of experience_treasures.here_today: a link with no 'there' period is here at every
--- date; one whose 'there' periods have all ended is not (The Concert, stolen 1990); and none is here
--- while an 'off_view' period covers today. links NULL: every link, for the daily pass that
--- catches an off_view period whose known end has come.
-CREATE OR REPLACE FUNCTION refresh_link_here_today(links integer[]) RETURNS integer
-LANGUAGE plpgsql AS $$
-DECLARE
-  today integer := current_day_index();
-  written integer;
-BEGIN
-  WITH wanted AS (
-    SELECT et.id,
-           (NOT EXISTS (SELECT 1 FROM experience_treasure_periods p WHERE p.link_id = et.id AND p.says = 'there')
-            OR EXISTS (SELECT 1 FROM experience_treasure_periods p
-                        WHERE p.link_id = et.id AND p.says = 'there' AND NOT p.ended))
-           AND NOT EXISTS (SELECT 1 FROM experience_treasure_periods p
-                            WHERE p.link_id = et.id AND p.says = 'off_view'
-                              AND period_meets(p.from_first, p.ended, p.until_last, today, today)) AS here
-      FROM experience_treasures et
-     WHERE links IS NULL OR et.id = ANY(links)
-  )
-  UPDATE experience_treasures et SET here_today = w.here
-    FROM wanted w
-   WHERE et.id = w.id AND et.here_today IS DISTINCT FROM w.here;
-  GET DIAGNOSTICS written = ROW_COUNT;
-  RETURN written;
-END;
-$$;
-
-CREATE OR REPLACE FUNCTION link_here_today() RETURNS trigger
-LANGUAGE plpgsql AS $$
-BEGIN
-  IF TG_OP = 'INSERT' THEN
-    PERFORM refresh_link_here_today(ARRAY[NEW.link_id]);
-  ELSIF TG_OP = 'DELETE' THEN
-    PERFORM refresh_link_here_today(ARRAY[OLD.link_id]);
-  ELSE
-    PERFORM refresh_link_here_today(ARRAY[OLD.link_id, NEW.link_id]);
   END IF;
   RETURN NULL;
 END;
@@ -9166,18 +8663,6 @@ CREATE CONSTRAINT TRIGGER trg_relation_periods_no_overlap
     AFTER INSERT OR UPDATE ON experience_relation_periods
     DEFERRABLE INITIALLY DEFERRED
     FOR EACH ROW EXECUTE FUNCTION relation_periods_no_overlap();
-
-DROP TRIGGER IF EXISTS link_periods_do_not_overlap ON experience_treasure_periods;
-CREATE CONSTRAINT TRIGGER link_periods_do_not_overlap
-    AFTER INSERT OR UPDATE ON experience_treasure_periods
-    DEFERRABLE INITIALLY DEFERRED
-    FOR EACH ROW WHEN (NEW.says = 'there')
-    EXECUTE FUNCTION link_periods_do_not_overlap();
-
-DROP TRIGGER IF EXISTS link_here_today ON experience_treasure_periods;
-CREATE TRIGGER link_here_today
-    AFTER INSERT OR UPDATE OR DELETE ON experience_treasure_periods
-    FOR EACH ROW EXECUTE FUNCTION link_here_today();
 
 DROP TRIGGER IF EXISTS arrival_point_needs_ground ON place_arrival_points;
 CREATE TRIGGER arrival_point_needs_ground
