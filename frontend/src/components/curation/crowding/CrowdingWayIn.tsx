@@ -30,7 +30,7 @@ export function CrowdingWayIn({ item }: {
   return (
     <Box sx={{ mt: 1.5 }}>
       {line && <Typography variant="body2" sx={{ mb: 1 }}>{line}</Typography>}
-      <Button variant="outlined" color="inherit" component={RouterLink} to={crowdedPlaceUrl(membershipId)}>
+      <Button size="small" variant="outlined" color="inherit" component={RouterLink} to={crowdedPlaceUrl(membershipId)}>
         {aroundLabel(item, crowding)}
       </Button>
     </Box>

@@ -1626,7 +1626,7 @@ with it, and only that button records the answer (#2673, `ReasonedButton`):
 | A missing World Heritage Site (`HeritageMissing.tsx`) | *Yes, removed*, *No, still listed* | none: a listing verdict, the first with its day |
 | The refusal card and the kept-out list (`RefusedCards.tsx`), a place's *Kinds* (`PlaceKinds.tsx`) | *Put back ▾*; on the review page, then *Put back: <reason>*, the refusal card's *Remember a put-back* shown once it is picked | an addition's |
 | The refusal card | *Keep out* | none: it agrees with the rule |
-| A disagreement with a curator's edit (`ReviewQueue.tsx`) | *Keep current* | none yet: each field is its own question (`FieldQuestion.tsx`), answered under it |
+| A disagreement with a curator's edit (`ReviewQueue.tsx`) | *Keep*, *Keep nothing* | none yet: each field is its own row (`FieldRows.tsx`), answered on it |
 
 And where the curation dialog and the region's list ask it:
 
@@ -10621,28 +10621,42 @@ part-way is `AnswerStopped`, carrying what landed, and the line says which rows 
 answered. The batch invalidation (`invalidateAfterBatchPublication`) follows, the queue's key
 included.
 
-**An object's own held or claimed field is asked as a question** (#2650, `FieldQuestion.tsx`). The
-held card and the conflict card ask each of the place's own fields apart, in four lines with nothing
-between them: one line saying who proposes what (`claimLine` in `fieldQuestionWords.ts`: *Wikidata
-proposes moving it about 12 km east, to near Salone.*), the question (*Should Aqua Virgo's location
-change?*) with an ⓘ saying what keeping does (`KEEP_SETTLES` in `selection/answerWords.ts`: *Keep
-current settles it until the source proposes something else.*), the two labelled answers right
-under it, current first on every change card (*Keep current*, *Use proposed*, the buttons that
-record, #2673), then the fold *What we read about it, and where* (`ReadFold`, shared with the
-closure and admission cards): the field Current and Proposed, as the fact table draws them
-(`FactSideValue`) under the field's name in sentence case (*Location*, *Picture*), the statement it was read from, linked (`evidenceLink`: the Wikidata item at
-its property, the World Heritage list page, the OpenStreetMap object), and *Read on 30 November
-2026.* under it, with the run that first asked where a later run asks again. The proposer is the
-door the field row's evidence names, and *The source* where none does. A moved point is named by
-where it would go: the nearest offered place of the catalogue within 500 m of the proposed point,
-the place itself and its parts left out, else the smallest region holding it in the first public
-world view by id, read with the crossing regions in one query (`placesNear` in `reviewQueueRegionCrossings.ts`, `proposedNear` on
-the field) and never from an outside service; with neither, the line says the distance and the
-direction alone. *Keep all current* and *Use all proposed* stay on a card that asks more than one
-field, and a card with one field has only that field's two answers. The held card's own fields
-carry no label beside them, so it starts with the claim as the conflict card does, and its note
-under the answers is one line: *Readers keep what they see until you publish.* A part's fields (a point, a work) are still the fact table below, with an answer
-per row.
+**An object's own held or claimed fields are rows of data** (#2700, `FieldRows.tsx`). The held card
+and the conflict card draw the place's own fields as one table, a row per field: *Field*, *Now*,
+*Proposed*, *Read from*, then the two labelled answers. Nothing waits in a fold, and no claim line or
+question sentence stands above the rows. The field is named in sentence case (`fieldName` in
+`fieldRowWords.ts`: *Commemorates*, *Location*, *Wikipedia article*), its name opening what the fact
+is and when it changes on hover. *Now* is what readers see, *nothing* in italics where the place holds
+no value, and on a conflict the trail of whose edit stands under it (`ProvenanceTrail`). Where one field
+makes several rows (a bare `metadata` split into its keys), each value carries its own fact's name, since
+one name in the *Field* cell would put a year under *Website*. *Proposed* is
+the tinted value, linked where it names a place, a text's changed words marked on each side (`del`
+and `ins`, `FactValue`) and clamped to six lines behind *whole text*. Under a moved point the note says
+how far, which way and what holds it (`moveNote`, #2696): *about 12 km east, still in Lazio* where the
+proposed point stays in the region holding it, *into Umbria* where it crosses into another
+(`regionCrossings`), and *near Salone* only for an offered place of the catalogue within 500 m
+(`proposedNear`, read by `placesNear` in `reviewQueueRegionCrossings.ts` and never from an outside
+service), then *both on the map* (`MoveFact`). *Read from* names the page that was read, linked
+(`readFromOf`): the Wikidata item and its property in words (*Wikidata Q600139*, *coordinates (P625)*),
+the World Heritage list page with the text's credit (*UNESCO, site 15*, *UNESCO World Heritage Centre,
+CC BY-SA 4.0*), the OpenStreetMap object. A subject line (*Commemorates*, *Depicts*) is named by what
+each subject says it was read from, not by the line's evidence: the Statue of Liberty's Centennial
+Exposition was read from the lead of its English article, and the cell reads *Wikipedia (English)*,
+*opening paragraph, two readers agreed*, linked to the place's article. The answers say what they
+record, current first and neither coloured (`answerWords`): *Keep nothing* / *Add* for a fact the place
+lacks, *Keep* / *Move* for a point, *Keep* / *Use new text* for a description or subtitle, *Keep* /
+*Use new name*, *Keep* / *Use new picture*, *Keep* / *Remove*, and *Keep* / *Replace* for anything else;
+the keep button's tooltip says what keeping does (`KEEP_SETTLES` in `selection/answerWords.ts`). Where
+the card is narrower than the five columns need (a container query, at 720 px), each row stacks: the
+field, then *Now*, *Proposed* and *From*, each labelled, then the answers.
+
+Under the card one line says when the values were read and what readers see meanwhile (`footLine`):
+*Read 26 Oct 2026. Readers see none of this until you publish.* on a held card, *… Readers see the
+current value until you answer.* on a conflict, with *First asked …* where a later run asks again. It
+names no run: the run stays in the place's history. A card whose every field makes a row carries no
+whole answer (*Keep all current*, *Use all proposed*): each row answers for itself. A field that makes
+no row keeps them, since nothing else would answer it. A part's fields (a point, a work) are still the
+fact table below, with an answer per row.
 
 **A proposal is a table of facts** (#570). `factRows.ts` turns what the queue carries — `metadata`
 with an object on each side, `location`, `description` — into rows: one per fact that
@@ -10652,12 +10666,13 @@ and the one sentence its fact has about the change. A fact empty on both sides (
 Sofía's held card from Art Museums run 177 proposed `metadata.creators` with an empty list
 stored and no value of the run's own, and read as a new attribution (#1774). A run no longer
 files such a fact at all: an empty list is one of the spellings of nothing the shared equality
-knows (#1792), so a held proposal of one is withdrawn by the source's next run. `FactTable.tsx` lays them out as *fact ·
+knows (#1792), so a held proposal of one is withdrawn by the source's next run. A place's own fields are its field rows
+(`FieldRows.tsx`, above); a part's, a point's or a work's, `FactTable.tsx` lays out as *fact ·
 Current · Proposed · answer* on both cards (#2222, `CHANGE_COLUMNS` in `selection/answerWords.ts`):
 "Current" rather than "yours", since the value that stands may be another curator's, and the
 trail under it says whose. Each answer names its column — *Keep current* and *Use proposed* on a
-row, *Keep all current* and *Use all proposed* for a card of proposed values alone, with two
-fields or more — and `ProposalSummary` counts the rows by kind above the table, so a
+part's row, *Keep all current* and *Use all proposed* for a card of proposed values alone where a
+field makes no field row — and `ProposalSummary` counts the rows by kind above the table, so a
 curator reads which question the card asks before a single row: on this catalogue 1272 held
 cards propose only facts arriving — the criteria, which no reader surface shows yet, and a
 picture credit, which readers will see under the picture. The line "nothing readers see
@@ -10838,9 +10853,10 @@ What the card does that is not a free choice:
   arrival's reads *Keep*, the answer to its question, #2185). It is the card's only publish: a "change only"
   button and a card-level no to the contents went with #524, since every row now answers on its
   own. A card of proposed values alone, with no arrived point or work and no moved point, gains
-  *Keep all current* before it (#2222), and has neither where it holds one field, which refuses every held field, the parts' included, as one
-  answer. Each fact on the held table carries its own answer in its own column (#722) —
-  **Keep current** and **Use proposed**, the conflict card's words in its order (#2222, #2650); a moved point's row
+  *Keep all current* before it (#2222), which refuses every held field, the parts' included, as one
+  answer, and has neither where every field it holds makes a row of its own (#2700), since each row answers for itself. Each fact on the held table carries its own answer in its own column (#722) — a place's own
+  field the words of its field row (`answerWords`, #2700), a part's fact **Keep current** and **Use
+  proposed**, the conflict card's words in its order (#2222, #2650); a moved point's row
   answers in the same words, and an arrived work or point keeps **publish this** and **not this**.
   A key inside the source's data is a fact and carries its own pair of buttons (ADR-0039), and so
   is one language of the local names (#728) — a curator who wants Getbol's corrected Korean name

@@ -308,8 +308,8 @@ export const CHANGE_ANSWERS = {
 } as const;
 
 /**
- * What "Keep current" does, behind the ⓘ beside a field's question: it writes
- * nothing and settles the question for that value, so a curator need not wonder
+ * What a field row's "Keep" does, on the button's tooltip: it writes nothing
+ * and settles the question for that value, so a curator need not wonder
  * whether a source that later changes its mind is still heard (#2222).
  */
-export const KEEP_SETTLES = 'Keep current settles it until the source proposes something else.';
+export const KEEP_SETTLES = 'Keeping settles it until the source proposes something else.';

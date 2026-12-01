@@ -199,7 +199,13 @@ A curator who opens a list to read the reasons must not answer by doing so.
 - **The one button names what it records**, changes with the choice and is disabled until the
   choice is complete: "Save: open", "Save: closed until 2027", "Turn away: gone or not built".
 - **A plain button whose label already says what it records** stays as it is: *Keep out*, *Not a
-  tower*, *Keep current*, *Use proposed*, *Former — delisted, still there*.
+  tower*, *Former — delisted, still there*.
+- **A place's own proposed field is a row of data, not a question** (#2700, `curation/FieldRows.tsx`,
+  drawn by the held card and the conflict card alike): *Field* | *Now* | *Proposed* | *Read from* |
+  the two answers, each answer naming what it does to that field (*Keep* / *Move*, *Keep* / *Use new
+  text*, *Keep nothing* / *Add*, `answerWords` in `curation/fieldRowWords.ts`), current first and
+  neither coloured. Under the card one line says when it was read and what readers see meanwhile
+  (`footLine`). The row stacks under 720 px of card, by a container query.
 
 The closure card is the example (`TimeProposalCard`, the mock accepted on 2026-11-30). Before, it
 asked "Is Royal Museums of Fine Arts of Belgium closed?" over a reason and an end that belong only

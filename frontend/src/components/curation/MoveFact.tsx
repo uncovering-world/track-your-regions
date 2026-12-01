@@ -35,12 +35,14 @@ export function proposedPoint(
   return pointOf(proposed?.find(field => field.field === 'location')?.new);
 }
 
-export function MoveFact({ before, after, placeId }: {
+export function MoveFact({ before, after, placeId, label = 'See both points on the map' }: {
   /** The stored coordinate and the proposed one, as the changeset carries them. */
   before: unknown;
   after: unknown;
   /** The place that moves, whose outline the map draws where it has one (#2205). */
   placeId?: number;
+  /** The link's words: "both on the map" where a note before it already says what moves. */
+  label?: string;
 }) {
   const [open, setOpen] = useState(false);
   const from = pointOf(before);
@@ -48,8 +50,8 @@ export function MoveFact({ before, after, placeId }: {
   if (!from || !to) return null;
   return (
     <>
-      <Link component="button" type="button" variant="body2" underline="hover" onClick={() => setOpen(true)}>
-        See both points on the map
+      <Link component="button" type="button" underline="hover" sx={{ font: 'inherit', verticalAlign: 'baseline' }} onClick={() => setOpen(true)}>
+        {label}
       </Link>
       <PointPreviewDialog
         open={open}

@@ -84,7 +84,8 @@ describe('FactTable', () => {
     const cells = within(row).getAllByRole('cell');
     expect(cells[1]).toHaveTextContent('The ruins of Aksum');
     expect(cells[2]).toHaveTextContent('The ruins of Axum');
-    expect(within(cells[1]).getByText('Aksum').tagName).toBe('MARK');
+    expect(within(cells[1]).getByText('Aksum').tagName).toBe('DEL');
+    expect(within(cells[2]).getByText('Axum').tagName).toBe('INS');
   });
 
   it('answers each field once, in its own column', () => {

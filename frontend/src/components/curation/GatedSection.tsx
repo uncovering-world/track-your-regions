@@ -26,7 +26,7 @@ import {
   type RefuseContentsBody,
 } from '../../api/curation';
 import { namedMembership } from '../../utils/namedMembership';
-import type { HeldPart, ReviewQueueItem } from '../../api/reviewQueue';
+import type { HeldPart, ProposedField, ReviewQueueItem } from '../../api/reviewQueue';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { plural } from '../../utils/plural';
 import { worldViewList } from '../../utils/worldViewList';
@@ -36,8 +36,8 @@ import { FactTable, ProposalSummary } from './FactTable';
 import { askedSince } from './askedSince';
 import { partGroups, ROWLESS_PROPOSAL, rowsFor, type FactRow } from './factRows';
 import { HeldAnswer, wholeHeldSelection, type HeldSelection } from './HeldAnswer';
-import { FieldQuestion } from './FieldQuestion';
-import { proposedOf, rowsByField } from './fieldQuestionWords';
+import { FieldRows } from './FieldRows';
+import { footLine, proposedOf, rowsByField } from './fieldRowWords';
 import { heldRefusalOutcomeFor, mergedPublishResult, PartlyPublished, publishOutcomeFor } from './publishOutcome';
 import { PartPreviewDialog } from './PartPreviewDialog';
 import { ArrivedTable, RowAnswer } from './ArrivedTable';
@@ -244,7 +244,7 @@ export function GatedSection({ group, heading, onDone }: {
   const figures = figuresRead.data;
   const { claimed, byAMark } = arrivalDoor(group, item);
 
-  const { heldOnly, oneQuestion } = wholeAnswers({
+  const { heldOnly, rowsAnswerAll } = wholeAnswers({
     others: { arrival, heading, points, works, moved: moved.length },
     proposed, rows, partRows, partFields: (held?.proposed_parts ?? []).flatMap(part => part.fields).length,
   });
@@ -381,43 +381,19 @@ export function GatedSection({ group, heading, onDone }: {
           </GatedRow>
         )}
 
-        {/* The place's own fields, one question each, as the conflict card asks
-            them (#2650): who proposes what, the question, its answers right under
-            it, and what was read folded below. No label beside them: the card
-            starts with the claim. The left side of the fold is what readers are
-            looking at right now, and no curator wrote it. */}
+        {/* The place's own fields as rows of data (#2700): the field, what readers see
+            now, what is proposed, where it was read and the two answers, one row each.
+            One answer settles a fact every kind proposes alike (#1599), so the rows
+            name no run and no kind. */}
         {rows.length > 0 && (
-          <Box>
-            {group.sharedBy && (
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>{sharedLine(group.sharedBy)}</Typography>
-            )}
-            <Stack spacing={3}>
-              {rowsByField(rows).map(([field, fieldRows]) => (
-                <FieldQuestion
-                  key={field}
-                  place={item.name}
-                  field={proposedOf(proposed, field)}
-                  rows={fieldRows}
-                  asked={held ? askedSince(held) : null}
-                  run={group.sharedBy ? null : runLine(held)}
-                  answers={(
-                    <HeldAnswer
-                      inLine
-                      subject={{ kind: 'object', label: item.name }}
-                      field={field}
-                      busy={answering}
-                      onPublish={selection => publish.mutate({
-                        heldFields: selection.fields,
-                        heldParts: selection.parts,
-                        expectedSyncLogId: held?.sync_log_id ?? 0,
-                      })}
-                      onRefuse={selection => refuse.mutate(selection)}
-                    />
-                  )}
-                />
-              ))}
-            </Stack>
-          </Box>
+          <FieldRows
+            fields={rowsByField(rows).map(([field, fieldRows]) => ({ field: proposedOf(proposed, field), rows: fieldRows }))}
+            place={{ wikidataItem: item.external_id, wikipediaUrl: item.wikipedia_url ?? null }}
+            placeId={group.id}
+            busy={answering}
+            onKeep={field => refuse.mutate({ fields: [field] })}
+            onTake={field => publish.mutate({ heldFields: [field], expectedSyncLogId: held?.sync_log_id ?? 0 })}
+          />
         )}
 
         {partRows.length > 0 && (
@@ -468,7 +444,7 @@ export function GatedSection({ group, heading, onDone }: {
             {/* What a part's two answers differ in, and the difference is not
                 symmetric. Folded: it is read once, and five lines under every
                 table were most of what a curator scrolled past. A place's own
-                field says it behind its question's ⓘ (`KEEP_SETTLES`). */}
+                field row says it on its Keep button (`KEEP_SETTLES`). */}
             <Link component="button" type="button" variant="caption" underline="hover"
               onClick={() => setShowHow(v => !v)} aria-expanded={showHow}>
               How answers work
@@ -519,11 +495,11 @@ export function GatedSection({ group, heading, onDone }: {
         </Typography>
       )}
 
-      {!asksKind && !oneQuestion && answers}
+      {!asksKind && !rowsAnswerAll && answers}
 
       {!heritage && (
-        <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 1.5 }}>
-          {holdingNote(group)}
+        <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5, fontSize: 13 }}>
+          {footNote(group, heldFields)}
         </Typography>
       )}
 
@@ -598,13 +574,12 @@ function sharedRuns(sharedBy: NonNullable<GatedGroup['sharedBy']>): { all: { wor
 
 /**
  * Which of a card's whole answers stand. A card of held values alone answers
- * whole in its table's words, both ways (#2222): "Keep all current" refuses
- * every held field, the parts' included. A moved point is a pin turned down,
- * not a field refused, so a card holding one keeps its no on that row, as a
- * card with an arrival or arrived contents keeps its publish. With one question, its own two buttons are the card's answers,
- * and two more would say them twice. A picture and its credit are one
- * question, the credit folded into the picture's row; a field that makes no
- * row keeps the card's answers, since nothing else would write it.
+ * each value on its own row, so it carries no whole answer where every field it
+ * holds makes a row (#2700): "Keep all current" and "Use all proposed" said its
+ * rows' answers twice. A field that makes no row keeps them, since nothing else
+ * would write or refuse it. A card with an arrival, a section's heading, arrived
+ * points and works or a moved point keeps its publish: a moved point is a pin
+ * turned down, not a field refused. A picture and its credit are one row.
  */
 function wholeAnswers({ others, proposed, rows, partRows, partFields }: {
   /** What else the card holds: an arrival, a section's heading, arrived points and works, moved points. */
@@ -613,29 +588,12 @@ function wholeAnswers({ others, proposed, rows, partRows, partFields }: {
   rows: readonly FactRow[];
   partRows: readonly FactRow[];
   partFields: number;
-}): { heldOnly: boolean; oneQuestion: boolean } {
+}): { heldOnly: boolean; rowsAnswerAll: boolean } {
   const plain = !others.arrival && others.heading === undefined && others.points + others.works + others.moved === 0;
   const heldOnly = plain && proposed.length + partFields > 0;
   const everyFieldAsked = proposed.every(f => f.field === HELD_CREDIT_FIELD || rows.some(row => row.field === f.field))
     && partFields === partRows.length;
-  return { heldOnly, oneQuestion: heldOnly && everyFieldAsked && rowsByField(rows).length + partRows.length === 1 };
-}
-
-/**
- * Who proposes the place's own facts, said once over their questions: the
- * kinds' runs of a lifted section (#1599), since one answer settles them all.
- */
-function sharedLine(sharedBy: NonNullable<GatedGroup['sharedBy']>): string {
-  const { all, some } = sharedRuns(sharedBy);
-  const lead = `${all.words} ${all.many ? 'propose' : 'proposes'} these facts of the place`;
-  const who = some ? `${lead}, and ${some} some of them` : lead;
-  return `${who}. One answer settles each for every kind.`;
-}
-
-/** The run a single kind's question comes from, for the fold under it. */
-function runLine(held: ReviewQueueItem | undefined): string | null {
-  if (!held) return null;
-  return held.sync_log_id ? `Proposed by run ${held.sync_log_id}.` : 'Proposed by an earlier run.';
+  return { heldOnly, rowsAnswerAll: heldOnly && everyFieldAsked };
 }
 
 /**
@@ -801,12 +759,25 @@ function arrivalNote(arrival: ReviewQueueItem): string {
     + `${arrival.kind_name} yet, so it is in no ${arrival.kind_name} list or count until you keep it.`;
 }
 
+/**
+ * The line under the section: when a held change was read and that readers see
+ * none of it meanwhile (#2700), or what doing nothing means for an arrival or
+ * unread contents.
+ */
+function footNote(group: GatedGroup, heldFields: readonly ProposedField[]): string {
+  const { held } = group;
+  if (!held || group.arrival) return holdingNote(group);
+  return footLine(heldFields, {
+    firstAsked: askedSince(held) ? held.first_asked_at : null,
+    readers: 'Readers see none of this until you publish.',
+  });
+}
+
 /** What doing nothing means here — the answer that needs no call. */
 function holdingNote(group: GatedGroup): string {
   if (group.arrival && seenIn(group.arrival).length > 0) {
     return `Until you keep it, readers see it only under ${kindList(seenIn(group.arrival))}.`;
   }
   if (group.arrival) return 'Until you keep it, nobody but a curator can see this at all.';
-  if (group.held) return 'Readers keep what they see until you publish.';
   return 'The object itself is already visible. Publishing releases only what has arrived under it.';
 }

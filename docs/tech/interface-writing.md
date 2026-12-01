@@ -220,8 +220,10 @@ before the card's own content):
 ### 9. A change is shown as before and after, with the difference marked
 
 What changed is shown side by side, before and after, with the changed values marked. It is not
-told as two paragraphs a reader compares word by word. The review card's table of *Current* and
-*Proposed* already does this. A question about a curator's answer should do the same.
+told as two paragraphs a reader compares word by word. The review card's field rows do this: *Field*,
+*Now*, *Proposed*, *Read from* and the two answers on one line, the proposed value tinted and a text's
+changed words marked (#2700). A row needs no sentence that a cell can show. A question about a
+curator's answer should do the same.
 
 **Before** (the Aqua Claudia card: two sentences of 51 and 60 words that differ in three
 figures, none marked):

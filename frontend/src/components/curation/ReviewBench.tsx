@@ -41,11 +41,8 @@ const KIND_NOTE: Record<RowKind, string> = {
   sources: 'Two sources that each describe this place — say UNESCO and Wikidata — disagree about '
     + 'what it is called, how it looks or where it stands. Visitors see one of the two; pick the one '
     + 'that serves them, fact by fact.',
-  waiting: 'This came from a source held back until a person looks, so none of it has reached '
-    + 'a visitor: an object nobody has passed yet, a change kept off a page readers can '
-    + 'already see — or off one of the places or works it is made of — or newly-arrived '
-    + 'points and works under a row that is visible. '
-    + 'Publishing is what lets it out, and nothing else does.',
+  // One line, before the card (#2696): the card itself says what it asks.
+  waiting: 'A source’s proposal, held back from readers until a person looks.',
   refused: 'Every list here has a rule of ours for what belongs in it, and this failed it — so '
     + 'visitors have never seen it in that list. The source may well still list it. The question is not '
     + 'whether the object is interesting, but whether our rule was right about it.',

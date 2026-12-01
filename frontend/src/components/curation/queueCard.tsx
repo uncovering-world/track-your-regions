@@ -96,7 +96,8 @@ export function ItemHeader({ item, kinds = [item], lead = null }: {
   return (
     <>
       <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }} flexWrap="wrap">
-        <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>{item.name}</Typography>
+        {/* The loudest thing on the card (#2700): the place's name outranks its rows. */}
+        <Typography variant="subtitle1" sx={{ fontWeight: 600, fontSize: 18, lineHeight: 1.35 }}>{item.name}</Typography>
         <SourceId id={item.external_id} kind={item.kind_name} sourcePage={item.unesco_url ?? item.website_url} />
         {kinds.map(kind => (
           <Chip key={`${kind.kind_name}:${kind.kind_type}`} label={kindWithType(kind.kind_id, kind.kind_name, kind.kind_type)}

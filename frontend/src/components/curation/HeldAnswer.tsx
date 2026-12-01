@@ -82,18 +82,16 @@ export function wholeHeldSelection(
  * these buttons stand beside (`rowsFor`, `factRows.ts`), each side's picture
  * over that side's credit.
  */
-export function HeldAnswer({ subject, field, busy, onPublish, onRefuse, inLine = false }: {
+export function HeldAnswer({ subject, field, busy, onPublish, onRefuse }: {
   subject: FactSubject;
   field: string;
   busy: boolean;
-  /** Side by side under a question, rather than stacked in a table's answer column. */
-  inLine?: boolean;
   onPublish: (selection: HeldSelection) => void;
   onRefuse: (selection: HeldSelection) => void;
 }) {
   const selection = heldSelectionFor(subject, field);
   return (
-    <Stack direction={inLine ? 'row' : 'column'} spacing={inLine ? 1 : 0.5}>
+    <Stack direction="column" spacing={0.5}>
       {/* Current first, as on every change card (#2650). "Current", not
           "mine": nobody wrote the value readers are looking at — it is what
           the source said last time — so a word implying the curator's
