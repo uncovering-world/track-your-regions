@@ -517,6 +517,9 @@ export async function getReviewQueue(
   const arrivals = await hydrate(arrivalIds, () => pool.query(`${CURATOR_SCOPED_REGIONS_CTE}
     SELECT e.id, m.external_id, e.name, m.id AS membership_id, m.kind_id, kd.name AS kind_name, m.type AS kind_type,
            m.curation_state, m.first_seen_sync_log_id AS sync_log_id,
+           -- The day it arrived: the run that first brought this membership, never the
+           -- newest date of the card, which a held change on the same place moves.
+           (SELECT l.completed_at FROM experience_sync_logs l WHERE l.id = m.first_seen_sync_log_id) AS first_asked_at,
            ${lifecycleSelectSql()}, ${objectContextSelectSql()},
            'arrival' AS kind, NULL::jsonb AS proposed, ${seenInSql()} AS seen_in,
            ${heritageFactsSql('m')} AS heritage

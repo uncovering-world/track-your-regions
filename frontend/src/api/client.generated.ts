@@ -6142,7 +6142,7 @@ export interface ReviewQueueItem {
   run_completed_at?: string | null;
   /** The run that first proposed the newest of the values this card asks about (ADR-0174). Conflicts and held proposals. */
   first_asked_run_id?: number | null;
-  /** When that run finished: the date the question carries. */
+  /** When that run finished: the date the question carries. On an arrival, when the run that first brought the membership finished. */
   first_asked_at?: string | null;
   /** The held fields of the object's parts. `held` items only, beside `proposed`, which is the object's own. */
   proposed_parts?: HeldPart[] | null;

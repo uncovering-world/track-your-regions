@@ -43975,7 +43975,7 @@
             ]
           },
           "first_asked_at": {
-            "description": "When that run finished: the date the question carries.",
+            "description": "When that run finished: the date the question carries. On an arrival, when the run that first brought the membership finished.",
             "anyOf": [
               {
                 "type": "string",

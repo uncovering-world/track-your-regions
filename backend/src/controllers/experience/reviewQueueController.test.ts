@@ -429,6 +429,8 @@ describe('getReviewQueue', () => {
     const [arrivalsSql, arrivalsParams] = callMatching("'arrival' AS kind");
     expect(arrivalsParams).toContainEqual([11586]);
     expect(arrivalsSql).not.toContain('OFFSET');
+    // An arrival is dated by the run that first brought its membership, not the card's newest question (#2703).
+    expect(arrivalsSql).toMatch(/l\.id = m\.first_seen_sync_log_id\) AS first_asked_at/);
     // a kind with no key on the page is not asked for at all
     expect(mockedQuery.mock.calls.some(([sql]) => String(sql).includes("'missing' AS kind")))
       .toBe(false);
