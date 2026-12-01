@@ -101,7 +101,7 @@ import {
 } from '@tyr/shared/lifetime';
 import type { RecordPeriods, SourcedDate, SourcedPeriod } from '../../../db/placePeriodsWriter.js';
 import {
-  DESTROYED_EVENTS, LIFETIME_PROPERTIES, REBUILT_EVENTS,
+  DESTROYED_EVENTS, FAILURE_EVENTS, LIFETIME_PROPERTIES, REBUILT_EVENTS,
   type DatedEvent, type DatedStatement, type LifetimeProperty, type StandingFacts,
 } from '../subset/standing.js';
 import { fetchClassTree, type SparqlFn } from '../wikidataQueries.js';
@@ -113,6 +113,9 @@ import { fetchStandingFacts, type EndFacts, type EndReading, type EndRule } from
 
 const STARTS: readonly string[] = ['P571', 'P1619'];
 const ENDS: readonly string[] = ['P576', 'P3999'];
+
+/** The words of an event that ends what stood: a destruction, or a failure (the St. Francis Dam, 12 March 1928). */
+const ENDING_EVENTS: Readonly<Record<string, string>> = { ...DESTROYED_EVENTS, ...FAILURE_EVENTS };
 
 /** The property a significant event is stated under. */
 const EVENT_PROPERTY = 'P793';
@@ -343,12 +346,39 @@ function datesOf(facts: StandingFacts, today: CalendarDay): ItemDates {
   // in the same period may be either, and stays.
   const sinceItBegan = (end: Read) => !began || compare(end, began) >= 0;
   const statedEnds = reads.filter((read) => endProperties.includes(read.property)).filter(sinceItBegan);
-  const ends = [...statedEnds, ...readEvents(facts, DESTROYED_EVENTS, ['P585', 'P582'], today).filter(sinceItBegan)];
+  const ends = [...statedEnds, ...readEvents(facts, ENDING_EVENTS, ['P585', 'P582'], today).filter(sinceItBegan)];
   return {
     began, starts, statedEnds, ends,
     onlyEndAhead: ends.length === 0 && ahead.some((read) => endProperties.includes(read.property)),
     opensAhead: began || ends.length > 0 ? null : earliest(ahead.filter((read) => read.property === 'P1619')),
   };
+}
+
+/**
+ * The item's facts as a kind's end rule reads them: without the end
+ * statements dated wholly before the place's beginning, which end an earlier
+ * building and not this one (#2683). Chioggia Cathedral burned on 26 December
+ * 1623 and was built again from 1633, and a traveller stands in it today: its
+ * rule reads no end of existence, so it neither ends nor asks. An item whose
+ * ends of existence carry no date at all still ends, since nothing places them
+ * before the beginning; one that also states a dated end before it is read by
+ * its dates.
+ */
+export function endsSinceItBegan(facts: StandingFacts, today: CalendarDay = latestDayOnEarth(new Date())): StandingFacts {
+  const { began } = datesOf(facts, today);
+  if (!began) return facts;
+  const earlier = new Set(facts.dated.filter((statement) => {
+    if (!ENDS.includes(statement.property)) return false;
+    const read = readStatement(statement, today.year + FURTHEST_YEARS_AHEAD);
+    return read !== null && compare(read, began) < 0;
+  }));
+  if (earlier.size === 0) return facts;
+  const dated = facts.dated.filter((statement) => !earlier.has(statement));
+  const ends = dated.filter((statement) => statement.property === 'P576');
+  // An item whose ends of existence state no date at all still ends.
+  const undated = facts.ended && !facts.dated.some((statement) => statement.property === 'P576');
+  const endedAt = ends.at(0)?.time ?? null;
+  return { ...facts, dated, ended: ends.length > 0 || undated, endedAt, endedYear: endedAt?.year ?? null };
 }
 
 /** The standing and use lists of a place read as ended (`end`) or standing (null). */
@@ -438,15 +468,33 @@ export interface LifetimeReading {
   membership?: { house: string };
 }
 
-/** The classes that say a place went: under destroyed building or structure, and under lost artwork with its floor. */
-async function goneClassesOf(sparql: SparqlFn): Promise<{ destroyed: ReadonlySet<string>; lost: ReadonlySet<string> }> {
+/**
+ * The classes that say a place went: under destroyed building or structure
+ * and not under ruins, and under lost artwork with its floor; and those that
+ * say it is a ruin, which Wikidata files under destroyed building or
+ * structure as well (a *church ruin* is a *religious building ruin*, under
+ * both).
+ */
+async function goneClassesOf(sparql: SparqlFn): Promise<{
+  destroyed: ReadonlySet<string>; ruins: ReadonlySet<string>; lost: ReadonlySet<string>;
+}> {
+  const ruins = await fetchClassTree(sparql, RUINS_CLASS_ROOT, 'ruins');
   const destroyed = await fetchClassTree(sparql, DESTROYED_CLASS_ROOT, 'destroyed buildings or structures');
   const lost = await fetchClassTree(sparql, LOST_WORK_ROOT, 'lost artworks');
-  return { destroyed, lost: new Set([...lost, ...Object.keys(LOST_CLASSES)]) };
+  return { destroyed: new Set([...destroyed].filter((cls) => !ruins.has(cls))), ruins, lost: new Set([...lost, ...Object.keys(LOST_CLASSES)]) };
 }
 
-/** Wikidata's *destroyed building or structure*: a class that says the place went. */
+/**
+ * Wikidata's *destroyed building or structure*: a class that says the place
+ * went. On an item that also carries a ruin class the bare root says no more
+ * than the ruin class does (Fountains Abbey, Urquhart Castle), so there it
+ * counts for nothing; a class under it that is no ruin's, *destroyed mosque*,
+ * still says the place went.
+ */
 const DESTROYED_CLASS_ROOT = 'Q19860854';
+
+/** Wikidata's *ruins*: a class that says what is left of the place is there to see (#2683). */
+const RUINS_CLASS_ROOT = 'Q109607';
 
 /** How a run reads an item's membership: not at all where the kind reads none, as the museum's own where the item is the house. */
 function membershipReading(houses: ReadonlySet<string> | null, house: boolean): 'house' | 'venue' | null {
@@ -475,9 +523,11 @@ export async function readLifetimes(
     const known = facts.get(qid);
     if (!known) continue;
     const house = known.classes.some((cls) => houses?.has(cls));
+    const ruinClass = known.classes.some((cls) => classes?.ruins.has(cls));
     const endFacts: EndFacts = {
-      ...known,
-      destroyedClass: known.classes.some((cls) => classes?.destroyed.has(cls)),
+      ...endsSinceItBegan(known),
+      destroyedClass: known.classes.some((cls) => classes?.destroyed.has(cls) && !(ruinClass && cls === DESTROYED_CLASS_ROOT)),
+      ruinClass,
       lostClass: !REMAINS_ON_SHOW[qid] && known.classes.some((cls) => classes?.lost.has(cls)),
       house,
     };

@@ -41,10 +41,20 @@
  *   still lists.
  *
  * Every kind reads a state of use of *demolished or destroyed*, a work out of
- * service in ruins, and a destroyed class (`Q19860854`) as gone, unless a
- * heritage designation that holds or a state of conservation says what is
- * there to see (Fountains Abbey). An end that a start follows is not the end
- * of the place (`places/lifetime.ts`): it stands again.
+ * service in ruins (the Teton Dam, which failed), and a destroyed class
+ * (`Q19860854`) as gone, unless a heritage designation that holds or a state
+ * of conservation says what is there to see (Fountains Abbey). An end that a
+ * start follows is not the end of the place (`places/lifetime.ts`): it stands
+ * again.
+ *
+ * **A ruin is a state, not an end** (#2683). A class under *ruins*
+ * (`Q109607`), or a state of use or conservation of *ruinous* or *ruins*,
+ * never ends a place on its own, and a class under *ruins* is no destroyed
+ * class though Wikidata files it under one: the Church of Hvalsey, a *church
+ * ruin*, and Lembecksburg, a *deserted castle site*, are walked through today,
+ * and Bury St Edmunds Abbey's dissolution of 1539 ends the monastery's use,
+ * not its ruin. What destroyed a place still ends it with its remains in sight: a
+ * destroyed class that is no ruin, a destruction event, a demolished state.
  */
 
 import { why, type AdmissionWhy } from '@tyr/shared/admission';
@@ -54,18 +64,20 @@ import { chunk, values, type SparqlFn } from '../wikidataQueries.js';
 import { extractQid, isQid, statementIdOf, type SparqlBinding } from '../wikidataUtils.js';
 import { readsSubset } from '../subset/reader.js';
 import {
-  APPLIES_TO_PART, CIRCA, DESTROYED_EVENTS, EVENT_DATE_QUALIFIERS, LIFETIME_PROPERTIES, REBUILT_EVENTS, statedTime, subsetStandingFacts,
+  APPLIES_TO_PART, CIRCA, DESTROYED_EVENTS, END_DATED_BY_QUALIFIER, EVENT_DATE_QUALIFIERS, eventWordOf, LIFETIME_PROPERTIES, statedTime,
+  subsetStandingFacts,
   type DatedEvent, type DatedStatement, type EventDateQualifier, type LifetimeProperty, type StandingFacts, type StatedTime,
 } from '../subset/standing.js';
-import { RUIN_CLASSES } from '../worship/classes.js';
 import { itemYearOf } from '../wikidataYears.js';
 
 export type { StandingFacts };
 
 /** What a kind's rule reads beside the item's statements: whether a class it carries says the place went. */
 export interface EndFacts extends StandingFacts {
-  /** A class under *destroyed building or structure* (`Q19860854`). */
+  /** A class under *destroyed building or structure* (`Q19860854`) and not under *ruins* (`Q109607`): on a ruin, one below the bare root. */
   destroyedClass: boolean;
+  /** A class under *ruins* (`Q109607`): the Church of Hvalsey's *church ruin*. */
+  ruinClass: boolean;
   /** A class under *lost artwork* (`Q4140840`), on a work whose remains are not on show. */
   lostClass: boolean;
   /**
@@ -112,11 +124,16 @@ const OUT_OF_SERVICE: ReadonlySet<string> = new Set(['Q56651571', 'Q11639308']);
 /** A state of conservation that says what stands to be seen. */
 const STANDS: Readonly<Record<string, string>> = {
   Q56557591: 'preserved',
-  Q56557159: 'ruinous',
   Q60539160: 'partially destroyed',
 };
 
 const RUINOUS = 'Q56557159';
+
+/** A state of use or of conservation that says the place is a ruin: a state, never an end. */
+const RUIN_STATES: Readonly<Record<string, string>> = {
+  [RUINOUS]: 'ruinous',
+  Q109607: 'ruins',
+};
 
 const named = (ids: readonly string[], words: Readonly<Record<string, string>>) => ids.filter((id) => words[id]).map((id) => words[id]);
 
@@ -129,8 +146,15 @@ export function neverBuiltReason(facts: StandingFacts): AdmissionWhy | null {
 /** A designation that still holds, or a state of conservation, says what is there to see. */
 const holds = (facts: StandingFacts): boolean => facts.heritage || named(facts.conservation, STANDS).length > 0;
 
+/** The place is a ruin, by a class under *ruins* or by its state of use or conservation (#2683). */
+const isRuin = (facts: EndFacts): boolean =>
+  facts.ruinClass || named(facts.use, RUIN_STATES).length > 0 || named(facts.conservation, RUIN_STATES).length > 0;
+
 /** An end stated as one: an end of existence (`P576`) or an official closure (`P3999`). */
 const endStated = (facts: StandingFacts): boolean => facts.ended || facts.dated.some((statement) => statement.property === 'P3999');
+
+/** An end statement beside a state of conservation of *demolished or destroyed*: a destruction, a ruin's or not. */
+const endedDemolished = (facts: StandingFacts): boolean => endStated(facts) && facts.conservation.includes(DEMOLISHED_STATE);
 
 /** *Destroyed* where an event says so, or a destroyed class; no word otherwise. */
 const destroyedWord = (facts: EndFacts): PlaceEnding | null =>
@@ -140,8 +164,9 @@ const ended = (ending: PlaceEnding | null): EndReading => ({ ending, asked: fals
 
 /**
  * What every kind reads as gone whatever else the item says: a state of use
- * of *demolished or destroyed*, and a work out of service in ruins, which is
- * the failure itself and not a ruin kept to be seen (the St. Francis Dam).
+ * of *demolished or destroyed* (the St. Francis Dam), and a work out of
+ * service in ruins, which is how an item says the work failed and not a ruin
+ * kept to be seen (the Teton Dam, whose item names no failure of its own).
  */
 function plainlyGone(facts: EndFacts): EndReading | null {
   if (named(facts.use, DEMOLISHED).length) return ended(destroyedWord(facts));
@@ -151,35 +176,40 @@ function plainlyGone(facts: EndFacts): EndReading | null {
 
 /**
  * A structure's end (Towers, Bridges & engineering marvels, Squares &
- * streets): an end statement, a destruction event or a destroyed class ends
- * it, unless what is there to see is said (the Goethe Tower's ruin is a
- * curator's to answer).
+ * streets): a destruction event or a destroyed class ends it, and so does an
+ * end statement unless the structure is a ruin; what is there to see, said
+ * by a designation or a state of conservation, keeps it standing (the Goethe
+ * Tower's ruin is a curator's to answer).
  */
 export function structureEnd(facts: EndFacts): EndReading | null {
   const plain = plainlyGone(facts);
   if (plain) return plain;
   if (holds(facts)) return null;
-  if (facts.destroyedClass || endStated(facts) || facts.events.some((event) => DESTROYED_EVENTS[event])) {
+  if (facts.destroyedClass || facts.events.some((event) => DESTROYED_EVENTS[event]) || endedDemolished(facts)) {
     return ended(destroyedWord(facts));
   }
-  return null;
+  if (isRuin(facts)) return null;
+  return endStated(facts) ? ended(destroyedWord(facts)) : null;
 }
 
 /**
- * A building's end (Places of worship): a destroyed class ends it unless the
- * item calls it a ruin; an end statement does where its state of use closed
- * it or its state of conservation says *demolished or destroyed* (Old St.
- * Peter's Basilica, 1505); an end statement with nothing either way is asked
- * (St. Nicholas Church, Hamburg, 1943). A designation that holds, or a state of conservation
- * that says what stands, keeps it standing: the end is then a use's.
+ * A building's end (Places of worship): a destroyed class ends it, and so
+ * does an end statement where its state of conservation says *demolished or
+ * destroyed* (Old St. Peter's Basilica, 1505; the Dura-Europos synagogue, a
+ * synagogue ruin, 256) or, unless the building is a ruin, where its state of
+ * use closed it; an end statement with nothing either way is asked (St.
+ * Nicholas Church, Hamburg, 1943). A designation that holds, or a state of
+ * conservation that says what stands, keeps it standing: the end is then a
+ * use's, as a ruin's is (Bury St Edmunds Abbey, dissolved in 1539).
  */
 export function buildingEnd(facts: EndFacts): EndReading | null {
   const plain = plainlyGone(facts);
   if (plain) return plain;
   if (holds(facts)) return null;
-  if (facts.destroyedClass && !facts.classes.some((cls) => RUIN_CLASSES[cls])) return ended('destroyed');
-  if (!endStated(facts)) return null;
-  if (named(facts.use, CLOSED).length > 0 || facts.conservation.includes(DEMOLISHED_STATE)) return ended(destroyedWord(facts));
+  if (facts.destroyedClass) return ended('destroyed');
+  if (endedDemolished(facts)) return ended(destroyedWord(facts));
+  if (isRuin(facts) || !endStated(facts)) return null;
+  if (named(facts.use, CLOSED).length > 0) return ended(destroyedWord(facts));
   return { ending: null, asked: true };
 }
 
@@ -339,8 +369,8 @@ function addEventRow(facts: LiveFacts, row: SparqlBinding): void {
   const qualifier = eventQualifierOf(row.eventQualifier?.value);
   const time = liveTime(row.eventAt, row.eventAtPrecision);
   if (!qualifier || !time || !row.datedEvent?.value || !row.eventStatement?.value || row.eventPart?.value) return;
-  const event = extractQid(row.datedEvent.value);
-  if (!(DESTROYED_EVENTS[event] ?? REBUILT_EVENTS[event])) return;
+  const event = eventWordOf(extractQid(row.datedEvent.value), row.eventClass?.value ? [extractQid(row.eventClass.value)] : []);
+  if (!event) return;
   const statement = statementIdOf(row.eventStatement.value);
   // The precision is part of what a date is: 1950 and 1 January 1950 are bound as one timestamp.
   const key = `${statement} ${qualifier} ${row.eventAt?.value ?? ''} ${row.eventAtPrecision?.value ?? ''}`;
@@ -394,10 +424,14 @@ const EVENT_BRANCHES = EVENT_DATE_QUALIFIERS.map((qualifier) => `
       UNION { ?e p:P793 ?eventStatement . ?eventStatement a wikibase:BestRank ; ps:P793 ?datedEvent ;
           pqv:${qualifier} [ wikibase:timeValue ?eventAt ; wikibase:timePrecision ?eventAtPrecision ] . BIND("${qualifier}" AS ?eventQualifier)
         OPTIONAL { ?eventStatement pq:${APPLIES_TO_PART} ?eventPart }
+        OPTIONAL { ?datedEvent wdt:P31 ?eventClass }
         OPTIONAL { ?eventStatement pq:P1480 ?eventCirca . FILTER(?eventCirca = wd:${CIRCA}) } }`).join('');
 
 /** The lifetime properties as the service's statement and value predicates, with each one's name. */
 const LIFETIME_VALUES = LIFETIME_PROPERTIES.map((property) => `("${property}" p:${property} psv:${property})`).join(' ');
+
+/** The ends dated by their point in time where their value is unknown, as statement and value predicates. */
+const UNKNOWN_END_VALUES = END_DATED_BY_QUALIFIER.map((property) => `("${property}" p:${property} ps:${property})`).join(' ');
 
 /**
  * The live twin of `subsetStandingFacts`: one branch of the union per fact, so
@@ -407,14 +441,15 @@ const LIFETIME_VALUES = LIFETIME_PROPERTIES.map((property) => `("${property}" p:
  * item has not), so an item that states none of these facts is answered with
  * none, as the subset answers it, and its lifetime reads as empty rather than
  * unread (#1719). The item's dated events are two more branches of the same
- * query (`EVENT_BRANCHES`, #2578).
+ * query (`EVENT_BRANCHES`, #2578), and an end whose value is unknown is dated
+ * by its point in time in one more (`END_DATED_BY_QUALIFIER`, #2683).
  */
 async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<string, StandingFacts>> {
   const rows = await sparql(`
     SELECT ?e ?end ?endPrecision ?class ?use ?cons ?herit ?heritSince ?heritSincePrecision
            ?inception ?inceptionPrecision ?placedSince ?placedSincePrecision ?event
            ?datedProperty ?datedStatement ?dated ?datedPrecision ?datedCirca
-           ?datedEvent ?eventStatement ?eventQualifier ?eventAt ?eventAtPrecision ?eventPart ?eventCirca WHERE {
+           ?datedEvent ?eventClass ?eventStatement ?eventQualifier ?eventAt ?eventAtPrecision ?eventPart ?eventCirca WHERE {
       VALUES ?e { ${values(qids)} }
       { ?e p:P576 ?n . ?n a wikibase:BestRank ; ps:P576 ?end .
         OPTIONAL { ?n psv:P576 [ wikibase:timePrecision ?endPrecision ] } }
@@ -431,6 +466,11 @@ async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<
       UNION { VALUES (?datedProperty ?datedClaim ?datedValue) { ${LIFETIME_VALUES} }
         ?e ?datedClaim ?datedStatement . ?datedStatement a wikibase:BestRank ;
           ?datedValue [ wikibase:timeValue ?dated ; wikibase:timePrecision ?datedPrecision ] .
+        OPTIONAL { ?datedStatement pq:P1480 ?datedCirca . FILTER(?datedCirca = wd:${CIRCA}) } }
+      UNION { VALUES (?datedProperty ?datedClaim ?datedMain) { ${UNKNOWN_END_VALUES} }
+        ?e ?datedClaim ?datedStatement . ?datedStatement a wikibase:BestRank ; ?datedMain ?unknownEnd ;
+          pqv:P585 [ wikibase:timeValue ?dated ; wikibase:timePrecision ?datedPrecision ] .
+        FILTER(wikibase:isSomeValue(?unknownEnd))
         OPTIONAL { ?datedStatement pq:P1480 ?datedCirca . FILTER(?datedCirca = wd:${CIRCA}) } }${EVENT_BRANCHES}
     }`, { kind: 'entities', label: `whether ${qids.length} places still stand` });
   const out = new Map<string, LiveFacts>();

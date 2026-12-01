@@ -285,7 +285,7 @@ describe('what the category does not answer (#2171)', () => {
     expect(verdictOf(dimitrov).pass).toBe(true);
     // The subset states its inception in 1949 and its end in 1999, and nothing that says it stands.
     expect(workEnd({
-      ended: true, endedYear: 1999, classes: [], destroyedClass: false, lostClass: false, endedAt: { year: 1999, month: 8, day: 27, precision: 11 }, use: [], conservation: [], heritage: false,
+      ended: true, endedYear: 1999, classes: [], destroyedClass: false, ruinClass: false, lostClass: false, endedAt: { year: 1999, month: 8, day: 27, precision: 11 }, use: [], conservation: [], heritage: false,
       designatedSince: [], inceptions: [{ year: 1949, month: 7, day: 10, precision: 11 }], placedSince: [], events: [], dated: [], datedEvents: [],
     })).toEqual({ ending: 'removed', asked: false });
   });

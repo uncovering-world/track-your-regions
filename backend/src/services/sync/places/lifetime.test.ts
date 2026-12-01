@@ -20,8 +20,8 @@ vi.mock('../subset/entities.js', () => ({
 }));
 
 import { subsetStandingFacts } from '../subset/standing.js';
-import { structureEnd, venueEnd, workEnd, type EndReading, type EndRule } from './gone.js';
-import { lifetimeOf, readLifetimes } from './lifetime.js';
+import { buildingEnd, siteEnd, structureEnd, venueEnd, workEnd, type EndReading, type EndRule, type StandingFacts } from './gone.js';
+import { endsSinceItBegan, lifetimeOf, readLifetimes } from './lifetime.js';
 
 const JULIAN = 'http://www.wikidata.org/entity/Q1985786';
 
@@ -120,6 +120,13 @@ const STATEMENTS: Record<string, Record<string, unknown>> = {
   // still ahead of the day the tests read on; a work ended in 1940 whose item states a later destruction and a rebuilding after that.
   Q9719017: {"P571": [{"id": "Q9719017$aa43", "value": {"time": "+1800-00-00T00:00:00Z", "precision": 9}}], "P793": [{"id": "Q9719017$aa44", "value": "Q1370468", "qualifiers": {"P585": [{"time": "+1940-00-00T00:00:00Z", "precision": 9}]}}, {"id": "Q9719017$aa45", "value": "Q17781833", "qualifiers": {"P585": [{"time": "+1945-00-00T00:00:00Z", "precision": 9}]}}, {"id": "Q9719017$aa46", "value": "Q1370468", "qualifiers": {"P585": [{"time": "+2026-12-25T00:00:00Z", "precision": 11}]}}]},
   Q9719018: {"P571": [{"id": "Q9719018$aa47", "value": {"time": "+1900-00-00T00:00:00Z", "precision": 9}}], "P576": [{"id": "Q9719018$aa48", "value": {"time": "+1940-00-00T00:00:00Z", "precision": 9}}], "P793": [{"id": "Q9719018$aa49", "value": "Q17781833", "qualifiers": {"P585": [{"time": "+1945-03-02T00:00:00Z", "precision": 11}]}}, {"id": "Q9719018$aa50", "value": "Q1370468", "qualifiers": {"P585": [{"time": "+1960-00-00T00:00:00Z", "precision": 9}]}}]},
+  // St. Francis Dam, and the St. Francis Dam disaster, a dam failure (#2683)
+  Q381648: {"P31": [{"id": "Q381648$CEB2AA8B-0A58-4F9A-8F51-FE2F333166C7", "value": "Q3497167"}], "P793": [{"id": "Q381648$1796dc6b-452b-c376-de8e-e90f799754bf", "value": "Q37775802", "qualifiers": {"P585": [{"time": "+1928-03-12T00:00:00Z", "precision": 11}]}}], "P5817": [{"id": "Q381648$3d76ce59-4572-e2cf-73c4-ebeba6788e3b", "value": "Q56556915"}]},
+  Q37775802: {"P31": [{"id": "Q37775802$d87eba7f-4e7c-8e34-8a90-996647ca1301", "value": "Q1033074"}]},
+  // Donetsk International Airport: its end of existence is an unknown value, in 2014 (#2683)
+  Q1431229: {"P31": [{"id": "q1431229$a0bea11e-4d0d-2885-85b4-bc4c96433134", "value": "Q644371"}, {"id": "Q1431229$0272e1d5-4d15-693f-94a5-814961bd0e4c", "rank": "preferred", "value": "Q19860854"}], "P571": [{"id": "Q1431229$17f4cbe3-478e-b2ef-e11e-45b38680399c", "value": {"time": "+1940-00-00T00:00:00Z", "precision": 9}}, {"id": "Q1431229$77168847-437d-e9b4-65d2-f2c3fe063dde", "value": {"time": "+1973-00-00T00:00:00Z", "precision": 9}}], "P576": [{"id": "Q1431229$6ff8e0c1-4f1b-cd64-9e2b-248930a7bb79", "value": {"somevalue": true}, "qualifiers": {"P585": [{"time": "+2014-00-00T00:00:00Z", "precision": 9}], "P828": ["Q198"]}}], "P793": [{"id": "Q1431229$6f257258-4c9e-3ff7-58f6-65ebb9206dce", "value": "Q18536369"}], "P1619": [{"id": "Q1431229$3F704C2E-437D-4CE1-B16B-54EDCD2E33A0", "value": {"time": "+1933-00-00T00:00:00Z", "precision": 9}}], "P5816": [{"id": "Q1431229$1DC92907-08DC-4971-AACF-B58AE7656B21", "value": "Q56556915"}], "P5817": [{"id": "Q1431229$244F725E-D0A8-4D1B-963A-373D3606180D", "value": "Q104664889"}]},
+  // Chioggia Cathedral: burned on 26 December 1623, built again from 1633 (#2683)
+  Q1111481: {"P31": [{"id": "Q1111481$D5C7597E-87A3-4924-81DF-0CD5EC9DBFFC", "value": "Q2977"}], "P571": [{"id": "Q1111481$F5A40717-6AAA-435A-98AD-A89C5285BD0B", "value": {"time": "+1633-00-00T00:00:00Z", "precision": 9}}], "P576": [{"id": "Q1111481$982EFE4A-71F5-4E45-9882-3491141EE7BE", "value": {"time": "+1623-12-26T00:00:00Z", "precision": 11}}]},
   // Not an item: the Tomb of the Unknown Soldier's 11 November 1920, stated to ten thousand years.
   Q9719003: {"P571": [{"id": "Q9719003$aa04", "value": {"time": "+1920-11-11T00:00:00Z", "precision": 5}}]},
   // Rodin Gallery
@@ -152,7 +159,7 @@ async function lifetimes(qids: string[], rule: EndRule | null = null) {
   return Object.fromEntries(qids.map((qid) => {
     const known = facts.get(qid);
     if (!known) return [qid, 'unread'];
-    const view = lifetimeOf(known, rule ? rule({ ...known, destroyedClass: false, lostClass: false }) : null, TODAY);
+    const view = lifetimeOf(known, rule ? rule({ ...known, destroyedClass: false, ruinClass: false, lostClass: false }) : null, TODAY);
     expect([qid, view.asked]).toEqual([qid, undefined]);
     return [qid, view.place];
   }));
@@ -339,7 +346,7 @@ describe('a museum venue\'s periods, the building\'s and the museum\'s apart (#2
     const facts = await subsetStandingFacts([qid]);
     const known = facts.get(qid) as NonNullable<ReturnType<typeof facts.get>>;
     const house = known.classes.includes(MUSEUM_CLASS);
-    const end = venueEnd({ ...known, destroyedClass: known.classes.includes(DESTROYED_ROOT), lostClass: false, house });
+    const end = venueEnd({ ...known, destroyedClass: known.classes.includes(DESTROYED_ROOT), ruinClass: false, lostClass: false, house });
     return lifetimeOf(known, end, TODAY, house ? 'house' : 'venue');
   }
 
@@ -540,6 +547,39 @@ describe('every gap of a place\'s standing (#2578)', () => {
   });
 });
 
+describe('a dated end keeps its year, and an end before the beginning ends nothing (#2683)', () => {
+  it('dates the St. Francis Dam\'s end by its disaster, an event that is a dam failure: 12 March 1928', async () => {
+    expect((await lifetimes(['Q381648'], structureEnd)).Q381648).toEqual({
+      stood: [until(null, on(1928, { month: 3, day: 12, property: 'P793', statement: 'Q381648$1796dc6b-452b-c376-de8e-e90f799754bf' }))],
+    });
+  });
+
+  it('dates an end of existence whose value is unknown by its point in time: Donetsk International Airport, 2014', async () => {
+    // Its class is destroyed building or structure, which the helper does not look up.
+    const destroyed: EndRule = (facts) => siteEnd({ ...facts, destroyedClass: true });
+    expect((await lifetimes(['Q1431229'], destroyed)).Q1431229).toEqual({
+      stood: [until(on(1933, { property: 'P1619' }), on(2014, { property: 'P576', statement: 'Q1431229$6ff8e0c1-4f1b-cd64-9e2b-248930a7bb79' }), 'destroyed')],
+    });
+  });
+
+  it('gives a kind\'s rule no end dated before the beginning: Chioggia Cathedral, burned in 1623 and built again from 1633, stands', async () => {
+    const known = (await subsetStandingFacts(['Q1111481'])).get('Q1111481') as StandingFacts;
+    const read = (facts: StandingFacts) => buildingEnd({ ...facts, destroyedClass: false, ruinClass: false, lostClass: false });
+    // Read whole, the 1623 end of the church before it would be asked, with no year to ask about.
+    expect(read(known)).toEqual({ ending: null, asked: true });
+    const since = endsSinceItBegan(known, TODAY);
+    expect(since).toMatchObject({ ended: false, endedAt: null, endedYear: null });
+    expect(read(since)).toBeNull();
+    expect(lifetimeOf(known, read(since), TODAY)).toEqual({ place: { stood: [open(on(1633, { property: 'P571' }))] } });
+  });
+
+  it('keeps an end of existence with no date, which nothing places before the beginning', async () => {
+    const known = (await subsetStandingFacts(['Q1111481'])).get('Q1111481') as StandingFacts;
+    const undated = { ...known, dated: known.dated.filter((statement) => statement.property !== 'P576') };
+    expect(endsSinceItBegan(undated, TODAY)).toBe(undated);
+  });
+});
+
 describe('the lifetimes a run reads on the live service (#1719)', () => {
   it('reads an item that states no date as an empty view, and leaves one the service does not answer unread', async () => {
     const e = (qid: string) => ({ type: 'uri', value: `http://www.wikidata.org/entity/${qid}` });
@@ -581,6 +621,56 @@ describe('the lifetimes a run reads on the live service (#1719)', () => {
     const palace = read.get('palace');
     expect(palace?.place.stood).toEqual([until(on(1451, { property: 'P571' }), on(1950, { property: 'P576' }), 'destroyed')]);
     expect(palace?.membership).toEqual([]);
+  });
+
+  it('reads a ruin as standing, a failure event by its class and an unknown end by its point in time (#2683)', async () => {
+    const e = (qid: string) => ({ type: 'uri', value: `http://www.wikidata.org/entity/${qid}` });
+    const lit = (value: string) => ({ type: 'literal', value });
+    const node = (id: string) => ({ type: 'uri', value: `http://www.wikidata.org/entity/statement/${id}` });
+    // A church ruin and monastery ruins are religious building ruins, under both ruins and destroyed building or structure.
+    const trees: Record<string, string[]> = {
+      Q19860854: ['Q19860854', 'Q96352513', 'Q17485079', 'Q1701174', 'Q96382832'], Q109607: ['Q109607', 'Q96352513', 'Q17485079', 'Q1701174'],
+    };
+    const sparql = vi.fn(async (query: string, options?: { kind?: string }) => {
+      if (options?.kind === 'classes') return (trees[/wd:(Q\d+)/.exec(query)?.[1] as string] ?? []).map((qid) => ({ c: e(qid) }));
+      const disaster = { e: e('Q381648'), datedEvent: e('Q37775802'), eventStatement: node('Q381648-1796dc6b-452b-c376-de8e-e90f799754bf'),
+        eventQualifier: lit('P585'), eventAt: lit('1928-03-12T00:00:00Z'), eventAtPrecision: lit('11') };
+      return [
+        // The Church of Hvalsey, a church ruin; Al-Mujahidi Mosque, a destroyed mosque.
+        { e: e('Q1703519'), known: lit('20') }, { e: e('Q1703519'), class: e('Q17485079') },
+        { e: e('Q12204228'), known: lit('5') }, { e: e('Q12204228'), class: e('Q96382832') },
+        // St Augustine's Abbey, read without its designation: a church building, monastery ruins and the bare
+        // destroyed building or structure, which says no more than the ruin class does.
+        { e: e('Q334303'), known: lit('40') }, { e: e('Q334303'), class: e('Q16970') },
+        { e: e('Q334303'), class: e('Q1701174') }, { e: e('Q334303'), class: e('Q19860854') },
+        // A constructed item: a church ruin also typed a destroyed mosque, a class under the root that is no ruin's.
+        { e: e('Q100000001'), known: lit('1') }, { e: e('Q100000001'), class: e('Q17485079') }, { e: e('Q100000001'), class: e('Q96382832') },
+        // Chioggia Cathedral: burned on 26 December 1623, built again from 1633.
+        { e: e('Q1111481'), known: lit('20') }, { e: e('Q1111481'), end: lit('1623-12-26T00:00:00Z'), endPrecision: lit('11') },
+        { e: e('Q1111481'), datedProperty: lit('P571'), datedStatement: node('Q1111481-F5A40717'), dated: lit('1633-01-01T00:00:00Z'), datedPrecision: lit('9') },
+        { e: e('Q1111481'), datedProperty: lit('P576'), datedStatement: node('Q1111481-982EFE4A'), dated: lit('1623-12-26T00:00:00Z'), datedPrecision: lit('11') },
+        // The St. Francis Dam: demolished, its disaster a dam failure and an occurrence, one row per class.
+        { e: e('Q381648'), known: lit('9') }, { e: e('Q381648'), use: e('Q56556915') }, { e: e('Q381648'), event: e('Q37775802') },
+        { ...disaster, eventClass: e('Q1190554') }, { ...disaster, eventClass: e('Q1033074') },
+        // Donetsk International Airport: a destroyed building ended in 2014, an unknown value.
+        { e: e('Q1431229'), known: lit('30') }, { e: e('Q1431229'), class: e('Q19860854') },
+        { e: e('Q1431229'), datedProperty: lit('P1619'), datedStatement: node('Q1431229-3F704C2E'), dated: lit('1933-01-01T00:00:00Z'), datedPrecision: lit('9') },
+        { e: e('Q1431229'), datedProperty: lit('P576'), datedStatement: node('Q1431229-6ff8e0c1'), dated: lit('2014-01-01T00:00:00Z'), datedPrecision: lit('9') },
+      ];
+    });
+    const items = ['Q1703519', 'Q12204228', 'Q334303', 'Q100000001', 'Q1111481', 'Q381648', 'Q1431229'].map((qid) => ({ key: qid, qid }));
+    const worship = await readLifetimes(sparql, items.slice(0, 5), { end: buildingEnd });
+    expect(worship.get('Q1703519')).toEqual({ place: {} });
+    expect(worship.get('Q12204228')).toEqual({ place: { stood: [until(null, null, 'destroyed')] } });
+    expect(worship.get('Q334303')).toEqual({ place: {} });
+    expect(worship.get('Q100000001')).toEqual({ place: { stood: [until(null, null, 'destroyed')] } });
+    expect(worship.get('Q1111481')).toEqual({ place: { stood: [open(on(1633, { property: 'P571' }))] } });
+    const bridges = await readLifetimes(sparql, items.slice(5), { end: structureEnd });
+    expect(bridges.get('Q381648')?.place.stood).toEqual([until(null, on(1928, { month: 3, day: 12, property: 'P793' }))]);
+    expect(bridges.get('Q1431229')?.place.stood).toEqual([until(on(1933, { property: 'P1619' }), on(2014, { property: 'P576' }), 'destroyed')]);
+    const query = (sparql.mock.calls.find(([, options]) => options?.kind === 'entities') as [string])[0].replace(/\s+/g, ' ');
+    expect(query).toContain('OPTIONAL { ?datedEvent wdt:P31 ?eventClass }');
+    expect(query).toContain('FILTER(wikibase:isSomeValue(?unknownEnd))');
   });
 
   it('reads the Old Bridge in Mostar from the service\'s rows as the subset reads it from the item (#2578)', async () => {
