@@ -98,25 +98,11 @@ export function timetableWords(openingHours: string): string | null {
   return said === null ? null : `${said}, ${hours}`;
 }
 
-/** A closure's ends as OpenStreetMap states them, or null where it states none. */
-function closureSpan(proposal: Pick<TimeProposal, 'from' | 'until'>): string | null {
-  if (!proposal.until) return null;
+/** A closure's span as the table names it, from OpenStreetMap's own dates: "until 2027", "from May 2026 to 2027", "no end date given". */
+export function closureWords(proposal: Pick<TimeProposal, 'from' | 'until'>): string {
+  if (!proposal.until) return 'no end date given';
   const until = formatApproximateDate(proposal.until, true);
   return proposal.from ? `from ${formatApproximateDate(proposal.from, true)} to ${until}` : `until ${until}`;
-}
-
-/** What OpenStreetMap says, in one line above the question. */
-export function claimLine(proposal: Pick<TimeProposal, 'what' | 'from' | 'until' | 'fromMonth' | 'untilMonth'>): string {
-  if (proposal.what === 'season') {
-    return `OpenStreetMap says it is open only from ${monthsWords(proposal.fromMonth ?? 1, proposal.untilMonth ?? 12)}.`;
-  }
-  const span = closureSpan(proposal);
-  return span ? `OpenStreetMap says it is closed ${span}.` : 'OpenStreetMap says it is closed, with no end date.';
-}
-
-/** A closure's end as the table names it, or "none given". */
-export function endDateWords(proposal: Pick<TimeProposal, 'until'>): string {
-  return proposal.until ? formatApproximateDate(proposal.until, true) : 'none given';
 }
 
 /** The days a season is open, with its days and hours where the value says them. */

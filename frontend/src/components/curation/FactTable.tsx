@@ -52,12 +52,10 @@ function KindMark({ kind, count }: { kind: FactKind; count?: number }) {
     <Box
       component="span"
       sx={{
-        display: 'inline-flex', alignItems: 'center', gap: 0.6, px: 0.9, py: 0.1, borderRadius: 0.75,
-        fontSize: 11, fontWeight: 600, letterSpacing: '.05em', textTransform: 'uppercase', color: KIND_COLOR[kind],
-        bgcolor: theme => theme.palette.action.hover,
+        display: 'inline-flex', alignItems: 'center', gap: 0.6, fontSize: 13, color: 'text.secondary',
       }}
     >
-      <Box component="span" sx={{ width: 7, height: 7, borderRadius: '50%', bgcolor: 'currentColor' }} />
+      <Box component="span" sx={{ width: 7, height: 7, borderRadius: '50%', bgcolor: KIND_COLOR[kind] }} />
       {count !== undefined ? `${count} ${KIND_WORD[kind]}` : KIND_WORD[kind]}
     </Box>
   );
@@ -72,7 +70,7 @@ function KindMark({ kind, count }: { kind: FactKind; count?: number }) {
  * picture credit arrive — and the line says so in one glance rather than after the rows.
  */
 export function ProposalSummary({ lead, rows, trailing }: {
-  /** "Run 68 proposes", "The run that finished 22 Aug proposes". */
+  /** "The source proposes", "Public art and Monuments & memorials propose". */
   lead: string;
   rows: ReadonlyArray<FactRow>;
   /** Something said after the counts: "over an edit claimed on 4 Aug". */
@@ -263,7 +261,7 @@ function SubjectRow({ group, columns }: { group: FactGroup; columns: number }) {
     <TableRow>
       <TableCell colSpan={columns} sx={{ bgcolor: 'action.hover', py: 0.75 }}>
         <Stack direction="row" spacing={1} alignItems="baseline" flexWrap="wrap" useFlexGap>
-          <Typography variant="caption" color="text.secondary" sx={{ textTransform: 'uppercase', letterSpacing: '.05em' }}>
+          <Typography color="text.secondary" sx={{ fontSize: 13 }}>
             {subject.kind === 'place' ? 'a place of this object' : 'a work in this object'}
           </Typography>
           {/* The part's name is its door, as a work's name is in the arrived
@@ -319,7 +317,7 @@ export function FactTable({ groups, labels, answer }: {
 }) {
   const columns = answer ? 4 : 3;
   const head = (text: string) => (
-    <TableCell sx={{ fontSize: 11, fontWeight: 600, letterSpacing: '.06em', textTransform: 'uppercase', color: 'text.secondary' }}>
+    <TableCell sx={{ fontSize: 13, fontWeight: 500, color: 'text.secondary' }}>
       {text}
     </TableCell>
   );

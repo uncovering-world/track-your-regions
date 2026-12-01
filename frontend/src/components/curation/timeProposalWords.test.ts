@@ -5,7 +5,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { claimLine, closedMonths, closedWords, monthDaysWords, openWords, siteName, timetableWords } from './timeProposalWords';
+import { closedMonths, closedWords, monthDaysWords, openWords, siteName, timetableWords } from './timeProposalWords';
 
 describe('timetableWords', () => {
   it('reads the one rule that opens, after its months', () => {
@@ -39,16 +39,6 @@ describe('the season in words', () => {
   });
 });
 
-describe('claimLine', () => {
-  it('says what OpenStreetMap says in one line', () => {
-    expect(claimLine({ what: 'closure', from: null, until: null, fromMonth: null, untilMonth: null }))
-      .toBe('OpenStreetMap says it is closed, with no end date.');
-    expect(claimLine({ what: 'closure', from: null, until: { year: 2027, month: null, day: null }, fromMonth: null, untilMonth: null }))
-      .toBe('OpenStreetMap says it is closed until 2027.');
-    expect(claimLine({ what: 'season', from: null, until: null, fromMonth: 5, untilMonth: 10 }))
-      .toBe('OpenStreetMap says it is open only from May to October.');
-  });
-});
 
 describe('siteName', () => {
   it('names a site by its host, without www', () => {

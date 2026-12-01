@@ -82,8 +82,8 @@ export function arrivedHeading(works: number, points: number): string {
 
 function Mark({ tone, children }: { tone: keyof typeof STRIPE; children: React.ReactNode }) {
   return (
-    <Typography component="span" sx={{ fontSize: 11, fontWeight: 600, letterSpacing: '.05em', textTransform: 'uppercase', color: STRIPE[tone] }}>
-      ● {children}
+    <Typography component="span" sx={{ fontSize: 13, color: 'text.secondary' }}>
+      <Box component="span" sx={{ color: STRIPE[tone] }}>●</Box> {children}
     </Typography>
   );
 }
@@ -185,7 +185,7 @@ export function ArrivedTable({ group, item, contents, works, points, busy, onPub
   const turnAllDown = total >= TURN_ALL_DOWN_FROM ? turnAllDownBody(contents, workRows, pointRows, shown === total) : null;
 
   const head = (text: string) => (
-    <TableCell sx={{ fontSize: 11, fontWeight: 600, letterSpacing: '.06em', textTransform: 'uppercase', color: 'text.secondary' }}>
+    <TableCell sx={{ fontSize: 13, fontWeight: 500, color: 'text.secondary' }}>
       {text}
     </TableCell>
   );

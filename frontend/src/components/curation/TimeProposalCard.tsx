@@ -1,24 +1,24 @@
 /**
- * The proposal card (#2649; laid out as a fact check by #2673, the mock the
- * maintainer accepted on 2026-11-30): a closure or a season OpenStreetMap's
- * opening hours propose for a place readers see.
+ * The proposal card (#2649; laid out as a fact check by #2673, as data by
+ * #2703): a closure or a season OpenStreetMap's opening hours propose for a
+ * place readers see.
  *
- * A compact head names the place and links its Wikipedia article (#2677). One
- * line says what OpenStreetMap says, the question follows, and its answers
- * sit right under it, with the place's own website to check on the same line:
- * "Is Pergamon Museum closed? [Yes, closed] [No, it is open] [Not sure]
- * Check smb.museum ↗". What we read about it, and where, opens on demand: a
- * table of each fact, what it says and the object at its source. A pick only
- * chooses: it opens what that answer needs, the end and why for a closure,
- * how the curator knows for every answer, and one button records it, saying
- * what: "Save: closed until 2027". "Not sure" writes nothing and moves on.
- * Readers see nothing of a proposal until a curator answers. The value read
- * is OpenStreetMap's, credited where it is shown (ADR-0059).
+ * The review cards' one head names the place (`ItemHeader`). Under it, the
+ * table of what was read: each fact, what it says and the object at its
+ * source, open. Then the question and its answers, what readers see now first,
+ * with the place's own website to check on the same line: "Is Pergamon Museum
+ * closed? [No, it is open] [Yes, closed] [Not sure] Check smb.museum ↗". A pick
+ * only chooses: it opens what that answer needs, the end and why for a
+ * closure, how the curator knows for every answer, and one button records it,
+ * saying what: "Save: closed until 2027". "Not sure" writes nothing and moves
+ * on. Readers see nothing of a proposal until a curator answers, which the
+ * line under the table says. The value read is OpenStreetMap's, credited where
+ * it is shown (ADR-0059).
  */
 
 import { useState, type ReactNode } from 'react';
 import {
-  Box, Button, Card, CardContent, Checkbox, Chip, FormControlLabel, Link, Stack, Typography,
+  Box, Button, Card, CardContent, Checkbox, FormControlLabel, Link, Stack, Typography,
 } from '@mui/material';
 import { useMutation } from '@tanstack/react-query';
 import {
@@ -31,16 +31,13 @@ import { answerTimeProposal, type TimeProposal, type TimeProposalAnswerBody } fr
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { formatApproximateDate } from '../../utils/dateFormat';
 import { safeHref } from '../../utils/safeHref';
-import { DenseThumbnail } from '../shared/DenseThumbnail';
-import { ReaderEditionBeside } from '../shared/WikipediaArticleLink';
 import { AnswerChoice, ReasonPick, saveLabel, type PickedReason } from '../shared/ReasonPick';
 import { ClosureEndFields, ClosureReasonField, endOf, SeasonMonthsFields, type PickedEnd } from '../shared/ClosureFields';
 import { CheckedWebsite } from './CheckedWebsite';
-import { HelpHint } from './HelpHint';
 import { ReadFold } from './ReadFold';
-import { messageFor } from './queueCard';
+import { ItemHeader, messageFor } from './queueCard';
 import {
-  claimLine, closedMonths, closedWords, endDateWords, monthsWords, openWords, siteName,
+  closedMonths, closedWords, closureWords, monthsWords, openWords, siteName,
 } from './timeProposalWords';
 
 type OnDone = (message?: string, experienceId?: number) => void;
@@ -52,47 +49,9 @@ type Refuse = (typeof TIME_PROPOSAL_REFUSE_REASON_CODES)[number];
 /** "How do you know?" in this card's words, where the shared ones are longer than the field. */
 const KNOW_WORDS = { 'own-website': 'Their website' } as const;
 const KNOW = 'How do you know?';
-/** What the question's ⓘ says: the card's note, which no longer stands above it. */
-const UNSEEN = 'Readers see nothing of this until you answer.';
 
 /** A note typed after "Other…", sent only where there is one. */
 const withNote = (note?: string) => (note ? { note } : {});
-
-/** The place in a few words: its narrowest regions first, then the broadest, at most three. */
-export function placeLine(item: Pick<ReviewQueueItem, 'region_names' | 'top_region_names'>): string {
-  const all = item.region_names ?? [];
-  const top = item.top_region_names ?? [];
-  const narrow = all.filter((name) => !top.includes(name));
-  return [...narrow, ...[...top].reverse()].slice(0, 3).join(', ');
-}
-
-/** The head: the picture, with its credit as a © badge, the name, the kind, the place and its article. */
-function Head({ item }: { item: ReviewQueueItem }) {
-  const place = placeLine(item);
-  // A sync writes the article through no request schema: a refused address is not linked.
-  const articleHref = safeHref(item.wikipedia_url);
-  return (
-    <Stack direction="row" spacing={1.25} alignItems="center" sx={{ mb: 1.75 }}>
-      <DenseThumbnail imageUrl={item.image_url} title={item.name} credit={item.image_credit} width={56} height={42} />
-      <div>
-        <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
-          <Typography variant="subtitle1" component="h2" sx={{ fontWeight: 600 }}>{item.name}</Typography>
-          {item.kind_name && <Chip label={item.kind_name} size="small" variant="outlined" />}
-        </Stack>
-        {(place || articleHref) && (
-          <Stack direction="row" spacing={1.5} alignItems="baseline" flexWrap="wrap" useFlexGap>
-            {place && <Typography variant="caption" color="text.secondary">{place}</Typography>}
-            {articleHref && (
-              <Link href={articleHref} target="_blank" rel="noopener noreferrer" variant="caption" underline="hover">Wikipedia ↗</Link>
-            )}
-            {/* The English article stays the reference; the reader's edition is offered beside it (#2209). */}
-            {articleHref && <ReaderEditionBeside article={item.wikipedia_url} />}
-          </Stack>
-        )}
-      </div>
-    </Stack>
-  );
-}
 
 /** "Check smb.museum ↗", with whether the site answers, on the answers' line. */
 function CheckSite({ item }: { item: ReviewQueueItem }) {
@@ -117,7 +76,7 @@ function readRows(proposal: TimeProposal): Array<[string, ReactNode]> {
   }
   // A mapper's note speaks of access on a closure ("Not open to the public"); on a season it is about the building.
   const note: Array<[string, ReactNode]> = proposal.osmDescription ? [['Note', proposal.osmDescription]] : [];
-  return [['Opening hours', written], ...note, ['End date', endDateWords(proposal)]];
+  return [['Opening hours', written], ...note, ['Closed', closureWords(proposal)]];
 }
 
 /** "OpenStreetMap ↗": the object a row was read from, at its source, named on hover. */
@@ -131,20 +90,21 @@ function OsmObject({ proposal }: { proposal: TimeProposal }) {
 }
 
 /**
- * What we read about the place, and where, folded (`ReadFold`): each fact,
- * what it says and the object it was read from. The day it was read and
- * OpenStreetMap's credit stand under it, unfolded.
+ * What we read about the place, and where (`ReadFold`, open): each fact, what
+ * it says and the object it was read from. Under it, the day it was read, who
+ * sees it meanwhile and OpenStreetMap's credit.
  */
 function WhatWeRead({ proposal }: { proposal: TimeProposal }) {
-  const readOn = new Date(proposal.layerAsOf).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+  const readOn = new Date(proposal.layerAsOf).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
   return (
     <ReadFold
-      columns={['Says']}
+      folded={false}
+      columns={['Read']}
       rows={readRows(proposal).map(([label, value]) => ({ label, cells: [value], source: <OsmObject proposal={proposal} /> }))}
       footer={(
         // ADR-0059 decision 3: the credit stands where OpenStreetMap's words do, visible without a click.
-        <Typography variant="caption" color="text.secondary" component="p" sx={{ mt: 0.5 }}>
-          Read on {readOn}.{' '}
+        <Typography color="text.secondary" component="p" sx={{ mt: 0.75, fontSize: 13 }}>
+          Read {readOn}. Readers see nothing of this until you answer.{' '}
           <Link href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" color="inherit" underline="hover">
             © OpenStreetMap contributors
           </Link>
@@ -154,17 +114,13 @@ function WhatWeRead({ proposal }: { proposal: TimeProposal }) {
   );
 }
 
-/** The claim, the question with its ⓘ, then the answers and what follows them. */
+/** What was read, then the question and the answers and what follows them. */
 function Ask({ proposal, question, children }: { proposal: TimeProposal; question: string; children: ReactNode }) {
   return (
     <div>
-      <Typography variant="body1" color="text.secondary">{claimLine(proposal)}</Typography>
-      <Stack direction="row" spacing={0.5} alignItems="center" sx={{ mb: 1.5 }}>
-        <Typography variant="h6" component="h3">{question}</Typography>
-        <HelpHint label="who sees this" text={UNSEEN} />
-      </Stack>
-      {children}
       <WhatWeRead proposal={proposal} />
+      <Typography component="h3" sx={{ fontSize: 15, fontWeight: 600, mt: 2, mb: 1 }}>{question}</Typography>
+      {children}
     </div>
   );
 }
@@ -186,7 +142,7 @@ function Step({ children, label, ready, busy, onSave }: {
 /** "Not sure": nothing is written, and the next question opens. */
 function NotSure({ onSkip, busy }: { onSkip?: () => void; busy: boolean }) {
   if (!onSkip) return null;
-  return <Button variant="text" disabled={busy} onClick={onSkip}>Not sure</Button>;
+  return <Button variant="outlined" color="inherit" disabled={busy} onClick={onSkip} sx={{ textTransform: 'none' }}>Not sure</Button>;
 }
 
 /** The closure the yes records, in the button's words: "closed until June 2027", "closed, no end date known". */
@@ -222,7 +178,7 @@ function ClosureQuestion({ item, proposal, say, busy, onSkip }: QuestionProps) {
   return (
     <Ask proposal={proposal} question={question}>
       <AnswerChoice label={question} value={answer} onChange={setAnswer} disabled={busy}
-        answers={[{ value: 'yes', label: 'Yes, closed' }, { value: 'no', label: 'No, it is open' }]}>
+        answers={[{ value: 'no', label: 'No, it is open' }, { value: 'yes', label: 'Yes, closed' }]}>
         <NotSure onSkip={onSkip} busy={busy} />
         <CheckSite item={item} />
       </AnswerChoice>
@@ -280,7 +236,7 @@ function SeasonQuestion({ item, proposal, say, busy, onSkip }: QuestionProps) {
   return (
     <Ask proposal={proposal} question={question}>
       <AnswerChoice label={question} value={answer} onChange={setAnswer} disabled={busy}
-        answers={[{ value: 'yes', label: 'Yes' }, { value: 'other', label: 'Other months…' }, { value: 'no', label: 'No, open all year' }]}>
+        answers={[{ value: 'no', label: 'No, open all year' }, { value: 'yes', label: 'Yes' }, { value: 'other', label: 'Other months…' }]}>
         <NotSure onSkip={onSkip} busy={busy} />
         <CheckSite item={item} />
       </AnswerChoice>
@@ -335,7 +291,7 @@ export function TimeProposalCard({ items, onDone, onSkip }: { items: ReviewQueue
   return (
     <Card variant="outlined">
       <CardContent>
-        <Head item={first} />
+        <ItemHeader item={first} />
         <Stack spacing={3}>
           {asked.map(({ item, proposal }) => (
             <TimeProposalQuestion key={proposal.proposalId} item={item} proposal={proposal} onDone={onDone}

@@ -19,7 +19,7 @@ vi.mock('../../api/curation', async (original) => ({
 }));
 
 import { answerTimeProposal } from '../../api/closures';
-import { TimeProposalCard, placeLine } from './TimeProposalCard';
+import { TimeProposalCard } from './TimeProposalCard';
 
 const mockedAnswer = answerTimeProposal as unknown as ReturnType<typeof vi.fn>;
 
@@ -79,53 +79,49 @@ describe('a proposed closure', () => {
     mockedAnswer.mockResolvedValue({ experienceId: 14539, proposalId: 31 });
   });
 
-  it('says what OpenStreetMap says, asks, and offers the answers and the site to check right under it', () => {
+  it('says what OpenStreetMap says as a table, asks, and offers the answers, current first, and the site to check', () => {
     show([PERGAMON], vi.fn());
-    expect(screen.getByText('Berlin, Germany, Europe')).toBeTruthy();
-    expect(screen.getByText('OpenStreetMap says it is closed, with no end date.')).toBeTruthy();
+    expect(screen.getByText(/^Counts in /)).toBeTruthy();
+    expect(within(row('Closed')).getByText('no end date given')).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Is Pergamon Museum closed?' })).toBeTruthy();
     const answers = within(screen.getByRole('group', { name: 'Is Pergamon Museum closed?' }));
-    expect(answers.getAllByRole('button').map((b) => b.textContent)).toEqual(['Yes, closed', 'No, it is open', 'Not sure']);
+    expect(answers.getAllByRole('button').map((b) => b.textContent)).toEqual(['No, it is open', 'Yes, closed', 'Not sure']);
     expect(answers.getByRole('link', { name: 'smb.museum ↗' }).getAttribute('href'))
       .toBe('https://www.smb.museum/museen-einrichtungen/pergamonmuseum/');
     // Nothing to record before an answer: no step, and no button that records.
     expect(screen.queryByRole('button', { name: /^Save/ })).toBeNull();
   });
 
-  it("links the place's Wikipedia article beside its place line", () => {
+  it("links the place's Wikipedia article in the card's head", () => {
     show([PERGAMON]);
-    const article = screen.getByRole('link', { name: 'Wikipedia ↗' });
-    expect(article.getAttribute('href')).toBe('https://en.wikipedia.org/wiki/Pergamon_Museum');
-    expect(article.parentElement).toBe(screen.getByText('Berlin, Germany, Europe').parentElement);
+    expect(screen.getByRole('link', { name: 'Wikipedia' }).getAttribute('href')).toBe('https://en.wikipedia.org/wiki/Pergamon_Museum');
   });
 
   it('links no article where the place has none, or where the stored address is refused', () => {
     show([TURKU]);
-    expect(screen.queryByRole('link', { name: 'Wikipedia ↗' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Wikipedia' })).toBeNull();
     cleanup();
     show([{ ...PERGAMON, wikipedia_url: 'javascript:alert(1)' } as ReviewQueueItem]);
-    expect(screen.queryByRole('link', { name: 'Wikipedia ↗' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Wikipedia' })).toBeNull();
   });
 
-  it('says the day it read the place and credits OpenStreetMap, without a click (ADR-0059 decision 3)', () => {
+  it('says the day it read the place, who sees it, and credits OpenStreetMap, without a click (ADR-0059 decision 3)', () => {
     show([PERGAMON]);
-    expect(screen.getByRole('button', { name: 'What we read about it, and where' })).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('button', { name: 'What we read about it, and where' })).toBeNull();
     const credit = screen.getByRole('link', { name: '© OpenStreetMap contributors' });
-    expect(credit.closest('.MuiCollapse-root')).toBeNull();
-    expect(credit.closest('p')?.textContent).toMatch(/^Read on (29 November 2026|November 29, 2026)\. © OpenStreetMap contributors$/);
+    expect(credit.closest('p')?.textContent)
+      .toMatch(/^Read (29 Nov 2026|Nov 29, 2026)\. Readers see nothing of this until you answer\. © OpenStreetMap contributors$/);
   });
 
-  it('folds what it read as a table that names the source of every row', () => {
+  it('shows what it read as a table that names the source of every row', () => {
     show([PERGAMON]);
-    fireEvent.click(screen.getByRole('button', { name: 'What we read about it, and where' }));
-    expect(screen.getAllByRole('columnheader').map((h) => h.textContent)).toEqual(['What', 'Says', 'Source']);
-    for (const what of ['Opening hours', 'Note', 'End date']) {
+    expect(screen.getAllByRole('columnheader').map((h) => h.textContent)).toEqual(['Field', 'Read', 'Read from']);
+    for (const what of ['Opening hours', 'Note', 'Closed']) {
       expect(within(row(what)).getByRole('link', { name: 'OpenStreetMap ↗' }).getAttribute('href'))
         .toBe('https://www.openstreetmap.org/way/313659704');
     }
     expect(within(row('Opening hours')).getByText('off')).toBeTruthy();
     expect(within(row('Note')).getByText('Closed due to renovations')).toBeTruthy();
-    expect(within(row('End date')).getByText('none given')).toBeTruthy();
     expect(screen.queryByText('Object on the map')).toBeNull();
   });
 
@@ -218,7 +214,7 @@ describe('a proposed closure', () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date(2026, 10, 30));
     try { show([TURKU]); } finally { vi.useRealTimers(); }
-    expect(screen.getByText(/OpenStreetMap says it is closed from (9 Feb 2026|Feb 9, 2026) to (2 Dec 2028|Dec 2, 2028)\./)).toBeTruthy();
+    expect(row('Closed').textContent).toMatch(/from (9 Feb 2026|Feb 9, 2026) to (2 Dec 2028|Dec 2, 2028)/);
     fireEvent.click(screen.getByRole('button', { name: 'Yes, closed' }));
     pick('How do you know?', /News or a notice/);
     fireEvent.click(save(/^Save: closed until (2 Dec 2028|Dec 2, 2028)$/));
@@ -234,15 +230,13 @@ describe('a proposed season', () => {
 
   it('asks whether the Sanssouci Picture Gallery is closed in the months OpenStreetMap leaves out', () => {
     show([SANSSOUCI]);
-    expect(screen.getByText('OpenStreetMap says it is open only from May to October.')).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Is it closed from November to April?' })).toBeTruthy();
     const answers = within(screen.getByRole('group', { name: 'Is it closed from November to April?' }));
-    expect(answers.getAllByRole('button').map((b) => b.textContent)).toEqual(['Yes', 'Other months…', 'No, open all year']);
+    expect(answers.getAllByRole('button').map((b) => b.textContent)).toEqual(['No, open all year', 'Yes', 'Other months…']);
   });
 
   it("says the season in words, with its days and hours, and the value as written there, without the mapper's note", () => {
     show([SANSSOUCI]);
-    fireEvent.click(screen.getByRole('button', { name: 'What we read about it, and where' }));
     expect(row('Open').textContent)
       .toMatch(/^Open(1 May|May 1) to (31 October|October 31), Tuesday to Sunday and holidays, 10:00 to 17:30OpenStreetMap ↗$/);
     expect(row('Closed').textContent).toMatch(/^Closed(1 November|November 1) to (30 April|April 30)OpenStreetMap ↗$/);
@@ -278,13 +272,5 @@ describe('a proposed season', () => {
     pick('How do you know?', /source's own page/);
     fireEvent.click(save('Save: open all year'));
     await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(9003, { proposalId: 34, answer: 'no', reasonCode: 'source-page' }));
-  });
-});
-
-describe('placeLine', () => {
-  it('names the narrowest regions first, at most three', () => {
-    expect(placeLine({ region_names: ['Berlin', 'Europe', 'Germany'], top_region_names: ['Europe', 'Germany'] }))
-      .toBe('Berlin, Germany, Europe');
-    expect(placeLine({ region_names: null, top_region_names: null })).toBe('');
   });
 });

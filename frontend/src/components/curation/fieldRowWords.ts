@@ -88,6 +88,20 @@ export function moveNote(field: Pick<ProposedField, 'old' | 'new' | 'proposedNea
 }
 
 /**
+ * Where a moved point stands now, under its current value, named as the proposed
+ * side names where it goes (#2703): "near Kong Mosque" for a place of the
+ * catalogue within 500 m, else "in Lazio", the smallest region holding it.
+ * Nothing where the server named neither, or where the two points are one.
+ */
+export function standsNote(field: Pick<ProposedField, 'old' | 'new' | 'currentNear'>): string | null {
+  const from = pointOf(field.old);
+  const to = pointOf(field.new);
+  const near = field.currentNear;
+  if (!from || !to || !near || metresBetween(from, to) <= LOCATION_UNCHANGED_METERS) return null;
+  return near.what === 'place' ? `near ${near.name}` : `in ${near.name}`;
+}
+
+/**
  * How the Field column names a field. A row's label is already said as in a
  * sentence ("subtitle", "Danger List stays"); two read better as a noun a
  * traveller uses: a place's point is its location, and its article a
