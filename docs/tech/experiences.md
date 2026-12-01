@@ -459,6 +459,31 @@ third:
 - periods the source no longer reports are taken off only where the source wrote them, by the same
   gate.
 
+**An arrival gone at a dated end enters without the arrival question** (#2682,
+[ADR-0228](../decisions/0228-an-arrival-gone-at-a-dated-end-passes-the-gate.md), narrowing ADR-0025
+decisions 1 and 3). Under a gated source a new membership is written published (`auto`, with its
+`published_at`) rather than `pending` when the run reads its place as gone at a dated end
+(`datedEndOf`, `lifetimeWrites.ts`). Every standing period has ended, the kind's end rule settled
+it (nothing `asked`), and the last period ends at a year read from a property: `P576`, `P3999`, a
+`P793` destruction or, on an item that states none of them, `P582`. The place must also take that
+reading through the gate above (`holdsTheView`). A place that another source's or a curator's
+periods keep standing, or whose end is held back, waits as any arrival does (`entersGone`,
+`goneArrival.ts`; `ARRIVES_HELD`, `experienceUpsert.ts`). The kind's rule has admitted the place already, since a run
+upserts only what its rule admits, so it shows at once in its kind's section, "No longer there".
+What the arrival brings in the same run follows it, as a curator's yes to an arrival publishes
+its contents with it: the point, a work and its link are written `auto` where the place's
+membership of the run's source arrived `auto` in that run (`contentArrivesHeldSql`,
+`db/membership.ts`, read by the location writer's insert arm and the works writer's), so the
+I-35W bridge has its pin and nothing waits on its card. A point a later run adds is still asked.
+The run logs each as its own act (§ What a log entry records). Everything else stays a curator's
+arrival: a standing place, one gone with no year (the Colossus of Rhodes, typed destroyed with no
+date; Pons Sublicius; the Teton Dam, out of service and ruinous), and a membership that waits
+whatever the gate (`arrivesHeld`). The rule applies when a membership is created and moves no
+`pending` one. Of the 51 gone arrivals of the night pass of 2026-11-30 (runs 1043 to 1049), 31
+enter this way and 20 are still asked. The I-35W Mississippi River bridge (2007, `P576`), the
+Lighthouse of Alexandria (1480) and the Stone Bridge in Tartu (1941, `P793`) are among the 31. A
+gone arrival still asked shows nothing of its end on the arrival card yet.
+
 **The held-period card** (`heldPeriods.ts`, `HeldPeriodCard`, queue kind `held-periods`, #2649).
 Each list a run held back on a place readers see is one question on the review page, read from
 the record's view and what the place holds (`heldPeriodOpenSql`: asked, not refused, on an offered
@@ -1478,9 +1503,13 @@ curation gate's, declared in `db/init/02-gate.sql` beside the act vocabulary of
 one and takes only its own acts (`CATALOGUE_ACTIONS`, `@tyr/shared/curationLog`): a merge of
 two places on one Wikidata item (`merged`, ADR-0086), an exact component candidate its rule
 accepts (`component_items_answered`, ADR-0141), a near pair Wikidata answers *part of*
-(`merge_proposal_answered`, ADR-0150), and a run's refusal of a membership it had admitted
-(`admission_changed`). The writer's input type allows a null curator on those four alone, and
-`experience_curation_log_curator_check` refuses any other.
+(`merge_proposal_answered`, ADR-0150), a run's refusal of a membership it had admitted
+(`admission_changed`), and a run's publication of an arrival gone at a dated end (`published`,
+ADR-0228, § A place's periods). The writer's input type allows a null curator on those alone, a run's
+two acts (`RUN_ACTIONS`) only with their run, and `experience_curation_log_curator_check` refuses any
+other. A curator's publication is `published` too, under their name. The run's publication carries
+`{ catalogue: 'dated-end', endProperty, endYear }`, and the place's history shows it as a run's,
+"Gone since 2007, as Wikidata dates it".
 
 What an act was about and how it came about are columns of their own, which a reader filters
 by and never reads out of `details`:
@@ -1490,7 +1519,7 @@ by and never reads out of `details`:
 | `record_id`, `kind_id` | every act about a place's membership in a kind | which membership the act was about, and its kind — the kind the act is grouped by, never the place or its first source (#819). The writer composes both from the act's `membership`, so no caller can name one without the other. `kind_id` stays when a merge or a separation removes the record, whose `record_id` then reads as none |
 | `reason_code` | an act sent with one; a refusal of an arrival answered with another kind (`not-this-kind`); a refusal of a place with nothing to see (`not-worth-a-visit`) | why the curator acted, a code of `CURATION_REASON_CODES` (`@tyr/shared/curationLog`); the curator's own words stay in `details.note` |
 | `batch_id` | one click over many places: *Publish all waiting* for a source (`publishWaiting`), and one answer to a selection of more than one row in the review feed (`answerReviewRows`) on every arm that publishes, turns away, puts back or answers a source's value | the act was not considered place by place: one uuid per click, the same on every act it wrote. A considered act is a curator's and carries none, so `actor = 'curator' AND batch_id IS NULL` is the considered acts: a run's act carries no batch either, and no one considered it. An act logged before the column (migration 275) has a batch of its own, since the click wrote each place at its own instant: it says the act was not considered, not which acts it was clicked with. A crowded city's answers are not marked: the curator gives each place its own answer |
-| `sync_log_id` | `admission_changed` alone | the run that refused a membership it had admitted (`markRefused` and the sweep's `markNotAdmitted`, `services/sync/admission.ts`, in the transaction of the refusal) |
+| `sync_log_id` | a run's own acts alone (`RUN_ACTIONS`) | the run that refused a membership it had admitted (`markRefused` and the sweep's `markNotAdmitted`, `services/sync/admission.ts`, in the transaction of the refusal), or let in an arrival gone at a dated end (`logEnteredGone`, `services/sync/goneArrival.ts`, in the upsert's transaction) |
 
 What a row carries beyond those, in `details`, is what the act prints:
 
@@ -8329,7 +8358,7 @@ Every endpoint `frontend/src/api/curation.ts` calls answers through a schema in 
 | POST | `/api/admin/curators` — answers `CuratorAssignmentCreated` |
 | DELETE | `/api/admin/curators/:assignmentId` — answers `CuratorAssignmentRevoked` |
 | GET | `/api/admin/curators/:userId/activity` — answers `CuratorActivity`, each entry mapped key by key, with who acted (`curator_id`, `curator_name`), the place's picture and credit for the trail's thumbnail (`experience_image_url`, `experience_image_credit`), and the kind the act was about (`kind_name`, by the membership its details name: `actKindNameSql` in `db/actKind.ts`, which a place's history read answers too). Takes the feed's filters below but the curator |
-| GET | `/api/admin/curation-activity` — the feed across every curator (#611), answering `CurationActivity` (`CuratorActivity` and `curators`), newest first with the id breaking a tie. Filters compose with each other and with `limit` / `offset`: `action` (the curation log's vocabulary), `curatorId`, `regionId` (an act on a place assigned to that region or below it, or one naming such a region), `since` (inclusive) and `before` (exclusive), both instants, and `q`, an act on a place whose name holds it (an escaped `ILIKE`, `likeParam`). A batch publish is one entry (#956): one curator's run of publications, each less than a minute after the one before (`BATCH_GAP_SECONDS`), so a run crossing a clock minute stays one, five or more (`BATCH_MIN`), carry `batch` (how many places, and the first twelve names, newest first), and `total` counts it once. A batch names no kind, since its publications may be in several, each naming its own (`kind_id`, § What a log entry records), and a place's first source is not the kind it was published in. Both answers carry `counts`, the filters' acts by what an auditor reads them for: against the rule (`AGAINST_THE_RULE_ACTIONS`: a place put back, a place taken out of a kind), arrivals turned away (`arrival_refused`, the gate's routine review, on a line of its own), kept out as the rule said, edited by hand, and published, every place of a batch counted. A `merged` row the catalogue wrote itself has no curator. A run's own act (`admission_changed`) is left out, whether it names its run or migration 275 restated it without one: it is read in the run's history and the place's, and one sweep would otherwise bury the curators' acts. The feed also answers `curators`, everyone the log names as having acted (a curator whose scope was revoked included), which is its curator menu. Both reads are `readCurationActivity` (`controllers/admin/curationActivityController.ts`) |
+| GET | `/api/admin/curation-activity` — the feed across every curator (#611), answering `CurationActivity` (`CuratorActivity` and `curators`), newest first with the id breaking a tie. Filters compose with each other and with `limit` / `offset`: `action` (the curation log's vocabulary), `curatorId`, `regionId` (an act on a place assigned to that region or below it, or one naming such a region), `since` (inclusive) and `before` (exclusive), both instants, and `q`, an act on a place whose name holds it (an escaped `ILIKE`, `likeParam`). A batch publish is one entry (#956): one curator's run of publications, each less than a minute after the one before (`BATCH_GAP_SECONDS`), so a run crossing a clock minute stays one, five or more (`BATCH_MIN`), carry `batch` (how many places, and the first twelve names, newest first), and `total` counts it once. A batch names no kind, since its publications may be in several, each naming its own (`kind_id`, § What a log entry records), and a place's first source is not the kind it was published in. Both answers carry `counts`, the filters' acts by what an auditor reads them for: against the rule (`AGAINST_THE_RULE_ACTIONS`: a place put back, a place taken out of a kind), arrivals turned away (`arrival_refused`, the gate's routine review, on a line of its own), kept out as the rule said, edited by hand, and published, every place of a batch counted. A `merged` row the catalogue wrote itself has no curator. A run's own act (`RUN_ACTIONS` by the catalogue: `admission_changed`, and `published` for an arrival gone at a dated end) is left out, whether it names its run or migration 275 restated it without one: it is read in the run's history and the place's, and one sweep would otherwise bury the curators' acts. The feed also answers `curators`, everyone the log names as having acted (a curator whose scope was revoked included), which is its curator menu. Both reads are `readCurationActivity` (`controllers/admin/curationActivityController.ts`) |
 | GET | `/api/admin/users/search` — answers `UserSearchResults`, up to twenty accounts |
 
 Every row above answers through a schema in `backend/src/api/responses/admin.ts` (ADR-0066), and so do Catalogue Checks' (`docs/tech/data-assertions.md` § Where it sits). The sync screens' answers are mapped key by key in `controllers/admin/syncAnswerRows.ts`:
@@ -10270,7 +10299,7 @@ work outside what they cover.
 looked at (an arrival is a membership arriving, #822: its state and its admission are read off
 the membership, the source's observation off the place). The whole object is the proposal, so
 there is nothing to show beside it but the object itself; the queue's own version of "created,"
-for a source that does not get to publish on its own say. Ordered newest-arrived first by `first_seen_sync_log_id`. A row the source has since
+for a source that does not get to publish on its own say. A place gone at an end its source dates is no arrival: the run lets it in and logs that as its own act (ADR-0228, § A place's periods). Ordered newest-arrived first by `first_seen_sync_log_id`. A row the source has since
 stopped offering withdraws instead of raising a card, guarded by `missing_since IS NULL`
 (ADR-0025 § 3.6) — nobody has ever seen it, so there is no verdict to give either about whether
 it disappeared. That same row raises no `missing` card either, per the predicate change noted

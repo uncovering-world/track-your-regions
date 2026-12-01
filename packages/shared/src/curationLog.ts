@@ -73,8 +73,10 @@ export type CurationLogAction = (typeof CURATION_LOG_ACTIONS)[number];
  * Who acted (`experience_curation_log.actor`, #2650): a curator, who is named,
  * or the catalogue itself, which names no one: a merge of two places on one
  * Wikidata item, an exact component candidate its rule accepts, a near pair
- * Wikidata answers "part of", and a run that refuses a membership it had
- * admitted (`admission_changed`).
+ * Wikidata answers "part of", a run that refuses a membership it had
+ * admitted (`admission_changed`), and a run that lets in, unasked, an arrival
+ * whose place no longer stands and whose end its source dates (`published`,
+ * #2682).
  */
 export const CURATION_LOG_ACTORS = ['curator', 'catalogue'] as const;
 
@@ -87,7 +89,19 @@ export const CATALOGUE_ACTIONS = [
   'component_items_answered',
   'merge_proposal_answered',
   'admission_changed',
+  'published',
 ] as const satisfies readonly CurationLogAction[];
+
+/**
+ * The acts a run takes in its own name, each naming the run (`sync_log_id`):
+ * a refusal of a membership it had admitted, and an arrival it let in because
+ * its source dates the place's end (#2682). A curator publishes too, under
+ * their own name.
+ */
+export const RUN_ACTIONS = [
+  'admission_changed',
+  'published',
+] as const satisfies readonly (typeof CATALOGUE_ACTIONS)[number][];
 
 /**
  * The curator's acts that answer a membership's refusal (ADR-0067): a

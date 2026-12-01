@@ -85,6 +85,16 @@ export interface LifetimeGate {
   held: boolean;
 }
 
+/** The lifetime gate over a place the run creates: no reader sees it. */
+export const newPlaceGate = (sourceId: number, gated: boolean): LifetimeGate => ({ sourceId, gated, held: false });
+
+/** The lifetime gate over a stored place, as the upsert's read (`storedPlaceSql`) answers it; none for a place the run creates. */
+export const storedPlaceGate = (sourceId: number, stored: Record<string, unknown> | null): LifetimeGate => ({
+  sourceId,
+  gated: Boolean(stored?.gated),
+  held: Boolean(stored?.seen),
+});
+
 /** One list of a record's view: the place's, by what it says, or the membership's own standing. */
 export interface ViewList {
   says: PeriodSays;
@@ -228,6 +238,41 @@ export function decideLifetime(
     }
   }
   return decision;
+}
+
+/** The end of a place that no longer stands, as its source dates it: the year, and the property it was read from. */
+export interface DatedEnd {
+  property: string;
+  year: number;
+}
+
+/**
+ * The dated end of a place the run reads as gone, or null (#2682, ADR-0228).
+ * A place is read as gone where every period in which it stood has ended and
+ * the kind's rule settled that (nothing `asked`). Its end is dated where the
+ * last of those periods ends at a year read from a property: an end of
+ * existence or an official closure (`P576`, `P3999`), a destruction event
+ * (`P793`), or the end time of an item that states none of them (`P582`).
+ * The I-35W Mississippi River bridge ends in 2007 by its `P576`; the Colossus
+ * of Rhodes, typed destroyed with no date, has no dated end, nor does the
+ * Teton Dam, out of service and ruinous.
+ */
+export function datedEndOf(view: LifetimeView | undefined): DatedEnd | null {
+  // Periods are in time order and only the last may be open, which has no end: an end is the last's.
+  const until = view?.asked ? null : view?.place.stood?.at(-1)?.until;
+  return until?.property ? { property: until.property, year: until.year } : null;
+}
+
+/**
+ * Whether the place holds the run's reading of its standing once the gate has
+ * decided (`decideLifetime`): the run writes it, or the place holds it
+ * already. Not where another source's or a curator's list stays, or where the
+ * end is held back for a curator, which writes nothing.
+ */
+export function holdsTheView(
+  stored: Partial<Record<PeriodSays, HeldPeriods>>, view: LifetimeView, decision: LifetimeDecision,
+): boolean {
+  return decision.write[PLACE_STOOD] !== undefined || sameList(stored[PLACE_STOOD]?.periods ?? [], view.place[PLACE_STOOD] ?? []);
 }
 
 /** The run's own record of the place: its id, and the kind its membership is in. */

@@ -700,9 +700,10 @@ describe('the keys a run computes about its own pass go past both guards', () =>
     // run reports, its view's (#1975), and the label it sent, before a twin's
     // suffix (#1967), the kind's own facts for its membership (ADR-0153), and
     // whether a new membership waits for a curator whatever the gate (#2648),
-    // and the code and figures of the door that alone admitted it, none here (#2650).
-    expect(params).toHaveLength(40);
-    expect(params.slice(31)).toEqual([[], null, false, null, PARAMS.name, FACTS, false, null, null]);
+    // the code and figures of the door that alone admitted it, none here (#2650), and whether the
+    // place arrives gone at a dated end, which it does not (#2682).
+    expect(params).toHaveLength(41);
+    expect(params.slice(31)).toEqual([[], null, false, null, PARAMS.name, FACTS, false, null, null, false]);
     expect(sql).not.toContain("'sitelinksCount'");
   });
 
@@ -767,9 +768,13 @@ describe('the membership the run writes beside the place', () => {
     // The two move together: a pending membership has no publication moment,
     // and an auto one's publication moment is now. Anchored on the gate, so
     // neither can be written without the other having been decided.
-    // A delisted site taken in from Wikidata waits whatever the gate ($38, #2648).
-    expect(cte).toMatch(/CASE WHEN \(SELECT requires_curation FROM gate\) OR \$38::boolean THEN 'pending' ELSE 'auto' END/);
-    expect(cte).toMatch(/CASE WHEN \(SELECT requires_curation FROM gate\) OR \$38::boolean THEN NULL ELSE NOW\(\) END/);
+    // A delisted site taken in from Wikidata waits whatever the gate ($38, #2648); an arrival gone at
+    // a dated end passes it ($41, #2682).
+    const waits = '($38::boolean OR ((SELECT requires_curation FROM gate) AND NOT $41::boolean))';
+    expect(cte).toContain(`CASE WHEN ${waits} THEN 'pending' ELSE 'auto' END`);
+    expect(cte).toContain(`CASE WHEN ${waits} THEN NULL ELSE NOW() END`);
+    // The run logs the act only for a membership the statement inserted under a gate (`goneArrival.test.ts`).
+    expect(upsert()[0]).toContain('(xmax = 0 AND $41::boolean AND (SELECT requires_curation FROM gate) AND NOT $38::boolean) AS entered_gone');
     // And on the membership alone: the place no longer carries a state.
     const placeInsert = upsert()[0].slice(0, upsert()[0].indexOf('ON CONFLICT (id)'));
     expect(placeInsert).not.toContain('curation_state');

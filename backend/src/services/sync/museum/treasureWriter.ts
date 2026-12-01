@@ -27,7 +27,7 @@ import { isCommonsPictureUrl } from '../../../types/urlSafety.js';
 import { reconcileLinks } from './linkWithdrawal.js';
 import { publishedContentSql } from '../../../db/readerPredicates.js';
 import { lockExperience } from '../../../db/experienceWriter.js';
-import { MEMBERSHIPS } from '../../../db/membership.js';
+import { MEMBERSHIPS, contentArrivesHeldSql } from '../../../db/membership.js';
 import { claimedSql } from '../../../db/claims.js';
 
 /**
@@ -536,9 +536,11 @@ export async function upsertVenueTreasures(
 
     // Step 1: Upsert into treasures (globally unique by external_id)
     //
-    // `curation_state` is bound to `run.sourceId` directly rather than
-    // reached through an experience: a treasure is globally shared and is not
-    // owned by any one of them. It is set on insert only — absent from
+    // `curation_state` is bound to `run.sourceId`, the gate of the run's own
+    // source: a treasure is globally shared and is not owned by any one
+    // experience. The venue it is found at counts only where that venue was
+    // let in at a dated end in this run, which brings what it holds with it
+    // (ADR-0228). It is set on insert only — absent from
     // `DO UPDATE SET` — because a work already stored may already have been
     // passed by a curator, and this run must not reset that (ADR-0025).
     const treasureResult = await pool.query(
@@ -547,8 +549,7 @@ export async function upsertVenueTreasures(
         image_url, sitelinks_count, is_iconic, metadata, curation_state, created_at, updated_at,
         wikipedia_url, wikipedia_read_at
       ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, ${INSERTED_METADATA},
-        CASE WHEN (SELECT requires_curation FROM experience_sources WHERE id = $12)
-             THEN 'pending' ELSE 'auto' END,
+        CASE WHEN ${contentArrivesHeldSql('$17::int', '$12', '$18::int')} THEN 'pending' ELSE 'auto' END,
         NOW(), NOW(),
         $14, CASE WHEN $15::boolean THEN NOW() END)
       ON CONFLICT (external_id) DO UPDATE SET
@@ -671,6 +672,8 @@ export async function upsertVenueTreasures(
         artwork.wikipediaUrl ?? null,
         artwork.wikipediaUrl !== undefined,
         artwork.readIconic === true,
+        experienceId,
+        run.syncLogId,
       ]
     );
 
@@ -684,7 +687,8 @@ export async function upsertVenueTreasures(
     // Step 2: Link treasure to experience via junction table. The gate is the
     // run's own source (`run.sourceId`), as for the treasure above: a place two
     // sources fill is gated per source, and the place's first source says
-    // nothing about this one's (ADR-0084). Links are never deleted (ADR-0023),
+    // nothing about this one's (ADR-0084), and a venue let in at a dated end
+    // brings it (ADR-0228). Links are never deleted (ADR-0023),
     // so a link a curator already passed must keep that state when a later run
     // finds it again — insert-only, same as above.
     //
@@ -695,9 +699,7 @@ export async function upsertVenueTreasures(
     const link = await pool.query(
       `WITH ins AS (
          INSERT INTO experience_treasures (experience_id, treasure_id, curation_state)
-         VALUES ($1, $2,
-           CASE WHEN (SELECT requires_curation FROM experience_sources WHERE id = $3)
-                THEN 'pending' ELSE 'auto' END)
+         VALUES ($1, $2, CASE WHEN ${contentArrivesHeldSql('$1', '$3', '$4::int')} THEN 'pending' ELSE 'auto' END)
          ON CONFLICT (experience_id, treasure_id) DO NOTHING
          RETURNING id, treasure_id
        ), this_link AS (
@@ -714,7 +716,7 @@ export async function upsertVenueTreasures(
          ON CONFLICT DO NOTHING
        )
        SELECT treasure_id FROM ins`,
-      [experienceId, treasureId, run.sourceId]
+      [experienceId, treasureId, run.sourceId, run.syncLogId]
     );
     // `DO NOTHING` returns no row when the link was already there, so this is
     // "the museum gained a work", not "the run mentioned one".

@@ -391,6 +391,26 @@ export function claimsFacingSql(experience: string, source: string): string {
 }
 
 /**
+ * Whether a point, a work or a link a run inserts at a place arrives held for
+ * a curator (`pending`): its source is gated (ADR-0025), and the place's
+ * membership of that source did not pass the gate on arriving in this run
+ * (ADR-0228). What an arrival brings follows its answer, as a curator's yes to
+ * an arrival publishes its contents with it: the I-35W Mississippi River
+ * bridge, let in at its dated end, arrives with its pin offered, while a point
+ * a later run adds to a place already published is still asked. Under a gated
+ * source a membership is `auto` from its first run only by ADR-0228, since the
+ * gate writes every other arrival `pending` and no move leads from there to
+ * `auto`. `experience`, `source` and `run` are SQL expressions; a run with no
+ * log (`run` null) passes nothing.
+ */
+export function contentArrivesHeldSql(experience: string, source: string, run: string): string {
+  return `((SELECT requires_curation FROM experience_sources WHERE id = ${source})
+           AND NOT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} am
+                            WHERE am.experience_id = ${experience} AND am.source_id = ${source}
+                              AND am.first_seen_sync_log_id = ${run} AND am.curation_state = 'auto'))`;
+}
+
+/**
  * The claims of `MEMBERSHIP_CLAIMS` one membership holds, as an array
  * of strings: `membership` is the alias of a `source_records` row in the
  * statement. A publish reads its membership's this way, so a held proposal

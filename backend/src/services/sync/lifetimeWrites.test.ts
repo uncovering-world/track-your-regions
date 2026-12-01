@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { HeldPeriods, RecordPeriods, SourcedDate, SourcedPeriod } from '../../db/placePeriodsWriter.js';
-import { decideLifetime, MEMBERSHIP_STOOD_FIELD, withLifetimeChanges, type LifetimeGate } from './lifetimeWrites.js';
+import {
+  datedEndOf, decideLifetime, holdsTheView, MEMBERSHIP_STOOD_FIELD, withLifetimeChanges, type LifetimeGate,
+} from './lifetimeWrites.js';
 
 /**
  * #2578: the gate over a place's periods (ADR-0217 decision 3), on the
@@ -235,5 +237,52 @@ describe('the gate over a place\'s periods (#2578)', () => {
     const decision = decide({}, { stood: SINCE_1883 }, gate());
     expect(withLifetimeChanges(unchanged, decision)).toMatchObject({ changeType: 'updated', significance: 'minor' });
     expect(withLifetimeChanges({ ...unchanged, changeType: 'created' }, decision).changeType).toBe('created');
+  });
+});
+
+describe('the dated end of a gone arrival, which enters unasked (#2682, ADR-0228)', () => {
+  const BRIDGE = [until(on(1967), on(2007, { month: 8, day: 1, property: 'P576' }), 'destroyed')];
+
+  it('reads the year and the property of the last end of a place whose every period ended', () => {
+    expect(datedEndOf({ place: { stood: PILLAR } })).toEqual({ property: 'P576', year: 1966 });
+    expect(datedEndOf({ place: { stood: BRIDGE } })).toEqual({ property: 'P576', year: 2007 });
+    // A gap and then an end: the Stone Bridge in Tartu, blown up in 1941, by its destruction event.
+    const tartu = [until(on(1784), on(1918, { property: 'P576' })), until(on(1920), on(1941, { property: 'P793' }), 'destroyed')];
+    expect(datedEndOf({ place: { stood: tartu } })).toEqual({ property: 'P793', year: 1941 });
+    // The end time of an item that states no end of existence: the Second Temple, 70.
+    expect(datedEndOf({ place: { stood: [until(null, on(70, { property: 'P582' }), 'destroyed')] } }))
+      .toEqual({ property: 'P582', year: 70 });
+  });
+
+  it('reads none where the end has no date, the place stands, or the rule could not settle the end', () => {
+    // The Colossus of Rhodes: typed destroyed, with no date.
+    expect(datedEndOf({ place: { stood: [until(on(-284), null, 'destroyed')] } })).toBeNull();
+    expect(datedEndOf({ place: { stood: CATHEDRAL } })).toBeNull();
+    expect(datedEndOf({ place: { stood: SINCE_1883 } })).toBeNull();
+    expect(datedEndOf({ place: {} })).toBeNull();
+    expect(datedEndOf(undefined)).toBeNull();
+    // St. Nicholas Church in Hamburg: the end is asked, and the place stands meanwhile.
+    expect(datedEndOf({ place: { stood: PILLAR }, asked: PILLAR })).toBeNull();
+    // A date read from no property says nothing a curator could check.
+    expect(datedEndOf({ place: { stood: [until(on(1809), on(1966, { property: null }))] } })).toBeNull();
+  });
+
+  it('holds the view where the run writes it with the arrival or the place holds it already', () => {
+    const view = { place: { stood: PILLAR } };
+    const arrival = gate({ held: false });
+    expect(holdsTheView({}, view, decideLifetime({}, view, arrival))).toBe(true);
+    const same = { stood: held(PILLAR) };
+    expect(holdsTheView(same, view, decideLifetime(same, view, arrival))).toBe(true);
+  });
+
+  it('does not hold the view where another source\'s or a curator\'s list stays, or the end is asked', () => {
+    const view = { place: { stood: PILLAR } };
+    const another = { stood: held(SINCE_1883, 1) };
+    expect(holdsTheView(another, view, decideLifetime(another, view, gate({ held: false })))).toBe(false);
+    const curator = { stood: held(SINCE_1883, CURATOR, 7) };
+    expect(holdsTheView(curator, view, decideLifetime(curator, view, gate({ held: false })))).toBe(false);
+    // A reader sees the place in another kind: its end is asked there, never written.
+    const seen = { stood: held(SINCE_1883) };
+    expect(holdsTheView(seen, view, decideLifetime(seen, view, gate()))).toBe(false);
   });
 });

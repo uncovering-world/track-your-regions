@@ -56,6 +56,19 @@ describe('the curation log writer (#863, #2650)', () => {
     });
   });
 
+  it('logs a publication as a curator\'s, or as a run\'s naming the run (#2682), and as nobody\'s else', async () => {
+    const { client, sent } = fakeClient();
+    await logCurationAct(client, { experienceId: 5, curatorId: 7, action: 'published' });
+    await logCurationAct(client, { experienceId: 5, curatorId: null, action: 'published', syncLogId: 1049 });
+    // @ts-expect-error -- the catalogue publishes only as a run, which it names.
+    await logCurationAct(client, { experienceId: 5, curatorId: null, action: 'published' });
+    // @ts-expect-error -- a run's refusal is never a curator's act.
+    await logCurationAct(client, { experienceId: 5, curatorId: 7, action: 'admission_changed' });
+
+    expect(columnsSent(sent[0].params)).toMatchObject({ actor: 'curator', curator_id: 7, sync_log_id: null });
+    expect(columnsSent(sent[1].params)).toMatchObject({ actor: 'catalogue', curator_id: null, sync_log_id: 1049 });
+  });
+
   it('records the region through the regions table, so one deleted since reads as none', async () => {
     const { client, sent } = fakeClient();
     await logCurationAct(client, { experienceId: 5, curatorId: 7, action: 'kept_out', regionId: 12 });

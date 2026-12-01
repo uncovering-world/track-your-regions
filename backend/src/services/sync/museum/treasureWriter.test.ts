@@ -169,13 +169,15 @@ describe('a work arrives marked as unread', () => {
 
     // Resolved through the statement rather than asserted as `$12`: the position
     // is not the promise, the value reaching it is. Renumber the list and this
-    // still passes; bind the gate to `ICONIC_RELEASE` and it fails.
-    const sql = String(treasureCall()[0]);
-    const gate = /requires_curation FROM experience_sources WHERE id = \$(\d+)\)/.exec(sql);
+    // still passes; bind the gate to `ICONIC_RELEASE` and it fails. A venue let
+    // in at a dated end in this run brings its works (ADR-0228), so the gate
+    // asks after the venue and the run too (`contentArrivesHeldSql`).
+    const sql = String(treasureCall()[0]).replace(/\s+/g, ' ');
+    const gate = /requires_curation FROM experience_sources WHERE id = \$(\d+)\) AND NOT EXISTS \(SELECT 1 FROM source_records am WHERE am\.experience_id = \$(\d+)::int AND am\.source_id = \$\1 AND am\.first_seen_sync_log_id = \$(\d+)::int AND am\.curation_state = 'auto'\)/.exec(sql);
     expect(gate, 'the treasure insert no longer reads the gate at all').not.toBeNull();
 
     const params = treasureCall()[1] as unknown[];
-    expect(params[Number(gate![1]) - 1]).toBe(MUSEUM_SOURCE_ID);
+    expect(gate!.slice(1).map((n) => params[Number(n) - 1])).toEqual([MUSEUM_SOURCE_ID, EXPERIENCE_ID, RUN.syncLogId]);
   });
 
   it('binds the source it was told, not a museum constant', async () => {
@@ -346,10 +348,11 @@ describe('a work arrives marked as unread', () => {
     // A place two sources fill is gated per source, and the place's first
     // source says nothing about this run's (ADR-0084). The placement rides in
     // the same statement, on a new link or the one already there: a museum
-    // whose write throws after it never reaches reconcileLinks.
+    // whose write throws after it never reaches reconcileLinks. A venue let in
+    // at a dated end in this run brings its links with it (ADR-0228).
     const sql = String(linkCall()[0]).replace(/\s+/g, ' ');
-    expect(sql).toContain('CASE WHEN (SELECT requires_curation FROM experience_sources WHERE id = $3)');
-    expect(linkCall()[1]).toEqual([EXPERIENCE_ID, 900, MUSEUM_SOURCE_ID]);
+    expect(sql).toContain("WHERE am.experience_id = $1 AND am.source_id = $3 AND am.first_seen_sync_log_id = $4::int AND am.curation_state = 'auto'");
+    expect(linkCall()[1]).toEqual([EXPERIENCE_ID, 900, MUSEUM_SOURCE_ID, RUN.syncLogId]);
     expect(sql).toContain('INSERT INTO experience_treasure_placements (link_id, membership_id) SELECT this_link.id, m.id FROM this_link JOIN source_records m ON m.experience_id = $1 AND m.source_id = $3');
     expect(sql).toContain('WHERE et.experience_id = $1 AND et.treasure_id = $2 AND NOT EXISTS (SELECT 1 FROM ins)');
   });
@@ -861,7 +864,7 @@ describe('what a run stores about where a find was dug up', () => {
     // String positions rather than a lazy regex over the whole statement: the
     // VALUES arm is what sits between its opening and the gate's CASE.
     const start = sql.indexOf(') VALUES (');
-    const end = sql.indexOf('CASE WHEN (SELECT requires_curation', start);
+    const end = sql.indexOf('CASE WHEN ((SELECT requires_curation', start);
     expect(start).toBeGreaterThan(-1);
     expect(end).toBeGreaterThan(start);
     const valuesArm = sql.slice(start, end);
