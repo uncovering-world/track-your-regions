@@ -10982,7 +10982,7 @@ and a World Heritage component's own id offers nothing.
 from standing on the next: a card re-rendered with another row can reconcile into the same
 instance, and without the key a point or a work held open would be paired with the next card's id
 and name. The card resets `openPart` by hand for
-the same reason — and `ItemHeader`, `messageFor` and `GatedRow` come from `queueCard.tsx`, which exists so every page
+the same reason — and `ItemHeader` and `GatedRow` come from `queueCard.tsx`, which exists so every page
 file rendering a card shares the idiom without importing another one (`lint:circular`). There are
 three of them today, grouped by what raises the section, and the module's own docblock names them:
 a fourth is a section added rather than a count to revise. `GatedRow` is shared for a second reason
