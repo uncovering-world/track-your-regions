@@ -132,7 +132,8 @@ export const PLACE_FIELDS: Readonly<Record<string, PlaceField>> = {
  * run keeps it. A column by its name, a metadata key as `metadata.<key>` (never
  * the bare column, ADR-0077 decision 3), a World Heritage fact as
  * `heritage.<fact>`. The schema's CHECK on each table is the same list
- * (`db/init/02-gate.sql`), held to this one by a type in the backend.
+ * (`db/init/02-gate.sql`, a work's in `db/init/06-works.sql`), held to this one
+ * by a type in the backend.
  */
 export const CLAIM_FIELDS = {
   experiences: [
@@ -153,7 +154,9 @@ export const CLAIM_FIELDS = {
     'admission', 'type', 'wikidata_items', 'heritage.criteria', 'heritage.area', 'heritage.danger',
   ],
   experience_locations: ['name', 'location'],
-  treasures: ['name', 'artists', 'year', 'image_url'],
+  // A work's: its title, its makers, when it was made (the made_* date,
+  // #2651) and its picture; the list is the CHECK of db/init/06-works.sql.
+  treasures: ['name', 'artists', 'made', 'image_url'],
 } as const;
 
 export type ClaimTable = keyof typeof CLAIM_FIELDS;

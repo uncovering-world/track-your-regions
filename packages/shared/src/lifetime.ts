@@ -99,10 +99,17 @@ export function isSeason(fromMonth: number, untilMonth: number): boolean {
 
 /**
  * The earliest year a place may begin. The Cave of Altamira's paintings are
- * dated to about 35,000 BC; a work in a museum may be older, and its year is
- * `treasures.year`, not this.
+ * dated to about 35,000 BC; a work in a museum may be older, and its made date
+ * is held to `EARLIEST_MADE_YEAR` instead.
  */
 export const EARLIEST_PLACE_YEAR = -100_000;
+
+/**
+ * The earliest year a work may be made (`treasures.made_year`, #2651): the
+ * Lomekwi stone tools, the oldest known made objects, are 3.3 million years
+ * old. The Clacton Spear in the Natural History Museum is 400,000 BC.
+ */
+export const EARLIEST_MADE_YEAR = -3_300_000;
 
 /** One date of a place's time: an end of a period. A date that is not known is no date, `null` where one is asked. */
 export interface PlaceDate {
@@ -176,9 +183,9 @@ export function julianToGregorian(year: number, month: number, day: number): { y
  * to `latestYear` and never 0, a month only within a year, a day only within a
  * month the month has, a span only on a year with no month.
  */
-export function isValidPlaceDate(date: PlaceDate, latestYear: number): boolean {
+export function isValidPlaceDate(date: PlaceDate, latestYear: number, earliestYear: number = EARLIEST_PLACE_YEAR): boolean {
   const { year, month, day, span } = date;
-  if (year === 0 || !isWhole(year, EARLIEST_PLACE_YEAR, latestYear)) return false;
+  if (year === 0 || !isWhole(year, earliestYear, latestYear)) return false;
   if (!isWhole(month, 1, 12)) return false;
   if (day !== null && (month === null || !isWhole(day, 1, daysIn(year, month)))) return false;
   if (span !== null && (month !== null || !DATE_SPANS.includes(span))) return false;

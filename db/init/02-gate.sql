@@ -83,7 +83,7 @@ CREATE INDEX IF NOT EXISTS idx_curation_log_batch ON experience_curation_log (ba
 -- lists by a type in the backend). The Colosseum's curator-placed point is 'location' on its row; a
 -- confirmed refusal is 'admission' on its membership. A claim on metadata names its key, never the
 -- bare column (ADR-0077 decision 3). Read through backend/src/db/claims.ts. The column is declared at
--- each table in 01-schema.sql.
+-- each table in 01-schema.sql, and a work's list with its table (db/init/06-works.sql).
 ALTER TABLE experiences DROP CONSTRAINT IF EXISTS experiences_curated_fields_check;
 ALTER TABLE experiences ADD CONSTRAINT experiences_curated_fields_check CHECK (curated_fields <@ ARRAY[
     'name', 'name_local', 'subtitle', 'description', 'tags', 'location', 'boundary', 'path',
@@ -97,9 +97,6 @@ ALTER TABLE source_records ADD CONSTRAINT source_records_curated_fields_check CH
 ALTER TABLE experience_locations DROP CONSTRAINT IF EXISTS experience_locations_curated_fields_check;
 ALTER TABLE experience_locations ADD CONSTRAINT experience_locations_curated_fields_check CHECK (curated_fields <@ ARRAY[
     'name', 'location']::varchar[]);
-ALTER TABLE treasures DROP CONSTRAINT IF EXISTS treasures_curated_fields_check;
-ALTER TABLE treasures ADD CONSTRAINT treasures_curated_fields_check CHECK (curated_fields <@ ARRAY[
-    'name', 'artists', 'year', 'image_url']::varchar[]);
 
 -- What one run did to one object (ADR-0020, ADR-0026): a place created, changed, held, gone,
 -- returned, failed or filtered out, written once and never rewritten. A run that left a place as it
@@ -320,7 +317,7 @@ CREATE TABLE IF NOT EXISTS experience_conflict_decisions (
 -- Tokyo and London share the item Q180887 as their reference, and a curator's no to the name one
 -- of them was proposed settles that cast alone. The point is the one the card opens and publishing
 -- writes (recordedLocationSql). An answer about a fact of the place or a work is about the value,
--- whichever kind's run proposed it (#1599): a no to the Apollo's year AD 120 answers Archaeology's AD
+-- whichever kind's run proposed it (#1599): a no to the Apollo's made date AD 120 answers Archaeology's AD
 -- 120 too. The type within a kind is the membership's (ADR-0125), so its answer names the proposing
 -- source (source_id, set on the type alone): Manneken Pis's type answered for Public art answers no
 -- Monuments & memorials run. NULLS NOT DISTINCT makes the place's own field one row. Writer:
@@ -330,7 +327,8 @@ CREATE TABLE IF NOT EXISTS experience_held_decisions (
     experience_id integer NOT NULL
         CONSTRAINT experience_held_decisions_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
     record_id integer CONSTRAINT experience_held_decisions_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
-    treasure_id integer CONSTRAINT experience_held_decisions_treasure_id_fkey REFERENCES treasures(id) ON DELETE CASCADE,
+    -- its key to treasures is added by db/init/06-works.sql, which creates the works after this file
+    treasure_id integer,
     location_id integer
         CONSTRAINT experience_held_decisions_location_id_fkey REFERENCES experience_locations(id) ON DELETE CASCADE,
     field varchar(40) NOT NULL,

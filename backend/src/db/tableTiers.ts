@@ -78,8 +78,6 @@ export const TABLE_TIERS: Record<RelationName, Tier> = {
   experience_subjects: 'serving',
   experience_sync_bars: 'serving',
   experience_time_proposals: 'serving',
-  experience_treasure_period_views: 'serving',
-  experience_treasure_periods: 'serving',
   experience_websites: 'serving',
   find_site_links: 'serving',
   place_arrival_points: 'serving',

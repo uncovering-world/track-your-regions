@@ -112,6 +112,39 @@
    "table": "experience_sync_change_fields",
    "function": "stamp_field_first_asked",
    "kind": "local derivation"
+  },
+  {
+   "trigger": "guard_curation_state_move",
+   "table": "treasures",
+   "function": "guard_curation_state_move",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "guard_curation_state_move",
+   "table": "experience_treasures",
+   "function": "guard_curation_state_move",
+   "kind": "invariant"
+  },
+  {
+   "trigger": "crowding_follows_link_change",
+   "table": "experience_treasures",
+   "function": "crowding_follows_link",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0173"
+  },
+  {
+   "trigger": "crowding_follows_link_insert",
+   "table": "experience_treasures",
+   "function": "crowding_follows_link",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0173"
+  },
+  {
+   "trigger": "crowding_follows_work_change",
+   "table": "treasures",
+   "function": "crowding_follows_work",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0173"
   }
  ],
  "entry_points": [
@@ -222,6 +255,36 @@
    "table": "experience_held_decisions",
    "writer": "controllers/experience/heldDecisions.ts",
    "when": "a curator's answer to one held field, under the place's lock; a merge moves a place's answers with the place"
+  },
+  {
+   "table": "treasures",
+   "writer": "services/sync/museum/treasureWriter.ts",
+   "reader": "controllers/experience/experienceTreasureController.ts",
+   "when": "the works runs' upsert of a work; a curator's correction and the publish of a held field through controllers/experience/workWriter.ts"
+  },
+  {
+   "table": "experience_treasures",
+   "writer": "services/sync/museum/treasureWriter.ts",
+   "reader": "controllers/experience/experienceTreasureController.ts",
+   "when": "a works run's link of a work to a place it admits, marked and restored by linkWithdrawal.ts; a curator's answer and a merge through workWriter.ts"
+  },
+  {
+   "table": "experience_treasure_placements",
+   "writer": "services/sync/museum/treasureWriter.ts",
+   "reader": "controllers/experience/reviewQueueContents.ts",
+   "when": "a works run's own placement of each link it offers, with what placed it; taken away by linkWithdrawal.ts, moved by a merge or a separation"
+  },
+  {
+   "table": "find_site_links",
+   "writer": "services/sync/findSiteProposals.ts",
+   "reader": "controllers/experience/siteFinds.ts",
+   "when": "a run's proposal of the site a find's coordinate stands on; a curator's answer through findSiteLinkWriter.ts"
+  },
+  {
+   "table": "experience_hand_overs",
+   "writer": "services/sync/handOvers.ts",
+   "reader": "services/sync/museum/venueSide.ts",
+   "when": "the refusing source's run, of each work its rule refused as held by another place"
   }
  ],
  "column_writers": [
