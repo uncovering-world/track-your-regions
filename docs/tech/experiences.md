@@ -69,7 +69,7 @@ What follows from the split, in the code as it stands:
 - **A run writes the membership beside the place** (`experienceUpsert.ts`): the kind read off the source, the source and the id it knows the place by, its `tier`, what the kind's rule read (`record_rule_reads`, next bullet), and the gate state of the arrival — `pending` with no `published_at` under a gate, `auto` and now otherwise. The hold (a gated source may not overwrite what a reader can see) is a question about the memberships now, which is why the upsert became one transaction per object that locks the place in a statement of its own and reads the hold in the next — see § Change provenance. The admission writes (`admission.ts`), the held-proposal pointer and the curator-pass decay target the membership the run's own source brought.
 - **A run finds its place through its own membership** (ADR-0084, #1244). A place belongs to no source, so the id a source knows a place by is the membership's `external_id`, unique per source, and the place's own `source_id` / `external_id` only say which source first brought the row. `lockSourcedExperience` (`db/experienceWriter.ts`) looks the membership up, locks the place it names and reads the membership again once the lock is held, so a merge that moved it during the wait is followed rather than missed; the upsert's conflict target is the place's `id` the lock found, and the membership's is `(source_id, external_id)`. The admission sweep (`admission.ts`) and missing detection (`missingDetection.ts`) match the membership's id, and every enumeration a run makes of its own places — the museum run's previous placements, the picture repairs, the stored credits, the World Heritage run's index of what it holds — goes through `sourcePlacesSql` (`db/membership.ts`); a region rebuild narrowed to one source reads the source's memberships and the points those places show (`ONE_SOURCE_PLACES`, `ONE_SOURCE_POINTS` in `regionAssignmentService.ts`). On a place a second source's membership is folded onto (#1247), each run therefore finds the place, admits and refuses only its own membership, and names the place by its own id. **Where its own membership finds nothing, a Wikidata source's run looks its item up in the identifier registry before it creates a place** (ADR-0143 decision 3, #1894): `lockIdentifiedPlace` follows an identifying row of `place_identifiers` to a place that holds no membership in the run's kind yet, and the run then writes as a second source of that place writes — its membership arrives under its gate (a pending membership on a published place, whose card says the kinds the place is already seen in), and the place's content is held, kept or written by the rules that govern a second source's view (`sourceView.ts`, `fieldFamilies.ts`). It reads the registry first without the item's keys and locks the place as any writer does, row before keys; only a read that found nothing takes the keys (`lock_place_identifiers`) and reads again, so two runs reading one new item make one place. Where that second read finds a place another run created meanwhile, the row is locked after the keys, and a cycle with a writer of that place ends in PostgreSQL aborting one (40P01): the run records the item as failed, and its next run writes it. An item that only refers to places (a serial site's items, an item two places claim) is never followed, and the run creates its place as before. The items are widened to those Wikidata redirected to or from them first (`withRedirects`, the `wikidata-redirects` keeper, #1895), and a run whose own membership is keyed by an item Wikidata has since redirected to the one it reads finds it by the old key and moves the key to the new item under the lock, filed on its changeset as `external_id`; `docs/tech/dumps.md` § Wikidata's item redirects. The dry run reports the same place. A curator's create carries no item, and the museum import and the place pass write through the same upsert. On the development catalogue on 2026-10-23 the branch's dry run joined 400 of 400 items another kind's place identifies (200 previewed as Towers, 200 as Places of worship), and 42 of the 43 equal-item merges of 2026-10-22 and 2026-10-23 were of a copy it would have joined at once; the 43rd, the Minaret of Jam, is an item two places claim. A work link records the memberships that place it (#1252) and the type within a kind is the membership's (#1253); and a point records the memberships that place it (#1256).
 - **Whether a source still lists the place is its membership's** (ADR-0084, #1251). A membership carries ADR-0020's first axis — `missing_since` (a clean run of an authoritative source did not list it) and `source_membership`, derived from its listing periods (`record_listings`, ADR-0217 decision 4, below): `former` once its last listing ended — and the run's record of when its source first and last saw the place (`first_seen_sync_log_id`, `last_seen_sync_log_id`, `last_seen_at`). Missing detection marks the run's own membership, and the upsert clears its own mark and reopens its own listing a curator ended as dropped (`reopenDropped`, `db/listingWriter.ts`) when the source lists the place again; a delisting stands until the list's own dates say otherwise. The place keeps `missing_since` and `source_membership` as a derivation, written only by the trigger `derive_place_listing()` (`db/init/01-schema.sql`): missing once every membership is, at the latest of their flags, and `former` once every membership is. A curator's verdict on the place answers every membership of it (`answerListings`, `membershipWriter.ts`, writing through `closeListing` and `reopenListing`), while whether the place is gone is its standing periods' (`setPlaceStanding`, on its own endpoint, § A place's periods); a verdict on one kind whose source alone dropped the place is that membership's (`answerKindListingUnderLock`, `kindListingController.ts`, § The gate's own three kinds), and a false alarm on the place clears the flag only on the records it answers: a kind already answered former keeps its listing and its flag, since missing detection never flags a former record again and the place reads missing only once every record's flag is set. A conflict a source proposed is withdrawn only by a later landed run of that same source (`conflictChangeOpenSql`, which the queue, accept-source and decline-source all compose), and an arrival is dated by its membership's `first_seen_sync_log_id`. Until a merge makes a place with two memberships, the place's flags are its one membership's. The catalogue check `place-listing-disagrees-with-memberships` states the derivation.
-- **The type within a kind is the membership's** (ADR-0084, #1253): the Pantheon is a church as a place of worship and a site as archaeology. A run writes its own membership's `type` behind the membership's own claim (`curated_fields ? 'type'` on the membership) and behind the gate, as it writes the place's content; the diff honours that claim beside the place's (`withTypeClaim`, `db/membership.ts`). A curator's edit writes the type, and claims it, on the membership the row is shown under (`setTypeOnSourceMembership`, `membershipWriter.ts`); accepting a source's conflicting type writes it on the proposing source's membership and releases the claim there; publishing a held type writes it on the membership being published (`publishTypeOnMembership`); and the conflict queue, accept-source and decline-source read the claims a proposal meets through `claimsFacingSql` (`db/membership.ts`). Every reader reads `m.type` off the membership it shows the row under, and a find is matched to its site through the Archaeology membership's `type = 'site'` and `external_id` (`findOfSiteSql`, `siteFinds.ts`), so a site another source wrote first keeps its finds.
+- **The type within a kind is the membership's** (ADR-0084, #1253): the Pantheon is a church as a place of worship and a site as archaeology. A run writes its own membership's `type` behind the membership's own claim (`'type' = ANY(curated_fields)` on the membership) and behind the gate, as it writes the place's content; the diff honours that claim beside the place's (`withTypeClaim`, `db/membership.ts`). A curator's edit writes the type, and claims it, on the membership the row is shown under (`setTypeOnSourceMembership`, `membershipWriter.ts`); accepting a source's conflicting type writes it on the proposing source's membership and releases the claim there; publishing a held type writes it on the membership being published (`publishTypeOnMembership`); and the conflict queue, accept-source and decline-source read the claims a proposal meets through `claimsFacingSql` (`db/membership.ts`). Every reader reads `m.type` off the membership it shows the row under, and a find is matched to its site through the Archaeology membership's `type = 'site'` and `external_id` (`findOfSiteSql`, `siteFinds.ts`), so a site another source wrote first keeps its finds.
 - **No source owns the place's name, subtitle, picture, coordinate or Wikipedia article** (ADR-0084, #1246, #1975). Every run writes its source's view of them on its own membership (`reported_*`), from what the source reported rather than from what the place kept (the article is `metadata.wikipediaUrl` on the place, `reportedArticle`). Before it writes the place, the upsert asks which of those five fields another source of the same place contradicts (`contestedFields`, `services/sync/sourceView.ts`): a source that knows the place by another id — a World Heritage id beside a Wikidata item, two different data sources — whose membership still lists the place, whose kind admits it (a kind that refused the place is no source of it, #2212), and whose view of the field differs — two texts or two articles that are not equal, two pictures that are not the same file, two coordinates more than ADR-0027's ten metres apart. Two coordinates closer than `SHORT_MOVE_METERS` (250 m) are kept as the place holds them but raise no question ([ADR-0140](../decisions/0140-a-short-move-passes-the-gate.md)): `viewDisagreementsSql` takes the distance, ten metres where the run decides what to keep and 250 m where a curator is asked. A view left empty contradicts nothing, so a source with no picture of the Gol Stave Church leaves the other's winter photograph to be written, and takes nothing away either: a field the run reports empty where another view reports a value is kept as the place holds it too (`viewSilencesSql`), and raises no question. A contested field is written as the place already holds it (`keptAsStored`), its picture credit with it: the place keeps its value, and the run neither writes, holds nor files a change for the field, so neither source overwrites the other. A field nobody contradicts follows the claims and the gate as before. **A serial site's part counts UNESCO's view too** (#2061): its record in its whole — the name and coordinate the World Heritage list gives the component — is a view of the part's name and location while the site's membership stands and the list gives the component, beside the memberships of other ids (`otherViewsSql`, `db/sourceViews.ts`). It holds no subtitle, picture or article, so those follow the gate as before. The Archäologische Zone's Praetorium, a component of the Frontiers of the Roman Empire whose record is bound to the item of Roman Cologne as a whole, keeps the name *Köln-Praetorium* and UNESCO's point when the Archaeology run reaches it with *Colonia Claudia Ara Agrippinensium* and the city's coordinate, where before the run renamed and moved it. The UNESCO run itself is not contested by its own component view. The question which view stands is the sources card's, like any other (#2063, **Two sources** below). The rule is one SQL expression over two views (`viewDisagreementsSql`, `db/sourceViews.ts`). Two sources that know the place by one Wikidata item never contest it ([ADR-0085](../decisions/0085-one-wikidata-item-is-one-reading-whichever-source-reads-it.md), narrowing ADR-0084 decision 4): they read one item, and every Wikidata reader keeps one picture and one coordinate of it — the first picture by its Commons URL, which is UNESCO's `MIN(?img)`, and, before the run knows the place, a coordinate chosen from the set of them whatever order the rows arrive in: of the points on this planet, the first by latitude, then longitude, and of the points within a short move of it (one spot written more than once) the most finely written (`preferredPicture`, `preferredCoordinate`, `wikidataUtils.ts`, folded over every row in `publicArt/queries.ts` `parsePool`, `museum/queries.ts` `fetchEntityDetails` and the works pool) — so where their views differ one of them read the item before an edit, and the newer reading is written. **Where the item carries several coordinates, the run chooses among them for the place it writes** ([ADR-0204](../decisions/0204-a-run-chooses-among-its-items-coordinates-by-the-places-outline-and-other-views.md), `withChosenCoordinate` and `chooseItemCoordinate` in `itemCoordinate.ts`, called by `upsertExperienceRecord` under the place's lock and by its preview): it reads the item's best-rank coordinates from the local Wikidata copy beside the one it sends, and takes, among coordinates more than a short move apart (`SHORT_MOVE_METERS`), the one nearest the place's outline (inside counting as zero, an outline over a kilometre away counting for nothing), else the one nearest another source's view under another id, a view counting only within a short move of a coordinate, else the one it reported last, then the one the place shows, then the first; within a short move the one the place shows. How finely far-apart coordinates are written decides nothing: Pergamon's item holds the acropolis and, to six decimals, a whole arc-minute in the town 1.4 km off, and the site's outline picks the acropolis; Messene's outline picks its excavation at Mavromati over a point 15.6 km off. The record reports the chosen coordinate, and each kind writes the place's point there (`location` in `UpsertOutcome`, passed to `upsertSingleLocation`); a move it makes is proposed through the gate as any other (ADR-0140). An anchor and an edition's casts are never chosen among (`choosesItsCoordinate`), nor a record known by another id than an item. What nothing decides the catalogue check `item-coordinates-disagree` puts to a curator. The country comes from the same reading (`countryOfPlace`, `publicArt/countryOfPlace.ts`, read by `publicArt/queries.ts`, the pool Archaeology and Places of worship read too, and its subset twin, #1533): where the kept point's statement names the part of the place it applies to (`P518`), the country is the first of the place's own that such a part stands in, and none when no part agrees — Louise Bourgeois's *Maman*, cast in Bilbao, Ottawa, London and Tokyo with four countries tied to none of them, is named in the country of the cast it is drawn at rather than in whichever country came first. A point naming no part keeps the first country. Before either, the countries are narrowed to the ones that stand today (`standingCountries`, #757): a `P17` statement with an end time (`P582`), or one naming a state with a dissolution date (`P576`), drops out while another country stands, so the Stutthof camp reads Poland rather than Nazi Germany, the Moslavina monument Croatia rather than Yugoslavia, and Ephesus Turkey rather than whichever of its empires came first; where the statements still leave the country open, the point settles it (`settleCountriesByPoint`, `publicArt/countryByPoint.ts`, #1564), after both readers and the same for both: the GADM country that holds the point — found in its leaf division and walked up to the division under a continent, 2 ms against 3.3 s for testing a point against Italy's own polygon — names the place. Among several standing countries it is the one matching that GADM country by any label the local subset keeps for its item, folded and without diacritics (Wikidata lists Russia before Italy on the Basilica of Sant'Ambrogio in Milan; the point says Italy); when none matches, the readers' choice stays. Where no country stands it is the GADM country itself, so Mediolanum, stated only in Ancient Rome, reads Italy — written as the sovereign state (best-rank `P31` Q3624078, some two hundred in the local subset) one of whose labels is GADM's name, in the label the readers give it, so Chang'an reads "People's Republic of China" like every Chinese place, not GADM's "China", whichever batch it is read in; in GADM's spelling only when no state matches. The country is the division under a continent root, or a root that is no continent (`GADM_CONTINENTS`): Australia is filed at the root with its states under it, and is the country itself. The leaf is picked in id order, so a point on the shared edge of two leaves names one country every run. A point in no GADM country changes nothing; a territory GADM files under another country (the Faroe Islands under Norway) inherits that filing on this branch alone, where no country stands. The live query reads each best-rank `P17` statement with its end time and its state's dissolution where there are any (`?countryEnded`, `?countryDissolved`); the subset reads the end time off the statements' qualifiers and the dissolution from the claims table (`dissolvedAmong`). Art Museums read the country through their own query and are left as they were: on 2026-10-16 no admitted museum on the development catalogue named a gone state. Wikidata often holds several values at equal rank: measured on 2026-10-05 over the 2,587 places the Wikidata sources hold, 201 carried several pictures and 171 several coordinates (the Dome of the Rock three pictures, the Gol Stave Church a summer and a winter photograph, the Cave of Altamira two coordinates 752 m apart), and before the rule each reader kept whichever row SPARQL returned first. Applying it moved the stored point of 80 of those places by more than ten metres, once, through the gate like any other change; the stored picture moves only where the place holds none of its item's pictures, as the next sentence says. **A place keeps a picture its item still carries** (`keepsItsPicture`, `sourceView.ts`, ADR-0130): every Wikidata reader hands the upsert all of the item's best-ranked pictures beside the one it keeps (`itemPictures`: `picturesOf` over the subset's `P18` statements, `foldPreferred` over a live query's rows, and `GROUP_CONCAT` of `wdt:P18` in UNESCO's lookup), and where the place holds another of them the run writes it as stored, credit and all, through `keptAsStored` (`fieldsKeptAsStored`, which a dry run asks too), so it neither writes, holds nor files a picture change. Without this a place that took another of its item's pictures, under the rule's predecessor or from another source, was asked on every run to swap one valid picture for another: the Art Institute of Chicago held one of its item's two and Art Museums proposed the other from run 158 to 177, and on 2026-10-21 130 places on the development catalogue held a picture of their item that was not its first. A picture that left the item is a real change on Wikidata and is still proposed. The swaps already held close with each source's next run: it proposes nothing about the picture, so the held pointer moves to a change set without it, or is cleared. Between different data sources a contested field stands until the sources agree. The question which of two data sources' views stands is the review queue's `sources` card (§ Review Queue, **Two sources**); the run records the credit of the picture it reports beside it (`reported_image_credit`), so the card can show each source's photograph with its photographer. Until a merge (#1247) a place has one membership, whose view migration 075 filled from the place, so no field is contested. The article was the last writer's until #1975: the Statue of Liberty, which the World Heritage list knows as Liberty Island and the Wikidata kinds as the statue, linked *Liberty Island*, and the Public art and Monuments & memorials runs proposed *Statue of Liberty* on every pass. Migration 175 filled each membership's article from what its source last proposed (the newest change record naming `metadata.wikipediaUrl`), else from the place its source brought under that id, else from the place itself, so the card asks on its first read; on the development catalogue it filled 4 720 of 5 047 memberships, and the Statue of Liberty and Pisa's Piazza del Duomo (*Piazza dei Miracoli* against *Pisa Cathedral*) became questions. The card shows each article's title, with a link to read it beside the row. The picture repairs (`pictureRepair.ts`) fill a place that has no showable picture and record no view; the source's next run does.
 - **A place's countries are shown to no reader and asked of no curator** (#1579). `country_codes` and `country_names` stay stored: UNESCO's states party is matched against, and the planned points of view on disputed territories (#587) will read them. No visitor screen draws them (the Discover card, its detail panel, Map mode's expanded card, the search result's subtitle, which names the region the open world view places the result in instead, or the smallest region any world view does where the open one places it nowhere) and Discover's text filter does not match them. The world view the reader browses is what says where a place is. Both are marked `unseen` in `@tyr/shared/placeFields`, so a run writes a change to either past the gate as the `unseen` class (§ Review Queue, *A rewrite a visitor would not notice passes the gate*), and such a change is no reason to retire a curator's verification (`passesAsUnseen`, kept out of the upsert's `wroteContent`); a curator's claim still keeps it. Which state a vanished or a disputed place belongs to (Stutthof, Salamis, the Mount of Olives) is not a question a curator can settle card by card.
 - **A field one family of sources brings belongs to that family** ([ADR-0109](../decisions/0109-a-field-belongs-to-the-family-of-sources-that-brings-it.md), #1534). UNESCO's list brings its page about the site (`unescoUrl`, #1538), the official names (`name_local`), its own text (`description`) and the states party, by code and by name (`country_codes`, and `country_names`, which both families write but which name UNESCO's codes, [ADR-0111](../decisions/0111-a-shared-field-that-names-a-familys-own-field-goes-with-it.md), #1553). The Wikidata kinds bring the item, the place's own website (`website`), its fame and the OpenStreetMap tag (`FAMILY_FIELDS`, `services/sync/fieldFamilies.ts`). On a place where another family holds a membership that still lists it, a run writes that family's fields as the place holds them (`otherFamiliesFields`, `keptForFamilies`, applied after the source views in the upsert and in its preview). UNESCO's page (`unescoUrl`) is kept so by every other family's run whatever memberships stand ([ADR-0138](../decisions/0138-unescos-page-about-a-site-is-kept-by-every-other-familys-run.md), #1851). So an Archaeology run on the Acropolis neither removes nor proposes to remove UNESCO's page or text, and a UNESCO run leaves Wikidata's item. The inscription facts UNESCO's list also brings are not the place's at all (next item). A field both families bring, the Wikipedia article, follows the upsert as before.
@@ -1567,7 +1567,7 @@ with it, and only that button records the answer (#2673, `ReasonedButton`):
 | A missing World Heritage Site (`HeritageMissing.tsx`) | *Yes, removed*, *No, still listed* | none: a listing verdict, the first with its day |
 | The refusal card and the kept-out list (`RefusedCards.tsx`), a place's *Kinds* (`PlaceKinds.tsx`) | *Put back ▾*; on the review page, then *Put back: <reason>*, the refusal card's *Remember a put-back* shown once it is picked | an addition's |
 | The refusal card | *Keep out* | none: it agrees with the rule |
-| A disagreement with a curator's edit (`ReviewQueue.tsx`) | *Keep current* | none yet: each field's answer sits in a table row, one per fact |
+| A disagreement with a curator's edit (`ReviewQueue.tsx`) | *Keep current* | none yet: each field is its own question (`FieldQuestion.tsx`), answered under it |
 
 And where the curation dialog and the region's list ask it:
 
@@ -2127,8 +2127,11 @@ Common sync logic lives in shared utility files:
 ### Change provenance (issue #480, [ADR-0020](../decisions/0020-experience-lifecycle-and-run-changeset.md))
 
 Every run records what it did to each object in `experience_sync_changes`: one row per
-object created, changed, in conflict, held, missing, returned, failed, or filtered, with a
-per-field diff in `changed_fields`. Rows that came through **unchanged are counted on the log, never stored** —
+object created, changed, in conflict, held, missing, returned, failed, or filtered, naming the
+record it read (`record_id`, the run's source's record of the item, NULL for an object the run
+left no record of), with one row per field it proposed in `experience_sync_change_fields`
+(#2650, ADR-0225): the field, its value before and as proposed, the flags below and the
+**evidence**, the statement the value was read from. Rows that came through **unchanged are counted on the log, never stored** —
 a UNESCO run would otherwise write a row of noise for nearly every site around the few dozen that carry
 information. Four kinds of unchanged row are stored anyway, because each carries news the
 counters cannot: `conflict`, where `curated_fields` refused the source's edit and the two now
@@ -2137,14 +2140,25 @@ flagged `missing_since` is listed again — typically unmodified, after a transi
 which is precisely when a field-change requirement would have hidden it; and one whose own fields
 all came through while **what it holds** moved (next section).
 
-`changed_fields` holds the value the source proposed for a field **even when the run refused to
-write it**, and each entry says which of the two refusals it was: `curatedConflict` for a field a
+A field row holds the value the source proposed **even when the run refused to
+write it**, and each row says which of the two refusals it was: `curatedConflict` for a field a
 curator had claimed, `held` for one the source's gate kept out (#519). Both flags are `false`
 on a field the run applied. That is what makes a curator's later answer possible — "accept
 source" for the first, publishing for the second — and without it the proposed value exists
 nowhere. The two are never both true of one field: they are answered by different endpoints, so a
 field carrying both would raise two contradictory cards over one value, and where both apply the
 claim wins as the narrower and separately answerable reason.
+
+**A field row names where its value was read** (`evidence`, `fieldEvidence.ts`): the door the run
+read it through (`wikidata`, `unesco` or `openstreetmap`), the item or object (`Q600139`, a World
+Heritage number, `way/123`), the statement (`P625`, a `whc001` column, the outline's way) and the
+day it was read. A run that reads the Wikidata subset names the subset's dump date
+(`wikidataReadDay`), since that is the day the statement said what it says; a live read names the
+run's day. Evidence is printed on the card's fold, never filtered on, and a field no statement
+names (a run's derived count, a merged list) carries none. Field rows are read in field order;
+`changeFieldsSql` in `backend/src/db/changeFields.ts` gives them back as the list of entries the
+readers handle, and `hasChangeFieldSql` asks whether one with a flag exists, so no reader spells
+the join.
 
 **A field the import computes about its own run is not a field a person is asked about** (#571).
 Two counts are the run's own bookkeeping rather than facts about the object:
@@ -2158,10 +2172,7 @@ constant, because a rule the diff and the write disagreed about is worse than ei
 - **The diff leaves them out, on both sides.** A run that moved nothing else is `unchanged` and
   raises no card; a card a real change does raise carries only the real change. Both sides,
   because a key held out on one side only would still differ and still raise an entry of its own
-  (ADR-0039). On a card filed before that, where the keys shared one catch-all payload, both sides
-  mattered for a second reason: `publishHeldFields.ts` reads that payload's `old` as the list of
-  keys the entry speaks for, so a counter named there was wiped back to the value the proposal was
-  computed against the moment somebody published the field beside it.
+  (ADR-0039).
 - **The upsert writes them past the gate and past a `metadata` claim**, the way `last_seen_at`
   goes past both. Ignoring them in the diff alone would have been worse than the bug: the counter
   would freeze at whatever it read when the gate went up, with nothing left to report it and
@@ -2208,7 +2219,7 @@ keys and columns below fall under it:
 ### What a run did to an object's contents ([ADR-0026](../decisions/0026-a-run-records-what-a-container-holds.md))
 
 An experience is a container: it has fields of its own, and it holds **contents** of two kinds —
-points (`experience_locations`) and works (`experience_treasures`). `changed_fields` covers the
+points (`experience_locations`) and works (`experience_treasures`). The field rows cover the
 fields; `contents` covers the rest, keyed by kind:
 
 ```json
@@ -8261,7 +8272,7 @@ Every row above answers through a schema in `backend/src/api/responses/admin.ts`
 - **A source** (`ExperienceSource`) carries its gate, its fame lines, `waiting` (null where the counts failed) and whether it `caches` and `repairsPictures`.
 - **A run's status** (`SyncStatus`) is the in-memory run's figures, or `running: false` with `lastSyncAt` and `lastSyncStatus` from the source's last live closed run (`lastLiveRunSql()`) when no run is known since the server started. The admin's source row carries that run as `last_run_at` and `last_run_status`, and a history row carries its `mode` (`live` or `preview`).
 - **A run's log** (`SyncLog`) reads its counters through `COALESCE(…, 0)` in `SYNC_LOG_COLUMNS_SQL`, the one column list both log reads select. The columns are nullable, but every writer sets them and they default to 0. The detail read (`SyncLogDetail`) adds `error_details`, each entry read as its `externalId` and `error`, and `component_items`, a World Heritage run's account of its components' Wikidata items (#1269), null for every other source.
-- **What a run did** (`SyncChange`) carries its bigint `id` as a string. The stored `changed_fields` and `contents` are read out one key at a time: a field through `changedFieldOf` (`controllers/experience/reviewQueueItem.ts`), the review queue's reader, and a contents item as its `name` and `ref`.
+- **What a run did** (`SyncChange`) carries its bigint `id` as a string. Its field rows, read back as one list (`changeFieldsSql`), and its `contents` are read out one key at a time: a field through `changedFieldOf` (`controllers/experience/reviewQueueItem.ts`), the review queue's reader, and a contents item as its `name` and `ref`.
 - **A backlog released** (`PublishWaitingResult`, row `publish-waiting` above) holds each published object's `placementFailed` pair to the rule `PublishResult` is held to, `placementTogether` (`backend/src/api/placementTogether.ts`).
 
 ### Field limits
@@ -8654,9 +8665,9 @@ whether the place is published in it, and *none* against an arrival kept out wit
 **Every question is dated by the run that asked it** (ADR-0051 decision 1), through what each
 kind already carries — a pointer to that run, or the stamp the run left. Four have the pointer:
 `held` is the `completed_at` of the run that **first asked** the newest of the values its changeset
-row at the membership's `pending_change_sync_log_id` holds (`held_first_sync_log_id`, ADR-0174),
+row at the membership's `pending_change_sync_log_id` holds (`firstAskedSql(…, 'held')`, ADR-0174),
 `arrival` that of the run which first saw the row (`first_seen_sync_log_id`), `conflict` that of
-the run that first asked the **newest** changeset row's values (`conflict_first_sync_log_id`; the
+the run that first asked the **newest** changeset row's values (`firstAskedSql(…, 'curatedConflict')`; the
 `DISTINCT ON (e.id) … ORDER BY ch.id DESC` picks the row), and `refused` that of the same arrival run — whoever took the refusal — falling back to
 the membership's `updated_at` only where the row names no arrival run, or names one that never
 completed. The other three read a stamp:
@@ -8668,14 +8679,15 @@ points' and the pending works' `created_at`, so a card holding only works is dat
 **A held or conflict question keeps the date it was first asked** (ADR-0174, #2229). A source
 repeats a proposal on every run until someone answers it: My Son Sanctuary's Wikipedia article was
 proposed by every Places of worship run since 2026-10-01, and on 2026-11-01 280 of the 289 open
-held cards had been proposed with the same values before. On insert, `stamp_first_asked()` gives a
-changeset row, per proposed value, the run that first proposed it (`first_asked`, keyed `f:<field>`
-for the object's fields and `p:<kind>:<ref>:<field>` for its parts', a part by the id its source
-knows it by so that a renamed part keeps its date, under `held` and `curatedConflict`): a value the same source's previous run for the place proposed the same keeps
-that run's first run, any other value starts at this run, and a run that wrote no row for the
-place leaves the values standing. The row's `held_first_sync_log_id` and
-`conflict_first_sync_log_id` are the newest of those runs, which is when the newest question on
-the card was first asked. The order, the day headings and the run a question is filed under read
+held cards had been proposed with the same values before. On insert, each held or claimed value is
+given the run that first proposed it: a field row by `stamp_field_first_asked()`
+(`first_asked_sync_log_id`), and a part's field inside the contents by `stamp_first_asked()`
+(`firstAsked` on the entry, keyed by the part's kind and the id its source knows it by, so that a
+renamed part keeps its date). A value the same source's previous live run for the place proposed
+the same, under the same refusal, keeps that run's first run; any other value starts at this run,
+and a run that wrote no row for the place leaves the values standing. `firstAskedSql` in
+`backend/src/db/changeFields.ts` takes the newest of those runs over the field rows and the parts,
+which is when the newest question on the card was first asked. The order, the day headings and the run a question is filed under read
 it; the run filter also finds the held and conflict questions a run proposed again
 (`runFilterSql`). The card says both runs where they differ — *asked since 1 October, proposed
 again by the run of 1 November* (`askedSince`, from the card's `first_asked_at` and
@@ -9169,8 +9181,8 @@ table anywhere but its writers:
   accept-source hands the field back; both take the place's `LockedExperience`.
 - `experience_held_decisions` (`HELD_DECISION_WRITE_RULES`): `recordHeldAnswers` in
   `controllers/experience/heldDecisions.ts` alone.
-- `experience_sync_changes` (`SYNC_CHANGE_WRITE_RULES`): `recordSyncChanges` in
-  `services/sync/changeRecorder.ts` alone. A run's record of what it proposed is what happened,
+- `experience_sync_changes` and `experience_sync_change_fields` (`SYNC_CHANGE_WRITE_RULES`): `recordSyncChanges` in
+  `services/sync/changeRecorder.ts` alone, and a spec's `insertChange` (`testSupport/changes.ts`). A run's record of what it proposed is what happened,
   and nothing rewrites it.
 - `source_records` (`MEMBERSHIP_WRITE_RULES`): the curator's writes in
   `controllers/experience/membershipWriter.ts`, each requiring the place's `LockedExperience` —
@@ -9930,7 +9942,7 @@ second answer on a pinned row keeps the view the pin answered: the run's view is
 it, so a put-back of a curator's own refusal answers the run's admission and can be handed back.
 
 **Conflicts** — fields where `curated_fields` refused the source's value and the two now
-disagree. The queue reads them out of `changed_fields` (`curatedConflict: true`) on the
+disagree. The queue reads them off the field rows (`curated_conflict`) on the
 latest **non-dry** run, because a preview proposes values that were never applied and never
 will be. Accepting the source writes the proposed value **and removes the field from
 `curated_fields`**: leaving the claim in place would make the next run refuse the very value
@@ -9977,7 +9989,7 @@ It follows that keeping the edit needs no call and leaves the item in place: ref
 the current state, and the run will go on proposing until someone accepts.
 
 Answering that question needs a translation, because the two vocabularies differ:
-`changed_fields` says `imageUrl` where `curated_fields` holds `image_url`.
+a field row says `imageUrl` where `curated_fields` holds `image_url`.
 `CURATED_KEY_BY_FIELD` in `changeSet.ts` — the map the upsert itself honours — is passed in
 as a parameter rather than restated. A `curated_fields` entry is **not** always a column
 name: **a claim on metadata is always per key** and named for it — `editExperience` claims
@@ -9991,7 +10003,7 @@ them.
 Between the map and that fallback sits a third arm, `CLAIM_KEY_BY_FAMILY`, for the per-part
 entries of a column claimed **whole**. `nameLocal.ko` is the case: the languages are the source's,
 so no map could name them, and the only claim they can fall under is `name_local` — the upsert's
-guard is `curated_fields ? 'name_local'` and keeps or replaces the map entire. Without it a run
+guard is `claimedSql(..., 'name_local')` and keeps or replaces the map entire. Without it a run
 would report the source's local name as applied while the upsert kept the curator's, and
 publishing would write over the claimed column. `metadata` is deliberately **not** a family, since
 its claims are per key. All three arms are `claimKeyFor` in TypeScript and the same expression in
@@ -10005,7 +10017,7 @@ things (`claimKeySql` in `reviewQueuePredicates.ts`, read by `reviewQueueConflic
 inside a catch-all diff. Before #488 there was no diff a per-key claim could match against — the
 claimed key and whatever else changed were one `metadata` diff, which `CURATED_KEY_BY_FIELD`
 protects only as a whole-column claim — so a run that correctly kept the curator's value (the
-per-key guard above) still filed `changed_fields: metadata, curatedConflict: false`: a write
+per-key guard above) still filed a `metadata` field with `curatedConflict: false`: a write
 that never happened, reported as one that did, with no conflict for a queue card to raise. (The gate
 has the same shape one layer out, and #519 is that story: a write the hold refused, filed as one the
 run made. Both are fixed the same way — the field says which refusal kept it out.)
@@ -10037,7 +10049,7 @@ claim that protected it: accepting `metadata.website` releases that claim and no
 it records a refusal of it, and publishing skips it under a claim made after the run. The upsert
 keeps the stored object whole only for the gate's hold; a claim re-applies its own key. For every
 metadata key, the claim key the queue reads, the claim the upsert honours and the key
-`computeChangeSet` files — the very `changed_fields` and `curatedConflicts` the queue reads — are
+`computeChangeSet` files — the very field rows and `curatedConflicts` the queue reads — are
 one string.
 
 Accepting releases the claim and writes the value the answered run proposed, at once and for
@@ -10207,7 +10219,7 @@ see" (above), and reported by the run as `change_type = 'held'` with each kept-o
 the proposal itself is read straight from that run's changeset row.
 
 Two halves to the card since [ADR-0037](../decisions/0037-a-part-field-readers-see-is-held-like-the-objects.md):
-`proposed`, the object's own held fields off `changed_fields`, and `proposed_parts`, the held fields
+`proposed`, the object's own held fields off its field rows, and `proposed_parts`, the held fields
 of its parts off the contents record — a place renamed, a work re-attributed — each part carrying
 the record's name and reference, the held fields alone, and the stored row behind the record — its
 name as it stands now (`storedName`), which heads the group and seeds the dialog, since the record's is
@@ -10259,11 +10271,8 @@ question, not this one.
 predicate `heldDecisions.ts` owns — `heldFieldAnsweredSql` for the object's own field,
 `heldPartAnsweredSql` for a part's — and so do `heldWaitingSql` and the panel's count, because
 separate spellings of that rule would be how they came to disagree. `picture-with-nobody-credited` composes the same module and asks it a **narrower**
-question, `heldFieldRefusedSql` / `heldPartRefusedSql`: the one reader for which publishing is not
-settling: on a card filed before ADR-0039, publishing the object's source-data row while its
-picture is still open withholds the run's credit on purpose and the next click writes it
-(`data-assertions.md` says why; since ADR-0039 the credit is its own row and moves with its
-picture, so the sequence needs an older card). Sharing
+question, `heldFieldRefusedSql` / `heldPartRefusedSql`: a credit is published with its picture,
+so only a refused one leaves a credit waiting (`data-assertions.md` says why). Sharing
 the module is what lets that difference be stated once and deliberately rather than arrived at. The answer is matched **by value**, and
 the comparison stays in SQL where jsonb equality lives: a source that comes back with something
 different is asking a new question and the row returns, while one repeating itself is not heard
@@ -10283,7 +10292,7 @@ why it has to exist as a separate writer — see § Publishing below.
 
 An empty proposal is excluded by the `WHERE` above rather than by the `WHERE q.proposed IS NOT NULL`
 that follows the grouping. `CROSS JOIN LATERAL` with a per-field predicate drops those fields before
-`GROUP BY` runs, so a changeset whose every field was claimed — or whose `changed_fields` is `[]` to
+`GROUP BY` runs, so a changeset whose every field was claimed — or that has no field rows to
 begin with — forms no group and never reaches `jsonb_agg`. The trailing guard is a floor kept for the
 shapes that would need it (a `LEFT JOIN LATERAL`, or the field predicate moved into a `FILTER`, either
 of which keeps the group and hands `jsonb_agg` an empty set). In the `conflict` kind the same guard is
@@ -10518,6 +10527,29 @@ part-way is `AnswerStopped`, carrying what landed, and the line says which rows 
 answered. The batch invalidation (`invalidateAfterBatchPublication`) follows, the queue's key
 included.
 
+**An object's own held or claimed field is asked as a question** (#2650, `FieldQuestion.tsx`). The
+held card and the conflict card ask each of the place's own fields apart, in four lines with nothing
+between them: one line saying who proposes what (`claimLine` in `fieldQuestionWords.ts`: *Wikidata
+proposes moving it about 12 km east, to near Salone.*), the question (*Should Aqua Virgo's location
+change?*) with an ⓘ saying what keeping does (`KEEP_SETTLES` in `selection/answerWords.ts`: *Keep
+current settles it until the source proposes something else.*), the two labelled answers right
+under it, current first on every change card (*Keep current*, *Use proposed*, the buttons that
+record, #2673), then the fold *What we read about it, and where* (`ReadFold`, shared with the
+closure and admission cards): the field Current and Proposed, as the fact table draws them
+(`FactSideValue`) under the field's name in sentence case (*Location*, *Picture*), the statement it was read from, linked (`evidenceLink`: the Wikidata item at
+its property, the World Heritage list page, the OpenStreetMap object), and *Read on 30 November
+2026.* under it, with the run that first asked where a later run asks again. The proposer is the
+door the field row's evidence names, and *The source* where none does. A moved point is named by
+where it would go: the nearest offered place of the catalogue within 500 m of the proposed point,
+the place itself and its parts left out, else the smallest region holding it in the first public
+world view by id, read with the crossing regions in one query (`placesNear` in `reviewQueueRegionCrossings.ts`, `proposedNear` on
+the field) and never from an outside service; with neither, the line says the distance and the
+direction alone. *Keep all current* and *Use all proposed* stay on a card that asks more than one
+field, and a card with one field has only that field's two answers. The held card's own fields
+carry no label beside them, so it starts with the claim as the conflict card does, and its note
+under the answers is one line: *Readers keep what they see until you publish.* A part's fields (a point, a work) are still the fact table below, with an answer
+per row.
+
 **A proposal is a table of facts** (#570). `factRows.ts` turns what the queue carries — `metadata`
 with an object on each side, `location`, `description` — into rows: one per fact that
 moved, each with its meaning from `fieldMeaning.tsx`, its kind (*new*, *changed*, *removed*)
@@ -10530,15 +10562,14 @@ knows (#1792), so a held proposal of one is withdrawn by the source's next run. 
 Current · Proposed · answer* on both cards (#2222, `CHANGE_COLUMNS` in `selection/answerWords.ts`):
 "Current" rather than "yours", since the value that stands may be another curator's, and the
 trail under it says whose. Each answer names its column — *Keep current* and *Use proposed* on a
-row, *Keep all current* and *Use all proposed* for a card of proposed values alone — and the line
-under a conflict card's answers says what each does to that card's fields, a point moving on the
-map or a text changing (`changeAnswersLine`), and `ProposalSummary` counts the rows by kind above the table, so a
+row, *Keep all current* and *Use all proposed* for a card of proposed values alone, with two
+fields or more — and `ProposalSummary` counts the rows by kind above the table, so a
 curator reads which question the card asks before a single row: on this catalogue 1272 held
 cards propose only facts arriving — the criteria, which no reader surface shows yet, and a
 picture credit, which readers will see under the picture. The line "nothing readers see
 changes" is said from the facts rather than from the kind of change: only where every row
 arrives *and* each arriving fact is marked `unseen` (`@tyr/shared/placeFields`, the mark the
-gate passes an unseen rewrite by, measured against what the reader surfaces read), since a picture or a description arriving is a fact appearing that readers see. A picture row draws the picture (#801): `imageUrl` on the object and `image_url` on a work render through `PictureFact.tsx` — the picture at the size the dialogs preview at (`PictureWithCredit`), `ImageCreditLine` under it, and the file's name as the link to the address — where the row used to print two Commons URLs, one per column, on each of the 86 cards run 93 filed about a public-art row's picture. Each side is credited to *its* photographer: `render(value, context, side)` reads the proposed `metadata.imageCredit` row's `old` for the column readers see and its `new` for the proposed one, a credit inside a whole `metadata` row on a card filed before ADR-0039 the same way — and, where no credit row was filed, `context.imageCredit` (the object's stored credit, which both cards put on the context) for the column readers see and *nobody* for the proposed picture. The absence of a row is not evidence that the credit is unchanged: for a claimed picture the run resends the stored credit rather than resolving the source's (`creditToWrite`), and for a work whose picture is in conflict it files no credit at all (`creditChange`), so a conflict card never carries one, and the only credit it knows is the current picture's — borrowed for the proposal, it would name a photographer for a photograph that is not theirs. A `FactRow` carries the `ChangeContext` it was built in for exactly this: `partGroups` builds a part's rows in the part's own context — its fields, its picture's credit — so a work's picture is never credited to the museum's photographer, and `FactTable` takes no context of its own. The shape is the one the tools built for this decision converge on:
+gate passes an unseen rewrite by, measured against what the reader surfaces read), since a picture or a description arriving is a fact appearing that readers see. A picture row draws the picture (#801): `imageUrl` on the object and `image_url` on a work render through `PictureFact.tsx` — the picture at the size the dialogs preview at (`PictureWithCredit`), `ImageCreditLine` under it, and the file's name as the link to the address — where the row used to print two Commons URLs, one per column, on each of the 86 cards run 93 filed about a public-art row's picture. Each side is credited to *its* photographer: `render(value, context, side)` reads the proposed `metadata.imageCredit` row's `old` for the column readers see and its `new` for the proposed one — and, where no credit row was filed, `context.imageCredit` (the object's stored credit, which both cards put on the context) for the column readers see and *nobody* for the proposed picture. The absence of a row is not evidence that the credit is unchanged: for a claimed picture the run resends the stored credit rather than resolving the source's (`creditToWrite`), and for a work whose picture is in conflict it files no credit at all (`creditChange`), so a conflict card never carries one, and the only credit it knows is the current picture's — borrowed for the proposal, it would name a photographer for a photograph that is not theirs. A `FactRow` carries the `ChangeContext` it was built in for exactly this: `partGroups` builds a part's rows in the part's own context — its fields, its picture's credit — so a work's picture is never credited to the museum's photographer, and `FactTable` takes no context of its own. The shape is the one the tools built for this decision converge on:
 Wikidata's Mismatch Finder lays a disagreement with an external database out as *property ·
 Wikidata value · external value · review status*, one row per property; OSMCha colours a
 changeset added / modified / deleted before a reviewer opens a feature; Wikimedia's visual diffs
@@ -10556,21 +10587,18 @@ What the table decides, rather than merely draws:
   A field with named parts becomes one row per part that moved (`changedKeys` in
   `objectDiff.ts`; the keys that agree are not rows), and the rule is the *shape* rather than the
   field's name: `nameLocal` is a language map with the same defect and gets the same rows, each
-  named as its language. **The splitting reads older records only.** A run files a fact per
-  metadata key (ADR-0039) and a fact per language (#728), each arriving as one row that names
-  itself — `meaningOf` sends `nameLocal.<lang>` to the same vocabulary entry `keyMeaningOf`
-  produces, so a row reads identically whichever way it arrived. The rows **a split makes** stay
-  contiguous and share the field's answer — the answer cell spans them, and a conflict card's
-  does so because `accept-source` takes a field and never a key
-  inside one. Nothing a run files today splits, so nothing it files spans: a per-key and a
-  per-language row each carry their own field and get their own cell.
+  named as its language. A run files a fact per metadata key (ADR-0039) and a fact per language
+  (#728), each arriving as one row that names itself — `meaningOf` sends `nameLocal.<lang>` to
+  the vocabulary entry `keyMeaningOf` produces. What still splits is a key whose value is an
+  object the vocabulary has no rendering for, since a source can name any key. The rows **a split
+  makes** stay contiguous and share the field's answer — the answer cell spans them, and a
+  conflict card's does so because `accept-source` takes a field and never a key inside one. A
+  per-key and a per-language row each carry their own field and get their own cell.
   A value the vocabulary can say whole stays one row — the rule is a `render` on
   the meaning, not a list of field names — so a coordinate is a place and not two numbers, and
   a picture credit claimed per key is the photographer and the terms rather than `author` and
-  `license` rows carrying a definition written for neither. `tags` is never a row
-  (`NOT_A_QUESTION`): nothing on the site reads them, newer runs
-  do not file them, and publishing a card an older run filed still writes them — harmless for
-  the same reason they are not shown.
+  `license` rows carrying a definition written for neither. No run files `tags`: nothing on
+  the site reads them (`changeSet.ts`).
 - **A type is explained in its kind's vocabulary.** The row is *type*, never *category* — that
   word is the chip beside the object's name, the kind — and `meaningOf('type', value)` reads
   the proposed value (or the stored one, where nothing is proposed) to say which closed
@@ -10611,9 +10639,9 @@ What the table decides, rather than merely draws:
 - **The sentence is one line and about this change.** Never the kind, which the row already
   says. A fact whose change is an event in the world — the danger listing, a coordinate, the
   countries, a Wikidata item replaced by another, the UNESCO region, the inscription year — is
-  marked `event` and its sentence arrowed (`'replaced'` marks one only where a value stood before,
+  marked `event` and its sentence set in the body's colour rather than the secondary one (`'replaced'` marks one only where a value stood before,
   `FactRow.event`, so an item arriving on a place that held none is no event, ADR-0129): "Listed since 2003 — readers see no badge today; publishing adds it",
-  "Moved 27.9 km east — from Savanes into Zanzan (Administrative); check the pin", "Inscription
+  "27.9 km east of the current point. It leaves Savanes for Zanzan in Administrative. Check the pin.", "Inscription
   years do not change — check the source page". A coordinate's sentence names a crossing only where
   the move places the place in other regions of one of the catalogue's hierarchies (#2203): the queue
   places both points of every move on the page — the held and conflicted
@@ -10682,8 +10710,8 @@ only where no point moved, since a body naming nothing refuses a moved point too
 table neither lists nor counts; where one did, the rows' ids, which needs the whole list on the card — a
 capped list with a moved point gets no such link and is answered row by row. A point that replaces a stored pin is
 not in this table: it is a change to what readers see, so `movedPointGroups.ts` makes it a group of
-the `changes` table, headed by the place, with one `coordinates` row (`MoveFact`, the distance and
-the map) answered by the point's id — except the point the object's own held coordinate takes
+the `changes` table, headed by the place, with one `coordinates` row (the distance, then `MoveFact`'s link to
+both points on the map) answered by the point's id — except the point the object's own held coordinate takes
 along (`coordinates_move_point_id`), which that row already asks about — and a no to that row turns
 the point down with it (`pointMovedToProposed`, `declineHeldController.ts`), as a yes publishes it.
 Either no keeps the stored pin where readers see it (ADR-0083). A part's name in the
@@ -10716,19 +10744,17 @@ What the card does that is not a free choice:
   arrival's reads *Keep*, the answer to its question, #2185). It is the card's only publish: a "change only"
   button and a card-level no to the contents went with #524, since every row now answers on its
   own. A card of proposed values alone, with no arrived point or work and no moved point, gains
-  *Keep all current* beside it (#2222), which refuses every held field, the parts' included, as one
+  *Keep all current* before it (#2222), and has neither where it holds one field, which refuses every held field, the parts' included, as one
   answer. Each fact on the held table carries its own answer in its own column (#722) —
-  **Use proposed** and **Keep current**, the conflict card's words (#2222); a moved point's row
+  **Keep current** and **Use proposed**, the conflict card's words in its order (#2222, #2650); a moved point's row
   answers in the same words, and an arrived work or point keeps **publish this** and **not this**.
   A key inside the source's data is a fact and carries its own pair of buttons (ADR-0039), and so
   is one language of the local names (#728) — a curator who wants Getbol's corrected Korean name
-  no longer has to take the English one with it. **Nothing a run files today spans**: the column
-  spans only on a card filed before those two, whose keys or languages share one field, kept alive
-  because a changeset is never rewritten. It says how
-  many it answers there, which is the only thing on screen that says so. `HeldAnswer` builds the selection from the row's subject: the object's group names the
+  no longer has to take the English one with it. The column spans only where one field makes
+  several rows, an object value split into its keys, and says there how many it answers. `HeldAnswer` builds the selection from the row's subject: the object's group names the
   field, a part's carries the pair the record identifies it by. Neither button is a primary — the
-  card's premise is that readers keep what they can see until somebody says otherwise. What the
-  two answers differ in is folded under *How answers work*: read once, and five lines under every
+  card's premise is that readers keep what they can see until somebody says otherwise. What a
+  part's two answers differ in is folded under *How answers work* beside the parts' table: read once, and five lines under every
   table were most of what a curator scrolled past.
 - **`expectedSyncLogId` is sent for a `held` card only.** An arrival's `sync_log_id` is the run that
   first saw it, not a pointer — a `pending` row holds no proposal — so sending it would be compared
@@ -10813,7 +10839,7 @@ on the place: two statements in the one transaction.
 
 It is two modules. `publishController.ts` is the transaction shell — the lock, the staleness check,
 the contents, the released withdrawal, the placement, the audit line. `publishHeldFields.ts` is the
-other half: given the `changed_fields` a gated run recorded rather than wrote, which columns does
+other half: given the field rows a gated run recorded rather than wrote, which columns does
 publishing assign and which does it leave alone. That half depends on nothing in the shell (no
 lock, no refusal, no pool), and the shapes that make it awkward are all per-column — two jsonb
 columns, one geometry built from a pair, and `metadata`, which no single changeset entry describes.
@@ -10885,24 +10911,35 @@ arrives. A selection that reaches no open row answers 409 rather than reporting 
 coordinate turns its moved point down with it (ADR-0083) — and claims
 nothing, which is the whole difference from the one lever a curator had before (edit the field,
 which claims it, then publish, which skips it). Both record what they answered in
-`experience_held_decisions`, keyed on the experience, the part the record names and the field, and
-storing **the value**. A serial site's part is keyed by its record in the site instead
-(`record_id`, ADR-0213 decision 4, migration 254): the answer stores the record the entry's
-reference resolves to, one whose part or view carries the entry's name first since a component
-crossing a border is listed once per country under one number (`itemRecordSql`), and an entry is
-matched by its record where the answer and the entry both resolve to one. A line the list
-renumbers or renames keeps its answer. The changeset still names the part, never by id (ADR-0026
-decision 4), so two records under one reference and one name resolve to one record and are one
-question. An entry no record answers, a museum's work and a cast are matched by their name as
-before. A merge moves an answer keyed by the folded site's record to the survivor's record of the
+`experience_held_decisions`, keyed on the experience, the record, work or point the answer is
+about, and the field, and storing **the value** (#2650). The place's own field names none of
+them. A serial site's part is keyed by its record in the site (`record_id`, ADR-0213
+decision 4): the answer stores the record the entry's reference resolves to, one whose part or view
+carries the entry's name first since a component crossing a border is listed once per country under
+one number (`itemRecordSql`). A museum's work is keyed by the work (`treasure_id`, the
+`treasures.external_id` the entry's reference names). Any other place's point is keyed by the point
+(`location_id`), the one the card opens and publishing writes (`recordedLocationSql`): Maman's casts
+in Bilbao, Tokyo and London share the place's item Q180887 as their reference, and the name the
+run saw is what tells them apart, so a no to "Ottawa" proposed for the unnamed cast settles that
+cast alone. A line the list renumbers or renames keeps
+its answer. The changeset still names the part, never by id (ADR-0026 decision 4), so two records
+under one reference and one name resolve to one record and are one question. An entry that
+resolves to none of them is not asked: the readers count it as answered and refused, and recording an
+answer skips it, since there is nothing on the catalogue it could be about. A merge moves an answer keyed by the folded site's record to the survivor's record of the
 same part where the survivor records it too, since that record stays on the folded site and the
 proposals moved with the answer are read against the survivor's (`moveHeldDecisions`); the undo
 keys it back. On the
 development catalogue (2026-11-16) the 35 answers about parts, on 20 sites, each resolve to one
-record, and the 19 held part fields waiting on 11 sites each name one. A type within the kind is the membership's (ADR-0084), so its answer also
-records the source of the run it answers (`source_id`) and answers only that source's runs; every
-other answer has no source and answers every run of the place ([ADR-0125](../decisions/0125-a-type-answer-is-the-kinds.md), #1720),
-so every reader names the run whose proposal it reads. With that, the queue, `heldWaitingSql`, the admin panel's count and the catalogue
+record, and the 19 held part fields waiting on 11 sites each name one. An answer about a fact of
+the place or a work is about the value, whichever kind's run proposed it (#1599): a museum in Art
+Museums and Archaeology whose two runs both propose AD 120 as its Apollo's year is asked once, and
+one answer closes both proposals. The type within a kind is the membership's, so its answer also
+records the source of the run it answers (`source_id`, set on the type alone, which a CHECK holds
+to `KIND_FIELDS`) and answers only that source's runs
+([ADR-0125](../decisions/0125-a-type-answer-is-the-kinds.md), #1720): the Manneken Pis's type is
+answered once as Public art and once as Monuments & memorials (`answersThisRunSql`, so every reader
+names the run whose proposal it reads). A conflict's refusal (`experience_conflict_decisions`) stays keyed by
+the place and the field: it is a curator's claim held against every source. With that, the queue, `heldWaitingSql`, the admin panel's count and the catalogue
 assertions all compose `heldDecisions.ts`'s fragments rather than spelling the comparison again, so
 a source that comes back with a *different* value asks again while one that repeats itself does not.
 They ask the same question with one deliberate exception, stated where a new reader would look for
@@ -10974,12 +11011,7 @@ credit of the stored picture** — for the shapes the pairing does not reach. Th
 picture and the run's own credit entry drops the key, so the stored one goes: no credit beats the
 last photographer's name under a photograph they did not take. A run that says *nothing* about the
 credit is the opposite case and the pin stays out of it — silence is the run asserting the stored
-credit, and reading it as an offer of none would delete one the source still stands behind. Or a card **filed before ADR-0039**,
-whose credit rides inside a `metadata` catch-all with no name of its own and can therefore still
-be refused while the picture lands — the row is then published with nobody credited and
-`picture-with-nobody-credited` reports it. Those cards keep standing until a run re-proposes,
-because a changeset is what happened and is never rewritten, so `creditProposal` reads the named
-entry first and falls back to the catch-all's key. Or
+credit, and reading it as an offer of none would delete one the source still stands behind. Or
 the run offers a *different* picture and this call is not writing it, so the row keeps what it
 shows and the stored credit with it. Everywhere else the pin is null and the credit's own entry
 decides, which is not a corner but the
@@ -11079,7 +11111,7 @@ proposed for ever and applied never.
   `claimedMetadataKeys` list the upsert re-applies.
 - **`name_local`**, reported **one language at a time** (#728) — `nameLocal.<lang>` for every
   language that differs. Neither extra rule applies: a language map holds no fact belonging to
-  another column, and no per-language claim can exist, because `curated_fields ? 'name_local'` is
+  another column, and no per-language claim can exist, because `claimedSql(..., 'name_local')` is
   the upsert's whole guard and no editor writes the column. `claimKeyFor` is what sends every
   language to that one claim, so a claimed map is skipped whole rather than written over.
 
@@ -11087,14 +11119,6 @@ The point of merging rather than assigning is that it is what makes a per-row an
 on these two columns. Getbol, Korean Tidal Flats (Phase II) is the case: run 68 proposes six local
 names, all six dropping "(Phase II)". Assigned, publishing the corrected Korean name would write
 the run's whole map and carry the English one with it — a fact the curator never answered.
-
-A card **filed before** the writer changed carries the older shape instead: a `metadata` catch-all
-whose `new` is the source's object minus the keys reported individually, or a `nameLocal` entry
-holding the whole map. Publishing reconstructs both from the same branch — keys the entry's `old`
-does not mention were not its business and are kept, everything it does speak for is replaced
-wholesale, which for a whole-map `nameLocal` entry comes to replacing the column outright. The path
-stays because a changeset is what happened and is never rewritten (ADR-0039 decision 4) — those
-cards stand until a run re-proposes.
 
 **A claim is skipped, not refused.** Publishing answers "may readers see this"; a
 `curated_fields` claim answers "whose text is it". Both can be open at once, so a claimed field is

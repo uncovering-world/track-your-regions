@@ -654,13 +654,9 @@ The World Heritage rows carry a Commons picture *with* its credit now, written b
 the repair rather than proposed, so on the dev database the count fell to the 330
 Commons pictures that really lack one (2026-09-02). What `credit_waiting` still
 tells apart is a credit a run fetched and the gate is holding — publishing that
-change names them — from one nobody has fetched. The arm reads **both
-record shapes**, because both are live: since ADR-0039 the credit is an entry of
-its own (`metadata.imageCredit`, whose value is the credit), and a card filed
-before it carries the credit as a key inside the `metadata` catch-all's payload.
-Asking only the older shape would answer "go and fetch one" for every card a run
-files from here — measured mid-transition on the development catalogue, 1315 of
-the 1514 it reports. On the works nothing had fetched one when the check landed
+change names them — from one nobody has fetched. The arm reads the credit's own
+entry (`metadata.imageCredit`, whose value is the credit, ADR-0039), and only
+where it carries one: a run that removes a credit files the same name with no value. On the works nothing had fetched one when the check landed
 (1321 of 1321): `treasureWriter` writes a work's credit straight into its row, a
 museum run is what writes these, and the runs since have brought that to 77
 (2026-09-02). The one case where a work's credit
@@ -676,22 +672,29 @@ Both arms ask for a held credit the curator has not **refused** since #722. A
 refused credit is not waiting on anybody: the curator has said no to that value,
 the queue has dropped the row, and nothing will come round to write it — so the
 line has to stop saying "publish what is waiting" and let the row be reported as
-the credit-less picture it is. The one that reaches a reader arrives this way,
-and **only on a card filed before ADR-0039**: refuse an object's source data and
-then publish its held picture, and `picture-with-nobody-credited` is what names
-it. On anything a run files from here the combination is unreachable — where the
-run holds both, `partnerOf` refuses the picture along with the credit; where it
-holds the credit alone there is no picture row to publish.
+the credit-less picture it is. A refused credit never puts a picture before a
+reader without one: the credit is its own entry, and where the run holds both,
+`partnerOf` refuses the picture along with the credit; where it holds the credit
+alone there is no picture row to publish.
 
-Refused and not merely *answered*, because a published credit is not always a
-credit that landed. On a
-card **filed before ADR-0039** whose picture is still open and offers a different
-file, publishing the source-data row deliberately withholds the run's credit — the stored one names a
-photograph nobody will see, and the run's may not be written under a picture the
-row does not yet show — and publishing the picture afterwards finishes what that
-call had to leave (`publishHeldFields.ts`, `creditPin`). So the credit really is
-still waiting, and treating "answered" as settled would send an admin to go and
-find a photographer the queue is one click from naming.
+Since #2650 the object arm reads the change's field rows (`changeFieldEntriesSql`), and the work
+arm a refusal keyed by the work (`treasure_id`). A refused credit stays refused whichever kind's
+run holds it again, since an answer about a fact of the place or a work is about the value. A part entry naming no record, work or point is read as
+refused: nothing on the catalogue could take its credit.
+
+**A held proposal about a part that names no record, work or point** (`held-part-with-nothing-to-answer`,
+`catalogueAssertions.ts`, #2650). A held field of a part is answered by what it is about: a serial
+site's point by its record in the site, a museum's work by the work, any other place's point by
+the point (`partGoneSql`, `heldDecisions.ts`). An entry that resolves to none of them is not asked, since an answer
+could be about nothing, and the queue counts it settled. The check lists each such entry still
+waiting at a membership's pointer, with the place, the run, the part's reference and name as the
+run sent them and the fields it holds, so the proposal does not drop out of sight. An invariant: a
+row is a part the list renumbered or the source withdrew since the run, two casts under one
+reference the run named alike, or a writer that filed a part under the wrong kind.
+
+Refused and not merely *answered*: a credit is published together with its
+picture (`partnerOf`), so a published credit has landed and its row leaves the
+check by itself, and only a refusal is left to say.
 
 ### What travellers expect
 
