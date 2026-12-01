@@ -58,16 +58,14 @@ export function recordsOf(views: readonly SourceView[]): SourceView[][] {
   return [...records.values()];
 }
 
-/** Every source the card's views come from, once each, in the order the server sent them. */
-export function sourcesOf(fields: readonly SourceViewField[]): { kinds: KindOfCard[]; sources: string[] } {
-  // One chip per membership's kind and type: two sources of one kind with one type are one chip.
+/** Every kind and type the card's views come from, once each, in the order the server sent them: the head's kinds line. */
+export function kindsOf(fields: readonly SourceViewField[]): KindOfCard[] {
+  // One entry per membership's kind and type: two sources of one kind with one type are one.
   const kinds = new Map<string, KindOfCard>();
-  const sources = new Set<string>();
   for (const field of fields) {
     for (const view of field.views) {
       kinds.set(`${view.kind_name}:${view.kind_type}`, { kind_id: view.kind_id, kind_name: view.kind_name, kind_type: view.kind_type });
-      sources.add(view.source_name);
     }
   }
-  return { kinds: [...kinds.values()], sources: [...sources] };
+  return [...kinds.values()];
 }

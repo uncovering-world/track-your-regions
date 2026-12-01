@@ -1,8 +1,8 @@
 /**
  * The card for two data sources that describe one place differently (#1246),
- * on Rila Monastery: UNESCO calls it "Rila Monastery", Wikidata "Monastery of
- * Saint John of Rila", each with its own photograph; the points stand 8 m apart
- * and only Wikidata has a subtitle, so neither is asked.
+ * as a table (#2703), on Rila Monastery: UNESCO calls it "Rila Monastery",
+ * Wikidata "Monastery of Saint John of Rila", each with its own photograph; the
+ * points stand 8 m apart and only Wikidata has a subtitle, so neither is asked.
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -131,26 +131,29 @@ describe('a place two sources describe differently', () => {
     mockedSuggest.mockResolvedValue({ configured: false, suggestions: [] });
   });
 
-  it("shows each source's view side by side, readers' one chosen, and says what it does not ask", () => {
+  const radio = (name: string | RegExp) => screen.getByRole('radio', { name });
+
+  it("shows a column per source's record, readers' value tinted and chosen, and names what it does not ask (#2703)", () => {
     renderCard();
 
-    expect(screen.getByRole('button', { name: /Monastery of Saint John of Rila/ }).getAttribute('aria-pressed')).toBe('false');
-    expect(screen.getAllByRole('button', { name: /Readers see this · keeping it/ })).toHaveLength(2);
-    expect(screen.getByText('Not asked: subtitle (only one source has it), where it is (the points are 8 m apart).')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Keep what readers see' })).toBeTruthy();
+    expect(screen.getAllByRole('columnheader').map(head => head.textContent))
+      .toEqual(['Field', 'UNESCO 216World Heritage Sites', 'Wikidata Q207945Places of worship']);
+    expect(radio('Name: UNESCO World Heritage Sites')).toBeChecked();
+    expect(radio('Name: Places of worship')).not.toBeChecked();
+    expect(screen.getAllByText('readers see this')).toHaveLength(2);
+    expect(screen.getByText('Location: 8 m apart, not asked. Only one source has: subtitle.')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Keep what readers see' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Save my choices' })).toBeDisabled();
   });
 
   it("links each column's record: the item a Wikidata kind reads and the site's page (#2158)", () => {
     renderCard();
 
-    // Each row's columns name their records: the name row and the picture row.
-    const items = screen.getAllByRole('link', { name: 'Q207945' });
-    expect(items).toHaveLength(2);
-    expect(items[0]).toHaveAttribute('href', 'https://www.wikidata.org/wiki/Q207945');
-    expect(screen.getAllByRole('link', { name: '216' })[0]).toHaveAttribute('href', 'https://whc.unesco.org/en/list/216');
+    expect(screen.getByRole('link', { name: 'Wikidata Q207945' })).toHaveAttribute('href', 'https://www.wikidata.org/wiki/Q207945');
+    expect(screen.getByRole('link', { name: 'UNESCO 216' })).toHaveAttribute('href', 'https://whc.unesco.org/en/list/216');
   });
 
-  it('folds two kinds that give one value into one column, naming the item once and choosing both (#2212)', async () => {
+  it('heads one column by both kinds that read one item, and a pick of either value picks it (#2212)', async () => {
     // The Golden Gate in Vladimir on dev, 2026-11-01: the World Heritage list's
     // component calls it "The Golden Gate"; Monuments & memorials and Public art
     // read one item, Q775020, and both say "Golden Gate".
@@ -170,19 +173,17 @@ describe('a place two sources describe differently', () => {
     mockedChoose.mockResolvedValue({ changed: [] });
     renderCard(vi.fn(), golden);
 
-    // Two columns, not three: the two kinds that give "Golden Gate" head one, the item named once.
-    expect(screen.getAllByRole('button', { name: /Golden Gate/ })).toHaveLength(2);
-    expect(screen.getByText('MONUMENTS & MEMORIALS')).toBeInTheDocument();
-    expect(screen.getByText('PUBLIC ART')).toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: 'Q775020' })).toHaveLength(1);
-    // The folded column holds the view readers see, so it starts chosen.
-    expect(screen.getByRole('button', { name: /^Golden Gate/ })).toHaveAttribute('aria-pressed', 'true');
+    // Two columns, not three: the two kinds that read Q775020 head one, the item named once.
+    expect(screen.getAllByRole('radio')).toHaveLength(2);
+    expect(screen.getByText('Monuments & memorials, Public art')).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Wikidata Q775020' })).toHaveLength(1);
+    expect(radio('Name: Monuments & memorials and Public art')).toBeChecked();
 
     fireEvent.click(screen.getByRole('button', { name: 'Keep what readers see' }));
     await waitFor(() => expect(mockedChoose).toHaveBeenCalledWith(11713, [{ field: 'name', membershipId: 502 }]));
   });
 
-  it('folds two records that link one article, and keeps the other apart (#2212)', () => {
+  it('asks one value once, in one group of radios a fact holds, and keeps the other apart (#2212, #2703)', () => {
     // The Piazza del Duomo in Pisa: the World Heritage record and Squares &
     // streets' item link the Piazza dei Miracoli, Places of worship's the cathedral.
     const view = (over: object) => ({ value: null, image_url: null, image_credit: null, latitude: null, longitude: null, shown: false, ...over });
@@ -201,42 +202,41 @@ describe('a place two sources describe differently', () => {
     } as unknown as ReviewQueueItem;
     renderCard(vi.fn(), pisa);
 
-    expect(screen.getAllByRole('button', { name: /Piazza dei Miracoli|Pisa Cathedral/ })).toHaveLength(2);
-    // One link to read each article, not one per source.
-    expect(screen.getAllByRole('link', { name: /^read / })).toHaveLength(2);
-    // The Miracoli column names both records it comes from.
-    expect(screen.getByRole('link', { name: '395' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Q750245' })).toBeInTheDocument();
+    expect(screen.getAllByRole('columnheader')).toHaveLength(4);
+    // Two values, two radios, one native group: the arrow keys move between them.
+    const radios = screen.getAllByRole('radio');
+    expect(radios).toHaveLength(2);
+    expect(new Set(radios.map(one => one.getAttribute('name'))).size).toBe(1);
+    const miracoliRadio = radio('Wikipedia article: UNESCO World Heritage Sites and Squares & streets');
+    expect(miracoliRadio).toBeChecked();
+    // The record that holds the same value points to the one asked, with no radio of its own.
+    expect(screen.getByText('the same as UNESCO World Heritage Sites')).toBeInTheDocument();
+    fireEvent.click(radio('Wikipedia article: Places of worship'));
+    expect(miracoliRadio).not.toBeChecked();
+    expect(radio('Wikipedia article: Places of worship')).toBeChecked();
   });
 
-  it("names the property a component belongs to and tells its record from the property's (#2158)", () => {
+  it("names a component's record as the list's, linked to the table of the property's parts (#2158, #2183)", () => {
     renderCard(vi.fn(), GUACHIMONTONES);
 
     const property = screen.getByRole('link', { name: 'Agave Landscape and Ancient Industrial Facilities of Tequila' });
     expect(property).toHaveAttribute('href', 'https://whc.unesco.org/en/list/1209');
-    expect(property.parentElement?.textContent).toMatch(/^Component 1209-002 of Agave Landscape and Ancient Industrial Facilities of Tequila · the list of its parts/);
-    // The table of the property's parts, where the component's row is (#2183): the
-    // property's page names no component. The card says what its row is read from.
-    expect(screen.getByRole('link', { name: 'the list of its parts' })).toHaveAttribute('href', 'https://whc.unesco.org/en/list/1209/maps/');
-    expect(screen.getByText(/Reference 1209-002, the name and the point the card shows are the catalogue’s; the list’s country and area for it are in the table of parts\./)).toBeInTheDocument();
-    const record = screen.getByRole('link', { name: 'component 1209-002' });
-    expect(record).toHaveAttribute('href', 'https://whc.unesco.org/en/list/1209/maps/');
-    expect(record.parentElement?.textContent).toMatch(/^The list's record of component 1209-002,\s+not of the whole property$/);
-    expect(screen.getByRole('link', { name: 'Q2989048' })).toHaveAttribute('href', 'https://www.wikidata.org/wiki/Q2989048');
+    expect(screen.getByRole('link', { name: 'UNESCO component 1209-002' })).toHaveAttribute('href', 'https://whc.unesco.org/en/list/1209/maps/');
+    expect(screen.getByRole('link', { name: 'Wikidata Q2989048' })).toHaveAttribute('href', 'https://www.wikidata.org/wiki/Q2989048');
   });
 
   it('says how far apart the points stand and which one is given only to the whole minute (#2158)', () => {
     renderCard(vi.fn(), GUACHIMONTONES);
 
     expect(screen.getByText('2.4 km apart')).toBeTruthy();
-    const rough = screen.getAllByText(/^Given only to the whole minute: anywhere in a cell of about 1\.7 × 1\.9 km$/);
+    const rough = screen.getAllByText(/^given only to the whole minute: anywhere in a cell of about 1\.7 × 1\.9 km$/);
     expect(rough).toHaveLength(1);
-    expect(screen.getByRole('button', { name: /20\.68333, -103\.81667/ })).toContainElement(rough[0]);
+    expect(rough[0].closest('label')?.textContent).toContain('20.68333, -103.81667');
   });
 
   it("shows each source's point on one map, labelled with the source and never as a move (#2202)", () => {
     renderCard(vi.fn(), GUACHIMONTONES);
-    fireEvent.click(screen.getByRole('button', { name: 'see both points on the map' }));
+    fireEvent.click(screen.getByRole('button', { name: 'both on the map' }));
 
     const dialog = screen.getByTestId('the-map-dialog');
     expect(dialog.dataset.name).toBe('Zona nucleo 02, Zona arqueológica Los Guachimontones de Teuchitlán: where each source puts it');
@@ -245,11 +245,9 @@ describe('a place two sources describe differently', () => {
   });
 
   it("answers the point from the map: a pin's keep is that source's choice, sent with the other choices as they stand", async () => {
-    // Rila asked about its name and its point: Wikidata's name chosen on the
-    // tile first, then Wikidata's point kept from the map — the pin readers do
-    // not see yet, so a keep that ignored the pin would send UNESCO's 379 and
-    // fail — and one call carries both, the name choice as it stands beside
-    // the pin's point.
+    // Rila asked about its name and its point: Wikidata's name picked first, then
+    // Wikidata's point kept from the map, the pin readers do not see yet, and one
+    // call carries both.
     const twoFields = {
       ...RILA,
       source_views: [RILA.source_views![0], {
@@ -264,15 +262,14 @@ describe('a place two sources describe differently', () => {
     } as unknown as ReviewQueueItem;
     mockedChoose.mockResolvedValue({ changed: ['name', 'location'] });
     const onDone = renderCard(vi.fn(), twoFields);
-    fireEvent.click(screen.getByRole('button', { name: /Monastery of Saint John of Rila/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'see both points on the map' }));
+    fireEvent.click(radio('Name: Places of worship'));
+    fireEvent.click(screen.getByRole('button', { name: 'both on the map' }));
     fireEvent.click(screen.getByRole('button', { name: 'keep this point: Places of worship' }));
 
     await waitFor(() => expect(mockedChoose).toHaveBeenCalledWith(450, [
       { field: 'name', membershipId: 3045 },
       { field: 'location', membershipId: 3045 },
     ]));
-    // The card's outcome line, and the dialog gone with the card.
     await waitFor(() => expect(onDone).toHaveBeenCalledWith('Rila Monastery: now shows name, where it is from the source you chose', 450));
     expect(screen.queryByTestId('the-map-dialog')).toBeNull();
   });
@@ -291,18 +288,18 @@ describe('a place two sources describe differently', () => {
       }],
     } as unknown as ReviewQueueItem;
     renderCard(vi.fn(), three);
-    fireEvent.click(screen.getByRole('button', { name: 'see all 3 points on the map' }));
+    fireEvent.click(screen.getByRole('button', { name: 'all 3 on the map' }));
 
     expect(screen.getByTestId('the-map-dialog').dataset.pins)
       .toBe('UNESCO World Heritage Sites · readers see | Archaeology | Monuments & memorials');
   });
 
-  it("publishes Wikidata's name and keeps UNESCO's picture", async () => {
+  it("saves Wikidata's name and keeps UNESCO's picture", async () => {
     mockedChoose.mockResolvedValue({ experienceId: 450, fields: ['name', 'imageUrl'], changed: ['name'] });
     const onDone = renderCard();
 
-    fireEvent.click(screen.getByRole('button', { name: /Monastery of Saint John of Rila/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'Publish 1 change' }));
+    fireEvent.click(radio('Name: Places of worship'));
+    fireEvent.click(screen.getByRole('button', { name: 'Save my choices' }));
 
     await waitFor(() => expect(mockedChoose).toHaveBeenCalledWith(450, [
       { field: 'name', membershipId: 3045 }, { field: 'imageUrl', membershipId: 379 },
@@ -312,26 +309,28 @@ describe('a place two sources describe differently', () => {
     ));
   });
 
-  it("shows Jev's suggestion beside the view it picks, and chooses nothing for the curator", async () => {
-    mockedSuggest.mockResolvedValue({ configured: true, suggestions: [{ field: 'name', membershipId: 379, confidence: 0.96 }] });
+  it("marks the value Jev is sure of as suggested, with no figure, and chooses nothing for the curator", async () => {
+    mockedSuggest.mockResolvedValue({ configured: true, suggestions: [
+      { field: 'name', membershipId: 3045, confidence: 0.96 },
+      { field: 'imageUrl', membershipId: 3045, confidence: 0.6 },
+    ] });
     renderCard();
 
-    expect(await screen.findByText('Jev suggests this · 96 %')).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Monastery of Saint John of Rila/ }).getAttribute('aria-pressed')).toBe('false');
-    expect(screen.getByRole('button', { name: 'Keep what readers see' })).toBeTruthy();
+    expect(await screen.findAllByText('suggested')).toHaveLength(1);
+    expect(screen.queryByText(/%/)).toBeNull();
+    expect(radio('Name: Places of worship')).not.toBeChecked();
   });
 
-  it('offers the article each source links, by its title, with a way to read each (#1975)', async () => {
+  it('offers the article each source links, by its title, linked to read it (#1975)', async () => {
     mockedChoose.mockResolvedValue({ experienceId: 382, fields: ['wikipediaUrl'], changed: ['wikipediaUrl'] });
     renderCard(vi.fn(), LIBERTY);
 
     expect(screen.getByText('Wikipedia article')).toBeTruthy();
-    const statue = screen.getByRole('link', { name: 'read Statue of Liberty' });
-    expect(statue.getAttribute('href')).toBe('https://en.wikipedia.org/wiki/Statue_of_Liberty');
-    expect(screen.getByRole('link', { name: 'read Liberty Island' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Statue of Liberty' })).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Statue_of_Liberty');
+    expect(screen.getByRole('link', { name: 'Liberty Island' })).toBeTruthy();
 
-    fireEvent.click(screen.getByRole('button', { name: /^Statue of Liberty/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'Publish 1 change' }));
+    fireEvent.click(radio('Wikipedia article: Public art'));
+    fireEvent.click(screen.getByRole('button', { name: 'Save my choices' }));
     await waitFor(() => expect(mockedChoose).toHaveBeenCalledWith(382, [{ field: 'wikipediaUrl', membershipId: 542 }]));
   });
 });

@@ -1,24 +1,27 @@
 /**
- * Two data sources that describe one place differently (#1246): a table of the
- * facts they contradict, one column per value of each fact, headed by every
- * source that gives it (#2212), and the curator picks a value per fact.
+ * Two data sources that describe one place differently (#1246), as a table
+ * (#2703, the maintainer's mock of 2026-12-01): one column per source's record,
+ * headed by the record and the kinds that read it, one row per fact they
+ * contradict, and a choice per row.
  *
- * Rila Monastery is the shape: UNESCO calls it "Rila Monastery" and shows one
- * photograph, Wikidata calls it "Monastery of Saint John of Rila" and shows
- * another. The value readers see now is marked and chosen to begin with, so
- * the one button keeps the place as it is until the curator picks otherwise,
- * and says what it will change. The facts the sources agree on, or that only
- * one of them reports, are named under the table rather than asked. A choice
- * stands until one of the two sources sends something different.
+ * The Statue of Liberty reads "Picture | UNESCO 307's photograph, readers see
+ * this | Wikidata Q9202's" and "Wikipedia article | Liberty Island, readers see
+ * this | Statue of Liberty". The value readers see now is tinted and chosen to
+ * begin with, so "Keep what readers see" keeps the place as it is, and "Save
+ * my choices" writes the picks. The facts both sources agree on, or that only
+ * one of them reports, are named in one line under the table rather than
+ * asked. A choice stands until one of the sources sends something different.
+ * Where Jev is sure of a value (`JEV_SURE`) it carries a small "suggested"
+ * mark (#1260); never chosen for the curator.
  *
- * Each column names the record its value comes from — once for two kinds
- * that read one item — and the point's row says how far apart the points
- * stand and which one a source gave only to the whole minute (#2158). A kind
- * that refused the place is no source of it and is not on the card
+ * Two kinds that read one item are one column (#2212), and two records that
+ * hold one value are one choice: picking either picks the value. A kind that
+ * refused the place is no source of it and is not on the card
  * (`placeViewsSql`, #2212).
  */
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
+import { alpha, type Theme } from '@mui/material/styles';
 import { Box, Button, Card, CardContent, Link, Stack, Typography } from '@mui/material';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { onWholeMinute } from '@tyr/shared/precision';
@@ -27,16 +30,16 @@ import { queryKeys } from '../../api/queryKeys';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { distanceLabel } from '../../utils/moveDescription';
 import { safeHref } from '../../utils/safeHref';
-import { wikipediaArticleTitle } from '../../utils/wikidataLinks';
+import { wikidataItemUrl, wikipediaArticleTitle } from '../../utils/wikidataLinks';
 import { PictureWithCredit } from '../shared/PictureWithCredit';
 import { PointPreviewDialog } from '../shared/PointPreviewDialog';
 import type { MapPin } from '../shared/PointPreviewPins';
 import { VIEW_FIELD_WORD } from './feed/rowSpecific';
 import { minuteCellSize } from './minuteCell';
 import { ItemHeader, messageFor } from './queueCard';
-import { kindWithType } from '../../utils/experienceTypes';
-import { SourceId, worldHeritagePartsHref } from './SourceId';
-import { recordsOf, sourcesOf, viewGroups, type SourceView, type SourceViewField, type ViewGroup } from './sourceGroups';
+import { JEV_SURE } from './ComponentItemsCard';
+import { sourceIdHref, worldHeritagePartsHref } from './SourceId';
+import { kindsOf, recordsOf, viewGroups, type SourceView, type SourceViewField, type ViewGroup } from './sourceGroups';
 import { PictureClassMark } from './PictureClassMark';
 
 type QuietField = NonNullable<ReviewQueueItem['quiet_fields']>[number];
@@ -45,66 +48,77 @@ const FIELD_LABEL: Record<SourceViewField['field'], string> = {
   name: 'Name',
   subtitle: 'Subtitle',
   imageUrl: 'Picture',
-  location: 'Where it is',
+  location: 'Location',
   wikipediaUrl: 'Wikipedia article',
 };
 
+const SMALL = { fontSize: 13, lineHeight: 1.45 } as const;
+const SEEN_TINT = (theme: Theme) => alpha(theme.palette.primary.main, theme.palette.mode === 'dark' ? 0.18 : 0.1);
+
+/** A record a column stands for: the views of one source's record, every field together. */
+interface Column {
+  key: string;
+  /** One view of the record, for its id, its page and whether it is a component's. */
+  lead: SourceView;
+  /** The kinds that read it, in the order the server sent them. */
+  kinds: string[];
+}
+
+const recordKey = (view: SourceView) => `${view.component ? 'component' : 'item'}|${view.external_id}`;
+
+/** The card's columns: each record any fact is read from, once, in the order the server sent them. */
+function columnsOf(fields: readonly SourceViewField[]): Column[] {
+  return recordsOf(fields.flatMap(field => field.views)).map(views => ({
+    key: recordKey(views[0]),
+    lead: views[0],
+    kinds: [...new Set(views.map(view => view.kind_name))],
+  }));
+}
+
 /**
- * The source's own record of the place, as a way to open it (#2158): the
- * Wikidata item a Wikidata-filled kind reads, the place's page on the World
- * Heritage list. A serial site's view of one of its components is read off
- * the component's record, so the column says that it is the component's and
- * not the property's, and links the list's table of the property's parts,
- * where the component's row is (#2183); the property's own page names no
- * component. A reference the builder does not read links the page the view
- * carries.
+ * A column's head: the record, linked where it names a page, and the kinds that read
+ * it: "Wikidata Q9202 (Public art, Monuments & memorials)". A serial site's view of
+ * one of its components is the component's record, linked to the list's table of
+ * the property's parts, where its row is (#2183).
  */
-function ColumnRecord({ view }: { view: SourceView }) {
-  if (!view.component) return <SourceId id={view.external_id} kind={view.kind_name} sourcePage={view.source_page} />;
-  const href = safeHref(worldHeritagePartsHref(view.external_id) ?? view.source_page);
-  const ref = `component ${view.external_id}`;
+function ColumnHead({ column }: { column: Column }) {
+  const { lead } = column;
+  const href = safeHref(lead.component
+    ? worldHeritagePartsHref(lead.external_id) ?? lead.source_page
+    : sourceIdHref(lead.external_id, lead.source_page));
+  const site = wikidataItemUrl(lead.external_id) ? 'Wikidata' : 'UNESCO';
+  const name = lead.component ? `UNESCO component ${lead.external_id}` : `${site} ${lead.external_id}`;
   return (
-    <Typography variant="caption" color="text.secondary">
-      The list's record of {href ? <Link href={href} target="_blank" rel="noopener noreferrer">{ref}</Link> : ref},
-      not of the whole property
-    </Typography>
+    <>
+      {href ? <Link href={href} target="_blank" rel="noopener noreferrer" underline="hover">{name}</Link> : name}
+      <Box component="span" sx={{ display: 'block', color: 'text.secondary' }}>{column.kinds.join(', ')}</Box>
+    </>
   );
 }
 
 /**
- * Who gives a column's value (#2212): each record it comes from, under the
- * kinds that read it — "Public art · Monuments & memorials" above one
- * Q775020 — outside the tile, which is a button and cannot hold a link.
+ * The facts the card does not ask about, in one line: "The same in both: name,
+ * subtitle. Location: 36 m apart, not asked." `records` is how many columns the
+ * card draws, which "both" or "all" counts.
  */
-function GroupSources({ group }: { group: ViewGroup }) {
-  return (
-    <Stack spacing={0.75}>
-      {recordsOf(group.views).map(views => (
-        <Stack key={views[0].membership_id} spacing={0.25}>
-          {views.map(view => (
-            <Typography key={view.membership_id} variant="caption" sx={{ fontWeight: 600, letterSpacing: '0.04em' }}>
-              {kindWithType(view.kind_id, view.kind_name, view.kind_type).toUpperCase()}
-              <Box component="span" sx={{ fontWeight: 400, color: 'text.secondary' }}> · {view.source_name}</Box>
-            </Typography>
-          ))}
-          <ColumnRecord view={views[0]} />
-        </Stack>
-      ))}
-    </Stack>
-  );
+export function quietLine(quiet: readonly QuietField[], records: number): string | null {
+  const word = (field: QuietField['field']) => VIEW_FIELD_WORD[field === 'location' ? 'location' : field];
+  const named = (why: QuietField['why']) => quiet.filter(one => one.why === why && !(one.field === 'location' && one.metres != null));
+  const sentences: string[] = [];
+  const same = named('agree').map(one => word(one.field));
+  if (same.length > 0) sentences.push(`The same in ${records > 2 ? 'all' : 'both'}: ${same.join(', ')}.`);
+  for (const one of quiet) {
+    if (one.field === 'location' && one.metres != null) sentences.push(`Location: ${distanceLabel(one.metres)} apart, not asked.`);
+  }
+  const single = named('one_source').map(one => word(one.field));
+  if (single.length > 0) sentences.push(`Only one source has: ${single.join(', ')}.`);
+  const chosen = named('answered').map(one => word(one.field));
+  if (chosen.length > 0) sentences.push(`A curator chose: ${chosen.join(', ')}.`);
+  return sentences.length > 0 ? sentences.join(' ') : null;
 }
 
 const coordinates = (view: SourceView) => (view.latitude == null || view.longitude == null
   ? '' : `${view.latitude.toFixed(5)}, ${view.longitude.toFixed(5)}`);
-
-/** Why a fact is not asked, in a few words. */
-function quietWords(quiet: QuietField): string {
-  const word = VIEW_FIELD_WORD[quiet.field];
-  if (quiet.why === 'answered') return `${word} (a curator chose)`;
-  if (quiet.why === 'one_source') return `${word} (only one source has it)`;
-  if (quiet.field === 'location' && quiet.metres != null) return `${word} (the points are ${distanceLabel(quiet.metres)} apart)`;
-  return `${word} (the same in both)`;
-}
 
 function ViewValue({ field, view, experienceId }: { field: SourceViewField['field']; view: SourceView; experienceId: number }) {
   if (field === 'imageUrl' && view.image_url) {
@@ -117,63 +131,43 @@ function ViewValue({ field, view, experienceId }: { field: SourceViewField['fiel
     );
   }
   if (field === 'location') {
-    // A point given to the whole minute may stand a kilometre or more off (#1853): said on its tile (#2158).
+    // A point given to the whole minute may stand a kilometre or more off (#1853): said in its cell (#2158).
     const { latitude, longitude } = view;
     const rough = latitude != null && longitude != null && onWholeMinute(longitude, latitude);
     return (
       <>
-        <Typography variant="body2">{coordinates(view)}</Typography>
+        <Box component="span">{coordinates(view)}</Box>
         {rough && (
-          <Typography variant="caption" color="text.secondary">
-            Given only to the whole minute: anywhere in a cell of about {minuteCellSize(latitude)}
-          </Typography>
+          <Box component="span" sx={{ ...SMALL, display: 'block', color: 'text.secondary' }}>
+            given only to the whole minute: anywhere in a cell of about {minuteCellSize(latitude)}
+          </Box>
         )}
       </>
     );
   }
-  // The title is what a curator weighs; the links to read them sit beside the row (`ArticleLinks`).
+  // The title is what a curator weighs, linked to the article itself.
   if (field === 'wikipediaUrl') {
-    return <Typography variant="body1">{view.value ? wikipediaArticleTitle(view.value) : ''}</Typography>;
+    const href = safeHref(view.value);
+    const title = view.value ? wikipediaArticleTitle(view.value) : '';
+    return href ? <Link href={href} target="_blank" rel="noopener noreferrer" underline="hover">{title}</Link> : <>{title}</>;
   }
-  return <Typography variant="body1" sx={{ fontWeight: field === 'name' ? 600 : 400 }}>{view.value}</Typography>;
-}
-
-/**
- * The article row's way to the articles (#1975), one link per article: outside
- * the tiles, which are buttons and cannot hold a link. The articles differ, so
- * each title names its link.
- */
-function ArticleLinks({ groups }: { groups: readonly ViewGroup[] }) {
-  return (
-    <>
-      {groups.map(({ lead }) => {
-        const href = safeHref(lead.value);
-        return href && (
-          <Link key={lead.membership_id} href={href} target="_blank" rel="noopener noreferrer" variant="body2">
-            read {wikipediaArticleTitle(href)}
-          </Link>
-        );
-      })}
-    </>
-  );
+  return <>{view.value}</>;
 }
 
 /**
  * The location row's way to the map: each source's point, readers' one first,
- * every pin labelled with its source (#2202). Not a move — no run proposes
- * anything here, so no arrow is drawn and nothing says "the run proposes".
- * Each pin offers "keep this point": the same answer as choosing that source's
- * tile for the point and pressing the card's one button, with the card's
+ * every pin labelled with its source (#2202). Each pin offers "keep this point":
+ * the same answer as choosing that source's point and saving, with the card's
  * other choices as they stand, so the curator who reads the answer off the
- * ground gives it there. The card's own button stays what it is.
+ * ground gives it there.
  */
 function BothPoints({ name, placeId, groups, onKeep, pending }: {
   name: string;
   /** The place the points are of, whose outline the map draws where it has one (#2205). */
   placeId: number;
-  /** The point's columns: one pin per point, labelled with every source that gives it (#2212). */
+  /** The point's values: one pin per point, labelled with every source that gives it (#2212). */
   groups: readonly ViewGroup[];
-  /** Answer the point with this view's membership, as the card's button would with it chosen. */
+  /** Answer the point with this view's membership, as saving with it chosen would. */
   onKeep: (membershipId: number) => void;
   pending: boolean;
 }) {
@@ -189,8 +183,8 @@ function BothPoints({ name, placeId, groups, onKeep, pending }: {
     }));
   return (
     <>
-      <Link component="button" type="button" variant="body2" underline="hover" onClick={() => setOpen(true)}>
-        see {pins.length === 2 ? 'both' : `all ${pins.length}`} points on the map
+      <Link component="button" type="button" underline="hover" onClick={() => setOpen(true)} sx={{ ...SMALL, display: 'block', textAlign: 'left' }}>
+        {pins.length === 2 ? 'both' : `all ${pins.length}`} on the map
       </Link>
       <PointPreviewDialog
         open={open}
@@ -211,58 +205,73 @@ function outcomeOf(name: string, changed: readonly SourceViewField['field'][]): 
   return `${name}: now shows ${changed.map(field => VIEW_FIELD_WORD[field]).join(', ')} from the source you chose`;
 }
 
-/** The one button's words: what pressing it will change. */
-function saveLabel(changes: number): string {
-  if (changes === 0) return 'Keep what readers see';
-  return `Publish ${changes} ${changes === 1 ? 'change' : 'changes'}`;
-}
-
-/** One source's value of one fact, as a choice. */
-function ViewTile({ field, view, on, onPick, suggested, experienceId }: {
-  field: SourceViewField['field']; view: SourceView; on: boolean; onPick: () => void; experienceId: number;
-  /** Jev's confidence where it suggests this view (#1260); a suggestion, never a choice. */
-  suggested?: number;
-}) {
+/** A small mark beside a value: "readers see this" in the tint, "suggested" in grey. */
+function Mark({ seen = false, children }: { seen?: boolean; children: ReactNode }) {
   return (
-    <Box
-      component="button"
-      type="button"
-      aria-pressed={on}
-      onClick={onPick}
-      sx={{
-        textAlign: 'left', font: 'inherit', color: 'text.primary', cursor: 'pointer',
-        p: 1.5, borderRadius: 1, bgcolor: on ? 'action.selected' : 'background.paper',
-        border: on ? 2 : 1, borderColor: on ? 'primary.main' : 'divider',
-        display: 'flex', flexDirection: 'column', gap: 0.5, alignItems: 'flex-start',
-      }}
+    <Box component="span" sx={{
+      ...SMALL, display: 'inline-block', mt: 0.5, mr: 0.75, px: seen ? 1 : 0, borderRadius: 1,
+      bgcolor: seen ? SEEN_TINT : undefined, color: seen ? 'text.primary' : 'text.secondary',
+    }}
     >
-      <ViewValue field={field} view={view} experienceId={experienceId} />
-      {suggested !== undefined && (
-        // In grey, apart from the marks about readers: a suggestion is not a state of the place.
-        <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600 }}>
-          Jev suggests this · {Math.round(suggested * 100)} %
-        </Typography>
-      )}
-      <Typography variant="caption" sx={{ color: 'primary.main', fontWeight: 600, minHeight: 18 }}>
-        {on && view.shown && 'Readers see this · keeping it'}
-        {on && !view.shown && 'Chosen · readers will see this'}
-        {!on && view.shown && 'Readers see this now'}
-      </Typography>
+      {children}
     </Box>
   );
 }
+
+/** One record's value of one fact, as a choice: a radio, the value, and what readers see. */
+function ViewCell({ field, view, group, chosen, suggested, experienceId, onPick }: {
+  field: SourceViewField['field'];
+  view: SourceView;
+  group: ViewGroup;
+  /** Whether the value this view holds is the one chosen. */
+  chosen: boolean;
+  /** Whether Jev is sure this value is the one to show. */
+  suggested: boolean;
+  experienceId: number;
+  onPick: () => void;
+}) {
+  // Readers see the value, whichever record holds it: two records of one value both say so.
+  const seen = group.views.some(one => one.shown);
+  // One radio per value, all of a fact's in one native group so the arrow keys move between them;
+  // a record holding a value an earlier column holds already points to it instead of a second radio.
+  const first = group.views[0] === view;
+  return (
+    <Box component={first ? 'label' : 'div'} sx={{ display: 'flex', gap: 0.75, alignItems: 'flex-start', cursor: first ? 'pointer' : 'default', minWidth: 0 }}>
+      {first ? (
+        <Box component="input" type="radio" name={`${experienceId}-${field}`} checked={chosen} onChange={onPick}
+          aria-label={`${FIELD_LABEL[field]}: ${group.views.map(one => one.source_name).join(' and ')}`} sx={{ mt: 0.5, flex: 'none' }} />
+      ) : <Box sx={{ width: 13, flex: 'none' }} />}
+      <Box sx={{ minWidth: 0 }}>
+        <ViewValue field={field} view={view} experienceId={experienceId} />
+        {!first && <Box sx={SMALL}>{`the same as ${group.views[0].source_name}`}</Box>}
+        {first && (seen || suggested) && (
+          <Box>
+            {seen && <Mark seen>readers see this</Mark>}
+            {suggested && <Mark>suggested</Mark>}
+          </Box>
+        )}
+      </Box>
+    </Box>
+  );
+}
+
+const cell = {
+  py: 1.25, pr: 1.5, verticalAlign: 'top', textAlign: 'left', borderBottom: 1, borderColor: 'divider',
+} as const;
 
 export function SourcesCard({ item, onDone }: {
   item: ReviewQueueItem;
   onDone: (message?: string, experienceId?: number) => void;
 }) {
   const fields = item.source_views ?? [];
-  const { kinds, sources } = sourcesOf(fields);
+  const kinds = kindsOf(fields);
+  const columns = columnsOf(fields);
   const rows = fields.map(field => ({ field, groups: viewGroups(field) }));
   // What readers see, chosen to begin with: keeping is the answer that changes nothing.
-  const [chosen, setChosen] = useState<Record<string, number | null>>(() => Object.fromEntries(
+  const readersSee = Object.fromEntries(
     fields.map(field => [field.field, field.views.find(view => view.shown)?.membership_id ?? null]),
-  ));
+  );
+  const [chosen, setChosen] = useState<Record<string, number | null>>(readersSee);
   const changes = fields.filter(field => {
     const pick = chosen[field.field];
     return pick != null && !field.views.find(view => view.membership_id === pick)?.shown;
@@ -282,8 +291,8 @@ export function SourcesCard({ item, onDone }: {
     save.mutate(picks);
   };
 
-  // Jev's suggestion, where this deployment asks Jev (#1260): shown beside the
-  // views, never chosen for the curator. A failed read shows none.
+  // Jev's suggestion, where this deployment asks Jev (#1260): a mark where it is
+  // sure, never chosen for the curator. A failed read shows none.
   const { data: suggestions } = useQuery({
     // Keyed by the views too: a suggestion is about the views it was asked
     // for, and a card showing new ones asks again.
@@ -292,67 +301,80 @@ export function SourcesCard({ item, onDone }: {
     staleTime: 300_000,
     retry: false,
   });
-  // A column's suggestion is Jev's for any view in it: the views hold one value.
-  const suggestedFor = (field: string, group: ViewGroup) => suggestions?.suggestions
-    .find(one => one.field === field && group.views.some(view => view.membership_id === one.membershipId))?.confidence;
+  const suggestedFor = (field: string, group: ViewGroup) => (suggestions?.suggestions
+    .find(one => one.field === field && group.views.some(view => view.membership_id === one.membershipId))?.confidence ?? 0) >= JEV_SURE;
   const pick = (field: string, membershipId: number) => setChosen(previous => ({ ...previous, [field]: membershipId }));
-  const quiet = item.quiet_fields ?? [];
-  // As many columns as the widest row; a narrower row leaves the rest empty, so
-  // the next row's label stays in the first column.
-  const width = Math.max(1, ...rows.map(row => row.groups.length));
-  const grid = `120px repeat(${width}, minmax(0, 1fr))`;
+  const quiet = quietLine(item.quiet_fields ?? [], columns.length);
 
   return (
     <Card variant="outlined">
       <CardContent>
         <ItemHeader item={item} kinds={kinds} />
-        <Typography variant="body2" sx={{ my: 2 }}>
-          {sources.join(' and ')} describe this place differently. Readers see
-          what is marked until you choose; your choice stays until one of the sources sends something new.
-        </Typography>
 
-        <Box sx={{ display: 'grid', gridTemplateColumns: grid, columnGap: 2, rowGap: 1.5, alignItems: 'stretch' }}>
-          {rows.map(({ field, groups }) => (
-            <Box key={field.field} sx={{ display: 'contents' }}>
-              <Stack sx={{ pt: 1.5 }} spacing={0.5}>
-                <Typography variant="body2" sx={{ fontWeight: 600 }}>{FIELD_LABEL[field.field]}</Typography>
-                {field.field === 'location' && field.metres != null && (
-                  <Typography variant="body2" color="text.secondary">{distanceLabel(field.metres)} apart</Typography>
-                )}
-                {field.field === 'location' && (
-                  <BothPoints name={item.name} placeId={item.id} groups={groups} onKeep={keepPoint} pending={save.isPending} />
-                )}
-                {field.field === 'wikipediaUrl' && <ArticleLinks groups={groups} />}
-              </Stack>
-              {groups.map(group => (
-                // One column per value, headed by every source that gives it;
-                // choosing it chooses all of them (#2212).
-                <Stack key={group.key} spacing={0.75}>
-                  <GroupSources group={group} />
-                  <ViewTile
-                    experienceId={item.id}
-                    field={field.field}
-                    view={group.lead}
-                    on={group.views.some(view => view.membership_id === chosen[field.field])}
-                    onPick={() => pick(field.field, group.lead.membership_id)}
-                    suggested={suggestedFor(field.field, group)}
-                  />
-                </Stack>
+        <Box sx={{ overflowX: 'auto' }}>
+          <Box component="table" sx={{
+            width: '100%', minWidth: { xs: 96 + 160 * columns.length, sm: 140 + 200 * columns.length }, borderCollapse: 'collapse', tableLayout: 'fixed',
+            borderTop: 1, borderColor: 'divider', fontSize: 14, lineHeight: 1.45,
+          }}
+          >
+            <thead>
+              <tr>
+                <Box component="th" scope="col" sx={{ ...cell, ...SMALL, width: { xs: 96, sm: 140 }, fontWeight: 500, color: 'text.secondary', py: 1 }}>Field</Box>
+                {columns.map(column => (
+                  <Box component="th" scope="col" key={column.key} sx={{ ...cell, ...SMALL, fontWeight: 500, py: 1 }}>
+                    <ColumnHead column={column} />
+                  </Box>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(({ field, groups }) => (
+                <tr key={field.field}>
+                  <Box component="th" scope="row" sx={{ ...cell, fontWeight: 600 }}>
+                    <Typography variant="body2" component="span" sx={{ fontWeight: 600 }}>{FIELD_LABEL[field.field]}</Typography>
+                    {field.field === 'location' && field.metres != null && (
+                      <Box component="span" sx={{ ...SMALL, display: 'block', fontWeight: 400, color: 'text.secondary' }}>
+                        {distanceLabel(field.metres)} apart
+                      </Box>
+                    )}
+                    {field.field === 'location' && (
+                      <BothPoints name={item.name} placeId={item.id} groups={groups} onKeep={keepPoint} pending={save.isPending} />
+                    )}
+                  </Box>
+                  {columns.map((column) => {
+                    const view = field.views.find(one => recordKey(one) === column.key);
+                    const group = view && groups.find(one => one.views.includes(view));
+                    return (
+                      <Box component="td" key={column.key} sx={cell}>
+                        {view && group ? (
+                          <ViewCell
+                            field={field.field}
+                            view={view}
+                            group={group}
+                            chosen={group.views.some(one => one.membership_id === chosen[field.field])}
+                            suggested={suggestedFor(field.field, group)}
+                            experienceId={item.id}
+                            onPick={() => pick(field.field, group.lead.membership_id)}
+                          />
+                        ) : <Typography variant="body2" color="text.disabled" component="span">—</Typography>}
+                      </Box>
+                    );
+                  })}
+                </tr>
               ))}
-              {Array.from({ length: width - groups.length }, (_, i) => <Box key={`empty-${i}`} />)}
-            </Box>
-          ))}
+            </tbody>
+          </Box>
         </Box>
 
-        {quiet.length > 0 && (
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
-            Not asked: {quiet.map(quietWords).join(', ')}.
-          </Typography>
-        )}
+        {quiet && <Typography color="text.secondary" sx={{ ...SMALL, mt: 1 }}>{quiet}</Typography>}
 
-        <Stack direction="row" spacing={1.5} sx={{ mt: 2 }}>
-          <Button variant="contained" disabled={save.isPending} onClick={() => save.mutate(chosen)}>
-            {saveLabel(changes)}
+        {/* Current first, and neither coloured (#2650). */}
+        <Stack direction="row" spacing={1} sx={{ mt: 2 }} flexWrap="wrap" useFlexGap>
+          <Button variant="outlined" color="inherit" disabled={save.isPending} onClick={() => { setChosen(readersSee); save.mutate(readersSee); }}>
+            Keep what readers see
+          </Button>
+          <Button variant="outlined" color="inherit" disabled={save.isPending || changes === 0} onClick={() => save.mutate(chosen)}>
+            Save my choices
           </Button>
         </Stack>
       </CardContent>

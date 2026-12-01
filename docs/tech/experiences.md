@@ -9462,8 +9462,10 @@ cards go from 358 places to 353, and no answered field opens again — the 5 ans
 refused kind's view among others hold, as the next paragraph says why. **A card's
 columns are its records, and a row's choice is its value** (#2212, #2703, `sourceGroups.ts`): one
 column per record a fact is read from, headed by the record (*UNESCO 307*, *Wikidata Q9202*) and the
-kinds that read it, one row per fact the records contradict, and a radio on each value; views that
-hold one value are one choice, so picking either record's value picks it for all of them. The value
+kinds that read it, one row per fact the records contradict, and one radio per value, a fact's radios
+one native group, so the arrow keys move between them; views that hold one value are one choice, its
+radio in the first column that holds it and the others saying "the same as …", so picking it picks it
+for all of them. The value
 readers see is tinted, says *readers see this* and is chosen to begin with, so *Keep what readers
 see* changes nothing and *Save my choices* writes the picks; the facts not asked are one line under
 the table ("The same in both: name, subtitle. Location: 36 m apart, not asked.", `quietLine`). Measured on the same catalogue: 27 of 465 asked rows had two kinds reading one record, none of
