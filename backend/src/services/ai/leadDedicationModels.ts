@@ -10,7 +10,9 @@
  * same linked article.
  *
  * Optional, as Jev is (ADR-0087): a deployment without `ANTHROPIC_API_KEY` or
- * without `OPENAI_API_KEY` reads no lead, and nothing else changes. What is
+ * without `OPENAI_API_KEY` reads no lead, and the line of every place no other
+ * step names stands as it is, as an unread lead's does
+ * (`CommemorationReadings.unread`). What is
  * sent is catalogue data only, a place's name and the lead of its article,
  * never anything about a user.
  *

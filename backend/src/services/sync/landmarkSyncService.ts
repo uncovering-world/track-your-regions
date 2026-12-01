@@ -289,12 +289,17 @@ function countriesOf(landmark: WikidataLandmark, casts: readonly LandmarkCast[] 
  * depicts, each the place's own and shown on its card (#2144, #2404, #2436), as
  * Public art's and Monuments & memorials' runs read them for every place they
  * admit: a line no step names anyone on is null, which takes off a line the
- * runs wrote (`subjectWrites.ts`). Every other run reads none, and leaves the
- * lines alone while a reading source stands behind them (ADR-0190).
+ * runs wrote (`subjectWrites.ts`), and one the pass could not read is left
+ * as it is. Every other run reads none, and leaves the lines alone while a
+ * reading source stands behind them (ADR-0190).
  */
 function subjectsOf(sourceId: number, landmark: WikidataLandmark): SubjectReading | undefined {
   if (!SUBJECT_LINE_SOURCE_IDS.includes(sourceId)) return undefined;
-  return { commemorates: landmark.commemorates ?? null, depicts: landmark.depicts ?? null };
+  return {
+    commemorates: landmark.commemorates ?? null,
+    depicts: landmark.depicts ?? null,
+    ...(landmark.commemoratesUnread ? { unread: ['commemorates'] as const } : {}),
+  };
 }
 
 /**
@@ -436,6 +441,7 @@ async function readWhatEachCommemorates(items: WikidataLandmark[], sourceId: num
     const reading = readings.get(item.qid);
     if (reading?.commemorates) item.commemorates = reading.commemorates;
     if (reading?.depicts) item.depicts = reading.depicts;
+    if (readings.unread.has(item.qid)) item.commemoratesUnread = true;
     if (sourceId === LANDMARK_SOURCE_ID) item.type = typeByDepicted(item.type, Boolean(reading?.religious)) as typeof item.type;
   }
 }

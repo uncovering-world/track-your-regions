@@ -422,6 +422,12 @@ export interface WikidataLandmark {
    */
   commemorates?: Commemorates;
   /**
+   * Whether the pass could not read whom the place commemorates: a lead it
+   * could not fetch, or a model could not answer about (`CommemorationReadings`).
+   * The run leaves the place's *Commemorates* as it is.
+   */
+  commemoratesUnread?: true;
+  /**
    * The people and figures a work depicts, read with `commemorates`: the
    * holy figures a step reading what the work shows names (#2404), then
    * everyone else its `P180` names (#2436). Christ the Redeemer depicts Jesus

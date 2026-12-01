@@ -24,6 +24,11 @@
  * - **A reading that names nobody writes no line**, and takes off a line the
  *   runs wrote, through the same gate: a run's line always names someone, and
  *   only a curator's may be empty.
+ * - **A line the pass could not read stands** (`SubjectReading.unread`): a
+ *   lead its models could not be asked about says nothing new, so the place's
+ *   line is neither written nor taken off. A proposal of it an earlier pass
+ *   held and nobody has answered is filed again under this run, so the
+ *   curator's question stays asked where the pointer moves.
  * - **A line is kept while a reader stands behind it** (ADR-0190): a run of a
  *   source that reads no line sends none and leaves the place's lines alone
  *   while a Public art or Monuments & memorials membership stands on the place
@@ -40,6 +45,7 @@ import {
 } from '@tyr/shared/commemorates';
 import { jsonEquals } from '@tyr/shared/equality';
 import type { LockedExperience } from '../../db/experienceWriter.js';
+import { CHANGE_FIELDS } from '../../db/changeFields.js';
 import { MEMBERSHIPS, membershipAdmittedSql } from '../../db/membership.js';
 import { viewStandsSql } from '../../db/sourceViews.js';
 import { placeSubjectLines, writeSubjectLines, type HeldLines, type LineWrite } from '../../db/subjectWriter.js';
@@ -49,6 +55,14 @@ import type { ChangeSetResult, FieldChange } from './changeSet.js';
 export interface SubjectReading {
   commemorates: Commemorates | null;
   depicts: Depicts | null;
+  /**
+   * The lines the pass could not read: a lead a failed fetch or a model's
+   * failed call left unread (`CommemorationReadings.unread`). Of those it
+   * knows nothing new, so the place's line stands: nothing is written or
+   * taken off, and only a proposal an earlier pass held is filed again
+   * (`openHeldLines`). The other line gives way to it as to a claimed one.
+   */
+  unread?: readonly SubjectLine[];
 }
 
 /** What the gate needs to know of the run and the place. */
@@ -75,10 +89,14 @@ const OTHER: Readonly<Record<SubjectLine, SubjectLine>> = { commemorates: 'depic
 const claimedLine = (stored: HeldLines, gate: SubjectGate, line: SubjectLine): boolean =>
   stored[line] !== undefined && gate.claimed.includes(SUBJECT_LINE_FIELDS[line]);
 
-/** The reading of one line, less whoever a curator's claimed other line lists, or null where that leaves nobody. */
+/** Whether the line stands as the place holds it whatever the run read: a curator claimed it, or the pass could not read it. */
+const standingLine = (stored: HeldLines, reading: SubjectReading, gate: SubjectGate, line: SubjectLine): boolean =>
+  stored[line] !== undefined && (claimedLine(stored, gate, line) || Boolean(reading.unread?.includes(line)));
+
+/** The reading of one line, less whoever the other line lists where it stands (`standingLine`), or null where that leaves nobody. */
 function readingOf(stored: HeldLines, reading: SubjectReading, gate: SubjectGate, line: SubjectLine): Commemorates | null {
   const read = reading[line];
-  if (!read || !claimedLine(stored, gate, OTHER[line])) return read;
+  if (!read || !standingLine(stored, reading, gate, OTHER[line])) return read;
   const elsewhere = new Set(stored[OTHER[line]]!.value.subjects.map((subject) => subject.item));
   const subjects = read.subjects.filter((subject) => !elsewhere.has(subject.item));
   return subjects.length > 0 ? { ...read, subjects } : null;
@@ -109,12 +127,29 @@ function decideLine(
 }
 
 /**
- * The gate over one place's lines: what the run writes, holds and files as a
- * conflict. `stored` is what the place holds, read under its lock. Pure.
+ * A line the pass could not read, which stands as the place holds it: the
+ * proposal of it the place's pointer holds (`open`) is filed again as held,
+ * where the gate still holds the place and the line is neither claimed nor
+ * already what it proposes. Nothing is written.
  */
-export function decideSubjects(stored: HeldLines, reading: SubjectReading, gate: SubjectGate): SubjectDecision {
+function standUnread(decision: SubjectDecision, line: SubjectLine, old: Commemorates | null, open: Commemorates | null | undefined, gate: SubjectGate, claimed: boolean): void {
+  if (open === undefined || !gate.held || claimed || sameSubjects(old, open)) return;
+  decision.held.push(entry(line, old, open, { curatedConflict: false, held: true }));
+}
+
+/**
+ * The gate over one place's lines: what the run writes, holds and files as a
+ * conflict. `stored` is what the place holds, read under its lock, and
+ * `open` the proposals its pointer holds of the lines the pass could not read
+ * (`openHeldLines`). Pure.
+ */
+export function decideSubjects(stored: HeldLines, reading: SubjectReading, gate: SubjectGate, open: ProposedLines = {}): SubjectDecision {
   const decision: SubjectDecision = { write: {}, written: [], held: [], claimed: [] };
   for (const line of SUBJECT_LINES) {
+    if (reading.unread?.includes(line)) {
+      standUnread(decision, line, stored[line]?.value ?? null, open[line], gate, claimedLine(stored, gate, line));
+      continue;
+    }
     decideLine(decision, line, stored[line]?.value ?? null, readingOf(stored, reading, gate, line), gate, claimedLine(stored, gate, line));
   }
   return decision;
@@ -139,6 +174,28 @@ export async function nobodyStandsBehind(query: Pick<PoolClient, 'query'>, place
   return result.rows[0]?.orphaned === true;
 }
 
+/**
+ * The proposals of these lines that the run's own membership of the place
+ * holds for a curator: the held fields of its pointer's newest record. Read
+ * before this run's record is written, so the pointer is still the earlier
+ * pass's. A line with none has no entry.
+ */
+async function openHeldLines(
+  query: Pick<PoolClient, 'query'>, placeId: number, sourceId: number, lines: readonly SubjectLine[] | undefined,
+): Promise<ProposedLines> {
+  if (!lines?.length) return {};
+  const { rows } = await query.query<{ field: string; new: unknown }>(
+    `SELECT cf.field, cf.new
+       FROM ${MEMBERSHIPS} m
+       JOIN LATERAL (SELECT max(ch.id) AS id FROM experience_sync_changes ch
+                      WHERE ch.experience_id = m.experience_id AND ch.sync_log_id = m.pending_change_sync_log_id) newest ON TRUE
+       JOIN ${CHANGE_FIELDS} cf ON cf.change_id = newest.id
+      WHERE m.experience_id = $1 AND m.source_id = $2 AND cf.held AND cf.field = ANY($3::text[])`,
+    [placeId, sourceId, lines.map((line) => SUBJECT_LINE_FIELDS[line])],
+  );
+  return proposedLines(rows);
+}
+
 /** The reading of a run no reader stands behind: nobody, except on a line a curator claimed, which is theirs. Pure. */
 export function readingOfNobody(stored: HeldLines, claimed: readonly string[]): SubjectReading {
   const kept = (line: SubjectLine) => (claimed.includes(SUBJECT_LINE_FIELDS[line]) ? stored[line]?.value ?? null : null);
@@ -154,7 +211,8 @@ export async function writeSubjects(
   client: PoolClient, lock: LockedExperience, reading: SubjectReading | undefined, gate: SubjectGate,
 ): Promise<SubjectDecision> {
   const stored = await placeSubjectLines(client, lock.id);
-  const decision = decideSubjects(stored, reading ?? readingOfNobody(stored, gate.claimed), gate);
+  const open = await openHeldLines(client, lock.id, gate.sourceId, reading?.unread);
+  const decision = decideSubjects(stored, reading ?? readingOfNobody(stored, gate.claimed), gate, open);
   await writeSubjectLines(client, lock, decision.write);
   return decision;
 }
@@ -184,7 +242,8 @@ export async function previewSubjects(
   if (placeId === null) return reading ? withSubjectChanges(changeSet, decideSubjects({}, reading, gate)) : changeSet;
   if (!reading && !(await nobodyStandsBehind(query, placeId, gate.sourceId))) return changeSet;
   const stored = await placeSubjectLines(query, placeId);
-  return withSubjectChanges(changeSet, decideSubjects(stored, reading ?? readingOfNobody(stored, gate.claimed), gate));
+  const open = await openHeldLines(query, placeId, gate.sourceId, reading?.unread);
+  return withSubjectChanges(changeSet, decideSubjects(stored, reading ?? readingOfNobody(stored, gate.claimed), gate, open));
 }
 
 /** Whether a change record's field is one of the subject lines (`SUBJECT_LINE_FIELDS`). */

@@ -600,6 +600,18 @@ function withoutLooseRedirects(
 const NONE: FiledSubjects = { memorials: [], concerning: [], statues: [], statueCategories: 0 };
 
 /**
+ * The readings of a pass, by the place's item, and the places whose
+ * *Commemorates* it could not read (`unread`): a lead it could not fetch or a
+ * model could not answer about, or one a deployment without both keys does
+ * not ask. Of those the pass knows nothing new, so the run leaves the line
+ * the place holds as it is (`SubjectReading.unread`) rather than reading a
+ * key's outage as a monument that commemorates nobody.
+ */
+export class CommemorationReadings extends Map<string, PlaceReading> {
+  readonly unread = new Set<string>();
+}
+
+/**
  * The reading of every place asked about, by its item; a place no step
  * answers has no entry. `sparql` is the run's door to Wikidata, `wiki` its
  * door to English Wikipedia's categories (`commemorationWiki`), and `leads`
@@ -608,8 +620,9 @@ const NONE: FiledSubjects = { memorials: [], concerning: [], statues: [], statue
  */
 export async function readCommemorates(
   places: readonly CommemorationPlace[], sparql: SparqlFn, wiki: CommemorationWiki, leads: LeadDedicationReader | null = null,
-): Promise<Map<string, PlaceReading>> {
-  if (!places.length) return new Map();
+): Promise<CommemorationReadings> {
+  const out = new CommemorationReadings();
+  if (!places.length) return out;
   const claims = await fetchSubjectClaims(sparql, [...new Set(places.map((place) => place.qid))]);
   const { filed, articles: resolved, redirectedTo } = await readFiled(places, wiki);
   const values = [...new Set([
@@ -621,7 +634,6 @@ export async function readCommemorates(
   const articles = new Map([...resolved, ...sitelinks]);
   const known = new Map(kinds);
   withoutLooseRedirects(filed, redirectedTo, known);
-  const out = new Map<string, PlaceReading>();
   for (const { qid, label } of places) {
     const reading = readingOfPlace(claims.get(qid) ?? NO_CLAIMS, filed.get(qid) ?? NONE, known, articles, label);
     // A holy figure the reading's own steps named that no classical myth holds, never one `P180` adds.
@@ -629,15 +641,18 @@ export async function readCommemorates(
     if (reading.commemorates || reading.depicts) out.set(qid, religious ? { ...reading, religious } : reading);
   }
   const kindsOf = (items: string[]) => fetchSubjectKinds(sparql, items);
-  await narrowWarReadings(places, out, claims, { kinds: known, articles }, wiki, kindsOf);
-  if (leads) {
-    await readLeadDedications(places, out, { kinds: known, articles }, wiki, {
+  const unreadWars = await narrowWarReadings(places, out, claims, { kinds: known, articles }, wiki, kindsOf);
+  const unreadLeads = leads
+    ? await readLeadDedications(places, out, { kinds: known, articles }, wiki, {
       kindsOf,
       ownArticles: (qids) => fetchOwnLanguageArticles(sparql, qids),
       englishArticles: (items) => fetchEnglishArticles(sparql, items),
-    }, leads);
-  }
-  for (const reading of out.values()) withoutDedicated(reading);
+    }, leads)
+    // ADR-0201 decision 7: without both keys no lead is read, and nothing it would have read changes.
+    : places.map(({ qid }) => qid).filter((qid) => !out.get(qid)?.commemorates);
+  for (const qid of [...unreadWars, ...unreadLeads]) out.unread.add(qid);
+  // An unread place's Commemorates is not this pass's to change, so its Depicts is read against the stored line, by the gate.
+  for (const [qid, reading] of out) if (!out.unread.has(qid)) withoutDedicated(reading);
   for (const [qid, reading] of out) out.set(qid, withProvenance(withRoles(reading, claims.get(qid)?.roles), claims.get(qid)?.statements));
   return out;
 }
