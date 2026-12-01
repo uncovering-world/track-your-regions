@@ -20,7 +20,7 @@ import { publishUnreadPoints, releaseDeferredWithdrawals } from './experienceLoc
 import { lockWorksToPublish, publishUnreadLinks, publishUnreadWorks } from './workWriter.js';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import { pointMovedToSql } from './movedPoint.js';
-import { offeredLinkSql } from '../../db/readerPredicates.js';
+import { placedLinkSql } from '../../db/readerPredicates.js';
 import { linkAnsweredBySql, pointAnsweredBySql, pointAskedUnreadSql, unreadLinkSql } from './waitingCounts.js';
 import { shownBySql } from '../../db/placePoints.js';
 
@@ -51,7 +51,7 @@ export async function contentsReached(
                          AND ($3::int[] IS NULL OR el.id = ANY($3::int[]))), '{}') AS points,
             COALESCE((SELECT array_agg(DISTINCT et.treasure_id) FROM experience_treasures et
                        JOIN treasures t ON t.id = et.treasure_id
-                       WHERE et.experience_id = $1 AND ${offeredLinkSql('et')} AND ${unreadLinkSql('et', 't')}
+                       WHERE et.experience_id = $1 AND ${placedLinkSql('et')} AND ${unreadLinkSql('et', 't')}
                          AND ${linkAnsweredBySql('et', '$2::int')}
                          AND ($4::int[] IS NULL OR et.treasure_id = ANY($4::int[]))), '{}') AS works`,
     [experienceId, membershipId, locationIds ?? null, treasureIds ?? null],

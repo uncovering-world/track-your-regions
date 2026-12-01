@@ -139,6 +139,8 @@ describe('treasureOf', () => {
       kind_ids: [5],
       wikipedia_url: 'https://en.wikipedia.org/wiki/Mask_of_Agamemnon',
       wikipedia_read: true,
+      here_today: true,
+      left_at: null,
     } as TreasureRow);
     expect(work.image_credit).toEqual({ author: 'A photographer', license: 'CC BY 2.0', licenseUrl: null, detailsUrl: null, attributionRequired: null });
     expect(work.found_at).toEqual({ qid: 'Q131594', label: 'Mycenae' });

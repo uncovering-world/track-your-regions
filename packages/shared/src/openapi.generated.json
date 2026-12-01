@@ -29661,18 +29661,28 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ExperienceTreasure"
-            }
+            },
+            "description": "What is here today."
           },
           "total": {
             "type": "integer",
             "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "How many works are here today, never the ones that left."
+          },
+          "noLonger": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NoLongerWork"
+            },
+            "description": "The works that left on a stated day, for the section at the end of the list (#2622): The Concert, stolen from the Isabella Stewart Gardner Museum in 1990. A work its source merely stopped placing is in neither list."
           }
         },
         "required": [
           "experienceId",
           "treasures",
-          "total"
+          "total",
+          "noLonger"
         ],
         "additionalProperties": false,
         "description": "The works an object holds."
@@ -36185,6 +36195,191 @@
         ],
         "additionalProperties": false,
         "description": "What ended for a place in its kind's section (ADR-0217 decision 7, #2649)."
+      },
+      "NoLongerWork": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "external_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "treasure_type": {
+            "type": "string"
+          },
+          "artists": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Every maker the source names (#720)."
+          },
+          "artists_curated": {
+            "type": "boolean",
+            "description": "Whether a curator has vouched for the order the makers are stored in (ADR-0040)."
+          },
+          "curated_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The columns a curator has claimed on the work."
+          },
+          "venue_count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "How many museums hang this work (ADR-0025 decision 2)."
+          },
+          "venues": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/WorkVenue"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Those museums, named, for a caller who may correct the work. Null for a reader."
+          },
+          "made": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MadeDate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "image_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image_credit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImageCredit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "is_iconic": {
+            "type": "boolean"
+          },
+          "found_at": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "qid": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "qid",
+                  "label"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where the object was dug up, for the kind whose works are finds (ADR-0058)."
+          },
+          "found_at_site": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LinkedPlace"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The site row that spot names, where the catalogue holds one a reader may open (#894)."
+          },
+          "from_site": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LinkedPlace"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The site a curator confirmed the work comes from, where its item names no place of discovery (#2242)."
+          },
+          "sitelinks_count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "kind_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "description": "The kinds that hold the work here, by the memberships that place it, in display order (#1263). Empty where no offered membership places it: the work is the place's, whichever kind is chosen."
+          },
+          "wikipedia_url": {
+            "description": "The work's English Wikipedia article, as the last works run read it (#1608).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "wikipedia_read": {
+            "type": "boolean",
+            "description": "Whether a works run has read the article: false for a work no run has asked about, whose card keeps the redirect link."
+          },
+          "left": {
+            "$ref": "#/components/schemas/WorkLeft"
+          }
+        },
+        "required": [
+          "id",
+          "external_id",
+          "name",
+          "treasure_type",
+          "artists",
+          "artists_curated",
+          "curated_fields",
+          "venue_count",
+          "venues",
+          "made",
+          "image_url",
+          "image_credit",
+          "is_iconic",
+          "found_at",
+          "found_at_site",
+          "from_site",
+          "sitelinks_count",
+          "kind_ids",
+          "wikipedia_url",
+          "wikipedia_read",
+          "left"
+        ],
+        "additionalProperties": false,
+        "description": "A work that was at the place and left on a stated day (#2622)."
       },
       "OperationProgressAnswer": {
         "type": "object",
@@ -49429,6 +49624,109 @@
         ],
         "additionalProperties": false,
         "description": "What a curator's correction to a work did."
+      },
+      "WorkLeft": {
+        "type": "object",
+        "properties": {
+          "ending": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "moved",
+                  "stolen",
+                  "lost",
+                  "destroyed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How the work left, where its source says: moved to another place, stolen, lost (where it went is not known), or destroyed."
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991,
+                    "description": "A year before the common era is negative."
+                  },
+                  "month": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "day": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "span": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "decade",
+                          "century",
+                          "millennium"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "A decade, century or millennium stated by one of its years."
+                  },
+                  "circa": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day",
+                  "span",
+                  "circa"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When it left, to its precision."
+          },
+          "tickable": {
+            "type": "boolean",
+            "description": "Whether seeing it here can be recorded: not where it left before 1900 (ADR-0225 decision 44)."
+          }
+        },
+        "required": [
+          "ending",
+          "until",
+          "tickable"
+        ],
+        "additionalProperties": false,
+        "description": "When and how a work left the place (#2622)."
       },
       "WorkVenue": {
         "type": "object",

@@ -13,8 +13,8 @@ import { MEMBERSHIPS, linkKindsSql, membershipOfferedSql, placeOfferedSql, rowKi
 import {
   hideLostSql,
   readableByIdSql,
-  linkedForReaderSql,
-  offeredLinkSql,
+  linkSeenOnVisitSql,
+  placedLinkSql,
   publishedContentSql,
   venueCountSql,
   venuesSql,
@@ -29,6 +29,7 @@ import type {
 import { placeAtWriteSql } from '../../db/visits.js';
 import { claimedSql } from '../../db/claims.js';
 import { findSpotJsonSql, madeJsonSql } from '../../db/workColumns.js';
+import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 
 /**
  * Get contents (treasures) for an experience
@@ -70,6 +71,9 @@ export async function getExperienceTreasures(
       -- The kinds that hold the work here, so a place in several lists each
       -- work once and marks it with its kinds (#1263).
       ${linkKindsSql('et')} AS kind_ids,
+      -- Whether the work is here today, and where it is not, when and how it
+      -- left (#2622): the last period of the link, which has ended.
+      et.here_today, ${workLeftSql('et')} AS left_at,
       -- Beside the picture, as it is on the object itself: these files are
       -- served from Wikimedia Commons and a share of them are CC BY or CC BY-SA,
       -- which of a screen that shows a picture ask one thing -- that whoever
@@ -142,16 +146,39 @@ export async function getExperienceTreasures(
       -- Not widened with them: a link the source stopped placing here is not
       -- an unread row a curator is being asked about, it is a work the run
       -- found elsewhere or nowhere (ADR-0044), and a curator's list showing it
-      -- would put back on screen what the run took off.
-      AND ${offeredLinkSql('et')}
+      -- would put back on screen what the run took off. A work that left on a
+      -- stated day is still placed, and goes to the section (#2622).
+      AND ${placedLinkSql('et')}
     ORDER BY t.sitelinks_count DESC
   `, [experienceId, maySeeUnread]);
 
+  const today = result.rows.filter((row) => row.here_today);
   return {
     experienceId,
-    treasures: result.rows.map(treasureOf),
-    total: result.rows.length,
+    treasures: today.map(treasureOf),
+    total: today.length,
+    // Only a dated departure: a work that left on a day nobody states stays off both lists.
+    noLonger: result.rows.flatMap((row) => (row.here_today || !row.left_at?.until ? [] : [{ ...treasureOf(row), left: row.left_at }])),
   };
+}
+
+/**
+ * When and how a work left the place, as `json`: the end of the link's last
+ * period, how it ended, and whether seeing it here can be recorded (no end
+ * before `FIRST_VISIT_YEAR`, as a place's section reads it). Null on a link
+ * with no ended period. `link` is the `experience_treasures` alias.
+ */
+function workLeftSql(link: string): string {
+  return `(SELECT json_build_object(
+             'ending', lp.ending,
+             'until', CASE WHEN lp.until_year IS NULL THEN NULL ELSE json_build_object(
+               'year', lp.until_year, 'month', lp.until_month, 'day', lp.until_day,
+               'span', lp.until_span, 'circa', lp.until_circa) END,
+             'tickable', lp.until_last IS NULL OR lp.until_last >= date_first(${FIRST_VISIT_YEAR}, NULL, NULL, NULL))
+           FROM experience_treasure_periods lp
+          WHERE lp.link_id = ${link}.id AND lp.ended
+          ORDER BY lp.ordinal DESC
+          LIMIT 1)`;
 }
 
 /**
@@ -179,7 +206,7 @@ export async function getViewedTreasureIds(
     query += `
       JOIN experience_treasures et ON uvt.treasure_id = et.treasure_id
       WHERE uvt.user_id = $1 AND et.experience_id = $2
-        AND ${offeredLinkSql('et')}
+        AND ${placedLinkSql('et')}
     `;
     params.push(experienceId);
   } else {
@@ -247,7 +274,7 @@ export async function markTreasureViewed(
       `SELECT 1 FROM experience_treasures et
          JOIN experiences e ON e.id = et.experience_id
         WHERE et.experience_id = $1 AND et.treasure_id = $2
-          AND ${linkedForReaderSql()}`,
+          AND ${linkSeenOnVisitSql()}`,
       [experienceId, treasureId],
     );
     if (linkResult.rows.length > 0) {

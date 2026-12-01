@@ -40,7 +40,7 @@ import {
   KINDS, MEMBERSHIPS, kindRecordSql, membershipAdmittedSql, membershipCrowdedSql, membershipOfferedSql, partRecordSql,
   partRecordUnreadSql,
 } from '../../db/membership.js';
-import { offeredLinkSql, offeredLocationSql } from '../../db/readerPredicates.js';
+import { offeredLocationSql, placedLinkSql } from '../../db/readerPredicates.js';
 import { heldFieldAnsweredSql, heldPartAnsweredSql } from './heldDecisions.js';
 import { answeringPlaceSql, somePointShownSql } from '../../db/placePoints.js';
 
@@ -221,7 +221,7 @@ export function unplacedContentsMembershipSql(experienceIdExpr: string): string 
 export function contentsRowsSql(alias: string, membership: string, which: 'unread' | 'refused'): string {
   const point = which === 'unread' ? pointAskedUnreadSql('el') : 'el.refused_at IS NOT NULL';
   const link = which === 'unread'
-    ? `${offeredLinkSql('et')} AND ${unreadLinkSql('et', 't')}`
+    ? `${placedLinkSql('et')} AND ${unreadLinkSql('et', 't')}`
     : 'et.refused_at IS NOT NULL';
   const place = `${alias}.id`;
   const asked = `${point}

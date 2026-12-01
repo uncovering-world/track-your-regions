@@ -32,7 +32,7 @@ import { pool, rollbackQuietly } from '../../db/index.js';
 import { placeAfterRelease } from './publishContents.js';
 import { OBJECT_LOCK } from '../../db/locks.js';
 import { resolveExperienceScope } from './experienceScope.js';
-import { offeredLinkSql, offeredLocationSql } from '../../db/readerPredicates.js';
+import { offeredLocationSql, placedLinkSql } from '../../db/readerPredicates.js';
 import { contentsAnswerableSql, unreadLinkSql, unreadPointSql } from './waitingCounts.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceCurationRoutes } from '../../routes/experienceRoutes.js';
@@ -190,7 +190,7 @@ describe('refuseContents', () => {
 
     const links = client.queries.find(q => q.sql.includes('UPDATE experience_treasures'));
     expect(links?.sql).toContain(unreadLinkSql('et', 't'));
-    expect(links?.sql).toContain(offeredLinkSql('et'));
+    expect(links?.sql).toContain(placedLinkSql('et'));
     expect(links?.sql).not.toContain('UPDATE treasures ');
     // The link's own state goes pending with the mark: a link unread only
     // because its work is pending would otherwise surface the day the work is

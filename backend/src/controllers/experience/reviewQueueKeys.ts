@@ -59,7 +59,7 @@ import { QUEUE_KINDS, WAITING_SUBS, type QueueKind, type WaitingSub } from './re
 import { MEMBERSHIPS, claimsFacingSql, membershipOfferedSql, placeSourceIdsSql, kindRecordSql } from '../../db/membership.js';
 import { linkableFindSql, mayBeFindOriginSql } from './siteFinds.js';
 import { CURATOR_SCOPED_REGIONS_CTE, curatorPlaceScopeExists, curatorUnrestrictedScopeExists } from '../../middleware/auth.js';
-import { offeredLinkSql } from '../../db/readerPredicates.js';
+import { placedLinkSql } from '../../db/readerPredicates.js';
 import { contentsWaitingSql, linkMembershipSql, pointAskedUnreadSql, pointMembershipSql, unreadLinkSql } from './waitingCounts.js';
 import { CLAIM_KEY_BY_FAMILY, CURATED_KEY_BY_FIELD } from '../../services/sync/changeSet.js';
 import { answeredValueSql } from '../../services/sync/makerWrites.js';
@@ -284,7 +284,7 @@ function contentsKeysSql(membershipScopeFilter: string): string {
                      AND ${pointMembershipSql('el')} = m.id),
                  (SELECT max(et.created_at) FROM experience_treasures et
                     JOIN treasures t ON t.id = et.treasure_id
-                   WHERE et.experience_id = e.id AND ${offeredLinkSql('et')}
+                   WHERE et.experience_id = e.id AND ${placedLinkSql('et')}
                      AND ${unreadLinkSql('et', 't')}
                      AND ${linkMembershipSql('et')} = m.id)
                ), 'contents'

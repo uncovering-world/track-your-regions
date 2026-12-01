@@ -115,25 +115,40 @@ export interface LifetimeDecision {
 /** The field a membership's own standing is filed under. */
 export const MEMBERSHIP_STOOD_FIELD = 'stood-in-kind';
 
-/** The same period: its dates, whether it ended, how, and what it is called. Where it was read from is not compared. */
-const samePeriod = (a: SourcedPeriod, b: SourcedPeriod): boolean =>
-  a.ended === b.ended && samePlaceDate(a.from, b.from) && samePlaceDate(a.until, b.until) && a.ending === b.ending && a.what === b.what;
+/**
+ * What the gate compares of a period, a place's or a work's at a place
+ * (`museum/linkPeriodWrites.ts`, #2622): its dates, whether it ended, how,
+ * and what it is called where it is named.
+ */
+export interface GatedPeriod {
+  from: SourcedDate | null;
+  ended: boolean;
+  until: SourcedDate | null;
+  ending: string | null;
+  what?: string | null;
+}
 
-export const sameList = (a: readonly SourcedPeriod[], b: readonly SourcedPeriod[]): boolean =>
+/** The same period: its dates, whether it ended, how, and what it is called. Where it was read from is not compared. */
+const samePeriod = (a: GatedPeriod, b: GatedPeriod): boolean =>
+  a.ended === b.ended && samePlaceDate(a.from, b.from) && samePlaceDate(a.until, b.until) && a.ending === b.ending
+  && (a.what ?? null) === (b.what ?? null);
+
+export const sameList = (a: readonly GatedPeriod[], b: readonly GatedPeriod[]): boolean =>
   a.length === b.length && a.every((period, index) => samePeriod(period, b[index]));
 
 /**
- * Whether `next` only fills `held` in (ADR-0217 decision 3): no period fewer,
+ * Whether `next` only fills `held` in (ADR-0217 decision 3), a place's list or
+ * a work's at a place (`museum/linkPeriodWrites.ts`): no period fewer,
  * every start the place holds still a start, every end still an end and told
  * the same way where the place says how, an end with no date among them, and
  * the place standing or not today as it was. A view that drops a held date, moves 1883 to 1881, closes the last
  * standing period or opens the place's only one on a day still ahead (a museum
  * with no period, reported as opening on 1 May 2027) is not one.
  */
-function fills(standing: boolean, held: readonly SourcedPeriod[], next: readonly SourcedPeriod[], today: CalendarDay): boolean {
+export function fills(standing: boolean, held: readonly GatedPeriod[], next: readonly GatedPeriod[], today: CalendarDay): boolean {
   if (next.length < held.length) return false;
   if (standing && standsBy(held, today) !== standsBy(next, today)) return false;
-  const toldTheSame = (period: SourcedPeriod, other: SourcedPeriod): boolean =>
+  const toldTheSame = (period: GatedPeriod, other: GatedPeriod): boolean =>
     other.ended && (period.ending === null || period.ending === other.ending);
   return held.every((period) =>
     (period.from === null || next.some((other) => samePlaceDate(period.from, other.from)))

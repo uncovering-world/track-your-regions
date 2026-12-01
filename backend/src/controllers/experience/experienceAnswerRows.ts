@@ -13,7 +13,7 @@
 import type { PlaceDate } from '@tyr/shared/lifetime';
 import type {
   CommemoratedSubject, Experience, ExperienceDetail, NoLongerExperience, NoLongerMark, ExperienceRegionRef, ExperienceSearchResult, ExperienceTreasure, ImageCredit,
-  LinkedPlace, PlaceFocus, PlaceKind, PlaceTime, SiteFind, WorkVenue,
+  LinkedPlace, PlaceFocus, PlaceKind, PlaceTime, SiteFind, WorkLeft, WorkVenue,
 } from '../../api/responses/experiences.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 import type { TextSource } from '@tyr/shared/textCredits';
@@ -368,6 +368,10 @@ export interface TreasureRow {
   kind_ids: number[];
   wikipedia_url: string | null;
   wikipedia_read: boolean;
+  /** Whether the work is here today (`experience_treasures.here_today`, #2622). */
+  here_today: boolean;
+  /** Where it is not: when and how it left, as `workLeftSql` builds it. */
+  left_at: WorkLeft | null;
 }
 
 export function treasureOf(row: TreasureRow): ExperienceTreasure {

@@ -24,7 +24,7 @@ import { pool, rollbackQuietly } from '../../db/index.js';
 import { createError, notFound } from '../../middleware/errorHandler.js';
 import type { editWorkBodySchema, workEditParamsSchema } from '../../types/index.js';
 import { resolveExperienceScope } from './experienceScope.js';
-import { offeredLinkSql } from '../../db/readerPredicates.js';
+import { placedLinkSql } from '../../db/readerPredicates.js';
 import { creditForOneImage, type ImageCredit } from '../../services/sync/imageCredit.js';
 import { userAgent } from '../../config/userAgent.js';
 import { lockExperience } from '../../db/experienceWriter.js';
@@ -101,7 +101,7 @@ export async function editWork(
     `SELECT 1
        FROM experience_treasures et
       WHERE et.experience_id = $1 AND et.treasure_id = $2
-        AND ${offeredLinkSql('et')}`,
+        AND ${placedLinkSql('et')}`,
     [experienceId, treasureId],
   );
   if (found.rows.length === 0) {

@@ -9,6 +9,7 @@ import type { Maker } from '@tyr/shared/makers';
 import type { PlaceDate } from '@tyr/shared/lifetime';
 import type { Operation } from '../operationProgress.js';
 import type { FieldChange } from './changeSet.js';
+import type { LinkPeriod } from '../../db/linkPeriodsWriter.js';
 
 /**
  * Progress tracking for background sync operations
@@ -307,6 +308,14 @@ export interface ProcessedContent {
    * Iconic below the sitelinks line. Absent on a run with no door.
    */
   readIconic?: boolean;
+  /**
+   * When the work was at this place, as the run reads it (`museum/linkPeriods.ts`,
+   * #2622): an open period from the earliest start where it hangs today, the
+   * departures where it left on a stated day, and an empty list where the
+   * statements date nothing. **Absent** where the kind reads none, and the link
+   * keeps what it holds.
+   */
+  linkPeriods?: readonly LinkPeriod[];
 }
 
 /**

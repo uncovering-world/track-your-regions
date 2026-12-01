@@ -61,14 +61,15 @@ const lastClient = async () => await mockedConnect.mock.results.at(-1)?.value;
 const sentSql = () => mockedQuery.mock.calls.map(c => String(c[0]));
 
 /**
- * A fresh statement stream: the scripted answers first, then an empty answer
- * to anything unscripted. The lock a transaction opens with reads its rows
- * (`lockExperience`), so an unscripted statement has to answer as a real one
- * would — with no rows — rather than with nothing at all.
+ * A fresh statement stream: the scripted answers first, then an answer to
+ * anything unscripted as a real statement would give it. The lock a transaction
+ * opens with reads the museum's row (`lockExperience`) and finds it, since the
+ * writes under the lock require it; anything else answers with no rows.
  */
 const resetQueries = () => {
   mockedQuery.mockReset();
-  mockedQuery.mockResolvedValue({ rows: [] });
+  mockedQuery.mockImplementation(async (sql: unknown, params?: unknown[]) => (
+    /^SELECT id FROM experiences WHERE id = \$1/.test(String(sql)) ? { rows: [{ id: params?.[0] }] } : { rows: [] }));
 };
 
 beforeEach(() => {
@@ -140,8 +141,9 @@ function scriptWorks(...links: ScriptedWork[]) {
       // four would let a regression widening the clause pass unnoticed.
       rows: [{ id: 900 + index, name }],
     });
+    // The link the statement wrote or found, whether it was new, and whether a reader saw it before.
     mockedQuery.mockResolvedValueOnce({
-      rows: kind === 'new' ? [{ treasure_id: 900 + index }] : [],
+      rows: [{ link_id: 1900 + index, inserted: kind === 'new', hidden: false }],
     });
   });
 }
@@ -495,7 +497,7 @@ describe('the works delta a museum run reports', () => {
     }]);
     // The claim held, so the statement wrote the stored name back over itself.
     mockedQuery.mockResolvedValueOnce({ rows: [{ id: 900, name: 'La Gioconda' }] });
-    mockedQuery.mockResolvedValueOnce({ rows: [{ treasure_id: 900 }] });
+    mockedQuery.mockResolvedValueOnce({ rows: [{ link_id: 1900, inserted: true, hidden: false }] });
 
     const delta = await upsertMuseumTreasures(EXPERIENCE_ID, [artwork()]);
 
@@ -802,7 +804,7 @@ describe('a visible work under a gated source', () => {
   function scriptHeld(wasHeld: boolean, stored: Partial<typeof GLASS> = {}) {
     scriptStored([{ ...GLASS, ...stored }]);
     mockedQuery.mockResolvedValueOnce({ rows: [{ id: 900, name: 'The Wine Glass', was_held: wasHeld }] });
-    mockedQuery.mockResolvedValueOnce({ rows: [] });
+    mockedQuery.mockResolvedValueOnce({ rows: [{ link_id: 1900, inserted: false, hidden: false }] });
   }
 
   beforeEach(() => {
@@ -880,9 +882,9 @@ describe('a visible work under a gated source', () => {
   it('rolls back and rethrows when the pointer cannot be written, releasing the client as marked', async () => {
     scriptHeld(true);
     const failure = new Error('deadlock detected');
-    mockedQuery.mockImplementation(async (sql: string) => {
+    mockedQuery.mockImplementation(async (sql: string, params?: unknown[]) => {
       if (POINTER.test(sql)) throw failure;
-      return { rows: [] };
+      return /^SELECT id FROM experiences WHERE id = \$1/.test(sql) ? { rows: [{ id: params?.[0] }] } : { rows: [] };
     });
     mockedRollback.mockResolvedValueOnce(failure);
 
@@ -1016,7 +1018,7 @@ describe('the links of works a run no longer places here', () => {
   it('reconciles only after every work is written', async () => {
     scriptStored([]);
     mockedQuery.mockResolvedValueOnce({ rows: [{ id: 900, name: 'Mona Lisa' }] });
-    mockedQuery.mockResolvedValueOnce({ rows: [{ treasure_id: 900 }] });
+    mockedQuery.mockResolvedValueOnce({ rows: [{ link_id: 1900, inserted: true, hidden: false }] });
     mockedQuery.mockRejectedValueOnce(new Error('connection reset'));
 
     await expect(upsertMuseumTreasures(EXPERIENCE_ID, [

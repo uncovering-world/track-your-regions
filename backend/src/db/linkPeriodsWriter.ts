@@ -23,7 +23,7 @@
 
 import type { PoolClient } from 'pg';
 import {
-  latestDayOnEarth, periodOf, periodsFault, PLACE_STOOD, type CalendarDay, type LinkEnding,
+  DATE_SPANS, latestDayOnEarth, LINK_ENDINGS, periodOf, periodsFault, PLACE_STOOD, type CalendarDay, type LinkEnding,
 } from '@tyr/shared/lifetime';
 import type { LockedExperience } from './experienceWriter.js';
 import { CURATOR_SOURCE_ID } from './membership.js';
@@ -44,8 +44,11 @@ export interface LinkPeriod {
 export interface HeldLinkPeriods {
   periods: readonly LinkPeriod[];
   sourceId: number;
-  /** The curator who decided them, or null for a run's. */
-  decidedBy: number | null;
+  /**
+   * A curator decided them: `decided_at` is set, which outlives the curator's
+   * account (`decided_by` is nulled when it is deleted), so the list stays theirs.
+   */
+  decided: boolean;
 }
 
 /**
@@ -167,8 +170,7 @@ export async function writeLinkPeriods(
 
 /**
  * Write a source's whole view of a link's periods, as its run reads them on
- * every pass: what a curator's yes to a held view writes onto the link
- * (`linkViewOf`). A view written as it stands rewrites no row.
+ * every pass. A view written as it stands rewrites no row.
  */
 export async function writeLinkView(
   client: PoolClient, lock: LockedExperience, linkId: number, sourceId: number, periods: readonly LinkPeriod[],
@@ -199,7 +201,7 @@ interface PeriodRow {
   until_year: number | null; until_month: number | null; until_day: number | null; until_span: SourcedDate['span']; until_circa: boolean;
   until_property: string | null; until_statement: string | null;
   ending: LinkEnding | null;
-  source_id?: number; decided_by?: number | null;
+  source_id?: number; decided?: boolean;
 }
 
 const dateOf = (
@@ -222,27 +224,47 @@ export async function heldLinkPeriodsOf(
   const held = new Map<number, HeldLinkPeriods>();
   if (linkIds.length === 0) return held;
   const { rows } = await client.query<PeriodRow>(
-    `SELECT link_id, ${COLUMN_LIST}, source_id, decided_by FROM experience_treasure_periods
+    `SELECT link_id, ${COLUMN_LIST}, source_id, decided_at IS NOT NULL AS decided FROM experience_treasure_periods
       WHERE link_id = ANY($1::int[]) ORDER BY link_id, ordinal`,
     [linkIds],
   );
   for (const row of rows) {
-    const one = held.get(row.link_id) ?? { periods: [], sourceId: row.source_id as number, decidedBy: null };
+    const one = held.get(row.link_id) ?? { periods: [], sourceId: row.source_id as number, decided: false };
     held.set(row.link_id, {
       periods: [...one.periods, periodOfRow(row)],
       sourceId: one.sourceId,
-      decidedBy: one.decidedBy ?? row.decided_by ?? null,
+      decided: one.decided || row.decided === true,
     });
   }
   return held;
 }
 
-/** A source's view of a link's periods, in time order: what a curator's yes to a held view writes onto the link. */
-export async function linkViewOf(client: Pick<PoolClient, 'query'>, linkId: number, sourceId: number): Promise<LinkPeriod[]> {
-  const { rows } = await client.query<PeriodRow>(
-    `SELECT link_id, ${COLUMN_LIST} FROM experience_treasure_period_views
-      WHERE link_id = $1 AND source_id = $2 ORDER BY ordinal`,
-    [linkId, sourceId],
-  );
-  return rows.map(periodOfRow);
+/** One end of a period as the change set filed it, or null where it holds none. */
+function filedDate(value: unknown): SourcedDate | null {
+  if (typeof value !== 'object' || value === null) return null;
+  const date = value as Partial<Record<keyof SourcedDate, unknown>>;
+  if (typeof date.year !== 'number') return null;
+  const orNull = <T>(field: unknown, is: (one: unknown) => one is T): T | null => (is(field) ? field : null);
+  const isNumber = (one: unknown): one is number => typeof one === 'number';
+  const isString = (one: unknown): one is string => typeof one === 'string';
+  return {
+    year: date.year, month: orNull(date.month, isNumber), day: orNull(date.day, isNumber),
+    span: DATE_SPANS.find((span) => span === date.span) ?? null,
+    circa: date.circa === true, property: orNull(date.property, isString), statement: orNull(date.statement, isString),
+  };
+}
+
+/**
+ * The periods a held change filed, as the curator saw them on the card: what
+ * a yes writes onto the link, whatever the source's view has become since. A
+ * value that is no list of periods is none; the writer still checks the list.
+ */
+export function linkPeriodsOfValue(value: unknown): LinkPeriod[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((item): LinkPeriod[] => {
+    const period = item as Partial<Record<keyof LinkPeriod, unknown>> | null;
+    if (!period || typeof period.ended !== 'boolean') return [];
+    const ending = LINK_ENDINGS.find((word) => word === period.ending) ?? null;
+    return [{ from: filedDate(period.from), ended: period.ended, until: filedDate(period.until), ending }];
+  });
 }

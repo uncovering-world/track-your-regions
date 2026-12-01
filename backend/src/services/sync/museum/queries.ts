@@ -45,7 +45,8 @@ import {
 } from '../wikidataQueries.js';
 import { readsSubset } from '../subset/reader.js';
 import { liveTimeOf } from '../wikidataYears.js';
-import { madeDateOf } from '../statedDate.js';
+import { madeDateOf, type StatedDate } from '../statedDate.js';
+import { statementTimeOf } from './linkPeriods.js';
 import { CIRCA } from '../subset/standing.js';
 import type { PlaceDate } from '@tyr/shared/lifetime';
 import {
@@ -439,6 +440,27 @@ export interface RawStatement {
   /** Set on a statement Wikipedia's collection categories make where Wikidata makes none (ADR-0166). */
   via?: 'wikipedia';
   rank: 'preferred' | 'normal';
+  /**
+   * Whether the statement carries an end time (`pq:P582`), an end of unknown
+   * value among them: the work has left the venue it names, and placement
+   * reads none such (`standing` in `placement.ts`). Absent on a statement
+   * Wikipedia makes.
+   */
+  ended?: boolean;
+  /** The statement and when it held, for when the work was at a place (`linkPeriods.ts`, #2622). Absent on a statement Wikipedia makes. */
+  held?: StatementTime;
+}
+
+/** When one venue statement held, as `statementTimeOf` reads its start and end times. */
+export interface StatementTime {
+  /** The statement's id (`Q1169395$…`). */
+  statement: string;
+  /** The earliest start time (`P580`) a date can hold, or null. */
+  from: PlaceDate | null;
+  /** The latest end time (`P582`) a date can hold, or null: none, or one of unknown value. */
+  until: PlaceDate | null;
+  /** The end causes (`P1534`) it names, sorted. */
+  causes: string[];
 }
 
 /** The query service's spelling of an unknown value: a skolem node, not an entity. */
@@ -448,16 +470,59 @@ function statementBranch(property: 'P195' | 'P276'): string {
   return `{
       ?w p:${property} ?st .
       ?st ps:${property} ?venue ; wikibase:rank ?rank .
-      FILTER NOT EXISTS { ?st pq:P582 ?ended }
       BIND("${property}" AS ?rel)
     }`;
 }
 
 /**
- * Where a batch of works says it is, statement by statement, with the rank Wikidata gives each.
+ * The time qualifiers of the statements read: one row per value, an end of
+ * unknown value bound as `?ended` alone, an end cause as `?cause`.
+ */
+const STATEMENT_TIMES = `
+      OPTIONAL { ?st pqv:P580 [ wikibase:timeValue ?from ; wikibase:timePrecision ?fromPrecision ] }
+      OPTIONAL { ?st pq:P582 ?ended }
+      OPTIONAL { ?st pqv:P582 [ wikibase:timeValue ?until ; wikibase:timePrecision ?untilPrecision ] }
+      OPTIONAL { ?st pq:P1534 ?cause }`;
+
+/** One statement as its rows answer it, gathered before it is read. */
+interface StatementRows {
+  statement: RawStatement;
+  id: string;
+  starts: StatedDate[];
+  ends: StatedDate[];
+  causes: string[];
+}
+
+/** One row's statement, not yet dated, or null for a row that names no venue or is deprecated. */
+function statementOfRow(row: SparqlBinding): RawStatement | null {
+  const work = extractQid(row.w?.value ?? '');
+  const value = row.venue?.value ?? '';
+  const unknown = value.startsWith(UNKNOWN_VALUE_PREFIX);
+  const venue = extractQid(value);
+  const property = row.rel?.value;
+  const rank = row.rank?.value ?? '';
+  if (!isQid(work) || (!unknown && !isQid(venue))) return null;
+  if (property !== 'P195' && property !== 'P276') return null;
+  if (rank.endsWith('#DeprecatedRank')) return null;
+  return {
+    work, venue: unknown ? null : venue, property,
+    rank: rank.endsWith('#PreferredRank') ? 'preferred' : 'normal', ended: false,
+  };
+}
+
+/** A time the service bound as a date: never Julian, since the service writes a Julian day as its Gregorian one. */
+const liveDate = (value: SparqlBinding[string] | undefined, precision: SparqlBinding[string] | undefined): StatedDate[] => {
+  const time = liveTimeOf(value, precision);
+  return time ? [{ time, julian: false, circa: false }] : [];
+};
+
+/**
+ * Where a batch of works says it is, and was, statement by statement, with the rank Wikidata
+ * gives each and when it held (`StatementTime`).
  *
- * A statement carrying `pq:P582` (end time) is a loan that has ended or a transfer already made,
- * and is dropped in the query. A statement ranked deprecated is dropped in the parser: the two
+ * A statement carrying `pq:P582` (end time) is a loan that has ended or a transfer already made:
+ * it is kept, marked `ended`, for when the work was at a place (#2622), and placement reads none
+ * such (`standing` in `placement.ts`). A statement ranked deprecated is dropped in the parser: the two
  * ranks placement understands are `preferred` and `normal`, and a deprecated value is one
  * Wikidata itself marks as wrong — carrying it in as `normal` would give a known-wrong venue the
  * same standing as a correct one. A statement whose value is *unknown* is kept with no venue:
@@ -470,30 +535,31 @@ export async function fetchVenueStatements(
   if (!workQids.length) return [];
   if (readsSubset(sparql)) return subsetVenueStatements(workQids);
   const rows = await sparql(`
-    SELECT ?w ?rel ?venue ?rank WHERE {
+    SELECT ?w ?rel ?venue ?rank ?st ?from ?fromPrecision ?ended ?until ?untilPrecision ?cause WHERE {
       VALUES ?w { ${values(workQids)} }
       ${statementBranch('P195')} UNION ${statementBranch('P276')}
+      ${STATEMENT_TIMES}
     }`, { kind: 'statements', label: `venue statements for ${workQids.length} works` });
 
-  const out: RawStatement[] = [];
+  const byStatement = new Map<string, StatementRows>();
   for (const row of rows) {
-    const work = extractQid(row.w?.value ?? '');
-    const value = row.venue?.value ?? '';
-    const unknown = value.startsWith(UNKNOWN_VALUE_PREFIX);
-    const venue = extractQid(value);
-    const property = row.rel?.value;
-    const rank = row.rank?.value ?? '';
-    if (!isQid(work) || (!unknown && !isQid(venue))) continue;
-    if (property !== 'P195' && property !== 'P276') continue;
-    if (rank.endsWith('#DeprecatedRank')) continue;
-    out.push({
-      work,
-      venue: unknown ? null : venue,
-      property,
-      rank: rank.endsWith('#PreferredRank') ? 'preferred' : 'normal',
-    });
+    const statement = statementOfRow(row);
+    if (!statement) continue;
+    // The service names a statement `wds:Q1169395-…`; the item's JSON and the subset write `Q1169395$…`.
+    const id = (row.st?.value ?? '').replace(/^.*\/statement\//, '').replace('-', '$');
+    // A row that names no statement is one by what it states, so two of them never merge.
+    const key = id || `${statement.work}|${statement.venue ?? ''}|${statement.property}|${statement.rank}`;
+    const one = byStatement.get(key) ?? { statement, id, starts: [], ends: [], causes: [] };
+    if (row.ended) one.statement.ended = true;
+    one.starts.push(...liveDate(row.from, row.fromPrecision));
+    one.ends.push(...liveDate(row.until, row.untilPrecision));
+    const cause = extractQid(row.cause?.value ?? '');
+    if (isQid(cause)) one.causes.push(cause);
+    byStatement.set(key, one);
   }
-  return out;
+  return [...byStatement.values()].map((one) => ({
+    ...one.statement, held: statementTimeOf(one.id, one.starts, one.ends, one.causes),
+  }));
 }
 
 // =============================================================================
