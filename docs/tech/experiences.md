@@ -1411,10 +1411,12 @@ Treasures are independently trackable things inside venue experiences. Currently
 - `experience_treasures`: many-to-many junction linking treasures to venue experiences. A link
   carries `missing_since` (ADR-0044): set by a run that cleared the works coverage floor and no
   longer places the work here, cleared by any run that places it here again, never deleted — the
-  row is what a viewed record points at. Every reader-facing read of a museum's works carries
-  `offeredLinkSql` (`missing_since IS NULL`), including both publish statements; the two lookups
-  that merely locate a global work through any link (`recordedTreasureSql`, the credit-waiting
-  assertion) deliberately do not
+  row is what a viewed record points at. A link the source still places is `placedLinkSql`
+  (`missing_since IS NULL`), which the curator's surfaces, the review queue and both publish
+  statements read, so a work that left can still be asked and published; what hangs there today is
+  `offeredLinkSql`, placed and `here_today` (§ When a work was at a place), which every
+  reader-facing count and list reads; the two lookups that merely locate a global work through any
+  link (`recordedTreasureSql`, the credit-waiting assertion) deliberately read neither
 - `experience_treasure_placements`: which memberships place a link (ADR-0084, #1252). A place two
   sources fill holds what each source places there — the Louvre's paintings through Art Museums,
   its finds through Archaeology — and a work both place is one link with two placements. A run
@@ -1434,12 +1436,89 @@ Treasures are independently trackable things inside venue experiences. Currently
   Wikidata names the holder, and a work shelved at one museum and stated at another reads right at
   each. The arrival row's "placed by Wikipedia's list" is read off this museum's placement
   (`reviewQueueContents.ts`)
-- `experience_treasures.here_today`: declared, true, and read by nothing yet; the periods of a link
-  that would set it are built with their reader (#2622)
+- `experience_treasure_periods`, `experience_treasure_period_views`: when a work was at a place,
+  and each source's view of it (§ When a work was at a place)
 - `find_site_links`, `experience_hand_overs`: a find's site proposed from its own coordinate
   (§ A find's site from its own coordinate) and a work one kind refused as held by another
   (ADR-0102), in the same domain file
 - `user_viewed_treasures`: per-user treasure tracking
+
+#### When a work was at a place (#2622, #2651, [ADR-0217](../decisions/0217-time-in-the-catalogue-is-held-as-periods-and-the-catalogue-is-read-as-of-a-date.md) decision 4)
+
+A link holds periods: `experience_treasure_periods`, one history per link in time order, each with
+its start and end as precisely as the source states them, the property and statement each was read
+from, and how it ended (`ending`, `LINK_ENDINGS` in `@tyr/shared/lifetime`: moved, stolen, lost or
+destroyed). *The Concert* was at the Isabella Stewart Gardner Museum from 1892 until 18 March 1990,
+one period that ended with the work lost; a link with no period is here at every date, which is
+every link of a work its source does not date. Each source's own view sits beside it
+(`experience_treasure_period_views`), written on every pass, as a place's periods are (§ A place's
+periods). Both are written only by `db/linkPeriodsWriter.ts`, under the place's lock, and the
+schema holds them to one history (`link_periods_hold()`): two periods share no day, the earlier
+ending before the later begins (Guernica's link to MoMA may hold 1939 to 1981 and, had it come
+back, a period from 1992, never a second one from 1958), and no start or end lies after today.
+**Whether the work is there today** (`experience_treasures.here_today`) is derived from them by a
+trigger (`refresh_link_here_today()`): with no period, or with one still open. Every reader-facing
+read of a museum's works, the crowding of a crowded city (`place_shows_works`) and the works
+coverage floor's base (`readPreviousPlacements`) read it; a read as of a date asks
+`linkStoodOnSql(alias, day)`, which finds both of the Gardner's stolen works in 1985 and neither in
+2000 (no screen picks a date yet).
+
+**What the run reads** (`services/sync/museum/linkPeriods.ts`): every location (`P276`) and
+collection (`P195`) statement of a work, ended ones included, with its start and end times and end
+causes (`P1534`), by both doors alike (`queries.ts`, `subset/museum.ts`). Placement reads only the
+statements still standing (`standing` in `placement.ts`), so an ended statement never places a work;
+a work a shelf places keeps Wikidata's ended statements beside the shelf's (`placementOf` in
+`venueSide.ts`).
+A statement that ended gives a period until its end; one with no end, at a venue the work is not at
+today, ends where the next statement of the same property begins, naming somewhere else or an
+unknown value (the Storm on the Sea of Galilee left on the day its collection turned unknown). A
+venue the work is at today holds one open period from the earliest start its standing statements
+give, so a work lent away in 1960 and back in 1961 is at home since its first start and never
+listed as gone there; a stay its own ended statements close before that start is kept before it,
+so a work back at a museum after years elsewhere holds both. Periods that share a day are one, and
+of two ends on one day the statement's own end time stands, with its cause. How a stay a statement
+ends itself ended is read off what held the work on that day (`successorAt`), so a loan over
+before it never makes a later loss read as a move. A list the writer
+would refuse (two periods sharing a day, as a century's stated year can make them) is read as
+nothing rather than failing the run. A departure with no date gives nothing: a work its source merely stopped
+placing is marked missing and hidden, as before. A work the run reads as gone from a venue on a
+stated day is linked there under the museum's lock, in the transaction that writes its periods
+(`linkDepartures` in `treasureWriter.ts`): it is never on today's list in between, never reported
+as an arrival or a return, and the run's reconciliation neither marks nor restores it (`kept` in
+`linkWithdrawal.ts`). A link a mark hid comes back only once its periods say the work left
+(`unhideDeparted`): where a curator's list still holds it here, it stays hidden, as the run that
+stopped placing it left it. Only the Art Museums run reads periods today; the
+Places of worship and Archaeology runs set none, and their links keep what they hold.
+
+**The gate** (`linkPeriodWrites.ts`) reads a link's list as one field, `periods` (`LINK_PERIODS_FIELD`),
+filed on the work's entry of the museum's change row:
+
+- a fill passes (a first date, the work here or gone today as before), and so does a difference
+  that lies wholly before 1900, the year visits are recorded back to (`FIRST_VISIT_YEAR`): no
+  curator is asked how precisely a work left in 1897;
+- an end that takes a work a reader sees off today's list is asked, whatever the source, and
+  written on a link no reader saw (whether a reader sees it is read under the museum's lock, and a
+  link inserted or unmarked by this run was seen by none) (the Concert, hidden while no statement placed it at the Gardner,
+  arrives with its end);
+- any other difference is asked under a gated source where a reader sees the link;
+- a list a curator decided (`decided_at`, which outlives the curator's account), or another source
+  set, is kept, asking only an end a reader would see;
+- a curator's no stands while the view does (`experience_held_decisions`, the work's `periods`).
+
+A held list is asked on the museum's card as a field row (`LeftWorkRows`): the work and its maker,
+Here, Left 18 March 1990 with where the work is since, where it was read (the field's `evidence`:
+the work's item, the property of its last period's end, the day the run read Wikidata) and Keep it
+here or It left. On a yes `publishHeldParts.ts` writes the periods the card showed, the value the
+run filed (`linkPeriodsOfValue`), as the curator's decision, whatever the source's view became
+since, and
+named "dates here" wherever a field's name is said (`fieldMeaning.tsx`).
+
+**What a reader sees**: `GET /api/experiences/:id/treasures` answers the works there today
+(`treasures`) and, apart, the works that left on a known day (`noLonger`), each with how and when it
+left and whether a visit may still be ticked (`left.tickable`: an end in or after 1900). The card
+folds them under "No longer here (2)" after the works (`NoLongerWorks`): at the Gardner, *The
+Concert* and *The Storm on the Sea of Galilee*, each "Missing since 1990". A work seen there
+before it left may still be ticked (`linkSeenOnVisitSql`).
 
 **Which venue a work belongs to is decided, not read.** A source names whatever holds the work —
 often a curatorial department or an exhibition room, neither of which is a venue this catalogue
@@ -4005,8 +4084,9 @@ painting. See [ADR-0023](../decisions/0023-works-first-museum-selection.md).
   museum and no readable link of it stands anywhere yet, so a work that moved under the gate does
   not vanish from every reader until the new link is published; decided from the run's proposal
   (`placedThisRun` in the museum service) and the table together, since the new museum may be
-  written after the old one. Every reader-facing read of a museum's works carries `offeredLinkSql`
-  (`missing_since IS NULL`)
+  written after the old one. Every reader-facing read of today's works carries `offeredLinkSql`
+  (`missing_since IS NULL AND here_today`); the works read takes `placedLinkSql` and answers the
+  works that left on a stated day apart (§ When a work was at a place)
 - Images use remote Wikimedia `Special:FilePath` URLs (not downloaded locally); Wikipedia article
   URL fetched via the same `schema:about` + `schema:isPartOf` SPARQL pattern UNESCO uses
 
