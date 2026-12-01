@@ -699,7 +699,8 @@ function findRow(qid: string, find: FixtureFind, withClass: boolean): SparqlBind
   }
   if (find.year !== undefined) {
     // The service numbers a BC year given to the year astronomically: 575 BC is -574.
-    row.year = { value: String(find.year < 0 ? find.year + 1 : find.year) };
+    const year = find.year < 0 ? find.year + 1 : find.year;
+    row.inception = { value: `${year < 0 ? '-' : ''}${String(Math.abs(year)).padStart(4, '0')}-01-01T00:00:00Z` };
     row.inceptionPrecision = { value: '9' };
   }
   return row;

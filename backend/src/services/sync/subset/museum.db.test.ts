@@ -121,7 +121,7 @@ afterAll(async () => {
 });
 
 const monaLisaRow = {
-  qid: MONA_LISA, label: 'Mona Lisa', sitelinks: EDITIONS.length, creators: ['Leonardo da Vinci'], year: 1503,
+  qid: MONA_LISA, label: 'Mona Lisa', sitelinks: EDITIONS.length, creators: ['Leonardo da Vinci'], made: { year: 1503, month: null, day: null, span: null, circa: false },
   imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/Mona%20Lisa.jpg', type: 'painting', typeQid: PAINTING,
 };
 

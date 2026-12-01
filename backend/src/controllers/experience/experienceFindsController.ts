@@ -1,14 +1,14 @@
 /**
  * The finds dug up at a site, and where each of them is shown (#894).
  *
- * A find is a museum's treasure carrying `metadata.foundAt` — the Wikidata
+ * A find is a museum's treasure carrying a find spot (`found_at_item`) — the Wikidata
  * discovery place the museum door stores (ADR-0058 decision 3) — and the site
  * rows those names point at are places of the Archaeology kind (`type =
  * 'site'`). Both halves are in the catalogue and, until this read, nothing
  * joined them: a traveller at Mycenae could not read that the Mask of Agamemnon
  * is in Athens, and the Rosetta Stone's row named Fort Julien as words.
  *
- * Exact match, and only that: `foundAt.qid = experiences.external_id`. A find
+ * Exact match, and only that: `found_at_item = experiences.external_id`. A find
  * filed under a place *inside* a site — the tomb of Tutankhamun rather than the
  * Valley of the Kings, the House of the Faun rather than Pompeii — is not
  * reached, because following that relation is a source read of the spot's own
@@ -21,6 +21,7 @@ import type { idParamSchema } from '../../types/index.js';
 import { pool } from '../../db/index.js';
 import { MEMBERSHIPS, kindRecordSql, placeOfferedSql } from '../../db/membership.js';
 import { siteFindOf, type SiteFindRow } from './experienceAnswerRows.js';
+import { madeJsonSql } from '../../db/workColumns.js';
 import { readerRegionsJsonSql } from './readerRegions.js';
 // What a find of a site on view is, shared with the count on the site's row in
 // a region's list, so "3 finds on view" and this list cannot disagree (#907).
@@ -67,7 +68,7 @@ export async function getSiteFinds(
 
   const result = await pool.query<SiteFindRow>(`
     SELECT
-      t.id, t.external_id, t.name, t.treasure_type, t.year, t.image_url,
+      t.id, t.external_id, t.name, t.treasure_type, ${madeJsonSql('t')} AS made, t.image_url,
       t.is_iconic, t.sitelinks_count,
       -- Whose photograph, for the same reason every list of works carries it
       -- (ADR-0043): a share of Commons files ask that the author be named

@@ -52,11 +52,11 @@ import { correctWork, lockWork } from './workWriter.js';
 type Claim = WorkEditResult['claimed'][number];
 
 /** The fields a request sent, as the claims it makes. */
-function claimsOf(sent: { name?: unknown; artists?: unknown; year?: unknown; picture?: unknown }): Claim[] {
+function claimsOf(sent: { name?: unknown; artists?: unknown; made?: unknown; picture?: unknown }): Claim[] {
   const claims: Claim[] = [];
   if (sent.name !== undefined) claims.push('name');
   if (sent.artists !== undefined) claims.push('artists');
-  if (sent.year !== undefined) claims.push('year');
+  if (sent.made !== undefined) claims.push('made');
   if (sent.picture !== undefined) claims.push('image_url');
   return claims;
 }
@@ -69,7 +69,7 @@ function withClaims(stored: string[], added: Claim[]): string[] {
 }
 
 export async function editWork(
-  { params: { id: experienceId, treasureId }, body: { name, artists, year, imageUrl }, caller }: {
+  { params: { id: experienceId, treasureId }, body: { name, artists, made: madeDay, imageUrl }, caller }: {
     params: z.output<typeof workEditParamsSchema>; body: z.output<typeof editWorkBodySchema>; caller: Express.User;
   },
 ): Promise<WorkEditResult> {
@@ -80,6 +80,8 @@ export async function editWork(
   // picture at all, and the two must not collapse: one drops a photograph and
   // its credit, the other leaves both alone.
   const picture = imageUrl === undefined ? undefined : (imageUrl || null);
+  // A typed date says what the curator knows, never a span or circa.
+  const made = madeDay === undefined ? undefined : madeDay && { ...madeDay, span: null, circa: false };
 
   // **The work is judged through the experience the curator came from.**
   //
@@ -115,7 +117,7 @@ export async function editWork(
 
   // What this edit claims, decided once: the transaction writes it onto the row
   // and the response reports it, and the two must be the same list.
-  const claims = claimsOf({ name, artists, year, picture });
+  const claims = claimsOf({ name, artists, made, picture });
 
   // Whose photograph the new one is, asked before the transaction opens: it is
   // a request to somebody else's server, and a lock held across one is a lock
@@ -154,7 +156,7 @@ export async function editWork(
     if (!before) throw notFound('Work not found in this experience');
 
     await correctWork(client, locked.lock, treasureId, {
-      name, artists, year, picture, credit,
+      name, artists, made, picture, credit,
       curatedFields: withClaims(before.curated_fields ?? [], claims),
     });
 
@@ -170,7 +172,7 @@ export async function editWork(
         ...(artists === undefined
           ? {}
           : { artists: { old: before.artists ?? [], new: artists } }),
-        ...(year === undefined ? {} : { year: { old: before.year, new: year } }),
+        ...(made === undefined ? {} : { made: { old: before.made, new: made } }),
         // Under the column's name, as its three neighbours are: the trail is
         // read by asking whether it names a column. The credit is not a second
         // entry — it has no claim of its own here and moved as part of this one.

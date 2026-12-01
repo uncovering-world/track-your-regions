@@ -41,7 +41,7 @@
  * a museum's work by the work, which the entry's reference names, and any
  * other place's point by the point. An answer about the place's or a work's
  * fact is about the value, whichever kind's run proposed it (#1599): a no to
- * the Apollo's year AD 120 is a no to Archaeology's AD 120 as well. The type
+ * the Apollo's made date AD 120 is a no to Archaeology's AD 120 as well. The type
  * within a kind is the membership's (ADR-0125), so its answer is the proposing
  * source's (`source_id`) and answers no other kind's run. An entry that resolves
  * to nothing any longer, a line the list has since left, asks nothing: there is

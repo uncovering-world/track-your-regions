@@ -31,6 +31,7 @@ import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceReadRoutes } from '../../routes/experienceRoutes.js';
 import { userRoutes } from '../../routes/userRoutes.js';
 import { linkKindsSql, membershipOfferedSql, placeOfferedSql } from '../../db/membership.js';
+import { findSpotJsonSql, madeJsonSql } from '../../db/workColumns.js';
 
 /** The user routes these specs answer through (ADR-0071). */
 const postViewedTreasure = routeAt(userRoutes, '/me/viewed-treasures/:treasureId', 'post');
@@ -48,7 +49,7 @@ function makeRes() {
  */
 function workRow(over: Record<string, unknown>): Record<string, unknown> {
   return {
-    treasure_type: 'painting', artists: [], artists_curated: false, year: null, curated_fields: [], venue_count: 1,
+    treasure_type: 'painting', artists: [], artists_curated: false, made: null, curated_fields: [], venue_count: 1,
     venues: null, image_url: null, sitelinks_count: 0, is_iconic: false, image_credit: null, found_at: null, found_at_site: null, from_site: null,
     kind_ids: [], wikipedia_url: null, wikipedia_read: false,
     ...over,
@@ -80,7 +81,7 @@ describe('getExperienceTreasures gate', () => {
     // Kanagawa* is eleven of them.
     const work = {
       id: 7705, external_id: 'Q252485', name: 'The Great Wave off Kanagawa',
-      artists: ['Katsushika Hokusai'], artists_curated: false, year: 1830,
+      artists: ['Katsushika Hokusai'], artists_curated: false, made: { year: 1830, month: null, day: null, span: null, circa: false },
       curated_fields: ['name'], venue_count: 11,
     };
     mockedQuery.mockResolvedValueOnce({ rows: [workRow(work)] });
@@ -144,7 +145,7 @@ describe('getExperienceTreasures gate', () => {
     // work row instead of failing anywhere.
     const find = {
       id: 8801, external_id: 'Q48584', name: 'Rosetta Stone',
-      artists: [], artists_curated: false, year: null,
+      artists: [], artists_curated: false, made: null,
       found_at: { qid: 'Q3077898', label: 'Fort Julien' },
     };
     mockedQuery.mockResolvedValueOnce({ rows: [workRow(find)] });
@@ -153,7 +154,8 @@ describe('getExperienceTreasures gate', () => {
     await answerRoute(routeAt(experienceReadRoutes, '/:id/treasures'), { params: { id: '6187' } } as never, res as never);
 
     const sql = String(mockedQuery.mock.calls[0][0]);
-    expect(sql).toContain("t.metadata->'foundAt' AS found_at");
+    expect(sql).toContain(`${findSpotJsonSql('t')} AS found_at`);
+    expect(sql).toContain(`${madeJsonSql('t')} AS made`);
     expect(res.json.mock.calls[0][0].treasures[0]).toMatchObject({
       found_at: { qid: 'Q3077898', label: 'Fort Julien' },
     });
@@ -168,7 +170,7 @@ describe('getExperienceTreasures gate', () => {
     // a place no site door has written still says where.
     const find = {
       id: 3452, external_id: 'Q1126741', name: 'Mask of Agamemnon',
-      artists: [], artists_curated: false, year: -1600,
+      artists: [], artists_curated: false, made: { year: -1600, month: null, day: null, span: null, circa: false },
       found_at: { qid: 'Q131594', label: 'Mycenae' },
       found_at_site: { id: 14730, name: 'Mycenae', kind_id: 5,
         regions: [{ id: 6922, name: 'Peloponnese', world_view_id: 5, world_view_name: 'Administrative' }] },
@@ -180,7 +182,7 @@ describe('getExperienceTreasures gate', () => {
 
     const sql = String(mockedQuery.mock.calls[0][0]);
     // The Archaeology membership's type and id (ADR-0084).
-    expect(sql).toMatch(/site_member\.experience_id = site\.id\s+AND site_member\.type = 'site'\s+AND site_member\.external_id = t\.metadata->'foundAt'->>'qid'/);
+    expect(sql).toMatch(/site_member\.experience_id = site\.id\s+AND site_member\.type = 'site'\s+AND site_member\.external_id = t\.found_at_item/);
     expect(sql).toContain(`AND ${membershipOfferedSql('site_member')})`);
     expect(sql).toContain(placeOfferedSql('site'));
     expect(sql).toContain(hideLostSql('site'));

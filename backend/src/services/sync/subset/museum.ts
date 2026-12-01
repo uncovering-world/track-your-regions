@@ -23,8 +23,10 @@ import { BEST, entitiesOf, STANDING, termsOf, type Kept, type Terms } from './en
 import { subsetClassTree } from './kit.js';
 import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
 import {
-  articleUrl, bestStatements, hasEnded, itemOf, itemsOf, picturesOf, standingStatements, textOf, wktOf, yearOf,
+  articleUrl, bestStatements, hasEnded, itemOf, itemsOf, picturesOf, standingStatements, textOf, wktOf,
 } from './values.js';
+import { statedDateOf } from './standing.js';
+import { madeDateOf } from '../statedDate.js';
 
 /** Wikidata's *unknown value*, which WDQS writes as a skolem node. */
 const isUnknown = (value: CompactValue): boolean =>
@@ -64,7 +66,7 @@ function poolWork(id: string, kept: Kept, terms: Map<string, Terms>, type: { lab
     sitelinks: kept.sitelinks,
     imageUrl: pictureOf(claims.P18),
     creators: creatorsOf(claims.P170, terms),
-    year: bestStatements(claims.P571).map(s => yearOf(s.value)).find(year => year !== null) ?? null,
+    made: madeDateOf(bestStatements(claims.P571).map(statedDateOf)),
     type: type.label,
     typeQid: type.qid,
   };

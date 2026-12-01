@@ -188,7 +188,7 @@ describe('publishing the held fields of an object\'s parts', () => {
     grantScope();
     // A record written by a backend that did not tidy (#835): the title and
     // the makers carry the runs the run saw, and publishing must not put them
-    // back into the columns migration 047 cleaned. The year is not a name.
+    // back into the columns migration 047 cleaned. The made date is not a name.
     const { client, queries } = makeClient({
       row: HELD_ROW,
       contents: { treasures: { changed: [{
@@ -196,7 +196,8 @@ describe('publishing the held fields of an object\'s parts', () => {
         fields: [
           { field: 'name', old: 'St. John  on Patmos', new: ' St. John  on  Patmos (Berlin) ', held: true },
           { field: 'artists', old: ['Hieronymus Bosch'], new: [' Hieronymus  Bosch ', 'Workshop  of Bosch'], held: true },
-          { field: 'year', old: 1489, new: 1505, held: true },
+          { field: 'made', old: { year: 1489, month: null, day: null, span: null, circa: false },
+            new: { year: 1505, month: null, day: null, span: null, circa: false }, held: true },
         ],
       }] } },
       parts: { treasure: { id: 3122, name: 'St. John on Patmos', curated_fields: [] } },
@@ -206,7 +207,9 @@ describe('publishing the held fields of an object\'s parts', () => {
 
     const write = only(queries, 'UPDATE treasures SET name');
     // The work, then the venue whose token the write spends (experience 5).
-    expect(write.params).toEqual([3122, 5, 'St. John on Patmos (Berlin)', ['Hieronymus Bosch', 'Workshop of Bosch'], 1505]);
+    expect(write.params).toEqual([
+      3122, 5, 'St. John on Patmos (Berlin)', ['Hieronymus Bosch', 'Workshop of Bosch'], 1505, null, null, null, false,
+    ]);
   });
 
   it('writes a held work\'s attribution and picture with the credit the run fetched for it', async () => {

@@ -93,7 +93,7 @@ beforeEach(async () => {
     'INSERT INTO experience_treasures (experience_id, treasure_id) VALUES ($1, $2) RETURNING id', [PANTHEON, work.rows[0].id],
   );
   for (const membership of [worshipMembership, siteMembership]) {
-    await pool.query('INSERT INTO experience_treasure_placements (link_id, membership_id) VALUES ($1, $2)', [link.rows[0].id, membership]);
+    await pool.query("INSERT INTO experience_treasure_placements (link_id, membership_id, evidence) VALUES ($1, $2, 'statement')", [link.rows[0].id, membership]);
   }
   await pool.query(
     `INSERT INTO user_visited_experiences (user_id, experience_id, marked_at, notes) VALUES ($1, $2, '2019-08-10', 'The oculus at noon')`,

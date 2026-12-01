@@ -506,7 +506,10 @@ function poolRow(qid: string, work: FixtureWork, clsLabel?: string, creator?: st
     row.cls = uri(work.cls);
   }
   if (creator) row.creatorLabel = { value: creator };
-  if (work.year) row.year = { value: String(work.year) };
+  if (work.year) {
+    row.inception = { value: `${work.year}-01-01T00:00:00Z` };
+    row.inceptionPrecision = { value: '9' };
+  }
   return row;
 }
 

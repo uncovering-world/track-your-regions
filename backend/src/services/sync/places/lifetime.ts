@@ -74,14 +74,9 @@
  * states any of them, a start or end time is the time of something else, the
  * Dohány Street Synagogue's building (1854 to 1859) among them.
  *
- * A time becomes a date as precisely as the item states it: a day, a month or a
- * year, or a span of a decade, a century or a millennium (a precision of ten
- * millennia and coarser reads as a millennium). A date after AD 1000 stated
- * coarser than a century is an entry error read as its year: the Tomb of the
- * Unknown Soldier in Paris states 11 November 1920 to the ten thousand years.
- * A Julian date to the day becomes the Gregorian day it is
- * (`julianToGregorian`), and a day the Julian calendar does not have is
- * skipped, as is any date the shared rule refuses (`isValidPlaceDate`). Two
+ * A time becomes a date as precisely as the item states it, by the rule a
+ * work's made date is read by too (`dateOfStatement`, `../statedDate.ts`): a
+ * time no date can hold is skipped. Two
  * dates are ordered by the one order of dates (`comparePlaceDates`,
  * `@tyr/shared/lifetime`): one follows another only where the periods they may
  * be do not overlap. Where a start besides the beginning shares the period of
@@ -95,10 +90,11 @@
 
 import { SOURCE_ID_SHAPES } from '@tyr/shared/identifiers';
 import {
-  comparePlaceDates, FURTHEST_YEARS_AHEAD, isValidPlaceDate, julianToGregorian, latestDayOnEarth, MEMBERSHIP_ENDING, periodOf,
+  comparePlaceDates, FURTHEST_YEARS_AHEAD, latestDayOnEarth, MEMBERSHIP_ENDING, periodOf,
   periodsFault, statedAfter,
-  type CalendarDay, type DateSpan, type PlaceEnding,
+  type CalendarDay, type PlaceEnding,
 } from '@tyr/shared/lifetime';
+import { dateOfStatement } from '../statedDate.js';
 import type { RecordPeriods, SourcedDate, SourcedPeriod } from '../../../db/placePeriodsWriter.js';
 import {
   DESTROYED_EVENTS, FAILURE_EVENTS, LIFETIME_PROPERTIES, REBUILT_EVENTS,
@@ -131,36 +127,17 @@ interface Read {
 /** What is read as a date: a statement of a lifetime property, or an event's dated qualifier. */
 type Stated = Pick<DatedStatement, 'time' | 'julian' | 'circa' | 'statement'> & Pick<Read, 'property'>;
 
-/** Wikidata's precisions coarser than a year, as spans; ten millennia and coarser read as a millennium. */
-const SPANS: Readonly<Record<number, DateSpan>> = { 8: 'decade', 7: 'century', 6: 'millennium' };
-const precisionSpan = (precision: number): DateSpan | null => SPANS[Math.max(precision, 6)] ?? null;
-
 /** A statement's id in the shape the tables hold (`Q214944$899b…`), or null for one in any other. */
 function statementId(id: string): string | null {
   const upper = id.replace(/^q/, 'Q');
   return SOURCE_ID_SHAPES['wikidata-statement'].test(upper) ? upper : null;
 }
 
-/** One statement as a date, or null for a time no date can hold. */
+/** One statement as a date (`dateOfStatement`, the rule a work's made date is read by too), or null for a time no date can hold. */
 function readStatement(statement: Stated, latestYear: number): Read | null {
-  const { precision } = statement.time;
-  let { year, month, day } = statement.time;
-  if (precision >= 11 && statement.julian) {
-    const gregorian = julianToGregorian(year, month, day);
-    if (!gregorian) return null;
-    ({ year, month, day } = gregorian);
-  }
-  const span = precision <= 6 && year > 1000 ? null : precisionSpan(precision);
-  const date: SourcedDate = {
-    year,
-    month: precision >= 10 && month > 0 ? month : null,
-    day: precision >= 11 && month > 0 && day > 0 ? day : null,
-    span,
-    circa: statement.circa,
-    property: statement.property,
-    statement: statementId(statement.statement),
-  };
-  if (!isValidPlaceDate(date, latestYear)) return null;
+  const at = dateOfStatement(statement, latestYear);
+  if (!at) return null;
+  const date: SourcedDate = { ...at, property: statement.property, statement: statementId(statement.statement) };
   return { date, property: statement.property, ...periodOf(date) };
 }
 

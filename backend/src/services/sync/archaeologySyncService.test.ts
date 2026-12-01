@@ -165,10 +165,10 @@ function rosetta(overrides: Partial<ProcessedContent> = {}): ProcessedContent {
     name: 'Rosetta Stone',
     treasureType: 'stele',
     artists: [],
-    year: null,
+    made: null,
     imageUrl: null,
     sitelinksCount: 90,
-    foundAt: { qid: 'Q3077898', label: 'Fort Julien' },
+    findSpot: { qid: 'Q3077898', label: 'Fort Julien' },
     ...overrides,
   };
 }
@@ -889,7 +889,7 @@ describe('what the archaeology run writes', () => {
     expect(mockedWriter).toHaveBeenCalledWith(
       8104,
       [expect.objectContaining({
-        externalId: ROSETTA, foundAt: { qid: 'Q3077898', label: 'Fort Julien' },
+        externalId: ROSETTA, findSpot: { qid: 'Q3077898', label: 'Fort Julien' },
       })],
       expect.anything(),
       {

@@ -54,21 +54,29 @@ describe('editWorkBodySchema', () => {
       .toBe(false);
   });
 
-  it('takes a year back, since a date withdrawn is an answer', () => {
-    expect(parse({ year: null }).success).toBe(true);
-    expect(parse({ year: 1503 }).success).toBe(true);
+  it('takes a made date back, since a date withdrawn is an answer', () => {
+    expect(parse({ made: null }).success).toBe(true);
+    expect(parse({ made: { year: 1503, month: null, day: null } }).success).toBe(true);
+    // As precisely as the curator knows it: a day where they know one.
+    expect(parse({ made: { year: 1889, month: 6, day: 18 } }).success).toBe(true);
   });
 
-  it('takes every year the catalogue already holds', () => {
-    // The floor is a bound the stored rows had to clear, not a guess about art
-    // history: the museum run had written nine works older than the previous
-    // −4000, and refusing a curator the value the screen is showing them is the
-    // screen broken on nine rows.
-    expect(parse({ year: -38000 }).success).toBe(true);   // Lion man, Museum Ulm
-    expect(parse({ year: -9500 }).success).toBe(true);    // Shigir Idol
-    // Still a typo guard: a year nothing a museum hangs could carry.
-    expect(parse({ year: -400000 }).success).toBe(false);
-    expect(parse({ year: 2300 }).success).toBe(false);
+  it('takes no span or circa, which a source states and a curator never types', () => {
+    expect(parse({ made: { year: 1550, month: null, day: null, span: 'century' } }).success).toBe(false);
+    expect(parse({ made: { year: -100, month: null, day: null, circa: true } }).success).toBe(false);
+    expect(parse({ made: 1503 }).success).toBe(false);
+  });
+
+  it('takes every year a work can have been made, back to the oldest tools', () => {
+    // EARLIEST_MADE_YEAR is the Lomekwi stone tools: the Clacton Spear, 400,000 BC,
+    // is a work a museum shows, and refusing a curator the value the screen
+    // shows them is the screen broken on that row.
+    expect(parse({ made: { year: -38000, month: null, day: null } }).success).toBe(true);    // Lion man, Museum Ulm
+    expect(parse({ made: { year: -400000, month: null, day: null } }).success).toBe(true);   // Clacton Spear
+    // Still a typo guard: a date before any tool, a day that does not exist, a year still ahead.
+    expect(parse({ made: { year: -4000000, month: null, day: null } }).success).toBe(false);
+    expect(parse({ made: { year: 1503, month: 2, day: 30 } }).success).toBe(false);
+    expect(parse({ made: { year: 2300, month: null, day: null } }).success).toBe(false);
   });
 
   it('takes a picture from the hosts a picture may come from, and nowhere else', () => {

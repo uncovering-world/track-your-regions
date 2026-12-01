@@ -10,6 +10,7 @@
  * parse holds.
  */
 
+import type { PlaceDate } from '@tyr/shared/lifetime';
 import type {
   CommemoratedSubject, Experience, ExperienceDetail, NoLongerExperience, NoLongerMark, ExperienceRegionRef, ExperienceSearchResult, ExperienceTreasure, ImageCredit,
   LinkedPlace, PlaceFocus, PlaceKind, PlaceTime, SiteFind, WorkVenue,
@@ -52,11 +53,6 @@ function servedSubjects(subjects: StoredSubject[] | undefined): CommemoratedSubj
   return (subjects ?? []).map(subject => ({
     qid: subject.item, label: subject.label, article_url: subject.articleUrl, role: subject.role ?? null,
   }));
-}
-
-/** Where a find was dug up, as `metadata.foundAt` stores it, key by key. */
-function foundAtOf(found: TreasureRow['found_at']): TreasureRow['found_at'] {
-  return found === null ? null : { qid: found.qid, label: found.label };
 }
 
 /**
@@ -356,7 +352,8 @@ export interface TreasureRow {
   treasure_type: string;
   artists: string[];
   artists_curated: boolean;
-  year: number | null;
+  /** When it was made, as `madeJsonSql` builds it. */
+  made: PlaceDate | null;
   curated_fields: string[];
   venue_count: number;
   venues: WorkVenue[] | null;
@@ -364,6 +361,7 @@ export interface TreasureRow {
   sitelinks_count: number;
   is_iconic: boolean;
   image_credit: ImageCredit | null;
+  /** Where it was dug up, as `findSpotJsonSql` builds it. */
   found_at: { qid: string; label: string } | null;
   found_at_site: LinkedPlace | null;
   from_site: LinkedPlace | null;
@@ -383,11 +381,11 @@ export function treasureOf(row: TreasureRow): ExperienceTreasure {
     curated_fields: row.curated_fields,
     venue_count: row.venue_count,
     venues: row.venues,
-    year: row.year,
+    made: row.made,
     image_url: row.image_url,
     image_credit: creditOf(row.image_credit),
     is_iconic: row.is_iconic,
-    found_at: foundAtOf(row.found_at),
+    found_at: row.found_at,
     found_at_site: row.found_at_site,
     from_site: row.from_site,
     sitelinks_count: row.sitelinks_count,
@@ -403,7 +401,7 @@ export interface SiteFindRow {
   external_id: string;
   name: string;
   treasure_type: string;
-  year: number | null;
+  made: PlaceDate | null;
   image_url: string | null;
   is_iconic: boolean;
   sitelinks_count: number;
@@ -418,7 +416,7 @@ export function siteFindOf(row: SiteFindRow): SiteFind {
     external_id: row.external_id,
     name: row.name,
     treasure_type: row.treasure_type,
-    year: row.year,
+    made: row.made,
     image_url: row.image_url,
     image_credit: creditOf(row.image_credit),
     is_iconic: row.is_iconic,

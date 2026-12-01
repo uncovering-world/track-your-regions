@@ -39,6 +39,7 @@ import { type AnsweredQueryContext, CONTENTS_ROWS_SHOWN } from './reviewQueueCon
 import { answeringPlaceSql, pointsShownSql } from '../../db/placePoints.js';
 import { someoneVisitedPointSql } from '../../db/visits.js';
 import { claimedSql } from '../../db/claims.js';
+import { madeJsonSql } from '../../db/workColumns.js';
 
 /**
  * The one act that marks a part refused, for the log join above.
@@ -182,7 +183,7 @@ export async function queryRefusedParts(
                'name', name,
                'artists', artists,
                'artistsCurated', artists_curated,
-               'year', year,
+               'made', made,
                'curatedFields', curated_fields,
                'externalId', external_id,
                'refusedAt', refused_at,
@@ -201,7 +202,7 @@ export async function queryRefusedParts(
         -- venue count in particular is a correlated COUNT(*) per link, paid for
         -- every row including the ones the cap then discards.
         SELECT t.id, t.name, t.artists, ${claimedSql('t', 'artists')} AS artists_curated,
-               t.year, t.sitelinks_count, t.external_id, t.curated_fields,
+               ${madeJsonSql('t')} AS made, t.sitelinks_count, t.external_id, t.curated_fields,
                et.refused_at, et.missing_since, ${linkMembershipSql('et')} AS membership_id,
                ${decidedBy('et.refused_at')} AS refused_by,
                ${noteOf('et.refused_at')} AS note,

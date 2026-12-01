@@ -5,7 +5,7 @@ import type { PoolWork } from '../museum/queries.js';
 
 const trees = buildArchaeologyTrees({ museum: [], park: [], naturalHistory: ['Q1970365'], artefact: ['Q220659', 'Q10855061'] });
 const work = (over: Partial<PoolWork>): PoolWork => ({
-  qid: 'Q1', label: 'x', sitelinks: 30, imageUrl: null, creators: [], year: null, type: 'sculpture', typeQid: 'Q860861', ...over,
+  qid: 'Q1', label: 'x', sitelinks: 30, imageUrl: null, creators: [], made: null, type: 'sculpture', typeQid: 'Q860861', ...over,
 });
 
 describe('findReason', () => {
@@ -18,34 +18,34 @@ describe('findReason', () => {
       { classes: ['Q220659', 'Q122949469', 'Q5281800'], discoveryPlace: { qid: 'Q223399', label: 'Qumran' } }, trees)).toBe('archaeological artefact');
   });
   it('the Aztec sun stone: a sculpture of 1510 with no discovery place is not a find by date', () => {
-    expect(findReason(work({ qid: 'Q786806', year: 1510 }), { classes: ['Q860861'], discoveryPlace: null }, trees)).toBeNull();
+    expect(findReason(work({ qid: 'Q786806', made: { year: 1510, month: null, day: null, span: null, circa: false } }), { classes: ['Q860861'], discoveryPlace: null }, trees)).toBeNull();
   });
   it('the Doryphoros: an ancient sculpture is a find by date', () => {
     // Q1136305, typed `statue` and `artistic canon of body proportions`, made
     // about 450 BC and shown in Naples: no artefact class, no find class and no
     // discovery place on the item, so the date is the only way in.
-    expect(findReason(work({ qid: 'Q1136305', label: 'Doryphoros', year: -450, type: 'statue', typeQid: 'Q179700' }),
+    expect(findReason(work({ qid: 'Q1136305', label: 'Doryphoros', made: { year: -450, month: null, day: null, span: null, circa: false }, type: 'statue', typeQid: 'Q179700' }),
       { classes: ['Q179700', 'Q1321686'], discoveryPlace: null }, trees)).toBe('made before AD 500');
   });
   it('the Lewis chessmen: the artefact tree is read before the discovery place', () => {
     // Q217796, typed `archaeological find` — which is in the tree — and
     // `sculpture series`, dug up on the Isle of Lewis, made about 1200: far too
     // late for the date cut, and what it *is* answers before where it was found.
-    expect(findReason(work({ qid: 'Q217796', label: 'Lewis chessmen', year: 1200, type: 'archaeological find', typeQid: 'Q10855061' }),
+    expect(findReason(work({ qid: 'Q217796', label: 'Lewis chessmen', made: { year: 1200, month: null, day: null, span: null, circa: false }, type: 'archaeological find', typeQid: 'Q10855061' }),
       { classes: ['Q10855061', 'Q19479037'], discoveryPlace: { qid: 'Q6453423', label: 'Isle of Lewis' } }, trees)).toBe('archaeological artefact');
   });
   it('the Pompeii Lakshmi: a discovery place makes a find of any class and any date', () => {
     // Q24269542, typed `sculpture` like the rest of the art pool and carrying
     // no inception at all, with `P189` Pompeii: nothing about the class or the
     // date admits it, and where it was dug up is the whole of the reason.
-    expect(findReason(work({ qid: 'Q24269542', label: 'Pompeii Lakshmi', sitelinks: 19, year: null }),
+    expect(findReason(work({ qid: 'Q24269542', label: 'Pompeii Lakshmi', sitelinks: 19, made: null }),
       { classes: ['Q860861'], discoveryPlace: { qid: 'Q43332', label: 'Pompeii' } }, trees)).toBe('found at Pompeii');
   });
   it('Sue the tyrannosaur: a skeleton with a discovery place is natural history, not a find', () => {
     // Q1514294, typed `skeleton` and `individual animal` — both in `NOT_A_FIND`
     // — with `P189` the Cheyenne River Indian Reservation. The way in and the
     // veto are both there, and the veto is read first.
-    expect(findReason(work({ qid: 'Q1514294', label: 'Sue', year: null, type: 'skeleton', typeQid: 'Q7881' }),
+    expect(findReason(work({ qid: 'Q1514294', label: 'Sue', made: null, type: 'skeleton', typeQid: 'Q7881' }),
       { classes: ['Q7881', 'Q26401003'], discoveryPlace: { qid: 'Q3025052', label: 'Cheyenne River Indian Reservation' } }, trees)).toBeNull();
   });
   it('the London Hammer and a handscroll: pseudo-archaeology and painting are no finds (#1999)', () => {
@@ -58,7 +58,7 @@ describe('findReason', () => {
       { classes: ['Q1069160', 'Q25294'], discoveryPlace: null }, withHammer)).toBeNull();
     // Q736832, the Chōjū-jinbutsu-giga, typed `emakimono`, made in the 12th century,
     // given Kyoto (Q34600) as a find spot so that the way in is there and the veto is read first.
-    expect(findReason(work({ qid: 'Q736832', label: 'Chōjū-jinbutsu-giga', year: 1150, type: 'emakimono', typeQid: 'Q1190781' }),
+    expect(findReason(work({ qid: 'Q736832', label: 'Chōjū-jinbutsu-giga', made: { year: 1150, month: null, day: null, span: null, circa: false }, type: 'emakimono', typeQid: 'Q1190781' }),
       { classes: ['Q1190781'], discoveryPlace: { qid: 'Q34600', label: 'Kyoto' } }, trees)).toBeNull();
   });
   it('a find class on the pool row alone is enough when the facts did not arrive', () => {
@@ -95,7 +95,7 @@ describe('findReason', () => {
     // Q283562, "Gupta art": an art movement with an inception of 450, a
     // collection statement and no `P31` — which the venue-side read handed to
     // this rule, and the date road kept.
-    expect(findReason(work({ qid: 'Q283562', label: 'Gupta art', year: 450, type: 'object', typeQid: null }),
+    expect(findReason(work({ qid: 'Q283562', label: 'Gupta art', made: { year: 450, month: null, day: null, span: null, circa: false }, type: 'object', typeQid: null }),
       { classes: [], discoveryPlace: null }, trees)).toBeNull();
   });
 });

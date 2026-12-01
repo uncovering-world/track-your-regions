@@ -4,26 +4,26 @@
  * places here are marked (ADR-0044).
  *
  * Its own file rather than more statements in `treasureWriter.ts`, which was
- * approaching the development guide's line, and because `place`, `restore`
- * and `mark` are a responsibility of their own — they act on the museum's
+ * approaching the development guide's line, and because `restore` and `mark`
+ * are a responsibility of their own — they act on the museum's
  * links as a set once the loop is done, the ones it never touched included —
  * with a rule about visibility that has to be read on its own to be believed.
  *
  * **Each run answers for its own placements** (ADR-0084, #1252). A place two
  * sources fill holds what each source places there — the Louvre's paintings
  * through Art Museums, its finds through Archaeology — and a work both place is
- * one link. So a run records its own placement on every link it offers
- * (`experience_treasure_placements`; the link insert in `treasureWriter.ts`
- * records it as the link is born, so a museum whose write throws part-way
- * leaves no link it wrote unplaced, and `place` here records it on every link
- * offered, whoever inserted it). The mark takes away only the run's own
+ * one link. So a run records its own placement on every link it offers, with
+ * what placed it (`experience_treasure_placements`, written by the link
+ * statement in `treasureWriter.ts` on the link it inserts or the one already
+ * there, so a museum whose write throws part-way leaves no link it offered
+ * unplaced). The mark takes away only the run's own
  * placement from a link it no longer offers, and a link is marked missing only
  * once no placement is left: the Art Museums run never marks the finds, and the
  * Archaeology run never the paintings. A link no membership places at all —
  * written by code that predates the placements — is any run's to mark, as every
  * link was before them.
  *
- * All three are set-based, once per museum after every work is written, and in one
+ * Both are set-based, once per museum after every work is written, and in one
  * transaction. The order is the safety: a museum whose write throws part-way
  * never reaches `reconcileLinks`, so nothing is marked on the strength of a list the
  * run did not finish. The transaction is the other half of it: a restore that
@@ -39,7 +39,7 @@ import type { ContentItem } from '../types.js';
 import { publishedContentSql } from '../../../db/readerPredicates.js';
 import { lockExperience } from '../../../db/experienceWriter.js';
 
-/** What `place`, `restore` and `mark` compare the museum's links against. */
+/** What `restore` and `mark` compare the museum's links against. */
 export interface LinkReconciliation {
   /** The run's source, whose membership of this place the placements are. */
   sourceId: number;
@@ -77,25 +77,6 @@ function named(rows: { name: string | null; external_id: string | null }[]): Con
  */
 const runMembershipSql = (sourceParam: string) =>
   `(SELECT id FROM ${MEMBERSHIPS} WHERE experience_id = $1 AND source_id = ${sourceParam})`;
-
-/**
- * Record the run's placement on every link it offers here, the work both
- * sources place included. Before `restore` and `mark`, which read it.
- */
-async function place(
-  client: PoolClient, experienceId: number, sourceId: number, offered: number[],
-): Promise<void> {
-  await client.query(
-    `INSERT INTO experience_treasure_placements (link_id, membership_id)
-     SELECT et.id, ${runMembershipSql('$3')}
-       FROM experience_treasures et
-      WHERE et.experience_id = $1
-        AND et.treasure_id = ANY($2::int[])
-        AND ${runMembershipSql('$3')} IS NOT NULL
-     ON CONFLICT DO NOTHING`,
-    [experienceId, offered, sourceId],
-  );
-}
 
 /**
  * Give a marked link its place back where the source places the work here again.
@@ -268,7 +249,6 @@ export async function reconcileLinks(
     // outside the rule for the reason `locks.ts` gives — each of its
     // statements is its own transaction.
     await lockExperience(client, experienceId);
-    await place(client, experienceId, sourceId, offered);
     const returned = await restore(client, experienceId, offered);
     const withdrawn = withdraw ? await mark(client, experienceId, sourceId, offered, placedElsewhere) : [];
     await client.query('COMMIT');

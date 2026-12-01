@@ -288,7 +288,7 @@ async function processMuseum(
  * OpenStreetMap drew around it.
  *
  * No treasures. What was dug up here is in a museum somewhere else, and the
- * link from a find's `foundAt` to the site row it names is its own ticket — a
+ * link from a find's find spot to the site row it names is its own ticket — a
  * site's card lists nothing today, and says so by having nothing to list rather
  * than by an empty heading.
  *

@@ -60,7 +60,7 @@ describe('collectTier1Museums', () => {
       },
     ]);
     expect(louvre.artworks[0]).toMatchObject({
-      name: 'Mona Lisa', treasureType: 'painting', artists: ['Leonardo da Vinci'], year: 1503,
+      name: 'Mona Lisa', treasureType: 'painting', artists: ['Leonardo da Vinci'], made: { year: 1503, month: null, day: null, span: null, circa: false },
     });
     // The whole pool is fetched, including the works that place nowhere — every work whose
     // narrow class or broad root the museum's own rule can reach, and no other kind's (a relic,
@@ -488,9 +488,9 @@ describe("a work only English Wikipedia's shelf places (ADR-0166)", () => {
     });
     const louvre = out.items.find((item) => item.qid === 'Q19675');
     const fresco = louvre?.artworks.find((work) => work.externalId === 'Q900957');
-    expect(fresco).toMatchObject({ name: 'Pool Fresco Only Wikipedia Places', placedBy: 'wikipedia' });
-    // The Mona Lisa, which Wikidata places, says so.
-    expect(louvre?.artworks.find((work) => work.externalId === 'Q12418')?.placedBy).toBeNull();
+    expect(fresco).toMatchObject({ name: 'Pool Fresco Only Wikipedia Places', placedBy: 'shelf' });
+    // The Mona Lisa, which its own statements place, says nothing: its placement says `statement`.
+    expect(louvre?.artworks.find((work) => work.externalId === 'Q12418')?.placedBy).toBeUndefined();
   });
 
   it('is written as the admitted museum\'s where another kind handed it over too (ADR-0112)', async () => {
@@ -499,12 +499,15 @@ describe("a work only English Wikipedia's shelf places (ADR-0166)", () => {
     const out = await collectTier1Museums({
       sparql: makeSparql(), previousPlacements: {}, museumClasses: MUSEUM_CLASSES,
       handOvers: new Map([['Q900402', {
-        by: 'Public art', reason: 'inside the Louvre: a work of a museum, not public art', heldIn: ['Q19675'],
+        sourceId: 3, by: 'Public art', reason: 'inside the Louvre: a work of a museum, not public art', heldIn: ['Q19675'],
       }]]),
     });
     const louvre = out.items.find((item) => item.qid === 'Q19675');
     expect(louvre?.artworks.find((work) => work.externalId === 'Q900402'))
-      .toMatchObject({ name: 'Work Below the Threshold', handedBy: 'Public art: inside the Louvre: a work of a museum, not public art' });
+      .toMatchObject({
+        name: 'Work Below the Threshold',
+        handedBy: { sourceId: 3, words: 'Public art: inside the Louvre: a work of a museum, not public art' },
+      });
   });
 
   it('is written nowhere without the shelves, and nobody is said to have placed the rest', async () => {

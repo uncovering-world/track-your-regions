@@ -12,7 +12,7 @@ import type { GatheredWorks } from '../museum/worksGather.js';
 import type { PoolWork, RawStatement } from '../museum/queries.js';
 
 const work = (qid: string, label: string, sitelinks: number): PoolWork => ({
-  qid, label, sitelinks, imageUrl: null, creators: [], year: null, type: 'manuscript', typeQid: null,
+  qid, label, sitelinks, imageUrl: null, creators: [], made: null, type: 'manuscript', typeQid: null,
 });
 const at = (work: string, venue: string | null, property: 'P195' | 'P276' = 'P195'): RawStatement =>
   ({ work, venue, property, rank: 'normal' });

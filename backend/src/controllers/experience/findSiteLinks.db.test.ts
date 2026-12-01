@@ -173,7 +173,7 @@ describe("a site's curator answers where a find comes from", () => {
 
   it('asks nothing about a find whose own item names a find spot', async () => {
     await pool.query(
-      `UPDATE treasures SET metadata = jsonb_build_object('foundAt', jsonb_build_object('qid', 'Q9570-a-dig')) WHERE id = $1`,
+      `UPDATE treasures SET found_at_item = 'Q9570003', found_at_label = 'A dig' WHERE id = $1`,
       [ids.relief],
     );
     const { links } = await getFindSiteLinks({ params: { id: TEMPLE }, caller: admin });
@@ -250,7 +250,7 @@ describe("a site's curator answers where a find comes from", () => {
 
   it('offers and links by hand no find whose own item names a find spot, which keeps it', async () => {
     await pool.query(
-      `UPDATE treasures SET metadata = jsonb_build_object('foundAt', jsonb_build_object('qid', 'Q9570-susa')) WHERE id = $1`,
+      `UPDATE treasures SET found_at_item = 'Q9570004', found_at_label = 'Susa' WHERE id = $1`,
       [ids.stele],
     );
     const { candidates } = await getFindSiteCandidates({ params: { id: TEMPLE }, query: { q: 'Q9570' }, caller: admin });

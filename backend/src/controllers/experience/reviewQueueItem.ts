@@ -180,7 +180,7 @@ function heldPartOf(part: StoredPart): HeldPart {
     workCuratedFields: part.workCuratedFields,
     venueCount: part.venueCount,
     venues: part.venues,
-    year: part.year,
+    made: part.made,
     imageUrl: part.imageUrl,
     imageCredit: part.imageCredit,
     treasureType: part.treasureType,

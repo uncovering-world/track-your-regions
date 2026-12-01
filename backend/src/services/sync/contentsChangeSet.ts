@@ -18,6 +18,7 @@ import { distanceMeters, LOCATION_MAJOR_METERS, LOCATION_UNCHANGED_METERS } from
 import type { FieldChange, GatePass } from './changeSet.js';
 import { sameLabel } from '@tyr/shared/labels';
 import { sameLabelSet } from './labelFold.js';
+import { samePlaceDate, type PlaceDate } from '@tyr/shared/lifetime';
 
 /** A point as the diff sees it. `ref` and `ordinal` are identity, so neither is here. */
 export interface PointSnapshot {
@@ -31,7 +32,8 @@ export interface WorkSnapshot {
   name: string | null;
   /** Every maker the source names, in no asserted order. Empty where none is recorded (#720). */
   artists: string[];
-  year: number | null;
+  /** When it was made, as precisely as the source states it (`treasures.made_*`, #2651). */
+  made: PlaceDate | null;
   imageUrl: string | null;
 }
 
@@ -86,7 +88,7 @@ function underClaims(
 const POINT_HELD_FIELDS: ReadonlySet<string> = new Set(['name']);
 
 /** What the treasures upsert's guard covers: every field the diff reports. */
-const WORK_HELD_FIELDS: ReadonlySet<string> = new Set(['name', 'artists', 'year', 'image_url']);
+const WORK_HELD_FIELDS: ReadonlySet<string> = new Set(['name', 'artists', 'made', 'image_url']);
 
 const NONE_HELD: ReadonlySet<string> = new Set();
 
@@ -148,8 +150,9 @@ export function pointChanges(
  *
  * `artists` is the major one, and it is the only field here a traveller plans
  * around: a work whose attribution changed is a different reason to stand in front
- * of it. A title is usually a translation settling down, and a year and a
- * photograph are description.
+ * of it. A title is usually a translation settling down, and a made date and a
+ * photograph are description. The made date is compared whole, its precision
+ * included (`samePlaceDate`): a work restated from its century to 1503 moved.
  *
  * The makers are compared as a **set** (#720). The source states them in an order
  * and can restate them in another, and a run that reordered co-authors has changed
@@ -174,8 +177,8 @@ export function workChanges(
   if (!sameLabelSet(before.artists, after.artists)) {
     changes.push(plain('artists', before.artists, after.artists, 'major'));
   }
-  if ((before.year ?? null) !== (after.year ?? null)) {
-    changes.push(plain('year', before.year, after.year, 'minor'));
+  if (!samePlaceDate(before.made ?? null, after.made ?? null)) {
+    changes.push(plain('made', before.made ?? null, after.made ?? null, 'minor'));
   }
   if ((before.imageUrl ?? null) !== (after.imageUrl ?? null)) {
     changes.push(plain('image_url', before.imageUrl, after.imageUrl, 'minor'));

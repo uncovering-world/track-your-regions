@@ -119,7 +119,7 @@ describe('pointChanges', () => {
 });
 
 const MONA = {
-  name: 'Mona Lisa', artists: ['Leonardo da Vinci'], year: 1503,
+  name: 'Mona Lisa', artists: ['Leonardo da Vinci'], made: { year: 1503, month: null, day: null, span: null, circa: false },
   imageUrl: 'https://commons.wikimedia.org/mona.jpg',
 };
 
@@ -136,7 +136,7 @@ describe('workChanges', () => {
 
     // A traveller stands in front of a work because of who made it; a year
     // settling down and a better photograph are the catalogue tidying itself.
-    expect(workChanges(MONA, { ...MONA, year: 1506 })[0]).toMatchObject({ significance: 'minor' });
+    expect(workChanges(MONA, { ...MONA, made: { year: 1506, month: null, day: null, span: null, circa: false } })[0]).toMatchObject({ significance: 'minor' });
     expect(workChanges(MONA, { ...MONA, imageUrl: null })[0])
       .toMatchObject({ field: 'image_url', significance: 'minor' });
   });
@@ -189,16 +189,26 @@ describe('workChanges', () => {
       .toMatchObject({ field: 'artists', old: ['Leonardo da Vinci'], new: [] });
   });
 
-  it('treats an absent year the same whichever way it is absent', () => {
-    expect(workChanges({ ...MONA, year: null }, { ...MONA, year: undefined as unknown as null }))
+  it('treats an absent made date the same whichever way it is absent', () => {
+    expect(workChanges({ ...MONA, made: null }, { ...MONA, made: undefined as unknown as null }))
       .toEqual([]);
+  });
+
+  it('reports a work restated from its century to a year as a change of its made date', () => {
+    // A work Wikidata dated to the 16th century, then to 1503: the precision moved, so the date did.
+    const century = { ...MONA, made: { year: 1550, month: null, day: null, span: 'century' as const, circa: false } };
+    expect(workChanges(century, MONA)).toEqual([
+      expect.objectContaining({ field: 'made', old: century.made, new: MONA.made, significance: 'minor' }),
+    ]);
+    // About 1503 is not 1503.
+    expect(workChanges(MONA, { ...MONA, made: { ...MONA.made!, circa: true } })[0]).toMatchObject({ field: 'made' });
   });
 
   it('says the gate held a re-attribution on a work readers can already see', () => {
     // The Wine Glass, Gemäldegalerie: Wikidata moved the attribution from
     // Johannes Vermeer to an obscure namesake, and run 64 wrote it live under a
     // gated source (#717). Held, the card asks; written, nobody was asked.
-    const glass = { ...MONA, name: 'The Wine Glass', artists: ['Johannes Vermeer'], year: 1660 };
+    const glass = { ...MONA, name: 'The Wine Glass', artists: ['Johannes Vermeer'], made: { year: 1660, month: null, day: null, span: null, circa: false } };
     const changes = workChanges(
       glass, { ...glass, artists: ['Jan Vermeer van Haarlem the Elder'] }, [], true,
     );
@@ -209,11 +219,11 @@ describe('workChanges', () => {
 
   it('holds every unclaimed field of a work at once, and none of the claimed ones', () => {
     const changes = workChanges(
-      MONA, { ...MONA, artists: ['Workshop'], year: 1506, imageUrl: null }, ['artists'], true,
+      MONA, { ...MONA, artists: ['Workshop'], made: { year: 1506, month: null, day: null, span: null, circa: false }, imageUrl: null }, ['artists'], true,
     );
 
     expect(changes.find(c => c.field === 'artists')).toMatchObject({ curatedConflict: true, held: false });
-    expect(changes.find(c => c.field === 'year')).toMatchObject({ curatedConflict: false, held: true });
+    expect(changes.find(c => c.field === 'made')).toMatchObject({ curatedConflict: false, held: true });
     expect(changes.find(c => c.field === 'image_url')).toMatchObject({ curatedConflict: false, held: true });
   });
 });

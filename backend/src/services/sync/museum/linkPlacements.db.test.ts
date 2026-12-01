@@ -5,7 +5,7 @@ import { reconcileLinks } from './linkWithdrawal.js';
 /**
  * A work link records the memberships that place it, and a run takes away only
  * its own placement (#1252, ADR-0084), executed against PostgreSQL: which rows
- * the placement, the restore and the mark reach is decided in SQL.
+ * the restore and the mark reach is decided in SQL.
  *
  * The fixture is the Louvre as Epic #755 will leave it: one place carrying an
  * Art Museums membership and an Archaeology membership, a painting Art Museums
@@ -45,9 +45,24 @@ async function placers(ref: string): Promise<number[]> {
   return result.rows.map(row => row.source_id);
 }
 
-const run = (sourceId: number, offered: (keyof typeof WORKS)[]) => reconcileLinks(LOUVRE, {
-  sourceId, offered: offered.map(name => work[name]), placedElsewhere: [], withdraw: true,
-});
+/**
+ * A run of `sourceId` offering `offered` here: the upsert places each offered link
+ * on the run's membership, by the work's own statement, as `upsertVenueTreasures`
+ * does in the statement that writes the link; then the run reconciles.
+ */
+async function run(sourceId: number, offered: (keyof typeof WORKS)[]) {
+  const ids = offered.map(name => work[name]);
+  await pool.query(
+    `INSERT INTO experience_treasure_placements (link_id, membership_id, evidence)
+     SELECT et.id, m.id, 'statement'
+       FROM experience_treasures et
+       JOIN source_records m ON m.experience_id = et.experience_id AND m.source_id = $3
+      WHERE et.experience_id = $1 AND et.treasure_id = ANY($2::int[])
+     ON CONFLICT (link_id, membership_id) DO NOTHING`,
+    [LOUVRE, ids, sourceId],
+  );
+  return reconcileLinks(LOUVRE, { sourceId, offered: ids, placedElsewhere: [], withdraw: true });
+}
 
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id = $1 OR external_id = $2', [LOUVRE, LOUVRE_QID]);

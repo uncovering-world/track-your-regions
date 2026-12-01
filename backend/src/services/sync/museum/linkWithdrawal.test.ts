@@ -1,5 +1,5 @@
 /**
- * Tests for `place`, `restore` and `mark`, which act on a museum's links after
+ * Tests for `restore` and `mark`, which act on a museum's links after
  * its works are written (ADR-0044, ADR-0084).
  *
  * Each is one statement, and everything they promise lives in the WHERE: the
@@ -72,11 +72,10 @@ describe('reconcileLinks', () => {
     // rows, so both take the object first and neither can be half of a cycle.
     expect(statements[1]).toBe('SELECT id FROM experiences WHERE id = $1 FOR NO KEY UPDATE');
     expect(client.query.mock.calls[1][1]).toEqual([EXPERIENCE_ID]);
-    // The run's placements first: the restore and the mark read them.
-    expect(statements[2]).toContain(PLACE);
-    expect(statements[3]).toContain(RESTORE);
-    expect(statements[4]).toContain(MARK);
-    expect(statements[5]).toBe('COMMIT');
+    // The placements are the upsert's, each with what placed it; the restore and the mark read them.
+    expect(statements[2]).toContain(RESTORE);
+    expect(statements[3]).toContain(MARK);
+    expect(statements[4]).toBe('COMMIT');
     expect(client.release).toHaveBeenCalledWith(undefined);
   });
 
@@ -141,17 +140,12 @@ describe('reconcileLinks', () => {
 });
 
 describe('the placement', () => {
-  it('records the run\'s membership on every link it offers, a link another source places included', async () => {
+  it('is never written here: the upsert places every offered link with its evidence', async () => {
     const client = makeClient();
 
     await reconcileLinks(EXPERIENCE_ID, { sourceId: SOURCE_ID, offered: [900, 901], placedElsewhere: [], withdraw: true });
 
-    const sql = sent(client).find(s => s.includes(PLACE))!;
-    expect(sql).toContain('(SELECT id FROM source_records WHERE experience_id = $1 AND source_id = $3)');
-    expect(sql).toContain('et.treasure_id = ANY($2::int[])');
-    expect(sql).toContain('ON CONFLICT DO NOTHING');
-    const call = client.query.mock.calls.find(c => String(c[0]).includes(PLACE))!;
-    expect(call[1]).toEqual([EXPERIENCE_ID, [900, 901], SOURCE_ID]);
+    expect(sent(client).some(s => s.includes(PLACE))).toBe(false);
   });
 });
 

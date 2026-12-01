@@ -84,7 +84,7 @@ function makeClient(stored: Record<string, unknown> = {}) {
             rows: stored.missing === true ? [] : [{
               name: 'Borghese Gladiator',
               artists: ['Agasias of Ephesus', 'Nicolas Cordier'],
-              year: -100,
+              made: { year: -100, month: null, day: null, span: null, circa: true },
               curated_fields: [],
               ...stored,
             }],
@@ -206,7 +206,7 @@ describe('editWork', () => {
     const { client, queries } = makeClient({ curated_fields: ['name'] });
     mockedConnect.mockResolvedValueOnce(client);
 
-    await answerRoute(patchWorksEdit, request({ year: -100 }) as never, makeRes() as never);
+    await answerRoute(patchWorksEdit, request({ made: { year: -100, month: null, day: null } }) as never, makeRes() as never);
 
     // `accept-source` takes keys back off a claim set, and one landing between an
     // unlocked read and this write would be undone by the rewrite.
@@ -260,7 +260,28 @@ describe('editWork', () => {
     });
     // A key present and null would make this edit answer for the title too.
     expect(Object.keys(details)).not.toContain('name');
-    expect(Object.keys(details)).not.toContain('year');
+    expect(Object.keys(details)).not.toContain('made');
+  });
+
+  it('dates a work as precisely as the curator knows, and never as a span or about', async () => {
+    // The Borghese Gladiator is stored about 100 BC; a curator who knows the year
+    // sets the year, which is no longer "about": the five columns go as one claim.
+    foundAndPermitted();
+    const { client, queries } = makeClient();
+    mockedConnect.mockResolvedValueOnce(client);
+
+    await answerRoute(patchWorksEdit, request({ made: { year: -100, month: null, day: null } }) as never, makeRes() as never);
+
+    const write = only(queries, 'UPDATE treasures');
+    expect(write.params[4]).toBe(true);
+    expect(write.params[5]).toBe(-100);
+    expect(write.params.slice(11, 15)).toEqual([null, null, null, false]);
+    expect(write.params[6]).toEqual(['made']);
+    const details = JSON.parse(String(only(queries, 'experience_curation_log').params[4]));
+    expect(details.made).toEqual({
+      old: { year: -100, month: null, day: null, span: null, circa: true },
+      new: { year: -100, month: null, day: null, span: null, circa: false },
+    });
   });
 
   it('writes a new picture and the credit for it in the one statement', async () => {
@@ -324,14 +345,14 @@ describe('editWork', () => {
     const { client, queries } = makeClient({ image_url: COMMONS_FILE });
     mockedConnect.mockResolvedValueOnce(client);
 
-    await answerRoute(patchWorksEdit, request({ year: -100 }) as never, makeRes() as never);
+    await answerRoute(patchWorksEdit, request({ made: { year: -100, month: null, day: null } }) as never, makeRes() as never);
 
     const write = only(queries, 'UPDATE treasures');
     expect(write.params[7]).toBe(false);
     // Not asked at all: an edit that does not touch the picture must not spend a
     // curator's Save on a request to Commons.
     expect(mockedCredit).not.toHaveBeenCalled();
-    expect(write.params[6]).toEqual(['year']);
+    expect(write.params[6]).toEqual(['made']);
   });
 
   it('records the picture under its column name, and the credit not at all', async () => {

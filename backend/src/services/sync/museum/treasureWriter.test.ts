@@ -112,7 +112,7 @@ function artwork(overrides: Partial<ProcessedContent> = {}): ProcessedContent {
     name: 'Mona Lisa',
     treasureType: 'painting',
     artists: ['Leonardo da Vinci'],
-    year: 1503,
+    made: { year: 1503, month: null, day: null, span: null, circa: false },
     imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
     sitelinksCount: 140,
     ...overrides,
@@ -216,8 +216,9 @@ describe('a work arrives marked as unread', () => {
     // it a curator who corrects an attribution has it back the source's way after
     // the next run, and nothing anywhere says so happened.
     const onUpdate = String(treasureCall()[0]).slice(String(treasureCall()[0]).indexOf('DO UPDATE SET'));
-    for (const column of ['name', 'year', 'image_url']) {
-      expect(onUpdate).toContain(`CASE WHEN ('${column}' = ANY(treasures.curated_fields))`);
+    for (const column of ['name', 'made_year', 'image_url']) {
+      const claim = column === 'made_year' ? 'made' : column;
+      expect(onUpdate).toContain(`CASE WHEN ('${claim}' = ANY(treasures.curated_fields))`);
     }
     // The makers carry the same claim, on an arm of their own because the column
     // is a list and has a second reason to keep what it holds (below).
@@ -235,7 +236,7 @@ describe('a work arrives marked as unread', () => {
     scriptStored([{
       external_id: 'Q12418', name: 'Mona Lisa',
       artists: ['Ivan Shishkin', 'Konstantin Savitsky'],
-      year: 1503, image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
+      made_year: 1503, made_month: null, made_day: null, made_span: null, made_circa: false, image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
       curated_fields: [],
     }]);
     mockedQuery.mockResolvedValueOnce({ rows: [{ id: 900, name: 'Mona Lisa' }] });
@@ -263,7 +264,7 @@ describe('a work arrives marked as unread', () => {
     scriptStored([{
       external_id: 'Q12418', name: 'Mona Lisa',
       artists: ['Antonio del Pollaiuolo', 'Piero del Pollaiuolo'],
-      year: 1503, image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
+      made_year: 1503, made_month: null, made_day: null, made_span: null, made_circa: false, image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
       curated_fields: [],
     }]);
     mockedQuery.mockResolvedValueOnce({ rows: [{ id: 900, name: 'Mona Lisa' }] });
@@ -284,7 +285,7 @@ describe('a work arrives marked as unread', () => {
   it('replaces the makers where a name really was added or dropped', async () => {
     scriptStored([{
       external_id: 'Q12418', name: 'Mona Lisa', artists: ['Ivan Shishkin'],
-      year: 1503, image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
+      made_year: 1503, made_month: null, made_day: null, made_span: null, made_circa: false, image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
       curated_fields: [],
     }]);
     mockedQuery.mockResolvedValueOnce({ rows: [{ id: 900, name: 'Mona Lisa' }] });
@@ -352,8 +353,8 @@ describe('a work arrives marked as unread', () => {
     // at a dated end in this run brings its links with it (ADR-0228).
     const sql = String(linkCall()[0]).replace(/\s+/g, ' ');
     expect(sql).toContain("WHERE am.experience_id = $1 AND am.source_id = $3 AND am.first_seen_sync_log_id = $4::int AND am.curation_state = 'auto'");
-    expect(linkCall()[1]).toEqual([EXPERIENCE_ID, 900, MUSEUM_SOURCE_ID, RUN.syncLogId]);
-    expect(sql).toContain('INSERT INTO experience_treasure_placements (link_id, membership_id) SELECT this_link.id, m.id FROM this_link JOIN source_records m ON m.experience_id = $1 AND m.source_id = $3');
+    expect(linkCall()[1]).toEqual([EXPERIENCE_ID, 900, MUSEUM_SOURCE_ID, RUN.syncLogId, 'statement', null]);
+    expect(sql).toContain('INSERT INTO experience_treasure_placements (link_id, membership_id, evidence, handed_by_source_id) SELECT this_link.id, m.id, $5, $6 FROM this_link JOIN source_records m ON m.experience_id = $1 AND m.source_id = $3');
     expect(sql).toContain('WHERE et.experience_id = $1 AND et.treasure_id = $2 AND NOT EXISTS (SELECT 1 FROM ins)');
   });
 });
@@ -465,7 +466,7 @@ describe('the works delta a museum run reports', () => {
     // `INSERT … ON CONFLICT` and `RETURNING` gives back the new values.
     scriptStored([{
       external_id: 'Q12418', name: 'La Gioconda', artists: ['Leonardo'],
-      year: 1503, image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
+      made_year: 1503, made_month: null, made_day: null, made_span: null, made_circa: false, image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
       curated_fields: [],
     }]);
     mockedQuery.mockResolvedValueOnce({ rows: [{ id: 900, name: 'Mona Lisa' }] });
@@ -489,7 +490,7 @@ describe('the works delta a museum run reports', () => {
   it('names a claimed work by what the catalogue calls it, not by the source', async () => {
     scriptStored([{
       external_id: 'Q12418', name: 'La Gioconda', artists: ['Leonardo da Vinci'],
-      year: 1503, image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
+      made_year: 1503, made_month: null, made_day: null, made_span: null, made_circa: false, image_url: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
       curated_fields: ['name'],
     }]);
     // The claim held, so the statement wrote the stored name back over itself.
@@ -663,11 +664,10 @@ describe('what a run stores about a work photograph', () => {
     // photograph a person chose.
     const onUpdate = String(treasureCall()[0]).slice(String(treasureCall()[0]).indexOf('DO UPDATE SET'));
     // The claim opens the CASE; the gate's term follows it (ADR-0037), pinned
-    // by the describe block at the foot. Its THEN arm is the *stored* object —
-    // the credit the curator's picture came with — with only the find spot's
-    // own rule applied over it.
+    // by the describe block at the foot. Its THEN arm is the *stored* object:
+    // the credit the curator's picture came with.
     expect(onUpdate).toMatch(
-      /metadata = CASE WHEN \('image_url' = ANY\(treasures\.curated_fields\)\)[\s\S]*?THEN NULLIF\(\(COALESCE\(CASE[\s\S]*?COALESCE\(treasures\.metadata, '\{\}'::jsonb\)/,
+      /metadata = CASE WHEN \('image_url' = ANY\(treasures\.curated_fields\)\)[\s\S]*?THEN treasures\.metadata ELSE EXCLUDED\.metadata END/,
     );
   });
 
@@ -702,7 +702,7 @@ describe('the line a work is badged at', () => {
     name: 'Warka Vase',
     treasureType: 'container',
     artists: [],
-    year: null,
+    made: null,
     imageUrl: null,
     sitelinksCount: 20,
   });
@@ -767,233 +767,6 @@ describe('the line a work is badged at', () => {
  * whose works were made where they hang never sees it — which is what keeps the
  * art and worship runs' rows byte for byte what they were.
  */
-describe('what a run stores about where a find was dug up', () => {
-  beforeEach(() => {
-    resetQueries();
-    mockedRetire.mockReset();
-  });
-
-  const FILE = 'http://commons.wikimedia.org/wiki/Special:FilePath/Mona%20Lisa.jpg';
-  const CREDIT: ImageCredit = {
-    author: 'Mbzt',
-    license: 'CC BY-SA 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
-    detailsUrl: 'https://commons.wikimedia.org/wiki/File:Mona_Lisa.jpg',
-  };
-
-  /** The Rosetta Stone, shown in London and found at Fort Julien. */
-  const find = (overrides: Partial<ProcessedContent> = {}): ProcessedContent => artwork({
-    externalId: 'Q48584',
-    name: 'Rosetta Stone',
-    treasureType: 'stele',
-    artists: [],
-    year: null,
-    imageUrl: null,
-    sitelinksCount: 90,
-    foundAt: { qid: 'Q3077898', label: 'Fort Julien' },
-    ...overrides,
-  });
-
-  /** What the insert sends as `metadata`, resolved through the statement's own column list. */
-  function metadataWritten(): unknown {
-    const sql = String(treasureCall()[0]);
-    const columns = /INSERT INTO treasures \(([\s\S]*?)\) VALUES/.exec(sql);
-    const index = columns![1].split(',').map(c => c.trim()).indexOf('metadata');
-    const param = (treasureCall()[1] as unknown[])[index];
-    return param === null ? null : JSON.parse(String(param));
-  }
-
-  it('sends the find spot to the upsert in the metadata parameter', async () => {
-    scriptWorks('new');
-
-    await upsertMuseumTreasures(EXPERIENCE_ID, [find()]);
-
-    // A work with no picture stores nothing about photographs, and this is
-    // still worth a row of metadata: the find spot is a fact about the object.
-    expect(metadataWritten()).toEqual({ foundAt: { qid: 'Q3077898', label: 'Fort Julien' } });
-  });
-
-  it('stores the find spot beside the credit, not instead of it', async () => {
-    scriptWorks('new');
-
-    await upsertMuseumTreasures(EXPERIENCE_ID, [find({ imageUrl: FILE })], {
-      fetched: new Map([[FILE, CREDIT]]), stored: new Map(),
-    });
-
-    expect(metadataWritten()).toEqual({
-      imageCredit: CREDIT, foundAt: { qid: 'Q3077898', label: 'Fort Julien' },
-    });
-  });
-
-  it('writes no key for a work whose kind never asks where it was found', async () => {
-    scriptWorks('new');
-
-    // The art and worship runs offer no `foundAt` at all, and their rows must
-    // read exactly as they did: a key holding nothing is a key a reader has to
-    // be told to ignore.
-    await upsertMuseumTreasures(EXPERIENCE_ID, [artwork({ imageUrl: FILE })], {
-      fetched: new Map([[FILE, CREDIT]]), stored: new Map(),
-    });
-
-    expect(metadataWritten()).toEqual({ imageCredit: CREDIT });
-  });
-
-  it('says a find has no spot, rather than saying nothing about it', async () => {
-    scriptWorks('new');
-
-    // `null` is what the collector answers where Wikidata states no discovery
-    // place, and it is *not* the same as a kind that never asks: this run read
-    // the item, so the key is sent holding null and the upsert strips whatever
-    // the row was carrying. It is the only way a find spot is ever removed.
-    await upsertMuseumTreasures(EXPERIENCE_ID, [find({ foundAt: null })]);
-
-    expect(metadataWritten()).toEqual({ foundAt: null });
-  });
-
-  it('stores no find-spot key on a first write, where the null is only a signal', async () => {
-    scriptWorks('new');
-
-    // The parameter carries `{ foundAt: null }` (above) because the update arm
-    // reads the key as "remove what is stored". On the row's first write there
-    // is nothing to remove, so the VALUES arm strips it before the column sees
-    // it — a new find with no discovery place is stored with NULL metadata, not
-    // with a key that says nothing.
-    await upsertMuseumTreasures(EXPERIENCE_ID, [find({ foundAt: null })]);
-
-    const sql = String(treasureCall()[0]);
-    // String positions rather than a lazy regex over the whole statement: the
-    // VALUES arm is what sits between its opening and the gate's CASE.
-    const start = sql.indexOf(') VALUES (');
-    const end = sql.indexOf('CASE WHEN ((SELECT requires_curation', start);
-    expect(start).toBeGreaterThan(-1);
-    expect(end).toBeGreaterThan(start);
-    const valuesArm = sql.slice(start, end);
-    expect(valuesArm).toContain("WHEN $9::jsonb -> 'foundAt' = 'null'::jsonb THEN $9::jsonb - 'foundAt'");
-    expect(valuesArm).not.toContain('$8, $9,');
-  });
-
-  it('leaves a stored find spot alone when the run offering none writes the work', async () => {
-    scriptWorks('already linked');
-
-    // A treasure is global by `external_id` (ADR-0025) and two kinds write the
-    // same object: an ancient sculpture in the Louvre is a work of the Art
-    // Museums run and a find of the Archaeology run. The art run sends no key,
-    // and the statement merges the stored spot back rather than replacing the
-    // object whole — otherwise the two runs would take the find spot off each
-    // other's row on every pass.
-    await upsertMuseumTreasures(EXPERIENCE_ID, [artwork({ imageUrl: FILE })], {
-      fetched: new Map([[FILE, CREDIT]]), stored: new Map(),
-    });
-
-    const onUpdate = String(treasureCall()[0]).slice(
-      String(treasureCall()[0]).indexOf('DO UPDATE SET'),
-    );
-    // No key: the stored spot is merged back in.
-    expect(onUpdate).toContain(
-      "jsonb_build_object('foundAt', treasures.metadata -> 'foundAt')",
-    );
-    // The key holding JSON null: it is stripped.
-    expect(onUpdate).toContain("- 'foundAt'");
-    // And the claim guard still chooses which object is kept.
-    expect(onUpdate).toContain("metadata = CASE WHEN ('image_url' = ANY(treasures.curated_fields))");
-  });
-
-  it('reports a moved find spot the way it reports a moved credit', async () => {
-    // Until now a discovery place could arrive, change or go away with nothing
-    // in the record: a curator reading a gated source's changeset saw the work
-    // and not the ground it came out of (#887). The entry is the credit's shape,
-    // and the "after" is the source's offer like every other entry here.
-    scriptStored([{
-      external_id: 'Q48584', name: 'Rosetta Stone', artists: [], year: null,
-      image_url: null, curated_fields: [],
-      found_at: { qid: 'Q3077898', label: 'Fort Julien' },
-    }]);
-    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 900, name: 'Rosetta Stone' }] });
-    mockedQuery.mockResolvedValueOnce({ rows: [] });
-
-    const delta = await upsertMuseumTreasures(EXPERIENCE_ID, [find({
-      foundAt: { qid: 'Q13217298', label: 'Rashid' },
-    })]);
-
-    expect(delta.changed[0].fields).toContainEqual({
-      field: 'metadata.foundAt',
-      old: { qid: 'Q3077898', label: 'Fort Julien' },
-      new: { qid: 'Q13217298', label: 'Rashid' },
-      significance: 'minor',
-      curatedConflict: false,
-      held: false,
-    });
-  });
-
-  it('reports a find spot taken away, which is the only way one ever goes', async () => {
-    scriptStored([{
-      external_id: 'Q48584', name: 'Rosetta Stone', artists: [], year: null,
-      image_url: null, curated_fields: [],
-      found_at: { qid: 'Q3077898', label: 'Fort Julien' },
-    }]);
-    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 900, name: 'Rosetta Stone' }] });
-    mockedQuery.mockResolvedValueOnce({ rows: [] });
-
-    const delta = await upsertMuseumTreasures(EXPERIENCE_ID, [find({ foundAt: null })]);
-
-    expect(delta.changed[0].fields).toContainEqual(expect.objectContaining({
-      field: 'metadata.foundAt', old: { qid: 'Q3077898', label: 'Fort Julien' }, new: null,
-    }));
-  });
-
-  it('says nothing about a find spot a run of another kind never read', async () => {
-    // The art and worship runs offer no key, the upsert keeps what the row
-    // holds, and an entry here would report a change nobody made.
-    scriptStored([{
-      external_id: 'Q12418', name: 'Mona Lisa', artists: [], year: null,
-      image_url: null, curated_fields: [],
-      found_at: { qid: 'Q3077898', label: 'Fort Julien' },
-    }]);
-    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 900, name: 'Mona Lisa' }] });
-    mockedQuery.mockResolvedValueOnce({ rows: [] });
-
-    const delta = await upsertMuseumTreasures(EXPERIENCE_ID, [artwork()]);
-
-    const fields = delta.changed[0]?.fields ?? [];
-    expect(fields.map((f) => f.field)).not.toContain('metadata.foundAt');
-  });
-
-  it('lets the find spot follow the source through a curator\'s picture claim', async () => {
-    scriptWorks('already linked');
-
-    // The claim is about a photograph; the find spot is about the object. Frozen
-    // behind the claim, a P189 correction would never reach a work whose picture
-    // a curator once chose, and the card would name the wrong ground for as long
-    // as the claim stood. So the guard still decides *which object* is kept — the
-    // stored one, credit and all — and the find spot's own three-state rule is
-    // applied over it in both arms.
-    await upsertMuseumTreasures(EXPERIENCE_ID, [artwork({ imageUrl: FILE })], {
-      fetched: new Map([[FILE, CREDIT]]), stored: new Map(),
-    });
-
-    const onUpdate = String(treasureCall()[0]).slice(
-      String(treasureCall()[0]).indexOf('DO UPDATE SET'),
-    );
-    const claimArm = onUpdate.slice(
-      onUpdate.indexOf("metadata = CASE WHEN ('image_url' = ANY(treasures.curated_fields))"),
-      onUpdate.indexOf('updated_at = NOW()'),
-    );
-    // The claimed arm rebuilds from the stored object, never from the run's.
-    expect(claimArm).toMatch(/THEN NULLIF\(\(COALESCE\(CASE[\s\S]*?COALESCE\(treasures\.metadata, '\{\}'::jsonb\)/);
-    // Both arms strip and replace the one key, and both ask the run's own
-    // *parameter* what it said about it — never EXCLUDED, which is the evaluated
-    // VALUES row and has had a null key stripped by then (INSERTED_METADATA), so
-    // read there the remove signal is gone before the arm sees it. The base only
-    // decides what the answer applies to.
-    expect(claimArm.match(/COALESCE\(treasures\.metadata, '\{\}'::jsonb\) - 'foundAt'/g)).toHaveLength(1);
-    expect(claimArm.match(/COALESCE\(EXCLUDED\.metadata, '\{\}'::jsonb\) - 'foundAt'/g)).toHaveLength(1);
-    expect(claimArm.match(/\$9::jsonb -> 'foundAt' = 'null'::jsonb/g)).toHaveLength(2);
-    expect(claimArm.match(/COALESCE\(\$9::jsonb, '\{\}'::jsonb\) \? 'foundAt'/g)).toHaveLength(2);
-    expect(claimArm).not.toMatch(/EXCLUDED\.metadata -> 'foundAt'/);
-    expect(claimArm).not.toMatch(/EXCLUDED\.metadata, '\{\}'::jsonb\) \? 'foundAt'/);
-  });
-});
-
 /**
  * A gated source may not overwrite what a reader can already see, and since
  * ADR-0037 that covers a work's fields as it has always covered the museum's
@@ -1017,10 +790,11 @@ describe('a visible work under a gated source', () => {
   /** The Wine Glass as stored, and the source's offer against it. */
   const GLASS = {
     external_id: 'Q12418', name: 'The Wine Glass', artists: ['Johannes Vermeer'],
-    year: 1660, image_url: FILE, image_credit: CREDIT, curated_fields: [] as string[],
+    made_year: 1660, made_month: null, made_day: null, made_span: null, made_circa: false, image_url: FILE, image_credit: CREDIT, curated_fields: [] as string[],
   };
   const offer = (overrides: Partial<ProcessedContent> = {}) => artwork({
-    name: 'The Wine Glass', artists: ['Jan Vermeer van Haarlem the Elder'], year: 1660, imageUrl: FILE,
+    name: 'The Wine Glass', artists: ['Jan Vermeer van Haarlem the Elder'],
+    made: { year: 1660, month: null, day: null, span: null, circa: false }, imageUrl: FILE,
     ...overrides,
   });
 
@@ -1046,8 +820,9 @@ describe('a visible work under a gated source', () => {
     // The gate, bound as the same parameter the insert reads it from, and the
     // row's own state — never the link's, and never EXCLUDED's.
     const gate = "OR ((SELECT requires_curation FROM experience_sources WHERE id = $12)";
-    for (const column of ['name', 'year', 'image_url']) {
-      expect(onUpdate, column).toContain(`${column} = CASE WHEN ('${column}' = ANY(treasures.curated_fields)) ${gate}`);
+    for (const column of ['name', 'made_year', 'image_url']) {
+      const claim = column === 'made_year' ? 'made' : column;
+      expect(onUpdate, column).toContain(`${column} = CASE WHEN ('${claim}' = ANY(treasures.curated_fields)) ${gate}`);
     }
     expect(onUpdate).toContain(`WHEN ('artists' = ANY(treasures.curated_fields)) ${gate}`);
     expect(onUpdate).toContain("AND treasures.curation_state <> 'pending')");
@@ -1061,11 +836,10 @@ describe('a visible work under a gated source', () => {
     expect(onUpdate).toContain(
       `metadata = CASE WHEN ('image_url' = ANY(treasures.curated_fields))\n                             OR (${gate.slice(3)}`,
     );
-    // The stored object kept, with only the find spot's own rule applied over
-    // it: the credit is the picture's and is held with it, the find spot is the
-    // source's and is not (#887 is what is left frozen — today the credit).
+    // The stored object kept: the credit is the picture's and is held with it.
+    // The find spot is two columns of its own, which the hold does not reach.
     expect(onUpdate).toMatch(
-      /AND treasures\.image_url IS DISTINCT FROM EXCLUDED\.image_url\)\s+THEN NULLIF\(\(COALESCE\(CASE/,
+      /AND treasures\.image_url IS DISTINCT FROM EXCLUDED\.image_url\)\s+THEN treasures\.metadata ELSE EXCLUDED\.metadata END/,
     );
     // The guard's own answer, on the row the statement locked.
     expect(sql).toMatch(/RETURNING id, name,[\s\S]*AS was_held/);
@@ -1168,11 +942,11 @@ describe('a visible work under a gated source', () => {
   it('lets a claim win over the hold on the field it covers', async () => {
     scriptHeld(true, { curated_fields: ['artists'] });
 
-    const delta = await upsertMuseumTreasures(EXPERIENCE_ID, [offer({ year: 1661 })]);
+    const delta = await upsertMuseumTreasures(EXPERIENCE_ID, [offer({ made: { year: 1661, month: null, day: null, span: null, circa: false } })]);
 
     expect(delta.changed[0].fields).toEqual([
       expect.objectContaining({ field: 'artists', curatedConflict: true, held: false }),
-      expect.objectContaining({ field: 'year', curatedConflict: false, held: true }),
+      expect.objectContaining({ field: 'made', curatedConflict: false, held: true }),
     ]);
   });
 });

@@ -6,7 +6,7 @@
  * "3 finds on view" on Mycenae's row, three finds on Mycenae's card — so the
  * two are composed from these fragments and cannot disagree.
  *
- * A find is a treasure whose `metadata.foundAt` names the site's item exactly
+ * A find is a treasure whose find spot (`found_at_item`) names the site's item exactly
  * (ADR-0058 decision 3), or one a curator confirmed comes from the site where
  * its item names no place of discovery (`find_site_links`, #2242), passed
  * globally (ADR-0025 decision 2), and shown at
@@ -57,7 +57,7 @@ export function dugUpAtSql(site: string, find: string): string {
   return `EXISTS (SELECT 1 FROM ${MEMBERSHIPS} site_member
                  WHERE site_member.experience_id = ${site}.id
                    AND site_member.type = 'site'
-                   AND site_member.external_id = ${find}.metadata->'foundAt'->>'qid'
+                   AND site_member.external_id = ${find}.found_at_item
                    AND ${membershipOfferedSql('site_member')})`;
 }
 
@@ -73,7 +73,7 @@ export function dugUpAtSql(site: string, find: string): string {
 function siteFindIdsSql(site: string): string {
   return `SELECT dug.id
             FROM ${MEMBERSHIPS} site_member
-            JOIN treasures dug ON (dug.metadata->'foundAt'->>'qid') = site_member.external_id
+            JOIN treasures dug ON dug.found_at_item = site_member.external_id
            WHERE site_member.experience_id = ${site}.id
              AND site_member.type = 'site'
              AND ${membershipOfferedSql('site_member')}
@@ -85,7 +85,7 @@ function siteFindIdsSql(site: string): string {
              -- A link stands only where the find's own item names no find
              -- spot, as on its museum's row (from_site): a spot a later run
              -- reads off the item is the find's own claim.
-             AND linked.metadata->'foundAt' IS NULL`;
+             AND linked.found_at_item IS NULL`;
 }
 
 /**
@@ -128,7 +128,7 @@ export function findsOnViewCountSql(site: string): string {
 export function linkableFindSql(find: string): string {
   return `${publishedContentSql(find)}
        AND EXISTS (SELECT 1 ${venuesShowingSql(find)})
-       AND ${find}.metadata->'foundAt' IS NULL`;
+       AND ${find}.found_at_item IS NULL`;
 }
 
 /**

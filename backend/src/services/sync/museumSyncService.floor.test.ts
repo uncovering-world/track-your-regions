@@ -91,7 +91,7 @@ function museum(qid: string, works: string[]): CollectedMuseum {
     label: 'Louvre Museum',
     admittedFor: { qid: works[0], label: 'Mona Lisa' },
     artworks: works.map((externalId) => ({
-      externalId, name: externalId, treasureType: 'painting', artists: [], year: null,
+      externalId, name: externalId, treasureType: 'painting', artists: [], made: null,
       imageUrl: null, sitelinksCount: 30,
     })),
     details: {

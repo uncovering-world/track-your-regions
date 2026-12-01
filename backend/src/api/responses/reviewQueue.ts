@@ -29,7 +29,7 @@ import {
 import { CURATION_REASON_CODES } from '@tyr/shared/curationLog';
 import { AdmissionWhy } from './admission.js';
 import { CardCrowding, ContentKind, PlacementFailure } from './curation.js';
-import { DescriptionSource, ImageCredit, LinkedPlace, WorkVenue } from './experiences.js';
+import { DescriptionSource, ImageCredit, LinkedPlace, MadeDate, WorkVenue } from './experiences.js';
 
 export const RegionCrossing = z.strictObject({
   worldView: z.string().describe('The hierarchy whose regions the move crosses.'),
@@ -142,7 +142,7 @@ export const HeldPart = z.strictObject({
   workCuratedFields: z.array(z.string()).nullable().optional().describe('The fields a curator has claimed on the stored work.'),
   venueCount: z.number().int().nullable().optional().describe('How many museums hang the work.'),
   venues: z.array(WorkVenue).nullable().optional().describe('Those museums, named.'),
-  year: z.number().int().nullable().optional(),
+  made: MadeDate.nullable().optional(),
   imageUrl: z.string().nullable().optional(),
   imageCredit: ImageCredit.nullable().optional(),
   treasureType: z.string().nullable().optional(),
@@ -163,7 +163,7 @@ export const CountedWork = z.strictObject({
   artistsCurated: z.boolean(),
   imageUrl: z.string().nullable(),
   imageCredit: ImageCredit.nullable().optional(),
-  year: z.number().int().nullable(),
+  made: MadeDate.nullable(),
   externalId: z.string().describe("The source's own id for the work: a Wikidata QID for everything stored today."),
 }).describe('A famous work the kind\'s rule weighed.');
 export type CountedWork = z.infer<typeof CountedWork>;
@@ -191,7 +191,7 @@ export const PendingWork = z.strictObject({
   name: z.string().nullable(),
   artists: z.array(z.string()),
   artistsCurated: z.boolean(),
-  year: z.number().int().nullable(),
+  made: MadeDate.nullable(),
   imageUrl: z.string().nullable(),
   iconic: z.boolean(),
   externalId: z.string().optional().describe("The work's own Wikidata id, where the row opens the item from (#806)."),
@@ -204,7 +204,8 @@ export const PendingWork = z.strictObject({
     'Where readers already see the work, other than here, so the row names the place and links it (#2207); null for a work new to the catalogue.',
   ),
   placedBy: z.literal('wikipedia').nullable().optional()
-    .describe("Set where only English Wikipedia's collection shelf places the work here, Wikidata naming no holder (ADR-0166)."),
+    .describe("Set where only English Wikipedia's collection shelf places the work here, Wikidata naming no holder (ADR-0166):"
+      + ' read off this museum\'s placement of the work.'),
   sitelinks: z.number().int().nullable().optional()
     .describe('How many Wikipedia language editions write about the work (ADR-0082).'),
 }).describe('An unread work under a row readers already see.');
@@ -272,7 +273,7 @@ export const RefusedWork = z.strictObject({
   name: z.string().nullable(),
   artists: z.array(z.string()),
   artistsCurated: z.boolean(),
-  year: z.number().int().nullable(),
+  made: MadeDate.nullable(),
   externalId: z.string().optional(),
   curatedFields: z.array(z.string()).nullable().optional(),
   refusedAt: timestamp.nullable(),

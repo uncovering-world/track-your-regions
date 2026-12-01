@@ -9,7 +9,7 @@ import { publishUnderLock } from './publishController.js';
  * rows in opposite orders, which only the real locks can show.
  *
  * The fixture is two made-up galleries and two paintings on loan between them.
- * Each gallery's last run held a new year for both paintings, the first
+ * Each gallery's last run held a new made date for both paintings, the first
  * gallery's record listing them in one order and the second's in the other, and
  * both paintings are still unread, so each publish writes both works twice over:
  * once as a held part, once as a pending work. Deleted before and after.
@@ -33,7 +33,7 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM users WHERE uuid = $1', [USER_UUID]);
 }
 
-/** A run that held a new year for both works at `venue`, listing them in `order`. */
+/** A run that held a new made date for both works at `venue`, listing them in `order`. */
 async function heldRun(venue: number, order: readonly string[]): Promise<number> {
   const log = await pool.query<{ id: number }>(
     `INSERT INTO experience_sync_logs (source_id, status, completed_at) VALUES ($1, 'success', NOW()) RETURNING id`,
@@ -43,7 +43,7 @@ async function heldRun(venue: number, order: readonly string[]): Promise<number>
   syncLogs.push(logId);
   const changed = order.map((ref) => ({
     item: { ref, name: ref },
-    fields: [{ field: 'year', old: 1890, new: 1891, significance: 'minor', curatedConflict: false, held: true }],
+    fields: [{ field: 'made', old: { year: 1890, month: null, day: null, span: null, circa: false }, new: { year: 1891, month: null, day: null, span: null, circa: false }, significance: 'minor', curatedConflict: false, held: true }],
   }));
   await insertChange(pool, {
     syncLogId: logId, experienceId: venue, externalId: `Q${venue}002`, changeType: 'held',
@@ -81,7 +81,7 @@ beforeEach(async () => {
   }
   for (const ref of WORKS) {
     const work = await pool.query<{ id: number }>(
-      `INSERT INTO treasures (external_id, name, treasure_type, year, curation_state)
+      `INSERT INTO treasures (external_id, name, treasure_type, made_year, curation_state)
        VALUES ($1, $1, 'painting', 1890, 'pending') RETURNING id`,
       [ref],
     );
@@ -169,12 +169,12 @@ describe('two venues sharing two works', () => {
       await Promise.allSettled(started);
     }
 
-    const works = await pool.query<{ year: number; curation_state: string }>(
-      'SELECT year, curation_state FROM treasures WHERE external_id = ANY($1::text[]) ORDER BY external_id', [[...WORKS]],
+    const works = await pool.query<{ made_year: number; curation_state: string }>(
+      'SELECT made_year, curation_state FROM treasures WHERE external_id = ANY($1::text[]) ORDER BY external_id', [[...WORKS]],
     );
     expect(works.rows).toEqual([
-      { year: 1891, curation_state: 'verified' },
-      { year: 1891, curation_state: 'verified' },
+      { made_year: 1891, curation_state: 'verified' },
+      { made_year: 1891, curation_state: 'verified' },
     ]);
   });
 });

@@ -53,19 +53,17 @@ async function place(id: number, type: string, state: string): Promise<void> {
 }
 
 /**
- * A work found at `foundAt` (none where null), held by each venue of `links` —
+ * A work found at `findSpot`, its find spot's item (none where null), held by each venue of `links` —
  * a missing date says the source stopped placing it.
  */
 async function work(
-  externalId: string, foundAt: string | null, state: string, links: [number, string | null][],
+  externalId: string, findSpot: string | null, state: string, links: [number, string | null][],
 ): Promise<number> {
   const row = await pool.query<{ id: number }>(
-    `INSERT INTO treasures (external_id, name, treasure_type, curation_state, metadata)
-     VALUES ($1, $1, 'artifact', $2,
-             CASE WHEN $3::text IS NULL THEN '{}'::jsonb
-                  ELSE jsonb_build_object('foundAt', jsonb_build_object('qid', $3::text)) END)
+    `INSERT INTO treasures (external_id, name, treasure_type, curation_state, found_at_item, found_at_label)
+     VALUES ($1, $1, 'artifact', $2, $3, $3)
      RETURNING id`,
-    [externalId, state, foundAt],
+    [externalId, state, findSpot],
   );
   for (const [venue, missingSince] of links) {
     await pool.query(
@@ -97,7 +95,7 @@ beforeEach(async () => {
   await work(WORKS.onlyUnread, DIG_QID, 'verified', [[UNREAD, null]]);
   await work(WORKS.linkGone, DIG_QID, 'verified', [[SHOWN, '2026-09-01']]);
   await work(WORKS.workUnread, DIG_QID, 'pending', [[SHOWN, null]]);
-  await work(WORKS.elsewhere, 'Q9560-another-dig', 'verified', [[SHOWN, null]]);
+  await work(WORKS.elsewhere, 'Q9560003', 'verified', [[SHOWN, null]]);
 });
 
 afterAll(async () => {
@@ -176,7 +174,7 @@ describe('the finds on view of a site', () => {
   it('lists a linked find no more once its own item names a find spot', async () => {
     const id = await relief('confirmed');
     await pool.query(
-      `UPDATE treasures SET metadata = jsonb_build_object('foundAt', jsonb_build_object('qid', 'Q9560-another-dig')) WHERE id = $1`,
+      `UPDATE treasures SET found_at_item = 'Q9560003', found_at_label = 'Another dig' WHERE id = $1`,
       [id],
     );
     expect((await getSiteFinds({ params: { id: DIG } })).finds.map((find) => find.external_id)).toEqual([WORKS.onView]);

@@ -63,7 +63,7 @@ describe('readVenueSide, what English Wikipedia files in a venue\'s collection (
     expect(asked).toHaveLength(1);
     expect(asked[0]).toContain(LOUVRE);
     expect(kept.get('Q900955')).toMatchObject({ type: 'fresco' });
-    expect(collection.pool.get('Q900955')?.placedBy).toBe('wikipedia');
+    expect(collection.pool.get('Q900955')?.placedBy).toBe('shelf');
     expect(collection.afterFolds.Q900955).toEqual([LOUVRE]);
     expect(collection.statements.get('Q900955')).toEqual([
       { work: 'Q900955', venue: LOUVRE, property: 'P276', rank: 'normal', via: 'wikipedia' },
@@ -73,16 +73,16 @@ describe('readVenueSide, what English Wikipedia files in a venue\'s collection (
     // A place a shelf files beside its fragments is no holding: the kind's place test keeps it out.
     expect(collection.pool.has('Q900958')).toBe(false);
     // A pool work Wikidata places nowhere is placed by the shelf too, and marked.
-    expect(collection.pool.get('Q900957')?.placedBy).toBe('wikipedia');
+    expect(collection.pool.get('Q900957')?.placedBy).toBe('shelf');
     expect(collection.afterFolds.Q900957).toEqual([LOUVRE]);
     expect(collection.statements.get('Q900957')?.[0]?.via).toBe('wikipedia');
     // A pool work the kind calls a place is not placed by the shelf either.
-    expect(collection.pool.get('Q900959')?.placedBy).toBeNull();
+    expect(collection.pool.get('Q900959')?.placedBy).toBeUndefined();
     expect(collection.afterFolds.Q900959 ?? []).toEqual([]);
-    // Where Wikidata places the work, its word stands and the article adds nothing;
-    // the run read the shelves, so it says so, and a stored mark goes.
-    expect(collection.pool.get('Q900951')?.placedBy).toBeNull();
-    expect(collection.pool.get('Q12418')?.placedBy).toBeNull();
+    // Where Wikidata places the work, its word stands and the article adds nothing:
+    // a holding the venue's side found says so, and a pool work says nothing.
+    expect(collection.pool.get('Q900951')?.placedBy).toBe('venue_side');
+    expect(collection.pool.get('Q12418')?.placedBy).toBeUndefined();
     expect(collection.statements.get('Q900951')?.some((s) => s.via)).toBe(false);
   });
 });
@@ -227,7 +227,7 @@ describe('readVenueSide', () => {
 
   describe('a work another kind handed over (ADR-0102)', () => {
     const handedTo = (heldIn: string[]): ReadonlyMap<string, HandOver> => new Map([[
-      'Q900950', { by: 'Public art', reason: 'inside Louvre Museum: a work of a museum, not public art', heldIn },
+      'Q900950', { sourceId: 3, by: 'Public art', reason: 'inside Louvre Museum: a work of a museum, not public art', heldIn },
     ]]);
 
     it('keeps a holding handed over at this venue, whatever its classes, and says who handed it', async () => {
@@ -235,8 +235,8 @@ describe('readVenueSide', () => {
       expect(refused.map((r) => r.qid)).not.toContain('Q900950');
       expect(collection.afterFolds.Q900950).toEqual([LOUVRE]);
       const named = 'Public art: inside Louvre Museum: a work of a museum, not public art';
-      expect(kept.get('Q900950')?.handedBy).toBe(named);
-      expect(collection.pool.get('Q900950')?.handedBy).toBe(named);
+      expect(kept.get('Q900950')?.handedBy).toEqual({ sourceId: 3, words: named });
+      expect(collection.pool.get('Q900950')?.handedBy).toEqual({ sourceId: 3, words: named });
     });
 
     it('keeps nothing handed over to a place this read did not find it at', async () => {
@@ -249,7 +249,7 @@ describe('readVenueSide', () => {
       // A rule that keeps no fresco: the one the Galleria Palatina holds is refused by its classes.
       const opts: WorksCollectorOptions = { ...ART, keep: (work) => work.typeQid !== 'Q1476300' };
       const fresco = (heldIn: string[]): ReadonlyMap<string, HandOver> => new Map([[
-        'Q900952', { by: 'Public art', reason: 'inside Palazzo Pitti: a work of a museum, not public art', heldIn },
+        'Q900952', { sourceId: 3, by: 'Public art', reason: 'inside Palazzo Pitti: a work of a museum, not public art', heldIn },
       ]]);
       const atPitti = await read(opts, [LOUVRE, PITTI], fresco([PITTI]));
       expect(atPitti.collection.placed.Q900952).toEqual(['Q866498']);
@@ -263,7 +263,7 @@ describe('readVenueSide', () => {
       // The Great Print is in three museums' collections; the refusal named the first.
       const opts: WorksCollectorOptions = { ...ART, keep: (work) => work.qid !== 'Q900250' };
       const print: ReadonlyMap<string, HandOver> = new Map([[
-        'Q900250', { by: 'Public art', reason: 'in the collection of Print Museum A: a work of a museum', heldIn: ['Q900401'] },
+        'Q900250', { sourceId: 3, by: 'Public art', reason: 'in the collection of Print Museum A: a work of a museum', heldIn: ['Q900401'] },
       ]]);
       const { collection, kept } = await read(opts, ['Q900401', 'Q900402', 'Q900403'], print);
       expect(kept.get('Q900250')?.handedBy).toBeDefined();
@@ -277,7 +277,7 @@ describe('readVenueSide', () => {
       const out = await readVenueSide(run, collection, ART, {
         admitted: [LOUVRE], skip: new Set(['Q900950']), handedOver: handedTo([LOUVRE]),
       });
-      expect(out.kept.get('Q900950')?.handedBy).toContain('Public art');
+      expect(out.kept.get('Q900950')?.handedBy?.words).toContain('Public art');
       const unhanded = await readVenueSide(run, collection, ART, { admitted: [LOUVRE], skip: new Set(['Q900950']) });
       expect(unhanded.kept.has('Q900950')).toBe(false);
       expect(unhanded.refused.map((r) => r.qid)).not.toContain('Q900950');
@@ -287,25 +287,25 @@ describe('readVenueSide', () => {
       // The Bamberg Horseman's shape: in the pool, its own statements reach no venue
       // the kind admits (the cathedral's P576 dissolution), the refusal names one.
       const atPitti: ReadonlyMap<string, HandOver> = new Map([[
-        'Q12418', { by: 'Public art', reason: 'inside Palazzo Pitti: a work of a museum, not public art', heldIn: [PITTI] },
+        'Q12418', { sourceId: 3, by: 'Public art', reason: 'inside Palazzo Pitti: a work of a museum, not public art', heldIn: [PITTI] },
       ]]);
       const { before, collection } = await read(ART, [PITTI], atPitti);
       expect(before.pool.has('Q12418')).toBe(true);
       expect(collection.afterFolds.Q12418).toEqual([PITTI]);
       // It says so on the venue's changeset, as a work the read kept for a hand-over does.
       expect(collection.pool.get('Q12418')?.handedBy)
-        .toBe('Public art: inside Palazzo Pitti: a work of a museum, not public art');
+        .toEqual({ sourceId: 3, words: 'Public art: inside Palazzo Pitti: a work of a museum, not public art' });
       // A work its statements already place at an admitted venue stays there.
       const both = await read(ART, [LOUVRE, PITTI], atPitti);
       expect(both.collection.afterFolds.Q12418).toEqual([LOUVRE]);
       // And a refusal that names no admitted venue places nothing.
       const nowhere = await read(ART, [PITTI], new Map([[
-        'Q12418', { by: 'Public art', reason: 'inside Louvre Museum: a work of a museum, not public art', heldIn: [LOUVRE] },
+        'Q12418', { sourceId: 3, by: 'Public art', reason: 'inside Louvre Museum: a work of a museum, not public art', heldIn: [LOUVRE] },
       ]]));
       expect(nowhere.collection.afterFolds.Q12418 ?? []).not.toContain(PITTI);
       // A venue folded into an admitted one is that venue: the Galleria Palatina is Palazzo Pitti's.
       const folded = await read(ART, [PITTI], new Map([[
-        'Q12418', { by: 'Public art', reason: 'inside the Galleria Palatina: a work of a museum', heldIn: ['Q866498'] },
+        'Q12418', { sourceId: 3, by: 'Public art', reason: 'inside the Galleria Palatina: a work of a museum', heldIn: ['Q866498'] },
       ]]));
       expect(folded.collection.afterFolds.Q12418).toEqual([PITTI]);
     });
@@ -315,7 +315,7 @@ describe('readVenueSide', () => {
       const lost = Object.keys(before.unseen).find((qid) => before.pool.has(qid));
       expect(lost).toBeDefined();
       const { collection } = await read(ART, [PITTI], new Map([[
-        lost!, { by: 'Public art', reason: 'inside Palazzo Pitti: a work of a museum, not public art', heldIn: [PITTI] },
+        lost!, { sourceId: 3, by: 'Public art', reason: 'inside Palazzo Pitti: a work of a museum, not public art', heldIn: [PITTI] },
       ]]));
       expect(collection.unseen[lost!]).toBeDefined();
       expect(collection.afterFolds[lost!] ?? []).toEqual([]);
@@ -329,11 +329,11 @@ describe('readVenueSide', () => {
         keep: (work) => work.typeQid !== 'Q3305213',
       };
       const monaLisa: ReadonlyMap<string, HandOver> = new Map([[
-        'Q12418', { by: 'Public art', reason: 'inside Louvre Museum: a work of a museum, not public art', heldIn: [LOUVRE] },
+        'Q12418', { sourceId: 3, by: 'Public art', reason: 'inside Louvre Museum: a work of a museum, not public art', heldIn: [LOUVRE] },
       ]]);
       const { before, kept } = await read(opts, [LOUVRE, PITTI], monaLisa);
       expect(before.refusedByKeep.has('Q12418')).toBe(true);
-      expect(kept.get('Q12418')?.handedBy).toContain('Public art');
+      expect(kept.get('Q12418')?.handedBy?.words).toContain('Public art');
     });
   });
 

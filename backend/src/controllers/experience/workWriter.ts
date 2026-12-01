@@ -38,6 +38,8 @@
 import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import { offeredLinkSql } from '../../db/readerPredicates.js';
+import { MADE_COLUMNS, madeJsonSql, madeParams } from '../../db/workColumns.js';
+import type { PlaceDate } from '@tyr/shared/lifetime';
 import { linkAnsweredBySql, linkNotRefusedSql, unreadLinkSql } from './waitingCounts.js';
 
 /** `AND <column> = ANY($2)` where the caller named works, nothing where it meant all of them. */
@@ -229,7 +231,8 @@ export async function restoreRefusedLinks(
 export interface StoredWork {
   name: string;
   artists: string[];
-  year: number | null;
+  /** When it was made, as `madeJsonSql` builds it. */
+  made: PlaceDate | null;
   image_url: string | null;
   curated_fields: string[];
 }
@@ -249,7 +252,7 @@ export async function lockWork(
   client: PoolClient, lock: LockedExperience, treasureId: number,
 ): Promise<StoredWork | null> {
   const locked = await client.query(
-    `SELECT name, artists, year, image_url, curated_fields FROM treasures t
+    `SELECT name, artists, ${madeJsonSql('t')} AS made, image_url, curated_fields FROM treasures t
       WHERE t.id = $1
         AND EXISTS (
           SELECT 1 FROM experience_treasures et
@@ -265,7 +268,8 @@ export async function lockWork(
 export interface WorkCorrection {
   name?: string;
   artists?: string[];
-  year?: number | null;
+  /** When it was made, as precisely as the curator knows it; `null` for unknown. */
+  made?: PlaceDate | null;
   /** The new picture, `null` for removing it. */
   picture?: string | null;
   /** The photograph's credit, written with the picture; `null` for none. */
@@ -278,6 +282,7 @@ export interface WorkCorrection {
 export async function correctWork(
   client: PoolClient, lock: LockedExperience, treasureId: number, change: WorkCorrection,
 ): Promise<void> {
+  const made = madeParams(change.made ?? null);
   await client.query(
     `UPDATE treasures
         SET name = COALESCE($2, name),
@@ -286,7 +291,12 @@ export async function correctWork(
             -- COALESCE cannot tell it from "leave this alone". The boolean says
             -- which of the two the request was.
             artists = CASE WHEN $3::boolean THEN $4::varchar(500)[] ELSE artists END,
-            year = CASE WHEN $5::boolean THEN $6::integer ELSE year END,
+            -- When it was made: the five columns move together, as one claim.
+            made_year = CASE WHEN $5::boolean THEN $6::integer ELSE made_year END,
+            made_month = CASE WHEN $5::boolean THEN $12::smallint ELSE made_month END,
+            made_day = CASE WHEN $5::boolean THEN $13::smallint ELSE made_day END,
+            made_span = CASE WHEN $5::boolean THEN $14::varchar ELSE made_span END,
+            made_circa = CASE WHEN $5::boolean THEN $15::boolean ELSE made_circa END,
             image_url = CASE WHEN $8::boolean THEN $9::varchar(1000) ELSE image_url END,
             -- The credit moves in the same statement as the photograph it
             -- belongs to, so no moment exists in which the row holds one
@@ -305,23 +315,23 @@ export async function correctWork(
         AND EXISTS (SELECT 1 FROM experience_treasures et WHERE et.treasure_id = $1 AND et.experience_id = $11)`,
     [treasureId, change.name ?? null,
       change.artists !== undefined, change.artists ?? [],
-      change.year !== undefined, change.year ?? null,
+      change.made !== undefined, made[0],
       change.curatedFields,
       change.picture !== undefined, change.picture ?? null,
       JSON.stringify({ imageCredit: change.credit }),
-      lock.id],
+      lock.id, made[1], made[2], made[3], made[4]],
   );
 }
 
 /** A work field a held proposal can carry, and so the only ones a published held work writes. */
-export type HeldWorkField = 'name' | 'artists' | 'year' | 'image_url' | 'metadata.imageCredit';
+export type HeldWorkField = 'name' | 'artists' | 'made' | 'image_url' | 'metadata.imageCredit';
 
 /**
  * The same list as a set: what the held-part plan accepts on a work
  * (`publishHeldParts.ts`) is what this writer can write, stated once.
  */
 export const HELD_WORK_FIELDS: ReadonlySet<string> = new Set<HeldWorkField>(
-  ['name', 'artists', 'year', 'image_url', 'metadata.imageCredit'],
+  ['name', 'artists', 'made', 'image_url', 'metadata.imageCredit'],
 );
 
 export function isHeldWorkField(field: string): field is HeldWorkField {
@@ -355,6 +365,10 @@ export async function writeHeldWorkFields(
         : `metadata = COALESCE(metadata, '{}'::jsonb) || jsonb_build_object('imageCredit', ${bind(JSON.stringify(value))}::jsonb)`;
     }
     if (!isHeldWorkField(field)) throw new Error(`A held work field this writer does not know: ${String(field)}`);
+    // When it was made is five columns, written together from the date the run proposed.
+    if (field === 'made') {
+      return MADE_COLUMNS.map((column, i) => `${column} = ${bind(madeParams(value as PlaceDate | null)[i])}`).join(', ');
+    }
     // The column is the field's own name, and Postgres infers each parameter's
     // type from the column it is assigned to.
     return `${field} = ${bind(value)}`;
@@ -375,7 +389,8 @@ export async function writeHeldWorkFields(
 export interface FoldedLinks {
   links: { link: number; target: number }[];
   added: { link: number; membership: number }[];
-  removed: { link: number; membership: number }[];
+  /** With what placed each, so an undo gives the placement back as it stood. */
+  removed: { link: number; membership: number; evidence: string; handedBy: number | null }[];
 }
 
 /**
@@ -400,17 +415,17 @@ export async function foldLinks(
   if (links.length === 0) return { links, added: [], removed: [] };
   const from = links.map(pair => pair.link);
   const added = await client.query<{ link: number; membership: number }>(
-    `INSERT INTO experience_treasure_placements (link_id, membership_id)
-     SELECT pair.target, p.membership_id
+    `INSERT INTO experience_treasure_placements (link_id, membership_id, evidence, handed_by_source_id)
+     SELECT pair.target, p.membership_id, p.evidence, p.handed_by_source_id
        FROM unnest($1::int[], $2::int[]) AS pair(link, target)
        JOIN experience_treasure_placements p ON p.link_id = pair.link
      ON CONFLICT DO NOTHING
      RETURNING link_id AS link, membership_id AS membership`,
     [from, links.map(pair => pair.target)],
   );
-  const removed = await client.query<{ link: number; membership: number }>(
+  const removed = await client.query<FoldedLinks['removed'][number]>(
     `DELETE FROM experience_treasure_placements WHERE link_id = ANY($1::int[])
-     RETURNING link_id AS link, membership_id AS membership`,
+     RETURNING link_id AS link, membership_id AS membership, evidence, handed_by_source_id AS "handedBy"`,
     [from],
   );
   return { links, added: added.rows, removed: removed.rows };
@@ -426,9 +441,10 @@ export async function unfoldLinks(client: PoolClient, record: FoldedLinks): Prom
     [record.added.map(row => row.link), record.added.map(row => row.membership)],
   );
   await client.query(
-    `INSERT INTO experience_treasure_placements (link_id, membership_id)
-     SELECT * FROM unnest($1::int[], $2::int[]) ON CONFLICT DO NOTHING`,
-    [record.removed.map(row => row.link), record.removed.map(row => row.membership)],
+    `INSERT INTO experience_treasure_placements (link_id, membership_id, evidence, handed_by_source_id)
+     SELECT * FROM unnest($1::int[], $2::int[], $3::varchar[], $4::int[]) ON CONFLICT DO NOTHING`,
+    [record.removed.map(row => row.link), record.removed.map(row => row.membership),
+      record.removed.map(row => row.evidence), record.removed.map(row => row.handedBy)],
   );
 }
 

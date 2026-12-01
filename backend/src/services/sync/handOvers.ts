@@ -57,8 +57,8 @@ export async function recordHandOvers(
 
 /** Every work another source refused as held at a place, by its item id. `sourceId` is the reading run's own. */
 export async function readHandOvers(sourceId: number): Promise<Map<string, HandOver>> {
-  const result = await pool.query<{ external_id: string; kind: string; reason: string; held_in: string[] }>(
-    `SELECT h.external_id, k.name AS kind, h.reason, h.held_in
+  const result = await pool.query<{ external_id: string; source_id: number; kind: string; reason: string; held_in: string[] }>(
+    `SELECT h.external_id, h.source_id, k.name AS kind, h.reason, h.held_in
        FROM experience_hand_overs h
        JOIN experience_sources s ON s.id = h.source_id
        JOIN ${KINDS} k ON k.id = s.kind_id
@@ -67,6 +67,6 @@ export async function readHandOvers(sourceId: number): Promise<Map<string, HandO
   );
   return new Map(result.rows.map((row) => [
     row.external_id,
-    { by: row.kind, reason: row.reason, heldIn: row.held_in },
+    { sourceId: row.source_id, by: row.kind, reason: row.reason, heldIn: row.held_in },
   ]));
 }

@@ -29,6 +29,9 @@ import { publishedContentSql } from '../../../db/readerPredicates.js';
 import { lockExperience } from '../../../db/experienceWriter.js';
 import { MEMBERSHIPS, contentArrivesHeldSql } from '../../../db/membership.js';
 import { claimedSql } from '../../../db/claims.js';
+import { MADE_COLUMNS, madeOfRow, madeParams } from '../../../db/workColumns.js';
+import type { CheckValue } from '../../../db/schema.generated.js';
+import type { PlaceDate } from '@tyr/shared/lifetime';
 
 /**
  * The hold, as one SQL expression over the stored row: a gated source may not
@@ -55,89 +58,16 @@ const HELD_WORK = `((SELECT requires_curation FROM experience_sources WHERE id =
                     AND ${publishedContentSql('treasures')})`;
 
 /**
- * One object with the find spot's three states applied to it — the run's own
- * `EXCLUDED.metadata` where the source owns the column, the stored
- * `treasures.metadata` where a curator's picture claim has frozen it.
- *
- * Parametrised on the base rather than written twice because it is one rule.
- * The credit is the *picture's* and is frozen with it; the find spot is the
- * *source's* and follows the source in both arms. Frozen behind the claim, a
- * P189 correction would never reach a work whose photograph a curator once
- * chose — the object would keep a wrong find spot for as long as the claim
- * stood, which is a fact about the world held hostage to a fact about a
- * photograph.
- *
- * `foundAt` is asked of the **parameter** (`$9`) in both arms and never of
- * `EXCLUDED.metadata`, because the question is always "what did this run say
- * about the find spot" — and `EXCLUDED` is the *evaluated* VALUES row, which
- * `INSERTED_METADATA` below has already stripped of a null key, so read there
- * the remove signal is gone before this arm sees it. The base only decides
- * what the answer is applied *to*.
- *
- * A treasure is global by `external_id` and more than one kind places the same
- * object: an ancient sculpture in the Louvre is a work of the Art Museums run
- * and a find of the Archaeology run, and they write the same row. Replacing
- * `metadata` whole makes the last run to pass the arbiter of a key it knows
- * nothing about — the art run, whose `ProcessedContent.foundAt` is `undefined`,
- * would erase where the Archaeology run said the sculpture was dug up, and the
- * next archaeology run would put it back, on and on.
- *
- * So the key is written from three states and not two (`metadataPatch`, which
- * spells them):
- *   - **no key** — a kind that does not read find spots: whatever the row holds
- *     is merged back in and kept;
- *   - **the key with JSON `null`** — this kind read the item and Wikidata
- *     records no discovery place: the key is stripped, which is how a find spot
- *     is ever removed;
- *   - **the key with an object** — replaced.
- *
- * `COALESCE` on both sides because either may be SQL `NULL`: a work with no
- * picture and no find spot stores nothing at all (`serialiseMetadata`), and
- * `NULL || anything` is `NULL`. `NULLIF` at the end restores that contract —
- * stripping the only key leaves `{}`, and an empty object in the column would
- * report a change on every run to something nobody reads.
+ * What placed a link, as its placement holds it (ADR-0225 narrowing ADR-0166
+ * decision 3): handed over by another kind (ADR-0102), filed by Wikipedia's
+ * shelf, found from the venue's side (#890), or the work's own statement.
  */
-/**
- * The same rule on the row's first write, where there is no stored spot to keep
- * and only the *remove* signal can arrive: a new find the run read and found no
- * discovery place for is sent as `{"foundAt": null}`, and the key is a signal
- * for the update arm, not a value for the column. Without this a first live run
- * would store a meaningless key on most finds — about half the pool enters
- * through the artefact tree with no spot — and a `metadata` that is non-null
- * where the writer's own contract says NULL.
- */
-const INSERTED_METADATA = `NULLIF(CASE
-          WHEN $9::jsonb -> 'foundAt' = 'null'::jsonb THEN $9::jsonb - 'foundAt'
-          ELSE $9::jsonb END
-          - CASE WHEN $9::jsonb -> 'placedBy' = 'null'::jsonb THEN 'placedBy' ELSE '' END, '{}'::jsonb)`;
-
-const metadataWithFindSpot = (base: string): string => `NULLIF((COALESCE(CASE
-          WHEN NOT (COALESCE($9::jsonb, '{}'::jsonb) ? 'foundAt')
-            THEN CASE WHEN treasures.metadata ? 'foundAt'
-                      THEN COALESCE(${base}, '{}'::jsonb)
-                           || jsonb_build_object('foundAt', treasures.metadata -> 'foundAt')
-                      ELSE ${base} END
-          WHEN $9::jsonb -> 'foundAt' = 'null'::jsonb
-            THEN COALESCE(${base}, '{}'::jsonb) - 'foundAt'
-          ELSE COALESCE(${base}, '{}'::jsonb)
-               || jsonb_build_object('foundAt', $9::jsonb -> 'foundAt')
-        END, '{}'::jsonb) - 'placedBy') ${PLACED_BY_STATES}, '{}'::jsonb)`;
-
-/**
- * The shelf mark's three states (ADR-0166), the find spot's own, added to the
- * object the arm builds rather than nested around it, so the statement spells
- * each arm once. The key is first taken off the base, whichever base the arm
- * builds from, and the CASE puts back what stands: the stored mark where the
- * patch is silent, the run's value where it sends one, nothing where it sends
- * null. Taken off first because \`-\` binds tighter than \`||\`: subtracted after
- * the CASE, the key would come off the CASE's object and never off the base.
- */
-const PLACED_BY_STATES = `|| CASE
-          WHEN NOT (COALESCE($9::jsonb, '{}'::jsonb) ? 'placedBy') AND treasures.metadata ? 'placedBy'
-            THEN jsonb_build_object('placedBy', treasures.metadata -> 'placedBy')
-          WHEN COALESCE($9::jsonb, '{}'::jsonb) ? 'placedBy' AND $9::jsonb -> 'placedBy' <> 'null'::jsonb
-            THEN jsonb_build_object('placedBy', $9::jsonb -> 'placedBy')
-          ELSE '{}'::jsonb END`;
+export function placementEvidence(artwork: Pick<ProcessedContent, 'handedBy' | 'placedBy'>): {
+  evidence: CheckValue<'experience_treasure_placements', 'evidence'>; handedBySourceId: number | null;
+} {
+  if (artwork.handedBy) return { evidence: 'hand_over', handedBySourceId: artwork.handedBy.sourceId };
+  return { evidence: artwork.placedBy ?? 'statement', handedBySourceId: null };
+}
 
 /** What a run knows about who took the pictures: what it fetched, and what the rows hold. */
 export interface TreasureCredits {
@@ -186,65 +116,23 @@ export interface TreasureWriteRun extends WriteRun {
 }
 
 /**
- * What a run should store beside a work: who took its picture, and where the
- * object was dug up.
+ * What a run stores in a work's metadata: who took its picture, and nothing
+ * else (the CHECK `treasures_metadata_is_credit`, #2651).
  *
- * `null` and not an empty object where there is neither: the upsert takes what
- * this composes as the new value (`INSERTED_METADATA` on a first write,
- * `metadataWithFindSpot` on an update), so an empty object would
+ * `null` and not an empty object where there is none: an empty object would
  * replace a `null` on every work with no picture and report a change to a
- * column nobody reads. The rule about *which* credit — this run's, the row's own, or none —
- * is `creditToWrite`'s and is the same one the three experience collectors go
- * through, claim included: `treasures.curated_fields` holds `image_url` in its
- * claimable set, and a claimed picture must not be described by whoever took a
- * different one.
- *
- * Its own exported function rather than a line inside the loop because that is
- * where it can be read against a claim without a database: the loop below is
- * twelve positional parameters, and this promise is the ninth of them.
+ * column nobody reads. The rule about *which* credit — this run's, the row's
+ * own, or none — is `creditToWrite`'s and is the same one the three experience
+ * collectors go through, claim included: `treasures.curated_fields` holds
+ * `image_url` in its claimable set, and a claimed picture must not be
+ * described by whoever took a different one.
  */
 export function treasureMetadata(
   artwork: ProcessedContent,
   fetched: Map<string, ImageCredit>,
   stored: Map<string, StoredCredit>,
 ): string | null {
-  return serialiseMetadata(metadataPatch(artwork, creditPatch(artwork, fetched, stored)));
-}
-
-/**
- * The whole of what a run writes into a work's metadata: the credit it decided
- * on, and where the object was found where the kind knows.
- *
- * `foundAt` is offered by the kind whose works were dug up somewhere other than
- * where they are shown (ADR-0058 decision 3): the Rosetta Stone is in London
- * and was found at Fort Julien, and a card that cannot say so describes the
- * display case rather than the object.
- *
- * It does *not* follow the credit's rule about replacement, and that is the
- * whole of the difference between the two keys. The credit is written whole
- * because every run that writes a work has asked Commons about its picture; a
- * find spot is asked about by the one kind that reads `P189`, and a treasure is
- * global (ADR-0025), so the Art Museums run and the Archaeology run write the
- * same ancient sculpture in the Louvre. A run that never asked must not answer,
- * so the patch says which of the three things happened and the upsert obeys it
- * (`metadataWithFindSpot`; `INSERTED_METADATA` on a first write):
- *   - **no key** — this kind does not read find spots, as the art and the
- *     worship runs do not: the stored spot is kept;
- *   - **the key with `null`** — this kind read the item and Wikidata records no
- *     discovery place: the stored spot is removed, and on a first write the key
- *     is not stored at all (`INSERTED_METADATA`). The one way a spot ever goes;
- *   - **the key with an object** — replaced.
- */
-function metadataPatch(
-  artwork: ProcessedContent,
-  credit: { imageCredit?: ImageCredit | null },
-): { imageCredit?: ImageCredit | null; foundAt?: { qid: string; label: string } | null; placedBy?: 'wikipedia' | null } {
-  return {
-    ...credit,
-    ...(artwork.foundAt === undefined ? {} : { foundAt: artwork.foundAt }),
-    // The shelf mark's three states, the find spot's own (ADR-0166).
-    ...(artwork.placedBy === undefined ? {} : { placedBy: artwork.placedBy }),
-  };
+  return serialiseMetadata(creditPatch(artwork, fetched, stored));
 }
 
 /** What the upsert's metadata parameter takes: the object, or `null` where it holds nothing. */
@@ -252,7 +140,7 @@ function serialiseMetadata(patch: Record<string, unknown>): string | null {
   return Object.keys(patch).length > 0 ? JSON.stringify(patch) : null;
 }
 
-/** The credit the run would write, as `metadataPatch` composes it. */
+/** The credit the run would write. */
 function creditPatch(
   artwork: ProcessedContent,
   fetched: Map<string, ImageCredit>,
@@ -280,35 +168,29 @@ function creditPatch(
  * curator's vocabulary needs nothing new to say "picture credit".
  */
 /**
- * The entry that reports a moved find spot.
+ * The entry that reports a moved find spot (`found_at_item`, `found_at_label`).
  *
- * Its own function beside the credit's rather than a term in `workChanges`,
- * because it is not a column: it lives in `metadata`, and the comparison is
- * against what the *run said* rather than against what the statement wrote — the
- * same contract every other entry here keeps.
+ * Silent for a kind that never asked (`findSpot` absent): the art and worship
+ * runs read no `P189`, the upsert keeps whatever the row holds, and an entry
+ * there would report a change nobody made. Loud for the other two states,
+ * which are the two a curator has reason to see — a discovery place arriving,
+ * moving, or going away — including `null` over a stored spot, which is the
+ * one way a find spot is ever removed (#887).
  *
- * Silent for a kind that never asked (`foundAt` absent from the patch): the art
- * and worship runs read no `P189`, the upsert keeps whatever the row holds, and
- * an entry there would report a change nobody made. Loud for the other two
- * states, which are the two a curator has reason to see — a discovery place
- * arriving, moving, or going away — including `null` over a stored spot, which
- * is the one way a find spot is ever removed (#887).
- *
- * Never a `curatedConflict`: `treasures.curated_fields` claims `name`,
- * `artists`, `year` and `image_url`, and nothing claims where a thing was found.
- * Never `held` either — the find spot is written through both arms of the
- * upsert's metadata guard, so unlike the credit it does not wait on a claim or
- * a gate.
+ * Never a `curatedConflict`: nothing claims where a thing was found. Never
+ * `held` either — the find spot is the source's and follows the source even
+ * on a work whose photograph a curator chose, since it is a fact about the
+ * object and the claim is about a picture.
  */
 function findSpotChange(
   before: { qid: string; label: string } | null,
-  patch: { foundAt?: { qid: string; label: string } | null },
+  artwork: Pick<ProcessedContent, 'findSpot'>,
 ): FieldChange | null {
-  if (!('foundAt' in patch)) return null;
-  const after = patch.foundAt ?? null;
+  if (artwork.findSpot === undefined) return null;
+  const after = artwork.findSpot;
   if (jsonEquals(before, after)) return null;
   return {
-    field: 'metadata.foundAt', old: before, new: after,
+    field: 'found_at', old: before, new: after,
     significance: 'minor', curatedConflict: false, held: false,
   };
 }
@@ -350,11 +232,11 @@ function withTidyNames(offered: ProcessedContent): ProcessedContent {
 interface StoredWork {
   name: string | null;
   artists: string[];
-  year: number | null;
+  made: PlaceDate | null;
   imageUrl: string | null;
   imageCredit: ImageCredit | null;
   /** Where the row says the object was dug up, for the entry `findSpotChange` builds. */
-  foundAt: { qid: string; label: string } | null;
+  findSpot: { qid: string; label: string } | null;
   curatedFields: string[];
 }
 
@@ -381,13 +263,11 @@ function rewriteOf(
   wasHeld: boolean,
 ): ContentItemChange | null {
   const fields = workChanges(was, {
-    name: artwork.name, artists: artwork.artists, year: artwork.year, imageUrl: artwork.imageUrl,
+    name: artwork.name, artists: artwork.artists, made: artwork.made, imageUrl: artwork.imageUrl,
   }, was.curatedFields, wasHeld);
   const credit = creditChange(fields, was.imageCredit, patch);
   if (credit) fields.push(credit);
-  // Off the whole patch the statement writes, which is where the find spot's
-  // three states are spelled — the credit's alone would not carry them.
-  const spot = findSpotChange(was.foundAt, metadataPatch(artwork, patch));
+  const spot = findSpotChange(was.findSpot, artwork);
   if (spot) fields.push(spot);
   if (fields.length === 0) return null;
   return { item: { name: was.name, ref: artwork.externalId }, fields };
@@ -402,8 +282,8 @@ function addedLink(name: string, artwork: ProcessedContent): { name: string; ref
   return {
     name,
     ref: artwork.externalId,
-    ...(artwork.handedBy ? { handed_by: artwork.handedBy } : {}),
-    ...(artwork.placedBy ? { placed_by: artwork.placedBy } : {}),
+    ...(artwork.handedBy ? { handed_by: artwork.handedBy.words } : {}),
+    ...(artwork.placedBy === 'shelf' ? { placed_by: 'wikipedia' as const } : {}),
   };
 }
 
@@ -493,17 +373,16 @@ export async function upsertVenueTreasures(
     // comes for `findSpotChange`, which is the only thing that puts a moved
     // discovery place in front of a curator (#887).
     const stored = await pool.query(
-      `SELECT external_id, name, artists, year, image_url, curated_fields,
-              metadata->'imageCredit' AS image_credit,
-              metadata->'foundAt' AS found_at
+      `SELECT external_id, name, artists, ${MADE_COLUMNS.join(', ')}, image_url, curated_fields,
+              metadata->'imageCredit' AS image_credit, found_at_item, found_at_label
          FROM treasures WHERE external_id = ANY($1::text[])`,
       [refs],
     );
     for (const row of stored.rows) {
       before.set(row.external_id, {
-        name: row.name, artists: row.artists ?? [], year: row.year,
+        name: row.name, artists: row.artists ?? [], made: madeOfRow(row),
         imageUrl: row.image_url, imageCredit: row.image_credit ?? null,
-        foundAt: row.found_at ?? null,
+        findSpot: row.found_at_item ? { qid: row.found_at_item, label: row.found_at_label ?? row.found_at_item } : null,
         curatedFields: row.curated_fields ?? [],
       });
     }
@@ -521,9 +400,8 @@ export async function upsertVenueTreasures(
     // it that way when a source starts answering with something else.
     const artwork = withShowablePicture(withTidyNames(offered));
 
-    // Once per work, and read twice: composed into the ninth parameter with
-    // whatever else the run stores about the work, and compared against the
-    // stored credit where the picture is held.
+    // Once per work, and read twice: the ninth parameter, and compared against
+    // the stored credit where the picture is held.
     const patch = creditPatch(artwork, credits.fetched, credits.stored);
 
     // A work the run has just inserted has no "before" and is an arrival.
@@ -533,6 +411,8 @@ export async function upsertVenueTreasures(
     // the whole comparison is: a claim or the gate decides the row on its own
     // arm, and this one only ever chooses between two orders of one answer.
     const sameMakers = !!was && sameLabelSet(was.artists, artwork.artists);
+    const made = madeParams(artwork.made);
+    const placement = placementEvidence(artwork);
 
     // Step 1: Upsert into treasures (globally unique by external_id)
     //
@@ -545,13 +425,15 @@ export async function upsertVenueTreasures(
     // passed by a curator, and this run must not reset that (ADR-0025).
     const treasureResult = await pool.query(
       `INSERT INTO treasures (
-        external_id, name, treasure_type, artists, year,
+        external_id, name, treasure_type, artists, made_year,
         image_url, sitelinks_count, is_iconic, metadata, curation_state, created_at, updated_at,
-        wikipedia_url, wikipedia_read_at
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, ${INSERTED_METADATA},
+        wikipedia_url, wikipedia_read_at, made_month, made_day, made_span, made_circa,
+        found_at_item, found_at_label
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb,
         CASE WHEN ${contentArrivesHeldSql('$17::int', '$12', '$18::int')} THEN 'pending' ELSE 'auto' END,
         NOW(), NOW(),
-        $14, CASE WHEN $15::boolean THEN NOW() END)
+        $14, CASE WHEN $15::boolean THEN NOW() END, $19, $20, $21, $22,
+        $24, $25)
       ON CONFLICT (external_id) DO UPDATE SET
         -- Four of these are things a curator can be right about, and the guard is
         -- the one an experience's columns have carried since #488: a claimed field
@@ -583,8 +465,9 @@ export async function upsertVenueTreasures(
           WHEN ${claimedSql('treasures', 'artists')} OR ${HELD_WORK} THEN treasures.artists
           WHEN $13::boolean THEN treasures.artists
           ELSE EXCLUDED.artists END,
-        year = CASE WHEN ${claimedSql('treasures', 'year')} OR ${HELD_WORK}
-                    THEN treasures.year ELSE EXCLUDED.year END,
+        -- When it was made, five columns that move together as one claim.
+        ${MADE_COLUMNS.map((column) => `${column} = CASE WHEN ${claimedSql('treasures', 'made')} OR ${HELD_WORK}
+                    THEN treasures.${column} ELSE EXCLUDED.${column} END`).join(',\n        ')},
         image_url = CASE WHEN ${claimedSql('treasures', 'image_url')} OR ${HELD_WORK}
                          THEN treasures.image_url ELSE EXCLUDED.image_url END,
         sitelinks_count = EXCLUDED.sitelinks_count,
@@ -613,36 +496,27 @@ export async function upsertVenueTreasures(
         -- rather than only in treasureMetadata: the claim set it reads is a
         -- snapshot taken before the collection, and a museum run takes long
         -- enough that a curator can claim image_url while it is still going. The
-        -- row above keeps their picture; without this line the metadata beside it
+        -- row above keeps their picture; without this line the credit beside it
         -- would still be replaced, printing the source photographer's name under
-        -- a photograph they chose -- the one thing this feature promises never to
-        -- do. Read at write time, so the window closes.
+        -- a photograph they chose. Read at write time, so the window closes.
         --
         -- Held with the picture, and only with it. The credit follows its
         -- photograph: a run that held the picture and wrote the credit would
         -- name the source's photographer under the photograph the hold just
         -- kept, and that credit travels in the record instead (creditChange).
         -- A credit fetched for the picture the row already shows is the row's
-        -- own, and is written -- held, every visible work under a gated museum
-        -- would be unable to gain a credit for as long as the gate stood, with
-        -- nothing recorded and no card to apply it from, which is the licence
-        -- rule and the gate's own promise broken at once.
-        --
-        -- And the find spot is the one key a run that knows nothing about it
-        -- does not get to erase, because a treasure is global and two kinds
-        -- write the same ancient sculpture -- nor one a *claim* gets to freeze,
-        -- because the claim is about a photograph and the find spot is about the
-        -- object. So the guard still chooses which object is kept, and both
-        -- arms then let the source have its say on that one key
-        -- (metadataWithFindSpot): the credit stays with the picture it belongs
-        -- to, and a P189 correction reaches a work whose photograph a curator
-        -- chose. What the claim still freezes whole is everything else in there,
-        -- which today is the credit alone (#887).
+        -- own, and is written.
         metadata = CASE WHEN ${claimedSql('treasures', 'image_url')}
                              OR (${HELD_WORK}
                                  AND treasures.image_url IS DISTINCT FROM EXCLUDED.image_url)
-                        THEN ${metadataWithFindSpot('treasures.metadata')}
-                        ELSE ${metadataWithFindSpot('EXCLUDED.metadata')} END,
+                        THEN treasures.metadata ELSE EXCLUDED.metadata END,
+        -- Where a find was dug up is written by a kind that reads it ($23) and
+        -- kept by one that does not: a work is global, and the Art Museums run
+        -- writes the ancient sculpture in the Louvre the Archaeology run says was
+        -- found at Fort Julien. Neither a claim nor the gate freezes it: it is a
+        -- fact about the object, and a claim is about a picture or a title.
+        found_at_item = CASE WHEN $23::boolean THEN EXCLUDED.found_at_item ELSE treasures.found_at_item END,
+        found_at_label = CASE WHEN $23::boolean THEN EXCLUDED.found_at_label ELSE treasures.found_at_label END,
         updated_at = NOW()
       -- The name beside the id because a link is named by what the catalogue
       -- calls the work, which on a claimed field is not what the source sent.
@@ -658,13 +532,12 @@ export async function upsertVenueTreasures(
         artwork.name,
         artwork.treasureType,
         artwork.artists,
-        artwork.year,
+        made[0],
         artwork.imageUrl,
         artwork.sitelinksCount,
         artwork.sitelinksCount >= iconicEnter || artwork.readIconic === true,
-        // What `treasureMetadata` serialises, from the patch computed above and
-        // the find spot the work carries.
-        serialiseMetadata(metadataPatch(artwork, patch)),
+        // What `treasureMetadata` serialises, from the patch computed above.
+        serialiseMetadata(patch),
         iconicEnter,
         iconicStay,
         run.sourceId,
@@ -674,6 +547,13 @@ export async function upsertVenueTreasures(
         artwork.readIconic === true,
         experienceId,
         run.syncLogId,
+        made[1],
+        made[2],
+        made[3],
+        made[4],
+        artwork.findSpot !== undefined,
+        artwork.findSpot?.qid ?? null,
+        artwork.findSpot?.label ?? null,
       ]
     );
 
@@ -696,6 +576,9 @@ export async function upsertVenueTreasures(
     // inserted or the one already there (ADR-0084): a museum whose write throws
     // after this line never reaches `reconcileLinks`, and a link born there
     // without its placement would be one no run of this source answers for.
+    // The placement says what placed the link this run, and a later run's
+    // answer replaces it: a shelf's word gives way once Wikidata names the
+    // holder.
     const link = await pool.query(
       `WITH ins AS (
          INSERT INTO experience_treasures (experience_id, treasure_id, curation_state)
@@ -709,14 +592,15 @@ export async function upsertVenueTreasures(
           WHERE et.experience_id = $1 AND et.treasure_id = $2
             AND NOT EXISTS (SELECT 1 FROM ins)
        ), placed AS (
-         INSERT INTO experience_treasure_placements (link_id, membership_id)
-         SELECT this_link.id, m.id
+         INSERT INTO experience_treasure_placements (link_id, membership_id, evidence, handed_by_source_id)
+         SELECT this_link.id, m.id, $5, $6
            FROM this_link
            JOIN ${MEMBERSHIPS} m ON m.experience_id = $1 AND m.source_id = $3
-         ON CONFLICT DO NOTHING
+         ON CONFLICT (link_id, membership_id) DO UPDATE
+           SET evidence = EXCLUDED.evidence, handed_by_source_id = EXCLUDED.handed_by_source_id
        )
        SELECT treasure_id FROM ins`,
-      [experienceId, treasureId, run.sourceId, run.syncLogId]
+      [experienceId, treasureId, run.sourceId, run.syncLogId, placement.evidence, placement.handedBySourceId]
     );
     // `DO NOTHING` returns no row when the link was already there, so this is
     // "the museum gained a work", not "the run mentioned one".

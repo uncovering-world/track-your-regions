@@ -6,6 +6,7 @@ import type { AdmissionWhy } from '@tyr/shared/admission';
 import type { PlaceTypeOf, TypedKindSlug } from '@tyr/shared/placeTypes';
 import type { Commemorates, Depicts } from '@tyr/shared/commemorates';
 import type { Maker } from '@tyr/shared/makers';
+import type { PlaceDate } from '@tyr/shared/lifetime';
 import type { Operation } from '../operationProgress.js';
 import type { FieldChange } from './changeSet.js';
 
@@ -265,35 +266,35 @@ export interface ProcessedContent {
   treasureType: string;
   /** Every maker the source names, in no asserted order. Empty where none is recorded (#720). */
   artists: string[];
-  year: number | null;
+  /** When it was made, as precisely as the source states it (`treasures.made_*`, #2651); null where none is stated. */
+  made: PlaceDate | null;
   imageUrl: string | null;
   sitelinksCount: number;
   /**
-   * Where a find was dug up (`P189`), stored in the treasure's metadata so the
-   * card can say "found at Mycenae" (ADR-0058 decision 3).
-   *
-   * Three states, and a treasure is global by `external_id`, so the difference
-   * between the first two is what keeps one kind from erasing the other's answer
-   * (`metadataWithFindSpot` in `museum/treasureWriter.ts`, and `INSERTED_METADATA`
-   * on a first write): **absent** is a kind
-   * whose works were made where they hang, and keeps whatever is stored;
-   * **`null`** is this kind having read the item and found no discovery place,
-   * and removes it; an object replaces it.
+   * Where a find was dug up (`P189`), held as the work's `found_at_item` and
+   * `found_at_label` so the card can say "found at Mycenae" (ADR-0058
+   * decision 3). A work is global by `external_id`, so **absent** is a kind
+   * whose works were made where they hang, which keeps what is stored;
+   * **`null`** is a kind that read the item and found no discovery place,
+   * which clears it; a place replaces it.
    */
-  foundAt?: { qid: string; label: string } | null;
-  /** The kind that handed the work to this venue, and its reason (ADR-0102); absent on a work the kind kept itself. */
-  handedBy?: string;
+  findSpot?: { qid: string; label: string } | null;
   /**
-   * Who placed the work (ADR-0166), stored as `metadata.placedBy` so a curator
-   * tells a shelf's word from a statement. Three states, as `foundAt` has:
-   * **`'wikipedia'`** where only English Wikipedia's collection shelf names the
-   * venue; **`null`** where a run that read the shelves placed the work by
-   * Wikidata's statements, which removes a stored mark, since the catalogue
-   * now knows the work's place from Wikidata; **absent** where the run read no
-   * shelves, which keeps the stored mark, since a treasure is global and a kind
-   * that read nothing must not erase what another read.
+   * The source that handed the work to this venue and the line its changeset
+   * shows, the refusing kind and its reason (ADR-0102): the placement it
+   * makes says `hand_over` and names that source. Absent on a work the kind
+   * kept itself.
    */
-  placedBy?: 'wikipedia' | null;
+  handedBy?: { sourceId: number; words: string };
+  /**
+   * What placed the work where its own statements did not, which the
+   * placement this run makes holds as its `evidence` (ADR-0225 narrowing
+   * ADR-0166 decision 3): `'shelf'` where only English Wikipedia's
+   * collection shelf names the venue, `'venue_side'` where the venue's
+   * statements about what it holds found it (#890). Absent: the work's own
+   * location or collection statement.
+   */
+  placedBy?: 'shelf' | 'venue_side';
   /**
    * The work's English Wikipedia article (#1608), which the card links instead
    * of Wikidata's redirect. **Absent** where the run did not ask, and the row

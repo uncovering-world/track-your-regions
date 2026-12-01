@@ -75,13 +75,14 @@ describe('a held work\'s fields', () => {
   it('are written as data through a link of the venue, the credit merged into metadata', async () => {
     const { client, queries } = fakeClient();
     await writeHeldWorkFields(client, RIJKSMUSEUM, NIGHT_WATCH, [
-      { field: 'year', value: 1642 },
+      { field: 'made', value: { year: 1642, month: null, day: null, span: null, circa: false } },
       { field: 'metadata.imageCredit', value: { author: 'Rembrandt' } },
     ]);
-    expect(queries[0].sql).toContain('year = $3');
-    expect(queries[0].sql).toContain("jsonb_build_object('imageCredit', $4::jsonb)");
+    // The made date is five columns, written together.
+    expect(queries[0].sql).toContain('made_year = $3, made_month = $4, made_day = $5, made_span = $6, made_circa = $7');
+    expect(queries[0].sql).toContain("jsonb_build_object('imageCredit', $8::jsonb)");
     expect(queries[0].sql).toContain('et.experience_id = $2');
-    expect(queries[0].params).toEqual([NIGHT_WATCH, 5, 1642, JSON.stringify({ author: 'Rembrandt' })]);
+    expect(queries[0].params).toEqual([NIGHT_WATCH, 5, 1642, null, null, null, false, JSON.stringify({ author: 'Rembrandt' })]);
   });
 
   it('drop the credit key rather than write a null', async () => {
