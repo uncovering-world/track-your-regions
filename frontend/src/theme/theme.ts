@@ -6,7 +6,6 @@ import { createTheme, type Theme } from '@mui/material/styles';
 
 // ── Font tokens (shared) ───────────────────────────────────────
 const font = {
-  display: '"Syne", sans-serif',
   ui:      '"Figtree", sans-serif',
   mono:    '"JetBrains Mono", monospace',
 } as const;
@@ -105,7 +104,6 @@ export interface Palette {
     success: string;
   };
   font: {
-    display: string;
     ui: string;
     mono: string;
   };
@@ -197,13 +195,15 @@ export function createAppTheme(mode: ThemeMode) {
       },
     },
     typography: {
+      // One face for the whole app (#2700): a heading is Figtree at a weight,
+      // never a second family.
       fontFamily: '"Figtree", "Helvetica", "Arial", sans-serif',
-      h1: { fontFamily: '"Syne", sans-serif' },
-      h2: { fontFamily: '"Syne", sans-serif' },
-      h3: { fontFamily: '"Syne", sans-serif' },
-      h4: { fontFamily: '"Syne", sans-serif' },
-      h5: { fontFamily: '"Syne", sans-serif' },
-      h6: { fontFamily: '"Syne", sans-serif' },
+      h1: { fontWeight: 600 },
+      h2: { fontWeight: 600 },
+      h3: { fontWeight: 600 },
+      h4: { fontWeight: 600 },
+      h5: { fontWeight: 600 },
+      h6: { fontWeight: 600 },
     },
     components: {
       // Every control MUI builds on `ButtonBase` — its own buttons included —
