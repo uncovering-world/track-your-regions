@@ -467,55 +467,55 @@ describe('whom a place commemorates (#2144)', () => {
   const both = { via: 'depicts', subjects: [POZHARSKY, MININ] };
 
   it('names the subjects as the card does, each linked to its article where it has one', () => {
-    expect(fieldLabel('metadata.commemorates')).toBe('commemorates');
-    expect(said('metadata.commemorates', both)).toBe('Dmitry Pozharsky, Kuzma Minin');
+    expect(fieldLabel('subjects.commemorates')).toBe('commemorates');
+    expect(said('subjects.commemorates', both)).toBe('Dmitry Pozharsky, Kuzma Minin');
     expect(screen.getByRole('link', { name: 'Dmitry Pozharsky' }).getAttribute('href')).toBe(POZHARSKY.articleUrl);
     expect(screen.queryByRole('link', { name: 'Kuzma Minin' })).toBeNull();
   });
 
   it('says who a proposal adds and drops, and where the proposed names were read', () => {
-    expect(change('metadata.commemorates', undefined, both))
+    expect(change('subjects.commemorates', undefined, both))
       .toBe('Added: Dmitry Pozharsky, Kuzma Minin. Read from Wikidata’s “depicts”, someone the work shows.');
-    expect(change('metadata.commemorates', both, { via: 'depicts', subjects: [POZHARSKY] })).toBe('Removed: Kuzma Minin. Read from Wikidata’s “depicts”, someone the work shows.');
-    expect(change('metadata.commemorates', both, undefined)).toBe('Removed: Dmitry Pozharsky, Kuzma Minin.');
+    expect(change('subjects.commemorates', both, { via: 'depicts', subjects: [POZHARSKY] })).toBe('Removed: Kuzma Minin. Read from Wikidata’s “depicts”, someone the work shows.');
+    expect(change('subjects.commemorates', both, undefined)).toBe('Removed: Dmitry Pozharsky, Kuzma Minin.');
   });
 
   it('says a dedication read from the lead was named alike by two language models (#2472)', () => {
     // The Shaheed Minar in Dhaka (Q2425991) commemorates the Bengali language movement (Q1975418), which only its lead states.
     const movement = { item: 'Q1975418', label: 'Bengali language movement', articleUrl: 'https://en.wikipedia.org/wiki/Bengali_language_movement' };
-    expect(change('metadata.commemorates', undefined, { via: 'lead', subjects: [movement] })).toBe('Added: Bengali language movement. '
+    expect(change('subjects.commemorates', undefined, { via: 'lead', subjects: [movement] })).toBe('Added: Bengali language movement. '
       + 'Read from the lead of the place’s English Wikipedia article, where two language models both named the same linked article.');
   });
 
   it("says a curator's list is theirs, and reads their empty list as nobody named", () => {
-    expect(change('metadata.commemorates', both, { via: 'curator', subjects: [MININ] }))
+    expect(change('subjects.commemorates', both, { via: 'curator', subjects: [MININ] }))
       .toBe('Removed: Dmitry Pozharsky. Listed by a curator.');
-    expect(said('metadata.commemorates', { via: 'curator', subjects: [] })).toBe('nobody named');
+    expect(said('subjects.commemorates', { via: 'curator', subjects: [] })).toBe('nobody named');
     // A run proposing someone against the curator's "nobody": who it adds, and where it read them.
-    expect(change('metadata.commemorates', { via: 'curator', subjects: [] }, { via: 'depicts', subjects: [MININ] }))
+    expect(change('subjects.commemorates', { via: 'curator', subjects: [] }, { via: 'depicts', subjects: [MININ] }))
       .toBe('Added: Kuzma Minin. Read from Wikidata’s “depicts”, someone the work shows.');
   });
 
   it('is a fact readers see, so publishing it changes the card', () => {
-    expect(meaningOf('metadata.commemorates').unseen).toBeUndefined();
+    expect(meaningOf('subjects.commemorates').unseen).toBeUndefined();
   });
 
   it("says a curator's list of what a work depicts is theirs, and reads their empty list as no figure named (#2421)", () => {
     // Big Vishnu read "Depicts: Garuda"; the curator adds Vishnu, whom the statue shows riding him.
     const GARUDA = { item: 'Q188676', label: 'Garuda', articleUrl: 'https://en.wikipedia.org/wiki/Garuda' };
     const VISHNU = { item: 'Q11380', label: 'Vishnu', articleUrl: 'https://en.wikipedia.org/wiki/Vishnu' };
-    expect(change('metadata.depicts', { via: 'main-subject', subjects: [GARUDA] }, { via: 'curator', subjects: [GARUDA, VISHNU] }))
+    expect(change('subjects.depicts', { via: 'main-subject', subjects: [GARUDA] }, { via: 'curator', subjects: [GARUDA, VISHNU] }))
       .toBe('Added: Vishnu. Listed by a curator.');
-    expect(said('metadata.depicts', { via: 'curator', subjects: [] })).toBe('no figure named');
+    expect(said('subjects.depicts', { via: 'curator', subjects: [] })).toBe('no figure named');
   });
 
   it('words the form a figure is shown in, and says when only that changed (#2485)', () => {
     // The Lady Godiva equestrian statue (Q17540305) depicts Lady Godiva (Q106077) as an equestrian.
     const GODIVA = { item: 'Q106077', label: 'Lady Godiva', articleUrl: null };
     const roled = { via: 'depicts', subjects: [{ ...GODIVA, role: 'equestrian' }] };
-    expect(said('metadata.depicts', roled)).toBe('Lady Godiva as equestrian');
-    expect(change('metadata.depicts', { via: 'depicts', subjects: [GODIVA] }, roled))
+    expect(said('subjects.depicts', roled)).toBe('Lady Godiva as equestrian');
+    expect(change('subjects.depicts', { via: 'depicts', subjects: [GODIVA] }, roled))
       .toBe('Shown now: Lady Godiva as equestrian. Read from Wikidata’s “depicts”, someone the work shows.');
-    expect(change('metadata.depicts', roled, { via: 'curator', subjects: [GODIVA] })).toBe('Shown now: Lady Godiva, no longer as equestrian. Listed by a curator.');
+    expect(change('subjects.depicts', roled, { via: 'curator', subjects: [GODIVA] })).toBe('Shown now: Lady Godiva, no longer as equestrian. Listed by a curator.');
   });
 });

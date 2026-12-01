@@ -8,8 +8,8 @@ const act = (action: Act['action'], details: Record<string, unknown> | null, kin
 describe('an act of the curation log as rows of an audit table (#956)', () => {
   it("lays an edit out as its fact before and after, and the run's proposal it turned down", () => {
     const rows = actRows(act('edited', {
-      'metadata.commemorates': { old: null, new: { via: 'curator', subjects: [{ item: 'Q814235', label: 'German campaign of 1813' }] } },
-      heldSettled: [{ field: 'metadata.commemorates', answer: 'refused', proposed: { via: 'memorials-category', subjects: [{ item: 'Q361', label: 'World War I' }] } }],
+      'subjects.commemorates': { old: null, new: { via: 'curator', subjects: [{ item: 'Q814235', label: 'German campaign of 1813' }] } },
+      heldSettled: [{ field: 'subjects.commemorates', answer: 'refused', proposed: { via: 'memorials-category', subjects: [{ item: 'Q361', label: 'World War I' }] } }],
     }));
     expect(rows[0]).toMatchObject({ before: '(empty)', after: 'German campaign of 1813' });
     expect(rows[1].note).toBe("Turned down the run's: World War I");
@@ -45,8 +45,22 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
   });
 
   it("says the source's value taken was over a value the log never recorded", () => {
-    const [row] = actRows(act('accepted_source', { fields: [{ field: 'metadata.commemorates', applied: { via: 'memorials-category', subjects: [{ item: 'Q361', label: 'World War I' }] } }] }));
+    const [row] = actRows(act('accepted_source', { fields: [{ field: 'subjects.commemorates', applied: { via: 'memorials-category', subjects: [{ item: 'Q361', label: 'World War I' }] } }] }));
     expect(row).toMatchObject({ before: null, after: 'World War I' });
+  });
+
+  it('says why the other subject line changed when the act moved a subject off it (#2476)', () => {
+    // Republic Monument, Istanbul: Depicts taken with İnönü, so the dedication gave him up.
+    const ataturk = { via: 'commemorates', subjects: [{ item: 'Q5152', label: 'Mustafa Kemal Atatürk' }] };
+    const inonu = { via: 'depicts', subjects: [{ item: 'Q183297', label: 'İsmet İnönü' }] };
+    const reconciled = [{ field: 'subjects.commemorates', written: ataturk }];
+    expect(actRows(act('accepted_source', { fields: [{ field: 'subjects.depicts', applied: inonu }], reconciled }))).toEqual([
+      { fact: 'Depicts', before: null, after: 'İsmet İnönü' },
+      { fact: 'Commemorates', note: 'Now "Mustafa Kemal Atatürk", without the subjects listed under Depicts' },
+    ]);
+    expect(actRows(act('published', { fields: ['subjects.depicts'], reconciled: [{ field: 'subjects.commemorates', written: null }] }))).toContainEqual(
+      { fact: 'Commemorates', note: 'Now names nobody, without the subjects listed under Depicts' },
+    );
   });
 
   it('reads a verdict as the place in or out of its kind, and marks the calls against the rule', () => {
@@ -102,11 +116,11 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
   });
 
   it('names a fact with a capital, as a column heads it', () => {
-    expect(actRows(act('published', { fields: ['metadata.commemorates'] }))[0].fact).toBe('Commemorates');
+    expect(actRows(act('published', { fields: ['subjects.commemorates'] }))[0].fact).toBe('Commemorates');
   });
 
   it('publishes a run\'s fields from waiting to shown, and a whole arrival under its kind', () => {
-    expect(actRows(act('published', { scope: 'fields', fields: ['metadata.commemorates'] }))[0])
+    expect(actRows(act('published', { scope: 'fields', fields: ['subjects.commemorates'] }))[0])
       .toMatchObject({ before: 'Waiting', after: 'Shown to readers' });
     expect(actRows(act('published', { fields: [], parts: [] }, 'Squares & streets'))[0])
       .toEqual({ fact: 'Squares & streets', before: 'Waiting', after: 'Shown to readers' });
@@ -126,7 +140,7 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
   });
 
   it('keeps the fields a publication left as the curator wrote them, and what it left waiting', () => {
-    const notes = actRows(act('published', { fields: ['name'], claimedFieldsSkipped: ['metadata.commemorates'], heldLeftOpen: 1 })).map((r) => r.note);
+    const notes = actRows(act('published', { fields: ['name'], claimedFieldsSkipped: ['subjects.commemorates'], heldLeftOpen: 1 })).map((r) => r.note);
     expect(notes).toEqual(expect.arrayContaining(['Kept as the curator wrote it', 'Left waiting: 1']));
   });
 

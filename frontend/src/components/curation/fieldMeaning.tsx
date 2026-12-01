@@ -621,14 +621,14 @@ const MEANINGS: Record<string, FieldMeaning> = {
     whenItChanges: SOURCE_LINK_CHANGE,
     render: urlLabel,
   },
-  'metadata.commemorates': {
+  'subjects.commemorates': {
     label: 'commemorates',
     what: 'Whom or what the place was raised to commemorate, each name linked to its Wikipedia article. Read first from Wikidata and English Wikipedia’s categories, then the main subject, the namesake and the person a statue depicts. Last, two language models must name the same person, event or group linked in the article’s opening.',
     whenItChanges: 'Check each name against the place when one is added or dropped on Wikidata, in a category or in the article’s opening. A namesake can be the pope who paid for a fountain, and a statue can show someone it was not raised to. A memorial to victims can be given their cause, such as Terrorism, instead of the victims.',
     render: commemoratesLabel,
     describeChange: describeCommemorates,
   },
-  'metadata.depicts': {
+  'subjects.depicts': {
     label: 'depicts',
     what: 'The people and figures a work shows: the line “Depicts: …” on its card. The Republic Monument shows its five founders, Christ the Redeemer shows Jesus Christ. Read from Wikidata’s “depicts”, and for a holy figure also from its main subject or a “Statues of …” category.',
     whenItChanges: 'A figure added or dropped on Wikidata or in a category. Check that the work shows it, and that it is not a patron saint the place is only named after.',
