@@ -1651,8 +1651,7 @@ with it, and only that button records the answer (#2673, `ReasonedButton`):
 
 | Surface | Control | Reasons offered |
 |---|---|---|
-| An arrival's card (`GatedSection.tsx`) | *Not a <kind>* | `not-this-kind`, the button itself |
-| | *Turn away ▾*, then *Turn away: <reason>* | the refusal's others, in the list's order |
+| An arrival's card (`GatedSection.tsx`) | *Keep it out ▾*, then *Keep it out: <reason>* | every refusal reason, `not-this-kind` first in the card's words, *Not a tower* (`notOfKind`) |
 | A World Heritage arrival's card (`HeritageArrival.tsx`) | *Keep out ▾*, then *Keep out: <reason>* | `not-this-kind`, `not-one-place`, `duplicate`, in this card's words: never a World Heritage Site, part of a site still listed, the same as another place |
 | The selection bar, a rejection reaching arrivals (`SelectionBar.tsx`) | *Turn away N ▾*, or *Reject the proposed changes ▾* for a mixed selection, then the same words with the reason | every refusal reason, one for every arrival |
 | The selection bar, *Lost* over missing places | *Lost ▾*, then *Lost: <reason>* | a gone answer's, one for every place |
@@ -3636,7 +3635,7 @@ Two ceilings bound a batch now, not one. The count (50, their documented limit) 
 
 **A credit never outlives its picture.** The converse of "wherever the work appears" is a rule of the feature rather than a nicety: a line naming a photographer beside a frame whose picture answered 403 is a claim about a person made where the thing that would justify it is not. Every component that renders `ImageCreditLine` gates it on the image having arrived — an `onError` that takes the picture and the credit together, rather than the older `style.display = 'none'`, which hid the element and left the line standing. On the surfaces that drew the portal's UNESCO pictures the refusal used to be the *ordinary* outcome, not the edge one (#557); every picture is a Commons file now, and the rule stays for the day one does not load.
 
-The sharp edge is what the failure is held as. **Where a component outlives one picture, it must remember which URL failed, not that one did** — `ArtworkPreviewOverlay` survives many hovers, and `ObjectContext` is drawn one card at a time by `ReviewBench` with no `key` anywhere on the chain, so a new object reconciles into the same instance. Held as a boolean, one 403 blanks every object after it and takes a credit off a picture that is there, which is a false statement rather than a missing one. A plain flag is correct wherever the parent keys the child, so that a different picture is a different instance — the rows and tiles of a list, `ArtworkRow`, `ContentTile`, `SearchResultBody` and `WorkRow` among them. The distinction is the lifetime, not the surface: ask whether this instance can be handed a second picture.
+The sharp edge is what the failure is held as. **Where a component outlives one picture, it must remember which URL failed, not that one did** — `ArtworkPreviewOverlay` survives many hovers, and `CardHead` is drawn one card at a time by `ReviewBench` with no `key` anywhere on the chain, so a new object reconciles into the same instance. Held as a boolean, one 403 blanks every object after it and takes a credit off a picture that is there, which is a false statement rather than a missing one. A plain flag is correct wherever the parent keys the child, so that a different picture is a different instance — the rows and tiles of a list, `ArtworkRow`, `ContentTile`, `SearchResultBody` and `WorkRow` among them. The distinction is the lifetime, not the surface: ask whether this instance can be handed a second picture.
 
 **The curator screens name the photographer too.** `objectContextSelectSql` carries `metadata->'imageCredit'` on every queue kind — nine of them now, and stated as a rule rather than a tally so a list added is covered rather than counted — `countedWorksSelectSql` carries each work's, and the search read behind `AddExperienceDialog` carries it for its 40 px result rows. Those screens are the catalogue being worked on rather than published, which changes nothing about the licence — and answers a question only they raise, since a curator deciding whether to replace a photograph needs to know whose it is. The two curator dialogs draw their picture through `PictureWithCredit`: `CurationDialog` shows the stored picture under the Image URL box with its credit, and `AddExperienceDialog` the address being typed with none — the object does not exist yet, so no credit does (#801).
 
@@ -3710,7 +3709,7 @@ Cyrillic titles would pass the request line a server reads and be answered 431),
 names the edition it opens: *Wikipedia (ru)*. The place card (`PlaceLinks`), a part's row
 (`PointArticleLink`), a work's row (`ArtworksList`) and a part's card (`PointCard`) read it; a
 work no run has asked about keeps Wikidata's redirect. A curator's card keeps the English article
-and offers the reader's edition beside it (`ReaderEditionBeside`, in `ObjectContext`).
+and offers the reader's edition beside it (`ReaderEditionBeside`, in `CardHead`).
 
 ### Art Museums (`museumSyncService.ts`, `museum/*.ts`)
 
@@ -5158,10 +5157,11 @@ photographs. A place on the World Heritage list — one holding a World Heritage
 `onWorldHeritageListSql` in `visitSuggestions.ts` — is never asked, by the card or by a kind's run
 (#1926): its inscription already says it is real and visited, and the six asked on dev (the Pont du
 Gard, the Forth Bridge, the Ajanta Caves among them) all came back as a place with something to see.
-The card shows the reading only where Jev reads it as anything else, at any confidence, and then as a
-warning in the theme's error colour with an icon — "Jev suspects this card is wrong: a part of a larger
-place · 57 %", "unsure: leans to …" under one half — since 196 of 296 readings on dev only echoed
-the card's proposal; a *visit* reading draws nothing but is still stored and counted. So where
+The card shows the reading only where Jev reads it as anything else and is sure of it (`JEV_SURE`,
+0.9, the threshold the parts and sources cards read), as one quiet line in the muted ink with no
+figure (#2703): "Jev doubts this card: a part of a larger place". 196 of 296 readings on dev only
+echoed the card's proposal, and a percentage helps nobody answer; a *visit* reading, or one Jev is
+not sure of, draws nothing but is still stored and counted. So where
 `JEV_API_KEY` is set, an arrival's section on the review card
 (`VisitReadingLine`, under the run's question in `GatedSection`) asks
 `POST /api/experiences/:id/visit-suggestion` (`visitSuggestionController.ts`). Jev is asked one
@@ -5183,8 +5183,8 @@ article — with the lead Jev read, so a place renamed or moved into another kin
 opening of the same card costs nothing. A refused answer is recorded with no reading; only a place
 with an open arrival is asked, in the scope of the arriving membership's source, so a curator who
 holds Archaeology alone is answered about an Archaeology arrival of a place that is also an art
-museum. The Lupanar's card warns "Jev suspects this card is wrong: a part of a larger place ·
-93 %" (`suspicionWords`), or "…, unsure: leans to …" under one half, and chooses nothing. AI Settings counts the readings
+museum. The Lupanar's card says "Jev doubts this card: a part of a larger place" (`suspicionWords`) and
+chooses nothing. AI Settings counts the readings
 with the other cards' (`visits` in `byQuestion`): a curator's first answer to the arrival after the
 newest reading agrees when a kept-out arrival (its `arrival_refused` row) was read as *nothing*,
 *not-a-place* or *object*, or a membership first published after the reading (`published_at`) as
@@ -8559,7 +8559,7 @@ picture credit's licence link already asked (#703). So are `websiteUrl` and
 `wikipediaUrl` (#708), which a sync writes as `metadata.website` /
 `metadata.wikipediaUrl` through no request schema: the surfaces that link
 them — the expanded list card, Discover's detail panel, the review page's
-`ObjectContext`, a part's `PointCard`, a part's row in either list
+`CardHead`, a part's `PointCard`, a part's row in either list
 (`PointArticleLink`, #1963) and the id chip's `SourceId` — ask
 `safeHref` where the value meets the DOM, and a value it refuses gets no
 button or link at all.
@@ -8776,12 +8776,18 @@ offering the place (its membership refused, by a rule or a curator), the card co
 refusal then decides whether the place stays at all: Amber Fort, Prora, the Groeningemuseum and the
 Kelpies. Every count and the answer that checks a card is open compose the same predicate.
 
-**An arrival's card asks its kind's question first** (#2185, interface-writing rules 8 and 10). It
-opens with "Is this a tower?" (`kindQuestion`, `utils/experienceTypes.ts`, one noun a kind; a card two
-kinds ask on puts each question over its own section), then the place itself: its picture with its
-credit and the first sentence of its English Wikipedia article, the article linked by its title
-(`ObjectContext`'s `lead`), or the source's description where no sentence was read. The sentence is
-read when the card opens, from `GET /api/experiences/review/article-leads?ids=`
+**An arrival's card is a table of what it was read as** (#2185, #2703). Under the card's head
+(`CardHead`: the picture with its © badge, the name, and the first sentence of its English Wikipedia
+article as one clipped line (`CardHead`'s `lead`), or the source's description where no sentence was
+read; the article is the *Wikipedia* entry of the links row) stands one table, *Field*, *Read* and *Read from* (`ArrivalFacts`, drawn by
+`ReadFold` unfolded): *Kind*, the kind and type, read from the Wikidata item's *instance of*; *Why it
+is in*, the door's reason in words, or "Over the world tier's bars" where its figures reach one
+(`admissionClaim`), with how many places of its type stand around it once a run has measured it, linked to the crowded-city
+window that lists them (`crowdedPlaceUrl`, #2282), read from *the kind's rule*; and *Location*, its
+point to four decimals with *on the map*, read from the item's *coordinates*, or from *the catalogue*
+where another kind offers the place too (`seen_in`), since the point may then be another source's or
+a curator's pin. The article's sentence
+is read when the card opens, from `GET /api/experiences/review/article-leads?ids=`
 (`reviewArticleLeads.ts`), which answers only places the caller has an open question about
 (`scopedQuestionsSql`), asks Wikipedia's extracts API through `articleLeads` for articles not read in
 the last day, keeps each article's first sentence in the process (`Intl.Segmenter`, an abbreviation
@@ -8792,19 +8798,7 @@ in square brackets, as Kyaiktiyo Pagoda's Burmese, while "(German: Lötschberg-B
 included (an answer that comes later is still kept, and two cards asking at once share one read),
 answers no sentence older than a day, and leaves out a place Wikipedia did not answer for; the card
 asks again a minute after an empty answer.
-Under the place, "<Kind> in the catalogue" shows the kind's line from real answers (`KindNeighbours`):
-one place of the same kind and type a curator kept and one a curator turned away, each with its
-thumbnail, its name opening its own card and the answer ("Pagoda of Fogong Temple — kept" under a
-pagoda arriving in Towers). It is read from `GET /api/experiences/review/kind-neighbours/:membershipId`
-(`kindNeighbours.ts`), answered only for a membership whose place the caller may be shown. The kept
-one is a verified, admitted membership of the same kind and type on a place readers are offered, the
-most recently published, since a curator's publish is what verifies a membership; the refused one is
-the most recent `arrival_refused` or `admission_confirmed` the log records for a membership of the
-same kind and type that is still refused, of a place the caller may be shown, labelled by its
-recorded code in words (`admissionLine`): a curator's refusal in the curator's own reason, or the rule's code a curator
-upheld, which may be about the place's fame or state rather than its kind, so it is never called
-"not a tower" on a reason it does not give. A kind that files no types matches on the kind alone.
-The heading carries the kind's rule behind ⓘ (`kindRuleWords`), read from
+The kind's rule stands behind the ⓘ beside *the kind's rule* (`kindRuleWords`), read from
 `GET /api/experiences/review/kind-rule/:kindId` (`kindRule.ts`) and never written by hand: the
 kind's types from its vocabulary; what its declaration keeps out, in the declaration's words, for a
 kind declared as data (Towers, Bridges & engineering marvels, Squares & streets: `keptOutOf` in
@@ -8817,14 +8811,18 @@ listing too, for Archaeology); and the surroundings tier from the same register:
 best places within the radius, the three tests at their shares and group floors, and a kind's own
 conditions (Bridges' types that enter only by a guide, Squares & streets' venue test, Archaeology's
 map). Under Towers it reads "Wikipedia articles in 19 languages or more (the top
-3 %)" among 3,103 places. The heading stands where no neighbour was answered yet, so the rule is
-there on a kind's first arrivals; nothing is drawn where there is neither a neighbour nor a rule
-(Art Museums, whose rule is code of its own and admits by no bar). Under them stands the
-place's type ("Type: Bell tower") where its kind files types, and the answers are the question's:
-*Keep*, *Not a tower* (`notOfKind`) and *Another kind…*.
+3 %)" among 3,103 places.
+Nothing is drawn beside it where the kind has no rule to read (Art Museums, whose rule is code of its
+own and admits by no bar). The answers follow the table, current first and none coloured: *Keep it
+out ▾*, whose reasons open with *Not a tower* (`notOfKind`), *Let it in* and *Another kind ▾*. One
+line under them says the day its own run brought the membership (`first_asked_at` on the arrival,
+never the card's newest question, which a held change on the same place moves) and who sees it
+meanwhile (`arrivalFoot`): "Arrived 3 Nov 2026.
+Nobody but a curator sees it until it is let in.", or "Readers see it only under Art Museums until it
+is let in." where another kind already offers the place.
 
-**An arrival can be answered with the kind it belongs in** (#2213). Beside *Keep* and *Not a
-tower*, an arrival's card offers *Another kind…* (`ArrivalKindChoice`, whose form is a
+**An arrival can be answered with the kind it belongs in** (#2213). Beside *Keep it out* and *Let
+it in*, an arrival's card offers *Another kind ▾* (`ArrivalKindChoice`, whose form is a
 chunk of its own): the Monument to Peter I before St Michael's Castle arrives in Public art as a
 `sculpture`, and a traveller looks for it under Monuments & memorials, whose rule never reads it.
 The curator picks a kind the place is not in, World Heritage Sites aside, a type from that kind's
@@ -8858,8 +8856,9 @@ reloaded with a kind added, built or redefined; a refused answer and an answer a
 answered during the call are kept for what they cost, as the visit reading's are. The register's
 `coverage_kinds` is a serving table for this reason (migration 220, ADR-0124 decision 3); the rest
 of the survey stays in the workbench. The line draws nothing where Jev names the kind the place is
-arriving in, since an echo of the card is a line curators learn to skip (#1926). The line is words
-alone, with no control of its own: a live kind is the one the card's *Another kind…*
+arriving in, since an echo of the card is a line curators learn to skip (#1926), and where Jev is
+not sure (`JEV_SURE`, #2703). The line is words alone, "Jev reads this as Towers" with no figure, and
+no control of its own: a live kind is the one the card's *Another kind ▾*
 opens with (`suggestedKindOf`, the card and the line sharing one query, `useKindReading`), and the
 form opens with nothing chosen where the curator's scope does not reach it (`addableKinds`), so the
 line promises nothing of it. A place with a membership in that kind already (`kind.held`, any state,
@@ -9068,19 +9067,20 @@ refusal never reads as waiting on a run. An admitted membership's code is the qu
 that alone let it in asks a curator (`admitted-by-a-mark`, `held-work`, `osm-site` and the
 surroundings tier's), written by the run's upsert and read by the card as `admission_whys`.
 
-**The admission cards are fact checks** (#2650, the maintainer's rule of 2026-11-30). An arrival in
-a kind and a refusal are laid out as the closure card is: the place, then the claim in one line with
-its ⓘ, the question, its answers right under it, and *What we read about it, and where* folded below
-them (`ReadFold`, the closure card's fold and table, shared). Aqua Claudia, refused by Archaeology,
-claims "The rule took it out of Archaeology: it is under every bar of the world tier." and asks
-"Should Aqua Claudia be in Archaeology?" over *Keep out* and *Put back ▾*, whose list, headed *Why
-put it back?*, says *Worth a visit, though its figures are low* for `missing-from-rule` on a
-refusal under the bars. A refusal of another code claims its code in words (`RefusalLine`). An
-arrival claims what the door that let it in asks, or, where none did, "The rule lets it in: it is
-over the world tier's bars." where its figures reach a bar (`AdmissionClaim`), above "Is this a
-place of worship?" and *Keep*, *Not a place of worship*, *Turn away ▾* (*Why turn it away?*) and
-*Another kind…*; the object's line, the kind's neighbours and the type follow the fold. A pick only
-chooses and the split button records (#2673). A World Heritage arrival keeps its own table first.
+**The admission cards are fact checks** (#2650, #2703). An arrival in a kind and a refusal share one
+table under the card's head (`PlaceFacts` in `ArrivalFacts.tsx`, drawn by `ReadFold` unfolded):
+*Kind*, *Why it is in* or *Why it is out*, and *Location*, each with where it was read; what the rule
+weighed folds under it (*What we read about it, and where*), and the answers follow, current first
+and none coloured. Aqua Claudia, refused by Archaeology, reads "Why it is out | Under every bar of
+the world tier | the kind's rule", with its ⓘ, over *Keep out* and *Put back ▾*, whose list, headed
+*Why put it back?*, says *Worth a visit, though its figures are low* for `missing-from-rule` on a
+refusal under the bars. A refusal of another code says its code in words (`RefusalLine`), read from
+the kind's rule, a curator, or the source's own last run for `not-in-run` (`outBy`), and a
+refusal a curator confirmed, on the kept-out list, reads *a curator* in its source cell. An arrival
+says what the door that let it in asks, or, where none did, "Over the world tier's bars" where its
+figures reach a bar (`admissionClaim`), and asks *Keep it out ▾*, *Let it in* and *Another kind ▾*.
+A pick only chooses and the split button records (#2673). A World Heritage arrival keeps its own
+table first.
 The fold is the place against its bars (`AdmissionFiguresFold`), read from
 `GET /api/experiences/review/admission-figures/:membershipId` (`admissionFigures.ts`), answered
 only for a membership whose place the caller may be shown: the place's figures as the rule read
@@ -9459,11 +9459,14 @@ admitted it, and Public art's view was a third column beside Monuments' one, of 
 Measured on the development catalogue on 2026-11-01: 214 places hold a refused membership beside
 an admitted one, and 11 of the 358 places with an open question held one; the queue's sources
 cards go from 358 places to 353, and no answered field opens again — the 5 answers that recorded a
-refused kind's view among others hold, as the next paragraph says why. **A row's
-columns are its values, not its sources** (#2212, `sourceGroups.ts`): views that hold one value are
-one column, headed by every kind and source that gives it and by each record it comes from — the
-item once beneath the kinds that read it — and choosing the column chooses the value for all of
-them. Measured on the same catalogue: 27 of 465 asked rows had two kinds reading one record, none of
+refused kind's view among others hold, as the next paragraph says why. **A card's
+columns are its records, and a row's choice is its value** (#2212, #2703, `sourceGroups.ts`): one
+column per record a fact is read from, headed by the record (*UNESCO 307*, *Wikidata Q9202*) and the
+kinds that read it, one row per fact the records contradict, and a radio on each value; views that
+hold one value are one choice, so picking either record's value picks it for all of them. The value
+readers see is tinted, says *readers see this* and is chosen to begin with, so *Keep what readers
+see* changes nothing and *Save my choices* writes the picks; the facts not asked are one line under
+the table ("The same in both: name, subtitle. Location: 36 m apart, not asked.", `quietLine`). Measured on the same catalogue: 27 of 465 asked rows had two kinds reading one record, none of
 them disagreeing, and one row had two different records give one value — the Piazza del Duomo in
 Pisa, whose World Heritage record and Squares & streets' item both link the Piazza dei Miracoli
 while Places of worship links Pisa Cathedral. The answer is
@@ -9521,7 +9524,7 @@ reference in the line under its name ("Component 829ter-001 of …", `partOfLead
 parts*, the table where the list's country and area, which the catalogue does not hold, are.
 
 **Whether an official website still answers** (#2165). A card that shows an official website —
-the place's own in its heading (`ObjectContext`) and the `metadata.website` a proposal brings in
+the place's own in its heading (`CardHead`) and the `metadata.website` a proposal brings in
 its fact table (`fieldMeaning.tsx`, `websiteLabel`) — says beside the link whether the site still
 answers (`CheckedWebsite`). It asks `GET /api/experiences/:id/website-checks`
 (`websiteChecksController.ts`) once the card is near the screen (`useNearViewport`), one request per
@@ -9596,7 +9599,8 @@ views it was asked about: an answer about views a run changed during the call is
 never shown, and an answer the client refused (an option it was not given, a confidence that is
 no probability) is recorded with no pick, so every paid call is counted and the same views are
 not paid for twice. The card
-shows "Jev suggests this · N %" on the view picked and chooses nothing; a curator decides.
+marks the view picked *suggested* where Jev is sure of it (`JEV_SURE`, 0.9, the bar the parts card
+reads Jev by) and chooses nothing; a curator decides (#2703).
 Unset, the endpoint answers `configured: false` and the card shows no suggestion. Admin → AI
 Settings shows what the calls cost (input tokens at Jev's published $0.042 per million, output
 free) and how often curators chose the view Jev suggested, comparing each choice with the
@@ -10622,7 +10626,7 @@ with the same value, picture credits, pictures, descriptions and websites among 
 sections hold a proposal, `liftSharedFacts` (`frontend/src/components/curation/sharedFacts.ts`)
 lifts the rows that kinds propose alike, by field or by part and field with an equal value, into a
 "This place" section ahead of the kinds' (`sharedBy`, `GatedSection.tsx`'s lead
-"Art Museums run 170 and Archaeology run 169 propose"). That section answers under the kind that shares the most of the facts, which holds every fact it lifts (Mỹ Sơn's description and Wikidata id, which its Places of worship and Archaeology runs share and its World Heritage run does not, are answered under Places of worship), with that kind's
+"Art Museums and Archaeology propose", with no run numbers). That section answers under the kind that shares the most of the facts, which holds every fact it lifts (Mỹ Sơn's description and Wikidata id, which its Places of worship and Archaeology runs share and its World Heritage run does not, are answered under Places of worship), with that kind's
 membership and run, and its own button publishes exactly its rows (*Publish what Art Museums and
 Archaeology propose alike*). A kind's section keeps what it asks alone, and goes where nothing is
 left; its proposal still holds the lifted rows, so its own button names the rows it shows
@@ -10756,7 +10760,9 @@ how far, which way and what holds it (`moveNote`, #2696): *about 12 km east, sti
 proposed point stays in the region holding it, *into Umbria* where it crosses into another
 (`regionCrossings`), and *near Salone* only for an offered place of the catalogue within 500 m
 (`proposedNear`, read by `placesNear` in `reviewQueueRegionCrossings.ts` and never from an outside
-service), then *both on the map* (`MoveFact`). *Read from* names the page that was read, linked
+service), then *both on the map* (`MoveFact`). The *Now* side names where the point stands today the
+same way (`currentNear`, read in the same call, `standsNote`), and says nothing where both points name
+one place (#2703). *Read from* names the page that was read, linked
 (`readFromOf`): the Wikidata item and its property in words (*Wikidata Q600139*, *coordinates (P625)*),
 the World Heritage list page with the text's credit (*UNESCO, site 15*, *UNESCO World Heritage Centre,
 CC BY-SA 4.0*), the OpenStreetMap object. A subject line (*Commemorates*, *Depicts*) is named by what
@@ -11045,7 +11051,7 @@ feature.
 The card's header is what a curator judges the object by: its picture and credit, its description
 in one line (cut with an ellipsis, whole on hover), how many places and works it is made of, its
 coordinates, its links and the regions it counts in, all read off the queue's own row
-(`objectContextSelectSql`, `ObjectContext.tsx`). An arrival is in no list, no count and on no map,
+(`objectContextSelectSql`, `CardHead.tsx`). An arrival is in no list, no count and on no map,
 so without it the card names an object and offers nothing to judge it by (#1780). A list of regions
 past what is read at a glance (`REGIONS_READ_WHOLE`) folds to the broadest of them — a world view's
 roots and their children, `top_region_names`: Europe and its 18 countries for the Beech Forests, which
@@ -11619,7 +11625,7 @@ apart without a reader having to infer it from which columns moved.
 - `CurationDialog` fetches full experience detail to populate two link fields: Wikipedia URL (from `metadata.wikipediaUrl`) and Website URL (from `metadata.website`, the place's own site; a World Heritage site's UNESCO page is `metadata.unescoUrl` and is the run's, not an edit field). Both fields are editable and saved via JSONB merge. `AddExperienceDialog` auto-fills the Wikipedia URL from Wikidata lookup and provides a separate Website URL field. The backend edit/create endpoints accept both `wikipediaUrl` and `websiteUrl`
 - `CurationDialog` sends a field only when it changed, and an **emptied** field travels as `''` — the API's way of clearing it. It used to fold an emptied box into `undefined`, which `JSON.stringify` drops, so a removal never left the browser: alone it was answered "No fields to update", beside another change it was reported saved with the picture still there (#696). `CurationDialog.test.tsx` pins the request an emptied picture, description, type and link produce
 - `CurationDialog` draws the picture the Image URL box names under the box, through `PictureWithCredit` — the same component the create dialog's preview now uses — with `ImageCreditLine` for the stored credit (#801). The credit goes only with the stored address (`creditForPreview`: the row's `image_credit`, which every list the dialog opens from sends beside `image_url`); an address typed and not yet saved is previewed without one, since none exists until `PATCH /experiences/:id/edit` resolves it; an emptied box draws nothing; an address `toThumbnailUrl` refuses draws no frame; and a picture that fails to load takes its credit with it, the failure held by address because the dialog is mounted for as long as the list is. The same test file pins each of those
-- External links are unified across all sources — no source-specific rendering logic. Every experience shows up to three links based solely on metadata: a **Wikipedia** button (`MenuBook` icon, from `metadata.wikipediaUrl`), an **Official website** button (`Language` icon, from `metadata.website`, the place's own site as Wikidata states it) and a **UNESCO page** button (`AccountBalance` icon, from `metadata.unescoUrl`, the World Heritage Centre's page about a site, #1538). Until #1538 the UNESCO run stored its page as `metadata.website`, where it overwrote the official site the Wikidata kinds brought to the same place; migration 107 moved every stored `whc.unesco.org` address to `unescoUrl`. Since #1851 no run writes one back: Wikidata gives some heritage items that page as their official website (P856, Gelati Monastery's `http://whc.unesco.org/en/list/710`), so the collectors take another of the item's websites where it has one (a SPARQL filter in `museum/queries.ts` and `publicArt/queries.ts`, and the subset readers), the upsert drops what is left (`withOwnWebsite`), and no card shows such an address as *Official website* or *official site* (`isWorldHeritageCentreUrl`, `@tyr/shared/links`, read by `PlaceLinks`, `PointCard` and the review card's `ObjectContext`). `unescoUrl` itself is UNESCO's alone: a run of another family keeps it as the place holds it, on a place no UNESCO membership holds too (`KEPT_BY_EVERY_OTHER_FAMILY`, ADR-0138), so Khajuraho's place of worship, which migration 107 gave the page, is not asked to lose it. The review card's context shows the same two as *official site* and *UNESCO page* (`ObjectContext`). Both Map mode (icon buttons) and Discover mode (text buttons in detail panel) use the same unified logic
+- External links are unified across all sources — no source-specific rendering logic. Every experience shows up to three links based solely on metadata: a **Wikipedia** button (`MenuBook` icon, from `metadata.wikipediaUrl`), an **Official website** button (`Language` icon, from `metadata.website`, the place's own site as Wikidata states it) and a **UNESCO page** button (`AccountBalance` icon, from `metadata.unescoUrl`, the World Heritage Centre's page about a site, #1538). Until #1538 the UNESCO run stored its page as `metadata.website`, where it overwrote the official site the Wikidata kinds brought to the same place; migration 107 moved every stored `whc.unesco.org` address to `unescoUrl`. Since #1851 no run writes one back: Wikidata gives some heritage items that page as their official website (P856, Gelati Monastery's `http://whc.unesco.org/en/list/710`), so the collectors take another of the item's websites where it has one (a SPARQL filter in `museum/queries.ts` and `publicArt/queries.ts`, and the subset readers), the upsert drops what is left (`withOwnWebsite`), and no card shows such an address as *Official website* or *official site* (`isWorldHeritageCentreUrl`, `@tyr/shared/links`, read by `PlaceLinks`, `PointCard` and the review card's `CardHead`). `unescoUrl` itself is UNESCO's alone: a run of another family keeps it as the place holds it, on a place no UNESCO membership holds too (`KEPT_BY_EVERY_OTHER_FAMILY`, ADR-0138), so Khajuraho's place of worship, which migration 107 gave the page, is not asked to lose it. The review card's context shows the same two as *official site* and *UNESCO page* (`CardHead`). Both Map mode (icon buttons) and Discover mode (text buttons in detail panel) use the same unified logic
 - In Map mode (`ExperienceList.tsx`), each kind's group header has a "+" button that opens AddExperienceDialog with `defaultKindId` pre-set for that kind. An "Add experience of a new kind" button at the top opens Create New with no kind pre-selected. Kind name → id mapping is resolved via the `experience-kinds` query
 - In Discover mode, add buttons appear in two places: (1) the list header "Add" button when viewing a specific kind for a region — opens with `defaultKindId` pre-set from `activeView.kindId`; (2) a "+" icon button in each region row's kind pills area (in `DiscoverRegionList`) — opens with no kind pre-selected so the curator can pick any kind. The tree-level "+" is scope-aware: `DiscoverPage` fetches curator assignments from `/api/users/me` and passes a `canAddToRegion` predicate to the list. Admins and global/source-scoped curators see "+" on all regions. Region-scoped curators see "+" only on their assigned regions and descendants (detected via breadcrumb ancestry match)
 - Cache invalidation after mutations must include `['experiences', 'by-region', regionId]` (Map mode), `['discover-experiences']` (Discover mode) and `['region-locations', regionId]` — the last because the location batch answers for the rows the list is showing, so anything changing that set leaves its markers stale. The key stops at the region on purpose: the full key carries `includeChildren` as well — Map mode reads a region without its descendants and Discover reads it with them — and a longer invalidation would clear one of them and leave the other answering from the old set. `invalidateExperiences` (`utils/queryInvalidation.ts`) does all of it; both `AddExperienceDialog` and `CurationDialog` go through it

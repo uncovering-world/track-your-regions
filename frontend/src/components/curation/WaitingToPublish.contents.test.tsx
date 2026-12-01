@@ -436,12 +436,11 @@ describe('the question the run wrote down', () => {
     );
   }
 
-  it('is the claim the card opens its question with', () => {
+  it("is why it is in, in the card's table (#2703)", () => {
     renderArrival(arrival([{ kindId: 5, why: { code: 'antiquities-department', evidence: { artMuseum: null } } }]));
 
-    const claim = screen.getByText(/An art museum with an antiquities department\./);
-    const question = screen.getByRole('heading', { name: /Archaeology|archaeolog/i });
-    expect(claim.compareDocumentPosition(question) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const row = screen.getByText('Why it is in').closest('tr') as HTMLElement;
+    expect(within(row).getByText(/An art museum with an antiquities department/)).toBeInTheDocument();
   });
 
   it('says nothing on a row the rule admitted by itself', () => {

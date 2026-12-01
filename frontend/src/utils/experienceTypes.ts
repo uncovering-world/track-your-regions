@@ -231,8 +231,8 @@ export function typePluralWord(kindId: number, kindName: string, type: string | 
 }
 
 /**
- * What each kind holds, as the one noun its arrival's card asks about (#2185):
- * "Is this a tower?". Keyed by the kind's row id, as `experience_kinds` seeds
+ * What each kind holds, as the one noun its arrival's card names (#2185):
+ * "Not a tower". Keyed by the kind's row id, as `experience_kinds` seeds
  * them. A kind with no noun here is asked about by its name.
  */
 const KIND_NOUNS: Readonly<Record<number, string>> = {
@@ -252,13 +252,7 @@ export function kindNoun(kindId: number | null | undefined): string | null {
   return (kindId != null ? KIND_NOUNS[kindId] : undefined) ?? null;
 }
 
-/** The question an arrival's card opens with: "Is this a tower?". */
-export function kindQuestion(kindId: number | null | undefined, kindName: string): string {
-  const noun = kindId != null ? KIND_NOUNS[kindId] : undefined;
-  return noun ? `Is this ${noun}?` : `Does it belong in ${kindName}?`;
-}
-
-/** The arrival's no, in the question's words: "Not a tower". */
+/** The arrival's no for the kind, the first reason under its "Keep it out": "Not a tower". */
 export function notOfKind(kindId: number | null | undefined, kindName: string): string {
   const noun = kindId != null ? KIND_NOUNS[kindId] : undefined;
   return noun ? `Not ${noun}` : `Not in ${kindName}`;

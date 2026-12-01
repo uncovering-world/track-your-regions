@@ -81,7 +81,7 @@ describe('a held card about a part', () => {
     // no table, and the note still says what publishing writes.
     const item = held();
     renderCard({ ...item, proposed: null, proposed_parts: [{ ...item.proposed_parts![0], fields: [{ field: 'artists', old: [], new: undefined, held: true }] }] });
-    expect(screen.getByText(/Run 64 proposed only facts with no value on either side/)).toBeInTheDocument();
+    expect(screen.getByText(/The source proposed only facts with no value on either side/)).toBeInTheDocument();
     expect(screen.queryByText('The Wine Glass')).not.toBeInTheDocument();
   });
 

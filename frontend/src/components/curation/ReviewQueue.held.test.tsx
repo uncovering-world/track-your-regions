@@ -199,7 +199,7 @@ describe('ReviewQueue', () => {
       });
       renderQueue();
 
-      expect(await screen.findByText(/Run 47 proposed only facts with no value on either side, which nothing readers see/))
+      expect(await screen.findByText(/The source proposed only facts with no value on either side, which nothing readers see/))
         .toBeInTheDocument();
       expect(screen.queryByText(/proposes nothing/)).not.toBeInTheDocument();
       expect(screen.queryByRole('columnheader')).not.toBeInTheDocument();
@@ -225,7 +225,7 @@ describe('ReviewQueue', () => {
       });
       renderQueue();
 
-      fireEvent.click(await screen.findByRole('button', { name: 'Keep' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Let it in' }));
 
       // A `pending` row holds no proposal — the pointer is set only on a row
       // that is not pending — so sending the run that first saw it would be
@@ -292,7 +292,7 @@ describe('ReviewQueue', () => {
       });
       renderQueue();
 
-      await screen.findByRole('button', { name: 'Keep' });
+      await screen.findByRole('button', { name: 'Let it in' });
       expect(screen.queryByText(/nothing waiting/i)).not.toBeInTheDocument();
     });
 
@@ -525,17 +525,16 @@ describe('ReviewQueue', () => {
       expect(screen.queryByText(/Proposed by/)).not.toBeInTheDocument();
     });
 
-    it('says what a held card is in one short line above it, with no aside (#2696)', async () => {
+    it('puts no line above a held card, whose rows and foot say what it asks (#2696, #2703)', async () => {
       mockedFetch.mockResolvedValue({
         missing: [], refused: [], conflicts: [], held: [HELD], contents: [], limit: 25,
       });
       renderQueue();
 
-      // It was a paragraph of 330 characters with two dashed asides, read before
-      // every held card; the card's rows say what it asks.
-      const note = await screen.findByText(/^A source’s proposal, held back from readers/);
-      expect(note.textContent?.length).toBeLessThanOrEqual(75);
-      expect(note.textContent).not.toMatch(/—/);
+      // It was a paragraph of 330 characters with two dashed asides, then one line;
+      // the card's rows say what it asks and its foot who sees it meanwhile.
+      await screen.findAllByRole('button', { name: 'Keep' });
+      expect(screen.queryByText(/held back from readers/)).toBeNull();
     });
   });
 });

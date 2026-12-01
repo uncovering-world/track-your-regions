@@ -49,20 +49,14 @@ import { sectionKind, sharedKinds, type GatedGroup } from './gatedGroup';
 import { VisitReadingLine } from './VisitReadingLine';
 import { KindReadingLine, suggestedKindOf, useKindReading } from './KindReadingLine';
 import { ArrivalKindChoice } from './ArrivalKindChoice';
-import { KindNeighbours } from './KindNeighbours';
-import { AdmissionClaim, AdmissionFiguresFold, FiguresUnread, useAdmissionFigures } from './AdmissionFiguresFold';
-import { kindQuestion, notOfKind, typeOptionsFor, typeWordFor } from '../../utils/experienceTypes';
+import { ArrivalFacts, arrivalFoot } from './ArrivalFacts';
+import { AdmissionFiguresFold, FiguresUnread, admissionClaim, useAdmissionFigures } from './AdmissionFiguresFold';
+import { notOfKind } from '../../utils/experienceTypes';
 import { CrowdingWayIn } from './crowding/CrowdingWayIn';
 import { ReasonedButton } from '../shared/ReasonPick';
 import { REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
 
 type TurnAwayReason = (typeof REFUSAL_REASON_CODES)[number];
-
-/**
- * The reasons "Turn away" offers an arrival: a refusal's, but not its kind,
- * which the card's own "Not a <kind>" button answers.
- */
-const TURN_AWAY_REASONS = REFUSAL_REASON_CODES.filter(code => code !== 'not-this-kind');
 
 /**
  * The counts, as numbers and as a floor under the query that casts them.
@@ -107,7 +101,7 @@ export function GatedSection({ group, heading, onDone }: {
   // the next waiting row remounts it, and a part of one object is never
   // corrected under the next object's name or id.
   const [openPart, setOpenPart] = useState<HeldPart | null>(null);
-  // Whether the arrival's "Another kind…" is open, and the kind it
+  // Whether the arrival's "Another kind ▾" is open, and the kind it
   // opened with: the live kind Jev's reading names (#2342), where it named one
   // the form can offer.
   const [kindChoice, setKindChoice] = useState<{ kindId?: number } | null>(null);
@@ -249,10 +243,23 @@ export function GatedSection({ group, heading, onDone }: {
     proposed, rows, partRows, partFields: (held?.proposed_parts ?? []).flatMap(part => part.fields).length,
   });
 
-  // The card's answers, one record each: right under the question on an arrival, after the tables elsewhere.
+  // The card's answers, one record each, after the tables. Current first, as on every
+  // change card (#2650), and none coloured: an arrival nobody let in is kept out now.
   const answers = (
     <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-      {/* Current first, as on every change card (#2650). */}
+      {/* The arrival's no (#852): kept out, the way a rule's refusal is, with its reason
+          picked from the list (#863), "Not a <kind>" first. Everything else on a card is
+          answered on its own row, so a card-level no would only say one of those twice. */}
+      {arrival && (
+        <ReasonedButton
+          label={heritage ? 'Keep out' : 'Keep it out'}
+          reasons={heritage ? HERITAGE_KEEP_OUT_REASONS : REFUSAL_REASON_CODES}
+          words={heritage ? HERITAGE_KEEP_OUT_WORDS : { 'not-this-kind': notOfKind(arrival.kind_id, arrival.kind_name) }}
+          heading="Why keep it out?"
+          disabled={answering}
+          onRecord={(reasonCode, note) => keepOut.mutate({ reasonCode, note })}
+        />
+      )}
       {heldOnly && (
         <Button
           variant="outlined"
@@ -267,48 +274,12 @@ export function GatedSection({ group, heading, onDone }: {
           the screen must not recommend one. */}
       <Button
         variant="outlined"
-        color={heldOnly ? 'inherit' : 'primary'}
+        color="inherit"
         disabled={answering}
         onClick={() => publish.mutate(undefined)}
       >
         {heritage ? heritagePublishLabel(heritage) : publishLabel(group, heading !== undefined, points === 0 && works === 0)}
       </Button>
-      {/* The arrival's no (#852): kept out, the way a rule's refusal is.
-          Everything else on a card is answered on its own row — a held field,
-          a moved point, an arrived work — so a card-level no would only say
-          one of those twice. "Not a <kind>" is itself the reason; every
-          other reason is a line under "Turn away" (#863). */}
-      {arrival && heritage && (
-        <ReasonedButton
-          label="Keep out"
-          reasons={HERITAGE_KEEP_OUT_REASONS}
-          words={HERITAGE_KEEP_OUT_WORDS}
-          heading="Why keep it out?"
-          color="warning"
-          disabled={answering}
-          onRecord={(reasonCode, note) => keepOut.mutate({ reasonCode, note })}
-        />
-      )}
-      {arrival && !heritage && (
-        <Button
-          variant="outlined"
-          color="warning"
-          disabled={answering}
-          onClick={() => keepOut.mutate({ reasonCode: 'not-this-kind' })}
-        >
-          {notOfKind(arrival.kind_id, arrival.kind_name)}
-        </Button>
-      )}
-      {arrival && !heritage && (
-        <ReasonedButton
-          label="Turn away"
-          reasons={TURN_AWAY_REASONS}
-          heading="Why turn it away?"
-          color="warning"
-          disabled={answering}
-          onRecord={(reasonCode, note) => keepOut.mutate({ reasonCode, note })}
-        />
-      )}
       {/* The arrival's third answer (#2213): the kind it belongs in instead. */}
       {arrival && !heritage && (
         <ArrivalKindChoice
@@ -329,41 +300,27 @@ export function GatedSection({ group, heading, onDone }: {
 
   return (
     <Box sx={heading ? { border: 1, borderColor: 'divider', borderRadius: 1, p: 2 } : undefined}>
-      {heading && !asksKind && (
-        <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 1 }}>{heading}</Typography>
+      {heading && (
+        <Typography component="h3" sx={{ fontSize: 15, fontWeight: 600, mb: 1 }}>{heading}</Typography>
       )}
+      {/* An arrival in a kind is a table of what it was read as (#2703): its kind and type,
+          why the rule let it in and where it stands, each with where it was read; what the
+          rule read of it folds under the table. */}
       {asksKind && arrival && (
-        <>
-          <AdmissionClaim asked={claimed} figures={figures} />
-          <Typography variant={heading ? 'subtitle1' : 'h6'} component="h3" sx={{ fontWeight: heading ? 600 : undefined, mb: 1.5 }}>
-            {heading ?? kindQuestion(arrival.kind_id, arrival.kind_name)}
-          </Typography>
-          {answers}
+        <Box sx={{ mb: 2 }}>
+          <ArrivalFacts item={arrival} claimed={admissionClaim(claimed, figures)} />
           {figures && <AdmissionFiguresFold figures={figures} name={item.name} median marks={byAMark} />}
           {figuresRead.isError && <FiguresUnread onRetry={figuresRead.refetch} />}
-          <Box sx={{ mb: 2 }} />
-        </>
+        </Box>
       )}
-      {/* A held half names its run in the summary above its table; the line here is
-          for the cards that have no table — an arrival, or contents alone. */}
       {heritageAsks && (
         <>
-          <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600 }}>{heritageAsks.question}</Typography>
+          <Typography component="h3" sx={{ fontSize: 15, fontWeight: 600 }}>{heritageAsks.question}</Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>{heritageAsks.line}</Typography>
         </>
       )}
-      {!held && !heritageAsks && (
-        <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 1.5 }}>
-          {runNote(group)}
-        </Typography>
-      )}
 
       <Stack divider={<Divider flexItem />} spacing={1.5} sx={{ mb: 2 }}>
-        {arrival && !heritage && (
-          <GatedRow label="object">
-            <Typography variant="body2">{arrivalNote(arrival)}</Typography>
-          </GatedRow>
-        )}
         {arrival && heritage && <HeritageArrivalTable item={arrival} heritage={heritage} />}
 
         {/* A card whose held fields, its parts' included, make no row — a fact with no value on
@@ -374,7 +331,7 @@ export function GatedSection({ group, heading, onDone }: {
         {heldFields.length > 0 && rows.length === 0 && partRows.length === 0 && works === 0 && points === 0 && (
           <GatedRow label="fields">
             <Typography variant="body2">
-              {held?.sync_log_id ? `Run ${held.sync_log_id}` : 'An earlier run'} proposed{' '}
+              The source proposed{' '}
               {ROWLESS_PROPOSAL}, which nothing readers see. Publishing writes them
               and asks nothing of you.
             </Typography>
@@ -483,19 +440,7 @@ export function GatedSection({ group, heading, onDone }: {
         )}
       </Stack>
 
-      {/* The kind's line, read from real answered neighbours of the same type (#2185). */}
-      {arrival && arrival.membership_id != null && arrival.kind_id != null && (
-        <KindNeighbours membershipId={arrival.membership_id} kindId={arrival.kind_id} kindName={arrival.kind_name} />
-      )}
-
-      {/* The arrival's type, under the place, where its kind files places under types (#2185). */}
-      {arrival && typeOptionsFor(arrival.kind_id).length > 0 && (
-        <Typography variant="body2" sx={{ mb: 1 }}>
-          Type: {arrival.kind_type ? typeWordFor(arrival.kind_id, arrival.kind_type) : 'not set'}
-        </Typography>
-      )}
-
-      {!asksKind && !rowsAnswerAll && answers}
+      {!rowsAnswerAll && answers}
 
       {!heritage && (
         <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5, fontSize: 13 }}>
@@ -524,8 +469,9 @@ export function GatedSection({ group, heading, onDone }: {
           the place belongs there, for when the kind is built. */}
       {arrival && <KindReadingLine experienceId={group.id} name={item.name} arrivingKindId={arrival.kind_id} />}
 
-      {/* The place among its neighbours of its type (#2282), where its kind shows a crowded city. */}
-      <CrowdingWayIn item={item} />
+      {/* The place among its neighbours of its type (#2282), where its kind shows a crowded city;
+          an arrival's table says it in its own row. */}
+      {!asksKind && <CrowdingWayIn item={item} />}
 
       <PartPreviewDialog
         part={openPart}
@@ -560,13 +506,12 @@ function summaryLead(held: ReviewQueueItem | undefined, sharedBy?: GatedGroup['s
     const lead = `${all.words} ${all.many ? 'propose' : 'proposes'}`;
     return some ? `${lead}, and ${some} some of them` : lead;
   }
-  return held.sync_log_id ? `Run ${held.sync_log_id} proposes` : 'An earlier run proposes';
+  return 'The source proposes';
 }
 
 /** The kinds' runs that propose every fact of a lifted section, and those that propose some. */
 function sharedRuns(sharedBy: NonNullable<GatedGroup['sharedBy']>): { all: { words: string; many: boolean }; some: string | null } {
-  const named = (runs: NonNullable<GatedGroup['sharedBy']>) =>
-    listed(runs.map(run => (run.runId ? `${run.kindName} run ${run.runId}` : `an earlier ${run.kindName} run`)));
+  const named = (runs: NonNullable<GatedGroup['sharedBy']>) => listed(runs.map(run => run.kindName));
   const all = sharedBy.filter(run => run.proposesAll);
   const some = sharedBy.filter(run => !run.proposesAll);
   return { all: { words: named(all), many: all.length !== 1 }, some: some.length > 0 ? named(some) : null };
@@ -643,20 +588,6 @@ function nonEmpty<T>(list: T[]): T[] | undefined {
 }
 
 /**
- * Which run put this in front of the curator, for the cards that have no table.
- *
- * An arrival's run is the one that first saw the row, and nothing is checked
- * against it — so the caption names it as first sight rather than as a proposal
- * — and a card that is only unread contents names no run at all, because none of
- * its rows carries one. A held card's run is the pointer the publication is
- * checked against, and the summary above its table names it (#570).
- */
-function runNote({ arrival }: GatedGroup): string {
-  if (arrival?.sync_log_id) return `First seen by run ${arrival.sync_log_id}`;
-  return 'Arrived under this object';
-}
-
-/**
  * What the one button will actually do, said on the button.
  *
  * One card-level button, because publishing an object is one act at the
@@ -665,8 +596,8 @@ function runNote({ arrival }: GatedGroup): string {
  * a row's own answer (#524), so the button says it takes everything.
  */
 function publishLabel(group: GatedGroup, sectioned: boolean, changesOnly: boolean): string {
-  // The arrival's yes answers the card's question, "Is this a tower?" (#2185).
-  if (group.arrival) return 'Keep';
+  // The arrival's yes lets it into the kind that brought it (#2703).
+  if (group.arrival) return 'Let it in';
   // On a card two kinds ask on, the button reaches its own section alone.
   if (sectioned && group.sharedBy) {
     return group.sharedBy.filter(run => run.proposesAll).length > 1
@@ -745,39 +676,17 @@ function kindList(kinds: string[]): string {
 }
 
 /**
- * What an arrival is, said of what readers see: nothing at all, or the place in
- * its other kinds and not yet in this one — an arrival under a second kind is
- * not a place nobody can see, and a card saying so would misdescribe it.
- */
-function arrivalNote(arrival: ReviewQueueItem): string {
-  const seen = seenIn(arrival);
-  if (seen.length === 0) {
-    return 'Nobody has passed this yet, so readers see nothing at its address. The whole object is the '
-      + 'proposal, with no earlier version to compare it against.';
-  }
-  return `Readers already see this place under ${kindList(seen)}. Nobody has passed it under `
-    + `${arrival.kind_name} yet, so it is in no ${arrival.kind_name} list or count until you keep it.`;
-}
-
-/**
  * The line under the section: when a held change was read and that readers see
  * none of it meanwhile (#2700), or what doing nothing means for an arrival or
  * unread contents.
  */
 function footNote(group: GatedGroup, heldFields: readonly ProposedField[]): string {
   const { held } = group;
-  if (!held || group.arrival) return holdingNote(group);
+  // Each arrival by its own run's day, never the card's newest question (#2703).
+  if (group.arrival) return arrivalFoot(group.arrival.first_asked_at, seenIn(group.arrival));
+  if (!held) return 'The object itself is already visible. Publishing releases only what has arrived under it.';
   return footLine(heldFields, {
     firstAsked: askedSince(held) ? held.first_asked_at : null,
     readers: 'Readers see none of this until you publish.',
   });
-}
-
-/** What doing nothing means here — the answer that needs no call. */
-function holdingNote(group: GatedGroup): string {
-  if (group.arrival && seenIn(group.arrival).length > 0) {
-    return `Until you keep it, readers see it only under ${kindList(seenIn(group.arrival))}.`;
-  }
-  if (group.arrival) return 'Until you keep it, nobody but a curator can see this at all.';
-  return 'The object itself is already visible. Publishing releases only what has arrived under it.';
 }

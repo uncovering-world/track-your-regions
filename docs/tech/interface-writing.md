@@ -217,6 +217,12 @@ before the card's own content):
 
 > **Keep Aqua Claudia in Archaeology?** You put it back on 2 Nov. Today's run would leave it out.
 
+A review card opens with the place it is about and the facts it rests on, and its answers follow
+them (#2703, the mock accepted on 2026-12-01): the card's head says which place, a table says what
+was read and where, and the answers come right under the table, current first and none coloured.
+No paragraph stands above a card. A list's note above it is one plain sentence saying what the list
+is, and none where the card already says it.
+
 ### 9. A change is shown as before and after, with the difference marked
 
 What changed is shown side by side, before and after, with the changed values marked. It is not

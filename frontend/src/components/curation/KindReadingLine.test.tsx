@@ -13,14 +13,15 @@ vi.mock('../../api/curation', () => ({ suggestKind: vi.fn(), answerPlannedKind: 
 
 import { answerPlannedKind, suggestKind } from '../../api/curation';
 import { KindReadingLine, suggestedKindOf } from './KindReadingLine';
+import { queryKeys } from '../../api/queryKeys';
 
 const mockedSuggest = vi.mocked(suggestKind);
 const mockedAnswer = vi.mocked(answerPlannedKind);
 const MONUMENTS = 6;
 
-function renderLine(id: number, name: string) {
+function renderLine(id: number, name: string, client = new QueryClient({ defaultOptions: { queries: { retry: false } } })) {
   render(
-    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+    <QueryClientProvider client={client}>
       <KindReadingLine experienceId={id} name={name} arrivingKindId={MONUMENTS} />
     </QueryClientProvider>,
   );
@@ -29,7 +30,7 @@ function renderLine(id: number, name: string) {
 const planned = (belongs: boolean | null) => ({
   configured: true,
   suggestion: {
-    reading: 'planned' as const, kind: null, confidence: 0.85,
+    reading: 'planned' as const, kind: null, confidence: 0.95,
     plannedKind: { slug: 'historical-sites', name: 'Historical sites', issue: 1820, belongs },
   },
 });
@@ -43,12 +44,12 @@ describe("Jev's reading of an arriving place's kind", () => {
   it('names a live kind in words, with no control of its own', async () => {
     mockedSuggest.mockResolvedValue({
       configured: true,
-      suggestion: { reading: 'live', kind: { id: 7, name: 'Towers', held: null }, plannedKind: null, confidence: 0.82 },
+      suggestion: { reading: 'live', kind: { id: 7, name: 'Towers', held: null }, plannedKind: null, confidence: 0.92 },
     });
 
     renderLine(55216, 'Denny Chimes');
 
-    expect(await screen.findByText('Jev reads this as Towers · 82 %')).toBeInTheDocument();
+    expect(await screen.findByText('Jev reads this as Towers')).toBeInTheDocument();
     expect(screen.queryByRole('button')).toBeNull();
   });
 
@@ -59,7 +60,7 @@ describe("Jev's reading of an arriving place's kind", () => {
   ] as const)('says where the place stands in a kind it holds (%s), and offers no move', async (held, words) => {
     mockedSuggest.mockResolvedValue({
       configured: true,
-      suggestion: { reading: 'live', kind: { id: 3, name: 'Public art', held }, plannedKind: null, confidence: 0.85 },
+      suggestion: { reading: 'live', kind: { id: 3, name: 'Public art', held }, plannedKind: null, confidence: 0.95 },
     });
 
     renderLine(55102, 'Spire of Dublin');
@@ -74,7 +75,7 @@ describe("Jev's reading of an arriving place's kind", () => {
 
     renderLine(54996, 'Cellular Jail');
 
-    expect(await screen.findByText('Jev reads this as Historical sites — a kind not built yet, issue #1820 · 85 %'))
+    expect(await screen.findByText('Jev reads this as Historical sites, a kind not built yet, issue #1820'))
       .toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'It belongs there' }));
     await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(54996, { plannedKind: 'historical-sites', belongs: true }));
@@ -82,17 +83,25 @@ describe("Jev's reading of an arriving place's kind", () => {
       .toBeInTheDocument();
   });
 
-  it('says no kind fits, and keeps one under one half as leaning', async () => {
+  it('says no kind fits where Jev is sure, and draws nothing where it is not (#2703)', async () => {
+    mockedSuggest.mockResolvedValue({
+      configured: true, suggestion: { reading: 'none', kind: null, plannedKind: null, confidence: 0.91 },
+    });
+    renderLine(55211, 'Saskatchewan Highway 2');
+    expect(await screen.findByText('Jev reads this as no kind of the catalogue, built or planned')).toBeInTheDocument();
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  it('draws nothing where Jev is not sure', async () => {
     mockedSuggest.mockResolvedValue({
       configured: true, suggestion: { reading: 'none', kind: null, plannedKind: null, confidence: 0.42 },
     });
-
-    renderLine(55211, 'Saskatchewan Highway 2');
-
-    expect(await screen.findByText(
-      'Jev is unsure which kind this is, leans to no kind of the catalogue, built or planned · 42 %',
-    )).toBeInTheDocument();
-    expect(screen.queryByRole('button')).toBeNull();
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    renderLine(55212, 'Saskatchewan Highway 2', client);
+    // Judged on the answer, not while it is asked.
+    const key = queryKeys.experience.kindSuggestion(55212, 'Saskatchewan Highway 2');
+    await waitFor(() => expect(client.getQueryState(key)?.status).toBe('success'));
+    expect(screen.queryByRole('note')).toBeNull();
   });
 
   it('draws nothing where Jev names the kind the place is arriving in', async () => {
@@ -108,9 +117,9 @@ describe("Jev's reading of an arriving place's kind", () => {
   });
 });
 
-describe('the kind "Another kind…" opens with', () => {
-  const live = (id: number, held: 'offered' | 'arriving' | 'kept_out' | null) =>
-    ({ reading: 'live' as const, kind: { id, name: 'Towers', held }, plannedKind: null, confidence: 0.82 });
+describe('the kind "Another kind ▾" opens with', () => {
+  const live = (id: number, held: 'offered' | 'arriving' | 'kept_out' | null, confidence = 0.92) =>
+    ({ reading: 'live' as const, kind: { id, name: 'Towers', held }, plannedKind: null, confidence });
 
   it('is the live kind Jev names, where the form can offer it', () => {
     expect(suggestedKindOf(live(7, null), MONUMENTS)).toBe(7);
@@ -122,5 +131,9 @@ describe('the kind "Another kind…" opens with', () => {
     expect(suggestedKindOf(planned(null).suggestion, MONUMENTS)).toBeUndefined();
     expect(suggestedKindOf(null, MONUMENTS)).toBeUndefined();
     expect(suggestedKindOf({ reading: 'none', kind: null, plannedKind: null, confidence: 0.42 }, MONUMENTS)).toBeUndefined();
+  });
+
+  it('is none where Jev is not sure, as the line draws nothing then (#2703)', () => {
+    expect(suggestedKindOf(live(7, null, 0.82), MONUMENTS)).toBeUndefined();
   });
 });

@@ -117,7 +117,7 @@ export function useAdmissionFigures(membershipId: number | null | undefined) {
  * Whether the place reaches one of the bars it enters by: its editions, its
  * readers, or, where a guide or a list names it, the readers bar that opens.
  */
-export function overABar({ place, bars }: AdmissionFigures): boolean {
+function overABar({ place, bars }: AdmissionFigures): boolean {
   if (!bars) return false;
   const named = place.guide === true || place.atlas === true || place.heritage === true;
   const reaches = (value: number | null, bar: number | null) => value !== null && bar !== null && value >= bar;
@@ -139,20 +139,13 @@ export function FiguresUnread({ onRetry }: { onRetry: () => unknown }) {
 }
 
 /**
- * An arrival's claim, the line above its question: why a door alone let it in
- * where one did (`asked`, the code in words), else that it is over the world
- * tier's bars where its figures say so. Nothing where neither is known.
+ * Why an arrival is in, as its table's cell says it: the door's own words where
+ * one let it in, else "Over the world tier's bars" where the figures reach one;
+ * null where neither says.
  */
-export function AdmissionClaim({ asked, figures }: { asked?: string; figures?: AdmissionFigures }) {
-  if (!asked && !(figures && overABar(figures))) return null;
-  return (
-    <Stack direction="row" spacing={0.5} alignItems="center" sx={{ mb: 0.5 }}>
-      <Typography variant="body1" color="text.secondary">
-        {asked ?? 'The rule lets it in: it is over the world tier’s bars.'}
-      </Typography>
-      {!asked && <HelpHint text="A place enters when it reaches any one bar." label="how a place enters" />}
-    </Stack>
-  );
+export function admissionClaim(asked: string | undefined, figures: AdmissionFigures | undefined): string | null {
+  if (asked) return asked;
+  return figures && overABar(figures) ? 'Over the world tier’s bars' : null;
 }
 
 export function AdmissionFiguresFold({ figures, name, median = false, marks = false }: {
