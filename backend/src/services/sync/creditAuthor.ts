@@ -49,14 +49,16 @@ function bounded(text: string): string {
  *
  * A tag cut open by the input cap is dropped too: a template's markup runs past
  * 2 kB, and the slice can end inside an `<a class="external text" …` that
- * no `>` closes, which would otherwise reach the line as text. Each pattern is anchored on a character class that cannot cross
- * its own delimiter, so none of them can backtrack.
+ * no `>` closes, which would otherwise reach the line as text. A run of `<`
+ * that no `>` closes costs quadratic time, which the cap holds to a few
+ * million steps; excluding `<` from the class would make it linear but would
+ * cut a tag at a `<` that a decoded attribute value holds.
  */
 function stripTags(text: string): string {
   return text
-    // eslint-disable-next-line sonarjs/slow-regex -- negated class `[^>]*` cannot match past `>`, so the quantifier is committed and cannot backtrack across tag boundaries; the input is capped by every caller
+    // eslint-disable-next-line sonarjs/super-linear-regex -- quadratic only on a run of `<` no `>` closes; every caller caps the input at CREDIT_INPUT_MAX_CHARS
     .replace(/<[^>]*>/g, ' ')
-    // eslint-disable-next-line sonarjs/slow-regex -- the same committed negated class, anchored at the end of the input
+    // eslint-disable-next-line sonarjs/super-linear-regex -- as above, on the same capped input
     .replace(/<[^>]*$/, ' ')
     .replace(/\s+/g, ' ')
     .trim();

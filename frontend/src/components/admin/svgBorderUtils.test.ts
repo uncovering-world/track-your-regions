@@ -31,7 +31,7 @@ describe('findOpenEndpoints', () => {
       { id: 'b', points: [[30, 0], [40, 0]], type: 'internal', clusters: [0, 1] },
     ];
     const eps = findOpenEndpoints(paths);
-    expect(eps.length).toBe(4);
+    expect(eps).toHaveLength(4);
   });
 
   it('excludes junction endpoints (close to another endpoint)', () => {
@@ -41,7 +41,7 @@ describe('findOpenEndpoints', () => {
     ];
     const eps = findOpenEndpoints(paths, 2);
     // a.end (10,0) and b.start (10,1) are within 2px — junction, not open
-    expect(eps.length).toBe(2);
+    expect(eps).toHaveLength(2);
     expect(eps.some(e => e.pathId === 'a' && e.end === 'start')).toBe(true);
     expect(eps.some(e => e.pathId === 'b' && e.end === 'end')).toBe(true);
   });

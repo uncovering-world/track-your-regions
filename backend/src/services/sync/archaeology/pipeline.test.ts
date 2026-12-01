@@ -151,39 +151,31 @@ describe('collectArchaeology', () => {
     expect(villa.extentWkt).toMatch(/^POLYGON\(\(12\.77/);
   });
 
-  it('says nothing about a site under the line, whose name would be one of hundreds', async () => {
+  it.each([
     // Mactaris is on the same shelf as the Bardo and known in 7 languages. The
     // 27 sites above the place line are a worklist for the site door; the rest
     // of a country's archaeology, named one by one, is the long tail that
     // buries the refusals a curator actually reads — the same silence in a
     // louder voice.
-    const out = await collect(world());
-
-    expect(item(out, 'Q3485394')).toBeUndefined();
-    expect(whyOf(out, 'Q3485394')).toBeUndefined();
-  });
-
-  it('does not judge a member Wikidata answers about without an English article', async () => {
+    { rule: 'says nothing about a site under the line, whose name would be one of hundreds', qid: 'Q3485394' },
     // The walk found the article and the row came back without the sitelink.
     // There are no categories to read of an article the row does not have, so
     // the museum would fall to its bare `museum` class and be refused by name
     // for a fact nobody stated. A data oddity is not a verdict.
-    const out = await collect(world());
-
-    expect(item(out, 'Q1109031')).toBeUndefined();
-    expect(whyOf(out, 'Q1109031')).toBeUndefined();
-  });
-
-  it('leaves a member below the place line out, and says nothing about it', async () => {
-    const out = await collect(world());
-
+    { rule: 'does not judge a member Wikidata answers about without an English article', qid: 'Q1109031' },
     // The Zeugma Mosaic Museum is filed under `Archaeological museums in
     // Turkey` and known in 20 languages against a line of 22. The category is a
     // door, not a line of its own: a member the source never admitted and the
     // world has not heard enough of is out, and naming it would bury the
     // refusals a curator reads under every museum in sixty countries.
-    expect(item(out, 'Q196982')).toBeUndefined();
-    expect(whyOf(out, 'Q196982')).toBeUndefined();
+    { rule: 'leaves a member below the place line out, and says nothing about it', qid: 'Q196982' },
+  ])('$rule', async ({ qid }) => {
+    const out = await collect(world());
+
+    expect(item(out, qid)).toBeUndefined();
+    // `item` reads museum rows alone, and Mactaris would come back as a site.
+    expect(out.items.some((i) => i.qid === qid)).toBe(false);
+    expect(whyOf(out, qid)).toBeUndefined();
   });
 
   it('asks Wikidata about the members no pool of this run already carries', async () => {

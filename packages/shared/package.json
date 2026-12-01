@@ -41,11 +41,11 @@
     "knip:full": "knip"
   },
   "devDependencies": {
-    "@typescript-eslint/eslint-plugin": "^8.0.0",
-    "@typescript-eslint/parser": "^8.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
     "eslint": "^9.0.0",
     "eslint-plugin-security": "^3.0.1",
-    "eslint-plugin-sonarjs": "^4.0.2",
+    "eslint-plugin-sonarjs": "^4.2.3",
     "knip": "^5.84.1",
     "typescript": "^5.6.0",
     "vitest": "^4.1.12"

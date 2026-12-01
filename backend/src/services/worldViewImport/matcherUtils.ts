@@ -104,7 +104,7 @@ export function isPrefixMatch(a: string, b: string): boolean {
 /** Clean an import region name: strip parenthetical annotations like "(USA)" */
 export function cleanWvName(name: string): string {
   // Use indexOf+slice to avoid the greedy regex `\s*\(.*$` flagged by
-  // sonarjs/slow-regex. Behavior is identical: anything from the first "("
+  // sonarjs/super-linear-regex. Behavior is identical: anything from the first "("
   // onward is dropped, leading whitespace before it is trimmed.
   const parenIdx = name.indexOf('(');
   if (parenIdx < 0) return name.trim();

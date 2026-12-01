@@ -43,7 +43,7 @@ describe('the extent layers', () => {
     // 15%: enough to read the outline's inside as "this is the site", faint
     // enough that the markers, the labels and the basemap's own names stay
     // legible through it.
-    expect(spec(extentFillLayer).paint?.['fill-opacity']).toBe(0.15);
+    expect(spec(extentFillLayer).paint?.['fill-opacity']).toBeCloseTo(0.15, 4);
     expect(spec(extentLineLayer).paint?.['line-width']).toBe(2);
   });
 

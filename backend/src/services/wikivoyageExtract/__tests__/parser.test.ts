@@ -127,24 +127,17 @@ describe('extractFileMapImage', () => {
     expect(extractFileMapImage(wt)).toContain('GrandCaymanMap.png');
   });
 
-  it('blocks hard-skip (locator)', () => {
-    const wt = '[[File:France_locator_map.svg|300px]]';
-    expect(extractFileMapImage(wt)).toBeNull();
-  });
-
-  it('blocks hard-skip (flag)', () => {
-    const wt = '[[File:Flag_map_of_France.svg|300px]]';
+  it.each([
+    { name: 'blocks hard-skip (locator)', wt: '[[File:France_locator_map.svg|300px]]' },
+    { name: 'blocks hard-skip (flag)', wt: '[[File:Flag_map_of_France.svg|300px]]' },
+    { name: 'blocks weak keyword JPG (not SVG/PNG)', wt: '[[File:Czech_regions.jpg|300px]]' },
+  ])('$name', ({ wt }) => {
     expect(extractFileMapImage(wt)).toBeNull();
   });
 
   it('finds weak keyword SVG', () => {
     const wt = '[[File:Czech_regions.svg|300px]]';
     expect(extractFileMapImage(wt)).toContain('Czech_regions.svg');
-  });
-
-  it('blocks weak keyword JPG (not SVG/PNG)', () => {
-    const wt = '[[File:Czech_regions.jpg|300px]]';
-    expect(extractFileMapImage(wt)).toBeNull();
   });
 
   it('SVG fallback in Regionlist context', () => {

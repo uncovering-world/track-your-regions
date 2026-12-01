@@ -113,8 +113,8 @@ describe('what a capped read draws', () => {
 
   it('is opaque rather than ramped, since the band\'s ramp is zero below the band', () => {
     const paint = asRecord(asRecord(worldCappedMarkerLayer).paint);
-    expect(paint['circle-opacity']).toBe(0.85);
-    expect(paint['circle-stroke-opacity']).toBe(0.85);
+    expect(paint['circle-opacity']).toBeCloseTo(0.85, 4);
+    expect(paint['circle-stroke-opacity']).toBeCloseTo(0.85, 4);
   });
 
   it('asks the colour the same way as the ordinary pins, and the radius too', () => {

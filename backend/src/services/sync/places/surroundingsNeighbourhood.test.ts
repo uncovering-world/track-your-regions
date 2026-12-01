@@ -90,7 +90,7 @@ describe('the sphere index', () => {
 
   it('floors the density of places sharing one coordinate, and reads a pool smaller than k to its farthest place', () => {
     const same = new SphereIndex(Array.from({ length: 25 }, () => ({ lat: 41.9, lon: 12.5 })));
-    expect(densityOf(same, 3, 20)).toBe(0.01);
+    expect(densityOf(same, 3, 20)).toBeCloseTo(0.01, 4);
     expect(densityOf(new SphereIndex(meridian(50, 10, 5, 2)), 0, 20)).toBeCloseTo(8, 6);
   });
 });

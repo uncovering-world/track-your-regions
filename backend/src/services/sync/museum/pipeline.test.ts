@@ -152,7 +152,7 @@ describe('collectTier1Museums', () => {
     const figurine = palazzo.artworks.find((a) => a.externalId === 'Q900204')!;
     expect(LONG_LABEL.length).toBeGreaterThan(50);
     expect(figurine.treasureType).toBe(LONG_LABEL.slice(0, 50));
-    expect(figurine.treasureType.length).toBe(50);
+    expect(figurine.treasureType).toHaveLength(50);
   });
 
   it('does not show a reader a QID when the class has no label', async () => {

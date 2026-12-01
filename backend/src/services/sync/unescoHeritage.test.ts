@@ -18,9 +18,9 @@ describe("the run's reading of a site in UNESCO's dataset", () => {
   it('reads an area of 0 as none', () => {
     // The Struve Geodetic Arc, 0.0 in whc001.
     expect(areaOf(0)).toBeNull();
-    expect(areaOf('821.748')).toBe(821.748);
+    expect(areaOf('821.748')).toBeCloseTo(821.748, 5);
     // The Rietveld Schröder House, 75 m², which two places would make 100.
-    expect(areaOf(0.0075)).toBe(0.0075);
+    expect(areaOf(0.0075)).toBeCloseTo(0.0075, 6);
   });
 
   it('opens the listing in the year of inscription and the stay in the year of its danger listing', () => {

@@ -310,7 +310,7 @@ describe('applyAnsweredRegions', () => {
     await applyAnsweredRegions(progress, { name: 'World', children: [tree] });
 
     expect(tree.children).toBe(before);
-    expect(wiki.article.mock.calls.length).toBe(calls);
+    expect(wiki.article).toHaveBeenCalledTimes(calls);
   });
 
   it('makes the node a leaf when the answer left it no regions', async () => {

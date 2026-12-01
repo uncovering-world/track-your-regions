@@ -488,15 +488,26 @@ describe('getReviewQueue', () => {
     );
   });
 
-  it('treats a proposal with no value and a refusal of none as the same thing', async () => {
-    await answerRoute(getReviewQueue2, { user: ADMIN, query: {} } as never, makeRes() as never);
-
+  it.each([
     // A source that stops publishing a claimed `metadata.*` key proposes `undefined`,
     // which JSON.stringify drops from the changeset row — while the refusal of it is
     // stored as jsonb `null`. Compared against SQL NULL that is never true, so the card
     // would return after a refusal that answered 200 and said the question was settled.
+    { rule: 'treats a proposal with no value and a refusal of none as the same thing', clause: "COALESCE(f->'new', 'null'::jsonb)" },
+    // A run that finds the source agreeing writes no changeset row at all, so
+    // the absence of a newer conflict proves nothing. last_seen_sync_log_id is
+    // what such a run does leave behind.
+    { rule: 'drops a conflict a later run stopped proposing', clause: 'last_seen_sync_log_id' },
+    // last_seen is stamped per item inside the loop; the changeset lands in one
+    // batch after it. Mid-run the newer value exists and the rows it would be
+    // read against do not, so every conflict would vanish for the whole run.
+    { rule: 'waits for the later run to finish before reading anything into it', clause: 'prev.completed_at IS NOT NULL' },
+    { rule: 'ignores conflicts that only a preview proposed', clause: "l.mode = 'live'" },
+  ])('$rule', async ({ clause }) => {
+    await answerRoute(getReviewQueue2, { user: ADMIN, query: {} } as never, makeRes() as never);
+
     const [conflictSql] = callMatching("'conflict' AS kind");
-    expect(conflictSql).toContain("COALESCE(f->'new', 'null'::jsonb)");
+    expect(conflictSql).toContain(clause);
   });
 
   it('translates the changeset field name to the key curated_fields holds', async () => {
@@ -617,26 +628,6 @@ describe('getReviewQueue', () => {
     expect(conflictSql).toContain('l.completed_at AS run_completed_at');
   });
 
-  it('drops a conflict a later run stopped proposing', async () => {
-    await answerRoute(getReviewQueue2, { user: ADMIN, query: {} } as never, makeRes() as never);
-
-    // A run that finds the source agreeing writes no changeset row at all, so
-    // the absence of a newer conflict proves nothing. last_seen_sync_log_id is
-    // what such a run does leave behind.
-    const [conflictSql] = callMatching("'conflict' AS kind");
-    expect(conflictSql).toContain('last_seen_sync_log_id');
-  });
-
-  it('waits for the later run to finish before reading anything into it', async () => {
-    await answerRoute(getReviewQueue2, { user: ADMIN, query: {} } as never, makeRes() as never);
-
-    // last_seen is stamped per item inside the loop; the changeset lands in one
-    // batch after it. Mid-run the newer value exists and the rows it would be
-    // read against do not, so every conflict would vanish for the whole run.
-    const [conflictSql] = callMatching("'conflict' AS kind");
-    expect(conflictSql).toContain('prev.completed_at IS NOT NULL');
-  });
-
   it('reads nothing into a run that closed without recording anything', async () => {
     await answerRoute(getReviewQueue2, { user: ADMIN, query: {} } as never, makeRes() as never);
 
@@ -656,13 +647,6 @@ describe('getReviewQueue', () => {
     // is entirely on record — resurfacing a conflict the source withdrew
     const [conflictSql] = callMatching("'conflict' AS kind");
     expect(conflictSql).not.toMatch(/prev\.status/);
-  });
-
-  it('ignores conflicts that only a preview proposed', async () => {
-    await answerRoute(getReviewQueue2, { user: ADMIN, query: {} } as never, makeRes() as never);
-
-    const [conflictSql] = callMatching("'conflict' AS kind");
-    expect(conflictSql).toContain("l.mode = 'live'");
   });
 
   /**

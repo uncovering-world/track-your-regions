@@ -167,7 +167,7 @@ describe('regionOutlinePaint — exploration mode', () => {
     const paint = regionOutlinePaint(7, exploring);
     expect(paint!['line-color']).toBe('#475569');
     expect(paint!['line-width']).toBe(1.5);
-    expect(paint!['line-opacity']).toBe(0.6);
+    expect(paint!['line-opacity']).toBeCloseTo(0.6, 3);
   });
 
   it('leaf: selected region outline is visible, siblings hidden', () => {
@@ -257,7 +257,7 @@ describe('contextOutlinePaint', () => {
 
 describe('islandFillPaint', () => {
   it('has a very low static fill opacity (0.06)', () => {
-    expect(islandFillPaint!['fill-opacity']).toBe(0.06);
+    expect(islandFillPaint!['fill-opacity']).toBeCloseTo(0.06, 4);
   });
 });
 

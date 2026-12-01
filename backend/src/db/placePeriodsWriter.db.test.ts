@@ -288,7 +288,7 @@ describe('standing derived per membership and per day (#1719, ADR-0217 decisions
     expect(await membershipStands(GOBEKLI)).toEqual(ownKind < ART_MUSEUMS ? [[ownKind, true], [ART_MUSEUMS, false]] : [[ART_MUSEUMS, false], [ownKind, true]]);
     // The place's own list is apart from the membership's: the run reads one, and a write of one leaves the other.
     await stood(GOBEKLI, [open(on(-9500, { span: 'millennium', circa: true }))]);
-    expect((await placePeriods(GOBEKLI)).length).toBe(2);
+    expect(await placePeriods(GOBEKLI)).toHaveLength(2);
     await stood(GOBEKLI, []);
     expect(await membershipStands(GOBEKLI)).toContainEqual([ART_MUSEUMS, false]);
     // Only a standing period or a closure holds for one kind.

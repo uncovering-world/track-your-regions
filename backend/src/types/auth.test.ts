@@ -43,6 +43,7 @@ describe('loginSchema', () => {
   it('accepts valid login payload', () => {
     const result = loginSchema.safeParse({
       email: 'user@example.com',
+      // eslint-disable-next-line sonarjs/no-hardcoded-passwords -- a schema fixture: the spec asks only that a non-empty password parses
       password: 'any-non-empty',
     });
     expect(result.success).toBe(true);

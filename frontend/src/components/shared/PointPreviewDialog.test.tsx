@@ -153,7 +153,7 @@ describe('PointPreviewDialog', () => {
     );
 
     // The article's row arrives; on the map its label stands beside the proposed pin.
-    expect((await screen.findAllByText('Wikipedia')).length).toBe(2);
+    expect(await screen.findAllByText('Wikipedia')).toHaveLength(2);
     // The stored pin, the proposed pin, the arrowhead and the article's label: no pin of its own.
     expect(screen.getAllByTestId('the-marker')).toHaveLength(4);
     expect(screen.getAllByText('the run proposes')).toHaveLength(2);
@@ -171,7 +171,7 @@ describe('PointPreviewDialog', () => {
     );
 
     const [[fromLon], [toLon]] = JSON.parse(screen.getByTestId('the-line').dataset.coordinates ?? '[]') as number[][];
-    expect(fromLon).toBe(179.99);
+    expect(fromLon).toBeCloseTo(179.99, 4);
     expect(toLon).toBeCloseTo(180.01, 6);
   });
 

@@ -270,7 +270,7 @@ describe('the curation gate exists in both schema homes', () => {
     const seeds = sourceSeeds;
     // Every seed must be captured, or a future one written without ON CONFLICT
     // would slip past the loop below without failing anything.
-    expect(seeds.length).toBe((schema.match(/INSERT INTO experience_sources/g) ?? []).length);
+    expect(seeds).toHaveLength((schema.match(/INSERT INTO experience_sources/g) ?? []).length);
     expect(seeds.length).toBeGreaterThan(0);
     for (const seed of seeds) {
       expect(seed).toContain('requires_curation');

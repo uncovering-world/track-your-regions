@@ -385,7 +385,7 @@ describe("useDiscoverExperiences — the kind's section (ADR-0217 decision 7, #2
     act(() => result.current.discover.noLonger.toggle(3));
 
     expect(result.current.discover.noLonger.shown.map(e => e.name)).toEqual(["Nelson's Pillar"]);
-    expect(mockFetchByRegion.mock.calls.length).toBe(calls);
+    expect(mockFetchByRegion).toHaveBeenCalledTimes(calls);
     expect(result.current.discover.experienceSet).toBe(set);
   });
 

@@ -300,7 +300,7 @@ Use additionalDivisions when a region maps to 2+ GADM divisions (e.g., Donbas â†
 
     // Parse JSON response â€” extract fenced code block if the model wrapped
     // the JSON in ```json ... ```. indexOf+slice (extractFencedJson) rather
-    // than a lazy regex, which sonarjs/slow-regex flags.
+    // than a lazy regex, which sonarjs/super-linear-regex flags.
     const jsonStr = extractFencedJson(content);
 
     const parsed = JSON.parse(jsonStr.trim()) as Array<{

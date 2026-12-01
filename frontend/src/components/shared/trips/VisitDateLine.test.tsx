@@ -146,7 +146,7 @@ describe('the line under the newest tick', () => {
     act(() => forgetTraveller());
     act(() => offerDate(PANTHEON.experienceId, [PANTHEON], new QueryClient(), origin));
     expect(dateLineAt()).toBeNull();
-    expect(sessionStorage.length).toBe(0);
+    expect(sessionStorage).toHaveLength(0);
 
     // A line still on screen when its traveller was forgotten: a choice on it stores and writes nothing.
     tickPantheon(new Date().toISOString());
@@ -155,7 +155,7 @@ describe('the line under the newest tick', () => {
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: String(thisYear - 1) })); });
     fireEvent.click(screen.getByRole('button', { name: "Don't ask in this session" }));
     expect(addTrips).not.toHaveBeenCalled();
-    expect(sessionStorage.length).toBe(0);
+    expect(sessionStorage).toHaveLength(0);
   });
 
   it('says only what was saved, and closes when nothing was', async () => {

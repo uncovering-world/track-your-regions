@@ -100,7 +100,7 @@ describe('fetchPicture', () => {
     const calls = stubFetch({ [FILE_PATH]: () => redirectTo(FILE_PATH) });
 
     expect(await fetchPicture(FILE_PATH, 'test')).toBeNull();
-    expect(calls.length).toBe(6);
+    expect(calls).toHaveLength(6);
   });
 
   it('returns a non-2xx final answer as it came, for the caller to read', async () => {

@@ -191,7 +191,7 @@ describe('detectSpatialAnomalies', () => {
     ];
 
     const result = detectSpatialAnomalies(assignments, edges);
-    expect(result.length).toBe(3);
+    expect(result).toHaveLength(3);
     // All should target Region A
     expect(result.every((a) => a.suggestedTargetRegionId === 100)).toBe(true);
     // Scores should be ascending

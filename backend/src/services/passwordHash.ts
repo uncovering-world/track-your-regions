@@ -22,8 +22,7 @@ const BCRYPT_MAX_BYTES = 72;
 /** The whole password as 44 base64 characters: within bcrypt's 72 bytes, and no NUL byte to stop it early. */
 function digest(password: string): string {
   // The key is a public label that keeps these digests apart from any other SHA-256 of the password,
-  // not a secret (ADR-0215 decision 2): both suppressions below say so to their linters.
-  // eslint-disable-next-line sonarjs/hardcoded-secret-signatures -- a public label, not a secret (ADR-0215)
+  // not a secret (ADR-0215 decision 2): the suppression below says so to its scanner.
   return crypto.createHmac('sha256', DIGEST_KEY).update(password, 'utf8').digest('base64'); // nosemgrep: javascript.lang.security.audit.hardcoded-hmac-key.hardcoded-hmac-key -- a public label, not a secret (ADR-0215)
 }
 

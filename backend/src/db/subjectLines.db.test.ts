@@ -50,8 +50,8 @@ const BIG_VISHNU = 9634;
 const INDIA_GATE = 9635;
 const GODIVA_STATUE = 9636;
 
-/** Run `test` in a transaction holding the fixture places, rolled back whatever it does. */
-async function inTransaction(test: (client: PoolClient, lock: (id: number) => Promise<LockedExperience>) => Promise<void>): Promise<void> {
+/** Run `body` in a transaction holding the fixture places, rolled back whatever it does. */
+async function inTransaction(body: (client: PoolClient, lock: (id: number) => Promise<LockedExperience>) => Promise<void>): Promise<void> {
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
@@ -68,7 +68,7 @@ async function inTransaction(test: (client: PoolClient, lock: (id: number) => Pr
         { id: GODIVA_STATUE, qid: 'Q9636001', name: 'Lady Godiva', lon: -1.5085, lat: 52.4081 },
       ]), MONUMENTS],
     );
-    await test(client, async (id) => {
+    await body(client, async (id) => {
       const locked = await lockExperience(client, id);
       if (!locked) throw new Error(`no place ${id}`);
       return locked.lock;
