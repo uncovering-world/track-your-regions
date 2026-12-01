@@ -183,9 +183,8 @@ export async function writePointContents(
           AND ${pointOfComponentSql('el')}
           -- A point whose item a curator chose (#1272) shows what that item
           -- gives its part, written when it was chosen: the run's contents are
-          -- read off the items its index resolves, which never include that
-          -- one, and would take the picture away as a reference that resolved
-          -- to nothing.
+          -- read off the item its index resolves the reference to, which need
+          -- not be that one.
           AND NOT ${pointItemClaimedSql('el')}
           AND (EXISTS (SELECT 1 FROM experience_location_placements mine
                          JOIN ${MEMBERSHIPS} m ON m.id = mine.membership_id

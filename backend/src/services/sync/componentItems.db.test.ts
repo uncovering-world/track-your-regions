@@ -8,8 +8,8 @@ import { recordComponentItems } from './locationWriter.js';
  * of its line (#1269, ADR-0156 decision 2), against PostgreSQL, on three
  * components of Prehistoric Pile Dwellings around the Alps (1363), each a part
  * of the site as the run leaves a site of several points: one resolves to its
- * item, one held an item no item carries any more and loses it, and one a
- * curator chose an item for keeps that.
+ * item, one holds an item the run's index resolves its reference to no item
+ * for and keeps it (#2708), and one a curator chose an item for keeps that.
  */
 
 const PILES = 9820;
@@ -72,17 +72,17 @@ afterAll(async () => {
 });
 
 describe("a component's Wikidata item", () => {
-  it('is recorded, cleared where no item carries the reference, and kept where a curator chose it', async () => {
+  it('is recorded, kept where the run resolved the reference to none, and kept where a curator chose it', async () => {
+    // 1363-070 resolved to no item this run, so the run passes nothing for it.
     const changed = await recordComponentItems(PILES, [
       { ref: '1363-061', item: 'Q2108010' },
-      { ref: '1363-070', item: null },
       { ref: '1363-099', item: 'Q2108011' },
     ], 1);
 
-    expect(changed).toBe(2);
+    expect(changed).toBe(1);
     expect(await items()).toEqual([
       { external_ref: '1363-061', wikidata_item: 'Q2108010' },
-      { external_ref: '1363-070', wikidata_item: null },
+      { external_ref: '1363-070', wikidata_item: 'Q31828921' },
       { external_ref: '1363-099', wikidata_item: 'Q99999999' },
     ]);
     expect(await recordComponentItems(PILES, [{ ref: '1363-061', item: 'Q2108010' }], 1)).toBe(0);
