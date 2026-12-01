@@ -42,8 +42,8 @@ import { subsetOnlyDoor } from '../subset/reader.js';
 import type { SparqlFn } from '../wikidataQueries.js';
 import { MAX_COMMEMORATED_SUBJECTS } from '@tyr/shared/commemorates';
 import {
-  categoryTitles, CONCERNING_CATEGORIES, fetchSubjectClaims, fetchSubjectKinds, MAX_DEDICATED_FIGURES, MEMORIALS_CATEGORY, readCommemorates,
-  readingOfPlace, STATUES_CATEGORY, withoutPlace, withRoles, type CommemorationWiki, type FiledSubjects, type PlaceReading, type ResolvedArticle,
+  categoryTitles, CONCERNING_CATEGORIES, fetchSubjectClaims, fetchSubjectKinds, MAX_DEDICATED_FIGURES, MEMORIALS_CATEGORY, provenanceOf,
+  readCommemorates, readingOfPlace, STATUES_CATEGORY, withoutPlace, withRoles, type CommemorationWiki, type FiledSubjects, type PlaceReading, type ResolvedArticle,
   type SubjectClaims, type SubjectKind,
 } from './commemorates.js';
 import { namedInPlace } from './placeNames.js';
@@ -80,6 +80,11 @@ const TREPTOW_MEMORIAL = 'Q48441';
 const WW2 = 'Q362';
 const BATTLE_OF_BERLIN = 'Q154182';
 const HIROSHIMA_PEACE_MEMORIAL = 'Q231140';
+// Statement ids in Wikidata's shape, each the item and a GUID: what a subject read from one keeps (#2650).
+const LINCOLN_STATEMENT = 'Q213559$0A1B2C3D-0000-4000-8000-000000000001';
+const BOMBING_STATEMENT = 'Q231140$0A1B2C3D-0000-4000-8000-000000000002';
+const GODIVA_STATEMENT = 'Q17540305$0A1B2C3D-0000-4000-8000-000000000003';
+const CHRIST_STATEMENT = 'Q79961$0A1B2C3D-0000-4000-8000-000000000004';
 const OUR_LADY_OF_THE_ROCKIES = 'Q7111031';
 const MARY = 'Q345';
 const FOREFATHERS = 'Q4343546';
@@ -376,19 +381,23 @@ describe('reading the places of a run', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(subsetSubjectClaims).mockResolvedValue(new Map([
-      [LINCOLN_MEMORIAL, claims({ commemorates: [LINCOLN], namedAfter: [LINCOLN], depicts: [LINCOLN] })],
+      [LINCOLN_MEMORIAL, claims({
+        commemorates: [LINCOLN], namedAfter: [LINCOLN], depicts: [LINCOLN], statements: { P547: { [LINCOLN]: LINCOLN_STATEMENT } },
+      })],
       [STATUE_OF_UNITY, claims({ mainSubjects: [PATEL], depicts: [PATEL] })],
       [HERMANNSDENKMAL, claims({ mainSubjects: [ARMINIUS] })],
       [ALEXANDER_COLUMN, claims({ namedAfter: [ALEXANDER_I] })],
       [NELSONS_COLUMN, claims({ depicts: [NELSON, LION, BATTLE, NILE, CAPE_ST_VINCENT, TRAFALGAR] })],
       [BRANDENBURG_GATE, claims({ namedAfter: [BRANDENBURG_AN_DER_HAVEL] })],
       [TREPTOW_MEMORIAL, claims({ commemorates: [WW2] })],
-      [HIROSHIMA_PEACE_MEMORIAL, claims({ significantEvents: [BOMBING_OF_HIROSHIMA] })],
+      [HIROSHIMA_PEACE_MEMORIAL, claims({
+        significantEvents: [BOMBING_OF_HIROSHIMA], statements: { P793: { [BOMBING_OF_HIROSHIMA]: BOMBING_STATEMENT } },
+      })],
       [REPUBLIC_MONUMENT, claims({ depicts: REPUBLIC_FOUNDERS })],
       [TREVI_FOUNTAIN, claims({ depicts: [TRITON, OCEANUS] })],
-      [CHRIST_THE_REDEEMER, claims({ mainSubjects: [JESUS] })],
+      [CHRIST_THE_REDEEMER, claims({ mainSubjects: [JESUS], statements: { P921: { [JESUS]: CHRIST_STATEMENT } } })],
       [ATATURK_BUST, claims({ depicts: [REPUBLIC_FOUNDERS[0]] })],
-      [GODIVA_STATUE, claims({ depicts: [GODIVA], roles: { [GODIVA]: 'equestrian' } })],
+      [GODIVA_STATUE, claims({ depicts: [GODIVA], roles: { [GODIVA]: 'equestrian' }, statements: { P180: { [GODIVA]: GODIVA_STATEMENT } } })],
     ]));
     vi.mocked(subsetSubjectKinds).mockImplementation(async (ids) => new Map(ids.flatMap((id) => (KINDS.has(id) ? [[id, KINDS.get(id)!] as const] : []))));
     vi.mocked(subsetEnglishArticles).mockImplementation(async (ids) => new Map(ids.flatMap((id) => (ARTICLES.has(id) ? [[id, ARTICLES.get(id)!] as const] : []))));
@@ -433,7 +442,8 @@ describe('reading the places of a run', () => {
     ], subsetOnlyDoor(), read);
     expect(read.leads).toHaveBeenCalledWith(['Soviet War Memorial (Treptower Park)']);
     expect(found.get(TREPTOW_MEMORIAL)?.commemorates).toEqual({
-      via: 'war-narrowed-by-lead', subjects: [{ item: BATTLE_OF_BERLIN, label: 'Battle of Berlin', articleUrl: article('Battle_of_Berlin') }],
+      via: 'war-narrowed-by-lead',
+      subjects: [{ item: BATTLE_OF_BERLIN, label: 'Battle of Berlin', articleUrl: article('Battle_of_Berlin'), readFrom: 'lead-reading' }],
     });
     expect(found.get(LINCOLN_MEMORIAL)?.commemorates?.via).toBe('commemorates');
   });
@@ -453,7 +463,10 @@ describe('reading the places of a run', () => {
       { qid: HIROSHIMA_PEACE_MEMORIAL, articleUrl: article('Hiroshima_Peace_Memorial'), label: 'Hiroshima Peace Memorial' },
     ], subsetOnlyDoor(), read);
     expect(found.get(HIROSHIMA_PEACE_MEMORIAL)?.commemorates).toEqual({
-      via: 'war-narrowed-by-event', subjects: [{ item: BOMBING_OF_HIROSHIMA, label: 'atomic bombing of Hiroshima', articleUrl: null }],
+      via: 'war-narrowed-by-event',
+      subjects: [{
+        item: BOMBING_OF_HIROSHIMA, label: 'atomic bombing of Hiroshima', articleUrl: null, readFrom: 'statement', statement: BOMBING_STATEMENT,
+      }],
     });
   });
 
@@ -470,7 +483,11 @@ describe('reading the places of a run', () => {
     ], subsetOnlyDoor(), read, { models, store });
     expect(found.get(SHAHEED_MINAR)?.commemorates).toMatchObject({ via: 'lead', subjects: [{ item: LANGUAGE_MOVEMENT, label: 'Bengali language movement' }] });
     expect(read.leads).toHaveBeenCalledWith(['Shaheed Minar, Dhaka'], true);
+    // Read from the lead by two models alike, so it names no statement (#2650).
+    expect(found.get(SHAHEED_MINAR)?.commemorates?.subjects[0]).toMatchObject({ readFrom: 'lead-reading' });
+    expect(found.get(SHAHEED_MINAR)?.commemorates?.subjects[0]).not.toHaveProperty('statement');
     expect(found.get(LINCOLN_MEMORIAL)?.commemorates?.via).toBe('commemorates');
+    expect(found.get(LINCOLN_MEMORIAL)?.commemorates?.subjects[0]).toMatchObject({ readFrom: 'statement', statement: LINCOLN_STATEMENT });
   });
 
   it('names the subject of a memorials category with a place after it (#2434)', async () => {
@@ -499,6 +516,8 @@ describe('reading the places of a run', () => {
       { qid: CHRIST_THE_REDEEMER, articleUrl: null, label: 'Christ the Redeemer' },
     ], subsetOnlyDoor(), wiki({}, {}));
     expect(found.get(CHRIST_THE_REDEEMER)?.religious).toBe(true);
+    // What it shows was read from its main-subject statement, which the subject row keeps (#2650).
+    expect(found.get(CHRIST_THE_REDEEMER)?.depicts?.subjects).toMatchObject([{ item: JESUS, readFrom: 'statement', statement: CHRIST_STATEMENT }]);
     expect(found.get(REPUBLIC_MONUMENT)?.depicts?.subjects).toHaveLength(REPUBLIC_FOUNDERS.length);
     expect(found.get(TREVI_FOUNTAIN)?.depicts?.subjects.map((s) => s.label)).toEqual(['Triton', 'Oceanus']);
     expect([found.get(REPUBLIC_MONUMENT)?.religious, found.get(TREVI_FOUNTAIN)?.religious]).toEqual([undefined, undefined]);
@@ -540,7 +559,8 @@ describe('reading the places of a run', () => {
     ], subsetOnlyDoor(), wiki({}, {}));
     // Lady Godiva is a person the statue shows, so the reading names her as its dedication, with her role.
     expect(found.get(GODIVA_STATUE)?.commemorates).toEqual({
-      via: 'depicts', subjects: [{ item: GODIVA, label: 'Lady Godiva', articleUrl: null, role: 'equestrian' }],
+      via: 'depicts',
+      subjects: [{ item: GODIVA, label: 'Lady Godiva', articleUrl: null, role: 'equestrian', readFrom: 'statement', statement: GODIVA_STATEMENT }],
     });
     expect(found.get(NELSONS_COLUMN)?.commemorates?.subjects[0]).not.toHaveProperty('role');
   });
@@ -562,14 +582,17 @@ describe('the live twins', () => {
     const sparql = vi.fn<SparqlFn>(async () => [
       { e: entity(NELSONS_COLUMN), depicts: entity(TRAFALGAR) },
       { e: entity(NELSONS_COLUMN), depicts: entity(NELSON) },
-      { e: entity(LINCOLN_MEMORIAL), commemorates: entity(LINCOLN) },
+      { e: entity(LINCOLN_MEMORIAL), commemorates: entity(LINCOLN), st: { value: 'http://www.wikidata.org/entity/statement/Q213559-0A1B2C3D-0000-4000-8000-000000000001' } },
+      { e: entity(LINCOLN_MEMORIAL), commemorates: entity(LINCOLN), st: { value: 'http://www.wikidata.org/entity/statement/Q213559-0A1B2C3D-0000-4000-8000-00000000000F' } },
       { e: entity(ALEXANDER_COLUMN), namesake: entity(ALEXANDER_I) },
       { e: entity(HERMANNSDENKMAL), subject: entity(ARMINIUS) },
       { e: entity(HIROSHIMA_PEACE_MEMORIAL), happened: entity(BOMBING_OF_HIROSHIMA) },
     ]);
     const answer = await fetchSubjectClaims(sparql, [NELSONS_COLUMN, LINCOLN_MEMORIAL, ALEXANDER_COLUMN, HERMANNSDENKMAL, HIROSHIMA_PEACE_MEMORIAL]);
     expect(answer.get(NELSONS_COLUMN)?.depicts).toEqual([NELSON, TRAFALGAR]);
+    // Two statements naming one item list it once, under the first, its id written as Wikidata's JSON writes it.
     expect(answer.get(LINCOLN_MEMORIAL)?.commemorates).toEqual([LINCOLN]);
+    expect(answer.get(LINCOLN_MEMORIAL)?.statements).toEqual({ P547: { [LINCOLN]: LINCOLN_STATEMENT } });
     expect(answer.get(ALEXANDER_COLUMN)?.namedAfter).toEqual([ALEXANDER_I]);
     expect(answer.get(HERMANNSDENKMAL)?.mainSubjects).toEqual([ARMINIUS]);
     expect(answer.get(HIROSHIMA_PEACE_MEMORIAL)?.significantEvents).toEqual([BOMBING_OF_HIROSHIMA]);
@@ -652,5 +675,29 @@ describe('a memorials subject with its place taken off (#2434)', () => {
     // A lowercase word after the last "in" names no place, and no earlier "in" is taken instead.
     expect(withoutPlace('Freedom in exile')).toBeNull();
     expect(withoutPlace('Women in Science in exile')).toBeNull();
+  });
+});
+
+describe('where each subject was read (#2650)', () => {
+  const statements = { P547: { [LINCOLN]: LINCOLN_STATEMENT }, P180: { [PATEL]: 'Q7604504$0A1B2C3D-0000-4000-8000-000000000003' } };
+
+  it("names the statement of the step that named the line, else the category, else another statement, else the lead", () => {
+    // The Lincoln Memorial's P547 statement names Abraham Lincoln.
+    expect(provenanceOf('commemorates', LINCOLN, statements)).toEqual({ readFrom: 'statement', statement: LINCOLN_STATEMENT });
+    // The Statue of Unity's line was named by its memorials category, though a P180 statement names Patel too.
+    expect(provenanceOf('memorials-category', PATEL, statements)).toEqual({ readFrom: 'category' });
+    // A step reading no statement, where another of the place's names the subject.
+    expect(provenanceOf('lead', LINCOLN, statements)).toEqual({ readFrom: 'statement', statement: LINCOLN_STATEMENT });
+    // Shaheed Minar in Dhaka: the Bengali language movement, read from the lead.
+    expect(provenanceOf('lead', LANGUAGE_MOVEMENT, undefined)).toEqual({ readFrom: 'lead-reading' });
+    expect(provenanceOf('war-narrowed-by-lead', BATTLE_OF_BERLIN, statements)).toEqual({ readFrom: 'lead-reading' });
+  });
+
+  it('reads a figure P180 adds to a Depicts line a category named from its statement, and the category\'s own figure from the category', () => {
+    // A Madonna and Child: its *Statues of the Virgin Mary* category names Mary, and its P180 statement the Child.
+    const depicted = { P180: { [JESUS]: 'Q9637001$0A1B2C3D-0000-4000-8000-000000000006' } };
+    expect(provenanceOf('statues-category', JESUS, depicted, 'depicts'))
+      .toEqual({ readFrom: 'statement', statement: 'Q9637001$0A1B2C3D-0000-4000-8000-000000000006' });
+    expect(provenanceOf('statues-category', MARY, depicted, 'depicts')).toEqual({ readFrom: 'category' });
   });
 });

@@ -51,7 +51,7 @@ import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import type { PlaceEnding } from '@tyr/shared/lifetime';
 import type { FilteredEntity } from '../syncContract.js';
 import { chunk, values, type SparqlFn } from '../wikidataQueries.js';
-import { extractQid, isQid, type SparqlBinding } from '../wikidataUtils.js';
+import { extractQid, isQid, statementIdOf, type SparqlBinding } from '../wikidataUtils.js';
 import { readsSubset } from '../subset/reader.js';
 import {
   APPLIES_TO_PART, CIRCA, DESTROYED_EVENTS, EVENT_DATE_QUALIFIERS, LIFETIME_PROPERTIES, REBUILT_EVENTS, statedTime, subsetStandingFacts,
@@ -320,13 +320,6 @@ function liveTime(value: SparqlBinding[string] | undefined, precision: SparqlBin
   const time = statedTime(value.value, precision?.value === undefined ? undefined : Number(precision.value));
   return time && { ...time, year: itemYearOf(time.year, time.precision) };
 }
-
-/**
- * A statement's id from the node the service names it by
- * (`…/entity/statement/Q214944-899b…`): the item and the rest joined by `$`,
- * as Wikidata's JSON writes it.
- */
-const statementIdOf = (node: string): string => node.replace(/^.*\/statement\//, '').replace(/^([Qq]\d+)-/, '$1$$');
 
 /** The lifetime property a row's statement was read under, or null. */
 const lifetimePropertyOf = (value: string | undefined): LifetimeProperty | null =>

@@ -55,8 +55,10 @@
 /**
  * The sources whose runs read whom a place commemorates and what it depicts:
  * Public art (3) and Monuments & memorials (6), read in one pass. A place
- * either holds may carry both lines, so its curation dialog corrects them, and
- * every other run keeps what the place holds (#2144, #2404, #2421).
+ * either holds may carry both lines, so its curation dialog corrects them.
+ * Every other run keeps what the place holds while one of these stands on it
+ * and admits it, and proposes taking the runs' lines off once none does
+ * (#2144, #2404, #2421, ADR-0190).
  */
 export const SUBJECT_LINE_SOURCE_IDS: readonly number[] = [3, 6];
 

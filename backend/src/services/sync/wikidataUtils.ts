@@ -113,6 +113,13 @@ export function extractQid(uri: string): string {
 }
 
 /**
+ * A statement's id from the node the service names it by
+ * (`…/entity/statement/Q214944-899b…`): the item and the rest joined by `$`,
+ * as Wikidata's JSON writes it.
+ */
+export const statementIdOf = (node: string): string => node.replace(/^.*\/statement\//, '').replace(/^([Qq]\d+)-/, '$1$$');
+
+/**
  * A QID, not a blank node (`.well-known/genid/…`) and not a literal.
  *
  * Beside `extractQid` because two collectors ask it of two different things. Of a

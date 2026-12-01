@@ -27,6 +27,7 @@ import { subsetClassTree } from './kit.js';
 import { CLASSICAL_MYTHOLOGY_CLASSES } from '../publicArt/classes.js';
 import { pool } from '../../../db/index.js';
 import type { SubjectClaims, SubjectKind } from '../places/commemorates.js';
+import { CLAIM_PROPERTIES, withStatement } from '../places/subjectStatements.js';
 import type { Span } from '../places/warNarrowing.js';
 import type { CompactStatement } from '../../dumps/wikidata/compactEntity.js';
 
@@ -79,20 +80,29 @@ function roleItemsOf(statements: CompactStatement[] | undefined): Map<string, st
 /**
  * The best-rank items each place names as whom it commemorates, its main
  * subject, its namesake, what it depicts and its significant events, and the
- * role each depicted item is shown in where its statement names one.
+ * role each depicted item is shown in where its statement names one, each item
+ * with the id of the statement that names it.
  */
 export async function subsetSubjectClaims(ids: string[]): Promise<Map<string, SubjectClaims>> {
   const out = new Map<string, SubjectClaims>();
   const roleItems = new Map<string, Map<string, string[]>>();
   for (const [id, { entity }] of await entitiesOf(ids)) {
     const { claims } = entity;
-    out.set(id, {
+    const read: SubjectClaims = {
       commemorates: itemsOf(bestStatements(claims.P547)),
       mainSubjects: itemsOf(bestStatements(claims.P921)),
       namedAfter: itemsOf(bestStatements(claims.P138)),
       depicts: itemsOf(bestStatements(claims.P180)),
       significantEvents: itemsOf(bestStatements(claims.P793)),
-    });
+    };
+    // The statement each item was read from, which its subject's row keeps (#2650).
+    for (const property of Object.values(CLAIM_PROPERTIES)) {
+      for (const statement of bestStatements(claims[property])) {
+        const item = itemOf(statement.value);
+        if (item) withStatement(read, property, item, statement.id);
+      }
+    }
+    out.set(id, read);
     const roles = roleItemsOf(claims.P180);
     if (roles.size) roleItems.set(id, roles);
   }

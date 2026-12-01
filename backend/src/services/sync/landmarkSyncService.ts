@@ -35,6 +35,7 @@ import { mergeSurroundings, surroundingsReader, type SurroundingsKind, type Surr
 import { refuseNeverBuilt, structureEnd, workEnd, type EndRule } from './places/gone.js';
 import { commemorationWiki, readCommemorates } from './places/commemorates.js';
 import { leadDedicationReader } from './places/leadDedication.js';
+import type { SubjectReading } from './subjectWrites.js';
 import { worldHistory, type WorldHistory } from './places/worldMemory.js';
 import { readStreetArt } from './publicArt/streetArtPlaces.js';
 import { streetArtContents, type PlaceContents } from './publicArt/streetArtWorks.js';
@@ -285,16 +286,15 @@ function countriesOf(landmark: WikidataLandmark, casts: readonly LandmarkCast[] 
 
 /**
  * Whom or what the place commemorates, and the people and figures the work
- * depicts, each the place's own and shown on its card (#2144, #2404, #2436). Each is
- * absent where the reading names nobody, which on Public art's and Monuments &
- * memorials' runs proposes removing a value the place held; every other run
- * keeps it (`WRITTEN_BY_SOURCES`).
+ * depicts, each the place's own and shown on its card (#2144, #2404, #2436), as
+ * Public art's and Monuments & memorials' runs read them for every place they
+ * admit: a line no step names anyone on is null, which takes off a line the
+ * runs wrote (`subjectWrites.ts`). Every other run reads none, and leaves the
+ * lines alone while a reading source stands behind them (ADR-0190).
  */
-function readingFields(landmark: WikidataLandmark): Pick<WikidataLandmark, 'commemorates' | 'depicts'> {
-  return {
-    ...(landmark.commemorates ? { commemorates: landmark.commemorates } : {}),
-    ...(landmark.depicts ? { depicts: landmark.depicts } : {}),
-  };
+function subjectsOf(sourceId: number, landmark: WikidataLandmark): SubjectReading | undefined {
+  if (!SUBJECT_LINE_SOURCE_IDS.includes(sourceId)) return undefined;
+  return { commemorates: landmark.commemorates ?? null, depicts: landmark.depicts ?? null };
 }
 
 /**
@@ -323,7 +323,6 @@ async function upsertLandmarkExperience(
     // key from the stored rows.
     wikipediaUrl: landmark.articleUrl || null,
     website: landmark.website || null,
-    ...readingFields(landmark),
     // `creator` is who made the sculpture; this is who photographed it. Two
     // different people, and only one of them has ever been named on the card.
     //
@@ -381,6 +380,7 @@ async function upsertLandmarkExperience(
     imageUrl,
     itemPictures: landmark.itemPictures,
     metadata,
+    subjects: subjectsOf(sourceId, landmark),
   }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes });
 
   let contents: ContentsByKind | undefined;
@@ -484,8 +484,7 @@ async function fetchLandmarkItems(
   await classifier.retype?.(items, sparql);
   // Whom or what each admitted place commemorates, and the people and figures
   // it depicts, once the kinds have decided (#2144, #2404, #2436): Public
-  // art's and Monuments & memorials' alone, whose writers `WRITTEN_BY_SOURCES`
-  // names. Every other kind keeps what the place holds.
+  // art's and Monuments & memorials' alone. Every other kind leaves the lines.
   if (SUBJECT_LINE_SOURCE_IDS.includes(sourceId)) await readWhatEachCommemorates(items, sourceId, sparql, progress);
   // What the admitted places hold, read before the first is written, so the
   // coverage floor is measured over the whole run (ADR-0044).
