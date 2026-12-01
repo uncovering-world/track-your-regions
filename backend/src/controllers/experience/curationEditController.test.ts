@@ -581,37 +581,70 @@ describe('editExperience and whom a place commemorates (#2144)', () => {
   const WAR = { item: 'Q361', label: 'World War I', articleUrl: 'https://en.wikipedia.org/wiki/World_War_I' };
   const STRAY = { item: 'Q15756', label: 'Dmitry Pozharsky', articleUrl: null };
 
-  /** The metadata patch the UPDATE merges, parsed. */
-  function patch(): Record<string, unknown> {
-    const [sql, params] = update();
-    const at = sql.indexOf("metadata = COALESCE(metadata, '{}'::jsonb) || $");
-    expect(at).toBeGreaterThan(-1);
-    const index = parseInt(sql.slice(at + "metadata = COALESCE(metadata, '{}'::jsonb) || $".length), 10);
-    return JSON.parse(String(params[index - 1])) as Record<string, unknown>;
+  /**
+   * The place's lines as the locked read answers them, and the one-line index
+   * refusing a subject insert where `refuses` names the item it finds doubled.
+   */
+  function holding(lines: Array<{ line: string; via: string; subjects: Array<Record<string, unknown>> }>, refuses?: string) {
+    const locked = mockClientQuery.getMockImplementation()!;
+    mockClientQuery.mockImplementation(async (sql: string, params?: unknown[]) => {
+      if (typeof sql === 'string' && sql.includes('FROM experience_subject_lines l')) {
+        return { rows: lines.map(({ line, via, subjects }) => ({ experience_id: EXPERIENCE_ID, line, via, subjects: subjects.map((s) => ({
+          item: s.item, label: s.label, article_url: s.articleUrl ?? null, role: null, source_id: 6, read_from: 'statement', statement: 'Q1$1',
+        })) })) };
+      }
+      if (refuses && typeof sql === 'string' && sql.includes('INSERT INTO experience_subjects ')) {
+        throw Object.assign(new Error('duplicate key'), {
+          code: '23505', constraint: 'experience_subjects_one_line', detail: `Key (experience_id, item)=(${EXPERIENCE_ID}, ${refuses}) already exists.`,
+        });
+      }
+      return locked(sql, params);
+    });
   }
 
-  it("stores the curator's list as theirs and claims it, so the next run keeps it", async () => {
+  /** The lines the edit wrote: each line's step, and its subjects as their rows. */
+  function linesWritten(): Record<string, { via: string; subjects: Array<Record<string, unknown>> }> {
+    const call = (fragment: string) => mockClientQuery.mock.calls.find(([sql]) => typeof sql === 'string' && sql.includes(fragment)) as
+      [string, unknown[]] | undefined;
+    const lines = JSON.parse(String(call('INSERT INTO experience_subject_lines')?.[1][1] ?? '[]')) as Array<{ line: string; via: string }>;
+    const subjects = JSON.parse(String(call('INSERT INTO experience_subjects ')?.[1][1] ?? '[]')) as Array<Record<string, unknown>>;
+    return Object.fromEntries(lines.map(({ line, via }) => [line, {
+      via, subjects: subjects.filter((s) => s.line === line).map(({ item, label, role, source_id, read_from }) => ({ item, label, role, source_id, read_from })),
+    }]));
+  }
+
+  const row = (subject: { item: string; label: string }, role: string | null = null) =>
+    ({ item: subject.item, label: subject.label, role, source_id: 11, read_from: 'curator' });
+
+  it("writes the curator's list as theirs and claims it, so the next run keeps it", async () => {
     const before = { via: 'commemorates', subjects: [WAR, STRAY] };
-    queueQueries({ lockedCurated: ['metadata.website'], lockedRow: { metadata: { commemorates: before } } });
+    queueQueries({ lockedCurated: ['metadata.website'] });
+    holding([{ line: 'commemorates', ...before }]);
 
     const { res, done } = editWith({ commemorates: [WAR] });
     await done;
 
     expect(res.status).not.toHaveBeenCalledWith(400);
-    expect(patch()).toEqual({ commemorates: { via: 'curator', subjects: [WAR] } });
-    expect(updatedClaims()).toEqual(['metadata.website', 'metadata.commemorates']);
-    expect(audited()['metadata.commemorates']).toEqual({ old: before, new: { via: 'curator', subjects: [WAR] } });
+    expect(linesWritten()).toEqual({ commemorates: { via: 'curator', subjects: [row(WAR)] } });
+    expect(updatedClaims()).toEqual(['metadata.website', 'subjects.commemorates']);
+    expect(audited()['subjects.commemorates']).toEqual({
+      old: { via: 'commemorates', subjects: [WAR, STRAY].map((s) => ({ ...s, readFrom: 'statement', statement: 'Q1$1' })) },
+      new: { via: 'curator', subjects: [WAR] },
+    });
+    // The metadata carries no line (ADR-0225 decision 7).
+    expect(update()[0]).not.toContain('metadata =');
   });
 
-  it('stores a list emptied of everyone as an empty list, claimed, rather than as no value', async () => {
-    // A claim protects only a key the row carries (`claimedMetadataKeys`), so
-    // "nobody" has to be a value for a run to keep it.
+  it('writes a list emptied of everyone as the line with no subjects, claimed', async () => {
+    // India Gate: the curator's word that it commemorates nobody the runs name.
     queueQueries({ lockedCurated: [] });
 
     await editWith({ commemorates: [] }).done;
 
-    expect(patch()).toEqual({ commemorates: { via: 'curator', subjects: [] } });
-    expect(updatedClaims()).toContain('metadata.commemorates');
+    const lines = mockClientQuery.mock.calls.find(([sql]) => String(sql).includes('INSERT INTO experience_subject_lines'));
+    expect(JSON.parse(String(lines?.[1][1]))).toEqual([{ line: 'commemorates', via: 'curator' }]);
+    expect(mockClientQuery.mock.calls.some(([sql]) => String(sql).includes('INSERT INTO experience_subjects '))).toBe(false);
+    expect(updatedClaims()).toContain('subjects.commemorates');
   });
 
   it('refuses a subject whose article is not an English Wikipedia page, and writes nothing', async () => {
@@ -626,47 +659,56 @@ describe('editExperience and whom a place commemorates (#2144)', () => {
   const GARUDA = { item: 'Q188676', label: 'Garuda', articleUrl: 'https://en.wikipedia.org/wiki/Garuda' };
   const VISHNU = { item: 'Q11380', label: 'Vishnu', articleUrl: 'https://en.wikipedia.org/wiki/Vishnu' };
 
-  it("stores the curator's list of what a work depicts as theirs and claims it (#2421)", async () => {
-    const before = { via: 'main-subject', subjects: [GARUDA] };
-    queueQueries({ lockedCurated: [], lockedRow: { metadata: { depicts: before } } });
+  it("writes the curator's list of what a work depicts as theirs and claims it (#2421)", async () => {
+    queueQueries({ lockedCurated: [] });
+    holding([{ line: 'depicts', via: 'main-subject', subjects: [GARUDA] }]);
 
     await editWith({ depicts: [VISHNU, GARUDA] }).done;
 
-    expect(patch()).toEqual({ depicts: { via: 'curator', subjects: [VISHNU, GARUDA] } });
-    expect(updatedClaims()).toEqual(['metadata.depicts']);
-    expect(audited()['metadata.depicts']).toEqual({ old: before, new: { via: 'curator', subjects: [VISHNU, GARUDA] } });
+    expect(linesWritten()).toEqual({ depicts: { via: 'curator', subjects: [row(VISHNU), row(GARUDA)] } });
+    expect(updatedClaims()).toEqual(['subjects.depicts']);
+    expect(audited()['subjects.depicts'].new).toEqual({ via: 'curator', subjects: [VISHNU, GARUDA] });
   });
 
-  it('stores the form each figure is shown in with it, and an emptied role as none (#2485)', async () => {
+  it('writes the form each figure is shown in with it, and an emptied role as none (#2485)', async () => {
     // The Lady Godiva equestrian statue (Q17540305) depicts Lady Godiva (Q106077) as an equestrian.
     const GODIVA = { item: 'Q106077', label: 'Lady Godiva', articleUrl: null };
-    queueQueries({ lockedCurated: [], lockedRow: { metadata: { depicts: { via: 'depicts', subjects: [GODIVA] } } } });
+    queueQueries({ lockedCurated: [] });
 
     await editWith({ depicts: [{ ...GODIVA, role: 'as equestrian' }, { ...GARUDA, role: ' ' }] }).done;
 
-    expect(patch()).toEqual({ depicts: { via: 'curator', subjects: [{ ...GODIVA, role: 'equestrian' }, GARUDA] } });
-    expect(updatedClaims()).toEqual(['metadata.depicts']);
+    expect(linesWritten()).toEqual({ depicts: { via: 'curator', subjects: [row(GODIVA, 'equestrian'), row(GARUDA)] } });
+    expect(updatedClaims()).toEqual(['subjects.depicts']);
   });
 
   it('moves a subject from one line to the other in one edit, both lines claimed (#2421)', async () => {
     // A holy figure the reading put under Commemorates, listed under Depicts instead.
-    queueQueries({ lockedCurated: [], lockedRow: { metadata: { commemorates: { via: 'statues-category', subjects: [GARUDA] } } } });
+    queueQueries({ lockedCurated: [] });
+    holding([{ line: 'commemorates', via: 'statues-category', subjects: [GARUDA] }]);
 
     await editWith({ commemorates: [], depicts: [GARUDA] }).done;
 
-    expect(patch()).toEqual({
+    // Both lines are taken off before either is written, so Garuda never stands on two.
+    const taken = mockClientQuery.mock.calls.find(([sql]) => String(sql).includes('DELETE FROM experience_subject_lines'));
+    expect(taken?.[1]).toEqual([EXPERIENCE_ID, ['commemorates', 'depicts']]);
+    expect(linesWritten()).toEqual({
       commemorates: { via: 'curator', subjects: [] },
-      depicts: { via: 'curator', subjects: [GARUDA] },
+      depicts: { via: 'curator', subjects: [row(GARUDA)] },
     });
-    expect(updatedClaims()).toEqual(['metadata.commemorates', 'metadata.depicts']);
+    expect(updatedClaims()).toEqual(['subjects.commemorates', 'subjects.depicts']);
   });
 
-  it('refuses a list of figures sent alone that names whom the place already commemorates, and writes nothing (#2421)', async () => {
-    queueQueries({ lockedCurated: [], lockedRow: { metadata: { commemorates: { via: 'statues-category', subjects: [GARUDA] } } } });
+  it('refuses, naming the subject, a list of figures that names whom the place already commemorates, and writes nothing (#2421)', async () => {
+    queueQueries({ lockedCurated: [] });
+    holding([{ line: 'commemorates', via: 'statues-category', subjects: [GARUDA] }], GARUDA.item);
 
     const { res, done } = editWith({ depicts: [VISHNU, GARUDA] });
     await done;
     expect(res.status).toHaveBeenCalledWith(400);
+    expect(JSON.stringify(res.json.mock.calls)).toContain(
+      'Garuda would be listed under both Commemorates and Depicts. Nothing was saved: list it under one of them.',
+    );
     expect(mockClientQuery.mock.calls.some(([sql]) => String(sql).includes('UPDATE experiences'))).toBe(false);
+    expect(mockClientQuery.mock.calls.some(([sql]) => String(sql) === 'ROLLBACK')).toBe(true);
   });
 });

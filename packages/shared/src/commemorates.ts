@@ -250,22 +250,6 @@ export function depictsOf(value: unknown): Depicts | null {
   return subjects.length || via === CURATOR_COMMEMORATION ? { via, subjects } : null;
 }
 
-/** The items a stored value names, none for anything not in this shape. */
-export function subjectItems(value: unknown): string[] {
-  return commemoratesOf(value)?.subjects.map(subject => subject.item) ?? [];
-}
-
-/**
- * The items both of a place's lines name, whom it commemorates and what it
- * depicts, each read as stored: none where a subject stands on one line. A
- * curator's edit and the publication of a held line keep it so (#2421), and so
- * does a run beside a curator's claimed line (#2436).
- */
-export function onBothLines(commemorates: unknown, depicts: unknown): string[] {
-  const depicted = new Set(depictsOf(depicts)?.subjects.map(subject => subject.item) ?? []);
-  return subjectItems(commemorates).filter(item => depicted.has(item));
-}
-
 /** Each subject a stored value names, as its item and its role: what `sameSubjects` compares. */
 function subjectKeys(value: unknown): Set<string> {
   return new Set(commemoratesOf(value)?.subjects.map(subject => `${subject.item} ${subject.role ?? ''}`) ?? []);

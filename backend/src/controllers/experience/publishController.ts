@@ -57,6 +57,7 @@ import {
   clearAnsweredHeldPointers, publishMembership, publishTypeOnMembership,
 } from './membershipWriter.js';
 import { publishHeritage } from '../../services/sync/heritageWrites.js';
+import { publishSubjects, type ReconciledLine } from '../../services/sync/subjectWrites.js';
 import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
 
 /**
@@ -549,7 +550,7 @@ export async function publishUnderLock(
       // named (#1264), or the one `membershipToAnswerSql` picks where it named
       // none.
       `SELECT e.curated_fields, e.metadata, e.name_local, e.image_url, ${shownByPartsSql('e')} AS shown_by_parts,
-              m.id AS membership_id, m.kind_id, m.first_seen_sync_log_id,
+              m.id AS membership_id, m.source_id AS membership_source_id, m.kind_id, m.first_seen_sync_log_id,
               m.curation_state, m.admission,
               m.pending_change_sync_log_id, ${membershipClaimsSql('m')} AS membership_claims
          FROM experiences e
@@ -586,6 +587,7 @@ export async function publishUnderLock(
       ...((before.curated_fields as string[] | null) ?? []), ...((before.membership_claims as string[] | null) ?? []),
     ];
     let applied: string[] = [];
+    let reconciled: ReconciledLine[] | undefined;
     let claimedFieldsSkipped: string[] = [];
     let heldFrom: number | null = null;
     let appliedParts: AppliedPart[] = [];
@@ -647,6 +649,8 @@ export async function publishUnderLock(
       await updateExperienceColumns(client, locked.lock, write.assignments, write.params.slice(1));
       await publishTypeOnMembership(client, locked.lock, membershipId, write.membershipType);
       await publishHeritage(client, locked.lock, membershipId, write.heritage);
+      // The other line a published line moved a subject off is written too, and named on the trail apart (#2476).
+      reconciled = await publishSubjects(client, locked.lock, before.membership_source_id as number, write.subjects);
       await publishMembership(client, locked.lock, membershipId, publicationAssignments(before, heldLeftOpen));
 
       // The parts, after the object and in the same transaction: a held
@@ -684,6 +688,8 @@ export async function publishUnderLock(
       details: {
         scope: scopeOf({ contentsOnly, fieldsOnly }),
         fields: applied,
+        // The other subject line a published line moved a subject off, as written; its own change stays open.
+        reconciled,
         claimedFieldsSkipped,
         // The parts written to, each with what it applied and what it left
         // claimed, and the ones the proposal named that no row answered to: the

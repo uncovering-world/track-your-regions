@@ -352,6 +352,52 @@ describe('acceptSourceValue', () => {
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ applied: ['metadata.wikipediaUrl'] }));
   });
 
+  it('takes a figure an accepted Depicts lists off a dedication the same proposal still holds for a curator (#2476, #2650)', async () => {
+    // Republic Monument: Monuments & memorials' line names Atatürk and İnönü as
+    // commemorated; a curator claimed an empty Depicts. The run holds a new
+    // dedication, Atatürk alone, and proposes Depicts: İnönü against the claim.
+    mockedQuery.mockResolvedValueOnce({ rows: [{ id: 5, source_id: 6 }] });
+    const ataturk = { item: 'Q5152', label: 'Mustafa Kemal Atatürk', articleUrl: null, readFrom: 'category' };
+    const inonu = { item: 'Q183297', label: 'İsmet İnönü', articleUrl: null, readFrom: 'statement', statement: 'Q1143790$0A1B2C3D-0000-4000-8000-000000000005' };
+    const PROPOSAL = [{ sync_log_id: 9, source_id: 6, changed_fields: [
+      { field: 'subjects.commemorates', new: { via: 'memorials-category', subjects: [ataturk] }, held: true },
+      { field: 'subjects.depicts', new: { via: 'depicts', subjects: [inonu] }, curatedConflict: true },
+    ] }];
+    const stored = (item: string, label: string) => ({
+      item, label, article_url: null, role: null, source_id: 6, read_from: 'category', statement: null,
+    });
+    const { client, queries } = makeClient(['subjects.depicts'], PROPOSAL);
+    const fallback = client.query.getMockImplementation()!;
+    client.query.mockImplementation(async (sql: string, params?: unknown[]) => (sql.includes('FROM experience_subject_lines l')
+      ? { rows: [{ experience_id: 5, line: 'commemorates', via: 'depicts', subjects: [stored('Q5152', 'Mustafa Kemal Atatürk'), stored('Q183297', 'İsmet İnönü')] }] }
+      : fallback(sql, params)));
+    mockedConnect.mockResolvedValue(client);
+    const res = makeRes();
+
+    await answerRoute(postAcceptSource,
+      { user: ADMIN, params: { id: '5' }, body: { fields: ['subjects.depicts'], expectedSyncLogId: 9 } } as never,
+      res as never,
+    );
+
+    // Depicts lands whole, and the dedication gives İnönü up now, as its held change does.
+    const written = queries.find(q => q.sql.includes('INSERT INTO experience_subjects '));
+    expect(JSON.parse(String(written?.params[1])).map((row: { line: string; label: string }) => [row.line, row.label])).toEqual([
+      ['commemorates', 'Mustafa Kemal Atatürk'], ['depicts', 'İsmet İnönü'],
+    ]);
+    // The trail names Depicts as accepted, and the dedication apart, as it now stands: its own
+    // held change is still asked, so the curator is told only Depicts was applied.
+    const logged = queries.find(q => q.sql.includes('experience_curation_log'));
+    type Line = { subjects: Array<{ label: string }> };
+    const details = JSON.parse(String(logged?.params.find(p => String(p).includes('"fields"')))) as {
+      fields: Array<{ field: string; applied: Line }>; reconciled: Array<{ field: string; written: Line }>;
+    };
+    expect(details.fields.map(f => [f.field, f.applied.subjects.map(s => s.label)])).toEqual([['subjects.depicts', ['İsmet İnönü']]]);
+    expect(details.reconciled.map(f => [f.field, f.written.subjects.map(s => s.label)])).toEqual([
+      ['subjects.commemorates', ['Mustafa Kemal Atatürk']],
+    ]);
+    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ applied: ['subjects.depicts'] }));
+  });
+
   it('releases the coordinate on the object and on its pin together', async () => {
     mockedQuery.mockResolvedValueOnce({ rows: [{ id: 5, source_id: 1 }] });
     const PROPOSAL = [{

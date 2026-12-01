@@ -371,7 +371,7 @@ export const editExperienceBodySchema = z.object({
 }).refine(
   body => !body.commemorates || !body.depicts
     || !body.commemorates.some(subject => body.depicts?.some(shown => shown.item === subject.item)),
-  { message: 'A subject stands on one line: whom the place commemorates, or what it depicts', path: ['depicts'] },
+  { message: 'A subject is listed under both Commemorates and Depicts. List it under one of them.', path: ['depicts'] },
 );
 
 export const createManualExperienceBodySchema = z.object({

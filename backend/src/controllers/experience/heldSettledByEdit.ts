@@ -38,7 +38,7 @@
  */
 import type { PoolClient } from 'pg';
 import { isEmptyValue, jsonEquals } from '@tyr/shared/equality';
-import { sameSubjects } from '@tyr/shared/commemorates';
+import { sameSubjects, subjectLineOf } from '@tyr/shared/commemorates';
 import { HELD_CREDIT_FIELD, pictureCreditPartner } from '@tyr/shared/pictures';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import { MEMBERSHIPS } from '../../db/membership.js';
@@ -62,7 +62,7 @@ export interface HeldSettled {
  * is refused, so it is not offered again over the curator's line (#2485).
  */
 export function sameAsProposed(field: string, proposed: unknown, stored: unknown): boolean {
-  if (field === 'metadata.commemorates' || field === 'metadata.depicts') return sameSubjects(proposed, stored);
+  if (subjectLineOf(field) !== null) return sameSubjects(proposed, stored);
   if (isEmptyValue(proposed) && isEmptyValue(stored)) return true;
   return jsonEquals(tidyNameValue(field, proposed), tidyNameValue(field, stored));
 }

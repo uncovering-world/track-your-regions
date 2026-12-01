@@ -18,7 +18,7 @@ import { resolveExperienceScope } from './experienceScope.js';
 import { mayAnswerHeritage, openAnswerRefusal } from './heritageScope.js';
 import { claimKeyFor, METADATA_CLAIM_PREFIX } from '../../services/sync/changeSet.js';
 import { tidyLabel } from '@tyr/shared/labels';
-import { tidyNameValue } from './heldDecisions.js';
+import { answeredHeldRows, heldRowKey, tidyNameValue } from './heldDecisions.js';
 import { acceptedWrites, type PictureCredit } from './acceptedWrites.js';
 import { creditForOneImage } from '../../services/sync/imageCredit.js';
 import { userAgent } from '../../config/userAgent.js';
@@ -31,6 +31,10 @@ import { shownByPartsSql } from '../../db/readerPredicates.js';
 import { logCurationAct, membershipRead } from '../../db/curationLogWriter.js';
 import { acceptTypeOnSourceMembership, membershipClaimsBy, setRecordClaims } from './membershipWriter.js';
 import { acceptHeritage, isHeritageField } from '../../services/sync/heritageWrites.js';
+import {
+  isSubjectLineField, otherLinesWritten, proposedLines, writeTakenLines, type ProposedLines,
+} from '../../services/sync/subjectWrites.js';
+import { subjectLineOf } from '@tyr/shared/commemorates';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import { lockExperience, updateExperienceColumns } from '../../db/experienceWriter.js';
 import { releaseAnchorPointClaim, movePointTo } from './experienceLocationWriter.js';
@@ -204,6 +208,23 @@ function creditWithPicture(
 }
 
 /**
+ * The subject lines the same proposal still holds open for a curator, as it
+ * proposes them (#2476): a line accepted here is reconciled against them, as a
+ * publish is, so a subject the held line moves is not dropped from the line
+ * the curator took. A line a curator claimed, or one already answered, is not
+ * among them.
+ */
+async function heldOpenLines(
+  client: PoolClient, experienceId: number, syncLogId: number,
+  fields: ReadonlyArray<{ field: string; new: unknown; held?: boolean }>, claimed: readonly string[],
+): Promise<ProposedLines> {
+  const held = fields.filter(f => f.held === true && isSubjectLineField(f.field) && !claimed.includes(claimKeyFor(f.field)));
+  if (held.length === 0) return {};
+  const answered = await answeredHeldRows(client, experienceId, syncLogId);
+  return proposedLines(held.filter(f => !answered.has(heldRowKey({ kind: null, ref: null, name: null, field: f.field }))));
+}
+
+/**
  * The trail's entry per field: the value written, or `appliesAtNextSync` on a
  * kind's own fact, the one entry an answer releases without writing
  * (`acceptedWrites`).
@@ -320,8 +341,8 @@ async function applyProposedFields(
     const proposingSource = proposal.rows[0].source_id as number;
     const claimed = [...placeClaims, ...await membershipClaimsBy(client, locked.lock, proposingSource)];
 
-    const proposed = (proposal.rows[0].changed_fields as Array<{ field: string; new: unknown; curatedConflict?: boolean }>)
-      .filter(f => f.curatedConflict && (fields === 'all' || fields.includes(f.field)));
+    const changedFields = proposal.rows[0].changed_fields as Array<{ field: string; new: unknown; curatedConflict?: boolean; held?: boolean }>;
+    const proposed = changedFields.filter(f => f.curatedConflict && (fields === 'all' || fields.includes(f.field)));
     if (proposed.length === 0) {
       return await refuse('The requested fields carry no source proposal');
     }
@@ -334,9 +355,11 @@ async function applyProposedFields(
     if (refused) return await refuse(refused.error, undefined, refused.status);
 
     // The type is written on the membership, its claim released there, and so
-    // are World Heritage facts; every other field is the place's.
+    // are World Heritage facts; a subject line is rows of its own (#2650);
+    // every other field is the place's columns.
     const typeAccepted = open.find(p => p.field === 'type');
-    const placeOpen = open.filter(p => !isHeritageField(p.field));
+    const placeOpen = open.filter(p => !isHeritageField(p.field) && !isSubjectLineField(p.field));
+    const linesTaken = proposedLines(open);
     let remaining = placeClaims.filter(k => !open.some(p => claimKeyFor(p.field) === k));
 
     // **A picture's credit goes with the picture.**
@@ -418,7 +441,8 @@ async function applyProposedFields(
     if (writes.unwritable.length > 0) {
       return await refuse(`The source's ${writes.unwritable.join(', ')} cannot be stored here: keep the current value`);
     }
-    if (placeOpen.length > 0) {
+    // The claims released go with the columns, a subject line's among them.
+    if (placeOpen.length > 0 || Object.keys(linesTaken).length > 0) {
       await updateExperienceColumns(client, locked.lock, [
         ...writes.assignments,
         `curated_fields = $${values.length + 2}::jsonb`,
@@ -426,7 +450,13 @@ async function applyProposedFields(
     }
     await acceptTypeOnSourceMembership(client, locked.lock, proposingSource, typeAccepted);
     const heritageWritten = await acceptHeritageFields(client, locked.lock, proposal.rows[0].membership_id as number | null, open);
-    const written = [...writes.written, ...heritageWritten];
+    // The run's lines as it would have written them, beside the line the curator keeps.
+    const lineWrites = await writeTakenLines(client, locked.lock, proposingSource, linesTaken, await heldOpenLines(
+      client, experienceId, proposal.rows[0].sync_log_id as number, changedFields, remaining,
+    ));
+    // The other line, where the write moved a subject off it, is written too; the trail names it apart (#2476).
+    const reconciled = otherLinesWritten(lineWrites, linesTaken);
+    const written = [...writes.written, ...heritageWritten, ...open.filter(p => isSubjectLineField(p.field)).map(p => p.field)];
     const movesPlace = writes.written.includes('location');
 
     // **And each released pin goes onto the source's coordinate for it, here.**
@@ -501,7 +531,13 @@ async function applyProposedFields(
       experienceId, curatorId: userId, action: 'accepted_source', regionId: logRegionId,
       membership: membershipRead(proposal.rows[0]), batchId,
       details: {
-        fields: loggedFields(open, written),
+        // A subject line as it was written, reconciled against the other line (`takenLineWrites`).
+        fields: loggedFields(open.map(p => {
+          const line = subjectLineOf(p.field);
+          return line ? { ...p, new: lineWrites[line]?.value ?? null } : p;
+        }), written),
+        // The other subject line, as written; its own held change stays open.
+        reconciled,
         // Only when there were any, so the trail of every other accepted field
         // reads as it did before this rule existed. Both lists, because they are
         // different facts: a released point kept its coordinate, a moved one was

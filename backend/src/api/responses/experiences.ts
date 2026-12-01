@@ -460,11 +460,11 @@ export const ExperienceDetail = z.strictObject({
   date_inscribed: z.string().nullable()
     .describe('The year UNESCO inscribed the site, off its World Heritage membership: null for a site no membership holds, one a curator judged former (delisted), or one refused (#2068).'),
   commemorates: z.array(CommemoratedSubject).describe(
-    'Whom or what the place commemorates, off its `metadata.commemorates` (#2144): the Lincoln Memorial names Abraham'
+    'Whom or what the place commemorates, off its subject line (#2144, #2650): the Lincoln Memorial names Abraham'
     + ' Lincoln. Empty where the runs of Public art and Monuments & memorials name nobody.',
   ),
   depicts: z.array(CommemoratedSubject).describe(
-    'The people and figures a work depicts, off its `metadata.depicts` (#2404, #2436): Christ the Redeemer names Jesus'
+    'The people and figures a work depicts, off its subject line (#2404, #2436, #2650): Christ the Redeemer names Jesus'
     + ' Christ, the Republic Monument its five founders. Nobody the place commemorates is named again. A curator\'s list'
     + ' where they corrected it (#2421). Empty where the reading names none, and where the curator said it shows no'
     + ' named figure.',

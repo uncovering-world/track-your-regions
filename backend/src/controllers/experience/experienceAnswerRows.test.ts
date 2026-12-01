@@ -50,22 +50,27 @@ describe('experienceDetailOf', () => {
     expect(ExperienceDetail.safeParse(JSON.parse(JSON.stringify(karnak))).success).toBe(true);
   });
 
-  it('serves whom the place commemorates by its declared keys, and none where it holds no such value (#2144)', () => {
-    // The Lincoln Memorial (Q213559) commemorates Abraham Lincoln (Q91).
-    const lincoln = { item: 'Q91', label: 'Abraham Lincoln', articleUrl: 'https://en.wikipedia.org/wiki/Abraham_Lincoln', extra: 1 };
-    const memorial = experienceDetailOf({ ...ACROPOLIS, metadata: { commemorates: { via: 'commemorates', subjects: [lincoln] } } }, []);
+  it('serves whom the place commemorates off its line, and none where it holds none (#2144, #2650)', () => {
+    // The Lincoln Memorial (Q213559) commemorates Abraham Lincoln (Q91), read from its statement.
+    const lincoln = {
+      item: 'Q91', label: 'Abraham Lincoln', articleUrl: 'https://en.wikipedia.org/wiki/Abraham_Lincoln',
+      readFrom: 'statement' as const, statement: 'Q213559$0a1b2c3d-0000-4000-8000-000000000001',
+    };
+    const memorial = experienceDetailOf(ACROPOLIS, [], undefined, { commemorates: { value: { via: 'commemorates', subjects: [lincoln] }, sourceIds: [6] } });
     expect(memorial.commemorates).toEqual([
       { qid: 'Q91', label: 'Abraham Lincoln', article_url: 'https://en.wikipedia.org/wiki/Abraham_Lincoln', role: null },
     ]);
     expect(ExperienceDetail.safeParse(JSON.parse(JSON.stringify(memorial))).success).toBe(true);
     expect(experienceDetailOf(ACROPOLIS, []).commemorates).toEqual([]);
-    expect(experienceDetailOf({ ...ACROPOLIS, metadata: null }, []).commemorates).toEqual([]);
+    // India Gate under a curator's word that it commemorates nobody the runs name.
+    expect(experienceDetailOf(ACROPOLIS, [], undefined, { commemorates: { value: { via: 'curator', subjects: [] }, sourceIds: [] } }).commemorates)
+      .toEqual([]);
   });
 
   it('serves the form a figure is shown in where the line says one (#2485)', () => {
     // The Lady Godiva equestrian statue (Q17540305) depicts Lady Godiva (Q106077) as an equestrian (Q2730732).
     const godiva = { item: 'Q106077', label: 'Lady Godiva', articleUrl: null, role: 'equestrian' };
-    const statue = experienceDetailOf({ ...ACROPOLIS, metadata: { depicts: { via: 'depicts', subjects: [godiva] } } }, []);
+    const statue = experienceDetailOf(ACROPOLIS, [], undefined, { depicts: { value: { via: 'depicts', subjects: [godiva] }, sourceIds: [3] } });
     expect(statue.depicts).toEqual([{ qid: 'Q106077', label: 'Lady Godiva', article_url: null, role: 'equestrian' }]);
     expect(ExperienceDetail.safeParse(JSON.parse(JSON.stringify(statue))).success).toBe(true);
   });

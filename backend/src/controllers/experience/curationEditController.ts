@@ -3,6 +3,7 @@
  * built, the audit row written, all under the place's lock.
  */
 
+import type { PoolClient } from 'pg';
 import type { z } from 'zod/v4';
 import type { ExperienceEditResult } from '../../api/responses/curation.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
@@ -16,18 +17,19 @@ import { userAgent } from '../../config/userAgent.js';
 import {
   isStorableHttpUrl, isDisplayablePictureUrl, STORABLE_HTTP_URL_MESSAGE, DISPLAYABLE_PICTURE_URL_MESSAGE,
 } from '../../types/urlSafety.js';
-import { lockExperience, updateExperienceColumns } from '../../db/experienceWriter.js';
+import { lockExperience, updateExperienceColumns, type LockedExperience } from '../../db/experienceWriter.js';
 import { followTheirPoints } from '../../db/partFieldsWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
-import { MEMBERSHIPS, shownMembershipSql } from '../../db/membership.js';
+import { CURATOR_SOURCE_ID, MEMBERSHIPS, shownMembershipSql } from '../../db/membership.js';
 import { setTypeOnSourceMembership, typeClaimedBy } from './membershipWriter.js';
 import { refusalFor } from './curatedUrlRefusal.js';
 import { heldSettledDetails, settleHeldByEdit } from './heldSettledByEdit.js';
 import { CURATED_KEY_BY_FIELD } from '../../services/sync/changeSet.js';
 import { HELD_CREDIT_FIELD } from '@tyr/shared/pictures';
 import {
-  CURATOR_COMMEMORATION, onBothLines, type CommemoratedSubject, type Commemorates,
+  CURATOR_COMMEMORATION, SUBJECT_LINE_FIELDS, SUBJECT_LINES, type CommemoratedSubject, type Commemorates, type SubjectLine,
 } from '@tyr/shared/commemorates';
+import { isSubjectOnBothLines, placeSubjectLines, writeSubjectLines, type HeldLines } from '../../db/subjectWriter.js';
 
 type IdParams = z.output<typeof idParamSchema>;
 
@@ -126,16 +128,6 @@ function metadataPatchOf(payload: EditPayload): Record<string, unknown> | null {
   // UNESCO's keeps the credit as an adaptation, their own carries none. Claimed
   // like a website, so a run keeps it, and a `null` is a decision too.
   if (payload.descriptionAdapted !== undefined) patch.descriptionAdaptedFrom = payload.descriptionAdapted ? 'unesco' : null;
-  // Whom the place commemorates, as the curator listed it (#2144). An empty
-  // list is stored as one rather than as no value: a claim protects only a key
-  // the row carries (`claimedMetadataKeys`), so "nobody" must be a value for
-  // the next run to keep it.
-  // The figures it depicts, the same way (#2421): an empty list is the
-  // curator's word that the work shows no named figure.
-  const commemorates = curatorList(payload.commemorates);
-  if (commemorates) patch.commemorates = commemorates;
-  const depicts = curatorList(payload.depicts);
-  if (depicts) patch.depicts = depicts;
   return Object.keys(patch).length > 0 ? patch : null;
 }
 
@@ -150,6 +142,21 @@ function curatorList(subjects: CommemoratedSubject[] | undefined): Commemorates 
     via: CURATOR_COMMEMORATION,
     subjects: subjects.map(({ item, label, articleUrl, role }) => ({ item, label, articleUrl, ...(role ? { role } : {}) })),
   };
+}
+
+/**
+ * The subject lines this edit writes, each the curator's whole list (#2144,
+ * #2421). An empty list is a line with no subjects, the curator's word that
+ * the place commemorates nobody or the work shows no named figure, which the
+ * claim on it keeps through every run.
+ */
+function editedLines(payload: Pick<EditPayload, 'commemorates' | 'depicts'>): Partial<Record<SubjectLine, Commemorates>> {
+  const lines: Partial<Record<SubjectLine, Commemorates>> = {};
+  for (const line of SUBJECT_LINES) {
+    const list = curatorList(payload[line]);
+    if (list) lines[line] = list;
+  }
+  return lines;
 }
 
 /**
@@ -210,6 +217,7 @@ function buildUpdateQuery(
     ...Object.entries(patch ?? {})
       .filter(([key, value]) => key !== 'imageCredit' || (value !== null && value !== undefined))
       .map(([key]) => `${METADATA_CLAIM_PREFIX}${key}`),
+    ...Object.keys(editedLines(payload)).map((line) => SUBJECT_LINE_FIELDS[line as SubjectLine]),
   ];
   const newCurated = [...new Set([...existingCurated, ...curatedFieldNames])];
   setClauses.push(`curated_fields = $${paramIdx}`);
@@ -259,6 +267,7 @@ async function typeEditSource(
 function buildEditAuditDetails(
   payload: EditPayload,
   existing: Record<string, unknown>,
+  lines: HeldLines,
 ): Record<string, { old: unknown; new: unknown }> {
   const details: Record<string, { old: unknown; new: unknown }> = {};
   for (const upd of payload.updates) {
@@ -270,6 +279,9 @@ function buildEditAuditDetails(
       old: existingMetadata?.[key] ?? null,
       new: value ?? null,
     };
+  }
+  for (const [line, value] of Object.entries(editedLines(payload)) as Array<[SubjectLine, Commemorates]>) {
+    details[SUBJECT_LINE_FIELDS[line]] = { old: lines[line]?.value ?? null, new: value };
   }
   return details;
 }
@@ -290,29 +302,36 @@ function editedFields(payload: EditPayload): Map<string, unknown> {
   if (payload.hasWebsiteUpdate) edited.set('metadata.website', payload.websiteUrl || null);
   if (payload.hasWikipediaUpdate) edited.set('metadata.wikipediaUrl', payload.wikipediaUrl || null);
   if (payload.imageCredit) edited.set(HELD_CREDIT_FIELD, payload.imageCredit);
-  const commemorates = curatorList(payload.commemorates);
-  if (commemorates) edited.set('metadata.commemorates', commemorates);
-  const depicts = curatorList(payload.depicts);
-  if (depicts) edited.set('metadata.depicts', depicts);
+  for (const [line, value] of Object.entries(editedLines(payload)) as Array<[SubjectLine, Commemorates]>) {
+    edited.set(SUBJECT_LINE_FIELDS[line], value);
+  }
   return edited;
 }
 
 /**
- * Refuses an edit that leaves a subject on both of the card's lines, the line
- * it does not send read as the place holds it: the body's own check compares
- * only lines it carries, and a list of figures sent alone may name whom the
- * place already commemorates (#2421).
+ * Write the curator's lines under the lock, as the curator's (#2421). A subject
+ * stands on one line, and the one-line index refuses a list that names whom
+ * the other line already holds: a list of figures sent alone may name whom the
+ * place commemorates. The refusal names the subject, in the curator's words.
  */
-function refuseSubjectOnBothLines(payload: Pick<EditPayload, 'commemorates' | 'depicts'>, metadata: unknown): void {
-  if (payload.commemorates === undefined && payload.depicts === undefined) return;
-  const held = (metadata ?? {}) as Record<string, unknown>;
-  const lines = {
-    commemorates: payload.commemorates ? { via: CURATOR_COMMEMORATION, subjects: payload.commemorates } : held.commemorates,
-    depicts: payload.depicts ? { via: CURATOR_COMMEMORATION, subjects: payload.depicts } : held.depicts,
-  };
-  if (onBothLines(lines.commemorates, lines.depicts).length > 0) {
-    throw badRequest('A subject stands on one line: whom the place commemorates, or what it depicts');
+async function writeEditedLines(
+  client: PoolClient, lock: LockedExperience, payload: Pick<EditPayload, 'commemorates' | 'depicts'>,
+): Promise<void> {
+  const lines = Object.fromEntries(Object.entries(editedLines(payload))
+    .map(([line, value]) => [line, { value, sourceId: CURATOR_SOURCE_ID }]));
+  try {
+    await writeSubjectLines(client, lock, lines);
+  } catch (error) {
+    if (!isSubjectOnBothLines(error)) throw error;
+    throw badRequest(oneLineRefusal(error, payload));
   }
+}
+
+/** The words of the one-line refusal, naming the subject the index found on both lines where the edit lists it. */
+export function oneLineRefusal(error: unknown, payload: Pick<EditPayload, 'commemorates' | 'depicts'>): string {
+  const item = /\(\d+, (Q\d+)\)/.exec(String((error as { detail?: unknown }).detail ?? ''))?.[1];
+  const label = [...payload.commemorates ?? [], ...payload.depicts ?? []].find((subject) => subject.item === item)?.label;
+  return `${label ?? 'A subject'} would be listed under both Commemorates and Depicts. Nothing was saved: list it under one of them.`;
 }
 
 /**
@@ -399,7 +418,7 @@ export async function editExperience(
     // edit: 404, as the read would have answered a moment later. The catch
     // below rolls the transaction back.
     if (!locked) throw notFound('Experience not found');
-    refuseSubjectOnBothLines(payload, locked.row.metadata);
+    const linesBefore = await placeSubjectLines(client, locked.lock.id);
     const before: Record<string, unknown> = { ...locked.row };
     // The type within the kind is the membership's (ADR-0084), claimed there:
     // for a type edit the shown membership read above, whose source's scope the
@@ -418,7 +437,9 @@ export async function editExperience(
     }
     const built = buildUpdateQuery(placePayload, (before.curated_fields as string[]) || []);
     newCurated = built.newCurated;
-    if (placePayload.updates.length > 0 || metadataPatchOf(placePayload) !== null) {
+    await writeEditedLines(client, locked.lock, payload);
+    if (placePayload.updates.length > 0 || metadataPatchOf(placePayload) !== null
+        || Object.keys(editedLines(placePayload)).length > 0) {
       await updateExperienceColumns(client, locked.lock, built.assignments, built.values);
       // A part named for its article, or a site's part named for the site, is
       // named anew with what the edit changed (`followTheirPoints`).
@@ -433,7 +454,7 @@ export async function editExperience(
     const heldSettled = await settleHeldByEdit(
       client, locked.lock, userId, editedFields(payload), typeEdit ? shownSource : undefined,
     );
-    const details = { ...buildEditAuditDetails(payload, before), ...heldSettledDetails(heldSettled) };
+    const details = { ...buildEditAuditDetails(payload, before, linesBefore), ...heldSettledDetails(heldSettled) };
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: 'edited', regionId: logRegionId, membership: typeMembership, details,
     });
