@@ -9615,7 +9615,9 @@ the same `wbgetentities` the labels come from) and from Commons (`fetchCommonsCr
 the run's index knows only the items that carry a World Heritage reference; a picture nobody
 could credit is not written (ADR-0043), and a read that fails gives the point its identity and
 no picture. The run's own contents writer leaves such a point alone (`writePointContents`),
-because a reference its index resolves to nothing would otherwise take the picture away. The
+because its index reads the item the reference names, which need not be the one the curator
+confirmed. The record's claim and the answer on the proposal row are one decision: migration 282
+put back the claims that migration 277 emptied while it kept the answers (#2708). The
 answer is kept on the proposal row (`experience_component_item_proposals`, written only by the
 finder and by `componentItemAnswers.ts`), the confirmed point's other candidates and the
 item's other candidacies on the site are cleared, and the act is one row of the curation log
