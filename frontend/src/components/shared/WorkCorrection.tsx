@@ -39,16 +39,17 @@
 import { useState } from 'react';
 import { Alert, Button, Chip, Stack, TextField, Typography } from '@mui/material';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import type { ExperienceTreasure, ImageCredit, WorkVenue } from '../../api/experiences';
+import type { ExperienceTreasure, ImageCredit, MadeDate, WorkVenue } from '../../api/experiences';
 import { editWork, type WorkEditResult } from '../../api/curation';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { creators, creatorsBrief } from '../../utils/creatorList';
-import { yearLabel } from '../../utils/yearLabel';
 import { plural } from '../../utils/plural';
 import { reachOutcome, WorkReach } from './WorkReach';
 import { tidyLabel } from '@tyr/shared/labels';
 import { MakerList, MAX_MAKERS } from './MakerList';
-import { YearField } from './YearField';
+import { chosenDay, DayChoice, NOTHING_TYPED, type DayPick, type PickedDay, type TypedDay } from './DayChoice';
+import { madeWords } from './periodWords';
+import { EARLIEST_MADE_YEAR } from '@tyr/shared/lifetime';
 import { PictureWithCredit } from './PictureWithCredit';
 import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
 import { queryKeys } from '../../api/queryKeys';
@@ -63,7 +64,8 @@ export interface WorkToCorrect {
   artists: string[];
   /** Whether anyone has vouched for the stored order yet (`'artists' = ANY(curated_fields)`). */
   artistsCurated: boolean;
-  year: number | null;
+  /** When it was made, as precisely as it is stored: 1503, the 16th century, about 100 BC. */
+  made: MadeDate | null;
   imageUrl: string | null;
   imageCredit?: ImageCredit | null;
   /** How many museums hang it, so the form can say how far the correction reaches. */
@@ -96,7 +98,7 @@ export function workToCorrect(
     name: work.name,
     artists: work.artists,
     artistsCurated: work.artists_curated,
-    year: work.year,
+    made: work.made,
     imageUrl: work.image_url,
     imageCredit: work.image_credit,
     venueCount: work.venue_count,
@@ -107,7 +109,7 @@ export function workToCorrect(
   };
 }
 
-type Correction = { name?: string; artists?: string[]; year?: number | null; imageUrl?: string };
+type Correction = { name?: string; artists?: string[]; made?: PickedDay | null; imageUrl?: string };
 
 /** What the curator changed, as one line for wherever the caller reports its answers. */
 export function correctionOutcome(work: WorkToCorrect, correction: Correction, reply: WorkEditResult): string {
@@ -119,8 +121,10 @@ export function correctionOutcome(work: WorkToCorrect, correction: Correction, r
     else if (sameOrder(correction.artists, work.artists)) changes.push(`confirmed as ${named}`);
     else changes.push(`made by ${named}`);
   }
-  if (correction.year !== undefined) {
-    changes.push(correction.year === null ? 'left undated' : `dated ${yearLabel(correction.year)}`);
+  if (correction.made !== undefined) {
+    changes.push(correction.made === null
+      ? 'left undated'
+      : `dated ${madeWords({ ...correction.made, span: null, circa: false })}`);
   }
   if (correction.imageUrl !== undefined) {
     // Read off the reply rather than promised: Commons may name nobody, or may
@@ -145,7 +149,7 @@ export function correctionOutcome(work: WorkToCorrect, correction: Correction, r
 const CLAIM_WORDS: Record<string, string> = {
   name: 'its title',
   artists: 'who made it',
-  year: 'when it was made',
+  made: 'when it was made',
   image_url: 'which photograph it is shown by',
 };
 
@@ -174,17 +178,18 @@ function sameOrder(a: readonly string[], b: readonly string[]): boolean {
  * A Zod failure reaches the client as `{ error: 'Validation error' }` with the
  * reason in `details` as Zod's own words about a body path (`imageUrl: Invalid
  * input`), so anything this form lets through and the server then turns down
- * comes back as a red box a curator cannot act on. Each of the three is a
- * value a curator can plausibly type.
+ * comes back as a red box a curator cannot act on. Each is a value a curator
+ * can plausibly type; a made date is held to the server's rule by the date
+ * field itself (`chosenDay`), which reads nothing it would refuse.
  *
  * Its own function, and exported for its test, because these are claims about
  * what the *server* accepts: they are worth pinning where they can be read
  * against `editWorkBodySchema` rather than driven through a form.
  */
-export function refusals(name: string, picture: string, year: number | null, makers: string[] = []) {
+export function refusals(name: string, picture: string, makers: string[] = []) {
   // A title cleared to nothing. The endpoint's `min(1)` is the right rule — a
   // work has a name — but without this the field is simply dropped from the
-  // body, so a curator who deleted the title and also fixed the year would get
+  // body, so a curator who deleted the title and also fixed the date would get
   // a success line and an unchanged title, with nothing saying so.
   const nameCleared = name === '';
   // An address the catalogue may not draw from — the server's rule
@@ -216,17 +221,13 @@ export function refusals(name: string, picture: string, year: number | null, mak
   const pictureRefused = picture !== '' && (remote
     ? toThumbnailUrl(decoded, 250) === ''
     : !decoded.startsWith('/images/'));
-  // A year outside what the column may hold. Six digits are typeable and
-  // `18899` for `1889` is the ordinary slip; the floor is the one the stored
-  // rows set — the Lion man's 38000 BC, with room under it.
-  const yearRefused = year !== null && (year > 2200 || year < -200000);
   // More makers than the endpoint stores. `MakerList` stops a curator adding a
   // twenty-first, but nothing caps the import, so a work can *arrive* over the
   // line — and a work of twenty-one is exactly what `work-makers-unconfirmed`
   // puts at the top of its list.
   //
   // The bound is the endpoint's, and the endpoint's is on the **body**: `artists`
-  // is optional there, so a title or a year on such a work is a request it takes.
+  // is optional there, so a title or a date on such a work is a request it takes.
   // The caller therefore asks this only of a save that sends the list — which is
   // not a nicety. Refusing every field would leave one exit, "take a maker off",
   // and that exit sends `artists`, which claims the column: `treasureWriter`
@@ -234,7 +235,23 @@ export function refusals(name: string, picture: string, year: number | null, mak
   // permanently dropped a maker the source supplied, frozen an order nobody
   // vouched for, and taken the work out of the count that asks somebody to.
   const tooManyMakers = makers.length > MAX_MAKERS;
-  return { nameCleared, pictureRefused, yearRefused, tooManyMakers };
+  return { nameCleared, pictureRefused, tooManyMakers };
+}
+
+/**
+ * When the work was made, as the date field holds it: the stored date where
+ * there is one, as precisely as it is stored, and another typed in or none
+ * known. The stored date stands while it is picked; a date typed in is sent
+ * once it is a day, and "not known" over a stored date clears it.
+ */
+function useMadeChoice(stored: MadeDate | null) {
+  const offer: PickedDay | null = stored && { year: stored.year, month: stored.month, day: stored.day };
+  const [pick, setPick] = useState<DayPick>(stored ? 'source' : 'unknown');
+  const [typed, setTyped] = useState<TypedDay>(NOTHING_TYPED);
+  const made = chosenDay(pick, offer, typed, EARLIEST_MADE_YEAR);
+  const incomplete = pick === 'other' && made === undefined;
+  const redated = pick === 'other' ? made !== undefined : pick === 'unknown' && stored !== null;
+  return { offer, pick, setPick, typed, setTyped, made, incomplete, redated };
 }
 
 export function WorkCorrection({ work, onDone, onCancel }: {
@@ -246,7 +263,7 @@ export function WorkCorrection({ work, onDone, onCancel }: {
   const queryClient = useQueryClient();
   const [name, setName] = useState(work.name);
   const [makers, setMakers] = useState<string[]>(work.artists);
-  const [year, setYear] = useState<number | null>(work.year);
+  const madeChoice = useMadeChoice(work.made);
   const [picture, setPicture] = useState(work.imageUrl ?? '');
   // A claim on the makers with nothing changed: the curator vouching for an
   // order that was already right. Held apart from the list itself, because it
@@ -259,7 +276,7 @@ export function WorkCorrection({ work, onDone, onCancel }: {
   // it is compared and sent, and the stored value is tidied too: a row written
   // before the rule, or a title pasted off a wrapped line with two spaces over
   // a stored one with one, would otherwise differ from itself, and opening such
-  // a work to save its *year* would send the title too and claim the column —
+  // a work to save its *date* would send the title too and claim the column —
   // the source would stop writing it, a claim on a field nobody touched, which
   // is the one thing a claim must never be. Two stored works carried a run
   // before migration 047 (*St. John  on Patmos*), and the importer wrote what
@@ -268,8 +285,7 @@ export function WorkCorrection({ work, onDone, onCancel }: {
   const storedName = tidyLabel(work.name);
   const typedPicture = picture.trim();
   const storedPicture = (work.imageUrl ?? '').trim();
-  const { nameCleared, pictureRefused, yearRefused, tooManyMakers } =
-    refusals(trimmedName, typedPicture, year, makers);
+  const { nameCleared, pictureRefused, tooManyMakers } = refusals(trimmedName, typedPicture, makers);
   const renamed = !nameCleared && trimmedName !== storedName;
   // The makers by the same rule as the title: the endpoint tidies every one,
   // so a maker re-added off a wrapped line with two spaces is the stored maker,
@@ -278,13 +294,12 @@ export function WorkCorrection({ work, onDone, onCancel }: {
   const tidiedMakers = makers.map(tidyLabel);
   const makersEdited = !sameOrder(tidiedMakers, work.artists.map(tidyLabel));
   const makersClaimed = makersEdited || vouched;
-  const redated = year !== work.year;
   const repictured = typedPicture !== storedPicture;
 
   const correction: Correction = {
     ...(renamed ? { name: trimmedName } : {}),
     ...(makersClaimed ? { artists: tidiedMakers } : {}),
-    ...(redated ? { year } : {}),
+    ...(madeChoice.redated ? { made: madeChoice.made } : {}),
     ...(repictured ? { imageUrl: typedPicture } : {}),
   };
   const nothingToSave = Object.keys(correction).length === 0;
@@ -292,15 +307,13 @@ export function WorkCorrection({ work, onDone, onCancel }: {
   // nothing else.** Every bound the endpoint has is on the *body*, and each of
   // these columns is optional there, so it is validated only when the request
   // carries it — and each can be over the line without a curator doing
-  // anything. Nothing constrains `treasures.year` (its one CHECK is on
-  // `curation_state`), so a mis-parsed date storing 20250 must not grey out
-  // Save for that work's *title* — on the row whose obviously wrong year is why
-  // the curator opened it. And `pictureRepair` sweeps `experiences` only, so an
-  // unshowable stored picture on a work has no repair at all.
+  // anything. `pictureRepair` sweeps `experiences` only, so an unshowable
+  // stored picture on a work has no repair at all, and must not grey out Save
+  // for that work's *title*.
   //
   // The exit a blanket refusal leaves is worse than the refusal: correcting the
   // field sends it, which claims the column, and the source stops writing it
-  // for good. A curator fixing a typo in a title would freeze a year or a
+  // for good. A curator fixing a typo in a title would freeze a date or a
   // picture they never meant to take ownership of.
   //
   // `nameCleared` is the exception and belongs on the other side of the line: it
@@ -309,7 +322,7 @@ export function WorkCorrection({ work, onDone, onCancel }: {
   // is sent" would silently drop it, which is the bug it was added to fix.
   const refused = nameCleared
     || (pictureRefused && repictured)
-    || (yearRefused && redated)
+    || madeChoice.incomplete
     || (tooManyMakers && makersClaimed);
 
   const save = useMutation({
@@ -387,13 +400,18 @@ export function WorkCorrection({ work, onDone, onCancel }: {
         )}
       </Stack>
 
-      <YearField
-        value={year}
-        onChange={setYear}
-        error={yearRefused}
-        helperText={yearRefused
-          ? 'Older than anything a museum hangs, or later than this catalogue goes.'
-          : 'Empty for a work nobody dates. BC reaches as far back as the catalogue does.'}
+      {/* The date field every curator's date is picked in (`DayChoice`): the
+          stored date as precisely as it is stored, "16th century" rather than
+          a year that stands for it, and a year alone is enough for another. */}
+      <DayChoice
+        label="Made"
+        offer={madeChoice.offer}
+        offerLabel={madeWords(work.made) ?? undefined}
+        pick={madeChoice.pick}
+        onPick={madeChoice.setPick}
+        typed={madeChoice.typed}
+        onType={madeChoice.setTyped}
+        withEra
       />
 
       <Stack spacing={0.5}>

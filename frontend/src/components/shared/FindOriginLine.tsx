@@ -23,12 +23,12 @@ export function FindOriginLine({ content, sx }: {
   content: Pick<ExperienceTreasure, 'found_at' | 'found_at_site' | 'from_site'>;
   sx?: SxProps<Theme>;
 }) {
-  const { found_at: foundAt, found_at_site: foundAtSite, from_site: fromSite } = content;
-  if (!foundAt?.label && !fromSite) return null;
+  const { found_at: findSpot, found_at_site: findSpotSite, from_site: fromSite } = content;
+  if (!findSpot?.label && !fromSite) return null;
   return (
     <Typography variant="caption" color="text.secondary" display="block" noWrap sx={sx}>
-      {foundAt?.label
-        ? <>found at {foundAtSite ? <PlaceLink place={foundAtSite} /> : foundAt.label}</>
+      {findSpot?.label
+        ? <>found at {findSpotSite ? <PlaceLink place={findSpotSite} /> : findSpot.label}</>
         : fromSite && <>from <PlaceLink place={fromSite} /></>}
     </Typography>
   );

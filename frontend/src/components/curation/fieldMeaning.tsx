@@ -41,7 +41,9 @@ import { creators } from '../../utils/creatorList';
 import { makersSentence } from '../../utils/makerList';
 import { typeVocabularyOf } from '../../utils/experienceTypes';
 import { describeProposedMove } from '../../utils/moveDescription';
-import { yearLabel } from '../../utils/yearLabel';
+import { madeWords } from '../shared/periodWords';
+import { dayWords } from '../shared/DayChoice';
+import type { MadeDate } from '../../api/experiences';
 import { spanText } from '../../utils/heritageWords';
 import { extentLabel } from '../shared/ExtentLine';
 import { PictureFact } from './PictureFact';
@@ -124,17 +126,12 @@ const number = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 });
 const whole = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 });
 
 /**
- * A year on a change row, in the one spelling every surface uses.
- *
- * A rule of its own here — no `AD` under a thousand, `Intl` grouping on large
- * negatives — puts "38,000 BC" in a held work's change row directly above
- * "38000 BC" on the row that lists it, and "200" above "AD 200". That is
- * the disagreement `yearLabel` exists to end (#731), so this defers to it and keeps only
- * what a change row needs: a value that is not a number at all still has to
- * render as something.
+ * A work's made date on a change row, in the one spelling every surface uses
+ * (`madeWords`, #731): "16th century" above "1503", never a year that stands
+ * for a century. A value that is not a date reads as nothing known.
  */
-function renderYear(value: unknown): string {
-  return (typeof value === 'number' ? yearLabel(value) : null) ?? String(value ?? '');
+function renderMade(value: unknown): string {
+  return (isRecord(value) && typeof value.year === 'number' ? madeWords(value as unknown as MadeDate) : null) ?? 'not known';
 }
 
 /**
@@ -554,7 +551,7 @@ const MEANINGS: Record<string, FieldMeaning> = {
       }
       if (was.at(-1)?.ended && now.at(-1) && !now.at(-1)?.ended) return 'Back on the List. Readers see it in the country’s list again.';
       if (now.at(-1)?.ended && !was.at(-1)?.ended) return 'Removed from the List. Readers see it under “No longer listed”.';
-      return was.length === 0 && nowStart !== undefined ? `Inscribed in ${yearLabel(nowStart)}.` : null;
+      return was.length === 0 && nowStart !== undefined ? `Inscribed in ${dayWords({ year: nowStart, month: null, day: null })}.` : null;
     },
   },
   'heritage.danger': {
@@ -657,7 +654,7 @@ const MEANINGS: Record<string, FieldMeaning> = {
     },
   },
 
-  'metadata.foundAt': {
+  found_at: {
     label: 'found at',
     what: 'Where the object was dug up (Wikidata’s P189), which is a fact about the thing rather than about the room it is shown in: the Rosetta Stone is a British Museum object and a Fort Julien one.',
     whenItChanges: 'A different place usually means the source corrected a discovery site, or matched the object to a better-documented one. Where it goes away, Wikidata no longer records one — the object is unchanged, the card simply stops naming the ground.',
@@ -704,11 +701,11 @@ const MEANINGS: Record<string, FieldMeaning> = {
     whenItChanges: 'An attribution changed on Wikidata: research, or a fix. A name added or dropped, since restating the same people in another order is not reported. Check the work’s page if a name is unfamiliar.',
     render: value => (Array.isArray(value) ? creators(value.map(String)) ?? 'nobody recorded' : 'nobody recorded'),
   },
-  year: {
-    label: 'year',
-    what: 'The year the work was made, from Wikidata’s “inception”. Negative years are BC.',
-    whenItChanges: 'Dates get corrected on Wikidata; a change of a few years is routine, a change of centuries is a different work.',
-    render: renderYear,
+  made: {
+    label: 'made',
+    what: 'When the work was made, from Wikidata’s “inception”, as precisely as it states it. That is a year, a decade or a century, with “about” where it says so.',
+    whenItChanges: 'Dates get corrected on Wikidata. A change of a few years is routine, and so is a century narrowed to a year. A change of centuries is a different work.',
+    render: renderMade,
   },
   image_url: {
     label: 'picture',

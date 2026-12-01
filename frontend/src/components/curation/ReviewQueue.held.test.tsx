@@ -90,8 +90,8 @@ describe('ReviewQueue', () => {
             latitude: 38.5, longitude: -6.1,
           })),
           pending_works: [
-            { id: 9, name: 'Venus de Milo', artists: ['Alexandros of Antioch'], artistsCurated: false, year: -100, imageUrl: null, iconic: true },
-            { id: 10, name: 'Study of a head', artists: [], artistsCurated: false, year: null, imageUrl: null, iconic: false },
+            { id: 9, name: 'Venus de Milo', artists: ['Alexandros of Antioch'], artistsCurated: false, made: { year: -100, month: null, day: null, span: null, circa: false }, imageUrl: null, iconic: true },
+            { id: 10, name: 'Study of a head', artists: [], artistsCurated: false, made: null, imageUrl: null, iconic: false },
           ],
         }],
         limit: 25,
@@ -123,8 +123,8 @@ describe('ReviewQueue', () => {
           pending_treasures: 2,
           pending_points: [],
           pending_works: [
-            { id: 9, name: 'Venus de Milo', artists: [], artistsCurated: false, year: -100, imageUrl: null, iconic: true },
-            { id: 10, name: 'Study of a head', artists: [], artistsCurated: false, year: null, imageUrl: null, iconic: false },
+            { id: 9, name: 'Venus de Milo', artists: [], artistsCurated: false, made: { year: -100, month: null, day: null, span: null, circa: false }, imageUrl: null, iconic: true },
+            { id: 10, name: 'Study of a head', artists: [], artistsCurated: false, made: null, imageUrl: null, iconic: false },
           ],
         }],
         limit: 25,

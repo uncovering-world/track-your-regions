@@ -23,7 +23,7 @@ import { keyMeaningOf, meaningOf, type ChangeContext, type FieldMeaning, type Pr
 import type { FieldProvenance } from './ProvenanceTrail';
 import type { HeldPart } from '../../api/reviewQueue';
 import { creatorsBrief } from '../../utils/creatorList';
-import { yearLabel } from '../../utils/yearLabel';
+import { madeWords } from '../shared/periodWords';
 import { claimLabel } from '../../utils/placeClaims';
 import { claimLabel as workClaimLabel } from '../../utils/workClaims';
 import type { ContentKind } from '../../api/curation';
@@ -280,7 +280,7 @@ function partDetail(part: HeldPart, offeredLocations: number | undefined): strin
   if (part.treasureId == null) return null;
   const makers = creatorsBrief(part.artists, part.artistsCurated ?? false);
   const who = makers ? `by ${makers}` : null;
-  const when = yearLabel(part.year);
+  const when = madeWords(part.made);
   return [who, when].filter(Boolean).join(', ') || null;
 }
 

@@ -49,7 +49,7 @@ function itemLabel(item: { name: string | null; ref: string | null }): string {
  */
 function addedLabel(item: { name: string | null; ref: string | null; handed_by?: string; placed_by?: 'wikipedia' }): string {
   if (item.handed_by) return `${itemLabel(item)} (handed over by ${item.handed_by})`;
-  if (item.placed_by) return `${itemLabel(item)} (placed by English Wikipedia's shelf)`;
+  if (item.placed_by) return `${itemLabel(item)} (placed by English Wikipedia's list)`;
   return itemLabel(item);
 }
 

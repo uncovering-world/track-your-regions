@@ -28,7 +28,7 @@ export type {
   CommemoratedSubject, Experience, ExperienceDetail, ExperienceKind, ExperienceKinds, ExperienceLocationsResponse, ExperiencePicture,
   ExperienceLocationWithState, ExperienceRegionRef, ExperienceSearch, ExperienceSearchResult,
   ExperiencesByRegionResponse, ExperiencesByRegionResponseCrowdedOutItem, ExperienceTreasure,
-  ExperienceTreasuresResponse, ImageCredit, LinkedPlace, NewBadgesSeen, NoLongerExperience, NoLongerMark, PlaceMaker, PlaceTime,
+  ExperienceTreasuresResponse, ImageCredit, LinkedPlace, MadeDate, NewBadgesSeen, NoLongerExperience, NoLongerMark, PlaceMaker, PlaceTime,
   ClosureMark, SeasonMark,
   RegionExperienceCount,
   RegionExperienceCounts, RegionExperienceLocation, RegionExperienceLocationsResponse, RegionTailResponse,

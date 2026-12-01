@@ -8,7 +8,7 @@ import {
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { queryKeys } from '../../api/queryKeys';
 import { distanceLabel } from '../../utils/moveDescription';
-import { yearLabel } from '../../utils/yearLabel';
+import { madeWords } from './periodWords';
 import { invalidateFindSiteLink } from '../../utils/queryInvalidation';
 import { PictureWithCredit } from './PictureWithCredit';
 
@@ -199,7 +199,7 @@ function LinkByHand({ siteId, busy, onLink }: {
  * page preloads, so the dialog draws its own row rather than share the card's.
  */
 function FindRow({ find, children }: {
-  find: Pick<FindSiteCandidate, 'name' | 'treasure_type' | 'year' | 'shown_at'>
+  find: Pick<FindSiteCandidate, 'name' | 'treasure_type' | 'made' | 'shown_at'>
     & Partial<Pick<FindSiteLink, 'image_url' | 'image_credit'>>;
   children?: ReactNode;
 }) {
@@ -207,7 +207,7 @@ function FindRow({ find, children }: {
     <Box sx={{ px: 1.5, py: 1, borderBottom: '1px solid', borderColor: 'divider', '&:last-child': { borderBottom: 0 } }}>
       <Typography variant="body2" sx={{ fontWeight: 500 }}>{find.name}</Typography>
       <Typography variant="caption" color="text.secondary" display="block">
-        {[find.treasure_type, yearLabel(find.year)].filter(Boolean).join(' · ')}
+        {[find.treasure_type, madeWords(find.made)].filter(Boolean).join(' · ')}
       </Typography>
       {find.shown_at.length > 0 && (
         <Typography variant="caption" color="text.secondary" display="block">

@@ -30,7 +30,7 @@ const UR = {
 } as unknown as ReviewQueueItem;
 
 const CODE = {
-  treasure_id: 812, name: 'Code of Ur-Nammu', treasure_type: 'stele', year: -2100, state: 'proposed' as const,
+  treasure_id: 812, name: 'Code of Ur-Nammu', treasure_type: 'stele', made: { year: -2100, month: null, day: null, span: null, circa: false }, state: 'proposed' as const,
   origin: 'coordinate' as const, distance_m: 120,
   shown_at: [{ id: 3301, name: 'Istanbul Archaeology Museums', kind_id: 5, regions: [] }],
   image_url: null, image_credit: null,

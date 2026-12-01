@@ -34,7 +34,9 @@ import { commemoratesOf, subjectLineParts } from '@tyr/shared/commemorates';
 import { fieldLabel } from '../curation/fieldMeaning';
 import { heritageValueText } from '../../utils/heritageWords';
 import { plural } from '../../utils/plural';
-import { yearLabel } from '../../utils/yearLabel';
+import { dayWords } from './DayChoice';
+import { madeWords } from './periodWords';
+import type { MadeDate } from '../../api/experiences';
 import { creators } from '../../utils/creatorList';
 import { makersSentence } from '../../utils/makerList';
 import { typeLabelFor } from '../../utils/experienceTypes';
@@ -297,6 +299,12 @@ function formatEditedChanges(d: Record<string, unknown>): string | null {
       changes.push(`${fieldLabel(field)}: "${old}" → "${heritageValueText(field, change.new)}"`);
       continue;
     }
+    // A work's made date (#2651), in the words its row reads: "16th century" → "1503".
+    if (field === 'made') {
+      const words = (value: unknown) => madeWords(value as MadeDate | null) ?? 'not known';
+      changes.push(`made: "${words(change.old)}" → "${words(change.new)}"`);
+      continue;
+    }
     changes.push(`${field}: "${logValue(change.old)}" → "${logValue(change.new)}"`);
   }
   return changes.length > 0 ? changes.join('\n') : null;
@@ -391,7 +399,7 @@ export function releasedContents(d: Record<string, unknown>): string[] {
 /** What a run read in letting in a place gone at a dated end, unasked (ADR-0228): "Gone since 2007, as Wikidata dates it". */
 export function datedEndLine(d: Record<string, unknown>): string | null {
   if (d.catalogue !== 'dated-end' || typeof d.endYear !== 'number') return null;
-  return `Gone since ${yearLabel(d.endYear)}, as Wikidata dates it`;
+  return `Gone since ${dayWords({ year: d.endYear, month: null, day: null })}, as Wikidata dates it`;
 }
 
 /**

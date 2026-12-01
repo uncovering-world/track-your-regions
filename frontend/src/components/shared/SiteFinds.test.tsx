@@ -35,7 +35,7 @@ function find(over: Partial<SiteFind> = {}): SiteFind {
     external_id: 'Q1126741',
     name: 'Mask of Agamemnon',
     treasure_type: 'death mask',
-    year: -1600,
+    made: { year: -1600, month: null, day: null, span: null, circa: false },
     image_url: 'http://commons.wikimedia.org/wiki/Special:FilePath/Athens%20%E2%80%94%20Mask%20of%20Agamemnon.jpg',
     image_credit: { author: 'Gleb Simonov', license: 'CC BY-SA 4.0', licenseUrl: null, detailsUrl: null },
     is_iconic: true,
@@ -60,8 +60,8 @@ describe('SiteFinds', () => {
 
     expect(screen.getByText('From this site (1)')).toBeInTheDocument();
     expect(screen.getByText('Mask of Agamemnon')).toBeInTheDocument();
-    // "1,600 BC", never the signed integer the column stores.
-    expect(screen.getByText('death mask · 1,600 BC')).toBeInTheDocument();
+    // "1600 BC", never the signed year the columns store.
+    expect(screen.getByText('death mask · 1600 BC')).toBeInTheDocument();
     expect(screen.getByText(/shown at/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'National Archaeological Museum of Athens' })).toBeInTheDocument();
   });

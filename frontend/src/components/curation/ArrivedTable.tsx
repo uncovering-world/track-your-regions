@@ -37,7 +37,7 @@ import { plural } from '../../utils/plural';
 import { claimLabel } from '../../utils/placeClaims';
 import { claimLabel as workClaimLabel } from '../../utils/workClaims';
 import { creatorsBrief } from '../../utils/creatorList';
-import { yearLabel } from '../../utils/yearLabel';
+import { madeWords } from '../shared/periodWords';
 import { wikipediaArticleUrl } from '../../utils/wikidataLinks';
 import { DenseThumbnail } from '../shared/DenseThumbnail';
 import { PictureClassMark } from './PictureClassMark';
@@ -225,7 +225,7 @@ export function ArrivedTable({ group, item, contents, works, points, busy, onPub
                       {elsewhere ? `already on show at ${elsewhere.name}` : 'new to the catalogue'}
                     </Mark>
                     {/* Wikidata names no holder: English Wikipedia's shelf put it here (ADR-0166). */}
-                    {work.placedBy === 'wikipedia' && <Mark tone="shelf">placed by Wikipedia's shelf</Mark>}
+                    {work.placedBy === 'wikipedia' && <Mark tone="shelf">placed by Wikipedia's list</Mark>}
                   </TableCell>
                   <TableCell>
                     <Stack direction="row" spacing={1.25} alignItems="flex-start">
@@ -236,14 +236,14 @@ export function ArrivedTable({ group, item, contents, works, points, busy, onPub
                           sx={{ fontWeight: 600, textAlign: 'left' }}
                           onClick={() => setOpenWork({
                             treasureId: work.id, experienceId: group.id, museumName: item.name, name,
-                            artists: work.artists, artistsCurated: work.artistsCurated, year: work.year,
+                            artists: work.artists, artistsCurated: work.artistsCurated, made: work.made,
                             imageUrl: work.imageUrl, imageCredit: work.imageCredit, venueCount: work.venueCount,
                             venues: work.venues, treasureType: work.treasureType, externalId: work.externalId,
                           })}>
                           {name}
                         </Link>
                         <Typography variant="caption" color="text.secondary" display="block">
-                          {[creatorsBrief(work.artists, work.artistsCurated), yearLabel(work.year), work.treasureType,
+                          {[creatorsBrief(work.artists, work.artistsCurated), madeWords(work.made), work.treasureType,
                             workClaimLabel(work.curatedFields)].filter(Boolean).join(' · ')}
                         </Typography>
                         {elsewhere && (

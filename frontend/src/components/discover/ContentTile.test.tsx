@@ -39,7 +39,7 @@ function work(over: Partial<ExperienceTreasure> = {}): ExperienceTreasure {
     treasure_type: 'stele',
     artists: [],
     artists_curated: false,
-    year: null,
+    made: null,
     image_url: 'http://commons.wikimedia.org/wiki/Special:FilePath/Mesha%20stele.jpg',
     image_credit: {
       author: 'Mbzt', license: 'CC BY-SA 4.0', licenseUrl: null,
@@ -119,7 +119,7 @@ describe('a work in the contents grid', () => {
     // Reached the way a keyboard reaches it: MUI opens on focus only for
     // `:focus-visible`, which a scripted focus satisfies. Bound to the inner
     // strip, as it was, the focus never reaches the listeners.
-    renderTile({ artists: ['Mesha'], year: -840 });
+    renderTile({ artists: ['Mesha'], made: { year: -840, month: null, day: null, span: null, circa: false } });
 
     act(() => screen.getByRole('button', { name: /Mesha Stele/ }).focus());
 
@@ -128,9 +128,9 @@ describe('a work in the contents grid', () => {
 
   it('hovers the year the way a person writes one', async () => {
     // The Mesha Stele is of about 840 BC. Printed from the column the tooltip
-    // read "(-840)" while the dialog this tile opens read "840 BC" — the same
-    // disagreement `yearLabel` was extracted to end (#731).
-    renderTile({ artists: ['Mesha'], year: -840 });
+    // read "(-840)" while the dialog this tile opens read "840 BC" — the
+    // disagreement one spelling of a made date ends (`madeWords`, #731).
+    renderTile({ artists: ['Mesha'], made: { year: -840, month: null, day: null, span: null, circa: false } });
 
     fireEvent.mouseOver(screen.getByRole('button', { name: /Mesha Stele/ }));
 

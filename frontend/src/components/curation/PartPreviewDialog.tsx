@@ -85,7 +85,7 @@ export function PartPreviewDialog({ part, onClose, object, onDone }: {
           name: part.storedName ?? part.item.name ?? part.item.ref,
           artists: part.artists ?? [],
           artistsCurated: part.artistsCurated ?? false,
-          year: part.year ?? null,
+          made: part.made ?? null,
           imageUrl: part.imageUrl ?? null,
           imageCredit: part.imageCredit ?? null,
           venueCount: part.venueCount,

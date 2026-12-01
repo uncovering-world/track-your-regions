@@ -3,7 +3,7 @@
  *
  * The Vatican Museums as the development catalogue held them on 2026-10-16:
  * the Art Museums run 170 and the Archaeology run 169 both propose AD 120 for
- * the Apollo Belvedere's year, and the same website for the museum. The
+ * the Apollo Belvedere's made date, and the same website for the museum. The
  * Archaeology run also proposes a subtitle of its own.
  */
 
@@ -33,9 +33,10 @@ beforeEach(() => {
 const PLACE = { id: 6192, external_id: 'Q182955', name: 'Vatican Museums' };
 const WEBSITE: ProposedField = { field: 'metadata.website', old: null, new: 'https://www.museivaticani.va', held: true };
 const SUBTITLE: ProposedField = { field: 'subtitle', old: 'A museum.', new: 'Museums of the Vatican City.', held: true };
+const made = (year: number) => ({ year, month: null, day: null, span: null, circa: false });
 const apollo = (year: number): HeldPart => ({
   kind: 'treasures', item: { ref: 'Q619135', name: 'Apollo Belvedere' },
-  fields: [{ field: 'year', old: -350, new: year, held: true }],
+  fields: [{ field: 'made', old: made(-350), new: made(year), held: true }],
 });
 
 function held(kind: 'Art Museums' | 'Archaeology', over: Partial<ReviewQueueItem> = {}): ReviewQueueItem {
@@ -90,7 +91,7 @@ describe('a fact two kinds propose alike', () => {
 
     await waitFor(() => expect(mockedPublish).toHaveBeenCalledWith(PLACE.id, {
       heldFields: ['metadata.website'],
-      heldParts: [{ kind: 'treasures', ref: 'Q619135', name: 'Apollo Belvedere', fields: ['year'] }],
+      heldParts: [{ kind: 'treasures', ref: 'Q619135', name: 'Apollo Belvedere', fields: ['made'] }],
       expectedSyncLogId: 170,
       membershipId: 30,
     }));
@@ -114,7 +115,7 @@ describe('a fact two kinds propose alike', () => {
       pending_treasures: 1,
       pending_works: [{
         id: 3120, name: 'Belvedere Torso', artists: [], artistsCurated: false,
-        year: null, imageUrl: null, iconic: false, externalId: 'Q1543041',
+        made: null, imageUrl: null, iconic: false, externalId: 'Q1543041',
       }],
     };
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -143,7 +144,7 @@ describe('a fact two kinds propose alike', () => {
       pending_treasures: 1,
       pending_works: [{
         id: 3120, name: 'Belvedere Torso', artists: [], artistsCurated: false,
-        year: null, imageUrl: null, iconic: false, externalId: 'Q1543041',
+        made: null, imageUrl: null, iconic: false, externalId: 'Q1543041',
       }],
     };
     mockedPublish
