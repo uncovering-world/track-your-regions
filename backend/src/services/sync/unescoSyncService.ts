@@ -537,7 +537,7 @@ async function upsertExperience(
     itemPictures: exp.itemPictures,
     metadata: exp.metadata,
     wikidataItems,
-  }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, ...site });
+  }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt, ...site });
 
   // A preview writes nothing downstream either: locations would belong to a row
   // that was never touched.

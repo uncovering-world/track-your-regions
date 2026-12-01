@@ -142,7 +142,7 @@ describe("a rough point's namesakes, asked from the card", () => {
   it('answers nothing for a point a curator has placed, or one another site shows', async () => {
     const id = await point('Cemetery of Congregation');
     expect(await askPointNamesakes(SITE + 1, id, curator, async () => [cemetery])).toBeNull();
-    await pool.query(`UPDATE experience_locations SET curated_fields = '["location"]'::jsonb WHERE id = $1`, [id]);
+    await pool.query(`UPDATE experience_locations SET curated_fields = '{location}' WHERE id = $1`, [id]);
     expect(await askPointNamesakes(SITE, id, curator, async () => [cemetery])).toBeNull();
   });
 });

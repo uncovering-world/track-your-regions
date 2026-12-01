@@ -44,9 +44,9 @@ async function part(
   };
   const placed = await pool.query<{ id: number }>(
     `INSERT INTO experiences (source_id, external_id, name, location, subtitle, image_url, metadata, curated_fields)
-     VALUES ($1, $2, $3, ST_SetSRID(ST_MakePoint(9.0, 47.5), 4326), $4, $5, $6::jsonb, $7::jsonb) RETURNING id`,
+     VALUES ($1, $2, $3, ST_SetSRID(ST_MakePoint(9.0, 47.5), 4326), $4, $5, $6::jsonb, $7::varchar[]) RETURNING id`,
     [sourceId, `part:${ref}`, name, own.subtitle ?? null, own.picture?.url ?? null, JSON.stringify(metadata),
-      JSON.stringify(own.claims ?? [])],
+      own.claims ?? []],
   );
   const partId = placed.rows[0].id;
   await pool.query(

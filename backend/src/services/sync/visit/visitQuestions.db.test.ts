@@ -124,7 +124,7 @@ describe('a run asks a curator about an offered place with nothing to see (#1770
 
   it('asks nothing of a place whose admission a curator pinned, nor of World Heritage', async () => {
     await pool.query(
-      `UPDATE source_records SET curated_fields = '["admission"]'::jsonb,
+      `UPDATE source_records SET curated_fields = '{admission}',
               admission_pin_verdict = 'admitted' WHERE experience_id = $1`,
       [EBORACUM],
     );

@@ -170,7 +170,7 @@ describe('a run reaches its places through its own membership (ADR-0084)', () =>
     // A curator's claim on that membership's type meets the next proposal as a
     // conflict, and leaves the other membership alone.
     await pool.query(
-      `UPDATE source_records SET type = 'site', curated_fields = '["type"]'::jsonb
+      `UPDATE source_records SET type = 'site', curated_fields = '{type}'
         WHERE experience_id = $1 AND source_id = $2`,
       [LOUVRE, archaeology],
     );
@@ -551,14 +551,14 @@ describe('a rewrite a visitor would not notice passes the gate (#1353)', () => {
 
       // A curator's claim keeps the local names.
       await pool.query(
-        `UPDATE experiences SET curated_fields = '["name_local"]'::jsonb WHERE id = $1`, [created.experienceId],
+        `UPDATE experiences SET curated_fields = '{name_local}' WHERE id = $1`, [created.experienceId],
       );
       const claimed = await upsertExperienceRecord(record(straight, { ar: 'newest' }, 1945), { syncLogId: log });
       expect(claimed.changeSet.curatedConflicts.map(f => f.field)).toEqual(['nameLocal.ar']);
       expect((await state()).ar).toBe('newer');
     } finally {
       await pool.query('UPDATE source_records SET pending_change_sync_log_id = NULL WHERE experience_id = $1', [created.experienceId]);
-      await pool.query(`UPDATE experiences SET curated_fields = '[]'::jsonb, name_local = NULL WHERE id = $1`, [created.experienceId]);
+      await pool.query(`UPDATE experiences SET curated_fields = '{}', name_local = NULL WHERE id = $1`, [created.experienceId]);
       await pool.query('DELETE FROM experience_sync_changes WHERE sync_log_id = $1', [log]);
       await pool.query('DELETE FROM experience_sync_logs WHERE id = $1', [log]);
     }
@@ -636,7 +636,7 @@ describe('a claim on a metadata key (#727, ADR-0077 decision 2)', () => {
     await pool.query(
       `UPDATE experiences
           SET metadata = metadata || '{"website": "https://curated.example"}'::jsonb,
-              curated_fields = '["metadata.website"]'::jsonb
+              curated_fields = '{metadata.website}'
         WHERE id = $1`,
       [created.experienceId],
     );

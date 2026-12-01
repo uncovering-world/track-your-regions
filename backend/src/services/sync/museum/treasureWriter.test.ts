@@ -215,16 +215,16 @@ describe('a work arrives marked as unread', () => {
     // the next run, and nothing anywhere says so happened.
     const onUpdate = String(treasureCall()[0]).slice(String(treasureCall()[0]).indexOf('DO UPDATE SET'));
     for (const column of ['name', 'year', 'image_url']) {
-      expect(onUpdate).toContain(`CASE WHEN treasures.curated_fields ? '${column}'`);
+      expect(onUpdate).toContain(`CASE WHEN ('${column}' = ANY(treasures.curated_fields))`);
     }
     // The makers carry the same claim, on an arm of their own because the column
     // is a list and has a second reason to keep what it holds (below).
-    expect(onUpdate).toContain("WHEN treasures.curated_fields ? 'artists'");
+    expect(onUpdate).toContain("WHEN ('artists' = ANY(treasures.curated_fields))");
     // A count and the threshold read off it are a measurement rather than a
     // judgement, so they stay the source's on every run.
     expect(onUpdate).toContain('sitelinks_count = EXCLUDED.sitelinks_count');
-    expect(onUpdate).not.toContain("curated_fields ? 'sitelinks_count'");
-    expect(onUpdate).not.toContain("curated_fields ? 'is_iconic'");
+    expect(onUpdate).not.toContain("('sitelinks_count' = ANY(curated_fields))");
+    expect(onUpdate).not.toContain("('is_iconic' = ANY(curated_fields))");
   });
 
   it('keeps the stored order where the source names the same makers in another order', async () => {
@@ -664,7 +664,7 @@ describe('what a run stores about a work photograph', () => {
     // the credit the curator's picture came with — with only the find spot's
     // own rule applied over it.
     expect(onUpdate).toMatch(
-      /metadata = CASE WHEN treasures\.curated_fields \? 'image_url'[\s\S]*?THEN NULLIF\(\(COALESCE\(CASE[\s\S]*?COALESCE\(treasures\.metadata, '\{\}'::jsonb\)/,
+      /metadata = CASE WHEN \('image_url' = ANY\(treasures\.curated_fields\)\)[\s\S]*?THEN NULLIF\(\(COALESCE\(CASE[\s\S]*?COALESCE\(treasures\.metadata, '\{\}'::jsonb\)/,
     );
   });
 
@@ -892,7 +892,7 @@ describe('what a run stores about where a find was dug up', () => {
     // The key holding JSON null: it is stripped.
     expect(onUpdate).toContain("- 'foundAt'");
     // And the claim guard still chooses which object is kept.
-    expect(onUpdate).toContain("metadata = CASE WHEN treasures.curated_fields ? 'image_url'");
+    expect(onUpdate).toContain("metadata = CASE WHEN ('image_url' = ANY(treasures.curated_fields))");
   });
 
   it('reports a moved find spot the way it reports a moved credit', async () => {
@@ -972,7 +972,7 @@ describe('what a run stores about where a find was dug up', () => {
       String(treasureCall()[0]).indexOf('DO UPDATE SET'),
     );
     const claimArm = onUpdate.slice(
-      onUpdate.indexOf("metadata = CASE WHEN treasures.curated_fields ? 'image_url'"),
+      onUpdate.indexOf("metadata = CASE WHEN ('image_url' = ANY(treasures.curated_fields))"),
       onUpdate.indexOf('updated_at = NOW()'),
     );
     // The claimed arm rebuilds from the stored object, never from the run's.
@@ -1044,9 +1044,9 @@ describe('a visible work under a gated source', () => {
     // row's own state — never the link's, and never EXCLUDED's.
     const gate = "OR ((SELECT requires_curation FROM experience_sources WHERE id = $12)";
     for (const column of ['name', 'year', 'image_url']) {
-      expect(onUpdate, column).toContain(`${column} = CASE WHEN treasures.curated_fields ? '${column}' ${gate}`);
+      expect(onUpdate, column).toContain(`${column} = CASE WHEN ('${column}' = ANY(treasures.curated_fields)) ${gate}`);
     }
-    expect(onUpdate).toContain(`WHEN treasures.curated_fields ? 'artists' ${gate}`);
+    expect(onUpdate).toContain(`WHEN ('artists' = ANY(treasures.curated_fields)) ${gate}`);
     expect(onUpdate).toContain("AND treasures.curation_state <> 'pending')");
     expect(onUpdate).not.toContain('EXCLUDED.curation_state');
     // The credit follows its picture — held with it, or the row would name the
@@ -1056,7 +1056,7 @@ describe('a visible work under a gated source', () => {
     // museum unable to gain a credit for as long as the gate stands, with
     // nothing recorded and no card to apply it from (the review of #717).
     expect(onUpdate).toContain(
-      `metadata = CASE WHEN treasures.curated_fields ? 'image_url'\n                             OR (${gate.slice(3)}`,
+      `metadata = CASE WHEN ('image_url' = ANY(treasures.curated_fields))\n                             OR (${gate.slice(3)}`,
     );
     // The stored object kept, with only the find spot's own rule applied over
     // it: the credit is the picture's and is held with it, the find spot is the

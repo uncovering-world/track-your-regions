@@ -43,7 +43,7 @@ import { passOf } from './passes.js';
 import { refreshRobotsForRun } from '../robots/robotsSignals.js';
 import type { LifetimeView } from './lifetimeWrites.js';
 import { readLifetimes } from './places/lifetime.js';
-import { wikidataRunDoor } from './subset/runDoor.js';
+import { wikidataReadDay, wikidataRunDoor } from './subset/runDoor.js';
 import { SPARQL_WAIT_BUDGET_MS, WaitBudget, wikidataDoor } from './wikidataUtils.js';
 
 // =============================================================================
@@ -337,6 +337,7 @@ export async function orchestrateSync<T>(
       onLocationsChanged: (experienceId) => movedExperiences.add(experienceId),
       withdrawalSkippedReason,
       lifetimes: await runLifetimes(config, items, progress),
+      readAt: await wikidataReadDay(sourceId),
     };
     await processItemsLoop(config, items, progress, errorDetails, changes, context);
     // The loop reads the flag before each item, so a press during the last one

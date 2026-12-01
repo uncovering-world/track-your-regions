@@ -262,7 +262,7 @@ describe('every line of a serial site is a part, the one named like the site too
     await writeExperienceLocations(THEBES, [KARNAK, LUXOR], run);
     const karnak = (await parts(THEBES)).find(p => p.external_ref === '87-001')!;
     await pool.query(
-      `UPDATE experiences SET name = 'Karnak Temple Complex', curated_fields = '["name"]' WHERE id = $1`, [karnak.part_id],
+      `UPDATE experiences SET name = 'Karnak Temple Complex', curated_fields = '{name}' WHERE id = $1`, [karnak.part_id],
     );
     await pool.query('UPDATE experience_locations SET experience_id = $1 WHERE id = $2', [THEBES, karnak.location_id]);
     await pool.query('DELETE FROM source_records WHERE experience_id = $1 AND whole_id = $2', [karnak.part_id, THEBES]);

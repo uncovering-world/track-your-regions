@@ -163,7 +163,7 @@ describe('writeExperienceLocations — the delta it reports', () => {
     // source's point is inserted as a new row and the corrected one is marked
     // withdrawn. Paired by reference alone, it reaches the arm that protects it.
     const pairing = String(statements.find(s => s.includes('CREATE TEMP TABLE paired_rows')));
-    expect(pairing).toContain("el.curated_fields ? 'location'");
+    expect(pairing).toContain("('location' = ANY(el.curated_fields))");
     // Null-safe on purpose, and the fragment's docblock argues it: made strict,
     // this excludes the one row it most needs to cover, since `samePointSql`
     // falls back to exact coordinate equality when there is no reference — so a
@@ -297,7 +297,7 @@ describe('a visible point under a gated source', () => {
     // insert arm reads the gate, so the two cannot disagree.
     // A qualifier added to the stored name passes the gate (#1353), and so does
     // a rewrite of its typesetting alone (#1834).
-    expect(kept).toMatch(/name = CASE WHEN el\.curated_fields \? 'name'\s+OR \(\(\(SELECT requires_curation FROM experience_sources WHERE id = \$\d+\)[\s\S]*el\.curation_state <> 'pending'\)\s+AND NOT \(COALESCE\(length\(el\.name\) > 0[\s\S]*left\(i\.name, length\(el\.name\)\) = el\.name[\s\S]*substr\(i\.name, length\(el\.name\) \+ 1\) ~ [\s\S]*, false\) OR COALESCE\(el\.name <> i\.name\s+AND i\.name !~ [\s\S]*normalize\(el\.name, NFC\)[\s\S]*\)\) THEN el\.name ELSE i\.name END/);
+    expect(kept).toMatch(/name = CASE WHEN \('name' = ANY\(el\.curated_fields\)\)\s+OR \(\(\(SELECT requires_curation FROM experience_sources WHERE id = \$\d+\)[\s\S]*el\.curation_state <> 'pending'\)\s+AND NOT \(COALESCE\(length\(el\.name\) > 0[\s\S]*left\(i\.name, length\(el\.name\)\) = el\.name[\s\S]*substr\(i\.name, length\(el\.name\) \+ 1\) ~ [\s\S]*, false\) OR COALESCE\(el\.name <> i\.name\s+AND i\.name !~ [\s\S]*normalize\(el\.name, NFC\)[\s\S]*\)\) THEN el\.name ELSE i\.name END/);
     expect(kept).toMatch(/RETURNING[\s\S]*'qualifier'[\s\S]*'typography' END AS name_pass/);
     // The guard's own expression answers for the report, on the row the
     // statement locked — the arrangement that keeps the write and the record
@@ -305,7 +305,7 @@ describe('a visible point under a gated source', () => {
     expect(kept).toMatch(/RETURNING[\s\S]*AS was_held/);
     // The coordinate is not behind the hold: a kept row is within ten metres of
     // the source's point, the same place written more precisely (ADR-0027).
-    expect(kept).toMatch(/location = CASE WHEN el\.curated_fields \? 'location' THEN el\.location\s+ELSE ST_SetSRID/);
+    expect(kept).toMatch(/location = CASE WHEN \('location' = ANY\(el\.curated_fields\)\) THEN el\.location\s+ELSE ST_SetSRID/);
   });
 
   it('reports the rename as held, and points the object at the run inside the transaction', async () => {

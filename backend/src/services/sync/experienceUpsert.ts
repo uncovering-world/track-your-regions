@@ -107,6 +107,8 @@ import { decideHeritage, withHeritageChanges, writeHeritage, type HeritageDecisi
 import { fieldsKeptAsStored, keptAsStored, reportedArticle } from './sourceView.js';
 import { catalogueName, type NamedRecord } from './nameTwins.js';
 import { withChosenCoordinate } from './itemCoordinate.js';
+import { claimedSql } from '../../db/claims.js';
+import { withReadings } from './fieldEvidence.js';
 
 export interface ExperienceUpsertParams {
   sourceId: number;
@@ -325,7 +327,7 @@ const SNAPSHOT_COLUMNS = [
  * membership `sm`: both are the membership's (ADR-0084), since a place in two
  * kinds has a type in each.
  */
-const MEMBERSHIP_TYPE_SELECT = `sm.type, sm.curated_fields ? 'type' AS type_claimed`;
+const MEMBERSHIP_TYPE_SELECT = `sm.type, ${claimedSql('sm', 'type')} AS type_claimed`;
 
 /** What the run proposes of its change set: nothing where its own membership refuses the place (`REFUSED_WRITER`). */
 function proposedBy(stored: Record<string, unknown> | null, changeSet: ChangeSetResult): ChangeSetResult {
@@ -411,7 +413,7 @@ function ownerListedSql(alias: string): string {
  * curator's claim, a source that reads no extents ($34), or an outline another
  * source drew. `$1` is the run's source.
  */
-const KEEPS_OUTLINE = `(experiences.curated_fields ? 'boundary' OR NOT $34::boolean
+const KEEPS_OUTLINE = `(${claimedSql('experiences', 'boundary')} OR NOT $34::boolean
   OR (experiences.boundary IS NOT NULL AND experiences.boundary_source_id IS NOT NULL
       AND experiences.boundary_source_id <> $1::integer
       AND ${ownerListedSql('experiences.')}))`;
@@ -571,6 +573,8 @@ export interface UpsertOptions {
   heritage?: HeritageReading;
   /** A new membership waits for a curator whatever its source's gate: a delisted site taken in from Wikidata (`delistedSites.ts`). */
   arrivesHeld?: boolean;
+  /** The day the run read its Wikidata answers (`SyncRunContext.readAt`); absent, today. */
+  readAt?: string;
 }
 
 /** The run's own record of the place, and a curator's claims on it, where it holds one. */
@@ -811,7 +815,8 @@ export async function upsertExperienceRecord(
   // than what the source proposed.
   const params = tidiedParams(rawParams);
   const lifetime = options.lifetimes?.get(params.externalId);
-  if (options.dryRun) return previewUpsert(params, lifetime, options.heritage);
+  // Every field the outcome proposes carries what the run read it from (`fieldEvidence.ts`).
+  if (options.dryRun) return withReadings(await previewUpsert(params, lifetime, options.heritage), params, options.readAt);
 
   const client = await pool.connect();
   let unusable: Error | undefined;
@@ -819,7 +824,7 @@ export async function upsertExperienceRecord(
     await client.query('BEGIN');
     const outcome = await writeUnderLock(client, params, options, lifetime);
     await client.query('COMMIT');
-    return outcome;
+    return withReadings(outcome, params, options.readAt);
   } catch (error) {
     // A client whose ROLLBACK also failed must be destroyed, not pooled: it
     // would otherwise carry an open transaction into the next request.
@@ -982,13 +987,13 @@ async function writeUnderLock(
         -- typesetting alone for the texts, a subtitle where the place holds none
         -- (ADR-0133), and every rewrite of a field no reader is shown, the local
         -- names and the countries (ADR-0139). A curator's claim keeps it always.
-        name = CASE WHEN experiences.curated_fields ? 'name' OR (${HELD} AND NOT ${PASSES('name')})
+        name = CASE WHEN ${claimedSql('experiences', 'name')} OR (${HELD} AND NOT ${PASSES('name')})
                     THEN experiences.name ELSE EXCLUDED.name END,
-        name_local = CASE WHEN experiences.curated_fields ? 'name_local' OR (${HELD} AND NOT ${PASSES('name_local')})
+        name_local = CASE WHEN ${claimedSql('experiences', 'name_local')} OR (${HELD} AND NOT ${PASSES('name_local')})
                           THEN experiences.name_local ELSE EXCLUDED.name_local END,
-        subtitle = CASE WHEN experiences.curated_fields ? 'subtitle' OR (${HELD} AND NOT ${PASSES('subtitle')})
+        subtitle = CASE WHEN ${claimedSql('experiences', 'subtitle')} OR (${HELD} AND NOT ${PASSES('subtitle')})
                         THEN experiences.subtitle ELSE EXCLUDED.subtitle END,
-        description = CASE WHEN experiences.curated_fields ? 'description' OR (${HELD} AND NOT ${PASSES('description')})
+        description = CASE WHEN ${claimedSql('experiences', 'description')} OR (${HELD} AND NOT ${PASSES('description')})
                            THEN experiences.description ELSE EXCLUDED.description END,
         -- Behind a claim but not behind the gate. Tags are labels the import
         -- derives from facts it also stores by name -- the landmark's type --
@@ -1000,7 +1005,7 @@ async function writeUnderLock(
         -- deliberate write is not a measurement the run can be right about.
         -- computeChangeSet reports tags nowhere, so nothing written here waits
         -- on anybody.
-        tags = CASE WHEN experiences.curated_fields ? 'tags' THEN experiences.tags ELSE EXCLUDED.tags END,
+        tags = CASE WHEN ${claimedSql('experiences', 'tags')} THEN experiences.tags ELSE EXCLUDED.tags END,
         -- A record shown by its parts holds no point (ADR-0218): the run's coordinate
         -- for it is its record's view alone (reported_location below). An
         -- edition's coordinate is derived from its casts, and written past
@@ -1008,14 +1013,14 @@ async function writeUnderLock(
         -- (ADR-0145). A curator's claim still keeps it.
         -- A short move passes the gate too (ADR-0140, the diff's 'short-move').
         location = CASE WHEN ${shownByPartsSql('experiences')} THEN NULL
-                        WHEN experiences.curated_fields ? 'location' THEN experiences.location
+                        WHEN ${claimedSql('experiences', 'location')} THEN experiences.location
                         WHEN $28::boolean THEN EXCLUDED.location
                         WHEN ${HELD} AND NOT ${PASSES('location')} THEN experiences.location ELSE EXCLUDED.location END,
-        country_codes = CASE WHEN experiences.curated_fields ? 'country_codes' OR (${HELD} AND NOT ${PASSES('country_codes')})
+        country_codes = CASE WHEN ${claimedSql('experiences', 'country_codes')} OR (${HELD} AND NOT ${PASSES('country_codes')})
                              THEN experiences.country_codes ELSE EXCLUDED.country_codes END,
-        country_names = CASE WHEN experiences.curated_fields ? 'country_names' OR (${HELD} AND NOT ${PASSES('country_names')})
+        country_names = CASE WHEN ${claimedSql('experiences', 'country_names')} OR (${HELD} AND NOT ${PASSES('country_names')})
                              THEN experiences.country_names ELSE EXCLUDED.country_names END,
-        image_url = CASE WHEN experiences.curated_fields ? 'image_url' OR ${HELD} THEN experiences.image_url ELSE EXCLUDED.image_url END,
+        image_url = CASE WHEN ${claimedSql('experiences', 'image_url')} OR ${HELD} THEN experiences.image_url ELSE EXCLUDED.image_url END,
         -- A claim on this column is always per key -- 'metadata.website',
         -- 'metadata.wikipediaUrl' -- and re-applies just that key over whatever the
         -- source sent, so an unclaimed key still updates (#488). No claim holds
@@ -1062,7 +1067,7 @@ async function writeUnderLock(
                -- where the column is written, so a claim made while the run was
                -- collecting — which that snapshot cannot see — still keeps its
                -- credit, as the treasures upsert keeps a work's for the same window.
-               || CASE WHEN experiences.curated_fields ? 'image_url'
+               || CASE WHEN ${claimedSql('experiences', 'image_url')}
                         AND experiences.metadata ? 'imageCredit'
                        THEN jsonb_build_object('imageCredit', experiences.metadata -> 'imageCredit')
                        ELSE '{}'::jsonb END
@@ -1146,7 +1151,7 @@ async function writeUnderLock(
         -- replaces none, a word outside it, or another of its words: the diff's
         -- 'type-outside-vocabulary' (ADR-0135) and 'type-within-vocabulary'
         -- (ADR-0193).
-        type = CASE WHEN ${MEMBERSHIPS}.curated_fields ? 'type' THEN ${MEMBERSHIPS}.type
+        type = CASE WHEN ${claimedSql(MEMBERSHIPS, 'type')} THEN ${MEMBERSHIPS}.type
                     WHEN ${HELD} AND NOT ($31::text[] IS NOT NULL
                                           AND EXCLUDED.type IS NOT NULL
                                           AND EXCLUDED.type = ANY($31::text[]))
@@ -1169,9 +1174,9 @@ async function writeUnderLock(
         -- for the line. Not over a curator's refusal, whose code is the
         -- curator's; a refusal of the run's own is given back by the admission
         -- step after this (restoreAdmission), which keeps this code.
-        admission_code = CASE WHEN ${MEMBERSHIPS}.admission = 'refused' AND ${MEMBERSHIPS}.curated_fields ? 'admission'
+        admission_code = CASE WHEN ${MEMBERSHIPS}.admission = 'refused' AND ${claimedSql(MEMBERSHIPS, 'admission')}
                               THEN ${MEMBERSHIPS}.admission_code ELSE EXCLUDED.admission_code END,
-        admission_evidence = CASE WHEN ${MEMBERSHIPS}.admission = 'refused' AND ${MEMBERSHIPS}.curated_fields ? 'admission'
+        admission_evidence = CASE WHEN ${MEMBERSHIPS}.admission = 'refused' AND ${claimedSql(MEMBERSHIPS, 'admission')}
                                   THEN ${MEMBERSHIPS}.admission_evidence ELSE EXCLUDED.admission_evidence END,
         wikidata_items = COALESCE(EXCLUDED.wikidata_items, ${MEMBERSHIPS}.wikidata_items),
         updated_at = NOW()

@@ -74,7 +74,7 @@ describe('writeFoundPicture', () => {
     mockedQuery.mockResolvedValueOnce({ rowCount: 0 });
 
     expect(await writeFoundPicture(126, COMMONS, CREDIT)).toBe('kept');
-    expect(String(mockedQuery.mock.calls[0][0])).toContain("curated_fields ? 'image_url'");
+    expect(String(mockedQuery.mock.calls[0][0])).toContain("('image_url' = ANY(experiences.curated_fields))");
   });
 });
 
@@ -88,6 +88,6 @@ describe('clearUnshowablePicture', () => {
     const sql = String(mockedQuery.mock.calls[0][0]);
     expect(sql).toContain('image_url = NULL');
     expect(sql).toContain("- 'imageCredit'");
-    expect(sql).toContain("curated_fields ? 'image_url'");
+    expect(sql).toContain("('image_url' = ANY(experiences.curated_fields))");
   });
 });

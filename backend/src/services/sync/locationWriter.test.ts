@@ -138,7 +138,7 @@ describe('writeExperienceLocations', () => {
     // The same question `noNameOffered` asks, `COALESCE` included: that guard folds
     // the empty string the UNESCO parser makes of a malformed `name:`, and a term
     // written `IS NULL` would leave exactly that row paying for a silent report.
-    expect(String(sql)).toMatch(/el\.curated_fields \? 'name' AND COALESCE\(i\.name, ''\) = ''/);
+    expect(String(sql)).toMatch(/\('name' = ANY\(el\.curated_fields\)\) AND COALESCE\(i\.name, ''\) = ''/);
     // Only where the source offers nothing: a name it does offer is a conflict the
     // keeping arm has to compute, which is what ADR-0029 decision 5 keeps it for.
     expect(String(sql)).toMatch(/el\.name IS NOT DISTINCT FROM i\.name/);

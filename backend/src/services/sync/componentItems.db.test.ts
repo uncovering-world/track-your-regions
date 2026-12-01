@@ -31,9 +31,9 @@ async function point(ref: string, lon: number, membershipId: number): Promise<vo
 /** The item a part's record holds, and a curator's claim on it, as the run would find it. */
 async function recordItem(ref: string, item: string, claimed: boolean): Promise<void> {
   await pool.query(
-    `UPDATE source_records SET wikidata_items = ARRAY[$3], curated_fields = $4::jsonb
+    `UPDATE source_records SET wikidata_items = ARRAY[$3], curated_fields = $4::varchar[]
       WHERE source_id = 10 AND whole_id = $1 AND external_id = $2`,
-    [PILES, ref, item, JSON.stringify(claimed ? ['wikidata_items'] : [])],
+    [PILES, ref, item, claimed ? ['wikidata_items'] : []],
   );
 }
 

@@ -10,6 +10,7 @@
 import { pool } from '../../db/index.js';
 import { isCommonsPictureUrl } from '../../types/urlSafety.js';
 import type { ImageCredit } from './imageCredit.js';
+import { claimedSql } from '../../db/claims.js';
 
 /**
  * What became of one picture a repair tried to put on a row.
@@ -35,8 +36,8 @@ export type PictureWrite = 'written' | 'kept' | 'refused';
  * can clear a wrong photograph (`imageUrl: ''` is an accepted edit), which
  * claims `image_url` and leaves a row a repair's own WHERE selects — so without
  * the clause, the next click puts the source's picture back over that decision.
- * `COALESCE` because `curated_fields` is nullable and `NULL ? 'x'` is NULL,
- * which would skip every unclaimed row rather than write it.
+ * `curated_fields` is `NOT NULL`, so the test answers false on an unclaimed
+ * row rather than NULL.
  *
  * The credit goes in the same statement, so no moment exists in which the card
  * shows a photograph nobody is named for — and the credit that was there goes
@@ -64,7 +65,7 @@ export async function writeFoundPicture(
             metadata = (COALESCE(metadata, '{}'::jsonb) - 'imageCredit') || $2::jsonb,
             updated_at = NOW()
       WHERE id = $3
-        AND NOT COALESCE(curated_fields ? 'image_url', false)`,
+        AND NOT ${claimedSql('experiences', 'image_url')}`,
     [imageUrl, JSON.stringify(credit ? { imageCredit: credit } : {}), experienceId],
   );
   return (written.rowCount ?? 0) > 0 ? 'written' : 'kept';
@@ -90,7 +91,7 @@ export async function clearUnshowablePicture(experienceId: number): Promise<bool
             metadata = COALESCE(metadata, '{}'::jsonb) - 'imageCredit',
             updated_at = NOW()
       WHERE id = $1
-        AND NOT COALESCE(curated_fields ? 'image_url', false)`,
+        AND NOT ${claimedSql('experiences', 'image_url')}`,
     [experienceId],
   );
   return (cleared.rowCount ?? 0) > 0;

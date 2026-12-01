@@ -45,6 +45,7 @@
 import { LOCATION_UNCHANGED_METERS } from '@tyr/shared/moves';
 import type { ContentItem, ContentItemChange, ContentsDelta } from './types.js';
 import { pointChanges } from './contentsChangeSet.js';
+import { claimedSql } from '../../db/claims.js';
 
 /**
  * When a stored row's reference is the one the source is offering: equal, or
@@ -209,7 +210,7 @@ export function claimedPointSql(alias: string): string {
   // any distance, so the geometry that tells Pompeii's renumbering from
   // Getbol's (ADR-0090 decision 2) cannot speak here, and a claimed Boseong
   // (1591-004) would take Gochang's 1591bis-004.
-  return `${alias}.curated_fields ? 'location'
+  return `${claimedSql(alias, 'location')}
         AND ${alias}.external_ref IS NOT DISTINCT FROM i.external_ref`;
 }
 
@@ -228,7 +229,7 @@ export function claimedPointSql(alias: string): string {
  * unable to recognise the row it is holding.
  */
 export function claimed(column: 'name' | 'location'): string {
-  return `CASE WHEN el.curated_fields ? '${column}'`;
+  return `CASE WHEN ${claimedSql('el', column)}`;
 }
 
 /** An empty delta, for the paths on which the writer performed nothing. */

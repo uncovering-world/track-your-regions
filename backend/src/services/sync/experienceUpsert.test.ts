@@ -638,13 +638,13 @@ describe('metadata is guarded per claimed key, not per column', () => {
     const [text] = upsert();
     // No claim holds the whole column (ADR-0077 decision 3): the arm that keeps
     // the stored object is the gate's hold alone...
-    expect(text).not.toMatch(/curated_fields \? 'metadata'/);
+    expect(text).not.toMatch(/\('metadata' = ANY\((?:experiences\.)?curated_fields\)\)/);
     expect(assignmentsOf(text).get('metadata')).toMatch(/^CASE\s+WHEN \(SELECT held FROM hold\)\s+THEN/);
     // ...and a per-key claim re-applies just the keys bound as $30 —
     // `claimedMetadataKeys`, the list the diff reads too — over the source
     // object, which is the LEFT operand of `||` so the claim wins for its key.
     expect(text).toMatch(/ELSE COALESCE\(EXCLUDED\.metadata, '\{\}'::jsonb\) END\) \|\| COALESCE\(\(\s*SELECT jsonb_object_agg\(claimed\.k, experiences\.metadata -> claimed\.k\)\s*FROM unnest\(\$30::text\[\]\) AS claimed\(k\)/);
-    expect(text).not.toMatch(/jsonb_array_elements_text\(experiences\.curated_fields\)/);
+    expect(text).not.toMatch(/unnest\(experiences\.curated_fields\)/);
   });
 
   it('gives a claim on a metadata key one answer on both sides', async () => {
@@ -834,7 +834,7 @@ describe('a gated run holds a visible place\'s content, not an unread one\'s', (
     // claimed there, and the place carries none.
     expect(assigned.has('type')).toBe(false);
     const typeArm = assignmentsIn(membershipSetListOf(upsert()[0])).get('type');
-    expect(typeArm).toMatch(/^CASE WHEN source_records\.curated_fields \? 'type' THEN source_records\.type/);
+    expect(typeArm).toMatch(/^CASE WHEN \('type' = ANY\(source_records\.curated_fields\)\) THEN source_records\.type/);
     expect(typeArm).toContain(HOLD);
     expect(typeArm).toContain('THEN source_records.type ELSE EXCLUDED.type END');
   });
@@ -848,7 +848,7 @@ describe('a gated run holds a visible place\'s content, not an unread one\'s', (
     // curator can set these through the edit endpoint and a person's write is not
     // a measurement. Both halves examined, since an arm that dropped the claim
     // with the hold would also pass a test that only checked the hold was gone.
-    expect(assignmentsOf(upsert()[0]).get('tags')).toMatch(/^CASE WHEN experiences\.curated_fields \? 'tags' THEN experiences\.tags ELSE EXCLUDED\.tags END,?$/);
+    expect(assignmentsOf(upsert()[0]).get('tags')).toMatch(/^CASE WHEN \('tags' = ANY\(experiences\.curated_fields\)\) THEN experiences\.tags ELSE EXCLUDED\.tags END,?$/);
   });
 
   it('tells the statement the answer the locked read gave, once', async () => {
@@ -1215,7 +1215,7 @@ describe('the credit under a picture a curator owns', () => {
     await upsertExperienceRecord(PARAMS, { syncLogId: 42 });
 
     const metadata = /metadata = CASE[\s\S]*?END,/.exec(upsert()[0])?.[0] ?? '';
-    expect(metadata).toMatch(/curated_fields \? 'image_url'[\s\S]*metadata \? 'imageCredit'[\s\S]*jsonb_build_object\('imageCredit'/);
+    expect(metadata).toMatch(/\('image_url' = ANY\(experiences\.curated_fields\)\)[\s\S]*metadata \? 'imageCredit'[\s\S]*jsonb_build_object\('imageCredit'/);
   });
 });
 
@@ -1259,7 +1259,7 @@ describe('the extent a run writes', () => {
     // What says the polygon moved is the change set (the `boundary` hash, the
     // test below), filed as written because it was.
     const assigned = assignmentsOf(upsert()[0]);
-    const keeps = "CASE WHEN (experiences.curated_fields ? 'boundary' OR NOT $34::boolean "
+    const keeps = "CASE WHEN (('boundary' = ANY(experiences.curated_fields)) OR NOT $34::boolean "
       + 'OR (experiences.boundary IS NOT NULL AND experiences.boundary_source_id IS NOT NULL '
       + 'AND experiences.boundary_source_id <> $1::integer AND EXISTS (SELECT 1 FROM source_records owner_m '
       + 'WHERE owner_m.experience_id = experiences.id AND owner_m.source_id = experiences.boundary_source_id))) ';

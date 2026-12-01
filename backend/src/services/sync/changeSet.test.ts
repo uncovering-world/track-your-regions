@@ -715,8 +715,8 @@ describe('a local name is a fact of its own', () => {
   });
 
   it('reports every language as refused where a curator claims the column', () => {
-    // `name_local` is claimed whole — the upsert's guard is `curated_fields ?
-    // 'name_local'` and keeps or replaces the map entire — so a claim covers every
+    // `name_local` is claimed whole — the upsert's guard is the
+    // claim on 'name_local' and keeps or replaces the map entire — so a claim covers every
     // language under it. Resolved by `claimKeyFor`'s family lookup; without it the
     // run would report the source's names as applied while the upsert kept the
     // curator's, which is the changeset lying about what the run did.

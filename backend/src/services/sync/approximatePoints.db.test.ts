@@ -108,7 +108,7 @@ describe('how roughly the list placed a component', () => {
     await writeExperienceLocations(SITE, points, { syncLogId: null, sourceId: UNESCO, components: true });
     // As correctPoint leaves it: the coordinate claimed, the mark cleared.
     await pool.query(
-      `UPDATE experience_locations SET curated_fields = '["location"]'::jsonb, approximate = NULL
+      `UPDATE experience_locations SET curated_fields = '{location}', approximate = NULL
         WHERE external_ref = '1011-007'
           AND (experience_id = $1 OR experience_id IN (SELECT part_id FROM experience_parts WHERE whole_id = $1))`,
       [SITE],
@@ -182,16 +182,16 @@ describe("the line's record holds how roughly the list placed it", () => {
       { ref: '1011-007', rough: 'whole-minute' },
     ]);
 
-    const claim = (fields: string) => pool.query(
-      `UPDATE experience_locations el SET curated_fields = $2::jsonb WHERE external_ref = '1011-007' AND (${OF_SITE})`,
+    const claim = (fields: string[]) => pool.query(
+      `UPDATE experience_locations el SET curated_fields = $2::varchar[] WHERE external_ref = '1011-007' AND (${OF_SITE})`,
       [SITE, fields],
     );
     // A curator who keeps the list's point answers where it stands: same coordinate, a claim on it.
-    await claim('["location"]');
+    await claim(['location']);
     expect((await read()).find(p => p.ref === '1011-007')?.approximate).toBeNull();
     expect((await records()).find(r => r.ref === '1011-007')?.rough).toBe('whole-minute');
     // The claim taken back, the point is the list's rough one again, with no run in between.
-    await claim('[]');
+    await claim([]);
     expect((await read()).find(p => p.ref === '1011-007')?.approximate).toBe('whole-minute');
   });
 

@@ -27,6 +27,7 @@
 import type { PoolClient } from 'pg';
 import { shortMovePassesSql } from '../../db/shortMove.js';
 import type { ContentItemChange } from './types.js';
+import { claimedSql } from '../../db/claims.js';
 
 /** One point that took its short move: the stored point, and the coordinate it moved to. */
 export interface ShortMove {
@@ -58,7 +59,7 @@ export async function settleShortMoves(
           AND arrived.curation_state = 'pending' AND arrived.refused_at IS NULL
           AND old.curation_state = 'verified'
           AND old.external_ref IS NOT NULL AND old.external_ref = arrived.external_ref
-          AND NOT old.curated_fields ? 'location'
+          AND NOT ${claimedSql('old', 'location')}
           -- The membership that places the arrival placed the old point as
           -- its own, not adopted from another source under another
           -- reference (ADR-0137): another source's point is never moved

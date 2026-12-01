@@ -58,6 +58,7 @@ import type { QueryResult } from 'pg';
 import { inTransaction, pool } from '../../db/index.js';
 import { logCurationActs } from '../../db/curationLogWriter.js';
 import { MEMBERSHIPS, admissionPinnedSql, kindRecordSql, sourcePlacesSql } from '../../db/membership.js';
+import { claimedSql } from '../../db/claims.js';
 
 // The pin is the membership's since #822 and is spelled in db/membership.ts,
 // where every reader of it can reach it; re-exported here so the writers and
@@ -342,7 +343,7 @@ export async function filePutBackTypes(
       AND m.external_id = v.external_id
       AND m.admission = 'admitted'
       AND ${admissionPinnedSql('m')}
-      AND NOT m.curated_fields ? 'type'
+      AND NOT ${claimedSql('m', 'type')}
       AND m.type IS DISTINCT FROM v.type`;
   const params = [sourceId, typed.map((r) => r.externalId), typed.map((r) => r.type)];
 

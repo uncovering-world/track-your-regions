@@ -380,13 +380,18 @@ const CURATION_LOG_WRITE = 'experience_curation_log is written by its writer mod
 const CURATION_LOG_WRITE_RULES = spelledWriteRules('experience_curation_log', CURATION_LOG_WRITE);
 
 /**
- * A run's record of what it proposed, written once and never rewritten (a
- * changeset is what happened, ADR-0020): `recordSyncChanges` in
- * `src/services/sync/changeRecorder.ts`.
+ * A run's record of what it proposed, its change rows and their field rows,
+ * written once and never rewritten (a changeset is what happened, ADR-0020):
+ * `recordSyncChanges` in `src/services/sync/changeRecorder.ts`, and the specs'
+ * `insertChange`, which writes a fixture the same way.
  */
-const SYNC_CHANGE_WRITE = 'experience_sync_changes is written by its writer module only (ADR-0077): a run records its '
-  + 'changes through recordSyncChanges in src/services/sync/changeRecorder.ts, and nothing rewrites them.';
-const SYNC_CHANGE_WRITE_RULES = spelledWriteRules('experience_sync_changes', SYNC_CHANGE_WRITE);
+const SYNC_CHANGE_WRITE = 'experience_sync_changes and experience_sync_change_fields are written by their writer module '
+  + 'only (ADR-0077): a run records its changes through recordSyncChanges in src/services/sync/changeRecorder.ts, '
+  + 'and nothing rewrites them.';
+const SYNC_CHANGE_WRITE_RULES = [
+  ...spelledWriteRules('experience_sync_changes', SYNC_CHANGE_WRITE),
+  ...spelledWriteRules('experience_sync_change_fields', SYNC_CHANGE_WRITE),
+];
 
 /**
  * A place's membership in a kind: the curator's writes in
@@ -936,7 +941,7 @@ export default [
     },
   },
   {
-    files: ['src/services/sync/changeRecorder.ts'],
+    files: ['src/services/sync/changeRecorder.ts', 'src/testSupport/changes.ts'],
     rules: {
       'no-restricted-syntax': restrictedSyntaxWithout(SYNC_CHANGE_WRITE_RULES),
     },

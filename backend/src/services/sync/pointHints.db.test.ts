@@ -106,7 +106,7 @@ describe('where a roughly placed component may stand', () => {
     await findPointHints(SITE);
     expect((await hintsOf(gayaneh)).length).toBe(2);
 
-    await pool.query(`UPDATE experience_locations SET curated_fields = '["location"]'::jsonb WHERE id = $1`, [gayaneh]);
+    await pool.query(`UPDATE experience_locations SET curated_fields = '{location}' WHERE id = $1`, [gayaneh]);
     expect(await findPointHints()).toMatchObject({ points: expect.any(Number) });
     expect(await hintsOf(gayaneh)).toEqual([]);
   });

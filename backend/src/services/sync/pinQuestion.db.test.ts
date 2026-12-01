@@ -53,7 +53,7 @@ beforeEach(async () => {
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curated_fields,
        admission_pin_verdict, admission_pin_code, admission_pin_evidence)
-     SELECT $1, s.kind_id, s.id, $2, 'admitted', '["admission"]', 'refused', $3, $5 FROM experience_sources s WHERE s.id = $4`,
+     SELECT $1, s.kind_id, s.id, $2, 'admitted', '{admission}', 'refused', $3, $5 FROM experience_sources s WHERE s.id = $4`,
     [GARDNER, QID, ANSWERED.code, sourceId, JSON.stringify(ANSWERED.evidence)],
   );
 });
@@ -163,7 +163,7 @@ describe("a run's question about a curator's admission pin (#1367)", () => {
   });
 
   it('asks nothing about a row whose pin was handed back while the run ran', async () => {
-    await pool.query("UPDATE source_records SET curated_fields = '[]' WHERE experience_id = $1", [GARDNER]);
+    await pool.query("UPDATE source_records SET curated_fields = '{}' WHERE experience_id = $1", [GARDNER]);
     await run([{ externalId: QID, why: MUSEUM_SITE }], []);
 
     expect((await membership()).admission_question_verdict).toBeNull();
@@ -218,7 +218,7 @@ describe("a run started to ask again about the source's pins (#1370)", () => {
 
 describe('a question stands only on a pinned row', () => {
   it('is refused by the schema on a row nobody pinned', async () => {
-    await pool.query("UPDATE source_records SET curated_fields = '[]' WHERE experience_id = $1", [GARDNER]);
+    await pool.query("UPDATE source_records SET curated_fields = '{}' WHERE experience_id = $1", [GARDNER]);
     await expect(pool.query(
       `UPDATE source_records
           SET admission_question_verdict = 'refused', admission_questioned_at = NOW() WHERE experience_id = $1`,
