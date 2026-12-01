@@ -1321,17 +1321,19 @@ export async function writeExperienceLocations(
   }
 }
 
-/** A component's reference and the Wikidata item it resolved to, or null for none. */
+/** A component's reference and the Wikidata item it resolved to. */
 export interface ComponentItem {
   ref: string;
-  item: string | null;
+  item: string;
 }
 
 /**
  * Record each component point's Wikidata item (#1269), every run: the item
- * whose World Heritage Site ID equals the point's reference, or none where no
- * item or more than one carries it. A point is matched by its reference, case
- * folded, among the points this run answers for, and written on the record of
+ * whose World Heritage Site ID equals the point's reference. A reference that
+ * resolved to no item is never passed (`resolvedComponents`): the run does not
+ * know the item, and the record keeps the one it holds. A point is matched by
+ * its reference, case folded, among the points this run answers for, and
+ * written on the record of
  * the point's list line in World Heritage components (ADR-0156 decision 2,
  * ADR-0200): a part's in its site, or the site's record of its own line. A
  * point no record stands for keeps no item. A curator's claim on the item,

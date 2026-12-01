@@ -9,7 +9,9 @@
 
 import { describe, it, expect, vi } from 'vitest';
 import type { SparqlBinding } from './wikidataUtils.js';
-import { componentContents, indexWorldHeritageFacts, factsForSite, resolveComponents, siteItems } from './unescoWikidata.js';
+import {
+  componentContents, indexWorldHeritageFacts, factsForSite, resolveComponents, resolvedComponents, siteItems,
+} from './unescoWikidata.js';
 
 const COMMONS = 'http://commons.wikimedia.org/wiki/Special:FilePath/';
 
@@ -421,13 +423,25 @@ describe("a component's picture and description", () => {
     binding('1363-061', 'Q2108010', null, null),
   ] as never);
 
-  it("gives a resolved component its item's picture, description and article (#1963), and an unresolved one none", () => {
+  it("gives a resolved component its item's picture, description and article (#1963), and an item that states none takes them away", () => {
     const resolution = resolveComponents(index, '1363', ['1363-002', '1363-061', '1363-099']);
-    expect(componentContents(index, '1363', resolution.items)).toEqual([
+    expect(componentContents(index, '1363', resolvedComponents(resolution))).toEqual([
       { ref: '1363-002', image: RIESI, description: 'prehistoric pile dwelling in Switzerland', article: 'https://en.wikipedia.org/wiki/Riesi' },
       { ref: '1363-061', image: null, description: null, article: null },
-      { ref: '1363-099', image: null, description: null, article: null },
     ]);
+  });
+
+  it('gives a reference that resolved to no item nothing at all, never an empty picture (#2708)', () => {
+    // Weiße Stadt: the list says 1239bis-005, and its item Q251873 carries
+    // 1239-005. The run does not know the item, which is not to say the
+    // estate has no picture.
+    const berlin = indexWorldHeritageFacts([
+      binding('1239-005', 'Q251873', `${COMMONS}Weisse%20Stadt.jpg`, 'neighborhood'),
+    ] as never);
+    const resolution = resolveComponents(berlin, '1239', ['1239bis-005']);
+    expect(resolution.items).toEqual([{ ref: '1239bis-005', item: null }]);
+    expect(resolvedComponents(resolution)).toEqual([]);
+    expect(componentContents(berlin, '1239', resolvedComponents(resolution))).toEqual([]);
   });
 });
 

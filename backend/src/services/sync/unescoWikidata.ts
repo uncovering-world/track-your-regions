@@ -546,6 +546,24 @@ export function resolveComponents(index: WorldHeritageIndex, site: string, refs:
   return { items, points: refs.length, resolved: refs.filter(ref => itemOf.get(ref) != null).length, ambiguous };
 }
 
+/** A component reference the run resolved to its one item. */
+export interface ResolvedComponent {
+  ref: string;
+  item: string;
+}
+
+/**
+ * The components of a resolution whose reference names one item: the only
+ * ones the run knows anything about. A reference that resolved to none (no
+ * item carries it, several do, or Wikidata numbers the part under another
+ * inscription: Weiße Stadt is `1239bis-005` on the list and `1239-005` on its
+ * item) says the run does not know the item, never that the part has none, so
+ * the run records no item for it and proposes nothing about its part.
+ */
+export function resolvedComponents(resolution: ComponentResolution): ResolvedComponent[] {
+  return resolution.items.filter((one): one is ResolvedComponent => one.item !== null);
+}
+
 /** What a resolved component's item says about it: its picture and its description (#1270). */
 export interface ComponentContent {
   ref: string;
@@ -561,12 +579,14 @@ export interface ComponentContent {
  * gives it (#1270, #1963): the
  * item a reference resolved to (`resolveComponents`), read off the same index.
  * One picture per item, the first by its Commons URL (`MIN(?img)`), which is
- * ADR-0085's rule for a value Wikidata states several times at one rank. A
- * reference that resolved to no item gets none of them, so a point that lost its
- * item loses what the item gave it.
+ * ADR-0085's rule for a value Wikidata states several times at one rank. Only
+ * a resolved component is given contents (`resolvedComponents`). Where its item
+ * states no picture, description or article, the part loses what an earlier
+ * item gave it, because a source positively said so. A reference that resolved
+ * to no item is given nothing, and its part keeps what it holds.
  */
 export function componentContents(
-  index: WorldHeritageIndex, site: string, items: ComponentResolution['items'],
+  index: WorldHeritageIndex, site: string, items: readonly ResolvedComponent[],
 ): ComponentContent[] {
   const byItem = new Map<string, Candidate>();
   for (const candidate of index.bySite.get(site)?.component ?? []) {
@@ -574,7 +594,7 @@ export function componentContents(
     if (item && !candidate.deprecated && !byItem.has(item)) byItem.set(item, candidate);
   }
   return items.map(({ ref, item }) => {
-    const candidate = item ? byItem.get(item) : undefined;
+    const candidate = byItem.get(item);
     return {
       ref, image: candidate?.image ?? null, description: candidate?.description ?? null, article: candidate?.article ?? null,
     };

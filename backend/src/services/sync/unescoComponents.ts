@@ -19,7 +19,7 @@ import { recordComponentItems, type LocationWriteRun } from './locationWriter.js
 import { writePointContents } from './pointContentWriter.js';
 import type { ComponentItemsReport } from './syncUtils.js';
 import type { ContentItemChange } from './types.js';
-import { componentContents, resolveComponents, type WorldHeritageIndex } from './unescoWikidata.js';
+import { componentContents, resolveComponents, resolvedComponents, type WorldHeritageIndex } from './unescoWikidata.js';
 
 /** The part of a processed site this reads: its components' references. */
 interface SiteComponents {
@@ -92,10 +92,11 @@ export async function resolveSiteComponents(
   if (refs.length === 0) return [];
   const site = String(record.id_no);
   const resolution = resolveComponents(facts, site, refs);
+  const known = resolvedComponents(resolution);
   let changed: ContentItemChange[];
   try {
-    await recordComponentItems(experienceId, resolution.items, UNESCO_SOURCE_ID);
-    changed = await writePointContents(experienceId, componentContents(facts, site, resolution.items).map(one => ({
+    await recordComponentItems(experienceId, known, UNESCO_SOURCE_ID);
+    changed = await writePointContents(experienceId, componentContents(facts, site, known).map(one => ({
       ref: one.ref,
       imageUrl: one.image,
       imageCredit: (one.image && credits.get(one.image)) || null,

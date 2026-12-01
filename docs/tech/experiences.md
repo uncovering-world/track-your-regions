@@ -3023,9 +3023,13 @@ path needs.
   `pointRecordSql`), and whether some component already is an item `itemHeldSql`; the identifier
   registry reads a line's record under its `component-item` arm: the place's unless another live
   place carries the same item too. A reference no item
-  carries leaves the point without one; one that more than one item carries — 39 on 2026-10-08,
-  such as `1187-023` on two sibling items — resolves to none, since choosing would be guessing
-  which place is meant. A claim on the item (`wikidata_items` among the line's record's claims) is never overridden; the component-items card's confirmation writes one and its take-back clears it
+  carries resolves to none; so does one that more than one item carries — 39 on 2026-10-08,
+  such as `1187-023` on two sibling items — since choosing would be guessing
+  which place is meant. A reference that resolves to none says the run does not know the item, not
+  that the component has none: the run writes nothing for it (`resolvedComponents`), and its record
+  keeps the item it holds (#2708). Weiße Stadt is `1239bis-005` on the list and its item Q251873
+  carries `1239-005`, so the run resolves it to none, and a curator's confirmation is what records
+  the item (§ Component items). A claim on the item (`wikidata_items` among the line's record's claims) is never overridden; the component-items card's confirmation writes one and its take-back clears it
   (§ Component items). Only from an index Wikidata answered: a run whose query
   failed resolves nothing and clears nothing. Measured on 2026-10-08 over the 6 354 component
   points of the development catalogue: 3 948 resolve — Qhapaq Ñan 137 of 137, Rock Art of the
@@ -3038,8 +3042,10 @@ path needs.
 - **A component carries its own picture, credit and subtitle, on its part** (#1270, `pointContentWriter.ts`,
   ADR-0156 decision 3). The item a component resolves to gives its part a picture (P18, the first by
   its Commons URL, ADR-0085's rule) and its English description (`componentContents`, read off the
-  same query), the one line under a name that every place keeps as its subtitle (#1795); a
-  component with no item gets neither, so a part that lost its item loses what the item gave it.
+  same query), the one line under a name that every place keeps as its subtitle (#1795). Only a
+  component that resolves to an item is given anything: where its item states no picture,
+  description or article, the part loses what an earlier item gave it, since a source said so, and
+  a component that resolves to none is given nothing, so its part keeps what it holds (#2708).
   The run writes them on the part row after the points (`writePointContents`, called from
   `resolveSiteComponents`), under the site's lock, for the points it answers for, through the gate
   as a field of a part (ADR-0037, narrowed by ADR-0089): on a point a reader can see, under a gated
