@@ -452,6 +452,7 @@ export interface ExperienceMakersRow {
   maker_item: string | null;
   maker_label: string;
   role: string;
+  maker_article_url: string | null;
 }
 
 /** The table `experience_merge_proposals`. */
@@ -2236,6 +2237,7 @@ export const COLUMN_WIDTHS = {
     maker_item: 16,
     maker_label: 250,
     role: 9,
+    maker_article_url: 1000,
   },
   experience_merge_proposals: {
     answer: 10,

@@ -91,14 +91,29 @@ export const MAX_MAKERS = 50;
 /** The longest maker's name, Wikidata's label limit. */
 export const MAX_MAKER_NAME_LENGTH = 250;
 
-/** One maker of a place: the name shown, the item it was read from (absent for a name typed by a curator), and the role. */
+/**
+ * One maker of a place: the name shown, the item it was read from (absent for
+ * a name typed by a curator), the role, and the English Wikipedia article of
+ * that item where it has one (#2712), which the card links the name to.
+ */
 export interface Maker {
   item?: string;
   label: string;
   role: MakerRole;
+  article?: string;
 }
 
 const ITEM = /^Q[1-9]\d*$/;
+
+/** The longest article address a maker holds, its column's width. */
+export const MAX_MAKER_ARTICLE_LENGTH = 1000;
+
+/** An English Wikipedia article's address, as the column's CHECK holds it: `https://en.wikipedia.org/wiki/Gian_Lorenzo_Bernini`. */
+const ARTICLE = /^https:\/\/en\.wikipedia\.org\/wiki\/.+/;
+
+/** Whether `value` is an English Wikipedia article a maker may hold. */
+export const isMakerArticle = (value: unknown): value is string =>
+  typeof value === 'string' && value.length <= MAX_MAKER_ARTICLE_LENGTH && ARTICLE.test(value);
 
 export const isMakerRole = (value: unknown): value is MakerRole =>
   typeof value === 'string' && (MAKER_ROLES as readonly string[]).includes(value);
@@ -106,10 +121,12 @@ export const isMakerRole = (value: unknown): value is MakerRole =>
 /** One maker read off a stored or proposed value, or null where it is not one. */
 function makerOf(value: unknown): Maker | null {
   if (typeof value !== 'object' || value === null) return null;
-  const { item, label, role } = value as Record<string, unknown>;
+  const { item, label, role, article } = value as Record<string, unknown>;
   if (typeof label !== 'string' || label.trim() === '' || !isMakerRole(role)) return null;
   if (item !== undefined && item !== null && (typeof item !== 'string' || !ITEM.test(item))) return null;
-  return { ...(typeof item === 'string' ? { item } : {}), label: label.trim(), role };
+  // An article belongs to the item: a name typed by hand carries none, and an address that is no article is dropped.
+  const linked = typeof item === 'string' && isMakerArticle(article);
+  return { ...(typeof item === 'string' ? { item } : {}), label: label.trim(), role, ...(linked ? { article } : {}) };
 }
 
 /**

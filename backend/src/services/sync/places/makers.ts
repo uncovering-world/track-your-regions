@@ -16,6 +16,7 @@
 import { foldLabel } from '@tyr/shared/labels';
 import { ROLE_QUALIFIER_ITEMS, type Maker, type MakerRole } from '@tyr/shared/makers';
 import { isQid } from '../wikidataUtils.js';
+import { fetchEnglishArticles, type QueryRunner } from '../wikidataQueries.js';
 import type { GatheredPlaces } from './gather.js';
 
 /** The role of a creator statement whose role qualifiers name `roles`. */
@@ -87,13 +88,25 @@ export function makersOfStatements(statements: readonly MakerStatement[]): Maker
   return makers;
 }
 
+/** Each maker item's English article, as the pass has read them so far: one read per item, whichever source asks. */
+const articlesRead = new WeakMap<GatheredPlaces, Map<string, string | null>>();
+
 /**
  * Give each collected record the makers the pass's gather read of its item,
  * whichever kind's share asked after it: makers are the place's, so one read
  * serves every kind (#2651). A record whose item no share read keeps none,
  * and its run leaves the place's list as it stands.
+ *
+ * Each maker carries its item's English Wikipedia article where it has one
+ * (#2712), asked through the gather's door for the admitted records' makers
+ * only, once per item for the pass: the card links Bernini's name on Saint
+ * Peter's Square to his article. The subset holds a maker's sitelinks once its
+ * scope keeps a seed's makers (`MAKER_PROPERTIES`); a copy built before holds
+ * few, and those makers stay plain until it is rebuilt.
  */
-export function attachMakers<T extends { qid: string; makers?: Maker[] }>(items: readonly T[], gathered: GatheredPlaces): void {
+export async function attachMakers<T extends { qid: string; makers?: Maker[] }>(
+  items: readonly T[], { gathered, run }: { gathered: GatheredPlaces; run: QueryRunner },
+): Promise<void> {
   for (const item of items) {
     for (const share of gathered.shares.values()) {
       const facts = share.facts.get(item.qid);
@@ -102,5 +115,21 @@ export function attachMakers<T extends { qid: string; makers?: Maker[] }>(items:
         break;
       }
     }
+  }
+  const read = articlesRead.get(gathered) ?? new Map<string, string | null>();
+  articlesRead.set(gathered, read);
+  const asked = [...new Set(items.flatMap((item) => (item.makers ?? []).flatMap((maker) => (maker.item ? [maker.item] : []))))]
+    .filter((qid) => !read.has(qid));
+  if (asked.length > 0) {
+    run.phase(`Reading the English articles of ${asked.length} makers...`);
+    const articles = await fetchEnglishArticles(run.sparql, asked, run.step);
+    for (const qid of asked) read.set(qid, articles.get(qid) ?? null);
+  }
+  for (const item of items) {
+    // A copy per record: the gather's list is shared by every kind's records of the item.
+    item.makers = item.makers?.map((maker) => {
+      const article = maker.item ? read.get(maker.item) : null;
+      return article ? { ...maker, article } : maker;
+    });
   }
 }

@@ -9,13 +9,16 @@
  * (`source_records.reported_makers`, by the upsert), whatever the place keeps.
  * The place's list is decided as one field, `makers`:
  *
- * - **A curator's claimed list is theirs**: the run writes nothing over it, and
- *   a reading naming other makers is filed as a conflict for the curator to
- *   take or leave (`accept-source`). The Thinker with Fonderie Hébrard as its
- *   founder rather than its maker is one.
+ * - **A curator's claimed list is theirs**: the run writes nothing over it but
+ *   an article, and a reading naming other makers is filed as a conflict for
+ *   the curator to take or leave (`accept-source`). The Thinker with Fonderie
+ *   Hébrard as its founder rather than its maker is one.
  * - **Two sources that read the list differently leave it as it stands**
  *   (#1246): while another admitted source's standing view names other makers,
  *   the place keeps what it holds, and nothing is proposed.
+ * - **An article is the item's**, in both cases too: each stored maker the
+ *   reading names by its item takes the reading's English article (#2712),
+ *   under the stored wording and role (`withReadArticles`).
  * - **Under the gate**, on a place a reader sees, a reading naming other
  *   makers than the place shows is held for a curator and not written;
  *   anywhere else it is written. The first list on a place that shows none
@@ -30,8 +33,10 @@
  *   the same roles (`sameMakers`) asks nothing and leaves the list in its
  *   stored order, since the live service answers in no fixed one. A name
  *   Wikidata re-worded for the same item is written in its row, held or not,
- *   so a label fixed there does not keep its typo on the card; a reading in
- *   another order with the same names writes nothing.
+ *   so a label fixed there does not keep its typo on the card, and so is an
+ *   item's English article that arrived, moved or went (#2712): it is the
+ *   item's, not a claim about the place. A reading in another order with the
+ *   same names writes nothing.
  */
 
 import type { PoolClient } from 'pg';
@@ -87,15 +92,36 @@ const entry = (
 
 /**
  * The stored list, each maker the reading names by its item under the label
- * the reading gives it, in the stored order: a name Wikidata corrected
- * arrives in the row it was in.
+ * and with the article the reading gives it, in the stored order: a name
+ * Wikidata corrected arrives in the row it was in, and so does Bernini's
+ * article.
  */
 function withReadLabels(stored: readonly Maker[], reading: readonly Maker[]): Maker[] {
   return stored.map((maker) => {
     const read = maker.item ? reading.find((other) => other.item === maker.item && other.role === maker.role) : undefined;
-    return read ? { ...maker, label: read.label } : maker;
+    if (!read) return maker;
+    return { ...(maker.item ? { item: maker.item } : {}), label: read.label, role: maker.role, ...(read.article ? { article: read.article } : {}) };
   });
 }
+
+/**
+ * The stored list as it stands, wording and roles included, with each maker
+ * the reading names by its item carrying the article the reading gives it. An
+ * article is the item's and no claim about the place, so it reaches a list a
+ * curator claimed, or one another source contradicts, as well, and a maker a
+ * curator gave another role (Eiffel as the Statue of Liberty's engineer).
+ */
+function withReadArticles(stored: readonly Maker[], reading: readonly Maker[]): Maker[] {
+  return stored.map((maker) => {
+    const read = maker.item ? reading.find((other) => other.item === maker.item) : undefined;
+    if (!read) return maker;
+    return { ...(maker.item ? { item: maker.item } : {}), label: maker.label, role: maker.role, ...(read.article ? { article: read.article } : {}) };
+  });
+}
+
+/** The list to write where it differs from the stored one in any row, or null. */
+const changedRows = (next: Maker[], stored: readonly Maker[]): Maker[] | null =>
+  (next.some((maker, i) => maker.label !== stored[i].label || maker.article !== stored[i].article) ? next : null);
 
 /**
  * The gate over one place's makers: what the run writes, holds and files as a
@@ -105,13 +131,16 @@ export function decideMakers(stored: readonly Maker[], reading: readonly Maker[]
   const decision: MakerDecision = { write: null, written: [], held: [], claimed: [] };
   if (gate.claimed.includes(MAKERS_FIELD)) {
     if (!sameMakers(stored, reading)) decision.claimed.push(entry(stored, reading, { curatedConflict: true, held: false }));
+    decision.write = changedRows(withReadArticles(stored, reading), stored);
     return decision;
   }
-  if (gate.contradicted) return decision;
+  if (gate.contradicted) {
+    decision.write = changedRows(withReadArticles(stored, reading), stored);
+    return decision;
+  }
   if (sameMakers(stored, reading)) {
-    // An unchanged set is no change: the order stored stays put, and only a re-worded name is written.
-    const relabelled = withReadLabels(stored, reading);
-    if (relabelled.some((maker, i) => maker.label !== stored[i].label)) decision.write = relabelled;
+    // An unchanged set is no change: the order stored stays put, and only a re-worded name or a moved article is written.
+    decision.write = changedRows(withReadLabels(stored, reading), stored);
     return decision;
   }
   // A first list only fills in a blank, unless a curator has already refused it.

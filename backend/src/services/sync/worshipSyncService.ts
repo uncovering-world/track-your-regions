@@ -270,7 +270,7 @@ async function fetchWorshipItems(
     }), await surroundingsPool(), surroundingsHeld, undefined, history.memory);
   mergeSurroundings(items, filtered, surroundings, (place) => place.qid, surroundingsHeld);
   // Who made each admitted place, as the pass's gather read its item (#2651).
-  attachMakers(items, gathered);
+  await attachMakers(items, { gathered, run });
   // Not read this run (`surroundings.skipped`): its rows stay as they are.
   const spareTier = surroundings.skipped ? 'surroundings' as const : undefined;
   // A place Wikidata says was never built is refused whichever door or tier admitted it (#2259);

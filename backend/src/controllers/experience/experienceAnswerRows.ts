@@ -256,7 +256,7 @@ export function experienceDetailOf(
     commemorates: servedSubjects(lines.commemorates?.value.subjects),
     depicts: servedSubjects(lines.depicts?.value.subjects),
     // Who made it, in what role, read from its rows (#2651).
-    makers: makers.map(maker => ({ qid: maker.item ?? null, label: maker.label, role: maker.role })),
+    makers: makers.map(maker => ({ qid: maker.item ?? null, label: maker.label, role: maker.role, article_url: maker.article ?? null })),
     created_at: iso(row.created_at),
     updated_at: iso(row.updated_at),
     source_membership: row.source_membership,

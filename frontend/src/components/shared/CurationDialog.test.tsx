@@ -698,8 +698,8 @@ describe('CurationDialog and what a work depicts (#2421)', () => {
 
 describe('CurationDialog and who made a place (#2651)', () => {
   // The Thinker (Q18003128), read with Rodin (Q30755) and the Hébrard foundry (Q3075740) both as its makers.
-  const rodin = { qid: 'Q30755', label: 'Auguste Rodin', role: 'creator' as const };
-  const hebrard = { qid: 'Q3075740', label: 'Fonderie Hébrard', role: 'creator' as const };
+  const rodin = { qid: 'Q30755', label: 'Auguste Rodin', role: 'creator' as const, article_url: null };
+  const hebrard = { qid: 'Q3075740', label: 'Fonderie Hébrard', role: 'creator' as const, article_url: null };
 
   beforeEach(() => {
     mockedEdit.mockReset();

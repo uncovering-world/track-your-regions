@@ -3182,6 +3182,11 @@ export interface PlaceMaker {
   label: string;
   /** The part they played (`@tyr/shared/makers`): made it, designed it, engineered it, or cast this copy. */
   role: PlaceMakerRole;
+  /**
+     * The maker's English Wikipedia article, which the card links the name to (#2712): Gian Lorenzo Bernini's on Saint Peter's Square. Null for a maker with no item, or whose item has no English article.
+     * @nullable
+     */
+  article_url: string | null;
 }
 
 /**

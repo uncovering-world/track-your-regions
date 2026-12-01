@@ -115,8 +115,8 @@ describe('the metadata column, which no single entry describes', () => {
     expect(written(queries)).toEqual({ sitelinksCount: 120, website: 'https://example.org' });
     const insert = queries.find(q => q.sql.includes('INSERT INTO experience_makers'));
     expect(JSON.parse(insert?.params?.[1] as string)).toEqual([
-      { ordinal: 0, item: null, label: 'Frédéric Auguste Bartholdi', role: 'creator' },
-      { ordinal: 1, item: null, label: 'Gustave Eiffel', role: 'creator' },
+      { ordinal: 0, item: null, label: 'Frédéric Auguste Bartholdi', role: 'creator', article: null },
+      { ordinal: 1, item: null, label: 'Gustave Eiffel', role: 'creator', article: null },
     ]);
   });
 

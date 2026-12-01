@@ -8,15 +8,22 @@
  * break Jean-Nicolas Huyot at his hyphen. Nothing where the place names no
  * maker.
  *
+ * Each name links to its English Wikipedia article where the maker's item has
+ * one (#2712), as the Commemorates line links its subjects: "Architect Gian
+ * Lorenzo Bernini" on Saint Peter's Square opens his article. A name with no
+ * article stays plain. The address passes `safeHref` where it meets the DOM: a
+ * run writes it through no request schema.
+ *
  * On the Map mode and Discover cards only: a hover card is a glance, and who
  * made a place is not glance information.
  */
 
 import { Fragment } from 'react';
-import { Box, Tooltip, Typography } from '@mui/material';
+import { Box, Link, Tooltip, Typography } from '@mui/material';
 import { makersByRole } from '@tyr/shared/makers';
 import type { ExperienceDetail } from '../../api/experiences';
 import { makerRoleHint, makerRoleName } from '../../utils/makerList';
+import { safeHref } from '../../utils/safeHref';
 
 interface MakersListProps {
   /** The place as its own read answers it, or undefined while that read is on its way. */
@@ -52,12 +59,23 @@ export function MakersList({ details, mb = 1.5 }: MakersListProps) {
               </Tooltip>
             </Typography>
             <Typography component="dd" variant="body2" sx={{ m: 0, minWidth: 0, overflowWrap: 'anywhere' }}>
-              {makers.map((maker, index) => (
-                <Fragment key={`${index}-${maker.label}`}>
-                  {index > 0 && ', '}
-                  <Box component="span" sx={{ display: 'inline-block', maxWidth: '100%' }}>{maker.label}</Box>
-                </Fragment>
-              ))}
+              {makers.map((maker, index) => {
+                const href = safeHref(maker.article_url);
+                return (
+                  <Fragment key={`${index}-${maker.label}`}>
+                    {index > 0 && ', '}
+                    <Box component="span" sx={{ display: 'inline-block', maxWidth: '100%' }}>
+                      {href ? (
+                        // `rel` on every outbound link: this opens somebody else's site.
+                        <Link href={href} target="_blank" rel="noopener noreferrer" underline="hover"
+                          onClick={(event) => event.stopPropagation()}>
+                          {maker.label}
+                        </Link>
+                      ) : maker.label}
+                    </Box>
+                  </Fragment>
+                );
+              })}
             </Typography>
           </Box>
         );
