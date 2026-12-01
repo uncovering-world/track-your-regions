@@ -14,7 +14,7 @@ describe('douglasPeucker', () => {
   it('preserves corners', () => {
     const pts: Array<[number, number]> = [[0, 0], [5, 0], [10, 0], [10, 5], [10, 10]];
     const simplified = douglasPeucker(pts, 1.0);
-    expect(simplified.length).toBe(3);
+    expect(simplified).toHaveLength(3);
     expect(simplified[0]).toEqual([0, 0]);
     expect(simplified[1]).toEqual([10, 0]);
     expect(simplified[2]).toEqual([10, 10]);

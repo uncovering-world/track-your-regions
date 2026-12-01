@@ -25,18 +25,16 @@ function isValidCoords(lat: number, lng: number): boolean {
 }
 
 /** Try to parse a DMS component like "48°51'24\"N" or "48°51'24.5\"N" */
-// eslint-disable-next-line security/detect-unsafe-regex, sonarjs/slow-regex -- bounded character classes between literal anchors (°, ′/', ″/", NSEW); no nested/overlapping quantifiers, so no catastrophic backtracking
-const DMS_PATTERN = /(-?\d+)°\s*(\d+)[′']\s*(\d+(?:\.\d+)?)[″"]\s*([NSEW])/i;
+// The lookbehind starts a number only at its first digit, so a long run of digits is read in linear time.
+// eslint-disable-next-line security/detect-unsafe-regex -- literal anchors (°, ′/', ″/", NSEW) between the quantifiers; none nests or overlaps
+const DMS_PATTERN = /(?<![-\d])(-?\d+)°\s*(\d+)[′']\s*(\d+(?:\.\d+)?)[″"]\s*([NSEW])/i;
 
 /** Try to parse a decimal+direction component like "48.8566N" */
-// eslint-disable-next-line sonarjs/slow-regex -- numeric character classes only; ends at a literal NSEW. Input is a user-typed coordinate string (≤ a few hundred chars), so any worst-case backtracking is bounded.
-const DECIMAL_DIR_PATTERN = /(-?\d+\.?\d*)\s*°?\s*([NSEW])/i;
+// The lookbehind starts a number only at its first character, and each quantifier has one way to match.
+const DECIMAL_DIR_PATTERN = /(?<![-\d.])(-?\d+(?:\.\d*)?)\s*(?:°\s*)?([NSEW])/i;
 
 function tryParseGoogleMaps(trimmed: string): Coords | null {
-  // Numeric character classes only between literal `@` and `,`; user-typed
-  // Google Maps URLs are a few hundred chars at most.
-  // eslint-disable-next-line sonarjs/slow-regex -- bounded between literal anchors
-  const m = trimmed.match(/@(-?\d+\.?\d+),(-?\d+\.?\d+)/);
+  const m = trimmed.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
   if (!m) return null;
   const lat = parseFloat(m[1]);
   const lng = parseFloat(m[2]);
@@ -45,8 +43,8 @@ function tryParseGoogleMaps(trimmed: string): Coords | null {
 
 function tryParseLabeled(trimmed: string): Coords | null {
   const m = trimmed.match(
-    // eslint-disable-next-line sonarjs/slow-regex, sonarjs/regex-complexity -- bounded user input; alternations over fixed words
-    /(?:lat(?:itude)?)\s*[:=]\s*(-?\d+\.?\d*)\s*[,;]\s*(?:lng|lon(?:gitude)?)\s*[:=]\s*(-?\d+\.?\d*)/i,
+    // eslint-disable-next-line sonarjs/regex-complexity -- alternations over fixed words
+    /(?:lat(?:itude)?)\s*[:=]\s*(-?\d+(?:\.\d*)?)\s*[,;]\s*(?:lng|lon(?:gitude)?)\s*[:=]\s*(-?\d+(?:\.\d*)?)/i,
   );
   if (m) {
     const lat = parseFloat(m[1]);
@@ -54,8 +52,8 @@ function tryParseLabeled(trimmed: string): Coords | null {
     if (isValidCoords(lat, lng)) return { lat, lng };
   }
   const reversed = trimmed.match(
-    // eslint-disable-next-line sonarjs/slow-regex, sonarjs/regex-complexity -- mirror of the labeled-match regex above
-    /(?:lng|lon(?:gitude)?)\s*[:=]\s*(-?\d+\.?\d*)\s*[,;]\s*(?:lat(?:itude)?)\s*[:=]\s*(-?\d+\.?\d*)/i,
+    // eslint-disable-next-line sonarjs/regex-complexity -- mirror of the labeled-match regex above
+    /(?:lng|lon(?:gitude)?)\s*[:=]\s*(-?\d+(?:\.\d*)?)\s*[,;]\s*(?:lat(?:itude)?)\s*[:=]\s*(-?\d+(?:\.\d*)?)/i,
   );
   if (reversed) {
     const lng = parseFloat(reversed[1]);
@@ -74,7 +72,6 @@ function pickLatLngFromDirected(vals: Array<{ decimal: number; dir: string }>): 
 }
 
 function tryParseDMS(trimmed: string): Coords | null {
-  // eslint-disable-next-line sonarjs/slow-regex -- DMS_PATTERN is bounded between literal anchors
   const matches = [...trimmed.matchAll(new RegExp(DMS_PATTERN, 'gi'))];
   if (matches.length !== 2) return null;
   const vals = matches.map(m => ({
@@ -85,7 +82,6 @@ function tryParseDMS(trimmed: string): Coords | null {
 }
 
 function tryParseDecimalWithDirection(trimmed: string): Coords | null {
-  // eslint-disable-next-line sonarjs/slow-regex -- DECIMAL_DIR_PATTERN is bounded between literal anchors
   const matches = [...trimmed.matchAll(new RegExp(DECIMAL_DIR_PATTERN, 'gi'))];
   if (matches.length !== 2) return null;
   const vals = matches.map(m => {

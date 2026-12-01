@@ -276,7 +276,7 @@ describe('useTileUrls — Source key uniqueness', () => {
 
       const keys = sourceKeys(result.current);
       const unique = new Set(keys);
-      expect(keys.length).toBe(unique.size);
+      expect(keys).toHaveLength(unique.size);
     });
   }
 

@@ -66,8 +66,12 @@ export interface Span {
  */
 const DEDICATION_SENTENCE = /commemorat|dedicated|memorial (?:to|for|of)|in memory|in honou?r|honou?rs|remember|\bfell\b|fallen|killed|\bdied\b|missing|lost their lives/i;
 
-/** A wiki link, its target and label captured whole; the target is what comes before a pipe or a section mark. */
-// eslint-disable-next-line sonarjs/slow-regex -- the negated class `[^\]]+` cannot match the `]` that closes it, so it cannot backtrack across a link; one lead's wikitext at a time
+/**
+ * A wiki link, its target and label captured whole; the target is what comes before a pipe or a section mark.
+ * The class admits `[`, because a label can hold one (`[[Help:IPA/Punjabi|[dʒə]]]`) and a file's caption
+ * can hold a whole link, which the file link is dropped with.
+ */
+// eslint-disable-next-line sonarjs/super-linear-regex -- quadratic only on a run of `[[` that no `]]` closes, within one lead's wikitext; leaving `[` out of the class misreads the labels above
 const LINK = /\[\[([^\]]+)\]\]/g;
 
 /** Wikitext without its comments, cut at each opening mark to its close, or to the end where none closes it. */
@@ -152,7 +156,7 @@ function linksOf(prose: string): string[] {
  * A link and the small letters straight after it, which English Wikipedia
  * shows as part of the link's words: `[[soldier]]s` reads "soldiers".
  */
-// eslint-disable-next-line sonarjs/slow-regex -- as `LINK`: the negated class cannot match the `]` that closes it
+// eslint-disable-next-line sonarjs/super-linear-regex -- as `LINK`, on the same lead
 const LINK_WITH_TRAIL = /\[\[([^\]]+)\]\]([a-z]*)/g;
 
 /** A lead as a model reads it (#2472): its prose with each link marked, and the articles those marks name. */

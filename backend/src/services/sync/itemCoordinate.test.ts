@@ -101,6 +101,6 @@ describe('coordinates far apart', () => {
 describe('the spread of an item\'s coordinates', () => {
   it('is the greatest distance between two of them', () => {
     expect(spreadOf([MAVROMATI])).toBe(0);
-    expect(Math.round(spreadOf([BOT, MAVROMATI]) / 100) / 10).toBe(15.6);
+    expect(Math.round(spreadOf([BOT, MAVROMATI]) / 100) / 10).toBeCloseTo(15.6, 3);
   });
 });

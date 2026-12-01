@@ -37,16 +37,13 @@ export const E2E_REGION_NAME = 'Testland';
  * signs in through the dialog a person uses; it exists only in a database
  * whose name says `test`, which the guard below refuses to seed otherwise.
  */
-// eslint-disable-next-line sonarjs/no-hardcoded-passwords -- a fixture credential for the isolated test stack, seeded only into a database whose name says `test`; the lane signs in through the dialog with it
 export const E2E_CURATOR = { email: 'curator@e2e.test', password: 'e2e-curator-password' };
 
 /**
  * A traveller and an admin, for the API contract lane (#1091): it signs in as
  * each role to reach the routes that role may read. Same terms as the curator.
  */
-// eslint-disable-next-line sonarjs/no-hardcoded-passwords -- a fixture credential for the isolated test stack, seeded only into a database whose name says `test`
 export const E2E_TRAVELLER = { email: 'traveller@e2e.test', password: 'e2e-traveller-password' };
-// eslint-disable-next-line sonarjs/no-hardcoded-passwords -- a fixture credential for the isolated test stack, seeded only into a database whose name says `test`
 export const E2E_ADMIN = { email: 'admin@e2e.test', password: 'e2e-admin-password' };
 
 /** UNESCO World Heritage Sites — seeded by db/init/01-schema.sql. */

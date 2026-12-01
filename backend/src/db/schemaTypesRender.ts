@@ -171,7 +171,7 @@ export function columnWidth(column: CatalogColumn): number | undefined {
  *
  * Read by cutting the definition at its landmarks rather than by one regular
  * expression, whose optional groups around the column would backtrack on a
- * long definition (sonarjs/slow-regex).
+ * long definition (sonarjs/super-linear-regex).
  */
 export function parseValueList(check: CatalogCheck): ValueList | null {
   const body = check.definition.replace(/^CHECK \(/, '').replace(/\)$/, '');

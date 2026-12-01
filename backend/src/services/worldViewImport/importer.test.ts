@@ -48,7 +48,7 @@ describe('insertRegion duplicate-sibling resilience', () => {
       ),
     ).toBe(true);
     // Fresh regions get an import-state row and are counted.
-    expect(sqls.filter((s) => s.includes('region_import_state')).length).toBe(2);
+    expect(sqls.filter((s) => s.includes('region_import_state'))).toHaveLength(2);
     expect(progress.createdRegions).toBe(2);
   });
 
@@ -77,7 +77,7 @@ describe('insertRegion duplicate-sibling resilience', () => {
 
     const sqls = query.mock.calls.map((c) => String(c[0]));
     // The reused parent must NOT get a duplicate import-state INSERT; only the fresh child does.
-    expect(sqls.filter((s) => s.includes('INSERT INTO region_import_state')).length).toBe(1);
+    expect(sqls.filter((s) => s.includes('INSERT INTO region_import_state'))).toHaveLength(1);
     // But its warnings are merged into the existing row (it's a grouping node) via UPDATE.
     const mergeCall = query.mock.calls.find(
       (c) => String(c[0]).includes('UPDATE region_import_state') && String(c[0]).includes('hierarchy_warnings'),
@@ -88,7 +88,7 @@ describe('insertRegion duplicate-sibling resilience', () => {
     // Only the fresh child is counted, not the reused parent.
     expect(progress.createdRegions).toBe(1);
     // The child INSERT still ran (subtree merged under the reused region).
-    expect(sqls.filter((s) => s.includes('INSERT INTO regions')).length).toBe(2);
+    expect(sqls.filter((s) => s.includes('INSERT INTO regions'))).toHaveLength(2);
   });
 });
 

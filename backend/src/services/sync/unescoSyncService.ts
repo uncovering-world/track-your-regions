@@ -172,9 +172,9 @@ function parseFormerComponentsList(componentsList: string): ParsedLocation[] {
 
   // Format: {name: ..., ref: ..., latitude: ..., longitude: ...}. Split into
   // two passes — find each `{…}` first, then extract fields from inside —
-  // so each individual regex is bounded and not catastrophic.
-  // eslint-disable-next-line sonarjs/slow-regex -- negated class `[^}]+` cannot match past `}`, so the `+` quantifier is committed and there's no backtracking across object boundaries
-  const objectRegex = /\{[^}]+\}/g;
+  // so each individual regex is bounded. The object's class leaves out `{` as
+  // well as `}`, so a run of opening braces none closes is read in linear time.
+  const objectRegex = /\{[^{}]+\}/g;
   const fieldRef = /ref:\s*([^,}]+)/i;
   const fieldLat = /latitude:\s*([\d.-]+)/i;
   const fieldLon = /longitude:\s*([\d.-]+)/i;

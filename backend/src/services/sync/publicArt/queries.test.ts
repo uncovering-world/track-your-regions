@@ -143,7 +143,7 @@ describe('fetchClassPool', () => {
     expect(oneUnderTwoNames.casts).toBeUndefined();
     const [named] = await fetchClassPool(answer([...rows, ...twoNames]), ['Q860861']);
     expect(named.casts).toHaveLength(4);
-    expect(named.casts!.find(cast => cast.lat === 35.6610104)).toMatchObject({ placeQid: 'Q190088', placeLabel: 'Minato' });
+    expect(named.casts!.find(cast => cast.placeQid === 'Q190088')).toMatchObject({ lat: 35.6610104, placeLabel: 'Minato' });
     // Two points no part tells apart are the same place written twice: the fold's, not casts.
     const twice: SparqlBinding[] = ['Point(-4.1225 43.3773)', 'Point(-4.12 43.38)'].map(coord => ({
       e: ref('Q166788'), eLabel: { value: 'Cave of Altamira' }, coord: { value: coord }, sl: { value: '60' },
@@ -199,7 +199,7 @@ describe('fetchClassPool', () => {
     }];
     const [entity] = await fetchClassPool(answer(rows), ['Q860861']);
     expect(entity.onEarth).toBe(false);
-    expect(entity.lat).toBe(26.1);
+    expect(entity.lat).toBeCloseTo(26.1, 3);
   });
 
   it('drops a row whose coordinate does not parse', async () => {

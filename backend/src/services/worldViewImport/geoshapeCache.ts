@@ -79,7 +79,7 @@ interface CommonsMapData {
 
 /** Wikitext as plain text: a wikilink `[[target|label]]` shown by its target. */
 function plainWikitext(text: string): string {
-  // eslint-disable-next-line security/detect-unsafe-regex, sonarjs/slow-regex -- pattern matches wikilinks [[target|label]]; negated classes are bounded by ']' which prevents exponential backtracking
+  // eslint-disable-next-line security/detect-unsafe-regex, sonarjs/super-linear-regex -- the target's class cannot match the `|` that opens the label, so the quantifiers do not overlap; quadratic only on a run of `[[` no `]]` closes, within one map's title or sources line
   return text.replace(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g, '$1').replace(/\s+/g, ' ').trim();
 }
 

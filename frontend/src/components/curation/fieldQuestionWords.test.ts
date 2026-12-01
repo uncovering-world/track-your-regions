@@ -53,7 +53,7 @@ describe('the question', () => {
 
 describe('distance and direction', () => {
   it('measures Trevi to Salone on the ground', () => {
-    expect(Math.round(metresBetween(TREVI, SALONE) / 100) / 10).toBe(11.9);
+    expect(Math.round(metresBetween(TREVI, SALONE) / 100) / 10).toBeCloseTo(11.9, 3);
   });
 
   it('says a distance as a person would', () => {

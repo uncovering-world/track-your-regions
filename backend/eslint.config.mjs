@@ -1069,6 +1069,7 @@ export default [
       // a spec's fixture; none sees text from outside, so backtracking has no
       // attacker to serve.
       'sonarjs/slow-regex': 'off',
+      'sonarjs/super-linear-regex': 'off',
       'security/detect-unsafe-regex': 'off',
       // The same ceiling as src/.
       'max-lines': ['error', { max: 800, skipBlankLines: true, skipComments: true }],

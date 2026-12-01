@@ -209,7 +209,7 @@ describe('ReviewPage', () => {
     // `row` names a card, not a filter, so it is out of the query key. A refetch per
     // click would put a spinner between a curator and every question they open.
     await screen.findByRole('button', { name: /former/i });
-    expect(mockedFetch.mock.calls.length).toBe(reads);
+    expect(mockedFetch).toHaveBeenCalledTimes(reads);
   });
 
   it('pushes a filter the toolbar reports, and lets the page pick the row again', async () => {
@@ -270,7 +270,7 @@ describe('ReviewPage', () => {
     // pair that would still land here.
     expect(at()).toBe('/review?q=cologne&row=missing:77');
     expect(navType()).toBe(navBefore);
-    expect(mockedFetch.mock.calls.length).toBe(1);
+    expect(mockedFetch).toHaveBeenCalledTimes(1);
   });
 
   it('keeps the row when the set-aside toggle changes, though not the remembered index', async () => {
@@ -441,7 +441,7 @@ describe('ReviewPage', () => {
 
     expect(await screen.findByText(/Wallace Collection/)).toBeInTheDocument();
     expect(mockedFetch).toHaveBeenLastCalledWith(expect.objectContaining({ keptOutOffset: 1 }));
-    expect(mockedFetch.mock.calls.length).toBe(questionReads + 1);
+    expect(mockedFetch).toHaveBeenCalledTimes(questionReads + 1);
     // Both pages of questions are still there.
     expect(screen.getByRole('button', { name: /Site 78/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Dresden Elbe Valley/ })).toBeInTheDocument();
@@ -616,7 +616,7 @@ describe('ReviewPage', () => {
     const calls = mockedFetch.mock.calls.length;
 
     await act(async () => { answerProbe({ missing: [site(78)], limit: 25 }); });
-    expect(mockedFetch.mock.calls.length).toBe(calls);
+    expect(mockedFetch).toHaveBeenCalledTimes(calls);
     expect(at()).toBe('/review?row=missing:79');
 
   });

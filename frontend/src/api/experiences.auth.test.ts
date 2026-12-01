@@ -45,7 +45,7 @@ import {
  */
 function makeToken(): string {
   // `/=/g` rather than `/=+$/`: base64 padding only ever trails, so the two are
-  // equivalent here, and the anchored one-or-more form trips sonarjs/slow-regex.
+  // equivalent here, and the anchored one-or-more form trips sonarjs/super-linear-regex.
   const b64 = (o: object) =>
     btoa(JSON.stringify(o)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
   return `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ exp: Math.floor(Date.now() / 1000) + 3600 })}.sig`;

@@ -156,7 +156,7 @@ describe('worksCoverageSkipReason', () => {
       { qid: ORSAY, works: ['Q79906', 'Q1094213', 'Q2304394'] },
       { qid: PRADO, works: ['Q1219008', 'Q334138', 'Q2258999'] },
     ] });
-    expect(WORKS_COVERAGE_MIN).toBe(0.9);
+    expect(String(WORKS_COVERAGE_MIN)).toBe('0.9');
     expect(worksCoverageSkipReason(nine, 'museums')).toBeNull();
   });
 
@@ -172,6 +172,6 @@ describe('worksCoverageSkipReason', () => {
     // is supposed to change the set, this one guards what the source listed —
     // the pool — and a tenth of it going quiet in one run is the source
     // misbehaving, not the world changing.
-    expect(WORKS_COVERAGE_MIN).toBe(0.9);
+    expect(String(WORKS_COVERAGE_MIN)).toBe('0.9');
   });
 });
