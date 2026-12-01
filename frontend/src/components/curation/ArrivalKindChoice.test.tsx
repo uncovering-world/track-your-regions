@@ -14,6 +14,8 @@ vi.mock('../../api/curation', () => ({ answerArrivalWithKind: vi.fn(), fetchPlac
 import { answerArrivalWithKind, fetchPlaceKinds } from '../../api/curation';
 import { ArrivalKindChoice } from './ArrivalKindChoice';
 import { arrivalKindOutcome } from './ArrivalKindForm';
+import { useReviewAnswer } from '../../hooks/useReviewAnswer';
+import { AnswerRefusal } from '../shared/AnswerButton';
 
 const mockedAnswer = vi.mocked(answerArrivalWithKind);
 const mockedKinds = vi.mocked(fetchPlaceKinds);
@@ -24,12 +26,17 @@ const MONUMENT = 9791;
 let client: QueryClient;
 
 /** The card's part: it holds whether the form is open, and opens it with a kind where Jev's reading named one. */
-function Card({ onDone, initialKindId }: { onDone: (message: string) => void; initialKindId?: number }) {
+function Card({ onDone, initialKindId }: { onDone: (message?: string) => void; initialKindId?: number }) {
   const [open, setOpen] = useState(initialKindId !== undefined);
+  // The card's answer, which the form's move goes through (#2718).
+  const answer = useReviewAnswer({ placeId: MONUMENT, onDone });
   return (
-    <ArrivalKindChoice experienceId={MONUMENT} name="Monument to Peter I" membershipId={501}
-      arrivingKind="Public art" initialKindId={initialKindId} disabled={false} open={open}
-      onOpen={() => setOpen(true)} onClose={() => setOpen(false)} onDone={onDone} />
+    <>
+      <ArrivalKindChoice experienceId={MONUMENT} name="Monument to Peter I" membershipId={501}
+        arrivingKind="Public art" initialKindId={initialKindId} answer={answer} open={open}
+        onOpen={() => setOpen(true)} onClose={() => setOpen(false)} />
+      <AnswerRefusal reason={answer.refusal} />
+    </>
   );
 }
 

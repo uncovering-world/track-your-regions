@@ -313,3 +313,37 @@ export const CHANGE_ANSWERS = {
  * whether a source that later changes its mind is still heard (#2222).
  */
 export const KEEP_SETTLES = 'Keeping settles it until the source proposes something else.';
+
+/**
+ * An answer as the quiet line names it once its card has stepped aside (#2718): "Let in ·
+ * Statue of Liberty (Seattle)". Past, short, and in the words of the button that gave it.
+ */
+export const SAID = {
+  letIn: 'Let in',
+  keptOut: 'Kept out',
+  keptCurrent: 'Kept what readers see',
+  usedProposed: 'Used what is proposed',
+  published: 'Published',
+  former: 'Recorded as former',
+  lost: 'Recorded as lost',
+  stillListed: 'Recorded as still listed',
+  putBack: 'Put back',
+  keptAnswer: 'Kept your answer',
+  saved: 'Saved',
+  movedPoint: 'Moved',
+  keptListPoint: "Kept the list's point",
+  takenOut: 'Taken out',
+  leftToRule: 'Left to the rule',
+  refused: 'Refused',
+  kept: 'Kept',
+} as const;
+
+/** The line for an arrival put into the kind it belongs in: moved there, or added there as well. */
+export function movedToKind(kindName: string, stays = false): string {
+  return `${stays ? 'Added to' : 'Moved to'} ${kindName}`;
+}
+
+/** The line for a listing answered: recorded as former, or as still listed. */
+export function listingSaid(membership: string): string {
+  return membership === 'former' ? SAID.former : SAID.stillListed;
+}

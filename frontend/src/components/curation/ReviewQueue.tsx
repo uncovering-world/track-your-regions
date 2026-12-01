@@ -11,10 +11,9 @@
 
 import { useState } from 'react';
 import {
-  Typography, Card, CardContent, Button, Stack,
+  Typography, Card, CardContent, Stack,
   TextField,
 } from '@mui/material';
-import { useMutation } from '@tanstack/react-query';
 import {
   setExperienceState, setExperienceStanding,
   acceptSourceValue,
@@ -24,13 +23,15 @@ import {
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { formatDateTime } from '../../utils/dateFormat';
 import { worldViewList } from '../../utils/worldViewList';
-import { ItemHeader, messageFor } from './queueCard';
+import { ItemHeader } from './queueCard';
 import { FieldRows } from './FieldRows';
 import { footLine, proposedOf, rowsByField } from './fieldRowWords';
 import { askedSince } from './askedSince';
 import { ROWLESS_PROPOSAL, rowsFor } from './factRows';
 import { fieldLabel } from './fieldMeaning';
-import { CHANGE_ANSWERS } from './selection/answerWords';
+import { CHANGE_ANSWERS, listingSaid, SAID } from './selection/answerWords';
+import { useReviewAnswer } from '../../hooks/useReviewAnswer';
+import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import type { SourceMembership } from '@tyr/shared/lifecycle';
 import { GONE_REASON_CODES } from '@tyr/shared/curationLog';
 import { HELD_CREDIT_FIELD } from '@tyr/shared/pictures';
@@ -47,7 +48,7 @@ import { HeritageConflictCard, isHeritageConflict } from './HeritageConflict';
  * facts that can both be true, which is why they are two buttons and not one
  * status. Nothing here has changed what visitors see; the card is the asking.
  */
-export function MissingCard({ item, onDone }: { item: ReviewQueueItem; onDone: (message?: string, experienceId?: number) => void }) {
+export function MissingCard({ item, onDone }: { item: ReviewQueueItem; onDone: (message?: string) => void }) {
   // A World Heritage Site asks whether the List removed it, and on which day (#2648).
   if (item.listing_end_offer !== undefined) {
     return (
@@ -62,11 +63,12 @@ export function MissingCard({ item, onDone }: { item: ReviewQueueItem; onDone: (
   return <PlaceMissingCard item={item} onDone={onDone} />;
 }
 
-function PlaceMissingCard({ item, onDone }: { item: ReviewQueueItem; onDone: (message?: string, experienceId?: number) => void }) {
+function PlaceMissingCard({ item, onDone }: { item: ReviewQueueItem; onDone: (message?: string) => void }) {
   const [note, setNote] = useState('');
-  const decide = useMutation({
-    mutationFn: async (decision: { membership: SourceMembership } | ({ gone: true } & Reasoned<typeof GONE_REASON_CODES>)): Promise<unknown> =>
-      'gone' in decision
+  const answer = useReviewAnswer({ placeId: item.id, onDone });
+  const decide = (decision: { membership: SourceMembership } | ({ gone: true } & Reasoned<typeof GONE_REASON_CODES>)) => answer.press({
+    said: 'gone' in decision ? SAID.lost : listingSaid(decision.membership),
+    send: (): Promise<unknown> => ('gone' in decision
         // Lost is the place's standing, its own answer: it closes the standing
         // periods, with the card's view of whether the place was gone.
         ? setExperienceStanding(item.id, {
@@ -88,8 +90,7 @@ function PlaceMissingCard({ item, onDone }: { item: ReviewQueueItem; onDone: (me
             membership: item.source_membership,
             flagged: item.missing_since != null,
           },
-        }),
-    onSettled: (_data, error) => onDone(error ? messageFor(item, error) : undefined, item.id),
+        })),
   });
 
   return (
@@ -112,14 +113,15 @@ function PlaceMissingCard({ item, onDone }: { item: ReviewQueueItem; onDone: (me
           sx={{ mb: 2 }}
         />
 
+        <AnswerRefusal reason={answer.refusal} />
         <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-          <Button
+          <AnswerButton
             variant="outlined"
-            disabled={decide.isPending}
-            onClick={() => decide.mutate({ membership: 'former' })}
+            busy={answer.busy}
+            onClick={() => decide({ membership: 'former' })}
           >
             Former — delisted, still there
-          </Button>
+          </AnswerButton>
           {/* Recording a place as gone by hand says why (#863): the rule that
               reads a place as gone missed it, or another reason. The pick only
               chooses; the button it becomes records (#2673). */}
@@ -128,16 +130,16 @@ function PlaceMissingCard({ item, onDone }: { item: ReviewQueueItem; onDone: (me
             heading="Why record it as gone by hand"
             reasons={GONE_REASON_CODES}
             color="warning"
-            disabled={decide.isPending}
-            onRecord={(reasonCode, words) => decide.mutate({ gone: true, reasonCode, ...(words ? { note: words } : {}) })}
+            busy={answer.busy}
+            onRecord={(reasonCode, words) => decide({ gone: true, reasonCode, ...(words ? { note: words } : {}) })}
           />
-          <Button
+          <AnswerButton
             variant="text"
-            disabled={decide.isPending}
-            onClick={() => decide.mutate({ membership: 'present' })}
+            busy={answer.busy}
+            onClick={() => decide({ membership: 'present' })}
           >
             Still listed
-          </Button>
+          </AnswerButton>
         </Stack>
       </CardContent>
     </Card>
@@ -158,7 +160,7 @@ function PlaceMissingCard({ item, onDone }: { item: ReviewQueueItem; onDone: (me
  * one of those runs. What it settles is the asking, and only for the value being
  * refused, so a source that changes its mind is heard.
  */
-export function ConflictCard({ item, onDone }: { item: ReviewQueueItem; onDone: (message?: string, experienceId?: number) => void }) {
+export function ConflictCard({ item, onDone }: { item: ReviewQueueItem; onDone: (message?: string) => void }) {
   const proposed = item.proposed ?? [];
   const context = {
     proposed, inDanger: item.in_danger, dangerSince: item.danger_since, imageCredit: item.image_credit ?? null,
@@ -172,24 +174,33 @@ export function ConflictCard({ item, onDone }: { item: ReviewQueueItem; onDone: 
   // carry the trail: the queue selects the claimant precisely so this card stops
   // calling another curator's work "mine".
   const claimants = [...new Set(proposed.map(f => f.claim?.by).filter((by): by is string => !!by))];
-  const accept = useMutation({
-    mutationFn: (fields: string[]) => acceptSourceValue(item.id, fields, item.sync_log_id ?? 0),
+  const answer = useReviewAnswer({ placeId: item.id, onDone });
+  // The card steps aside on the answer that leaves none of its fields asked; one field of
+  // several stays, its button working until the card is read again.
+  const settles = (fields: string[]) => proposed.every(f => f.field === HELD_CREDIT_FIELD || fields.includes(f.field));
+  const use = (fields: string[]) => answer.press({
+    send: () => acceptSourceValue(item.id, fields, item.sync_log_id ?? 0),
+    said: settles(fields) ? SAID.usedProposed : undefined,
     // Report what landed, and the run the values came from, which is the whole
-    // mitigation for a later run proposing something else. The refetch takes
-    // the card away, so this is the only place either can be said.
-    onSettled: (data, error) => onDone(
-      error ? messageFor(item, error) : outcomeFor(item, data), item.id),
+    // mitigation for a later run proposing something else. The card steps aside,
+    // so this is the only place either can be said.
+    outcome: data => outcomeFor(item, data),
   });
-  const decline = useMutation({
-    mutationFn: (fields: string[]) => declineSourceValue(item.id, fields, item.sync_log_id ?? 0),
-    onSettled: (data, error) => onDone(
-      error ? messageFor(item, error) : refusalOutcomeFor(item, data), item.id),
+  const keep = (fields: string[]) => answer.press({
+    send: () => declineSourceValue(item.id, fields, item.sync_log_id ?? 0),
+    said: settles(fields) ? SAID.keptCurrent : undefined,
+    outcome: data => refusalOutcomeFor(item, data),
   });
-  const busy = accept.isPending || decline.isPending;
+  const { busy } = answer;
 
   // A World Heritage fact a curator corrected asks its own question (#2648).
   if (isHeritageConflict(proposed)) {
-    return <HeritageConflictCard item={item} busy={busy} onKeep={(fields) => decline.mutate(fields)} onUse={(fields) => accept.mutate(fields)} />;
+    return (
+      <HeritageConflictCard
+        item={item} busy={busy} refusal={answer.refusal}
+        onKeep={(fields) => keep(fields)} onUse={(fields) => use(fields)}
+      />
+    );
   }
 
   return (
@@ -219,31 +230,34 @@ export function ConflictCard({ item, onDone }: { item: ReviewQueueItem; onDone: 
             place={{ wikidataItem: item.external_id, wikipediaUrl: item.wikipedia_url ?? null }}
             placeId={item.id}
             busy={busy}
-            onKeep={field => decline.mutate([field])}
-            onTake={field => accept.mutate([field])}
+            onKeep={field => keep([field])}
+            onTake={field => use([field])}
           />
         )}
 
         {/* Where a field makes no row, the whole card's two answers are what settles it, as on
             the held card: same order as everywhere, what is stored first, and neither is a primary. */}
+        <AnswerRefusal reason={answer.refusal} />
         {rowless && (
           <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
-            <Button
+            <AnswerButton
               variant="outlined"
               color="inherit"
-              disabled={busy || proposed.length === 0}
-              onClick={() => decline.mutate(proposed.map(f => f.field))}
+              busy={busy}
+              disabled={proposed.length === 0}
+              onClick={() => keep(proposed.map(f => f.field))}
             >
               {CHANGE_ANSWERS.keepAll}
-            </Button>
-            <Button
+            </AnswerButton>
+            <AnswerButton
               variant="outlined"
               color="inherit"
-              disabled={busy || proposed.length === 0}
-              onClick={() => accept.mutate(proposed.map(f => f.field))}
+              busy={busy}
+              disabled={proposed.length === 0}
+              onClick={() => use(proposed.map(f => f.field))}
             >
               {CHANGE_ANSWERS.useAll}
-            </Button>
+            </AnswerButton>
           </Stack>
         )}
         <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5, fontSize: 13 }}>
@@ -258,7 +272,7 @@ export function ConflictCard({ item, onDone }: { item: ReviewQueueItem; onDone: 
 }
 
 /**
- * What a refusal settled, since the refetch takes the card away.
+ * What a refusal settled, since the card steps aside at the press (#2718).
  *
  * Named fields rather than a count, and the run they were refused from: the answer is
  * about *those values*, so a curator who sees this line and then meets the field again

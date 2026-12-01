@@ -19,20 +19,23 @@
 
 import { useMemo, useState } from 'react';
 import { Box, Button, Card, CardContent, Link, Stack, Typography } from '@mui/material';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { askPointNamesakes, editLocation, suggestPointHints, type PointHintSuggestions } from '../../api/curation';
 import { queryKeys } from '../../api/queryKeys';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
+import { useReviewAnswer } from '../../hooks/useReviewAnswer';
 import { distanceLabel } from '../../utils/moveDescription';
 import { safeHref } from '../../utils/safeHref';
 import { wikidataItemUrl } from '../../utils/wikidataLinks';
+import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { PointPreviewDialog } from '../shared/PointPreviewDialog';
 import { ComponentItemsMap, type MapFocus } from './ComponentItemsMap';
 import { minuteCell, minuteCellSize } from './minuteCell';
-import { ItemHeader, messageFor } from './queueCard';
+import { ItemHeader } from './queueCard';
 import { JEV_SURE, judgementWords } from './ComponentItemsCard';
+import { SAID } from './selection/answerWords';
 
-type OnDone = (message?: string, experienceId?: number) => void;
+type OnDone = (message?: string) => void;
 export type ApproximatePoint = NonNullable<ReviewQueueItem['approximate_points']>[number];
 type Hint = ApproximatePoint['hints'][number];
 type HintJudgement = PointHintSuggestions['suggestions'][number];
@@ -131,27 +134,35 @@ export function ApproximatePointsCard({ item, onDone }: { item: ReviewQueueItem;
   } : null), [point, hint]);
   const cell = useMemo(() => (point?.reason === 'whole-minute' ? minuteCell(point) : null), [point]);
 
-  const place = useMutation({
-    mutationFn: ({ target, at }: { target: ApproximatePoint; at: { latitude: number; longitude: number }; word: string }) => (
-      editLocation(target.locationId, { latitude: at.latitude, longitude: at.longitude })
-    ),
-    onSettled: (data, error, { target, word }) => {
-      // A failed answer leaves the point and the hint picked as they were.
-      if (data && !error) answered(target);
-      onDone(
-        error || !data ? messageFor(item, error) : `${item.name}: ${target.name ?? target.ref ?? 'a component'} ${word}`, item.id,
-      );
-    },
-  });
+  // Each point's answer is the card's. It settles the card only where it is the
+  // last point the card asks about; otherwise the card stays, its buttons working
+  // until the queue is read again without the point answered. A refusal leaves
+  // the point and the hint picked as they were, its line on the point it was sent for.
+  const answer = useReviewAnswer({ placeId: item.id, onDone });
+  const [sentFor, setSentFor] = useState<number | null>(null);
+  const place = (target: ApproximatePoint, at: { latitude: number; longitude: number }, word: string, said: string) => {
+    setSentFor(target.locationId);
+    answer.press({
+      send: () => editLocation(target.locationId, { latitude: at.latitude, longitude: at.longitude }),
+      said: points.length === 1 ? said : undefined,
+      outcome: () => `${item.name}: ${target.name ?? target.ref ?? 'a component'} ${word}`,
+      onSaved: () => answered(target),
+    });
+  };
 
   // The full OpenStreetMap, asked for one point's namesakes (#2243): what the
-  // layer does not keep. The answer becomes the point's hints, so the queue is
-  // read again.
-  const queryClient = useQueryClient();
-  const namesakes = useMutation({
-    mutationFn: (target: ApproximatePoint) => askPointNamesakes(item.id, target.locationId),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: queryKeys.curation.reviewQueueAll }),
+  // layer does not keep. The answer becomes the point's hints, so only the
+  // queue is read again; it answers no question of the card.
+  const ask = useReviewAnswer({
+    placeId: item.id,
+    scope: 'namesakes',
+    reread: queryClient => queryClient.invalidateQueries({ queryKey: queryKeys.curation.reviewQueueAll }),
   });
+  const [askedFor, setAskedFor] = useState<number | null>(null);
+  const askNamesakes = (target: ApproximatePoint) => {
+    setAskedFor(target.locationId);
+    ask.press({ send: () => askPointNamesakes(item.id, target.locationId) });
+  };
 
   if (!point || !focus) return null;
 
@@ -192,6 +203,8 @@ export function ApproximatePointsCard({ item, onDone }: { item: ReviewQueueItem;
                 {each.name ?? 'Unnamed component'}{each.ref ? ` (${each.ref})` : ''}
               </Typography>
               <Typography variant="body2" color="text.secondary">{reasonWords(each)}</Typography>
+              {/* A refusal stepped back on the card comes with no point named: it is the one read. */}
+              {each.locationId === (sentFor ?? point.locationId) && <AnswerRefusal reason={answer.refusal} />}
               {each.hints.length === 0 && (
                 <Typography variant="body2" sx={{ mt: 1 }}>Nothing says where else it stands: place it by hand, or keep it.</Typography>
               )}
@@ -212,19 +225,19 @@ export function ApproximatePointsCard({ item, onDone }: { item: ReviewQueueItem;
                         )}
                       </Typography>
                       <Button size="small" onClick={() => setReading({ point: p, hint: hintKey(each.locationId, h) })}>Show on the map</Button>
-                      <Button
-                        size="small" variant="outlined" disabled={place.isPending}
-                        onClick={() => place.mutate({ target: each, at: h, word: `moved ${distanceLabel(h.metres)} to ${h.label ?? h.ref}` })}
+                      <AnswerButton
+                        size="small" variant="outlined" busy={answer.busy}
+                        onClick={() => place(each, h, `moved ${distanceLabel(h.metres)} to ${h.label ?? h.ref}`, SAID.movedPoint)}
                       >
                         Move here
-                      </Button>
+                      </AnswerButton>
                     </Stack>
                   );
                 })}
               </Stack>
-              <NamesakesLine point={each} asking={namesakes.isPending && namesakes.variables?.locationId === each.locationId}
-                failed={namesakes.isError && namesakes.variables?.locationId === each.locationId}
-                onAsk={() => namesakes.mutate(each)} />
+              <NamesakesLine point={each} asking={ask.busy && askedFor === each.locationId}
+                failed={ask.refusal !== null && askedFor === each.locationId}
+                onAsk={() => askNamesakes(each)} />
               <Stack direction="row" spacing={1} sx={{ mt: 1 }} flexWrap="wrap" useFlexGap>
                 {p !== reading.point && (
                   <Button size="small" onClick={() => setReading({ point: p })}>Show it on the map</Button>
@@ -232,12 +245,12 @@ export function ApproximatePointsCard({ item, onDone }: { item: ReviewQueueItem;
                 <Button size="small" onClick={() => { setReading({ point: p, hint: null }); setByHand(each); }}>
                   Place it by hand
                 </Button>
-                <Button
-                  size="small" disabled={place.isPending}
-                  onClick={() => place.mutate({ target: each, at: each, word: "kept at the list's point" })}
+                <AnswerButton
+                  size="small" busy={answer.busy}
+                  onClick={() => place(each, each, "kept at the list's point", SAID.keptListPoint)}
                 >
                   Keep the list&apos;s point
-                </Button>
+                </AnswerButton>
               </Stack>
             </Box>
           ))}
@@ -255,7 +268,7 @@ export function ApproximatePointsCard({ item, onDone }: { item: ReviewQueueItem;
               locationId: byHand.locationId, experienceId: item.id, objectName: item.name,
               name: byHand.name, latitude: byHand.latitude, longitude: byHand.longitude,
             },
-            onDone: (message) => { answered(byHand); setByHand(null); onDone(message, item.id); },
+            onDone: (message) => { answered(byHand); setByHand(null); onDone(message); },
           }}
         />
       )}

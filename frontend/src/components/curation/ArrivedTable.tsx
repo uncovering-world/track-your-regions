@@ -29,9 +29,10 @@
 
 import { useState } from 'react';
 import {
-  Box, Button, Link, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography,
+  Box, Link, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography,
 } from '@mui/material';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
+import { AnswerButton } from '../shared/AnswerButton';
 import type { PublishRequest, RefuseContentsBody } from '../../api/curation';
 import { plural } from '../../utils/plural';
 import { claimLabel } from '../../utils/placeClaims';
@@ -100,26 +101,26 @@ export function RowAnswer({ busy, onPublish, onRefuse, asChange = false }: {
   if (asChange) {
     return (
       <Stack spacing={0.5}>
-        <Button size="small" variant="outlined" color="inherit" disabled={busy} onClick={onRefuse}>
+        <AnswerButton size="small" variant="outlined" color="inherit" busy={busy} onClick={onRefuse}>
           {CHANGE_ANSWERS.keep}
-        </Button>
-        <Button size="small" variant="outlined" color="inherit" disabled={busy} onClick={onPublish}>
+        </AnswerButton>
+        <AnswerButton size="small" variant="outlined" color="inherit" busy={busy} onClick={onPublish}>
           {CHANGE_ANSWERS.use}
-        </Button>
+        </AnswerButton>
       </Stack>
     );
   }
   return (
     <Stack spacing={0.5}>
-      <Button size="small" variant="outlined" disabled={busy} onClick={onPublish}>
+      <AnswerButton size="small" variant="outlined" busy={busy} onClick={onPublish}>
         publish this
-      </Button>
+      </AnswerButton>
       {/* "not this": nobody has seen it, and a no keeps it that way and stops
           the asking — it comes back from the turned-down list at the foot of
           the page. */}
-      <Button size="small" variant="outlined" color="inherit" disabled={busy} onClick={onRefuse}>
+      <AnswerButton size="small" variant="outlined" color="inherit" busy={busy} onClick={onRefuse}>
         not this
-      </Button>
+      </AnswerButton>
     </Stack>
   );
 }

@@ -405,20 +405,18 @@ describe('ReviewQueue', () => {
     expect(screen.getAllByText('Year')).toHaveLength(2);
   });
 
-  it('refreshes after a refusal, so the stale card cannot be clicked again', async () => {
-    mockedState.mockRejectedValue(new Error('Already answered: this object is not waiting on that decision'));
-    // The second read is what the server now says: someone else answered it
-    mockedFetch
-      .mockResolvedValueOnce({ missing: [MISSING], conflicts: [], limit: 25 })
-      .mockResolvedValue({ missing: [], conflicts: [], limit: 25 });
+  it('brings a refused card back with the reason on it, and reads nothing again', async () => {
+    // The mock approved for #2718: the card comes back as it was, and its line says why. A
+    // read the refusal triggered would take the card, and the reason with it, away.
+    mockedState.mockRejectedValue(Object.assign(new Error('Already answered'), {}));
+    mockedFetch.mockResolvedValue({ missing: [MISSING], conflicts: [], limit: 25 });
     renderQueue();
 
     fireEvent.click(await screen.findByRole('button', { name: /former/i }));
 
-    // The card goes, and the reason survives it — the message cannot live on
-    // the card, because refetching is what takes the card away
-    await waitFor(() => expect(screen.queryByRole('button', { name: /former/i })).toBeNull());
-    expect(screen.getByText(/Already answered/)).toBeInTheDocument();
+    expect(await screen.findByRole('alert')).toHaveTextContent('Not saved. Already answered');
+    expect(screen.getByRole('button', { name: /former/i })).toBeEnabled();
+    expect(mockedFetch).toHaveBeenCalledTimes(1);
   });
 
   it('keeps the card and shows the reason while the queue still lists it', async () => {

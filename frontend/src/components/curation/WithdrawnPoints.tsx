@@ -47,13 +47,15 @@ import {
   Alert, Box, Button, Card, CardContent, Divider, Stack, TextField, Typography,
 } from '@mui/material';
 import PlaceIcon from '@mui/icons-material/Place';
-import { useMutation } from '@tanstack/react-query';
 import { setLocationState } from '../../api/curation';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { formatDateTime } from '../../utils/dateFormat';
 import { claimLabel } from '../../utils/placeClaims';
 import { placementNotice } from '../../utils/placementNotice';
-import { ItemHeader, messageFor } from './queueCard';
+import { ItemHeader } from './queueCard';
+import { useReviewAnswer, type ReviewAnswer } from '../../hooks/useReviewAnswer';
+import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
+import { SAID } from './selection/answerWords';
 import { PointPreviewDialog } from '../shared/PointPreviewDialog';
 import type { PlaceToCorrect } from '../shared/PointCorrection';
 import { HelpHint } from './HelpHint';
@@ -87,7 +89,7 @@ export function pointTitle(point: { name: string | null; externalRef: string | n
 function correctionFor(
   item: ReviewQueueItem,
   point: { id: number; name: string | null; latitude: number | null; longitude: number | null },
-  onDone: (message?: string, experienceId?: number) => void,
+  onDone: (message?: string) => void,
 ): { place: PlaceToCorrect; onDone: (message: string) => void } {
   return {
     place: {
@@ -99,7 +101,7 @@ function correctionFor(
       longitude: point.longitude as number,
       unseen: 'withdrawn',
     },
-    onDone: (message) => onDone(message, item.id),
+    onDone,
   };
 }
 
@@ -160,34 +162,37 @@ const HELP = 'A run offered the object without this part, so it was marked, not 
  * Its own component rather than a loop body, because each point carries state a
  * curator types into — a note, and a map they may have opened — and holding those in
  * the card would make answering one part reset the note on another. The verdict goes
- * to the point's own endpoint; the card around it exists only to group them by object.
+ * to the point's own endpoint; the card around it groups them by object and holds
+ * their one answer line. An answer settles the card only where it is the card's one
+ * point (`settles`); otherwise the card stays for the others.
  */
-function PointVerdict({ item, point, onDone }: {
+function PointVerdict({ item, point, answer, settles, onDone }: {
   item: ReviewQueueItem;
   point: WithdrawnPoint;
-  onDone: (message?: string, experienceId?: number) => void;
+  answer: ReviewAnswer;
+  settles: boolean;
+  onDone: (message?: string) => void;
 }) {
   const [note, setNote] = useState('');
   const [showMap, setShowMap] = useState(false);
   const hasPoint = typeof point.latitude === 'number' && typeof point.longitude === 'number';
 
-  const decide = useMutation({
-    mutationFn: (decision: { membership?: SourceMembership; existence?: Existence }) =>
-      setLocationState(point.id, {
-        ...decision,
-        note: note || undefined,
-        // The point as this card is showing it. Compared under the write lock, which is
-        // the only thing that tells a card drawn before someone else answered from a
-        // correction made with the current state in view — and the second has to stay
-        // possible, or one mis-click removes a part from the product for good.
-        expected: { membership: 'present', existence: 'extant', flagged: true },
-      }),
+  const decide = (decision: { membership?: SourceMembership; existence?: Existence }, said: string) => answer.press({
+    said: settles ? said : undefined,
+    send: () => setLocationState(point.id, {
+      ...decision,
+      note: note || undefined,
+      // The point as this card is showing it. Compared under the write lock, which is
+      // the only thing that tells a card drawn before someone else answered from a
+      // correction made with the current state in view — and the second has to stay
+      // possible, or one mis-click removes a part from the product for good.
+      expected: { membership: 'present', existence: 'extant', flagged: true },
+    }),
     // The reply is read, not discarded: a verdict can commit while re-placing the
     // point fails, and then it is on the map (or off it) with the regions disagreeing
     // — a state a curator can report to an admin and nobody can guess from a card
     // that simply closed. `publishOutcomeFor` does the same for a publication.
-    onSettled: (data, error) => onDone(
-      error ? messageFor(item, error) : placementNotice(item, data), item.id),
+    outcome: data => placementNotice(item, data),
   });
 
   return (
@@ -258,31 +263,31 @@ function PointVerdict({ item, point, onDone }: {
       )}
 
       <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap alignItems="center">
-        <Button
+        <AnswerButton
           variant="outlined"
-          disabled={decide.isPending}
-          onClick={() => decide.mutate({ membership: 'former' })}
+          busy={answer.busy}
+          onClick={() => decide({ membership: 'former' }, SAID.former)}
         >
           The source dropped it
-        </Button>
-        <Button
+        </AnswerButton>
+        <AnswerButton
           variant="outlined"
           color="warning"
-          disabled={decide.isPending}
-          onClick={() => decide.mutate({ existence: 'lost' })}
+          busy={answer.busy}
+          onClick={() => decide({ existence: 'lost' }, SAID.lost)}
         >
           It no longer exists
-        </Button>
+        </AnswerButton>
         {/* Last and quietest of the three, because it is the one answer that changes what
             a visitor sees — and the honest label has to say that the source may disagree
             again on its next run. */}
-        <Button
+        <AnswerButton
           variant="text"
-          disabled={decide.isPending}
-          onClick={() => decide.mutate({ membership: 'present' })}
+          busy={answer.busy}
+          onClick={() => decide({ membership: 'present' }, SAID.putBack)}
         >
           False alarm — put it back
-        </Button>
+        </AnswerButton>
         <HelpHint text={HELP} label="what marking a point gone does" />
       </Stack>
     </Box>
@@ -299,14 +304,16 @@ function PointVerdict({ item, point, onDone }: {
  */
 export function WithdrawnCard({ item, onDone }: {
   item: ReviewQueueItem;
-  onDone: (message?: string, experienceId?: number) => void;
+  onDone: (message?: string) => void;
 }) {
   const points = item.withdrawn_points ?? [];
+  const answer = useReviewAnswer({ placeId: item.id, onDone });
 
   return (
     <Card variant="outlined">
       <CardContent>
         <ItemHeader item={item} />
+        <AnswerRefusal reason={answer.refusal} />
         {points.length > 1 && (
           <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
             {points.length} of its parts are waiting on an answer, each on its own.
@@ -315,7 +322,7 @@ export function WithdrawnCard({ item, onDone }: {
         {points.map((point, index) => (
           <Box key={point.id}>
             {index > 0 && <Divider sx={{ mb: 2 }} />}
-            <PointVerdict item={item} point={point} onDone={onDone} />
+            <PointVerdict item={item} point={point} answer={answer} settles={points.length === 1} onDone={onDone} />
           </Box>
         ))}
         {points.length === 0 && (
@@ -420,29 +427,28 @@ const TAKE_BACK_HELP = 'These are answered, so they are not waiting on you. They
  * carries a map a curator may have opened, and holding that in the card would make
  * opening one point's place close another's.
  */
-function AnsweredVerdict({ item, point, onDone }: {
+function AnsweredVerdict({ item, point, answer, onDone }: {
   item: ReviewQueueItem;
   point: AnsweredPoint;
-  onDone: (message?: string, experienceId?: number) => void;
+  answer: ReviewAnswer;
+  onDone: (message?: string) => void;
 }) {
   const [showMap, setShowMap] = useState(false);
   const hasPoint = typeof point.latitude === 'number' && typeof point.longitude === 'number';
 
-  const takeBack = useMutation({
-    mutationFn: (decision: { membership?: SourceMembership; existence?: Existence }) =>
-      setLocationState(point.id, {
-        ...decision,
-        // The row as this card is showing it, both axes and the flag. Compared under
-        // the write lock, and it is the whole of what stops a card drawn before a run
-        // re-listed the point from undoing a verdict its author never saw.
-        expected: {
-          membership: point.sourceMembership,
-          existence: point.existence,
-          flagged: point.missingSince !== null,
-        },
-      }),
-    onSettled: (data, error) => onDone(
-      error ? messageFor(item, error) : placementNotice(item, data), item.id),
+  const takeBack = (decision: { membership?: SourceMembership; existence?: Existence }) => answer.press({
+    send: () => setLocationState(point.id, {
+      ...decision,
+      // The row as this card is showing it, both axes and the flag. Compared under
+      // the write lock, and it is the whole of what stops a card drawn before a run
+      // re-listed the point from undoing a verdict its author never saw.
+      expected: {
+        membership: point.sourceMembership,
+        existence: point.existence,
+        flagged: point.missingSince !== null,
+      },
+    }),
+    outcome: data => placementNotice(item, data),
   });
 
   const standing = TAKE_BACK.filter(v => v.holds(point));
@@ -498,14 +504,14 @@ function AnsweredVerdict({ item, point, onDone }: {
           sx={{ mt: 1 }}
         >
           <Typography variant="body2">{verdict.recorded}.</Typography>
-          <Button
+          <AnswerButton
             variant="outlined"
             size="small"
-            disabled={takeBack.isPending}
-            onClick={() => takeBack.mutate(verdict.decision)}
+            busy={answer.busy}
+            onClick={() => takeBack(verdict.decision)}
           >
             {verdict.label}
-          </Button>
+          </AnswerButton>
           {/* What the click does to what a visitor sees, said before it is clicked. The
               two verdicts differ here and so does one taken back: undoing a `lost` while
               a `former` still stands leaves the point hidden, and a card that promised
@@ -531,15 +537,19 @@ function AnsweredVerdict({ item, point, onDone }: {
  */
 export function AnsweredWithdrawalCard({ item, onDone }: {
   item: ReviewQueueItem;
-  onDone: (message?: string, experienceId?: number) => void;
+  onDone: (message?: string) => void;
 }) {
   const points = item.answered_points ?? [];
   const total = item.answered_points_total ?? points.length;
+  // A take-back leaves the card standing until the list is read again, since it stands
+  // at the page's foot and never on the bench: its button works until then.
+  const answer = useReviewAnswer({ placeId: item.id, onDone });
 
   return (
     <Card variant="outlined">
       <CardContent>
         <ItemHeader item={item} />
+        <AnswerRefusal reason={answer.refusal} />
         {/* The cap said rather than implied. This list only grows — a point enters when
             it is answered and leaves only if the verdict is taken back — so an object
             worked through over months can hold more answered places than a card should
@@ -553,7 +563,7 @@ export function AnsweredWithdrawalCard({ item, onDone }: {
         {points.map((point, index) => (
           <Box key={point.id}>
             {index > 0 && <Divider sx={{ mb: 2 }} />}
-            <AnsweredVerdict item={item} point={point} onDone={onDone} />
+            <AnsweredVerdict item={item} point={point} answer={answer} onDone={onDone} />
           </Box>
         ))}
         <HelpHint text={TAKE_BACK_HELP} label="why answered points are listed here" />

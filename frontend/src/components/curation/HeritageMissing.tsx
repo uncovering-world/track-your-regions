@@ -13,8 +13,7 @@
  */
 
 import { useState } from 'react';
-import { Button, Stack, TextField, Typography } from '@mui/material';
-import { useMutation } from '@tanstack/react-query';
+import { Stack, TextField, Typography } from '@mui/material';
 import { setExperienceState } from '../../api/curation';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import type { SourceMembership } from '@tyr/shared/lifecycle';
@@ -22,7 +21,9 @@ import { chosenDay, DayChoice, NOTHING_TYPED, type DayPick } from '../shared/Day
 import { formatApproximateDate } from '../../utils/dateFormat';
 import { safeHref } from '../../utils/safeHref';
 import { wikidataItemUrl } from '../../utils/wikidataLinks';
-import { messageFor } from './queueCard';
+import { useReviewAnswer } from '../../hooks/useReviewAnswer';
+import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
+import { listingSaid } from './selection/answerWords';
 
 /** An ISO time as the day it falls on, "3 Aug 2021", in the reader's locale. */
 function dayOfIso(iso: string): string {
@@ -41,10 +42,16 @@ export function heritageMissingQuestion(item: Pick<ReviewQueueItem, 'name' | 'mi
   };
 }
 
-type OnDone = (message?: string, experienceId?: number) => void;
+type OnDone = (message?: string) => void;
 
-/** The question, the day it was removed on, and the two answers. `membershipId` names the World Heritage membership on a card of several kinds. */
-export function HeritageMissingAnswer({ item, onDone, membershipId }: { item: ReviewQueueItem; onDone: OnDone; membershipId?: number }) {
+/**
+ * The question, the day it was removed on, and the two answers. `membershipId` names the World
+ * Heritage membership on a card of several kinds, where an answer leaves the others asked and
+ * the card stays (`settles` false).
+ */
+export function HeritageMissingAnswer({ item, onDone, membershipId, settles = true }: {
+  item: ReviewQueueItem; onDone: OnDone; membershipId?: number; settles?: boolean;
+}) {
   const wikidata = item.listing_end_offer?.wikidata ?? null;
   const offered = wikidata ? { year: wikidata.year, month: wikidata.month, day: wikidata.day } : null;
   const [choice, setChoice] = useState<DayPick>(offered ? 'source' : 'other');
@@ -54,8 +61,10 @@ export function HeritageMissingAnswer({ item, onDone, membershipId }: { item: Re
   const { question, line } = heritageMissingQuestion(item);
   const pageHref = safeHref(wikidata ? wikidataItemUrl(wikidata.item) : null);
 
-  const decide = useMutation({
-    mutationFn: (membership: SourceMembership) => setExperienceState(item.id, {
+  const answer = useReviewAnswer({ placeId: item.id, onDone, scope: membershipId === undefined ? 'card' : `kind:${membershipId}` });
+  const decide = (membership: SourceMembership) => answer.press({
+    said: settles ? listingSaid(membership) : undefined,
+    send: () => setExperienceState(item.id, {
       membership,
       note: note || undefined,
       ...(membershipId !== undefined ? { membershipId } : {}),
@@ -63,7 +72,6 @@ export function HeritageMissingAnswer({ item, onDone, membershipId }: { item: Re
       // What this card shows, its flag included: the server compares it with what is stored.
       expected: { membership: item.source_membership, flagged: item.missing_since != null },
     }),
-    onSettled: (_data, error) => onDone(error ? messageFor(item, error) : undefined, item.id),
   });
 
   return (
@@ -88,13 +96,14 @@ export function HeritageMissingAnswer({ item, onDone, membershipId }: { item: Re
         value={note}
         onChange={(e) => setNote(e.target.value)}
       />
+      <AnswerRefusal reason={answer.refusal} />
       <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-        <Button variant="outlined" disabled={decide.isPending || removedOn === undefined} onClick={() => decide.mutate('former')}>
+        <AnswerButton variant="outlined" busy={answer.busy} disabled={removedOn === undefined} onClick={() => decide('former')}>
           Yes, removed
-        </Button>
-        <Button variant="text" disabled={decide.isPending} onClick={() => decide.mutate('present')}>
+        </AnswerButton>
+        <AnswerButton variant="text" busy={answer.busy} onClick={() => decide('present')}>
           No, still listed
-        </Button>
+        </AnswerButton>
       </Stack>
     </Stack>
   );

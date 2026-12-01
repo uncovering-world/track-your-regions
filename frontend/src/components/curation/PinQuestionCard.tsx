@@ -15,16 +15,18 @@
  */
 
 import { useState } from 'react';
-import { Button, Card, CardContent, Stack, TextField, Typography } from '@mui/material';
-import { useMutation } from '@tanstack/react-query';
+import { Card, CardContent, Stack, TextField, Typography } from '@mui/material';
 import { answerPinQuestion, type PinQuestionAnswered } from '../../api/curation';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { formatDateTime } from '../../utils/dateFormat';
-import { ItemHeader, messageFor } from './queueCard';
+import { ItemHeader } from './queueCard';
 import { RefusalLine } from './RefusalLine';
 import { CrowdingWayIn } from './crowding/CrowdingWayIn';
+import { useReviewAnswer } from '../../hooks/useReviewAnswer';
+import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
+import { SAID } from './selection/answerWords';
 
-type OnDone = (message?: string, experienceId?: number) => void;
+type OnDone = (message?: string) => void;
 type PinQuestion = NonNullable<ReviewQueueItem['pin_question']>;
 
 export function PinQuestionCard({ items, onDone }: { items: ReviewQueueItem[]; onDone: OnDone }) {
@@ -41,6 +43,7 @@ export function PinQuestionCard({ items, onDone }: { items: ReviewQueueItem[]; o
               membershipId={item.membership_id}
               question={item.pin_question}
               heading={several ? item.kind_name : undefined}
+              settles={!several}
               onDone={onDone}
             />
           ))}
@@ -73,22 +76,26 @@ function outcomeFor(item: ReviewQueueItem, result: PinQuestionAnswered): string 
     : `${item.name}: out of ${item.kind_name}, as the rule now decides`;
 }
 
-function PinSection({ item, membershipId, question, heading, onDone }: {
+/** One pin's question. On a card of several kinds an answer leaves the others asked, so the card stays (`settles` false). */
+function PinSection({ item, membershipId, question, heading, settles, onDone }: {
   item: ReviewQueueItem;
   membershipId: number;
   question: PinQuestion;
   heading?: string;
+  settles: boolean;
   onDone: OnDone;
 }) {
   const [note, setNote] = useState('');
-  const answer = useMutation({
-    mutationFn: (decision: 'keep' | 'release') => answerPinQuestion(item.id, {
+  const answer = useReviewAnswer({ placeId: item.id, onDone, scope: `kind:${membershipId}` });
+  const decide = (decision: 'keep' | 'release', said: string) => answer.press({
+    said: settles ? said : undefined,
+    send: () => answerPinQuestion(item.id, {
       decision,
       membershipId,
       asked: { verdict: question.askedVerdict, why: question.askedWhy },
       note: note || undefined,
     }),
-    onSettled: (data, error) => onDone(error || !data ? messageFor(item, error) : outcomeFor(item, data), item.id),
+    outcome: data => outcomeFor(item, data),
   });
   const admits = question.askedVerdict === 'admitted';
 
@@ -147,13 +154,14 @@ function PinSection({ item, membershipId, question, heading, onDone }: {
         onChange={(e) => setNote(e.target.value)}
         sx={{ my: 2 }}
       />
+      <AnswerRefusal reason={answer.refusal} />
       <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-        <Button variant="outlined" disabled={answer.isPending} onClick={() => answer.mutate('keep')}>
+        <AnswerButton variant="outlined" busy={answer.busy} onClick={() => decide('keep', SAID.keptAnswer)}>
           Keep my answer
-        </Button>
-        <Button variant="outlined" color="warning" disabled={answer.isPending} onClick={() => answer.mutate('release')}>
+        </AnswerButton>
+        <AnswerButton variant="outlined" color="warning" busy={answer.busy} onClick={() => decide('release', SAID.leftToRule)}>
           {admits ? 'Let the rule decide — admit it' : 'Let the rule decide — keep it out'}
-        </Button>
+        </AnswerButton>
       </Stack>
       <CrowdingWayIn item={item} />
     </Stack>

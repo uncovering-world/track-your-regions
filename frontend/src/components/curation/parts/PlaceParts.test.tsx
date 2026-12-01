@@ -20,6 +20,7 @@ vi.mock('../../../api/parts', () => ({
 }));
 
 import { addPart, fetchPlaceParts, findPartCandidates, replacePartLine, takeOutPart } from '../../../api/parts';
+import { ApiError } from '../../../api/fetchUtils';
 import { PlaceParts } from './PlaceParts';
 
 const mockedParts = vi.mocked(fetchPlaceParts);
@@ -241,5 +242,52 @@ describe('moving a list line to the place it names (#2527)', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Replace with…' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Move the line here' }));
     expect(await screen.findByText(/Its point stayed where it was\./)).toBeInTheDocument();
+  });
+});
+
+describe('a word on a pair, as it is sent (#2718)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockedParts.mockResolvedValue(SITE);
+    mockedFind.mockResolvedValue({ experienceId: SEVILLE, role: 'part', near: true, candidates: [GIRALDA] });
+  });
+
+  it('works on the button pressed at once, and holds the other words until it lands', async () => {
+    let land: (value: Awaited<ReturnType<typeof addPart>>) => void = () => {};
+    mockedAdd
+      .mockRejectedValueOnce(new ApiError('Conflict', 409, 'Its first part makes the site a place made of parts.', 'makes-whole'))
+      .mockReturnValueOnce(new Promise(resolve => { land = resolve; }));
+    show();
+    fireEvent.click(await screen.findByRole('button', { name: 'Add' }));
+    const anyway = await screen.findByRole('button', { name: 'Add all the same' });
+    fireEvent.click(anyway);
+    expect(anyway.getAttribute('aria-busy')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Add' })).toBeDisabled();
+    // The question keeps the server's words while its answer is on its way.
+    expect(screen.getByText('Its first part makes the site a place made of parts.')).toBeInTheDocument();
+    land(answer('added'));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Add' })).toBeEnabled());
+  });
+
+  it('says why a word was not saved, in one line on the section', async () => {
+    mockedAdd.mockRejectedValue(new ApiError('Conflict', 409, 'The Giralda is a part of this whole already.', 'taken'));
+    show();
+    fireEvent.click(await screen.findByRole('button', { name: 'Add' }));
+    expect((await screen.findByRole('alert')).textContent).toBe('Not saved. The Giralda is a part of this whole already.');
+    expect(screen.getByRole('button', { name: 'Add' })).toBeEnabled();
+  });
+
+  it("asks again with the server's words where the whole stands in a kind of its own", async () => {
+    mockedAdd
+      .mockRejectedValueOnce(new ApiError('Conflict', 409, 'Its first part makes the site a place made of parts.', 'makes-whole'))
+      .mockResolvedValueOnce(answer('added'));
+    show();
+    fireEvent.click(await screen.findByRole('button', { name: 'Add' }));
+    expect(await screen.findByText('Its first part makes the site a place made of parts.')).toBeInTheDocument();
+    expect(screen.queryByText(/Not saved/)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Add all the same' }));
+    await waitFor(() => expect(mockedAdd).toHaveBeenLastCalledWith(SEVILLE, { partId: 40598, note: undefined, makesWhole: true }));
+    expect(await screen.findByText('Giralda added as a part.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Add all the same' })).toBeNull();
   });
 });

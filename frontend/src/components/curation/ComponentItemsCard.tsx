@@ -33,19 +33,22 @@
 import { useMemo, useState } from 'react';
 import { Box, Button, Card, CardContent, Chip, IconButton, Link, Stack, Tooltip, Typography } from '@mui/material';
 import PlaceIcon from '@mui/icons-material/Place';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import {
   answerComponentItems, suggestComponentItems, type AnswerComponentItemsBody, type ComponentItemSuggestions,
 } from '../../api/curation';
 import { queryKeys } from '../../api/queryKeys';
 import { findComponentItems } from '../../api/admin';
 import { useAuth } from '../../hooks/useAuth';
+import { useReviewAnswer } from '../../hooks/useReviewAnswer';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { plural } from '../../utils/plural';
 import { wikidataItemUrl } from '../../utils/wikidataLinks';
+import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { DenseThumbnail } from '../shared/DenseThumbnail';
 import { ComponentItemsMap, MAP_HEIGHT, type MapFocus, type SitePoint } from './ComponentItemsMap';
-import { ItemHeader, messageFor } from './queueCard';
+import { ItemHeader } from './queueCard';
+import { SAID } from './selection/answerWords';
 
 /** The source whose components the search reads: UNESCO's World Heritage sites. */
 const UNESCO_SOURCE_ID = 1;
@@ -240,7 +243,7 @@ function outcomeOf(name: string, result: { accepted: number; refused: number; pi
 
 export function ComponentItemsCard({ item, onDone }: {
   item: ReviewQueueItem;
-  onDone: (message?: string, experienceId?: number) => void;
+  onDone: (message?: string) => void;
 }) {
   const candidates = item.component_items ?? [];
   const [answers, setAnswers] = useState<Record<number, Answer>>({});
@@ -261,12 +264,27 @@ export function ComponentItemsCard({ item, onDone }: {
 
   // The same search the admin panel runs, narrowed to this site (#1429), and
   // behind the same role: a curator who corrected a point asks an admin.
+  // It answers no question: it starts a pass whose candidates reach the queue once
+  // it ends, so only the admin panel's list of runs is read again.
   const { isAdmin } = useAuth();
-  const searchAgain = useMutation({ mutationFn: () => findComponentItems(UNESCO_SOURCE_ID, item.id) });
+  const search = useReviewAnswer({
+    placeId: item.id,
+    scope: 'search',
+    reread: queryClient => queryClient.invalidateQueries({ queryKey: queryKeys.admin.syncLogsAll }),
+  });
+  const [searching, setSearching] = useState(false);
+  const searchAgain = () => search.press({
+    send: () => findComponentItems(UNESCO_SOURCE_ID, item.id),
+    onSaved: () => setSearching(true),
+  });
 
-  const save = useMutation({
-    mutationFn: () => answerComponentItems(item.id, answered),
-    onSettled: (data, error) => onDone(error ? messageFor(item, error) : outcomeOf(item.name, data!), item.id),
+  // The card's question is settled once every candidate has an answer; a save of
+  // fewer leaves the card standing on the candidates still open.
+  const saving = useReviewAnswer({ placeId: item.id, onDone });
+  const save = () => saving.press({
+    send: () => answerComponentItems(item.id, answered),
+    said: answered.length === candidates.length ? SAID.saved : undefined,
+    outcome: data => outcomeOf(item.name, data),
   });
 
   // Jev's judgement, where this deployment asks Jev (#1272): shown beside each
@@ -386,33 +404,35 @@ export function ComponentItemsCard({ item, onDone }: {
           })}
         </Stack>
 
+        <AnswerRefusal reason={saving.refusal} />
         <Stack direction="row" spacing={1.5} sx={{ mt: 2 }} flexWrap="wrap" alignItems="center">
-          <Button variant="contained" disabled={answered.length === 0 || save.isPending} onClick={() => save.mutate()}>
+          <AnswerButton variant="contained" busy={saving.busy} disabled={answered.length === 0} onClick={save}>
             {answered.length === 0 ? 'Save answers' : `Save ${plural(answered.length, 'answer')}`}
-          </Button>
+          </AnswerButton>
+          {/* These two only pick: nothing is sent until the save. */}
           {exact.length > 0 && (
-            <Button variant="outlined" disabled={exactLeft === 0 || save.isPending} onClick={confirmExact}>
+            <Button variant="outlined" disabled={exactLeft === 0 || saving.busy} onClick={confirmExact}>
               Confirm {exact.length === 1 ? 'the exact match' : `all ${exact.length} exact matches`}
             </Button>
           )}
           {sure.length > 0 && (
-            <Button variant="outlined" disabled={sureLeft === 0 || save.isPending} onClick={confirmSure}>
+            <Button variant="outlined" disabled={sureLeft === 0 || saving.busy} onClick={confirmSure}>
               Confirm {plural(sure.length, 'candidate')} Jev is sure of
             </Button>
           )}
           {isAdmin && (
-            <Button variant="text" disabled={searchAgain.isPending || searchAgain.isSuccess} onClick={() => searchAgain.mutate()}>
+            <AnswerButton variant="text" busy={search.busy} disabled={searching} onClick={searchAgain}>
               Search this site again
-            </Button>
+            </AnswerButton>
           )}
-          {searchAgain.isSuccess && (
+          {searching && (
             <Typography variant="body2" color="text.secondary">
               Searching this site's components; the queue shows what it finds once the pass ends.
             </Typography>
           )}
-          {searchAgain.isError && (
+          {search.refusal && (
             <Typography variant="body2" color="error">
-              {searchAgain.error instanceof Error ? searchAgain.error.message : 'The search could not start.'}
+              {search.refusal}
             </Typography>
           )}
         </Stack>

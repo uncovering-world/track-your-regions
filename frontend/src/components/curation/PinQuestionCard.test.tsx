@@ -14,6 +14,7 @@ vi.mock('../../api/curation', () => ({ answerPinQuestion: vi.fn() }));
 
 import { answerPinQuestion } from '../../api/curation';
 import { PinQuestionCard } from './PinQuestionCard';
+import { AnswerBenchContext, type AnswerRow } from '../../hooks/useReviewAnswer';
 
 const mockedAnswer = answerPinQuestion as unknown as ReturnType<typeof vi.fn>;
 
@@ -89,7 +90,7 @@ describe('a pin a run no longer agrees with', () => {
       asked: { verdict: 'refused', why: { code: 'site-not-venue', evidence: { classes: ['villa'], namedBy: 'Galatea' } } },
       note: undefined,
     }));
-    await waitFor(() => expect(onDone).toHaveBeenCalledWith('Villa Farnesina: your answer stands in Art Museums', 6287));
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith('Villa Farnesina: your answer stands in Art Museums'));
   });
 
   it('lets the rule decide, and says where the place now stands', async () => {
@@ -97,7 +98,7 @@ describe('a pin a run no longer agrees with', () => {
     const onDone = show([FARNESINA]);
     fireEvent.click(screen.getByRole('button', { name: 'Let the rule decide — keep it out' }));
 
-    await waitFor(() => expect(onDone).toHaveBeenCalledWith('Villa Farnesina: out of Art Museums, as the rule now decides', 6287));
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith('Villa Farnesina: out of Art Museums, as the rule now decides'));
   });
 
   it('offers to admit where the rule would now take in what a curator kept out', () => {
@@ -134,5 +135,77 @@ describe('a pin a run no longer agrees with', () => {
     } as ReviewQueueItem]);
     expect(screen.getByText(/still says what you answered over/)).toBeTruthy();
     expect(screen.getByText('The rule would now admit it to Art Museums.')).toBeTruthy();
+  });
+});
+
+/**
+ * The answer shows at once that it was taken (#2718): the pressed button works, the
+ * card's other answer waits, and a refusal comes back as one line on the card.
+ */
+describe('an answer, while it is sent', () => {
+  // In braces: a function returned from beforeEach is run as its teardown, and this mock never settles.
+  beforeEach(() => { mockedAnswer.mockReset(); });
+
+  function fakeStage() {
+    return {
+      stepAside: vi.fn((row: AnswerRow, said: string) => ({ id: 1, row, said, saved: false, savedMark: null })),
+      saved: vi.fn(), refused: vi.fn(),
+      refusalFor: vi.fn(() => null), clearRefusal: vi.fn(),
+    };
+  }
+
+  function onBench(items: ReviewQueueItem[], stage: ReturnType<typeof fakeStage>) {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={client}>
+        <AnswerBenchContext.Provider value={{ row: { key: 'pin-question:6287', id: 6287, name: 'Villa Farnesina' }, stage }}>
+          <PinQuestionCard items={items} onDone={() => {}} />
+        </AnswerBenchContext.Provider>
+      </QueryClientProvider>,
+    );
+  }
+
+  it('marks the pressed answer as working and holds the other', async () => {
+    mockedAnswer.mockImplementation(() => new Promise(() => {}));
+    show([FARNESINA]);
+
+    const pressed = screen.getByRole('button', { name: 'Keep my answer' });
+    fireEvent.click(pressed);
+
+    await waitFor(() => expect(pressed).toHaveAttribute('aria-busy', 'true'));
+    expect(screen.getByRole('button', { name: 'Let the rule decide — keep it out' })).toBeDisabled();
+  });
+
+  it('says on the card why an answer was not saved, and tells the page nothing', async () => {
+    mockedAnswer.mockRejectedValue(new Error('This place has changed since the card was drawn.'));
+    const onDone = show([FARNESINA]);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Let the rule decide — keep it out' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Not saved. This place has changed since the card was drawn.');
+    expect(screen.getByRole('button', { name: 'Let the rule decide — keep it out' })).toBeEnabled();
+    expect(onDone).not.toHaveBeenCalled();
+  });
+
+  it('steps a one-kind card aside under the answer given', async () => {
+    mockedAnswer.mockImplementation(() => new Promise(() => {}));
+    const stage = fakeStage();
+    onBench([FARNESINA], stage);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Keep my answer' }));
+
+    await waitFor(() => expect(stage.stepAside).toHaveBeenCalledWith(expect.objectContaining({ id: 6287 }), 'Kept your answer'));
+  });
+
+  it('keeps a card of two kinds standing, since the other kind is still asked', async () => {
+    mockedAnswer.mockImplementation(() => new Promise(() => {}));
+    const stage = fakeStage();
+    onBench([FARNESINA, { ...FARNESINA, membership_id: 62601, kind_name: 'Public art' } as ReviewQueueItem], stage);
+
+    const [pressed] = screen.getAllByRole('button', { name: /^Keep/ });
+    fireEvent.click(pressed);
+
+    await waitFor(() => expect(pressed).toHaveAttribute('aria-busy', 'true'));
+    expect(stage.stepAside).not.toHaveBeenCalled();
   });
 });

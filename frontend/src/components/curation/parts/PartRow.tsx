@@ -16,7 +16,7 @@
  */
 
 import { useState } from 'react';
-import { Alert, Box, Button, Stack, TextField, Typography } from '@mui/material';
+import { Box, Button, Stack, TextField, Typography } from '@mui/material';
 import { alpha, type Theme } from '@mui/material/styles';
 import type { PartCandidate, PartRow as Row } from '../../../api/parts';
 import { DenseThumbnail } from '../../shared/DenseThumbnail';
@@ -160,10 +160,4 @@ export function PartRow({ row, wholeId, wholeName, side, pending, onTakeOut, onP
       )}
     </Box>
   );
-}
-
-/** A refusal or a failure under the rows, in the backend's words. */
-export function PartFailure({ error }: { error: unknown }) {
-  if (!error) return null;
-  return <Alert severity="error" sx={{ py: 0, mt: 1 }}>{(error as Error).message}</Alert>;
 }

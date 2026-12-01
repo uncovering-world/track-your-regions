@@ -85,7 +85,7 @@ describe('the card for components placed only roughly', () => {
     fireEvent.click(screen.getAllByRole('button', { name: 'Move here' })[0]);
     await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(10741, { latitude: 40.1587, longitude: 44.2925 }));
     await waitFor(() => expect(onDone).toHaveBeenCalledWith(
-      `${ECHMIATSIN.name}: ${GAYANEH.name} moved 341 m to Saint Gayane Church`, 831,
+      `${ECHMIATSIN.name}: ${GAYANEH.name} moved 341 m to Saint Gayane Church`,
     ));
   });
 
@@ -135,9 +135,23 @@ describe('the card for components placed only roughly', () => {
     );
     fireEvent.click(screen.getAllByRole('button', { name: 'Show on the map' })[1]);
     fireEvent.click(screen.getAllByRole('button', { name: 'Move here' })[1]);
-    await waitFor(() => expect(onDone).toHaveBeenCalled());
+    // The refusal is said on the card, on the point it was sent for, and nothing is told as done.
+    expect((await screen.findByRole('alert')).textContent).toBe('Not saved. offline');
+    expect(onDone).not.toHaveBeenCalled();
     expect(screen.getByText(`reading ${GAYANEH.name}`)).toBeTruthy();
     expect(screen.getByText('map on The candidate item')).toBeTruthy();
+  });
+
+  it('works on the button pressed at once, and holds the card\'s other answers until it lands', async () => {
+    let land: (value: unknown) => void = () => {};
+    mockedEdit.mockReturnValue(new Promise(resolve => { land = resolve; }));
+    renderCard();
+    const move = screen.getAllByRole('button', { name: 'Move here' })[0];
+    fireEvent.click(move);
+    expect(move.getAttribute('aria-busy')).toBe('true');
+    for (const keep of screen.getAllByRole('button', { name: "Keep the list's point" })) expect(keep).toBeDisabled();
+    land({ locationId: 1 });
+    await waitFor(() => expect(move.getAttribute('aria-busy')).toBeNull());
   });
 
   it('answers the point picked, not the first, and names it', async () => {
@@ -146,7 +160,7 @@ describe('the card for components placed only roughly', () => {
     fireEvent.click(screen.getAllByRole('button', { name: "Keep the list's point" })[1]);
     await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(10750, { latitude: 40.15, longitude: 44.3 }));
     await waitFor(() => expect(onDone).toHaveBeenCalledWith(
-      `${ECHMIATSIN.name}: ${ROUNDED.name} kept at the list's point`, 831,
+      `${ECHMIATSIN.name}: ${ROUNDED.name} kept at the list's point`,
     ));
   });
 

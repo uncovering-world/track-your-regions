@@ -24,6 +24,7 @@ vi.mock('../../api/admissionFigures', () => ({ fetchAdmissionFigures: vi.fn() })
 import { setExperienceAdmission } from '../../api/curation';
 import { fetchAdmissionFigures, type AdmissionFigures } from '../../api/admissionFigures';
 import { KeptOutCard, RefusedCard } from './RefusedCards';
+import { AnswerBenchContext, type AnswerRow } from '../../hooks/useReviewAnswer';
 
 const mockedAdmission = vi.mocked(setExperienceAdmission);
 const mockedFigures = vi.mocked(fetchAdmissionFigures);
@@ -268,5 +269,116 @@ describe('a refusal under every bar of the world tier', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Put back' }));
     expect(screen.getByText('Why put it back?')).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: 'Worth a visit, though its figures are low' })).toBeInTheDocument();
+  });
+});
+
+/**
+ * The answer shows at once that it was taken (#2718): the pressed button works, the
+ * card's other answers wait, and a refusal comes back as one line on the card.
+ */
+describe('an answer to a refusal, while it is sent', () => {
+  const capitoline = () => refusal({ membership_id: 21, admission_why: { code: 'not-this-kind', evidence: { label: 'Roman bath' } } });
+
+  function fakeStage() {
+    return {
+      stepAside: vi.fn((row: AnswerRow, said: string) => ({ id: 1, row, said, saved: false, savedMark: null })),
+      saved: vi.fn(), refused: vi.fn(),
+      refusalFor: vi.fn(() => null), clearRefusal: vi.fn(),
+    };
+  }
+
+  function onBench(items: ReviewQueueItem[], stage: ReturnType<typeof fakeStage>) {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    return render(
+      <QueryClientProvider client={client}>
+        <AnswerBenchContext.Provider value={{ row: { key: 'refused:6214', id: 6214, name: 'Capitoline Museums' }, stage }}>
+          <RefusedCard items={items} onDone={() => {}} />
+        </AnswerBenchContext.Provider>
+      </QueryClientProvider>,
+    );
+  }
+
+  it('marks the pressed answer as working and holds the other', async () => {
+    mockedAdmission.mockImplementation(() => new Promise(() => {}));
+    renderCard([capitoline()]);
+
+    const keep = screen.getByRole('button', { name: 'Keep out' });
+    fireEvent.click(keep);
+
+    await waitFor(() => expect(keep).toHaveAttribute('aria-busy', 'true'));
+    expect(screen.getByRole('button', { name: 'Put back' })).toBeDisabled();
+  });
+
+  it('says on the card why an answer was not saved, and tells the page nothing', async () => {
+    mockedAdmission.mockRejectedValue(new Error('This place has changed since the card was drawn.'));
+    const onDone = vi.fn();
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={client}>
+        <RefusedCard items={[capitoline()]} onDone={onDone} />
+      </QueryClientProvider>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Keep out' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Not saved. This place has changed since the card was drawn.');
+    expect(screen.getByRole('button', { name: 'Keep out' })).toBeEnabled();
+    expect(onDone).not.toHaveBeenCalled();
+  });
+
+  it('steps a one-kind card aside under the answer given', async () => {
+    mockedAdmission.mockImplementation(() => new Promise(() => {}));
+    const stage = fakeStage();
+    onBench([capitoline()], stage);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Keep out' }));
+
+    await waitFor(() => expect(stage.stepAside).toHaveBeenCalledWith(expect.objectContaining({ id: 6214 }), 'Kept out'));
+  });
+
+  it('keeps a card of two kinds standing, since the other kind is still asked', async () => {
+    mockedAdmission.mockImplementation(() => new Promise(() => {}));
+    const stage = fakeStage();
+    onBench(ITEMS, stage);
+
+    const keep = within(sectionOf('Archaeology’s rule turned it down')).getByRole('button', { name: 'Keep out' });
+    fireEvent.click(keep);
+
+    await waitFor(() => expect(keep).toHaveAttribute('aria-busy', 'true'));
+    expect(stage.stepAside).not.toHaveBeenCalled();
+  });
+
+  it('marks the kept-out card\'s put-back as working, and holds its reason', async () => {
+    mockedAdmission.mockImplementation(() => new Promise(() => {}));
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={client}>
+        <KeptOutCard item={{ ...capitoline(), answered_at: '2026-11-12T10:00:00Z' }} onDone={() => {}} />
+      </QueryClientProvider>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Put back' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'The rule missed it' }));
+    const record = screen.getByRole('button', { name: 'Put back: the rule missed it' });
+    fireEvent.click(record);
+
+    await waitFor(() => expect(record).toHaveAttribute('aria-busy', 'true'));
+    expect(screen.getByRole('button', { name: /Change the reason/ })).toBeDisabled();
+  });
+
+  it('says on the kept-out card why a put-back was not saved', async () => {
+    mockedAdmission.mockRejectedValue(new Error('This place has changed since the card was drawn.'));
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={client}>
+        <KeptOutCard item={{ ...capitoline(), answered_at: '2026-11-12T10:00:00Z' }} onDone={() => {}} />
+      </QueryClientProvider>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Put back' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'The rule missed it' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Put back: the rule missed it' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Not saved. This place has changed since the card was drawn.');
   });
 });

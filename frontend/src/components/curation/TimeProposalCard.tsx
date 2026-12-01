@@ -20,7 +20,6 @@ import { useState, type ReactNode } from 'react';
 import {
   Box, Button, Card, CardContent, Checkbox, FormControlLabel, Link, Stack, Typography,
 } from '@mui/material';
-import { useMutation } from '@tanstack/react-query';
 import {
   CLOSURE_CONFIRM_REASON_CODES, SEASON_CONFIRM_REASON_CODES, TIME_PROPOSAL_REFUSE_REASON_CODES,
 } from '@tyr/shared/curationLog';
@@ -29,18 +28,21 @@ import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
 
 import { answerTimeProposal, type TimeProposal, type TimeProposalAnswerBody } from '../../api/closures';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
+import { useReviewAnswer, type ReviewAnswer } from '../../hooks/useReviewAnswer';
 import { formatApproximateDate } from '../../utils/dateFormat';
 import { safeHref } from '../../utils/safeHref';
+import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { AnswerChoice, ReasonPick, saveLabel, type PickedReason } from '../shared/ReasonPick';
 import { ClosureEndFields, ClosureReasonField, endOf, SeasonMonthsFields, type PickedEnd } from '../shared/ClosureFields';
 import { CheckedWebsite } from './CheckedWebsite';
 import { ReadFold } from './ReadFold';
-import { ItemHeader, messageFor } from './queueCard';
+import { ItemHeader } from './queueCard';
+import { SAID } from './selection/answerWords';
 import {
   closedMonths, closedWords, closureWords, monthsWords, openWords, siteName,
 } from './timeProposalWords';
 
-type OnDone = (message?: string, experienceId?: number) => void;
+type OnDone = (message?: string) => void;
 type Body = Omit<TimeProposalAnswerBody, 'proposalId'>;
 type ConfirmClosure = (typeof CLOSURE_CONFIRM_REASON_CODES)[number];
 type ConfirmSeason = (typeof SEASON_CONFIRM_REASON_CODES)[number];
@@ -126,14 +128,15 @@ function Ask({ proposal, question, children }: { proposal: TimeProposal; questio
 }
 
 /** What one answer needs, under a line, ending in the one button that records it. */
-function Step({ children, label, ready, busy, onSave }: {
-  children: ReactNode; label: string; ready: boolean; busy: boolean; onSave: () => void;
+function Step({ children, label, ready, busy, refusal, onSave }: {
+  children: ReactNode; label: string; ready: boolean; busy: boolean; refusal: string | null; onSave: () => void;
 }) {
   return (
     <Stack spacing={1.75} sx={{ mt: 2, pt: 1.75, borderTop: 1, borderColor: 'divider' }}>
       {children}
+      <AnswerRefusal reason={refusal} />
       <Stack direction="row" justifyContent="flex-end">
-        <Button variant="contained" disabled={busy || !ready} onClick={onSave}>{label}</Button>
+        <AnswerButton variant="contained" busy={busy} disabled={!ready} onClick={onSave}>{label}</AnswerButton>
       </Stack>
     </Stack>
   );
@@ -152,10 +155,10 @@ function closedUntilWords(proposal: TimeProposal, until: ReturnType<typeof endOf
 }
 
 interface QuestionProps {
-  item: ReviewQueueItem; proposal: TimeProposal; say: (body: Body) => void; busy: boolean; onSkip?: () => void;
+  item: ReviewQueueItem; proposal: TimeProposal; say: (body: Body) => void; busy: boolean; refusal: string | null; onSkip?: () => void;
 }
 
-function ClosureQuestion({ item, proposal, say, busy, onSkip }: QuestionProps) {
+function ClosureQuestion({ item, proposal, say, busy, refusal, onSkip }: QuestionProps) {
   const [answer, setAnswer] = useState<'yes' | 'no' | ''>('');
   const [why, setWhy] = useState<ClosureReason | ''>('');
   const [end, setEnd] = useState<PickedEnd>({ year: proposal.until?.year ?? '', month: proposal.until?.month ?? '' });
@@ -183,7 +186,8 @@ function ClosureQuestion({ item, proposal, say, busy, onSkip }: QuestionProps) {
         <CheckSite item={item} />
       </AnswerChoice>
       {answer === 'yes' && (
-        <Step label={saveLabel(closedUntilWords(proposal, until, asStated))} ready={!!confirmed && (noEnd || !!until)} busy={busy} onSave={recordYes}>
+        <Step label={saveLabel(closedUntilWords(proposal, until, asStated))} ready={!!confirmed && (noEnd || !!until)} busy={busy}
+          refusal={refusal} onSave={recordYes}>
           <Typography variant="subtitle1" component="h4" sx={{ fontWeight: 500 }}>Until when?</Typography>
           <Stack direction="row" spacing={1.5} alignItems="center" flexWrap="wrap" useFlexGap>
             <ClosureEndFields value={end} onChange={setEnd} yearLabel="Year" disabled={noEnd} />
@@ -200,7 +204,7 @@ function ClosureQuestion({ item, proposal, say, busy, onSkip }: QuestionProps) {
         </Step>
       )}
       {answer === 'no' && (
-        <Step label={saveLabel('open')} ready={!!refused} busy={busy} onSave={recordNo}>
+        <Step label={saveLabel('open')} ready={!!refused} busy={busy} refusal={refusal} onSave={recordNo}>
           <ReasonPick label={KNOW} reasons={TIME_PROPOSAL_REFUSE_REASON_CODES} words={KNOW_WORDS} value={refused} onChange={setRefused} disabled={busy} />
         </Step>
       )}
@@ -216,7 +220,7 @@ function seasonRecords(answer: 'yes' | 'other' | 'no', proposed: { from: number;
   return `closed from ${monthsWords(closed.from, closed.until)}`;
 }
 
-function SeasonQuestion({ item, proposal, say, busy, onSkip }: QuestionProps) {
+function SeasonQuestion({ item, proposal, say, busy, refusal, onSkip }: QuestionProps) {
   const proposed = { from: proposal.fromMonth ?? 1, until: proposal.untilMonth ?? 12 };
   const [answer, setAnswer] = useState<'yes' | 'other' | 'no' | ''>('');
   const [picked, setPicked] = useState(proposed);
@@ -241,7 +245,7 @@ function SeasonQuestion({ item, proposal, say, busy, onSkip }: QuestionProps) {
         <CheckSite item={item} />
       </AnswerChoice>
       {answer !== '' && (
-        <Step label={saveLabel(seasonRecords(answer, proposed, picked))} busy={busy} onSave={record}
+        <Step label={saveLabel(seasonRecords(answer, proposed, picked))} busy={busy} refusal={refusal} onSave={record}
           ready={answer === 'no' ? !!refused : readyYes}>
           {answer === 'other' && <SeasonMonthsFields from={picked.from} until={picked.until} onChange={setPicked} />}
           {answer !== 'no' && (
@@ -259,14 +263,25 @@ function SeasonQuestion({ item, proposal, say, busy, onSkip }: QuestionProps) {
   );
 }
 
-function TimeProposalQuestion({ item, proposal, onDone, onSkip }: {
-  item: ReviewQueueItem; proposal: TimeProposal; onDone: OnDone; onSkip?: () => void;
+function TimeProposalQuestion({ item, proposal, answering, settles, refusal, onSend, onSkip }: {
+  item: ReviewQueueItem; proposal: TimeProposal;
+  /** The card's answer, which every question of it sends through. */
+  answering: ReviewAnswer;
+  /** This proposal is the last the card asks: its answer steps the card aside. */
+  settles: boolean;
+  /** Why this question's answer was not saved, where it was the one sent. */
+  refusal: string | null;
+  onSend: () => void;
+  onSkip?: () => void;
 }) {
-  const answer = useMutation({
-    mutationFn: (body: Body) => answerTimeProposal(item.id, { proposalId: proposal.proposalId, ...body }),
-    onSettled: (_data, error) => onDone(error ? messageFor(item, error) : undefined, item.id),
-  });
-  const props = { item, proposal, say: (body: Body) => answer.mutate(body), busy: answer.isPending, onSkip };
+  const say = (body: Body) => {
+    onSend();
+    answering.press({
+      send: () => answerTimeProposal(item.id, { proposalId: proposal.proposalId, ...body }),
+      said: settles ? SAID.saved : undefined,
+    });
+  };
+  const props = { item, proposal, say, busy: answering.busy, refusal, onSkip };
   return proposal.what === 'closure' ? <ClosureQuestion {...props} /> : <SeasonQuestion {...props} />;
 }
 
@@ -280,8 +295,14 @@ function TimeProposalQuestion({ item, proposal, onDone, onSkip }: {
 export function TimeProposalCard({ items, onDone, onSkip }: { items: ReviewQueueItem[]; onDone: OnDone; onSkip?: () => void }) {
   const [passed, setPassed] = useState<ReadonlySet<number>>(new Set());
   const first = items[0];
+  // One answer for the card, whichever proposal sends it: they are one place's, and an
+  // answer in flight holds the others. Its refusal is drawn by the question that sent it.
+  const answering = useReviewAnswer({ placeId: first?.id, onDone });
+  const [sentBy, setSentBy] = useState<number | null>(null);
   if (!first) return null;
   const open = items.flatMap((item) => (item.time_proposal ? [{ item, proposal: item.time_proposal }] : []));
+  // A card of one proposal steps aside on its answer, and a refusal comes back to it with no sender named.
+  const settles = open.length === 1;
   // Where every question left was passed over, the others having been answered, they are asked again.
   const unpassed = open.filter(({ proposal }) => !passed.has(proposal.proposalId));
   const asked = unpassed.length > 0 ? unpassed : open;
@@ -294,8 +315,9 @@ export function TimeProposalCard({ items, onDone, onSkip }: { items: ReviewQueue
         <ItemHeader item={first} />
         <Stack spacing={3}>
           {asked.map(({ item, proposal }) => (
-            <TimeProposalQuestion key={proposal.proposalId} item={item} proposal={proposal} onDone={onDone}
-              onSkip={onSkip && passOver(proposal.proposalId)} />
+            <TimeProposalQuestion key={proposal.proposalId} item={item} proposal={proposal} answering={answering}
+              settles={settles} refusal={sentBy === proposal.proposalId || settles ? answering.refusal : null}
+              onSend={() => setSentBy(proposal.proposalId)} onSkip={onSkip && passOver(proposal.proposalId)} />
           ))}
         </Stack>
       </CardContent>

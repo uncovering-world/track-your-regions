@@ -11,15 +11,14 @@
 
 import { useState } from 'react';
 import {
-  Box, Typography, Card, CardContent, Button, Checkbox, FormControlLabel, Stack, TextField,
+  Box, Typography, Card, CardContent, Checkbox, FormControlLabel, Stack, TextField,
 } from '@mui/material';
-import { useMutation } from '@tanstack/react-query';
 import { setExperienceAdmission, type AdmissionResult } from '../../api/curation';
 import { namedMembership } from '../../utils/namedMembership';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { publishOutcomeFor } from './publishOutcome';
 import { formatDateTime } from '../../utils/dateFormat';
-import { ItemHeader, messageFor } from './queueCard';
+import { ItemHeader } from './queueCard';
 import { RefusalLine } from './RefusalLine';
 import { CURATOR_CODES, type KeptOutBy } from './admissionWords';
 import { PlaceFacts } from './ArrivalFacts';
@@ -28,8 +27,11 @@ import { AdmissionFiguresFold, FiguresUnread, useAdmissionFigures } from './Admi
 import { HelpHint } from './HelpHint';
 import { ReasonedButton } from '../shared/ReasonPick';
 import { ADDITION_REASON_CODES } from '@tyr/shared/curationLog';
+import { useReviewAnswer } from '../../hooks/useReviewAnswer';
+import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
+import { SAID } from './selection/answerWords';
 
-type OnDone = (message?: string, experienceId?: number) => void;
+type OnDone = (message?: string) => void;
 /** Why a place goes back against its kind's rule: the rule missed it, or another reason. */
 type PutBackReason = (typeof ADDITION_REASON_CODES)[number];
 
@@ -71,6 +73,7 @@ export function RefusedCard({ items, onDone }: { items: ReviewQueueItem[]; onDon
               key={`${item.id}:${item.membership_id ?? ''}`}
               item={item}
               heading={several ? `${item.kind_name}’s rule turned it down` : undefined}
+              settles={!several}
               onDone={onDone}
             />
           ))}
@@ -83,9 +86,12 @@ export function RefusedCard({ items, onDone }: { items: ReviewQueueItem[]; onDon
 /**
  * One kind's refusal and its two answers, written under that kind's membership.
  * Keyed by its caller on the place and the membership, so a note typed here is
- * never carried onto the next refusal.
+ * never carried onto the next refusal. On a card of several kinds an answer
+ * leaves the others asked, so the card stays (`settles` false).
  */
-function RefusalSection({ item, heading, onDone }: { item: ReviewQueueItem; heading?: string; onDone: OnDone }) {
+function RefusalSection({ item, heading, settles, onDone }: {
+  item: ReviewQueueItem; heading?: string; settles: boolean; onDone: OnDone;
+}) {
   const [note, setNote] = useState('');
   // A put-back is remembered unless the curator says otherwise (#1368): they
   // read this one row, which is what a pin stands for.
@@ -95,19 +101,23 @@ function RefusalSection({ item, heading, onDone }: { item: ReviewQueueItem; head
   // A keep-out agrees with the rule and gives no reason; a put-back goes
   // against it and always gives one (#863). Words typed under "Other…" are the
   // note; else the note field's.
-  const decide = useMutation({
-    mutationFn: (answer: { decision: 'confirm' } | { decision: 'override'; reasonCode: PutBackReason; note?: string }) =>
-      setExperienceAdmission(item.id, answer.decision === 'confirm'
-        ? { decision: 'confirm', note: note || undefined, ...namedMembership(item.membership_id) }
-        : {
-          decision: 'override', reasonCode: answer.reasonCode, note: answer.note ?? (note || undefined),
-          ...namedMembership(item.membership_id), remember,
-        }),
+  const answer = useReviewAnswer({
+    placeId: item.id, onDone, scope: settles ? 'card' : `kind:${item.membership_id ?? ''}`,
+  });
+  const decide = (
+    chosen: { decision: 'confirm' } | { decision: 'override'; reasonCode: PutBackReason; note?: string }, said: string,
+  ) => answer.press({
+    said: settles ? said : undefined,
+    send: () => setExperienceAdmission(item.id, chosen.decision === 'confirm'
+      ? { decision: 'confirm', note: note || undefined, ...namedMembership(item.membership_id) }
+      : {
+        decision: 'override', reasonCode: chosen.reasonCode, note: chosen.note ?? (note || undefined),
+        ...namedMembership(item.membership_id), remember,
+      }),
     // "Put back" on a row nobody had passed publishes it as well, and a
     // curator watching an object stay invisible after un-refusing it would go
     // looking for a second button that does not exist.
-    onSettled: (data, error) => onDone(
-      error ? messageFor(item, error) : admissionOutcomeFor(item, data), item.id),
+    outcome: data => admissionOutcomeFor(item, data),
   });
 
   return (
@@ -120,26 +130,29 @@ function RefusalSection({ item, heading, onDone }: { item: ReviewQueueItem; head
       <PlaceFacts item={item} why={whyOut(item)} />
       <RefusalFigures item={item} />
 
-      <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mt: 2 }}>
-        <Button
-          variant="outlined"
-          color="inherit"
-          disabled={decide.isPending}
-          onClick={() => decide.mutate({ decision: 'confirm' })}
-        >
-          Keep out
-        </Button>
-        <ReasonedButton
-          label="Put back"
-          reasons={ADDITION_REASON_CODES}
-          words={underBars ? UNDER_BARS_WORDS : undefined}
-          heading="Why put it back?"
-          color="inherit"
-          disabled={decide.isPending}
-          onPick={() => setPuttingBack(true)}
-          onRecord={(reasonCode, words) => decide.mutate({ decision: 'override', reasonCode, note: words })}
-        />
-      </Stack>
+      <Box sx={{ mt: 2 }}>
+        <AnswerRefusal reason={answer.refusal} />
+        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+          <AnswerButton
+            variant="outlined"
+            color="inherit"
+            busy={answer.busy}
+            onClick={() => decide({ decision: 'confirm' }, SAID.keptOut)}
+          >
+            Keep out
+          </AnswerButton>
+          <ReasonedButton
+            label="Put back"
+            reasons={ADDITION_REASON_CODES}
+            words={underBars ? UNDER_BARS_WORDS : undefined}
+            heading="Why put it back?"
+            color="inherit"
+            busy={answer.busy}
+            onPick={() => setPuttingBack(true)}
+            onRecord={(reasonCode, words) => decide({ decision: 'override', reasonCode, note: words }, SAID.putBack)}
+          />
+        </Stack>
+      </Box>
 
       {/* This one really is read again, and soon: a kept-out row shows its note in the
           list at the foot of the page, which is where someone decides whether the
@@ -235,12 +248,13 @@ function RefusalFigures({ item }: { item: ReviewQueueItem }) {
  * per kept-out membership, so its chip names the kind it was kept out of.
  */
 export function KeptOutCard({ item, onDone }: { item: ReviewQueueItem; onDone: OnDone }) {
-  const putBack = useMutation({
-    mutationFn: ({ reasonCode, note }: { reasonCode: PutBackReason; note?: string }) => setExperienceAdmission(item.id, {
+  const answer = useReviewAnswer({ placeId: item.id, onDone });
+  const putBack = (reasonCode: PutBackReason, note?: string) => answer.press({
+    said: SAID.putBack,
+    send: () => setExperienceAdmission(item.id, {
       decision: 'override', reasonCode, note, ...namedMembership(item.membership_id),
     }),
-    onSettled: (data, error) => onDone(
-      error ? messageFor(item, error) : admissionOutcomeFor(item, data), item.id),
+    outcome: data => admissionOutcomeFor(item, data),
   });
 
   return (
@@ -253,14 +267,15 @@ export function KeptOutCard({ item, onDone }: { item: ReviewQueueItem; onDone: O
         <PlaceFacts item={item} why={whyOut(item, { reasonCode: item.answer_reason_code ?? null })} />
         <RefusalFigures item={item} />
         <Box sx={{ mt: 2 }}>
+          <AnswerRefusal reason={answer.refusal} />
           <ReasonedButton
             label="Put back"
             reasons={ADDITION_REASON_CODES}
             words={isUnderBars(item) ? UNDER_BARS_WORDS : undefined}
             heading="Why put it back?"
             color="inherit"
-            disabled={putBack.isPending}
-            onRecord={(reasonCode, note) => putBack.mutate({ reasonCode, note })}
+            busy={answer.busy}
+            onRecord={(reasonCode, note) => putBack(reasonCode, note)}
           />
         </Box>
         <Typography color="text.secondary" sx={{ fontSize: 13, mt: 1.5 }}>

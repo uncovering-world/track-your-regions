@@ -27,6 +27,7 @@ import {
   WithdrawnCard, AnsweredWithdrawalCard, pointTitle, withdrawalStory, wouldReveal,
 } from './WithdrawnPoints';
 import { setLocationState } from '../../api/curation';
+import { AnswerBenchContext, type AnswerRow } from '../../hooks/useReviewAnswer';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 
 const mockedState = setLocationState as unknown as ReturnType<typeof vi.fn>;
@@ -77,7 +78,7 @@ function item(over: Partial<ReviewQueueItem> = {}): ReviewQueueItem {
 /** The card under a query client, since every answer on it is a mutation. */
 function renderCard(
   over: Partial<ReviewQueueItem> = {},
-  onDone: (message?: string, experienceId?: number) => void = () => {},
+  onDone: (message?: string) => void = () => {},
 ) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
@@ -267,7 +268,6 @@ describe('WithdrawnCard', () => {
 
     await waitFor(() => expect(onDone).toHaveBeenCalled());
     expect(onDone.mock.calls[0][0]).toContain('Base layer (world view 4)');
-    expect(onDone.mock.calls[0][1]).toBe(1592);
   });
 
   it('says nothing to the page when the verdict and the placement both landed', async () => {
@@ -360,7 +360,7 @@ describe('an answered withdrawal', () => {
 
   function renderAnswered(
     points: AnsweredPoint[],
-    onDone: (message?: string, experienceId?: number) => void = () => {},
+    onDone: (message?: string) => void = () => {},
   ) {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     return render(
@@ -498,5 +498,118 @@ describe('wouldReveal', () => {
     // visible and the verdict is a placement event.
     const returned = { ...base, sourceMembership: 'former' as const, existence: 'lost' as const, missingSince: null };
     expect(wouldReveal(returned, 'existence')).toBe(true);
+  });
+});
+
+/**
+ * The answer shows at once that it was taken (#2718): the pressed button works, the
+ * card's other answers wait, and a refusal comes back as one line on the card.
+ */
+describe('an answer to a withdrawn point, while it is sent', () => {
+  function fakeStage() {
+    return {
+      stepAside: vi.fn((row: AnswerRow, said: string) => ({ id: 1, row, said, saved: false, savedMark: null })),
+      saved: vi.fn(), refused: vi.fn(),
+      refusalFor: vi.fn(() => null), clearRefusal: vi.fn(),
+    };
+  }
+
+  function onBench(over: Partial<ReviewQueueItem>, stage: ReturnType<typeof fakeStage>) {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    return render(
+      <QueryClientProvider client={client}>
+        <AnswerBenchContext.Provider value={{ row: { key: 'withdrawn:1592', id: 1592, name: 'Bilbao Fine Arts Museum' }, stage }}>
+          <WithdrawnCard item={item(over)} onDone={() => {}} />
+        </AnswerBenchContext.Provider>
+      </QueryClientProvider>,
+    );
+  }
+
+  it('marks the pressed answer as working and holds the others', async () => {
+    mockedState.mockImplementation(() => new Promise(() => {}));
+    renderCard();
+
+    const dropped = screen.getByRole('button', { name: /the source dropped it/i });
+    fireEvent.click(dropped);
+
+    await waitFor(() => expect(dropped).toHaveAttribute('aria-busy', 'true'));
+    expect(screen.getByRole('button', { name: /no longer exists/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /false alarm/i })).toBeDisabled();
+  });
+
+  it('says on the card why an answer was not saved, and tells the page nothing', async () => {
+    mockedState.mockRejectedValue(new Error('This point has changed since the card was drawn.'));
+    const onDone = vi.fn();
+    renderCard({}, onDone);
+
+    fireEvent.click(screen.getByRole('button', { name: /no longer exists/i }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Not saved. This point has changed since the card was drawn.');
+    expect(screen.getByRole('button', { name: /no longer exists/i })).toBeEnabled();
+    expect(onDone).not.toHaveBeenCalled();
+  });
+
+  it('steps the card aside where its one point is answered', async () => {
+    mockedState.mockImplementation(() => new Promise(() => {}));
+    const stage = fakeStage();
+    onBench({}, stage);
+
+    fireEvent.click(screen.getByRole('button', { name: /no longer exists/i }));
+
+    await waitFor(() => expect(stage.stepAside).toHaveBeenCalledWith(expect.objectContaining({ id: 1592 }), 'Recorded as lost'));
+  });
+
+  it('keeps the card standing while another of its points is still asked', async () => {
+    mockedState.mockImplementation(() => new Promise(() => {}));
+    const stage = fakeStage();
+    onBench({ withdrawn_points: [point(), point({ id: 13212, externalRef: 'Q127065' })] }, stage);
+
+    const [first] = screen.getAllByRole('button', { name: /the source dropped it/i });
+    fireEvent.click(first);
+
+    await waitFor(() => expect(first).toHaveAttribute('aria-busy', 'true'));
+    expect(stage.stepAside).not.toHaveBeenCalled();
+  });
+});
+
+describe('a take-back of an answered withdrawal, while it is sent', () => {
+  const answeredPoint: AnsweredPoint = {
+    id: 13211, name: null, externalRef: 'Q127064', missingSince: '2026-08-10T20:03:01.941Z',
+    latitude: 43.265974, longitude: -2.93785, sourceMembership: 'former', existence: 'lost',
+    decidedAt: '2026-08-15T09:12:00.000Z', note: null, decidedBy: 'Nikolay', visited: false,
+  };
+
+  function renderAnswered(onDone: (message?: string) => void = () => {}) {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    return render(
+      <QueryClientProvider client={client}>
+        <AnsweredWithdrawalCard
+          item={item({ kind: 'withdrawn-answered', withdrawn_points: null, answered_points: [answeredPoint] })}
+          onDone={onDone}
+        />
+      </QueryClientProvider>,
+    );
+  }
+
+  it('marks the pressed take-back as working and holds the other', async () => {
+    mockedState.mockImplementation(() => new Promise(() => {}));
+    renderAnswered();
+
+    const listed = screen.getByRole('button', { name: /it is still listed/i });
+    fireEvent.click(listed);
+
+    await waitFor(() => expect(listed).toHaveAttribute('aria-busy', 'true'));
+    expect(screen.getByRole('button', { name: /it does still exist/i })).toBeDisabled();
+  });
+
+  it('says on the card why a take-back was not saved', async () => {
+    mockedState.mockRejectedValue(new Error('This point has changed since the card was drawn.'));
+    const onDone = vi.fn();
+    renderAnswered(onDone);
+
+    fireEvent.click(screen.getByRole('button', { name: /it does still exist/i }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Not saved. This point has changed since the card was drawn.');
+    expect(onDone).not.toHaveBeenCalled();
   });
 });

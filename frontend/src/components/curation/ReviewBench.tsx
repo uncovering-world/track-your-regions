@@ -8,7 +8,8 @@
  * wants when the question is the one in front of them.
  */
 
-import { Alert, Box, Typography } from '@mui/material';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Alert, Box, Typography, type Theme } from '@mui/material';
 import type { QueueRow, RowKind } from './queueRows';
 import { MissingCard, ConflictCard } from './ReviewQueue';
 import { RefusedCard } from './RefusedCards';
@@ -25,6 +26,8 @@ import { KindMissingCard } from './KindMissingCard';
 import { asksOfKinds } from './kindQuestions';
 import { GatedCard } from './WaitingToPublish';
 import { WithdrawnCard } from './WithdrawnPoints';
+import { SteppedAside } from './SteppedAside';
+import { AnswerBenchContext, type AnswerStage, type AsideLine } from '../../hooks/useReviewAnswer';
 
 /**
  * What this kind of question means, above the card that answers it.
@@ -59,15 +62,20 @@ const KIND_NOTE: Record<RowKind, string> = {
 /** The note above a kind whose source stopped listing a place other sources still list (#1264). */
 const KIND_MISSING_NOTE = 'Places one source stopped listing in a kind while other sources still list them.';
 
-export function ReviewBench({ row, onDone, onSkip }: {
+export function ReviewBench({ row, onDone, onSkip, stage, aside = [] }: {
   row: QueueRow | undefined;
-  onDone: (message?: string, experienceId?: number) => void;
+  /** Told of each answer saved, with what it did beyond itself where it says. */
+  onDone: (message?: string) => void;
   /** Opens the next question without answering this one: a card's "Not sure". */
   onSkip?: () => void;
+  /** The page's answers stepped aside (#2718): lent to the card's answers, and drawn above it. */
+  stage?: AnswerStage;
+  aside?: readonly AsideLine[];
 }) {
   if (!row) {
     return (
       <Box sx={{ p: 4 }}>
+        <SteppedAside lines={aside} />
         {/* Reachable for the one render between a row being answered away and the page
             choosing the next one — and only that, since the list always has a selection
             otherwise, and a row an answer only moved keeps its card (`ReviewPage`, #1779). No mention of keys: nothing in this branch binds one, and the
@@ -82,14 +90,79 @@ export function ReviewBench({ row, onDone, onSkip }: {
   // A kind whose source stopped listing a place others still list asks something
   // narrower than the place's own card, and its note must not offer what it does not.
   const note = row.kind === 'missing' && asksOfKinds(row.items) ? KIND_MISSING_NOTE : KIND_NOTE[row.kind];
+  const card = <BenchCard row={row} onDone={onDone} onSkip={onSkip} />;
 
   return (
     <Box sx={{ p: 3 }}>
+      <SteppedAside lines={aside} />
       {note && (
         <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
           {note}
         </Typography>
       )}
+      {/* The card's answers step it aside through the page's stage, under the row they answer. */}
+      {stage
+        ? <AnswerBenchContext.Provider value={{ row: { key: row.key, id: row.id, name: row.name }, stage }}>{card}</AnswerBenchContext.Provider>
+        : card}
+    </Box>
+  );
+}
+
+/** How long a card that has just taken the bench ignores the pointer. */
+const SETTLING_MS = 400;
+
+/**
+ * Around the bench, which is keyed by its row, so that the next question's card is a card of
+ * its own (#2718). Two things a step aside would otherwise get wrong:
+ *
+ * - **The pointer.** The next card's answers land where the answered card's were, under a
+ *   pointer that has not moved: the button under it lit as hovered, and a double click
+ *   answered the next card too. For a moment after a card takes the bench it ignores the
+ *   pointer, so it shows only its own rest state and takes no click meant for the one before.
+ * - **The focus.** The answered card's button leaves the page with the focus on it. The focus
+ *   goes to the bench as a whole, with the theme's focus ring and nothing else, so a keyboard
+ *   answer keeps its place rather than starting again at the top of the page.
+ */
+export function BenchHolder({ rowKey, children }: { rowKey: string | undefined; children: ReactNode }) {
+  const holder = useRef<HTMLDivElement>(null);
+  const shown = useRef(rowKey);
+  const focusWasHere = useRef(false);
+  const [settling, setSettling] = useState(false);
+  // Read before the answered card leaves the page: once it has, the focus is on nothing.
+  if (shown.current !== rowKey) {
+    focusWasHere.current = holder.current?.contains(document.activeElement) ?? false;
+    shown.current = rowKey;
+  }
+  useEffect(() => {
+    const lost = !document.activeElement || document.activeElement === document.body;
+    if (focusWasHere.current && lost) holder.current?.focus({ preventScroll: true });
+    focusWasHere.current = false;
+    if (rowKey === undefined) return undefined;
+    setSettling(true);
+    const timer = setTimeout(() => setSettling(false), SETTLING_MS);
+    return () => clearTimeout(timer);
+  }, [rowKey]);
+  return (
+    <Box
+      ref={holder}
+      tabIndex={-1}
+      data-settling={settling || undefined}
+      sx={{
+        outline: 'none',
+        // The theme's ring, as `MuiButtonBase` draws it on a focused button.
+        '&:focus-visible': { outline: (theme: Theme) => `2px solid ${theme.palette.primary.main}`, outlineOffset: 2 },
+        pointerEvents: settling ? 'none' : undefined,
+      }}
+    >
+      {children}
+    </Box>
+  );
+}
+
+/** The card that answers the row's kind of question. */
+function BenchCard({ row, onDone, onSkip }: { row: QueueRow; onDone: (message?: string) => void; onSkip?: () => void }) {
+  return (
+    <>
       {row.kind === 'conflicts' && row.item && <ConflictCard item={row.item} onDone={onDone} />}
       {row.kind === 'sources' && row.item && <SourcesCard item={row.item} onDone={onDone} />}
       {row.kind === 'component-items' && row.item && <ComponentItemsCard item={row.item} onDone={onDone} />}
@@ -116,6 +189,6 @@ export function ReviewBench({ row, onDone, onSkip }: {
           queue and the screen disagree about what {row.name} is asking.
         </Alert>
       )}
-    </Box>
+    </>
   );
 }

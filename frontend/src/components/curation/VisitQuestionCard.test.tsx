@@ -14,6 +14,7 @@ vi.mock('../../api/curation', () => ({ answerVisitQuestion: vi.fn() }));
 
 import { answerVisitQuestion } from '../../api/curation';
 import { VisitQuestionCard, witnessLines } from './VisitQuestionCard';
+import { AnswerBenchContext, type AnswerRow } from '../../hooks/useReviewAnswer';
 
 const mockedAnswer = answerVisitQuestion as unknown as ReturnType<typeof vi.fn>;
 
@@ -52,7 +53,7 @@ describe('an offered place with nothing to see', () => {
     await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(9771, {
       decision: 'refuse', membershipId: 9790, note: undefined,
     }));
-    await waitFor(() => expect(onDone).toHaveBeenCalledWith('Eboracum: out of Archaeology, in the kept-out list', 9771));
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith('Eboracum: out of Archaeology, in the kept-out list'));
   });
 
   it('keeps it', async () => {
@@ -60,7 +61,7 @@ describe('an offered place with nothing to see', () => {
     const onDone = show([EBORACUM]);
     fireEvent.click(screen.getByRole('button', { name: 'Keep it' }));
 
-    await waitFor(() => expect(onDone).toHaveBeenCalledWith('Eboracum: kept in Archaeology', 9771));
+    await waitFor(() => expect(onDone).toHaveBeenCalledWith('Eboracum: kept in Archaeology'));
   });
 });
 
@@ -85,5 +86,77 @@ describe('the witness lines', () => {
         + 'Wikidata gives no heritage listing, opening hours, visitor count or website; '
         + 'the map marks nothing standing there',
     });
+  });
+});
+
+/**
+ * The answer shows at once that it was taken (#2718): the pressed button works, the
+ * card's other answer waits, and a refusal comes back as one line on the card.
+ */
+describe('an answer, while it is sent', () => {
+  // In braces: a function returned from beforeEach is run as its teardown, and this mock never settles.
+  beforeEach(() => { mockedAnswer.mockReset(); });
+
+  function fakeStage() {
+    return {
+      stepAside: vi.fn((row: AnswerRow, said: string) => ({ id: 1, row, said, saved: false, savedMark: null })),
+      saved: vi.fn(), refused: vi.fn(),
+      refusalFor: vi.fn(() => null), clearRefusal: vi.fn(),
+    };
+  }
+
+  function onBench(items: ReviewQueueItem[], stage: ReturnType<typeof fakeStage>) {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={client}>
+        <AnswerBenchContext.Provider value={{ row: { key: 'visit-question:9771', id: 9771, name: 'Eboracum' }, stage }}>
+          <VisitQuestionCard items={items} onDone={() => {}} />
+        </AnswerBenchContext.Provider>
+      </QueryClientProvider>,
+    );
+  }
+
+  it('marks the pressed answer as working and holds the other', async () => {
+    mockedAnswer.mockImplementation(() => new Promise(() => {}));
+    show([EBORACUM]);
+
+    const pressed = screen.getByRole('button', { name: 'Refuse from Archaeology' });
+    fireEvent.click(pressed);
+
+    await waitFor(() => expect(pressed).toHaveAttribute('aria-busy', 'true'));
+    expect(screen.getByRole('button', { name: 'Keep it' })).toBeDisabled();
+  });
+
+  it('says on the card why an answer was not saved, and tells the page nothing', async () => {
+    mockedAnswer.mockRejectedValue(new Error('This place has changed since the card was drawn.'));
+    const onDone = show([EBORACUM]);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Keep it' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Not saved. This place has changed since the card was drawn.');
+    expect(screen.getByRole('button', { name: 'Keep it' })).toBeEnabled();
+    expect(onDone).not.toHaveBeenCalled();
+  });
+
+  it('steps a one-kind card aside under the answer given', async () => {
+    mockedAnswer.mockImplementation(() => new Promise(() => {}));
+    const stage = fakeStage();
+    onBench([EBORACUM], stage);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Refuse from Archaeology' }));
+
+    await waitFor(() => expect(stage.stepAside).toHaveBeenCalledWith(expect.objectContaining({ id: 9771 }), 'Refused'));
+  });
+
+  it('keeps a card of two kinds standing, since the other kind is still asked', async () => {
+    mockedAnswer.mockImplementation(() => new Promise(() => {}));
+    const stage = fakeStage();
+    onBench([EBORACUM, { ...EBORACUM, membership_id: 97901, kind_name: 'Public art' } as ReviewQueueItem], stage);
+
+    const [pressed] = screen.getAllByRole('button', { name: /^Refuse/ });
+    fireEvent.click(pressed);
+
+    await waitFor(() => expect(pressed).toHaveAttribute('aria-busy', 'true'));
+    expect(stage.stepAside).not.toHaveBeenCalled();
   });
 });

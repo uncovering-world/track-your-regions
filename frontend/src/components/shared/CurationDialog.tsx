@@ -17,7 +17,7 @@
  * (ExperienceCard, ExperienceDetailPanel).
  */
 
-import { memo, useId } from 'react';
+import { memo, useId, useState } from 'react';
 import {
   Dialog,
   DialogTitle,
@@ -41,7 +41,7 @@ import {
 } from '@mui/material';
 import SaveIcon from '@mui/icons-material/Save';
 import UndoIcon from '@mui/icons-material/Undo';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   fetchExperience,
   type Experience,
@@ -57,6 +57,8 @@ import {
   type PlaceKindStanding,
 } from '../../api/curation';
 import { useEditForm } from '../../hooks/useEditForm';
+import { useReviewAnswer } from '../../hooks/useReviewAnswer';
+import { AnswerButton, AnswerRefusal } from './AnswerButton';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { PictureWithCredit } from './PictureWithCredit';
 import { DescriptionCreditLine } from './DescriptionText';
@@ -266,21 +268,21 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
     });
   };
 
-  // Edit mutation
-  const editMutation = useMutation({
-    mutationFn: (data: Parameters<typeof editExperience>[1]) =>
-      editExperience(experience!.id, data),
-    onSuccess: () => {
-      invalidateCaches();
-    },
-  });
-
+  // Every answer from this dialog goes through the one rule of the review page (#2718): the
+  // pressed button works at once, the others wait, and a refusal says why beside it. The dialog
+  // closes or says it saved without waiting for the queue's re-read.
+  const answerOptions = { placeId: experience?.id, regionId, waitsForQueue: false } as const;
+  const edit = useReviewAnswer({ ...answerOptions, scope: 'edit' });
+  const [saved, setSaved] = useState(false);
   // Every source of the place stopped listing it, as a curator recorded it.
   const recordedDelisted = experience?.source_membership === 'former';
+  const lifecycle = useReviewAnswer({ ...answerOptions, scope: 'lifecycle' });
+  // Rejecting, unrejecting and removing answer the region's question, and share its line.
+  const region = useReviewAnswer({ ...answerOptions, scope: 'region' });
 
-  const lifecycleMutation = useMutation({
+  const takeFormerBack = () => lifecycle.press({
     // Taking *former* back asks nothing; whether the place stands is the Dates section's.
-    mutationFn: () => setExperienceState(experience!.id, {
+    send: () => setExperienceState(experience!.id, {
       membership: 'present',
       // The region the curator has open, which the log names (#863).
       ...(regionId ? { regionId } : {}),
@@ -292,60 +294,30 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
         flagged: experience!.missing_since != null,
       },
     }),
-    onSuccess: () => {
-      invalidateCaches();
-      onClose();
-    },
-  });
-
-  // Reject mutation: why, and the curator's words under "Other…", which the rejection keeps as its reason.
-  const rejectMutation = useMutation({
-    mutationFn: ({ experienceId, rId, reasonCode, note }: RegionRefusal & { experienceId: number; rId: number }) =>
-      rejectExperience(experienceId, { regionId: rId, reasonCode, reason: note }),
-    onSuccess: () => {
-      invalidateCaches();
-      onClose();
-    },
-  });
-
-  // Unreject mutation
-  const unrejectMutation = useMutation({
-    mutationFn: ({ experienceId, rId }: { experienceId: number; rId: number }) =>
-      unrejectExperience(experienceId, rId),
-    onSuccess: () => {
-      invalidateCaches();
-      onClose();
-    },
-  });
-
-  // Remove from region mutation
-  const removeMutation = useMutation({
-    mutationFn: ({ experienceId, rId, reasonCode, note }: RegionRefusal & { experienceId: number; rId: number }) =>
-      removeExperienceFromRegion(experienceId, rId, { reasonCode, note }),
-    onSuccess: () => {
-      invalidateCaches();
-      queryClient.invalidateQueries({ queryKey: queryKeys.discover.regionCountsAll });
-      onClose();
-    },
+    onSaved: onClose,
   });
 
   if (!experience) return null;
 
+  // The reason, and the curator's words under "Other…", which the rejection keeps as its reason.
   const handleReject = (reasonCode: RegionRefusal['reasonCode'], note?: string) => {
     if (!regionId) return;
-    rejectMutation.mutate({ experienceId: experience.id, rId: regionId, reasonCode, note });
+    region.press({ send: () => rejectExperience(experience.id, { regionId, reasonCode, reason: note }), onSaved: onClose });
   };
   const handleRemove = (reasonCode: RegionRefusal['reasonCode'], note?: string) => {
     if (!regionId) return;
-    removeMutation.mutate({ experienceId: experience.id, rId: regionId, reasonCode, note });
+    region.press({
+      send: () => removeExperienceFromRegion(experience.id, regionId, { reasonCode, note }),
+      onSaved: () => {
+        queryClient.invalidateQueries({ queryKey: queryKeys.discover.regionCountsAll });
+        onClose();
+      },
+    });
   };
 
   const handleUnreject = () => {
     if (!regionId) return;
-    unrejectMutation.mutate({
-      experienceId: experience.id,
-      rId: regionId,
-    });
+    region.press({ send: () => unrejectExperience(experience.id, regionId), onSaved: onClose });
   };
 
   const imageUrl = form.values.imageUrl;
@@ -353,8 +325,7 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
   // Every write from this dialog, including the lifecycle correction: they all
   // act on the same row, and one left enabled while another is in flight is an
   // invitation to send two verdicts about the same object.
-  const isPending = editMutation.isPending || rejectMutation.isPending
-    || unrejectMutation.isPending || removeMutation.isPending || lifecycleMutation.isPending;
+  const isPending = edit.busy || region.busy || lifecycle.busy;
 
   return (
     <Dialog
@@ -498,7 +469,7 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
           />
         </Box>
 
-        {editMutation.isSuccess && (
+        {saved && (
           <Alert severity="success" sx={{ mb: 1 }}>
             Changes saved.
           </Alert>
@@ -510,16 +481,24 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
         )}
 
         <Box sx={{ display: 'flex', gap: 1, mb: 2 }}>
-          <Button
+          {/* The form says a refused field under the field, and the rest in its own line. */}
+          <AnswerButton
             size="small"
             variant="contained"
             startIcon={<SaveIcon />}
-            onClick={() => form.submit(changes => editMutation.mutateAsync(withAdaptation(changes, experience, form.values.description, form.values.descriptionAdapted)))}
-            disabled={!form.dirty || form.missing || isPending
+            busy={isPending}
+            onClick={() => {
+              setSaved(false);
+              void form.submit(changes => edit.send({
+                send: () => editExperience(experience.id, withAdaptation(changes, experience, form.values.description, form.values.descriptionAdapted)),
+                onSaved: () => setSaved(true),
+              }));
+            }}
+            disabled={!form.dirty || form.missing
               || Object.keys(withAdaptation(form.changes(), experience, form.values.description, form.values.descriptionAdapted)).length === 0}
           >
-            {editMutation.isPending ? 'Saving...' : 'Save Changes'}
-          </Button>
+            Save Changes
+          </AnswerButton>
         </Box>
 
         {/* Reject / Unreject Section */}
@@ -540,35 +519,26 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
                   </Alert>
                 )}
                 <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
-                  <Button
+                  <AnswerButton
                     size="small"
                     variant="outlined"
                     color="success"
                     startIcon={<UndoIcon />}
                     onClick={handleUnreject}
-                    disabled={isPending}
+                    busy={isPending}
                   >
-                    {unrejectMutation.isPending ? 'Unrejecting...' : 'Unreject'}
-                  </Button>
+                    Unreject
+                  </AnswerButton>
                   <ReasonMenu
-                    label={removeMutation.isPending ? 'Removing...' : 'Remove from region'}
+                    label="Remove from region"
                     reasons={REGION_REFUSAL_REASON_CODES}
                     size="small"
                     color="error"
-                    disabled={isPending}
+                    busy={isPending}
                     onChoose={(reasonCode, note) => handleRemove(reasonCode, note)}
                   />
                 </Box>
-                {unrejectMutation.isError && (
-                  <Alert severity="error" sx={{ mt: 1 }}>
-                    {unrejectMutation.error.message}
-                  </Alert>
-                )}
-                {removeMutation.isError && (
-                  <Alert severity="error" sx={{ mt: 1 }}>
-                    {removeMutation.error.message}
-                  </Alert>
-                )}
+                <AnswerRefusal reason={region.refusal} />
               </Box>
             ) : (
               <Box>
@@ -579,18 +549,14 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
                   Hides <strong>{experience.name}</strong> from this region. Other regions are not affected.
                 </Typography>
                 <ReasonMenu
-                  label={rejectMutation.isPending ? 'Rejecting...' : 'Reject'}
+                  label="Reject"
                   reasons={REGION_REFUSAL_REASON_CODES}
                   size="small"
                   color="error"
-                  disabled={isPending}
+                  busy={isPending}
                   onChoose={(reasonCode, note) => handleReject(reasonCode, note)}
                 />
-                {rejectMutation.isError && (
-                  <Alert severity="error" sx={{ mt: 1 }}>
-                    {rejectMutation.error.message}
-                  </Alert>
-                )}
+                <AnswerRefusal reason={region.refusal} />
               </Box>
             )}
           </>
@@ -620,19 +586,15 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
             <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1 }}>
               Readers no longer see it in today’s lists. A World Heritage Site is under “No longer listed”. Any other place is in no list until a source lists it again.
             </Typography>
-            {lifecycleMutation.isError && (
-              <Alert severity="error" sx={{ mb: 1 }}>
-                Could not change it: {(lifecycleMutation.error as Error)?.message}
-              </Alert>
-            )}
-            <Button
+            <AnswerRefusal reason={lifecycle.refusal} />
+            <AnswerButton
               size="small"
               variant="outlined"
-              disabled={isPending}
-              onClick={() => lifecycleMutation.mutate()}
+              busy={isPending}
+              onClick={takeFormerBack}
             >
               It is still listed
-            </Button>
+            </AnswerButton>
           </>
         )}
 

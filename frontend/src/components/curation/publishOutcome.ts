@@ -1,7 +1,7 @@
 /**
  * What an answer to a held card did, in one line above the queue.
  *
- * The refetch takes the card away, so this is the only place a publication's
+ * The card steps aside at the press (#2718), so this is the only place a publication's
  * released withdrawal, its skipped claim, its failed re-placement — or a
  * refusal's "and four things are still waiting" — can be said at all.
  *
@@ -49,17 +49,6 @@ function partOutcomes(data: PublishResult): string[] {
       : `${part.name} is no longer offered, so nothing was written to it`);
   }
   return said;
-}
-
-/**
- * The first of two requests landed and the second did not (#1599): what was
- * written is still said, before why the rest was not.
- */
-export class PartlyPublished extends Error {
-  constructor(readonly published: PublishResult, readonly failure: unknown) {
-    super(failure instanceof Error ? failure.message : 'could not be saved');
-    this.name = 'PartlyPublished';
-  }
 }
 
 /**
@@ -153,7 +142,7 @@ export function publishOutcomeFor(
 
 
 /**
- * What refusing held rows settled, since the refetch takes the row away.
+ * What refusing held rows settled, since the card steps aside at the press (#2718).
  *
  * Named rather than counted, and the run named with them: the answer is about
  * *those values*, so a curator who meets the same field again next month is

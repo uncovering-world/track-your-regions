@@ -23,13 +23,14 @@ import HistoryIcon from '@mui/icons-material/History';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import UndoIcon from '@mui/icons-material/Undo';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useReviewAnswer } from '../../hooks/useReviewAnswer';
+import { AnswerButton, AnswerRefusal } from './AnswerButton';
 import {
   fetchCurationLog, takeBackMergeProposal, takeBackPointItem, undoPlaceMerge, undoSeparation, type CurationLogEntry,
 } from '../../api/curation';
 import { queryKeys } from '../../api/queryKeys';
 import { displayNameOf } from '../../utils/displayName';
-import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { LoadingSpinner } from './LoadingSpinner';
 import { CurationActTable, type ActEntry } from './CurationActTable';
 import {
@@ -61,56 +62,43 @@ function takeBackLabel(item: TakeableItem): string {
 
 /** What a History row offers beside its act: undoing a merge or a separation, taking back an item or a pair's answer. */
 function HistoryActions({
-  onUndo, undoLabel = 'Undo this merge', undoing, takeBacks = [], onTakeBack, takingBack, onTakeBackPair, takingBackPair,
+  onUndo, undoLabel = 'Undo this merge', takeBacks = [], onTakeBack, onTakeBackPair, busy,
 }: {
   /** Present on a merge, or a separation (ADR-0144), this place can still undo. */
   onUndo?: () => void;
   undoLabel?: string;
-  undoing: boolean;
   /** The confirmed component items this row can still take back (#1317). */
   takeBacks?: TakeableItem[];
   onTakeBack?: (item: TakeableItem) => void;
-  /** The point whose take-back is in flight, if any. */
-  takingBack?: number;
   /** Present on a pair's answer this place can still take back (#1991). */
   onTakeBackPair?: () => void;
-  takingBackPair?: boolean;
+  /** A take-back of the history's is in flight: the pressed one works, the rest wait (#2718). */
+  busy: boolean;
 }) {
+  const sx = { py: 0, textTransform: 'none', fontSize: '0.7rem' } as const;
   return (
     <>
       {onUndo && (
-        <Button
-          size="small"
-          startIcon={<UndoIcon fontSize="small" />}
-          disabled={undoing}
-          onClick={onUndo}
-          sx={{ py: 0, textTransform: 'none', fontSize: '0.7rem' }}
-        >
-          {undoing ? 'Undoing…' : undoLabel}
-        </Button>
+        <AnswerButton size="small" startIcon={<UndoIcon fontSize="small" />} busy={busy} onClick={onUndo} sx={sx}>
+          {undoLabel}
+        </AnswerButton>
       )}
       {takeBacks.map(item => (
-        <Button
+        <AnswerButton
           key={`${item.locationId}:${item.item}`}
           size="small"
           startIcon={<UndoIcon fontSize="small" />}
-          disabled={takingBack !== undefined}
+          busy={busy}
           onClick={() => onTakeBack?.(item)}
-          sx={{ py: 0, textTransform: 'none', fontSize: '0.7rem', display: 'flex' }}
+          sx={{ ...sx, display: 'flex' }}
         >
-          {takingBack === item.locationId ? 'Taking back…' : takeBackLabel(item)}
-        </Button>
+          {takeBackLabel(item)}
+        </AnswerButton>
       ))}
       {onTakeBackPair && (
-        <Button
-          size="small"
-          startIcon={<UndoIcon fontSize="small" />}
-          disabled={takingBackPair}
-          onClick={onTakeBackPair}
-          sx={{ py: 0, textTransform: 'none', fontSize: '0.7rem' }}
-        >
-          {takingBackPair ? 'Taking back…' : 'Take back this answer'}
-        </Button>
+        <AnswerButton size="small" startIcon={<UndoIcon fontSize="small" />} busy={busy} onClick={onTakeBackPair} sx={sx}>
+          Take back this answer
+        </AnswerButton>
       )}
     </>
   );
@@ -144,59 +132,33 @@ export function CurationHistory({ experienceId, regionId }: CurationHistoryProps
     staleTime: 30_000,
   });
 
-  const undo = useMutation({
-    mutationFn: undoPlaceMerge,
-    onSuccess: ({ foldedId }) => {
-      // The folded place is a place again, back in every list and on the map
-      // with the kinds it brought; this one holds less. Its own card, and any
-      // address that was led from it to this place, are read afresh.
-      invalidateExperiences(queryClient, { regionId, experienceId });
-      queryClient.invalidateQueries({ queryKey: queryKeys.experience.one(foldedId) });
-      queryClient.invalidateQueries({ queryKey: queryKeys.experience.survivor(foldedId) });
-      queryClient.invalidateQueries({ queryKey: queryKeys.experience.curationLogAll });
-    },
+  // Every take-back here is an answer of the curate dialog's (#2718): it re-reads the place,
+  // its list and the queue, where a pair or a candidate is asked about again, and each names
+  // what else it touched. The history itself is read afresh after each.
+  const answer = useReviewAnswer({ placeId: experienceId, regionId, scope: 'history', waitsForQueue: false });
+  const historyRead = () => queryClient.invalidateQueries({ queryKey: queryKeys.experience.curationLogAll });
+
+  // The folded place is a place again, back in every list and on the map with the kinds it
+  // brought; this one holds less. Its own card, and any address that was led from it to this
+  // place, are read afresh. Undoing a separation folds the place it made back into this one,
+  // which holds its kind again; the other's card and address answer with this.
+  const otherRead = (otherId: number) => {
+    queryClient.invalidateQueries({ queryKey: queryKeys.experience.one(otherId) });
+    queryClient.invalidateQueries({ queryKey: queryKeys.experience.survivor(otherId) });
+    historyRead();
+  };
+  const startUndo = (act: UndoableAct) => ('merge' in act
+    ? answer.press({ send: () => undoPlaceMerge(act.merge), onSaved: ({ foldedId }) => otherRead(foldedId) })
+    : answer.press({ send: () => undoSeparation(act.separation), onSaved: ({ separatedId }) => otherRead(separatedId) }));
+  // The item the row showed goes with the point: a history read before another curator
+  // changed the point is refused rather than taking the newer item off. The point has no
+  // item again, and its candidate is open again in the queue, marked (#1336).
+  const takeBack = ({ locationId, item }: TakeableItem) => answer.press({
+    send: () => takeBackPointItem(locationId, item), onSaved: historyRead,
   });
-
-  const undoSep = useMutation({
-    mutationFn: undoSeparation,
-    onSuccess: ({ separatedId }) => {
-      // The place the separation made is folded back into this one, which
-      // holds its kind again; the other's card and address answer with this.
-      invalidateExperiences(queryClient, { regionId, experienceId });
-      queryClient.invalidateQueries({ queryKey: queryKeys.experience.one(separatedId) });
-      queryClient.invalidateQueries({ queryKey: queryKeys.experience.survivor(separatedId) });
-      queryClient.invalidateQueries({ queryKey: queryKeys.experience.curationLogAll });
-    },
-  });
-
-  const startUndo = (act: UndoableAct) => ('merge' in act ? undo.mutate(act.merge) : undoSep.mutate(act.separation));
-  const isUndoing = (act: UndoableAct) => ('merge' in act
-    ? undo.isPending && undo.variables === act.merge
-    : undoSep.isPending && undoSep.variables === act.separation);
-
-  const takeBack = useMutation({
-    // The item the row showed goes with the point: a history read before
-    // another curator changed the point is refused rather than taking the
-    // newer item off.
-    mutationFn: ({ locationId, item }: TakeableItem) => takeBackPointItem(locationId, item),
-    onSuccess: () => {
-      // The point has no item again: its row on the place's card and the
-      // place's history are read afresh, and so is the review queue, where
-      // the candidate is open again and marked (#1336).
-      invalidateExperiences(queryClient, { regionId, experienceId });
-      queryClient.invalidateQueries({ queryKey: queryKeys.experience.curationLogAll });
-      queryClient.invalidateQueries({ queryKey: queryKeys.curation.reviewQueueAll });
-    },
-  });
-
-  const takeBackPair = useMutation({
-    mutationFn: (proposalId: number) => takeBackMergeProposal(experienceId, proposalId),
-    onSuccess: () => {
-      // The pair is open again: the place's history, and the review queue,
-      // where it is asked about again, are read afresh.
-      queryClient.invalidateQueries({ queryKey: queryKeys.experience.curationLogAll });
-      queryClient.invalidateQueries({ queryKey: queryKeys.curation.reviewQueueAll });
-    },
+  // The pair is open again, and asked about again in the queue.
+  const takeBackPair = (proposalId: number) => answer.press({
+    send: () => takeBackMergeProposal(experienceId, proposalId), onSaved: historyRead,
   });
 
   const log = logQuery.data ?? [];
@@ -221,18 +183,7 @@ export function CurationHistory({ experienceId, regionId }: CurationHistoryProps
       </Button>
 
       <Collapse in={open}>
-        {undo.isError && (
-          <Alert severity="error" sx={{ py: 0, mb: 1 }}>{(undo.error as Error).message}</Alert>
-        )}
-        {undoSep.isError && (
-          <Alert severity="error" sx={{ py: 0, mb: 1 }}>{(undoSep.error as Error).message}</Alert>
-        )}
-        {takeBack.isError && (
-          <Alert severity="error" sx={{ py: 0, mb: 1 }}>{(takeBack.error as Error).message}</Alert>
-        )}
-        {takeBackPair.isError && (
-          <Alert severity="error" sx={{ py: 0, mb: 1 }}>{(takeBackPair.error as Error).message}</Alert>
-        )}
+        <AnswerRefusal reason={answer.refusal} />
         <Box sx={{ maxHeight: 240, overflowY: 'auto' }}>
           {logQuery.isLoading && (
             <LoadingSpinner size={20} padding="8px 0" />
@@ -260,12 +211,10 @@ export function CurationHistory({ experienceId, regionId }: CurationHistoryProps
                   <HistoryActions
                     onUndo={act === null ? undefined : () => startUndo(act)}
                     undoLabel={act !== null && 'separation' in act ? 'Undo this separation' : 'Undo this merge'}
-                    undoing={act !== null && isUndoing(act)}
                     takeBacks={own ? takeableItems(entry, log) : []}
-                    onTakeBack={item => takeBack.mutate(item)}
-                    takingBack={takeBack.isPending ? takeBack.variables?.locationId : undefined}
-                    onTakeBackPair={pair === null ? undefined : () => takeBackPair.mutate(pair)}
-                    takingBackPair={takeBackPair.isPending && takeBackPair.variables === pair}
+                    onTakeBack={takeBack}
+                    onTakeBackPair={pair === null ? undefined : () => takeBackPair(pair)}
+                    busy={answer.busy}
                   />
                 );
               }}

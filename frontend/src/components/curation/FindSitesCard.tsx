@@ -8,8 +8,9 @@
  * one find at a time through the same endpoint: a point can be where a find
  * comes from, what a painting shows or where a lost original stood, so a
  * batch answers none of them (`reviewAnswerDispatch.ts`). Each answer is said
- * in the page's notice and the queue is read again; the card stays while the
- * site has a proposal left, as a site's roughly placed points do.
+ * in the page's notice and goes through `useReviewAnswer` (#2718): the answer
+ * to the last proposal steps the card aside, and any other keeps it, working,
+ * until the queue is read again, as a site's roughly placed points do.
  */
 
 import { Card, CardContent } from '@mui/material';
@@ -17,7 +18,7 @@ import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { SiteFindQuestions } from '../shared/SiteFindQuestions';
 import { ItemHeader } from './queueCard';
 
-type OnDone = (message?: string, experienceId?: number) => void;
+type OnDone = (message?: string) => void;
 
 export function FindSitesCard({ item, onDone }: { item: ReviewQueueItem; onDone: OnDone }) {
   return (
@@ -27,7 +28,7 @@ export function FindSitesCard({ item, onDone }: { item: ReviewQueueItem; onDone:
         <SiteFindQuestions
           siteId={item.id}
           onAnswered={(find, answer) => onDone(
-            `${item.name}: ${find} ${answer === 'confirmed' ? 'comes from here' : 'is not from here'}`, item.id,
+            `${item.name}: ${find} ${answer === 'confirmed' ? 'comes from here' : 'is not from here'}`,
           )}
         />
       </CardContent>

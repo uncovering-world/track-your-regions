@@ -20,7 +20,6 @@ import {
   Alert, Box, Button, Card, CardContent, Divider, Link, Stack, Typography,
 } from '@mui/material';
 import PlaceIcon from '@mui/icons-material/Place';
-import { useMutation } from '@tanstack/react-query';
 import { unrefuseContents, type UnrefuseContentsResult } from '../../api/curation';
 import { namedMembership } from '../../utils/namedMembership';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
@@ -34,7 +33,9 @@ import { wikidataItemUrl, wikipediaArticleUrl } from '../../utils/wikidataLinks'
 import { worldViewList } from '../../utils/worldViewList';
 import { PointPreviewDialog } from '../shared/PointPreviewDialog';
 import type { UnseenReason } from '../shared/PointCorrection';
-import { GatedRow, ItemHeader, messageFor } from './queueCard';
+import { GatedRow, ItemHeader } from './queueCard';
+import { useReviewAnswer, type ReviewAnswer } from '../../hooks/useReviewAnswer';
+import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { HelpHint } from './HelpHint';
 import { displayNameOf } from '../../utils/displayName';
 
@@ -51,7 +52,7 @@ type BlockingFacts = Pick<
 
 type RefusedPoint = NonNullable<ReviewQueueItem['refused_points']>[number];
 type RefusedWork = NonNullable<ReviewQueueItem['refused_works']>[number];
-type OnDone = (message?: string, experienceId?: number) => void;
+type OnDone = (message?: string) => void;
 
 /** A part's name as a curator would say it, the way the withdrawn card says a point's. */
 export function partTitle(part: { name: string | null; externalRef?: string | null }): string {
@@ -193,20 +194,19 @@ const TAKE_BACK_HELP = 'These are answered, so they are not waiting on you. They
   + 'move, beside the pin it would replace, which readers have kept seeing all along.';
 
 /** One turned-down point, its place, and the one answer that undoes the refusal. */
-function RefusedPointRow({ item, point, onDone }: {
+function RefusedPointRow({ item, point, answer, onDone }: {
   item: ReviewQueueItem;
   point: RefusedPoint;
+  answer: ReviewAnswer;
   onDone: OnDone;
 }) {
   const [showMap, setShowMap] = useState(false);
   const hasPoint = typeof point.latitude === 'number' && typeof point.longitude === 'number';
 
-  const askAgain = useMutation({
+  const askAgain = () => answer.press({
     // Through the membership the row is asked through (#1290).
-    mutationFn: () => unrefuseContents(item.id, { locationIds: [point.id], ...namedMembership(point.membershipId) }),
-    onSettled: (data, error) => onDone(
-      error ? messageFor(item, error)
-        : askedAgainOutcome(item.name, data, point.missingSince === null), item.id),
+    send: () => unrefuseContents(item.id, { locationIds: [point.id], ...namedMembership(point.membershipId) }),
+    outcome: data => askedAgainOutcome(item.name, data, point.missingSince === null),
   });
   // A row no offered kind asks through (#1290) — only a membership not yet
   // offered placed it — is its arrival's: nothing answers for it here.
@@ -263,22 +263,23 @@ function RefusedPointRow({ item, point, onDone }: {
                 // step this card has disabled.
                 unseen: unseenFor(item, point),
               },
-              onDone: (message) => onDone(message, item.id),
+              onDone,
             }}
           />
         </>
       )}
 
       <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap alignItems="center" sx={{ mt: 1 }}>
-        <Button
+        <AnswerButton
           size="small"
           variant="outlined"
           color="warning"
-          disabled={askAgain.isPending || blocked}
-          onClick={() => askAgain.mutate()}
+          busy={answer.busy}
+          disabled={blocked}
+          onClick={askAgain}
         >
           Ask about it again
-        </Button>
+        </AnswerButton>
         <Typography variant="caption" color="text.secondary">
           {takeBackCaption(item, point, 'point')}
         </Typography>
@@ -288,16 +289,14 @@ function RefusedPointRow({ item, point, onDone }: {
 }
 
 /** One turned-down work link, and the answer that puts the work back in question here. */
-function RefusedWorkRow({ item, work, onDone }: {
+function RefusedWorkRow({ item, work, answer }: {
   item: ReviewQueueItem;
   work: RefusedWork;
-  onDone: OnDone;
+  answer: ReviewAnswer;
 }) {
-  const askAgain = useMutation({
-    mutationFn: () => unrefuseContents(item.id, { treasureIds: [work.id], ...namedMembership(work.membershipId) }),
-    onSettled: (data, error) => onDone(
-      error ? messageFor(item, error)
-        : askedAgainOutcome(item.name, data, work.missingSince === null), item.id),
+  const askAgain = () => answer.press({
+    send: () => unrefuseContents(item.id, { treasureIds: [work.id], ...namedMembership(work.membershipId) }),
+    outcome: data => askedAgainOutcome(item.name, data, work.missingSince === null),
   });
   const blocked = blockedByObject(item) !== null || work.membershipId === null;
 
@@ -347,15 +346,16 @@ function RefusedWorkRow({ item, work, onDone }: {
       )}
 
       <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap alignItems="center" sx={{ mt: 1 }}>
-        <Button
+        <AnswerButton
           size="small"
           variant="outlined"
           color="warning"
-          disabled={askAgain.isPending || blocked}
-          onClick={() => askAgain.mutate()}
+          busy={answer.busy}
+          disabled={blocked}
+          onClick={askAgain}
         >
           Ask about it again
-        </Button>
+        </AnswerButton>
         <Typography variant="caption" color="text.secondary">
           {/* The mark is on the link, never on the work (ADR-0053): turning it down
               said "not this work here", and so does taking it back. */}
@@ -396,11 +396,16 @@ export function RefusedPartsCard({ item, onDone }: {
   const works = item.refused_works ?? [];
   const pointsTotal = item.refused_points_total ?? points.length;
   const worksTotal = item.refused_works_total ?? works.length;
+  // One answer line for the card's rows. A take-back leaves the card standing
+  // until the list is read again, since it stands at the page's foot and never
+  // on the bench: its button works until then.
+  const answer = useReviewAnswer({ placeId: item.id, onDone });
 
   return (
     <Card variant="outlined">
       <CardContent>
         <ItemHeader item={item} />
+        <AnswerRefusal reason={answer.refusal} />
         <Stack spacing={1.5} divider={<Divider flexItem />}>
           {points.length > 0 && (
             <GatedRow label="points">
@@ -410,7 +415,7 @@ export function RefusedPartsCard({ item, onDone }: {
                 </Typography>
               )}
               {points.map(point => (
-                <RefusedPointRow key={point.id} item={item} point={point} onDone={onDone} />
+                <RefusedPointRow key={point.id} item={item} point={point} answer={answer} onDone={onDone} />
               ))}
             </GatedRow>
           )}
@@ -422,7 +427,7 @@ export function RefusedPartsCard({ item, onDone }: {
                 </Typography>
               )}
               {works.map(work => (
-                <RefusedWorkRow key={work.id} item={item} work={work} onDone={onDone} />
+                <RefusedWorkRow key={work.id} item={item} work={work} answer={answer} />
               ))}
             </GatedRow>
           )}

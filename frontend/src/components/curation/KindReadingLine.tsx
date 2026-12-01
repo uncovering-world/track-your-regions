@@ -19,10 +19,12 @@
  * and the answer is recorded for when the kind is built.
  */
 
-import { Box, Button, Stack, Typography } from '@mui/material';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { Box, Stack, Typography } from '@mui/material';
+import { useQuery } from '@tanstack/react-query';
 import { answerPlannedKind, suggestKind, type KindSuggestion } from '../../api/curation';
 import { queryKeys } from '../../api/queryKeys';
+import { useReviewAnswer } from '../../hooks/useReviewAnswer';
+import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { JEV_SURE } from './ComponentItemsCard';
 
 type Reading = NonNullable<KindSuggestion['suggestion']>;
@@ -77,34 +79,44 @@ export function suggestedKindOf(reading: Reading | null, arrivingKindId: number)
 function PlannedAnswer({ experienceId, name, planned }: {
   experienceId: number; name: string; planned: NonNullable<Reading['plannedKind']>;
 }) {
-  const queryClient = useQueryClient();
-  const answer = useMutation({
-    mutationFn: (belongs: boolean) => answerPlannedKind(experienceId, { plannedKind: planned.slug, belongs }),
-    // The stored reading is read again, at no cost, with the answer on it.
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.experience.kindSuggestion(experienceId, name) }),
+  // The answer moves no question of the queue, so only the stored reading is read again, at
+  // no cost, with the answer on it. Its own scope: the card it stands on has its own answers.
+  const answer = useReviewAnswer({
+    placeId: experienceId,
+    scope: 'kind-reading',
+    reread: queryClient => queryClient.invalidateQueries({ queryKey: queryKeys.experience.kindSuggestion(experienceId, name) }),
+  });
+  const decide = (belongs: boolean) => answer.press({
+    send: () => answerPlannedKind(experienceId, { plannedKind: planned.slug, belongs }),
   });
   if (planned.belongs !== null) {
     return (
-      <Box component="span">
-        {planned.belongs
-          ? ` You said it belongs there; it is listed for when ${planned.name} is built.`
-          : ' You said it does not belong there.'}
-        <Button size="small" sx={{ ml: 0.5, py: 0, minWidth: 0 }} disabled={answer.isPending}
-          onClick={() => answer.mutate(!planned.belongs)}>
-          Change
-        </Button>
-      </Box>
+      <>
+        <Box component="span">
+          {planned.belongs
+            ? ` You said it belongs there; it is listed for when ${planned.name} is built.`
+            : ' You said it does not belong there.'}
+          <AnswerButton size="small" sx={{ ml: 0.5, py: 0, minWidth: 0 }} busy={answer.busy}
+            onClick={() => decide(!planned.belongs)}>
+            Change
+          </AnswerButton>
+        </Box>
+        <AnswerRefusal reason={answer.refusal} />
+      </>
     );
   }
   return (
-    <Stack direction="row" spacing={1} component="span" sx={{ display: 'inline-flex', ml: 1 }}>
-      <Button size="small" sx={{ py: 0 }} disabled={answer.isPending} onClick={() => answer.mutate(true)}>
-        It belongs there
-      </Button>
-      <Button size="small" color="inherit" sx={{ py: 0 }} disabled={answer.isPending} onClick={() => answer.mutate(false)}>
-        It does not
-      </Button>
-    </Stack>
+    <>
+      <Stack direction="row" spacing={1} component="span" sx={{ display: 'inline-flex', ml: 1 }}>
+        <AnswerButton size="small" sx={{ py: 0 }} busy={answer.busy} onClick={() => decide(true)}>
+          It belongs there
+        </AnswerButton>
+        <AnswerButton size="small" color="inherit" sx={{ py: 0 }} busy={answer.busy} onClick={() => decide(false)}>
+          It does not
+        </AnswerButton>
+      </Stack>
+      <AnswerRefusal reason={answer.refusal} />
+    </>
   );
 }
 
@@ -122,7 +134,7 @@ export function KindReadingLine({ experienceId, name, arrivingKindId }: {
   if (!reading || reading.kind?.id === arrivingKindId || reading.confidence < JEV_SURE) return null;
   const { kind } = reading;
   return (
-    <Typography variant="caption" color="text.secondary" display="block" role="note" sx={{ mt: 0.5 }}>
+    <Typography component="div" variant="caption" color="text.secondary" display="block" role="note" sx={{ mt: 0.5 }}>
       <Box component="span">{`Jev reads this as ${namedWords(reading)}`}</Box>
       {kind?.held && <Box component="span">{` · ${HELD_WORDS[kind.held](kind.name)}`}</Box>}
       {reading.plannedKind && <PlannedAnswer experienceId={experienceId} name={name} planned={reading.plannedKind} />}

@@ -27,7 +27,8 @@
  * screen recommend the other.
  */
 
-import { Button, Stack } from '@mui/material';
+import { Stack } from '@mui/material';
+import { AnswerButton } from '../shared/AnswerButton';
 import type { HeldSelectionPart } from '../../api/curation';
 import type { FactSubject } from './factRows';
 import { CHANGE_ANSWERS } from './selection/answerWords';
@@ -96,12 +97,12 @@ export function HeldAnswer({ subject, field, busy, onPublish, onRefuse }: {
           "mine": nobody wrote the value readers are looking at — it is what
           the source said last time — so a word implying the curator's
           authorship would be false on every one of these cards. */}
-      <Button size="small" variant="outlined" color="inherit" disabled={busy} onClick={() => onRefuse(selection)}>
+      <AnswerButton size="small" variant="outlined" color="inherit" busy={busy} onClick={() => onRefuse(selection)}>
         {CHANGE_ANSWERS.keep}
-      </Button>
-      <Button size="small" variant="outlined" color="inherit" disabled={busy} onClick={() => onPublish(selection)}>
+      </AnswerButton>
+      <AnswerButton size="small" variant="outlined" color="inherit" busy={busy} onClick={() => onPublish(selection)}>
         {CHANGE_ANSWERS.use}
-      </Button>
+      </AnswerButton>
     </Stack>
   );
 }

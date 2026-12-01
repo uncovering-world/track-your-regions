@@ -5,8 +5,7 @@
  * files, grouped by what raises them — `ReviewQueue.tsx` for a run's own
  * observations, `WaitingToPublish.tsx` for what a gated source raises,
  * `WithdrawnPoints.tsx` for a verdict asked per point — and every one of them
- * draws the same header, describes values the same way and reports a refusal in
- * the same sentence. Importing those pieces from any one of the page files would
+ * draws the same header and describes values the same way. Importing those pieces from any one of the page files would
  * put a cycle between them, which `lint:circular` refuses and which reads as an
  * accident to the next person; a header duplicated per file would drift instead.
  *
@@ -43,10 +42,6 @@ export function GatedRow({ label, children }: { label: string; children: React.R
   );
 }
 
-/** What to tell the curator when their answer was refused. */
-export function messageFor(item: { name: string }, error: unknown): string {
-  return `${item.name}: ${error instanceof Error ? error.message : 'could not be saved'}`;
-}
 
 // `describe()` lived here and cut every value at 120 characters. It is gone rather than
 // tightened: on Aksum it turned a decision between 200 characters of a curator's text and

@@ -10,23 +10,25 @@
 
 import { useState } from 'react';
 import {
-  Button, Card, CardContent, Stack, Table, TableBody, TableCell, TableHead, TableRow, TextField, Typography,
+  Card, CardContent, Stack, Table, TableBody, TableCell, TableHead, TableRow, TextField, Typography,
 } from '@mui/material';
-import { useMutation } from '@tanstack/react-query';
 import { PERIOD_CONFIRM_REASON_CODES, PERIOD_REFUSE_REASON_CODES } from '@tyr/shared/curationLog';
 
 import { answerHeldPeriod, type HeldPeriod, type HeldPeriodAnswerBody } from '../../api/curation';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
+import { useReviewAnswer, type ReviewAnswer } from '../../hooks/useReviewAnswer';
 import { safeHref } from '../../utils/safeHref';
 import { wikidataItemUrl } from '../../utils/wikidataLinks';
+import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
 import { AnswerChoice, ReasonPick, saveLabel, type PickedReason } from '../shared/ReasonPick';
 import { chosenDay, DayChoice, dayWords, NOTHING_TYPED, type DayPick, type PickedDay, type TypedDay } from '../shared/DayChoice';
 import { EndingChoice, type PlaceEndingChoice } from '../shared/PlaceDatesSection';
 import { endingWord, periodDateWords, standingRows, type PeriodDate } from '../shared/periodWords';
 import { heldShape, type HeldShape } from './heldPeriodShape';
-import { ItemHeader, messageFor } from './queueCard';
+import { ItemHeader } from './queueCard';
+import { SAID } from './selection/answerWords';
 
-type OnDone = (message?: string, experienceId?: number) => void;
+type OnDone = (message?: string) => void;
 
 /** The reasons a yes and a no offer, which the server holds each answer to: every list below is cut from one of them. */
 type Confirm = (typeof PERIOD_CONFIRM_REASON_CODES)[number];
@@ -170,7 +172,17 @@ function DayFields({ shape, offer, source, pick, onPick, typed, onType, ending, 
   );
 }
 
-function HeldPeriodQuestion({ item, held, onDone }: { item: ReviewQueueItem; held: HeldPeriod; onDone: OnDone }) {
+function HeldPeriodQuestion({ item, held, answering, settles, refusal, onSend }: {
+  item: ReviewQueueItem;
+  held: HeldPeriod;
+  /** The card's answer, which every question of it sends through. */
+  answering: ReviewAnswer;
+  /** This question is the last the card asks: its answer steps the card aside. */
+  settles: boolean;
+  /** Why this question's answer was not saved, where it was the one sent. */
+  refusal: string | null;
+  onSend: () => void;
+}) {
   const shape = heldShape(held);
   const { question, line } = heldQuestion(item.name, held, shape, item.kind_name ?? null);
   const until = shape.shape === 'gone' || shape.shape === 'closed' ? shape.until : null;
@@ -190,13 +202,16 @@ function HeldPeriodQuestion({ item, held, onDone }: { item: ReviewQueueItem; hel
   const answer = answers.find((a) => a.label === chosen) ?? null;
   const reason = answer ? known[answer.label] ?? null : null;
 
-  const send = useMutation({
-    mutationFn: (body: Pick<HeldPeriodAnswerBody, 'answer' | 'reasonCode' | 'until' | 'ending' | 'from' | 'note'>) => answerHeldPeriod(item.id, {
-      recordId: held.recordId, ofMembership: held.ofMembership, says: held.says,
-      expected: { askedAt: held.askedAt }, ...body,
-    }),
-    onSettled: (_data, error) => onDone(error ? messageFor(item, error) : undefined, item.id),
-  });
+  const send = (body: Pick<HeldPeriodAnswerBody, 'answer' | 'reasonCode' | 'until' | 'ending' | 'from' | 'note'>) => {
+    onSend();
+    answering.press({
+      send: () => answerHeldPeriod(item.id, {
+        recordId: held.recordId, ofMembership: held.ofMembership, says: held.says,
+        expected: { askedAt: held.askedAt }, ...body,
+      }),
+      said: settles ? SAID.saved : undefined,
+    });
+  };
   // The source's day is sent as nothing: the source's list is written as it stands.
   const endSent = pick === 'source' ? {} : { until: day ?? null };
   const endingSent = (ending || null) === (proposedEnding ?? null) ? {} : { ending: ending || null };
@@ -209,12 +224,12 @@ function HeldPeriodQuestion({ item, held, onDone }: { item: ReviewQueueItem; hel
   const record = () => {
     if (!answer || !reason) return;
     const words = reason.note || note;
-    send.mutate({
+    send({
       answer: answer.value, reasonCode: reason.reasonCode as HeldPeriodAnswerBody['reasonCode'],
       ...(answer.value === 'yes' ? extra : {}), ...(words ? { note: words } : {}),
     });
   };
-  const busy = send.isPending;
+  const busy = answering.busy;
 
   return (
     <Stack spacing={1.5}>
@@ -235,7 +250,8 @@ function HeldPeriodQuestion({ item, held, onDone }: { item: ReviewQueueItem; hel
       )}
       <TextField size="small" fullWidth label="Note (optional)" value={note} onChange={(e) => setNote(e.target.value)} />
       <div>
-        <Button variant="contained" disabled={busy || !ready} onClick={record}>{saveLabel(answer?.records)}</Button>
+        <AnswerRefusal reason={refusal} />
+        <AnswerButton variant="contained" busy={busy} disabled={!ready} onClick={record}>{saveLabel(answer?.records)}</AnswerButton>
       </div>
     </Stack>
   );
@@ -244,15 +260,28 @@ function HeldPeriodQuestion({ item, held, onDone }: { item: ReviewQueueItem; hel
 /** One card per place: a question for each list its sources' runs held back. */
 export function HeldPeriodCard({ items, onDone }: { items: ReviewQueueItem[]; onDone: OnDone }) {
   const first = items[0];
+  // One answer for the card, whichever question sends it: they are one place's, and an
+  // answer in flight holds the others. Its refusal is drawn by the question that sent it.
+  const answering = useReviewAnswer({ placeId: first?.id, onDone });
+  const [sentBy, setSentBy] = useState<string | null>(null);
   if (!first) return null;
+  const asked = items.flatMap((item) => (item.held_period
+    ? [{ item, held: item.held_period, key: `${item.held_period.recordId}-${item.held_period.ofMembership}-${item.held_period.says}` }]
+    : []));
+  // A card of one question steps aside on its answer, and a refusal comes back to it with no sender named.
+  const settles = asked.length === 1;
   return (
     <Card variant="outlined">
       <CardContent>
         <ItemHeader item={first} />
         <Stack spacing={3}>
-          {items.flatMap((item) => (item.held_period
-            ? [<HeldPeriodQuestion key={`${item.held_period.recordId}-${item.held_period.ofMembership}-${item.held_period.says}`} item={item} held={item.held_period} onDone={onDone} />]
-            : []))}
+          {asked.map(({ item, held, key }) => (
+            <HeldPeriodQuestion
+              key={key} item={item} held={held} answering={answering} settles={settles}
+              refusal={sentBy === key || settles ? answering.refusal : null}
+              onSend={() => setSentBy(key)}
+            />
+          ))}
         </Stack>
       </CardContent>
     </Card>

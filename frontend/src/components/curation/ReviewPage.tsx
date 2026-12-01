@@ -32,18 +32,19 @@ import {
   bringRunBack, setRunAside, type ReviewQueueItem, type ReviewQueueKind,
 } from '../../api/reviewQueue';
 import { LoadingSpinner } from '../shared/LoadingSpinner';
-import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { buildReviewUrl, isFilteredReview } from '../../utils/appUrl';
 import { plural } from '../../utils/plural';
 import { useReviewAddress, type ReviewPatch } from '../../hooks/useReviewAddress';
 import type { ReviewAddress } from '../../utils/appUrl';
 import { nextSelection, skipTarget, type QueueRow, type RowKind } from './queueRows';
 import { useReviewQueue } from './useReviewQueue';
+import { useAnswerStage } from './useAnswerStage';
 import { queryKeys } from '../../api/queryKeys';
 import { ReviewQueueList } from './ReviewQueueList';
 import { ReviewToolbar } from './feed/ReviewToolbar';
 import { dayOf } from './feed/rowDate';
-import { ReviewBench } from './ReviewBench';
+import { BenchHolder, ReviewBench } from './ReviewBench';
+import { SteppedAside } from './SteppedAside';
 import { AnsweredSection } from './AnsweredSection';
 import { RefusedPartsCard } from './RefusedPartsCard';
 import { KeptOutCard } from './RefusedCards';
@@ -146,7 +147,13 @@ export function ReviewPage() {
   const queryClient = useQueryClient();
   const { address, go } = useReviewAddress();
   const [notice, setNotice] = useState<string | null>(null);
-  const queue = useReviewQueue(address);
+  // The answers stepped aside (#2718): their rows leave the list and the counts at the press,
+  // and a refused one opens again, the way a click on it does.
+  const answers = useAnswerStage(useCallback((key: string) => go({ row: key }, { replace: true }), [go]));
+  const queue = useReviewQueue(address, answers.asideKeys);
+  // A read that landed after an answer was saved holds that answer: its line goes.
+  const { settle } = answers;
+  useEffect(() => { settle(queue.readMark); }, [settle, queue.readMark]);
   const { rows, total } = queue;
   // The queue's tab, listed or on a map (#2477): the same questions, read and selected alike.
   const questionsOpen = address.view !== 'crowded';
@@ -290,18 +297,9 @@ export function ReviewPage() {
   // "Not sure" on a card (#2673): nothing is written, and the next question opens.
   const skip = skipHandler(rows, selectedIndex, go);
 
-  // Refetch whether the call succeeded or not: a failure is often the server saying the
-  // item is already answered, which means this page is the stale one. `experienceId`
-  // invalidates the object's own cache, shared with Discover and `CurationDialog`.
-  //
-  // Invalidating an infinite query re-reads *every* page it has loaded, in sequence from
-  // the first cursor, so a curator who pressed Show more four times pays four reads for
-  // one answer. Accepted: the alternative is a list still offering the row just answered.
-  const refresh = (message?: string, experienceId?: number) => {
-    setNotice(message ?? null);
-    if (experienceId !== undefined) invalidateExperiences(queryClient, { experienceId });
-    return queryClient.invalidateQueries({ queryKey: queryKeys.curation.reviewQueueAll });
-  };
+  // What an answer did beyond itself, in the notice line. The answer re-reads the queue and
+  // the place's caches itself (`useReviewAnswer`), and says why it was refused on its card.
+  const said = (message?: string) => setNotice(message ?? null);
 
   /**
    * A run's batch put aside or brought back (ADR-0051 decision 4), then the queue re-read.
@@ -403,7 +401,7 @@ export function ReviewPage() {
         + 'these was a mis-click, this is where it comes back.',
       items: queue.keptOut,
       count: queue.keptOut.length,
-      card: item => <KeptOutCard key={`${item.id}:${item.membership_id ?? ''}`} item={item} onDone={refresh} />,
+      card: item => <KeptOutCard key={`${item.id}:${item.membership_id ?? ''}`} item={item} onDone={said} />,
     },
     {
       kind: 'answeredWithdrawals',
@@ -416,7 +414,7 @@ export function ReviewPage() {
       items: queue.answeredWithdrawals,
       count: queue.answeredWithdrawals.reduce(
         (n, item) => n + (item.answered_points_total ?? item.answered_points?.length ?? 0), 0),
-      card: item => <AnsweredWithdrawalCard key={item.id} item={item} onDone={refresh} />,
+      card: item => <AnsweredWithdrawalCard key={item.id} item={item} onDone={said} />,
     },
     {
       kind: 'refusedParts',
@@ -435,7 +433,7 @@ export function ReviewPage() {
         (n, item) => n
           + (item.refused_points_total ?? item.refused_points?.length ?? 0)
           + (item.refused_works_total ?? item.refused_works?.length ?? 0), 0),
-      card: item => <RefusedPartsCard key={item.id} item={item} onDone={refresh} />,
+      card: item => <RefusedPartsCard key={item.id} item={item} onDone={said} />,
     },
   ];
 
@@ -476,10 +474,8 @@ export function ReviewPage() {
           onSelectPlace={openCrowdPlace}
           stagings={crowdStagings}
           onStagings={setCrowdStagings}
-          onApplied={() => {
-            refresh();
-            invalidateExperiences(queryClient);
-          }}
+          // The answers re-read the queue and the places themselves (`useReviewAnswer`).
+          onApplied={() => said()}
         />
       )}
       <LeaveStagedDialog
@@ -516,6 +512,9 @@ export function ReviewPage() {
 
           {queue.isLoading && <LoadingSpinner padding={4} />}
 
+          {/* The last question answered steps aside here, where the bench was: its line stays
+              until the server has said yes and the queue is read again, or it comes back. */}
+          {!queue.isLoading && rows.length === 0 && <SteppedAside lines={answers.lines} />}
           {!queue.isLoading && rows.length === 0 && (
             <Alert severity="success">
               {isFilteredReview(address)
@@ -607,7 +606,11 @@ export function ReviewPage() {
                   )
                   // Keyed by the row: a card's unsaved answers are about its own object,
                   // and another row of the same question must not inherit them (#1397).
-                  : <ReviewBench key={onBench?.key} row={onBench} onDone={refresh} onSkip={skip} />}
+                  : (
+                    <BenchHolder rowKey={onBench?.key}>
+                      <ReviewBench key={onBench?.key} row={onBench} onDone={said} onSkip={skip} stage={answers.stage} aside={answers.lines} />
+                    </BenchHolder>
+                  )}
               </Box>
             </Stack>
           )}

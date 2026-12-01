@@ -60,7 +60,7 @@ describe('a merge in the history of the place that stayed', () => {
     expect(screen.getByText('The catalogue — one Wikidata item')).toBeTruthy();
 
     fireEvent.click(screen.getByRole('button', { name: /Undo this merge/ }));
-    await waitFor(() => expect(mockedUndo).toHaveBeenCalledWith(12, expect.anything()));
+    await waitFor(() => expect(mockedUndo).toHaveBeenCalledWith(12));
   });
 
   it('reads the place given back afresh, its card and where its address led', async () => {

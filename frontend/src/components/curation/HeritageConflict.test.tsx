@@ -86,7 +86,7 @@ describe('HeritageConflictCard', () => {
   it('shows the curator\'s answer beside UNESCO\'s, and answers with the fields', async () => {
     const onKeep = vi.fn();
     const onUse = vi.fn();
-    renderCard(<HeritageConflictCard item={SEVILLE} busy={false} onKeep={onKeep} onUse={onUse} />);
+    renderCard(<HeritageConflictCard item={SEVILLE} busy={false} refusal={null} onKeep={onKeep} onUse={onUse} />);
 
     expect(screen.getByRole('heading', { name: `Keep your criteria for ${NAME}?` })).toBeInTheDocument();
     expect(screen.getByRole('columnheader', { name: 'Your answer' })).toBeInTheDocument();
@@ -107,7 +107,7 @@ describe('HeritageConflictCard', () => {
     const bens = { ...SEVILLE, proposed: [{ ...criteria, claim: area.claim }, area] } as unknown as ReviewQueueItem;
     const onKeep = vi.fn();
     const onUse = vi.fn();
-    renderCard(<HeritageConflictCard item={bens} busy={false} onKeep={onKeep} onUse={onUse} />);
+    renderCard(<HeritageConflictCard item={bens} busy={false} refusal={null} onKeep={onKeep} onUse={onUse} />);
     await waitFor(() => expect(screen.getByRole('button', { name: 'Keep their criteria' })).toBeEnabled());
 
     fireEvent.click(screen.getByRole('button', { name: 'Keep their criteria' }));
@@ -127,7 +127,7 @@ describe('HeritageConflictCard', () => {
     expect(question).toBe(`Keep the corrected World Heritage facts for ${NAME}?`);
     expect(line).toBe('You and Ben corrected these facts. These values stay until you answer.');
 
-    renderCard(<HeritageConflictCard item={both} busy={false} onKeep={vi.fn()} onUse={vi.fn()} />);
+    renderCard(<HeritageConflictCard item={both} busy={false} refusal={null} onKeep={vi.fn()} onUse={vi.fn()} />);
     expect(screen.getByRole('columnheader', { name: 'Curators’ answers' })).toBeInTheDocument();
     expect(screen.getByText('Yours')).toBeInTheDocument();
     expect(screen.getByText('Ben’s')).toBeInTheDocument();
@@ -139,7 +139,7 @@ describe('HeritageConflictCard', () => {
   it('shows the area the record holds now, which Keep keeps, over the one the run saw', async () => {
     const area = { field: 'heritage.area', old: 13, new: 12, curatedConflict: true, claim: { by: 'Ana', at: '2026-11-04T10:00:00Z' } };
     fetchHeritage.mockResolvedValue({ heritage: { facts: { criteria: ['(i)'], area_ha: 14, stays: [], listings: [] } } });
-    renderCard(<HeritageConflictCard item={{ ...SEVILLE, proposed: [area] } as unknown as ReviewQueueItem} busy={false} onKeep={vi.fn()} onUse={vi.fn()} />);
+    renderCard(<HeritageConflictCard item={{ ...SEVILLE, proposed: [area] } as unknown as ReviewQueueItem} busy={false} refusal={null} onKeep={vi.fn()} onUse={vi.fn()} />);
 
     await waitFor(() => expect(screen.getByRole('button', { name: 'Keep my answer' })).toBeEnabled());
     const cells = within(screen.getByRole('row', { name: /^Area/ })).getAllByRole('cell');
@@ -156,7 +156,7 @@ describe('HeritageConflictCard', () => {
     client.setQueryData(queryKeys.curation.placeHeritage(1), RECORD);
     render(
       <QueryClientProvider client={client}>
-        <HeritageConflictCard item={SEVILLE} busy={false} onKeep={vi.fn()} onUse={vi.fn()} />
+        <HeritageConflictCard item={SEVILLE} busy={false} refusal={null} onKeep={vi.fn()} onUse={vi.fn()} />
       </QueryClientProvider>,
     );
 
@@ -173,7 +173,7 @@ describe('HeritageConflictCard', () => {
       client.setQueryData(queryKeys.curation.placeHeritage(1), RECORD);
       render(
         <QueryClientProvider client={client}>
-          <HeritageConflictCard item={SEVILLE} busy={false} onKeep={vi.fn()} onUse={vi.fn()} />
+          <HeritageConflictCard item={SEVILLE} busy={false} refusal={null} onKeep={vi.fn()} onUse={vi.fn()} />
         </QueryClientProvider>,
       );
       expect(await screen.findByText('Reading the place’s record…')).toBeInTheDocument();
@@ -185,7 +185,7 @@ describe('HeritageConflictCard', () => {
 
   it('keeps Keep waiting where the read finds no record of the place', async () => {
     fetchHeritage.mockResolvedValue({ heritage: null });
-    renderCard(<HeritageConflictCard item={SEVILLE} busy={false} onKeep={vi.fn()} onUse={vi.fn()} />);
+    renderCard(<HeritageConflictCard item={SEVILLE} busy={false} refusal={null} onKeep={vi.fn()} onUse={vi.fn()} />);
 
     expect(await screen.findByText(/could not be read, so Keep waits/)).toBeInTheDocument();
     expect(screen.getByText('Not read')).toBeInTheDocument();
@@ -199,7 +199,7 @@ describe('HeritageConflictCard', () => {
       .setState({ status: 'error', error: new Error('offline'), fetchStatus: 'idle', data: undefined });
     render(
       <QueryClientProvider client={client}>
-        <HeritageConflictCard item={SEVILLE} busy={false} onKeep={vi.fn()} onUse={vi.fn()} />
+        <HeritageConflictCard item={SEVILLE} busy={false} refusal={null} onKeep={vi.fn()} onUse={vi.fn()} />
       </QueryClientProvider>,
     );
 
