@@ -103,7 +103,7 @@ describe('taking a published place out of one kind', () => {
     expect((await keepOut(archaeology)).result).toEqual({ experienceId: CONCORD, membershipId: archaeology, admission: 'refused' });
 
     const row = (await pool.query<{ admission: string; pinned: boolean; admission_code: string }>(
-      "SELECT admission, curated_fields ? 'admission' AS pinned, admission_code FROM source_records WHERE id = $1",
+      "SELECT admission, ('admission' = ANY(curated_fields)) AS pinned, admission_code FROM source_records WHERE id = $1",
       [archaeology],
     )).rows[0];
     expect(row).toEqual({ admission: 'refused', pinned: true, admission_code: 'curator' });

@@ -27,6 +27,7 @@
 
 import type { PoolClient } from 'pg';
 import type { ApproximateReason } from '@tyr/shared/precision';
+import { claimedSql, withClaimSql, withoutClaimSql } from './claims.js';
 import type { LockedExperience } from './experienceWriter.js';
 import { inscribedAreaSql } from './inscription.js';
 import { reopenDropped } from './listingWriter.js';
@@ -104,8 +105,8 @@ export async function writePartFields(
                        || CASE WHEN jsonb_typeof(w.fields -> 'metadata.wikipediaUrl') = 'string'
                                THEN jsonb_build_object('wikipediaUrl', w.fields -> 'metadata.wikipediaUrl')
                                ELSE '{}'::jsonb END,
-            curated_fields = (SELECT COALESCE(jsonb_agg(DISTINCT claim), '[]'::jsonb)
-                                FROM (SELECT jsonb_array_elements_text(COALESCE(e.curated_fields, '[]'::jsonb)) AS claim
+            curated_fields = (SELECT COALESCE(array_agg(DISTINCT claim), '{}')
+                                FROM (SELECT unnest(e.curated_fields) AS claim
                                       UNION SELECT unnest(w.add_claims)) claims
                                WHERE claim <> ALL(w.drop_claims)),
             -- Stamped as every writer of the table stamps it (ADR-0069).
@@ -146,7 +147,7 @@ export async function writePartFields(
  */
 export function partFollowsSql(pointFilter: string): string {
   return `SELECT part.id AS part_id,
-                 CASE WHEN part.curated_fields ? 'name' THEN part.name
+                 CASE WHEN ${claimedSql('part', 'name')} THEN part.name
                       ELSE COALESCE(component_part_name_apart(
                                       component_part_name(pt.name, part.metadata->>'wikipediaUrl', pt.external_ref, whole.name),
                                       pt.id, whole.id),
@@ -262,7 +263,7 @@ export function siteLineSql(): string {
  */
 function siteLineMovesSql(record: string, ref: string): string {
   return `(whc_ref_bare(${record}.external_id) IS NOT DISTINCT FROM whc_ref_bare(${ref})
-           OR NOT ${record}.curated_fields ? 'wikidata_items')`;
+           OR NOT ${claimedSql(record, 'wikidata_items')})`;
 }
 
 /** The site `$1`'s own line no record of itself holds yet, or one its record would follow: the run's fast path asks it. */
@@ -329,9 +330,8 @@ export async function writePartItems(
      UPDATE ${MEMBERSHIPS} rec
         SET wikidata_items = CASE WHEN w.item IS NULL THEN NULL ELSE ARRAY[w.item] END,
             curated_fields = CASE w.claim
-                               WHEN 'add' THEN CASE WHEN rec.curated_fields ? 'wikidata_items' THEN rec.curated_fields
-                                                    ELSE rec.curated_fields || '["wikidata_items"]'::jsonb END
-                               WHEN 'drop' THEN rec.curated_fields - 'wikidata_items'
+                               WHEN 'add' THEN ${withClaimSql('rec', 'wikidata_items')}
+                               WHEN 'drop' THEN ${withoutClaimSql('rec', 'wikidata_items')}
                                ELSE rec.curated_fields END,
             updated_at = NOW()
        FROM w JOIN experience_locations el ON el.id = w.point_id

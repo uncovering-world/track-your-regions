@@ -246,7 +246,7 @@ describe('publishing a held proposal', () => {
     // The pointer decides which run's proposal is applied, not "the newest".
     // Named by the proposal read rather than by the table, since the answers
     // already standing against that proposal are read off the same table (#722).
-    expect(only(queries, 'SELECT changed_fields').params).toEqual([5, 53]);
+    expect(only(queries, 'AS changed_fields, contents FROM').params).toEqual([5, 53]);
   });
 
   it('takes the lock in a statement of its own and reads the membership in the next', async () => {
@@ -278,7 +278,7 @@ describe('publishing a held proposal', () => {
       row: { curation_state: 'auto', pending_change_sync_log_id: 53, metadata: { a: 1 } },
       proposal: [
         { field: 'name', new: 'N', held: true },
-        { field: 'nameLocal', new: { en: 'N' }, held: true },
+        { field: 'nameLocal.en', new: 'N', held: true },
         { field: 'subtitle', new: 'D', held: true },
         { field: 'description', new: 'S', held: true },
         { field: 'type', new: 'C', held: true },
@@ -287,7 +287,7 @@ describe('publishing a held proposal', () => {
         { field: 'countryCodes', new: ['FR'], held: true },
         { field: 'countryNames', new: ['France'], held: true },
         { field: 'imageUrl', new: 'http://commons.wikimedia.org/wiki/Special:FilePath/Proposed.jpg', held: true },
-        { field: 'metadata', old: { a: 1 }, new: { a: 2 }, held: true },
+        { field: 'metadata.a', old: 1, new: 2, held: true },
       ],
     });
 
@@ -312,7 +312,7 @@ describe('publishing a held proposal', () => {
     expect(update.sql).not.toContain(' type = ');
     expect(only(queries, 'UPDATE source_records SET type = $3').sql).toContain('WHERE id = $2 AND experience_id = $1');
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
-      appliedFields: expect.arrayContaining(['nameLocal', 'tags', 'location', 'countryCodes', 'countryNames', 'metadata']),
+      appliedFields: expect.arrayContaining(['nameLocal.en', 'tags', 'location', 'countryCodes', 'countryNames', 'metadata.a']),
     }));
   });
 

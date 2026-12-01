@@ -10,6 +10,7 @@ import { bodyRowIdSchema, rowIdSchema } from './rowId.js';
 import { VIEW_FIELDS } from '../db/sourceViews.js';
 import { parseBbox } from '../db/bboxEnvelopes.js';
 import { CHECK_VALUES, COLUMN_WIDTHS } from '../db/schema.generated.js';
+import { CONTENT_KINDS } from '../services/sync/types.js';
 import { foldLabel, tidyLabel } from '@tyr/shared/labels';
 import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
 import { CURATION_LOG_ACTIONS, GONE_REASON_CODES, REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
@@ -947,16 +948,16 @@ export const declineSourceBodySchema = z.object({
  * request does the same: the kind it was filed under, and the reference and name
  * the record carries. Both halves are nullable there — most UNESCO components
  * carry a reference and no name of their own, and one point carries neither — so
- * both are nullable here, and the server matches on the pair because neither is
- * an identity alone.
+ * both are nullable here, and the server resolves the pair to the part's record
+ * or work, because neither is an identity alone.
  *
  * Shared by the two endpoints that answer a held row, so a card cannot name a
  * part one way to publish it and another way to refuse it.
  */
 const heldPartSelectionSchema = z.object({
-  kind: z.enum(CHECK_VALUES.experience_held_decisions.part_kind),
-  ref: z.string().max(COLUMN_WIDTHS.experience_held_decisions.part_ref).nullable().optional(),
-  name: z.string().max(COLUMN_WIDTHS.experience_held_decisions.part_name).nullable().optional(),
+  kind: z.enum(CONTENT_KINDS),
+  ref: z.string().max(COLUMN_WIDTHS.experience_locations.external_ref).nullable().optional(),
+  name: z.string().max(COLUMN_WIDTHS.experiences.name).nullable().optional(),
   fields: z.array(z.string().min(1).max(100)).min(1).max(50),
 });
 

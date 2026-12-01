@@ -113,7 +113,7 @@ describe('the curator\'s pins', () => {
   it('read the membership\'s curated_fields, which is never null', () => {
     // No COALESCE, unlike the place's pins: the column is NOT NULL DEFAULT '[]',
     // so `?` answers false rather than NULL on a row nobody has curated.
-    expect(admissionPinnedSql('m')).toBe("m.curated_fields ? 'admission'");
+    expect(admissionPinnedSql('m')).toBe("('admission' = ANY(m.curated_fields))");
     expect(admissionPinnedSql()).not.toContain('COALESCE');
   });
 });

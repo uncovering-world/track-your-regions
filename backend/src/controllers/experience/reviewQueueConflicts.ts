@@ -11,6 +11,7 @@
  */
 
 import { pool } from '../../db/index.js';
+import { changeFieldEntriesSql, firstAskedSql } from '../../db/changeFields.js';
 import { claimsFacingSql, rowKindJoinSql } from '../../db/membership.js';
 import { CURATOR_SCOPED_REGIONS_CTE } from '../../middleware/auth.js';
 import type { QueryResult } from 'pg';
@@ -72,8 +73,9 @@ export async function queryConflicts(
              -- reading it off the log is the only place it exists.
              l.completed_at AS run_completed_at,
              -- And when the question was first asked (ADR-0174).
-             ch.conflict_first_sync_log_id AS first_asked_run_id,
-             (SELECT fl.completed_at FROM experience_sync_logs fl WHERE fl.id = ch.conflict_first_sync_log_id) AS first_asked_at,
+             ${firstAskedSql('ch', 'curatedConflict')} AS first_asked_run_id,
+             (SELECT fl.completed_at FROM experience_sync_logs fl
+               WHERE fl.id = ${firstAskedSql('ch', 'curatedConflict')}) AS first_asked_at,
              (SELECT jsonb_agg(f || jsonb_build_object(
                        -- Who claimed this field and when, so the button stops
                        -- saying "my edit" about another curator's work. The
@@ -141,9 +143,9 @@ export async function queryConflicts(
                             AND log.action IN ('accepted_source', 'declined_source')
                             AND d->>'field' = f->>'field'
                             AND ${logScopeFilter}), '[]'::jsonb)))
-               FROM jsonb_array_elements(ch.changed_fields) f
-               WHERE (f->>'curatedConflict')::boolean
-                 AND ${claimsFacingSql('e', 'l.source_id')} ? ${claimKeyFor(`f->>'field'`)}
+               FROM ${changeFieldEntriesSql('ch')} cfe
+               WHERE cfe.curated_conflict
+                 AND ${claimKeyFor(`f->>'field'`)} = ANY(${claimsFacingSql('e', 'l.source_id')})
                  -- ...and the curator has not already answered *this* proposal. By
                  -- value, not by field: a refusal says "not that text", and a source
                  -- that comes back with different text is asking a new question, which
@@ -153,7 +155,7 @@ export async function queryConflicts(
                  --
                  -- COALESCE because a proposal can carry no value at all: a source that
                  -- stops publishing a claimed metadata key proposes undefined, which
-                 -- JSON.stringify drops from the row, and the entry is still an ordinary
+                 -- the record leaves as SQL NULL, and the entry is still an ordinary
                  -- conflict. The refusal stores a jsonb null for it, so comparing against
                  -- SQL NULL would answer NULL, never true — that class of card
                  -- would come back after a refusal that reported success, which is the

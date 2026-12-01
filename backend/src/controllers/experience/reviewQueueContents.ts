@@ -32,12 +32,14 @@ import {
 import { contentsWaitingSql, linkMembershipSql, pointAskedUnreadSql, pointMembershipSql, unreadLinkSql } from './waitingCounts.js';
 import { objectContextSelectSql, QUEUE_PAGE_SIZE } from './reviewQueueContext.js';
 import { recordedLocationSql, recordedTreasureSql } from './partRecord.js';
+import { CHANGE_FIELDS } from '../../db/changeFields.js';
 import { heldFieldAnsweredSql, heldPartAnsweredSql } from './heldDecisions.js';
 import { pointMovedToSql } from './movedPoint.js';
 import { readerRegionsJsonSql } from './readerRegions.js';
 import { withdrawnContainerOpenSql, withdrawnPointOpenSql, withdrawnSinceSql } from './reviewQueuePredicates.js';
 import { answeringPlaceSql, pointOfComponentSql, pointsShownSql } from '../../db/placePoints.js';
 import { someoneVisitedPointSql } from '../../db/visits.js';
+import { claimedSql } from '../../db/claims.js';
 
 /**
  * The held fields of an object's parts, as the held card carries them.
@@ -95,7 +97,7 @@ export function heldPartsSelectSql(changes = 'ch', experience = 'e'): string {
                         'item', c -> 'item',
                         'fields', (SELECT jsonb_agg(f) FROM jsonb_array_elements(c -> 'fields') AS f
                                     WHERE (f->>'held')::boolean
-                                      AND NOT ${heldPartAnsweredSql(`${experience}.id`, 'k.kind')}),
+                                      AND NOT ${heldPartAnsweredSql(`${experience}.id`, 'k.kind', `${changes}.sync_log_id`)}),
                         'locationId', loc.id, 'latitude', loc.latitude, 'longitude', loc.longitude,
                         'ordinal', loc.ordinal, 'curatedFields', loc.curated_fields,
                         'treasureId', work.id, 'artists', work.artists,
@@ -134,7 +136,7 @@ export function heldPartsSelectSql(changes = 'ch', experience = 'e'): string {
                  LEFT JOIN LATERAL (${treasure}) AS work ON k.kind = 'treasures'
                 WHERE EXISTS (SELECT 1 FROM jsonb_array_elements(c -> 'fields') AS f
                                WHERE (f->>'held')::boolean
-                                 AND NOT ${heldPartAnsweredSql(`${experience}.id`, 'k.kind')})
+                                 AND NOT ${heldPartAnsweredSql(`${experience}.id`, 'k.kind', `${changes}.sync_log_id`)})
              ) AS parts) AS proposed_parts`;
 }
 
@@ -271,14 +273,14 @@ export async function queryContents(
         -- -- and nothing where a curator has since claimed the coordinate: the
         -- publish then skips the field, and with it the point.
         FROM (SELECT (
-          SELECT ST_SetSRID(ST_MakePoint((f->'new'->>'lon')::float8, (f->'new'->>'lat')::float8), 4326)
-            FROM (SELECT changed_fields FROM experience_sync_changes
+          SELECT ST_SetSRID(ST_MakePoint((cf.new->>'lon')::float8, (cf.new->>'lat')::float8), 4326)
+            FROM (SELECT id FROM experience_sync_changes
                    WHERE sync_log_id = m.pending_change_sync_log_id AND experience_id = e.id
-                   ORDER BY id DESC LIMIT 1) AS held,
-                 jsonb_array_elements(held.changed_fields) AS f
-           WHERE f->>'field' = 'location' AND (f->>'held')::boolean
+                   ORDER BY id DESC LIMIT 1) AS held
+            JOIN ${CHANGE_FIELDS} cf ON cf.change_id = held.id
+           WHERE cf.field = 'location' AND cf.held
              AND NOT ${heldFieldAnsweredSql('e.id', 'm.pending_change_sync_log_id')}
-             AND NOT COALESCE(e.curated_fields ? 'location', false)
+             AND NOT ${claimedSql('e', 'location')}
            LIMIT 1) AS at) AS proposed
     ) pair
     CROSS JOIN LATERAL (
@@ -370,7 +372,7 @@ export async function queryContents(
         -- says the work is here, the work says it is a work, and either being unread
         -- is a question. A work turned down globally leaves every venue at once,
         -- which is why the two are separate columns (ADR-0025).
-        SELECT t.id, t.name, t.artists, t.curated_fields ? 'artists' AS artists_curated,
+        SELECT t.id, t.name, t.artists, ${claimedSql('t', 'artists')} AS artists_curated,
                t.year, t.image_url, t.is_iconic, t.sitelinks_count, t.external_id,
                t.treasure_type, t.curated_fields,
                t.metadata->'imageCredit' AS image_credit,

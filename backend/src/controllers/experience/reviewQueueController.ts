@@ -46,6 +46,7 @@ import {
   arrivalOpenSql, heldOpenSql, membershipMissingOpenSql, missingOpenSql, offeredElsewhereSql, refusedOpenSql,
 } from './reviewQueuePredicates.js';
 import { heldFieldAnsweredSql } from './heldDecisions.js';
+import { changeFieldsSql, firstAskedSql } from '../../db/changeFields.js';
 import { withDangerFields } from './experienceDanger.js';
 import { attachCrowding } from './reviewQueueCrowding.js';
 import { keptListingSiteSql, withListingEndOffers } from './reviewQueueListingEnds.js';
@@ -565,7 +566,7 @@ export async function getReviewQueue(
   // `/publish`.
   //
   // Two halves to one card since ADR-0037: the object's own held fields
-  // (`proposed`, off `changed_fields`) and the held fields of its parts
+  // (`proposed`, off the change's field rows) and the held fields of its parts
   // (`proposed_parts`, off the contents record — a place renamed, a work
   // re-attributed — resolved to the stored rows so the card can open them;
   // `heldPartsSelectSql` says how). A row is a card where either half holds
@@ -574,7 +575,7 @@ export async function getReviewQueue(
   //
   // Both halves are scalar subqueries rather than a lateral join with a `GROUP
   // BY`, and the shape decides where the empty case is decided. A lateral over
-  // `changed_fields` filtered on the flag drops a row with nothing held before
+  // the field rows filtered on the flag drops a row with nothing held before
   // any aggregate runs; a scalar
   // `jsonb_agg` over an empty set answers NULL instead, on a row the `WHERE`
   // has already admitted for its *other* half. So NULL here is ordinary — the
@@ -590,11 +591,9 @@ export async function getReviewQueue(
              ch.sync_log_id, 'held' AS kind,
              -- The run proposing now, and the one that first asked (ADR-0174).
              (SELECT l.completed_at FROM experience_sync_logs l WHERE l.id = ch.sync_log_id) AS run_completed_at,
-             ch.held_first_sync_log_id AS first_asked_run_id,
-             (SELECT fl.completed_at FROM experience_sync_logs fl WHERE fl.id = ch.held_first_sync_log_id) AS first_asked_at,
-             (SELECT jsonb_agg(f) FROM jsonb_array_elements(ch.changed_fields) AS f
-               WHERE (f->>'held')::boolean
-                 AND NOT ${heldFieldAnsweredSql('e.id', 'ch.sync_log_id')}) AS proposed,
+             ${firstAskedSql('ch', 'held')} AS first_asked_run_id,
+             (SELECT fl.completed_at FROM experience_sync_logs fl WHERE fl.id = ${firstAskedSql('ch', 'held')}) AS first_asked_at,
+             ${changeFieldsSql('ch', `cf.held AND NOT ${heldFieldAnsweredSql('e.id', 'ch.sync_log_id')}`)} AS proposed,
              ${heldPartsSelectSql('ch', 'e')}
       FROM experiences e
       -- The pointer is the membership's (#822): the proposal was held for the

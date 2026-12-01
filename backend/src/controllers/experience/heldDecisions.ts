@@ -34,20 +34,18 @@
  * one click from being written. That is a different question, not a second
  * spelling of this one — see those functions.
  *
- * The part is identified the way partRecord.ts identifies it, which is the way
- * the record names it (ADR-0026 decision 4): the reference narrows, the name
- * decides. Nine (experience_id, external_ref) pairs on this database are
- * duplicated — a component crossing a border, listed once per country under one
- * number — and one point carries no reference at all, so neither half alone is an
- * identity. IS NOT DISTINCT FROM on both is what lets the referenceless point be
- * matched and what keeps NULL from swallowing the comparison.
- *
- * A serial site's part is answered by its record in the site (ADR-0213
- * decision 4): the answer stores the record the entry's reference resolves to
- * (`itemRecordSql`), and an entry is matched by its record where both sides
- * have one, so a line the list renumbers or renames keeps its answer. The changeset still
- * names the part, never by id (ADR-0026 decision 4); every other part, a
- * museum's work, a cast, is matched by its name as before.
+ * Each answer is keyed by what its field is of (ADR-0225 decision 3): the
+ * place's own field by neither, a serial site's part by its record in the site
+ * (ADR-0213 decision 4), which the entry's reference and name resolve to
+ * (`itemRecordSql`), so a line the list renumbers or renames keeps its answer,
+ * a museum's work by the work, which the entry's reference names, and any
+ * other place's point by the point. An answer about the place's or a work's
+ * fact is about the value, whichever kind's run proposed it (#1599): a no to
+ * the Apollo's year AD 120 is a no to Archaeology's AD 120 as well. The type
+ * within a kind is the membership's (ADR-0125), so its answer is the proposing
+ * source's (`source_id`) and answers no other kind's run. An entry that resolves
+ * to nothing any longer, a line the list has since left, asks nothing: there is
+ * nothing left for an answer to be about.
  */
 
 import type { PoolClient } from 'pg';
@@ -55,8 +53,10 @@ import type { LockedExperience } from '../../db/experienceWriter.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 import type { ContentKind } from '../../services/sync/types.js';
 import { tidyLabel } from '@tyr/shared/labels';
-import { sameTypographySql, tidyLabelSql } from '../../services/sync/labelFold.js';
+import { tidyLabelSql } from '../../services/sync/labelFold.js';
 import { MEMBERSHIPS, partRecordSql } from '../../db/membership.js';
+import { CHANGE_FIELDS } from '../../db/changeFields.js';
+import { recordedLocationSql } from './partRecord.js';
 
 /** The two answers a curator can give one held row — the column's own CHECK list. */
 export type HeldAnswer = CheckValue<'experience_held_decisions', 'answer'>;
@@ -65,9 +65,8 @@ export type HeldAnswer = CheckValue<'experience_held_decisions', 'answer'>;
  * A held row, as both endpoints and the record name it: the object's own field
  * (kind null) or a field of one part.
  *
- * Never an id. The record names a part and never identifies it, and an answer has
- * to outlive the row it is about — the whole point of storing what was answered
- * rather than that something was.
+ * As the changeset names it: the record names a part and never identifies it.
+ * The answer is stored under the record or the work the name resolves to.
  */
 export interface HeldRowRef {
   kind: ContentKind | null;
@@ -88,42 +87,52 @@ export function heldRowKey(row: HeldRowRef): string {
 }
 
 /**
- * The object's fields whose answer is a kind's rather than the place's: the
- * type within the kind is the membership's (ADR-0084, `publishTypeOnMembership`),
- * so an answer to one kind's type proposal answers that kind alone (ADR-0125,
- * #1720). Every other field is a fact of the place, answered once for every
- * kind's run that proposes the same value.
+ * The object's fields that are a kind's rather than the place's: the type
+ * within the kind is the membership's (ADR-0084, `publishTypeOnMembership`), so
+ * a curator's edit settles only the proposal of the kind it was made in
+ * (`heldSettledByEdit.ts`, ADR-0125).
  */
 export const KIND_FIELDS: ReadonlySet<string> = new Set(['type']);
 
 /**
- * An answer recorded for a source answers only that source's runs; one with no
- * source, which is every answer but a type's and a type answer recorded before
- * ADR-0125, answers every run of the place.
+ * The answer stands for the run whose proposal is read: an answer about a fact
+ * of the place or a work stands for every source's run, and one about a kind's
+ * type for its own source's alone (`source_id`, set only on those).
  *
- * @param syncLog SQL expression for the sync log of the run whose proposal is read
+ * @param syncLog SQL expression for the sync log of that run
  */
 function answersThisRunSql(syncLog: string): string {
-  return `(d.source_id IS NULL
-           OR d.source_id = (SELECT l.source_id FROM experience_sync_logs l WHERE l.id = ${syncLog}))`;
+  return `(d.source_id IS NULL OR d.source_id = (SELECT l.source_id FROM experience_sync_logs l WHERE l.id = ${syncLog}))`;
 }
 
 /**
- * Whether the curator has answered what this changed_fields entry proposes for
- * the object's own field.
+ * The answer `d` is about the place's own field the field row `cf` proposes,
+ * and the value it proposes.
  *
  * COALESCE for the reason the conflict query has it: a proposal can carry no
  * value at all — a source that stops publishing a key proposes undefined, which
- * JSON.stringify drops from the record — and the answer stores a jsonb null for
- * it. Comparing against SQL NULL would answer NULL rather than true, so that
- * class of card would come back after an answer that reported success.
+ * the record leaves as SQL NULL — and the answer stores a jsonb null for it.
+ * Comparing against SQL NULL would answer NULL rather than true, so that class
+ * of card would come back after an answer that reported success.
+ */
+function objectAnswerSql(experience: string, syncLog: string, cf: string): string {
+  return `d.experience_id = ${experience}
+         AND d.record_id IS NULL AND d.treasure_id IS NULL AND d.location_id IS NULL
+         AND d.field = ${cf}.field
+         AND d.value = COALESCE(${cf}.new, 'null'::jsonb)
+         AND ${answersThisRunSql(syncLog)}`;
+}
+
+/**
+ * Whether the curator has answered what this field row proposes for the
+ * object's own field.
  *
  * @param experience SQL expression for the experience id (e.id, ch.experience_id)
  * @param syncLog SQL expression for the sync log of the run whose proposal it is
- * @param entry SQL alias of the jsonb changed_fields element
+ * @param cf SQL alias of the `experience_sync_change_fields` row
  */
-export function heldFieldAnsweredSql(experience: string, syncLog: string, entry = 'f'): string {
-  return heldFieldMatchSql(experience, syncLog, entry);
+export function heldFieldAnsweredSql(experience: string, syncLog: string, cf = 'cf'): string {
+  return `EXISTS (SELECT 1 FROM experience_held_decisions d WHERE ${objectAnswerSql(experience, syncLog, cf)})`;
 }
 
 /**
@@ -138,72 +147,10 @@ export function heldFieldAnsweredSql(experience: string, syncLog: string, entry 
  * credit may still be waiting on a curator, and reading it as settled would
  * send an admin to go and find a photographer the queue is one click from
  * naming. A refusal is the only answer after which nothing will come.
- *
- * The verdict is interpolated from the two-literal `HeldAnswer` union rather
- * than from a string, the way `curatorUnrestrictedScopeExists()` takes its own.
  */
-export function heldFieldRefusedSql(experience: string, syncLog: string, entry = 'f'): string {
-  return heldFieldMatchSql(experience, syncLog, entry, 'refused');
-}
-
-function heldFieldMatchSql(experience: string, syncLog: string, entry: string, verdict?: HeldAnswer): string {
-  const verdictClause = verdict === undefined ? '' : `AND d.answer = '${verdict}'`;
-  return `EXISTS (
-      SELECT 1 FROM experience_held_decisions d
-       WHERE d.experience_id = ${experience}
-         AND d.part_kind IS NULL
-         AND d.field = ${entry}->>'field'
-         AND d.value = COALESCE(${entry}->'new', 'null'::jsonb)
-         AND ${answersThisRunSql(syncLog)}
-         ${verdictClause})`;
-}
-
-/**
- * The same question for a field of one of the object's parts.
- *
- * @param experience SQL expression for the experience id
- * @param kind SQL expression for the contents kind the part was filed under
- * @param item SQL alias of the jsonb contents entry (it carries item.ref, item.name)
- * @param entry SQL alias of the jsonb field element inside it
- */
-export function heldPartAnsweredSql(
-  experience: string, kind: string, item = 'c', entry = 'f',
-): string {
-  return heldPartMatchSql(experience, kind, item, entry);
-}
-
-/** A part's row narrowed to a refusal, for the reason `heldFieldRefusedSql` gives. */
-export function heldPartRefusedSql(
-  experience: string, kind: string, item = 'c', entry = 'f',
-): string {
-  return heldPartMatchSql(experience, kind, item, entry, 'refused');
-}
-
-/**
- * The part's name, on both sides, by the store rule (`tidyLabelSql`, #835).
- *
- * A decision is keyed by the record's name as the run saw it, and a run before
- * the writers tidied saw *marmalo  IV* with two spaces where the next run —
- * reading the row migration 047 tidied — records one. Compared raw, a refused
- * move of such a point would come back on the card after one run, publishable
- * by the next "publish all": the contract above broken across exactly one run.
- * A name the run since rewrote in typography alone, its first capital included
- * (`sameTypographySql`, ADR-0160), still names the part the answer was given
- * to: an answer to *mas de Torres* stands against a record naming *Mas de
- * Torres*. The same rule `recordedLocationSql` identifies the part by.
- */
-function heldPartMatchSql(
-  experience: string, kind: string, item: string, entry: string, verdict?: HeldAnswer,
-): string {
-  const verdictClause = verdict === undefined ? '' : `AND d.answer = '${verdict}'`;
-  return `EXISTS (
-      SELECT 1 FROM experience_held_decisions d
-       WHERE d.experience_id = ${experience}
-         AND d.part_kind = ${kind}
-         AND ${partAnsweredSql(experience, kind, item)}
-         AND d.field = ${entry}->>'field'
-         AND d.value = COALESCE(${entry}->'new', 'null'::jsonb)
-         ${verdictClause})`;
+export function heldFieldRefusedSql(experience: string, syncLog: string, cf = 'cf'): string {
+  return `EXISTS (SELECT 1 FROM experience_held_decisions d
+                   WHERE ${objectAnswerSql(experience, syncLog, cf)} AND d.answer = 'refused')`;
 }
 
 /**
@@ -228,26 +175,79 @@ export function itemRecordSql(experience: string, kind: string, ref: string, nam
        LIMIT 1) END)`;
 }
 
+/** The work a held row of a museum's works names, by the item its reference is: NULL for any other kind. */
+function itemWorkSql(kind: string, ref: string): string {
+  return `(CASE WHEN ${kind} = 'treasures' THEN (SELECT iw.id FROM treasures iw WHERE iw.external_id = ${ref}) END)`;
+}
+
 /**
- * Whether the answer `d` is about the part the contents entry `item` names:
- * by its record where the answer and the entry both resolve to one, by its
- * reference and name otherwise (`partNamedSql`).
+ * The point a held row of any other place's points names, where no record of
+ * the site gives it: the point the card opens and publishing writes
+ * (`recordedLocationSql`), by its reference and its name, and only where that
+ * rule can tell it from a sibling. Maman's casts share the reference Q180887,
+ * so the name the run saw is what says which cast.
  */
-function partAnsweredSql(experience: string, kind: string, item: string): string {
-  const record = itemRecordSql(experience, kind, `(${item}->'item'->>'ref')`, `(${item}->'item'->>'name')`);
-  return `(CASE WHEN d.record_id IS NOT NULL AND ${record} IS NOT NULL THEN d.record_id = ${record}
-               ELSE d.part_ref IS NOT DISTINCT FROM (${item}->'item'->>'ref') AND ${partNamedSql(item)} END)`;
-}
-
-/** Whether a decision's part name names the record's item, by the rule above. */
-function partNamedSql(item: string): string {
-  const named = `(${item}->'item'->>'name')`;
-  return `(${tidyLabelSql('d.part_name')} IS NOT DISTINCT FROM ${tidyLabelSql(named)}
-           OR ${sameTypographySql('d.part_name', named)})`;
+function itemLocationSql(experience: string, kind: string, ref: string, name: string, record: string): string {
+  return `(CASE WHEN ${kind} = 'locations' AND ${record} IS NULL THEN (
+      SELECT pt.id FROM (${recordedLocationSql({ experienceId: experience, ref, name })}) AS pt WHERE pt.identified) END)`;
 }
 
 /**
- * Which answer stands against this changed_fields entry.
+ * What a part's answer is keyed by: its record for a serial site's part, the
+ * work for a museum's, the point for any other place's point.
+ */
+function partKeySql(experience: string, kind: string, item: string): { record: string; work: string; location: string } {
+  const ref = `(${item}->'item'->>'ref')`;
+  const name = `(${item}->'item'->>'name')`;
+  const record = itemRecordSql(experience, kind, ref, name);
+  return { record, work: itemWorkSql(kind, ref), location: itemLocationSql(experience, kind, ref, name, record) };
+}
+
+/** The answer `d` is about the part the contents entry `item` names, and the value its field `entry` proposes. */
+function partAnswerSql(experience: string, kind: string, item: string, entry: string, syncLog: string): string {
+  const key = partKeySql(experience, kind, item);
+  return `d.experience_id = ${experience}
+         AND (d.record_id = ${key.record} OR d.treasure_id = ${key.work} OR d.location_id = ${key.location})
+         AND d.field = ${entry}->>'field'
+         AND d.value = COALESCE(${entry}->'new', 'null'::jsonb)
+         AND ${answersThisRunSql(syncLog)}`;
+}
+
+/**
+ * The part the entry names resolves to nothing an answer could be about: no
+ * record of the site's for a point, no work for a museum's work. Such an entry
+ * is not asked, and Catalogue Checks lists it (`held-part-with-nothing-to-answer`)
+ * rather than letting the proposal drop out of sight.
+ */
+export function partGoneSql(experience: string, kind: string, item: string): string {
+  const key = partKeySql(experience, kind, item);
+  return `(${key.record} IS NULL AND ${key.work} IS NULL AND ${key.location} IS NULL)`;
+}
+
+/**
+ * The same question for a field of one of the object's parts. A part the
+ * entry no longer resolves to is not asked about.
+ *
+ * @param experience SQL expression for the experience id
+ * @param kind SQL expression for the contents kind the part was filed under
+ * @param syncLog SQL expression for the sync log of the run whose proposal it is
+ * @param item SQL alias of the jsonb contents entry (it carries item.ref, item.name)
+ * @param entry SQL alias of the jsonb field element inside it
+ */
+export function heldPartAnsweredSql(experience: string, kind: string, syncLog: string, item = 'c', entry = 'f'): string {
+  return `(${partGoneSql(experience, kind, item)} OR EXISTS (
+      SELECT 1 FROM experience_held_decisions d WHERE ${partAnswerSql(experience, kind, item, entry, syncLog)}))`;
+}
+
+/** A part's row narrowed to a refusal, for the reason `heldFieldRefusedSql` gives. */
+export function heldPartRefusedSql(experience: string, kind: string, syncLog: string, item = 'c', entry = 'f'): string {
+  return `(${partGoneSql(experience, kind, item)} OR EXISTS (
+      SELECT 1 FROM experience_held_decisions d
+       WHERE ${partAnswerSql(experience, kind, item, entry, syncLog)} AND d.answer = 'refused'))`;
+}
+
+/**
+ * Which answer stands against this field row, or against this field of a part.
  *
  * The verdict and not merely the fact of one, because the two are different
  * instructions to a writer: publishing a row means the column already holds the
@@ -255,32 +255,8 @@ function partNamedSql(item: string): string {
  * credit rule reads this to tell those apart on a card answered one row at a
  * time (#722).
  */
-function answerOfSql(experience: string, syncLog: string, entry = 'f'): string {
-  // The kind's own answer ahead of one recorded for the place before ADR-0125.
-  return `(SELECT d.answer FROM experience_held_decisions d
-            WHERE d.experience_id = ${experience}
-              AND d.part_kind IS NULL
-              AND d.field = ${entry}->>'field'
-              AND d.value = COALESCE(${entry}->'new', 'null'::jsonb)
-              AND ${answersThisRunSql(syncLog)}
-            ORDER BY d.source_id NULLS LAST LIMIT 1)`;
-}
-
-/**
- * The same, for a field of a part: the latest answer, since a part's name
- * rewritten in typography alone can match two answers, given before and after
- * the rewrite (`partNamedSql`), and the later one is the one that holds.
- */
-function answerOfPartSql(
-  experience: string, kind: string, item = 'c', entry = 'f',
-): string {
-  return `(SELECT d.answer FROM experience_held_decisions d
-            WHERE d.experience_id = ${experience}
-              AND d.part_kind = ${kind}
-              AND ${partAnsweredSql(experience, kind, item)}
-              AND d.field = ${entry}->>'field'
-              AND d.value = COALESCE(${entry}->'new', 'null'::jsonb)
-            ORDER BY d.decided_at DESC, d.id DESC LIMIT 1)`;
+function answerOfSql(where: string): string {
+  return `(SELECT d.answer FROM experience_held_decisions d WHERE ${where} LIMIT 1)`;
 }
 
 /**
@@ -293,22 +269,23 @@ function answerOfPartSql(
  * call left open.
  *
  * Both levels in one statement, and the object's arm carries a NULL kind so the
- * two sides of the UNION have one shape.
+ * two sides of the UNION have one shape. A part the entry no longer resolves to
+ * reads as refused: nothing is written to it, and nothing will come.
  */
 export async function answeredHeldRows(
   client: PoolClient, experienceId: number, syncLogId: number,
 ): Promise<Map<string, HeldAnswer>> {
   const result = await client.query(
-    `SELECT NULL::text AS kind, NULL::text AS ref, NULL::text AS name, f->>'field' AS field,
-            ${answerOfSql('ch.experience_id', 'ch.sync_log_id')} AS answer
+    `SELECT NULL::text AS kind, NULL::text AS ref, NULL::text AS name, cf.field,
+            ${answerOfSql(objectAnswerSql('ch.experience_id', 'ch.sync_log_id', 'cf'))} AS answer
        FROM experience_sync_changes ch
-       CROSS JOIN LATERAL jsonb_array_elements(ch.changed_fields) AS f
+       JOIN ${CHANGE_FIELDS} cf ON cf.change_id = ch.id AND cf.held
       WHERE ch.experience_id = $1 AND ch.sync_log_id = $2
-        AND (f->>'held')::boolean
         AND ${heldFieldAnsweredSql('ch.experience_id', 'ch.sync_log_id')}
       UNION ALL
      SELECT k.kind, c->'item'->>'ref', c->'item'->>'name', f->>'field',
-            ${answerOfPartSql('ch.experience_id', 'k.kind')}
+            COALESCE(${answerOfSql(partAnswerSql('ch.experience_id', 'k.kind', 'c', 'f', 'ch.sync_log_id'))},
+                     'refused') AS answer
        FROM experience_sync_changes ch
        CROSS JOIN (VALUES ('locations'), ('treasures')) AS k(kind)
        CROSS JOIN LATERAL jsonb_array_elements(
@@ -316,7 +293,7 @@ export async function answeredHeldRows(
        CROSS JOIN LATERAL jsonb_array_elements(c -> 'fields') AS f
       WHERE ch.experience_id = $1 AND ch.sync_log_id = $2
         AND (f->>'held')::boolean
-        AND ${heldPartAnsweredSql('ch.experience_id', 'k.kind')}`,
+        AND ${heldPartAnsweredSql('ch.experience_id', 'k.kind', 'ch.sync_log_id')}`,
     [experienceId, syncLogId],
   );
   return new Map(result.rows.map(row => [
@@ -330,25 +307,6 @@ export async function answeredHeldRows(
   ]));
 }
 
-/**
- * Record what a curator answered, replacing any standing answer about the same
- * row.
- *
- * One row per (experience, part, field) — and, for a kind's field, per source
- * (ADR-0125) — for the reason 022 gives: this is the
- * standing answer, not a history. Who answered what and when is the curation
- * log's, written in the same transaction by every caller.
- *
- * Replaced rather than kept because the newer answer is the one that holds: a
- * curator who refuses a value and later publishes the same one has changed their
- * mind, and two rows would leave the readers asking which.
- *
- * The value is the caller's to supply and the caller reads it off the locked
- * proposal — never off the request. A client naming what it answers could
- * disagree with what the source is actually proposing, and the readers compare by
- * equality, so an answer about a value nobody proposed would silence nothing
- * while looking like one.
- */
 /** Whether a field's value is a name: the object's, a language of its local names, its makers, a part's. */
 function namesAName(field: string): boolean {
   return field === 'name' || field === 'artists' || field === 'metadata.creators' || field.startsWith('nameLocal.');
@@ -366,6 +324,25 @@ export function tidyNameValue(field: string, value: unknown): unknown {
   return value;
 }
 
+/**
+ * Record what a curator answered, replacing any standing answer about the same
+ * row.
+ *
+ * One row per place, part (its record, work or point), field and, for a kind's
+ * type, proposing source: this is the standing answer, not a history. Who answered what and when is the curation
+ * log's, written in the same transaction by every caller.
+ *
+ * Replaced rather than kept because the newer answer is the one that holds: a
+ * curator who refuses a value and later publishes the same one has changed their
+ * mind, and two rows would leave the readers asking which.
+ *
+ * The value is the caller's to supply and the caller reads it off the locked
+ * proposal — never off the request. A client naming what it answers could
+ * disagree with what the source is actually proposing, and the readers compare by
+ * equality, so an answer about a value nobody proposed would silence nothing
+ * while looking like one. With no run's proposal (`syncLogId` null) nothing was
+ * written from one, and there is nothing to record.
+ */
 export async function recordHeldAnswers(
   client: PoolClient,
   experienceId: number,
@@ -374,41 +351,33 @@ export async function recordHeldAnswers(
   rows: ReadonlyArray<{ row: HeldRowRef; value: unknown }>,
   syncLogId: number | null,
 ): Promise<void> {
+  if (syncLogId === null) return;
   for (const { row, value } of rows) {
-    // The part's name and a name-carrying value as the catalogue stores a
-    // name (`tidyLabel`, #835): a record filed before the writers tidied names
-    // its part with the run of spaces the run saw, and an answer keyed by that
-    // would not meet the tidied record the next run files. Tidied at the
-    // write, the unique key above is a key on the tidied form; a name the run
-    // rewrote in typography alone can still meet two answers, of which
-    // `answerOfPartSql` reads the latest.
-    // A kind's field is answered for the source of the run that proposed it (ADR-0125).
-    const forTheKind = row.kind === null && KIND_FIELDS.has(row.field);
+    // A part is answered by its record or its work (ADR-0225 decision 3),
+    // resolved from the name the changeset gives it, tidied as the catalogue
+    // stores a name (`tidyLabel`, #835). One it no longer resolves to is asked
+    // about by no reader, so there is nothing to record.
     const name = row.name === null ? null : tidyLabel(row.name);
-    // A serial site's part is answered by its record (ADR-0213 decision 4),
-    // under its own key; the reference and name it was answered under ride
-    // along, the latest of them, for the readers that name the part.
-    const record = row.kind !== 'locations' ? null : (await client.query<{ id: number | null }>(
-      `SELECT ${itemRecordSql('$1::int', '$2::text', '$3::text', '$4::text')} AS id`,
+    const record = itemRecordSql('$1::int', '$2::text', '$3::text', '$4::text');
+    const key = row.kind === null ? null : (await client.query<{ record: number | null; work: number | null; location: number | null }>(
+      `SELECT ${record} AS record, ${itemWorkSql('$2::text', '$3::text')} AS work,
+              ${itemLocationSql('$1::int', '$2::text', '$3::text', '$4::text', record)} AS location`,
       [experienceId, row.kind, row.ref, name],
-    )).rows[0]?.id ?? null;
+    )).rows[0];
+    if (key !== null && (key === undefined || (key.record === null && key.work === null && key.location === null))) continue;
     await client.query(
       `INSERT INTO experience_held_decisions
-              (experience_id, part_kind, part_ref, part_name, field, answer, value, decided_by, source_id, record_id)
-       VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8,
-               CASE WHEN $9::boolean THEN (SELECT source_id FROM experience_sync_logs WHERE id = $10) END, $11)
-       ${record === null
-    ? `ON CONFLICT (experience_id, part_kind, part_ref, part_name, field, source_id) WHERE record_id IS NULL
-       DO UPDATE SET`
-    : `ON CONFLICT (experience_id, record_id, field, source_id) WHERE record_id IS NOT NULL
-       DO UPDATE SET part_ref = EXCLUDED.part_ref,
-                     part_name = EXCLUDED.part_name,`}
-                     answer = EXCLUDED.answer,
+              (experience_id, record_id, treasure_id, location_id, field, answer, value, decided_by, source_id)
+       VALUES ($1, $2, $3, $9, $4, $5, $6::jsonb, $7,
+               CASE WHEN $10::boolean THEN (SELECT source_id FROM experience_sync_logs WHERE id = $8) END)
+       ON CONFLICT ON CONSTRAINT experience_held_decisions_key
+       DO UPDATE SET answer = EXCLUDED.answer,
                      value = EXCLUDED.value,
                      decided_by = EXCLUDED.decided_by,
                      decided_at = NOW()`,
-      [experienceId, row.kind, row.ref, name, row.field, answer,
-        JSON.stringify(tidyNameValue(row.field, value ?? null)), userId, forTheKind, syncLogId, record],
+      [experienceId, key?.record ?? null, key?.work ?? null, row.field, answer,
+        JSON.stringify(tidyNameValue(row.field, value ?? null)), userId, syncLogId, key?.location ?? null,
+        row.kind === null && KIND_FIELDS.has(row.field)],
     );
   }
 }
@@ -449,10 +418,9 @@ export async function moveHeldDecisions(
         AND NOT EXISTS (
           SELECT 1 FROM experience_held_decisions s
            WHERE s.experience_id = $2 AND s.field = f.field AND s.source_id IS NOT DISTINCT FROM f.source_id
-             AND CASE WHEN m.record_id IS NOT NULL THEN s.record_id = m.record_id
-                      ELSE s.record_id IS NULL AND s.part_kind IS NOT DISTINCT FROM f.part_kind
-                           AND s.part_ref IS NOT DISTINCT FROM f.part_ref
-                           AND s.part_name IS NOT DISTINCT FROM f.part_name END)
+             AND s.record_id IS NOT DISTINCT FROM m.record_id
+             AND s.treasure_id IS NOT DISTINCT FROM f.treasure_id
+             AND s.location_id IS NOT DISTINCT FROM f.location_id)
       RETURNING f.id`,
     [from.id, to.id, only ?? null],
   );

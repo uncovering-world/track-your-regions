@@ -111,11 +111,7 @@ export function heldPartRows(
  * It holds at **both** levels now. A run records every metadata key on its own
  * (`changeSet.ts`), so the object's credit is `metadata.imageCredit` — a fact
  * with its own two buttons, exactly like a work's — and the pairing that kept a
- * work's photograph with its photographer keeps the object's too. Before that
- * the object's credit rode inside the `metadata` catch-all with no name of its
- * own, which is why the rule there had to be a rule about one key inside
- * `nextMetadata` and why refusing the catch-all and then publishing the picture
- * could put a photograph on the site under nobody's name.
+ * work's photograph with its photographer keeps the object's too.
  *
  * The pair is `pictureCreditPartner` (`@tyr/shared/pictures`), which the review
  * card lays its answers out by too: the two levels spell the picture

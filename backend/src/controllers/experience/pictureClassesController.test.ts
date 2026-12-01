@@ -65,7 +65,8 @@ describe("what a review card's pictures are (#2192)", () => {
     expect(params).toEqual([BANQIAO_DAM]);
     expect(sql).toContain('e.image_url');
     expect(sql).toContain('m.reported_image_url');
-    expect(sql).toContain("f->>'field' = 'imageUrl'");
+    expect(sql).toContain("cf.field = 'imageUrl'");
+    expect(sql).toContain('experience_sync_change_fields cf');
     expect(sql).toContain('pending_change_sync_log_id');
     expect(sql).not.toContain('el.image_url');
     expect(sql).toContain('t.image_url');

@@ -26,7 +26,7 @@
  * re-placed afterwards" — its own module because both stand on their own,
  * with no dependency on the transaction shell here (no lock, no refusal, no
  * audit row, no scope check). What a run *proposed* — which columns
- * publishing assigns from `changed_fields`, and the per-column shapes that
+ * publishing assigns from the run's field rows, and the per-column shapes that
  * makes awkward — lives in `publishHeldFields.ts`. Neither half depends on
  * this one; this file is the lock, the staleness check, the audit row, and
  * the two halves' call sites.
@@ -666,7 +666,7 @@ export async function publishUnderLock(
       // fires only in the case that needs it is a rule nobody exercises.
       await recordHeldAnswers(client, experienceId, userId, 'published',
         [...write.written, ...parts.written], pointer);
-      // The same value another kind's run proposed is published with it (#1599).
+      // A pointer whose every held row is now answered is cleared (#1599).
       await clearAnsweredHeldPointers(client, locked.lock);
     }
 

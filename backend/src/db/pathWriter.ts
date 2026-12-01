@@ -25,6 +25,7 @@
 import { pool } from './index.js';
 import { membershipOfferedSql, MEMBERSHIPS } from './membership.js';
 import { hasPinSql } from './readerPredicates.js';
+import { claimedSql } from './claims.js';
 
 /** How far from a place's point an object carrying its item may lie and still be its line: the Øresund Bridge's ways run 4 km from its point. */
 export const LINE_REACH_M = 5000;
@@ -125,7 +126,7 @@ export async function writeLines(sourceId: number, layerInstant: Date): Promise<
          FROM experiences e LEFT JOIN lines ON lines.id = e.id
         WHERE (lines.id IS NOT NULL OR e.path_source_id = $1)
           AND (e.path_source_id IS NULL OR e.path_source_id = $1)
-          AND NOT (COALESCE(e.curated_fields, '[]'::jsonb) ? 'path')
+          AND NOT (${claimedSql('e', 'path')})
         ORDER BY e.id
         FOR UPDATE OF e)
      UPDATE experiences e

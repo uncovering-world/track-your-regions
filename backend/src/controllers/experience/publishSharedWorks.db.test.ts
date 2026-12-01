@@ -1,4 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { insertChange } from '../../testSupport/changes.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { publishUnderLock } from './publishController.js';
 
@@ -44,11 +45,10 @@ async function heldRun(venue: number, order: readonly string[]): Promise<number>
     item: { ref, name: ref },
     fields: [{ field: 'year', old: 1890, new: 1891, significance: 'minor', curatedConflict: false, held: true }],
   }));
-  await pool.query(
-    `INSERT INTO experience_sync_changes (sync_log_id, experience_id, external_id, change_type, changed_fields, contents)
-     VALUES ($1, $2, $3, 'held', '[]'::jsonb, $4)`,
-    [logId, venue, `Q${venue}002`, JSON.stringify({ treasures: { added: [], withdrawn: [], returned: [], changed } })],
-  );
+  await insertChange(pool, {
+    syncLogId: logId, experienceId: venue, externalId: `Q${venue}002`, changeType: 'held',
+    contents: { treasures: { added: [], withdrawn: [], returned: [], changed } },
+  });
   await pool.query(
     'UPDATE source_records SET pending_change_sync_log_id = $2 WHERE experience_id = $1',
     [venue, logId],

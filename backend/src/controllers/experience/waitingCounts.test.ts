@@ -52,11 +52,14 @@ describe('the waiting predicates', () => {
   it('counts a held proposal by the field saying so, not by the absence of a claim', () => {
     const sql = heldWaitingSql();
     expect(sql).toContain('m.pending_change_sync_log_id IS NOT NULL');
+    // The object's own fields by their row's flag, a part's by its entry's.
+    expect(sql).toContain('cf.held AND NOT');
     expect(sql).toMatch(/\(f->>'held'\)::boolean/);
     // #519: a field refused because a curator claimed it is a different card with
     // a different answer, so `curatedConflict` must not reach this count. The
     // predicate names `held` positively, which is what keeps it out.
     expect(sql).not.toContain('curatedConflict');
+    expect(sql).not.toContain('curated_conflict');
     expect(sql).toContain('ch.sync_log_id = m.pending_change_sync_log_id');
   });
 
@@ -85,15 +88,15 @@ describe('the waiting predicates', () => {
     // proposal can carry no value at all — a dropped metadata key — and the
     // answer stores a jsonb null for it, which SQL NULL would never equal.
     expect(sql).toMatch(/d\.value = COALESCE\([^)]*->'new', 'null'::jsonb\)/);
-    // Both levels, keyed differently: the object's own field carries no part,
-    // and a part's is found by the pair the record names.
-    expect(sql).toContain('d.part_kind IS NULL');
-    expect(sql).toContain('d.part_ref IS NOT DISTINCT FROM');
-    // By the store rule on both sides (#835): a decision keyed by the untidied
-    // name a run saw before the writers tidied still answers the tidied record.
-    expect(sql.replace(/\s+/g, ' ')).toContain(
-      `${tidyLabelSql('d.part_name')} IS NOT DISTINCT FROM ${tidyLabelSql("(c->'item'->>'name')")}`,
-    );
+    expect(sql).toContain("d.value = COALESCE(cf.new, 'null'::jsonb)");
+    // Both levels, keyed differently: the object's own field carries no record
+    // and no work, and a part's is found by the record, the work or the point its entry names.
+    expect(sql).toContain('d.record_id IS NULL AND d.treasure_id IS NULL');
+    expect(sql).toContain('d.record_id = ');
+    expect(sql).toContain('d.treasure_id = ');
+    // By the store rule (#835): the record is found by the tidied name, so an
+    // answer still stands against the tidied record a later run files.
+    expect(sql.replace(/\s+/g, ' ')).toContain(tidyLabelSql("(c->'item'->>'name')"));
   });
 
   it('asks both content axes, and only about points the source still offers', () => {

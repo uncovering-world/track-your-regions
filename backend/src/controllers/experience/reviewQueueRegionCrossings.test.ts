@@ -1,12 +1,15 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 vi.mock('../../services/sync/regionAssignmentService.js', () => ({ regionsHoldingPoints: vi.fn() }));
+vi.mock('../../db/index.js', () => ({ pool: { query: vi.fn() } }));
 
+import { pool } from '../../db/index.js';
 import { regionsHoldingPoints } from '../../services/sync/regionAssignmentService.js';
 import { attachRegionCrossings } from './reviewQueueRegionCrossings.js';
 import type { ReviewQueueItem } from '../../api/responses/reviewQueue.js';
 
 const mockedPlaced = vi.mocked(regionsHoldingPoints);
+const mockedQuery = vi.mocked(pool.query) as unknown as ReturnType<typeof vi.fn>;
 
 const ADMIN = { worldViewId: 5, worldView: 'Administrative' };
 const VOYAGE = { worldViewId: 2, worldView: 'Wikivoyage Regions' };
@@ -34,7 +37,12 @@ function cards(): ReviewQueueItem[] {
   ] as unknown as ReviewQueueItem[];
 }
 
-beforeEach(() => mockedPlaced.mockReset());
+beforeEach(() => {
+  mockedPlaced.mockReset();
+  // The catalogue place nearest each proposed coordinate: none unless a test says.
+  mockedQuery.mockReset();
+  mockedQuery.mockResolvedValue({ rows: [] });
+});
 
 describe('attachRegionCrossings', () => {
   it('asks once for every move on the page and names each hierarchy whose leaf the move changes', async () => {
@@ -59,6 +67,34 @@ describe('attachRegionCrossings', () => {
     // A moved point that stays in its leaf crosses nothing; an added point is no move.
     expect(items[1].pending_points![0].regionCrossings).toEqual([]);
     expect(items[1].pending_points![1].regionCrossings).toBeUndefined();
+    // Only the object's own coordinate names where it would go, and with no
+    // catalogue place near, by the region it lands in.
+    expect(items[0].proposed![1].proposedNear).toEqual({ name: 'Zanzan', what: 'region' });
+    expect(items[0].proposed![0].proposedNear).toBeUndefined();
+    expect('proposedNear' in items[1].pending_points![0]).toBe(false);
+  });
+
+  it('names the catalogue place near a proposed coordinate in preference to its region, and asks only for the object\'s own', async () => {
+    mockedPlaced.mockResolvedValue([hit(2, ADMIN, 11, 'Zanzan')]);
+    mockedQuery.mockResolvedValue({ rows: [{ id: 2, name: 'Comoé Gate' }] });
+    const items = cards();
+
+    await attachRegionCrossings(items);
+
+    expect(items[0].proposed![1].proposedNear).toEqual({ name: 'Comoé Gate', what: 'place' });
+    // One question for the page: the one place whose own coordinate moves, the point it moves to.
+    expect(mockedQuery).toHaveBeenCalledTimes(1);
+    const [, params] = mockedQuery.mock.calls[0];
+    expect(params).toEqual([[2], [-3.758], [9.077], [1]]);
+  });
+
+  it('leaves the proposed coordinate unnamed where neither a place nor a region holds it', async () => {
+    mockedPlaced.mockResolvedValue([]);
+    const items = cards();
+
+    await attachRegionCrossings(items);
+
+    expect(items[0].proposed![1].proposedNear).toBeNull();
   });
 
   it('names a move out of a hierarchy\'s regions, as Aegospotami\'s old point at sea comes into one', async () => {

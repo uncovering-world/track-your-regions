@@ -4,6 +4,7 @@
  * Handles sync operations for experience sources (UNESCO, etc.)
  */
 
+import { changeFieldsSql, hasChangeFieldSql } from '../../db/changeFields.js';
 import { operationAnswer } from '../../services/operationProgress.js';
 import { SUBSET_READY_SOURCES, wikidataReaderOf, type WikidataReader } from '../../services/sync/subset/reader.js';
 import { afterRun } from './afterRun.js';
@@ -630,12 +631,11 @@ export async function getSyncLogChanges(
   // `description` beside an applied `nameLocal.en` computes 'minor' and the first
   // three terms drop it. That row is the one in the run where a machine and a person
   // disagreed, which is exactly what an admin opens the report to find. The
-  // containment test is the idiom the queue and the two verdict endpoints already
-  // read the stored field with.
+  // field-row test is the one the queue and the two verdict endpoints read it with.
   if (significantOnly === 'true') {
     conditions.push(
       `(significance = 'major' OR change_type <> 'updated' OR contents IS NOT NULL`
-      + ` OR changed_fields @> '[{"curatedConflict": true}]')`,
+      + ` OR ${hasChangeFieldSql('experience_sync_changes', 'cf.curated_conflict')})`,
     );
   }
   // Assembled from literal fragments only; every value travels as a parameter.
@@ -647,11 +647,11 @@ export async function getSyncLogChanges(
   );
 
   const rowsResult = await pool.query<SyncChangeRow>(
-    // `contents` travels with the rest: a `contents` row carries no `changed_fields`
+    // `contents` travels with the rest: a `contents` row carries no field rows
     // at all — every field of the object came through — so without this column the
     // report would name an object and give no reason it is in the list (ADR-0026).
     `SELECT id, experience_id, external_id, name_snapshot, change_type,
-            changed_fields, contents, significance, error
+            ${changeFieldsSql('experience_sync_changes')} AS changed_fields, contents, significance, error
      FROM experience_sync_changes
      WHERE ${where}
      ORDER BY CASE
@@ -663,7 +663,7 @@ export async function getSyncLogChanges(
                 WHEN contents IS NOT NULL THEN 1
                 -- Likewise a refused claim on an otherwise routine edit: beside the
                 -- conflict rows, since it is one (#516).
-                WHEN changed_fields @> '[{"curatedConflict": true}]' THEN 1
+                WHEN ${hasChangeFieldSql('experience_sync_changes', 'cf.curated_conflict')} THEN 1
                 ELSE 2
               END, change_type, external_id
      LIMIT $${params.length + 1} OFFSET $${params.length + 2}`,

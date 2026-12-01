@@ -165,7 +165,7 @@ describe('editWork', () => {
 
     const write = only(queries, 'UPDATE treasures');
     expect(write.params[3]).toEqual(['Agasias of Ephesus']);
-    expect(JSON.parse(String(write.params[6]))).toEqual(['artists']);
+    expect(write.params[6]).toEqual(['artists']);
     expect(res.json).toHaveBeenCalledWith(
       expect.objectContaining({ success: true, claimed: ['artists'] }),
     );
@@ -197,7 +197,7 @@ describe('editWork', () => {
 
     // A curator who corrected the title last month must not hand it back by
     // correcting the attribution today.
-    expect(JSON.parse(String(only(queries, 'UPDATE treasures').params[6])))
+    expect(only(queries, 'UPDATE treasures').params[6])
       .toEqual(['name', 'artists']);
   });
 
@@ -240,7 +240,7 @@ describe('editWork', () => {
     // The two booleans that say "this request was about that column".
     expect(write.params[2]).toBe(false);
     expect(write.params[4]).toBe(false);
-    expect(JSON.parse(String(write.params[6]))).toEqual(['name']);
+    expect(write.params[6]).toEqual(['name']);
   });
 
   it('records only the fields the edit touched, with what they were', async () => {
@@ -282,7 +282,7 @@ describe('editWork', () => {
     expect(JSON.parse(String(write.params[9]))).toEqual({ imageCredit: CREDIT });
     // One claim, not two: `treasureWriter` keeps the row's own metadata whenever
     // the picture is claimed, so a credit key would be one nothing reads.
-    expect(JSON.parse(String(write.params[6]))).toEqual(['image_url']);
+    expect(write.params[6]).toEqual(['image_url']);
     expect(res.json).toHaveBeenCalledWith(
       expect.objectContaining({ claimed: ['image_url'], imageCredit: CREDIT }),
     );
@@ -331,7 +331,7 @@ describe('editWork', () => {
     // Not asked at all: an edit that does not touch the picture must not spend a
     // curator's Save on a request to Commons.
     expect(mockedCredit).not.toHaveBeenCalled();
-    expect(JSON.parse(String(write.params[6]))).toEqual(['year']);
+    expect(write.params[6]).toEqual(['year']);
   });
 
   it('records the picture under its column name, and the credit not at all', async () => {

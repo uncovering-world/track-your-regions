@@ -12,6 +12,7 @@ vi.mock('../../db/index.js', () => ({
 }));
 
 import { pool } from '../../db/index.js';
+import { hasChangeFieldSql } from '../../db/changeFields.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { adminDeclaredRoutes } from '../../routes/adminDeclaredRoutes.js';
 
@@ -268,14 +269,14 @@ describe('getSyncLogChanges', () => {
 
     await answerRoute(getSyncLogChangesRoute, makeReq({ significantOnly: 'true' }), res as never);
 
-    // The containment test over the stored `changed_fields` is the shape the queue
-    // and both verdict endpoints already read the flag with, so the report and the
-    // curator's card agree on what a conflict is. Both statements, for the reason the
+    // The field-row test (`curated_conflict`) is the shape the queue and both
+    // verdict endpoints read the flag with, so the report and the curator's card
+    // agree on what a conflict is. Both statements, for the reason the
     // contents test gives: a count with no rows under it.
-    const term = `changed_fields @> '[{"curatedConflict": true}]'`;
+    const term = hasChangeFieldSql('experience_sync_changes', 'cf.curated_conflict');
     expect(String(mockedQuery.mock.calls[0][0])).toContain(term);
     const rowsSql = String(mockedQuery.mock.calls[1][0]);
-    expect(rowsSql.slice(0, rowsSql.indexOf('ORDER BY'))).toContain(term);
+    expect(rowsSql.slice(0, rowsSql.indexOf('ORDER BY CASE'))).toContain(term);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
       total: 1,
       changes: [expect.objectContaining({ change_type: 'updated', significance: 'minor' })],
@@ -296,7 +297,7 @@ describe('getSyncLogChanges', () => {
     expect(sql).toContain("WHEN change_type <> 'updated' THEN 1");
     // A refused claim on an otherwise routine edit sits with the conflict rows, not
     // among the minor edits it would otherwise be filed under (#516).
-    expect(sql).toContain(`WHEN changed_fields @> '[{"curatedConflict": true}]' THEN 1`);
+    expect(sql).toContain(`WHEN ${hasChangeFieldSql('experience_sync_changes', 'cf.curated_conflict')} THEN 1`);
   });
 
   it('scopes every query to the requested run', async () => {

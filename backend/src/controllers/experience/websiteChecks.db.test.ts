@@ -1,4 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { insertChange, type SpecField } from '../../testSupport/changes.js';
 import { pool } from '../../db/index.js';
 import { websitesOfPlace } from './websiteChecksController.js';
 
@@ -23,18 +24,14 @@ async function clear(): Promise<void> {
 }
 
 /** A run of `source` that recorded `fields` for the place, and its log's id. */
-async function changeSet(source: number, fields: object[], { dryRun = false, changeType = 'updated' } = {}): Promise<number> {
+async function changeSet(source: number, fields: SpecField[], { dryRun = false, changeType = 'updated' } = {}): Promise<number> {
   const log = await pool.query<{ id: number }>(
     `INSERT INTO experience_sync_logs (source_id, status, completed_at, mode) VALUES ($1, 'success', NOW(), $2) RETURNING id`,
     [source, dryRun ? 'preview' : 'live'],
   );
   const logId = log.rows[0].id;
   syncLogs.push(logId);
-  await pool.query(
-    `INSERT INTO experience_sync_changes (sync_log_id, experience_id, external_id, change_type, changed_fields)
-     VALUES ($1, $2, 'Q9465001', $3, $4)`,
-    [logId, PLACE, changeType, JSON.stringify(fields)],
-  );
+  await insertChange(pool, { syncLogId: logId, experienceId: PLACE, externalId: 'Q9465001', changeType, fields });
   return logId;
 }
 

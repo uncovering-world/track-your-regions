@@ -134,7 +134,7 @@ describe('a confirmed component item taken back (#1317)', () => {
     await confirm();
     const mine = 'http://commons.wikimedia.org/wiki/Special:FilePath/My%20own%20photo.jpg';
     await pool.query(
-      `UPDATE experiences SET image_url = $2, curated_fields = curated_fields || '["image_url"]'::jsonb
+      `UPDATE experiences SET image_url = $2, curated_fields = array_append(curated_fields, 'image_url')
         WHERE id = (SELECT experience_id FROM experience_locations WHERE id = $1)`,
       [bologa, mine],
     );

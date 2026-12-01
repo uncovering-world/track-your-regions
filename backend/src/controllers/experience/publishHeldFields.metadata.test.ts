@@ -1,28 +1,17 @@
 /**
  * Tests for the one column publishing cannot assign from a changeset entry.
  *
- * `metadata` is reported **one key at a time** since ADR-0039, and a card filed
- * before it carries the older shape: the keys a product decision hangs on
- * individually, the ones a curator claimed, and a catch-all for the rest. Both
- * are live, because a changeset is what happened and is never rewritten, and
- * `nextMetadata` resolves either into one column.
- *
- * **The file is split along that line.** The block `once every key is a fact of
- * its own` is the per-key half; the fixtures above it file a bare `metadata`
- * entry and are the pre-ADR-0039 half, on purpose rather than for want of
- * updating. One above it belongs to neither — `keeps the credit where the run
- * says nothing about it` carries no metadata entry of any shape and reads the
- * same either way, which is also the module's most-exercised path. Its own file beside
- * `publishController.test.ts`, which had reached the length the lint draws the
- * line at, and beside `publishHeldParts.test.ts`, which left for the same
- * reason; the client and the helpers are shared through
- * `publishController.fixtures.ts`, so every file testing publishing describes
- * one server.
+ * `metadata` is reported **one key at a time** since ADR-0039, as
+ * `metadata.<key>`, and `nextMetadata` resolves the selected keys into one
+ * column. Its own file beside `publishController.test.ts`, which had reached
+ * the length the lint draws the line at; the client and the helpers are shared
+ * through `publishController.fixtures.ts`, so every file testing publishing
+ * describes one server.
  *
  * The rule worth pinning hardest is the credit's (#722): it is the credit of
  * the *stored picture*. On all but one of the cards that hold one there is no
- * picture change at all, so the pin stays null and the entries decide — the
- * credit's own since ADR-0039, the catch-all's on a card filed before it.
+ * picture change at all, so the pin stays null and the credit's own entry
+ * decides.
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -61,9 +50,9 @@ beforeEach(() => {
 });
 
 describe('the metadata column, which no single entry describes', () => {
-  const heldMetadata = (old: unknown, next: unknown, row: Record<string, unknown>) => makeClient({
+  const heldKeys = (row: Record<string, unknown>, proposal: unknown[]) => makeClient({
     row: { curation_state: 'auto', pending_change_sync_log_id: 53, ...row },
-    proposal: [{ field: 'metadata', old, new: next, held: true }],
+    proposal: proposal as never,
   });
 
   /**
@@ -85,27 +74,24 @@ describe('the metadata column, which no single entry describes', () => {
     return JSON.parse(String(update.params[index]));
   };
 
-  it('answers a site\'s danger stays alone and leaves the catch-all open (#2648)', async () => {
+  it('answers a site\'s danger stays alone and leaves the place\'s own key open (#2648)', async () => {
     grantScope();
-    // Bamiyan's card under a gated source: the run holds a stay from 2003 on
-    // its own row and the picture credit inside the catch-all, so the table
-    // draws two answer cells and a curator can take the stay alone. The stays
-    // are the World Heritage membership's, written to its own table.
+    // Bamiyan's card under a gated source: the run holds a stay from 2003 and
+    // a key of the place's own, each its own row, so a curator can take the
+    // stay alone. The stays are the World Heritage membership's, written to
+    // its own table.
     const stay = { from: { year: 2003, month: null, day: null }, ended: false, until: null };
-    const { client, queries } = makeClient({
-      row: { curation_state: 'auto', pending_change_sync_log_id: 53, metadata: { unescoUrl: U1 } },
-      proposal: [
-        { field: 'heritage.danger', old: null, new: [stay], held: true },
-        { field: 'metadata', old: { wikipediaUrl: null }, new: { wikipediaUrl: 'https://en.wikipedia.org/wiki/Bamiyan' }, held: true },
-      ],
-    });
+    const { client, queries } = heldKeys({ metadata: { unescoUrl: U1 } }, [
+      { field: 'heritage.danger', old: null, new: [stay], held: true },
+      { field: 'metadata.wikipediaUrl', new: 'https://en.wikipedia.org/wiki/Bamiyan', held: true },
+    ]);
 
     const res = await publish({ heldFields: ['heritage.danger'], expectedSyncLogId: 53 }, client);
 
     // The stay, as UNESCO's run would have written it, onto the membership published.
-    const written = only(queries, 'INSERT INTO record_danger_periods');
-    expect(written.params[0]).toBe(77);
-    expect(JSON.parse(String(written.params[1]))).toEqual([expect.objectContaining({ from_year: 2003, ended: false, source_id: 1 })]);
+    const stays = only(queries, 'INSERT INTO record_danger_periods');
+    expect(stays.params[0]).toBe(77);
+    expect(JSON.parse(String(stays.params[1]))).toEqual([expect.objectContaining({ from_year: 2003, ended: false, source_id: 1 })]);
     // And nothing of the place's: its own metadata is not written at all.
     expect(queries.some(q => q.sql.includes('UPDATE experiences') && /metadata = \$/.test(q.sql))).toBe(false);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
@@ -116,266 +102,68 @@ describe('the metadata column, which no single entry describes', () => {
 
   it('publishes nothing onto the place about a monument\'s makers, which are its kind\'s (ADR-0153)', async () => {
     grantScope();
-    // A card filed while the makers lived on the place: the Statue of
-    // Liberty's, held for a list the run read. The kind's run writes them onto
-    // its membership every pass, so publishing writes the place's own keys only.
-    const { client, queries } = makeClient({
-      row: {
-        curation_state: 'auto', pending_change_sync_log_id: 53,
-        metadata: { sitelinksCount: 120 },
-      },
-      proposal: [
-        { field: 'metadata.creators', old: [], new: ['Auguste  Bartholdi'], held: true },
-        { field: 'metadata.website', old: null, new: 'https://example.org', held: true },
-      ],
-    });
+    // The Statue of Liberty's card, held for a list the run read. The kind's
+    // run writes the makers onto its membership every pass, so publishing
+    // writes the place's own keys only.
+    const { client, queries } = heldKeys({ metadata: { sitelinksCount: 120 } }, [
+      { field: 'metadata.creators', old: [], new: ['Auguste  Bartholdi'], held: true },
+      { field: 'metadata.website', old: null, new: 'https://example.org', held: true },
+    ]);
 
     await publish({ heldFields: ['metadata.creators', 'metadata.website'], expectedSyncLogId: 53 }, client);
 
     expect(written(queries)).toEqual({ sitelinksCount: 120, website: 'https://example.org' });
   });
 
-  it('publishes a catch-all card without the kind facts inside it (ADR-0153)', async () => {
+  it('writes the credit where the run offers the picture the row already has', async () => {
     grantScope();
-    // A card filed before ADR-0039 split the catch-all: Charminar's, carrying
-    // Monuments & memorials' year beside a key of the place. The year belongs to
-    // the kind's membership now, and the place refuses it, so the publish
-    // writes the rest of the object only.
-    const { client, queries } = heldMetadata({}, { website: 'https://example.org', year: 1591 }, { metadata: {} });
+    // A curator published the picture row earlier, so the run still proposes
+    // it and the stored value already matches. The credit beside it belongs to
+    // what the row shows.
+    const { client, queries } = heldKeys({
+      image_url: 'http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20citadel.jpg', metadata: {},
+    }, [
+      { field: 'imageUrl', new: 'http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20citadel.jpg', held: true },
+      { field: 'metadata.imageCredit', new: { author: 'JUNG Mi-gyeong' }, held: true },
+    ]);
 
-    await publish({ heldFields: ['metadata'], expectedSyncLogId: 53 }, client);
-
-    expect(written(queries)).toEqual({ website: 'https://example.org' });
-  });
-
-  it('writes a credit the run fetched for the picture the row already shows', async () => {
-    grantScope();
-    // The ordinary case, and the one a rule about the picture must not break:
-    // all but one of the cards holding a credit on this catalogue hold no picture
-    // change at all — the run found the photographer for the photograph the page
-    // has been showing all along, and publishing that change is what finally
-    // names them (`data-assertions.md` § picture-with-nobody-credited). Deleting
-    // it here would also mark the row answered, so no later run would offer it.
-    const { client, queries } = makeClient({
-      row: {
-        curation_state: 'auto', pending_change_sync_log_id: 53,
-        image_url: 'https://whc.unesco.org/document/141884',
-        metadata: { unescoUrl: U1 },
-      },
-      proposal: [{
-        field: 'metadata',
-        old: { unescoUrl: U1 },
-        new: { unescoUrl: U1, imageCredit: { author: 'JUNG Mi-gyeong' } },
-        held: true,
-      }],
-    });
-
-    await publish({ expectedSyncLogId: 53 }, client);
-
-    expect(written(queries)).toEqual({
-      unescoUrl: U1, imageCredit: { author: 'JUNG Mi-gyeong' },
-    });
-  });
-
-  it('writes it too where the run offers the picture the row already has', async () => {
-    grantScope();
-    // The same shape one step on: a curator published the picture row earlier,
-    // so the run still proposes it and the stored value already matches. The
-    // credit beside it belongs to what the row shows.
-    const { client, queries } = makeClient({
-      row: {
-        curation_state: 'auto', pending_change_sync_log_id: 53,
-        image_url: 'http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20citadel.jpg',
-        metadata: {},
-      },
-      proposal: [
-        { field: 'imageUrl', new: 'http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20citadel.jpg', held: true },
-        { field: 'metadata', old: {}, new: { imageCredit: { author: 'JUNG Mi-gyeong' } }, held: true },
-      ],
-    });
-
-    await publish({ heldFields: ['metadata'], expectedSyncLogId: 53 }, client);
+    await publish({ heldFields: ['metadata.imageCredit'], expectedSyncLogId: 53 }, client);
 
     expect(written(queries)).toEqual({ imageCredit: { author: 'JUNG Mi-gyeong' } });
   });
 
-  it('drops a stale credit where the picture lands and the run drops the key', async () => {
+  it('keeps the credit where the run says nothing about it', async () => {
     grantScope();
-    const { client, queries } = makeClient({
-      row: {
-        curation_state: 'auto', pending_change_sync_log_id: 53,
-        image_url: 'https://whc.unesco.org/document/141884',
-        metadata: { imageCredit: { author: 'The old photograph’s' } },
-      },
-      proposal: [
-        { field: 'imageUrl', new: 'http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20citadel.jpg', held: true },
-        // The run says something about metadata and that something has no
-        // credit in it — the source stopped shipping one for this picture.
-        { field: 'metadata', old: { imageCredit: { author: 'The old photograph’s' } }, new: {}, held: true },
-      ],
-    });
+    const { client, queries } = heldKeys({
+      image_url: 'https://whc.unesco.org/document/141884',
+      metadata: { imageCredit: { author: 'JUNG Mi-gyeong' } },
+    }, [{ field: 'imageUrl', new: 'http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20citadel.jpg', held: true }]);
 
     await publish({ expectedSyncLogId: 53 }, client);
 
-    // No credit beats the previous photographer's name under a photograph they
-    // did not take — a false statement about a real person is worse than a gap.
-    expect(picture(queries)).toBe('http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20citadel.jpg');
-    expect(written(queries)).toEqual({});
-  });
-
-  it('keeps the credit where the run says nothing about it, in either record shape', async () => {
-    grantScope();
-    const { client, queries } = makeClient({
-      row: {
-        curation_state: 'auto', pending_change_sync_log_id: 53,
-        image_url: 'https://whc.unesco.org/document/141884',
-        metadata: { imageCredit: { author: 'JUNG Mi-gyeong' } },
-      },
-      proposal: [{ field: 'imageUrl', new: 'http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20citadel.jpg', held: true }],
-    });
-
-    await publish({ expectedSyncLogId: 53 }, client);
-
-    // Not a legacy fixture despite sitting above the per-key block: the
-    // proposal carries no metadata entry of any shape, so this reads the same
-    // before and after ADR-0039. A key is reported only where it differs, so a
-    // run saying nothing about the credit is *asserting* the stored one — the
-    // same photographer for the new picture. Reading the silence as "no credit
-    // offered" would delete a credit the run stands behind, on every call that
-    // publishes a picture. This is `creditPin`'s first guard and the module's
-    // most-exercised path: all but one of the cards holding a credit.
+    // A key is reported only where it differs, so a run saying nothing about
+    // the credit is *asserting* the stored one — the same photographer for the
+    // new picture. Reading the silence as "no credit offered" would delete a
+    // credit the run stands behind, on every call that publishes a picture.
+    // This is `creditPin`'s first guard and the module's most-exercised path.
     expect(picture(queries)).toBe('http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20citadel.jpg');
     expect(none(queries, 'metadata = ')).toBe(true);
   });
 
-  it('writes nobody where the curator refused the credit and published the picture', async () => {
-    grantScope();
-    // Two clicks a curator can really make: "not this" on the source data, then
-    // "publish this" on the photograph. Writing the refused credit would make
-    // refusing write something, which is the one thing it must never do; keeping
-    // the stored one would name the photographer of a picture nobody is shown.
-    const { client, queries } = makeClient({
-      row: {
-        curation_state: 'auto', pending_change_sync_log_id: 53,
-        image_url: 'https://whc.unesco.org/document/141884',
-        metadata: { imageCredit: { author: 'The old photograph’s' } },
-      },
-      proposal: [
-        { field: 'imageUrl', new: 'http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20citadel.jpg', held: true },
-        {
-          field: 'metadata',
-          old: { imageCredit: { author: 'The old photograph’s' } },
-          new: { imageCredit: { author: 'JUNG Mi-gyeong' } },
-          held: true,
-        },
-      ],
-      answered: [{ kind: null, ref: null, name: null, field: 'metadata', answer: 'refused' }],
-    });
-
-    await publish({ heldFields: ['imageUrl'], expectedSyncLogId: 53 }, client);
-
-    // Nobody credited, which `picture-with-nobody-credited` reports so somebody
-    // goes and fetches one — under the new photograph, which really did land.
-    expect(picture(queries)).toBe('http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20citadel.jpg');
-    expect(written(queries)).toEqual({});
-  });
-
-  it('finishes the credit the earlier publication had to hold back', async () => {
-    grantScope();
-    // The two clicks in the other order. Publishing the source data first, while
-    // the picture row was open and offering a different photograph, wrote the
-    // *stored* credit deliberately — the row was still showing the old picture.
-    // "Published" is therefore no evidence that the column holds the run's
-    // credit, and reading it that way left the new photograph credited to the
-    // previous photograph's author, permanently: both rows answered, the pointer
-    // gone, and the answer recorded by value so no run re-offers it.
-    const { client, queries } = makeClient({
-      row: {
-        curation_state: 'auto', pending_change_sync_log_id: 53,
-        image_url: 'https://whc.unesco.org/document/141884',
-        metadata: { unescoUrl: U1, imageCredit: { author: 'The old photograph’s' } },
-      },
-      proposal: [
-        { field: 'imageUrl', new: 'http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20citadel.jpg', held: true },
-        {
-          field: 'metadata',
-          old: { unescoUrl: U1, imageCredit: { author: 'The old photograph’s' } },
-          new: { unescoUrl: U2, imageCredit: { author: 'JUNG Mi-gyeong' } },
-          held: true,
-        },
-      ],
-      answered: [{ kind: null, ref: null, name: null, field: 'metadata', answer: 'published' }],
-    });
-
-    await publish({ heldFields: ['imageUrl'], expectedSyncLogId: 53 }, client);
-
-    // The picture lands and its credit lands with it. The page link is the
-    // catch-all's and are not written here: that row is answered, so only the
-    // one key the pin speaks for moves.
-    expect(picture(queries)).toBe('http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20citadel.jpg');
-    expect(written(queries)).toEqual({
-      unescoUrl: U1, imageCredit: { author: 'JUNG Mi-gyeong' },
-    });
-  });
-
-  it('takes the credit with the picture, and only with it', async () => {
-    grantScope();
-    // Getbol's card: run 68 proposes a new photograph and the credit UNESCO
-    // ships beside it, as two answerable rows — `imageUrl` on its own and
-    // `imageCredit` inside the source-data catch-all. Publishing the picture
-    // alone must not leave the credit naming the previous photograph's author.
-    const { client, queries } = makeClient({
-      row: {
-        curation_state: 'auto', pending_change_sync_log_id: 53,
-        metadata: { unescoUrl: U1, imageCredit: { author: 'Someone Else' } },
-      },
-      proposal: [
-        { field: 'imageUrl', new: 'http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20citadel.jpg', held: true },
-        {
-          field: 'metadata',
-          old: { unescoUrl: U1, imageCredit: { author: 'Someone Else' } },
-          new: { unescoUrl: U2, imageCredit: { author: 'JUNG Mi-gyeong' } },
-          held: true,
-        },
-      ],
-    });
-
-    const res = await publish({ heldFields: ['imageUrl'], expectedSyncLogId: 53 }, client);
-
-    // The picture, and the credit that belongs to it — but not the page link,
-    // which is a different fact and were not answered.
-    expect(picture(queries)).toBe('http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20citadel.jpg');
-    expect(written(queries)).toEqual({
-      unescoUrl: U1, imageCredit: { author: 'JUNG Mi-gyeong' },
-    });
-    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
-      appliedFields: ['imageUrl'], heldLeftOpen: 1,
-    }));
-  });
-
   it('keeps the stored credit where the picture is not published', async () => {
     grantScope();
-    const { client, queries } = makeClient({
-      row: {
-        curation_state: 'auto', pending_change_sync_log_id: 53,
-        metadata: { unescoUrl: U1, imageCredit: { author: 'Someone Else' } },
-      },
-      proposal: [
-        { field: 'imageUrl', new: 'http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20citadel.jpg', held: true },
-        {
-          field: 'metadata',
-          old: { unescoUrl: U1, imageCredit: { author: 'Someone Else' } },
-          new: { unescoUrl: U2, imageCredit: { author: 'JUNG Mi-gyeong' } },
-          held: true,
-        },
-      ],
-    });
+    const { client, queries } = heldKeys({
+      metadata: { unescoUrl: U1, imageCredit: { author: 'Someone Else' } },
+    }, [
+      { field: 'imageUrl', new: 'http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20citadel.jpg', held: true },
+      { field: 'metadata.unescoUrl', old: U1, new: U2, held: true },
+      { field: 'metadata.imageCredit', old: { author: 'Someone Else' }, new: { author: 'JUNG Mi-gyeong' }, held: true },
+    ]);
 
-    await publish({ heldFields: ['metadata'], expectedSyncLogId: 53 }, client);
+    await publish({ heldFields: ['metadata.unescoUrl'], expectedSyncLogId: 53 }, client);
 
-    // The other direction, and the worse of the two on the ground: a credit
-    // naming the photographer of a picture nobody is shown is a false statement
-    // about a real person.
+    // A credit naming the photographer of a picture nobody is shown is a false
+    // statement about a real person.
     expect(written(queries)).toEqual({
       unescoUrl: U2, imageCredit: { author: 'Someone Else' },
     });
@@ -383,19 +171,13 @@ describe('the metadata column, which no single entry describes', () => {
 
   it('leaves a claimed credit alone even where the picture lands', async () => {
     grantScope();
-    const { client, queries } = makeClient({
-      row: {
-        curation_state: 'auto', pending_change_sync_log_id: 53,
-        curated_fields: ['metadata.imageCredit'],
-        metadata: { imageCredit: { author: 'The curator’s own' } },
-      },
-      proposal: [
-        { field: 'imageUrl', new: 'http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20citadel.jpg', held: true },
-        {
-          field: 'metadata', old: {}, new: { imageCredit: { author: 'JUNG Mi-gyeong' } }, held: true,
-        },
-      ],
-    });
+    const { client, queries } = heldKeys({
+      curated_fields: ['metadata.imageCredit'],
+      metadata: { imageCredit: { author: 'The curator’s own' } },
+    }, [
+      { field: 'imageUrl', new: 'http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20citadel.jpg', held: true },
+      { field: 'metadata.imageCredit', old: { author: 'The curator’s own' }, new: { author: 'JUNG Mi-gyeong' }, held: true },
+    ]);
 
     await publish({ heldFields: ['imageUrl'], expectedSyncLogId: 53 }, client);
 
@@ -407,65 +189,26 @@ describe('the metadata column, which no single entry describes', () => {
 
   it('applies a key the source dropped', async () => {
     grantScope();
-    const { client, queries } = heldMetadata({ a: 1, website: 'w' }, { a: 1 }, { metadata: { a: 1, website: 'w' } });
+    const { client, queries } = heldKeys({ metadata: { a: 1, website: 'w' } }, [
+      { field: 'metadata.website', old: 'w', held: true },
+    ]);
 
     await publish({ expectedSyncLogId: 53 }, client);
 
-    // Recorded only by its absence from `new`. Merged with `||` it would survive,
-    // the run would propose the same removal every time, and this endpoint would
-    // clear the pointer without ever applying it.
+    // Recorded as an entry with no value. Kept, the run would propose the same
+    // removal every time, and this endpoint would clear the pointer without
+    // ever applying it.
     expect(written(queries)).toEqual({ a: 1 });
   });
 
-  it('writes nothing of a site\'s inscription from a catch-all', async () => {
-    grantScope();
-    const { client, queries } = makeClient({
-      row: {
-        curation_state: 'auto', pending_change_sync_log_id: 53,
-        metadata: { a: 1 },
-      },
-      proposal: [{ field: 'metadata', old: { a: 1 }, new: { a: 2 }, held: true }],
-    });
-
-    await publish({ expectedSyncLogId: 53 }, client);
-
-    // The catch-all speaks for the place's own keys only: what the List says
-    // of a UNESCO site is on its World Heritage membership (#2648), which a
-    // catch-all card never writes.
-    expect(written(queries)).toEqual({ a: 2 });
-    expect(none(queries, 'record_danger_periods')).toBe(true);
-    expect(none(queries, 'record_listings')).toBe(true);
-  });
-
-  it('gives a per-key claim back to the curator', async () => {
-    grantScope();
-    const { client, queries } = heldMetadata(
-      { a: 1, website: 'curated' }, { a: 1, website: 'from-the-source' },
-      { metadata: { a: 1, website: 'curated' }, curated_fields: ['metadata.website'] },
-    );
-
-    await publish({ expectedSyncLogId: 53 }, client);
-
-    // A claim made after the run cannot be filtered out of the proposal: the key
-    // is inside the catch-all, under the field name 'metadata'. So it is
-    // re-applied from what is stored, exactly as the upsert re-applies it.
-    expect(written(queries)).toEqual({ a: 1, website: 'curated' });
-  });
-
   describe('once every key is a fact of its own', () => {
-    /** A run recorded the per-key way: the credit names itself. */
-    const perKey = (row: Record<string, unknown>, proposal: unknown[]) => makeClient({
-      row: { curation_state: 'auto', pending_change_sync_log_id: 53, ...row },
-      proposal: proposal as never,
-    });
-
     it('skips a key a curator claimed after the run, under its own name', async () => {
       grantScope();
       // A claim on a metadata key names the key (ADR-0077 decision 3), so the
       // skip list reaches it through `claimKeyFor` like any other claim, and
       // publishing reports the site's page as the curator's rather than
       // applying the source's over it.
-      const { client } = perKey(
+      const { client } = heldKeys(
         { metadata: { unescoUrl: U1 }, curated_fields: ['metadata.unescoUrl'] },
         [{ field: 'metadata.unescoUrl', old: U1, new: 'https://whc.unesco.org/en/list/208/gallery', held: true }],
       );
@@ -484,7 +227,7 @@ describe('the metadata column, which no single entry describes', () => {
       // catch-all and could be refused while the photograph landed -- a
       // photograph on the site under nobody's name. Now the object's credit is
       // `metadata.imageCredit`, so naming the picture answers both.
-      const { client, queries } = perKey(
+      const { client, queries } = heldKeys(
         { metadata: { imageCredit: { author: 'The old photograph\u2019s' } }, image_url: 'http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20by%20day.jpg' },
         [
           { field: 'imageUrl', old: 'http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20by%20day.jpg', new: 'http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20at%20dusk.jpg', held: true },
@@ -508,7 +251,7 @@ describe('the metadata column, which no single entry describes', () => {
       expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ heldLeftOpen: 0 }));
       const answers = queries
         .filter(q => q.sql.includes('INSERT INTO experience_held_decisions'))
-        .map(q => q.params[4]);
+        .map(q => q.params[3]);
       expect(answers.sort()).toEqual(['imageUrl', 'metadata.imageCredit']);
     });
 
@@ -518,7 +261,7 @@ describe('the metadata column, which no single entry describes', () => {
       // ordinary Commons miss. The stored credit names a photograph nobody will
       // see, so it may not stay; nobody is credited and the catalogue check
       // says so, which is the honest outcome.
-      const { client, queries } = perKey(
+      const { client, queries } = heldKeys(
         { metadata: { imageCredit: { author: 'The old photograph\u2019s' } }, image_url: 'http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20by%20day.jpg' },
         [
           { field: 'imageUrl', old: 'http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20by%20day.jpg', new: 'http://commons.wikimedia.org/wiki/Special:FilePath/Bam%20at%20dusk.jpg', held: true },
@@ -545,7 +288,7 @@ describe('the metadata column, which no single entry describes', () => {
       // when the rule landed. Refused whole rather than published without the
       // picture: dropping a value while clearing the pointer would leave it
       // proposed by every run and applied by none.
-      const { client, queries } = perKey({ image_url: null }, [
+      const { client, queries } = heldKeys({ image_url: null }, [
         { field: 'imageUrl', old: null, new: 'https://whc.unesco.org/document/141884', held: true },
       ]);
 
@@ -565,7 +308,7 @@ describe('the metadata column, which no single entry describes', () => {
       // the value lands on the object's prototype, `JSON.stringify` never sees
       // it, and the column is written without the fact the curator just
       // published -- success reported, nothing stored.
-      const { client, queries } = perKey(
+      const { client, queries } = heldKeys(
         { metadata: { a: 1 } },
         [{ field: 'metadata.__proto__', old: undefined, new: { hostile: true }, held: true }],
       );
@@ -587,7 +330,7 @@ describe('the metadata column, which no single entry describes', () => {
       // All but one of the cards holding a credit hold no picture change at all:
       // the run fetched the photographer of the picture the page has been
       // showing all along, and publishing that one fact names them.
-      const { client, queries } = perKey(
+      const { client, queries } = heldKeys(
         { metadata: {}, image_url: 'https://shown' },
         [{
           field: 'metadata.imageCredit', old: undefined,

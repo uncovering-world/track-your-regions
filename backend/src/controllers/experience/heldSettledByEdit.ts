@@ -36,6 +36,7 @@
  * the membership the place is shown under, so it answers that membership's
  * run alone, and another kind's type proposal stays open.
  */
+import { changeFieldsSql } from '../../db/changeFields.js';
 import type { PoolClient } from 'pg';
 import { isEmptyValue, jsonEquals } from '@tyr/shared/equality';
 import { sameSubjects, subjectLineOf } from '@tyr/shared/commemorates';
@@ -81,7 +82,7 @@ async function settleProposal(
 ): Promise<HeldSettled[]> {
   // The run's newest record of the place, the one its card and the decline read.
   const proposal = await client.query<{ changed_fields: ProposedField[] | null }>(
-    `SELECT changed_fields FROM experience_sync_changes
+    `SELECT ${changeFieldsSql('experience_sync_changes')} AS changed_fields FROM experience_sync_changes
       WHERE experience_id = $1 AND sync_log_id = $2
       ORDER BY id DESC LIMIT 1`,
     [lock.id, pointer],

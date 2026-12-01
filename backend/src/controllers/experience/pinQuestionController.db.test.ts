@@ -48,7 +48,7 @@ beforeEach(async () => {
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curated_fields,
        admission_pin_verdict, admission_pin_code, admission_pin_evidence,
        admission_question_verdict, admission_question_code, admission_question_evidence, admission_questioned_at)
-     SELECT $1, s.kind_id, s.id, $2, 'admitted', '["admission"]', 'refused', $3, $4, 'refused', $5, $6, NOW()
+     SELECT $1, s.kind_id, s.id, $2, 'admitted', '{admission}', 'refused', $3, $4, 'refused', $5, $6, NOW()
        FROM experience_sources s WHERE s.name = 'Art Museums' RETURNING id`,
     [FARNESINA, QID, ANSWERED.code, JSON.stringify(ANSWERED.evidence), ASKED.code, JSON.stringify(ASKED.evidence)],
   )).rows[0].id;
@@ -68,7 +68,7 @@ const membership = async () => (await pool.query<{
   admission: string; pinned: boolean; why: AdmissionWhy | null; pin_why: AdmissionWhy | null;
   admission_question_verdict: string | null;
 }>(
-  `SELECT admission, curated_fields ? 'admission' AS pinned,
+  `SELECT admission, ('admission' = ANY(curated_fields)) AS pinned,
           ${admissionWhySql('source_records', 'admission')} AS why, ${admissionWhySql('source_records', 'admission_pin')} AS pin_why,
           admission_question_verdict
      FROM source_records WHERE id = $1`,

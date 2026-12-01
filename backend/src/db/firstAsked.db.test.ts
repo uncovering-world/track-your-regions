@@ -1,9 +1,12 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
+import { firstAskedSql } from './changeFields.js';
+import { insertChange, type SpecField } from '../testSupport/changes.js';
 
 /**
- * A changeset row records, per proposed value, the run that first proposed it
- * (ADR-0174, #2229), stamped on insert by stamp_first_asked(), executed against
+ * A changeset records, per proposed value, the run that first proposed it
+ * (ADR-0174, #2229): a field row's by stamp_field_first_asked(), a part's in
+ * the contents by stamp_first_asked(), both on insert, executed against
  * PostgreSQL: the trigger reads the source's previous run for the place.
  *
  * The fixture is My Son Sanctuary as the Places of worship runs left it: a
@@ -24,24 +27,29 @@ async function run(): Promise<number> {
   return log.rows[0].id;
 }
 
-const held = (field: string, value: unknown) => ({ field, old: null, new: value, significance: 'minor', curatedConflict: false, held: true });
+const held = (field: string, value: unknown) => ({ field, old: null, new: value, held: true });
 
-async function propose(runId: number, fields: object[]): Promise<{ held_first_sync_log_id: number | null; first_asked: Record<string, Record<string, number>> | null }> {
-  const row = await pool.query(
-    `INSERT INTO experience_sync_changes (sync_log_id, experience_id, external_id, change_type, changed_fields)
-     VALUES ($1, $2, 'Q1056', 'held', $3) RETURNING held_first_sync_log_id, first_asked`,
-    [runId, PLACE, JSON.stringify(fields)],
+/** The change's date as the card reads it (`firstAskedSql`), and each field's own. */
+async function datesOf(change: number): Promise<{ first: number | null; fields: Record<string, number | null> }> {
+  const card = await pool.query<{ first: number | null }>(
+    `SELECT ${firstAskedSql('ch', 'held')} AS first FROM experience_sync_changes ch WHERE ch.id = $1`, [change],
   );
-  return row.rows[0];
+  const fields = await pool.query<{ field: string; first: number | null }>(
+    'SELECT field, first_asked_sync_log_id AS first FROM experience_sync_change_fields WHERE change_id = $1', [change],
+  );
+  return { first: card.rows[0].first, fields: Object.fromEntries(fields.rows.map(row => [row.field, row.first])) };
 }
 
-async function proposeContents(runId: number, contents: object): Promise<{ held_first_sync_log_id: number | null; first_asked: Record<string, Record<string, number>> | null }> {
-  const row = await pool.query(
-    `INSERT INTO experience_sync_changes (sync_log_id, experience_id, external_id, change_type, changed_fields, contents)
-     VALUES ($1, $2, 'Q1056', 'held', '[]'::jsonb, $3) RETURNING held_first_sync_log_id, first_asked`,
-    [runId, PLACE, JSON.stringify(contents)],
+async function propose(runId: number, fields: SpecField[]) {
+  return datesOf(await insertChange(pool, { syncLogId: runId, experienceId: PLACE, externalId: 'Q1056', changeType: 'held', fields }));
+}
+
+async function proposeContents(runId: number, contents: object) {
+  const change = await insertChange(pool, { syncLogId: runId, experienceId: PLACE, externalId: 'Q1056', changeType: 'held', contents });
+  const stored = await pool.query<{ contents: { locations: { changed: Array<{ fields: Array<{ firstAsked?: number }> }> } } }>(
+    'SELECT contents FROM experience_sync_changes WHERE id = $1', [change],
   );
-  return row.rows[0];
+  return { ...await datesOf(change), part: stored.rows[0].contents.locations.changed[0].fields[0].firstAsked };
 }
 
 async function clear(): Promise<void> {
@@ -75,8 +83,8 @@ describe('the run that first asked', () => {
     const second = await run();
     const again = await propose(second, [held('metadata.wikipediaUrl', ARTICLE)]);
 
-    expect(again.first_asked).toEqual({ held: { 'f:metadata.wikipediaUrl': first } });
-    expect(again.held_first_sync_log_id).toBe(first);
+    expect(again.fields).toEqual({ 'metadata.wikipediaUrl': first });
+    expect(again.first).toBe(first);
   });
 
   it('starts a new date where a run proposes a different value, or a new field beside an old one', async () => {
@@ -84,13 +92,13 @@ describe('the run that first asked', () => {
     await propose(first, [held('metadata.wikipediaUrl', ARTICLE)]);
     const second = await run();
     const changed = await propose(second, [held('metadata.wikipediaUrl', `${ARTICLE}_sanctuary`)]);
-    expect(changed.held_first_sync_log_id).toBe(second);
+    expect(changed.first).toBe(second);
 
     const third = await run();
     const added = await propose(third, [held('metadata.wikipediaUrl', `${ARTICLE}_sanctuary`), held('subtitle', 'Cham temples')]);
     // The newest question on the card is the subtitle, first asked now.
-    expect(added.first_asked).toEqual({ held: { 'f:metadata.wikipediaUrl': second, 'f:subtitle': third } });
-    expect(added.held_first_sync_log_id).toBe(third);
+    expect(added.fields).toEqual({ 'metadata.wikipediaUrl': second, subtitle: third });
+    expect(added.first).toBe(third);
   });
 
   it('keeps a part\'s date when the source renames the part', async () => {
@@ -101,13 +109,13 @@ describe('the run that first asked', () => {
     await proposeContents(first, part('Group A'));
     const second = await run();
     const renamed = await proposeContents(second, part('Group A towers'));
-    expect(renamed.first_asked).toEqual({ held: { 'p:locations:Q600139:coordinates': first } });
-    expect(renamed.held_first_sync_log_id).toBe(first);
+    expect(renamed.part).toBe(first);
+    expect(renamed.first).toBe(first);
   });
 
   it('leaves a row that holds nothing unstamped', async () => {
     const first = await run();
-    const row = await propose(first, [{ field: 'name', old: 'a', new: 'b', significance: 'minor', curatedConflict: false, held: false }]);
-    expect(row).toEqual({ held_first_sync_log_id: null, first_asked: null });
+    const row = await propose(first, [{ field: 'name', old: 'a', new: 'b' }]);
+    expect(row).toEqual({ first: null, fields: { name: null } });
   });
 });

@@ -21,9 +21,9 @@ async function placeClaiming(claims: string[]): Promise<string | null> {
     await pool.query(
       `INSERT INTO experiences (id, source_id, external_id, name, location, curated_fields)
        SELECT $1, id, 'metadata-claim-check-fixture', 'Garamba National Park',
-              ST_SetSRID(ST_MakePoint(29.25, 4.0), 4326), $2::jsonb
+              ST_SetSRID(ST_MakePoint(29.25, 4.0), 4326), $2::varchar[]
          FROM experience_sources WHERE name = 'UNESCO World Heritage Sites'`,
-      [PLACE, JSON.stringify(claims)],
+      [PLACE, claims],
     );
     return null;
   } catch (error) {
@@ -52,7 +52,7 @@ describe('experiences.curated_fields refuses a whole-column metadata claim', () 
   it('refuses the bare column name added to a place that holds per-key claims', async () => {
     expect(await placeClaiming(['metadata.website'])).toBeNull();
     await expect(pool.query(
-      `UPDATE experiences SET curated_fields = curated_fields || '["metadata"]'::jsonb WHERE id = $1`, [PLACE],
+      `UPDATE experiences SET curated_fields = array_append(curated_fields, 'metadata') WHERE id = $1`, [PLACE],
     )).rejects.toMatchObject({ code: '23514' });
   });
 });

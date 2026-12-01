@@ -63,6 +63,7 @@
 import { venueCountSql, venuesSql } from '../../db/readerPredicates.js';
 import { sameTypographySql, tidyLabelSql } from '../../services/sync/labelFold.js';
 import { pointsShownSql, pointClaimsAsHeldSql } from '../../db/placePoints.js';
+import { claimedSql } from '../../db/claims.js';
 
 /**
  * The stored point a record entry names, as a query body: `SELECT … FROM
@@ -106,7 +107,7 @@ export function recordedLocationSql(
                             FROM (SELECT el.id,
                                          (${tidyLabelSql('el.name')} IS NOT DISTINCT FROM ${tidyLabelSql(name)}
                                            OR ${sameTypographySql(name, 'el.name')}) AS named,
-                                         el.curated_fields ? 'name' AS renamed
+                                         ${claimedSql('el', 'name')} AS renamed
                                     FROM ${pointsShownSql(`${experienceId}`, 'el')}
                                    WHERE el.external_ref IS NOT DISTINCT FROM ${ref}
                                      AND el.missing_since IS NULL) AS cand
@@ -124,7 +125,7 @@ export function recordedLocationSql(
 export function recordedTreasureSql(
   { experienceId, ref }: { experienceId: string; ref: string },
 ): string {
-  return `SELECT t.id, t.name, t.artists, t.curated_fields ? 'artists' AS artists_curated,
+  return `SELECT t.id, t.name, t.artists, ${claimedSql('t', 'artists')} AS artists_curated,
                  t.year, t.image_url, t.treasure_type, t.wikipedia_url,
                  t.wikipedia_read_at IS NOT NULL AS wikipedia_read,
                  t.curated_fields, t.metadata->'imageCredit' AS image_credit,

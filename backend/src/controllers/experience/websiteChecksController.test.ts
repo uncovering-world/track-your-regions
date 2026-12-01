@@ -55,7 +55,8 @@ describe('the website check of a review card (#2165)', () => {
     const [sql, params] = mockedQuery.mock.calls[1];
     expect(params).toEqual([VILLA_D_ESTE]);
     expect(sql).toContain("e.metadata->>'website'");
-    expect(sql).toContain("f->>'field' = 'metadata.website'");
+    expect(sql).toContain("cf.field = 'metadata.website'");
+    expect(sql).toContain('experience_sync_change_fields cf');
     expect(sql).toContain('pending_change_sync_log_id');
   });
 

@@ -38,6 +38,7 @@
 
 import { HERITAGE_FIELDS } from '@tyr/shared/heritage';
 import { ADMISSION_ANSWER_ACTIONS } from '@tyr/shared/curationLog';
+import { claimedSql } from './claims.js';
 
 /** The two tables, named once. */
 export const MEMBERSHIPS = 'source_records';
@@ -372,7 +373,7 @@ export function sourcePlacesSql(experience = 'e', membership = 'sm'): string {
 export const MEMBERSHIP_CLAIMS: readonly string[] = ['type', ...Object.values(HERITAGE_FIELDS)];
 
 /**
- * The claims a source's proposal about a place meets, as a `jsonb` array: the
+ * The claims a source's proposal about a place meets, as an array: the
  * place's own `curated_fields`, and the claims the membership of the proposing
  * source holds of `MEMBERSHIP_CLAIMS` — the type within a kind is the
  * membership's (ADR-0084), and so is a curator's pin on it, as a corrected World
@@ -381,17 +382,16 @@ export const MEMBERSHIP_CLAIMS: readonly string[] = ['type', ...Object.values(HE
  */
 export function claimsFacingSql(experience: string, source: string): string {
   const held = MEMBERSHIP_CLAIMS.map((claim) => `'${claim}'`).join(', ');
-  return `(COALESCE(${experience}.curated_fields, '[]'::jsonb) || COALESCE((
-          SELECT jsonb_agg(c.claim)
+  return `(${experience}.curated_fields || COALESCE((
+          SELECT array_agg(c.claim)
             FROM ${MEMBERSHIPS} cm
-            CROSS JOIN LATERAL jsonb_array_elements(
-                   CASE WHEN jsonb_typeof(cm.curated_fields) = 'array' THEN cm.curated_fields ELSE '[]'::jsonb END) c(claim)
+            CROSS JOIN LATERAL unnest(cm.curated_fields) c(claim)
            WHERE cm.experience_id = ${experience}.id AND cm.source_id = ${source}
-             AND c.claim #>> '{}' IN (${held})), '[]'::jsonb))`;
+             AND c.claim IN (${held})), '{}'::varchar[]))`;
 }
 
 /**
- * The claims of `MEMBERSHIP_CLAIMS` one membership holds, as a `jsonb` array
+ * The claims of `MEMBERSHIP_CLAIMS` one membership holds, as an array
  * of strings: `membership` is the alias of a `source_records` row in the
  * statement. A publish reads its membership's this way, so a held proposal
  * meets a corrected World Heritage fact as the run's next reading does.
@@ -399,10 +399,9 @@ export function claimsFacingSql(experience: string, source: string): string {
 export function membershipClaimsSql(membership: string): string {
   const held = MEMBERSHIP_CLAIMS.map((claim) => `'${claim}'`).join(', ');
   return `COALESCE((
-          SELECT jsonb_agg(c.claim)
-            FROM jsonb_array_elements_text(
-                   CASE WHEN jsonb_typeof(${membership}.curated_fields) = 'array' THEN ${membership}.curated_fields ELSE '[]'::jsonb END) c(claim)
-           WHERE c.claim IN (${held})), '[]'::jsonb)`;
+          SELECT array_agg(c.claim)
+            FROM unnest(${membership}.curated_fields) c(claim)
+           WHERE c.claim IN (${held})), '{}'::varchar[])`;
 }
 
 /**
@@ -481,11 +480,11 @@ export function admissionWhySql(alias: string, which: 'admission' | 'admission_p
  * `alias` is the membership alias.
  *
  * No `COALESCE`, unlike the place's pins: the membership's `curated_fields`
- * is `NOT NULL DEFAULT '[]'`, so `?` answers false rather than NULL on a row
- * nobody has curated.
+ * is `NOT NULL DEFAULT '{}'`, so the test answers false rather than NULL on a
+ * row nobody has curated.
  */
 export function admissionPinnedSql(alias = 'm'): string {
-  return `${alias}.curated_fields ? 'admission'`;
+  return claimedSql(alias, 'admission');
 }
 
 /** The acts that answer a refusal, and the run's that asks it again, as an SQL list of constants. */
@@ -733,7 +732,7 @@ export function descriptionAdaptedSql(experience = 'e'): string {
 }
 
 function descriptionClaimedSql(experience: string): string {
-  return `(COALESCE(${experience}.curated_fields, '[]'::jsonb) ? 'description')`;
+  return claimedSql(experience, 'description');
 }
 
 /**

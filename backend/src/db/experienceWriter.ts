@@ -24,6 +24,7 @@
 
 import type { PoolClient } from 'pg';
 import { OBJECT_LOCK, placeLockOrderSql } from './locks.js';
+import { claimedSql, withClaimSql, withoutClaimSql } from './claims.js';
 import { DESCRIPTION_SOURCE_ID, MEMBERSHIPS } from './membership.js';
 import { offeredLocationSql, placeStandsAtSql, publishedContentSql, shownByPartsSql } from './readerPredicates.js';
 import { madeOfSql, shownBySql } from './placePoints.js';
@@ -306,9 +307,7 @@ export async function anchorToItsPoint(
   const anchored = await client.query(
     `UPDATE experiences e
         SET location = ST_SetSRID(ST_MakePoint($2, $3), 4326),
-            curated_fields = CASE WHEN e.curated_fields ? 'location'
-                                  THEN e.curated_fields
-                                  ELSE COALESCE(e.curated_fields, '[]'::jsonb) || '["location"]'::jsonb END,
+            curated_fields = ${withClaimSql('e', 'location')},
             -- Stamped by hand like every other writer of this table: there is
             -- no trigger, and both columns above are ones a reader is served
             -- from, so a row left reporting the time of whatever last touched
@@ -408,7 +407,7 @@ export async function insertCuratedExperience(
       -- The curator wrote the description, so it is claimed from the start: a
       -- merge that later brings a source's membership here neither credits the
       -- text to that source nor lets its next run replace it (ADR-0149).
-      CASE WHEN $4::text IS NOT NULL THEN '["description"]'::jsonb ELSE '[]'::jsonb END
+      CASE WHEN $4::text IS NOT NULL THEN ARRAY['description']::varchar[] ELSE '{}'::varchar[] END
     ) RETURNING id
   `, [
     row.sourceId, row.externalId, row.name, row.description,
@@ -434,8 +433,8 @@ export async function returnSeparatedUnescoText(
   await client.query(
     `UPDATE experiences o
         SET description = f.description,
-            curated_fields = (COALESCE(o.curated_fields, '[]'::jsonb) - 'description')
-              || CASE WHEN COALESCE(f.curated_fields, '[]'::jsonb) ? 'description' THEN '["description"]'::jsonb ELSE '[]'::jsonb END,
+            curated_fields = ${withoutClaimSql('o', 'description')}
+              || CASE WHEN ${claimedSql('f', 'description')} THEN ARRAY['description']::varchar[] ELSE '{}'::varchar[] END,
             metadata = (COALESCE(o.metadata, '{}'::jsonb) - 'unesco' - 'descriptionAdaptedFrom')
               || jsonb_strip_nulls(jsonb_build_object('unesco', f.metadata -> 'unesco',
                                                       'descriptionAdaptedFrom', f.metadata -> 'descriptionAdaptedFrom'))
@@ -459,9 +458,9 @@ export async function releaseUnescoText(client: PoolClient, place: LockedExperie
     `UPDATE experiences e
         SET description = CASE WHEN own.kept THEN e.description END,
             curated_fields = CASE WHEN own.kept THEN e.curated_fields
-                                  ELSE COALESCE(e.curated_fields, '[]'::jsonb) - 'description' END,
+                                  ELSE ${withoutClaimSql('e', 'description')} END,
             metadata = COALESCE(e.metadata, '{}'::jsonb) - 'unesco' - 'descriptionAdaptedFrom'
-       FROM (SELECT p.id, COALESCE(p.curated_fields, '[]'::jsonb) ? 'description'
+       FROM (SELECT p.id, ${claimedSql('p', 'description')}
                           AND p.metadata->>'descriptionAdaptedFrom' IS NULL AS kept
                FROM experiences p WHERE p.id = $1) own
       WHERE e.id = own.id`,
@@ -511,7 +510,7 @@ export async function insertSeparatedExperience(
                 THEN 'separated-' || next.id ELSE m.external_id END,
            COALESCE(m.reported_name, e.name), e.name_local,
            CASE WHEN m.reported_name IS NULL THEN e.subtitle ELSE m.reported_subtitle END,
-           CASE WHEN m.source_id = $3 AND NOT (COALESCE(e.curated_fields, '[]'::jsonb) ? 'description' AND e.metadata->>'descriptionAdaptedFrom' IS NULL) THEN e.description END, e.tags, stands.point,
+           CASE WHEN m.source_id = $3 AND NOT (${claimedSql('e', 'description')} AND e.metadata->>'descriptionAdaptedFrom' IS NULL) THEN e.description END, e.tags, stands.point,
            e.country_codes, e.country_names,
            CASE WHEN m.reported_name IS NULL THEN e.image_url ELSE m.reported_image_url END,
            -- What OpenStreetMap said goes only with the outline it is about;
@@ -531,9 +530,9 @@ export async function insertSeparatedExperience(
            CASE WHEN e.boundary_source_id = m.source_id THEN m.source_id END,
            -- A curator's edit of UNESCO's text stays theirs on the place it
            -- goes to; a description a curator wrote as their own stays behind.
-           CASE WHEN m.source_id = $3 AND COALESCE(e.curated_fields, '[]'::jsonb) ? 'description'
+           CASE WHEN m.source_id = $3 AND ${claimedSql('e', 'description')}
                      AND e.metadata->>'descriptionAdaptedFrom' IS NOT NULL
-                THEN '["description"]'::jsonb ELSE '[]'::jsonb END
+                THEN ARRAY['description']::varchar[] ELSE '{}'::varchar[] END
       FROM next, experiences e
       JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id AND m.id = $2
       -- The membership's view of the point, else where the original stands: a

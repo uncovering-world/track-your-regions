@@ -287,7 +287,10 @@ describe('a picture with nobody credited', () => {
   });
 
   it("asks it of a component's own picture, through its object's contents record (#1270)", () => {
-    const pointArm = sql.slice(sql.lastIndexOf('UNION ALL'), sql.indexOf('FROM experience_locations el'));
+    // The arm from its own SELECT to its credit flag: the held fragments inside
+    // it carry a UNION ALL and a FROM of their own.
+    const pointStart = sql.indexOf("SELECT 'point'");
+    const pointArm = sql.slice(pointStart, sql.indexOf('AS credit_waiting', pointStart));
     expect(pointArm).toContain("'point'");
     expect(pointArm).toMatch(/contents.*'locations'.*'changed'/);
     expect(pointArm).toContain("c -> 'item' ->> 'ref' = el.external_ref");
@@ -319,23 +322,14 @@ describe('a picture with nobody credited', () => {
     })).not.toContain('waiting');
   });
 
-  it('finds a held credit in either record shape', () => {
-    // Two record shapes: an `imageCredit` key inside a payload (the catch-all's
-    // shape) and, since ADR-0039, an entry of its own whose value *is* the
-    // credit. A test for the key alone answers false for
-    // every card a run files from here -- measured against the live catalogue
-    // mid-transition, 199 rows would still have said "waiting" and 1315 would
-    // have flipped to "a sync run has to fetch one", which is the other of the
-    // two sentences this check exists to tell apart.
-    expect(sql).toContain("f->>'field' = 'metadata.imageCredit'");
-    expect(sql).toContain("f->>'field' = 'metadata' AND f->'new' ? 'imageCredit'");
-    // And that the entry carries a credit, not merely its name. A run that
-    // *removes* one files an entry under the same name with no new value -- the
-    // shape `creditPin`'s remaining live arm exists for -- and the older test
-    // asked this implicitly by looking for the key. Without it the report says
-    // "its author fetched and waiting on a curator" over a row where nobody is
-    // on offer, which is the same confusion in the other direction.
-    expect(sql).toContain("jsonb_typeof(f->'new') = 'object'");
+  it('finds a held credit by its own entry, and only one that carries a credit', () => {
+    // Since ADR-0039 the credit is an entry of its own whose value *is* the
+    // credit. A run that *removes* one files an entry under the same name with
+    // no new value, and naming that "its author fetched and waiting on a
+    // curator" would describe a row where nobody is on offer.
+    expect(sql).toContain("cfe.field = 'metadata.imageCredit'");
+    expect(sql).toContain("jsonb_typeof(cfe.new) = 'object'");
+    expect(sql).not.toContain("f->'new' ? 'imageCredit'");
   });
 
   it('stops saying "waiting" only for a credit a curator refused, not for one they published', () => {
@@ -351,9 +345,9 @@ describe('a picture with nobody credited', () => {
     // answer recorded against Ancient City of Damascus the answered predicate
     // says "not waiting" and the refused one says "waiting"; with a `refused`
     // answer both say "not waiting".
-    expect(sql).toContain(collapse(heldFieldRefusedSql('e.id', 'ch.sync_log_id')));
-    expect(sql).toContain(collapse(heldPartRefusedSql('e.id', "'treasures'")));
-    expect(sql).not.toContain(collapse(heldFieldAnsweredSql('e.id', 'ch.sync_log_id')));
+    expect(sql).toContain(collapse(heldFieldRefusedSql('e.id', 'ch.sync_log_id', 'cfe')));
+    expect(sql).toContain(collapse(heldPartRefusedSql('e.id', "'treasures'", 'ch.sync_log_id')));
+    expect(sql).not.toContain(collapse(heldFieldAnsweredSql('e.id', 'ch.sync_log_id', 'cfe')));
   });
 
   it('names the host, since which licence applies depends on where the picture is from', () => {
@@ -404,8 +398,10 @@ describe('picture-the-product-may-not-show', () => {
     // photograph on show needing a photographer, and sent an admin to a run
     // that could not have fetched one.
     const credit = collapse(catalogueAssertions.find(a => a.id === 'picture-with-nobody-credited')!.sql);
-    const objectArm = credit.slice(0, credit.indexOf('UNION ALL'));
-    const workArm = credit.slice(credit.indexOf('UNION ALL'));
+    // Split at each arm's own SELECT: the held fragments inside an arm carry a UNION ALL.
+    const workAt = credit.indexOf("SELECT 'work'");
+    const objectArm = credit.slice(0, workAt);
+    const workArm = credit.slice(workAt, credit.indexOf("SELECT 'point'"));
     expect(objectArm).toMatch(/AND \(e\.image_url LIKE '\/images\/%' OR \(\(lower\(split_part/);
     expect(workArm).toMatch(/AND \(t\.image_url LIKE '\/images\/%' OR \(\(lower\(split_part/);
   });

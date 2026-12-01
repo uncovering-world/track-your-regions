@@ -69,11 +69,15 @@ function makeClient(opts: ClientOptions = {}) {
         if (sql.includes('experience_held_decisions') && sql.includes('SELECT NULL::text AS kind')) {
           return { rows: opts.answered ?? [] };
         }
-        if (sql.includes('SELECT changed_fields')) {
+        if (sql.includes('AS changed_fields, contents FROM')) {
           return { rows: opts.proposal === null ? [] : [opts.proposal ?? { changed_fields: [] }] };
         }
         // The lock, in a statement of its own, then the read (`db/locks.ts`).
         if (sql.includes(OBJECT_LOCK)) return { rows: [{ id: 5 }] };
+        // The record or work a held part's answer is keyed by (`recordHeldAnswers`).
+        if (sql.includes('AS record,') && sql.includes('AS work')) {
+          return { rows: [{ record: params?.[1] === 'locations' ? 901 : null, work: params?.[1] === 'treasures' ? 902 : null, location: null }] };
+        }
         if (sql.includes('arrival.withdrawal_deferred_for_location_id')) return { rows: [{ id: opts.movedPoint ?? null }] };
         if (sql.includes('m.id AS membership_id')) {
           // The pointer is the membership's (#822), read in the statement after
@@ -305,9 +309,12 @@ describe('declineHeldValue', () => {
     // namesake on 21 August, and a curator says no to that value without
     // claiming the column.
     const insert = queries.find(q => q.sql.includes('INSERT INTO experience_held_decisions'));
-    expect(insert?.params).toContain('treasures');
-    expect(insert?.params).toContain('Q782639');
+    // Keyed by the work the reference resolves to, not by the part's name.
+    const lookup = queries.find(q => q.sql.includes('AS record,') && q.sql.includes('AS work'));
+    expect(lookup?.params).toEqual([1138, 'treasures', 'Q782639', 'The Wine Glass']);
+    expect(insert?.params.slice(0, 4)).toEqual([1138, null, 902, 'artist']);
     expect(insert?.params).toContain(JSON.stringify('Jan Vermeer van Haarlem the Elder'));
+    expect(insert?.params[7]).toBe(68);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
       declinedFields: [],
       declinedParts: [{ kind: 'treasures', name: 'The Wine Glass', fields: ['artist'] }],

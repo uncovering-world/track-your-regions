@@ -1,4 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { insertChange } from '../../testSupport/changes.js';
 import { pool } from '../../db/index.js';
 import { picturesOfPlace } from './pictureClassesController.js';
 
@@ -68,16 +69,14 @@ describe("the pictures a place's review card shows (#2192)", () => {
       `INSERT INTO experience_sync_logs (source_id, status, completed_at, mode) VALUES (2, 'success', NOW(), 'live') RETURNING id`,
     );
     syncLogs.push(log.rows[0].id);
-    await pool.query(
-      `INSERT INTO experience_sync_changes (sync_log_id, experience_id, external_id, change_type, changed_fields, contents)
-       VALUES ($1, $2, 'Q9466001', 'held', $3, $4)`,
-      [log.rows[0].id, PLACE,
-        JSON.stringify([{ field: 'imageUrl', new: commons('Museum%20proposed.jpg'), held: true }]),
-        JSON.stringify({ treasures: { changed: [{
+    await insertChange(pool, {
+      syncLogId: log.rows[0].id, experienceId: PLACE, externalId: 'Q9466001', changeType: 'held',
+      fields: [{ field: 'imageUrl', new: commons('Museum%20proposed.jpg'), held: true }],
+      contents: { treasures: { changed: [{
           item: { name: 'Q-work-9466-00', ref: 'Q-work-9466-00' },
           fields: [{ field: 'imageUrl', old: commons('Q-work-9466-00.jpg'), new: commons('Tablet%20engraving%201865.jpg'), held: true }],
-        }] } })],
-    );
+        }] } },
+    });
     await pool.query('UPDATE source_records SET pending_change_sync_log_id = $2 WHERE id = $1', [membership, log.rows[0].id]);
 
     const pictures = await picturesOfPlace(PLACE);

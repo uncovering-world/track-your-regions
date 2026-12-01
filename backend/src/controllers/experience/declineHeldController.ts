@@ -22,6 +22,7 @@
  * something was refused.
  */
 
+import { changeFieldsSql } from '../../db/changeFields.js';
 import type { z } from 'zod/v4';
 import type { DeclineHeldResult, DeclinedPart } from '../../api/responses/curation.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
@@ -184,7 +185,7 @@ export async function refuseUnderLock(
     }
 
     const proposal = await client.query(
-      `SELECT changed_fields, contents FROM experience_sync_changes
+      `SELECT ${changeFieldsSql('experience_sync_changes')} AS changed_fields, contents FROM experience_sync_changes
         WHERE experience_id = $1 AND sync_log_id = $2
         ORDER BY id DESC LIMIT 1`,
       [experienceId, pointer],

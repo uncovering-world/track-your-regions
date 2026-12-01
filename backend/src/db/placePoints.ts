@@ -42,6 +42,7 @@
  * counts as visited when its own place is.
  */
 
+import { claimedSql } from './claims.js';
 import {
   MEMBERSHIPS, componentRecordSql, kindRecordSql, placeHoldsKindSql, placeOfferedSql, siteMembershipSql,
 } from './membership.js';
@@ -196,12 +197,12 @@ export function partOfFactsSql(place: string): string {
              'name', whole_facts.name,
              'unesco_id', site_facts.external_id,
              'unesco_url', whole_facts.metadata->>'unescoUrl',
-             'component_ref', part_ref.external_id)
+             'component_ref', part_rec.external_id)
            FROM experience_parts part_facts
            JOIN experiences whole_facts ON whole_facts.id = part_facts.whole_id
            LEFT JOIN ${MEMBERSHIPS} site_facts ON part_facts.reason = 'component' AND ${siteMembershipSql('site_facts', 'part_facts')}
-           LEFT JOIN ${MEMBERSHIPS} part_ref ON part_ref.experience_id = part_facts.part_id
-                                            AND part_ref.whole_id = part_facts.whole_id AND ${componentRecordSql('part_ref')}
+           LEFT JOIN ${MEMBERSHIPS} part_rec ON part_rec.experience_id = part_facts.part_id
+                                            AND part_rec.whole_id = part_facts.whole_id AND ${componentRecordSql('part_rec')}
           WHERE part_facts.part_id = ${place} AND part_facts.whole_id = ${wholeOfSql(place)})`;
 }
 
@@ -340,7 +341,7 @@ function pointNameBySql(point: string, kinded: string): string {
   const own = `CASE WHEN NOT names_nothing(${point}.name) THEN ${point}.name END`;
   return `CASE WHEN ${pointOfPartSql(point)}
                THEN (SELECT CASE WHEN ${kinded} THEN COALESCE(${own}, prt_name.name)
-                                 WHEN NOT names_nothing(${point}.name) OR prt_name.curated_fields ? 'name'
+                                 WHEN NOT names_nothing(${point}.name) OR ${claimedSql('prt_name', 'name')}
                                       OR prt_name.metadata ? 'wikipediaUrl' OR NOT ${pointOfComponentSql(point)}
                                  THEN prt_name.name END
                        FROM experiences prt_name WHERE prt_name.id = ${point}.experience_id)
@@ -410,12 +411,12 @@ export function pointClaimsAsHeldSql(point = 'el'): string {
 /** A point's claims, `kinded` saying over `prt_own` whether its part names itself. */
 function pointClaimsBySql(point: string, kinded: string): string {
   return `CASE WHEN ${pointOfPartSql(point)}
-               THEN (SELECT COALESCE(jsonb_agg(DISTINCT claim), '[]'::jsonb)
-                       FROM (SELECT jsonb_array_elements_text(${point}.curated_fields) AS claim
+               THEN (SELECT COALESCE(array_agg(DISTINCT claim), '{}')::varchar[]
+                       FROM (SELECT unnest(${point}.curated_fields) AS claim
                              UNION
                              SELECT CASE prt_claim WHEN 'subtitle' THEN 'description' ELSE prt_claim END
                                FROM experiences prt_own,
-                                    jsonb_array_elements_text(COALESCE(prt_own.curated_fields, '[]'::jsonb)) AS prt_claim
+                                    unnest(prt_own.curated_fields) AS prt_claim
                               WHERE prt_own.id = ${point}.experience_id
                                 AND (prt_claim IN ('image_url', 'subtitle', 'metadata.wikipediaUrl')
                                      OR (prt_claim = 'name' AND NOT ${kinded}))) claims)
@@ -454,7 +455,7 @@ export function pointItemSql(point = 'el'): string {
  * among the claims of its line's record.
  */
 export function pointItemClaimedSql(point = 'el'): string {
-  return `COALESCE(${pointRecordSql(point, 'pc_rec', "pc_rec.curated_fields ? 'wikidata_items'")}, false)`;
+  return `COALESCE(${pointRecordSql(point, 'pc_rec', claimedSql('pc_rec', 'wikidata_items'))}, false)`;
 }
 
 /**
@@ -517,7 +518,7 @@ export function pointRoughSql(point = 'el'): string {
   // The place holds a rough record, or the point a stored reason: an
   // uncorrelated set, hashed once per statement, so every other point is
   // answered without a lookup.
-  return `CASE WHEN ${point}.curated_fields ? 'location' THEN NULL
+  return `CASE WHEN ${claimedSql(point, 'location')} THEN NULL
                WHEN ${point}.approximate IS NOT NULL
                  OR ${point}.experience_id IN (SELECT rough_place.experience_id FROM ${MEMBERSHIPS} rough_place
                                                 WHERE rough_place.reported_location_rough IS NOT NULL)

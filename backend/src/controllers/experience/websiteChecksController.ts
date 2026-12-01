@@ -17,6 +17,7 @@
  * its source replaced). Scoped as the place's curation is.
  */
 
+import { CHANGE_FIELDS } from '../../db/changeFields.js';
 import type { z } from 'zod/v4';
 import type { WebsiteChecks } from '../../api/responses/curation.js';
 import { pool } from '../../db/index.js';
@@ -33,12 +34,12 @@ const MAX_WEBSITES = 6;
 /** The websites a card about place `$1` shows, distinct, the place's own first. */
 const WEBSITES_SQL = `
   WITH held AS (
-    SELECT ch.changed_fields
+    SELECT ch.id
       FROM experience_sync_changes ch
       JOIN ${MEMBERSHIPS} m ON m.experience_id = ch.experience_id AND m.pending_change_sync_log_id = ch.sync_log_id
      WHERE ch.experience_id = $1
     UNION ALL
-    (SELECT ch.changed_fields FROM experience_sync_changes ch
+    (SELECT ch.id FROM experience_sync_changes ch
        JOIN experiences e ON e.id = ch.experience_id
        JOIN experience_sync_logs l ON l.id = ch.sync_log_id
       WHERE ch.experience_id = $1 AND ${conflictChangeOpenSql('e', 'ch', 'l')}
@@ -46,8 +47,8 @@ const WEBSITES_SQL = `
   ), urls AS (
     SELECT 0 AS rank, e.metadata->>'website' AS url FROM experiences e WHERE e.id = $1
     UNION ALL
-    SELECT 1, f->>'new' FROM held, jsonb_array_elements(held.changed_fields) f
-     WHERE f->>'field' = 'metadata.website' AND jsonb_typeof(f->'new') = 'string'
+    SELECT 1, cf.new #>> '{}' FROM held JOIN ${CHANGE_FIELDS} cf ON cf.change_id = held.id
+     WHERE cf.field = 'metadata.website' AND jsonb_typeof(cf.new) = 'string'
   )
   SELECT url FROM urls WHERE NULLIF(url, '') IS NOT NULL
    GROUP BY url ORDER BY min(rank), url LIMIT ${MAX_WEBSITES}`;

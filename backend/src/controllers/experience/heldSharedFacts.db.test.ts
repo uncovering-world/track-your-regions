@@ -1,4 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { insertChange, type SpecField } from '../../testSupport/changes.js';
 import { pool } from '../../db/index.js';
 import { publishUnderLock } from './publishController.js';
 import { refuseUnderLock } from './declineHeldController.js';
@@ -30,7 +31,7 @@ async function clear(): Promise<void> {
 }
 
 /** A run of `source` that held the statue's new year, and the place's own fields given. */
-async function heldRun(source: number, placeFields: object[] = []): Promise<number> {
+async function heldRun(source: number, placeFields: SpecField[] = []): Promise<number> {
   const log = await pool.query<{ id: number }>(
     `INSERT INTO experience_sync_logs (source_id, status, completed_at) VALUES ($1, 'success', NOW()) RETURNING id`,
     [source],
@@ -41,12 +42,10 @@ async function heldRun(source: number, placeFields: object[] = []): Promise<numb
     item: { ref: STATUE, name: 'Apollo' },
     fields: [{ field: 'year', old: -350, new: 120, significance: 'minor', curatedConflict: false, held: true }],
   }];
-  await pool.query(
-    `INSERT INTO experience_sync_changes (sync_log_id, experience_id, external_id, change_type, changed_fields, contents)
-     VALUES ($1, $2, 'Q9460001', 'held', $3, $4)`,
-    [logId, MUSEUM, JSON.stringify(placeFields),
-      JSON.stringify({ treasures: { added: [], withdrawn: [], returned: [], changed } })],
-  );
+  await insertChange(pool, {
+    syncLogId: logId, experienceId: MUSEUM, externalId: 'Q9460001', changeType: 'held', fields: placeFields,
+    contents: { treasures: { added: [], withdrawn: [], returned: [], changed } },
+  });
   await pool.query(
     'UPDATE source_records SET pending_change_sync_log_id = $3 WHERE experience_id = $1 AND source_id = $2',
     [MUSEUM, source, logId],

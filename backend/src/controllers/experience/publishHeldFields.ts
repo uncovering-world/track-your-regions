@@ -4,7 +4,7 @@
  * Its own module because it is its own responsibility, and because it has no
  * dependency on the transaction shell that calls it — no lock, no refusal, no
  * audit row, no pool. What lives here is the answer to one question: given the
- * `changed_fields` a gated run recorded rather than wrote, which columns does
+ * fields a gated run recorded rather than wrote, which columns does
  * publishing assign, and which does it deliberately leave alone? The shapes that
  * makes hard are all per-column — a jsonb column assigned whole, one geometry
  * built from a pair, and the two columns no single changeset entry describes:
@@ -16,6 +16,7 @@
  * contents, the released withdrawal, the placement and the audit line.
  */
 
+import { changeFieldsSql } from '../../db/changeFields.js';
 import {
   CURATED_KEY_BY_FIELD, METADATA_CLAIM_PREFIX, NAME_LOCAL_CLAIM_PREFIX, claimKeyFor, claimedMetadataKeys,
 } from '../../services/sync/changeSet.js';
@@ -32,7 +33,7 @@ import type { PoolClient } from 'pg';
 import { isDisplayablePictureUrl } from '../../types/urlSafety.js';
 import { tidyLabel } from '@tyr/shared/labels';
 
-/** One entry of a run's `changed_fields`, as the changeset stores it. */
+/** One field a run proposed, as its field row reads (`changeFieldsSql`). */
 export interface ProposedField {
   field: string;
   old?: unknown;
@@ -47,8 +48,7 @@ export interface ProposedField {
  *
  * Every `metadata.<key>` does, and since ADR-0039 that is every key a source can
  * name — `metadata.imageCredit`, `metadata.website`, whatever a portal invents
- * next — plus the bare `metadata` a card filed earlier still carries. The test
- * is the prefix, deliberately, and not a lookup in `CURATED_KEY_BY_FIELD`: that
+ * next. The test is the prefix, deliberately, and not a lookup in `CURATED_KEY_BY_FIELD`: that
  * map answers a different question (which claim protects a field) and names only
  * three of these, so a reader checking `metadata.website` against it would find
  * nothing and conclude the field goes looking for a column of its own.
@@ -58,7 +58,7 @@ export interface ProposedField {
  * resolves them together.
  */
 export function isMetadataField(field: string): boolean {
-  return field === 'metadata' || field.startsWith(METADATA_CLAIM_PREFIX);
+  return field.startsWith(METADATA_CLAIM_PREFIX);
 }
 
 /**
@@ -66,13 +66,10 @@ export function isMetadataField(field: string): boolean {
  *
  * The second column an entry cannot be assigned from, and for the same reason
  * (#728): a run records each language that differs as `nameLocal.<lang>`, and
- * six of those are one jsonb column. The bare `nameLocal` a card filed before
- * that still carries belongs to the family too — it named the whole map, which
- * `mergedFromEntries` replaces wholesale exactly as it does a metadata
- * catch-all.
+ * six of those are one jsonb column.
  */
 export function isNameLocalField(field: string): boolean {
-  return field === 'nameLocal' || field.startsWith(NAME_LOCAL_CLAIM_PREFIX);
+  return field.startsWith(NAME_LOCAL_CLAIM_PREFIX);
 }
 
 /** A field publishing resolves against the stored column rather than assigning. */
@@ -186,10 +183,8 @@ export function releasedOnTheWhole(field: string, shownByParts: unknown): boolea
  * Since ADR-0039 a run reports the credit as `metadata.imageCredit`, a fact with
  * its own answer cell, and the rule that keeps it with its picture is a coupling
  * of two selections in `heldSelection.ts` — at both levels, as it always was for
- * a work. What is left here is the column rule for the shapes that coupling does
- * not reach: a picture landing while the run's own credit entry drops the key, and a card
- * filed before ADR-0039, whose credit rides inside a `metadata` catch-all with
- * no name of its own and can therefore still be refused while the picture lands.
+ * a work. What is left here is the column rule for the shape that coupling does
+ * not reach: a picture landing while the run's own credit entry drops the key.
  */
 const CREDIT_KEY = 'imageCredit';
 /** The changeset name for the object's credit, now that every key has one. */
@@ -204,39 +199,14 @@ function creditOf(metadata: unknown): unknown {
 /** What the credit must become, or null where the entries may decide it. */
 export type CreditPin = { value: unknown } | null;
 
-/**
- * What the run proposes for the object's credit, and what stands against it.
- *
- * Two record shapes answer to this, and both are live at once. A run since the
- * per-key change records the credit as its own `metadata.imageCredit` entry — a
- * fact with its own two buttons. A card filed before it carries the credit
- * inside the `metadata` catch-all, with no name of its own, and those cards keep
- * standing until a run re-proposes: a changeset is what happened and is never
- * rewritten (`heldDecisions.ts`). So the rule reads the named entry first and
- * falls back to the catch-all's key.
- *
- * The answer is fetched against whichever entry supplied the value, for the
- * reason the pin exists at all: a refused proposal must not steer what the
- * column may come to hold.
- */
+/** What the run proposes for the object's credit: its own `metadata.imageCredit` entry. */
 interface CreditProposal {
   value: unknown;
-  answer?: HeldAnswer;
 }
 
-function creditProposal(
-  held: ReadonlyArray<ProposedField>, answered: ReadonlyMap<string, HeldAnswer>,
-): CreditProposal | undefined {
+function creditProposal(held: ReadonlyArray<ProposedField>): CreditProposal | undefined {
   const own = held.find(field => field.field === CREDIT_FIELD);
-  if (own !== undefined) {
-    return { value: own.new, answer: answered.get(heldRowKey(objectRow(CREDIT_FIELD))) };
-  }
-  const catchAll = held.find(field => field.field === 'metadata');
-  if (catchAll === undefined) return undefined;
-  return {
-    value: creditOf(catchAll.new),
-    answer: answered.get(heldRowKey(objectRow('metadata'))),
-  };
+  return own === undefined ? undefined : { value: own.new };
 }
 
 /**
@@ -244,33 +214,17 @@ function creditProposal(
  * what.
  *
  * The rule is one sentence — **the stored credit is the credit of the stored
- * picture** — and it bites in three shapes, all of them requiring the run to
- * have said something about the credit at all: its own `metadata.imageCredit`
- * entry since ADR-0039, or the key inside a catch-all on a card filed before
- * it. `creditProposal` resolves either into one answer:
+ * picture** — and it bites in two shapes, both requiring the run to have said
+ * something about the credit at all, in its own `metadata.imageCredit` entry.
+ * A curator cannot refuse that entry and publish the picture, since `partnerOf`
+ * answers the two together:
  *
  * - this call writes the picture, so the row is about to show the run's
  *   photograph and must carry the credit that row gives for it — or none,
  *   where that row drops the key: no credit beats the last photographer's name
  *   under a photograph they did not take;
- * - the same, where a curator has **refused** that row. The refused value may
- *   not be written, because refusing writes nothing (ADR-0038 decision 2), and
- *   the stored one names a photograph nobody will see any more — so the row is
- *   published with nobody credited, which `picture-with-nobody-credited`
- *   reports. The one place a refusal reaches what a reader sees, and only on a
- *   card filed before ADR-0039: `partnerOf` now makes a credit unrefusable
- *   without its picture at **both** levels, so on anything a run files from here
- *   the two answers cannot be separated. An older card's credit has no name of
- *   its own to pair with, which is why the arm stays;
  * - the run offers a *different* picture and this call is not writing it, so
  *   the row keeps the one it shows and the stored credit with it.
- *
- * A prior **publication** of the credit's row is deliberately not a fourth
- * shape. The arm above may have withheld the run's credit when that row was
- * answered, on a card whose picture was still open and different, so "published"
- * is no evidence that the column holds it; publishing the picture afterwards
- * finishes what that call had to leave, and `creditMoves` is what keeps it from
- * writing where the column already agrees.
  *
  * Everywhere else the pin is null and the entries decide — the run that
  * proposes nothing about the credit included, which is the run *asserting* the
@@ -298,23 +252,10 @@ function creditPin(
   // picture.
   if (proposal.credit === undefined) return null;
 
-  if (writesPicture) {
-    // Refused, and the picture is landing anyway — two clicks a curator can
-    // really make, "not this" on the source data and then "publish this" on
-    // the photograph. The run's credit may not be written, because refusing
-    // writes nothing (ADR-0038 decision 2); the stored one may not stay,
-    // because it names the photographer of a picture nobody will see any more.
-    // So the row shows the new photograph with nobody credited, which is the
-    // honest outcome and which `picture-with-nobody-credited` reports.
-    if (proposal.credit.answer === 'refused') return { value: undefined };
-    // Otherwise the row takes what the run's credit row gives — or none, where
-    // that row drops the key. Including where the row was *published*
-    // earlier: the credit may have been held back then, by the arm below, on a
-    // card whose picture was still open and different, so "published" is no
-    // evidence that the column holds it. `creditMoves` is what keeps this from
-    // writing where it already does.
-    return { value: proposal.credit.value };
-  }
+  // The row takes what the run's credit row gives — or none, where that row
+  // drops the key. `creditMoves` is what keeps this from writing where the
+  // column already agrees.
+  if (writesPicture) return { value: proposal.credit.value };
 
   if (proposal.picture === undefined) return null;
   const offered = JSON.stringify(proposal.picture.new ?? null);
@@ -325,32 +266,16 @@ function creditPin(
  * The object a column's selected entries come to, before any rule on top of it.
  *
  * One function for both merged columns, because the shape is one shape: a run
- * records a fact per key — a metadata key since ADR-0039, a language since #728
- * — and an entry filed before that named the whole object at once. Its own
- * function because it is the awkward half and `nextMetadata` has two decisions
- * on top of it: the credit rule and the per-key claims.
- *
- * `whole` is the entry that names the column itself, `prefix` what a per-key
- * entry's name starts with. The whole-object branch keeps the stored keys that
- * entry's `old` does not mention and replaces everything it does — which is the
- * catch-all rule `nextMetadata` explains, and which is also exactly right for a
- * pre-#728 `nameLocal` entry, whose `old` is the stored map entire and which
- * therefore replaces the column wholesale.
+ * records a fact per key — a metadata key since ADR-0039, a language since #728.
+ * Its own function because `nextMetadata` has two decisions on top of it: the
+ * credit rule and the per-key claims. `prefix` is what a per-key entry's name
+ * starts with.
  */
 function mergedFromEntries(
-  left: Record<string, unknown>, entries: ProposedField[], whole: string, prefix: string,
+  left: Record<string, unknown>, entries: ProposedField[], prefix: string,
 ): Record<string, unknown> {
-  const catchAll = entries.find(field => field.field === whole);
-  const next = catchAll
-    ? {
-      ...Object.fromEntries(Object.entries(left)
-        .filter(([key]) => !Object.hasOwn((catchAll.old ?? {}) as Record<string, unknown>, key))),
-      ...((catchAll.new ?? {}) as Record<string, unknown>),
-    }
-    : { ...left };
-
+  const next = { ...left };
   for (const entry of entries) {
-    if (entry.field === whole) continue;
     const key = entry.field.slice(prefix.length);
     // Absent and null are one case here, not two: `computeChangeSet` treats
     // both as absent, so a diff reporting either means the key is going.
@@ -360,9 +285,7 @@ function mergedFromEntries(
     // `Object.prototype` instead of creating a property: the value would land
     // on this object's prototype, `JSON.stringify` would not see it, and the
     // column would be written without the fact a curator had just published —
-    // success reported, nothing stored. Only reachable since every source key
-    // became an entry of its own (ADR-0039); before that this loop saw the two
-    // major keys and whatever a curator had claimed. A language code cannot be
+    // success reported, nothing stored. A language code cannot be
     // `__proto__`, but the defence belongs to the loop rather than to one of
     // its two callers.
     else Object.defineProperty(next, key, {
@@ -379,23 +302,9 @@ function mergedFromEntries(
  * carries (`nextNameLocal` below is the other, and the simpler).
  * `computeChangeSet` reports metadata one key at a time (ADR-0039), so for
  * anything a run files from here this starts at what is stored and lets each
- * `metadata.<key>` entry decide its own key.
- *
- * The catch-all branch below is **live, not dead**, and ADR-0039 decision 4 is
- * why: a changeset is what happened and is never rewritten, so a card filed
- * before the change keeps its shape until a run re-proposes. Such a card
- * reported metadata in parts and stripped the individually reported keys out of
- * *both sides* before diffing the rest, so its catch-all's `new` is not the
- * source's object but the source's object minus those keys, and assigning it
- * would delete every one of them. What it does carry is its `old`: the stored
- * object minus the same stripped keys. A stored key its `old` does not mention
- * is therefore a key the catch-all was not speaking for, and is kept; everything
- * it does speak for is replaced by its `new` wholesale.
- *
- * Replacing wholesale rather than merging with `||` is the point of the whole
- * arrangement. A key the source dropped is recorded only by its absence from
- * `new`, so a merge would keep it — the run would propose the same removal for
- * ever and this endpoint would clear the pointer without applying it.
+ * `metadata.<key>` entry decide its own key. A key the source dropped is an
+ * entry with no value, which deletes the key, so the run does not propose the
+ * same removal for ever.
  *
  * Last, whatever the curator claims per key is re-applied from what is stored,
  * mirroring the upsert's own re-application (`experienceUpsert.ts`) including its
@@ -412,9 +321,8 @@ export function nextMetadata(
   pin: CreditPin,
 ): Record<string, unknown> | null {
   // A kind's own fact is not the place's (ADR-0153): its entry is published
-  // onto the kind's membership (`nextFacts`), and never onto the place, neither
-  // as its own entry nor inside a catch-all's object (stripped after the merge
-  // below).
+  // onto the kind's membership (`nextFacts`), and never onto the place: its
+  // entries are left out here and its keys stripped after the merge below.
   const entries = published.filter(field => isMetadataField(field.field) && !isKindFactField(field.field));
   const storedCredit = creditOf(stored);
   // A pin can force a write with no metadata entry selected at all: publishing
@@ -424,7 +332,7 @@ export function nextMetadata(
   if (entries.length === 0 && !creditMoves) return null;
 
   const left = (stored ?? {}) as Record<string, unknown>;
-  const next = mergedFromEntries(left, entries, 'metadata', METADATA_CLAIM_PREFIX);
+  const next = mergedFromEntries(left, entries, METADATA_CLAIM_PREFIX);
   for (const key of KIND_FACT_KEYS) delete next[key];
 
   // The credit, where and only where leaving it to the entries would make it
@@ -432,12 +340,9 @@ export function nextMetadata(
   // are two answerable rows, so publishing the picture alone would leave the
   // credit naming the *previous* photograph's author.
   //
-  // The coupling of the two rows is `partnerOf`'s job and covers anything a run
-  // files since ADR-0039. What is left here are the shapes it does not reach: a
-  // picture landing while the run's credit entry drops the key, and a card filed
-  // earlier, whose credit rode inside a catch-all that also carried the criteria
-  // and the region and could therefore be refused on its own. Not a rule that
-  // fires on every call either: `creditPin` returns null wherever the run's
+  // The coupling of the two rows is `partnerOf`'s job. What is left here is the
+  // shape it does not reach: a picture landing while the run's credit entry
+  // drops the key. Not a rule that fires on every call either: `creditPin` returns null wherever the run's
   // credit is already the stored picture's, which is all but one of the cards
   // holding a credit on this catalogue.
   if (pin !== null) {
@@ -448,7 +353,7 @@ export function nextMetadata(
   // Last, and after the credit on purpose: a curator who claimed the credit on
   // its own (`editExperience` claims `metadata.imageCredit` where the edit put
   // a value in it) has answered this question already, and their value wins
-  // over the rule above exactly as it wins over the catch-all.
+  // over the rule above.
   // The keys are the ones a run would put back for the same row
   // (`claimedMetadataKeys`), so publishing and the run honour one list.
   for (const key of claimedMetadataKeys(claimed, left)) next[key] = left[key];
@@ -479,7 +384,7 @@ export function isKindFactField(field: string): boolean {
  * Shorter than `nextMetadata` by two rules, and neither is missing by oversight.
  * There is no credit to pin: a language map holds no fact that belongs to
  * another column. And there is no per-key claim to re-apply, because none can
- * exist — `curated_fields ? 'name_local'` is the upsert's whole guard and no
+ * exist — `'name_local' = ANY(curated_fields)` is the upsert's whole guard and no
  * editor writes the column, so a claim here covers every language and
  * `claimKeyFor` has already kept all of them out of `writable`.
  */
@@ -489,7 +394,7 @@ export function nextNameLocal(
   const entries = published.filter(field => isNameLocalField(field.field));
   if (entries.length === 0) return null;
   const merged = mergedFromEntries(
-    (stored ?? {}) as Record<string, unknown>, entries, 'nameLocal', NAME_LOCAL_CLAIM_PREFIX,
+    (stored ?? {}) as Record<string, unknown>, entries, NAME_LOCAL_CLAIM_PREFIX,
   );
   // Each language's name as a person would type it (#835), for the reason
   // `assignmentFor` tidies the name: the stored map was tidied by migration
@@ -680,7 +585,7 @@ export async function heldFieldWrites(
   }
 
   const proposal = await client.query(
-    `SELECT changed_fields, contents FROM experience_sync_changes
+    `SELECT ${changeFieldsSql('experience_sync_changes')} AS changed_fields, contents FROM experience_sync_changes
       WHERE experience_id = $1 AND sync_log_id = $2
       ORDER BY id DESC LIMIT 1`,
     [experienceId, pointer],
@@ -744,10 +649,7 @@ export async function heldFieldWrites(
   const pin = creditPin(
     {
       picture: held.find(field => field.field === 'imageUrl'),
-      // Read off the *whole* held set, then asked what answer stands against
-      // it: the row may have been answered already, and a refused proposal
-      // must not steer a rule about what the column may hold.
-      credit: creditProposal(held, writes.answered),
+      credit: creditProposal(held),
     },
     { imageUrl: before.image_url, credit: creditOf(before.metadata) },
     writes.applied.includes('imageUrl'),

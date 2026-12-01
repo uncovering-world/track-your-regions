@@ -28,7 +28,7 @@ let otherMembership = 0;
 
 async function membership(id: number): Promise<{ curation_state: string; admission: string; pinned: boolean }> {
   const result = await pool.query(
-    `SELECT curation_state, admission, curated_fields ? 'admission' AS pinned
+    `SELECT curation_state, admission, ('admission' = ANY(curated_fields)) AS pinned
        FROM source_records WHERE id = $1`,
     [id],
   );

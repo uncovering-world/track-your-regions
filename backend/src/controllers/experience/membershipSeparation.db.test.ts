@@ -330,13 +330,13 @@ describe('a separation of one kind into a place of its own (ADR-0144)', () => {
     const unescoMembership = await membershipOf('UNESCO World Heritage Sites');
     await pointPlacedBy('Rotunda', 12.4769, [unescoMembership]);
     await pool.query(
-      `UPDATE experiences SET description = 'A curator''s edit of UNESCO''s paragraph', curated_fields = '["description"]',
+      `UPDATE experiences SET description = 'A curator''s edit of UNESCO''s paragraph', curated_fields = '{description}',
               metadata = '{"unesco": {"dataset": "whc001"}, "descriptionAdaptedFrom": "unesco"}'
         WHERE id = $1`,
       [PANTHEON],
     );
     const textOf = async (id: number) => (await pool.query<{ description: string | null; claimed: boolean; marked: boolean; adapted: boolean }>(
-      `SELECT description, curated_fields ? 'description' AS claimed, metadata ? 'unesco' AS marked,
+      `SELECT description, ('description' = ANY(curated_fields)) AS claimed, metadata ? 'unesco' AS marked,
               metadata ? 'descriptionAdaptedFrom' AS adapted FROM experiences WHERE id = $1`,
       [id],
     )).rows[0];
@@ -375,7 +375,7 @@ describe('a separation of one kind into a place of its own (ADR-0144)', () => {
     await pointPlacedBy('Rotunda', 12.4769, [unescoMembership]);
     await pool.query(
       `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, wikidata_items, curated_fields)
-       VALUES ($1, $1, 10, '9710-001', ARRAY['Q9710002'], '["wikidata_items"]')`,
+       VALUES ($1, $1, 10, '9710-001', ARRAY['Q9710002'], '{wikidata_items}')`,
       [PANTHEON],
     );
     const lineOf = async () => (await pool.query<{ experience_id: number; whole_id: number; items: string[]; claims: string[] }>(
@@ -396,13 +396,13 @@ describe('a separation of one kind into a place of its own (ADR-0144)', () => {
     const unescoMembership = await membershipOf('UNESCO World Heritage Sites');
     await pointPlacedBy('Rotunda', 12.4769, [unescoMembership]);
     await pool.query(
-      `UPDATE experiences SET description = 'A curator''s own paragraph', curated_fields = '["description"]',
+      `UPDATE experiences SET description = 'A curator''s own paragraph', curated_fields = '{description}',
               metadata = '{"unesco": {"dataset": "whc001"}}' WHERE id = $1`,
       [PANTHEON],
     );
     const { result } = await separateMembership({ placeId: PANTHEON, membershipId: unescoMembership, separatedBy: curatorId });
     const rows = await pool.query<{ id: number; description: string | null; claimed: boolean }>(
-      `SELECT id, description, curated_fields ? 'description' AS claimed
+      `SELECT id, description, ('description' = ANY(curated_fields)) AS claimed
          FROM experiences WHERE id = ANY($1) ORDER BY id = $2 DESC`,
       [[PANTHEON, result!.separatedId], PANTHEON],
     );

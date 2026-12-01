@@ -3,7 +3,7 @@
  * object's parts a gated run recorded rather than wrote (ADR-0037).
  *
  * `publishHeldFields.ts` answers "which columns does publishing assign from
- * `changed_fields`" for the object itself. This answers the same question for
+ * the run's field rows" for the object itself. This answers the same question for
  * the entries of `contents.<kind>.changed[]` — a place's name, a work's
  * attribution, picture and credit — and adds the two things a part needs that
  * the object does not: the row has to be *found*, since the record names a

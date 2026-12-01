@@ -4752,6 +4752,55 @@ export interface RegionCrossing {
 }
 
 /**
+ * What the field was read through.
+ */
+export type FieldEvidenceDoor = typeof FieldEvidenceDoor[keyof typeof FieldEvidenceDoor];
+
+
+export const FieldEvidenceDoor = {
+  wikidata: 'wikidata',
+  unesco: 'unesco',
+  openstreetmap: 'openstreetmap',
+} as const;
+
+/**
+ * What a run read a proposed value from (#2650).
+ */
+export interface FieldEvidence {
+  /** What the field was read through. */
+  door: FieldEvidenceDoor;
+  /** The Wikidata item, the World Heritage property's number or the OpenStreetMap object. */
+  of: string;
+  /** What was read of it: a property (P625), the label or description, a dataset field, the outline. */
+  statement: string;
+  /**
+     * The day it was read: a Wikidata subset's dump day where the run read the subset.
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
+     */
+  readAt: string;
+}
+
+/**
+ * A place of the catalogue within 500 m of the point, else the smallest region holding it in the first public world view.
+ */
+export type PlaceNearWhat = typeof PlaceNearWhat[keyof typeof PlaceNearWhat];
+
+
+export const PlaceNearWhat = {
+  place: 'place',
+  region: 'region',
+} as const;
+
+/**
+ * What a point is near, named from the catalogue alone.
+ */
+export interface PlaceNear {
+  name: string;
+  /** A place of the catalogue within 500 m of the point, else the smallest region holding it in the first public world view. */
+  what: PlaceNearWhat;
+}
+
+/**
  * Who claimed a field, and when.
  */
 export interface FieldClaim {
@@ -4803,6 +4852,10 @@ export interface ProposedField {
   passedTheGate?: ProposedFieldPassedTheGate;
   /** On a `location` field of a card: every hierarchy where the move places the place in other regions. Empty where it keeps them. */
   regionCrossings?: RegionCrossing[];
+  /** What the run read the proposed value from. Absent where nothing says. */
+  evidence?: FieldEvidence;
+  /** On a `location` field of a card: what the proposed point is near. Null where nothing of the catalogue is. */
+  proposedNear?: PlaceNear | null;
   /** Who claimed the field. Absent where the claim predates the log, or where the gate holds the field. */
   claim?: FieldClaim | null;
   /** Every earlier answer on this field, newest first, refusals as well as acceptances. */
@@ -4866,6 +4919,10 @@ export interface ChangedField {
   passedTheGate?: ChangedFieldPassedTheGate;
   /** On a `location` field of a card: every hierarchy where the move places the place in other regions. Empty where it keeps them. */
   regionCrossings?: RegionCrossing[];
+  /** What the run read the proposed value from. Absent where nothing says. */
+  evidence?: FieldEvidence;
+  /** On a `location` field of a card: what the proposed point is near. Null where nothing of the catalogue is. */
+  proposedNear?: PlaceNear | null;
 }
 
 /**

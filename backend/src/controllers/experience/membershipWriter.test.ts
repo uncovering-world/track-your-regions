@@ -41,7 +41,7 @@ describe('answering a refusal', () => {
     expect(sql).toContain('UPDATE source_records m');
     expect(sql).not.toContain('answered');
     expect(sql).not.toContain('published_at');
-    expect(queries[0].params).toEqual([MEMBERSHIP, 'refused', false, '[]', KUNSTHALLE.id]);
+    expect(queries[0].params).toEqual([MEMBERSHIP, 'refused', false, [], KUNSTHALLE.id]);
   });
 
   it('overrides an arrival: admits and publishes', async () => {
@@ -51,7 +51,7 @@ describe('answering a refusal', () => {
     });
     const sql = collapse(queries[0].sql);
     expect(sql).toContain("curation_state = 'verified', published_at = COALESCE(published_at, NOW())");
-    expect(queries[0].params).toEqual([MEMBERSHIP, 'admitted', true, '["admission"]', KUNSTHALLE.id]);
+    expect(queries[0].params).toEqual([MEMBERSHIP, 'admitted', true, ['admission'], KUNSTHALLE.id]);
   });
 });
 
@@ -67,7 +67,7 @@ describe('the other curator writes', () => {
     });
     const sql = collapse(queries[0].sql);
     expect(sql).toContain('SET admission = $2');
-    expect(sql).toContain("curated_fields = m.curated_fields - 'admission'");
+    expect(sql).toContain("curated_fields = array_remove(m.curated_fields, 'admission')");
     expect(sql).not.toContain('answered');
     expect(sql).toContain('admission_questioned_at = NULL');
     expect(queries[0].params).toEqual([
@@ -95,7 +95,7 @@ describe('the other curator writes', () => {
     await keepAdmissionPin(client, KUNSTHALLE, MEMBERSHIP);
     const sql = collapse(queries[0].sql);
     expect(sql).toContain('admission_pin_verdict = m.admission_question_verdict');
-    expect(sql).toContain("m.curated_fields ? 'admission' AND m.admission_questioned_at IS NOT NULL");
+    expect(sql).toContain("('admission' = ANY(m.curated_fields)) AND m.admission_questioned_at IS NOT NULL");
     await expect(keepAdmissionPin(fakeClient().client, KUNSTHALLE, MEMBERSHIP)).rejects.toThrow(/holds no asked pin/);
   });
 
@@ -108,7 +108,7 @@ describe('the other curator writes', () => {
     const { client, queries } = fakeClient();
     await refuseOnMembership(client, KUNSTHALLE, MEMBERSHIP, 'curator', ['admission']);
     expect(collapse(queries[0].sql)).toContain("SET admission = 'refused'");
-    expect(queries[0].params).toEqual([MEMBERSHIP, 'curator', '["admission"]', KUNSTHALLE.id]);
+    expect(queries[0].params).toEqual([MEMBERSHIP, 'curator', ['admission'], KUNSTHALLE.id]);
   });
 
   it('publishes with the assignments it was handed, the timestamp last', async () => {

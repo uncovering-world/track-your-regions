@@ -15,6 +15,7 @@ import { answeringPlaceSql, pointRecordSql, pointRoughSql } from '../../../db/pl
 import { approximatePointAskedSql, approximatePointsOpenSql } from '../../experience/reviewQueuePredicates.js';
 import { count, text } from './assertion.js';
 import type { AssertionRow, CatalogueAssertion } from './assertion.js';
+import { claimedSql } from '../../../db/claims.js';
 
 /**
  * The open rough points, `hinted` or not, on the site whose card asks about
@@ -90,7 +91,7 @@ const pointRoughOutOfStep: CatalogueAssertion = {
           FROM experience_locations el
           JOIN experiences site ON site.id = ${answeringPlaceSql('el')}
          CROSS JOIN LATERAL (
-           SELECT CASE WHEN NOT el.curated_fields ? 'location' THEN el.approximate END AS by_point,
+           SELECT CASE WHEN NOT ${claimedSql('el', 'location')} THEN el.approximate END AS by_point,
                   ${pointRoughSql('el')} AS by_record) mark
          WHERE el.merged_into_id IS NULL AND el.missing_since IS NULL
            AND ${pointRecordSql('el', 'any_rec', '1')} IS NOT NULL

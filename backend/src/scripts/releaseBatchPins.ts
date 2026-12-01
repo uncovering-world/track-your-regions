@@ -22,6 +22,7 @@ import { pool, rollbackQuietly } from '../db/index.js';
 import { lockExperience } from '../db/experienceWriter.js';
 import { logCurationAct } from '../db/curationLogWriter.js';
 import { releaseAdmissionPin } from '../controllers/experience/membershipWriter.js';
+import { claimedSql } from '../db/claims.js';
 
 const BATCH_FROM = '2026-09-14T16:33:50Z';
 const BATCH_TO = '2026-09-14T16:34:00Z';
@@ -67,7 +68,7 @@ async function batchPins(): Promise<BatchPin[]> {
        JOIN experiences e ON e.id = n.place
        JOIN source_records km ON km.experience_id = n.place AND km.kind_id = s.kind_id
        JOIN experience_kinds k ON k.id = km.kind_id
-      WHERE km.curated_fields ? 'admission'
+      WHERE ${claimedSql('km', 'admission')}
       ORDER BY k.name, e.name`,
     [BATCH_FROM, BATCH_TO],
   );
