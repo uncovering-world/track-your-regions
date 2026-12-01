@@ -307,32 +307,9 @@ export const CHANGE_ANSWERS = {
   useAll: 'Use all proposed',
 } as const;
 
-/** What taking the proposed value does to one field, in words that fit it. */
-function proposedEffect(field: string): string {
-  if (field === 'location') return 'moves the place on the map';
-  if (field === 'imageUrl' || field === 'metadata.imageCredit') return 'replaces the picture and its credit';
-  if (field === 'name') return 'renames the place';
-  if (field === 'nameLocal' || field.startsWith('nameLocal.')) return 'changes its names in other languages';
-  if (field === 'description' || field === 'subtitle') return 'changes the text readers see';
-  if (field === 'countryCodes' || field === 'countryNames') return 'changes the countries it counts in';
-  if (field === 'type') return 'changes its type';
-  if (field === 'tags') return 'changes its tags';
-  return 'changes the source data readers see';
-}
-
-function joined(parts: readonly string[]): string {
-  if (parts.length <= 1) return parts.join('');
-  return `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}`;
-}
-
 /**
- * The line under a card's answers: what each does to this card's fields. A
- * point moves on the map and a text changes, so the sentence is built from the
- * fields the card asks about rather than said once for all of them.
+ * What "Keep current" does, behind the ⓘ beside a field's question: it writes
+ * nothing and settles the question for that value, so a curator need not wonder
+ * whether a source that later changes its mind is still heard (#2222).
  */
-export function changeAnswersLine(fields: readonly string[]): string {
-  const effects = joined([...new Set(fields.map(proposedEffect))]);
-  const keep = fields.includes('location') ? 'leaves the point where it is' : 'changes nothing readers see';
-  return `${CHANGE_ANSWERS.use} ${effects}, now. ${CHANGE_ANSWERS.keep} ${keep} and settles the question — `
-    + 'the source has to propose something different to ask again.';
-}
+export const KEEP_SETTLES = 'Keep current settles it until the source proposes something else.';

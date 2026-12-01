@@ -123,17 +123,6 @@ function saidWhole(meaning: FieldMeaning): boolean {
 }
 
 /**
- * Fields that are not a question, kept off the card even where an older run filed them.
- *
- * Tags are labels the import derives from other facts on the row — the criteria, the
- * danger listing, the type — and nothing on the site reads them, so a tags row restated
- * the row beside it to a person who could change nothing readers see by answering. Newer
- * runs no longer file them; the cards earlier runs filed still carry them, and publishing
- * still writes them, which is harmless for the same reason they are not shown.
- */
-const NOT_A_QUESTION = new Set(['tags']);
-
-/**
  * Whether a proposal carries the picture its credit belongs to.
  *
  * A picture and its credit are one answer (`pictureCreditPartner`,
@@ -203,19 +192,19 @@ function row(
  * on screen — "source data", then the keys under it — is gone: it was how the value is
  * stored, not a fact a curator was asked about.
  *
- * The splitting reads **older records only**. A run files a fact per metadata key
- * (ADR-0039) and a fact per language (#728), each already one row that names itself, so
- * this branch is what a card filed before those still needs — and the rows it makes read
- * identically either way, on the same equality and in the same alphabetical order.
+ * A run files a fact per metadata key (ADR-0039) and a fact per language (#728), each
+ * one row that names itself. What still splits is a key whose value is an object the
+ * vocabulary has no rendering for: a source can name any key, so its parts are shown as
+ * rows rather than as one unreadable value.
  */
 export function rowsFor(proposed: ReadonlyArray<Proposal>, context: ChangeContext): FactRow[] {
   return asked(proposed).flatMap(proposal => proposalRows(proposal, context));
 }
 
-/** The proposals a card's table may draw: not a field that is never a question, not a credit its picture carries. */
+/** The proposals a card's table may draw: not a credit its picture carries. */
 function asked<P extends Proposal>(proposed: ReadonlyArray<P>): P[] {
   const creditFolded = creditFoldsIntoPicture(proposed);
-  return proposed.filter(({ field }) => !NOT_A_QUESTION.has(field) && !(creditFolded && field === HELD_CREDIT_FIELD));
+  return proposed.filter(({ field }) => !(creditFolded && field === HELD_CREDIT_FIELD));
 }
 
 /**
@@ -228,17 +217,11 @@ export function askedFields<P extends Proposal>(proposed: ReadonlyArray<P>): P[]
 }
 
 /**
- * What a card proposes when its fields make no row, as the sentence that stands in for
- * the empty table: the catalogue's own labels (tags, which an earlier run filed), facts
- * with no value on either side, or both. Either way nothing readers see moves, and a
- * card must not read "proposes nothing" over a button that still writes the fields.
+ * What a card proposes when its fields make no row, as the words that stand in for the
+ * empty table: facts with no value on either side (#1774). Nothing readers see moves, and
+ * a card must not read "proposes nothing" over a button that still writes the fields.
  */
-export function rowlessProposalWords(proposed: ReadonlyArray<Pick<ProposedField, 'field'>>): string {
-  const labels = proposed.some(({ field }) => NOT_A_QUESTION.has(field));
-  const empty = proposed.some(({ field }) => !NOT_A_QUESTION.has(field));
-  if (labels && empty) return 'only the catalogue’s own labels and facts with no value on either side';
-  return labels ? 'only the catalogue’s own labels' : 'only facts with no value on either side';
-}
+export const ROWLESS_PROPOSAL = 'only facts with no value on either side';
 
 /** The rows of one proposed field: one per named part that moved, or the field whole. */
 function proposalRows(proposal: Proposal, context: ChangeContext): FactRow[] {

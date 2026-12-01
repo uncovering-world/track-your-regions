@@ -201,7 +201,7 @@ describe('ReviewPage', () => {
 
   it('does not re-read the list when a curator opens a question in it', async () => {
     renderQueue();
-    await screen.findByRole('columnheader', { name: 'Current' });
+    await screen.findByRole('button', { name: 'What we read about it, and where' });
     const reads = mockedFetch.mock.calls.length;
 
     await openRow(/Dresden Elbe Valley/);

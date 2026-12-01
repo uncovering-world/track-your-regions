@@ -52,23 +52,23 @@ describe('describeProposedMove — which regions a move changes (#2203)', () => 
 
   it('names the regions where the move changes a hierarchy\'s leaf', () => {
     expect(describeProposedMove(FROM, TO, [{ worldView: ADMIN, from: 'Savanes', to: 'Zanzan' }]))
-      .toBe('Moved 27.9 km east — from Savanes into Zanzan (Administrative); check the pin.');
+      .toBe('27.9 km east of the current point. It leaves Savanes for Zanzan in Administrative. Check the pin.');
   });
 
   it('says nothing of regions for a move that keeps its regions, however long', () => {
-    expect(describeProposedMove(FROM, TO, [])).toBe('Moved 27.9 km east.');
-    expect(describeProposedMove(FROM, TO, undefined)).toBe('Moved 27.9 km east.');
+    expect(describeProposedMove(FROM, TO, [])).toBe('27.9 km east of the current point.');
+    expect(describeProposedMove(FROM, TO, undefined)).toBe('27.9 km east of the current point.');
   });
 
   it('counts the other hierarchies a move changes, and says a move into or out of every region', () => {
     expect(describeProposedMove(FROM, TO, [
       { worldView: ADMIN, from: 'Mara', to: 'Simiyu' },
       { worldView: 'Wikivoyage Regions', from: 'Serengeti', to: 'Lake Victoria' },
-    ])).toContain('from Mara into Simiyu (Administrative, and in 1 other hierarchy)');
+    ])).toContain('It leaves Mara for Simiyu in Administrative and 1 other hierarchy.');
     // Aegospotami's old point, at sea.
     expect(describeProposedMove(FROM, TO, [{ worldView: ADMIN, from: null, to: 'Çanakkale' }]))
-      .toContain('into Çanakkale, from outside every region (Administrative)');
+      .toContain('It enters Çanakkale in Administrative from outside every region.');
     expect(describeProposedMove(FROM, TO, [{ worldView: ADMIN, from: 'Çanakkale', to: null }]))
-      .toContain('out of Çanakkale, to outside every region (Administrative)');
+      .toContain('It leaves Çanakkale in Administrative for outside every region.');
   });
 });

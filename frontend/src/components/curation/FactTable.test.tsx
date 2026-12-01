@@ -20,13 +20,14 @@ const BAMIYAN = [
   { field: 'heritage.danger', old: null, new: [{ from: { year: 2003, month: null, day: null }, ended: false, until: null }] },
   { field: 'heritage.criteria', old: null, new: ['(i)', '(ii)', '(iii)', '(iv)'] },
   {
-    field: 'metadata',
-    old: { unescoUrl: 'https://whc.unesco.org/en/list/208', wikipediaUrl: 'https://en.wikipedia.org/wiki/Buddhas_of_Bamiyan' },
-    new: {
-      unescoUrl: 'https://whc.unesco.org/en/list/208',
-      imageCredit: { author: 'Graciela Gonzalez Brigas', license: '© UNESCO', detailsUrl: 'https://whc.unesco.org/en/list/208' },
-      wikipediaUrl: 'https://en.wikipedia.org/wiki/Bamyan_Valley',
-    },
+    field: 'metadata.imageCredit',
+    old: null,
+    new: { author: 'Graciela Gonzalez Brigas', license: '© UNESCO', detailsUrl: 'https://whc.unesco.org/en/list/208' },
+  },
+  {
+    field: 'metadata.wikipediaUrl',
+    old: 'https://en.wikipedia.org/wiki/Buddhas_of_Bamiyan',
+    new: 'https://en.wikipedia.org/wiki/Bamyan_Valley',
   },
 ];
 const BAMIYAN_CONTEXT: ChangeContext = { proposed: BAMIYAN, inDanger: true, dangerSince: 2003 };
@@ -69,10 +70,10 @@ describe('FactTable', () => {
     expect(screen.queryByText(/false/)).not.toBeInTheDocument();
   });
 
-  it('puts one sentence about this change under the proposed value, arrowed for an event', () => {
+  it('puts one sentence about this change under the proposed value, with no arrow before it', () => {
     render(<FactTable groups={objectGroup(BAMIYAN, BAMIYAN_CONTEXT)} labels={HELD_LABELS} />);
     const [danger, , credit] = screen.getAllByRole('row').slice(1);
-    expect(within(danger).getByText(/Readers already see the In Danger badge/)).toHaveTextContent(/^→/);
+    expect(within(danger).getByText(/Readers already see the In Danger badge/)).toHaveTextContent(/^Readers/);
     expect(within(credit).getByText('Readers see the picture uncredited today.')).toBeInTheDocument();
   });
 
@@ -86,26 +87,23 @@ describe('FactTable', () => {
     expect(within(cells[1]).getByText('Aksum').tagName).toBe('MARK');
   });
 
-  it('answers a field once, in its own column, spanning every row the field made', () => {
+  it('answers each field once, in its own column', () => {
     const answer = vi.fn((field: string) => <button type="button">answer {field}</button>);
     render(<FactTable groups={objectGroup(BAMIYAN, BAMIYAN_CONTEXT)} labels={{ before: 'yours', after: 'the source proposes' }} answer={answer} />);
 
     expect(screen.getByRole('columnheader', { name: 'Your answer' })).toBeInTheDocument();
-    // Three fields on the card — the stays, the criteria and `metadata` — so three answers,
-    // the last spanning the credit and the article, which are keys inside one field.
+    // Four fields on the card — the stays, the criteria, the credit and the article — so
+    // four answers, each on its own row.
     expect(screen.getAllByRole('button', { name: /^answer/ }).map(b => b.textContent)).toEqual([
-      'answer heritage.danger', 'answer heritage.criteria', 'answer metadata',
+      'answer heritage.danger', 'answer heritage.criteria', 'answer metadata.imageCredit', 'answer metadata.wikipediaUrl',
     ]);
     const [, , credit] = screen.getAllByRole('row').slice(1);
-    expect(within(credit).getByRole('button', { name: 'answer metadata' }).closest('td')).toHaveAttribute('rowspan', '2');
+    expect(within(credit).getByRole('button', { name: 'answer metadata.imageCredit' }).closest('td')).not.toHaveAttribute('rowspan', '2');
   });
 
-  it('gives each local name its own answer, where the whole map shared one', () => {
-    // Getbol's card, and the whole of #728 as a curator sees it. Filed as one
-    // entry the map made six rows under one pair of buttons, with `Answers all 6.`
-    // the only thing on screen saying so; filed per language, each name is asked
-    // on its own and the caption is gone. Both shapes are live — a changeset is
-    // never rewritten — so both are here.
+  it('gives each local name its own answer', () => {
+    // Getbol's card, and #728 as a curator sees it: filed per language, each name
+    // is asked on its own, with no caption counting what one answer covers.
     const answer = vi.fn((field: string) => <button type="button">answer {field}</button>);
     const languages = { en: 'Getbol, Korean Tidal Flats', ko: '한국의 갯벌' };
     const wasCalled = { en: 'Getbol, Korean Tidal Flats (Phase II)', ko: '한국의 갯벌 (2단계)' };
@@ -114,7 +112,7 @@ describe('FactTable', () => {
       { field: 'nameLocal.en', old: wasCalled.en, new: languages.en },
       { field: 'nameLocal.ko', old: wasCalled.ko, new: languages.ko },
     ];
-    const { unmount } = render(
+    render(
       <FactTable groups={objectGroup(perLanguage, { proposed: perLanguage })}
         labels={HELD_LABELS} answer={answer} />,
     );
@@ -130,19 +128,6 @@ describe('FactTable', () => {
         .not.toHaveAttribute('rowspan', '2');
     }
     expect(screen.queryByText(/Answers all/)).not.toBeInTheDocument();
-    unmount();
-
-    const wholeMap: ProposedField[] = [{ field: 'nameLocal', old: wasCalled, new: languages }];
-    render(
-      <FactTable groups={objectGroup(wholeMap, { proposed: wholeMap })}
-        labels={HELD_LABELS} answer={answer} />,
-    );
-    // The same two rows, named the same way, and one answer across both.
-    expect(screen.getAllByRole('row').slice(1).map(r => within(r).getAllByRole('cell')[0].textContent))
-      .toEqual(['name in Englishchanged', 'name in Koreanchanged']);
-    expect(screen.getAllByRole('button', { name: /^answer/ }).map(b => b.textContent))
-      .toEqual(['answer nameLocal']);
-    expect(screen.getByText('Answers all 2.')).toBeInTheDocument();
   });
 
   it('draws a proposed picture beside the one readers see, each with its own credit', () => {
@@ -263,7 +248,7 @@ describe('ProposalSummary', () => {
   it('does not say it when a fact readers see arrives — a credit, a picture', () => {
     // Bamiyan's own card: the criteria are unseen, but the credit goes under the picture
     // readers open. Keying the line on "everything is new" would have said it here.
-    const proposed = [BAMIYAN[1], { field: 'metadata', old: {}, new: { imageCredit: { author: 'Graciela Gonzalez Brigas', license: '© UNESCO' } } }];
+    const proposed = [BAMIYAN[1], { field: 'metadata.imageCredit', old: null, new: { author: 'Graciela Gonzalez Brigas', license: '© UNESCO' } }];
     render(<ProposalSummary lead="Run 68 proposes" rows={rowsFor(proposed, { proposed })} />);
     expect(screen.getByText('2 new')).toBeInTheDocument();
     expect(screen.queryByText(/nothing readers see changes/)).not.toBeInTheDocument();

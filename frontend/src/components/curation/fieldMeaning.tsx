@@ -97,9 +97,11 @@ export interface FieldMeaning {
   render?: (value: unknown, context: ChangeContext, side?: FactSide) => ReactNode;
   /** One sentence about this change, for the fields whose change carries a meaning of its own. */
   describeChange?: (before: unknown, after: unknown, context: ChangeContext) => string | null;
+  /** A way to look at the proposed value, on its own line under the sentence: a moved point's map. */
+  door?: (before: unknown, after: unknown, context: ChangeContext) => ReactNode;
   /**
-   * A change to this fact is an event in the world, not a rewording — the card marks the
-   * sentence. `'replaced'` is an event only where a value stood before: the Wikidata item
+   * A change to this fact is an event in the world, not a rewording — the card sets the
+   * sentence in the body's colour rather than the secondary one. `'replaced'` is an event only where a value stood before: the Wikidata item
    * arriving on a place that held none is the source's own id written down (ADR-0129), and
    * one item replaced by another may be a different object.
    */
@@ -255,9 +257,6 @@ function creditFor(context: ChangeContext, side: FactSide): ImageCredit | null {
   for (const proposal of context.proposed) {
     const value = side === 'before' ? proposal.old : proposal.new;
     if (proposal.field === 'metadata.imageCredit') return isRecord(value) ? value as unknown as ImageCredit : null;
-    if (proposal.field === 'metadata' && isRecord(value) && 'imageCredit' in value) {
-      return isRecord(value.imageCredit) ? value.imageCredit as unknown as ImageCredit : null;
-    }
   }
   return side === 'before' ? context.imageCredit ?? null : null;
 }
@@ -419,8 +418,7 @@ const SOURCE_LINK_CHANGE = 'A different URL is usually the source reorganising i
 
 /**
  * The vocabulary. Keyed by the changeset's own field names — a column, or `metadata.<key>`
- * for a fact inside the source's extra data, whether the changeset reported that key on
- * its own or the card found it inside the catch-all.
+ * for a fact inside the source's extra data.
  *
  * The change sentences are one line each and about *this* change, because they sit under
  * a value in a table a curator reads nineteen of at a sitting: the kind of change (new,
@@ -479,10 +477,9 @@ const MEANINGS: Record<string, FieldMeaning> = {
     label: 'coordinates',
     what: 'The point the source gives for the object — the pin readers see, and what decides which regions the object counts in.',
     whenItChanges: 'A move of a few metres is jitter. Kilometres can put the object in a different region or country: check the pin on the map before publishing.',
-    // The proposed side opens the move on a map; the stored side is the number.
-    render: (value, context, side) => (side === 'after'
-      ? <MoveFact before={context.proposed.find(f => f.field === 'location')?.old} after={value} label={coordinateLabel(value)} placeId={context.experienceId} />
-      : coordinateLabel(value)),
+    render: value => coordinateLabel(value),
+    // The proposed side opens the move on a map, under the sentence that says how far it goes.
+    door: (before, after, context) => <MoveFact before={before} after={after} placeId={context.experienceId} />,
     event: true,
     // The one rule for a moved pin, shared with the correction dialog (`utils/moveDescription.ts`),
     // which also says when a proposed point is no move at all.
@@ -787,14 +784,10 @@ export function meaningOf(field: string, ...samples: unknown[]): FieldMeaning {
 }
 
 /**
- * The meaning of one named part inside an object field: a metadata key, or a language in
- * the local-names map. A key inside `metadata` means exactly what the changeset's own
- * `metadata.<key>` row means, so the two read alike whichever way the key arrived — and
- * a language now arrives both ways too, since a run files `nameLocal.<lang>` (#728) while
- * a card filed before it still carries the whole map for `changedKeys` to split.
+ * The meaning of one named part inside an object field: a language in the local-names
+ * map, which a run files as `nameLocal.<lang>` (#728), or a key of any other object value.
  */
 export function keyMeaningOf(field: string, key: string): FieldMeaning {
-  if (field === 'metadata') return meaningOf(`metadata.${key}`);
   if (field === 'nameLocal') {
     const language = languageName(key);
     return {

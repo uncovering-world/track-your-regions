@@ -1,5 +1,5 @@
 /**
- * A proposed coordinate on a review card: the numbers, and the move on a map.
+ * A proposed coordinate's way onto the map, on its own line under the row.
  *
  * The coordinates row prints the stored point, the proposed one and how far apart
  * they are. Whether the new point is the better one is not in those numbers — it
@@ -9,7 +9,7 @@
  */
 
 import { useState } from 'react';
-import { Box, Link } from '@mui/material';
+import { Link } from '@mui/material';
 import { PointPreviewDialog } from '../shared/PointPreviewDialog';
 
 interface Point {
@@ -35,25 +35,21 @@ export function proposedPoint(
   return pointOf(proposed?.find(field => field.field === 'location')?.new);
 }
 
-export function MoveFact({ before, after, label, placeId }: {
+export function MoveFact({ before, after, placeId }: {
   /** The stored coordinate and the proposed one, as the changeset carries them. */
   before: unknown;
   after: unknown;
-  /** The proposed coordinate as the row prints it. */
-  label: string;
   /** The place that moves, whose outline the map draws where it has one (#2205). */
   placeId?: number;
 }) {
   const [open, setOpen] = useState(false);
   const from = pointOf(before);
   const to = pointOf(after);
-  if (!from || !to) return <>{label}</>;
+  if (!from || !to) return null;
   return (
     <>
-      {label}
-      <Box component="span" sx={{ mx: 0.75, color: 'text.disabled' }}>·</Box>
       <Link component="button" type="button" variant="body2" underline="hover" onClick={() => setOpen(true)}>
-        see the move on the map
+        See both points on the map
       </Link>
       <PointPreviewDialog
         open={open}

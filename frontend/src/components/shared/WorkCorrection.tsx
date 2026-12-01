@@ -61,7 +61,7 @@ export interface WorkToCorrect {
   museumName: string;
   name: string;
   artists: string[];
-  /** Whether anyone has vouched for the stored order yet (`curated_fields ? 'artists'`). */
+  /** Whether anyone has vouched for the stored order yet (`'artists' = ANY(curated_fields)`). */
   artistsCurated: boolean;
   year: number | null;
   imageUrl: string | null;

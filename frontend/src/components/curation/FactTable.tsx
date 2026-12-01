@@ -180,34 +180,49 @@ function Value({ value, meaning, context, side }: {
 }
 
 /**
- * The two value cells of a row. Text a person wrote is compared word by word across the
- * two columns; anything the vocabulary can say is said that way on both sides and read
- * whole — "listed since 2003" against "not listed" is not a word diff.
+ * One side of a row as a curator reads it. Text a person wrote is compared word by word
+ * across the two sides; anything the vocabulary can say is said that way on both sides and
+ * read whole — "listed since 2003" against "not listed" is not a word diff. The standing
+ * side carries who claimed it; the proposed side what the change means.
  */
-function ValueCells({ row }: { row: FactRow }) {
+export function FactSideValue({ row, side }: { row: FactRow; side: FactSide }) {
   const diff = !row.meaning.render && comparableText(row.before, row.after)
     ? wordDiff(readable(row.before), readable(row.after))
     : null;
-  return (
-    <>
-      <TableCell sx={{ verticalAlign: 'top' }}>
+  if (side === 'before') {
+    return (
+      <>
         {diff ? <Marked parts={diff.before} /> : <Value value={row.before} meaning={row.meaning} context={row.context} side="before" />}
         {row.provenance && <ProvenanceTrail field={row.provenance} />}
-      </TableCell>
-      <TableCell sx={{ verticalAlign: 'top' }}>
-        {diff ? <Marked parts={diff.after} /> : <Value value={row.after} meaning={row.meaning} context={row.context} side="after" />}
-        {row.sentence && (
-          <Typography variant="body2" sx={{ mt: 0.5, color: row.event ? 'text.primary' : 'text.secondary' }}>
-            {row.event && <Box component="span" sx={{ color: 'warning.main', fontWeight: 600, mr: 0.5 }}>→</Box>}
-            {row.sentence}
-          </Typography>
-        )}
-        {diff?.capped && (
-          <Typography variant="caption" color="text.secondary">
-            Too long to compare word by word — both values are shown in full.
-          </Typography>
-        )}
-      </TableCell>
+      </>
+    );
+  }
+  return (
+    <>
+      {diff ? <Marked parts={diff.after} /> : <Value value={row.after} meaning={row.meaning} context={row.context} side="after" />}
+      {row.sentence && (
+        <Typography variant="body2" sx={{ mt: 0.5, color: row.event ? 'text.primary' : 'text.secondary' }}>
+          {row.sentence}
+        </Typography>
+      )}
+      {row.meaning.door && (
+        <Box sx={{ mt: 0.5 }}>{row.meaning.door(row.before, row.after, row.context)}</Box>
+      )}
+      {diff?.capped && (
+        <Typography variant="caption" color="text.secondary">
+          Too long to compare word by word — both values are shown in full.
+        </Typography>
+      )}
+    </>
+  );
+}
+
+/** The two value cells of a row. */
+function ValueCells({ row }: { row: FactRow }) {
+  return (
+    <>
+      <TableCell sx={{ verticalAlign: 'top' }}><FactSideValue row={row} side="before" /></TableCell>
+      <TableCell sx={{ verticalAlign: 'top' }}><FactSideValue row={row} side="after" /></TableCell>
     </>
   );
 }
@@ -336,15 +351,10 @@ function GroupRows({ group, columns, answer }: {
               // than its own row: pinned to the top, the buttons sat beside the
               // first row and every row under it read as a fact with no answer,
               // which is how a curator comes to think a fact cannot be answered
-              // at all. What still spans is a card filed before the writer
-              // recorded facts rather than columns — a bare `metadata` entry
-              // (ADR-0039), or a whole language map (#728) — splitting into rows
-              // that all carry one field. Several *facts* under one answer, and
-              // the same defect either way, kept alive only because a changeset
-              // is never rewritten. There this caption is the only thing on
-              // screen saying so — the fallback ADR-0039 rejected as a
-              // sufficient fix, doing the job it can still do until the last of
-              // those cards is re-proposed.
+              // at all. What spans is a key whose value is an object the
+              // vocabulary cannot draw, split into rows that all carry one field
+              // (`rowsFor`). There this caption is the only thing on screen
+              // saying that one answer covers several rows.
               <TableCell
                 rowSpan={span}
                 sx={{ verticalAlign: span > 1 ? 'middle' : 'top', width: 160 }}
