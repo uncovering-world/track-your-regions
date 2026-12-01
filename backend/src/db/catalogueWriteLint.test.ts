@@ -33,6 +33,7 @@ const WORK_WRITE = /^treasures, experience_treasures and experience_treasure_pla
 const REGION_WRITE = /^regions is written by its writer modules only/;
 const PERIOD_WRITE = /^place_periods and record_periods are written by their writer module only/;
 const HERITAGE_WRITE = /^record_heritage_inscriptions and record_danger_periods are written by their writer module only/;
+const SUBJECT_WRITE = /^experience_subject_lines and experience_subjects are written by their writer module only/;
 const LISTING_WRITE = /^record_listings is written by its writer module only/;
 const PROPOSAL_WRITE = /^experience_time_proposals is written by its writer module only/;
 const SEASON_WRITE = /^place_seasons is written by its writer module only/;
@@ -174,6 +175,22 @@ describe('the catalogue lint rules', () => {
     ['the seed', 'export const q = `INSERT INTO record_danger_periods (record_id, ordinal) VALUES ($1, 1)`;\n', 'src/db/seed/lint-fixture.ts'],
   ])('lets a write to a site\'s inscription stand where it belongs, or a statement that is no write: %s', async (_, code, file) => {
     expect((await reported(code, file)).some(m => HERITAGE_WRITE.test(m))).toBe(false);
+  });
+
+  it.each([
+    ['a line taken off in the curator\'s edit', 'export const q = `DELETE FROM experience_subject_lines WHERE experience_id = $1`;\n', 'src/controllers/experience/curationEditController.ts'],
+    ['a subject written in the run\'s upsert', 'export const q = `INSERT INTO experience_subjects (experience_id, line, ordinal) VALUES ($1, $2, 0)`;\n', 'src/services/sync/experienceUpsert.ts'],
+    ['a label refreshed in a sync service', "export const q = 'update experience_subjects set label = $2 where experience_id = $1';\n", 'src/services/sync/lint-fixture.ts'],
+  ])('refuses a write to a place\'s subject lines outside its writer (#2650): %s', async (_, code, file) => {
+    expect((await reported(code, file)).some(m => SUBJECT_WRITE.test(m))).toBe(true);
+  });
+
+  it.each([
+    ['a read', 'export const q = `SELECT item, label FROM experience_subjects WHERE experience_id = $1`;\n', 'src/controllers/experience/experienceQueryController.ts'],
+    ['the writer module', 'export const q = `INSERT INTO experience_subject_lines (experience_id, line, via) VALUES ($1, $2, $3)`;\n', 'src/db/subjectWriter.ts'],
+    ['the seed', 'export const q = `INSERT INTO experience_subjects (experience_id, line, ordinal) VALUES ($1, $2, 0)`;\n', 'src/db/seed/lint-fixture.ts'],
+  ])('lets a write to a place\'s subject lines stand where it belongs, or a statement that is no write: %s', async (_, code, file) => {
+    expect((await reported(code, file)).some(m => SUBJECT_WRITE.test(m))).toBe(false);
   });
 
   it.each([

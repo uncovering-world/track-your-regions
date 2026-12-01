@@ -143,6 +143,18 @@
    "when": "a place kind's run, with its pool: the bars a place enters by"
   },
   {
+   "table": "experience_subject_lines",
+   "writer": "db/subjectWriter.ts",
+   "reader": "controllers/experience/experienceQueryController.ts",
+   "when": "a Public art or Monuments & memorials run's step, a curator's edit and the publish of a held line, under the place's lock"
+  },
+  {
+   "table": "experience_subjects",
+   "writer": "db/subjectWriter.ts",
+   "reader": "controllers/experience/experienceQueryController.ts",
+   "when": "with its line, written whole"
+  },
+  {
    "table": "record_heritage_inscriptions",
    "writer": "db/heritageWriter.ts",
    "reader": "db/inscription.ts",

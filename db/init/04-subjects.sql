@@ -1,0 +1,75 @@
+-- Subjects (#2650, ADR-0225 decisions 7 and 11, ADR-0227): whom a monument commemorates and the
+-- people and figures a work depicts, the two lines of its card. The Lincoln Memorial commemorates
+-- Abraham Lincoln; Christ the Redeemer depicts Jesus Christ; the Neptune Fountain in Berlin
+-- depicts the Rhine, the Elbe, the Oder and the Vistula as women. Each line is the place's,
+-- whichever kind offers it, and names where each of its subjects was read. The tables are created
+-- empty and filled by the Public art and Monuments & memorials runs (docs/tech/model-transition.md
+-- rule 3).
+
+-- A line the run or a curator wrote, with the step that named its subjects (COMMEMORATION_STEPS,
+-- WarNarrowing and CURATOR_COMMEMORATION of @tyr/shared/commemorates): the Statue of Unity's
+-- 'memorials-category', Shaheed Minar in Dhaka's 'lead', a curator's list 'curator'. No row: no
+-- step named anyone, or the line was never read; a run writes no line that names nobody, since no
+-- reader yet tells the two apart (ADR-0225 decision 7). A row with no subjects is a curator's word
+-- that the place commemorates nobody, which their claim on the line (subjects.commemorates or
+-- subjects.depicts in experiences.curated_fields) keeps through every run. Writer: db/subjectWriter.ts, for a run's step (services/sync/subjectWrites.ts) and a
+-- curator's edit, under the place's lock. Readers: controllers/experience/experienceQueryController.ts
+-- (the place's answer), the run's step and the publish of a held line.
+CREATE TABLE IF NOT EXISTS experience_subject_lines (
+    experience_id integer NOT NULL
+        CONSTRAINT experience_subject_lines_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
+    line          varchar(12) NOT NULL
+        CONSTRAINT experience_subject_lines_line_check CHECK (line IN ('commemorates', 'depicts')),
+    via           varchar(24) NOT NULL
+        CONSTRAINT experience_subject_lines_via_check CHECK (via IN (
+            'commemorates', 'memorials-category', 'main-subject', 'named-after', 'statues-category',
+            'depicts', 'lead', 'war-narrowed-by-event', 'war-narrowed-by-lead', 'war-narrowed-to-person',
+            'curator')),
+    read_at       timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT experience_subject_lines_pkey PRIMARY KEY (experience_id, line)
+);
+
+-- One subject of a line, in the line's order, and where it was read: a statement of the place's
+-- item (P547 commemorates, P921 main subject, P138 named after, P180 depicts, P793 significant
+-- event), with the statement's id; a category of its English Wikipedia article ('Monuments and
+-- memorials to Abraham Lincoln'); the lead of its article, read by two language models alike
+-- (ADR-0201, ADR-0208) or as the event within a war it links; or a curator's list. A subject is
+-- a Wikidata item: the card links its name to its article. Writer: db/subjectWriter.ts, with its
+-- line. Readers: controllers/experience/experienceQueryController.ts, the run's step and the publish.
+CREATE TABLE IF NOT EXISTS experience_subjects (
+    experience_id integer NOT NULL,
+    line          varchar(12) NOT NULL,
+    ordinal       smallint NOT NULL CONSTRAINT experience_subjects_ordinal_check CHECK (ordinal >= 0),
+    -- the subject's item: Abraham Lincoln's on the Lincoln Memorial
+    item          varchar(16) NOT NULL CONSTRAINT experience_subjects_item_check CHECK (item ~ '^Q[1-9][0-9]*$'),
+    -- the shown name, tidied, within Wikidata's 250-character limit: 'Abraham Lincoln'
+    label         varchar(250) NOT NULL CONSTRAINT experience_subjects_label_check CHECK (label <> ''),
+    -- the subject's English article, which the card links the name to
+    article_url   varchar(1000)
+        CONSTRAINT experience_subjects_article_url_check CHECK (article_url ~ '^https://en\.wikipedia\.org/wiki/.+'),
+    -- the form the work shows the subject in (P3831), without the 'as' the card says:
+    -- 'equestrian' on the Lady Godiva statue in Coventry, on whichever line the figure stands
+    role          varchar(60) CONSTRAINT experience_subjects_role_check CHECK (role <> ''),
+    -- the source whose run read it (Monuments & memorials, 6), or 11 for a curator's line
+    source_id     integer NOT NULL CONSTRAINT experience_subjects_source_id_fkey REFERENCES experience_sources(id),
+    read_from     varchar(12) NOT NULL
+        CONSTRAINT experience_subjects_read_from_check CHECK (read_from IN ('statement', 'category', 'lead-reading', 'curator')),
+    -- the statement read, where read_from = 'statement': the Lincoln Memorial's P547 statement
+    statement     varchar(80)
+        CONSTRAINT experience_subjects_statement_check CHECK (source_id_fits_scheme('wikidata-statement', statement)),
+    CONSTRAINT experience_subjects_pkey PRIMARY KEY (experience_id, line, ordinal),
+    CONSTRAINT experience_subjects_experience_id_line_fkey FOREIGN KEY (experience_id, line)
+        REFERENCES experience_subject_lines (experience_id, line) ON DELETE CASCADE,
+    CONSTRAINT experience_subjects_statement_read CHECK ((read_from = 'statement') = (statement IS NOT NULL)),
+    CONSTRAINT experience_subjects_curator_read CHECK ((read_from = 'curator') = (source_id = 11)),
+    -- MAX_COMMEMORATED_SUBJECTS of @tyr/shared/commemorates, which no reading or list passes
+    CONSTRAINT experience_subjects_cap CHECK (ordinal < 50)
+);
+-- A subject stands on one line only (#2421): Big Vishnu's Garuda is whom it commemorates or what
+-- it depicts, never both. A curator's edit that would list one twice is refused by this index.
+CREATE UNIQUE INDEX IF NOT EXISTS experience_subjects_one_line ON experience_subjects (experience_id, item);
+
+-- The lines are rows, never keys of the place's metadata (ADR-0225 decision 7).
+ALTER TABLE experiences DROP CONSTRAINT IF EXISTS experiences_metadata_holds_no_subject_line_check;
+ALTER TABLE experiences ADD CONSTRAINT experiences_metadata_holds_no_subject_line_check
+    CHECK (NOT (metadata ?| ARRAY['commemorates', 'depicts']));

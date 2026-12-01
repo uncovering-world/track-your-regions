@@ -1,8 +1,11 @@
 /**
- * Whom or what a place commemorates (#2144): the value Public art's and
- * Monuments & memorials' runs store as `metadata.commemorates`, the reader's
- * card shows as its "Commemorates" line and a review card words, read alike
- * on both sides (ADR-0065).
+ * Whom or what a place commemorates (#2144): the line Public art's and
+ * Monuments & memorials' runs write (`experience_subject_lines` and
+ * `experience_subjects`, `db/init/04-subjects.sql`), the reader's card shows as
+ * its "Commemorates" line and a review card words, read alike on both sides
+ * (ADR-0065). A line travels as one value (`Commemorates`): what a run proposes,
+ * what a held change files and what a curator sends, under the field name
+ * `subjects.commemorates` (`SUBJECT_LINE_FIELDS`).
  *
  * The value names the subjects and the one step of the reading that named
  * them (`via`): Wikidata's *commemorates* statement first, then English
@@ -19,15 +22,14 @@
  * A curator corrects the list from the place's curation dialog and the value is
  * then theirs (`via: 'curator'`, `CURATOR_COMMEMORATION`), claimed as a website
  * is. Their list may be empty: India Gate commemorating nobody is a decision a
- * run must not undo, and a claim protects only a key the stored row carries, so
- * "nobody" is stored as an empty list rather than as no value. Such a value
- * names nobody: no card line, no subject in the API, and the same as no value
- * to `sameSubjects`.
+ * run must not undo, so "nobody" is a line with no subjects rather than no
+ * line. Such a value names nobody: no card line, no subject in the API, and the
+ * same as no value to `sameSubjects`.
  *
  * A holy figure a religious work shows is not whom it commemorates (#2404):
  * Christ the Redeemer depicts Jesus Christ and the Tian Tan Buddha the Buddha,
  * and neither was raised to remember them. The reading keeps such a figure
- * apart, as `metadata.depicts` in the same shape (`Depicts`), and the card
+ * apart, on the line `depicts` in the same shape (`Depicts`), and the card
  * says "Depicts: Jesus Christ" on a line of its own. Only the steps that read
  * what a work shows name one (`DEPICTION_STEPS`); a statement or a category
  * that says whom a place is a memorial to stays a dedication. A curator
@@ -73,7 +75,7 @@ export type CommemorationStep = (typeof COMMEMORATION_STEPS)[number];
 
 /**
  * The steps that read what a work shows rather than whom it was raised for:
- * the only ones whose holy figures are kept as `metadata.depicts` (#2404).
+ * the only ones whose holy figures are kept on the line `depicts` (#2404).
  */
 export const DEPICTION_STEPS = ['main-subject', 'statues-category', 'depicts'] as const satisfies readonly CommemorationStep[];
 
@@ -121,9 +123,40 @@ export type CommemorationVia = CommemorationStep | WarNarrowing | typeof CURATOR
 /** The longest role a subject carries: a short phrase, "women" or "equestrian", never a sentence. */
 export const MAX_SUBJECT_ROLE_LENGTH = 60;
 
+/** The two lines of a card, as the schema names them (`experience_subject_lines.line`). */
+export const SUBJECT_LINES = ['commemorates', 'depicts'] as const;
+
+export type SubjectLine = (typeof SUBJECT_LINES)[number];
+
+/**
+ * The name a run's change record and a curator's claim give each line
+ * (`curated_fields`), as World Heritage's facts are named `heritage.<fact>`.
+ */
+export const SUBJECT_LINE_FIELDS = {
+  commemorates: 'subjects.commemorates',
+  depicts: 'subjects.depicts',
+} as const satisfies Record<SubjectLine, string>;
+
+export type SubjectLineField = (typeof SUBJECT_LINE_FIELDS)[SubjectLine];
+
+/** The line a field name names, or null for any other field. */
+export function subjectLineOf(field: string): SubjectLine | null {
+  return SUBJECT_LINES.find((line) => SUBJECT_LINE_FIELDS[line] === field) ?? null;
+}
+
+/**
+ * Where a subject was read (`experience_subjects.read_from`): a statement of the
+ * place's item, a category of its English Wikipedia article, the lead of that
+ * article, or a curator's list.
+ */
+export const SUBJECT_READ_FROM = ['statement', 'category', 'lead-reading', 'curator'] as const;
+
+export type SubjectReadFrom = (typeof SUBJECT_READ_FROM)[number];
+
 /**
  * One subject: its Wikidata item, its label, its English Wikipedia article
- * where it has one, and the form the work shows it in where one is said.
+ * where it has one, the form the work shows it in where one is said, and,
+ * on a run's reading, where it was read.
  */
 export interface CommemoratedSubject {
   item: string;
@@ -131,16 +164,20 @@ export interface CommemoratedSubject {
   articleUrl: string | null;
   /** The role, without "as" (#2485): `women`, `equestrian`. Absent, never empty, where none is said. */
   role?: string;
+  /** Where a run read it; absent on a curator's list, which is the curator's word. */
+  readFrom?: Exclude<SubjectReadFrom, 'curator'>;
+  /** The id of the statement it was read from (`Q…$…`), where `readFrom` is `statement`. */
+  statement?: string;
 }
 
-/** What `metadata.commemorates` holds: the subjects, and the step or the curator that named them. */
+/** The line `commemorates`: the subjects, and the step or the curator that named them. */
 export interface Commemorates {
   via: CommemorationVia;
   subjects: CommemoratedSubject[];
 }
 
 /**
- * What `metadata.depicts` holds: the holy figures a religious work shows and
+ * The line `depicts`: the holy figures a religious work shows and
  * everyone else Wikidata's *depicts* names, and the step that named the first
  * (`via: 'depicts'` for a work with no holy figure), or the curator that named
  * them. A run's list is never empty; a curator's may be, as their word that
@@ -167,10 +204,19 @@ export function tidyRole(value: string): string {
   return value.replace(/\s+/g, ' ').trim().replace(/^as\s+/i, '');
 }
 
-/** One stored subject, key by key, or null where it names no item or no label; a role only where one is said. */
+const RUN_READ_FROM: ReadonlySet<string> = new Set(SUBJECT_READ_FROM.filter((from) => from !== 'curator'));
+
+/** Where a subject value says a run read it, key by key: none for anything else. */
+function readAt(value: Record<string, unknown>): Pick<CommemoratedSubject, 'readFrom' | 'statement'> {
+  if (typeof value.readFrom !== 'string' || !RUN_READ_FROM.has(value.readFrom)) return {};
+  const readFrom = value.readFrom as NonNullable<CommemoratedSubject['readFrom']>;
+  return readFrom === 'statement' && typeof value.statement === 'string' ? { readFrom, statement: value.statement } : { readFrom };
+}
+
+/** One subject value, key by key, or null where it names no item or no label; a role only where one is said. */
 function subjectOf(value: unknown): CommemoratedSubject | null {
   if (!isRecord(value) || typeof value.item !== 'string' || typeof value.label !== 'string' || !value.label) return null;
-  const subject = { item: value.item, label: value.label, articleUrl: typeof value.articleUrl === 'string' ? value.articleUrl : null };
+  const subject = { item: value.item, label: value.label, articleUrl: typeof value.articleUrl === 'string' ? value.articleUrl : null, ...readAt(value) };
   const role = typeof value.role === 'string' ? tidyRole(value.role) : '';
   return role ? { ...subject, role } : subject;
 }
@@ -191,7 +237,7 @@ export function commemoratesOf(value: unknown): Commemorates | null {
 const DEPICTION_VIAS: ReadonlySet<string> = new Set<string>([...DEPICTION_STEPS, CURATOR_COMMEMORATION]);
 
 /**
- * A stored `metadata.depicts` in this shape, key by key, or null where it is
+ * A line `depicts` in this shape, key by key, or null where it is
  * none or names nobody. A curator's list is kept even when it is empty, as
  * `commemoratesOf` keeps one (#2421): the work shows no named figure.
  */
@@ -226,7 +272,7 @@ function subjectKeys(value: unknown): Set<string> {
 /**
  * Whether two stored values name the same items in the same roles, whatever
  * their order, labels, articles or step: a curator's empty list and no value
- * both name nobody. A stored `metadata.depicts` is compared the same way, its
+ * both name nobody. A line `depicts` is compared the same way, its
  * steps being steps of the reading. A role is part of the subject (#2485): a
  * curator's "the Rhine as women" is not the run's plain "the Rhine", so a
  * reading without the role never reads as the line the curator saved.

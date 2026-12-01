@@ -43,6 +43,10 @@ import {
   DATE_SPANS, PERIOD_SAYS, PLACE_ENDINGS, type DateSpan, type PeriodSays, type PlaceEnding,
 } from '@tyr/shared/lifetime';
 import {
+  COMMEMORATION_STEPS, CURATOR_COMMEMORATION, SUBJECT_LINES, SUBJECT_READ_FROM, WARS_NARROWED_BY_EVENT, WARS_NARROWED_BY_LEAD,
+  WARS_NARROWED_TO_PERSON, type CommemorationVia, type SubjectLine, type SubjectReadFrom,
+} from '@tyr/shared/commemorates';
+import {
   CHECK_VALUES,
   type AuthProvider as SchemaAuthProvider,
   type CheckValue,
@@ -142,5 +146,18 @@ describe('the period vocabularies both sides import (#2578)', () => {
       expect([...DATE_SPANS]).toEqual([...CHECK_VALUES[table].until_span]);
       expect([...PLACE_ENDINGS]).toEqual([...CHECK_VALUES[table].ending]);
     }
+  });
+});
+
+describe('the subject vocabularies both sides import (#2650)', () => {
+  it('name exactly the lines, the steps a line was named by and where a subject was read', () => {
+    expectTypeOf<SubjectLine>().toEqualTypeOf<CheckValue<'experience_subject_lines', 'line'>>();
+    expectTypeOf<CommemorationVia>().toEqualTypeOf<CheckValue<'experience_subject_lines', 'via'>>();
+    expectTypeOf<SubjectReadFrom>().toEqualTypeOf<CheckValue<'experience_subjects', 'read_from'>>();
+    expect([...SUBJECT_LINES]).toEqual([...CHECK_VALUES.experience_subject_lines.line]);
+    expect([
+      ...COMMEMORATION_STEPS, WARS_NARROWED_BY_EVENT, WARS_NARROWED_BY_LEAD, WARS_NARROWED_TO_PERSON, CURATOR_COMMEMORATION,
+    ]).toEqual([...CHECK_VALUES.experience_subject_lines.via]);
+    expect([...SUBJECT_READ_FROM]).toEqual([...CHECK_VALUES.experience_subjects.read_from]);
   });
 });
