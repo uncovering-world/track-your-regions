@@ -15,7 +15,7 @@ import { admissionLine, recordedWhy } from '../curation/admissionWords';
 import { typeLabelFor } from '../../utils/experienceTypes';
 import { heritageValueText } from '../../utils/heritageWords';
 import { plural } from '../../utils/plural';
-import { formatLogDetails, logValue as clippedValue, releasedContents } from './curationLog';
+import { formatLogDetails, logValue as clippedValue, reconciledLines, releasedContents } from './curationLog';
 
 /** A value whole: an audit table compares two values, and a clipped pair can read the same. */
 const logValue = (value: unknown) => clippedValue(value, Number.POSITIVE_INFINITY);
@@ -102,10 +102,15 @@ const notes = (lines: readonly string[]): ActRow[] => lines.map((line) => ({ fac
 
 type RowsOf = (act: Act, d: Record<string, unknown>) => ActRow[] | null;
 
+/** The other subject line the act moved a subject off, which its card never asked about (#2476). */
+const reconciledRows = (d: Record<string, unknown>): ActRow[] =>
+  reconciledLines(d).map(({ field, sentence }) => ({ fact: fieldLabel(field), note: sentence.charAt(0).toUpperCase() + sentence.slice(1) }));
+
 function sourceTaken(_act: Act, d: Record<string, unknown>): ActRow[] {
   const rows: ActRow[] = entriesOf(d.fields).map((e) => (e.appliesAtNextSync
     ? { fact: fieldLabel(String(e.field)), note: 'The source’s value, at the next sync' }
     : { fact: fieldLabel(String(e.field)), before: null, after: factValue(String(e.field), e.applied) }));
+  rows.push(...reconciledRows(d));
   // What taking it did beside the field: a pin handed back with a coordinate, a credit dropped with a picture.
   const moved = Array.isArray(d.movedPoints) ? d.movedPoints.length : 0;
   const handed = Array.isArray(d.releasedPoints) ? d.releasedPoints.length : 0;
@@ -145,6 +150,7 @@ const stringsOf = (value: unknown) => (Array.isArray(value) ? value.filter((f): 
 function published(act: Act, d: Record<string, unknown>): ActRow[] {
   const rows: ActRow[] = stringsOf(d.fields).map((field) => ({ fact: fieldLabel(field), before: 'Waiting', after: 'Shown to readers' }));
   rows.push(...stringsOf(d.claimedFieldsSkipped).map((field) => ({ fact: fieldLabel(field), note: 'Kept as the curator wrote it' })));
+  rows.push(...reconciledRows(d));
   // A part's fields the publication applied, named with the part ("The Surrender of Breda · Name").
   for (const part of entriesOf(d.parts)) {
     const name = text(part.name) ?? 'A part';

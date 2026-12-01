@@ -22,7 +22,7 @@ const RYBINSK: ActEntry = {
 };
 const NEUE_WACHE: ActEntry = {
   id: 1, action: 'edited', kind_id: null, kind_name: null, created_at: at(10, 14, 53), who: 'Ada',
-  details: { 'metadata.commemorates': { old: null, new: { via: 'curator', subjects: [{ item: 'Q814235', label: 'German campaign of 1813' }] } } },
+  details: { 'subjects.commemorates': { old: null, new: { via: 'curator', subjects: [{ item: 'Q814235', label: 'German campaign of 1813' }] } } },
   place: { id: 1532, name: 'Neue Wache', imageUrl: null, credit: null },
 };
 

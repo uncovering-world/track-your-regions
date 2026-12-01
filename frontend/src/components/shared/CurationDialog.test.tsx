@@ -602,7 +602,7 @@ describe('CurationDialog and whom a place commemorates (#2144)', () => {
 
   it('sends the list whole once a subject is removed, and nothing while it is untouched', async () => {
     mockedDetail.mockResolvedValue({ ...bamiyan, metadata: {}, commemorates: [pozharsky, minin] });
-    mockedEdit.mockResolvedValue({ success: true, experienceId: bamiyan.id, curatedFields: ['metadata.commemorates'] });
+    mockedEdit.mockResolvedValue({ success: true, experienceId: bamiyan.id, curatedFields: ['subjects.commemorates'] });
     renderDialog();
     await screen.findByTitle('Remove Kuzma Minin');
     expect(screen.getByRole('button', { name: 'Save Changes' })).toBeDisabled();
@@ -618,7 +618,7 @@ describe('CurationDialog and whom a place commemorates (#2144)', () => {
 
   it('sends an emptied list as one, the curator\'s word that the place commemorates nobody', async () => {
     mockedDetail.mockResolvedValue({ ...bamiyan, metadata: {}, commemorates: [minin] });
-    mockedEdit.mockResolvedValue({ success: true, experienceId: bamiyan.id, curatedFields: ['metadata.commemorates'] });
+    mockedEdit.mockResolvedValue({ success: true, experienceId: bamiyan.id, curatedFields: ['subjects.commemorates'] });
     renderDialog();
 
     fireEvent.click(await screen.findByTitle('Remove Kuzma Minin'));
@@ -670,7 +670,7 @@ describe('CurationDialog and what a work depicts (#2421)', () => {
 
   it('moves a figure read as commemorated to what the work depicts, and sends both lines', async () => {
     mockedDetail.mockResolvedValue({ ...bigVishnu, metadata: {}, commemorates: [garuda], depicts: [] });
-    mockedEdit.mockResolvedValue({ success: true, experienceId: bigVishnu.id, curatedFields: ['metadata.commemorates', 'metadata.depicts'] });
+    mockedEdit.mockResolvedValue({ success: true, experienceId: bigVishnu.id, curatedFields: ['subjects.commemorates', 'subjects.depicts'] });
     renderDialog(bigVishnu);
     await screen.findByTitle('Remove Garuda');
     expect(screen.getByText('No figure named')).toBeInTheDocument();
@@ -685,7 +685,7 @@ describe('CurationDialog and what a work depicts (#2421)', () => {
 
   it('sends an emptied list as one, the curator\'s word that the work shows no named figure', async () => {
     mockedDetail.mockResolvedValue({ ...bigVishnu, metadata: {}, commemorates: [], depicts: [garuda] });
-    mockedEdit.mockResolvedValue({ success: true, experienceId: bigVishnu.id, curatedFields: ['metadata.depicts'] });
+    mockedEdit.mockResolvedValue({ success: true, experienceId: bigVishnu.id, curatedFields: ['subjects.depicts'] });
     renderDialog(bigVishnu);
 
     fireEvent.click(await screen.findByTitle('Remove Garuda'));

@@ -257,11 +257,11 @@ describe('an edit of whom a place commemorates (#2144)', () => {
       { item: 'Q469785', label: 'Kuzma Minin', articleUrl: null },
     ] };
     const line = formatLogDetails(entry('edited', {
-      'metadata.commemorates': { old: both, new: { via: 'curator', subjects: [] } },
+      'subjects.commemorates': { old: both, new: { via: 'curator', subjects: [] } },
     })) as string;
 
     expect(line).not.toContain('[object Object]');
-    expect(line).toBe('metadata.commemorates: "Dmitry Pozharsky, Kuzma Minin" → "(nobody)"');
+    expect(line).toBe('subjects.commemorates: "Dmitry Pozharsky, Kuzma Minin" → "(nobody)"');
   });
 
   it('keeps the whole line, so a change of role alone still reads as one (#2485)', () => {
@@ -270,11 +270,11 @@ describe('an edit of whom a place commemorates (#2144)', () => {
       label => ({ item: label, label, articleUrl: null, role }),
     ) });
     const line = formatLogDetails(entry('edited', {
-      'metadata.depicts': { old: { ...rivers('women'), subjects: [{ item: 'Neptune', label: 'Neptune', articleUrl: null }, ...rivers('women').subjects] },
+      'subjects.depicts': { old: { ...rivers('women'), subjects: [{ item: 'Neptune', label: 'Neptune', articleUrl: null }, ...rivers('women').subjects] },
         new: { ...rivers('men'), subjects: [{ item: 'Neptune', label: 'Neptune', articleUrl: null }, ...rivers('men').subjects] } },
     })) as string;
 
-    expect(line).toBe('metadata.depicts: "Neptune; Rhine, Elbe, Oder and Vistula as women" → "Neptune; Rhine, Elbe, Oder and Vistula as men"');
+    expect(line).toBe('subjects.depicts: "Neptune; Rhine, Elbe, Oder and Vistula as women" → "Neptune; Rhine, Elbe, Oder and Vistula as men"');
   });
 });
 
@@ -447,6 +447,19 @@ describe('an answer to what a source proposed', () => {
     expect(line).toContain('name: "Getbol, Korean Tidal Flats (Phase II)"');
     expect(line).toContain('coordinates: at the next sync');
     expect(line).toContain('1 point moved back to the source’s coordinate');
+  });
+
+  it('says why the other subject line changed when taking one moved a subject off it (#2476)', () => {
+    // Republic Monument, Istanbul: Depicts taken with İnönü, so the dedication gave him up.
+    const line = formatLogDetails(entry('accepted_source', {
+      fields: [{ field: 'subjects.depicts', applied: { via: 'depicts', subjects: [{ item: 'Q183297', label: 'İsmet İnönü' }] } }],
+      reconciled: [{ field: 'subjects.commemorates', written: { via: 'commemorates', subjects: [{ item: 'Q5152', label: 'Mustafa Kemal Atatürk' }] } }],
+    })) as string;
+    expect(line.split('\n')).toEqual([
+      'depicts: "İsmet İnönü"', 'commemorates: now "Mustafa Kemal Atatürk", without the subjects listed under Depicts',
+    ]);
+    expect(formatLogDetails(entry('published', { fields: ['subjects.depicts'], reconciled: [{ field: 'subjects.commemorates', written: null }] })))
+      .toContain('commemorates: now names nobody, without the subjects listed under Depicts');
   });
 
   it('records the credit that went with the picture', () => {

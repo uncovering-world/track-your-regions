@@ -342,6 +342,24 @@ function fieldEntries(value: unknown): Array<Record<string, unknown>> {
 }
 
 /**
+ * The other subject line a taken or published line moved a subject off, as it
+ * was written (`details.reconciled`, #2476): the card never asked about it, so
+ * the history says why it changed: 'now "Mustafa Kemal Atatürk", without the
+ * subjects listed under Depicts'.
+ */
+export function reconciledLines(d: Record<string, unknown>): Array<{ field: string; sentence: string }> {
+  if (!Array.isArray(d.reconciled)) return [];
+  return d.reconciled
+    .filter((e): e is { field: string; written: unknown } => !!e && typeof e === 'object' && typeof (e as { field?: unknown }).field === 'string')
+    .map(({ field, written }) => {
+      const other = field === 'subjects.commemorates' ? 'subjects.depicts' : 'subjects.commemorates';
+      const now = written === null ? 'names nobody' : `"${logValue(written, Number.POSITIVE_INFINITY)}"`;
+      const line = fieldLabel(other);
+      return { field, sentence: `now ${now}, without the subjects listed under ${line.charAt(0).toUpperCase()}${line.slice(1)}` };
+    });
+}
+
+/**
  * What a publication released, in the numbers the queue's own sentence uses.
  *
  * The two work counts are the same works from two sides — the link says a work has been
@@ -380,6 +398,7 @@ function formatPublished(d: Record<string, unknown>): string | null {
   const kept = fieldNames(d.claimedFieldsSkipped);
   if (applied.length > 0) lines.push(`Applied: ${applied.map(fieldLabel).join(', ')}`);
   if (kept.length > 0) lines.push(`Kept as curated: ${kept.map(fieldLabel).join(', ')}`);
+  lines.push(...reconciledLines(d).map(({ field, sentence }) => `${fieldLabel(field)}: ${sentence}`));
   lines.push(...releasedContents(d));
   // What the click did not reach, which is the difference between publishing a
   // proposal and publishing one row of six (#722). The audit row carries the
@@ -410,6 +429,7 @@ function formatAcceptedSource(d: Record<string, unknown>): string | null {
   const lines = fieldEntries(d.fields).map(entry => (entry.appliesAtNextSync
     ? `${fieldLabel(entry.field as string)}: at the next sync`
     : `${fieldLabel(entry.field as string)}: "${heritageValueText(entry.field as string, entry.applied) ?? logValue(entry.applied)}"`));
+  lines.push(...reconciledLines(d).map(({ field, sentence }) => `${fieldLabel(field)}: ${sentence}`));
   // Either array, not only the second, and moved first: the server derives one from the
   // other today, and a line that goes silent about a pin that moved is what this exists
   // to prevent — not something to make conditional on that relationship holding.

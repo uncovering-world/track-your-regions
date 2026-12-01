@@ -3465,9 +3465,9 @@ export interface ExperienceDetail {
      * @nullable
      */
   date_inscribed: string | null;
-  /** Whom or what the place commemorates, off its `metadata.commemorates` (#2144): the Lincoln Memorial names Abraham Lincoln. Empty where the runs of Public art and Monuments & memorials name nobody. */
+  /** Whom or what the place commemorates, off its subject line (#2144, #2650): the Lincoln Memorial names Abraham Lincoln. Empty where the runs of Public art and Monuments & memorials name nobody. */
   commemorates: CommemoratedSubject[];
-  /** The people and figures a work depicts, off its `metadata.depicts` (#2404, #2436): Christ the Redeemer names Jesus Christ, the Republic Monument its five founders. Nobody the place commemorates is named again. A curator's list where they corrected it (#2421). Empty where the reading names none, and where the curator said it shows no named figure. */
+  /** The people and figures a work depicts, off its subject line (#2404, #2436, #2650): Christ the Redeemer names Jesus Christ, the Republic Monument its five founders. Nobody the place commemorates is named again. A curator's list where they corrected it (#2421). Empty where the reading names none, and where the curator said it shows no named figure. */
   depicts: CommemoratedSubject[];
   created_at: string | null;
   updated_at: string | null;
@@ -3981,7 +3981,10 @@ export interface AssignExperienceBody {
 }
 
 export type EditExperienceBodyCommemoratesItem = {
-  /** @pattern ^Q[1-9]\d*$ */
+  /**
+     * @maxLength 16
+     * @pattern ^Q[1-9]\d*$
+     */
   item: string;
   label: string;
   /** @nullable */
@@ -3990,7 +3993,10 @@ export type EditExperienceBodyCommemoratesItem = {
 };
 
 export type EditExperienceBodyDepictsItem = {
-  /** @pattern ^Q[1-9]\d*$ */
+  /**
+     * @maxLength 16
+     * @pattern ^Q[1-9]\d*$
+     */
   item: string;
   label: string;
   /** @nullable */
