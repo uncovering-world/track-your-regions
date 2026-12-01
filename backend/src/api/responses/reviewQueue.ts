@@ -95,6 +95,9 @@ const changedField = {
   proposedNear: PlaceNear.nullable().optional().describe(
     'On a `location` field of a card: what the proposed point is near. Null where nothing of the catalogue is.',
   ),
+  currentNear: PlaceNear.nullable().optional().describe(
+    'On a `location` field of a card: what the point readers see now is near, named as `proposedNear` is. Null where nothing of the catalogue is.',
+  ),
 };
 
 export const ChangedField = z.strictObject(changedField).describe('One field a run proposed to change.');

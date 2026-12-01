@@ -15,7 +15,8 @@
  * built, and the answer is written onto each move.
  *
  * The object's own proposed coordinate is also named, so its card can say
- * where it would go (#2650): the nearest place of the catalogue within 500 m,
+ * where it would go (#2650), and its current one, so the card says where it
+ * stands now the same way (#2703): the nearest place of the catalogue within 500 m,
  * else the smallest region holding it in the first public world view by id
  * (`regionsHoldingPoints` answers view by view, smallest region first). Read from the catalogue alone, with no
  * outside call: Aqua Virgo's proposed point, at the aqueduct's source, is named
@@ -42,13 +43,13 @@ function pointOf(value: unknown): Point | null {
 }
 
 /** What a move's crossings are written onto: a coordinate field, or a point the source moved. */
-type MoveHolder = { regionCrossings?: RegionCrossing[]; proposedNear?: PlaceNear | null };
+type MoveHolder = { regionCrossings?: RegionCrossing[]; proposedNear?: PlaceNear | null; currentNear?: PlaceNear | null };
 
 interface Move {
   holder: MoveHolder;
   from: Point;
   to: Point;
-  /** The place whose own coordinate moves, where the card names where it would go. */
+  /** The place whose own coordinate moves, where the card names where it stands and where it would go. */
   named?: number;
 }
 
@@ -119,7 +120,8 @@ async function placesNear(points: ReadonlyArray<{ id: number; place: number } & 
  * Writes `regionCrossings` onto every coordinate move of these cards: each
  * world view where the move places the place in other regions, or out of or
  * into its regions at all. Empty where the move keeps its regions. The
- * object's own move is also named where it would go (`proposedNear`).
+ * object's own move is also named where it stands (`currentNear`) and where
+ * it would go (`proposedNear`).
  */
 export async function attachRegionCrossings(items: readonly ReviewQueueItem[]): Promise<void> {
   const moves = movesOf(items);
@@ -130,14 +132,19 @@ export async function attachRegionCrossings(items: readonly ReviewQueueItem[]): 
   ]));
   const hitsAt = (id: number) => placed.filter(hit => hit.pointId === id);
   const near = await placesNear(moves.flatMap((move, k) => (move.named === undefined ? [] : [
+    { id: 2 * k + 1, place: move.named, ...move.from },
     { id: 2 * k + 2, place: move.named, ...move.to },
   ])));
+  const named = (id: number): PlaceNear | null => {
+    const place = near.get(id);
+    if (place) return { name: place, what: 'place' };
+    const region = hitsAt(id)[0]?.region;
+    return region ? { name: region, what: 'region' } : null;
+  };
   moves.forEach((move, k) => {
     move.holder.regionCrossings = crossingsOf(hitsAt(2 * k + 1), hitsAt(2 * k + 2));
     if (move.named === undefined) return;
-    const place = near.get(2 * k + 2);
-    const region = hitsAt(2 * k + 2)[0]?.region;
-    if (place) move.holder.proposedNear = { name: place, what: 'place' };
-    else move.holder.proposedNear = region ? { name: region, what: 'region' } : null;
+    move.holder.currentNear = named(2 * k + 1);
+    move.holder.proposedNear = named(2 * k + 2);
   });
 }

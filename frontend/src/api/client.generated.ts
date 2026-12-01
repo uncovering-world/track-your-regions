@@ -4937,6 +4937,8 @@ export interface ProposedField {
   evidence?: FieldEvidence;
   /** On a `location` field of a card: what the proposed point is near. Null where nothing of the catalogue is. */
   proposedNear?: PlaceNear | null;
+  /** On a `location` field of a card: what the point readers see now is near, named as `proposedNear` is. Null where nothing of the catalogue is. */
+  currentNear?: PlaceNear | null;
   /** Who claimed the field. Absent where the claim predates the log, or where the gate holds the field. */
   claim?: FieldClaim | null;
   /** Every earlier answer on this field, newest first, refusals as well as acceptances. */
@@ -5005,6 +5007,8 @@ export interface ChangedField {
   evidence?: FieldEvidence;
   /** On a `location` field of a card: what the proposed point is near. Null where nothing of the catalogue is. */
   proposedNear?: PlaceNear | null;
+  /** On a `location` field of a card: what the point readers see now is near, named as `proposedNear` is. Null where nothing of the catalogue is. */
+  currentNear?: PlaceNear | null;
 }
 
 /**

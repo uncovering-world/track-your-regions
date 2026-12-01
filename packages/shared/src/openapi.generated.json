@@ -21193,6 +21193,17 @@
                 "type": "null"
               }
             ]
+          },
+          "currentNear": {
+            "description": "On a `location` field of a card: what the point readers see now is near, named as `proposedNear` is. Null where nothing of the catalogue is.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlaceNear"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -40148,6 +40159,17 @@
           },
           "proposedNear": {
             "description": "On a `location` field of a card: what the proposed point is near. Null where nothing of the catalogue is.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlaceNear"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "currentNear": {
+            "description": "On a `location` field of a card: what the point readers see now is near, named as `proposedNear` is. Null where nothing of the catalogue is.",
             "anyOf": [
               {
                 "$ref": "#/components/schemas/PlaceNear"
