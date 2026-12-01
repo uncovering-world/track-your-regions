@@ -268,7 +268,7 @@ dependency, so the stylesheet now comes from the package via `main.tsx`. That
 drops a third-party runtime dependency and closes the gap where the hard-pinned
 CDN version could drift from the one in `package.json`.
 
-The web fonts went the same way (#653): Syne, Figtree and JetBrains Mono were
+The web fonts went the same way (#653): Syne, Figtree and JetBrains Mono (Syne since dropped, #2700) were
 loaded from Google Fonts, so every page view sent the visitor's IP address to
 Google (LG München I, 3 O 17493/20, found a site liable for exactly that). They
 are served from the page's own origin now (`frontend/public/fonts/`, with their

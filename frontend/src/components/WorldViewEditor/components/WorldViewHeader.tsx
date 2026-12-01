@@ -128,7 +128,7 @@ export function WorldViewHeader({ worldView, onUpdate, isPending }: WorldViewHea
             onClick={openName}
           >
             <Typography sx={{
-              fontFamily: P.font.display,
+              fontFamily: P.font.ui,
               fontWeight: 700,
               fontSize: '1.1rem',
               color: P.dark.textBright,
