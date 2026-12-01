@@ -52,11 +52,10 @@ function sectionOf(kindName: string): HTMLElement {
 }
 
 describe('a kind whose source stopped listing a place', () => {
-  it('names each membership\'s kind with its type on its chip, and says where a type is not set (#2217)', () => {
+  it("names each membership's kind with its type in the head's quiet line (#2217, #2703)", () => {
     renderCard([kind({}), kind({ membership_id: 23, kind_id: 1, kind_name: 'World Heritage Sites', kind_type: 'cultural' })]);
 
-    expect(screen.getByText('World Heritage Sites · Cultural')).toBeInTheDocument();
-    expect(screen.getByText('Archaeology · type not set')).toBeInTheDocument();
+    expect(screen.getByText('Archaeology · World Heritage Sites, cultural')).toBeInTheDocument();
   });
 
   it('asks whether the place is still of that kind, saying where readers still see it', () => {

@@ -61,6 +61,28 @@ export function checkWords(check: Pick<WebsiteCheckResult, 'outcome' | 'reason' 
   return `site not checked: ${UNCLEAR_WORDS[check.reason] ?? 'no reason given'}`;
 }
 
+/**
+ * The check in a word or two, for a card's links row (#2703): "✓ answers", "✗ no answer" or
+ * "not checked", with the whole of `checkWords` on hover. A links row has room for no date.
+ */
+export function shortCheckWords(check: Pick<WebsiteCheckResult, 'outcome'>): string {
+  if (check.outcome === 'answers') return '✓ answers';
+  if (check.outcome === 'dead') return '✗ no answer';
+  return 'not checked';
+}
+
+function ShortMark({ check }: { check: WebsiteCheckResult }) {
+  return (
+    <Tooltip title={`The ${checkWords(check)}.`} describeChild>
+      {/* Focusable, so the whole check with its day opens from the keyboard as on hover. */}
+      <Typography component="span" variant="caption" color={check.outcome === 'dead' ? 'warning.main' : 'text.secondary'}
+        tabIndex={0} sx={{ fontSize: 13, whiteSpace: 'nowrap' }}>
+        {shortCheckWords(check)}
+      </Typography>
+    </Tooltip>
+  );
+}
+
 function CheckMark({ check }: { check: WebsiteCheckResult }) {
   const words = checkWords(check);
   if (check.outcome === 'dead') {
@@ -88,7 +110,13 @@ function CheckMark({ check }: { check: WebsiteCheckResult }) {
  * `children` (the link) with the check of `url` beside it. Without the place's id
  * there is nothing to ask, and the link is shown as it is.
  */
-export function CheckedWebsite({ experienceId, url, children }: { experienceId?: number; url: string; children: ReactNode }) {
+export function CheckedWebsite({ experienceId, url, short = false, children }: {
+  experienceId?: number;
+  url: string;
+  /** The check in a word or two (`shortCheckWords`), for a links row. */
+  short?: boolean;
+  children: ReactNode;
+}) {
   const box = useRef<HTMLSpanElement>(null);
   const near = useNearViewport(box);
   const { data } = useQuery({
@@ -103,7 +131,7 @@ export function CheckedWebsite({ experienceId, url, children }: { experienceId?:
   return (
     <Box component="span" ref={box} sx={{ display: 'inline-flex', alignItems: 'center', columnGap: 0.75, flexWrap: 'wrap' }}>
       {children}
-      {check && <CheckMark check={check} />}
+      {check && (short ? <ShortMark check={check} /> : <CheckMark check={check} />)}
     </Box>
   );
 }

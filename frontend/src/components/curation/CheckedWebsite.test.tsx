@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
@@ -19,7 +19,7 @@ vi.mock('../../api/curation', async original => ({
 
 import { getWebsiteChecks } from '../../api/curation';
 import { CheckedWebsite, checkWords } from './CheckedWebsite';
-import { ObjectContext } from './ObjectContext';
+import { CardHead } from './CardHead';
 import { meaningOf } from './fieldMeaning';
 
 const mockedChecks = getWebsiteChecks as unknown as ReturnType<typeof vi.fn>;
@@ -97,14 +97,21 @@ describe('a checked official website (#2165)', () => {
     await waitFor(() => expect(mockedChecks).not.toHaveBeenCalled());
   });
 
-  it("marks the card heading's official site", async () => {
+  it("marks the card head's official site in a word or two", async () => {
     const villa = {
       id: 205, external_id: '1025', name: "Villa d'Este, Tivoli", kind_id: 1, kind_name: 'World Heritage Sites',
       missing_since: null, source_membership: 'present', gone: false, kind: 'held', proposed: null,
       website_url: 'http://www.villadestetivoli.info/',
     } as ReviewQueueItem;
-    render(withQuery(<ObjectContext item={villa} />));
-    expect(screen.getByRole('link', { name: 'official site' })).toHaveAttribute('href', 'http://www.villadestetivoli.info/');
-    expect(await screen.findByText(`site unreachable: domain not found, checked ${ON}`)).toBeInTheDocument();
+    render(withQuery(<CardHead item={villa} />));
+    expect(screen.getByRole('link', { name: 'Official site' })).toHaveAttribute('href', 'http://www.villadestetivoli.info/');
+    // Short in the links row, with no date (#2703); the whole check is the mark's hover.
+    expect(await screen.findByText('✗ no answer')).toBeInTheDocument();
+    expect(screen.queryByText((text) => text.includes(ON))).toBeNull();
+    // The whole check is the mark's tooltip, and the mark takes focus, so the keyboard reaches it as the mouse does.
+    const mark = screen.getByText('✗ no answer');
+    expect(mark).toHaveAttribute('tabindex', '0');
+    fireEvent.mouseOver(mark);
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(`site unreachable: domain not found, checked ${ON}`);
   });
 });

@@ -44,7 +44,7 @@ function ArtworkRow({ content, placeKinds, isViewed, isAuthenticated, onToggleVi
   const [failed, setFailed] = useState(false);
   // The normalised URL, not the stored one, decides whether there is a picture:
   // `toThumbnailUrl` answers with an empty string for a host we do not trust, and
-  // `WorkThumbnail` draws nothing for that. The same rule `ObjectContext` and
+  // `WorkThumbnail` draws nothing for that. The same rule `CardHead` and
   // `WorksPreview` state; it guards the next source rather than this one, since
   // every treasure image stored today is a Commons `Special:FilePath` URL.
   const url = content.image_url ? toThumbnailUrl(content.image_url) : '';

@@ -240,7 +240,7 @@ function PointVerdict({ item, point, onDone }: {
       />
 
       {hasPoint && (
-        // Opened here rather than navigated to, for the reason `ObjectContext` gives: the
+        // Opened here rather than navigated to, for the reason `CardHead` gives: the
         // app takes no positioning parameters, so a link would drop the curator out of the
         // queue and land nowhere near the place. "Where was it" is most of this decision,
         // and the band the button serves starts above the tolerance: a part the source now

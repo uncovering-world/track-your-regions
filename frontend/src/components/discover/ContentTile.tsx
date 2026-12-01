@@ -162,7 +162,7 @@ export function ContentTile({ content, placeKinds, isViewed, isAuthenticated, on
           actually record anything. Marking a work seen is the tile's whole purpose
           and there is no other affordance for it on this screen, so as a plain
           `<div onClick>` a keyboard reader could read every work in the Louvre and
-          record none of them: that is the same decision `ObjectContext` states for
+          record none of them: that is the same decision `CardHead` states for
           its thumbnail, and for the same reason — `jsx-a11y` is not installed, so
           nothing in the gate would have said so. `component="div"` because the tile
           holds block content, which is not valid inside a `<button>`; the role, the

@@ -25,7 +25,7 @@
  * asleep until something changed — rather than on a look with a button to press before
  * editing. The count stays at one: the picker's map *is* the map then, and the read-only
  * one is drawn only where nothing may be corrected. Which is still most callers: a reader
- * looking at a place, and `ObjectContext`, which shows the source's locator rather than
+ * looking at a place, and `CardHead`, which shows the source's locator rather than
  * a place.
  *
  * **A move is drawn as a move.** Where a caller hands in `movedTo` — a run proposing a
