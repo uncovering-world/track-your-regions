@@ -626,7 +626,9 @@ export const ReviewQueueItem = z.strictObject({
   first_asked_run_id: z.number().int().nullable().optional().describe(
     'The run that first proposed the newest of the values this card asks about (ADR-0174). Conflicts and held proposals.',
   ),
-  first_asked_at: timestamp.nullable().optional().describe('When that run finished: the date the question carries.'),
+  first_asked_at: timestamp.nullable().optional().describe(
+    'When that run finished: the date the question carries. On an arrival, when the run that first brought the membership finished.',
+  ),
   proposed_parts: z.array(HeldPart).nullable().optional()
     .describe("The held fields of the object's parts. `held` items only, beside `proposed`, which is the object's own."),
   counted_works: z.array(CountedWork).nullable().optional()
