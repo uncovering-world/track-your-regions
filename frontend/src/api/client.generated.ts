@@ -4811,6 +4811,7 @@ export const ProposedFieldPassedTheGate = {
   typography: 'typography',
   'short-move': 'short-move',
   'first-date': 'first-date',
+  'first-makers': 'first-makers',
 } as const;
 
 /**
@@ -4979,6 +4980,7 @@ export const ChangedFieldPassedTheGate = {
   typography: 'typography',
   'short-move': 'short-move',
   'first-date': 'first-date',
+  'first-makers': 'first-makers',
 } as const;
 
 /**

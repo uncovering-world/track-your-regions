@@ -102,12 +102,13 @@ export type FieldSignificance = 'major' | 'minor';
  * pass too, and so does a coordinate moved a short way (`short-move`, ADR-0140).
  * A view of the place's periods that only fills in what the place holds
  * passes as well (`first-date`, ADR-0217 decision 3), decided by
- * `lifetimeWrites.ts`.
+ * `lifetimeWrites.ts`, and so does a list of makers where the place shows
+ * none (`first-makers`), decided by `makerWrites.ts`.
  * Every other rewrite is held as before (ADR-0099).
  */
 export const GATE_PASSES = [
   'qualifier', 'same-file-credit', 'remeasured', 'own-item', 'first-subtitle', 'type-outside-vocabulary',
-  'type-within-vocabulary', 'unseen', 'typography', 'short-move', 'first-date',
+  'type-within-vocabulary', 'unseen', 'typography', 'short-move', 'first-date', 'first-makers',
 ] as const;
 export type GatePass = (typeof GATE_PASSES)[number];
 

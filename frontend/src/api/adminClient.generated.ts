@@ -1550,6 +1550,7 @@ export const ChangedFieldPassedTheGate = {
   typography: 'typography',
   'short-move': 'short-move',
   'first-date': 'first-date',
+  'first-makers': 'first-makers',
 } as const;
 
 /**

@@ -2549,6 +2549,8 @@ holds (ADR-0217 decision 3, #2578, #1719). It is decided outside the diff and th
 statement, by `lifetimeWrites.ts` (§ How a run writes a place's periods), which writes the list
 under the place's lock and files it with its class beside the run's other fields; like the others it raises no
 question, sets no held pointer and demotes no verified membership.
+A twelfth, `first-makers`, is a list of makers where the place shows none (#2710), decided by
+`makerWrites.ts` the same way (§ A place's makers).
 
 **And a field of a part readers can already see is held the same way**
 ([ADR-0037](../decisions/0037-a-part-field-readers-see-is-held-like-the-objects.md)). A run rewrote a
@@ -6608,8 +6610,17 @@ membership every pass; the place's list is one field, `makers`, marked `shown` i
 theirs: a reading naming other makers is filed as a conflict (`accept-source` takes it and releases
 the claim). While another admitted source's standing view names other makers, the place keeps
 what it holds and nothing is proposed (#1246). Otherwise, on a place a reader sees, a reading
-naming other makers is held for a curator, and published as rows (`writeTakenMakers`); anywhere
-else it is written. An unchanged set is no change: the same makers in the same roles (`sameMakers`,
+naming other makers than the place shows is held for a curator, and published as rows
+(`writeTakenMakers`); anywhere else it is written. The first list on a place that shows none only
+fills in a blank, so it is written past the gate and filed as passed (`first-makers`, #2710), as a
+first subtitle and a first date are: the verified Arc de Triomphe takes its four architects without
+a question. A change to a shown list, or its removal, stays held, and so does a first list a curator
+has already refused (their standing answer, matched as a set), which the queue then keeps not
+asking. The second of a place's kinds
+then finds the list written and asks nothing, so the Statue of Liberty, in Public art and in
+Monuments & memorials, is not asked twice. A change both kinds propose to a shown list still
+raises a held card on each membership, as every place field does (#1264); one answer settles both,
+since the answer is matched by the place and the value. An unchanged set is no change: the same makers in the same roles (`sameMakers`,
 by item or folded name, in any order) ask nothing and leave the list in its stored order. A name
 Wikidata re-worded for the same item is written in its row, held or not and without a question, so
 a label corrected there reaches the card; the same names in another order write nothing. A curator's standing answer is matched to a proposal the same way, as a set

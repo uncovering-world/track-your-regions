@@ -14,8 +14,10 @@ const FRENCH: Maker = { item: 'Q720910', label: 'Daniel Chester French', role: '
 const BACON: Maker = { item: 'Q2530379', label: 'Henry Bacon', role: 'architect' };
 const CHALGRIN: Maker = { label: 'Jean Chalgrin', role: 'architect' };
 const BLOUET: Maker = { label: 'Abel Blouet', role: 'architect' };
+const GOUST: Maker = { label: 'Louis-Robert Goust', role: 'architect' };
+const HUYOT: Maker = { label: 'Jean-Nicolas Huyot', role: 'architect' };
 
-const open = { sourceId: 6, held: false, claimed: [] as string[], contradicted: false };
+const open = { sourceId: 6, held: false, claimed: [] as string[], contradicted: false, refused: false };
 
 describe('sameMakers', () => {
   it('reads the same makers in the same roles as the same list, whatever their order and spelling', () => {
@@ -52,6 +54,30 @@ describe('decideMakers', () => {
     }
   });
 
+  it('writes the first list on a place a reader sees past the gate, filed as passed (first-makers)', () => {
+    // The Arc de Triomphe, verified, showing no makers, arrives with its four architects.
+    const decision = decideMakers([], [CHALGRIN, GOUST, HUYOT, BLOUET], { ...open, held: true });
+    expect(decision.write).toEqual([CHALGRIN, GOUST, HUYOT, BLOUET]);
+    expect(decision.held).toEqual([]);
+    expect(decision.written).toEqual([expect.objectContaining({
+      field: 'makers', old: null, new: [CHALGRIN, GOUST, HUYOT, BLOUET], held: false, passedTheGate: 'first-makers',
+    })]);
+    // Where nothing is gated, nothing passes: the list is simply written.
+    expect(decideMakers([], [FRENCH], open).written[0]).not.toHaveProperty('passedTheGate');
+  });
+
+  it('holds a first list a curator has already refused, so the queue keeps not asking it', () => {
+    const decision = decideMakers([], [CHALGRIN, GOUST], { ...open, held: true, refused: true });
+    expect(decision.write).toBeNull();
+    expect(decision.held).toEqual([expect.objectContaining({ old: null, new: [CHALGRIN, GOUST], held: true })]);
+  });
+
+  it('holds the removal of a shown list on a place a reader sees', () => {
+    const decision = decideMakers([FRENCH, BACON], [], { ...open, held: true });
+    expect(decision.write).toBeNull();
+    expect(decision.held).toEqual([expect.objectContaining({ old: [FRENCH, BACON], new: null, held: true })]);
+  });
+
   it('holds another list on a place a reader sees, for a curator', () => {
     const decision = decideMakers([CHALGRIN], [CHALGRIN, BLOUET], { ...open, held: true });
     expect(decision.write).toBeNull();
@@ -83,7 +109,8 @@ describe('withMakerChanges', () => {
 
   it('makes an unchanged row updated only where it wrote', () => {
     expect(withMakerChanges(unchanged, decideMakers([], [FRENCH], open)).changeType).toBe('updated');
-    expect(withMakerChanges(unchanged, decideMakers([], [FRENCH], { ...open, held: true })).changeType).toBe('unchanged');
+    expect(withMakerChanges(unchanged, decideMakers([], [FRENCH], { ...open, held: true })).changeType).toBe('updated');
+    expect(withMakerChanges(unchanged, decideMakers([BACON], [FRENCH], { ...open, held: true })).changeType).toBe('unchanged');
     expect(withMakerChanges(unchanged, undefined)).toBe(unchanged);
   });
 });

@@ -147,9 +147,7 @@ CREATE TABLE IF NOT EXISTS experience_sync_change_fields (
         CHECK (significance IN ('major', 'minor')),
     curated_conflict boolean NOT NULL DEFAULT false,
     held boolean NOT NULL DEFAULT false,
-    passed_as varchar(24) CONSTRAINT experience_sync_change_fields_passed_as_check CHECK (passed_as IN (
-        'qualifier', 'same-file-credit', 'remeasured', 'own-item', 'first-subtitle', 'type-outside-vocabulary',
-        'type-within-vocabulary', 'unseen', 'typography', 'short-move', 'first-date')),
+    passed_as varchar(24),
     -- The run a held or claimed value was first proposed in, the date its card carries (ADR-0174):
     -- stamped on insert by stamp_field_first_asked() and written by nothing else.
     first_asked_sync_log_id integer
@@ -160,6 +158,11 @@ CREATE TABLE IF NOT EXISTS experience_sync_change_fields (
     CONSTRAINT experience_sync_change_fields_one_refusal CHECK (NOT (curated_conflict AND held)),
     CONSTRAINT experience_sync_change_fields_passed_written CHECK (passed_as IS NULL OR NOT (curated_conflict OR held))
 );
+-- Re-added on every apply, so a pass the list gains reaches a database that already holds the table.
+ALTER TABLE experience_sync_change_fields DROP CONSTRAINT IF EXISTS experience_sync_change_fields_passed_as_check;
+ALTER TABLE experience_sync_change_fields ADD CONSTRAINT experience_sync_change_fields_passed_as_check CHECK (passed_as IN (
+    'qualifier', 'same-file-credit', 'remeasured', 'own-item', 'first-subtitle', 'type-outside-vocabulary',
+    'type-within-vocabulary', 'unseen', 'typography', 'short-move', 'first-date', 'first-makers'));
 -- The fields a curator is asked about, read by the queue and the panel's counts.
 CREATE INDEX IF NOT EXISTS idx_sync_change_fields_asked ON experience_sync_change_fields (change_id)
     WHERE held OR curated_conflict;
