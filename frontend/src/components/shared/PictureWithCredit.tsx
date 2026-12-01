@@ -21,7 +21,7 @@
  * list is, and a new object reconciles into the same instance — so a flag would
  * carry one address's refusal onto the next and hide a picture that is there;
  * and a curator who retypes the address after a failure is asking again, which
- * a different key lets them do. The same finding as `ObjectContext`, same shape.
+ * a different key lets them do. The same finding as `CardHead`, same shape.
  */
 
 import { useState } from 'react';
@@ -48,7 +48,7 @@ interface PictureWithCreditProps {
 export function PictureWithCredit({ url, credit, alt, width = 250 }: PictureWithCreditProps) {
   const [failedFor, setFailedFor] = useState<string | null>(null);
   // Normalised before it is sized, as every other read of a stored picture is
-  // (`ObjectContext`, the search rows): `extractImageUrl` reads the legacy
+  // (`CardHead`, the search rows): `extractImageUrl` reads the legacy
   // JSON-encoded shape the column once held, so a picture readers see is not
   // a picture this preview refuses, and puts a stored `/images/…` path on the
   // API's origin rather than the page's — which `toThumbnailUrl` then answers

@@ -9516,9 +9516,9 @@ lost-places, candidate-item or placed-roughly question is decided off. The addre
 place, `worldHeritagePartsHref` (`SourceId.tsx`), from a World Heritage number — the property's, a
 component's reference, which carries it with any inscription suffix (*829ter-001*), or the property's
 page on the list, which a row another kind names by its Wikidata item still carries — and from nothing
-else; nothing is copied from the Centre's site (ADR-0043). A component's line says what its row on the
-card is read from: the reference, the name and the point the card shows are the catalogue's, and the
-list's country and area, which the catalogue does not hold, are in the table.
+else; nothing is copied from the Centre's site (ADR-0043). A component's card head names its
+reference in the line under its name ("Component 829ter-001 of …", `partOfLead`) with *list of its
+parts*, the table where the list's country and area, which the catalogue does not hold, are.
 
 **Whether an official website still answers** (#2165). A card that shows an official website —
 the place's own in its heading (`ObjectContext`) and the `metadata.website` a proposal brings in

@@ -64,11 +64,20 @@ export function worldHeritagePartsHref(idOrPage: string | null | undefined): str
   return property ? `https://whc.unesco.org/en/list/${property}/maps/` : null;
 }
 
-export function SourceId({ id, kind, sourcePage }: {
+/** The page an id opens, named as a card's links row names it: "Wikidata", "UNESCO", else the page's host. */
+function siteOf(href: string, id: string): string {
+  if (wikidataItemUrl(id)) return 'Wikidata';
+  const host = new URL(href).hostname;
+  return host === 'whc.unesco.org' ? 'UNESCO' : host;
+}
+
+export function SourceId({ id, kind, sourcePage, named = false }: {
   id: string;
   kind: string;
   /** The row's stored source page (`metadata.unescoUrl`, else `metadata.website`), for an id that page names. */
   sourcePage?: string | null;
+  /** Named by the page it opens and drawn as a link of a card's links row (#2703): "Wikidata Q9202". */
+  named?: boolean;
 }) {
   // Through safeHref although sourceIdHref answers only an https literal or a page
   // safeHref already kept: the rule is declared once, and `urlSafety.test.ts` reads
@@ -93,25 +102,31 @@ export function SourceId({ id, kind, sourcePage }: {
     );
   }
 
-  const site = wikidataItemUrl(id) ? 'Wikidata' : new URL(href).hostname;
+  const site = siteOf(href, id);
   // `describeChild` on both: without it MUI writes the tooltip into the child's
   // `aria-label`, so the link would be announced as a sentence about the kind
   // rather than as the id it shows, and the copy button's own name would be lost.
   return (
     <Stack direction="row" alignItems="center" spacing={0.25}>
       <Tooltip title={`How ${kind} knows this object. Opens it at ${site}.`} describeChild>
-        {/* `rel` on every outbound link, as `ObjectContext` does: this opens somebody
+        {/* `rel` on every outbound link, as `CardHead` does: this opens somebody
             else's site, and `noopener` is what keeps that page from reaching back. */}
-        <Link
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          variant="caption"
-          color="text.secondary"
-          sx={{ textDecoration: 'underline dotted', '&:hover': { textDecoration: 'underline' } }}
-        >
-          {id}
-        </Link>
+        {named ? (
+          <Link href={href} target="_blank" rel="noopener noreferrer" underline="hover" sx={{ fontSize: 13 }}>
+            {site} {id}
+          </Link>
+        ) : (
+          <Link
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="caption"
+            color="text.secondary"
+            sx={{ textDecoration: 'underline dotted', '&:hover': { textDecoration: 'underline' } }}
+          >
+            {id}
+          </Link>
+        )}
       </Tooltip>
       {copy}
     </Stack>

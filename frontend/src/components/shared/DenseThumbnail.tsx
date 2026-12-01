@@ -17,13 +17,15 @@
  */
 
 import { useState } from 'react';
-import { Box, ButtonBase } from '@mui/material';
+import { Box, ButtonBase, type SxProps, type Theme } from '@mui/material';
 import type { ImageCredit } from '../../api/experiences';
 import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
 import { ImageCreditLine } from './ImageCreditLine';
 import { PictureLightbox } from './PictureLightbox';
 
-export function DenseThumbnail({ imageUrl, title, credit, width = 64, height = 56, reserve = false, enlarge = true }: {
+export function DenseThumbnail({
+  imageUrl, title, credit, width = 64, height = 56, reserve = false, enlarge = true, thumbnailWidth = 120, frameSx,
+}: {
   /** The picture as stored (`image_url`), sized here. */
   imageUrl: string | null | undefined;
   /** What the picture is of: the enlargement's title, and the press's name. */
@@ -38,11 +40,15 @@ export function DenseThumbnail({ imageUrl, title, credit, width = 64, height = 5
    * on a transient surface — a tooltip — which would take the dialog along.
    */
   enlarge?: boolean;
+  /** The width the picture is fetched at, one of the sizes Commons' CDN holds: larger where the frame grows. */
+  thumbnailWidth?: number;
+  /** The frame's own style, where it changes size with its container: a review card's head on a phone. */
+  frameSx?: SxProps<Theme>;
 }) {
   const [failedFor, setFailedFor] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const image = extractImageUrl(imageUrl ?? null);
-  const src = image ? toThumbnailUrl(image, 120) : '';
+  const src = image ? toThumbnailUrl(image, thumbnailWidth) : '';
   if (!src || failedFor === src) return reserve ? <Box sx={{ width, flexShrink: 0 }} /> : null;
   const picture = (
     <Box
@@ -52,11 +58,11 @@ export function DenseThumbnail({ imageUrl, title, credit, width = 64, height = 5
       alt={title}
       loading="lazy"
       onError={() => setFailedFor(src)}
-      sx={{ width, height, objectFit: 'cover', borderRadius: 0.5, display: 'block' }}
+      sx={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 0.5, display: 'block' }}
     />
   );
   return (
-    <Box sx={{ position: 'relative', width, height, flexShrink: 0 }}>
+    <Box sx={[{ position: 'relative', width, height, flexShrink: 0 }, ...(Array.isArray(frameSx) ? frameSx : [frameSx ?? false])]}>
       {enlarge ? (
         <ButtonBase
           aria-label={`${title} — enlarge the picture`}
@@ -65,7 +71,7 @@ export function DenseThumbnail({ imageUrl, title, credit, width = 64, height = 5
             event.stopPropagation();
             setOpen(true);
           }}
-          sx={{ borderRadius: 0.5, cursor: 'zoom-in', display: 'block' }}
+          sx={{ borderRadius: 0.5, cursor: 'zoom-in', display: 'block', width: '100%', height: '100%' }}
         >
           {picture}
         </ButtonBase>
