@@ -172,11 +172,18 @@
     },
     {
       "id": "membership-facts",
-      "what": "a membership's facts JSON; World Heritage's keys went to its inscription in S1 (#2648), what a rule read and the tier that admitted it to record_rule_reads and source_records.tier, and a run's question to a curator to source_records.admission_code, in S3 (#2650); a monument's year and creators remain until S4: the reference model holds kind facts as typed claims and tables",
-      "pattern": "\\b(?:m|sr|mem|rec|record|membership|source_records|wh)\\.facts\\b|\\bfacts\\s*(?:->>?|#>>?|\\?\\|?|\\?&|@>|\\|\\|)|['\"]facts['\"]|\\bfacts\\s+JSONB\\b",
+      "what": "a membership's facts JSON; World Heritage's keys went to its inscription in S1 (#2648), what a rule read and the tier that admitted it to record_rule_reads and source_records.tier, and a run's question to a curator to source_records.admission_code, in S3 (#2650), and a monument's makers to experience_makers in S4 (#2651), its year not moved: the place's stood period holds its beginning. The pattern is the SQL forms and the module that split the facts off, since a local variable and S1's heritage answer keep the word",
+      "names": [
+        "KIND_FACT_KEYS",
+        "splitKindFacts",
+        "withOwnFacts",
+        "isKindFact",
+        "isKindFactField"
+      ],
+      "pattern": "\\b(?:m|sr|mem|rec|record|membership|source_records|wh)\\.facts\\b|\\bfacts\\s*(?:->>?|#>>?|\\?\\||\\?&|@>)|\\bfacts\\s+JSONB\\b",
       "slice": "S4",
       "issue": 2651,
-      "state": "pending",
+      "state": "retired",
       "floor": true
     },
     {
@@ -301,7 +308,7 @@
       "pattern": "metadata\\s*->>?\\s*'creators'|\\bmetadata\\??\\.creators\\b",
       "slice": "S4",
       "issue": 2651,
-      "state": "pending"
+      "state": "retired"
     },
     {
       "id": "outline-line-source-columns",

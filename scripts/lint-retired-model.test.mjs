@@ -185,12 +185,12 @@ describe('the ledger', () => {
     ]));
   });
 
-  it('holds as retired what has merged: the dates in slots, standing at write time, and a place’s existence and state verdict', () => {
+  it('holds as retired what has merged: the dates in slots, standing at write time, a place’s existence and state verdict, and the membership’s facts', () => {
     const states = Object.fromEntries(ledger.entries.map((e) => [e.id, e.state]));
-    for (const id of ['dates-in-slots', 'standing-from-open-period', 'place-existence', 'place-state-verdict']) {
+    for (const id of ['dates-in-slots', 'standing-from-open-period', 'place-existence', 'place-state-verdict', 'membership-facts']) {
       expect(states[id], id).toBe('retired');
     }
-    for (const id of ['point-tables', 'point-existence', 'membership-facts', 'visit-tables']) {
+    for (const id of ['point-tables', 'point-existence', 'visit-tables']) {
       expect(states[id], id).toBe('pending');
     }
   });

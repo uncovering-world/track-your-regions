@@ -613,7 +613,7 @@ marks up its names, or a hand-run update.
 
 **The name rule** (`name-carries-whitespace-nobody-typed`) asks of every column
 a person types into a filter — a place's name, each language of its local
-names, a monument's makers, a point's name, a work's title and its makers —
+names, a place's makers (`experience_makers`, #2651), a point's name, a work's title and its makers —
 whether the stored value is what the writers would store: the name as a person
 would type it, edges trimmed, a run of whitespace inside collapsed to one
 space (`tidyLabel`, #835). Every source is a label service and passes runs
