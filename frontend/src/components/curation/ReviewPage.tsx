@@ -583,7 +583,9 @@ export function ReviewPage() {
                   />
                 </Box>
               )}
-              <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+              {/* The full width on a phone, where the column's flex-start would size the card to
+                  its longest unwrapped line and push the page sideways (#2700). */}
+              <Box sx={{ flexGrow: 1, minWidth: 0, width: { xs: '100%', md: 'auto' } }}>
                 {/* The selected row — kept while it is looked for after an answer moved it —
                     or nothing for the one render before the effect above picks the next one. Falling back to `rows[0]` would flash the top of the
                     list as the answer to a click somewhere else. With more than one row

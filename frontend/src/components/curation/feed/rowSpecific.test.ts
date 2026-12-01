@@ -56,6 +56,20 @@ describe('a waiting row two kinds ask about (#1264)', () => {
 });
 
 describe('a held row names only the facts its card asks about (#1774)', () => {
+  it('names a subject line in words, never by its key (#2700)', () => {
+    // The Statue of Liberty on dev, 1 December 2026: what it commemorates and what it depicts.
+    const held = contents({
+      id: 382, name: 'Statue of Liberty (New York)', kind: 'held', kind_name: 'Monuments & memorials', kind_type: null,
+      proposed: [
+        { field: 'subjects.commemorates', old: null, new: { via: 'lead', subjects: [] } },
+        { field: 'subjects.depicts', old: null, new: { via: 'depicts', subjects: [] } },
+      ],
+    });
+    expect(rowSpecific({ kind: 'waiting', sections: [{ id: 382, name: held.name, held }] }))
+      .toBe('what it commemorates, what it depicts');
+  });
+
+
   it('leaves out a fact empty on both sides', () => {
     // The Reina Sofía's held card from Art Museums run 177: an empty list of makers
     // stored and none proposed, beside a year the run no longer gives.

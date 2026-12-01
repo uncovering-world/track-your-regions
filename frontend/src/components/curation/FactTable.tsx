@@ -28,6 +28,7 @@
  */
 
 import { type ReactNode } from 'react';
+import { alpha, type Theme } from '@mui/material/styles';
 import {
   Box, Chip, Link, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Tooltip, Typography,
 } from '@mui/material';
@@ -107,7 +108,11 @@ export function ProposalSummary({ lead, rows, trailing }: {
  * and on keyboard focus — the pattern the refusal line and the source id already use, and
  * no icon, since nineteen question marks per card were most of the pile.
  */
-function Term({ meaning }: { meaning: FieldMeaning }) {
+export function Term({ meaning, name }: {
+  meaning: FieldMeaning;
+  /** How the row names the fact, where not by its label: the field rows say "Commemorates". */
+  name?: string;
+}) {
   return (
     <Tooltip
       arrow
@@ -123,13 +128,13 @@ function Term({ meaning }: { meaning: FieldMeaning }) {
       <Box
         component="span"
         tabIndex={0}
-        aria-label={`${meaning.label} — what this fact is`}
+        aria-label={`${name ?? meaning.label} — what this fact is`}
         sx={{
           fontWeight: 600, cursor: 'help', borderBottom: '1px dotted', borderColor: 'text.disabled',
           '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 2 },
         }}
       >
-        {meaning.label}
+        {name ?? meaning.label}
       </Box>
     </Tooltip>
   );
@@ -152,11 +157,17 @@ function comparableText(a: unknown, b: unknown): boolean {
  * orange would read as a verdict on a screen whose premise is that the curator's version
  * stands until they say otherwise.
  */
-function Marked({ parts }: { parts: DiffPart[] }) {
+/** What a side's changed words are marked with: struck from the current text, added to the proposed one. */
+const MARK_TINT: Record<FactSide, (theme: Theme) => string> = {
+  before: theme => alpha(theme.palette.error.main, 0.16),
+  after: theme => alpha(theme.palette.success.main, 0.2),
+};
+
+function Marked({ parts, side }: { parts: DiffPart[]; side: FactSide }) {
   return (
     <Typography variant="body2" component="p" sx={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word', m: 0 }}>
       {parts.map((part, i) => (part.changed
-        ? <Box key={i} component="mark" sx={{ bgcolor: 'warning.light', color: 'text.primary', borderRadius: 0.5, px: 0.25 }}>{part.text}</Box>
+        ? <Box key={i} component={side === 'before' ? 'del' : 'ins'} sx={{ bgcolor: MARK_TINT[side], color: 'text.primary', textDecoration: 'none', borderRadius: 0.5, px: 0.25 }}>{part.text}</Box>
         : <Box key={i} component="span">{part.text}</Box>))}
     </Typography>
   );
@@ -185,21 +196,35 @@ function Value({ value, meaning, context, side }: {
  * read whole — "listed since 2003" against "not listed" is not a word diff. The standing
  * side carries who claimed it; the proposed side what the change means.
  */
+/** Whether a row's two sides are texts compared word by word, rather than values drawn by the vocabulary. */
+export function isTextChange(row: FactRow): boolean {
+  return !row.meaning.render && comparableText(row.before, row.after);
+}
+
+function diffOf(row: FactRow) {
+  return isTextChange(row) ? wordDiff(readable(row.before), readable(row.after)) : null;
+}
+
+/** One side's value alone: the text with its changed words marked, or the value as the vocabulary draws it. */
+export function FactValue({ row, side }: { row: FactRow; side: FactSide }) {
+  const diff = diffOf(row);
+  if (diff) return <Marked parts={diff[side]} side={side} />;
+  return <Value value={side === 'before' ? row.before : row.after} meaning={row.meaning} context={row.context} side={side} />;
+}
+
 export function FactSideValue({ row, side }: { row: FactRow; side: FactSide }) {
-  const diff = !row.meaning.render && comparableText(row.before, row.after)
-    ? wordDiff(readable(row.before), readable(row.after))
-    : null;
+  const diff = diffOf(row);
   if (side === 'before') {
     return (
       <>
-        {diff ? <Marked parts={diff.before} /> : <Value value={row.before} meaning={row.meaning} context={row.context} side="before" />}
+        <FactValue row={row} side="before" />
         {row.provenance && <ProvenanceTrail field={row.provenance} />}
       </>
     );
   }
   return (
     <>
-      {diff ? <Marked parts={diff.after} /> : <Value value={row.after} meaning={row.meaning} context={row.context} side="after" />}
+      <FactValue row={row} side="after" />
       {row.sentence && (
         <Typography variant="body2" sx={{ mt: 0.5, color: row.event ? 'text.primary' : 'text.secondary' }}>
           {row.sentence}

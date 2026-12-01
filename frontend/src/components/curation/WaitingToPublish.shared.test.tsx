@@ -82,8 +82,8 @@ describe('a fact two kinds propose alike', () => {
     expect(screen.queryByText('Art Museums asks')).toBeNull();
     expect(screen.getByText('Archaeology asks')).toBeInTheDocument();
     const place = within(screen.getByText('This place').parentElement!);
-    // Once over the place's own facts, once over its works' table.
-    expect(place.getByText(/Art Museums run 170 and Archaeology run 169 propose these facts of the place/)).toBeInTheDocument();
+    // Over its works' table; the place's own facts are rows that name no run (#2700).
+    expect(place.queryByText(/propose these facts of the place/)).toBeNull();
     expect(place.getByText('Art Museums run 170 and Archaeology run 169 propose')).toBeInTheDocument();
 
     fireEvent.click(place.getByRole('button', { name: 'Publish what Art Museums and Archaeology propose alike' }));
@@ -219,10 +219,9 @@ describe('a section whose runs propose only some of its facts', () => {
     ]);
 
     const place = within(screen.getByText('This place').parentElement!);
-    expect(place.getByText(
-      'Places of worship run 102 proposes these facts of the place, and World Heritage Sites run 101 and Archaeology run 103 some of them. One answer settles each for every kind.',
-      { exact: false },
-    )).toBeInTheDocument();
+    // The facts are rows, one per field, and the card names no run over them (#2700).
+    expect(place.getByText('Wikipedia article')).toBeInTheDocument();
+    expect(place.queryByText(/proposes these facts of the place/)).toBeNull();
     expect(place.getByRole('button', { name: 'Publish the place’s own facts' })).toBeInTheDocument();
     expect(screen.getByText('Places of worship asks')).toBeInTheDocument();
   });

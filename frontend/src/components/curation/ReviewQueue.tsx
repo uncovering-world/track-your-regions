@@ -25,14 +25,15 @@ import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { formatDateTime } from '../../utils/dateFormat';
 import { worldViewList } from '../../utils/worldViewList';
 import { ItemHeader, messageFor } from './queueCard';
-import { FieldQuestion } from './FieldQuestion';
-import { proposedOf, rowsByField } from './fieldQuestionWords';
+import { FieldRows } from './FieldRows';
+import { footLine, proposedOf, rowsByField } from './fieldRowWords';
 import { askedSince } from './askedSince';
 import { ROWLESS_PROPOSAL, rowsFor } from './factRows';
 import { fieldLabel } from './fieldMeaning';
 import { CHANGE_ANSWERS } from './selection/answerWords';
 import type { SourceMembership } from '@tyr/shared/lifecycle';
 import { GONE_REASON_CODES } from '@tyr/shared/curationLog';
+import { HELD_CREDIT_FIELD } from '@tyr/shared/pictures';
 import type { Reasoned } from '../shared/ReasonMenu';
 import { ReasonedButton } from '../shared/ReasonPick';
 import { HeritageMissingAnswer } from './HeritageMissing';
@@ -164,6 +165,9 @@ export function ConflictCard({ item, onDone }: { item: ReviewQueueItem; onDone: 
     experienceId: item.id, place: { name: item.name, externalId: item.external_id },
   };
   const rows = rowsFor(proposed, context);
+  // A field empty on both sides makes no row (#1774), and only the whole card's answers reach it.
+  // A credit folded into its picture's row is answered there.
+  const rowless = proposed.some(f => f.field !== HELD_CREDIT_FIELD && !rows.some(row => row.field === f.field));
   // Whose edit the source is proposing over, by name, where its fields make no row to
   // carry the trail: the queue selects the claimant precisely so this card stops
   // calling another curator's work "mine".
@@ -204,46 +208,25 @@ export function ConflictCard({ item, onDone }: { item: ReviewQueueItem; onDone: 
             Either answer settles it and changes nothing readers see.
           </Typography>
         )}
-        {/* One question per field, in the order the held card asks them (#2650): who
-            proposes what, the question, its two answers, and what was read folded
-            under them. One field at a time, because a run improves and damages in
-            the same breath: one button for a better description arriving with a
-            mangled name takes both or neither. "Current", not "yours": the
-            standing value was claimed by a curator, and the fold's trail says which. */}
+        {/* One row per field, as the held card draws them (#2700): the field, the
+            value readers see, the proposed one, where it was read and the two answers.
+            One field at a time, because a run improves and damages in the same breath:
+            one button for a better description arriving with a mangled name takes both
+            or neither. The Now cell names the curator whose edit stands. */}
         {rows.length > 0 && (
-          <Stack spacing={3} sx={{ mb: 2 }}>
-            {rowsByField(rows).map(([field, fieldRows]) => (
-              <FieldQuestion
-                key={field}
-                place={item.name}
-                field={proposedOf(proposed, field)}
-                rows={fieldRows}
-                asked={askedSince(item)}
-                run={item.run_completed_at ? `Proposed by the run that finished ${formatDateTime(item.run_completed_at)}.` : null}
-                over={[proposedOf(proposed, field).claim?.by].filter((by): by is string => !!by)}
-                answers={(
-                  <Stack direction="row" spacing={1}>
-                    <Button size="small" variant="outlined" color="inherit" disabled={busy} onClick={() => decline.mutate([field])}>
-                      {CHANGE_ANSWERS.keep}
-                    </Button>
-                    <Button size="small" variant="outlined" color="inherit" disabled={busy} onClick={() => accept.mutate([field])}>
-                      {CHANGE_ANSWERS.use}
-                    </Button>
-                  </Stack>
-                )}
-              />
-            ))}
-          </Stack>
+          <FieldRows
+            fields={rowsByField(rows).map(([field, fieldRows]) => ({ field: proposedOf(proposed, field), rows: fieldRows }))}
+            place={{ wikidataItem: item.external_id, wikipediaUrl: item.wikipedia_url ?? null }}
+            placeId={item.id}
+            busy={busy}
+            onKeep={field => decline.mutate([field])}
+            onTake={field => accept.mutate([field])}
+          />
         )}
 
-        {/* Same order as the columns above and as the per-field buttons: what is stored
-            first, what is proposed second. And neither is a primary — one of them being
-            the coloured one made the screen recommend an answer, and the only answer this
-            screen has a default for is the one that changes nothing. */}
-        {/* The whole card at once where it asks more than one question, or where
-            its fields make no row; one field's own buttons stand under it. What
-            "Keep current" does is behind each question's ⓘ (`KEEP_SETTLES`). */}
-        {(proposed.length > 1 || rows.length === 0) && (
+        {/* Where a field makes no row, the whole card's two answers are what settles it, as on
+            the held card: same order as everywhere, what is stored first, and neither is a primary. */}
+        {rowless && (
           <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
             <Button
               variant="outlined"
@@ -263,6 +246,12 @@ export function ConflictCard({ item, onDone }: { item: ReviewQueueItem; onDone: 
             </Button>
           </Stack>
         )}
+        <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5, fontSize: 13 }}>
+          {footLine(proposed, {
+            firstAsked: askedSince(item) ? item.first_asked_at : null,
+            readers: 'Readers see the current value until you answer.',
+          })}
+        </Typography>
       </CardContent>
     </Card>
   );

@@ -244,15 +244,16 @@ describe('a held card about a part', () => {
     // site with no card left to answer it. The per-row buttons were guarded from
     // the start — these two publish the most and were not.
     mockedDeclineHeld.mockReset().mockReturnValue(new Promise(() => {}));
-    // Two questions, the place's name and the work's attribution, so the card answers whole too.
+    // Two questions, the place's name and the work's attribution: refusing the
+    // work's locks the place's row too.
     renderCard({ ...held(), proposed: [{ field: 'name', old: 'Gemäldegalerie', new: 'Gemäldegalerie Berlin', held: true }] });
 
-    const publishAll = screen.getByRole('button', { name: 'Use all proposed' });
-    expect(publishAll).toBeEnabled();
+    const useName = screen.getByRole('button', { name: 'Use new name' });
+    expect(useName).toBeEnabled();
 
     fireEvent.click(screen.getAllByRole('button', { name: 'Keep current' })[0]);
 
-    await waitFor(() => expect(publishAll).toBeDisabled());
+    await waitFor(() => expect(useName).toBeDisabled());
     expect(mockedPublish).not.toHaveBeenCalled();
   });
 });

@@ -159,13 +159,13 @@ describe('ReviewQueue', () => {
       });
       renderQueue();
 
-      fireEvent.click(await screen.findByRole('button', { name: 'Use all proposed' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Use new name' }));
 
       // Not `accept-source`: its lookup requires `curatedConflict: true`, and a
       // field held by the kind's gate carries false — that button would 409
       // on every click. The run id is the held pointer, so a newer proposal
       // cannot substitute itself for the one on the card.
-      await waitFor(() => expect(mockedPublish).toHaveBeenCalledWith(7, { expectedSyncLogId: 47 }));
+      await waitFor(() => expect(mockedPublish).toHaveBeenCalledWith(7, { heldFields: ['name'], expectedSyncLogId: 47 }));
       expect(mockedAccept).not.toHaveBeenCalled();
     });
 
@@ -184,10 +184,10 @@ describe('ReviewQueue', () => {
       });
       renderQueue();
 
-      // The criteria are the one question, and its claim says outright that
-      // readers see nothing of it.
-      expect(await screen.findByText('The source proposes adding its inscription criteria, which readers do not see.'))
-        .toBeInTheDocument();
+      // The criteria are the one row, answered "Add", and its note says outright
+      // that readers see nothing of it.
+      expect(await screen.findByRole('button', { name: 'Add' })).toBeInTheDocument();
+      expect(screen.getByText('Readers don’t see this.')).toBeInTheDocument();
     });
 
     it('says what a card holding only a fact with no value on either side is (#1774)', async () => {
@@ -211,14 +211,12 @@ describe('ReviewQueue', () => {
       });
       renderQueue();
 
-      expect(await screen.findByText('The source proposes a new name.')).toBeInTheDocument();
-      // One question: its own two answers are the card's, in the order of every change card.
-      expect(screen.getAllByRole('button', { name: /^(Keep current|Use proposed)$/ }).map(b => b.textContent))
-        .toEqual(['Keep current', 'Use proposed']);
+      // One row: the field, the two names, and its own two answers, current first.
+      const row = await screen.findByRole('row', { name: /^Name/ });
+      expect(within(row).getAllByRole('button').map(b => b.textContent)).toEqual(['Keep', 'Use new name']);
       expect(screen.queryByRole('button', { name: 'Use all proposed' })).not.toBeInTheDocument();
       expect(screen.queryByRole('button', { name: 'Keep all current' })).not.toBeInTheDocument();
-      expect(screen.getByText('Should Museo del Prado’s name change?')).toBeInTheDocument();
-      expect(screen.queryByText(/readers do not see/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/don’t see/)).not.toBeInTheDocument();
     });
 
     it('names no run for an arrival, whose own run id points at nothing held', async () => {
@@ -279,12 +277,12 @@ describe('ReviewQueue', () => {
       expect(rows).toHaveLength(2);
 
       fireEvent.click(rows[1]);
-      fireEvent.click(await screen.findByRole('button', { name: 'Use all proposed' }));
-      await waitFor(() => expect(mockedPublish).toHaveBeenCalledWith(7, { expectedSyncLogId: 47 }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Use new text' }));
+      await waitFor(() => expect(mockedPublish).toHaveBeenCalledWith(7, { heldFields: ['subtitle'], expectedSyncLogId: 47 }));
 
-      // The claimed name is one question, answered under it.
+      // The claimed name is one row, answered on it.
       fireEvent.click(rows[0]);
-      fireEvent.click(await screen.findByRole('button', { name: 'Use proposed' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Use new name' }));
       await waitFor(() => expect(mockedAccept).toHaveBeenCalledWith(7, ['name'], 41));
     });
 
@@ -328,7 +326,7 @@ describe('ReviewQueue', () => {
         .mockResolvedValue({ missing: [], refused: [], conflicts: [], limit: 25 });
       renderQueue();
 
-      fireEvent.click(await screen.findByRole('button', { name: 'Use all proposed' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Use new name' }));
 
       // The refetch takes the card away, so this is the only place the moment a
       // replaced pin stopped being shown is recorded for the person who caused it.
@@ -348,7 +346,7 @@ describe('ReviewQueue', () => {
         .mockResolvedValue({ missing: [], refused: [], conflicts: [], limit: 25 });
       renderQueue();
 
-      fireEvent.click(await screen.findByRole('button', { name: 'Use all proposed' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Use new name' }));
 
       expect(await screen.findByText(/were not recomputed/)).toBeInTheDocument();
     });
@@ -365,7 +363,7 @@ describe('ReviewQueue', () => {
         .mockResolvedValue({ missing: [], refused: [], conflicts: [], limit: 25 });
       renderQueue();
 
-      fireEvent.click(await screen.findByRole('button', { name: 'Use all proposed' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Use new name' }));
 
       // Region assignment is admin-only end to end, and this page's ordinary
       // reader is a scoped curator. "Something about regions failed" is not a
@@ -389,7 +387,7 @@ describe('ReviewQueue', () => {
         .mockResolvedValue({ missing: [], refused: [], conflicts: [], limit: 25 });
       renderQueue();
 
-      fireEvent.click(await screen.findByRole('button', { name: 'Use all proposed' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Use new name' }));
 
       // A different fact from a named world view refusing: nothing was placed at
       // all, and there is no world view to name.
@@ -402,7 +400,7 @@ describe('ReviewQueue', () => {
       });
       renderQueue();
 
-      fireEvent.click(await screen.findByRole('button', { name: 'Use all proposed' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Use new name' }));
 
       // A publication changes the fields, points, works and counts every other
       // surface reads — including the object the curator just looked at from
@@ -419,13 +417,13 @@ describe('ReviewQueue', () => {
       });
       renderQueue();
 
-      fireEvent.click(await screen.findByRole('button', { name: 'Use proposed' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Use new name' }));
 
       // #722: a run improves and damages in the same breath, and until now the
       // card's one button took both or neither. The row names the field; what is
       // not named stays open and keeps the card.
       await waitFor(() => expect(mockedPublish).toHaveBeenCalledWith(7, {
-        heldFields: ['name'], heldParts: undefined, expectedSyncLogId: 47,
+        heldFields: ['name'], expectedSyncLogId: 47,
       }));
     });
 
@@ -435,17 +433,17 @@ describe('ReviewQueue', () => {
       });
       renderQueue();
 
-      fireEvent.click(await screen.findByRole('button', { name: 'Keep current' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Keep' }));
 
       // Not `publishExperience` and not an edit: the one lever a curator had
       // before was to claim the field by editing it, which says whose value it
       // is rather than what is wrong with this one, and outlives the question.
       await waitFor(() => expect(mockedDeclineHeld).toHaveBeenCalledWith(
-        7, { fields: ['name'], parts: undefined }, 47));
+        7, { fields: ['name'] }, 47));
       expect(mockedPublish).not.toHaveBeenCalled();
     });
 
-    it('keeps every current value with one answer for a card of held values alone', async () => {
+    it('answers a card of held values alone on its rows, with no whole answer (#2700)', async () => {
       mockedFetch.mockResolvedValue({
         missing: [], refused: [], conflicts: [],
         held: [{ ...HELD, proposed_parts: [{
@@ -456,14 +454,12 @@ describe('ReviewQueue', () => {
       });
       renderQueue();
 
-      // The same pair the conflict card ends on (#2222), refusing the parts' held fields too.
-      expect(await screen.findByRole('button', { name: 'Use all proposed' })).toBeInTheDocument();
-      fireEvent.click(screen.getByRole('button', { name: 'Keep all current' }));
-      await waitFor(() => expect(mockedDeclineHeld).toHaveBeenCalledWith(7, {
-        fields: ['name'],
-        parts: [{ kind: 'location', ref: 'P1', name: 'Villanueva Building', fields: ['name'] }],
-      }, 47));
-      expect(mockedPublish).not.toHaveBeenCalled();
+      // Every field makes a row with its own two answers, the part's too, so a
+      // whole pair would say them twice.
+      expect(await screen.findByRole('button', { name: 'Use new name' })).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Use all proposed' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Keep all current' })).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Keep current' })).toBeInTheDocument();
     });
 
     it('says what a refusal settled, since the row goes away', async () => {
@@ -472,7 +468,7 @@ describe('ReviewQueue', () => {
       });
       renderQueue();
 
-      fireEvent.click(await screen.findByRole('button', { name: 'Keep current' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Keep' }));
 
       // The answer is about *that value*, so a curator meeting the field again
       // next month is being told the source changed its mind, not that the click
@@ -491,12 +487,12 @@ describe('ReviewQueue', () => {
       });
       renderQueue();
 
-      fireEvent.click(await screen.findByRole('button', { name: 'Use all proposed' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Use new name' }));
 
       // The refusal is the answer, and the card has to come back live rather
       // than disabled: the refetch redraws it against what the server now holds.
       await waitFor(() => expect(screen.getByText(/from a different run/)).toBeInTheDocument());
-      expect(screen.getByRole('button', { name: 'Use all proposed' })).toBeEnabled();
+      expect(screen.getByRole('button', { name: 'Use new name' })).toBeEnabled();
     });
 
     it('says what the object the gate is hiding is, on the card itself (#1780)', async () => {
@@ -523,10 +519,23 @@ describe('ReviewQueue', () => {
 
       // `sync_log_id` is optional on the type; printing the literal word
       // "undefined" for a row that somehow lacks it is worse than naming no
-      // run at all.
-      fireEvent.click(await screen.findByRole('button', { name: 'What we read about it, and where' }));
-      expect(await screen.findByText(/Proposed by an earlier run\./)).toBeInTheDocument();
+      // run at all, and the card names no run anyway (#2700).
+      expect(await screen.findByText('Readers see none of this until you publish.')).toBeInTheDocument();
       expect(screen.queryByText(/undefined/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/Proposed by/)).not.toBeInTheDocument();
+    });
+
+    it('says what a held card is in one short line above it, with no aside (#2696)', async () => {
+      mockedFetch.mockResolvedValue({
+        missing: [], refused: [], conflicts: [], held: [HELD], contents: [], limit: 25,
+      });
+      renderQueue();
+
+      // It was a paragraph of 330 characters with two dashed asides, read before
+      // every held card; the card's rows say what it asks.
+      const note = await screen.findByText(/^A source’s proposal, held back from readers/);
+      expect(note.textContent?.length).toBeLessThanOrEqual(75);
+      expect(note.textContent).not.toMatch(/—/);
     });
   });
 });

@@ -148,13 +148,11 @@ describe('ReviewQueue', () => {
   it('shows both versions in full before asking anyone to choose', async () => {
     renderQueue();
 
-    // The question first, its answers right under it (#2650), and the whole values
-    // in the fold below, side by side in their own columns — not two ellipses from a
-    // truncated summary. The words themselves are split across marked
-    // and unmarked runs, so this asks the rendered text for them rather than one node.
-    expect(await screen.findByText('Should Serengeti National Park’s name change?')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'What we read about it, and where' }));
-    await screen.findByRole('columnheader', { name: 'Current' });
+    // One row per field (#2700): the whole values side by side in their own
+    // columns — not two ellipses from a truncated summary — with nothing folded.
+    // The words themselves are split across marked and unmarked runs, so this asks
+    // the rendered text for them rather than one node.
+    await screen.findByRole('columnheader', { name: 'Now' });
     expect(screen.getByRole('columnheader', { name: 'Proposed' })).toBeInTheDocument();
     const cells = screen.getAllByRole('cell').map(cell => cell.textContent ?? '');
     const yours = cells.find(text => text.includes('Curator wording'));
@@ -216,8 +214,7 @@ describe('ReviewQueue', () => {
     // A run improves and damages in the same breath: a better description arriving with
     // a mangled name was one button that took both or neither. The endpoint always
     // accepted a list — the screen could not say "this one".
-    const takeThese = await screen.findAllByRole('button', { name: 'Use proposed' });
-    fireEvent.click(takeThese[1]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Use new text' }));
 
     await waitFor(() => expect(mockedAccept).toHaveBeenCalledWith(88, ['description'], 41));
   });
@@ -240,7 +237,7 @@ describe('ReviewQueue', () => {
     // Standing by your own value writes a refusal, or the same card comes back after
     // every run. The run id goes with it for the reason it goes
     // with an acceptance: refusing the wrong run silences a proposal nobody read.
-    const keepThese = await screen.findAllByRole('button', { name: 'Keep current' });
+    const keepThese = await screen.findAllByRole('button', { name: 'Keep' });
     fireEvent.click(keepThese[1]);
 
     await waitFor(() => expect(mockedDecline).toHaveBeenCalledWith(88, ['description'], 41));
@@ -260,8 +257,8 @@ describe('ReviewQueue', () => {
     renderQueue();
 
     // Refusing a coordinate writes nothing at all, so there is no field the
-    // answer cannot reach.
-    fireEvent.click(await screen.findByRole('button', { name: 'Keep current' }));
+    // answer cannot reach. The place holds no point yet, so keeping keeps nothing.
+    fireEvent.click(await screen.findByRole('button', { name: 'Keep nothing' }));
 
     await waitFor(() => expect(mockedDecline).toHaveBeenCalledWith(88, ['location'], 41));
   });
@@ -277,7 +274,7 @@ describe('ReviewQueue', () => {
       .mockResolvedValue({ missing: [], conflicts: [], limit: 25 });
     renderQueue();
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Keep current' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Keep' }));
 
     // In the reader's words, and naming the run — so a curator meeting the field again
     // later is being told the source changed its mind, not that the click failed.
@@ -306,26 +303,24 @@ describe('ReviewQueue', () => {
     // The dead button said "Keep my edit (current)" over a claim someone else made, and
     // named the run only after acting. Now the trail says whose text stands, when the
     // source proposed otherwise, and what was answered here before.
-    // The claim line names whose edit the source proposes over (#2650); the fold
-    // names the run once and keeps the trail.
-    expect(await screen.findByText('The source proposes a new name, over an edit claimed by Dana.')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'What we read about it, and where' }));
+    // The Now cell names whose edit stands, and the trail of earlier answers, under
+    // the value (#2700); the card names no run.
     expect(await screen.findByText(/Claimed by Dana/)).toBeInTheDocument();
-    expect(screen.getByText(/Proposed by the run that finished /)).toBeInTheDocument();
     expect(screen.getByText(/admin took the source’s value/)).toBeInTheDocument();
+    expect(screen.getByText('Readers see the current value until you answer.')).toBeInTheDocument();
     expect(screen.queryByText(/Keep my edit/)).not.toBeInTheDocument();
     // Nor in any newer spelling: the per-field answer keeps "current" rather than "mine".
     // Nowhere on the card: not the summary, not the column, not the per-field or the
     // whole-card answer, not the note under them.
     expect(screen.queryByText(/of yours|keep mine|all of mine|keeping yours/i)).not.toBeInTheDocument();
     expect(screen.queryByRole('columnheader', { name: 'yours' })).not.toBeInTheDocument();
-    expect(screen.getByRole('columnheader', { name: 'Current' })).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: 'Now' })).toBeInTheDocument();
   });
 
   it('accepts exactly the fields the source proposed', async () => {
     renderQueue();
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Use proposed' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Use new name' }));
 
     await waitFor(() => expect(mockedAccept).toHaveBeenCalledWith(88, ['name'], 41));
   });
@@ -342,25 +337,21 @@ describe('ReviewQueue', () => {
     });
     renderQueue();
 
-    // The claim says how far and which way, the headings and the answers name each
-    // other, and nothing says "text" about a point.
-    expect(await screen.findByText('The source proposes moving it about 12 km east, over a curator’s edit.')).toBeInTheDocument();
-    expect(screen.getByText('Should Serengeti National Park’s location change?')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'What we read about it, and where' }));
+    // The row says how far and which way under the proposed point, the answers say
+    // what they do to it, and nothing says "text" about a point.
     expect(await screen.findByRole('columnheader', { name: 'Proposed' })).toBeInTheDocument();
-    // What keeping does is behind the question's ⓘ, not under the answers.
-    expect(screen.getByRole('button', { name: 'what keeping the current value does' })).toBeInTheDocument();
-    expect(screen.queryByText(/settles the question/)).not.toBeInTheDocument();
     expect(screen.getByText('41.9102, 12.6269')).toBeInTheDocument();
-    expect(screen.getByText('11.9 km east of the current point.')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'See both points on the map' })).toBeInTheDocument();
+    expect(screen.getByText(/about 12 km east/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'both on the map' })).toBeInTheDocument();
+    // What keeping does is on the Keep button, not under the answers.
+    expect(screen.getByRole('button', { name: 'Keep' })).toHaveAccessibleDescription(/settles it until the source proposes/);
     expect(screen.queryByText(/next sync/)).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Use proposed' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Move' })).toBeEnabled();
     // One question, so no whole-card answer beside its own.
     expect(screen.queryByRole('button', { name: 'Use all proposed' })).not.toBeInTheDocument();
   });
 
-  it('answers a card of two fields whole as well, current first, with no small print under it', async () => {
+  it('answers a card of two fields on its rows alone, current first, with no whole answer (#2700)', async () => {
     mockedFetch.mockResolvedValue({
       missing: [],
       conflicts: [{ ...CONFLICT, proposed: [
@@ -371,26 +362,47 @@ describe('ReviewQueue', () => {
     });
     renderQueue();
 
-    const whole = await screen.findAllByRole('button', { name: /^(Keep all current|Use all proposed)$/ });
-    expect(whole.map(b => b.textContent)).toEqual(['Keep all current', 'Use all proposed']);
-    expect(screen.queryByText(/Use proposed changes/)).not.toBeInTheDocument();
+    const rows = await screen.findAllByRole('row');
+    // The header and the two fields, each with its own two answers.
+    expect(rows).toHaveLength(3);
+    expect(within(rows[1]).getAllByRole('button').map(b => b.textContent)).toEqual(['Keep', 'Use new text']);
+    expect(screen.queryByRole('button', { name: /^(Keep all current|Use all proposed)$/ })).not.toBeInTheDocument();
   });
 
-
-  it('sends every conflicted field with one answer for the whole card', async () => {
+  it('keeps the whole answers where one of its fields makes no row (#2700)', async () => {
+    // A description that makes a row beside a list of makers empty on both sides,
+    // which makes none (#1774): only the card's own answers reach the second.
     mockedFetch.mockResolvedValue({
       missing: [],
       conflicts: [{ ...CONFLICT, proposed: [
-        { field: 'name', old: 'a', new: 'b' },
-        { field: 'location', old: [1, 2], new: [3, 4] },
+        { field: 'description', old: 'Mine', new: 'Theirs' },
+        { field: 'metadata.creators', old: [], new: undefined },
       ] }],
       limit: 25,
     });
     renderQueue();
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Use all proposed' }));
+    expect(await screen.findByRole('button', { name: 'Use new text' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Keep all current' }));
 
-    await waitFor(() => expect(mockedAccept).toHaveBeenCalledWith(88, ['name', 'location'], 41));
+    await waitFor(() => expect(mockedDecline).toHaveBeenCalledWith(88, ['description', 'metadata.creators'], 41));
+  });
+
+  it('names each fact over its value where one field makes several rows (#2700)', async () => {
+    // A bare metadata proposal splits into its keys: one name in the Field cell
+    // would put a year under the first key's name.
+    mockedFetch.mockResolvedValue({
+      missing: [],
+      conflicts: [{ ...CONFLICT, proposed: [
+        { field: 'metadata', old: { website: 'https://a.example', year: 1900 }, new: { website: 'https://b.example', year: 1901 } },
+      ] }],
+      limit: 25,
+    });
+    renderQueue();
+
+    // Once over the value readers see, once over the proposed one.
+    expect(await screen.findAllByText('Website')).toHaveLength(2);
+    expect(screen.getAllByText('Year')).toHaveLength(2);
   });
 
   it('refreshes after a refusal, so the stale card cannot be clicked again', async () => {
@@ -429,7 +441,7 @@ describe('ReviewQueue', () => {
       .mockResolvedValue({ missing: [], conflicts: [], limit: 25 });
     renderQueue();
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Use proposed' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Use new name' }));
 
     // The refetch removes the card, so this is the only place what landed, and
     // the run the values came from, can be said at all. In the same words the
@@ -454,7 +466,7 @@ describe('ReviewQueue', () => {
       .mockResolvedValue({ missing: [], conflicts: [], limit: 25 });
     renderQueue();
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Use proposed' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Use new name' }));
 
     // The value deleted is the curator's own — the edit that claimed the picture
     // wrote the credit in the same statement — and the card said nothing about a
@@ -478,7 +490,7 @@ describe('ReviewQueue', () => {
       .mockResolvedValue({ missing: [], conflicts: [], limit: 25 });
     renderQueue();
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Use proposed' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Use new name' }));
 
     // The card asked about the object and never mentioned a point, while the
     // answer moves the pin a curator placed by hand — and leaves its regions
