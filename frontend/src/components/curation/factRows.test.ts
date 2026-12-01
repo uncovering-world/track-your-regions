@@ -14,17 +14,14 @@ const NO_CONTEXT = { proposed: [] };
 /** A stay on the Danger List from `year`, still open, as `heritageWrites.ts` files it. */
 const openStay = (year: number) => ({ from: { year, month: null, day: null }, ended: false, until: null });
 
-/** Bamiyan's held card, as the queue carries it: a run of an older shape filed its tags too. */
+/** Bamiyan's held card, as the queue carries it. */
 const bamiyan = [
-  { field: 'tags', old: [], new: ['criterion_i', 'criterion_ii'], held: true },
   { field: 'heritage.danger', old: null, new: [openStay(2003)], held: true },
+  { field: 'metadata.imageCredit', old: null, new: { author: 'Graciela Gonzalez Brigas', license: '© UNESCO' }, held: true },
   {
-    field: 'metadata',
-    old: { unescoUrl: 'https://whc.unesco.org/en/list/208', wikipediaUrl: 'https://en.wikipedia.org/wiki/Buddhas_of_Bamiyan' },
-    new: {
-      unescoUrl: 'https://whc.unesco.org/en/list/208', wikipediaUrl: 'https://en.wikipedia.org/wiki/Bamyan_Valley',
-      imageCredit: { author: 'Graciela Gonzalez Brigas', license: '© UNESCO' },
-    },
+    field: 'metadata.wikipediaUrl',
+    old: 'https://en.wikipedia.org/wiki/Buddhas_of_Bamiyan',
+    new: 'https://en.wikipedia.org/wiki/Bamyan_Valley',
     held: true,
   },
 ];
@@ -49,48 +46,26 @@ describe('rowsFor', () => {
   it('makes one row per fact that moved, named as the fact, in the order the queue gave', () => {
     const rows = rowsFor(bamiyan, NO_CONTEXT);
     expect(rows.map(r => r.meaning.label)).toEqual(['Danger List stays', 'picture credit', 'Wikipedia']);
-    // The keys that agree are not rows, and the storage grouping is not a row either.
     expect(rows.map(r => r.id)).toEqual(['heritage.danger', 'metadata.imageCredit', 'metadata.wikipediaUrl']);
-  });
-
-  it('keeps tags off the card, even where an older run filed them', () => {
-    expect(rowsFor(bamiyan, NO_CONTEXT).some(r => r.field === 'tags')).toBe(false);
   });
 
   it('says what kind of change each row is', () => {
     const rows = rowsFor(bamiyan, NO_CONTEXT);
     expect(rows.map(r => r.kind)).toEqual(['new', 'new', 'changed']);
-    expect(rowsFor([{ field: 'metadata', old: { criteria: '(i)' }, new: {} }], NO_CONTEXT)[0].kind).toBe('removed');
+    expect(rowsFor([{ field: 'metadata.website', old: 'https://www.louvre.fr', new: undefined }], NO_CONTEXT)[0].kind).toBe('removed');
     // An empty list is nothing, to a person.
     expect(rowsFor([{ field: 'countryNames', old: [], new: ['France'] }], NO_CONTEXT)[0].kind).toBe('new');
   });
 
-  it('keeps the rows of one field together and lets them share its answer', () => {
-    const rows = rowsFor(bamiyan, NO_CONTEXT);
-    expect(rows.filter(r => r.field === 'metadata').map(r => r.id)).toEqual(['metadata.imageCredit', 'metadata.wikipediaUrl']);
-  });
-
   it('gives each local name a row of its own, and its own field to be answered by', () => {
-    // Getbol's card, both ways round. A run files one entry per language now
-    // (#728), so each row already carries its own field and the answer cell
-    // spans one row; a card filed before that carries the whole map, splits into
-    // the same rows, and they all carry `nameLocal` — which is what makes one
-    // pair of buttons answer six facts, and why `Answers all N.` is on screen.
+    // Getbol's card: a run files one entry per language (#728), so each row
+    // carries its own field and is answered on its own.
     const perLanguage = rowsFor([
       { field: 'nameLocal.en', old: 'Getbol, Korean Tidal Flats (Phase II)', new: 'Getbol, Korean Tidal Flats' },
       { field: 'nameLocal.ko', old: '한국의 갯벌', new: '한국의 갯벌 (2단계)' },
     ], NO_CONTEXT);
     expect(perLanguage.map(r => r.meaning.label)).toEqual(['name in English', 'name in Korean']);
     expect(perLanguage.map(r => r.field)).toEqual(['nameLocal.en', 'nameLocal.ko']);
-
-    const wholeMap = rowsFor([{
-      field: 'nameLocal',
-      old: { en: 'Getbol, Korean Tidal Flats (Phase II)', ko: '한국의 갯벌' },
-      new: { en: 'Getbol, Korean Tidal Flats', ko: '한국의 갯벌 (2단계)' },
-    }], NO_CONTEXT);
-    // The same rows, read the same way — only the answer's reach differs.
-    expect(wholeMap.map(r => r.meaning.label)).toEqual(perLanguage.map(r => r.meaning.label));
-    expect(new Set(wholeMap.map(r => r.field))).toEqual(new Set(['nameLocal']));
   });
 
   it('keeps a claimed credit whole, because the vocabulary can say it and its parts have no meaning of their own', () => {
@@ -130,11 +105,11 @@ describe('rowsFor', () => {
   it('keeps a coordinate whole, because a place is not two numbers', () => {
     const rows = rowsFor([{ field: 'location', old: { lon: 4, lat: 49 }, new: { lon: 4, lat: 49.3 } }], NO_CONTEXT);
     expect(rows).toHaveLength(1);
-    expect(rows[0].sentence).toBe('Moved 33.4 km north.');
+    expect(rows[0].sentence).toBe('33.4 km north of the current point.');
   });
 
   it('carries the sentence the fact has about this change, with the object as readers see it', () => {
-    const [danger] = rowsFor([bamiyan[1]], { proposed: [], inDanger: true, dangerSince: 2003 });
+    const [danger] = rowsFor([bamiyan[0]], { proposed: [], inDanger: true, dangerSince: 2003 });
     expect(danger.sentence).toContain('Readers already see the In Danger badge');
   });
 
@@ -159,9 +134,9 @@ describe('rowsFor', () => {
 
   it('makes no row for a key that is empty on both sides inside a field with named parts', () => {
     const rows = rowsFor([{
-      field: 'metadata', old: { website: 'http://louvre.fr', tags: [] }, new: { website: 'https://www.louvre.fr', tags: null },
+      field: 'metadata.contact', old: { website: 'http://louvre.fr', tags: [] }, new: { website: 'https://www.louvre.fr', tags: null },
     }], NO_CONTEXT);
-    expect(rows.map(r => r.id)).toEqual(['metadata.website']);
+    expect(rows.map(r => r.id)).toEqual(['metadata.contact.website']);
   });
 });
 

@@ -45,16 +45,10 @@ describe('the label', () => {
     expect(fieldLabel('metadata.totalArtworkSitelinks')).toBe('fame total');
   });
 
-  it('names a key inside the source data exactly as the changeset’s own row for it', () => {
-    expect(keyMeaningOf('metadata', 'website')).toBe(meaningOf('metadata.website'));
-    expect(keyMeaningOf('metadata', 'website').label).toBe('official website');
-  });
-
-  it('names a language the same whichever way its row arrived', () => {
-    // A run files `nameLocal.ko` on its own since #728; a card filed before that
-    // carries the whole map for `changedKeys` to split. Both make a row, and a
-    // row that read "extra data from the source, stored under this name" would
-    // not say which name it is.
+  it('names a language as a language', () => {
+    // A run files `nameLocal.ko` on its own since #728, and a row that read
+    // "extra data from the source, stored under this name" would not say
+    // which name it is.
     expect(meaningOf('nameLocal.ko')).toEqual(keyMeaningOf('nameLocal', 'ko'));
     expect(fieldLabel('nameLocal.ko')).toBe('name in Korean');
     // No surface draws a local name, and the mark the gate reads says so (#1834).
@@ -264,19 +258,6 @@ describe('a picture on the card', () => {
     expect(screen.queryByText('Carl Montgomery')).not.toBeInTheDocument();
   });
 
-  it('reads the credit out of a whole source-data row on a card filed before the run named facts', () => {
-    // A card filed before ADR-0039 carries `metadata` whole, the credit a key inside it.
-    const context: ChangeContext = {
-      proposed: [
-        { field: 'imageUrl', old: null, new: PROPOSED },
-        { field: 'metadata', old: {}, new: { imageCredit: proposedCredit } },
-      ],
-    };
-    picture(PROPOSED, context, 'after');
-
-    expect(screen.getByText('CC BY-SA 3.0')).toBeInTheDocument();
-  });
-
   it('says an address that is not one as text, and draws no frame', () => {
     picture('not an address', donaIOcell, 'after');
 
@@ -357,10 +338,10 @@ describe('what a change means, in one line', () => {
   it('says how far and which way a pin moved, and warns only of a crossing the queue names', () => {
     // No divisions on the field: nothing is said about regions, however far (#2203).
     expect(change('location', { lon: 4.0, lat: 49.0 }, { lon: 4.0, lat: 49.3 }))
-      .toBe('Moved 33.4 km north.');
+      .toBe('33.4 km north of the current point.');
     // 500 m east: minor to the server, and no warning here.
     expect(change('location', { lon: 34.8333, lat: -2.3333 }, { lon: 34.8378, lat: -2.3333 }))
-      .toBe('Moved 500 m east.');
+      .toBe('500 m east of the current point.');
   });
 
   it('never words a point within the server’s ten metres as a move (#1846)', () => {

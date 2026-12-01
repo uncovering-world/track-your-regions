@@ -18,12 +18,9 @@
  * of the local-names map (#728), which folded Getbol's corrected Korean name
  * together with the English one a curator had no view on.
  *
- * The cell still spans on a card **filed before** those writer changes — a bare
- * `metadata` entry, or a whole language map, splitting into rows that all carry
- * one field — and it is kept alive because a changeset is never rewritten
- * (ADR-0039 decision 4), not because the shape is wanted. There `FactTable`'s
- * `Answers all N.` is the only thing saying so. Nothing a run files today spans:
- * every fact it records names itself.
+ * Every fact a run records names itself. The cell spans only where a key's value
+ * is an object the vocabulary cannot draw, split into rows that carry one field,
+ * and there `FactTable`'s `Answers all N.` says so.
  *
  * Neither button is a primary. The card's premise is that readers keep what they
  * can see until somebody says otherwise, and colouring one answer would make the
@@ -74,10 +71,10 @@ export function wholeHeldSelection(
 /**
  * The answer column's two buttons for one fact.
  *
- * "Use proposed" writes that value and leaves the rest of the card open; "Keep
- * current" writes nothing at all — the stored value has already won every run
+ * "Keep current" writes nothing at all — the stored value has already won every run
  * since the gate first held this one — and settles the question for that value,
- * so a source that comes back with something different is heard again.
+ * so a source that comes back with something different is heard again. "Use
+ * proposed" writes that value and leaves the rest of the card open.
  *
  * A picture's answer is its credit's too, an object's as well as a work's
  * (ADR-0039): the server widens the selection across the pair
@@ -85,24 +82,27 @@ export function wholeHeldSelection(
  * these buttons stand beside (`rowsFor`, `factRows.ts`), each side's picture
  * over that side's credit.
  */
-export function HeldAnswer({ subject, field, busy, onPublish, onRefuse }: {
+export function HeldAnswer({ subject, field, busy, onPublish, onRefuse, inLine = false }: {
   subject: FactSubject;
   field: string;
   busy: boolean;
+  /** Side by side under a question, rather than stacked in a table's answer column. */
+  inLine?: boolean;
   onPublish: (selection: HeldSelection) => void;
   onRefuse: (selection: HeldSelection) => void;
 }) {
   const selection = heldSelectionFor(subject, field);
   return (
-    <Stack spacing={0.5}>
-      <Button size="small" variant="outlined" disabled={busy} onClick={() => onPublish(selection)}>
-        {CHANGE_ANSWERS.use}
-      </Button>
-      {/* "current", not "mine": nobody wrote the value readers are looking at —
-          it is what the source said last time — so a word implying the
-          curator's authorship would be false on every one of these cards. */}
+    <Stack direction={inLine ? 'row' : 'column'} spacing={inLine ? 1 : 0.5}>
+      {/* Current first, as on every change card (#2650). "Current", not
+          "mine": nobody wrote the value readers are looking at — it is what
+          the source said last time — so a word implying the curator's
+          authorship would be false on every one of these cards. */}
       <Button size="small" variant="outlined" color="inherit" disabled={busy} onClick={() => onRefuse(selection)}>
         {CHANGE_ANSWERS.keep}
+      </Button>
+      <Button size="small" variant="outlined" color="inherit" disabled={busy} onClick={() => onPublish(selection)}>
+        {CHANGE_ANSWERS.use}
       </Button>
     </Stack>
   );

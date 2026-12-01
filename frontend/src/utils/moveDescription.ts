@@ -72,21 +72,23 @@ function crossing(crossings: readonly RegionCrossing[] | undefined): string {
   if (!first) return '';
   const others = crossings!.length - 1;
   const noun = others === 1 ? 'hierarchy' : 'hierarchies';
-  const more = others > 0 ? `, and in ${others} other ${noun}` : '';
-  const where = `(${first.worldView}${more})`;
-  if (first.from && first.to) return ` — from ${first.from} into ${first.to} ${where}; check the pin`;
-  if (first.to) return ` — into ${first.to}, from outside every region ${where}; check the pin`;
-  return ` — out of ${first.from}, to outside every region ${where}; check the pin`;
+  const more = others > 0 ? ` and ${others} other ${noun}` : '';
+  const where = first.worldView + more;
+  if (first.from && first.to) return ` It leaves ${first.from} for ${first.to} in ${where}. Check the pin.`;
+  if (first.to) return ` It enters ${first.to} in ${where} from outside every region. Check the pin.`;
+  return ` It leaves ${first.from} in ${where} for outside every region. Check the pin.`;
 }
 
 /**
- * The sentence under a moved coordinate: the move, and, where the review
- * queue says it changes a hierarchy's region, which one.
+ * The sentence under a moved coordinate: how far from the current point and
+ * which way, and, where the review queue says it changes a hierarchy's region,
+ * which one: "27.9 km east of the current point. It leaves Savanes for Zanzan
+ * in Administrative. Check the pin."
  */
 export function describeMove(before: unknown, after: unknown, crossings?: readonly RegionCrossing[]): string | null {
   const move = movedBy(before, after);
   if (!move) return null;
-  return `Moved ${distanceLabel(move.meters)} ${move.heading}${crossing(crossings)}.`;
+  return `${distanceLabel(move.meters)} ${move.heading} of the current point.${crossing(crossings)}`;
 }
 
 /**

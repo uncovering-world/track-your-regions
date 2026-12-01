@@ -335,8 +335,8 @@ describe('a point the source moved', () => {
 
     // How far and which way, and the map with both pins — the point's own row
     // in the changes table, headed by the place.
-    expect(screen.getByText(/Moved 158 m north-west/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'see the move on the map' })).toBeInTheDocument();
+    expect(screen.getByText(/158 m north-west of the current point/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'See both points on the map' })).toBeInTheDocument();
     expect(screen.queryByText('Arrived, not shown to readers yet')).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'Use proposed' }));
@@ -353,7 +353,7 @@ describe('a point the source moved', () => {
       replaces: { latitude: 37.9397, longitude: 27.3408 } };
     renderCard(ephesus([other, MOVED], { coordinates_move_point_id: 15624 }));
 
-    expect(screen.getAllByRole('button', { name: 'see the move on the map' })).toHaveLength(1);
+    expect(screen.getAllByRole('button', { name: 'See both points on the map' })).toHaveLength(1);
     fireEvent.click(screen.getByRole('button', { name: 'Use proposed' }));
     await waitFor(() => expect(mockedPublish).toHaveBeenCalledWith(14724, { locationIds: [15623] }));
   });
@@ -366,7 +366,7 @@ describe('a point the source moved', () => {
 
     expect(screen.getByText('1 new point')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Basilica of St. John' })).toBeInTheDocument();
-    expect(screen.getAllByRole('button', { name: 'see the move on the map' })).toHaveLength(1);
+    expect(screen.getAllByRole('button', { name: 'See both points on the map' })).toHaveLength(1);
   });
 });
 

@@ -7,9 +7,8 @@
  * eight named things on one side against six on the other (#570).
  *
  * A run files no bare `metadata` entry at all and every key gets its own (ADR-0039), and
- * no whole language map either (#728). So what reaches this function is the records
- * filed before those two rules, which stand until a run re-proposes (ADR-0039 decision
- * 4) — the splitting is a reader of older records, not of what runs produce.
+ * no whole language map either (#728). What reaches this function is a key whose own
+ * value is an object the vocabulary has no rendering for: a source can name any key.
  *
  * The rule here is the **shape**, not the field's name. `metadata` is what raised the
  * issue; `nameLocal` is a language map with the same defect and the same remedy, and it

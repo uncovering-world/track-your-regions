@@ -261,6 +261,12 @@ export const HELD = {
   sync_log_id: 47,
 };
 
+/** A held card asking two questions, the card that answers whole as well as field by field. */
+export const HELD_PAIR = {
+  ...HELD,
+  proposed: [...HELD.proposed, { field: 'subtitle', old: 'Museum', new: 'Art museum', held: true }],
+};
+
 export const CONTENTS = {
   ...HELD,
   kind: 'contents' as const,

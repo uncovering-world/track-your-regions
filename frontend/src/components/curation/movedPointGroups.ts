@@ -36,7 +36,7 @@ export function movedPointGroups(contents: ReviewQueueItem | undefined, objectNa
           label: point.name ?? objectName,
           key: `moved:${point.id}`,
           detail: point.externalRef ?? null,
-          // No door of its own: the row's "see the move on the map" is where
+          // No door of its own: the row's "See both points on the map" is where
           // the point is looked at, both pins and the arrow between them.
           movedPointId: point.id,
         },

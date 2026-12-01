@@ -96,16 +96,29 @@ function Mark({ tone, children }: { tone: keyof typeof STRIPE; children: React.R
 export function RowAnswer({ busy, onPublish, onRefuse, asChange = false }: {
   busy: boolean; onPublish: () => void; onRefuse: () => void; asChange?: boolean;
 }) {
+  // A change answers in the order of every change card, current first (#2650).
+  if (asChange) {
+    return (
+      <Stack spacing={0.5}>
+        <Button size="small" variant="outlined" color="inherit" disabled={busy} onClick={onRefuse}>
+          {CHANGE_ANSWERS.keep}
+        </Button>
+        <Button size="small" variant="outlined" color="inherit" disabled={busy} onClick={onPublish}>
+          {CHANGE_ANSWERS.use}
+        </Button>
+      </Stack>
+    );
+  }
   return (
     <Stack spacing={0.5}>
       <Button size="small" variant="outlined" disabled={busy} onClick={onPublish}>
-        {asChange ? CHANGE_ANSWERS.use : 'publish this'}
+        publish this
       </Button>
       {/* "not this": nobody has seen it, and a no keeps it that way and stops
           the asking — it comes back from the turned-down list at the foot of
           the page. */}
       <Button size="small" variant="outlined" color="inherit" disabled={busy} onClick={onRefuse}>
-        {asChange ? CHANGE_ANSWERS.keep : 'not this'}
+        not this
       </Button>
     </Stack>
   );

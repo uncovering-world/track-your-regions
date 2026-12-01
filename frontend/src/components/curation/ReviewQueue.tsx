@@ -11,7 +11,7 @@
 
 import { useState } from 'react';
 import {
-  Box, Typography, Card, CardContent, Button, Stack,
+  Typography, Card, CardContent, Button, Stack,
   TextField,
 } from '@mui/material';
 import { useMutation } from '@tanstack/react-query';
@@ -25,11 +25,12 @@ import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { formatDateTime } from '../../utils/dateFormat';
 import { worldViewList } from '../../utils/worldViewList';
 import { ItemHeader, messageFor } from './queueCard';
-import { FactTable, ProposalSummary } from './FactTable';
+import { FieldQuestion } from './FieldQuestion';
+import { proposedOf, rowsByField } from './fieldQuestionWords';
 import { askedSince } from './askedSince';
-import { rowlessProposalWords, rowsFor } from './factRows';
+import { ROWLESS_PROPOSAL, rowsFor } from './factRows';
 import { fieldLabel } from './fieldMeaning';
-import { CHANGE_ANSWERS, CHANGE_COLUMNS, changeAnswersLine } from './selection/answerWords';
+import { CHANGE_ANSWERS } from './selection/answerWords';
 import type { SourceMembership } from '@tyr/shared/lifecycle';
 import { GONE_REASON_CODES } from '@tyr/shared/curationLog';
 import type { Reasoned } from '../shared/ReasonMenu';
@@ -163,13 +164,10 @@ export function ConflictCard({ item, onDone }: { item: ReviewQueueItem; onDone: 
     experienceId: item.id, place: { name: item.name, externalId: item.external_id },
   };
   const rows = rowsFor(proposed, context);
-  // Whose edit the source is proposing over, by name. The queue selects the claimant
-  // precisely so this card stops calling another curator's work "mine"; a card that
-  // said "of yours" over Dana's claim would undo that in the summary line.
+  // Whose edit the source is proposing over, by name, where its fields make no row to
+  // carry the trail: the queue selects the claimant precisely so this card stops
+  // calling another curator's work "mine".
   const claimants = [...new Set(proposed.map(f => f.claim?.by).filter((by): by is string => !!by))];
-  const overWhose = claimants.length > 0
-    ? `over an edit claimed by ${claimants.join(', ')}`
-    : 'over a curator’s edit';
   const accept = useMutation({
     mutationFn: (fields: string[]) => acceptSourceValue(item.id, fields, item.sync_log_id ?? 0),
     // Report what landed, and the run the values came from, which is the whole
@@ -195,98 +193,76 @@ export function ConflictCard({ item, onDone }: { item: ReviewQueueItem; onDone: 
       <CardContent>
         <ItemHeader item={item} />
 
-        {/* The claimed half of the shape WaitingToPublish has a branch for: a changeset
-            an earlier run filed can carry a tags conflict (curatedConflict on a field
-            no run reports now), and the conflict query surfaces it while the claim on
-            tags stands; a fact with no value on either side makes no row either
-            (#1774). No rows to table, and "proposes nothing" over the two live
-            buttons would be false — either answer settles it, and neither changes what
-            readers see. */}
+        {/* The claimed half of the shape WaitingToPublish has a branch for: a fact with
+            no value on either side makes no row (#1774). No rows to table, and "proposes
+            nothing" over the two live buttons would be false — either answer settles it,
+            and neither changes what readers see. */}
         {rows.length === 0 && (
           <Typography variant="body2" sx={{ mb: 2 }}>
-            The source proposes {rowlessProposalWords(proposed)}, which nothing readers see
+            The source proposes {ROWLESS_PROPOSAL}, which nothing readers see
             {claimants.length > 0 ? `, over an edit claimed by ${claimants.join(', ')}` : ''}.
             Either answer settles it and changes nothing readers see.
           </Typography>
         )}
+        {/* One question per field, in the order the held card asks them (#2650): who
+            proposes what, the question, its two answers, and what was read folded
+            under them. One field at a time, because a run improves and damages in
+            the same breath: one button for a better description arriving with a
+            mangled name takes both or neither. "Current", not "yours": the
+            standing value was claimed by a curator, and the fold's trail says which. */}
         {rows.length > 0 && (
-        <ProposalSummary
-          lead={item.run_completed_at
-            ? `The run that finished ${formatDateTime(item.run_completed_at)} proposes`
-            : 'The source proposes'}
-          rows={rows}
-          trailing={[overWhose, askedSince(item)].filter(Boolean).join(' · ')}
-        />
-        )}
-        {rows.length > 0 && (
-        <Box sx={{ mb: 2 }}>
-          <FactTable
-            groups={[{ subject: { kind: 'object', label: item.name }, rows }]}
-            // "Current", not "yours": the value that stands was claimed by a curator,
-            // and the trail under it says which one. The same two headings as the
-            // held card's, and each answer names its column (#2222).
-            labels={CHANGE_COLUMNS}
-            // One field at a time, because a run improves and damages in the same
-            // breath: one button for a better description arriving with a mangled
-            // name takes both or neither. The endpoint accepts a list, so the screen
-            // has to be able to say "this one". The answer
-            // sits in its own column, once per fact: a key inside the source data has
-            // been a fact of its own since #488 claimed one per key, and every key a
-            // run reports since ADR-0039. It spans only where facts still share
-            // one answer, which is that same defect somewhere else: a stored entry
-            // filed before ADR-0039 whose keys share one field, and a language
-            // map, whose names share one cell for the same reason (#728). Every
-            // field is refusable: refusing writes nothing, so there is no field this
-            // answer cannot reach.
-            answer={(field) => (
-              <Stack spacing={0.5}>
-                {/* "current", not "mine": the standing value may be another curator's,
-                    and the trail under it says whose. */}
-                <Button size="small" variant="outlined" color="inherit" disabled={busy} onClick={() => decline.mutate([field])}>
-                  {CHANGE_ANSWERS.keep}
-                </Button>
-                <Button size="small" variant="outlined" disabled={busy} onClick={() => accept.mutate([field])}>
-                  {CHANGE_ANSWERS.use}
-                </Button>
-              </Stack>
-            )}
-          />
-        </Box>
+          <Stack spacing={3} sx={{ mb: 2 }}>
+            {rowsByField(rows).map(([field, fieldRows]) => (
+              <FieldQuestion
+                key={field}
+                place={item.name}
+                field={proposedOf(proposed, field)}
+                rows={fieldRows}
+                asked={askedSince(item)}
+                run={item.run_completed_at ? `Proposed by the run that finished ${formatDateTime(item.run_completed_at)}.` : null}
+                over={[proposedOf(proposed, field).claim?.by].filter((by): by is string => !!by)}
+                answers={(
+                  <Stack direction="row" spacing={1}>
+                    <Button size="small" variant="outlined" color="inherit" disabled={busy} onClick={() => decline.mutate([field])}>
+                      {CHANGE_ANSWERS.keep}
+                    </Button>
+                    <Button size="small" variant="outlined" color="inherit" disabled={busy} onClick={() => accept.mutate([field])}>
+                      {CHANGE_ANSWERS.use}
+                    </Button>
+                  </Stack>
+                )}
+              />
+            ))}
+          </Stack>
         )}
 
         {/* Same order as the columns above and as the per-field buttons: what is stored
             first, what is proposed second. And neither is a primary — one of them being
             the coloured one made the screen recommend an answer, and the only answer this
             screen has a default for is the one that changes nothing. */}
-        <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
-          <Button
-            variant="outlined"
-            color="inherit"
-            disabled={busy || proposed.length === 0}
-            onClick={() => decline.mutate(proposed.map(f => f.field))}
-          >
-            {CHANGE_ANSWERS.keepAll}
-          </Button>
-          <Button
-            variant="outlined"
-            color="inherit"
-            disabled={busy || proposed.length === 0}
-            onClick={() => accept.mutate(proposed.map(f => f.field))}
-          >
-            {CHANGE_ANSWERS.useAll}
-          </Button>
-          {/* What the two buttons differ in, and the difference is not symmetric.
-              Using the proposed value hands the field back and writes the source's
-              value at once, the place's point and regions with a coordinate. Keeping
-              the current one writes nothing at all, so readers stay on the curator's
-              version; what it changes is the asking, and only for the value being
-              refused — the sentence that stops a curator wondering whether "Keep
-              current" hides a source that later changes its mind. Said in the
-              words of this card's fields: a point moves, a text changes (#2222). */}
-          <Typography variant="caption" color="text.secondary">
-            {changeAnswersLine(proposed.map(f => f.field))}
-          </Typography>
-        </Stack>
+        {/* The whole card at once where it asks more than one question, or where
+            its fields make no row; one field's own buttons stand under it. What
+            "Keep current" does is behind each question's ⓘ (`KEEP_SETTLES`). */}
+        {(proposed.length > 1 || rows.length === 0) && (
+          <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
+            <Button
+              variant="outlined"
+              color="inherit"
+              disabled={busy || proposed.length === 0}
+              onClick={() => decline.mutate(proposed.map(f => f.field))}
+            >
+              {CHANGE_ANSWERS.keepAll}
+            </Button>
+            <Button
+              variant="outlined"
+              color="inherit"
+              disabled={busy || proposed.length === 0}
+              onClick={() => accept.mutate(proposed.map(f => f.field))}
+            >
+              {CHANGE_ANSWERS.useAll}
+            </Button>
+          </Stack>
+        )}
       </CardContent>
     </Card>
   );

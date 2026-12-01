@@ -44,7 +44,7 @@ vi.mock('../../api/experiences', () => ({
 }));
 
 import { refuseContents } from '../../api/curation';
-import { shaped, renderQueue, CONFLICT, ARRIVAL, HELD, CONTENTS } from './reviewQueueFixtures';
+import { shaped, renderQueue, CONFLICT, ARRIVAL, HELD, HELD_PAIR, CONTENTS } from './reviewQueueFixtures';
 import {
   mockedAccept, mockedPublish, mockedDeclineHeld, mockedExperience, mockedInvalidate,
   PUBLISHED, resetCardMocks,
@@ -155,7 +155,7 @@ describe('ReviewQueue', () => {
 
     it('publishes through the one endpoint that can apply a held field', async () => {
       mockedFetch.mockResolvedValue({
-        missing: [], refused: [], conflicts: [], held: [HELD], contents: [], limit: 25,
+        missing: [], refused: [], conflicts: [], held: [HELD_PAIR], contents: [], limit: 25,
       });
       renderQueue();
 
@@ -178,39 +178,21 @@ describe('ReviewQueue', () => {
         held: [{
           ...HELD,
           proposed: [
-            { field: 'tags', old: [], new: ['criterion_i'], held: true },
             { field: 'heritage.criteria', old: null, new: ['(i)', '(ii)'], held: true },
           ],
         }],
       });
       renderQueue();
 
-      // Tags are not a row, so the count is the one fact that arrives, and the line
-      // says outright that readers see nothing different.
-      const count = await screen.findByText('1 new');
-      expect(count.parentElement?.textContent).toContain('inscription criteria');
-      expect(screen.getByText('· nothing readers see changes')).toBeInTheDocument();
-    });
-
-    it('says what a card holding only the catalogue’s labels is, instead of "proposes nothing"', async () => {
-      // Tags are not a row (#570), so a card an earlier run filed with tags alone has
-      // no table to draw. It must not read as a run proposing nothing over an empty
-      // table while its button writes the labels.
-      mockedFetch.mockResolvedValue({
-        missing: [], refused: [], conflicts: [], contents: [], limit: 25,
-        held: [{ ...HELD, proposed: [{ field: 'tags', old: [], new: ['criterion_ii'], held: true }] }],
-      });
-      renderQueue();
-
-      expect(await screen.findByText(/Run 47 proposed only the catalogue’s own labels/)).toBeInTheDocument();
-      expect(screen.queryByText(/proposes/)).not.toBeInTheDocument();
-      expect(screen.queryByRole('columnheader')).not.toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Use all proposed' })).toBeInTheDocument();
+      // The criteria are the one question, and its claim says outright that
+      // readers see nothing of it.
+      expect(await screen.findByText('The source proposes adding its inscription criteria, which readers do not see.'))
+        .toBeInTheDocument();
     });
 
     it('says what a card holding only a fact with no value on either side is (#1774)', async () => {
       // The Reina Sofía's card without its year: no makers stored and none proposed.
-      // The fact makes no row, and the card must not call it the catalogue's labels.
+      // The fact makes no row, and the card must not read "proposes nothing".
       mockedFetch.mockResolvedValue({
         missing: [], refused: [], conflicts: [], contents: [], limit: 25,
         held: [{ ...HELD, proposed: [{ field: 'metadata.creators', old: [], new: undefined, held: true }] }],
@@ -219,7 +201,7 @@ describe('ReviewQueue', () => {
 
       expect(await screen.findByText(/Run 47 proposed only facts with no value on either side, which nothing readers see/))
         .toBeInTheDocument();
-      expect(screen.queryByText(/own labels/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/proposes nothing/)).not.toBeInTheDocument();
       expect(screen.queryByRole('columnheader')).not.toBeInTheDocument();
     });
 
@@ -229,9 +211,14 @@ describe('ReviewQueue', () => {
       });
       renderQueue();
 
-      await screen.findByRole('button', { name: 'Use all proposed' });
-      expect(screen.getByText('1 changed')).toBeInTheDocument();
-      expect(screen.queryByText(/nothing readers see changes/)).not.toBeInTheDocument();
+      expect(await screen.findByText('The source proposes a new name.')).toBeInTheDocument();
+      // One question: its own two answers are the card's, in the order of every change card.
+      expect(screen.getAllByRole('button', { name: /^(Keep current|Use proposed)$/ }).map(b => b.textContent))
+        .toEqual(['Keep current', 'Use proposed']);
+      expect(screen.queryByRole('button', { name: 'Use all proposed' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Keep all current' })).not.toBeInTheDocument();
+      expect(screen.getByText('Should Museo del Prado’s name change?')).toBeInTheDocument();
+      expect(screen.queryByText(/readers do not see/)).not.toBeInTheDocument();
     });
 
     it('names no run for an arrival, whose own run id points at nothing held', async () => {
@@ -282,7 +269,7 @@ describe('ReviewQueue', () => {
       // button is the collapse #519 was filed about.
       mockedFetch.mockResolvedValue({
         missing: [], refused: [], conflicts: [{ ...CONFLICT, id: 7, name: 'Museo del Prado' }],
-        held: [HELD], contents: [], limit: 25,
+        held: [HELD_PAIR], contents: [], limit: 25,
       });
       renderQueue();
 
@@ -295,8 +282,9 @@ describe('ReviewQueue', () => {
       fireEvent.click(await screen.findByRole('button', { name: 'Use all proposed' }));
       await waitFor(() => expect(mockedPublish).toHaveBeenCalledWith(7, { expectedSyncLogId: 47 }));
 
+      // The claimed name is one question, answered under it.
       fireEvent.click(rows[0]);
-      fireEvent.click(await screen.findByRole('button', { name: 'Use all proposed' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Use proposed' }));
       await waitFor(() => expect(mockedAccept).toHaveBeenCalledWith(7, ['name'], 41));
     });
 
@@ -335,7 +323,7 @@ describe('ReviewQueue', () => {
       });
       mockedFetch
         .mockResolvedValueOnce({
-          missing: [], refused: [], conflicts: [], held: [HELD], limit: 25,
+          missing: [], refused: [], conflicts: [], held: [HELD_PAIR], limit: 25,
         })
         .mockResolvedValue({ missing: [], refused: [], conflicts: [], limit: 25 });
       renderQueue();
@@ -355,7 +343,7 @@ describe('ReviewQueue', () => {
       });
       mockedFetch
         .mockResolvedValueOnce({
-          missing: [], refused: [], conflicts: [], held: [HELD], limit: 25,
+          missing: [], refused: [], conflicts: [], held: [HELD_PAIR], limit: 25,
         })
         .mockResolvedValue({ missing: [], refused: [], conflicts: [], limit: 25 });
       renderQueue();
@@ -372,7 +360,7 @@ describe('ReviewQueue', () => {
       });
       mockedFetch
         .mockResolvedValueOnce({
-          missing: [], refused: [], conflicts: [], held: [HELD], limit: 25,
+          missing: [], refused: [], conflicts: [], held: [HELD_PAIR], limit: 25,
         })
         .mockResolvedValue({ missing: [], refused: [], conflicts: [], limit: 25 });
       renderQueue();
@@ -396,7 +384,7 @@ describe('ReviewQueue', () => {
       });
       mockedFetch
         .mockResolvedValueOnce({
-          missing: [], refused: [], conflicts: [], held: [HELD], limit: 25,
+          missing: [], refused: [], conflicts: [], held: [HELD_PAIR], limit: 25,
         })
         .mockResolvedValue({ missing: [], refused: [], conflicts: [], limit: 25 });
       renderQueue();
@@ -410,7 +398,7 @@ describe('ReviewQueue', () => {
 
     it('drops the object\'s own caches, not only this queue', async () => {
       mockedFetch.mockResolvedValue({
-        missing: [], refused: [], conflicts: [], held: [HELD], limit: 25,
+        missing: [], refused: [], conflicts: [], held: [HELD_PAIR], limit: 25,
       });
       renderQueue();
 
@@ -499,7 +487,7 @@ describe('ReviewQueue', () => {
       mockedPublish.mockRejectedValue(
         new Error('This row is holding a proposal from a different run — reload to see it'));
       mockedFetch.mockResolvedValue({
-        missing: [], refused: [], conflicts: [], held: [HELD], limit: 25,
+        missing: [], refused: [], conflicts: [], held: [HELD_PAIR], limit: 25,
       });
       renderQueue();
 
@@ -536,7 +524,8 @@ describe('ReviewQueue', () => {
       // `sync_log_id` is optional on the type; printing the literal word
       // "undefined" for a row that somehow lacks it is worse than naming no
       // run at all.
-      expect(await screen.findByText(/An earlier run proposes/)).toBeInTheDocument();
+      fireEvent.click(await screen.findByRole('button', { name: 'What we read about it, and where' }));
+      expect(await screen.findByText(/Proposed by an earlier run\./)).toBeInTheDocument();
       expect(screen.queryByText(/undefined/)).not.toBeInTheDocument();
     });
   });

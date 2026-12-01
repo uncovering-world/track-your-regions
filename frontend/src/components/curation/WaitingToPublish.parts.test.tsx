@@ -116,7 +116,8 @@ describe('a held card about a part', () => {
     // Both values in their own columns, and the summary above them.
     expect(screen.getByText('Johannes Vermeer')).toBeInTheDocument();
     expect(screen.getByText('1 changed')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Use all proposed' })).toBeInTheDocument();
+    // One question: the row's own answers are the card's.
+    expect(screen.queryByRole('button', { name: 'Use all proposed' })).not.toBeInTheDocument();
   });
 
   it('opens the work where it can be looked at', () => {
@@ -187,8 +188,8 @@ describe('a held card about a part', () => {
     ];
     renderCard(withObjectPicture);
 
-    expect(screen.getByText('picture')).toBeInTheDocument();
-    expect(screen.queryByText('picture credit')).not.toBeInTheDocument();
+    expect(screen.getByText('Picture')).toBeInTheDocument();
+    expect(screen.queryByText('Picture credit')).not.toBeInTheDocument();
   });
 
   it('keeps a credit that changes under the same picture as a row of its own', () => {
@@ -203,7 +204,7 @@ describe('a held card about a part', () => {
     }];
     renderCard(creditOnly);
 
-    expect(screen.getAllByText('picture credit').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Picture credit').length).toBeGreaterThan(0);
     expect(screen.getByText('The same file: Wikimedia Commons names its author differently now.')).toBeInTheDocument();
   });
 
@@ -243,12 +244,13 @@ describe('a held card about a part', () => {
     // site with no card left to answer it. The per-row buttons were guarded from
     // the start — these two publish the most and were not.
     mockedDeclineHeld.mockReset().mockReturnValue(new Promise(() => {}));
-    renderCard(held());
+    // Two questions, the place's name and the work's attribution, so the card answers whole too.
+    renderCard({ ...held(), proposed: [{ field: 'name', old: 'Gemäldegalerie', new: 'Gemäldegalerie Berlin', held: true }] });
 
     const publishAll = screen.getByRole('button', { name: 'Use all proposed' });
     expect(publishAll).toBeEnabled();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Keep current' }));
+    fireEvent.click(screen.getAllByRole('button', { name: 'Keep current' })[0]);
 
     await waitFor(() => expect(publishAll).toBeDisabled());
     expect(mockedPublish).not.toHaveBeenCalled();
