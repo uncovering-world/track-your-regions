@@ -47,6 +47,15 @@ describe('publishOutcomeFor', () => {
     expect(line).not.toContain('image_url');
   });
 
+  it('names a work\'s dates at the place in words, not by the field it is filed under (#2622)', () => {
+    const line = publishOutcomeFor({ name: 'Isabella Stewart Gardner Museum' }, result({
+      appliedParts: [{ kind: 'treasures', name: 'The Concert', fields: ['periods'], claimedFieldsSkipped: [] }],
+    }));
+
+    expect(line).toContain('The Concert: dates here applied');
+    expect(line).not.toContain('periods');
+  });
+
   it('says which parts the proposal named that were no longer there to write', () => {
     const line = publishOutcomeFor(item, result({
       partsNotFound: [{ kind: 'locations', name: 'Château de Montésgur', reason: 'withdrawn' }],

@@ -707,6 +707,12 @@ const MEANINGS: Record<string, FieldMeaning> = {
     whenItChanges: 'Dates get corrected on Wikidata. A change of a few years is routine, and so is a century narrowed to a year. A change of centuries is a different work.',
     render: renderMade,
   },
+  // When a work was at the place (#2622): its link's periods, answered as one field.
+  periods: {
+    label: 'dates here',
+    what: 'When the work was at this place, read from Wikidata’s location and collection statements and their dates. A work that left is listed under “No longer here”.',
+    whenItChanges: 'A statement gained an end, or a later one names somewhere else: the work moved, was stolen or went missing. A loan away and back is not a departure.',
+  },
   image_url: {
     label: 'picture',
     what: 'The picture readers see for the work.',

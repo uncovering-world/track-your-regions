@@ -310,3 +310,48 @@ describe('a held card about a place', () => {
     expect(screen.queryByTestId('correction')).toBeNull();
   });
 });
+
+describe('a held card about a work that left (#2622)', () => {
+  /** The Gardner's card: the run read that The Concert left on 18 March 1990. */
+  function gardner(): ReviewQueueItem {
+    const until = { year: 1990, month: 3, day: 18, span: null, circa: false, property: 'P276', statement: 'Q9020104$1' };
+    return {
+      ...held(), id: 9020, external_id: 'Q9020001', name: 'Isabella Stewart Gardner Museum',
+      proposed_parts: [{
+        kind: 'treasures', item: { name: 'The Concert', ref: 'Q9020104' },
+        fields: [{
+          field: 'periods', old: null, held: true,
+          new: [{ from: { ...until, year: 1892, month: null, day: null }, ended: true, until, ending: 'lost' }],
+          evidence: { door: 'wikidata', of: 'Q9020104', statement: 'P276', readAt: '2026-12-01' },
+        }],
+        treasureId: 3201, artists: ['Johannes Vermeer'],
+      }],
+    };
+  }
+
+  it('asks the departure as a row of its own, and never says the card asks nothing', () => {
+    renderCard(gardner());
+
+    const row = screen.getByRole('row', { name: /The Concert/ });
+    expect(row).toHaveTextContent('Johannes Vermeer');
+    expect(row).toHaveTextContent('Here');
+    expect(row).toHaveTextContent('location since then: unknown');
+    expect(screen.queryByText(/asks nothing of you/)).not.toBeInTheDocument();
+    // The footer says when it was read.
+    expect(screen.getByText(/^Read .*Readers see none of this until you publish\.$/)).toBeInTheDocument();
+  });
+
+  it('publishes the work\'s periods on "It left", and refuses them on "Keep it here"', async () => {
+    renderCard(gardner());
+
+    fireEvent.click(screen.getByRole('button', { name: 'It left' }));
+    await waitFor(() => expect(mockedPublish).toHaveBeenCalled());
+    expect(mockedPublish.mock.calls[0][1]).toMatchObject({
+      heldParts: [{ kind: 'treasures', ref: 'Q9020104', name: 'The Concert', fields: ['periods'] }],
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Keep it here' }));
+    await waitFor(() => expect(mockedDeclineHeld).toHaveBeenCalled());
+    expect(JSON.stringify(mockedDeclineHeld.mock.calls[0])).toContain('"fields":["periods"]');
+  });
+});

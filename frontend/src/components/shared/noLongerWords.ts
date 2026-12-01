@@ -10,7 +10,7 @@
  */
 
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
-import type { NoLongerMark, PlaceTime } from '../../api/experiences';
+import type { NoLongerMark, PlaceTime, WorkLeft } from '../../api/experiences';
 import { kindNoun } from '../../utils/experienceTypes';
 import { dateCoreWords, endingWord } from './periodWords';
 
@@ -122,3 +122,29 @@ export function datesLine(time: PlaceTime | undefined, kindNames: ReadonlyMap<nu
   const sentences = [...own, ...used, ...kinds];
   return sentences.length > 0 ? sentences.join(' ') : null;
 }
+
+/** How a work left, as its row's mark says it after the word: "Stolen", "Moved away", "Destroyed". */
+const LEFT_WORDS: Record<NonNullable<WorkLeft['ending']>, string> = {
+  stolen: 'Stolen', moved: 'Moved away', destroyed: 'Destroyed', lost: 'Missing',
+};
+
+/**
+ * The mark of a work in a place's "No longer here" (#2622, mock V1), as its
+ * row reads it (to the year) and as its tooltip says it (to its precision):
+ * *The Concert*, gone from the Gardner since the theft of 18 March 1990 and
+ * never found, reads "Missing since 1990"; Guernica at MoMA "Moved away in
+ * 1981"; a work whose source does not say how it left "Here until 1897".
+ */
+export function workLeftWords(left: WorkLeft): { label: string; title: string } {
+  const { until, ending } = left;
+  if (!until) return { label: ending ? LEFT_WORDS[ending] : 'No longer here', title: 'It left. The date is not known.' };
+  if (ending === 'lost') {
+    const since = (date: EndDate) => (date.circa ? `around ${dateWords(date)}` : dateWords(date));
+    return { label: `Missing since ${since(yearOf(until))}`, title: `Missing since ${since(until)}. Where it went is not known.` };
+  }
+  if (ending) return { label: `${LEFT_WORDS[ending]} ${whenWords(yearOf(until))}`, title: `${LEFT_WORDS[ending]} ${whenWords(until)}.` };
+  return { label: `Here ${untilWords(yearOf(until))}`, title: `Here ${untilWords(until)}.` };
+}
+
+/** The heading of the works section at the end of a place's works. */
+export const NO_LONGER_HERE = 'No longer here';

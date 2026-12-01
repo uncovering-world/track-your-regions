@@ -16,7 +16,10 @@ import {
   type KindChip, type WorkKind,
 } from '../utils/worksByKind';
 
-export interface WorkKindsChoice<T> {
+/** One empty list, so a card with no works that left keeps the same chips between renders. */
+const NONE_LEFT: never[] = [];
+
+export interface WorkKindsChoice<T, L> {
   /** The place is in several kinds, so the card offers a chip per kind. */
   severalKinds: boolean;
   chips: KindChip[];
@@ -24,16 +27,20 @@ export interface WorkKindsChoice<T> {
   noun: 'finds' | 'works';
   /** Choose or drop a kind; the last chosen kind stays chosen. */
   toggle: (kindId: number) => void;
+  /** The works that left the place, of the kinds chosen, as the works here are (#2622). */
+  shownLeft: L[];
 }
 
-export function useWorkKinds<T extends { kind_ids: number[] }>(
+export function useWorkKinds<T extends { kind_ids: number[] }, L extends { kind_ids: number[] } = T>(
   /** The place whose works these are; the choice is its card's, not the next place's. */
   placeId: number,
   works: T[],
   placeKinds: WorkKind[] | undefined,
   /** The kind of the list the card was opened from; null for the pin, which chooses every kind. */
   arrivalKindId: number | null,
-): WorkKindsChoice<T> {
+  /** The works that left it (#2622): chosen by the same kinds, and counted on the chips, so a kind only they hold can be chosen. */
+  left: L[] = NONE_LEFT as L[],
+): WorkKindsChoice<T, L> {
   const kinds = useMemo(() => placeKinds ?? [], [placeKinds]);
   const severalKinds = kinds.length >= 2;
   const key = `${placeId}:${arrivalKindId}:${kinds.map(kind => kind.kind_id).join(',')}`;
@@ -55,11 +62,12 @@ export function useWorkKinds<T extends { kind_ids: number[] }>(
   }, []);
 
   const chips = useMemo(
-    () => (severalKinds ? kindChips(works, kinds, selected) : []),
-    [severalKinds, works, kinds, selected],
+    () => (severalKinds ? kindChips([...works, ...left], kinds, selected) : []),
+    [severalKinds, works, left, kinds, selected],
   );
   const shown = useMemo(() => (severalKinds ? worksShown(works, selected) : works), [severalKinds, works, selected]);
+  const shownLeft = useMemo(() => (severalKinds ? worksShown(left, selected) : left), [severalKinds, left, selected]);
   const noun = severalKinds ? holdingsNounFor(selected) : holdingsNoun(arrivalKindId ?? kinds[0]?.kind_id);
 
-  return { severalKinds, chips, shown, noun, toggle };
+  return { severalKinds, chips, shown, noun, toggle, shownLeft };
 }

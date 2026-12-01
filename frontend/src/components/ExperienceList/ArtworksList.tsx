@@ -4,7 +4,8 @@ import EditNoteIcon from '@mui/icons-material/EditNote';
 import { useExperienceContext, toThumbnailUrl } from '../../hooks/useExperienceContext';
 import { useAuth } from '../../hooks/useAuth';
 import { useViewedTreasures, useVisitWritePending } from '../../hooks/useVisitedExperiences';
-import type { ExperienceTreasure } from '../../api/experiences';
+import type { ExperienceTreasure, NoLongerWork } from '../../api/experiences';
+import { NoLongerWorks } from '../shared/NoLongerWorks';
 import type { ArtworkPreview } from '../../hooks/useExperienceContext';
 import { WorkThumbnail } from '../shared/WorkThumbnail';
 import { FindOriginLine } from '../shared/FindOriginLine';
@@ -172,6 +173,8 @@ function ArtworkRow({ content, placeKinds, isViewed, isAuthenticated, onToggleVi
 interface ArtworksListProps {
   contents: ExperienceTreasure[];
   total: number;
+  /** The works that left on a known day, for the folded section after the list (#2622). */
+  noLonger?: NoLongerWork[];
   experienceId: number;
   /**
    * The kind of the list the card was opened from, which decides what its
@@ -183,12 +186,16 @@ interface ArtworksListProps {
   placeKinds?: WorkKind[];
   /** A curator's way into correcting one of these works (#731); absent for everyone else. */
   onCorrect?: (work: ExperienceTreasure) => void;
+  /** Told before paint when the works that left open or shut, for the virtualised list's row. */
+  onHeightChange?: () => void;
 }
 
-export function ArtworksList({ contents, total, experienceId, kindId, placeKinds, onCorrect }: ArtworksListProps) {
+export function ArtworksList({
+  contents, total, noLonger = [], experienceId, kindId, placeKinds, onCorrect, onHeightChange,
+}: ArtworksListProps) {
   const { setArtworkPreview } = useExperienceContext();
   const { isAuthenticated } = useAuth();
-  const { viewedIds, viewedCount, markViewed, unmarkViewed } = useViewedTreasures(experienceId);
+  const { viewedIds, markViewed, unmarkViewed } = useViewedTreasures(experienceId);
   const visitWritePending = useVisitWritePending();
   // Showing every work does not change the row's height, and so reports nothing:
   // this list is a 300 px scroller, and the link that reveals the rest only exists
@@ -199,10 +206,13 @@ export function ArtworksList({ contents, total, experienceId, kindId, placeKinds
   // What this box calls what it holds is decided by the same rule Discover
   // reads, so the heading and the control that opens the rest of the list name
   // the same things on both surfaces (`holdingsNoun`, #885).
-  const { severalKinds, chips, shown, noun: holdings, toggle } = useWorkKinds(experienceId, contents, placeKinds, kindId ?? null);
+  const { severalKinds, chips, shown, noun: holdings, toggle, shownLeft: left } = useWorkKinds(
+    experienceId, contents, placeKinds, kindId ?? null, noLonger,
+  );
   const listed = severalKinds ? shown.length : total;
-  // What was seen of what is listed, so the heading never says more seen than shown.
-  const seenCount = severalKinds ? shown.filter(work => viewedIds.has(work.id)).length : viewedCount;
+  // What was seen of what is listed, so the heading never says more seen than shown:
+  // a work ticked before it left is counted under "No longer here", not here.
+  const seenCount = shown.filter(work => viewedIds.has(work.id)).length;
   const displayContents = showAll ? shown : shown.slice(0, ARTWORKS_INITIAL_LIMIT);
   const hasMore = listed > ARTWORKS_INITIAL_LIMIT;
 
@@ -217,58 +227,71 @@ export function ArtworksList({ contents, total, experienceId, kindId, placeKinds
 
   return (
     <Box sx={{ mb: 2 }}>
-      <Typography variant="caption" color="text.secondary" sx={{ mb: 1, display: 'block', fontWeight: 600 }}>
-        Notable {holdings} ({listed})
-        {isAuthenticated && seenCount > 0 && ` · ${seenCount} seen`}
-      </Typography>
+      {/* Where every work left, no "(0)" heading: the fold below says what there was. */}
+      {contents.length > 0 && (
+        <Typography variant="caption" color="text.secondary" sx={{ mb: 1, display: 'block', fontWeight: 600 }}>
+          Notable {holdings} ({listed})
+          {isAuthenticated && seenCount > 0 && ` · ${seenCount} seen`}
+        </Typography>
+      )}
       {severalKinds && <WorkKindChips chips={chips} onToggle={toggle} />}
-      <Box
-        sx={{
-          bgcolor: 'white',
-          borderRadius: 1,
-          border: '1px solid',
-          borderColor: 'divider',
-          maxHeight: 300,
-          overflowY: 'auto',
-        }}
-      >
-        {displayContents.map((content) => (
-          <ArtworkRow
-            key={content.id}
-            content={content}
-            placeKinds={severalKinds ? placeKinds : undefined}
-            isViewed={viewedIds.has(content.id)}
-            isAuthenticated={isAuthenticated}
-            onToggleViewed={(e) => handleToggleViewed(content.id, e)}
-            toggleDisabled={visitWritePending}
-            setArtworkPreview={setArtworkPreview}
-            onCorrect={onCorrect}
-          />
-        ))}
-        {hasMore && !showAll && (
-          // A real control, like its Discover twin: works past the first ten are not
-          // rendered at all until this is pressed, so as a `<div onClick>` it capped a
-          // keyboard reader at ten of a museum's holdings with no way past. The role,
-          // the tab stop, the Enter/Space handlers and the theme's focus ring all come
-          // with `ButtonBase`; `component="div"` because this sits inside a list.
-          <ButtonBase
-            component="div"
-            onClick={() => setShowAll(true)}
-            sx={{
-              display: 'block',
-              width: '100%',
-              textAlign: 'center',
-              py: 0.5,
-              cursor: 'pointer',
-              '&:hover': { bgcolor: 'action.hover' },
-            }}
-          >
-            <Typography variant="caption" color="primary">
-              Show all {listed} {holdings}
-            </Typography>
-          </ButtonBase>
-        )}
-      </Box>
+      {displayContents.length > 0 && (
+        <Box
+          sx={{
+            bgcolor: 'white',
+            borderRadius: 1,
+            border: '1px solid',
+            borderColor: 'divider',
+            maxHeight: 300,
+            overflowY: 'auto',
+          }}
+        >
+          {displayContents.map((content) => (
+            <ArtworkRow
+              key={content.id}
+              content={content}
+              placeKinds={severalKinds ? placeKinds : undefined}
+              isViewed={viewedIds.has(content.id)}
+              isAuthenticated={isAuthenticated}
+              onToggleViewed={(e) => handleToggleViewed(content.id, e)}
+              toggleDisabled={visitWritePending}
+              setArtworkPreview={setArtworkPreview}
+              onCorrect={onCorrect}
+            />
+          ))}
+          {hasMore && !showAll && (
+            // A real control, like its Discover twin: works past the first ten are not
+            // rendered at all until this is pressed, so as a `<div onClick>` it capped a
+            // keyboard reader at ten of a museum's holdings with no way past. The role,
+            // the tab stop, the Enter/Space handlers and the theme's focus ring all come
+            // with `ButtonBase`; `component="div"` because this sits inside a list.
+            <ButtonBase
+              component="div"
+              onClick={() => setShowAll(true)}
+              sx={{
+                display: 'block',
+                width: '100%',
+                textAlign: 'center',
+                py: 0.5,
+                cursor: 'pointer',
+                '&:hover': { bgcolor: 'action.hover' },
+              }}
+            >
+              <Typography variant="caption" color="primary">
+                Show all {listed} {holdings}
+              </Typography>
+            </ButtonBase>
+          )}
+        </Box>
+      )}
+      <NoLongerWorks
+        works={left}
+        isAuthenticated={isAuthenticated}
+        viewedIds={viewedIds}
+        onToggleViewed={(treasureId) => (viewedIds.has(treasureId) ? unmarkViewed(treasureId) : markViewed({ treasureId, experienceId }))}
+        toggleDisabled={visitWritePending}
+        onHeightChange={onHeightChange}
+      />
     </Box>
   );
 }

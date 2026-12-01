@@ -243,3 +243,49 @@ describe('what Discover calls a museum\'s holdings', () => {
     expect(screen.getByRole('button', { name: /Notable works \(20\)/ })).toBeInTheDocument();
   });
 });
+
+describe('a museum whose every notable work left (#2622)', () => {
+  it('shows the works that left alone, with no empty list headed "(0)" above them', () => {
+    const [concert] = works(1);
+    const theft = { year: 1990, month: 3, day: 18, span: null, circa: false };
+    render(
+      <ContentsSection
+        experienceId={1}
+        contents={[]}
+        totalCount={0}
+        noLonger={[{ ...concert, name: 'The Concert', left: { ending: 'lost', until: theft, tickable: true } }]}
+        isAuthenticated
+        viewedIds={new Set<number>()}
+        onMarkViewed={vi.fn()}
+        onUnmarkViewed={vi.fn()}
+      />,
+    );
+
+    expect(screen.queryByRole('button', { name: /Notable works/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /No longer here \(1\)/ }));
+    expect(screen.getByText('The Concert')).toBeInTheDocument();
+  });
+
+  it('keeps the kinds to choose from, so a work that left of a kind not chosen can be reached', () => {
+    const [concert] = works(1);
+    const theft = { year: 1990, month: 3, day: 18, span: null, circa: false };
+    render(
+      <ContentsSection
+        experienceId={1}
+        contents={[]}
+        totalCount={0}
+        noLonger={[{ ...concert, name: 'The Concert', left: { ending: 'lost', until: theft, tickable: true } }]}
+        isAuthenticated
+        viewedIds={new Set<number>()}
+        onMarkViewed={vi.fn()}
+        onUnmarkViewed={vi.fn()}
+        kindId={5}
+        placeKinds={[{ kind_id: 2, kind_name: 'Art Museums', type: null }, { kind_id: 5, kind_name: 'Archaeology', type: 'museum' }]}
+      />,
+    );
+
+    expect(screen.queryByRole('button', { name: /No longer here/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText('Art Museums +1'));
+    expect(screen.getByRole('button', { name: /No longer here \(1\)/ })).toBeInTheDocument();
+  });
+});

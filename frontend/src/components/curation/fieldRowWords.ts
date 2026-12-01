@@ -151,7 +151,8 @@ const OSM_OBJECT = /^(node|way|relation)\/[1-9]\d*$/;
 /** A Wikidata property as the card says it: its English label, then its id. */
 const PROPERTY_WORDS: Record<string, string> = {
   P17: 'country', P18: 'image', P31: 'instance of', P84: 'architect', P138: 'named after', P170: 'creator',
-  P180: 'depicts', P547: 'commemorates', P571: 'inception', P625: 'coordinates', P793: 'significant event',
+  P180: 'depicts', P195: 'collection', P276: 'location', P547: 'commemorates', P571: 'inception', P625: 'coordinates',
+  P793: 'significant event',
   P856: 'official website', P921: 'main subject',
 };
 
@@ -169,7 +170,8 @@ function propertiesOf(statement: string): string[] {
   return parts.every(part => WIKIDATA_PROPERTY.test(part)) ? parts : [];
 }
 
-function propertyWords(property: string): string {
+/** A property as the card says it: "location (P276)", or its id where the card has no words for it. */
+export function propertyWords(property: string): string {
   const words = PROPERTY_WORDS[property];
   return words ? `${words} (${property})` : property;
 }

@@ -464,12 +464,13 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
           <SiteFinds finds={findsData.finds} />
         )}
 
-        {/* Contents / Artworks section */}
-        {contentsData && contentsData.treasures.length > 0 && (
+        {/* Contents / Artworks section, there too where its only works left it (#2622) */}
+        {contentsData && (contentsData.treasures.length > 0 || contentsData.noLonger.length > 0) && (
           <ContentsSection
             experienceId={experience.id}
             contents={contentsData.treasures}
             totalCount={contentsData.total}
+            noLonger={contentsData.noLonger}
             kindId={experience.kind_id}
             placeKinds={experience.kinds}
             isAuthenticated={isAuthenticated}

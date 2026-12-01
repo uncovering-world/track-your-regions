@@ -3819,6 +3819,126 @@ export interface ExperienceTreasure {
 }
 
 /**
+ * How the work left, where its source says: moved to another place, stolen, lost (where it went is not known), or destroyed.
+ */
+export type WorkLeftEnding = typeof WorkLeftEnding[keyof typeof WorkLeftEnding] | null;
+
+
+export const WorkLeftEnding = {
+  moved: 'moved',
+  stolen: 'stolen',
+  lost: 'lost',
+  destroyed: 'destroyed',
+} as const;
+
+/**
+ * A decade, century or millennium stated by one of its years.
+ */
+export type WorkLeftUntilSpan = typeof WorkLeftUntilSpan[keyof typeof WorkLeftUntilSpan] | null;
+
+
+export const WorkLeftUntilSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * When it left, to its precision.
+ */
+export type WorkLeftUntil = {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: WorkLeftUntilSpan;
+  circa: boolean;
+} | null;
+
+/**
+ * When and how a work left the place (#2622).
+ */
+export interface WorkLeft {
+  /** How the work left, where its source says: moved to another place, stolen, lost (where it went is not known), or destroyed. */
+  ending: WorkLeftEnding;
+  /** When it left, to its precision. */
+  until: WorkLeftUntil;
+  /** Whether seeing it here can be recorded: not where it left before 1900 (ADR-0225 decision 44). */
+  tickable: boolean;
+}
+
+/**
+ * Where the object was dug up, for the kind whose works are finds (ADR-0058).
+ */
+export type NoLongerWorkFoundAt = {
+  qid: string;
+  label: string;
+} | null;
+
+/**
+ * A work that was at the place and left on a stated day (#2622).
+ */
+export interface NoLongerWork {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  external_id: string;
+  name: string;
+  treasure_type: string;
+  /** Every maker the source names (#720). */
+  artists: string[];
+  /** Whether a curator has vouched for the order the makers are stored in (ADR-0040). */
+  artists_curated: boolean;
+  /** The columns a curator has claimed on the work. */
+  curated_fields: string[];
+  /**
+     * How many museums hang this work (ADR-0025 decision 2).
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  venue_count: number;
+  /** Those museums, named, for a caller who may correct the work. Null for a reader. */
+  venues: WorkVenue[] | null;
+  made: MadeDate | null;
+  /** @nullable */
+  image_url: string | null;
+  image_credit: ImageCredit | null;
+  is_iconic: boolean;
+  /** Where the object was dug up, for the kind whose works are finds (ADR-0058). */
+  found_at: NoLongerWorkFoundAt;
+  /** The site row that spot names, where the catalogue holds one a reader may open (#894). */
+  found_at_site: LinkedPlace | null;
+  /** The site a curator confirmed the work comes from, where its item names no place of discovery (#2242). */
+  from_site: LinkedPlace | null;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  sitelinks_count: number;
+  /**
+     * The kinds that hold the work here, by the memberships that place it, in display order (#1263). Empty where no offered membership places it: the work is the place's, whichever kind is chosen.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  kind_ids: number[];
+  /**
+     * The work's English Wikipedia article, as the last works run read it (#1608).
+     * @nullable
+     */
+  wikipedia_url: string | null;
+  /** Whether a works run has read the article: false for a work no run has asked about, whose card keeps the redirect link. */
+  wikipedia_read: boolean;
+  left: WorkLeft;
+}
+
+/**
  * The works an object holds.
  */
 export interface ExperienceTreasuresResponse {
@@ -3827,12 +3947,16 @@ export interface ExperienceTreasuresResponse {
      * @maximum 9007199254740991
      */
   experienceId: number;
+  /** What is here today. */
   treasures: ExperienceTreasure[];
   /**
+     * How many works are here today, never the ones that left.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
   total: number;
+  /** The works that left on a stated day, for the section at the end of the list (#2622): The Concert, stolen from the Isabella Stewart Gardner Museum in 1990. A work its source merely stopped placing is in neither list. */
+  noLonger: NoLongerWork[];
 }
 
 /**
