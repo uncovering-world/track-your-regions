@@ -113,6 +113,22 @@ describe('the items the local Wikidata subset keeps (#1434)', () => {
     expect(subjects.counts.seedNeighbours).toBe(2);
   });
 
+  it('keeps the makers a seed names, one hop, and not the maker of a work with no point (#2712)', () => {
+    // Saint Peter's Square names Bernini as its architect; Bernini has no
+    // coordinate. The Mona Lisa is no seed, so Leonardo stays out.
+    const SQUARE = 83425, BERNINI = 160538;
+    const makers = scopeOf([
+      dumpLine(`Q${SQUARE}`, "Saint Peter's Square", [
+        { property: 625, value: at(41.9022, 12.4567) }, { property: 84, value: item(BERNINI) },
+      ]),
+      dumpLine(`Q${BERNINI}`, 'Gian Lorenzo Bernini', [{ property: 31, value: item(5) }]),
+      dumpLine(`Q${MONA_LISA}`, 'Mona Lisa', [{ property: 170, value: item(LEONARDO) }]),
+      dumpLine(`Q${LEONARDO}`, 'Leonardo da Vinci', [{ property: 31, value: item(5) }]),
+    ]);
+    expect(makers.kept.has(BERNINI)).toBe(true);
+    expect(makers.kept.has(LEONARDO)).toBe(false);
+  });
+
   it('gives up a chain that never reaches a coordinate', () => {
     const lost = scopeOf([
       dumpLine('Q1', 'a', [{ property: 361, value: item(2) }]),

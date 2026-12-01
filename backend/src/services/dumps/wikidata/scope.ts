@@ -11,6 +11,10 @@
  * - the items a seed depicts (P180) or commemorates (P547): whether the
  *   Statue of Unity depicts a person is a question about Sardar Vallabhbhai
  *   Patel, who has no coordinate (#1832);
+ * - the people a seed names as its creator (P170) or its architect (P84):
+ *   the card links a maker's name to their English Wikipedia article, and
+ *   Gian Lorenzo Bernini, St. Peter's Square's architect, has no coordinate
+ *   either (#2712);
  * - every item whose containment chain (P276, P361, P195) reaches an item with
  *   a coordinate, with every item on the way: the Dendera zodiac lies in Room
  *   325, which is part of the Louvre Palace, and neither the zodiac nor the
@@ -35,6 +39,12 @@ export const PLACE_PROPERTIES = [131, 276, 361, 527, 195, 189, 144] as const;
  * place.
  */
 export const SUBJECT_PROPERTIES = [180, 547] as const;
+/**
+ * The properties naming a seed's makers, brought in the same way, one way and
+ * one hop: whose article the card links (#2712). Kept apart from
+ * `SUBJECT_PROPERTIES`, which says whether a copy keeps a depicted item.
+ */
+export const MAKER_PROPERTIES = [170, 84] as const;
 /** The properties a containment chain follows: location, part of, collection. */
 export const CHAIN_PROPERTIES = [276, 361, 195] as const;
 /** How far a chain is followed before it is given up as never reaching a coordinate. */
@@ -50,11 +60,12 @@ export const CHAIN_DEPTH = 8;
 export const SCOPE_RULES = JSON.stringify({
   coordinate: COORDINATE, subclassOf: SUBCLASS_OF, instanceOf: INSTANCE_OF,
   place: PLACE_PROPERTIES, chain: CHAIN_PROPERTIES, chainDepth: CHAIN_DEPTH, subject: SUBJECT_PROPERTIES,
+  maker: MAKER_PROPERTIES,
 });
 
 const PLACE_TAG = new Map<number, number>(PLACE_PROPERTIES.map((property, index) => [property, index]));
 const CHAIN_TAGS = new Set<number>(CHAIN_PROPERTIES.map(property => PLACE_TAG.get(property)!));
-const SUBJECT = new Set<number>(SUBJECT_PROPERTIES);
+const SUBJECT = new Set<number>([...SUBJECT_PROPERTIES, ...MAKER_PROPERTIES]);
 
 export interface ScopeCounts {
   items: number;
