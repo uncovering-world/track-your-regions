@@ -164,11 +164,11 @@ class list that would keep the objects is #891's.
   `sacred place` with no location) is admitted for a curator; the kiswah (30, `parament`), the
   Zamzam Well (67) and the Immovable Ladder (17) carry no holy class. A curator answers these by
   hand.
-- **Six visitable rows Wikidata types `destroyed building or structure` and types no ruin**:
-  Champmol, Port-Royal-des-Champs, the Temple of Antoninus and Faustina, the Bibi-Heybat Mosque
-  (destroyed in 1936, rebuilt in 1999), the Abbey of St Victor and the Ospedale della Pietà. The
-  rule lifts that refusal only for a row carrying `religious building ruin` or `monastery ruins`,
-  which is how Fountains Abbey and St Augustine's Abbey are admitted.
+- **Visitable rows Wikidata types `destroyed building or structure` and types no ruin**: the
+  Temple of Antoninus and Faustina, the Bibi-Heybat Mosque (destroyed in 1936, rebuilt in 1999)
+  and the Ospedale della Pietà among them. The rule admits them, and their standing reads as
+  ended until a curator answers that each still stands (#2683). A row that also carries a ruin
+  class, as Fountains Abbey and St Augustine's Abbey do, stands as a ruin.
 - **What the tree reaches and is not a place of worship** is refused by a kill list read off the
   run's own rows, not guessed: cemeteries (Prague's Old Jewish Cemetery, Powązki), plague and
   Holy Trinity columns (Olomouc, Vienna's Pestsäule), papal palaces (the Apostolic Palace, the

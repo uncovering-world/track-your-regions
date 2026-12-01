@@ -273,24 +273,54 @@ rebuilding, `datedEvents`, through the subset's reader `subset/standing.ts` or i
 place ended). It writes nothing itself. It reads the place's beginning, every end and every start
 after one, and reports them as the periods in which the place stood and the end of a use.
 
+Two readings keep a dated end's year (#2683). An event whose item names one event rather than a
+word for it is read as the destruction or failure its item is an instance of (`eventWordOf`,
+`FAILURE_EVENTS`: *dam failure*, *bridge failure*): the St. Francis Dam states the *St. Francis Dam
+disaster*, a dam failure, on 12 March 1928, and ends then; the subset's reader looks the event's
+item up for its classes where the subset keeps the item (`dumps.md` § The local Wikidata subset:
+a coordinate or a place link keeps it, being named by `P793` does not), and the live query binds
+them beside the event. An end of existence or
+an official closure whose value is unknown is dated by its point in time (`P585`,
+`END_DATED_BY_QUALIFIER`): Donetsk International Airport ends in 2014. And the end rule is given
+no end statement dated wholly before the place's beginning (`endsSinceItBegan`), which ends an
+earlier building, as the lifetime already reads it: Chioggia Cathedral burned on 26 December 1623
+and was built again from 1633, so it stands and nothing is asked, where the whole item would have
+asked an end with no year to ask about.
+
 **How a kind reads that a place ended** (`places/gone.ts`, #2649). A place that stood and went is
 never refused: its record is kept and its last standing period ends. Each kind reads the end by
 its own rule (`EndRule`, named in its run's `lifetimeReading`), from the item's state of use and
 of conservation, its heritage designation, its end statements (`P576`, `P3999`), its destruction
 events and whether a class it carries is under *destroyed building or structure* (`Q19860854`)
-or, for a work, *lost artwork* (`Q4140840`, unless its remains are on show):
+and not under *ruins* (`Q109607`), or, for a work, *lost artwork* (`Q4140840`, unless its remains
+are on show).
+
+**A ruin is a state, not an end** (#2683). Wikidata files a *church ruin*, a *synagogue ruin* and a
+*deserted castle site* under *destroyed building or structure* as well as under *ruins*; a class
+under *ruins* is read as a ruin (`ruinClass`) and never as a destroyed class, so the Church of
+Hvalsey, the Garðar Cathedral ruins, the Round Church at Preslav, Magnus Cathedral and
+Lembecksburg stand. On an item that carries a ruin class the bare *destroyed building or
+structure* says no more than the ruin class does, and counts for nothing: Fountains Abbey, St
+Augustine's Abbey and Urquhart Castle are typed both. A ruin, by such a class or by a state of use or of conservation of *ruinous*
+or *ruins*, is never ended by an end statement alone: Bury St Edmunds Abbey's dissolution of 1539
+ends the monastery's use, and its ruin stands. What destroyed a place still ends it with its
+remains in sight: a destroyed class that is no ruin, a destruction event, an end beside a
+*demolished or destroyed* state of conservation (the Dura-Europos synagogue, 256), and a work out
+of service in ruins (the Teton Dam, whose item names no failure of its own). No screen shows a
+place's state of use or conservation, and nothing writes one: the state is read from the item on
+every run.
 
 | Rule | Kinds | Ends the place on | Example |
 |---|---|---|---|
-| `structureEnd` | Towers, Bridges & engineering marvels, Squares & streets | an end statement, a destruction event or a destroyed class, unless a designation or a state of conservation says what stands | the Francis Scott Key Bridge, ended 26 March 2024, with no word for how |
-| `buildingEnd` | Places of worship | a destroyed class unless a ruin; an end statement where its state of use closed it or its conservation says demolished; asked where the item says nothing either way | Old St. Peter's Basilica, 1505; the Babri Masjid, a *destroyed mosque*, 6 December 1992; St. Nicholas Church, Hamburg, ended 1943 with its tower standing, asked |
+| `structureEnd` | Towers, Bridges & engineering marvels, Squares & streets | a destruction event, a destroyed class or an end beside a demolished state, and an end statement unless a ruin; a designation or a state of conservation that says what stands keeps it | the Francis Scott Key Bridge, ended 26 March 2024, with no word for how |
+| `buildingEnd` | Places of worship | a destroyed class; an end statement where its conservation says demolished, or, unless a ruin, where its state of use closed it; asked where the item says nothing either way | Old St. Peter's Basilica, 1505; the Babri Masjid, a *destroyed mosque*, 6 December 1992; St. Nicholas Church, Hamburg, ended 1943 with its tower standing, asked |
 | `siteEnd` | Archaeology | a destroyed class or a demolished state only, since a site is visited as the ruin its end left | Pompeii's 79 ends no site |
 | `workEnd` | Public art, Monuments & memorials | a destroyed or lost class, or an end the item does not say it outlived, read as *destroyed* or *removed* | Nelson's Pillar, destroyed; the Utah monolith, removed |
 | `venueEnd` | Art Museums | as `buildingEnd`, save that a museum's own end statement closes the museum, never the building | the World Trade Center, destroyed (its demolition ran to 31 May 2002); the Berlin Palace, 1950; the Rodin Gallery's building stands |
 | none | World Heritage Sites | no end of the place | Basilica Aemilia's 410 ends a use of a ruin that stands |
 
-Every rule ends a place whose state of use says *demolished or destroyed*, and a work out of service
-in ruins (the St. Francis Dam). Art Museums also reads its membership's own standing
+Every rule ends a place whose state of use says *demolished or destroyed* (the St. Francis Dam), and
+a work out of service in ruins (the Teton Dam). Art Museums also reads its membership's own standing
 (`membership: { house: MUSEUM_ROOT }`): where the venue's item is itself a museum, a museum that
 closes for good ends its kind's period, *closed*, while the building stands (the Rodin Gallery,
 31 August 2016). A venue whose item is of another kind takes no end of its membership from its
@@ -4651,11 +4681,9 @@ beside it or not — and, for a holy place that is no building, its faiths and w
   Cathedral: …)". A hand-over is read only after the refusing run has recorded it, so the next run
   of the venue's kind is the first to take it.
 - **What it is**, before whether it is ours: a class of `WORSHIP_KILL_CLASSES` refuses the row
-  whatever else it carries, because the Temple Mount is a hill though it is also a mosque. One
-  entry is conditional: `destroyed building or structure` is lifted by a standing-ruin class
-  (`RUIN_CLASSES` — `religious building ruin`, `monastery ruins`), because Fountains Abbey and St
-  Augustine's Abbey are World Heritage Sites with a ticket office, while the Second Temple and the
-  Basilica Aemilia carry no ruin class and stay refused. And a holy place lifts the landform kills
+  whatever else it carries, because the Temple Mount is a hill though it is also a mosque. A
+  `destroyed building or structure` refuses nothing: it ends the place's standing unless the class
+  is a ruin's (§ How a kind reads that a place ended). And a holy place lifts the landform kills
 (`LANDFORM_CLASSES`): Kailash is a mountain, and the mountain is what pilgrims walk round, while
 the Temple Mount is still refused as a neighbourhood.
 - **A tower is not a place of worship.** A row whose only worship class is a `bell tower`,
@@ -4882,10 +4910,11 @@ the row of its name are proposed as one place like any near pair (§ near places
 - **Holy mountains of regional fame that name no faith on Wikidata** — Ontake, the Three
   Mountains of Dewa, Ōmine — are refused with Kanchenjunga and Rainier (ADR-0161); the regional
   tier is where they belong.
-- **Six visitable rows refused as destroyed buildings**, because Wikidata types them so and types
-  them no ruin: Champmol, Port-Royal-des-Champs, the Temple of Antoninus and Faustina, the
-  Bibi-Heybat Mosque (destroyed in 1936 and rebuilt in 1999), the Abbey of St Victor and the
-  Ospedale della Pietà.
+- **Visitable rows read as gone**, because Wikidata types them destroyed buildings and no ruin:
+  they are admitted and their standing ends (§ How a kind reads that a place ended), so a
+  curator's *it still stands* answers each once. The Temple of Antoninus and Faustina (a church
+  since the 7th century), the Bibi-Heybat Mosque (destroyed in 1936 and rebuilt in 1999) and the
+  Ospedale della Pietà are among them.
 - **Every tower is refused and handed to nobody**, whether it stands over a church or alone: the
   Leaning Tower of Pisa, the Giralda, St Mark's and Giotto's campaniles, the Kalyan Minaret, the
   Minaret of Jam, the Qutb Minar, the Hassan Tower, the Burana Tower, the Torrazzo of Cremona,

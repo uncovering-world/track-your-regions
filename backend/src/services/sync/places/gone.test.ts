@@ -22,13 +22,15 @@ const TEMPORARILY_CLOSED = 'Q55653430';
 const OUT_OF_SERVICE = 'Q56651571';
 const OPEN_TO_THE_PUBLIC = 'Q55570821';
 const RUINOUS = 'Q56557159';
+const RUINS = 'Q109607';
+const DESTRUCTION = 'Q17781833';
 const PRESERVED = 'Q56557591';
 const PROPOSED = 'Q811683';
 
 const facts = (over: Partial<EndFacts>): EndFacts => ({
   ended: false, endedYear: null, endedAt: null, use: [], conservation: [], heritage: false, classes: [],
   designatedSince: [], inceptions: [], placedSince: [], events: [], dated: [], datedEvents: [],
-  destroyedClass: false, lostClass: false, ...over,
+  destroyedClass: false, ruinClass: false, lostClass: false, ...over,
 });
 const RULES: readonly [string, EndRule][] = [
   ['structureEnd', structureEnd], ['buildingEnd', buildingEnd], ['siteEnd', siteEnd], ['workEnd', workEnd], ['venueEnd', venueEnd],
@@ -39,9 +41,36 @@ describe('every kind\'s end rule', () => {
     for (const [, rule] of RULES) {
       // The St. Francis Dam: its state of use says demolished or destroyed.
       expect(rule(facts({ use: [DEMOLISHED] }))).toEqual({ ending: null, asked: false });
-      // The Teton Dam: out of service, and ruinous.
+      // The Teton Dam: out of service, and ruinous, which is how its item says it failed.
       expect(rule(facts({ use: [OUT_OF_SERVICE], conservation: [RUINOUS] }))).toEqual({ ending: null, asked: false });
     }
+  });
+
+  it('never ends a ruin on its own, by its class or its state: the Church of Hvalsey, Bury St Edmunds Abbey (#2683)', () => {
+    for (const [name, rule] of RULES) {
+      // The Church of Hvalsey: a church ruin, and nothing else.
+      expect([name, rule(facts({ ruinClass: true }))]).toEqual([name, null]);
+      // A ruin by its state of conservation, or of use.
+      expect([name, rule(facts({ conservation: [RUINOUS] }))]).toEqual([name, null]);
+      expect([name, rule(facts({ use: [RUINS] }))]).toEqual([name, null]);
+    }
+    // Bury St Edmunds Abbey: a ruin whose monastery was dissolved in 1539; the dissolution ends a use, not the ruin.
+    for (const rule of [structureEnd, buildingEnd, siteEnd, venueEnd]) {
+      expect(rule(facts({ ruinClass: true, ended: true, endedYear: 1539 }))).toBeNull();
+      expect(rule(facts({ conservation: [RUINOUS], ended: true, endedYear: 1539, use: [PERMANENTLY_CLOSED] }))).toBeNull();
+      expect(rule(facts({ use: [RUINS], ended: true, endedYear: 1539 }))).toBeNull();
+    }
+  });
+
+  it('still ends a ruin that something destroyed: a destroyed class that is no ruin, a destruction event', () => {
+    expect(buildingEnd(facts({ conservation: [RUINOUS], destroyedClass: true }))).toEqual({ ending: 'destroyed', asked: false });
+    expect(siteEnd(facts({ ruinClass: true, destroyedClass: true }))).toEqual({ ending: 'destroyed', asked: false });
+    expect(structureEnd(facts({ ruinClass: true, events: [DESTRUCTION] }))).toEqual({ ending: 'destroyed', asked: false });
+    // The Dura-Europos synagogue: a synagogue ruin, demolished or destroyed, ended in 256.
+    for (const rule of [structureEnd, buildingEnd]) {
+      expect(rule(facts({ ruinClass: true, ended: true, endedYear: 256, conservation: [DEMOLISHED] }))).toEqual({ ending: null, asked: false });
+    }
+    expect(workEnd(facts({ conservation: [RUINOUS], destroyedClass: true }))).toEqual({ ending: 'destroyed', asked: false });
   });
 
   it('keeps standing a place rebuilt or a ruin worth seeing: the Frauenkirche, the Parthenon', () => {

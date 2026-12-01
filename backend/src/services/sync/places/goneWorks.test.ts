@@ -64,7 +64,7 @@ beforeEach(() => {
 async function verdicts(qids: string[]): Promise<Record<string, string | null>> {
   const facts = await subsetStandingFacts(qids);
   const read = (qid: string) => {
-    const reading = workEnd({ ...facts.get(qid)!, destroyedClass: false, lostClass: false });
+    const reading = workEnd({ ...facts.get(qid)!, destroyedClass: false, ruinClass: false, lostClass: false });
     return reading ? reading.ending ?? 'ended' : null;
   };
   return Object.fromEntries(qids.map((qid) => [qid, facts.has(qid) ? read(qid) : 'unread']));

@@ -14,7 +14,7 @@ import { whyLine } from '../whyLine.js';
 import { describe, it, expect } from 'vitest';
 import { worshipVerdict, typeOf, type WorshipFacts } from './worshipTest.js';
 import {
-  buildWorshipTrees, RUIN_CLASSES, TYPE_OVERRIDES, TYPE_ROOTS,
+  buildWorshipTrees, TYPE_OVERRIDES, TYPE_ROOTS,
   WORSHIP_KILL_CLASSES, WORSHIP_PART_CLASSES, WORSHIP_TREASURE_CLASSES,
 } from './classes.js';
 
@@ -200,8 +200,9 @@ describe('worshipVerdict — what it admits', () => {
   it('admits Fountains Abbey, a ruin Wikidata also calls a destroyed building', () => {
     // Q540237: `monastery, abbey, monastery ruins, destroyed building or
     // structure, building complex`. A World Heritage Site with a ticket office
-    // and a car park, refused by the first dry run as demolished. The ruin
-    // class lifts that one kill and nothing else.
+    // and a car park, refused by the first dry run as demolished. Admission
+    // reads no destroyed class; whether it still stands is the end rule's
+    // (`buildingEnd`), which reads the ruin class as a ruin.
     expect(worshipVerdict(facts([MONASTERY, ABBEY, MONASTERY_RUINS, DESTROYED, 'Q1497364']), trees))
       .toEqual({ pass: true, type: 'monastery' });
     // Q334303, St Augustine's Abbey in Canterbury, also World Heritage:
@@ -566,16 +567,6 @@ describe('typeOf', () => {
 });
 
 describe('the class lists', () => {
-  it('lifts the destroyed-building kill on exactly two ruin classes', () => {
-    // The two Wikidata itself uses for a building whose walls you walk between.
-    // Widening this is a product decision about what the kind admits, so it
-    // should mean editing a test.
-    expect(RUIN_CLASSES).toEqual({
-      Q96352513: 'religious building ruin',
-      Q1701174: 'monastery ruins',
-    });
-  });
-
   it('overrules the class graph for exactly one class', () => {
     // The guidebooks beat the ontology only here. Anything added is a claim
     // that a whole vocabulary got a word wrong, which should mean a test.

@@ -111,6 +111,29 @@ export const REBUILT_EVENTS: Readonly<Record<string, string>> = {
   Q16571590: 'reopening',
 };
 
+/**
+ * The failures an event item can be an instance of, read as a destruction
+ * where the item names the event itself rather than a word for it: the St.
+ * Francis Dam states the *St. Francis Dam disaster*, a *dam failure*, on
+ * 12 March 1928. Only its date is read (`eventWordOf`): an undated event of the
+ * place says nothing to the gone rules, which read the words alone.
+ */
+export const FAILURE_EVENTS: Readonly<Record<string, string>> = {
+  Q1033074: 'dam failure',
+  Q11620651: 'bridge failure',
+};
+
+/**
+ * The word a dated event is read as: the event itself where it is one of the
+ * words (`DESTROYED_EVENTS`, `REBUILT_EVENTS`), the destruction or failure its
+ * item is an instance of (`classes`, the event item's own `P31`) where it names
+ * one event, or null for any other event.
+ */
+export function eventWordOf(event: string, classes: readonly string[]): string | null {
+  if (DESTROYED_EVENTS[event] ?? REBUILT_EVENTS[event]) return event;
+  return classes.find((cls) => DESTROYED_EVENTS[cls] ?? FAILURE_EVENTS[cls]) ?? null;
+}
+
 /** The qualifiers an event's date is read from: its point in time, then its end time. */
 export const EVENT_DATE_QUALIFIERS = ['P585', 'P582'] as const;
 export type EventDateQualifier = (typeof EVENT_DATE_QUALIFIERS)[number];
@@ -119,12 +142,14 @@ export type EventDateQualifier = (typeof EVENT_DATE_QUALIFIERS)[number];
 export const APPLIES_TO_PART = 'P518';
 
 /**
- * One date of a best-rank significant event (`P793`) among `DESTROYED_EVENTS`
- * and `REBUILT_EVENTS`, as the item states it. An event that names a part
+ * One date of a best-rank significant event (`P793`) read as one of
+ * `DESTROYED_EVENTS` and `REBUILT_EVENTS`, or as a failure (`FAILURE_EVENTS`,
+ * `eventWordOf`), as the item states it. An event that names a part
  * (`P518`) is none: Hirano Shrine's *destruction* of 4 September 2018 is its
  * worship hall's, and the shrine was there to visit.
  */
 export interface DatedEvent {
+  /** The word the event is read as (`eventWordOf`): the St. Francis Dam disaster is a *dam failure*. */
   event: string;
   qualifier: EventDateQualifier;
   time: StatedTime;
@@ -168,22 +193,54 @@ function isJulian(value: CompactValue): boolean {
   return typeof model === 'string' && model.endsWith(`/${JULIAN_CALENDAR}`);
 }
 
+/**
+ * The end properties whose unknown value is dated by its point in time (`P585`):
+ * Donetsk International Airport's end of existence is *unknown value*, in 2014.
+ */
+export const END_DATED_BY_QUALIFIER = ['P576', 'P3999'] as const;
+
+/** A compact value that is Wikidata's *unknown value*. */
+const isSomeValue = (value: CompactValue): boolean =>
+  typeof value === 'object' && value !== null && !Array.isArray(value) && (value as { somevalue?: unknown }).somevalue === true;
+
+/**
+ * The time a statement gives, from its value or, for an end whose value is
+ * unknown, from its point in time (`END_DATED_BY_QUALIFIER`).
+ */
+function statementTimeOf(property: LifetimeProperty, statement: CompactStatement): CompactValue | null {
+  if (timeOf(statement.value)) return statement.value;
+  if (!(END_DATED_BY_QUALIFIER as readonly string[]).includes(property) || !isSomeValue(statement.value)) return null;
+  return (statement.qualifiers?.P585 ?? []).find((value) => timeOf(value) !== null) ?? null;
+}
+
 /** Every best-rank statement of the lifetime properties that gives a time. */
 function datedStatementsOf(claims: Record<string, CompactStatement[]>): DatedStatement[] {
   return LIFETIME_PROPERTIES.flatMap((property) => bestStatements(claims[property]).flatMap((statement) => {
-    const time = timeOf(statement.value);
-    if (!time) return [];
+    const value = statementTimeOf(property, statement);
+    const time = value && timeOf(value);
+    if (!value || !time) return [];
     const circa = (statement.qualifiers?.P1480 ?? []).includes(CIRCA);
-    return [{ property, time, julian: isJulian(statement.value), circa, statement: statement.id }];
+    return [{ property, time, julian: isJulian(value), circa, statement: statement.id }];
   }));
 }
 
-/** Every date of the best-rank events that say the place was destroyed or stands again, whole-place events only. */
-function datedEventsOf(claims: Record<string, CompactStatement[]>): DatedEvent[] {
-  return bestStatements(claims.P793).flatMap((statement) => {
-    const event = itemOf(statement.value);
-    if (!event || !(DESTROYED_EVENTS[event] ?? REBUILT_EVENTS[event])) return [];
-    if ((statement.qualifiers?.[APPLIES_TO_PART] ?? []).some((value) => !isNoValue(value))) return [];
+/** The events of an item's best-rank significant event statements that give a date and name no part. */
+function datedEventStatements(claims: Record<string, CompactStatement[]>): CompactStatement[] {
+  return bestStatements(claims.P793).filter((statement) => itemOf(statement.value) !== null
+    && !(statement.qualifiers?.[APPLIES_TO_PART] ?? []).some((value) => !isNoValue(value))
+    && EVENT_DATE_QUALIFIERS.some((qualifier) => (statement.qualifiers?.[qualifier] ?? []).length > 0));
+}
+
+/**
+ * Every date of the best-rank events that say the place was destroyed or
+ * stands again, whole-place events only, each read as its word
+ * (`eventWordOf`, with each event item's classes in `eventClasses`).
+ */
+function datedEventsOf(claims: Record<string, CompactStatement[]>, eventClasses: ReadonlyMap<string, readonly string[]>): DatedEvent[] {
+  return datedEventStatements(claims).flatMap((statement) => {
+    const item = itemOf(statement.value) as string;
+    const event = eventWordOf(item, eventClasses.get(item) ?? []);
+    if (!event) return [];
     const circa = (statement.qualifiers?.P1480 ?? []).includes(CIRCA);
     return EVENT_DATE_QUALIFIERS.flatMap((qualifier) => (statement.qualifiers?.[qualifier] ?? []).flatMap((value) => {
       const time = timeOf(value);
@@ -192,8 +249,11 @@ function datedEventsOf(claims: Record<string, CompactStatement[]>): DatedEvent[]
   });
 }
 
-/** What one item's statements say of whether it still stands. */
-export function standingFactsOf(claims: Record<string, CompactStatement[]>): StandingFacts {
+/** What one item's statements say of whether it still stands, given the classes of the events it names. */
+export function standingFactsOf(
+  claims: Record<string, CompactStatement[]>,
+  eventClasses: ReadonlyMap<string, readonly string[]> = new Map(),
+): StandingFacts {
   const ends = bestStatements(claims.P576).filter((statement) => !isNoValue(statement.value));
   const designations = standingStatements(claims.P1435).filter((statement) => !isNoValue(statement.value));
   return {
@@ -213,13 +273,22 @@ export function standingFactsOf(claims: Record<string, CompactStatement[]>): Sta
     placedSince: standingStatements(claims.P625).flatMap((statement) => timesOf(statement.qualifiers?.P580 ?? [])),
     events: itemsOf(bestStatements(claims.P793)),
     dated: datedStatementsOf(claims),
-    datedEvents: datedEventsOf(claims),
+    datedEvents: datedEventsOf(claims, eventClasses),
   };
 }
 
-/** The standing facts of each kept item; an item the subset does not keep has none. */
+/**
+ * The standing facts of each kept item; an item the subset does not keep has
+ * none. The dated events that are no word themselves are looked up for the
+ * classes they are instances of (`eventWordOf`).
+ */
 export async function subsetStandingFacts(ids: string[]): Promise<Map<string, StandingFacts>> {
+  const entities = await entitiesOf(ids);
+  const named = [...new Set([...entities.values()].flatMap(({ entity }) => datedEventStatements(entity.claims)
+    .map((statement) => itemOf(statement.value) as string)
+    .filter((event) => !(DESTROYED_EVENTS[event] ?? REBUILT_EVENTS[event]))))];
+  const eventClasses = new Map([...await entitiesOf(named)].map(([id, { entity }]) => [id, itemsOf(bestStatements(entity.claims.P31))]));
   const out = new Map<string, StandingFacts>();
-  for (const [id, { entity }] of await entitiesOf(ids)) out.set(id, standingFactsOf(entity.claims));
+  for (const [id, { entity }] of entities) out.set(id, standingFactsOf(entity.claims, eventClasses));
   return out;
 }

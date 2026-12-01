@@ -129,9 +129,8 @@ export const BROAD_WORSHIP_ROOTS: { qid: string; label: string }[] = [
  *   (Q163687), which is under `church building` — so the Basilica of Maxentius
  *   (33 sitelinks) and the Basilica Ulpia (23) were admitted and typed
  *   *church*. Both are Roman public halls in the Forum; a basilica became a
- *   church only when Constantine borrowed the floor plan. The two rows the run
- *   already refused as destroyed buildings, the Basilica Aemilia and the
- *   Basilica Julia, carry the same class and now name both reasons.
+ *   church only when Constantine borrowed the floor plan. The Basilica Aemilia
+ *   and the Basilica Julia carry the same class and are refused by it too.
  * - **the office of the Prime Minister of Malta**. `auberge` (Q21584825) is the
  *   headquarters of a langue of the Knights Hospitaller, filed under
  *   `monastery`, and it admitted the Auberge de Castille (25) — the one row in
@@ -164,43 +163,6 @@ export const WORSHIP_KILL_CLASSES: Record<string, string> = {
   Q2887138: 'civil basilica',
   Q21584825: 'auberge',
   Q97621821: 'arula (altar)',
-};
-
-/**
- * A building that fell down and is still somewhere to go: the classes that
- * keep a place of worship standing where its item also files it as destroyed
- * (`buildingEnd` in `places/gone.ts`, #2649). A destroyed class refuses no
- * place: it ends the place's standing, unless one of these says it is a ruin.
- *
- * Wikidata uses `destroyed building or structure` for two different facts: a
- * building that no longer exists — Solomon's Temple, the Church of the Holy
- * Apostles, both demolished Alexander Nevsky cathedrals — and a building whose
- * roof is gone while the walls a traveller walks between are not. The first dry
- * run refused **Fountains Abbey** (Q540237) and **St Augustine's Abbey**
- * (Q334303) on it, and both are World Heritage Sites with a ticket office.
- *
- * These two classes are the difference, and Wikidata says it plainly: a row
- * carrying one of them is a *ruin*, which is a thing you stand in front of.
- * The Parthenon has been admitted from the first day on exactly this reasoning
- * — `ancient Greek temple, archaeological site, religious building ruin` — and
- * it only ever passed because nothing had typed it destroyed as well.
- *
- * The lift is narrow on purpose: it applies to `destroyed building or
- * structure` and to nothing in `WORSHIP_KILL_CLASSES`. A ruin on a hill is
- * still refused as a hill, because the hill is the row and the chapel on it is
- * not. Measured on log 100: of the 25 rows then refused as destroyed buildings,
- * three carry a ruin class — Fountains Abbey and St Augustine's on `monastery
- * ruins`, the Older Parthenon on `religious building ruin` — and the other 22,
- * the Second Temple and the Basilica Aemilia among them, carry neither and
- * read as gone.
- *
- * Labels verified with `wbgetentities` on 2026-09-08; `monastery ruins` is a
- * subclass of `religious building ruin`, and the run's rows carried no third
- * ruin class of any kind.
- */
-export const RUIN_CLASSES: Record<string, string> = {
-  Q96352513: 'religious building ruin',
-  Q1701174: 'monastery ruins',
 };
 
 /**
