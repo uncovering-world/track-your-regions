@@ -1,6 +1,6 @@
 /**
  * What a work's claims read as on a row: "title corrected", "makers confirmed",
- * "year corrected", "picture corrected", or several of them.
+ * "date corrected", "picture corrected", or several of them.
  *
  * The sibling of `placeClaims` one level over (#731). A correction claims the
  * column it changed (`treasures.curated_fields`), and the source stops
@@ -25,7 +25,7 @@
 const CLAIM_WORDS: ReadonlyArray<[key: string, words: string]> = [
   ['name', 'title'],
   ['artists', 'makers'],
-  ['year', 'year'],
+  ['made', 'date'],
   ['image_url', 'picture'],
 ];
 

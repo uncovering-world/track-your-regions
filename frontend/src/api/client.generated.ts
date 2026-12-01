@@ -3705,6 +3705,35 @@ export interface WorkVenue {
 }
 
 /**
+ * A decade, century or millennium stated by one of its years.
+ */
+export type MadeDateSpan = typeof MadeDateSpan[keyof typeof MadeDateSpan] | null;
+
+
+export const MadeDateSpan = {
+  decade: 'decade',
+  century: 'century',
+  millennium: 'millennium',
+} as const;
+
+/**
+ * When the work was made, as precisely as its source states it (#2651).
+ */
+export interface MadeDate {
+  /**
+     * A year before the common era is negative.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+  /** A decade, century or millennium stated by one of its years. */
+  span: MadeDateSpan;
+  circa: boolean;
+}
+
+/**
  * A place another card names, with the regions a link to it is built from (ADR-0042).
  */
 export interface LinkedPlace {
@@ -3753,7 +3782,7 @@ export interface ExperienceTreasure {
   venue_count: number;
   /** Those museums, named, for a caller who may correct the work. Null for a reader. */
   venues: WorkVenue[] | null;
-  year: number | null;
+  made: MadeDate | null;
   /** @nullable */
   image_url: string | null;
   image_credit: ImageCredit | null;
@@ -3824,7 +3853,7 @@ export interface SiteFind {
   external_id: string;
   name: string;
   treasure_type: string;
-  year: number | null;
+  made: MadeDate | null;
   /** @nullable */
   image_url: string | null;
   image_credit: ImageCredit | null;
@@ -5018,7 +5047,7 @@ export interface HeldPart {
   venueCount?: number | null;
   /** Those museums, named. */
   venues?: WorkVenue[] | null;
-  year?: number | null;
+  made?: MadeDate | null;
   /** @nullable */
   imageUrl?: string | null;
   imageCredit?: ImageCredit | null;
@@ -5048,7 +5077,7 @@ export interface CountedWork {
   /** @nullable */
   imageUrl: string | null;
   imageCredit?: ImageCredit | null;
-  year: number | null;
+  made: MadeDate | null;
   /** The source's own id for the work: a Wikidata QID for everything stored today. */
   externalId: string;
 }
@@ -5118,7 +5147,7 @@ export interface PendingWork {
   name: string | null;
   artists: string[];
   artistsCurated: boolean;
-  year: number | null;
+  made: MadeDate | null;
   /** @nullable */
   imageUrl: string | null;
   iconic: boolean;
@@ -5133,7 +5162,7 @@ export interface PendingWork {
   venues?: WorkVenue[] | null;
   /** Where readers already see the work, other than here, so the row names the place and links it (#2207); null for a work new to the catalogue. */
   shownAt?: ShownAt | null;
-  /** Set where only English Wikipedia's collection shelf places the work here, Wikidata naming no holder (ADR-0166). */
+  /** Set where only English Wikipedia's collection shelf places the work here, Wikidata naming no holder (ADR-0166): read off this museum's placement of the work. */
   placedBy?: 'wikipedia' | null;
   /** How many Wikipedia language editions write about the work (ADR-0082). */
   sitelinks?: number | null;
@@ -5266,7 +5295,7 @@ export interface RefusedWork {
   name: string | null;
   artists: string[];
   artistsCurated: boolean;
-  year: number | null;
+  made: MadeDate | null;
   externalId?: string;
   curatedFields?: string[] | null;
   refusedAt: string | null;
@@ -7433,11 +7462,21 @@ export interface PointItemTakenBack {
   cleared: PointItemTakenBackClearedItem[];
 }
 
+export type EditWorkBodyMade = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  month: number | null;
+  day: number | null;
+} | null;
+
 export interface EditWorkBody {
   name?: string;
   /** @maxItems 20 */
   artists?: string[];
-  year?: number | null;
+  made?: EditWorkBodyMade;
   imageUrl?: string;
 }
 
@@ -7447,7 +7486,7 @@ export type WorkEditResultClaimedItem = typeof WorkEditResultClaimedItem[keyof t
 export const WorkEditResultClaimedItem = {
   name: 'name',
   artists: 'artists',
-  year: 'year',
+  made: 'made',
   image_url: 'image_url',
 } as const;
 
@@ -7500,7 +7539,7 @@ export interface FindSiteLink {
   treasure_id: number;
   name: string;
   treasure_type: string;
-  year: number | null;
+  made: MadeDate | null;
   /** Proposed by a run and not answered yet, or confirmed by a curator; a refused pair is not listed. */
   state: FindSiteLinkState;
   /** Proposed from the find's own coordinate, or made by a curator. */
@@ -7541,7 +7580,7 @@ export interface FindSiteCandidate {
   treasure_id: number;
   name: string;
   treasure_type: string;
-  year: number | null;
+  made: MadeDate | null;
   /** The museums a reader may be sent to that show the find. */
   shown_at: LinkedPlace[];
 }

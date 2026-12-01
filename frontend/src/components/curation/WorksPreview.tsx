@@ -15,7 +15,7 @@ import { Box, Link, Stack, Tooltip, Typography } from '@mui/material';
 import { wikidataItemUrl, wikipediaArticleUrl } from '../../utils/wikidataLinks';
 import { DenseThumbnail } from '../shared/DenseThumbnail';
 import { creatorsBrief } from '../../utils/creatorList';
-import { yearLabel } from '../../utils/yearLabel';
+import { madeWords } from '../shared/periodWords';
 import type { CountedWork } from '../../api/reviewQueue';
 
 // A counted work is the queue's own `CountedWork`, which the review queue's
@@ -25,9 +25,9 @@ export type { CountedWork };
 /**
  * "statue · Polykleitos · 450 BC" — what it is, who made it, when.
  *
- * Antiquities are what these lists are mostly made of, so the era is written out on both
- * sides of zero — `yearLabel`'s rule, the one spelling every surface that shows a
- * work's year uses (#731).
+ * When it was made reads as precisely as its source states it, "about 450 BC" or
+ * "5th century BC" — `madeWords`, the one spelling every surface that shows a work's
+ * date uses (#731, #2651).
  */
 function subtitle(work: CountedWork): string {
   const parts: string[] = [];
@@ -36,7 +36,7 @@ function subtitle(work: CountedWork): string {
   // names would push the type and the era off the end of it.
   const makers = creatorsBrief(work.artists, work.artistsCurated);
   if (makers) parts.push(makers);
-  const when = yearLabel(work.year);
+  const when = madeWords(work.made);
   if (when) parts.push(when);
   return parts.join(' · ');
 }

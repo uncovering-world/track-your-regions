@@ -99,7 +99,7 @@ const FIELD_LABEL: Record<string, string> = {
   'heritage.listing': 'on the List',
   'metadata.wikipediaUrl': 'Wikipedia link',
   'metadata.imageCredit': 'picture credit',
-  'metadata.foundAt': 'find spot',
+  found_at: 'find spot',
   imageUrl: 'picture',
   location: 'coordinates',
   countryNames: 'countries',

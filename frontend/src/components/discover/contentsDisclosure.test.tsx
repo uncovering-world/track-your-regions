@@ -41,7 +41,7 @@ function works(n: number): ExperienceTreasure[] {
     treasure_type: 'painting',
     artists: [],
     artists_curated: false,
-    year: null,
+    made: null,
     image_url: null,
     sitelinks_count: 0,
     is_iconic: false,

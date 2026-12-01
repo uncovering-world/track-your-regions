@@ -7,7 +7,7 @@ import { toThumbnailUrl } from '../../utils/imageUrl';
 import { ImageCreditLine, needsCredit } from '../shared/ImageCreditLine';
 import { FindOriginLine } from '../shared/FindOriginLine';
 import { creatorsBrief } from '../../utils/creatorList';
-import { yearLabel } from '../../utils/yearLabel';
+import { madeWords } from '../shared/periodWords';
 import type { WorkKind } from '../../utils/worksByKind';
 import { WorkKindDots } from '../shared/WorkKindChips';
 
@@ -64,7 +64,7 @@ export function ContentTile({ content, placeKinds, isViewed, isAuthenticated, on
     // Through the shared rule, like every other surface that prints a work's
     // year: the raw column hovered the Borghese Gladiator as "(-100)" beside a
     // dialog that reads "100 BC" (#731).
-    yearLabel(content.year) ? ` (${yearLabel(content.year)})` : '',
+    madeWords(content.made) ? ` (${madeWords(content.made)})` : '',
   ].join('');
   // The credit is the badge on the picture (ADR-0182), so the name strip leaves it room.
   const badged = !!thumbUrl && needsCredit(content.image_credit);

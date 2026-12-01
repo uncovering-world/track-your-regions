@@ -31,7 +31,7 @@ afterAll(() => {
 function work(id: number, name: string, artists: string[] = []): ExperienceTreasure {
   return {
     id, external_id: `Q${id}`, name, treasure_type: 'painting', artists, artists_curated: false,
-    year: null, image_url: null, sitelinks_count: 0, is_iconic: false, curated_fields: [], venue_count: 1, venues: null,
+    made: null, image_url: null, sitelinks_count: 0, is_iconic: false, curated_fields: [], venue_count: 1, venues: null,
     image_credit: null, found_at: null, found_at_site: null, from_site: null, wikipedia_url: null, wikipedia_read: false, kind_ids: [2],
   };
 }

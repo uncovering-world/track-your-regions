@@ -29,7 +29,7 @@ import { plural } from '../../utils/plural';
 import { claimLabel } from '../../utils/placeClaims';
 import { claimLabel as workClaimLabel } from '../../utils/workClaims';
 import { creatorsBrief } from '../../utils/creatorList';
-import { yearLabel } from '../../utils/yearLabel';
+import { madeWords } from '../shared/periodWords';
 import { wikidataItemUrl, wikipediaArticleUrl } from '../../utils/wikidataLinks';
 import { worldViewList } from '../../utils/worldViewList';
 import { PointPreviewDialog } from '../shared/PointPreviewDialog';
@@ -303,7 +303,7 @@ function RefusedWorkRow({ item, work, onDone }: {
 
   const about = [
     creatorsBrief(work.artists, work.artistsCurated),
-    yearLabel(work.year),
+    madeWords(work.made),
     workClaimLabel(work.curatedFields),
   ].filter(Boolean).join(', ');
 

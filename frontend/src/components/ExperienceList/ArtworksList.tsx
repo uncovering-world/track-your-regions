@@ -9,7 +9,7 @@ import type { ArtworkPreview } from '../../hooks/useExperienceContext';
 import { WorkThumbnail } from '../shared/WorkThumbnail';
 import { FindOriginLine } from '../shared/FindOriginLine';
 import { creatorsBrief } from '../../utils/creatorList';
-import { yearLabel } from '../../utils/yearLabel';
+import { madeWords } from '../shared/periodWords';
 import { safeHref } from '../../utils/safeHref';
 import { wikipediaArticleUrl } from '../../utils/wikidataLinks';
 import { claimLabel } from '../../utils/workClaims';
@@ -122,10 +122,9 @@ function ArtworkRow({ content, placeKinds, isViewed, isAuthenticated, onToggleVi
         <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 0.5, minWidth: 0 }}>
           <Typography variant="caption" color="text.secondary" noWrap sx={{ minWidth: 0 }}>
             {[creatorsBrief(content.artists, content.artists_curated),
-              // Not the stored integer: the Borghese Gladiator was carved around
-              // 100 BC, and the stored -100 is not what the works preview beside
-              // this row spells (`yearLabel`).
-              yearLabel(content.year), content.treasure_type]
+              // When it was made as precisely as its source states it: the
+              // Borghese Gladiator "about 100 BC", the Mona Lisa "1503" (`madeWords`).
+              madeWords(content.made), content.treasure_type]
               .filter(Boolean).join(' · ')}
           </Typography>
           {/* The work's article, in words and kept whole at the end of the line

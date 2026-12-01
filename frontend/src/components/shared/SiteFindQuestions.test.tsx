@@ -33,7 +33,7 @@ function link(over: Partial<FindSiteLink> = {}): FindSiteLink {
     treasure_id: 501,
     name: 'Dendera zodiac',
     treasure_type: 'relief',
-    year: -50,
+    made: { year: -50, month: null, day: null, span: null, circa: false },
     state: 'proposed',
     origin: 'coordinate',
     distance_m: 0,
@@ -107,7 +107,7 @@ describe('SiteFindQuestions', () => {
     vi.mocked(fetchFindSiteLinks).mockResolvedValue({ experienceId: DENDERA, links: [] });
     vi.mocked(searchFindSiteCandidates).mockResolvedValue({
       experienceId: DENDERA,
-      candidates: [{ treasure_id: 777, name: 'Dendera Light relief', treasure_type: 'relief', year: null,
+      candidates: [{ treasure_id: 777, name: 'Dendera Light relief', treasure_type: 'relief', made: null,
         shown_at: [LOUVRE] }],
     });
     renderQuestions();

@@ -3,7 +3,7 @@ import { Box, ButtonBase, Typography } from '@mui/material';
 import type { SiteFind } from '../../api/experiences';
 import type { ArtworkPreview } from '../../hooks/useExperienceContext';
 import { toThumbnailUrl } from '../../utils/imageUrl';
-import { yearLabel } from '../../utils/yearLabel';
+import { madeWords } from './periodWords';
 import { PlaceLink } from './PlaceLink';
 import { WorkThumbnail } from './WorkThumbnail';
 
@@ -21,7 +21,7 @@ const FINDS_INITIAL_LIMIT = 10;
  * A traveller at Mycenae reads "Mask of Agamemnon — shown at the National
  * Archaeological Museum of Athens", with the museum a way there where the
  * reader's world view places it (`PlaceLink`). Both halves were in the
- * catalogue — a find's `foundAt` from the museum door, the site row from the
+ * catalogue — a find's find spot from the museum door, the site row from the
  * site door — and nothing joined them until this list.
  *
  * One list, *From this site*, whichever way a find reached it: its own place
@@ -136,7 +136,7 @@ function FindRow({ find, onPreview }: {
         {/* The date through the shared rule, as every surface prints a work's
             year: the Mask of Agamemnon is "1600 BC", never "-1600". */}
         <Typography variant="caption" color="text.secondary" noWrap>
-          {[find.treasure_type, yearLabel(find.year)].filter(Boolean).join(' · ')}
+          {[find.treasure_type, madeWords(find.made)].filter(Boolean).join(' · ')}
         </Typography>
         {/* Where a traveller sees it. One museum on nearly every find; the
             Parthenon Frieze is in London and in Athens, and both are named. */}

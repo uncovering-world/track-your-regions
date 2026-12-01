@@ -17,7 +17,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 vi.mock('../../api/curation', () => ({
@@ -26,6 +26,8 @@ vi.mock('../../api/curation', () => ({
 
 import { WorkCorrection, correctionOutcome, refusals, type WorkToCorrect } from './WorkCorrection';
 import { editWork } from '../../api/curation';
+import { chosenDay, NOTHING_TYPED } from './DayChoice';
+import { EARLIEST_MADE_YEAR } from '@tyr/shared/lifetime';
 
 const mockedEdit = editWork as unknown as ReturnType<typeof vi.fn>;
 
@@ -37,7 +39,7 @@ const VISITATION: WorkToCorrect = {
   name: 'Visitation',
   artists: ['Gianfrancesco Penni', 'Giulio Romano', 'Raphael'],
   artistsCurated: false,
-  year: 1517,
+  made: { year: 1517, month: null, day: null, span: null, circa: false },
   imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/Visitation.jpg',
   // Commons names the painter as the author of a photograph of a painting.
   imageCredit: {
@@ -71,6 +73,18 @@ function show(work: WorkToCorrect, onDone = vi.fn()) {
 }
 
 const save = () => screen.getByRole('button', { name: 'Save' });
+
+/** Open the made date's ▾ list and pick the option whose words match. */
+function pickMade(words: RegExp) {
+  fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Made' }));
+  fireEvent.click(within(screen.getByRole('listbox')).getByText(words));
+}
+
+/** Pick another date and type its year. */
+function typeMadeYear(year: string) {
+  pickMade(/Another date/);
+  fireEvent.change(screen.getByRole('textbox', { name: 'Year' }), { target: { value: year } });
+}
 
 describe('WorkCorrection', () => {
   beforeEach(() => {
@@ -144,16 +158,15 @@ describe('WorkCorrection', () => {
     expect(mockedEdit).toHaveBeenCalledWith(6185, 3676, { artists: [] });
   });
 
-  it('still corrects a work whose stored year or picture is out of bounds', async () => {
-    // Nothing constrains `treasures.year` and works have no picture repair, so
-    // either can be over the line without a curator doing anything — and the
-    // exit a blanket refusal leaves costs a claim on the field, which the source
-    // then stops writing for good.
-    show({ ...VISITATION, year: 20250 });
+  it('still corrects a work whose stored picture is out of bounds', async () => {
+    // Works have no picture repair, so a stored picture can be over the line
+    // without a curator doing anything — and the exit a blanket refusal leaves
+    // costs a claim on the field, which the source then stops writing for good.
+    show({ ...VISITATION, imageUrl: 'https://www.museodelprado.es/photo.jpg' });
     fireEvent.change(screen.getByLabelText('Title'), { target: { value: 'The Visitation' } });
 
     // The field still says the stored value is wrong…
-    expect(screen.getByText(/Older than anything a museum hangs/)).toBeTruthy();
+    expect(screen.getByText(/Not a picture this catalogue may show/)).toBeTruthy();
     // …and the title, which the endpoint takes, still saves.
     fireEvent.click(save());
     await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(6185, 2562, { name: 'The Visitation' }));
@@ -163,17 +176,45 @@ describe('WorkCorrection', () => {
     // What is typed is tidied before it is sent, so a stored value carrying
     // whitespace the rule would remove — at the edges, or a run inside, as
     // *St. John  on Patmos* did before migration 047 — would differ from itself,
-    // and saving the year would send the title and the picture too, claiming
+    // and saving the date would send the title and the picture too, claiming
     // both against the source without an edit.
     show({
       ...VISITATION,
       name: '  The  Visitation  ',
       imageUrl: ' http://commons.wikimedia.org/wiki/Special:FilePath/Visitation.jpg ',
     });
-    fireEvent.change(screen.getByLabelText('Year'), { target: { value: '1518' } });
+    typeMadeYear('1518');
     fireEvent.click(save());
 
-    await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(6185, 2562, { year: 1518 }));
+    await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(6185, 2562, {
+      made: { year: 1518, month: null, day: null },
+    }));
+  });
+
+  it('offers a work dated to its century in words, and sends no date while it stands', async () => {
+    // A work dated to its century reads "16th century" in the field, never the
+    // year that stands for it, and saving the title leaves the date alone.
+    show({ ...VISITATION, made: { year: 1550, month: null, day: null, span: 'century', circa: false } });
+    expect(screen.getByRole('combobox', { name: 'Made' })).toHaveTextContent('16th century');
+    fireEvent.change(screen.getByLabelText('Title'), { target: { value: 'The Visitation' } });
+    fireEvent.click(save());
+
+    await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(6185, 2562, { name: 'The Visitation' }));
+  });
+
+  it('clears a stored date when the curator says it is not known', async () => {
+    show(VISITATION);
+    expect(save()).toBeDisabled();
+    pickMade(/Not known/);
+    fireEvent.click(save());
+
+    await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(6185, 2562, { made: null }));
+  });
+
+  it('asks nothing of an undated work left undated', () => {
+    show({ ...VISITATION, made: null });
+    expect(screen.getByRole('combobox', { name: 'Made' })).toHaveTextContent('Not known');
+    expect(save()).toBeDisabled();
   });
 
   it('sends a title as a person would type it, and no title that differs only by whitespace', async () => {
@@ -201,9 +242,10 @@ describe('WorkCorrection', () => {
     expect(screen.getByAltText('Visitation')).toBeTruthy();
   });
 
-  it('refuses a year the curator typed out of bounds', () => {
+  it('refuses a date the curator typed that is still ahead', () => {
     show(VISITATION);
-    fireEvent.change(screen.getByLabelText('Year'), { target: { value: '18899' } });
+    // The ordinary slip is a digit too many.
+    typeMadeYear('18899');
 
     expect(save()).toBeDisabled();
   });
@@ -295,9 +337,9 @@ describe('WorkCorrection', () => {
   it('will not save a work whose title was cleared, and says why', () => {
     show(VISITATION);
     fireEvent.change(screen.getByLabelText('Title'), { target: { value: '  ' } });
-    fireEvent.change(screen.getByLabelText('Year'), { target: { value: '1518' } });
+    typeMadeYear('1518');
 
-    // The year alone would otherwise be a saveable change, and the emptied
+    // The date alone would otherwise be a saveable change, and the emptied
     // title would go out of the body without a word about it.
     expect(screen.getByText('A work has a name — this one cannot be left empty.')).toBeTruthy();
     expect(save()).toBeDisabled();
@@ -335,15 +377,14 @@ describe('what the form refuses before the server does', () => {
 
   it('refuses a title cleared to nothing', () => {
     // The endpoint's `min(1)` simply drops the field, so without this a curator
-    // who deleted the title and fixed the year would be told it saved.
-    expect(refusals('', '', 1517).nameCleared).toBe(true);
-    expect(refusals('Visitation', '', 1517).nameCleared).toBe(false);
+    // who deleted the title and fixed the date would be told it saved.
+    expect(refusals('', '').nameCleared).toBe(true);
+    expect(refusals('Visitation', '').nameCleared).toBe(false);
   });
 
   it('refuses a picture from a host the catalogue may not draw from', () => {
-    expect(refusals('x', 'https://www.museodelprado.es/photo.jpg', null).pictureRefused).toBe(true);
-    expect(refusals('x', 'https://commons.wikimedia.org/wiki/Special:FilePath/A.jpg', null)
-      .pictureRefused).toBe(false);
+    expect(refusals('x', 'https://www.museodelprado.es/photo.jpg').pictureRefused).toBe(true);
+    expect(refusals('x', 'https://commons.wikimedia.org/wiki/Special:FilePath/A.jpg').pictureRefused).toBe(false);
   });
 
   it('reads the legacy JSON shape the preview still decodes', () => {
@@ -351,16 +392,16 @@ describe('what the form refuses before the server does', () => {
     // `/images/`, so it was refused — and the refusal feeds Save, greying out a
     // dialog opened to fix the title beside a preview drawing that picture.
     const legacy = '{"url":"https://commons.wikimedia.org/wiki/Special:FilePath/A.jpg"}';
-    expect(refusals('x', legacy, null).pictureRefused).toBe(false);
+    expect(refusals('x', legacy).pictureRefused).toBe(false);
     // And a legacy value naming a host we may not draw from is still refused.
-    expect(refusals('x', '{"url":"https://example.com/a.jpg"}', null).pictureRefused).toBe(true);
+    expect(refusals('x', '{"url":"https://example.com/a.jpg"}').pictureRefused).toBe(true);
   });
 
   it('refuses a local path that is not one we serve pictures from', () => {
     // `toThumbnailUrl` passes any same-origin path, where the endpoint takes
     // only `/images/` — the one shape the drawing side maps onto our API.
-    expect(refusals('x', '/img/works/7.jpg', null).pictureRefused).toBe(true);
-    expect(refusals('x', '/images/works/7.jpg', null).pictureRefused).toBe(false);
+    expect(refusals('x', '/img/works/7.jpg').pictureRefused).toBe(true);
+    expect(refusals('x', '/images/works/7.jpg').pictureRefused).toBe(false);
   });
 
   it('refuses a list of makers longer than the endpoint stores', () => {
@@ -369,17 +410,19 @@ describe('what the form refuses before the server does', () => {
     // the body, so what it refuses is the request that sends the list — the
     // work's other fields go through, which the form test below pins.
     const twentyOne = Array.from({ length: 21 }, (_, i) => `Maker ${i}`);
-    expect(refusals('x', '', null, twentyOne).tooManyMakers).toBe(true);
-    expect(refusals('x', '', null, twentyOne.slice(0, 20)).tooManyMakers).toBe(false);
+    expect(refusals('x', '', twentyOne).tooManyMakers).toBe(true);
+    expect(refusals('x', '', twentyOne.slice(0, 20)).tooManyMakers).toBe(false);
   });
 
-  it('refuses a year outside what the column may hold', () => {
-    // The ordinary slip is a digit too many.
-    expect(refusals('x', '', 18899).yearRefused).toBe(true);
-    expect(refusals('x', '', -400000).yearRefused).toBe(true);
-    // And the floor still clears everything the catalogue holds.
-    expect(refusals('x', '', -38000).yearRefused).toBe(false);
-    expect(refusals('x', '', null).yearRefused).toBe(false);
+  it('reads a made date as far back as a work reaches, further than a place', () => {
+    // The Clacton Spear in the Natural History Museum is 400,000 BC, older
+    // than any place may begin; a work's floor is its own (`EARLIEST_MADE_YEAR`).
+    const spear = { ...NOTHING_TYPED, year: '400000', era: 'BC' as const };
+    expect(chosenDay('other', null, spear, EARLIEST_MADE_YEAR)).toEqual({ year: -400000, month: null, day: null });
+    expect(chosenDay('other', null, spear)).toBeUndefined();
+    // The Lion man of the Museum Ulm, 38000 BC, is within both.
+    expect(chosenDay('other', null, { ...spear, year: '38000' }, EARLIEST_MADE_YEAR))
+      .toEqual({ year: -38000, month: null, day: null });
   });
 });
 
@@ -429,6 +472,18 @@ describe('correctionOutcome', () => {
     expect(line).toContain('All 11 museums holding this work carry the correction');
   });
 
+  it('says the date a curator gave, in words', () => {
+    const line = correctionOutcome(
+      VISITATION,
+      { made: { year: 1518, month: null, day: null } },
+      { success: true, treasureId: 2562, claimed: ['made'] },
+    );
+    expect(line).toContain('dated 1518');
+    expect(line).toContain('when it was made');
+    expect(correctionOutcome(VISITATION, { made: null }, { success: true, treasureId: 2562, claimed: ['made'] }))
+      .toContain('left undated');
+  });
+
   it('counts places, not rows, in the outcome', () => {
     const venues = [
       { id: 6214, name: 'Capitoline Museums', kind: 'Art Museums', externalId: 'Q333906', onShow: true },
@@ -436,8 +491,8 @@ describe('correctionOutcome', () => {
     ];
     const line = correctionOutcome(
       { ...VISITATION, venueCount: 2, venues },
-      { year: -100 },
-      { success: true, treasureId: 3447, claimed: ['year'] },
+      { made: { year: -100, month: null, day: null } },
+      { success: true, treasureId: 3447, claimed: ['made'] },
     );
     expect(line).toContain('Every list Capitoline Museums is in carries the correction.');
     expect(line).not.toContain('2 museums');

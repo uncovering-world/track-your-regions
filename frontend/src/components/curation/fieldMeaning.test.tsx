@@ -91,10 +91,13 @@ describe('tag and language names', () => {
 });
 
 describe('values as readers see them', () => {
-  it('reads a negative year as BC, grouped when it is Palaeolithic', () => {
-    expect(said('year', 1967)).toBe('1967');
-    expect(said('year', -1000)).toBe('1,000 BC');
-    expect(said('year', -400000)).toBe('400,000 BC');
+  it('reads a work\'s made date as precisely as it is stated, BC and circa included (#2651)', () => {
+    const made = (year: number, span: 'century' | null = null, circa = false) => ({ year, month: null, day: null, span, circa });
+    expect(said('made', made(1503))).toBe('1503');
+    expect(said('made', made(1550, 'century'))).toBe('16th century');
+    expect(said('made', made(-100, null, true))).toBe('about 100 BC');
+    expect(said('made', made(-400000))).toBe('400,000 BC');
+    expect(said('made', null)).toBe('not known');
   });
 
   it('names a place\'s makers by role, as its card lists them (#2651)', () => {

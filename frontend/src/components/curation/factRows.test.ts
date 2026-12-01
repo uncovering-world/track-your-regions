@@ -161,7 +161,7 @@ describe('partGroups', () => {
     kind: 'treasures' as const,
     item: { name: 'The Wine Glass', ref: 'Q782639' },
     fields: [{ field: 'artists', old: ['Johannes Vermeer'], new: ['Jan Vermeer van Haarlem the Elder'], held: true }],
-    treasureId: 3102, artists: ['Jan Vermeer van Haarlem the Elder'], year: 1659,
+    treasureId: 3102, artists: ['Jan Vermeer van Haarlem the Elder'], made: { year: 1659, month: null, day: null, span: null, circa: false },
     imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/Wine.jpg', imageCredit: null, treasureType: 'painting',
   };
   const montsegur = {

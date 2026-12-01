@@ -105,11 +105,11 @@ function renderCard(item: ReviewQueueItem, onDone: (message?: string) => void = 
 
 const WINE_GLASS: Work = {
   id: 3102, name: 'The Wine Glass', artists: ['Johannes Vermeer'], artistsCurated: false,
-  year: 1659, imageUrl: null, iconic: false, externalId: 'Q782639', sitelinks: 41,
+  made: { year: 1659, month: null, day: null, span: null, circa: false }, imageUrl: null, iconic: false, externalId: 'Q782639', sitelinks: 41,
 };
 const HOLZSCHUHER: Work = {
   id: 3103, name: 'Portrait of Hieronymus Holzschuher', artists: ['Albrecht Dürer'],
-  artistsCurated: false, year: 1526, imageUrl: null, iconic: false, externalId: 'Q3399389',
+  artistsCurated: false, made: { year: 1526, month: null, day: null, span: null, circa: false }, imageUrl: null, iconic: false, externalId: 'Q3399389',
 };
 
 /** The table row a name stands in. */
@@ -167,7 +167,7 @@ describe('the works that arrived', () => {
     // unread under their Archaeology row.
     const capitoline: ReviewQueueItem = {
       ...contents({
-        id: 3447, name: 'Boy with Thorn', artists: [], artistsCurated: false, year: null,
+        id: 3447, name: 'Boy with Thorn', artists: [], artistsCurated: false, made: null,
         imageUrl: null, iconic: false, externalId: 'Q1187500',
         venues: [
           { id: 6214, name: 'Capitoline Museums', kind: 'Art Museums', externalId: 'Q333906', onShow: true },
@@ -200,7 +200,7 @@ describe('the works that arrived', () => {
   it('says when only English Wikipedia\'s shelf put a work here, Wikidata naming no holder (ADR-0166)', () => {
     renderCard(contents({ ...WINE_GLASS, placedBy: 'wikipedia' }));
 
-    expect(within(rowOf('The Wine Glass')).getByText(/placed by Wikipedia's shelf/)).toBeInTheDocument();
+    expect(within(rowOf('The Wine Glass')).getByText(/placed by Wikipedia's list/)).toBeInTheDocument();
     expect(within(rowOf('The Wine Glass')).getByText(/new to the catalogue/)).toBeInTheDocument();
   });
 });
@@ -379,7 +379,7 @@ describe('a card moving to the next object', () => {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     const first = contents(
       { id: 7101, name: 'Amor Victorious', artists: ['Caravaggio'], artistsCurated: false,
-        year: 1602, imageUrl: null, iconic: true, externalId: 'Q1052156' },
+        made: { year: 1602, month: null, day: null, span: null, circa: false }, imageUrl: null, iconic: true, externalId: 'Q1052156' },
     );
     const { rerender } = render(cardFor(first, () => {}, client));
     fireEvent.click(screen.getByRole('button', { name: 'Amor Victorious' }));
@@ -391,7 +391,7 @@ describe('a card moving to the next object', () => {
     const next = {
       ...contents(
         { id: 7202, name: 'The Three Graces', artists: ['Peter Paul Rubens'],
-          artistsCurated: false, year: 1635, imageUrl: null, iconic: true, externalId: 'Q1138017' },
+          artistsCurated: false, made: { year: 1635, month: null, day: null, span: null, circa: false }, imageUrl: null, iconic: true, externalId: 'Q1138017' },
       ),
       id: 6185,
       name: 'Museo del Prado',

@@ -28,9 +28,12 @@ export const NOTHING_TYPED: TypedDay = { year: '', month: '', day: '', era: 'AD'
 /**
  * The day the choice stands for: the source's, null where none is known, or
  * undefined while another day is not a day yet. A day exists and is not still
- * ahead (`isValidPlaceDate`): 31 February is not one.
+ * ahead (`isValidPlaceDate`): 31 February is not one. A work's date may
+ * reach further back than a place's (`earliestYear`, `EARLIEST_MADE_YEAR`).
  */
-export function chosenDay(pick: DayPick, offer: PickedDay | null, typed: TypedDay): PickedDay | null | undefined {
+export function chosenDay(
+  pick: DayPick, offer: PickedDay | null, typed: TypedDay, earliestYear?: number,
+): PickedDay | null | undefined {
   if (pick === 'source') return offer;
   if (pick === 'unknown') return null;
   const written = Number(typed.year);
@@ -40,7 +43,7 @@ export function chosenDay(pick: DayPick, offer: PickedDay | null, typed: TypedDa
   const day = month === null || typed.day.trim() === '' ? null : Number(typed.day);
   const date = { year, month, day, span: null, circa: false };
   const today = latestDayOnEarth(new Date());
-  if (!isValidPlaceDate(date, today.year) || periodOf(date).first > periodOf({ ...today, span: null, circa: false }).first) return undefined;
+  if (!isValidPlaceDate(date, today.year, earliestYear) || periodOf(date).first > periodOf({ ...today, span: null, circa: false }).first) return undefined;
   return { year, month, day };
 }
 
@@ -55,6 +58,11 @@ interface DayChoiceProps {
   label: string;
   /** The source's day, where it states one. */
   offer: PickedDay | null;
+  /**
+   * How the offer reads where it is not a day: a work's made date stated to its
+   * century reads "16th century", never the year that stands for it.
+   */
+  offerLabel?: string;
   /** The source's page, named under its day: "From Wikidata: Frick Madison". */
   source?: { href: string | null; name: string } | null;
   pick: DayPick;
@@ -66,7 +74,7 @@ interface DayChoiceProps {
 }
 
 /** The pop-up list, and the fields of another day once it is picked. */
-export function DayChoice({ label, offer, source, pick, onPick, typed, onType, withEra = false }: DayChoiceProps) {
+export function DayChoice({ label, offer, offerLabel, source, pick, onPick, typed, onType, withEra = false }: DayChoiceProps) {
   return (
     <Stack spacing={1}>
       <TextField
@@ -80,12 +88,14 @@ export function DayChoice({ label, offer, source, pick, onPick, typed, onType, w
           ? <Link href={source.href} target="_blank" rel="noopener noreferrer">From Wikidata: {source.name}</Link>
           : undefined}
       >
-        {offer && <MenuItem value="source">{dayWords(offer)}</MenuItem>}
+        {offer && <MenuItem value="source">{offerLabel ?? dayWords(offer)}</MenuItem>}
         <MenuItem value="other">Another date…</MenuItem>
         <MenuItem value="unknown">Not known</MenuItem>
       </TextField>
       {pick === 'other' && (
-        <Stack direction="row" spacing={1}>
+        // Wraps on a phone: year, era, month and day side by side are wider
+        // than a dialog at 400 px, and squeezed they read "A…" and "D…".
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
           <TextField
             size="small" label="Year" value={typed.year} sx={{ width: 100 }}
             inputProps={{ inputMode: 'numeric' }}

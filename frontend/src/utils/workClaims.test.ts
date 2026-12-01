@@ -10,7 +10,7 @@ describe('claimLabel for a work', () => {
 
   it('names the column a correction claimed, in the row\'s words', () => {
     expect(claimLabel(['name'])).toBe('title corrected');
-    expect(claimLabel(['year'])).toBe('year corrected');
+    expect(claimLabel(['made'])).toBe('date corrected');
     expect(claimLabel(['image_url'])).toBe('picture corrected');
   });
 
@@ -24,7 +24,7 @@ describe('claimLabel for a work', () => {
   it('joins several claims under one verb, in the row\'s own order', () => {
     // One act by one person: two verbs would read as two separate edits.
     expect(claimLabel(['artists', 'name'])).toBe('title and makers corrected');
-    expect(claimLabel(['year', 'image_url', 'name'])).toBe('title, year and picture corrected');
+    expect(claimLabel(['made', 'image_url', 'name'])).toBe('title, date and picture corrected');
   });
 
   it('leaves a claim it cannot describe to the claims screen', () => {

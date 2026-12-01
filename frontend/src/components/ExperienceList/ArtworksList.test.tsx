@@ -70,7 +70,7 @@ function work(overrides: Partial<ExperienceTreasure> = {}): ExperienceTreasure {
     treasure_type: 'stele',
     artists: [],
     artists_curated: false,
-    year: null,
+    made: null,
     image_url: 'http://commons.wikimedia.org/wiki/Special:FilePath/Mesha%20stele.jpg',
     image_credit: {
       author: 'Mbzt', license: 'CC BY-SA 4.0', licenseUrl: null, detailsUrl: null,
@@ -90,6 +90,24 @@ function renderList(contents = [work()]) {
   return render(<ArtworksList contents={contents} total={contents.length} experienceId={7} />);
 }
 
+describe('when a work was made', () => {
+  beforeEach(() => setArtworkPreview.mockReset());
+
+  it('says it in words, as precisely as its source states it (#2651)', () => {
+    // The Mona Lisa to its year, a bronze to its century, the Borghese Gladiator about 100 BC.
+    const made = (year: number, span: 'century' | null = null, circa = false) => ({ year, month: null, day: null, span, circa });
+    renderList([
+      work({ id: 1, name: 'Mona Lisa', treasure_type: 'painting', artists: ['Leonardo da Vinci'], made: made(1503) }),
+      work({ id: 2, name: 'Bronze head', treasure_type: 'sculpture', made: made(1550, 'century') }),
+      work({ id: 3, name: 'Borghese Gladiator', treasure_type: 'statue', made: made(-100, null, true) }),
+    ]);
+
+    expect(screen.getByText(/Leonardo da Vinci · 1503 · painting/)).toBeInTheDocument();
+    expect(screen.getByText(/16th century · sculpture/)).toBeInTheDocument();
+    expect(screen.getByText(/about 100 BC · statue/)).toBeInTheDocument();
+  });
+});
+
 describe('a work with more than one maker', () => {
   beforeEach(() => setArtworkPreview.mockReset());
 
@@ -99,7 +117,7 @@ describe('a work with more than one maker', () => {
     renderList([work({
       name: 'Morning in a Pine Forest',
       artists: ['Ivan Shishkin', 'Konstantin Savitsky'],
-      year: 1889,
+      made: { year: 1889, month: null, day: null, span: null, circa: false },
     })]);
 
     expect(screen.getByText(/Ivan Shishkin and Konstantin Savitsky/)).toBeInTheDocument();

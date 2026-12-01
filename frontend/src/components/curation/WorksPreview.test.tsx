@@ -13,9 +13,9 @@ import { WorksPreview, type CountedWork } from './WorksPreview';
 
 /** Onze-Lieve-Vrouwekathedraal's three, as the catalogue holds them. */
 const CATHEDRAL: CountedWork[] = [
-  { name: 'The Elevation of the Cross', type: 'painting', artists: ['Peter Paul Rubens'], artistsCurated: false, imageUrl: null, year: 1610, externalId: 'Q901' },
-  { name: 'The Descent from the Cross', type: 'painting', artists: ['Peter Paul Rubens'], artistsCurated: false, imageUrl: null, year: 1612, externalId: 'Q902' },
-  { name: 'The Assumption of the Virgin', type: 'painting', artists: ['Peter Paul Rubens'], artistsCurated: false, imageUrl: null, year: 1626, externalId: 'Q903' },
+  { name: 'The Elevation of the Cross', type: 'painting', artists: ['Peter Paul Rubens'], artistsCurated: false, imageUrl: null, made: { year: 1610, month: null, day: null, span: null, circa: false }, externalId: 'Q901' },
+  { name: 'The Descent from the Cross', type: 'painting', artists: ['Peter Paul Rubens'], artistsCurated: false, imageUrl: null, made: { year: 1612, month: null, day: null, span: null, circa: false }, externalId: 'Q902' },
+  { name: 'The Assumption of the Virgin', type: 'painting', artists: ['Peter Paul Rubens'], artistsCurated: false, imageUrl: null, made: { year: 1626, month: null, day: null, span: null, circa: false }, externalId: 'Q903' },
 ];
 
 function open(node: React.ReactElement) {
@@ -85,7 +85,7 @@ describe('WorksPreview', () => {
 
   it('names each work by what it is, who made it and when', async () => {
     await open(
-      <WorksPreview works={[{ name: 'Doryphoros', type: 'statue', artists: ['Polykleitos'], artistsCurated: false, imageUrl: null, year: -450, externalId: 'Q910' }]}>
+      <WorksPreview works={[{ name: 'Doryphoros', type: 'statue', artists: ['Polykleitos'], artistsCurated: false, imageUrl: null, made: { year: -450, month: null, day: null, span: null, circa: false }, externalId: 'Q910' }]}>
         {phrase}
       </WorksPreview>,
     );
@@ -93,21 +93,24 @@ describe('WorksPreview', () => {
     expect(screen.getByText('statue · Polykleitos · 450 BC')).toBeInTheDocument();
   });
 
-  it('writes the era on both sides of zero, since these lists are mostly antiquities', async () => {
-    // Naples holds the Antinous Farnese (AD 200) next to the Capuan Venus (200 BC). Bare
-    // "200" beside "200 BC" reads as a typo rather than as four centuries.
+  it('writes a date before the common era with BC, as every date of the catalogue reads (#2651)', async () => {
+    // Naples holds the Antinous Farnese, which Wikidata dates to the 2nd century, next
+    // to the Capuan Venus (about 200 BC): the made date reads as a place's dates do
+    // (`madeWords`), each era said. A year under 1000 alone would read "AD 200".
     await open(
       <WorksPreview works={[
-        { name: 'Antinous Farnese', type: 'statue', artists: [], artistsCurated: false, imageUrl: null, year: 200, externalId: 'Q904' },
-        { name: 'The Night Watch', type: 'painting', artists: [], artistsCurated: false, imageUrl: null, year: 1642, externalId: 'Q905' },
+        { name: 'Antinous Farnese', type: 'statue', artists: [], artistsCurated: false, imageUrl: null, made: { year: 200, month: null, day: null, span: 'century', circa: false }, externalId: 'Q904' },
+        { name: 'The Night Watch', type: 'painting', artists: [], artistsCurated: false, imageUrl: null, made: { year: 1642, month: null, day: null, span: null, circa: false }, externalId: 'Q905' },
+        { name: 'Capuan Venus', type: 'sculpture', artists: [], artistsCurated: false, imageUrl: null, made: { year: -200, month: null, day: null, span: null, circa: true }, externalId: 'Q906' },
       ]}
       >
         {phrase}
       </WorksPreview>,
     );
 
-    expect(screen.getByText('statue · AD 200')).toBeInTheDocument();
+    expect(screen.getByText('statue · 2nd century')).toBeInTheDocument();
     expect(screen.getByText('painting · 1642')).toBeInTheDocument();
+    expect(screen.getByText('sculpture · about 200 BC')).toBeInTheDocument();
   });
 
   it('names whoever took the photograph beside the work it shows', async () => {
@@ -120,7 +123,7 @@ describe('WorksPreview', () => {
         type: 'stele',
         artists: [], artistsCurated: false,
         imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/Mesha%20stele.jpg',
-        year: -840,
+        made: { year: -840, month: null, day: null, span: null, circa: false },
         imageCredit: {
           author: 'Mbzt', license: 'CC BY-SA 4.0', licenseUrl: null, detailsUrl: null,
         },
@@ -165,10 +168,10 @@ describe('WorksPreview', () => {
     };
     await open(
       <WorksPreview works={[
-        { name: 'Spring', type: 'painting', artists: [], artistsCurated: false, year: 1573, externalId: 'Q1',
+        { name: 'Spring', type: 'painting', artists: [], artistsCurated: false, made: { year: 1573, month: null, day: null, span: null, circa: false }, externalId: 'Q1',
           imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/Spring%20one.jpg',
           imageCredit: credit },
-        { name: 'Spring', type: 'painting', artists: [], artistsCurated: false, year: 1894, externalId: 'Q2',
+        { name: 'Spring', type: 'painting', artists: [], artistsCurated: false, made: { year: 1894, month: null, day: null, span: null, circa: false }, externalId: 'Q2',
           imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/Spring%20two.jpg',
           imageCredit: credit },
       ]}
@@ -201,7 +204,7 @@ describe('WorksPreview', () => {
     // The works writer never stores an article, and 50 of 50 sampled works have an
     // English one — so the article is resolved by Wikidata at the click (#806).
     await open(
-      <WorksPreview works={[{ name: 'Doryphoros', type: 'statue', artists: ['Polykleitos'], artistsCurated: false, imageUrl: null, year: -450, externalId: 'Q910' }]}>
+      <WorksPreview works={[{ name: 'Doryphoros', type: 'statue', artists: ['Polykleitos'], artistsCurated: false, imageUrl: null, made: { year: -450, month: null, day: null, span: null, circa: false }, externalId: 'Q910' }]}>
         {phrase}
       </WorksPreview>,
     );
@@ -223,7 +226,7 @@ describe('WorksPreview', () => {
     // Nothing in the catalogue today, but the id is `NOT NULL` and not a QID by type: a
     // link built by template literal would point at a page that does not exist.
     await open(
-      <WorksPreview works={[{ name: 'Untitled', type: null, artists: [], artistsCurated: false, imageUrl: null, year: null, externalId: 'manual-7' }]}>
+      <WorksPreview works={[{ name: 'Untitled', type: null, artists: [], artistsCurated: false, imageUrl: null, made: null, externalId: 'manual-7' }]}>
         {phrase}
       </WorksPreview>,
     );

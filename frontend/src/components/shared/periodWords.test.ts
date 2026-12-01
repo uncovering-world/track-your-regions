@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { formatApproximateDate } from '../../utils/dateFormat';
-import { periodDateWords, standingRows, type Period, type PeriodDate } from './periodWords';
+import { madeWords, periodDateWords, standingRows, type Period, type PeriodDate } from './periodWords';
 
 const on = (year: number, rest: Partial<PeriodDate> = {}): PeriodDate =>
   ({ year, month: null, day: null, span: null, circa: false, property: null, statement: null, ...rest });
@@ -30,5 +30,44 @@ describe('periodDateWords', () => {
     expect(periodDateWords(on(1150, { span: 'century' }))).toBe('12th century');
     expect(periodDateWords(on(-226))).toBe('226 BC');
     expect(periodDateWords(on(-9999, { span: 'millennium', circa: true }))).toBe('c. 10th millennium BC');
+  });
+
+  it('reads a place\'s date by the same words as a work\'s: a decade it does not open as about, a year under 1000 with AD', () => {
+    // A place built in 1503, stated to the decade, is "about 1503", never "1500s" (the whole 16th century to a reader);
+    // a circa on it adds nothing to "about".
+    expect(periodDateWords(on(1503, { span: 'decade' }))).toBe('about 1503');
+    expect(periodDateWords(on(1503, { span: 'decade', circa: true }))).toBe('about 1503');
+    expect(periodDateWords(on(-450, { span: 'decade' }))).toBe('about 450 BC');
+    expect(periodDateWords(on(200))).toBe('AD 200');
+    expect(periodDateWords(on(200, { span: 'century' }))).toBe('2nd century');
+    expect(periodDateWords(on(-12000, { span: 'millennium' }))).toBe('about 12,000 BC');
+  });
+});
+
+describe('madeWords', () => {
+  it('says when a work was made as precisely as its source states it, never more (#2651)', () => {
+    // The Mona Lisa, 1503; a bronze dated to its century; the Borghese Gladiator, about 100 BC.
+    expect(madeWords(on(1503))).toBe('1503');
+    expect(madeWords(on(1550, { span: 'century' }))).toBe('16th century');
+    expect(madeWords(on(-100, { circa: true }))).toBe('about 100 BC');
+    expect(madeWords(on(1830, { month: 10 }))).toBe(formatApproximateDate({ year: 1830, month: 10, day: null }));
+    expect(madeWords(null)).toBeNull();
+  });
+
+  it('reads the named works as a guidebook writes them, claiming no more than the source', () => {
+    // The Mona Lisa: 1503, stated to the decade on Wikidata.
+    expect(madeWords(on(1503, { span: 'decade' }))).toBe('about 1503');
+    // The Discobolus: 450 BC, stated to the decade; "450s BC" would run backwards.
+    expect(madeWords(on(-450, { span: 'decade' }))).toBe('about 450 BC');
+    // The Great Wave off Kanagawa: 1830, stated to the decade it opens.
+    expect(madeWords(on(1830, { span: 'decade' }))).toBe('1830s');
+    // The Antinous Farnese: 200, stated to its century, reads the century; a year
+    // under 1000 alone carries AD, so it is not read beside "200 BC" as the same.
+    expect(madeWords(on(200, { span: 'century' }))).toBe('2nd century');
+    expect(madeWords(on(200))).toBe('AD 200');
+    expect(madeWords(on(-200))).toBe('200 BC');
+    // The Clacton Spear: 400,000 BC, stated to a hundred thousand years, read here as the run reads it.
+    expect(madeWords(on(-400000, { span: 'millennium' }))).toBe('about 400,000 BC');
+    expect(madeWords(on(-400000, { span: 'millennium', circa: true }))).toBe('about 400,000 BC');
   });
 });

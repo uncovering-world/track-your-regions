@@ -318,7 +318,7 @@ describe('SyncChangeList', () => {
         withdrawn: [], returned: [],
       },
     });
-    expect(lines).toEqual(['works: gained Dead Sea Scrolls (placed by English Wikipedia\'s shelf)']);
+    expect(lines).toEqual(['works: gained Dead Sea Scrolls (placed by English Wikipedia\'s list)']);
   });
 
   it('counts a change a curator\'s claim refused apart from the rest', () => {
