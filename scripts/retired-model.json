@@ -282,25 +282,32 @@
     },
     {
       "id": "work-year",
-      "what": "a work's year column; the reference model holds a year as a begin date with its precision",
+      "what": "a work's year column; a work holds when it was made as a date to its precision (treasures.made_*, #2651). The pattern is the column by its table and the work's claim list naming it, since a trip's and a period's year keep the word",
       "names": [
         "treasures.year"
       ],
-      "pattern": "\\b(?:t|tr)\\.year\\b",
+      "pattern": "'name',\\s*'artists',\\s*'year'",
       "slice": "S4",
       "issue": 2651,
-      "state": "pending",
-      "floor": true
+      "state": "retired"
     },
     {
       "id": "found-at-metadata",
-      "what": "a work's find spot in metadata (foundAt); the reference model's found_at place field",
+      "what": "a work's find spot in metadata (foundAt); a work holds it as found_at_item and found_at_label (#2651)",
       "names": [
         "foundAt"
       ],
       "slice": "S4",
       "issue": 2651,
-      "state": "pending"
+      "state": "retired"
+    },
+    {
+      "id": "work-placed-by-metadata",
+      "what": "English Wikipedia's shelf mark in a work's metadata (placedBy, ADR-0166 decision 3); what placed a link is its placement's evidence (experience_treasure_placements.evidence, #2651)",
+      "pattern": "metadata\\s*->>?\\s*'placedBy'|\\bmetadata\\??\\.placedBy\\b",
+      "slice": "S4",
+      "issue": 2651,
+      "state": "retired"
     },
     {
       "id": "maker-subject-metadata",

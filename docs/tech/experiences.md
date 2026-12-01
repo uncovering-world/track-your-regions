@@ -143,7 +143,12 @@ calendar, which `isValidPlaceDate` counts in: Wikidata keeps a date to the day i
 calendar, Julian for most dates before 1582, and `julianToGregorian` turns such a date into the
 Gregorian day it is (29 February 1500 Julian is 10 March 1500), or answers null for a day the
 Julian calendar does not have (30 February, 31 April). Each end names the Wikidata property and
-statement it was read from.
+statement it was read from. A date reads in one set of words wherever it is shown, a place's or a
+work's (`dateCoreWords`, `frontend/src/components/shared/periodWords.ts`): a span as itself
+("1880s", "12th century"), a span the year does not fit as about the year (`readsAbout`: the Mona
+Lisa's 1503 stated to the decade reads "about 1503", the Discobolus's decade "about 450 BC", the
+Clacton Spear's 400,000 BC "about 400,000 BC"), and a year under 1000 with its era ("AD 200",
+"200 BC").
 
 **A period.** `ended` says whether the period has an end: an open period still holds and has no end
 date, and an end may have no date either, for a place known gone with no date. A `stood` period
@@ -1387,7 +1392,22 @@ trusting that reading the first fix would be enough to generalise it.
 
 Treasures are independently trackable things inside venue experiences. Currently implemented for museum artworks. Treasures have a many-to-many relationship with venues via `experience_treasures` junction table; iconic treasures are called **highlights** (`is_iconic` flag). See [`EXPERIENCES-OVERVIEW.md`](../vision/EXPERIENCES-OVERVIEW.md) for the full concept.
 
-- `treasures`: globally unique treasures (artworks, artifacts), keyed by `external_id`. The works runs store a work's English article (`wikipedia_url`) and when they read it (`wikipedia_read_at`, #1608); the card links the stored article, none where the work has none, and Wikidata's redirect where no run has read it yet (`docs/tech/experience-map-ui.md` § A work names its Wikipedia article)
+- `treasures`: globally unique treasures (artworks, artifacts), keyed by `external_id`, in the works
+  domain file `db/init/06-works.sql` with the four tables below (#2651, ADR-0227). The works runs
+  store a work's English article (`wikipedia_url`) and when they read it (`wikipedia_read_at`,
+  #1608); the card links the stored article, none where the work has none, and Wikidata's redirect
+  where no run has read it yet (`docs/tech/experience-map-ui.md` § A work names its Wikipedia
+  article). **When it was made** is a date as precisely as its best-rank inception (`P571`) states
+  it, the shape of a period's end (`made_year` to `made_circa`, `@tyr/shared/lifetime`): the Mona
+  Lisa 1503, a bronze stated to its century "16th century", the Borghese Gladiator "about 100 BC".
+  Both doors read it by the rule a place's periods are read by (`dateOfStatement` in
+  `services/sync/statedDate.ts`; `madeDateOf` takes the first inception a date can hold), with a
+  floor of its own, since a work may be older than any place (`EARLIEST_MADE_YEAR`: the Clacton
+  Spear, 400,000 BC). It is never made more precise than its source: a work stated to its century
+  is not given a year. The five columns are one claim (`made`), and every surface words them by one
+  rule (`madeWords` in `frontend/src/components/shared/periodWords.ts`). **Where a find was dug up**
+  is two columns, `found_at_item` and `found_at_label` (§ Where a find was dug up), and `metadata`
+  holds the picture's credit and nothing else (the CHECK `treasures_metadata_is_credit`)
 - `experience_treasures`: many-to-many junction linking treasures to venue experiences. A link
   carries `missing_since` (ADR-0044): set by a run that cleared the works coverage floor and no
   longer places the work here, cleared by any run that places it here again, never deleted — the
@@ -1403,7 +1423,22 @@ Treasures are independently trackable things inside venue experiences. Currently
   so the Art Museums run never marks a find and the Archaeology run never a painting. Deleted
   rather than marked, unlike the link: a placement is the run's bookkeeping. The catalogue check
   `link-placed-by-another-places-membership` holds every placement to a membership of the link's
-  own place
+  own place. **A placement says what placed the link** (`evidence`, ADR-0225 narrowing ADR-0166
+  decision 3): `statement`, the work's own location or collection; `venue_side`, the venue's
+  statements about what it holds (#890: the Pergamon Altar, typed `altar`, which no class of find
+  names); `shelf`, English Wikipedia's collection shelf where Wikidata names no holder (ADR-0166);
+  or `hand_over`, another kind's refusal of the work as held here, with that kind's source
+  (`handed_by_source_id`, ADR-0102: Bernini's *Ecstasy of Saint Teresa*, which Public art refuses as
+  held in the Cornaro chapel). Written by the link statement of each run (`placementEvidence` in
+  `museum/treasureWriter.ts`), so a later run's answer replaces it: a shelf's word gives way once
+  Wikidata names the holder, and a work shelved at one museum and stated at another reads right at
+  each. The arrival row's "placed by Wikipedia's list" is read off this museum's placement
+  (`reviewQueueContents.ts`)
+- `experience_treasures.here_today`: declared, true, and read by nothing yet; the periods of a link
+  that would set it are built with their reader (#2622)
+- `find_site_links`, `experience_hand_overs`: a find's site proposed from its own coordinate
+  (§ A find's site from its own coordinate) and a work one kind refused as held by another
+  (ADR-0102), in the same domain file
 - `user_viewed_treasures`: per-user treasure tracking
 
 **Which venue a work belongs to is decided, not read.** A source names whatever holds the work —
@@ -1473,7 +1508,7 @@ Three consequences worth stating, because each is a rule and not a detail:
   its points (the same four, `location_`-prefixed, plus `location_edited`), the answer to a
   list of a place's periods a run held back (`held_period_answered`, #2649), and the
   corrections to what an object *holds* rather than to the object — `work_edited`, a
-  curator putting a work's makers, title, year or picture right (ADR-0040, ADR-0049). The list is
+  curator putting a work's makers, title, date or picture right (ADR-0040, ADR-0049). The list is
   closed by a CHECK in `db/init/01-schema.sql`, so an action cannot be recorded until it
   is named there. What one row *reads as* is `frontend/src/components/shared/curationLog.ts`
   — the chip's words for every action, and the line under it for those whose `details`
@@ -1818,11 +1853,11 @@ the Lion Capital of Ashoka is 250 BCE and the Rosetta Stone 196 BCE. Migration
 holds the item, a curator's own year aside, so that a works kind's first run
 on the subset offers no one-year change (#1531). Every Wikidata kind stores a
 year from an inception: Public Art its places' `year`, on its membership, and Art
-Museums, Archaeology and Places of worship their works' year, through the
-shared works collector. A live run reads the year in the item's numbering too
-(#2564): the works pool, the venue side's works by id and the public-art pool
-bind the best-ranked inception with its `wikibase:timePrecision`, and
-`inceptionYearOf` (`services/sync/wikidataYears.ts`) turns a year given to the
+Museums, Archaeology and Places of worship their works' made date (§ Treasures),
+through the shared works collector. A live run reads the year in the item's
+numbering too (#2564): the works pool and the venue side's works by id bind the
+best-ranked inception with its `wikibase:timePrecision` and its circa, and
+`liveTimeOf` (`services/sync/wikidataYears.ts`) turns a year given to the
 year or finer back with `itemYearOf`, the one shift every live reader shares,
 so the Lion Capital of Ashoka reads 250 BCE live as from the subset. Before
 #2564 a live run wrote the late year back, or, gated, offered each corrected
@@ -2522,7 +2557,7 @@ visible work's attribution or a visible place's name on the spot — 73 such cha
 while the same run's change to the museum's own name waited on a card. The location writer's keeping
 arm and the treasures upsert now carry the object's guard one level down: a visible point keeps its
 `name` — and its part's own picture, credit and subtitle on the part row once they hold a value
-(ADR-0156), which the point content writer holds the same way, filling an empty one ([ADR-0089](../decisions/0089-a-parts-empty-field-is-filled-without-a-hold.md), #1270) — a visible work keeps `name`, `artists`, `year`, `image_url` and, with the picture, its credit.
+(ADR-0156), which the point content writer holds the same way, filling an empty one ([ADR-0089](../decisions/0089-a-parts-empty-field-is-filled-without-a-hold.md), #1270) — a visible work keeps `name`, `artists`, `made`, `image_url` and, with the picture, its credit.
 Each statement reads the gate as it already read it for the row it inserts, evaluates the guard on the
 row it locked, and returns the guard's own answer (`was_held`) so the record cannot disagree with the
 write; `pointChanges` and `workChanges` take that answer as their fourth argument and file each
@@ -4678,11 +4713,11 @@ beside it or not — and, for a holy place that is no building, its faiths and w
   (`holdShelvesToFloor`). **Wikipedia's word places a work only where Wikidata makes no statement**
   (`placementOf`, and `shelvedPoolWorks` for a pool work its own statements place nowhere, the
   Dead Sea Scrolls): a kept work with no current `P195` or `P276` is placed at the venue by a
-  statement Wikipedia makes (`RawStatement.via`), and the work is marked `placedBy: 'wikipedia'`,
-  which the treasure's metadata keeps in the find spot's three states (a run that read the shelves
-  writes `null` on a work it placed by Wikidata, removing a stored mark; one that read none keeps
-  it) and the venue's changeset names (`placed_by`); the review
-  card marks the work *placed by Wikipedia's shelf* on the arrival's row (`PendingWork.placedBy`,
+  statement Wikipedia makes (`RawStatement.via`), and the work is marked `placedBy: 'shelf'`,
+  which this museum's placement of the link holds as its `evidence` (§ Treasures; a later run that
+  finds a Wikidata statement writes `statement` over it) and the venue's changeset names
+  (`placed_by`); the review card marks the work *placed by Wikipedia's list* on the arrival's row,
+  read off the placement (`PendingWork.placedBy`,
   `ArrivedTable`) and the run's change list says so beside it (`SyncChangeList`), so a curator
   tells the two sources apart. Without a copy of the structure the run says so and reads no shelf
   (`articleHoldingsReader`).
@@ -5486,11 +5521,11 @@ both read off OpenStreetMap's polygons on 2026-09-14 with the expression the wri
 by.
 
 **A find with no place of discovery is proposed for the site its own coordinate stands on** (#2242).
-Many finds carry no `foundAt`: the Dendera zodiac, cut from a chapel ceiling of the Temple of Hathor
+Many finds name no find spot (`found_at_item`): the Dendera zodiac, cut from a chapel ceiling of the Temple of Hathor
 and held by the Louvre, has no `P189`, but its own coordinate (`P625`) stands on the temple, 3,637 km
 from the Louvre. The end of every real run (`keepSubsetCopies` in `syncOrchestrator.ts`, the run's copies from the
 subset) asks `proposeFindSites` (`services/sync/findSiteProposals.ts`): for
-each work an admitted archaeology museum holds with no `foundAt`, its best-ranked Earth coordinate in
+each work an admitted archaeology museum holds with no find spot, its best-ranked Earth coordinate in
 the subset, the nearest admitted World Heritage or Archaeology place within `REACH_M` (500 m) of it,
 the museum itself excepted, and a proposal in `find_site_links` (`state` proposed, `origin`
 coordinate, `distance_m`) where the find's museum is more than `AWAY_M` (50 km) from the coordinate.
@@ -5570,10 +5605,10 @@ heading says "dug up". `relation` stays on the read for a caller that needs it. 
 of discovery or, where the item names none, *from Dendera Temple complex*.
 
 **A site's card lists the finds dug up there, and where they are shown** (#894). A find is a
-museum's treasure carrying `metadata.foundAt` — the discovery place the museum door stores
+museum's treasure carrying a find spot (`found_at_item`) — the discovery place the museum door stores
 (decision 3) — and the site rows those names point at are places of this kind (`type = 'site'`),
 so `GET /api/experiences/:id/finds` (`experienceFindsController.ts`) joins the two by **exact**
-Wikidata id: `foundAt.qid = experiences.external_id` on a site row. Measured on the development
+Wikidata id: `found_at_item = experiences.external_id` on a site row. Measured on the development
 catalogue on 2026-09-15: 65 of the 175 finds with a spot land on 48 sites — Mycenae lists the Mask
 of Agamemnon and the Warrior Vase, both at the National Archaeological Museum of Athens; the
 Acropolis of Athens lists the Parthenon Frieze at the British Museum *and* the Acropolis Museum.
@@ -5616,8 +5651,8 @@ it), and the list's `WHERE` and the count's `EXISTS` are the same fragment. Zero
 no find dug up there or linked to it. `FindsOnViewChip`, the sibling of `TreasuresInsideChip`, draws it on the map-mode
 row, the Discover card and both hover cards, silent at zero — a different statement from the
 treasures chip, "what was found here is on view somewhere else". The count is a subquery per
-site row keyed by the find's discovery place, so `idx_treasures_found_at` (migration 065) indexes
-`metadata->'foundAt'->>'qid'`: without it each site row scanned the table, 346 scans on Europe's
+site row keyed by the find's discovery place, so `idx_treasures_found_at` (`db/init/06-works.sql`)
+indexes `found_at_item`: without it each site row scanned the table, 346 scans on Europe's
 list — about 125 ms of a read measured on the development database on 2026-09-29 — against
 0.002 ms a row through the index.
 
@@ -5990,42 +6025,35 @@ marks the museum's links like any other, floor permitting (ADR-0044 decision 4 a
 museum the run wrote and offered nothing at is an answer, not a short run. Run 129 is the live run
 under both rules.
 
-**Where a find was dug up is stored on it.** `foundAt` — the discovery place's QID and the label a
-reader would see, read as a statement that still holds (best-ranked, no end time) and single-valued,
-a find whose item names two find spots being a question for a curator rather than for a batch of
-fifty. The works writer puts it in the treasure's `metadata` beside the picture credit
-(`metadataPatch` in `museum/treasureWriter.ts`), and it is the one metadata key **not** written
-whole, because a treasure is global by `external_id` (ADR-0025) and two kinds write the same ancient
-sculpture in the Louvre: the run says which of three things happened, and the upsert obeys
-(`metadataWithFindSpot`, and `INSERTED_METADATA` on a first write). No key — the art and the worship
-runs, which never read `P189` — keeps what the
-row holds; the key with `null`, which is what this kind's collector answers where Wikidata records no
-discovery place, removes it, and that is the only way a find spot is ever removed; an object replaces
-it. Written whole instead, the Art Museums run would erase the find spot of every object it shares
-with this one, and the next archaeology run would put it back, on every pass.
-`GET /api/experiences/:id/treasures` serves it
-as `found_at` and `ArtworksList` draws it as a line of its own under the makers: the Rosetta Stone
-is a British Museum object and a Fort Julien one — the redoubt at Rashid on the Nile delta where
-soldiers found it in 1799, and the label Wikidata's discovery place carries, so the label the card
-shows — and a row naming only the museum tells a traveller the smaller half. Two consequences the review recorded, both real and both small:
+**Where a find was dug up is stored on it** (§ Treasures). The discovery place's QID and the label
+a reader would see, `found_at_item` and `found_at_label`, read as a statement that still holds
+(best-ranked, no end time) and single-valued, a find whose item names two find spots being a
+question for a curator rather than for a batch of fifty. A treasure is global by `external_id`
+(ADR-0025) and two kinds write the same ancient sculpture in the Louvre, so the run says which of
+three things happened and the upsert obeys (`ProcessedContent.findSpot`): absent — the art and the
+worship runs, which never read `P189` — keeps what the row holds; `null`, which is what this kind's
+collector answers where Wikidata records no discovery place, clears it, and that is the only way a
+find spot is ever removed; a place replaces it. Written by every run instead, the Art Museums run
+would erase the find spot of every object it shares with this one, and the next archaeology run
+would put it back, on every pass. `GET /api/experiences/:id/treasures` serves it as `found_at`
+(`findSpotJsonSql`, `db/workColumns.ts`) and `ArtworksList` draws it as a line of its own under the
+makers: the Rosetta Stone is a British Museum object and a Fort Julien one — the redoubt at Rashid
+on the Nile delta where soldiers found it in 1799, and the label Wikidata's discovery place carries,
+so the label the card shows — and a row naming only the museum tells a traveller the smaller half.
+Two consequences, both real and both small:
 
-- **A work whose picture a curator has claimed keeps its credit, and still follows the source on its
-  find spot.** The upsert's guard is on the column rather than on the credit key — it exists so that
-  a source's photographer is never printed under a photograph a curator chose — so it decides *which
-  object* is kept, the stored one; the find spot's own three states are then applied over whichever
-  object that is (`metadataWithFindSpot`, one rule parametrised on its base). The claim is about a
-  photograph and the find spot is about the object, and a P189 correction reaches a claimed work as
-  it reaches any other. What the claim still freezes whole is everything else in there, which today
-  is the credit alone (#887).
-- **A changed `foundAt` is reported like a changed credit** (#887). `workChanges` compares a work's
-  name, makers, year and picture; `creditChange` adds the credit when the picture moved, and
-  `findSpotChange` adds `metadata.foundAt` when this run's answer differs from the row's — a spot
+- **A work whose picture or title a curator has claimed still follows the source on its find
+  spot.** The claim is about a photograph or a title and the find spot is about the object, so
+  neither a claim nor the gate freezes it, and a P189 correction reaches a claimed work as it
+  reaches any other (#887).
+- **A changed find spot is reported like a changed credit** (#887). `workChanges` compares a work's
+  name, makers, made date and picture; `creditChange` adds the credit when the picture moved, and
+  `findSpotChange` adds `found_at` when this run's answer differs from the row's — a spot
   arriving, moving, or going away, that last being the only way one is ever removed. Silent for a
-  kind that never asked, since the art and worship runs send no key and the upsert keeps what the row
+  kind that never asked, since the art and worship runs send none and the upsert keeps what the row
   holds; an entry there would report a change nobody made. Minor significance, never a curated
-  conflict (nothing claims where a thing was found) and never held (the find spot is written through
-  both arms of the metadata guard, so unlike the credit it waits on no claim and no gate). The
-  curator's words for it are "find spot" in the feed and "found at" on the card.
+  conflict (nothing claims where a thing was found) and never held. The curator's words for it are
+  "find spot" in the feed and "found at" on the card.
 
 **English Wikipedia's categories** (`wikipediaCategories.ts`) are the one door to the second signal,
 and hold no archaeology of their own — which categories mean what is `archaeology/classes.ts`, so a
@@ -8356,7 +8384,7 @@ Every endpoint `frontend/src/api/curation.ts` calls answers through a schema in 
 | POST | `/api/experiences/:id/held-periods` | `{ recordId, ofMembership, says, answer: 'yes' \| 'no', until?, ending?, from?, reasonCode, note?, regionId?, expected: { askedAt } }` (#2649, `heldPeriods.ts`) — a curator's answer to one list of a place's periods a run held back (§ A place's periods, The held-period card): yes writes the source's list, or the curator's day or word on it; no keeps what readers see. The reason comes from `PERIOD_CONFIRM_REASON_CODES` or `PERIOD_REFUSE_REASON_CODES` (400 otherwise); `expected.askedAt` is compared to the millisecond under the place's lock (409 when the source said something else since or another curator answered). Answers `{ experienceId, gone }`. Records `held_period_answered`. Scope is the record's source's curators'; carries `authenticatedLimiter` |
 | POST | `/api/experiences/locations/:locationId/state` | `{ membership?: 'present' \| 'former', existence?: 'extant' \| 'lost', note?, expected: { membership, existence, flagged } }`, about one point inside the object (ADR-0026): a point keeps its own `existence` until the point tables go (ADR-0225), and its verdict asks no reason. That holds where the verdict reaches a serial site's part as well: *lost* on a withdrawn part line closes the part's standing, and taking it back opens it (`answerPartLine`, `setPlaceStanding`), with the point's note in the point's log entry and no reason, as before the part's lost was a period. Answers whether a point the source stopped offering is delisted, gone, or was never gone. Three things differ from the object-level verdict. Scope: a point carries none of its own, so the id is resolved to its containing experience server-side and `resolveExperienceScope` is asked about that. `missing_since`: only the false alarm (`present` + `extant`) clears it, because on a location that column is *one of the two terms* a reader-facing read carries (ADR-0026 decision 7), and each verdict is held by a different one — `former` by the flag, which is why clearing it would put back a pin for a place the source no longer lists; `lost` by its own axis, whatever the flag says, which is what makes that verdict outlive a run and also makes it the one answer here that can hide a point readers could see. Leaving the flag standing is what takes an answered row out of the queue without any read learning a filter for the queue's sake. A source that lists the point again takes the delisting back, in one direction only and wherever that point is — every arm of the writer that matches an offered row writes `source_membership = 'present'`, the one that gives a withdrawn point its place back and the one that keeps a point never withdrawn, and the fast path counts a delisted-but-listed row as unmatched so one of them is reached at all (ADR-0026 decision 6). Never the reverse, as the experience upsert has it (ADR-0021); `existence` is untouched, because a listing says nothing about whether the thing still stands. Without that the point would come back visible while recorded as delisted, and its next departure would raise no card at all, since the queue reads the axes as "nobody has answered". The one answer with no transition to name is the false alarm, and it is the *only* one: re-sending a verdict a row already carries answers 409 rather than writing a dismissal into the trail beside a flag nothing dismissed. And the audit row hangs off the *experience*, with the point named in `details.locationId`, so a serial site's seven components cannot record seven indistinguishable verdicts. The response says `offeredToReaders`, rather than leaving a client to infer visibility from two axes — and, where the answer changed what a reader sees and re-placing the point failed, `placementFailed`/`placementFailedWorldViews`, named as the sibling endpoints name them: a verdict is a placement event in either direction, because a withdrawn point holds no `auto` region rows and a `lost` one must hold none, so a curator has to be told when the regions are out of date. Needs migration 024 applied, or the audit insert violates the `action` CHECK and the whole call 500s |
 | PATCH | `/api/experiences/locations/:locationId/edit` | `{ name?, latitude?, longitude?, imageUrl?, description? }` — a curator's *correction* to one point (the picture and the description only on a serial site's part's point), as against the verdict above about its standing. The coordinate arrives as a pair or not at all: half a move is not a place, and on a single-point object it is where the object itself would go. Each value written also writes a claim on that column (`experience_locations.curated_fields`, migration 027), which is what makes the correction survive the next run — every arm of `locationWriter` otherwise writes the source's name and coordinate over whatever is stored. The claim set is re-read under the write lock and *added to*; the one path that takes a key back off a point's claims is `accept-source` on the object's `location`, which releases the coordinate on the point and the object together, since the two are one fact and releasing half of it puts the object's coordinate on the source's pin and its only visible point on the curator's (ADR-0029 § Consequences); and `external_ref` and `ordinal` are never claimable, because the pairing reads both to decide whether a point moved or was replaced. **The object's anchor follows the point where the object holds exactly one point a reader is positioned over — offered, published, and this one**, claimed there too: ADR-0028 positions a reader at the place nearest the object's own coordinate, so with one place the reader already follows the edit while the object's published coordinate stays behind — the disagreement #550 is about, 106 objects and 191 km at its worst. Both the count and the edited row's own membership are inside the statement's own `WHERE` rather than a read before it: a second point arriving in between cannot leave the anchor moved for a reason that stopped being true, and counting the visible points without asking whether *this* is one of them would move the object onto a coordinate no reader is ever sent to — by correcting a withdrawn, `lost` or unread sibling. A gated arrival's only point is `pending`, so correcting it moves nothing until publication, which is the same rule read consistently rather than an omission. Scope is resolved through the containing experience, as the verdict above does. A move re-places the experience into regions after the commit — answering `placementFailed`/`placementFailedWorldViews` where that failed, as the sibling `/state` route does and for the same reason: the remedy is admin-only, so a curator has to be told which world view is out of date rather than that something is. A rename places nothing, since region rows are computed from coordinates. **A part's own picture and description** (#1270) are corrected the way a work's picture is: `imageUrl` is `safeImageUrlSchema`, `creditForOneImage` resolves its photographer before the transaction opens and `writePartFields` writes `image_url` and `metadata.imageCredit` on the part's row with the description as its `subtitle` (ADR-0156 decision 3), `''` takes the picture off with its credit — the point then shows its object's picture — and `''` clears the description; each claims its field on the part (`image_url`, `subtitle`), which the run's point content writer then never writes, and the reply carries `imageCredit` where the picture changed. A point of any other place holds neither (#2117): an edit that names either is refused with 400 before Commons is asked or anything is locked. The form offers the two fields only for a part's point, where the surface that opened it knows the stored values — the object screen's `CurationPlaces`, whose read carries both and says which points are parts (`is_part`) — since a field opened empty over a stored value would read as none. **A point with no picture of its own is offered the Commons files geotagged near it** (#1341): *Pick a picture from Commons nearby* asks `GET /api/experiences/locations/:locationId/nearby-pictures` (`nearbyPicturesController.ts`, in this edit's scope, `authenticatedLimiter`), which asks Commons once — the `geosearch` generator in the File namespace within `NEARBY_RADIUS_M` (300 m) of the point's stored coordinate, never one the client names, with each file's distance and `extmetadata` credit in the same answer (`commonsPicturesNear`, `services/sync/commonsNearby.ts`) — and answers up to `NEARBY_SHOWN` (12) picture files, nearest first, as the catalogue stores a picture (`commonsFilePath`). The form draws them as tiles, each with its distance and its credit under it (`CommonsNearbyPicker`); a tile picked fills the Picture field and the preview shows Commons' credit for it, and nothing is written until Save sends it as `imageUrl` through this edit, which claims it, resolves its credit and logs it like any picture a curator names. A geotag is where the camera stood, not what it shows — Paimio Sanatorium's nearest files are of its dining room and lobby — so the offer is read, never applied. Records `location_edited` naming both sides of what changed and whether the anchor moved — needs migration 028, or the audit insert violates the `action` CHECK and the whole call 500s. **Its screen is one dialog, offered wherever a curator whose scope reaches the place is looking at it** (#583, #613): `PointPreviewDialog` (`components/shared/`) opens on `PointCorrection` wherever a caller offers a correction — the map already on the place, the source's own position left as a faded pin, the pin draggable, Save asleep until something changed — and the form sends only what changed and reads the outcome off the reply — `anchorMoved` is never promised, since a pending or withdrawn place moves nothing whatever the count. It opens from every row that shows a place: the review page's unread points, held location parts, withdrawn and answered points; `CurationPlaces` on the object screen, which is the only row a single-place object's place has anywhere (1178 of 1671 objects, every museum and monument among them); and a place's row on an open card in Map mode and in Discover. A corrected row says so through `claimLabel` (`utils/placeClaims.ts`) off the `curated_fields` every one of those reads now carries. The take-back is not on this screen: `accept-source` needs a live conflict proposal and is offered where one exists, the conflict card |
-| PATCH | `/api/experiences/:id/works/:treasureId/edit` | `{ name?, artists?, year?, imageUrl? }` — `''` for `imageUrl` takes the picture off and its credit with it — a curator's correction to one work, the same act the point's route above is for and the answer the gate has no button for: its two are "take the source's" and "keep what is here", and neither says *this instead*. The museum is in the path because a work hangs in more than one and carries no scope of its own; the link is what proves it hangs in this one, and its absence is a 404 rather than a 403 — the caller may well curate this museum, it simply holds no such work. Scope is resolved through that museum, the object is locked before the work (`OBJECT_LOCK`), and each value written also writes a claim on its column (`treasures.curated_fields`), which is what makes the correction survive the next run. The claim set is re-read under the write lock and added to. An **empty** `artists` is a value a curator can mean — *Salvator Mundi* reading "Leonardeschi" is worse than reading nothing — so it is not folded into absence, and the statement carries a boolean per column saying which of the two the request was. Sending `artists` *unchanged* is also a request, and the common one: the stored order is a query planner's (ADR-0040), so claiming the column is usually a curator vouching for an order that was already right, which is what `work-makers-unconfirmed` counts. `year`'s floor is −200000, a bound the stored rows set rather than a guess about art history — −4000 refused nine works the museum run had already written, the oldest the Lion man of the Hohlenstein Stadel at 38000 BC in Museum Ulm, and a curator cannot be refused a value the screen is showing them (#731). `imageUrl` **is** writable, and only because the credit is written with it (ADR-0049, narrowing ADR-0040 decision 6): `creditForOneImage` resolves the photographer from Commons *before* the transaction opens — a lock held across somebody else's server is held for as long as they take — and `image_url` and `metadata.imageCredit` move in one statement, so no row holds one photograph under another photographer's name (ADR-0043). `''` takes the picture off and drops the credit with it. One claim, not two: `treasureWriter` keeps the row's own `metadata` whenever `image_url` is claimed, so a credit key would be one nothing reads. The reach is ADR-0025 decision 2's rather than this endpoint's — a work is passed once, globally, so the row a correction changes is the row every museum holding the work carries, and the screen says so before Save from the `venue_count` its rows carry. That count is of museums the work *hangs* in and deliberately not of museums a reader can reach today: a refused or still-gated museum holds the work all the same and carries the corrected row the moment it is shown, so `venueCountSql` applies the withdrawn-link term alone and its docblock says why. Records `work_edited` naming only the fields the edit touched, under their column names — needs migration 040, or the audit insert violates the `action` CHECK and the whole call 500s. **Its screen is one dialog, offered wherever a curator whose scope reaches its place is looking at a work** (#731, #613): `WorkPreviewDialog` (`components/shared/`) opens on `WorkCorrection` — the makers as rows to drag or step through with arrows (`MakerList`), the year as digits plus AD/BC (`YearField`), the picture with the credit that belongs to the file that is stored, and Save asleep until something changed. It opens from the works waiting to publish on the review page, from a held work part (`PartPreviewDialog`), and from a work's row on an open card in Map mode (`ArtworksList`) and in Discover (`ContentTile`). A corrected row says so through `claimLabel` (`utils/workClaims.ts`) off the `curated_fields` those reads now carry |
+| PATCH | `/api/experiences/:id/works/:treasureId/edit` | `{ name?, artists?, made?, imageUrl? }` — `made` is `{ year, month, day }` (a year alone, before the common era negative; never a span or circa: the curator says what they know) or null for unknown, and claims the five `made_*` columns as one (`made`); `''` for `imageUrl` takes the picture off and its credit with it — a curator's correction to one work, the same act the point's route above is for and the answer the gate has no button for: its two are "take the source's" and "keep what is here", and neither says *this instead*. The museum is in the path because a work hangs in more than one and carries no scope of its own; the link is what proves it hangs in this one, and its absence is a 404 rather than a 403 — the caller may well curate this museum, it simply holds no such work. Scope is resolved through that museum, the object is locked before the work (`OBJECT_LOCK`), and each value written also writes a claim on its column (`treasures.curated_fields`), which is what makes the correction survive the next run. The claim set is re-read under the write lock and added to. An **empty** `artists` is a value a curator can mean — *Salvator Mundi* reading "Leonardeschi" is worse than reading nothing — so it is not folded into absence, and the statement carries a boolean per column saying which of the two the request was. Sending `artists` *unchanged* is also a request, and the common one: the stored order is a query planner's (ADR-0040), so claiming the column is usually a curator vouching for an order that was already right, which is what `work-makers-unconfirmed` counts. `made`'s floor is `EARLIEST_MADE_YEAR` (`@tyr/shared/lifetime`, through `workMadeDaySchema`), the run's own floor for a made date, so the Clacton Spear's 400,000 BC is a date a curator may type, since a curator cannot be refused a value the screen is showing them (#731); a day that does not exist or is still ahead is refused. `imageUrl` **is** writable, and only because the credit is written with it (ADR-0049, narrowing ADR-0040 decision 6): `creditForOneImage` resolves the photographer from Commons *before* the transaction opens — a lock held across somebody else's server is held for as long as they take — and `image_url` and `metadata.imageCredit` move in one statement, so no row holds one photograph under another photographer's name (ADR-0043). `''` takes the picture off and drops the credit with it. One claim, not two: `treasureWriter` keeps the row's own `metadata` whenever `image_url` is claimed, so a credit key would be one nothing reads. The reach is ADR-0025 decision 2's rather than this endpoint's — a work is passed once, globally, so the row a correction changes is the row every museum holding the work carries, and the screen says so before Save from the `venue_count` its rows carry. That count is of museums the work *hangs* in and deliberately not of museums a reader can reach today: a refused or still-gated museum holds the work all the same and carries the corrected row the moment it is shown, so `venueCountSql` applies the withdrawn-link term alone and its docblock says why. Records `work_edited` naming only the fields the edit touched, under their column names — needs migration 040, or the audit insert violates the `action` CHECK and the whole call 500s. **Its screen is one dialog, offered wherever a curator whose scope reaches its place is looking at a work** (#731, #613): `WorkPreviewDialog` (`components/shared/`) opens on `WorkCorrection` — the makers as rows to drag or step through with arrows (`MakerList`), *Made* in S2's date field (`DayChoice`): the stored date as precisely as it is stored, or another to the year, month or day with its era, the picture with the credit that belongs to the file that is stored, and Save asleep until something changed. It opens from the works waiting to publish on the review page, from a held work part (`PartPreviewDialog`), and from a work's row on an open card in Map mode (`ArtworksList`) and in Discover (`ContentTile`). A corrected row says so through `claimLabel` (`utils/workClaims.ts`) off the `curated_fields` those reads now carry |
 | GET | `/api/experiences/:id/find-links` | The finds a run proposed as coming from a site, then the links confirmed (#2242, `findSiteLinksController.ts`, § Archaeology), for a curator in the site's scope: a find passed itself and shown by a museum a reader may be sent to, with those museums, `origin` and `distance_m`; a refused pair is not listed |
 | GET | `/api/experiences/:id/find-links/candidates` | `?q=` (2–100 characters) — the works a curator may link to the site by hand, named like the words, ten at most, the best known first (#2242, `authenticatedLimiter`) |
 | PUT | `/api/experiences/:id/find-links/:treasureId` | `{ answer: 'confirmed' \| 'refused' }` — say whether the find comes from the site; a no on a confirmed link takes it back, and a yes on a pair with no row links the find by hand (`linkFindToSite`, `origin` curator). Under the site's object lock (`answerFindSiteLink`), logged as `find_site_answered`; 404 for a no on a pair with no link, and for a find no reader sees or the museum that shows it |
@@ -11057,7 +11085,7 @@ again (#722): the rows named are written and the rest of the card stays open, wh
 the pointer. The held fields of the object's *parts* go with the object's own on both shapes
 that write them ([ADR-0037](../decisions/0037-a-part-field-readers-see-is-held-like-the-objects.md);
 `publishHeldParts.ts`): each part is resolved through `partRecord.ts` and locked after the object,
-a place's `name` and a work's `name`, `artists`, `year`, `image_url` and credit are written from the
+a place's `name` and a work's `name`, `artists`, `made` (its five `made_*` columns), `image_url` and credit are written from the
 run's own record, a field the part's curator has since claimed is skipped and reported per part, an
 unwritable field refuses the whole call with the pointer standing, and a part the record names that
 no offered row answers to is reported as `partsNotFound` and the rest published — 409ing over a place

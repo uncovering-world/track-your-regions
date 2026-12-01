@@ -602,7 +602,12 @@ is missing it, which re-applying the schema restores.
 is left, so a placement naming another place's membership is one no run of this
 place will ever take away: the work or the pin would stay on show after every
 source of the place had dropped it. A merge that moved a part without its
-placement, or a placement written by hand, is what leaves one.
+placement, or a placement written by hand, is what leaves one. What placed a work
+link (`evidence`: the work's own statement, the venue's side, English Wikipedia's list (`shelf`), or
+a hand-over with the source that handed it, #2651) and where a find was dug up
+(`found_at_item`, `found_at_label`) are columns the table's CHECKs hold, so no check
+here reads them; a work's `metadata` holds its picture's credit and nothing else
+(`treasures_metadata_is_credit`).
 
 **The markup rule** (`name-carries-markup`, #1610) asks of a place's name, each
 language of its local names, a point's name and a work's title whether it holds
