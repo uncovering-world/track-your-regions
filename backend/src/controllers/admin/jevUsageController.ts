@@ -45,6 +45,7 @@ import { MEMBERSHIPS, membershipAdmittedSql } from '../../db/membership.js';
 import { jevConfigured, JEV_USD_PER_MILLION_INPUT_TOKENS } from '../../services/jev/jevClient.js';
 import { askedSql } from '../experience/componentItemSuggestions.js';
 import { HINT_TAKEN_M } from '../experience/pointHintSuggestions.js';
+import { claimedSql } from '../../db/claims.js';
 
 interface Counted {
   calls: number;
@@ -156,7 +157,7 @@ export async function getJevUsage(): Promise<JevUsage> {
              ORDER BY s.location_id, s.source, s.ref, s.asked_at DESC, s.id DESC) g
       JOIN experience_locations el ON el.id = g.location_id
      -- A curator's placement only: until then the question is open.
-     WHERE g.judgement IS NOT NULL AND el.curated_fields ? 'location'
+     WHERE g.judgement IS NOT NULL AND ${claimedSql('el', 'location')}
   `);
   const kinds = await pool.query<Counted>(`
     SELECT (SELECT count(*) FROM experience_kind_suggestions)::int AS calls,

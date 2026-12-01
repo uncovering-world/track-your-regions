@@ -130,7 +130,7 @@ describe('refuseArrival', () => {
 
     const membership = client.queries.find(q => q.sql.includes('UPDATE source_records'));
     expect(membership?.sql).toContain("admission = 'refused'");
-    expect(membership?.params).toEqual([40, 'curator', JSON.stringify(['admission']), 5]);
+    expect(membership?.params).toEqual([40, 'curator', ['admission'], 5]);
     // Nobody passed it: the gate state is left as it is, and both facts are said.
     expect(membership?.sql).not.toContain('curation_state');
 
@@ -152,7 +152,7 @@ describe('refuseArrival', () => {
     const client = makeClient({ ...ARRIVAL, curated_fields: ['type'] });
     await answerRoute(postRefuseArrival, { params: { id: '5' }, user: CURATOR, body: TURNED_AWAY } as never, makeRes() as never);
     const membership = client.queries.find(q => q.sql.includes('UPDATE source_records'));
-    expect(JSON.parse(membership?.params?.[2] as string)).toEqual(['type', 'admission']);
+    expect(membership?.params?.[2]).toEqual(['type', 'admission']);
   });
 
   it.each([

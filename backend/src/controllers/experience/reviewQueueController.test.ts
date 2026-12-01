@@ -398,7 +398,7 @@ describe('getReviewQueue', () => {
     const [conflictSql] = callMatching("'conflict' AS kind");
     // The claims the proposal meets: the place's, and the proposing source's
     // membership's claim on the type (ADR-0084).
-    expect(conflictSql).toContain("COALESCE(e.curated_fields, '[]'::jsonb) || COALESCE((");
+    expect(conflictSql).toContain("(e.curated_fields || COALESCE((");
     expect(conflictSql).toContain('cm.source_id = l.source_id');
     expect(conflictSql).toContain('q.proposed IS NOT NULL');
   });
@@ -747,7 +747,9 @@ describe('getReviewQueue', () => {
     expect(sql).toMatch(/FROM experience_locations/);
     expect(sql).toMatch(/FROM treasures/);
     // A card whose only held field is a part's is still a card.
-    expect(sql).not.toMatch(/CROSS JOIN LATERAL jsonb_array_elements\(ch\.changed_fields\)/);
+    // The object's half is a scalar subquery over the field rows, so the part half
+    // is not cut away by a join with nothing held in it.
+    expect(sql).not.toMatch(/JOIN\s+experience_sync_change_fields/);
   });
 
   it('excludes a refused row from the held card', async () => {
@@ -777,8 +779,12 @@ describe('getReviewQueue', () => {
     // elimination would silently reclassify any future third reason a write was
     // refused as gate-held, and this card is what publishing then writes.
     const sql = await capturedQueueSql('held');
-    expect(sql).toContain("(f->>'held')::boolean");
-    expect(sql).not.toContain('curatedConflict');
+    expect(sql).toContain('(cf.held AND NOT EXISTS (SELECT 1 FROM experience_held_decisions');
+    // A field row states both flags in the shape it is read as (`'curatedConflict',
+    // cf.curated_conflict`); the filter itself must not ask the second.
+    const filters = sql.replace("'curatedConflict', cf.curated_conflict", '');
+    expect(filters).not.toContain('curated_conflict');
+    expect(filters).not.toContain('curatedConflict');
   });
 
   it('drops a held row the curator has already answered, at either level', async () => {
@@ -789,12 +795,13 @@ describe('getReviewQueue', () => {
     // being proposed to them again.
     //
     // Both halves carry it, keyed differently: the object's own field by name,
-    // a part's by the pair the record names. And by value on both, so a source
+    // a part's by the record, the work or the point the entry names. And by value on both, so a source
     // that comes back with something different is heard.
     const sql = await capturedQueueSql('held');
     expect(sql).toContain('experience_held_decisions');
-    expect(sql).toContain('d.part_kind IS NULL');
-    expect(sql).toContain('d.part_ref IS NOT DISTINCT FROM');
+    expect(sql).toContain('d.record_id IS NULL AND d.treasure_id IS NULL');
+    expect(sql).toContain('d.treasure_id = ');
+    expect(sql).toContain("d.value = COALESCE(cf.new, 'null'::jsonb)");
     expect(sql).toMatch(/d\.value = COALESCE\([^)]*->'new', 'null'::jsonb\)/);
     // The row-level guard as well as the field-level one: a card whose every
     // held row is answered must not stand with nothing on it.
@@ -1059,11 +1066,11 @@ describe('getReviewQueue', () => {
     // declared gone replaces nothing the card could mark.
     expect(sql).toContain('pair.id AS coordinates_move_point_id');
     expect(sql).toMatch(/ORDER BY el\.id IS DISTINCT FROM pair\.id,\s+NOT EXISTS \(/);
-    expect(sql).toContain("f->>'field' = 'location' AND (f->>'held')::boolean");
+    expect(sql).toContain("cf.field = 'location' AND cf.held");
     // Asked of the change row the publish reads, and of nothing a curator has
     // claimed since: the publish skips a claimed field, and the point with it.
     expect(sql).toMatch(/AND experience_id = e\.id\s+ORDER BY id DESC LIMIT 1\) AS held/);
-    expect(sql).toContain("AND NOT COALESCE(e.curated_fields ? 'location', false)");
+    expect(sql).toContain("AND NOT ('location' = ANY(e.curated_fields))");
     expect(sql).toContain('COUNT(*) FILTER (WHERE on_show_elsewhere)::int AS on_show');
     // On show means the reader's whole question, asked of another museum's link.
     expect(sql).toMatch(/shown\.experience_id <> e\.id\s+AND /);

@@ -521,7 +521,7 @@ describe('publishing the held fields of an object\'s parts', () => {
     expect(lock.sql).toContain('FOR UPDATE OF el');
     expect(lock.params).toEqual([5, '985ter-001', 'uKhahlamba Drakensberg Park']);
     expect(lock.sql).toMatch(/ORDER BY cand\.named DESC, cand\.renamed DESC, cand\.id/);
-    expect(lock.sql).toContain("el.curated_fields ? 'name' AS renamed");
+    expect(lock.sql).toContain("('name' = ANY(el.curated_fields)) AS renamed");
     // And the name term compares by the store rule on both sides: the record
     // holds the name as the run saw it, which before #835 could carry the run
     // of spaces migration 047 has since taken out of the row.

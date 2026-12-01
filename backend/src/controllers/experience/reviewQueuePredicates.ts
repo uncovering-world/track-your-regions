@@ -17,6 +17,7 @@
  * the other (`db/readerPredicates.ts` sets the same rule).
  */
 
+import { hasChangeFieldSql } from '../../db/changeFields.js';
 import { approximatePointOpenSql } from '../../services/sync/pointHints.js';
 import {
   MEMBERSHIPS, admissionAnsweredSql, admissionPinnedSql, membershipAdmittedSql, membershipCrowdedSql, membershipOfferedSql,
@@ -234,7 +235,7 @@ export function withdrawnContainerOpenSql(e = 'e'): string {
  */
 export function conflictChangeOpenSql(e = 'e', ch = 'ch', l = 'l'): string {
   return `${l}.mode = 'live'
-    AND ${ch}.changed_fields @> '[{"curatedConflict": true}]'
+    AND ${hasChangeFieldSql(ch, 'cf.curated_conflict')}
     AND NOT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} seen
                       JOIN experience_sync_logs prev ON prev.id = seen.last_seen_sync_log_id
                      WHERE seen.experience_id = ${e}.id

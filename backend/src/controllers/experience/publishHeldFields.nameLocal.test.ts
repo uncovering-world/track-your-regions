@@ -9,9 +9,7 @@
  * would write the run's whole map and take the other five with it, which is the
  * defect the per-row shape exists to remove.
  *
- * A card filed before that change carries the older shape — one `nameLocal`
- * entry holding the whole map — and stands until a run re-proposes (ADR-0039
- * decision 4), so both are live and both are here. Its own file beside
+ * Its own file beside
  * `publishHeldFields.metadata.test.ts` for the reason that one left
  * `publishController.test.ts`: one server, several files, the client and the
  * helpers shared through `publishController.fixtures.ts`.
@@ -174,8 +172,8 @@ describe('the local names, which no single entry describes', () => {
 
   it('gives a claimed column back to the curator, every language of it', async () => {
     grantScope();
-    // `name_local` is claimed whole — the upsert's guard is `curated_fields ?
-    // 'name_local'`, and no editor writes one language — so the claim covers
+    // `name_local` is claimed whole — the upsert's guard is the
+    // claim on 'name_local', and no editor writes one language — so the claim covers
     // every entry under it. `claimKeyFor`'s family lookup is what reaches them;
     // without it each `nameLocal.<lang>` would name itself, match no claim, and
     // be written straight over the curator's map.
@@ -194,42 +192,5 @@ describe('the local names, which no single entry describes', () => {
       appliedFields: [],
       claimedFieldsSkipped: ['nameLocal.en', 'nameLocal.ko'],
     }));
-  });
-
-  describe('a card filed before a run recorded one language at a time', () => {
-    it('replaces the column wholesale from the map the entry carries', async () => {
-      grantScope();
-      // Such an entry named the whole column on both sides, so what it proposes
-      // *is* the map — and a merge that kept a stored language its `old`
-      // mentions would put back one the source dropped. The shape is live
-      // because a changeset is what happened and is never rewritten.
-      const { client, queries } = held(
-        { en: 'Getbol, Korean Tidal Flats (Phase II)', fr: 'Getbol' },
-        [{
-          field: 'nameLocal',
-          old: { en: 'Getbol, Korean Tidal Flats (Phase II)', fr: 'Getbol' },
-          new: { en: 'Getbol, Korean Tidal Flats', ko: '한국의 갯벌' },
-          held: true,
-        }],
-      );
-
-      await publish({ heldFields: ['nameLocal'], expectedSyncLogId: 53 }, client);
-
-      expect(written(queries)).toEqual({ en: 'Getbol, Korean Tidal Flats', ko: '한국의 갯벌' });
-    });
-
-    it('writes an empty map where the source stopped publishing local names', async () => {
-      grantScope();
-      // `null` on the proposal's own side, which the merge reads as the entry
-      // speaking for everything its `old` names and offering nothing back.
-      const { client, queries } = held(
-        { en: 'Getbol' },
-        [{ field: 'nameLocal', old: { en: 'Getbol' }, new: null, held: true }],
-      );
-
-      await publish({ expectedSyncLogId: 53 }, client);
-
-      expect(written(queries)).toEqual({});
-    });
   });
 });

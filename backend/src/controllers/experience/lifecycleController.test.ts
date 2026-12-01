@@ -504,7 +504,7 @@ describe('setExperienceAdmission', () => {
 
     const update = queries.find(q => q.sql.includes('UPDATE source_records'))!;
     expect(update.params[1]).toBe('admitted');
-    expect(JSON.parse(String(update.params[3]))).toContain('admission');
+    expect(update.params[3]).toContain('admission');
     // This row was already `auto` — visible before the rule caught it — so
     // putting it back publishes nothing; see the `pending` cases below for the
     // publish path itself.
@@ -523,7 +523,7 @@ describe('setExperienceAdmission', () => {
 
     const update = queries.find(q => q.sql.includes('UPDATE source_records'))!;
     expect(update.params[1]).toBe('admitted');
-    expect(JSON.parse(String(update.params[3]))).not.toContain('admission');
+    expect(update.params[3]).not.toContain('admission');
     const log = queries.find(q => q.sql.includes('INSERT INTO experience_curation_log'))!;
     expect(JSON.parse(String(log.params[4]))).toMatchObject({ pinned: false });
   });
@@ -585,7 +585,7 @@ describe('setExperienceAdmission', () => {
       makeRes() as never);
 
     const update = queries.find(q => q.sql.includes('UPDATE source_records'))!;
-    expect(JSON.parse(String(update.params[3]))).toContain('admission');
+    expect(update.params[3]).toContain('admission');
   });
 
   it('leaves a confirmed row refused, and pins that too', async () => {
@@ -601,7 +601,7 @@ describe('setExperienceAdmission', () => {
     expect(update.params[1]).toBe('refused');
     // Pinned either way: a curator who looked at the thing outranks the rule in
     // both directions, so a later run must not re-admit a confirmed row.
-    expect(JSON.parse(String(update.params[3]))).toContain('admission');
+    expect(update.params[3]).toContain('admission');
   });
 
   it('keeps the reason on a confirmed row and drops it from an overridden one', async () => {

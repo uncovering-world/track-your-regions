@@ -1,4 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { insertChange, type SpecField } from '../../testSupport/changes.js';
 import type { PoolClient } from 'pg';
 import { pool } from '../../db/index.js';
 import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
@@ -100,16 +101,12 @@ async function nextRun() {
 }
 
 /** The run's record of what it read against the claim, which the review page asks about. */
-async function conflictRun(changes: unknown[]): Promise<number> {
+async function conflictRun(changes: SpecField[]): Promise<number> {
   const log = await pool.query<{ id: number }>(
     `INSERT INTO experience_sync_logs (source_id, status, completed_at) VALUES (1, 'success', NOW()) RETURNING id`,
   );
   syncLogs.push(log.rows[0].id);
-  await pool.query(
-    `INSERT INTO experience_sync_changes (sync_log_id, experience_id, external_id, change_type, changed_fields)
-     VALUES ($1, $2, $3, 'conflict', $4)`,
-    [log.rows[0].id, SEVILLE, String(SEVILLE), JSON.stringify(changes)],
-  );
+  await insertChange(pool, { syncLogId: log.rows[0].id, experienceId: SEVILLE, externalId: String(SEVILLE), changeType: 'conflict', fields: changes });
   return log.rows[0].id;
 }
 
@@ -230,11 +227,7 @@ describe('a curator\'s correction of a World Heritage fact', () => {
     );
     syncLogs.push(log.rows[0].id);
     const held = [{ field: 'heritage.danger', old: [], new: [{ from: on(2013), ended: false, until: null }], significance: 'major', held: true }];
-    await pool.query(
-      `INSERT INTO experience_sync_changes (sync_log_id, experience_id, external_id, change_type, changed_fields)
-       VALUES ($1, $2, $3, 'held', $4)`,
-      [log.rows[0].id, COLOGNE, String(COLOGNE), JSON.stringify(held)],
-    );
+    await insertChange(pool, { syncLogId: log.rows[0].id, experienceId: COLOGNE, externalId: String(COLOGNE), changeType: 'held', fields: held });
     await pool.query('UPDATE source_records SET pending_change_sync_log_id = $2 WHERE id = $1', [records[COLOGNE], log.rows[0].id]);
     await correctPlaceHeritage({
       params: params(COLOGNE), caller: admin,

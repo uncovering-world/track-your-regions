@@ -52,7 +52,7 @@ export const CURATOR = { id: 7, role: 'curator' as const };
 export const ADMIN = { id: 1, role: 'admin' as const };
 
 /**
- * One entry of a gated run's `changed_fields`, as the changeset stores it.
+ * One field a gated run proposed, as its field row reads (`changeFieldsSql`).
  *
  * `held` is stated on every fixture that stands for a gate-held field, because
  * that is what the writer now keys on (#519): a fixture leaving it out describes a
@@ -206,8 +206,15 @@ function answer(sql: string, opts: ClientOptions, params: unknown[]): { rows: un
       works: (params[3] as number[] | null) ?? reached.works,
     }] };
   }
-  if (sql.includes('experience_sync_changes') && sql.includes('SELECT changed_fields')) {
+  if (sql.includes('experience_sync_changes') && sql.includes('AS changed_fields, contents FROM')) {
     return { rows: proposalRow(opts) };
+  }
+  // The record or work a held part's answer is keyed by (`recordHeldAnswers`,
+  // ADR-0225 decision 3): a place's part resolves to a record, a museum's work to
+  // a treasure, whatever name the changeset gave it.
+  if (sql.includes('AS record,') && sql.includes('AS work')) {
+    const kind = params[1];
+    return { rows: [{ record: kind === 'locations' ? 901 : null, work: kind === 'treasures' ? 902 : null, location: null }] };
   }
   // Which rows of that proposal already carry an answer. Read off the same
   // table, which is why this arm sits above nothing and is keyed on the

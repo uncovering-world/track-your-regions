@@ -150,7 +150,7 @@ describe("a curator's correction of a part's point (ADR-0156)", () => {
 
   it("takes an older claim on the point's name onto the part, so the list renames the point again", async () => {
     const before = await luxor();
-    await pool.query(`UPDATE experience_locations SET curated_fields = '["name"]' WHERE id = $1`, [before.point_id]);
+    await pool.query(`UPDATE experience_locations SET curated_fields = '{name}' WHERE id = $1`, [before.point_id]);
     await editLocation({
       params: { locationId: before.point_id },
       body: { name: 'Temple of Luxor' },

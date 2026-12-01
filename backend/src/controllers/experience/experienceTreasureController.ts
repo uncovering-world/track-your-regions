@@ -27,6 +27,7 @@ import type {
   idParamSchema, markTreasureViewedBodySchema, treasureIdParamSchema, viewedTreasureIdsQuerySchema,
 } from '../../types/index.js';
 import { placeAtWriteSql } from '../../db/visits.js';
+import { claimedSql } from '../../db/claims.js';
 
 /**
  * Get contents (treasures) for an experience
@@ -48,7 +49,7 @@ export async function getExperienceTreasures(
       -- Whether anyone has vouched for the order the makers are stored in. The
       -- stored order is a query planner's, not the source's (ADR-0040), so a row
       -- leads with a name only where a curator claimed the column.
-      t.curated_fields ? 'artists' AS artists_curated, t.year,
+      ${claimedSql('t', 'artists')} AS artists_curated, t.year,
       -- And the whole set beside it, for the curator's half of the same row: a
       -- title or a year a curator corrected reads as the source's unless the row
       -- says otherwise, and the correction is offered from this list (#731).

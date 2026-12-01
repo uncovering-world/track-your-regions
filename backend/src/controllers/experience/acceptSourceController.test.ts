@@ -169,7 +169,7 @@ describe('acceptSourceValue', () => {
     expect(update?.sql).toContain('name = $2');
     expect(update?.params).toContain('Renamed upstream');
     // 'name' released, 'subtitle' still claimed
-    expect(update?.params).toContain(JSON.stringify(['subtitle']));
+    expect(update?.params).toContainEqual(['subtitle']);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ fromSyncLogId: 9 }));
   });
 
@@ -327,7 +327,7 @@ describe('acceptSourceValue', () => {
     expect(update.params).toContainEqual(['IT']);
     // The one metadata key, merged over what is stored rather than the column replaced.
     expect(update.params).toContain(JSON.stringify({ website: 'https://source.example', imageCredit: null }));
-    expect(update.params).toContain(JSON.stringify(['name']));
+    expect(update.params).toContainEqual(['name']);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
       applied: ['tags', 'countryCodes', 'metadata.website'], released: [],
     }));
@@ -348,7 +348,7 @@ describe('acceptSourceValue', () => {
     );
 
     const update = queries.find(q => q.sql.includes('UPDATE experiences'));
-    expect(update?.params).toContain(JSON.stringify(['metadata.website']));
+    expect(update?.params).toContainEqual(['metadata.website']);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ applied: ['metadata.wikipediaUrl'] }));
   });
 
@@ -421,7 +421,7 @@ describe('acceptSourceValue', () => {
     );
 
     const release = queries.find(q => q.sql.includes('UPDATE experience_locations'));
-    expect(release?.sql).toContain("el.curated_fields - 'location'");
+    expect(release?.sql).toContain("array_remove(el.curated_fields, 'location')");
     // The pin the anchor was taken from, not every claiming point: a second
     // corrected point of the same object never raised this card, and undoing its
     // correction in answer to one about the anchor is destroying curated work.
@@ -620,9 +620,7 @@ describe('acceptSourceValue', () => {
     const update = queries.find(q => q.sql.includes('UPDATE experiences'))!;
     expect(update.sql).toContain('image_url = ');
     expect(update.params).toContain(JSON.stringify({ website: 'https://curator.example' }));
-    const claims = String((update.params as unknown[]).find(
-      (v) => typeof v === 'string' && v.startsWith('['),
-    ));
+    const claims = String((update.params as unknown[]).filter(Array.isArray).at(-1));
     expect(claims).not.toContain('metadata.imageCredit');
     expect(claims).not.toContain('image_url');
   });
@@ -739,9 +737,7 @@ describe('acceptSourceValue', () => {
 
     const update = queries.find(q => q.sql.includes('UPDATE experiences'))!;
     expect(update.sql).not.toContain('metadata = ');
-    const claims = String((update.params as unknown[]).find(
-      (v) => typeof v === 'string' && v.startsWith('['),
-    ));
+    const claims = String((update.params as unknown[]).filter(Array.isArray).at(-1));
     expect(claims).toContain('metadata.imageCredit');
   });
 

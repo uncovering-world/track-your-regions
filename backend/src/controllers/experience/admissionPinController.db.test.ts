@@ -40,7 +40,7 @@ async function pinned(id: number, name: string, admission: 'admitted' | 'refused
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, admission_code, admission_evidence,
        curated_fields, admission_pin_verdict, admission_pin_code, admission_pin_evidence)
      SELECT $1, s.kind_id, s.id, $2, $3::text, CASE WHEN $3::text = 'refused' THEN $4::text END,
-            CASE WHEN $3::text = 'refused' THEN $5::jsonb END, '["admission"]', 'refused', $4::text, $5::jsonb
+            CASE WHEN $3::text = 'refused' THEN $5::jsonb END, '{admission}', 'refused', $4::text, $5::jsonb
        FROM experience_sources s WHERE s.name = 'Art Museums' RETURNING id`,
     [id, `Q${id}001`, admission, reason.code, JSON.stringify(reason.evidence)],
   )).rows[0].id;
@@ -70,7 +70,7 @@ const caller = () => ({ id: adminId, role: 'admin' }) as Express.User;
 const membership = async (id: number) => (await pool.query<{
   admission: string; pinned: boolean; answered: boolean; pin_code: string | null;
 }>(
-  `SELECT admission, curated_fields ? 'admission' AS pinned, ${admissionAnsweredSql('m')} AS answered,
+  `SELECT admission, ('admission' = ANY(curated_fields)) AS pinned, ${admissionAnsweredSql('m')} AS answered,
           admission_pin_code AS pin_code
      FROM source_records m WHERE id = $1`,
   [memberships[id]],

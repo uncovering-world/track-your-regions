@@ -1,4 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { insertChange, type SpecField } from '../../testSupport/changes.js';
 import { pool } from '../../db/index.js';
 import { creditForOneImage } from '../../services/sync/imageCredit.js';
 import { editExperience } from './curationEditController.js';
@@ -58,7 +59,7 @@ const pointer = async () => (await pool.query<{ pending_change_sync_log_id: numb
 )).rows[0].pending_change_sync_log_id;
 
 /** The run whose proposal the gate held, with `fields` on its changeset. */
-async function heldRun(fields: object[]): Promise<void> {
+async function heldRun(fields: SpecField[]): Promise<void> {
   if (syncLog) {
     await pool.query('UPDATE source_records SET pending_change_sync_log_id = NULL WHERE experience_id = $1', [PLACE]);
     await pool.query('DELETE FROM experience_sync_logs WHERE id = $1', [syncLog]);
@@ -66,11 +67,7 @@ async function heldRun(fields: object[]): Promise<void> {
   syncLog = (await pool.query<{ id: number }>(
     `INSERT INTO experience_sync_logs (source_id, status, completed_at) VALUES (6, 'success', NOW()) RETURNING id`,
   )).rows[0].id;
-  await pool.query(
-    `INSERT INTO experience_sync_changes (sync_log_id, experience_id, external_id, change_type, changed_fields)
-     VALUES ($1, $2, 'Q9470001', 'held', $3)`,
-    [syncLog, PLACE, JSON.stringify(fields)],
-  );
+  await insertChange(pool, { syncLogId: syncLog, experienceId: PLACE, externalId: 'Q9470001', changeType: 'held', fields });
   await pool.query(
     'UPDATE source_records SET pending_change_sync_log_id = $2 WHERE experience_id = $1',
     [PLACE, syncLog],

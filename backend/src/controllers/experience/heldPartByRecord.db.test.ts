@@ -25,6 +25,8 @@ const CURATOR = '00000000-0000-4000-8000-000000009980';
 
 let run: LocationWriteRun;
 let curator = 0;
+/** The UNESCO run whose proposals the answers are about: every answer is its source's. */
+let syncLog = 0;
 
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experience_held_decisions WHERE experience_id = ANY($1::int[])', [[THEBES, KARNAK_SITE]]);
@@ -35,6 +37,8 @@ async function clear(): Promise<void> {
   );
   await pool.query('DELETE FROM experiences WHERE id = $1', [THEBES]);
   await pool.query('DELETE FROM users WHERE uuid = $1', [CURATOR]);
+  if (syncLog) await pool.query('DELETE FROM experience_sync_logs WHERE id = $1', [syncLog]);
+  syncLog = 0;
 }
 
 beforeEach(async () => {
@@ -43,6 +47,9 @@ beforeEach(async () => {
     `SELECT id, kind_id FROM experience_sources WHERE name = 'UNESCO World Heritage Sites'`,
   )).rows[0];
   run = { syncLogId: null, sourceId: source.id, components: true };
+  syncLog = (await pool.query<{ id: number }>(
+    `INSERT INTO experience_sync_logs (source_id, status, completed_at) VALUES ($1, 'success', NOW()) RETURNING id`, [source.id],
+  )).rows[0].id;
   await pool.query(
     `INSERT INTO experiences (id, source_id, external_id, name, location)
      VALUES ($1, $2, '9980', 'Ancient Thebes (held fixture)', ST_SetSRID(ST_MakePoint(32.65, 25.71), 4326))`,
@@ -78,7 +85,7 @@ async function refuseSubtitle(ref: string, name: string): Promise<void> {
   const client: PoolClient = await pool.connect();
   try {
     await recordHeldAnswers(client, THEBES, curator, 'refused',
-      [{ row: { kind: 'locations', ref, name, field: 'subtitle' }, value: 'A temple on the Nile' }], null);
+      [{ row: { kind: 'locations', ref, name, field: 'subtitle' }, value: 'A temple on the Nile' }], syncLog);
   } finally {
     client.release();
   }
@@ -104,10 +111,10 @@ async function moveAnswers(from: number, to: number, only?: number[]): Promise<n
 /** Whether a changeset entry naming `ref` and `name`, proposing the refused subtitle, is answered. */
 async function answered(ref: string, name: string): Promise<boolean> {
   return (await pool.query<{ answered: boolean }>(
-    `SELECT ${heldPartAnsweredSql('$1::int', "'locations'", 'c', 'f')} AS answered
+    `SELECT ${heldPartAnsweredSql('$1::int', "'locations'", '$4::int', 'c', 'f')} AS answered
        FROM (SELECT $2::jsonb AS c, $3::jsonb AS f) entry`,
     [THEBES, JSON.stringify({ item: { ref, name } }),
-      JSON.stringify({ field: 'subtitle', new: 'A temple on the Nile', held: true })],
+      JSON.stringify({ field: 'subtitle', new: 'A temple on the Nile', held: true }), syncLog],
   )).rows[0].answered;
 }
 
@@ -157,20 +164,38 @@ describe("a held field of a serial site's part is answered by its record (ADR-02
     );
     await refuseSubtitle(LUXOR.externalRef, 'Luxor Temple of Amun');
 
-    const stored = await pool.query<{ part_name: string }>(
-      'SELECT part_name FROM experience_held_decisions WHERE experience_id = $1', [THEBES],
+    const stored = await pool.query<{ record_id: number; source_id: number | null }>(
+      'SELECT record_id, source_id FROM experience_held_decisions WHERE experience_id = $1', [THEBES],
     );
-    expect(stored.rows).toEqual([{ part_name: 'Luxor Temple of Amun' }]);
+    // A part's fact is answered by value for every source's run (#1599): no source is named.
+    expect(stored.rows).toEqual([{ record_id: await recordOf(LUXOR.externalRef, LUXOR.name), source_id: null }]);
   });
 
-  it('matches an entry no record answers by its name, as before', async () => {
+  it('asks nothing about an entry no record answers, and records nothing for it', async () => {
     await refuseSubtitle('87-099', 'A chapel no record names');
 
     expect(await answered('87-099', 'A chapel no record names')).toBe(true);
-    const stored = await pool.query<{ record_id: number | null }>(
-      'SELECT record_id FROM experience_held_decisions WHERE experience_id = $1', [THEBES],
-    );
-    expect(stored.rows).toEqual([{ record_id: null }]);
+    const stored = await pool.query('SELECT 1 FROM experience_held_decisions WHERE experience_id = $1', [THEBES]);
+    expect(stored.rows).toEqual([]);
+  });
+
+  it("answers another source's run proposing the same value too (#1599)", async () => {
+    await refuseSubtitle(LUXOR.externalRef, LUXOR.name);
+    const other = (await pool.query<{ id: number }>(
+      `INSERT INTO experience_sync_logs (source_id, status, completed_at)
+       VALUES ((SELECT id FROM experience_sources WHERE name = 'Archaeology'), 'success', NOW()) RETURNING id`,
+    )).rows[0].id;
+    try {
+      const asOther = await pool.query<{ answered: boolean }>(
+        `SELECT ${heldPartAnsweredSql('$1::int', "'locations'", '$4::int', 'c', 'f')} AS answered
+           FROM (SELECT $2::jsonb AS c, $3::jsonb AS f) entry`,
+        [THEBES, JSON.stringify({ item: { ref: LUXOR.externalRef, name: LUXOR.name } }),
+          JSON.stringify({ field: 'subtitle', new: 'A temple on the Nile', held: true }), other],
+      );
+      expect(asOther.rows[0].answered).toBe(true);
+    } finally {
+      await pool.query('DELETE FROM experience_sync_logs WHERE id = $1', [other]);
+    }
   });
 
   it("keys a folded site's answer by the survivor's record of the same part, and back on the undo", async () => {
@@ -190,9 +215,9 @@ describe("a held field of a serial site's part is answered by its record (ADR-02
       [part, KARNAK_SITE, LUXOR.externalRef],
     )).rows[0].id;
     await pool.query(
-      `INSERT INTO experience_held_decisions (experience_id, part_kind, part_ref, part_name, field, answer, value, decided_by, record_id)
-       VALUES ($1, 'locations', $2, $3, 'subtitle', 'refused', '"A temple on the Nile"', $4, $5)`,
-      [KARNAK_SITE, LUXOR.externalRef, LUXOR.name, curator, folded],
+      `INSERT INTO experience_held_decisions (experience_id, field, answer, value, decided_by, record_id)
+       VALUES ($1, 'subtitle', 'refused', '"A temple on the Nile"', $2, $3)`,
+      [KARNAK_SITE, curator, folded],
     );
 
     // The merge leaves the folded site's record where it is; the answer goes to Thebes, keyed by Thebes' record.

@@ -8,6 +8,7 @@
  * field back to the source (ADR-0021). The moved text is unchanged.
  */
 
+import { CHANGE_FIELDS, changeFieldsSql } from '../../db/changeFields.js';
 import type { z } from 'zod/v4';
 import type { AcceptSourceResult } from '../../api/responses/curation.js';
 import type { PoolClient } from 'pg';
@@ -152,13 +153,13 @@ export async function acceptSourceUnderLock(
 async function proposedPictureCredit(experienceId: number, fields: string[] | 'all'): Promise<PictureCredit | null> {
   if (fields !== 'all' && !fields.includes('imageUrl')) return null;
   const proposal = await pool.query<{ url: unknown }>(`
-    SELECT f->'new' AS url
+    SELECT cf.new AS url
       FROM experience_sync_changes ch
       JOIN experience_sync_logs l ON l.id = ch.sync_log_id
       JOIN experiences e ON e.id = ch.experience_id
-      CROSS JOIN LATERAL jsonb_array_elements(ch.changed_fields) f
+      JOIN ${CHANGE_FIELDS} cf ON cf.change_id = ch.id
      WHERE ch.experience_id = $1 AND ${conflictChangeOpenSql('e', 'ch', 'l')}
-       AND f->>'field' = 'imageUrl' AND (f->>'curatedConflict')::boolean
+       AND cf.field = 'imageUrl' AND cf.curated_conflict
      ORDER BY ch.id DESC
      LIMIT 1
   `, [experienceId]);
@@ -303,7 +304,8 @@ async function applyProposedFields(
     // through. The proposing source's membership in its kind is what the
     // answer is about.
     const proposal = await client.query(`
-      SELECT ch.sync_log_id, l.source_id, ch.changed_fields, ch.contents, m.id AS membership_id, m.kind_id
+      SELECT ch.sync_log_id, l.source_id, ${changeFieldsSql('ch')} AS changed_fields, ch.contents,
+             m.id AS membership_id, m.kind_id
       FROM experience_sync_changes ch
       JOIN experience_sync_logs l ON l.id = ch.sync_log_id
       JOIN experiences e ON e.id = ch.experience_id
@@ -341,7 +343,7 @@ async function applyProposedFields(
     const proposingSource = proposal.rows[0].source_id as number;
     const claimed = [...placeClaims, ...await membershipClaimsBy(client, locked.lock, proposingSource)];
 
-    const changedFields = proposal.rows[0].changed_fields as Array<{ field: string; new: unknown; curatedConflict?: boolean; held?: boolean }>;
+    const changedFields = (proposal.rows[0].changed_fields ?? []) as Array<{ field: string; new: unknown; curatedConflict?: boolean; held?: boolean }>;
     const proposed = changedFields.filter(f => f.curatedConflict && (fields === 'all' || fields.includes(f.field)));
     if (proposed.length === 0) {
       return await refuse('The requested fields carry no source proposal');
@@ -445,8 +447,8 @@ async function applyProposedFields(
     if (placeOpen.length > 0 || Object.keys(linesTaken).length > 0) {
       await updateExperienceColumns(client, locked.lock, [
         ...writes.assignments,
-        `curated_fields = $${values.length + 2}::jsonb`,
-      ], [...values, JSON.stringify(remaining)]);
+        `curated_fields = $${values.length + 2}::varchar[]`,
+      ], [...values, remaining]);
     }
     await acceptTypeOnSourceMembership(client, locked.lock, proposingSource, typeAccepted);
     const heritageWritten = await acceptHeritageFields(client, locked.lock, proposal.rows[0].membership_id as number | null, open);

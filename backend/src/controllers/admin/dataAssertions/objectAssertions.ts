@@ -25,6 +25,7 @@ import { PROPOSAL_ROWS_SQL } from '../../../services/sync/mergeProposalFinder.js
 import { count, text } from './assertion.js';
 import type { CatalogueAssertion } from './assertion.js';
 import { offeredLocationSql, publishedContentSql } from '../../../db/readerPredicates.js';
+import { claimedSql } from '../../../db/claims.js';
 
 /**
  * A work naming several makers in an order nobody has confirmed.
@@ -80,7 +81,7 @@ const workMakersUnconfirmed: CatalogueAssertion = {
                t.artists[1] AS first_maker
           FROM treasures t
          WHERE array_length(t.artists, 1) > 1
-           AND NOT (t.curated_fields ? 'artists')
+           AND NOT (${claimedSql('t', 'artists')})
            -- A work nobody has passed is not yet a work anybody is being misled
            -- by: it is invisible, and the first thing a curator does with it is
            -- decide whether it belongs at all. Its makers *are* stored in full —

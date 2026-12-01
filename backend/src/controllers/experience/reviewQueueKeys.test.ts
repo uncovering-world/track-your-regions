@@ -22,6 +22,7 @@ import {
   conflictChangeOpenSql, mergeProposalOpenSql, pairMembershipSql, visitQuestionOpenSql,
 } from './reviewQueuePredicates.js';
 import { contentsWaitingSql } from './waitingCounts.js';
+import { firstAskedSql } from '../../db/changeFields.js';
 import { membershipOfferedSql } from '../../db/membership.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceCurationRoutes } from '../../routes/experienceRoutes.js';
@@ -70,11 +71,13 @@ describe('queryQueueKeys', () => {
     // Off the run that first asked (ADR-0174), the newest changeset row's own where none is stamped.
     expect(conflict).toContain('q.first_asked_at AS asked_at');
     expect(conflict).toContain('COALESCE(fl.completed_at, l.completed_at) AS first_asked_at');
-    expect(conflict).toContain('LEFT JOIN experience_sync_logs fl ON fl.id = ch.conflict_first_sync_log_id');
+    expect(conflict).toContain(`(SELECT ${firstAskedSql('ch', 'curatedConflict')} AS run) first`);
+    expect(conflict).toContain('LEFT JOIN experience_sync_logs fl ON fl.id = first.run');
     const waiting = between(sql, "SELECT 'waiting'", "SELECT 'withdrawn'");
     expect(waiting).toContain("l.completed_at AS asked_at, 'arrival'::text AS sub");
     expect(waiting).toContain("COALESCE(fl.completed_at, l.completed_at), 'held'");
-    expect(waiting).toContain('LEFT JOIN experience_sync_logs fl ON fl.id = ch.held_first_sync_log_id');
+    expect(waiting).toContain(`(SELECT ${firstAskedSql('ch', 'held')} AS run) first`);
+    expect(waiting).toContain('LEFT JOIN experience_sync_logs fl ON fl.id = first.run');
     expect(waiting).toContain('JOIN experience_sync_logs l ON l.id = m.pending_change_sync_log_id');
     const contents = between(sql, 'GREATEST(', "), 'contents'");
     expect(contents).toContain('max(el.created_at)');
@@ -93,7 +96,10 @@ describe('queryQueueKeys', () => {
     const [sql, params] = lastCall();
     expect(sql).toMatch(/k\.run_id = \$\d+\s+OR \(k\.kind IN \('waiting', 'conflict'\) AND EXISTS \(/);
     // A held card is found by a run that held its values again, a conflict card by one that met the claim again.
-    expect(sql).toMatch(/CASE k\.kind WHEN 'waiting' THEN again\.held_first_sync_log_id\s+ELSE again\.conflict_first_sync_log_id END IS NOT NULL/);
+    expect(sql.replace(/\s+/g, ' ')).toContain(
+      `CASE k.kind WHEN 'waiting' THEN ${firstAskedSql('again', 'held')} ELSE ${firstAskedSql('again', 'curatedConflict')} END IS NOT NULL`
+        .replace(/\s+/g, ' '),
+    );
     expect(params).toContain(430);
   });
 
@@ -141,7 +147,7 @@ describe('queryQueueKeys', () => {
     const [sql] = lastCall();
     expect(sql).toContain("SELECT 'pin-question', 9, e.id, e.name");
     expect(sql).toContain('(array_agg(m.admission_question_sync_log_id ORDER BY m.admission_questioned_at DESC))[1]');
-    expect(sql).toContain("m.curated_fields ? 'admission' AND m.admission_questioned_at IS NOT NULL");
+    expect(sql).toContain("('admission' = ANY(m.curated_fields)) AND m.admission_questioned_at IS NOT NULL");
   });
 
   it('files a question about a place with nothing to see under the run that asked it (#1770)', async () => {

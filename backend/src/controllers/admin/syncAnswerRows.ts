@@ -181,7 +181,9 @@ export function syncLogDetailOf(
 // ---------------------------------------------------------------------------
 
 export type SyncChangeRow = Pick<ExperienceSyncChangesRow,
-  'id' | 'experience_id' | 'external_id' | 'name_snapshot' | 'changed_fields' | 'contents' | 'error'> & {
+  'id' | 'experience_id' | 'external_id' | 'name_snapshot' | 'contents' | 'error'> & {
+  /** The change's field rows in their record's shape (`changeFieldsSql`), NULL where it has none. */
+  changed_fields: unknown;
   change_type: SyncChange['change_type'];
   significance: SyncChange['significance'];
 };

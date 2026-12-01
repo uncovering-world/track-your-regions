@@ -32,6 +32,7 @@ import { pointOfComponentSql, shownBySql } from '../../db/placePoints.js';
 import {
   followTheirPoints, isPartField, writePartFields, writePartItems, type PartField, type PartWrite,
 } from '../../db/partFieldsWriter.js';
+import { claimedSql, withoutClaimSql } from '../../db/claims.js';
 
 /** `AND id = ANY($2)` where the caller named points, nothing where it meant all of them. */
 /**
@@ -358,11 +359,11 @@ export async function correctPoint(
                             THEN ST_SetSRID(ST_MakePoint($4, $5), 4326)
                             ELSE location END,
             -- A point a curator placed is no longer the list's rough one (#1853).
-            approximate = CASE WHEN $6::jsonb ? 'location' THEN NULL ELSE approximate END,
-            curated_fields = $6::jsonb
+            approximate = CASE WHEN 'location' = ANY($6::varchar[]) THEN NULL ELSE approximate END,
+            curated_fields = $6::varchar[]
       WHERE id = $1 AND ${shownBySql('experience_locations', 'ARRAY[$7::int]')}`,
     [locationId, correction.name, correction.movesPoint, correction.longitude, correction.latitude,
-      JSON.stringify(correction.curatedFields), lock.id],
+      [...correction.curatedFields], lock.id],
   );
   await followTheirPoints(client, lock, [locationId]);
 }
@@ -532,10 +533,10 @@ export async function releaseAnchorPointClaim(
     `UPDATE experience_locations el
         -- Qualified on the right-hand side: both tables carry the column, and
         -- unqualified it is ambiguous rather than wrong-but-working.
-        SET curated_fields = el.curated_fields - 'location'
+        SET curated_fields = ${withoutClaimSql('el', 'location')}
        FROM experiences e
       WHERE e.id = $1 AND ${shownBySql('el', 'ARRAY[e.id]')}
-        AND el.curated_fields ? 'location'
+        AND ${claimedSql('el', 'location')}
         AND el.location = e.location
       RETURNING el.id, el.external_ref, el.name`,
     [lock.id],

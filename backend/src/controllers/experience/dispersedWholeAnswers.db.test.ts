@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { insertChange } from '../../testSupport/changes.js';
 import { pool } from '../../db/index.js';
 import { publishUnderLock } from './publishController.js';
 import { acceptSourceUnderLock } from './acceptSourceController.js';
@@ -45,14 +46,10 @@ async function proposal(how: 'held' | 'conflict'): Promise<number> {
   );
   const logId = log.rows[0].id;
   syncLogs.push(logId);
-  await pool.query(
-    `INSERT INTO experience_sync_changes (sync_log_id, experience_id, external_id, change_type, changed_fields)
-     VALUES ($1, $2, '9790', $3, $4)`,
-    [logId, SITE, how, JSON.stringify([{
-      field: 'location', old: STORED, new: MOVED, significance: 'major',
-      curatedConflict: how === 'conflict', held: how === 'held',
-    }])],
-  );
+  await insertChange(pool, {
+    syncLogId: logId, experienceId: SITE, externalId: '9790', changeType: how,
+    fields: [{ field: 'location', old: STORED, new: MOVED, significance: 'major', curatedConflict: how === 'conflict', held: how === 'held' }],
+  });
   if (how === 'held') {
     await pool.query('UPDATE source_records SET pending_change_sync_log_id = $2 WHERE id = $1', [siteMembership, logId]);
   }
@@ -121,7 +118,7 @@ describe("a question about a dispersed whole's point", () => {
 
   it("is answered with the source's value by releasing a claim the whole held from before, writing no point", async () => {
     // A claim anchorToItsPoint wrote while the site was one place of two points.
-    await pool.query(`UPDATE experiences SET curated_fields = '["location"]' WHERE id = $1`, [SITE]);
+    await pool.query(`UPDATE experiences SET curated_fields = '{location}' WHERE id = $1`, [SITE]);
     const logId = await proposal('conflict');
 
     const { result, refusal } = await acceptSourceUnderLock(SITE, userId, null, 'all', logId);
@@ -138,7 +135,7 @@ describe("a question about a dispersed whole's point", () => {
       [siteMembership, STORED.lon, STORED.lat],
     );
     await pool.query('DELETE FROM source_records WHERE whole_id = $1', [SITE]);
-    await pool.query(`UPDATE experiences SET curated_fields = '["location", "name"]' WHERE id = $1`, [SITE]);
+    await pool.query(`UPDATE experiences SET curated_fields = '{location,name}' WHERE id = $1`, [SITE]);
     expect(await site()).toMatchObject({ shape: 'point', lon: STORED.lon });
     await pool.query(
       `INSERT INTO source_records (experience_id, whole_id, source_id, external_id) VALUES ($1, $2, $3, '9790-001')`,

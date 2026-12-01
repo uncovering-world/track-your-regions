@@ -17,6 +17,7 @@
 
 import { VIEW_FIELDS } from '../../db/sourceViews.js';
 import { GATE_PASSES } from '../../services/sync/changeSet.js';
+import { EVIDENCE_DOORS } from '../../services/sync/fieldEvidence.js';
 import { z } from 'zod/v4';
 import { PERIOD_SAYS } from '@tyr/shared/lifetime';
 import { Period } from './periods.js';
@@ -54,9 +55,22 @@ export const ReviewAnswer = z.enum(REVIEW_ANSWERS)
   .describe('The two answers every review row has, and the third two kinds have (#852).');
 export type ReviewAnswer = z.infer<typeof ReviewAnswer>;
 
-// The changeset's record of one field, as the run stored it and the queue
-// serves it. Older runs stored fewer keys: `held` arrived with the gate (#519),
-// and `old` is absent where the stored value was undefined, which JSON drops.
+export const FieldEvidence = z.strictObject({
+  door: z.enum(EVIDENCE_DOORS).describe('What the field was read through.'),
+  of: z.string().describe('The Wikidata item, the World Heritage property\'s number or the OpenStreetMap object.'),
+  statement: z.string().describe('What was read of it: a property (P625), the label or description, a dataset field, the outline.'),
+  readAt: z.iso.date().describe('The day it was read: a Wikidata subset\'s dump day where the run read the subset.'),
+}).describe('What a run read a proposed value from (#2650).');
+export type FieldEvidence = z.infer<typeof FieldEvidence>;
+
+export const PlaceNear = z.strictObject({
+  name: z.string(),
+  what: z.enum(['place', 'region']).describe('A place of the catalogue within 500 m of the point, else the smallest region holding it in the first public world view.'),
+}).describe('What a point is near, named from the catalogue alone.');
+export type PlaceNear = z.infer<typeof PlaceNear>;
+
+// One field a run proposed, as its field row holds it and the queue serves it:
+// `old` is absent where the place held no value, `new` where the source dropped one.
 const changedField = {
   field: z.string(),
   old: z.unknown().describe('The stored value the run found. Absent where there was none.'),
@@ -76,6 +90,10 @@ const changedField = {
   ),
   regionCrossings: z.array(RegionCrossing).optional().describe(
     'On a `location` field of a card: every hierarchy where the move places the place in other regions. Empty where it keeps them.',
+  ),
+  evidence: FieldEvidence.optional().describe('What the run read the proposed value from. Absent where nothing says.'),
+  proposedNear: PlaceNear.nullable().optional().describe(
+    'On a `location` field of a card: what the proposed point is near. Null where nothing of the catalogue is.',
   ),
 };
 

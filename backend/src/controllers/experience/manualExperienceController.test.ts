@@ -137,7 +137,7 @@ describe('createManualExperience curation state', () => {
     await callCreateManualExperience().done;
 
     const insert = mockClientQuery.mock.calls.find(([sql]) => typeof sql === 'string' && sql.includes('INSERT INTO experiences'));
-    expect(insert?.[0]).toContain(`CASE WHEN $4::text IS NOT NULL THEN '["description"]'::jsonb ELSE '[]'::jsonb END`);
+    expect(insert?.[0]).toContain(`CASE WHEN $4::text IS NOT NULL THEN ARRAY['description']::varchar[] ELSE '{}'::varchar[] END`);
   });
 
   it('writes the location verified too - the curator placed the point by hand', async () => {

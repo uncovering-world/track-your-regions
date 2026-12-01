@@ -1,4 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { insertChange } from '../../testSupport/changes.js';
 import { pool } from '../../db/index.js';
 import { publishUnderLock } from './publishController.js';
 import { queryContents } from './reviewQueueContents.js';
@@ -55,11 +56,10 @@ async function heldRun(fields: Array<{ field: string; old: unknown; new: unknown
   );
   const logId = log.rows[0].id;
   syncLogs.push(logId);
-  await pool.query(
-    `INSERT INTO experience_sync_changes (sync_log_id, experience_id, external_id, change_type, changed_fields)
-     VALUES ($1, $2, 'Q9460903', 'held', $3)`,
-    [logId, SITE, JSON.stringify(fields.map((f) => ({ ...f, significance: 'minor', curatedConflict: false, held: true })))],
-  );
+  await insertChange(pool, {
+    syncLogId: logId, experienceId: SITE, externalId: 'Q9460903', changeType: 'held',
+    fields: fields.map((f) => ({ ...f, held: true })),
+  });
   await pool.query(
     'UPDATE source_records SET pending_change_sync_log_id = $2 WHERE experience_id = $1',
     [SITE, logId],
@@ -159,7 +159,7 @@ describe('publishing an object\'s held coordinate', () => {
     // must not promise a move the publish will not make.
     await arrival(MOVED);
     await heldRun([{ field: 'location', old: STORED, new: MOVED }]);
-    await pool.query(`UPDATE experiences SET curated_fields = '["location"]'::jsonb WHERE id = $1`, [SITE]);
+    await pool.query(`UPDATE experiences SET curated_fields = '{location}' WHERE id = $1`, [SITE]);
 
     const admin = await pool.query<{ id: number }>('SELECT id FROM users WHERE uuid = $1', [USER_UUID]);
     const card = await queryContents({

@@ -28,6 +28,7 @@
  * verdict is, stays with the handler that decided it.
  */
 
+import { hasChangeFieldSql } from '../../db/changeFields.js';
 import type { AdmissionWhy } from '@tyr/shared/admission';
 import type { SourceMembership } from '@tyr/shared/lifecycle';
 import type { PoolClient } from 'pg';
@@ -39,6 +40,7 @@ import { closeListing, reopenListing } from '../../db/listingWriter.js';
 import type { SourcedDate } from '../../db/placePeriodsWriter.js';
 import type { CheckValue } from '../../db/schema.generated.js';
 import { heldFieldExistsSql, heldPartExistsSql } from './waitingCounts.js';
+import { claimedSql, withClaimSql, withoutClaimSql } from '../../db/claims.js';
 
 /**
  * The view a pin answered and the question closed, as a `SET` fragment
@@ -101,9 +103,9 @@ export async function answerAdmissionOnMembership(
       SET admission = $2,
           admission_code = CASE WHEN $3 THEN NULL ELSE m.admission_code END,
           admission_evidence = CASE WHEN $3 THEN NULL ELSE m.admission_evidence END,
-          curated_fields = $4,
+          curated_fields = $4::varchar[],
           ${pinViewSql(
-            `$4::jsonb ? 'admission'`,
+            `'admission' = ANY($4::varchar[])`,
             `COALESCE(m.admission_pin_verdict, 'refused')`,
             `CASE WHEN m.admission_pin_verdict IS NULL THEN m.admission_code ELSE m.admission_pin_code END`,
             `CASE WHEN m.admission_pin_verdict IS NULL THEN m.admission_evidence ELSE m.admission_pin_evidence END`,
@@ -112,7 +114,7 @@ export async function answerAdmissionOnMembership(
       WHERE m.id = $1 AND m.experience_id = $5
     `, [
     membershipId, admitted ? 'admitted' : 'refused', admitted,
-    JSON.stringify(curated), lock.id,
+    curated, lock.id,
   ]);
 }
 
@@ -144,7 +146,7 @@ export async function releaseAdmissionPin(
       SET admission = $2,
           admission_code = $3,
           admission_evidence = $5,
-          curated_fields = m.curated_fields - 'admission',
+          curated_fields = ${withoutClaimSql('m', 'admission')},
           ${pinViewSql('false', 'NULL', 'NULL', 'NULL')},
           updated_at = NOW()
       WHERE m.id = $1 AND m.experience_id = $4
@@ -175,10 +177,10 @@ export async function handBackAdmissionPin(
 ): Promise<void> {
   const result = await client.query(`
       UPDATE ${MEMBERSHIPS} m
-      SET curated_fields = m.curated_fields - 'admission',
+      SET curated_fields = ${withoutClaimSql('m', 'admission')},
           ${pinViewSql('false', 'NULL', 'NULL', 'NULL')},
           updated_at = NOW()
-      WHERE m.id = $1 AND m.experience_id = $2 AND m.curated_fields ? 'admission'
+      WHERE m.id = $1 AND m.experience_id = $2 AND ${claimedSql('m', 'admission')}
     `, [membershipId, lock.id]);
   if (result.rowCount !== 1) throw new Error(`membership ${membershipId} holds no admission pin on place ${lock.id}`);
 }
@@ -203,7 +205,7 @@ export async function keepAdmissionPin(
           ${CLEAR_QUESTION},
           updated_at = NOW()
       WHERE m.id = $1 AND m.experience_id = $2
-        AND m.curated_fields ? 'admission' AND m.admission_questioned_at IS NOT NULL
+        AND ${claimedSql('m', 'admission')} AND m.admission_questioned_at IS NOT NULL
     `, [membershipId, lock.id]);
   if (result.rowCount !== 1) throw new Error(`membership ${membershipId} holds no asked pin on place ${lock.id}`);
 }
@@ -229,11 +231,11 @@ export async function refuseOnMembership(
       SET admission = 'refused',
           admission_code = $2,
           admission_evidence = NULL,
-          curated_fields = $3,
-          ${pinViewSql(`$3::jsonb ? 'admission'`, `'admitted'`, 'NULL', 'NULL')},
+          curated_fields = $3::varchar[],
+          ${pinViewSql(`'admission' = ANY($3::varchar[])`, `'admitted'`, 'NULL', 'NULL')},
           updated_at = NOW()
       WHERE m.id = $1 AND m.experience_id = $4
-    `, [membershipId, code, JSON.stringify(curated), lock.id]);
+    `, [membershipId, code, curated, lock.id]);
 }
 
 /** What a curator answers about a serial site's parts nobody has read, or turned down. */
@@ -347,14 +349,13 @@ export async function clearHeldPointer(
 /**
  * Take away every proposal of the place an answer left with nothing open (#1599).
  *
- * A curator's answer to a held row is recorded on the place, by value
- * (`recordHeldAnswers`), so the same value another kind's run proposed is
- * answered with it, and that membership's card leaves the queue. Its pointer
- * would still name the run. Cleared here, under the lock the answer took, only
- * where the proposal held a row the gate kept out and none of those rows is
- * open: a pointer whose rows a curator claimed instead keeps its own question.
- * A type is answered for its own kind's source (ADR-0125), so another kind's
- * answer never reads this kind's type as settled.
+ * A curator's answer to a held row is recorded by value for the source that
+ * proposed it (`recordHeldAnswers`), so a membership whose every held row is
+ * answered leaves the queue while its pointer still names the run. Cleared
+ * here, under the lock the answer took, only where the proposal held a row the
+ * gate kept out and none of those rows is open: a pointer whose rows a curator
+ * claimed instead keeps its own question, and another source's proposal of the
+ * same value is still that source's to be answered (ADR-0225).
  */
 export async function clearAnsweredHeldPointers(client: PoolClient, lock: LockedExperience): Promise<void> {
   // Asked first and written only where there is one, so the common answer —
@@ -370,8 +371,7 @@ export async function clearAnsweredHeldPointers(client: PoolClient, lock: Locked
              -- The run's newest record of the place, the one its card and the decline read.
              AND ch.id = (SELECT max(c2.id) FROM experience_sync_changes c2
                            WHERE c2.experience_id = m.experience_id AND c2.sync_log_id = m.pending_change_sync_log_id)
-             AND (EXISTS (SELECT 1 FROM jsonb_array_elements(COALESCE(ch.changed_fields, '[]'::jsonb)) AS f
-                           WHERE (f->>'held')::boolean)
+             AND (${hasChangeFieldSql('ch', 'cf.held')}
                OR EXISTS (SELECT 1 FROM (VALUES ('locations'), ('treasures')) AS k(kind)
                            CROSS JOIN LATERAL jsonb_array_elements(
                              COALESCE(ch.contents -> k.kind -> 'changed', '[]'::jsonb)) AS c
@@ -554,7 +554,7 @@ export async function setCuratorPartRecord(
        admission, curated_fields, curation_state, published_at
      )
      SELECT n::int, $2, $1, ${CURATOR_SOURCE_ID}, 'curator-' || $3::int || '-' || n,
-            $4::text, '["admission"]'::jsonb, 'verified', NOW()
+            $4::text, ARRAY['admission']::varchar[], 'verified', NOW()
        FROM nextval(pg_get_serial_sequence('${MEMBERSHIPS}', 'id')) AS n
      ON CONFLICT (source_id, whole_id, experience_id) DO UPDATE
         SET admission = EXCLUDED.admission, updated_at = NOW()
@@ -622,7 +622,7 @@ export async function typeClaimedBy(
   sourceId: number,
 ): Promise<boolean> {
   const result = await client.query(
-    `SELECT curated_fields ? 'type' AS claimed FROM ${MEMBERSHIPS} WHERE experience_id = $1 AND source_id = $2`,
+    `SELECT ${claimedSql('m', 'type')} AS claimed FROM ${MEMBERSHIPS} m WHERE m.experience_id = $1 AND m.source_id = $2`,
     [lock.id, sourceId],
   );
   return Boolean(result.rows[0]?.claimed);
@@ -641,10 +641,9 @@ export async function membershipClaimsBy(
   sourceId: number,
 ): Promise<string[]> {
   const result = await client.query<{ claims: string[] }>(
-    `SELECT COALESCE(jsonb_agg(c.claim), '[]'::jsonb) AS claims
+    `SELECT COALESCE(array_agg(c.claim), '{}') AS claims
        FROM ${MEMBERSHIPS} m
-       CROSS JOIN LATERAL jsonb_array_elements_text(
-              CASE WHEN jsonb_typeof(m.curated_fields) = 'array' THEN m.curated_fields ELSE '[]'::jsonb END) c(claim)
+       CROSS JOIN LATERAL unnest(m.curated_fields) c(claim)
       WHERE m.experience_id = $1 AND m.source_id = $2 AND c.claim = ANY($3::text[])`,
     [lock.id, sourceId, MEMBERSHIP_CLAIMS],
   );
@@ -666,8 +665,8 @@ export async function setRecordClaims(
 ): Promise<void> {
   if (claims.length === 0) return;
   const next = change === 'add'
-    ? `m.curated_fields || COALESCE((SELECT jsonb_agg(c) FROM unnest($3::text[]) c WHERE NOT m.curated_fields ? c), '[]'::jsonb)`
-    : 'm.curated_fields - $3::text[]';
+    ? 'm.curated_fields || ARRAY(SELECT c FROM unnest($3::varchar[]) c WHERE c <> ALL(m.curated_fields))'
+    : 'ARRAY(SELECT c FROM unnest(m.curated_fields) c WHERE c <> ALL($3::varchar[]))';
   await client.query(
     `UPDATE ${MEMBERSHIPS} m SET curated_fields = ${next}, updated_at = NOW()
       WHERE m.id = $2 AND m.experience_id = $1`,
@@ -690,8 +689,8 @@ export async function setTypeOnSourceMembership(
   claim: 'add' | 'release' | 'keep',
 ): Promise<{ old: unknown; membership: { id: number; kindId: number } } | undefined> {
   const claims = {
-    add: `CASE WHEN m.curated_fields ? 'type' THEN m.curated_fields ELSE m.curated_fields || '["type"]'::jsonb END`,
-    release: `m.curated_fields - 'type'`,
+    add: withClaimSql('m', 'type'),
+    release: withoutClaimSql('m', 'type'),
     keep: 'm.curated_fields',
   }[claim];
   const result = await client.query(
@@ -814,7 +813,7 @@ export async function insertCuratorKindMembership(
       ),
       $3::text, 'admitted',
       -- A type is claimed only where one was given, so a run may still file one.
-      CASE WHEN $3::text IS NULL THEN '["admission"]' ELSE '["admission", "type"]' END::jsonb,
+      CASE WHEN $3::text IS NULL THEN ARRAY['admission'] ELSE ARRAY['admission', 'type'] END::varchar[],
       'verified', NOW()
     )
     RETURNING id

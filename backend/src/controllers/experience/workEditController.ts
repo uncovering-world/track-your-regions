@@ -46,7 +46,7 @@ import { correctWork, lockWork } from './workWriter.js';
  *
  * There is no separate claim on the credit, as there is on an experience. On a
  * work `image_url` protects both: `treasureWriter`'s upsert keeps the row's own
- * `metadata` whenever `curated_fields ? 'image_url'`, so a second key would be
+ * `metadata` whenever `'image_url' = ANY(curated_fields)`, so a second key would be
  * one nothing reads and one more thing for `accept-source` to have to release.
  */
 type Claim = WorkEditResult['claimed'][number];

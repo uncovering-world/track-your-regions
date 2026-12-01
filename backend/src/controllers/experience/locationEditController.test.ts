@@ -165,7 +165,7 @@ describe('editLocation', () => {
     );
 
     const write = only(queries, 'UPDATE experience_locations');
-    expect(JSON.parse(String(write.params[5]))).toEqual(['name', 'location']);
+    expect(write.params[5]).toEqual(['name', 'location']);
   });
 
   it('moves the anchor with the point, and claims it there too', async () => {
@@ -190,7 +190,7 @@ describe('editLocation', () => {
     // again, on the narrower case this rule exists to close.
     expect(anchor.sql).toContain("el.existence <> 'lost'");
     expect(anchor.sql).toContain("el.curation_state <> 'pending'");
-    expect(anchor.sql).toContain("'[\"location\"]'::jsonb");
+    expect(anchor.sql).toContain("array_append(e.curated_fields, 'location')");
     // By hand, because this table has no trigger and every other writer of it
     // stamps the column — including `accept-source`, which stamps for a change to
     // `curated_fields` alone.

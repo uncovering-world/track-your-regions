@@ -50,6 +50,7 @@
  * identical row for row.
  */
 
+import { CHANGE_FIELDS, firstAskedSql } from '../../db/changeFields.js';
 import { pool } from '../../db/index.js';
 import { isReadableInstant } from '../../types/instants.js';
 import type { QueueFacets, QueueOrderEntry } from '../../api/responses/reviewQueue.js';
@@ -204,26 +205,28 @@ function conflictKeysSql(scopeFilter: string, claimKey: (field: string) => strin
            ARRAY[q.source_id] AS source_ids, q.first_run_id AS run_id, q.first_asked_at AS asked_at,
            ARRAY[]::text[] AS subs
     FROM (
-      -- Dated by the run that first asked (ADR-0174): the newest changeset row's
-      -- conflict_first_sync_log_id, which a run proposing the same again keeps.
+      -- Dated by the run that first asked (ADR-0174): the newest of the newest
+      -- changeset row's claimed fields' first runs, which a run proposing the
+      -- same again keeps.
       SELECT DISTINCT ON (e.id) e.id, e.name, l.source_id, ${claimsFacingSql('e', 'l.source_id')} AS curated_fields,
-             ch.changed_fields, COALESCE(ch.conflict_first_sync_log_id, ch.sync_log_id) AS first_run_id,
+             ch.id AS change_id, COALESCE(first.run, ch.sync_log_id) AS first_run_id,
              COALESCE(fl.completed_at, l.completed_at) AS first_asked_at
       FROM experience_sync_changes ch
       JOIN experiences e ON e.id = ch.experience_id
       JOIN experience_sync_logs l ON l.id = ch.sync_log_id
-      LEFT JOIN experience_sync_logs fl ON fl.id = ch.conflict_first_sync_log_id
+      CROSS JOIN LATERAL (SELECT ${firstAskedSql('ch', 'curatedConflict')} AS run) first
+      LEFT JOIN experience_sync_logs fl ON fl.id = first.run
       WHERE ${conflictChangeOpenSql('e', 'ch', 'l')}
         AND ${scopeFilter}
       ORDER BY e.id, ch.id DESC
     ) q
     WHERE EXISTS (
-      SELECT 1 FROM jsonb_array_elements(q.changed_fields) f
-      WHERE (f->>'curatedConflict')::boolean
-        AND q.curated_fields ? ${claimKey("f->>'field'")}
+      SELECT 1 FROM ${CHANGE_FIELDS} cf
+      WHERE cf.change_id = q.change_id AND cf.curated_conflict
+        AND ${claimKey('cf.field')} = ANY(q.curated_fields)
         AND NOT EXISTS (SELECT 1 FROM experience_conflict_decisions d
-                        WHERE d.experience_id = q.id AND d.field = f->>'field'
-                          AND d.declined = COALESCE(f->'new', 'null'::jsonb)))`;
+                        WHERE d.experience_id = q.id AND d.field = cf.field
+                          AND d.declined = COALESCE(cf.new, 'null'::jsonb)))`;
 }
 
 /**
@@ -246,20 +249,21 @@ function arrivalKeysSql(scopeFilter: string): string {
  * A held proposal: a visible row whose newest content proposal the gate kept
  * out. The join to the log is what the card's `pending_change_sync_log_id IS
  * NOT NULL` says. The question is dated by the run that first asked it
- * (ADR-0174): the changeset row's `held_first_sync_log_id`, the newest of its
- * values' first runs, so a run that proposes the same again leaves the date
- * and the run it is filed under alone.
+ * (ADR-0174): the newest of the changeset row's held values' first runs
+ * (`firstAskedSql`), so a run that proposes the same again leaves the date and
+ * the run it is filed under alone.
  */
 function heldKeysSql(scopeFilter: string): string {
   return `
-        SELECT e.id, e.name, m.source_id, COALESCE(ch.held_first_sync_log_id, m.pending_change_sync_log_id),
+        SELECT e.id, e.name, m.source_id, COALESCE(first.run, m.pending_change_sync_log_id),
                COALESCE(fl.completed_at, l.completed_at), 'held'
         FROM experiences e
         JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id
         JOIN experience_sync_logs l ON l.id = m.pending_change_sync_log_id
         JOIN experience_sync_changes ch ON ch.experience_id = e.id
                                        AND ch.sync_log_id = m.pending_change_sync_log_id
-        LEFT JOIN experience_sync_logs fl ON fl.id = ch.held_first_sync_log_id
+        CROSS JOIN LATERAL (SELECT ${firstAskedSql('ch', 'held')} AS run) first
+        LEFT JOIN experience_sync_logs fl ON fl.id = first.run
         WHERE ${heldOpenSql('e', 'm', 'ch')}
           AND ${scopeFilter}`;
 }
@@ -302,8 +306,8 @@ function runFilterSql(run: string): string {
     OR (k.kind IN ('waiting', 'conflict') AND EXISTS (
       SELECT 1 FROM experience_sync_changes again
        WHERE again.experience_id = k.id AND again.sync_log_id = ${run}
-         AND CASE k.kind WHEN 'waiting' THEN again.held_first_sync_log_id
-                         ELSE again.conflict_first_sync_log_id END IS NOT NULL)))`;
+         AND CASE k.kind WHEN 'waiting' THEN ${firstAskedSql('again', 'held')}
+                         ELSE ${firstAskedSql('again', 'curatedConflict')} END IS NOT NULL)))`;
 }
 
 /**

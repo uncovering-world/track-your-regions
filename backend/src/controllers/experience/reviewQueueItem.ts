@@ -149,6 +149,7 @@ export function changedFieldOf(f: StoredProposal): ChangedField {
     curatedConflict: f.curatedConflict,
     held: f.held,
     ...(f.passedTheGate ? { passedTheGate: f.passedTheGate } : {}),
+    ...(f.evidence ? { evidence: f.evidence } : {}),
   };
 }
 

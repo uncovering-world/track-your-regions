@@ -63,7 +63,8 @@ import {
   answeringPlaceSql, pointOfComponentSql, pointsShownSql,
 } from '../../../db/placePoints.js';
 import { heldWaitingSql } from '../../experience/waitingCounts.js';
-import { heldFieldRefusedSql, heldPartRefusedSql } from '../../experience/heldDecisions.js';
+import { heldFieldRefusedSql, heldPartRefusedSql, partGoneSql } from '../../experience/heldDecisions.js';
+import { changeFieldEntriesSql } from '../../../db/changeFields.js';
 import { LOCATION_UNCHANGED_METERS } from '@tyr/shared/moves';
 
 import { PICTURE_HOSTS, PICTURE_EXTENSIONS } from '@tyr/shared/pictures';
@@ -447,33 +448,19 @@ const pictureWithNobodyCredited: CatalogueAssertion = {
                         WHERE m.experience_id = e.id
                           AND ${heldWaitingSql('e', 'm')}
                           AND EXISTS (SELECT 1 FROM experience_sync_changes ch
-                            CROSS JOIN LATERAL jsonb_array_elements(ch.changed_fields) AS f
+                            CROSS JOIN LATERAL ${changeFieldEntriesSql('ch')} AS cfe
                              WHERE ch.experience_id = e.id
                                AND ch.sync_log_id = m.pending_change_sync_log_id
-                               AND (f->>'held')::boolean
-                               AND NOT ${heldFieldRefusedSql('e.id', 'ch.sync_log_id')}
-                               -- Both record shapes, because both are live. Since
-                               -- ADR-0039 the credit is an entry of its own, whose
-                               -- new value *is* the credit; before it the credit
-                               -- was a key inside the catch-all payload, and a
-                               -- card filed then stands until a run re-proposes.
-                               -- Asking only the older shape would answer false
-                               -- for every card a run files from here and send an
-                               -- admin to fetch a photographer the queue can name
-                               -- in one click, which is the exact confusion this
-                               -- check exists to prevent.
-                               -- And that it actually carries one. The older
-                               -- shape asked this implicitly, by testing for the
-                               -- key; the work arm below asks it outright. A run
-                               -- that *removes* a credit files an entry under the
-                               -- same name whose new value is absent -- the shape
-                               -- creditPin's remaining live arm is named after --
-                               -- and naming it waiting would append "its author
-                               -- fetched and waiting on a curator" to a row where
-                               -- no author is on offer at all.
-                               AND ((f->>'field' = 'metadata.imageCredit'
-                                     AND jsonb_typeof(f->'new') = 'object')
-                                    OR (f->>'field' = 'metadata' AND f->'new' ? 'imageCredit'))
+                               AND cfe.held
+                               AND NOT ${heldFieldRefusedSql('e.id', 'ch.sync_log_id', 'cfe')}
+                               -- The credit's own entry, whose new value is the
+                               -- credit, and only where it carries one: a run that
+                               -- removes a credit files the same name with no new
+                               -- value, and naming that waiting would append "its
+                               -- author fetched and waiting on a curator" to a row
+                               -- where no author is on offer at all.
+                               AND cfe.field = 'metadata.imageCredit'
+                               AND jsonb_typeof(cfe.new) = 'object'
                                )) AS credit_waiting
           FROM experiences e
          WHERE e.image_url IS NOT NULL AND e.image_url <> ''
@@ -511,7 +498,7 @@ const pictureWithNobodyCredited: CatalogueAssertion = {
                           AND c -> 'item' ->> 'ref' = t.external_id
                           AND f ->> 'field' = 'metadata.imageCredit'
                           AND (f->>'held')::boolean
-                          AND NOT ${heldPartRefusedSql('e.id', "'treasures'")}
+                          AND NOT ${heldPartRefusedSql('e.id', "'treasures'", 'ch.sync_log_id')}
                           AND jsonb_typeof(f -> 'new') = 'object') AS credit_waiting
           FROM treasures t
          WHERE t.image_url IS NOT NULL AND t.image_url <> ''
@@ -537,7 +524,7 @@ const pictureWithNobodyCredited: CatalogueAssertion = {
                           AND c -> 'item' ->> 'ref' = el.external_ref
                           AND f ->> 'field' = 'metadata.imageCredit'
                           AND (f->>'held')::boolean
-                          AND NOT ${heldPartRefusedSql('e.id', "'locations'")}
+                          AND NOT ${heldPartRefusedSql('e.id', "'locations'", 'ch.sync_log_id')}
                           AND jsonb_typeof(f -> 'new') = 'object') AS credit_waiting
           FROM experience_locations el
           JOIN experiences shown ON shown.id = el.experience_id
@@ -553,6 +540,50 @@ const pictureWithNobodyCredited: CatalogueAssertion = {
     return `${text(row, 'row_name')}: a picture from ${text(row, 'host') || 'an unnamed host'} `
       + `with nobody credited${waiting} (${text(row, 'holder')} ${count(row, 'row_id')})`;
   },
+};
+
+/**
+ * A held proposal about a part that names nothing a curator could answer for.
+ *
+ * A held field of a part is answered by what it is about (#2650, ADR-0225):
+ * a serial site's point by its record in the site, a museum's work by the
+ * work, any other place's point by the point. An entry that resolves to none
+ * of them (a point withdrawn since, or one its siblings under the same
+ * reference leave unidentified, a work the catalogue no longer holds) is not asked, since an
+ * answer could be about nothing, and the queue counts it settled. This check
+ * keeps that from being silent: each row is a proposal a run held that no card
+ * shows, with the part's reference and name as the run sent them, so a person
+ * can tell a part the list renumbered from a writer that filed the wrong kind.
+ */
+const heldPartWithNothingToAnswer: CatalogueAssertion = {
+  id: 'held-part-with-nothing-to-answer',
+  area: 'objects',
+  title: 'A held proposal about a part that names no record, work or point',
+  kind: 'invariant',
+  meaning:
+    'A run held a change to one of a place\'s parts. The part names no record of the site, no work '
+    + 'the catalogue holds and no point a card can tell apart. So no card asks about it.',
+  sql: `SELECT e.id AS experience_id, e.name AS experience_name, k.key AS contents_key,
+               c -> 'item' ->> 'ref' AS item_ref, c -> 'item' ->> 'name' AS item_name,
+               string_agg(DISTINCT f ->> 'field', ', ') AS fields, ch.sync_log_id
+          FROM experiences e
+          JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id
+          JOIN experience_sync_changes ch ON ch.experience_id = e.id
+                                         AND ch.sync_log_id = m.pending_change_sync_log_id
+          CROSS JOIN LATERAL jsonb_each(COALESCE(ch.contents, '{}'::jsonb)) AS k
+          CROSS JOIN LATERAL jsonb_array_elements(
+            CASE WHEN jsonb_typeof(k.value -> 'changed') = 'array' THEN k.value -> 'changed' ELSE '[]'::jsonb END) AS c
+          CROSS JOIN LATERAL jsonb_array_elements(COALESCE(c -> 'fields', '[]'::jsonb)) AS f
+         WHERE ${heldWaitingSql('e', 'm')}
+           AND k.key IN ('locations', 'treasures')
+           AND (f ->> 'held')::boolean
+           AND ${partGoneSql('e.id', 'k.key', 'c')}
+         GROUP BY e.id, e.name, k.key, c -> 'item' ->> 'ref', c -> 'item' ->> 'name', ch.sync_log_id
+         ORDER BY e.name, item_ref`,
+  describe: row => `${text(row, 'experience_name')}: run ${count(row, 'sync_log_id')} holds `
+    + `${text(row, 'fields')} of ${text(row, 'contents_key') === 'treasures' ? 'work' : 'point'} `
+    + `${text(row, 'item_ref')} (${text(row, 'item_name')}), which names no record, work or point `
+    + `(experience ${count(row, 'experience_id')})`,
 };
 
 /**
@@ -665,6 +696,7 @@ export const catalogueAssertions: CatalogueAssertion[] = [
   ...closureAssertions,
   pictureTheProductMayNotShow,
   pictureWithNobodyCredited,
+  heldPartWithNothingToAnswer,
 ];
 
 /**

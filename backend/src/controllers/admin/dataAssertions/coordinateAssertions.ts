@@ -13,6 +13,7 @@ import { unreadPointSql } from '../../experience/waitingCounts.js';
 import { chooseItemCoordinate, coordinateEvidence, itemPointsOf } from '../../../services/sync/itemCoordinate.js';
 import { AssertionUnavailable, count, text } from './assertion.js';
 import type { AssertionRow, CatalogueAssertion, Collected, ComputedAssertion } from './assertion.js';
+import { claimedSql } from '../../../db/claims.js';
 
 /** The place `alias` is shown to a reader: a kind offers it, or it is a part of a whole a kind offers. */
 const shownPlaceSql = (alias: string) => `(${placeOfferedSql(alias)}
@@ -25,7 +26,7 @@ const ITEMS_OF_SEVERAL_POINTS_SQL = `
     FROM experiences e
     JOIN ${MEMBERSHIPS} rec ON rec.experience_id = e.id AND rec.kind_id IS NOT NULL AND rec.external_id ~ '^Q[0-9]+$'
    WHERE e.merged_into_id IS NULL AND NOT e.cast_points
-     AND NOT (e.curated_fields ? 'location')
+     AND NOT (${claimedSql('e', 'location')})
      AND NOT EXISTS (SELECT 1 FROM experience_parts made_of WHERE made_of.whole_id = e.id)
      -- A move the run proposed is already a question on the review page.
      AND NOT EXISTS (SELECT 1 FROM experience_locations asked

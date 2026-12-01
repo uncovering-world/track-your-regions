@@ -65,7 +65,7 @@ const state = async () => (await pool.query<{
   admission: string; pinned: boolean; admission_code: string | null;
   answer: string | null; answered_by: number | null; answered: boolean;
 }>(
-  `SELECT m.admission, m.curated_fields ? 'admission' AS pinned, m.admission_code,
+  `SELECT m.admission, ('admission' = ANY(m.curated_fields)) AS pinned, m.admission_code,
           q.answer, q.answered_by, q.answered_at IS NOT NULL AS answered
      FROM source_records m JOIN experience_visit_questions q ON q.membership_id = m.id
     WHERE m.id = $1`,
@@ -88,7 +88,7 @@ describe("a run's question about a place with nothing to see, in the queue", () 
 
   it('asks nothing once a curator pinned the admission another way', async () => {
     await pool.query(
-      `UPDATE source_records SET curated_fields = '["admission"]', admission_pin_verdict = 'admitted'
+      `UPDATE source_records SET curated_fields = '{admission}', admission_pin_verdict = 'admitted'
         WHERE id = $1`,
       [membershipId],
     );

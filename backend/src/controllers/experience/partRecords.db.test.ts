@@ -261,7 +261,7 @@ describe("what the site's list says of a component, on the part's record (ADR-01
     expect(await lons()).toEqual([BRUGES.lon, MONS.lon]);
     const [, mons] = await partsOf(BELFRIES);
     await pool.query(
-      `UPDATE experience_locations SET name = 'Belfry of Mons', curated_fields = '["name"]' WHERE id = $1`, [mons.location_id],
+      `UPDATE experience_locations SET name = 'Belfry of Mons', curated_fields = '{name}' WHERE id = $1`, [mons.location_id],
     );
     // The list renames Mons's belfry: the point keeps the curator's name, the record what the list says.
     await writeExperienceLocations(BELFRIES, [{ ...MONS, name: 'Beffroi de Mons (Hainaut)' }, BRUGES], run);
@@ -370,7 +370,7 @@ describe("a component's reference and its record (ADR-0198)", () => {
   it("keeps the record, its item and a curator's claim while its point names no reference, and takes the next reference", async () => {
     const [, mons] = await partsOf(BELFRIES);
     await pool.query(
-      `UPDATE source_records SET wikidata_items = ARRAY['Q9560029'], curated_fields = '["wikidata_items"]'
+      `UPDATE source_records SET wikidata_items = ARRAY['Q9560029'], curated_fields = '{wikidata_items}'
         WHERE experience_id = $1 AND whole_id = $2`, [mons.part_id, BELFRIES],
     );
     const follow = async (ref: string | null) => {

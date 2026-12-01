@@ -194,7 +194,7 @@ describe("a bridge's line from the OpenStreetMap layer (ADR-0212)", () => {
     await bridge(CLAIMED, 10.45, 50.0, 'auto');
     await bridge(OTHERS, 10.45, 50.0, 'auto');
     const drawn = 'ST_Multi(ST_GeomFromText(\'LINESTRING(10.4 50, 10.41 50)\', 4326))';
-    await pool.query(`UPDATE experiences SET path = ${drawn}, curated_fields = '["path"]'::jsonb WHERE id = $1`, [CLAIMED]);
+    await pool.query(`UPDATE experiences SET path = ${drawn}, curated_fields = '{path}' WHERE id = $1`, [CLAIMED]);
     await pool.query(
       `UPDATE experiences SET path = ${drawn}, path_source_id = s.id FROM experience_sources s
         WHERE experiences.id = $1 AND s.name = 'Archaeology'`, [OTHERS],

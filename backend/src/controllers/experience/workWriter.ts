@@ -296,7 +296,7 @@ export async function correctWork(
             metadata = CASE WHEN $8::boolean
                             THEN COALESCE(metadata, '{}'::jsonb) || $10::jsonb
                             ELSE metadata END,
-            curated_fields = $7::jsonb,
+            curated_fields = $7::varchar[],
             -- Stamped by hand, as every writer of this table does: there is no
             -- trigger, and a row whose value changed without its timestamp
             -- moving is one nothing downstream can tell has changed.
@@ -306,7 +306,7 @@ export async function correctWork(
     [treasureId, change.name ?? null,
       change.artists !== undefined, change.artists ?? [],
       change.year !== undefined, change.year ?? null,
-      JSON.stringify(change.curatedFields),
+      change.curatedFields,
       change.picture !== undefined, change.picture ?? null,
       JSON.stringify({ imageCredit: change.credit }),
       lock.id],

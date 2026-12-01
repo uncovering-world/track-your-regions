@@ -21177,6 +21177,21 @@
             "items": {
               "$ref": "#/components/schemas/RegionCrossing"
             }
+          },
+          "evidence": {
+            "description": "What the run read the proposed value from. Absent where nothing says.",
+            "$ref": "#/components/schemas/FieldEvidence"
+          },
+          "proposedNear": {
+            "description": "On a `location` field of a card: what the proposed point is near. Null where nothing of the catalogue is.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlaceNear"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -30114,6 +30129,42 @@
         "additionalProperties": false,
         "description": "Who claimed a field, and when."
       },
+      "FieldEvidence": {
+        "type": "object",
+        "properties": {
+          "door": {
+            "type": "string",
+            "enum": [
+              "wikidata",
+              "unesco",
+              "openstreetmap"
+            ],
+            "description": "What the field was read through."
+          },
+          "of": {
+            "type": "string",
+            "description": "The Wikidata item, the World Heritage property's number or the OpenStreetMap object."
+          },
+          "statement": {
+            "type": "string",
+            "description": "What was read of it: a property (P625), the label or description, a dataset field, the outline."
+          },
+          "readAt": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+            "description": "The day it was read: a Wikidata subset's dump day where the run read the subset."
+          }
+        },
+        "required": [
+          "door",
+          "of",
+          "statement",
+          "readAt"
+        ],
+        "additionalProperties": false,
+        "description": "What a run read a proposed value from (#2650)."
+      },
       "FindSiteCandidate": {
         "type": "object",
         "properties": {
@@ -38206,6 +38257,28 @@
           "refused"
         ]
       },
+      "PlaceNear": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "what": {
+            "type": "string",
+            "enum": [
+              "place",
+              "region"
+            ],
+            "description": "A place of the catalogue within 500 m of the point, else the smallest region holding it in the first public world view."
+          }
+        },
+        "required": [
+          "name",
+          "what"
+        ],
+        "additionalProperties": false,
+        "description": "What a point is near, named from the catalogue alone."
+      },
       "PlaceParts": {
         "type": "object",
         "properties": {
@@ -39909,6 +39982,21 @@
             "items": {
               "$ref": "#/components/schemas/RegionCrossing"
             }
+          },
+          "evidence": {
+            "description": "What the run read the proposed value from. Absent where nothing says.",
+            "$ref": "#/components/schemas/FieldEvidence"
+          },
+          "proposedNear": {
+            "description": "On a `location` field of a card: what the proposed point is near. Null where nothing of the catalogue is.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlaceNear"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "claim": {
             "description": "Who claimed the field. Absent where the claim predates the log, or where the gate holds the field.",

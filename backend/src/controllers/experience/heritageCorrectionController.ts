@@ -49,9 +49,8 @@ type Corrected = (typeof CORRECTED)[number];
 async function heritageRecordOf(db: Pick<PoolClient, 'query'>, experienceId: number): Promise<{ heritage: HeritageRecord; kindId: number } | null> {
   const result = await db.query<HeritageRecord & { kind_id: number }>(
     `SELECT m.id AS membership_id, m.kind_id, ${heritageFactsSql('m')} AS facts,
-            COALESCE((SELECT jsonb_agg(c.claim) FROM jsonb_array_elements_text(
-                        CASE WHEN jsonb_typeof(m.curated_fields) = 'array' THEN m.curated_fields ELSE '[]'::jsonb END) c(claim)
-                       WHERE c.claim = ANY($3::text[])), '[]'::jsonb) AS claimed
+            COALESCE((SELECT array_agg(c.claim) FROM unnest(m.curated_fields) c(claim)
+                       WHERE c.claim = ANY($3::text[])), '{}') AS claimed
        FROM ${MEMBERSHIPS} m JOIN ${KINDS} k ON k.id = m.kind_id
       WHERE m.experience_id = $1 AND m.source_id = $2 AND k.list_kept_outside
       ORDER BY m.id LIMIT 1`,

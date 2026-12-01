@@ -13,10 +13,24 @@
  * object's own and its parts' held or conflicted coordinate, and an unread
  * point that replaces a stored one — is looked up at once, after the cards are
  * built, and the answer is written onto each move.
+ *
+ * The object's own proposed coordinate is also named, so its card can say
+ * where it would go (#2650): the nearest place of the catalogue within 500 m,
+ * else the smallest region holding it in the first public world view by id
+ * (`regionsHoldingPoints` answers view by view, smallest region first). Read from the catalogue alone, with no
+ * outside call: Aqua Virgo's proposed point, at the aqueduct's source, is named
+ * by what the catalogue holds there.
  */
 
+import { pool } from '../../db/index.js';
+import { placeOfferedSql } from '../../db/membership.js';
+import { madeOfSql, withWholesSql } from '../../db/placePoints.js';
+import { offeredLocationSql, partOfferedSql, publishedContentSql } from '../../db/readerPredicates.js';
 import { regionsHoldingPoints } from '../../services/sync/regionAssignmentService.js';
-import type { RegionCrossing, ReviewQueueItem } from '../../api/responses/reviewQueue.js';
+import type { PlaceNear, RegionCrossing, ReviewQueueItem } from '../../api/responses/reviewQueue.js';
+
+/** How near a place of the catalogue has to be to name a point. */
+const NEAR_METRES = 500;
 
 interface Point { lon: number; lat: number }
 
@@ -28,19 +42,26 @@ function pointOf(value: unknown): Point | null {
 }
 
 /** What a move's crossings are written onto: a coordinate field, or a point the source moved. */
-type MoveHolder = { regionCrossings?: RegionCrossing[] };
+type MoveHolder = { regionCrossings?: RegionCrossing[]; proposedNear?: PlaceNear | null };
+
+interface Move {
+  holder: MoveHolder;
+  from: Point;
+  to: Point;
+  /** The place whose own coordinate moves, where the card names where it would go. */
+  named?: number;
+}
 
 /** Every coordinate move on the cards, with its two points. */
-function movesOf(items: readonly ReviewQueueItem[]): Array<{ holder: MoveHolder; from: Point; to: Point }> {
-  const fields = items.flatMap(item => [
-    ...(item.proposed ?? []),
-    ...(item.proposed_parts ?? []).flatMap(part => part.fields),
-  ]);
-  const ofFields = fields.flatMap((field) => {
+function movesOf(items: readonly ReviewQueueItem[]): Move[] {
+  const ofFields = items.flatMap(item => [
+    ...(item.proposed ?? []).map(field => ({ field, named: item.id as number | undefined })),
+    ...(item.proposed_parts ?? []).flatMap(part => part.fields).map(field => ({ field, named: undefined })),
+  ]).flatMap(({ field, named }) => {
     if (field.field !== 'location') return [];
     const from = pointOf(field.old);
     const to = pointOf(field.new);
-    return from && to ? [{ holder: field as MoveHolder, from, to }] : [];
+    return from && to ? [{ holder: field as MoveHolder, from, to, named }] : [];
   });
   const ofPoints = items.flatMap(item => item.pending_points ?? []).flatMap((point) => {
     if (!point.replaces || point.latitude == null || point.longitude == null) return [];
@@ -68,9 +89,37 @@ function crossingsOf(from: readonly Placed[], to: readonly Placed[]): RegionCros
 }
 
 /**
+ * The nearest place of the catalogue a reader is shown within `NEAR_METRES` of
+ * each point, by the point's id, neither the moving place nor a whole or part
+ * of it.
+ */
+async function placesNear(points: ReadonlyArray<{ id: number; place: number } & Point>): Promise<Map<number, string>> {
+  if (points.length === 0) return new Map();
+  const { rows } = await pool.query<{ id: number; name: string }>(
+    `SELECT p.id, near.name
+       FROM unnest($1::int[], $2::float8[], $3::float8[], $4::int[]) AS p(id, lon, lat, place)
+       CROSS JOIN LATERAL (SELECT ST_SetSRID(ST_MakePoint(p.lon, p.lat), 4326) AS at) pt
+       CROSS JOIN LATERAL (
+         SELECT other.name FROM experience_locations el
+           JOIN experiences other ON other.id = el.experience_id
+          WHERE el.location && ST_Expand(pt.at, 0.02)
+            AND ST_DWithin(el.location::geography, pt.at::geography, ${NEAR_METRES})
+            AND el.experience_id <> ALL(${madeOfSql(withWholesSql('ARRAY[p.place]::int[]'))})
+            AND ${offeredLocationSql('el')} AND ${publishedContentSql('el')}
+            AND other.merged_into_id IS NULL
+            AND (${placeOfferedSql('other')} OR ${partOfferedSql('other')})
+          ORDER BY ST_Distance(el.location::geography, pt.at::geography), other.id
+          LIMIT 1) near`,
+    [points.map(p => p.id), points.map(p => p.lon), points.map(p => p.lat), points.map(p => p.place)],
+  );
+  return new Map(rows.map(row => [row.id, row.name]));
+}
+
+/**
  * Writes `regionCrossings` onto every coordinate move of these cards: each
  * world view where the move places the place in other regions, or out of or
- * into its regions at all. Empty where the move keeps its regions.
+ * into its regions at all. Empty where the move keeps its regions. The
+ * object's own move is also named where it would go (`proposedNear`).
  */
 export async function attachRegionCrossings(items: readonly ReviewQueueItem[]): Promise<void> {
   const moves = movesOf(items);
@@ -80,7 +129,15 @@ export async function attachRegionCrossings(items: readonly ReviewQueueItem[]): 
     { id: 2 * k + 2, ...move.to },
   ]));
   const hitsAt = (id: number) => placed.filter(hit => hit.pointId === id);
+  const near = await placesNear(moves.flatMap((move, k) => (move.named === undefined ? [] : [
+    { id: 2 * k + 2, place: move.named, ...move.to },
+  ])));
   moves.forEach((move, k) => {
     move.holder.regionCrossings = crossingsOf(hitsAt(2 * k + 1), hitsAt(2 * k + 2));
+    if (move.named === undefined) return;
+    const place = near.get(2 * k + 2);
+    const region = hitsAt(2 * k + 2)[0]?.region;
+    if (place) move.holder.proposedNear = { name: place, what: 'place' };
+    else move.holder.proposedNear = region ? { name: region, what: 'region' } : null;
   });
 }

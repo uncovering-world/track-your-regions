@@ -15,6 +15,7 @@
  * Commons is asked. Scoped as the place's curation is.
  */
 
+import { CHANGE_FIELDS } from '../../db/changeFields.js';
 import type { z } from 'zod/v4';
 import type { PictureClasses } from '../../api/responses/curation.js';
 import { pool } from '../../db/index.js';
@@ -42,12 +43,12 @@ const MAX_PICTURES = 50;
  */
 export const PICTURES_SQL = `
   WITH held AS (
-    SELECT ch.changed_fields, ch.contents
+    SELECT ch.id, ch.contents
       FROM experience_sync_changes ch
       JOIN ${MEMBERSHIPS} m ON m.experience_id = ch.experience_id AND m.pending_change_sync_log_id = ch.sync_log_id
      WHERE ch.experience_id = $1
     UNION ALL
-    (SELECT ch.changed_fields, ch.contents FROM experience_sync_changes ch
+    (SELECT ch.id, ch.contents FROM experience_sync_changes ch
        JOIN experiences e ON e.id = ch.experience_id
        JOIN experience_sync_logs l ON l.id = ch.sync_log_id
       WHERE ch.experience_id = $1 AND ${conflictChangeOpenSql('e', 'ch', 'l')}
@@ -57,8 +58,8 @@ export const PICTURES_SQL = `
     UNION ALL
     SELECT 1, m.reported_image_url, NULL FROM ${MEMBERSHIPS} m WHERE m.experience_id = $1
     UNION ALL
-    SELECT 2, f->>'new', NULL FROM held, jsonb_array_elements(held.changed_fields) f
-     WHERE f->>'field' = 'imageUrl' AND jsonb_typeof(f->'new') = 'string'
+    SELECT 2, cf.new #>> '{}', NULL FROM held JOIN ${CHANGE_FIELDS} cf ON cf.change_id = held.id
+     WHERE cf.field = 'imageUrl' AND jsonb_typeof(cf.new) = 'string'
 
     UNION ALL
     -- A work's proposed picture, before the works' own: the work the change

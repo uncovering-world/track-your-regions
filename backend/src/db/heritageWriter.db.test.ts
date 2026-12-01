@@ -118,7 +118,7 @@ describe('a site\'s stays on the Danger List', () => {
     await expect(underLock(LIVERPOOL, (client, lock) => writeDangerStays(client, lock, record, [
       stay(on(2004), { ended: true, until: on(2006), sourceId: CURATORS, decidedBy: curator }),
     ]))).rejects.toThrow();
-    await pool.query("UPDATE source_records SET curated_fields = '[\"heritage.danger\"]'::jsonb WHERE id = $1", [record]);
+    await pool.query("UPDATE source_records SET curated_fields = '{heritage.danger}' WHERE id = $1", [record]);
     await underLock(LIVERPOOL, (client, lock) => writeDangerStays(client, lock, record, [
       stay(on(2004), { ended: true, until: on(2006), sourceId: CURATORS, decidedBy: curator }),
     ]));

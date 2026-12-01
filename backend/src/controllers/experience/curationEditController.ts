@@ -220,8 +220,8 @@ function buildUpdateQuery(
     ...Object.keys(editedLines(payload)).map((line) => SUBJECT_LINE_FIELDS[line as SubjectLine]),
   ];
   const newCurated = [...new Set([...existingCurated, ...curatedFieldNames])];
-  setClauses.push(`curated_fields = $${paramIdx}`);
-  values.push(JSON.stringify(newCurated));
+  setClauses.push(`curated_fields = $${paramIdx}::varchar[]`);
+  values.push(newCurated);
 
   return { assignments: setClauses, values, newCurated };
 }

@@ -60,7 +60,7 @@ describe("a kind's refusal of a place another kind offers (#1838)", () => {
   it('asks nothing while the other kind offers the place, and writes nothing to say so', async () => {
     expect(await asked()).toBe(false);
     const row = await pool.query<{ admission: string; pinned: boolean; logged: number }>(
-      `SELECT admission, curated_fields ? 'admission' AS pinned,
+      `SELECT admission, ('admission' = ANY(curated_fields)) AS pinned,
               (SELECT count(*)::int FROM experience_curation_log l WHERE l.record_id = m.id) AS logged
          FROM source_records m WHERE id = $1`, [archaeologyMembership],
     );

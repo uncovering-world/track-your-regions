@@ -34,7 +34,7 @@ interface State {
 async function state(): Promise<State> {
   const result = await pool.query<State>(
     `SELECT m.admission,
-            m.curated_fields ? 'admission' AS pinned,
+            ('admission' = ANY(m.curated_fields)) AS pinned,
             ${admissionAnsweredSql('m')} AS answered,
             (${refusedOpenSql('m')}) AS open
        FROM source_records m

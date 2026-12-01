@@ -312,10 +312,8 @@ describe('editExperience and the picture credit', () => {
     const update = mockClientQuery.mock.calls.find(
       ([sql]) => typeof sql === 'string' && sql.includes('UPDATE experiences'),
     ) as [string, unknown[]];
-    // The `curated_fields` parameter is the JSON array among them.
-    return String((update[1] as unknown[]).find(
-      (v) => typeof v === 'string' && v.startsWith('['),
-    ));
+    // The `curated_fields` parameter is the array among them.
+    return String((update[1] as unknown[]).filter(Array.isArray).at(-1));
   }
 
   it('does not claim a credit it could not resolve', async () => {
@@ -357,14 +355,14 @@ describe('editExperience and the picture credit', () => {
     queueQueries({ lockedCurated: [] });
     await editWith({ description: 'Founded, as legend has it, by Romulus and Remus in 753 BC…', descriptionAdapted: true });
     expect(adaptedFrom()).toBe('unesco');
-    expect(claims()).toContain('"metadata.descriptionAdaptedFrom"');
-    expect(claims()).toContain('"description"');
+    expect(claims()).toContain('metadata.descriptionAdaptedFrom');
+    expect(claims()).toContain('description');
 
     mockClientQuery.mockReset();
     queueQueries({ lockedCurated: [] });
     await editWith({ description: 'Ruins of the ancient city of Aksum.', descriptionAdapted: false });
     expect(adaptedFrom()).toBeNull();
-    expect(claims()).toContain('"metadata.descriptionAdaptedFrom"');
+    expect(claims()).toContain('metadata.descriptionAdaptedFrom');
   });
 
   it('claims the credit when it resolved one', async () => {
@@ -412,7 +410,7 @@ function update(): [string, unknown[]] {
 /** The `curated_fields` array of the UPDATE, parsed. */
 function updatedClaims(): string[] {
   const [, params] = update();
-  return JSON.parse(String(params.find((v) => typeof v === 'string' && v.startsWith('[')))) as string[];
+  return params.filter(Array.isArray).at(-1) as string[];
 }
 
 /** The `details` of the audit row, parsed. */
@@ -491,7 +489,7 @@ describe('editExperience and an emptied field', () => {
     const membership = mockClientQuery.mock.calls.find(
       ([sql]) => typeof sql === 'string' && sql.includes('UPDATE source_records'),
     ) as [string, unknown[]];
-    expect(membership[0]).toContain(`m.curated_fields || '["type"]'::jsonb`);
+    expect(membership[0]).toContain(`array_append(m.curated_fields, 'type')`);
     expect(membership[1]).toEqual([EXPERIENCE_ID, SOURCE_ID, null]);
     expect(update()[0]).not.toContain(' type = $');
     expect(audited().type).toEqual({ old: 'cultural', new: null });

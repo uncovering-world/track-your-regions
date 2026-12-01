@@ -78,7 +78,7 @@ describe("the checks on a place's coordinate", () => {
     expect(rows.map(row => row.experience_id)).toEqual([UNDECIDED]);
     expect(rule.describe(rows[0])).toMatch(/: Q9621001 gives coordinates up to 4\.\d km apart$/);
 
-    await pool.query(`UPDATE experiences SET curated_fields = '["location"]'::jsonb WHERE id = $1`, [UNDECIDED]);
+    await pool.query(`UPDATE experiences SET curated_fields = '{location}' WHERE id = $1`, [UNDECIDED]);
     expect(await listed()).toEqual([]);
   });
 

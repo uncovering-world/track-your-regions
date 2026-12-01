@@ -13,9 +13,9 @@
  * | `contents` | a visible row holds unread points or unread works |
  *
  * **Where this cannot share the queue's spelling, and what would catch a drift.**
- * The queue's `held` query reaches the held fields through
- * `CROSS JOIN LATERAL jsonb_array_elements(changed_fields)` because it has to
- * *show* them; a count only needs to know one exists, so it asks with `EXISTS`.
+ * The queue's `held` query aggregates the held field rows because it has to
+ * *show* them (`changeFieldsSql`); a count only needs to know one exists, so it
+ * asks with `EXISTS`.
  * Two spellings of one rule is exactly the shape the repository closes where it
  * can, and here it cannot; the honest defence is the case that separates them:
  * a pointer whose changeset holds only fields a **curator** claimed (`curatedConflict`, no
@@ -35,6 +35,7 @@
  */
 
 import { pool } from '../../db/index.js';
+import { hasChangeFieldSql } from '../../db/changeFields.js';
 import {
   KINDS, MEMBERSHIPS, kindRecordSql, membershipAdmittedSql, membershipCrowdedSql, membershipOfferedSql, partRecordSql,
   partRecordUnreadSql,
@@ -69,11 +70,8 @@ export function arrivalWaitingSql(alias = 'e', membership = 'm'): string {
  * send them back to a queue with nothing in it.
  */
 export function heldFieldExistsSql(alias = 'ch'): string {
-  return `EXISTS (
-      SELECT 1 FROM jsonb_array_elements(${alias}.changed_fields) AS f
-      WHERE (f->>'held')::boolean
-        AND NOT ${heldFieldAnsweredSql(`${alias}.experience_id`, `${alias}.sync_log_id`)}
-    )`;
+  const answered = heldFieldAnsweredSql(`${alias}.experience_id`, `${alias}.sync_log_id`);
+  return hasChangeFieldSql(alias, `cf.held AND NOT ${answered}`);
 }
 
 /**
@@ -94,7 +92,7 @@ export function heldPartExistsSql(alias = 'ch'): string {
         COALESCE(${alias}.contents -> k.kind -> 'changed', '[]'::jsonb)) AS c
       CROSS JOIN LATERAL jsonb_array_elements(c -> 'fields') AS f
       WHERE (f->>'held')::boolean
-        AND NOT ${heldPartAnsweredSql(`${alias}.experience_id`, 'k.kind')}
+        AND NOT ${heldPartAnsweredSql(`${alias}.experience_id`, 'k.kind', `${alias}.sync_log_id`)}
     )`;
 }
 

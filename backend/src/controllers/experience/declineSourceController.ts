@@ -12,6 +12,7 @@
  * source proposing the identical text each time.
  */
 
+import { changeFieldsSql } from '../../db/changeFields.js';
 import type { z } from 'zod/v4';
 import type { DeclineSourceResult } from '../../api/responses/curation.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
@@ -143,7 +144,7 @@ async function recordRefusals(
     // later run stopped proposing is not one a curator can answer here either.
     // The proposing source's membership in its kind is what the answer is about.
     const proposal = await client.query(`
-      SELECT ch.sync_log_id, l.source_id, ch.changed_fields, m.id AS membership_id, m.kind_id
+      SELECT ch.sync_log_id, l.source_id, ${changeFieldsSql('ch')} AS changed_fields, m.id AS membership_id, m.kind_id
       FROM experience_sync_changes ch
       JOIN experience_sync_logs l ON l.id = ch.sync_log_id
       JOIN experiences e ON e.id = ch.experience_id
@@ -176,7 +177,7 @@ async function recordRefusals(
       ...placeClaims, ...await membershipClaimsBy(client, locked.lock, proposal.rows[0].source_id as number),
     ];
 
-    const proposed = (proposal.rows[0].changed_fields as Array<{ field: string; new: unknown; curatedConflict?: boolean }>)
+    const proposed = ((proposal.rows[0].changed_fields ?? []) as Array<{ field: string; new: unknown; curatedConflict?: boolean }>)
       .filter(f => f.curatedConflict && (fields === 'all' || fields.includes(f.field)));
     if (proposed.length === 0) {
       return await refuse('The requested fields carry no source proposal');

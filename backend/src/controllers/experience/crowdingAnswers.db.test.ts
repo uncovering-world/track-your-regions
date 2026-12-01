@@ -525,7 +525,7 @@ describe('answers applied together', () => {
     const report = await answer([{ membershipId: id('Schloßplatz'), answer: 'refuse' }]);
     expect(report.answered).toEqual([expect.objectContaining({ answer: 'refuse', refused: true, published: false })]);
     const membership = await pool.query<{ admission: string; pinned: boolean }>(
-      "SELECT admission, curated_fields ? 'admission' AS pinned FROM source_records WHERE id = $1",
+      "SELECT admission, ('admission' = ANY(curated_fields)) AS pinned FROM source_records WHERE id = $1",
       [id('Schloßplatz')]);
     expect(membership.rows[0]).toEqual({ admission: 'refused', pinned: true });
   });
