@@ -13,7 +13,8 @@ import { Box, Button, ButtonBase, Collapse, InputAdornment, TextField, Typograph
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import SearchIcon from '@mui/icons-material/Search';
-import type { ExperienceTreasure } from '../../api/experiences';
+import type { ExperienceTreasure, NoLongerWork } from '../../api/experiences';
+import { NoLongerWorks } from '../shared/NoLongerWorks';
 import { foldLabel } from '@tyr/shared/labels';
 import type { WorkKind } from '../../utils/worksByKind';
 import { useWorkKinds } from '../../hooks/useWorkKinds';
@@ -29,6 +30,8 @@ interface ContentsSectionProps {
   experienceId: number;
   contents: ExperienceTreasure[];
   totalCount: number;
+  /** The works that left on a known day, for the folded section after the grid (#2622). */
+  noLonger?: NoLongerWork[];
   isAuthenticated: boolean;
   viewedIds: Set<number>;
   onMarkViewed: (id: number) => void;
@@ -56,6 +59,7 @@ export function ContentsSection({
   experienceId,
   contents,
   totalCount,
+  noLonger = [],
   isAuthenticated,
   viewedIds,
   onMarkViewed,
@@ -67,7 +71,9 @@ export function ContentsSection({
 }: ContentsSectionProps) {
   // The works of the chosen kinds, each once, for a place in several (#1263),
   // by the rule Map mode's card reads.
-  const { severalKinds, chips, shown, noun, toggle } = useWorkKinds(experienceId, contents, placeKinds, kindId ?? null);
+  const { severalKinds, chips, shown, noun, toggle, shownLeft: left } = useWorkKinds(
+    experienceId, contents, placeKinds, kindId ?? null, noLonger,
+  );
   const listedCount = severalKinds ? shown.length : totalCount;
   const shouldCollapse = totalCount > CONTENTS_COLLAPSE_THRESHOLD;
   const [expanded, setExpanded] = useState(!shouldCollapse);
@@ -97,6 +103,26 @@ export function ContentsSection({
     }
     return filtered;
   }, [shown, showAll, needle]);
+
+  const leftFold = (
+    <NoLongerWorks
+      works={left}
+      isAuthenticated={isAuthenticated}
+      viewedIds={viewedIds}
+      onToggleViewed={(id) => (viewedIds.has(id) ? onUnmarkViewed(id) : onMarkViewed(id))}
+      toggleDisabled={visitWritePending}
+    />
+  );
+  // Every work left: the fold alone, with no empty list headed "(0)" above it,
+  // and the kinds still to choose from where the place is in several.
+  if (contents.length === 0) {
+    return (
+      <Box sx={{ mb: 2 }}>
+        {severalKinds && <WorkKindChips chips={chips} onToggle={toggle} />}
+        {leftFold}
+      </Box>
+    );
+  }
 
   return (
     <Box sx={{ mb: 2 }}>
@@ -192,6 +218,7 @@ export function ContentsSection({
             Show all {listedCount} {noun}
           </Button>
         )}
+        {leftFold}
       </Collapse>
     </Box>
   );

@@ -414,15 +414,17 @@ function ExperienceExpandedDetailsComponent({
         <SiteFindsList finds={findsData.finds} />
       )}
 
-      {/* Artworks / Contents list */}
-      {contentsData && contentsData.treasures.length > 0 && (
+      {/* Artworks / Contents list, there too where its only works left it (#2622) */}
+      {contentsData && (contentsData.treasures.length > 0 || contentsData.noLonger.length > 0) && (
         <ArtworksList
           contents={contentsData.treasures}
           total={contentsData.total}
+          noLonger={contentsData.noLonger}
           experienceId={experience.id}
           kindId={everyKind ? null : experience.kind_id}
           placeKinds={experience.kinds}
           onCorrect={onCorrectWork}
+          onHeightChange={onHeightChange}
         />
       )}
 

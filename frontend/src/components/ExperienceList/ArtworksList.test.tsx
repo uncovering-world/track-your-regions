@@ -539,3 +539,106 @@ describe("a work's seen toggle while a visit write is on its way", () => {
     expect(screen.getByRole('checkbox', { name: /Mesha Stele — mark as seen/ })).not.toBeDisabled();
   });
 });
+
+describe('the works that left (#2622)', () => {
+  // The Gardner's two empty frames: both gone in the theft of 18 March 1990.
+  const theft = { year: 1990, month: 3, day: 18, span: null, circa: false };
+  const gone = [
+    { ...work({ id: 11, name: 'The Concert', artists: ['Johannes Vermeer'], treasure_type: 'painting' }), left: { ending: 'lost' as const, until: theft, tickable: true } },
+    { ...work({ id: 12, name: 'The Storm on the Sea of Galilee', artists: ['Rembrandt'], treasure_type: 'painting' }), left: { ending: 'lost' as const, until: theft, tickable: true } },
+  ];
+
+  it('folds them under "No longer here (2)" after the works, and opens them with their marks', () => {
+    signedIn = true;
+    render(<ArtworksList contents={[work()]} total={1} noLonger={gone} experienceId={7} />);
+    const fold = screen.getByRole('button', { name: /No longer here \(2\)/ });
+    expect(fold).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText('The Concert')).not.toBeInTheDocument();
+    fireEvent.click(fold);
+    expect(screen.getByText('The Concert')).toBeInTheDocument();
+    expect(screen.getAllByText('Missing since 1990')).toHaveLength(2);
+    // A traveller who stood before it in 1985 may still say so.
+    expect(screen.getByRole('checkbox', { name: 'Mark The Concert as seen' })).toBeInTheDocument();
+    signedIn = false;
+  });
+
+  it('counts a work ticked before it left under "No longer here", not among the works seen here', () => {
+    // Seen the Mesha Stele, in 1985 The Concert, and a work whose link ended on no stated day,
+    // listed nowhere: the heading counts the one it lists.
+    signedIn = true;
+    viewed.add(1).add(11).add(99);
+    try {
+      render(<ArtworksList contents={[work()]} total={1} noLonger={gone} experienceId={7} />);
+      expect(screen.getByText(/\(1\) · 1 seen$/)).toBeInTheDocument();
+    } finally {
+      signedIn = false;
+      viewed.clear();
+    }
+  });
+
+  it('says why a work that left before 1900 cannot be ticked, on hover and on keyboard focus', () => {
+    signedIn = true;
+    try {
+      const old = [{ ...gone[0], left: { ending: 'moved' as const, until: { year: 1897, month: null, day: null, span: null, circa: false }, tickable: false } }];
+      render(<ArtworksList contents={[work()]} total={1} noLonger={old} experienceId={7} />);
+      fireEvent.click(screen.getByRole('button', { name: /No longer here \(1\)/ }));
+      const reason = screen.getByRole('img', { name: 'No visit can be recorded before 1900.' });
+      expect(reason).toHaveAttribute('tabindex', '0');
+      expect(screen.queryByRole('checkbox', { name: /Mark The Concert/ })).not.toBeInTheDocument();
+    } finally {
+      signedIn = false;
+    }
+  });
+
+  it('lists the works that left by the kinds chosen, as the works here are', () => {
+    const ART = { kind_id: 2, kind_name: 'Art Museums', type: null };
+    const ARCHAEOLOGY = { kind_id: 5, kind_name: 'Archaeology', type: 'museum' };
+    const find = work({ id: 21, name: 'Capitoline Wolf', kind_ids: [5], image_url: null, image_credit: null });
+    // Opened from Archaeology: the departed paintings are Art Museums' and stay out until that kind is chosen.
+    render(<ArtworksList contents={[find]} total={1} noLonger={gone} experienceId={7} kindId={5} placeKinds={[ART, ARCHAEOLOGY]} />);
+    expect(screen.queryByRole('button', { name: /No longer here/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText(/^Art Museums/));
+    expect(screen.getByRole('button', { name: /No longer here \(2\)/ })).toBeInTheDocument();
+  });
+
+  it('opens on the works that left alone where every work left, with no empty list above them', () => {
+    render(<ArtworksList contents={[]} total={0} noLonger={gone} experienceId={7} />);
+    expect(screen.getByRole('button', { name: /No longer here \(2\)/ })).toBeInTheDocument();
+    expect(screen.queryByText(/Notable works/)).not.toBeInTheDocument();
+    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+  });
+
+  it('keeps the kinds to choose from where every work left, counting the works that left on them', () => {
+    const ART = { kind_id: 2, kind_name: 'Art Museums', type: null };
+    const ARCHAEOLOGY = { kind_id: 5, kind_name: 'Archaeology', type: 'museum' };
+    const onHeightChange = vi.fn();
+    // Opened from Archaeology; both works that left are Art Museums' paintings.
+    render(
+      <ArtworksList
+        contents={[]} total={0} noLonger={gone} experienceId={7} kindId={5} placeKinds={[ART, ARCHAEOLOGY]}
+        onHeightChange={onHeightChange}
+      />,
+    );
+    expect(screen.queryByRole('button', { name: /No longer here/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText('Art Museums +2'));
+    fireEvent.click(screen.getByRole('button', { name: /No longer here \(2\)/ }));
+    // Dropping Art Museums again takes the fold's rows away, and the row is told before paint.
+    const before = onHeightChange.mock.calls.length;
+    fireEvent.click(screen.getByText(/^Art Museums/));
+    expect(screen.queryByRole('button', { name: /No longer here/ })).not.toBeInTheDocument();
+    expect(onHeightChange.mock.calls.length).toBeGreaterThan(before);
+  });
+
+  it('tells a virtualised list before paint when the works that left open', () => {
+    const onHeightChange = vi.fn();
+    render(<ArtworksList contents={[work()]} total={1} noLonger={gone} experienceId={7} onHeightChange={onHeightChange} />);
+    const before = onHeightChange.mock.calls.length;
+    fireEvent.click(screen.getByRole('button', { name: /No longer here/ }));
+    expect(onHeightChange.mock.calls.length).toBeGreaterThan(before);
+  });
+
+  it('draws nothing where no work left on a known day: a work its source merely stopped placing is not listed', () => {
+    renderList();
+    expect(screen.queryByText(/No longer here/)).not.toBeInTheDocument();
+  });
+});

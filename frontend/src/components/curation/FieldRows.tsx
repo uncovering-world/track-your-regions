@@ -27,7 +27,7 @@ import type { FactRow } from './factRows';
 import { MoveFact } from './MoveFact';
 import { ProvenanceTrail } from './ProvenanceTrail';
 import { KEEP_SETTLES } from './selection/answerWords';
-import { answerWords, fieldName, moveNote, readFromOf, standsNote, type ReadPlace } from './fieldRowWords';
+import { answerWords, fieldName, moveNote, readFromOf, standsNote, type ReadFrom, type ReadPlace } from './fieldRowWords';
 
 /** One field of the place, as the queue proposes it, and the rows it makes. */
 export interface FieldRowsField {
@@ -39,16 +39,16 @@ export interface FieldRowsField {
 const NOTE_IN_ITS_CELL: ReadonlySet<string> = new Set(['location', 'description', 'subjects.commemorates', 'subjects.depicts']);
 
 /** The card's narrow shape, where a row stacks: under this width the five columns do not fit. */
-const STACKED = '@container (max-width: 720px)';
+export const STACKED = '@container (max-width: 720px)';
 
-const SMALL = { fontSize: 13, lineHeight: 1.45 } as const;
-const PROPOSED_TINT = (theme: Theme) => alpha(theme.palette.primary.main, theme.palette.mode === 'dark' ? 0.18 : 0.1);
+export const SMALL = { fontSize: 13, lineHeight: 1.45 } as const;
+export const PROPOSED_TINT = (theme: Theme) => alpha(theme.palette.primary.main, theme.palette.mode === 'dark' ? 0.18 : 0.1);
 
 /**
  * A side's label, drawn only where the row stacks; the header names the columns otherwise.
  * Read aloud too: a stacked table is a table no longer, and its header is gone with it.
  */
-function StackLabel({ children }: { children: string }) {
+export function StackLabel({ children }: { children: string }) {
   return (
     <Box component="span" sx={{ display: 'none', [STACKED]: { display: 'inline-block', width: 72, flex: 'none', color: 'text.secondary', ...SMALL } }}>
       {children}
@@ -145,7 +145,11 @@ function ProposedNote({ field, row, placeId }: { field: ProposedField; row: Fact
 
 /** Where the value was read: the page, linked, and what of it, one line each. */
 function ReadFromCell({ field, place }: { field: ProposedField; place: ReadPlace }) {
-  const sources = readFromOf(field, place);
+  return <ReadFromList sources={readFromOf(field, place)} />;
+}
+
+/** The sources a value was read from, each its page, linked, and what of it, one line each. */
+export function ReadFromList({ sources }: { sources: readonly ReadFrom[] }) {
   if (sources.length === 0) return <Typography variant="body2" color="text.disabled" component="span">—</Typography>;
   return (
     <Stack spacing={0.5} sx={{ minWidth: 0 }}>
@@ -164,23 +168,13 @@ function ReadFromCell({ field, place }: { field: ProposedField; place: ReadPlace
   );
 }
 
-const cell = {
+export const cell = {
   py: 1.25, pr: 1.5, verticalAlign: 'top', textAlign: 'left', borderBottom: 1, borderColor: 'divider', minWidth: 0,
   [STACKED]: { display: 'flex', alignItems: 'baseline', py: 0.5, pr: 0, border: 0 },
 } as const;
 
-export function FieldRows({ fields, place, placeId, busy, onKeep, onTake }: {
-  fields: FieldRowsField[];
-  /** The place's item and article, which a value read from it is linked to. */
-  place: ReadPlace;
-  /** The place a moved point belongs to, whose outline the map draws. */
-  placeId?: number;
-  busy: boolean;
-  /** "Keep": settles the field and changes nothing readers see. */
-  onKeep: (field: string) => void;
-  /** "Add", "Move", "Use new text": writes the proposed value. */
-  onTake: (field: string) => void;
-}) {
+/** The table the rows sit in: its five columns headed, stacking into blocks on a narrow card. */
+export function FieldTable({ children }: { children: ReactNode }) {
   return (
     <Box sx={{ containerType: 'inline-size' }}>
       <Box component="table" sx={{
@@ -197,7 +191,45 @@ export function FieldRows({ fields, place, placeId, busy, onKeep, onTake }: {
             ))}
           </tr>
         </Box>
-        <tbody>
+        <tbody>{children}</tbody>
+      </Box>
+    </Box>
+  );
+}
+
+/** A row's two answers, current first, and neither coloured (#2650): a wrong proposal reaches the card as often as a right one, and the tint already marks the change. */
+export function AnswerCell({ words, busy, onKeep, onTake }: {
+  words: { keep: string; take: string };
+  busy: boolean;
+  onKeep: () => void;
+  onTake: () => void;
+}) {
+  return (
+    <Box component="td" sx={{ ...cell, pr: 0, [STACKED]: { ...cell[STACKED], pt: 1 } }}>
+      <Stack direction="row" spacing={0.75} flexWrap="wrap" useFlexGap>
+        <Tooltip title={KEEP_SETTLES} enterDelay={400} describeChild>
+          <AnswerButton size="small" variant="outlined" color="inherit" busy={busy} onClick={onKeep}>{words.keep}</AnswerButton>
+        </Tooltip>
+        <AnswerButton size="small" variant="outlined" color="inherit" busy={busy} onClick={onTake}>{words.take}</AnswerButton>
+      </Stack>
+    </Box>
+  );
+}
+
+export function FieldRows({ fields, place, placeId, busy, onKeep, onTake }: {
+  fields: FieldRowsField[];
+  /** The place's item and article, which a value read from it is linked to. */
+  place: ReadPlace;
+  /** The place a moved point belongs to, whose outline the map draws. */
+  placeId?: number;
+  busy: boolean;
+  /** "Keep": settles the field and changes nothing readers see. */
+  onKeep: (field: string) => void;
+  /** "Add", "Move", "Use new text": writes the proposed value. */
+  onTake: (field: string) => void;
+}) {
+  return (
+    <FieldTable>
           {fields.map(({ field, rows }) => {
             const first = rows[0];
             if (!first) return null;
@@ -242,25 +274,10 @@ export function FieldRows({ fields, place, placeId, busy, onKeep, onTake }: {
                   <StackLabel>From</StackLabel>
                   <ReadFromCell field={field} place={place} />
                 </Box>
-                <Box component="td" sx={{ ...cell, pr: 0, [STACKED]: { ...cell[STACKED], pt: 1 } }}>
-                  <Stack direction="row" spacing={0.75} flexWrap="wrap" useFlexGap>
-                    {/* Current first, and neither coloured (#2650): a wrong proposal reaches
-                        the card as often as a right one, and the tint already marks the change. */}
-                    <Tooltip title={KEEP_SETTLES} enterDelay={400} describeChild>
-                      <AnswerButton size="small" variant="outlined" color="inherit" busy={busy} onClick={() => onKeep(field.field)}>
-                        {words.keep}
-                      </AnswerButton>
-                    </Tooltip>
-                    <AnswerButton size="small" variant="outlined" color="inherit" busy={busy} onClick={() => onTake(field.field)}>
-                      {words.take}
-                    </AnswerButton>
-                  </Stack>
-                </Box>
+                <AnswerCell words={words} busy={busy} onKeep={() => onKeep(field.field)} onTake={() => onTake(field.field)} />
               </Box>
             );
           })}
-        </tbody>
-      </Box>
-    </Box>
+    </FieldTable>
   );
 }

@@ -32,7 +32,7 @@ export type {
   ClosureMark, SeasonMark,
   RegionExperienceCount,
   RegionExperienceCounts, RegionExperienceLocation, RegionExperienceLocationsResponse, RegionTailResponse,
-  SiteFind, SiteFindsResponse, WorkVenue,
+  NoLongerWork, SiteFind, SiteFindsResponse, WorkLeft, WorkVenue,
 } from './client.generated';
 
 /**

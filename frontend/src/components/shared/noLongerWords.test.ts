@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { NoLongerMark, PlaceTime } from '../../api/experiences';
 import { formatApproximateDate } from '../../utils/dateFormat';
-import { datesLine, noLongerSectionWords, noLongerWords } from './noLongerWords';
+import { datesLine, noLongerSectionWords, noLongerWords, workLeftWords } from './noLongerWords';
 
 type Day = NonNullable<NoLongerMark['until']>;
 const on = (year: number, rest: Partial<Day> = {}): Day => ({ year, month: null, day: null, span: null, circa: false, ...rest });
@@ -100,5 +100,31 @@ describe('datesLine', () => {
     expect(datesLine(time, kindNames)).toBe(
       `Opened as an art museum in 2021. Closed on ${formatApproximateDate({ year: 2024, month: 3, day: 3 })}.`,
     );
+  });
+});
+
+describe('workLeftWords', () => {
+  const left = (ending: 'moved' | 'stolen' | 'lost' | 'destroyed' | null, until: Day | null) => ({ ending, until, tickable: true });
+
+  it('reads the Concert, gone from the Gardner since the theft of 18 March 1990: missing since 1990', () => {
+    const words = workLeftWords(left('lost', on(1990, { month: 3, day: 18 })));
+    expect(words.label).toBe('Missing since 1990');
+    expect(words.title).toBe(`Missing since ${formatApproximateDate({ year: 1990, month: 3, day: 18 })}. Where it went is not known.`);
+  });
+
+  it('keeps an approximate end approximate: missing since around 1945', () => {
+    const words = workLeftWords(left('lost', { ...on(1945), circa: true }));
+    expect(words.label).toBe('Missing since around 1945');
+    expect(words.title).toBe('Missing since around 1945. Where it went is not known.');
+  });
+
+  it('reads Guernica at MoMA as moved away in 1981, and a theft as stolen', () => {
+    expect(workLeftWords(left('moved', on(1981))).label).toBe('Moved away in 1981');
+    expect(workLeftWords(left('stolen', on(1911))).label).toBe('Stolen in 1911');
+    expect(workLeftWords(left('destroyed', on(1945))).label).toBe('Destroyed in 1945');
+  });
+
+  it('reads an end its source does not explain as here until the year', () => {
+    expect(workLeftWords(left(null, on(1897))).label).toBe('Here until 1897');
   });
 });

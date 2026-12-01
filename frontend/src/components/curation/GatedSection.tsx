@@ -22,6 +22,7 @@ import {
   publishExperience,
   refuseArrival,
   refuseContents,
+  type HeldSelectionPart,
   type PublishRequest,
   type RefuseContentsBody,
 } from '../../api/curation';
@@ -37,6 +38,8 @@ import { FactTable, ProposalSummary } from './FactTable';
 import { askedSince } from './askedSince';
 import { partGroups, ROWLESS_PROPOSAL, rowsFor, type FactRow } from './factRows';
 import { HeldAnswer, wholeHeldSelection, type HeldSelection } from './HeldAnswer';
+import { LeftWorkRows } from './LeftWorkRows';
+import { LINK_PERIODS_FIELD } from '@tyr/shared/lifetime';
 import { FieldRows } from './FieldRows';
 import { footLine, proposedOf, rowsByField } from './fieldRowWords';
 import { heldRefusalOutcomeFor, mergedPublishResult, publishOutcomeFor } from './publishOutcome';
@@ -120,9 +123,9 @@ export function GatedSection({ group, heading, onDone }: {
   // own (ADR-0037): a change inside a part is a change on the object's card, not
   // a separate queue. The summary counts every row, since a curator deciding
   // whether to publish is deciding about all of it.
-  const parts = partGroups(
-    held?.proposed_parts ?? [], context, { offeredLocations: item.offered_locations }, setOpenPart,
-  );
+  // A work's time at the museum is asked as a row of its own (mock C2), the rest of its fields in the parts' table.
+  const { leftWorks, otherParts } = splitLeftWorks(held?.proposed_parts ?? []);
+  const parts = partGroups(otherParts, context, { offeredLocations: item.offered_locations }, setOpenPart);
   // A point the source moved is a change to what readers see, asked beside the
   // parts' held fields; the point that is the object's own coordinate moving is
   // the coordinates row itself and gets no group (`movedPointGroups.ts`).
@@ -241,9 +244,9 @@ export function GatedSection({ group, heading, onDone }: {
         {/* A card whose held fields, its parts' included, make no row — a fact with no value on
             either side (#1774) — would otherwise read "proposes nothing" over an empty table while its
             button wrote them. Where a part asks something, or unread works or points
-            arrived beside the held half, the tables below say what the card asks, and
+            arrived beside the held half, or a work left, the tables below say what the card asks, and
             "asks nothing of you" would contradict them. */}
-        {heldFields.length > 0 && rows.length === 0 && partRows.length === 0 && works === 0 && points === 0 && (
+        {heldFields.length > 0 && rows.length === 0 && partRows.length === 0 && leftWorks.length === 0 && works === 0 && points === 0 && (
           <GatedRow label="fields">
             <Typography variant="body2">
               The source proposed{' '}
@@ -265,6 +268,17 @@ export function GatedSection({ group, heading, onDone }: {
             busy={answering}
             onKeep={field => refuse({ fields: [field] }, lastField(field, SAID.keptCurrent))}
             onTake={field => publish({ heldFields: [field], expectedSyncLogId: held?.sync_log_id ?? 0 }, lastField(field, SAID.usedProposed))}
+          />
+        )}
+
+        {/* A work that left (#2622): when it was here, asked in the place's own field rows. */}
+        {leftWorks.length > 0 && (
+          <LeftWorkRows
+            parts={leftWorks}
+            field={LINK_PERIODS_FIELD}
+            busy={answering}
+            onKeep={part => refuse({ parts: [periodsOf(part)] })}
+            onTake={part => publish({ heldParts: [periodsOf(part)], expectedSyncLogId: held?.sync_log_id ?? 0 })}
           />
         )}
 
@@ -671,6 +685,22 @@ function seenIn(arrival: ReviewQueueItem): string[] {
 
 function kindList(kinds: string[]): string {
   return kinds.length > 1 ? `${kinds.slice(0, -1).join(', ')} and ${kinds[kinds.length - 1]}` : kinds[0];
+}
+
+/** The held works whose time at the museum is asked, and every part with that field left out. */
+function splitLeftWorks(parts: readonly HeldPart[]): { leftWorks: HeldPart[]; otherParts: HeldPart[] } {
+  const isPeriods = (field: { field: string }) => field.field === LINK_PERIODS_FIELD;
+  return {
+    leftWorks: parts.filter(part => part.kind === 'treasures' && part.fields.some(isPeriods)),
+    otherParts: parts
+      .map(part => (part.kind === 'treasures' ? { ...part, fields: part.fields.filter(field => !isPeriods(field)) } : part))
+      .filter(part => part.fields.length > 0),
+  };
+}
+
+/** The selection that answers one work's time at the museum, by the pair its record names it with. */
+function periodsOf(part: HeldPart): HeldSelectionPart {
+  return { kind: part.kind, ref: part.item.ref, name: part.item.name, fields: [LINK_PERIODS_FIELD] };
 }
 
 /**
