@@ -307,13 +307,13 @@ describe("a whole's shape and point follow its parts (ADR-0210)", () => {
     )).rows[0]).toEqual({ lon: null, reported: 32.6573 });
   });
 
-  it('refuses a point on a dispersed whole, and a shape on a place that keeps one', async () => {
+  it('empties a point written on a dispersed whole, and settles a shape written past its default', async () => {
     await writeExperienceLocations(THEBES, [KARNAK, LUXOR], run);
-    await expect(pool.query(
-      'UPDATE experiences SET location = ST_SetSRID(ST_MakePoint(32.65, 25.71), 4326) WHERE id = $1', [THEBES],
-    )).rejects.toThrow(/experiences_shape_holds/);
-    await expect(pool.query("UPDATE experiences SET shape = 'none' WHERE id = $1", [GIZA]))
-      .rejects.toThrow(/experiences_shape_holds/);
+    await pool.query('UPDATE experiences SET location = ST_SetSRID(ST_MakePoint(32.65, 25.71), 4326) WHERE id = $1', [THEBES]);
+    expect(await shapeOf(THEBES)).toEqual({ shape: 'none', lon: null });
+    // place_ground() settles the shape on every write: only a curator's pin states one (ADR-0218 decision 3).
+    await pool.query("UPDATE experiences SET shape = 'none' WHERE id = $1", [GIZA]);
+    expect(await shapeOf(GIZA)).toEqual({ shape: 'point', lon: 32.65 });
   });
 
   it("puts a whole that loses its last part back at its record's point", async () => {

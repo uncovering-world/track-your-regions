@@ -32,6 +32,7 @@ describe('the record-shape lint rule', () => {
 
   it.each([
     ['a missing coordinate in a controller', 'export const q = `SELECT 1 FROM experiences e WHERE e.location IS NULL`;\n', 'src/controllers/lint-fixture.ts'],
+    ['a pin being there, in a controller', 'export const q = `SELECT 1 FROM experiences e WHERE e.pin IS NOT NULL`;\n', 'src/controllers/lint-fixture.ts'],
     ['a coordinate being there, in a sync service', 'export const q = "SELECT 1 FROM experiences WHERE location IS NOT NULL";\n', 'src/services/sync/lint-fixture.ts'],
     ['a shape against a word', "export const q = (e: string) => `SELECT 1 FROM experiences ${e} WHERE ${e}.shape = 'none'`;\n", 'src/controllers/lint-fixture.ts'],
     ['a shape in a list of words', "export const q = `SELECT 1 FROM experiences e WHERE e.shape IN ('area', 'line')`;\n", 'src/db/lint-fixture.ts'],
@@ -62,11 +63,12 @@ describe('the record-shape lint rule', () => {
 
   it.each([
     ['the module that spells the predicates', "export const q = (e: string) => `${e}.shape = 'none' OR ${e}.location IS NOT NULL`;\n", 'src/db/readerPredicates.ts'],
+    ['a crowding answer, whose column ends in pin', 'export const q = `SELECT 1 FROM source_records r WHERE r.crowding_pin IS NULL`;\n', 'src/controllers/lint-fixture.ts'],
     ['a source\'s view of the coordinate', 'export const q = `SELECT 1 FROM source_records r WHERE r.reported_location IS NULL`;\n', 'src/controllers/lint-fixture.ts'],
-    ['a shape compared with the default asked for it', 'export const q = `SELECT 1 FROM experiences e WHERE e.shape IS DISTINCT FROM default_shape_of(e.id)`;\n', 'src/controllers/lint-fixture.ts'],
+    ['a shape compared with the default asked for it', 'export const q = `SELECT 1 FROM experiences e WHERE e.shape IS DISTINCT FROM default_shape(e.id, e.path, e.shape, false)`;\n', 'src/controllers/lint-fixture.ts'],
     ['a shape written', "export const q = `UPDATE t SET shape = 'none' WHERE id = $1`;\n", 'src/controllers/lint-fixture.ts'],
     ['a column whose name ends in shape', "export const q = `SELECT 1 FROM t WHERE t.whole_shape = 'dispersed' OR geoshape = 'x'`;\n", 'src/controllers/lint-fixture.ts'],
-    ['a function named for the shape', 'export const q = `SELECT default_shape_of(e.id) FROM experiences e`;\n', 'src/controllers/lint-fixture.ts'],
+    ['a function named for the shape', 'export const q = `SELECT default_shape(e.id, e.path, e.shape, false) FROM experiences e`;\n', 'src/controllers/lint-fixture.ts'],
     ['a shape read, not tested', 'export const q = `SELECT e.shape FROM experiences e`;\n', 'src/controllers/lint-fixture.ts'],
     ['a spec, which sets a row up', "export const q = `UPDATE t SET x = 1 WHERE location IS NULL`;\n", 'src/db/lint-fixture.db.test.ts'],
   ])('lets %s stand', async (_what, code, filePath) => {

@@ -169,9 +169,12 @@ describe('the migration', () => {
       expect(functionBody(nestedMigration, name)).toBe(functionBody(schema, name));
     }
     for (const name of ['place_regions_expected', 'places_with_regions', 'outline_reaches_place',
-      'place_shape_regions_expected', 'refresh_place_shape_regions']) {
+      'refresh_place_shape_regions']) {
       expect(functionBody(geometryMigration, name)).toBe(functionBody(schema, name));
     }
+    // place_shape_regions_expected is not held to a migration's copy: migration 285 changed it
+    // through the re-apply of db/init that db:migrate runs after every migration, which
+    // db:migrate-on-rows checks against a fresh schema.
     expect(migration).toContain("CHECK (listing IN ('offered', 'fallback', 'scope'))");
     expect(migration).toContain("CHECK (assignment_type IS DISTINCT FROM 'manual' OR listing = 'offered')");
   });

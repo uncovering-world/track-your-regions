@@ -5435,149 +5435,6 @@ CREATE TRIGGER trg_part_record_gate_follows_its_place
                      AND (OLD.experience_id, OLD.whole_id) IS DISTINCT FROM (NEW.experience_id, NEW.whole_id))
   EXECUTE FUNCTION part_record_gate_follows_its_place();
 
--- What a record is on the ground (ADR-0218): a point a traveller goes to, an
--- area a traveller is inside, a line a traveller is on, or none, a record met
--- at its parts. It says what the thing is, and the geometry columns say what
--- the catalogue holds of it. Having parts is a second fact
--- (experience_parts): Seville's World Heritage site is none and is its
--- cathedral, its Alcázar and its Archivo de Indias, while a place whose parts
--- stand within a walk of each other is an area that keeps its coordinate.
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS shape VARCHAR(5) NOT NULL DEFAULT 'point'
-    CHECK (shape IN ('point', 'area', 'line', 'none'));
-COMMENT ON COLUMN experiences.shape IS 'What the record is on the ground (ADR-0218): point, area, line or none (met at its parts: a serial World Heritage site). Written by shape_follows_parts() when the record gains its first part or loses its last; point on every other record.';
--- The shape holds the coordinate: a point has one, a record of shape none has
--- none, and an area or a line has one or the outline or line that stands for
--- it. ELSE false: a shape this does not name holds nothing.
-ALTER TABLE experiences DROP CONSTRAINT IF EXISTS experiences_shape_holds;
-ALTER TABLE experiences ADD CONSTRAINT experiences_shape_holds
-    CHECK (CASE shape
-        WHEN 'point' THEN location IS NOT NULL
-        WHEN 'area'  THEN location IS NOT NULL OR boundary IS NOT NULL
-        WHEN 'line'  THEN location IS NOT NULL OR path IS NOT NULL
-        WHEN 'none'  THEN location IS NULL
-        ELSE false
-    END);
-
--- The shape a record takes by default (ADR-0218 decision 3): point with no
--- part; with parts, none when it holds a World Heritage record or its parts'
--- standing points lie more than 1 km apart, and an area otherwise. A serial
--- World Heritage site is none whatever the walk between its parts (Würzburg's
--- two, 159 m apart). Asked once, when the first parts arrive: an area's later
--- parts do not move its shape (an outlier 44 km off would otherwise take a
--- valley's coordinate away), and the check whole-shape-drift names one they
--- would.
---
--- Exact without measuring every two points: each standing point's reach is
--- its distance from one of them, the origin. Two points are never farther
--- apart than their reaches added up, so only a pair whose reaches add up to
--- 1 km is measured, and of every such pair at least one point reaches half of
--- it. The origin is the standing point nearest the points' centre (ties by
--- the point's id), so an outlier is never the origin: a gatehouse 700 m from
--- 757 parcels would put every parcel past half the rule from it, and every
--- pair would be measured. Points all within 500 m of the origin are an area
--- at once, the 758 shelters of a whole on one spot among them; a point more
--- than 1 km from the origin makes the record none at the first pair. The
--- bounds keep a millimetre to spare, so a pair the rounding of a reach could
--- hide is measured.
-CREATE OR REPLACE FUNCTION default_shape_of(place INTEGER) RETURNS TEXT
-LANGUAGE sql STABLE AS $$
-  WITH standing AS MATERIALIZED (
-    SELECT el.id, el.location::geography AS point
-      FROM experience_parts p JOIN experience_locations el ON el.experience_id = p.part_id
-     WHERE p.whole_id = place
-       AND el.missing_since IS NULL AND el.existence <> 'lost' AND el.merged_into_id IS NULL AND el.refused_at IS NULL
-  ),
-  centre AS MATERIALIZED (
-    SELECT ST_Centroid(ST_Collect(point::geometry)::geography) AS point FROM standing
-  ),
-  origin AS MATERIALIZED (
-    SELECT s.point
-      FROM standing s, centre c
-     ORDER BY ST_Distance(s.point, c.point), s.id
-     LIMIT 1
-  ),
-  measured AS MATERIALIZED (
-    SELECT s.point, ST_Distance(s.point, origin.point) AS reach
-      FROM standing s, origin
-  )
-  SELECT CASE
-    WHEN NOT EXISTS (SELECT 1 FROM experience_parts p WHERE p.whole_id = place) THEN 'point'
-    WHEN EXISTS (SELECT 1 FROM source_records r WHERE r.experience_id = place AND r.source_id = 1) THEN 'none'
-    WHEN EXISTS (
-      SELECT 1
-        FROM measured a JOIN measured b ON a.reach + b.reach >= 999.999
-       WHERE a.reach >= 499.9995
-         AND NOT ST_DWithin(a.point, b.point, 1000)) THEN 'none'
-    ELSE 'area' END
-$$;
-COMMENT ON FUNCTION default_shape_of(INTEGER) IS 'The shape a record takes by default (ADR-0218): point with no part; with parts, none with a World Heritage record or parts more than 1 km apart, else area.';
-
--- Keeps every record's shape and coordinate in step with its parts
--- (ADR-0218): a point that gains its first part takes its default shape
--- (default_shape_of), and gives up its coordinate when that is none, with a
--- curator's claim on it, which no answer could then write; a record that
--- loses its last part is a point again, at the coordinate its kind record
--- reports (the World Heritage record's first), else at a standing point of
--- its own; with neither it keeps its shape.
-CREATE OR REPLACE FUNCTION shape_follows_parts() RETURNS trigger
-LANGUAGE plpgsql AS $$
-BEGIN
-  IF TG_OP = 'INSERT' THEN
-    -- default_shape_of measures the parts' points against each other, so it
-    -- is asked once for each record that is still a point, in a MATERIALIZED
-    -- CTE: a subquery on the inner side of a nested loop is run again for
-    -- every outer row, and the planner picks that loop, experiences outside,
-    -- whenever its statistics say the table is nearly empty.
-    WITH shaped AS MATERIALIZED (
-      SELECT e.id, default_shape_of(e.id) AS shape
-        FROM experiences e
-       WHERE e.shape = 'point' AND e.id IN (SELECT n.whole_id FROM new_parts n)
-    )
-    UPDATE experiences e
-       SET shape = shaped.shape,
-           location = CASE WHEN shaped.shape = 'none' THEN NULL ELSE e.location END,
-           curated_fields = CASE WHEN shaped.shape = 'none' THEN array_remove(e.curated_fields, 'location') ELSE e.curated_fields END,
-           updated_at = NOW()
-      FROM shaped
-     -- Asked again here, not only in the CTE: a row another statement shaped
-     -- while this one waited on its lock is rechecked by this clause alone.
-     WHERE e.id = shaped.id AND e.shape = 'point';
-  ELSE
-    UPDATE experiences e
-       SET shape = 'point', location = back.location, updated_at = NOW()
-      FROM (SELECT w.whole_id, COALESCE(held.location,
-              (SELECT r.reported_location FROM source_records r
-                WHERE r.experience_id = w.whole_id AND r.kind_id IS NOT NULL AND r.reported_location IS NOT NULL
-                ORDER BY r.source_id = 1 DESC, r.id LIMIT 1),
-              (SELECT el.location FROM experience_locations el
-                WHERE el.experience_id = w.whole_id AND el.missing_since IS NULL AND el.existence <> 'lost'
-                  AND el.merged_into_id IS NULL AND el.refused_at IS NULL
-                ORDER BY el.id LIMIT 1)) AS location
-              FROM (SELECT DISTINCT o.whole_id FROM old_parts o) w
-              JOIN experiences held ON held.id = w.whole_id) back
-     -- The shapes parts give. A line is stated by nothing yet and follows no
-     -- part.
-     WHERE e.id = back.whole_id AND e.shape IN ('none', 'area')
-       -- A record nothing gives a coordinate keeps its shape, which the check
-       -- whole-shape-drift names, rather than refuse the delete.
-       AND back.location IS NOT NULL
-       AND NOT EXISTS (SELECT 1 FROM experience_parts p WHERE p.whole_id = back.whole_id);
-  END IF;
-  RETURN NULL;
-END;
-$$;
-
-DROP TRIGGER IF EXISTS trg_shape_part_insert ON experience_parts;
-CREATE TRIGGER trg_shape_part_insert
-  AFTER INSERT ON experience_parts
-  REFERENCING NEW TABLE AS new_parts
-  FOR EACH STATEMENT EXECUTE FUNCTION shape_follows_parts();
-DROP TRIGGER IF EXISTS trg_shape_part_delete ON experience_parts;
-CREATE TRIGGER trg_shape_part_delete
-  AFTER DELETE ON experience_parts
-  REFERENCING OLD TABLE AS old_parts
-  FOR EACH STATEMENT EXECUTE FUNCTION shape_follows_parts();
-
 -- =============================================================================
 -- A place's regions (ADR-0197)
 -- =============================================================================
@@ -5800,7 +5657,9 @@ COMMENT ON FUNCTION outline_reaches_place(GEOMETRY, GEOMETRY) IS 'Whether an out
 -- place) are in by their own geometry (ADR-0207), each leaf with the regions
 -- above it, as placement takes a point's (ADR-0054):
 --   area     the leaves holding at least 1% of the place's outline, when the
---            outline is its own (outline_reaches_place);
+--            outline is its own (outline_reaches_place, tested against its
+--            coordinate, else its pin: an area that gave its coordinate up for
+--            its outline is pinned on it, ADR-0218 decision 11);
 --   line     the leaves holding at least 1% of the length of its line;
 --   nearest  for a place none of whose own points a region holds and with no
 --            outline or line placing it, the leaf nearest each of its points,
@@ -5813,12 +5672,16 @@ COMMENT ON FUNCTION outline_reaches_place(GEOMETRY, GEOMETRY) IS 'Whether an out
 -- spelled here so the planner counts them (a call it cannot inline is
 -- guessed at a thousand rows, and the anti-join below then loops).
 -- NOT IN rather than NOT EXISTS for the same reason: it is hashed whatever
--- the planner guesses.
+-- the planner guesses. Created with check_function_bodies off: it reads the
+-- place's pin, which db/init/08-ground.sql adds after this file (#2652), and
+-- its body is checked at its first call instead.
+SET check_function_bodies = off;
 CREATE OR REPLACE FUNCTION place_shape_regions_expected(places INTEGER[], world_view INTEGER)
 RETURNS TABLE (experience_id INTEGER, region_id INTEGER, basis TEXT)
 LANGUAGE sql STABLE AS $$
   WITH RECURSIVE scope AS MATERIALIZED (
-    SELECT e.id, e.location, e.boundary, ST_Area(e.boundary) AS outline_area, e.path, ST_Length(e.path) AS path_length
+    SELECT e.id, coalesce(e.location, e.pin) AS location, e.boundary, ST_Area(e.boundary) AS outline_area, e.path,
+           ST_Length(e.path) AS path_length
       FROM experiences e WHERE places IS NULL OR e.id = ANY(places)),
   leaves AS (SELECT r.id FROM regions r WHERE r.world_view_id = world_view AND r.is_leaf),
   area AS (
@@ -5881,6 +5744,7 @@ LANGUAGE sql STABLE AS $$
      WHERE r.parent_region_id IS NOT NULL)
   SELECT above.experience_id, above.region_id, above.basis FROM above
 $$;
+RESET check_function_bodies;
 COMMENT ON FUNCTION place_shape_regions_expected(INTEGER[], INTEGER) IS 'The regions of one world view these places (NULL: every place) are in by their outline, their line, the nearest leaf of a point no region holds, or their kind record''s point when they have no point of their own, with the regions above (ADR-0207): what refresh_place_shape_regions() writes.';
 
 -- Rewrites the experience_shape_regions rows of the places `places` (NULL:
@@ -7523,7 +7387,7 @@ ALTER TABLE source_records ADD CONSTRAINT source_records_crowding_pin_check
 COMMENT ON COLUMN source_records.crowding_pin IS 'A curator''s answer to a crowded city (ADR-0180): list keeps the place among what a reader is shown and counts it as one of the ten above every unpinned neighbour of its type; shadow keeps it in the tail and never counts it among the ten. NULL: the rule decides (ADR-0172). Written by a curator only (membershipWriter.ts); who and when are the curation log''s crowding_answered rows.';
 
 -- The box around a point holding every point within km of it, in degrees, so
--- the GiST index on experiences.location finds the neighbours before the
+-- the GiST index on experiences.pin finds the neighbours before the
 -- exact distance is measured. Generous on purpose: 110 km to a degree.
 CREATE OR REPLACE FUNCTION crowding_box(point geometry, km double precision) RETURNS geometry
 LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
@@ -7538,10 +7402,11 @@ $$;
 -- Luigi dei Francesi, known for three Caravaggios, ranks under fifteen
 -- churches of Rome known for themselves. experienceRegionQuery.ts counts the
 -- same set as the row's works-inside mark (treasure_count).
--- Created with check_function_bodies off: a SQL function's body is checked against the tables
--- when it is created, and this one reads experience_treasures and treasures, which
--- db/init/06-works.sql creates after this file (#2651). The body is checked at its first call
--- instead; crowding_above() below inlines it as before.
+-- Created with check_function_bodies off, down to crowding_outranked_by(): a SQL function's body
+-- is checked against the tables when it is created, and this one reads experience_treasures and
+-- treasures, which db/init/06-works.sql creates after this file (#2651), as the three after it read
+-- the place's pin, which db/init/08-ground.sql adds (#2652). Each body is checked at its first call
+-- instead; crowding_above() below inlines this one as before.
 SET check_function_bodies = off;
 CREATE OR REPLACE FUNCTION place_shows_works(place integer) RETURNS boolean
 LANGUAGE sql STABLE PARALLEL SAFE AS $$
@@ -7551,7 +7416,6 @@ LANGUAGE sql STABLE PARALLEL SAFE AS $$
      WHERE et.experience_id = place AND et.missing_since IS NULL AND et.here_today
        AND et.curation_state <> 'pending' AND t.curation_state <> 'pending')
 $$;
-RESET check_function_bodies;
 
 -- The candidates of a kind and type within `within_km` of `at_point` that
 -- count above a membership whose fame is `above_score`: the better known and
@@ -7574,8 +7438,8 @@ LANGUAGE sql STABLE PARALLEL SAFE AS $$
     JOIN experiences de ON de.id = d.experience_id
     LEFT JOIN membership_fame df ON df.membership_id = d.id
    WHERE d.kind_id = of_kind AND d.type IS NOT DISTINCT FROM of_type AND d.id <> of_member
-     AND de.location && crowding_box(at_point, within_km)
-     AND ST_DWithin(de.location::geography, at_point::geography, within_km * 1000)
+     AND de.pin && crowding_box(at_point, within_km)
+     AND ST_DWithin(de.pin::geography, at_point::geography, within_km * 1000)
      AND d.admission <> 'refused' AND d.stands_today
      AND d.crowding_pin IS DISTINCT FROM 'shadow'
      AND (d.crowding_pin = 'list' OR df.score > above_score)
@@ -7601,11 +7465,12 @@ LANGUAGE sql STABLE PARALLEL SAFE AS $$
   SELECT n.better
     FROM source_records c
     JOIN experience_kinds k ON k.id = c.kind_id AND k.crowding_limit IS NOT NULL
-    JOIN experiences ce ON ce.id = c.experience_id AND ce.location IS NOT NULL
+    JOIN experiences ce ON ce.id = c.experience_id AND ce.pin IS NOT NULL
     LEFT JOIN membership_fame cf ON cf.membership_id = c.id
-    CROSS JOIN LATERAL crowding_better(c.kind_id, c.type, c.id, ce.location, k.crowding_radius_km, cf.score) n
+    CROSS JOIN LATERAL crowding_better(c.kind_id, c.type, c.id, ce.pin, k.crowding_radius_km, cf.score) n
    WHERE c.id = member
 $$;
+RESET check_function_bodies;
 
 -- Recount the crowded-out memberships of every place within its kind's radius
 -- of `near`, or of the whole catalogue when `near` is null. A candidate is an
@@ -7633,8 +7498,8 @@ BEGIN
    USING source_records m, experiences e, experience_kinds k
    WHERE mc.membership_id = m.id AND e.id = m.experience_id AND k.id = m.kind_id
      AND (near IS NULL OR k.crowding_radius_km IS NULL
-          OR (e.location && crowding_box(near, k.crowding_radius_km)
-              AND ST_DWithin(e.location::geography, near::geography, k.crowding_radius_km * 1000)));
+          OR (e.pin && crowding_box(near, k.crowding_radius_km)
+              AND ST_DWithin(e.pin::geography, near::geography, k.crowding_radius_km * 1000)));
 
   INSERT INTO membership_crowding (membership_id, outranked_by)
   SELECT c.id, n.better
@@ -7642,13 +7507,13 @@ BEGIN
     JOIN experience_kinds k ON k.id = c.kind_id AND k.crowding_limit IS NOT NULL
     JOIN experiences ce ON ce.id = c.experience_id
     LEFT JOIN membership_fame cf ON cf.membership_id = c.id
-    CROSS JOIN LATERAL crowding_better(c.kind_id, c.type, c.id, ce.location, k.crowding_radius_km, cf.score) n
+    CROSS JOIN LATERAL crowding_better(c.kind_id, c.type, c.id, ce.pin, k.crowding_radius_km, cf.score) n
    WHERE c.admission <> 'refused' AND c.stands_today
-     AND ce.location IS NOT NULL
+     AND ce.pin IS NOT NULL
      AND (c.type IS NULL OR c.type <> ALL(k.crowding_exempt_types))
      AND (near IS NULL
-          OR (ce.location && crowding_box(near, k.crowding_radius_km)
-              AND ST_DWithin(ce.location::geography, near::geography, k.crowding_radius_km * 1000)))
+          OR (ce.pin && crowding_box(near, k.crowding_radius_km)
+              AND ST_DWithin(ce.pin::geography, near::geography, k.crowding_radius_km * 1000)))
      AND NOT place_shows_works(ce.id)
      AND c.crowding_pin IS DISTINCT FROM 'list'
      AND (c.crowding_pin = 'shadow' OR cf.score IS NOT NULL)
@@ -7670,7 +7535,7 @@ BEGIN
       JOIN experience_kinds k ON k.id = m.kind_id AND k.crowding_limit IS NOT NULL
       JOIN experiences e ON e.id = m.experience_id
      WHERE m.admission <> 'refused' AND m.stands_today
-       AND e.location IS NOT NULL
+       AND e.pin IS NOT NULL
        AND (m.type IS NULL OR m.type <> ALL(k.crowding_exempt_types))
   ), scored AS (
     SELECT membership_id,
@@ -7703,14 +7568,14 @@ DECLARE point geometry;
 BEGIN
   IF TG_OP IN ('UPDATE', 'DELETE') THEN
     IF EXISTS (SELECT 1 FROM experience_kinds WHERE id = OLD.kind_id AND crowding_limit IS NOT NULL) THEN
-      SELECT location INTO point FROM experiences WHERE id = OLD.experience_id;
+      SELECT pin INTO point FROM experiences WHERE id = OLD.experience_id;
       IF point IS NOT NULL THEN PERFORM recount_crowding(point); END IF;
     END IF;
   END IF;
   IF TG_OP = 'UPDATE' THEN
     IF (NEW.experience_id IS DISTINCT FROM OLD.experience_id OR NEW.kind_id IS DISTINCT FROM OLD.kind_id)
        AND EXISTS (SELECT 1 FROM experience_kinds WHERE id = NEW.kind_id AND crowding_limit IS NOT NULL) THEN
-      SELECT location INTO point FROM experiences WHERE id = NEW.experience_id;
+      SELECT pin INTO point FROM experiences WHERE id = NEW.experience_id;
       IF point IS NOT NULL THEN PERFORM recount_crowding(point); END IF;
     END IF;
   END IF;
@@ -7733,40 +7598,6 @@ CREATE CONSTRAINT TRIGGER crowding_follows_membership_delete
   DEFERRABLE INITIALLY DEFERRED
   FOR EACH ROW EXECUTE FUNCTION crowding_follows_membership();
 
--- A place is moved or deleted: recount where it was and where it is. A place
--- that stops standing, or stands again, reaches the recount through its
--- memberships' stands_today (crowding_follows_membership_change). An update
--- reaches it only when the place moved: the trigger's condition is the one
--- change test.
-CREATE OR REPLACE FUNCTION crowding_follows_place() RETURNS trigger
-LANGUAGE plpgsql AS $$
-BEGIN
-  IF OLD.location IS NOT NULL THEN PERFORM recount_crowding(OLD.location); END IF;
-  IF TG_OP = 'UPDATE' AND NEW.location IS NOT NULL THEN
-    PERFORM recount_crowding(NEW.location);
-  END IF;
-  RETURN NULL;
-END $$;
-
--- The change test names its function with its schema, and a coordinate that
--- appears or goes is a change of its own: pg_dump prints IS DISTINCT FROM
--- without its operator's schema, and pg_restore, which runs under an empty
--- search_path, finds no = for geometry and cannot create the trigger (#2652).
--- ST_OrderingEquals is exact: the same coordinates and the same SRID.
-DROP TRIGGER IF EXISTS crowding_follows_place_change ON experiences;
-CREATE CONSTRAINT TRIGGER crowding_follows_place_change
-  AFTER UPDATE OF location ON experiences
-  DEFERRABLE INITIALLY DEFERRED
-  FOR EACH ROW
-  WHEN ((OLD.location IS NULL) <> (NEW.location IS NULL) OR NOT public.ST_OrderingEquals(OLD.location, NEW.location))
-  EXECUTE FUNCTION crowding_follows_place();
-
-DROP TRIGGER IF EXISTS crowding_follows_place_delete ON experiences;
-CREATE CONSTRAINT TRIGGER crowding_follows_place_delete
-  AFTER DELETE ON experiences
-  DEFERRABLE INITIALLY DEFERRED
-  FOR EACH ROW EXECUTE FUNCTION crowding_follows_place();
-
 -- What a place holds changes: recount around it, when it is a candidate of a
 -- kind that declares the rule. A run's works pass writes links of museums by
 -- the thousand; a museum in no kind with the rule recounts nothing. Separate
@@ -7775,8 +7606,8 @@ CREATE OR REPLACE FUNCTION crowding_recount_place(place integer) RETURNS void
 LANGUAGE plpgsql AS $$
 DECLARE point geometry;
 BEGIN
-  SELECT e.location INTO point FROM experiences e
-   WHERE e.id = place AND e.location IS NOT NULL
+  SELECT e.pin INTO point FROM experiences e
+   WHERE e.id = place AND e.pin IS NOT NULL
      AND EXISTS (SELECT 1 FROM source_records m
                    JOIN experience_kinds k ON k.id = m.kind_id AND k.crowding_limit IS NOT NULL
                   WHERE m.experience_id = e.id);
@@ -7878,17 +7709,12 @@ ALTER TABLE experiences ADD COLUMN IF NOT EXISTS boundary_simple geometry(MultiP
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS boundary_view_id integer;
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS class_item character varying(20);
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS description_source character varying(16);
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS extent double precision[];
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS length_m integer;
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS location_ref character varying(64);
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS location_ref_read_at timestamp with time zone;
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS location_ref_tag character varying(100);
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS path_simple geometry(MultiLineString,4326);
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS path_view_id integer;
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS pin geometry(Point,4326);
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS shape_min_zoom smallint;
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS shape_pinned_at timestamp with time zone;
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS shape_pinned_by integer;
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS sitelinks_count integer;
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS unesco_url character varying(1000);
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS wikipedia_url character varying(1000);
@@ -8031,9 +7857,6 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_sitelinks_ok' AND conrelid = 'experiences'::regclass) THEN
     ALTER TABLE experiences ADD CONSTRAINT experiences_sitelinks_ok CHECK (((sitelinks_count IS NULL) OR (sitelinks_count >= 0)));
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_shape_pin_is_a_pair' AND conrelid = 'experiences'::regclass) THEN
-    ALTER TABLE experiences ADD CONSTRAINT experiences_shape_pin_is_a_pair CHECK (((shape_pinned_by IS NULL) OR (shape_pinned_at IS NOT NULL)));
-  END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_location_ref_osm_provenance' AND conrelid = 'experiences'::regclass) THEN
     ALTER TABLE experiences ADD CONSTRAINT experiences_location_ref_osm_provenance CHECK (((((location_ref IS NOT NULL) AND source_id_fits_scheme('osm-object'::text, (location_ref)::text)) = (location_ref_read_at IS NOT NULL)) AND ((location_ref_read_at IS NULL) = (location_ref_tag IS NULL))));
   END IF;
@@ -8041,17 +7864,8 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_location_ref_form' AND conrelid = 'experiences'::regclass) THEN
     ALTER TABLE experiences ADD CONSTRAINT experiences_location_ref_form CHECK (((location_ref IS NULL) OR source_id_fits_scheme('osm-object'::text, (location_ref)::text) OR source_id_fits_scheme('wikidata'::text, (location_ref)::text)));
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_class_item_ok' AND conrelid = 'experiences'::regclass) THEN
-    ALTER TABLE experiences ADD CONSTRAINT experiences_class_item_ok CHECK (((class_item IS NULL) OR (((class_item)::text ~ '^Q[1-9][0-9]*$'::text) AND ((shape)::text = 'none'::text))));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_extent_ok' AND conrelid = 'experiences'::regclass) THEN
-    ALTER TABLE experiences ADD CONSTRAINT experiences_extent_ok CHECK (((extent IS NULL) OR (array_length(extent, 1) = 4)));
-  END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_access_osm_provenance' AND conrelid = 'experiences'::regclass) THEN
     ALTER TABLE experiences ADD CONSTRAINT experiences_access_osm_provenance CHECK ((((access_ref IS NULL) = (access_tag IS NULL)) AND ((access_ref IS NULL) = (access_read_at IS NULL)) AND ((access_ref IS NULL) OR (((access)::text <> 'open'::text) AND source_id_fits_scheme('osm-object'::text, (access_ref)::text)))));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_min_zoom_ok' AND conrelid = 'experiences'::regclass) THEN
-    ALTER TABLE experiences ADD CONSTRAINT experiences_min_zoom_ok CHECK ((((shape_min_zoom IS NULL) OR ((shape_min_zoom >= 0) AND (shape_min_zoom <= 22))) AND ((extent IS NOT NULL) OR (shape_min_zoom IS NULL))));
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_access_reason' AND conrelid = 'experiences'::regclass) THEN
     ALTER TABLE experiences ADD CONSTRAINT experiences_access_reason CHECK ((((access)::text = 'restricted'::text) = (access_reason IS NOT NULL)));
@@ -8131,9 +7945,6 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_sync_logs_reused_from_sync_log_id_fkey' AND conrelid = 'experience_sync_logs'::regclass) THEN
     ALTER TABLE experience_sync_logs ADD CONSTRAINT experience_sync_logs_reused_from_sync_log_id_fkey FOREIGN KEY (reused_from_sync_log_id) REFERENCES experience_sync_logs(id) ON DELETE SET NULL;
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_shape_pinned_by_fkey' AND conrelid = 'experiences'::regclass) THEN
-    ALTER TABLE experiences ADD CONSTRAINT experiences_shape_pinned_by_fkey FOREIGN KEY (shape_pinned_by) REFERENCES users(id) ON DELETE SET NULL;
-  END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_access_decided_by_fkey' AND conrelid = 'experiences'::regclass) THEN
     ALTER TABLE experiences ADD CONSTRAINT experiences_access_decided_by_fkey FOREIGN KEY (access_decided_by) REFERENCES users(id) ON DELETE SET NULL;
   END IF;
@@ -8164,14 +7975,10 @@ CREATE UNIQUE INDEX IF NOT EXISTS experiences_boundary_view_once ON experiences 
 CREATE UNIQUE INDEX IF NOT EXISTS experiences_path_view_once ON experiences USING btree (path_view_id) WHERE (path_view_id IS NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_experiences_access_decided_by ON experiences USING btree (access_decided_by) WHERE (access_decided_by IS NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_experiences_access ON experiences USING btree (access) WHERE ((access)::text <> 'open'::text);
-CREATE INDEX IF NOT EXISTS idx_experiences_area_outline ON experiences USING gist (boundary) WHERE (((shape)::text = 'area'::text) AND (boundary IS NOT NULL) AND (merged_into_id IS NULL));
 CREATE INDEX IF NOT EXISTS idx_experiences_class_item ON experiences USING btree (class_item) WHERE (class_item IS NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_experiences_created_by ON experiences USING btree (created_by) WHERE (created_by IS NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_experiences_former ON experiences USING btree (id) WHERE ((source_membership)::text <> 'present'::text);
 CREATE INDEX IF NOT EXISTS idx_experiences_path ON experiences USING gist (path) WHERE (path IS NOT NULL);
-CREATE INDEX IF NOT EXISTS idx_experiences_pin ON experiences USING gist (pin) WHERE (pin IS NOT NULL);
-CREATE INDEX IF NOT EXISTS idx_experiences_shape_pinned_by ON experiences USING btree (shape_pinned_by) WHERE (shape_pinned_by IS NOT NULL);
-CREATE INDEX IF NOT EXISTS idx_experiences_shown_by_parts ON experiences USING btree (id) WHERE ((shape)::text = 'none'::text);
 CREATE INDEX IF NOT EXISTS idx_ris_source_url ON region_import_state USING btree (source_url) WHERE (source_url IS NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_regions_counts ON regions USING btree (world_view_id) WHERE counts;
 CREATE INDEX IF NOT EXISTS idx_regions_name_trgm ON regions USING gin (name gin_trgm_ops);

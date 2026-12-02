@@ -54,7 +54,7 @@ const partsOfOneWholeAtOneSpot: CatalogueAssertion = {
     + 'A copy no card shows means a run wrote the line twice, so tell the admin who runs it.',
   sql: `SELECT w.id AS whole_id, w.name AS whole_name, ra.external_id AS reference,
                a.id AS first_id, a.name AS first_name, b.id AS second_id, b.name AS second_name,
-               ST_Distance(a.location::geography, b.location::geography) AS metres
+               ST_Distance(a.pin::geography, b.pin::geography) AS metres
           FROM ${MEMBERSHIPS} ra
           JOIN ${MEMBERSHIPS} rb
             ON rb.source_id = ra.source_id AND rb.whole_id = ra.whole_id
@@ -64,7 +64,7 @@ const partsOfOneWholeAtOneSpot: CatalogueAssertion = {
           JOIN experiences b ON b.id = rb.experience_id AND b.merged_into_id IS NULL
           JOIN experiences w ON w.id = ra.whole_id
          WHERE ${partRecordSql('ra')}
-           AND ST_DWithin(a.location::geography, b.location::geography, ${ONE_SPOT_M})
+           AND ST_DWithin(a.pin::geography, b.pin::geography, ${ONE_SPOT_M})
            AND ${standingPointSql('a')} AND ${standingPointSql('b')}
          ORDER BY w.name, ra.external_id, a.id`,
   describe: (row: AssertionRow) => `${text(row, 'whole_name')} (#${count(row, 'whole_id')}), `
@@ -98,7 +98,7 @@ const itemOnFarParts: CatalogueAssertion = {
     + 'Under Identifiers on each part\'s card, a curator says which part it names. '
     + 'On the others it only refers to the place, or is taken off.',
   sql: `WITH carried AS (
-          SELECT rec.whole_id, item, part.id AS part_id, part.name, part.location
+          SELECT rec.whole_id, item, part.id AS part_id, part.name, part.pin AS location
             FROM ${MEMBERSHIPS} rec
             JOIN experiences part ON part.id = rec.experience_id AND part.merged_into_id IS NULL
             JOIN experiences whole ON whole.id = rec.whole_id
@@ -211,38 +211,46 @@ const partsInALoopOrTooDeep: CatalogueAssertion = {
  * A record whose shape is not the one its parts and records give it
  * (ADR-0218 decision 3).
  *
- * `shape_follows_parts()` gives a record its shape when it gains its first
- * part and makes it a point again with its last, so a row here is a writer
- * that went around the trigger: a serial World Heritage site that is not
- * `none`, a record with no part that is not a point, a record with parts that
- * is one. An area is not shaped again as parts come, so one whose parts now
- * lie more than a kilometre apart is listed too: it may be `none`, and
- * #2125's curator pin is what will settle it. The reverse, a record of shape
- * `none` whose parts came within a walk, keeps its shape and is not listed.
+ * `place_ground()` settles the shape on every write of the place, and its
+ * part and record triggers on every write of what the default reads
+ * (`default_shape()`, `db/init/08-ground.sql`), so a row here is a writer that
+ * went around them: a serial World Heritage site that is not `none`, a square
+ * that is not an area. An area is not shaped again as parts come, so one whose
+ * parts now lie more than a kilometre apart is listed too: it may be `none`,
+ * and a curator's pinned shape is what will settle it. The reverse, a record
+ * of shape `none` whose parts came within a walk, keeps its shape and is not
+ * listed. A place left with no point to take back stands on its own line or
+ * outline (`unlocated_shape()`), as the trigger settles it; one that holds
+ * neither is `none` and is listed as well, and a curator gives it a point or a
+ * part.
  */
 const wholeShapeDrift: CatalogueAssertion = {
   id: 'whole-shape-drift',
   area: 'places',
-  title: 'A place whose shape is not the one its parts give it',
+  title: 'A place whose shape is not the one its parts and kinds give it',
   kind: 'invariant',
   meaning:
-    'A serial World Heritage site has the shape "none": it is its parts and has no point of its own. '
-    + 'A row means a writer went around the database\'s rule, so tell the admin who runs it. '
-    + 'A place with parts within a walk of each other is an "area", and is listed once they lie over a kilometre apart.',
-  // The function is asked only of a record with parts: it measures them, and
-  // every other record is a point by default.
+    'A serial World Heritage site is "none", a square an "area" and a street a "line". '
+    + 'A place whose parts lie within a walk is an "area", and is listed once they lie over a kilometre apart. '
+    + 'Any other row means a writer went around the database\'s rule, so tell the admin who runs it.',
   sql: `SELECT e.id, e.name, e.shape, expected.by_default AS expected
           FROM experiences e
          CROSS JOIN LATERAL (
-           SELECT CASE WHEN EXISTS (SELECT 1 FROM experience_parts p WHERE p.whole_id = e.id)
-                       THEN default_shape_of(e.id) ELSE 'point' END AS by_default) expected
+           SELECT default_shape(e.id, e.path, e.shape, e.shape_pinned_by IS NOT NULL) AS settled,
+                  e.shape_pinned_by IS NULL
+                    AND COALESCE(e.location, place_reference_point(e.id, e.claimed_location)) IS NULL AS unlocated) d
+         CROSS JOIN LATERAL (
+           SELECT CASE WHEN d.unlocated AND d.settled <> 'none' AND unlocated_shape(d.settled, e.boundary, e.path) <> 'none'
+                       THEN unlocated_shape(d.settled, e.boundary, e.path) ELSE d.settled END AS by_default,
+                  NOT ${shownByPartsSql('e')} AND e.shape_pinned_by IS NULL
+                    AND EXISTS (SELECT 1 FROM experience_parts p WHERE p.whole_id = e.id)
+                    AND default_shape(e.id, e.path, 'point', false) = 'none' AS spread) expected
          WHERE e.merged_into_id IS NULL
-           AND e.shape IS DISTINCT FROM expected.by_default
-           AND NOT (${shownByPartsSql('e')} AND expected.by_default = 'area')
+           AND (e.shape IS DISTINCT FROM expected.by_default OR expected.spread)
          ORDER BY e.id`,
   describe: (row: AssertionRow) =>
     `${text(row, 'name')} (#${count(row, 'id')}) is ${text(row, 'shape')}, `
-    + `and its parts make it ${text(row, 'expected')}`,
+    + `and its parts and kinds make it ${row.expected === row.shape ? 'none' : text(row, 'expected')}`,
 };
 
 /**

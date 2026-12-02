@@ -128,7 +128,7 @@ describe("a question about a dispersed whole's point", () => {
     expect(await site()).toMatchObject({ shape: 'none', lon: null, curated_fields: [] });
   });
 
-  it("takes the claim off with the point when a place becomes a dispersed whole", async () => {
+  it("keeps the claim and the claimed point aside when a place becomes a dispersed whole (ADR-0218 decision 5)", async () => {
     // A place of its own again, at its record's point, with a curator's claims on it.
     await pool.query(
       'UPDATE source_records SET reported_location = ST_SetSRID(ST_MakePoint($2, $3), 4326) WHERE id = $1',
@@ -141,6 +141,9 @@ describe("a question about a dispersed whole's point", () => {
       `INSERT INTO source_records (experience_id, whole_id, source_id, external_id) VALUES ($1, $2, $3, '9790-001')`,
       [POLAND, SITE, components],
     );
-    expect(await site()).toMatchObject({ shape: 'none', lon: null, curated_fields: ['name'] });
+    expect(await site()).toMatchObject({ shape: 'none', lon: null, curated_fields: ['location', 'name'] });
+    // The point the whole takes back should its parts go.
+    const kept = await pool.query('SELECT ST_X(claimed_location) AS lon FROM experiences WHERE id = $1', [SITE]);
+    expect(kept.rows[0].lon).toBeCloseTo(STORED.lon, 6);
   });
 });

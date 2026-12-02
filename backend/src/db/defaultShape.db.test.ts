@@ -2,44 +2,39 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
 
 /**
- * A record's default shape at the 1 km rule (ADR-0218 decision 3), against
- * PostgreSQL. `default_shape_of()` measures each part's point from an origin,
- * the point nearest the points' centre, and measures a pair only when its two
- * distances from the origin add up to 1 km. The cases stand on either side of
- * the rule and name their origin; the 720 m and 600 m ones are records that
- * distances from the origin alone would call areas, which only measuring
- * their pair shows to be of shape none.
+ * A place's ground (ADR-0218 decisions 3 to 6, ADR-0232), against PostgreSQL:
+ * the shape `default_shape()` gives it, the coordinate `place_ground()` keeps
+ * or gives up for it, and the pin, box and zoom derived from what stays.
  *
- * The points are placed by geodesic distance and bearing from a spot in the
- * Vienna Woods (`ST_Project`), as the parcels of one estate would lie.
- * Everything is deleted before and after; the dependants cascade.
+ * The 1 km rule's parts are placed by geodesic distance and bearing from a
+ * spot in the Vienna Woods (`ST_Project`), as the parcels of one estate would
+ * lie. The real places are placed where they stand. Everything is deleted
+ * before and after; the dependants cascade.
  */
 
 const WHOLE = 923000;
 const CENTRE = { lon: 16.25, lat: 48.2 };
+const CURATOR = '00000000-0000-4000-8000-000000923999';
 
 type Placed = [metres: number, bearing: number];
 
+const point = (lon: number, lat: number) => `ST_SetSRID(ST_MakePoint(${lon}, ${lat}), 4326)`;
+
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id BETWEEN 923000 AND 923999');
+  await pool.query('DELETE FROM users WHERE uuid = $1', [CURATOR]);
 }
 
-/** A whole made a whole by one statement, its parts placed from the centre in this order. */
+/** A whole made a whole by one statement, its parts standing from the centre in this order. */
 async function shapeOf(parts: Placed[]): Promise<string | null> {
   const ids = parts.map((_, i) => WHOLE + 1 + i);
   await pool.query(
     `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT g, s.id, 'Q' || g || '001', 'Whole shape fixture ' || g, ST_SetSRID(ST_MakePoint($2, $3), 4326)
-       FROM unnest($1::int[]) AS g, experience_sources s WHERE s.name = 'Art Museums'`,
-    [[WHOLE, ...ids], CENTRE.lon, CENTRE.lat],
-  );
-  await pool.query(
-    `INSERT INTO experience_locations (experience_id, name, ordinal, location, curation_state)
-     SELECT p.id, 'fixture point', 1,
-            ST_Project(ST_SetSRID(ST_MakePoint($4, $5), 4326)::geography, p.metres, radians(p.bearing))::geometry, 'auto'
-       FROM unnest($1::int[], $2::float8[], $3::float8[]) WITH ORDINALITY AS p(id, metres, bearing, n)
-      ORDER BY p.n`,
-    [ids, parts.map(([metres]) => metres), parts.map(([, bearing]) => bearing), CENTRE.lon, CENTRE.lat],
+     SELECT p.id, s.id, 'Q' || p.id || '001', 'Whole shape fixture ' || p.id,
+            ST_Project(ST_SetSRID(ST_MakePoint($4, $5), 4326)::geography, p.metres, radians(p.bearing))::geometry
+       FROM unnest($1::int[], $2::float8[], $3::float8[]) AS p(id, metres, bearing), experience_sources s
+      WHERE s.name = 'Art Museums'`,
+    [[WHOLE, ...ids], [0, ...parts.map(([metres]) => metres)], [0, ...parts.map(([, bearing]) => bearing)], CENTRE.lon, CENTRE.lat],
   );
   await pool.query(
     `INSERT INTO experience_parts (whole_id, part_id, reason) SELECT $1, g, 'curator' FROM unnest($2::int[]) AS g`,
@@ -47,6 +42,57 @@ async function shapeOf(parts: Placed[]): Promise<string | null> {
   );
   const shape = await pool.query<{ shape: string }>('SELECT shape FROM experiences WHERE id = $1', [WHOLE]);
   return shape.rows[0].shape;
+}
+
+interface Ground {
+  shape: string;
+  location: string | null;
+  claimed: string | null;
+  pin: string | null;
+  extent: number[] | null;
+  zoom: number | null;
+}
+
+/** What the place holds of its ground, the points as text. */
+async function groundOf(id: number): Promise<Ground> {
+  const result = await pool.query<Ground>(
+    `SELECT shape, ST_AsText(location) AS location, ST_AsText(claimed_location) AS claimed, ST_AsText(pin) AS pin,
+            extent, shape_min_zoom AS zoom
+       FROM experiences WHERE id = $1`,
+    [id],
+  );
+  return result.rows[0];
+}
+
+/** A place of the Wikidata source `source`, at its point, its record of type `type` reporting the same point. */
+async function place(id: number, name: string, source: string, type: string | null, at: [number, number]): Promise<void> {
+  await pool.query(
+    `INSERT INTO experiences (id, source_id, external_id, name, location)
+     SELECT $1::int, s.id, 'Q' || $1::text, $2, ${point(at[0], at[1])} FROM experience_sources s WHERE s.name = $3`,
+    [id, name, source],
+  );
+  await pool.query(
+    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, type, curation_state, published_at, reported_location)
+     SELECT $1::int, s.kind_id, s.id, 'Q' || $1::text, $2, 'auto', NOW(), ${point(at[0], at[1])} FROM experience_sources s WHERE s.name = $3`,
+    [id, type, source],
+  );
+}
+
+/** A curator, for a pinned shape. */
+async function curator(): Promise<number> {
+  const result = await pool.query<{ id: number }>(
+    "INSERT INTO users (uuid, display_name, role) VALUES ($1, 'A curator', 'curator') RETURNING id", [CURATOR],
+  );
+  return result.rows[0].id;
+}
+
+/** The place made a serial World Heritage site by a record of the list. */
+async function onTheList(id: number): Promise<void> {
+  await pool.query(
+    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
+     SELECT $1::int, s.kind_id, s.id, $1::text, 'auto', NOW() FROM experience_sources s WHERE s.id = 1`,
+    [id],
+  );
 }
 
 beforeEach(clear);
@@ -90,5 +136,123 @@ describe("a record's default shape at the 1 km rule (ADR-0218)", () => {
     // parcel reaches the 300 m that would make a pair with it worth measuring.
     const parcels = Array.from({ length: 757 }, (_, i): Placed => [150 * Math.sqrt((i + 0.5) / 757), i * 137.508]);
     expect(await shapeOf([[700, 90], ...parcels])).toBe('area');
+  });
+
+  it('is none, with no coordinate and no pin, once a World Heritage record joins a whole its parts made an area', async () => {
+    // Würzburg's two components lie 159 m apart; the list makes the site its parts.
+    expect(await shapeOf([[0, 0], [159, 0]])).toBe('area');
+    await onTheList(WHOLE);
+    expect(await groundOf(WHOLE)).toMatchObject({ shape: 'none', location: null, pin: null, extent: null });
+  });
+});
+
+describe("a place's ground (ADR-0218 decisions 3 to 6)", () => {
+  // The Øresund Bridge's deck from Lernacken to Peberholm, across the strait.
+  const ORESUND_DECK = "ST_GeomFromText('MULTILINESTRING((12.8794 55.5641, 12.7493 55.5718))', 4326)";
+  // Charles Bridge across the Vltava, under 500 m.
+  const CHARLES_DECK = "ST_GeomFromText('MULTILINESTRING((14.4076 50.0865, 14.4140 50.0860))', 4326)";
+
+  it('makes the Øresund Bridge a line on its deck, pinned on it mid-strait, and keeps Charles Bridge a point', async () => {
+    await place(923100, 'Øresund Bridge', 'Bridges & engineering marvels', 'bridge', [12.8197, 55.5751]);
+    await place(923101, 'Charles Bridge', 'Bridges & engineering marvels', 'bridge', [14.4114, 50.0865]);
+    await pool.query(`UPDATE experiences SET path = ${ORESUND_DECK} WHERE id = 923100`);
+    await pool.query(`UPDATE experiences SET path = ${CHARLES_DECK} WHERE id = 923101`);
+
+    const oresund = await groundOf(923100);
+    expect(oresund).toMatchObject({ shape: 'line', location: null, claimed: null, zoom: 7 });
+    expect(oresund.extent).toHaveLength(4);
+    const onDeck = await pool.query<{ metres: number; mid: number }>(
+      `SELECT ST_Distance(pin::geography, path::geography) AS metres,
+              ST_Distance(pin::geography, ST_Centroid(path)::geography) AS mid
+         FROM experiences WHERE id = 923100`,
+    );
+    // On the deck as drawn in degrees; the geodesic deck bows from it by a couple of metres.
+    expect(onDeck.rows[0].metres).toBeLessThan(5);
+    expect(onDeck.rows[0].mid).toBeLessThan(100);
+
+    expect(await groundOf(923101)).toMatchObject({
+      shape: 'point', location: 'POINT(14.4114 50.0865)', pin: 'POINT(14.4114 50.0865)', extent: null, zoom: null,
+    });
+  });
+
+  it("takes a curator's coordinate back when the bridge's line goes, and the reported point where none was claimed", async () => {
+    await place(923100, 'Øresund Bridge', 'Bridges & engineering marvels', 'bridge', [12.8197, 55.5751]);
+    await pool.query(
+      `UPDATE experiences SET location = ${point(12.82, 55.57)}, curated_fields = ARRAY['location']::varchar[] WHERE id = 923100`,
+    );
+    await pool.query(`UPDATE experiences SET path = ${ORESUND_DECK} WHERE id = 923100`);
+    expect(await groundOf(923100)).toMatchObject({ shape: 'line', location: null, claimed: 'POINT(12.82 55.57)' });
+
+    await pool.query('UPDATE experiences SET path = NULL WHERE id = 923100');
+    expect(await groundOf(923100)).toMatchObject({
+      shape: 'point', location: 'POINT(12.82 55.57)', claimed: null, pin: 'POINT(12.82 55.57)', extent: null,
+    });
+
+    // A released claim takes the claimed point with it, though the line still stands.
+    await pool.query(`UPDATE experiences SET location = ${point(12.82, 55.57)} WHERE id = 923100`);
+    await pool.query(`UPDATE experiences SET path = ${ORESUND_DECK} WHERE id = 923100`);
+    expect(await groundOf(923100)).toMatchObject({ location: null, claimed: 'POINT(12.82 55.57)' });
+    await pool.query("UPDATE experiences SET curated_fields = '{}' WHERE id = 923100");
+    expect(await groundOf(923100)).toMatchObject({ location: null, claimed: null });
+    await pool.query('UPDATE experiences SET path = NULL WHERE id = 923100');
+    expect(await groundOf(923100)).toMatchObject({ shape: 'point', location: 'POINT(12.8197 55.5751)', claimed: null });
+  });
+
+  it('keeps the Øresund Bridge a line on its deck once its kind record goes, with no point to stand at', async () => {
+    // A merge or a separation moves the record that types it a bridge, and its reported point with it.
+    await place(923100, 'Øresund Bridge', 'Bridges & engineering marvels', 'bridge', [12.8197, 55.5751]);
+    await pool.query(`UPDATE experiences SET path = ${ORESUND_DECK} WHERE id = 923100`);
+    await pool.query('DELETE FROM source_records WHERE experience_id = 923100');
+    expect(await groundOf(923100)).toMatchObject({ shape: 'line', location: null, zoom: 7 });
+
+    await pool.query('UPDATE experiences SET path = NULL WHERE id = 923100');
+    expect(await groundOf(923100)).toMatchObject({ shape: 'none', location: null, pin: null, extent: null });
+  });
+
+  it('makes Palace Square an area holding its coordinate, and an area on its own outline once it holds one', async () => {
+    await place(923110, 'Palace Square', 'Squares & streets', 'square', [30.3157, 59.9391]);
+    expect(await groundOf(923110)).toMatchObject({
+      shape: 'area', location: 'POINT(30.3157 59.9391)', pin: 'POINT(30.3157 59.9391)', extent: null,
+    });
+
+    await pool.query(
+      'UPDATE experiences SET boundary = ST_Multi(ST_MakeEnvelope(30.3135, 59.938, 30.318, 59.9402, 4326)) WHERE id = 923110',
+    );
+    const square = await groundOf(923110);
+    expect(square).toMatchObject({ shape: 'area', location: null });
+    [30.3135, 59.938, 30.318, 59.9402].forEach((edge, i) => expect(square.extent?.[i]).toBeCloseTo(edge, 9));
+    const inside = await pool.query<{ inside: boolean }>('SELECT ST_Within(pin, boundary) AS inside FROM experiences WHERE id = 923110');
+    expect(inside.rows[0].inside).toBe(true);
+
+    await pool.query('UPDATE experiences SET boundary = NULL WHERE id = 923110');
+    expect(await groundOf(923110)).toMatchObject({ shape: 'area', location: 'POINT(30.3157 59.9391)', extent: null, zoom: null });
+  });
+
+  it("keeps the Pergamon Altar's coordinate in Berlin under the outline of Pergamon in Turkey", async () => {
+    // statements-073: an outline 1,700 km away is not the altar's ground, even once a curator makes it an area.
+    await place(923120, 'Pergamon Altar', 'Monuments & memorials', null, [13.3966, 52.5212]);
+    await pool.query('UPDATE experiences SET boundary = ST_Multi(ST_MakeEnvelope(27.18, 39.12, 27.19, 39.13, 4326)) WHERE id = 923120');
+    expect(await groundOf(923120)).toMatchObject({ shape: 'point', location: 'POINT(13.3966 52.5212)' });
+
+    await pool.query(
+      "UPDATE experiences SET shape = 'area', shape_pinned_by = $2, shape_pinned_at = NOW() WHERE id = $1", [923120, await curator()],
+    );
+    expect(await groundOf(923120)).toMatchObject({
+      shape: 'area', location: 'POINT(13.3966 52.5212)', pin: 'POINT(13.3966 52.5212)', extent: null,
+    });
+  });
+
+  it("lets a curator's shape stand, but never over a serial World Heritage site, which has no pin", async () => {
+    // entities-064 and entities-015: the Struve Geodetic Arc is its stations and has no dot of its own.
+    expect(await shapeOf([[0, 0], [300, 0]])).toBe('area');
+    const by = await curator();
+    await pool.query("UPDATE experiences SET shape = 'none', shape_pinned_by = $2, shape_pinned_at = NOW() WHERE id = $1", [WHOLE, by]);
+    expect(await groundOf(WHOLE)).toMatchObject({ shape: 'none', location: null, pin: null });
+
+    await pool.query(`UPDATE experiences SET shape = 'point', location = ${point(16.25, 48.2)} WHERE id = $1`, [WHOLE]);
+    expect(await groundOf(WHOLE)).toMatchObject({ shape: 'point', location: 'POINT(16.25 48.2)', pin: 'POINT(16.25 48.2)' });
+
+    await onTheList(WHOLE);
+    expect(await groundOf(WHOLE)).toMatchObject({ shape: 'none', location: null, pin: null });
   });
 });

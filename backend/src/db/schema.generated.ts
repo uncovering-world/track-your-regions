@@ -1011,7 +1011,6 @@ export interface ExperiencesRow {
   source_membership: string;
   stands_today: boolean;
   merged_into_id: number | null;
-  shape: string;
   access: string;
   access_decided_at: Date | null;
   access_decided_by: number | null;
@@ -1033,21 +1032,23 @@ export interface ExperiencesRow {
   boundary_view_id: number | null;
   class_item: string | null;
   description_source: string | null;
-  extent: number[] | null;
   length_m: number | null;
   location_ref: string | null;
   location_ref_read_at: Date | null;
   location_ref_tag: string | null;
   path_simple: string | null;
   path_view_id: number | null;
-  pin: string | null;
-  shape_min_zoom: number | null;
-  shape_pinned_at: Date | null;
-  shape_pinned_by: number | null;
   sitelinks_count: number | null;
   unesco_url: string | null;
   wikipedia_url: string | null;
   gone: boolean;
+  shape: string;
+  shape_pinned_at: Date | null;
+  shape_pinned_by: number | null;
+  pin: string | null;
+  extent: number[] | null;
+  shape_min_zoom: number | null;
+  claimed_location: string | null;
 }
 
 /** The table `find_site_links`. */
@@ -2443,7 +2444,6 @@ export const COLUMN_WIDTHS = {
     curated_fields: 40,
     status: 20,
     source_membership: 10,
-    shape: 5,
     access: 10,
     access_from_span: 10,
     access_reason: 12,
@@ -2458,6 +2458,7 @@ export const COLUMN_WIDTHS = {
     location_ref_tag: 100,
     unesco_url: 1000,
     wikipedia_url: 1000,
+    shape: 5,
   },
   geometry_computations: {
     status: 20,
