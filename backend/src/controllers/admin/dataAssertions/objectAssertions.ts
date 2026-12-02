@@ -641,7 +641,7 @@ const nameCarriesMarkup: CatalogueAssertion = {
  * the day its regional tier lands.
  *
  * **Two distance tests, and the first one is what makes this finish.** A
- * `::geography` cast hides the column from `idx_experiences_location`, so the
+ * `::geography` cast hides the column from `idx_experiences_pin`, so the
  * planner had nothing to do but read every World Heritage row for every site:
  * measured on the dev database on 2026-09-14 against the 83 archaeology museums
  * (the kind holds no site rows yet), the geography test alone ran a sequential
@@ -670,7 +670,7 @@ const archaeologySiteTwinOfWorldHeritage: CatalogueAssertion = {
                e.name AS experience_name,
                w.id AS world_heritage_id,
                w.name AS world_heritage_name,
-               round(min(ST_Distance(e.location::geography, wp.location::geography))::numeric)::int AS metres
+               round(min(ST_Distance(e.pin::geography, wp.location::geography))::numeric)::int AS metres
           FROM experiences e
           -- Admitted on both sides, because the meaning says "the sites this
           -- kind admits": a site a curator turned down keeps its row and its
@@ -681,8 +681,8 @@ const archaeologySiteTwinOfWorldHeritage: CatalogueAssertion = {
           -- The index-served prefilter first, in degrees, and then the metre
           -- test that decides.
           JOIN experience_locations wp ON ${offeredLocationSql('wp')}
-                                      AND ST_DWithin(e.location, wp.location, 0.01)
-                                      AND ST_DWithin(e.location::geography, wp.location::geography, 100)
+                                      AND ST_DWithin(e.pin, wp.location, 0.01)
+                                      AND ST_DWithin(e.pin::geography, wp.location::geography, 100)
           -- The point's own place, and the whole it is a part of.
           CROSS JOIN LATERAL (SELECT wp.experience_id AS place_id
                               UNION ALL

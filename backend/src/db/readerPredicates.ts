@@ -172,8 +172,8 @@ export function offeredLocationSql(alias = 'el'): string {
  * pin of its own and is framed, counted and drawn as its parts. Asked of the
  * shape alone, a column of the row a read already holds: the one record of
  * shape `none` there is today is one its parts gave that shape
- * (`shape_follows_parts()`). The parts test joins it here, in one place, with
- * the first record of shape `none` that has none.
+ * (`default_shape()`, `db/init/08-ground.sql`). The parts test joins it here,
+ * in one place, with the first record of shape `none` that has none.
  *
  * **Spelled here and composed everywhere else**: a test of `shape`, or of a
  * missing coordinate read as one, fails the backend lint in any other module.
@@ -183,28 +183,30 @@ export function shownByPartsSql(e = 'e'): string {
 }
 
 /**
- * Whether the record `e` has a pin (ADR-0218 decision 11): a point a marker,
- * a distance or a fly-to can stand on. The record's coordinate, which every
- * shape but `none` holds today (`experiences_shape_holds`). The other half of
- * the question a missing coordinate used to answer, spelled here alone.
+ * Whether the record `e` has a pin (ADR-0218 decisions 5 and 11): a point a
+ * marker, a distance or a fly-to can stand on. Every shape but `none` has one,
+ * derived by `place_ground()` (`db/init/08-ground.sql`): the coordinate, else a
+ * point on the place's own outline or line, as the Øresund Bridge, which holds
+ * its line and no coordinate, is pinned on its deck. The other half of the
+ * question a missing coordinate used to answer, spelled here alone.
  */
 export function hasPinSql(e = 'e'): string {
-  return `${e}.location IS NOT NULL`;
+  return `${e}.pin IS NOT NULL`;
 }
 
 /**
- * A point the place `e` stands at, as a geometry expression: its own point.
- * A record shown by its parts holds none (ADR-0218), and stands where its kind record
- * puts it (the World Heritage list's most central component), else at a point
- * it shows; NULL where it has neither. Where a tick on the place is
- * (`db/visits.ts`), and the point a membership separated from it takes where
- * the membership's own view gives none (`insertSeparatedExperience`).
+ * A point the place `e` stands at, as a geometry expression: its pin. A
+ * record shown by its parts has none (ADR-0218), and stands at the point it
+ * would take back were it to hold a coordinate again (`place_reference_point()`,
+ * `db/init/08-ground.sql`: a curator's claimed point, else its kind records'
+ * reported point, the World Heritage list's most central component first),
+ * else at a point it shows; NULL where it has none of them. Where a tick on
+ * the place is (`db/visits.ts`), and the point a membership separated from it
+ * takes where the membership's own view gives none (`insertSeparatedExperience`).
  */
 export function placeStandsAtSql(e: string): string {
-  return `COALESCE(${e}.location,
-    (SELECT stands_r.reported_location FROM source_records stands_r
-      WHERE stands_r.experience_id = ${e}.id AND stands_r.kind_id IS NOT NULL AND stands_r.reported_location IS NOT NULL
-      ORDER BY stands_r.source_id = 1 DESC, stands_r.id LIMIT 1),
+  return `COALESCE(${e}.pin,
+    place_reference_point(${e}.id, ${e}.claimed_location),
     (SELECT stands_el.location FROM ${pointsShownSql(`${e}.id`, 'stands_el')}
       WHERE ${offeredLocationSql('stands_el')} ORDER BY stands_el.id LIMIT 1))`;
 }
@@ -220,14 +222,14 @@ export function placeStandsAtSql(e: string): string {
  * (`wholeFocusSql`), which a map frames it by while it holds none of them. A
  * whole that shows no place answers null in all three and frames nothing.
  *
- * **Any other place is at the point of it nearest its own coordinate**
- * (ADR-0028 decision 2; `hasPinSql`), an area with parts included, which a
- * traveller stands inside: its own coordinate where that is one of its points,
- * which is nearly every place, and otherwise the nearest of them, as for a
- * work cast in several editions. Nearest rather than "the coordinate where it
- * matches a point within ten metres": that rule is discontinuous, and a
- * coordinate a few hundred metres off a point sent a reader to another point.
- * A place with no point a reader may see stays where its source put it.
+ * **Any other place is at the point of it nearest its pin** (ADR-0028
+ * decision 2; `hasPinSql`), an area with parts included, which a traveller
+ * stands inside: its own coordinate where that is one of its points, which is
+ * nearly every place, and otherwise the nearest of them, as for a work cast in
+ * several editions. Nearest rather than "the coordinate where it matches a
+ * point within ten metres": that rule is discontinuous, and a coordinate a few
+ * hundred metres off a point sent a reader to another point. A place with no
+ * point a reader may see stays at its pin.
  *
  * **Nearest in metres, on `geography`, never in degrees.** `<->` on
  * `geometry(Point,4326)` is planar: a degree of longitude counts as a degree
@@ -260,10 +262,10 @@ export function readerPositionSql(alias = 'e', maySeeUnreadParam?: string): stri
   const place = `${alias}.id`;
   const nearestPlace = `(SELECT el.location FROM ${pointsShownSql(place, 'el')}
       WHERE ${shown('el')}
-      ORDER BY el.location::geography <-> ${alias}.location::geography, el.id
+      ORDER BY el.location::geography <-> ${alias}.pin::geography, el.id
       LIMIT 1)`;
-  return `CASE WHEN ${hasPinSql(alias)} THEN ST_X(COALESCE(${nearestPlace}, ${alias}.location)) END as longitude,
-      CASE WHEN ${hasPinSql(alias)} THEN ST_Y(COALESCE(${nearestPlace}, ${alias}.location)) END as latitude,
+  return `CASE WHEN ${hasPinSql(alias)} THEN ST_X(COALESCE(${nearestPlace}, ${alias}.pin)) END as longitude,
+      CASE WHEN ${hasPinSql(alias)} THEN ST_Y(COALESCE(${nearestPlace}, ${alias}.pin)) END as latitude,
       CASE WHEN ${shownByPartsSql(alias)} THEN ${wholeFocusSql(place, shown)} END as focus`;
 }
 

@@ -93,9 +93,9 @@ const ROUTE_REGISTRY_RULES = [
  *
  * What a record is on the ground is asked the same way (ADR-0218 decision
  * 11): `shownByPartsSql` and `hasPinSql`, spelled in `readerPredicates.ts`
- * alone. A test of a coordinate being there or missing, or of `shape` against
- * a word, is the copy that reads "no coordinate" as "shown by its parts" on
- * the day an area gives its coordinate up for its outline. The shape test is
+ * alone. A test of a coordinate or a pin being there or missing, or of
+ * `shape` against a word, is the copy that reads "no coordinate" as "shown by
+ * its parts", now that an area gives its coordinate up for its outline. The shape test is
  * refused with an alias or bare, against a quoted word. One write stands:
  * `shape` as the first assignment after `SET`. A later assignment
  * (`SET location = NULL, shape = 'none'`) reads as a test and is refused,
@@ -111,8 +111,8 @@ const READER_PREDICATE = 'A reader predicate is composed, not spelled: use publi
   + '(#791, #2584).';
 const READER_PREDICATE_TEXT = "/curation_state\\s*<>\\s*'pending'|existence\\s*<>\\s*'lost'|\\bstands_today\\b|\\bsays\\s*=\\s*'stood'/";
 const RECORD_SHAPE = 'A record\'s shape is composed, not spelled: use shownByPartsSql / hasPinSql (src/db/readerPredicates.ts), '
-  + 'never a test of location being NULL or of shape against a word (ADR-0218).';
-const RECORD_SHAPE_TEXT = "/(?<!\\w)location\\s+IS\\s+(NOT\\s+)?NULL|(?<!\\w)(?<!\\bSET\\s+)shape\\s*(=|<>|!=|(NOT\\s+)?IN\\s*\\(|IS\\s+(NOT\\s+)?DISTINCT\\s+FROM)\\s*\\(?'/i";
+  + 'never a test of location or pin being NULL or of shape against a word (ADR-0218).';
+const RECORD_SHAPE_TEXT = "/(?<!\\w)(location|pin)\\s+IS\\s+(NOT\\s+)?NULL|(?<!\\w)(?<!\\bSET\\s+)shape\\s*(=|<>|!=|(NOT\\s+)?IN\\s*\\(|IS\\s+(NOT\\s+)?DISTINCT\\s+FROM)\\s*\\(?'/i";
 const READER_PREDICATE_RULES = [
   { selector: `TemplateElement[value.raw=${READER_PREDICATE_TEXT}]`, message: READER_PREDICATE },
   { selector: `Literal[value=${READER_PREDICATE_TEXT}]`, message: READER_PREDICATE },

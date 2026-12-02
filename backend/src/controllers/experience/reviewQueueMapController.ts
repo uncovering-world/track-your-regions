@@ -16,7 +16,7 @@
  *
  * **No page.** Measured on the development catalogue (2026-11-13): 15,709 open
  * questions on about 15,300 places, read in 1.0 s. The point is the place's
- * `experiences.location`. A dispersed whole holds none (ADR-0210), so its
+ * `experiences.pin`. A dispersed whole holds none (ADR-0210), so its
  * questions stand at the centre of the frame of its standing points, unread
  * ones included, the `anchorPoint` a reader's map frames it by (ADR-0205):
  * Wudang's 45 parts waiting for a curator are one marker among them.
@@ -75,7 +75,7 @@ export async function queryQueueMap(
     FROM grouped g
     JOIN experiences e ON e.id = g.id
     CROSS JOIN LATERAL (
-      SELECT COALESCE(e.location, (
+      SELECT COALESCE(e.pin, (
         SELECT ST_SetSRID(ST_MakePoint(wf.center_lng, wf.center_lat), 4326)
           FROM geometry_focus((SELECT ST_Collect(wp.location) FROM ${pointsShownSql('e.id', 'wp')}
                                 WHERE ${offeredLocationSql('wp')})) wf)) AS at

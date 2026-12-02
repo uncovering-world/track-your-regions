@@ -95,7 +95,7 @@ const nearBorderUnconfirmed: CatalogueAssertion = {
     + 'where it is (a disputed line, an enclave, a chain that skips a level), add it to this region by hand. '
     + 'Either way the automatic placement stops being asked about.',
   sql: `WITH placed AS (
-          SELECT e.id AS experience_id, e.name AS experience_name, e.location AS pt,
+          SELECT e.id AS experience_id, e.name AS experience_name, e.pin AS pt,
                  r.id AS region_id, r.name AS region_name, r.world_view_id,
                  COALESCE(
                    (SELECT km.external_id FROM ${MEMBERSHIPS} km
@@ -109,7 +109,7 @@ const nearBorderUnconfirmed: CatalogueAssertion = {
              AND ${hideLostSql()}
              AND ${placeOfferedSql()}
              AND EXISTS (SELECT 1 FROM region_geom_pieces p
-                          WHERE p.region_id = r.id AND ST_Contains(p.geom, e.location))
+                          WHERE p.region_id = r.id AND ST_Contains(p.geom, e.pin))
              -- A curator's answer stands: a removal the next run undid, or a place set by hand.
              AND NOT EXISTS (SELECT 1 FROM experience_rejections x
                               WHERE x.experience_id = e.id AND x.region_id = r.id)

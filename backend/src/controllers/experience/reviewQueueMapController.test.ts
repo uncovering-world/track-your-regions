@@ -177,7 +177,7 @@ describe('one entry per place', () => {
     mockedQuery.mockResolvedValue({ rows: [{}] });
     await queryQueueMap({ userId: 7, isAdmin: true, selection: {} });
     const [sql] = call(0);
-    expect(sql).toMatch(/COALESCE\(e\.location, \(\s+SELECT ST_SetSRID\(ST_MakePoint\(wf\.center_lng, wf\.center_lat\), 4326\)/);
+    expect(sql).toMatch(/COALESCE\(e\.pin, \(\s+SELECT ST_SetSRID\(ST_MakePoint\(wf\.center_lng, wf\.center_lat\), 4326\)/);
     expect(sql).toContain('FROM geometry_focus((SELECT ST_Collect(wp.location)');
     // Its leaves' points, unread ones included: a curator is asked about those.
     expect(sql).toContain('WHERE wp_wl.whole_id = e.id');

@@ -97,7 +97,7 @@ export async function offeredPlaces(sourceId: number): Promise<OfferedPlace[]> {
     lat: number | null; lon: number | null; asked: VisitAsked; stored: OfferedPlace['stored'];
   }>(
     `SELECT m.id AS membership_id, e.id AS experience_id, m.external_id AS qid, e.name,
-            ST_Y(e.location) AS lat, ST_X(e.location) AS lon,
+            ST_Y(e.pin) AS lat, ST_X(e.pin) AS lon,
             ${askedSql('e')} AS asked, ${newestReadingSql('e')} AS stored
        FROM ${MEMBERSHIPS} m
        JOIN experiences e ON e.id = m.experience_id

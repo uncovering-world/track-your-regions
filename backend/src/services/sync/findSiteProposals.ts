@@ -46,7 +46,7 @@ export const AWAY_M = 50_000;
 export const ARCHAEOLOGY_KIND_ID = 5;
 /**
  * The box a site's point is first looked for in around a find's coordinate,
- * in degrees, so the index on `experiences.location` answers before the exact
+ * in degrees, so the index on `experiences.pin` answers before the exact
  * distance is measured: 500 m is under 0.05° of longitude up to 84° of latitude.
  */
 const REACH_BOX_DEG = 0.05;
@@ -81,16 +81,16 @@ export async function proposeFindSites(): Promise<number | null> {
          FROM placed p
          JOIN experiences own ON own.id = p.museum_id
          CROSS JOIN LATERAL (
-           SELECT e.id, ST_Distance(p.pt::geography, e.location::geography) AS distance,
+           SELECT e.id, ST_Distance(p.pt::geography, e.pin::geography) AS distance,
                   EXISTS (SELECT 1 FROM source_records m
                            WHERE m.experience_id = e.id AND m.kind_id = $1 AND m.type = 'museum') AS museum
              FROM experiences e
-            WHERE e.location && ST_Expand(p.pt, $6) AND ST_DWithin(p.pt::geography, e.location::geography, $3)
+            WHERE e.pin && ST_Expand(p.pt, $6) AND ST_DWithin(p.pt::geography, e.pin::geography, $3)
               AND e.id <> p.museum_id
               AND EXISTS (SELECT 1 FROM source_records m
                            WHERE m.experience_id = e.id AND m.kind_id IN ($1, $2) AND m.admission = 'admitted')
             ORDER BY distance LIMIT 1) s
-        WHERE NOT ST_DWithin(p.pt::geography, own.location::geography, $4)
+        WHERE NOT ST_DWithin(p.pt::geography, own.pin::geography, $4)
      )
      INSERT INTO find_site_links (treasure_id, site_id, state, origin, distance_m)
      SELECT treasure_id, site_id, 'proposed', 'coordinate', round(distance)::int FROM nearest WHERE NOT museum

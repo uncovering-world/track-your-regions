@@ -64,12 +64,12 @@ const nearestLeavesSql = `
     FROM world_views w
    CROSS JOIN LATERAL (
      SELECT array_agg(d.name ORDER BY d.metres) AS names, array_agg(d.metres ORDER BY d.metres) AS metres
-       FROM (SELECT o.name, min(ST_Distance(e.location::geography, p.geom::geography)) AS metres
+       FROM (SELECT o.name, min(ST_Distance(e.pin::geography, p.geom::geography)) AS metres
                FROM region_geom_pieces p JOIN regions o ON o.id = p.region_id
               WHERE o.world_view_id = w.id AND o.is_leaf
-                AND ST_DWithin(p.geom, e.location, ${SEARCH_DEGREES} / greatest(cos(radians(ST_Y(e.location))), 0.05))
+                AND ST_DWithin(p.geom, e.pin, ${SEARCH_DEGREES} / greatest(cos(radians(ST_Y(e.pin))), 0.05))
               GROUP BY o.id, o.name
-             HAVING min(ST_Distance(e.location::geography, p.geom::geography)) <= ${SUGGEST_WITHIN_M}
+             HAVING min(ST_Distance(e.pin::geography, p.geom::geography)) <= ${SUGGEST_WITHIN_M}
               ORDER BY 2 LIMIT 2) d) n
    WHERE n.names IS NOT NULL
      AND EXISTS (SELECT 1 FROM experience_regions placed JOIN regions pr ON pr.id = placed.region_id
