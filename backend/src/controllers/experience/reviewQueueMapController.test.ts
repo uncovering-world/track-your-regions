@@ -14,6 +14,7 @@ import { request } from 'node:http';
 import type { AddressInfo } from 'node:net';
 
 vi.mock('../../db/index.js', () => ({ pool: { query: vi.fn() } }));
+vi.mock('../../services/sync/pairingAfterCommit.js', () => ({ pairingSettled: vi.fn().mockResolvedValue(undefined) }));
 vi.mock('../../services/authService.js', () => ({
   verifyAccessToken: vi.fn(),
   updateUserLastSeen: vi.fn().mockResolvedValue(undefined),
@@ -21,6 +22,7 @@ vi.mock('../../services/authService.js', () => ({
 
 import { pool } from '../../db/index.js';
 import { verifyAccessToken } from '../../services/authService.js';
+import { pairingSettled } from '../../services/sync/pairingAfterCommit.js';
 import { routerOf } from '../../api/route.js';
 import { errorHandler } from '../../middleware/errorHandler.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
@@ -142,6 +144,21 @@ describe('the map reads the questions the list reads', () => {
     const [sql] = call(0);
     expect(sql.slice(sql.indexOf('\n, selected AS ('))).not.toMatch(/\bLIMIT\b|\bOFFSET\b/);
     expect(sql).not.toContain('page_rows');
+  });
+});
+
+describe('the drain an answer started (#2719)', () => {
+  it('reads nothing until the near pairs an answer asked for are written, as the list does', async () => {
+    let drained!: () => void;
+    vi.mocked(pairingSettled).mockReturnValueOnce(new Promise<void>(resolve => { drained = resolve; }));
+    mockedQuery.mockResolvedValue({ rows: [{ places: ROME, unplaced: 0 }] });
+    const res = response();
+    const read = answerRoute(getMap, { user: { id: 7, role: 'curator' } as Express.User, query: {} }, res);
+    await new Promise(resolve => setImmediate(resolve));
+    expect(mockedQuery).not.toHaveBeenCalled();
+    drained();
+    await read;
+    expect(mockedQuery).toHaveBeenCalledTimes(1);
   });
 });
 

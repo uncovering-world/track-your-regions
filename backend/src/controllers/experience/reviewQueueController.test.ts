@@ -19,8 +19,10 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 vi.mock('../../db/index.js', () => ({
   pool: { query: vi.fn(), connect: vi.fn() },
 }));
+vi.mock('../../services/sync/pairingAfterCommit.js', () => ({ pairingSettled: vi.fn().mockResolvedValue(undefined) }));
 
 import { pool } from '../../db/index.js';
+import { pairingSettled } from '../../services/sync/pairingAfterCommit.js';
 import { admissionAnsweredSql, membershipAdmittedSql, membershipOfferedSql, placeOfferedSql } from '../../db/membership.js';
 import {
   linkedForReaderSql, offeredLinkSql, offeredLocationSql, venuesSql,
@@ -104,6 +106,17 @@ describe('getReviewQueue', () => {
   beforeEach(() => {
     mockedQuery.mockReset();
     mockQueue();
+  });
+
+  it('reads nothing until the near pairs an answer asked for are written (#2719)', async () => {
+    let drained!: () => void;
+    vi.mocked(pairingSettled).mockReturnValueOnce(new Promise<void>(resolve => { drained = resolve; }));
+    const read = answerRoute(getReviewQueue2, { user: ADMIN, query: {} } as never, makeRes() as never);
+    await new Promise(resolve => setImmediate(resolve));
+    expect(mockedQuery).not.toHaveBeenCalled();
+    drained();
+    await read;
+    expect(mockedQuery).toHaveBeenCalled();
   });
 
   it('asks separately for the rows its kind refused', async () => {

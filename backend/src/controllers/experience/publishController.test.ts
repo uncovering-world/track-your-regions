@@ -35,13 +35,14 @@ vi.mock('../../services/sync/regionAssignmentService.js', () => ({
 }));
 
 // Mocked as a module for the same reason: the pairing a published arrival asks
-// for (#1800) opens its own transaction once the publish has committed.
-vi.mock('../../services/sync/mergeProposalFinder.js', () => ({
-  drainPairing: vi.fn(async () => ({ places: 1, wholeCatalogue: false, open: 0, fromWikidata: 0 })),
+// for (#1800) opens its own transaction once the publish has committed, off the
+// request (#2719).
+vi.mock('../../services/sync/pairingAfterCommit.js', () => ({
+  pairAfterCommit: vi.fn(),
 }));
 
 import { publishExperienceBodySchema } from '../../types/index.js';
-import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
+import { pairAfterCommit } from '../../services/sync/pairingAfterCommit.js';
 
 import {
   grantScope, makeClient, membershipWrite, none, only, publish, resetPublishMocks,
@@ -50,7 +51,7 @@ import {
 
 beforeEach(() => {
   resetPublishMocks();
-  vi.mocked(drainPairing).mockClear();
+  vi.mocked(pairAfterCommit).mockClear();
 });
 
 describe('publishing an arrival', () => {
@@ -162,7 +163,7 @@ describe('publishing an arrival', () => {
 
     await publish({}, client);
 
-    expect(vi.mocked(drainPairing)).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(pairAfterCommit)).toHaveBeenCalledTimes(1);
     expect(queries.at(-1)?.sql).toBe('COMMIT');
   });
 
@@ -172,7 +173,7 @@ describe('publishing an arrival', () => {
 
     await publish({ contentsOnly: true }, client);
 
-    expect(vi.mocked(drainPairing)).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(pairAfterCommit)).toHaveBeenCalledTimes(1);
   });
 
   it('says in the log which fields it applied and which it left claimed', async () => {

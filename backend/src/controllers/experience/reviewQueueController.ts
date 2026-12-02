@@ -41,6 +41,7 @@ import { queryConflicts } from './reviewQueueConflicts.js';
 import {
   QUEUE_KINDS, WAITING_SUBS, likeParam, queryQueueKeys, queueScopeSql,
 } from './reviewQueueKeys.js';
+import { pairingSettled } from '../../services/sync/pairingAfterCommit.js';
 import type { QueueFilters, QueueKind, QueueSelection, WaitingSub } from './reviewQueueKeys.js';
 import {
   arrivalOpenSql, heldOpenSql, membershipMissingOpenSql, missingOpenSql, offeredElsewhereSql, refusedOpenSql,
@@ -204,6 +205,9 @@ function seenInSql(membership = 'm'): string {
 export async function getReviewQueue(
   { query, caller }: { query: ReviewQueueQuery; caller: Express.User },
 ): Promise<ReviewQueue> {
+  // The near pairs an answer just asked for are written before the queue is
+  // read again, so its places are paired as they now stand (#2719).
+  await pairingSettled();
   const userId = caller.id;
   const isAdmin = caller.role === 'admin';
   const { limit } = query;

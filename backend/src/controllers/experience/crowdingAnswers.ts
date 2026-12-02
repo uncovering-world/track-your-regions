@@ -39,7 +39,7 @@ import { lockExperience, type LockedExperience, type UnderLock } from '../../db/
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { FAME, KINDS, MEMBERSHIPS, membershipAdmittedSql, membershipOfferedSql } from '../../db/membership.js';
 import { Refusal } from '../../middleware/errorHandler.js';
-import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
+import { pairAfterCommit } from '../../services/sync/pairingAfterCommit.js';
 import type { crowdingAnswersBodySchema } from '../../types/index.js';
 import { refuseArrivalUnderLock } from './curatorRefusalController.js';
 import { resolveExperienceScope } from './experienceScope.js';
@@ -108,8 +108,8 @@ export async function answerCrowding(
       result.refused.push({ ...named, status: 500, error: 'The answer failed on the server — reload and try this one again' });
     }
   }
-  // What the publishes changed, paired again with near places once after the loop (#1950).
-  if (published) await drainPairing();
+  // What the publishes changed, paired again with near places once after the loop, off this request (#1950, #2719).
+  if (published) pairAfterCommit();
   return result;
 }
 

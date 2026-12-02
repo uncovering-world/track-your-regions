@@ -32,7 +32,7 @@ import type { reviewAnswerBodySchema } from '../../types/index.js';
 import { answeredSourceId, resolveEverySourceScope, resolveExperienceScope } from './experienceScope.js';
 import { componentItemsScope } from './componentItemController.js';
 import { mergeProposalsScope } from './mergeProposalController.js';
-import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
+import { pairAfterCommit } from '../../services/sync/pairingAfterCommit.js';
 import {
   answerRow, type AnswerRow,
 } from './reviewAnswerDispatch.js';
@@ -143,8 +143,8 @@ export async function answerReviewRows(
     }
   }
   // What the answers changed, paired again with near places once after the loop,
-  // as `publishWaiting` does (#1950).
-  await drainPairing();
+  // as `publishWaiting` does (#1950), off this request (#2719).
+  pairAfterCommit();
 
   return result;
 }
