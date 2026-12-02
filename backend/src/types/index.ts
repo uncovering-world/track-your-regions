@@ -446,7 +446,7 @@ export const myPreferencesBodySchema = z.strictObject({
     .nullable().optional(),
 }).refine(body => body.mapsApp !== undefined || body.readingLanguages !== undefined, 'Name a preference to change');
 
-/** The English articles a reader's languages pick editions for (#2209), and those languages in order. */
+/** The articles a reader's languages pick editions for (#2209, #2717), and those languages in order. */
 export const wikipediaEditionsQuerySchema = z.object({
   articles: z.preprocess(
     value => (Array.isArray(value) ? value : [value]),

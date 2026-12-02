@@ -12476,7 +12476,7 @@
               "items": {
                 "type": "string",
                 "maxLength": 1000,
-                "pattern": "^https:\\/\\/en\\.wikipedia\\.org\\/wiki\\/[A-Za-z0-9_.~-]{1,90}$"
+                "pattern": "^https:\\/\\/[a-z]{2,3}\\.wikipedia\\.org\\/wiki\\/[A-Za-z0-9_.~-]{1,90}$"
               }
             },
             "required": true
@@ -23234,6 +23234,9 @@
           "externalId": {
             "type": "string",
             "description": "The source's own id for the work: a Wikidata QID for everything stored today."
+          },
+          "wikipediaUrl": {
+            "$ref": "#/components/schemas/WorkArticle"
           }
         },
         "required": [
@@ -29613,15 +29616,7 @@
             "description": "The kinds that hold the work here, by the memberships that place it, in display order (#1263). Empty where no offered membership places it: the work is the place's, whichever kind is chosen."
           },
           "wikipedia_url": {
-            "description": "The work's English Wikipedia article, as the last works run read it (#1608).",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "wikipedia_read": {
-            "type": "boolean",
-            "description": "Whether a works run has read the article: false for a work no run has asked about, whose card keeps the redirect link."
+            "$ref": "#/components/schemas/WorkArticle"
           }
         },
         "required": [
@@ -29643,8 +29638,7 @@
           "from_site",
           "sitelinks_count",
           "kind_ids",
-          "wikipedia_url",
-          "wikipedia_read"
+          "wikipedia_url"
         ],
         "additionalProperties": false,
         "description": "A work inside an object: an artwork, an artifact."
@@ -31199,18 +31193,7 @@
             ]
           },
           "wikipediaUrl": {
-            "description": "The work's stored Wikipedia article (#1777); null on a place.",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "wikipediaRead": {
-            "description": "Whether a works run has read the article: a null article read means no English one, unread means not looked up yet.",
-            "type": [
-              "boolean",
-              "null"
-            ]
+            "$ref": "#/components/schemas/WorkArticle"
           }
         },
         "required": [
@@ -36341,15 +36324,7 @@
             "description": "The kinds that hold the work here, by the memberships that place it, in display order (#1263). Empty where no offered membership places it: the work is the place's, whichever kind is chosen."
           },
           "wikipedia_url": {
-            "description": "The work's English Wikipedia article, as the last works run read it (#1608).",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "wikipedia_read": {
-            "type": "boolean",
-            "description": "Whether a works run has read the article: false for a work no run has asked about, whose card keeps the redirect link."
+            "$ref": "#/components/schemas/WorkArticle"
           },
           "left": {
             "$ref": "#/components/schemas/WorkLeft"
@@ -36375,7 +36350,6 @@
           "sitelinks_count",
           "kind_ids",
           "wikipedia_url",
-          "wikipedia_read",
           "left"
         ],
         "additionalProperties": false,
@@ -37290,6 +37264,9 @@
                 "type": "null"
               }
             ]
+          },
+          "wikipediaUrl": {
+            "$ref": "#/components/schemas/WorkArticle"
           }
         },
         "required": [
@@ -41335,6 +41312,9 @@
           },
           "externalId": {
             "type": "string"
+          },
+          "wikipediaUrl": {
+            "$ref": "#/components/schemas/WorkArticle"
           },
           "curatedFields": {
             "anyOf": [
@@ -49579,6 +49559,13 @@
         ],
         "additionalProperties": false,
         "description": "A point the object lost, waiting on its own verdict."
+      },
+      "WorkArticle": {
+        "description": "The Wikipedia article a work links, as the last works run chose it (#1608, #2717): English where it has one, else in another edition, which its host names. Null where it has none or no run has read it.",
+        "type": [
+          "string",
+          "null"
+        ]
       },
       "WorkEditResult": {
         "type": "object",

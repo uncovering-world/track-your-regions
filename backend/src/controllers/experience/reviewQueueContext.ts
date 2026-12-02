@@ -204,7 +204,10 @@ export function countedWorksSelectSql(alias = 'e'): string {
                             -- The source's own id, so the preview can stop being a dead
                             -- end: a curator who does not recognise a work needs somewhere
                             -- to go, and this is where the work came from.
-                            'externalId', t.external_id) AS w,
+                            'externalId', t.external_id,
+                            -- And its article, in its own edition (#2717): a work
+                            -- with none shows no link.
+                            'wikipediaUrl', t.wikipedia_url) AS w,
                           row_number() OVER (ORDER BY t.sitelinks_count DESC NULLS LAST) AS fame
                      FROM experience_treasures et
                      JOIN treasures t ON t.id = et.treasure_id

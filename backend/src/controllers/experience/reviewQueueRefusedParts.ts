@@ -186,6 +186,8 @@ export async function queryRefusedParts(
                'made', made,
                'curatedFields', curated_fields,
                'externalId', external_id,
+               -- The article the run chose, in its own edition (#2717); none is no link.
+               'wikipediaUrl', wikipedia_url,
                'refusedAt', refused_at,
                'refusedBy', refused_by,
                'note', note,
@@ -202,7 +204,7 @@ export async function queryRefusedParts(
         -- venue count in particular is a correlated COUNT(*) per link, paid for
         -- every row including the ones the cap then discards.
         SELECT t.id, t.name, t.artists, ${claimedSql('t', 'artists')} AS artists_curated,
-               ${madeJsonSql('t')} AS made, t.sitelinks_count, t.external_id, t.curated_fields,
+               ${madeJsonSql('t')} AS made, t.sitelinks_count, t.external_id, t.wikipedia_url, t.curated_fields,
                et.refused_at, et.missing_since, ${linkMembershipSql('et')} AS membership_id,
                ${decidedBy('et.refused_at')} AS refused_by,
                ${noteOf('et.refused_at')} AS note,

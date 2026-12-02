@@ -367,7 +367,6 @@ export interface TreasureRow {
   from_site: LinkedPlace | null;
   kind_ids: number[];
   wikipedia_url: string | null;
-  wikipedia_read: boolean;
   /** Whether the work is here today (`experience_treasures.here_today`, #2622). */
   here_today: boolean;
   /** Where it is not: when and how it left, as `workLeftSql` builds it. */
@@ -395,7 +394,6 @@ export function treasureOf(row: TreasureRow): ExperienceTreasure {
     sitelinks_count: row.sitelinks_count,
     kind_ids: row.kind_ids,
     wikipedia_url: row.wikipedia_url,
-    wikipedia_read: row.wikipedia_read,
   };
 }
 

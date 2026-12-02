@@ -607,6 +607,11 @@ export const LinkedPlace = z.strictObject({
 }).describe('A place another card names, with the regions a link to it is built from (ADR-0042).');
 export type LinkedPlace = z.infer<typeof LinkedPlace>;
 
+export const WorkArticle = z.string().nullable().describe(
+  'The Wikipedia article a work links, as the last works run chose it (#1608, #2717): English where it has one, else'
+  + ' in another edition, which its host names. Null where it has none or no run has read it.',
+);
+
 export const ExperienceTreasure = z.strictObject({
   id: z.number().int(),
   external_id: z.string(),
@@ -632,10 +637,7 @@ export const ExperienceTreasure = z.strictObject({
   kind_ids: z.array(z.number().int())
     .describe('The kinds that hold the work here, by the memberships that place it, in display order (#1263).'
       + ' Empty where no offered membership places it: the work is the place\'s, whichever kind is chosen.'),
-  wikipedia_url: z.string().nullable()
-    .describe('The work\'s English Wikipedia article, as the last works run read it (#1608).'),
-  wikipedia_read: z.boolean()
-    .describe('Whether a works run has read the article: false for a work no run has asked about, whose card keeps the redirect link.'),
+  wikipedia_url: WorkArticle,
 }).describe('A work inside an object: an artwork, an artifact.');
 export type ExperienceTreasure = z.infer<typeof ExperienceTreasure>;
 

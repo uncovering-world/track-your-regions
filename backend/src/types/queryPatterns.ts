@@ -21,13 +21,14 @@ export const BBOX_PATTERN = new RegExp(`^${BBOX_NUMBER},${BBOX_NUMBER},${BBOX_NU
 const LANGUAGE_CODE = READING_LANGUAGE.source.replace(/^\^|\$$/g, '');
 export const LANGUAGES_PATTERN = new RegExp(`^${LANGUAGE_CODE}(?:,${LANGUAGE_CODE}){0,${MAX_READING_LANGUAGES - 1}}$`);
 /**
- * An English Wikipedia article in its plainest spelling, at most 120
- * characters with nothing a query string escapes: a hundred of them, the most
- * one editions read takes, then fit in the 16 kB request line Node reads. The
- * route reads any article address and drops the rest, so this is the
- * document's alone.
+ * A Wikipedia article in its plainest spelling, at most 120 characters with
+ * nothing a query string escapes: a hundred of them, the most one editions
+ * read takes, then fit in the 16 kB request line Node reads. Any edition with
+ * a two- or three-letter code, since a work links the article its run chose
+ * (#2717). The route reads any article address and drops the rest, so this is
+ * the document's alone.
  */
-export const ARTICLE_PATTERN = /^https:\/\/en\.wikipedia\.org\/wiki\/[A-Za-z0-9_.~-]{1,90}$/;
+export const ARTICLE_PATTERN = /^https:\/\/[a-z]{2,3}\.wikipedia\.org\/wiki\/[A-Za-z0-9_.~-]{1,90}$/;
 /** Two characters other than whitespace, which a search trimmed to two characters needs. */
 export const TWO_SEARCHED = /^\s*\S[\s\S]*\S\s*$/;
 /**

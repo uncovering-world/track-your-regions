@@ -114,10 +114,9 @@ export function heldPartsSelectSql(changes = 'ch', experience = 'e'): string {
                         'venues', work.venues,
                         'treasureType', work.treasure_type,
                         -- The work's article, for the way out to the source its
-                        -- heading offers (#1777), and whether a run has read it:
-                        -- none read is no English article, none yet unread is
-                        -- resolved at the click, as the other curator surfaces do.
-                        'wikipediaUrl', work.wikipedia_url, 'wikipediaRead', work.wikipedia_read,
+                        -- heading offers (#1777), in its own edition (#2717):
+                        -- none is no link.
+                        'wikipediaUrl', work.wikipedia_url,
                         -- The row's name *now*, beside the record's. The record
                         -- names the part as the run saw it (ADR-0026 decision 4)
                         -- and is never rewritten, so a title corrected since --
@@ -366,7 +365,10 @@ export async function queryContents(
                -- The source's own id, so the row can open the work where it came
                -- from and at its article: a curator deciding about twelve unread
                -- paintings needs somewhere to look each one up (#806).
-               'externalId', external_id
+               'externalId', external_id,
+               -- The article the run chose, in its own edition (#2717): the row
+               -- links it, and a work with none shows no link.
+               'wikipediaUrl', wikipedia_url
              ) ORDER BY sitelinks_count DESC NULLS LAST, id)
                FILTER (WHERE rn <= ${CONTENTS_ROWS_SHOWN}), '[]'::jsonb) AS items
       FROM (
@@ -376,7 +378,7 @@ export async function queryContents(
         -- which is why the two are separate columns (ADR-0025).
         SELECT t.id, t.name, t.artists, ${claimedSql('t', 'artists')} AS artists_curated,
                ${madeJsonSql('t')} AS made, t.image_url, t.is_iconic, t.sitelinks_count, t.external_id,
-               t.treasure_type, t.curated_fields,
+               t.wikipedia_url, t.treasure_type, t.curated_fields,
                t.metadata->'imageCredit' AS image_credit,
                CASE WHEN EXISTS (SELECT 1 FROM experience_treasure_placements shelf
                                   WHERE shelf.link_id = et.id AND shelf.membership_id = m.id

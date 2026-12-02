@@ -185,7 +185,6 @@ function heldPartOf(part: StoredPart): HeldPart {
     imageCredit: part.imageCredit,
     treasureType: part.treasureType,
     wikipediaUrl: part.wikipediaUrl,
-    wikipediaRead: part.wikipediaRead,
   };
 }
 
