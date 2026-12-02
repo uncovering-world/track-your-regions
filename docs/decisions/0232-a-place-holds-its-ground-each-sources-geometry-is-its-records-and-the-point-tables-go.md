@@ -1,7 +1,7 @@
 # ADR-0232: A place holds its ground, each source's geometry is its record's, and the point tables go
 
 **Date:** 2026-12-02
-**Status:** Accepted
+**Status:** Accepted — decision 2 narrowed by [ADR-0233](0233-an-outline-from-the-layer-is-read-only-from-an-area-object.md)
 **Issue:** [#2652](https://github.com/uncovering-world/track-your-regions/issues/2652), queue #2458
 **Built by:** #2652, #2126
 **Narrows:** [ADR-0025](0025-per-source-curation-gate.md) decision 5 (no point is written
