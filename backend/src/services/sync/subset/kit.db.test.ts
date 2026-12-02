@@ -51,7 +51,8 @@ beforeAll(async () => {
   await pool.query(
     `INSERT INTO wikidata_sitelinks (id, site, title) VALUES
        ($1, 'enwiki', 'Mona Lisa'), ($1, 'frwiki', 'La Joconde'), ($1, 'simplewiki', 'Mona Lisa'),
-       ($1, 'commonswiki', 'Category:Mona Lisa'), ($1, 'enwikiquote', 'Mona Lisa')`,
+       ($1, 'commonswiki', 'Category:Mona Lisa'), ($1, 'enwikiquote', 'Mona Lisa'),
+       ($1, 'abstractwiki', 'Mona Lisa')`,
     [MONA_LISA],
   );
   await pool.query(`INSERT INTO wikidata_sitelinks (id, site, title) VALUES ($1, 'frwiki', 'Stèle de Lemnos')`, [STELE_OF_LEMNOS]);
