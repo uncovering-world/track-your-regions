@@ -77,4 +77,16 @@ describe('refreshWikipediaEditions', () => {
       { item: 'Q999000002', wiki: 'enwiki', title: 'Pergamon Altar (frieze)' },
     ]);
   });
+
+  it('keeps the editions of the item a kind knows a place by, where the place links no article of it (#2179)', async () => {
+    // A curator reads the languages of a place on its admission card, one with no English article too.
+    const archaeology = await pool.query<{ id: number; kind_id: number }>(`SELECT id, kind_id FROM experience_sources WHERE name = 'Archaeology'`);
+    await pool.query(
+      `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission) VALUES ($1, $2, $3, 'Q999000003', 'refused')`,
+      [PLACE, archaeology.rows[0].kind_id, archaeology.rows[0].id],
+    );
+    await refreshWikipediaEditions();
+    const kept = await pool.query<{ wiki: string }>(`SELECT wiki FROM wikipedia_editions WHERE item = 'Q999000003' ORDER BY wiki`);
+    expect(kept.rows.map((row) => row.wiki)).toEqual(['enwiki', 'frwiki']);
+  });
 });
