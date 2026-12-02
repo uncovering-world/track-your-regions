@@ -38,7 +38,7 @@ import type { PoolEntity } from '../publicArt/queries.js';
 import type { SubjectRunner } from '../publicArt/subjects.js';
 import type { SparqlFn } from '../wikidataQueries.js';
 import type { KindShare } from '../places/gather.js';
-import { surroundingsArrivals, withRulesWhy, type SurroundingsKind, type SurroundingsRuleVerdict } from '../places/surroundingsTier.js';
+import { surroundingsArrivals, withRulesWhy, type SurroundingsArrivals, type SurroundingsKind, type SurroundingsRuleVerdict } from '../places/surroundingsTier.js';
 import { SURROUNDINGS_CUT, type SurroundingsCut } from '../places/surroundingsCut.js';
 import type { SurroundingsPool } from '../places/surroundingsPool.js';
 import type { WorldMemory } from '../places/worldBars.js';
@@ -105,6 +105,8 @@ export interface SurroundingsSites {
   filtered: SiteRefusal[];
   /** Why the tier was not read, when it was not: its rows then stay as they stand (ADR-0175 decision 6). */
   skipped?: string;
+  /** The tier's verdict on a site, for a world refusal to keep beside its own (`withNearby`). */
+  nearby?: SurroundingsArrivals<unknown>['nearby'];
 }
 
 /** A survivor's answer: the row to write, or the refusal with its group. */
@@ -309,5 +311,6 @@ export async function collectSurroundingsSites(input: SurroundingsSitesInput): P
     sites: new Map(arrivals.items.map((site) => [site.entity.qid, site])),
     filtered: arrivals.filtered.map((entity) => ({ ...entity, group: groupOf(entity.externalId) })),
     ...(arrivals.skipped ? { skipped: arrivals.skipped } : {}),
+    ...(arrivals.nearby ? { nearby: arrivals.nearby } : {}),
   };
 }

@@ -249,23 +249,59 @@ export function medianOf(values: readonly number[]): number | null {
 }
 
 
-/** The tests a candidate passes against its references, the editions, readers and venue tests read at the shares given. */
-function doorsOf(
-  candidate: SurroundingsCandidate, around: Surroundings, reference: SurroundingsReferences, cut: SurroundingsCut,
-  { editionsShare, readersShare, venueShare }: { editionsShare: number; readersShare: number; venueShare: number },
-): string[] {
+/** The shares of the references the editions, readers and venue tests are read at: to enter, or a held place's stay. */
+interface TestShares { editionsShare: number; readersShare: number; venueShare: number }
+
+/**
+ * The line each test is read at: its share of the reference, null where the
+ * test is not read — too few places around for its group floor, no place
+ * around carrying the signal, or no guide's use read. The guide test reads its
+ * whole share whether the place is held or new (ADR-0187). What the doors
+ * test and what the evidence keeps, so a card shows the line the run crossed.
+ */
+export interface SurroundingsLines {
+  editions: number | null;
+  readers: number | null;
+  guides: number | null;
+  /** Absent for a kind that reads no venues. */
+  venues?: number | null;
+}
+
+/** A line as evidence: the product of a share and a median, without its floating-point tail. */
+const roundLine = (line: number): number => Math.round(line * 100) / 100;
+
+function linesOf(around: Surroundings, reference: SurroundingsReferences, cut: SurroundingsCut, shares: TestShares): SurroundingsLines {
+  const line = (floor: number, groupSize: number, ref: number | null | undefined, share: number) =>
+    (groupSize >= floor && typeof ref === 'number' ? share * ref : null);
+  const lines: SurroundingsLines = {
+    editions: line(cut.editionsGroupFloor, around.groupSize, reference.editions, shares.editionsShare),
+    readers: line(cut.readersGroupFloor, around.groupSize, reference.readers, shares.readersShare),
+    guides: line(cut.guideGroupFloor, around.groupSize, reference.guide, cut.guideShare),
+  };
+  if (reference.venues === undefined) return lines;
+  return { ...lines, venues: line(cut.venueGroupFloor, around.venues?.groupSize ?? 0, reference.venues, shares.venueShare) };
+}
+
+/** The tests a candidate passes at its lines. */
+function doorsOf(candidate: SurroundingsCandidate, lines: SurroundingsLines): string[] {
   const doors: string[] = [];
-  if (around.groupSize >= cut.editionsGroupFloor && reference.editions !== null
-    && candidate.editions >= editionsShare * reference.editions) doors.push('editions');
-  if (around.groupSize >= cut.readersGroupFloor && reference.readers !== null && candidate.readers > 0
-    && candidate.readers >= readersShare * reference.readers) doors.push('readers');
-  if (around.groupSize >= cut.guideGroupFloor && reference.guide !== null && candidate.guideEditions !== null
-    && candidate.guideEditions > 0 && candidate.guideEditions >= cut.guideShare * reference.guide) doors.push('guides');
+  if (lines.editions !== null && candidate.editions >= lines.editions) doors.push('editions');
+  if (lines.readers !== null && candidate.readers > 0 && candidate.readers >= lines.readers) doors.push('readers');
+  if (lines.guides !== null && candidate.guideEditions !== null
+    && candidate.guideEditions > 0 && candidate.guideEditions >= lines.guides) doors.push('guides');
   // An artery is driven through, and the venues along it say nothing of a street walked for its life (ADR-0194).
-  if ((around.venues?.groupSize ?? 0) >= cut.venueGroupFloor && typeof reference.venues === 'number' && typeof candidate.venues === 'number'
-    && candidate.artery !== true
-    && candidate.venues > 0 && candidate.venues >= venueShare * reference.venues) doors.push(VENUES_DOOR);
+  if (typeof lines.venues === 'number' && typeof candidate.venues === 'number' && candidate.artery !== true
+    && candidate.venues > 0 && candidate.venues >= lines.venues) doors.push(VENUES_DOOR);
   return doors;
+}
+
+/** The lines as evidence keys, beside the references they were read off. */
+function linesEvidence(lines: SurroundingsLines): AdmissionEvidence {
+  const kept = (line: number | null | undefined) => (typeof line === 'number' ? roundLine(line) : null);
+  return {
+    editionsLine: kept(lines.editions), readersLine: kept(lines.readers), guideLine: kept(lines.guides),
+    ...(lines.venues === undefined ? {} : { venueLine: kept(lines.venues) }),
+  };
 }
 
 /**
@@ -291,13 +327,25 @@ export function surroundingsVerdict(
   }
   const reference = referencesOf(candidate, around, cut);
   const within = surroundingsEvidence(candidate, around, reference, cut, held);
-  const enters = doorsOf(candidate, around, reference, cut, { editionsShare: cut.editionsShare, readersShare: cut.readersShare, venueShare: cut.venueShare });
+  const enter = linesOf(around, reference, cut, { editionsShare: cut.editionsShare, readersShare: cut.readersShare, venueShare: cut.venueShare });
+  const enters = doorsOf(candidate, enter);
   // A held place under the new-place floor is kept by the stay alone, and says so.
   const underFloor = candidate.readers < cut.minReaders;
-  if (enters.length && !underFloor) return { in: true, reference, why: why('admitted-surroundings', { by: enters, ...within }) };
-  return (held ? heldVerdict(candidate, around, reference, cut, within) : null)
-    ?? { in: false, why: why('below-surroundings-cut', within) };
+  if (enters.length && !underFloor) {
+    return { in: true, reference, why: why('admitted-surroundings', { by: enters, ...within, ...linesEvidence(enter) }) };
+  }
+  if (!held) return { in: false, why: why('below-surroundings-cut', { ...within, ...linesEvidence(enter) }) };
+  // A held place is read at its stay lines, and falls under them.
+  const stay = linesOf(around, reference, cut, staySharesOf(cut));
+  return heldVerdict(candidate, around, reference, cut, { ...within, ...linesEvidence(stay) }, stay)
+    ?? { in: false, why: why('below-surroundings-cut', { ...within, ...linesEvidence(stay) }) };
 }
+
+/** The shares a held place stays at: the readers test's and the editions test's stay shares (ADR-0175 decision 2, ADR-0187). */
+const staySharesOf = (cut: SurroundingsCut): TestShares => ({
+  editionsShare: cut.stayEditionsShare * cut.editionsShare, readersShare: cut.stayReadersShare * cut.readersShare,
+  venueShare: cut.stayEditionsShare * cut.venueShare,
+});
 
 /**
  * Whether the venue test can decide a place too few neighbours of its own
@@ -311,22 +359,20 @@ function venuesDecide(candidate: SurroundingsCandidate, around: Surroundings, cu
   return (around.venues?.groupSize ?? 0) >= cut.venueGroupFloor;
 }
 
-/**
- * Whether a place the tier holds that enters by no test keeps its place: by a
- * test read at its stay share, or because the test it may stand by is one the
- * run could not read; null where it falls.
- */
 /** A share as evidence: the product of two shares, without its floating-point tail. */
 const roundShare = (share: number): number => Math.round(share * 1000) / 1000;
 
+/**
+ * Whether a place the tier holds that enters by no test keeps its place: by a
+ * test read at its stay `lines`, or because the test it may stand by is one the
+ * run could not read; null where it falls.
+ */
 function heldVerdict(
-  candidate: SurroundingsCandidate, around: Surroundings, reference: SurroundingsReferences, cut: SurroundingsCut, within: AdmissionEvidence,
+  candidate: SurroundingsCandidate, around: Surroundings, reference: SurroundingsReferences, cut: SurroundingsCut,
+  within: AdmissionEvidence, lines: SurroundingsLines,
 ): SurroundingsVerdict | null {
-  const stay = {
-    editionsShare: cut.stayEditionsShare * cut.editionsShare, readersShare: cut.stayReadersShare * cut.readersShare,
-    venueShare: cut.stayEditionsShare * cut.venueShare,
-  };
-  const stays = doorsOf(candidate, around, reference, cut, stay);
+  const stay = staySharesOf(cut);
+  const stays = doorsOf(candidate, lines);
   if (stays.length) {
     return { in: true, reference, why: why('stays-surroundings', {
       by: stays, ...within, readersShare: roundShare(stay.readersShare), editionsShare: roundShare(stay.editionsShare),

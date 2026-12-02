@@ -115,6 +115,7 @@ import {
 export type { CollectedArchaeologyMuseum } from './museumVerdict.js';
 import { collectSitesByFame, type OsmReader, type SiteEntrance } from './sites.js';
 import { collectSurroundingsSites, type SurroundingsSites, type SurroundingsSitesInput } from './surroundingsSites.js';
+import { withNearby } from '../places/surroundingsTier.js';
 import type { DoorWork, ReadershipDoor, UnderFloorReader } from '../readershipDoor.js';
 import type { WorldOptions } from '../places/worldTier.js';
 import type { SurroundingsPool } from '../places/surroundingsPool.js';
@@ -593,7 +594,10 @@ export async function collectArchaeology(
     sites: sites.sites,
     surroundingsSites: surroundings.sites,
     museumRefusals: [...folded.values(), ...refused],
-    siteRefusals: [...sites.filtered.filter((entry) => !unread.has(entry.externalId)), ...surroundings.filtered],
+    siteRefusals: [
+      ...sites.filtered.filter((entry) => !unread.has(entry.externalId)).map((entry) => withNearby(entry, surroundings.nearby)),
+      ...surroundings.filtered,
+    ],
   });
 
   const nameOf = (qid: string) => rows.get(qid)?.label ?? works.graph.details.get(qid)?.label ?? qid;

@@ -38,6 +38,8 @@ describe('surroundingsVerdict', () => {
       expect(v.why).toEqual({ code: 'admitted-surroundings', evidence: {
         by: ['guides'], radius: 150, neighbours: 195, best: 10, editions: 7, readers: 5_000, guideEditions: 2,
         editionsReference: 38, readersReference: 300_000, guideReference: 5,
+        // The lines each test was read at: the references at the register's shares.
+        editionsLine: 38, readersLine: 450_000, guideLine: 1.25,
       } });
     }
     // One guide is under a quarter of the reference (ADR-0181; ADR-0175 read half).
@@ -65,6 +67,7 @@ describe('surroundingsVerdict', () => {
     expect(v).toEqual({ in: false, why: { code: 'below-surroundings-cut', evidence: {
       radius: 150, neighbours: 195, best: 10, editions: 9, readers: 5_000, guideEditions: 0,
       editionsReference: 38, readersReference: 300_000, guideReference: 5,
+      editionsLine: 38, readersLine: 450_000, guideLine: 1.25,
     } } });
   });
 
@@ -225,6 +228,16 @@ describe('the surroundings tier on real places (ADR-0175 decision 3, ADR-0181)',
     // Four editions are under 0.8 of the reference too: the Chaliang temple beside Si Satchanalai falls.
     expect(surroundingsVerdict({ ...wat, editions: 4 }, sangkhla, SURROUNDINGS_CUT, true).in).toBe(false);
   });
+
+  it('keeps the line each test was read at: a held place\'s stay lines, and none where the group is under a test\'s floor (#2179)', () => {
+    // The Peace Tower held at Ottawa falls under its stay lines: 0.8 of the editions median, 1.2 times the readers median.
+    const peace = surroundingsVerdict({ editions: 6, guideEditions: 0, readers: 23_645 }, ottawa, SURROUNDINGS_CUT, true);
+    expect(peace).toMatchObject({ in: false, why: { code: 'below-surroundings-cut', evidence: { readersLine: 24_783.6 } } });
+    const sparse: Surroundings = { groupSize: 10, topEditions: [9, 8], topGuideEditions: [2], topReaders: [40_000] };
+    const v = surroundingsVerdict({ editions: 9, guideEditions: 2, readers: 5_000 }, sparse);
+    // Ten places around: the guide test reads an area of five, the editions and readers tests one of twenty-five.
+    expect(v.why.evidence).toMatchObject({ editionsLine: null, readersLine: null, guideLine: 0.5 });
+  });
 });
 
 // Two places the tier holds by the guides alone, with the medians of their admission notes on the dev catalogue
@@ -252,6 +265,7 @@ describe('the cut where no Wikivoyage usage is built (ADR-0175 decision 6)', () 
       why: { code: 'admitted-surroundings', evidence: {
         by: ['guides'], radius: 150, neighbours: 1_089, best: 10, editions: 5, readers: 5_320, guideEditions: 1,
         editionsReference: 16, readersReference: 33_117.5, guideReference: 3,
+        editionsLine: 16, readersLine: 49_676.25, guideLine: 0.75,
       } },
     });
     const dam = surroundingsVerdict({ ...eschbachDam, guideEditions: 2 }, eschbach, SURROUNDINGS_CUT, true);
@@ -265,6 +279,8 @@ describe('the cut where no Wikivoyage usage is built (ADR-0175 decision 6)', () 
       why: { code: 'kept-surroundings-unread', evidence: {
         unread: 'guides', radius: 150, neighbours: 1_089, best: 10, editions: 5, readers: 5_320, guideEditions: null,
         editionsReference: 16, readersReference: 33_117.5, guideReference: null, guidedAsLastRead: true,
+        // A held place is read at its stay lines; no guide's use is read, so the guide test has none.
+        editionsLine: 12.8, readersLine: 39_741, guideLine: null,
       } },
     });
     const dam = surroundingsVerdict({ ...eschbachDam, guideEditions: null, guidedAsLastRead: true }, eschbach, SURROUNDINGS_CUT, true);
@@ -396,6 +412,12 @@ describe('the venue test of a kind that reads the venues around its places (ADR-
     expect(artery.in).toBe(false);
     if (!artery.in) expect(artery.why).toMatchObject({ code: 'below-surroundings-cut', evidence: { venues: 9, venuesAlongMetres: 2_766, artery: true } });
     // Read at its point, where too few lines around make a reference, an artery is still let in by nothing.
+    // The doors test the line itself, half the median's 1.2298 per 100 m; only the evidence keeps it to two
+    // places, so a street a hair under it stays out though it is over the 0.61 kept.
+    const fine: Surroundings = { ...kazan, venues: { groupSize: 120, topVenues: [3, 3, 3, 3, 1.2298, 1.2298, 1, 1, 1, 1], along: true } };
+    const hair = surroundingsVerdict({ ...bauman, venues: 0.6145, venuesAlong: { metres: 1_200 } }, fine);
+    expect(hair.in).toBe(false);
+    if (!hair.in) expect(hair.why).toMatchObject({ code: 'below-surroundings-cut', evidence: { venues: 0.6145, venueLine: 0.61 } });
     const atPoint = surroundingsVerdict({ ...bauman, venues: 400, artery: true }, kazan);
     expect(atPoint.in).toBe(false);
     if (!atPoint.in) expect(atPoint.why).toMatchObject({ code: 'below-surroundings-cut', evidence: { venues: 400, venuesAlongMetres: null, artery: true } });
