@@ -252,6 +252,36 @@ async function addArticleHoldings(
 }
 
 /**
+ * What the kind's keep refused that another kind handed over (ADR-0102) and its
+ * own statements hold at a venue this read asks about, though under the floor
+ * the holdings were read at: a work the kind named under the pool's floor by
+ * what the year reads of it (the finds door, ADR-0165), which the hand-over then
+ * decides at the place the refusal named, as it decides a holding at the floor.
+ * Hoa Hakananai'a is a moai on nine Wikipedias that 42,574 readers a year read,
+ * and Public art refused it as inside the British Museum. A refused work at the
+ * floor is met by the holdings already. The number added.
+ */
+async function addHandedUnderFloor(
+  run: QueryRunner,
+  held: Map<string, Held>,
+  venues: string[],
+  collection: WorksCollection,
+  handedOver: ReadonlyMap<string, HandOver> | undefined,
+): Promise<number> {
+  const unmet = [...collection.refusedByKeep].filter((qid) => handedOver?.has(qid) && !held.has(qid));
+  if (!unmet.length) return 0;
+  const asked = new Set(venues);
+  // A statement that has ended says the work was there once, not that it is held there (#2622).
+  const holdings = standing([...(await readStatements(run, unmet)).values()].flat()).flatMap((statement) => (
+    statement.venue !== null && asked.has(statement.venue)
+      ? [{ work: statement.work, venue: statement.venue, property: statement.property, sitelinks: 0 }]
+      : []));
+  const before = held.size;
+  addHoldings(held, holdings, collection.folds);
+  return held.size - before;
+}
+
+/**
  * The pool's own works that Wikidata places nowhere and a shelf files at an
  * admitted venue (ADR-0166): the Dead Sea Scrolls, collected by their class,
  * with a find spot and no holder. Placed by the shelf as a fresh object is, and
@@ -482,6 +512,7 @@ export async function readVenueSide(
   const venues = venuesToRead(collection, admitted);
   const held = await readHoldings(run, venues, floor, collection.folds);
   const byWikidata = held.size;
+  const byHandOver = await addHandedUnderFloor(run, held, venues, collection, venueSide.handedOver);
   // A venue admitted by its class or its category and holding no pool work is
   // in no graph yet, and its shelf is named by its article: it is fetched
   // before the shelves are read, so a round never passes it over unread.
@@ -588,7 +619,7 @@ export async function readVenueSide(
   const afterFolds = { ...collection.afterFolds, ...applyFolds(arrived, collection.folds) };
 
   const reported = refused.filter((refusal) => refusal.sitelinks >= reportFloor);
-  const byShelfOnly = held.size - byWikidata;
+  const byShelfOnly = held.size - byWikidata - byHandOver;
   // Counted off the set, not by arithmetic: a later round reads venues an
   // earlier one already merged works from, and a difference of totals then
   // drifts, or goes negative.
@@ -596,7 +627,8 @@ export async function readVenueSide(
     && entry.venues.size > entry.viaWikipedia.size).length;
   console.log(
     `${opts.logPrefix} Venue-side read: ${venues.length} venues hold ${byWikidata} objects at `
-    + `${floor}+ Wikipedia editions by Wikidata's statements, ${byShelfOnly} more by English Wikipedia's shelves alone; `
+    + `${floor}+ Wikipedia editions by Wikidata's statements, ${byHandOver} under it handed over by another kind, `
+    + `${byShelfOnly} more by English Wikipedia's shelves alone; `
     + `${alreadyInPool} already in the pool, ${kept.size} kept as `
     + `${opts.noun.works} (${handedOver.size} handed over by another kind), `
     + `${poolHandOvers.length} of the pool placed where another kind handed them over, `
