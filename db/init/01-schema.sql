@@ -1120,14 +1120,18 @@ COMMENT ON FUNCTION invalidate_parent_region_geometry() IS 'Trigger function: a 
 -- cannot be one expression -- and an unconditional INSERT arm would call the
 -- function for every row of an import, thousands of times, to do nothing.
 
--- IS DISTINCT FROM on geometry is exact equality in PostGIS, not a bounding-box
--- test (verified on 3.5.6): a collinear redraw of the same outline reads as a
--- change and an identical geometry does not. So this is a real change test,
--- and a write that changes nothing invalidates nothing.
+-- ST_OrderingEquals is exact equality, not a bounding-box test (verified on
+-- 3.5.7): the same coordinates in the same order and the same SRID. A collinear
+-- redraw of the same outline reads as a change and an identical geometry does
+-- not, so this is a real change test, and a write that changes nothing
+-- invalidates nothing. The function is named with its schema, and a geometry
+-- that appears or goes is a change of its own: pg_dump prints IS DISTINCT FROM
+-- without its operator's schema, and pg_restore, which runs under an empty
+-- search_path, finds no = for geometry and cannot create the trigger (#2652).
 CREATE OR REPLACE TRIGGER trg_regions_geom_invalidates_parent
   AFTER UPDATE OF geom ON regions
   FOR EACH ROW
-  WHEN (OLD.geom IS DISTINCT FROM NEW.geom)
+  WHEN ((OLD.geom IS NULL) <> (NEW.geom IS NULL) OR NOT public.ST_OrderingEquals(OLD.geom, NEW.geom))
   EXECUTE FUNCTION invalidate_parent_region_geometry();
 
 -- A region born with a drawn shape -- createRegion from the create-from-staged
@@ -1305,11 +1309,12 @@ COMMENT ON FUNCTION refresh_region_geom_pieces() IS 'Trigger function: a write t
 -- available in an INSERT trigger's WHEN clause. Named under trg_regions_geom, so
 -- the guard that no bulk load switches those off holds for these as well -- a
 -- load without them would leave pieces of geometries that are no longer there,
--- and a point tested against a stale piece is placed wrongly, not slowly.
+-- and a point tested against a stale piece is placed wrongly, not slowly. The
+-- change test is trg_regions_geom_invalidates_parent's, for its reason.
 CREATE OR REPLACE TRIGGER trg_regions_geom_pieces
   AFTER UPDATE OF geom ON regions
   FOR EACH ROW
-  WHEN (OLD.geom IS DISTINCT FROM NEW.geom)
+  WHEN ((OLD.geom IS NULL) <> (NEW.geom IS NULL) OR NOT public.ST_OrderingEquals(OLD.geom, NEW.geom))
   EXECUTE FUNCTION refresh_region_geom_pieces();
 
 CREATE OR REPLACE TRIGGER trg_regions_geom_insert_pieces
@@ -7730,25 +7735,30 @@ CREATE CONSTRAINT TRIGGER crowding_follows_membership_delete
 
 -- A place is moved or deleted: recount where it was and where it is. A place
 -- that stops standing, or stands again, reaches the recount through its
--- memberships' stands_today (crowding_follows_membership_change).
+-- memberships' stands_today (crowding_follows_membership_change). An update
+-- reaches it only when the place moved: the trigger's condition is the one
+-- change test.
 CREATE OR REPLACE FUNCTION crowding_follows_place() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN
   IF OLD.location IS NOT NULL THEN PERFORM recount_crowding(OLD.location); END IF;
-  IF TG_OP = 'UPDATE' THEN
-    IF NEW.location IS NOT NULL AND NEW.location IS DISTINCT FROM OLD.location THEN
-      PERFORM recount_crowding(NEW.location);
-    END IF;
+  IF TG_OP = 'UPDATE' AND NEW.location IS NOT NULL THEN
+    PERFORM recount_crowding(NEW.location);
   END IF;
   RETURN NULL;
 END $$;
 
+-- The change test names its function with its schema, and a coordinate that
+-- appears or goes is a change of its own: pg_dump prints IS DISTINCT FROM
+-- without its operator's schema, and pg_restore, which runs under an empty
+-- search_path, finds no = for geometry and cannot create the trigger (#2652).
+-- ST_OrderingEquals is exact: the same coordinates and the same SRID.
 DROP TRIGGER IF EXISTS crowding_follows_place_change ON experiences;
 CREATE CONSTRAINT TRIGGER crowding_follows_place_change
   AFTER UPDATE OF location ON experiences
   DEFERRABLE INITIALLY DEFERRED
   FOR EACH ROW
-  WHEN (OLD.location IS DISTINCT FROM NEW.location)
+  WHEN ((OLD.location IS NULL) <> (NEW.location IS NULL) OR NOT public.ST_OrderingEquals(OLD.location, NEW.location))
   EXECUTE FUNCTION crowding_follows_place();
 
 DROP TRIGGER IF EXISTS crowding_follows_place_delete ON experiences;

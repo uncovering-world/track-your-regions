@@ -35,6 +35,18 @@ const schema = collapse(schemaRaw);
 const migration = collapse(
   readFileSync(repoFile('db', 'migrations', '036-parent-geometry-invalidation-trigger.sql'), 'utf8'),
 );
+const restoreWhole = collapse(
+  readFileSync(repoFile('db', 'migrations', '284-a-dump-restores-whole.sql'), 'utf8'),
+);
+
+/**
+ * The change test of the update arm. A geometry that appears or goes is a change, and one that stays
+ * is compared by ST_OrderingEquals, named with its schema: IS DISTINCT FROM is printed by pg_dump
+ * without its operator's schema, and a restore, under an empty search_path, cannot create it (#2652).
+ */
+const UPDATE_ARM = 'CREATE OR REPLACE TRIGGER trg_regions_geom_invalidates_parent AFTER UPDATE OF geom ON regions '
+  + 'FOR EACH ROW WHEN ((OLD.geom IS NULL) <> (NEW.geom IS NULL) OR NOT public.ST_OrderingEquals(OLD.geom, NEW.geom)) '
+  + 'EXECUTE FUNCTION invalidate_parent_region_geometry();';
 
 /** Every file under a directory, for the guards that hold a rule across a package. */
 function filesUnder(dir: string, ext: string): string[] {
@@ -95,14 +107,9 @@ describe('trg_regions_geom_invalidates_parent', () => {
   });
 
   it('fires on a change and on an insert that brings a shape, and on nothing else', () => {
-    // IS DISTINCT FROM on geometry is exact equality in PostGIS, so this is a
-    // real change test: a write of the geometry a region already held
-    // invalidates nothing.
-    expect(schema).toContain(
-      'CREATE OR REPLACE TRIGGER trg_regions_geom_invalidates_parent AFTER UPDATE OF geom ON regions '
-      + 'FOR EACH ROW WHEN (OLD.geom IS DISTINCT FROM NEW.geom) '
-      + 'EXECUTE FUNCTION invalidate_parent_region_geometry();',
-    );
+    // ST_OrderingEquals is exact equality in PostGIS, so this is a real change
+    // test: a write of the geometry a region already held invalidates nothing.
+    expect(schema).toContain(UPDATE_ARM);
     // createRegion with a drawn shape: geometry from the moment the row exists,
     // so it never seeds the run's closure and neither does its parent.
     expect(schema).toContain(
@@ -127,6 +134,12 @@ describe('036-parent-geometry-invalidation-trigger.sql', () => {
       expect(migration, `the migration does not create ${trigger}`)
         .toContain(`CREATE OR REPLACE TRIGGER ${trigger}`);
     }
+  });
+});
+
+describe('284-a-dump-restores-whole.sql', () => {
+  it('gives a database holding data the change test the schema has', () => {
+    expect(restoreWhole).toContain(UPDATE_ARM);
   });
 });
 

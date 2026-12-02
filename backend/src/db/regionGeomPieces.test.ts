@@ -29,6 +29,9 @@ const schema = collapse(readFileSync(repoFile('db', 'init', '01-schema.sql'), 'u
 const migration = collapse(
   readFileSync(repoFile('db', 'migrations', '054-leaf-pieces-for-placement.sql'), 'utf8'),
 );
+const restoreWhole = collapse(
+  readFileSync(repoFile('db', 'migrations', '284-a-dump-restores-whole.sql'), 'utf8'),
+);
 
 /** Every file under a directory, for the guards that hold a rule across a package. */
 function filesUnder(dir: string, ext: string): string[] {
@@ -63,15 +66,19 @@ const CUT = 'INSERT INTO region_geom_pieces (region_id, geom) SELECT r.id, ST_Mu
   + 'WHERE r.id = p_region_id AND r.is_leaf AND r.geom IS NOT NULL;';
 const DELETE_OLD = 'DELETE FROM region_geom_pieces WHERE region_id = NEW.id;';
 const GUARDED_CUT = 'BEGIN PERFORM cut_region_geom_pieces(NEW.id); EXCEPTION WHEN OTHERS THEN RAISE WARNING';
+// The change test is the ancestor invalidation's, for its reason: a restore cannot create IS DISTINCT
+// FROM over geometry (#2652). 054 created the arm with it, and 284 replaced it.
 const UPDATE_ARM = 'CREATE OR REPLACE TRIGGER trg_regions_geom_pieces AFTER UPDATE OF geom ON regions '
-  + 'FOR EACH ROW WHEN (OLD.geom IS DISTINCT FROM NEW.geom) EXECUTE FUNCTION refresh_region_geom_pieces();';
+  + 'FOR EACH ROW WHEN ((OLD.geom IS NULL) <> (NEW.geom IS NULL) OR NOT public.ST_OrderingEquals(OLD.geom, NEW.geom)) '
+  + 'EXECUTE FUNCTION refresh_region_geom_pieces();';
 const INSERT_ARM = 'CREATE OR REPLACE TRIGGER trg_regions_geom_insert_pieces AFTER INSERT ON regions '
   + 'FOR EACH ROW WHEN (NEW.geom IS NOT NULL) EXECUTE FUNCTION refresh_region_geom_pieces();';
 
+// A database holding data took the table and the function from 054 and the update arm from 284.
 describe.each([
-  ['01-schema.sql', schema],
-  ['054-leaf-pieces-for-placement.sql', migration],
-])('region_geom_pieces in %s', (_name, source) => {
+  ['01-schema.sql', schema, schema],
+  ['054-leaf-pieces-for-placement.sql', migration, restoreWhole],
+])('region_geom_pieces in %s', (_name, source, updateArmSource) => {
   it('keeps the pieces in a table of their own, indexed piece by piece', () => {
     // A column would not do: GiST indexes a row whole, and the gain is that each
     // small piece is found by its own box.
@@ -99,7 +106,7 @@ describe.each([
   });
 
   it('fires on a geometry write and on an insert that brings a shape, and never on is_leaf', () => {
-    expect(source).toContain(UPDATE_ARM);
+    expect(updateArmSource).toContain(UPDATE_ARM);
     expect(source).toContain(INSERT_ARM);
     // A parent left childless is nulled for recompute by the handler that
     // emptied it; cutting its old outline first is work the next statement
