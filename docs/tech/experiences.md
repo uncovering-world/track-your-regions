@@ -3840,7 +3840,11 @@ that edition it is, and writes every Wikipedia sitelink of that item (`NOT_WIKIP
 editions count leaves it out), replacing the table whole in one transaction. The item is found by
 the article the catalogue shows, never by the id a source knows the place by, so the languages a
 reader switches among are always those of the article a curator or a rule chose (#1963, #1964,
-ADR-0094). A failure is logged and leaves the table as the last run left it; a dry run writes
+ADR-0094). Beside them it keeps the editions of the item each kind knows a place by
+(`source_records.external_id` of a membership in a kind), so the admission card lists a place's
+languages even where it links no English article (#2179: 13 % of the pending arrivals on dev on
+2026-12-02); a reader's link is found by its own title, so these add no language a reader switches
+among. A failure is logged and leaves the table as the last run left it; a dry run writes
 nothing; a subset holding no `enwiki` sitelink leaves it as it is. On dev on 2026-11-02: 6,573
 items, 163,843 editions, 5,124 of them Russian; the read takes about 4 s.
 
