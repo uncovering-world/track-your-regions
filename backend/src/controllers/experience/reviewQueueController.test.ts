@@ -671,10 +671,11 @@ describe('getReviewQueue', () => {
    * assertion trap the review of the previous task's branch found — so each
    * anchor here is text only its own query carries.
    */
+  // Each kind's own label, since the statements are sent at once and in no fixed order (#2719).
   const QUEUE_KIND_ANCHOR = {
-    arrival: "m.curation_state = 'pending'",
+    arrival: "'arrival' AS kind",
     missing: 'e.missing_since IS NOT NULL',
-    held: 'm.pending_change_sync_log_id IS NOT NULL',
+    held: "'held' AS kind",
     contents: "el.curation_state = 'pending'",
     withdrawn: 'el.missing_since IS NOT NULL',
     refused: "'refused' AS kind",
