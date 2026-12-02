@@ -368,6 +368,9 @@ export const editExperienceBodySchema = z.object({
   depicts: commemoratesListSchema.optional(),
   // Who made the place and in what role, the curator's list whole (#2651), kept the same way.
   makers: makersListSchema.optional(),
+  // What the place is on the ground, the curator's word over the kinds' rule (ADR-0218 decision 3):
+  // pinned, so no run moves it back.
+  shape: z.enum(CHECK_VALUES.experiences.shape).optional(),
 }).refine(
   body => !body.commemorates || !body.depicts
     || !body.commemorates.some(subject => body.depicts?.some(shown => shown.item === subject.item)),

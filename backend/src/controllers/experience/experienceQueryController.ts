@@ -138,6 +138,17 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       CASE WHEN ${hasPinSql('e')} THEN json_build_array(ST_X(e.pin), ST_Y(e.pin)) END AS pin,
       e.extent,
       e.shape_min_zoom,
+      -- What set the shape. The one place default_shape() answers anything but a pinned point
+      -- is a World Heritage site with components, which stays shown by its parts whatever a
+      -- curator chooses: read from the rule rather than restated.
+      CASE WHEN default_shape(e.id, e.path, 'point', true) IS DISTINCT FROM 'point' THEN 'components'
+           WHEN e.shape_pinned_by IS NOT NULL THEN 'curator'
+           -- The parts decide exactly where the answer follows the shape asked about: a
+           -- square's or a street's type answers the same either way, parts or none.
+           WHEN default_shape(e.id, e.path, 'area', false) IS DISTINCT FROM default_shape(e.id, e.path, 'none', false)
+             THEN 'parts'
+           ELSE 'kinds' END AS shape_by,
+      e.path IS NOT NULL AS holds_line,
       -- Stored whole, cut on the way out. An OSM relation traced finely enough
       -- can carry tens of thousands of vertices, which is a megabyte of JSON
       -- for an outline drawn two pixels wide — so what the catalogue holds is

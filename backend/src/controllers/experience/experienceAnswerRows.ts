@@ -216,6 +216,8 @@ export interface ExperienceDetailRow extends PlacePosition {
   pin: ExperienceDetail['pin'];
   extent: ExperienceDetail['extent'];
   shape_min_zoom: number | null;
+  shape_by: ExperienceDetail['shape_by'];
+  holds_line: boolean;
   boundary_geojson: ExperienceDetail['boundary_geojson'];
   area_km2: number | null;
   kind_id: number;
@@ -271,6 +273,8 @@ export function experienceDetailOf(
     pin: row.pin,
     extent: row.extent,
     shape_min_zoom: row.shape_min_zoom,
+    shape_by: row.shape_by,
+    holds_line: row.holds_line,
     boundary_geojson: row.boundary_geojson,
     area_km2: row.area_km2,
     kind_id: row.kind_id,

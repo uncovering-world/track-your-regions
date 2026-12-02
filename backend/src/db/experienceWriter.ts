@@ -370,6 +370,38 @@ export async function updateExperienceColumns(
 }
 
 /**
+ * A curator's word on what the place is on the ground (ADR-0218 decision 3):
+ * the shape stated and pinned, so `default_shape()` reads it over the kinds'
+ * rule and no run's write moves it back. `place_ground()` settles the rest in
+ * the same statement: an area keeps its coordinate until an outline of its own
+ * arrives, and a World Heritage site with components stays `none` whatever is
+ * pinned. A place shown by its parts gives its coordinate up, and keeps it as
+ * the curator's (`claimed_location`) where no kind record reports one to take
+ * back: a place added by hand would otherwise lose its only point, and no
+ * other choice could be made for it again. Answers the shape the place holds
+ * after the write, which the caller compares with the one the curator chose,
+ * and the fields the curator holds, the claimed coordinate among them.
+ */
+export async function pinShape(
+  client: PoolClient, lock: LockedExperience, shape: string, curatorId: number,
+): Promise<{ shape: string; curatedFields: string[] }> {
+  const { rows } = await client.query<{ shape: string; curated_fields: string[] }>(
+    // eslint-disable-next-line no-restricted-syntax -- the writer keeps the coordinate it is about to give up; no reader asks the record's shape here
+    `UPDATE experiences
+     SET shape = $2::varchar, shape_pinned_by = $3, shape_pinned_at = NOW(), updated_at = NOW(),
+         curated_fields = CASE
+           WHEN $2::varchar = 'none' AND location IS NOT NULL AND NOT 'location' = ANY (curated_fields)
+                AND place_reference_point(id, NULL) IS NULL
+           THEN array_append(curated_fields, 'location'::varchar)
+           ELSE curated_fields END
+     WHERE id = $1
+     RETURNING shape, curated_fields`,
+    [lock.id, shape, curatorId],
+  );
+  return { shape: rows[0].shape, curatedFields: rows[0].curated_fields };
+}
+
+/**
  * A place a curator adds by hand, as `createManualExperience` builds it:
  * `is_manual`, owned by nobody's run, and `active` from the moment it exists.
  *

@@ -520,6 +520,12 @@ export const ExperienceDetail = z.strictObject({
   shape_min_zoom: z.number().int().nullable().describe(
     'The zoom from which that outline or line reads on screen, and a pin below it; null with no extent.',
   ),
+  shape_by: z.enum(['kinds', 'parts', 'curator', 'components']).describe(
+    'What set the shape (ADR-0218 decision 3): `kinds`, the rule of the place\'s kinds for its type (a square is an area);'
+    + ' `parts`, where its parts lie; `curator`, a curator\'s choice, which stands over every run; `components`, a World'
+    + ' Heritage site with components, which is shown by its parts whatever a curator chooses.',
+  ),
+  holds_line: z.boolean().describe('Whether the place holds a line, such as a bridge\'s deck.'),
   boundary_geojson: MultiPolygon.nullable()
     .describe("The site's extent from OpenStreetMap, simplified past 5,000 vertices (ADR-0059)."),
   area_km2: z.number().nullable(),

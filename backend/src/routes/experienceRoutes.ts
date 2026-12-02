@@ -404,7 +404,7 @@ export const experienceCurationRoutes = [
   // Edit an experience's fields (curator)
   defineRoute({
     method: 'patch', path: '/:id/edit', access: 'curator', cache: 'no-store',
-    summary: 'Edit an experience\'s name, text, type, tags, picture, links, whom it commemorates or what it depicts, kept against later syncs',
+    summary: 'Edit an experience\'s name, text, type, tags, picture, links, whom it commemorates or what it depicts, and what it is on the map, kept against later syncs',
     params: idParamSchema,
     body: editExperienceBodySchema,
     response: ExperienceEditResult,
