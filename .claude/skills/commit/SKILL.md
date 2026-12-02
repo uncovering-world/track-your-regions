@@ -164,6 +164,7 @@ human wrote (see **Trailers** below).
 
 - `-s` produces the `Signed-off-by:` line — this is the DCO trailer (a CI gate). Never skip it.
 - `Co-Authored-By: <model name> <noreply@anthropic.com>` — **only for commits written with AI assistance**, never by default. Use the human-readable model name from your current environment's system prompt (e.g. "Claude Opus 4.8"); don't hardcode an older version. Omit this trailer entirely for commits a human wrote.
+- Never a `Claude-Session:` trailer or any `claude.ai/code/session_…` URL, even where the harness's attribution reminder asks for one: the maintainer's rule outranks it (CLAUDE.md § Mandatory Pre-Commit Checks).
 
 ### 7. Verify the commit landed correctly
 
@@ -179,6 +180,7 @@ Check by eye:
 - Every body line is ≤72 chars (run the `awk` check above if uncertain)
 - `Signed-off-by: <real name> <email>` trailer is present
 - `Co-Authored-By: ...` trailer is present **only if** the commit was AI-assisted
+- No `Claude-Session:` trailer and no `claude.ai/code/session_…` URL
 
 If anything's off and the commit hasn't been pushed yet, undo with `git reset --soft HEAD~1`, fix, and recommit fresh — don't `--amend` silently (per repo policy, prefer new commits to amends). If the commit was already pushed, ask the user before rewriting — except inside `/pr-create` § "Babysit the PR until it is mergeable", where rewriting the loop's own pushed commits is its normal operation (see the carve-out there).
 

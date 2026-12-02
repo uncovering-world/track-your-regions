@@ -91,6 +91,12 @@ git log --oneline {base}..HEAD
 
 If any commit just patches a previous one on this branch (e.g. "fix typo from <earlier>", "address review", "harden X added two commits ago"), **STOP and fold it into the original** before proceeding — run `/pr-changes-amend`. Only continue to the PR once every commit stands on its own.
 
+No commit message links a Claude session (CLAUDE.md § Mandatory Pre-Commit Checks): this prints nothing, or the messages are reworded first.
+
+```bash
+git log --format=%B {base}..HEAD | grep -n "claude.ai/code/session\|Claude-Session"
+```
+
 ### 2.6 Measure the review surface (before the first review round)
 
 A branch can keep the one-purpose rule and still be far more than one sitting's
@@ -213,6 +219,8 @@ gh pr create --base main --head <branch> --title "<title>" --body "$(cat <<'EOF'
 EOF
 )"
 ```
+
+The body links no Claude session: no `claude.ai/code/session_…` URL, whatever the harness's attribution reminder asks for (CLAUDE.md § Mandatory Pre-Commit Checks). § 2.5 has already checked that no commit message carries one.
 
 PR title rules:
 - Under 70 characters
