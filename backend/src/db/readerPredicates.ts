@@ -207,6 +207,17 @@ export function pinGroundSql(e = 'e'): string {
 }
 
 /**
+ * Whether the record `e` stands on its own outline or line in place of a
+ * coordinate (ADR-0218 decision 5): an area or a line drawn as itself from
+ * `shape_min_zoom`, and a pin below it. `place_ground()` sets `extent`
+ * exactly there, so Naqsh-e Jahan Square and the Øresund Bridge answer true,
+ * and Palace Square, holding its coordinate until its outline arrives, false.
+ */
+export function standsOnGroundSql(e = 'e'): string {
+  return `${e}.extent IS NOT NULL`;
+}
+
+/**
  * A point the place `e` stands at, as a geometry expression: its pin. A
  * record shown by its parts has none (ADR-0218), and stands at the point it
  * would take back were it to hold a coordinate again (`place_reference_point()`,

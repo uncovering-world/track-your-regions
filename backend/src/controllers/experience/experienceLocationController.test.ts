@@ -32,7 +32,13 @@ vi.mock('../../db/index.js', () => ({
   },
 }));
 
+// The grounds have a database spec of their own (placeGrounds.db.test.ts); here
+// only which places the batch asks them for.
+vi.mock('./placeGrounds.js', () => ({ groundsOf: vi.fn(async () => ({})) }));
+
 import { pool } from '../../db/index.js';
+import { groundsOf } from './placeGrounds.js';
+import type { PlaceGround } from '../../api/responses/experiences.js';
 import { placeOfferedSql, placeShownSql } from '../../db/membership.js';
 import { placeOrPartOfferedSql, claimableToReaderSql, readableByIdSql } from '../../db/readerPredicates.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
@@ -235,6 +241,31 @@ describe('reads that show a point', () => {
     const read = JSON.parse(JSON.stringify(card.json.mock.calls[0][0])).locations;
     expect(Object.keys(read[0]).at(-1)).toBe('own_point');
     expect(read[1]).not.toHaveProperty('own_point');
+  });
+
+  it('asks the grounds of the places it answers for, and sends them beside their points (#2652)', async () => {
+    // Naqsh-e Jahan Square's outline, from zoom 11, as the database sends it.
+    const square: PlaceGround = {
+      shape: 'area', pin: [51.6774, 32.6581], extent: [51.6762, 32.6555, 51.6787, 32.6602], shape_min_zoom: 11,
+      geometry: { type: 'MultiPolygon', coordinates: [[[[51.6762, 32.6555], [51.6787, 32.6555], [51.6787, 32.6602], [51.6762, 32.6555]]]] },
+    };
+    vi.mocked(groundsOf).mockResolvedValueOnce({ 42: square });
+    mockedQuery.mockResolvedValue({ rows: [placeRow({ id: 9 })], rowCount: 1 });
+    const res = makeRes();
+    await answerRoute(routeAt(experienceReadRoutes, '/by-region/:regionId/locations'), { params: { regionId: '7' }, query: {} } as never, res as never);
+    expect(groundsOf).toHaveBeenLastCalledWith([42]);
+    expect(res.json.mock.calls[0][0].groundsByExperience[42]).toMatchObject({ shape: 'area', shape_min_zoom: 11 });
+
+    // A crowded-out place's card is read on its own, and carries its ground there.
+    vi.mocked(groundsOf).mockResolvedValueOnce({ 42: square });
+    const card = makeRes();
+    await answerRoute(routeAt(experienceReadRoutes, '/:id/locations'), { params: { id: '42' }, query: {} } as never, card as never);
+    expect(groundsOf).toHaveBeenLastCalledWith([42]);
+    expect(card.json.mock.calls[0][0].ground).toEqual(square);
+
+    const plain = makeRes();
+    await answerRoute(routeAt(experienceReadRoutes, '/:id/locations'), { params: { id: '42' }, query: {} } as never, plain as never);
+    expect(plain.json.mock.calls[0][0]).not.toHaveProperty('ground');
   });
 
   it('leaves a withdrawn point out of the markers a region asks for', async () => {

@@ -29074,6 +29074,10 @@
               }
             ],
             "description": "The region `in_region` was asked about, or null where none was named."
+          },
+          "ground": {
+            "description": "The outline or line the object stands on in place of a coordinate, where it does: a crowded-out place's card is read here rather than in its region's batch.",
+            "$ref": "#/components/schemas/PlaceGround"
           }
         },
         "required": [
@@ -35799,6 +35803,34 @@
           "toRegionId"
         ]
       },
+      "MultiLineString": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "MultiLineString"
+          },
+          "coordinates": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "description": "Lines and their [lng, lat] positions."
+          }
+        },
+        "required": [
+          "type",
+          "coordinates"
+        ],
+        "additionalProperties": false,
+        "description": "A line on the map, one piece or several, in GeoJSON."
+      },
       "MultiPolygon": {
         "type": "object",
         "properties": {
@@ -38293,6 +38325,53 @@
         ],
         "additionalProperties": false,
         "description": "Where a whole is, measured over the places of it this caller is shown, as a region's frame is (#2122): the Struve Geodetic Arc from Hammerfest to the Black Sea. A whole has no coordinate of its own."
+      },
+      "PlaceGround": {
+        "type": "object",
+        "properties": {
+          "shape": {
+            "type": "string",
+            "enum": [
+              "area",
+              "line"
+            ],
+            "description": "An area drawn as its outline, or a line drawn as its line."
+          },
+          "pin": {
+            "description": "Where the place stands below `shape_min_zoom`, [lng, lat]: a point on its outline's surface, or the point of its line nearest the middle.",
+            "$ref": "#/components/schemas/AnchorPoint"
+          },
+          "extent": {
+            "description": "The frame of the outline or line, which a fly-to fits.",
+            "$ref": "#/components/schemas/FocusBbox"
+          },
+          "shape_min_zoom": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The zoom from which the outline or line is drawn; a pin below it."
+          },
+          "geometry": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MultiPolygon"
+              },
+              {
+                "$ref": "#/components/schemas/MultiLineString"
+              }
+            ],
+            "description": "The outline or the line, from OpenStreetMap, simplified past 5,000 vertices (ADR-0059)."
+          }
+        },
+        "required": [
+          "shape",
+          "pin",
+          "extent",
+          "shape_min_zoom",
+          "geometry"
+        ],
+        "additionalProperties": false,
+        "description": "An area or a line that stands on its own outline or line in place of a coordinate (ADR-0218 decision 5): Naqsh-e Jahan Square is its outline from zoom 11, the Øresund Bridge its line."
       },
       "PlaceHeritage": {
         "type": "object",
@@ -42074,10 +42153,21 @@
               }
             },
             "description": "Every point of every object the region list shows, keyed by the object id."
+          },
+          "groundsByExperience": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/PlaceGround"
+            },
+            "description": "The ground of each of those objects that stands on its own outline or line, keyed by the object id; an object that holds a coordinate has none here."
           }
         },
         "required": [
-          "locationsByExperience"
+          "locationsByExperience",
+          "groundsByExperience"
         ],
         "additionalProperties": false,
         "description": "The points of a region's objects, in one read rather than one per object."

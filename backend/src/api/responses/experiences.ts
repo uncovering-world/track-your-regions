@@ -161,18 +161,71 @@ export const ExperienceLocationWithState = ExperienceLocation.extend({
 }).describe("One point as its object's own read serves it, with where it stands at the gate.");
 export type ExperienceLocationWithState = z.infer<typeof ExperienceLocationWithState>;
 
+export const FocusBbox = z.tuple([z.number(), z.number(), z.number(), z.number()])
+  .describe(
+    'The frame a camera fits, [west, south, east, north], measured by `geometry_focus()`.'
+    + ' West greater than east means the frame crosses the antimeridian.',
+  );
+export type FocusBbox = z.infer<typeof FocusBbox>;
+
+export const AnchorPoint = z.tuple([z.number(), z.number()])
+  .describe('The centre of the focus frame, [lng, lat]: where the camera goes for a frame that crosses the antimeridian.');
+export type AnchorPoint = z.infer<typeof AnchorPoint>;
+
+// Every area the API draws is stored as `geometry(MultiPolygon, 4326)` (a site's
+// extent, a region's outline and hull, a division and a part cut from it), and
+// what `ST_AsGeoJSON` writes of one is this.
+export const MultiPolygon = z.strictObject({
+  type: z.literal('MultiPolygon'),
+  coordinates: z.array(z.array(z.array(z.array(z.number())))).describe('Polygons, their rings, the rings\' [lng, lat] positions.'),
+}).describe('An area on the map, one piece or several, in GeoJSON.');
+export type MultiPolygon = z.infer<typeof MultiPolygon>;
+
+// A line the catalogue holds is stored as `geometry(MultiLineString, 4326)` (a bridge's deck, a
+// street), and what `ST_AsGeoJSON` writes of one is this.
+export const MultiLineString = z.strictObject({
+  type: z.literal('MultiLineString'),
+  coordinates: z.array(z.array(z.array(z.number()))).describe('Lines and their [lng, lat] positions.'),
+}).describe('A line on the map, one piece or several, in GeoJSON.');
+export type MultiLineString = z.infer<typeof MultiLineString>;
+
+export const PlaceGround = z.strictObject({
+  shape: z.enum(['area', 'line']).describe('An area drawn as its outline, or a line drawn as its line.'),
+  pin: AnchorPoint.describe(
+    'Where the place stands below `shape_min_zoom`, [lng, lat]: a point on its outline\'s surface, or the point of'
+    + ' its line nearest the middle.',
+  ),
+  extent: FocusBbox.describe('The frame of the outline or line, which a fly-to fits.'),
+  shape_min_zoom: z.number().int().describe('The zoom from which the outline or line is drawn; a pin below it.'),
+  geometry: z.union([MultiPolygon, MultiLineString]).describe(
+    'The outline or the line, from OpenStreetMap, simplified past 5,000 vertices (ADR-0059).',
+  ),
+}).describe(
+  'An area or a line that stands on its own outline or line in place of a coordinate (ADR-0218 decision 5):'
+  + ' Naqsh-e Jahan Square is its outline from zoom 11, the Øresund Bridge its line.',
+);
+export type PlaceGround = z.infer<typeof PlaceGround>;
+
 export const ExperienceLocationsResponse = z.strictObject({
   experienceId: z.number().int(),
   experienceName: z.string(),
   locations: z.array(ExperienceLocationWithState).describe('In the source\'s order, with the points that have no place last.'),
   totalLocations: z.number().int(),
   regionId: z.number().int().nullable().describe('The region `in_region` was asked about, or null where none was named.'),
+  ground: PlaceGround.optional().describe(
+    'The outline or line the object stands on in place of a coordinate, where it does: a crowded-out place\'s card'
+    + ' is read here rather than in its region\'s batch.',
+  ),
 }).describe("An object's own points.");
 export type ExperienceLocationsResponse = z.infer<typeof ExperienceLocationsResponse>;
 
 export const RegionExperienceLocationsResponse = z.strictObject({
   locationsByExperience: z.record(z.string(), z.array(RegionExperienceLocation))
     .describe('Every point of every object the region list shows, keyed by the object id.'),
+  groundsByExperience: z.record(z.string(), PlaceGround).describe(
+    'The ground of each of those objects that stands on its own outline or line, keyed by the object id; an object'
+    + ' that holds a coordinate has none here.',
+  ),
 }).describe("The points of a region's objects, in one read rather than one per object.");
 export type RegionExperienceLocationsResponse = z.infer<typeof RegionExperienceLocationsResponse>;
 
@@ -219,17 +272,6 @@ const LeafCount = z.number().int().nullable().describe(
   + ' Null on a place with none, such as an edition, whose casts are its own points, or a whole whose parts all wait'
   + ' for a curator.',
 );
-
-export const FocusBbox = z.tuple([z.number(), z.number(), z.number(), z.number()])
-  .describe(
-    'The frame a camera fits, [west, south, east, north], measured by `geometry_focus()`.'
-    + ' West greater than east means the frame crosses the antimeridian.',
-  );
-export type FocusBbox = z.infer<typeof FocusBbox>;
-
-export const AnchorPoint = z.tuple([z.number(), z.number()])
-  .describe('The centre of the focus frame, [lng, lat]: where the camera goes for a frame that crosses the antimeridian.');
-export type AnchorPoint = z.infer<typeof AnchorPoint>;
 
 export const PlaceShape = z.enum(['point', 'area', 'line', 'none']).describe(
   'What the place is on the ground (ADR-0218): a point a traveller goes to, an area a traveller is inside, a line a'
@@ -411,15 +453,6 @@ export const RegionTailResponse = z.strictObject({
   + ', across its types, each row under the kind it is crowded out of.',
 );
 export type RegionTailResponse = z.infer<typeof RegionTailResponse>;
-
-// Every area the API draws is stored as `geometry(MultiPolygon, 4326)` (a site's
-// extent, a region's outline and hull, a division and a part cut from it), and
-// what `ST_AsGeoJSON` writes of one is this.
-export const MultiPolygon = z.strictObject({
-  type: z.literal('MultiPolygon'),
-  coordinates: z.array(z.array(z.array(z.array(z.number())))).describe('Polygons, their rings, the rings\' [lng, lat] positions.'),
-}).describe('An area on the map, one piece or several, in GeoJSON.');
-export type MultiPolygon = z.infer<typeof MultiPolygon>;
 
 export const CommemoratedSubject = z.strictObject({
   qid: z.string().describe('The subject\'s Wikidata item.'),

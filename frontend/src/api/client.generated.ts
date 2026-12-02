@@ -3096,11 +3096,58 @@ export interface RegionExperienceLocation {
 export type RegionExperienceLocationsResponseLocationsByExperience = {[key: string]: RegionExperienceLocation[]};
 
 /**
+ * An area drawn as its outline, or a line drawn as its line.
+ */
+export type PlaceGroundShape = typeof PlaceGroundShape[keyof typeof PlaceGroundShape];
+
+
+export const PlaceGroundShape = {
+  area: 'area',
+  line: 'line',
+} as const;
+
+/**
+ * A line on the map, one piece or several, in GeoJSON.
+ */
+export interface MultiLineString {
+  type: 'MultiLineString';
+  /** Lines and their [lng, lat] positions. */
+  coordinates: number[][][];
+}
+
+/**
+ * An area or a line that stands on its own outline or line in place of a coordinate (ADR-0218 decision 5): Naqsh-e Jahan Square is its outline from zoom 11, the Øresund Bridge its line.
+ */
+export interface PlaceGround {
+  /** An area drawn as its outline, or a line drawn as its line. */
+  shape: PlaceGroundShape;
+  /** Where the place stands below `shape_min_zoom`, [lng, lat]: a point on its outline's surface, or the point of its line nearest the middle. */
+  pin: AnchorPoint;
+  /** The frame of the outline or line, which a fly-to fits. */
+  extent: FocusBbox;
+  /**
+     * The zoom from which the outline or line is drawn; a pin below it.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  shape_min_zoom: number;
+  /** The outline or the line, from OpenStreetMap, simplified past 5,000 vertices (ADR-0059). */
+  geometry: MultiPolygon | MultiLineString;
+}
+
+/**
+ * The ground of each of those objects that stands on its own outline or line, keyed by the object id; an object that holds a coordinate has none here.
+ */
+export type RegionExperienceLocationsResponseGroundsByExperience = {[key: string]: PlaceGround};
+
+/**
  * The points of a region's objects, in one read rather than one per object.
  */
 export interface RegionExperienceLocationsResponse {
   /** Every point of every object the region list shows, keyed by the object id. */
   locationsByExperience: RegionExperienceLocationsResponseLocationsByExperience;
+  /** The ground of each of those objects that stands on its own outline or line, keyed by the object id; an object that holds a coordinate has none here. */
+  groundsByExperience: RegionExperienceLocationsResponseGroundsByExperience;
 }
 
 export type ExperienceDetailNameLocal = {[key: string]: string} | null;
@@ -3698,6 +3745,8 @@ export interface ExperienceLocationsResponse {
   totalLocations: number;
   /** The region `in_region` was asked about, or null where none was named. */
   regionId: number | null;
+  /** The outline or line the object stands on in place of a coordinate, where it does: a crowded-out place's card is read here rather than in its region's batch. */
+  ground?: PlaceGround;
 }
 
 /**

@@ -26,6 +26,7 @@ import {
   readerRegionMembershipSql,
 } from '../../db/readerPredicates.js';
 import { maySeeUnreadExperience } from './experienceScope.js';
+import { groundsOf } from './placeGrounds.js';
 import { notFound } from '../../middleware/errorHandler.js';
 import type {
   experienceLocationsQuerySchema, idParamSchema, regionIdParamSchema, regionLocationsQuerySchema,
@@ -269,7 +270,9 @@ export async function getRegionExperienceLocations(
     locationsByExperience[row.experience_id] = points;
   }
 
-  return { locationsByExperience };
+  // An area or a line standing on its own outline or line is drawn as it from
+  // its zoom, and at its pin below it (#2652).
+  return { locationsByExperience, groundsByExperience: await groundsOf(Object.keys(locationsByExperience).map(Number)) };
 }
 
 // =============================================================================
@@ -377,11 +380,15 @@ export async function getExperienceLocations(
     own_point: ownPointOf(row),
   }));
 
+  // A crowded-out place's card is read here, not in its region's batch, and
+  // the map draws it as its outline or line all the same (#2652).
+  const ground = (await groundsOf([experienceId]))[experienceId];
   return {
     experienceId,
     experienceName: expResult.rows[0].name,
     locations,
     totalLocations: locations.length,
     regionId,
+    ...(ground ? { ground } : {}),
   };
 }

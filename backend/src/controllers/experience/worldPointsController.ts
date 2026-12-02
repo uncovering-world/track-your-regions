@@ -58,7 +58,7 @@ import type { PointsDetail } from './worldPointsVocabulary.js';
 import { pool } from '../../db/index.js';
 import { catalogueKindJoinSql, kindMembershipJoinSql, placeKindsSql, placeShownSql, shownKindsByPlaceSql } from '../../db/membership.js';
 import { bboxIntersectsSql, parseBbox } from '../../db/bboxEnvelopes.js';
-import { offeredLocationSql, publishedContentSql } from '../../db/readerPredicates.js';
+import { offeredLocationSql, publishedContentSql, standsOnGroundSql } from '../../db/readerPredicates.js';
 import { overPlacePoints, pointNameSql, pointRoughSql, type PlacePointArm } from '../../db/placePoints.js';
 
 /**
@@ -115,6 +115,8 @@ interface PointRow {
   lng: number;
   lat: number;
   location_id: number;
+  /** The place, where the row is its own point and the place stands on its outline or line: drawn at its pin, once. */
+  grounded_place: number | null;
   /** Which arm of `PLACE_POINT_ARMS` read the row, on the markers: 0 the place's own points, 1 a whole's leaves' (ADR-0211). */
   arm?: number;
   experience_id?: number;
@@ -137,10 +139,13 @@ interface PointRow {
  * are joined as `wk` (`shownKindsByPlaceSql`) rather than read per row.
  */
 function selectSql(detail: PointsDetail, arm: number, placeId: string, kindsJoined: boolean): string {
+  const at = drawnAtSql(arm);
+  const groundedPlace = arm === 0 ? `CASE WHEN ${standsOnGroundSql('e')} THEN ${placeId} END` : 'NULL::int';
   const columns = [
-    `${coordinateSql('X', 'el.location', detail)} AS lng`,
-    `${coordinateSql('Y', 'el.location', detail)} AS lat`,
+    `${coordinateSql('X', at, detail)} AS lng`,
+    `${coordinateSql('Y', at, detail)} AS lat`,
     'el.id AS location_id',
+    `${groundedPlace} AS grounded_place`,
   ];
   if (detail === 'markers') {
     columns.push(
@@ -157,6 +162,16 @@ function selectSql(detail: PointsDetail, arm: number, placeId: string, kindsJoin
     );
   }
   return columns.join(',\n        ');
+}
+
+/**
+ * Where an arm's row is drawn. A place standing on its own outline or line is
+ * drawn at its pin (ADR-0218 decision 5): the Øresund Bridge on its deck, as a
+ * region's map draws it. On the place's own arm only, where `e` is the point's
+ * own place; a whole's arm draws its leaves' points.
+ */
+function drawnAtSql(arm: number): string {
+  return arm === 0 ? `CASE WHEN ${standsOnGroundSql('e')} THEN e.pin ELSE el.location END` : 'el.location';
 }
 
 /**
@@ -213,17 +228,20 @@ export async function getWorldPoints(
     params.push(kindId);
     kindJoin = kindMembershipJoinSql('e', 'm', 'k', `$${params.length}`);
   }
+  // The box is asked of where a row is drawn, so a pin on the Øresund Bridge's
+  // deck is in the box that shows the deck, whatever the coordinate it gave up.
+  let inBox: ((arm: number) => string) | null = null;
   if (box) {
-    const at = {
+    const placeholders = {
       west: params.push(box.west),
       south: params.push(box.south),
       east: params.push(box.east),
       north: params.push(box.north),
     };
-    conditions.push(bboxIntersectsSql('el.location', box, at));
+    inBox = arm => bboxIntersectsSql(drawnAtSql(arm), box, placeholders);
   }
 
-  const where = conditions.join('\n        AND ');
+  const whereOf = (arm: number) => (inBox ? [...conditions, inBox(arm)] : conditions).join('\n        AND ');
   // A serial site's markers are its parts' points, each carrying the site's
   // kinds: read once a site, not once a point (#2301), since the per-row read
   // asked a site's memberships for each of its parts.
@@ -233,7 +251,7 @@ export async function getWorldPoints(
       FROM ${from}
       ${kindJoin}
       ${kindsJoined(wholes) ? `LEFT JOIN ${shownKindsByPlaceSql(wholes!)} wk ON wk.experience_id = e.id` : ''}
-      WHERE ${where}
+      WHERE ${whereOf(wholes === undefined ? 0 : 1)}
       LIMIT ${MAX_POINTS + 1}`;
   // Each arm is capped as the read is, and the cap is what keeps the arms out
   // of parallel workers: Postgres runs no subquery with a LIMIT in a worker,
@@ -260,6 +278,23 @@ function drawnBefore(a: PointRow, b: PointRow): number {
 }
 
 /**
+ * Every further point of a place standing on its ground, keyed to its first:
+ * each is drawn at the place's one pin, so they are one point, and a whole's
+ * row of any of them joins that pin, in whatever order the arms stream.
+ */
+function pinKeys(rows: PointRow[]): Map<number, number> {
+  const first = new Map<number, number>();
+  const keys = new Map<number, number>();
+  for (const row of rows) {
+    if (typeof row.grounded_place !== 'number') continue;
+    const kept = first.get(row.grounded_place);
+    if (kept === undefined) first.set(row.grounded_place, row.location_id);
+    else keys.set(row.location_id, kept);
+  }
+  return keys;
+}
+
+/**
  * One row per point, whichever arms read it.
  *
  * A point both arms read is one pin with every kind of the place: the place's
@@ -270,7 +305,15 @@ function drawnBefore(a: PointRow, b: PointRow): number {
  * Without this the map drew two pins on one spot, 101 of them in the Europe box
  * on 2026-11-13, and the heat counted the spot twice.
  *
- * The overview drops a point's second row, whose coordinates are the first's.
+ * The overview drops a point's second row, whose coordinates are the first's,
+ * but for the pin of a place standing on its ground.
+ *
+ * A place standing on its own outline or line is one row whatever number of
+ * points it shows, since each would be drawn at its one pin (`grounded_place`):
+ * one pin, as on a region's map, which a whole's row of any of them joins
+ * (`pinKeys`), drawn at the pin whichever row came first. Read off a column rather than asked in the
+ * statement, where the test of a place's other points cost the whole world's
+ * overview a third of its time for a case no place has today.
  *
  * Here rather than in the statement, because a point is rarely read twice (203
  * of the overview's 8 985 rows on 2026-11-14): resolving them in SQL collected
@@ -283,15 +326,21 @@ function onePerPoint(rows: PointRow[], detail: PointsDetail): PointRow[] {
   const at = new Map<number, number>();
   const points: PointRow[] = [];
   const doubled = new Map<number, PointRow[]>();
+  const keys = pinKeys(rows);
   for (const row of rows) {
-    const index = at.get(row.location_id);
+    const key = keys.get(row.location_id) ?? row.location_id;
+    const index = at.get(key);
     if (index === undefined) {
-      at.set(row.location_id, points.length);
+      at.set(key, points.length);
       points.push(row);
     } else if (detail === 'markers') {
       const read = doubled.get(index);
       if (read) read.push(row);
       else doubled.set(index, [points[index], row]);
+    } else if (typeof row.grounded_place === 'number') {
+      // The overview keeps the pin's coordinates over the point a whole's row
+      // read where the place gave it up.
+      points[index] = row;
     }
   }
   for (const [index, read] of doubled) {
