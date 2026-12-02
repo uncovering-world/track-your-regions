@@ -192,6 +192,7 @@ describe('a refusal under every bar of the world tier', () => {
     place: { editions: 24, readers: 45_185, guide: false, atlas: false, heritage: false },
     bars: { editions: 34, readers: 147_700, guidedReaders: 24_927, year: '2025-11 to 2026-10' },
     median: null,
+    world: null, nearby: null, languages: [],
     item: 'Q9870001', wikipediaUrl: 'https://en.wikipedia.org/wiki/Aqua_Claudia',
   };
   const aqua = () => refusal({

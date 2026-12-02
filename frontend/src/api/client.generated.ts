@@ -10204,6 +10204,154 @@ export type AdmissionFiguresMedian = {
 } | null;
 
 /**
+ * What the test reads: Wikipedia editions, readers a year, the Wikivoyage editions that use the place, or the cafés, restaurants and bars around it (per 100 m where `along`).
+ */
+export type AdmissionFiguresWorldTestsItemSignal = typeof AdmissionFiguresWorldTestsItemSignal[keyof typeof AdmissionFiguresWorldTestsItemSignal];
+
+
+export const AdmissionFiguresWorldTestsItemSignal = {
+  editions: 'editions',
+  readers: 'readers',
+  guides: 'guides',
+  venues: 'venues',
+} as const;
+
+/**
+ * The kind's best-known place by the signal among the places readers are offered in it, and its figure: Red Square's 99 Wikipedia editions in Squares & streets. The far end of the test's strip; null where no place of the kind carries it.
+ */
+export type AdmissionFiguresWorldTestsItemBest = {
+  /** @minimum 0 */
+  value: number;
+  name: string;
+} | null;
+
+export type AdmissionFiguresWorldTestsItem = {
+  /** What the test reads: Wikipedia editions, readers a year, the Wikivoyage editions that use the place, or the cafés, restaurants and bars around it (per 100 m where `along`). */
+  signal: AdmissionFiguresWorldTestsItemSignal;
+  /** The place's figure; null where it was not read. */
+  value: number | null;
+  /** The bar a place enters by; null where the run read none. */
+  line: number | null;
+  passed: boolean;
+  /** The kind's best-known place by the signal among the places readers are offered in it, and its figure: Red Square's 99 Wikipedia editions in Squares & streets. The far end of the test's strip; null where no place of the kind carries it. */
+  best: AdmissionFiguresWorldTestsItemBest;
+};
+
+export type AdmissionFiguresWorldNamed = {
+  /**
+     * Whether a Wikivoyage guide uses the place; null where no usage was read.
+     * @nullable
+     */
+  guide: boolean | null;
+  /** How many Wikivoyage editions use it, where measured: what its list opens on. */
+  guides: number | null;
+  /**
+     * Whether Atlas Obscura lists it; null where the run did not ask, which it does only where no guide names the place and its readers come near the line a mark opens.
+     * @nullable
+     */
+  atlas: boolean | null;
+  /**
+     * The place's Atlas Obscura page, where the run read it.
+     * @nullable
+     */
+  atlasUrl: string | null;
+  /**
+     * Whether the World Heritage List inscribes it, for a kind that reads that as a mark; null otherwise.
+     * @nullable
+     */
+  heritage: boolean | null;
+  /** The readers a year a place a guide or a list names enters by; null where no year was read. */
+  readersLine: number | null;
+  /** Whether a mark and the readers it opens let it in. */
+  passed: boolean;
+};
+
+/**
+ * The world tier's tests against the bars of the run that judged it (#2179); null where that run read no pool.
+ */
+export type AdmissionFiguresWorld = {
+  /** Wikipedia editions and readers a year, each against its bar. */
+  tests: AdmissionFiguresWorldTestsItem[];
+  named: AdmissionFiguresWorldNamed;
+} | null;
+
+/**
+ * notNeeded: the world tier let it in; read: the run kept what the surroundings tier read of it; unread: it kept nothing.
+ */
+export type AdmissionFiguresNearbyRead = typeof AdmissionFiguresNearbyRead[keyof typeof AdmissionFiguresNearbyRead];
+
+
+export const AdmissionFiguresNearbyRead = {
+  notNeeded: 'notNeeded',
+  read: 'read',
+  unread: 'unread',
+} as const;
+
+/**
+ * What the test reads: Wikipedia editions, readers a year, the Wikivoyage editions that use the place, or the cafés, restaurants and bars around it (per 100 m where `along`).
+ */
+export type AdmissionFiguresNearbyTestsItemSignal = typeof AdmissionFiguresNearbyTestsItemSignal[keyof typeof AdmissionFiguresNearbyTestsItemSignal];
+
+
+export const AdmissionFiguresNearbyTestsItemSignal = {
+  editions: 'editions',
+  readers: 'readers',
+  guides: 'guides',
+  venues: 'venues',
+} as const;
+
+/**
+ * The kind's best-known place by the signal among the places readers are offered in it, and its figure: Red Square's 99 Wikipedia editions in Squares & streets. The far end of the test's strip; null where no place of the kind carries it.
+ */
+export type AdmissionFiguresNearbyTestsItemBest = {
+  /** @minimum 0 */
+  value: number;
+  name: string;
+} | null;
+
+export type AdmissionFiguresNearbyTestsItem = {
+  /** What the test reads: Wikipedia editions, readers a year, the Wikivoyage editions that use the place, or the cafés, restaurants and bars around it (per 100 m where `along`). */
+  signal: AdmissionFiguresNearbyTestsItemSignal;
+  /** The place's figure; null where it was not read. */
+  value: number | null;
+  /** The median of the best places within the radius; null where none carries the signal. */
+  median: number | null;
+  /** The share of the median a place must reach; null where the test was not read there. */
+  line: number | null;
+  passed: boolean;
+  /** A floor every place must reach before its surroundings are read, rather than a test against them. */
+  floor: boolean;
+  /** The kind's best-known place by the signal among the places readers are offered in it, and its figure: Red Square's 99 Wikipedia editions in Squares & streets. The far end of the test's strip; null where no place of the kind carries it. */
+  best: AdmissionFiguresNearbyTestsItemBest;
+};
+
+/**
+ * The surroundings tier, for a kind that has one; null otherwise.
+ */
+export type AdmissionFiguresNearby = {
+  /** notNeeded: the world tier let it in; read: the run kept what the surroundings tier read of it; unread: it kept nothing. */
+  read: AdmissionFiguresNearbyRead;
+  radiusKm: number | null;
+  /** How many of the best places around set each median. */
+  best: number | null;
+  /** The places of its own density within the radius. */
+  neighbours: number | null;
+  /** The fewest places around a test reads, where there were fewer; null otherwise. */
+  tooFew: number | null;
+  /** Whether the venues were counted along the street's line, per 100 m, rather than around its point. */
+  along: boolean;
+  tests: AdmissionFiguresNearbyTestsItem[];
+} | null;
+
+export type AdmissionFiguresLanguagesItem = {
+  /** The edition's host before .wikipedia.org: de, zh-min-nan. */
+  host: string;
+  title: string;
+  /** The article on its edition's own host. */
+  url: string;
+};
+
+/**
  * The figures a kind's rule weighed a membership by, against its bars and the kind's median (#2650).
  */
 export interface AdmissionFigures {
@@ -10213,6 +10361,12 @@ export interface AdmissionFigures {
   bars: AdmissionFiguresBars;
   /** The kind's median over the places readers are offered in it; null where none is measured. */
   median: AdmissionFiguresMedian;
+  /** The world tier's tests against the bars of the run that judged it (#2179); null where that run read no pool. */
+  world: AdmissionFiguresWorld;
+  /** The surroundings tier, for a kind that has one; null otherwise. */
+  nearby: AdmissionFiguresNearby;
+  /** The Wikipedia editions with an article on the place, by host; empty where the copy holds none of its item. */
+  languages: AdmissionFiguresLanguagesItem[];
   /**
      * The Wikidata item the source knows the place by, where its ids are items.
      * @nullable

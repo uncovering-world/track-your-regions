@@ -9324,7 +9324,18 @@ measured, its readers and guide's mark only where a reading is dated; the world 
 last saw the membership (`last_seen_sync_log_id`, `experience_sync_bars`), none where that run read
 no pool; and, on an arrival, the kind's median over its offered memberships, computed on each read
 (`percentile_cont`; its cost at the largest kind's size, about 8,700 places of worship, is
-recorded on #2680, and `admissionFigures.db.test.ts` times it over a filled kind). A figure not read, or a bar no run read, is a dash. Each row names its
+recorded on #2680, and `admissionFigures.db.test.ts` times it over a filled kind). The same read
+serves the kind's rule as tests (#2179): `world`, the editions and readers against the run's bars,
+each with the kind's best-known place by that signal among its offered memberships, read on each
+request as the median is (Red Square's 99 editions in Squares & streets), and the marks a guide or a
+list gives with the readers bar they open, where Atlas Obscura is no answer unless the run asked it
+(`atlasAsked`: it asks only where no guide names the place and its readers come near that bar) and
+links its page where the run read the place ID (`atlasId`); `nearby`, the surroundings tier's tests
+as the run kept them on the reason (the tier's own codes, or `nearby` beside a world refusal),
+`notNeeded` where the world tier let the place in and `unread` where the run kept nothing, the
+venues' best counted the same way as the place's (around its point, or per 100 m along its line,
+`place_venues`); and `languages`, the place's Wikipedia editions from `wikipedia_editions`, each
+with its article's address. A figure not read, or a bar no run read, is a dash. Each row names its
 source, linked: *Wikipedia* at the item's sitelinks, *Page views* at the article's readers in every
 language, and on a refusal under the bars or an arrival a mark let in the readers bar a guide
 opens, *Wikivoyage*, *Atlas Obscura* and *World Heritage List* at the item's statements. A read
