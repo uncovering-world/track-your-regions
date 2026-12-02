@@ -113,7 +113,7 @@ describe('the street-art places read from the subset (#2035)', () => {
   it('reads an Atlas Obscura entry and an end, never a deprecated or no-value one', async () => {
     const marks = await subsetStreetArtMarks([LENNON_WALL, HOSIER_LANE, FIVE_POINTZ, NO_END, 'Q999999']);
     expect(Object.fromEntries(marks)).toEqual({
-      [LENNON_WALL]: { atlasObscura: true, ended: false },
+      [LENNON_WALL]: { atlasObscura: true, ended: false, atlasObscuraId: 'lennon-wall' },
       [HOSIER_LANE]: { atlasObscura: false, ended: false },
       [FIVE_POINTZ]: { atlasObscura: false, ended: true },
       [NO_END]: { atlasObscura: false, ended: false },

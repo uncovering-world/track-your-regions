@@ -99,7 +99,7 @@ export async function openWorldTier(
   const fresh = read ?? await readWorld(qids, logPrefix);
   const base = history ? { ...fresh, memory: history.memory } : fresh;
   const bars = given ?? barsToAdmitBy(poolRead ? worldBars(pool, base.readers) : null, base);
-  const read_: WorldRead = read ? base as WorldRead : { ...base, atlas: await readAtlas(sparql, qids, base, bars) };
+  const read_: WorldRead = read ? base as WorldRead : { ...base, ...await readAtlas(sparql, qids, base, bars) };
   const signals: WorldRead = listed ? { ...read_, listed } : read_;
   console.log(barsLine(logPrefix, bars, base));
   if (bars) await history?.keep(bars);

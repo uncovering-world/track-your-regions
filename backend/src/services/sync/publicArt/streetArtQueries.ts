@@ -19,6 +19,8 @@ const BATCH = 200;
 export interface StreetArtMarks {
   /** Whether Atlas Obscura has an entry for it (`P7772`). */
   atlasObscura: boolean;
+  /** The entry's place ID, the last part of its page's address (`trevi-fountain`), where it has one. */
+  atlasObscuraId?: string;
   /** Whether Wikidata says it was demolished or dissolved (`P576`). */
   ended: boolean;
 }
@@ -66,7 +68,10 @@ async function liveStreetArtMarks(sparql: SparqlFn, qids: string[]): Promise<Map
     const qid = extractQid(row.e?.value ?? '');
     if (!isQid(qid)) continue;
     const marks = out.get(qid) ?? { atlasObscura: false, ended: false };
-    if (row.ao) marks.atlasObscura = true;
+    if (row.ao) {
+      marks.atlasObscura = true;
+      marks.atlasObscuraId ??= row.ao.value;
+    }
     if (row.end) marks.ended = true;
     out.set(qid, marks);
   }
