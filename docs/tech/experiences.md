@@ -1417,10 +1417,10 @@ Treasures are independently trackable things inside venue experiences. Currently
 
 - `treasures`: globally unique treasures (artworks, artifacts), keyed by `external_id`, in the works
   domain file `db/init/06-works.sql` with the four tables below (#2651, ADR-0227). The works runs
-  store a work's English article (`wikipedia_url`) and when they read it (`wikipedia_read_at`,
-  #1608); the card links the stored article, none where the work has none, and Wikidata's redirect
-  where no run has read it yet (`docs/tech/experience-map-ui.md` § A work names its Wikipedia
-  article). **When it was made** is a date as precisely as its best-rank inception (`P571`) states
+  store the Wikipedia article a work links (`wikipedia_url`, #1608, #2717): English where it has
+  one, else in its museum's language or the one read most, its edition the address's host; every
+  screen links the stored article and none where there is none (`docs/tech/experience-map-ui.md`
+  § A work names its Wikipedia article). **When it was made** is a date as precisely as its best-rank inception (`P571`) states
   it, the shape of a period's end (`made_year` to `made_circa`, `@tyr/shared/lifetime`): the Mona
   Lisa "about 1503", a bronze stated to its century "16th century", the Borghese Gladiator "about
   100 BC". An inception coarser than a year is read from the earliest date it is bounded by,
@@ -2674,7 +2674,7 @@ unclaimed change as `held`. The claim wins where both are true. Visibility is th
 state — `treasures.curation_state`, never the link's, since a work verified through another venue is
 on show there. Outside the hold, on purpose: a coordinate rewritten within ten metres (the same point,
 more precisely — ADR-0027, and nothing a reader can see), a work's `sitelinks_count`, `is_iconic`,
-`treasure_type` and English article (`wikipedia_url`, `wikipedia_read_at`, #1608), the identity and provenance columns, and the `returned` arm, whose row is hidden
+`treasure_type` and article (`wikipedia_url`, #1608), the identity and provenance columns, and the `returned` arm, whose row is hidden
 until it returns. A held name fails the writer's fast path on every run until answered, the cost
 ADR-0029 decision 5 already accepts for a claimed point.
 
@@ -3773,26 +3773,40 @@ and the OpenStreetMap entrance's count (`fetchSitelinksByIds`, `archaeology/quer
 below the world tier's line (22 to enter, 18 to stay)". A test world answers the recount with its
 own counts (`wikipediaEditionsFixture.ts`).
 
-**A written work's English article is read once the admitted venues are settled** (#1608):
-`withEnglishArticles` (`museum/worksCollector.ts`) asks `fetchEnglishArticles` (`wikidataQueries.ts`)
-for the contents of every admitted venue — the works a card will show, the objects the venue-side
-read brought (#890) included, and nothing else in the pool — reading the subset's
-`wikidata_sitelinks` row for `enwiki`, or `schema:about` on English Wikipedia live, and sets each
-content's `wikipediaUrl`, `null` where there is none. The three works pipelines call it on the
-items they write (`museum/pipeline.ts`, `worship/pipeline.ts`, `archaeology/pipeline.ts`). The
-writer stores it as it stores `sitelinks_count`, a measurement outside any claim or hold
-(`treasures.wikipedia_url`), and stamps `wikipedia_read_at`; a run that did not ask keeps what
-the row holds. A test world answers that question with no article (`isEnglishArticlesQuery`).
+**A written work's article is chosen once the admitted venues are settled** (#1608, #2717):
+`withArticles` (`museum/workArticles.ts`) asks `fetchWikipediaArticles` (`wikidataQueries.ts`)
+for every Wikipedia article of the contents of every admitted place — the works a card will
+show, the objects the venue-side read brought (#890) included, and nothing else in the pool —
+reading the subset's `wikidata_sitelinks` (`subsetWikipediaArticles`), or `schema:about` live, and
+sets each content's `wikipediaUrl` to the one it keeps (`chosenEdition`): the English article;
+else the article in a language of the country of the place that holds it, country by country and
+language by language (`fetchCountryLanguages`, `places/ownLanguage.ts`, the rule a place's
+own-language lead reads, ADR-0208); else the article read most over the readership year
+(`editionViews`, `workReadership.ts`), and among articles read alike the one in the edition
+with the most readers that year, then by site; with no year built, the site decides. Only a work with articles and
+no English one asks its place's language and its readers. Bruegel's *Head of an Old Peasant Woman*
+in the Alte Pinakothek (Q3985190) has eight editions and no English one; read most in Italian
+(1,828 views a year against 624 in German), it links the German article, the museum's language.
+A work with no article gets `null`. A work two places hold is read in the language of the first.
+The address is built as the live service names it (`articleUrl`, `subset/values.ts`), so its host
+is its edition and the language a screen labels it with; nothing else is stored. The four works
+pipelines call it on the items they write (`museum/pipeline.ts`, `worship/pipeline.ts`,
+`archaeology/pipeline.ts`, and `publicArt/streetArtWorks.ts` on the works of a street-art place).
+The writer stores it as it stores `sitelinks_count`, a measurement outside any claim or hold
+(`treasures.wikipedia_url`); a run that did not ask keeps what the row holds. A test world answers
+the articles read with the articles it knows (`isWikipediaArticlesQuery`).
 
-**Every edition of those articles is kept for readers** (#2209). A place's and a work's link is one
-English article, while the item behind it is written about in about 27 Wikipedia editions. Those
+**Every edition of those articles is kept for readers** (#2209). A place's link is one English
+article and a work's the one its run chose (#2717), while the item behind it is written about in
+about 27 Wikipedia editions. Those
 are in the subset's `wikidata_sitelinks`, which no reader route reads (ADR-0124), so the end of every
 real run copies them into the serving table `wikipedia_editions` (`item`, `wiki`, `title`, keyed on
 the item and the edition, indexed by edition and title): `refreshWikipediaEditions`
 (`services/sync/wikipediaEditions.ts`, called by `orchestrateSync` after the visit questions)
-gathers every English article a place, a part or a work links
-(`metadata.wikipediaUrl` on `experiences`, `treasures.wikipedia_url`), decodes each title (`articleOf`), finds the item whose `enwiki`
-sitelink it is, and writes every Wikipedia sitelink of that item (`NOT_WIKIPEDIA` left out, as the
+gathers every article a place, a part or a work links
+(`metadata.wikipediaUrl` on `experiences`, English, and `treasures.wikipedia_url`, in any edition),
+decodes each title and its edition (`articleOf`, `wikiOfHost`), finds the item whose sitelink of
+that edition it is, and writes every Wikipedia sitelink of that item (`NOT_WIKIPEDIA` left out, as the
 editions count leaves it out), replacing the table whole in one transaction. The item is found by
 the article the catalogue shows, never by the id a source knows the place by, so the languages a
 reader switches among are always those of the article a curator or a rule chose (#1963, #1964,
@@ -3802,10 +3816,10 @@ items, 163,843 editions, 5,124 of them Russian; the read takes about 4 s.
 
 **A reader's link opens the first of their languages the item is written in.**
 `GET /api/experiences/wikipedia-editions?articles=…&languages=ru,de` (`wikipediaEditionsController.ts`)
-answers, for each English article, the same item's article in the first of the languages ahead of
-English that the item has (`wikiOfLanguage`: `nb` is the `no` edition and `be-tarask` is
+answers, for each article, English or in another edition, the same item's article in the first
+of the languages ahead of English that the item has (`wikiOfLanguage`: `nb` is the `no` edition and `be-tarask` is
 `be_x_old`; `editionUrl` builds the address), and leaves out an article with none, so its English
-link stands. A reader's languages are their own list (`users.reading_languages`, set on the
+link stands as it is. A reader's languages are their own list (`users.reading_languages`, set on the
 account page and kept in the browser when signed out) or the browser's languages ahead of English, read
 by their first part (`ru-RU` → `ru`, so `['en-US', 'ru']` reads English alone) and at most ten, always
 ending in English (`utils/readingLanguages.ts`,
@@ -3814,10 +3828,15 @@ ending in English (`utils/readingLanguages.ts`,
 request per list of languages, at most a hundred articles each and each closed before its query
 string passes 7,000 encoded characters (`QUERY_BUDGET` in `api/wikipediaEditions.ts`, #2526: a hundred
 Cyrillic titles would pass the request line a server reads and be answered 431), and
-names the edition it opens: *Wikipedia (ru)*. The place card (`PlaceLinks`), a part's row
+names the language it opens in, in that language's own name (`wikipediaWords`,
+`ownLanguageName`): *Wikipedia (Русский)*, and *Wikipedia (Deutsch)* for a work's stored German
+article where no edition of the reader's is found. The place card (`PlaceLinks`), a part's row
 (`PointArticleLink`), a work's row (`ArtworksList`) and a part's card (`PointCard`) read it; a
-work no run has asked about keeps Wikidata's redirect. A curator's card keeps the English article
-and offers the reader's edition beside it (`ReaderEditionBeside`, in `CardHead`).
+work with no stored article shows no link. A curator's card keeps the stored article and offers
+the reader's edition beside it (`ReaderEditionBeside`, in `CardHead`); a curator's work surfaces
+(the arrival table, the turned-down works, the works a refusal counted, the work dialog and a held
+part's heading) link the stored article through `safeHref`, named for its language
+(`wikipediaWords`).
 
 ### Art Museums (`museumSyncService.ts`, `museum/*.ts`)
 
@@ -8877,17 +8896,17 @@ else: all five experience syncs store the English sitelink, so a museum with a Q
 stored article is one whose object has *no* English article (Wikidata, 2026-09-05: 0 of the
 7 such museums on the development catalogue; 5 have an article in another language), and a
 link resolved from the QID there would dead-end on every row it applied to. A **work** is
-the opposite case — 50 of 50 sampled works have an English article, and the article the works
-runs store (`treasures.wikipedia_url`, #1608) is the reader's card's — so every surface that shows a work to a curator (`WorkCard`, the
-contents card's rows, for which `pending_works[].externalId` is now selected) links its
-name to the item and offers *Wikipedia* beside it as
-`Special:GoToLinkedPage/enwiki/<QID>`, which Wikidata resolves at the click: a 302 to the
-article when the sitelink exists, and Wikidata's own "no page found for that combination"
-form — a page that says so, not a 404 — when it does not. Both are built only from an id
-that *is* a QID, which every work's is (`treasures.external_id` is the Wikidata item the
+held the same way (#2717): every surface that shows a work to a curator (`WorkCard`, the
+contents card's rows, for which `pending_works[].externalId` and `wikipediaUrl` are
+selected) links its name to the item, and offers beside it the article its run stored
+(`treasures.wikipedia_url`, § A written work's article), in its own edition and named for
+its language, *Wikipedia (Deutsch)*; a work with none shows no article link. Wikidata's
+`Special:GoToLinkedPage/enwiki/<QID>` redirect, which lands on its own "no page found" form
+for a work with no English article, is no work's link. The item link is built only from an
+id that *is* a QID, which every work's is (`treasures.external_id` is the Wikidata item the
 works writer upserts by); a row whose id were not one would read as plain text, and so
-would a row an older server sends without the field. English until the product has a
-language rule; `utils/wikidataLinks.ts` is the one place either address is built, and the
+would a row an older server sends without the field. `utils/wikidataLinks.ts` is the one
+place an item address is built, and the
 admin import tree's AI enrichment builds its item link through it too — the QID there is
 the model's own answer, held by the schema to a string and nothing more.
 
@@ -11122,10 +11141,8 @@ the point down with it (`pointMovedToProposed`, `declineHeldController.ts`), as 
 Either no keeps the stored pin where readers see it (ADR-0083). A part's name in the
 `changes` table is likewise the button that opens it, and beside it the heading offers the way
 out to the source (`partSource`, `factRows.ts`, #1777): a work's stored article
-(`treasures.wikipedia_url`, carried on the held part as `wikipediaUrl` and passed through
-`safeHref`) as *Wikipedia*; where none is stored and no works run has read the work yet
-(`wikipediaRead`, off `wikipedia_read_at`), Wikidata's redirect to the article, resolved at the
-click as the other curator surfaces do; where a run read it and found no English article, its
+(`treasures.wikipedia_url`, carried on the held part as `wikipediaUrl`, through `safeHref`)
+as *Wikipedia*, or *Wikipedia (Deutsch)* for one in German (#2717); where none is stored, its
 Wikidata item as *Wikidata*. A place of a serial object offers its item where its reference is one,
 and a World Heritage component's own id offers nothing.
 `ArrivedTable` is mounted **keyed on the object**, which is what stops a dialog opened on one card

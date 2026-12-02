@@ -806,7 +806,10 @@ A door reads readership by item: `readership_months` for the item's sitelinks,
 summed over the current year's twelve months `readership_month_files` lists, in the editions
 ADR-0055 counts — those whose twelve `editions` totals add up to more than 15
 million views — which the door picks from those totals; summing every edition
-would count the small ones the ADR leaves out.
+would count the small ones the ADR leaves out. A works run also reads the
+year's views of a work's article per counted edition (`editionViews`), to link
+the one read most where the work has no English article and none in its
+museum's language (#2717).
 
 **A redirect's views count under the article it points to** (ADR-0055
 decision 2, #1650). A month's staged title that is a redirect in

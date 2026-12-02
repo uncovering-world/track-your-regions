@@ -1000,8 +1000,8 @@ backend's port included:
   Five of them joined the lane with #2513: `/health`, the search, the kinds, a place's picture and
   its finds. The other two joined once their documents said what they accept (#2515): the points
   read's `bbox` carries the pattern of four numbers, and the Wikipedia editions read's `languages`
-  the pattern of a list of language codes and its `articles` that of a plain English article
-  address of at most 120 characters, so a hundred fit in the 16 kB request line Node reads (a
+  the pattern of a list of language codes and its `articles` that of a plain article address of
+  an edition with a two- or three-letter code (#2717) of at most 120 characters, so a hundred fit in the 16 kB request line Node reads (a
   longer request answered 431 with no body). Every value the document admits is one the route reads, so the
   lane's positive cases are answered; its coverage phase also sends values the document refuses, and
   expects them refused. A query
