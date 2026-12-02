@@ -1216,7 +1216,8 @@ command line.
    (`swapIn`, `layerTables.ts`). The row records the weekly planet the
    current one started from, the objects kept, how many objects the catalogue
    named, the drawn rule its full geometries were kept by (`drawn`, null for
-   a layer cut before ADR-0136), and the instant the planet was current to
+   a layer cut before ADR-0136), the digest of what the code cut and loaded
+   it by (`rules`, § The admin panel), and the instant the planet was current to
    (the newest diff's end),
    which every answer read from the layer carries. Its `dump_date` is that
    instant's day, so a newer weekly planet is not offered as newer than a
@@ -1455,6 +1456,24 @@ is `whatTheKeptNeeds` (`keepers.ts`). It reads two things:
   raised by hand with any change to what the derived tables hold. A re-derive
   records the build's scope and writing with the code's derivations. A row
   from before the rules were recorded is read as current.
+  The OpenStreetMap layer records a digest instead (`osm_layer_builds.rules`,
+  migration 287, `layerRules.ts`): a SHA-256 of the flex style `layer.lua`
+  as it is on disk, the selection and drawn files the build hands it
+  (`selectionFile`, `drawnFile`), the street lines' reach and highway types
+  (`STREET_REACH_M`, `STREET_HIGHWAYS`), and the cut's own choices: the cell
+  of the street lines' polygon, the strategy and filter their ways are cut
+  with, and what `osmium getid` cuts beside a named object (`STREET_CELL`,
+  `STREET_WAYS_CUT`, `PINNED_CUT`). Nothing is raised by hand: a
+  change to any of them is a changed digest, and the card asks for *Update*,
+  which brings the current planet forward and cuts the layer again with the
+  new code. The lists a build reads from the catalogue (the items it draws
+  whole, the objects the catalogue names, the street items) are not in it,
+  since they follow the catalogue and the next build reads them as they are.
+  The digest is taken beside the load, from the code the dump worker runs,
+  so a worker that has not restarted since a pull records the code it cut
+  by, and the card asks again. A layer cut before the digest was recorded
+  (`rules` null) is read as current, as the subset's is: nothing says
+  otherwise, and the next build records it.
 - The newest dump the host lists (`newestOnHost.ts`). The dump worker asks
   the host, at most once a day per dump, beside the build it may be running
   (`newestLoop`, every ten minutes it looks for a dump whose answer is a day
