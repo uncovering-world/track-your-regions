@@ -4,7 +4,8 @@ import { upsertVenueTreasures } from './treasureWriter.js';
 import type { ProcessedContent } from '../types.js';
 
 /**
- * A museum's first works pass the gate (#2720, ADR-0230), executed against
+ * A source's first works at a museum pass the gate (#2720, ADR-0230; #2733,
+ * ADR-0231), executed against
  * PostgreSQL through the run's own upsert: whether a work and its link arrive
  * held is decided in SQL, from an answer read once before the first work.
  *
@@ -30,7 +31,12 @@ const FIRST_FIVE = [
 ];
 const SIXTH = painting('lacemaker', 'The Lacemaker');
 const REFUSED = painting('copy', 'A copy filed at the wrong museum');
-const ALL = [...FIRST_FIVE, SIXTH, REFUSED];
+/** What Archaeology places at the Louvre, minutes before Art Museums runs in the grouped order (#2733). */
+const ANTIQUITIES = [
+  { ...painting('samothrace', 'Winged Victory of Samothrace'), treasureType: 'sculpture' },
+  { ...painting('milo', 'Venus de Milo'), treasureType: 'sculpture' },
+];
+const ALL = [...FIRST_FIVE, SIXTH, REFUSED, ...ANTIQUITIES];
 
 type Source = { id: number; kind_id: number };
 let artMuseums: Source;
@@ -64,15 +70,15 @@ async function louvre(state: 'verified' | 'pending', also: Source[] = []): Promi
   }
 }
 
-/** One Art Museums run writing `works` at the Louvre. */
-async function run(works: ProcessedContent[]): Promise<void> {
+/** One run of `source` (Art Museums unless named) writing `works` at the Louvre. */
+async function run(works: ProcessedContent[], source: Source = artMuseums): Promise<void> {
   const log = (await pool.query<{ id: number }>(
     `INSERT INTO experience_sync_logs (source_id, status, started_at, mode) VALUES ($1, 'running', NOW(), 'live') RETURNING id`,
-    [artMuseums.id],
+    [source.id],
   )).rows[0].id;
   logs.push(log);
   await upsertVenueTreasures(LOUVRE, works, { fetched: new Map(), stored: new Map() },
-    { syncLogId: log, withdrawalSkippedReason: 'a fixture run', sourceId: artMuseums.id }, []);
+    { syncLogId: log, withdrawalSkippedReason: 'a fixture run', sourceId: source.id }, []);
 }
 
 /** Each work at the Louvre: its link's state and its own, and whether a curator turned it down here. */
@@ -90,8 +96,10 @@ beforeEach(async () => {
     "SELECT id, kind_id FROM experience_sources WHERE name = 'Art Museums' AND requires_curation",
   )).rows[0];
   expect(artMuseums, 'the fixture needs Art Museums gated').toBeDefined();
-  archaeology = (await pool.query<Source>("SELECT id, kind_id FROM experience_sources WHERE name = 'Archaeology'")).rows[0];
-  expect(archaeology, 'the fixture needs Archaeology').toBeDefined();
+  archaeology = (await pool.query<Source>(
+    "SELECT id, kind_id FROM experience_sources WHERE name = 'Archaeology' AND requires_curation",
+  )).rows[0];
+  expect(archaeology, 'the fixture needs Archaeology gated').toBeDefined();
   await clear();
 });
 
@@ -100,7 +108,7 @@ afterAll(async () => {
   await pool.end();
 });
 
-describe("a museum's first works (#2720, ADR-0230)", () => {
+describe("a source's first works at a museum (#2720, ADR-0230; #2733, ADR-0231)", () => {
   it('pass the gate on a verified museum showing none: five works, none held', async () => {
     await louvre('verified');
 
@@ -155,5 +163,29 @@ describe("a museum's first works (#2720, ADR-0230)", () => {
     await run(FIRST_FIVE);
 
     expect(await links()).toEqual(Object.fromEntries(FIRST_FIVE.map(work => [work.name, held])));
+  });
+
+  it("pass for each source in turn, where the other source's works are already shown", async () => {
+    // The grouped order of 2026-12-02: Archaeology fills the Louvre's
+    // antiquities, then Art Museums fills its paintings. Each is that
+    // source's first fill, whatever the other put on the wall before it.
+    await louvre('verified', [archaeology]);
+
+    await run(ANTIQUITIES, archaeology);
+    await run(FIRST_FIVE);
+
+    expect(await links()).toEqual(Object.fromEntries([...ANTIQUITIES, ...FIRST_FIVE].map(work => [work.name, shown])));
+  });
+
+  it("hold one painting a later run of the same source adds, beside the other source's works", async () => {
+    await louvre('verified', [archaeology]);
+    await run(ANTIQUITIES, archaeology);
+    await run(FIRST_FIVE);
+
+    await run([...FIRST_FIVE, SIXTH]);
+
+    const after = await links();
+    expect(after[SIXTH.name]).toEqual(held);
+    expect([...ANTIQUITIES, ...FIRST_FIVE].map(work => after[work.name])).toEqual([...ANTIQUITIES, ...FIRST_FIVE].map(() => shown));
   });
 });

@@ -199,7 +199,7 @@ describe('a work arrives marked as unread', () => {
     expect(params).toContain(4);
   });
 
-  it("passes a museum's first works, read once before the first work and bound to every work and link (ADR-0230)", async () => {
+  it("passes a source's first works at a museum, read once before the first work and bound to every work and link (ADR-0230, ADR-0231)", async () => {
     // The verified Louvre, showing no work today, takes two paintings: the
     // second must not find the first one's link and wait.
     scriptStored([], true);
@@ -215,6 +215,10 @@ describe('a work arrives marked as unread', () => {
     expect(sql[1]).toMatch(/AS first/);
     // Asked of the run's own source's membership, not of any kind's (ADR-0230 decision 1).
     expect(sql[1].replace(/\s+/g, ' ')).toContain('m.experience_id = e.id AND m.source_id = $2');
+    // And counted against the works that source places there, not every work on show (ADR-0231).
+    expect(sql[1].replace(/\s+/g, ' ')).toContain(
+      'FROM experience_treasure_placements p JOIN source_records pm ON pm.id = p.membership_id WHERE p.link_id = et.id AND pm.source_id = $2',
+    );
     expect(mockedQuery.mock.calls[1][1]).toEqual([EXPERIENCE_ID, RUN.sourceId]);
     // The two works' upserts and their links, each answering the hold with the museum's answer.
     const writes = mockedQuery.mock.calls.slice(2, 6) as [string, unknown[]][];

@@ -63,26 +63,29 @@ const HELD_WORK = `((SELECT requires_curation FROM experience_sources WHERE id =
 
 /**
  * Whether a work or its link arrives held for a curator: the gate over a
- * place's contents (`contentArrivesHeldSql`), except on a museum's first works
- * (ADR-0230). `first` is the SQL boolean of `firstWorksHere`, bound once for
- * the museum.
+ * place's contents (`contentArrivesHeldSql`), except on a source's first works
+ * at a museum (ADR-0230, ADR-0231). `first` is the SQL boolean of
+ * `firstWorksHere`, bound once for the museum.
  */
 const workArrivesHeldSql = (experience: string, source: string, run: string, first: string): string =>
   `(${contentArrivesHeldSql(experience, source, run)} AND NOT ${first})`;
 
 /**
- * Whether the run's works here are the museum's first (ADR-0230): the run's
- * own source offers the place, its membership admitted and published, and no
- * work is on the place's list today. The verified Louvre, holding no work a
- * reader is shown, takes its paintings without a question, since a curator
- * has nothing to compare them with. Another kind's offer does not count, as
- * the gate is per source (ADR-0084, ADR-0228): a cathedral verified as a place
- * of worship, whose Art Museums arrival is unread, keeps that source's works
- * waiting on the arrival, and a curator's no to it keeps them out. A work
- * arriving where a reader already sees works is held as before, and a link a
- * curator refused here is already there and stays as it is. Read once, before
- * the first work is written, so the museum's second work does not find the
- * first one's link and wait.
+ * Whether the run's works here are the source's first at the museum (ADR-0230,
+ * ADR-0231): the run's own source offers the place, its membership admitted
+ * and published, and no work this source places there is on show today. The
+ * verified Louvre, showing none of Art Museums' paintings, takes them without a
+ * question, since a curator has nothing of that source's to compare them with.
+ * Both halves are per source (ADR-0084, ADR-0228). Another kind's offer does
+ * not count: a cathedral verified as a place of worship, whose Art Museums
+ * arrival is unread, keeps that source's works waiting on the arrival, and a
+ * curator's no to it keeps them out. Another source's works on show do not
+ * count either: the Louvre's antiquities, which Archaeology placed minutes
+ * before, do not make Art Museums' first paintings a second batch. A work
+ * arriving where this source's works are already shown is held as before, and
+ * a link a curator refused here is already there and stays as it is. Read
+ * once, before the first work is written, so the museum's second work does not
+ * find the first one's link and wait.
  */
 async function firstWorksHere(experienceId: number, sourceId: number): Promise<boolean> {
   const { rows } = await pool.query<{ first: boolean }>(
@@ -91,7 +94,10 @@ async function firstWorksHere(experienceId: number, sourceId: number): Promise<b
                        AND ${membershipAdmittedSql('m')} AND ${membershipVisibleSql('m')} AND ${kindRecordSql('m')})
             AND NOT EXISTS (
               SELECT 1 FROM experience_treasures et JOIN treasures t ON t.id = et.treasure_id
-               WHERE et.experience_id = e.id AND ${linkedForReaderSql('e', 'et')} AND ${publishedContentSql('t')}) AS first
+               WHERE et.experience_id = e.id AND ${linkedForReaderSql('e', 'et')} AND ${publishedContentSql('t')}
+                 AND EXISTS (SELECT 1 FROM experience_treasure_placements p
+                               JOIN ${MEMBERSHIPS} pm ON pm.id = p.membership_id
+                              WHERE p.link_id = et.id AND pm.source_id = $2)) AS first
        FROM experiences e WHERE e.id = $1`,
     [experienceId, sourceId],
   );
@@ -414,7 +420,7 @@ export async function upsertVenueTreasures(
   // the guard above refused is the *reason* to report rather than a case to skip.
   const refs = artworks.map(a => a.externalId);
   const before = new Map<string, StoredWork>();
-  // Whether these are the museum's first works, decided once for all of them (ADR-0230).
+  // Whether these are the source's first works at the museum, decided once for all of them (ADR-0230, ADR-0231).
   let firstWorks = false;
   if (refs.length > 0) {
     // The credit comes with the picture, for the entry `creditChange` builds: a
