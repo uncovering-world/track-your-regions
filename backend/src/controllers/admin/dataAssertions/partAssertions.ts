@@ -10,7 +10,8 @@ import {
   MEMBERSHIPS, membershipAdmittedSql, partRecordSql, partRecordUnreadSql, partRecordWithdrawnSql, placeOfferedSql,
 } from '../../../db/membership.js';
 import {
-  hideLostSql, offeredLocationSql, partRecordShownSql, pointNotLostSql, publishedContentSql, shownByPartsSql,
+  hideLostSql, offeredLocationSql, partRecordShownSql, placeOrPartOfferedSql, pointNotLostSql, publishedContentSql,
+  shownByPartsSql,
 } from '../../../db/readerPredicates.js';
 import { MOST_LEVELS } from '../../experience/partRecordController.js';
 import { withdrawnPointOpenSql } from '../../experience/reviewQueuePredicates.js';
@@ -222,7 +223,9 @@ const partsInALoopOrTooDeep: CatalogueAssertion = {
  * listed. A place left with no point to take back stands on its own line or
  * outline (`unlocated_shape()`), as the trigger settles it; one that holds
  * neither is `none` and is listed as well, and a curator gives it a point or a
- * part.
+ * part. Only a place some kind offers, or a part of one, is read: a place every
+ * kind refused (Clinton Square, MG Road) is on no map, no run writes it again,
+ * and it reshapes on its next write, as on admission.
  */
 const wholeShapeDrift: CatalogueAssertion = {
   id: 'whole-shape-drift',
@@ -246,6 +249,7 @@ const wholeShapeDrift: CatalogueAssertion = {
                     AND EXISTS (SELECT 1 FROM experience_parts p WHERE p.whole_id = e.id)
                     AND default_shape(e.id, e.path, 'point', false) = 'none' AS spread) expected
          WHERE e.merged_into_id IS NULL
+           AND ${placeOrPartOfferedSql('e')}
            AND (e.shape IS DISTINCT FROM expected.by_default OR expected.spread)
          ORDER BY e.id`,
   describe: (row: AssertionRow) =>

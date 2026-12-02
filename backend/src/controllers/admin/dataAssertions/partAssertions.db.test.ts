@@ -249,6 +249,11 @@ describe("a record's shape by its parts, and a serial site's own point (ADR-0218
     await pool.query('DELETE FROM source_records WHERE whole_id = $1 AND experience_id <> $1', [SITE]);
 
     expect(await rowsOfSite('whole-shape-drift')).toMatchObject([{ shape: 'none', expected: 'point' }]);
+
+    // Refused in every kind, as Clinton Square is, it is on no map and no run writes it again:
+    // it reshapes on its next write, and the check reads it no more.
+    await pool.query("UPDATE source_records SET admission = 'refused' WHERE experience_id = $1 AND kind_id IS NOT NULL", [SITE]);
+    expect(await rowsOfSite('whole-shape-drift')).toEqual([]);
   });
 
   it("names a standing point of the site's own, and not a withdrawn one", async () => {
