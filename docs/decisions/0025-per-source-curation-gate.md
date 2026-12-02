@@ -1,8 +1,8 @@
 # ADR-0025: A source is trusted or it is not, and the product says which
 
 **Date:** 2026-08-10
-**Status:** Accepted — decision 5 narrowed by ADR-0037, and on the reader's side by [ADR-0197](0197-a-places-regions-are-one-row-per-region-written-by-one-function-from-the-points-it-shows.md): whether a point a reader may see puts a place in a region is stored on its region row; the hold on an object's own fields that the gate brings (held per field since #519) narrowed by [ADR-0099](0099-a-rewrite-a-visitor-would-not-notice-passes-the-gate.md); decision 2 narrowed by [ADR-0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md): no point table carries the gate: a part's gate is its record; decisions 1 and 3 narrowed by [ADR-0228](0228-an-arrival-gone-at-a-dated-end-passes-the-gate.md): an arrival whose place no longer stands, at an end its source dates, passes the gate
-**Built by:** #500, #501, #2682
+**Status:** Accepted — decision 5 narrowed by ADR-0037, and on the reader's side by [ADR-0197](0197-a-places-regions-are-one-row-per-region-written-by-one-function-from-the-points-it-shows.md): whether a point a reader may see puts a place in a region is stored on its region row; the hold on an object's own fields that the gate brings (held per field since #519) narrowed by [ADR-0099](0099-a-rewrite-a-visitor-would-not-notice-passes-the-gate.md); decision 2 narrowed by [ADR-0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md): no point table carries the gate: a part's gate is its record; decisions 1 and 3 narrowed by [ADR-0228](0228-an-arrival-gone-at-a-dated-end-passes-the-gate.md): an arrival whose place no longer stands, at an end its source dates, passes the gate; decision 3 narrowed by [ADR-0230](0230-a-museums-first-works-pass-the-gate.md): a museum's first works, where the run's own source offers the museum and no work is shown, pass the gate
+**Built by:** #500, #501, #2682, #2720
 
 ---
 

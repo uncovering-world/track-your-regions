@@ -489,6 +489,26 @@ enter this way and 20 are still asked. The I-35W Mississippi River bridge (2007,
 Lighthouse of Alexandria (1480) and the Stone Bridge in Tartu (1941, `P793`) are among the 31. A
 gone arrival still asked shows nothing of its end on the arrival card yet.
 
+**A museum's first works enter without a question** (#2720,
+[ADR-0230](../decisions/0230-a-museums-first-works-pass-the-gate.md), narrowing ADR-0025 decision 3).
+Where the run's own source offers the place (its membership in that kind admitted and published;
+another kind's offer does not count, since the gate is per source) and no work is on its list today
+(no link `linkedForReaderSql` offers whose work is published), the works writer writes the run's works and
+their links `auto` rather than `pending`, as the first makers and a first subtitle are written
+(§ A place's makers). The answer is read once per museum before its first work is written
+(`firstWorksHere`, `services/sync/museum/treasureWriter.ts`) and bound to every insert of the
+museum, works that left included (`workArrivesHeldSql`), so the second painting of a first list
+does not find the first one's link on show and wait. The verified Louvre, showing no work after
+the works were refilled, takes its paintings without a card. A work arriving where a reader
+already sees works is still held. A link a curator refused at the museum is already there and
+keeps its state, since the insert is `DO NOTHING` on an existing link, so the refused work stays
+out while the others pass. A museum whose arrival in the source's kind nobody has passed yet
+keeps that source's works `pending`, and a curator's yes to the arrival publishes them with it: a
+cathedral verified as a place of worship, with its Art Museums arrival unread, keeps the Art
+Museums works waiting on that arrival. A work stored already keeps the state it has,
+since a work's state is set on insert only, and the rule moves no `pending` row (ADR-0070). The
+change row still lists the works under `added`, as it does for a trusted source.
+
 **The held-period card** (`heldPeriods.ts`, `HeldPeriodCard`, queue kind `held-periods`, #2649).
 Each list a run held back on a place readers see is one question on the review page, read from
 the record's view and what the place holds (`heldPeriodOpenSql`: asked, not refused, on an offered
