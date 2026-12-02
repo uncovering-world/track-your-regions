@@ -9186,6 +9186,20 @@ objects hold two of the three gated kinds at once. The keys statement executes i
 estimated cost of 79 688, and the endpoint answers a page of 25 with its facets in 296 ms cold and
 148 ms warm, against about 590 ms for the nine statements it replaced.
 
+**The read sends its statements at once where nothing orders them** (#2719). The three answered
+lists need nothing the keys phase returns, so they are read beside it; the cards of the page's
+kinds are read together once the keys are known; and the region crossings and the crowding,
+which write different fields of the cards, are read together last. The read waits on the slowest
+statement of each step rather than on their sum, on connections of the backend's pool.
+
+**A held question is tested only on the changes a membership points at** (#2719, `heldKeysSql`).
+Joined plainly, the open test is a filter on `experience_sync_changes` and the planner runs it on
+every changeset row before joining the memberships: 34,009 rows on the development catalogue on
+2026-12-02 to keep the 430 a membership points at (`pending_change_sync_log_id`), which it
+estimated at 7 and then looped every place over. The branch now reads the pointed-at changes
+first, materialized, and tests those: the held half alone read 15,638 buffers instead of 95,559,
+and the keys statement's page, total and facets came out identical.
+
 **A curator sets a whole run's batch aside** (ADR-0051 decision 4).
 `curator_queue_set_aside(user_id, sync_log_id, created_at)`, keyed on the pair, written by
 `PUT /api/experiences/review/set-aside/:syncLogId` and removed by the `DELETE` on the same path.
@@ -10134,15 +10148,28 @@ rule reads about it changes, and a change of the rule pairs the whole catalogue:
   written or removed; a separation written or undone. A write that changes none of these marks
   nothing. One trigger function for the writers' list, as `invalidate_member_regions_geometry()` is
   for a region's geometry, so no writer pairs by hand.
-- **The drain** (`drainPairing`). It takes the marks and runs the whole pass's statements kept to
-  the pairs that hold a marked place (`writeProposals`), so the narrowed and the whole pass never
+- **The drain** (`drainPairing`). It takes the marks and runs the whole pass's statement over the
+  marked places (`writeProposals`, `candidatePairsSql`), so the narrowed and the whole pass never
   measure or answer a pair differently: an open pair the rule no longer finds is forgotten, a new
-  one proposed, and an answered pair stands. It runs as the last of a real run's after-steps
-  (`afterRun.ts`, #1805), once for the pass; after a curator's publish (`publishExperience`), an
-  override (`overrideAdmission`), a batch publish and the review queue's batch answer, once after
-  the loop; and at the backend's startup and every five minutes (`index.ts`), which reaches what no
-  run or publish drained — a curator's edit, a merge or its undo, a separation. One drain at a
-  time: it holds `experience_pairing_rule`'s row. A mark a writer still holds uncommitted is
+  one proposed, and an answered pair stands. The statement is read from the places paired again
+  outward (#2719): their offered points, the points near each through the points' spatial index,
+  and only then the names, kinds and reach of the places those points hold, so a drain over one
+  place reads its neighbourhood and not the catalogue (2 ms for the Statue of Liberty in Seattle
+  on the development catalogue on 2026-12-02, where filtering the whole pass read 87,000 near
+  pairs to keep a handful). The prefilter box is as wide as the widest reach from either point,
+  so a pair read from one place is the pair read from the other, and the whole pass is the same
+  statement over every place, reading each pair from its lower id; `mergeProposalFinder.db.test.ts`
+  holds the two to the same pairs on a fixture of near twins. It runs as the last of a real
+  run's after-steps (`afterRun.ts`, #1805), once for the pass; after a curator's publish
+  (`publishExperience`), an override (`overrideAdmission`), a batch publish, a crowding answer and
+  the review queue's batch answer, once after the loop, off the request (`pairAfterCommit`,
+  `pairingAfterCommit.ts`, #2719): the answer responds once its own transaction commits, and the
+  drain starts on the next turn of the event loop in the same process; an answer that arrives
+  while one runs asks for one more after it, never a second at once; and the review queue's reads,
+  the list (`getReviewQueue`) and the map (`getReviewQueueMap`), wait for that drain first
+  (`pairingSettled`), so a place an answer marked is paired before the queue is read again. And at the backend's startup and every five minutes (`index.ts`), which
+  reaches what no run or publish drained — a curator's edit, a merge or its undo, a separation, a
+  drain a restart cut short. One drain at a time: it holds `experience_pairing_rule`'s row. A mark a writer still holds uncommitted is
   skipped (`SKIP LOCKED`) and stays for the next drain, which pairs the place as the writer left
   it; a writer marking an existing mark locks it (`ON CONFLICT DO UPDATE`), so a drain never
   deletes a mark whose change it cannot yet see. A failure rolls the marks back and is logged,
