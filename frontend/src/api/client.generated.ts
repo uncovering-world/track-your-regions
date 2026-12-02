@@ -10273,6 +10273,11 @@ export type AdmissionFiguresWorld = {
   /** Wikipedia editions and readers a year, each against its bar. */
   tests: AdmissionFiguresWorldTestsItem[];
   named: AdmissionFiguresWorldNamed;
+  /**
+     * The readership year the readers were counted on: "2025-11 to 2026-10".
+     * @nullable
+     */
+  year: string | null;
 } | null;
 
 /**

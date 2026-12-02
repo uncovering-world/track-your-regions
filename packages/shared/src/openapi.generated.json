@@ -19507,11 +19507,19 @@
                       "passed"
                     ],
                     "additionalProperties": false
+                  },
+                  "year": {
+                    "description": "The readership year the readers were counted on: \"2025-11 to 2026-10\".",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   }
                 },
                 "required": [
                   "tests",
-                  "named"
+                  "named",
+                  "year"
                 ],
                 "additionalProperties": false
               },
