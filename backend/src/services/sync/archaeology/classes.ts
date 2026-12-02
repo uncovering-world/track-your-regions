@@ -235,6 +235,16 @@ export const ANCIENT_ART_WHOLE: { qid: string; type: string }[] = [
 export const ANCIENT_CUTOFF_YEAR = 500;
 
 /**
+ * The date under which a sculpture the find rule refuses is kept all the same,
+ * in a museum of archaeology only (ADR-0229, `keptInAnArchaeologyMuseum`): the
+ * Coatlicue, about 1487, and the Statue of Tara, about 800, stand in museums a
+ * traveller visits for their archaeology. Not a fifth way in: the work is a
+ * find nowhere else, and it is placed only in a museum already admitted for
+ * its nature, so it admits none.
+ */
+export const KEPT_IN_ITS_MUSEUM_BEFORE_YEAR = 1500;
+
+/**
  * Not a find whatever else it carries: natural history, and two classes that
  * are no natural history either (below).
  *

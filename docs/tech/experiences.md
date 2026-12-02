@@ -6082,7 +6082,22 @@ it is the shared works collector's (`museum/worksCollector.ts`) under this kind'
 classes, with the rule above as its `keep`, so a diamond or a tyrannosaur reaches the rule through a
 class that collected it and is then refused by name — the discovery place is a reason to keep a
 work the pool already holds, not a door into the pool. The read of what each admitted museum holds
-(#890, below) is the second way into the same rule, and the one that meets an `iron meteorite`. The site veto of the venue rule stays
+(#890, below) is the second way into the same rule, and the one that meets an `iron meteorite`.
+**A museum of archaeology keeps the old sculpture the rule refuses**
+([ADR-0229](../decisions/0229-a-museum-of-archaeology-keeps-the-old-sculpture-the-find-rule-refuses.md),
+#2723): a pool work the rule refused that is in the closure of `sculpture` or `statue` as the pool
+walked it (`WorksCollection.rootClasses`), undated or made before 1500
+(`KEPT_IN_ITS_MUSEUM_BEFORE_YEAR`; a span counts only when all of it is before the cut, so the
+15th century Wikidata holds as `+1500` is in, and the 2nd millennium it holds as `+2000` is out) and no natural history (`keptInAnArchaeologyMuseum` in
+`archaeology/finds.ts`) is kept at a museum the verdict admits for its `archaeological` nature,
+where its own statements place it, and nowhere else: it is placed by the statements that name such
+a museum, so an owner elsewhere, which placement reads first where owner and location disagree,
+does not take it away from the museum it is located in. The venue-side read asks about it again at such
+a museum (`VenueSideOptions.keptAt`), and a work the rule refuses there stays the pool's refusal,
+named nowhere. The Chimera of Arezzo (undated) is kept in Florence and the Coatlicue (about 1487) in
+Mexico City. Bernini's *David* (1624) at the Galleria Borghese and Duchamp's *Fountain* (1917) at
+the Israel Museum stay out, though both museums read as archaeological. Outside such a museum the
+same sculpture is no find, and it admits no museum. The site veto of the venue rule stays
 **on**, where the places of worship switch it off: a park is not a venue for this kind.
 
 **What an admitted museum holds is read from the museum's side too** (#890). The finds pool is

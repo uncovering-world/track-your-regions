@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { findReason } from './finds.js';
+import { findReason, keptInAnArchaeologyMuseum, sculptureClassesOf } from './finds.js';
 import { buildArchaeologyTrees } from './classes.js';
 import type { PoolWork } from '../museum/queries.js';
 
@@ -97,5 +97,46 @@ describe('findReason', () => {
     // this rule, and the date road kept.
     expect(findReason(work({ qid: 'Q283562', label: 'Gupta art', made: { year: 450, month: null, day: null, span: null, circa: false }, type: 'object', typeQid: null }),
       { classes: [], discoveryPlace: null }, trees)).toBeNull();
+  });
+});
+
+describe('keptInAnArchaeologyMuseum (ADR-0229)', () => {
+  // The closure as the pool walked it: sculpture with relief sculpture under it, and statue.
+  const sculpture = sculptureClassesOf(new Map([['Q860861', ['Q860861', 'Q245117']], ['Q179700', ['Q179700']]]));
+  const made = (year: number) => ({ year, month: null, day: null, span: null, circa: false });
+
+  it('keeps an undated sculpture, the Chimera of Arezzo', () => {
+    expect(keptInAnArchaeologyMuseum(work({ qid: 'Q478807', label: 'Chimera of Arezzo' }),
+      { classes: ['Q860861'], discoveryPlace: null }, trees, sculpture)).toBe(true);
+  });
+  it('keeps one made before 1500, the Coatlicue (about 1487), and a relief, by the closure', () => {
+    expect(keptInAnArchaeologyMuseum(work({ qid: 'Q1622223', made: { ...made(1487), circa: true } }),
+      { classes: ['Q860861'], discoveryPlace: null }, trees, sculpture)).toBe(true);
+    expect(keptInAnArchaeologyMuseum(work({ type: 'relief sculpture', typeQid: 'Q245117' }),
+      { classes: ['Q245117'], discoveryPlace: null }, trees, sculpture)).toBe(true);
+  });
+  it("refuses one made in 1500 or later: Bernini's David, 1624", () => {
+    expect(keptInAnArchaeologyMuseum(work({ qid: 'Q766487', made: made(1624) }),
+      { classes: ['Q860861'], discoveryPlace: null }, trees, sculpture)).toBe(false);
+    expect(keptInAnArchaeologyMuseum(work({ made: made(1500) }),
+      { classes: ['Q860861'], discoveryPlace: null }, trees, sculpture)).toBe(false);
+  });
+  it('keeps a span only when all of it is before 1500: the 15th century, held as +1500, and the 1490s', () => {
+    const spanned = (year: number, span: 'decade' | 'century' | 'millennium') => ({ year, month: null, day: null, span, circa: false });
+    const kept = (date: ReturnType<typeof spanned>) => keptInAnArchaeologyMuseum(work({ made: date }),
+      { classes: ['Q860861'], discoveryPlace: null }, trees, sculpture);
+    expect(keptInAnArchaeologyMuseum(work({ type: 'relief sculpture', typeQid: 'Q245117', made: spanned(1500, 'century') }),
+      { classes: ['Q245117'], discoveryPlace: null }, trees, sculpture)).toBe(true);
+    expect(kept(spanned(1490, 'decade'))).toBe(true);
+    expect(kept(spanned(1501, 'century'))).toBe(false);
+    expect(kept(spanned(1500, 'decade'))).toBe(false);
+    expect(kept(spanned(2000, 'millennium'))).toBe(false);
+  });
+  it('refuses what is no sculpture, statue or relief: an undated mosaic', () => {
+    expect(keptInAnArchaeologyMuseum(work({ type: 'mosaic', typeQid: 'Q133067' }),
+      { classes: ['Q133067'], discoveryPlace: null }, trees, sculpture)).toBe(false);
+  });
+  it('refuses natural history whatever its class: a meteorite carved into a statue is still a meteorite', () => {
+    expect(keptInAnArchaeologyMuseum(work({}), { classes: ['Q860861', 'Q60186'], discoveryPlace: null }, trees, sculpture)).toBe(false);
   });
 });

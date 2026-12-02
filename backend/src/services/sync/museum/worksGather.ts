@@ -126,6 +126,8 @@ export interface ShareClasses {
   all: string[];
   /** Classes whose works exist in editions rather than as a single original. */
   edition: ReadonlySet<string>;
+  /** Each of the kind's roots' closures, root included, by the root. */
+  byRoot: ReadonlyMap<string, readonly string[]>;
 }
 
 /** A kind's share of the gather: its pool, typed as its own questions type it, and its classes. */
@@ -229,7 +231,7 @@ function classesOf(request: WorksRequest, closures: ReadonlyMap<string, readonly
   }
   const all = [...new Set([...reached, ...Object.keys(request.pinned)])];
   const edition = new Set([...(byRoot.get(request.editionRoot) ?? []), ...request.pinnedEditionClasses]);
-  return { all, edition };
+  return { all, edition, byRoot };
 }
 
 /** A kind's narrow and extra classes as it asks them: everything but its broad roots, then its extra classes, once each. */

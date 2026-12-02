@@ -13,8 +13,9 @@
 
 import { applyFolds, survivorOf } from '../museum/venueGraph.js';
 import type { Fold } from '../museum/venueFolds.js';
-import type { WorksCollection, WorksCollectorOptions } from '../museum/worksCollector.js';
+import type { WorkFacts, WorksCollection, WorksCollectorOptions } from '../museum/worksCollector.js';
 import { readVenueSide, type HandOver, type RefusedHolding, type VenueSideRead } from '../museum/venueSide.js';
+import type { PoolWork } from '../museum/queries.js';
 import type { ArticleHoldingsReader } from '../museum/articleHoldings.js';
 import type { PoolEntity } from '../publicArt/queries.js';
 import type { QueryRunner } from '../wikidataQueries.js';
@@ -213,6 +214,12 @@ export interface HoldingsContext {
   articleHoldings?: ArticleHoldingsReader;
   /** What makes a shelved item a site of this kind rather than a find (`VenueSideOptions.shelfPlace`). */
   shelfPlace?: (classes: ReadonlyMap<string, string>) => boolean;
+  /**
+   * What the find rule refuses that a museum of archaeology keeps (ADR-0229),
+   * given the closures the collection walked: every round keeps it at the
+   * museums the verdict admits for their nature (`VenueSideOptions.keptAt`).
+   */
+  keptInItsMuseum?: (rootClasses: ReadonlyMap<string, readonly string[]>) => (work: PoolWork, facts: WorkFacts | undefined) => boolean;
 }
 
 /**
@@ -245,9 +252,13 @@ export async function readAdmittedHoldings(
       .filter((qid) => !works.folds[qid] && !read.has(qid));
     if (!unread.length) break;
     for (const qid of unread) read.add(qid);
+    const keptAt = ctx.keptInItsMuseum && {
+      venues: new Set(verdict.items.filter((item) => item.nature === 'archaeological').map((item) => item.qid)),
+      keep: ctx.keptInItsMuseum(works.rootClasses),
+    };
     const round = await readVenueSide(run, works, options, {
       admitted: unread, reportFloor: ctx.reportFloor, skip: refused, handedOver: ctx.handOvers,
-      articleHoldings: ctx.articleHoldings, shelfPlace: ctx.shelfPlace,
+      articleHoldings: ctx.articleHoldings, shelfPlace: ctx.shelfPlace, keptAt: keptAt || undefined,
     });
     rounds.push(round);
     for (const refusal of round.refused) refused.add(refusal.qid);

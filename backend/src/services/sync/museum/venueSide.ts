@@ -130,6 +130,19 @@ export interface VenueSideOptions {
    */
   handedOver?: ReadonlyMap<string, HandOver>;
   /**
+   * What the kind keeps at some of its venues of what its keep refused
+   * (ADR-0229): a pool work `keep` keeps here, and the read finds held at one of
+   * `venues`, is kept and placed at those venues alone. Archaeology keeps the
+   * Chimera of Arezzo at the National Archaeological Museum of Florence, an
+   * undated bronze its find rule refuses: in a museum of archaeology an ancient
+   * sculpture is what a traveller came to see. What `keep` refuses here stays
+   * the pool's refusal, named nowhere twice.
+   */
+  keptAt?: {
+    venues: ReadonlySet<string>;
+    keep: (work: PoolWork, facts: WorkFacts | undefined) => boolean;
+  };
+  /**
    * What English Wikipedia files in the admitted venues' collection categories
    * (ADR-0166, `readArticleHoldings`), read beside what Wikidata's statements
    * place there, or none: no copy of Wikipedia's structure is built, or a test
@@ -433,26 +446,84 @@ const handedByOf = (handOver: HandOver): NonNullable<PoolWork['handedBy']> =>
   ({ sourceId: handOver.sourceId, words: `${handOver.by}: ${handOver.reason}` });
 
 /**
+ * Where the kind keeps some of what its keep refused (`VenueSideOptions.keptAt`,
+ * ADR-0229): whether a venue is one of them, a venue folded into one included,
+ * and whether a work the pool refused is held at one by this read.
+ */
+function keptAtVenues(
+  collection: WorksCollection,
+  held: ReadonlyMap<string, { venues: Set<string>; heldBy: Set<string> }>,
+  keptAt: VenueSideOptions['keptAt'],
+): { isKeptVenue: (venue: string) => boolean; holdsRefused: (qid: string) => boolean } {
+  const isKeptVenue = (venue: string) => keptAt?.venues.has(survivorOf(collection.folds, venue)) ?? false;
+  const holdsRefused = (qid: string) => {
+    const at = held.get(qid);
+    return collection.refusedByKeep.has(qid) && !!at && [...at.venues, ...at.heldBy].some(isKeptVenue);
+  };
+  return { isKeptVenue, holdsRefused };
+}
+
+const keptAtKeeps = (keptAt: VenueSideOptions['keptAt'], work: PoolWork, facts: WorkFacts | undefined): boolean =>
+  keptAt?.keep(work, facts) ?? false;
+
+/**
+ * What a work kept at some of the kind's venues is placed by: its own
+ * statements that name one of them (ADR-0229, where its own statements put
+ * it). An owner elsewhere, which placement reads first where owner and
+ * location disagree, refused the work by its own rule and does not take it
+ * away from the museum it is located in. Any other work is placed by all of
+ * them.
+ */
+const keptAtStatements = (
+  statements: RawStatement[], resolve: (qid: string) => string | null, keptAtVenue: ((venue: string) => boolean) | null,
+): RawStatement[] => (keptAtVenue
+  ? statements.filter((s) => s.venue !== null && keptAtVenue(resolve(s.venue) ?? s.venue))
+  : statements);
+
+/**
+ * The venues a kept work is placed at. A handed-over work goes only to a place
+ * the refusal named (ADR-0102): another admitted venue its statements reach
+ * refused it by its own rule, and a venue folded into one the refusal named is
+ * that venue (the Galleria Palatina is Palazzo Pitti's). A work kept at some
+ * of the kind's venues (`keptAt`, ADR-0229) goes to those venues alone.
+ */
+function venuesOfKept(
+  placedAt: string[],
+  named: ReadonlySet<string> | null,
+  keptAtVenue: ((venue: string) => boolean) | null,
+  folds: WorksCollection['folds'],
+): string[] {
+  if (named) return placedAt.filter((venue) => named.has(venue) || named.has(survivorOf(folds, venue)));
+  return keptAtVenue ? placedAt.filter(keptAtVenue) : placedAt;
+}
+
+/**
  * Each object the venues hold: kept by the kind's rule, kept because another
  * kind handed it over here, or refused with its classes and holders named.
  */
 function judgeHoldings(
   details: Map<string, WorkDetails>,
-  judge: (qid: string, row: WorkDetails) => { work: PoolWork; keeps: boolean; handOver: HandOver | undefined },
+  judge: (qid: string, row: WorkDetails) => {
+    work: PoolWork; keeps: boolean; handOver: HandOver | undefined; keptAt: boolean; poolRefused: boolean;
+  },
   held: Map<string, { heldBy: Set<string> }>,
-): { kept: Map<string, PoolWork>; refused: RefusedHolding[]; handedOver: Map<string, string> } {
+): { kept: Map<string, PoolWork>; refused: RefusedHolding[]; handedOver: Map<string, string>; keptAt: Set<string> } {
   const kept = new Map<string, PoolWork>();
   const refused: RefusedHolding[] = [];
   const handedOver = new Map<string, string>();
+  const keptAt = new Set<string>();
   for (const [qid, row] of details) {
-    const { work, keeps, handOver } = judge(qid, row);
+    const { work, keeps, handOver, keptAt: keptHere, poolRefused } = judge(qid, row);
     if (keeps) {
       kept.set(qid, { ...work, placedBy: 'venue_side' });
     } else if (handOver) {
       const handedBy = handedByOf(handOver);
       kept.set(qid, { ...work, handedBy });
       handedOver.set(qid, handedBy.words);
-    } else {
+    } else if (keptHere) {
+      kept.set(qid, { ...work, placedBy: 'venue_side' });
+      keptAt.add(qid);
+    } else if (!poolRefused) {
       refused.push({
         qid,
         label: work.label,
@@ -462,7 +533,7 @@ function judgeHoldings(
       });
     }
   }
-  return { kept, refused, handedOver };
+  return { kept, refused, handedOver, keptAt };
 }
 
 /**
@@ -527,12 +598,14 @@ export async function readVenueSide(
   // over here that its statements place nowhere admitted (`handedOverPoolWorks`).
   const skip = venueSide.skip ?? new Set<string>();
   const handOverHere = (qid: string) => handOverAt(venueSide.handedOver?.get(qid), held.get(qid));
+  const { isKeptVenue: keptAtVenue, holdsRefused: atKeptVenue } = keptAtVenues(collection, held, venueSide.keptAt);
   // A refusal stands, the pool's or an earlier round's, unless the work is
-  // handed over at a venue this read finds it at: a round that reads the
-  // museum the refusal named asks about it again.
+  // handed over at a venue this read finds it at, or the pool refused it and
+  // the read finds it at a venue the kind keeps such works at: a round that
+  // reads the museum asks about it again.
   const fresh = [...held.keys()].filter(
     (qid) => !collection.pool.has(qid)
-      && ((!skip.has(qid) && !collection.refusedByKeep.has(qid)) || handOverHere(qid) !== undefined),
+      && ((!skip.has(qid) && !collection.refusedByKeep.has(qid)) || handOverHere(qid) !== undefined || atKeptVenue(qid)),
   );
   const details = holdShelvesToFloor(await readDetails(run, fresh), held, floor, venueSide.shelfPlace);
   const facts = await readFacts(run, details, opts);
@@ -542,10 +615,16 @@ export async function readVenueSide(
       (workFacts?.classes ?? []).some((cls) => collection.askedClasses.has(cls)));
 
   const reportFloor = venueSide.reportFloor ?? floor;
-  const { kept, refused, handedOver } = judgeHoldings(
+  const { kept, refused, handedOver, keptAt } = judgeHoldings(
     details, (qid, row) => {
       const work = retyped(row, own, collection.askedClasses);
-      return { work, keeps: keep(work, facts.get(qid)), handOver: handOverHere(qid) };
+      return {
+        work,
+        keeps: keep(work, facts.get(qid)),
+        handOver: handOverHere(qid),
+        keptAt: atKeptVenue(qid) && keptAtKeeps(venueSide.keptAt, work, facts.get(qid)),
+        poolRefused: collection.refusedByKeep.has(qid),
+      };
     }, held,
   );
 
@@ -567,16 +646,12 @@ export async function readVenueSide(
   const arrived: Record<string, string[]> = {};
   for (const [qid, kept0] of kept) {
     const { statements: ownStatements, work } = placementOf(kept0, statements.get(qid) ?? [], held.get(qid));
+    const keptHere = keptAt.has(qid) ? keptAtVenue : null;
     const placedAt = placeArtwork(
-      ownStatements, resolver.resolve, graph.ancestors, resolver.keptBack, resolver.standsForHouses,
+      keptAtStatements(ownStatements, resolver.resolve, keptHere), resolver.resolve, graph.ancestors, resolver.keptBack, resolver.standsForHouses,
     );
-    // A handed-over work goes only to a place the refusal named (ADR-0102):
-    // another admitted venue its statements reach refused it by its own rule.
-    // A venue folded into one the refusal named is that venue: the Galleria Palatina is Palazzo Pitti's.
     const named = work.handedBy ? new Set(venueSide.handedOver?.get(qid)?.heldIn ?? []) : null;
-    const venuesOfWork = named
-      ? placedAt.filter((venue) => named.has(venue) || named.has(survivorOf(collection.folds, venue)))
-      : placedAt;
+    const venuesOfWork = venuesOfKept(placedAt, named, keptHere, collection.folds);
     // The lost tree asked of the object's own classes, since it was never in
     // the gather's pool (`GatheredWorks.lostPool`, which `worksOf` intersects
     // with the kind's share); the label is its own class's.
@@ -630,7 +705,7 @@ export async function readVenueSide(
     + `${floor}+ Wikipedia editions by Wikidata's statements, ${byHandOver} under it handed over by another kind, `
     + `${byShelfOnly} more by English Wikipedia's shelves alone; `
     + `${alreadyInPool} already in the pool, ${kept.size} kept as `
-    + `${opts.noun.works} (${handedOver.size} handed over by another kind), `
+    + `${opts.noun.works} (${handedOver.size} handed over by another kind, ${keptAt.size} kept at a venue of their own), `
     + `${poolHandOvers.length} of the pool placed where another kind handed them over, `
     + `${poolShelved.length} of the pool placed where English Wikipedia files them, `
     + `${refused.length} refused (${reported.length} at ${reportFloor}+ Wikipedia editions, named)`,
