@@ -244,6 +244,12 @@ export interface WorksCollection {
   /** The lost tree (`LOST_WORK_ROOT`), for the same read to ask of an object's own classes. */
   lostClasses: ReadonlySet<string>;
   /**
+   * Each of the kind's roots' closures, root included, by the root: what a
+   * kind asks to tell a sculpture from a mosaic among the works its keep
+   * refused (`VenueSideOptions.keptAt`).
+   */
+  rootClasses: ReadonlyMap<string, readonly string[]>;
+  /**
    * The pool works the kind's `keep` turned down, by id. The pool's decision
    * stands, kept or refused: the venue-side read skips these as it skips what
    * the pool kept, rather than re-fetching a painting the find rule already
@@ -463,6 +469,7 @@ export async function worksOf(
     afterFolds: applyFolds(placed, folds),
     askedClasses: new Set([...classes.all, ...narrowAndExtra]),
     lostClasses: gathered.lostClasses,
+    rootClasses: classes.byRoot,
     refusedByKeep,
   };
 }

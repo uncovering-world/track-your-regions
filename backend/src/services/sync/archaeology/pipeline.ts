@@ -93,7 +93,7 @@ import { isQid } from '../wikidataUtils.js';
 import { collectMuseumPool, fetchFindFacts, fetchFindsAmong } from './queries.js';
 import type { KindShare } from '../places/gather.js';
 import { ANCIENT_ART_ROOTS, ANCIENT_ART_WHOLE, FIND_CLASSES, type ArchaeologyTrees } from './classes.js';
-import { findsCollectorOptions, type FindFacts } from './finds.js';
+import { findsCollectorOptions, keptInAnArchaeologyMuseum, sculptureClassesOf, type FindFacts } from './finds.js';
 import {
   candidatesOf,
   factsOf,
@@ -542,6 +542,13 @@ export async function collectArchaeology(
     // A shelf files the Mausoleum at Halicarnassus beside its fragments: a
     // site of this kind is never one of its finds (ADR-0166).
     shelfPlace: (classes) => [...classes.keys()].some((cls) => isSiteClass(cls, trees)),
+    // The Chimera of Arezzo, undated, at the National Archaeological Museum of
+    // Florence: a sculpture the find rule refuses, kept in a museum of
+    // archaeology (ADR-0229).
+    keptInItsMuseum: (rootClasses) => {
+      const sculpture = sculptureClassesOf(rootClasses);
+      return (work, facts) => keptInAnArchaeologyMuseum(work, facts, trees, sculpture);
+    },
   });
 
   // A museum that folded into a survivor this run writes is that survivor's, and

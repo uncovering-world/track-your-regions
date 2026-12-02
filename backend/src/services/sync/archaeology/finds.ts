@@ -38,6 +38,7 @@ import {
   ANCIENT_ART_WHOLE,
   ANCIENT_CUTOFF_YEAR,
   FIND_CLASSES,
+  KEPT_IN_ITS_MUSEUM_BEFORE_YEAR,
   type ArchaeologyTrees,
 } from './classes.js';
 import { EDITION_ROOT, type WorkFacts, type WorksCollectorOptions } from '../museum/worksCollector.js';
@@ -98,6 +99,50 @@ export function findReason(
   if (work.made !== null && work.made.year < ANCIENT_CUTOFF_YEAR) return 'made before AD 500';
   return null;
 }
+
+/**
+ * Whether a sculpture the find rule refuses is kept all the same in a museum of
+ * archaeology (ADR-0229): a sculpture, a statue or a relief, undated or made
+ * before 1500. The Chimera of Arezzo carries no date and no find spot, and the
+ * National Archaeological Museum of Florence is where a traveller goes to see
+ * it; the Coatlicue reads about 1487 in Mexico City's museum of anthropology.
+ * Bernini's David (1624) at the Galleria Borghese and Duchamp's Fountain (1917)
+ * at the Israel Museum are no such thing, wherever they stand. `sculpture` is
+ * the closure of the art roots, sculpture and statue, as the pool walked it
+ * (`WorksCollection.rootClasses`); where the work is kept is the caller's
+ * (`VenueSideOptions.keptAt`).
+ */
+export function keptInAnArchaeologyMuseum(
+  work: PoolWork,
+  facts: FindFacts | undefined,
+  trees: ArchaeologyTrees,
+  sculpture: ReadonlySet<string>,
+): boolean {
+  const classes = classesOf(work, facts);
+  if (classes.some((cls) => trees.notAFind.has(cls))) return false;
+  if (!classes.some((cls) => sculpture.has(cls))) return false;
+  return work.made === null || lastYearStated(work.made) < KEPT_IN_ITS_MUSEUM_BEFORE_YEAR;
+}
+
+/**
+ * The last year a made date can mean, read as its card words it
+ * (`dateCoreWords`), so a span is before the cut only when all of it is:
+ * Wikidata holds the 15th century as `+1500` to the century, which reads
+ * "15th century", the 1400s, and ends in 1499; the 1500s decade ends in 1509
+ * and the 2nd millennium, `+2000`, in 1999. A date before the common era is
+ * before the cut whatever its span.
+ */
+function lastYearStated(made: NonNullable<PoolWork['made']>): number {
+  const { year, span } = made;
+  if (span === null || year <= 0) return year;
+  if (span === 'decade') return year - (year % 10) + 9;
+  const width = span === 'century' ? 100 : 1000;
+  return Math.ceil(year / width) * width - 1;
+}
+
+/** The sculpture closure a kind's collection walked: its art roots' classes (`ANCIENT_ART_ROOTS`). */
+export const sculptureClassesOf = (rootClasses: ReadonlyMap<string, readonly string[]>): ReadonlySet<string> =>
+  new Set(ANCIENT_ART_ROOTS.flatMap((root) => rootClasses.get(root.qid) ?? [root.qid]));
 
 /**
  * The collector options for this kind: the ancient art roots in fame bands, the
