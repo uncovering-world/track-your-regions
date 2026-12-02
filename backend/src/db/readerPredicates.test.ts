@@ -11,6 +11,7 @@ import { placeAdmittedSql, placeOfferedSql, placeVisibleSql } from './membership
 import {
   placeOrPartOfferedSql,
   hasPinSql,
+  pinGroundSql,
   hideLostSql,
   lifecycleSelectSql,
   offeredLocationSql,
@@ -294,6 +295,8 @@ describe('readerPositionSql', () => {
   it('asks the shape and the pin of the alias it is given (ADR-0218)', () => {
     expect(shownByPartsSql('x')).toBe("x.shape = 'none'");
     expect(hasPinSql('x')).toBe('x.pin IS NOT NULL');
+    expect(pinGroundSql('x'))
+      .toBe("CASE WHEN x.location IS NULL THEN CASE x.shape WHEN 'area' THEN 'outline' WHEN 'line' THEN 'line' END END");
   });
 
   it("frames a whole by the rule a region is framed by, over the places this caller is shown", () => {

@@ -122,6 +122,17 @@ function Where({ item, onMap }: { item: ReviewQueueItem; onMap: () => void }) {
 }
 
 /**
+ * Whose point the location row shows: the ground's, OpenStreetMap's, where the place's own outline
+ * or line took its coordinate (ADR-0235); else the catalogue's where another kind may have brought it
+ * or a curator pinned it; else this record's, Wikidata's.
+ */
+function WhereFrom({ item }: { item: ReviewQueueItem }) {
+  if (item.pin_from) return <Box component="span" sx={SMALL}>{`its ${item.pin_from} · © OpenStreetMap contributors`}</Box>;
+  if ((item.seen_in ?? []).length > 0) return <Box component="span" sx={SMALL}>the catalogue</Box>;
+  return <WikidataSource item={item.external_id} property="P625" words="coordinates" />;
+}
+
+/**
  * A place in a kind as the rule read it, the table an arrival's and a refusal's
  * cards share: its kind and type, why the rule let it in or kept it out, and
  * where it stands.
@@ -140,15 +151,10 @@ export function PlaceFacts({ item, why }: {
   }];
   if (why) rows.push(why);
   if (hasPoint) {
-    // The point is the place's own: this record's where no other kind offers the place, the
-    // catalogue's where another may have brought it or a curator pinned it.
-    const offeredElsewhere = (item.seen_in ?? []).length > 0;
     rows.push({
       label: 'Location',
       cells: [<Where key="where" item={item} onMap={() => setShowMap(true)} />],
-      source: offeredElsewhere
-        ? <Box component="span" sx={SMALL}>the catalogue</Box>
-        : <WikidataSource item={item.external_id} property="P625" words="coordinates" />,
+      source: <WhereFrom item={item} />,
     });
   }
   return (

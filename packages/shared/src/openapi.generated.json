@@ -44131,6 +44131,21 @@
               "null"
             ]
           },
+          "pin_from": {
+            "description": "Where `latitude` and `longitude` come from when the place holds no coordinate of its own: the pin of its outline or its line, OpenStreetMap's (ADR-0235); null where they are its coordinate.",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "outline",
+                  "line"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "website_url": {
             "type": [
               "string",

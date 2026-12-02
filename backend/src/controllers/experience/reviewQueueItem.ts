@@ -56,6 +56,8 @@ export interface QueueRow {
   image_credit?: ImageCredit | null;
   latitude?: number | null;
   longitude?: number | null;
+  /** Where the pin comes from when the place holds no coordinate of its own: its outline or its line (ADR-0235). */
+  pin_from?: 'outline' | 'line' | null;
   website_url?: string | null;
   /** UNESCO's page about a World Heritage site (#1538), apart from the site's own. */
   unesco_url?: string | null;
@@ -209,6 +211,7 @@ export function queueItemOf(row: QueueRow): ReviewQueueItem {
     image_credit: row.image_credit,
     latitude: row.latitude,
     longitude: row.longitude,
+    pin_from: row.pin_from,
     website_url: row.website_url,
     unesco_url: row.unesco_url,
     wikipedia_url: row.wikipedia_url,

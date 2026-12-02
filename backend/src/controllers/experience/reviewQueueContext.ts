@@ -9,7 +9,7 @@
  * controller, or copy it.
  */
 
-import { offeredLinkSql, offeredLocationSql } from '../../db/readerPredicates.js';
+import { offeredLinkSql, offeredLocationSql, pinGroundSql } from '../../db/readerPredicates.js';
 import { admissionWhySql, descriptionAdaptedSql, descriptionSourceSql, MEMBERSHIPS } from '../../db/membership.js';
 import { dangerSelectSql } from './experienceDanger.js';
 import { partOfFactsSql, pointsShownSql } from '../../db/placePoints.js';
@@ -76,8 +76,15 @@ export function objectContextSelectSql(alias = 'e'): string {
           -- curator deciding whether to replace a photograph needs to know whose
           -- it is.
           ${alias}.metadata->'imageCredit' AS image_credit,
-          ST_Y(${alias}.location) AS latitude,
-          ST_X(${alias}.location) AS longitude,
+          -- Where it stands is its pin, derived from what it holds (ADR-0218):
+          -- a square whose outline took its coordinate (ADR-0235) still stands
+          -- somewhere, and the card's map opens there with the outline drawn.
+          ST_Y(${alias}.pin) AS latitude,
+          ST_X(${alias}.pin) AS longitude,
+          -- Where that pin comes from when no source's coordinate stands: its
+          -- own outline or line, OpenStreetMap's, which the card credits
+          -- rather than citing the coordinate it no longer holds.
+          ${pinGroundSql(alias)} AS pin_from,
           ${alias}.metadata->>'website' AS website_url,
           ${alias}.metadata->>'unescoUrl' AS unesco_url,
           ${alias}.metadata->>'wikipediaUrl' AS wikipedia_url,
