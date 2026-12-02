@@ -316,7 +316,8 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0227](0227-a-slices-schema-lives-in-domain-files-and-every-function-there-says-why-it-is-not-typescript.md) | A slice's schema lives in domain files, and every function there says why it is not TypeScript | Accepted | 2026-11-28 |
 | [0228](0228-an-arrival-gone-at-a-dated-end-passes-the-gate.md) | An arrival gone at a dated end passes the gate | Accepted | 2026-12-01 |
 | [0229](0229-a-museum-of-archaeology-keeps-the-old-sculpture-the-find-rule-refuses.md) | A museum of archaeology keeps the old sculpture the find rule refuses | Accepted | 2026-12-02 |
-| [0230](0230-a-museums-first-works-pass-the-gate.md) | A museum's first works pass the gate | Accepted | 2026-12-02 |
+| [0230](0230-a-museums-first-works-pass-the-gate.md) | A museum's first works pass the gate | Accepted — decision 1 narrowed by [0231](0231-a-sources-first-works-are-counted-against-its-own-works.md) | 2026-12-02 |
+| [0231](0231-a-sources-first-works-are-counted-against-its-own-works.md) | A source's first works are counted against its own works | Accepted | 2026-12-02 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR
