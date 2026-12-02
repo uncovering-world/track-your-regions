@@ -476,6 +476,17 @@ Coverage-aware simplification for **sibling regions** (same parent). Uses `ST_Co
 | `trg_regions_geom_pieces` / `trg_regions_geom_insert_pieces` | `regions` | `geom` change, or `INSERT` with a geometry | Replaces the region's rows in `region_geom_pieces` with the cut of its current geometry when it is a leaf (`cut_region_geom_pieces()`); a cut that fails leaves none and warns. Not on `is_leaf`, deliberately — see [the table](#region_geom_pieces-table). |
 | `trg_regions_tile_version_rows` / `…_geometry` / `…_attributes` | `regions` | `INSERT` or `DELETE`; an `UPDATE` that sets a geometry column; an `UPDATE` of a drawn attribute whose value differs (deferred to the commit) | Bumps the world view's `tile_version` once per transaction (`bump_region_tile_version()`, ADR-0075). See [Tile cache busting](#tile-cache-busting). |
 
+**What a geometry change is.** `trg_regions_geom_invalidates_parent` and `trg_regions_geom_pieces`
+fire on an `UPDATE` whose geometry appeared, went, or is no longer `public.ST_OrderingEquals` to the
+old one: the same coordinates in the same order and the same SRID, exact rather than a bounding-box
+test, so a collinear redraw is a change and a write of the geometry the row holds is not.
+`crowding_follows_place_change` tests `experiences.location` the same way. The condition names its
+function with its schema so that a dump restores whole (#2652): `pg_dump` prints `IS DISTINCT FROM`
+without its operator's schema, and `pg_restore`, which runs every statement under an empty
+`search_path`, finds no `=` for geometry and cannot create a trigger that compares geometries that
+way. `sql:db` dumps and restores a database built from `db/init/` to hold that
+([`docs/tech/gates.md` § The SQL gates](gates.md#the-sql-gates)).
+
 ### How a crossing region is told from a global one
 
 `focus_bbox` is `[west, south, east, north]`, and `west > east` says the box
@@ -641,8 +652,8 @@ would break convergence rather than merely delay it: a parent whose own union
 times out keeps its stale outline, nothing beneath it is `NULL` any more, and no
 later run selects it again while every run reports Complete.
 
-`trg_regions_geom_invalidates_parent` (`AFTER UPDATE OF geom`, `WHEN OLD.geom IS
-DISTINCT FROM NEW.geom`) and `trg_regions_geom_insert_invalidates_parent`
+`trg_regions_geom_invalidates_parent` (`AFTER UPDATE OF geom`, when the
+geometry changed) and `trg_regions_geom_insert_invalidates_parent`
 (`AFTER INSERT`, `WHEN NEW.geom IS NOT NULL`) both run
 `invalidate_parent_region_geometry()`, which nulls **the immediate parent only**:
 

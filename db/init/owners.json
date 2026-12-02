@@ -170,6 +170,27 @@
    "table": "experience_treasures",
    "function": "link_here_today_is_derived",
    "kind": "invariant"
+  },
+  {
+   "trigger": "trg_regions_geom_invalidates_parent",
+   "table": "regions",
+   "function": "invalidate_parent_region_geometry",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0035"
+  },
+  {
+   "trigger": "trg_regions_geom_pieces",
+   "table": "regions",
+   "function": "refresh_region_geom_pieces",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0054"
+  },
+  {
+   "trigger": "crowding_follows_place_change",
+   "table": "experiences",
+   "function": "crowding_follows_place",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0172 d4"
   }
  ],
  "entry_points": [
