@@ -438,11 +438,12 @@ export interface LifetimeReading {
   end?: EndRule;
   /**
    * The kind reads a membership's own standing (Art Museums), closed by the
-   * end statement of an item that is itself the house it is of: one under
-   * `house` (museum). A venue of another kind takes no end of its membership
-   * from its building's dates.
+   * end statement of an item that is itself the house it is of: one of a class
+   * under one of `houses` (the museum class roots, `MUSEUM_CLASS_ROOTS`, so a
+   * historic house museum is the house it is). A venue of another kind takes no
+   * end of its membership from its building's dates.
    */
-  membership?: { house: string };
+  membership?: { houses: readonly string[] };
 }
 
 /**
@@ -473,6 +474,13 @@ const DESTROYED_CLASS_ROOT = 'Q19860854';
 /** Wikidata's *ruins*: a class that says what is left of the place is there to see (#2683). */
 const RUINS_CLASS_ROOT = 'Q109607';
 
+/** The classes under each of a membership's house roots. */
+async function housesOf(sparql: SparqlFn, roots: readonly string[]): Promise<ReadonlySet<string>> {
+  const houses = new Set<string>();
+  for (const root of roots) for (const cls of await fetchClassTree(sparql, root, 'houses of a membership')) houses.add(cls);
+  return houses;
+}
+
 /** How a run reads an item's membership: not at all where the kind reads none, as the museum's own where the item is the house. */
 function membershipReading(houses: ReadonlySet<string> | null, house: boolean): 'house' | 'venue' | null {
   if (!houses) return null;
@@ -494,7 +502,7 @@ export async function readLifetimes(
 ): Promise<Map<string, LifetimeView>> {
   const facts = await fetchStandingFacts(sparql, items.map((item) => item.qid));
   const classes = reading.end ? await goneClassesOf(sparql) : null;
-  const houses = reading.membership ? await fetchClassTree(sparql, reading.membership.house, 'houses of a membership') : null;
+  const houses = reading.membership ? await housesOf(sparql, reading.membership.houses) : null;
   const out = new Map<string, LifetimeView>();
   for (const { key, qid } of items) {
     const known = facts.get(qid);

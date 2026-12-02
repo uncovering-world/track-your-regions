@@ -29,7 +29,6 @@ import { foldLabel } from '@tyr/shared/labels';
 import {
   ENTITY_PREFIX,
   HINT_PREFIX,
-  MUSEUM_ROOT,
   bandFilter,
   bandLabel,
   failIfTruncated,
@@ -52,6 +51,7 @@ import type { PlaceDate } from '@tyr/shared/lifetime';
 import {
   subsetEntityDetails, subsetEntityEdges, subsetMuseumParts, subsetVenueStatements, subsetWorkPool,
 } from '../subset/museum.js';
+import { MUSEUM_CLASS_ROOTS } from './venueTest.js';
 
 export { LABEL_LANGS, isQid };
 
@@ -70,9 +70,17 @@ export const POOL_LIMIT = 3000;
 // Classes
 // =============================================================================
 
-/** The whole `P279*` tree under `museum`, which is what the venue test tests against. */
-export function fetchMuseumClasses(sparql: SparqlFn): Promise<Set<string>> {
-  return fetchClassTree(sparql, MUSEUM_ROOT, 'museum classes');
+/**
+ * The classes a museum can be, which is what the venue test tests against: the whole `P279*`
+ * tree under each of `MUSEUM_CLASS_ROOTS`, `museum` and the house museum classes Wikidata's own
+ * tree does not reach.
+ */
+export async function fetchMuseumClasses(sparql: SparqlFn): Promise<Set<string>> {
+  const classes = new Set<string>();
+  for (const root of MUSEUM_CLASS_ROOTS) {
+    for (const cls of await fetchClassTree(sparql, root, 'museum classes')) classes.add(cls);
+  }
+  return classes;
 }
 
 // =============================================================================
@@ -725,7 +733,9 @@ export interface MuseumPart {
 /**
  * The museums each entity counts among its parts — what it lists as having
  * (`P527`) and what names it as the whole it is part of (`P361`) — with their
- * coordinates.
+ * coordinates. A museum is an item of a class under `MUSEUM_CLASS_ROOTS`, as the
+ * venue test reads it: Windsor Castle, a historic house museum, is the Royal
+ * Collection's house 32 km from its coordinate.
  *
  * For the door rule (#798): an entity whose museums stand across a city is an
  * organisation, not a building a visitor walks into. The Staatliche
@@ -752,7 +762,8 @@ export async function fetchMuseumParts(
     SELECT ?e ?part ?coord WHERE {
       VALUES ?e { ${values(qids)} }
       { ${standing('?e', 'P527', '?part')} } UNION { ${standing('?part', 'P361', '?e')} }
-      ?part wdt:P31/wdt:P279* wd:${MUSEUM_ROOT} ; wdt:P625 ?coord .
+      VALUES ?museum { ${values([...MUSEUM_CLASS_ROOTS])} }
+      ?part wdt:P31/wdt:P279* ?museum ; wdt:P625 ?coord .
       FILTER NOT EXISTS {
         ?part wdt:P576|wdt:P3999 ?gone .
         FILTER NOT EXISTS { ?part wdt:P571|wdt:P1619 ?again . FILTER(?again > ?gone) }

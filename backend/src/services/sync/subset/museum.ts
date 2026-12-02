@@ -17,7 +17,7 @@ import { pool } from '../../../db/index.js';
 import type { CompactStatement, CompactValue } from '../../dumps/wikidata/compactEntity.js';
 import type { EntityDetails, EntityEdges, MuseumPart, PoolWork, RawStatement } from '../museum/queries.js';
 import type { VenueHolding, WorkDetails } from '../museum/venueSideQueries.js';
-import { MUSEUM_ROOT } from '../wikidataQueries.js';
+import { MUSEUM_CLASS_ROOTS } from '../museum/venueTest.js';
 import { isQid, parseWktPoint, preferredCoordinate, preferredPicture } from '../wikidataUtils.js';
 import { BEST, entitiesOf, STANDING, termsOf, type Kept, type Terms } from './entities.js';
 import { subsetClassTree } from './kit.js';
@@ -234,7 +234,8 @@ export async function subsetMuseumParts(qids: string[]): Promise<Map<string, Mus
   if (!qids.length) return out;
   const candidates = await partCandidates(qids);
   const parts = await entitiesOf([...new Set([...candidates.values()].flatMap(set => [...set]))]);
-  const museums = await subsetClassTree(MUSEUM_ROOT);
+  const museums = new Set<string>();
+  for (const root of MUSEUM_CLASS_ROOTS) for (const cls of await subsetClassTree(root)) museums.add(cls);
   const museumAt = (part: string) => {
     const claims = parts.get(part)?.entity.claims;
     if (!claims || !itemsOf(bestStatements(claims.P31)).some(cls => museums.has(cls))) return null;

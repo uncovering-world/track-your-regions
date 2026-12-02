@@ -249,7 +249,8 @@ describe('the museum parts of a door candidate', () => {
     const flat = sent.replace(/\s+/g, ' ');
     expect(flat).toContain('ps:P527 ?part . FILTER NOT EXISTS { ?st527 pq:P582 ?ended } } UNION { ?part p:P361');
     expect(flat).toContain('FILTER NOT EXISTS { ?part wdt:P576|wdt:P3999 ?gone . FILTER NOT EXISTS { ?part wdt:P571|wdt:P1619 ?again . FILTER(?again > ?gone) } }');
-    expect(flat).toContain('?part wdt:P31/wdt:P279* wd:Q33506 ; wdt:P625 ?coord');
+    // A museum is of a class under museum or under a house museum class Wikidata's tree misses.
+    expect(flat).toContain('VALUES ?museum { wd:Q33506 wd:Q112132542 wd:Q2087181 wd:Q5755620 } ?part wdt:P31/wdt:P279* ?museum ; wdt:P625 ?coord');
     // Once per part, and an entity asked about with none answers an empty list.
     expect(parts.get('Q653002')).toEqual([{ qid: 'Q876610', lat: 51.3369, lon: 12.3886 }]);
     expect(parts.get('Q29286')).toEqual([]);

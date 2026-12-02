@@ -14,6 +14,7 @@
 
 import { why, type AdmissionWhy } from '@tyr/shared/admission';
 import { ART_CLASSES } from './artTest.js';
+import { MUSEUM_ROOT } from '../wikidataQueries.js';
 
 export interface VenueFacts {
   qid: string;
@@ -94,16 +95,29 @@ const BUILDING_SITE_CLASSES: ReadonlySet<string> = new Set(['Q16970', 'Q120560',
 
 /**
  * Museum classes that say the building itself is the museum: a palazzo museum, a historic house
- * museum (Wikidata holds two items of that name, both under `museum`). The Villa Farnesina is
- * typed `villa; palazzo museum`, and a visitor buys a ticket to it for Raphael's frescoes on its
- * walls; Antwerp Cathedral and the Church of Our Lady in Bruges are typed `museum` alone, and stay
- * churches, which the places-of-worship kind lists.
+ * museum (Wikidata holds two items of that name). The Villa Farnesina is typed `villa; palazzo
+ * museum`, and a visitor buys a ticket to it for Raphael's frescoes on its walls; Antwerp
+ * Cathedral and the Church of Our Lady in Bruges are typed `museum` alone, and stay churches,
+ * which the places-of-worship kind lists.
  */
 export const HOUSE_MUSEUM_CLASSES: Record<string, string> = {
   Q112132542: 'palazzo museum',
   Q2087181: 'historic house museum',
   Q5755620: 'historic house museum',
 };
+
+/**
+ * The roots of the classes a museum can be: the `P279*` tree under `museum`, and the tree under
+ * each house museum class beside it, whether or not Wikidata's own tree reaches that class.
+ * Wikidata makes the historic house museum Q2087181 an *instance* of `museum` and a subclass of
+ * `museum building` and `historic house`, so the tree under `museum` alone misses it, and with it
+ * the houses typed by it: Windsor Castle, Hampton Court Palace, Buckingham Palace, Holkham Hall.
+ * Without them the Royal Collection's museum parts would all stand beside its coordinate, and it
+ * would read as one house rather than the umbrella of several it is (ADR-0170).
+ * `fetchMuseumClasses`, `fetchMuseumParts` and Art Museums' lifetime reading (whether a venue's
+ * item is itself the museum, `LifetimeReading.membership`) read these roots.
+ */
+export const MUSEUM_CLASS_ROOTS: readonly string[] = [MUSEUM_ROOT, ...Object.keys(HOUSE_MUSEUM_CLASSES)];
 
 export type VenueResult = { pass: true } | { pass: false; why: AdmissionWhy };
 

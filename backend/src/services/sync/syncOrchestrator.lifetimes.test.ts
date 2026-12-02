@@ -79,7 +79,7 @@ describe('the places\' lifetimes a run reads (#1719)', () => {
   it('reads them once, by each item\'s item, and hands every item the map', async () => {
     vi.mocked(readLifetimes).mockResolvedValue(new Map([['1', STOOD]]));
     const processItem = vi.fn().mockResolvedValue(processed('updated'));
-    const reading = { membership: { house: 'Q33506' } };
+    const reading = { membership: { houses: ['Q33506'] } };
     await orchestrateSync(makeConfig({
       processItem, lifetimeItem: (item) => (item.id === '1' ? 'Q214944' : null), lifetimeReading: reading,
     }), 1);
