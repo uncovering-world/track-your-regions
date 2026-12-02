@@ -65,10 +65,12 @@ export async function subsetClassTree(root: string): Promise<Set<string>> {
  * The sites of the Wikimedia projects that end in `wiki` and are no Wikipedia
  * edition, which `wikibase:wikiGroup "wikipedia"` leaves out of the live
  * count. Every other `…wiki` site is one edition (`enwiki`, `simplewiki`).
+ * Abstract Wikipedia (`abstractwiki`) writes in no language of its own, so it
+ * is no edition either.
  */
 export const NOT_WIKIPEDIA = [
   'commonswiki', 'specieswiki', 'metawiki', 'wikidatawiki', 'mediawikiwiki', 'sourceswiki', 'wikimaniawiki',
-  'foundationwiki', 'incubatorwiki', 'outreachwiki', 'wikifunctionswiki',
+  'foundationwiki', 'incubatorwiki', 'outreachwiki', 'wikifunctionswiki', 'abstractwiki',
 ];
 
 /** How many Wikipedia editions write about each item, 0 where none does, as `fetchWikipediaEditions` answers. */
