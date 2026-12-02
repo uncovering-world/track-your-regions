@@ -542,7 +542,7 @@ walked from Wikidata each run and no constant could hold them. A membership whos
 kind asks no such question holds no answer, which reads as none, the conservative reading.
 A membership the run never wrote its reads for is one the rule never reached, and is not
 asked here. The
-museum tree, walked from Wikidata each run, is the rule's alone. The one row it leaves alone is the
+museum classes, read from Wikidata each run (`fetchMuseumClasses`), are the rule's alone. The one row it leaves alone is the
 one the writers leave alone: an admission a curator pinned by overriding the
 refusal, since naming that row every run would be the rule arguing back. The
 remedy is a live run of the source, which refuses the row with the reason and
