@@ -119,9 +119,9 @@ export interface DrawnItems {
   named: string[];
   /** The other items the `{{mapshape}}`s on those regions' Wikivoyage pages list. */
   listed: string[];
-  /** The items of the places Bridges & engineering marvels offers, whose line places them (ADR-0212, `db/pathWriter.ts`). */
+  /** The items of the places Bridges & engineering marvels admits, passed or waiting for a curator, whose line places them (ADR-0212, ADR-0235, `db/pathWriter.ts`). */
   lined: string[];
-  /** The items of the squares Squares & streets offers, whose area is their outline (ADR-0232 decision 2, `siteOutlines.ts`). */
+  /** The items of the squares Squares & streets admits, passed or waiting for a curator, whose area is their outline (ADR-0232 decision 2, ADR-0235, `siteOutlines.ts`). */
   surfaced: string[];
 }
 
@@ -135,11 +135,14 @@ export interface DrawnItems {
  * often districts no import names. An item an import names or a page lists
  * for the first time is drawn from the next build; until then the region is
  * matched by its markers. Beside them, the items of the bridges, tunnels,
- * dams and aqueducts Bridges & engineering marvels offers, whose line is
+ * dams and aqueducts Bridges & engineering marvels admits, whose line is
  * read from the layer after the swap and places them (ADR-0212), and the
- * items of the squares Squares & streets offers, whose area is read as their
- * outline after the swap (ADR-0232 decision 2): those are no region's, so the
- * store of region shapes never reads them.
+ * items of the squares Squares & streets admits, whose area is read as their
+ * outline after the swap (ADR-0232 decision 2): an arrival still waiting for
+ * a curator among them, so a waiting square's card shows its surface and a
+ * waiting bridge holds its line for its placement (ADR-0235); no card draws a
+ * line yet (#1969).
+ * Those are no region's, so the store of region shapes never reads them.
  */
 export async function drawnItems(): Promise<DrawnItems> {
   const result = await pool.query<{ item: string | null; source_url: string | null }>(

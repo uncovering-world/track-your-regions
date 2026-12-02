@@ -22,7 +22,7 @@
  *    objects it kept whole for the region items `drawnItems` lists, the
  *    `named` and `listed` ones (`layerShapes.ts`, ADR-0157);
  * 6. reads the line of each bridge, tunnel, dam and aqueduct Bridges &
- *    engineering marvels offers from the objects it kept whole for its
+ *    engineering marvels admits from the objects it kept whole for its
  *    `lined` items, and places every place a line decides
  *    (`db/pathWriter.ts`, ADR-0212);
  * 7. reads the outline of each World Heritage site from the areas tagged
@@ -289,7 +289,7 @@ async function regionShapesFrom(items: DrawnItems, options: LayerBuildOptions): 
 }
 
 /**
- * Read the lines of the places Bridges & engineering marvels offers from the
+ * Read the lines of the places Bridges & engineering marvels admits from the
  * layer just swapped in, current to `currentTo`, then place every place a
  * line decides (`placedByLines`, ADR-0212), and say what happened. Every such
  * place is placed on every build, not only the ones whose line changed: the

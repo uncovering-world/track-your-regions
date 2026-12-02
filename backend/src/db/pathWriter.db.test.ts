@@ -16,8 +16,8 @@ import { assignRegionsForExperiences } from '../services/sync/regionAssignmentSe
  * Denmark into Sweden; its item is carried by a motorway, the bridge's own
  * outline, a train route, a pipeline laid along the crossing into B's far
  * side, the lake behind it, a road of the same item 6.7 km away and a bridge
- * relation naming the river that passes under it. A dam
- * waiting for a curator (9835) sits beside it. Fixture items,
+ * relation naming the river that passes under it. A dam (9835) and a tunnel
+ * (9836) waiting for a curator sit beside it, the tunnel refused. Fixture items,
  * not real ones. Everything is deleted before and after; the dependants
  * cascade.
  */
@@ -28,7 +28,8 @@ const LEAF_A = 9832;
 const LEAF_B = 9833;
 const BRIDGE = 9834;
 const DAM = 9835;
-const PLACES = [BRIDGE, DAM];
+const TUNNEL = 9836;
+const PLACES = [BRIDGE, DAM, TUNNEL];
 const ITEM = (place: number) => `Q${place}001`;
 const AT = new Date('2026-11-14T00:00:00Z');
 
@@ -181,7 +182,7 @@ describe("a bridge's line from the OpenStreetMap layer (ADR-0212)", () => {
     expect((await line(BRIDGE)).at).toEqual(later);
   });
 
-  it('takes the line away from a place whose objects are gone, or that its kind no longer offers', async () => {
+  it('takes the line away from a place whose objects are gone, or that its kind refuses', async () => {
     await layer(BRIDGE);
     await written();
     await pool.query('DELETE FROM osm_objects WHERE osm_id BETWEEN 98340001 AND 98349999');
@@ -196,13 +197,23 @@ describe("a bridge's line from the OpenStreetMap layer (ADR-0212)", () => {
     expect(await line(BRIDGE)).toEqual(NO_LINE);
   });
 
-  it('draws no line for a place waiting for a curator', async () => {
+  it('draws the line of a place waiting for a curator, so its card shows the crossing (ADR-0235)', async () => {
     await bridge(DAM, 10.45, 50.0, 'pending');
     await layer(DAM, OBJECTS.slice(0, 1).map(([t, id, tags, wkt]) => [t, id + 100, tags, wkt]));
 
+    expect(await written()).toEqual([DAM]);
+    expect(await line(DAM)).toMatchObject({ refs: ['way/98340101'], missing: false });
+    expect(await linedItems(sourceId)).toEqual(expect.arrayContaining([ITEM(DAM), ITEM(BRIDGE)]));
+  });
+
+  it('draws no line for a waiting place its kind refuses, and keeps none of its objects whole', async () => {
+    await bridge(TUNNEL, 10.45, 50.0, 'pending');
+    await pool.query(`UPDATE ${MEMBERSHIPS} SET admission = 'refused' WHERE experience_id = $1`, [TUNNEL]);
+    await layer(TUNNEL, OBJECTS.slice(0, 1).map(([t, id, tags, wkt]) => [t, id + 200, tags, wkt]));
+
     expect(await written()).toEqual([]);
-    expect(await line(DAM)).toEqual(NO_LINE);
-    expect(await linedItems(sourceId)).not.toContain(ITEM(DAM));
+    expect(await line(TUNNEL)).toEqual(NO_LINE);
+    expect(await linedItems(sourceId)).not.toContain(ITEM(TUNNEL));
     expect(await linedItems(sourceId)).toContain(ITEM(BRIDGE));
   });
 

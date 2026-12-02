@@ -12,14 +12,17 @@ import { placedByOutlines, surfacedItems, writeSiteOutlines } from './siteOutlin
  * carries the component's reference; a site whose number only a site relation
  * carries (Bremen's Town Hall and Roland's, its two buildings as members);
  * and a square drawn as a multipolygon carrying its item (Naqsh-e Jahan Square's), beside an area of
- * the same item in another city. Fixture numbers and items, not real ones;
+ * the same item in another city; and two squares waiting for a curator, one
+ * of them refused. Fixture numbers and items, not real ones;
  * everything is deleted before and after, the dependants cascade.
  */
 
 const SITE = 9850;
 const GROUPED = 9851;
 const SQUARE = 9852;
-const PLACES = [SITE, GROUPED, SQUARE];
+const WAITING = 9853;
+const REFUSED = 9854;
+const PLACES = [SITE, GROUPED, SQUARE, WAITING, REFUSED];
 const WORLD_VIEW = 9850;
 const REGION = 985001;
 const AT = new Date('2026-11-30T00:00:00Z');
@@ -31,7 +34,9 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM world_views WHERE id = $1', [WORLD_VIEW]);
 }
 
-async function place(id: number, source: number, ref: string, type: string | null, lon: number, lat: number): Promise<void> {
+async function place(
+  id: number, source: number, ref: string, type: string | null, lon: number, lat: number, state: 'auto' | 'pending' = 'auto',
+): Promise<void> {
   await pool.query(
     `INSERT INTO experiences (id, source_id, external_id, name, location)
      VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint($5, $6), 4326))`,
@@ -39,8 +44,8 @@ async function place(id: number, source: number, ref: string, type: string | nul
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, type, curation_state, published_at)
-     SELECT $1, s.kind_id, s.id, $2, $3, 'auto', NOW() FROM experience_sources s WHERE s.id = $4`,
-    [id, ref, type, source],
+     SELECT $1, s.kind_id, s.id, $2, $3, $5::text, CASE WHEN $5::text = 'auto' THEN NOW() END FROM experience_sources s WHERE s.id = $4`,
+    [id, ref, type, source, state],
   );
 }
 
@@ -153,5 +158,39 @@ describe("a site's and a square's outline from the layer (ADR-0232 decision 2)",
     await pool.query(`DELETE FROM record_geometries WHERE experience_id = $1`, [SITE]);
     expect((await pool.query('SELECT boundary FROM experiences WHERE id = $1', [SITE])).rows).toEqual([{ boundary: null }]);
     expect(await placedByOutlines()).toContain(SITE);
+  });
+});
+
+describe("a square waiting for a curator, outlined for its card (ADR-0235)", () => {
+  /** A waiting square and its area beside the fixture's, both carrying the waiting square's item. */
+  const waiting = async (id: number, item: string, osmId: number) => {
+    await place(id, 9, item, 'square', 13.3777, 52.5163, 'pending');
+    await object('W', osmId, { place: 'square', wikidata: item }, square(13.3772, 52.5158, 0.001));
+  };
+
+  it("reads the outline of a square its kind admits though no curator has passed it, and keeps its item's objects whole", async () => {
+    await waiting(WAITING, 'Q985300', 98500010);
+    const written = await writeSiteOutlines(AT);
+    expect(written.changed.filter(id => PLACES.includes(id))).toEqual([SITE, SQUARE, WAITING]);
+    expect((await outlines()).find(row => row.experience_id === WAITING)?.object_refs).toEqual(['way/98500010']);
+    expect((await pool.query('SELECT boundary IS NOT NULL AS outlined FROM experiences WHERE id = $1', [WAITING])).rows)
+      .toEqual([{ outlined: true }]);
+    expect(await surfacedItems()).toEqual(expect.arrayContaining(['Q985200', 'Q985300']));
+  });
+
+  it('reads none for a waiting square its kind refuses, and takes it away once a curator says no', async () => {
+    await waiting(REFUSED, 'Q985400', 98500011);
+    await pool.query(`UPDATE source_records SET admission = 'refused' WHERE experience_id = $1`, [REFUSED]);
+    await writeSiteOutlines(AT);
+    expect((await outlines()).map(row => row.experience_id)).not.toContain(REFUSED);
+    expect(await surfacedItems()).not.toContain('Q985400');
+
+    // Admitted and outlined while it waits; a curator's no is written as the rule's refusal is.
+    await pool.query(`UPDATE source_records SET admission = 'admitted' WHERE experience_id = $1`, [REFUSED]);
+    await writeSiteOutlines(AT);
+    expect((await outlines()).map(row => row.experience_id)).toContain(REFUSED);
+    await pool.query(`UPDATE source_records SET admission = 'refused' WHERE experience_id = $1`, [REFUSED]);
+    expect((await writeSiteOutlines(AT)).changed).toContain(REFUSED);
+    expect((await outlines()).map(row => row.experience_id)).not.toContain(REFUSED);
   });
 });

@@ -132,17 +132,18 @@ describe('the layer selection', () => {
     expect(await drawnItems()).toEqual({ named: ['Q1000001'], listed: [], lined: [], surfaced: [] });
   });
 
-  it('draws whole the objects of each bridge, tunnel or dam Bridges & engineering marvels offers, whose line places it (ADR-0212)', async () => {
+  it('draws whole the objects of each bridge, tunnel or dam Bridges & engineering marvels admits, waiting or passed, whose line places it (ADR-0212, ADR-0235)', async () => {
     pages.wikitext = null;
     query.mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [{ item: 'Q44440' }, { item: 'Q297871' }] })
       .mockResolvedValueOnce({ rows: [] });
     expect(await drawnItems()).toEqual({ named: [], listed: [], lined: ['Q44440', 'Q297871'], surfaced: [] });
     const [sql, params] = query.mock.calls.at(-2) as [string, unknown[]];
     expect(params).toEqual([8]);
-    expect(sql).toMatch(/m\.source_id = \$1 AND m\.admission <> 'refused' AND m\.curation_state <> 'pending'/);
+    expect(sql).toMatch(/m\.source_id = \$1 AND m\.admission <> 'refused' AND m\.kind_id IS NOT NULL/);
+    expect(sql).not.toMatch(/curation_state/);
   });
 
-  it('draws whole the objects of each square Squares & streets offers, whose area is its outline (ADR-0232 decision 2)', async () => {
+  it('draws whole the objects of each square Squares & streets admits, waiting or passed, whose area is its outline (ADR-0232 decision 2, ADR-0235)', async () => {
     pages.wikitext = null;
     // Naqsh-e Jahan Square's item.
     query.mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] })
@@ -150,6 +151,7 @@ describe('the layer selection', () => {
     expect(await drawnItems()).toEqual({ named: [], listed: [], lined: [], surfaced: ['Q4519'] });
     const [sql, params] = query.mock.calls.at(-1) as [string, unknown[]];
     expect(params).toEqual([9]);
-    expect(sql).toMatch(/m\.type = 'square'/);
+    expect(sql).toMatch(/m\.type = 'square' AND m\.admission <> 'refused' AND m\.kind_id IS NOT NULL/);
+    expect(sql).not.toMatch(/curation_state/);
   });
 });
