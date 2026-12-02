@@ -1,7 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../../db/index.js';
 import { readershipWindow } from './readershipBuild.js';
-import { burstsAmong, readAtLeast, readersAtRank, readershipYear, readWorks } from './workReadership.js';
+import { burstsAmong, editionViews, readAtLeast, readersAtRank, readershipYear, readWorks } from './workReadership.js';
 
 /**
  * A work's year read back from the readership tables (ADR-0055, ADR-0056),
@@ -97,6 +97,12 @@ describe('a work read back from the readership year', () => {
     // English counts; German is a machine's, and West Frisian is no counted edition.
     expect(views.get(WORK)).toBe(12_000);
     expect([...counted.get(WORK)!]).toEqual(['enwiki']);
+  });
+
+  it("reads each counted edition's views of a work, the machine's pair too, for the article a link chooses (#2717)", async () => {
+    const year = (await readershipYear())!;
+    const views = await editionViews(year, [WORK, TOP]);
+    expect(views).toEqual(new Map([[WORK, new Map([['enwiki', 12_000], ['dewiki', 12_000]])]]));
   });
 
   it('flags the year read in one month, and not the steady one', async () => {

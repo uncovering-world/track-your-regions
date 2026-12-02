@@ -107,6 +107,31 @@ export async function readWorks(
 }
 
 /**
+ * The year's views of each item's article in each edition the year counts,
+ * raw: which of a work's articles its readers read most, for the link a work
+ * with no English article and none in its museum's language shows (#2717).
+ * Decision 3 sets no pair aside here, since a link is chosen and nothing is
+ * admitted by it; an item read in no counted edition is absent.
+ */
+export async function editionViews(year: ReadershipYear, items: readonly string[]): Promise<Map<string, Map<string, number>>> {
+  const out = new Map<string, Map<string, number>>();
+  if (!items.length) return out;
+  const result = await pool.query<{ item: string; site: string; views: string }>(
+    `SELECT item, site, sum(views) AS views
+       FROM readership_months
+      WHERE item = ANY($1::text[]) AND site = ANY($2::text[]) AND month = ANY($3::date[])
+      GROUP BY item, site`,
+    [items, year.editions, year.months],
+  );
+  for (const row of result.rows) {
+    const sites = out.get(row.item) ?? new Map<string, number>();
+    sites.set(row.site, Number(row.views));
+    out.set(row.item, sites);
+  }
+  return out;
+}
+
+/**
  * The items the year reads at least `views` times over the editions a door
  * counts, in fewer than `belowEditions` of them (#1757): the places under a
  * pool's floor, asked of the readership before anything is asked of Wikidata.

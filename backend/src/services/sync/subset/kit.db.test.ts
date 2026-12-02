@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { pool } from '../../../db/index.js';
-import { fetchClassTree, fetchEnglishArticles, fetchSubclasses, fetchWikipediaEditions } from '../wikidataQueries.js';
+import { fetchClassTree, fetchEnglishArticles, fetchSubclasses, fetchWikipediaArticles, fetchWikipediaEditions } from '../wikidataQueries.js';
 import { subsetNamesOf } from './kit.js';
 import { subsetDoor } from './reader.js';
 
@@ -83,6 +83,14 @@ describe('the shared questions, read from the subset (#1458)', () => {
   it("answers an item's English article by the address the live service names, and nothing where English has none (#1608)", async () => {
     const articles = await fetchEnglishArticles(door, [MONA_LISA, STELE_OF_LEMNOS, LEONARDO]);
     expect(articles).toEqual(new Map([[MONA_LISA, 'https://en.wikipedia.org/wiki/Mona_Lisa']]));
+  });
+
+  it("answers every Wikipedia article of an item by site, another project's never, and nothing for an item with none (#2717)", async () => {
+    const articles = await fetchWikipediaArticles(door, [MONA_LISA, STELE_OF_LEMNOS, LEONARDO]);
+    expect(articles).toEqual(new Map([
+      [MONA_LISA, { enwiki: 'Mona Lisa', frwiki: 'La Joconde', simplewiki: 'Mona Lisa' }],
+      [STELE_OF_LEMNOS, { frwiki: 'Stèle de Lemnos' }],
+    ]));
   });
 });
 

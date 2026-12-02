@@ -34,9 +34,9 @@
 
 import { readsSubset } from '../subset/reader.js';
 import { REGIONAL_QUALIFIERS, subsetLanguageFacts, type LanguageFacts } from '../subset/ownLanguage.js';
-import { chunk, standing, values, type SparqlFn } from '../wikidataQueries.js';
+import { chunk, EDITION_SITE, fetchWikipediaArticles, standing, values, type SparqlFn } from '../wikidataQueries.js';
 import { extractQid, isQid } from '../wikidataUtils.js';
-import { editionHost, wikiOfHost, wikiOfLanguage } from '../../wikipediaEditionNames.js';
+import { editionHost, wikiOfLanguage } from '../../wikipediaEditionNames.js';
 import { codesOfLanguages, type LanguageNode } from './languageCodes.js';
 
 const BATCH = 50;
@@ -86,9 +86,6 @@ function addOnce(map: Map<string, string[]>, key: string, value: string): void {
   if (!list.includes(value)) list.push(value);
   map.set(key, list);
 }
-
-/** An edition's address as the live query service names its site: `https://ru.wikipedia.org/`. */
-const SITE = /^https:\/\/([a-z][a-z-]{1,15})\.wikipedia\.org\/$/;
 
 /** Each place's standing countries and each country's nationwide official languages, live, in item order. */
 async function liveLanguagesOf(sparql: SparqlFn, qids: string[]): Promise<Pick<LanguageFacts, 'countries'> & { languagesOf: Map<string, string[]> }> {
@@ -151,37 +148,17 @@ async function liveEditionCodes(sparql: SparqlFn, codes: string[]): Promise<Set<
       VALUES ?site { ${hosts.map((host) => `<https://${host}.wikipedia.org/>`).join(' ')} }
       ?site wikibase:wikiGroup "wikipedia" .
     }`, { kind: 'edges', label: `which of ${hosts.length} language codes name a Wikipedia` });
-  const known = new Set(answer.map((row) => SITE.exec(row.site?.value ?? '')?.[1]).filter((host): host is string => Boolean(host)));
+  const known = new Set(answer.map((row) => EDITION_SITE.exec(row.site?.value ?? '')?.[1]).filter((host): host is string => Boolean(host)));
   return new Set(codes.filter((code) => known.has(hostOf.get(code)!)));
-}
-
-/** Each place's Wikipedia articles, live, by site. */
-async function liveSitelinks(sparql: SparqlFn, qids: string[]): Promise<Map<string, Record<string, string>>> {
-  const out = new Map<string, Record<string, string>>();
-  for (const batch of chunk(qids, BATCH)) {
-    const answer = await sparql(`
-      SELECT ?e ?site ?title WHERE {
-        VALUES ?e { ${values(batch)} }
-        ?article schema:about ?e ; schema:isPartOf ?site ; schema:name ?title .
-        ?site wikibase:wikiGroup "wikipedia" .
-      }`, { kind: 'edges', label: `the Wikipedia articles of ${batch.length} places` });
-    for (const row of answer) {
-      const place = extractQid(row.e?.value ?? '');
-      const host = SITE.exec(row.site?.value ?? '')?.[1];
-      const title = row.title?.value;
-      if (isQid(place) && host && title) out.set(place, { ...out.get(place), [wikiOfHost(host)]: title });
-    }
-  }
-  return out;
 }
 
 /**
  * The facts live: the places' countries and their languages, each language's
  * code by the same walk as the subset's (`codesOfLanguages`), and the places'
- * articles. Countries, languages and parents are taken in item order, the
- * live answer keeping none.
+ * articles unless `articles` is false. Countries, languages and parents are
+ * taken in item order, the live answer keeping none.
  */
-async function fetchLanguageFacts(sparql: SparqlFn, qids: string[]): Promise<LanguageFacts> {
+async function fetchLanguageFacts(sparql: SparqlFn, qids: string[], { articles = true } = {}): Promise<LanguageFacts> {
   const { countries, languagesOf } = await liveLanguagesOf(sparql, qids);
   const codesOf = await codesOfLanguages(
     [...new Set([...languagesOf.values()].flat())],
@@ -191,7 +168,22 @@ async function fetchLanguageFacts(sparql: SparqlFn, qids: string[]): Promise<Lan
   const languages = new Map<string, string[]>([...languagesOf].map(([country, official]) => [
     country, [...new Set(official.flatMap((language) => codesOf.get(language) ?? []))],
   ]));
-  return { countries, languages, sitelinks: countries.size ? await liveSitelinks(sparql, [...countries.keys()]) : new Map() };
+  const sitelinks = articles && countries.size ? await fetchWikipediaArticles(sparql, [...countries.keys()]) : new Map();
+  return { countries, languages, sitelinks };
+}
+
+/**
+ * The Wikimedia language codes of each place's countries, country by country
+ * and language by language, each once: what a work's link is read in where it
+ * has no English article, the museum that holds it being the place (#2717). A
+ * place whose countries name no language with an edition has none.
+ */
+export async function fetchCountryLanguages(sparql: SparqlFn, qids: string[]): Promise<Map<string, string[]>> {
+  const asked = [...new Set(qids)];
+  if (!asked.length) return new Map();
+  const facts = readsSubset(sparql) ? await subsetLanguageFacts(asked) : await fetchLanguageFacts(sparql, asked, { articles: false });
+  return new Map(asked.map((qid) => [qid, [...new Set((facts.countries.get(qid) ?? [])
+    .flatMap((country) => facts.languages.get(country) ?? []))]] as const));
 }
 
 /**

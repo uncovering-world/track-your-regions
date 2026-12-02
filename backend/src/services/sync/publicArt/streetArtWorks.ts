@@ -23,7 +23,7 @@ import { readPreviousPlacements } from '../museumSyncService.js';
 import { upsertVenueTreasures } from '../museum/treasureWriter.js';
 import { measureWorksCoverage, worksCoverageSkipReason } from '../museum/worksCoverage.js';
 import { fetchWorksByIds, type WorkDetails } from '../museum/venueSideQueries.js';
-import { withEnglishArticles } from '../museum/worksCollector.js';
+import { withArticles } from '../museum/workArticles.js';
 import { ICONIC_SITELINKS } from '../museum/tier1.js';
 import { readContent, readershipDoorFor, type ReadershipDoor } from '../readershipDoor.js';
 import { readStoredTreasureCredits, type ImageCredit, type StoredCredit } from '../imageCredit.js';
@@ -131,8 +131,8 @@ export function streetArtContents(sourceId: number, logPrefix: string): PlaceCon
         ? await openDoor(kept.map((d) => ({ qid: d.work.qid, sitelinks: d.work.sitelinks })))
         : null;
       const shown = new Map(kept.map((d) => [d.work.qid, readContent(d.work, door)]));
-      await withEnglishArticles(run, [...shown.values()]);
       byPlace = worksByPlace(holdings, shown);
+      await withArticles(run, [...byPlace].map(([place, works]) => ({ place, works })));
 
       const labelOf = new Map(items.map((item) => [item.qid, item.label]));
       console.log(`${logPrefix} What the street-art places hold: ${[...byPlace]

@@ -297,10 +297,11 @@ export interface ProcessedContent {
    */
   placedBy?: 'shelf' | 'venue_side';
   /**
-   * The work's English Wikipedia article (#1608), which the card links instead
-   * of Wikidata's redirect. **Absent** where the run did not ask, and the row
-   * keeps what it holds; **`null`** where the run asked and the work has none;
-   * a URL otherwise (`treasures.wikipedia_url`, `wikipedia_read_at`).
+   * The Wikipedia article the work links (#1608, #2717): English where it has
+   * one, else in its museum's language, else the one most read
+   * (`museum/workArticles.ts`). **Absent** where the run did not ask, and the
+   * row keeps what it holds; **`null`** where the run asked and the work has
+   * none; a URL otherwise, whose host is its edition (`treasures.wikipedia_url`).
    */
   wikipediaUrl?: string | null;
   /**

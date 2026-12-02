@@ -76,15 +76,16 @@ export function picturesOf(statements: CompactStatement[] | undefined): string[]
 }
 
 /**
- * An English Wikipedia article's URL as WDQS writes it (`schema:about`):
- * spaces as underscores, escaped as MediaWiki's `wfUrlencode` escapes a
- * title, which leaves `;:@$!*(),/~` as they are.
+ * A Wikipedia article's URL as WDQS writes it (`schema:about`): spaces as
+ * underscores, escaped as MediaWiki's `wfUrlencode` escapes a title, which
+ * leaves `;:@$!*(),/~` as they are. English unless `host` names another
+ * edition (`de`, `be-tarask`).
  */
-export function articleUrl(title: string): string {
+export function articleUrl(title: string, host = 'en'): string {
   const escaped = encodeURIComponent(title.replace(/ /g, '_'))
     .replace(/'/g, '%27')
     .replace(/%3B|%40|%24|%21|%2A|%28|%29|%2C|%2F|%7E|%3A/gi, code => decodeURIComponent(code));
-  return `https://en.wikipedia.org/wiki/${escaped}`;
+  return `https://${host}.wikipedia.org/wiki/${escaped}`;
 }
 
 const EARTH = 'http://www.wikidata.org/entity/Q2';
