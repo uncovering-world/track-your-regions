@@ -318,7 +318,8 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0229](0229-a-museum-of-archaeology-keeps-the-old-sculpture-the-find-rule-refuses.md) | A museum of archaeology keeps the old sculpture the find rule refuses | Accepted | 2026-12-02 |
 | [0230](0230-a-museums-first-works-pass-the-gate.md) | A museum's first works pass the gate | Accepted — decision 1 narrowed by [0231](0231-a-sources-first-works-are-counted-against-its-own-works.md) | 2026-12-02 |
 | [0231](0231-a-sources-first-works-are-counted-against-its-own-works.md) | A source's first works are counted against its own works | Accepted | 2026-12-02 |
-| [0232](0232-a-place-holds-its-ground-each-sources-geometry-is-its-records-and-the-point-tables-go.md) | A place holds its ground, each source's geometry is its record's, and the point tables go | Accepted | 2026-12-02 |
+| [0232](0232-a-place-holds-its-ground-each-sources-geometry-is-its-records-and-the-point-tables-go.md) | A place holds its ground, each source's geometry is its record's, and the point tables go | Accepted — decision 2 narrowed by [0233](0233-an-outline-from-the-layer-is-read-only-from-an-area-object.md) | 2026-12-02 |
+| [0233](0233-an-outline-from-the-layer-is-read-only-from-an-area-object.md) | An outline from the layer is read only from area geometry, never a hull | Accepted | 2026-12-02 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR
