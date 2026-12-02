@@ -4860,6 +4860,26 @@ beside it or not — and, for a holy place that is no building, its faiths and w
   report reads as "gained Bamberg Horseman (handed over by Public art: inside Bamberg
   Cathedral: …)". A hand-over is read only after the refusing run has recorded it, so the next run
   of the venue's kind is the first to take it.
+- **A place a museum holds is the museum's work** (#2721, ADR-0102). Places of worship and
+  Archaeology refuse what an admitted museum holds, once their rules and tiers have decided
+  (`refuseHeldInMuseums`, `places/heldInMuseum.ts`). The Temple of Dendur has stood in the
+  Metropolitan Museum since 1978 and the Pergamon Altar in the Pergamon Museum since 1930, and a
+  traveller sees each as an exhibit. Held means a `P276` or `P195`, best rank and with no end, that
+  names an item admitted as a museum: Art Museums' places and Archaeology's museums, a pending
+  arrival included (`readAdmittedMuseums`), with this run's own museums for Archaeology. A
+  collection holds a building whatever its location says, unlike a statue's in Public art
+  (`ownedElsewhere`): the Temple of Ellesyia is in the Museo Egizio's collection and located in a
+  room of it. The statements are the pass's gather's where it read the item, and only the rest is
+  asked (`statementsThrough`). The refusal is "inside <museum>" for a location, or "held by
+  <museum>" for a collection alone, and carries the museums as `heldIn`, so the orchestrator
+  records the hand-over and the museum's works run places the item. A place in situ stays: neither
+  statement names a museum, as Akrotiri's location names its village, or the museum was built
+  around it. The item is part of (`P361`) the museum, as St
+  George's Chapel is part of Windsor Castle, which Wikidata types a historic house museum. Or the
+  museum is located in or part of the item, as the Museum of Fine Arts of Lyon is located in the
+  Palais Saint-Pierre. Archaeology's own museum rows are not asked. A kind's refusals are no
+  hand-over to itself, so the Pergamon Altar stays at the Pergamon Museum, which only Archaeology
+  admits, through Archaeology's own venue-side read.
 - **What it is**, before whether it is ours: a class of `WORSHIP_KILL_CLASSES` refuses the row
   whatever else it carries, because the Temple Mount is a hill though it is also a mosque. A
   `destroyed building or structure` refuses nothing: it ends the place's standing unless the class
