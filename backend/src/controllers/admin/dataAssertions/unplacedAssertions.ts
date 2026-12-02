@@ -199,36 +199,6 @@ const offeredPlaceInNoRegion: CatalogueAssertion = {
 };
 
 /**
- * A place whose outline lies more than a kilometre from its point.
- *
- * Such an outline is another object of the same name, which the site door
- * matched by its item: the Pergamon Altar stands in Berlin and its outline is
- * the ancient city's in Izmir, 1,827 km away; Trelleborg's is the Swedish
- * town's, 119 km from the Danish fortress. It places nothing
- * (`outline_reaches_place()`, ADR-0207), so the place keeps the regions its
- * point gives, but it is still drawn around a place it is not. 100 places on
- * the development catalogue (2026-11-15).
- */
-const outlineAwayFromItsPlace: CatalogueAssertion = {
-  id: 'outline-away-from-its-place',
-  area: 'regions',
-  title: 'A place whose outline lies away from its point',
-  kind: 'invariant',
-  meaning:
-    'The outline drawn for this place lies more than 1 km from its point, so it is most likely the outline '
-    + 'of another place of the same name. It does not decide the regions the place is listed in, but it is '
-    + 'still drawn. A developer looks at how the site door matched it.',
-  sql: `SELECT e.id AS experience_id,
-               e.name AS experience_name,
-               round(ST_Distance(e.boundary::geography, e.location::geography))::int AS metres
-          FROM experiences e
-         WHERE e.boundary IS NOT NULL AND NOT outline_reaches_place(e.boundary, e.location)
-         ORDER BY metres DESC, e.name`,
-  describe: row => `${text(row, 'experience_name')}: its outline lies ${distance(count(row, 'metres'))} `
-    + `from its point (experience ${count(row, 'experience_id')})`,
-};
-
-/**
  * A place's automatic region row its points no longer give, a row they give
  * that the place lacks, or a row whose listing says otherwise.
  *
@@ -327,5 +297,5 @@ const wholeLeavesOutOfStep: CatalogueAssertion = {
 };
 
 export const unplacedAssertions: CatalogueAssertion[] = [
-  heldByNoRegion, offeredPlaceInNoRegion, outlineAwayFromItsPlace, placeRegionsOutOfStep, wholeLeavesOutOfStep,
+  heldByNoRegion, offeredPlaceInNoRegion, placeRegionsOutOfStep, wholeLeavesOutOfStep,
 ];

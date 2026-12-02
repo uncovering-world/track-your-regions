@@ -83,6 +83,7 @@ import { workAssertions } from './workAssertions.js';
 import { regionGeometryAssertions } from './regionGeometryAssertions.js';
 import { borderPlacementAssertions } from './borderPlacementAssertions.js';
 import { unplacedAssertions } from './unplacedAssertions.js';
+import { outlineAssertions } from './outlineAssertions.js';
 import { closureAssertions } from './closureAssertions.js';
 
 export type { AnyAssertion, AssertionRow, CatalogueAssertion } from './assertion.js';
@@ -686,6 +687,7 @@ export const catalogueAssertions: CatalogueAssertion[] = [
   listedWithNowhereToGo,
   visitsOnPlacesNoReaderIsShown,
   ...unplacedAssertions,
+  ...outlineAssertions,
   ...regionGeometryAssertions,
   ...borderPlacementAssertions,
   ...divisionTreeAssertions,

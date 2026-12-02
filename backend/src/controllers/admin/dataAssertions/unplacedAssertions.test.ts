@@ -129,19 +129,6 @@ describe("a place's region row its points no longer give", () => {
   });
 });
 
-describe('a place whose outline lies away from its point', () => {
-  const assertion = byId('outline-away-from-its-place');
-
-  it('asks the question placement asks of an outline, so the two cannot disagree (ADR-0207)', () => {
-    expect(collapse(assertion.sql)).toContain('NOT outline_reaches_place(e.boundary, e.location)');
-  });
-
-  it('says how far the outline lies, in the unit a curator reads', () => {
-    expect(assertion.describe({ experience_id: 22747, experience_name: 'Pergamon Altar', metres: 1_826_900 }))
-      .toBe('Pergamon Altar: its outline lies 1826.9 km from its point (experience 22747)');
-  });
-});
-
 describe("a whole's leaf its parts no longer give", () => {
   const assertion = byId('whole-leaves-out-of-step');
   const sql = collapse(assertion.sql);
