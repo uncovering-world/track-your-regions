@@ -1,0 +1,125 @@
+import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { pool } from '../../../db/index.js';
+import { outlineAssertions } from './outlineAssertions.js';
+
+/**
+ * The checks of each source's outline of a place (ADR-0232 decision 2), against
+ * PostgreSQL. The fixture is a World Heritage site in the shape of Mount
+ * Carmel's on the development catalogue: inscribed with 54 ha, its World
+ * Heritage record holding the caves' outline or none, and its Archaeology
+ * record a park around them many times that. Ids are the fixture's own, deleted before and after.
+ */
+
+const SITE = 9790;
+const PLACES = [SITE];
+const WORLD_HERITAGE = 1;
+const ARCHAEOLOGY = 5;
+/** About 54 ha around the point, the inscribed caves. */
+const CAVES = 'POLYGON((34.96 32.665, 34.9675 32.665, 34.9675 32.6714, 34.96 32.6714, 34.96 32.665))';
+/** A park ten times the caves, around the same point. */
+const PARK = 'POLYGON((34.94 32.65, 34.98 32.65, 34.98 32.685, 34.94 32.685, 34.94 32.65))';
+/** The same name 50 km away: another object the source matched by its item. */
+const ELSEWHERE = 'POLYGON((35.5 32.665, 35.51 32.665, 35.51 32.675, 35.5 32.675, 35.5 32.665))';
+
+/** A site relation carrying the fixture site's number, as Bremen's relation 16138006 carries 1087. */
+const GROUP = 97900001;
+
+const byId = (id: string) => outlineAssertions.find(a => a.id === id)!;
+
+async function rows(id: string): Promise<Array<Record<string, unknown>>> {
+  return (await pool.query<Record<string, unknown>>(byId(id).sql)).rows
+    .filter(row => Number(row.experience_id) === SITE);
+}
+
+/** The place's record of `source`. */
+async function recordOf(source: number): Promise<number> {
+  return (await pool.query<{ id: number }>(
+    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
+     SELECT $1, s.kind_id, s.id, $3, 'auto', NOW() FROM experience_sources s WHERE s.id = $2 RETURNING id`,
+    [SITE, source, source === WORLD_HERITAGE ? '1393' : 'Q1443478'],
+  )).rows[0].id;
+}
+
+/** The outline `wkt` on the record `record`. */
+async function outline(record: number, wkt: string): Promise<void> {
+  await pool.query(
+    `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, door, read_at)
+     VALUES ($1, $2, 'outline', ST_Multi(ST_GeomFromText($3, 4326)), '{way/1}', 'local', now())`,
+    [record, SITE, wkt],
+  );
+}
+
+let site = 0;
+let dig = 0;
+
+beforeEach(async () => {
+  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [PLACES]);
+  await pool.query(
+    `INSERT INTO experiences (id, source_id, external_id, name, location)
+     VALUES ($1, 1, 'outline-fixture', 'Sites of Human Evolution at Mount Carmel (fixture)',
+             ST_SetSRID(ST_MakePoint(34.9638, 32.668), 4326))`,
+    [SITE],
+  );
+  site = await recordOf(WORLD_HERITAGE);
+  dig = await recordOf(ARCHAEOLOGY);
+  await pool.query('INSERT INTO record_heritage_inscriptions (record_id, area_ha) VALUES ($1, 54)', [site]);
+});
+
+afterAll(async () => {
+  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [PLACES]);
+  await pool.query(`DELETE FROM osm_objects WHERE osm_type = 'R' AND osm_id = $1`, [GROUP]);
+  await pool.end();
+});
+
+describe('an outline over the inscribed area', () => {
+  it('names the site whose shown outline is the park around the property, and the source that gave it', async () => {
+    await outline(dig, PARK);
+    const [row] = await rows('outline-over-the-inscribed-area');
+    expect(row).toMatchObject({ source_name: 'Archaeology', inscribed_ha: '54.0000' });
+    expect(Number(row.outline_ha)).toBeGreaterThan(3 * 54);
+  });
+
+  it("names the park another source holds though the site shows its property's own outline, and not the property's", async () => {
+    await outline(site, CAVES);
+    await outline(dig, PARK);
+    expect(await rows('outline-over-the-inscribed-area')).toEqual([expect.objectContaining({ source_name: 'Archaeology' })]);
+    await pool.query('DELETE FROM record_geometries WHERE record_id = $1', [dig]);
+    expect(await rows('outline-over-the-inscribed-area')).toEqual([]);
+  });
+});
+
+describe('two outlines that disagree', () => {
+  it('lists the pair sharing less than half their land, and not a pair that agrees', async () => {
+    await outline(site, CAVES);
+    await outline(dig, PARK);
+    const [row] = await rows('outlines-disagree');
+    expect(row).toMatchObject({ first_source: 'UNESCO World Heritage Sites', second_source: 'Archaeology' });
+    expect(Number(row.shared_percent)).toBeLessThan(50);
+    await pool.query('UPDATE record_geometries SET geom = ST_Multi(ST_GeomFromText($2, 4326)) WHERE record_id = $1', [dig, CAVES]);
+    expect(await rows('outlines-disagree')).toEqual([]);
+  });
+});
+
+describe('an outline away from its place', () => {
+  it('names the source whose outline lies away, whether or not the place shows it', async () => {
+    await outline(site, CAVES);
+    await outline(dig, ELSEWHERE);
+    expect(await rows('outline-away-from-its-place')).toEqual([
+      expect.objectContaining({ source_name: 'Archaeology' }),
+    ]);
+  });
+});
+
+describe('a site OpenStreetMap only groups', () => {
+  it('names the site whose number only a site relation carries while it holds no outline, and not once it holds one', async () => {
+    await pool.query(`DELETE FROM osm_objects WHERE osm_type = 'R' AND osm_id = $1`, [GROUP]);
+    await pool.query(
+      `INSERT INTO osm_objects (osm_type, osm_id, tags, geom)
+       VALUES ('R', $1, '{"type": "site", "ref:whc": "1393"}', ST_SetSRID(ST_MakePoint(34.9638, 32.668), 4326))`,
+      [GROUP],
+    );
+    expect(await rows('outline-only-in-a-site-relation')).toEqual([expect.objectContaining({ relation_id: String(GROUP) })]);
+    await outline(site, CAVES);
+    expect(await rows('outline-only-in-a-site-relation')).toEqual([]);
+  });
+});
