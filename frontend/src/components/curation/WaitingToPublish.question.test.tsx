@@ -2,9 +2,9 @@
  * An arrival's card shows the place itself (#2185), then a table of what it was
  * read as (#2703): the Dormition Cathedral in Kharkiv in its article's first
  * sentence, then "Kind | Towers · Bell tower | Wikidata", why the rule let it in
- * and where it stands, and the answers under the table, current first. What the
- * rule weighed folds below them (#2650): Turin Cathedral against its run's bars
- * and the kind's median.
+ * and where it stands, and the answers under the table, current first. The
+ * reason opens into the kind's rule as tests (#2179): Turin Cathedral against
+ * its run's lines and the kind's best-known places.
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -27,13 +27,25 @@ const mockedLead = vi.mocked(fetchArticleLead);
 const mockedRule = vi.mocked(fetchKindRule);
 const mockedFigures = vi.mocked(fetchAdmissionFigures);
 
-/** Turin Cathedral as run 1054 read it, against that run's world bars and the kind's median; the item is the fixture's own. */
+/** Turin Cathedral as run 1054 read it, against that run's world bars and the kind's best-known places on dev. */
 const TURIN: AdmissionFigures = {
-  place: { editions: 33, readers: 89_050, guide: true, atlas: null, heritage: null },
-  bars: { editions: 16, readers: 48_299, guidedReaders: 10_351, year: '2025-11 to 2026-10' },
-  median: { editions: 9, readers: 11_076, places: 8_687 },
-  world: null, nearby: null, languages: [],
-  item: 'Q9870002', wikipediaUrl: 'https://en.wikipedia.org/wiki/Turin_Cathedral',
+  world: {
+    tests: [
+      { signal: 'editions', value: 33, line: 16, passed: true, best: { value: 141, name: 'Hagia Sophia (Istanbul)' } },
+      { signal: 'readers', value: 89_050, line: 48_299, passed: true, best: { value: 6_390_319, name: 'Basilica and Expiatory Church of the Holy Family' } },
+    ],
+    named: { guide: true, guides: 2, atlas: null, atlasUrl: null, heritage: null, readersLine: 10_351, passed: true },
+    year: '2025-11 to 2026-10',
+  },
+  nearby: { read: 'notNeeded', radiusKm: null, best: null, neighbours: null, tooFew: null, along: false, tests: [] },
+  languages: [],
+};
+
+/** Neither tier read: no run read the world bars, and the surroundings kept nothing. */
+const UNREAD: AdmissionFigures = {
+  world: null,
+  nearby: { read: 'unread', radiusKm: null, best: null, neighbours: null, tooFew: null, along: false, tests: [] },
+  languages: [],
 };
 
 const DORMITION = { id: 47120, external_id: 'Q4129512', name: 'Dormition Cathedral, Kharkiv' };
@@ -67,15 +79,10 @@ function renderCard(item: ReviewQueueItem, reuse?: QueryClient) {
 /** A row of the card's own table, the first one on the card. */
 const factRow = (label: string) => within(screen.getAllByRole('table')[0]).getByText(label).closest('tr') as HTMLElement;
 /** The table the fold opens, under the card's own. */
-async function foldTable() {
-  await vi.waitFor(() => expect(screen.getAllByRole('table')).toHaveLength(2));
-  return screen.getAllByRole('table')[1];
-}
-
 beforeEach(() => {
   mockedLead.mockReset();
   mockedRule.mockReset().mockResolvedValue({ keptOut: null, world: null, surroundings: null });
-  mockedFigures.mockReset().mockResolvedValue({ ...TURIN, bars: null, median: null });
+  mockedFigures.mockReset().mockResolvedValue(UNREAD);
 });
 
 describe("an arrival's card is a table of what it was read as, its answers under it (#2185, #2650, #2703)", () => {
@@ -98,43 +105,44 @@ describe("an arrival's card is a table of what it was read as, its answers under
     expect(mockedLead).toHaveBeenCalledWith(DORMITION.id);
   });
 
-  it("says the rule let Turin Cathedral in over the bars, and folds its figures against the bar and the kind's median", async () => {
+  it('says the rule let Turin Cathedral in over the bars, and opens the claim into its tests', async () => {
     mockedLead.mockResolvedValue(null);
     mockedFigures.mockResolvedValue(TURIN);
     renderCard(arrival({ name: 'Turin Cathedral', kind_id: 4, kind_name: 'Places of worship', kind_type: null }));
 
     expect(await screen.findByText('Over the world tier’s bars')).toBeInTheDocument();
-    expect(within(factRow('Why it is in')).getByText('the kind’s rule')).toBeInTheDocument();
+    const why = factRow('Why it is in');
+    expect(within(why).getByText('the kind’s rule')).toBeInTheDocument();
     expect(mockedFigures).toHaveBeenCalledWith(88);
-
-    const fold = screen.getByRole('button', { name: 'What we read about it, and where' });
-    expect(fold).toHaveAttribute('aria-expanded', 'false');
-    fold.click();
-    const table = await foldTable();
-    const rows = within(table).getAllByRole('row').map((row) => row.textContent);
-    expect(rows[0]).toMatch(/^FieldTurin CathedralThe barKind’s median.*Read from$/);
-    expect(rows[1]).toBe('Wikipedia editions33169Wikipedia ↗');
-    expect(rows[2]).toBe('Readers a year89,05048,29911,076Page views ↗');
-    expect(within(table).getByRole('link', { name: 'Wikipedia ↗' }))
-      .toHaveAttribute('href', 'https://www.wikidata.org/wiki/Q9870002#sitelinks-wikipedia');
-    expect(screen.getByText('The bars are those of the run that judged it. Readers are counted from November 2025 to October 2026.')).toBeInTheDocument();
+    expect(within(why).getByRole('button', { name: 'Hide the rule’s tests' })).toHaveAttribute('aria-expanded', 'true');
+    expect(within(why).getByText('Wikipedia languages: 33, line 16, passed. The best known of the kind, Hagia Sophia (Istanbul), has 141.'))
+      .toBeInTheDocument();
+    expect(within(why).getByText('Readers are counted from November 2025 to October 2026.')).toBeInTheDocument();
+    expect(within(why).getByText('Fame nearby: not needed, the world line let it in')).toBeInTheDocument();
   });
 
-  it('folds the marks and the readers bar they open on an arrival a mark let in', async () => {
+  it('ticks the guide that let in an arrival a mark let in, with the readers it opens', async () => {
     mockedLead.mockResolvedValue(null);
-    mockedFigures.mockResolvedValue({ ...TURIN, place: { editions: 9, readers: 12_000, guide: true, atlas: false, heritage: false } });
+    mockedFigures.mockResolvedValue({ ...TURIN, world: {
+      ...TURIN.world!,
+      tests: [
+        { signal: 'editions', value: 9, line: 16, passed: false, best: null },
+        { signal: 'readers', value: 12_000, line: 48_299, passed: false, best: null },
+      ],
+    } });
     renderCard(arrival({
       name: 'Turin Cathedral', kind_id: 4, kind_name: 'Places of worship', kind_type: null,
       admission_whys: [{ kindId: 4, why: { code: 'admitted-by-a-mark', evidence: { editions: 9, readers: 12_000, guide: true, atlas: false, heritage: false } } }],
     }));
 
-    fireEvent.click(await screen.findByRole('button', { name: 'What we read about it, and where' }));
-    const rows = within(await foldTable()).getAllByRole('row').map((row) => row.textContent);
-    expect(rows).toContain('Readers a year, where a guide uses it12,00010,351Page views ↗');
-    expect(rows).toContain('A travel guide uses itYesWikivoyage ↗');
+    const why = await screen.findByText('With one of these, 10,351 readers a year would do');
+    const row = why.closest('tr') as HTMLElement;
+    expect(within(row).getByText(/A Wikivoyage guide uses it/).parentElement).toHaveTextContent(/, yes$/);
+    expect(within(row).getByRole('button', { name: '2 Wikivoyage editions, the Wikivoyage articles about Turin Cathedral' }))
+      .toBeInTheDocument();
   });
 
-  it("folds no marks, and claims no other kind's door, on an arrival another kind let in by a mark", async () => {
+  it("claims no other kind's door on an arrival another kind let in by a mark", async () => {
     mockedLead.mockResolvedValue(null);
     mockedFigures.mockResolvedValue(TURIN);
     renderCard(arrival({
@@ -143,9 +151,6 @@ describe("an arrival's card is a table of what it was read as, its answers under
     }));
 
     expect(await screen.findByText('Over the world tier’s bars')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'What we read about it, and where' }));
-    const rows = within(await foldTable()).getAllByRole('row').map((row) => row.textContent);
-    expect(rows).toHaveLength(3);
   });
 
   it('says a figures read failed and asks again, the answers standing', async () => {
@@ -156,18 +161,16 @@ describe("an arrival's card is a table of what it was read as, its answers under
     expect(await screen.findByText(/The figures the rule read could not be loaded\./)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Let it in' })).toBeEnabled();
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
-    expect(await screen.findByRole('button', { name: 'What we read about it, and where' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Hide the rule’s tests' })).toBeInTheDocument();
   });
 
-  it('shows a dash for a bar no run read, and claims nothing it cannot back', async () => {
+  it('claims nothing it cannot back where neither tier read the place', async () => {
     mockedLead.mockResolvedValue(null);
-    renderCard(arrival({ name: 'Turin Cathedral', kind_id: 4, kind_name: 'Places of worship', kind_type: null }));
+    renderCard(arrival({ name: 'Turin Cathedral', kind_id: 4, kind_name: 'Places of worship', kind_type: null, crowding: null }));
 
-    const fold = await screen.findByRole('button', { name: 'What we read about it, and where' });
+    await vi.waitFor(() => expect(mockedFigures).toHaveBeenCalled());
     expect(screen.queryByText('Why it is in')).toBeNull();
-    fold.click();
-    const rows = within(await foldTable()).getAllByRole('row').map((row) => row.textContent);
-    expect(rows[1]).toBe('Wikipedia editions33——Wikipedia ↗');
+    expect(screen.queryByRole('button', { name: /the rule’s tests/ })).toBeNull();
   });
 
   it("shows the place in its article's first sentence, the article linked once from the head's links", async () => {

@@ -17509,7 +17509,7 @@
     "/api/experiences/review/admission-figures/{membershipId}": {
       "get": {
         "operationId": "getExperiencesReviewAdmissionFiguresByMembershipId",
-        "summary": "The figures a kind's rule weighed a membership by, against its run's bars and the kind's median",
+        "summary": "A kind's rule as tests on a membership, against the run's lines and the kind's best-known place",
         "tags": [
           "experiences"
         ],
@@ -19190,168 +19190,6 @@
       "AdmissionFigures": {
         "type": "object",
         "properties": {
-          "place": {
-            "type": "object",
-            "properties": {
-              "editions": {
-                "anyOf": [
-                  {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 9007199254740991
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "Wikipedia editions with an article on the place; null where none was read."
-              },
-              "readers": {
-                "anyOf": [
-                  {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 9007199254740991
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "Readers a year of the place's articles; null where no readership year was read."
-              },
-              "guide": {
-                "description": "Whether a Wikivoyage edition uses the place; null where no usage was read.",
-                "type": [
-                  "boolean",
-                  "null"
-                ]
-              },
-              "atlas": {
-                "description": "Whether Atlas Obscura lists it, where the rule read that; null otherwise.",
-                "type": [
-                  "boolean",
-                  "null"
-                ]
-              },
-              "heritage": {
-                "description": "Whether the World Heritage List inscribes it, where the kind reads that as a mark; null otherwise.",
-                "type": [
-                  "boolean",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "editions",
-              "readers",
-              "guide",
-              "atlas",
-              "heritage"
-            ],
-            "additionalProperties": false,
-            "description": "The place's own figures: what the rule read where its code carries them, else as last measured."
-          },
-          "bars": {
-            "anyOf": [
-              {
-                "type": "object",
-                "properties": {
-                  "editions": {
-                    "type": "number",
-                    "minimum": 0
-                  },
-                  "readers": {
-                    "anyOf": [
-                      {
-                        "type": "number",
-                        "minimum": 0
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "guidedReaders": {
-                    "anyOf": [
-                      {
-                        "type": "number",
-                        "minimum": 0
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ],
-                    "description": "Readers a year, for a place a guide or a list names."
-                  },
-                  "year": {
-                    "description": "The readership year the readers' bars were read on: \"2025-11 to 2026-10\".",
-                    "type": [
-                      "string",
-                      "null"
-                    ]
-                  }
-                },
-                "required": [
-                  "editions",
-                  "readers",
-                  "guidedReaders",
-                  "year"
-                ],
-                "additionalProperties": false
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The world tier's bars of the run that judged the membership; null where that run read no pool."
-          },
-          "median": {
-            "anyOf": [
-              {
-                "type": "object",
-                "properties": {
-                  "editions": {
-                    "anyOf": [
-                      {
-                        "type": "number",
-                        "minimum": 0
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "readers": {
-                    "anyOf": [
-                      {
-                        "type": "number",
-                        "minimum": 0
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "places": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 9007199254740991,
-                    "description": "The places the median is taken over: the kind's memberships readers are offered, measured."
-                  }
-                },
-                "required": [
-                  "editions",
-                  "readers",
-                  "places"
-                ],
-                "additionalProperties": false
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The kind's median over the places readers are offered in it; null where none is measured."
-          },
           "world": {
             "anyOf": [
               {
@@ -19527,7 +19365,7 @@
                 "type": "null"
               }
             ],
-            "description": "The world tier's tests against the bars of the run that judged it (#2179); null where that run read no pool."
+            "description": "The world tier's tests against the bars of the run that judged it (#2179); null where no run read them."
           },
           "nearby": {
             "anyOf": [
@@ -19737,34 +19575,15 @@
               "additionalProperties": false
             },
             "description": "The Wikipedia editions with an article on the place, by host; empty where the copy holds none of its item."
-          },
-          "item": {
-            "description": "The Wikidata item the source knows the place by, where its ids are items.",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "wikipediaUrl": {
-            "description": "The place's English Wikipedia article, where it has one.",
-            "type": [
-              "string",
-              "null"
-            ]
           }
         },
         "required": [
-          "place",
-          "bars",
-          "median",
           "world",
           "nearby",
-          "languages",
-          "item",
-          "wikipediaUrl"
+          "languages"
         ],
         "additionalProperties": false,
-        "description": "The figures a kind's rule weighed a membership by, against its bars and the kind's median (#2650)."
+        "description": "The tests a kind's rule weighed a membership by (#2179), each against its line and the kind's best-known place."
       },
       "AdmissionPin": {
         "type": "object",

@@ -1,0 +1,173 @@
+import { describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import type { AdmissionFigures } from '../../../api/admissionFigures';
+
+vi.mock('../../../api/guideArticles', () => ({ fetchGuideArticles: vi.fn() }));
+
+import { fetchGuideArticles } from '../../../api/guideArticles';
+import { RuleTests } from './RuleTests';
+
+/**
+ * The kind's rule as tests (#2179), on the three cards of the maintainer's
+ * mock of 2026-12-02, with dev's figures of that day: Cathedral Square, let
+ * into Squares & streets on its Wikipedia languages; Aqua Claudia, kept out of
+ * Archaeology short of every line; Piazza San Marco, whose guides open their
+ * list. The best-known places are dev's.
+ */
+const CATHEDRAL_SQUARE: AdmissionFigures = {
+  world: {
+    tests: [
+      { signal: 'editions', value: 15, line: 15, passed: true, best: { value: 99, name: 'Red Square (Moscow)' } },
+      { signal: 'readers', value: 24_820, line: 43_243, passed: false, best: { value: 758_432, name: 'Avenue des Champs-Élysées' } },
+    ],
+    named: { guide: false, guides: 0, atlas: null, atlasUrl: null, heritage: null, readersLine: 10_715, passed: false },
+    year: '2025-11 to 2026-10',
+  },
+  nearby: { read: 'notNeeded', radiusKm: null, best: null, neighbours: null, tooFew: null, along: false, tests: [] },
+  languages: [
+    { host: 'ru', title: 'Соборная площадь (Москва)', url: 'https://ru.wikipedia.org/wiki/Соборная_площадь_(Москва)' },
+    { host: 'en', title: 'Cathedral Square, Moscow', url: 'https://en.wikipedia.org/wiki/Cathedral_Square,_Moscow' },
+    { host: 'de', title: 'Kathedralenplatz (Moskauer Kreml)', url: 'https://de.wikipedia.org/wiki/Kathedralenplatz_(Moskauer_Kreml)' },
+  ],
+};
+
+const AQUA_CLAUDIA: AdmissionFigures = {
+  world: {
+    tests: [
+      { signal: 'editions', value: 24, line: 34, passed: false, best: { value: 159, name: 'Louvre Museum' } },
+      { signal: 'readers', value: 45_185, line: 147_700, passed: false, best: { value: 4_687_201, name: 'Archaeological Site of Troy' } },
+    ],
+    named: { guide: false, guides: 0, atlas: false, atlasUrl: null, heritage: false, readersLine: 24_927, passed: false },
+    year: '2025-11 to 2026-10',
+  },
+  nearby: {
+    read: 'read', radiusKm: 150, best: 10, neighbours: 412, tooFew: null, along: false,
+    tests: [
+      { signal: 'editions', value: 24, median: 61, line: 61, passed: false, floor: false, best: { value: 159, name: 'Louvre Museum' } },
+      { signal: 'readers', value: 45_185, median: 236_000, line: 354_000, passed: false, floor: false, best: null },
+      { signal: 'guides', value: 0, median: 4, line: 1, passed: false, floor: false, best: { value: 15, name: 'Machu Picchu' } },
+    ],
+  },
+  languages: [],
+};
+
+function renderTests(figures: AdmissionFigures | undefined, name: string) {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(
+    <QueryClientProvider client={client}>
+      <RuleTests summary={<span>The claim</span>} figures={figures} name={name} membershipId={31} />
+    </QueryClientProvider>,
+  );
+}
+
+describe("a kind's rule as tests", () => {
+  it('opens under the claim from the start, and folds away', () => {
+    renderTests(CATHEDRAL_SQUARE, 'Cathedral Square');
+
+    const toggle = screen.getByRole('button', { name: 'Hide the rule’s tests' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByText('The claim')).toBeInTheDocument();
+    expect(screen.getByText('Fame in the world')).toBeInTheDocument();
+    fireEvent.click(toggle);
+    expect(screen.getByRole('button', { name: 'Show the rule’s tests' })).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText('Fame in the world')).toBeNull();
+    expect(screen.getByText('The claim')).toBeInTheDocument();
+  });
+
+  it('says each world test against its line and the kind\'s best, the one passed ticked', () => {
+    renderTests(CATHEDRAL_SQUARE, 'Cathedral Square');
+
+    expect(screen.getByText('Wikipedia languages: 15, line 15, passed. The best known of the kind, Red Square (Moscow), has 99.'))
+      .toBeInTheDocument();
+    expect(screen.getByText(
+      'Readers a year: 24,820, line 43,243. The best known of the kind, Avenue des Champs-Élysées, has 758,432.',
+    )).toBeInTheDocument();
+    expect(screen.getByText('line 43,243')).toBeInTheDocument();
+    expect(screen.getByText('Readers are counted from November 2025 to October 2026.')).toBeInTheDocument();
+    expect(screen.getByText('Fame nearby: not needed, the world line let it in')).toBeInTheDocument();
+  });
+
+  it('lists the Wikipedia languages, each in its own words and linking its article', () => {
+    renderTests(CATHEDRAL_SQUARE, 'Cathedral Square');
+
+    fireEvent.click(screen.getByRole('button', { name: '15 Wikipedia languages, the articles about Cathedral Square' }));
+    const list = screen.getByRole('dialog', { name: 'Wikipedia in 15 languages' });
+    const links = within(list).getAllByRole('link');
+    expect(links.map((link) => link.textContent)).toEqual(['Deutsch', 'English', 'Русский']);
+    expect(within(list).getByRole('link', { name: 'Русский' }))
+      .toHaveAttribute('href', new URL('https://ru.wikipedia.org/wiki/Соборная_площадь_(Москва)').href);
+    expect(within(list).getByRole('link', { name: 'Русский' })).toHaveAttribute('lang', 'ru');
+  });
+
+  it('shows whether a guide or a list names it as boxes, the guides counted even at none, Atlas Obscura unasked as no answer', () => {
+    renderTests(CATHEDRAL_SQUARE, 'Cathedral Square');
+
+    expect(screen.getByRole('button', { name: '0 Wikivoyage editions, the Wikivoyage articles about Cathedral Square' }))
+      .toHaveTextContent('0 ▾');
+    // Not asked is a dash in the box, never the empty box of a "no".
+    expect(screen.getByText('Atlas Obscura: not asked').previousElementSibling).toHaveTextContent('–');
+    expect(screen.getByRole('button', { name: 'when Atlas Obscura is asked' })).toBeInTheDocument();
+    expect(screen.getByText('With one of these, 10,715 readers a year would do')).toBeInTheDocument();
+    // Squares & streets reads no World Heritage mark.
+    expect(screen.queryByText('On the World Heritage List')).toBeNull();
+  });
+
+  it('opens the guides at 0 as no edition, never as a yes read from older data', async () => {
+    vi.mocked(fetchGuideArticles).mockResolvedValue({ item: 'Q2570082', articlesKept: true, articles: [], truncated: false });
+    renderTests(CATHEDRAL_SQUARE, 'Cathedral Square');
+
+    fireEvent.click(screen.getByRole('button', { name: '0 Wikivoyage editions, the Wikivoyage articles about Cathedral Square' }));
+    expect(await screen.findByText('No Wikivoyage edition uses it.')).toBeInTheDocument();
+  });
+
+  it('never says no edition beside a count over 0 the run read as no guide', async () => {
+    vi.mocked(fetchGuideArticles).mockResolvedValue({ item: 'Q2570082', articlesKept: false, articles: [], truncated: false });
+    renderTests({
+      ...CATHEDRAL_SQUARE,
+      world: { ...CATHEDRAL_SQUARE.world!, named: { ...CATHEDRAL_SQUARE.world!.named, guide: false, guides: 3 } },
+    }, 'Cathedral Square');
+
+    fireEvent.click(screen.getByRole('button', { name: '3 Wikivoyage editions, the Wikivoyage articles about Cathedral Square' }));
+    expect(await screen.findByText(/The articles are not listed yet\./)).toBeInTheDocument();
+    expect(screen.queryByText('No Wikivoyage edition uses it.')).toBeNull();
+  });
+
+  it('ticks a guide that uses the place and links the Atlas Obscura page that lists it', () => {
+    renderTests({
+      ...CATHEDRAL_SQUARE,
+      world: {
+        ...CATHEDRAL_SQUARE.world!,
+        named: {
+          ...CATHEDRAL_SQUARE.world!.named, guide: true, guides: 3, atlas: true,
+          atlasUrl: 'https://www.atlasobscura.com/places/piazza-san-marco', passed: true,
+        },
+      },
+    }, 'Piazza San Marco');
+
+    expect(screen.getByRole('button', { name: '3 Wikivoyage editions, the Wikivoyage articles about Piazza San Marco' }))
+      .toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Atlas Obscura lists it ↗' }))
+      .toHaveAttribute('href', 'https://www.atlasobscura.com/places/piazza-san-marco');
+    expect(screen.getByText(/A Wikivoyage guide uses it/).parentElement).toHaveTextContent(/, yes$/);
+  });
+
+  it('shows a refusal short of every line, nearby against the best within 150 km', () => {
+    renderTests(AQUA_CLAUDIA, 'Aqua Claudia');
+
+    expect(screen.getByText('Fame nearby, against the 10 best places within 150 km')).toBeInTheDocument();
+    expect(screen.getByText('Wikivoyage guides: 0, line 1. The best known of the kind, Machu Picchu, has 15.')).toBeInTheDocument();
+    expect(screen.getByText('Readers a year: 45,185, line 354,000.')).toBeInTheDocument();
+    expect(screen.getByText('On the World Heritage List')).toBeInTheDocument();
+    expect(screen.getByText('Atlas Obscura lists it')).toBeInTheDocument();
+  });
+
+  it('is the claim alone until the figures come, and for a kind with no tiers', () => {
+    const { unmount } = renderTests(undefined, 'Aqua Claudia');
+    expect(screen.getByText('The claim')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /the rule’s tests/ })).toBeNull();
+    unmount();
+    renderTests({ world: null, nearby: null, languages: [] }, 'Aqua Claudia');
+    expect(screen.queryByRole('button', { name: /the rule’s tests/ })).toBeNull();
+  });
+});

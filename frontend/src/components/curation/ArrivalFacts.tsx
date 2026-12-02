@@ -10,13 +10,15 @@
  *
  * The neighbours link opens the crowded-city window over its type, where the
  * places it was measured against are listed (#2282). A place no run measured
- * says so in that cell, in the words the window uses (`circleLine`).
+ * says so in that cell, in the words the window uses (`circleLine`). Under the
+ * claim, open by default, the kind's rule as tests (`RuleTests`, #2179).
  */
 
 import { useState } from 'react';
 import { Link as RouterLink } from 'react-router';
 import { Box, Link } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
+import type { AdmissionFigures } from '../../api/admissionFigures';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { fetchKindRule } from '../../api/kindRule';
 import { queryKeys } from '../../api/queryKeys';
@@ -28,6 +30,8 @@ import { circleLine } from './crowding/crowdingWords';
 import { HelpHint } from './HelpHint';
 import { kindRuleWords } from './kindRuleWords';
 import { ReadFold, type ReadRow } from './ReadFold';
+import { RuleTests } from './ruleTests/RuleTests';
+import { hasTests } from './ruleTests/ruleTestWords';
 
 /** A kind's rule moves only with a run, so a session reads it once a kind, not once a card. */
 const RULE_STALE_MS = 10 * 60_000;
@@ -164,16 +168,26 @@ export function PlaceFacts({ item, why }: {
   );
 }
 
-export function ArrivalFacts({ item, claimed }: {
+export function ArrivalFacts({ item, claimed, figures }: {
   /** The arrival: its kind and type, its point and how crowded its city is. */
   item: ReviewQueueItem;
   /** What the door that let it in says, in words; null where no door's reason is recorded. */
   claimed: string | null;
+  /** The rule's tests, which the row opens into; the claim alone until they come. */
+  figures?: AdmissionFigures;
 }) {
-  const why: ReadRow | null = claimed || item.crowding
+  const why: ReadRow | null = claimed || item.crowding || hasTests(figures)
     ? {
       label: 'Why it is in',
-      cells: [<WhyItIsIn key="why" item={item} claimed={claimed} />],
+      cells: [(
+        <RuleTests
+          key="why"
+          summary={<WhyItIsIn item={item} claimed={claimed} />}
+          figures={figures}
+          name={item.name}
+          membershipId={item.membership_id ?? null}
+        />
+      )],
       source: <RuleSource kindId={item.kind_id} kindName={item.kind_name} />,
     }
     : null;

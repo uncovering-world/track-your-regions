@@ -8009,9 +8009,11 @@ Wikivoyage and its Italian article.
   It answers four ways: reading; a failure, with *Try again*; no article in the data in place
   (or no item at all), which says the yes was read from older data; and articles not listed yet,
   which says this does not mean no guide uses the place and that an admin's Update on the Public
-  Dumps page lists them. A list scrolls past 280 px. Each article is its title, linked to its
+  Dumps page lists them. Beside a no (the rule's tests count the guides even at 0, #2179,
+  `yes={false}`), an empty list reads *No Wikivoyage edition uses it.* instead. A list scrolls past 280 px. Each article is its title, linked to its
   edition in a new tab (`rel="noopener noreferrer"`, the address through `safeHref`), with the
-  edition's language under it ("German Wikivoyage"). The button is a native button, reached by a
+  edition's language under it in its own words (*Deutsch*, *Čeština*, `editionLanguageName`), as
+  the rule's list of Wikipedia languages names them. The button is a native button, reached by a
   tap and a keyboard. Escape, a click outside or *Close* closes it and the focus returns to it.
   Its clicks and keys stop at it, so a queue row is never chosen or ticked and a crowded-city row
   never opens its place from inside it.
@@ -9002,9 +9004,10 @@ Kelpies. Every count and the answer that checks a card is open compose the same 
 article as one clipped line (`CardHead`'s `lead`), or the source's description where no sentence was
 read; the article is the *Wikipedia* entry of the links row) stands one table, *Field*, *Read* and *Read from* (`ArrivalFacts`, drawn by
 `ReadFold` unfolded): *Kind*, the kind and type, read from the Wikidata item's *instance of*; *Why it
-is in*, the door's reason in words, or "Over the world tier's bars" where its figures reach one
+is in*, the door's reason in words, or "Over the world tier's bars" where it passes a world test
 (`admissionClaim`), with how many places of its type stand around it once a run has measured it, linked to the crowded-city
-window that lists them (`crowdedPlaceUrl`, #2282), read from *the kind's rule*; and *Location*, its
+window that lists them (`crowdedPlaceUrl`, #2282), read from *the kind's rule*, and opened into the
+rule's tests (`RuleTests`, § The admission cards are fact checks); and *Location*, its
 point to four decimals with *on the map*, read from the item's *coordinates*, or from *the catalogue*
 where another kind offers the place too (`seen_in`), since the point may then be another source's or
 a curator's pin. The article's sentence
@@ -9304,43 +9307,56 @@ surroundings tier's), written by the run's upsert and read by the card as `admis
 
 **The admission cards are fact checks** (#2650, #2703). An arrival in a kind and a refusal share one
 table under the card's head (`PlaceFacts` in `ArrivalFacts.tsx`, drawn by `ReadFold` unfolded):
-*Kind*, *Why it is in* or *Why it is out*, and *Location*, each with where it was read; what the rule
-weighed folds under it (*What we read about it, and where*), and the answers follow, current first
-and none coloured. Aqua Claudia, refused by Archaeology, reads "Why it is out | Under every bar of
+*Kind*, *Why it is in* or *Why it is out*, and *Location*, each with where it was read; the *Why*
+cell opens into the kind's rule as tests (#2179, below), and the answers follow, current first and
+none coloured. Aqua Claudia, refused by Archaeology, reads "Why it is out | Under every bar of
 the world tier | the kind's rule", with its ⓘ, over *Keep out* and *Put back ▾*, whose list, headed
 *Why put it back?*, says *Worth a visit, though its figures are low* for `missing-from-rule` on a
 refusal under the bars. A refusal of another code says its code in words (`RefusalLine`), read from
 the kind's rule, a curator, or the source's own last run for `not-in-run` (`outBy`), and a
 refusal a curator confirmed, on the kept-out list, reads *a curator* in its source cell. An arrival
-says what the door that let it in asks, or, where none did, "Over the world tier's bars" where its
-figures reach a bar (`admissionClaim`), and asks *Keep it out ▾*, *Let it in* and *Another kind ▾*.
+says what the door that let it in asks, or, where none did, "Over the world tier's bars" where it
+passes one of the world tests (`admissionClaim`), and asks *Keep it out ▾*, *Let it in* and *Another kind ▾*.
 A pick only chooses and the split button records (#2673). A World Heritage arrival keeps its own
 table first.
-The fold is the place against its bars (`AdmissionFiguresFold`), read from
-`GET /api/experiences/review/admission-figures/:membershipId` (`admissionFigures.ts`), answered
-only for a membership whose place the caller may be shown: the place's figures as the rule read
-them where its code carries them (`below-world-bars`, `admitted-by-a-mark`), else its fame as last
-measured, its readers and guide's mark only where a reading is dated; the world bars of the run that
-last saw the membership (`last_seen_sync_log_id`, `experience_sync_bars`), none where that run read
-no pool; and, on an arrival, the kind's median over its offered memberships, computed on each read
-(`percentile_cont`; its cost at the largest kind's size, about 8,700 places of worship, is
-recorded on #2680, and `admissionFigures.db.test.ts` times it over a filled kind). The same read
-serves the kind's rule as tests (#2179): `world`, the editions and readers against the run's bars,
-each with the kind's best-known place by that signal among its offered memberships, read on each
-request as the median is (Red Square's 99 editions in Squares & streets), and the marks a guide or a
-list gives with the readers bar they open, where Atlas Obscura is no answer unless the run asked it
-(`atlasAsked`: it asks only where no guide names the place and its readers come near that bar) and
-links its page where the run read the place ID (`atlasId`); `nearby`, the surroundings tier's tests
-as the run kept them on the reason (the tier's own codes, or `nearby` beside a world refusal),
-`notNeeded` where the world tier let the place in and `unread` where the run kept nothing, the
-venues' best counted the same way as the place's (around its point, or per 100 m along its line,
-`place_venues`); and `languages`, the place's Wikipedia editions from `wikipedia_editions`, each
-with its article's address. A figure not read, or a bar no run read, is a dash. Each row names its
-source, linked: *Wikipedia* at the item's sitelinks, *Page views* at the article's readers in every
-language, and on a refusal under the bars or an arrival a mark let in the readers bar a guide
-opens, *Wikivoyage*, *Atlas Obscura* and *World Heritage List* at the item's statements. A read
+The *Why* cell keeps its claim on top and opens, open by default, into the kind's rule as tests
+(`RuleTests` in `components/curation/ruleTests/`, the maintainer's mock of 2 Dec 2026). They are
+read from `GET /api/experiences/review/admission-figures/:membershipId` (`admissionFigures.ts`),
+answered only for a membership whose place the caller may be shown, on an arrival in a kind and
+on a refusal by fame (`below-world-bars` and the surroundings tier's refusals, `BY_FAME` in
+`RefusedCards.tsx`):
+- **Fame in the world** (`world`): the place's Wikipedia languages and readers a year against the
+  world bars of the run that last saw the membership (`last_seen_sync_log_id`,
+  `experience_sync_bars`), or of the newest live run of its source since, where that run read no
+  pool. The place's figures are the rule's reading where its code carries them (`below-world-bars`,
+  `admitted-by-a-mark`), else its fame as last measured. Each test is a heat strip (`HeatStrip`),
+  pale yellow to red on a log scale from 0 to the kind's best-known place by that signal among its
+  offered memberships, named (Red Square's 99 editions in Squares & streets), read on each request
+  as the kind's median was (#2680; `admissionFigures.db.test.ts` times it over a filled kind). The
+  line is a labelled mark, the place a dot with its figure, green with a ✓ where it passed. On a card
+  under 560 px wide (`NARROW`, a container query, so a phone and the split review pane alike) the
+  strip takes the row's whole width, its 0 at its left end, and the best place reads on its own line
+  under it. The count of languages opens their list (`LanguagesButton`): each language in its own words
+  (`editionLanguageName`, Wikimedia's own names from its site matrix, since the browser's locale
+  data misses many: *مصرى*, *Беларуская*) linking its article, from `wikipedia_editions`. Under them, as read-only
+  boxes: whether a Wikivoyage guide uses it, its count of editions shown even at 0 and opening their
+  articles (`GuideArticlesButton`); whether Atlas Obscura lists it, linking its page where the run
+  read its place ID (`atlasId`), and said *not asked* where the run did not ask (`atlasAsked`: it
+  asks only where no guide names the place and its readers come near the bar a mark opens, and a
+  reason kept before runs said so is read as not asked unless it says yes); the World Heritage List
+  where the kind reads it; and the readers a year either mark lets a place in at.
+- **Fame nearby** (`nearby`): the surroundings tier's tests as the run kept them on the reason (the
+  tier's own codes, or `nearby` beside a world refusal), each a strip with its line against the best
+  places within 150 km, a floor's line labelled *at least*; the venues' best counted the same way as
+  the place's (around its point, or per 100 m along its line, `place_venues`). Where the world tier
+  let the place in the heading reads *Fame nearby: not needed, the world line let it in*; where the
+  run kept nothing, *not read for this place*; where too few places stood around it, how many did.
+- A card neither tier read shows its claim alone (`hasTests`), and a kind with no tiers (World
+  Heritage Sites, Art Museums) answers no tests.
+
+A read
 that fails says so under the answers with *Try again*, and the answers stand. The figures are
-cached under `reviewQueueAll`, so an answer that moves a kind's median reads them again. A
+cached under `reviewQueueAll`, so an answer that moves a kind's best-known place reads them again. A
 remembered put-back says when it asks again (`ASKED_EVIDENCE`): for a new reason, or what the
 reason names changing; under the bars, when a guide or a list starts or stops naming the place,
 never when a bar moves or a count ticks. The kept-out card offers the same put-back words.

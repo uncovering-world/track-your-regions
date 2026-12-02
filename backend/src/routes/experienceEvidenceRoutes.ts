@@ -38,10 +38,10 @@ export const experienceEvidenceRoutes = [
     response: ReviewArticleLeads,
     handler: getReviewArticleLeads,
   }),
-  // One membership's row, its run's pool and one aggregate over its kind's offered memberships.
+  // One membership's row, its run's pool and the kind's best-known place by each signal among its offered memberships.
   defineRoute({
     method: 'get', path: '/review/admission-figures/:membershipId', access: 'curator', cache: 'no-store',
-    summary: "The figures a kind's rule weighed a membership by, against its run's bars and the kind's median",
+    summary: "A kind's rule as tests on a membership, against the run's lines and the kind's best-known place",
     params: guideArticlesParamSchema,
     response: AdmissionFigures,
     handler: getAdmissionFigures,

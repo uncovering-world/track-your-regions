@@ -10149,61 +10149,6 @@ export interface ReviewArticleLeads {
 }
 
 /**
- * The place's own figures: what the rule read where its code carries them, else as last measured.
- */
-export type AdmissionFiguresPlace = {
-  /** Wikipedia editions with an article on the place; null where none was read. */
-  editions: number | null;
-  /** Readers a year of the place's articles; null where no readership year was read. */
-  readers: number | null;
-  /**
-     * Whether a Wikivoyage edition uses the place; null where no usage was read.
-     * @nullable
-     */
-  guide: boolean | null;
-  /**
-     * Whether Atlas Obscura lists it, where the rule read that; null otherwise.
-     * @nullable
-     */
-  atlas: boolean | null;
-  /**
-     * Whether the World Heritage List inscribes it, where the kind reads that as a mark; null otherwise.
-     * @nullable
-     */
-  heritage: boolean | null;
-};
-
-/**
- * The world tier's bars of the run that judged the membership; null where that run read no pool.
- */
-export type AdmissionFiguresBars = {
-  /** @minimum 0 */
-  editions: number;
-  readers: number | null;
-  /** Readers a year, for a place a guide or a list names. */
-  guidedReaders: number | null;
-  /**
-     * The readership year the readers' bars were read on: "2025-11 to 2026-10".
-     * @nullable
-     */
-  year: string | null;
-} | null;
-
-/**
- * The kind's median over the places readers are offered in it; null where none is measured.
- */
-export type AdmissionFiguresMedian = {
-  editions: number | null;
-  readers: number | null;
-  /**
-     * The places the median is taken over: the kind's memberships readers are offered, measured.
-     * @minimum 0
-     * @maximum 9007199254740991
-     */
-  places: number;
-} | null;
-
-/**
  * What the test reads: Wikipedia editions, readers a year, the Wikivoyage editions that use the place, or the cafés, restaurants and bars around it (per 100 m where `along`).
  */
 export type AdmissionFiguresWorldTestsItemSignal = typeof AdmissionFiguresWorldTestsItemSignal[keyof typeof AdmissionFiguresWorldTestsItemSignal];
@@ -10267,7 +10212,7 @@ export type AdmissionFiguresWorldNamed = {
 };
 
 /**
- * The world tier's tests against the bars of the run that judged it (#2179); null where that run read no pool.
+ * The world tier's tests against the bars of the run that judged it (#2179); null where no run read them.
  */
 export type AdmissionFiguresWorld = {
   /** Wikipedia editions and readers a year, each against its bar. */
@@ -10357,31 +10302,15 @@ export type AdmissionFiguresLanguagesItem = {
 };
 
 /**
- * The figures a kind's rule weighed a membership by, against its bars and the kind's median (#2650).
+ * The tests a kind's rule weighed a membership by (#2179), each against its line and the kind's best-known place.
  */
 export interface AdmissionFigures {
-  /** The place's own figures: what the rule read where its code carries them, else as last measured. */
-  place: AdmissionFiguresPlace;
-  /** The world tier's bars of the run that judged the membership; null where that run read no pool. */
-  bars: AdmissionFiguresBars;
-  /** The kind's median over the places readers are offered in it; null where none is measured. */
-  median: AdmissionFiguresMedian;
-  /** The world tier's tests against the bars of the run that judged it (#2179); null where that run read no pool. */
+  /** The world tier's tests against the bars of the run that judged it (#2179); null where no run read them. */
   world: AdmissionFiguresWorld;
   /** The surroundings tier, for a kind that has one; null otherwise. */
   nearby: AdmissionFiguresNearby;
   /** The Wikipedia editions with an article on the place, by host; empty where the copy holds none of its item. */
   languages: AdmissionFiguresLanguagesItem[];
-  /**
-     * The Wikidata item the source knows the place by, where its ids are items.
-     * @nullable
-     */
-  item: string | null;
-  /**
-     * The place's English Wikipedia article, where it has one.
-     * @nullable
-     */
-  wikipediaUrl: string | null;
 }
 
 /**
@@ -17883,7 +17812,7 @@ export const getGetExperiencesReviewAdmissionFiguresByMembershipIdUrl = (members
 
 /**
  * Requires a curator or an admin.
- * @summary The figures a kind's rule weighed a membership by, against its run's bars and the kind's median
+ * @summary A kind's rule as tests on a membership, against the run's lines and the kind's best-known place
  */
 export const getExperiencesReviewAdmissionFiguresByMembershipId = async (membershipId: number, options?: Parameters<typeof apiFetch>[1]): Promise<AdmissionFigures> => {
 

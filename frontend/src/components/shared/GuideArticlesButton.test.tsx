@@ -4,7 +4,7 @@
  * Old Town of Brest in Russian Wikivoyage, whose address is escaped.
  */
 
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { GuideArticles } from '../../api/guideArticles';
@@ -31,14 +31,14 @@ const MANTINEIA: GuideArticles = {
 };
 
 /** The button inside a row that answers a click and a key of its own, as a queue row and a crowded-city row do. */
-function show() {
+function show(yes?: boolean) {
   const onRowClick = vi.fn();
   const onRowKey = vi.fn();
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={client}>
       <div role="row" tabIndex={0} onClick={onRowClick} onKeyDown={onRowKey}>
-        <GuideArticlesButton membershipId={41} placeName="Mantineia">yes</GuideArticlesButton>
+        <GuideArticlesButton membershipId={41} placeName="Mantineia" yes={yes}>yes</GuideArticlesButton>
       </div>
     </QueryClientProvider>,
   );
@@ -91,8 +91,8 @@ describe('GuideArticlesButton', () => {
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
     }
-    expect(within(list).getByText('German Wikivoyage')).toBeTruthy();
-    expect(within(list).getByText('Russian Wikivoyage')).toBeTruthy();
+    expect(within(list).getByText('Deutsch')).toBeTruthy();
+    expect(within(list).getByText('Русский')).toBeTruthy();
     expect(within(list).getByText('Старый Брест')).toHaveAttribute('lang', 'ru');
   });
 
@@ -149,6 +149,17 @@ describe('GuideArticlesButton', () => {
     const dialog = open(trigger);
     expect(await within(dialog).findByTestId('guide-articles-none')).toHaveTextContent(/^No article in the Wikivoyage data in place uses this place now\. The yes was read from older data\.$/);
     expect(within(dialog).queryByRole('list')).toBeNull();
+  });
+
+  it('says no edition uses it beside a no, never that a yes was read (Cathedral Square, 0 guides)', async () => {
+    for (const articlesKept of [true, false]) {
+      fetched.mockResolvedValue({ ...MANTINEIA, articlesKept, articles: [] });
+      const { trigger } = show(false);
+      const dialog = open(trigger);
+      expect(await within(dialog).findByTestId('guide-articles-none')).toHaveTextContent(/^No Wikivoyage edition uses it\.$/);
+      expect(dialog).not.toHaveTextContent('The yes was read');
+      cleanup();
+    }
   });
 
   it('says where the place has no item to read articles for', async () => {
