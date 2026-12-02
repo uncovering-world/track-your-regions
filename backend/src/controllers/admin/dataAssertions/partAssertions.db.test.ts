@@ -191,6 +191,21 @@ describe('a loop of parts, or a chain over four places (#2118)', () => {
 });
 
 describe("a record's shape by its parts, and a serial site's own point (ADR-0218)", () => {
+  /** A writer that went around place_ground(): the statement run with the triggers off. */
+  const aroundTheTrigger = async (sql: string, params: unknown[]) => {
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      await client.query("SET LOCAL session_replication_role = 'replica'");
+      await client.query(sql, params);
+      await client.query('COMMIT');
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
+    } finally {
+      client.release();
+    }
+  };
   const rowsOfSite = async (id: string) => {
     const rule = partAssertions.find(assertion => assertion.id === id)!;
     return (await pool.query<Record<string, unknown>>(rule.sql)).rows.filter(row => Number(row.id) === SITE);
@@ -202,13 +217,14 @@ describe("a record's shape by its parts, and a serial site's own point (ADR-0218
     expect(await rowsOfSite('whole-shape-drift')).toEqual([]);
 
     // A writer that went around the trigger: a serial site made an area, keeping a point.
-    await pool.query(
-      "UPDATE experiences SET shape = 'area', location = ST_SetSRID(ST_MakePoint(49.5, -15.5), 4326) WHERE id = $1", [SITE],
+    await aroundTheTrigger(
+      "UPDATE experiences SET shape = 'area', location = ST_SetSRID(ST_MakePoint(49.5, -15.5), 4326), pin = ST_SetSRID(ST_MakePoint(49.5, -15.5), 4326) WHERE id = $1",
+      [SITE],
     );
     const rows = await rowsOfSite('whole-shape-drift');
     expect(rows).toMatchObject([{ shape: 'area', expected: 'none' }]);
     expect(partAssertions.find(a => a.id === 'whole-shape-drift')!.describe(rows[0]))
-      .toBe(`Rainforests of the Atsinanana (parts fixture) (#${SITE}) is area, and its parts make it none`);
+      .toBe(`Rainforests of the Atsinanana (parts fixture) (#${SITE}) is area, and its parts and kinds make it none`);
 
   });
 
@@ -222,7 +238,7 @@ describe("a record's shape by its parts, and a serial site's own point (ADR-0218
     expect((await pool.query('SELECT shape FROM experiences WHERE id = $1', [NORTH])).rows[0].shape).toBe('area');
 
     // A writer that made it a point again.
-    await pool.query("UPDATE experiences SET shape = 'point' WHERE id = $1", [NORTH]);
+    await aroundTheTrigger("UPDATE experiences SET shape = 'point' WHERE id = $1", [NORTH]);
     const rule = partAssertions.find(assertion => assertion.id === 'whole-shape-drift')!;
     const rows = (await pool.query<Record<string, unknown>>(rule.sql)).rows.filter(row => Number(row.id) === NORTH);
     expect(rows).toMatchObject([{ shape: 'point', expected: 'area' }]);

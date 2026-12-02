@@ -191,6 +191,54 @@
    "function": "crowding_follows_place",
    "kind": "adr-held derivation",
    "adr": "ADR-0172 d4"
+  },
+  {
+   "trigger": "crowding_follows_place_delete",
+   "table": "experiences",
+   "function": "crowding_follows_place",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0172 d4"
+  },
+  {
+   "trigger": "trg_place_ground",
+   "table": "experiences",
+   "function": "place_ground",
+   "kind": "local derivation"
+  },
+  {
+   "trigger": "trg_place_shape_part_insert",
+   "table": "experience_parts",
+   "function": "place_shape_follows_new_parts",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0218 d3"
+  },
+  {
+   "trigger": "trg_place_shape_part_delete",
+   "table": "experience_parts",
+   "function": "place_shape_follows_old_parts",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0218 d3"
+  },
+  {
+   "trigger": "trg_place_shape_record_insert",
+   "table": "source_records",
+   "function": "place_shape_follows_records",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0218 d3"
+  },
+  {
+   "trigger": "trg_place_shape_record_update",
+   "table": "source_records",
+   "function": "place_shape_follows_records",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0218 d3"
+  },
+  {
+   "trigger": "trg_place_shape_record_delete",
+   "table": "source_records",
+   "function": "place_shape_follows_records",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0218 d3"
   }
  ],
  "entry_points": [
@@ -378,6 +426,17 @@
    ],
    "writer": "refresh_link_here_today",
    "why": "whether a work is at its place today is derived from the link's periods (ADR-0217 decision 4); link_here_today_is_derived refuses any other value"
+  },
+  {
+   "table": "experiences",
+   "columns": [
+    "pin",
+    "extent",
+    "shape_min_zoom",
+    "claimed_location"
+   ],
+   "writer": "place_ground",
+   "why": "where a place is for a reader, the box its own outline or line frames and the zoom it reads from are derived from its shape, coordinate, outline and line (ADR-0218 decision 5), and a curator's coordinate its own ground took away is kept for it to take back; no reader may see a pin that its ground does not give"
   }
  ]
 }

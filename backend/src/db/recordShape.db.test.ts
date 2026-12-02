@@ -1,13 +1,16 @@
-import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
 import { hasPinSql, shownByPartsSql } from './readerPredicates.js';
 
 /**
  * A record states its shape (ADR-0218 decisions 1, 2 and 4), against
  * PostgreSQL: the five records the decision is checked on are each stored as
- * what they are, and `experiences_shape_holds` refuses a row whose coordinate
- * its shape does not allow. What gives a record its shape by default is
- * `defaultShape.db.test.ts`'s and `componentParts.db.test.ts`'s.
+ * what they are, and the ground's constraints (`experiences_shape_holds`,
+ * `experiences_pin_follows_shape`) refuse a row that cannot stand where its
+ * shape says. Each shape here is stated by a curator's pin, since
+ * `place_ground()` settles an unpinned one by `default_shape()`; what gives a
+ * record its shape by default is `defaultShape.db.test.ts`'s and
+ * `componentParts.db.test.ts`'s.
  *
  * Everything is deleted before and after; the dependants cascade.
  */
@@ -18,6 +21,10 @@ const CANAL = 924003;
 const ARC = 924004;
 const MATSURI = 924005;
 const OTHER = 924010;
+const CURATOR = '00000000-0000-4000-8000-000000924999';
+/** A row's shape is refused by whichever of the ground's two constraints PostgreSQL checks first. */
+const REFUSED = /experiences_(shape_holds|pin_follows_shape)/;
+let curatorId: number;
 
 const POINT = "ST_SetSRID(ST_MakePoint(11.2553, 43.7678), 4326)";
 const OUTLINE = "ST_Multi(ST_Buffer(ST_SetSRID(ST_MakePoint(51.6776, 32.6575), 4326)::geography, 150)::geometry)";
@@ -27,21 +34,29 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id BETWEEN 924000 AND 924999');
 }
 
-/** One row of `shape`, holding the geometry named: each an SQL expression or NULL. */
+/** One row of `shape`, pinned by a curator, holding the geometry named: each an SQL expression or NULL. */
 function store(id: number, name: string, shape: string | null, held: { location?: string; boundary?: string; path?: string } = {}) {
   return pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, shape, location, boundary, path)
-     SELECT $1::int, s.id, 'Q' || $1::text || '001', $2, $3,
+    `INSERT INTO experiences (id, source_id, external_id, name, shape, shape_pinned_by, shape_pinned_at, location, boundary, path)
+     SELECT $1::int, s.id, 'Q' || $1::text || '001', $2, $3, $4, NOW(),
             ${held.location ?? 'NULL'}, ${held.boundary ?? 'NULL'}, ${held.path ?? 'NULL'}
        FROM experience_sources s WHERE s.name = 'Art Museums'`,
-    [id, name, shape],
+    [id, name, shape, curatorId],
   );
 }
+
+beforeAll(async () => {
+  await pool.query('DELETE FROM users WHERE uuid = $1', [CURATOR]);
+  curatorId = (await pool.query<{ id: number }>(
+    "INSERT INTO users (uuid, display_name, role) VALUES ($1, 'A curator', 'curator') RETURNING id", [CURATOR],
+  )).rows[0].id;
+});
 
 beforeEach(clear);
 
 afterAll(async () => {
   await clear();
+  await pool.query('DELETE FROM users WHERE uuid = $1', [CURATOR]);
   await pool.end();
 });
 
@@ -90,9 +105,8 @@ describe('a record states its shape (ADR-0218)', () => {
     ['an area with only a line', 'area', { path: LINE }],
     ['a line with neither a coordinate nor a line', 'line', {}],
     ['a line with only an outline', 'line', { boundary: OUTLINE }],
-    ['a record of shape none with a coordinate', 'none', { location: POINT }],
   ])('refuses %s', async (_what, shape, held) => {
-    await expect(store(OTHER, 'Refused fixture', shape, held)).rejects.toThrow(/experiences_shape_holds/);
+    await expect(store(OTHER, 'Refused fixture', shape, held)).rejects.toThrow(REFUSED);
   });
 
   it('refuses a shape outside the four, and a row with none stated', async () => {
@@ -100,11 +114,13 @@ describe('a record states its shape (ADR-0218)', () => {
     await expect(store(OTHER, 'Refused fixture', null, { location: POINT })).rejects.toThrow(/null value in column "shape"/);
   });
 
-  it('refuses the coordinate being taken off a point, and put on a record of shape none', async () => {
+  it('refuses the coordinate being taken off a point, and empties one put on a record of shape none', async () => {
     await store(UFFIZI, 'Uffizi Gallery', 'point', { location: POINT });
-    await store(MATSURI, 'Gion Matsuri', 'none');
-    await expect(pool.query('UPDATE experiences SET location = NULL WHERE id = $1', [UFFIZI])).rejects.toThrow(/experiences_shape_holds/);
-    await expect(pool.query(`UPDATE experiences SET location = ${POINT} WHERE id = $1`, [MATSURI])).rejects.toThrow(/experiences_shape_holds/);
+    await store(MATSURI, 'Gion Matsuri', 'none', { location: POINT });
+    await expect(pool.query('UPDATE experiences SET location = NULL WHERE id = $1', [UFFIZI])).rejects.toThrow(REFUSED);
+    await pool.query(`UPDATE experiences SET location = ${POINT} WHERE id = $1`, [MATSURI]);
+    expect((await pool.query('SELECT location, pin FROM experiences WHERE id = $1', [MATSURI])).rows[0])
+      .toEqual({ location: null, pin: null });
   });
 });
 
