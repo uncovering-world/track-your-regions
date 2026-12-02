@@ -2101,8 +2101,10 @@ place as the world tier's where both name it, and the tier on the row's membersh
   every item of every place kind's classes with a point (`GatheredPlaces.classes`, Archaeology's sites
   among them), every item a kind measures beside its classes (`SurroundingsReader.named`: what Monuments &
   memorials' monuments categories alone name, #2171, held with every class it carries and measured among
-  the kind's group, `PoolMembers.items`) and the museum tree beside them (`surroundingsPoolOf` in `places/placePass.ts`: museums
-  are no kind of the pass, but the measurement counted them among a place's neighbours, and they set
+  the kind's group, `PoolMembers.items`) and the museum classes beside them (`surroundingsPoolOf` in `places/placePass.ts`,
+  read through `fetchMuseumClasses`, the classes under `MUSEUM_CLASS_ROOTS` the venue rule reads, so Windsor Castle,
+  Blenheim Palace and the other historic house museums are neighbours though Wikidata's tree under museum does not
+  reach them, #2746: museums are no kind of the pass, but the measurement counted them among a place's neighbours, and they set
   the references — the Tretyakov Gallery lifts Moscow's guide median from 4 to 4.5: measured at ADR-0171's quarter,
   a church with one Wikivoyage listing then stays under the bar rather than exactly on it), whatever its editions — the group a place is measured among, as ADR-0171's measurement
   counted it, so a church in Cairo is measured against Giza and Saqqara — in one temporary table built
@@ -3940,7 +3942,11 @@ painting. See [ADR-0023](../decisions/0023-works-first-museum-selection.md).
   `museum` rather than a subclass: the tree under `museum` alone would lose Windsor Castle, Hampton
   Court Palace, Buckingham Palace and Holkham Hall. `fetchMuseumClasses` and the parts question
   (`fetchMuseumParts`) both read the roots, so the Royal Collection counts Windsor Castle among its
-  houses and stays an umbrella. Two of the kills are read with a second look
+  houses and stays an umbrella. Every other reader of what a museum is reads the same classes
+  through `fetchMuseumClasses` (#2746): Public art's and Monuments & memorials' museum veto and
+  their venue a work stands in (`collectTrees` in `publicArt/pipeline.ts`: the equestrian statue of
+  Charles II in Windsor Castle's Upper Ward is the castle's), Places of worship's holy object kept in
+  a museum (`fetchWorshipTrees`) and the place pass's surroundings pool (`surroundingsPoolOf`). Two of the kills are read with a second look
   (#1617). A holding (`HOLDING_CLASSES`: an art or private collection) is forgiven when the entity
   also carries a museum class, has coordinates of its own and is one house rather than an umbrella
   of several (`VenueFacts.housesApart`, the graph's `isOrganisation` read over its parts): the
@@ -4505,7 +4511,7 @@ question (ADR-0030), wired in `publicArt/pipeline.ts`:
    Mansu Hill Grand Monument is typed `monument, square` and depicts the two statues it is
    visited for, and Manneken Pis is a sculpture and a heritage site. A fountain does not answer:
    the Villa d'Este's fountains are the villa's garden. Then a class of
-   `VETO_CLASSES` (cemeteries, buildings and structures) or of the museum tree refuses it
+   `VETO_CLASSES` (cemeteries, buildings and structures) or of the museum classes (`fetchMuseumClasses`) refuses it
    **unless an artwork class answers** — the sculptural and fountain closures and the
    commemorative forms, never the heritage-sense designations — and **the museum's veto alone is
    lifted by a commemorative class as well** (the `commemorative` set: the war-memorial and
@@ -4966,7 +4972,8 @@ the Temple Mount is still refused as a neighbourhood.
   `temple, shrine, religious school`, waits for a curator like any arrival.
 - **A holy place that is no building** (no class of the building tree, `holyPlaceRefusal`) is
   refused when it is a city or a city's walls (`HOLY_SITE_KILL_CLASSES`: Anuradhapura, the Walls of
-  Jerusalem); when its location (`P276`, never `part of`) is a building of worship or a museum, since
+  Jerusalem); when its location (`P276`, never `part of`) is a building of worship or a museum (the
+  classes under `MUSEUM_CLASS_ROOTS`, the historic house museum among them), since
   the object is that place's — the Black Stone and the Kaaba are Al-Masjid Al-Haram's, the Pergamon
   Altar the Pergamon Museum's, while the Western Wall stands in the Old City; and when it is a
   mountain no faith (`P140`) or pilgrimage (`WORSHIP_EVIDENCE_CLASSES`: pilgrimage site,
