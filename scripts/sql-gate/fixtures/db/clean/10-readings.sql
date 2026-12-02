@@ -30,6 +30,19 @@ $$;
 
 CREATE OR REPLACE TRIGGER readings_value BEFORE INSERT ON readings FOR EACH ROW EXECUTE FUNCTION readings_value();
 
+-- Class (b): a reading whose shape moved is counted, the derived state its trigger keeps.
+CREATE OR REPLACE FUNCTION readings_moved() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  UPDATE public.readings SET n = n + 1 WHERE v = NEW.v;
+  RETURN NULL;
+END
+$$;
+
+-- A geometry compared in a trigger's condition the way a restore creates it again: by a function
+-- named with its schema, a geometry that appears or goes being a change of its own.
+CREATE OR REPLACE TRIGGER readings_moved AFTER UPDATE OF a ON readings FOR EACH ROW
+  WHEN ((OLD.a IS NULL) <> (NEW.a IS NULL) OR NOT public.ST_OrderingEquals(OLD.a, NEW.a)) EXECUTE FUNCTION readings_moved();
+
 -- Class (e): a reading's value as the column holds it, the parameter typed by the column.
 CREATE OR REPLACE FUNCTION reading_value(p readings.v%TYPE) RETURNS int LANGUAGE plpgsql IMMUTABLE AS $$
 BEGIN

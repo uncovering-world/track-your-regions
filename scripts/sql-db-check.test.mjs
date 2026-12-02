@@ -47,7 +47,7 @@ describe('the database checks', () => {
   it('name what the fixtures create: their functions, tables and domains', () => {
     const named = createdBy(['clean/10-readings.sql', 'plpgsql-error/10-sites.sql'].map((f) => repoFile('scripts', 'sql-gate', 'fixtures', 'db', f)));
     expect([...named.functions].sort()).toEqual([
-      '"public"."ReviewFn"()', '"public"."at_least"("pg_catalog"."int4", "pg_catalog"."int4")', '"public"."reading_value"(%TYPE("readings" "v"))', '"public"."readings_value"()', '"public"."rows_of"("text")', '"public"."site;count"()',
+      '"public"."ReviewFn"()', '"public"."at_least"("pg_catalog"."int4", "pg_catalog"."int4")', '"public"."reading_value"(%TYPE("readings" "v"))', '"public"."readings_moved"()', '"public"."readings_value"()', '"public"."rows_of"("text")', '"public"."site;count"()',
       '"public"."site_id"("pg_catalog"."int4")', '"public"."site_name"("pg_catalog"."int4")', '"public"."under_cap"("pg_catalog"."int4")', '"public"."under_limit"("pg_catalog"."int4")', '"public"."within_limit"("pg_catalog"."int4")',
     ]);
     expect([...named.tables].sort()).toEqual(['"public"."gauges"', '"public"."limits"', '"public"."readings"', '"public"."sites"', '"public"."tallies"']);

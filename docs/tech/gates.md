@@ -1142,11 +1142,18 @@ the allowlist the rules refuse. Neither do they read the snapshot under
   operators of the database's own schemas with their schema or pins its search path, and each such
   expression is created again under an empty one (a domain's CHECK as `NOT VALID`, which still
   resolves its names). A domain a `DO` block creates, the one way a domain file can create it, is
-  read like one at the top level. `npm run sql:db` first runs `--self-test` over
+  read like one at the top level. Last, it dumps the whole database with `pg_dump`, sets the
+  database's own settings on an empty one and restores the dump into it with `pg_restore`, the way
+  `db:restore` clones the development database (`scripts/db-cli.sh`), and compares the two
+  (`scripts/sql-gate/inventory.sql`): every error `pg_restore` went past, every schema, relation,
+  constraint, trigger, function, type and database setting one side lacks, and every table whose row
+  count differs. This step reads `01-schema.sql`'s objects too, since a clone restores all of them: a
+  trigger whose condition compares geometries with `IS DISTINCT FROM` is one a restore cannot create
+  (#2652). `npm run sql:db` first runs `--self-test` over
   `scripts/sql-gate/fixtures/db/`: a clean file and one for each failure, so it always needs Docker;
   the repository run alone, with no domain file, starts no container and says so. It also runs on a
-  change to `01-schema.sql` (the `schema` input), which it loads only as the base and checks only
-  where a domain object reaches it: a domain function may read a legacy table, and plpgsql_check is the only lane that sees such a read go stale, since
+  change to `01-schema.sql` (the `schema` input), which it loads as the base, restores whole, and
+  otherwise checks only where a domain object reaches it: a domain function may read a legacy table, and plpgsql_check is the only lane that sees such a read go stale, since
   `check_function_bodies` checks a PL/pgSQL body's syntax alone.
 
 **What stayed in the snapshot.** `db-fields.mjs` generates the schema's values from model registries
