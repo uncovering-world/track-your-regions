@@ -1074,7 +1074,8 @@ catalogue asks about into `osm_objects`, with every tag, the full geometry
 of what a kind draws, of the objects that carry an item `drawnItems`
 lists and of the lines of Squares & streets' candidates, and a point for
 everything else (ADR-0134, ADR-0136, ADR-0157, ADR-0194, ADR-0212), refills the store of region shapes from it,
-and reads from it the line of each bridge, tunnel and dam that places it. It runs in the dump worker, whose image carries osmium
+and reads from it the line of each bridge, tunnel and dam that places it and the outline of each
+World Heritage site and square. It runs in the dump worker, whose image carries osmium
 and osm2pgsql (`tools.ts`: each runs as a child process with its arguments as
 a list, by its absolute path, killed on a cancel). The database password
 reaches osm2pgsql through libpq's environment (`databaseEnv`), never its
@@ -1121,7 +1122,8 @@ command line.
    food-and-drink venue (`amenity` among `VENUE_AMENITIES`: a café, a
    restaurant, a bar, a pub, fast food, ice cream or a beer garden, kept as a
    point so a street's liveliness is read from the venues near it, ADR-0191),
-   or a protected `boundary` (`protected_area`, `national_park`). One entry
+   a protected `boundary` (`protected_area`, `national_park`), or a World
+   Heritage site's number (`ref:whc`, whose areas step 9 reads). One entry
    per key, since the flex style reads one set of values for each, and the
    build records it (`osm_layer_builds.selection`), so a reader of a tag can
    tell a build cut without it. An address selects
@@ -1179,14 +1181,16 @@ command line.
    line, and never for a node or member that only draws one: the cut and the rows
    cannot disagree. **The full geometry** is kept only for an object a kind's
    keep rule draws (`LAYER_DRAWN`, written as `drawn.txt`; today
-   Archaeology's: a ruin, a dig, a protected area), and for an object whose
+   Archaeology's: a ruin, a dig, a protected area; and any object carrying
+   `ref:whc`, a World Heritage site's outline), and for an object whose
    `wikidata` tag is an item `drawnItems` lists (the items the world-view
    imports name, which `region_import_state` holds regions under, and the other items each
    `{{mapshape|wikidata=…}}` on those regions' Wikivoyage pages lists, read
    with the mapshape match's own parser from the kept copy of English
    Wikivoyage, none while no copy is kept; and the items of the places
    Bridges & engineering marvels offers, whose line step 8 reads, `lined`,
-   ADR-0212; all written as `drawn-items.txt`,
+   ADR-0212; and the items of the squares Squares & streets offers, whose
+   area step 9 reads, `surfaced`, ADR-0232; all written as `drawn-items.txt`,
    ADR-0157, ADR-0158), and for a way that is a street item's line (step 4,
    ADR-0194): a point for a node; a
    closed way's area, or its line where the area is not valid; an open way's
@@ -1239,19 +1243,22 @@ command line.
    on the build, not a failure. An item an import names or a page lists for the first time
    has its shape from the next build.
 8. **The lines** (`writeLines`, `db/pathWriter.ts`, ADR-0212). Then one
-   statement writes the line (`experiences.path`) of each place Bridges &
-   engineering marvels offers, from the objects carrying its item within
-   5 km of its point (`LINE_REACH_M`) that draw the structure itself: a way
-   that is a highway, a railway, a dam or a bridge, an area relation that is
-   one of those, and a route or tunnel relation. A bridge relation is left
-   out, since its members include the river under the bridge; so are a site
-   relation, a reservoir and a pipeline on a bridge. An area gives its outer
-   ring, and the pieces are joined (`ST_UnaryUnion`, `ST_LineMerge`).
-   `path_source_ref` names the objects for the ODbL credit (ADR-0059), and
-   `path_updated_at` is the instant the layer is current to. The line is the
-   kind's source's (`path_source_id`, as an outline is, ADR-0146): a line
-   another source drew or a curator claimed is left, and a place whose objects
-   are gone, or that the kind no longer offers, loses its line. Then every
+   statement writes the line of each place Bridges & engineering marvels
+   offers on its record (`record_geometries`, role `line`, through
+   `db/recordGeometryWriter.ts`, ADR-0232 decision 2), from the objects
+   carrying its item within 5 km of its point (`LINE_REACH_M`) that draw the
+   structure itself: a way that is a highway, a railway, a dam or a bridge, an
+   area relation that is one of those, and a route or tunnel relation. A
+   bridge relation is left out, since its members include the river under the
+   bridge; so are a site relation, a reservoir and a pipeline on a bridge. An
+   area gives its outer ring, and the pieces are joined (`ST_UnaryUnion`,
+   `ST_LineMerge`). The view names the objects (`way/4815559`) for the ODbL
+   credit (ADR-0059), and its `read_at` is the instant the layer is current
+   to. The place's `path` is a copy of the line it shows, the first source in
+   display order or a curator's choice (`place_ground_views()`). A place
+   whose objects are gone, or that the kind no longer offers, loses its line,
+   unless the place shows it under a curator's claim, which keeps it marked
+   missing (ADR-0146 decision 4). Then every
    place a line decides is placed again in every world view with geometry
    (`placedByLines`: each place holding a line, and each a line placed
    before; `assignRegionsForExperiences`, `experiences.md` § Region
@@ -1263,6 +1270,24 @@ command line.
    layer stays. Measured on build 74's objects on 2026-11-15: 194 of the 233
    offered places take a line, from 687 objects of about 30 thousand points,
    0.5 MB of geometry over a 12 GB layer.
+9. **The outlines** (`writeSiteOutlines`, `services/sync/osm/siteOutlines.ts`,
+   ADR-0232 decision 2). One statement writes the outline of each World
+   Heritage site and each square on its record, through the same writer: a
+   site's from the areas tagged with its number (`ref:whc=233`, or `233rev`),
+   a square's from the areas carrying its item, or drawn as its line, within
+   1 km of its point. Only area geometry is an outline, never a hull
+   (ADR-0233): a closed way, as Museum Island's way 330840129, or a
+   multipolygon or boundary relation. A site relation groups objects and the
+   layer keeps its members as points, so Bremen's Town Hall and Roland, whose
+   number only its site relation carries, stays a pin (#2742). Then
+   every place showing an outline, whichever source's, and every place an
+   outline placed before is placed again (`placedByOutlines`), so a place
+   whose shown outline passed to another source's is among them: the
+   outlines commit first and the world views are placed one after another,
+   so a build stopped anywhere in between leaves the next build to place
+   them. The summary says how
+   many sites and squares hold an outline, how many changed and how many places
+   were placed; a failure is a note, and the layer stays.
 
 **The schedule** (`layerSchedule.ts`, ADR-0134 decision 6). The dump worker
 brings the layer forward by itself. Between builds, at most every ten minutes
