@@ -1002,42 +1002,13 @@ export interface ExperiencesRow {
   created_at: Date | null;
   updated_at: Date | null;
   cast_points: boolean;
-  boundary_source_id: number | null;
   path: string | null;
-  path_source_id: number | null;
-  path_source_ref: string | null;
-  path_updated_at: Date | null;
   missing_since: Date | null;
   source_membership: string;
   stands_today: boolean;
   merged_into_id: number | null;
-  access: string;
-  access_decided_at: Date | null;
-  access_decided_by: number | null;
-  access_from_circa: boolean;
-  access_from_day: number | null;
-  access_from_month: number | null;
-  access_from_span: string | null;
-  access_from_year: number | null;
-  access_read_at: Date | null;
-  access_reason: string | null;
-  access_ref: string | null;
-  access_tag: string | null;
-  address: string | null;
-  address_read_at: Date | null;
-  address_ref: string | null;
-  address_source: string | null;
-  address_tag: string | null;
-  boundary_simple: string | null;
-  boundary_view_id: number | null;
   class_item: string | null;
   description_source: string | null;
-  length_m: number | null;
-  location_ref: string | null;
-  location_ref_read_at: Date | null;
-  location_ref_tag: string | null;
-  path_simple: string | null;
-  path_view_id: number | null;
   sitelinks_count: number | null;
   unesco_url: string | null;
   wikipedia_url: string | null;
@@ -1049,6 +1020,8 @@ export interface ExperiencesRow {
   extent: number[] | null;
   shape_min_zoom: number | null;
   claimed_location: string | null;
+  boundary_view_id: number | null;
+  path_view_id: number | null;
 }
 
 /** The table `find_site_links`. */
@@ -1162,28 +1135,6 @@ export interface OsmObjectsRow {
   wikipedia: string | null;
   geom: string | null;
   street_item: string | null;
-}
-
-/** The table `place_arrival_points`. */
-export interface PlaceArrivalPointsRow {
-  id: number;
-  experience_id: number;
-  role: string;
-  name: string | null;
-  location: string;
-  position_m: number | null;
-  source_id: number;
-  object_ref: string;
-  tag_read: string | null;
-  read_at: Date;
-  missing_since: Date | null;
-  is_main: boolean;
-  decided_at: Date | null;
-  decided_by: number | null;
-  refused_at: Date | null;
-  refused_by: number | null;
-  created_at: Date;
-  updated_at: Date;
 }
 
 /** The table `place_identifier_verdicts`. */
@@ -2086,7 +2037,6 @@ export const RELATION_SCHEMAS = {
   membership_fame: "public",
   osm_layer_builds: "workbench",
   osm_objects: "workbench",
-  place_arrival_points: "public",
   place_identifier_verdicts: "public",
   place_identifiers: "public",
   place_periods: "public",
@@ -2444,18 +2394,8 @@ export const COLUMN_WIDTHS = {
     curated_fields: 40,
     status: 20,
     source_membership: 10,
-    access: 10,
-    access_from_span: 10,
-    access_reason: 12,
-    access_ref: 64,
-    access_tag: 100,
-    address_ref: 64,
-    address_source: 8,
-    address_tag: 100,
     class_item: 20,
     description_source: 16,
-    location_ref: 64,
-    location_ref_tag: 100,
     unesco_url: 1000,
     wikipedia_url: 1000,
     shape: 5,
@@ -2469,11 +2409,6 @@ export const COLUMN_WIDTHS = {
   },
   osm_objects: {
     osm_type: 1,
-  },
-  place_arrival_points: {
-    role: 14,
-    name: 500,
-    tag_read: 100,
   },
   place_identifier_verdicts: {
     scheme: 12,
@@ -2771,7 +2706,7 @@ export const CHECK_VALUES = {
     curation_state: ["pending", "auto", "verified"],
   },
   experience_view_choices: {
-    field: ["name", "subtitle", "imageUrl", "location", "wikipediaUrl"],
+    field: ["name", "subtitle", "imageUrl", "location", "wikipediaUrl", "outline", "line"],
   },
   experience_view_suggestions: {
     field: ["name", "subtitle", "imageUrl", "location", "wikipediaUrl"],
@@ -2785,8 +2720,6 @@ export const CHECK_VALUES = {
     reading: ["visit", "part", "object", "nothing", "not-a-place", "other-kind"],
   },
   experiences: {
-    access: ["open", "restricted", "none"],
-    access_reason: ["men_only", "permit", "guided_only", "outside_only"],
     curated_fields: ["name", "name_local", "subtitle", "description", "tags", "location", "boundary", "path", "country_codes", "country_names", "image_url", "metadata.website", "metadata.wikipediaUrl", "metadata.imageCredit", "metadata.descriptionAdaptedFrom", "metadata.unescoUrl", "subjects.commemorates", "subjects.depicts", "makers"],
     shape: ["point", "area", "line", "none"],
     source_membership: ["present", "former"],
@@ -2804,9 +2737,6 @@ export const CHECK_VALUES = {
   },
   import_runs: {
     status: ["running", "matching", "reviewing", "failed"],
-  },
-  place_arrival_points: {
-    role: ["entrance", "visitor_centre", "ticket_office", "trailhead", "landing", "stop"],
   },
   place_identifier_verdicts: {
     scheme: ["wikidata", "whc", "osm"],

@@ -206,6 +206,34 @@
    "kind": "local derivation"
   },
   {
+   "trigger": "trg_ground_follows_views",
+   "table": "record_geometries",
+   "function": "ground_follows_views",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0232 d2"
+  },
+  {
+   "trigger": "trg_ground_follows_view_choices",
+   "table": "experience_view_choices",
+   "function": "ground_follows_view_choices",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0232 d2"
+  },
+  {
+   "trigger": "trg_ground_follows_source_order",
+   "table": "experience_sources",
+   "function": "ground_follows_source_order",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0232 d2"
+  },
+  {
+   "trigger": "trg_ground_follows_claims",
+   "table": "experiences",
+   "function": "ground_follows_claims",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0232 d2"
+  },
+  {
    "trigger": "trg_place_shape_part_insert",
    "table": "experience_parts",
    "function": "place_shape_follows_new_parts",
@@ -391,6 +419,11 @@
    "writer": "db/linkPeriodsWriter.ts",
    "reader": "controllers/experience/publishHeldParts.ts",
    "when": "a works run's write of its view of a link's periods, every pass, under the place's lock"
+  },
+  {
+   "table": "record_geometries",
+   "writer": "db/recordGeometryWriter.ts",
+   "when": "Archaeology's run's write of the dig outline it read, under the place's lock, and the layer build's write of the lines of Bridges & engineering marvels and of the outlines of World Heritage sites and squares, locking the places it writes"
   }
  ],
  "column_writers": [
@@ -437,6 +470,18 @@
    ],
    "writer": "place_ground",
    "why": "where a place is for a reader, the box its own outline or line frames and the zoom it reads from are derived from its shape, coordinate, outline and line (ADR-0218 decision 5), and a curator's coordinate its own ground took away is kept for it to take back; no reader may see a pin that its ground does not give"
+  },
+  {
+   "table": "experiences",
+   "columns": [
+    "boundary",
+    "area_km2",
+    "boundary_view_id",
+    "path",
+    "path_view_id"
+   ],
+   "writer": "place_ground_views",
+   "why": "a place's outline, its area and its line are copies of the view it shows, one source's record_geometries row (ADR-0232 decision 2); experiences_outline_has_view and experiences_line_has_view refuse an outline or a line held without its view"
   }
  ]
 }

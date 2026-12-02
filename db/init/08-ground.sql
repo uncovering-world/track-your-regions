@@ -408,3 +408,247 @@ CREATE CONSTRAINT TRIGGER crowding_follows_place_delete
     AFTER DELETE ON experiences
     DEFERRABLE INITIALLY DEFERRED
     FOR EACH ROW EXECUTE FUNCTION crowding_follows_place();
+
+-- =============================================================================
+-- Each source's outline and line is its record's (ADR-0232 decision 2, ADR-0146)
+-- =============================================================================
+-- A source that draws a place keeps what it drew on its own record, beside every other source's:
+-- Archaeology's dig outline of Pompeii, Bridges' deck of the Øresund Bridge, the World Heritage
+-- list's property of the Qutb complex read from the OpenStreetMap way tagged with its number, and
+-- Squares & streets' surface of Naqsh-e Jahan Square. The place shows one of them in boundary and
+-- path, a copy place_ground_views() alone writes; place_ground() then decides whether the shown
+-- outline or line is the place's own ground.
+
+-- Class (a): a CHECK cannot read every element of an array without a subquery. Whether every
+-- reference names an OpenStreetMap object in the one form the catalogue stores ('way/313659704'),
+-- source_id_fits_scheme()'s osm-object arm. Read by a CHECK, so its names carry their schema for a
+-- restore under an empty search_path.
+CREATE OR REPLACE FUNCTION osm_objects_named(refs text[]) RETURNS boolean
+LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
+  SELECT cardinality(refs) >= 1
+     AND coalesce((SELECT bool_and(coalesce(public.source_id_fits_scheme('osm-object', r), false)) FROM unnest(refs) r), false)
+$$;
+
+-- One source's outline or line of a place (ADR-0232 decision 2). Writer: db/recordGeometryWriter.ts,
+-- for Archaeology's run (its dig outline), the layer build's lines (db/pathWriter.ts) and the
+-- layer build's site outlines (services/sync/osm/siteOutlines.ts). Read by place_ground_views(),
+-- which copies the view a place shows into experiences.boundary or path.
+CREATE TABLE IF NOT EXISTS record_geometries (
+    id            serial CONSTRAINT record_geometries_pkey PRIMARY KEY,
+    -- The source record whose view this is; its source owns it (ADR-0146): Archaeology's (5)
+    -- record of Pompeii holds the excavation polygon, Bridges' (8) record of the Øresund Bridge its
+    -- line. A separation or a merge moves the record, and the view with it.
+    record_id     integer NOT NULL,
+    -- The record's place, carried with the record by the composite key below (ON UPDATE CASCADE),
+    -- so a place shows only a view of one of its own records.
+    experience_id integer NOT NULL,
+    -- 'outline' (the thing itself: a property's inscribed area, a square's surface, a dig),
+    -- 'buffer' (a World Heritage buffer zone: kept, never shown as the outline, ADR-0218 decision 6;
+    -- no source gives one yet), 'line' (a bridge's deck, a tunnel, a canal).
+    role          varchar(7) NOT NULL CONSTRAINT record_geometries_role_check CHECK (role IN ('outline', 'buffer', 'line')),
+    geom          geometry(Geometry, 4326) NOT NULL,
+    -- Whose data it is, for the credit and the separable extract: 'osm', "© OpenStreetMap
+    -- contributors", ODbL (ADR-0059 decision 3).
+    origin        varchar(8) NOT NULL DEFAULT 'osm' CONSTRAINT record_geometries_origin_check CHECK (origin IN ('osm')),
+    -- The objects it was read from: {relation/15540548} for Naqsh-e Jahan Square's surface.
+    object_refs   text[] NOT NULL,
+    -- The tag that made the object count, 'historic=archaeological_site'; NULL where the source read
+    -- the object by its item or its number alone.
+    tag_read      varchar(100),
+    -- The door OpenStreetMap answered through (ADR-0134): 'local' (the layer), 'qlever', 'overpass'.
+    door          varchar(8) NOT NULL CONSTRAINT record_geometries_door_check CHECK (door IN ('local', 'qlever', 'overpass')),
+    -- The instant the data was current to: the layer's replication timestamp, or the live read.
+    read_at       timestamptz NOT NULL,
+    -- The source no longer finds the objects, but the place shows this view under a curator's claim
+    -- on its outline or line, so it is kept (ADR-0146 decision 4). An unclaimed view its source
+    -- lost is deleted.
+    missing_since timestamptz,
+    created_at    timestamptz NOT NULL DEFAULT now(),
+    updated_at    timestamptz NOT NULL DEFAULT now(),
+    -- One view per record and role: no history of lines.
+    CONSTRAINT record_geometries_one_per_role UNIQUE (record_id, role),
+    CONSTRAINT record_geometries_id_experience UNIQUE (id, experience_id),
+    CONSTRAINT record_geometries_of_record FOREIGN KEY (record_id, experience_id)
+        REFERENCES source_records (id, experience_id) ON UPDATE CASCADE ON DELETE CASCADE,
+    CONSTRAINT record_geometries_type_fits_role CHECK (
+        CASE role WHEN 'line' THEN public.GeometryType(geom) = 'MULTILINESTRING'
+                  ELSE public.GeometryType(geom) = 'MULTIPOLYGON' END),
+    CONSTRAINT record_geometries_valid CHECK (public.ST_IsValid(geom) AND NOT public.ST_IsEmpty(geom)),
+    CONSTRAINT record_geometries_osm_refs CHECK (origin <> 'osm' OR public.osm_objects_named(object_refs))
+);
+COMMENT ON TABLE record_geometries IS 'One source''s outline or line of a place, on that source''s record (ADR-0232 decision 2, ADR-0146). Written by db/recordGeometryWriter.ts for Archaeology''s run, the layer build''s lines and its site outlines; read by place_ground_views(), which copies the view a place shows into experiences.boundary or path.';
+
+-- The views a place holds in a role, on every pick of the view it shows.
+CREATE INDEX IF NOT EXISTS idx_record_geometries_experience ON record_geometries (experience_id, role);
+-- The views a source lost while a curator's claim keeps them.
+CREATE INDEX IF NOT EXISTS idx_record_geometries_missing ON record_geometries (record_id) WHERE missing_since IS NOT NULL;
+-- What lies within a view: the checks that compare two sources' outlines, and lies within (#2125).
+CREATE INDEX IF NOT EXISTS idx_record_geometries_geom ON record_geometries USING gist (geom);
+
+-- The views a place shows: its boundary and path are copies of them, and the key is (view, place),
+-- so a place shows only a view of its own records. Deferred, so place_ground_views() re-points a
+-- shown view before commit when its record is deleted, merged or separated away.
+ALTER TABLE experiences ADD COLUMN IF NOT EXISTS boundary_view_id integer;
+ALTER TABLE experiences ADD COLUMN IF NOT EXISTS path_view_id integer;
+COMMENT ON COLUMN experiences.boundary_view_id IS 'The outline view the place shows (record_geometries, role outline), copied into boundary and area_km2 by place_ground_views() alone (ADR-0232 decision 2).';
+COMMENT ON COLUMN experiences.path_view_id IS 'The line view the place shows (record_geometries, role line), copied into path by place_ground_views() alone (ADR-0232 decision 2).';
+CREATE UNIQUE INDEX IF NOT EXISTS experiences_boundary_view_once ON experiences (boundary_view_id) WHERE boundary_view_id IS NOT NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS experiences_path_view_once ON experiences (path_view_id) WHERE path_view_id IS NOT NULL;
+ALTER TABLE experiences DROP CONSTRAINT IF EXISTS experiences_boundary_view_fk;
+ALTER TABLE experiences ADD CONSTRAINT experiences_boundary_view_fk FOREIGN KEY (boundary_view_id, id)
+    REFERENCES record_geometries (id, experience_id) DEFERRABLE INITIALLY DEFERRED;
+ALTER TABLE experiences DROP CONSTRAINT IF EXISTS experiences_path_view_fk;
+ALTER TABLE experiences ADD CONSTRAINT experiences_path_view_fk FOREIGN KEY (path_view_id, id)
+    REFERENCES record_geometries (id, experience_id) DEFERRABLE INITIALLY DEFERRED;
+-- An outline and its area are held with the view they copy, and a line with its view: no outline is
+-- written by hand.
+ALTER TABLE experiences DROP CONSTRAINT IF EXISTS experiences_outline_has_view;
+ALTER TABLE experiences ADD CONSTRAINT experiences_outline_has_view
+    CHECK ((boundary IS NULL) = (boundary_view_id IS NULL) AND (boundary IS NULL) = (area_km2 IS NULL));
+ALTER TABLE experiences DROP CONSTRAINT IF EXISTS experiences_line_has_view;
+ALTER TABLE experiences ADD CONSTRAINT experiences_line_has_view CHECK ((path IS NULL) = (path_view_id IS NULL));
+
+-- Class (b): the view a place shows in a role, 'outline' or 'line' (ADR-0232 decision 2, ADR-0146
+-- decisions 3 and 4). Under a curator's claim on the place's outline or line, the view it shows
+-- while that view is still one of its own, even one its source lost, and none once it is gone; else
+-- the view of the record a curator chose (experience_view_choices); else the view of the source of
+-- the lowest display_priority that still finds it, a record in a kind before a record in a whole.
+-- The Qutb complex shows the World Heritage list's outline before Archaeology's dig of the same way.
+-- NULL: none to show. A buffer zone is never shown.
+CREATE OR REPLACE FUNCTION shown_view(place integer, view_role text) RETURNS integer
+LANGUAGE sql STABLE AS $$
+  WITH held AS MATERIALIZED (
+    SELECT CASE view_role WHEN 'outline' THEN e.boundary_view_id ELSE e.path_view_id END AS shown,
+           (CASE view_role WHEN 'outline' THEN 'boundary' ELSE 'path' END) = ANY (e.curated_fields) AS claimed
+      FROM experiences e WHERE e.id = place
+  )
+  SELECT CASE WHEN held.claimed THEN (
+           SELECT g.id FROM record_geometries g
+            WHERE g.id = held.shown AND g.experience_id = place AND g.role = view_role)
+         ELSE coalesce(
+           (SELECT g.id FROM experience_view_choices c
+              JOIN record_geometries g ON g.record_id = c.chosen_membership_id AND g.role = view_role
+             WHERE c.experience_id = place AND c.field = view_role AND g.experience_id = place
+               AND g.missing_since IS NULL),
+           (SELECT g.id FROM record_geometries g
+              JOIN source_records r ON r.id = g.record_id
+              JOIN experience_sources s ON s.id = r.source_id
+             WHERE g.experience_id = place AND g.role = view_role AND g.missing_since IS NULL
+             ORDER BY s.display_priority, r.kind_id IS NULL, g.id
+             LIMIT 1)) END
+    FROM held
+$$;
+
+-- Class (b): the place shows the views shown_view() names, and boundary, area_km2 and path hold
+-- copies of them (ADR-0232 decision 2): written where the view or its geometry changed, so
+-- place_ground() settles the place's shape and coordinate in the same write. The only writer of
+-- those five columns. A place that no longer exists writes nothing. The place's row is locked
+-- before its views are read, so the views are read from the row as committed: a writer that waits
+-- on a curator's claim on the outline or line reads the claim once it commits, and never writes
+-- the view the claim keeps out.
+CREATE OR REPLACE FUNCTION place_ground_views(place integer) RETURNS void
+LANGUAGE plpgsql AS $$
+BEGIN
+  PERFORM 1 FROM experiences e WHERE e.id = place FOR UPDATE;
+  WITH chosen AS MATERIALIZED (
+    SELECT shown_view(place, 'outline') AS outline, shown_view(place, 'line') AS line
+  ),
+  copies AS MATERIALIZED (
+    SELECT chosen.outline, chosen.line,
+           (SELECT ST_Multi(g.geom) FROM record_geometries g WHERE g.id = chosen.outline) AS boundary,
+           (SELECT ST_Multi(g.geom) FROM record_geometries g WHERE g.id = chosen.line) AS path
+      FROM chosen
+  )
+  UPDATE experiences e
+     SET boundary_view_id = copies.outline, boundary = copies.boundary,
+         area_km2 = ST_Area(copies.boundary::geography) / 1e6,
+         path_view_id = copies.line, path = copies.path, updated_at = now()
+    FROM copies
+   WHERE e.id = place
+     AND (e.boundary_view_id IS DISTINCT FROM copies.outline OR e.path_view_id IS DISTINCT FROM copies.line
+          OR (e.boundary IS NOT NULL AND NOT ST_OrderingEquals(e.boundary, copies.boundary))
+          OR (e.path IS NOT NULL AND NOT ST_OrderingEquals(e.path, copies.path)));
+END;
+$$;
+
+-- Class (b): a place's copies follow its records' views (ADR-0232 decision 2): a view written,
+-- rewritten, lost or deleted, and a view moved with its record to another place by a merge or a
+-- separation, which both places then show again.
+CREATE OR REPLACE FUNCTION ground_follows_views() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  IF TG_OP <> 'INSERT' THEN
+    PERFORM place_ground_views(OLD.experience_id);
+  END IF;
+  IF TG_OP = 'INSERT' OR (TG_OP = 'UPDATE' AND NEW.experience_id <> OLD.experience_id) THEN
+    PERFORM place_ground_views(NEW.experience_id);
+  END IF;
+  RETURN NULL;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_ground_follows_views ON record_geometries;
+CREATE TRIGGER trg_ground_follows_views
+    AFTER INSERT OR UPDATE OR DELETE ON record_geometries
+    FOR EACH ROW EXECUTE FUNCTION ground_follows_views();
+
+-- Class (b): a place's copies follow a curator's choice between its sources' outlines or lines, and
+-- a choice moved by a merge (ADR-0232 decision 2).
+CREATE OR REPLACE FUNCTION ground_follows_view_choices() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  IF TG_OP <> 'INSERT' AND OLD.field IN ('outline', 'line') THEN
+    PERFORM place_ground_views(OLD.experience_id);
+  END IF;
+  IF TG_OP <> 'DELETE' AND NEW.field IN ('outline', 'line') THEN
+    PERFORM place_ground_views(NEW.experience_id);
+  END IF;
+  RETURN NULL;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_ground_follows_view_choices ON experience_view_choices;
+CREATE TRIGGER trg_ground_follows_view_choices
+    AFTER INSERT OR UPDATE OR DELETE ON experience_view_choices
+    FOR EACH ROW EXECUTE FUNCTION ground_follows_view_choices();
+
+-- Class (b): a place's copies follow a curator's claim on its outline or line, made or released
+-- (ADR-0146 decision 4): a claim keeps the view shown, a release lets the source order choose again.
+CREATE OR REPLACE FUNCTION ground_follows_claims() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  PERFORM place_ground_views(NEW.id);
+  RETURN NULL;
+END;
+$$;
+
+-- Class (b): a place's copies follow the order of the sources (ADR-0232 decision 2): an admin's
+-- reorder moves which source's view a place shows wherever two sources hold one of the same role, as
+-- the Qutb complex's list outline and Archaeology's dig of it do. Every writer of the order is caught;
+-- the panel writes the whole order in one statement, so this runs once. Places in id order, the
+-- order the views' writer locks them in (writeRecordViews), so the two never wait on each other.
+CREATE OR REPLACE FUNCTION ground_follows_source_order() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  PERFORM place_ground_views(twice.place)
+     FROM (SELECT DISTINCT g.experience_id AS place
+             FROM record_geometries g JOIN source_records r ON r.id = g.record_id
+            GROUP BY g.experience_id, g.role
+           HAVING count(DISTINCT r.source_id) > 1
+            ORDER BY 1) twice;
+  RETURN NULL;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_ground_follows_source_order ON experience_sources;
+CREATE TRIGGER trg_ground_follows_source_order
+    AFTER UPDATE OF display_priority ON experience_sources
+    FOR EACH STATEMENT EXECUTE FUNCTION ground_follows_source_order();
+
+DROP TRIGGER IF EXISTS trg_ground_follows_claims ON experiences;
+CREATE TRIGGER trg_ground_follows_claims
+    AFTER UPDATE OF curated_fields ON experiences
+    FOR EACH ROW
+    WHEN (('boundary' = ANY (OLD.curated_fields)) IS DISTINCT FROM ('boundary' = ANY (NEW.curated_fields))
+          OR ('path' = ANY (OLD.curated_fields)) IS DISTINCT FROM ('path' = ANY (NEW.curated_fields)))
+    EXECUTE FUNCTION ground_follows_claims();
