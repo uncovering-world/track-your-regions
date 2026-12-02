@@ -10,9 +10,10 @@
  */
 
 import { readsSubset } from './subset/reader.js';
-import { subsetClassTree, subsetEnglishArticles, subsetSubclasses, subsetWikipediaEditions } from './subset/kit.js';
+import { subsetClassTree, subsetEnglishArticles, subsetSubclasses, subsetWikipediaArticles, subsetWikipediaEditions } from './subset/kit.js';
 import { extractQid, isQid, type SparqlBinding } from './wikidataUtils.js';
 import type { CacheDescriptor } from './wikidataCache.js';
+import { wikiOfHost } from '../wikipediaEditionNames.js';
 
 /**
  * A door to the source, optionally told what the question is about.
@@ -145,6 +146,42 @@ export async function fetchEnglishArticles(
       const qid = extractQid(row.e?.value ?? '');
       const article = row.article?.value;
       if (isQid(qid) && article?.startsWith('https://en.wikipedia.org/wiki/')) out.set(qid, article);
+    }
+  }
+  return out;
+}
+
+/** A Wikipedia edition's address as the live query service names its site: `https://ru.wikipedia.org/`. */
+export const EDITION_SITE = /^https:\/\/([a-z][a-z-]{1,15})\.wikipedia\.org\/$/;
+
+/**
+ * Every Wikipedia article of each item, by the site Wikidata's sitelinks name
+ * (`dewiki` → its title): what a work's link is chosen from where it has no
+ * English article (#2717), and what a place's article in its country's
+ * language is read from (#2491). An item with none is absent. `before` runs
+ * ahead of every live question.
+ */
+export async function fetchWikipediaArticles(
+  sparql: SparqlFn,
+  qids: string[],
+  before: () => Promise<void> = () => Promise.resolve(),
+): Promise<Map<string, Record<string, string>>> {
+  const asked = unique(qids.filter(isQid));
+  if (readsSubset(sparql)) return subsetWikipediaArticles(asked);
+  const out = new Map<string, Record<string, string>>();
+  for (const batch of chunk(asked, WIKIPEDIA_EDITIONS_BATCH)) {
+    await before();
+    const rows = await sparql(`
+      SELECT ?e ?site ?title WHERE {
+        VALUES ?e { ${values(batch)} }
+        ?article schema:about ?e ; schema:isPartOf ?site ; schema:name ?title .
+        ?site wikibase:wikiGroup "wikipedia" .
+      }`, { kind: 'edges', label: `the Wikipedia articles of ${batch.length} items` });
+    for (const row of rows) {
+      const qid = extractQid(row.e?.value ?? '');
+      const host = EDITION_SITE.exec(row.site?.value ?? '')?.[1];
+      const title = row.title?.value;
+      if (isQid(qid) && host && title) out.set(qid, { ...out.get(qid), [wikiOfHost(host)]: title });
     }
   }
   return out;

@@ -120,3 +120,17 @@ export async function subsetEnglishArticles(qids: string[]): Promise<Map<string,
   );
   return new Map(result.rows.map(row => [row.id, articleUrl(row.title)]));
 }
+
+/** Every Wikipedia article of each item that has one, by site, as `fetchWikipediaArticles` answers live (#2717). */
+export async function subsetWikipediaArticles(qids: string[]): Promise<Map<string, Record<string, string>>> {
+  const out = new Map<string, Record<string, string>>();
+  if (!qids.length) return out;
+  const result = await pool.query<{ id: string; site: string; title: string }>(
+    `SELECT id, site, title FROM wikidata_sitelinks
+      WHERE id = ANY($1::text[]) AND site LIKE '%wiki' AND site <> ALL($2::text[])
+      ORDER BY id, site`,
+    [qids, NOT_WIKIPEDIA],
+  );
+  for (const row of result.rows) out.set(row.id, { ...out.get(row.id), [row.site]: row.title });
+  return out;
+}

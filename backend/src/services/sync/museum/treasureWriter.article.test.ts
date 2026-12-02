@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 /**
- * A work's English article (#1608), as the treasure writer stores it: the URL
+ * A work's article (#1608, #2717), as the treasure writer stores it: the URL
  * and a flag saying whether the run asked, resolved through the statement
  * rather than by position, as `treasureWriter.test.ts` resolves the gate.
  */
@@ -40,17 +40,22 @@ async function articleSent(offered: Partial<ProcessedContent>): Promise<{ url: u
     { syncLogId: 1, withdrawalSkippedReason: null, sourceId: 2 }, []);
 
   const [sql, params] = mockedQuery.mock.calls[2] as [string, unknown[]];
-  const flag = Number(/wikipedia_read_at = CASE WHEN \$(\d+)::boolean/.exec(sql)![1]) - 1;
+  const flag = Number(/wikipedia_url = CASE WHEN \$(\d+)::boolean/.exec(sql)![1]) - 1;
   const url = Number(/NOW\(\), NOW\(\),\s*\$(\d+),/.exec(sql)![1]) - 1;
   return { url: params[url], asked: params[flag], sql };
 }
 
 beforeEach(() => mockedQuery.mockReset());
 
-describe("a work's English article", () => {
+describe("a work's article", () => {
   it('is stored where the run read one', async () => {
     const sent = await articleSent({ wikipediaUrl: 'https://en.wikipedia.org/wiki/Mona_Lisa' });
     expect({ url: sent.url, asked: sent.asked }).toEqual({ url: 'https://en.wikipedia.org/wiki/Mona_Lisa', asked: true });
+  });
+
+  it('is stored in its own edition where the run chose another language', async () => {
+    const sent = await articleSent({ wikipediaUrl: 'https://de.wikipedia.org/wiki/Kopf_einer_alten_B%C3%A4uerin' });
+    expect({ url: sent.url, asked: sent.asked }).toEqual({ url: 'https://de.wikipedia.org/wiki/Kopf_einer_alten_B%C3%A4uerin', asked: true });
   });
 
   it('is stored as none where the run read the work and found none', async () => {
@@ -62,7 +67,6 @@ describe("a work's English article", () => {
     const sent = await articleSent({});
     expect(sent.asked).toBe(false);
     expect(sent.sql).toContain('ELSE treasures.wikipedia_url END');
-    expect(sent.sql).toContain('ELSE treasures.wikipedia_read_at END');
   });
 });
 

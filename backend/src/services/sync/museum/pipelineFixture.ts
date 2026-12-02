@@ -9,7 +9,7 @@
  * works-first kind shares. Both need the same works and venues, so one fixture serves both.
  */
 
-import { isEnglishArticlesQuery, isWikipediaEditionsQuery, wikipediaEditionsRows } from '../wikipediaEditionsFixture.js';
+import { isWikipediaArticlesQuery, isWikipediaEditionsQuery, wikipediaEditionsRows } from '../wikipediaEditionsFixture.js';
 import { vi } from 'vitest';
 import { MUSEUM_BROAD_ROOTS, MUSEUM_WHOLE_ROOTS, MUSEUM_PINNED_CLASSES } from './worksCollector.js';
 import type { SparqlBinding } from '../wikidataUtils.js';
@@ -604,11 +604,11 @@ export function makeSparql() {
   return vi.fn(async (query: string): Promise<SparqlBinding[]> => {
     // The recount every pool and every venue is held to (ADR-0082): this
     // world's own counts, so the lines read as they were written against.
-    // The English articles of the works the run writes (#1608): this world
+    // The Wikipedia articles of the works the run writes (#1608, #2717): this world
     // knows the Mona Lisa's alone.
-    if (isEnglishArticlesQuery(query)) {
+    if (isWikipediaArticlesQuery(query)) {
       return query.includes('wd:Q12418')
-        ? [{ e: uri('Q12418'), article: { value: 'https://en.wikipedia.org/wiki/Mona_Lisa' } }]
+        ? [{ e: uri('Q12418'), site: { value: 'https://en.wikipedia.org/' }, title: { value: 'Mona Lisa' } }]
         : [];
     }
     if (isWikipediaEditionsQuery(query)) {

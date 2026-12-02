@@ -27,12 +27,12 @@ import type { LinkPeriod } from '../../../db/linkPeriodsWriter.js';
 import {
   collectWorks,
   heldBy,
-  withEnglishArticles,
   worksOf,
   MUSEUM_WORKS,
   type UnseenWork,
   type WorksCollectorOptions,
 } from './worksCollector.js';
+import { withArticles } from './workArticles.js';
 import type { SharedWorks } from './worksGather.js';
 import { holdingWhy, keptElsewhere, readVenueSide, refusedHoldingWhy, type HandOver } from './venueSide.js';
 import { fetchMuseumClasses, type PoolWork, type RawStatement } from './queries.js';
@@ -456,7 +456,7 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
     admitted,
   });
   const items = buildItems(tier, pool, current, graph, door, times);
-  await withEnglishArticles(run, items.flatMap((item) => item.artworks));
+  await withArticles(run, items.map((item) => ({ place: item.qid, works: item.artworks })));
   const venues = new Set(Object.values(placed).flat());
   // A venue named once: the unseen losses come last, so a venue the resolver or the art test
   // already refused keeps that reason rather than being told its works cannot be seen.

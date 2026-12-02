@@ -478,12 +478,12 @@ export async function upsertVenueTreasures(
       `INSERT INTO treasures (
         external_id, name, treasure_type, artists, made_year,
         image_url, sitelinks_count, is_iconic, metadata, curation_state, created_at, updated_at,
-        wikipedia_url, wikipedia_read_at, made_month, made_day, made_span, made_circa,
+        wikipedia_url, made_month, made_day, made_span, made_circa,
         found_at_item, found_at_label
       ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb,
         CASE WHEN ${workArrivesHeldSql('$17::int', '$12', '$18::int', '$26::boolean')} THEN 'pending' ELSE 'auto' END,
         NOW(), NOW(),
-        $14, CASE WHEN $15::boolean THEN NOW() END, $19, $20, $21, $22,
+        $14, $19, $20, $21, $22,
         $24, $25)
       ON CONFLICT (external_id) DO UPDATE SET
         -- Four of these are things a curator can be right about, and the guard is
@@ -522,11 +522,10 @@ export async function upsertVenueTreasures(
         image_url = CASE WHEN ${claimedSql('treasures', 'image_url')} OR ${HELD_WORK}
                          THEN treasures.image_url ELSE EXCLUDED.image_url END,
         sitelinks_count = EXCLUDED.sitelinks_count,
-        -- The English article is a measurement too (#1608): written by a run that
+        -- The article is a measurement too (#1608, #2717): written by a run that
         -- asked ($15), the stored one kept by a run that did not, never claimed
         -- and never held.
         wikipedia_url = CASE WHEN $15::boolean THEN EXCLUDED.wikipedia_url ELSE treasures.wikipedia_url END,
-        wikipedia_read_at = CASE WHEN $15::boolean THEN NOW() ELSE treasures.wikipedia_read_at END,
         is_iconic = CASE
           -- A work the readership door opened for this run is Iconic below the
           -- line (ADR-0056), and the door keeps it open down to its exit. Below

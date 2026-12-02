@@ -11,19 +11,19 @@
 import { ENTITY_PREFIX } from './wikidataQueries.js';
 import type { SparqlBinding } from './wikidataUtils.js';
 
-/** Whether a query is the editions count. */
-export function isWikipediaEditionsQuery(query: string): boolean {
-  return query.includes('wikibase:wikiGroup "wikipedia"');
+/**
+ * Whether a query is the articles read (`fetchWikipediaArticles`, #2717): every
+ * Wikipedia article of each item, by site. A world that knows no article
+ * answers it with no rows: every work then has none, which is what the tests
+ * written before it saw.
+ */
+export function isWikipediaArticlesQuery(query: string): boolean {
+  return query.trimStart().startsWith('SELECT ?e ?site ?title WHERE');
 }
 
-/**
- * Whether a query is the English-articles read (`fetchEnglishArticles`, #1608).
- * A world that knows no article answers it with no rows: every work then has
- * none, which is what the tests written before it saw.
- */
-export function isEnglishArticlesQuery(query: string): boolean {
-  return query.trimStart().startsWith('SELECT ?e ?article WHERE')
-    && query.includes('schema:isPartOf <https://en.wikipedia.org/>');
+/** Whether a query is the editions count; the articles read names the same group and is not one. */
+export function isWikipediaEditionsQuery(query: string): boolean {
+  return query.includes('wikibase:wikiGroup "wikipedia"') && !isWikipediaArticlesQuery(query);
 }
 
 /** The items a `VALUES ?e { … }` list names. */

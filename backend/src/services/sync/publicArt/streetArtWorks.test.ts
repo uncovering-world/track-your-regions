@@ -17,7 +17,7 @@ const mocks = vi.hoisted(() => ({
   readPreviousPlacements: vi.fn(),
   upsertVenueTreasures: vi.fn(),
   fetchWorksByIds: vi.fn(),
-  withEnglishArticles: vi.fn(),
+  withArticles: vi.fn(),
   readershipDoorFor: vi.fn(),
   readStoredTreasureCredits: vi.fn(),
   fetchStreetArtHoldings: vi.fn(),
@@ -27,10 +27,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock('../museumSyncService.js', () => ({ readPreviousPlacements: mocks.readPreviousPlacements }));
 vi.mock('../museum/treasureWriter.js', () => ({ upsertVenueTreasures: mocks.upsertVenueTreasures }));
 vi.mock('../museum/venueSideQueries.js', () => ({ fetchWorksByIds: mocks.fetchWorksByIds }));
-vi.mock('../museum/worksCollector.js', async (importOriginal) => ({
-  ...await importOriginal<typeof import('../museum/worksCollector.js')>(),
-  withEnglishArticles: mocks.withEnglishArticles,
-}));
+vi.mock('../museum/workArticles.js', () => ({ withArticles: mocks.withArticles }));
 vi.mock('../readershipDoor.js', async (importOriginal) => ({
   ...await importOriginal<typeof import('../readershipDoor.js')>(),
   readershipDoorFor: mocks.readershipDoorFor,

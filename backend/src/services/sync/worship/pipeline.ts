@@ -41,12 +41,12 @@ import { fetchMuseumClasses, type PoolWork } from '../museum/queries.js';
 import {
   collectWorks,
   heldBy,
-  withEnglishArticles,
   worksOf,
   MUSEUM_WORKS,
   type WorksCollection,
   type WorksCollectorOptions,
 } from '../museum/worksCollector.js';
+import { withArticles } from '../museum/workArticles.js';
 import type { SharedWorks, WorksRequest } from '../museum/worksGather.js';
 import {
   holdingWhy, keptElsewhere, readVenueSide, refusedHoldingWhy, type HandOver,
@@ -437,7 +437,7 @@ export async function collectPlacesOfWorship(deps: WorshipPipelineDeps): Promise
     );
     if (item) items.push(item);
   }
-  await withEnglishArticles(run, items.flatMap((item) => item.artworks));
+  await withArticles(run, items.map((item) => ({ place: item.qid, works: item.artworks })));
 
   items.sort((a, b) => b.sitelinks - a.sitelinks);
 
