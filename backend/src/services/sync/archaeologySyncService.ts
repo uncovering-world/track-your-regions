@@ -94,6 +94,7 @@ import { readershipDoorFor, readUnderFloor, type UnderFloorReader } from './read
 import { POOL_MIN_SITELINKS as WORKS_POOL_FLOOR } from './museum/queries.js';
 import { worldHistory } from './places/worldMemory.js';
 import { attachMakers } from './places/makers.js';
+import { readAdmittedMuseums, refuseHeldInMuseums, statementsThrough } from './places/heldInMuseum.js';
 
 // =============================================================================
 // Fetch
@@ -201,6 +202,18 @@ async function fetchArchaeologyItems(
     },
   });
   const { items, fetched, filtered, refusedContents, surroundingsSkipped } = collected;
+  // A site a museum holds is the museum's work, handed over to it (#2721): the
+  // Pergamon Altar. The museums this run admits hold as the ones already admitted do.
+  const museumsNow = await readAdmittedMuseums();
+  for (const item of items) if (item.type === 'museum') museumsNow.set(item.qid, item.label);
+  // What the gather read of a site is read from there, and only the rest is asked.
+  const { gathered: sitesGathered, sparql: sitesDoor } = await gather(progress);
+  const heldStatements = statementsThrough(
+    sitesDoor, shareOf(sitesGathered, ARCHAEOLOGY_SITE_KIND).facts, readsSubset(sitesDoor) ? undefined : () => delay(SPARQL_DELAY_MS),
+  );
+  await refuseHeldInMuseums(items, filtered, heldStatements, museumsNow, {
+    id: (item) => item.qid, name: (item) => item.label, type: (item) => item.type, judged: (item) => item.type !== 'museum',
+  }, LOG_PREFIX);
   // Who made each admitted site, as the pass's gather read its item (#2651); a museum is read by none.
   await attachMakers(items.filter((item): item is CollectedArchaeologySite => item.type !== 'museum'), await gather(progress));
 

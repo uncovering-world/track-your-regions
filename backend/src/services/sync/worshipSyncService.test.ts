@@ -36,6 +36,10 @@ vi.mock('./pictureRepair.js', () => ({ writeFoundPicture: vi.fn() }));
 // Whether a place still stands is its own module's (`places/gone.test.ts`, #2259); here nothing is gone.
 vi.mock('./places/gone.js', () => ({ refuseNeverBuilt: vi.fn(async () => 0), buildingEnd: vi.fn(() => null) }));
 vi.mock('./worship/pipeline.js', () => ({ collectPlacesOfWorship: vi.fn() }));
+// What a museum holds is its own module's (`places/heldInMuseum.test.ts`, #2721); here no museum holds anything.
+vi.mock('./places/heldInMuseum.js', () => ({
+  readAdmittedMuseums: vi.fn(async () => new Map()), refuseHeldInMuseums: vi.fn(async () => 0), statementsThrough: vi.fn(),
+}));
 // The places come from the pass's gather, which the mocked pipeline never asks.
 vi.mock('./places/gather.js', () => ({ shareOf: vi.fn(() => ({ trees: {} })) }));
 // The surroundings tier is its own module's (`surroundingsTier.test.ts`); here it brings nothing.
