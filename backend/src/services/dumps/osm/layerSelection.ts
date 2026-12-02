@@ -11,10 +11,12 @@
  * cannot disagree.
  */
 
+import { isOsmObject } from '@tyr/shared/identifiers';
 import { pool } from '../../../db/index.js';
 import { linedItems } from '../../../db/pathWriter.js';
 import { OSM_KEEP_WKT } from '../../sync/archaeology/siteClasses.js';
 import { BRIDGES_SOURCE_ID } from '../../sync/bridges/source.js';
+import { surfacedItems } from '../../sync/osm/siteOutlines.js';
 import type { KeepWkt } from '../../sync/osm/types.js';
 import { CopyRefusal, pageNameFromUrl, PageCopy } from '../../wikivoyageExtract/pageCopy.js';
 import { parseMapshapes } from '../../wikivoyageExtract/parser.js';
@@ -44,6 +46,8 @@ export const LAYER_SELECTION = [
   'man_made',
   'place',
   'boundary=protected_area,national_park',
+  // A World Heritage site's own outline is read by its number (ADR-0232 decision 2, `siteOutlines.ts`).
+  'ref:whc',
 ] as const;
 
 /** The expression file `osmium tags-filter -e` and the flex style read: every selector, for nodes, ways and relations. */
@@ -78,7 +82,9 @@ export const LAYER_DRAWN: KeepWkt = OSM_KEEP_WKT;
 /**
  * The drawn rule as the flex style reads it, one key a line: `key=a,b` draws
  * those values, a key on its own draws any value but `no` (`ruins`,
- * `archaeological_site`), the five clauses every door spells.
+ * `archaeological_site`), the five clauses every door spells; and `ref:whc`,
+ * whose areas are a World Heritage site's own outline (ADR-0232 decision 2,
+ * `siteOutlines.ts`), which no door reads live.
  */
 export function drawnFile(): string {
   const valued = (key: string, values: string[]) => (values.length ? [`${key}=${values.join(',')}`] : []);
@@ -88,6 +94,7 @@ export function drawnFile(): string {
     'archaeological_site',
     ...valued('man_made', LAYER_DRAWN.manMade),
     ...valued('boundary', LAYER_DRAWN.boundary),
+    'ref:whc',
   ];
   return `${lines.join('\n')}\n`;
 }
@@ -114,6 +121,8 @@ export interface DrawnItems {
   listed: string[];
   /** The items of the places Bridges & engineering marvels offers, whose line places them (ADR-0212, `db/pathWriter.ts`). */
   lined: string[];
+  /** The items of the squares Squares & streets offers, whose area is their outline (ADR-0232 decision 2, `siteOutlines.ts`). */
+  surfaced: string[];
 }
 
 /**
@@ -127,8 +136,10 @@ export interface DrawnItems {
  * for the first time is drawn from the next build; until then the region is
  * matched by its markers. Beside them, the items of the bridges, tunnels,
  * dams and aqueducts Bridges & engineering marvels offers, whose line is
- * read from the layer after the swap and places them (ADR-0212): those are
- * no region's, so the store of region shapes never reads them.
+ * read from the layer after the swap and places them (ADR-0212), and the
+ * items of the squares Squares & streets offers, whose area is read as their
+ * outline after the swap (ADR-0232 decision 2): those are no region's, so the
+ * store of region shapes never reads them.
  */
 export async function drawnItems(): Promise<DrawnItems> {
   const result = await pool.query<{ item: string | null; source_url: string | null }>(
@@ -138,7 +149,8 @@ export async function drawnItems(): Promise<DrawnItems> {
   const titles = result.rows.map(row => (row.source_url ? pageNameFromUrl(row.source_url) : null));
   const listed = new Set(await mapshapeItems(titles.filter((title): title is string => title !== null)));
   const lined = await linedItems(BRIDGES_SOURCE_ID);
-  return { named: [...named].sort(), listed: [...listed].filter(item => !named.has(item)).sort(), lined };
+  const surfaced = await surfacedItems();
+  return { named: [...named].sort(), listed: [...listed].filter(item => !named.has(item)).sort(), lined, surfaced };
 }
 
 /**
@@ -162,12 +174,11 @@ async function mapshapeItems(titles: string[]): Promise<string[]> {
   return items;
 }
 
-const OSM_REF = /^(node|way|relation)\/([1-9]\d*)$/;
-
 /** `node/123` as `osmium getid` names it, `n123`; null for anything that is not an OSM object. */
 export function getidOf(ref: string): string | null {
-  const match = OSM_REF.exec(ref);
-  return match ? `${match[1][0]}${match[2]}` : null;
+  if (!isOsmObject(ref)) return null;
+  const [kind, id] = ref.split('/');
+  return `${kind[0]}${id}`;
 }
 
 /**

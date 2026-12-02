@@ -24,7 +24,8 @@ import { ART_MUSEUMS_SOURCE_ID, PLACE_PASS, PUBLIC_ART_SOURCES } from '../passes
 import { collectingSparql, liveSparql, placeSource, publicArtSource } from '../landmarkSyncService.js';
 import { TOWERS_CLASSIFIER, TOWERS_KIND, TOWERS_SOURCE_ID } from '../towers/kind.js';
 import { BRIDGES_CLASSIFIER, BRIDGES_KIND, BRIDGES_SOURCE_ID } from '../bridges/kind.js';
-import { SQUARES_CLASSIFIER, SQUARES_KIND, SQUARES_SOURCE_ID } from '../squares/kind.js';
+import { SQUARES_CLASSIFIER, SQUARES_KIND } from '../squares/kind.js';
+import { SQUARES_SOURCE_ID } from '../squares/source.js';
 import { worshipSource, WORSHIP_SURROUNDINGS, WORSHIP_SOURCE_ID } from '../worshipSyncService.js';
 import { archaeologySource } from '../archaeologySyncService.js';
 import { ARCHAEOLOGY_SOURCE_ID } from '../archaeology/runDoors.js';

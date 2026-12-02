@@ -24,7 +24,11 @@
  * 6. reads the line of each bridge, tunnel, dam and aqueduct Bridges &
  *    engineering marvels offers from the objects it kept whole for its
  *    `lined` items, and places every place a line decides
- *    (`db/pathWriter.ts`, ADR-0212).
+ *    (`db/pathWriter.ts`, ADR-0212);
+ * 7. reads the outline of each World Heritage site from the areas tagged
+ *    with its number and of each square from the areas carrying its item
+ *    (`surfaced`), and places every place an outline decides
+ *    (`services/sync/osm/siteOutlines.ts`, ADR-0232 decision 2).
  *
  * An object the catalogue names may since have been deleted from OSM or
  * redrawn under another id. `osmium getid` then exits 1 and names it; the
@@ -50,6 +54,7 @@ import { drawnFile, drawnItems, type DrawnItems, LAYER_DRAWN, LAYER_SELECTION, p
 import { refillRegionShapes } from './layerShapes.js';
 import { placedByLines, writeLines } from '../../../db/pathWriter.js';
 import { BRIDGES_SOURCE_ID } from '../../sync/bridges/source.js';
+import { placedByOutlines, writeSiteOutlines } from '../../sync/osm/siteOutlines.js';
 import { assignRegionsForExperiences, worldViewsWithGeometry } from '../../sync/regionAssignmentService.js';
 import { STREET_HIGHWAYS, STREET_REACH_M, streetArea, streetItems, streetsFile } from './layerStreets.js';
 import { dropImportProperties, dropNextTable, indexNextTable, MIDDLE_PREFIX, nextStreetLines, nextTableCount, NEXT_TABLE, swapIn } from './layerTables.js';
@@ -164,7 +169,7 @@ async function cutLayer(planet: string, work: string, options: LayerBuildOptions
   const area = streetArea(streets);
   await writeFile(selection, selectionFile());
   await writeFile(join(work, 'drawn.txt'), drawnFile());
-  const drawn = [...new Set([...items.named, ...items.listed, ...items.lined])];
+  const drawn = [...new Set([...items.named, ...items.listed, ...items.lined, ...items.surfaced])];
   await writeFile(join(work, 'drawn-items.txt'), drawn.length > 0 ? `${drawn.join('\n')}\n` : '');
   await writeFile(pins, named.length > 0 ? `${named.join('\n')}\n` : '');
   await writeFile(join(work, STREETS_FILE), streetsFile(streets));
@@ -319,6 +324,37 @@ async function linesFrom(currentTo: string, options: LayerBuildOptions): Promise
   }
 }
 
+/**
+ * Read the outlines of the World Heritage sites and the squares from the
+ * layer just swapped in, current to `currentTo`, then place every place an
+ * outline decides (`placedByOutlines`), and say what happened. As for the
+ * lines, the layer stands whether or not either step succeeds, and a failure
+ * is a note on the build: outlines left as they were are read again by the
+ * next build.
+ */
+async function outlinesFrom(currentTo: string, options: LayerBuildOptions): Promise<string> {
+  options.onPhase('Reading the outlines of the World Heritage sites and the squares...');
+  let read = '';
+  try {
+    const written = await writeSiteOutlines(new Date(currentTo));
+    read = `. ${written.held.toLocaleString('en')} World Heritage sites and squares hold an outline, `
+      + `and ${written.changed.length.toLocaleString('en')} outlines changed`;
+  } catch (error) {
+    options.onNote?.(`the outlines of the World Heritage sites and the squares were not read from this layer, and their places keep the last build's: ${error instanceof Error ? error.message : String(error)}`);
+  }
+  options.onPhase('Placing the places their outlines decide...');
+  try {
+    const places = await placedByOutlines();
+    if (places.length > 0) {
+      for (const worldView of await worldViewsWithGeometry()) await assignRegionsForExperiences(places, worldView);
+    }
+    return `${read}. ${places.length.toLocaleString('en')} places were placed by their outlines`;
+  } catch (error) {
+    options.onNote?.(`the places their outlines decide were not placed again: ${error instanceof Error ? error.message : String(error)}`);
+    return `${read}. The places their outlines decide were not placed again`;
+  }
+}
+
 /** Cut the layer from the planet `planetOf` makes ready in the cut's directory, and swap it in. */
 async function cutAndSwap(
   options: LayerBuildOptions, planetOf: (dir: string, work: string) => Promise<Planet>,
@@ -350,13 +386,14 @@ async function cutAndSwap(
     }, signal));
     const shapesSaid = await regionShapesFrom(items, options);
     const linesSaid = await linesFrom(current, options);
+    const outlinesSaid = await outlinesFrom(current, options);
     const goneSaid = gone > 0 ? ` (${gone.toLocaleString('en')} of them no longer in the planet)` : '';
     return {
       bytes: planet.held?.bytes ?? planet.bytes, lines: 0, checksumActual: planet.held?.checksumActual ?? null,
       summary: `kept ${objects.toLocaleString('en')} OpenStreetMap objects from ${planet.state.base} brought forward with `
         + `${planet.applied} daily diffs to diff ${planet.state.sequence}, current to ${current}, `
         + `with the ${pinned.toLocaleString('en')} objects the catalogue names cut in whatever their tags${goneSaid}, `
-        + `and ${lined.lines.toLocaleString('en')} lines of ${lined.items.toLocaleString('en')} of the ${streets.toLocaleString('en')} streets and squares looked for${shapesSaid}${linesSaid}`,
+        + `and ${lined.lines.toLocaleString('en')} lines of ${lined.items.toLocaleString('en')} of the ${streets.toLocaleString('en')} streets and squares looked for${shapesSaid}${linesSaid}${outlinesSaid}`,
     };
   } catch (error) {
     await dropNextTable().catch(() => undefined);

@@ -103,7 +103,6 @@ vi.mock('./bridges/kind.js', () => ({
   BRIDGES_CLASSIFIER: { classify: vi.fn(), types: ['bridge', 'dam'], tag: 'engineering' },
 }));
 vi.mock('./squares/kind.js', () => ({
-  SQUARES_SOURCE_ID: 9,
   SQUARES_KIND: { name: 'squares and streets' },
   SQUARES_CLASSIFIER: { classify: vi.fn(), types: ['square', 'street'], tag: 'square' },
 }));

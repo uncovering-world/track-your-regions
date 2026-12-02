@@ -30,9 +30,6 @@
 import { declaredKind, type DeclaredTrees, type PlaceFacts } from '../places/declaredKind.js';
 import { SQUARES_DECLARATION, type SquareType } from './classes.js';
 
-/** The source that fills Squares & streets, and the kind it fills (migration 151). */
-export const SQUARES_SOURCE_ID = 9;
-
 const SQUARES = declaredKind(SQUARES_DECLARATION);
 
 export type SquareTrees = DeclaredTrees<SquareType>;
