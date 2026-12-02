@@ -28,6 +28,7 @@ import { readAdmissionFigures } from './admissionFigures.js';
 
 const AQUA_CLAUDIA = 9_870_001;
 const TURIN = 9_870_002;
+const PORTA_MAGGIORE = 9_870_003;
 const FIRST_NEIGHBOUR = 9_871_001;
 const NEIGHBOURS = 1_000;
 const ADMIN = '00000000-0000-4000-8000-000000009870';
@@ -38,7 +39,7 @@ let curatorId = 0;
 let archaeology = { id: 0, kind_id: 0 };
 let worship = { id: 0, kind_id: 0 };
 const logIds: number[] = [];
-const memberships = { aqua: 0, turin: 0 };
+const memberships = { aqua: 0, turin: 0, porta: 0 };
 let db: PoolClient;
 
 async function sourceNamed(name: string): Promise<{ id: number; kind_id: number }> {
@@ -72,10 +73,14 @@ async function membership(
 beforeAll(async () => {
   archaeology = await sourceNamed('Archaeology');
   worship = await sourceNamed('Places of worship');
+  // A run before the bars were kept, which last saw a refusal later runs upheld.
+  const staleRun = await createSyncLog(archaeology.id, null, false);
   const archaeologyRun = await createSyncLog(archaeology.id, null, false);
+  logIds.push(staleRun);
   const worshipRun = await createSyncLog(worship.id, null, false);
   logIds.push(archaeologyRun, worshipRun);
   await keepWorldBars(archaeologyRun, { editions: 34, readers: 147_700, guidedReaders: 24_927, pool: 41_000, year: '2025-11 to 2026-10' });
+  await pool.query("UPDATE experience_sync_logs SET status = 'success', completed_at = NOW() WHERE id = ANY($1::int[])", [logIds]);
   await keepWorldBars(worshipRun, { editions: 16, readers: 48_299, guidedReaders: 10_351, pool: 56_990, year: '2025-11 to 2026-10' });
 
   db = await pool.connect();
@@ -89,13 +94,23 @@ beforeAll(async () => {
 
   memberships.aqua = await membership(AQUA_CLAUDIA, 'Aqua Claudia', archaeology, archaeologyRun, {
     admission: 'refused', state: 'auto', code: 'below-world-bars',
-    evidence: { editions: 24, readers: 45_185, readersAsLastRead: false, guide: false, atlas: false, heritage: false, guidesAsLastRead: false },
+    evidence: {
+      editions: 24, readers: 45_185, readersAsLastRead: false, guide: false, atlas: false, heritage: false, guidesAsLastRead: false,
+      // Atlas Obscura was not asked: its readers are far from the line a mark opens.
+      atlasAsked: false,
+      // What the surroundings tier read of it beside the world's refusal (#2179): under the best within 150 km.
+      nearby: 'below-surroundings-cut', radius: 150, best: 10, neighbours: 412, guideEditions: 0,
+      editionsReference: 61, readersReference: 236_000, guideReference: 4, editionsLine: 61, readersLine: 354_000, guideLine: 1,
+    },
   });
   // Its fame as measured since: the card shows what the rule read, not this.
   await db.query(
     `INSERT INTO membership_fame (membership_id, readers, guide_editions, wikipedia_editions, readers_read_at, guides_read_at)
      VALUES ($1, 50000, 0, 25, NOW(), NOW())`, [memberships.aqua],
   );
+  memberships.porta = await membership(PORTA_MAGGIORE, 'Porta Maggiore', archaeology, staleRun, {
+    admission: 'refused', state: 'auto', code: 'below-world-bars', evidence: { editions: 20, readers: 30_000, guide: false, atlas: false, heritage: false },
+  });
   memberships.turin = await membership(TURIN, 'Turin Cathedral', worship, worshipRun, { admission: 'admitted', state: 'pending' });
   await db.query(
     `INSERT INTO membership_fame (membership_id, readers, guide_editions, wikipedia_editions, readers_read_at, guides_read_at)
@@ -139,23 +154,69 @@ const curator = () => ({ id: curatorId, role: 'curator' } as Express.User);
 describe('the figures a kind\'s rule weighed a membership by', () => {
   it('reads a refusal under the bars at what the rule read, against its run\'s bars, with its marks', async () => {
     const figures = await readAdmissionFigures(db, memberships.aqua, admin());
-    // Archaeology's median is whatever else the lane's database holds of the kind: not this spec's to say.
-    expect({ ...figures, median: undefined }).toEqual({
+    // Archaeology's median and best-known places are whatever else the lane's database holds of the kind: not this spec's to say.
+    expect({ ...figures, median: undefined }).toMatchObject({
       place: { editions: 24, readers: 45_185, guide: false, atlas: false, heritage: false },
       bars: { editions: 34, readers: 147_700, guidedReaders: 24_927, year: '2025-11 to 2026-10' },
       median: undefined,
+      world: {
+        tests: [
+          { signal: 'editions', value: 24, line: 34, passed: false },
+          { signal: 'readers', value: 45_185, line: 147_700, passed: false },
+        ],
+        // Not asked is no answer: the card never shows it as unlisted.
+        named: { guide: false, guides: 0, atlas: null, atlasUrl: null, heritage: false, readersLine: 24_927, passed: false },
+      },
+      nearby: {
+        read: 'read', radiusKm: 150, best: 10, neighbours: 412, tooFew: null, along: false,
+        tests: [
+          { signal: 'editions', value: 24, median: 61, line: 61, passed: false, floor: false },
+          { signal: 'readers', value: 45_185, median: 236_000, line: 354_000, passed: false, floor: false },
+          { signal: 'guides', value: 0, median: 4, line: 1, passed: false, floor: false },
+        ],
+      },
+      languages: [],
       item: `Q${AQUA_CLAUDIA}`,
       wikipediaUrl: 'https://en.wikipedia.org/wiki/Aqua_Claudia',
     });
   });
 
+  it('reads a refusal its last-seen run read no bars for against the bars a later live run of its source read', async () => {
+    const figures = await readAdmissionFigures(db, memberships.porta, admin());
+    expect(figures?.bars).toEqual({ editions: 34, readers: 147_700, guidedReaders: 24_927, year: '2025-11 to 2026-10' });
+    // Kept before runs said whether they asked Atlas Obscura: its "no" is no answer.
+    expect(figures?.world?.named.atlas).toBeNull();
+    // No surroundings reading was kept on it: the card says so rather than show nothing.
+    expect(figures?.nearby).toMatchObject({ read: 'unread', tests: [] });
+  });
+
+  it('lists the place\'s Wikipedia languages, each linking its article', async () => {
+    await db.query(
+      `INSERT INTO wikipedia_editions (item, wiki, title) VALUES ($1, 'itwiki', 'Acquedotto Claudio'), ($1, 'zh_min_nanwiki', 'Aqua Claudia')`,
+      [`Q${AQUA_CLAUDIA}`],
+    );
+    expect((await readAdmissionFigures(db, memberships.aqua, admin()))?.languages).toEqual([
+      { host: 'it', title: 'Acquedotto Claudio', url: 'https://it.wikipedia.org/wiki/Acquedotto_Claudio' },
+      { host: 'zh-min-nan', title: 'Aqua Claudia', url: 'https://zh-min-nan.wikipedia.org/wiki/Aqua_Claudia' },
+    ]);
+  });
+
   it('reads an arrival at its fame as measured, against its run\'s bars and the kind\'s median', async () => {
     const figures = await readAdmissionFigures(db, memberships.turin, admin());
-    expect(figures).toEqual({
+    expect(figures).toMatchObject({
       place: { editions: 33, readers: 89_050, guide: true, atlas: null, heritage: null },
       bars: { editions: 16, readers: 48_299, guidedReaders: 10_351, year: '2025-11 to 2026-10' },
       // The arrival itself is unread, so it is no place readers are offered and counts in no median.
       median: { editions: 9, readers: 11_076, places: expect.any(Number) },
+      world: {
+        tests: [
+          { signal: 'editions', value: 33, line: 16, passed: true, best: expect.objectContaining({ value: expect.any(Number) }) },
+          { signal: 'readers', value: 89_050, line: 48_299, passed: true },
+        ],
+        named: { guide: true, guides: 2, atlas: null, readersLine: 10_351, passed: true },
+      },
+      // The world tier let it in: its surroundings were not needed.
+      nearby: { read: 'notNeeded', tests: [] },
       item: `Q${TURIN}`,
       wikipediaUrl: 'https://en.wikipedia.org/wiki/Turin_Cathedral',
     });

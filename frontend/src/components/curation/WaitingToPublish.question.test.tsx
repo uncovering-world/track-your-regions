@@ -32,6 +32,7 @@ const TURIN: AdmissionFigures = {
   place: { editions: 33, readers: 89_050, guide: true, atlas: null, heritage: null },
   bars: { editions: 16, readers: 48_299, guidedReaders: 10_351, year: '2025-11 to 2026-10' },
   median: { editions: 9, readers: 11_076, places: 8_687 },
+  world: null, nearby: null, languages: [],
   item: 'Q9870002', wikipediaUrl: 'https://en.wikipedia.org/wiki/Turin_Cathedral',
 };
 

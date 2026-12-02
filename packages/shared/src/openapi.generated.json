@@ -19352,6 +19352,384 @@
             ],
             "description": "The kind's median over the places readers are offered in it; null where none is measured."
           },
+          "world": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "tests": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "signal": {
+                          "type": "string",
+                          "enum": [
+                            "editions",
+                            "readers",
+                            "guides",
+                            "venues"
+                          ],
+                          "description": "What the test reads: Wikipedia editions, readers a year, the Wikivoyage editions that use the place, or the cafés, restaurants and bars around it (per 100 m where `along`)."
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The place's figure; null where it was not read."
+                        },
+                        "line": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The bar a place enters by; null where the run read none."
+                        },
+                        "passed": {
+                          "type": "boolean"
+                        },
+                        "best": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "value",
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The kind's best-known place by the signal among the places readers are offered in it, and its figure: Red Square's 99 Wikipedia editions in Squares & streets. The far end of the test's strip; null where no place of the kind carries it."
+                        }
+                      },
+                      "required": [
+                        "signal",
+                        "value",
+                        "line",
+                        "passed",
+                        "best"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "description": "Wikipedia editions and readers a year, each against its bar."
+                  },
+                  "named": {
+                    "type": "object",
+                    "properties": {
+                      "guide": {
+                        "description": "Whether a Wikivoyage guide uses the place; null where no usage was read.",
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "guides": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "How many Wikivoyage editions use it, where measured: what its list opens on."
+                      },
+                      "atlas": {
+                        "description": "Whether Atlas Obscura lists it; null where the run did not ask, which it does only where no guide names the place and its readers come near the line a mark opens.",
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "atlasUrl": {
+                        "description": "The place's Atlas Obscura page, where the run read it.",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "heritage": {
+                        "description": "Whether the World Heritage List inscribes it, for a kind that reads that as a mark; null otherwise.",
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "readersLine": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "The readers a year a place a guide or a list names enters by; null where no year was read."
+                      },
+                      "passed": {
+                        "type": "boolean",
+                        "description": "Whether a mark and the readers it opens let it in."
+                      }
+                    },
+                    "required": [
+                      "guide",
+                      "guides",
+                      "atlas",
+                      "atlasUrl",
+                      "heritage",
+                      "readersLine",
+                      "passed"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "tests",
+                  "named"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The world tier's tests against the bars of the run that judged it (#2179); null where that run read no pool."
+          },
+          "nearby": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "read": {
+                    "type": "string",
+                    "enum": [
+                      "notNeeded",
+                      "read",
+                      "unread"
+                    ],
+                    "description": "notNeeded: the world tier let it in; read: the run kept what the surroundings tier read of it; unread: it kept nothing."
+                  },
+                  "radiusKm": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "best": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "How many of the best places around set each median."
+                  },
+                  "neighbours": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The places of its own density within the radius."
+                  },
+                  "tooFew": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The fewest places around a test reads, where there were fewer; null otherwise."
+                  },
+                  "along": {
+                    "type": "boolean",
+                    "description": "Whether the venues were counted along the street's line, per 100 m, rather than around its point."
+                  },
+                  "tests": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "signal": {
+                          "type": "string",
+                          "enum": [
+                            "editions",
+                            "readers",
+                            "guides",
+                            "venues"
+                          ],
+                          "description": "What the test reads: Wikipedia editions, readers a year, the Wikivoyage editions that use the place, or the cafés, restaurants and bars around it (per 100 m where `along`)."
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The place's figure; null where it was not read."
+                        },
+                        "median": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The median of the best places within the radius; null where none carries the signal."
+                        },
+                        "line": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The share of the median a place must reach; null where the test was not read there."
+                        },
+                        "passed": {
+                          "type": "boolean"
+                        },
+                        "floor": {
+                          "type": "boolean",
+                          "description": "A floor every place must reach before its surroundings are read, rather than a test against them."
+                        },
+                        "best": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "value",
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The kind's best-known place by the signal among the places readers are offered in it, and its figure: Red Square's 99 Wikipedia editions in Squares & streets. The far end of the test's strip; null where no place of the kind carries it."
+                        }
+                      },
+                      "required": [
+                        "signal",
+                        "value",
+                        "median",
+                        "line",
+                        "passed",
+                        "floor",
+                        "best"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "read",
+                  "radiusKm",
+                  "best",
+                  "neighbours",
+                  "tooFew",
+                  "along",
+                  "tests"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The surroundings tier, for a kind that has one; null otherwise."
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "host": {
+                  "type": "string",
+                  "description": "The edition's host before .wikipedia.org: de, zh-min-nan."
+                },
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "description": "The article on its edition's own host."
+                }
+              },
+              "required": [
+                "host",
+                "title",
+                "url"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The Wikipedia editions with an article on the place, by host; empty where the copy holds none of its item."
+          },
           "item": {
             "description": "The Wikidata item the source knows the place by, where its ids are items.",
             "type": [
@@ -19371,6 +19749,9 @@
           "place",
           "bars",
           "median",
+          "world",
+          "nearby",
+          "languages",
           "item",
           "wikipediaUrl"
         ],
