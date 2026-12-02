@@ -1726,7 +1726,6 @@ export interface TreasuresRow {
   curation_state: string;
   curated_fields: string[];
   wikipedia_url: string | null;
-  wikipedia_read_at: Date | null;
   created_at: Date | null;
   updated_at: Date | null;
 }
