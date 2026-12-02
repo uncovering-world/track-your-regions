@@ -17,7 +17,8 @@ import { userAgent } from '../../config/userAgent.js';
 import {
   isStorableHttpUrl, isDisplayablePictureUrl, STORABLE_HTTP_URL_MESSAGE, DISPLAYABLE_PICTURE_URL_MESSAGE,
 } from '../../types/urlSafety.js';
-import { lockExperience, updateExperienceColumns, type LockedExperience } from '../../db/experienceWriter.js';
+import { lockExperience, pinShape, updateExperienceColumns, type LockedExperience } from '../../db/experienceWriter.js';
+import type { CheckValue } from '../../db/schema.generated.js';
 import { followTheirPoints } from '../../db/partFieldsWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { CURATOR_SOURCE_ID, MEMBERSHIPS, shownMembershipSql } from '../../db/membership.js';
@@ -55,6 +56,8 @@ interface EditPayload {
   depicts: CommemoratedSubject[] | undefined;
   /** The curator's list of the place's makers, whole, undefined where the edit does not touch it (#2651). */
   makers: Maker[] | undefined;
+  /** What the place is on the ground, the curator's word, undefined where the edit does not touch it (ADR-0218). */
+  shape: PlaceShapeWord | undefined;
   /**
    * Whose picture the *new* one is, resolved before the write.
    *
@@ -96,6 +99,7 @@ function parseEditPayload(body: Record<string, unknown>): EditPayload {
     commemorates: body.commemorates as CommemoratedSubject[] | undefined,
     depicts: body.depicts as CommemoratedSubject[] | undefined,
     makers: body.makers as Maker[] | undefined,
+    shape: body.shape as PlaceShapeWord | undefined,
   };
 }
 
@@ -107,7 +111,8 @@ function validateEditPayload(payload: EditPayload): string | null {
     ?? refusalFor(imageUrl, isDisplayablePictureUrl, DISPLAYABLE_PICTURE_URL_MESSAGE);
   if (refusal) return refusal;
   const hasMetadataUpdate = hasWebsiteUpdate || hasWikipediaUpdate || payload.descriptionAdapted !== undefined
-    || payload.commemorates !== undefined || payload.depicts !== undefined || payload.makers !== undefined;
+    || payload.commemorates !== undefined || payload.depicts !== undefined || payload.makers !== undefined
+    || payload.shape !== undefined;
   if (updates.length === 0 && !hasMetadataUpdate) {
     return 'No fields to update';
   }
@@ -292,6 +297,7 @@ function buildEditAuditDetails(
     details[SUBJECT_LINE_FIELDS[line]] = { old: lines[line]?.value ?? null, new: value };
   }
   if (payload.makers !== undefined) details[MAKERS_FIELD] = { old: listOrNull(makers), new: listOrNull(payload.makers) };
+  if (payload.shape !== undefined) details.shape = { old: existing.shape ?? null, new: payload.shape };
   return details;
 }
 
@@ -349,6 +355,40 @@ async function writeEditedMakers(client: PoolClient, lock: LockedExperience, mak
   if (makers !== undefined) await writeMakers(client, lock, await withHeldArticles(client, lock.id, makers));
 }
 
+/** A shape a curator may choose: the four words of `experiences.shape`. */
+type PlaceShapeWord = CheckValue<'experiences', 'shape'>;
+
+/**
+ * The row's checks that refuse a shape with no coordinate to stand at: the pin a
+ * point must have (checked first, by name) and the coordinate it must hold.
+ */
+const GROUND_CHECKS = new Set(['experiences_pin_follows_shape', 'experiences_shape_holds']);
+
+/**
+ * Pin the curator's shape under the lock (ADR-0218 decision 3) and refuse what
+ * the ground cannot hold: a World Heritage site with components stays shown by
+ * its parts whatever is chosen, which the trigger answers by keeping `none`;
+ * and a place with no coordinate to stand at cannot be shown at one, which the
+ * row's check refuses. Either refusal rolls the whole edit back. Answers the
+ * fields the curator holds after it, the coordinate it claimed among them.
+ */
+async function writeChosenShape(
+  client: PoolClient, lock: LockedExperience, shape: PlaceShapeWord | undefined, curatorId: number,
+): Promise<string[]> {
+  if (shape === undefined) return [];
+  let held: Awaited<ReturnType<typeof pinShape>>;
+  try {
+    held = await pinShape(client, lock, shape, curatorId);
+  } catch (error) {
+    if (!GROUND_CHECKS.has(String((error as { constraint?: unknown }).constraint))) throw error;
+    throw badRequest('This place holds no coordinate to show it at. Nothing was saved.');
+  }
+  if (held.shape !== shape) {
+    throw badRequest('A World Heritage site with components is shown by its parts. Nothing was saved.');
+  }
+  return held.curatedFields;
+}
+
 /** The words of the one-line refusal, naming the subject the index found on both lines where the edit lists it. */
 export function oneLineRefusal(error: unknown, payload: Pick<EditPayload, 'commemorates' | 'depicts'>): string {
   const item = /\(\d+, (Q\d+)\)/.exec(String((error as { detail?: unknown }).detail ?? ''))?.[1];
@@ -359,7 +399,7 @@ export function oneLineRefusal(error: unknown, payload: Pick<EditPayload, 'comme
 /**
  * Edit an experience's fields
  * PATCH /api/experiences/:id/edit
- * Body: { name?, description?, subtitle?, type?, imageUrl?, tags?, websiteUrl?, wikipediaUrl?, descriptionAdapted?, commemorates?, depicts?, makers? }
+ * Body: { name?, description?, subtitle?, type?, imageUrl?, tags?, websiteUrl?, wikipediaUrl?, descriptionAdapted?, commemorates?, depicts?, makers?, shape? }
  * An empty string clears the field: the column is stored as NULL, and the
  * clearing is claimed like any other edit (`clearedToNull`).
  *
@@ -434,7 +474,7 @@ export async function editExperience(
     // removed; and the `old` values in the audit row would name a version that
     // was already gone when the edit was written.
     const locked = await lockExperience<typeof existing>(
-      client, experienceId, 'curated_fields, name, description, subtitle, image_url, tags, metadata',
+      client, experienceId, 'curated_fields, name, description, subtitle, image_url, tags, metadata, shape',
     );
     // A row deleted since the read above has nothing to lock and nothing to
     // edit: 404, as the read would have answered a moment later. The catch
@@ -469,6 +509,10 @@ export async function editExperience(
       // named anew with what the edit changed (`followTheirPoints`).
       await followTheirPoints(client, locked.lock, null);
     }
+    // After the columns, whose write sets `curated_fields` as it stood before
+    // this edit: the shape's write may claim the coordinate it gives up, and
+    // would otherwise lose that claim to it.
+    newCurated = [...new Set([...newCurated, ...await writeChosenShape(client, locked.lock, payload.shape, userId)])];
     if ((typeEdit && shownSource !== undefined)
         || (shownSource !== undefined && await typeClaimedBy(client, locked.lock, shownSource))) {
       newCurated = [...newCurated, 'type'];

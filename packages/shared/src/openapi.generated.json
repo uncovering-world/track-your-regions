@@ -13372,7 +13372,7 @@
     "/api/experiences/{id}/edit": {
       "patch": {
         "operationId": "patchExperiencesByIdEdit",
-        "summary": "Edit an experience's name, text, type, tags, picture, links, whom it commemorates or what it depicts, kept against later syncs",
+        "summary": "Edit an experience's name, text, type, tags, picture, links, whom it commemorates or what it depicts, and what it is on the map, kept against later syncs",
         "tags": [
           "experiences"
         ],
@@ -27810,6 +27810,15 @@
               ],
               "additionalProperties": false
             }
+          },
+          "shape": {
+            "type": "string",
+            "enum": [
+              "point",
+              "area",
+              "line",
+              "none"
+            ]
           }
         }
       },
@@ -28554,6 +28563,20 @@
             ],
             "description": "The zoom from which that outline or line reads on screen, and a pin below it; null with no extent."
           },
+          "shape_by": {
+            "type": "string",
+            "enum": [
+              "kinds",
+              "parts",
+              "curator",
+              "components"
+            ],
+            "description": "What set the shape (ADR-0218 decision 3): `kinds`, the rule of the place's kinds for its type (a square is an area); `parts`, where its parts lie; `curator`, a curator's choice, which stands over every run; `components`, a World Heritage site with components, which is shown by its parts whatever a curator chooses."
+          },
+          "holds_line": {
+            "type": "boolean",
+            "description": "Whether the place holds a line, such as a bridge's deck."
+          },
           "boundary_geojson": {
             "anyOf": [
               {
@@ -28757,6 +28780,8 @@
           "pin",
           "extent",
           "shape_min_zoom",
+          "shape_by",
+          "holds_line",
           "boundary_geojson",
           "area_km2",
           "kind_id",

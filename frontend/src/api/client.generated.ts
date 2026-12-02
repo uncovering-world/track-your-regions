@@ -3119,6 +3119,19 @@ export const ExperienceDetailSourceMembership = {
 } as const;
 
 /**
+ * What set the shape (ADR-0218 decision 3): `kinds`, the rule of the place's kinds for its type (a square is an area); `parts`, where its parts lie; `curator`, a curator's choice, which stands over every run; `components`, a World Heritage site with components, which is shown by its parts whatever a curator chooses.
+ */
+export type ExperienceDetailShapeBy = typeof ExperienceDetailShapeBy[keyof typeof ExperienceDetailShapeBy];
+
+
+export const ExperienceDetailShapeBy = {
+  kinds: 'kinds',
+  parts: 'parts',
+  curator: 'curator',
+  components: 'components',
+} as const;
+
+/**
  * The site this place is a part of (ADR-0100): the Temple of Karnak of Ancient Thebes. A part with no kind of its own is shown under its whole's kind.
  */
 export type ExperienceDetailPartOf = {
@@ -3538,6 +3551,10 @@ export interface ExperienceDetail {
   extent: FocusBbox | null;
   /** The zoom from which that outline or line reads on screen, and a pin below it; null with no extent. */
   shape_min_zoom: number | null;
+  /** What set the shape (ADR-0218 decision 3): `kinds`, the rule of the place's kinds for its type (a square is an area); `parts`, where its parts lie; `curator`, a curator's choice, which stands over every run; `components`, a World Heritage site with components, which is shown by its parts whatever a curator chooses. */
+  shape_by: ExperienceDetailShapeBy;
+  /** Whether the place holds a line, such as a bridge's deck. */
+  holds_line: boolean;
   /** The site's extent from OpenStreetMap, simplified past 5,000 vertices (ADR-0059). */
   boundary_geojson: MultiPolygon | null;
   /** @nullable */
@@ -4225,6 +4242,16 @@ export type EditExperienceBodyMakersItem = {
   role: EditExperienceBodyMakersItemRole;
 };
 
+export type EditExperienceBodyShape = typeof EditExperienceBodyShape[keyof typeof EditExperienceBodyShape];
+
+
+export const EditExperienceBodyShape = {
+  point: 'point',
+  area: 'area',
+  line: 'line',
+  none: 'none',
+} as const;
+
 export interface EditExperienceBody {
   name?: string;
   /** @maxLength 10000 */
@@ -4248,6 +4275,7 @@ export interface EditExperienceBody {
   depicts?: EditExperienceBodyDepictsItem[];
   /** @maxItems 50 */
   makers?: EditExperienceBodyMakersItem[];
+  shape?: EditExperienceBodyShape;
 }
 
 /**
@@ -15488,7 +15516,7 @@ export const getPatchExperiencesByIdEditUrl = (id: number,) => {
 
 /**
  * Requires a curator or an admin.
- * @summary Edit an experience's name, text, type, tags, picture, links, whom it commemorates or what it depicts, kept against later syncs
+ * @summary Edit an experience's name, text, type, tags, picture, links, whom it commemorates or what it depicts, and what it is on the map, kept against later syncs
  */
 export const patchExperiencesByIdEdit = async (id: number,
     editExperienceBody: EditExperienceBody, options?: Parameters<typeof apiFetch>[1]): Promise<ExperienceEditResult> => {

@@ -69,6 +69,8 @@ const EXPERIENCE_ROW = {
   pin: [128.6, 35.9],
   extent: null,
   shape_min_zoom: null,
+  shape_by: 'kinds',
+  holds_line: false,
   boundary_geojson: null,
   area_km2: null,
   kind_id: 1,

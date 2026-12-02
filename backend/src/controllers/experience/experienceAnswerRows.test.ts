@@ -17,7 +17,7 @@ const ACROPOLIS: ExperienceDetailRow = {
   country_codes: ['GR'], country_names: ['Greece'], image_url: null, image_credit: null, metadata: { sitelinks: 120 }, date_inscribed: '1987',
   created_at: new Date('2026-09-13T10:00:00.000Z'), updated_at: new Date('2026-09-14T11:30:00.000Z'),
   source_membership: 'present', gone: false, missing_since: null, longitude: 23.7263, latitude: 37.9715, focus: null,
-  shape: 'point', pin: [23.7263, 37.9715], extent: null, shape_min_zoom: null,
+  shape: 'point', pin: [23.7263, 37.9715], extent: null, shape_min_zoom: null, shape_by: 'kinds', holds_line: false,
   boundary_geojson: { type: 'MultiPolygon', coordinates: [[[[23.72, 37.97], [23.73, 37.97], [23.73, 37.98], [23.72, 37.97]]]] },
   area_km2: 0.03, kind_id: 5, kind_name: 'Archaeology', kind_priority: 5, source_name: 'Archaeology',
   source_description: null, kinds: [ACROPOLIS_IN_ARCHAEOLOGY],
