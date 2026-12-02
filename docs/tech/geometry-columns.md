@@ -480,7 +480,7 @@ Coverage-aware simplification for **sibling regions** (same parent). Uses `ST_Co
 fire on an `UPDATE` whose geometry appeared, went, or is no longer `public.ST_OrderingEquals` to the
 old one: the same coordinates in the same order and the same SRID, exact rather than a bounding-box
 test, so a collinear redraw is a change and a write of the geometry the row holds is not.
-`crowding_follows_place_change` tests `experiences.location` the same way. The condition names its
+`crowding_follows_place_change` tests `experiences.pin` the same way. The condition names its
 function with its schema so that a dump restores whole (#2652): `pg_dump` prints `IS DISTINCT FROM`
 without its operator's schema, and `pg_restore`, which runs every statement under an empty
 `search_path`, finds no `=` for geometry and cannot create a trigger that compares geometries that
@@ -586,6 +586,30 @@ Three things make the rule harder than it reads:
   `db/migrations/032-antimeridian-focus-data.sql` re-fires the regions trigger
   over the rows a rule change can reach, and `033-division-focus-data.sql` fills
   the divisions' columns once, in about five minutes over 392 112 rows.
+
+## A place's ground
+
+A place in the catalogue (`experiences`) holds its ground in the columns of the domain file
+`db/init/08-ground.sql` ([ADR-0218](../decisions/0218-a-record-states-its-shape-and-its-pin-is-derived-from-what-it-holds.md),
+[ADR-0232](../decisions/0232-a-place-holds-its-ground-each-sources-geometry-is-its-records-and-the-point-tables-go.md)):
+
+| Column | Holds | Written by |
+|--------|-------|------------|
+| `shape` | `point`, `area`, `line` or `none` | `place_ground()`, by `default_shape()` unless a curator pinned it |
+| `location` | the claimed coordinate (a source's or a curator's); none on `none`, and none on an area or a line standing on its own outline or line | the runs and the curator's writers; emptied by `place_ground()` |
+| `claimed_location` | a curator's coordinate the place gave up, to an own outline or line or as a record of shape `none`, taken back first when that goes; dropped when the curator's claim is released | `place_ground()` alone |
+| `pin` | where every reader of where the place is stands: the coordinate, else `ST_PointOnSurface` of the outline, else the point of the line nearest its centroid; none on `none` | `place_ground()` alone |
+| `extent` | `[west, south, east, north]` from `geometry_focus()`, on a place standing on its own outline or line | `place_ground()` alone |
+| `shape_min_zoom` | the zoom from which the extent's longer side spans 16 pixels on 512-pixel tiles (`extent_min_zoom()`) | `place_ground()` alone |
+
+`trg_place_ground` fires before every insert and every update that names `location`, `boundary`,
+`path`, `shape`, `shape_pinned_by` or one of the derived columns, so no writer computes a pin. A
+write elsewhere that changes the default (a part gained or lost, a kind record's type) rewrites
+the shape through `settle_place_shapes()`, which fires it. An outline is the place's own within
+1 km of its point (`outline_reaches_place()`, 01-schema.sql), a line within 5 km
+(`line_reaches_place()`, the reach `db/pathWriter.ts` gathers a bridge's line in). Readers ask
+`hasPinSql` and `shownByPartsSql` (`backend/src/db/readerPredicates.ts`); crowding, the near-place
+searches and the distance checks measure the pin, through its GiST index `idx_experiences_pin`.
 
 ## Tile cache busting
 

@@ -1,7 +1,7 @@
 # ADR-0027: A point the source rewrites more precisely is the same point
 
 **Date:** 2026-08-16
-**Status:** Accepted — decisions 1 and 5 narrowed by ADR-0029, decision 5a-i narrowed by [ADR-0117](0117-the-location-pairing-is-made-complete-before-any-arm-reads-it.md), decisions 1 and 5a narrowed by [ADR-0137](0137-a-point-a-reader-sees-is-another-sources-point-within-ten-metres.md); decisions 1, 4a, 5 and 6 narrowed by [ADR-0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md): the point tables retire
+**Status:** Accepted — decisions 1 and 5 narrowed by ADR-0029, decision 5a-i narrowed by [ADR-0117](0117-the-location-pairing-is-made-complete-before-any-arm-reads-it.md), decisions 1 and 5a narrowed by [ADR-0137](0137-a-point-a-reader-sees-is-another-sources-point-within-ten-metres.md); decisions 1, 4a, 5 and 6 narrowed by [ADR-0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md): the point tables retire; decisions 1 to 6 narrowed by [ADR-0232](0232-a-place-holds-its-ground-each-sources-geometry-is-its-records-and-the-point-tables-go.md): no point is stored, so none is identified or paired
 
 ---
 
