@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
-import { PAIRING_RULE_VERSION, drainPairing } from './mergeProposalFinder.js';
+import { PAIRING_RULE_VERSION, candidatePairsSql, drainPairing } from './mergeProposalFinder.js';
 
 /**
  * The pass over near places with similar names (#1249, ADR-0046 decisions 2
@@ -337,5 +337,34 @@ describe('pairing a place again when what the rule reads changes (#1950)', () =>
     );
     expect((await pool.query('SELECT rule_version FROM experience_pairing_rule')).rows[0].rule_version).toBe(PAIRING_RULE_VERSION);
     expect((await drainPairing())?.wholeCatalogue).toBe(false);
+  });
+});
+
+describe('pairing only the places due, from their points outward (#2719)', () => {
+  const ordered = 'ORDER BY f.place_a, f.place_b';
+  /** The whole pass, kept to the pairs that hold one of the places: what a drain wrote before #2719. */
+  const kept = async (among: readonly number[]) => (await pool.query(
+    `SELECT f.* FROM (${candidatePairsSql()}) f WHERE f.place_a = ANY($1::int[]) OR f.place_b = ANY($1::int[]) ${ordered}`, [among],
+  )).rows;
+  const scoped = async (among: readonly number[]) => (await pool.query(
+    `SELECT f.* FROM (${candidatePairsSql('$1::int[]')}) f ${ordered}`, [among],
+  )).rows;
+
+  it('finds the pairs the whole pass finds among them, measured alike, whichever side of a pair is due', async () => {
+    const cases: Array<{ among: readonly number[]; holds: Array<[number, number]> }> = [
+      // Every fixture place: each pair has both its places due.
+      { among: ALL, holds: [[P.church, P.site], [P.westOfTheLine, P.eastOfTheLine], [P.monastery, P.monasteryTwin]] },
+      // The lower id of each pair due, the other not; across the antimeridian among them.
+      { among: [P.church, P.part, P.westOfTheLine, P.monastery, P.belfry], holds: [[P.church, P.site], [P.part, P.partTwin], [P.westOfTheLine, P.eastOfTheLine], [P.belfry, P.belfryTwin]] },
+      // The higher id due, the other not; a pair named by the words rule among them.
+      { among: [P.site, P.partTwin, P.eastOfTheLine, P.monasteryTwin], holds: [[P.church, P.site], [P.part, P.partTwin], [P.westOfTheLine, P.eastOfTheLine], [P.monastery, P.monasteryTwin]] },
+      // A whole of parts and an unpublished arrival, in no pair; two chapels in one kind, found and never proposed.
+      { among: [P.whole, P.pending, P.chapelA], holds: [] },
+    ];
+    for (const { among, holds } of cases) {
+      const whole = await kept(among);
+      expect(await scoped(among)).toEqual(whole);
+      for (const [a, b] of holds) expect(whole).toContainEqual(expect.objectContaining({ place_a: a, place_b: b }));
+    }
   });
 });

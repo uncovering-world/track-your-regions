@@ -45,9 +45,8 @@
  * Nobody runs the pass (#1950). A trigger on every table the rule reads marks
  * a place whose inputs change (`mark_pairing_due()`), and the backend drains
  * the marks (`drainPairing`) after every real run, after a curator's publish
- * or override, at startup and every few minutes: the whole pass's statements,
- * kept to the pairs that hold a marked place, so a pair is never answered two
- * ways. A change of the rule raises `PAIRING_RULE_VERSION`, and the first
+ * or override, at startup and every few minutes: the whole pass's statement
+ * over the marked places, so a pair is never answered two ways. A change of the rule raises `PAIRING_RULE_VERSION`, and the first
  * drain that finds the database's version different pairs the whole
  * catalogue.
  *
@@ -185,61 +184,74 @@ export function foldedNamesSql(e = 'e'): string {
            WHERE named.n IS NOT NULL AND btrim(named.n) <> '')`;
 }
 
-/**
- * The places a pair may be made of: offered to readers, a serial site's part
- * through its site, not folded into another and no whole of parts (ADR-0100),
- * with the kinds every membership gives them, their folded names and their
- * reach.
- */
-const PLACES_SQL = `
-  SELECT e.id, e.name, ${reachSql('e')} AS reach_m, ${foldedNamesSql('e')} AS names,
-         ARRAY(SELECT DISTINCT km.kind_id FROM ${MEMBERSHIPS} km WHERE km.experience_id = e.id) AS kind_ids
-    FROM experiences e
-   WHERE e.merged_into_id IS NULL
-     AND ${placeOrPartOfferedSql('e')}
-     AND NOT EXISTS (SELECT 1 FROM experience_parts prt WHERE prt.whole_id = e.id)`;
+/** Whether `e` may be one of a pair: offered to readers, a serial site's part through its site, not folded into another and no whole of parts (ADR-0100). */
+function pairableSql(e: string): string {
+  return `${e}.merged_into_id IS NULL
+     AND ${placeOrPartOfferedSql(e)}
+     AND NOT EXISTS (SELECT 1 FROM experience_parts prt WHERE prt.whole_id = ${e}.id)`;
+}
+
+/** Whether the point `el` is one a pair is measured between: offered and published. */
+function pairedPointSql(el: string): string {
+  return `${offeredLocationSql(el)} AND ${publishedContentSql(el)}`;
+}
 
 /**
- * The pairs within reach of each other, by their nearest offered points, with
- * the distance between those points: the prefilter in degrees first, served
- * by the points' spatial index — a degree of longitude shrinks with the
- * cosine of the latitude, near a pole the circle is drawn over the whole
+ * Every pair the rule finds that holds one of the places `among` names (an
+ * `int[]` expression), or every pair of the catalogue for null; one row each
+ * in id order: how far apart, how alike, whether exact, under what reach, and
+ * whether the two share a kind.
+ *
+ * Read from the places paired again outward (#2719): their points
+ * (`due_points`), the points near each through the points' spatial index
+ * (`near_points`), and only then the names, kinds and reach of the places
+ * those points hold, so a drain over one place reads its neighbourhood and
+ * not the catalogue. The prefilter is in degrees — a degree of longitude
+ * shrinks with the cosine of the latitude, near a pole the box is the whole
  * world, and a point's twin across the antimeridian is tested too, as the
- * coverage report draws its reach — and the metre test on the geography
- * second. Both arms of the prefilter read the inner point's own column, so
- * the index answers either.
+ * coverage report draws its reach — and both arms read the near point's own
+ * column, so its index answers either. The prefilter is as wide as the widest
+ * reach from either point of a pair, so the pairs it reads from one side are
+ * the pairs it would read from the other, and the metre test on the geography
+ * then keeps the ones within the pair's reach.
+ *
+ * A pair is read once: from its lower id where both its places are paired
+ * again, else from the one that is.
  */
-const NEAR_SQL = `
-  SELECT pa.place_id AS place_a, pb.place_id AS place_b,
-         min(round(ST_Distance(pa.location::geography, pb.location::geography)))::int AS distance_m,
-         GREATEST(pa.reach_m, pb.reach_m) AS reach_m
-    FROM points pa
-    JOIN points pb
-      ON pa.place_id < pb.place_id
-     AND (ST_DWithin(pb.location, pa.location, pa.degrees) OR ST_DWithin(pb.location, pa.twin, pa.degrees))
-     AND ST_DWithin(pa.location::geography, pb.location::geography, GREATEST(pa.reach_m, pb.reach_m))
-   GROUP BY pa.place_id, pb.place_id, GREATEST(pa.reach_m, pb.reach_m)`;
-
-/**
- * Every pair the rule finds, one row each in id order: how far apart, how
- * alike, whether exact, under what reach, and whether the two share a kind.
- */
-export function candidatePairsSql(): string {
+export function candidatePairsSql(among: string | null = null): string {
   return `
-  WITH places AS (${PLACES_SQL}
-  ), points AS NOT MATERIALIZED (
-    -- Inlined on purpose: a CTE read twice is materialized, and the self-join
-    -- below then runs as a nested loop over every pair of points with no
-    -- index; inlined, the inner side is an index probe (2.7 s against 0.5 s on
-    -- the 8 527 offered points of 2026-10-17).
-    SELECT p.id AS place_id, el.location, p.reach_m,
+  WITH due_points AS (
+    SELECT e.id AS place_id, el.location,
            CASE WHEN abs(ST_Y(el.location)) + ${WIDEST_REACH_M} / 111000.0 >= 84 THEN 360
                 ELSE ${WIDEST_REACH_M} / 111000.0 / cos(radians(ST_Y(el.location))) * 1.1 END AS degrees,
            ST_Translate(el.location, CASE WHEN ST_X(el.location) >= 0 THEN -360 ELSE 360 END, 0) AS twin
-      FROM places p
-      JOIN experience_locations el ON el.experience_id = p.id
-     WHERE ${offeredLocationSql('el')} AND ${publishedContentSql('el')}
-  ), near AS (${NEAR_SQL}
+      FROM experiences e
+      JOIN experience_locations el ON el.experience_id = e.id
+     WHERE ${among === null ? '' : `e.id = ANY(${among}) AND `}${pairableSql('e')} AND ${pairedPointSql('el')}
+  ), near_points AS (
+    SELECT pa.place_id AS due_id, pb.experience_id AS other_id, pa.location AS due_location, pb.location AS other_location
+      FROM due_points pa
+      JOIN experience_locations pb
+        ON (ST_DWithin(pb.location, pa.location, pa.degrees) OR ST_DWithin(pb.location, pa.twin, pa.degrees))
+     WHERE pb.experience_id <> pa.place_id AND ${pairedPointSql('pb')}
+       AND ${among === null ? 'pa.place_id < pb.experience_id' : `(pa.place_id < pb.experience_id OR pb.experience_id <> ALL(${among}))`}
+  ), places AS (
+    -- The places the near points hold, and only those, with what the rule reads of each.
+    SELECT e.id, e.name, ${reachSql('e')} AS reach_m, ${foldedNamesSql('e')} AS names,
+           ARRAY(SELECT DISTINCT km.kind_id FROM ${MEMBERSHIPS} km WHERE km.experience_id = e.id) AS kind_ids
+      FROM experiences e
+     WHERE e.id IN (SELECT n.due_id FROM near_points n UNION SELECT n.other_id FROM near_points n)
+       AND ${pairableSql('e')}
+  ), near AS (
+    -- Measured between the pair's nearest points.
+    SELECT LEAST(n.due_id, n.other_id) AS place_a, GREATEST(n.due_id, n.other_id) AS place_b,
+           min(round(ST_Distance(n.due_location::geography, n.other_location::geography)))::int AS distance_m,
+           GREATEST(pd.reach_m, po.reach_m) AS reach_m
+      FROM near_points n
+      JOIN places pd ON pd.id = n.due_id
+      JOIN places po ON po.id = n.other_id
+     WHERE ST_DWithin(n.due_location::geography, n.other_location::geography, GREATEST(pd.reach_m, po.reach_m))
+     GROUP BY LEAST(n.due_id, n.other_id), GREATEST(n.due_id, n.other_id), GREATEST(pd.reach_m, po.reach_m)
   ), measured AS (
     SELECT n.place_a, n.place_b, n.distance_m, n.reach_m,
            (SELECT max(similarity(an, bn)) FROM unnest(a.names) AS an, unnest(b.names) AS bn)::real AS name_similarity,
@@ -289,11 +301,12 @@ function kindNamesSql(e: string): string {
 async function writeProposals(client: PoolClient, among: readonly number[] | null): Promise<void> {
   const params = among === null ? [] : [among];
   const holdsOne = (row: string) => `(${row}.place_a = ANY($1::int[]) OR ${row}.place_b = ANY($1::int[]))`;
-  // Every pair, then the ones kept: the same statement as the whole pass, which
-  // reads the catalogue in a fraction of a second (0.18 s on the development
-  // catalogue on 2026-10-21), so the two cannot measure a pair differently.
-  await client.query(`CREATE TEMP TABLE found ON COMMIT DROP AS ${candidatePairsSql()}`);
-  if (among !== null) await client.query(`DELETE FROM found f WHERE NOT ${holdsOne('f')}`, params);
+  // The pairs holding one of those places, read from them outward (#2719); the
+  // whole pass is the same statement over every place, so the two cannot
+  // measure a pair differently.
+  await client.query(
+    `CREATE TEMP TABLE found ON COMMIT DROP AS ${candidatePairsSql(among === null ? null : '$1::int[]')}`, params,
+  );
   await client.query(
     `DELETE FROM experience_merge_proposals p
       WHERE p.answer IS NULL ${among === null ? '' : `AND ${holdsOne('p')}`}
