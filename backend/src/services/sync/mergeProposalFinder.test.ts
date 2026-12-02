@@ -20,28 +20,39 @@ describe('the pairs the rule finds', () => {
     expect(sql).not.toContain('prt.part_id = e.id');
   });
 
-  it('measures between the places\' offered, published points', () => {
+  it('measures between the places\' offered, published points, on both sides of a pair', () => {
     expect(sql).toContain(collapse(offeredLocationSql('el')));
     expect(sql).toContain(collapse(publishedContentSql('el')));
-    expect(sql).toContain('min(round(ST_Distance(pa.location::geography, pb.location::geography)))::int AS distance_m');
+    expect(sql).toContain(collapse(offeredLocationSql('pb')));
+    expect(sql).toContain(collapse(publishedContentSql('pb')));
+    expect(sql).toContain('min(round(ST_Distance(n.due_location::geography, n.other_location::geography)))::int AS distance_m');
   });
 
   it('prefilters in degrees for the index, widening with the latitude, over the world by a pole and across the antimeridian, then tests the geography at the pair\'s reach', () => {
-    // Both arms read the inner point's own column, so its spatial index answers either.
+    // Both arms read the near point's own column, so its spatial index answers either.
     expect(sql).toContain('(ST_DWithin(pb.location, pa.location, pa.degrees) OR ST_DWithin(pb.location, pa.twin, pa.degrees))');
     expect(sql).toContain('ST_Translate(el.location, CASE WHEN ST_X(el.location) >= 0 THEN -360 ELSE 360 END, 0) AS twin');
     expect(sql).toContain('cos(radians(ST_Y(el.location)))');
     expect(sql).toContain('>= 84 THEN 360');
-    expect(sql).toContain('ST_DWithin(pa.location::geography, pb.location::geography, GREATEST(pa.reach_m, pb.reach_m))');
+    expect(sql).toContain('ST_DWithin(n.due_location::geography, n.other_location::geography, GREATEST(pd.reach_m, po.reach_m))');
   });
 
-  it('inlines the points, since a CTE read twice is materialized and the self-join loses the index', () => {
-    expect(sql).toContain('points AS NOT MATERIALIZED (');
+  it('reads what the rule reads only of the places the near points hold (#2719)', () => {
+    expect(sql).toContain('WHERE e.id IN (SELECT n.due_id FROM near_points n UNION SELECT n.other_id FROM near_points n)');
   });
 
   it('keeps a pair in id order, once', () => {
-    expect(sql).toContain('pa.place_id < pb.place_id');
-    expect(sql).toContain('GROUP BY pa.place_id, pb.place_id');
+    expect(sql).toContain('LEAST(n.due_id, n.other_id) AS place_a, GREATEST(n.due_id, n.other_id) AS place_b');
+    expect(sql).toContain('GROUP BY LEAST(n.due_id, n.other_id), GREATEST(n.due_id, n.other_id)');
+    // The whole pass reads each pair from its lower id.
+    expect(sql).toContain('AND pa.place_id < pb.experience_id');
+  });
+
+  it('pairs again only the places named, reading a pair of two named places once (#2719)', () => {
+    const scoped = collapse(candidatePairsSql('$1::int[]'));
+    expect(scoped).toContain('WHERE e.id = ANY($1::int[]) AND e.merged_into_id IS NULL');
+    expect(scoped).toContain('AND (pa.place_id < pb.experience_id OR pb.experience_id <> ALL($1::int[]))');
+    expect(sql).not.toContain('$1');
   });
 
   it('asks the best similarity over every folded name of each, at the threshold ADR-0046 fixes', () => {
