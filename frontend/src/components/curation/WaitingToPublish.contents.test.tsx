@@ -106,6 +106,13 @@ function renderCard(item: ReviewQueueItem, onDone: (message?: string) => void = 
 const WINE_GLASS: Work = {
   id: 3102, name: 'The Wine Glass', artists: ['Johannes Vermeer'], artistsCurated: false,
   made: { year: 1659, month: null, day: null, span: null, circa: false }, imageUrl: null, iconic: false, externalId: 'Q782639', sitelinks: 41,
+  wikipediaUrl: 'https://en.wikipedia.org/wiki/The_Wine_Glass',
+};
+/** Lucas van Leyden's Game of Chess: eleven editions write about it, English not among them (#2717). */
+const GAME_OF_CHESS: Work = {
+  id: 3104, name: 'A Game of Chess', artists: ['Lucas van Leyden'], artistsCurated: false,
+  made: { year: 1508, month: null, day: null, span: null, circa: false }, imageUrl: null, iconic: false, externalId: 'Q9019496', sitelinks: 11,
+  wikipediaUrl: 'https://de.wikipedia.org/wiki/Die_Schachpartie',
 };
 const HOLZSCHUHER: Work = {
   id: 3103, name: 'Portrait of Hieronymus Holzschuher', artists: ['Albrecht Dürer'],
@@ -118,18 +125,22 @@ function rowOf(name: string): HTMLElement {
 }
 
 describe('the works that arrived', () => {
-  it('opens each work by its name, and its article by a link named for the work', () => {
-    // Two works, because the article links all read "Wikipedia": a screen
-    // reader's link list has to say which work each one opens.
-    renderCard(contents(WINE_GLASS, HOLZSCHUHER));
+  it('opens each work by its name, and its article by a link named for the work and its language', () => {
+    // Several works, because the article links read alike: a screen reader's
+    // link list has to say which work each one opens.
+    renderCard(contents(WINE_GLASS, GAME_OF_CHESS, HOLZSCHUHER));
 
     const article = screen.getByRole('link', { name: 'Wikipedia article for The Wine Glass' });
     expect(article).toHaveTextContent('Wikipedia');
-    expect(article).toHaveAttribute('href', 'https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/Q782639');
+    expect(article).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/The_Wine_Glass');
     expect(article).toHaveAttribute('target', '_blank');
     expect(article).toHaveAttribute('rel', 'noopener noreferrer');
-    expect(screen.getByRole('link', { name: 'Wikipedia article for Portrait of Hieronymus Holzschuher' }))
-      .toHaveAttribute('href', 'https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/Q3399389');
+    // A work with only a German article links that one and says so (#2717).
+    const german = screen.getByRole('link', { name: 'Wikipedia (Deutsch) article for A Game of Chess' });
+    expect(german).toHaveTextContent('Wikipedia (Deutsch)');
+    expect(german).toHaveAttribute('href', 'https://de.wikipedia.org/wiki/Die_Schachpartie');
+    // A work the run found no article for shows no link, never Wikidata's redirect to a page that is not there.
+    expect(within(rowOf('Portrait of Hieronymus Holzschuher')).queryByRole('link', { name: /Wikipedia/ })).toBeNull();
 
     // The maker and the year under the name, the Wikidata item as the small id,
     // and how many Wikipedias write about it — the number the pool's line held
@@ -145,8 +156,8 @@ describe('the works that arrived', () => {
     expect(screen.getByText('opened work 3102 of 6194 (Gemäldegalerie Berlin)')).toBeInTheDocument();
   });
 
-  it('still opens a work an older server sent without its item, and links no article', () => {
-    renderCard(contents({ ...WINE_GLASS, externalId: undefined }));
+  it('still opens a work an older server sent without its item or its article, and links no article', () => {
+    renderCard(contents({ ...WINE_GLASS, externalId: undefined, wikipediaUrl: undefined }));
 
     expect(screen.getByRole('button', { name: 'The Wine Glass' })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Wikipedia/ })).toBeNull();

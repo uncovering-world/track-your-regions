@@ -13,7 +13,8 @@
 
 import { Link } from '@mui/material';
 import { safeHref } from '../../utils/safeHref';
-import { useReaderEdition, wikipediaWords } from './WikipediaArticleLink';
+import { useReaderEdition } from './WikipediaArticleLink';
+import { wikipediaWords } from '../../utils/wikidataLinks';
 
 export function PointArticleLink({ href, name }: { href: string | null | undefined; name: string }) {
   // The same article in the reader's first language ahead of English, where its item has one (#2209).

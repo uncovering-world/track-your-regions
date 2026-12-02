@@ -54,3 +54,19 @@ export function languageName(code: string): string {
     return code;
   }
 }
+
+/**
+ * A language in its own words, capitalised as Wikipedia's own list of
+ * languages writes it: `de` → *Deutsch*, `ru` → *Русский*, `fr` → *Français*
+ * (#2717). What a link to an article in that language says it is in, since
+ * whoever follows it reads that language. The code itself where the browser
+ * knows no name, rather than a guess built from its parts.
+ */
+export function ownLanguageName(code: string): string {
+  try {
+    const name = new Intl.DisplayNames([code], { type: 'language', fallback: 'none' }).of(code);
+    return name ? name.charAt(0).toLocaleUpperCase(code) + name.slice(1) : code;
+  } catch {
+    return code;
+  }
+}

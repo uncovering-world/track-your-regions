@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { browserReadingLanguages, languageName, readingOrder } from './readingLanguages';
+import { browserReadingLanguages, languageName, ownLanguageName, readingOrder } from './readingLanguages';
 
 describe('the languages a visitor reads Wikipedia in (#2209)', () => {
   it('reads a browser\'s languages by their first part, each once, in the browser\'s order', () => {
@@ -20,5 +20,19 @@ describe('the languages a visitor reads Wikipedia in (#2209)', () => {
   it('names a language as a reader does', () => {
     expect(languageName('ru')).toBe('Russian');
     expect(languageName('de')).toBe('German');
+  });
+});
+
+describe('a language in its own words (#2717)', () => {
+  it('names a language as its readers do, capitalised as Wikipedia lists it', () => {
+    expect(ownLanguageName('de')).toBe('Deutsch');
+    expect(ownLanguageName('ru')).toBe('Русский');
+    expect(ownLanguageName('fr')).toBe('Français');
+    expect(ownLanguageName('it')).toBe('Italiano');
+  });
+
+  it('keeps the code where no name is known', () => {
+    expect(ownLanguageName('not a code')).toBe('not a code');
+    expect(ownLanguageName('roa-tara')).toBe('roa-tara');
   });
 });

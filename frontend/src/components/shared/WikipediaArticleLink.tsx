@@ -1,16 +1,19 @@
 /**
  * A Wikipedia link in the reader's language (#2209).
  *
- * The catalogue links one English article per place, part and work. A reader
- * who reads another language first is offered the same item's article in the
- * first of their languages it has: `useReaderEdition` asks for it, and the
- * link's words say which edition it opens — "Wikipedia (ru)" — since a reader
- * who chose Russian and German should see which one they got. Where the item
- * has none ahead of English, or while the answer is on its way, the English
- * link stands as it always did. Only English Wikipedia articles are asked
- * about; any other address is left as it is.
+ * The catalogue links one article per place, part and work: English for a
+ * place, and for a work the one its run chose, English where it has one and
+ * otherwise in another language (#2717). A reader who reads another language
+ * first is offered the same item's article in the first of their languages it
+ * has: `useReaderEdition` asks for it. The link's words say which language it
+ * opens in, in that language's own name — "Wikipedia (Русский)", "Wikipedia
+ * (Deutsch)" — since a reader who chose Russian and German should see which
+ * one they got, and whoever follows a German article reads German. Where the
+ * item has none of the reader's languages, or while the answer is on its way,
+ * the stored link stands. Only Wikipedia articles are asked about; any other
+ * address is left as it is.
  *
- * A curator's screens keep the English article as the reference, since that is
+ * A curator's screens keep the stored article as the reference, since that is
  * what the catalogue holds and what a review row proposes, and offer the
  * reader's edition beside it (`ReaderEditionBeside`).
  */
@@ -19,9 +22,9 @@ import { useEffect, useState } from 'react';
 import { Link } from '@mui/material';
 import { fetchReaderEdition, type ReaderEdition } from '../../api/wikipediaEditions';
 import { useReadingLanguages } from '../../hooks/useReadingLanguages';
+import { ownLanguageName } from '../../utils/readingLanguages';
 import { safeHref } from '../../utils/safeHref';
-
-const ENGLISH_ARTICLE = /^https:\/\/en\.wikipedia\.org\/wiki\/[^?#]+$/;
+import { articleLanguage } from '../../utils/wikidataLinks';
 
 /**
  * Each article's answer for each list of languages, for the page's life: an
@@ -32,19 +35,19 @@ const ENGLISH_ARTICLE = /^https:\/\/en\.wikipedia\.org\/wiki\/[^?#]+$/;
  */
 const answers = new Map<string, Promise<ReaderEdition | null>>();
 
-/** The article's edition in the reader's first language ahead of English, or null for its English link. */
+/** The article's edition in the reader's first language ahead of English, or null for the stored link. */
 export function useReaderEdition(article: string | null | undefined): ReaderEdition | null {
   const { order } = useReadingLanguages();
-  const english = article && ENGLISH_ARTICLE.test(article) ? article : null;
+  const linked = articleLanguage(article) ? article! : null;
   const languages = order.slice(0, order.indexOf('en')).join(',');
-  const key = english && languages ? `${languages}|${english}` : null;
+  const key = linked && languages ? `${languages}|${linked}` : null;
   const [answer, setAnswer] = useState<{ key: string; edition: ReaderEdition | null } | null>(null);
   useEffect(() => {
-    if (!key || !english) return undefined;
+    if (!key || !linked) return undefined;
     let live = true;
     let asked = answers.get(key);
     if (!asked) {
-      asked = fetchReaderEdition(english, languages.split(',')).catch(() => {
+      asked = fetchReaderEdition(linked, languages.split(',')).catch(() => {
         answers.delete(key);
         return null;
       });
@@ -52,13 +55,8 @@ export function useReaderEdition(article: string | null | undefined): ReaderEdit
     }
     asked.then((edition) => { if (live) setAnswer({ key, edition }); }, () => undefined);
     return () => { live = false; };
-  }, [key, english, languages]);
+  }, [key, linked, languages]);
   return answer && answer.key === key ? answer.edition : null;
-}
-
-/** "Wikipedia", or "Wikipedia (ru)" for an edition in another language. */
-export function wikipediaWords(edition: ReaderEdition | null): string {
-  return edition ? `Wikipedia (${edition.language})` : 'Wikipedia';
 }
 
 /** The reader's edition of an English article, as a small link beside it on a curator's screen; nothing where it is English. */
@@ -68,8 +66,8 @@ export function ReaderEditionBeside({ article }: { article: string | null | unde
   if (!edition || !href) return null;
   return (
     <Link href={href} target="_blank" rel="noopener noreferrer" variant="caption" underline="hover"
-      aria-label={`The same article in ${edition.language}`}>
-      {`(${edition.language})`}
+      aria-label={`The same article in ${ownLanguageName(edition.language)}`}>
+      {`(${ownLanguageName(edition.language)})`}
     </Link>
   );
 }

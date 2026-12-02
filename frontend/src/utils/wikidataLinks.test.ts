@@ -9,7 +9,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { wikidataItemUrl, wikipediaArticleTitle, wikipediaArticleUrl } from './wikidataLinks';
+import { articleLanguage, wikidataItemUrl, wikipediaArticleTitle, wikipediaArticleUrl } from './wikidataLinks';
 
 describe('wikidataItemUrl', () => {
   it('opens the item for a QID', () => {
@@ -44,6 +44,24 @@ describe('wikipediaArticleUrl', () => {
     // become one, so a value that is not one answers nothing rather than a broken address.
     expect(wikipediaArticleUrl('Q1662392', 'en/../')).toBeNull();
     expect(wikipediaArticleUrl('Q1662392', '')).toBeNull();
+  });
+});
+
+describe('articleLanguage', () => {
+  it("reads an article's language off its edition's host (#2717)", () => {
+    expect(articleLanguage('https://de.wikipedia.org/wiki/Kopf_einer_alten_B%C3%A4uerin')).toBe('de');
+    expect(articleLanguage('https://en.wikipedia.org/wiki/Mona_Lisa')).toBe('en');
+    expect(articleLanguage('https://be-tarask.wikipedia.org/wiki/%D0%9C%D1%96%D0%BD%D1%81%D0%BA')).toBe('be-tarask');
+    expect(articleLanguage('https://simple.wikipedia.org/wiki/Mona_Lisa')).toBe('en');
+    // Alemannic's host is Albanian's tag, and Alemannic is never Albanian; any other old host stays itself.
+    expect(articleLanguage('https://als.wikipedia.org/wiki/Basel')).toBe('gsw');
+    expect(articleLanguage('https://zh-min-nan.wikipedia.org/wiki/T%C3%A2i-o%C3%A2n')).toBe('zh-min-nan');
+  });
+
+  it('reads none off an address that is no article', () => {
+    expect(articleLanguage('https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/Q12418')).toBeNull();
+    expect(articleLanguage('https://de.wikipedia.org/w/index.php?title=X')).toBeNull();
+    expect(articleLanguage(null)).toBeNull();
   });
 });
 

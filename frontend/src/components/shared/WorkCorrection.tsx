@@ -75,6 +75,8 @@ export interface WorkToCorrect {
   /** What it is — "painting", "woodblock print" — and the source's own id, for the dialog's header. */
   treasureType?: string | null;
   externalId?: string | null;
+  /** The article its works run chose, in its own language, for the dialog's header (#2717); none links nothing. */
+  wikipediaUrl?: string | null;
   /** The region whose batch drew the museum's pin, where the caller is on a region's map. */
   regionId?: number | null;
 }
@@ -105,6 +107,7 @@ export function workToCorrect(
     venues: work.venues,
     treasureType: work.treasure_type,
     externalId: work.external_id,
+    wikipediaUrl: work.wikipedia_url,
     regionId,
   };
 }

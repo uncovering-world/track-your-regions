@@ -81,7 +81,7 @@ function work(overrides: Partial<ExperienceTreasure> = {}): ExperienceTreasure {
     venue_count: 1,
     venues: null,
     found_at: null,
-    found_at_site: null, from_site: null, wikipedia_url: null, wikipedia_read: false,
+    found_at_site: null, from_site: null, wikipedia_url: null,
     ...overrides,
   };
 }
@@ -487,37 +487,35 @@ describe('a place in several kinds lists its works once, chosen by kind (#1263)'
   });
 });
 
-/** A work's Wikipedia article on the visitor's row (#1191). */
+/** A work's Wikipedia article on the visitor's row (#1191, #2717). */
 describe("a work's article", () => {
-  it("offers Madonna with Canon Joris van der Paele's article through Wikidata's redirect", () => {
-    renderList([work({ name: 'Madonna with Canon Joris van der Paele', external_id: 'Q2480921' })]);
-
-    const link = screen.getByRole('link', { name: 'Madonna with Canon Joris van der Paele on Wikipedia' });
-    expect(link).toHaveAttribute('href', 'https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/Q2480921');
-    expect(link).toHaveAttribute('target', '_blank');
-    // The name stays plain text, so it can be selected and copied.
-    expect(screen.getByText('Madonna with Canon Joris van der Paele').closest('a')).toBeNull();
-  });
-
-  it("offers none for a curator-created work, whose id is no Wikidata item", () => {
-    renderList([work({ external_id: 'manual-31' })]);
-
-    expect(screen.queryByRole('link', { name: /Wikipedia/ })).toBeNull();
-  });
   it('links the English article a works run stored, straight to it (#1608)', () => {
     renderList([work({
-      name: 'Mesha Stele', external_id: 'Q724954',
-      wikipedia_read: true, wikipedia_url: 'https://en.wikipedia.org/wiki/Mesha_Stele',
+      name: 'Mesha Stele', external_id: 'Q724954', wikipedia_url: 'https://en.wikipedia.org/wiki/Mesha_Stele',
     })]);
 
-    expect(screen.getByRole('link', { name: 'Mesha Stele on Wikipedia' }))
-      .toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Mesha_Stele');
+    const link = screen.getByRole('link', { name: 'Mesha Stele on Wikipedia' });
+    expect(link).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Mesha_Stele');
+    expect(link).toHaveAttribute('target', '_blank');
+    // The name stays plain text, so it can be selected and copied.
+    expect(screen.getByText('Mesha Stele').closest('a')).toBeNull();
   });
 
-  it('offers no link for a work a run read and found with no English article (#1608)', () => {
-    // The stele of Lemnos has editions in other languages and none in English;
-    // the redirect would answer with Wikidata's "no page found" form.
-    renderList([work({ name: 'Stele of Lemnos', external_id: 'Q3501422', wikipedia_read: true, wikipedia_url: null })]);
+  it('links a work with only a German article to it, and says it is in German', () => {
+    // Bruegel's Head of an Old Peasant Woman in the Alte Pinakothek has no English article.
+    renderList([work({
+      name: 'Head of an Old Peasant Woman', external_id: 'Q3985190',
+      wikipedia_url: 'https://de.wikipedia.org/wiki/Kopf_einer_alten_B%C3%A4uerin',
+    })]);
+
+    const link = screen.getByRole('link', { name: 'Head of an Old Peasant Woman on Wikipedia (Deutsch)' });
+    expect(link).toHaveAttribute('href', 'https://de.wikipedia.org/wiki/Kopf_einer_alten_B%C3%A4uerin');
+    expect(link).toHaveTextContent('Wikipedia (Deutsch)');
+  });
+
+  it('offers no link for a work with no article, never a redirect that lands nowhere', () => {
+    // The Pfirtscher Altarpiece's Saint Erasmus panel is written about in no Wikipedia.
+    renderList([work({ name: 'Pfirtscher Altarpiece: Saint Erasmus', external_id: 'Q29906221', wikipedia_url: null })]);
 
     expect(screen.queryByRole('link', { name: /Wikipedia/ })).toBeNull();
   });

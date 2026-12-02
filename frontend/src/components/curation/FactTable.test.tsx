@@ -197,20 +197,20 @@ describe("a part's way out to the source (#1777)", () => {
     expect(screen.getByRole('button', { name: 'The Coronation of Napoleon' })).toBeInTheDocument();
   });
 
-  it('links a work a run read with no English article to its Wikidata item', () => {
-    drawn(work({ wikipediaUrl: null, wikipediaRead: true }));
-    expect(screen.queryByRole('link', { name: 'Wikipedia' })).toBeNull();
+  it('links a work with only a German article to it, named for its language (#2717)', () => {
+    drawn(work({ wikipediaUrl: 'https://de.wikipedia.org/wiki/Kopf_einer_alten_B%C3%A4uerin' }));
+    expect(screen.getByRole('link', { name: 'Wikipedia (Deutsch)' }))
+      .toHaveAttribute('href', 'https://de.wikipedia.org/wiki/Kopf_einer_alten_B%C3%A4uerin');
+  });
+
+  it('links a work with no article to its Wikidata item, never a redirect that lands nowhere', () => {
+    drawn(work({ wikipediaUrl: null }));
+    expect(screen.queryByRole('link', { name: /Wikipedia/ })).toBeNull();
     expect(screen.getByRole('link', { name: 'Wikidata' })).toHaveAttribute('href', 'https://www.wikidata.org/wiki/Q1231009');
   });
 
-  it('resolves the article at the click for a work no run has read yet', () => {
-    drawn(work({ wikipediaUrl: null, wikipediaRead: false }));
-    expect(screen.getByRole('link', { name: 'Wikipedia' }))
-      .toHaveAttribute('href', 'https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/Q1231009');
-  });
-
   it('does not link a stored value that is not a web address', () => {
-    drawn(work({ wikipediaUrl: 'javascript:alert(1)', wikipediaRead: true }));
+    drawn(work({ wikipediaUrl: 'javascript:alert(1)' }));
     expect(screen.queryByRole('link', { name: 'Wikipedia' })).toBeNull();
     expect(screen.getByRole('link', { name: 'Wikidata' })).toHaveAttribute('href', 'https://www.wikidata.org/wiki/Q1231009');
   });

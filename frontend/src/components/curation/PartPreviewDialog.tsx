@@ -92,6 +92,7 @@ export function PartPreviewDialog({ part, onClose, object, onDone }: {
           venues: part.venues,
           treasureType: part.treasureType ?? null,
           externalId: part.item.ref,
+          wikipediaUrl: part.wikipediaUrl ?? null,
         }}
         onClose={onClose}
         onDone={onDone}

@@ -35,7 +35,7 @@ import { queryKeys } from '../../api/queryKeys';
 import { experienceDetailsQuery } from '../../api/experienceCardQueries';
 import { locationLabel, pointFullName } from '../../utils/locationLabel';
 import { pointPicture } from '../../utils/pointPicture';
-import { wikidataItemUrl, wikipediaArticleUrl } from '../../utils/wikidataLinks';
+import { wikidataItemUrl, wikipediaArticleUrl, wikipediaWords } from '../../utils/wikidataLinks';
 import { safeHref } from '../../utils/safeHref';
 import { CopyNameButton } from './CopyButton';
 import { OpenInMapsLink } from './OpenInMapsLink';
@@ -44,7 +44,7 @@ import { ApproximateLocationNote } from './ApproximateLocationNote';
 import { ImageCreditLine } from './ImageCreditLine';
 import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
 import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
-import { useReaderEdition, wikipediaWords } from './WikipediaArticleLink';
+import { useReaderEdition } from './WikipediaArticleLink';
 
 /** The object the part belongs to, as the surface that opened the card knows it. */
 export interface PointCardObject {

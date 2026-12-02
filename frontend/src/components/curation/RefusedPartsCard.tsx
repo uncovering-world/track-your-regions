@@ -29,7 +29,8 @@ import { claimLabel } from '../../utils/placeClaims';
 import { claimLabel as workClaimLabel } from '../../utils/workClaims';
 import { creatorsBrief } from '../../utils/creatorList';
 import { madeWords } from '../shared/periodWords';
-import { wikidataItemUrl, wikipediaArticleUrl } from '../../utils/wikidataLinks';
+import { safeHref } from '../../utils/safeHref';
+import { wikidataItemUrl, wikipediaWords } from '../../utils/wikidataLinks';
 import { worldViewList } from '../../utils/worldViewList';
 import { PointPreviewDialog } from '../shared/PointPreviewDialog';
 import type { UnseenReason } from '../shared/PointCorrection';
@@ -299,6 +300,9 @@ function RefusedWorkRow({ item, work, answer }: {
     outcome: data => askedAgainOutcome(item.name, data, work.missingSince === null),
   });
   const blocked = blockedByObject(item) !== null || work.membershipId === null;
+  const source = safeHref(wikidataItemUrl(work.externalId));
+  const article = safeHref(work.wikipediaUrl);
+  const articleWords = wikipediaWords(null, article);
 
   const about = [
     creatorsBrief(work.artists, work.artistsCurated),
@@ -312,9 +316,9 @@ function RefusedWorkRow({ item, work, answer }: {
         {/* The same door every surface that shows a work to a curator opens: the
             name to the item it came from. Absent on a row an older server sends
             without the id, where the name is text as it was until then. */}
-        {wikidataItemUrl(work.externalId) ? (
+        {source ? (
           <Link
-            href={wikidataItemUrl(work.externalId) as string}
+            href={source}
             target="_blank"
             rel="noopener noreferrer"
             color="inherit"
@@ -332,16 +336,17 @@ function RefusedWorkRow({ item, work, answer }: {
           {droppedBySourceLine(work)}
         </Typography>
       )}
-      {wikipediaArticleUrl(work.externalId) && (
+      {/* The article its run stored, in its own language; none where it has none (#2717). */}
+      {article && (
         <Link
           variant="caption"
-          href={wikipediaArticleUrl(work.externalId) as string}
+          href={article}
           target="_blank"
           rel="noopener noreferrer"
           color="inherit"
-          aria-label={`Wikipedia article for ${work.name ?? 'Untitled'}`}
+          aria-label={`${articleWords} article for ${work.name ?? 'Untitled'}`}
         >
-          Wikipedia
+          {articleWords}
         </Link>
       )}
 
