@@ -394,7 +394,10 @@ describe('queryQueueKeys', () => {
         { user: { id: 1, role: 'admin' as const }, query: { sort: 'date', limit: 25, row } } as never,
         { json: vi.fn(), status: vi.fn().mockReturnThis() } as never,
       ).catch(() => undefined);
-      return lastCall();
+      // The keys statement, among the lists read beside it (#2719).
+      const keysCall = mockedQuery.mock.calls.find(call => String(call[0]).includes('AS page'));
+      if (!keysCall) throw new Error('the keys statement was never sent');
+      return [String(keysCall[0]), keysCall[1] as unknown[]] as const;
     };
     const [linked, linkedParams] = await ask('component-items:3210');
     expect(linked).toContain('page_start');

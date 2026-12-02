@@ -273,7 +273,118 @@ export async function getReviewQueue(
     ? ''
     : `AND e.name ILIKE $${answeredParams.length} ESCAPE '\\'`;
 
-  const { keys, nextCursor, from, total, facets } = await queryQueueKeys({ userId, isAdmin, filters });
+  // What the card statements are drawn from: the scope, the source chip and the parameters they bind.
+  const queryContext = { scopeFilter, sourceFilter, params };
+
+  // The curation log is scope-filtered **per row**, not per experience, and the
+  // conflict card's two subqueries read it (`reviewQueueConflicts.ts`), as do the
+  // answered lists that name a curator — so they carry the same predicate
+  // `getCurationLog` does.
+  // Without it the queue would leak past its own scope: an object assigned to regions A
+  // and B admits a curator scoped only to A through the outer filter (an EXISTS over
+  // *any* region), while an edit made by a curator of B is logged with `region_id = B`.
+  // The card would then name that curator, the date, and the values they applied —
+  // exactly the rows the log endpoint drops for the same reader.
+  //
+  // A row with no region is an act that belonged to no one region (an admin's, a global
+  // curator's), and stays visible to everyone, as it is in the log.
+  const logScopeFilter = isAdmin
+    ? 'TRUE'
+    : `(${curatorPlaceScopeExists('e.id')}
+         OR log.region_id IS NULL
+         OR log.region_id IN (SELECT id FROM curator_scoped_regions))`;
+
+  // The rows a curator confirmed, and the only place they can be seen.
+  //
+  // Every other verdict is taken back where the object is: `former` never
+  // hides it, and `lost` has a reader toggle that reveals it. A confirmed
+  // refusal has neither — `placeOfferedSql` is on every read and rides on no
+  // toggle, so the row answers 404 by id and appears in no list. Without this
+  // query one mis-click would put an object out of the product for good, which
+  // is the shape `setExperienceState` (`lifecycleController.ts`) reasoned
+  // itself out of, and the one "Take a verdict back" promises against.
+  //
+  // Deliberately not "open questions": these are answered, and the queue is a
+  // list of things waiting. They are returned separately so the page can keep
+  // them out of the way of the work.
+  //
+  // Newest answer first, which is the opposite of the open refusals' order (by
+  // id, below) and for the opposite reason. That list is walked down, so it must not
+  // reshuffle under the curator. This one is not walked at all — someone comes
+  // to it looking for a row they answered a moment ago, having noticed the
+  // mis-click, and the row they want is the last one they touched.
+  const keptOutRead = pool.query(`${CURATOR_SCOPED_REGIONS_CTE}
+    SELECT e.id, m.external_id, e.name, m.id AS membership_id, m.kind_id, kd.name AS kind_name, m.type AS kind_type,
+           ${admissionWhySql('m', 'admission')} AS admission_why, ${seenInSql()} AS seen_in,
+           -- When this membership's refusal was answered, and the note given
+           -- (#1264): the latest answer the log records on it.
+           answer.at AS answered_at,
+           answer.note AS answer_note,
+           -- What a script recorded about how the answer came about (the unread
+           -- batch's pins, read as a list): the system's words, never the
+           -- curator's (#2195).
+           answer.system_note AS answer_system_note,
+           -- Why a curator kept it out, in their own word (#863): a curator's
+           -- refusal is worded from it, never from the membership's code alone.
+           answer.reason_code AS answer_reason_code,
+           ${lifecycleSelectSql()}, ${objectContextSelectSql()},
+           'kept-out' AS kind, ${countedWorksSelectSql()},
+           NULL::jsonb AS proposed
+    FROM experiences e
+    JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id
+    JOIN ${KINDS} kd ON kd.id = m.kind_id
+    LEFT JOIN LATERAL (
+      SELECT cl.created_at AS at, cl.details->>'note' AS note, cl.details->>'systemNote' AS system_note, cl.reason_code
+        FROM experience_curation_log cl
+       WHERE (cl.action IN ('admission_confirmed', 'arrival_refused', 'kept_out', 'marked_former', 'admission_pin_released', 'admission_pin_kept',
+                            'admission_pin_handed_back')
+              OR (cl.action = 'visit_question_answered' AND cl.details->>'answer' = 'refused'))
+         -- The record's own acts wherever it now stands (a merge moves it), or an act
+         -- logged on the place before the log named a record.
+         AND ${actOnMembershipSql('cl', 'm', 'e.id')}
+       ORDER BY cl.created_at DESC
+       LIMIT 1
+    ) answer ON TRUE
+    WHERE m.admission = 'refused'
+      AND ${admissionAnsweredSql('m')}
+      ${membershipSourceFilter}
+      ${nameFilter}
+      AND ${membershipScopeFilter}
+    ORDER BY answer.at DESC NULLS LAST, e.id, m.id
+    LIMIT $${answeredParams.length + 1} OFFSET $${answeredParams.length + 2}
+  `, [...answeredParams, pageSize, offsets.keptOut]);
+
+  // The answered half of the withdrawn kind, and the only list here that names a curator,
+  // which is why it takes the log's scope predicate as well as the object's.
+  const answeredWithdrawalsRead = queryAnsweredWithdrawals({
+    ...queryContext,
+    // Its own parameter list, carrying the search: `queryContext.params` is what
+    // the card statements are sent, and they do not reference it.
+    params: answeredParams,
+    nameFilter,
+    logScopeFilter,
+    pageSize,
+    offset: offsets.answeredWithdrawals,
+  });
+
+  // The parts a curator turned down (#859): the third list that is not an open
+  // question, and the one ADR-0053 left owing. It names a curator too, so it
+  // takes the log's scope predicate and the search on the same terms as the one
+  // above.
+  const refusedPartsRead = queryRefusedParts({
+    ...queryContext,
+    params: answeredParams,
+    nameFilter,
+    logScopeFilter,
+    pageSize,
+    offset: offsets.refusedParts,
+  });
+
+  // The three lists that are not open questions do not wait on the keys phase,
+  // and the keys phase does not wait on them: they are read beside it (#2719).
+  const [{ keys, nextCursor, from, total, facets }, keptOut, answeredWithdrawals, refusedParts] = await Promise.all([
+    queryQueueKeys({ userId, isAdmin, filters }), keptOutRead, answeredWithdrawalsRead, refusedPartsRead,
+  ]);
 
   /** The ids of one class on this page. */
   const idsOf = (kind: QueueKind): number[] => keys.filter(k => k.kind === kind).map(k => k.id);
@@ -311,7 +422,7 @@ export async function getReviewQueue(
   // source stopped listing a place another still lists (#1264): the
   // membership's own flag and listing, the kinds readers still see the place
   // in, and whether that kind keeps a delisted place as former.
-  const missing = await hydrate(missingIds, async () => {
+  const missingRead = hydrate(missingIds, async () => {
     const places = await pool.query(`${CURATOR_SCOPED_REGIONS_CTE}
     SELECT e.id, e.external_id, e.name, mk.kind_id, kd.name AS kind_name, mk.type AS kind_type,
            ${lifecycleSelectSql()}, ${objectContextSelectSql()}, ${keptListingSiteSql('e')} AS kept_listing_site,
@@ -357,7 +468,7 @@ export async function getReviewQueue(
   // the place (#1838), so it carries no "readers still see it" line; a kept-out
   // one carries the kinds readers still see the place in.
   const refusedIds = idsOf('refused');
-  const refused = await hydrate(refusedIds, () => pool.query(`${CURATOR_SCOPED_REGIONS_CTE}
+  const refusedRead = hydrate(refusedIds, () => pool.query(`${CURATOR_SCOPED_REGIONS_CTE}
     SELECT e.id, m.external_id, e.name, m.id AS membership_id, m.kind_id, kd.name AS kind_name, m.type AS kind_type,
            ${admissionWhySql('m', 'admission')} AS admission_why,
            ${lifecycleSelectSql()}, ${objectContextSelectSql()},
@@ -373,140 +484,62 @@ export async function getReviewQueue(
     ORDER BY e.id, kd.display_priority
   `, [...params, refusedIds]));
 
-  // The rows a curator confirmed, and the only place they can be seen.
-  //
-  // Every other verdict is taken back where the object is: `former` never
-  // hides it, and `lost` has a reader toggle that reveals it. A confirmed
-  // refusal has neither — `placeOfferedSql` is on every read and rides on no
-  // toggle, so the row answers 404 by id and appears in no list. Without this
-  // query one mis-click would put an object out of the product for good, which
-  // is the shape `setExperienceState` (`lifecycleController.ts`) reasoned
-  // itself out of, and the one "Take a verdict back" promises against.
-  //
-  // Deliberately not "open questions": these are answered, and the queue is a
-  // list of things waiting. They are returned separately so the page can keep
-  // them out of the way of the work.
-  //
-  // Newest answer first, which is the opposite of the ordering directly above
-  // and for the opposite reason. That list is walked down, so it must not
-  // reshuffle under the curator. This one is not walked at all — someone comes
-  // to it looking for a row they answered a moment ago, having noticed the
-  // mis-click, and the row they want is the last one they touched.
-  const keptOut = await pool.query(`${CURATOR_SCOPED_REGIONS_CTE}
-    SELECT e.id, m.external_id, e.name, m.id AS membership_id, m.kind_id, kd.name AS kind_name, m.type AS kind_type,
-           ${admissionWhySql('m', 'admission')} AS admission_why, ${seenInSql()} AS seen_in,
-           -- When this membership's refusal was answered, and the note given
-           -- (#1264): the latest answer the log records on it.
-           answer.at AS answered_at,
-           answer.note AS answer_note,
-           -- What a script recorded about how the answer came about (the unread
-           -- batch's pins, read as a list): the system's words, never the
-           -- curator's (#2195).
-           answer.system_note AS answer_system_note,
-           -- Why a curator kept it out, in their own word (#863): a curator's
-           -- refusal is worded from it, never from the membership's code alone.
-           answer.reason_code AS answer_reason_code,
-           ${lifecycleSelectSql()}, ${objectContextSelectSql()},
-           'kept-out' AS kind, ${countedWorksSelectSql()},
-           NULL::jsonb AS proposed
-    FROM experiences e
-    JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id
-    JOIN ${KINDS} kd ON kd.id = m.kind_id
-    LEFT JOIN LATERAL (
-      SELECT cl.created_at AS at, cl.details->>'note' AS note, cl.details->>'systemNote' AS system_note, cl.reason_code
-        FROM experience_curation_log cl
-       WHERE (cl.action IN ('admission_confirmed', 'arrival_refused', 'kept_out', 'marked_former', 'admission_pin_released', 'admission_pin_kept',
-                            'admission_pin_handed_back')
-              OR (cl.action = 'visit_question_answered' AND cl.details->>'answer' = 'refused'))
-         -- The record's own acts wherever it now stands (a merge moves it), or an act
-         -- logged on the place before the log named a record.
-         AND ${actOnMembershipSql('cl', 'm', 'e.id')}
-       ORDER BY cl.created_at DESC
-       LIMIT 1
-    ) answer ON TRUE
-    WHERE m.admission = 'refused'
-      AND ${admissionAnsweredSql('m')}
-      ${membershipSourceFilter}
-      ${nameFilter}
-      AND ${membershipScopeFilter}
-    ORDER BY answer.at DESC NULLS LAST, e.id, m.id
-    LIMIT $${answeredParams.length + 1} OFFSET $${answeredParams.length + 2}
-  `, [...answeredParams, pageSize, offsets.keptOut]);
-
-  // The curation log is scope-filtered **per row**, not per experience, and the
-  // conflict card's two subqueries read it (`reviewQueueConflicts.ts`), as do the
-  // answered lists that name a curator — so they carry the same predicate
-  // `getCurationLog` does.
-  // Without it the queue would leak past its own scope: an object assigned to regions A
-  // and B admits a curator scoped only to A through the outer filter (an EXISTS over
-  // *any* region), while an edit made by a curator of B is logged with `region_id = B`.
-  // The card would then name that curator, the date, and the values they applied —
-  // exactly the rows the log endpoint drops for the same reader.
-  //
-  // A row with no region is an act that belonged to no one region (an admin's, a global
-  // curator's), and stays visible to everyone, as it is in the log.
-  const logScopeFilter = isAdmin
-    ? 'TRUE'
-    : `(${curatorPlaceScopeExists('e.id')}
-         OR log.region_id IS NULL
-         OR log.region_id IN (SELECT id FROM curator_scoped_regions))`;
 
   // The two kinds that ask about what an object holds rather than about the
   // object, and the conflict card, each in a module of their own
   // (`reviewQueueContents.ts`, `reviewQueueConflicts.ts`): they are the queue's
   // largest statements, and the handler draws them from the same fragments.
-  const queryContext = { scopeFilter, sourceFilter, params };
   const conflictIds = idsOf('conflict');
-  const conflicts = await hydrate(
+  const conflictsRead = hydrate(
     conflictIds, () => queryConflicts({ ...queryContext, ids: conflictIds, logScopeFilter }),
   );
   // Two data sources describing a place differently (#1246), hydrated by the
   // page's ids: the keys phase is where its scope, every source of the place, was asked.
   const sourcesIds = idsOf('sources');
-  const sources = await hydrate(sourcesIds, () => querySources(sourcesIds));
+  const sourcesRead = hydrate(sourcesIds, () => querySources(sourcesIds));
   // The candidate Wikidata items of a serial site's components (#1272),
   // hydrated by the page's ids as the sources card is.
   const componentItemsIds = idsOf('component-items');
-  const componentItems = await hydrate(componentItemsIds, () => queryComponentItems(componentItemsIds));
+  const componentItemsRead = hydrate(componentItemsIds, () => queryComponentItems(componentItemsIds));
   // Two near places with similar names (#1249), one card per place that would
   // stay, hydrated by the page's ids; the keys phase scoped the row by either
   // place's sources.
   const mergeProposalIds = idsOf('merge-proposals');
-  const mergeProposals = await hydrate(mergeProposalIds, () => queryMergeProposals(mergeProposalIds));
+  const mergeProposalsRead = hydrate(mergeProposalIds, () => queryMergeProposals(mergeProposalIds));
   // A curator's admission pin a run no longer agrees with (#1367), one card
   // per place with a question per membership, scoped per membership as the
   // refusal card is.
   const pinQuestionIds = idsOf('pin-question');
-  const pinQuestions = await hydrate(pinQuestionIds, () => queryPinQuestions(
+  const pinQuestionsRead = hydrate(pinQuestionIds, () => queryPinQuestions(
     pinQuestionIds, { params, membershipSourceFilter, membershipScopeFilter },
   ));
   // An offered place few witnesses vouch for and Jev reads as nothing to see
   // (#1770), one card per place with a question per membership, scoped per
   // membership as the pin's question is.
   const visitQuestionIds = idsOf('visit-question');
-  const visitQuestions = await hydrate(visitQuestionIds, () => queryVisitQuestions(
+  const visitQuestionsRead = hydrate(visitQuestionIds, () => queryVisitQuestions(
     visitQuestionIds, { params, membershipSourceFilter, membershipScopeFilter },
   ));
   // A site some component of which the list placed only roughly (#1853), one
   // card per site with its points and where each may stand.
   const approximatePointsIds = idsOf('approximate-points');
-  const approximatePoints = await hydrate(approximatePointsIds, () => queryApproximatePoints(approximatePointsIds));
+  const approximatePointsRead = hydrate(approximatePointsIds, () => queryApproximatePoints(approximatePointsIds));
   // The same sites' points nothing says where they may stand (#1903): listed
   // apart, answered on the same card by keeping or placing each by hand.
   const approximateUnhintedIds = idsOf('approximate-unhinted');
-  const approximateUnhinted = await hydrate(approximateUnhintedIds, () => queryApproximatePoints(approximateUnhintedIds, false));
+  const approximateUnhintedRead = hydrate(approximateUnhintedIds, () => queryApproximatePoints(approximateUnhintedIds, false));
   // A site a run proposed finds for from their own points (#2304), one card per
   // site; its questions are the place dialog's, which the card reads itself.
   const findSitesIds = idsOf('find-sites');
-  const findSites = await hydrate(findSitesIds, () => queryFindSites(findSitesIds));
+  const findSitesRead = hydrate(findSitesIds, () => queryFindSites(findSitesIds));
   // A list of a place's periods a run held back for a curator (#2649), one card per list.
   const heldPeriodsIds = idsOf('held-periods');
-  const heldPeriods = await hydrate(heldPeriodsIds, () => queryHeldPeriods(
+  const heldPeriodsRead = hydrate(heldPeriodsIds, () => queryHeldPeriods(
     heldPeriodsIds, { params, membershipSourceFilter, membershipScopeFilter },
   ));
   // A closure or a season OpenStreetMap's opening hours propose (#2649), one card per proposal.
   const timeProposalsIds = idsOf('time-proposals');
-  const timeProposals = await hydrate(timeProposalsIds, () => queryTimeProposals(
+  const timeProposalsRead = hydrate(timeProposalsIds, () => queryTimeProposals(
     timeProposalsIds, { params, membershipSourceFilter, membershipScopeFilter },
   ));
 
@@ -518,7 +551,7 @@ export async function getReviewQueue(
   // One card per membership (#1264): a place two gated sources brought is two
   // arrivals, each answered for its own kind, and the page groups them.
   const arrivalIds = waitingIds('arrival');
-  const arrivals = await hydrate(arrivalIds, () => pool.query(`${CURATOR_SCOPED_REGIONS_CTE}
+  const arrivalsRead = hydrate(arrivalIds, () => pool.query(`${CURATOR_SCOPED_REGIONS_CTE}
     SELECT e.id, m.external_id, e.name, m.id AS membership_id, m.kind_id, kd.name AS kind_name, m.type AS kind_type,
            m.curation_state, m.first_seen_sync_log_id AS sync_log_id,
            -- The day it arrived: the run that first brought this membership, never the
@@ -591,7 +624,7 @@ export async function getReviewQueue(
   // nothing on it, which is worse than no card. Load-bearing now, where it used
   // to be a floor; the neighbouring `conflict` kind's guard has always been.
   const heldIds = waitingIds('held');
-  const held = await hydrate(heldIds, () => pool.query(`${CURATOR_SCOPED_REGIONS_CTE}
+  const heldRead = hydrate(heldIds, () => pool.query(`${CURATOR_SCOPED_REGIONS_CTE}
     SELECT * FROM (
       SELECT e.id, m.external_id, e.name, m.id AS membership_id, m.kind_id, kd.name AS kind_name, m.type AS kind_type,
              ${lifecycleSelectSql()}, ${objectContextSelectSql()},
@@ -619,7 +652,7 @@ export async function getReviewQueue(
   `, [...params, heldIds]));
 
   const contentsIds = waitingIds('contents');
-  const contents = await hydrate(
+  const contentsRead = hydrate(
     // Scoped and filtered by the source of the membership the contents are
     // answered through (#1264), as the arrival and held reads are by theirs.
     contentsIds, () => queryContents({
@@ -627,34 +660,19 @@ export async function getReviewQueue(
     }),
   );
   const withdrawnIds = idsOf('withdrawn');
-  const withdrawn = await hydrate(
+  const withdrawnRead = hydrate(
     withdrawnIds, () => queryWithdrawn({ ...queryContext, ids: withdrawnIds }),
   );
-  // The answered half of the one above, and the only list here that names a curator,
-  // which is why it takes the log's scope predicate as well as the object's.
-  const answeredWithdrawals = await queryAnsweredWithdrawals({
-    ...queryContext,
-    // Its own parameter list, carrying the search: `queryContext.params` is what
-    // the card statements are sent, and they do not reference it.
-    params: answeredParams,
-    nameFilter,
-    logScopeFilter,
-    pageSize,
-    offset: offsets.answeredWithdrawals,
-  });
-
-  // The parts a curator turned down (#859): the third list that is not an open
-  // question, and the one ADR-0053 left owing. It names a curator too, so it
-  // takes the log's scope predicate and the search on the same terms as the one
-  // above.
-  const refusedParts = await queryRefusedParts({
-    ...queryContext,
-    params: answeredParams,
-    nameFilter,
-    logScopeFilter,
-    pageSize,
-    offset: offsets.refusedParts,
-  });
+  // Every page's cards at once: each kind's statement is its own (#2719).
+  const [
+    missing, refused, conflicts, sources, componentItems, mergeProposals, pinQuestions, visitQuestions,
+    approximatePoints, approximateUnhinted, findSites, heldPeriods, timeProposals, arrivals, held, contents,
+    withdrawn,
+  ] = await Promise.all([
+    missingRead, refusedRead, conflictsRead, sourcesRead, componentItemsRead, mergeProposalsRead,
+    pinQuestionsRead, visitQuestionsRead, approximatePointsRead, approximateUnhintedRead, findSitesRead,
+    heldPeriodsRead, timeProposalsRead, arrivalsRead, heldRead, contentsRead, withdrawnRead,
+  ]);
 
   const keptOutPage = paged(keptOut.rows);
   const answeredPage = paged(answeredWithdrawals.rows);
@@ -708,10 +726,13 @@ export async function getReviewQueue(
   };
   // Which regions each coordinate move leaves and enters (#2203): the held
   // and conflicted coordinates, and the points a source moved under contents.
-  await attachRegionCrossings([...response.held, ...response.conflicts, ...response.contents]);
-  // How crowded each card's city is (#2282): the window's count and the rule's,
-  // so a card reads the window only when a curator opens it.
-  await attachCrowding(QUEUE_CARD_LISTS.flatMap(list => response[list]), { userId, isAdmin });
+  // And how crowded each card's city is (#2282): the window's count and the
+  // rule's, so a card reads the window only when a curator opens it. Each
+  // writes its own fields, so the two are read at once (#2719).
+  await Promise.all([
+    attachRegionCrossings([...response.held, ...response.conflicts, ...response.contents]),
+    attachCrowding(QUEUE_CARD_LISTS.flatMap(list => response[list]), { userId, isAdmin }),
+  ]);
   return response;
 }
 
