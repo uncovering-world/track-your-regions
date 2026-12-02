@@ -14,6 +14,7 @@
  * | does this kind accept it? | `membershipAdmittedSql` | `placeAdmittedSql` |
  * | has anyone looked at it? | `membershipVisibleSql` | `placeVisibleSql` |
  * | both, of the same membership | `membershipOfferedSql` | `placeOfferedSql` |
+ * | accepted in a kind, looked at or not | `membershipAdmittedInKindSql` | |
  *
  * The place-level forms ask "some membership of this place" with an `EXISTS`,
  * so a query written `FROM experiences e` reads exactly as it did when the
@@ -208,6 +209,21 @@ export function membershipCandidateSql(alias = 'm'): string {
 /** Both of the above, of the same membership, in a kind. */
 export function membershipOfferedSql(alias = 'm'): string {
   return `${membershipAdmittedSql(alias)} AND ${membershipVisibleSql(alias)} AND ${kindRecordSql(alias)}`;
+}
+
+/**
+ * The membership is in a kind and the kind accepts it, whether or not a
+ * curator has passed its arrival yet: what a reader is offered once it is
+ * passed, and what a curator judges until then. The records the
+ * OpenStreetMap layer reads an outline or a line for (ADR-0235), so the
+ * curator sees a square's surface and a bridge's line on the card that asks
+ * about it. A refused membership is not among them, by a rule or by a
+ * curator's no. Never a reader's predicate: a visitor's read asks
+ * `membershipOfferedSql` or the place-level forms. `alias` is the membership
+ * alias.
+ */
+export function membershipAdmittedInKindSql(alias = 'm'): string {
+  return `${membershipAdmittedSql(alias)} AND ${kindRecordSql(alias)}`;
 }
 
 /**

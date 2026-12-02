@@ -424,7 +424,7 @@ describe('buildLayer (#1437)', () => {
     expect(await rows("SELECT 1 FROM wikidata_geoshapes WHERE wikidata_id = 'Q1000001'")).toEqual([]);
   });
 
-  it('keeps whole the objects of each bridge Bridges & engineering marvels offers, and reads its line from them (ADR-0212)', async () => {
+  it('keeps whole the objects of each bridge Bridges & engineering marvels admits, and reads its line from them (ADR-0212)', async () => {
     drawnItems = { named: [], listed: [], lined: ['Q1000009'], surfaced: [] };
     rowsLoaded = [STONEHENGE, ['W', 40, '{"highway":"motorway","wikidata":"Q1000009"}', 'Q1000009', 'LINESTRING(12.0 55.6, 12.1 55.6)']];
     await pool.query(

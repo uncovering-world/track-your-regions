@@ -7,18 +7,19 @@
  * line, so the layer keeps whole the objects it reads (`drawnItems`,
  * `layerSelection.ts`), and reads them; `recordGeometryWriter.ts` writes them.
  *
- * A place takes a line when a kind that draws lines offers it: today
+ * A place takes a line when a kind that draws lines admits it, passed by a
+ * curator or still waiting for one (ADR-0235): today
  * Bridges & engineering marvels, whose records know a place by its Wikidata
  * item. Its line is read after each layer swap, in one statement, from the
  * ways and relations that carry its item within `LINE_REACH_M` of its point
  * and draw the structure itself (`drawsTheStructureSql`): a closed way or an
  * area gives its outer ring, the rest their lines, merged into as few lines
- * as they make. A record whose objects are gone, or that its kind no longer
- * offers, holds no line.
+ * as they make. A record whose objects are gone, or that its kind refuses,
+ * holds no line.
  */
 
 import { pool } from './index.js';
-import { membershipOfferedSql, MEMBERSHIPS } from './membership.js';
+import { membershipAdmittedInKindSql, MEMBERSHIPS } from './membership.js';
 import { hasPinSql } from './readerPredicates.js';
 import { writeRecordViews, type ViewsWritten } from './recordGeometryWriter.js';
 
@@ -29,12 +30,14 @@ export const LINE_REACH_M = 5000;
 const ITEM = '^Q[1-9][0-9]*$';
 
 /**
- * The records whose place takes a line, from the source `$1`: offered in its
- * kind (`membershipOfferedSql`, a record in a kind), and known by an item. A pending arrival takes
- * its line from the first layer built after a curator passes it.
+ * The records whose place takes a line, from the source `$1`: admitted in its
+ * kind (`membershipAdmittedInKindSql`), and known by an item. An arrival still
+ * waiting for a curator takes its line too, so the card that asks about it
+ * shows the curator the bridge on the ground (ADR-0235); a refused one, by
+ * the kind's rule or a curator's no, takes none.
  */
 function linedRecordsSql(alias: string): string {
-  return `${alias}.source_id = $1 AND ${membershipOfferedSql(alias)} AND ${alias}.external_id ~ '${ITEM}'`;
+  return `${alias}.source_id = $1 AND ${membershipAdmittedInKindSql(alias)} AND ${alias}.external_id ~ '${ITEM}'`;
 }
 
 /**
@@ -68,6 +71,10 @@ function drawsTheStructureSql(o: string): string {
  * is the reach only for a place that has neither, so a run never takes away
  * the line of a place it reports no point for. The objects are named as a
  * person quotes them (`way/4815559`), for the line's ODbL credit (ADR-0059).
+ * The items are also handed to the layer's item index as one array: over the
+ * thousand-odd records of a kind with its arrivals, the planner otherwise
+ * merges the records with the whole index: 18 s against 57 ms on the
+ * development layer.
  */
 export const LINES_SQL = `
   WITH lined AS MATERIALIZED (
@@ -79,7 +86,8 @@ export const LINES_SQL = `
     SELECT lined.record_id,
            CASE o.osm_type WHEN 'N' THEN 'node/' WHEN 'W' THEN 'way/' ELSE 'relation/' END || o.osm_id AS ref, o.geom
       FROM lined JOIN osm_objects o ON o.wikidata = lined.item
-     WHERE ${drawsTheStructureSql('o')}
+     WHERE o.wikidata = ANY(ARRAY(SELECT item FROM lined))
+       AND ${drawsTheStructureSql('o')}
        AND ST_DWithin(o.geom::geography, lined.location::geography, $2)),
   pieces AS (
     SELECT drawn.record_id, drawn.ref, piece.geom
@@ -95,19 +103,22 @@ export const LINES_SQL = `
     FROM pieces
    GROUP BY pieces.record_id`;
 
-/** The items of the places the source `sourceId` draws a line for: the objects the layer keeps whole for them (ADR-0212). */
+/**
+ * The statement that lists the items of the places the source `$1` draws a
+ * line for. A rule of the cut, so the layer's digest reads it (`layerRules.ts`).
+ */
+export const LINED_ITEMS_SQL = `SELECT DISTINCT m.external_id AS item FROM ${MEMBERSHIPS} m WHERE ${linedRecordsSql('m')} ORDER BY 1`;
+
+/** The items of the places the source `sourceId` draws a line for: the objects the layer keeps whole for them (ADR-0212, ADR-0235). */
 export async function linedItems(sourceId: number): Promise<string[]> {
-  const result = await pool.query<{ item: string }>(
-    `SELECT DISTINCT m.external_id AS item FROM ${MEMBERSHIPS} m WHERE ${linedRecordsSql('m')} ORDER BY 1`,
-    [sourceId],
-  );
+  const result = await pool.query<{ item: string }>(LINED_ITEMS_SQL, [sourceId]);
   return result.rows.map(row => row.item);
 }
 
 /**
  * Write the line of every record of the source `sourceId`, from the layer in
  * place, current to `layerInstant`: a line where the layer draws one, none
- * where it no longer does or the kind no longer offers the place. Every line
+ * where it no longer does or the kind refuses the place. Every line
  * the source holds is stamped with the layer it was read from, and the places
  * whose line changed (a new one, another, or none any more) are answered. The
  * statement commits on its own; the build then places every place

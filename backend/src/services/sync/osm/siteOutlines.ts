@@ -22,10 +22,14 @@
  * these areas whole (`layerSelection.ts`). The views are written by
  * `db/recordGeometryWriter.ts`; whether a place then gives up its coordinate
  * for its outline is `place_ground()`'s.
+ *
+ * A record its kind admits is outlined whether or not a curator has passed
+ * its arrival (`membershipAdmittedInKindSql`, ADR-0235): a square waiting on
+ * the review card shows the curator its surface. A refused record holds none.
  */
 
 import { pool } from '../../../db/index.js';
-import { membershipOfferedSql, MEMBERSHIPS, WORLD_HERITAGE_SOURCE_ID } from '../../../db/membership.js';
+import { membershipAdmittedInKindSql, MEMBERSHIPS, WORLD_HERITAGE_SOURCE_ID } from '../../../db/membership.js';
 import { writeRecordViews, type ViewsWritten } from '../../../db/recordGeometryWriter.js';
 import { SQUARES_SOURCE_ID } from '../squares/source.js';
 
@@ -54,7 +58,7 @@ const SITE_AREAS_SQL = `
   sites AS MATERIALIZED (
     SELECT m.id AS record_id, m.external_id AS whc
       FROM ${MEMBERSHIPS} m
-     WHERE m.source_id = $1 AND m.kind_id IS NOT NULL AND ${membershipOfferedSql('m')} AND m.external_id ~ '^[0-9]+$'),
+     WHERE m.source_id = $1 AND ${membershipAdmittedInKindSql('m')} AND m.external_id ~ '^[0-9]+$'),
   site_areas AS (
     SELECT sites.record_id, ${objectRefSql('o')} AS ref, o.geom, 'ref:whc=' || (o.tags->>'ref:whc') AS tag
       FROM sites JOIN osm_objects o ON o.tags ? 'ref:whc' AND o.tags->>'ref:whc' IN (sites.whc, sites.whc || 'rev')
@@ -71,7 +75,7 @@ const SQUARE_AREAS_SQL = `
     SELECT m.id AS record_id, m.external_id AS item,
            COALESCE(e.location, place_reference_point(e.id, e.claimed_location), e.pin) AS location
       FROM ${MEMBERSHIPS} m JOIN experiences e ON e.id = m.experience_id
-     WHERE m.source_id = $2 AND m.kind_id IS NOT NULL AND m.type = 'square' AND ${membershipOfferedSql('m')}
+     WHERE m.source_id = $2 AND m.type = 'square' AND ${membershipAdmittedInKindSql('m')}
        AND m.external_id ~ '${ITEM}' AND e.merged_into_id IS NULL),
   square_objects AS (
     SELECT squares.record_id, squares.location, o.osm_type, o.osm_id, o.tags, o.geom
@@ -97,7 +101,7 @@ export const SITE_OUTLINES_SQL = `
 /**
  * Write the outline of every World Heritage site and every square the layer
  * in place draws, current to `layerInstant`: an outline where the layer draws
- * one, none where it no longer does or the kind no longer offers the place.
+ * one, none where it no longer does or the kind refuses the place.
  * Answers the places whose outline changed.
  */
 export function writeSiteOutlines(layerInstant: Date): Promise<ViewsWritten> {
@@ -111,15 +115,20 @@ export function writeSiteOutlines(layerInstant: Date): Promise<ViewsWritten> {
   });
 }
 
-/** The items of the squares Squares & streets offers: the objects the layer keeps whole for their surface. */
+/**
+ * The statement that lists the items of the squares Squares & streets admits,
+ * passed by a curator or still waiting (ADR-0235): `$1` is the source. A rule
+ * of the cut, so the layer's digest reads it (`layerRules.ts`).
+ */
+export const SURFACED_ITEMS_SQL = `
+  SELECT DISTINCT m.external_id AS item FROM ${MEMBERSHIPS} m
+   WHERE m.source_id = $1 AND m.type = 'square' AND ${membershipAdmittedInKindSql('m')}
+     AND m.external_id ~ '${ITEM}'
+   ORDER BY 1`;
+
+/** The items of the squares Squares & streets admits: the objects the layer keeps whole for their surface. */
 export async function surfacedItems(): Promise<string[]> {
-  const result = await pool.query<{ item: string }>(
-    `SELECT DISTINCT m.external_id AS item FROM ${MEMBERSHIPS} m
-      WHERE m.source_id = $1 AND m.kind_id IS NOT NULL AND m.type = 'square' AND ${membershipOfferedSql('m')}
-        AND m.external_id ~ '${ITEM}'
-      ORDER BY 1`,
-    [SQUARES_SOURCE_ID],
-  );
+  const result = await pool.query<{ item: string }>(SURFACED_ITEMS_SQL, [SQUARES_SOURCE_ID]);
   return result.rows.map(row => row.item);
 }
 
