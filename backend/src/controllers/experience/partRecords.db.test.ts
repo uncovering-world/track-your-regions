@@ -630,6 +630,7 @@ describe('a record is in a kind or in a whole, under an id of its source (ADR-01
     const samples = [
       '383', '383bis', '383bis-001', '985ter-001', '1102rev-001a', '823-001B', '1142-01bis', '540-003a 1', '9560-other-1',
       'Q42', 'Q0', 'Q42$F078E5B3-F9A8-480E-B7AC-D97778CBBEF9', 'curator-7-1731283200000', 'component:12', 'e2e-9001',
+      'way/313659704', 'relation/15540548', '313659704', 'way/0', 'changeset/1',
     ];
     const schemes = await pool.query<{ id_scheme: string }>('SELECT DISTINCT id_scheme FROM experience_sources');
     for (const { id_scheme: scheme } of schemes.rows) expect(SOURCE_ID_SCHEMES).toContain(scheme);

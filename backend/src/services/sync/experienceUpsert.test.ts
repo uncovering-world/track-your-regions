@@ -635,10 +635,10 @@ describe('metadata is guarded per claimed key, not per column', () => {
     // the stored object is the gate's hold alone...
     expect(text).not.toMatch(/\('metadata' = ANY\((?:experiences\.)?curated_fields\)\)/);
     expect(assignmentsOf(text).get('metadata')).toMatch(/^CASE\s+WHEN \(SELECT held FROM hold\)\s+THEN/);
-    // ...and a per-key claim re-applies just the keys bound as $30 —
+    // ...and a per-key claim re-applies just the keys bound as $29 —
     // `claimedMetadataKeys`, the list the diff reads too — over the source
     // object, which is the LEFT operand of `||` so the claim wins for its key.
-    expect(text).toMatch(/ELSE COALESCE\(EXCLUDED\.metadata, '\{\}'::jsonb\) END\) \|\| COALESCE\(\(\s*SELECT jsonb_object_agg\(claimed\.k, experiences\.metadata -> claimed\.k\)\s*FROM unnest\(\$30::text\[\]\) AS claimed\(k\)/);
+    expect(text).toMatch(/ELSE COALESCE\(EXCLUDED\.metadata, '\{\}'::jsonb\) END\) \|\| COALESCE\(\(\s*SELECT jsonb_object_agg\(claimed\.k, experiences\.metadata -> claimed\.k\)\s*FROM unnest\(\$29::text\[\]\) AS claimed\(k\)/);
     expect(text).not.toMatch(/unnest\(experiences\.curated_fields\)/);
   });
 
@@ -653,7 +653,7 @@ describe('metadata is guarded per claimed key, not per column', () => {
     );
     const outcome = await upsertExperienceRecord(PARAMS, { syncLogId: 42 });
 
-    expect(upsert()[1][29]).toEqual(['unescoUrl']);
+    expect(upsert()[1][28]).toEqual(['unescoUrl']);
     expect(outcome.changeSet.curatedConflicts.map(c => c.field)).toEqual(['metadata.unescoUrl']);
     expect(outcome.changeSet.changedFields).toEqual([]);
   });
@@ -686,19 +686,19 @@ describe('the keys a run computes about its own pass go past both guards', () =>
     // just written or freeze a value nothing reports.
     expect(params[15]).toEqual([...SYNC_OWNED_METADATA_KEYS]);
     // $16, which is what the refusing metadata arm reads it as; then the hold, the
-    // membership's work, the site's extent and the place the lock found, which
+    // membership's work and the place the lock found, which
     // are this statement's own, and the run's view of the place with its
     // picture's credit (#1246), and the items another id resolves to (#1248).
     // Then the claims' metadata keys, the kind's words (`typeVocabulary`, #1807),
     // the columns a held row takes (`passingColumns`, #1834), casts, unsaid (ADR-0145),
-    // whether the source reads extents, unsaid (ADR-0146), and the article the
+    // and the article the
     // run reports, its view's (#1975), and the label it sent, before a twin's
     // suffix (#1967), the run's view of the makers, none here (#2651), and
     // whether a new membership waits for a curator whatever the gate (#2648),
     // the code and figures of the door that alone admitted it, none here (#2650), and whether the
     // place arrives gone at a dated end, which it does not (#2682).
-    expect(params).toHaveLength(41);
-    expect(params.slice(31)).toEqual([[], null, false, null, PARAMS.name, null, false, null, null, false]);
+    expect(params).toHaveLength(39);
+    expect(params.slice(30)).toEqual([[], null, null, PARAMS.name, null, false, null, null, false]);
     expect(sql).not.toContain("'sitelinksCount'");
   });
 
@@ -763,13 +763,13 @@ describe('the membership the run writes beside the place', () => {
     // The two move together: a pending membership has no publication moment,
     // and an auto one's publication moment is now. Anchored on the gate, so
     // neither can be written without the other having been decided.
-    // A delisted site taken in from Wikidata waits whatever the gate ($38, #2648); an arrival gone at
-    // a dated end passes it ($41, #2682).
-    const waits = '($38::boolean OR ((SELECT requires_curation FROM gate) AND NOT $41::boolean))';
+    // A delisted site taken in from Wikidata waits whatever the gate ($36, #2648); an arrival gone at
+    // a dated end passes it ($39, #2682).
+    const waits = '($36::boolean OR ((SELECT requires_curation FROM gate) AND NOT $39::boolean))';
     expect(cte).toContain(`CASE WHEN ${waits} THEN 'pending' ELSE 'auto' END`);
     expect(cte).toContain(`CASE WHEN ${waits} THEN NULL ELSE NOW() END`);
     // The run logs the act only for a membership the statement inserted under a gate (`goneArrival.test.ts`).
-    expect(upsert()[0]).toContain('(xmax = 0 AND $41::boolean AND (SELECT requires_curation FROM gate) AND NOT $38::boolean) AS entered_gone');
+    expect(upsert()[0]).toContain('(xmax = 0 AND $39::boolean AND (SELECT requires_curation FROM gate) AND NOT $36::boolean) AS entered_gone');
     // And on the membership alone: the place no longer carries a state.
     const placeInsert = upsert()[0].slice(0, upsert()[0].indexOf('ON CONFLICT (id)'));
     expect(placeInsert).not.toContain('curation_state');
@@ -828,7 +828,7 @@ describe('a gated run holds a visible place\'s content, not an unread one\'s', (
       expect(arm, `${column} has no CASE arm`).toMatch(/^CASE/);
       expect(arm, `${column} is not held`).toContain(HOLD);
       // Unless its rewrite passes the gate, by the columns the run binds (#1834).
-      if (!['location', 'image_url', 'metadata'].includes(column)) expect(arm).toContain(`NOT ('${column}' = ANY($32::text[]))`);
+      if (!['location', 'image_url', 'metadata'].includes(column)) expect(arm).toContain(`NOT ('${column}' = ANY($31::text[]))`);
     }
     // The type within the kind is the membership's (ADR-0084), held and
     // claimed there, and the place carries none.
@@ -1220,97 +1220,75 @@ describe('the credit under a picture a curator owns', () => {
 });
 
 describe('the extent a run writes', () => {
-  /** The upsert statement with its whitespace collapsed, for a one-line assertion. */
-  function flatUpsertSql(): string {
-    return upsert()[0].replace(/\s+/g, ' ');
-  }
+  const WKT = 'POLYGON((26.23 39.95,26.24 39.95,26.24 39.96,26.23 39.96,26.23 39.95))';
+  /** What the site door said about the outline: the object it was read from, through which door and when. */
+  const OSM = { verdict: 'ruin', object: 'way/152327656', tag: 'historic=archaeological_site', extentFrom: 'way/152327656', readAt: '2026-10-30T09:00:00.000Z', door: 'qlever' };
 
-  it('builds a valid multipolygon in 4326, and the area from the same geometry', async () => {
-    await upsertExperienceRecord(PARAMS, { syncLogId: 42 });
+  const viewWrites = () => client.query.mock.calls.filter(c => /INSERT INTO record_geometries/.test(String(c[0])));
 
-    const sql = flatUpsertSql();
-    // ST_MakeValid can answer with a collection, which will not go into a
-    // MultiPolygon column; the extract is what keeps a repaired polygon
-    // insertable. Probed on the dev database on 2026-09-14: a polygon with a
-    // dangling spike came back ST_GeometryCollection from ST_MakeValid alone
-    // and ST_MultiPolygon through the extract.
-    expect(sql).toContain('ST_Multi(ST_CollectionExtract(ST_MakeValid(ST_GeomFromText($19, 4326)), 3))');
-    // The area follows the geometry, in the same statement and off the same
-    // expression: two writers of one fact is how a region's area and its
-    // outline came apart (#763).
-    expect(sql).toContain('ST_Area(');
-    expect(sql).toContain('/ 1000000');
-    // An empty result is no extent, not an extent of nothing.
-    expect(sql).toContain('ST_IsEmpty');
+  /** The place the lock finds stored as `stored`, and the incoming outline measured as a second tracing. */
+  const storedAs = (stored: Record<string, unknown>) => client.query.mockImplementation(async (sql: string) => {
+    if (/INSERT INTO experiences/.test(sql)) return { rows: [writtenRow()] };
+    if (/SELECT m\.experience_id AS id, m\.external_id AS "from" FROM source_records m/.test(sql)) {
+      return { rows: [{ id: stored.id, from: PARAMS.externalId }] };
+    }
+    if (/FOR NO KEY UPDATE/.test(sql)) return { rows: [{ id: stored.id }] };
+    if (/AS was_held/.test(sql)) return { rows: [stored] };
+    if (/md5\(ST_AsBinary\(geom\)\)/.test(sql)) return { rows: [{ hash: 'a-second-tracing', area_km2: '0.061' }] };
+    return { rows: [] };
   });
 
-  it('lets the extent through the gate, and keeps it on a claim, on a source that reads none, and on another source\'s (ADR-0146)', async () => {
-    await upsertExperienceRecord(PARAMS, { syncLogId: 42 });
-
-    // Read as assignments, as the rest of this file reads them: what the
-    // statement does to the column, however the expression is written, rather
-    // than a line of text that happens to appear somewhere in it.
-    //
-    // **No `(SELECT held FROM hold)` in either arm**, and that is the point. An
-    // outline is what somebody surveyed, not a claim about the place: held by
-    // the gate, a published site would keep the polygon of the first run that
-    // ever saw it for ever, while `metadata.osm` — which the run owns and
-    // re-derives every pass — went on naming the object the shape came from.
-    // What says the polygon moved is the change set (the `boundary` hash, the
-    // test below), filed as written because it was.
+  it("writes no outline in the place's own statement: the place's outline is a copy of a record's (ADR-0232 decision 2)", async () => {
+    await upsertExperienceRecord({ ...PARAMS, boundaryWkt: WKT, readsExtents: true }, { syncLogId: 42 });
     const assigned = assignmentsOf(upsert()[0]);
-    const keeps = "CASE WHEN (('boundary' = ANY(experiences.curated_fields)) OR NOT $34::boolean "
-      + 'OR (experiences.boundary IS NOT NULL AND experiences.boundary_source_id IS NOT NULL '
-      + 'AND experiences.boundary_source_id <> $1::integer AND EXISTS (SELECT 1 FROM source_records owner_m '
-      + 'WHERE owner_m.experience_id = experiences.id AND owner_m.source_id = experiences.boundary_source_id))) ';
-    const arm = (column: string) => assigned.get(column)?.replace(/\s+/g, ' ');
-    expect(arm('boundary')).toBe(`${keeps}THEN experiences.boundary ELSE EXCLUDED.boundary END,`);
-    // The area is covered by the same arm, not by one of its own: they are one
-    // fact measured twice, and a row keeping a curator's shape beside a run's
-    // area of it would be the #763 split all over again.
-    expect(arm('area_km2')).toBe(`${keeps}THEN experiences.area_km2 ELSE EXCLUDED.area_km2 END,`);
-    // And the owner goes with the outline: kept where it is kept, let go where
-    // the drawer clears it, the run's source where it draws.
-    expect(arm('boundary_source_id')).toBe(`${keeps}THEN experiences.boundary_source_id WHEN EXCLUDED.boundary IS NULL THEN NULL ELSE $1::integer END,`);
+    expect(assigned.has('boundary')).toBe(false);
+    expect(assigned.has('area_km2')).toBe(false);
+    expect(upsert()[0]).not.toMatch(/ST_GeomFromText/);
   });
 
-  it('binds NULL where the run sends no extent, which an omitted field is', async () => {
-    // Unlike `location`, which every caller must pass. Whether the NULL clears
-    // the outline is the owner arm's (ADR-0146): only for a source that reads
-    // extents, and only an outline it drew.
-    await upsertExperienceRecord(PARAMS, { syncLogId: 42 });
-    expect(upsert()[1][18]).toBeNull();
-    expect(flatUpsertSql()).toContain('ST_GeomFromText($19, 4326)');
+  it('writes the outline it read on its own record, with the object, the tag, the door and the time it was read', async () => {
+    await upsertExperienceRecord(
+      { ...PARAMS, boundaryWkt: WKT, readsExtents: true, metadata: { ...PARAMS.metadata, osm: OSM } }, { syncLogId: 42 },
+    );
+    const [write] = viewWrites();
+    // The run's record, the outline as sent (PostGIS decides the geometry, #674), its object and tag,
+    // then the writer's own: the role, the door and the instant.
+    expect(write[1]).toEqual([
+      writtenRow().membership_id, WKT, ['way/152327656'], 'historic=archaeological_site', 'outline', 'qlever', '2026-10-30T09:00:00.000Z',
+    ]);
+    expect(String(write[0]).replace(/\s+/g, ' '))
+      .toContain('ST_Multi(ST_CollectionExtract(ST_MakeValid(v.geom), 3))');
   });
 
-  it('sends the WKT the collector read, untouched, for a site that has one', async () => {
-    const wkt = 'POLYGON((26.23 39.95,26.24 39.95,26.24 39.96,26.23 39.96,26.23 39.95))';
+  it('removes its own outline where it read none, and names no object it cannot quote', async () => {
+    await upsertExperienceRecord(
+      { ...PARAMS, readsExtents: true, metadata: { ...PARAMS.metadata, osm: { ...OSM, extentFrom: 'W152327656', object: null } } },
+      { syncLogId: 42 },
+    );
+    const [write] = viewWrites();
+    expect(write[1].slice(1, 4)).toEqual([null, [], null]);
+  });
 
-    await upsertExperienceRecord({ ...PARAMS, boundaryWkt: wkt }, { syncLogId: 42 });
+  it('writes and measures no outline for a source that reads none, whatever it sends', async () => {
+    await upsertExperienceRecord({ ...PARAMS, boundaryWkt: WKT }, { syncLogId: 42 });
+    expect(viewWrites()).toEqual([]);
+    expect(sentSql().some(sql => /md5\(ST_AsBinary\(geom\)\)/.test(sql))).toBe(false);
+  });
 
-    // Text, not a parsed shape: PostGIS is where geometry is decided, and a
-    // second parser in TypeScript would be a second opinion about it (#674).
-    expect(upsert()[1][18]).toBe(wkt);
+  it("reports no outline change while the place shows its own under a curator's claim (ADR-0146 decision 4)", async () => {
+    const stored = storedRow({ boundary_hash: 'a-first-tracing', boundary_area_km2: '0.0568', own_outline_claimed: true });
+    storedAs(stored);
+    const result = await upsertExperienceRecord({ ...PARAMS, boundaryWkt: WKT, readsExtents: true }, { syncLogId: 42 });
+    expect(result.changeSet.changedFields.map(field => field.field)).not.toContain('boundary');
+    expect(sentSql().some(sql => /md5\(ST_AsBinary\(geom\)\)/.test(sql))).toBe(false);
   });
 
   it('measures the outline it was sent with the writer\'s own expression, and files a re-traced one as written even on a held row', async () => {
-    const wkt = 'POLYGON((26.23 39.95,26.24 39.95,26.24 39.96,26.23 39.96,26.23 39.95))';
     // The outline its own source drew, which a run of that source re-traces.
-    const stored = storedRow({ boundary_hash: 'a-first-tracing', area_km2: '0.0568', boundary_source_id: PARAMS.sourceId, was_held: true });
-    client.query.mockImplementation(async (sql: string) => {
-      if (/INSERT INTO experiences/.test(sql)) return { rows: [writtenRow()] };
-      if (/SELECT m\.experience_id AS id, m\.external_id AS "from" FROM source_records m/.test(sql)) {
-        return { rows: [{ id: stored.id, from: PARAMS.externalId }] };
-      }
-      if (/FOR NO KEY UPDATE/.test(sql)) return { rows: [{ id: stored.id }] };
-      if (/AS was_held/.test(sql)) return { rows: [stored] };
-      if (/md5\(ST_AsBinary\(geom\)\)/.test(sql)) {
-        return { rows: [{ hash: 'a-second-tracing', area_km2: '0.061' }] };
-      }
-      return { rows: [] };
-    });
+    const stored = storedRow({ boundary_hash: 'a-first-tracing', boundary_area_km2: '0.0568', was_held: true });
+    storedAs(stored);
 
-    const result = await upsertExperienceRecord({ ...PARAMS, boundaryWkt: wkt, readsExtents: true }, { syncLogId: 42 });
+    const result = await upsertExperienceRecord({ ...PARAMS, boundaryWkt: WKT, readsExtents: true }, { syncLogId: 42 });
 
     // Like with like: the incoming WKT goes through the statement's own
     // repair-and-extract expression before it is hashed, so a polygon PostGIS
@@ -1318,18 +1296,13 @@ describe('the extent a run writes', () => {
     const measured = client.query.mock.calls.find(c => /md5\(ST_AsBinary\(geom\)\)/.test(String(c[0])));
     expect(String(measured?.[0]).replace(/\s+/g, ' '))
       .toContain('ST_Multi(ST_CollectionExtract(ST_MakeValid(ST_GeomFromText($1, 4326)), 3))');
-    expect(measured?.[1]).toEqual([wkt]);
+    expect(measured?.[1]).toEqual([WKT]);
     // Written past the gate, so reported as written — not as held, which
     // would offer a curator a value the row already shows.
     expect(result.changeSet.changedFields).toEqual([expect.objectContaining({
       field: 'boundary', old: { areaKm2: 0.0568 }, new: { areaKm2: 0.061 }, held: false,
     })]);
     expect(result.changeSet.heldFields).toEqual([]);
-  });
-
-  it('measures nothing where the run sends no extent', async () => {
-    await upsertExperienceRecord(PARAMS, { syncLogId: 42 });
-    expect(sentSql().some(sql => /md5\(ST_AsBinary\(geom\)\)/.test(sql))).toBe(false);
   });
 });
 
@@ -1346,13 +1319,13 @@ describe("the credit recorded with a source's picture", () => {
     given(storedRow());
     await upsertExperienceRecord(withCredit, { syncLogId: 42 });
 
-    expect(upsert()[1][25]).toBe(JSON.stringify(CREDIT));
+    expect(upsert()[1][24]).toBe(JSON.stringify(CREDIT));
   });
 
   it("records none where a curator claims the place's picture", async () => {
     given(storedRow({ curated_fields: ['image_url'] }));
     await upsertExperienceRecord(withCredit, { syncLogId: 42 });
 
-    expect(upsert()[1][25]).toBeNull();
+    expect(upsert()[1][24]).toBeNull();
   });
 });

@@ -469,15 +469,26 @@ export async function releaseUnescoText(client: PoolClient, place: LockedExperie
 }
 
 /**
+ * The membership `m` holds the outline the place `e`'s `metadata.osm` speaks
+ * for: its view was read from the object the note says the extent came from
+ * (`extentFrom`, else the `object` itself, as `writeOwnOutline` reads it).
+ * Another source's outline of the place, as the World Heritage list's from the
+ * layer, is not it, though it was read from the note's verdict object.
+ */
+const DRAWS_AN_OUTLINE = `EXISTS (SELECT 1 FROM record_geometries drawn
+                                   WHERE drawn.record_id = m.id AND drawn.role = 'outline'
+                                     AND coalesce(e.metadata->'osm'->>'extentFrom', e.metadata->'osm'->>'object') = ANY (drawn.object_refs))`;
+
+/**
  * The place a curator's separation makes of one kind's membership (ADR-0144):
  * the original's content, under the membership's own view of the name, the
  * subtitle, the picture and its credit, and the point (`reported_*`), and the
  * membership's source and id. The source's next run writes the rest through
- * the usual rules, finding its membership on this place. The outline goes
- * with the membership whose source drew it (ADR-0146 decision 5): the new place
- * takes it and the original lets it go, with what OpenStreetMap said about it
- * (`metadata.osm`), since the drawer's run reaches only the place its
- * membership is on. UNESCO's text goes the same way (ADR-0149): the
+ * the usual rules, finding its membership on this place. The membership's
+ * outline and line are on its record and go with it (`record_geometries`,
+ * ADR-0146 decision 5, ADR-0232 decision 2), and what OpenStreetMap said about
+ * an outline (`metadata.osm`) goes with the record that holds one, since its
+ * run reaches only the place its membership is on. UNESCO's text goes the same way (ADR-0149): the
  * description, its mark and the curator's word on it go with the UNESCO
  * membership, and the original keeps only a description a curator claimed as
  * their own. The point is the membership's view of it, else where the
@@ -495,8 +506,7 @@ export async function insertSeparatedExperience(
     WITH next AS (SELECT nextval(pg_get_serial_sequence('experiences', 'id')) AS id)
     INSERT INTO experiences (
       id, source_id, external_id, name, name_local, subtitle, description, tags, location,
-      country_codes, country_names, image_url, metadata, status, boundary, area_km2, boundary_source_id,
-      curated_fields
+      country_codes, country_names, image_url, metadata, status, curated_fields
     )
     SELECT next.id, m.source_id,
            -- Which source first brought a place, and under what id, is all
@@ -518,16 +528,13 @@ export async function insertSeparatedExperience(
            -- article is read on its own column: a view can hold one without
            -- having recorded a name.
            (COALESCE(e.metadata, '{}'::jsonb) - 'imageCredit' - 'wikipediaUrl'
-              - CASE WHEN e.boundary_source_id IS NOT DISTINCT FROM m.source_id THEN '' ELSE 'osm' END
+              - CASE WHEN ${DRAWS_AN_OUTLINE} THEN '' ELSE 'osm' END
               - CASE WHEN m.source_id = $3 THEN '{}'::text[] ELSE ARRAY['unesco', 'descriptionAdaptedFrom'] END)
              || jsonb_strip_nulls(jsonb_build_object(
                   'imageCredit', CASE WHEN m.reported_name IS NULL THEN e.metadata -> 'imageCredit' ELSE m.reported_image_credit END,
                   'wikipediaUrl', CASE WHEN m.reported_name IS NULL AND m.reported_wikipedia_url IS NULL
                                        THEN e.metadata -> 'wikipediaUrl' ELSE to_jsonb(m.reported_wikipedia_url) END)),
            e.status,
-           CASE WHEN e.boundary_source_id = m.source_id THEN e.boundary END,
-           CASE WHEN e.boundary_source_id = m.source_id THEN e.area_km2 END,
-           CASE WHEN e.boundary_source_id = m.source_id THEN m.source_id END,
            -- A curator's edit of UNESCO's text stays theirs on the place it
            -- goes to; a description a curator wrote as their own stays behind.
            CASE WHEN m.source_id = $3 AND ${claimedSql('e', 'description')}
@@ -544,10 +551,9 @@ export async function insertSeparatedExperience(
   if (inserted.rows.length === 0) return null;
   if (inserted.rows[0].source_id === DESCRIPTION_SOURCE_ID) await releaseUnescoText(client, original);
   await client.query(
-    `UPDATE experiences e SET boundary = NULL, area_km2 = NULL, boundary_source_id = NULL,
-            metadata = COALESCE(e.metadata, '{}'::jsonb) - 'osm'
+    `UPDATE experiences e SET metadata = COALESCE(e.metadata, '{}'::jsonb) - 'osm'
        FROM ${MEMBERSHIPS} m
-      WHERE e.id = $1 AND m.id = $2 AND e.boundary_source_id = m.source_id`,
+      WHERE e.id = $1 AND m.id = $2 AND ${DRAWS_AN_OUTLINE}`,
     [original.id, membershipId],
   );
   return { id: inserted.rows[0].id as number } as LockedExperience;

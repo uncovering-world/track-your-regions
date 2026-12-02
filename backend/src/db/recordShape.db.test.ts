@@ -34,15 +34,37 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id BETWEEN 924000 AND 924999');
 }
 
-/** One row of `shape`, pinned by a curator, holding the geometry named: each an SQL expression or NULL. */
-function store(id: number, name: string, shape: string | null, held: { location?: string; boundary?: string; path?: string } = {}) {
-  return pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, shape, shape_pinned_by, shape_pinned_at, location, boundary, path)
+/**
+ * One row of `shape`, pinned by a curator, holding the geometry named: each an
+ * SQL expression or NULL. An outline or a line is a view on the place's record
+ * (ADR-0232 decision 2), so a row holding one is stored as a run makes it: at
+ * a point on the drawing, then the view, then without the coordinate unless
+ * one is named.
+ */
+async function store(id: number, name: string, shape: string | null, held: { location?: string; boundary?: string; path?: string } = {}) {
+  const drawn = held.boundary ?? held.path;
+  await pool.query(
+    `INSERT INTO experiences (id, source_id, external_id, name, shape, shape_pinned_by, shape_pinned_at, location)
      SELECT $1::int, s.id, 'Q' || $1::text || '001', $2, $3, $4, NOW(),
-            ${held.location ?? 'NULL'}, ${held.boundary ?? 'NULL'}, ${held.path ?? 'NULL'}
+            ${held.location ?? (drawn ? `ST_PointOnSurface(${drawn})` : 'NULL')}
        FROM experience_sources s WHERE s.name = 'Art Museums'`,
     [id, name, shape, curatorId],
   );
+  if (!drawn) return;
+  await pool.query(
+    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
+     SELECT $1::int, s.kind_id, s.id, 'Q' || $1::text || '001', 'auto', NOW() FROM experience_sources s WHERE s.name = 'Art Museums'`,
+    [id],
+  );
+  for (const [role, geom] of [['outline', held.boundary], ['line', held.path]] as const) {
+    if (!geom) continue;
+    await pool.query(
+      `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, door, read_at)
+       SELECT r.id, r.experience_id, $2, ${geom}, '{way/1}', 'local', NOW() FROM source_records r WHERE r.experience_id = $1`,
+      [id, role],
+    );
+  }
+  if (!held.location) await pool.query('UPDATE experiences SET location = NULL WHERE id = $1 AND location IS NOT NULL', [id]);
 }
 
 beforeAll(async () => {

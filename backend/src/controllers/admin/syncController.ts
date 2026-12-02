@@ -44,7 +44,7 @@ import { CHANGESET_LOST_MARKER, stoppedByRestartSql } from '../../services/sync/
 import { lastLiveRunSql, readLatestSyncLog } from '../../services/sync/syncUtils.js';
 import { findUnescoComponentItems } from '../../services/sync/componentItemJob.js';
 import { acceptExactCandidates } from '../experience/exactCandidates.js';
-import { pool, rollbackQuietly } from '../../db/index.js';
+import { pool } from '../../db/index.js';
 import { kindRecordSql } from '../../db/membership.js';
 import { waitingCountsBySource } from '../experience/waitingCounts.js';
 import {
@@ -880,30 +880,15 @@ export async function reorderSources(
   { body: { sourceIds } }: { body: z.output<typeof reorderSourcesBodySchema> },
 ): Promise<SourcesReordered> {
 
-  // One client, not pool.query('BEGIN') — see the note in curationEditController:
-  // pg.Pool hands out an arbitrary idle client per call, so a transaction has
-  // to be pinned or its statements land on different connections. The order is
-  // written one row at a time, so a half-applied run leaves two sources sharing
-  // a display_priority and one with none.
-  const client = await pool.connect();
-  let unusable: Error | undefined;
-  try {
-    await client.query('BEGIN');
-    for (let i = 0; i < sourceIds.length; i++) {
-      await client.query(
-        'UPDATE experience_sources SET display_priority = $1 WHERE id = $2',
-        [i + 1, sourceIds[i]]
-      );
-    }
-    await client.query('COMMIT');
-  } catch (err) {
-    // A client whose ROLLBACK also failed must be destroyed, not pooled: it
-    // would otherwise carry an open transaction into the next request.
-    unusable = await rollbackQuietly(client);
-    throw err;
-  } finally {
-    client.release(unusable);
-  }
+  // One statement, so no moment holds two sources at one priority, and the
+  // trigger that re-copies the outline or line a reorder moves
+  // (ground_follows_source_order, ADR-0232) runs once on the whole order.
+  await pool.query(
+    `UPDATE experience_sources s SET display_priority = o.position
+       FROM unnest($1::int[]) WITH ORDINALITY AS o(id, position)
+      WHERE s.id = o.id`,
+    [sourceIds],
+  );
 
   return { success: true, order: sourceIds };
 }

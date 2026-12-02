@@ -103,14 +103,14 @@ describe('the upsert of a gone arrival (#2682)', () => {
   it('tells the statement the end is dated, and logs the run\'s act where it let the arrival in', async () => {
     arriving(true);
     await upsertExperienceRecord(PARAMS, { syncLogId: 1049, lifetimes: new Map([[PARAMS.externalId, GONE]]) });
-    expect(upsert()?.[1]?.[40]).toBe(true);
+    expect(upsert()?.[1]?.[38]).toBe(true);
     expect(logged()).toHaveLength(1);
   });
 
   it('tells the statement nothing for an end with no date, and logs nothing', async () => {
     arriving(false);
     await upsertExperienceRecord(PARAMS, { syncLogId: 1049, lifetimes: new Map([[PARAMS.externalId, { place: { stood: COLOSSUS } }]]) });
-    expect(upsert()?.[1]?.[40]).toBe(false);
+    expect(upsert()?.[1]?.[38]).toBe(false);
     expect(logged()).toEqual([]);
   });
 });

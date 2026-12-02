@@ -45,23 +45,21 @@
  * diff and the hold never see it as a proposal: neither source overwrites the
  * other.
  *
- * **And the extent rides with the point.** `boundary` and `area_km2` are
- * written from one expression in one statement — the shape repaired, the
- * polygonal parts extracted, an empty result stored as no extent at all — so
- * the area is never a second writer's opinion of the outline beside it (#763).
- * The column has existed since the schema's first day; the Archaeology site
- * door is the first run to fill it (ADR-0059 decision 2). The outline is the
- * source's that drew it (`boundary_source_id`, ADR-0146, #1968): a run whose
- * source reads no extents leaves it, and one that reads them replaces or clears
- * only an outline it drew or one no source holds. Unlike `location` it
- * is **not** held by the gate: an outline is what somebody surveyed rather than
- * a claim about the place, and a published row whose extent was frozen would
- * keep the first run's polygon for ever while the run's own note of where it
- * came from moved on. A curator's claim on the column still refuses the run.
- * Not held, and not silent either: the diff compares the outline by a hash of
- * the stored geometry (`BoundarySnapshot`, measured for the incoming WKT with
- * `EXTENT_OF`), so a re-traced polygon is a `boundary` change record on a
- * published row — filed as written, because it was — and a dry run shows it.
+ * **And the outline is the source's own.** A run that reads extents (the
+ * Archaeology site door, ADR-0059 decision 2) writes the outline it read on
+ * its own record, after the statement and on the same connection
+ * (`record_geometries`, ADR-0232 decision 2, through `recordGeometryWriter.ts`);
+ * which source's outline the place shows, and its copy in `boundary` and
+ * `area_km2`, follow by trigger. A run that reads none never touches one.
+ * Unlike `location` the outline is **not** held by the gate: it is what
+ * somebody surveyed rather than a claim about the place, and a published
+ * place whose outline was frozen would keep the first run's polygon for ever.
+ * A curator's claim on the place's outline keeps the view it shows. Not held,
+ * and not silent either: the diff compares the source's own outline by a hash
+ * of the geometry (`BoundarySnapshot`, the incoming WKT measured by the
+ * writer's own expression), so a re-traced polygon is a `boundary` change
+ * record on a published row, filed as written because it was, and a dry run
+ * shows it.
  *
  * **Three follow-ups, on the same connection, before the commit**: a trusted
  * source's change retires the curator's pass on the membership, a gated
@@ -110,6 +108,8 @@ import { fieldsKeptAsStored, keptAsStored, reportedArticle } from './sourceView.
 import { catalogueName, type NamedRecord } from './nameTwins.js';
 import { withChosenCoordinate } from './itemCoordinate.js';
 import { claimedSql } from '../../db/claims.js';
+import { viewGeometrySql, writeRecordViews } from '../../db/recordGeometryWriter.js';
+import { isOsmObject } from '@tyr/shared/identifiers';
 import { withReadings } from './fieldEvidence.js';
 
 export interface ExperienceUpsertParams {
@@ -211,17 +211,17 @@ export interface ExperienceUpsertParams {
    * decided (ADR-0064's line, and #674's).
    *
    * **Omitted is null for a source that reads extents** (`readsExtents`): its
-   * collector sending none says this place has none, and the outline it drew is
-   * cleared. A source that reads no extents never touches the outline, which
-   * another source drew (#1968, ADR-0146).
+   * collector sending none says this place has none, and its own outline is
+   * removed. A source that reads no extents never touches one (#1968, ADR-0146).
+   * Where it came from is the run's note in `metadata.osm`: the object it was
+   * read from (`extentFrom`), through which door and when.
    */
   boundaryWkt?: string | null;
   /**
    * Whether this run's source reads extents at all (#1968, ADR-0146): the
    * Archaeology run, which draws OpenStreetMap's outline of a site. A run that
-   * does not leaves the place's outline as it is, in the write and in the
-   * diff; one that does replaces or clears only an outline its source drew,
-   * or one no source holds. Absent is false.
+   * does not leaves every outline as it is, in the write and in the diff; one
+   * that does replaces or removes its own record's. Absent is false.
    */
   readsExtents?: boolean;
   /**
@@ -289,14 +289,14 @@ const REFUSED_WRITER = `(${GATE} AND ${OWN_REFUSED})`;
 const HELD = '(SELECT held FROM hold)';
 
 /**
- * A new membership waits for a curator: one a curator must see first (`$38`,
+ * A new membership waits for a curator: one a curator must see first (`$36`,
  * `arrivesHeld`) whatever the source, and any other under a gated source,
  * but for an arrival whose place no longer stands and whose end its source
- * dates (`$41`, `entersGone`, ADR-0228).
+ * dates (`$39`, `entersGone`, ADR-0228).
  */
-const ARRIVES_HELD = '($38::boolean OR ((SELECT requires_curation FROM gate) AND NOT $41::boolean))';
+const ARRIVES_HELD = '($36::boolean OR ((SELECT requires_curation FROM gate) AND NOT $39::boolean))';
 /** A membership the statement inserted that the gate would have held, let in because its source dates its end. */
-const ENTERED_GONE = '(xmax = 0 AND $41::boolean AND (SELECT requires_curation FROM gate) AND NOT $38::boolean)';
+const ENTERED_GONE = '(xmax = 0 AND $39::boolean AND (SELECT requires_curation FROM gate) AND NOT $36::boolean)';
 
 /**
  * The part of the incoming metadata this run owns outright, as an object to
@@ -319,19 +319,19 @@ const SYNC_OWNED_SLICE = `COALESCE((
  * The keys of the incoming metadata a held row takes all the same (#1353): a
  * credit re-read for the same picture or arriving for it where the place holds
  * none (ADR-0151), a number re-measured by a little
- * (`passingMetadataKeys`, `changeSet.ts`). `$29`, worked out in TS from the
+ * (`passingMetadataKeys`, `changeSet.ts`). `$28`, worked out in TS from the
  * stored row read under the lock and filed by the diff with the same rule.
  */
 /**
  * Whether a held row takes the incoming value of a column all the same
- * (#1834): `$32`, the columns `passingColumns` (`changeSet.ts`) answers for the
+ * (#1834): `$31`, the columns `passingColumns` (`changeSet.ts`) answers for the
  * stored row read under the lock, by the rule the diff files them with.
  */
-const PASSES = (column: string): string => `('${column}' = ANY($32::text[]))`;
+const PASSES = (column: string): string => `('${column}' = ANY($31::text[]))`;
 
 const PASSING_SLICE = `COALESCE((
                  SELECT jsonb_object_agg(passed.k, EXCLUDED.metadata -> passed.k)
-                 FROM unnest($29::text[]) AS passed(k)
+                 FROM unnest($28::text[]) AS passed(k)
                  WHERE EXCLUDED.metadata ? passed.k
                ), '{}'::jsonb)`;
 
@@ -391,75 +391,56 @@ function identifyingItems(params: ExperienceUpsertParams): string[] {
 }
 
 /**
- * The extent, repaired and made insertable in one expression, so the geometry
- * and its area can never be read off two different expressions (#763) — and
- * so the diff measures the incoming outline exactly as the statement stores it.
- *
- * ST_MakeValid alone is not enough: a polygon with a dangling spike comes back
- * as a GeometryCollection, which will not go into a MultiPolygon column at
- * all. ST_CollectionExtract(..., 3) takes the polygonal parts and leaves a
- * multipolygon; probed on the dev database, 2026-09-14.
- */
-const EXTENT_OF = (wktParam: string): string =>
-  `ST_Multi(ST_CollectionExtract(ST_MakeValid(ST_GeomFromText(${wktParam}, 4326)), 3))`;
-
-/**
  * What a snapshot SELECT reads: the columns, and the outline as the diff
- * compares it — a hash of the stored geometry beside its area.
+ * compares it, the run's own record's (`$1` is the run's source) as a hash of
+ * the geometry beside its area, whether the place shows it under a curator's
+ * claim, and whether the place shows any outline. `alias` qualifies the
+ * place, since a subquery's own `id` would shadow a bare one.
  */
 function snapshotSelect(alias = ''): string {
   const columns = SNAPSHOT_COLUMNS.map(column => alias + column).join(', ');
+  const place = alias || 'experiences.';
+  const own = (expression: string) => `(SELECT ${expression} FROM record_geometries own_g
+      JOIN ${MEMBERSHIPS} own_r ON own_r.id = own_g.record_id
+     WHERE own_g.experience_id = ${place}id AND own_g.role = 'outline'
+       AND own_r.source_id = $1::integer AND own_r.kind_id IS NOT NULL)`;
   return `${columns},
-            md5(ST_AsBinary(${alias}boundary)) AS boundary_hash, ${alias}area_km2, ${alias}boundary_source_id,
-            ${ownerListedSql(alias || 'experiences.')} AS boundary_owner_listed`;
+            ${own('md5(ST_AsBinary(own_g.geom))')} AS boundary_hash,
+            ${own('ST_Area(own_g.geom::geography) / 1000000')} AS boundary_area_km2,
+            COALESCE(${own(`own_g.id = ${place}boundary_view_id AND ${claimedSql(place.slice(0, -1), 'boundary')}`)}, false)
+              AS own_outline_claimed,
+            ${place}boundary_view_id IS NOT NULL AS shows_outline`;
 }
 
 /**
- * Whether the source that drew the place's outline still holds a membership on
- * it (ADR-0146 decision 5): an owner whose membership left — a curator's
- * separation, a merge — holds no outline, since its run no longer reaches the
- * place. `alias` is qualified, since the membership's own `id` would shadow a
- * bare one.
- */
-function ownerListedSql(alias: string): string {
-  return `EXISTS (SELECT 1 FROM ${MEMBERSHIPS} owner_m
-                   WHERE owner_m.experience_id = ${alias}id AND owner_m.source_id = ${alias}boundary_source_id)`;
-}
-
-/**
- * The arm of the upsert that keeps the stored outline (ADR-0146, #1968): a
- * curator's claim, a source that reads no extents ($34), or an outline another
- * source drew. `$1` is the run's source.
- */
-const KEEPS_OUTLINE = `(${claimedSql('experiences', 'boundary')} OR NOT $34::boolean
-  OR (experiences.boundary IS NOT NULL AND experiences.boundary_source_id IS NOT NULL
-      AND experiences.boundary_source_id <> $1::integer
-      AND ${ownerListedSql('experiences.')}))`;
-
-/**
- * Whether this run leaves the stored outline as it is (ADR-0146, #1968): its
- * source reads no extents, or another source drew the outline it holds. The
- * write's arms (`KEEPS_OUTLINE`) and the diff ask the same question, so a run
- * never reports an outline change it did not make.
+ * Whether this run leaves its own outline as it is (ADR-0146): its source
+ * reads no extents, or the place shows that outline under a curator's claim,
+ * which the writer keeps. The writer and the diff ask the same question, so a
+ * run never reports an outline change it did not make.
  */
 function keepsOutline(params: ExperienceUpsertParams, row: Record<string, unknown> | null): boolean {
-  if (!params.readsExtents) return true;
-  if (row === null || typeof row.boundary_hash !== 'string' || row.boundary_source_id == null) return false;
-  return Number(row.boundary_source_id) !== params.sourceId && row.boundary_owner_listed === true;
+  return !params.readsExtents || row?.own_outline_claimed === true;
+}
+
+/**
+ * The claims the change set reads, with `boundary` the run's own only where the
+ * place shows the run's outline under it (ADR-0232 decision 2): a claim on
+ * another source's outline keeps that view, while the run still writes its own
+ * view, which is then no curated conflict.
+ */
+function claimsOnOwnOutline(claims: string[], row: Record<string, unknown>): string[] {
+  return row.own_outline_claimed === true ? claims : claims.filter(claim => claim !== 'boundary');
 }
 
 /**
  * What OpenStreetMap said about an outline (`metadata.osm`) rides with it
- * (ADR-0146): a run that keeps another source's outline keeps that note as the
- * place holds it, whatever the drawer's membership state, so the OSM layer goes
- * on keeping the object the shape came from (`pinnedObjects`). A run that
- * writes the outline writes its own note.
+ * (ADR-0146): a run whose source reads no extents keeps that note as the place
+ * holds it while the place shows an outline, so the OSM layer goes on keeping
+ * the object the shape came from (`pinnedObjects`): Archaeology's museum door
+ * keeps the note its site door wrote. A run that reads extents writes its own.
  */
 function withKeptOutlineSource(written: ExperienceUpsertParams, row: Record<string, unknown>): ExperienceUpsertParams {
-  const owner = row.boundary_source_id;
-  // Not the drawer's own source as such: Archaeology's museum door reads no
-  // extents and keeps the outline its site door drew, note and all.
-  if (owner == null || !keepsOutline(written, row)) return written;
+  if (written.readsExtents || row.shows_outline !== true) return written;
   const storedMetadata = (row.metadata as Record<string, unknown> | null) ?? {};
   const metadata = { ...written.metadata };
   if (Object.hasOwn(storedMetadata, 'osm')) metadata.osm = storedMetadata.osm;
@@ -468,19 +449,22 @@ function withKeptOutlineSource(written: ExperienceUpsertParams, row: Record<stri
 }
 
 /**
- * The outline the run compares and writes: the stored one where it keeps it,
- * else the incoming one, measured as the statement would store it.
+ * The outline the run compares: its own record's where it keeps it, else the
+ * incoming one, measured as the writer would store it.
  */
 async function incomingOutline(
   query: Pick<PoolClient, 'query'>, params: ExperienceUpsertParams, row: Record<string, unknown> | null,
 ): Promise<BoundarySnapshot | null> {
-  if (row !== null && keepsOutline(params, row)) return snapshotFromRow(row).boundary ?? null;
+  if (keepsOutline(params, row)) return row === null ? null : snapshotFromRow(row).boundary ?? null;
   return measureExtent(query, params.boundaryWkt);
 }
 
+/** The incoming outline as a geometry, shaped as the writer stores it. */
+const EXTENT_OF = (wktParam: string): string => viewGeometrySql('outline', `ST_GeomFromText(${wktParam}, 4326)`);
+
 /**
- * The incoming outline as the statement would store it, hashed and measured
- * by the same expression, so the diff compares like with like. No WKT, no
+ * The incoming outline as the writer would store it, hashed and measured by
+ * the same expression, so the diff compares like with like. No WKT, no
  * query: most writers send none.
  */
 async function measureExtent(
@@ -498,10 +482,37 @@ async function measureExtent(
   return row ? { hash: row.hash, areaKm2: row.area_km2 == null ? null : Number(row.area_km2) } : null;
 }
 
+/**
+ * The run's outline, written on its own record (ADR-0232 decision 2): the
+ * outline it read, or none where it read none; a source that reads no extents
+ * writes nothing. Its provenance is the run's
+ * note: the object it was read from, else the object the verdict was read
+ * from, the tag where the outline is that object's, and the outline's own
+ * door and time where it came through another door than the verdict.
+ */
+async function writeOwnOutline(client: PoolClient, membershipId: number, params: ExperienceUpsertParams): Promise<void> {
+  if (!params.readsExtents) return;
+  const osm = (params.metadata?.osm ?? {}) as Record<string, unknown>;
+  const said = (key: string) => (typeof osm[key] === 'string' ? osm[key] as string : null);
+  const from = said('extentFrom') ?? said('object');
+  const refs = from !== null && isOsmObject(from) ? [from] : [];
+  const door = said('extentDoor') ?? said('door') ?? 'local';
+  await writeRecordViews(client, {
+    role: 'outline',
+    viewsSql: `SELECT $1::integer AS record_id, ST_GeomFromText($2, 4326) AS geom,
+                      $3::text[] AS object_refs, $4::text AS tag_read
+                WHERE $2::text IS NOT NULL AND cardinality($3::text[]) > 0`,
+    ownedSql: 'SELECT $1::integer',
+    params: [membershipId, params.boundaryWkt ?? null, refs, from === said('object') ? said('tag') : null],
+    door: door === 'qlever' || door === 'overpass' ? door : 'local',
+    readAt: said('extentReadAt') ?? said('readAt') ?? new Date(),
+  });
+}
+
 function snapshotFromRow(row: Record<string, unknown>): ExperienceSnapshot {
   return {
     boundary: typeof row.boundary_hash === 'string'
-      ? { hash: row.boundary_hash, areaKm2: row.area_km2 == null ? null : Number(row.area_km2) }
+      ? { hash: row.boundary_hash, areaKm2: row.boundary_area_km2 == null ? null : Number(row.boundary_area_km2) }
       : null,
     name: (row.name as string) ?? '',
     nameLocal: (row.name_local as Record<string, string> | null) ?? null,
@@ -651,7 +662,7 @@ async function previewUpsert(sent: ExperienceUpsertParams, lifetime: LifetimeVie
   }
 
   const row = result.rows[0];
-  const curatedFields = withTypeClaim(row.curated_fields, row.type_claimed);
+  const curatedFields = claimsOnOwnOutline(withTypeClaim(row.curated_fields, row.type_claimed), row);
   // What another source of the place contradicts is no proposal of this run's,
   // asked of the same views the run would ask (`sourceView.ts`).
   const written = withKeptOutlineSource(keptForFamilies(
@@ -949,33 +960,21 @@ async function writeUnderLock(
       SELECT requires_curation FROM experience_sources WHERE id = $1
     ), hold AS (
       SELECT $17::boolean AS held
-    ), made AS (
-      -- The extent, repaired and made insertable by the one expression the
-      -- diff measures the incoming outline with too (EXTENT_OF, #763).
-      SELECT ${EXTENT_OF('$19')} AS geom
-    ), extent AS (
-      -- An empty result is no extent rather than an extent of nothing: a run
-      -- that sent a line where a polygon was expected must leave the column
-      -- null, not store a shape with no area for a card to print as "0 ha".
-      SELECT CASE WHEN geom IS NULL OR ST_IsEmpty(geom) THEN NULL ELSE geom END AS geom FROM made
     ), ins AS (
-      -- The place the lock found, by id ($20), or a new one. A COALESCE
+      -- The place the lock found, by id ($19), or a new one. A COALESCE
       -- rather than two statements so the guard arms below exist once:
       -- with an id bound the insert meets its own row and every arm decides,
       -- and nextval is evaluated only when there is none.
       INSERT INTO experiences (
         id, source_id, external_id, name, name_local, subtitle, description,
         tags, location, country_codes, country_names, image_url, metadata,
-        boundary, area_km2, boundary_source_id, cast_points, created_at, updated_at
+        cast_points, created_at, updated_at
       ) VALUES (
-        COALESCE($20::integer, nextval(pg_get_serial_sequence('experiences', 'id'))),
+        COALESCE($19::integer, nextval(pg_get_serial_sequence('experiences', 'id'))),
         $1, $2, $3, $4, $5, $6, $8,
         ST_SetSRID(ST_MakePoint($9, $10), 4326),
         $11, $12, $13, $14,
-        (SELECT geom FROM extent),
-        (SELECT ST_Area(geom::geography) / 1000000 FROM extent),
-        CASE WHEN EXISTS (SELECT 1 FROM extent WHERE geom IS NOT NULL) THEN $1::integer END,
-        COALESCE($33::boolean, false),
+        COALESCE($32::boolean, false),
         NOW(), NOW()
       )
       ON CONFLICT (id) DO UPDATE SET
@@ -1010,7 +1009,7 @@ async function writeUnderLock(
         -- A short move passes the gate too (ADR-0140, the diff's 'short-move').
         location = CASE WHEN ${shownByPartsSql('experiences')} THEN NULL
                         WHEN ${claimedSql('experiences', 'location')} THEN experiences.location
-                        WHEN $28::boolean THEN EXCLUDED.location
+                        WHEN $27::boolean THEN EXCLUDED.location
                         WHEN ${HELD} AND NOT ${PASSES('location')} THEN experiences.location ELSE EXCLUDED.location END,
         country_codes = CASE WHEN ${claimedSql('experiences', 'country_codes')} OR (${HELD} AND NOT ${PASSES('country_codes')})
                              THEN experiences.country_codes ELSE EXCLUDED.country_codes END,
@@ -1049,7 +1048,7 @@ async function writeUnderLock(
                      THEN COALESCE(EXCLUDED.metadata, '{}'::jsonb) - 'imageCredit'
                      ELSE COALESCE(EXCLUDED.metadata, '{}'::jsonb) END) || COALESCE((
                  SELECT jsonb_object_agg(claimed.k, experiences.metadata -> claimed.k)
-                 FROM unnest($30::text[]) AS claimed(k)
+                 FROM unnest($29::text[]) AS claimed(k)
                  -- The keys the curator's per-key claims hold: worked out in
                  -- TS by claimedMetadataKeys from the row read under the lock,
                  -- the list the diff files as the curator's, so the two cannot
@@ -1068,34 +1067,9 @@ async function writeUnderLock(
                        THEN jsonb_build_object('imageCredit', experiences.metadata -> 'imageCredit')
                        ELSE '{}'::jsonb END
         END,
-        -- The extent follows the source, through the gate. It is not a claim
-        -- about the place the way a name or a description is; it is what
-        -- somebody surveyed, the way a find's discovery place is, and a
-        -- published site whose outline was held would keep the polygon of the
-        -- first run that ever saw it for ever while metadata.osm -- which the
-        -- run owns and re-derives every pass -- went on naming the object the
-        -- shape came from. Nothing on any surface would say the two had come
-        -- apart, because an extent is not a held field and raises no card.
-        --
-        -- A curator's claim still refuses the run, as it does for every column,
-        -- and no screen writes one today: when one is built it has to decide
-        -- what becomes of metadata.osm beside a shape the run may not touch,
-        -- which is a question this statement cannot answer on its own.
-        --
-        -- The area rides with the outline in either arm, since the two are one
-        -- fact measured twice: a row keeping one and not the other would be the
-        -- split of #763 all over again.
-        --
-        -- The outline is its drawer's (ADR-0146, #1968): a run whose source
-        -- reads no extents ($34 false) leaves it, and one that does leaves an
-        -- outline another source drew. The owner goes with the outline.
-        boundary = CASE WHEN ${KEEPS_OUTLINE} THEN experiences.boundary ELSE EXCLUDED.boundary END,
-        area_km2 = CASE WHEN ${KEEPS_OUTLINE} THEN experiences.area_km2 ELSE EXCLUDED.area_km2 END,
-        boundary_source_id = CASE WHEN ${KEEPS_OUTLINE} THEN experiences.boundary_source_id
-                                  WHEN EXCLUDED.boundary IS NULL THEN NULL ELSE $1::integer END,
         -- Whether the points are casts of one work (ADR-0145 decision 5): the
         -- run that reads editions says it, every other run leaves it.
-        cast_points = COALESCE($33::boolean, experiences.cast_points),
+        cast_points = COALESCE($32::boolean, experiences.cast_points),
         updated_at = NOW()
       RETURNING id, (xmax = 0) AS inserted, curated_fields,
                 ${snapshotSelect()},
@@ -1136,21 +1110,21 @@ async function writeUnderLock(
              CASE WHEN ${ARRIVES_HELD} THEN 'pending' ELSE 'auto' END,
              CASE WHEN ${ARRIVES_HELD} THEN NULL ELSE NOW() END,
              $15, $15, NOW(),
-             $21, $22, $23, ST_SetSRID(ST_MakePoint($24, $25), 4326), $26::jsonb, $35::text, $27::text[], $36::text,
-             $37::jsonb, $39::text, $40::jsonb
+             $20, $21, $22, ST_SetSRID(ST_MakePoint($23, $24), 4326), $25::jsonb, $33::text, $26::text[], $34::text,
+             $35::jsonb, $37::text, $38::jsonb
         FROM ins
       ON CONFLICT (source_id, external_id) WHERE kind_id IS NOT NULL DO UPDATE SET
         tier = EXCLUDED.tier,
         -- The type within the kind is the membership's (ADR-0084), behind the
         -- membership's own claim and behind the gate, as the place's content is
-        -- -- except a type that is a word of the kind's vocabulary ($31), which
+        -- -- except a type that is a word of the kind's vocabulary ($30), which
         -- replaces none, a word outside it, or another of its words: the diff's
         -- 'type-outside-vocabulary' (ADR-0135) and 'type-within-vocabulary'
         -- (ADR-0193).
         type = CASE WHEN ${claimedSql(MEMBERSHIPS, 'type')} THEN ${MEMBERSHIPS}.type
-                    WHEN ${HELD} AND NOT ($31::text[] IS NOT NULL
+                    WHEN ${HELD} AND NOT ($30::text[] IS NOT NULL
                                           AND EXCLUDED.type IS NOT NULL
-                                          AND EXCLUDED.type = ANY($31::text[]))
+                                          AND EXCLUDED.type = ANY($30::text[]))
                     THEN ${MEMBERSHIPS}.type ELSE EXCLUDED.type END,
         pending_change_sync_log_id = CASE WHEN ${HELD}
                                          THEN ${MEMBERSHIPS}.pending_change_sync_log_id
@@ -1202,7 +1176,6 @@ async function writeUnderLock(
       [...SYNC_OWNED_METADATA_KEYS],
       held,
       params.tier ?? null,
-      params.boundaryWkt ?? null,
       locked?.id ?? null,
       // The run's own view of the place, as it reported it rather than as the
       // place took it (ADR-0084, #1246).
@@ -1225,7 +1198,6 @@ async function writeUnderLock(
       params.typeVocabulary ? [...params.typeVocabulary] : null,
       held && stored ? passingColumns(snapshotFromRow(stored), snapshotFromParams(written, null, shortMove), stored.curated_fields ?? []) : [],
       params.castPoints ?? null,
-      params.readsExtents ?? false,
       // The article the run reported, the last field of its view (#1975).
       reportedArticle(params),
       // The label before a twin's suffix, which the next record's twin check
@@ -1242,6 +1214,7 @@ async function writeUnderLock(
 
   const row = result.rows[0];
   await logEnteredGone(client, row, goneSince, syncLogId);
+  await writeOwnOutline(client, row.membership_id as number, params);
   const before = stored && !row.inserted ? snapshotFromRow(stored) : null;
   const incoming = snapshotFromParams(written, await incomingOutline(client, params, stored ?? null), shortMove);
   const dates = await writeOwnLifetime(client, locked, row, params, lifetime, Boolean(stored?.seen));
@@ -1252,7 +1225,7 @@ async function writeUnderLock(
   await writeRuleReads(client, row.membership_id as number, params.ruleReads, params.admittedFor);
   // A refusing run proposes none of its subject lines or makers either (#2391): they are the place's fields.
   const changeSet = withHeritageChanges(withDates(proposedBy(stored, withMakerChanges(withSubjectChanges(
-    computeChangeSet(before, incoming, withTypeClaim(row.curated_fields, stored?.type_claimed), held), subjects,
+    computeChangeSet(before, incoming, claimsOnOwnOutline(withTypeClaim(row.curated_fields, stored?.type_claimed), stored ?? {}), held), subjects,
   ), makers)), dates), heritage);
   fileKeyMove(changeSet, redirectedFrom, params.externalId);
 
