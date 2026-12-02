@@ -326,9 +326,9 @@ every run.
 
 Every rule ends a place whose state of use says *demolished or destroyed* (the St. Francis Dam), and
 a work out of service in ruins (the Teton Dam). Art Museums also reads its membership's own standing
-(`membership: { house: MUSEUM_ROOT }`): where the venue's item is itself a museum, a museum that
-closes for good ends its kind's period, *closed*, while the building stands (the Rodin Gallery,
-31 August 2016). A venue whose item is of another kind takes no end of its membership from its
+(`membership: { houses: MUSEUM_CLASS_ROOTS }`): where the venue's item is itself a museum, a
+historic house museum among them, a museum that closes for good ends its kind's period, *closed*,
+while the building stands (the Rodin Gallery, 31 August 2016). A venue whose item is of another kind takes no end of its membership from its
 building's dates: Bamberg Cathedral's 1081, the fire of the church before it, closes no museum, and
 `venueEnd` reads the cathedral as the building it is. An end the rule cannot settle is asked
 (`asked`), on a place readers see: the run writes it as standing and puts the view on the review
@@ -3932,9 +3932,15 @@ painting. See [ADR-0023](../decisions/0023-works-first-museum-selection.md).
   reported. The run's log names each unseen work with its reason and the venue its statements
   still remember, up to the same cap the placement diff uses
 - An entity counts as a venue only if it passes a test: a museum-like class under `wdt:P279*` of
-  `museum` (Q33506), coordinates of its own (`P625`), not dissolved (`P576`), and not on a
+  `museum` (Q33506) or of a house museum class (`MUSEUM_CLASS_ROOTS` in `venueTest.ts`),
+  coordinates of its own (`P625`), not dissolved (`P576`), and not on a
   kill-list of curatorial departments, art/private collections, museum networks, never-built
-  structures and Wikimedia list articles (`KILL_CLASSES` in `venueTest.ts`). Two of the kills are read with a second look
+  structures and Wikimedia list articles (`KILL_CLASSES` in `venueTest.ts`). The house museum
+  roots are read beside `museum` because Wikidata makes the historic house museum an instance of
+  `museum` rather than a subclass: the tree under `museum` alone would lose Windsor Castle, Hampton
+  Court Palace, Buckingham Palace and Holkham Hall. `fetchMuseumClasses` and the parts question
+  (`fetchMuseumParts`) both read the roots, so the Royal Collection counts Windsor Castle among its
+  houses and stays an umbrella. Two of the kills are read with a second look
   (#1617). A holding (`HOLDING_CLASSES`: an art or private collection) is forgiven when the entity
   also carries a museum class, has coordinates of its own and is one house rather than an umbrella
   of several (`VenueFacts.housesApart`, the graph's `isOrganisation` read over its parts): the
