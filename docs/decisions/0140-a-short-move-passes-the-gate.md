@@ -1,7 +1,7 @@
 # ADR-0140: A short move passes the gate
 
 **Date:** 2026-10-23
-**Status:** Accepted — decision 3 narrowed by [ADR-0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md): `moved_to_location_id` goes with the points
+**Status:** Accepted — decision 3 narrowed by [ADR-0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md): `moved_to_location_id` goes with the points; decisions 1 and 3 narrowed by [ADR-0232](0232-a-place-holds-its-ground-each-sources-geometry-is-its-records-and-the-point-tables-go.md): a short move is a change of the place's coordinate, compared with other places' pins
 **Issue:** [#1837](https://github.com/uncovering-world/track-your-regions/issues/1837)
 **Narrows:** [ADR-0099](0099-a-rewrite-a-visitor-would-not-notice-passes-the-gate.md) decision 1
 

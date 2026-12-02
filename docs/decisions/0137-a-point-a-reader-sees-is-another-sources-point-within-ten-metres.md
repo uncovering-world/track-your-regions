@@ -1,7 +1,7 @@
 # ADR-0137: A point a reader sees is another source's point within ten metres
 
 **Date:** 2026-10-23
-**Status:** Accepted — decision 1 narrowed by [ADR-0143](0143-a-place-is-found-by-its-identifiers-before-a-run-creates-one.md): on a place of one point, a joining run's one point is that point at any distance; decision 2 narrowed by [ADR-0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md): the adopted reference is the part record's id
+**Status:** Accepted — decision 1 narrowed by [ADR-0143](0143-a-place-is-found-by-its-identifiers-before-a-run-creates-one.md): on a place of one point, a joining run's one point is that point at any distance; decision 2 narrowed by [ADR-0225](0225-the-catalogue-has-one-model-of-records-sources-time-relations-works-regions-and-visits.md): the adopted reference is the part record's id; decisions 1 to 3 narrowed by [ADR-0232](0232-a-place-holds-its-ground-each-sources-geometry-is-its-records-and-the-point-tables-go.md): no point is adopted
 **Issue:** [#1846](https://github.com/uncovering-world/track-your-regions/issues/1846)
 **Narrows:** [ADR-0027](0027-a-point-rewritten-more-precisely-is-the-same-point.md) decision 1 (identity is the reference first, and geometry within a tolerance second) and decision 5a (the pairing's order between an unread arrival and the visible row)
 

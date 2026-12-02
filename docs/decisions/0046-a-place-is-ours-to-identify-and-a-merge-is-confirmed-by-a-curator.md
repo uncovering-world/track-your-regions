@@ -14,6 +14,7 @@ equal identifier is found before a run creates a place, so it neither merges on 
 a proposal. Decision 7 narrowed by [ADR-0199](0199-a-visit-is-one-row-on-the-place-ticked-and-a-whole-is-read-through-its-parts.md):
 a visit to a part is read upward, never written there. Decision 2 narrowed by
 [ADR-0203](0203-a-place-made-of-parts-is-never-merged-and-claims-no-item.md): a place made of parts is never merged, on an equal item or otherwise.
+Decision 6 narrowed by [ADR-0232](0232-a-place-holds-its-ground-each-sources-geometry-is-its-records-and-the-point-tables-go.md): geometry derives "lies within" without a curator's answer, and never a part.
 Every other decision stands
 
 ---
