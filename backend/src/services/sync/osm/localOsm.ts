@@ -25,6 +25,7 @@
  * spells. The layer keeps no full geometry of any other object (ADR-0136).
  */
 
+import { isOsmObject } from '@tyr/shared/identifiers';
 import { pool } from '../../../db/index.js';
 import { LAYER_FRESH_FOR_DAYS } from '../../dumps/osm/layerSchedule.js';
 import { layerDraws } from '../../dumps/osm/layerSelection.js';
@@ -248,7 +249,6 @@ export interface StructureTags {
 /** Metres in a degree of latitude, near enough for a search box. */
 const METRES_PER_DEGREE = 111_000;
 
-const REF = /^(node|way|relation)\/(\d+)$/;
 const LAYER_TYPES: Record<OsmKind, string> = { node: 'N', way: 'W', relation: 'R' };
 
 interface StructureRow {
@@ -283,8 +283,9 @@ export function layerStructuresReader(now: () => Date = () => new Date()) {
     const byItem = new Map<string, MappedStructure>(asked.map((place) => [place.qid, { carried: [], nearest: null }]));
     if (!asked.length) return { byItem, missesAreFacts: layerVouches(layer, now()) };
     const refs = asked.flatMap((place) => place.refs.flatMap((ref) => {
-      const match = REF.exec(ref);
-      return match ? [{ qid: place.qid, type: LAYER_TYPES[match[1] as OsmKind], id: match[2] }] : [];
+      if (!isOsmObject(ref)) return [];
+      const [kind, id] = ref.split('/');
+      return [{ qid: place.qid, type: LAYER_TYPES[kind as OsmKind], id }];
     }));
     const result = await pool.query<StructureRow>(
       `WITH asked AS (
