@@ -370,7 +370,7 @@ export const OTHER_PLACE_CLASSES: Record<string, string> = {
 
 /**
  * The second `P279*` tree the indoor rule and the vetoes are asked against;
- * the first is `MUSEUM_ROOT` from the shared kit. 1265 classes, measured on
+ * the first is the museum classes (`fetchMuseumClasses`). 1265 classes, measured on
  * 2026-09-04 — class space, which is cheap.
  */
 export const WORSHIP_ROOT = 'Q1370598';
@@ -612,7 +612,7 @@ export const SITE_CLASSES: Record<string, string> = {
  * the Aljafería is a palace, Bayterek is an observation tower, Arlington is a
  * cemetery.
  *
- * The museum tree, read at run time from Wikidata (`MUSEUM_ROOT`), is a veto
+ * The museum classes, read at run time from Wikidata (`fetchMuseumClasses`), are a veto
  * of this kind too rather than listed here: Monas in Jakarta is an obelisk
  * with a museum in its base — and, unlike these, one a commemorative class
  * lifts as well (`MEMORIAL_CLASSES`). The worship tree is not — a building
@@ -746,7 +746,7 @@ export interface PublicArtTrees {
   commemorative: ReadonlySet<string>;
   /** Everything the pool is asked for: artwork, the commemorative set, the heritage sense. */
   admitting: ReadonlySet<string>;
-  /** `P279*` under museum (Q33506). */
+  /** The classes a museum can be: `P279*` under each of `MUSEUM_CLASS_ROOTS`, museum (Q33506) and the house museum classes. */
   museum: ReadonlySet<string>;
   /** `P279*` under structure of worship (Q1370598). */
   worship: ReadonlySet<string>;

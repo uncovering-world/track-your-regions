@@ -3,11 +3,20 @@ import { PLACE_PASS } from '../passes.js';
 
 // What a world tier admitted before the run is read from the database; none here.
 vi.mock('../admission.js', () => ({ admittedExternalIds: vi.fn(async () => new Set<string>()) }));
+// The surroundings pool is built in the database; here the members it is asked for are read.
+vi.mock('./surroundingsPool.js', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./surroundingsPool.js')>()),
+  readSurroundingsPool: vi.fn(async () => ({ rows: new Map(), around: new Map(), seconds: 0 })),
+}));
 
 import { codeHash } from './codeGraph.js';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { gatheredPlaceKinds, KIND_GATHER_MODULES, PASS_KIND_MODULES, passKinds, STEPS_CODE } from './placePass.js';
+import {
+  gatheredPlaceKinds, KIND_GATHER_MODULES, PASS_KIND_MODULES, passKinds, STEPS_CODE, surroundingsPoolOf,
+} from './placePass.js';
+import { readSurroundingsPool, type PoolMembers } from './surroundingsPool.js';
+import type { SparqlBinding } from '../wikidataUtils.js';
 
 /** A module by its path from `src/`, as the code key lists them. */
 const SRC = new URL('../../../', import.meta.url);
@@ -102,5 +111,46 @@ describe('the kinds of the place pass (#2320)', () => {
       'services/sync/places/surroundingsVenues.ts', 'services/sync/places/admissionRegister.ts', 'services/sync/places/keptGather.ts',
       ...PASS_KIND_MODULES.map((url) => fromSrc(url).replace(/\.js$/, '.ts')),
     ]));
+  });
+});
+
+describe('the surroundings pool of the place pass (ADR-0171)', () => {
+  const MUSEUM = 'Q33506';
+  const HISTORIC_HOUSE_MUSEUM = 'Q2087181';
+  const ARTISTS_HOME_MUSEUM = 'Q11982370';
+  const CHURCH = 'Q16970';
+  // Wikidata's trees as the subset of 2026-11-23 holds them: the historic house
+  // museum is an instance of museum and no subclass of it.
+  const TREES: Record<string, string[]> = {
+    [MUSEUM]: [MUSEUM, 'Q207694'],
+    [HISTORIC_HOUSE_MUSEUM]: [HISTORIC_HOUSE_MUSEUM, ARTISTS_HOME_MUSEUM],
+  };
+  const answer = (query: string): Promise<SparqlBinding[]> => {
+    const root = /wdt:P279\* wd:(Q\d+)/.exec(query)?.[1];
+    if (!root) throw new Error(`not a class-tree question: ${query}`);
+    return Promise.resolve((TREES[root] ?? [root]).map((c) => ({ c: { value: `http://www.wikidata.org/entity/${c}` } })));
+  };
+
+  it('counts a historic house museum among a place\'s neighbours, though the tree under museum does not reach it (#2746)', async () => {
+    // Windsor Castle, Hampton Court and Blenheim Palace are typed historic house
+    // museums: a church west of London is measured against them as against the
+    // museums beside them.
+    // Every question takes a step the run made before it: the run's cancel is heard between them.
+    let ready = 0;
+    let unpaced = 0;
+    const sparql = (query: string) => {
+      if (ready > 0) ready--;
+      else unpaced++;
+      return answer(query);
+    };
+    const run = { sparql, phase: () => {}, step: async () => { ready = 1; } };
+    const gathered = { shares: new Map(), pooled: 0, classes: new Set([CHURCH]) };
+    await surroundingsPoolOf(gathered, sparql, run, { key: null, read: false, note: {} }, []);
+    const members = vi.mocked(readSurroundingsPool).mock.calls[0][0] as PoolMembers;
+    // The palazzo museum and the second historic house museum item answer with themselves alone.
+    expect([...members.classes].sort()).toEqual(
+      [CHURCH, MUSEUM, 'Q207694', HISTORIC_HOUSE_MUSEUM, ARTISTS_HOME_MUSEUM, 'Q112132542', 'Q5755620'].sort(),
+    );
+    expect(unpaced).toBe(0);
   });
 });

@@ -18,10 +18,10 @@ import { boundedClosure } from '../classClosure.js';
 import {
   fetchClassTree,
   fetchSubclasses,
-  MUSEUM_ROOT,
   type QueryRunner,
   type SparqlFn,
 } from '../wikidataQueries.js';
+import { fetchMuseumClasses } from '../museum/queries.js';
 import {
   buildTrees,
   COMMEMORATIVE_ROOTS,
@@ -113,8 +113,10 @@ async function collectTrees(run: QueryRunner): Promise<PublicArtTrees> {
   }
 
   run.phase('Reading what a museum and a place of worship are...');
-  await run.step();
-  const museum = await fetchClassTree(run.sparql, MUSEUM_ROOT, 'museum classes');
+  // The classes a works kind's venue rule reads (`MUSEUM_CLASS_ROOTS`), not the
+  // tree under museum alone, which does not reach the historic house museum:
+  // a statue in the Upper Ward of Windsor Castle is the castle's to show (#2746).
+  const museum = await fetchMuseumClasses(run.sparql, () => run.step());
   await run.step();
   const worship = await fetchClassTree(run.sparql, WORSHIP_ROOT, 'places of worship');
 

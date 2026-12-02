@@ -19,8 +19,9 @@ import {
   type WorshipTrees,
   type WorshipType,
 } from './classes.js';
-import { MUSEUM_ROOT, SACRED_PLACE_ROOT } from './holyPlaces.js';
+import { SACRED_PLACE_ROOT } from './holyPlaces.js';
 import { READING_ROOM_CLASSES } from '../museum/artTest.js';
+import { fetchMuseumClasses } from '../museum/queries.js';
 
 /**
  * What a place of worship is, and what a reader filters it by: the tree under
@@ -44,9 +45,11 @@ export async function fetchWorshipTrees(run: QueryRunner): Promise<WorshipTrees>
   run.phase('Reading what a holy place is...');
   await run.step();
   const sacred = await fetchClassTree(run.sparql, SACRED_PLACE_ROOT, 'holy places');
+  // A holy object located in a museum is the museum's to show (the Pergamon
+  // Altar), and a museum is what the works kinds' venue rule reads as one: the
+  // classes under `MUSEUM_CLASS_ROOTS`, the historic house museum among them (#2746).
   run.phase('Reading what a museum is...');
-  await run.step();
-  const museums = await fetchClassTree(run.sparql, MUSEUM_ROOT, 'museums');
+  const museums = await fetchMuseumClasses(run.sparql, () => run.step());
   run.phase('Reading what a library or an archive is...');
   const readingRooms: string[] = [];
   for (const root of Object.keys(READING_ROOM_CLASSES)) {

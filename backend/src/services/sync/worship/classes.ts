@@ -21,7 +21,8 @@ import {
   WORSHIP_CLASSES,
   WORSHIP_DESIGNATIONS,
 } from '../publicArt/classes.js';
-import { MUSEUM_ROOT, SACRED_MOUNTAIN_ROOT, SACRED_PLACE_ROOT } from './holyPlaces.js';
+import { SACRED_MOUNTAIN_ROOT, SACRED_PLACE_ROOT } from './holyPlaces.js';
+import { MUSEUM_CLASS_ROOTS } from '../museum/venueTest.js';
 import { READING_ROOM_CLASSES } from '../museum/artTest.js';
 import type { PlaceTypeOf } from '@tyr/shared/placeTypes';
 
@@ -361,7 +362,7 @@ export interface WorshipTrees {
   sacred: ReadonlySet<string>;
   /** The building tree alone: `worship` without what only the `sacred place` tree brought. */
   buildings: ReadonlySet<string>;
-  /** The `museum` tree, where a holy object kept in one is the museum's. */
+  /** The museum classes (`MUSEUM_CLASS_ROOTS`), where a holy object kept in one is the museum's. */
   museums: ReadonlySet<string>;
   /** The library and archives trees: a work kept in one is not shown in the church it is part of. */
   readingRooms: ReadonlySet<string>;
@@ -422,7 +423,7 @@ export function buildWorshipTrees(fetched: {
     types.set(type, new Set([...fetched.typeTrees[type], ...roots, ...(direct ?? [])]));
   }
   return {
-    worship, parts, sacred, buildings, museums: new Set([...(fetched.museums ?? []), MUSEUM_ROOT]), types,
+    worship, parts, sacred, buildings, museums: new Set([...(fetched.museums ?? []), ...MUSEUM_CLASS_ROOTS]), types,
     readingRooms: new Set([...(fetched.readingRooms ?? []), ...Object.keys(READING_ROOM_CLASSES)]),
   };
 }

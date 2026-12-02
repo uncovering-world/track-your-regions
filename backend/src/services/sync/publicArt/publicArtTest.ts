@@ -287,7 +287,7 @@ function ownedElsewhere(owners: ContainerFact[], trees: PublicArtTrees): HeldEls
 
 /**
  * The classes that refuse an entity unless an artwork class answers them: the
- * building and cemetery list, and the museum tree read from Wikidata. The
+ * building and cemetery list, and the museum classes read from Wikidata. The
  * museum's veto is lifted by a commemorative class as well: a memorial typed
  * a museum is a memorial complex with a museum in it — Tsitsernakaberd, the
  * 9/11 Memorial (#803). Where `memorialLifts`, Monuments & memorials', a

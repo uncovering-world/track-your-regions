@@ -9,6 +9,7 @@
 import { classifyPublicArt, PUBLIC_ART_KIND } from './pipeline.js';
 import { gatherPlaces, shareOf } from '../places/gather.js';
 import { PUBLIC_ART_RULE, type KindRule } from './kindRules.js';
+import { WORSHIP_ROOT } from './classes.js';
 import type { QueryRunner } from '../wikidataQueries.js';
 import type { CacheDescriptor } from '../wikidataCache.js';
 import type { SparqlBinding } from '../wikidataUtils.js';
@@ -51,8 +52,11 @@ export interface World {
   casts?: Record<string, CastFixture[]>;
   /** Direct subclasses per parent, for the bounded closure. */
   children?: Record<string, string[]>;
+  /** What `?c wdt:P279* wd:Q33506` answers: the tree under museum alone. */
   museumTree?: string[];
   worshipTree?: string[];
+  /** What the tree under any other root answers, the house museum classes' among them; none where not named. */
+  trees?: Record<string, string[]>;
   containers?: Record<string, { label: string; classes: string[]; parents?: string[] }>;
 }
 
@@ -61,8 +65,11 @@ const named = (query: string): string[] => [...query.matchAll(/wd:(Q\d+)/g)].map
 const subclassesOf = (world: World, query: string): SparqlBinding[] =>
   named(query).flatMap((p) => (world.children?.[p] ?? []).map((c) => ({ c: ref(c) })));
 
-const treeOf = (world: World, root: string): SparqlBinding[] =>
-  ((root === 'Q33506' ? world.museumTree : world.worshipTree) ?? []).map((c) => ({ c: ref(c) }));
+function treeOf(world: World, root: string): SparqlBinding[] {
+  const named: Record<string, string[] | undefined> = { Q33506: world.museumTree, [WORSHIP_ROOT]: world.worshipTree };
+  const tree = root in named ? named[root] : world.trees?.[root];
+  return (tree ?? []).map((c) => ({ c: ref(c) }));
+}
 
 function factsOf(world: World, query: string): SparqlBinding[] {
   const qids = new Set(named(query));

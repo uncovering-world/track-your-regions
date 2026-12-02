@@ -418,6 +418,31 @@ describe('collectPublicArt', () => {
     }]);
   });
 
+  it('reads a historic house museum as a museum, though the tree under museum does not reach it (#2746)', async () => {
+    // The equestrian statue of Charles II stands in the Upper Ward of Windsor
+    // Castle, which Wikidata types a castle and a historic house museum. That
+    // class is an instance of museum and no subclass of it, so the tree under
+    // museum misses it; the venue rule's roots (`MUSEUM_CLASS_ROOTS`) read it,
+    // and the statue is the castle's to show.
+    const HISTORIC_HOUSE_MUSEUM = 'Q2087181';
+    const world: World = {
+      museumTree: ['Q33506'],
+      trees: { [HISTORIC_HOUSE_MUSEUM]: [HISTORIC_HOUSE_MUSEUM, 'Q11982370'] },
+      containers: { Q42646: { label: 'Windsor Castle', classes: ['Q23413', HISTORIC_HOUSE_MUSEUM] } },
+      entities: [
+        { qid: 'Q98270909', label: 'equestrian statue of Charles II', under: SCULPTURE, sitelinks: 30, classes: [SCULPTURE],
+          locations: ['Q42646'] },
+      ],
+    };
+    const { items, filtered } = await collectPublicArt(doorTo(world), new Set());
+    expect(items).toEqual([]);
+    expect(filtered).toEqual([{
+      externalId: 'Q98270909', name: 'equestrian statue of Charles II',
+      why: why('inside-a-venue', { container: 'Q42646', containerLabel: 'Windsor Castle', holder: 'museum' }),
+      heldIn: ['Q42646'],
+    }]);
+  });
+
   it('refuses an admitted row whose coordinate Wikidata removed, by name', async () => {
     const world: World = {
       entities: [

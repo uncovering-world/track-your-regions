@@ -355,8 +355,7 @@ export async function collectPlacesOfWorship(deps: WorshipPipelineDeps): Promise
   // In a pass, the treasure classes the gather of works was asked for (#1821).
   const extraClasses = await deps.works?.treasureClasses() ?? await fetchTreasureClasses(run);
   run.phase('Fetching the classes a museum can be...');
-  await run.step();
-  const museumClasses = await deps.works?.museumClasses() ?? await fetchMuseumClasses(run.sparql);
+  const museumClasses = await deps.works?.museumClasses() ?? await fetchMuseumClasses(run.sparql, () => run.step());
 
   // The veto that keeps a church from being called a museum is off: here the
   // church is the venue, and the noun is what a refusal will be named with.

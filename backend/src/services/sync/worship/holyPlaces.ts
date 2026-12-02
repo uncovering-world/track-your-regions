@@ -67,6 +67,3 @@ export const HOLY_SITE_KILL_CLASSES: Record<string, string> = {
   Q57821: 'fortification',
   Q57346: 'defensive wall',
 };
-
-/** `museum` (Q33506): a holy object whose location is a museum is the museum's to show (the Pergamon Altar). */
-export const MUSEUM_ROOT = 'Q33506';

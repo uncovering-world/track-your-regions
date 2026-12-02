@@ -100,7 +100,7 @@ export interface GatheredWorks {
 /**
  * The works a pass gathers for its works kinds, as a kind's pipeline asks for
  * them: read on first ask by whichever kind asks first, through the pass's
- * door (ADR-0132 decision 5), with the museum tree every works kind's rule
+ * door (ADR-0132 decision 5), with the museum classes every works kind's rule
  * reads and Places of worship's treasure classes read once beside them, so a
  * kind's own request is the one the gather was asked for.
  */

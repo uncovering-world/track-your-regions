@@ -153,8 +153,8 @@ const BURIAL = qidArray(Object.keys(BURIAL_CLASSES));
  * exception the data-assertions doc allows the other way round does not apply,
  * since a wrong list is not what this can see; a row the list never met is.
  *
- * Two things the rule reads that a constant cannot: the museum tree and the
- * worship tree, walked from Wikidata each run. A lost or destroyed work is no
+ * Two things the rule reads that a constant cannot: the museum classes
+ * (`fetchMuseumClasses`) and the worship tree, read from Wikidata each run. A lost or destroyed work is no
  * refusal: its class ends its periods (#2649). The place
  * classes (`OTHER_PLACE_CLASSES`) are not asked here: what answers them is a
  * depiction as well as a class, which the row does not store. The worship

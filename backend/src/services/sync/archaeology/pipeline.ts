@@ -455,8 +455,7 @@ export async function collectArchaeology(
   const named = await deps.categoryMembers();
 
   run.phase('Fetching the classes a museum can be...');
-  await run.step();
-  const museumClasses = await deps.works?.museumClasses() ?? await fetchMuseumClasses(run.sparql);
+  const museumClasses = await deps.works?.museumClasses() ?? await fetchMuseumClasses(run.sparql, () => run.step());
 
   const reader = findFactsReader();
   const options = findsOptions(deps, {
