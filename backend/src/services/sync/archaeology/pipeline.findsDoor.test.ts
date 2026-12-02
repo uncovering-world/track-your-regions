@@ -5,7 +5,7 @@
  * fixture is `pipelineFixture.ts`'s, the Delphi museum and its two finds.
  */
 
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import type { CollectedArchaeology } from './pipeline.js';
 import { collect, item, world, type World } from './pipelineFixture.js';
 
@@ -97,5 +97,55 @@ describe('the finds under the works pool\'s floor (ADR-0165)', () => {
     // A joiner goes through the find rule as any pool work does: a statue of
     // 1850 with no find spot is read in full and then refused.
     expect(treasuresOf(out, 'Q636928')).not.toContain('Q900830');
+  });
+
+  describe('a work another kind handed over (ADR-0102)', () => {
+    // Hoa Hakananai'a as the subset of 2026-12-01 holds it: a moai, which is no
+    // find class, with no date and no find spot, on nine Wikipedias and a
+    // Commons page, read 42,574 times a year. Public art refused it as inside
+    // the British Museum (run 1128).
+    const HOA = 'Q2040958';
+    const withHoa = (): World => {
+      const w = world();
+      w.finds[HOA] = {
+        label: "Hoa Hakananai'a", sitelinks: 9, cls: 'Q20350', clsLabel: 'moai', classes: ['Q20350'],
+        statements: [{ property: 'P195', venue: 'Q6373' }, { property: 'P276', venue: 'Q6373' }],
+      };
+      return w;
+    };
+    const handOvers = (heldIn: string[]) => new Map([[HOA, {
+      sourceId: 3, by: 'Public art', reason: 'inside-a-venue: container Q6373', heldIn,
+    }]]);
+    const read = (heldIn?: string[], world: World = withHoa()) => collect(world, {
+      openFindsDoor: () => Promise.resolve({ opened: new Map(), bar: 27_196, exit: 21_081 }),
+      underFloorFinds: () => Promise.resolve([HOA]),
+      handOvers: heldIn ? handOvers(heldIn) : undefined,
+    });
+
+    it('leaves it out unhanded: no find class, no date, no find spot, under the floor', async () => {
+      expect(treasuresOf(await read(), 'Q6373')).not.toContain(HOA);
+    });
+
+    it('keeps it at the museum the refusal named, and says who handed it over', async () => {
+      const out = await read(['Q6373', 'Q41778642']);
+      const hoa = item(out, 'Q6373')?.treasures.find((t) => t.externalId === HOA);
+      expect(hoa).toMatchObject({ name: "Hoa Hakananai'a", treasureType: 'moai', sitelinksCount: 9 });
+      expect(hoa?.handedBy).toEqual({ sourceId: 3, words: 'Public art: inside-a-venue: container Q6373' });
+    });
+
+    it('keeps nothing handed over to a place its own statements do not hold it at', async () => {
+      expect(treasuresOf(await read(['Q19675']), 'Q6373')).not.toContain(HOA);
+    });
+
+    it('keeps nothing at the museum the refusal named once its statements there have ended', async () => {
+      const left = withHoa();
+      left.finds[HOA].statements = left.finds[HOA].statements.map((statement) => ({ ...statement, ended: true }));
+      const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+      const out = await read(['Q6373'], left);
+      expect(treasuresOf(out, 'Q6373')).not.toContain(HOA);
+      // Nor named as kept from the venue's side: a statement that has ended holds nothing.
+      expect(log.mock.calls.map((call) => String(call[0])).filter((line) => line.includes("Hoa Hakananai'a"))).toEqual([]);
+      log.mockRestore();
+    });
   });
 });

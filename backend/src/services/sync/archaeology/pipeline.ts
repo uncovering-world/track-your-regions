@@ -88,7 +88,7 @@ import type { ArticleHoldingsReader } from '../museum/articleHoldings.js';
 // asked of what it admits until nothing is new: the museum door's second half
 // (`museumHoldings.ts`, split out at the seam the review of #890 named).
 import { judgeToAFixedPoint, readAdmittedHoldings } from './museumHoldings.js';
-import { chunk, type QueryRunner, type SparqlFn } from '../wikidataQueries.js';
+import { chunk, unique, type QueryRunner, type SparqlFn } from '../wikidataQueries.js';
 import { isQid } from '../wikidataUtils.js';
 import { collectMuseumPool, fetchFindFacts, fetchFindsAmong } from './queries.js';
 import type { KindShare } from '../places/gather.js';
@@ -336,7 +336,7 @@ function findsOptions(
   deps: ArchaeologyPipelineDeps,
   options: Omit<Parameters<typeof findsCollectorOptions>[0], 'logPrefix'>,
 ): WorksCollectorOptions {
-  const { underFloorFinds } = deps;
+  const { underFloorFinds, handOvers } = deps;
   return {
     ...findsCollectorOptions({
       ...options,
@@ -347,9 +347,15 @@ function findsOptions(
         if (!named.length) return [];
         // Only what the find rule's class roads could keep is read in full: the
         // year names tens of thousands of items at the bar, most of them nothing
-        // anyone dug up (ADR-0165).
+        // anyone dug up (ADR-0165). And what another kind handed over (ADR-0102),
+        // which the find rule refuses and the venue-side read then keeps at the
+        // place the refusal named: Hoa Hakananai'a is a moai on nine Wikipedias,
+        // read at the bar, and Public art refused it as inside the British Museum.
         run.phase(`Asking which of ${named.length} items the world reads are finds...`);
-        const finds = await fetchFindsAmong(run, named, findClassesOf(options.trees));
+        const finds = unique([
+          ...await fetchFindsAmong(run, named, findClassesOf(options.trees)),
+          ...named.filter((qid) => handOvers?.has(qid)),
+        ]);
         if (!finds.length) return [];
         run.phase(`Reading the ${finds.length} finds under the pool\'s floor the world reads...`);
         await run.step();

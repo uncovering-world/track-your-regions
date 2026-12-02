@@ -5820,7 +5820,13 @@ placement through the venue graph, which already holds its row and classes. The 
     hundred asked in full), read by id once the pool's
     find rule has run and passed through the same rule (`underFloor` on the works collector), and
     then judged, placed and badged as any pool find is: the Houmuwu ding (9 editions, a `fangding`, which joins `FIND_CLASSES`
-    with `ding`), the Berlin Gold Hat, the Omphalos of Delphi. The read happens only while the
+    with `ding`), the Berlin Gold Hat, the Omphalos of Delphi. An item the read names that another
+    kind handed over (ADR-0102) is read by id too, whatever its classes: the find rule refuses it,
+    and the venue-side read then keeps it at the place the refusal named when its own statements
+    hold it there (`addHandedUnderFloor` in `museum/venueSide.ts`, #2723). Hoa Hakananai'a is a
+    moai on nine Wikipedias that 42,574 readers a year read, which Public art refuses as inside the
+    British Museum; it is the only hand-over under the floor the bar admitted on the dump of
+    2026-12-01. The read happens only while the
     door is open. An object the venue-side read
     keeps at an admitted museum is judged by the line alone: it is read only at a museum already
     in, so the door would add nothing there.

@@ -175,7 +175,8 @@ interface FixtureFind {
   classLabels?: Record<string, string>;
   /** `P189`, with the name a reader sees. */
   discovery?: { qid: string; label: string };
-  statements: { property: 'P195' | 'P276'; venue: string }[];
+  /** Where it is, and was: an ended statement (`pq:P582`) names a place it left. */
+  statements: { property: 'P195' | 'P276'; venue: string; ended?: boolean }[];
 }
 
 /** A site candidate: what the pool answers, and what the item says about itself. */
@@ -748,7 +749,7 @@ function holdingRows(w: World, venues: string[], floor: number): SparqlBinding[]
   for (const [qid, find] of Object.entries(w.finds)) {
     if (find.sitelinks < floor) continue;
     for (const statement of find.statements) {
-      if (!venues.includes(statement.venue)) continue;
+      if (statement.ended || !venues.includes(statement.venue)) continue;
       rows.push({
         w: uri(qid),
         sl: { value: String(find.sitelinks) },
@@ -789,6 +790,7 @@ function statementRows(w: World, asked: string[]): SparqlBinding[] {
         rel: { value: statement.property },
         venue: uri(statement.venue),
         rank: { value: RANK },
+        ...(statement.ended ? { ended: { value: '2019-01-01T00:00:00Z' } } : {}),
       });
     }
   }
@@ -979,6 +981,7 @@ export function collect(w: World, opts: {
   shownElsewhere?: Iterable<string>;
   openFindsDoor?: ArchaeologyPipelineDeps['openFindsDoor'];
   underFloorFinds?: ArchaeologyPipelineDeps['underFloorFinds'];
+  handOvers?: ArchaeologyPipelineDeps['handOvers'];
   siteWorld?: WorldOptions;
   surroundings?: ArchaeologyPipelineDeps['surroundings'];
 } = {}): Promise<CollectedArchaeology> {
@@ -998,6 +1001,7 @@ export function collect(w: World, opts: {
     resolveArticles: osmDoor(w).resolveArticles,
     openFindsDoor: opts.openFindsDoor,
     underFloorFinds: opts.underFloorFinds,
+    handOvers: opts.handOvers,
     siteWorld: opts.siteWorld ?? SITE_WORLD,
     surroundings: opts.surroundings,
     heldParts: heldPartsIn(w),
