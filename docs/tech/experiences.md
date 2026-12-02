@@ -5760,6 +5760,22 @@ view names the objects it was read from (`way/818709474`) and, for a site, the t
 (`ref:whc=233`), for the line under the outline the reader sees ("© OpenStreetMap contributors",
 ADR-0059 decision 3).
 
+**A place waiting for a curator is outlined and lined too** (ADR-0235). The layer reads every record
+its kind admits, passed by a curator or still waiting for one (`membershipAdmittedInKindSql`), so a
+square on the review card shows the curator its surface in the card's map (*on the map*, with the
+"© OpenStreetMap contributors" line under it), and a bridge holds its line before anyone passes it.
+A refused record, by the kind's rule or by a curator's no, holds none, and one a curator turns down
+loses the one it held on the next read. A place that waits in every kind is a curator's alone: every
+visitor's read asks the place's membership whether it is offered, never its outline or its regions.
+A place a visitor already sees through another kind may show the outline or line of its waiting
+record, as `shown_view()` picks among the views by source and not by admission: an outline says
+what the place is on the ground, which no kind's admission changes (ADR-0235 decision 5). No card
+draws a bridge's line yet (#1969). On build 82
+(2026-12-03) the next read outlines 304 of the 651 squares waiting and lines 53 of the 1,110
+bridges, tunnels, dams and aqueducts waiting; the rest take theirs once a build has kept their
+items' objects whole, about 510 to 600 squares and 820 of those structures by the objects carrying
+their items there today.
+
 **A find with no place of discovery is proposed for the site its own coordinate stands on** (#2242).
 Many finds name no find spot (`found_at_item`): the Dendera zodiac, cut from a chapel ceiling of the Temple of Hathor
 and held by the Louvre, has no `P189`, but its own coordinate (`P625`) stands on the temple, 3,637 km
@@ -7497,7 +7513,7 @@ states the rule, one basis per row:
 | `basis` | The place is in | Example |
 |---|---|---|
 | `area` | every leaf holding at least 1% of its outline, when the outline holds its point or lies within 1 km of it (`outline_reaches_place()`) | the Theban Necropolis in Luxor as well as Qina; not the Pergamon Altar in Izmir, whose outline is the ancient city's, 1,827 km from the altar |
-| `line` | every leaf holding at least 1% of its line (`experiences.path`, the line view it shows, read from the OpenStreetMap layer for the places Bridges & engineering marvels offers, ADR-0212) | the Øresund Bridge in Hovedstaden and Skåne, the Channel Tunnel in England and Hauts-de-France, Itaipu in Paraná as well as Alto Paraná |
+| `line` | every leaf holding at least 1% of its line (`experiences.path`, the line view it shows, read from the OpenStreetMap layer for the places Bridges & engineering marvels admits, ADR-0212, ADR-0235) | the Øresund Bridge in Hovedstaden and Skåne, the Channel Tunnel in England and Hauts-de-France, Itaipu in Paraná as well as Alto Paraná |
 | `nearest` | for a place none of whose own points a region holds and with no outline or line placing it, the leaf nearest each point within 25 km, when no other leaf lies within 1.5 times that distance | the Island of Gorée in Dakar, the Golden Gate Bridge in California; not the Øresund Bridge, 3.1 km from Copenhagen and 4.5 km from Skåne, nor Malpelo, 355 km from the nearest leaf |
 | `record` | for a place with no point of its own, the leaf holding the point its kind record reports (`reported_location`) | Wudang, once its own point goes |
 
@@ -11388,7 +11404,11 @@ feature.
 The card's header is what a curator judges the object by: its picture and credit, its description
 in one line (cut with an ellipsis, whole on hover), how many places and works it is made of, its
 coordinates, its links and the regions it counts in, all read off the queue's own row
-(`objectContextSelectSql`, `CardHead.tsx`). An arrival is in no list, no count and on no map,
+(`objectContextSelectSql`, `CardHead.tsx`). The coordinates are its pin (ADR-0218), so a square
+whose outline took its coordinate keeps its *on the map*, which draws the outline with its credit
+(ADR-0235). Such a point is no source's coordinate: the queue says it comes from the place's outline
+or line (`pin_from`), and the arrival's Location row credits it to "its outline · © OpenStreetMap
+contributors" in place of Wikidata's coordinates (`PlaceFacts`). An arrival is in no list, no count and on no map,
 so without it the card names an object and offers nothing to judge it by (#1780). A list of regions
 past what is read at a glance (`REGIONS_READ_WHOLE`) folds to the broadest of them — a world view's
 roots and their children, `top_region_names`: Europe and its 18 countries for the Beech Forests, which

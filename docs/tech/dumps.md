@@ -1188,9 +1188,13 @@ command line.
    `{{mapshape|wikidata=…}}` on those regions' Wikivoyage pages lists, read
    with the mapshape match's own parser from the kept copy of English
    Wikivoyage, none while no copy is kept; and the items of the places
-   Bridges & engineering marvels offers, whose line step 8 reads, `lined`,
-   ADR-0212; and the items of the squares Squares & streets offers, whose
-   area step 9 reads, `surfaced`, ADR-0232; all written as `drawn-items.txt`,
+   Bridges & engineering marvels admits, whose line step 8 reads, `lined`,
+   ADR-0212; and the items of the squares Squares & streets admits, whose
+   area step 9 reads, `surfaced`, ADR-0232; an arrival still waiting for a
+   curator is among those two, so a waiting square's review card shows its
+   surface and a waiting bridge holds its line for its placement (no card
+   draws a line yet, #1969), and a refused record is not (`membershipAdmittedInKindSql`, ADR-0235);
+   all written as `drawn-items.txt`,
    ADR-0157, ADR-0158), and for a way that is a street item's line (step 4,
    ADR-0194): a point for a node; a
    closed way's area, or its line where the area is not valid; an open way's
@@ -1245,7 +1249,7 @@ command line.
    has its shape from the next build.
 8. **The lines** (`writeLines`, `db/pathWriter.ts`, ADR-0212). Then one
    statement writes the line of each place Bridges & engineering marvels
-   offers on its record (`record_geometries`, role `line`, through
+   admits, passed by a curator or waiting for one (ADR-0235), on its record (`record_geometries`, role `line`, through
    `db/recordGeometryWriter.ts`, ADR-0232 decision 2), from the objects
    carrying its item within 5 km of its point (`LINE_REACH_M`) that draw the
    structure itself: a way that is a highway, a railway, a dam or a bridge, an
@@ -1257,7 +1261,7 @@ command line.
    credit (ADR-0059), and its `read_at` is the instant the layer is current
    to. The place's `path` is a copy of the line it shows, the first source in
    display order or a curator's choice (`place_ground_views()`). A place
-   whose objects are gone, or that the kind no longer offers, loses its line,
+   whose objects are gone, or that the kind refuses, loses its line,
    unless the place shows it under a curator's claim, which keeps it marked
    missing (ADR-0146 decision 4). Then every
    place a line decides is placed again in every world view with geometry
@@ -1270,10 +1274,15 @@ command line.
    not; a failure to read the lines or to place them is a note too, and the
    layer stays. Measured on build 74's objects on 2026-11-15: 194 of the 233
    offered places take a line, from 687 objects of about 30 thousand points,
-   0.5 MB of geometry over a 12 GB layer.
+   0.5 MB of geometry over a 12 GB layer. With the arrivals waiting for a
+   curator (ADR-0235), on build 82's objects on 2026-12-03, the kind's items
+   kept whole grow from 233 to 1,343 and the objects carrying them from 761
+   to 3,327; the statement hands the items to the layer's item index as one
+   array, which keeps it at about 60 ms.
 9. **The outlines** (`writeSiteOutlines`, `services/sync/osm/siteOutlines.ts`,
    ADR-0232 decision 2). One statement writes the outline of each World
-   Heritage site and each square on its record, through the same writer: a
+   Heritage site and each square its kind admits, passed by a curator or
+   waiting for one (ADR-0235), on its record, through the same writer: a
    site's from the areas tagged with its number (`ref:whc=233`, or `233rev`),
    a square's from the areas carrying its item, or drawn as its line, within
    1 km of its point. Only area geometry is an outline, never a hull
@@ -1463,7 +1472,9 @@ is `whatTheKeptNeeds` (`keepers.ts`). It reads two things:
   (`STREET_REACH_M`, `STREET_HIGHWAYS`), and the cut's own choices: the cell
   of the street lines' polygon, the strategy and filter their ways are cut
   with, and what `osmium getid` cuts beside a named object (`STREET_CELL`,
-  `STREET_WAYS_CUT`, `PINNED_CUT`). Nothing is raised by hand: a
+  `STREET_WAYS_CUT`, `PINNED_CUT`), and the statements that choose which
+  records' items are kept whole for a line or a surface (`LINED_ITEMS_SQL`,
+  `SURFACED_ITEMS_SQL`, ADR-0235). Nothing is raised by hand: a
   change to any of them is a changed digest, and the card asks for *Update*,
   which brings the current planet forward and cuts the layer again with the
   new code. The lists a build reads from the catalogue (the items it draws
