@@ -11,6 +11,7 @@
 import {
   commemoratesOf, depictsOf, subjectLineOf, type CommemoratedSubject, type CommemorationVia,
 } from '@tyr/shared/commemorates';
+import { isOsmObject } from '@tyr/shared/identifiers';
 import { LOCATION_UNCHANGED_METERS } from '@tyr/shared/moves';
 import type { FieldEvidence, ProposedField } from '../../api/reviewQueue';
 import type { FactKind, FactRow } from './factRows';
@@ -146,7 +147,6 @@ export interface ReadFrom {
 const WIKIDATA_ITEM = /^Q[1-9]\d*$/;
 const WIKIDATA_PROPERTY = /^P[1-9]\d*$/;
 const WHC_ID = /^[1-9]\d*(?:bis|ter)?$/;
-const OSM_OBJECT = /^(node|way|relation)\/[1-9]\d*$/;
 
 /** A Wikidata property as the card says it: its English label, then its id. */
 const PROPERTY_WORDS: Record<string, string> = {
@@ -209,7 +209,7 @@ export function evidenceSource(evidence: FieldEvidence): ReadFrom | null {
       detail: evidence.statement === 'short_description_en' ? UNESCO_TEXT_CREDIT : null,
     };
   }
-  if (evidence.door === 'openstreetmap' && OSM_OBJECT.test(evidence.of)) {
+  if (evidence.door === 'openstreetmap' && isOsmObject(evidence.of)) {
     return { label: `OpenStreetMap ${evidence.of}`, href: `https://www.openstreetmap.org/${evidence.of}`, detail: '© OpenStreetMap contributors' };
   }
   return null;

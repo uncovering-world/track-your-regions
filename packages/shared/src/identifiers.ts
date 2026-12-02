@@ -8,6 +8,13 @@
  * a button that always fails.
  */
 
+/**
+ * An OpenStreetMap object as a person quotes it and every reference the
+ * catalogue stores names it: `way/313659704`, the Pergamon Museum's building.
+ * The schema's `source_id_fits_scheme('osm-object', …)` states the same shape.
+ */
+const OSM_OBJECT = /^(node|way|relation)\/[1-9]\d*$/;
+
 /** The schemes a place's identifier may be of: `place_identifiers.scheme`. */
 export const IDENTIFIER_SCHEMES = ['wikidata', 'whc', 'osm'] as const;
 export type IdentifierScheme = (typeof IDENTIFIER_SCHEMES)[number];
@@ -21,7 +28,7 @@ export type IdentifierScheme = (typeof IDENTIFIER_SCHEMES)[number];
 export const IDENTIFIER_SHAPES: Record<IdentifierScheme, RegExp> = {
   wikidata: /^Q\d+$/,
   whc: /^\d+[a-z]*(-\d+)?$/,
-  osm: /^(node|way|relation)\/\d+$/,
+  osm: OSM_OBJECT,
 };
 
 /** Whether `value` has the shape of an identifier of `scheme`. */
@@ -42,9 +49,11 @@ export type IdentifierWord = (typeof IDENTIFIER_WORDS)[number];
  * (ADR-0198). A World Heritage property's number (`383`), a component's
  * reference (`383bis-001`), a Wikidata item, a Wikidata statement's id, and a
  * curator's own key (`curator-<user>-<n>`), which a record a curator made
- * carries under any source.
+ * carries under any source; and an OpenStreetMap object, which a source's
+ * outline or line names it was read from (`record_geometries.object_refs`,
+ * ADR-0232 decision 2).
  */
-export const SOURCE_ID_SCHEMES = ['whc-site', 'whc-component', 'wikidata', 'wikidata-statement', 'curator'] as const;
+export const SOURCE_ID_SCHEMES = ['whc-site', 'whc-component', 'wikidata', 'wikidata-statement', 'curator', 'osm-object'] as const;
 export type SourceIdScheme = (typeof SOURCE_ID_SCHEMES)[number];
 
 /**
@@ -61,4 +70,10 @@ export const SOURCE_ID_SHAPES: Record<SourceIdScheme, RegExp> = {
   wikidata: /^Q[1-9]\d*$/,
   'wikidata-statement': /^Q[1-9]\d*\$[0-9A-Fa-f-]+$/,
   curator: /^curator-\d+-\d+$/,
+  'osm-object': OSM_OBJECT,
 };
+
+/** Whether `ref` names an OpenStreetMap object (`node/…`, `way/…`, `relation/…`): never a bare number. */
+export function isOsmObject(ref: string): boolean {
+  return OSM_OBJECT.test(ref);
+}
