@@ -1124,6 +1124,7 @@ export interface OsmLayerBuildsRow {
   selection: string[] | null;
   streets: number | null;
   streets_lined: number | null;
+  rules: string | null;
 }
 
 /** The table `osm_objects`. */
