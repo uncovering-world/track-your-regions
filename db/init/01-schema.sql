@@ -6451,6 +6451,8 @@ COMMENT ON COLUMN workbench.osm_layer_builds.streets IS 'How many of Squares & s
 COMMENT ON COLUMN workbench.osm_layer_builds.streets_lined IS 'How many of those candidates the build kept at least one line for (ADR-0194). NULL is a layer cut before ADR-0194.';
 COMMENT ON COLUMN workbench.osm_layer_builds.selection IS 'The selection the build kept objects by (LAYER_SELECTION, ADR-0191): one osmium tags-filter expression per key, such as amenity=place_of_worship,cafe,restaurant. A reader of a tag the build did not select treats the layer as not read for it. NULL is a layer cut before ADR-0191, which kept no venue it did not select for another tag.';
 COMMENT ON COLUMN workbench.osm_layer_builds.drawn IS 'The rule the build kept full geometries by (ADR-0136): {historic, manMade, boundary} value lists, with ruins and archaeological_site drawn by their presence. Every other object holds a point. NULL is a layer cut before ADR-0136, which kept every geometry whole.';
+ALTER TABLE workbench.osm_layer_builds ADD COLUMN IF NOT EXISTS rules TEXT;
+COMMENT ON COLUMN workbench.osm_layer_builds.rules IS 'The digest of what the code cut and loaded the layer by (layerRules.ts): the flex style, the selection and drawn files it reads, the street lines'' reach and highway types, and the cut''s own choices. The admin panel asks for an update when the code''s digest differs. NULL is a layer cut before it was recorded, read as current.';
 
 CREATE TABLE IF NOT EXISTS workbench.osm_objects (
     osm_type CHAR(1) NOT NULL,
