@@ -75,6 +75,7 @@ import { KindSeparation } from './KindSeparation';
 import { PlaceDatesSection } from './PlaceDatesSection';
 import { ClosuresSection } from './ClosuresSection';
 import { PlaceKinds } from './PlaceKinds';
+import { PlaceShapeField } from './PlaceShapeField';
 import { ReasonMenu, type Reasoned } from './ReasonMenu';
 import { REGION_REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
 import { typeOptionsFor } from '../../utils/experienceTypes';
@@ -128,7 +129,7 @@ function creditForPreview(editImageUrl: string, row: CurationTarget): ImageCredi
 /** What the edit form holds, named by the request body's keys (ADR-0076). */
 type EditFields = Required<Pick<Parameters<typeof editExperience>[1],
   'name' | 'subtitle' | 'description' | 'type' | 'imageUrl' | 'websiteUrl' | 'wikipediaUrl' | 'descriptionAdapted'
-  | 'commemorates' | 'depicts' | 'makers'>>;
+  | 'commemorates' | 'depicts' | 'makers' | 'shape'>>;
 
 /** The source whose run writes a place's description (ADR-0149). */
 const UNESCO_SOURCE_ID = 1;
@@ -247,6 +248,8 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
       depicts: subjectValues(detailQuery.data?.depicts),
       // Who made it and in what role, the same way (#2651).
       makers: makerValues(detailQuery.data?.makers),
+      // What it is on the map (#2652), off the detail read; the field waits for it.
+      shape: detailQuery.data?.shape ?? 'point',
     },
     resetKey: experience?.id ?? null,
     tidy: { name: tidyLabel, makers: tidyMakers },
@@ -421,6 +424,15 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
               {form.errors.type && <FormHelperText id={typeErrorId}>{form.errors.type}</FormHelperText>}
             </FormControl>
           )}
+          {/* What it is on the map, which a curator's choice sets over the kind's rule
+              for its type, read under the type it follows from (#2652). */}
+          <PlaceShapeField
+            value={form.values.shape}
+            onChange={shape => form.set('shape', shape)}
+            detail={detailQuery.data}
+            kinds={experience.kinds ?? [{ kind_id: experience.kind_id, type: experience.type }]}
+            disabled={isPending}
+          />
           <Box>
             <TextField
               label="Image URL"

@@ -97,6 +97,9 @@ const mockedUnreject = unrejectExperience as unknown as ReturnType<typeof vi.fn>
 const OLD_PICTURE = 'https://whc.unesco.org/document/109141';
 const PORTAL_PAGE = 'https://whc.unesco.org/en/list/208';
 
+/** What the place's own read says of its shape: a point, by the kind's rule. */
+const SHAPE_READ = { shape: 'point', shape_by: 'kinds', holds_line: false, boundary_geojson: null } as const;
+
 const bamiyan: Experience = {
   id: 1,
   external_id: '208',
@@ -131,10 +134,11 @@ const bamiyan: Experience = {
 
 /**
  * The Type select: a combobox that is not a text box, which the Commemorates
- * field's search is.
+ * field's search is, nor the On the map select.
  */
 function typeSelect(): HTMLElement {
-  const select = screen.getAllByRole('combobox').find(element => element.tagName !== 'INPUT');
+  const onTheMap = screen.getByRole('combobox', { name: 'On the map' });
+  const select = screen.getAllByRole('combobox').find(element => element.tagName !== 'INPUT' && element !== onTheMap);
   expect(select, 'expected the Type select').toBeDefined();
   return select!;
 }
@@ -277,6 +281,7 @@ describe('CurationDialog clearing a field', () => {
     mockedDetail.mockReset();
     mockedDetail.mockResolvedValue({
       ...bamiyan,
+      ...SHAPE_READ,
       metadata: { website: PORTAL_PAGE, wikipediaUrl: 'https://en.wikipedia.org/wiki/Buddhas_of_Bamiyan' },
     });
   });
@@ -414,7 +419,7 @@ describe('CurationDialog through the form layer', () => {
   });
 
   it('shows a refusal under the field it names, and stays open', async () => {
-    mockedDetail.mockResolvedValue({ ...bamiyan, metadata: { website: PORTAL_PAGE } });
+    mockedDetail.mockResolvedValue({ ...bamiyan, ...SHAPE_READ, metadata: { website: PORTAL_PAGE } });
     mockedEdit.mockRejectedValue(new ApiError(
       'Validation error — imageUrl: Invalid url', 400, 'Validation error', undefined,
       [{ path: 'imageUrl', message: 'Invalid url' }],
@@ -432,8 +437,23 @@ describe('CurationDialog through the form layer', () => {
     expect(screen.queryByRole('alert')).toBeNull();
   });
 
+  it("sends the shape a curator chose on the map, and nothing while it is untouched (#2652)", async () => {
+    mockedDetail.mockResolvedValue({ ...bamiyan, ...SHAPE_READ, metadata: {} });
+    mockedEdit.mockResolvedValue({ success: true, experienceId: bamiyan.id, curatedFields: [] });
+    renderDialog();
+    const menu = await screen.findByRole('combobox', { name: 'On the map' });
+    await waitFor(() => expect(menu).not.toHaveAttribute('aria-disabled'));
+    expect(screen.getByText("Now: a point, by the kind's rule. Your choice will replace it.")).toBeInTheDocument();
+
+    fireEvent.mouseDown(menu);
+    fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: /^Shown by its parts/ }));
+    save();
+
+    await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(bamiyan.id, { shape: 'none' }));
+  });
+
   it('reads a refused type out with its select', async () => {
-    mockedDetail.mockResolvedValue({ ...bamiyan, metadata: {} });
+    mockedDetail.mockResolvedValue({ ...bamiyan, ...SHAPE_READ, metadata: {} });
     mockedEdit.mockRejectedValue(new ApiError(
       'Validation error — type: Invalid option', 400, 'Validation error', undefined,
       [{ path: 'type', message: 'Invalid option' }],
@@ -451,8 +471,8 @@ describe('CurationDialog through the form layer', () => {
     const renamed = 'Bamiyan Valley';
     const site = 'https://www.bamiyan.example/';
     mockedDetail
-      .mockResolvedValueOnce({ ...bamiyan, metadata: { website: PORTAL_PAGE } })
-      .mockResolvedValue({ ...bamiyan, name: renamed, metadata: { website: site } });
+      .mockResolvedValueOnce({ ...bamiyan, ...SHAPE_READ, metadata: { website: PORTAL_PAGE } })
+      .mockResolvedValue({ ...bamiyan, ...SHAPE_READ, name: renamed, metadata: { website: site } });
     mockedEdit.mockResolvedValue({ success: true, experienceId: bamiyan.id, curatedFields: ['name', 'metadata.website'] });
     // What the save's invalidation does to the detail read the dialog holds.
     vi.mocked(invalidateExperiences).mockImplementationOnce(queryClient => queryClient.invalidateQueries());
@@ -477,7 +497,7 @@ describe('CurationDialog through the form layer', () => {
 
     const typed = 'https://www.bamiyan.example/';
     fireEvent.change(screen.getByLabelText(/^Website URL/), { target: { value: typed } });
-    answer({ ...bamiyan, metadata: { website: PORTAL_PAGE, wikipediaUrl: 'https://en.wikipedia.org/wiki/Bamiyan' } });
+    answer({ ...bamiyan, ...SHAPE_READ, metadata: { website: PORTAL_PAGE, wikipediaUrl: 'https://en.wikipedia.org/wiki/Bamiyan' } });
 
     // The untouched link moves in; the typed one stays, and is what is sent.
     expect(await screen.findByDisplayValue('https://en.wikipedia.org/wiki/Bamiyan')).toBeInTheDocument();
@@ -516,7 +536,7 @@ describe('CurationDialog showing the picture it edits', () => {
 
   beforeEach(() => {
     mockedDetail.mockReset();
-    mockedDetail.mockResolvedValue({ ...onCommons, metadata: { website: PORTAL_PAGE } });
+    mockedDetail.mockResolvedValue({ ...onCommons, ...SHAPE_READ, metadata: { website: PORTAL_PAGE } });
   });
 
   it('draws the stored picture at a size the CDN holds, with its credit', () => {
@@ -601,7 +621,7 @@ describe('CurationDialog and whom a place commemorates (#2144)', () => {
   });
 
   it('sends the list whole once a subject is removed, and nothing while it is untouched', async () => {
-    mockedDetail.mockResolvedValue({ ...bamiyan, metadata: {}, commemorates: [pozharsky, minin] });
+    mockedDetail.mockResolvedValue({ ...bamiyan, ...SHAPE_READ, metadata: {}, commemorates: [pozharsky, minin] });
     mockedEdit.mockResolvedValue({ success: true, experienceId: bamiyan.id, curatedFields: ['subjects.commemorates'] });
     renderDialog();
     await screen.findByTitle('Remove Kuzma Minin');
@@ -617,7 +637,7 @@ describe('CurationDialog and whom a place commemorates (#2144)', () => {
   });
 
   it('sends an emptied list as one, the curator\'s word that the place commemorates nobody', async () => {
-    mockedDetail.mockResolvedValue({ ...bamiyan, metadata: {}, commemorates: [minin] });
+    mockedDetail.mockResolvedValue({ ...bamiyan, ...SHAPE_READ, metadata: {}, commemorates: [minin] });
     mockedEdit.mockResolvedValue({ success: true, experienceId: bamiyan.id, curatedFields: ['subjects.commemorates'] });
     renderDialog();
 
@@ -641,14 +661,14 @@ describe('CurationDialog and what a work depicts (#2421)', () => {
   });
 
   it('is not offered on a place no source that reads it holds', async () => {
-    mockedDetail.mockResolvedValue({ ...bamiyan, metadata: {}, commemorates: [], depicts: [] });
+    mockedDetail.mockResolvedValue({ ...bamiyan, ...SHAPE_READ, metadata: {}, commemorates: [], depicts: [] });
     renderDialog();
     await screen.findByText('Nobody named');
     expect(screen.queryByText('Depicts')).not.toBeInTheDocument();
   });
 
   it('is offered where a source that reads it holds the place still waiting for a curator', async () => {
-    mockedDetail.mockResolvedValue({ ...bamiyan, metadata: {}, commemorates: [], depicts: [] });
+    mockedDetail.mockResolvedValue({ ...bamiyan, ...SHAPE_READ, metadata: {}, commemorates: [], depicts: [] });
     vi.mocked(fetchPlaceKinds).mockResolvedValueOnce({ kinds: [
       { membershipId: 9, kindId: 3, kindName: 'Public art', type: null, state: 'waiting', reason: null, added: false },
     ] } as never);
@@ -663,13 +683,13 @@ describe('CurationDialog and what a work depicts (#2421)', () => {
     expect(await screen.findByLabelText('Add a figure')).toBeDisabled();
     expect(screen.getByLabelText('Add a person or event')).toBeDisabled();
 
-    answer({ ...bigVishnu, metadata: {}, commemorates: [], depicts: [garuda] });
+    answer({ ...bigVishnu, ...SHAPE_READ, metadata: {}, commemorates: [], depicts: [garuda] });
     await screen.findByTitle('Remove Garuda');
     expect(screen.getByLabelText('Add a figure')).toBeEnabled();
   });
 
   it('moves a figure read as commemorated to what the work depicts, and sends both lines', async () => {
-    mockedDetail.mockResolvedValue({ ...bigVishnu, metadata: {}, commemorates: [garuda], depicts: [] });
+    mockedDetail.mockResolvedValue({ ...bigVishnu, ...SHAPE_READ, metadata: {}, commemorates: [garuda], depicts: [] });
     mockedEdit.mockResolvedValue({ success: true, experienceId: bigVishnu.id, curatedFields: ['subjects.commemorates', 'subjects.depicts'] });
     renderDialog(bigVishnu);
     await screen.findByTitle('Remove Garuda');
@@ -684,7 +704,7 @@ describe('CurationDialog and what a work depicts (#2421)', () => {
   });
 
   it('sends an emptied list as one, the curator\'s word that the work shows no named figure', async () => {
-    mockedDetail.mockResolvedValue({ ...bigVishnu, metadata: {}, commemorates: [], depicts: [garuda] });
+    mockedDetail.mockResolvedValue({ ...bigVishnu, ...SHAPE_READ, metadata: {}, commemorates: [], depicts: [garuda] });
     mockedEdit.mockResolvedValue({ success: true, experienceId: bigVishnu.id, curatedFields: ['subjects.depicts'] });
     renderDialog(bigVishnu);
 
@@ -707,7 +727,7 @@ describe('CurationDialog and who made a place (#2651)', () => {
   });
 
   it('sends the whole list once a role changes: the foundry cast this copy', async () => {
-    mockedDetail.mockResolvedValue({ ...bamiyan, metadata: {}, commemorates: [], depicts: [], makers: [rodin, hebrard] });
+    mockedDetail.mockResolvedValue({ ...bamiyan, ...SHAPE_READ, metadata: {}, commemorates: [], depicts: [], makers: [rodin, hebrard] });
     mockedEdit.mockResolvedValue({ success: true, experienceId: bamiyan.id, curatedFields: ['makers'] });
     renderDialog();
 
@@ -724,7 +744,7 @@ describe('CurationDialog and who made a place (#2651)', () => {
   });
 
   it('sends nothing of a row added and left without a name', async () => {
-    mockedDetail.mockResolvedValue({ ...bamiyan, metadata: {}, commemorates: [], depicts: [], makers: [rodin] });
+    mockedDetail.mockResolvedValue({ ...bamiyan, ...SHAPE_READ, metadata: {}, commemorates: [], depicts: [], makers: [rodin] });
     renderDialog();
 
     fireEvent.click(await screen.findByRole('button', { name: 'Add a maker' }));
