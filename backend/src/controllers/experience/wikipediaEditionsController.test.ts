@@ -1,6 +1,6 @@
 /**
- * Which edition each English article opens in for a reader's languages
- * (#2209), worded from the Altes Museum's item as Wikidata links it.
+ * Which edition each article opens in for a reader's languages (#2209,
+ * #2717), worded from the Altes Museum's item as Wikidata links it.
  */
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -23,8 +23,8 @@ beforeEach(() => {
 describe('getWikipediaEditions', () => {
   it('answers each article with the first of the reader\'s languages its item has, and leaves out one with none', async () => {
     query.mockResolvedValue({ rows: [
-      { english: 'Altes Museum', wiki: 'dewiki', title: 'Altes Museum' },
-      { english: 'Altes Museum', wiki: 'ruwiki', title: 'Старый музей' },
+      { linked_wiki: 'enwiki', linked_title: 'Altes Museum', wiki: 'dewiki', title: 'Altes Museum' },
+      { linked_wiki: 'enwiki', linked_title: 'Altes Museum', wiki: 'ruwiki', title: 'Старый музей' },
     ] });
     const answer = await getWikipediaEditions({ query: { articles: [ALTES, ALTAR], languages: ['ru', 'de'] } });
 
@@ -34,34 +34,48 @@ describe('getWikipediaEditions', () => {
       language: 'ru',
     }]);
     const [, params] = query.mock.calls[0] as [string, unknown[]];
-    expect(params).toEqual([['Altes Museum', 'Pergamon Altar'], ['ruwiki', 'dewiki']]);
+    expect(params).toEqual([['enwiki', 'enwiki'], ['Altes Museum', 'Pergamon Altar'], ['ruwiki', 'dewiki']]);
   });
 
   it('asks only the languages ahead of English, and nothing for a reader who reads English first', async () => {
     query.mockResolvedValue({ rows: [] });
     await getWikipediaEditions({ query: { articles: [ALTES], languages: ['de', 'en', 'ru'] } });
-    expect((query.mock.calls[0] as [string, unknown[]])[1]).toEqual([['Altes Museum'], ['dewiki']]);
+    expect((query.mock.calls[0] as [string, unknown[]])[1]).toEqual([['enwiki'], ['Altes Museum'], ['dewiki']]);
 
     query.mockReset();
     expect(await getWikipediaEditions({ query: { articles: [ALTES], languages: ['en', 'ru'] } })).toEqual({ editions: [] });
     expect(query).not.toHaveBeenCalled();
   });
 
-  it('reads only English Wikipedia articles, never another address', async () => {
+  it('reads only Wikipedia articles, never another address', async () => {
     expect(await getWikipediaEditions({
-      query: { articles: ['https://de.wikipedia.org/wiki/Altes_Museum', 'https://example.com/wiki/Altes_Museum'], languages: ['ru'] },
+      query: { articles: ['https://example.com/wiki/Altes_Museum', 'https://en.wikipedia.org/w/index.php'], languages: ['ru'] },
     })).toEqual({ editions: [] });
     expect(query).not.toHaveBeenCalled();
+  });
+
+  it("answers a work's German article too, where it has no English one (#2717)", async () => {
+    // Bruegel's Head of an Old Peasant Woman in the Alte Pinakothek (Q3985190) has no English
+    // article, and its run links the German one: a reader of French is still offered the French.
+    const german = 'https://de.wikipedia.org/wiki/Kopf_einer_alten_B%C3%A4uerin';
+    query.mockResolvedValue({ rows: [
+      { linked_wiki: 'dewiki', linked_title: 'Kopf einer alten Bäuerin', wiki: 'frwiki', title: 'Tête de paysanne' },
+    ] });
+    const answer = await getWikipediaEditions({ query: { articles: [german], languages: ['fr'] } });
+    expect(answer.editions).toEqual([{
+      article: german, url: 'https://fr.wikipedia.org/wiki/T%C3%AAte_de_paysanne', language: 'fr',
+    }]);
+    expect((query.mock.calls[0] as [string, unknown[]])[1]).toEqual([['dewiki'], ['Kopf einer alten Bäuerin'], ['frwiki']]);
   });
 });
 
 describe('two spellings of one article', () => {
   it('answers each spelling the reader\'s links carry', async () => {
-    query.mockResolvedValue({ rows: [{ english: 'Altes Museum', wiki: 'ruwiki', title: 'Старый музей' }] });
+    query.mockResolvedValue({ rows: [{ linked_wiki: 'enwiki', linked_title: 'Altes Museum', wiki: 'ruwiki', title: 'Старый музей' }] });
     const spaced = 'https://en.wikipedia.org/wiki/Altes%20Museum';
     const answer = await getWikipediaEditions({ query: { articles: [ALTES, spaced], languages: ['ru'] } });
     expect(answer.editions.map(edition => edition.article)).toEqual([ALTES, spaced]);
-    expect((query.mock.calls[0] as [string, unknown[]])[1]).toEqual([['Altes Museum'], ['ruwiki']]);
+    expect((query.mock.calls[0] as [string, unknown[]])[1]).toEqual([['enwiki'], ['Altes Museum'], ['ruwiki']]);
   });
 });
 

@@ -138,7 +138,6 @@ describe('treasureOf', () => {
       from_site: null,
       kind_ids: [5],
       wikipedia_url: 'https://en.wikipedia.org/wiki/Mask_of_Agamemnon',
-      wikipedia_read: true,
       here_today: true,
       left_at: null,
     } as TreasureRow);
@@ -146,6 +145,5 @@ describe('treasureOf', () => {
     expect(work.found_at).toEqual({ qid: 'Q131594', label: 'Mycenae' });
     expect(work.made).toEqual({ year: -1600, month: null, day: null, span: null, circa: true });
     expect(work.wikipedia_url).toBe('https://en.wikipedia.org/wiki/Mask_of_Agamemnon');
-    expect(work.wikipedia_read).toBe(true);
   });
 });

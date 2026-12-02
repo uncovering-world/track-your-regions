@@ -363,8 +363,7 @@ describe('getReviewQueue', () => {
     expect(heldSql).toContain("COALESCE(part->>'storedName', part->'item'->>'name')");
     // The work's stored article, for the way out to the source its heading offers
     // (#1777), off the same row publishing resolves the work by.
-    expect(heldSql).toContain("'wikipediaUrl', work.wikipedia_url, 'wikipediaRead', work.wikipedia_read");
-    expect(heldSql).toContain('t.wikipedia_read_at IS NOT NULL AS wikipedia_read');
+    expect(heldSql).toContain("'wikipediaUrl', work.wikipedia_url,");
     expect(heldSql).toMatch(/SELECT t\.id, t\.name, [^;]*t\.wikipedia_url/);
   });
 
@@ -923,8 +922,8 @@ describe('getReviewQueue', () => {
   it('names each unread work by its own id, so the card can open it', async () => {
     // The contents card lists the works waiting under a museum, and a curator
     // deciding about twelve unread paintings needs somewhere to look each one up.
-    // The id is the work's Wikidata item, which is where the name links to and
-    // what the article link is resolved from (#806).
+    // The id is the work's Wikidata item, which is where the name links to (#806),
+    // and the article beside it is the one its run stored (#2717).
     const sql = await capturedQueueSql('contents');
     // One contiguous pattern over the works projection rather than two fragments
     // that could each be satisfied elsewhere in the statement: the id is a key of
@@ -932,9 +931,9 @@ describe('getReviewQueue', () => {
     // by fame is the works lateral's own, the points' orders by ordinal — and it
     // is read off the subquery that selects the treasure's columns.
     expect(sql).toMatch(
-      /'iconic', is_iconic,\s*(?:--[^\n]*\n\s*)*'externalId', external_id\s*\)\s*ORDER BY sitelinks_count DESC NULLS LAST, id\)/,
+      /'iconic', is_iconic,\s*(?:--[^\n]*\n\s*)*'externalId', external_id,\s*(?:--[^\n]*\n\s*)*'wikipediaUrl', wikipedia_url\s*\)\s*ORDER BY sitelinks_count DESC NULLS LAST, id\)/,
     );
-    expect(sql).toMatch(/t\.is_iconic, t\.sitelinks_count, t\.external_id,/);
+    expect(sql).toMatch(/t\.is_iconic, t\.sitelinks_count, t\.external_id,\s*t\.wikipedia_url,/);
   });
 
   it('limits a curator to what their scope reaches, for each of the three new kinds', async () => {

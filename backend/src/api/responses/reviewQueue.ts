@@ -29,7 +29,7 @@ import {
 import { CURATION_REASON_CODES } from '@tyr/shared/curationLog';
 import { AdmissionWhy } from './admission.js';
 import { CardCrowding, ContentKind, PlacementFailure } from './curation.js';
-import { DescriptionSource, ImageCredit, LinkedPlace, MadeDate, WorkVenue } from './experiences.js';
+import { DescriptionSource, ImageCredit, LinkedPlace, MadeDate, WorkArticle, WorkVenue } from './experiences.js';
 
 export const RegionCrossing = z.strictObject({
   worldView: z.string().describe('The hierarchy whose regions the move crosses.'),
@@ -149,10 +149,7 @@ export const HeldPart = z.strictObject({
   imageUrl: z.string().nullable().optional(),
   imageCredit: ImageCredit.nullable().optional(),
   treasureType: z.string().nullable().optional(),
-  wikipediaUrl: z.string().nullable().optional().describe("The work's stored Wikipedia article (#1777); null on a place."),
-  wikipediaRead: z.boolean().nullable().optional().describe(
-    'Whether a works run has read the article: a null article read means no English one, unread means not looked up yet.',
-  ),
+  wikipediaUrl: WorkArticle.optional(),
 }).describe(
   "One part of an object whose field a gated run held (ADR-0037), with what the stored row adds. The row's fields"
   + ' are null where no offered row answers to the record.',
@@ -168,6 +165,7 @@ export const CountedWork = z.strictObject({
   imageCredit: ImageCredit.nullable().optional(),
   made: MadeDate.nullable(),
   externalId: z.string().describe("The source's own id for the work: a Wikidata QID for everything stored today."),
+  wikipediaUrl: WorkArticle.optional(),
 }).describe('A famous work the kind\'s rule weighed.');
 export type CountedWork = z.infer<typeof CountedWork>;
 
@@ -211,6 +209,7 @@ export const PendingWork = z.strictObject({
       + ' read off this museum\'s placement of the work.'),
   sitelinks: z.number().int().nullable().optional()
     .describe('How many Wikipedia language editions write about the work (ADR-0082).'),
+  wikipediaUrl: WorkArticle.optional(),
 }).describe('An unread work under a row readers already see.');
 export type PendingWork = z.infer<typeof PendingWork>;
 
@@ -278,6 +277,7 @@ export const RefusedWork = z.strictObject({
   artistsCurated: z.boolean(),
   made: MadeDate.nullable(),
   externalId: z.string().optional(),
+  wikipediaUrl: WorkArticle.optional(),
   curatedFields: z.array(z.string()).nullable().optional(),
   refusedAt: timestamp.nullable(),
   refusedBy: z.string().nullable(),

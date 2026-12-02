@@ -2,18 +2,19 @@
  * Every Wikipedia edition's article about the items the catalogue links
  * (#2209), kept where a reader route may read it.
  *
- * A place's and a work's link is one English article (`metadata.wikipediaUrl`,
- * `treasures.wikipedia_url`), while the item behind it is written about in
- * about 27 editions: the Altes Museum's in 44, Russian, German and Greek among
- * them. Those editions are in the local Wikidata subset's sitelinks, which no
+ * A place's link is one English article (`metadata.wikipediaUrl`), and a
+ * work's one article in the edition its run chose (`treasures.wikipedia_url`,
+ * English where it has one, #2717), while the item behind it is written about
+ * in about 27 editions: the Altes Museum's in 44, Russian, German and Greek
+ * among them. Those editions are in the local Wikidata subset's sitelinks, which no
  * reader or curator route reads (ADR-0124), so the end of every real run copies
  * them into the serving table `wikipedia_editions`.
  *
- * The item is found by the English article the catalogue shows, never by the
- * id a source knows the place by: a place shows the article of the item a
- * curator or a rule chose for it (#1963, #1964, ADR-0094), and the languages a
- * reader switches among are that article's. An English title the subset does
- * not hold leaves its link English.
+ * The item is found by the article the catalogue shows, by its edition and
+ * title, never by the id a source knows the place by: a place shows the
+ * article of the item a curator or a rule chose for it (#1963, #1964,
+ * ADR-0094), and the languages a reader switches among are that article's. A
+ * title the subset does not hold leaves its link as it is.
  *
  * The table is replaced whole in one transaction: a run cannot tell which
  * items another source's runs gave or took away a link since the last one, and
@@ -28,26 +29,33 @@
 import type { PoolClient } from 'pg';
 import { pool } from '../../db/index.js';
 import { articleOf } from '../wikipediaCoordinate.js';
+import { wikiOfHost } from '../wikipediaEditionNames.js';
 import { NOT_WIKIPEDIA } from './subset/kit.js';
 
-/** Every English article a place, a part or a work links: what the editions are kept for. */
-async function linkedEnglishTitles(client: PoolClient): Promise<string[]> {
+/**
+ * Every article a place, a part or a work links, as the sites and titles of
+ * the subset's sitelinks (`enwiki`, `dewiki`): what the editions are kept for.
+ * A place links an English article; a work, the one its run chose.
+ */
+async function linkedArticles(client: PoolClient): Promise<{ sites: string[]; titles: string[] }> {
   const result = await client.query<{ url: string }>(
     `SELECT metadata->>'wikipediaUrl' AS url FROM experiences
       WHERE metadata->>'wikipediaUrl' LIKE 'https://en.wikipedia.org/wiki/%'
      UNION
-     SELECT wikipedia_url FROM treasures WHERE wikipedia_url LIKE 'https://en.wikipedia.org/wiki/%'`,
+     SELECT wikipedia_url FROM treasures WHERE wikipedia_url LIKE 'https://%.wikipedia.org/wiki/%'`,
   );
-  const titles = new Set<string>();
+  const linked = new Map<string, { site: string; title: string }>();
   for (const { url } of result.rows) {
     const article = articleOf(url);
-    if (article?.wiki === 'en') titles.add(article.title);
+    if (!article) continue;
+    const site = wikiOfHost(article.wiki);
+    linked.set(`${site}|${article.title}`, { site, title: article.title });
   }
-  return [...titles];
+  return { sites: [...linked.values()].map((a) => a.site), titles: [...linked.values()].map((a) => a.title) };
 }
 
 /**
- * Copies the editions of every item whose English article the catalogue links
+ * Copies the editions of every item whose article the catalogue links
  * from the subset into `wikipedia_editions`, replacing what it held. Answers
  * how many items and editions it kept, or null where the subset holds no
  * sitelinks and nothing was replaced.
@@ -70,11 +78,12 @@ export async function refreshWikipediaEditions(): Promise<{ items: number; editi
     await client.query('LOCK TABLE wikipedia_editions IN SHARE ROW EXCLUSIVE MODE');
     // Read under the lock: a refresh that waited for another's must keep what
     // the catalogue links now, not what it linked before the wait.
-    const titles = await linkedEnglishTitles(client);
+    const { sites, titles } = await linkedArticles(client);
     await client.query('DELETE FROM wikipedia_editions');
     const kept = await client.query<{ items: number; editions: number }>(
       `WITH items AS (
-         SELECT DISTINCT s.id FROM wikidata_sitelinks s WHERE s.site = 'enwiki' AND s.title = ANY($1::text[])
+         SELECT DISTINCT s.id FROM unnest($3::text[], $1::text[]) AS a(site, title)
+           JOIN wikidata_sitelinks s ON s.site = a.site AND s.title = a.title
        ), written AS (
          INSERT INTO wikipedia_editions (item, wiki, title)
          SELECT l.id, l.site, l.title FROM wikidata_sitelinks l JOIN items ON items.id = l.id
@@ -82,7 +91,7 @@ export async function refreshWikipediaEditions(): Promise<{ items: number; editi
          RETURNING item
        )
        SELECT count(DISTINCT item)::int AS items, count(*)::int AS editions FROM written`,
-      [titles, NOT_WIKIPEDIA],
+      [titles, NOT_WIKIPEDIA, sites],
     );
     await client.query('COMMIT');
     return kept.rows[0];
