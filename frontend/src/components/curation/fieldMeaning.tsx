@@ -46,6 +46,7 @@ import { dayWords } from '../shared/DayChoice';
 import type { MadeDate } from '../../api/experiences';
 import { spanText } from '../../utils/heritageWords';
 import { extentLabel } from '../shared/ExtentLine';
+import { SHAPE_CHOICES } from '../shared/PlaceShapeField';
 import { PictureFact } from './PictureFact';
 import { MoveFact } from './MoveFact';
 import { CheckedWebsite } from './CheckedWebsite';
@@ -687,6 +688,13 @@ const MEANINGS: Record<string, FieldMeaning> = {
     what: 'Who made the place and the part each played: made by, architect, engineer, cast by. Read from Wikidata’s “creator” and “architect”. The Arc de Triomphe has four architects; the Lincoln Memorial was made by Daniel Chester French to Henry Bacon’s design.',
     whenItChanges: 'A maker added or dropped on Wikidata, or given another role. Check that a foundry is not named as the maker: Rodin made The Thinker, and the foundry only cast this copy.',
     render: value => makersSentence(value) ?? 'nobody recorded',
+  },
+  // A curator's choice of what the place is on the map, from the curate dialog (#2652).
+  shape: {
+    label: 'on the map',
+    what: 'What the place is on the map: a point, an area, a line, or shown by its parts. The kind’s rule sets it from the type: Naqsh-e Jahan Square is an area, and the Øresund Bridge a line. A curator’s choice replaces it.',
+    whenItChanges: 'A curator chose another shape. No run moves it back.',
+    render: value => SHAPE_CHOICES.find(choice => choice.value === value)?.label ?? String(value),
   },
   'metadata.sitelinksCount': {
     label: 'language editions',
