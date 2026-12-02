@@ -214,6 +214,47 @@ describe('getWorldPoints', () => {
       expect(body.kinds).toEqual([null]);
     });
 
+    it('draws a place standing on its line at its pin, once, however many points it shows (#2652)', async () => {
+      // The Øresund Bridge pinned on its deck: each of its points is drawn at
+      // that pin, so one row of the place's own arm stands for them all.
+      const deck = { lng: 12.8298, lat: 55.57468, arm: 0, experience_id: 40698, grounded_place: 40698,
+        experience_name: 'Øresund Bridge', kinds: [] };
+      const body = await answer([{ ...deck, location_id: 81001 }, { ...deck, location_id: 81002 },
+        { lng: 1, lat: 2, location_id: 7, arm: 0, experience_id: 5, grounded_place: null, experience_name: 'Another place', kinds: [] }],
+      { detail: 'markers' });
+      expect(body.locationId).toEqual([81001, 7]);
+
+      // And a whole's row of its second point joins the pin, with the whole's kinds.
+      const whole = { lng: 12.85, lat: 55.57, location_id: 81002, arm: 1, experience_id: 9100, grounded_place: null,
+        experience_name: 'A whole the bridge is a part of', kinds: [{ kind_id: 1, type: 'cultural', kind_priority: 1 }] };
+      const joined = await answer([{ ...deck, location_id: 81001, kinds: [{ kind_id: 8, type: 'bridge', kind_priority: 8 }] },
+        { ...deck, location_id: 81002 }, whole], { detail: 'markers' });
+      expect(joined.locationId).toEqual([81001]);
+      expect(joined.experienceId).toEqual([40698]);
+      expect(joined.kinds).toEqual([[{ kindId: 1, type: 'cultural' }, { kindId: 8, type: 'bridge' }]]);
+
+      // Whichever arm streams first: the whole's row ahead of the bridge's own.
+      const wholeFirst = await answer([whole, { ...deck, location_id: 81001, kinds: [{ kind_id: 8, type: 'bridge', kind_priority: 8 }] },
+        { ...deck, location_id: 81002 }], { detail: 'markers' });
+      expect(wholeFirst.experienceId).toEqual([40698]);
+      expect(wholeFirst.lng).toEqual([deck.lng]);
+      expect(wholeFirst.kinds).toEqual([[{ kindId: 1, type: 'cultural' }, { kindId: 8, type: 'bridge' }]]);
+      const heatWholeFirst = await answer([{ lng: 12.85, lat: 55.57, location_id: 81001, grounded_place: null },
+        { lng: 12.83, lat: 55.57, location_id: 81001, grounded_place: 40698 }]);
+      expect(heatWholeFirst.lng).toEqual([12.83]);
+      const heat = await answer([{ lng: 12.83, lat: 55.57, location_id: 81001, grounded_place: 40698 },
+        { lng: 12.83, lat: 55.57, location_id: 81002, grounded_place: 40698 }, { lng: 1, lat: 2, location_id: 7, grounded_place: null }]);
+      expect(heat.count).toBe(2);
+    });
+
+    it("asks the box of where the place's own row is drawn, its pin when it stands on its ground (#2652)", async () => {
+      const [own, parts] = (await ask({ bbox: '12,55,13.5,56', detail: 'markers' })).sql.split('UNION ALL');
+      expect(own).toContain('ST_Intersects(CASE WHEN e.extent IS NOT NULL THEN e.pin ELSE el.location END, ST_MakeEnvelope');
+      expect(own).toMatch(/CASE WHEN e\.extent IS NOT NULL THEN el\.experience_id END AS grounded_place/);
+      expect(parts).toContain('ST_Intersects(el.location, ST_MakeEnvelope');
+      expect(parts).toContain('NULL::int AS grounded_place');
+    });
+
     it('counts a point both arms read once in the heat too', async () => {
       const body = await answer([{ lng: -5.99, lat: 37.39, location_id: 13546 }, { lng: 1, lat: 2, location_id: 7 },
         { lng: -5.99, lat: 37.39, location_id: 13546 }]);
