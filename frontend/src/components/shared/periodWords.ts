@@ -36,9 +36,8 @@ function yearWords(signed: number): string {
 
 /**
  * Whether the source's span reads as "about" its year rather than as the span:
- * a decade the year does not open (the Mona Lisa, 1503 stated to the decade,
- * reads "about 1503", never "1500s", which a reader takes for the whole
- * century), a decade before the common era (the Discobolus, "about 450 BC":
+ * a decade the year does not open (a work stated as 1503 to the decade reads
+ * "about 1503", never "1500s", which a reader takes for the whole century), a decade before the common era (the Discobolus, "about 450 BC":
  * "450s BC" runs backwards), and anything coarser than a millennium (the
  * Clacton Spear, "about 400,000 BC", never "400th millennium BC").
  */

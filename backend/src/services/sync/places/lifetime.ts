@@ -125,7 +125,7 @@ interface Read {
 }
 
 /** What is read as a date: a statement of a lifetime property, or an event's dated qualifier. */
-type Stated = Pick<DatedStatement, 'time' | 'julian' | 'circa' | 'statement'> & Pick<Read, 'property'>;
+type Stated = Pick<DatedStatement, 'time' | 'julian' | 'circa' | 'earliest' | 'statement'> & Pick<Read, 'property'>;
 
 /** A statement's id in the shape the tables hold (`Q214944$899b…`), or null for one in any other. */
 function statementId(id: string): string | null {

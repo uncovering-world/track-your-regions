@@ -75,6 +75,8 @@ export interface DatedStatement {
   julian: boolean;
   /** The statement says the date is approximate (`P1480` circa). */
   circa: boolean;
+  /** An inception's earliest date (`P1319`), which a time coarser than a year is read from (`StatedDate`). */
+  earliest?: StatedTime | null;
   /** The statement's id (`Q214944$899b…`), as Wikidata's JSON gives it. */
   statement: string;
 }
@@ -193,11 +195,32 @@ function isJulian(value: CompactValue): boolean {
   return typeof model === 'string' && model.endsWith(`/${JULIAN_CALENDAR}`);
 }
 
-/** A statement's time as a date reads it (`StatedDate`, `../statedDate.ts`), or null where it gives none. */
-export function statedDateOf(statement: CompactStatement): { time: StatedTime; julian: boolean; circa: boolean } | null {
+/**
+ * The bound an inception is read from, of two earliest dates its statement
+ * carries (`P1319`): one to the year or finer before a coarser one, which says
+ * no year (`dateOfStatement`), then the earlier. The 1500s bounded from the
+ * 1500s and from 1503 are read from 1503, whichever the source lists first.
+ */
+export function earlierBound(a: StatedTime | null, b: StatedTime | null): StatedTime | null {
+  if (!a || !b) return a ?? b;
+  const aYear = a.precision >= 9;
+  if (aYear !== b.precision >= 9) return aYear ? a : b;
+  return b.year < a.year ? b : a;
+}
+
+/** The earliest date a statement bounds its time by (`P1319`, `earlierBound`), or null where it states none. */
+export function earliestOf(statement: CompactStatement): StatedTime | null {
+  return timesOf(statement.qualifiers?.P1319 ?? []).reduce<StatedTime | null>(earlierBound, null);
+}
+
+/** An inception's time as a date reads it (`StatedDate`, `../statedDate.ts`), or null where it gives none. */
+export function statedDateOf(statement: CompactStatement): Pick<DatedStatement, 'time' | 'julian' | 'circa' | 'earliest'> | null {
   const time = timeOf(statement.value);
   if (!time) return null;
-  return { time, julian: isJulian(statement.value), circa: (statement.qualifiers?.P1480 ?? []).includes(CIRCA) };
+  return {
+    time, julian: isJulian(statement.value), circa: (statement.qualifiers?.P1480 ?? []).includes(CIRCA),
+    earliest: earliestOf(statement),
+  };
 }
 
 /**
@@ -227,7 +250,8 @@ function datedStatementsOf(claims: Record<string, CompactStatement[]>): DatedSta
     const time = value && timeOf(value);
     if (!value || !time) return [];
     const circa = (statement.qualifiers?.P1480 ?? []).includes(CIRCA);
-    return [{ property, time, julian: isJulian(value), circa, statement: statement.id }];
+    const earliest = property === 'P571' ? earliestOf(statement) : null;
+    return [{ property, time, julian: isJulian(value), circa, earliest, statement: statement.id }];
   }));
 }
 
