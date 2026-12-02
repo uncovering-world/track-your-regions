@@ -160,8 +160,9 @@ export interface CategoryMembers {
    * dig that one find names in situ is in the graph exactly as a museum is. A
    * row a class pool or a resolved venue really did vouch for passes the gate
    * by construction — an archaeology museum class and a venue's own class are
-   * both under `museum` — so asking every member costs nothing and leaves no
-   * road in.
+   * both among the museum classes `fetchMuseumClasses` reads
+   * (`MUSEUM_CLASS_ROOTS`) — so asking every member costs nothing and leaves
+   * no road in.
    */
   judged: Set<string>;
   /**

@@ -609,8 +609,10 @@ describe('the lifetimes a run reads on the live service (#1719)', () => {
     const node = (id: string) => ({ type: 'uri', value: `http://www.wikidata.org/entity/statement/${id}` });
     const dated = (qid: string, property: string, at: string, precision: string) =>
       ({ e: e(qid), datedProperty: lit(property), datedStatement: node(`${qid}-${property}`), dated: lit(at), datedPrecision: lit(precision) });
-    // The museum tree holds art museum; the destroyed tree holds itself.
-    const trees: Record<string, string[]> = { Q33506: ['Q33506', 'Q207694'], Q19860854: ['Q19860854'], Q4140840: ['Q4140840'] };
+    // The museum tree holds art museum, the historic house museum's tree itself; the destroyed tree holds itself.
+    const trees: Record<string, string[]> = {
+      Q33506: ['Q33506', 'Q207694'], Q2087181: ['Q2087181'], Q19860854: ['Q19860854'], Q4140840: ['Q4140840'],
+    };
     const sparql = vi.fn(async (query: string, options?: { kind?: string }) => {
       if (options?.kind === 'classes') {
         const root = /wd:(Q\d+)/.exec(query)?.[1] as string;
@@ -623,17 +625,23 @@ describe('the lifetimes a run reads on the live service (#1719)', () => {
         // A palace typed a destroyed building, 1451 to 1950, which a museum once named as a venue.
         { e: e('Q170119'), known: lit('9') }, { e: e('Q170119'), class: e('Q15848826') }, { e: e('Q170119'), class: e('Q19860854') },
         dated('Q170119', 'P571', '1451-01-01T00:00:00Z', '9'), dated('Q170119', 'P576', '1950-01-01T00:00:00Z', '9'),
+        // A constructed historic house museum, a class the tree under museum does not reach, 1900 to 2010.
+        { e: e('Q100000002'), known: lit('3') }, { e: e('Q100000002'), class: e('Q2087181') },
+        dated('Q100000002', 'P571', '1900-01-01T00:00:00Z', '9'), dated('Q100000002', 'P576', '2010-01-01T00:00:00Z', '9'),
       ];
     });
-    const read = await readLifetimes(sparql, [{ key: 'gallery', qid: 'Q7356779' }, { key: 'palace', qid: 'Q170119' }], {
-      end: venueEnd, membership: { house: 'Q33506' },
-    });
+    const read = await readLifetimes(sparql, [
+      { key: 'gallery', qid: 'Q7356779' }, { key: 'palace', qid: 'Q170119' }, { key: 'houseMuseum', qid: 'Q100000002' },
+    ], { end: venueEnd, membership: { houses: ['Q33506', 'Q2087181'] } });
     const gallery = read.get('gallery');
     expect(gallery?.place.stood).toEqual([open(on(1999, { property: 'P571' }))]);
     expect(gallery?.membership).toEqual([until(on(1999, { property: 'P571' }), on(2016, { month: 8, day: 31, property: 'P576' }), 'closed')]);
     const palace = read.get('palace');
     expect(palace?.place.stood).toEqual([until(on(1451, { property: 'P571' }), on(1950, { property: 'P576' }), 'destroyed')]);
     expect(palace?.membership).toEqual([]);
+    // The house museum is the house it is of, by a root beside museum: its end is the museum's closing.
+    expect(read.get('houseMuseum')?.membership)
+      .toEqual([until(on(1900, { property: 'P571' }), on(2010, { property: 'P576' }), 'closed')]);
   });
 
   it('reads a ruin as standing, a failure event by its class and an unknown end by its point in time (#2683)', async () => {

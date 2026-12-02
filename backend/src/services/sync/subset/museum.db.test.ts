@@ -1,7 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { pool } from '../../../db/index.js';
 import {
-  fetchBroadPool, fetchClassPool, fetchEntityDetails, fetchEntityEdges, fetchMuseumParts, fetchVenueStatements,
+  fetchBroadPool, fetchClassPool, fetchEntityDetails, fetchEntityEdges, fetchMuseumClasses, fetchMuseumParts,
+  fetchVenueStatements,
 } from '../museum/queries.js';
 import { fetchVenueHoldings, fetchWorksByIds } from '../museum/venueSideQueries.js';
 import { closedForGood } from './museum.js';
@@ -17,7 +18,10 @@ import { subsetOnlyDoor } from './reader.js';
  * time is no value, and carries a deprecated location and an unknown one;
  * the Louvre is a museum with a point, part of the palace; Frick Madison
  * (Q105979668), an art museum with a point, is part of the Frick Collection
- * (Q682827) by a statement with no qualifiers and closed in 2024.
+ * (Q682827) by a statement with no qualifiers and closed in 2024; Windsor
+ * Castle (Q42646) is part of the Royal Collection (Q1459037) and typed a
+ * historic house museum (Q2087181) alone, a class Wikidata makes an instance
+ * of museum rather than a subclass.
  */
 
 const door = subsetOnlyDoor();
@@ -32,6 +36,9 @@ const FRANCE = 'Q142';
 const FRICK = 'Q682827';
 const FRICK_MADISON = 'Q105979668';
 const ART_MUSEUM = 'Q207694';
+const ROYAL_COLLECTION = 'Q1459037';
+const WINDSOR = 'Q42646';
+const HISTORIC_HOUSE_MUSEUM = 'Q2087181';
 
 const statement = (id: string, value: unknown, extra: Record<string, unknown> = {}) => ({ id, value, ...extra });
 const point = (latitude: number, longitude: number) => ({
@@ -79,6 +86,14 @@ const ENTITIES: Array<[string, number, Record<string, unknown>]> = [
     },
     sitelinks: {},
   }],
+  [WINDSOR, 85, {
+    claims: {
+      P31: [statement('W1', HISTORIC_HOUSE_MUSEUM)],
+      P625: [statement('W2', point(51.483889, -0.604444))],
+      P361: [statement('W3', ROYAL_COLLECTION)],
+    },
+    sitelinks: {},
+  }],
 ];
 
 /** Every Wikipedia edition counted, so each item clears the pool's floor of ten. */
@@ -97,9 +112,11 @@ beforeAll(async () => {
        ($4, 'P276', 'M3', 0, $1, NULL, NULL), ($4, 'P276', 'M4', 0, $3, NULL, $6),
        ($4, 'P276', 'M5', -1, $7, NULL, NULL), ($4, 'P276', 'M11', 0, $3, NULL, $8),
        ($9, 'P279', 'C1', 0, $2, NULL, NULL), ($10, 'P31', 'F1', 0, $9, NULL, NULL),
-       ($11, 'P31', 'K1', 0, $9, NULL, NULL), ($11, 'P361', 'K4', 0, $10, NULL, NULL)`,
+       ($11, 'P31', 'K1', 0, $9, NULL, NULL), ($11, 'P361', 'K4', 0, $10, NULL, NULL),
+       ($12, 'P31', 'H1', 0, $2, NULL, NULL), ($13, 'P31', 'W1', 0, $12, NULL, NULL),
+       ($13, 'P361', 'W3', 0, $14, NULL, NULL)`,
     [LOUVRE, MUSEUM, PALACE, MONA_LISA, PAINTING, JSON.stringify(ENDED), FRANCE, JSON.stringify(OPEN_ENDED),
-      ART_MUSEUM, FRICK, FRICK_MADISON],
+      ART_MUSEUM, FRICK, FRICK_MADISON, HISTORIC_HOUSE_MUSEUM, WINDSOR, ROYAL_COLLECTION],
   );
   for (const id of [LOUVRE, MONA_LISA]) {
     for (const language of EDITIONS) {
@@ -167,6 +184,16 @@ describe('Art Museums read from the subset (#1460)', () => {
     // a house the whole has closed is no part (#1617).
     expect((await fetchMuseumParts(door, [PALACE])).get(PALACE)).toEqual([{ qid: LOUVRE, lat: 48.861, lon: 2.3358 }]);
     expect((await fetchMuseumParts(door, [FRICK])).get(FRICK)).toEqual([]);
+  });
+
+  it('reads a historic house museum as a museum class and a house of its whole, though no P279 reaches museum', async () => {
+    // Wikidata types the class an instance of museum: the tree under museum
+    // misses it, and the rule's own root reaches it (MUSEUM_CLASS_ROOTS).
+    const classes = await fetchMuseumClasses(door);
+    expect(classes).toContain(HISTORIC_HOUSE_MUSEUM);
+    expect(classes).toContain(ART_MUSEUM);
+    expect((await fetchMuseumParts(door, [ROYAL_COLLECTION])).get(ROYAL_COLLECTION))
+      .toEqual([{ qid: WINDSOR, lat: 51.483889, lon: -0.604444 }]);
   });
 
   it('reads what a venue holds by a statement that still holds, and an object asked for by id', async () => {

@@ -221,7 +221,7 @@ export const NOT_A_MUSEUM: AdmissionWhy = why('not-a-museum-class', { noun: 'mus
  * every museum the walk named rather than only of those nothing else knows. A
  * row another road really did vouch for passes by construction — a pool row is
  * a museum by the class that named it and a holder is a venue the museum import
- * already judged, both classes being under `museum` — so nothing is refused
+ * already judged, both classes being among the museum classes below — so nothing is refused
  * that those roads admitted for good reasons, and there is no road to exempt.
  * Being in the *venue graph* vouches for nothing: it holds every entity a find
  * points at, the dig it was dug out of included, which is the row this gate is

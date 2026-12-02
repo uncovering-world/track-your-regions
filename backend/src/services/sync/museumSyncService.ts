@@ -41,7 +41,8 @@ import {
 import { upsertVenueTreasures } from './museum/treasureWriter.js';
 import { hereBy } from '../../db/linkPeriodsWriter.js';
 import { POOL_MIN_SITELINKS } from './museum/queries.js';
-import { fetchWikipediaEditions, MUSEUM_ROOT, type SparqlFn } from './wikidataQueries.js';
+import { MUSEUM_CLASS_ROOTS } from './museum/venueTest.js';
+import { fetchWikipediaEditions, type SparqlFn } from './wikidataQueries.js';
 import { measureWorksCoverage, worksCoverageSkipReason } from './museum/worksCoverage.js';
 import {
   fetchCommonsCredits,
@@ -537,7 +538,7 @@ export function museumSource(
     processItem: processMuseum,
     // Each venue's lifetime, from its own item: the building read as a building,
     // and a museum's own closing as its Art Museums membership's (#1719, #2649).
-    lifetimeReading: { end: venueEnd, membership: { house: MUSEUM_ROOT } },
+    lifetimeReading: { end: venueEnd, membership: { houses: MUSEUM_CLASS_ROOTS } },
     lifetimeItem: (m) => m.qid,
     getItemName: (m) => m.details?.museumLabel || m.label,
     getItemId: (m) => m.qid,
