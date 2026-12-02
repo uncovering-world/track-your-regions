@@ -12,10 +12,18 @@
  * A Julian date to the day becomes the Gregorian day it is
  * (`julianToGregorian`), and a day the Julian calendar does not have is
  * read as no date, as is any date the shared rule refuses (`isValidPlaceDate`).
+ *
+ * A time stated coarser than a year that the statement bounds by an earliest
+ * date (`P1319`) to the year or finer is read as that year, circa (#2724): the
+ * Prado's copy of the Mona Lisa states the 16th century from 1507 to 1516 and
+ * reads about 1507; the Coatlicue states 1487 to the millennium, from 1487 to
+ * 1520, and reads about 1487. A bound outside the period the time states says nothing about it, and
+ * the time is read as stated.
  */
 
 import {
-  EARLIEST_MADE_YEAR, EARLIEST_PLACE_YEAR, isValidPlaceDate, julianToGregorian, latestDayOnEarth, type DateSpan, type PlaceDate,
+  comparePlaceDates, EARLIEST_MADE_YEAR, EARLIEST_PLACE_YEAR, isValidPlaceDate, julianToGregorian, latestDayOnEarth,
+  type DateSpan, type PlaceDate,
 } from '@tyr/shared/lifetime';
 import type { StatedTime } from './subset/standing.js';
 
@@ -26,14 +34,30 @@ export interface StatedDate {
   julian: boolean;
   /** The statement says the date is approximate (`P1480` circa). */
   circa: boolean;
+  /** The earliest date the statement bounds its time by (`P1319`), where it states one. */
+  earliest?: StatedTime | null;
 }
 
 /** Wikidata's precisions coarser than a year, as spans; ten millennia and coarser read as a millennium. */
 const SPANS: Readonly<Record<number, DateSpan>> = { 8: 'decade', 7: 'century', 6: 'millennium' };
 const precisionSpan = (precision: number): DateSpan | null => SPANS[Math.max(precision, 6)] ?? null;
 
+/**
+ * The year a time stated coarser than a year is bounded from (`P1319`), circa,
+ * or null where no bound to the year or finer falls in the period it states.
+ */
+function boundedYear(stated: StatedDate): PlaceDate | null {
+  const { time, earliest } = stated;
+  if (time.precision >= 9 || !earliest || earliest.precision < 9) return null;
+  const year: PlaceDate = { year: earliest.year, month: null, day: null, span: null, circa: true };
+  const period: PlaceDate = { year: time.year, month: null, day: null, span: precisionSpan(time.precision), circa: false };
+  return comparePlaceDates(period, year) === 0 ? year : null;
+}
+
 /** One stated time as a date from `earliestYear` to `latestYear`, or null for a time no date can hold. */
 export function dateOfStatement(stated: StatedDate, latestYear: number, earliestYear = EARLIEST_PLACE_YEAR): PlaceDate | null {
+  const bounded = boundedYear(stated);
+  if (bounded && isValidPlaceDate(bounded, latestYear, earliestYear)) return bounded;
   const { precision } = stated.time;
   let { year, month, day } = stated.time;
   if (precision >= 11 && stated.julian) {
@@ -53,9 +77,10 @@ export function dateOfStatement(stated: StatedDate, latestYear: number, earliest
 
 /**
  * When a work was made (`treasures.made_*`, #2651): the first of its best-rank
- * inceptions (`P571`) a date can hold, as precisely as it is stated. The Mona
- * Lisa reads 1503; a work stated to its century reads the century, never a
- * year it was not given. A work may be older than any place (the Clacton
+ * inceptions (`P571`) a date can hold, as precisely as it is stated. The
+ * Rosetta Stone reads 196 BC; a work stated to its century reads the century,
+ * never a year it was not given, unless its statement bounds it by an earliest
+ * year (`dateOfStatement`, #2724). A work may be older than any place (the Clacton
  * Spear, 400,000 BC): its floor is `EARLIEST_MADE_YEAR`. None, a work nobody
  * dates.
  */

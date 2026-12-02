@@ -65,7 +65,7 @@ import { extractQid, isQid, statementIdOf, type SparqlBinding } from '../wikidat
 import { readsSubset } from '../subset/reader.js';
 import {
   APPLIES_TO_PART, CIRCA, DESTROYED_EVENTS, END_DATED_BY_QUALIFIER, EVENT_DATE_QUALIFIERS, eventWordOf, LIFETIME_PROPERTIES,
-  subsetStandingFacts,
+  earlierBound, subsetStandingFacts,
   type DatedEvent, type DatedStatement, type EventDateQualifier, type LifetimeProperty, type StandingFacts, type StatedTime,
 } from '../subset/standing.js';
 import { liveTimeOf } from '../wikidataYears.js';
@@ -387,19 +387,27 @@ function addRow(facts: LiveFacts, row: SparqlBinding): void {
   const placed = liveTimeOf(row.placedSince, row.placedSincePrecision);
   if (placed) facts.placedSince.push(placed);
   if (row.event?.value) facts.events.add(extractQid(row.event.value));
+  addDatedRow(facts, row);
+  addEventRow(facts, row);
+}
+
+/** What one row of the live answer adds to a lifetime statement: its time, circa, and an inception's earliest date. */
+function addDatedRow(facts: LiveFacts, row: SparqlBinding): void {
   const property = lifetimePropertyOf(row.datedProperty?.value);
   const dated = liveTimeOf(row.dated, row.datedPrecision);
-  if (property && dated && row.datedStatement?.value) {
-    const statement = statementIdOf(row.datedStatement.value);
-    const known = facts.dated.get(statement);
-    // The service writes a Julian date to the day as the Gregorian day it is,
-    // so a time read here is never Julian.
-    facts.dated.set(statement, {
-      property, time: dated, julian: false, statement,
-      circa: (known?.circa ?? false) || row.datedCirca?.value !== undefined,
-    });
-  }
-  addEventRow(facts, row);
+  if (!property || !dated || !row.datedStatement?.value) return;
+  const statement = statementIdOf(row.datedStatement.value);
+  const known = facts.dated.get(statement);
+  // An inception's earliest dates arrive a row each, and the one it is read from is kept (`earlierBound`).
+  const bound = property === 'P571' ? liveTimeOf(row.datedEarliest, row.datedEarliestPrecision) : null;
+  const earliest = earlierBound(known?.earliest ?? null, bound);
+  // The service writes a Julian date to the day as the Gregorian day it is,
+  // so a time read here is never Julian.
+  facts.dated.set(statement, {
+    property, time: dated, julian: false, statement,
+    circa: (known?.circa ?? false) || row.datedCirca?.value !== undefined,
+    earliest,
+  });
 }
 
 /**
@@ -437,7 +445,7 @@ async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<
   const rows = await sparql(`
     SELECT ?e ?end ?endPrecision ?class ?use ?cons ?herit ?heritSince ?heritSincePrecision
            ?inception ?inceptionPrecision ?placedSince ?placedSincePrecision ?event
-           ?datedProperty ?datedStatement ?dated ?datedPrecision ?datedCirca
+           ?datedProperty ?datedStatement ?dated ?datedPrecision ?datedCirca ?datedEarliest ?datedEarliestPrecision
            ?datedEvent ?eventClass ?eventStatement ?eventQualifier ?eventAt ?eventAtPrecision ?eventPart ?eventCirca WHERE {
       VALUES ?e { ${values(qids)} }
       { ?e p:P576 ?n . ?n a wikibase:BestRank ; ps:P576 ?end .
@@ -455,7 +463,8 @@ async function liveStandingFacts(sparql: SparqlFn, qids: string[]): Promise<Map<
       UNION { VALUES (?datedProperty ?datedClaim ?datedValue) { ${LIFETIME_VALUES} }
         ?e ?datedClaim ?datedStatement . ?datedStatement a wikibase:BestRank ;
           ?datedValue [ wikibase:timeValue ?dated ; wikibase:timePrecision ?datedPrecision ] .
-        OPTIONAL { ?datedStatement pq:P1480 ?datedCirca . FILTER(?datedCirca = wd:${CIRCA}) } }
+        OPTIONAL { ?datedStatement pq:P1480 ?datedCirca . FILTER(?datedCirca = wd:${CIRCA}) }
+        OPTIONAL { ?datedStatement pqv:P1319 [ wikibase:timeValue ?datedEarliest ; wikibase:timePrecision ?datedEarliestPrecision ] } }
       UNION { VALUES (?datedProperty ?datedClaim ?datedMain) { ${UNKNOWN_END_VALUES} }
         ?e ?datedClaim ?datedStatement . ?datedStatement a wikibase:BestRank ; ?datedMain ?unknownEnd ;
           pqv:P585 [ wikibase:timeValue ?dated ; wikibase:timePrecision ?datedPrecision ] .

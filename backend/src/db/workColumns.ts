@@ -4,8 +4,10 @@
  *
  * When it was made: a date of the period block (`PlaceDate`,
  * `@tyr/shared/lifetime`) in five columns, `made_year` to `made_circa`, that
- * move together as one claim (`made`). The Mona Lisa's is 1503; a bronze stated
- * to its century holds the century and never a year it was not given.
+ * move together as one claim (`made`). The Mona Lisa's is about 1503, the
+ * earliest year its inception is bounded by (#2724); a bronze stated to its
+ * century and bounded by nothing holds the century and never a year it was not
+ * given.
  *
  * Where it was dug up: the item and its label (`found_at_item`,
  * `found_at_label`), which the Rosetta Stone holds as Fort Julien.

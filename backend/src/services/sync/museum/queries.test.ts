@@ -162,12 +162,34 @@ describe("a work's made date read live (#2564, #2651)", () => {
     expect(undated.made).toBeNull();
   });
 
+  it('reads the Mona Lisa from the earliest date its inception is bounded by, about 1503 (#2724)', async () => {
+    const [mona] = await fetchClassPool(answering([{
+      ...row('Q12418', 'Mona Lisa'), inception: { value: '1503-01-01T00:00:00Z' }, inceptionPrecision: { value: '8' },
+      inceptionEarliest: { value: '1503-01-01T00:00:00Z' }, inceptionEarliestPrecision: { value: '9' },
+    }]), ['Q3305213']);
+    expect(mona.made).toEqual({ year: 1503, month: null, day: null, span: null, circa: true });
+  });
+
+  it('reads an inception from its bound to the year whichever row the service sends first', async () => {
+    const bound = (time: string, precision: string) => ({
+      ...row('Q12418', 'Mona Lisa'), inception: { value: '1503-01-01T00:00:00Z' }, inceptionPrecision: { value: '8' },
+      inceptionEarliest: { value: time }, inceptionEarliestPrecision: { value: precision },
+    });
+    const about1503 = { year: 1503, month: null, day: null, span: null, circa: true };
+    const [later] = await fetchClassPool(answering([bound('1507-01-01T00:00:00Z', '9'), bound('1503-01-01T00:00:00Z', '9')]), ['Q3305213']);
+    expect(later.made).toEqual(about1503);
+    const [coarse] = await fetchClassPool(answering([bound('1500-01-01T00:00:00Z', '8'), bound('1503-01-01T00:00:00Z', '9')]), ['Q3305213']);
+    expect(coarse.made).toEqual(about1503);
+  });
+
   it('asks for the precision beside the best-ranked inception', async () => {
     const asked: string[] = [];
     await fetchClassPool((query) => { asked.push(query); return answering([])(query); }, ['Q3305213']);
     const pool = asked.find((query) => query.includes('?inceptionPrecision'));
     expect(pool).toMatch(/SELECT[^{]*\?inception \?inceptionPrecision \?inceptionCirca/);
     expect(pool).toContain('pq:P1480 ?inceptionCirca');
+    expect(pool).toMatch(/pqv:P1319 \[ wikibase:timeValue \?inceptionEarliest ;\s+wikibase:timePrecision \?inceptionEarliestPrecision \]/);
+    expect(pool).toMatch(/SELECT[^{]*\?inceptionEarliest \?inceptionEarliestPrecision/);
     expect(pool).toContain('a wikibase:BestRank');
     expect(pool).toContain('wikibase:timePrecision ?inceptionPrecision');
   });

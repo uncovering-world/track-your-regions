@@ -46,6 +46,10 @@ const STATEMENTS: Record<string, Record<string, unknown>> = {
   Q119210467: {"P571": [{"id": "Q119210467$38569E6A-AE3D-4017-9598-DEAC94E8B15C", "value": {"time": "+1950-00-00T00:00:00Z", "precision": 9}}], "P576": [{"id": "Q119210467$C57C1910-6CCB-4A6A-A5E4-3E41A1F24056", "value": {"time": "+2023-06-06T00:00:00Z", "precision": 11}}], "P5816": [{"id": "Q119210467$3EDFA098-6334-45F9-AAAE-CBE30A703448", "value": "Q56556915"}]},
   // Dohány Street Synagogue
   Q754397: {"P571": [{"id": "Q754397$196619EF-823C-444E-8444-F22C5E1E4817", "value": {"time": "+1854-00-00T00:00:00Z", "precision": 9}}], "P580": [{"id": "Q754397$9b09786e-462c-48f7-9c7d-7d48e8ae452a", "value": {"time": "+1854-00-00T00:00:00Z", "precision": 9}}], "P582": [{"id": "Q754397$a9aa9c03-4265-d07f-33d2-0b04db5bffab", "value": {"time": "+1859-00-00T00:00:00Z", "precision": 9}}], "P1619": [{"id": "Q754397$72d55406-4d17-e17a-7793-d404dd69eecc", "value": {"time": "+1859-09-06T00:00:00Z", "precision": 11}}]},
+  // Cardiff Castle: begun in the 1080s, from 1081 (#2724)
+  Q1035742: {"P571": [{"id": "Q1035742$26fed20d-4172-c14b-3373-37fe28d7af17", "value": {"time": "+1080-00-00T00:00:00Z", "precision": 8, "calendarmodel": JULIAN}, "qualifiers": {"P1319": [{"time": "+1081-00-00T00:00:00Z", "precision": 9, "calendarmodel": JULIAN}]}}]},
+  // Modena Cathedral: begun in the 11th century, from 9 June 1099 to 1106 (#2724)
+  Q753721: {"P571": [{"id": "Q753721$BF1AC63B-9A20-4009-AD1C-F4B5508DD925", "value": {"time": "+1050-01-01T00:00:00Z", "precision": 7}, "qualifiers": {"P1319": [{"time": "+1099-06-09T00:00:00Z", "precision": 11, "calendarmodel": JULIAN}], "P1326": [{"time": "+1106-00-00T00:00:00Z", "precision": 9, "calendarmodel": JULIAN}]}}]},
   // Not items: a Julian leap day the Gregorian calendar lacks, and a day the Julian calendar lacks.
   Q9719001: {"P571": [{"id": "Q9719001$aa01", "value": {"time": "+1500-02-29T00:00:00Z", "precision": 11, "calendarmodel": JULIAN}}]},
   Q9719002: {"P571": [{"id": "Q9719002$aa02", "value": {"time": "+1500-02-30T00:00:00Z", "precision": 11, "calendarmodel": JULIAN}}, {"id": "Q9719002$aa03", "value": {"time": "+1501-00-00T00:00:00Z", "precision": 9}}]},
@@ -177,6 +181,15 @@ describe('a place\'s periods as its item states them (#2578, #1719)', () => {
       stood: [open(on(-9999, { span: 'millennium', circa: true, property: 'P571', statement: 'Q214944$899b45c8-40f2-5adb-2e34-0709364b6161' }))],
       used: [until(null, on(-7000, { span: 'millennium', property: 'P576', statement: 'Q214944$50d835b9-4a90-f4cb-aade-f9eaac2895ac' }))],
     });
+  });
+
+  it('reads an inception stated coarser than a year from its earliest date, about that year (#2724)', async () => {
+    const read = await lifetimes(['Q1035742', 'Q753721']);
+    expect(read.Q1035742).toEqual({
+      stood: [open(on(1081, { circa: true, property: 'P571', statement: 'Q1035742$26fed20d-4172-c14b-3373-37fe28d7af17' }))],
+    });
+    // A bound stated to the day is read to the year: the inception's own precision was coarser.
+    expect(read.Q753721).toEqual({ stood: [open(on(1099, { circa: true, property: 'P571' }))] });
   });
 
   it('reads the Pergamon Museum as standing from 1910, and nothing of its closure, which Wikidata does not state', async () => {

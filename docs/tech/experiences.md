@@ -398,7 +398,10 @@ refusals or in the facts any verdict reads.
 
 A time becomes a date as precisely as the item states it, a precision coarser than a year being a
 `span` and ten millennia or coarser a millennium, except a date after AD 1000 stated coarser than
-a century, an entry error read as its year (the Tomb of the Unknown Soldier in Paris). Two dates
+a century, an entry error read as its year (the Tomb of the Unknown Soldier in Paris). An
+inception stated coarser than a year that its statement bounds by an earliest date (`P1319`) to the
+year or finer is read as that year, circa (#2724): Cardiff Castle states the 1080s from 1081 and
+reads about 1081. A bound outside the period stated says nothing of it. Two dates
 are ordered by the one order of dates, `comparePlaceDates` in `@tyr/shared/lifetime`, which a trip
 is compared with a place's date by too (#2008): one follows another only where the days they may
 be do not overlap, a span covering every year within one span either side of its stated year, since
@@ -1419,12 +1422,18 @@ Treasures are independently trackable things inside venue experiences. Currently
   where no run has read it yet (`docs/tech/experience-map-ui.md` § A work names its Wikipedia
   article). **When it was made** is a date as precisely as its best-rank inception (`P571`) states
   it, the shape of a period's end (`made_year` to `made_circa`, `@tyr/shared/lifetime`): the Mona
-  Lisa 1503, a bronze stated to its century "16th century", the Borghese Gladiator "about 100 BC".
+  Lisa "about 1503", a bronze stated to its century "16th century", the Borghese Gladiator "about
+  100 BC". An inception coarser than a year is read from the earliest date it is bounded by,
+  circa (#2724); of several, a bound to the year before a coarser one, then the earlier
+  (`earlierBound` in `services/sync/subset/standing.ts`, whichever row or order the source sends), so the reader sees the year the work was begun rather than a span: the Mona Lisa
+  states the 1500s from 1503 to 1506 and is held as about 1503, the Prado's copy states the 16th
+  century from 1507 to 1516 and reads "about 1507", and the Coatlicue states 1487 to the
+  millennium, from 1487 to 1520, and reads "about 1487".
   Both doors read it by the rule a place's periods are read by (`dateOfStatement` in
   `services/sync/statedDate.ts`; `madeDateOf` takes the first inception a date can hold), with a
   floor of its own, since a work may be older than any place (`EARLIEST_MADE_YEAR`: the Clacton
   Spear, 400,000 BC). It is never made more precise than its source: a work stated to its century
-  is not given a year. The five columns are one claim (`made`), and every surface words them by one
+  and bounded by nothing is not given a year. The five columns are one claim (`made`), and every surface words them by one
   rule (`madeWords` in `frontend/src/components/shared/periodWords.ts`). **Where a find was dug up**
   is two columns, `found_at_item` and `found_at_label` (§ Where a find was dug up), and `metadata`
   holds the picture's credit and nothing else (the CHECK `treasures_metadata_is_credit`)

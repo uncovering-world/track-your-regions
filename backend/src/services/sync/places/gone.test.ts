@@ -225,21 +225,25 @@ describe('the dated statements of a lifetime on the live service (#1719, #2564)'
     // Tell es-Sultan states its inception to the century, -9600, which the
     // service leaves as it is; the Lion Capital of Ashoka's -0250 to the year,
     // which the service writes as -0249; Nelson's Pillar's end to the day,
-    // under two properties.
+    // under two properties; Cardiff Castle's inception to the 1080s, from 1081 (#2724).
     const rows: SparqlBinding[] = [
       { e: e('Q2402267'), datedProperty: lit('P571'), datedStatement: node('Q2402267-AAAA-1'), dated: lit('-9600-01-01T00:00:00Z'), datedPrecision: lit('7') },
       { e: e('Q3595955'), datedProperty: lit('P571'), datedStatement: node('Q3595955-BBBB-2'), dated: lit('-0249-01-01T00:00:00Z'), datedPrecision: lit('9'), datedCirca: e('Q5727902') },
       { e: e('Q2350741'), datedProperty: lit('P576'), datedStatement: node('Q2350741-CCCC-3'), dated: lit('1966-03-08T00:00:00Z'), datedPrecision: lit('11') },
       { e: e('Q2350741'), datedProperty: lit('P3999'), datedStatement: node('Q2350741-DDDD-4'), dated: lit('1966-03-08T00:00:00Z'), datedPrecision: lit('11') },
       { e: e('Q2350741'), datedProperty: lit('P3999'), datedStatement: node('Q2350741-DDDD-4'), dated: lit('1966-03-08T00:00:00Z'), datedPrecision: lit('11') },
+      { e: e('Q1035742'), datedProperty: lit('P571'), datedStatement: node('Q1035742-EEEE-5'), dated: lit('1080-01-01T00:00:00Z'), datedPrecision: lit('8'), datedEarliest: lit('1081-01-01T00:00:00Z'), datedEarliestPrecision: lit('9') },
+      // A coarser bound of the same statement, a row of its own, never wins over the year (`earlierBound`).
+      { e: e('Q1035742'), datedProperty: lit('P571'), datedStatement: node('Q1035742-EEEE-5'), dated: lit('1080-01-01T00:00:00Z'), datedPrecision: lit('8'), datedEarliest: lit('1080-01-01T00:00:00Z'), datedEarliestPrecision: lit('8') },
     ] as SparqlBinding[];
-    const answer = await fetchStandingFacts(() => Promise.resolve(rows), ['Q2402267', 'Q3595955', 'Q2350741']);
+    const answer = await fetchStandingFacts(() => Promise.resolve(rows), ['Q2402267', 'Q3595955', 'Q2350741', 'Q1035742']);
     expect(answer.get('Q2402267')?.dated).toEqual([
-      { property: 'P571', time: { year: -9600, month: 1, day: 1, precision: 7 }, julian: false, circa: false, statement: 'Q2402267$AAAA-1' },
+      { property: 'P571', time: { year: -9600, month: 1, day: 1, precision: 7 }, julian: false, circa: false, earliest: null, statement: 'Q2402267$AAAA-1' },
     ]);
     expect(answer.get('Q3595955')?.dated).toEqual([
-      { property: 'P571', time: { year: -250, month: 1, day: 1, precision: 9 }, julian: false, circa: true, statement: 'Q3595955$BBBB-2' },
+      { property: 'P571', time: { year: -250, month: 1, day: 1, precision: 9 }, julian: false, circa: true, earliest: null, statement: 'Q3595955$BBBB-2' },
     ]);
+    expect(answer.get('Q1035742')?.dated[0]?.earliest).toEqual({ year: 1081, month: 1, day: 1, precision: 9 });
     expect(answer.get('Q2350741')?.dated.map((d) => d.property)).toEqual(['P576', 'P3999']);
   });
 });
