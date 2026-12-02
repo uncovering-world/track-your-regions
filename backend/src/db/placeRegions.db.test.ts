@@ -574,8 +574,11 @@ describe("a place's regions from its own geometry (ADR-0207)", () => {
     await point(id, lon, lat, 'auto');
   }
 
+  /** The outline of the place's record, as a run writes it (ADR-0232 decision 2); the place's copy follows. */
   const outline = (id: number, west: number, south: number, east: number, north: number) => pool.query(
-    'UPDATE experiences SET boundary = ST_Multi(ST_MakeEnvelope($2, $3, $4, $5, 4326)) WHERE id = $1',
+    `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, door, read_at)
+     SELECT r.id, r.experience_id, 'outline', ST_Multi(ST_MakeEnvelope($2, $3, $4, $5, 4326)), '{way/1}', 'local', NOW()
+       FROM ${MEMBERSHIPS} r WHERE r.experience_id = $1 AND r.kind_id IS NOT NULL`,
     [id, west, south, east, north],
   );
 

@@ -7,8 +7,8 @@ import { assignRegionsForExperiences } from '../services/sync/regionAssignmentSe
 /**
  * A place's line read from the OpenStreetMap layer (ADR-0212), against
  * PostgreSQL: which of the layer's objects carrying a bridge's item make its
- * line, who may write it, and where the line then places the bridge
- * (ADR-0207).
+ * line, held on the bridge's record (ADR-0232 decision 2), what a curator's
+ * claim keeps, and where the line then places the bridge (ADR-0207).
  *
  * The fixture is a world view of its own: a root (9831) over two one-degree
  * leaves side by side, A (9832) and B (9833). A bridge (9834) stands at the
@@ -17,8 +17,7 @@ import { assignRegionsForExperiences } from '../services/sync/regionAssignmentSe
  * outline, a train route, a pipeline laid along the crossing into B's far
  * side, the lake behind it, a road of the same item 6.7 km away and a bridge
  * relation naming the river that passes under it. A dam
- * waiting for a curator (9835), a bridge whose line a curator drew (9836)
- * and one whose line another source drew (9837) sit beside it. Fixture items,
+ * waiting for a curator (9835) sits beside it. Fixture items,
  * not real ones. Everything is deleted before and after; the dependants
  * cascade.
  */
@@ -29,9 +28,7 @@ const LEAF_A = 9832;
 const LEAF_B = 9833;
 const BRIDGE = 9834;
 const DAM = 9835;
-const CLAIMED = 9836;
-const OTHERS = 9837;
-const PLACES = [BRIDGE, DAM, CLAIMED, OTHERS];
+const PLACES = [BRIDGE, DAM];
 const ITEM = (place: number) => `Q${place}001`;
 const AT = new Date('2026-11-14T00:00:00Z');
 
@@ -84,15 +81,23 @@ async function layer(place: number, objects = OBJECTS): Promise<void> {
   }
 }
 
-async function line(id: number): Promise<{ ref: string | null; source: number | null; at: Date | null; metres: number | null }> {
-  const result = await pool.query<{ ref: string | null; source: number | null; at: Date | null; metres: number | null }>(
-    `SELECT path_source_ref AS ref, path_source_id AS source, path_updated_at AS at,
-            round(ST_Length(path::geography))::int AS metres
-       FROM experiences WHERE id = $1`,
-    [id],
+interface Line { refs: string[] | null; at: Date | null; missing: boolean | null; metres: number | null }
+
+/** The line the bridge's record holds (the objects, the layer it was read from, whether they are gone), and the one it shows. */
+async function line(id: number): Promise<Line> {
+  const result = await pool.query<Line>(
+    `SELECT g.object_refs AS refs, g.read_at AS at, CASE WHEN g.id IS NOT NULL THEN g.missing_since IS NOT NULL END AS missing,
+            round(ST_Length(e.path::geography))::int AS metres
+       FROM experiences e
+       LEFT JOIN (record_geometries g JOIN ${MEMBERSHIPS} r ON r.id = g.record_id AND r.source_id = $2)
+              ON g.experience_id = e.id AND g.role = 'line'
+      WHERE e.id = $1`,
+    [id, sourceId],
   );
   return result.rows[0];
 }
+
+const NO_LINE: Line = { refs: null, at: null, missing: null, metres: null };
 
 /** The bridge's regions in the fixture's world view. */
 const regions = async () => (await pool.query<{ region_id: number }>(
@@ -134,7 +139,9 @@ describe("a bridge's line from the OpenStreetMap layer (ADR-0212)", () => {
     // The motorway (4.3 km), the bridge's outline (2 x 4.3 km and its two
     // ends) and the route (8.6 km); not the pipeline, the lake, the far road
     // or the bridge relation's river.
-    expect(await line(BRIDGE)).toEqual({ ref: 'osm:R98340003,W98340001,W98340002', source: sourceId, at: AT, metres: 21953 });
+    expect(await line(BRIDGE)).toEqual({
+      refs: ['relation/98340003', 'way/98340001', 'way/98340002'], at: AT, missing: false, metres: 21953,
+    });
   });
 
   it('places the bridge in every leaf its line crosses, as the Øresund Bridge is in Denmark and Sweden', async () => {
@@ -180,32 +187,40 @@ describe("a bridge's line from the OpenStreetMap layer (ADR-0212)", () => {
     await pool.query('DELETE FROM osm_objects WHERE osm_id BETWEEN 98340001 AND 98349999');
 
     expect(await written()).toEqual([BRIDGE]);
-    expect(await line(BRIDGE)).toEqual({ ref: null, source: null, at: null, metres: null });
+    expect(await line(BRIDGE)).toEqual(NO_LINE);
 
     await layer(BRIDGE);
     await written();
     await pool.query(`UPDATE ${MEMBERSHIPS} SET admission = 'refused' WHERE experience_id = $1`, [BRIDGE]);
     expect(await written()).toEqual([BRIDGE]);
-    expect((await line(BRIDGE)).ref).toBeNull();
+    expect(await line(BRIDGE)).toEqual(NO_LINE);
   });
 
-  it("draws no line for a place waiting for a curator, nor over a curator's or another source's", async () => {
+  it('draws no line for a place waiting for a curator', async () => {
     await bridge(DAM, 10.45, 50.0, 'pending');
-    await bridge(CLAIMED, 10.45, 50.0, 'auto');
-    await bridge(OTHERS, 10.45, 50.0, 'auto');
-    const drawn = 'ST_Multi(ST_GeomFromText(\'LINESTRING(10.4 50, 10.41 50)\', 4326))';
-    await pool.query(`UPDATE experiences SET path = ${drawn}, curated_fields = '{path}' WHERE id = $1`, [CLAIMED]);
-    await pool.query(
-      `UPDATE experiences SET path = ${drawn}, path_source_id = s.id FROM experience_sources s
-        WHERE experiences.id = $1 AND s.name = 'Archaeology'`, [OTHERS],
-    );
-    for (const place of [DAM, CLAIMED, OTHERS]) await layer(place, OBJECTS.slice(0, 1).map(([t, id, tags, wkt]) => [t, id + place - BRIDGE + 100, tags, wkt]));
+    await layer(DAM, OBJECTS.slice(0, 1).map(([t, id, tags, wkt]) => [t, id + 100, tags, wkt]));
 
     expect(await written()).toEqual([]);
-    expect(await line(DAM)).toEqual({ ref: null, source: null, at: null, metres: null });
-    expect((await line(CLAIMED)).metres).toBe(717);
-    expect((await line(OTHERS)).source).not.toBe(sourceId);
+    expect(await line(DAM)).toEqual(NO_LINE);
     expect(await linedItems(sourceId)).not.toContain(ITEM(DAM));
-    expect(await linedItems(sourceId)).toEqual(expect.arrayContaining([ITEM(BRIDGE), ITEM(CLAIMED)]));
+    expect(await linedItems(sourceId)).toContain(ITEM(BRIDGE));
+  });
+
+  it("keeps the line a place shows under a curator's claim once its objects are gone, marked missing (ADR-0146 decision 4)", async () => {
+    await layer(BRIDGE);
+    await written();
+    await pool.query(`UPDATE experiences SET curated_fields = '{path}' WHERE id = $1`, [BRIDGE]);
+    await pool.query('DELETE FROM osm_objects WHERE osm_id BETWEEN 98340001 AND 98349999');
+
+    // Nothing the place shows changed, so nothing is placed again.
+    expect(await written()).toEqual([]);
+    expect(await line(BRIDGE)).toEqual({
+      refs: ['relation/98340003', 'way/98340001', 'way/98340002'], at: AT, missing: true, metres: 21953,
+    });
+
+    // The objects come back: the line is no longer missing, and stays the one the curator kept.
+    await layer(BRIDGE, OBJECTS.slice(0, 1));
+    expect(await written()).toEqual([]);
+    expect(await line(BRIDGE)).toMatchObject({ missing: false, metres: 21953 });
   });
 });

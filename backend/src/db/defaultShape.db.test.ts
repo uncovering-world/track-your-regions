@@ -64,6 +64,25 @@ async function groundOf(id: number): Promise<Ground> {
   return result.rows[0];
 }
 
+/**
+ * The outline or line of the place's kind record, as a run writes it (ADR-0232
+ * decision 2): `geom` an SQL geometry, or null for none. The place's copy
+ * follows by trigger.
+ */
+async function view(id: number, role: 'outline' | 'line', geom: string | null): Promise<void> {
+  if (geom === null) {
+    await pool.query('DELETE FROM record_geometries WHERE experience_id = $1 AND role = $2', [id, role]);
+    return;
+  }
+  await pool.query(
+    `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, door, read_at)
+     SELECT r.id, r.experience_id, $2, ${geom}, '{way/1}', 'local', NOW()
+       FROM source_records r WHERE r.experience_id = $1 AND r.kind_id IS NOT NULL ORDER BY r.id LIMIT 1
+     ON CONFLICT (record_id, role) DO UPDATE SET geom = EXCLUDED.geom`,
+    [id, role],
+  );
+}
+
 /** A place of the Wikidata source `source`, at its point, its record of type `type` reporting the same point. */
 async function place(id: number, name: string, source: string, type: string | null, at: [number, number]): Promise<void> {
   await pool.query(
@@ -155,8 +174,8 @@ describe("a place's ground (ADR-0218 decisions 3 to 6)", () => {
   it('makes the Øresund Bridge a line on its deck, pinned on it mid-strait, and keeps Charles Bridge a point', async () => {
     await place(923100, 'Øresund Bridge', 'Bridges & engineering marvels', 'bridge', [12.8197, 55.5751]);
     await place(923101, 'Charles Bridge', 'Bridges & engineering marvels', 'bridge', [14.4114, 50.0865]);
-    await pool.query(`UPDATE experiences SET path = ${ORESUND_DECK} WHERE id = 923100`);
-    await pool.query(`UPDATE experiences SET path = ${CHARLES_DECK} WHERE id = 923101`);
+    await view(923100, 'line', ORESUND_DECK);
+    await view(923101, 'line', CHARLES_DECK);
 
     const oresund = await groundOf(923100);
     expect(oresund).toMatchObject({ shape: 'line', location: null, claimed: null, zoom: 7 });
@@ -180,32 +199,30 @@ describe("a place's ground (ADR-0218 decisions 3 to 6)", () => {
     await pool.query(
       `UPDATE experiences SET location = ${point(12.82, 55.57)}, curated_fields = ARRAY['location']::varchar[] WHERE id = 923100`,
     );
-    await pool.query(`UPDATE experiences SET path = ${ORESUND_DECK} WHERE id = 923100`);
+    await view(923100, 'line', ORESUND_DECK);
     expect(await groundOf(923100)).toMatchObject({ shape: 'line', location: null, claimed: 'POINT(12.82 55.57)' });
 
-    await pool.query('UPDATE experiences SET path = NULL WHERE id = 923100');
+    await view(923100, 'line', null);
     expect(await groundOf(923100)).toMatchObject({
       shape: 'point', location: 'POINT(12.82 55.57)', claimed: null, pin: 'POINT(12.82 55.57)', extent: null,
     });
 
     // A released claim takes the claimed point with it, though the line still stands.
     await pool.query(`UPDATE experiences SET location = ${point(12.82, 55.57)} WHERE id = 923100`);
-    await pool.query(`UPDATE experiences SET path = ${ORESUND_DECK} WHERE id = 923100`);
+    await view(923100, 'line', ORESUND_DECK);
     expect(await groundOf(923100)).toMatchObject({ location: null, claimed: 'POINT(12.82 55.57)' });
     await pool.query("UPDATE experiences SET curated_fields = '{}' WHERE id = 923100");
     expect(await groundOf(923100)).toMatchObject({ location: null, claimed: null });
-    await pool.query('UPDATE experiences SET path = NULL WHERE id = 923100');
+    await view(923100, 'line', null);
     expect(await groundOf(923100)).toMatchObject({ shape: 'point', location: 'POINT(12.8197 55.5751)', claimed: null });
   });
 
-  it('keeps the Øresund Bridge a line on its deck once its kind record goes, with no point to stand at', async () => {
-    // A merge or a separation moves the record that types it a bridge, and its reported point with it.
+  it('loses the Øresund Bridge its line with its kind record, and leaves it no point to stand at', async () => {
+    // A merge or a separation moves the record that types it a bridge, its line and its reported point with it.
     await place(923100, 'Øresund Bridge', 'Bridges & engineering marvels', 'bridge', [12.8197, 55.5751]);
-    await pool.query(`UPDATE experiences SET path = ${ORESUND_DECK} WHERE id = 923100`);
-    await pool.query('DELETE FROM source_records WHERE experience_id = 923100');
+    await view(923100, 'line', ORESUND_DECK);
     expect(await groundOf(923100)).toMatchObject({ shape: 'line', location: null, zoom: 7 });
-
-    await pool.query('UPDATE experiences SET path = NULL WHERE id = 923100');
+    await pool.query('DELETE FROM source_records WHERE experience_id = 923100');
     expect(await groundOf(923100)).toMatchObject({ shape: 'none', location: null, pin: null, extent: null });
   });
 
@@ -215,23 +232,21 @@ describe("a place's ground (ADR-0218 decisions 3 to 6)", () => {
       shape: 'area', location: 'POINT(30.3157 59.9391)', pin: 'POINT(30.3157 59.9391)', extent: null,
     });
 
-    await pool.query(
-      'UPDATE experiences SET boundary = ST_Multi(ST_MakeEnvelope(30.3135, 59.938, 30.318, 59.9402, 4326)) WHERE id = 923110',
-    );
+    await view(923110, 'outline', 'ST_Multi(ST_MakeEnvelope(30.3135, 59.938, 30.318, 59.9402, 4326))');
     const square = await groundOf(923110);
     expect(square).toMatchObject({ shape: 'area', location: null });
     [30.3135, 59.938, 30.318, 59.9402].forEach((edge, i) => expect(square.extent?.[i]).toBeCloseTo(edge, 9));
     const inside = await pool.query<{ inside: boolean }>('SELECT ST_Within(pin, boundary) AS inside FROM experiences WHERE id = 923110');
     expect(inside.rows[0].inside).toBe(true);
 
-    await pool.query('UPDATE experiences SET boundary = NULL WHERE id = 923110');
+    await view(923110, 'outline', null);
     expect(await groundOf(923110)).toMatchObject({ shape: 'area', location: 'POINT(30.3157 59.9391)', extent: null, zoom: null });
   });
 
   it("keeps the Pergamon Altar's coordinate in Berlin under the outline of Pergamon in Turkey", async () => {
     // statements-073: an outline 1,700 km away is not the altar's ground, even once a curator makes it an area.
     await place(923120, 'Pergamon Altar', 'Monuments & memorials', null, [13.3966, 52.5212]);
-    await pool.query('UPDATE experiences SET boundary = ST_Multi(ST_MakeEnvelope(27.18, 39.12, 27.19, 39.13, 4326)) WHERE id = 923120');
+    await view(923120, 'outline', 'ST_Multi(ST_MakeEnvelope(27.18, 39.12, 27.19, 39.13, 4326))');
     expect(await groundOf(923120)).toMatchObject({ shape: 'point', location: 'POINT(13.3966 52.5212)' });
 
     await pool.query(

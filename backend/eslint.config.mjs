@@ -127,8 +127,7 @@ const READER_PREDICATE_RULES = [
  * (`src/services/sync/experienceUpsert.ts`), whose one statement writes the
  * place and its membership together; the fields of a serial site's part, its
  * name and coordinate among them (`src/db/partFieldsWriter.ts`, ADR-0156),
- * under the site's token; a place's line read from the OpenStreetMap layer
- * (`src/db/pathWriter.ts`, ADR-0212); missing
+ * under the site's token; missing
  * detection's mark and the picture repair, each a single-purpose module of its
  * own; and the seed. Read in a
  * string's text or a template's literal parts, as the reader-predicate rule is.
@@ -295,6 +294,15 @@ const TIME_PROPOSAL_WRITE_RULES = [...spelledWriteRules('experience_time_proposa
 const SEASON_WRITE = 'place_seasons is written by its writer module only (ADR-0069): add a named write to '
   + 'src/db/seasonWriter.ts, taking the place\'s LockedExperience token.';
 const SEASON_WRITE_RULES = [...spelledWriteRules('place_seasons', SEASON_WRITE)];
+
+/**
+ * Each source's outline and line of a place, on its record (ADR-0232 decision
+ * 2): `src/db/recordGeometryWriter.ts`, which Archaeology's run and the layer
+ * build's lines and site outlines call. The place's copy follows by trigger.
+ */
+const RECORD_GEOMETRY_WRITE = 'record_geometries is written by its writer module only (ADR-0069): add a named write to '
+  + 'src/db/recordGeometryWriter.ts.';
+const RECORD_GEOMETRY_WRITE_RULES = [...spelledWriteRules('record_geometries', RECORD_GEOMETRY_WRITE)];
 
 /** A curator's choice between two sources' views of a place (#1246): `viewChoices.ts`. */
 const VIEW_CHOICE_WRITE = 'experience_view_choices is written by its writer module only (ADR-0077): add a named write to '
@@ -585,7 +593,7 @@ const SOURCE_RULE_FAMILIES = [
   TRANSACTION_RULES, RESPONSE_SHAPE_RULES, ERROR_TEXT_RULES, READER_PREDICATE_RULES,
   EXPERIENCE_WRITE_RULES, EXPERIENCE_LOCATION_WRITE_RULES, WORK_WRITE_RULES, REGION_WRITE_RULES,
   CONFLICT_DECISION_WRITE_RULES, HELD_DECISION_WRITE_RULES, SYNC_CHANGE_WRITE_RULES, MEMBERSHIP_WRITE_RULES,
-  PART_WRITE_RULES, PLACE_PERIOD_WRITE_RULES, LINK_PERIOD_WRITE_RULES, HERITAGE_WRITE_RULES, SUBJECT_WRITE_RULES, MAKER_WRITE_RULES, LISTING_WRITE_RULES, TIME_PROPOSAL_WRITE_RULES, SEASON_WRITE_RULES,
+  PART_WRITE_RULES, PLACE_PERIOD_WRITE_RULES, LINK_PERIOD_WRITE_RULES, HERITAGE_WRITE_RULES, SUBJECT_WRITE_RULES, MAKER_WRITE_RULES, LISTING_WRITE_RULES, TIME_PROPOSAL_WRITE_RULES, SEASON_WRITE_RULES, RECORD_GEOMETRY_WRITE_RULES,
   VIEW_CHOICE_WRITE_RULES, VIEW_SUGGESTION_WRITE_RULES,
   COMPONENT_ITEM_PROPOSAL_WRITE_RULES,
   COMPONENT_ITEM_SUGGESTION_WRITE_RULES, POINT_HINT_SUGGESTION_WRITE_RULES, MERGE_PROPOSAL_WRITE_RULES,
@@ -599,7 +607,7 @@ const SOURCE_RULE_FAMILIES = [
 const TABLE_WRITE_FAMILIES = [
   EXPERIENCE_WRITE_RULES, EXPERIENCE_LOCATION_WRITE_RULES, WORK_WRITE_RULES, REGION_WRITE_RULES,
   CONFLICT_DECISION_WRITE_RULES, HELD_DECISION_WRITE_RULES, SYNC_CHANGE_WRITE_RULES, MEMBERSHIP_WRITE_RULES,
-  PART_WRITE_RULES, PLACE_PERIOD_WRITE_RULES, LINK_PERIOD_WRITE_RULES, HERITAGE_WRITE_RULES, SUBJECT_WRITE_RULES, MAKER_WRITE_RULES, LISTING_WRITE_RULES, TIME_PROPOSAL_WRITE_RULES, SEASON_WRITE_RULES,
+  PART_WRITE_RULES, PLACE_PERIOD_WRITE_RULES, LINK_PERIOD_WRITE_RULES, HERITAGE_WRITE_RULES, SUBJECT_WRITE_RULES, MAKER_WRITE_RULES, LISTING_WRITE_RULES, TIME_PROPOSAL_WRITE_RULES, SEASON_WRITE_RULES, RECORD_GEOMETRY_WRITE_RULES,
   VIEW_CHOICE_WRITE_RULES, VIEW_SUGGESTION_WRITE_RULES,
   COMPONENT_ITEM_PROPOSAL_WRITE_RULES,
   COMPONENT_ITEM_SUGGESTION_WRITE_RULES, POINT_HINT_SUGGESTION_WRITE_RULES, MERGE_PROPOSAL_WRITE_RULES,
@@ -775,7 +783,6 @@ export default [
   {
     files: [
       'src/db/experienceWriter.ts',
-      'src/db/pathWriter.ts',
       'src/services/sync/pictureRepair.ts',
     ],
     rules: {
@@ -891,6 +898,12 @@ export default [
     files: ['src/db/timeProposalWriter.ts'],
     rules: {
       'no-restricted-syntax': restrictedSyntaxWithout(TIME_PROPOSAL_WRITE_RULES),
+    },
+  },
+  {
+    files: ['src/db/recordGeometryWriter.ts'],
+    rules: {
+      'no-restricted-syntax': restrictedSyntaxWithout(RECORD_GEOMETRY_WRITE_RULES),
     },
   },
   {

@@ -38,6 +38,7 @@ const MAKER_WRITE = /^experience_makers is written by its writer module only/;
 const LISTING_WRITE = /^record_listings is written by its writer module only/;
 const PROPOSAL_WRITE = /^experience_time_proposals is written by its writer module only/;
 const SEASON_WRITE = /^place_seasons is written by its writer module only/;
+const VIEW_WRITE = /^record_geometries is written by its writer module only/;
 
 describe('the catalogue lint rules', () => {
   // The first lint in a worker loads the whole config and its plugins; pay it
@@ -81,7 +82,6 @@ describe('the catalogue lint rules', () => {
     ['the curator writer', 'export const q = `UPDATE experiences SET name = $2 WHERE id = $1`;\n', 'src/db/experienceWriter.ts'],
     ['the run\'s upsert', 'export const q = `INSERT INTO experiences (name) VALUES ($1)`;\n', 'src/services/sync/experienceUpsert.ts'],
     ['the picture repair', 'export const q = `UPDATE experiences SET image_url = NULL`;\n', 'src/services/sync/pictureRepair.ts'],
-    ['the line writer', 'export const q = `UPDATE experiences SET path = NULL`;\n', 'src/db/pathWriter.ts'],
   ])('lets a write stand where it belongs, or a statement that is no write: %s', async (_, code, file) => {
     expect((await reported(code, file)).some(m => WRITE.test(m))).toBe(false);
   });
@@ -241,5 +241,20 @@ describe('the catalogue lint rules', () => {
     ['the seed', 'export const q = `INSERT INTO place_seasons (experience_id) VALUES ($1)`;\n', 'src/db/seed/lint-fixture.ts', SEASON_WRITE],
   ])('lets a write to a closure\'s or a season\'s tables stand where it belongs, or a statement that is no write: %s', async (_, code, file, rule) => {
     expect((await reported(code, file)).some(m => rule.test(m))).toBe(false);
+  });
+
+  it.each([
+    ['a line written in its reader', 'export const q = `UPDATE record_geometries SET geom = $2 WHERE id = $1`;\n', 'src/db/pathWriter.ts', VIEW_WRITE],
+    ['an outline written in a sync service', 'export const q = `INSERT INTO record_geometries (record_id) VALUES ($1)`;\n', 'src/services/sync/osm/siteOutlines.ts', VIEW_WRITE],
+    ['the place\'s line written by the layer build', 'export const q = `UPDATE experiences SET path = NULL`;\n', 'src/db/pathWriter.ts', WRITE],
+  ])('refuses a write to a source\'s outline or line outside its writer, and to the place\'s copy (ADR-0232 decision 2): %s', async (_, code, file, rule) => {
+    expect((await reported(code, file)).some(m => rule.test(m))).toBe(true);
+  });
+
+  it.each([
+    ['a read', 'export const q = `SELECT geom FROM record_geometries WHERE record_id = $1`;\n', 'src/db/pathWriter.ts'],
+    ['the view writer', 'export const q = `DELETE FROM record_geometries g WHERE g.id = $1`;\n', 'src/db/recordGeometryWriter.ts'],
+  ])('lets a source\'s outline or line be written where it belongs, or read anywhere: %s', async (_, code, file) => {
+    expect((await reported(code, file)).some(m => VIEW_WRITE.test(m))).toBe(false);
   });
 });

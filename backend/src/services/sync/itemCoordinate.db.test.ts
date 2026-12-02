@@ -63,7 +63,10 @@ beforeEach(async () => {
   await place(MESSENE, MESSENE_ITEM, BOT);
   // The excavation's outline: a square about 600 m across around Mavromati.
   await pool.query(
-    `UPDATE experiences SET boundary = ST_Multi(ST_Expand(ST_SetSRID(ST_MakePoint($2, $3), 4326), 0.003)) WHERE id = $1`,
+    `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, door, read_at)
+     SELECT r.id, r.experience_id, 'outline', ST_Multi(ST_Expand(ST_SetSRID(ST_MakePoint($2, $3), 4326), 0.003)),
+            '{way/1}', 'local', NOW()
+       FROM source_records r WHERE r.experience_id = $1`,
     [MESSENE, MAVROMATI.lon, MAVROMATI.lat],
   );
   await coordinates(MESSENE_ITEM, [BOT, MAVROMATI]);

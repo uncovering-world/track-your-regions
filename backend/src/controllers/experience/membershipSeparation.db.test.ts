@@ -283,17 +283,31 @@ describe('a separation of one kind into a place of its own (ADR-0144)', () => {
     expect(await held(PANTHEON, again.result!.separatedId)).toEqual([`${PANTHEON}:mentions`, `${again.result!.separatedId}:identifies`]);
   });
 
+  /** The Archaeology run's outline of the site, on its record, with what OpenStreetMap said about it. */
+  async function drawSiteOutline(): Promise<void> {
+    await pool.query(
+      `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, door, read_at)
+       VALUES ($2, $1, 'outline',
+               ST_Multi(ST_GeomFromText('POLYGON((12.476 41.898, 12.477 41.898, 12.477 41.899, 12.476 41.899, 12.476 41.898))', 4326)),
+               '{way/1}', 'local', now())`,
+      [PANTHEON, siteMembership],
+    );
+    await pool.query(
+      `UPDATE experiences SET metadata = COALESCE(metadata, '{}'::jsonb) || '{"osm": {"extentFrom": "way/1"}}'::jsonb WHERE id = $1`,
+      [PANTHEON],
+    );
+  }
+
   it("takes the outline with the membership whose source drew it, and leaves the original none (ADR-0146)", async () => {
     // The Archaeology run's outline of the site, which its membership carries away.
-    await pool.query(
-      `UPDATE experiences SET boundary = ST_Multi(ST_GeomFromText('POLYGON((12.476 41.898, 12.477 41.898, 12.477 41.899, 12.476 41.899, 12.476 41.898))', 4326)),
-              area_km2 = 0.009, boundary_source_id = $2,
-              metadata = COALESCE(metadata, '{}'::jsonb) || '{"osm": {"extentFrom": "way/1"}}'::jsonb WHERE id = $1`,
-      [PANTHEON, archaeologySource],
-    );
+    await drawSiteOutline();
     const { result } = await separateMembership({ placeId: PANTHEON, membershipId: siteMembership, separatedBy: curatorId });
     const outlines = (await pool.query<{ id: number; drawn: boolean; owner: number | null }>(
-      'SELECT id, boundary IS NOT NULL AS drawn, boundary_source_id AS owner FROM experiences WHERE id = ANY($1::int[]) ORDER BY id',
+      `SELECT e.id, e.boundary IS NOT NULL AS drawn, r.source_id AS owner
+         FROM experiences e
+         LEFT JOIN record_geometries g ON g.id = e.boundary_view_id
+         LEFT JOIN source_records r ON r.id = g.record_id
+        WHERE e.id = ANY($1::int[]) ORDER BY e.id`,
       [[PANTHEON, result!.separatedId]],
     )).rows;
     expect(outlines.find(row => row.id === PANTHEON)).toEqual({ id: PANTHEON, drawn: false, owner: null });
@@ -413,12 +427,7 @@ describe('a separation of one kind into a place of its own (ADR-0144)', () => {
   });
 
   it("copies what OpenStreetMap said only to a place that takes the outline (ADR-0146)", async () => {
-    await pool.query(
-      `UPDATE experiences SET boundary = ST_Multi(ST_GeomFromText('POLYGON((12.476 41.898, 12.477 41.898, 12.477 41.899, 12.476 41.899, 12.476 41.898))', 4326)),
-              area_km2 = 0.009, boundary_source_id = $2,
-              metadata = COALESCE(metadata, '{}'::jsonb) || '{"osm": {"extentFrom": "way/1"}}'::jsonb WHERE id = $1`,
-      [PANTHEON, archaeologySource],
-    );
+    await drawSiteOutline();
     // The worship membership leaves; the Archaeology outline and its note stay.
     const { result } = await separateMembership({ placeId: PANTHEON, membershipId: worshipMembership, separatedBy: curatorId });
     const rows = (await pool.query<{ id: number; osm: unknown; drawn: boolean }>(
@@ -427,6 +436,29 @@ describe('a separation of one kind into a place of its own (ADR-0144)', () => {
     )).rows;
     expect(rows.find(row => row.id === PANTHEON)).toMatchObject({ osm: { extentFrom: 'way/1' }, drawn: true });
     expect(rows.find(row => row.id === result!.separatedId)).toMatchObject({ osm: null, drawn: false });
+  });
+
+  it("leaves what OpenStreetMap said with the outline it names, though the leaving membership holds an outline of its own", async () => {
+    await drawSiteOutline();
+    // The note's verdict object is the one the leaving outline was read from; its extent is the other.
+    await pool.query(
+      `UPDATE experiences SET metadata = jsonb_set(metadata, '{osm,object}', '"way/2"') WHERE id = $1`, [PANTHEON],
+    );
+    // The worship membership's own outline, read from another object.
+    await pool.query(
+      `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, door, read_at)
+       VALUES ($2, $1, 'outline',
+               ST_Multi(ST_GeomFromText('POLYGON((12.4765 41.8985, 12.4767 41.8985, 12.4767 41.8987, 12.4765 41.8987, 12.4765 41.8985))', 4326)),
+               '{way/2}', 'local', now())`,
+      [PANTHEON, worshipMembership],
+    );
+    const { result } = await separateMembership({ placeId: PANTHEON, membershipId: worshipMembership, separatedBy: curatorId });
+    const rows = (await pool.query<{ id: number; osm: unknown; drawn: boolean }>(
+      "SELECT id, metadata -> 'osm' AS osm, boundary IS NOT NULL AS drawn FROM experiences WHERE id = ANY($1::int[])",
+      [[PANTHEON, result!.separatedId]],
+    )).rows;
+    expect(rows.find(row => row.id === PANTHEON)).toMatchObject({ osm: { extentFrom: 'way/1', object: 'way/2' }, drawn: true });
+    expect(rows.find(row => row.id === result!.separatedId)).toMatchObject({ osm: null, drawn: true });
   });
 
   it("gives the new place its view's article, even on a view that recorded no name (#1975)", async () => {
