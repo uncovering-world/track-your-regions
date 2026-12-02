@@ -11,6 +11,7 @@ import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import {
   fetchRegionExperienceLocations,
+  type PlaceGround,
   type RegionExperienceLocation,
 } from '../api/experiences';
 import { queryKeys } from '../api/queryKeys';
@@ -60,8 +61,16 @@ export function useRegionLocations(
     return result;
   }, [data?.locationsByExperience]);
 
+  // The same, for the ground an area or a line is drawn as from its zoom (#2652).
+  const groundsByExperience = useMemo<Record<number, PlaceGround>>(() => {
+    const result: Record<number, PlaceGround> = {};
+    for (const [key, ground] of Object.entries(data?.groundsByExperience ?? {})) result[Number(key)] = ground;
+    return result;
+  }, [data?.groundsByExperience]);
+
   return {
     locationsByExperience,
+    groundsByExperience,
     /**
      * There is a batch in hand — counts derived from it mean something.
      *

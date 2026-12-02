@@ -13,12 +13,13 @@ import { render } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HoverProvider } from '../hooks/useHoverContext';
-import type { Experience, RegionExperienceLocation } from '../api/experiences';
+import type { Experience, PlaceGround, RegionExperienceLocation } from '../api/experiences';
 
 const drawn = vi.hoisted(() => ({ sources: {} as Record<string, GeoJSON.FeatureCollection> }));
 const state = vi.hoisted(() => ({
   tailPlaces: [] as Experience[],
   tailPoints: {} as Record<number, RegionExperienceLocation[]>,
+  tailGrounds: {} as Record<number, PlaceGround>,
 }));
 
 vi.mock('react-map-gl/maplibre', () => ({
@@ -44,11 +45,12 @@ vi.mock('../hooks/useExperienceContext', async (importOriginal) => ({
     noLonger: { shown: [] },
     tail: { places: new Map([[5, state.tailPlaces]]) },
     tailPoints: state.tailPoints,
+    tailGrounds: state.tailGrounds,
   }),
 }));
 vi.mock('../hooks/useRegionLocations', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../hooks/useRegionLocations')>()),
-  useRegionLocations: () => ({ locationsByExperience: {} }),
+  useRegionLocations: () => ({ locationsByExperience: {}, groundsByExperience: {} }),
 }));
 
 import { ExperienceMarkers } from './ExperienceMarkers';
@@ -63,6 +65,19 @@ const PILE_DWELLINGS = {
   has_parts: true, longitude: null, latitude: null,
 } as Experience;
 
+/**
+ * Piazza Navona crowded out of Rome's squares, standing on its outline: its
+ * opened card still lists the point a source gave, which it gave up.
+ */
+const NAVONA = {
+  id: 41200, name: 'Piazza Navona', kind_name: 'Squares & streets', kind_id: 9, type: 'square',
+  has_parts: false, longitude: 12.4731, latitude: 41.8989,
+} as Experience;
+const NAVONA_GROUND: PlaceGround = {
+  shape: 'area', pin: [12.4731, 41.8989], extent: [12.4727, 41.8970, 12.4735, 41.9006], shape_min_zoom: 12,
+  geometry: { type: 'MultiPolygon', coordinates: [[[[12.4727, 41.8970], [12.4735, 41.8970], [12.4735, 41.9006], [12.4727, 41.8970]]]] },
+};
+
 /** A place of its own crowded out of Rome's archaeology. */
 const OWN_PLACE = {
   id: 13472, name: 'Temple of Saturn', kind_name: 'Archaeology', kind_id: 5,
@@ -72,9 +87,14 @@ const OWN_PLACE = {
 const part = (id: number, longitude: number, latitude: number) =>
   ({ id, experience_id: PILE_DWELLINGS.id, name: null, longitude, latitude, in_region: true }) as RegionExperienceLocation;
 
-function drawWith(tailPlaces: Experience[], tailPoints: Record<number, RegionExperienceLocation[]> = {}) {
+function drawWith(
+  tailPlaces: Experience[],
+  tailPoints: Record<number, RegionExperienceLocation[]> = {},
+  tailGrounds: Record<number, PlaceGround> = {},
+) {
   state.tailPlaces = tailPlaces;
   state.tailPoints = tailPoints;
+  state.tailGrounds = tailGrounds;
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={client}>
@@ -104,5 +124,12 @@ describe("an open tail's places on the map", () => {
 
   it('draws a place of its own at its own point', () => {
     expect(drawWith([OWN_PLACE])).toEqual([[12.4841, 41.8924]]);
+  });
+
+  it('draws an opened square standing on its outline as the outline, at its pin, not at the point it gave up', () => {
+    const given = { id: 77001, experience_id: NAVONA.id, name: null, longitude: 12.4729, latitude: 41.8992, in_region: true };
+    const pins = drawWith([NAVONA], { [NAVONA.id]: [given as RegionExperienceLocation] }, { [NAVONA.id]: NAVONA_GROUND });
+    expect(pins).toEqual([NAVONA_GROUND.pin]);
+    expect(drawn.sources['exp-ground'].features.map(feature => feature.geometry.type)).toEqual(['MultiPolygon', 'Point']);
   });
 });

@@ -11,7 +11,7 @@ import { render } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HoverProvider } from '../hooks/useHoverContext';
-import type { Experience, ExperienceLocation } from '../api/experiences';
+import type { Experience, ExperienceLocation, PlaceGround } from '../api/experiences';
 
 const camera = vi.hoisted(() => ({ cameraForBounds: [] as unknown[], flyTo: [] as unknown[] }));
 const map = vi.hoisted(() => ({
@@ -23,10 +23,16 @@ const map = vi.hoisted(() => ({
   flyTo: (options: unknown) => { camera.flyTo.push(options); },
   getZoom: () => 5,
   getSource: () => undefined,
+  getLayer: () => undefined,
+  on: () => undefined,
+  off: () => undefined,
+  addControl: () => undefined,
+  removeControl: () => undefined,
 }));
 const state = vi.hoisted(() => ({
   place: undefined as Experience | undefined,
   locations: {} as Record<number, ExperienceLocation[]>,
+  grounds: {} as Record<number, PlaceGround>,
 }));
 
 vi.mock('react-map-gl/maplibre', () => ({
@@ -54,11 +60,12 @@ vi.mock('../hooks/useExperienceContext', async (importOriginal) => ({
     noLonger: { shown: [] },
     tail: { places: new Map() },
     tailPoints: {},
+    tailGrounds: {},
   }),
 }));
 vi.mock('../hooks/useRegionLocations', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../hooks/useRegionLocations')>()),
-  useRegionLocations: () => ({ locationsByExperience: state.locations }),
+  useRegionLocations: () => ({ locationsByExperience: state.locations, groundsByExperience: state.grounds }),
 }));
 
 import { ExperienceMarkers } from './ExperienceMarkers';
@@ -73,9 +80,12 @@ const SEVILLE = {
 const at = (id: number, longitude: number, latitude: number) =>
   ({ id, experience_id: 1175, name: null, longitude, latitude, in_region: true }) as ExperienceLocation;
 
-function clickInTheList(place: Experience, locations: Record<number, ExperienceLocation[]> = {}) {
+function clickInTheList(
+  place: Experience, locations: Record<number, ExperienceLocation[]> = {}, grounds: Record<number, PlaceGround> = {},
+) {
   state.place = place;
   state.locations = locations;
+  state.grounds = grounds;
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={client}>
@@ -117,5 +127,29 @@ describe('a click in the list frames a whole by its places', () => {
   it('flies a place of its own to its own coordinate', () => {
     clickInTheList({ ...SEVILLE, id: 13223, name: 'Seville Cathedral', has_parts: false, longitude: -5.9931, latitude: 37.3858, focus: undefined });
     expect(camera.flyTo).toEqual([{ center: [-5.9931, 37.3858], zoom: 8, duration: 800 }]);
+  });
+});
+
+describe('a click in the list frames an area or a line whole (#2652)', () => {
+  const ORESUND = {
+    id: 40698, name: 'Øresund Bridge', kind_name: 'Bridges & engineering marvels', kind_id: 8, type: 'bridge',
+    longitude: 12.8216, latitude: 55.5764,
+  } as Experience;
+  const line: PlaceGround = {
+    shape: 'line', pin: [12.8216, 55.5764], extent: [12.77, 55.563, 12.896, 55.5855], shape_min_zoom: 7,
+    geometry: { type: 'MultiLineString', coordinates: [[[12.77, 55.5855], [12.896, 55.563]]] },
+  };
+
+  it('frames the bridge by its extent, not flown to its pin', () => {
+    clickInTheList(ORESUND, {}, { [ORESUND.id]: line });
+    expect(camera.cameraForBounds).toEqual([[[12.77, 55.563], [12.896, 55.5855]]]);
+    expect(camera.flyTo).toHaveLength(1);
+    expect((camera.flyTo[0] as { center: [number, number] }).center).not.toEqual([12.8216, 55.5764]);
+  });
+
+  it('frames one across the antimeridian through its pin', () => {
+    const taveuni: PlaceGround = { ...line, shape: 'area', pin: [179.95, -16.65], extent: [179.8, -16.9, -179.9, -16.6] };
+    clickInTheList({ ...ORESUND, id: 9001, name: 'Taveuni (fixture)' }, {}, { 9001: taveuni });
+    expect((camera.flyTo[0] as { center: [number, number] }).center).toEqual([179.95, -16.65]);
   });
 });

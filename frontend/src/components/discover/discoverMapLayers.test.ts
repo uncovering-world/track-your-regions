@@ -8,6 +8,8 @@
  * put the two maps back to drawing a pin, a badge or a ring two ways. The one
  * declared difference is the clustering — the bubbles, their counts and the
  * not-a-cluster test on every pin layer — and the spec holds it to exactly that.
+ * An area's outline and a line are drawn from the same declarations as Map
+ * mode's (`groundLayers.ts`), under everything a reader clicks (#2652).
  *
  * The map is a fake that records the calls: nothing here is about WebGL.
  */
@@ -20,6 +22,7 @@ import {
 import {
   SCENE_SOURCES, SCENE_MARKER_ORDER, SCENE_OVERLAY_ORDER,
 } from '../experienceMarkers/scene';
+import { GROUND_ORDER, SOURCE_GROUND } from '../experienceMarkers/groundLayers';
 
 type AddedLayer = {
   id: string;
@@ -40,9 +43,10 @@ function build() {
 }
 
 describe("Discover's layers", () => {
-  it('are its clusters, then the scene pins, then the scene overlays, in the declared order', () => {
+  it('are the grounds, then its clusters, then the scene pins, then the scene overlays, in the declared order', () => {
     const { layers } = build();
     expect(layers.map(l => l.id)).toEqual([
+      ...GROUND_ORDER.map(l => l.id),
       LAYER_CLUSTERS, LAYER_CLUSTER_COUNT,
       ...SCENE_MARKER_ORDER.map(l => l.id),
       ...SCENE_OVERLAY_ORDER.map(l => l.id),
@@ -69,9 +73,9 @@ describe("Discover's layers", () => {
     }
   });
 
-  it('adds the overlays exactly as declared, filter and all', () => {
+  it('adds the overlays and the grounds exactly as declared, filter and all', () => {
     const { layer } = build();
-    for (const declared of SCENE_OVERLAY_ORDER) {
+    for (const declared of [...SCENE_OVERLAY_ORDER, ...GROUND_ORDER]) {
       expect(layer(declared.id)).toEqual(declared);
     }
   });
@@ -81,7 +85,7 @@ describe("Discover's sources", () => {
   it('are the scene sources, and only the markers cluster', () => {
     const { sources } = build();
     expect(sources.map(s => s.id)).toEqual([
-      SCENE_SOURCES.markers, SCENE_SOURCES.highlight, SCENE_SOURCES.hover,
+      SCENE_SOURCES.markers, SOURCE_GROUND, SCENE_SOURCES.highlight, SCENE_SOURCES.hover,
     ]);
     const clusterKeys = ['cluster', 'clusterMaxZoom', 'clusterRadius'];
     for (const { id, spec } of sources) {

@@ -26,12 +26,20 @@ import {
   SCENE_SOURCES, LAYER_MARKERS, LAYER_HIGHLIGHT_POINT, MARKER_LAYERS, addSplitPinImages,
   EMPTY_FC, buildPointHoverData,
 } from '../experienceMarkers/scene';
+import { wireGroundClicks } from '../experienceMarkers/useGroundClicks';
+import { POINTER_LAYERS } from '../experienceMarkers/markerUnderPointer';
 
 export interface DiscoverMapWiring {
   /** Where the map is mounted; nothing is built until it exists. */
   mapContainerRef: React.RefObject<HTMLDivElement | null>;
   /** Filled with the instance, and cleared when it is removed. */
   mapRef: React.MutableRefObject<maplibregl.Map | null>;
+  /**
+   * Told the instance once it exists, and null once it is removed: what a
+   * component that needs the map as a prop renders from, since filling the ref
+   * renders nothing (the ground's credit, #2652).
+   */
+  onMap?: (map: maplibregl.Map | null) => void;
   /** The object whose selection came from the map, so the fly-to can stand down. */
   selectedFromMapIdRef: React.MutableRefObject<number | null>;
   /** Set when the reader moved the camera themself, including a cluster click. */
@@ -57,6 +65,7 @@ export function useDiscoverMap({
   highlightHoverCallbackRef,
   onSelectExperience,
   openPointRef,
+  onMap,
 }: DiscoverMapWiring): void {
   useEffect(() => {
     if (!mapContainerRef.current) return;
@@ -135,6 +144,13 @@ export function useDiscoverMap({
       // twice and undid itself. The handler queries `MARKER_LAYERS` itself.
       // See `docs/tech/maplibre-patterns.md` § One listener per registration.
       map.on('click', onMarkerClick);
+
+      // A click inside an outline, or on a line, selects its place as its pin
+      // does (#2652); a pin, a dot or a bubble drawn over it answers for itself.
+      wireGroundClicks(map, (id) => {
+        selectedFromMapIdRef.current = id;
+        onSelectExperience(id);
+      }, [...POINTER_LAYERS, LAYER_CLUSTERS]);
 
       // Two trackers, one ring: each hover dedupes on its own, so a handler that
       // ends one of them must hand the ring to the other rather than keep it.
@@ -336,10 +352,12 @@ export function useDiscoverMap({
     });
 
     mapRef.current = map;
+    onMap?.(map);
 
     return () => {
       map.remove();
       mapRef.current = null;
+      onMap?.(null);
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps -- map init is mount-only; recreating on dep change would destroy/recreate the MapLibre instance every render
   }, []);

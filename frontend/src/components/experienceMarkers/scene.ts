@@ -19,6 +19,7 @@
 
 import type { CircleLayerSpecification, SymbolLayerSpecification } from 'maplibre-gl';
 import type { MarkerData } from './buildMarkers';
+import { UNTIL_ITS_GROUND } from './groundLayers';
 import { experienceColor } from '../../utils/kindColors';
 
 /** The three GeoJSON sources the scene is drawn from, by role. */
@@ -46,14 +47,16 @@ export const LAYER_HIGHLIGHT_POINT = 'exp-highlight-point';
 // ── Layers ──
 
 /**
- * One pin per place. No filter: the source as Map mode holds it never produces
- * an aggregate feature, and Discover, whose source clusters, adds the
+ * One pin per place, until the place is drawn as its outline or line
+ * (`UNTIL_ITS_GROUND`, `groundLayers.ts`). The source as Map mode holds it never
+ * produces an aggregate feature, and Discover, whose source clusters, adds the
  * not-a-cluster test itself as its declared difference.
  */
 export const sceneMarkerLayer: CircleLayerSpecification = {
   id: LAYER_MARKERS,
   type: 'circle',
   source: SCENE_SOURCES.markers,
+  filter: UNTIL_ITS_GROUND,
   paint: {
     // Decided once, in `experienceColor` (the kind's colour, refined by the type
     // where the types are told apart), and carried on the feature: a `match` on
@@ -138,7 +141,7 @@ export const sceneSplitMarkerLayer: SymbolLayerSpecification = {
   id: LAYER_MARKERS_SPLIT,
   type: 'symbol',
   source: SCENE_SOURCES.markers,
-  filter: ['has', 'icon'],
+  filter: ['all', ['has', 'icon'], UNTIL_ITS_GROUND],
   layout: {
     'icon-image': ['get', 'icon'],
     'icon-allow-overlap': true,
@@ -374,6 +377,9 @@ export function buildMarkerFeatures(
         // Whether the source placed the point only roughly (#1853), which the
         // pin shows as a ring rather than a disc (#1912).
         approximate: m.location?.approximate != null,
+        // The zoom from which the place is drawn as its outline or line and
+        // its pin goes (#2652); absent on a pin drawn at every zoom.
+        ...(m.ground ? { untilZoom: m.ground.shape_min_zoom } : {}),
       },
     })),
   };

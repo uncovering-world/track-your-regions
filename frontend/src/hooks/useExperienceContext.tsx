@@ -20,7 +20,7 @@ import { createContext, useContext, useState, useMemo, useCallback, useEffect, u
 import { useQuery } from '@tanstack/react-query';
 import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
 import {
-  fetchExperiencesByRegion, type Experience, type ImageCredit, type RegionExperienceLocation,
+  fetchExperiencesByRegion, type Experience, type ImageCredit, type PlaceGround, type RegionExperienceLocation,
 } from '../api/experiences';
 import { useAppAddress } from './useAppAddress';
 import { useFoldedCard } from './useFoldedCard';
@@ -122,6 +122,8 @@ interface ExperienceContextType {
    * over, and what the map draws a tail's place made of parts by.
    */
   tailPoints: Readonly<Record<number, RegionExperienceLocation[]>>;
+  /** By place id, the ground of an opened tail card's place that stands on its own outline or line (#2652). */
+  tailGrounds: Readonly<Record<number, PlaceGround>>;
 
   /**
    * The artwork the pointer is over, shown as an overlay on the map.
@@ -233,7 +235,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   });
   const noLonger = useNoLonger({ regionId, rows: data?.noLonger, selectedExperienceId, listHoldsSelected });
   const sectionCard = selectedExperienceId === null || listHoldsSelected ? undefined : noLonger.find(selectedExperienceId);
-  const tailPoints = useTailLocations(regionId, tail.card?.id ?? null);
+  const { points: tailPoints, grounds: tailGrounds } = useTailLocations(regionId, tail.card?.id ?? null);
   const cardMissing = address !== null && onAddressedRegion && data !== undefined
     && selectedExperienceId !== null && !listHoldsSelected && sectionCard === undefined
     && tail.settled && tail.card === null;
@@ -368,9 +370,10 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     setKindType,
     tail,
     tailPoints,
+    tailGrounds,
     artworkPreview,
     setArtworkPreview,
-  }), [data, isLoading, experiences, noLonger, regionId, isExploring, viewBounds, setViewBounds, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, arrivedAtExperienceId, settleArrival, flyToExperienceId, triggerFlyTo, clearFlyTo, getExperienceById, expandedKindNames, kindTypes, typeIndex, setKindType, tail, tailPoints, artworkPreview]);
+  }), [data, isLoading, experiences, noLonger, regionId, isExploring, viewBounds, setViewBounds, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, arrivedAtExperienceId, settleArrival, flyToExperienceId, triggerFlyTo, clearFlyTo, getExperienceById, expandedKindNames, kindTypes, typeIndex, setKindType, tail, tailPoints, tailGrounds, artworkPreview]);
 
   return (
     <ExperienceContext.Provider value={value}>

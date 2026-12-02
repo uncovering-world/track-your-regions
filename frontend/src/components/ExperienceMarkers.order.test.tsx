@@ -9,7 +9,7 @@
  * the reader clicked, and a wash over the markers dims them.
  *
  * Pinned as render order rather than with a `beforeId` on each layer because
- * mount order is what this component already relies on for all four of its
+ * mount order is what this component already relies on for all five of its
  * sources, and `beforeId` would name one layer from another — a second place to
  * keep in step, for a rule the first one states.
  *
@@ -23,6 +23,7 @@ import type { ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HoverProvider } from '../hooks/useHoverContext';
 import { SCENE_MARKER_ORDER, SCENE_OVERLAY_ORDER } from './experienceMarkers/scene';
+import { GROUND_ORDER } from './experienceMarkers/groundLayers';
 
 vi.mock('react-map-gl/maplibre', () => ({
   useMap: () => ({ current: undefined }),
@@ -46,12 +47,13 @@ vi.mock('../hooks/useExperienceContext', async (importOriginal) => ({
     noLonger: { shown: [] },
     tail: { places: new Map() },
     tailPoints: {},
+    tailGrounds: {},
   }),
 }));
 
 vi.mock('../hooks/useRegionLocations', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../hooks/useRegionLocations')>()),
-  useRegionLocations: () => ({ locationsByExperience: {} }),
+  useRegionLocations: () => ({ locationsByExperience: {}, groundsByExperience: {} }),
 }));
 
 import { ExperienceMarkers } from './ExperienceMarkers';
@@ -74,7 +76,18 @@ describe('the order Map mode mounts its sources in', () => {
   it('puts the extent first, so every pin and badge paints over it', () => {
     const { sources } = draw();
     expect(sources[0]).toBe('exp-extent');
-    expect(sources).toEqual(['exp-extent', 'exp-markers', 'exp-highlight', 'exp-hover']);
+    expect(sources).toEqual(['exp-extent', 'exp-ground', 'exp-markers', 'exp-highlight', 'exp-hover']);
+  });
+
+  it('puts an area\'s outline and a line under every pin, so a place on a square\'s edge keeps its pin (#2652)', () => {
+    const { layers } = draw();
+    const at = (id: string) => layers.indexOf(id);
+    for (const ground of GROUND_ORDER.map(l => l.id)) {
+      expect(at(ground)).toBeGreaterThanOrEqual(0);
+      for (const above of ['exp-markers-points', 'exp-highlight-point', 'exp-hover-ring']) {
+        expect(at(ground)).toBeLessThan(at(above));
+      }
+    }
   });
 
   it('puts both extent layers under the markers, the highlight and the hover ring', () => {
