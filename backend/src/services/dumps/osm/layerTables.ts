@@ -9,7 +9,6 @@
 import type { PoolClient } from 'pg';
 import { pool } from '../../../db/index.js';
 import { inWorkbench } from '../../../db/workbench.js';
-import type { CopyNeeds } from '../wikidata/buildRules.js';
 import { cancellable, indexesOf } from '../wikidata/subsetTables.js';
 import type { KeepWkt } from '../../sync/osm/types.js';
 import { sideBySide } from './tools.js';
@@ -92,6 +91,8 @@ export interface LayerRecord {
   /** How many of Squares & streets' candidates the build looked for the lines of, and how many it found one for (ADR-0194). */
   streets: number;
   streetsLined: number;
+  /** The digest of what the code cut and loaded the layer by (`layerRules.ts`). */
+  rules: string;
 }
 
 /**
@@ -108,10 +109,10 @@ export async function swapIn(record: LayerRecord, signal: AbortSignal): Promise<
     await client.query(`ALTER TABLE ${NEXT} RENAME TO ${TABLE}`);
     for (const index of indexes) await client.query(`ALTER INDEX ${inWorkbench(index.name + '_next')} RENAME TO ${index.name}`);
     await client.query(
-      `INSERT INTO osm_layer_builds (build_id, planet_file, dump_date, replicated_at, objects, pinned, pinned_gone, drawn, selection, streets, streets_lined)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
+      `INSERT INTO osm_layer_builds (build_id, planet_file, dump_date, replicated_at, objects, pinned, pinned_gone, drawn, selection, streets, streets_lined, rules)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
       [record.buildId, record.planetFile, record.dumpDate, record.replicatedAt, record.objects, record.pinned, record.pinnedGone,
-        JSON.stringify(record.drawn), [...record.selection], record.streets, record.streetsLined],
+        JSON.stringify(record.drawn), [...record.selection], record.streets, record.streetsLined, record.rules],
     );
     signal.throwIfAborted();
     await client.query('COMMIT');
@@ -156,12 +157,16 @@ export async function layerCurrentTo(): Promise<Date | null> {
   return (await layerState())?.currentTo ?? null;
 }
 
-/** The layer in place, if any: its planet's date and when it was swapped in. */
-export async function latestLayer(): Promise<{ dumpDate: string; swappedAt: Date; needs: CopyNeeds } | null> {
-  const result = await pool.query<{ dump_date: string; swapped_at: Date }>(
-    `SELECT to_char(dump_date, 'YYYY-MM-DD') AS dump_date, swapped_at FROM osm_layer_builds
+/**
+ * The layer in place, if any: its planet's date, when it was swapped in, and
+ * the digest of what it was cut by, null for a layer cut before it was
+ * recorded (`layerRules.ts`, which compares it with the code's).
+ */
+export async function latestLayer(): Promise<{ dumpDate: string; swappedAt: Date; rules: string | null } | null> {
+  const result = await pool.query<{ dump_date: string; swapped_at: Date; rules: string | null }>(
+    `SELECT to_char(dump_date, 'YYYY-MM-DD') AS dump_date, swapped_at, rules FROM osm_layer_builds
       ORDER BY swapped_at DESC LIMIT 1`,
   );
   const row = result.rows[0];
-  return row ? { dumpDate: row.dump_date, swappedAt: row.swapped_at, needs: 'nothing' } : null;
+  return row ? { dumpDate: row.dump_date, swappedAt: row.swapped_at, rules: row.rules } : null;
 }
