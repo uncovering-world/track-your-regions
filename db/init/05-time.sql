@@ -60,9 +60,8 @@ CREATE TABLE IF NOT EXISTS experience_time_proposals (
     -- A season's months: open from the first to the last, which may wrap over the new year.
     season_from_month smallint, season_until_month smallint,
     -- The object read, as a person quotes it ('way/313659704'), its opening_hours as read, its name,
-    -- the description it gives, and the date the layer it was read from is current to. The reference
-    -- is held to its form here: source_id_fits_scheme() knows no OpenStreetMap scheme yet.
-    osm_ref text NOT NULL CONSTRAINT experience_time_proposals_osm_ref_check CHECK (osm_ref ~ '^(node|way|relation)/[1-9][0-9]*$'),
+    -- the description it gives, and the date the layer it was read from is current to.
+    osm_ref text NOT NULL CONSTRAINT experience_time_proposals_osm_ref_check CHECK (source_id_fits_scheme('osm-object', osm_ref)),
     opening_hours text NOT NULL CONSTRAINT experience_time_proposals_opening_hours_check CHECK (btrim(opening_hours) <> ''),
     osm_name text,
     osm_description text,

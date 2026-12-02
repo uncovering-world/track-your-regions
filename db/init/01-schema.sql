@@ -2783,7 +2783,8 @@ CREATE TABLE IF NOT EXISTS experiences (
     -- The record's coordinate; none on a record of shape none, which is its parts (ADR-0218)
     location GEOMETRY(Point, 4326),
 
-    -- Optional boundary polygon (some sites have defined areas)
+    -- The outline view the place shows, copied from one of its sources' records
+    -- (record_geometries, ADR-0232 decision 2), and its area
     boundary GEOMETRY(MultiPolygon, 4326),
     area_km2 DOUBLE PRECISION,
 
@@ -2818,7 +2819,7 @@ COMMENT ON COLUMN experiences.cast_points IS 'The points are casts of one work: 
 COMMENT ON COLUMN experiences.external_id IS 'The id the source that first brought this row knows it by (e.g., a UNESCO id_no). Provenance only since ADR-0084: a run finds a place through its membership''s external_id, never through this.';
 COMMENT ON COLUMN experiences.name_local IS 'Multilingual names: {"en": "...", "fr": "...", ...}';
 COMMENT ON COLUMN experiences.location IS 'The record''s coordinate. Held to its shape by experiences_shape_holds (ADR-0218): none on a record of shape none, which is its parts and has no point of its own.';
-COMMENT ON COLUMN experiences.boundary IS 'Optional boundary polygon for experiences with defined areas';
+COMMENT ON COLUMN experiences.boundary IS 'The outline the place shows: a copy of one source''s outline view (boundary_view_id), with its area in area_km2, written by place_ground_views() alone (ADR-0232 decision 2). NULL where no source drew one.';
 COMMENT ON COLUMN experiences.country_codes IS 'ISO country codes, array for transboundary sites';
 COMMENT ON COLUMN experiences.metadata IS 'The place''s own source data (website, Wikipedia article, picture credit, UNESCO page); a kind''s facts are tables of their own (ADR-0225 decision 11)';
 COMMENT ON COLUMN experiences.curated_fields IS 'What a curator has claimed on this place, so every run keeps the stored value: column names (name, subtitle, description, image_url, ...) and, for metadata, one entry per key (metadata.website, metadata.wikipediaUrl), from the closed list of db/init/02-gate.sql (ADR-0225 decision 7). Never the bare name metadata (ADR-0077 decision 3): a claim is in the grain the run records, so every key it protects is a key a curator can be asked about.';
@@ -2842,14 +2843,6 @@ ALTER TABLE experiences ADD CONSTRAINT experiences_metadata_holds_no_kind_fact_c
 CREATE INDEX IF NOT EXISTS idx_experiences_location ON experiences USING GIST(location);
 CREATE INDEX IF NOT EXISTS idx_experiences_boundary ON experiences USING GIST(boundary) WHERE boundary IS NOT NULL;
 
--- Which source drew the place's outline (#1968): a place is one row whatever
--- kinds offer it (ADR-0084), and its one outline belongs to the run that drew
--- it (ADR-0146). A run whose source reads no extents never touches the outline;
--- a source that reads them replaces or clears only an outline it drew, or one
--- no source holds, and another source's outline stands until that source clears
--- it. NULL where there is no outline, or none a run drew.
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS boundary_source_id INTEGER REFERENCES experience_sources(id) ON DELETE SET NULL;
-COMMENT ON COLUMN experiences.boundary_source_id IS 'The source whose run drew the outline (boundary, area_km2): only that source replaces or clears it, and a run that reads no extents leaves it (ADR-0146, #1968). NULL where there is no outline, or one no run drew.';
 CREATE INDEX IF NOT EXISTS idx_experiences_name_trgm ON experiences USING GIN(name gin_trgm_ops);
 CREATE INDEX IF NOT EXISTS idx_experiences_source_id ON experiences(source_id);
 CREATE INDEX IF NOT EXISTS idx_experiences_external_id ON experiences(source_id, external_id);
@@ -2902,18 +2895,11 @@ CREATE INDEX IF NOT EXISTS idx_experience_regions_region_listing
 DROP INDEX IF EXISTS idx_experience_regions_region_rows;
 
 -- A place's line, beside its outline (ADR-0207): a bridge, a tunnel, a dam,
--- a causeway drawn from OpenStreetMap's ways. Its owner is the source that
--- drew it, as for the outline (ADR-0146); path_source_ref names the objects
--- it was read from (ODbL provenance, ADR-0059) and path_updated_at the build
--- it was read from. It places the place and is not drawn yet (#1969).
+-- a causeway drawn from OpenStreetMap's ways. It is a copy of the line view the
+-- place shows, one of its sources' (record_geometries, db/init/08-ground.sql,
+-- ADR-0232 decision 2). It places the place in the regions it crosses.
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS path GEOMETRY(MultiLineString, 4326);
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS path_source_id INTEGER REFERENCES experience_sources(id) ON DELETE SET NULL;
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS path_source_ref TEXT;
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS path_updated_at TIMESTAMPTZ;
-COMMENT ON COLUMN experiences.path IS 'The place''s line (a bridge, a tunnel, a dam), from OpenStreetMap: it places the place in the regions it crosses (ADR-0207). NULL where none was drawn.';
-COMMENT ON COLUMN experiences.path_source_id IS 'The source that drew the line: only it replaces or clears it (ADR-0207, as boundary_source_id, ADR-0146).';
-COMMENT ON COLUMN experiences.path_source_ref IS 'The OpenStreetMap objects the line was read from (osm:W4815559,R451971), for its ODbL credit (ADR-0059).';
-COMMENT ON COLUMN experiences.path_updated_at IS 'When the layer the line was read from was built.';
+COMMENT ON COLUMN experiences.path IS 'The place''s line (a bridge, a tunnel, a dam): a copy of the line view it shows (path_view_id), written by place_ground_views() alone (ADR-0232 decision 2). It places the place in the regions it crosses (ADR-0207). NULL where no source drew one.';
 
 -- The regions a place's own geometry puts it in, beside the ones its points
 -- give (ADR-0207): the leaves its outline or its line lies in, the nearest leaf
@@ -3412,6 +3398,7 @@ CREATE OR REPLACE FUNCTION source_id_fits_scheme(p_scheme TEXT, p_id TEXT) RETUR
            WHEN 'wikidata' THEN p_id ~ '^Q[1-9][0-9]*$'
            WHEN 'wikidata-statement' THEN p_id ~ '^Q[1-9][0-9]*[$][0-9A-Fa-f-]+$'
            WHEN 'curator' THEN p_id ~ '^curator-[0-9]+-[0-9]+$'
+           WHEN 'osm-object' THEN p_id ~ '^(node|way|relation)/[1-9][0-9]*$'
            ELSE false
          END
 $$ LANGUAGE sql IMMUTABLE;
@@ -6520,7 +6507,9 @@ COMMENT ON TABLE workbench.readership_staging IS 'A month being read (#1436): it
 CREATE TABLE IF NOT EXISTS experience_view_choices (
     id SERIAL PRIMARY KEY,
     experience_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
-    field VARCHAR(20) NOT NULL CHECK (field IN ('name', 'subtitle', 'imageUrl', 'location', 'wikipediaUrl')),
+    -- 'outline' and 'line' choose between sources' record_geometries views
+    -- (ADR-0232 decision 2): the view shown is the chosen record's.
+    field VARCHAR(20) NOT NULL CHECK (field IN ('name', 'subtitle', 'imageUrl', 'location', 'wikipediaUrl', 'outline', 'line')),
     chosen_membership_id INTEGER REFERENCES source_records(id) ON DELETE SET NULL,
     views JSONB NOT NULL,
     decided_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
@@ -7688,33 +7677,8 @@ ALTER TABLE experience_sync_logs ADD COLUMN IF NOT EXISTS subset_dumped_at times
 ALTER TABLE experience_sync_logs ADD COLUMN IF NOT EXISTS total_pins_agreeing integer DEFAULT 0 NOT NULL;
 ALTER TABLE experience_sync_logs ADD COLUMN IF NOT EXISTS total_pins_asked integer DEFAULT 0 NOT NULL;
 
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS access character varying(10) DEFAULT 'open'::character varying NOT NULL;
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS access_decided_at timestamp with time zone;
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS access_decided_by integer;
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS access_from_circa boolean DEFAULT false NOT NULL;
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS access_from_day smallint;
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS access_from_month smallint;
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS access_from_span character varying(10);
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS access_from_year integer;
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS access_read_at timestamp with time zone;
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS access_reason character varying(12);
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS access_ref character varying(64);
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS access_tag character varying(100);
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS address text;
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS address_read_at timestamp with time zone;
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS address_ref character varying(64);
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS address_source character varying(8);
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS address_tag character varying(100);
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS boundary_simple geometry(MultiPolygon,4326);
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS boundary_view_id integer;
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS class_item character varying(20);
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS description_source character varying(16);
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS length_m integer;
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS location_ref character varying(64);
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS location_ref_read_at timestamp with time zone;
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS location_ref_tag character varying(100);
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS path_simple geometry(MultiLineString,4326);
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS path_view_id integer;
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS sitelinks_count integer;
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS unesco_url character varying(1000);
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS wikipedia_url character varying(1000);
@@ -7833,54 +7797,17 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_sources_work_line' AND conrelid = 'experience_sources'::regclass) THEN
     ALTER TABLE experience_sources ADD CONSTRAINT experience_sources_work_line CHECK ((((work_enter_editions IS NULL) = (work_stay_editions IS NULL)) AND ((work_stay_editions IS NULL) OR (work_stay_editions <= work_enter_editions))));
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_length_m_check' AND conrelid = 'experiences'::regclass) THEN
-    ALTER TABLE experiences ADD CONSTRAINT experiences_length_m_check CHECK ((length_m > 0));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_address_osm_provenance' AND conrelid = 'experiences'::regclass) THEN
-    ALTER TABLE experiences ADD CONSTRAINT experiences_address_osm_provenance CHECK (((((address_source)::text = 'osm'::text) = (address_ref IS NOT NULL)) AND ((address_ref IS NULL) = (address_tag IS NULL)) AND ((address_ref IS NULL) = (address_read_at IS NULL)) AND ((address_ref IS NULL) OR source_id_fits_scheme('osm-object'::text, (address_ref)::text))));
-  END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'source_records_region_labels_pair' AND conrelid = 'source_records'::regclass) THEN
     ALTER TABLE source_records ADD CONSTRAINT source_records_region_labels_pair CHECK ((((reported_region_items IS NULL) = (reported_region_labels IS NULL)) AND ((reported_region_items IS NULL) = (reported_region_codes IS NULL)) AND (NOT (cardinality(reported_region_items) IS DISTINCT FROM cardinality(reported_region_labels))) AND (NOT (cardinality(reported_region_items) IS DISTINCT FROM cardinality(reported_region_codes)))));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_access_check' AND conrelid = 'experiences'::regclass) THEN
-    ALTER TABLE experiences ADD CONSTRAINT experiences_access_check CHECK ((access IN ('open', 'restricted', 'none')));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_access_reason_check' AND conrelid = 'experiences'::regclass) THEN
-    ALTER TABLE experiences ADD CONSTRAINT experiences_access_reason_check CHECK ((access_reason IN ('men_only', 'permit', 'guided_only', 'outside_only')));
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_links_are_http' AND conrelid = 'experiences'::regclass) THEN
     ALTER TABLE experiences ADD CONSTRAINT experiences_links_are_http CHECK ((((wikipedia_url IS NULL) OR ((wikipedia_url)::text ~ '^https://[a-z-]+\.wikipedia\.org/wiki/.+'::text)) AND ((unesco_url IS NULL) OR ((unesco_url)::text ~ '^https?://whc\.unesco\.org/.+'::text))));
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_address_ok' AND conrelid = 'experiences'::regclass) THEN
-    ALTER TABLE experiences ADD CONSTRAINT experiences_address_ok CHECK ((((address IS NULL) = (address_source IS NULL)) AND ((address_source IS NULL) OR (address_source IN ('wikidata', 'osm', 'curator')))));
-  END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_sitelinks_ok' AND conrelid = 'experiences'::regclass) THEN
     ALTER TABLE experiences ADD CONSTRAINT experiences_sitelinks_ok CHECK (((sitelinks_count IS NULL) OR (sitelinks_count >= 0)));
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_location_ref_osm_provenance' AND conrelid = 'experiences'::regclass) THEN
-    ALTER TABLE experiences ADD CONSTRAINT experiences_location_ref_osm_provenance CHECK (((((location_ref IS NOT NULL) AND source_id_fits_scheme('osm-object'::text, (location_ref)::text)) = (location_ref_read_at IS NOT NULL)) AND ((location_ref_read_at IS NULL) = (location_ref_tag IS NULL))));
-  END IF;
-  -- One spelling of an OpenStreetMap object, 'node/…', 'way/…' or 'relation/…', or a Wikidata item.
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_location_ref_form' AND conrelid = 'experiences'::regclass) THEN
-    ALTER TABLE experiences ADD CONSTRAINT experiences_location_ref_form CHECK (((location_ref IS NULL) OR source_id_fits_scheme('osm-object'::text, (location_ref)::text) OR source_id_fits_scheme('wikidata'::text, (location_ref)::text)));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_access_osm_provenance' AND conrelid = 'experiences'::regclass) THEN
-    ALTER TABLE experiences ADD CONSTRAINT experiences_access_osm_provenance CHECK ((((access_ref IS NULL) = (access_tag IS NULL)) AND ((access_ref IS NULL) = (access_read_at IS NULL)) AND ((access_ref IS NULL) OR (((access)::text <> 'open'::text) AND source_id_fits_scheme('osm-object'::text, (access_ref)::text)))));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_access_reason' AND conrelid = 'experiences'::regclass) THEN
-    ALTER TABLE experiences ADD CONSTRAINT experiences_access_reason CHECK ((((access)::text = 'restricted'::text) = (access_reason IS NOT NULL)));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_access_answered' AND conrelid = 'experiences'::regclass) THEN
-    ALTER TABLE experiences ADD CONSTRAINT experiences_access_answered CHECK ((((access)::text = 'open'::text) OR (access_decided_at IS NOT NULL)));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_access_decided_pair' AND conrelid = 'experiences'::regclass) THEN
-    ALTER TABLE experiences ADD CONSTRAINT experiences_access_decided_pair CHECK (((access_decided_by IS NULL) OR (access_decided_at IS NOT NULL)));
-  END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'source_records_finds_decided_pair' AND conrelid = 'source_records'::regclass) THEN
     ALTER TABLE source_records ADD CONSTRAINT source_records_finds_decided_pair CHECK (((visitor_finds_decided_by IS NULL) OR (visitor_finds_decided_at IS NOT NULL)));
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_access_since_ok' AND conrelid = 'experiences'::regclass) THEN
-    ALTER TABLE experiences ADD CONSTRAINT experiences_access_since_ok CHECK ((approx_date_ok(access_from_year, access_from_month, access_from_day, (access_from_span)::text, access_from_circa) AND ((access_from_span IS NULL) OR (access_from_span IN ('decade', 'century', 'millennium'))) AND (((access)::text <> 'open'::text) OR (access_from_year IS NULL))));
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'source_records_refusal_pair' AND conrelid = 'source_records'::regclass) THEN
     ALTER TABLE source_records ADD CONSTRAINT source_records_refusal_pair CHECK (((refused_by IS NULL) OR (refused_at IS NOT NULL)));
@@ -7945,9 +7872,6 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_sync_logs_reused_from_sync_log_id_fkey' AND conrelid = 'experience_sync_logs'::regclass) THEN
     ALTER TABLE experience_sync_logs ADD CONSTRAINT experience_sync_logs_reused_from_sync_log_id_fkey FOREIGN KEY (reused_from_sync_log_id) REFERENCES experience_sync_logs(id) ON DELETE SET NULL;
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_access_decided_by_fkey' AND conrelid = 'experiences'::regclass) THEN
-    ALTER TABLE experiences ADD CONSTRAINT experiences_access_decided_by_fkey FOREIGN KEY (access_decided_by) REFERENCES users(id) ON DELETE SET NULL;
-  END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'source_records_admission_decided_by_fkey' AND conrelid = 'source_records'::regclass) THEN
     ALTER TABLE source_records ADD CONSTRAINT source_records_admission_decided_by_fkey FOREIGN KEY (admission_decided_by) REFERENCES users(id) ON DELETE SET NULL;
   END IF;
@@ -7971,10 +7895,6 @@ CREATE UNIQUE INDEX IF NOT EXISTS curation_log_undone_once ON experience_curatio
 CREATE INDEX IF NOT EXISTS idx_experience_parts_order ON experience_parts USING btree (whole_id, ordinal);
 CREATE INDEX IF NOT EXISTS idx_experience_regions_asking ON experience_regions USING btree (region_id) WHERE (offered_region_ids IS NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_experience_sync_logs_triggered_by ON experience_sync_logs USING btree (triggered_by) WHERE (triggered_by IS NOT NULL);
-CREATE UNIQUE INDEX IF NOT EXISTS experiences_boundary_view_once ON experiences USING btree (boundary_view_id) WHERE (boundary_view_id IS NOT NULL);
-CREATE UNIQUE INDEX IF NOT EXISTS experiences_path_view_once ON experiences USING btree (path_view_id) WHERE (path_view_id IS NOT NULL);
-CREATE INDEX IF NOT EXISTS idx_experiences_access_decided_by ON experiences USING btree (access_decided_by) WHERE (access_decided_by IS NOT NULL);
-CREATE INDEX IF NOT EXISTS idx_experiences_access ON experiences USING btree (access) WHERE ((access)::text <> 'open'::text);
 CREATE INDEX IF NOT EXISTS idx_experiences_class_item ON experiences USING btree (class_item) WHERE (class_item IS NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_experiences_created_by ON experiences USING btree (created_by) WHERE (created_by IS NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_experiences_former ON experiences USING btree (id) WHERE ((source_membership)::text <> 'present'::text);
@@ -8021,86 +7941,6 @@ CREATE TABLE IF NOT EXISTS region_changes (
 );
 CREATE INDEX IF NOT EXISTS idx_region_changes_region ON region_changes (region_id) WHERE region_id IS NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_region_changes_view ON region_changes (world_view_id, decided_at DESC);
-
-CREATE TABLE IF NOT EXISTS record_geometries (
-    id            serial CONSTRAINT record_geometries_pkey PRIMARY KEY,
-    -- The source record whose view this is. Its source owns it (ADR-0146): Archaeology's (5)
-    -- record of Pompeii holds the excavation polygon; Bridges' (8) record of the Øresund Bridge
-    -- holds its line; a World Heritage component's part record may one day hold the
-    -- component's inscribed polygon. A separation or merge moves the record and the view with it.
-    record_id     integer NOT NULL,
-    -- The record's place, carried with the record by the composite key below (ON UPDATE CASCADE: a
-    -- separation or a merge that moves the source record moves the view with it), so experiences can only show a
-    -- view of one of its own source records (ADR-0146: a view is its own record's). Pompeii shows Archaeology's
-    -- outline of Pompeii; it cannot show another place's.
-    experience_id integer NOT NULL,
-    -- What the geometry outlines: 'outline' (the thing itself: a World Heritage property's
-    -- inscribed area, a square's surface, a town's built quarter), 'buffer' (a World Heritage
-    -- buffer zone: kept, never shown as the record's outline, ADR-0218 d6; Yakushima),
-    -- 'line' (a bridge's deck, a canal, a trail's route).
-    role          varchar(7) NOT NULL CONSTRAINT record_geometries_role_check CHECK (role IN ('outline', 'buffer', 'line')),
-    geom          geometry(Geometry, 4326) NOT NULL,
-    -- Whose data it is, for the credit and the separable extract: 'osm' ("© OpenStreetMap
-    -- contributors", ODbL, ADR-0059 d3). A source whose polygons are under another licence
-    -- adds its word here with its credit.
-    origin        varchar(8) NOT NULL DEFAULT 'osm' CONSTRAINT record_geometries_origin_check CHECK (origin IN ('osm')),
-    -- The objects it was built from: {relation/20039866} for the Øresund Bridge's line;
-    -- {way/1155256213} for Nemrut's excavation outline.
-    object_refs   text[] NOT NULL,
-    -- The tag that made the object count: 'historic=archaeological_site', 'bridge=yes',
-    -- 'route=hiking'. NULL where the source read the object by its item alone.
-    tag_read      varchar(100),
-    -- The door OpenStreetMap answered through (ADR-0134): 'local' (the layer), 'qlever',
-    -- 'overpass' (OsmReaderName).
-    door          varchar(8) NOT NULL CONSTRAINT record_geometries_door_check CHECK (door IN ('local', 'qlever', 'overpass')),
-    -- The instant the data was current to: the layer's replication timestamp, or the live
-    -- read. Replaces experiences.path_updated_at.
-    read_at       timestamptz NOT NULL,
-    -- The run no longer finds the objects, but a curator's claim shows this view, so it is
-    -- kept (ADR-0146 d4: a claim refuses every run). NULL otherwise: an unclaimed view the
-    -- source lost is deleted (ADR-0212 d3).
-    missing_since timestamptz,
-    created_at    timestamptz NOT NULL DEFAULT now(),
-    updated_at    timestamptz NOT NULL DEFAULT now(),
-
-    -- One view per source record and role: no history of lines (#1948: "no line versions
-    -- are kept"; the PCT's 2018 reroute changes nothing stored).
-    CONSTRAINT record_geometries_one_per_role UNIQUE (record_id, role),
-    CONSTRAINT record_geometries_id_experience UNIQUE (id, experience_id),
-    CONSTRAINT record_geometries_of_record FOREIGN KEY (record_id, experience_id)
-        REFERENCES source_records (id, experience_id) ON UPDATE CASCADE ON DELETE CASCADE,
-    CONSTRAINT record_geometries_type_fits_role CHECK (
-        CASE role WHEN 'line' THEN GeometryType(geom) = 'MULTILINESTRING'
-                  ELSE GeometryType(geom) = 'MULTIPOLYGON' END),
-    CONSTRAINT record_geometries_valid CHECK (ST_IsValid(geom) AND NOT ST_IsEmpty(geom)),
-    CONSTRAINT record_geometries_names_objects CHECK (cardinality(object_refs) >= 1),
-    CONSTRAINT record_geometries_osm_refs CHECK (origin <> 'osm' OR
-        array_to_string(object_refs, ',') ~ '^(node|way|relation)/[0-9]+(,(node|way|relation)/[0-9]+)*$')
-);
--- The check of claimed views whose source lost them.
-CREATE INDEX IF NOT EXISTS idx_record_geometries_missing ON record_geometries (record_id) WHERE missing_since IS NOT NULL;
-
--- record_geometries is searched by its record's place and role on every pick of a shown view.
-CREATE INDEX IF NOT EXISTS idx_record_geometries_experience ON record_geometries (experience_id, role);
-
--- experiences' shown views, added once record_geometries exists (the cycle experiences → record_geometries →
--- source_records → experiences is closed here). The key is (view, place), so a record shows only a view of
--- its own records, and DEFERRABLE INITIALLY DEFERRED, so the trigger below (with its slice) re-points the shown
--- view before commit when its source record is deleted or moved (the RI check runs at commit, after it). A merge
--- that moves the record moves the view's experience_id with it, and the folded place's shown view is re-pointed
--- in the same transaction (experiences_boundary_view_once no longer refuses the survivor's own outline).
-DO $$ BEGIN
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_boundary_view_fk') THEN
-        ALTER TABLE experiences ADD CONSTRAINT experiences_boundary_view_fk FOREIGN KEY (boundary_view_id, id)
-            REFERENCES record_geometries (id, experience_id) DEFERRABLE INITIALLY DEFERRED;
-    END IF;
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experiences_path_view_fk') THEN
-        ALTER TABLE experiences ADD CONSTRAINT experiences_path_view_fk FOREIGN KEY (path_view_id, id)
-            REFERENCES record_geometries (id, experience_id) DEFERRABLE INITIALLY DEFERRED;
-    END IF;
-END $$;
--- With its slice of #2458: a trigger AFTER INSERT/UPDATE/DELETE that re-copies the view a record shows,
--- and picks the next outline/line view when none is chosen.
 
 CREATE TABLE IF NOT EXISTS experience_websites (
     experience_id integer NOT NULL CONSTRAINT experience_websites_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
@@ -8264,68 +8104,6 @@ CREATE TABLE IF NOT EXISTS experience_series_proposals (
     CONSTRAINT experience_series_proposals_found_by_answer_check CHECK (found_by <> 'curator' OR answer = 'series')
 );
 
-CREATE TABLE IF NOT EXISTS place_arrival_points (
-    id            serial CONSTRAINT place_arrival_points_pkey PRIMARY KEY,
-    -- The record one arrives at, of any shape but none (a serial site holds none; each of its
-    -- parts holds its own). Yellowstone; the Serengeti; a Camino Frances stage.
-    experience_id integer NOT NULL CONSTRAINT place_arrival_points_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
-    -- 'entrance' (Yellowstone's North Entrance at Gardiner), 'visitor_centre', 'ticket_office',
-    -- 'trailhead', 'landing' (Sceilg Mhichíl's landing), 'stop' (a stage town on a trail
-    -- section: Roncesvalles; never a part, #1948).
-    role          varchar(14) NOT NULL CONSTRAINT place_arrival_points_role_check CHECK (role IN
-                  ('entrance', 'visitor_centre', 'ticket_office', 'trailhead', 'landing', 'stop')),
-    -- The name as the source gives it: 'North Entrance', 'Naabi Hill Gate', 'Roncesvalles'.
-    name          varchar(500),
-    location      geometry(Point, 4326) NOT NULL,
-    -- How far along its record's line the point stands, in metres from its start, as the
-    -- source states it: Roncesvalles 24,200 on the stage from Saint-Jean. Only on a stop or a
-    -- trailhead; it is what a walk from one stop to another turns into kilometres.
-    position_m    integer CONSTRAINT place_arrival_points_position_m_check CHECK (position_m >= 0),
-    -- Who proposed it: 13 OpenStreetMap (a tourism=information or entrance node
-    -- of the layer), 14 Wikivoyage (a typed marker of the English page), the trail's own
-    -- source for its stops. Never 11: arrival points are only proposed and a
-    -- curator answers; Tsingy de Bemaraha, which no source proposes, holds none and no curator is asked.
-    source_id     integer NOT NULL CONSTRAINT place_arrival_points_source_id_fkey REFERENCES experience_sources(id),
-    -- The object read: 'node/2441397015'; for Wikivoyage the page and marker,
-    -- 'en:Yellowstone_National_Park#North_Entrance'.
-    object_ref    text NOT NULL,
-    -- The tag that made the object an arrival point, for OpenStreetMap:
-    -- 'entrance=main', 'tourism=information'. With object_ref and read_at, the provenance ADR-0059 asks for.
-    tag_read      varchar(100),
-    read_at       timestamptz NOT NULL DEFAULT now(),
-    -- The source stopped proposing it. A confirmed point stays shown, and a check lists it.
-    missing_since timestamptz,
-    -- The one a navigation link goes to (ADR-0115 targets). A curator's choice among
-    -- confirmed points: no source proposes it.
-    is_main       boolean NOT NULL DEFAULT false,
-    -- The curator's answer: confirmed, or refused (a refused proposal is kept so the next
-    -- pass does not ask again, and readers never see it).
-    decided_at    timestamptz,
-    decided_by    integer CONSTRAINT place_arrival_points_decided_by_fkey REFERENCES users(id) ON DELETE SET NULL,
-    refused_at    timestamptz,
-    refused_by    integer CONSTRAINT place_arrival_points_refused_by_fkey REFERENCES users(id) ON DELETE SET NULL,
-    created_at    timestamptz NOT NULL DEFAULT now(),
-    updated_at    timestamptz NOT NULL DEFAULT now(),
-
-    CONSTRAINT arrival_points_one_answer CHECK (decided_at IS NULL OR refused_at IS NULL),
-    CONSTRAINT arrival_points_main_is_confirmed CHECK (NOT is_main OR decided_at IS NOT NULL),
-    CONSTRAINT arrival_points_position_on_a_line CHECK (position_m IS NULL OR role IN ('stop', 'trailhead')),
-    CONSTRAINT arrival_points_from_a_source CHECK (source_id <> 11),
-    -- every OpenStreetMap object carries its tag, whichever source proposed it (a trail source keyed by OSM
-    -- ids proposes its stops); source 13 proposes nothing else.
-    CONSTRAINT arrival_points_osm_tag CHECK (object_ref !~ '^(node|way|relation)/' OR tag_read IS NOT NULL),
-    CONSTRAINT arrival_points_osm_source_object CHECK (source_id <> 13 OR source_id_fits_scheme('osm-object', object_ref)),
-    CONSTRAINT arrival_points_verdict_pairs CHECK (
-        (decided_by IS NULL OR decided_at IS NOT NULL) AND (refused_by IS NULL OR refused_at IS NOT NULL))
-);
-CREATE UNIQUE INDEX IF NOT EXISTS arrival_points_one_main ON place_arrival_points (experience_id) WHERE is_main;
-CREATE UNIQUE INDEX IF NOT EXISTS arrival_points_one_per_object ON place_arrival_points (experience_id, source_id, object_ref);
--- Writer (ADR-0069): the arrival-point pass (services/sync/osm) and a curator's answer under the lock.
-CREATE INDEX IF NOT EXISTS idx_arrival_points_record ON place_arrival_points (experience_id);
--- The "still unchecked" list of #505: proposed, unanswered, on a record of any shape.
-CREATE INDEX IF NOT EXISTS idx_arrival_points_unanswered ON place_arrival_points (experience_id)
-    WHERE decided_at IS NULL AND refused_at IS NULL;
-
 CREATE TABLE IF NOT EXISTS settlements (
     id INTEGER CONSTRAINT settlements_pkey PRIMARY KEY,                      -- GeoNames' geonameid (cities500)
     name VARCHAR(200) NOT NULL,                  -- 'Siena'
@@ -8384,21 +8162,6 @@ BEGIN
       USING ERRCODE = 'exclusion_violation';
   END IF;
   RETURN NULL;
-END;
-$$;
-
--- An arrival point needs ground to arrive at (ADR-0218 d7): refused on a record of shape 'none' (a
--- serial site holds none; each of its parts holds its own: the Struve Arc's stations). A record
--- that becomes 'none' later (a confirmed series) keeps its rows, which arrivalPointShownSql hides and
--- the check arrival-points-without-ground lists.
-CREATE OR REPLACE FUNCTION arrival_point_needs_ground() RETURNS trigger
-LANGUAGE plpgsql AS $$
-BEGIN
-  IF EXISTS (SELECT 1 FROM experiences e WHERE e.id = NEW.experience_id AND e.shape = 'none') THEN
-    RAISE EXCEPTION 'record % has no ground of its own (shape none): an arrival point belongs on one of its parts (ADR-0218 d7)',
-      NEW.experience_id USING ERRCODE = 'check_violation';
-  END IF;
-  RETURN NEW;
 END;
 $$;
 
@@ -8481,11 +8244,6 @@ CREATE CONSTRAINT TRIGGER trg_relation_periods_no_overlap
     AFTER INSERT OR UPDATE ON experience_relation_periods
     DEFERRABLE INITIALLY DEFERRED
     FOR EACH ROW EXECUTE FUNCTION relation_periods_no_overlap();
-
-DROP TRIGGER IF EXISTS arrival_point_needs_ground ON place_arrival_points;
-CREATE TRIGGER arrival_point_needs_ground
-  BEFORE INSERT OR UPDATE OF experience_id ON place_arrival_points
-  FOR EACH ROW EXECUTE FUNCTION arrival_point_needs_ground();
 
 DROP TRIGGER IF EXISTS trg_relation_keeps_its_periods_held_at ON experience_relations;
 CREATE CONSTRAINT TRIGGER trg_relation_keeps_its_periods_held_at
