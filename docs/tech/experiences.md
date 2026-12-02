@@ -2226,6 +2226,29 @@ place as the world tier's where both name it, and the tier on the row's membersh
   median, this place by 3 (ADR-0171, ADR-0175, ADR-0181)" — Wat Suwannaram in Bangkok Noi. A held place kept by the stay alone reads
   "Stays in the surroundings tier by its readers, the readers test read at 1.2 times the reference for
   a place it holds: …".
+- **The verdict keeps the line each test was read at** (#2179): beside the place's figures and the
+  medians of the best around it (`editionsReference`, `readersReference`, `guideReference`,
+  `venueReference`), the evidence holds `editionsLine`, `readersLine`, `guideLine` and, for a kind
+  that reads venues, `venueLine`: the share of the median a place had to reach, a held place's at its
+  stay shares, null where the test was not read (fewer places around than its group floor, or none
+  carrying the signal). The doors test the same lines (`linesOf`, `doorsOf` in `surroundingsCut.ts`),
+  unrounded, while the evidence keeps each to two decimals (`roundLine`), so the line a card draws
+  is the one the run crossed or fell under, to the hundredth: a street read at 0.6145 venues per
+  100 m against a line of 0.6149 is refused, and its card draws the line at 0.61. Whether a test
+  passed is the verdict's own word, never the card's comparison of the two rounded figures.
+- **A world refusal keeps what the tier read of the place** (#2179). The surroundings tier measures
+  every place of the kind's classes the world tier refuses, and a refusal under every world bar
+  (`below-world-bars`) keeps the tier's refusal beside its own: `nearby` names the tier's code
+  (`below-surroundings-cut`, `too-few-neighbours`, or the floor it is under) and its figures and
+  lines join the evidence, the world's own figures winning where both name one. A place the cut lets
+  in or holds keeps nothing: a world refusal of it stands for another rule's, and its passing doors
+  would read as a place that is in. Nor does a place the tier never measured, unless it is under a
+  floor: with no neighbours counted, "too few" would be a claim about neighbours nobody read
+  (`withNearby`, applied by `mergeSurroundings`
+  and by Archaeology's pipeline over its site refusals; `SurroundingsArrivals.nearby` reads it off the
+  pool on demand, so nothing is held for the places no world refusal names). None of these keys is in
+  `ASKED_EVIDENCE`, so no curator's pin is asked again for them. Aqua Claudia's refusal reads its 24
+  editions against Archaeology's world bar of 34 and against the median of the best within 150 km.
 - **Measured on the development subset (2026-10-31, #2178):** the pool holds 2,117,643 items of 4,296
   classes, the surroundings of the 143,383 at two editions or more are read in 29 minutes once per pass,
   and each kind's part takes seconds. At ADR-0171's numbers the cut admitted 20,915 places over the

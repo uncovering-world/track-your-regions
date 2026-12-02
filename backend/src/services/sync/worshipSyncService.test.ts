@@ -277,7 +277,7 @@ describe('what the worship run fetches', () => {
     mockedQuery.mockResolvedValueOnce(lineRow()).mockResolvedValueOnce({ rows: [] });
     mockedCollect.mockResolvedValueOnce({
       items: [place()], fetched: 1200, diff: { moved: [], gained: [], lost: [], dropped: [] },
-      filtered: [{ externalId: 'Q738971', name: 'Hirano Shrine', reason: 'a refusal by the world rule' }],
+      filtered: [{ externalId: 'Q738971', name: 'Hirano Shrine', why: { code: 'below-world-bars', evidence: { editions: 9, readers: 4_000 } } }],
     });
     mockedAdmitted.mockImplementation(async (_source: number, _type?: string, tier?: string) =>
       new Set(tier === 'surroundings' ? ['Q738971'] : [COLOGNE]));

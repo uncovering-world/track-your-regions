@@ -238,7 +238,7 @@ describe('public art in the place pass', () => {
   });
 
   it('hands the collection what the source already admits, and its refusals back', async () => {
-    const refusal = { externalId: 'Q1499912', name: 'Segovia Cathedral', reason: 'a place of worship, not public art' };
+    const refusal = { externalId: 'Q1499912', name: 'Segovia Cathedral', why: { code: 'another-kind', evidence: {} } };
     mockedCollect.mockReturnValue({ items: [landmark()], fetched: 5, filtered: [refusal] });
 
     const config = await configOf();
@@ -291,8 +291,8 @@ describe('public art in the place pass', () => {
   it('leaves a row the surroundings tier holds as it stands when that tier was not read, the world rule\'s refusal of it included', async () => {
     // A fountain the surroundings tier holds: the world classifier names a refusal of it, but the surroundings step
     // was switched off, so the tier that holds it said nothing, and nothing is written of it.
-    const fountain = { externalId: 'Q9002253', name: 'A fountain the surroundings tier holds', reason: 'a work of a museum, not public art' };
-    const segovia = { externalId: 'Q1499912', name: 'Segovia Cathedral', reason: 'a place of worship, not public art' };
+    const fountain = { externalId: 'Q9002253', name: 'A fountain the surroundings tier holds', why: { code: 'held-work', evidence: {} } };
+    const segovia = { externalId: 'Q1499912', name: 'Segovia Cathedral', why: { code: 'another-kind', evidence: {} } };
     mockedCollect.mockReturnValue({ items: [landmark()], fetched: 3, filtered: [fountain, segovia] });
     mockedAdmitted.mockImplementation(async (_source: number, _type?: string, tier?: string) =>
       new Set(tier === 'surroundings' ? ['Q9002253'] : ['Q337179']));
@@ -304,7 +304,7 @@ describe('public art in the place pass', () => {
   });
 
   it('refuses a surroundings-tier row by the rule where the surroundings tier was read', async () => {
-    const fountain = { externalId: 'Q9002253', name: 'A fountain the surroundings tier holds', reason: 'a work of a museum, not public art' };
+    const fountain = { externalId: 'Q9002253', name: 'A fountain the surroundings tier holds', why: { code: 'held-work', evidence: {} } };
     mockedCollect.mockReturnValue({ items: [landmark()], fetched: 2, filtered: [fountain] });
     mockedAdmitted.mockImplementation(async (_source: number, _type?: string, tier?: string) =>
       new Set(tier === 'surroundings' ? ['Q9002253'] : ['Q337179']));

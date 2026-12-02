@@ -154,6 +154,9 @@ describe('Archaeology\'s sites in the frame (ADR-0179)', () => {
         radius: 150,
         readers: 9398,
         readersReference: 9398,
+        editionsLine: 13,
+        readersLine: 14097,
+        guideLine: 0.5,
       },
     });
     expect(out.surroundingsSkipped).toBeUndefined();
@@ -264,6 +267,9 @@ describe('Archaeology\'s sites in the frame (ADR-0179)', () => {
         radius: 150,
         readers: 6000,
         readersReference: 6000,
+        editionsLine: 5,
+        readersLine: 9000,
+        guideLine: 0.25,
       },
     });
   });

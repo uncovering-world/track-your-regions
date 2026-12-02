@@ -13,7 +13,7 @@ vi.mock('./gather.js', () => gatherModule);
 const standingModule = vi.hoisted(() => ({ subsetStandingFacts: vi.fn() }));
 vi.mock('../subset/standing.js', () => standingModule);
 
-import { mergeSurroundings, surroundingsGroupKey, surroundingsGroups, surroundingsLandmark, surroundingsReader, type SurroundingsKind } from './surroundingsTier.js';
+import { mergeSurroundings, withNearby, surroundingsGroupKey, surroundingsGroups, surroundingsLandmark, surroundingsReader, type SurroundingsKind } from './surroundingsTier.js';
 import { SURROUNDINGS_CUT } from './surroundingsCut.js';
 import type { SurroundingsPool } from './surroundingsPool.js';
 import type { PoolEntity } from '../publicArt/queries.js';
@@ -452,10 +452,31 @@ describe('the surroundings tier over a kind', () => {
     ]);
   });
 
+  it('says how the cut refused a place, for a world refusal to keep beside its own (#2179)', async () => {
+    const { nearby } = await surroundingsReader(surroundings, ON).arrivals(run, sparql, gathered as never, new Set(['Q1']), pool, new Set());
+    // Q3, the tower the cut leaves out: its figures, the median of the best around it, and the line each test was read at.
+    expect(nearby?.('Q3')).toMatchObject({ code: 'below-surroundings-cut', evidence: {
+      editions: 7, guideEditions: 0, editionsReference: 23.5, editionsLine: 23.5, guideLine: 0.5,
+    } });
+    // Q2, which the cut lets in, keeps nothing: a world refusal of it stands for another rule's.
+    expect(nearby?.('Q2')).toBeNull();
+    // The church is another kind's, and an item outside the pool was read by nothing.
+    expect(nearby?.('Q5')).toBeNull();
+    expect(nearby?.('Q404')).toBeNull();
+    // A tower under the cut's languages was never measured: the floor it is under is its verdict.
+    const under = { ...pool, rows: new Map([...pool.rows, ['Q6', row('Q6', TOWER, 1, 0)]]) };
+    const read = await surroundingsReader(surroundings, ON).arrivals(run, sparql, gathered as never, new Set(['Q1']), under, new Set());
+    expect(read.nearby?.('Q6')).toEqual(why('under-surroundings-editions', { editions: 1, floor: ON.minLanguages }));
+    // One over the floors but never measured had no neighbours counted: it is not "too few", it is unread.
+    const unmeasured = { ...pool, rows: new Map([...pool.rows, ['Q7', row('Q7', TOWER, 50, 0, 60_000)]]) };
+    const over = await surroundingsReader(surroundings, ON).arrivals(run, sparql, gathered as never, new Set(['Q1']), unmeasured, new Set());
+    expect(over.nearby?.('Q7')).toBeNull();
+  });
+
   it('asks nothing by id when no candidate clears the cut', async () => {
     const thin: SurroundingsPool = { ...pool, around: new Map([['all', new Map()]]) };
     const result = await surroundingsReader(surroundings, ON).arrivals(run, sparql, gathered as never, new Set(), thin, new Set());
-    expect(result).toEqual({ items: [], filtered: [] });
+    expect(result).toEqual({ items: [], filtered: [], nearby: expect.any(Function) });
     expect(gatherModule.gatherPlaces).not.toHaveBeenCalled();
   });
 });
@@ -463,6 +484,21 @@ describe('the surroundings tier over a kind', () => {
 describe('merging the surroundings tier into the run', () => {
   const row = (qid: string) => ({ qid });
   const refusal = (qid: string, code: AdmissionCode) => ({ externalId: qid, name: qid, why: why(code) });
+
+  it('keeps the cut\'s verdict beside a refusal under every world bar, the world\'s figures winning (#2179)', () => {
+    // Aqua Claudia: the world tier refuses it at 24 editions; the cut measured it against the best within 150 km.
+    const aqua = { externalId: 'Q1', name: 'Aqua Claudia', why: why('below-world-bars', { editions: 24, readers: 45_185, guide: false }) };
+    const near = why('below-surroundings-cut', { editions: 24, readers: 45_000, editionsReference: 60, editionsLine: 60 });
+    const items: { qid: string }[] = [];
+    const filtered = [aqua, refusal('Q2', 'not-this-kind')];
+    mergeSurroundings(items, filtered, { items: [], filtered: [], nearby: (qid) => (qid === 'Q404' ? null : near) }, (i) => i.qid);
+    expect(filtered[0].why).toEqual(why('below-world-bars', {
+      editions: 24, readers: 45_185, guide: false, editionsReference: 60, editionsLine: 60, nearby: 'below-surroundings-cut',
+    }));
+    // A refusal for what the place is says nothing of its fame nearby.
+    expect(filtered[1].why).toEqual(why('not-this-kind'));
+    expect(withNearby({ ...aqua, externalId: 'Q404' }, () => null).why).toBe(aqua.why);
+  });
 
   it('never admits and refuses the same place in one pass, and lists a refusal once', () => {
     // The world line refused Q2 ('below the line'); the surroundings tier admits it. Q4 was refused by both.

@@ -94,6 +94,12 @@ export interface SurroundingsArrivals<T = WikidataLandmark> {
   filtered: FilteredEntity[];
   /** Why nothing was read, when nothing was. */
   skipped?: string;
+  /**
+   * The tier's refusal of a place of the kind's classes, for a world refusal to
+   * keep beside its own (`withNearby`); null where the cut lets it in or holds
+   * it, or read nothing of it. Absent where the tier was not read.
+   */
+  nearby?: (qid: string) => AdmissionWhy | null;
 }
 
 /** A row of the kind's own shape from a survivor: the entity, the classes its rule read, the rule's verdict, the cut's reason. */
@@ -170,7 +176,8 @@ export function mergeSurroundings<T>(
   const admitted = new Set(surroundings.items.map(idOf));
   const unread = surroundings.skipped ? held : new Set<string>();
   const named = new Map<string, FilteredEntity>();
-  for (const entity of [...filtered, ...surroundings.filtered]) {
+  const world = filtered.map((entity) => withNearby(entity, surroundings.nearby));
+  for (const entity of [...world, ...surroundings.filtered]) {
     if (!admitted.has(entity.externalId) && !unread.has(entity.externalId)) nameOnce(named, entity);
   }
   filtered.splice(0, filtered.length, ...named.values());
@@ -310,6 +317,54 @@ function judgedRow<Trees>(
   return { standing: standingOf(verdict, counted), why: verdict.why, counted };
 }
 
+/** The floors a place meets before its surroundings are read: a verdict of these needs none read. */
+const FLOOR_CODES: readonly string[] = ['under-surroundings-editions', 'under-surroundings-readers'];
+
+/**
+ * The tier's refusals: what a world refusal keeps beside its own. A place the
+ * cut lets in, holds or keeps unread is not one, since a world refusal of it
+ * then stands for another rule's (`needs-a-guide` on a bridge no guide uses),
+ * and its passing doors would read as a place that is in.
+ */
+const NEARBY_REFUSALS: readonly string[] = ['below-surroundings-cut', 'too-few-neighbours', ...FLOOR_CODES];
+
+/**
+ * The cut's refusal of one place of the kind's classes, as the tier read it
+ * this run: its surroundings' figures and lines where it was measured, the
+ * floor it is under where it was not; null for a place the cut lets in or
+ * holds, an item outside the pool or the kind's classes, and an unmeasured
+ * place over the floors, whose verdict against no neighbours would read as
+ * neighbours counted and found too few.
+ */
+function nearbyVerdict<Trees>(
+  surroundings: SurroundingsKind<Trees, unknown>, trees: Trees, pool: SurroundingsPool, cut: SurroundingsCut,
+  held: ReadonlySet<string>, memory: WorldMemory | undefined, named: ReadonlySet<string>, qid: string,
+): AdmissionWhy | null {
+  const row = pool.rows.get(qid);
+  if (!row || !(row.classes.some((c) => surroundings.classesOf(trees).has(c)) || named.has(qid))) return null;
+  const holds = { held: held.has(qid), refused: memory?.refused?.surroundings.has(qid) === true };
+  const key = surroundingsGroupKey(surroundings, trees, row.classes, cut);
+  const measured = key !== null && pool.around.get(key)?.has(qid) === true;
+  const judged = judgedRow(surroundings, trees, row, pool, cut, holds, memory);
+  const why = judged ? judged.why : surroundingsVerdict(candidateOf(row, pool, holds.held, memory), NO_SURROUNDINGS, cut, holds.held).why;
+  const refusals = measured ? NEARBY_REFUSALS : FLOOR_CODES;
+  return refusals.includes(why.code) ? why : null;
+}
+
+/**
+ * A world refusal under every bar with the surroundings tier's refusal of the
+ * place beside it (#2179): the tier's code as `nearby`, and its figures and
+ * lines, so the card shows both tiers' tests. The world's own figures win
+ * where both name one; a refusal of another code, or a place the tier did not
+ * refuse, is left as it is.
+ */
+export function withNearby<E extends FilteredEntity>(entity: E, nearby: SurroundingsArrivals<unknown>['nearby']): E {
+  if (entity.why.code !== 'below-world-bars' || !nearby) return entity;
+  const near = nearby(entity.externalId);
+  if (!near) return entity;
+  return { ...entity, why: { code: entity.why.code, evidence: { ...near.evidence, ...entity.why.evidence, nearby: near.code } } };
+}
+
 /** The candidates of the kind's classes, and the items it measures beside them, the cut admits, with the notes they clear it by. */
 function survivorsOf<Trees>(
   surroundings: SurroundingsKind<Trees, unknown>, trees: Trees, worldAdmitted: ReadonlySet<string>, pool: SurroundingsPool,
@@ -417,7 +472,8 @@ export async function surroundingsArrivals<Trees, Context, T>(
   console.log(`${logPrefix} Surroundings tier: ${candidates.toLocaleString('en')} candidates of the kind's classes at ${yearly.minLanguages}+ editions `
     + `and ${(yearly.stayReadersShare * yearly.minReaders).toLocaleString('en')}+ readers (a floor of ${yearly.minReaders.toLocaleString('en')} this year), `
     + `${survivors.length.toLocaleString('en')} clear the cut within ${yearly.radiusKm} km, ${[...fell.keys()].filter((qid) => held.has(qid)).length} it held fell${guidesClause(pool, surroundings.venues === true)}`);
-  if (!survivors.length && !fell.size) return none<T>();
+  const nearby = (qid: string) => nearbyVerdict(surroundings as SurroundingsKind<Trees, unknown>, trees, pool, yearly, held, memory, named, qid);
+  if (!survivors.length && !fell.size) return { ...none<T>(), nearby };
 
   // The survivors asked about by id, with everything the kind's rule reads of a
   // candidate: a kind with no pool question of its own, so the gather reads them
@@ -450,5 +506,5 @@ export async function surroundingsArrivals<Trees, Context, T>(
   for (const { qid, entity, verdict } of kept) items.push(build(entity, share.facts.get(qid)?.classes ?? [], verdict, notes.get(qid) ?? null));
   for (const [qid, why] of fell) filtered.push(fellRefusal(qid, share.pool.get(qid)?.label ?? qid, why, held.has(qid)));
   console.log(`${logPrefix} Surroundings tier: ${items.length} admitted by the kind's rule, ${refusedWords(filtered)}`);
-  return { items, filtered };
+  return { items, filtered, nearby };
 }
