@@ -253,6 +253,13 @@ function arrivalKeysSql(scopeFilter: string): string {
  * (ADR-0174): the newest of the changeset row's held values' first runs
  * (`firstAskedSql`), so a run that proposes the same again leaves the date and
  * the run it is filed under alone.
+ *
+ * The changes are read from the memberships that point at one, materialized,
+ * before the open test runs (#2719): joined plainly, the test is a filter on
+ * the changes and runs on every changeset row the catalogue holds (34,009 on
+ * the development catalogue on 2026-12-02) to keep the 430 a membership
+ * points at, and the planner, estimating 7 of them, then loops over every
+ * place for each.
  */
 function heldKeysSql(scopeFilter: string): string {
   return `
@@ -261,7 +268,12 @@ function heldKeysSql(scopeFilter: string): string {
         FROM experiences e
         JOIN ${MEMBERSHIPS} m ON m.experience_id = e.id
         JOIN experience_sync_logs l ON l.id = m.pending_change_sync_log_id
-        JOIN experience_sync_changes ch ON ch.experience_id = e.id
+        JOIN (WITH pointed AS MATERIALIZED (
+                SELECT pch.* FROM experience_sync_changes pch
+                 WHERE EXISTS (SELECT 1 FROM ${MEMBERSHIPS} pm
+                                WHERE pm.experience_id = pch.experience_id
+                                  AND pm.pending_change_sync_log_id = pch.sync_log_id))
+              SELECT * FROM pointed) ch ON ch.experience_id = e.id
                                        AND ch.sync_log_id = m.pending_change_sync_log_id
         CROSS JOIN LATERAL (SELECT ${firstAskedSql('ch', 'held')} AS run) first
         LEFT JOIN experience_sync_logs fl ON fl.id = first.run
