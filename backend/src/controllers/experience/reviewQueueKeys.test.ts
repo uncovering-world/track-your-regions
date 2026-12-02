@@ -114,6 +114,14 @@ describe('queryQueueKeys', () => {
     expect(sql).toContain('array_agg(DISTINCT sub) AS subs');
   });
 
+  it('asks whether a held change is open only of the changes a membership points at (#2719)', async () => {
+    await queryQueueKeys(base);
+    const [sql] = lastCall();
+    // Materialized before the open test, so the test runs on the pointed-at changes and not on every changeset row.
+    expect(sql).toMatch(/JOIN \(WITH pointed AS MATERIALIZED \(\s+SELECT pch\.\* FROM experience_sync_changes pch\s+WHERE EXISTS \(SELECT 1 FROM source_records pm\s+WHERE pm\.experience_id = pch\.experience_id\s+AND pm\.pending_change_sync_log_id = pch\.sync_log_id\)\)/);
+    expect(sql).not.toMatch(/JOIN experience_sync_changes ch ON ch\.experience_id = e\.id\s+AND ch\.sync_log_id = m\.pending_change_sync_log_id/);
+  });
+
   it('carries the scope filter into every branch of the union', async () => {
     await queryQueueKeys(base);
     // Conflict, two sources (#1246), arrival, held, contents, withdrawn,
