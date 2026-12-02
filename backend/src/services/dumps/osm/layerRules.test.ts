@@ -14,9 +14,14 @@ vi.mock('../../../db/index.js', () => ({ pool: { query: vi.fn() } }));
 
 const { currentLayerRules, keptLayer, LAYER_STYLE, layerInputs, layerRulesOf, whatTheLayerNeeds } = await import('./layerRules.js');
 const { drawnFile, selectionFile } = await import('./layerSelection.js');
+const { LINED_ITEMS_SQL } = await import('../../../db/pathWriter.js');
+const { SURFACED_ITEMS_SQL } = await import('../../sync/osm/siteOutlines.js');
 
 /** The selection before a World Heritage site's area was read by its number (ADR-0233): the same, without `ref:whc`. */
 const withoutRefWhc = (selection: string) => selection.split('\n').filter(line => line !== 'nwr/ref:whc').join('\n');
+
+/** A choice of records before an arrival waiting for a curator was drawn whole (ADR-0235): the offered ones only. */
+const offeredOnly = (statement: string) => statement.replace("<> 'refused'", "<> 'refused' AND m.curation_state <> 'pending'");
 
 describe('the digest of what the layer is cut by', () => {
   it('is the same for the same inputs', async () => {
@@ -35,6 +40,8 @@ describe('the digest of what the layer is cut by', () => {
     expect(layerRulesOf({ ...inputs, cut: { ...inputs.cut, streetWays: { ...inputs.cut.streetWays, strategy: 'simple' } } })).not.toBe(current);
     expect(layerRulesOf({ ...inputs, cut: { ...inputs.cut, streetWays: { ...inputs.cut.streetWays, filter: ['w/highway'] } } })).not.toBe(current);
     expect(layerRulesOf({ ...inputs, cut: { ...inputs.cut, pinned: [] } })).not.toBe(current);
+    expect(layerRulesOf({ ...inputs, drawnRecords: { ...inputs.drawnRecords, lined: offeredOnly(inputs.drawnRecords.lined) } })).not.toBe(current);
+    expect(layerRulesOf({ ...inputs, drawnRecords: { ...inputs.drawnRecords, surfaced: offeredOnly(inputs.drawnRecords.surfaced) } })).not.toBe(current);
   });
 
   it('is read from the style on disk and the files the style is handed', async () => {
@@ -43,6 +50,7 @@ describe('the digest of what the layer is cut by', () => {
     expect(inputs.selection).toBe(selectionFile());
     expect(inputs.drawn).toBe(drawnFile());
     expect(inputs.selection).toContain('nwr/ref:whc\n');
+    expect(inputs.drawnRecords).toEqual({ lined: LINED_ITEMS_SQL, surfaced: SURFACED_ITEMS_SQL });
     expect(await currentLayerRules()).toBe(layerRulesOf(inputs));
   });
 });
@@ -66,6 +74,13 @@ describe('what the layer in place needs', () => {
     latest.row = { dumpDate: '2026-11-30', swappedAt: new Date('2026-11-30T05:00:00Z'), rules: before };
     expect(await keptLayer()).toMatchObject({ needs: 'rebuild' });
     latest.row = { ...latest.row, rules: layerRulesOf({ ...inputs, style: `${inputs.style}\n-- one more line` }) };
+    expect(await keptLayer()).toMatchObject({ needs: 'rebuild' });
+  });
+
+  it('needs a build when it kept whole the objects of the offered records only', async () => {
+    const inputs = await layerInputs();
+    const offered = { lined: offeredOnly(inputs.drawnRecords.lined), surfaced: offeredOnly(inputs.drawnRecords.surfaced) };
+    latest.row = { dumpDate: '2026-12-02', swappedAt: new Date('2026-12-02T22:32:02Z'), rules: layerRulesOf({ ...inputs, drawnRecords: offered }) };
     expect(await keptLayer()).toMatchObject({ needs: 'rebuild' });
   });
 
