@@ -23,7 +23,8 @@ import { RefusalLine } from './RefusalLine';
 import { CURATOR_CODES, type KeptOutBy } from './admissionWords';
 import { PlaceFacts } from './ArrivalFacts';
 import type { ReadRow } from './ReadFold';
-import { AdmissionFiguresFold, FiguresUnread, useAdmissionFigures } from './AdmissionFiguresFold';
+import { FiguresUnread, RuleTests, useAdmissionFigures } from './ruleTests/RuleTests';
+import type { AdmissionFigures } from '../../api/admissionFigures';
 import { HelpHint } from './HelpHint';
 import { ReasonedButton } from '../shared/ReasonPick';
 import { ADDITION_REASON_CODES } from '@tyr/shared/curationLog';
@@ -127,8 +128,7 @@ function RefusalSection({ item, heading, settles, onDone }: {
       )}
       {/* What the rule read, as the arrival's table (#2703), then the answers, current first and
           neither coloured; the note and the put-back's memory follow, being the answer's. */}
-      <PlaceFacts item={item} why={whyOut(item)} />
-      <RefusalFigures item={item} />
+      <RefusalFacts item={item} />
 
       <Box sx={{ mt: 2 }}>
         <AnswerRefusal reason={answer.refusal} />
@@ -197,8 +197,14 @@ function rememberedWords(kindName: string, underBars: boolean): string {
   return `Later runs keep it in ${kindName}. They ask you again only for another reason, or if a guide or a list starts or stops naming it.`;
 }
 
-/** A refusal under every bar of the world tier (`below-world-bars`): the card the figures answer. */
+/** A refusal under every bar of the world tier (`below-world-bars`). */
 const isUnderBars = (item: ReviewQueueItem): boolean => item.admission_why?.code === 'below-world-bars';
+
+/** The refusals by fame, the world tier's and the surroundings tier's, which the rule's tests answer (#2179). */
+const BY_FAME = new Set([
+  'below-world-bars', 'below-surroundings-cut', 'under-surroundings-editions', 'under-surroundings-readers', 'too-few-neighbours',
+]);
+const isByFame = (item: ReviewQueueItem): boolean => BY_FAME.has(item.admission_why?.code ?? '');
 
 /** A put-back of a place under the bars, in the card's words: its figures are low, and it is worth it all the same. */
 const UNDER_BARS_WORDS = { 'missing-from-rule': 'Worth a visit, though its figures are low' } as const;
@@ -206,20 +212,21 @@ const UNDER_BARS_WORDS = { 'missing-from-rule': 'Worth a visit, though its figur
 /**
  * Why the rule kept it out, as the table's row: a refusal under every bar of
  * the world tier in the card's words, the rule's ⓘ beside it; any other in its
- * code's words with the works it names (`RefusalLine`), or a curator's.
+ * code's words with the works it names (`RefusalLine`), or a curator's. A
+ * refusal by fame opens into the rule's tests under it (#2179).
  */
-function whyOut(item: ReviewQueueItem, keptOut?: KeptOutBy): ReadRow {
-  const cell = isUnderBars(item) && !keptOut
+function whyOut(item: ReviewQueueItem, keptOut: KeptOutBy | undefined, figures: AdmissionFigures | undefined): ReadRow {
+  const said = isUnderBars(item) && !keptOut
     ? (
-      <Stack key="why" direction="row" spacing={0.5} alignItems="center">
+      <Stack direction="row" spacing={0.5} alignItems="center">
         <span>Under every bar of the world tier</span>
         <HelpHint text="A place already in may stay a little under a bar, but not this far under." label="how this rule decides" />
       </Stack>
     )
-    : <RefusalLine key="why" why={item.admission_why} keptOut={keptOut} works={item.counted_works} held={item.counted_works_total} name={item.name} inCell />;
+    : <RefusalLine why={item.admission_why} keptOut={keptOut} works={item.counted_works} held={item.counted_works_total} name={item.name} inCell />;
   return {
     label: 'Why it is out',
-    cells: [cell],
+    cells: [<RuleTests key="why" summary={said} figures={figures} name={item.name} membershipId={item.membership_id ?? null} />],
     source: <Box component="span" sx={{ fontSize: 13, color: 'text.secondary' }}>{outBy(item, keptOut)}</Box>,
   };
 }
@@ -231,12 +238,15 @@ function outBy(item: ReviewQueueItem, keptOut?: KeptOutBy): string {
   return code === 'not-in-run' ? 'its source’s last run' : 'the kind’s rule';
 }
 
-/** What the rule read, folded: the place against the bars, with the marks a guide or a list gives. */
-function RefusalFigures({ item }: { item: ReviewQueueItem }) {
-  const read = useAdmissionFigures(isUnderBars(item) ? item.membership_id : null);
-  if (read.isError) return <FiguresUnread onRetry={read.refetch} />;
-  if (!read.data) return null;
-  return <AdmissionFiguresFold figures={read.data} name={item.name} marks />;
+/** The refusal's table, its "Why it is out" opened into the rule's tests where fame refused it. */
+function RefusalFacts({ item, keptOut }: { item: ReviewQueueItem; keptOut?: KeptOutBy }) {
+  const read = useAdmissionFigures(isByFame(item) ? item.membership_id : null);
+  return (
+    <>
+      <PlaceFacts item={item} why={whyOut(item, keptOut, read.data)} />
+      {read.isError && <FiguresUnread onRetry={read.refetch} />}
+    </>
+  );
 }
 
 /**
@@ -264,8 +274,7 @@ export function KeptOutCard({ item, onDone }: { item: ReviewQueueItem; onDone: O
         {/* The same table and the same evidence as the open card above. This is the
             list a mis-click is undone from, so it is the last place to make someone
             re-read the rule's own wording to work out what they are putting back. */}
-        <PlaceFacts item={item} why={whyOut(item, { reasonCode: item.answer_reason_code ?? null })} />
-        <RefusalFigures item={item} />
+        <RefusalFacts item={item} keptOut={{ reasonCode: item.answer_reason_code ?? null }} />
         <Box sx={{ mt: 2 }}>
           <AnswerRefusal reason={answer.refusal} />
           <ReasonedButton

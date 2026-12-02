@@ -54,7 +54,7 @@ import { VisitReadingLine } from './VisitReadingLine';
 import { KindReadingLine, suggestedKindOf, useKindReading } from './KindReadingLine';
 import { ArrivalKindChoice } from './ArrivalKindChoice';
 import { ArrivalFacts, arrivalFoot } from './ArrivalFacts';
-import { AdmissionFiguresFold, FiguresUnread, admissionClaim, useAdmissionFigures } from './AdmissionFiguresFold';
+import { FiguresUnread, admissionClaim, useAdmissionFigures } from './ruleTests/RuleTests';
 import { notOfKind } from '../../utils/experienceTypes';
 import { CrowdingWayIn } from './crowding/CrowdingWayIn';
 import { ReasonedButton } from '../shared/ReasonPick';
@@ -144,12 +144,12 @@ export function GatedSection({ group, heading, onDone }: {
   const heritage = arrival?.heritage ?? null;
   const heritageAsks = heritage && arrival ? heritageArrivalQuestion(item.name, heritage, seenIn(arrival)) : null;
   // An arrival in a kind asks its question first, the claim above it and its answers right under it,
-  // and folds what the rule read below them (the maintainer, 2026-11-30); a World Heritage arrival
+  // its table's "Why it is in" opened into the rule's tests (#2179); a World Heritage arrival
   // and a held or unread section keep their tables first, each row its own answer.
   const asksKind = Boolean(arrival && !heritage);
   const figuresRead = useAdmissionFigures(asksKind ? arrival?.membership_id : null);
   const figures = figuresRead.data;
-  const { claimed, byAMark } = arrivalDoor(group, item);
+  const claimed = arrivalDoor(group, item);
 
   const partFields = (held?.proposed_parts ?? []).flatMap(part => part.fields).length;
   const { heldOnly, rowsAnswerAll } = wholeAnswers({
@@ -222,12 +222,11 @@ export function GatedSection({ group, heading, onDone }: {
         <Typography component="h3" sx={{ fontSize: 15, fontWeight: 600, mb: 1 }}>{heading}</Typography>
       )}
       {/* An arrival in a kind is a table of what it was read as (#2703): its kind and type,
-          why the rule let it in and where it stands, each with where it was read; what the
-          rule read of it folds under the table. */}
+          why the rule let it in, opened into the rule's tests (#2179), and where it stands,
+          each with where it was read. */}
       {asksKind && arrival && (
         <Box sx={{ mb: 2 }}>
-          <ArrivalFacts item={arrival} claimed={admissionClaim(claimed, figures)} />
-          {figures && <AdmissionFiguresFold figures={figures} name={item.name} median marks={byAMark} />}
+          <ArrivalFacts item={arrival} claimed={admissionClaim(claimed, figures)} figures={figures} />
           {figuresRead.isError && <FiguresUnread onRetry={figuresRead.refetch} />}
         </Box>
       )}
@@ -661,17 +660,14 @@ function keptOutOutcomeFor(
 
 /**
  * What the door that let an arrival into its kind says, in words, for the
- * claim above its question; and whether it was a guide's or a list's mark,
- * which the fold answers with those marks and the bar they open. Only the
- * arrival's own kind's whys: the place's other kinds' doors do not answer
- * this question.
+ * claim above its question. Only the arrival's own kind's whys: the place's
+ * other kinds' doors do not answer this question.
  */
-function arrivalDoor(group: GatedGroup, item: ReviewQueueItem): { claimed?: string; byAMark: boolean } {
+function arrivalDoor(group: GatedGroup, item: ReviewQueueItem): string | undefined {
   const kindWhys = (item.admission_whys ?? []).filter(({ kindId }) => kindId === group.arrival?.kind_id);
-  const claimed = group.sharedBy || kindWhys.length === 0
+  return group.sharedBy || kindWhys.length === 0
     ? undefined
     : kindWhys.map(({ why }) => admissionLine(why, { name: item.name }).text).join(' ');
-  return { claimed, byAMark: kindWhys.some(({ why }) => why.code === 'admitted-by-a-mark') };
 }
 
 /**

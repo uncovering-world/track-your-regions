@@ -6,8 +6,8 @@ import { keepWorldBars } from '../../services/sync/places/worldMemory.js';
 import { readAdmissionFigures } from './admissionFigures.js';
 
 /**
- * The figures a kind's rule weighed a membership by (#2650), executed against
- * PostgreSQL, on the two cards that show them:
+ * The tests a kind's rule weighed a membership by (#2650, #2179), executed
+ * against PostgreSQL, on the two cards that show them:
  *
  * - Aqua Claudia, refused by Archaeology under every bar of run 1055's world
  *   tier: 24 editions and 45,185 readers against 34 and 147,700, no guide and
@@ -15,10 +15,11 @@ import { readAdmissionFigures } from './admissionFigures.js';
  *   reason, not its fame as measured since.
  * - Turin Cathedral, arriving in Places of worship over run 1054's bars: 33
  *   editions and 89,050 readers against 16 and 48,299, beside the kind's
- *   median over the places readers are offered in it. The kind is filled with
- *   a thousand such places, enough for the median to be read over a kind
+ *   best-known places among those readers are offered. The kind is filled
+ *   with a thousand such places, enough for the best to be read over a kind
  *   rather than a handful, and few enough for the setup to fit its hook. The
- *   cost at the largest kind's size, about 8,700 places, is recorded on #2680.
+ *   cost of a read over the kind at the largest kind's size, about 8,700
+ *   places, is recorded on #2680.
  *
  * Ids and items are the fixture's own. Every row but the two runs is written
  * in one transaction the spec rolls back, so the places leave as they came,
@@ -154,11 +155,8 @@ const curator = () => ({ id: curatorId, role: 'curator' } as Express.User);
 describe('the figures a kind\'s rule weighed a membership by', () => {
   it('reads a refusal under the bars at what the rule read, against its run\'s bars, with its marks', async () => {
     const figures = await readAdmissionFigures(db, memberships.aqua, admin());
-    // Archaeology's median and best-known places are whatever else the lane's database holds of the kind: not this spec's to say.
-    expect({ ...figures, median: undefined }).toMatchObject({
-      place: { editions: 24, readers: 45_185, guide: false, atlas: false, heritage: false },
-      bars: { editions: 34, readers: 147_700, guidedReaders: 24_927, year: '2025-11 to 2026-10' },
-      median: undefined,
+    // Archaeology's best-known places are whatever else the lane's database holds of the kind: not this spec's to say.
+    expect(figures).toMatchObject({
       world: {
         tests: [
           { signal: 'editions', value: 24, line: 34, passed: false },
@@ -166,6 +164,7 @@ describe('the figures a kind\'s rule weighed a membership by', () => {
         ],
         // Not asked is no answer: the card never shows it as unlisted.
         named: { guide: false, guides: 0, atlas: null, atlasUrl: null, heritage: false, readersLine: 24_927, passed: false },
+        year: '2025-11 to 2026-10',
       },
       nearby: {
         read: 'read', radiusKm: 150, best: 10, neighbours: 412, tooFew: null, along: false,
@@ -176,17 +175,17 @@ describe('the figures a kind\'s rule weighed a membership by', () => {
         ],
       },
       languages: [],
-      item: `Q${AQUA_CLAUDIA}`,
-      wikipediaUrl: 'https://en.wikipedia.org/wiki/Aqua_Claudia',
     });
   });
 
   it('reads a refusal its last-seen run read no bars for against the bars a later live run of its source read', async () => {
     const figures = await readAdmissionFigures(db, memberships.porta, admin());
-    expect(figures?.bars).toEqual({ editions: 34, readers: 147_700, guidedReaders: 24_927, year: '2025-11 to 2026-10' });
-    // Kept before runs said whether they asked Atlas Obscura: its "no" is no answer.
-    expect(figures?.world?.named.atlas).toBeNull();
-    expect(figures?.world?.year).toBe('2025-11 to 2026-10');
+    expect(figures?.world).toMatchObject({
+      tests: [{ signal: 'editions', value: 20, line: 34 }, { signal: 'readers', value: 30_000, line: 147_700 }],
+      // Kept before runs said whether they asked Atlas Obscura: its "no" is no answer.
+      named: { readersLine: 24_927, atlas: null },
+      year: '2025-11 to 2026-10',
+    });
     // No surroundings reading was kept on it: the card says so rather than show nothing.
     expect(figures?.nearby).toMatchObject({ read: 'unread', tests: [] });
   });
@@ -202,26 +201,22 @@ describe('the figures a kind\'s rule weighed a membership by', () => {
     ]);
   });
 
-  it('reads an arrival at its fame as measured, against its run\'s bars and the kind\'s median', async () => {
+  it('reads an arrival at its fame as measured, against its run\'s bars and the kind\'s best-known places', async () => {
     const figures = await readAdmissionFigures(db, memberships.turin, admin());
     expect(figures).toMatchObject({
-      place: { editions: 33, readers: 89_050, guide: true, atlas: null, heritage: null },
-      bars: { editions: 16, readers: 48_299, guidedReaders: 10_351, year: '2025-11 to 2026-10' },
-      // The arrival itself is unread, so it is no place readers are offered and counts in no median.
-      median: { editions: 9, readers: 11_076, places: expect.any(Number) },
       world: {
         tests: [
+          // The arrival itself is unread, so it is no place readers are offered and never the kind's best.
           { signal: 'editions', value: 33, line: 16, passed: true, best: expect.objectContaining({ value: expect.any(Number) }) },
           { signal: 'readers', value: 89_050, line: 48_299, passed: true },
         ],
         named: { guide: true, guides: 2, atlas: null, readersLine: 10_351, passed: true },
+        year: '2025-11 to 2026-10',
       },
       // The world tier let it in: its surroundings were not needed.
       nearby: { read: 'notNeeded', tests: [] },
-      item: `Q${TURIN}`,
-      wikipediaUrl: 'https://en.wikipedia.org/wiki/Turin_Cathedral',
     });
-    expect(figures?.median?.places).toBeGreaterThanOrEqual(NEIGHBOURS);
+    expect(figures?.world?.tests[0].best?.name).not.toBe('Turin Cathedral');
   });
 
   it('answers nothing for a place a curator out of scope may not be shown', async () => {

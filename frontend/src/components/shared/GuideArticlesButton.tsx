@@ -11,7 +11,9 @@
  * a table of a hundred places asks nothing until a curator does. It answers
  * four ways apart: reading, a failure, no article, and a copy built before the
  * articles were kept. The last never reads as "no guide uses it": the yes was
- * measured, and only its articles are not listed yet.
+ * measured, and only its articles are not listed yet. Where the button stands
+ * beside a no (the rule's tests count the guides even at 0, #2179), an empty
+ * list says that no edition uses it, never that a yes was read.
  *
  * A button rather than a hover, so a touch screen and a keyboard reach it.
  * Escape, a click outside or the close button closes it, and the focus goes
@@ -27,7 +29,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import { useQuery } from '@tanstack/react-query';
 import { fetchGuideArticles, type GuideArticles } from '../../api/guideArticles';
 import { queryKeys } from '../../api/queryKeys';
-import { languageName } from '../../utils/readingLanguages';
+import { editionLanguageName } from '../../utils/editionLanguageNames';
 import { safeHref } from '../../utils/safeHref';
 
 /** How long an answer is reused when the popover opens again: the copy changes once a build swaps in. */
@@ -49,15 +51,20 @@ function ArticleLine({ article }: { article: GuideArticles['articles'][number] }
           {title}
         </Link>
       ) : <Typography variant="body2" component="span">{title}</Typography>}
-      <Typography variant="caption" color="text.secondary" component="div">
-        {`${languageName(article.language)} Wikivoyage`}
+      <Typography variant="caption" color="text.secondary" component="div" lang={article.language}>
+        {editionLanguageName(article.language)}
       </Typography>
     </Box>
   );
 }
 
-/** What the read answered, said as one of its states. */
-function ArticlesAnswer({ answer }: { answer: GuideArticles }) {
+const NO_EDITION = 'No Wikivoyage edition uses it.';
+
+/** What the read answered, said as one of its states; `yes` whether a guide's yes was read for the place. */
+function ArticlesAnswer({ answer, yes }: { answer: GuideArticles; yes: boolean }) {
+  if (!yes && answer.articles.length === 0 && answer.item !== null) {
+    return <Typography variant="body2" data-testid="guide-articles-none">{NO_EDITION}</Typography>;
+  }
   if (!answer.articlesKept) {
     return (
       <Typography variant="body2" data-testid="guide-articles-not-kept">
@@ -92,7 +99,7 @@ function ArticlesAnswer({ answer }: { answer: GuideArticles }) {
 }
 
 /** The popover's body: read when it opens, and said as reading, failed or answered. */
-function ArticlesBody({ membershipId }: { membershipId: number }) {
+function ArticlesBody({ membershipId, yes }: { membershipId: number; yes: boolean }) {
   const read = useQuery({
     queryKey: queryKeys.curation.guideArticles(membershipId),
     queryFn: () => fetchGuideArticles(membershipId),
@@ -117,16 +124,20 @@ function ArticlesBody({ membershipId }: { membershipId: number }) {
       </Box>
     );
   }
-  return <ArticlesAnswer answer={read.data} />;
+  return <ArticlesAnswer answer={read.data} yes={yes} />;
 }
 
-export function GuideArticlesButton({ membershipId, placeName, children }: {
+export function GuideArticlesButton({ membershipId, placeName, children, spoken, yes = true }: {
   /** The membership whose item the guide evidence was read for. */
   membershipId: number;
   /** The place, for the button's and the popover's names. */
   placeName: string;
   /** The words that say a guide uses the place: "yes", "a travel guide lists it". They begin the button's name. */
   children: string;
+  /** The words a screen reader begins the name with, where the shown ones are a figure and a mark: "3 Wikivoyage editions" for "3 ▾". */
+  spoken?: string;
+  /** Whether a guide's yes was read for the place; false where the button counts the guides beside a no. */
+  yes?: boolean;
 }) {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const popoverId = useId();
@@ -142,7 +153,7 @@ export function GuideArticlesButton({ membershipId, placeName, children }: {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? popoverId : undefined}
-        aria-label={`${children}, the Wikivoyage articles about ${placeName}`}
+        aria-label={`${spoken ?? children}, the Wikivoyage articles about ${placeName}`}
         onClick={(event: MouseEvent<HTMLElement>) => {
           event.stopPropagation();
           setAnchor(event.currentTarget);
@@ -176,7 +187,7 @@ export function GuideArticlesButton({ membershipId, placeName, children }: {
             <CloseIcon fontSize="small" />
           </IconButton>
         </Stack>
-        <ArticlesBody membershipId={membershipId} />
+        <ArticlesBody membershipId={membershipId} yes={yes} />
       </Popover>
     </>
   );

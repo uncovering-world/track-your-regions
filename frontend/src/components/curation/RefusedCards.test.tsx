@@ -183,17 +183,22 @@ describe('a refusal a curator kept out', () => {
 
 /**
  * Aqua Claudia, refused by Archaeology under every bar of run 1055's world
- * tier (#2650): the claim, the question, its answers, then the figures folded,
- * the place against each bar and the marks no guide or list gives it. The
- * item is the fixture's own, not the aqueduct's.
+ * tier (#2650): the claim, the question, its answers, and the claim opened
+ * into the rule's tests (#2179), each against its line and the kind's
+ * best-known place on dev. The item is the fixture's own, not the aqueduct's.
  */
 describe('a refusal under every bar of the world tier', () => {
   const AQUA: AdmissionFigures = {
-    place: { editions: 24, readers: 45_185, guide: false, atlas: false, heritage: false },
-    bars: { editions: 34, readers: 147_700, guidedReaders: 24_927, year: '2025-11 to 2026-10' },
-    median: null,
-    world: null, nearby: null, languages: [],
-    item: 'Q9870001', wikipediaUrl: 'https://en.wikipedia.org/wiki/Aqua_Claudia',
+    world: {
+      tests: [
+        { signal: 'editions', value: 24, line: 34, passed: false, best: { value: 159, name: 'Louvre Museum' } },
+        { signal: 'readers', value: 45_185, line: 147_700, passed: false, best: { value: 4_687_201, name: 'Archaeological Site of Troy' } },
+      ],
+      named: { guide: false, guides: 0, atlas: null, atlasUrl: null, heritage: false, readersLine: 24_927, passed: false },
+      year: '2025-11 to 2026-10',
+    },
+    nearby: { read: 'unread', radiusKm: null, best: null, neighbours: null, tooFew: null, along: false, tests: [] },
+    languages: [],
   };
   const aqua = () => refusal({
     id: 7702, external_id: 'Q9870001', name: 'Aqua Claudia', membership_id: 31,
@@ -215,30 +220,36 @@ describe('a refusal under every bar of the world tier', () => {
     expect(mockedFigures).toHaveBeenCalledWith(31);
   });
 
-  it('folds the place against each bar, a dash where a guide does not use it, and links each source', async () => {
+  it('opens why it is out into the rule\'s tests, each short of its line', async () => {
     renderCard([aqua()]);
 
-    // Closed until opened: the card's own table and its answers are what is read first.
-    const fold = await screen.findByRole('button', { name: 'What we read about it, and where' });
-    expect(fold).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.queryByText(/Readers are counted from/)).not.toBeVisible();
-    fireEvent.click(fold);
-    expect(fold).toHaveAttribute('aria-expanded', 'true');
-    const table = (await screen.findAllByRole('table'))[1];
-    const rows = within(table).getAllByRole('row').map((row) => row.textContent);
-    expect(rows).toEqual([
-      'FieldAqua ClaudiaThe barRead from',
-      'Wikipedia editions2434Wikipedia ↗',
-      'Readers a year45,185147,700Page views ↗',
-      'Readers a year, where a guide uses it—24,927Page views ↗',
-      'A travel guide uses itNoWikivoyage ↗',
-      'Atlas Obscura lists itNoAtlas Obscura ↗',
-      'On the World Heritage ListNoWorld Heritage List ↗',
-    ]);
-    expect(screen.getByText('The bars are those of the run that judged it. Readers are counted from November 2025 to October 2026.'))
-      .toBeInTheDocument();
-    expect(within(table).getByRole('link', { name: 'Wikivoyage ↗' }))
-      .toHaveAttribute('href', 'https://www.wikidata.org/wiki/Q9870001#sitelinks-wikivoyage');
+    const why = screen.getByText('Why it is out').closest('tr') as HTMLElement;
+    expect(await within(why).findByRole('button', { name: 'Hide the rule’s tests' })).toHaveAttribute('aria-expanded', 'true');
+    expect(within(why).getByText('Under every bar of the world tier')).toBeInTheDocument();
+    expect(within(why).getByText('Wikipedia languages: 24, line 34. The best known of the kind, Louvre Museum, has 159.')).toBeInTheDocument();
+    expect(within(why).getByText(
+      'Readers a year: 45,185, line 147,700. The best known of the kind, Archaeological Site of Troy, has 4,687,201.',
+    )).toBeInTheDocument();
+    expect(within(why).getByText('With one of these, 24,927 readers a year would do')).toBeInTheDocument();
+    expect(within(why).getByText('Fame nearby: not read for this place')).toBeInTheDocument();
+  });
+
+  it('opens a refusal of the surroundings tier into its tests too', async () => {
+    mockedFigures.mockResolvedValue({ ...AQUA, world: null, nearby: {
+      read: 'read', radiusKm: 150, best: 10, neighbours: 412, tooFew: null, along: false,
+      tests: [{ signal: 'editions', value: 24, median: 61, line: 61, passed: false, floor: false, best: { value: 159, name: 'Louvre Museum' } }],
+    } });
+    renderCard([{ ...aqua(), admission_why: { code: 'below-surroundings-cut', evidence: { editions: 24 } } }]);
+
+    expect(await screen.findByText('Fame nearby, against the 10 best places within 150 km')).toBeInTheDocument();
+    expect(mockedFigures).toHaveBeenCalledWith(31);
+  });
+
+  it('asks no figures for a refusal for what the place is', () => {
+    renderCard([{ ...aqua(), admission_why: { code: 'not-this-kind', evidence: { label: 'lighthouse' } } }]);
+
+    expect(mockedFigures).not.toHaveBeenCalled();
+    expect(screen.queryByRole('button', { name: /the rule’s tests/ })).toBeNull();
   });
 
   it('puts it back as worth a visit, and says a remembered put-back asks again only on a new reason or mark', async () => {
@@ -258,7 +269,7 @@ describe('a refusal under every bar of the world tier', () => {
     }));
   });
 
-  it('offers the same put-back words on the kept-out card, where the same figures fold', async () => {
+  it('offers the same put-back words on the kept-out card, where the same tests open', async () => {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(
       <QueryClientProvider client={client}>
@@ -266,7 +277,7 @@ describe('a refusal under every bar of the world tier', () => {
       </QueryClientProvider>,
     );
 
-    expect(await screen.findByRole('button', { name: 'What we read about it, and where' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Hide the rule’s tests' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Put back' }));
     expect(screen.getByText('Why put it back?')).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: 'Worth a visit, though its figures are low' })).toBeInTheDocument();

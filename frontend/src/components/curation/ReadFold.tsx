@@ -6,7 +6,6 @@
  * (`caption`); what must be visible without a click, a source's credit, stands
  * under it as `footer`.
  *
- * The admission cards read the place against the bar and the kind's median.
  * Unfolded (`folded={false}`) it is a card's own table of what was read
  * (#2703): Field | Read | Read from, on the closure and arrival cards, whose
  * facts are what the curator answers about and so wait behind no click.

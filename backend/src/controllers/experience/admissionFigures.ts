@@ -1,7 +1,6 @@
 /**
- * The figures a kind's rule weighed a membership by (#2650, #2179): what a
- * curator reads under the refused and the arriving card, the place against
- * the bar and against the kind.
+ * The tests a kind's rule weighed a membership by (#2650, #2179): what a
+ * curator reads in the refused and the arriving card's "Why it is in" row.
  *
  * GET /api/experiences/review/admission-figures/:membershipId
  *
@@ -19,12 +18,12 @@
  *   are the newest a live run of the membership's source read since; none
  *   where no run did.
  * - **The tests** (#2179): the world tier's against those bars, the
- *   surroundings tier's as the run kept them on the reason, the kind's
- *   best-known place by each signal, and the place's Wikipedia languages.
- * - **The kind's median**: over the kind's memberships readers are offered,
- *   measured, computed per read: a curator's read is rare, and Places of
- *   worship, the largest kind, holds about 8,700, at which size the read was
- *   measured on #2680.
+ *   surroundings tier's as the run kept them on the reason, and the place's
+ *   Wikipedia languages.
+ * - **The kind's best-known place** by each signal, the far end of each
+ *   test's strip: over the kind's memberships readers are offered, computed
+ *   per read, since a curator's read is rare. About 25 ms on dev over
+ *   Squares & streets and Archaeology.
  */
 
 import type { z } from 'zod/v4';
@@ -49,6 +48,23 @@ const FIGURED: readonly AdmissionCode[] = ['below-world-bars', 'admitted-by-a-ma
 /** The kind's best-known place by each signal, as the read finds it. */
 interface BestRow { value: number; name: string }
 
+/** The place's own figures, as the world tier reads them. */
+interface PlaceFigures {
+  editions: number | null;
+  readers: number | null;
+  guide: boolean | null;
+  atlas: boolean | null;
+  heritage: boolean | null;
+}
+
+/** The world tier's bars of the run that judged the membership, and the readership year they were read on. */
+interface Bars {
+  editions: number;
+  readers: number | null;
+  guidedReaders: number | null;
+  year: string | null;
+}
+
 interface FiguresRow {
   admission: 'admitted' | 'refused';
   tier: 'world' | 'surroundings' | null;
@@ -60,9 +76,7 @@ interface FiguresRow {
   guide_editions: number | null;
   guides_read: boolean;
   item: string | null;
-  wikipedia_url: string | null;
-  bars: AdmissionFigures['bars'];
-  median: { editions: number | null; readers: number | null; places: number };
+  bars: Bars | null;
   best: Record<'editions' | 'readers' | 'guides' | 'venuesAround' | 'venuesAlong', BestRow | null>;
   languages: { wiki: string; title: string }[];
 }
@@ -71,7 +85,7 @@ const asCount = (value: unknown): number | null => (typeof value === 'number' ? 
 const asMark = (value: unknown): boolean | null => (typeof value === 'boolean' ? value : null);
 
 /** The place's figures: the rule's reading where its code carries one, else the fame as last measured. */
-function placeOf(row: FiguresRow): AdmissionFigures['place'] {
+function placeOf(row: FiguresRow): PlaceFigures {
   if (row.admission_code !== null && FIGURED.includes(row.admission_code) && row.admission_evidence) {
     const read = row.admission_evidence;
     return {
@@ -98,7 +112,7 @@ const reaches = (value: number | null, line: number | null): boolean => value !=
  * before runs said so wrote "no" for a place it never asked, so a place a guide
  * already names is never shown as unlisted. A "yes" is a listing either way.
  */
-function worldOf(row: FiguresRow, place: AdmissionFigures['place']): AdmissionFigures['world'] {
+function worldOf(row: FiguresRow, place: PlaceFigures): AdmissionFigures['world'] {
   const { bars, best } = row;
   if (!bars) return null;
   const read = row.admission_code !== null && FIGURED.includes(row.admission_code) ? row.admission_evidence : null;
@@ -193,7 +207,7 @@ const barSql = (signal: string) => `(SELECT b.value FROM experience_sync_bars b
                 WHERE b.sync_log_id = p.sync_log_id AND b.tier = p.tier AND b.signal = '${signal}')`;
 
 /**
- * The membership's figures, its run's bars and its kind's median, through `db`
+ * The membership's tests against its run's bars and its surroundings, through `db`
  * so a spec can measure it inside a transaction it rolls back. `caller` is
  * asked of the place as the neighbours' read asks it; null where none is found.
  */
@@ -205,7 +219,7 @@ export async function readAdmissionFigures(
   const found = await db.query<FiguresRow>(
     `WITH asked AS (
        SELECT m.id, m.kind_id, m.source_id, m.admission, m.tier, m.admission_code, m.admission_evidence, m.last_seen_sync_log_id,
-              CASE WHEN m.external_id ~ '^Q[0-9]+$' THEN m.external_id END AS item, e.wikipedia_url,
+              CASE WHEN m.external_id ~ '^Q[0-9]+$' THEN m.external_id END AS item,
               f.wikipedia_editions, f.readers, f.readers_read_at IS NOT NULL AS readers_read,
               f.guide_editions, f.guides_read_at IS NOT NULL AS guides_read
          FROM ${MEMBERSHIPS} m
@@ -222,13 +236,6 @@ export async function readAdmissionFigures(
                 AND (p.sync_log_id = asked.last_seen_sync_log_id OR (l.mode = 'live' AND l.status IN ('success', 'partial')))
                 AND ${barSql('editions')} IS NOT NULL
               ORDER BY p.sync_log_id = asked.last_seen_sync_log_id DESC, p.sync_log_id DESC LIMIT 1) AS bars,
-            (SELECT json_build_object(
-                      'editions', percentile_cont(0.5) WITHIN GROUP (ORDER BY nf.wikipedia_editions),
-                      'readers', percentile_cont(0.5) WITHIN GROUP (ORDER BY nf.readers) FILTER (WHERE nf.readers_read_at IS NOT NULL),
-                      'places', count(*))
-               FROM ${MEMBERSHIPS} n
-               JOIN ${FAME} nf ON nf.membership_id = n.id
-              WHERE n.kind_id = asked.kind_id AND ${membershipOfferedSql('n')}) AS median,
             json_build_object(
               'editions', ${bestBySql('wikipedia_editions', 'bf.wikipedia_editions > 0')},
               'readers', ${bestBySql('readers', 'bf.readers_read_at IS NOT NULL AND bf.readers > 0')},
@@ -242,16 +249,10 @@ export async function readAdmissionFigures(
   );
   const row = found.rows[0];
   if (!row) return null;
-  const place = placeOf(row);
   return {
-    place,
-    bars: row.bars,
-    median: row.median.places > 0 ? row.median : null,
-    world: worldOf(row, place),
+    world: worldOf(row, placeOf(row)),
     nearby: nearbyOf(row),
     languages: row.languages.map(({ wiki, title }) => ({ host: editionHost(wiki), title, url: editionUrl(wiki, title) })),
-    item: row.item,
-    wikipediaUrl: row.wikipedia_url,
   };
 }
 

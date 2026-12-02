@@ -200,7 +200,7 @@ export const queryKeys = {
     /** Under `reviewQueueAll`: an answer, or a place's card closing, changes which neighbour a kind has kept or turned away. */
     /** Outside `reviewQueueAll`: an answer changes no kind's rule, only a run does. */
     kindRule: (kindId: number) => ['curation', 'kindRule', kindId] as const,
-    /** Under `reviewQueueAll`: a run moves a membership's figures and bars, and an answer that publishes or refuses a place moves its kind's median. */
+    /** Under `reviewQueueAll`: a run moves a membership's figures and lines, and an answer that publishes or refuses a place moves its kind's best-known place. */
     admissionFigures: (membershipId: number) => ['curation', 'reviewQueue', 'admissionFigures', membershipId] as const,
   },
 
