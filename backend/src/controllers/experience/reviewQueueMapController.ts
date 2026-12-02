@@ -39,6 +39,7 @@ import { pool } from '../../db/index.js';
 import { pointsShownSql } from '../../db/placePoints.js';
 import { offeredLocationSql } from '../../db/readerPredicates.js';
 import type { reviewQueueMapNamesQuerySchema, reviewQueueMapQuerySchema } from '../../types/index.js';
+import { pairingSettled } from '../../services/sync/pairingAfterCommit.js';
 import { queueSelection } from './reviewQueueController.js';
 import { scopedQuestionsSql, selectedSql, type QueueSelection } from './reviewQueueKeys.js';
 
@@ -95,6 +96,9 @@ SELECT COALESCE((SELECT json_agg(json_build_object('placeId', p.id, 'lon', p.lon
 export async function getReviewQueueMap(
   { query, caller }: { query: z.output<typeof reviewQueueMapQuerySchema>; caller: Express.User },
 ): Promise<ReviewQueueMap> {
+  // The map draws the near pairs the list asks about, so it waits for the drain
+  // an answer started, as the list's read does (#2719).
+  await pairingSettled();
   return queryQueueMap({ userId: caller.id, isAdmin: caller.role === 'admin', selection: queueSelection(query) });
 }
 

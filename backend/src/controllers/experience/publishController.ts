@@ -59,7 +59,7 @@ import {
 import { publishHeritage } from '../../services/sync/heritageWrites.js';
 import { publishSubjects, type ReconciledLine } from '../../services/sync/subjectWrites.js';
 import { publishMakers } from '../../services/sync/makerWrites.js';
-import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
+import { pairAfterCommit } from '../../services/sync/pairingAfterCommit.js';
 
 /**
  * What the curator asked to be published.
@@ -243,8 +243,8 @@ export async function publishExperience(
     throw new Refusal(status, body);
   }
   // What the publish changed of the place's names, points or standing is paired
-  // again with near places now, not at the next periodic drain (#1950).
-  await drainPairing();
+  // again with near places right after it, off this request (#1950, #2719).
+  pairAfterCommit();
   return outcome.result!;
 }
 
@@ -470,7 +470,7 @@ async function planHeldAnswer(
  * caller actually needs. (Spelling the closing delimiter here would end this
  * comment mid-sentence, which is how the first attempt at this line broke the file.)
  *
- * Its caller drains the pairing marks the publish left (`drainPairing`, #1950), a
+ * Its caller drains the pairing marks the publish left (`pairAfterCommit`, #1950), a
  * batch once after its loop. `alsoUnderLock` is a caller's own writes in the
  * same transaction, before it commits: a crowding pin the publish answers
  * (ADR-0180). `arrivalOnly` refuses, under the lock, a membership that is no

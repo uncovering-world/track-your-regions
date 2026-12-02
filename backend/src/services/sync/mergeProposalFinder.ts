@@ -45,8 +45,9 @@
  * Nobody runs the pass (#1950). A trigger on every table the rule reads marks
  * a place whose inputs change (`mark_pairing_due()`), and the backend drains
  * the marks (`drainPairing`) after every real run, after a curator's publish
- * or override, at startup and every few minutes: the whole pass's statement
- * over the marked places, so a pair is never answered two ways. A change of the rule raises `PAIRING_RULE_VERSION`, and the first
+ * or override (off the request, `pairAfterCommit`, #2719), at startup and
+ * every few minutes: the whole pass's statement over the marked places, so a
+ * pair is never answered two ways. A change of the rule raises `PAIRING_RULE_VERSION`, and the first
  * drain that finds the database's version different pairs the whole
  * catalogue.
  *

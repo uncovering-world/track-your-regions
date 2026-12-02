@@ -37,7 +37,7 @@ import type { sourceIdParamSchema } from '../../types/index.js';
 import { CURATOR_SCOPED_REGIONS_CTE } from '../../middleware/auth.js';
 import { resolveExperienceScope } from './experienceScope.js';
 import { publishUnderLock } from './publishController.js';
-import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
+import { pairAfterCommit } from '../../services/sync/pairingAfterCommit.js';
 import { queueScopeSql } from './reviewQueueKeys.js';
 import { arrivalWaitingSql, contentsWaitingSql, heldWaitingSql } from './waitingCounts.js';
 
@@ -166,8 +166,8 @@ export async function publishWaiting(
     });
   }
 
-  // The places the loop published, paired again with near places once (#1950).
-  await drainPairing();
+  // The places the loop published, paired again with near places once, off this request (#1950, #2719).
+  pairAfterCommit();
 
   // Counted after the loop, not before it: a run can land a held proposal while
   // this is publishing, and the number's whole job is to explain the remainder a

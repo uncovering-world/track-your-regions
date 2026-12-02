@@ -29,7 +29,7 @@ import { answeredSourceId, resolveExperienceScope } from './experienceScope.js';
 import { contentsReached, publishContents, placeAfterRelease } from './publishContents.js';
 import { placementReport } from './placementReport.js';
 import { answerAdmissionOnMembership, answerListings } from './membershipWriter.js';
-import { drainPairing } from '../../services/sync/mergeProposalFinder.js';
+import { pairAfterCommit } from '../../services/sync/pairingAfterCommit.js';
 import { answerKindListingUnderLock, sourcedDay, type ListingDay } from './kindListingController.js';
 import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
 import { logCurationAct, membershipRead } from '../../db/curationLogWriter.js';
@@ -352,8 +352,8 @@ export async function setExperienceAdmission(
     throw new Refusal(status, body);
   }
   // An override that admits, refuses or publishes the place changes what pairs it
-  // with near places (#1950).
-  await drainPairing();
+  // with near places (#1950): paired right after, off this request (#2719).
+  pairAfterCommit();
   return outcome.result!;
 }
 
