@@ -32,13 +32,14 @@ async function articleSent(offered: Partial<ProcessedContent>): Promise<{ url: u
   mockedQuery.mockReset();
   mockedQuery.mockResolvedValue({ rows: [] });
   mockedQuery.mockResolvedValueOnce({ rows: [] }); // the snapshot of what the works held
+  mockedQuery.mockResolvedValueOnce({ rows: [{ first: false }] }); // whether these are the museum's first works
   mockedQuery.mockResolvedValueOnce({ rows: [{ id: 900, name: 'Mona Lisa' }] }); // the upsert
   mockedQuery.mockResolvedValueOnce({ rows: [{ treasure_id: 900 }] }); // the link
 
   await upsertVenueTreasures(77, [{ ...MONA_LISA, ...offered }], { fetched: new Map(), stored: new Map() },
     { syncLogId: 1, withdrawalSkippedReason: null, sourceId: 2 }, []);
 
-  const [sql, params] = mockedQuery.mock.calls[1] as [string, unknown[]];
+  const [sql, params] = mockedQuery.mock.calls[2] as [string, unknown[]];
   const flag = Number(/wikipedia_read_at = CASE WHEN \$(\d+)::boolean/.exec(sql)![1]) - 1;
   const url = Number(/NOW\(\), NOW\(\),\s*\$(\d+),/.exec(sql)![1]) - 1;
   return { url: params[url], asked: params[flag], sql };
@@ -68,7 +69,7 @@ describe("a work's English article", () => {
 describe("what placed a link, on its placement (ADR-0225 narrowing ADR-0166 decision 3)", () => {
   /** What the link statement bound for the placement: its evidence and the source that handed the work over. */
   const placementSent = (): { sql: string; evidence: unknown; handedBy: unknown } => {
-    const [sql, params] = mockedQuery.mock.calls[2] as [string, unknown[]];
+    const [sql, params] = mockedQuery.mock.calls[3] as [string, unknown[]];
     return { sql, evidence: params[4], handedBy: params[5] };
   };
 
@@ -98,7 +99,7 @@ describe("what placed a link, on its placement (ADR-0225 narrowing ADR-0166 deci
 
   it('keeps no shelf mark in the metadata, which holds the credit alone', async () => {
     const { sql } = await articleSent({ placedBy: 'shelf' });
-    const [, params] = mockedQuery.mock.calls[1] as [string, unknown[]];
+    const [, params] = mockedQuery.mock.calls[2] as [string, unknown[]];
     expect(params[8]).toBeNull();
     expect(sql).not.toContain('placedBy');
   });

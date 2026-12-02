@@ -148,15 +148,20 @@ function scriptWorks(...links: ScriptedWork[]) {
   });
 }
 
-/** What the museum's works looked like before the run, read once for all of them. */
-function scriptStored(rows: unknown[]) {
+/**
+ * What the museum's works looked like before the run, read once for all of
+ * them, and whether these are its first works (ADR-0230): by default a museum
+ * a reader already sees works at.
+ */
+function scriptStored(rows: unknown[], first = false) {
   mockedQuery.mockResolvedValueOnce({ rows });
+  mockedQuery.mockResolvedValueOnce({ rows: [{ first }] });
 }
 
-// One past the snapshot read that now opens the call, so these still name the
-// two statements each work sends.
-const treasureCall = () => mockedQuery.mock.calls[1];
-const linkCall = () => mockedQuery.mock.calls[2];
+// Past the two reads that open the call, so these still name the two
+// statements each work sends.
+const treasureCall = () => mockedQuery.mock.calls[2];
+const linkCall = () => mockedQuery.mock.calls[3];
 
 describe('a work arrives marked as unread', () => {
   beforeEach(() => {
@@ -192,6 +197,43 @@ describe('a work arrives marked as unread', () => {
     // parameter follows the run rather than a module constant.
     const params = treasureCall()[1] as unknown[];
     expect(params).toContain(4);
+  });
+
+  it("passes a museum's first works, read once before the first work and bound to every work and link (ADR-0230)", async () => {
+    // The verified Louvre, showing no work today, takes two paintings: the
+    // second must not find the first one's link and wait.
+    scriptStored([], true);
+    for (const id of [900, 901]) {
+      mockedQuery.mockResolvedValueOnce({ rows: [{ id, name: 'Mona Lisa' }] });
+      mockedQuery.mockResolvedValueOnce({ rows: [{ link_id: id + 1000, inserted: true, hidden: false }] });
+    }
+
+    await upsertMuseumTreasures(EXPERIENCE_ID, [artwork(), artwork({ externalId: 'Q29530' })]);
+
+    const sql = sentSql();
+    expect(sql.filter(s => /AS first/.test(s))).toHaveLength(1);
+    expect(sql[1]).toMatch(/AS first/);
+    // Asked of the run's own source's membership, not of any kind's (ADR-0230 decision 1).
+    expect(sql[1].replace(/\s+/g, ' ')).toContain('m.experience_id = e.id AND m.source_id = $2');
+    expect(mockedQuery.mock.calls[1][1]).toEqual([EXPERIENCE_ID, RUN.sourceId]);
+    // The two works' upserts and their links, each answering the hold with the museum's answer.
+    const writes = mockedQuery.mock.calls.slice(2, 6) as [string, unknown[]][];
+    for (const [statement, params] of writes) {
+      const first = /AND NOT \$(\d+)::boolean\) THEN 'pending' ELSE 'auto' END/.exec(statement.replace(/\s+/g, ' '));
+      expect(first, 'an insert no longer asks whether these are the first works').not.toBeNull();
+      expect(params[Number(first![1]) - 1]).toBe(true);
+    }
+  });
+
+  it('holds a work arriving where a reader already sees works, as before', async () => {
+    scriptWorks('new');
+
+    await upsertMuseumTreasures(EXPERIENCE_ID, [artwork()]);
+
+    for (const [statement, params] of [treasureCall(), linkCall()] as [string, unknown[]][]) {
+      const first = /AND NOT \$(\d+)::boolean\) THEN 'pending' ELSE 'auto' END/.exec(statement.replace(/\s+/g, ' '));
+      expect(params[Number(first![1]) - 1]).toBe(false);
+    }
   });
 
   it('stamps a work on arrival only, so a pass on a stored work survives the run', async () => {
@@ -355,7 +397,7 @@ describe('a work arrives marked as unread', () => {
     // at a dated end in this run brings its links with it (ADR-0228).
     const sql = String(linkCall()[0]).replace(/\s+/g, ' ');
     expect(sql).toContain("WHERE am.experience_id = $1 AND am.source_id = $3 AND am.first_seen_sync_log_id = $4::int AND am.curation_state = 'auto'");
-    expect(linkCall()[1]).toEqual([EXPERIENCE_ID, 900, MUSEUM_SOURCE_ID, RUN.syncLogId, 'statement', null]);
+    expect(linkCall()[1]).toEqual([EXPERIENCE_ID, 900, MUSEUM_SOURCE_ID, RUN.syncLogId, 'statement', null, false]);
     expect(sql).toContain('INSERT INTO experience_treasure_placements (link_id, membership_id, evidence, handed_by_source_id) SELECT this_link.id, m.id, $5, $6 FROM this_link JOIN source_records m ON m.experience_id = $1 AND m.source_id = $3');
     expect(sql).toContain('WHERE et.experience_id = $1 AND et.treasure_id = $2 AND NOT EXISTS (SELECT 1 FROM ins)');
   });

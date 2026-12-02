@@ -25,11 +25,13 @@ import { ICONIC_SITELINKS, ICONIC_RELEASE } from './tier1.js';
 import type { LinePair } from '../sourceLine.js';
 import { isCommonsPictureUrl } from '../../../types/urlSafety.js';
 import { reconcileLinks, restoreLinks } from './linkWithdrawal.js';
-import { publishedContentSql } from '../../../db/readerPredicates.js';
+import { linkedForReaderSql, publishedContentSql } from '../../../db/readerPredicates.js';
 import { lockExperience, type LockedExperience } from '../../../db/experienceWriter.js';
 import { withLinkTimes, writeLinkTimes, type LinkView } from './linkPeriodWrites.js';
 import { hereBy } from '../../../db/linkPeriodsWriter.js';
-import { MEMBERSHIPS, contentArrivesHeldSql, placeOfferedSql } from '../../../db/membership.js';
+import {
+  MEMBERSHIPS, contentArrivesHeldSql, kindRecordSql, membershipAdmittedSql, membershipVisibleSql, placeOfferedSql,
+} from '../../../db/membership.js';
 import { claimedSql } from '../../../db/claims.js';
 import { MADE_COLUMNS, madeOfRow, madeParams } from '../../../db/workColumns.js';
 import type { CheckValue } from '../../../db/schema.generated.js';
@@ -58,6 +60,43 @@ import type { PlaceDate } from '@tyr/shared/lifetime';
  */
 const HELD_WORK = `((SELECT requires_curation FROM experience_sources WHERE id = $12)
                     AND ${publishedContentSql('treasures')})`;
+
+/**
+ * Whether a work or its link arrives held for a curator: the gate over a
+ * place's contents (`contentArrivesHeldSql`), except on a museum's first works
+ * (ADR-0230). `first` is the SQL boolean of `firstWorksHere`, bound once for
+ * the museum.
+ */
+const workArrivesHeldSql = (experience: string, source: string, run: string, first: string): string =>
+  `(${contentArrivesHeldSql(experience, source, run)} AND NOT ${first})`;
+
+/**
+ * Whether the run's works here are the museum's first (ADR-0230): the run's
+ * own source offers the place, its membership admitted and published, and no
+ * work is on the place's list today. The verified Louvre, holding no work a
+ * reader is shown, takes its paintings without a question, since a curator
+ * has nothing to compare them with. Another kind's offer does not count, as
+ * the gate is per source (ADR-0084, ADR-0228): a cathedral verified as a place
+ * of worship, whose Art Museums arrival is unread, keeps that source's works
+ * waiting on the arrival, and a curator's no to it keeps them out. A work
+ * arriving where a reader already sees works is held as before, and a link a
+ * curator refused here is already there and stays as it is. Read once, before
+ * the first work is written, so the museum's second work does not find the
+ * first one's link and wait.
+ */
+async function firstWorksHere(experienceId: number, sourceId: number): Promise<boolean> {
+  const { rows } = await pool.query<{ first: boolean }>(
+    `SELECT EXISTS (SELECT 1 FROM ${MEMBERSHIPS} m
+                     WHERE m.experience_id = e.id AND m.source_id = $2
+                       AND ${membershipAdmittedSql('m')} AND ${membershipVisibleSql('m')} AND ${kindRecordSql('m')})
+            AND NOT EXISTS (
+              SELECT 1 FROM experience_treasures et JOIN treasures t ON t.id = et.treasure_id
+               WHERE et.experience_id = e.id AND ${linkedForReaderSql('e', 'et')} AND ${publishedContentSql('t')}) AS first
+       FROM experiences e WHERE e.id = $1`,
+    [experienceId, sourceId],
+  );
+  return Boolean(rows[0]?.first);
+}
 
 /**
  * What placed a link, as its placement holds it (ADR-0225 narrowing ADR-0166
@@ -375,6 +414,8 @@ export async function upsertVenueTreasures(
   // the guard above refused is the *reason* to report rather than a case to skip.
   const refs = artworks.map(a => a.externalId);
   const before = new Map<string, StoredWork>();
+  // Whether these are the museum's first works, decided once for all of them (ADR-0230).
+  let firstWorks = false;
   if (refs.length > 0) {
     // The credit comes with the picture, for the entry `creditChange` builds: a
     // held picture's proposal has to carry who took the new one. The find spot
@@ -394,6 +435,7 @@ export async function upsertVenueTreasures(
         curatedFields: row.curated_fields ?? [],
       });
     }
+    firstWorks = await firstWorksHere(experienceId, run.sourceId);
   }
 
   for (const offered of artworks) {
@@ -428,9 +470,10 @@ export async function upsertVenueTreasures(
     // source: a treasure is globally shared and is not owned by any one
     // experience. The venue it is found at counts only where that venue was
     // let in at a dated end in this run, which brings what it holds with it
-    // (ADR-0228). It is set on insert only — absent from
-    // `DO UPDATE SET` — because a work already stored may already have been
-    // passed by a curator, and this run must not reset that (ADR-0025).
+    // (ADR-0228), and so does a museum's first works (ADR-0230). It is set on
+    // insert only — absent from `DO UPDATE SET` — because a work already stored
+    // may already have been passed by a curator, and this run must not reset
+    // that (ADR-0025).
     const treasureResult = await pool.query(
       `INSERT INTO treasures (
         external_id, name, treasure_type, artists, made_year,
@@ -438,7 +481,7 @@ export async function upsertVenueTreasures(
         wikipedia_url, wikipedia_read_at, made_month, made_day, made_span, made_circa,
         found_at_item, found_at_label
       ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb,
-        CASE WHEN ${contentArrivesHeldSql('$17::int', '$12', '$18::int')} THEN 'pending' ELSE 'auto' END,
+        CASE WHEN ${workArrivesHeldSql('$17::int', '$12', '$18::int', '$26::boolean')} THEN 'pending' ELSE 'auto' END,
         NOW(), NOW(),
         $14, CASE WHEN $15::boolean THEN NOW() END, $19, $20, $21, $22,
         $24, $25)
@@ -562,6 +605,7 @@ export async function upsertVenueTreasures(
         artwork.findSpot !== undefined,
         artwork.findSpot?.qid ?? null,
         artwork.findSpot?.label ?? null,
+        firstWorks,
       ]
     );
 
@@ -584,9 +628,9 @@ export async function upsertVenueTreasures(
     // run's own source (`run.sourceId`), as for the treasure above: a place two
     // sources fill is gated per source, and the place's first source says
     // nothing about this one's (ADR-0084), and a venue let in at a dated end
-    // brings it (ADR-0228). Links are never deleted (ADR-0023),
-    // so a link a curator already passed must keep that state when a later run
-    // finds it again — insert-only, same as above.
+    // brings it (ADR-0228), as a museum's first works do (ADR-0230). Links are
+    // never deleted (ADR-0023), so a link a curator already passed must keep
+    // that state when a later run finds it again — insert-only, same as above.
     //
     // The run's placement is recorded in the same statement, on the link it
     // inserted or the one already there (ADR-0084): a museum whose write throws
@@ -595,7 +639,7 @@ export async function upsertVenueTreasures(
     // The placement says what placed the link this run, and a later run's
     // answer replaces it: a shelf's word gives way once Wikidata names the
     // holder.
-    const linked = await writeLink(pool, { experienceId, treasureId, run, placement });
+    const linked = await writeLink(pool, { experienceId, treasureId, run, placement, firstWorks });
     // `DO NOTHING` returns no row when the link was already there, so this is
     // "the museum gained a work", not "the run mentioned one".
     //
@@ -633,7 +677,7 @@ export async function upsertVenueTreasures(
   // finds it through the museum's pointer (ADR-0037). Once for the museum, after
   // the works: the pointer names the run, not the work, and twelve held
   // attributions are one card.
-  const proposed = await settleUnderLock(experienceId, run, { retirePass, changed, times, departures });
+  const proposed = await settleUnderLock(experienceId, run, { retirePass, changed, times, departures, firstWorks });
 
   // `changed` is expected to be empty most runs and is still computed. Re-asking
   // a museum's works of Wikidata weeks after importing them turned up no
@@ -656,15 +700,18 @@ type Placement = ReturnType<typeof placementEvidence>;
  * placement on it in the same statement: its id, whether it was new, and
  * whether a reader saw it before. On the pool for a work here today; on the
  * museum's locked client for one that left, whose period follows it.
+ * `firstWorks` is the museum's answer, read before its first work (`firstWorksHere`).
  */
 async function writeLink(
   db: Pick<PoolClient, 'query'>,
-  { experienceId, treasureId, run, placement }: { experienceId: number; treasureId: number; run: TreasureWriteRun; placement: Placement },
+  { experienceId, treasureId, run, placement, firstWorks }: {
+    experienceId: number; treasureId: number; run: TreasureWriteRun; placement: Placement; firstWorks: boolean;
+  },
 ): Promise<LinkedRow | undefined> {
   const { rows: [linked] } = await db.query<LinkedRow>(
     `WITH ins AS (
        INSERT INTO experience_treasures (experience_id, treasure_id, curation_state)
-       VALUES ($1, $2, CASE WHEN ${contentArrivesHeldSql('$1', '$3', '$4::int')} THEN 'pending' ELSE 'auto' END)
+       VALUES ($1, $2, CASE WHEN ${workArrivesHeldSql('$1', '$3', '$4::int', '$7::boolean')} THEN 'pending' ELSE 'auto' END)
        ON CONFLICT (experience_id, treasure_id) DO NOTHING
        RETURNING id, treasure_id
      ), this_link AS (
@@ -686,7 +733,7 @@ async function writeLink(
      SELECT this_link.id AS link_id, EXISTS (SELECT 1 FROM ins) AS inserted,
             COALESCE((SELECT et.missing_since IS NOT NULL FROM experience_treasures et WHERE et.id = this_link.id), false) AS hidden
        FROM this_link`,
-    [experienceId, treasureId, run.sourceId, run.syncLogId, placement.evidence, placement.handedBySourceId]
+    [experienceId, treasureId, run.sourceId, run.syncLogId, placement.evidence, placement.handedBySourceId, firstWorks]
   );
   return linked;
 }
@@ -730,11 +777,11 @@ const holdsAny = (entries: readonly ContentItemChange[]): boolean => entries.som
  * (`unhideDeparted`).
  */
 async function linkDepartures(
-  client: PoolClient, experienceId: number, run: TreasureWriteRun, departures: readonly Departure[],
+  client: PoolClient, experienceId: number, run: TreasureWriteRun, departures: readonly Departure[], firstWorks: boolean,
 ): Promise<LinkView[]> {
   const views: LinkView[] = [];
   for (const { treasureId, name, artwork, placement } of departures) {
-    const linked = await writeLink(client, { experienceId, treasureId, run, placement });
+    const linked = await writeLink(client, { experienceId, treasureId, run, placement, firstWorks });
     views.push(...linkTimeOf(linked, treasureId, name, artwork));
   }
   return views;
@@ -790,15 +837,15 @@ async function seenUnderLock(client: PoolClient, views: LinkView[]): Promise<Lin
 async function settleUnderLock(
   experienceId: number,
   run: TreasureWriteRun,
-  { retirePass, changed, times, departures }: {
-    retirePass: boolean; changed: ContentItemChange[]; times: LinkView[]; departures: Departure[];
+  { retirePass, changed, times, departures, firstWorks }: {
+    retirePass: boolean; changed: ContentItemChange[]; times: LinkView[]; departures: Departure[]; firstWorks: boolean;
   },
 ): Promise<ContentItemChange[]> {
   if (!retirePass && times.length === 0 && departures.length === 0 && !holdsAny(changed)) return changed;
   let proposed = changed;
   await underMuseumLock(experienceId, async (client, lock) => {
     if (retirePass) await retirePassAfterNewContent(client, experienceId);
-    const left = await linkDepartures(client, experienceId, run, departures);
+    const left = await linkDepartures(client, experienceId, run, departures, firstWorks);
     const views = await seenUnderLock(client, [...times, ...left]);
     proposed = withLinkTimes(changed, await writeLinkTimes(client, lock, run, views));
     await unhideDeparted(client, experienceId, departures);

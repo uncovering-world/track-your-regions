@@ -52,9 +52,10 @@ function artwork(overrides: Partial<ProcessedContent> = {}): ProcessedContent {
   };
 }
 
-/** What the museum's works looked like before the run, read once for all of them. */
+/** What the museum's works looked like before the run, and whether these are its first works (ADR-0230). */
 function scriptStored(rows: unknown[]) {
   mockedQuery.mockResolvedValueOnce({ rows });
+  mockedQuery.mockResolvedValueOnce({ rows: [{ first: false }] });
 }
 
 /** The snapshot, then the upsert's answer and the link's: a new link returns its row. */
@@ -64,8 +65,8 @@ function scriptWorks(link: 'new' | 'already linked') {
   mockedQuery.mockResolvedValueOnce({ rows: link === 'new' ? [{ treasure_id: 900 }] : [] });
 }
 
-// One past the snapshot read that opens the call.
-const treasureCall = () => mockedQuery.mock.calls[1];
+// Past the two reads that open the call.
+const treasureCall = () => mockedQuery.mock.calls[2];
 
 /** What the insert binds for a column, resolved through the statement's own column list. */
 function written(column: string): unknown {
