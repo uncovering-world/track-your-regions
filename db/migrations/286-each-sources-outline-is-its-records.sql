@@ -25,11 +25,6 @@ DROP TABLE IF EXISTS record_geometries;
 DROP TABLE IF EXISTS place_arrival_points;
 DROP FUNCTION IF EXISTS arrival_point_needs_ground();
 
-UPDATE experiences
-   SET boundary = NULL, area_km2 = NULL, path = NULL, boundary_view_id = NULL, path_view_id = NULL
- WHERE boundary IS NOT NULL OR area_km2 IS NOT NULL OR path IS NOT NULL
-    OR boundary_view_id IS NOT NULL OR path_view_id IS NOT NULL;
-
 ALTER TABLE experiences
   DROP COLUMN IF EXISTS boundary_source_id,
   DROP COLUMN IF EXISTS path_source_id,
@@ -58,6 +53,14 @@ ALTER TABLE experiences
   DROP COLUMN IF EXISTS access_reason,
   DROP COLUMN IF EXISTS access_ref,
   DROP COLUMN IF EXISTS access_tag;
+
+-- Every change of experiences' shape comes before the UPDATE (db/migrations/README.md): clearing an
+-- outline or line gives the place back its record's point, which queues the deferred crowding triggers
+-- on experiences, and ALTER TABLE refuses a table with pending trigger events.
+UPDATE experiences
+   SET boundary = NULL, area_km2 = NULL, path = NULL, boundary_view_id = NULL, path_view_id = NULL
+ WHERE boundary IS NOT NULL OR area_km2 IS NOT NULL OR path IS NOT NULL
+    OR boundary_view_id IS NOT NULL OR path_view_id IS NOT NULL;
 
 -- Class (a): the CHECKs of every table holding a source's id read one shape per scheme, the
 -- shapes @tyr/shared/identifiers declares; this is the legacy function with the osm-object arm added.
