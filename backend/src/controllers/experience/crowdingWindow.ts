@@ -109,8 +109,8 @@ export interface AroundAt { kind: string; point: string; radiusKm: string }
  */
 export function aroundSql(isAdmin: boolean, at: AroundAt = { kind: '$2', point: 'centre.point', radiusKm: '$4' }): string {
   return `m.kind_id = ${at.kind}
-     AND e.location && crowding_box(${at.point}, ${at.radiusKm})
-     AND ST_DWithin(e.location::geography, ${at.point}::geography, ${at.radiusKm} * 1000)
+     AND e.pin && crowding_box(${at.point}, ${at.radiusKm})
+     AND ST_DWithin(e.pin::geography, ${at.point}::geography, ${at.radiusKm} * 1000)
      AND ${membershipCandidateSql('m')}
      AND ${listedSql(isAdmin)}`;
 }
@@ -208,7 +208,7 @@ function signalsOf(row: Signals): Pick<CrowdingGroupPlace, 'readers' | 'wikipedi
 function placeColumnsSql(isAdmin: boolean, radiusKm: string, reads: string): { columns: string; joins: string } {
   return {
     columns: `m.id AS membership_id, e.id AS experience_id, e.name,
-             ST_Y(e.location) AS latitude, ST_X(e.location) AS longitude,
+             ST_Y(e.pin) AS latitude, ST_X(e.pin) AS longitude,
              -- What the place is, as its review card shows it (#2345): its article,
              -- its picture and whose photograph that is, which the row draws together.
              e.metadata->>'wikipediaUrl' AS wikipedia_url, e.image_url,
@@ -226,7 +226,7 @@ function placeColumnsSql(isAdmin: boolean, radiusKm: string, reads: string): { c
           SELECT count(*)::int AS better,
                  (array_agg(de.name ORDER BY df.score DESC NULLS LAST, de.name)
                     FILTER (WHERE ${membershipVisibleSql('d')}))[1:${NAMED_ABOVE}] AS names
-            FROM crowding_above(m.kind_id, m.type, m.id, e.location, ${radiusKm}, f.score) a
+            FROM crowding_above(m.kind_id, m.type, m.id, e.pin, ${radiusKm}, f.score) a
             JOIN ${MEMBERSHIPS} d ON d.id = a.membership_id
             JOIN experiences de ON de.id = d.experience_id
             LEFT JOIN ${FAME} df ON df.membership_id = d.id
@@ -391,7 +391,7 @@ export async function getCrowdingPlace(
         SELECT a.membership_id
           FROM experiences ce
           LEFT JOIN ${FAME} cf ON cf.membership_id = $6
-          CROSS JOIN LATERAL crowding_above($2::int, $5::text, $6::int, ce.location, $4::float8, cf.score) a
+          CROSS JOIN LATERAL crowding_above($2::int, $5::text, $6::int, ce.pin, $4::float8, cf.score) a
          WHERE ce.id = $3)`;
   const aroundParams = [caller.id, kind.id, centre.experience_id, kind.crowding_radius_km, centre.type, membershipId];
   const [placeRead, aroundRead, unlistedRead] = await Promise.all([
@@ -412,8 +412,8 @@ export async function getCrowdingPlace(
       distance_m: number; arriving: boolean; crowded: boolean; compared: boolean; holds_works: boolean; pin: CrowdingPin | null;
     }>(`${CURATOR_SCOPED_REGIONS_CTE}${above}
       SELECT m.id AS membership_id, e.id AS experience_id, e.name,
-             ST_Y(e.location) AS latitude, ST_X(e.location) AS longitude,
-             round(ST_Distance(e.location::geography, centre.point::geography))::int AS distance_m,
+             ST_Y(e.pin) AS latitude, ST_X(e.pin) AS longitude,
+             round(ST_Distance(e.pin::geography, centre.point::geography))::int AS distance_m,
              ${FAME_SIGNALS},
              m.curation_state = 'pending' AS arriving,
              ${membershipCrowdedSql('m')} AS crowded,
@@ -423,7 +423,7 @@ export async function getCrowdingPlace(
         FROM ${MEMBERSHIPS} m
         JOIN experiences e ON e.id = m.experience_id
         ${FAME_JOINS}
-        CROSS JOIN (SELECT ce.location AS point FROM experiences ce WHERE ce.id = $3) centre
+        CROSS JOIN (SELECT ce.pin AS point FROM experiences ce WHERE ce.id = $3) centre
        WHERE ${aroundSql(isAdmin)} AND m.type IS NOT DISTINCT FROM $5::text AND m.id <> $6
        ORDER BY f.score DESC NULLS LAST, e.name, m.id
        LIMIT ${AROUND_MAX}`, aroundParams),

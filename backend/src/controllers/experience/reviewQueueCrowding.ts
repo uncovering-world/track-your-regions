@@ -82,7 +82,7 @@ export async function crowdingOf(
           FROM ${MEMBERSHIPS} m
           JOIN experiences e ON e.id = m.experience_id
           LEFT JOIN ${FAME} f ON f.membership_id = m.id
-         WHERE ${aroundSql(caller.isAdmin, { kind: 'c.kind_id', point: 'ce.location', radiusKm: 'k.crowding_radius_km' })}
+         WHERE ${aroundSql(caller.isAdmin, { kind: 'c.kind_id', point: 'ce.pin', radiusKm: 'k.crowding_radius_km' })}
            AND m.type IS NOT DISTINCT FROM c.type) around
      WHERE c.id = ANY($2::int[])
        AND NOT COALESCE(c.type = ANY(k.crowding_exempt_types), FALSE)

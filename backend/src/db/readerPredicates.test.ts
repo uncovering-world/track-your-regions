@@ -202,13 +202,14 @@ describe('partOfferedSql', () => {
 describe('readerPositionSql', () => {
   // ADR-0028 decision 2. The rule is one line of SQL and five ways to get it
   // wrong, and each of them shows a reader a place that is not there.
-  it('positions an object at the place nearest its own published coordinate', () => {
+  it('positions an object at the place nearest its pin', () => {
     const sql = readerPositionSql('e');
-    // Nearest, by the object's own coordinate — not the first place, not a
+    // Nearest, by the object's pin (its coordinate, else a point on its own
+    // outline or line, ADR-0218) — not the first place, not a
     // centroid, and not a rule with a tolerance in it: a tolerance made the
     // answer discontinuous, moving Mountain Railways of India 2068 km because
     // UNESCO's point misses the Nilgiri line by 454 m.
-    expect(sql).toContain('ORDER BY el.location::geography <-> e.location::geography');
+    expect(sql).toContain('ORDER BY el.location::geography <-> e.pin::geography');
     expect(sql).toContain('LIMIT 1');
   });
 
@@ -234,7 +235,7 @@ describe('readerPositionSql', () => {
     // at 657.137 m among them; in all seven the tied places share a coordinate, so
     // the key is what keeps a source that ties two *different* points from
     // answering with neither, and what keeps a position still between two reads.
-    expect(readerPositionSql('e')).toContain('<-> e.location::geography, el.id');
+    expect(readerPositionSql('e')).toContain('<-> e.pin::geography, el.id');
   });
 
   it('considers only the places the same reader may see', () => {
@@ -263,19 +264,19 @@ describe('readerPositionSql', () => {
     expect(readerPositionSql('e')).not.toContain('::boolean');
   });
 
-  it('leaves an object with no visible place where its source put it', () => {
-    // The fallback is the object's own coordinate rather than null: losing a
+  it('leaves an object with no visible place at its pin', () => {
+    // The fallback is the object's pin rather than null: losing a
     // position outright would drop the row off the map, which is a heavier
     // answer than "where the source said" for a question nobody can answer
     // better. Argument order is the assertion — reversed, `COALESCE` would
     // always answer with the anchor and turn the rule off silently.
-    expect(readerPositionSql('e')).toMatch(/COALESCE\(\(SELECT[\s\S]*?LIMIT 1\), e\.location\)/);
+    expect(readerPositionSql('e')).toMatch(/COALESCE\(\(SELECT[\s\S]*?LIMIT 1\), e\.pin\)/);
   });
 
   it('takes the alias it is given, so a query with another name for the table is not silently wrong', () => {
     expect(readerPositionSql('x')).toContain('WHERE el_own.experience_id = x.id');
     expect(readerPositionSql('x')).toContain('WHERE el_wl.whole_id = x.id');
-    expect(readerPositionSql('x')).toContain('ORDER BY el.location::geography <-> x.location::geography');
+    expect(readerPositionSql('x')).toContain('ORDER BY el.location::geography <-> x.pin::geography');
     expect(readerPositionSql('x')).toContain(`CASE WHEN ${hasPinSql('x')} THEN ST_X(`);
     expect(readerPositionSql('x')).toContain(`CASE WHEN ${shownByPartsSql('x')} THEN`);
   });
@@ -285,14 +286,14 @@ describe('readerPositionSql', () => {
     // other two: a record shown by its parts has no pin (ADR-0218), both axes
     // are null on it, and only it has a frame.
     const sql = readerPositionSql('e');
-    expect(sql).toMatch(/CASE WHEN e\.location IS NOT NULL THEN ST_X\([\s\S]*?END as longitude/);
-    expect(sql).toMatch(/CASE WHEN e\.location IS NOT NULL THEN ST_Y\([\s\S]*?END as latitude/);
+    expect(sql).toMatch(/CASE WHEN e\.pin IS NOT NULL THEN ST_X\([\s\S]*?END as longitude/);
+    expect(sql).toMatch(/CASE WHEN e\.pin IS NOT NULL THEN ST_Y\([\s\S]*?END as latitude/);
     expect(sql).toMatch(/CASE WHEN e\.shape = 'none' THEN \(SELECT json_build_object[\s\S]*?END as focus$/);
   });
 
   it('asks the shape and the pin of the alias it is given (ADR-0218)', () => {
     expect(shownByPartsSql('x')).toBe("x.shape = 'none'");
-    expect(hasPinSql('x')).toBe('x.location IS NOT NULL');
+    expect(hasPinSql('x')).toBe('x.pin IS NOT NULL');
   });
 
   it("frames a whole by the rule a region is framed by, over the places this caller is shown", () => {

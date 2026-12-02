@@ -102,7 +102,7 @@ function partPlaceSql(alias: string): string {
                    WHERE own.experience_id = ${alias}.id ORDER BY kd.display_priority, kd.id LIMIT 1),
     'waiting', ${placeHoldsKindSql(`${alias}.id`)} AND NOT ${placeOfferedSql(alias)},
     'image_url', ${alias}.image_url, 'image_credit', ${alias}.metadata->'imageCredit',
-    'longitude', ST_X(${alias}.location), 'latitude', ST_Y(${alias}.location))`;
+    'longitude', ST_X(${alias}.pin), 'latitude', ST_Y(${alias}.pin))`;
 }
 
 interface PartPlaceRow {
@@ -263,12 +263,12 @@ export async function findPartCandidates(
        -- would place it. A dispersed whole holds no point (ADR-0210): looking
        -- for a whole of its own, it is measured from its parts too, as the
        -- place itself, which no row names.
-       SELECT a.location, CASE WHEN $2::boolean THEN a.name END AS name
+       SELECT a.pin AS location, CASE WHEN $2::boolean THEN a.name END AS name
          FROM experience_parts prt JOIN experiences a ON a.id = prt.part_id
         WHERE prt.whole_id = $1 AND ${hasPinSql('a')} AND ${shownToCallerSql('a', asked)}
           AND ($2::boolean OR EXISTS (SELECT 1 FROM experiences self WHERE self.id = $1 AND NOT ${hasPinSql('self')}))
        UNION ALL
-       SELECT self.location, NULL FROM experiences self
+       SELECT self.pin, NULL FROM experiences self
         WHERE self.id = $1 AND ${hasPinSql('self')}
           -- A part with no point (a dispersed whole) measures nothing, so a
           -- whole whose shown parts are all such stands at its own point.
@@ -294,11 +294,11 @@ export async function findPartCandidates(
          -- with no distance where nothing gives one: a dispersed whole none of
          -- whose parts the caller may see stands at no point.
          LEFT JOIN LATERAL (
-           SELECT ST_Distance(at.location::geography, a.location::geography) AS distance_m, a.name
+           SELECT ST_Distance(at.pin::geography, a.location::geography) AS distance_m, a.name
              FROM anchors a
-             CROSS JOIN (SELECT c.location WHERE ${hasPinSql('c')}
+             CROSS JOIN (SELECT c.pin WHERE ${hasPinSql('c')}
                          UNION ALL
-                         SELECT cp_part.location FROM experience_parts cp JOIN experiences cp_part ON cp_part.id = cp.part_id
+                         SELECT cp_part.pin FROM experience_parts cp JOIN experiences cp_part ON cp_part.id = cp.part_id
                           WHERE NOT ${hasPinSql('c')} AND cp.whole_id = c.id AND ${hasPinSql('cp_part')}
                             AND ${shownToCallerSql('cp_part', asked)}) at
             ORDER BY 1 LIMIT 1) near ON true
@@ -310,16 +310,16 @@ export async function findPartCandidates(
                         -- Driven from the anchors through the location index: a whole of 420
                         -- parts would otherwise test every place against every part.
                         AND c.id IN (SELECT near_c.id FROM anchors a JOIN experiences near_c
-                                       ON ${nearBoxSql('near_c.location', 'a.location', '$5')}
-                                      AND ST_DWithin(near_c.location::geography, a.location::geography, $5)
+                                       ON ${nearBoxSql('near_c.pin', 'a.location', '$5')}
+                                      AND ST_DWithin(near_c.pin::geography, a.location::geography, $5)
                                      UNION
                                      -- A dispersed whole near by its parts, in either search (a serial
                                      -- site nests under another whole, #2126): by the parts its distance
                                      -- is measured from, the ones the caller may be shown. A container
                                      -- is measured from its own point.
                                      SELECT near_w.whole_id FROM anchors a JOIN experiences near_p
-                                       ON ${nearBoxSql('near_p.location', 'a.location', '$5')}
-                                      AND ST_DWithin(near_p.location::geography, a.location::geography, $5)
+                                       ON ${nearBoxSql('near_p.pin', 'a.location', '$5')}
+                                      AND ST_DWithin(near_p.pin::geography, a.location::geography, $5)
                                      JOIN experience_parts near_w ON near_w.part_id = near_p.id
                                      JOIN experiences near_whole ON near_whole.id = near_w.whole_id AND NOT ${hasPinSql('near_whole')}
                                      WHERE ${shownToCallerSql('near_p', asked)})

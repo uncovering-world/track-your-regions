@@ -66,10 +66,17 @@ function drawsTheStructureSql(o: string): string {
  * Every place's line as the layer in place draws it, keyed by place: the
  * statement the writer runs, kept apart so a measurement can run it against
  * another table of objects. `$1` is the source, `$2` the reach in metres.
+ * The reach is measured from the place's coordinate, or, where its own line
+ * took the coordinate away (the Øresund Bridge, ADR-0218 decision 5), from
+ * the point it would take back (`place_reference_point()`,
+ * `db/init/08-ground.sql`). Its pin, which stands on the line being tested,
+ * is the reach only for a place that has neither, so a run never takes away
+ * the line of a place it reports no point for.
  */
 export const LINES_SQL = `
   WITH lined AS MATERIALIZED (
-    SELECT m.experience_id AS id, m.external_id AS item, e.location
+    SELECT m.experience_id AS id, m.external_id AS item,
+           COALESCE(e.location, place_reference_point(e.id, e.claimed_location), e.pin) AS location
       FROM ${MEMBERSHIPS} m JOIN experiences e ON e.id = m.experience_id
      WHERE ${linedRecordsSql('m')} AND ${hasPinSql('e')} AND e.merged_into_id IS NULL),
   drawn AS (

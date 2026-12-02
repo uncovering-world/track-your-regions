@@ -335,7 +335,7 @@ describe('an archaeology site that is already a World Heritage row', () => {
   it('pairs a kind-5 site against a source-1 row, by distance on the ground', () => {
     // A site by its Archaeology membership's type (ADR-0084).
     expect(sql).toContain("m.type = 'site'");
-    expect(sql).toContain('ST_DWithin(e.location::geography, wp.location::geography, 100)');
+    expect(sql).toContain('ST_DWithin(e.pin::geography, wp.location::geography, 100)');
     expect(sql).toContain('w.source_id = 1');
   });
 
@@ -348,15 +348,15 @@ describe('an archaeology site that is already a World Heritage row', () => {
   });
 
   it('prefilters on the geometry, which is the only test the index can serve', () => {
-    // A `::geography` cast hides the column from `idx_experiences_location`,
+    // A `::geography` cast hides the column from `idx_experiences_pin`,
     // and this check reads every World Heritage row for every site without a
     // test in degrees in front of it: measured on dev, 861 ms against 40 ms for
     // the same three rows. The prefilter is wider than 100 m everywhere the
     // catalogue has a row (0.01° is about 1.1 km of latitude, and the
     // northernmost row sits at 71.2°), so the exact test still decides.
-    expect(sql).toContain('ST_DWithin(e.location, wp.location, 0.01)');
-    expect(sql.indexOf('ST_DWithin(e.location, wp.location, 0.01)'))
-      .toBeLessThan(sql.indexOf('ST_DWithin(e.location::geography'));
+    expect(sql).toContain('ST_DWithin(e.pin, wp.location, 0.01)');
+    expect(sql.indexOf('ST_DWithin(e.pin, wp.location, 0.01)'))
+      .toBeLessThan(sql.indexOf('ST_DWithin(e.pin::geography'));
   });
 
   it('asks the membership for the kind, never the row for its source', () => {
