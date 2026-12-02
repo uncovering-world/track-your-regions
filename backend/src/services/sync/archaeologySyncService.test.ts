@@ -36,7 +36,13 @@ vi.mock('./wikidataCache.js', () => ({
 vi.mock('./pictureRepair.js', () => ({ writeFoundPicture: vi.fn() }));
 vi.mock('./archaeology/pipeline.js', () => ({ collectArchaeology: vi.fn() }));
 // The sites come from the pass's gather, which the mocked pipeline never asks.
-vi.mock('./places/gather.js', () => ({ shareOf: vi.fn() }));
+vi.mock('./places/gather.js', () => ({ shareOf: vi.fn(() => ({ facts: new Map() })) }));
+// What a museum holds is its own module's (`places/heldInMuseum.test.ts`, #2721); here no museum holds anything.
+vi.mock('./places/heldInMuseum.js', () => ({
+  readAdmittedMuseums: vi.fn(async () => new Map([['Q157298', 'Pergamon Museum']])),
+  refuseHeldInMuseums: vi.fn(async () => 0),
+  statementsThrough: vi.fn(),
+}));
 vi.mock('./museum/pipeline.js', () => ({ collectTier1Museums: vi.fn() }));
 vi.mock('./museum/queries.js', () => ({ fetchEntityDetails: vi.fn(), isQid: vi.fn(), POOL_MIN_SITELINKS: 10 }));
 vi.mock('./pinQuestion.js', async (importOriginal) => ({
@@ -309,6 +315,15 @@ beforeEach(() => {
 });
 
 describe('what the archaeology run fetches', () => {
+  it('asks of its sites alone whether a museum holds them, this run\'s museums among the holders (#2721)', async () => {
+    await afterFetch([museum(), site()]);
+    const { refuseHeldInMuseums } = await import('./places/heldInMuseum.js');
+    const [items, , , museums, of] = vi.mocked(refuseHeldInMuseums).mock.calls.at(-1)!;
+    expect([...(museums as Map<string, string>)]).toEqual([['Q157298', 'Pergamon Museum'], [BRITISH_MUSEUM, 'British Museum']]);
+    const judged = (items as CollectedArchaeologyItem[]).filter((item) => of.judged?.(item as never) ?? true);
+    expect(judged.map((item) => item.type)).toEqual(['site']);
+  });
+
   it('reads Wikidata from the local subset when the source is switched to it, with no pause (#1462)', async () => {
     mockedQuery.mockImplementation(async (sql: string) => ({
       rows: sql.includes('wikidata_reader') ? [{ wikidata_reader: 'subset' }] : [],

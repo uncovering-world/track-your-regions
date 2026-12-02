@@ -59,6 +59,7 @@ import { sharedWorksOf } from './places/sharedWorks.js';
 import { WORSHIP_KIND } from './worship/places.js';
 import { mergeSurroundings, surroundingsArrivals, type SurroundingsKind } from './places/surroundingsTier.js';
 import { buildingEnd, refuseNeverBuilt } from './places/gone.js';
+import { readAdmittedMuseums, refuseHeldInMuseums, statementsThrough } from './places/heldInMuseum.js';
 import { attachMakers } from './places/makers.js';
 import { worldHistory } from './places/worldMemory.js';
 import { typeOf, worshipVerdict } from './worship/worshipTest.js';
@@ -276,6 +277,11 @@ async function fetchWorshipItems(
   // A place Wikidata says was never built is refused whichever door or tier admitted it (#2259);
   // one that stood and went is not: its periods say it ended (#2649).
   await refuseNeverBuilt(items, filtered, sparql, { id: (place) => place.qid, name: (place) => place.label, type: (place) => place.type }, LOG_PREFIX);
+  // A temple a museum holds is the museum's work, handed over to it (#2721): the Temple of Dendur.
+  // What the gather read of a place is read from there, and only the rest is asked.
+  const heldStatements = statementsThrough(sparql, shareOf(gathered, WORSHIP_KIND).facts, readsSubset(sparql) ? undefined : () => delay(SPARQL_DELAY_MS));
+  await refuseHeldInMuseums(items, filtered, heldStatements, await readAdmittedMuseums(),
+    { id: (place) => place.qid, name: (place) => place.label, type: (place) => place.type }, LOG_PREFIX);
 
   // Whether the run saw enough of what the catalogue holds to be believed about
   // what left it (ADR-0044) — measured here, before a single place is written,
