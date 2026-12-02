@@ -12,7 +12,8 @@
  */
 
 import { Box, Link, Stack, Tooltip, Typography } from '@mui/material';
-import { wikidataItemUrl, wikipediaArticleUrl } from '../../utils/wikidataLinks';
+import { safeHref } from '../../utils/safeHref';
+import { wikidataItemUrl, wikipediaWords } from '../../utils/wikidataLinks';
 import { DenseThumbnail } from '../shared/DenseThumbnail';
 import { creatorsBrief } from '../../utils/creatorList';
 import { madeWords } from '../shared/periodWords';
@@ -53,13 +54,11 @@ export function WorkCard({ work }: { work: CountedWork }) {
   // thumbnail and stopped, which answers "what does it look like" and not "what is
   // it" — and the second is the question a name like *Venus of Dolní Věstonice*
   // raises. Every treasure carries the id it was imported under, a Wikidata item, so
-  // the page it came from is one link away — and the article is a second one, resolved
-  // by Wikidata at the click rather than stored: the works writer never asks for an
-  // article, and 50 of 50 sampled works had an English one (#806). On the rare miss the
-  // link lands on Wikidata's own "no page found for that combination" form, not a 404,
-  // with the item itself linked from the name beside it.
-  const link = wikidataItemUrl(work.externalId);
-  const article = wikipediaArticleUrl(work.externalId);
+  // the page it came from is one link away — and the article is a second one: the one
+  // its works run stored, in its own language, and none where it has none (#2717).
+  const link = safeHref(wikidataItemUrl(work.externalId));
+  const article = safeHref(work.wikipediaUrl);
+  const articleWords = wikipediaWords(null, article);
   return (
     <Stack direction="row" spacing={1} alignItems="center">
       {/* The picture at thumbnail size, its credit the badge on it (ADR-0182). Not
@@ -100,9 +99,9 @@ export function WorkCard({ work }: { work: CountedWork }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 color="inherit"
-                aria-label={`Wikipedia article for ${work.name}`}
+                aria-label={`${articleWords} article for ${work.name}`}
               >
-                Wikipedia
+                {articleWords}
               </Link>
             )}
           </Typography>

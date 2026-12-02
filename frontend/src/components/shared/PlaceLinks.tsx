@@ -22,7 +22,8 @@ import WebsiteIcon from '@mui/icons-material/Language';
 import HeritagePageIcon from '@mui/icons-material/AccountBalance';
 import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
 import { safeHref } from '../../utils/safeHref';
-import { useReaderEdition, wikipediaWords } from './WikipediaArticleLink';
+import { useReaderEdition } from './WikipediaArticleLink';
+import { wikipediaWords } from '../../utils/wikidataLinks';
 
 function storedHref(metadata: Record<string, unknown> | null | undefined, key: string): string | null {
   const value = metadata?.[key];

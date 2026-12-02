@@ -3754,6 +3754,12 @@ export interface LinkedPlace {
 }
 
 /**
+ * The Wikipedia article a work links, as the last works run chose it (#1608, #2717): English where it has one, else in another edition, which its host names. Null where it has none or no run has read it.
+ * @nullable
+ */
+export type WorkArticle = string | null;
+
+/**
  * Where the object was dug up, for the kind whose works are finds (ADR-0058).
  */
 export type ExperienceTreasureFoundAt = {
@@ -3809,13 +3815,7 @@ export interface ExperienceTreasure {
      * @items.maximum 9007199254740991
      */
   kind_ids: number[];
-  /**
-     * The work's English Wikipedia article, as the last works run read it (#1608).
-     * @nullable
-     */
-  wikipedia_url: string | null;
-  /** Whether a works run has read the article: false for a work no run has asked about, whose card keeps the redirect link. */
-  wikipedia_read: boolean;
+  wikipedia_url: WorkArticle | null;
 }
 
 /**
@@ -3928,13 +3928,7 @@ export interface NoLongerWork {
      * @items.maximum 9007199254740991
      */
   kind_ids: number[];
-  /**
-     * The work's English Wikipedia article, as the last works run read it (#1608).
-     * @nullable
-     */
-  wikipedia_url: string | null;
-  /** Whether a works run has read the article: false for a work no run has asked about, whose card keeps the redirect link. */
-  wikipedia_read: boolean;
+  wikipedia_url: WorkArticle | null;
   left: WorkLeft;
 }
 
@@ -5188,16 +5182,7 @@ export interface HeldPart {
   imageCredit?: ImageCredit | null;
   /** @nullable */
   treasureType?: string | null;
-  /**
-     * The work's stored Wikipedia article (#1777); null on a place.
-     * @nullable
-     */
-  wikipediaUrl?: string | null;
-  /**
-     * Whether a works run has read the article: a null article read means no English one, unread means not looked up yet.
-     * @nullable
-     */
-  wikipediaRead?: boolean | null;
+  wikipediaUrl?: WorkArticle | null;
 }
 
 /**
@@ -5215,6 +5200,7 @@ export interface CountedWork {
   made: MadeDate | null;
   /** The source's own id for the work: a Wikidata QID for everything stored today. */
   externalId: string;
+  wikipediaUrl?: WorkArticle | null;
 }
 
 /**
@@ -5301,6 +5287,7 @@ export interface PendingWork {
   placedBy?: 'wikipedia' | null;
   /** How many Wikipedia language editions write about the work (ADR-0082). */
   sitelinks?: number | null;
+  wikipediaUrl?: WorkArticle | null;
 }
 
 /**
@@ -5432,6 +5419,7 @@ export interface RefusedWork {
   artistsCurated: boolean;
   made: MadeDate | null;
   externalId?: string;
+  wikipediaUrl?: WorkArticle | null;
   curatedFields?: string[] | null;
   refusedAt: string | null;
   /** @nullable */
@@ -11398,7 +11386,7 @@ export type GetExperiencesWikipediaEditionsParams = {
    * @minItems 1
    * @maxItems 100
    * @items.maxLength 1000
-   * @items.pattern ^https:\/\/en\.wikipedia\.org\/wiki\/[A-Za-z0-9_.~-]{1,90}$
+   * @items.pattern ^https:\/\/[a-z]{2,3}\.wikipedia\.org\/wiki\/[A-Za-z0-9_.~-]{1,90}$
    */
   articles: string[];
   /**

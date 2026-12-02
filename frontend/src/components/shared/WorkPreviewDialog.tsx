@@ -10,8 +10,8 @@
  *
  * The header carries what identifies the work rather than what is being edited:
  * the museum it is being corrected from, what kind of thing it is, and the two
- * doors to the source — its Wikidata item and the article resolved from it,
- * which is where a curator goes to settle whether Nicolas Cordier carved the
+ * doors to the source — its Wikidata item and the article its run stored, in
+ * its own language (#2717), which is where a curator goes to settle whether Nicolas Cordier carved the
  * *Borghese Gladiator* or only repaired it (#806). Both open in a new tab: losing
  * the queue to read about one sculpture costs the curator their place in it.
  *
@@ -24,7 +24,8 @@
 import { Dialog, DialogContent, DialogTitle, IconButton, Link, Typography } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { WorkCorrection, type WorkToCorrect } from './WorkCorrection';
-import { wikidataItemUrl, wikipediaArticleUrl } from '../../utils/wikidataLinks';
+import { safeHref } from '../../utils/safeHref';
+import { wikidataItemUrl, wikipediaWords } from '../../utils/wikidataLinks';
 
 export function WorkPreviewDialog({ work, onClose, onDone }: {
   /** The work to correct, or null for nothing open. */
@@ -33,8 +34,9 @@ export function WorkPreviewDialog({ work, onClose, onDone }: {
   /** Where the outcome line goes: the caller's own reporting. */
   onDone: (message: string) => void;
 }) {
-  const item = work?.externalId ? wikidataItemUrl(work.externalId) : null;
-  const article = work?.externalId ? wikipediaArticleUrl(work.externalId) : null;
+  const item = safeHref(wikidataItemUrl(work?.externalId));
+  const article = safeHref(work?.wikipediaUrl);
+  const articleWords = wikipediaWords(null, article);
   return (
     <Dialog open={work !== null} onClose={onClose} maxWidth="sm" fullWidth>
       {work && (
@@ -61,9 +63,9 @@ export function WorkPreviewDialog({ work, onClose, onDone }: {
                     target="_blank"
                     rel="noopener noreferrer"
                     color="inherit"
-                    aria-label={`Wikipedia article for ${work.name}`}
+                    aria-label={`${articleWords} article for ${work.name}`}
                   >
-                    Wikipedia
+                    {articleWords}
                   </Link>
                 </>
               )}

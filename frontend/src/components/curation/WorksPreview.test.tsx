@@ -200,11 +200,9 @@ describe('WorksPreview', () => {
     warned.mockRestore();
   });
 
-  it('opens each work at its item and at its article, in a new tab', async () => {
-    // The works writer never stores an article, and 50 of 50 sampled works have an
-    // English one — so the article is resolved by Wikidata at the click (#806).
+  it('opens each work at its item and at the article its run stored, in a new tab', async () => {
     await open(
-      <WorksPreview works={[{ name: 'Doryphoros', type: 'statue', artists: ['Polykleitos'], artistsCurated: false, imageUrl: null, made: { year: -450, month: null, day: null, span: null, circa: false }, externalId: 'Q910' }]}>
+      <WorksPreview works={[{ name: 'Doryphoros', type: 'statue', artists: ['Polykleitos'], artistsCurated: false, imageUrl: null, made: { year: -450, month: null, day: null, span: null, circa: false }, externalId: 'Q910', wikipediaUrl: 'https://en.wikipedia.org/wiki/Doryphoros' }]}>
         {phrase}
       </WorksPreview>,
     );
@@ -215,7 +213,7 @@ describe('WorksPreview', () => {
     // link list of twelve bare "Wikipedia"s would say nothing about which opens what.
     const article = screen.getByRole('link', { name: 'Wikipedia article for Doryphoros' });
     expect(article).toHaveTextContent('Wikipedia');
-    expect(article).toHaveAttribute('href', 'https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/Q910');
+    expect(article).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Doryphoros');
     for (const link of [item, article]) {
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveAttribute('rel', 'noopener noreferrer');
@@ -233,5 +231,17 @@ describe('WorksPreview', () => {
 
     expect(screen.getByText('Untitled')).toBeInTheDocument();
     expect(screen.queryByRole('link')).toBeNull();
+  });
+
+  it('opens a work with no article at its item alone, never at a redirect that lands nowhere (#2717)', async () => {
+    // The Gemäldegalerie's Portrait of a Lady (Q18684555) is written about in no Wikipedia.
+    await open(
+      <WorksPreview works={[{ name: 'Portrait of a Lady', type: 'painting', artists: [], artistsCurated: false, imageUrl: null, made: null, externalId: 'Q18684555', wikipediaUrl: null }]}>
+        {phrase}
+      </WorksPreview>,
+    );
+
+    expect(screen.getByRole('link', { name: 'Portrait of a Lady' })).toHaveAttribute('href', 'https://www.wikidata.org/wiki/Q18684555');
+    expect(screen.queryByRole('link', { name: /Wikipedia/ })).toBeNull();
   });
 });

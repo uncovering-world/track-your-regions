@@ -12,13 +12,13 @@ import { FindOriginLine } from '../shared/FindOriginLine';
 import { creatorsBrief } from '../../utils/creatorList';
 import { madeWords } from '../shared/periodWords';
 import { safeHref } from '../../utils/safeHref';
-import { wikipediaArticleUrl } from '../../utils/wikidataLinks';
 import { claimLabel } from '../../utils/workClaims';
 import type { WorkKind } from '../../utils/worksByKind';
 import { useWorkKinds } from '../../hooks/useWorkKinds';
 import { WorkKindChips, WorkKindDots } from '../shared/WorkKindChips';
 import { ARTWORKS_INITIAL_LIMIT } from './utils';
-import { useReaderEdition, wikipediaWords } from '../shared/WikipediaArticleLink';
+import { useReaderEdition } from '../shared/WikipediaArticleLink';
+import { wikipediaWords } from '../../utils/wikidataLinks';
 
 /**
  * One work in the list: its picture, whether this reader has seen it, and whose photograph it is.
@@ -49,15 +49,14 @@ function ArtworkRow({ content, placeKinds, isViewed, isAuthenticated, onToggleVi
   // `WorksPreview` state; it guards the next source rather than this one, since
   // every treasure image stored today is a Commons `Special:FilePath` URL.
   const url = content.image_url ? toThumbnailUrl(content.image_url) : '';
-  // The English article a works run read (#1608), none where it read that the
-  // work has none, and Wikidata's own redirect, resolved at the click, for a
-  // work no run has asked about yet (`wikipediaArticleUrl`; none for a
-  // curator-created work, whose id is no Wikidata item).
-  const stored = content.wikipedia_read ? content.wikipedia_url : null;
+  // The article a works run chose (#1608, #2717): English where the work has
+  // one, else in its museum's language or the one read most; none where it has
+  // none, or no run has read it yet, and then no link: never a guess.
+  const stored = content.wikipedia_url;
   // The same article in the reader's first language ahead of English, where its item has one (#2209).
   const edition = useReaderEdition(stored);
-  const english = content.wikipedia_read ? content.wikipedia_url : wikipediaArticleUrl(content.external_id);
-  const article = safeHref(edition?.url ?? english);
+  const article = safeHref(edition?.url ?? stored);
+  const words = wikipediaWords(edition, stored);
 
   return (
     <Box
@@ -134,9 +133,9 @@ function ArtworkRow({ content, placeKinds, isViewed, isAuthenticated, onToggleVi
             // Named for the work, keeping the word on screen (WCAG 2.5.3): a museum's
             // card lists dozens, and a links list of "Wikipedia" alone names none.
             <Link href={article} target="_blank" rel="noopener noreferrer" variant="caption"
-              aria-label={`${content.name} on Wikipedia`}
+              aria-label={`${content.name} on ${words}`}
               onClick={(event) => event.stopPropagation()} sx={{ flexShrink: 0 }}>
-              {wikipediaWords(edition)}
+              {words}
             </Link>
           )}
         </Box>

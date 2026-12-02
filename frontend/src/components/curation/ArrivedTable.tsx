@@ -39,7 +39,8 @@ import { claimLabel } from '../../utils/placeClaims';
 import { claimLabel as workClaimLabel } from '../../utils/workClaims';
 import { creatorsBrief } from '../../utils/creatorList';
 import { madeWords } from '../shared/periodWords';
-import { wikipediaArticleUrl } from '../../utils/wikidataLinks';
+import { wikipediaWords } from '../../utils/wikidataLinks';
+import { safeHref } from '../../utils/safeHref';
 import { DenseThumbnail } from '../shared/DenseThumbnail';
 import { PictureClassMark } from './PictureClassMark';
 import { PointPreviewDialog } from '../shared/PointPreviewDialog';
@@ -214,7 +215,9 @@ export function ArrivedTable({ group, item, contents, works, points, busy, onPub
           <TableBody>
             {workRows.map(work => {
               const elsewhere = shownElsewhere(work, group.id);
-              const article = wikipediaArticleUrl(work.externalId);
+              // The article the run chose, in its own language; none where it has none (#2717).
+              const article = safeHref(work.wikipediaUrl);
+              const articleWords = wikipediaWords(null, article);
               const name = work.name ?? 'Untitled';
               return (
                 <TableRow key={`w${work.id}`} sx={{ verticalAlign: 'top' }}>
@@ -240,6 +243,7 @@ export function ArrivedTable({ group, item, contents, works, points, busy, onPub
                             artists: work.artists, artistsCurated: work.artistsCurated, made: work.made,
                             imageUrl: work.imageUrl, imageCredit: work.imageCredit, venueCount: work.venueCount,
                             venues: work.venues, treasureType: work.treasureType, externalId: work.externalId,
+                            wikipediaUrl: work.wikipediaUrl,
                           })}>
                           {name}
                         </Link>
@@ -256,8 +260,8 @@ export function ArrivedTable({ group, item, contents, works, points, busy, onPub
                         <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap sx={{ mt: 0.25 }}>
                           {article && (
                             <Link href={article} target="_blank" rel="noopener noreferrer" variant="caption"
-                              aria-label={`Wikipedia article for ${name}`}>
-                              Wikipedia
+                              aria-label={`${articleWords} article for ${name}`}>
+                              {articleWords}
                             </Link>
                           )}
                           {work.externalId && <SourceId id={work.externalId} kind="work" />}
