@@ -114,6 +114,7 @@ function worldOf(row: FiguresRow, place: AdmissionFigures['place']): AdmissionFi
       guide: place.guide, guides: row.guides_read ? row.guide_editions : null, atlas, atlasUrl: atlas ? page : null,
       heritage: place.heritage, readersLine: bars.guidedReaders, passed: marked && reaches(place.readers, bars.guidedReaders),
     },
+    year: bars.year,
   };
 }
 

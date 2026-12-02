@@ -186,6 +186,7 @@ describe('the figures a kind\'s rule weighed a membership by', () => {
     expect(figures?.bars).toEqual({ editions: 34, readers: 147_700, guidedReaders: 24_927, year: '2025-11 to 2026-10' });
     // Kept before runs said whether they asked Atlas Obscura: its "no" is no answer.
     expect(figures?.world?.named.atlas).toBeNull();
+    expect(figures?.world?.year).toBe('2025-11 to 2026-10');
     // No surroundings reading was kept on it: the card says so rather than show nothing.
     expect(figures?.nearby).toMatchObject({ read: 'unread', tests: [] });
   });

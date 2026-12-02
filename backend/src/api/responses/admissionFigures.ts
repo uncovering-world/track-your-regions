@@ -110,6 +110,7 @@ export const AdmissionFigures = z.strictObject({
   world: z.strictObject({
     tests: z.array(WorldTest).describe('Wikipedia editions and readers a year, each against its bar.'),
     named: NamedTest,
+    year: z.string().nullable().describe('The readership year the readers were counted on: "2025-11 to 2026-10".'),
   }).nullable().describe("The world tier's tests against the bars of the run that judged it (#2179); null where that run read no pool."),
   nearby: Nearby,
   languages: z.array(Language).describe(
