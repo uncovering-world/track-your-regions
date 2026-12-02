@@ -195,6 +195,18 @@ export function hasPinSql(e = 'e'): string {
 }
 
 /**
+ * What the pin of the record `e` stands on when it holds no coordinate: 'outline'
+ * or 'line', as `ground_drawn()` (`db/init/08-ground.sql`) picks by the shape,
+ * so the Forth Bridge, a line that also holds its World Heritage outline, is
+ * pinned on its deck and says so; NULL where the pin is its coordinate or it has
+ * none (ADR-0218 decisions 5 and 6). Such a point is no source's coordinate, so
+ * a surface that shows it credits OpenStreetMap's contributors (ADR-0235).
+ */
+export function pinGroundSql(e = 'e'): string {
+  return `CASE WHEN ${e}.location IS NULL THEN CASE ${e}.shape WHEN 'area' THEN 'outline' WHEN 'line' THEN 'line' END END`;
+}
+
+/**
  * A point the place `e` stands at, as a geometry expression: its pin. A
  * record shown by its parts has none (ADR-0218), and stands at the point it
  * would take back were it to hold a coordinate again (`place_reference_point()`,

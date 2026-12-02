@@ -4796,6 +4796,17 @@ export const ReviewQueueItemKind = {
 } as const;
 
 /**
+ * Where `latitude` and `longitude` come from when the place holds no coordinate of its own: the pin of its outline or its line, OpenStreetMap's (ADR-0235); null where they are its coordinate.
+ */
+export type ReviewQueueItemPinFrom = typeof ReviewQueueItemPinFrom[keyof typeof ReviewQueueItemPinFrom] | null;
+
+
+export const ReviewQueueItemPinFrom = {
+  outline: 'outline',
+  line: 'line',
+} as const;
+
+/**
  * The serial World Heritage site a place is a component of (#2158), the whole the near-places card names too (#1250).
  */
 export interface PartOf {
@@ -6251,6 +6262,8 @@ export interface ReviewQueueItem {
   latitude?: number | null;
   /** @nullable */
   longitude?: number | null;
+  /** Where `latitude` and `longitude` come from when the place holds no coordinate of its own: the pin of its outline or its line, OpenStreetMap's (ADR-0235); null where they are its coordinate. */
+  pin_from?: ReviewQueueItemPinFrom;
   /** @nullable */
   website_url?: string | null;
   /**
