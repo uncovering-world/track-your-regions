@@ -73,11 +73,13 @@ export const POOL_LIMIT = 3000;
 /**
  * The classes a museum can be, which is what the venue test tests against: the whole `P279*`
  * tree under each of `MUSEUM_CLASS_ROOTS`, `museum` and the house museum classes Wikidata's own
- * tree does not reach.
+ * tree does not reach. `step`, where given, runs before each root's question: a run's pacing and
+ * its cancel (`QueryRunner.step`).
  */
-export async function fetchMuseumClasses(sparql: SparqlFn): Promise<Set<string>> {
+export async function fetchMuseumClasses(sparql: SparqlFn, step?: () => Promise<void>): Promise<Set<string>> {
   const classes = new Set<string>();
   for (const root of MUSEUM_CLASS_ROOTS) {
+    await step?.();
     for (const cls of await fetchClassTree(sparql, root, 'museum classes')) classes.add(cls);
   }
   return classes;

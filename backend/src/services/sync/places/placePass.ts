@@ -34,7 +34,8 @@ import { PUBLIC_ART_KIND } from '../publicArt/pipeline.js';
 import { WORSHIP_KIND } from '../worship/places.js';
 import { delay, SPARQL_DELAY_MS } from '../wikidataUtils.js';
 import { readsSubset } from '../subset/reader.js';
-import { fetchClassTree, MUSEUM_ROOT, type QueryRunner, type SparqlFn } from '../wikidataQueries.js';
+import type { QueryRunner, SparqlFn } from '../wikidataQueries.js';
+import { fetchMuseumClasses } from '../museum/queries.js';
 import { walkTrees, type GatheredPlaces, type GatherRequest, type PlaceGather, type PlaceKind } from './gather.js';
 import type { GatheredWorks } from '../museum/worksGather.js';
 import { gatherPassWorks, readMuseumClasses } from './passWorks.js';
@@ -141,16 +142,23 @@ export function gatheredPlaceKinds(): { kindIds: readonly number[]; kind: PlaceK
 
 /**
  * The pass's surroundings pool: every place kind's classes, what a kind
- * measures beside them (`SurroundingsReader.named`), and the museum tree
+ * measures beside them (`SurroundingsReader.named`), and the museum classes
  * beside them. Museums are no kind of the pass, but ADR-0171's measurement
  * counted them among a place's neighbours, and they set the references: the
  * Tretyakov Gallery, used by seven Wikivoyage editions, lifts Moscow's guide
  * median from 4 to 4.5, and a church with one listing then stays under a
- * quarter of it rather than exactly on it.
+ * quarter of it rather than exactly on it. The museum classes are the ones
+ * the works kinds' venue rule reads (`fetchMuseumClasses`), so a historic
+ * house museum is a neighbour whatever Wikidata's tree under museum says of
+ * it: Windsor Castle and Hampton Court stand among the churches west of
+ * London as the traveller finds them (#2746). `readers` are the surroundings
+ * readers of the pass's kinds.
  */
-async function surroundingsPoolOf(gathered: GatheredPlaces, sparql: SparqlFn, run: SubjectRunner, keep: PassKeep): Promise<SurroundingsPool> {
-  const museums = await fetchClassTree(sparql, MUSEUM_ROOT, 'museum classes');
-  const readers = passKinds().flatMap((kind) => kind.surroundings());
+export async function surroundingsPoolOf(
+  gathered: GatheredPlaces, sparql: SparqlFn, run: SubjectRunner, keep: PassKeep,
+  readers: readonly SurroundingsReader[] = passKinds().flatMap((kind) => kind.surroundings()),
+): Promise<SurroundingsPool> {
+  const museums = await fetchMuseumClasses(sparql, () => run.step());
   const groups = SURROUNDINGS_CUT.neighbours === 'all' ? [{ key: 'all', classes: null }]
     : readers.flatMap((reader) => reader.groups(gathered, SURROUNDINGS_CUT));
   // What a kind measures beside its classes joins the pool too: the monuments

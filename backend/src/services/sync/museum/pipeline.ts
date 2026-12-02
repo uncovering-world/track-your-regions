@@ -52,7 +52,7 @@ export interface PipelineDeps {
   sparql: SparqlFn;
   /** Where the previous run left each work, so this run can say what it moved. */
   previousPlacements: Record<string, string[]>;
-  /** Injected by the test; fetched from Wikidata (the `P279*` tree under museum) otherwise. */
+  /** Injected by the test; fetched from Wikidata (`fetchMuseumClasses`) otherwise. */
   museumClasses?: ReadonlySet<string>;
   /** The pass's gather of works (#1821), which this kind's works are a share of; absent, the run gathers its own. */
   works?: SharedWorks;
@@ -381,8 +381,7 @@ export async function collectTier1Museums(deps: PipelineDeps): Promise<PipelineR
   let museumClasses = deps.museumClasses ?? await deps.works?.museumClasses();
   if (!museumClasses) {
     run.phase('Fetching the classes a museum can be...');
-    await run.step();
-    museumClasses = await fetchMuseumClasses(run.sparql);
+    museumClasses = await fetchMuseumClasses(run.sparql, () => run.step());
   }
 
   const rule = museumRule(museumClasses);

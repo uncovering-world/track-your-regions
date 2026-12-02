@@ -34,9 +34,8 @@ export async function gatherPassWorks(
   return works;
 }
 
-/** The museum tree every works kind's rule reads, once for the pass. */
+/** The museum classes every works kind's rule reads (`fetchMuseumClasses`), once for the pass. */
 export async function readMuseumClasses(run: QueryRunner): Promise<ReadonlySet<string>> {
   run.phase('Fetching the classes a museum can be...');
-  await run.step();
-  return fetchMuseumClasses(run.sparql);
+  return fetchMuseumClasses(run.sparql, () => run.step());
 }

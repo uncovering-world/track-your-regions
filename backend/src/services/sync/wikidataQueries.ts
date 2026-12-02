@@ -283,9 +283,9 @@ export function failIfTruncated(rows: SparqlBinding[], limit: number, label: str
 // =============================================================================
 
 /**
- * Everything below the class `museum` (Q33506) is a museum-like class — 373 of them, measured.
- * The venue test of the museum import tests against the tree, and the public-art rule reads
- * the same tree to know when a work stands inside one.
+ * `museum` (Q33506), the first of `MUSEUM_CLASS_ROOTS` (`museum/venueTest.ts`). Every reader of
+ * what a museum is asks the tree under each of those roots through `fetchMuseumClasses`
+ * (`museum/queries.ts`), never the tree under this root alone.
  */
 export const MUSEUM_ROOT = 'Q33506';
 
