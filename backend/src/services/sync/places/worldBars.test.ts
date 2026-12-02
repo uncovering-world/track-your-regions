@@ -228,9 +228,12 @@ describe('what a run cannot read (ADR-0175 decision 6)', () => {
 
   it('asks Atlas Obscura of the places whose readers as last read could clear the third bar', async () => {
     const sparql: SparqlFn = async () => [];
-    vi.mocked(fetchStreetArtMarks).mockResolvedValueOnce(new Map([['Q7295591', { atlasObscura: true, ended: false }]]));
+    vi.mocked(fetchStreetArtMarks).mockResolvedValueOnce(new Map([['Q7295591', { atlasObscura: true, atlasObscuraId: 'kramer-mural', ended: false }]]));
     const atlas = await readAtlas(sparql, ['Q7295591', 'Q100', 'Q9'], noYear(), { ...ART, pool: 3_614, keptFrom: 812, year: YEAR });
-    expect([...atlas]).toEqual(['Q7295591']);
+    expect([...atlas.atlas]).toEqual(['Q7295591']);
+    // What was asked is kept beside the answer, so an unasked place is never read as unlisted; the page is kept for its link.
+    expect([...atlas.atlasAsked!]).toEqual(['Q7295591']);
+    expect([...atlas.atlasPages!]).toEqual([['Q7295591', 'kramer-mural']]);
     // The village church is read too little, and Q9 was never read: neither is asked.
     expect(fetchStreetArtMarks).toHaveBeenCalledWith(sparql, ['Q7295591']);
   });

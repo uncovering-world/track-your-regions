@@ -68,8 +68,9 @@ describe('the street-art questions asked live (#2035)', () => {
     ]);
     const marks = await fetchStreetArtMarks(sparql, ['Q1630131', 'Q904023', 'Q5908090']);
     expect(Object.fromEntries(marks)).toEqual({
-      Q1630131: { atlasObscura: true, ended: false },
-      Q904023: { atlasObscura: true, ended: true },
+      // The entry's place ID, for the card's link to its page (#2179).
+      Q1630131: { atlasObscura: true, atlasObscuraId: 'lennon-wall', ended: false },
+      Q904023: { atlasObscura: true, atlasObscuraId: '5-pointz', ended: true },
     });
   });
 

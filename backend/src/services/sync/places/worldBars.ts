@@ -14,7 +14,7 @@
  * candidates; what is read and decided is here, once.
  */
 
-import { why, type AdmissionWhy } from '@tyr/shared/admission';
+import { why, type AdmissionEvidence, type AdmissionWhy } from '@tyr/shared/admission';
 import type { SparqlFn } from '../wikidataQueries.js';
 import { chunk } from '../wikidataQueries.js';
 import { readershipYear, readWorks, type ReadershipYear } from '../../dumps/readership/workReadership.js';
@@ -76,6 +76,13 @@ export interface WorldRead {
   readers: ReadonlyMap<string, number> | null;
   guided: ReadonlySet<string> | null;
   atlas: ReadonlySet<string>;
+  /**
+   * The candidates Atlas Obscura was asked about (`readAtlas`): where it was
+   * not, `atlas` is no answer, so a card never shows such a place as unlisted.
+   */
+  atlasAsked?: ReadonlySet<string>;
+  /** The Atlas Obscura place ID of each listed candidate that names one, for the card's link to its page. */
+  atlasPages?: ReadonlyMap<string, string>;
   /**
    * The items the kind reads a World Heritage listing of as a guide's mark
    * (Archaeology, ADR-0185); none for every other kind.
@@ -160,6 +167,13 @@ function signalsOf(c: WorldCandidate, read: WorldRead) {
   return { readers, atlas, listed, guide, marked: atlas || listed || guide === true };
 }
 
+/** Whether Atlas Obscura was asked about the candidate, and its page where it lists one: what a card shows of the listing. */
+function atlasEvidence(c: WorldCandidate, read: WorldRead): AdmissionEvidence {
+  if (!read.atlasAsked) return {};
+  const page = read.atlasPages?.get(c.qid);
+  return { atlasAsked: read.atlasAsked.has(c.qid), ...(page ? { atlasId: page } : {}) };
+}
+
 /**
  * The bars a run admits by: those it read off its pool, with the readers' bars
  * of the source's last run that read a year where this run reads none
@@ -235,13 +249,16 @@ export function belowWorldBars(c: WorldCandidate, read: WorldRead): AdmissionWhy
   return why('below-world-bars', {
     editions: c.editions, readers, readersAsLastRead: readers !== null && read.readers === null,
     guide: guide === true, atlas, heritage: listed, guidesAsLastRead: read.guided === null && guide !== null,
+    ...atlasEvidence(c, read),
   });
 }
 
 /** The note on a place in by the third bar alone: the marks that admitted it, and its figures. */
 export function guidedBarNote(c: WorldCandidate, read: WorldRead): AdmissionWhy {
   const { readers, guide, atlas, listed } = signalsOf(c, read);
-  return why('admitted-by-a-mark', { editions: c.editions, readers: readers ?? 0, guide: guide === true, atlas, heritage: listed });
+  return why('admitted-by-a-mark', {
+    editions: c.editions, readers: readers ?? 0, guide: guide === true, atlas, heritage: listed, ...atlasEvidence(c, read),
+  });
 }
 
 /** The note on a held place kept because the run could not read what would decide it: `unread` names what. */
@@ -305,13 +322,18 @@ export async function readWorld(qids: readonly string[], logPrefix: string): Pro
  */
 export async function readAtlas(
   sparql: SparqlFn, qids: readonly string[], read: Omit<WorldRead, 'atlas'>, bars: WorldBars | null, frame: WorldFrame = WORLD_FRAME,
-): Promise<Set<string>> {
-  if (!frame.atlasObscura || !bars || bars.guidedReaders === null) return new Set();
+): Promise<Pick<WorldRead, 'atlas' | 'atlasAsked' | 'atlasPages'>> {
+  if (!frame.atlasObscura || !bars || bars.guidedReaders === null) return { atlas: new Set(), atlasAsked: new Set(), atlasPages: new Map() };
   const floor = frame.stayShare * bars.guidedReaders;
   const asked = qids.filter((qid) => guideOf(qid, read) !== true && (readersOf(qid, read) ?? 0) >= floor);
   const atlas = new Set<string>();
-  for (const [qid, marks] of await fetchStreetArtMarks(sparql, asked)) if (marks.atlasObscura) atlas.add(qid);
-  return atlas;
+  const atlasPages = new Map<string, string>();
+  for (const [qid, marks] of await fetchStreetArtMarks(sparql, asked)) {
+    if (!marks.atlasObscura) continue;
+    atlas.add(qid);
+    if (marks.atlasObscuraId) atlasPages.set(qid, marks.atlasObscuraId);
+  }
+  return { atlas, atlasAsked: new Set(asked), atlasPages };
 }
 
 /**

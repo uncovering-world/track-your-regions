@@ -8,7 +8,7 @@
 
 import { pool } from '../../../db/index.js';
 import { BEST, entitiesOf, STANDING } from './entities.js';
-import { bestStatements, isNoValue } from './values.js';
+import { bestStatements, isNoValue, textOf } from './values.js';
 import type { StreetArtHolding, StreetArtMarks } from '../publicArt/streetArtQueries.js';
 
 /** Every item filed under one of `genres` (`P136`, best rank), as `fetchItemsOfGenres` answers. */
@@ -45,7 +45,10 @@ export async function subsetStreetArtMarks(qids: string[]): Promise<Map<string, 
   const holds = (statements: Parameters<typeof bestStatements>[0]) =>
     bestStatements(statements).some(statement => !isNoValue(statement.value));
   for (const [id, { entity }] of await entitiesOf(qids)) {
-    out.set(id, { atlasObscura: holds(entity.claims.P7772), ended: holds(entity.claims.P576) });
+    const atlasId = bestStatements(entity.claims.P7772).map(statement => textOf(statement.value)).find(Boolean);
+    out.set(id, {
+      atlasObscura: holds(entity.claims.P7772), ended: holds(entity.claims.P576), ...(atlasId ? { atlasObscuraId: atlasId } : {}),
+    });
   }
   return out;
 }
