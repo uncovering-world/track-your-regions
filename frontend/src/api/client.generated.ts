@@ -2435,7 +2435,7 @@ export interface ExperienceSearchResult {
   gone: boolean;
   missing_since: string | null;
   /**
-     * Where a reader is sent: the place's own point, or the nearest of its points to its own coordinate. Null on a whole, which a reader is shown by its places (#2122).
+     * Where a reader is sent: the place's own point, or the nearest of its points to its pin. Null on a whole, which a reader is shown by its places (#2122).
      * @nullable
      */
   longitude: number | null;
@@ -2725,7 +2725,7 @@ export interface Experience {
   /** The year the site was listed in danger. Null where the listing carries no year. */
   danger_since: number | null;
   /**
-     * Where a reader is sent: the place's own point, or the nearest of its points to its own coordinate. Null on a whole, which a reader is shown by its places (#2122).
+     * Where a reader is sent: the place's own point, or the nearest of its points to its pin. Null on a whole, which a reader is shown by its places (#2122).
      * @nullable
      */
   longitude: number | null;
@@ -2910,7 +2910,7 @@ export interface NoLongerExperience {
   /** The year the site was listed in danger. Null where the listing carries no year. */
   danger_since: number | null;
   /**
-     * Where a reader is sent: the place's own point, or the nearest of its points to its own coordinate. Null on a whole, which a reader is shown by its places (#2122).
+     * Where a reader is sent: the place's own point, or the nearest of its points to its pin. Null on a whole, which a reader is shown by its places (#2122).
      * @nullable
      */
   longitude: number | null;
@@ -3188,6 +3188,19 @@ export interface PlaceMaker {
      */
   article_url: string | null;
 }
+
+/**
+ * What the place is on the ground (ADR-0218): a point a traveller goes to, an area a traveller is inside, a line a traveller is on, or none, a record met at its parts (the Struve Geodetic Arc).
+ */
+export type PlaceShape = typeof PlaceShape[keyof typeof PlaceShape];
+
+
+export const PlaceShape = {
+  point: 'point',
+  area: 'area',
+  line: 'line',
+  none: 'none',
+} as const;
 
 /**
  * A decade, century or millennium stated by one of its years.
@@ -3510,7 +3523,7 @@ export interface ExperienceDetail {
   gone: boolean;
   missing_since: string | null;
   /**
-     * Where a reader is sent: the place's own point, or the nearest of its points to its own coordinate. Null on a whole, which a reader is shown by its places (#2122).
+     * Where a reader is sent: the place's own point, or the nearest of its points to its pin. Null on a whole, which a reader is shown by its places (#2122).
      * @nullable
      */
   longitude: number | null;
@@ -3518,6 +3531,13 @@ export interface ExperienceDetail {
   latitude: number | null;
   /** Only on a whole a reader is shown a place of: the frame of its places, which a map frames it by while it holds none of them. */
   focus?: PlaceFocus;
+  shape: PlaceShape;
+  /** Where the place is for a marker, a distance and a fly-to, [lng, lat] (ADR-0218 decision 5): its coordinate, else a point on its own outline or line, the Øresund Bridge pinned on its deck mid-strait. Null on a record of shape none. */
+  pin: AnchorPoint | null;
+  /** The frame of the outline or line an area or a line stands on in place of a coordinate; null on every other place. */
+  extent: FocusBbox | null;
+  /** The zoom from which that outline or line reads on screen, and a pin below it; null with no extent. */
+  shape_min_zoom: number | null;
   /** The site's extent from OpenStreetMap, simplified past 5,000 vertices (ADR-0059). */
   boundary_geojson: MultiPolygon | null;
   /** @nullable */

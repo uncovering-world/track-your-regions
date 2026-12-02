@@ -212,6 +212,10 @@ export interface ExperienceDetailRow extends PlacePosition {
   /** Gone: standing periods, none open (`experiences.gone`). */
   gone: boolean;
   missing_since: Date | null;
+  shape: ExperienceDetail['shape'];
+  pin: ExperienceDetail['pin'];
+  extent: ExperienceDetail['extent'];
+  shape_min_zoom: number | null;
   boundary_geojson: ExperienceDetail['boundary_geojson'];
   area_km2: number | null;
   kind_id: number;
@@ -263,6 +267,10 @@ export function experienceDetailOf(
     gone: row.gone,
     missing_since: iso(row.missing_since),
     ...positionOf(row),
+    shape: row.shape,
+    pin: row.pin,
+    extent: row.extent,
+    shape_min_zoom: row.shape_min_zoom,
     boundary_geojson: row.boundary_geojson,
     area_km2: row.area_km2,
     kind_id: row.kind_id,

@@ -17,6 +17,7 @@ const ACROPOLIS: ExperienceDetailRow = {
   country_codes: ['GR'], country_names: ['Greece'], image_url: null, image_credit: null, metadata: { sitelinks: 120 }, date_inscribed: '1987',
   created_at: new Date('2026-09-13T10:00:00.000Z'), updated_at: new Date('2026-09-14T11:30:00.000Z'),
   source_membership: 'present', gone: false, missing_since: null, longitude: 23.7263, latitude: 37.9715, focus: null,
+  shape: 'point', pin: [23.7263, 37.9715], extent: null, shape_min_zoom: null,
   boundary_geojson: { type: 'MultiPolygon', coordinates: [[[[23.72, 37.97], [23.73, 37.97], [23.73, 37.98], [23.72, 37.97]]]] },
   area_km2: 0.03, kind_id: 5, kind_name: 'Archaeology', kind_priority: 5, source_name: 'Archaeology',
   source_description: null, kinds: [ACROPOLIS_IN_ARCHAEOLOGY],
@@ -31,6 +32,15 @@ describe('experienceDetailOf', () => {
     const detail = experienceDetailOf(ACROPOLIS, []);
     expect(detail.created_at).toBe('2026-09-13T10:00:00.000Z');
     expect(ExperienceDetail.safeParse(JSON.parse(JSON.stringify(detail))).success).toBe(true);
+  });
+
+  it("serves a line's pin on its deck and the frame of its line, with no coordinate of its own", () => {
+    // The Øresund Bridge once its own line took its coordinate (ADR-0218 decision 5).
+    const oresund = experienceDetailOf({
+      ...ACROPOLIS, shape: 'line', pin: [12.8143, 55.5679], extent: [12.7493, 55.5641, 12.8794, 55.5718], shape_min_zoom: 7,
+    }, []);
+    expect(oresund).toMatchObject({ shape: 'line', pin: [12.8143, 55.5679], extent: [12.7493, 55.5641, 12.8794, 55.5718], shape_min_zoom: 7 });
+    expect(ExperienceDetail.safeParse(JSON.parse(JSON.stringify(oresund))).success).toBe(true);
   });
 
   it('does not serve a column the schema does not name', () => {
