@@ -27852,7 +27852,7 @@
             "description": "The year the site was listed in danger. Null where the listing carries no year."
           },
           "longitude": {
-            "description": "Where a reader is sent: the place's own point, or the nearest of its points to its own coordinate. Null on a whole, which a reader is shown by its places (#2122).",
+            "description": "Where a reader is sent: the place's own point, or the nearest of its points to its pin. Null on a whole, which a reader is shown by its places (#2122).",
             "type": [
               "number",
               "null"
@@ -28292,7 +28292,7 @@
             ]
           },
           "longitude": {
-            "description": "Where a reader is sent: the place's own point, or the nearest of its points to its own coordinate. Null on a whole, which a reader is shown by its places (#2122).",
+            "description": "Where a reader is sent: the place's own point, or the nearest of its points to its pin. Null on a whole, which a reader is shown by its places (#2122).",
             "type": [
               "number",
               "null"
@@ -28307,6 +28307,44 @@
           "focus": {
             "description": "Only on a whole a reader is shown a place of: the frame of its places, which a map frames it by while it holds none of them.",
             "$ref": "#/components/schemas/PlaceFocus"
+          },
+          "shape": {
+            "$ref": "#/components/schemas/PlaceShape"
+          },
+          "pin": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnchorPoint"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where the place is for a marker, a distance and a fly-to, [lng, lat] (ADR-0218 decision 5): its coordinate, else a point on its own outline or line, the Øresund Bridge pinned on its deck mid-strait. Null on a record of shape none."
+          },
+          "extent": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FocusBbox"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The frame of the outline or line an area or a line stands on in place of a coordinate; null on every other place."
+          },
+          "shape_min_zoom": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The zoom from which that outline or line reads on screen, and a pin below it; null with no extent."
           },
           "boundary_geojson": {
             "anyOf": [
@@ -28507,6 +28545,10 @@
           "missing_since",
           "longitude",
           "latitude",
+          "shape",
+          "pin",
+          "extent",
+          "shape_min_zoom",
           "boundary_geojson",
           "area_km2",
           "kind_id",
@@ -29034,7 +29076,7 @@
             ]
           },
           "longitude": {
-            "description": "Where a reader is sent: the place's own point, or the nearest of its points to its own coordinate. Null on a whole, which a reader is shown by its places (#2122).",
+            "description": "Where a reader is sent: the place's own point, or the nearest of its points to its pin. Null on a whole, which a reader is shown by its places (#2122).",
             "type": [
               "number",
               "null"
@@ -35896,7 +35938,7 @@
             "description": "The year the site was listed in danger. Null where the listing carries no year."
           },
           "longitude": {
-            "description": "Where a reader is sent: the place's own point, or the nearest of its points to its own coordinate. Null on a whole, which a reader is shown by its places (#2122).",
+            "description": "Where a reader is sent: the place's own point, or the nearest of its points to its pin. Null on a whole, which a reader is shown by its places (#2122).",
             "type": [
               "number",
               "null"
@@ -38953,6 +38995,16 @@
           "decidedAt"
         ],
         "additionalProperties": false
+      },
+      "PlaceShape": {
+        "type": "string",
+        "enum": [
+          "point",
+          "area",
+          "line",
+          "none"
+        ],
+        "description": "What the place is on the ground (ADR-0218): a point a traveller goes to, an area a traveller is inside, a line a traveller is on, or none, a record met at its parts (the Struve Geodetic Arc)."
       },
       "PlaceStanding": {
         "type": "object",

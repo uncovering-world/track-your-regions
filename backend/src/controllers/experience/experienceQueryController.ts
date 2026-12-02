@@ -14,6 +14,7 @@ import { placeSubjectLines } from '../../db/subjectWriter.js';
 import { placeMakers } from '../../db/makerWriter.js';
 import type { ExperienceKindsRow } from '../../db/schema.generated.js';
 import {
+  hasPinSql,
   readableByIdSql,
   placeOrPartOfferedSql,
   lifecycleSelectSql,
@@ -132,6 +133,11 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       e.updated_at,
       ${lifecycleSelectSql()},
       ${readerPositionSql('e', '$2')},
+      -- The place's ground, as place_ground() derives it (ADR-0218 decision 5).
+      e.shape,
+      CASE WHEN ${hasPinSql('e')} THEN json_build_array(ST_X(e.pin), ST_Y(e.pin)) END AS pin,
+      e.extent,
+      e.shape_min_zoom,
       -- Stored whole, cut on the way out. An OSM relation traced finely enough
       -- can carry tens of thousands of vertices, which is a megabyte of JSON
       -- for an outline drawn two pixels wide — so what the catalogue holds is
