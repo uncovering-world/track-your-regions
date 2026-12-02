@@ -36,6 +36,8 @@ describe('the layer selection', () => {
     // One entry per key: the flex style reads one set of values for each.
     expect(new Set(lines.map(line => line.split('=')[0])).size).toBe(lines.length);
     expect(lines).toContain('nwr/boundary=protected_area,national_park');
+    // A World Heritage site's number, read as its outline (ADR-0232 decision 2).
+    expect(lines).toContain('nwr/ref:whc');
     expect(lines.every(line => /^nwr\/[a-z_:]+(=[a-z_,]+)?$/.test(line))).toBe(true);
   });
 
@@ -61,7 +63,9 @@ describe('the layer selection', () => {
     expect(lines).toContain('archaeological_site');
     expect(lines).toContain('boundary=protected_area,national_park');
     expect(lines.find(line => line.startsWith('historic='))).toBe(`historic=${LAYER_DRAWN.historic.join(',')}`);
-    expect(lines.every(line => /^[a-z_]+(=[a-z_,]+)?$/.test(line))).toBe(true);
+    // The areas tagged with a World Heritage site's number are its outline (ADR-0232 decision 2).
+    expect(lines).toContain('ref:whc');
+    expect(lines.every(line => /^[a-z_:]+(=[a-z_,]+)?$/.test(line))).toBe(true);
   });
 
   it('says whether a layer cut with a drawn rule keeps the outlines a keep rule asks for', () => {
@@ -97,9 +101,9 @@ describe('the layer selection', () => {
       { item: 'Q1000001', source_url: null },
       { item: 'commons:Test_region.map', source_url: null },
       { item: null, source_url: null },
-    ] }).mockResolvedValueOnce({ rows: [] });
-    expect(await drawnItems()).toEqual({ named: ['Q1000001', 'Q1000002'], listed: [], lined: [] });
-    const [sql] = query.mock.calls.at(-2) as [string];
+    ] }).mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] });
+    expect(await drawnItems()).toEqual({ named: ['Q1000001', 'Q1000002'], listed: [], lined: [], surfaced: [] });
+    const [sql] = query.mock.calls.at(-3) as [string];
     expect(sql).toMatch(/FROM region_import_state/);
   });
 
@@ -114,24 +118,38 @@ describe('the layer selection', () => {
     query.mockResolvedValueOnce({ rows: [
       { item: 'Q1000001', source_url: 'https://en.wikivoyage.org/wiki/Test_Land' },
       { item: 'Q1000002', source_url: 'https://en.wikivoyage.org/wiki/No_such_page' },
-    ] }).mockResolvedValueOnce({ rows: [] });
+    ] }).mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] });
     // Q1000001 is listed too, and counted once, as the item an import names.
-    expect(await drawnItems()).toEqual({ named: ['Q1000001', 'Q1000002'], listed: ['Q1000003', 'Q1000004', 'Q1000005'], lined: [] });
+    expect(await drawnItems()).toEqual({
+      named: ['Q1000001', 'Q1000002'], listed: ['Q1000003', 'Q1000004', 'Q1000005'], lined: [], surfaced: [],
+    });
   });
 
   it('draws the regions by their own items while no copy of Wikivoyage is kept', async () => {
     pages.wikitext = null;
     query.mockResolvedValueOnce({ rows: [{ item: 'Q1000001', source_url: 'https://en.wikivoyage.org/wiki/Test_Land' }] })
-      .mockResolvedValueOnce({ rows: [] });
-    expect(await drawnItems()).toEqual({ named: ['Q1000001'], listed: [], lined: [] });
+      .mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] });
+    expect(await drawnItems()).toEqual({ named: ['Q1000001'], listed: [], lined: [], surfaced: [] });
   });
 
   it('draws whole the objects of each bridge, tunnel or dam Bridges & engineering marvels offers, whose line places it (ADR-0212)', async () => {
     pages.wikitext = null;
-    query.mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [{ item: 'Q44440' }, { item: 'Q297871' }] });
-    expect(await drawnItems()).toEqual({ named: [], listed: [], lined: ['Q44440', 'Q297871'] });
-    const [sql, params] = query.mock.calls.at(-1) as [string, unknown[]];
+    query.mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [{ item: 'Q44440' }, { item: 'Q297871' }] })
+      .mockResolvedValueOnce({ rows: [] });
+    expect(await drawnItems()).toEqual({ named: [], listed: [], lined: ['Q44440', 'Q297871'], surfaced: [] });
+    const [sql, params] = query.mock.calls.at(-2) as [string, unknown[]];
     expect(params).toEqual([8]);
     expect(sql).toMatch(/m\.source_id = \$1 AND m\.admission <> 'refused' AND m\.curation_state <> 'pending'/);
+  });
+
+  it('draws whole the objects of each square Squares & streets offers, whose area is its outline (ADR-0232 decision 2)', async () => {
+    pages.wikitext = null;
+    // Naqsh-e Jahan Square's item.
+    query.mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({ rows: [{ item: 'Q4519' }] });
+    expect(await drawnItems()).toEqual({ named: [], listed: [], lined: [], surfaced: ['Q4519'] });
+    const [sql, params] = query.mock.calls.at(-1) as [string, unknown[]];
+    expect(params).toEqual([9]);
+    expect(sql).toMatch(/m\.type = 'square'/);
   });
 });

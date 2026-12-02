@@ -1,0 +1,145 @@
+/**
+ * A place's own outline as OpenStreetMap draws it, read from the layer after
+ * each swap and held on the record of the source that names the place
+ * (`record_geometries`, ADR-0232 decision 2): a World Heritage site's on its
+ * World Heritage record, a square's on its Squares & streets record.
+ *
+ * - **A World Heritage site** is outlined by the areas tagged with its number
+ *   (`ref:whc=233`, or `233rev` for an extension of the same property), joined
+ *   into one outline: the Qutb complex's way 818709474. A component's own
+ *   reference (`1360-063K`) is the component's, not the site's, and is not
+ *   read; nor is an area that only carries one of the site's items, which is
+ *   as often the park or the town around it.
+ * - **A square** is outlined by the areas carrying its item, or drawn as its
+ *   line (`street_item`, ADR-0194), within `SURFACE_REACH_M` of its point:
+ *   Naqsh-e Jahan Square's relation 15540548.
+ *
+ * Only area geometry is an outline, never a hull (ADR-0233): a closed way, as
+ * Museum Island's way 330840129, or a multipolygon or boundary relation. A
+ * site relation groups objects, and the layer keeps its members as points, so
+ * Bremen's Town Hall and Roland, whose number only relation 16138006 carries,
+ * holds none from it yet (#2742). The layer keeps
+ * these areas whole (`layerSelection.ts`). The views are written by
+ * `db/recordGeometryWriter.ts`; whether a place then gives up its coordinate
+ * for its outline is `place_ground()`'s.
+ */
+
+import { pool } from '../../../db/index.js';
+import { membershipOfferedSql, MEMBERSHIPS, WORLD_HERITAGE_SOURCE_ID } from '../../../db/membership.js';
+import { writeRecordViews, type ViewsWritten } from '../../../db/recordGeometryWriter.js';
+import { SQUARES_SOURCE_ID } from '../squares/source.js';
+
+/** How far from a square's point an area carrying its item may lie and still be its surface: an outline's reach (`outline_reaches_place()`). */
+export const SURFACE_REACH_M = 1000;
+
+/** A Wikidata item as a record of a Wikidata source holds it. */
+const ITEM = '^Q[1-9][0-9]*$';
+
+/** The layer object `o` is an area: a closed way kept whole, or an area relation. */
+export function isAreaSql(o: string): string {
+  return `(ST_Dimension(${o}.geom) = 2 AND (${o}.osm_type = 'W' OR ${o}.tags->>'type' IN ('multipolygon', 'boundary')))`;
+}
+
+/** The object `o` as a person quotes it: `way/818709474`. */
+function objectRefSql(o: string): string {
+  return `CASE ${o}.osm_type WHEN 'N' THEN 'node/' WHEN 'W' THEN 'way/' ELSE 'relation/' END || ${o}.osm_id`;
+}
+
+/**
+ * The World Heritage sites the layer outlines, by record: `$1` is the World
+ * Heritage source. The areas tagged with the site's number are found through
+ * the layer's index on `ref:whc`.
+ */
+const SITE_AREAS_SQL = `
+  sites AS MATERIALIZED (
+    SELECT m.id AS record_id, m.external_id AS whc
+      FROM ${MEMBERSHIPS} m
+     WHERE m.source_id = $1 AND m.kind_id IS NOT NULL AND ${membershipOfferedSql('m')} AND m.external_id ~ '^[0-9]+$'),
+  site_areas AS (
+    SELECT sites.record_id, ${objectRefSql('o')} AS ref, o.geom, 'ref:whc=' || (o.tags->>'ref:whc') AS tag
+      FROM sites JOIN osm_objects o ON o.tags ? 'ref:whc' AND o.tags->>'ref:whc' IN (sites.whc, sites.whc || 'rev')
+     WHERE ${isAreaSql('o')})`;
+
+/**
+ * The squares the layer outlines, by record: `$2` is Squares & streets, `$3`
+ * the reach in metres, measured from the place's coordinate, else from the
+ * point it would take back, else from its pin; a square with none of them
+ * has no surface, since nothing says which of its item's areas is its own.
+ */
+const SQUARE_AREAS_SQL = `
+  squares AS MATERIALIZED (
+    SELECT m.id AS record_id, m.external_id AS item,
+           COALESCE(e.location, place_reference_point(e.id, e.claimed_location), e.pin) AS location
+      FROM ${MEMBERSHIPS} m JOIN experiences e ON e.id = m.experience_id
+     WHERE m.source_id = $2 AND m.kind_id IS NOT NULL AND m.type = 'square' AND ${membershipOfferedSql('m')}
+       AND m.external_id ~ '${ITEM}' AND e.merged_into_id IS NULL),
+  square_objects AS (
+    SELECT squares.record_id, squares.location, o.osm_type, o.osm_id, o.tags, o.geom
+      FROM squares JOIN osm_objects o ON o.wikidata = squares.item
+    UNION
+    SELECT squares.record_id, squares.location, o.osm_type, o.osm_id, o.tags, o.geom
+      FROM squares JOIN osm_objects o ON o.street_item = squares.item),
+  square_areas AS (
+    SELECT s.record_id, ${objectRefSql('s')} AS ref, s.geom, NULL::text AS tag
+      FROM square_objects s
+     WHERE ${isAreaSql('s')}
+       AND ST_DWithin(s.geom::geography, s.location::geography, $3))`;
+
+/** Every outline the layer in place draws for a site or a square, keyed by record: the statement the writer runs. */
+export const SITE_OUTLINES_SQL = `
+  WITH ${SITE_AREAS_SQL}, ${SQUARE_AREAS_SQL},
+  areas AS (SELECT * FROM site_areas UNION ALL SELECT * FROM square_areas)
+  SELECT areas.record_id, ST_Union(areas.geom) AS geom,
+         array_agg(DISTINCT areas.ref ORDER BY areas.ref) AS object_refs, min(areas.tag) AS tag_read
+    FROM areas
+   GROUP BY areas.record_id`;
+
+/**
+ * Write the outline of every World Heritage site and every square the layer
+ * in place draws, current to `layerInstant`: an outline where the layer draws
+ * one, none where it no longer does or the kind no longer offers the place.
+ * Answers the places whose outline changed.
+ */
+export function writeSiteOutlines(layerInstant: Date): Promise<ViewsWritten> {
+  return writeRecordViews(pool, {
+    role: 'outline',
+    viewsSql: SITE_OUTLINES_SQL,
+    ownedSql: `SELECT r.id FROM ${MEMBERSHIPS} r WHERE r.source_id IN ($1, $2) AND r.kind_id IS NOT NULL`,
+    params: [WORLD_HERITAGE_SOURCE_ID, SQUARES_SOURCE_ID, SURFACE_REACH_M],
+    door: 'local',
+    readAt: layerInstant,
+  });
+}
+
+/** The items of the squares Squares & streets offers: the objects the layer keeps whole for their surface. */
+export async function surfacedItems(): Promise<string[]> {
+  const result = await pool.query<{ item: string }>(
+    `SELECT DISTINCT m.external_id AS item FROM ${MEMBERSHIPS} m
+      WHERE m.source_id = $1 AND m.kind_id IS NOT NULL AND m.type = 'square' AND ${membershipOfferedSql('m')}
+        AND m.external_id ~ '${ITEM}'
+      ORDER BY 1`,
+    [SQUARES_SOURCE_ID],
+  );
+  return result.rows.map(row => row.item);
+}
+
+/**
+ * The places an outline decides the regions of, placed on every build whether
+ * or not their outline changed, as `placedByLines` does for the lines: every
+ * place showing an outline, whichever source's it is, and every place an
+ * outline placed before (an `experience_shape_regions` row of basis `area`)
+ * that shows none now. A place whose shown outline passes from one source to
+ * another is among them: Mount Carmel, its caves gone from the layer, shows
+ * Archaeology's outline. The outlines commit before they are placed, and a
+ * world view is placed after another, so a build stopped anywhere in between
+ * leaves the next build every place it did not place.
+ */
+export async function placedByOutlines(): Promise<number[]> {
+  const result = await pool.query<{ id: number }>(
+    `SELECT e.id FROM experiences e WHERE e.boundary IS NOT NULL
+     UNION
+     SELECT esr.experience_id FROM experience_shape_regions esr WHERE esr.basis = 'area'
+     ORDER BY 1`,
+  );
+  return result.rows.map(row => row.id);
+}

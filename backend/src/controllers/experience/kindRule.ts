@@ -29,7 +29,7 @@ import {
 import { keptOutOf, type PlaceKindDeclaration } from '../../services/sync/places/declaredKind.js';
 import { yearInWordsSql } from '../../services/sync/places/worldMemory.js';
 import { SQUARES_DECLARATION } from '../../services/sync/squares/classes.js';
-import { SQUARES_SOURCE_ID } from '../../services/sync/squares/kind.js';
+import { SQUARES_SOURCE_ID } from '../../services/sync/squares/source.js';
 import { TOWERS_DECLARATION } from '../../services/sync/towers/classes.js';
 import { TOWERS_SOURCE_ID } from '../../services/sync/towers/kind.js';
 import type { kindRuleParamSchema } from '../../types/kindRuleSchema.js';
