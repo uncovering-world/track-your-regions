@@ -3,10 +3,13 @@
  *
  * Uses react-map-gl's declarative <Source> and <Layer> components.
  *
- * 4 GeoJSON sources:
+ * 5 GeoJSON sources:
  *   exp-extent    — the outline of the place the reader is hovering or has
  *                   selected, where the catalogue holds one (an archaeology
  *                   site's, from OpenStreetMap); painted under the markers
+ *   exp-ground    — an area or a line standing on its own outline or line,
+ *                   drawn as it from its zoom (`shape_min_zoom`), its pin in
+ *                   exp-markers below that zoom (#2652)
  *   exp-markers   — a marker per in-region place, one for a point two listed
  *                   objects show, or one at a place's own coordinate while the
  *                   batch holds none of its points (never for an object made of
@@ -22,13 +25,17 @@
  *   - Hover card in list   → orange ring on map
  *   - Click marker         → toggle selected experience in list, and keep the
  *                            view
- *   - Click list item      → fly-to marker location(s)
+ *   - Click inside an outline, or on a line → the same as its pin's click
+ *   - Click list item      → fly-to marker location(s), or frame the outline
  */
 
 import { useEffect, useMemo, useRef, useCallback } from 'react';
 import { useMap, Source, Layer } from 'react-map-gl/maplibre';
 import * as maplibregl from 'maplibre-gl';
-import { buildExperienceMarkers, representablePlaces } from './experienceMarkers/buildMarkers';
+import { buildExperienceMarkers, buildGroundedPlaces, representablePlaces } from './experienceMarkers/buildMarkers';
+import { buildGroundFeatures, GROUND_ORDER, SOURCE_GROUND } from './experienceMarkers/groundLayers';
+import { useGroundClicks } from './experienceMarkers/useGroundClicks';
+import { GroundCredit } from './experienceMarkers/GroundCredit';
 import { ownPoint } from '../utils/placePosition';
 import {
   SOURCE_MARKERS, SOURCE_HIGHLIGHT, SOURCE_HOVER, SOURCE_EXTENT,
@@ -46,7 +53,7 @@ import { subscribeToHoverTarget, useHoverActions, type HoverPreview } from '../h
 import { useRegionLocations } from '../hooks/useRegionLocations';
 import type { Experience, ExperienceLocation } from '../api/experiences';
 import { locationLabel, locationLabelWithRef, pinLabel, pointOfRow } from '../utils/locationLabel';
-import { frameFocus, frameGeoJson } from '../utils/mapUtils';
+import { frameFocus, frameGeoJson, smartFitBounds } from '../utils/mapUtils';
 import { placeKindNames } from '../utils/placeKinds';
 import { pointPicture } from '../utils/pointPicture';
 
@@ -106,6 +113,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     noLonger,
     tail,
     tailPoints,
+    tailGrounds,
   } = useExperienceContext();
   // Only the setters and the store. This component draws the markers, so a
   // re-render here reconciles every `<Source>` and `<Layer>` react-map-gl holds;
@@ -116,10 +124,16 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
   // with the points of the tail's cards the reader opened, which the batch leaves
   // out: the list reads the same answer (`useTailLocations`), and a tail's place
   // made of parts is drawn by them, having no point of its own (#2122).
-  const { locationsByExperience: regionPoints } = useRegionLocations(regionId);
+  const { locationsByExperience: regionPoints, groundsByExperience: regionGrounds } = useRegionLocations(regionId);
   const locationsByExperience = useMemo(
     () => ({ ...tailPoints, ...regionPoints }),
     [tailPoints, regionPoints],
+  );
+  // And their grounds the same way: a tail card's square is drawn as its outline
+  // once opened, as a listed one is (#2652).
+  const groundsByExperience = useMemo(
+    () => ({ ...tailGrounds, ...regionGrounds }),
+    [tailGrounds, regionGrounds],
   );
 
   /**
@@ -163,12 +177,22 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
   //
   // And an open section's places (ADR-0217 decision 7), from the region batch,
   // which holds them: opening "No longer there" is what shows them on the map.
-  const markers = useMemo(() => {
+  const drawnPlaces = useMemo(() => {
     const listed = [...experiences, ...tailPins(experiences, tail.places)];
-    return buildExperienceMarkers(
-      [...listed, ...tailPins(listed, new Map([[0, [...noLonger.shown]]]))],
-      locationsByExperience, expandedKindNames, null, kindTypes);
-  }, [experiences, tail.places, noLonger.shown, locationsByExperience, expandedKindNames, kindTypes]);
+    return [...listed, ...tailPins(listed, new Map([[0, [...noLonger.shown]]]))];
+  }, [experiences, tail.places, noLonger.shown]);
+  const markers = useMemo(
+    () => buildExperienceMarkers(drawnPlaces, locationsByExperience, expandedKindNames, null, kindTypes, groundsByExperience),
+    [drawnPlaces, locationsByExperience, expandedKindNames, kindTypes, groundsByExperience],
+  );
+
+  // An area or a line standing on its own outline or line, drawn as it from
+  // its zoom, under the rule its pin is drawn by (#2652). The selected place
+  // stays drawn: its outline is what the reader selected.
+  const groundGeoJson = useMemo(
+    () => buildGroundFeatures(buildGroundedPlaces(drawnPlaces, groundsByExperience, expandedKindNames, null, kindTypes)),
+    [drawnPlaces, groundsByExperience, expandedKindNames, kindTypes],
+  );
 
   // The outline of whichever place the reader is looking at, written straight
   // to its source: this component is the map's sources and layers, so a hover
@@ -180,6 +204,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     hoverStore,
     selectedExperienceId,
     placeOf: getExperienceById,
+    drawnAsItself: experienceId => experienceId in groundsByExperience,
   });
 
   // Keep a ref so map callbacks can access the latest markers
@@ -214,6 +239,13 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
   const highlightGeoJson = useMemo<GeoJSON.FeatureCollection>(() => {
     if (selectedExperienceId == null) return EMPTY_FC;
 
+    // A place standing on its own outline or line is marked at its pin, where
+    // its own pin stood before the selection took it off the markers.
+    const ground = groundsByExperience[selectedExperienceId];
+    if (ground && !getExperienceById(selectedExperienceId)?.has_parts) {
+      return buildHighlightData([{ coordinates: ground.pin, locationId: null, name: null }]);
+    }
+
     const shown = shownPlacesFor(selectedExperienceId);
     if (!shown) {
       const exp = getExperienceById(selectedExperienceId);
@@ -234,7 +266,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
       locationId: loc.id,
       name: pinLabel(loc, objectPoints),
     })));
-  }, [selectedExperienceId, shownPlacesFor, getExperienceById, locationsByExperience]);
+  }, [selectedExperienceId, shownPlacesFor, getExperienceById, locationsByExperience, groundsByExperience]);
 
   // ── Imperative event handlers (registered on the map, not rendered) ──
   const locationsByExpRef = useRef(locationsByExperience);
@@ -254,6 +286,10 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     })));
     return true;
   }, [openPoint]);
+
+  // A click inside an outline, or on a line, is its pin's click (#2652); a pin
+  // drawn over the outline answers for itself.
+  useGroundClicks(mapRef?.getMap(), toggleSelectedExperience);
 
   useMarkerInteractions({
     mapRef,
@@ -365,8 +401,15 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
       // what the map is drawing. A map click frames nothing; see the comment
       // above this effect.
       const flyLocs = shownPlacesFor(flyToExperienceId) ?? [];
+      // An area or a line is framed whole, through its anchor where its frame
+      // crosses the antimeridian (#672, #2652), close enough to be drawn as itself.
+      const ground = groundsByExperience[flyToExperienceId];
 
-      if (flyLocs.length > 1) {
+      if (ground) {
+        smartFitBounds(map, ground.extent, {
+          anchorPoint: ground.pin, padding: 80, duration: 800, minZoom: 0, maxZoom: Math.max(ground.shape_min_zoom, 12),
+        });
+      } else if (flyLocs.length > 1) {
         // Framed like any shape, so places either side of the dateline are a
         // window across it rather than the whole world (#672).
         frameGeoJson(map, {
@@ -397,7 +440,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
       }
       clearFlyTo();
     }
-  }, [flyToExperienceId, mapRef, shownPlacesFor, getExperienceById, clearFlyTo]);
+  }, [flyToExperienceId, mapRef, shownPlacesFor, getExperienceById, clearFlyTo, groundsByExperience]);
 
   // Don't render any DOM if no region or still loading
   if (!regionId || experiencesLoading) {
@@ -413,6 +456,13 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
         <Layer {...extentFillLayer} />
         <Layer {...extentLineLayer} />
       </Source>
+
+      {/* An area or a line as itself from its zoom, under the pins: a place on
+          the edge of a square keeps its pin over the outline (#2652). */}
+      <Source id={SOURCE_GROUND} type="geojson" data={groundGeoJson}>
+        {GROUND_ORDER.map(layer => <Layer key={layer.id} {...layer} />)}
+      </Source>
+      <GroundCredit map={mapRef?.getMap()} />
 
       {/* Main markers source — heatmap below the threshold, markers above it */}
       <Source

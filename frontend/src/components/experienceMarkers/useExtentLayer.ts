@@ -60,6 +60,7 @@ export function useExtentLayer({
   hoverStore,
   selectedExperienceId,
   placeOf,
+  drawnAsItself = () => false,
 }: {
   mapRef: MapRef | undefined;
   hoverStore: HoverStore;
@@ -71,6 +72,11 @@ export function useExtentLayer({
    * nothing — selecting it still draws it.
    */
   placeOf: (experienceId: number) => PlaceForExtent | undefined;
+  /**
+   * Whether the place is already drawn as its own outline on the ground source
+   * (#2652): it then draws nothing here, rather than a second wash over its own.
+   */
+  drawnAsItself?: (experienceId: number) => boolean;
 }): { extentDataRef: React.MutableRefObject<GeoJSON.FeatureCollection> } {
   const queryClient = useQueryClient();
   const extentDataRef = useRef<GeoJSON.FeatureCollection>(EMPTY_FC);
@@ -132,9 +138,12 @@ export function useExtentLayer({
     return () => { map.off('styledata', reapply); };
   }, [mapRef]);
 
+  const drawnRef = useRef(drawnAsItself);
+  drawnRef.current = drawnAsItself;
+
   const show = useCallback(async (experienceId: number | null) => {
     showing.current = experienceId;
-    if (experienceId == null) {
+    if (experienceId == null || drawnRef.current(experienceId)) {
       write(EMPTY_FC);
       return;
     }

@@ -20,8 +20,9 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, useLocation, useNavigationType } from 'react-router';
 import type { Experience, ExperienceLocationsResponse, NoLongerExperience } from '../api/experiences';
 
-const { mockFetchWorldViews, mockFetchRegionAncestors, countsSpy, mockFetchByRegion, mockFetchOne, mockFetchTail, authState } = vi.hoisted(() => ({
+const { mockFetchWorldViews, mockFetchRegionAncestors, countsSpy, mockFetchByRegion, mockFetchOne, mockFetchTail, mockFetchLocations, authState } = vi.hoisted(() => ({
   mockFetchTail: vi.fn(),
+  mockFetchLocations: vi.fn(),
   mockFetchWorldViews: vi.fn(),
   mockFetchRegionAncestors: vi.fn(),
   countsSpy: vi.fn(),
@@ -52,9 +53,7 @@ vi.mock('../api/experiences', async (importOriginal) => {
     fetchExperiencesByRegion: mockFetchByRegion,
     fetchExperience: mockFetchOne,
     fetchRegionTail: mockFetchTail,
-    fetchExperienceLocations: vi.fn().mockResolvedValue({
-      experienceId: 0, experienceName: '', locations: [], totalLocations: 0, regionId: null,
-    } satisfies ExperienceLocationsResponse),
+    fetchExperienceLocations: mockFetchLocations,
   };
 });
 vi.mock('./useAuth', () => ({ useAuth: () => authState }));
@@ -106,6 +105,10 @@ beforeEach(() => {
   mockFetchByRegion.mockResolvedValue({ experiences: [STONEHENGE], total: 1, noLonger: [] });
   mockFetchTail.mockReset();
   mockFetchTail.mockResolvedValue({ experiences: [] });
+  mockFetchLocations.mockReset();
+  mockFetchLocations.mockResolvedValue({
+    experienceId: 0, experienceName: '', locations: [], totalLocations: 0, regionId: null,
+  } satisfies ExperienceLocationsResponse);
   mockFetchOne.mockReset();
   mockFetchOne.mockRejectedValue(new ApiError('Experience not found', 404, 'Experience not found', undefined));
   authState.isLoading = false;
@@ -204,6 +207,22 @@ describe('useDiscoverExperiences — the place is in the address', () => {
     await waitFor(() => expect(result.current.at).toBe('/discover/wv/5/r/7100-malta/e/1234-stonehenge?kind=1'));
     expect(result.current.type).toBe('PUSH');
     expect(result.current.discover.selectedExperienceId).toBe(1234);
+  });
+
+  it("hands the map the open card's ground from its own read, which a tail place has only there (#2652)", async () => {
+    const ground = {
+      shape: 'area' as const, pin: [-1.8262, 51.1789] as [number, number], extent: [-1.8275, 51.178, -1.825, 51.18] as [number, number, number, number],
+      shape_min_zoom: 14, geometry: { type: 'MultiPolygon' as const, coordinates: [] },
+    };
+    mockFetchLocations.mockResolvedValue({
+      experienceId: 1234, experienceName: 'Stonehenge', locations: [], totalLocations: 0, regionId: null, ground,
+    } satisfies ExperienceLocationsResponse);
+    const { result } = renderAt('/discover/wv/5/r/7100?kind=1');
+    await waitFor(() => expect(result.current.discover.experiences).toEqual([STONEHENGE]));
+    expect(result.current.discover.selectedExperienceGround).toBeUndefined();
+
+    act(() => { result.current.discover.setSelectedExperienceId(1234); });
+    await waitFor(() => expect(result.current.discover.selectedExperienceGround).toEqual(ground));
   });
 
   it('finds the kind of a card the address names without one', async () => {

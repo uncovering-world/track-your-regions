@@ -10,12 +10,14 @@
  * — a marker that is not built is a row whose hover does nothing.
  */
 
-import type { Experience, ExperienceLocation } from '../../api/experiences';
+import type { Experience, ExperienceLocation, PlaceGround } from '../../api/experiences';
+import type { GroundedPlace } from './groundLayers';
 import { experienceColor } from '../../utils/kindColors';
 import { pinLabel } from '../../utils/locationLabel';
 import { ownPoint } from '../../utils/placePosition';
 
 const NO_KIND_TYPES: ReadonlyMap<string, string> = new Map();
+const NO_GROUNDS: Readonly<Record<number, PlaceGround>> = {};
 
 /**
  * The places an object is drawn as: the ones in this region, or all of them when
@@ -65,6 +67,12 @@ export interface MarkerData {
    * `splitPinIconFor`).
    */
   kindColors?: string[];
+  /**
+   * The outline or line the place stands on in place of a coordinate (#2652):
+   * the pin is drawn below its zoom and the ground from it. Absent on a pin
+   * drawn at every zoom.
+   */
+  ground?: PlaceGround;
 }
 
 /**
@@ -149,6 +157,30 @@ function placeMarkers(exp: Experience, places: ExperienceLocation[], objectPoint
   }));
 }
 
+/**
+ * The one pin of a place standing on its own outline or line (ADR-0218 decision
+ * 5): at its pin, which the database put on the outline's surface or on the
+ * line nearest its middle, never at a point a source gave and the place gave up
+ * for its ground. It is the pin of the place's own point, so a row listing that
+ * point for a place below it (`own_point`) folds into it, and it is never
+ * "about here": it stands on the place's own ground.
+ */
+function groundPin(exp: Experience, ground: PlaceGround, locations: ExperienceLocation[] | undefined): Omit<MarkerData, 'kindColors'> {
+  const own = locations?.find(loc => loc.own_point) ?? (locations?.length === 1 ? locations[0] : undefined);
+  return {
+    id: String(exp.id),
+    experienceId: exp.id,
+    experienceIds: [exp.id],
+    locationId: own?.id ?? null,
+    experience: exp,
+    longitude: ground.pin[0],
+    latitude: ground.pin[1],
+    locationName: null,
+    location: own ? { ...own, approximate: null } : null,
+    ground,
+  };
+}
+
 /** A pin as the builder gathers it, before its kinds become colours. */
 interface DrawnPin {
   pin: Omit<MarkerData, 'kindColors'>;
@@ -167,13 +199,13 @@ interface DrawnPin {
  */
 function drawOnce(
   drawn: DrawnPin[], byPoint: Map<number, DrawnPin>, pin: Omit<MarkerData, 'kindColors'>, kinds: ShownKind[],
-): void {
+): DrawnPin {
   const earlier = pin.locationId === null ? undefined : byPoint.get(pin.locationId);
   if (!earlier) {
     const entry = { pin, kinds: [...kinds], merged: false };
     drawn.push(entry);
     if (pin.locationId !== null) byPoint.set(pin.locationId, entry);
-    return;
+    return entry;
   }
   const ownFirst = pin.location?.own_point === true && earlier.pin.location?.own_point !== true;
   earlier.pin = ownFirst
@@ -181,6 +213,31 @@ function drawOnce(
     : { ...earlier.pin, experienceIds: [...earlier.pin.experienceIds, pin.experienceId] };
   earlier.kinds.push(...kinds);
   earlier.merged = true;
+  return earlier;
+}
+
+/**
+ * Every further point of a place standing on its own ground is its pin's too:
+ * each would be drawn at that one pin. So a pin another object drew at one of
+ * them, a whole listing the place's second point, folds into the place's pin,
+ * whichever was drawn first, and opens the place, whose point it is.
+ */
+function foldOwnPoints(
+  byPoint: Map<number, DrawnPin>, folded: Set<DrawnPin>, entry: DrawnPin, locations: ExperienceLocation[] | undefined,
+): void {
+  for (const loc of locations ?? []) {
+    if (!loc.own_point || loc.id === entry.pin.locationId) continue;
+    const other = byPoint.get(loc.id);
+    if (other && other !== entry) {
+      const ids = other.pin.experienceIds.filter(id => !entry.pin.experienceIds.includes(id));
+      entry.pin = { ...entry.pin, experienceIds: [...entry.pin.experienceIds, ...ids] };
+      entry.kinds.push(...other.kinds);
+      entry.merged = true;
+      folded.add(other);
+      for (const [point, drawnAt] of byPoint) if (drawnAt === other) byPoint.set(point, entry);
+    }
+    byPoint.set(loc.id, entry);
+  }
 }
 
 export function buildExperienceMarkers(
@@ -189,6 +246,7 @@ export function buildExperienceMarkers(
   expandedKindNames: Set<string>,
   onlyKindId: number | null = null,
   kindTypes: ReadonlyMap<string, string> = NO_KIND_TYPES,
+  grounds: Readonly<Record<number, PlaceGround>> = NO_GROUNDS,
 ): MarkerData[] {
   // No cap. A cap silently breaks the list-to-map hover for everything past it:
   // the highlight resolves an experience through this set and returns without a
@@ -201,6 +259,7 @@ export function buildExperienceMarkers(
   // searching what the map currently draws.
   const drawn: DrawnPin[] = [];
   const byPoint = new Map<number, DrawnPin>();
+  const folded = new Set<DrawnPin>();
   for (const exp of experiences) {
     // One pin per place, drawn while any of its kinds is shown, in the colours
     // of the kinds it shows (#1245, #1262).
@@ -208,14 +267,42 @@ export function buildExperienceMarkers(
     if (kinds.length === 0) continue;
 
     const locations = locationsByExperience[exp.id];
-    const pins = locations?.length
-      ? placeMarkers(exp, representablePlaces(locations), locations.length)
-      : standInMarkers(exp);
+    // A place standing on its own ground is one pin there; a whole of parts
+    // keeps its parts' pins beside its outline (#2122).
+    const ground = exp.has_parts ? undefined : grounds[exp.id];
+    if (ground) {
+      foldOwnPoints(byPoint, folded, drawOnce(drawn, byPoint, groundPin(exp, ground, locations), kinds), locations);
+      continue;
+    }
+    const pins = locations?.length ? placeMarkers(exp, representablePlaces(locations), locations.length) : standInMarkers(exp);
     for (const pin of pins) drawOnce(drawn, byPoint, pin, kinds);
   }
 
-  return drawn.map(({ pin, kinds, merged }) => ({
+  return drawn.filter(entry => !folded.has(entry)).map(({ pin, kinds, merged }) => ({
     ...pin,
     kindColors: (merged ? mergedKinds(kinds) : kinds).map(kind => experienceColor(kind.kind_id, kind.type)),
   }));
+}
+
+/**
+ * The places drawn as their outline or line (#2652), under the same rule as
+ * their pins: while one of their kinds is shown, in the colour their pin takes.
+ * A whole of parts is drawn as its outline too, its parts' pins over it.
+ */
+export function buildGroundedPlaces(
+  experiences: Experience[],
+  grounds: Readonly<Record<number, PlaceGround>>,
+  expandedKindNames: Set<string>,
+  onlyKindId: number | null = null,
+  kindTypes: ReadonlyMap<string, string> = NO_KIND_TYPES,
+): GroundedPlace[] {
+  const drawn = new Map<number, GroundedPlace>();
+  for (const exp of experiences) {
+    const ground = grounds[exp.id];
+    if (!ground || drawn.has(exp.id)) continue;
+    const [first] = shownKinds(exp, expandedKindNames, onlyKindId, kindTypes);
+    if (!first) continue;
+    drawn.set(exp.id, { experienceId: exp.id, name: exp.name, color: experienceColor(first.kind_id, first.type), ground });
+  }
+  return [...drawn.values()];
 }

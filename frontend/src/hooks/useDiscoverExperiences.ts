@@ -477,6 +477,12 @@ export function useDiscoverExperiences() {
     dropPoint,
     selectedExperienceLocations,
     /**
+     * The outline or line the selected place stands on, from its own locations
+     * read (#2652): a crowded-out place's card is read there, not in the
+     * region's batch, and is marked and framed by it all the same.
+     */
+    selectedExperienceGround: selectedExperienceId ? selectedLocationsData?.ground : undefined,
+    /**
      * The selected object's own location fetch has *settled* — so
      * `selectedExperienceLocations` is as good as it will get, rather than the
      * one-point fallback, which is indistinguishable from a genuine single place.

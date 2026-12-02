@@ -18,10 +18,12 @@ import { useRef, useEffect, useMemo, useState, useCallback } from 'react';
 import { Box, Typography, CircularProgress } from '@mui/material';
 import ExploreIcon from '@mui/icons-material/Explore';
 import * as maplibregl from 'maplibre-gl';
-import type { Experience } from '../../api/experiences';
+import type { Experience, PlaceGround } from '../../api/experiences';
 import type { ActiveView } from '../../hooks/useDiscoverExperiences';
 import { useRegionLocations } from '../../hooks/useRegionLocations';
-import { buildExperienceMarkers, representablePlaces } from '../experienceMarkers/buildMarkers';
+import { buildExperienceMarkers, buildGroundedPlaces, representablePlaces } from '../experienceMarkers/buildMarkers';
+import { buildGroundFeatures, SOURCE_GROUND } from '../experienceMarkers/groundLayers';
+import { GroundCredit } from '../experienceMarkers/GroundCredit';
 import { ownPoint } from '../../utils/placePosition';
 import { DiscoverExperienceList } from './DiscoverExperienceList';
 import { DiscoverHoverCard } from './DiscoverHoverCard';
@@ -33,7 +35,8 @@ import { isWebGLAvailable } from '../../utils/webgl';
 import { SCENE_SOURCES, buildHighlightData, buildMarkerFeatures } from '../experienceMarkers/scene';
 import { useDiscoverMap } from './useDiscoverMap';
 import { useDiscoverHover } from './useDiscoverHover';
-import { frameFocus, frameGeoJson } from '../../utils/mapUtils';
+import { groundedRows, highlightPlaces, shouldFrameSelection, type FlownFor } from './discoverSelection';
+import { frameFocus, frameGeoJson, smartFitBounds } from '../../utils/mapUtils';
 import { foldLabel } from '@tyr/shared/labels';
 import { narrowToType, offeredType, typeChoices } from '../../utils/typeChoices';
 import type { RegionTail } from '../../hooks/useRegionTail';
@@ -84,6 +87,8 @@ interface DiscoverExperienceViewProps {
   selectedExperienceId: number | null;
   /** Locations of the selected experience, for map fly-to */
   selectedExperienceLocations: { id?: number; lng: number; lat: number; name?: string }[] | null;
+  /** The outline or line the selected place stands on, from its own read: a tail place's, which the batch leaves out (#2652). */
+  selectedExperienceGround?: PlaceGround;
   /** That fetch has answered, so the set above is real rather than the fallback. */
   selectedLocationsResolved: boolean;
 }
@@ -103,6 +108,7 @@ export function DiscoverExperienceView({
   onOpenPoint,
   selectedExperienceId,
   selectedExperienceLocations,
+  selectedExperienceGround,
   selectedLocationsResolved,
 }: DiscoverExperienceViewProps) {
   // A batch of its own, and deliberately: `includeChildren` is part of the query
@@ -112,7 +118,7 @@ export function DiscoverExperienceView({
   // leaves every object assigned to a descendant region, which is what a curator's
   // hand assignment writes, with no places at all: drawn as the single stand-in
   // pin this whole change exists to remove.
-  const { locationsByExperience, locationsResolved } =
+  const { locationsByExperience, groundsByExperience, locationsResolved } =
     // A section's points come with the batch whether or not it is open: the
     // markers are built for the rows on show, so they draw nothing until the
     // section opens, and opening it asks for nothing new.
@@ -131,17 +137,36 @@ export function DiscoverExperienceView({
    */
   const selectedFromMapIdRef = useRef<number | null>(null);
   /** The object this map last flew to, so a redraw of the same one does not. */
-  const flownForRef = useRef<number | null>(null);
+  const flownForRef = useRef<FlownFor | null>(null);
   /** The selection those two marks were made for — see the effect that clears them. */
   const flySelectionRef = useRef<number | null>(null);
 
   /**
-   * Where an object is drawn, for the hover ring: its places, or the place's own
-   * point when the batch holds none of them — and nothing for a whole then,
+   * The outline or line a place stands on (#2652), which it is marked, ringed
+   * and framed at; a whole of parts is marked at its parts. The region's batch
+   * carries it, and the open card's own read does for a place the batch leaves
+   * out, a crowded city's tail.
+   */
+  const groundOf = (expId: number): PlaceGround | undefined => {
+    if (findExperience(expId)?.has_parts) return undefined;
+    if (expId !== selectedExperienceId) return groundsByExperience[expId];
+    return groundsByExperience[expId] ?? selectedExperienceGround;
+  };
+  const selectedGround = selectedExperienceId == null ? undefined : groundOf(selectedExperienceId);
+  const selectedGroundRef = useRef(selectedGround);
+  selectedGroundRef.current = selectedGround;
+
+  /**
+   * Where an object is drawn, for the hover ring: the pin of the ground it
+   * stands on, its places, or the place's own point when the batch holds none
+   * of them — and nothing for a whole then,
    * which has no point of its own (#2122).
    */
   const drawnCoordsRef = useRef((_expId: number): [number, number][] => []);
   drawnCoordsRef.current = (expId: number): [number, number][] => {
+    // Marked at its pin, not at the point it gave up for it.
+    const ground = groundOf(expId);
+    if (ground) return [ground.pin];
     // A selected object is not drawn from the region batch here — it leaves the
     // marker source and the highlight layer draws it from the per-experience
     // fetch, every place it has. Ringing the batch's set for it would mark one of
@@ -226,6 +251,12 @@ export function DiscoverExperienceView({
   const types = useMemo(() => typeChoices(experiences), [experiences]);
   const activeType = offeredType(types, typeFilter);
   const typedExperiences = useMemo(() => narrowToType(experiences, activeType), [experiences, activeType]);
+  // The outlines and lines the map draws: the rows on show, and the open card's
+  // place when the list leaves it out.
+  const drawnGrounds = useMemo(() => groundedRows(
+    [...typedExperiences, ...noLonger.shown], groundsByExperience,
+    selectedExperienceId == null ? undefined : findExperience(selectedExperienceId), selectedGround,
+  ), [typedExperiences, noLonger.shown, groundsByExperience, selectedExperienceId, findExperience, selectedGround]);
 
   // Client-side search filtering. Both sides folded, so a search finds what
   // the screen shows whatever the row holds (#835).
@@ -272,9 +303,13 @@ export function DiscoverExperienceView({
   openPointRef.current = onOpenPoint ?? null;
 
   // ── Map init (once) ──
+  // The instance as state too, for the ground's credit, which is a control of
+  // the map and has to render once the map exists.
+  const [discoverMap, setDiscoverMap] = useState<maplibregl.Map | null>(null);
   useDiscoverMap({
     mapContainerRef,
     mapRef,
+    onMap: setDiscoverMap,
     selectedFromMapIdRef,
     movedByReaderRef,
     mapHoverCallbackRef,
@@ -296,8 +331,14 @@ export function DiscoverExperienceView({
       // After resize settles, re-center on selected experience locations
       clearTimeout(debounceTimer);
       debounceTimer = setTimeout(() => {
+        const ground = selectedGroundRef.current;
         const locs = selectedLocsRef.current;
-        if (locs && locs.length > 0) {
+        if (ground) {
+          smartFitBounds(map, ground.extent, {
+            anchorPoint: ground.pin, padding: 60, duration: 400, minZoom: 0,
+            maxZoom: Math.max(ground.shape_min_zoom, 12),
+          });
+        } else if (locs && locs.length > 0) {
           if (locs.length === 1) {
             map.easeTo({ center: [locs[0].lng, locs[0].lat], duration: 400 });
           } else {
@@ -336,7 +377,13 @@ export function DiscoverExperienceView({
       const markers = buildExperienceMarkers(
         visibleExperiences, locationsByExperience, NO_KIND_FILTER,
         // A kind's view draws every pin in that kind's colour (#1262).
-        activeView?.kindId ?? null);
+        activeView?.kindId ?? null, undefined, drawnGrounds.grounds);
+      // An area or a line as itself from its zoom (#2652), the selected one too:
+      // its outline is what the reader selected.
+      const ground = map.getSource(SOURCE_GROUND) as maplibregl.GeoJSONSource | undefined;
+      ground?.setData(buildGroundFeatures(buildGroundedPlaces(
+        drawnGrounds.rows, drawnGrounds.grounds, NO_KIND_FILTER, activeView?.kindId ?? null,
+      )));
 
       // The features Map mode builds from the same markers: the handlers
       // resolve an object through `properties.experienceId`, and the layer
@@ -386,7 +433,7 @@ export function DiscoverExperienceView({
     // own snapshot and each evaluating the fit.
     map.on('load', updateData);
     return () => { map.off('load', updateData); };
-  }, [typedExperiences, noLonger.shown, experienceSet, selectedExperienceId, locationsByExperience, locationsResolved, activeView?.kindId]);
+  }, [typedExperiences, noLonger.shown, experienceSet, selectedExperienceId, locationsByExperience, locationsResolved, activeView?.kindId, drawnGrounds]);
 
   // The frame of the selected whole's places, for a selection whose places
   // did not arrive (#2122): the list's row or the tail's carries it.
@@ -418,11 +465,7 @@ export function DiscoverExperienceView({
       // drawn, and its hover names no place, since the panel has no row to
       // light for one. Its index in the list stood in once, and the panel reads
       // that number as a location id — another place's, or nobody's.
-      source.setData(buildHighlightData((selectedExperienceLocations ?? []).map((loc, i) => ({
-        coordinates: [loc.lng, loc.lat],
-        locationId: loc.id ?? null,
-        name: loc.name || `Location ${i + 1}`,
-      }))));
+      source.setData(buildHighlightData(highlightPlaces(selectedGround, selectedExperienceLocations)));
     };
 
     if (map.getSource(SCENE_SOURCES.highlight)) {
@@ -442,21 +485,24 @@ export function DiscoverExperienceView({
     // And skipped when the selection has not changed, so a redraw of the same
     // selection moves nothing.
     const flyTimer = setTimeout(() => {
-      // Nothing to fly to yet: the set on hand is the one-point fallback, which
-      // is indistinguishable from a genuine single place. Flying now frames that
-      // point and the next run frames the real places — two animations decided by
-      // how long the fetch took. "Settled" rather than "has data", so a failed
+      // When to frame, and when a redraw or a map click must not, is
+      // `shouldFrameSelection`'s. "Settled" rather than "has data", so a failed
       // fetch still frames the fallback instead of leaving the map still.
-      if (!selectedLocationsResolved) return;
-      if (selectedFromMapIdRef.current === selectedExperienceId) return;
-      if (flownForRef.current === selectedExperienceId) return;
-      // Nothing to frame yet: the places can settle empty, a failed fetch,
-      // before the row that carries the frame arrives, as a shared link's
-      // does. Latching now would refuse that frame when it comes.
       const places = selectedExperienceLocations?.length ? selectedExperienceLocations : null;
-      if (!places && !selectedFocus) return;
-      flownForRef.current = selectedExperienceId;
-      if (places) {
+      if (selectedExperienceId == null || !shouldFrameSelection({
+        selectedId: selectedExperienceId, resolved: selectedLocationsResolved,
+        fromMapId: selectedFromMapIdRef.current, flown: flownForRef.current,
+        hasGround: !!selectedGround, hasPlaces: !!places, hasFocus: !!selectedFocus,
+      })) return;
+      flownForRef.current = { id: selectedExperienceId, onGround: !!selectedGround };
+      if (selectedGround) {
+        // Framed whole, through its anchor across the antimeridian, close
+        // enough to be drawn as itself.
+        smartFitBounds(map, selectedGround.extent, {
+          anchorPoint: selectedGround.pin, padding: 60, duration: 800, minZoom: 0,
+          maxZoom: Math.max(selectedGround.shape_min_zoom, 12),
+        });
+      } else if (places) {
         if (places.length === 1) {
           map.flyTo({
             center: [places[0].lng, places[0].lat],
@@ -477,7 +523,7 @@ export function DiscoverExperienceView({
       clearTimeout(flyTimer);
       map.off('load', updateHighlight);
     };
-  }, [selectedExperienceLocations, selectedExperienceId, selectedLocationsResolved, selectedFocus]);
+  }, [selectedExperienceLocations, selectedExperienceId, selectedLocationsResolved, selectedFocus, selectedGround]);
 
 
   const handleVisitedToggle = useCallback(
@@ -499,7 +545,12 @@ export function DiscoverExperienceView({
       {/* Map — always visible, takes remaining height */}
       <Box sx={{ flex: activeView ? '0 0 45%' : 1, minHeight: 200, position: 'relative' }}>
         {isWebGLAvailable() ? (
-          <div ref={mapContainerRef} style={{ width: '100%', height: '100%' }} />
+          <>
+            <div ref={mapContainerRef} style={{ width: '100%', height: '100%' }} />
+            {/* The map is built after the first render, so the credit draws
+                from the instance `useDiscoverMap` reports through `onMap`. */}
+            <GroundCredit map={discoverMap} />
+          </>
         ) : (
           <MapUnavailable detail="The experiences below are the same ones the map would pin, and stay fully browsable." />
         )}

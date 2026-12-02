@@ -34,7 +34,7 @@
       "name": "startup shared chunk (gzip)",
       "path": "dist/assets/startup-*.js",
       "gzip": true,
-      "limit": "152 kB"
+      "limit": "155 kB"
     },
     {
       "name": "map library chunk (gzip)",

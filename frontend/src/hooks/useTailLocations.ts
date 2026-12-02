@@ -8,6 +8,10 @@
  * place has no point of its own (#2122). Map mode's experience provider holds
  * them, so the list and the map read one answer.
  *
+ * A tail place standing on its own outline or line (#2652) is drawn as it too:
+ * the same read carries its ground, which the batch's `groundsByExperience`
+ * holds for the places the list shows.
+ *
  * The open card's points are read on their own, from the place's own read with
  * `in_region` asked of the region, once its card opens — one request where the
  * card already makes two, never one per row, since every one of them is under
@@ -20,7 +24,7 @@
 import { useMemo, useState } from 'react';
 import { useQueries, type QueryObserverResult } from '@tanstack/react-query';
 import {
-  fetchExperienceLocations, type ExperienceLocationsResponse, type RegionExperienceLocation,
+  fetchExperienceLocations, type ExperienceLocationsResponse, type PlaceGround, type RegionExperienceLocation,
 } from '../api/experiences';
 import { queryKeys } from '../api/queryKeys';
 
@@ -51,11 +55,17 @@ function asRegionPoints(answer: ExperienceLocationsResponse): RegionExperienceLo
     }));
 }
 
+/** What the opened tail cards hold, by place id: their points, and the ground of one standing on its own. */
+export interface TailLocations {
+  points: Readonly<Record<number, RegionExperienceLocation[]>>;
+  grounds: Readonly<Record<number, PlaceGround>>;
+}
+
 /** By place id, the points of every tail card opened in this region; `cardId` is the one open now, or null. */
 export function useTailLocations(
   regionId: number | null,
   cardId: number | null,
-): Readonly<Record<number, RegionExperienceLocation[]>> {
+): TailLocations {
   const [opened, setOpened] = useState<{ regionId: number | null; ids: readonly number[] }>({ regionId, ids: [] });
   const ids = opened.regionId === regionId ? opened.ids : [];
   // During render, as the list resets its groups: the card's points are asked
@@ -73,8 +83,13 @@ export function useTailLocations(
   });
 
   return useMemo(() => {
-    const held: Record<number, RegionExperienceLocation[]> = {};
-    for (const answer of answers) if (answer) held[answer.experienceId] = asRegionPoints(answer);
-    return held;
+    const points: Record<number, RegionExperienceLocation[]> = {};
+    const grounds: Record<number, PlaceGround> = {};
+    for (const answer of answers) {
+      if (!answer) continue;
+      points[answer.experienceId] = asRegionPoints(answer);
+      if (answer.ground) grounds[answer.experienceId] = answer.ground;
+    }
+    return { points, grounds };
   }, [answers]);
 }

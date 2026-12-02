@@ -18,6 +18,7 @@ import * as maplibregl from 'maplibre-gl';
 import {
   SCENE_SOURCES, SCENE_MARKER_ORDER, SCENE_OVERLAY_ORDER, EMPTY_FC,
 } from '../experienceMarkers/scene';
+import { GROUND_ORDER, SOURCE_GROUND } from '../experienceMarkers/groundLayers';
 
 /** The cluster bubbles and their counts — the layers only this map has. */
 export const LAYER_CLUSTERS = 'clusters';
@@ -84,10 +85,15 @@ export function addDiscoverMapLayers(map: maplibregl.Map): void {
     // source — and the features' own ids are no better key, for the reason
     // `buildMarkerFeatures` gives.
   });
+  map.addSource(SOURCE_GROUND, { type: 'geojson', data: EMPTY_FC });
   map.addSource(SCENE_SOURCES.highlight, { type: 'geojson', data: EMPTY_FC });
   map.addSource(SCENE_SOURCES.hover, { type: 'geojson', data: EMPTY_FC });
 
   // ── Layers (order matters: bottom → top) ──
+
+  // An area or a line as itself from its zoom, under everything a reader
+  // clicks: a place on the edge of a square keeps its pin over it (#2652).
+  for (const layer of GROUND_ORDER) map.addLayer(layer);
 
   // Cluster circles
   map.addLayer({
