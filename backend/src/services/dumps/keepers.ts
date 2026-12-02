@@ -12,7 +12,7 @@
 
 import type { DumpFile, DumpKey } from './catalog.js';
 import { buildLayer, hasCurrentPlanet, updateLayer } from './osm/layerBuild.js';
-import { latestLayer } from './osm/layerTables.js';
+import { keptLayer } from './osm/layerRules.js';
 import { DEFAULT_EVERY_DAYS } from './osm/layerSchedule.js';
 import { scheduleOf, setScheduleOf, type CopySchedule } from './copySchedule.js';
 import type { ReadOptions } from './read.js';
@@ -182,7 +182,7 @@ const KEEPERS: Partial<Record<DumpKey, Keeper>> = {
   // A build from the newest brings the kept current planet forward; a build
   // from a weekly copy on disk starts the current planet again from it.
   'osm-planet': {
-    title: 'OpenStreetMap layer', feeds: 'The syncs read OpenStreetMap from this layer: a site\'s outline, the named ruins near it, the food and drink around a place.', build: buildLayer, update: updateLayer, canUpdate: hasCurrentPlanet, latest: latestLayer,
+    title: 'OpenStreetMap layer', feeds: 'The syncs read OpenStreetMap from this layer: a site\'s outline, the named ruins near it, the food and drink around a place.', build: buildLayer, update: updateLayer, canUpdate: hasCurrentPlanet, latest: keptLayer,
     schedule: scheduled('osm-planet', DEFAULT_EVERY_DAYS),
     samples: false, fromCopy: true,
   },

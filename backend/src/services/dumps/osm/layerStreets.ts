@@ -46,7 +46,14 @@ export const STREET_HIGHWAYS = [
 ] as const;
 
 /** The cell the cut's polygon is drawn in, in degrees: about 1.1 km of latitude. */
-const CELL = 0.01;
+export const STREET_CELL = 0.01;
+
+/**
+ * How the street lines are cut from the polygon: `osmium extract`'s strategy,
+ * whose `complete_ways` keeps a way that runs past the cells whole, and the
+ * `tags-filter` expressions that keep its highway and place ways.
+ */
+export const STREET_WAYS_CUT = { strategy: 'complete_ways', filter: ['w/highway', 'w/place'] } as const;
 
 const METRES_PER_DEGREE = 111_000;
 
@@ -75,15 +82,15 @@ export async function streetItems(): Promise<StreetItem[]> {
     .sort((a, b) => a.qid.localeCompare(b.qid));
 }
 
-/** The cells within the reach of each item's point, by row: the row's index, then its cells' indexes, in `CELL` degrees. */
+/** The cells within the reach of each item's point, by row: the row's index, then its cells' indexes, in `STREET_CELL` degrees. */
 function cellsByRow(items: readonly StreetItem[]): Map<number, Set<number>> {
   const rows = new Map<number, Set<number>>();
   const dLat = STREET_REACH_M / METRES_PER_DEGREE;
   for (const { lat, lon } of items) {
     const dLon = dLat / Math.max(0.05, Math.cos((lat * Math.PI) / 180));
-    for (let j = Math.floor((lat - dLat) / CELL); j <= Math.floor((lat + dLat) / CELL); j++) {
+    for (let j = Math.floor((lat - dLat) / STREET_CELL); j <= Math.floor((lat + dLat) / STREET_CELL); j++) {
       const row = rows.get(j) ?? new Set<number>();
-      for (let i = Math.floor((lon - dLon) / CELL); i <= Math.floor((lon + dLon) / CELL); i++) row.add(i);
+      for (let i = Math.floor((lon - dLon) / STREET_CELL); i <= Math.floor((lon + dLon) / STREET_CELL); i++) row.add(i);
       rows.set(j, row);
     }
   }
@@ -92,7 +99,7 @@ function cellsByRow(items: readonly StreetItem[]): Map<number, Set<number>> {
 
 /** The rectangles of row `j`: one for each run of cells that touch, as a polygon's one ring. */
 function rowRectangles(j: number, cells: readonly number[]): number[][][][] {
-  const at = (index: number) => Math.round(index * CELL * 1e5) / 1e5;
+  const at = (index: number) => Math.round(index * STREET_CELL * 1e5) / 1e5;
   const rectangle = (first: number, last: number) => {
     const west = at(first), east = at(last + 1), south = at(j), north = at(j + 1);
     return [[[west, south], [east, south], [east, north], [west, north], [west, south]]];
@@ -109,7 +116,7 @@ function rowRectangles(j: number, cells: readonly number[]): number[][][][] {
 }
 
 /**
- * The polygon the build cuts the street lines from: every cell of `CELL`
+ * The polygon the build cuts the street lines from: every cell of `STREET_CELL`
  * degrees within `STREET_REACH_M` of an item's point, the cells of a row
  * joined into one rectangle where they touch. A GeoJSON MultiPolygon, as
  * `osmium extract -p` reads it; null where there is no item.

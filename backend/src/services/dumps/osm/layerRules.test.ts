@@ -1,0 +1,81 @@
+import { readFileSync } from 'node:fs';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+/**
+ * What the OpenStreetMap layer was cut by, and what the layer in place needs
+ * once the code cuts it differently: the copy card's *Update* after a change
+ * of the selection or the flex style, and "Up to date" when the layer was cut
+ * by the code that reads it.
+ */
+
+const latest = vi.hoisted(() => ({ row: null as { dumpDate: string; swappedAt: Date; rules: string | null } | null }));
+vi.mock('./layerTables.js', () => ({ latestLayer: vi.fn(async () => latest.row) }));
+vi.mock('../../../db/index.js', () => ({ pool: { query: vi.fn() } }));
+
+const { currentLayerRules, keptLayer, LAYER_STYLE, layerInputs, layerRulesOf, whatTheLayerNeeds } = await import('./layerRules.js');
+const { drawnFile, selectionFile } = await import('./layerSelection.js');
+
+/** The selection before a World Heritage site's area was read by its number (ADR-0233): the same, without `ref:whc`. */
+const withoutRefWhc = (selection: string) => selection.split('\n').filter(line => line !== 'nwr/ref:whc').join('\n');
+
+describe('the digest of what the layer is cut by', () => {
+  it('is the same for the same inputs', async () => {
+    expect(layerRulesOf(await layerInputs())).toBe(layerRulesOf(await layerInputs()));
+  });
+
+  it('moves with the style, the selection, the drawn rule, the street lines and the cut', async () => {
+    const inputs = await layerInputs();
+    const current = layerRulesOf(inputs);
+    expect(layerRulesOf({ ...inputs, style: `${inputs.style}\n-- one more line` })).not.toBe(current);
+    expect(layerRulesOf({ ...inputs, selection: withoutRefWhc(inputs.selection) })).not.toBe(current);
+    expect(layerRulesOf({ ...inputs, drawn: inputs.drawn.replace('ref:whc\n', '') })).not.toBe(current);
+    expect(layerRulesOf({ ...inputs, streetReachM: inputs.streetReachM + 1 })).not.toBe(current);
+    expect(layerRulesOf({ ...inputs, streetHighways: inputs.streetHighways.slice(1) })).not.toBe(current);
+    expect(layerRulesOf({ ...inputs, cut: { ...inputs.cut, streetCell: inputs.cut.streetCell * 2 } })).not.toBe(current);
+    expect(layerRulesOf({ ...inputs, cut: { ...inputs.cut, streetWays: { ...inputs.cut.streetWays, strategy: 'simple' } } })).not.toBe(current);
+    expect(layerRulesOf({ ...inputs, cut: { ...inputs.cut, streetWays: { ...inputs.cut.streetWays, filter: ['w/highway'] } } })).not.toBe(current);
+    expect(layerRulesOf({ ...inputs, cut: { ...inputs.cut, pinned: [] } })).not.toBe(current);
+  });
+
+  it('is read from the style on disk and the files the style is handed', async () => {
+    const inputs = await layerInputs();
+    expect(inputs.style).toBe(readFileSync(LAYER_STYLE, 'utf8'));
+    expect(inputs.selection).toBe(selectionFile());
+    expect(inputs.drawn).toBe(drawnFile());
+    expect(inputs.selection).toContain('nwr/ref:whc\n');
+    expect(await currentLayerRules()).toBe(layerRulesOf(inputs));
+  });
+});
+
+describe('what the layer in place needs', () => {
+  beforeEach(() => {
+    latest.row = null;
+  });
+
+  it('needs nothing when it was cut by the code that reads it', async () => {
+    const current = await currentLayerRules();
+    expect(whatTheLayerNeeds(current, current)).toBe('nothing');
+    latest.row = { dumpDate: '2026-12-02', swappedAt: new Date('2026-12-02T23:00:00Z'), rules: current };
+    expect(await keptLayer()).toEqual({ dumpDate: '2026-12-02', swappedAt: new Date('2026-12-02T23:00:00Z'), needs: 'nothing' });
+  });
+
+  it('needs a build when it was cut by another selection or style', async () => {
+    const inputs = await layerInputs();
+    const before = layerRulesOf({ ...inputs, selection: withoutRefWhc(inputs.selection) });
+    expect(whatTheLayerNeeds(before, layerRulesOf(inputs))).toBe('rebuild');
+    latest.row = { dumpDate: '2026-11-30', swappedAt: new Date('2026-11-30T05:00:00Z'), rules: before };
+    expect(await keptLayer()).toMatchObject({ needs: 'rebuild' });
+    latest.row = { ...latest.row, rules: layerRulesOf({ ...inputs, style: `${inputs.style}\n-- one more line` }) };
+    expect(await keptLayer()).toMatchObject({ needs: 'rebuild' });
+  });
+
+  it('takes a layer cut before the digest was recorded as current', async () => {
+    expect(whatTheLayerNeeds(null, await currentLayerRules())).toBe('nothing');
+    latest.row = { dumpDate: '2026-12-02', swappedAt: new Date('2026-12-02T23:00:00Z'), rules: null };
+    expect(await keptLayer()).toMatchObject({ needs: 'nothing' });
+  });
+
+  it('answers no layer where none is in place', async () => {
+    expect(await keptLayer()).toBeNull();
+  });
+});

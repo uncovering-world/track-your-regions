@@ -182,6 +182,12 @@ export function getidOf(ref: string): string | null {
 }
 
 /**
+ * What `osmium getid` cuts beside an object the catalogue names: `-r`, the
+ * nodes and members it is drawn from, so its geometry is whole.
+ */
+export const PINNED_CUT = ['-r'] as const;
+
+/**
  * Every OSM object the catalogue names, as `osmium getid` names them: the
  * object a place's OSM facts were read from and the one its extent was drawn
  * from (`metadata.osm.object` and `extentFrom`, ADR-0059 decision 2). A cached

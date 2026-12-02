@@ -46,17 +46,17 @@
 
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import type { DumpFile, TextReader } from '../catalog.js';
 import { fetchText } from '../fetch.js';
 import { holdVerifiedCopy, type ReadOptions, type ReadResult } from '../read.js';
-import { drawnFile, drawnItems, type DrawnItems, LAYER_DRAWN, LAYER_SELECTION, pinnedObjects, selectionFile } from './layerSelection.js';
+import { drawnFile, drawnItems, type DrawnItems, LAYER_DRAWN, LAYER_SELECTION, PINNED_CUT, pinnedObjects, selectionFile } from './layerSelection.js';
+import { currentLayerRules, LAYER_STYLE } from './layerRules.js';
 import { refillRegionShapes } from './layerShapes.js';
 import { placedByLines, writeLines } from '../../../db/pathWriter.js';
 import { BRIDGES_SOURCE_ID } from '../../sync/bridges/source.js';
 import { placedByOutlines, writeSiteOutlines } from '../../sync/osm/siteOutlines.js';
 import { assignRegionsForExperiences, worldViewsWithGeometry } from '../../sync/regionAssignmentService.js';
-import { STREET_HIGHWAYS, STREET_REACH_M, streetArea, streetItems, streetsFile } from './layerStreets.js';
+import { STREET_HIGHWAYS, STREET_REACH_M, STREET_WAYS_CUT, streetArea, streetItems, streetsFile } from './layerStreets.js';
 import { dropImportProperties, dropNextTable, indexNextTable, MIDDLE_PREFIX, nextStreetLines, nextTableCount, NEXT_TABLE, swapIn } from './layerTables.js';
 import { bringForward, CURRENT_PLANET, dailyState, dropCurrent, firstDiffAfter, readCurrent, type BroughtForward } from './planetCurrent.js';
 import { databaseEnv, OSM2PGSQL, OSM2PGSQL_INPUT, OSMIUM, OSMIUM_OUTPUT, runTool, sideBySide, type ToolResult } from './tools.js';
@@ -66,8 +66,6 @@ export type LayerBuildOptions = ReadOptions & {
   buildId: number; onPhase: (message: string) => void; trial?: boolean;
   onMeasure?: (read: number, total: number) => void;
 };
-
-const STYLE = fileURLToPath(new URL('./layer.lua', import.meta.url));
 
 /** The megabytes of node locations osm2pgsql keeps in memory while it loads; the rest go to its node table. */
 const NODE_CACHE_MB = '4000';
@@ -130,8 +128,8 @@ function streetWaysCut(planet: string, polygon: string, work: string): CutPart {
   const near = join(work, 'near-streets.osm.pbf');
   return async (each) => {
     // Complete ways: a street matched by name that runs past the cells keeps its whole line, not the stretch inside them.
-    await runTool(OSMIUM, ['extract', '-p', polygon, '-s', 'complete_ways', planet, '-o', near, OSMIUM_OUTPUT, '--overwrite'], { signal: each });
-    await runTool(OSMIUM, ['tags-filter', near, 'w/highway', 'w/place', '-o', join(work, STREET_WAYS), OSMIUM_OUTPUT, '--overwrite'], { signal: each });
+    await runTool(OSMIUM, ['extract', '-p', polygon, '-s', STREET_WAYS_CUT.strategy, planet, '-o', near, OSMIUM_OUTPUT, '--overwrite'], { signal: each });
+    await runTool(OSMIUM, ['tags-filter', near, ...STREET_WAYS_CUT.filter, '-o', join(work, STREET_WAYS), OSMIUM_OUTPUT, '--overwrite'], { signal: each });
     await rm(near, { force: true });
     return null;
   };
@@ -196,7 +194,7 @@ async function cutLayer(planet: string, work: string, options: LayerBuildOptions
   // Exit 1 is also osmium's answer to an error reading the data: it is taken
   // as "some objects are gone" only where osmium says so.
   if (named.length) {
-    parts.push((each) => runTool(OSMIUM, ['getid', '-r', '--verbose-ids', planet, '-i', pins, '-o', linked, OSMIUM_OUTPUT, '--overwrite'], { signal: each, exitCodes: [0, 1] }));
+    parts.push((each) => runTool(OSMIUM, ['getid', ...PINNED_CUT, '--verbose-ids', planet, '-i', pins, '-o', linked, OSMIUM_OUTPUT, '--overwrite'], { signal: each, exitCodes: [0, 1] }));
   }
   if (area) {
     const polygon = join(work, 'near-streets.geojson');
@@ -214,7 +212,7 @@ async function cutLayer(planet: string, work: string, options: LayerBuildOptions
 async function loadLayer(cut: string, work: string, pins: string, signal: AbortSignal): Promise<void> {
   await dropNextTable();
   await runTool(OSM2PGSQL, [
-    '--create', '--output=flex', `--style=${STYLE}`, '--slim', '--drop', `--cache=${NODE_CACHE_MB}`,
+    '--create', '--output=flex', `--style=${LAYER_STYLE}`, '--slim', '--drop', `--cache=${NODE_CACHE_MB}`,
     '--middle-schema=workbench', `--prefix=${MIDDLE_PREFIX}`, cut,
   ], {
     signal,
@@ -371,6 +369,8 @@ async function cutAndSwap(
     const planet = await planetOf(options.dumpsDir, work);
     const current = planet.state.timestamp;
     const { cut, pins, items, pinned, gone, streets } = await cutLayer(planet.path, work, options);
+    // Read beside the load: the style on disk is the one osm2pgsql reads.
+    const rules = await currentLayerRules();
     options.onPhase('Loading the layer into the database...');
     await loadLayer(cut, work, pins, signal);
     const objects = await nextTableCount();
@@ -382,7 +382,7 @@ async function cutAndSwap(
     // is not offered as newer than a layer already brought past it.
     await swapWhenNoRunReads(options, () => swapIn({
       buildId: options.buildId, planetFile: planet.state.base, dumpDate: current.slice(0, 10), replicatedAt: current, objects, pinned, pinnedGone: gone,
-      drawn: LAYER_DRAWN, selection: LAYER_SELECTION, streets, streetsLined: lined.items,
+      drawn: LAYER_DRAWN, selection: LAYER_SELECTION, streets, streetsLined: lined.items, rules,
     }, signal));
     const shapesSaid = await regionShapesFrom(items, options);
     const linesSaid = await linesFrom(current, options);
