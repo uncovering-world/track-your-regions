@@ -5644,55 +5644,69 @@ What the source record names as still unreached — Sanchi, the Thai historical 
 curator's row or the regional tier's (#881).
 
 **The extent.** Where OSM drew a polygon around the ruin — 516 of the 651 items with a ruin
-signal have one — the run stores it in `experiences.boundary`, the first run ever to write that
-column, with `area_km2` measured from the same geometry in the same statement so the two can
-never disagree (#763). **A designated outline first, then the most ground**, among the item's
-ruin objects and the protected areas drawn around them: an object carrying `heritage=*` is one a
-heritage body drew a line around, and among those — or among all the candidates where none is
-designated — the polygon covering the most ground is drawn (`largestByArea`, a shoelace area over
-the WKT, good for ranking and stored nowhere). The Nazca Lines are why on both counts: the ruin
-object traces one group of geoglyphs at 0.0015 km², the World Heritage zone (`heritage=1`)
-774 km², and the outer archaeological reserve — four corners nobody designated — 5,638 km² (all
-three by the writer's own expression on the dev database, 2026-09-14); the zone is what a reader is
-asking to see. Replayed on the mirror's answers for the 836 items with an extent (the same day),
-ground and text length disagree on twenty, and ground is right where they do (Sarmizegetusa Regia,
-Preah Khan, Tintern Abbey) except at Nazca, which the designation settles.
-`ST_MakeValid` alone is not enough (a polygon with a dangling spike comes
-back as a `GeometryCollection`, which will not go into a `MultiPolygon` column), so the
-expression is
-`ST_Multi(ST_CollectionExtract(ST_MakeValid(ST_GeomFromText($n, 4326)), 3))`, with an empty
-result stored as no extent rather than a shape with no area. **The extent is not held by the gate**, and that is deliberate: an outline is what somebody
-surveyed rather than a claim about the place, so it follows the source the way a find's discovery
-place does, and `metadata.osm` — which the run owns and re-derives every pass — stays true of the
-polygon the row holds. Held, a published site would keep the first run's outline for ever while
-its provenance moved on. **Not held, and not silent**: the change set compares the outline by a
-hash of the geometry the writer stores (`BoundarySnapshot` in `changeSet.ts`; the incoming WKT is
-hashed through the statement's own `EXTENT_OF` expression, so a polygon PostGIS merely rewrote is
-no change), and a re-traced polygon is a `boundary` change record — minor, carrying the area
-before and after, filed as written even on a held row because it was — that a dry run previews and
-the sync report shows as "Extent 5.7 ha → 6.1 ha". A curator's claim on `boundary` still refuses
-the run, as it does for every column, and is reported as a curated conflict; no screen writes one
-today, and the screen that does will have to decide what becomes of `metadata.osm` beside a shape
-the run may not touch.
-**The outline is its drawer's** (ADR-0146, #1968). A place is one row whatever kinds offer it, so
-the place records which source drew its outline (`boundary_source_id`). The rule has two halves:
+signal have one — the run writes it as Archaeology's outline of the place, a view on its own
+record (`record_geometries`, role `outline`, ADR-0232 decision 2), through the table's one writer
+(`db/recordGeometryWriter.ts`, called after the upsert on the same connection). **A designated
+outline first, then the most ground**, among the item's ruin objects and the protected areas drawn
+around them: an object carrying `heritage=*` is one a heritage body drew a line around, and among
+those — or among all the candidates where none is designated — the polygon covering the most
+ground is drawn (`largestByArea`, a shoelace area over the WKT, good for ranking and stored
+nowhere). The Nazca Lines are why on both counts: the ruin object traces one group of geoglyphs at
+0.0015 km², the World Heritage zone (`heritage=1`) 774 km², and the outer archaeological reserve —
+four corners nobody designated — 5,638 km² (all three by the writer's own expression on the dev
+database, 2026-09-14); the zone is what a reader is asking to see. Replayed on the mirror's
+answers for the 836 items with an extent (the same day), ground and text length disagree on
+twenty, and ground is right where they do (Sarmizegetusa Regia, Preah Khan, Tintern Abbey) except
+at Nazca, which the designation settles.
+`ST_MakeValid` alone is not enough (a polygon with a dangling spike comes back as a
+`GeometryCollection`, which will not go into a `MultiPolygon` column), so the writer stores
+`ST_Multi(ST_CollectionExtract(ST_MakeValid(geom), 3))` (`viewGeometrySql`), and an empty result as
+no outline rather than a shape with no area. The view carries what it was read from: the object
+(`object_refs`, `way/152327656`, from `metadata.osm.extentFrom`), the tag where the outline is the
+verdict's object, the door and the instant (`extentDoor` and `extentReadAt` where the extent came
+through another door than the verdict). **The outline is not held by the gate**, and that is
+deliberate: it is what somebody surveyed rather than a claim about the place, so it follows the
+source the way a find's discovery place does. Held, a published site would keep the first run's
+outline for ever while its provenance moved on. **Not held, and not silent**: the change set
+compares the source's own outline by a hash of the geometry the writer stores (`BoundarySnapshot`
+in `changeSet.ts`; the incoming WKT is hashed through the writer's own expression, so a polygon
+PostGIS merely rewrote is no change), and a re-traced polygon is a `boundary` change record —
+minor, carrying the area before and after, filed as written even on a held row because it was —
+that a dry run previews and the sync report shows as "Extent 5.7 ha → 6.1 ha".
 
-- A run whose source reads no extents leaves the outline as it is, in the write and in the diff.
-  Only the Archaeology site door declares that it reads them (`readsExtents`).
-- A source that reads extents replaces or clears only an outline it drew, or one no source holds.
-  It never touches another source's outline.
+**Each source's outline is its own, and the place shows one** (ADR-0232 decision 2, ADR-0146).
+`experiences.boundary` and `area_km2` are a copy of the outline view the place shows
+(`boundary_view_id`), and `path` of its line view (`path_view_id`); `place_ground_views()`
+(`db/init/08-ground.sql`) is their one writer, run by trigger when a view, a curator's choice
+(`experience_view_choices`, field `outline` or `line`), a claim or the order of the sources
+changes (`ground_follows_source_order()`: an admin's reorder in the panel shows the Qutb
+complex's dig before its list outline once Archaeology comes first), and the
+`experiences_outline_has_view` and `experiences_line_has_view` CHECKs refuse an outline held
+without its view. The shown view is the record a curator chose, else the source first in display
+order (`experience_sources.display_priority`: the World Heritage list before Archaeology before
+Bridges before Squares). So:
 
-An owner whose membership left the place holds no outline there, and a curator's separation moves
-the outline with its drawer's membership (`insertSeparatedExperience`). Which of two drawing
-sources' outlines a place shows will be a curator's choice, on the sources card, once a second kind
-draws (ADR-0146 decision 3, Epic #1969). Migration 170 names the Archaeology source as the owner of
-every outline stored before it.
+- A run whose source reads no extents never touches an outline, in the write or in the diff. Only
+  the Archaeology site door declares that it reads them (`readsExtents`), and it writes and
+  removes its own record's outline only.
+- A curator's claim on the place's outline or line keeps the view it shows: no run rewrites or
+  removes it, and a run that no longer reads it marks it `missing_since` instead (ADR-0146
+  decision 4). No screen writes a choice or a claim of an outline yet; the questions about two
+  outlines stay deferred until the first refill measures them (`outlines-disagree`,
+  `data-assertions.md`).
+- The view goes with its record: a curator's separation moves the membership and its outline
+  with it (`insertSeparatedExperience`, by the key's cascade), and the place left behind shows its
+  next source's outline or none.
+
+A run whose source reads no extents keeps `metadata.osm` as the place holds it while the place
+shows an outline, so Archaeology's museum door keeps the note its site door wrote.
+
 A polygon over 5,000 vertices is stored whole and **simplified on read** —
 `ST_SimplifyPreserveTopology(…, 0.0002)`, about 20 m at the equator — in the single-experience
 read that already returns `boundary_geojson`. What OSM said is on the row as `metadata.osm`
-(`verdict`, `object`, `tag`, `extentFrom`, `readAt`), a key the run owns: that key, `boundary`
-and `area_km2` are the whole of the OSM-derived part of a site row, kept separable and offered
-under ODbL (ADR-0059 decisions 2 and 3).
+(`verdict`, `object`, `tag`, `extentFrom`, `readAt`), a key the run owns: that key and the
+record's outline view are the whole of the OSM-derived part of a site row, kept separable and
+offered under ODbL (ADR-0059 decisions 2 and 3).
 
 **What a reader sees.** Map mode draws the outline of whichever site is hovered, else whichever
 is selected — a 2 px line and a 15% fill in the kind's colour, under the markers so nothing
@@ -5703,6 +5717,33 @@ Hectares below a square kilometre, square kilometres above, one decimal below te
 a site is something you walk across, and Troy's excavations measure 5.7 ha (Machu Picchu's 11.5),
 both read off OpenStreetMap's polygons on 2026-09-14 with the expression the writer stores them
 by.
+
+**A World Heritage site's and a square's outline** come from the OpenStreetMap layer, read after
+each build onto the record of the source that names the place (`services/sync/osm/siteOutlines.ts`,
+ADR-0232 decision 2), as a bridge's line is:
+
+- **A World Heritage site**: the areas tagged with its number (`ref:whc=233`, or `233rev` for an
+  extension of the same property), joined into one outline: the Qutb complex's way 818709474. A
+  component's own reference (`1360-063K`) is the component's and is not read, nor is an area that
+  only carries one of the site's items, which is as often the park or the town around it. On the
+  development catalogue 656 of the 1,277 sites have an area object tagged with their number.
+- **A square** (a Squares & streets record of type `square`): the areas carrying its item, or drawn
+  as its line (`street_item`), within 1 km of its point: Naqsh-e Jahan Square's relation 15540548.
+  An area of the same item in another city is not its surface.
+
+Only area geometry is an outline, never a hull (ADR-0233): a closed way, or a multipolygon or
+boundary relation. Museum Island's is its own way 330840129 (`ref:whc=896`), not Berlin's
+monument ensemble, relation 7392626. A site relation groups objects and draws nothing itself, and
+the layer keeps its members as points, so a site that carries its number only on one, as Bremen's
+Town Hall and Roland do on relation 16138006, holds no outline from the layer and stays a pin:
+180 sites on the development layer, named by `outline-only-in-a-site-relation` until the layer
+keeps a site relation's members whole (#2742). The
+layer keeps these areas whole: `ref:whc` is in its selection and in the drawn rule, and the
+squares' items are among the items it keeps whole (`surfaced`, `layerSelection.ts`). Whether a
+place then gives its coordinate up for its outline is `place_ground()`'s (ADR-0218 decision 6). The
+view names the objects it was read from (`way/818709474`) and, for a site, the tag
+(`ref:whc=233`), for the line under the outline the reader sees ("© OpenStreetMap contributors",
+ADR-0059 decision 3).
 
 **A find with no place of discovery is proposed for the site its own coordinate stands on** (#2242).
 Many finds name no find spot (`found_at_item`): the Dendera zodiac, cut from a chapel ceiling of the Temple of Hathor
@@ -7441,7 +7482,7 @@ states the rule, one basis per row:
 | `basis` | The place is in | Example |
 |---|---|---|
 | `area` | every leaf holding at least 1% of its outline, when the outline holds its point or lies within 1 km of it (`outline_reaches_place()`) | the Theban Necropolis in Luxor as well as Qina; not the Pergamon Altar in Izmir, whose outline is the ancient city's, 1,827 km from the altar |
-| `line` | every leaf holding at least 1% of its line (`experiences.path`, read from the OpenStreetMap layer for the places Bridges & engineering marvels offers, ADR-0212) | the Øresund Bridge in Hovedstaden and Skåne, the Channel Tunnel in England and Hauts-de-France, Itaipu in Paraná as well as Alto Paraná |
+| `line` | every leaf holding at least 1% of its line (`experiences.path`, the line view it shows, read from the OpenStreetMap layer for the places Bridges & engineering marvels offers, ADR-0212) | the Øresund Bridge in Hovedstaden and Skåne, the Channel Tunnel in England and Hauts-de-France, Itaipu in Paraná as well as Alto Paraná |
 | `nearest` | for a place none of whose own points a region holds and with no outline or line placing it, the leaf nearest each point within 25 km, when no other leaf lies within 1.5 times that distance | the Island of Gorée in Dakar, the Golden Gate Bridge in California; not the Øresund Bridge, 3.1 km from Copenhagen and 4.5 km from Skåne, nor Malpelo, 355 km from the nearest leaf |
 | `record` | for a place with no point of its own, the leaf holding the point its kind record reports (`reported_location`) | Wudang, once its own point goes |
 
@@ -7453,13 +7494,17 @@ the place's other rows becoming `scope`. A reader's list still composes a record
 offered, so a site whose record waits is listed nowhere. Placement places the geometry after the
 points, since `nearest` asks whether a region holds one, and the Archaeology site door names a site
 whose outline it re-traced among what moved. A bridge's line is written after each build of the
-OpenStreetMap layer (`writeLines`, `db/pathWriter.ts`, `dumps.md` § The OpenStreetMap layer), and
-the build then places every place a line decides, whose line changed or not (`placedByLines`). Only the objects that are the structure make it: a
+OpenStreetMap layer onto the bridge's record (`writeLines`, `db/pathWriter.ts`, `dumps.md` § The
+OpenStreetMap layer), and the build then places every place a line decides, whose line changed or
+not (`placedByLines`). A World Heritage site's and a square's own outline are read after it the
+same way (**A World Heritage site's and a square's outline**, under Archaeology above), and the
+build places every place showing an outline, whichever source's, changed or not, and every place
+an outline placed before (`placedByOutlines`). Only the objects that are the structure make it: a
 bridge relation names the river under the bridge, and a dam's reservoir carries the dam's item. A
 line is only as long as the objects carrying the item: the King Fahd Causeway's item is on two ways
 at its Bahraini end, so it stays in Bahrain. The checks `held-by-no-region` (what the nearest
 rule leaves: the open sea and the points between two leaves) and `outline-away-from-its-place`
-(the outlines that place nothing) follow it.
+(every source's outline that places nothing, shown or not) follow it.
 
 On a copy of the development catalogue (2026-11-15) the first placement wrote 7,681 rows (area 4,955
 on 1,645 places, nearest 1,367 on 456, record 1,359 on 453) in 5.3 s and changed the rows of 483
@@ -9589,9 +9634,11 @@ So a write issued before the lock, or on a path that never took it, does not com
 `lockSourcedExperience` is the run's form, found by source and external id.
 
 The table's writers are a closed list the backend lint names (`EXPERIENCE_WRITE_RULES`):
-that module; the run's upsert, missing detection and picture repair; the line a layer build reads
-for a bridge, a tunnel or a dam (`db/pathWriter.ts`, ADR-0212); and the seed. An
-`INSERT INTO` or `UPDATE` of `experiences` anywhere else is refused. Two writers live in the
+that module; the run's upsert, missing detection and picture repair; and the seed. An
+`INSERT INTO` or `UPDATE` of `experiences` anywhere else is refused. A place's outline and line
+are copies of the view it shows, written by `place_ground_views()` in the database, and each
+source's view is written only by `db/recordGeometryWriter.ts` (`RECORD_GEOMETRY_WRITE_RULES`,
+ADR-0232 decision 2). Two writers live in the
 database, as an invariant: `part_site_components()` inserts a serial site's component parts. A
 part's name and coordinate are written by `followTheirPoints` (`db/partFieldsWriter.ts`), with the
 part's picture, subtitle and article; a part that holds a kind of its own is left to name itself

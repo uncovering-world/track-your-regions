@@ -301,7 +301,11 @@ diffs, `dumps/osm/planetCurrent.ts`).
 - *Complies.* The layer built from these files is read with no call of its own: the runs'
   proposal pass of closures and seasons (`services/sync/timeProposals.ts`, #2649) reads the
   `opening_hours` tag from `osm_objects` alone, and the proposal card credits "© OpenStreetMap
-  contributors" under what it quotes, visible without a click (ADR-0059).
+  contributors" under what it quotes, visible without a click (ADR-0059). So are a bridge's line
+  and a World Heritage site's and a square's outline (`db/pathWriter.ts`,
+  `services/sync/osm/siteOutlines.ts`, ADR-0232 decision 2), read after each build from
+  `osm_objects` with no request; an outline is credited by `ExtentLine` wherever it is drawn, and
+  no reader draws a line yet.
 
 ## Other services
 

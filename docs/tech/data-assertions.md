@@ -66,6 +66,9 @@ accepted debt, and a fresh checkout of the code inherits none.
 | places | An object offered to readers with no place a reader can see | invariant |
 | places | Visits recorded against a place no reader-facing read offers | watch |
 | places | A place closed with no end that nobody has checked for six months | invariant |
+| places | A World Heritage site with an outline far larger than the property | invariant |
+| places | Two sources whose outlines of one place disagree | watch |
+| places | A World Heritage site OpenStreetMap only groups, with no outline | watch |
 | regions | An object offered to readers that no region holds | invariant |
 | regions | A place the source still offers that no region holds | invariant |
 | regions | A place whose outline lies away from its point | invariant |
@@ -276,13 +279,45 @@ Malpelo's nearest leaf, 355 km off, is in Panama, and the island is Colombian.
 Measured on world view 5 on 2026-10-18: 33 objects in no region, 28 with a
 suggestion, and the statement takes about 1.5 s; the rule places most of them.
 
-`outline-away-from-its-place` lists the outlines that lie more than 1 km from
-their place's point (`outline_reaches_place()`, the test placement asks before
-an outline places anything). Such an outline is another object of the same
-name, which the Archaeology site door matched by its item: the Pergamon Altar's
-is the ancient city's in Izmir, Trelleborg's the Swedish town's. It places
-nothing, but it is still drawn around a place it is not. 100 on the development
-catalogue on 2026-11-15.
+`outline-away-from-its-place` (`outlineAssertions.ts`) lists every source's
+outline of a place that lies more than 1 km from its point, the one the place
+shows or not (`record_geometries`, ADR-0232 decision 2; `outline_reaches_place()`,
+the test placement asks before an outline places anything). The point is the
+place's coordinate, else the one it would take back (`place_reference_point()`).
+Such an outline is another object of the same name, which the source matched by
+its item: the Pergamon Altar's Archaeology outline was the ancient city's in
+Izmir, Trelleborg's the Swedish town's. It places nothing, but it is drawn
+around a place it is not while it is the one shown. 100 on the development
+catalogue on 2026-11-15, before the outlines moved onto their records.
+
+`outline-over-the-inscribed-area` (`outlineAssertions.ts`) lists every
+source's outline of a World Heritage site, shown or not, that covers more than
+three times the area the property was inscribed with
+(`record_heritage_inscriptions.area_ha`, `OVER_THE_INSCRIBED_AREA`): the outline
+is then most likely the buffer zone or a park around the property, which is
+never a place's outline (ADR-0218 decision 6). On the development catalogue
+Archaeology's outline of Mount Carmel held 36.6 times its inscribed caves,
+Bet She'arim's 6.2 times and Copan's 4.1 times: 3 of the 94 sites with an
+outline then; the area OpenStreetMap tags with Mount Carmel's number is the
+caves' 1.6 ha, which the site shows once the layer is read. A developer looks at
+the object the outline was read from; no source gives a buffer zone apart yet.
+
+`outlines-disagree` (`outlineAssertions.ts`) is a number to watch: the pairs of
+two sources' outlines of one place that share less than half of the land they
+hold between them (`OUTLINES_AGREE_AT`, the intersection over the union on the
+spheroid), as Copan's dig against its property once both are held. The place
+shows one of them, the first source in display order unless a curator chose,
+and no question asks about the other (ADR-0232 decision 2): how often this
+happens once the outlines are refilled decides whether they need one.
+
+`outline-only-in-a-site-relation` (`outlineAssertions.ts`) is a number to watch
+too: the World Heritage sites that hold no outline while OpenStreetMap carries
+their number only on a `type=site` relation, which groups the site's buildings
+and draws no area itself (ADR-0233 decision 2). Its members that are areas are
+the site's ground, but the layer keeps them as points, so the site stays a pin
+until it keeps them whole (#2742): Bremen's Town Hall and Roland, whose relation
+16138006 groups the Roland and the Town Hall, among 180 sites on the development
+layer on 2026-12-02.
 
 `place-regions-out-of-step` (`unplacedAssertions.ts`) holds a place's
 region rows to what their points and its geometry give (ADR-0197, ADR-0207). Nothing writes a place's
