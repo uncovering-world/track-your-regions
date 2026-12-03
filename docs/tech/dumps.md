@@ -1074,8 +1074,8 @@ catalogue asks about into `osm_objects`, with every tag, the full geometry
 of what a kind draws, of the objects that carry an item `drawnItems`
 lists and of the lines of Squares & streets' candidates, and a point for
 everything else (ADR-0134, ADR-0136, ADR-0157, ADR-0194, ADR-0212), refills the store of region shapes from it,
-and reads from it the line of each bridge, tunnel and dam that places it and the outline of each
-World Heritage site and square. It runs in the dump worker, whose image carries osmium
+and reads from it the line of each bridge, tunnel and dam and of each street and promenade that
+places it, and the outline of each World Heritage site and square. It runs in the dump worker, whose image carries osmium
 and osm2pgsql (`tools.ts`: each runs as a child process with its arguments as
 a list, by its absolute path, killed on a cancel). The database password
 reaches osm2pgsql through libpq's environment (`databaseEnv`), never its
@@ -1190,10 +1190,12 @@ command line.
    Wikivoyage, none while no copy is kept; and the items of the places
    Bridges & engineering marvels admits, whose line step 8 reads, `lined`,
    ADR-0212; and the items of the squares Squares & streets admits, whose
-   area step 9 reads, `surfaced`, ADR-0232; an arrival still waiting for a
-   curator is among those two, so a waiting square's review card shows its
-   surface and a waiting bridge holds its line for its placement (no card
-   draws a line yet, #1969), and a refused record is not (`membershipAdmittedInKindSql`, ADR-0235);
+   area step 9 reads, `surfaced`, ADR-0232; and the items of the streets and
+   promenades it admits, whose ways, relations and pedestrian areas step 8
+   reads as their line wherever they run, `streetLined`, ADR-0240; an arrival
+   still waiting for a curator is among those three, so a waiting square's
+   review card shows its surface and a waiting bridge or street holds its
+   line for its placement, and a refused record is not (`membershipAdmittedInKindSql`, ADR-0235);
    all written as `drawn-items.txt`,
    ADR-0157, ADR-0158), and for a way that is a street item's line (step 4,
    ADR-0194): a point for a node; a
@@ -1281,6 +1283,28 @@ command line.
    kept whole grow from 233 to 1,343 and the objects carrying them from 761
    to 3,327; the statement hands the items to the layer's item index as one
    array, which keeps it at about 60 ms.
+   **A street's line** is read next, in the same step (`writeStreetLines`,
+   `services/sync/osm/streetLines.ts`, ADR-0240), for each street and
+   promenade Squares & streets admits, passed or waiting, onto its record
+   through the same writer: its ways of a street's `highway` type carrying
+   its item by tag or drawn as its line by name (step 4), never a
+   `footway=sidewalk|crossing|traffic_island`, and a footway or path matched
+   by name only where no carriageway of the street is; the open members of
+   its `route`, `street` or `associatedStreet` relation, never a house (a
+   closed member) or an address (a node); and the outer ring of a pedestrian
+   area carrying it. The pieces within about 1 km of each other, east–west
+   as north–south (the longitudes scaled by the cosine of the latitude), that reach
+   within 1 km of its point are the street (`STREET_GAP_DEG`,
+   `STREET_REACH_M`), so a long avenue stays whole and a namesake elsewhere
+   is left out, merged into one `MultiLineString`. A refused street another
+   kind admits keeps the line last read (ADR-0236). The summary says how many
+   streets and promenades hold a line and how many changed, and they are
+   placed with the bridges (`placedByLines`). On build 84 (2026-12-03) the
+   statement takes 0.6 s and lines 733 of the 883 streets and promenades
+   outside #2770's districts from the objects that layer kept whole; the
+   relations, the pedestrian-area relations and the tagged ways past the
+   street cut are whole from the first build whose digest holds
+   `STREET_LINED_ITEMS_SQL`.
 9. **The outlines** (`writeSiteOutlines`, `services/sync/osm/siteOutlines.ts`,
    ADR-0232 decision 2). One statement writes the outline of each World
    Heritage site and each square its kind admits, passed by a curator or
@@ -1483,7 +1507,8 @@ is `whatTheKeptNeeds` (`keepers.ts`). It reads two things:
   with, and what `osmium getid` cuts beside a named object (`STREET_CELL`,
   `STREET_WAYS_CUT`, `PINNED_CUT`), and the statements that choose which
   records' items are kept whole for a line or a surface (`LINED_ITEMS_SQL`,
-  `SURFACED_ITEMS_SQL`, ADR-0235). Nothing is raised by hand: a
+  `SURFACED_ITEMS_SQL`, ADR-0235, and `STREET_LINED_ITEMS_SQL`, ADR-0240).
+  Nothing is raised by hand: a
   change to any of them is a changed digest, and the card asks for *Update*,
   which brings the current planet forward and cuts the layer again with the
   new code. The lists a build reads from the catalogue (the items it draws

@@ -5809,6 +5809,42 @@ view names the objects it was read from (`way/818709474`) and, for a site, the t
 (`ref:whc=233`), for the line under the outline the reader sees ("© OpenStreetMap contributors",
 ADR-0059 decision 3).
 
+**A street's and a promenade's line** come from the OpenStreetMap layer the same way, read after
+each build onto the Squares & streets record of each street and promenade the kind admits, passed or
+waiting (`writeStreetLines`, `services/sync/osm/streetLines.ts`, ADR-0240). The line is what the
+mapper drew as the street, from the objects carrying its item or drawn as its line by name
+(`street_item`, ADR-0194):
+
+- its ways of a street's `highway` type, never a sidewalk, a crossing or a traffic island
+  (`footway=sidewalk|crossing|traffic_island`). A footway, path, cycleway, steps, bridleway or
+  corridor that only its name matches counts only where no carriageway of the street is found:
+  beside a road it is the pavement, while a lane such as The Shambles is its footway. La Rambla is
+  its two carriageways and its pedestrian middle, not the 39 sidewalks and 30 crossings named after
+  it;
+- the open members of its `route`, `street` or `associatedStreet` relation, the carriageways the
+  mapper grouped, never a house (a closed member) or an address (a node). Nevsky Prospect's whole
+  4.5 km is its street relation's;
+- the ring of a pedestrian area carrying it (`highway=*` drawn as an area, `area:highway`), as a
+  bridge's area gives its ring: Stradun is a 3,451 m² area.
+
+Only the pieces within about a kilometre of each other, east–west as north–south (the longitudes
+scaled by the cosine of the street's latitude), that reach within 1 km of the place's point
+are the street (`STREET_GAP_DEG`, `STREET_REACH_M`), so Broadway's 39 km stay whole and a way of the
+same item in another town (a Národní 290 km from Prague's) is no part of it. The pieces are merged
+into one `MultiLineString`, and the view names the objects for the "© OpenStreetMap contributors"
+credit. A street is a line (`default_shape()`), so where its line passes within 5 km of its point
+the place gives up its coordinate, is pinned on the line nearest its middle, is drawn as the line
+from the zoom its frame reads at, and is placed by it (`placedByLines`). A street the layer cannot
+draw stays a pin: Nanjing Road and Bond Street, whose ways OpenStreetMap names otherwise and does
+not tag. The layer keeps the objects carrying these items whole (`streetLined`,
+`layerSelection.ts`), so a relation and a tagged way beyond the street cut are drawn from the first
+build that keeps them. On the layer of build 84 (2026-12-03), 733 of the kind's 883 streets and
+promenades other than the 13 districts #2770 lists take a line; the 47 only a relation carries, the
+4 only a pedestrian area carries, and the whole length of 85 streets cut at 1 km come with the next
+build, about 782 in all. Four of the districts are drawn as a street until #2770 moves them out
+(Baščaršija, Lipscani, Xita and Brumleby). A refused street keeps the line already read while
+another kind admits its place (ADR-0236).
+
 **A place waiting for a curator is outlined and lined too** (ADR-0235). The layer reads every record
 its kind admits, passed by a curator or still waiting for one (`membershipAdmittedInKindSql`), so a
 square on the review card shows the curator its surface in the card's map (*on the map*, with the
@@ -6873,6 +6909,11 @@ Street and Fifth Avenue are streets a visitor walks.
 classes name, and `street` for a bare thoroughfare or a descent: the Spanish Steps are a stairway, and the
 National Mall a square though an avenue too.
 
+**The ground.** A square is an area, drawn as its own ground from the OpenStreetMap layer
+(**A World Heritage site's and a square's outline**, ADR-0237), and a street or a promenade a line,
+drawn as its ways, relations and pedestrian areas (**A street's and a promenade's line**, ADR-0240),
+both under Archaeology above. A stairway is a point.
+
 **The world bars** are the frame's over the kind's own pool (ADR-0175, `classifyByWorldBars`, as
 for Towers); on the review's extract (2026-11-02) 15 editions, 44,480 readers, and 10,963 where a
 Wikivoyage edition uses the place or it carries an Atlas Obscura place ID. The third bar matters
@@ -7597,7 +7638,7 @@ states the rule, one basis per row:
 | `basis` | The place is in | Example |
 |---|---|---|
 | `area` | every leaf holding at least 1% of its outline, when the outline holds its point or lies within 1 km of it (`outline_reaches_place()`) | the Theban Necropolis in Luxor as well as Qina; not the Pergamon Altar in Izmir, whose outline is the ancient city's, 1,827 km from the altar |
-| `line` | every leaf holding at least 1% of its line (`experiences.path`, the line view it shows, read from the OpenStreetMap layer for the places Bridges & engineering marvels admits, ADR-0212, ADR-0235) | the Øresund Bridge in Hovedstaden and Skåne, the Channel Tunnel in England and Hauts-de-France, Itaipu in Paraná as well as Alto Paraná |
+| `line` | every leaf holding at least 1% of its line (`experiences.path`, the line view it shows, read from the OpenStreetMap layer for the places Bridges & engineering marvels admits and the streets and promenades Squares & streets admits, ADR-0212, ADR-0235, ADR-0240) | the Øresund Bridge in Hovedstaden and Skåne, the Channel Tunnel in England and Hauts-de-France, Itaipu in Paraná as well as Alto Paraná |
 | `nearest` | for a place none of whose own points a region holds and with no outline or line placing it, the leaf nearest each point within 25 km, when no other leaf lies within 1.5 times that distance | the Island of Gorée in Dakar, the Golden Gate Bridge in California; not the Øresund Bridge, 3.1 km from Copenhagen and 4.5 km from Skåne, nor Malpelo, 355 km from the nearest leaf |
 | `record` | for a place with no point of its own, the leaf holding the point its kind record reports (`reported_location`) | Wudang, once its own point goes |
 
@@ -7610,8 +7651,9 @@ offered, so a site whose record waits is listed nowhere. Placement places the ge
 points, since `nearest` asks whether a region holds one, and the Archaeology site door names a site
 whose outline it re-traced among what moved. A bridge's line is written after each build of the
 OpenStreetMap layer onto the bridge's record (`writeLines`, `db/pathWriter.ts`, `dumps.md` § The
-OpenStreetMap layer), and the build then places every place a line decides, whose line changed or
-not (`placedByLines`). A World Heritage site's and a square's own outline are read after it the
+OpenStreetMap layer), and a street's onto its Squares & streets record (`writeStreetLines`,
+**A street's and a promenade's line**, under Archaeology above), and the build then places every
+place a line decides, whose line changed or not (`placedByLines`). A World Heritage site's and a square's own outline are read after it the
 same way (**A World Heritage site's and a square's outline**, under Archaeology above), and the
 build places every place showing an outline, whichever source's, changed or not, and every place
 an outline placed before (`placedByOutlines`). Only the objects that are the structure make it: a
