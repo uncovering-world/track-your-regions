@@ -63,6 +63,8 @@ vi.mock('../hooks/useExperienceContext', async (importOriginal) => ({
     tailGrounds: {},
   }),
 }));
+// The fly-to frames by the points read's ground alone, before any outline is read (ADR-0241).
+vi.mock('../hooks/useGroundsInView', () => ({ useGroundsInView: () => ({}) }));
 vi.mock('../hooks/useRegionLocations', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../hooks/useRegionLocations')>()),
   useRegionLocations: () => ({ locationsByExperience: state.locations, groundsByExperience: state.grounds }),
@@ -137,7 +139,6 @@ describe('a click in the list frames an area or a line whole (#2652)', () => {
   } as Experience;
   const line: PlaceGround = {
     shape: 'line', pin: [12.8216, 55.5764], extent: [12.77, 55.563, 12.896, 55.5855], shape_min_zoom: 7,
-    geometry: { type: 'MultiLineString', coordinates: [[[12.77, 55.5855], [12.896, 55.563]]] },
   };
 
   it('frames the bridge by its extent, not flown to its pin', () => {

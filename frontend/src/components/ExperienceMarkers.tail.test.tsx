@@ -13,13 +13,13 @@ import { render } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HoverProvider } from '../hooks/useHoverContext';
-import type { Experience, PlaceGround, RegionExperienceLocation } from '../api/experiences';
+import type { DrawnGround, Experience, RegionExperienceLocation } from '../api/experiences';
 
 const drawn = vi.hoisted(() => ({ sources: {} as Record<string, GeoJSON.FeatureCollection> }));
 const state = vi.hoisted(() => ({
   tailPlaces: [] as Experience[],
   tailPoints: {} as Record<number, RegionExperienceLocation[]>,
-  tailGrounds: {} as Record<number, PlaceGround>,
+  tailGrounds: {} as Record<number, DrawnGround>,
 }));
 
 vi.mock('react-map-gl/maplibre', () => ({
@@ -73,7 +73,7 @@ const NAVONA = {
   id: 41200, name: 'Piazza Navona', kind_name: 'Squares & streets', kind_id: 9, type: 'square',
   has_parts: false, longitude: 12.4731, latitude: 41.8989,
 } as Experience;
-const NAVONA_GROUND: PlaceGround = {
+const NAVONA_GROUND: DrawnGround = {
   shape: 'area', pin: [12.4731, 41.8989], extent: [12.4727, 41.8970, 12.4735, 41.9006], shape_min_zoom: 12,
   geometry: { type: 'MultiPolygon', coordinates: [[[[12.4727, 41.8970], [12.4735, 41.8970], [12.4735, 41.9006], [12.4727, 41.8970]]]] },
 };
@@ -90,7 +90,7 @@ const part = (id: number, longitude: number, latitude: number) =>
 function drawWith(
   tailPlaces: Experience[],
   tailPoints: Record<number, RegionExperienceLocation[]> = {},
-  tailGrounds: Record<number, PlaceGround> = {},
+  tailGrounds: Record<number, DrawnGround> = {},
 ) {
   state.tailPlaces = tailPlaces;
   state.tailPoints = tailPoints;

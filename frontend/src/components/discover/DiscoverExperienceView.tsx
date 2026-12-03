@@ -18,9 +18,10 @@ import { useRef, useEffect, useMemo, useState, useCallback } from 'react';
 import { Box, Typography, CircularProgress } from '@mui/material';
 import ExploreIcon from '@mui/icons-material/Explore';
 import * as maplibregl from 'maplibre-gl';
-import { standsOnGround } from '../../api/experiences';
-import type { Experience, PlaceGround, StandingGround } from '../../api/experiences';
+import { standsOnGround, withShapes } from '../../api/experiences';
+import type { DrawnGround, Experience, HeldGround, StandingGround } from '../../api/experiences';
 import type { ActiveView } from '../../hooks/useDiscoverExperiences';
+import { useGroundsInView } from '../../hooks/useGroundsInView';
 import { useRegionLocations } from '../../hooks/useRegionLocations';
 import { buildExperienceMarkers, buildGroundedPlaces, representablePlaces } from '../experienceMarkers/buildMarkers';
 import { buildGroundFeatures, SOURCE_GROUND } from '../experienceMarkers/groundLayers';
@@ -89,7 +90,7 @@ interface DiscoverExperienceViewProps {
   /** Locations of the selected experience, for map fly-to */
   selectedExperienceLocations: { id?: number; lng: number; lat: number; name?: string }[] | null;
   /** The outline or line the selected place stands on, from its own read: a tail place's, which the batch leaves out (#2652). */
-  selectedExperienceGround?: PlaceGround;
+  selectedExperienceGround?: DrawnGround;
   /** That fetch has answered, so the set above is real rather than the fallback. */
   selectedLocationsResolved: boolean;
 }
@@ -119,11 +120,18 @@ export function DiscoverExperienceView({
   // leaves every object assigned to a descendant region, which is what a curator's
   // hand assignment writes, with no places at all: drawn as the single stand-in
   // pin this whole change exists to remove.
-  const { locationsByExperience, groundsByExperience, locationsResolved } =
+  const { locationsByExperience, groundsByExperience: regionGrounds, locationsResolved } =
     // A section's points come with the batch whether or not it is open: the
     // markers are built for the rows on show, so they draw nothing until the
     // section opens, and opening it asks for nothing new.
     useRegionLocations(activeView?.regionId ?? null, true);
+  // The map instance as state too, for the ground's credit, which is a control
+  // of the map and has to render once the map exists, and for the outlines and
+  // lines in its view: read over the same places as the batch, descendants
+  // included, so the two maps draw the same grounds at the same zooms (ADR-0241).
+  const [discoverMap, setDiscoverMap] = useState<maplibregl.Map | null>(null);
+  const shapesInView = useGroundsInView(discoverMap, activeView?.regionId ?? null, true);
+  const groundsByExperience = useMemo(() => withShapes(regionGrounds, shapesInView), [regionGrounds, shapesInView]);
   /** Set when the reader themself moved the map — see the fit below. */
   const movedByReaderRef = useRef(false);
   /**
@@ -149,11 +157,14 @@ export function DiscoverExperienceView({
    * carries it, and the open card's own read does for a place the batch leaves
    * out, a crowded city's tail.
    */
-  const groundOf = (expId: number): StandingGround | undefined => {
+  const groundOf = (expId: number): (HeldGround & StandingGround) | undefined => {
     if (findExperience(expId)?.has_parts) return undefined;
-    const ground = expId === selectedExperienceId
-      ? groundsByExperience[expId] ?? selectedExperienceGround
-      : groundsByExperience[expId];
+    // The open card's own read carries its outline or line, which the view
+    // may not have read yet (ADR-0241).
+    const listed: HeldGround | undefined = groundsByExperience[expId];
+    const ground = expId === selectedExperienceId && !listed?.geometry
+      ? selectedExperienceGround ?? listed
+      : listed;
     return standsOnGround(ground) ? ground : undefined;
   };
   const selectedGround = selectedExperienceId == null ? undefined : groundOf(selectedExperienceId);
@@ -307,9 +318,6 @@ export function DiscoverExperienceView({
   openPointRef.current = onOpenPoint ?? null;
 
   // ── Map init (once) ──
-  // The instance as state too, for the ground's credit, which is a control of
-  // the map and has to render once the map exists.
-  const [discoverMap, setDiscoverMap] = useState<maplibregl.Map | null>(null);
   useDiscoverMap({
     mapContainerRef,
     mapRef,

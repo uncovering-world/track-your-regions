@@ -10,13 +10,13 @@
 import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
 import type {
   ExperienceDetail, ExperienceKinds, ExperienceLocationsResponse, ExperiencePicture, ExperienceSearch, ExperiencesByRegionResponse,
-  ExperienceTreasuresResponse, NewBadgesSeen, PlaceGround, RegionExperienceCounts, RegionExperienceLocation,
-  RegionExperienceLocationsResponse, RegionTailResponse, SiteFindsResponse,
+  ExperienceTreasuresResponse, GroundShape, NewBadgesSeen, PlaceGround, RegionExperienceCounts, RegionExperienceLocation,
+  RegionExperienceLocationsResponse, RegionGroundsResponse, RegionTailResponse, SiteFindsResponse,
 } from './client.generated';
 import {
   getExperiencesById, getExperiencesByIdFinds, getExperiencesByIdLocations, getExperiencesByIdPicture,
   getExperiencesByIdTreasures,
-  getExperiencesByRegionByRegionId, getExperiencesByRegionByRegionIdLocations,
+  getExperiencesByRegionByRegionId, getExperiencesByRegionByRegionIdGrounds, getExperiencesByRegionByRegionIdLocations,
   getExperiencesByRegionByRegionIdTail, getExperiencesKinds,
   getExperiencesRegionCounts, getExperiencesSearch, postExperiencesNewBadgesSeen,
 } from './client.generated';
@@ -25,14 +25,14 @@ import {
 // and generated into `client.generated.ts`. Passed on from here, so a component
 // imports a call's answer from the module of the call.
 export type {
-  CommemoratedSubject, Experience, ExperienceDetail, ExperienceKind, ExperienceKinds, ExperienceLocationsResponse, ExperiencePicture,
+  CommemoratedSubject, DrawnGround, Experience, ExperienceDetail, ExperienceKind, ExperienceKinds, ExperienceLocationsResponse, ExperiencePicture,
   ExperienceLocationWithState, ExperienceRegionRef, ExperienceSearch, ExperienceSearchResult,
   ExperiencesByRegionResponse, ExperiencesByRegionResponseCrowdedOutItem, ExperienceTreasure,
-  ExperienceTreasuresResponse, ImageCredit, LinkedPlace, MadeDate, NewBadgesSeen, NoLongerExperience, NoLongerMark, PlaceGround, PlaceMaker,
+  ExperienceTreasuresResponse, GroundShape, ImageCredit, LinkedPlace, MadeDate, NewBadgesSeen, NoLongerExperience, NoLongerMark, PlaceGround, PlaceMaker,
   PlaceTime,
   ClosureMark, SeasonMark,
   RegionExperienceCount,
-  RegionExperienceCounts, RegionExperienceLocation, RegionExperienceLocationsResponse, RegionTailResponse,
+  RegionExperienceCounts, RegionExperienceLocation, RegionExperienceLocationsResponse, RegionGroundsResponse, RegionTailResponse,
   NoLongerWork, SiteFind, SiteFindsResponse, WorkLeft, WorkVenue,
 } from './client.generated';
 
@@ -58,8 +58,29 @@ export type StandingGround = PlaceGround & {
 };
 
 /** Whether `ground` is a place's own outline or line it stands on, rather than a serial object's drawn outline. */
-export function standsOnGround(ground: PlaceGround | undefined): ground is StandingGround {
+export function standsOnGround<G extends PlaceGround>(ground: G | undefined): ground is G & StandingGround {
   return ground?.pin != null && ground.extent != null;
+}
+
+/**
+ * A place's ground as a map holds it: where it stands and from which zoom it
+ * is drawn, from the region's points read, and its outline or line once the
+ * view has read it (ADR-0241). Without `geometry` the place is its pin at
+ * every zoom, so it is never drawn as neither while its outline is on the way.
+ */
+export type HeldGround = PlaceGround & { geometry?: GroundShape };
+
+/** Each place's ground with the outline or line `shapes` holds for it, where it holds one. */
+export function withShapes(
+  grounds: Readonly<Record<number, PlaceGround>>,
+  shapes: Readonly<Record<number, GroundShape>>,
+): Record<number, HeldGround> {
+  const held: Record<number, HeldGround> = {};
+  for (const [id, ground] of Object.entries(grounds)) {
+    const geometry = shapes[Number(id)];
+    held[Number(id)] = geometry ? { ...ground, geometry } : ground;
+  }
+  return held;
 }
 
 // =============================================================================
@@ -178,6 +199,29 @@ export async function fetchRegionExperienceLocations(
   // total falls back to `experience.location_count`.
   return getExperiencesByRegionByRegionIdLocations(regionId, {
     includeChildren: options?.includeChildren === false ? 'false' : undefined,
+  });
+}
+
+/** What the map asks of a region's outlines and lines: a box, `west > east` across the antimeridian, and the whole zoom it draws at. */
+export interface GroundsQuery {
+  box: { west: number; south: number; east: number; north: number };
+  zoom: number;
+}
+
+/**
+ * The outlines and lines of a region's places in view (ADR-0241): those its
+ * points read answers for, drawn as their ground at `zoom`, meeting `box`.
+ * With the session's token, as the points read, whose scope it shares.
+ */
+export async function fetchRegionGrounds(
+  regionId: number,
+  { box, zoom }: GroundsQuery,
+  options?: { includeChildren?: boolean },
+): Promise<RegionGroundsResponse> {
+  return getExperiencesByRegionByRegionIdGrounds(regionId, {
+    includeChildren: options?.includeChildren === false ? 'false' : undefined,
+    bbox: `${box.west},${box.south},${box.east},${box.north}`,
+    zoom,
   });
 }
 

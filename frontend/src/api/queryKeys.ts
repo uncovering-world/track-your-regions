@@ -20,6 +20,7 @@
  * than because a clear happened to run.
  */
 
+import type { GroundsQuery } from './experiences';
 import type { WorldPointsQuery } from './worldPoints';
 
 type Id = number | null | undefined;
@@ -136,6 +137,14 @@ export const queryKeys = {
     regionLocationsIn: (regionId: Id) => ['region-locations', regionId] as const,
     regionLocations: (regionId: Id, includeChildren: boolean) =>
       ['region-locations', regionId, includeChildren] as const,
+    /**
+     * A region's outlines and lines in one view (ADR-0241), under its batch's
+     * key, so every write that refetches the batch refetches them. The box is
+     * snapped (`groundsView.ts`), which makes two views that ask the same
+     * question one cache entry.
+     */
+    regionGrounds: (regionId: Id, includeChildren: boolean, query: GroundsQuery) =>
+      ['region-locations', regionId, includeChildren, 'grounds', query.zoom, query.box] as const,
     worldPointsAll: ['world-points'] as const,
     /**
      * The key a world-points answer is cached under: the whole question,

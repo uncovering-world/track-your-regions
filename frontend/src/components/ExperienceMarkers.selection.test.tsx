@@ -2,7 +2,9 @@
  * How Map mode marks a selected place standing on its own outline (#2763):
  * Meidan Emam, Naqsh-e Jahan Square in Isfahan, is a pin below zoom 11 and its
  * outline from it. Its selection is a ring at its pin while the pin is drawn,
- * and its outline drawn stronger from there, with no ring over its name.
+ * and its outline drawn stronger from there, with no ring over its name. Its
+ * outline is read for the view (ADR-0241): until it arrives the square is its
+ * pin at every zoom, and ringed there.
  *
  * The map is a stub; the sources' data is what is read.
  */
@@ -12,10 +14,10 @@ import { render } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HoverProvider } from '../hooks/useHoverContext';
-import type { Experience, PlaceGround } from '../api/experiences';
+import type { Experience, GroundShape, PlaceGround } from '../api/experiences';
 
 const drawn = vi.hoisted(() => ({ sources: {} as Record<string, GeoJSON.FeatureCollection> }));
-const state = vi.hoisted(() => ({ selectedExperienceId: null as number | null }));
+const state = vi.hoisted(() => ({ selectedExperienceId: null as number | null, shapes: {} as Record<number, unknown> }));
 
 vi.mock('react-map-gl/maplibre', () => ({
   useMap: () => ({ current: undefined }),
@@ -43,6 +45,7 @@ vi.mock('../hooks/useExperienceContext', async (importOriginal) => ({
     tailGrounds: {},
   }),
 }));
+vi.mock('../hooks/useGroundsInView', () => ({ useGroundsInView: () => state.shapes }));
 vi.mock('../hooks/useRegionLocations', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../hooks/useRegionLocations')>()),
   useRegionLocations: () => ({ locationsByExperience: {}, groundsByExperience: { [MEIDAN_EMAM.id]: SQUARE_GROUND } }),
@@ -61,14 +64,15 @@ const SHAH_MOSQUE = {
 } as Experience;
 const SQUARE_GROUND: PlaceGround = {
   shape: 'area', pin: [51.6773, 32.6575], extent: [51.6760, 32.6550, 51.6786, 32.6600], shape_min_zoom: 11,
-  geometry: {
-    type: 'MultiPolygon',
-    coordinates: [[[[51.6760, 32.6550], [51.6786, 32.6550], [51.6786, 32.6600], [51.6760, 32.6600], [51.6760, 32.6550]]]],
-  },
+};
+const SQUARE_SHAPE: GroundShape = {
+  type: 'MultiPolygon',
+  coordinates: [[[[51.6760, 32.6550], [51.6786, 32.6550], [51.6786, 32.6600], [51.6760, 32.6600], [51.6760, 32.6550]]]],
 };
 
-function drawWithSelected(selectedExperienceId: number | null) {
+function drawWithSelected(selectedExperienceId: number | null, shapes: Record<number, GroundShape> = { [MEIDAN_EMAM.id]: SQUARE_SHAPE }) {
   state.selectedExperienceId = selectedExperienceId;
+  state.shapes = shapes;
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={client}>
@@ -98,5 +102,11 @@ describe('a selected square standing on its outline', () => {
     const { highlight, ground } = drawWithSelected(SHAH_MOSQUE.id);
     expect(highlight).toEqual([{ locationId: null, name: null }]);
     expect(ground).toEqual([false, false]);
+  });
+
+  it('is ringed at its pin at every zoom while its outline is on the way, and draws no outline (ADR-0241)', () => {
+    const { highlight, ground } = drawWithSelected(MEIDAN_EMAM.id, {});
+    expect(highlight).toEqual([{ locationId: null, name: null }]);
+    expect(ground).toEqual([]);
   });
 });

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import type * as maplibregl from 'maplibre-gl';
-import type { Experience, ExperienceLocation, PlaceGround, StandingGround } from '../../api/experiences';
+import type { DrawnGround, Experience, ExperienceLocation, StandingGround } from '../../api/experiences';
 import { experienceColor } from '../../utils/kindColors';
 import { buildExperienceMarkers, buildGroundedPlaces } from './buildMarkers';
 import {
@@ -25,7 +25,7 @@ import { POINTER_LAYERS } from './markerUnderPointer';
 const SQUARES = 9;
 const BRIDGES = 8;
 
-const SQUARE_GROUND: StandingGround = {
+const SQUARE_GROUND: DrawnGround & StandingGround = {
   shape: 'area',
   pin: [51.6773, 32.6575],
   extent: [51.6760, 32.6550, 51.6786, 32.6600],
@@ -36,7 +36,7 @@ const SQUARE_GROUND: StandingGround = {
   },
 };
 
-const BRIDGE_GROUND: StandingGround = {
+const BRIDGE_GROUND: DrawnGround & StandingGround = {
   shape: 'line',
   pin: [12.8216, 55.5764],
   extent: [12.7600, 55.5650, 12.8820, 55.5880],
@@ -74,6 +74,17 @@ describe('a place standing on its own outline or line', () => {
     expect(outline.properties).toMatchObject({ fromZoom: 11, shape: 'area' });
   });
 
+  it('stays its pin at every zoom, and draws no ground, until its outline is read for the view (ADR-0241)', () => {
+    const standing = { ...SQUARE_GROUND, geometry: undefined };
+    const waiting = { [square.id]: standing };
+    const [pin] = buildMarkerFeatures(buildExperienceMarkers([square], {}, new Set(), null, undefined, waiting)).features;
+    expect(pin.geometry.coordinates).toEqual(SQUARE_GROUND.pin);
+    expect(pin.properties).not.toHaveProperty('untilZoom');
+    expect(buildGroundedPlaces([square], waiting, new Set())).toEqual([]);
+    expect(groundPinPlace(standing)).not.toHaveProperty('untilZoom');
+    expect(groundPinPlace(SQUARE_GROUND)).toMatchObject({ untilZoom: 11 });
+  });
+
   it('leaves a pin of a place with no ground drawn at every zoom', () => {
     const [pin] = buildMarkerFeatures(buildExperienceMarkers([mosque], {}, new Set(), null, undefined, grounds)).features;
     expect(pin.properties).not.toHaveProperty('untilZoom');
@@ -96,7 +107,7 @@ describe("a serial object's outline (ADR-0239)", () => {
   // The Berlin Modernism Housing Estates: shown by its seven estates, and its
   // outline, an area round each of six of them, drawn under their pins from
   // zoom 10. It holds no pin and no frame of its own.
-  const ESTATES_GROUND: PlaceGround = {
+  const ESTATES_GROUND: DrawnGround = {
     shape: 'none',
     pin: null,
     extent: null,

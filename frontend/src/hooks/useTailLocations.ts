@@ -24,7 +24,7 @@
 import { useMemo, useState } from 'react';
 import { useQueries, type QueryObserverResult } from '@tanstack/react-query';
 import {
-  fetchExperienceLocations, type ExperienceLocationsResponse, type PlaceGround, type RegionExperienceLocation,
+  fetchExperienceLocations, type ExperienceLocationsResponse, type DrawnGround, type RegionExperienceLocation,
 } from '../api/experiences';
 import { queryKeys } from '../api/queryKeys';
 
@@ -58,7 +58,7 @@ function asRegionPoints(answer: ExperienceLocationsResponse): RegionExperienceLo
 /** What the opened tail cards hold, by place id: their points, and the ground of one standing on its own. */
 export interface TailLocations {
   points: Readonly<Record<number, RegionExperienceLocation[]>>;
-  grounds: Readonly<Record<number, PlaceGround>>;
+  grounds: Readonly<Record<number, DrawnGround>>;
 }
 
 /** By place id, the points of every tail card opened in this region; `cardId` is the one open now, or null. */
@@ -84,7 +84,7 @@ export function useTailLocations(
 
   return useMemo(() => {
     const points: Record<number, RegionExperienceLocation[]> = {};
-    const grounds: Record<number, PlaceGround> = {};
+    const grounds: Record<number, DrawnGround> = {};
     for (const answer of answers) {
       if (!answer) continue;
       points[answer.experienceId] = asRegionPoints(answer);

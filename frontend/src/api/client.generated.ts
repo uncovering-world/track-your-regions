@@ -3106,16 +3106,7 @@ export const PlaceGroundShape = {
 } as const;
 
 /**
- * A line on the map, one piece or several, in GeoJSON.
- */
-export interface MultiLineString {
-  type: 'MultiLineString';
-  /** Lines and their [lng, lat] positions. */
-  coordinates: number[][][];
-}
-
-/**
- * An area or a line that stands on its own outline or line in place of a coordinate (ADR-0218 decision 5): Naqsh-e Jahan Square is its outline from zoom 11, the Øresund Bridge its line; or a serial object's outline (ADR-0239): the Berlin Modernism Housing Estates from zoom 10.
+ * An area or a line that stands on its own outline or line in place of a coordinate (ADR-0218 decision 5): Naqsh-e Jahan Square is its outline from zoom 11, the Øresund Bridge its line; or a serial object's outline (ADR-0239): the Berlin Modernism Housing Estates from zoom 10. The outline or line itself is read for the view (`GroundShape`, ADR-0241).
  */
 export interface PlaceGround {
   /** An area drawn as its outline, a line drawn as its line, or a serial object (`none`) whose outline is drawn under its parts' pins. */
@@ -3130,12 +3121,10 @@ export interface PlaceGround {
      * @maximum 9007199254740991
      */
   shape_min_zoom: number;
-  /** The outline or the line, from OpenStreetMap (ADR-0059), without the vertices that move it by less than half a pixel where its frame spans 1,024 pixels, nor less than half a pixel at zoom 18, cut coarser where that leaves over 800 vertices, and with six decimals. */
-  geometry: MultiPolygon | MultiLineString;
 }
 
 /**
- * The ground of each of those objects that stands on its own outline or line, keyed by the object id; an object that holds a coordinate has none here.
+ * The ground of each of those objects that stands on its own outline or line, keyed by the object id; an object that holds a coordinate has none here. Its outline or line is the region's grounds read's, for the view (ADR-0241).
  */
 export type RegionExperienceLocationsResponseGroundsByExperience = {[key: string]: PlaceGround};
 
@@ -3145,8 +3134,35 @@ export type RegionExperienceLocationsResponseGroundsByExperience = {[key: string
 export interface RegionExperienceLocationsResponse {
   /** Every point of every object the region list shows, keyed by the object id. */
   locationsByExperience: RegionExperienceLocationsResponseLocationsByExperience;
-  /** The ground of each of those objects that stands on its own outline or line, keyed by the object id; an object that holds a coordinate has none here. */
+  /** The ground of each of those objects that stands on its own outline or line, keyed by the object id; an object that holds a coordinate has none here. Its outline or line is the region's grounds read's, for the view (ADR-0241). */
   groundsByExperience: RegionExperienceLocationsResponseGroundsByExperience;
+}
+
+/**
+ * A line on the map, one piece or several, in GeoJSON.
+ */
+export interface MultiLineString {
+  type: 'MultiLineString';
+  /** Lines and their [lng, lat] positions. */
+  coordinates: number[][][];
+}
+
+/**
+ * The outline or the line, from OpenStreetMap (ADR-0059), without the vertices that move it by less than half a pixel where its frame spans 1,024 pixels, nor less than half a pixel at the zoom it is read for (zoom 18 on a card), cut coarser where that leaves over 800 vertices, and with six decimals.
+ */
+export type GroundShape = MultiPolygon | MultiLineString;
+
+/**
+ * The outline or line of each object of the region's points read that is drawn as its ground at the zoom asked and meets the box, keyed by the object id.
+ */
+export type RegionGroundsResponseShapesByExperience = {[key: string]: GroundShape};
+
+/**
+ * The outlines and lines of a region's objects in view, from the zoom each is drawn at (ADR-0241).
+ */
+export interface RegionGroundsResponse {
+  /** The outline or line of each object of the region's points read that is drawn as its ground at the zoom asked and meets the box, keyed by the object id. */
+  shapesByExperience: RegionGroundsResponseShapesByExperience;
 }
 
 export type ExperienceDetailNameLocal = {[key: string]: string} | null;
@@ -3730,6 +3746,37 @@ export interface ExperienceLocationWithState {
 }
 
 /**
+ * An area drawn as its outline, a line drawn as its line, or a serial object (`none`) whose outline is drawn under its parts' pins.
+ */
+export type DrawnGroundShape = typeof DrawnGroundShape[keyof typeof DrawnGroundShape];
+
+
+export const DrawnGroundShape = {
+  area: 'area',
+  line: 'line',
+  none: 'none',
+} as const;
+
+/**
+ * A place's ground with its outline or line, as one place's own read carries it.
+ */
+export interface DrawnGround {
+  /** An area drawn as its outline, a line drawn as its line, or a serial object (`none`) whose outline is drawn under its parts' pins. */
+  shape: DrawnGroundShape;
+  /** Where the place stands below `shape_min_zoom`, [lng, lat]: a point on its outline's surface, or the point of its line nearest the middle. Null on a serial object, which has no pin and is drawn by its parts below it. */
+  pin: AnchorPoint | null;
+  /** The frame of the outline or line, which a fly-to fits. Null on a serial object, which is framed by its parts. */
+  extent: FocusBbox | null;
+  /**
+     * The zoom from which the outline or line is drawn: that of the piece of an outline that reads first. A pin below it.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  shape_min_zoom: number;
+  geometry: GroundShape;
+}
+
+/**
  * An object's own points.
  */
 export interface ExperienceLocationsResponse {
@@ -3749,7 +3796,7 @@ export interface ExperienceLocationsResponse {
   /** The region `in_region` was asked about, or null where none was named. */
   regionId: number | null;
   /** The outline or line the object stands on in place of a coordinate, where it does: a crowded-out place's card is read here rather than in its region's batch. */
-  ground?: PlaceGround;
+  ground?: DrawnGround;
 }
 
 /**
@@ -11693,6 +11740,28 @@ export const GetExperiencesByRegionByRegionIdLocationsIncludeChildren = {
   false: 'false',
 } as const;
 
+export type GetExperiencesByRegionByRegionIdGroundsParams = {
+  includeChildren?: GetExperiencesByRegionByRegionIdGroundsIncludeChildren;
+  /**
+   * @maxLength 100
+   * @pattern ^-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?$
+   */
+  bbox: string;
+  /**
+   * @minimum 0
+   * @maximum 24
+   */
+  zoom: number;
+};
+
+export type GetExperiencesByRegionByRegionIdGroundsIncludeChildren = typeof GetExperiencesByRegionByRegionIdGroundsIncludeChildren[keyof typeof GetExperiencesByRegionByRegionIdGroundsIncludeChildren];
+
+
+export const GetExperiencesByRegionByRegionIdGroundsIncludeChildren = {
+  true: 'true',
+  false: 'false',
+} as const;
+
 export type GetExperiencesByIdLocationsParams = {
   /**
    * @maximum 2147483647
@@ -15261,6 +15330,40 @@ export const getExperiencesByRegionByRegionIdLocations = async (regionId: number
     params?: GetExperiencesByRegionByRegionIdLocationsParams, options?: Parameters<typeof apiFetch>[1]): Promise<RegionExperienceLocationsResponse> => {
 
   return apiFetch<RegionExperienceLocationsResponse>(getGetExperiencesByRegionByRegionIdLocationsUrl(regionId,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getGetExperiencesByRegionByRegionIdGroundsUrl = (regionId: number,
+    params: GetExperiencesByRegionByRegionIdGroundsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/experiences/by-region/${encodeURIComponent(String(regionId))}/grounds?${stringifiedParams}` : `/api/experiences/by-region/${encodeURIComponent(String(regionId))}/grounds`
+}
+
+/**
+ * A signed-in caller may get a different answer.
+ * @summary List the outlines and lines of a region's experiences drawn at a zoom within a box, subregions included by default
+ */
+export const getExperiencesByRegionByRegionIdGrounds = async (regionId: number,
+    params: GetExperiencesByRegionByRegionIdGroundsParams, options?: Parameters<typeof apiFetch>[1]): Promise<RegionGroundsResponse> => {
+
+  return apiFetch<RegionGroundsResponse>(getGetExperiencesByRegionByRegionIdGroundsUrl(regionId,params),
   {
     ...options,
     method: 'GET'

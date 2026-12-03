@@ -20,7 +20,7 @@
 import type {
   ExpressionSpecification, FillLayerSpecification, LineLayerSpecification, SymbolLayerSpecification,
 } from 'maplibre-gl';
-import type { PlaceGround } from '../../api/experiences';
+import type { DrawnGround } from '../../api/experiences';
 
 /** The source both maps draw a place's ground from. */
 export const SOURCE_GROUND = 'exp-ground';
@@ -219,7 +219,7 @@ export interface GroundedPlace {
   experienceId: number;
   name: string;
   color: string;
-  ground: PlaceGround;
+  ground: DrawnGround;
 }
 
 /**

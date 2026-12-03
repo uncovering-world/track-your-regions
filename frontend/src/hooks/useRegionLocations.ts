@@ -61,7 +61,9 @@ export function useRegionLocations(
     return result;
   }, [data?.locationsByExperience]);
 
-  // The same, for the ground an area or a line is drawn as from its zoom (#2652).
+  // The same, for the ground an area or a line is drawn as from its zoom (#2652):
+  // where it stands and from which zoom, its outline or line read for the view
+  // (`useGroundsInView`, ADR-0241).
   const groundsByExperience = useMemo<Record<number, PlaceGround>>(() => {
     const result: Record<number, PlaceGround> = {};
     for (const [key, ground] of Object.entries(data?.groundsByExperience ?? {})) result[Number(key)] = ground;

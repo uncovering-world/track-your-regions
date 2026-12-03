@@ -20,7 +20,7 @@ import { createContext, useContext, useState, useMemo, useCallback, useEffect, u
 import { useQuery } from '@tanstack/react-query';
 import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
 import {
-  fetchExperiencesByRegion, type Experience, type ImageCredit, type PlaceGround, type RegionExperienceLocation,
+  fetchExperiencesByRegion, type Experience, type DrawnGround, type ImageCredit, type RegionExperienceLocation,
 } from '../api/experiences';
 import { useAppAddress } from './useAppAddress';
 import { useFoldedCard } from './useFoldedCard';
@@ -123,7 +123,7 @@ interface ExperienceContextType {
    */
   tailPoints: Readonly<Record<number, RegionExperienceLocation[]>>;
   /** By place id, the ground of an opened tail card's place that stands on its own outline or line (#2652). */
-  tailGrounds: Readonly<Record<number, PlaceGround>>;
+  tailGrounds: Readonly<Record<number, DrawnGround>>;
 
   /**
    * The artwork the pointer is over, shown as an overlay on the map.
