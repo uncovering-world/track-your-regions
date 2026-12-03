@@ -36,7 +36,7 @@ vi.mock('../hooks/useExperienceContext', async (importOriginal) => ({
     flyToExperienceId: null,
     clearFlyTo: () => {},
     getExperienceById: (id: number) => [MEIDAN_EMAM, SHAH_MOSQUE].find(place => place.id === id),
-    expandedKindNames: new Set<string>(),
+    foldedKindNames: new Set<string>(),
     noLonger: { shown: [] },
     tail: { places: new Map() },
     tailPoints: {},

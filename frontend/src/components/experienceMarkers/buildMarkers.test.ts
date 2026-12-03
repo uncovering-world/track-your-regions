@@ -130,8 +130,8 @@ describe('a point two listed objects show', () => {
     expect(buildExperienceMarkers([site, cathedral], locations, new Set())).toHaveLength(2);
   });
 
-  it('keeps one kind where the surface shows one', () => {
-    const markers = buildExperienceMarkers([site, cathedral], locations, new Set(['Places of worship']));
+  it('keeps one kind where the reader folded the other', () => {
+    const markers = buildExperienceMarkers([site, cathedral], locations, new Set(['World Heritage Sites']));
     expect(markers.map(m => [m.experienceId, m.experienceIds])).toEqual([[13223, [13223]]]);
   });
 });
@@ -249,15 +249,18 @@ describe('buildExperienceMarkers', () => {
     expect(marker.longitude).toBe(12);
   });
 
-  it('honours the expanded kind filter', () => {
+  it('leaves out the kinds the reader folded, and only those (#2777)', () => {
     const shown = makeExperience(1, { kind_name: 'Top Museums' });
     const hidden = makeExperience(2, { kind_name: 'Public Art' });
 
     const markers = buildExperienceMarkers([shown, hidden], {}, new Set());
-    const filtered = buildExperienceMarkers([shown, hidden], {}, new Set(['Top Museums']));
+    const filtered = buildExperienceMarkers([shown, hidden], {}, new Set(['Public Art']));
+    const everyFolded = buildExperienceMarkers([shown, hidden], {}, new Set(['Top Museums', 'Public Art']));
 
     expect(markers.map(m => m.experienceId)).toEqual([1, 2]);
     expect(filtered.map(m => m.experienceId)).toEqual([1]);
+    // Folding every group leaves the map empty, as folding one leaves its kind out.
+    expect(everyFolded).toEqual([]);
   });
 });
 
@@ -271,10 +274,10 @@ describe('a place in several kinds', () => {
       ],
     });
 
-    const markers = buildExperienceMarkers([capitoline], {}, new Set(['Archaeology']));
+    const markers = buildExperienceMarkers([capitoline], {}, new Set(['Art Museums']));
 
     expect(markers.map(m => m.experienceId)).toEqual([6214]);
-    expect(buildExperienceMarkers([capitoline], {}, new Set(['Public art']))).toEqual([]);
+    expect(buildExperienceMarkers([capitoline], {}, new Set(['Art Museums', 'Archaeology']))).toEqual([]);
   });
 
   it('shows the colours of the kinds the surface is showing (#1262)', () => {
@@ -290,8 +293,8 @@ describe('a place in several kinds', () => {
 
     // Every kind shown: a split pin.
     expect(buildExperienceMarkers([capitoline], {}, new Set())[0].kindColors).toEqual([art, archaeology]);
-    // Map mode with only Archaeology open, and Discover's Archaeology view: that kind's colour.
-    expect(buildExperienceMarkers([capitoline], {}, new Set(['Archaeology']))[0].kindColors).toEqual([archaeology]);
+    // Map mode with Art Museums folded, and Discover's Archaeology view: that kind's colour.
+    expect(buildExperienceMarkers([capitoline], {}, new Set(['Art Museums']))[0].kindColors).toEqual([archaeology]);
     expect(buildExperienceMarkers([capitoline], {}, new Set(), 5)[0].kindColors).toEqual([archaeology]);
   });
 });
@@ -308,7 +311,7 @@ describe('a kind narrowed to one type in the list (#589)', () => {
     const pompeii = site(829, 'cultural');
     const dolomites = site(1237, 'natural');
     const markers = buildExperienceMarkers(
-      [pompeii, dolomites], {}, new Set(['World Heritage Sites']), null,
+      [pompeii, dolomites], {}, new Set(), null,
       new Map([['World Heritage Sites', 'natural']]),
     );
     expect(markers.map(m => m.experienceId)).toEqual([1237]);
@@ -323,7 +326,7 @@ describe('a kind narrowed to one type in the list (#589)', () => {
       ],
     });
     const markers = buildExperienceMarkers(
-      [capitoline], {}, new Set(['Art Museums', 'Archaeology']), null,
+      [capitoline], {}, new Set(), null,
       new Map([['Archaeology', 'site']]),
     );
     expect(markers[0].kindColors).toEqual([experienceColor(2, null)]);

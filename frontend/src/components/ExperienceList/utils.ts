@@ -123,67 +123,56 @@ export interface ExperienceGroupLike {
   experiences: Experience[];
 }
 
-/** What the list should have open, and which card that answers. */
+/** The groups the list keeps folded once a card is answered, and which card that is. */
 export interface GroupExpansion {
-  /** The set to open, or null where what is already open answers the card. */
-  open: Set<string> | null;
-  /** The card this answers, so a reader who then collapses it is not overruled. */
-  forCard: number | null;
+  /** The folds to keep, or null where the card's group is open already. */
+  folded: Set<string> | null;
+  /** The card this answers, so a reader who then folds its group is not overruled. */
+  forCard: number;
 }
 
 /**
- * Which groups the list opens by itself, and when it leaves them alone.
+ * Which of the reader's folds the list undoes by itself.
  *
- * Two rules, in this order. **A card the selection names is opened**: a card
- * inside a collapsed group is not open, whatever the address says, so the
- * holding group joins whatever is already open. **A region's first list opens
- * its first group**, once, which is what a reader with no card in hand gets.
+ * **Every group is open unless the reader folded it** (#2777). The list holds
+ * what is folded, never what is open, so a region opens on every group and a
+ * group that joins the list later — a pan bringing a kind into view, a kind
+ * only a section or a tail holds — arrives open, with its kind's pins on the
+ * map.
  *
- * Both were one rule before, fired once per region, and each half of that was
- * a way to be sent somewhere and shown nothing. A link to a museum in a region
- * whose first kind is UNESCO opened UNESCO. And a reader already standing
- * in Noord-Holland who searched "Rijksmuseum" (#592) got an address change with
- * no region change at all, so the once-per-region rule declined to fire and the
- * card stayed folded away — the defect the first half had just fixed, on the
- * path the search creates.
+ * One rule remains: **a card the selection names is opened**. A card inside a
+ * folded group is not open, whatever the address says, so the holding group's
+ * fold is undone and every other fold stands. That is the path a search result
+ * takes for a reader already standing in the region (#592): an address change
+ * with no region change, which resets nothing.
  *
  * `forCard` is what keeps this from fighting the reader: a card is answered
- * once, so collapsing the group afterwards stands. Returns null where there is
- * nothing to do — no groups, or a selection already answered.
+ * once, so folding its group afterwards stands. Returns null where there is
+ * nothing to do — no card, a card already answered, or a card no group holds
+ * yet, which is answered once its rows arrive.
  */
 export function expansionForSelection<T extends ExperienceGroupLike>(opts: {
   groups: T[];
   /** The card the address names, or null. */
   selectedExperienceId: number | null;
-  /** What is open now. */
-  expanded: ReadonlySet<string>;
-  /** Has this region's list already opened a group by itself? */
-  openedForRegion: boolean;
+  /** The groups the reader folded. */
+  folded: ReadonlySet<string>;
   /** The card the last automatic opening answered. */
   openedForCard: number | null;
 }): GroupExpansion | null {
-  const { groups, selectedExperienceId, expanded, openedForRegion, openedForCard } = opts;
-  if (groups.length === 0) return null;
+  const { groups, selectedExperienceId, folded, openedForCard } = opts;
+  if (selectedExperienceId === null || openedForCard === selectedExperienceId) return null;
+  const holding = groups.find(group => group.experiences.some(exp => exp.id === selectedExperienceId));
+  if (!holding) return null;
+  if (!folded.has(holding.kindName)) return { folded: null, forCard: selectedExperienceId };
+  const next = new Set(folded);
+  next.delete(holding.kindName);
+  return { folded: next, forCard: selectedExperienceId };
+}
 
-  if (selectedExperienceId !== null && openedForCard !== selectedExperienceId) {
-    const holding = groups.find(
-      group => group.experiences.some(exp => exp.id === selectedExperienceId),
-    );
-    if (holding) {
-      return {
-        open: expanded.has(holding.kindName)
-          ? null
-          : new Set(expanded).add(holding.kindName),
-        forCard: selectedExperienceId,
-      };
-    }
-    // A card this region does not hold: the window between its rows arriving
-    // and the address dropping the card. Fall through to the first-list rule,
-    // so a reader is given a list rather than none.
-  }
-
-  if (openedForRegion) return null;
-  return { open: new Set([groups[0].kindName]), forCard: openedForCard };
+/** The groups open while the reader folded `folded`: every other one. */
+export function openGroups(groups: readonly ExperienceGroupLike[], folded: ReadonlySet<string>): Set<string> {
+  return new Set(groups.map(group => group.kindName).filter(name => !folded.has(name)));
 }
 
 /**

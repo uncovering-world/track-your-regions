@@ -144,7 +144,7 @@ describe("a place standing on its ground, with two points of its own", () => {
 
   it("folds a whole's pin of its second point into its pin, whichever is drawn first", () => {
     for (const order of [[bridge, whole], [whole, bridge]]) {
-      const markers = buildExperienceMarkers(order, locations, new Set(['World Heritage Sites', 'Bridges & engineering marvels']), null, undefined, grounds);
+      const markers = buildExperienceMarkers(order, locations, new Set(), null, undefined, grounds);
       expect(markers).toHaveLength(1);
       expect(markers[0]).toMatchObject({ experienceId: bridge.id, longitude: BRIDGE_GROUND.pin[0], latitude: BRIDGE_GROUND.pin[1] });
       expect(markers[0].experienceIds).toEqual(expect.arrayContaining([bridge.id, whole.id]));
@@ -160,8 +160,8 @@ describe('the grounds drawn', () => {
       { experienceId: square.id, name: square.name, color: experienceColor(SQUARES, 'square'), ground: SQUARE_GROUND },
       { experienceId: bridge.id, name: bridge.name, color: experienceColor(BRIDGES, 'bridge'), ground: BRIDGE_GROUND },
     ]);
-    // With one kind open in the list, the other kind's outlines go with its pins.
-    expect(buildGroundedPlaces([square, bridge], grounds, new Set(['Bridges & engineering marvels'])))
+    // With one kind folded in the list, its outlines go with its pins.
+    expect(buildGroundedPlaces([square, bridge], grounds, new Set(['Squares & streets'])))
       .toEqual([expect.objectContaining({ experienceId: bridge.id })]);
   });
 
