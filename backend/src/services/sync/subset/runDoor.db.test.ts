@@ -44,7 +44,7 @@ beforeAll(async () => {
   for (const [id, qid, name, seen] of ROWS) {
     await pool.query(
       `INSERT INTO experiences (id, source_id, external_id, name, location)
-       VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint(0, 0), 4326))`,
+       VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint(26.2389, 39.9575), 4326))`,
       [id, SOURCE, qid, name],
     );
     await pool.query(
