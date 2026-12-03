@@ -18,6 +18,7 @@
  */
 
 import type { CircleLayerSpecification, SymbolLayerSpecification } from 'maplibre-gl';
+import type { PlaceGround } from '../../api/experiences';
 import type { MarkerData } from './buildMarkers';
 import { UNTIL_ITS_GROUND } from './groundLayers';
 import { experienceColor } from '../../utils/kindColors';
@@ -73,11 +74,18 @@ export const sceneMarkerLayer: CircleLayerSpecification = {
   },
 };
 
-/** The selected object's places: a red ring around a red dot. */
+/**
+ * The selected object's places: a red ring around a red dot. A dot at the pin
+ * of a place standing on its outline or line goes where its pin goes, at its
+ * ground's zoom (`UNTIL_ITS_GROUND`): from there the place is its ground, and
+ * the ground marks the selection itself (`groundLayers.ts`, #2763). Meidan Emam
+ * at zoom 16 is its square drawn stronger, with no ring over its name.
+ */
 export const sceneHighlightRingLayer: CircleLayerSpecification = {
   id: LAYER_HIGHLIGHT_RING,
   type: 'circle',
   source: SCENE_SOURCES.highlight,
+  filter: UNTIL_ITS_GROUND,
   paint: {
     'circle-color': 'transparent',
     'circle-radius': 14,
@@ -91,6 +99,7 @@ export const sceneHighlightPointLayer: CircleLayerSpecification = {
   id: LAYER_HIGHLIGHT_POINT,
   type: 'circle',
   source: SCENE_SOURCES.highlight,
+  filter: UNTIL_ITS_GROUND,
   paint: {
     'circle-color': '#ef4444',
     'circle-radius': 6,
@@ -291,12 +300,25 @@ export function buildPointHoverData(coords: [number, number]): GeoJSON.FeatureCo
 /**
  * A place the highlight draws: where, which place (null for the object's own
  * point), what it is called — null for the one point of an object with no
- * other, which is the object and is called nothing of its own (#1917).
+ * other, which is the object and is called nothing of its own (#1917) — and,
+ * for the pin of a place standing on its outline or line, the zoom from which
+ * the place is drawn as that ground and the dot goes (#2763).
  */
 export interface HighlightPlace {
   coordinates: [number, number];
   locationId: number | null;
   name: string | null;
+  untilZoom?: number;
+}
+
+/**
+ * The dot of a selected place standing on its outline or line: at its pin, the
+ * point the database put on its ground, and only while the pin is drawn, so
+ * the ground marks the selection from its zoom on. It stands for no one place
+ * and is called nothing of its own. Both maps mark such a place through here.
+ */
+export function groundPinPlace(ground: Pick<PlaceGround, 'pin' | 'shape_min_zoom'>): HighlightPlace {
+  return { coordinates: ground.pin, locationId: null, name: null, untilZoom: ground.shape_min_zoom };
 }
 
 /**
@@ -311,7 +333,11 @@ export function buildHighlightData(places: ReadonlyArray<HighlightPlace>): GeoJS
     features: places.map(p => ({
       type: 'Feature' as const,
       geometry: { type: 'Point' as const, coordinates: p.coordinates },
-      properties: { locationId: p.locationId, name: p.name },
+      properties: {
+        locationId: p.locationId,
+        name: p.name,
+        ...(p.untilZoom != null ? { untilZoom: p.untilZoom } : {}),
+      },
     })),
   };
 }

@@ -378,12 +378,12 @@ export function DiscoverExperienceView({
         visibleExperiences, locationsByExperience, NO_KIND_FILTER,
         // A kind's view draws every pin in that kind's colour (#1262).
         activeView?.kindId ?? null, undefined, drawnGrounds.grounds);
-      // An area or a line as itself from its zoom (#2652), the selected one too:
-      // its outline is what the reader selected.
+      // An area or a line as itself from its zoom (#2652), the selected one too,
+      // stronger: its outline is what the reader selected (#2763).
       const ground = map.getSource(SOURCE_GROUND) as maplibregl.GeoJSONSource | undefined;
       ground?.setData(buildGroundFeatures(buildGroundedPlaces(
         drawnGrounds.rows, drawnGrounds.grounds, NO_KIND_FILTER, activeView?.kindId ?? null,
-      )));
+      ), selectedExperienceId));
 
       // The features Map mode builds from the same markers: the handlers
       // resolve an object through `properties.experienceId`, and the layer

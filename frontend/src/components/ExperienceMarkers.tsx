@@ -44,7 +44,7 @@ import {
   hoverGlowLayer, hoverRingLayer, highlightRingLayer, highlightPointLayer,
   extentFillLayer, extentLineLayer,
 } from './experienceMarkers/layers';
-import { addSplitPinImages, buildHighlightData, buildMarkerFeatures } from './experienceMarkers/scene';
+import { addSplitPinImages, buildHighlightData, buildMarkerFeatures, groundPinPlace } from './experienceMarkers/scene';
 import { useMarkerInteractions } from './experienceMarkers/useMarkerInteractions';
 import { useExtentLayer } from './experienceMarkers/useExtentLayer';
 import { useExperienceContext } from '../hooks/useExperienceContext';
@@ -188,10 +188,13 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
 
   // An area or a line standing on its own outline or line, drawn as it from
   // its zoom, under the rule its pin is drawn by (#2652). The selected place
-  // stays drawn: its outline is what the reader selected.
+  // stays drawn, stronger: its outline is what the reader selected (#2763).
   const groundGeoJson = useMemo(
-    () => buildGroundFeatures(buildGroundedPlaces(drawnPlaces, groundsByExperience, expandedKindNames, null, kindTypes)),
-    [drawnPlaces, groundsByExperience, expandedKindNames, kindTypes],
+    () => buildGroundFeatures(
+      buildGroundedPlaces(drawnPlaces, groundsByExperience, expandedKindNames, null, kindTypes),
+      selectedExperienceId,
+    ),
+    [drawnPlaces, groundsByExperience, expandedKindNames, kindTypes, selectedExperienceId],
   );
 
   // The outline of whichever place the reader is looking at, written straight
@@ -240,10 +243,11 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     if (selectedExperienceId == null) return EMPTY_FC;
 
     // A place standing on its own outline or line is marked at its pin, where
-    // its own pin stood before the selection took it off the markers.
+    // its own pin stood before the selection took it off the markers, until
+    // the zoom its pin gives way to its ground at, which then marks it (#2763).
     const ground = groundsByExperience[selectedExperienceId];
     if (ground && !getExperienceById(selectedExperienceId)?.has_parts) {
-      return buildHighlightData([{ coordinates: ground.pin, locationId: null, name: null }]);
+      return buildHighlightData([groundPinPlace(ground)]);
     }
 
     const shown = shownPlacesFor(selectedExperienceId);
