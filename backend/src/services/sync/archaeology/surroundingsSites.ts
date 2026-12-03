@@ -107,6 +107,8 @@ export interface SurroundingsSites {
   skipped?: string;
   /** The tier's verdict on a site, for a world refusal to keep beside its own (`withNearby`). */
   nearby?: SurroundingsArrivals<unknown>['nearby'];
+  /** The rule's verdict on each survivor and the objects it read it off, the world door's where it judged one. */
+  judged?: ReadonlyMap<string, JudgedSite>;
 }
 
 /** A survivor's answer: the row to write, or the refusal with its group. */
@@ -278,12 +280,15 @@ async function decide(
  */
 export async function collectSurroundingsSites(input: SurroundingsSitesInput): Promise<SurroundingsSites> {
   const decided = new Map<string, Decided>();
+  const judged = new Map<string, JudgedSite>();
   const surroundings: SurroundingsKind<ArchaeologyTrees, null> = {
     kind: ARCHAEOLOGY_SITE_KIND,
     classesOf: (trees) => trees.site,
     typeOf: archaeologyTypeOf,
     context: async (survivors, share) => {
-      for (const [qid, answer] of await decide(await judgeSurvivors(survivors, share, input), share, input)) decided.set(qid, answer);
+      const read = await judgeSurvivors(survivors, share, input);
+      for (const [qid, one] of read) judged.set(qid, one.judged);
+      for (const [qid, answer] of await decide(read, share, input)) decided.set(qid, answer);
       return null;
     },
     verdict: (entity): SurroundingsRuleVerdict => {
@@ -312,5 +317,6 @@ export async function collectSurroundingsSites(input: SurroundingsSitesInput): P
     filtered: arrivals.filtered.map((entity) => ({ ...entity, group: groupOf(entity.externalId) })),
     ...(arrivals.skipped ? { skipped: arrivals.skipped } : {}),
     ...(arrivals.nearby ? { nearby: arrivals.nearby } : {}),
+    judged,
   };
 }

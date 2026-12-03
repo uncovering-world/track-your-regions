@@ -120,6 +120,7 @@ import type { DoorWork, ReadershipDoor, UnderFloorReader } from '../readershipDo
 import type { WorldOptions } from '../places/worldTier.js';
 import type { SurroundingsPool } from '../places/surroundingsPool.js';
 import { reportProposal, uniteDoors, type CollectedArchaeologySite } from './proposal.js';
+import { refusedOutlinesOf, type RefusedOutline } from './refusedOutlines.js';
 import { contentsLine, type SourceLine } from '../sourceLine.js';
 import type { ClosureOptions } from '../classClosure.js';
 import type { FilteredEntity } from '../syncContract.js';
@@ -158,6 +159,8 @@ export interface CollectedArchaeology {
    * Reported, never marked (`FetchResult`).
    */
   refusedContents: FilteredEntity[];
+  /** The refused sites the site door judged, with the area the map draws around each (ADR-0236). */
+  refusedOutlines: RefusedOutline[];
   diff: PlacementDiff;
   /**
    * Why the surroundings tier was not read this run, when it was not: the sweep
@@ -646,6 +649,8 @@ export async function collectArchaeology(
           : why('placed-at-no-venue', { holder: 'museum' }), nameOf),
       })),
     ].filter((entry) => !union.items.some((item) => item.qid === entry.externalId)),
+    // What the map draws around a refused site, read with the rest (ADR-0236).
+    refusedOutlines: refusedOutlinesOf(union.filtered, [sites.read.judged, surroundings.judged], sites.read.readAt),
     diff: diffPlacements(deps.previousPlacements, current),
     ...(surroundings.skipped ? { surroundingsSkipped: surroundings.skipped } : {}),
   };

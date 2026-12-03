@@ -198,8 +198,9 @@ export interface SyncServiceConfig<T> {
   processItem: (item: T, progress: SyncProgress, context: SyncRunContext) => Promise<ProcessItemResult>;
   /**
    * What the run does once every item is processed and before missing
-   * detection: a summary only the whole pass can make — the World Heritage
-   * run's record of how its components resolved to Wikidata items (#1269).
+   * detection: what only the whole pass can do — the World Heritage run's
+   * record of how its components resolved to Wikidata items (#1269), or
+   * Archaeology's outlines of the sites it refused (ADR-0236).
    * A preview is told so by `context.dryRun`; a failure is logged and the run
    * goes on, since the items' writes have landed.
    */

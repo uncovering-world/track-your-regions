@@ -27,6 +27,8 @@ import { creditToWrite, type ImageCredit, type StoredCredit } from '../imageCred
 import type { CollectedArchaeologyItem, CollectedArchaeologyMuseum } from './pipeline.js';
 import type { CollectedArchaeologySite } from './proposal.js';
 import type { OsmReaderName } from '../osm/readOsmObjects.js';
+import { pool } from '../../../db/index.js';
+import { writeRefusedOutlines, type RefusedOutline } from './refusedOutlines.js';
 
 const ARCHAEOLOGY_SOURCE_ID = 5;
 
@@ -92,6 +94,14 @@ let findsLine: LinePair | undefined;
 let osmDoor: OsmReaderName | undefined;
 
 /**
+ * The refused sites the site door judged, with the area the map draws around
+ * each (ADR-0236), and every item this run writes: written once the items are,
+ * by `writeRefusedSites`.
+ */
+let refusedOutlines: readonly RefusedOutline[] = [];
+let writtenItems: readonly string[] = [];
+
+/**
  * That line, or the run's own mistake said out loud.
  *
  * Never a default: the art museums' 22/18 is a *different* catalogue's line,
@@ -153,6 +163,8 @@ export function rememberRun(facts: {
   placedThisRun: Map<string, Set<string>>;
   findsLine: LinePair;
   osmDoor: OsmReaderName;
+  refusedOutlines: readonly RefusedOutline[];
+  writtenItems: readonly string[];
 }): void {
   imageCredits = facts.imageCredits;
   storedCredits = facts.storedCredits;
@@ -160,6 +172,27 @@ export function rememberRun(facts: {
   placedThisRun = facts.placedThisRun;
   findsLine = facts.findsLine;
   osmDoor = facts.osmDoor;
+  refusedOutlines = facts.refusedOutlines;
+  writtenItems = facts.writtenItems;
+}
+
+/**
+ * Once every item is written: the outline of each refused site this run
+ * judged, on its record while another kind admits its place, and none on a
+ * refused record whose place no other kind admits (ADR-0236). A place whose
+ * shown outline changed is placed again, as a re-traced outline places an
+ * admitted site (ADR-0207). A preview writes nothing.
+ */
+export async function writeRefusedSites(_progress: SyncProgress, context: SyncRunContext): Promise<void> {
+  if (context.dryRun) return;
+  const changed = await writeRefusedOutlines(pool, refusedOutlines, {
+    door: theOsmDoor(), admitted: writtenItems, onChanged: context.onLocationsChanged,
+  });
+  const drawn = refusedOutlines.filter((outline) => outline.extent).length;
+  console.log(
+    `${LOG_PREFIX} Refused sites: ${refusedOutlines.length} judged, ${drawn} with an area on the map, `
+    + `${changed.length} places whose outline changed`,
+  );
 }
 
 /**
