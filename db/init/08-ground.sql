@@ -53,6 +53,14 @@ ALTER TABLE experiences ADD COLUMN IF NOT EXISTS pin geometry(Point,4326);
 COMMENT ON COLUMN experiences.pin IS 'Where the place is for a reader (ADR-0218 decision 5): its coordinate, else a point on its own outline or line; NULL on a record of shape none. Derived by place_ground() and never claimed; read through hasPinSql (backend/src/db/readerPredicates.ts).';
 ALTER TABLE experiences DROP CONSTRAINT IF EXISTS experiences_pin_follows_shape;
 ALTER TABLE experiences ADD CONSTRAINT experiences_pin_follows_shape CHECK ((shape = 'none') = (pin IS NULL));
+-- No place stands at 0°, 0° (#2766). Null Island, in the Gulf of Guinea, is where a coordinate read
+-- from nothing lands, a missing value taken for the number 0, and no place a traveller goes to. The
+-- pin is the coordinate wherever the place holds one, so this refuses both; a writer that sends one
+-- fails its write rather than drawing the place there. Its names carry their schema for a restore
+-- under an empty search_path.
+ALTER TABLE experiences DROP CONSTRAINT IF EXISTS experiences_pin_off_null_island;
+ALTER TABLE experiences ADD CONSTRAINT experiences_pin_off_null_island
+    CHECK (pin IS NULL OR public.ST_X(pin) <> 0 OR public.ST_Y(pin) <> 0);
 CREATE INDEX IF NOT EXISTS idx_experiences_pin ON experiences USING gist (pin) WHERE (pin IS NOT NULL);
 
 -- The box an area or a line is framed by, [west, south, east, north] with west > east across the

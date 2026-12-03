@@ -333,7 +333,7 @@ echo "an empty ledger on a database that holds a catalogue is refused, not appli
 psql_cmd -d "$TEST_DB" -q -c "DELETE FROM schema_migrations" > /dev/null
 psql_cmd -d "$TEST_DB" -q -c "
     INSERT INTO experiences (source_id, external_id, name, location)
-    VALUES (1, 'migrate-test-1', 'A place', ST_SetSRID(ST_MakePoint(0, 0), 4326))
+    VALUES (1, 'migrate-test-1', 'A place', ST_SetSRID(ST_MakePoint(11.2553, 43.7678), 4326))
     ON CONFLICT DO NOTHING" > /dev/null
 if out="$(run_migrate apply < /dev/null)"; then
     fail "apply refuses a database with an empty ledger and a catalogue" "it exited 0"

@@ -7,7 +7,7 @@ import { hasPinSql, shownByPartsSql } from './readerPredicates.js';
  * PostgreSQL: the five records the decision is checked on are each stored as
  * what they are, and the ground's constraints (`experiences_shape_holds`,
  * `experiences_pin_follows_shape`) refuse a row that cannot stand where its
- * shape says. Each shape here is stated by a curator's pin, since
+ * shape says, and `experiences_pin_off_null_island` one at 0°, 0°. Each shape here is stated by a curator's pin, since
  * `place_ground()` settles an unpinned one by `default_shape()`; what gives a
  * record its shape by default is `defaultShape.db.test.ts`'s and
  * `componentParts.db.test.ts`'s.
@@ -143,6 +143,16 @@ describe('a record states its shape (ADR-0218)', () => {
     await pool.query(`UPDATE experiences SET location = ${POINT} WHERE id = $1`, [MATSURI]);
     expect((await pool.query('SELECT location, pin FROM experiences WHERE id = $1', [MATSURI])).rows[0])
       .toEqual({ location: null, pin: null });
+  });
+
+  it('refuses a place at 0°, 0°, a point stored there or an area on its own outline written there (#2766)', async () => {
+    const nullIsland = 'ST_SetSRID(ST_MakePoint(0, 0), 4326)';
+    await expect(store(UFFIZI, 'Uffizi Gallery', 'point', { location: nullIsland }))
+      .rejects.toThrow(/experiences_pin_off_null_island/);
+    // Patan Durbar Square's case: an outline far from 0°, 0° does not take that coordinate away, so it would be the pin.
+    await store(SQUARE, 'Naqsh-e Jahan Square', 'area', { boundary: OUTLINE });
+    await expect(pool.query(`UPDATE experiences SET location = ${nullIsland} WHERE id = $1`, [SQUARE]))
+      .rejects.toThrow(/experiences_pin_off_null_island/);
   });
 });
 

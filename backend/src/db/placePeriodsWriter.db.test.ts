@@ -243,7 +243,7 @@ describe('experiences.stands_today (#2578, ADR-0217 decision 5)', () => {
     await expect(pool.query('UPDATE experiences SET stands_today = false WHERE id = $1', [CATHEDRAL])).rejects.toThrow(/derived from place_periods/);
     await expect(pool.query(
       `INSERT INTO experiences (id, source_id, external_id, name, location, stands_today)
-       VALUES ($1, $2, 'Q9724001', 'A place born gone', ST_SetSRID(ST_MakePoint(0, 0), 4326), false)`, [9724, source],
+       VALUES ($1, $2, 'Q9724001', 'A place born gone', ST_SetSRID(ST_MakePoint(37.6, 55.74), 4326), false)`, [9724, source],
     )).rejects.toThrow(/derived from place_periods/);
     expect(await standsToday(PILLAR)).toBe(false);
     // Writing the value it already holds, as a statement that names every column does, is no write of it.
