@@ -1287,7 +1287,12 @@ command line.
    waiting for one (ADR-0235), on its record, through the same writer: a
    site's from the areas tagged with its number (`ref:whc=233`, or `233rev`),
    a square's from the areas carrying its item, or drawn as its line, within
-   1 km of its point. Only area geometry is an outline, never a hull
+   1 km of its point, that are its own ground and not a zone, a district or
+   a building around it (`squareGroundSql`, ADR-0237). The reader is not in
+   the layer's digest, which holds what the layer keeps whole: a change to
+   it applies at the next build's read and asks for no update. A refused
+   square another kind admits is not read (ADR-0236) and keeps the outline
+   last read until it is admitted again. Only area geometry is an outline, never a hull
    (ADR-0233): a closed way, as Museum Island's way 330840129, or a
    multipolygon or boundary relation. A site relation groups objects and the
    layer keeps its members as points, so Bremen's Town Hall and Roland, whose
