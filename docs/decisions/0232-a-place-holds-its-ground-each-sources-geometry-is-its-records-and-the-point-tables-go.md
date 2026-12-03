@@ -3,7 +3,7 @@
 **Date:** 2026-12-02
 **Status:** Accepted — decision 2 narrowed by [ADR-0233](0233-an-outline-from-the-layer-is-read-only-from-an-area-object.md); decision 1 narrowed by [ADR-0239](0239-a-place-holding-an-outline-of-a-hectare-or-more-is-an-area.md): an outline of a hectare or more makes an area, drawn from its first piece's zoom, and a serial object's outline is drawn under its parts
 **Issue:** [#2652](https://github.com/uncovering-world/track-your-regions/issues/2652), queue #2458
-**Built by:** #2652, #2126
+**Built by:** #2652, #2126, #2778
 **Narrows:** [ADR-0025](0025-per-source-curation-gate.md) decision 5 (no point is written
 invisible: a source's coordinate is its record's, and a change to the coordinate a reader sees is
 held as one of the place's fields, decision 3);
