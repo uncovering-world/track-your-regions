@@ -1,5 +1,7 @@
-import { describe, expect, it } from 'vitest';
-import { chooseItemCoordinate, spreadOf, type CoordinateEvidence, type ItemPoint } from './itemCoordinate.js';
+import { describe, expect, it, vi } from 'vitest';
+import {
+  chooseItemCoordinate, spreadOf, withChosenCoordinate, type CoordinateEvidence, type ItemPoint,
+} from './itemCoordinate.js';
 
 /**
  * Which of an item's coordinates a run writes for the place (ADR-0204), on the
@@ -102,5 +104,18 @@ describe('the spread of an item\'s coordinates', () => {
   it('is the greatest distance between two of them', () => {
     expect(spreadOf([MAVROMATI])).toBe(0);
     expect(Math.round(spreadOf([BOT, MAVROMATI]) / 100) / 10).toBeCloseTo(15.6, 3);
+  });
+});
+
+describe("an item's statement at 0°, 0° (#2766)", () => {
+  it('is no coordinate to choose: the run writes its own and asks nothing more', async () => {
+    // Messene's item as the subset might hold it, beside a Point(0 0) read from nothing.
+    const query = vi.fn().mockResolvedValueOnce({ rows: [{ lat: 0, lon: 0 }, MAVROMATI] });
+
+    const { record, choice } = await withChosenCoordinate({ query } as never, 1022117, { externalId: 'Q1022117', ...MAVROMATI }, true);
+
+    expect(choice).toBeNull();
+    expect([record.lon, record.lat]).toEqual([MAVROMATI.lon, MAVROMATI.lat]);
+    expect(query).toHaveBeenCalledTimes(1);
   });
 });

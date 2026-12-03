@@ -30,6 +30,19 @@ describe('resolveMainPoint', () => {
     expect(point).toEqual({ lat: -2.3333, lon: 34.8333 });
   });
 
+  it('takes no site point at 0°, 0°, and falls back to the components the list places (#2766)', () => {
+    const site = transformRecord(record({
+      geo_point_2d: { lat: 0, lon: 0 },
+      components_list: components(
+        { name: 'Weiße Stadt', ref: '1239bis-005', latitude: 52.5694, longitude: 13.3508 },
+        { name: 'Read from nothing', ref: '1239bis-098', latitude: 0, longitude: 0 },
+      ),
+    }));
+
+    expect([site?.lat, site?.lon]).toEqual([52.5694, 13.3508]);
+    expect(resolveMainPoint(record({ geo_point_2d: { lat: 0, lon: 0 } }), [])).toBeNull();
+  });
+
   it('falls back to the components when the main field is empty', () => {
     // The shape of 28 of the 29 dry-run failures
     const point = resolveMainPoint(record(), [component()]);
@@ -281,6 +294,22 @@ describe("a site's components (#1803)", () => {
     }));
 
     expect(site?.locations).toEqual([expect.objectContaining({ name: '', externalRef: '1708-003' })]);
+  });
+
+  it('skips a component at 0°, 0°, where no place stands, in either form of the list (#2766)', () => {
+    const json = transformRecord(record({
+      components_list: JSON.stringify([
+        { name: '', ref: '1708-003', latitude: 41.6718, longitude: 12.7273 },
+        { name: 'Read from nothing', ref: '1708-098', latitude: 0, longitude: 0 },
+      ]),
+    }));
+    const former = transformRecord(record({
+      components_list: '{name: Villa Mairea, ref: 1752-013, latitude: 61.5974091666, longitude: 21.8745822223}\n'
+        + '{name: Read from nothing, ref: 1752-098, latitude: 0, longitude: 0}',
+    }));
+
+    expect(json?.locations.map(location => location.externalRef)).toEqual(['1708-003']);
+    expect(former?.locations.map(location => location.externalRef)).toEqual(['1752-013']);
   });
 
   it('still reads the form the dataset wrote before 2026-10-20, commas in a name included', () => {

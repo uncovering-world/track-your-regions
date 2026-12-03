@@ -17,6 +17,7 @@ import { CURATION_LOG_ACTIONS, GONE_REASON_CODES, REFUSAL_REASON_CODES } from '@
 import { admissionWhyBodySchema } from './admissionWhyBody.js';
 import { safeImageUrlSchema, safeUrlSchema } from './urlSchemas.js';
 import { instantSchema } from './instants.js';
+import { NULL_ISLAND_REFUSAL, offNullIsland } from './nullIsland.js';
 import { ARTICLE_PATTERN, BBOX_PATTERN, commonsFileUrlSchema, LANGUAGES_PATTERN, TWO_SEARCHED } from './queryPatterns.js';
 import { isStorableHttpUrl, STORABLE_HTTP_URL_MESSAGE } from './urlSafety.js';
 import { commemoratesListSchema } from './commemoratesSchemas.js';
@@ -179,7 +180,7 @@ export const editLocationBodySchema = z.object({
 }).refine(
   body => (body.latitude === undefined) === (body.longitude === undefined),
   { message: 'Pass latitude and longitude together, or neither' },
-).refine(
+).refine(offNullIsland, NULL_ISLAND_REFUSAL).refine(
   body => body.name !== undefined || body.latitude !== undefined
     || body.imageUrl !== undefined || body.description !== undefined,
   { message: 'Nothing to change: pass a name, a coordinate, a picture, a description, or any of them' },
@@ -398,7 +399,7 @@ export const createManualExperienceBodySchema = z.object({
   wikipediaUrl: safeUrlSchema,
   reasonCode: additionReasonSchema,
   note: z.string().max(1000).optional().describe('The curator\'s words beside the reason, kept in the log entry.'),
-});
+}).refine(offNullIsland, NULL_ISLAND_REFUSAL);
 
 export const idAndRegionIdParamSchema = z.object({
   id: rowIdSchema,
