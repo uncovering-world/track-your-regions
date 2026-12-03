@@ -1,7 +1,7 @@
 # ADR-0233: An outline from the layer is read only from area geometry, never a hull
 
 **Date:** 2026-12-02
-**Status:** Accepted
+**Status:** Accepted — decision 1 narrowed by [ADR-0237](0237-a-squares-outline-is-its-own-ground-not-the-zone-or-building-that-shares-its-item.md): a square's outline is its own ground, not the zone, district or building that shares its item
 **Issue:** [#2652](https://github.com/uncovering-world/track-your-regions/issues/2652), queue #2458
 **Built by:** #2652, #2742
 **Narrows:** [ADR-0232](0232-a-place-holds-its-ground-each-sources-geometry-is-its-records-and-the-point-tables-go.md)
