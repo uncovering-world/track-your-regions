@@ -15,6 +15,7 @@
  * | has anyone looked at it? | `membershipVisibleSql` | `placeVisibleSql` |
  * | both, of the same membership | `membershipOfferedSql` | `placeOfferedSql` |
  * | accepted in a kind, looked at or not | `membershipAdmittedInKindSql` | |
+ * | refused here, accepted in another kind | `refusedKeepsGroundSql` | |
  *
  * The place-level forms ask "some membership of this place" with an `EXISTS`,
  * so a query written `FROM experiences e` reads exactly as it did when the
@@ -224,6 +225,23 @@ export function membershipOfferedSql(alias = 'm'): string {
  */
 export function membershipAdmittedInKindSql(alias = 'm'): string {
   return `${membershipAdmittedSql(alias)} AND ${kindRecordSql(alias)}`;
+}
+
+/**
+ * The record is in a kind that refuses it, and another kind admits its place,
+ * passed by a curator or still waiting for one (`membershipAdmittedInKindSql`).
+ * Such a record keeps the outline or line already read for it (ADR-0236): an
+ * outline is a claim about the ground, not about admission, and the Temple of
+ * Peace in Rome, refused by Archaeology and shown in Places of worship, is the
+ * same area either way. Once no other kind admits the place, the record holds
+ * none (ADR-0235 decision 2). Parenthesised, so `NOT` before it negates the
+ * whole. `alias` is the record alias.
+ */
+export function refusedKeepsGroundSql(alias = 'm'): string {
+  return `(${kindRecordSql(alias)} AND NOT ${membershipAdmittedSql(alias)}
+           AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} elsewhere
+                        WHERE elsewhere.experience_id = ${alias}.experience_id AND elsewhere.id <> ${alias}.id
+                          AND ${membershipAdmittedInKindSql('elsewhere')}))`;
 }
 
 /**
