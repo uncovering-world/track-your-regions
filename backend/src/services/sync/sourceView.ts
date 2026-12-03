@@ -43,14 +43,18 @@ export interface ViewRecord {
   itemPictures?: readonly string[];
 }
 
-/** The stored columns `keptAsStored` puts back, as the upsert's snapshot read them. */
+/**
+ * The stored columns `keptAsStored` puts back, as the upsert's snapshot read them. The
+ * coordinate is null on a place that holds none: an area or a line standing on its own
+ * outline or line, and a record of shape none (ADR-0218 decision 5).
+ */
 export interface StoredView {
   name: string;
   subtitle: string | null;
   image_url: string | null;
   metadata: Record<string, unknown> | null;
-  lon: number | string;
-  lat: number | string;
+  lon: number | string | null;
+  lat: number | string | null;
 }
 
 /** The Wikipedia article the run's record reports, as `reported_wikipedia_url` stores it (#1975). */
@@ -149,6 +153,12 @@ function keepStoredKey(metadata: Record<string, unknown>, stored: StoredView, ke
  * picture's credit goes with the picture: the place keeps the credit of the
  * photograph it keeps, or none where it holds none. The article is a key of
  * the metadata, kept the same way.
+ *
+ * A place that holds no coordinate has none to keep (#2766): the run's is
+ * written, and `place_ground()` gives it up again for the place's own outline
+ * or line, as it does for any run's coordinate there (`docs/tech/experiences.md`
+ * § Location model). The missing coordinate is no number: read as one, it is
+ * 0°, 0°, a point in the Gulf of Guinea.
  */
 export function keptAsStored<T extends ViewRecord>(
   params: T,
@@ -160,7 +170,7 @@ export function keptAsStored<T extends ViewRecord>(
   for (const field of contested) {
     if (field === 'name') kept.name = stored.name;
     if (field === 'subtitle') kept.subtitle = stored.subtitle;
-    if (field === 'location') {
+    if (field === 'location' && stored.lon != null && stored.lat != null) {
       kept.lon = Number(stored.lon);
       kept.lat = Number(stored.lat);
     }
