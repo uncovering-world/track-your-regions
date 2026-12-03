@@ -11,8 +11,9 @@ import { editExperienceBodySchema } from '../../types/index.js';
  * miniature, a square the kind's rule makes an area whose one point is its
  * own (no kind record reports one, as for a place added by hand), a serial
  * World Heritage site of two parts, which is shown by its parts whatever is
- * chosen, and a museum of two wings, which its parts make an area. Deleted
- * before and after.
+ * chosen, a museum of two wings, which its parts make an area, and the
+ * Hermitage, which its 2 ha outline makes one (ADR-0239). Deleted before and
+ * after.
  */
 
 const SQUARE = 9471;
@@ -23,7 +24,8 @@ const MUSEUM = 9475;
 const WING = 9476;
 const ARCADE = 9477;
 const GONE = 9478;
-const PLACES = [SQUARE, SITE, NORTH, SOUTH, MUSEUM, WING, ARCADE, GONE];
+const HERMITAGE = 9479;
+const PLACES = [SQUARE, SITE, NORTH, SOUTH, MUSEUM, WING, ARCADE, GONE, HERMITAGE];
 const ADMIN = '00000000-0000-4000-8000-000000009471';
 const SQUARES = 9;
 const MUSEUMS = 2;
@@ -170,6 +172,29 @@ describe("a curator's shape for a place", () => {
     await component(ARCADE, '9471-001', 30.3158, SQUARE);
     expect(await ground(SQUARE)).toMatchObject({ shape: 'area' });
     expect(await shapeBy(SQUARE)).toBe('kinds');
+  });
+
+  it("names an outline of a hectare or more, and lets a curator's point stand over it", async () => {
+    await place(HERMITAGE, MUSEUMS, 'Q9479001', 'The Hermitage (fixture)', 30.3146, null);
+    // Its record reports the point, which a curator's point takes back.
+    await pool.query(
+      'UPDATE source_records SET reported_location = ST_SetSRID(ST_MakePoint(30.3146, 59.939), 4326) WHERE experience_id = $1',
+      [HERMITAGE],
+    );
+    await pool.query(
+      `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, door, read_at)
+       SELECT r.id, r.experience_id, 'outline',
+              ST_Multi(ST_Buffer(ST_SetSRID(ST_MakePoint(30.3146, 59.939), 4326)::geography, 80)::geometry),
+              '{way/1}', 'local', NOW()
+         FROM source_records r WHERE r.experience_id = $1`,
+      [HERMITAGE],
+    );
+    expect(await ground(HERMITAGE)).toMatchObject({ shape: 'area', located: false });
+    expect(await shapeBy(HERMITAGE)).toBe('outline');
+
+    await edit(HERMITAGE, { shape: 'point' });
+    expect(await ground(HERMITAGE)).toMatchObject({ shape: 'point', pinned: true, located: true, pinX: 30.3146, extent: null });
+    expect(await shapeBy(HERMITAGE)).toBe('curator');
   });
 
   it('keeps a World Heritage site with components shown by its parts, whatever is chosen', async () => {

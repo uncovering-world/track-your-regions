@@ -1,4 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { groundsOf } from '../controllers/experience/placeGrounds.js';
 import { pool } from './index.js';
 
 /**
@@ -83,7 +84,7 @@ async function view(id: number, role: 'outline' | 'line', geom: string | null): 
   );
 }
 
-/** A place of the Wikidata source `source`, at its point, its record of type `type` reporting the same point. */
+/** A place of the source `source` (a Wikidata one, or UNESCO's by its number), at its point, its record of type `type` reporting the same point. */
 async function place(id: number, name: string, source: string, type: string | null, at: [number, number]): Promise<void> {
   await pool.query(
     `INSERT INTO experiences (id, source_id, external_id, name, location)
@@ -92,7 +93,8 @@ async function place(id: number, name: string, source: string, type: string | nu
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, type, curation_state, published_at, reported_location)
-     SELECT $1::int, s.kind_id, s.id, 'Q' || $1::text, $2, 'auto', NOW(), ${point(at[0], at[1])} FROM experience_sources s WHERE s.name = $3`,
+     SELECT $1::int, s.kind_id, s.id, CASE WHEN s.id = 1 THEN $1::text ELSE 'Q' || $1::text END, $2, 'auto', NOW(), ${point(at[0], at[1])}
+       FROM experience_sources s WHERE s.name = $3`,
     [id, type, source],
   );
 }
@@ -269,5 +271,130 @@ describe("a place's ground (ADR-0218 decisions 3 to 6)", () => {
 
     await onTheList(WHOLE);
     expect(await groundOf(WHOLE)).toMatchObject({ shape: 'none', location: null, pin: null });
+  });
+});
+
+describe('an outline of its own of a hectare or more (ADR-0239)', () => {
+  // A circle of `metres` round the point, as an outline: a 32-gon, 0.6 % short of the circle.
+  const round = (lon: number, lat: number, metres: number) =>
+    `ST_Multi(ST_Buffer(${point(lon, lat)}::geography, ${metres})::geometry)`;
+
+  /** The area of the place's outline in hectares, so a spec says which side of the hectare it stands. */
+  async function hectares(id: number): Promise<number> {
+    const result = await pool.query<{ ha: number }>('SELECT ST_Area(boundary::geography) / 10000 AS ha FROM experiences WHERE id = $1', [id]);
+    return result.rows[0].ha;
+  }
+
+  /** The place's World Heritage record, inscribed with `ha` hectares. */
+  async function inscribed(id: number, ha: number): Promise<void> {
+    await pool.query(
+      `INSERT INTO record_heritage_inscriptions (record_id, area_ha)
+       SELECT r.id, $2 FROM source_records r WHERE r.experience_id = $1 AND r.source_id = 1 AND r.kind_id IS NOT NULL`,
+      [id, ha],
+    );
+  }
+
+  it("makes Amiens Cathedral's 1.37 ha an area on its outline, and keeps Cologne Cathedral's 0.80 ha a pin", async () => {
+    await place(923200, 'Amiens Cathedral', 'Places of worship', 'cathedral', [2.3022, 49.8946]);
+    await place(923201, 'Cologne Cathedral', 'Places of worship', 'cathedral', [6.9583, 50.9413]);
+    await view(923200, 'outline', round(2.3022, 49.8946, 66.2));
+    await view(923201, 'outline', round(6.9583, 50.9413, 50.6));
+    expect(await hectares(923200)).toBeGreaterThan(1);
+    expect(await hectares(923201)).toBeLessThan(1);
+
+    expect(await groundOf(923200)).toMatchObject({ shape: 'area', location: null, pin: expect.any(String), zoom: 13 });
+    expect(await groundOf(923201)).toMatchObject({
+      shape: 'point', location: 'POINT(6.9583 50.9413)', pin: 'POINT(6.9583 50.9413)', extent: null, zoom: null,
+    });
+  });
+
+  it('keeps a point whose outline lies 1.5 km off it a pin, and takes it as an area once the outline reaches it', async () => {
+    // statements-073's rule, as the check outline-away-from-its-place asks it.
+    await place(923202, 'Stray outline fixture', 'Archaeology', null, [16.25, 48.2]);
+    await view(923202, 'outline', round(16.2701, 48.2, 60));
+    expect(await groundOf(923202)).toMatchObject({ shape: 'point', location: 'POINT(16.25 48.2)' });
+
+    await view(923202, 'outline', null);
+    await view(923202, 'outline', round(16.2601, 48.2, 60));
+    expect(await groundOf(923202)).toMatchObject({ shape: 'area', location: null });
+  });
+
+  it("draws the Palaces and Parks of Potsdam from the zoom of Sanssouci, its largest park, not of the box round all six", async () => {
+    // Sanssouci, 2 km across, and the New Garden 8 km east by its 11 ha stand-in.
+    await place(923203, 'Palaces and Parks of Potsdam and Berlin', 'Monuments & memorials', null, [13.04, 52.404]);
+    await view(923203, 'outline', `ST_Multi(ST_Union(ST_MakeEnvelope(13.025, 52.398, 13.055, 52.41, 4326),
+      ST_MakeEnvelope(13.14, 52.41, 13.145, 52.413, 4326)))`);
+
+    const potsdam = await groundOf(923203);
+    expect(potsdam).toMatchObject({ shape: 'area', location: null });
+    const zooms = await pool.query<{ sanssouci: number; box: number }>(
+      `SELECT extent_min_zoom(ground_extent(ST_MakeEnvelope(13.025, 52.398, 13.055, 52.41, 4326))) AS sanssouci,
+              extent_min_zoom(extent) AS box FROM experiences WHERE id = 923203`,
+    );
+    expect(potsdam.zoom).toBe(zooms.rows[0].sanssouci);
+    expect(zooms.rows[0].box).toBeLessThan(zooms.rows[0].sanssouci);
+  });
+
+  it("keeps Lumbini a pin under an outline over three times its property, and an area once the inscribed area allows it", async () => {
+    await place(923204, 'Lumbini', 'UNESCO World Heritage Sites', null, [83.276, 27.469]);
+    await inscribed(923204, 2);
+    await view(923204, 'outline', round(83.276, 27.469, 150));
+    expect(await groundOf(923204)).toMatchObject({ shape: 'point', location: 'POINT(83.276 27.469)' });
+
+    // The inscription's trigger settles the place: 7 ha is no longer over three times 3 ha.
+    await pool.query(
+      'UPDATE record_heritage_inscriptions SET area_ha = 3 WHERE record_id IN (SELECT id FROM source_records WHERE experience_id = $1)',
+      [923204],
+    );
+    expect(await groundOf(923204)).toMatchObject({ shape: 'area', location: null });
+  });
+
+  it("lets a curator's point stand over an outline of 2 ha", async () => {
+    await place(923205, 'Pinned point fixture', 'Archaeology', null, [16.25, 48.2]);
+    await pool.query(
+      "UPDATE experiences SET shape = 'point', shape_pinned_by = $2, shape_pinned_at = NOW() WHERE id = $1", [923205, await curator()],
+    );
+    await view(923205, 'outline', round(16.25, 48.2, 80));
+    expect(await groundOf(923205)).toMatchObject({ shape: 'point', location: 'POINT(16.25 48.2)', zoom: null });
+  });
+});
+
+describe("a serial object's outline under its parts' pins (ADR-0239)", () => {
+  /** An outline of 100 m round each part's pin, as the Berlin Modernism Housing Estates' areas hold their estates. */
+  const roundTheParts = `(SELECT ST_Multi(ST_Union(ST_Buffer(pin::geography, 100)::geometry))
+                            FROM experiences WHERE id BETWEEN ${WHOLE + 1} AND ${WHOLE + 99})`;
+
+  it('is drawn from the zoom of its first piece, with no pin and no frame, where every piece holds a part', async () => {
+    expect(await shapeOf([[0, 0], [3000, 0], [3000, 90]])).toBe('none');
+    await onTheList(WHOLE);
+    await view(WHOLE, 'outline', roundTheParts);
+
+    const whole = await groundOf(WHOLE);
+    expect(whole).toMatchObject({ shape: 'none', location: null, pin: null, extent: null });
+    const first = await pool.query<{ zoom: number }>(`SELECT outline_min_zoom(${roundTheParts}) AS zoom`);
+    expect(whole.zoom).toBe(first.rows[0].zoom);
+    // A region's batch sends it to be drawn under the parts' pins, with neither of its own.
+    expect((await groundsOf([WHOLE]))[WHOLE]).toMatchObject({
+      shape: 'none', pin: null, extent: null, shape_min_zoom: whole.zoom, geometry: { type: 'MultiPolygon' },
+    });
+  });
+
+  it('is not drawn while one piece lies near none of its parts, as the Erzgebirge\'s stray area does', async () => {
+    expect(await shapeOf([[0, 0], [3000, 0]])).toBe('none');
+    await onTheList(WHOLE);
+    const stray = `ST_Multi(ST_Union(${roundTheParts}, ST_Buffer(ST_Project(${point(CENTRE.lon, CENTRE.lat)}::geography, 6000, radians(180))::geography, 100)::geometry))`;
+    await view(WHOLE, 'outline', stray);
+    expect(await groundOf(WHOLE)).toMatchObject({ shape: 'none', pin: null, extent: null, zoom: null });
+
+    // Its parts change, and the whole is settled again: a part at the stray piece makes it drawn.
+    await pool.query(
+      `INSERT INTO experiences (id, source_id, external_id, name, location)
+       SELECT $1::int, s.id, 'Q' || $1::int, 'Whole shape fixture ' || $1::int,
+              ST_Project(${point(CENTRE.lon, CENTRE.lat)}::geography, 6000, radians(180))::geometry
+         FROM experience_sources s WHERE s.name = 'Art Museums'`,
+      [WHOLE + 50],
+    );
+    await pool.query("INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'curator')", [WHOLE, WHOLE + 50]);
+    expect((await groundOf(WHOLE)).zoom).toEqual(expect.any(Number));
   });
 });

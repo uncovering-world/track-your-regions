@@ -34,7 +34,7 @@ describe('an outline over the inscribed area', () => {
   it("compares every source's outline with the area its World Heritage record was inscribed with", () => {
     const sql = collapse(assertion.sql);
     expect(sql).toContain('FROM record_geometries g');
-    expect(sql).toContain('ST_Area(g.geom::geography) / 10000 > 3 * i.area_ha');
+    expect(sql).toContain("WHERE g.role = 'outline' AND outline_over_the_property(g.geom, i.area_ha)");
   });
 
   it('says both areas in hectares', () => {

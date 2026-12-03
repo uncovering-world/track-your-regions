@@ -31,13 +31,25 @@ async function rows(id: string): Promise<Array<Record<string, unknown>>> {
     .filter(row => Number(row.experience_id) === SITE);
 }
 
-/** The place's record of `source`. */
+/**
+ * The place's record of `source`, reporting the site's point as a run does: the
+ * point the outline checks measure from once the caves' outline has made the
+ * site an area and taken its coordinate (ADR-0239).
+ */
 async function recordOf(source: number): Promise<number> {
   return (await pool.query<{ id: number }>(
-    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
-     SELECT $1, s.kind_id, s.id, $3, 'auto', NOW() FROM experience_sources s WHERE s.id = $2 RETURNING id`,
+    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at, reported_location)
+     SELECT $1, s.kind_id, s.id, $3, 'auto', NOW(), ST_SetSRID(ST_MakePoint(34.9638, 32.668), 4326)
+       FROM experience_sources s WHERE s.id = $2 RETURNING id`,
     [SITE, source, source === WORLD_HERITAGE ? '1393' : 'Q1443478'],
   )).rows[0].id;
+}
+
+/** The site's shape and the zoom it is drawn as its outline from. */
+async function shape(): Promise<{ shape: string; zoom: number | null }> {
+  return (await pool.query<{ shape: string; zoom: number | null }>(
+    'SELECT shape, shape_min_zoom AS zoom FROM experiences WHERE id = $1', [SITE],
+  )).rows[0];
 }
 
 /** The outline `wkt` on the record `record`. */
@@ -77,12 +89,16 @@ describe('an outline over the inscribed area', () => {
     const [row] = await rows('outline-over-the-inscribed-area');
     expect(row).toMatchObject({ source_name: 'Archaeology', inscribed_ha: '54.0000' });
     expect(Number(row.outline_ha)).toBeGreaterThan(3 * 54);
+    // The same test keeps the park from making the site an area (ADR-0239): it stays a pin.
+    expect(await shape()).toEqual({ shape: 'point', zoom: null });
   });
 
   it("names the park another source holds though the site shows its property's own outline, and not the property's", async () => {
     await outline(site, CAVES);
     await outline(dig, PARK);
     expect(await rows('outline-over-the-inscribed-area')).toEqual([expect.objectContaining({ source_name: 'Archaeology' })]);
+    // The caves it shows make it an area on their outline.
+    expect(await shape()).toEqual({ shape: 'area', zoom: expect.any(Number) });
     await pool.query('DELETE FROM record_geometries WHERE record_id = $1', [dig]);
     expect(await rows('outline-over-the-inscribed-area')).toEqual([]);
   });

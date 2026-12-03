@@ -8,7 +8,8 @@
 
 -- What UNESCO's list says of an inscription: one row per World Heritage membership. Writer:
 -- db/heritageWriter.ts, for the UNESCO run (services/sync/unescoSyncService.ts) and for a curator's
--- publish of a held change. Readers: db/inscription.ts (placement's reach, the review card).
+-- publish of a held change. Readers: db/inscription.ts (placement's reach, the review card), and
+-- outline_over_its_property() (08-ground.sql), which tells a site's outline from its buffer zone.
 CREATE TABLE IF NOT EXISTS record_heritage_inscriptions (
     record_id integer CONSTRAINT record_heritage_inscriptions_pkey PRIMARY KEY
         CONSTRAINT record_heritage_inscriptions_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
@@ -162,3 +163,28 @@ CREATE TRIGGER trg_inscription_area_change_marks_pairing
     AFTER UPDATE OF area_ha ON record_heritage_inscriptions
     FOR EACH ROW WHEN (OLD.area_ha IS DISTINCT FROM NEW.area_ha)
     EXECUTE FUNCTION inscription_area_marks_pairing();
+
+-- Class (b): a place's shape follows the inscribed area its default reads (ADR-0239): an outline
+-- more than three times the property is no outline of the place's own, so a new area, a changed one
+-- or one taken away settles the site's place again (settle_place_shapes()). Lumbini, inscribed with
+-- 2 ha, stays a pin under its 761 ha outline.
+CREATE OR REPLACE FUNCTION place_shape_follows_inscription() RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE
+  rec integer := CASE WHEN TG_OP = 'DELETE' THEN OLD.record_id ELSE NEW.record_id END;
+BEGIN
+  PERFORM settle_place_shapes(ARRAY(SELECT r.experience_id FROM source_records r WHERE r.id = rec));
+  RETURN NULL;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_place_shape_inscription ON record_heritage_inscriptions;
+CREATE TRIGGER trg_place_shape_inscription
+    AFTER INSERT OR DELETE ON record_heritage_inscriptions
+    FOR EACH ROW EXECUTE FUNCTION place_shape_follows_inscription();
+
+DROP TRIGGER IF EXISTS trg_place_shape_inscription_change ON record_heritage_inscriptions;
+CREATE TRIGGER trg_place_shape_inscription_change
+    AFTER UPDATE OF area_ha ON record_heritage_inscriptions
+    FOR EACH ROW WHEN (OLD.area_ha IS DISTINCT FROM NEW.area_ha)
+    EXECUTE FUNCTION place_shape_follows_inscription();

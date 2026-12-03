@@ -102,6 +102,20 @@
    "kind": "mark"
   },
   {
+   "trigger": "trg_place_shape_inscription",
+   "table": "record_heritage_inscriptions",
+   "function": "place_shape_follows_inscription",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0239"
+  },
+  {
+   "trigger": "trg_place_shape_inscription_change",
+   "table": "record_heritage_inscriptions",
+   "function": "place_shape_follows_inscription",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0239"
+  },
+  {
    "trigger": "trg_stamp_first_asked",
    "table": "experience_sync_changes",
    "function": "stamp_first_asked",

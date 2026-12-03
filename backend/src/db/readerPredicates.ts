@@ -218,6 +218,17 @@ export function standsOnGroundSql(e = 'e'): string {
 }
 
 /**
+ * Whether a map draws the record `e` as its ground from a zoom: a place that
+ * stands on its own outline or line (`standsOnGroundSql`), and a serial object
+ * whose outline is drawn under its parts' pins (ADR-0239), the Berlin
+ * Modernism Housing Estates, which holds no `extent` and no pin.
+ * `place_ground()` sets `shape_min_zoom` exactly there.
+ */
+export function drawsItsGroundSql(e = 'e'): string {
+  return `${e}.shape_min_zoom IS NOT NULL`;
+}
+
+/**
  * A point the place `e` stands at, as a geometry expression: its pin. A
  * record shown by its parts has none (ADR-0218), and stands at the point it
  * would take back were it to hold a coordinate again (`place_reference_point()`,

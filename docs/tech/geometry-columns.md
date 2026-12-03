@@ -599,8 +599,8 @@ A place in the catalogue (`experiences`) holds its ground in the columns of the 
 | `location` | the claimed coordinate (a source's or a curator's); none on `none`, and none on an area or a line standing on its own outline or line | the runs and the curator's writers; emptied by `place_ground()` |
 | `claimed_location` | a curator's coordinate the place gave up, to an own outline or line or as a record of shape `none`, taken back first when that goes; dropped when the curator's claim is released | `place_ground()` alone |
 | `pin` | where every reader of where the place is stands: the coordinate, else `ST_PointOnSurface` of the outline, else the point of the line nearest its centroid; none on `none` | `place_ground()` alone |
-| `extent` | `[west, south, east, north]` from `geometry_focus()`, on a place standing on its own outline or line | `place_ground()` alone |
-| `shape_min_zoom` | the zoom from which the extent's longer side spans 16 pixels on 512-pixel tiles (`extent_min_zoom()`) | `place_ground()` alone |
+| `extent` | `[west, south, east, north]` from `geometry_focus()`, on a place standing on its own outline or line; none on `none` | `place_ground()` alone |
+| `shape_min_zoom` | the zoom from which the place is drawn as its ground, a pin below it: for a line, the zoom from which the extent's longer side spans 16 pixels on 512-pixel tiles (`extent_min_zoom()`); for an outline, the least such zoom over its pieces (`outline_min_zoom()`, ADR-0239); for a `none` whole whose outline holds its parts, that outline's zoom with no `extent` (`whole_outline_zoom()`, which `experiences_min_zoom_ok` allows) | `place_ground()` alone |
 
 `trg_place_ground` fires before every insert and every update that names `location`, `boundary`,
 `path`, `shape`, `shape_pinned_by` or one of the derived columns, so no writer computes a pin. A
