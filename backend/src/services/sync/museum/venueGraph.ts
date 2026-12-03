@@ -24,7 +24,7 @@ import {
 import {
   HOLDING_CLASSES, isUmbrella, UMBRELLA_CLASSES, venueVerdict, type VenueFacts, type VenueRule,
 } from './venueTest.js';
-import { EDITORIAL_OUT } from './artTest.js';
+import { ART_CLASSES, EDITORIAL_OUT } from './artTest.js';
 import {
   fetchEntityDetails,
   fetchEntityEdges,
@@ -385,7 +385,8 @@ export function makeResolver(graph: VenueGraph, rule: VenueRule) {
  * `EDITORIAL_OUT` for exactly that, and an entity kept out of the catalogue cannot be the door
  * to anything in it — and is not an organisation of several houses (`isOrganisation`, #798).
  * Whether it *is* the door — on the same site, and the better-known name —
- * is `computeFolds`'s measurement, not this function's.
+ * is `computeFolds`'s measurement, not this function's. What it is handed for that is each
+ * row's classes read as one fact: whether Wikidata types it an art museum (ADR-0234).
  */
 export function foldVenues(
   placements: Record<string, string[]>,
@@ -401,7 +402,8 @@ export function foldVenues(
     // Unreachable for a venue — it only reaches a placement by passing the venue test, which
     // requires its own coordinates — but the fold rule is metres, so it says so.
     if (!row || row.lat === null || row.lon === null) return undefined;
-    return { qid, lat: row.lat, lon: row.lon, works: works.get(qid) ?? 0, sitelinks: row.sitelinks };
+    const artMuseum = graph.facts(qid)?.classes.some((c) => ART_CLASSES[c]) ?? false;
+    return { qid, lat: row.lat, lon: row.lon, works: works.get(qid) ?? 0, sitelinks: row.sitelinks, artMuseum };
   };
   const candidates: FoldCandidate[] = [];
   for (const qid of works.keys()) {

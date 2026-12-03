@@ -323,6 +323,67 @@ describe('the door of a venue', () => {
   });
 });
 
+describe('an art museum beside a place of another kind (ADR-0234)', () => {
+  // Coordinates and sitelinks are the development subset's of 2026-12-02.
+  const at = (qid: string, lat: number, lon: number, works: number, sitelinks: number, artMuseum: boolean): FoldCandidate =>
+    ({ qid, lat, lon, works, sitelinks, artMuseum });
+  const kingsGallery = at('kingsGallery', 51.4998, -0.142408, 2, 11, true);
+
+  it('keeps the King\'s Gallery apart from Buckingham Palace, the building it is located in, 136 m away', () => {
+    // Its own entrance and ticket; the palace is better known and would be the door at 250 m.
+    const palace = at('palace', 51.501, -0.142, 0, 93, false);
+    expect(computeFolds([kingsGallery], () => [], () => [palace])).toEqual({});
+  });
+
+  it('keeps it apart from a container of another kind that holds works of its own', () => {
+    // The Royal Collection, a holding at the palace's coordinate, as the venue test read it before #2746.
+    const collection = at('collection', 51.501, -0.142, 8, 27, false);
+    expect(computeFolds([kingsGallery, collection], (q) => (q === 'kingsGallery' ? ['collection'] : []))).toEqual({});
+  });
+
+  it('does not carry it round to the palace by way of a twin that went through the palace\'s door', () => {
+    // A second record of the gallery at its own coordinate, typed a plain museum, goes through
+    // the door; the gallery does not follow it to a place it would not reach itself.
+    const record = at('record', 51.4998, -0.142408, 1, 2, false);
+    const palace = at('palace', 51.501, -0.142, 0, 93, false);
+    const folds = computeFolds([kingsGallery, record], () => [], (q) => (q === 'record' ? [palace] : []));
+    expect(folds.record).toMatchObject({ into: 'palace', kind: 'door' });
+    expect(folds.kingsGallery).toBeUndefined();
+  });
+
+  it('still lets an art museum follow its twin into an art museum across the site', () => {
+    // The same twin, gone into an art museum 157 m away that holds works of its own: one ticket.
+    const pinacoteca = at('pinacoteca', 41.9051, 12.4540, 5, 11, true);
+    const record = at('record', 41.9051, 12.4540, 1, 2, false);
+    const vatican = at('vatican', 41.9065, 12.4536, 23, 64, true);
+    const folds = computeFolds([pinacoteca, record, vatican], (q) => (q === 'record' ? ['vatican'] : []));
+    expect(folds.record).toMatchObject({ into: 'vatican', kind: 'container' });
+    expect(folds.pinacoteca).toMatchObject({ into: 'record', kind: 'same-spot' });
+  });
+
+  it('still folds an art museum into a building of another kind at one spot', () => {
+    // The Galleria Regionale della Sicilia is in Palazzo Abatellis, at the palace's own coordinate.
+    const galleria = at('galleria', 38.11864, 13.37233, 1, 1, true);
+    const abatellis = at('abatellis', 38.11864, 13.37233, 0, 10, false);
+    expect(computeFolds([galleria], () => [], () => [abatellis]).galleria).toMatchObject({ into: 'abatellis', kind: 'door' });
+  });
+
+  it('still folds an art museum into an art museum across the site', () => {
+    // The Pinacoteca Vaticana, about 157 m from the Vatican Museums' point, is on their one ticket.
+    const pinacoteca = at('pinacoteca', 41.9051, 12.4540, 5, 11, true);
+    const vatican = at('vatican', 41.9065, 12.4536, 23, 64, true);
+    const folds = computeFolds([pinacoteca, vatican], (q) => (q === 'pinacoteca' ? ['vatican'] : []));
+    expect(folds.pinacoteca).toMatchObject({ into: 'vatican', kind: 'container' });
+  });
+
+  it('still folds a place that is not an art museum across the site', () => {
+    // The Temple of Amun is in the Precinct of Amun-Re, 102 m from its point: neither is an art museum.
+    const temple = at('temple', 25.7188, 32.6573, 1, 0, false);
+    const precinct = at('precinct', 25.7197, 32.6576, 0, 16, false);
+    expect(computeFolds([temple], () => [], () => [precinct]).temple).toMatchObject({ into: 'precinct', kind: 'door' });
+  });
+});
+
 describe('reciprocal P361 pairs', () => {
   const at = (qid: string, lat: number, lon: number, works: number, sitelinks: number) =>
     ({ qid, lat, lon, works, sitelinks });
