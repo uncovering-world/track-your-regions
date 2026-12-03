@@ -27,6 +27,15 @@ export interface ViewBounds {
 }
 
 /**
+ * A map's view as the map publishes it: the box, and the zoom it is drawn at,
+ * which says whether a place standing on its outline or line is its pin there
+ * or its ground (#2782).
+ */
+export interface MapView extends ViewBounds {
+  zoom: number;
+}
+
+/**
  * Whether a point falls inside the view.
  *
  * The longitude test works in the box's own frame rather than in either
