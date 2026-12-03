@@ -99,9 +99,9 @@ interface ExperienceContextType {
   /** A place by id: one the list holds, or one a tail read holds (`useRegionTail`). */
   getExperienceById: (id: number) => Experience | undefined;
 
-  // Expanded source names (controls which markers are visible)
-  expandedKindNames: Set<string>;
-  setExpandedKindNames: (names: Set<string>) => void;
+  /** The kinds whose groups the reader folded in the list: the map leaves their pins out (#2777). */
+  foldedKindNames: Set<string>;
+  setFoldedKindNames: (names: Set<string>) => void;
 
   /** The type each kind's group is narrowed to, by kind name (#589), only while the kind still offers it; a kind absent from it shows every type. */
   kindTypes: ReadonlyMap<string, string>;
@@ -165,7 +165,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   const selectedExperienceId = onAddressedRegion ? address.experienceId : null;
   const selectedPointId = selectedExperienceId !== null ? (address?.pointId ?? null) : null;
   const [flyToExperienceId, setFlyToExperienceId] = useState<number | null>(null);
-  const [expandedKindNames, setExpandedKindNames] = useState<Set<string>>(new Set());
+  const [foldedKindNames, setFoldedKindNames] = useState<Set<string>>(new Set());
   // Held for the region it was chosen in, as the view below is: a type chosen in
   // Lazio says nothing about Toscana's list, and carrying it over would narrow the
   // new list for the render before anything reset it.
@@ -363,8 +363,8 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     triggerFlyTo,
     clearFlyTo,
     getExperienceById,
-    expandedKindNames,
-    setExpandedKindNames,
+    foldedKindNames,
+    setFoldedKindNames,
     kindTypes,
     kindTypeIndex: typeIndex,
     setKindType,
@@ -373,7 +373,7 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
     tailGrounds,
     artworkPreview,
     setArtworkPreview,
-  }), [data, isLoading, experiences, noLonger, regionId, isExploring, viewBounds, setViewBounds, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, arrivedAtExperienceId, settleArrival, flyToExperienceId, triggerFlyTo, clearFlyTo, getExperienceById, expandedKindNames, kindTypes, typeIndex, setKindType, tail, tailPoints, tailGrounds, artworkPreview]);
+  }), [data, isLoading, experiences, noLonger, regionId, isExploring, viewBounds, setViewBounds, selectedExperienceId, setSelectedExperienceId, toggleSelectedExperience, selectedPointId, openPoint, closePoint, dropPoint, arrivedAtExperienceId, settleArrival, flyToExperienceId, triggerFlyTo, clearFlyTo, getExperienceById, foldedKindNames, kindTypes, typeIndex, setKindType, tail, tailPoints, tailGrounds, artworkPreview]);
 
   return (
     <ExperienceContext.Provider value={value}>

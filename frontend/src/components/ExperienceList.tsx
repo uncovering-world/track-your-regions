@@ -9,10 +9,10 @@
  * - Multi-location support: shows location count and expandable locations
  */
 
-import { useCallback, useMemo, useState, useRef, useEffect } from 'react';
+import { useCallback, useMemo, useState, useRef } from 'react';
 import {
   outsideViewLabel, rowKey, rowEstimate,
-  flattenGroups, expansionForSelection, rowIndexByExperienceId, experienceIdsInVisibleRange,
+  flattenGroups, rowIndexByExperienceId, experienceIdsInVisibleRange,
   type ExperienceGroupLike,
 } from './ExperienceList/utils';
 import { useInViewFilter } from './ExperienceList/useInViewFilter';
@@ -20,6 +20,7 @@ import { useListScrollAnchor } from './ExperienceList/useListScrollAnchor';
 import { useListStart } from './ExperienceList/useListStart';
 import { cardAboveGroups, echoRows, groupByEveryKind } from './ExperienceList/kindRows';
 import { useOpenedKind } from './ExperienceList/useOpenedKind';
+import { useFoldedGroups } from './ExperienceList/useFoldedGroups';
 import { GroupHeader } from './ExperienceList/GroupHeader';
 import { narrowGroups } from './ExperienceList/kindTypes';
 import { NoticeLink } from './shared/NoticeLink';
@@ -92,7 +93,7 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
     arrivedAtExperienceId,
     settleArrival,
     triggerFlyTo,
-    setExpandedKindNames,
+    setFoldedKindNames,
     kindTypes,
     kindTypeIndex,
     setKindType,
@@ -216,9 +217,6 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
     },
   });
 
-  // Track which groups are expanded
-  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set());
-
   // Refs for scrolling to items (experiences and locations)
   const itemRefs = useRef<Map<number, HTMLDivElement>>(new Map());
   // Where an echo row's element would be registered, read by nothing: the list
@@ -278,71 +276,15 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
     [groups, echoes],
   );
 
-  // Reset when the region changes, during render rather than in an effect:
-  // `shownExperiences` below pairs `expandedGroups` with `groups`, and an
-  // effect-based reset leaves one render where they belong to different
-  // regions. With the new region already in the React Query cache there is no
-  // loading render to hide it — `groups` is region B's while `expandedGroups`
-  // is still A's, so the impressions effect of that commit reports whichever of
-  // B's groups happens to share a name with one A had open, before auto-expand
-  // opens the first group instead. That stamp is not recoverable: the server
-  // keeps the first impression, so those rows spend the reader's week unseen.
-  //
-  // The tracker is state, not a ref, which is what makes this restart-safe.
-  // `regionId` arrives through navigation, and React Router pushes that in a
-  // transition — a render React may discard and replay. A ref is shared with
-  // the committed fiber, so it would keep the new id across a discard while the
-  // queued reset went with the discarded tree, and the replayed render would
-  // find the condition already false and skip the reset entirely. State is
-  // queued on the same work-in-progress tree as the reset, so the two are
-  // discarded and replayed together.
-  const [trackedRegionId, setTrackedRegionId] = useState(regionId);
-  const hasAutoExpanded = useRef(false);
-  /** The card the last automatic expansion answered; see `expansionForSelection`. */
-  const expandedForCard = useRef<number | null>(null);
-  if (regionId !== trackedRegionId) {
-    setTrackedRegionId(regionId);
-    hasAutoExpanded.current = false;
-    expandedForCard.current = null;
-    setExpandedGroups(new Set());
-  }
-
-  // The parent's copy stays in an effect — setting another component's state
-  // during render is what React forbids — with its own tracker, since the one
-  // above belongs to the render-phase reset.
-  const parentResetRegionId = useRef(regionId);
-  useEffect(() => {
-    if (regionId !== parentResetRegionId.current) {
-      parentResetRegionId.current = regionId;
-      setExpandedKindNames(new Set());
-    }
-  }, [regionId, setExpandedKindNames]);
-
-  // What the list opens by itself — the card's group, and a region's first
-  // group once — is `expansionForSelection`'s decision, so the rule can be read
-  // and tested in one place. `selectedExperienceId` comes from the address, and
-  // is therefore known before this region's rows have arrived.
-  //
-  // `expandedGroups` is a dependency because the decision is made against what
-  // is open. That makes the effect re-run on every toggle, which is why the
-  // decision carries `forCard`: a re-run for a card already answered returns
-  // null, so a reader who collapses the group is not overruled by the next
-  // render.
-  useEffect(() => {
-    const decision = expansionForSelection({
-      groups: withTailCard(withTailCard(homeGroups, tail.card), sectionCard),
-      selectedExperienceId,
-      expanded: expandedGroups,
-      openedForRegion: hasAutoExpanded.current,
-      openedForCard: expandedForCard.current,
-    });
-    if (!decision) return;
-    hasAutoExpanded.current = true;
-    expandedForCard.current = decision.forCard;
-    if (!decision.open) return;
-    setExpandedGroups(decision.open);
-    setExpandedKindNames(decision.open);
-  }, [homeGroups, tail.card, sectionCard, selectedExperienceId, expandedGroups, setExpandedKindNames]);
+  // Every group is open but those the reader folded, and the selected card's
+  // group opens for it once (`useFoldedGroups`, #2777).
+  const cardGroups = useMemo(
+    () => withTailCard(withTailCard(homeGroups, tail.card), sectionCard),
+    [homeGroups, tail.card, sectionCard],
+  );
+  const { expandedGroups, toggleGroup } = useFoldedGroups({
+    regionId, groups, cardGroups, selectedExperienceId, setFoldedKindNames,
+  });
 
   // ── One flat list, so the rows can be windowed ──
   //
@@ -409,19 +351,6 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
       ?.querySelector<HTMLElement>('[data-selected="true"]')
       ?.focus({ preventScroll: true });
   }, [handleCardOpened, settleArrival]);
-
-  const toggleGroup = (kindName: string) => {
-    setExpandedGroups((prev) => {
-      const next = new Set(prev);
-      if (next.has(kindName)) {
-        next.delete(kindName);
-      } else {
-        next.add(kindName);
-      }
-      setExpandedKindNames(next);
-      return next;
-    });
-  };
 
   // Declared once, not per row. These are props of a memoised component: a
   // closure rebuilt on each render would defeat the memo entirely, and the list

@@ -78,14 +78,14 @@ export interface MarkerData {
 
 /**
  * The kinds of a place a pin shows, in display order: those among the kinds the
- * surface is showing — one kind where it shows one (Discover's `?kind=`), the
- * open groups' where some are open (Map mode), and every kind of the place
- * otherwise. A row with no `kinds` field, cached from before the field, shows
+ * surface is showing — one kind where it shows one (Discover's `?kind=`), and
+ * otherwise every kind but those whose groups the reader folded in Map mode's
+ * list (#2777). A row with no `kinds` field, cached from before the field, shows
  * its own; one with an empty list is on no map (#1275) and shows none.
  */
 function shownKinds(
   exp: Experience,
-  shownKindNames: Set<string>,
+  foldedKindNames: ReadonlySet<string>,
   onlyKindId: number | null,
   kindTypes: ReadonlyMap<string, string>,
 ): ShownKind[] {
@@ -96,8 +96,7 @@ function shownKinds(
   // A kind narrowed to one type in the list (#589) shows the place only as that type.
   const ofItsType = (kind: { kind_name: string; type: string | null }) =>
     !kindTypes.has(kind.kind_name) || kindTypes.get(kind.kind_name) === kind.type;
-  if (shownKindNames.size > 0) return kinds.filter(kind => shownKindNames.has(kind.kind_name) && ofItsType(kind));
-  return kinds.filter(ofItsType);
+  return kinds.filter(kind => !foldedKindNames.has(kind.kind_name) && ofItsType(kind));
 }
 
 /** A kind as a pin shows it: which kind, its type there, and where it stands in the kinds' order. */
@@ -244,7 +243,7 @@ function foldOwnPoints(
 export function buildExperienceMarkers(
   experiences: Experience[],
   locationsByExperience: Record<number, ExperienceLocation[]>,
-  expandedKindNames: Set<string>,
+  foldedKindNames: ReadonlySet<string>,
   onlyKindId: number | null = null,
   kindTypes: ReadonlyMap<string, string> = NO_KIND_TYPES,
   grounds: Readonly<Record<number, PlaceGround>> = NO_GROUNDS,
@@ -264,7 +263,7 @@ export function buildExperienceMarkers(
   for (const exp of experiences) {
     // One pin per place, drawn while any of its kinds is shown, in the colours
     // of the kinds it shows (#1245, #1262).
-    const kinds = shownKinds(exp, expandedKindNames, onlyKindId, kindTypes);
+    const kinds = shownKinds(exp, foldedKindNames, onlyKindId, kindTypes);
     if (kinds.length === 0) continue;
 
     const locations = locationsByExperience[exp.id];
@@ -294,7 +293,7 @@ export function buildExperienceMarkers(
 export function buildGroundedPlaces(
   experiences: Experience[],
   grounds: Readonly<Record<number, PlaceGround>>,
-  expandedKindNames: Set<string>,
+  foldedKindNames: ReadonlySet<string>,
   onlyKindId: number | null = null,
   kindTypes: ReadonlyMap<string, string> = NO_KIND_TYPES,
 ): GroundedPlace[] {
@@ -302,7 +301,7 @@ export function buildGroundedPlaces(
   for (const exp of experiences) {
     const ground = grounds[exp.id];
     if (!ground || drawn.has(exp.id)) continue;
-    const [first] = shownKinds(exp, expandedKindNames, onlyKindId, kindTypes);
+    const [first] = shownKinds(exp, foldedKindNames, onlyKindId, kindTypes);
     if (!first) continue;
     drawn.set(exp.id, { experienceId: exp.id, name: exp.name, color: experienceColor(first.kind_id, first.type), ground });
   }

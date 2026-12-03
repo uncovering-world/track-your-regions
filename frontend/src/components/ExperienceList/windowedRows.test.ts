@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  flattenGroups, expansionForSelection, rowIndexByExperienceId, experienceIdsAtIndices,
+  flattenGroups, expansionForSelection, openGroups, rowIndexByExperienceId, experienceIdsAtIndices,
   experienceIdsInVisibleRange,
 } from './utils';
 import type { Experience } from '../../api/experiences';
@@ -133,13 +133,13 @@ describe('the windowed experience list', () => {
 });
 
 /**
- * What the list opens by itself (#592).
+ * What the list opens by itself (#592, #2777).
  *
- * Two ways to be sent to a card and shown nothing, and this decides both. A
- * link to a card in a kind that is not the first one — the list opened the
- * first group, always. And a card selected inside the region already open,
- * which is what a search result gives a reader already standing there: no
- * region change, so the once-per-region rule declined to fire at all.
+ * Every group is open unless the reader folded it, so a region arrives with
+ * every kind open and nothing to decide. What is left is a card: a link to a
+ * card in a group the reader folded, or a search result for a reader already
+ * standing in the region — no region change, so nothing resets — must not land
+ * on a folded card.
  */
 describe('what the list opens by itself', () => {
   const groups = [
@@ -150,70 +150,59 @@ describe('what the list opens by itself', () => {
   const base = {
     groups,
     selectedExperienceId: null as number | null,
-    expanded: new Set<string>(),
-    openedForRegion: false,
+    folded: new Set<string>(),
     openedForCard: null as number | null,
   };
 
-  it('opens the first group when a region arrives with no card named', () => {
-    expect(expansionForSelection(base)?.open).toEqual(new Set(['UNESCO World Heritage Sites']));
+  it('opens every group when a region arrives with no card named', () => {
+    // Nothing to decide: no fold, so every group is open, and every kind's rows are listed.
+    expect(expansionForSelection(base)).toBeNull();
+    const open = openGroups(groups, base.folded);
+    expect(open).toEqual(new Set(['UNESCO World Heritage Sites', 'Art Museums', 'Public art']));
+    expect(flattenGroups(groups, open).filter(row => row.kind === 'experience')).toHaveLength(6);
   });
 
-  it('opens the group holding the card the address named', () => {
+  it('keeps open a group that joins the list after the region arrived', () => {
+    // A pan that brings a kind into view adds its group; the reader folded another.
+    const later = [...groups, group('Towers', [30])];
+    expect(openGroups(later, new Set(['Art Museums'])))
+      .toEqual(new Set(['UNESCO World Heritage Sites', 'Public art', 'Towers']));
+  });
+
+  it('answers a card whose group is open without writing anything', () => {
     const decision = expansionForSelection({ ...base, selectedExperienceId: 11 });
-    expect(decision?.open).toEqual(new Set(['Art Museums']));
+    expect(decision).not.toBeNull();
+    expect(decision?.folded).toBeNull();
+    // Recorded even so: without it, the reader folding that group would be
+    // overruled on the very next render.
     expect(decision?.forCard).toBe(11);
   });
 
-  it('opens the holding group beside what the reader already has open', () => {
-    // The reader is standing in the region and picks a search result of it: no
-    // region change, so nothing resets, and the group they were reading must
-    // not be closed to open the card's.
+  it('opens the folded group holding the card, and leaves the other folds', () => {
+    // The reader folded two groups and picks a search result in one of them.
     const decision = expansionForSelection({
       ...base,
       selectedExperienceId: 11,
-      expanded: new Set(['UNESCO World Heritage Sites']),
-      openedForRegion: true,
+      folded: new Set(['UNESCO World Heritage Sites', 'Art Museums']),
     });
-    expect(decision?.open).toEqual(new Set(['UNESCO World Heritage Sites', 'Art Museums']));
+    expect(decision?.folded).toEqual(new Set(['UNESCO World Heritage Sites']));
+    expect(decision?.forCard).toBe(11);
   });
 
-  it('answers a card whose group is already open without writing anything', () => {
-    const decision = expansionForSelection({
-      ...base,
-      selectedExperienceId: 2,
-      expanded: new Set(['UNESCO World Heritage Sites']),
-      openedForRegion: true,
-    });
-    expect(decision).not.toBeNull();
-    expect(decision?.open).toBeNull();
-    // Recorded even so: without it, the reader collapsing that group would be
-    // overruled on the very next render.
-    expect(decision?.forCard).toBe(2);
-  });
-
-  it('leaves a card it has already answered alone, so a collapse stands', () => {
+  it('leaves a card it has already answered alone, so a fold stands', () => {
     expect(expansionForSelection({
       ...base,
       selectedExperienceId: 11,
-      expanded: new Set(['UNESCO World Heritage Sites']),
-      openedForRegion: true,
+      folded: new Set(['Art Museums']),
       openedForCard: 11,
     })).toBeNull();
   });
 
-  it('falls back to the first group for a card this region does not hold', () => {
-    // The window between the region's rows arriving and the address dropping
-    // the card: the reader must still be given a list rather than none.
-    expect(expansionForSelection({ ...base, selectedExperienceId: 999 })?.open)
-      .toEqual(new Set(['UNESCO World Heritage Sites']));
-  });
-
-  it('does nothing once a region has opened its group and no card asks', () => {
-    expect(expansionForSelection({ ...base, openedForRegion: true })).toBeNull();
-  });
-
-  it('opens nothing where there is nothing to open', () => {
+  it('waits for a card this region does not hold yet', () => {
+    // The window between the address naming a card and its rows arriving:
+    // unanswered, so the card is answered once its group is listed.
+    expect(expansionForSelection({ ...base, selectedExperienceId: 999, folded: new Set(['Art Museums']) }))
+      .toBeNull();
     expect(expansionForSelection({ ...base, groups: [], selectedExperienceId: 11 })).toBeNull();
   });
 });
