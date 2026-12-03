@@ -1,8 +1,12 @@
 /**
  * One number test of a kind's rule as a heat strip (#2179, the maintainer's
- * mock of 2026-12-02): pale yellow at 0 to deep red at the kind's best-known
- * place, named at the far end; the line to cross a labelled mark under it; the
- * place a dot with its figure above it, green where it passed.
+ * mock of 2026-12-02): pale yellow at 0 to deep red at the best-known place
+ * the test compares with, named at the far end; the line to cross a labelled
+ * mark under it; the place a dot with its figure above it, green where it
+ * passed. A world test runs to the kind's best in the world; a surroundings
+ * test to the best place within the radius as the run kept it, with the median
+ * of the best places there marked on a row of its own under the line (#2783),
+ * and the best itself marked where the line carries the strip past it.
  *
  * Aqua Claudia's Wikipedia languages: a dot at 24, the line at 34, and the
  * Louvre's 159 at the end. The scale is a log one (`stripPosition`).
@@ -22,6 +26,10 @@ const HEAT = {
   dark: ['#4a4320', '#8a6a20', '#b8541f', '#d6383c'],
 } as const;
 
+/** The strip's height with the line's row of labels, and what each further row under it adds: the median's, the best's. */
+const HEIGHT = 50;
+const ROW = 18;
+
 /**
  * A label's anchor at its own share of the strip: its left edge on a mark at 0,
  * its middle at 0.5, its right edge at 1, so a label no wider than the strip
@@ -39,6 +47,12 @@ export interface HeatStripProps {
   value: number | null;
   line: number | null;
   best: { value: number; name: string } | null;
+  /** Whose best the far end is, for the sentence a screen reader reads: "of the kind", "within 150 km". */
+  bestOf: string;
+  /** Whether the run kept no best place to draw to: the strip runs to its largest figure and says so at its end. */
+  bestUnrecorded?: boolean;
+  /** The median the line is a share of, marked under the line; absent where the test reads none. */
+  median?: { value: number | null; words: string };
   passed: boolean;
   /** What the line's mark says before its figure: "line", or "at least" for a floor. */
   lineWords: string;
@@ -47,41 +61,74 @@ export interface HeatStripProps {
 }
 
 /** The sentence a screen reader reads for the strip. */
-function stripSentence({ name, value, line, best, passed, lineWords }: HeatStripProps): string {
+function stripSentence({ name, value, line, best, bestOf, bestUnrecorded, median, passed, lineWords }: HeatStripProps): string {
   const place = value === null ? 'not read' : testFigure(value);
   const against = line === null ? '' : `, ${lineWords} ${testFigure(line)}`;
-  const top = best ? `. The best known of the kind, ${best.name}, has ${testFigure(best.value)}` : '';
-  return `${name}: ${place}${against}${passed ? ', passed' : ''}${top}.`;
+  // The median is a sentence of its own, so none holds more than two figures (interface-writing.md rule 3).
+  const middle = median?.value == null ? '' : `. The ${median.words} is ${testFigure(median.value)}`;
+  let top = '';
+  if (best) top = `. The best known ${bestOf}, ${best.name}, has ${testFigure(best.value)}`;
+  else if (bestUnrecorded) top = `. The best known ${bestOf} is not recorded yet`;
+  return `${name}: ${place}${against}${passed ? ', passed' : ''}${middle}${top}.`;
+}
+
+/** A labelled mark on the strip: a tick through it, its words under it on the row `labelTop`. */
+function Mark({ at, labelTop, tick, children }: {
+  at: number; labelTop: number; tick: { top: number; height: number; width: number; color: string }; children: string;
+}) {
+  return (
+    <>
+      <Box sx={{ position: 'absolute', left: percent(at), top: tick.top, width: tick.width, height: tick.height, ml: `-${tick.width / 2}px`, bgcolor: tick.color }} />
+      <Typography component="span" sx={{
+        position: 'absolute', left: percent(at), top: labelTop, fontSize: 12, fontWeight: 600,
+        whiteSpace: 'nowrap', transform: anchored(at), color: tick.color,
+      }}>
+        {children}
+      </Typography>
+    </>
+  );
 }
 
 export function HeatStrip(props: HeatStripProps) {
-  const { value, line, best, passed, lineWords, valueLabel } = props;
+  const { value, line, best, bestUnrecorded, median, passed, lineWords, valueLabel } = props;
   const theme = useTheme();
   const heat = HEAT[theme.palette.mode];
   const pass = theme.palette.mode === 'dark' ? theme.palette.success.main : theme.palette.success.dark;
-  const top = stripTop(best?.value ?? null, value, line);
+  const middle = median?.value ?? null;
+  const top = stripTop(best?.value ?? null, value, line, middle);
   const at = value === null ? null : stripPosition(value, top);
   const lineAt = line === null ? null : stripPosition(line, top);
+  const middleAt = middle === null ? null : stripPosition(middle, top);
+  // A line over the best place nearby (readers' line is half again the median, so a neighbourhood of places
+  // equally well read puts it there) carries the strip past the best: the best is then marked where it stands,
+  // so the end is never read as the best's figure.
+  const bestAt = best && best.value < top ? stripPosition(best.value, top) : null;
+  const rows = (median ? 1 : 0) + (bestAt === null ? 0 : 1);
   return (
     <>
       <Typography component="span" variant="caption" color="text.secondary" aria-hidden sx={{ alignSelf: 'center' }}>0</Typography>
-      <Box sx={{ position: 'relative', height: 50, minWidth: 96 }}>
+      <Box sx={{ position: 'relative', height: HEIGHT + rows * ROW, minWidth: 96 }}>
         <Box component="span" sx={SPOKEN_ONLY}>{stripSentence(props)}</Box>
         <Box aria-hidden sx={{ position: 'absolute', inset: 0 }}>
           <Box sx={{
             position: 'absolute', left: 0, right: 0, top: 18, height: 10, borderRadius: 5,
             background: `linear-gradient(90deg, ${heat[0]}, ${heat[1]} 45%, ${heat[2]} 75%, ${heat[3]})`,
           }} />
+          {/* The median under the line: its own row, so the two never overlap where they stand close. */}
+          {middleAt !== null && middle !== null && (
+            <Mark at={middleAt} labelTop={47} tick={{ top: 14, height: 18, width: 2, color: theme.palette.text.secondary }}>
+              {`median ${testFigure(middle)}`}
+            </Mark>
+          )}
+          {bestAt !== null && best && (
+            <Mark at={bestAt} labelTop={median ? 65 : 47} tick={{ top: 14, height: 18, width: 2, color: theme.palette.text.secondary }}>
+              {`best ${testFigure(best.value)}`}
+            </Mark>
+          )}
           {lineAt !== null && line !== null && (
-            <>
-              <Box sx={{ position: 'absolute', left: percent(lineAt), top: 12, width: 2, height: 22, ml: '-1px', bgcolor: 'text.primary' }} />
-              <Typography component="span" sx={{
-                position: 'absolute', left: percent(lineAt), top: 33, fontSize: 12, fontWeight: 600,
-                whiteSpace: 'nowrap', transform: anchored(lineAt),
-              }}>
-                {`${lineWords} ${testFigure(line)}`}
-              </Typography>
-            </>
+            <Mark at={lineAt} labelTop={33} tick={{ top: 12, height: 22, width: 2, color: theme.palette.text.primary }}>
+              {`${lineWords} ${testFigure(line)}`}
+            </Mark>
           )}
           {at !== null && (
             <Box sx={{
@@ -108,6 +155,7 @@ export function HeatStrip(props: HeatStripProps) {
             {best.name}
           </>
         )}
+        {!best && bestUnrecorded && 'Best nearby not recorded yet'}
       </Typography>
     </>
   );

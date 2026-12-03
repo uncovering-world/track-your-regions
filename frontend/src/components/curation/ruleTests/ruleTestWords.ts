@@ -3,10 +3,11 @@
  * test is called, where a figure stands on its strip, how a line is labelled,
  * and what the surroundings group's heading says.
  *
- * A strip runs from 0 to the kind's best-known place by its signal, on a log
- * scale, so a square 24,820 people read a year and the Champs-Élysées' 758,432
- * both fit on one: a linear strip would put every place but the top at its
- * left end.
+ * A strip runs from 0 to the best-known place it compares with by its signal
+ * — the kind's in the world, or the best within the radius for a surroundings
+ * test (#2783) — on a log scale, so a square 24,820 people read a year and the
+ * Champs-Élysées' 758,432 both fit on one: a linear strip would put every
+ * place but the top at its left end.
  */
 
 import type { AdmissionFigures } from '../../../api/admissionFigures';
@@ -45,9 +46,9 @@ export function stripPosition(value: number, top: number): number {
 }
 
 /**
- * The far end of a strip: the kind's best-known place, or the largest figure
- * the strip draws where that is further (a line over every place, a figure the
- * best was read before).
+ * The far end of a strip: the best-known place it compares with, or the
+ * largest figure the strip draws where that is further (a line over every
+ * place, a figure the best was read before) or where no best was recorded.
  */
 export function stripTop(best: number | null, ...figures: (number | null)[]): number {
   return Math.max(best ?? 0, ...figures.map((figure) => figure ?? 0));
