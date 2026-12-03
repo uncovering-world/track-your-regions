@@ -53,6 +53,14 @@ import {
 } from './regionMap/layerStyles';
 
 /**
+ * The map's height: a fixed 500 px beside the panel on a laptop, and on a phone,
+ * where the panel stacks under it, a little under half the screen, so the list
+ * keeps the rest (#2784). The small viewport, so the map does not change size
+ * as the browser's bars slide in and out.
+ */
+const MAP_HEIGHT = { xs: '45svh', sm: 500 } as const;
+
+/**
  * Which level the map is drawing: the selected thing's own children where it
  * has them, its siblings where it is a leaf, and the root otherwise.
  *
@@ -183,14 +191,14 @@ export function RegionMapVT() {
   // it. Every hook above still runs, so this early return does not reorder any.
   if (!isWebGLAvailable()) {
     return (
-      <Paper sx={{ height: 500, position: 'relative', overflow: 'hidden' }}>
+      <Paper sx={{ height: MAP_HEIGHT, position: 'relative', overflow: 'hidden' }}>
         <MapUnavailable detail="Choosing regions and browsing their experiences still work — the map is the only part that needs WebGL." />
       </Paper>
     );
   }
 
   return (
-    <Paper sx={{ height: 500, position: 'relative', overflow: 'hidden' }}>
+    <Paper sx={{ height: MAP_HEIGHT, position: 'relative', overflow: 'hidden' }}>
 
       {/* Go to parent button */}
       {(selectedRegion || selectedDivision) && (() => {

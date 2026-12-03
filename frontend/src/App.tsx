@@ -56,22 +56,37 @@ function MainContent() {
     return () => setExplorationModeListener(() => {});
   }, []);
 
+  // Below the phone breakpoint the page is one column (#2784): the navigation
+  // above the map at the screen's width, or, folded, nothing but its toggle at
+  // the start of the region's title row, and the map with its panel under it
+  // filling the rest of the screen (`MainDisplay`). Side by side, a folded rail
+  // and a 280 px panel beside the map ran off a 390 px screen. The column is a
+  // chain of flex boxes down to the panel, so the panel's list gets a height of
+  // its own to scroll in rather than lengthening the page.
   return (
     <Box
       sx={{
         display: 'flex',
         flexDirection: 'column',
-        height: '100vh',
+        // The dynamic viewport: on a phone `100vh` is the height with the
+        // browser's bars hidden, which puts the panel's last rows under them.
+        height: '100dvh',
         overflow: 'hidden',
       }}
     >
       <Header />
-      <Container maxWidth="xl" sx={{ flex: 1, py: 3, minHeight: 0, overflow: 'auto' }}>
-        <Box sx={{ display: 'flex', gap: 2 }}>
+      <Container
+        maxWidth="xl"
+        sx={{ flex: 1, py: { xs: 1, sm: 3 }, minHeight: 0, overflow: 'auto', display: { xs: 'flex', sm: 'block' }, flexDirection: 'column' }}
+      >
+        <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: { xs: 1, sm: 2 }, flex: { xs: '1 0 auto' } }}>
           {/* Left Navigation - Collapsible */}
           <Box
             sx={{
-              width: navCollapsed ? 48 : 320,
+              width: { xs: '100%', sm: navCollapsed ? 48 : 320 },
+              // Folded on a phone, the box holds only its toggle, laid over the
+              // title row's start, where MainDisplay leaves room for it.
+              height: { xs: navCollapsed ? 0 : 'auto', sm: 'auto' },
               flexShrink: 0,
               transition: 'width 0.3s ease',
               position: 'relative',
@@ -84,8 +99,9 @@ function MainContent() {
                 size="small"
                 sx={{
                   position: 'absolute',
-                  right: 4,
-                  top: 8,
+                  right: { xs: navCollapsed ? 'auto' : 4, sm: 4 },
+                  left: { xs: navCollapsed ? 0 : 'auto', sm: 'auto' },
+                  top: { xs: navCollapsed ? 0 : 8, sm: 8 },
                   zIndex: 10,
                   bgcolor: 'background.paper',
                   border: 1,
@@ -102,6 +118,9 @@ function MainContent() {
               sx={{
                 opacity: navCollapsed ? 0 : 1,
                 visibility: navCollapsed ? 'hidden' : 'visible',
+                // A hidden pane still takes its height, which on a phone is a
+                // screen of nothing above the map.
+                display: { xs: navCollapsed ? 'none' : 'block', sm: 'block' },
                 transition: 'opacity 0.2s ease, visibility 0.2s ease',
               }}
             >
@@ -110,7 +129,16 @@ function MainContent() {
           </Box>
 
           {/* Main Content Area */}
-          <Box sx={{ flex: 1, minWidth: 0 }}>
+          <Box
+            sx={{
+              flex: { xs: '1 0 auto', sm: 1 },
+              minWidth: 0,
+              display: { xs: 'flex', sm: 'block' },
+              flexDirection: 'column',
+              // The folded toggle sits over the title row's start on a phone.
+              '& [data-map-title]': { pl: { xs: navCollapsed ? 5 : 0, sm: 0 } },
+            }}
+          >
             <MainDisplay />
           </Box>
         </Box>
