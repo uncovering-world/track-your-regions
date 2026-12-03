@@ -66,7 +66,7 @@ import {
 } from './archaeology/runDoors.js';
 // One item at a time, once the run has decided: the writers and what they were
 // told about this pass (`archaeology/writer.ts`).
-import { processItem, rememberRun } from './archaeology/writer.js';
+import { processItem, rememberRun, writeRefusedSites } from './archaeology/writer.js';
 // The museum run's reader, taking the source as an argument since the day the
 // floor was written: "where the catalogue offers each work" is the same
 // question for any kind that hangs treasures off a venue, and asking it twice
@@ -280,6 +280,7 @@ async function fetchArchaeologyItems(
   // written (`archaeology/writer.ts`).
   rememberRun({
     imageCredits, storedCredits, storedTreasureCredits, placedThisRun, findsLine, osmDoor: osmDoorName,
+    refusedOutlines: collected.refusedOutlines, writtenItems: items.map((item) => item.qid),
   });
 
   // What the subset cannot read is left as it is, not read as gone: the sites
@@ -324,6 +325,8 @@ export function archaeologySource(
     fetchItems: (progress) => fetchArchaeologyItems(progress, gather, options.refreshCache === true),
     // One item at a time, dispatched on its type by `archaeology/writer.ts`.
     processItem,
+    // Then the outlines of the sites it refused that another kind admits (ADR-0236).
+    afterItems: writeRefusedSites,
     // Each site's and museum's lifetime, from its own item, with the end a site's
     // rule reads: an end statement is no end of a ruin, Basilica Aemilia's (#1719, #2649).
     lifetimeReading: { end: siteEnd },

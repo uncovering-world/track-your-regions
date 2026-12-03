@@ -1209,6 +1209,16 @@ describe('the site door, beside the museums', () => {
     });
   });
 
+  it('hands on what the map draws around each site it judged and refused, and nothing of one it admits (ADR-0236)', async () => {
+    const result = await both(world()).run;
+
+    // Athens is judged on its city node: a refusal the map draws no area for.
+    expect(result.refusedOutlines.find((outline) => outline.qid === 'Q1524')).toMatchObject({ extent: null });
+    // Troy is written with its extent by the item writer, never as a refusal's.
+    expect(result.refusedOutlines.map((outline) => outline.qid)).not.toContain('Q22647');
+    expect(result.refusedOutlines.every((outline) => result.filtered.some((f) => f.externalId === outline.qid))).toBe(true);
+  });
+
   it('reports Pompeii once, as the site it is, and not as the museum it is not', async () => {
     const result = await both(world()).run;
 

@@ -1,10 +1,11 @@
 /**
  * Each source's outline and line of a place, on that source's record
  * (`record_geometries`, ADR-0232 decision 2, ADR-0146): the table's one writer
- * (ADR-0069). Three writers call it: Archaeology's run for the dig outline it
- * read (`services/sync/experienceUpsert.ts`), the layer build for the lines of
- * Bridges & engineering marvels (`db/pathWriter.ts`), and the layer build for
- * a World Heritage site's and a square's own outline
+ * (ADR-0069). Its callers: Archaeology's run for the dig outline it read, of a
+ * site it admits (`services/sync/experienceUpsert.ts`) and of one it refuses
+ * (`services/sync/archaeology/refusedOutlines.ts`, ADR-0236), the layer build
+ * for the lines of Bridges & engineering marvels (`db/pathWriter.ts`), and the
+ * layer build for a World Heritage site's and a square's own outline
  * (`services/sync/osm/siteOutlines.ts`).
  *
  * A writer states what its source reads now, one view per record, and the
