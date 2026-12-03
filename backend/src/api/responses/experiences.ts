@@ -198,7 +198,8 @@ export const PlaceGround = z.strictObject({
   extent: FocusBbox.describe('The frame of the outline or line, which a fly-to fits.'),
   shape_min_zoom: z.number().int().describe('The zoom from which the outline or line is drawn; a pin below it.'),
   geometry: z.union([MultiPolygon, MultiLineString]).describe(
-    'The outline or the line, from OpenStreetMap, simplified past 5,000 vertices (ADR-0059).',
+    'The outline or the line, from OpenStreetMap (ADR-0059), without the vertices that move it by less than half a'
+    + ' pixel at zoom 18 and with six decimals.',
   ),
 }).describe(
   'An area or a line that stands on its own outline or line in place of a coordinate (ADR-0218 decision 5):'

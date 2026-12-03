@@ -38360,7 +38360,7 @@
                 "$ref": "#/components/schemas/MultiLineString"
               }
             ],
-            "description": "The outline or the line, from OpenStreetMap, simplified past 5,000 vertices (ADR-0059)."
+            "description": "The outline or the line, from OpenStreetMap (ADR-0059), without the vertices that move it by less than half a pixel at zoom 18 and with six decimals."
           }
         },
         "required": [

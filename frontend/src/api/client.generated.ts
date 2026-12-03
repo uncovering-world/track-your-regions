@@ -3131,7 +3131,7 @@ export interface PlaceGround {
      * @maximum 9007199254740991
      */
   shape_min_zoom: number;
-  /** The outline or the line, from OpenStreetMap, simplified past 5,000 vertices (ADR-0059). */
+  /** The outline or the line, from OpenStreetMap (ADR-0059), without the vertices that move it by less than half a pixel at zoom 18 and with six decimals. */
   geometry: MultiPolygon | MultiLineString;
 }
 
