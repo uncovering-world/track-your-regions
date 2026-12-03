@@ -20,14 +20,18 @@
  * - **The tests** (#2179): the world tier's against those bars, the
  *   surroundings tier's as the run kept them on the reason, and the place's
  *   Wikipedia languages.
- * - **The kind's best-known place** by each signal, the far end of each
+ * - **The kind's best-known place** by each signal, the far end of each world
  *   test's strip: over the kind's memberships readers are offered, computed
  *   per read, since a curator's read is rare. About 25 ms on dev over
  *   Squares & streets and Archaeology.
+ * - **The best place within the radius** by each signal, the far end of each
+ *   surroundings test's strip, as the run kept it on the reason
+ *   (`nearbyTopKeys`, #2783): a local line is drawn on a local scale, never
+ *   on one that ends at a cathedral 2,000 km away.
  */
 
 import type { z } from 'zod/v4';
-import type { AdmissionCode, AdmissionEvidence } from '@tyr/shared/admission';
+import { nearbyTopKeys, type AdmissionCode, type AdmissionEvidence, type NearbySignal } from '@tyr/shared/admission';
 import type { AdmissionFigures } from '../../api/responses/admissionFigures.js';
 import { pool } from '../../db/index.js';
 import { FAME, MEMBERSHIPS, membershipOfferedSql } from '../../db/membership.js';
@@ -77,11 +81,12 @@ interface FiguresRow {
   guides_read: boolean;
   item: string | null;
   bars: Bars | null;
-  best: Record<'editions' | 'readers' | 'guides' | 'venuesAround' | 'venuesAlong', BestRow | null>;
+  best: Record<'editions' | 'readers', BestRow | null>;
   languages: { wiki: string; title: string }[];
 }
 
 const asCount = (value: unknown): number | null => (typeof value === 'number' ? value : null);
+const asText = (value: unknown): string | null => (typeof value === 'string' && value !== '' ? value : null);
 const asMark = (value: unknown): boolean | null => (typeof value === 'boolean' ? value : null);
 
 /** The place's figures: the rule's reading where its code carries one, else the fame as last measured. */
@@ -165,25 +170,41 @@ function nearbyOf(row: FiguresRow): AdmissionFigures['nearby'] {
     return { read: notNeeded ? 'notNeeded' : 'unread', radiusKm: null, best: null, neighbours: null, tooFew: null, along: false, tests: [] };
   }
   const base = { radiusKm: asCount(evidence.radius), best: asCount(evidence.best), neighbours: asCount(evidence.neighbours), tooFew: null, along: false };
+  // A floor compares the place with no place around: its strip runs to the larger of its figure and the floor.
   const floorTest = (signal: 'editions' | 'readers') => ({
-    signal, value: asCount(evidence[signal]), median: null, line: asCount(evidence.floor), passed: false, floor: true, best: row.best[signal],
+    signal, value: asCount(evidence[signal]), median: null, line: asCount(evidence.floor), passed: false, floor: true,
+    best: null, bestUnrecorded: false,
   });
   if (code === 'under-surroundings-editions') return { ...base, read: 'read', tests: [floorTest('editions')] };
   if (code === 'under-surroundings-readers') return { ...base, read: 'read', tests: [floorTest('readers')] };
   if (code === 'too-few-neighbours') return { ...base, read: 'read', tooFew: asCount(evidence.floor), tests: [] };
   const by = Array.isArray(evidence.by) ? evidence.by : [];
   const along = typeof evidence.venuesAlongMetres === 'number';
-  const test = (signal: 'editions' | 'readers' | 'guides' | 'venues', value: string, median: string, line: string, best: BestRow | null) => ({
+  const test = (signal: NearbySignal, value: string, median: string, line: string) => ({
     signal, value: asCount(evidence[value]), median: asCount(evidence[median]), line: asCount(evidence[line]),
-    passed: by.includes(signal), floor: false, best,
+    passed: by.includes(signal), floor: false, ...nearbyTop(evidence, signal),
   });
   const tests = [
-    test('editions', 'editions', 'editionsReference', 'editionsLine', row.best.editions),
-    test('readers', 'readers', 'readersReference', 'readersLine', row.best.readers),
-    test('guides', 'guideEditions', 'guideReference', 'guideLine', row.best.guides),
+    test('editions', 'editions', 'editionsReference', 'editionsLine'),
+    test('readers', 'readers', 'readersReference', 'readersLine'),
+    test('guides', 'guideEditions', 'guideReference', 'guideLine'),
   ];
-  if ('venues' in evidence) tests.push(test('venues', 'venues', 'venueReference', 'venueLine', along ? row.best.venuesAlong : row.best.venuesAround));
+  if ('venues' in evidence) tests.push(test('venues', 'venues', 'venueReference', 'venueLine'));
   return { ...base, read: 'read', along, tests };
+}
+
+/**
+ * The best place within the radius by a signal, as the run kept it: its figure
+ * and its name, or its item where the subset held no name; none where no place
+ * around carried the figure. A reason written before the run kept one says so
+ * (`bestUnrecorded`), and never borrows the kind's best in the world.
+ */
+function nearbyTop(evidence: AdmissionEvidence, signal: NearbySignal): { best: BestRow | null; bestUnrecorded: boolean } {
+  const keys = nearbyTopKeys(signal);
+  if (!(keys.value in evidence)) return { best: null, bestUnrecorded: true };
+  const value = asCount(evidence[keys.value]);
+  const name = asText(evidence[keys.name]) ?? asText(evidence[keys.item]);
+  return { best: value !== null && name !== null ? { value, name } : null, bestUnrecorded: false };
 }
 
 /** The best-known place of the kind by a fame column, among the places readers are offered in it. */
@@ -193,14 +214,6 @@ const bestBySql = (column: string, read: string) => `(SELECT json_build_object('
                JOIN experiences be ON be.id = bn.experience_id
               WHERE bn.kind_id = asked.kind_id AND ${membershipOfferedSql('bn')} AND ${read}
               ORDER BY bf.${column} DESC, bn.id LIMIT 1)`;
-
-/** The kind's place with the most venues counted the same way: around its point, or per 100 m along its line. */
-const bestVenuesSql = (along: boolean) => `(SELECT json_build_object('value', pv.venues, 'name', be.name)
-               FROM ${MEMBERSHIPS} bn
-               JOIN place_venues pv ON pv.source_id = bn.source_id AND pv.qid = bn.external_id
-               JOIN experiences be ON be.id = bn.experience_id
-              WHERE bn.kind_id = asked.kind_id AND ${membershipOfferedSql('bn')} AND pv.along_m IS ${along ? 'NOT ' : ''}NULL
-              ORDER BY pv.venues DESC, bn.id LIMIT 1)`;
 
 /** The bar of a signal of the pool `p`, its value or null. */
 const barSql = (signal: string) => `(SELECT b.value FROM experience_sync_bars b
@@ -238,10 +251,7 @@ export async function readAdmissionFigures(
               ORDER BY p.sync_log_id = asked.last_seen_sync_log_id DESC, p.sync_log_id DESC LIMIT 1) AS bars,
             json_build_object(
               'editions', ${bestBySql('wikipedia_editions', 'bf.wikipedia_editions > 0')},
-              'readers', ${bestBySql('readers', 'bf.readers_read_at IS NOT NULL AND bf.readers > 0')},
-              'guides', ${bestBySql('guide_editions', 'bf.guides_read_at IS NOT NULL AND bf.guide_editions > 0')},
-              'venuesAround', ${bestVenuesSql(false)},
-              'venuesAlong', ${bestVenuesSql(true)}) AS best,
+              'readers', ${bestBySql('readers', 'bf.readers_read_at IS NOT NULL AND bf.readers > 0')}) AS best,
             coalesce((SELECT json_agg(json_build_object('wiki', w.wiki, 'title', w.title) ORDER BY w.wiki)
                         FROM wikipedia_editions w WHERE w.item = asked.item), '[]'::json) AS languages
        FROM asked`,

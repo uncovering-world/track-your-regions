@@ -70,6 +70,28 @@ export interface AdmissionWhy {
   evidence: AdmissionEvidence;
 }
 
+/** The surroundings tier's tests, by the figure each reads. */
+export type NearbySignal = 'editions' | 'readers' | 'guides' | 'venues';
+
+/** The evidence keys of the best place within the radius by one of the surroundings tier's tests. */
+export interface NearbyTopKeys<S extends NearbySignal = NearbySignal> {
+  value: `${S}Top`;
+  item: `${S}TopItem`;
+  name: `${S}TopName`;
+}
+
+/**
+ * Where the surroundings tier keeps, beside a test's reference and line, the
+ * best place within the radius by the test's figure, as the run saw it
+ * (#2783): its figure, its Wikidata item and its name, each null where no
+ * place around carries the figure. The card's strip runs to it, never to the
+ * kind's best in the world. A reason written before the run kept it has none
+ * of these keys.
+ */
+export function nearbyTopKeys<S extends NearbySignal>(signal: S): NearbyTopKeys<S> {
+  return { value: `${signal}Top`, item: `${signal}TopItem`, name: `${signal}TopName` };
+}
+
 /** A reason with no figures. */
 export function why(code: AdmissionCode, evidence: AdmissionEvidence = {}): AdmissionWhy {
   return { code, evidence };

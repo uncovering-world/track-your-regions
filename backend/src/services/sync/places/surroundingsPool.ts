@@ -32,7 +32,8 @@
 import type { PoolClient } from 'pg';
 import { pool } from '../../../db/index.js';
 import { NOT_WIKIPEDIA } from '../subset/kit.js';
-import { yearCut, type SurroundingsCut, type Surroundings } from './surroundingsCut.js';
+import { termsOf } from '../subset/entities.js';
+import { yearCut, type SurroundingsCut, type Surroundings, type SurroundingsTop } from './surroundingsCut.js';
 import { yearlyReadersAtRank, yearlyReadersOfMany } from './candidates.js';
 import { latestUsage } from '../../dumps/wikivoyage/usageTables.js';
 import { layerState } from '../../dumps/osm/layerTables.js';
@@ -201,11 +202,30 @@ export async function readSurroundingsPool(
       around.set(group.key, surroundings);
     }
     const venues = members.venues?.size ? { venues: await readPoolVenues(client, list, members, yearly, run) } : {};
+    await nameTops(around, venues.venues);
     return { rows, around, minReaders, seconds: Math.round((Date.now() - started) / 1000), ...guides, ...venues };
   } finally {
     await client.query(`DROP TABLE IF EXISTS ${TABLE}`).catch(() => undefined);
     client.release();
   }
+}
+
+/**
+ * Names the best place around by each signal, as the run saw it (#2783): its
+ * label in the first of the label service's languages that has one (`termsOf`),
+ * read once for the few places that lead anywhere rather than for the pool.
+ * The tops are the pool's own, built by this read, so they are named in place.
+ */
+async function nameTops(around: ReadonlyMap<string, ReadonlyMap<string, Surroundings>>, venues: PoolVenues | undefined): Promise<void> {
+  const tops: SurroundingsTop[] = [];
+  for (const group of around.values()) {
+    for (const near of group.values()) tops.push(...Object.values(near.tops ?? {}));
+  }
+  if (venues && venues.unread === undefined) {
+    for (const area of venues.around.values()) if (area.top) tops.push(area.top);
+  }
+  const terms = await termsOf([...new Set(tops.map((top) => top.item))]);
+  for (const top of tops) top.name = terms.get(top.item)?.label ?? null;
 }
 
 async function createPool(client: PoolClient, { classes, items = new Set() }: PoolMembers): Promise<void> {

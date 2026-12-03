@@ -166,6 +166,46 @@ describe('a place on a dense core\'s edge is measured against the edge (ADR-0181
   });
 });
 
+describe('the best place within the radius by each signal, which a surroundings strip runs to (#2783)', () => {
+  // A valley's chapels a kilometre apart, and 2,000 km off a cathedral better known than all of them: the fixture's own items.
+  const valley = meridian(45.07, 7.68, 5, 1);
+  const far = { lat: 41.01, lon: 28.98 };
+  const points = [...valley, far];
+  const signals: NeighbourSignals[] = [
+    { qid: 'Q9900011', editions: 9, guideEditions: 0, readers: 4_000 },
+    { qid: 'Q9900012', editions: 30, guideEditions: 2, readers: 80_000 },
+    { qid: 'Q9900013', editions: 12, guideEditions: 5, readers: 20_000 },
+    // Level with Q9900012 by editions: the lower item leads, whatever order the index visits them in.
+    { qid: 'Q9900010', editions: 30, guideEditions: 0, readers: 9_000 },
+    { qid: 'Q9900014', editions: 3, guideEditions: 0, readers: 0 },
+    { qid: 'Q9900001', editions: 180, guideEditions: 40, readers: 9_000_000 },
+  ];
+  const index = new SphereIndex(points);
+  const density = new Float64Array(points.length).fill(1);
+
+  it('names the place leading each list within the radius, never one beyond it', () => {
+    const around = surroundingsOf(index, signals, density, 0, { radiusKm: 150, best: 3, densityRatio: 4 });
+    expect(around.topEditions[0]).toBe(30);
+    expect(around.tops).toEqual({ editions: { item: 'Q9900010' }, guides: { item: 'Q9900013' }, readers: { item: 'Q9900012' } });
+    // Within 3,000 km the cathedral leads every list: the radius, not the signal, keeps it off the valley's strips.
+    const wide = surroundingsOf(index, signals, density, 0, { radiusKm: 3_000, best: 3, densityRatio: 4 });
+    expect(wide.tops).toEqual({ editions: { item: 'Q9900001' }, guides: { item: 'Q9900001' }, readers: { item: 'Q9900001' } });
+  });
+
+  it('names no place where one with no item leads, rather than the one it outranks', () => {
+    const unnamed = signals.map((s, i) => (i === 1 ? { ...s, qid: undefined } : s));
+    const around = surroundingsOf(index, unnamed, density, 0, { radiusKm: 150, best: 3, densityRatio: 4 });
+    expect(around.tops?.readers).toBeUndefined();
+    expect(around.tops?.editions).toEqual({ item: 'Q9900010' });
+  });
+
+  it('names the liveliest of a street\'s area by its item, and none where no place around has a venue', () => {
+    const items = signals.map((s) => s.qid!);
+    expect(venuesAround(index, [4, 12, 7, 0, 1, 80], 0, 150, 3, items)).toEqual({ groupSize: 5, topVenues: [12, 7, 4], top: { item: 'Q9900012' } });
+    expect(venuesAround(index, [0, 0, 0, 0, 0, 80], 0, 150, 3, items)).toEqual({ groupSize: 5, topVenues: [] });
+  });
+});
+
 describe('the venues around a street, among the streets and squares within the radius (ADR-0192)', () => {
   it('counts every place of the index within the radius, the street itself among them, and keeps the best counts, with no density ratio', () => {
     // A dense core of 25 streets a kilometre apart, and a quieter edge of five streets 40 km off, two of them livelier than the edge's rest.

@@ -67,6 +67,8 @@ beforeAll(async () => {
     await pool.query('INSERT INTO wikidata_sitelinks (id, site, title) VALUES ($1, $2, $3)', [qid, 'commonswiki', qid]);
     for (const v of voyages) await pool.query('INSERT INTO wikivoyage_usage (item, site) VALUES ($1, $2)', [qid, `${v}wikivoyage`]);
   }
+  // The Two Towers carry an English label; the Leaning Tower of Pisa carries none, so where it leads it is named by its item alone.
+  await pool.query("INSERT INTO wikidata_labels (id, language, label) VALUES ($1, 'en', 'Two Towers')", [TWO_TOWERS]);
   // A mast with a point: another class, so not of the pool.
   await pool.query('INSERT INTO wikidata_entities (id, sitelink_count, entity) VALUES ($1, 5, $2)', ['Q99999902', JSON.stringify({ id: 'Q99999902', labels: {}, descriptions: {}, claims: {} })]);
   await pool.query(
@@ -101,12 +103,23 @@ describe('the surroundings pool read from the subset (#2178)', () => {
     // Pisa lies within 150 km of the Asinelli, but a hundred kilometres from its nearest places where Bologna's towers
     // stand metres apart: the Asinelli's neighbours are Bologna's five towers. The best three by editions, and the guide
     // use among the places a guide uses. The readers are the best three read at all: the unread Prendiparte sets none.
-    expect(all.get(ASINELLI)).toEqual({ groupSize: 5, topEditions: [10, 9, 8], topGuideEditions: [3, 1], topReaders: [90_000, 30_000, 12_000] });
-    // Pisa stands alone among the places of its density.
-    expect(all.get(PISA)).toEqual({ groupSize: 1, topEditions: [11], topGuideEditions: [4], topReaders: [2_000_000] });
+    // The best of them by every signal is the Two Towers, named by its label (#2783).
+    const twoTowers = { item: TWO_TOWERS, name: 'Two Towers' };
+    expect(all.get(ASINELLI)).toEqual({
+      groupSize: 5, topEditions: [10, 9, 8], topGuideEditions: [3, 1], topReaders: [90_000, 30_000, 12_000],
+      tops: { editions: twoTowers, guides: twoTowers, readers: twoTowers },
+    });
+    // Pisa stands alone among the places of its density, and leads its own surroundings, unnamed where no label is read.
+    const pisa = { item: PISA, name: null };
+    expect(all.get(PISA)).toEqual({
+      groupSize: 1, topEditions: [11], topGuideEditions: [4], topReaders: [2_000_000], tops: { editions: pisa, guides: pisa, readers: pisa },
+    });
     // In a plain circle of the same radius, Pisa is among the Asinelli's neighbours and sets its best.
     const circle = await readSurroundingsPool({ classes: new Set([TOWER]) }, { ...CUT, densityRatio: Infinity }, [{ key: 'all', classes: null }], undefined, year);
-    expect(circle.around.get('all')!.get(ASINELLI)).toEqual({ groupSize: 6, topEditions: [11, 10, 9], topGuideEditions: [4, 3, 1], topReaders: [2_000_000, 90_000, 30_000] });
+    expect(circle.around.get('all')!.get(ASINELLI)).toEqual({
+      groupSize: 6, topEditions: [11, 10, 9], topGuideEditions: [4, 3, 1], topReaders: [2_000_000, 90_000, 30_000],
+      tops: { editions: pisa, guides: pisa, readers: pisa },
+    });
     expect(surroundings.seconds).toBeGreaterThanOrEqual(0);
   });
 
@@ -268,7 +281,8 @@ describe('the venues around the places of a kind that reads them (ADR-0192)', ()
     // The candidates are the places with the cut's languages and the readers a held place stays at: the Prendiparte, read in no
     // counted edition, and the one-edition item set the area and are measured in none. Pisa is within 150 km of Bologna.
     expect([...venues.around.keys()].sort()).toEqual([ASINELLI, GARISENDA, PISA, TWO_TOWERS].sort());
-    expect(venues.around.get(PISA)).toEqual({ groupSize: 6, topVenues: [3, 3, 3], along: false });
+    // Five of Bologna's places are level at three; of those, the item of the lowest number is named.
+    expect(venues.around.get(PISA)).toEqual({ groupSize: 6, topVenues: [3, 3, 3], along: false, top: { item: TWO_TOWERS, name: 'Two Towers' } });
   });
 
   it('reads a street along its line where the layer keeps one, against the others read so, and marks an artery (ADR-0194)', async () => {

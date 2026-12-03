@@ -17675,7 +17675,7 @@
     "/api/experiences/review/admission-figures/{membershipId}": {
       "get": {
         "operationId": "getExperiencesReviewAdmissionFiguresByMembershipId",
-        "summary": "A kind's rule as tests on a membership, against the run's lines and the kind's best-known place",
+        "summary": "A kind's rule as tests on a membership, against the run's lines, the kind's best-known place and the best place nearby",
         "tags": [
           "experiences"
         ],
@@ -19670,7 +19670,8 @@
                                   "minimum": 0
                                 },
                                 "name": {
-                                  "type": "string"
+                                  "type": "string",
+                                  "description": "Its name as the run read it, or its Wikidata item where the run read none."
                                 }
                               },
                               "required": [
@@ -19683,7 +19684,11 @@
                               "type": "null"
                             }
                           ],
-                          "description": "The kind's best-known place by the signal among the places readers are offered in it, and its figure: Red Square's 99 Wikipedia editions in Squares & streets. The far end of the test's strip; null where no place of the kind carries it."
+                          "description": "The best place within the radius by the signal, as the run kept it: the far end of the test's strip, never the kind's best in the world. Null where no place around carries the signal, for a floor, and where the run kept none (`bestUnrecorded`)."
+                        },
+                        "bestUnrecorded": {
+                          "type": "boolean",
+                          "description": "Whether the reason was kept before runs recorded the best place within the radius: the strip then runs to the larger of the median, the line and the place's figure, and says the best was not recorded."
                         }
                       },
                       "required": [
@@ -19693,7 +19698,8 @@
                         "line",
                         "passed",
                         "floor",
-                        "best"
+                        "best",
+                        "bestUnrecorded"
                       ],
                       "additionalProperties": false
                     }
@@ -19749,7 +19755,7 @@
           "languages"
         ],
         "additionalProperties": false,
-        "description": "The tests a kind's rule weighed a membership by (#2179), each against its line and the kind's best-known place."
+        "description": "The tests a kind's rule weighed a membership by (#2179), each against its line and the best-known place it is drawn to."
       },
       "AdmissionPin": {
         "type": "object",

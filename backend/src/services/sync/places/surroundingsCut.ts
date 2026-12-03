@@ -51,7 +51,7 @@
  * the year's items, so its count follows the level of readership (ADR-0184).
  */
 
-import { why, type AdmissionEvidence, type AdmissionWhy } from '@tyr/shared/admission';
+import { nearbyTopKeys, why, type AdmissionEvidence, type AdmissionWhy, type NearbySignal } from '@tyr/shared/admission';
 import { SURROUNDINGS_REGISTER } from './admissionRegister.js';
 
 /**
@@ -206,10 +206,29 @@ export function standsByVenues(why: AdmissionWhy | null): boolean {
 /** The venue test's door, as a reason names it. */
 const VENUES_DOOR = 'venues';
 
+/**
+ * The best place within the radius by a signal, as the run saw it (#2783): its
+ * item, and its name once the pool has read the names of the places it found
+ * best (`nameTops` in `surroundingsPool.ts`); null where the subset holds none.
+ */
+export interface SurroundingsTop {
+  item: string;
+  name?: string | null;
+}
+
+/** The best place around by each signal a neighbourhood reads; absent where no place carrying it has an item. */
+export interface SurroundingsTops {
+  editions?: SurroundingsTop;
+  guides?: SurroundingsTop;
+  readers?: SurroundingsTop;
+}
+
 /** A place's own kind's places within the radius, for the venue test (ADR-0192): how many, and their best venue counts, highest first. */
 export interface VenueSurroundings {
   groupSize: number;
   topVenues: readonly number[];
+  /** The liveliest of them, whose count leads `topVenues`. */
+  top?: SurroundingsTop;
   /** Whether the place and its group are measured along their lines, in venues per 100 m (ADR-0194), rather than around their points. */
   along?: boolean;
 }
@@ -223,6 +242,8 @@ export interface Surroundings {
   topGuideEditions: readonly number[];
   /** The `best` highest readers a year among the neighbours, over the places read at all. */
   topReaders: readonly number[];
+  /** The places whose figures lead each list. */
+  tops?: SurroundingsTops;
   /** The kind's places around it, for a kind that reads venues and a layer that keeps them (ADR-0192). */
   venues?: VenueSurroundings;
 }
@@ -428,6 +449,27 @@ function surroundingsEvidence(
     editionsReference: reference.editions, readersReference: reference.readers, guideReference: reference.guide,
     ...(candidate.guideEditions === null && held ? { guidedAsLastRead: candidate.guidedAsLastRead ?? null } : {}),
     ...venues,
+    ...topsEvidence(candidate, around),
+  };
+}
+
+/**
+ * The best place around by each test the cut read, beside its reference
+ * (#2783): its figure, which leads the list the reference is the median of,
+ * its item and its name; null where no place around carries the figure. A
+ * test the run could not read (no guide's use, no venue) keeps none.
+ */
+function topsEvidence(candidate: SurroundingsCandidate, around: Surroundings): AdmissionEvidence {
+  const kept = (signal: NearbySignal, values: readonly number[], top: SurroundingsTop | undefined): AdmissionEvidence => {
+    const keys = nearbyTopKeys(signal);
+    const value = values[0] ?? null;
+    return { [keys.value]: value, [keys.item]: value === null ? null : top?.item ?? null, [keys.name]: value === null ? null : top?.name ?? null };
+  };
+  return {
+    ...kept('editions', around.topEditions, around.tops?.editions),
+    ...kept('readers', around.topReaders, around.tops?.readers),
+    ...(candidate.guideEditions === null ? {} : kept('guides', around.topGuideEditions, around.tops?.guides)),
+    ...(typeof candidate.venues === 'number' ? kept('venues', around.venues?.topVenues ?? [], around.venues?.top) : {}),
   };
 }
 

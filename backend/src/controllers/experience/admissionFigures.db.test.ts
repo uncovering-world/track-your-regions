@@ -30,6 +30,8 @@ import { readAdmissionFigures } from './admissionFigures.js';
 const AQUA_CLAUDIA = 9_870_001;
 const TURIN = 9_870_002;
 const PORTA_MAGGIORE = 9_870_003;
+const SAN_MICHELE = 9_870_004;
+const HAGIA_SOPHIA = 9_870_005;
 const FIRST_NEIGHBOUR = 9_871_001;
 const NEIGHBOURS = 1_000;
 const ADMIN = '00000000-0000-4000-8000-000000009870';
@@ -40,7 +42,7 @@ let curatorId = 0;
 let archaeology = { id: 0, kind_id: 0 };
 let worship = { id: 0, kind_id: 0 };
 const logIds: number[] = [];
-const memberships = { aqua: 0, turin: 0, porta: 0 };
+const memberships = { aqua: 0, turin: 0, porta: 0, sanMichele: 0 };
 let db: PoolClient;
 
 async function sourceNamed(name: string): Promise<{ id: number; kind_id: number }> {
@@ -56,7 +58,7 @@ async function clearRuns(): Promise<void> {
 /** A place and its membership in `source`'s kind, last seen by `logId`; the membership's id. */
 async function membership(
   id: number, name: string, source: { id: number; kind_id: number }, logId: number,
-  row: { admission: string; state: string; code?: string; evidence?: object },
+  row: { admission: string; state: string; code?: string; evidence?: object; tier?: 'world' | 'surroundings' },
 ): Promise<number> {
   await db.query(
     `INSERT INTO experiences (id, source_id, external_id, name, location, wikipedia_url)
@@ -66,8 +68,8 @@ async function membership(
   return (await db.query<{ id: number }>(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, admission_code,
                                  admission_evidence, curation_state, tier, last_seen_sync_log_id)
-     VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8, 'world', $9) RETURNING id`,
-    [id, source.kind_id, source.id, `Q${id}`, row.admission, row.code ?? null, JSON.stringify(row.evidence ?? {}), row.state, logId],
+     VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10) RETURNING id`,
+    [id, source.kind_id, source.id, `Q${id}`, row.admission, row.code ?? null, JSON.stringify(row.evidence ?? {}), row.state, row.tier ?? 'world', logId],
   )).rows[0].id;
 }
 
@@ -117,6 +119,25 @@ beforeAll(async () => {
     `INSERT INTO membership_fame (membership_id, readers, guide_editions, wikipedia_editions, readers_read_at, guides_read_at)
      VALUES ($1, 89050, 2, 33, NOW(), NOW())`, [memberships.turin],
   );
+  // The kind's best-known place in the world, 2,200 km from Turin, offered to readers: far over every figure the lane holds.
+  const hagiaSophia = await membership(HAGIA_SOPHIA, 'Hagia Sophia', worship, worshipRun, { admission: 'admitted', state: 'auto' });
+  await db.query('UPDATE source_records SET published_at = NOW() WHERE id = $1', [hagiaSophia]);
+  await db.query(
+    `INSERT INTO membership_fame (membership_id, readers, guide_editions, wikipedia_editions, readers_read_at, guides_read_at)
+     VALUES ($1, 99999999, 99, 999, NOW(), NOW())`, [hagiaSophia],
+  );
+  // Refused by the surroundings tier, with the best place within 150 km of it by each test as the run kept them (#2783):
+  // the Mole Antonelliana by editions and readers, and by guides an item the run read no name of.
+  memberships.sanMichele = await membership(SAN_MICHELE, 'Sacra di San Michele', worship, worshipRun, {
+    admission: 'refused', state: 'auto', code: 'below-surroundings-cut', tier: 'surroundings',
+    evidence: {
+      radius: 150, best: 10, neighbours: 380, editions: 28, readers: 61_000, guideEditions: 3,
+      editionsReference: 41, readersReference: 120_000, guideReference: 6, editionsLine: 41, readersLine: 180_000, guideLine: 1.5,
+      editionsTop: 64, editionsTopItem: 'Q9870007', editionsTopName: 'Mole Antonelliana',
+      readersTop: 912_000, readersTopItem: 'Q9870007', readersTopName: 'Mole Antonelliana',
+      guidesTop: 14, guidesTopItem: 'Q9870006', guidesTopName: null,
+    },
+  });
 
   // The kind, filled with places readers are offered.
   await db.query(
@@ -168,14 +189,42 @@ describe('the figures a kind\'s rule weighed a membership by', () => {
       },
       nearby: {
         read: 'read', radiusKm: 150, best: 10, neighbours: 412, tooFew: null, along: false,
+        // Kept before runs recorded the best place within the radius: none is drawn to, and the kind's in the world is never borrowed.
         tests: [
-          { signal: 'editions', value: 24, median: 61, line: 61, passed: false, floor: false },
-          { signal: 'readers', value: 45_185, median: 236_000, line: 354_000, passed: false, floor: false },
-          { signal: 'guides', value: 0, median: 4, line: 1, passed: false, floor: false },
+          { signal: 'editions', value: 24, median: 61, line: 61, passed: false, floor: false, best: null, bestUnrecorded: true },
+          { signal: 'readers', value: 45_185, median: 236_000, line: 354_000, passed: false, floor: false, best: null, bestUnrecorded: true },
+          { signal: 'guides', value: 0, median: 4, line: 1, passed: false, floor: false, best: null, bestUnrecorded: true },
         ],
       },
       languages: [],
     });
+  });
+
+  it('draws a surroundings test to the best place within the radius as the run kept it, never the kind\'s best in the world', async () => {
+    const figures = await readAdmissionFigures(db, memberships.sanMichele, admin());
+    expect(figures?.nearby).toMatchObject({
+      read: 'read', radiusKm: 150, best: 10, neighbours: 380,
+      tests: [
+        { signal: 'editions', value: 28, median: 41, line: 41, best: { value: 64, name: 'Mole Antonelliana' }, bestUnrecorded: false },
+        { signal: 'readers', value: 61_000, median: 120_000, line: 180_000, best: { value: 912_000, name: 'Mole Antonelliana' }, bestUnrecorded: false },
+        // The run read no name of it: the strip names its item.
+        { signal: 'guides', value: 3, median: 6, line: 1.5, best: { value: 14, name: 'Q9870006' }, bestUnrecorded: false },
+      ],
+    });
+    // The world strips keep the kind's best, Hagia Sophia, which no nearby strip runs to.
+    expect(figures?.world?.tests.map((test) => test.best)).toEqual([
+      { value: 999, name: 'Hagia Sophia' }, { value: 99_999_999, name: 'Hagia Sophia' },
+    ]);
+    expect(figures?.nearby?.tests.map((test) => test.best?.name)).not.toContain('Hagia Sophia');
+  });
+
+  it('keeps a floor\'s strip to the place and the floor, with no best around it and none in the world', async () => {
+    const floored = await membership(9_870_008, 'Chapel of the Floor', worship, logIds[2], {
+      admission: 'refused', state: 'auto', code: 'under-surroundings-editions', tier: 'surroundings', evidence: { editions: 1, floor: 2 },
+    });
+    expect((await readAdmissionFigures(db, floored, admin()))?.nearby?.tests).toEqual([
+      { signal: 'editions', value: 1, median: null, line: 2, passed: false, floor: true, best: null, bestUnrecorded: false },
+    ]);
   });
 
   it('reads a refusal its last-seen run read no bars for against the bars a later live run of its source read', async () => {

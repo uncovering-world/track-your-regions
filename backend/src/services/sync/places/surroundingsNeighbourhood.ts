@@ -14,7 +14,7 @@
  * as one indexed query each.
  */
 
-import type { Surroundings, VenueSurroundings } from './surroundingsCut.js';
+import type { Surroundings, SurroundingsTop, SurroundingsTops, VenueSurroundings } from './surroundingsCut.js';
 
 /** The Earth's mean radius, in km. */
 const EARTH_KM = 6371.0088;
@@ -257,6 +257,8 @@ export interface NeighbourSignals {
   editions: number;
   guideEditions: number;
   readers: number;
+  /** Its Wikidata item, which names it where it is the best around by a signal (#2783); a place with none is never named so. */
+  qid?: string;
 }
 
 /** The neighbourhood's shape: how far it reaches, and how alike a neighbour's density must be. */
@@ -278,6 +280,23 @@ function keepBest(top: number[], value: number, best: number): void {
     top[p - 1] = value;
     p--;
   }
+}
+
+/** The order of two items, by their number: Q42 before Q100. */
+const itemNumber = (item: string): number => Number(item.slice(1));
+
+/**
+ * Keeps the item of the best place by a signal as each place is counted: a
+ * place over the best so far takes its place, and of two places level, the
+ * item of the lower number, so a run names the same place whatever order the
+ * index visits them in. A place with no item over the best leaves it unnamed,
+ * never named after a place it outranks.
+ */
+function lead(top: SurroundingsTop | undefined, best: number, value: number, item: string | undefined): SurroundingsTop | undefined {
+  if (value <= 0 || value < best) return top;
+  if (item === undefined) return value > best ? undefined : top;
+  if (top && value === best && itemNumber(top.item) <= itemNumber(item)) return top;
+  return { item };
 }
 
 /**
@@ -325,8 +344,12 @@ function surroundingsTally(own: number, shape: NeighbourhoodShape) {
   const topEditions: number[] = [];
   const topGuideEditions: number[] = [];
   const topReaders: number[] = [];
+  const tops: SurroundingsTops = {};
   const add = (s: NeighbourSignals) => {
     groupSize += 1;
+    tops.editions = lead(tops.editions, topEditions[0] ?? 0, s.editions, s.qid);
+    tops.guides = lead(tops.guides, topGuideEditions[0] ?? 0, s.guideEditions, s.qid);
+    tops.readers = lead(tops.readers, topReaders[0] ?? 0, s.readers, s.qid);
     keepBest(topEditions, s.editions, shape.best);
     keepBest(topGuideEditions, s.guideEditions, shape.best);
     keepBest(topReaders, s.readers, shape.best);
@@ -337,24 +360,35 @@ function surroundingsTally(own: number, shape: NeighbourhoodShape) {
       const ratio = density / own;
       if (ratio >= low && ratio <= shape.densityRatio) add(s);
     },
-    result: (): Surroundings => ({ groupSize, topEditions, topGuideEditions, topReaders }),
+    result: (): Surroundings => ({ groupSize, topEditions, topGuideEditions, topReaders, ...keptTops(tops) }),
   };
+}
+
+/** The tops a tally kept, where it kept any: a pool of places with no items keeps none. */
+function keptTops(tops: SurroundingsTops): { tops?: SurroundingsTops } {
+  const kept = Object.fromEntries(Object.entries(tops).filter(([, top]) => top !== undefined));
+  return Object.keys(kept).length ? { tops: kept } : {};
 }
 
 /**
  * The venues around point `i` of an index of a kind's places that read them
  * (ADR-0192): how many of those places lie within the radius, the place
- * itself among them, and the best venue counts among them, highest first.
+ * itself among them, and the best venue counts among them, highest first,
+ * with the item of the liveliest where `items` names the places (#2783).
  * A plain circle, with no density ratio: the count of venues is itself how
  * lively the ground is, and a street on a core's edge passes only when it is
  * as lively as the core's, never by being livelier than a quieter edge.
  */
-export function venuesAround(index: SphereIndex, venues: ArrayLike<number>, i: number, radiusKm: number, best: number): VenueSurroundings {
+export function venuesAround(
+  index: SphereIndex, venues: ArrayLike<number>, i: number, radiusKm: number, best: number, items?: ArrayLike<string>,
+): VenueSurroundings {
   let groupSize = 0;
   const topVenues: number[] = [];
+  let top: SurroundingsTop | undefined;
   index.forEachWithin(i, chordOfKm(radiusKm), (j) => {
     groupSize += 1;
+    top = lead(top, topVenues[0] ?? 0, venues[j], items?.[j]);
     keepBest(topVenues, venues[j], best);
   });
-  return { groupSize, topVenues };
+  return { groupSize, topVenues, ...(top ? { top } : {}) };
 }
