@@ -325,8 +325,9 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0236](0236-a-refused-record-keeps-its-outline-while-another-kind-admits-its-place.md) | A refused record keeps its outline or its line while another kind admits its place | Accepted | 2026-12-03 |
 | [0237](0237-a-squares-outline-is-its-own-ground-not-the-zone-or-building-that-shares-its-item.md) | A square's outline is its own ground, not the zone, district or building that shares its item | Accepted | 2026-12-03 |
 | [0238](0238-an-iconic-find-under-the-pools-floor-stays-down-to-the-finds-doors-exit.md) | An Iconic find under the pool's floor stays down to the finds door's exit | Accepted | 2026-12-03 |
-| [0239](0239-a-place-holding-an-outline-of-a-hectare-or-more-is-an-area.md) | A place holding an outline of a hectare or more is an area, drawn from the zoom its first piece reads at | Accepted | 2026-12-03 |
+| [0239](0239-a-place-holding-an-outline-of-a-hectare-or-more-is-an-area.md) | A place holding an outline of a hectare or more is an area, drawn from the zoom its first piece reads at | Accepted — decision 4 narrowed by [0241](0241-the-map-reads-a-regions-outlines-and-lines-for-its-view.md): the outlines are read for the view, cut by its zoom too | 2026-12-03 |
 | [0240](0240-a-streets-line-is-its-own-ways-relations-and-pedestrian-areas-never-its-sidewalks.md) | A street's line is its own ways, relations and pedestrian areas, never its sidewalks | Accepted | 2026-12-03 |
+| [0241](0241-the-map-reads-a-regions-outlines-and-lines-for-its-view.md) | The map reads a region's outlines and lines for its view, from the API | Accepted | 2026-12-03 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR

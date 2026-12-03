@@ -1,7 +1,7 @@
 # ADR-0239: A place holding an outline of a hectare or more is an area, drawn from the zoom its first piece reads at
 
 **Date:** 2026-12-03
-**Status:** Accepted
+**Status:** Accepted — decision 4 narrowed by [ADR-0241](0241-the-map-reads-a-regions-outlines-and-lines-for-its-view.md)
 **Issue:** [#2652](https://github.com/uncovering-world/track-your-regions/issues/2652), queue #2458
 **Built by:** #2652
 **Narrows:** [ADR-0232](0232-a-place-holds-its-ground-each-sources-geometry-is-its-records-and-the-point-tables-go.md)
