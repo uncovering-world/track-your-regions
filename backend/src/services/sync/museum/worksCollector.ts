@@ -396,7 +396,7 @@ async function addUnderFloor(
   if (!joining.size) return;
   for (const qid of await keepOurs(run, joining, opts)) refusedByKeep.add(qid);
   for (const [qid, work] of joining) pool.set(qid, work);
-  console.log(`${opts.logPrefix} Under the pool's floor: ${joining.size} read at the door's bar, joining the pool`);
+  console.log(`${opts.logPrefix} Under the pool's floor: ${joining.size} read at the door's bar, or at its exit for an Iconic one, joining the pool`);
 }
 
 /**

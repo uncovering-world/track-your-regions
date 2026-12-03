@@ -114,7 +114,7 @@ describe('a work read back from the readership year', () => {
   it('names the items read at a bar in fewer editions than a floor, over the counted editions only', async () => {
     const year = (await readershipYear())!;
     const among = async (views: number, below: number) =>
-      (await readAtLeast(year, views, below)).filter((item) => ITEMS.includes(item)).sort();
+      [...(await readAtLeast(year, views, below)).keys()].filter((item) => ITEMS.includes(item)).sort();
     // The work is read 24,000 times in its two counted editions; West Frisian's
     // 12,000 are no counted edition's, so it stays under a bar of 30,000.
     expect(await among(30_000, 3)).toEqual([FILLER, SPIKE]);
@@ -127,6 +127,8 @@ describe('a work read back from the readership year', () => {
     // 23,999.5 still names the work at 24,000 and 24,000.5 no longer does.
     expect(await among(23_999.5, 3)).toEqual([WORK, FILLER, SPIKE]);
     expect(await among(24_000.5, 3)).toEqual([FILLER, SPIKE]);
+    // Each with its raw sum, which a door with a stay narrows by (#2760).
+    expect((await readAtLeast(year, 20_000, 3)).get(WORK)).toBe(24_000);
   });
 
   it('reads the readers of an item at a rank once, over the counted editions, and nothing past the last item (ADR-0184)', async () => {
