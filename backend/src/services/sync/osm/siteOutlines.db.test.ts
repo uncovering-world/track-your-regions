@@ -14,7 +14,9 @@ import { placedByOutlines, surfacedItems, writeSiteOutlines } from './siteOutlin
  * and a square drawn as a multipolygon carrying its item (Naqsh-e Jahan Square's), beside an area of
  * the same item in another city; and two squares waiting for a curator, one
  * of them refused, once with Archaeology admitting its place and once with no
- * kind admitting it. Fixture numbers and items, not real ones;
+ * kind admitting it; and squares whose item a zone, a district or a building
+ * around them carries too (Grand-Place's, Union Square's, Pisa's Piazza del
+ * Duomo's, Dupont Circle's). Fixture numbers and items, not real ones;
  * everything is deleted before and after, the dependants cascade.
  */
 
@@ -23,7 +25,11 @@ const GROUPED = 9851;
 const SQUARE = 9852;
 const WAITING = 9853;
 const REFUSED = 9854;
-const PLACES = [SITE, GROUPED, SQUARE, WAITING, REFUSED];
+const GRAND_PLACE = 9855;
+const GARDEN = 9856;
+const PIAZZA = 9857;
+const ZONED = 9858;
+const PLACES = [SITE, GROUPED, SQUARE, WAITING, REFUSED, GRAND_PLACE, GARDEN, PIAZZA, ZONED];
 const WORLD_VIEW = 9850;
 const REGION = 985001;
 const AT = new Date('2026-11-30T00:00:00Z');
@@ -222,5 +228,60 @@ describe('a refused square whose place another kind admits (ADR-0236)', () => {
     await pool.query(`UPDATE source_records SET admission = 'refused' WHERE experience_id = $1 AND source_id = 5`, [REFUSED]);
     expect((await writeSiteOutlines(AT)).changed).toContain(REFUSED);
     expect((await outlines()).map(row => row.experience_id)).not.toContain(REFUSED);
+  });
+});
+
+describe("a square's outline is its own ground (ADR-0237)", () => {
+  /** The square's outline as its Squares & streets record holds it, with its area in hectares. */
+  const squareOutline = async (id: number) => (await pool.query<{ object_refs: string[]; ha: number }>(
+    `SELECT g.object_refs, round((ST_Area(g.geom::geography) / 1e4)::numeric, 2)::float AS ha
+       FROM record_geometries g JOIN source_records r ON r.id = g.record_id
+      WHERE g.experience_id = $1 AND g.role = 'outline' AND r.source_id = 9`, [id],
+  )).rows[0];
+
+  it("reads Grand-Place's open square, not the World Heritage zone around it that takes in the guild houses", async () => {
+    // Way 3517898, the open square, and way 991425177, the protected area around it: both carry Q215429.
+    await place(GRAND_PLACE, 9, 'Q985500', 'square', 4.3525, 50.8467);
+    await object('W', 98500020, { place: 'square', highway: 'pedestrian', area: 'yes', wikidata: 'Q985500' },
+      square(4.3515, 50.8462, 0.001));
+    await object('W', 98500021, { boundary: 'protected_area', heritage: '1', 'ref:whc': '985500', wikidata: 'Q985500' },
+      square(4.3505, 50.8452, 0.003));
+    await writeSiteOutlines(AT);
+    expect((await squareOutline(GRAND_PLACE))?.object_refs).toEqual(['way/98500020']);
+    expect((await squareOutline(GRAND_PLACE))?.ha).toBeLessThan(0.8);
+  });
+
+  it("reads a garden square's park though it carries a boundary, and leaves its neighbourhood's place boundary and a building out", async () => {
+    // A park drawn with a boundary tag, as McPherson Square's way 41964961 (`boundary=national_park`);
+    // Union Square's neighbourhood (relation 8398106); Seville's semicircle.
+    await place(GARDEN, 9, 'Q985600', 'square', -73.9905, 40.7359);
+    await object('W', 98500030, { leisure: 'park', boundary: 'national_park', wikidata: 'Q985600' }, square(-73.9915, 40.7354, 0.001));
+    await object('R', 98500031, { type: 'boundary', boundary: 'place', wikidata: 'Q985600' }, square(-73.995, 40.733, 0.006));
+    await object('W', 98500032, { building: 'civic', wikidata: 'Q985600' }, square(-73.9905, 40.7364, 0.0005));
+    await writeSiteOutlines(AT);
+    expect((await squareOutline(GARDEN))?.object_refs).toEqual(['way/98500030']);
+  });
+
+  it('reads an area drawn as the square though it is a protected zone too, as Pisa\'s Piazza del Duomo', async () => {
+    await place(PIAZZA, 9, 'Q985700', 'square', 10.396, 43.723);
+    await object('W', 98500040, { place: 'square', boundary: 'protected_area', wikidata: 'Q985700' },
+      square(10.394, 43.721, 0.004));
+    await writeSiteOutlines(AT);
+    expect((await squareOutline(PIAZZA))?.object_refs).toEqual(['way/98500040']);
+  });
+
+  it('holds no outline for a square whose item only its neighbourhood carries, and keeps its pin', async () => {
+    // Dupont Circle's relation 4638652, a neighbourhood of 128 ha; Monastiraki's district drawn as its line.
+    await place(ZONED, 9, 'Q985800', 'square', -77.0434, 38.9096);
+    await object('R', 98500050, { type: 'boundary', boundary: 'neighborhood', place: 'neighbourhood', wikidata: 'Q985800' },
+      square(-77.05, 38.905, 0.01));
+    await pool.query(
+      `INSERT INTO osm_objects (osm_type, osm_id, tags, street_item, geom) VALUES ('W', 98500051, $1, 'Q985800', ST_GeomFromText($2, 4326))`,
+      [{ place: 'neighbourhood' }, square(-77.045, 38.908, 0.004)],
+    );
+    await writeSiteOutlines(AT);
+    expect(await squareOutline(ZONED)).toBeUndefined();
+    expect((await pool.query('SELECT boundary IS NULL AS pinned, pin IS NOT NULL AS has_pin FROM experiences WHERE id = $1', [ZONED])).rows)
+      .toEqual([{ pinned: true, has_pin: true }]);
   });
 });
