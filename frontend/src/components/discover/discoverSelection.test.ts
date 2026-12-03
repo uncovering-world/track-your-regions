@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import type { Experience, StandingGround } from '../../api/experiences';
+import type { DrawnGround, Experience, StandingGround } from '../../api/experiences';
 import { buildGroundedPlaces } from '../experienceMarkers/buildMarkers';
 import { buildGroundFeatures } from '../experienceMarkers/groundLayers';
 import { groundedRows, highlightPlaces, shouldFrameSelection } from './discoverSelection';
@@ -10,7 +10,7 @@ import { groundedRows, highlightPlaces, shouldFrameSelection } from './discoverS
  * card is the tail's, and its own read is what brings its outline.
  */
 
-const NAVONA_GROUND: StandingGround = {
+const NAVONA_GROUND: DrawnGround & StandingGround = {
   shape: 'area',
   pin: [12.4731, 41.8992],
   extent: [12.4724, 41.8978, 12.4738, 41.9006],

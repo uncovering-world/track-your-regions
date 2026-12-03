@@ -9,7 +9,8 @@
  *                   site's, from OpenStreetMap); painted under the markers
  *   exp-ground    — an area or a line standing on its own outline or line,
  *                   drawn as it from its zoom (`shape_min_zoom`), its pin in
- *                   exp-markers below that zoom (#2652)
+ *                   exp-markers below that zoom (#2652); the outlines and
+ *                   lines are read for the view (`useGroundsInView`, ADR-0241)
  *   exp-markers   — a marker per in-region place, one for a point two listed
  *                   objects show, or one at a place's own coordinate while the
  *                   batch holds none of its points (never for an object made of
@@ -52,7 +53,8 @@ import { useExperienceContext } from '../hooks/useExperienceContext';
 import { tailPins } from '../hooks/useRegionTail';
 import { subscribeToHoverTarget, useHoverActions, type HoverPreview } from '../hooks/useHoverContext';
 import { useRegionLocations } from '../hooks/useRegionLocations';
-import { standsOnGround } from '../api/experiences';
+import { useGroundsInView } from '../hooks/useGroundsInView';
+import { standsOnGround, withShapes } from '../api/experiences';
 import type { Experience, ExperienceLocation } from '../api/experiences';
 import { locationLabel, locationLabelWithRef, pinLabel, pointOfRow } from '../utils/locationLabel';
 import { frameFocus, frameGeoJson, smartFitBounds } from '../utils/mapUtils';
@@ -133,10 +135,12 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     [tailPoints, regionPoints],
   );
   // And their grounds the same way: a tail card's square is drawn as its outline
-  // once opened, as a listed one is (#2652).
+  // once opened, as a listed one is (#2652). A listed place's outline or line
+  // is read for the view (ADR-0241); a tail card's own read carries its own.
+  const shapesInView = useGroundsInView(mapRef?.getMap(), regionId, false);
   const groundsByExperience = useMemo(
-    () => ({ ...tailGrounds, ...regionGrounds }),
-    [tailGrounds, regionGrounds],
+    () => ({ ...tailGrounds, ...withShapes(regionGrounds, shapesInView) }),
+    [tailGrounds, regionGrounds, shapesInView],
   );
 
   /**

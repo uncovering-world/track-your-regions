@@ -18,7 +18,7 @@
  */
 
 import type { CircleLayerSpecification, SymbolLayerSpecification } from 'maplibre-gl';
-import type { StandingGround } from '../../api/experiences';
+import type { HeldGround, StandingGround } from '../../api/experiences';
 import type { MarkerData } from './buildMarkers';
 import { UNTIL_ITS_GROUND } from './groundLayers';
 import { experienceColor } from '../../utils/kindColors';
@@ -317,8 +317,11 @@ export interface HighlightPlace {
  * the ground marks the selection from its zoom on. It stands for no one place
  * and is called nothing of its own. Both maps mark such a place through here.
  */
-export function groundPinPlace(ground: Pick<StandingGround, 'pin' | 'shape_min_zoom'>): HighlightPlace {
-  return { coordinates: ground.pin, locationId: null, name: null, untilZoom: ground.shape_min_zoom };
+export function groundPinPlace(ground: Pick<StandingGround, 'pin' | 'shape_min_zoom'> & Pick<HeldGround, 'geometry'>): HighlightPlace {
+  // Until its outline or line is read the place is its pin at every zoom
+  // (ADR-0241), and so is its dot.
+  const place: HighlightPlace = { coordinates: ground.pin, locationId: null, name: null };
+  return ground.geometry ? { ...place, untilZoom: ground.shape_min_zoom } : place;
 }
 
 /**
@@ -404,8 +407,9 @@ export function buildMarkerFeatures(
         // pin shows as a ring rather than a disc (#1912).
         approximate: m.location?.approximate != null,
         // The zoom from which the place is drawn as its outline or line and
-        // its pin goes (#2652); absent on a pin drawn at every zoom.
-        ...(m.ground ? { untilZoom: m.ground.shape_min_zoom } : {}),
+        // its pin goes (#2652); absent on a pin drawn at every zoom, which a
+        // place whose outline or line the view has not read yet is (ADR-0241).
+        ...(m.ground?.geometry ? { untilZoom: m.ground.shape_min_zoom } : {}),
       },
     })),
   };

@@ -11,14 +11,14 @@
  */
 
 import { standsOnGround } from '../../api/experiences';
-import type { Experience, ExperienceLocation, PlaceGround, StandingGround } from '../../api/experiences';
+import type { Experience, ExperienceLocation, HeldGround, StandingGround } from '../../api/experiences';
 import type { GroundedPlace } from './groundLayers';
 import { experienceColor } from '../../utils/kindColors';
 import { pinLabel } from '../../utils/locationLabel';
 import { ownPoint } from '../../utils/placePosition';
 
 const NO_KIND_TYPES: ReadonlyMap<string, string> = new Map();
-const NO_GROUNDS: Readonly<Record<number, PlaceGround>> = {};
+const NO_GROUNDS: Readonly<Record<number, HeldGround>> = {};
 
 /**
  * The places an object is drawn as: the ones in this region, or all of them when
@@ -70,10 +70,10 @@ export interface MarkerData {
   kindColors?: string[];
   /**
    * The outline or line the place stands on in place of a coordinate (#2652):
-   * the pin is drawn below its zoom and the ground from it. Absent on a pin
-   * drawn at every zoom.
+   * the pin is drawn below its zoom and the ground from it, once the view has
+   * read the outline or line (ADR-0241). Absent on a pin drawn at every zoom.
    */
-  ground?: PlaceGround;
+  ground?: HeldGround;
 }
 
 /**
@@ -165,7 +165,7 @@ function placeMarkers(exp: Experience, places: ExperienceLocation[], objectPoint
  * point for a place below it (`own_point`) folds into it, and it is never
  * "about here": it stands on the place's own ground.
  */
-function groundPin(exp: Experience, ground: StandingGround, locations: ExperienceLocation[] | undefined): Omit<MarkerData, 'kindColors'> {
+function groundPin(exp: Experience, ground: HeldGround & StandingGround, locations: ExperienceLocation[] | undefined): Omit<MarkerData, 'kindColors'> {
   const own = locations?.find(loc => loc.own_point) ?? (locations?.length === 1 ? locations[0] : undefined);
   return {
     id: String(exp.id),
@@ -246,7 +246,7 @@ export function buildExperienceMarkers(
   foldedKindNames: ReadonlySet<string>,
   onlyKindId: number | null = null,
   kindTypes: ReadonlyMap<string, string> = NO_KIND_TYPES,
-  grounds: Readonly<Record<number, PlaceGround>> = NO_GROUNDS,
+  grounds: Readonly<Record<number, HeldGround>> = NO_GROUNDS,
 ): MarkerData[] {
   // No cap. A cap silently breaks the list-to-map hover for everything past it:
   // the highlight resolves an experience through this set and returns without a
@@ -292,7 +292,7 @@ export function buildExperienceMarkers(
  */
 export function buildGroundedPlaces(
   experiences: Experience[],
-  grounds: Readonly<Record<number, PlaceGround>>,
+  grounds: Readonly<Record<number, HeldGround>>,
   foldedKindNames: ReadonlySet<string>,
   onlyKindId: number | null = null,
   kindTypes: ReadonlyMap<string, string> = NO_KIND_TYPES,
@@ -300,10 +300,13 @@ export function buildGroundedPlaces(
   const drawn = new Map<number, GroundedPlace>();
   for (const exp of experiences) {
     const ground = grounds[exp.id];
-    if (!ground || drawn.has(exp.id)) continue;
+    // Drawn once the view has read its outline or line, its pin until then (ADR-0241).
+    if (!ground?.geometry || drawn.has(exp.id)) continue;
     const [first] = shownKinds(exp, foldedKindNames, onlyKindId, kindTypes);
     if (!first) continue;
-    drawn.set(exp.id, { experienceId: exp.id, name: exp.name, color: experienceColor(first.kind_id, first.type), ground });
+    drawn.set(exp.id, {
+      experienceId: exp.id, name: exp.name, color: experienceColor(first.kind_id, first.type), ground: { ...ground, geometry: ground.geometry },
+    });
   }
   return [...drawn.values()];
 }
