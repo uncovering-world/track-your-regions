@@ -12,7 +12,9 @@
  *   as often the park or the town around it.
  * - **A square** is outlined by the areas carrying its item, or drawn as its
  *   line (`street_item`, ADR-0194), within `SURFACE_REACH_M` of its point:
- *   Naqsh-e Jahan Square's relation 15540548.
+ *   Naqsh-e Jahan Square's relation 15540548. Only its own ground counts
+ *   (`squareGroundSql`, ADR-0237): not the protected zone, the district or the
+ *   building that carries the same item.
  *
  * Only area geometry is an outline, never a hull (ADR-0233): a closed way, as
  * Museum Island's way 330840129, or a multipolygon or boundary relation. A
@@ -67,6 +69,31 @@ const SITE_AREAS_SQL = `
       FROM sites JOIN osm_objects o ON o.tags ? 'ref:whc' AND o.tags->>'ref:whc' IN (sites.whc, sites.whc || 'rev')
      WHERE ${isAreaSql('o')})`;
 
+/** The districts of a town an area may be drawn as (`place=…`), as a SQL list: never a square's own ground. */
+const DISTRICTS_SQL = `('neighbourhood', 'quarter', 'suburb', 'city_block', 'borough')`;
+
+/**
+ * The layer object `o` is a square's own ground, the open space a traveller
+ * stands on, and not something drawn around it that carries the square's item
+ * too (ADR-0237): a zone (`boundary=*`), as the World Heritage protected area
+ * around Grand-Place that takes in the guild houses (way 991425177), or the
+ * place boundary of Union Square's neighbourhood (relation 8398106); a
+ * district (`place=neighbourhood` and the like), as Monastiraki's; or a
+ * building (`building=*`), as Plaza de España's semicircle in Seville. A park
+ * or a garden is ground, even with a boundary tag: the garden of Union Square
+ * or Russell Square is the square, and the National Mall is drawn as a park
+ * and a protected area at once. An area the mapper drew as the square itself
+ * (`place=square`) is its ground whatever else it carries: Pisa's Piazza del
+ * Duomo is also its World Heritage zone. A square whose item only such areas
+ * carry holds no outline and stays a pin.
+ */
+function squareGroundSql(o: string): string {
+  return `(${o}.tags->>'place' = 'square'
+           OR NOT (${o}.tags ? 'building'
+                   OR (${o}.tags ? 'boundary' AND NOT ${o}.tags ? 'leisure')
+                   OR COALESCE(${o}.tags->>'place' IN ${DISTRICTS_SQL}, false)))`;
+}
+
 /**
  * The squares the layer outlines, by record: `$2` is Squares & streets, `$3`
  * the reach in metres, measured from the place's coordinate, else from the
@@ -89,7 +116,7 @@ const SQUARE_AREAS_SQL = `
   square_areas AS (
     SELECT s.record_id, ${objectRefSql('s')} AS ref, s.geom, NULL::text AS tag
       FROM square_objects s
-     WHERE ${isAreaSql('s')}
+     WHERE ${isAreaSql('s')} AND ${squareGroundSql('s')}
        AND ST_DWithin(s.geom::geography, s.location::geography, $3))`;
 
 /** Every outline the layer in place draws for a site or a square, keyed by record: the statement the writer runs. */
