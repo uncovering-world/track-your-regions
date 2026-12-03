@@ -4,7 +4,8 @@
  * on the map, and under it what set the shape now.
  *
  * The kind's rule sets the shape first: a square is an area, a street and a
- * long bridge a line, a building a point. A curator's choice replaces it, and
+ * long bridge a line, a building a point. A place holding an outline of its
+ * own of a hectare or more is an area (ADR-0239). A curator's choice replaces it, and
  * no run moves it back. A World Heritage site with components is always shown
  * by its parts, so for it the list is fixed and says why. "Shown by its parts"
  * may be chosen before any part arrives: the Egyptian pyramids lose the pin
@@ -56,6 +57,7 @@ export function shapeNowLine(shape: PlaceShape, by: ExperienceDetail['shape_by']
   if (by === 'components') return 'A World Heritage site with components is always shown by its parts.';
   if (by === 'curator') return `${now}, chosen by a curator. Your choice will replace it.`;
   if (by === 'parts') return `${now}, by where its parts lie. Your choice will replace it.`;
+  if (by === 'outline') return `${now}, since its outline covers a hectare or more. Your choice will replace it.`;
   const typed = kinds.find(kind => kind.type && kind.kind_id !== WORLD_HERITAGE_KIND_ID);
   const what = typed?.type ? ` for ${withArticle(typeLabelFor(typed.kind_id, typed.type).toLowerCase())}` : '';
   return `${now}, by the kind's rule${what}. Your choice will replace it.`;

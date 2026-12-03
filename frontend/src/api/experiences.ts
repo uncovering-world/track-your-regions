@@ -10,7 +10,7 @@
 import { WHOLE_REGION_LIMIT } from '@tyr/shared/catalogue';
 import type {
   ExperienceDetail, ExperienceKinds, ExperienceLocationsResponse, ExperiencePicture, ExperienceSearch, ExperiencesByRegionResponse,
-  ExperienceTreasuresResponse, NewBadgesSeen, RegionExperienceCounts, RegionExperienceLocation,
+  ExperienceTreasuresResponse, NewBadgesSeen, PlaceGround, RegionExperienceCounts, RegionExperienceLocation,
   RegionExperienceLocationsResponse, RegionTailResponse, SiteFindsResponse,
 } from './client.generated';
 import {
@@ -44,6 +44,23 @@ export type {
  * than declared field by field (ADR-0074, narrowing ADR-0073 decision 4).
  */
 export type ExperienceLocation = Omit<RegionExperienceLocation, 'region_path'>;
+
+/**
+ * The ground of a place that stands on its own outline or line (ADR-0218
+ * decision 5): it holds a pin, which it is marked and labelled at, and a frame,
+ * which a fly-to fits. A serial object's outline drawn under its parts' pins
+ * holds neither (ADR-0239): the Berlin Modernism Housing Estates are marked and
+ * framed by their estates.
+ */
+export type StandingGround = PlaceGround & {
+  pin: NonNullable<PlaceGround['pin']>;
+  extent: NonNullable<PlaceGround['extent']>;
+};
+
+/** Whether `ground` is a place's own outline or line it stands on, rather than a serial object's drawn outline. */
+export function standsOnGround(ground: PlaceGround | undefined): ground is StandingGround {
+  return ground?.pin != null && ground.extent != null;
+}
 
 // =============================================================================
 // API Functions

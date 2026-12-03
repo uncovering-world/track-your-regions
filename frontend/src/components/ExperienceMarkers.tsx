@@ -51,6 +51,7 @@ import { useExperienceContext } from '../hooks/useExperienceContext';
 import { tailPins } from '../hooks/useRegionTail';
 import { subscribeToHoverTarget, useHoverActions, type HoverPreview } from '../hooks/useHoverContext';
 import { useRegionLocations } from '../hooks/useRegionLocations';
+import { standsOnGround } from '../api/experiences';
 import type { Experience, ExperienceLocation } from '../api/experiences';
 import { locationLabel, locationLabelWithRef, pinLabel, pointOfRow } from '../utils/locationLabel';
 import { frameFocus, frameGeoJson, smartFitBounds } from '../utils/mapUtils';
@@ -246,7 +247,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     // its own pin stood before the selection took it off the markers, until
     // the zoom its pin gives way to its ground at, which then marks it (#2763).
     const ground = groundsByExperience[selectedExperienceId];
-    if (ground && !getExperienceById(selectedExperienceId)?.has_parts) {
+    if (standsOnGround(ground) && !getExperienceById(selectedExperienceId)?.has_parts) {
       return buildHighlightData([groundPinPlace(ground)]);
     }
 
@@ -407,9 +408,10 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
       const flyLocs = shownPlacesFor(flyToExperienceId) ?? [];
       // An area or a line is framed whole, through its anchor where its frame
       // crosses the antimeridian (#672, #2652), close enough to be drawn as itself.
+      // A serial object's drawn outline is framed by its places, as a whole is.
       const ground = groundsByExperience[flyToExperienceId];
 
-      if (ground) {
+      if (standsOnGround(ground)) {
         smartFitBounds(map, ground.extent, {
           anchorPoint: ground.pin, padding: 80, duration: 800, minZoom: 0, maxZoom: Math.max(ground.shape_min_zoom, 12),
         });

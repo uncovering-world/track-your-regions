@@ -10,7 +10,8 @@
  * — a marker that is not built is a row whose hover does nothing.
  */
 
-import type { Experience, ExperienceLocation, PlaceGround } from '../../api/experiences';
+import { standsOnGround } from '../../api/experiences';
+import type { Experience, ExperienceLocation, PlaceGround, StandingGround } from '../../api/experiences';
 import type { GroundedPlace } from './groundLayers';
 import { experienceColor } from '../../utils/kindColors';
 import { pinLabel } from '../../utils/locationLabel';
@@ -165,7 +166,7 @@ function placeMarkers(exp: Experience, places: ExperienceLocation[], objectPoint
  * point for a place below it (`own_point`) folds into it, and it is never
  * "about here": it stands on the place's own ground.
  */
-function groundPin(exp: Experience, ground: PlaceGround, locations: ExperienceLocation[] | undefined): Omit<MarkerData, 'kindColors'> {
+function groundPin(exp: Experience, ground: StandingGround, locations: ExperienceLocation[] | undefined): Omit<MarkerData, 'kindColors'> {
   const own = locations?.find(loc => loc.own_point) ?? (locations?.length === 1 ? locations[0] : undefined);
   return {
     id: String(exp.id),
@@ -268,9 +269,10 @@ export function buildExperienceMarkers(
 
     const locations = locationsByExperience[exp.id];
     // A place standing on its own ground is one pin there; a whole of parts
-    // keeps its parts' pins beside its outline (#2122).
+    // keeps its parts' pins beside its outline (#2122), and a serial object's
+    // drawn outline holds no pin (ADR-0239).
     const ground = exp.has_parts ? undefined : grounds[exp.id];
-    if (ground) {
+    if (standsOnGround(ground)) {
       foldOwnPoints(byPoint, folded, drawOnce(drawn, byPoint, groundPin(exp, ground, locations), kinds), locations);
       continue;
     }
