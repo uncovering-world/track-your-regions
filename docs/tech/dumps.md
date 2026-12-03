@@ -1263,7 +1263,9 @@ command line.
    display order or a curator's choice (`place_ground_views()`). A place
    whose objects are gone, or that the kind refuses, loses its line,
    unless the place shows it under a curator's claim, which keeps it marked
-   missing (ADR-0146 decision 4). Then every
+   missing (ADR-0146 decision 4). A refused record whose place another kind
+   admits is left out of the statement and keeps the line last read
+   (`refusedKeepsGroundSql`, ADR-0236). Then every
    place a line decides is placed again in every world view with geometry
    (`placedByLines`: each place holding a line, and each a line placed
    before; `assignRegionsForExperiences`, `experiences.md` § Region
@@ -1289,7 +1291,9 @@ command line.
    (ADR-0233): a closed way, as Museum Island's way 330840129, or a
    multipolygon or boundary relation. A site relation groups objects and the
    layer keeps its members as points, so Bremen's Town Hall and Roland, whose
-   number only its site relation carries, stays a pin (#2742). Then
+   number only its site relation carries, stays a pin (#2742). A record the
+   kind refuses holds none, unless another kind admits its place: then it is
+   left out of the statement and keeps the outline last read (ADR-0236). Then
    every place showing an outline, whichever source's, and every place an
    outline placed before is placed again (`placedByOutlines`), so a place
    whose shown outline passed to another source's is among them: the
