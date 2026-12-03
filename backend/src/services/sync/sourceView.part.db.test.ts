@@ -14,7 +14,9 @@ import { writeExperienceLocations } from './locationWriter.js';
  * Roman Cologne as a whole. An Archaeology run then reads that item, with the
  * city's name and a coordinate 140 m away. Ids and items are the fixture's
  * own, deleted before and after. Which view the part then shows is a
- * curator's question (`viewChoices.part.db.test.ts`, #2063).
+ * curator's question (`viewChoices.part.db.test.ts`, #2063). A part that
+ * stands on its own outline holds no coordinate to keep against UNESCO's
+ * (#2766).
  */
 
 const SITE = 9490;
@@ -25,6 +27,7 @@ const PICTURE = 'https://commons.wikimedia.org/wiki/Special:FilePath/Cologne-fix
 
 let heritage = 0;
 let archaeology = 0;
+let squares = 0;
 
 const record = (): ExperienceUpsertParams => ({
   sourceId: archaeology,
@@ -65,11 +68,12 @@ async function clear(): Promise<void> {
 beforeEach(async () => {
   await clear();
   const sources = await pool.query<{ id: number; kind_id: number; name: string }>(
-    `SELECT id, kind_id, name FROM experience_sources WHERE name IN ('UNESCO World Heritage Sites', 'Archaeology')`,
+    `SELECT id, kind_id, name FROM experience_sources WHERE name IN ('UNESCO World Heritage Sites', 'Archaeology', 'Squares & streets')`,
   );
   const unesco = sources.rows.find(row => row.name === 'UNESCO World Heritage Sites')!;
   heritage = unesco.id;
   archaeology = sources.rows.find(row => row.name === 'Archaeology')!.id;
+  squares = sources.rows.find(row => row.name === 'Squares & streets')!.id;
   await pool.query(
     `INSERT INTO experiences (id, source_id, external_id, name, location)
      VALUES ($1, $2, '9490', 'Frontiers of the Roman Empire (fixture)', ST_SetSRID(ST_MakePoint(6.96, 50.94), 4326))`,
@@ -129,5 +133,39 @@ describe("a serial site's part keeps UNESCO's view of it (#2061)", () => {
     const proposed = [...outcome.changeSet.changedFields, ...outcome.changeSet.heldFields].map(f => f.field);
     expect(proposed).not.toContain('name');
     expect(proposed).not.toContain('location');
+  });
+});
+
+describe('a part standing on its own outline holds no coordinate after a run whose coordinate UNESCO contradicts (#2766)', () => {
+  // Patan Durbar Square on the development catalogue: a square, a component of the
+  // Kathmandu Valley, whose outline arrived from the OpenStreetMap layer while its
+  // Squares & streets record was still pending, and whose run's point stands 67 m from
+  // the list's. The coordinate the place does not hold is no 0°, 0° to keep.
+  const square = (): ExperienceUpsertParams => ({ ...record(), sourceId: squares, type: 'square' });
+
+  it('takes no 0°, 0°: the pin stays on the outline', async () => {
+    const part = await praetorium();
+    await upsertExperienceRecord(square(), { syncLogId: null });
+    await pool.query(
+      `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, door, read_at)
+       SELECT r.id, r.experience_id, 'outline',
+              ST_Multi(ST_Buffer(ST_SetSRID(ST_MakePoint($3, $4), 4326)::geography, 300)::geometry),
+              '{way/1}', 'local', now()
+         FROM source_records r WHERE r.experience_id = $1 AND r.source_id = $2`,
+      [part.id, squares, PRAETORIUM.lon, PRAETORIUM.lat],
+    );
+    const ground = async () => (await pool.query<{ shape: string; location: string | null; pin: string; on_outline: boolean }>(
+      `SELECT shape, ST_AsText(location) AS location, ST_AsText(pin) AS pin, ST_Intersects(pin, boundary) AS on_outline
+         FROM experiences WHERE id = $1`,
+      [part.id],
+    )).rows[0];
+    const before = await ground();
+    expect(before).toMatchObject({ shape: 'area', location: null, on_outline: true });
+
+    await upsertExperienceRecord(square(), { syncLogId: null });
+
+    const after = await ground();
+    expect(after.pin).not.toBe('POINT(0 0)');
+    expect(after).toMatchObject({ shape: 'area', location: null, on_outline: true });
   });
 });

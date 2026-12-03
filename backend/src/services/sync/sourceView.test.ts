@@ -47,6 +47,16 @@ describe('the record a run writes where another source disagrees', () => {
     expect(kept.metadata.imageCredit).toEqual(RECORD.metadata.imageCredit);
   });
 
+  it('keeps no coordinate where the place holds none, rather than 0°, 0° (#2766)', () => {
+    // Patan Durbar Square stands on its own outline and holds no coordinate;
+    // the World Heritage list's component point stands 67 m from Squares & streets'.
+    const run = { ...RECORD, lon: 85.32571389, lat: 27.67306667 };
+    const kept = keptAsStored(run, { ...STORED, lon: null, lat: null }, ['subtitle', 'location']);
+
+    expect([kept.lon, kept.lat]).toEqual([85.32571389, 27.67306667]);
+    expect(kept.subtitle).toBe(STORED.subtitle);
+  });
+
   it('keeps the stored picture with its own credit', () => {
     const kept = keptAsStored(RECORD, STORED, ['imageUrl']);
 
