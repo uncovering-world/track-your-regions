@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import type * as maplibregl from 'maplibre-gl';
-import type { Experience, ExperienceLocation, PlaceGround } from '../../api/experiences';
+import type { Experience, ExperienceLocation, PlaceGround, StandingGround } from '../../api/experiences';
 import { experienceColor } from '../../utils/kindColors';
 import { buildExperienceMarkers, buildGroundedPlaces } from './buildMarkers';
 import {
@@ -25,7 +25,7 @@ import { POINTER_LAYERS } from './markerUnderPointer';
 const SQUARES = 9;
 const BRIDGES = 8;
 
-const SQUARE_GROUND: PlaceGround = {
+const SQUARE_GROUND: StandingGround = {
   shape: 'area',
   pin: [51.6773, 32.6575],
   extent: [51.6760, 32.6550, 51.6786, 32.6600],
@@ -36,7 +36,7 @@ const SQUARE_GROUND: PlaceGround = {
   },
 };
 
-const BRIDGE_GROUND: PlaceGround = {
+const BRIDGE_GROUND: StandingGround = {
   shape: 'line',
   pin: [12.8216, 55.5764],
   extent: [12.7600, 55.5650, 12.8820, 55.5880],
@@ -89,6 +89,47 @@ describe('a place standing on its own outline or line', () => {
     expect(markers.map(m => m.locationId)).toEqual([911, 912]);
     expect(markers.every(m => m.ground === undefined)).toBe(true);
     expect(buildGroundedPlaces([whole], grounds, new Set())).toHaveLength(1);
+  });
+});
+
+describe("a serial object's outline (ADR-0239)", () => {
+  // The Berlin Modernism Housing Estates: shown by its seven estates, and its
+  // outline, an area round each of six of them, drawn under their pins from
+  // zoom 10. It holds no pin and no frame of its own.
+  const ESTATES_GROUND: PlaceGround = {
+    shape: 'none',
+    pin: null,
+    extent: null,
+    shape_min_zoom: 10,
+    geometry: {
+      type: 'MultiPolygon',
+      coordinates: [[[[13.25, 52.44], [13.26, 52.44], [13.26, 52.45], [13.25, 52.45], [13.25, 52.44]]]],
+    },
+  };
+  const estates = place(552, 'Berlin Modernism Housing Estates', 1, 'World Heritage Sites', 'cultural', { has_parts: true });
+  const zehlendorf = { id: 931, longitude: 13.257, latitude: 52.449, in_region: true } as ExperienceLocation;
+
+  it('is washed and edged from its zoom, with no name and no pin of its own', () => {
+    const features = buildGroundFeatures(buildGroundedPlaces([estates], { [estates.id]: ESTATES_GROUND }, new Set())).features;
+    expect(features.map(f => [f.geometry.type, f.properties?.shape, f.properties?.fromZoom]))
+      .toEqual([['MultiPolygon', 'none', 10]]);
+    const outline = features[0].properties ?? {};
+    expect([9, 10].map(zoom => isDrawn(groundFillLayer, outline, zoom))).toEqual([false, true]);
+    expect([9, 10].map(zoom => isDrawn(groundEdgeLayer, outline, zoom))).toEqual([false, true]);
+  });
+
+  it("keeps its parts' pins at every zoom over it", () => {
+    const markers = buildExperienceMarkers(
+      [estates], { [estates.id]: [zehlendorf] }, new Set(), null, undefined, { [estates.id]: ESTATES_GROUND });
+    expect(markers.map(m => m.locationId)).toEqual([931]);
+    const [pin] = buildMarkerFeatures(markers).features;
+    expect(pin.properties).not.toHaveProperty('untilZoom');
+  });
+
+  it('draws no name, though an area under the same filter does', () => {
+    const named = GROUND_ORDER.filter(layer => layer.type === 'symbol' && JSON.stringify(layer.filter).includes('"area"'));
+    expect(named.length).toBeGreaterThan(0);
+    expect(named.every(layer => !JSON.stringify(layer.filter).includes('"none"'))).toBe(true);
   });
 });
 
@@ -158,6 +199,8 @@ function evaluate(expr: unknown, properties: Record<string, unknown>, zoom: numb
     case 'any': return args.some(arg => at(arg) === true);
     case 'all': return args.every(arg => at(arg) === true);
     case '==': return at(args[0]) === at(args[1]);
+    case 'literal': return args[0];
+    case 'in': return (at(args[1]) as unknown[]).includes(at(args[0]));
     case '<': return (at(args[0]) as number) < (at(args[1]) as number);
     case '>=': return (at(args[0]) as number) >= (at(args[1]) as number);
     case 'case': {

@@ -33,6 +33,11 @@ describe('the line under the menu', () => {
       .toBe('Now: shown by its parts, by where its parts lie. Your choice will replace it.');
   });
 
+  it('says an outline of a hectare or more as what set it: the Palaces and Parks of Potsdam (ADR-0239)', () => {
+    expect(shapeNowLine('area', 'outline', [{ kind_id: HERITAGE, type: 'cultural' }]))
+      .toBe('Now: an area, since its outline covers a hectare or more. Your choice will replace it.');
+  });
+
   it('says why a World Heritage site with components is fixed', () => {
     expect(shapeNowLine('none', 'components', [{ kind_id: HERITAGE, type: 'cultural' }]))
       .toBe('A World Heritage site with components is always shown by its parts.');

@@ -2,7 +2,7 @@
  * What Discover's map draws and frames for the open card, decided apart from
  * the map so a spec can hold it without one (#2652).
  */
-import type { Experience, PlaceGround } from '../../api/experiences';
+import type { Experience, PlaceGround, StandingGround } from '../../api/experiences';
 import { groundPinPlace, type HighlightPlace } from '../experienceMarkers/scene';
 
 /** The rows the outline layer draws, and the outline or line each stands on. */
@@ -47,7 +47,7 @@ export interface SelectedPlace {
  * zoom the place is drawn as its ground from, which then marks it (#2763).
  */
 export function highlightPlaces(
-  ground: PlaceGround | undefined,
+  ground: StandingGround | undefined,
   places: readonly SelectedPlace[] | null,
 ): HighlightPlace[] {
   const dots = (places ?? []).map((loc, i) => ({

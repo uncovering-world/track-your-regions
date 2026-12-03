@@ -52,6 +52,13 @@ export const UNTIL_ITS_GROUND: ExpressionSpecification = [
 /** A place's ground is drawn from its zoom on. */
 const FROM_ITS_ZOOM: ExpressionSpecification = ['>=', ['zoom'], ['get', 'fromZoom']];
 const AN_AREA: ExpressionSpecification = ['all', ['==', ['get', 'shape'], 'area'], FROM_ITS_ZOOM];
+/**
+ * An outline: an area's, and a serial object's drawn under its parts' pins
+ * (ADR-0239), which is washed and edged the same and carries no name of its
+ * own, since it has no pin to hang one under and each of its parts' pins is
+ * named.
+ */
+const AN_OUTLINE: ExpressionSpecification = ['all', ['in', ['get', 'shape'], ['literal', ['area', 'none']]], FROM_ITS_ZOOM];
 const A_LINE: ExpressionSpecification = ['all', ['==', ['get', 'shape'], 'line'], FROM_ITS_ZOOM];
 
 /**
@@ -73,7 +80,7 @@ export const groundFillLayer: FillLayerSpecification = {
   id: LAYER_GROUND_FILL,
   type: 'fill',
   source: SOURCE_GROUND,
-  filter: AN_AREA,
+  filter: AN_OUTLINE,
   layout: {
     'fill-sort-key': ['case', SELECTED, 1, 0],
   },
@@ -88,7 +95,7 @@ export const groundEdgeLayer: LineLayerSpecification = {
   id: LAYER_GROUND_EDGE,
   type: 'line',
   source: SOURCE_GROUND,
-  filter: AN_AREA,
+  filter: AN_OUTLINE,
   paint: {
     'line-color': ['get', 'color'],
     'line-width': 2,
@@ -124,7 +131,7 @@ export const groundSelectedEdgeLayer: LineLayerSpecification = {
   id: LAYER_GROUND_SELECTED_EDGE,
   type: 'line',
   source: SOURCE_GROUND,
-  filter: ['all', AN_AREA, SELECTED],
+  filter: ['all', AN_OUTLINE, SELECTED],
   paint: {
     'line-color': ['get', 'color'],
     'line-width': 4,
@@ -217,8 +224,9 @@ export interface GroundedPlace {
 
 /**
  * The ground source's payload: one feature per place drawn as its outline or
- * line, and for an area a point at its pin that carries its name. The selected
- * place's features say so, which is what draws it stronger.
+ * line, and for an area a point at its pin that carries its name. A serial
+ * object's outline is drawn without one (`AN_OUTLINE`). The selected place's
+ * features say so, which is what draws it stronger.
  */
 export function buildGroundFeatures(
   places: ReadonlyArray<GroundedPlace>,
@@ -236,8 +244,9 @@ export function buildGroundFeatures(
         selected: place.experienceId === selectedExperienceId,
       };
       const ground = { type: 'Feature' as const, geometry: place.ground.geometry as GeoJSON.Geometry, properties };
-      if (place.ground.shape !== 'area') return [ground];
-      const label = { type: 'Feature' as const, geometry: { type: 'Point' as const, coordinates: place.ground.pin }, properties };
+      const { pin } = place.ground;
+      if (place.ground.shape !== 'area' || !pin) return [ground];
+      const label = { type: 'Feature' as const, geometry: { type: 'Point' as const, coordinates: pin }, properties };
       return [ground, label];
     }),
   };

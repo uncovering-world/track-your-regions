@@ -18,7 +18,8 @@ import { useRef, useEffect, useMemo, useState, useCallback } from 'react';
 import { Box, Typography, CircularProgress } from '@mui/material';
 import ExploreIcon from '@mui/icons-material/Explore';
 import * as maplibregl from 'maplibre-gl';
-import type { Experience, PlaceGround } from '../../api/experiences';
+import { standsOnGround } from '../../api/experiences';
+import type { Experience, PlaceGround, StandingGround } from '../../api/experiences';
 import type { ActiveView } from '../../hooks/useDiscoverExperiences';
 import { useRegionLocations } from '../../hooks/useRegionLocations';
 import { buildExperienceMarkers, buildGroundedPlaces, representablePlaces } from '../experienceMarkers/buildMarkers';
@@ -143,14 +144,17 @@ export function DiscoverExperienceView({
 
   /**
    * The outline or line a place stands on (#2652), which it is marked, ringed
-   * and framed at; a whole of parts is marked at its parts. The region's batch
+   * and framed at; a whole of parts is marked at its parts, and a serial
+   * object's drawn outline holds no pin to mark (ADR-0239). The region's batch
    * carries it, and the open card's own read does for a place the batch leaves
    * out, a crowded city's tail.
    */
-  const groundOf = (expId: number): PlaceGround | undefined => {
+  const groundOf = (expId: number): StandingGround | undefined => {
     if (findExperience(expId)?.has_parts) return undefined;
-    if (expId !== selectedExperienceId) return groundsByExperience[expId];
-    return groundsByExperience[expId] ?? selectedExperienceGround;
+    const ground = expId === selectedExperienceId
+      ? groundsByExperience[expId] ?? selectedExperienceGround
+      : groundsByExperience[expId];
+    return standsOnGround(ground) ? ground : undefined;
   };
   const selectedGround = selectedExperienceId == null ? undefined : groundOf(selectedExperienceId);
   const selectedGroundRef = useRef(selectedGround);

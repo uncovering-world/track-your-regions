@@ -18,7 +18,7 @@
  */
 
 import type { CircleLayerSpecification, SymbolLayerSpecification } from 'maplibre-gl';
-import type { PlaceGround } from '../../api/experiences';
+import type { StandingGround } from '../../api/experiences';
 import type { MarkerData } from './buildMarkers';
 import { UNTIL_ITS_GROUND } from './groundLayers';
 import { experienceColor } from '../../utils/kindColors';
@@ -317,7 +317,7 @@ export interface HighlightPlace {
  * the ground marks the selection from its zoom on. It stands for no one place
  * and is called nothing of its own. Both maps mark such a place through here.
  */
-export function groundPinPlace(ground: Pick<PlaceGround, 'pin' | 'shape_min_zoom'>): HighlightPlace {
+export function groundPinPlace(ground: Pick<StandingGround, 'pin' | 'shape_min_zoom'>): HighlightPlace {
   return { coordinates: ground.pin, locationId: null, name: null, untilZoom: ground.shape_min_zoom };
 }
 
