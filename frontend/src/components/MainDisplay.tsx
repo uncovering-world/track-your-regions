@@ -100,9 +100,13 @@ export function MainDisplay() {
   return (
     <ExperienceProvider regionId={selectedRegion?.id ?? null} isExploring={isExploring}>
       <MapPageTitle />
-      <Box>
-        {/* Header */}
-        <Box sx={{ mb: 1.5 }}>
+      {/* On a phone the page is one column, and this box fills what the shell
+          leaves of the screen: the map at a fixed share of it and the panel
+          under it taking the rest (#2784). A laptop keeps the two side by side. */}
+      <Box sx={{ display: { xs: 'flex', sm: 'block' }, flexDirection: 'column', flex: { xs: 1 } }}>
+        {/* Header. Marked for the shell, which lays the navigation's folded
+            toggle over its start on a phone and makes room for it. */}
+        <Box data-map-title="" sx={{ mb: { xs: 1, sm: 1.5 } }}>
           <Typography variant="h5" component="h2" sx={{ mb: selectedRegion?.description ? 0.5 : 0 }}>
             {selectedRegion?.name || 'Select a region'}
           </Typography>
@@ -124,30 +128,42 @@ export function MainDisplay() {
           )}
         </Box>
 
-        {/* Main content: Map + Experience List side by side */}
-        <Box sx={{ display: 'flex', gap: 2, alignItems: 'flex-start' }}>
+        {/* Main content: Map + Experience List side by side, stacked on a phone */}
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: { xs: 'column', sm: 'row' },
+            gap: { xs: 1, sm: 2 },
+            alignItems: { xs: 'stretch', sm: 'flex-start' },
+            flex: { xs: '1 0 auto' },
+          }}
+        >
           {/* Map - sticky when scrolling */}
           <Box
             sx={{
-              flex: isExploring ? '0 0 65%' : '1 1 100%',
-              position: 'sticky',
-              top: 16,
-              alignSelf: 'flex-start',
+              flex: { xs: '0 0 auto', sm: isExploring ? '0 0 65%' : '1 1 100%' },
+              position: { xs: 'relative', sm: 'sticky' },
+              top: { sm: 16 },
+              alignSelf: { sm: 'flex-start' },
               transition: 'flex 0.3s ease',
             }}
           >
             <Box sx={{ position: 'relative' }}>
               <RegionMapVT />
-              {/* Edge tab to open Explore panel */}
+              {/* Edge tab to open Explore panel: on the map's right edge, where
+                  the panel opens, and on a phone on its bottom edge, pointing
+                  down at where the panel opens there. */}
               {selectedRegion && !isExploring && (
                 <Tooltip title="Explore experiences in this region" placement="left">
                   <IconButton
                     onClick={() => setExploring(true)}
                     sx={{
                       position: 'absolute',
-                      right: -18,
-                      top: '50%',
-                      transform: 'translateY(-50%)',
+                      right: { xs: 'auto', sm: -18 },
+                      left: { xs: '50%', sm: 'auto' },
+                      top: { xs: 'auto', sm: '50%' },
+                      bottom: { xs: -18, sm: 'auto' },
+                      transform: { xs: 'translateX(-50%) rotate(-90deg)', sm: 'translateY(-50%)' },
                       zIndex: 10,
                       width: 36,
                       height: 36,
@@ -171,12 +187,17 @@ export function MainDisplay() {
           {/* Experience List - right side, only when exploring */}
           {isExploring && selectedRegion && (
             <Box
+              data-experience-panel=""
               sx={{
-                flex: '0 0 35%',
-                minWidth: 280,
-                height: 'calc(100vh - 200px)',
-                position: 'sticky',
-                top: 16,
+                // On a phone: the whole width, and the height the map leaves,
+                // but never under a few rows' worth — a short screen scrolls the
+                // page to the rest of the panel instead.
+                flex: { xs: '1 0 0', sm: '0 0 35%' },
+                minWidth: { sm: 280 },
+                minHeight: { xs: 240 },
+                height: { sm: 'calc(100vh - 200px)' },
+                position: { xs: 'relative', sm: 'sticky' },
+                top: { sm: 16 },
                 display: 'flex',
                 flexDirection: 'column',
               }}

@@ -6,7 +6,7 @@
  * - List of experiences grouped by source (UNESCO, Museums, Parks, etc.)
  */
 
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Box, Typography, Paper, IconButton, Tooltip } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import ExploreIcon from '@mui/icons-material/Explore';
@@ -20,15 +20,26 @@ interface RegionDescriptionSectionProps {
 
 export function RegionDescriptionSection({ onClose }: RegionDescriptionSectionProps) {
   const { selectedRegion } = useNavigation();
-  const { totalExperiences } = useExperienceContext();
+  const { totalExperiences, selectedExperienceId } = useExperienceContext();
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  // A place chosen on the map opens its card in this panel, and the list aims
+  // the card inside its own scroll. On a phone the panel is under the map, and
+  // a short screen can leave it partly below the fold (#2784), so the page is
+  // brought to it as well. `nearest` moves nothing where the panel is already
+  // in view, which beside the map on a laptop it always is.
+  useEffect(() => {
+    if (selectedExperienceId === null) return;
+    panelRef.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [selectedExperienceId]);
 
   if (!selectedRegion) {
     return null;
   }
 
   return (
-    <Paper sx={{ overflow: 'hidden', flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
+    <Paper ref={panelRef} sx={{ overflow: 'hidden', flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
       {/* Experiences header with close button */}
       <Box sx={{ p: 1.5, borderBottom: 1, borderColor: 'divider', bgcolor: 'background.shade100' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
