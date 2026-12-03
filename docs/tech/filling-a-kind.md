@@ -925,6 +925,14 @@ bridge stays only while a guide still uses it (a bridge, or its designation). Wi
 with no Wikivoyage usage build it is read, and the guides of the places it holds are as last read (above). Its arrivals
 are gated as each kind gates arrivals.
 
+**What a curator reads of it.** The reason a run writes keeps, for each test it read, the place's
+figure, the median of the best around it, the line and the best place within the radius by that
+figure, named as the run saw it (#2783, `nearbyTopKeys` in `@tyr/shared/admission`;
+`docs/tech/experiences.md` § The surroundings tier from the gather). A place's card draws each
+nearby test as a strip from 0 to that place, with the median and the line marked on it, so a local
+line is read on a local scale: a church in Segorbe is drawn against the best known around Valencia,
+not against Hagia Sophia, the kind's best in the world, which only the world strips run to.
+
 Archaeology's sites ask two things more of the surroundings tier, and of it alone (ADR-0179,
 `archaeology/surroundingsSites.ts`): **the map shows the place** — an OpenStreetMap object carrying the
 item that the site rule reads as a ruin or a dig, or as the village it lifts a dig over — and **a part

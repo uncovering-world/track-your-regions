@@ -2240,6 +2240,16 @@ place as the world tier's where both name it, and the tier on the row's membersh
   is the one the run crossed or fell under, to the hundredth: a street read at 0.6145 venues per
   100 m against a line of 0.6149 is refused, and its card draws the line at 0.61. Whether a test
   passed is the verdict's own word, never the card's comparison of the two rounded figures.
+- **The verdict keeps the best place around by each test** (#2783): the figure that leads the list
+  the median is read off, with the item of the place that has it and its name (`editionsTop`,
+  `editionsTopItem`, `editionsTopName`, and the same for `readers`, `guides` and `venues`, the keys
+  declared once as `nearbyTopKeys` in `@tyr/shared/admission`), null where no place around carries
+  the figure, and none for a test the run could not read (no guide's use, no venue). The tally
+  keeps the leading item as it counts (`lead` in `surroundingsNeighbourhood.ts`; of two places
+  level, the lower item, so a run names the same place whatever order the tree visits them in), and
+  the pool names the few items that lead anywhere in one read of the subset's labels once every
+  group is measured (`nameTops` in `surroundingsPool.ts`, `termsOf`). The card's nearby strip runs
+  to it, so a local line is drawn on a local scale.
 - **A world refusal keeps what the tier read of the place** (#2179). The surroundings tier measures
   every place of the kind's classes the world tier refuses, and a refusal under every world bar
   (`below-world-bars`) keeps the tier's refusal beside its own: `nearby` names the tier's code
@@ -9559,8 +9569,18 @@ on a refusal by fame (`below-world-bars` and the surroundings tier's refusals, `
   where the kind reads it; and the readers a year either mark lets a place in at.
 - **Fame nearby** (`nearby`): the surroundings tier's tests as the run kept them on the reason (the
   tier's own codes, or `nearby` beside a world refusal), each a strip with its line against the best
-  places within 150 km, a floor's line labelled *at least*; the venues' best counted the same way as
-  the place's (around its point, or per 100 m along its line, `place_venues`). Where the world tier
+  places within 150 km, a floor's line labelled *at least*. Each strip runs from 0 to the best place
+  within the radius by its signal as the run kept it on the reason (`nearbyTopKeys` in
+  `@tyr/shared/admission`: `editionsTop`, `editionsTopItem`, `editionsTopName`, and the same for
+  `readers`, `guides` and `venues`, the venues' best counted the same way as the place's), its name,
+  or else its item, at the end, never the kind's best in the world (#2783); the median of the best
+  the line is a share of is marked on a row of its own under the line's label. Where the line stands
+  over that best, as a readers line half again the median can among places equally well read, the
+  strip runs on to the line and the best is marked where it stands, `best N` on a row under the
+  median's (`HeatStrip`), so the end is never read as the best's figure. A reason kept before
+  runs recorded the best place says *Best nearby not recorded yet* (`bestUnrecorded`), and its strip
+  runs to the largest of the place's figure, the line and the median; a floor compares with no place
+  around and runs to the larger of the place's figure and the floor. Where the world tier
   let the place in the heading reads *Fame nearby: not needed, the world line let it in*; where the
   run kept nothing, *not read for this place*; where too few places stood around it, how many did.
 - A card neither tier read shows its claim alone (`hasTests`), and a kind with no tiers (World
