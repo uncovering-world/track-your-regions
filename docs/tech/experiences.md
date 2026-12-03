@@ -5712,7 +5712,9 @@ Bridges before Squares). So:
 
 - A run whose source reads no extents never touches an outline, in the write or in the diff. Only
   the Archaeology site door declares that it reads them (`readsExtents`), and it writes and
-  removes its own record's outline only.
+  removes its own record's outline only: an admitted site's through the item writer, a refused
+  site's once the items are written (**A refused record keeps its outline while another kind
+  admits its place**, below).
 - A curator's claim on the place's outline or line keeps the view it shows: no run rewrites or
   removes it, and a run that no longer reads it marks it `missing_since` instead (ADR-0146
   decision 4). No screen writes a choice or a claim of an outline yet; the questions about two
@@ -5773,8 +5775,9 @@ ADR-0059 decision 3).
 its kind admits, passed by a curator or still waiting for one (`membershipAdmittedInKindSql`), so a
 square on the review card shows the curator its surface in the card's map (*on the map*, with the
 "© OpenStreetMap contributors" line under it), and a bridge holds its line before anyone passes it.
-A refused record, by the kind's rule or by a curator's no, holds none, and one a curator turns down
-loses the one it held on the next read. A place that waits in every kind is a curator's alone: every
+A refused record, by the kind's rule or by a curator's no, is read for none, and one a curator turns
+down loses the one it held on the next read unless another kind admits its place (below). A place
+that waits in every kind is a curator's alone: every
 visitor's read asks the place's membership whether it is offered, never its outline or its regions.
 A place a visitor already sees through another kind may show the outline or line of its waiting
 record, as `shown_view()` picks among the views by source and not by admission: an outline says
@@ -5784,6 +5787,35 @@ draws a bridge's line yet (#1969). On build 82
 bridges, tunnels, dams and aqueducts waiting; the rest take theirs once a build has kept their
 items' objects whole, about 510 to 600 squares and 820 of those structures by the objects carrying
 their items there today.
+
+**A refused record keeps its outline while another kind admits its place** (ADR-0236, #2759). An
+outline is a claim about the ground, not about admission: the Temple of Peace in Rome, refused by
+Archaeology below the world bars and shown in Places of worship, is the ruin's 0.46 ha either way
+(relation 1841167). A record its kind refuses keeps the outline or line read for it while another
+record of its place is admitted in its kind, passed or waiting (`refusedKeepsGroundSql`,
+`db/membership.ts`); once no kind admits the place it holds none, and a view the place shows under
+a curator's claim is kept as before. Each writer applies it to the records it decides:
+
+- **The layer** reads no refused record and keeps none of its objects whole, so the layer does not
+  grow: `writeSiteOutlines` and `writeLines` leave such a record out of the records they decide,
+  and its outline or line stays the one last read, its `read_at` saying from when.
+- **Archaeology** reads every candidate's objects before the rule and the bars judge it, so the
+  area around a refused site is read already. Once the items are written (`afterItems`,
+  `writeRefusedSites` in `archaeology/writer.ts`), the run writes that area (`siteExtent`'s choice,
+  `refusedOutlinesOf` in `archaeology/refusedOutlines.ts`) on the record of each refused site it
+  judged whose place another kind admits, and takes the outline away from a judged refused site
+  the map draws no area for and from every refused record whose place no other kind admits. A
+  refused record it did not judge keeps the outline last read; one it admits again is the item
+  writer's, though the sweep has not restored it yet. A place whose shown outline changed is placed
+  again, and the log names how many refused sites were judged, how many with an area, and how many
+  places changed.
+
+On the development catalogue on 2026-12-03, Archaeology refused 332 records, 29 of them on a place
+another kind admits (20 offered there, 9 waiting), and 20 of those 29 have an area in the layer
+carrying their item: the twelve #2759 names among them, the Temple of Peace, Pons Cestius and
+Pentre Ifan included, take theirs back at the next Archaeology run. Squares & streets and Bridges
+& engineering marvels each refused 2 records on such a place, none holding an outline or a line,
+so no place the layer outlines changes until a record holding one is refused.
 
 **A find with no place of discovery is proposed for the site its own coordinate stands on** (#2242).
 Many finds name no find spot (`found_at_item`): the Dendera zodiac, cut from a chapel ceiling of the Temple of Hathor
