@@ -12879,6 +12879,89 @@
         }
       }
     },
+    "/api/experiences/by-region/{regionId}/grounds": {
+      "get": {
+        "operationId": "getExperiencesByRegionByRegionIdGrounds",
+        "summary": "List the outlines and lines of a region's experiences drawn at a zoom within a box, subregions included by default",
+        "tags": [
+          "experiences"
+        ],
+        "description": "A signed-in caller may get a different answer.",
+        "x-access": "optional",
+        "security": [
+          {},
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "regionId",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "includeChildren",
+            "schema": {
+              "default": "true",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "bbox",
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "pattern": "^-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?,-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?,-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?,-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?$"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "zoom",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegionGroundsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/experiences/{id}": {
       "get": {
         "operationId": "getExperiencesById",
@@ -26869,6 +26952,60 @@
         "additionalProperties": false,
         "description": "Division members removed from a region."
       },
+      "DrawnGround": {
+        "type": "object",
+        "properties": {
+          "shape": {
+            "type": "string",
+            "enum": [
+              "area",
+              "line",
+              "none"
+            ],
+            "description": "An area drawn as its outline, a line drawn as its line, or a serial object (`none`) whose outline is drawn under its parts' pins."
+          },
+          "pin": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnchorPoint"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where the place stands below `shape_min_zoom`, [lng, lat]: a point on its outline's surface, or the point of its line nearest the middle. Null on a serial object, which has no pin and is drawn by its parts below it."
+          },
+          "extent": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FocusBbox"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The frame of the outline or line, which a fly-to fits. Null on a serial object, which is framed by its parts."
+          },
+          "shape_min_zoom": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The zoom from which the outline or line is drawn: that of the piece of an outline that reads first. A pin below it."
+          },
+          "geometry": {
+            "$ref": "#/components/schemas/GroundShape"
+          }
+        },
+        "required": [
+          "shape",
+          "pin",
+          "extent",
+          "shape_min_zoom",
+          "geometry"
+        ],
+        "additionalProperties": false,
+        "description": "A place's ground with its outline or line, as one place's own read carries it."
+      },
       "DumpBuild": {
         "type": "object",
         "properties": {
@@ -29084,7 +29221,7 @@
           },
           "ground": {
             "description": "The outline or line the object stands on in place of a coordinate, where it does: a crowded-out place's card is read here rather than in its region's batch.",
-            "$ref": "#/components/schemas/PlaceGround"
+            "$ref": "#/components/schemas/DrawnGround"
           }
         },
         "required": [
@@ -31090,6 +31227,17 @@
         ],
         "additionalProperties": false,
         "description": "Divisions containing the place the region's name geocodes to."
+      },
+      "GroundShape": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/MultiPolygon"
+          },
+          {
+            "$ref": "#/components/schemas/MultiLineString"
+          }
+        ],
+        "description": "The outline or the line, from OpenStreetMap (ADR-0059), without the vertices that move it by less than half a pixel where its frame spans 1,024 pixels, nor less than half a pixel at the zoom it is read for (zoom 18 on a card), cut coarser where that leaves over 800 vertices, and with six decimals."
       },
       "GroupDescriptions": {
         "type": "object",
@@ -38367,28 +38515,16 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
             "description": "The zoom from which the outline or line is drawn: that of the piece of an outline that reads first. A pin below it."
-          },
-          "geometry": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/MultiPolygon"
-              },
-              {
-                "$ref": "#/components/schemas/MultiLineString"
-              }
-            ],
-            "description": "The outline or the line, from OpenStreetMap (ADR-0059), without the vertices that move it by less than half a pixel where its frame spans 1,024 pixels, nor less than half a pixel at zoom 18, cut coarser where that leaves over 800 vertices, and with six decimals."
           }
         },
         "required": [
           "shape",
           "pin",
           "extent",
-          "shape_min_zoom",
-          "geometry"
+          "shape_min_zoom"
         ],
         "additionalProperties": false,
-        "description": "An area or a line that stands on its own outline or line in place of a coordinate (ADR-0218 decision 5): Naqsh-e Jahan Square is its outline from zoom 11, the Øresund Bridge its line; or a serial object's outline (ADR-0239): the Berlin Modernism Housing Estates from zoom 10."
+        "description": "An area or a line that stands on its own outline or line in place of a coordinate (ADR-0218 decision 5): Naqsh-e Jahan Square is its outline from zoom 11, the Øresund Bridge its line; or a serial object's outline (ADR-0239): the Berlin Modernism Housing Estates from zoom 10. The outline or line itself is read for the view (`GroundShape`, ADR-0241)."
       },
       "PlaceHeritage": {
         "type": "object",
@@ -42179,7 +42315,7 @@
             "additionalProperties": {
               "$ref": "#/components/schemas/PlaceGround"
             },
-            "description": "The ground of each of those objects that stands on its own outline or line, keyed by the object id; an object that holds a coordinate has none here."
+            "description": "The ground of each of those objects that stands on its own outline or line, keyed by the object id; an object that holds a coordinate has none here. Its outline or line is the region's grounds read's, for the view (ADR-0241)."
           }
         },
         "required": [
@@ -42255,6 +42391,26 @@
           "anchorPoint"
         ],
         "additionalProperties": false
+      },
+      "RegionGroundsResponse": {
+        "type": "object",
+        "properties": {
+          "shapesByExperience": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/GroundShape"
+            },
+            "description": "The outline or line of each object of the region's points read that is drawn as its ground at the zoom asked and meets the box, keyed by the object id."
+          }
+        },
+        "required": [
+          "shapesByExperience"
+        ],
+        "additionalProperties": false,
+        "description": "The outlines and lines of a region's objects in view, from the zoom each is drawn at (ADR-0241)."
       },
       "RegionImageOverlay": {
         "type": "object",

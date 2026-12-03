@@ -204,17 +204,25 @@ export const PlaceGround = z.strictObject({
   shape_min_zoom: z.number().int().describe(
     'The zoom from which the outline or line is drawn: that of the piece of an outline that reads first. A pin below it.',
   ),
-  geometry: z.union([MultiPolygon, MultiLineString]).describe(
-    'The outline or the line, from OpenStreetMap (ADR-0059), without the vertices that move it by less than half a'
-    + ' pixel where its frame spans 1,024 pixels, nor less than half a pixel at zoom 18, cut coarser where that'
-    + ' leaves over 800 vertices, and with six decimals.',
-  ),
 }).describe(
   'An area or a line that stands on its own outline or line in place of a coordinate (ADR-0218 decision 5):'
   + ' Naqsh-e Jahan Square is its outline from zoom 11, the Øresund Bridge its line; or a serial object\'s outline'
-  + ' (ADR-0239): the Berlin Modernism Housing Estates from zoom 10.',
+  + ' (ADR-0239): the Berlin Modernism Housing Estates from zoom 10. The outline or line itself is read for the'
+  + ' view (`GroundShape`, ADR-0241).',
 );
 export type PlaceGround = z.infer<typeof PlaceGround>;
+
+export const GroundShape = z.union([MultiPolygon, MultiLineString]).describe(
+  'The outline or the line, from OpenStreetMap (ADR-0059), without the vertices that move it by less than half a'
+  + ' pixel where its frame spans 1,024 pixels, nor less than half a pixel at the zoom it is read for (zoom 18 on'
+  + ' a card), cut coarser where that leaves over 800 vertices, and with six decimals.',
+);
+export type GroundShape = z.infer<typeof GroundShape>;
+
+export const DrawnGround = PlaceGround.extend({
+  geometry: GroundShape,
+}).describe('A place\'s ground with its outline or line, as one place\'s own read carries it.');
+export type DrawnGround = z.infer<typeof DrawnGround>;
 
 export const ExperienceLocationsResponse = z.strictObject({
   experienceId: z.number().int(),
@@ -222,7 +230,7 @@ export const ExperienceLocationsResponse = z.strictObject({
   locations: z.array(ExperienceLocationWithState).describe('In the source\'s order, with the points that have no place last.'),
   totalLocations: z.number().int(),
   regionId: z.number().int().nullable().describe('The region `in_region` was asked about, or null where none was named.'),
-  ground: PlaceGround.optional().describe(
+  ground: DrawnGround.optional().describe(
     'The outline or line the object stands on in place of a coordinate, where it does: a crowded-out place\'s card'
     + ' is read here rather than in its region\'s batch.',
   ),
@@ -234,10 +242,19 @@ export const RegionExperienceLocationsResponse = z.strictObject({
     .describe('Every point of every object the region list shows, keyed by the object id.'),
   groundsByExperience: z.record(z.string(), PlaceGround).describe(
     'The ground of each of those objects that stands on its own outline or line, keyed by the object id; an object'
-    + ' that holds a coordinate has none here.',
+    + ' that holds a coordinate has none here. Its outline or line is the region\'s grounds read\'s, for the view'
+    + ' (ADR-0241).',
   ),
 }).describe("The points of a region's objects, in one read rather than one per object.");
 export type RegionExperienceLocationsResponse = z.infer<typeof RegionExperienceLocationsResponse>;
+
+export const RegionGroundsResponse = z.strictObject({
+  shapesByExperience: z.record(z.string(), GroundShape).describe(
+    'The outline or line of each object of the region\'s points read that is drawn as its ground at the zoom asked'
+    + ' and meets the box, keyed by the object id.',
+  ),
+}).describe("The outlines and lines of a region's objects in view, from the zoom each is drawn at (ADR-0241).");
+export type RegionGroundsResponse = z.infer<typeof RegionGroundsResponse>;
 
 const SourceMembership = z.enum(CHECK_VALUES.experiences.source_membership);
 const Gone = z.boolean().describe(
