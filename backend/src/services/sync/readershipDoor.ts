@@ -15,8 +15,9 @@
  * burst flag named. The caller asks the gate; this module reads the year.
  *
  * ADR-0165 widens what the finds door reads to the finds under the pool's
- * floor the world reads at the bar (`readUnderFloor`): the readership names
- * them first, and only those are asked of Wikidata.
+ * floor the world reads at the bar, or at the exit for one Iconic now
+ * (`readUnderFloor`): the readership names them first, and only those are
+ * asked of Wikidata.
  */
 
 import { why, type AdmissionWhy } from '@tyr/shared/admission';
@@ -114,12 +115,23 @@ export async function openReadershipDoor(
 }
 
 /**
- * The items under a pool's floor a readership door may open for: the bar read
- * over `items` as the door reads it, then every item the year reads at that
- * bar in fewer than `floor` editions — the finds door's (ADR-0165), at the
- * door's own percentiles. None where the door is shut — no year to read, or
- * an empty tier — since it then opens for nothing. Each caller opens its door
- * first and passes this read only while it is open.
+ * The items under a pool's floor a readership door may open for: the bar and
+ * the exit read over `items` as the door reads them, then every item the year
+ * reads in fewer than `floor` editions at the bar, or at the exit for an item
+ * the catalogue marks Iconic now — the finds door's (ADR-0165), at the door's
+ * own percentiles. None where the door is shut — no year to read, or an empty
+ * tier — since it then opens for nothing. Each caller opens its door first and
+ * passes this read only while it is open.
+ *
+ * ADR-0238: the exit is `doorOf`'s stay (ADR-0056 decision 2, ADR-0164
+ * decision 1) and reaches what it reaches there: a work Iconic now, and no
+ * other. An item the door did not open for last time enters at the bar,
+ * wherever it reads. The pool asks for no find under its floor by id, as it
+ * asks for a held site (ADR-0152 decision 2), so without the exit here an
+ * Iconic find under the floor would leave at the bar: the Golden Hat of
+ * Schifferstadt, read between the two, would take the Historical Museum of the
+ * Palatinate out with it (#2760). One read at the exit, narrowed to the bar for
+ * the rest, answers both.
  */
 export async function readUnderFloor(
   items: readonly DoorWork[], line: number, floor: number, percentiles: DoorPercentiles = DOOR_PERCENTILES,
@@ -127,9 +139,12 @@ export async function readUnderFloor(
   const year = await readershipYear();
   if (!year) return [];
   const { views } = await readWorks(year, items.map(item => item.qid));
-  const { bar } = doorOf(items, views, line, new Set(), new Set(), percentiles);
+  const { bar, exit } = doorOf(items, views, line, new Set(), new Set(), percentiles);
   if (!Number.isFinite(bar)) return [];
-  return readAtLeast(year, bar, floor);
+  const read = [...await readAtLeast(year, exit, floor)];
+  const between = read.filter(([, sum]) => sum < bar).map(([qid]) => qid);
+  const staying = between.length ? await iconicNow(between) : new Set<string>();
+  return read.filter(([qid, sum]) => sum >= bar || staying.has(qid)).map(([qid]) => qid);
 }
 
 /** The items under the pool's floor a run's door may open for (`readUnderFloor`), over the items the pool holds. */

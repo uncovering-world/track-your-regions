@@ -138,7 +138,8 @@ async function fetchArchaeologyItems(
   // A find under the finds' line the world reads counts as one at it (ADR-0164).
   const openFindsDoor = await readershipDoorFor(ARCHAEOLOGY_SOURCE_ID, findsLine.enterSitelinks, LOG_PREFIX, ARCHAEOLOGY_FINDS_DOOR);
   // And asks about the finds under the works pool's floor the year reads at
-  // that door's bar, only while the door is open (ADR-0165).
+  // that door's bar, or at its exit for one Iconic now, only while the door is
+  // open (ADR-0165, ADR-0238).
   const underFloorFinds: UnderFloorReader | undefined = openFindsDoor
     && ((finds) => readUnderFloor(finds, findsLine.enterSitelinks, WORKS_POOL_FLOOR, ARCHAEOLOGY_FINDS_DOOR));
 

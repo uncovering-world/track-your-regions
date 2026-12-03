@@ -262,7 +262,8 @@ export interface ArchaeologyPipelineDeps {
   openFindsDoor?: (works: DoorWork[]) => Promise<ReadershipDoor | null>;
   /**
    * The finds under the pool's floor the year reads at the finds door's bar
-   * (ADR-0165), or none: the door is shut, or a test asks no readership.
+   * (ADR-0165), or at its exit for one Iconic now (ADR-0238), or none: the
+   * door is shut, or a test asks no readership.
    */
   underFloorFinds?: UnderFloorReader;
   onPhase?: (message: string) => void;

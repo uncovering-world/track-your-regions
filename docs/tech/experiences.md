@@ -6029,8 +6029,13 @@ placement through the venue graph, which already holds its row and classes. The 
     hold it there (`addHandedUnderFloor` in `museum/venueSide.ts`, #2723). Hoa Hakananai'a is a
     moai on nine Wikipedias that 42,574 readers a year read, which Public art refuses as inside the
     British Museum; it is the only hand-over under the floor the bar admitted on the dump of
-    2026-12-01. The read happens only while the
-    door is open. An object the venue-side read
+    2026-12-01. A find under the floor the catalogue marks Iconic now is named down to the door's
+    exit, as `doorOf` holds a find above the floor, and no other (ADR-0238): the pool asks for no find under its
+    floor by id, as it asks for a held site, so without the exit the find would leave at the bar.
+    The Golden Hat of Schifferstadt (8 editions, read 26,940 times a year) sits between the two on
+    the dump of 2026-11-01, and keeps the Historical Museum of the Palatinate in (#2760). One read at
+    the exit, narrowed to the bar for every item not Iconic, answers both. The read happens only
+    while the door is open. An object the venue-side read
     keeps at an admitted museum is judged by the line alone: it is read only at a museum already
     in, so the door would add nothing there.
 - **The museums English Wikipedia files under `Archaeological museums in|of …`**
