@@ -12,8 +12,15 @@
  * ticket; a door — the building or complex a venue is housed in — is the ticket when it is the
  * better-known name; two rows at one spot are one record twice, and a row whose twin already
  * went through a door or into its container follows it there. Then the map is made a forest.
+ *
+ * An art museum reaches a place of another kind only at one spot (`reachOf`, ADR-0234): the
+ * King's Gallery, 136 m from Buckingham Palace, has its own entrance and its own ticket.
  */
-export interface FoldCandidate { qid: string; lat: number; lon: number; works: number; sitelinks: number; }
+export interface FoldCandidate {
+  qid: string; lat: number; lon: number; works: number; sitelinks: number;
+  /** Whether Wikidata types it an art museum (`ART_CLASSES`): what `reachOf` reads. */
+  artMuseum?: boolean;
+}
 /** Which rule recorded a fold: the same-spot pass reads it to tell a venue that went somewhere
  *  (through a door, into its container) from one that merely lost to a duplicate of itself. */
 export type FoldKind = 'container' | 'door' | 'same-spot';
@@ -49,14 +56,28 @@ function applyContainerFolds(
 }
 
 /**
- * The nearest candidate within the container radius; ties go to fame, then qid, so the answer
+ * How far a venue reaches for the container or the door it folds into (ADR-0234): the container
+ * radius, unless an art museum would fold into a place Wikidata does not type an art museum — a
+ * palace, a castle, a church. There only one spot makes the two one visit. The Galleria
+ * Regionale della Sicilia, at Palazzo Abatellis's own coordinate, is the collection in the
+ * building; the King's Gallery, 136 m from Buckingham Palace, is a wing with its own entrance
+ * and its own ticket, open the year round while the palace's State Rooms open in summer. Between
+ * two art museums the radius stands: the Pinacoteca Vaticana, 157 m from the Vatican Museums'
+ * point, is on their one ticket.
+ */
+function reachOf(from: FoldCandidate, to: FoldCandidate): number {
+  return from.artMuseum && !to.artMuseum ? SAME_SPOT_M : CONTAINER_RADIUS_M;
+}
+
+/**
+ * The nearest candidate within the venue's reach; ties go to fame, then qid, so the answer
  * is a function of the rows alone and not of the order the edges arrived in.
  */
 function nearestOf(from: FoldCandidate, candidates: FoldCandidate[]): FoldCandidate | undefined {
   let best: { row: FoldCandidate; metres: number } | undefined;
   for (const row of candidates) {
     const metres = metresBetween(from, row);
-    if (metres > CONTAINER_RADIUS_M) continue;
+    if (metres > reachOf(from, row)) continue;
     if (!best || metres < best.metres
       || (metres === best.metres && (row.sitelinks > best.row.sitelinks
         || (row.sitelinks === best.row.sitelinks && row.qid > best.row.qid)))) {
@@ -80,7 +101,8 @@ function nearestOf(from: FoldCandidate, candidates: FoldCandidate[]): FoldCandid
  *
  *   - it is on the same site — the container radius again, which is what keeps a branch two
  *     streets from its institution a visit of its own (Czartoryski, 1.2 km from the National
- *     Museum in Kraków), and
+ *     Museum in Kraków), or one spot where an art museum's door is a place of another kind
+ *     (`reachOf`), and
  *   - it is the better-known name. Fame here is the same measure the rest of the import runs
  *     on, and it is the one signal that separates the collection inside a building from the
  *     museum that merely occupies one: the Galleria Borghese (46 sitelinks) stays under its own
@@ -154,15 +176,17 @@ function survivesOver(x: FoldCandidate, y: FoldCandidate): boolean {
 // and a chain that passes through a door at any hop is followed only when the name at its end
 // is better known than the follower too — the fame guard that let a Borghese-shaped row stand
 // in its villa must not be walked round by way of a small collection housed in the same
-// building, nor by way of a container that is itself housed in the refused door.
+// building, nor by way of a container that is itself housed in the refused door. Nor is a
+// chain followed to a place the follower would not reach itself (`reachOf`): an art museum
+// does not go by way of a twin to a palace it stands apart from (ADR-0234).
 function applySameSpotFolds(
   venues: FoldCandidate[],
   folds: Record<string, Fold>,
   byQid: Map<string, FoldCandidate>,
-  fameOf: (qid: string) => number | undefined,
+  rowOf: (qid: string) => FoldCandidate | undefined,
 ): void {
   mergeDuplicates(venues, folds, byQid);
-  followTwins(venues, folds, fameOf);
+  followTwins(venues, folds, rowOf);
 }
 
 /**
@@ -218,7 +242,7 @@ function chainOf(folds: Record<string, Fold>, qid: string): { end: string; passe
 function followTwins(
   venues: FoldCandidate[],
   folds: Record<string, Fold>,
-  fameOf: (qid: string) => number | undefined,
+  rowOf: (qid: string) => FoldCandidate | undefined,
 ): void {
   // Decided against the map as it stood before this pass. A follow written earlier in the pass
   // lengthens its twin's chain, and read live that chain could reach a later row and refuse it
@@ -229,7 +253,7 @@ function followTwins(
   const before: Record<string, Fold> = { ...folds };
   for (const b of venues) {
     if (before[b.qid]) continue;
-    const twin = nearestTwin(b, venues, before, fameOf);
+    const twin = nearestTwin(b, venues, before, rowOf);
     if (twin) {
       const d = metresBetween(b, twin);
       folds[b.qid] = { into: twin.qid, metres: Math.round(d), why: 'same spot, recorded twice', kind: 'same-spot' };
@@ -242,11 +266,11 @@ function nearestTwin(
   b: FoldCandidate,
   venues: FoldCandidate[],
   folds: Record<string, Fold>,
-  fameOf: (qid: string) => number | undefined,
+  rowOf: (qid: string) => FoldCandidate | undefined,
 ): FoldCandidate | undefined {
   let best: { twin: FoldCandidate; metres: number } | undefined;
   for (const a of venues) {
-    if (a.qid === b.qid || !takesAlong(a, b, folds, fameOf)) continue;
+    if (a.qid === b.qid || !takesAlong(a, b, folds, rowOf)) continue;
     const d = metresBetween(a, b);
     if (d >= SAME_SPOT_M) continue;
     if (!best || d < best.metres || (d === best.metres && a.qid < best.twin.qid)) best = { twin: a, metres: d };
@@ -260,19 +284,23 @@ function nearestTwin(
  * where the chain goes through a door at any hop — straight into one, or into a container that
  * is itself housed in one — the name at its end is better known than `b`. The guard reads the
  * end of the chain rather than the first hop, or a container hop would carry a row round to a
- * door the door rule had refused it.
+ * door the door rule had refused it. The end is also one `b` reaches itself: where `b` is an art
+ * museum and the end a place of another kind, at one spot (`reachOf`, ADR-0234), or a second
+ * record of the King's Gallery would carry it round to Buckingham Palace by way of its twin.
  */
 function takesAlong(
   a: FoldCandidate,
   b: FoldCandidate,
   folds: Record<string, Fold>,
-  fameOf: (qid: string) => number | undefined,
+  rowOf: (qid: string) => FoldCandidate | undefined,
 ): boolean {
   const gone = folds[a.qid];
   if (!gone || gone.kind === 'same-spot') return false;
   const chain = chainOf(folds, a.qid);
   if (chain.passed.has(b.qid)) return false;
-  return !chain.throughDoor || (fameOf(chain.end) ?? 0) > b.sitelinks;
+  const end = rowOf(chain.end);
+  if (end && reachOf(b, end) === SAME_SPOT_M && metresBetween(b, end) > SAME_SPOT_M) return false;
+  return !chain.throughDoor || (end?.sitelinks ?? 0) > b.sitelinks;
 }
 
 /**
@@ -339,7 +367,7 @@ export function computeFolds(
   const folds: Record<string, Fold> = {};
   applyContainerFolds(venues, parentsOf, byQid, folds);
   applyDoorFolds(venues, doorsOf, folds, doors);
-  applySameSpotFolds(venues, folds, byQid, (qid) => (byQid.get(qid) ?? doors.get(qid))?.sitelinks);
+  applySameSpotFolds(venues, folds, byQid, (qid) => byQid.get(qid) ?? doors.get(qid));
   // A door can sit on a ring — housed in a door that is housed in a venue that is part of the
   // first — and is ranked there on what it is (no works, its own sitelinks), not on its qid.
   breakFoldCycles(folds, new Map([...byQid, ...doors]));

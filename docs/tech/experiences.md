@@ -4002,6 +4002,15 @@ painting. See [ADR-0023](../decisions/0023-works-first-museum-selection.md).
   is what keeps a branch two streets from its institution a visit of its own (the
   Nationalgalerie's coordinate lies 200 m from the Alte Nationalgalerie and it is the less known
   of the two), and the MuseumsQuartier, a quarter that passes both, is the editorial exclusion.
+  **An art museum reaches a place of another kind only at one spot** (ADR-0234, `reachOf` in
+  `venueFolds.ts`): where the venue is typed an art museum (`ART_CLASSES`, read by `foldVenues`
+  as `FoldCandidate.artMuseum`) and its container or door is not, as with a palace, a castle or a
+  church, both rules reach 40 m, the same-spot distance, instead of 250 m, and a twin that
+  follows another record through its door follows it only that far. The King's Gallery,
+  136 m from Buckingham Palace, with its own entrance and ticket, stays a place of its own. The
+  Galleria Regionale della Sicilia, at Palazzo Abatellis's own coordinate, still takes the
+  palace's name. Between two art museums the 250 m stand: the Pinacoteca Vaticana folds into the
+  Vatican Museums from 157 m.
   **An organisation is never a door** (#798): a candidate that counts among its parts
   (`P527`, or `P361` pointing at it) a museum standing farther from it than the same 250 m is an
   institution of several houses, not a building a visitor walks into (`isOrganisation` on the

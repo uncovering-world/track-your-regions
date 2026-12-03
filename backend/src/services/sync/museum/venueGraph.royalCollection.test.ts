@@ -171,11 +171,10 @@ describe('the Royal Collection, a holding of several houses (ADR-0170)', () => {
     expect(placed).toEqual(Object.fromEntries(Object.entries(WORKS).map(([work, { house }]) => [work, [house]])));
   });
 
-  it('folds the King\'s Gallery into Buckingham Palace, the building it is located in, as every door', async () => {
+  it('keeps the King\'s Gallery apart from Buckingham Palace, the building it is located in, 136 m away (ADR-0234)', async () => {
     const { graph, rule } = await royalGraph();
     const folds = foldVenues({ Q7840471: [KINGS_GALLERY], Q2336984: [BUCKINGHAM] }, graph, rule);
-    expect(folds[KINGS_GALLERY]).toMatchObject({ into: BUCKINGHAM, kind: 'door' });
-    expect(folds[BUCKINGHAM]).toBeUndefined();
+    expect(folds).toEqual({});
   });
 
   it('still admits the Frick as one house, and stands the Tate for the house at its coordinate', async () => {
