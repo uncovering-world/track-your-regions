@@ -25,11 +25,14 @@
  *
  * A record its kind admits is outlined whether or not a curator has passed
  * its arrival (`membershipAdmittedInKindSql`, ADR-0235): a square waiting on
- * the review card shows the curator its surface. A refused record holds none.
+ * the review card shows the curator its surface. A refused record is read for
+ * none, so the layer keeps none of its objects whole; it keeps the outline
+ * already read for it while another kind admits its place, and holds none once
+ * no kind does (`refusedKeepsGroundSql`, ADR-0236).
  */
 
 import { pool } from '../../../db/index.js';
-import { membershipAdmittedInKindSql, MEMBERSHIPS, WORLD_HERITAGE_SOURCE_ID } from '../../../db/membership.js';
+import { membershipAdmittedInKindSql, MEMBERSHIPS, refusedKeepsGroundSql, WORLD_HERITAGE_SOURCE_ID } from '../../../db/membership.js';
 import { writeRecordViews, type ViewsWritten } from '../../../db/recordGeometryWriter.js';
 import { SQUARES_SOURCE_ID } from '../squares/source.js';
 
@@ -101,14 +104,16 @@ export const SITE_OUTLINES_SQL = `
 /**
  * Write the outline of every World Heritage site and every square the layer
  * in place draws, current to `layerInstant`: an outline where the layer draws
- * one, none where it no longer does or the kind refuses the place.
- * Answers the places whose outline changed.
+ * one, none where it no longer does or the kind refuses the place. A refused
+ * record whose place another kind admits is left as it stands, its outline
+ * the one last read (ADR-0236). Answers the places whose outline changed.
  */
 export function writeSiteOutlines(layerInstant: Date): Promise<ViewsWritten> {
   return writeRecordViews(pool, {
     role: 'outline',
     viewsSql: SITE_OUTLINES_SQL,
-    ownedSql: `SELECT r.id FROM ${MEMBERSHIPS} r WHERE r.source_id IN ($1, $2) AND r.kind_id IS NOT NULL`,
+    ownedSql: `SELECT r.id FROM ${MEMBERSHIPS} r
+                WHERE r.source_id IN ($1, $2) AND r.kind_id IS NOT NULL AND NOT ${refusedKeepsGroundSql('r')}`,
     params: [WORLD_HERITAGE_SOURCE_ID, SQUARES_SOURCE_ID, SURFACE_REACH_M],
     door: 'local',
     readAt: layerInstant,

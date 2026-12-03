@@ -16,7 +16,8 @@ import { assignRegionsForExperiences } from '../services/sync/regionAssignmentSe
  * Denmark into Sweden; its item is carried by a motorway, the bridge's own
  * outline, a train route, a pipeline laid along the crossing into B's far
  * side, the lake behind it, a road of the same item 6.7 km away and a bridge
- * relation naming the river that passes under it. A dam (9835) and a tunnel
+ * relation naming the river that passes under it; once it is a ruin
+ * Archaeology also admits. A dam (9835) and a tunnel
  * (9836) waiting for a curator sit beside it, the tunnel refused. Fixture items,
  * not real ones. Everything is deleted before and after; the dependants
  * cascade.
@@ -215,6 +216,30 @@ describe("a bridge's line from the OpenStreetMap layer (ADR-0212)", () => {
     expect(await line(TUNNEL)).toEqual(NO_LINE);
     expect(await linedItems(sourceId)).not.toContain(ITEM(TUNNEL));
     expect(await linedItems(sourceId)).toContain(ITEM(BRIDGE));
+  });
+
+  it('keeps the line of a refused bridge while another kind admits its place, and loses it once none does (ADR-0236)', async () => {
+    // Pons Cestius' shape: a crossing Archaeology also admits.
+    await pool.query(
+      `INSERT INTO ${MEMBERSHIPS} (experience_id, kind_id, source_id, external_id, type, curation_state, published_at)
+       SELECT $1, s.kind_id, s.id, 'Q9834002', 'site', 'auto', NOW() FROM experience_sources s WHERE s.id = 5`,
+      [BRIDGE],
+    );
+    await layer(BRIDGE);
+    await written();
+    const read = await line(BRIDGE);
+
+    // Refused as a bridge: read for no line and kept whole for none, its line kept as last read.
+    await pool.query(`UPDATE ${MEMBERSHIPS} SET admission = 'refused' WHERE experience_id = $1 AND source_id = $2`, [BRIDGE, sourceId]);
+    await pool.query('DELETE FROM osm_objects WHERE osm_id BETWEEN 98340001 AND 98349999');
+    expect(await written()).toEqual([]);
+    expect(await line(BRIDGE)).toEqual(read);
+    expect(await linedItems(sourceId)).not.toContain(ITEM(BRIDGE));
+
+    // Archaeology refuses it too: no kind admits the place, and the line goes.
+    await pool.query(`UPDATE ${MEMBERSHIPS} SET admission = 'refused' WHERE experience_id = $1 AND source_id = 5`, [BRIDGE]);
+    expect(await written()).toEqual([BRIDGE]);
+    expect(await line(BRIDGE)).toEqual(NO_LINE);
   });
 
   it("keeps the line a place shows under a curator's claim once its objects are gone, marked missing (ADR-0146 decision 4)", async () => {

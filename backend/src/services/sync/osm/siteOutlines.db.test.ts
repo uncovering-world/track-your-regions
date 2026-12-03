@@ -13,7 +13,8 @@ import { placedByOutlines, surfacedItems, writeSiteOutlines } from './siteOutlin
  * carries (Bremen's Town Hall and Roland's, its two buildings as members);
  * and a square drawn as a multipolygon carrying its item (Naqsh-e Jahan Square's), beside an area of
  * the same item in another city; and two squares waiting for a curator, one
- * of them refused. Fixture numbers and items, not real ones;
+ * of them refused, once with Archaeology admitting its place and once with no
+ * kind admitting it. Fixture numbers and items, not real ones;
  * everything is deleted before and after, the dependants cascade.
  */
 
@@ -190,6 +191,35 @@ describe("a square waiting for a curator, outlined for its card (ADR-0235)", () 
     await writeSiteOutlines(AT);
     expect((await outlines()).map(row => row.experience_id)).toContain(REFUSED);
     await pool.query(`UPDATE source_records SET admission = 'refused' WHERE experience_id = $1`, [REFUSED]);
+    expect((await writeSiteOutlines(AT)).changed).toContain(REFUSED);
+    expect((await outlines()).map(row => row.experience_id)).not.toContain(REFUSED);
+  });
+});
+
+describe('a refused square whose place another kind admits (ADR-0236)', () => {
+  it('keeps the outline already read while that kind admits the place, and loses it once none does', async () => {
+    // The Roman Agora of Athens' shape: a square Squares & streets refuses, a dig Archaeology admits.
+    await place(REFUSED, 9, 'Q985400', 'square', 13.3777, 52.5163, 'pending');
+    await object('W', 98500011, { place: 'square', wikidata: 'Q985400' }, square(13.3772, 52.5158, 0.001));
+    await pool.query(
+      `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, type, curation_state)
+       SELECT $1, s.kind_id, s.id, 'Q985401', 'site', 'pending' FROM experience_sources s WHERE s.id = 5`,
+      [REFUSED],
+    );
+    await writeSiteOutlines(AT);
+    expect((await outlines()).find(row => row.experience_id === REFUSED)?.object_refs).toEqual(['way/98500011']);
+
+    // Refused as a square: read for no outline and kept whole for none, its outline kept as last read.
+    await pool.query(`UPDATE source_records SET admission = 'refused' WHERE experience_id = $1 AND source_id = 9`, [REFUSED]);
+    await pool.query('DELETE FROM osm_objects WHERE osm_id = 98500011');
+    expect((await writeSiteOutlines(AT)).changed).not.toContain(REFUSED);
+    expect((await outlines()).find(row => row.experience_id === REFUSED)?.object_refs).toEqual(['way/98500011']);
+    expect(await surfacedItems()).not.toContain('Q985400');
+    expect((await pool.query('SELECT boundary IS NOT NULL AS outlined FROM experiences WHERE id = $1', [REFUSED])).rows)
+      .toEqual([{ outlined: true }]);
+
+    // Archaeology refuses it too: no kind admits the place, and the outline goes.
+    await pool.query(`UPDATE source_records SET admission = 'refused' WHERE experience_id = $1 AND source_id = 5`, [REFUSED]);
     expect((await writeSiteOutlines(AT)).changed).toContain(REFUSED);
     expect((await outlines()).map(row => row.experience_id)).not.toContain(REFUSED);
   });

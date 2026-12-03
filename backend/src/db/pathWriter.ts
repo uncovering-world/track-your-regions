@@ -15,11 +15,13 @@
  * and draw the structure itself (`drawsTheStructureSql`): a closed way or an
  * area gives its outer ring, the rest their lines, merged into as few lines
  * as they make. A record whose objects are gone, or that its kind refuses,
- * holds no line.
+ * holds no line, unless another kind admits its place: a refused record is read
+ * for none, so the layer keeps none of its objects whole, and it keeps the line
+ * already read for it while that kind admits the place (ADR-0236).
  */
 
 import { pool } from './index.js';
-import { membershipAdmittedInKindSql, MEMBERSHIPS } from './membership.js';
+import { membershipAdmittedInKindSql, MEMBERSHIPS, refusedKeepsGroundSql } from './membership.js';
 import { hasPinSql } from './readerPredicates.js';
 import { writeRecordViews, type ViewsWritten } from './recordGeometryWriter.js';
 
@@ -118,7 +120,9 @@ export async function linedItems(sourceId: number): Promise<string[]> {
 /**
  * Write the line of every record of the source `sourceId`, from the layer in
  * place, current to `layerInstant`: a line where the layer draws one, none
- * where it no longer does or the kind refuses the place. Every line
+ * where it no longer does or the kind refuses the place. A refused record
+ * whose place another kind admits is left as it stands, its line the one last
+ * read (ADR-0236). Every line
  * the source holds is stamped with the layer it was read from, and the places
  * whose line changed (a new one, another, or none any more) are answered. The
  * statement commits on its own; the build then places every place
@@ -129,7 +133,8 @@ export function writeLines(sourceId: number, layerInstant: Date): Promise<ViewsW
   return writeRecordViews(pool, {
     role: 'line',
     viewsSql: LINES_SQL,
-    ownedSql: `SELECT r.id FROM ${MEMBERSHIPS} r WHERE r.source_id = $1 AND r.kind_id IS NOT NULL`,
+    ownedSql: `SELECT r.id FROM ${MEMBERSHIPS} r
+                WHERE r.source_id = $1 AND r.kind_id IS NOT NULL AND NOT ${refusedKeepsGroundSql('r')}`,
     params: [sourceId, LINE_REACH_M],
     door: 'local',
     readAt: layerInstant,
