@@ -1817,8 +1817,6 @@ export interface ExperienceVisitedStatusResponse {
      * @maximum 9007199254740991
      */
   experienceId: number;
-  /** Each point is a cast of the whole work; any visited cast marks the work visited. */
-  castPoints: boolean;
   visitedStatus: VisitedStatus;
   /**
      * @minimum -9007199254740991
@@ -2747,11 +2745,11 @@ export interface Experience {
      * @maximum 9007199254740991
      */
   location_count: number;
-  /** Its points are casts of one work: a visit to any cast marks the work visited (ADR-0145 decision 5). */
-  cast_points: boolean;
+  /** A work cast more than once, a whole whose parts are its casts (ADR-0232 decision 4): Maman stands in Bilbao, Ottawa, London and Minato. Every cast is the work, so a visit to any marks it seen and no count is shown. */
+  cast_group: boolean;
   /** A whole shown by its parts, such as a serial site: its visit is read from its parts, which are ticked one by one, so its row shows the state and ticks nothing (#2120). */
   has_parts: boolean;
-  /** How many offered leaves the place has, the N of a whole's "k of N" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, such as an edition, whose casts are its own points, or a whole whose parts all wait for a curator. */
+  /** How many offered leaves the place has, the N of a whole's "k of N" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, or a whole whose parts all wait for a curator. A work cast more than once counts its casts here, which no screen shows as "k of N" (`cast_group`). */
   leaf_count: number | null;
   /**
      * Offered and published links to works.
@@ -2932,11 +2930,11 @@ export interface NoLongerExperience {
      * @maximum 9007199254740991
      */
   location_count: number;
-  /** Its points are casts of one work: a visit to any cast marks the work visited (ADR-0145 decision 5). */
-  cast_points: boolean;
+  /** A work cast more than once, a whole whose parts are its casts (ADR-0232 decision 4): Maman stands in Bilbao, Ottawa, London and Minato. Every cast is the work, so a visit to any marks it seen and no count is shown. */
+  cast_group: boolean;
   /** A whole shown by its parts, such as a serial site: its visit is read from its parts, which are ticked one by one, so its row shows the state and ticks nothing (#2120). */
   has_parts: boolean;
-  /** How many offered leaves the place has, the N of a whole's "k of N" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, such as an edition, whose casts are its own points, or a whole whose parts all wait for a curator. */
+  /** How many offered leaves the place has, the N of a whole's "k of N" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, or a whole whose parts all wait for a curator. A work cast more than once counts its casts here, which no screen shows as "k of N" (`cast_group`). */
   leaf_count: number | null;
   /**
      * Offered and published links to works.
@@ -3167,7 +3165,7 @@ export const ExperienceDetailSourceMembership = {
 } as const;
 
 /**
- * What set the shape (ADR-0218 decision 3): `kinds`, the rule of the place's kinds for its type (a square is an area); `parts`, where its parts lie; `outline`, an outline of its own of 1 ha or more (ADR-0239: the Palaces and Parks of Potsdam); `curator`, a curator's choice, which stands over every run; `components`, a World Heritage site with components, which is shown by its parts whatever a curator chooses.
+ * What set the shape (ADR-0218 decision 3): `kinds`, the rule of the place's kinds for its type (a square is an area); `parts`, where its parts lie; `outline`, an outline of its own of 1 ha or more (ADR-0239: the Palaces and Parks of Potsdam); `curator`, a curator's choice, which stands over every run; `components`, a World Heritage site with components, which is shown by its parts whatever a curator chooses; `casts`, a work cast more than once (ADR-0232 decision 4), which is shown by its casts whatever a curator chooses.
  */
 export type ExperienceDetailShapeBy = typeof ExperienceDetailShapeBy[keyof typeof ExperienceDetailShapeBy];
 
@@ -3178,6 +3176,7 @@ export const ExperienceDetailShapeBy = {
   outline: 'outline',
   curator: 'curator',
   components: 'components',
+  casts: 'casts',
 } as const;
 
 /**
@@ -3600,7 +3599,7 @@ export interface ExperienceDetail {
   extent: FocusBbox | null;
   /** The zoom from which that outline or line reads on screen, and a pin below it; on a serial object whose outline is drawn under its parts' pins (ADR-0239), the zoom from which that outline is drawn, with no extent. Null otherwise. */
   shape_min_zoom: number | null;
-  /** What set the shape (ADR-0218 decision 3): `kinds`, the rule of the place's kinds for its type (a square is an area); `parts`, where its parts lie; `outline`, an outline of its own of 1 ha or more (ADR-0239: the Palaces and Parks of Potsdam); `curator`, a curator's choice, which stands over every run; `components`, a World Heritage site with components, which is shown by its parts whatever a curator chooses. */
+  /** What set the shape (ADR-0218 decision 3): `kinds`, the rule of the place's kinds for its type (a square is an area); `parts`, where its parts lie; `outline`, an outline of its own of 1 ha or more (ADR-0239: the Palaces and Parks of Potsdam); `curator`, a curator's choice, which stands over every run; `components`, a World Heritage site with components, which is shown by its parts whatever a curator chooses; `casts`, a work cast more than once (ADR-0232 decision 4), which is shown by its casts whatever a curator chooses. */
   shape_by: ExperienceDetailShapeBy;
   /** Whether the place holds a line, such as a bridge's deck. */
   holds_line: boolean;
@@ -3630,8 +3629,10 @@ export interface ExperienceDetail {
   part_of: ExperienceDetailPartOf;
   /** Whether the place shows a point of its own a reader may see. On a whole, a tick on that point is a visit on the whole itself, as on the point named for the whole of the City of Graz beside its historic centre, so its card offers no separate "visited, not sure which part" (#2120). */
   has_own_point: boolean;
-  /** How many offered leaves the place has, the N of a whole's "k of N" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, such as an edition, whose casts are its own points, or a whole whose parts all wait for a curator. */
+  /** How many offered leaves the place has, the N of a whole's "k of N" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, or a whole whose parts all wait for a curator. A work cast more than once counts its casts here, which no screen shows as "k of N" (`cast_group`). */
   leaf_count: number | null;
+  /** A work cast more than once, a whole whose parts are its casts (ADR-0232 decision 4): Maman stands in Bilbao, Ottawa, London and Minato. Every cast is the work, so a visit to any marks it seen and no count is shown. */
+  cast_group: boolean;
   time: PlaceTime;
   /** The closure in force today for every kind the place is in, or null. */
   closure: ClosureMark | null;

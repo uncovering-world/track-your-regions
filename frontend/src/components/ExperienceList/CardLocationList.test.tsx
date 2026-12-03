@@ -157,3 +157,59 @@ describe("a whole's places in the region", () => {
     expect(screen.queryByRole('button', { name: /all in region/ })).toBeNull();
   });
 });
+
+/**
+ * A work cast more than once on its card in Canada's list (ADR-0232 decision
+ * 4): Maman's cast in Ottawa in the region, the one in Bilbao outside it. The
+ * list is where it stands; no count of casts is read, and a line says what a
+ * tick on one means.
+ */
+describe('where a work cast more than once stands', () => {
+  function renderMaman(seen: boolean, signedIn = true) {
+    render(
+      <HoverProvider>
+        <CardLocationList
+          experienceId={1581}
+          objectName="Maman"
+          inRegionLocs={[{ ...place(102, 'Ottawa', null), isVisited: false }]}
+          outOfRegionLocs={[{ ...place(101, 'Bilbao', 'Europe > Spain > País Vasco'), isVisited: seen }]}
+          showCheckbox={signedIn}
+          isAuthenticated={signedIn}
+          inRegionVisitedCount={0}
+          castGroup={{ seen }}
+          onLocationHover={vi.fn()}
+          onLocationVisitedToggle={vi.fn()}
+          registerRef={vi.fn()}
+        />
+      </HoverProvider>,
+    );
+  }
+
+  it('offers a tick on every cast, the one outside the region with where it stands', () => {
+    renderMaman(false);
+    expect(screen.getAllByRole('checkbox')).toHaveLength(2);
+    expect(screen.queryByText(/outside region/)).toBeNull();
+    expect(screen.getByText(/País Vasco/)).toBeTruthy();
+  });
+
+  it('says where it stands and asks for the one cast stood under, with no count', () => {
+    renderMaman(false);
+    expect(screen.getByText('Where it stands')).toBeTruthy();
+    expect(screen.getByText('Seeing any one cast is seeing the work. Tick the one you stood under.')).toBeTruthy();
+    expect(screen.queryByText(/visited/)).toBeNull();
+    expect(screen.queryByRole('button', { name: /Mark all/ })).toBeNull();
+  });
+
+  it('asks nothing more once the work is seen', () => {
+    renderMaman(true);
+    expect(screen.getByText('Seeing any one cast is seeing the work.')).toBeTruthy();
+    expect(screen.queryByText(/Tick the one/)).toBeNull();
+  });
+
+  it('tells a visitor not signed in what a cast is, with no tick and no count of places in the region', () => {
+    renderMaman(false, false);
+    expect(screen.queryByRole('checkbox')).toBeNull();
+    expect(screen.getByText('Seeing any one cast is seeing the work.')).toBeTruthy();
+    expect(screen.queryByText(/in this region/)).toBeNull();
+  });
+});

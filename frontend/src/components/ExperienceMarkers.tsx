@@ -35,6 +35,7 @@ import * as maplibregl from 'maplibre-gl';
 import { buildExperienceMarkers, buildGroundedPlaces, representablePlaces } from './experienceMarkers/buildMarkers';
 import { buildGroundFeatures, GROUND_ORDER, SOURCE_GROUND } from './experienceMarkers/groundLayers';
 import { useGroundClicks } from './experienceMarkers/useGroundClicks';
+import { partOfPin } from './experienceMarkers/partOfPin';
 import { GroundCredit } from './experienceMarkers/GroundCredit';
 import { ownPoint } from '../utils/placePosition';
 import {
@@ -81,6 +82,7 @@ function tryHoverSpecificLocation(
       kindId: exp.kind_id,
       treasureCount: exp.treasure_count,
       findsCount: exp.finds_count,
+      castGroup: exp.cast_group,
       ...pointPicture(exp, loc),
       longitude: loc.longitude,
       latitude: loc.latitude,
@@ -280,17 +282,17 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     (experienceId: number, locationId: number) => locationsByExpRef.current[experienceId]?.find(loc => loc.id === locationId),
     [],
   );
-  // A part is one of several places of its object; the only point of a museum
-  // is the museum, and its pin selects the museum as it always has.
+  // A part is one of several places of its object (`partOfPin`); a museum's
+  // one pin selects the museum as it always has, and a cast's pin the work.
   const openPart = useCallback((experienceId: number, locationId: number) => {
     const places = locationsByExpRef.current[experienceId] ?? [];
-    const place = places.find(loc => loc.id === locationId);
-    if (!place || places.length < 2) return false;
+    const place = partOfPin(places, locationId, getExperienceById(experienceId)?.cast_group === true);
+    if (!place) return false;
     openPoint(experienceId, locationId, locationLabel(pointOfRow({
       name: place.name, externalRef: place.external_ref, latitude: place.latitude, longitude: place.longitude,
     })));
     return true;
-  }, [openPoint]);
+  }, [openPoint, getExperienceById]);
 
   // A click inside an outline, or on a line, is its pin's click (#2652); a pin
   // drawn over the outline answers for itself.
@@ -357,6 +359,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
       kindId: exp.kind_id,
       treasureCount: exp.treasure_count,
       findsCount: exp.finds_count,
+      castGroup: exp.cast_group,
       imageUrl: exp.image_url,
       imageCredit: exp.image_credit ?? null,
       longitude: marker.longitude,

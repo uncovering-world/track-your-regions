@@ -46,6 +46,7 @@ import type { LocationWithVisitedStatus } from '../../api/visited';
 import { PointArticleLink } from '../shared/PointArticleLink';
 import type { VisitCount } from '../shared/visitWords';
 import { onRevealPlaces } from '../shared/wholeAsk';
+import { CastGroupHint } from '../shared/CastGroupNote';
 
 const LOCATIONS_COLLAPSE_THRESHOLD = 15;
 
@@ -86,8 +87,13 @@ interface LocationsSectionProps {
   objectName: string;
   locations: PanelLocation[];
   totalCount: number;
-  /** The place's count, the one its row shows (`cardVisitCount`): none on an edition or a whole of one place. */
+  /** The place's count, the one its row shows (`cardVisitCount`): none on a work cast more than once or a whole of one place. */
   visitCount: VisitCount | null;
+  /**
+   * A work cast more than once (ADR-0232 decision 4), and whether the traveller has seen it: the list is
+   * where it stands, ticked at the one cast stood under, so it offers no "Mark all" and says what a tick means.
+   */
+  castGroup?: { seen: boolean };
   isAuthenticated: boolean;
   onMarkLocation: (id: number) => void;
   onUnmarkLocation: (id: number) => void;
@@ -112,6 +118,7 @@ export function LocationsSection({
   locations,
   totalCount,
   visitCount,
+  castGroup,
   isAuthenticated,
   onMarkLocation,
   onUnmarkLocation,
@@ -121,6 +128,8 @@ export function LocationsSection({
   onCorrect,
   onOpen,
 }: LocationsSectionProps) {
+  // Every cast is the work: no batch of them to mark.
+  const marksAll = isAuthenticated && !castGroup;
   const shouldCollapse = totalCount > LOCATIONS_COLLAPSE_THRESHOLD;
   const [expanded, setExpanded] = useState(!shouldCollapse);
   const [searchText, setSearchText] = useState('');
@@ -241,7 +250,7 @@ export function LocationsSection({
       >
         <LocationOnIcon fontSize="small" color="action" />
         <Typography variant="subtitle2" sx={{ fontWeight: 600, flex: 1 }}>
-          Locations ({totalCount})
+          {castGroup ? 'Where it stands' : `Locations (${totalCount})`}
         </Typography>
         {isAuthenticated && visitCount && (
           <Typography
@@ -285,7 +294,7 @@ export function LocationsSection({
                 aria-pressed={photoOnly}
               />
             )}
-            {isAuthenticated && (
+            {marksAll && (
               <>
                 <Tooltip title="Mark all visited">
                   <IconButton size="small" onClick={onMarkAll} color="success" disabled={visitWritePending}>
@@ -303,7 +312,7 @@ export function LocationsSection({
         )}
 
         {/* Batch actions for smaller lists */}
-        {isAuthenticated && totalCount <= LOCATIONS_COLLAPSE_THRESHOLD && totalCount > 1 && (
+        {marksAll && totalCount <= LOCATIONS_COLLAPSE_THRESHOLD && totalCount > 1 && (
           <Box sx={{ display: 'flex', gap: 0.5, mb: 1 }}>
             <Button size="small" variant="text" startIcon={<DoneAllIcon />} onClick={onMarkAll} disabled={visitWritePending}>
               Mark all
@@ -370,6 +379,7 @@ export function LocationsSection({
             <EmptyState message="No locations match your filter" padding={2} />
           )}
         </Box>
+        {castGroup && <CastGroupHint seen={castGroup.seen} ticks={isAuthenticated} />}
       </Collapse>
     </Box>
   );

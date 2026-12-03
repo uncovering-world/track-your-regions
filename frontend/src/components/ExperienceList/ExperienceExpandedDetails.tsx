@@ -59,7 +59,8 @@ import { ChunkBoundary } from '../shared/ChunkBoundary';
 import { ArtworksList } from './ArtworksList';
 import { SiteFindsList } from './SiteFindsList';
 import { VisitedStatusButton } from './VisitedStatusButton';
-import { VISIT_BUTTON_LABEL, cardVisitCount, offersWholeTick } from '../shared/visitWords';
+import { VISIT_BUTTON_LABEL, cardVisitCount, offersWholeTick, visitedLabel } from '../shared/visitWords';
+import { CastGroupLine } from '../shared/CastGroupNote';
 import { WholeVisitButton } from '../shared/WholeVisitButton';
 import { LazyTripsSection } from '../shared/lazyVisitTrips';
 import { useVisitedExperiences } from '../../hooks/useVisitedExperiences';
@@ -266,7 +267,7 @@ function ExperienceExpandedDetailsComponent({
   const listsPlaces = isMultiLocation || experience.has_parts;
   // A whole's places in this region, marked or unmarked together; its places
   // elsewhere are left alone (#2120).
-  const inRegionActions = experience.has_parts
+  const inRegionActions = experience.has_parts && !experience.cast_group
     ? {
       onMarkAllInRegion: () => onToggleAllLocations(experience.id, true),
       onUnmarkAllInRegion: () => onToggleAllLocations(experience.id, false),
@@ -357,8 +358,11 @@ function ExperienceExpandedDetailsComponent({
         {/* Only once the batch has settled. `inRegionCount` comes from it while
             `totalLocations` falls back to `experience.location_count`, so before
             it resolves the two disagree by construction and the chip states a
-            zero it has no evidence for. */}
-        {isMultiLocation && locationsResolved && (
+            zero it has no evidence for. Never on a work cast more than once,
+            whose casts are all the work: beside a ticked cast "1/4" reads as
+            one of four seen (ADR-0206 decision 6), and "stands in 4 places"
+            already says where it stands. */}
+        {isMultiLocation && locationsResolved && !experience.cast_group && (
           <Chip
             label={`${inRegionCount}/${totalLocations} in region`}
             size="small"
@@ -374,6 +378,8 @@ function ExperienceExpandedDetailsComponent({
       <DatesLine details={details} />
       {/* Who made it, in what role (#2651). */}
       <MakersList details={details} />
+      {/* A work cast more than once says where it stands, to every reader (ADR-0232 decision 4). */}
+      {experience.cast_group && <CastGroupLine details={details} places={experience.leaf_count} />}
 
       {/* Description: the paragraph; the subtitle is on the row above the card */}
       <DescriptionText text={description} source={experience.description_source} adapted={experience.description_adapted} />
@@ -438,6 +444,7 @@ function ExperienceExpandedDetailsComponent({
           showCheckbox={showCheckbox}
           isAuthenticated={isAuthenticated}
           inRegionVisitedCount={inRegionVisitedCount}
+          castGroup={experience.cast_group ? { seen: visitedStatus === 'visited' } : undefined}
           {...inRegionActions}
           visitWritePending={visitWritePending}
           onLocationHover={onLocationHover}
@@ -489,7 +496,11 @@ function ExperienceExpandedDetailsComponent({
         {/* Only once the batch has settled: a place shown at more than one
             point is counted over them, and a zero read before them is a guess. */}
         {isAuthenticated && showCheckbox && listsPlaces && locationsResolved && (
-          <VisitedStatusButton visitedStatus={visitedStatus} count={visitCount} />
+          <VisitedStatusButton
+            visitedStatus={visitedStatus}
+            count={visitCount}
+            label={visitedLabel(experience, visitedStatus === 'visited')}
+          />
         )}
         {/* A whole ticked without naming a part, on its card and never its row. */}
         {isAuthenticated && showCheckbox && offersWholeTick(

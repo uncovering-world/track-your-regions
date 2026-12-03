@@ -79,12 +79,12 @@ describe('useMarkerInteractions', () => {
   const toggleSelectedExperience = vi.fn();
   beforeEach(() => vi.clearAllMocks());
 
-  function mount(under: () => MapGeoJSONFeature[]) {
+  function mount(under: () => MapGeoJSONFeature[], pins: MarkerData[] = markers) {
     const { map, emit } = fakeMap(under);
     const mapRef = { getMap: () => map } as unknown as MapRef;
     renderHook(() => useMarkerInteractions({
       mapRef,
-      markersRef: { current: markers },
+      markersRef: { current: pins },
       selectedExperienceId: 13926,
       getExperienceById: (id: number) => BY_ID.get(id),
       getLocation: () => undefined,
@@ -132,7 +132,23 @@ describe('useMarkerInteractions', () => {
     }));
   });
 
-  it('does nothing over empty map', () => {
+  it("carries the work's name on a cast's pin, the place it stands under it, and that it is a work cast more than once", () => {
+    // Maman's cast in Bilbao (ADR-0232 decision 4): the pin is the work's, and
+    // the card says "You have seen it" once any cast is ticked.
+    const maman = { ...pillar, id: 1581, name: 'Maman', subtitle: null, cast_group: true } as unknown as Experience;
+    const BILBAO: [number, number] = [-2.932958, 43.269189];
+    const castPin = feature(LAYER_MARKERS, { experienceId: 1581, locationId: 901, experienceName: 'Maman' }, BILBAO);
+    const { emit } = mount(() => [castPin], [{
+      id: '1581:901', experienceId: 1581, experienceIds: [1581], locationId: 901, experience: maman,
+      longitude: BILBAO[0], latitude: BILBAO[1], locationName: 'Bilbao',
+    }]);
+    emit('mousemove', LAYER_MARKERS, event);
+    expect(setHoverPreview).toHaveBeenCalledWith(expect.objectContaining({
+      experienceId: 1581, experienceName: 'Maman', locationName: 'Bilbao', castGroup: true,
+    }));
+  });
+
+    it('does nothing over empty map', () => {
     const { emit } = mount(() => []);
     emit('mousemove', LAYER_MARKERS, event);
     emit('click', undefined, event);

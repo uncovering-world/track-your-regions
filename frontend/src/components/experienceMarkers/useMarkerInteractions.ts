@@ -172,6 +172,7 @@ export function useMarkerInteractions({
           kindId: marker.experience.kind_id,
           treasureCount: marker.experience.treasure_count,
           findsCount: marker.experience.finds_count,
+          castGroup: marker.experience.cast_group,
           ...pointPicture(marker.experience, marker.location),
           longitude: marker.longitude,
           latitude: marker.latitude,
@@ -208,6 +209,7 @@ export function useMarkerInteractions({
         kindId: exp.kind_id,
         treasureCount: exp.treasure_count,
         findsCount: exp.finds_count,
+        castGroup: exp.cast_group,
         // The point as the region's batch holds it, whether or not a
         // pin draws it: the highlight shows the selected object's
         // places, out-of-region ones included.

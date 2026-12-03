@@ -65,7 +65,8 @@ import { ContentsSection } from './ContentsSection';
 import { locationLabel, pointOfRow } from '../../utils/locationLabel';
 import { inDangerLabel } from '../../utils/dangerLabel';
 import { queryKeys } from '../../api/queryKeys';
-import { VISIT_BUTTON_LABEL, cardVisitCount, offersWholeTick } from '../shared/visitWords';
+import { VISIT_BUTTON_LABEL, cardVisitCount, offersWholeTick, visitedLabel } from '../shared/visitWords';
+import { CastGroupLine } from '../shared/CastGroupNote';
 import { WholeVisitButton } from '../shared/WholeVisitButton';
 import { WholeVisitAsk } from '../shared/WholeVisitAsk';
 import { LazyTripsSection } from '../shared/lazyVisitTrips';
@@ -132,7 +133,6 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
     // A part's tick here is dated on the object's row in Discover's list (#2120).
   } = useVisitedLocations(undefined, experience.id);
   const {
-    castPoints,
     totalLocations: visitedTotalLocations,
     visitedLocations: visitedLocationCount,
     locations: locationsWithVisitedStatus,
@@ -292,18 +292,19 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
           )}
         </Box>
 
+        {/* A work cast more than once says where it stands, to every reader (ADR-0232 decision 4). */}
+        {experience.cast_group && <CastGroupLine details={details} places={experience.leaf_count} />}
+
         {/* Visited summary for multi-location */}
         {isAuthenticated && listsPlaces && (
           <Box sx={{ mb: 2 }}>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 0.5 }}>
-              {/* An edition is seen at any one cast (ADR-0145 decision 5): no fraction of casts to reach. */}
+              {/* A work cast more than once is seen at any one cast: no fraction of casts to reach. */}
               <Typography variant="caption" color="text.secondary">
-                {castPoints
-                  ? `${visitedTotalLocations} casts of one work`
-                  : visitCount && `${visitCount.text} visited`}
+                {visitCount && `${visitCount.text} visited`}
               </Typography>
               <Chip
-                label={isVisited ? 'Visited' : 'Not visited'}
+                label={visitedLabel(experience, isVisited)}
                 size="small"
                 color={isVisited ? 'success' : 'default'}
                 sx={{ height: 22, fontSize: '0.65rem' }}
@@ -394,6 +395,7 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
             locations={displayLocations}
             totalCount={totalLocations}
             visitCount={visitCount}
+            castGroup={experience.cast_group ? { seen: isVisited } : undefined}
             isAuthenticated={isAuthenticated}
             onMarkLocation={markLocationVisited}
             onUnmarkLocation={unmarkLocationVisited}

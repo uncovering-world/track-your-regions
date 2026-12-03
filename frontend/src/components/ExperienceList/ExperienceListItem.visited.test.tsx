@@ -1,9 +1,10 @@
 /**
  * A row's visited state is the place's own (#2120), the one read Discover
- * draws from too. A place of no parts is ticked from its row: a visit to
- * *Maman* in Bilbao ticks Maman on Canada's list. A whole is ticked by its
- * parts, so its row shows the state and ticks nothing; its places are marked
- * on its card.
+ * draws from too. A place of no parts is ticked from its row: a visit to the
+ * Cave of Altamira's museum ticks the cave on every list. A whole is ticked by
+ * its parts, so its row shows the state and ticks nothing; its places are
+ * marked on its card. A work cast more than once is such a whole: a visit to
+ * *Maman* in Bilbao reads Maman seen on Canada's list (ADR-0232 decision 4).
  */
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -28,6 +29,8 @@ vi.mock('../../hooks/useVisitedExperiences', () => ({
 
 const BILBAO = 101;
 const OTTAWA = 102;
+const CAVE = 301;
+const NEOCAVE = 302;
 const RUDI = 201;
 const FUGLENES = 202;
 
@@ -35,6 +38,12 @@ const FUGLENES = 202;
 const casts = [
   { id: BILBAO, name: 'Bilbao', in_region: false, latitude: 43.27, longitude: -2.93 },
   { id: OTTAWA, name: 'Ottawa', in_region: true, latitude: 45.43, longitude: -75.7 },
+] as unknown as RegionExperienceLocation[];
+
+/** The Cave of Altamira's two points as Cantabria's list holds them. */
+const altamira = [
+  { id: CAVE, name: 'Cave', in_region: true, latitude: 43.377, longitude: -4.122 },
+  { id: NEOCAVE, name: 'Neocave', in_region: true, latitude: 43.378, longitude: -4.12 },
 ] as unknown as RegionExperienceLocation[];
 
 /** Two of the Struve Arc's points as Moldova's list holds them: Rudi in region, Fuglenes in Norway. */
@@ -49,25 +58,32 @@ interface RowOptions {
   leafCount?: number;
   progress?: WholeProgress;
   signedIn?: boolean;
-  /** A whole whose points are casts of one work. */
-  castPoints?: boolean;
+  /** Maman, a work cast more than once: a whole of its casts in Bilbao and Ottawa. */
+  castGroup?: boolean;
   visited?: number[];
   onTogglePlace?: (id: number, tick: boolean) => void;
   onClick?: () => void;
 }
 
 function renderRow(visitedStatus: VisitedStatus, options: RowOptions = {}) {
-  const { whole = false, leafCount = 34, visited = [BILBAO] } = options;
-  const experience = (whole
-    ? { id: 1093, name: 'Struve Geodetic Arc', kind_id: 1, type: 'cultural', location_count: 2, kinds: [], cast_points: options.castPoints ?? false, has_parts: true, leaf_count: leafCount }
-    : { id: 1581, name: 'Maman', kind_id: 3, type: 'sculpture', location_count: 2, kinds: [], cast_points: true, has_parts: false, leaf_count: null }
-  ) as unknown as Experience;
+  const { whole = false, castGroup = false, leafCount = 34, visited = [CAVE] } = options;
+  const row = { location_count: 2, kinds: [] };
+  let experience = { ...row, id: 1490, name: 'Cave of Altamira', kind_id: 5, type: 'cave', cast_group: false, has_parts: false, leaf_count: null } as unknown as Experience;
+  let locations = altamira;
+  if (whole) {
+    experience = { ...row, id: 1093, name: 'Struve Geodetic Arc', kind_id: 1, type: 'cultural', cast_group: false, has_parts: true, leaf_count: leafCount } as unknown as Experience;
+    locations = arc;
+  }
+  if (castGroup) {
+    experience = { ...row, id: 1581, name: 'Maman', kind_id: 3, type: 'sculpture', cast_group: true, has_parts: true, leaf_count: 2 } as unknown as Experience;
+    locations = casts;
+  }
   render(
     <QueryClientProvider client={new QueryClient()}>
       <HoverProvider>
         <ExperienceListItem
           experience={experience}
-          locations={whole ? arc : casts}
+          locations={locations}
           locationsResolved
           isLocationVisited={(id) => visited.includes(id)}
           visitedStatus={visitedStatus}
@@ -100,14 +116,14 @@ describe("the row of a place of no parts", () => {
     const toggle = vi.fn();
     renderRow('not_visited', { visited: [], onTogglePlace: toggle });
     fireEvent.click(screen.getByRole('checkbox'));
-    expect(toggle).toHaveBeenCalledWith(1581, true);
+    expect(toggle).toHaveBeenCalledWith(1490, true);
   });
 
   it('takes its own tick back', () => {
     const toggle = vi.fn();
     renderRow('visited', { onTogglePlace: toggle });
     fireEvent.click(screen.getByRole('checkbox'));
-    expect(toggle).toHaveBeenCalledWith(1581, false);
+    expect(toggle).toHaveBeenCalledWith(1490, false);
   });
 });
 
@@ -166,13 +182,15 @@ describe("the count on a row (ADR-0206)", () => {
     expect(screen.queryByText(/ of |places/)).toBeNull();
   });
 
-  it('counts no visit on an edition a curator has given parts: every cast is the work', () => {
-    renderRow('visited', { whole: true, castPoints: true, progress: { visited: 1, total: 34 } });
-    expect(screen.queryByText('1 of 34')).toBeNull();
+  it('counts no visit on a work cast more than once: every cast is the work (ADR-0232 decision 4)', () => {
+    renderRow('visited', { castGroup: true, visited: [BILBAO], progress: { visited: 1, total: 2 } });
+    expect(screen.queryByText('1 of 2')).toBeNull();
     expect(screen.getByText('2 places')).toBeTruthy();
+    expect(screen.queryByRole('checkbox')).toBeNull();
+    expect(screen.getByRole('img', { name: 'Visited' })).toBeTruthy();
   });
 
-  it('says how many places an edition stands at, never how many are in the region', () => {
+  it('says how many places any other place stands at, never how many are in the region', () => {
     renderRow('visited');
     expect(screen.getByText('2 places')).toBeTruthy();
     expect(screen.queryByText('1/2')).toBeNull();

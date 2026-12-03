@@ -84,6 +84,20 @@ describe('PlaceShapeField', () => {
     expect(screen.getByText('A World Heritage site with components is always shown by its parts.')).toBeInTheDocument();
   });
 
+  it('is fixed, with its own reason, for a work cast more than once: Maman (ADR-0232 decision 4)', () => {
+    render(
+      <PlaceShapeField
+        value="none"
+        onChange={vi.fn()}
+        detail={{ ...square, shape: 'none', shape_by: 'casts' }}
+        kinds={[{ kind_id: 3, type: 'sculpture' }]}
+      />,
+    );
+    expect(screen.getByRole('combobox', { name: 'On the map' })).toHaveAttribute('aria-disabled', 'true');
+    expect(screen.getByText('A work cast more than once is always shown by its casts.')).toBeInTheDocument();
+    expect(screen.queryByText(/World Heritage/)).toBeNull();
+  });
+
   it('waits for the place\'s own read', () => {
     render(<PlaceShapeField value="point" onChange={vi.fn()} detail={undefined} kinds={[{ kind_id: SQUARES, type: 'square' }]} />);
     expect(screen.getByRole('combobox', { name: 'On the map' })).toHaveAttribute('aria-disabled', 'true');
