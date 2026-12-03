@@ -174,6 +174,21 @@ export interface ProcessItemResult {
    * apply, the other that it was asked and the answer was nothing.
    */
   contents?: ContentsByKind;
+  /**
+   * The places the item's write created beside its own: the casts of a work
+   * cast more than once given a place of their own (ADR-0232 decision 4).
+   * Each is counted as created and listed in the changeset as an arrival, and
+   * the run's line says they are casts (#2790).
+   */
+  castsCreated?: CreatedCast[];
+}
+
+/** A cast's place a run created: its place, its key in the work, and the name of where it stands. */
+export interface CreatedCast {
+  experienceId: number;
+  externalId: string;
+  /** Null where the source names nothing it stands at: the place is called by its work. */
+  name: string | null;
 }
 
 export interface SyncServiceConfig<T> {

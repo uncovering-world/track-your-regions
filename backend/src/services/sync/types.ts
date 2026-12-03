@@ -32,6 +32,11 @@ export interface SyncProgress {
   progress: number;
   total: number;
   created: number;
+  /**
+   * How many of `created` are casts given a place of their own, and of how
+   * many works (#2790): what the run's line says beside the count.
+   */
+  castsCreated?: { places: number; works: number };
   updated: number;
   /** Rows the run touched that turned out identical — counted, never stored. */
   unchanged: number;

@@ -37,8 +37,11 @@ export interface CastWrite {
 
 /** What the write left: the place of every cast read, and the places of the casts no longer read. */
 export interface CastsWritten {
-  /** The place of each cast the run read, with what it read of it. */
-  standing: (CastWrite & { placeId: number })[];
+  /**
+   * The place of each cast the run read, with what it read of it, and whether
+   * this write created that place: the count the run's line reports (#2790).
+   */
+  standing: (CastWrite & { placeId: number; created: boolean })[];
   /** The places of the casts the source no longer reads, on this write or before, that no other work holds. */
   left: number[];
 }
@@ -96,8 +99,10 @@ export async function writeCasts(
     const standing: CastsWritten['standing'] = [];
     for (const cast of casts) {
       const held = byKey.get(cast.key);
-      const placeId = held ? await rewriteCast(client, held, cast, run) : await insertCast(client, workId, cast, run);
-      standing.push({ ...cast, placeId });
+      const placed = held
+        ? { placeId: await rewriteCast(client, held, cast, run), created: false }
+        : await insertCast(client, workId, cast, run);
+      standing.push({ ...cast, ...placed });
     }
     const standingKeys = new Set(casts.map(cast => cast.key));
     const relisted = stored.rows.filter(row => standingKeys.has(row.key) && row.missing).map(row => row.record_id);
@@ -151,15 +156,16 @@ async function endListings(client: PoolClient, leaving: readonly StoredCast[]): 
  * a new place, named for where it stands and standing at its coordinate,
  * whose own source and id are the record's, as every place names the source
  * that first brought it; a cast whose place the source names nothing is
- * called by its work.
+ * called by its work. `created` says which of the two it was.
  */
 async function insertCast(
   client: PoolClient, workId: number, cast: CastWrite, run: { sourceId: number; syncLogId: number | null },
-): Promise<number> {
+): Promise<{ placeId: number; created: boolean }> {
   const known = await client.query<{ id: number }>(
     'SELECT id FROM experiences WHERE source_id = $1 AND external_id = $2',
     [run.sourceId, cast.key],
   );
+  const created = known.rows.length === 0;
   const placeId = known.rows[0]?.id ?? (await client.query<{ id: number }>(
     `INSERT INTO experiences (source_id, external_id, name, location, created_at, updated_at)
      SELECT $1, $2, COALESCE($3::text, work.name), ST_SetSRID(ST_MakePoint($4::float8, $5::float8), 4326), NOW(), NOW()
@@ -174,7 +180,7 @@ async function insertCast(
      VALUES ($1, $2, $3, $4, 'copy', $5, ST_SetSRID(ST_MakePoint($6::float8, $7::float8), 4326), $8, $8, NOW())`,
     [placeId, run.sourceId, workId, cast.key, cast.name, cast.lon, cast.lat, run.syncLogId],
   );
-  return placeId;
+  return { placeId, created };
 }
 
 /**

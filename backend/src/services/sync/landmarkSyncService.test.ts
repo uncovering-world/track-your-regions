@@ -545,7 +545,8 @@ describe('public art in the place pass', () => {
       { key: 'Q180887$minato', name: 'Minato', lat: 35.6610104, lon: 139.7296602, countryLabel: 'Japan' },
     ];
     vi.mocked(writeCasts).mockResolvedValue({
-      standing: casts.map((cast, i) => ({ key: cast.key, name: cast.name, lat: cast.lat, lon: cast.lon, placeId: 70 + i })),
+      // Ottawa's cast held a place already; Bilbao's and Minato's are new.
+      standing: casts.map((cast, i) => ({ key: cast.key, name: cast.name, lat: cast.lat, lon: cast.lon, placeId: 70 + i, created: i > 0 })),
       left: [73],
     });
     const config = await configOf();
@@ -580,6 +581,11 @@ describe('public art in the place pass', () => {
     // A cast placed anew places the work again, which shows its points.
     expect(vi.mocked(context.onLocationsChanged).mock.calls.flat()).toEqual(expect.arrayContaining([70, 71, 72, 73, 7]));
     expect(outcome.contents?.locations?.added).toEqual(['cast 70', 'cast 71', 'cast 72', 'cast 73']);
+    // The casts given a place this run, which the run counts as created (#2790).
+    expect(outcome.castsCreated).toEqual([
+      { experienceId: 71, externalId: 'Q180887$bilbao', name: 'Bilbao' },
+      { experienceId: 72, externalId: 'Q180887$minato', name: 'Minato' },
+    ]);
   });
 
   it('writes the one cast left as a place of its own too: a work cast more than once, however few the catalogue holds', async () => {
@@ -587,19 +593,21 @@ describe('public art in the place pass', () => {
     const mockedWrite = writeExperienceLocations as unknown as ReturnType<typeof vi.fn>;
     mockedWrite.mockResolvedValue({ unchanged: 0, needsAssignment: [], unoffered: 0, delta: NO_DELTA });
     const cast = { key: 'Q1130434$zurich', name: 'Heimplatz', lat: 47.3700, lon: 8.5480, countryLabel: 'Switzerland' };
-    vi.mocked(writeCasts).mockResolvedValue({ standing: [{ ...cast, placeId: 80 }], left: [] });
+    vi.mocked(writeCasts).mockResolvedValue({ standing: [{ ...cast, placeId: 80, created: false }], left: [] });
     const config = await configOf();
     await config.fetchItems(progress(), []);
     const context: SyncRunContext = {
       dryRun: false, syncLogId: 9, onLocationsChanged: vi.fn(), withdrawalSkippedReason: null,
     };
-    await config.processItem(landmark({
+    const outcome = await config.processItem(landmark({
       qid: 'Q1130434', label: 'The Gates of Hell', lat: 48.855, lon: 2.316, countryLabel: 'France', casts: [cast],
     }), progress(), context);
 
     expect(mockedUpsert.mock.calls.at(-1)![0]).toMatchObject({ countryNames: ['Switzerland'] });
     expect(mockedWrite.mock.calls.map(call => call[0])).toEqual([80, 7]);
     expect(upsertSingleLocation).not.toHaveBeenCalled();
+    // Its place stood before this run: nothing created.
+    expect(outcome.castsCreated).toBeUndefined();
   });
 });
 
