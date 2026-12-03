@@ -25,7 +25,7 @@ const ITEMS_OF_SEVERAL_POINTS_SQL = `
   SELECT DISTINCT e.id, e.name, rec.external_id AS item
     FROM experiences e
     JOIN ${MEMBERSHIPS} rec ON rec.experience_id = e.id AND rec.kind_id IS NOT NULL AND rec.external_id ~ '^Q[0-9]+$'
-   WHERE e.merged_into_id IS NULL AND NOT e.cast_points
+   WHERE e.merged_into_id IS NULL
      AND NOT (${claimedSql('e', 'location')})
      AND NOT EXISTS (SELECT 1 FROM experience_parts made_of WHERE made_of.whole_id = e.id)
      -- A move the run proposed is already a question on the review page.
@@ -103,7 +103,7 @@ const pinAwayFromItsPlace: CatalogueAssertion = {
           FROM experiences e
           JOIN experience_locations el ON el.experience_id = e.id
            AND ${offeredLocationSql('el')} AND ${publishedContentSql('el')}
-         WHERE e.merged_into_id IS NULL AND NOT e.cast_points
+         WHERE e.merged_into_id IS NULL
            AND NOT EXISTS (SELECT 1 FROM experience_parts made_of WHERE made_of.whole_id = e.id)
            AND ${shownPlaceSql('e')}
          GROUP BY e.id, e.name

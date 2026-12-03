@@ -199,7 +199,7 @@ export async function itemPointsOf(query: Pick<PoolClient, 'query'>, qid: string
  * it writes (`chooseItemCoordinate`): the item's coordinates as the subset
  * holds them, and the one the run sends, which a live read may know and the
  * subset not yet. A record the run knows by another id than an item, or whose
- * coordinate is an anchor or an edition's (`chooses` false), is as sent.
+ * coordinate is an anchor (`chooses` false), is as sent.
  * Answers the choice too: which basis decided it, and whether anything did.
  */
 export async function withChosenCoordinate<T extends { lon: number; lat: number; externalId: string }>(

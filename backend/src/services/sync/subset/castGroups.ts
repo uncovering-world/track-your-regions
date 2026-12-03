@@ -7,7 +7,7 @@
  */
 
 import { pool } from '../../../db/index.js';
-import { namingPart } from '../publicArt/castNaming.js';
+import { castKey, namingPart } from '../publicArt/castNaming.js';
 import { preferredCoordinate } from '../wikidataUtils.js';
 import { BEST, entitiesOf, termsOf, type Kept, type Terms } from './entities.js';
 import type { CompactEntity } from '../../dumps/wikidata/compactEntity.js';
@@ -16,6 +16,8 @@ import { bestStatements, hasEnded, itemOf, itemsOf, wktOf } from './values.js';
 /** One cast as the subset reads it, its point still as WKT. */
 export interface CastItemReading {
   qid: string;
+  /** The id of the kept coordinate's statement, the cast's key in its work (`castKey`). */
+  key: string;
   wkt: string;
   /** Where it stands, as the placement that holds is called — else the cast's own label. */
   name: string | null;
@@ -64,8 +66,10 @@ function termIdsOf(casts: Map<string, Kept>): string[] {
  * has ended. A cast placed nowhere stands where its point is.
  */
 function readingOf(id: string, claims: CompactEntity['claims'], terms: Map<string, Terms>): CastItemReading | null {
-  const wkt = preferredCoordinate(bestStatements(claims.P625).map(s => wktOf(s.value)));
-  if (!wkt) return null;
+  const coordinates = bestStatements(claims.P625);
+  const wkt = preferredCoordinate(coordinates.map(s => wktOf(s.value)));
+  const key = castKey(coordinates.filter(s => wktOf(s.value) === wkt).map(s => s.id));
+  if (!wkt || !key) return null;
   const placed = bestStatements(claims.P276).filter(s => itemOf(s.value) !== null);
   const standing = itemsOf(placed.filter(s => !hasEnded(s)));
   if (placed.length && !standing.length) return null;
@@ -75,6 +79,7 @@ function readingOf(id: string, claims: CompactEntity['claims'], terms: Map<strin
     .sort((a, b) => a.localeCompare(b))[0] ?? null;
   return {
     qid: id,
+    key,
     wkt,
     name: (at ? terms.get(at)?.label : undefined) ?? terms.get(id)?.label ?? null,
     countryLabel: country,

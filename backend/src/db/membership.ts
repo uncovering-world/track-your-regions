@@ -383,7 +383,10 @@ export function placeListedTodaySql(alias = 'e'): string {
 
 /**
  * A source's own places: each of its memberships joined to the place it hangs
- * on, for `FROM` (ADR-0084 decision 2).
+ * on, for `FROM` (ADR-0084 decision 2). A membership is a record in a kind
+ * (`kindRecordSql`): a source's record of a part in its whole, as Public art's
+ * of *Maman*'s cast in Bilbao (ADR-0232 decision 4), is no place of its list,
+ * so no sweep of the list admits, refuses or misses it.
  *
  * A run reaches its places only through this — `WHERE sm.source_id = $1`,
  * matched by `sm.external_id`, the id the source knows the place by — and
@@ -395,7 +398,8 @@ export function placeListedTodaySql(alias = 'e'): string {
  * `experience` and `membership` are the aliases the two tables take.
  */
 export function sourcePlacesSql(experience = 'e', membership = 'sm'): string {
-  return `${MEMBERSHIPS} ${membership} JOIN experiences ${experience} ON ${experience}.id = ${membership}.experience_id`;
+  return `${MEMBERSHIPS} ${membership} JOIN experiences ${experience}
+    ON ${experience}.id = ${membership}.experience_id AND ${kindRecordSql(membership)}`;
 }
 
 /**

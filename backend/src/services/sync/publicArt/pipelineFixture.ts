@@ -95,12 +95,17 @@ const containersOf = (world: World, query: string): SparqlBinding[] =>
     ];
   });
 
+/** The key a fixture cast is written under: the id of its one coordinate statement. */
+export const castKeyOf = (qid: string): string => `${qid}$c0ffee`;
+
 /** The casts question: every cast of each group asked about, one row per class (#880). */
 function castsOf(world: World, query: string): SparqlBinding[] {
   const asks = new Set(named(query));
   return Object.entries(world.casts ?? {}).filter(([group]) => asks.has(group)).flatMap(([group, casts]) =>
     casts.flatMap((cast) => cast.classes.map((cls) => ({
-      g: ref(group), cast: ref(cast.qid), castLabel: { value: cast.label }, coord: { value: cast.coord }, cls: ref(cls),
+      g: ref(group), cast: ref(cast.qid), castLabel: { value: cast.label }, coord: { value: cast.coord },
+      // The cast's coordinate statement, its key in the work (ADR-0232 decision 4): `castKeyOf`.
+      coordStatement: { value: `http://www.wikidata.org/entity/statement/${cast.qid}-c0ffee` }, cls: ref(cls),
       ...(cast.at ? { at: ref(cast.at.qid), atLabel: { value: cast.at.label } } : {}),
       ...(cast.at?.ended ? { ended: { value: '2001-01-01T00:00:00Z' } } : {}),
       ...(cast.country ? { countryLabel: { value: cast.country } } : {}),

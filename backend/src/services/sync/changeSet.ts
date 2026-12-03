@@ -41,8 +41,7 @@ export interface ExperienceSnapshot {
   lat: number;
   /**
    * On an incoming record: `lon`/`lat` is derived from the place's points, a
-   * serial site's components or an edition's casts, not a coordinate of its
-   * own (ADR-0095), so a move is written past the gate. A dispersed whole
+   * serial site's components, not a coordinate of its own (ADR-0095), so a move is written past the gate. A dispersed whole
    * holds none to move (`noCoordinate`). Absent on a stored row.
    */
   locationIsAnchor?: boolean;
@@ -573,7 +572,7 @@ export function passingMetadataKeys(
 /**
  * The place's coordinate as a diff, or none within `LOCATION_UNCHANGED_METERS`,
  * and none for a dispersed whole, which holds no coordinate (ADR-0210). A
- * coordinate derived from a place's points (an edition's casts, ADR-0145)
+ * coordinate derived from a place's points (a serial site's anchor, ADR-0095)
  * moving says nothing a reader sees, so it is minor and written past the
  * gate, recorded rather than asked. A short move (`shortMovePasses`,
  * ADR-0140) passes the gate as `short-move`; the distance is checked here too,

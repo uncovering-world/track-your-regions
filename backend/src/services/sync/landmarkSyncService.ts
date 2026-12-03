@@ -18,9 +18,10 @@
 import { readsSubset } from './subset/reader.js';
 import { unreadOnSubset } from './subset/runDoor.js';
 import { upsertExperienceRecord, upsertSingleLocation } from './syncUtils.js';
-import { writeExperienceLocations } from './locationWriter.js';
-import { medoidOf } from './anchorPoint.js';
-import type { SyncProgress, WikidataLandmark, LandmarkCast, ContentsByKind } from './types.js';
+import { writeExperienceLocations, type LocationWriteResult, type LocationWriteRun } from './locationWriter.js';
+import { writeCasts } from '../../db/castWriter.js';
+import { NO_CHANGE } from './locationPairing.js';
+import type { SyncProgress, WikidataLandmark, LandmarkCast, ContentsByKind, ContentsDelta } from './types.js';
 import { getSyncStatus, cancelSync } from './syncOrchestrator.js';
 import type { FetchResult, FilteredEntity, ProcessItemResult, SyncRunContext, SyncServiceConfig } from './syncContract.js';
 import { admittedExternalIds } from './admission.js';
@@ -275,14 +276,12 @@ export function collectingSparql(
 }
 
 /**
- * The countries a landmark is in: for an edition every cast's, the anchor's
- * first — a reader that shows one country shows the first (ADR-0145) — else
- * the one the kept point is in.
+ * The countries a landmark is in: for a work cast more than once every cast's,
+ * in the casts' order, else the one the kept point is in.
  */
-function countriesOf(landmark: WikidataLandmark, casts: readonly LandmarkCast[] | null, anchor: LandmarkCast | WikidataLandmark): string[] {
+function countriesOf(landmark: WikidataLandmark, casts: readonly LandmarkCast[] | null): string[] {
   if (!casts) return landmark.countryLabel ? [landmark.countryLabel] : [];
-  const named = [anchor, ...casts].map(cast => cast.countryLabel).filter((c): c is string => c !== null);
-  return [...new Set(named)];
+  return [...new Set(casts.map(cast => cast.countryLabel).filter((c): c is string => c !== null))];
 }
 
 /**
@@ -334,16 +333,13 @@ async function upsertLandmarkExperience(
     ...creditPatch(credits, landmark.qid, imageUrl),
   };
 
-  // An edition is one place with a point at every cast (#880, ADR-0145): the
-  // place is told to be at the cast nearest the casts' centroid, the way a
-  // serial site is at its most central component (ADR-0095), and that anchor
-  // is written past the gate — it is derived from the points, not a move of
-  // the work. Its countries are every cast's, the anchor's first. A work
-  // standing in one place keeps its one point unless the source explicitly
-  // names that point as a cast; one remaining cast still carries its own name.
+  // A work cast more than once is a whole of its casts (ADR-0232 decision 4):
+  // each cast a place of its own (`writeCasts` below), and the work none, with
+  // no coordinate of its own. The item's kept point is the work's record's view
+  // only. Its countries are every cast's. A work standing in one place keeps its
+  // one point unless the source explicitly names that point as a cast.
   const casts = landmark.casts && landmark.casts.length > 0 ? landmark.casts : null;
-  const anchor = casts ? medoidOf(casts) : landmark;
-  const countryNames = countriesOf(landmark, casts, anchor);
+  const countryNames = countriesOf(landmark, casts);
 
   const { experienceId, changeSet, nameSnapshot, returnedFromMissing, location } = await upsertExperienceRecord({
     sourceId,
@@ -357,12 +353,8 @@ async function upsertLandmarkExperience(
     // past the gate rather than asked about (#1807).
     typeVocabulary: classifier.types,
     tags: [classifier.tag, landmark.type],
-    lon: anchor.lon,
-    lat: anchor.lat,
-    ...(casts ? { locationIsAnchor: true } : {}),
-    // A visit to any cast marks the work seen (ADR-0145 decision 5); a work in
-    // one place says it is not an edition, so a former one is set back.
-    castPoints: casts !== null,
+    lon: landmark.lon,
+    lat: landmark.lat,
     countryCodes: [],
     countryNames,
     // Every class the rule read, and whether an artwork class answered it, for
@@ -390,19 +382,11 @@ async function upsertLandmarkExperience(
   let contents: ContentsByKind | undefined;
   if (!context.dryRun) {
     const run = { syncLogId: context.syncLogId, sourceId };
-    // Every cast carries the work's own reference, as the one point did: identity
-    // is the reference together with the point (ADR-0022, ADR-0027), so the casts
-    // are told apart by where they stand, and a cast already written as the work's
-    // one point is the same row with a name now.
     const written = casts
-      ? await writeExperienceLocations(
-        experienceId, casts.map(cast => ({ name: cast.name, externalRef: landmark.qid, lon: cast.lon, lat: cast.lat })), run,
-      )
+      ? await writeWorkOfCasts(experienceId, casts, run, context.onLocationsChanged)
       // At the coordinate the record reports, chosen among the item's for this place (ADR-0204).
-      : await upsertSingleLocation(experienceId, landmark.qid, location?.lon ?? landmark.lon, location?.lat ?? landmark.lat, run);
-    if (written.needsAssignment.length > 0 || written.unoffered > 0) {
-      context.onLocationsChanged(experienceId);
-    }
+      : await writeWorkInOnePlace(experienceId, landmark.qid, location?.lon ?? landmark.lon, location?.lat ?? landmark.lat, run,
+        context.onLocationsChanged);
     // What a street-art place holds, after its point (#2055); the floor's
     // verdict goes with the run's id, as a museum's does.
     const treasures = await classifier.contents?.write(experienceId, landmark.qid, context, credits.fetched);
@@ -410,10 +394,11 @@ async function upsertLandmarkExperience(
     // and an arrival, since identity is the point together with the source's reference
     // (ADR-0022), and a coordinate rewritten more than ten metres away is a different
     // point (ADR-0027). Inside that the writer reads it as the same place and nothing
-    // is reported at all. For an edition it reports a cast that arrived or left.
-    // Worth recording even where the object's own `lon`/`lat` diff says the same:
-    // the row was replaced, and a reader's tick did not follow it.
-    contents = { locations: written.delta, ...(treasures ? { treasures } : {}) };
+    // is reported at all. For a work cast more than once it reports a cast's point
+    // that arrived, moved or left. Worth recording even where the object's own
+    // `lon`/`lat` diff says the same: the row was replaced, and a reader's tick did
+    // not follow it.
+    contents = { locations: written, ...(treasures ? { treasures } : {}) };
   }
 
   return {
@@ -426,6 +411,74 @@ async function upsertLandmarkExperience(
     returnedFromMissing,
     contents,
   };
+}
+
+/** The changes of several points' writes, as one report of the place's contents. */
+function joinedDeltas(deltas: readonly ContentsDelta[]): ContentsDelta {
+  if (deltas.length === 1) return deltas[0];
+  return {
+    added: deltas.flatMap(delta => delta.added),
+    withdrawn: deltas.flatMap(delta => delta.withdrawn),
+    returned: deltas.flatMap(delta => delta.returned),
+    changed: deltas.flatMap(delta => delta.changed),
+  };
+}
+
+/**
+ * One place's points written (`write`), and the place placed again where they
+ * changed: `onLocationsChanged` names it, and the work `whole` above a cast
+ * with it, since the work shows its casts' points.
+ */
+async function placedWrite(
+  placeId: number, write: Promise<LocationWriteResult>, onLocationsChanged: (placeId: number) => void, whole?: number,
+): Promise<ContentsDelta> {
+  const written = await write;
+  if (written.needsAssignment.length > 0 || written.unoffered > 0) {
+    onLocationsChanged(placeId);
+    if (whole !== undefined) onLocationsChanged(whole);
+  }
+  return written.delta;
+}
+
+/**
+ * A work cast more than once (ADR-0232 decision 4): its casts' places and
+ * records (`writeCasts`), each cast's one point under its key, a cast no
+ * longer read withdrawn, and no point of the work's own, which a work that
+ * stood in one place before Wikidata named its casts gives up. The work is
+ * placed again with a cast whose point changed, since it shows their points.
+ */
+async function writeWorkOfCasts(
+  workId: number, casts: readonly LandmarkCast[], run: LocationWriteRun, onLocationsChanged: (placeId: number) => void,
+): Promise<ContentsDelta> {
+  const written = await writeCasts(workId, casts, run);
+  if (!written) return NO_CHANGE;
+  const deltas: ContentsDelta[] = [];
+  for (const cast of written.standing) {
+    const point = { name: cast.name, externalRef: cast.key, lon: cast.lon, lat: cast.lat };
+    deltas.push(await placedWrite(cast.placeId, writeExperienceLocations(cast.placeId, [point], run), onLocationsChanged, workId));
+  }
+  for (const placeId of written.left) {
+    deltas.push(await placedWrite(placeId, writeExperienceLocations(placeId, [], run), onLocationsChanged, workId));
+  }
+  deltas.push(await placedWrite(workId, writeExperienceLocations(workId, [], run), onLocationsChanged));
+  return joinedDeltas(deltas);
+}
+
+/**
+ * A work standing in one place: its one point, and the casts of a work it no
+ * longer reads as cast more than once withdrawn (`writeCasts` with none).
+ */
+async function writeWorkInOnePlace(
+  workId: number, ref: string, lon: number, lat: number, run: LocationWriteRun,
+  onLocationsChanged: (placeId: number) => void,
+): Promise<ContentsDelta> {
+  const ended = await writeCasts(workId, [], run);
+  const deltas: ContentsDelta[] = [];
+  for (const placeId of ended?.left ?? []) {
+    deltas.push(await placedWrite(placeId, writeExperienceLocations(placeId, [], run), onLocationsChanged, workId));
+  }
+  deltas.push(await placedWrite(workId, upsertSingleLocation(workId, ref, lon, lat, run), onLocationsChanged));
+  return joinedDeltas(deltas);
 }
 
 /**

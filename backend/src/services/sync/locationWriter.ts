@@ -290,10 +290,11 @@ export async function writeExperienceLocations(
   // The run's source, bound after the incoming list by the statements that name
   // it (`withSource`) — a statement binding a parameter it never names is refused
   // by Postgres — and its membership of this place is the one whose placements
-  // this run reads and writes (ADR-0084).
+  // this run reads and writes (ADR-0084): its record in a kind, else its first in
+  // a whole, as a cast two works state is one place with a record in each.
   const sourceParam = `$${params.length + 1}`;
   const withSource = [...params, run.sourceId];
-  const runMembership = `(SELECT id FROM ${MEMBERSHIPS} WHERE experience_id = $1 AND source_id = ${sourceParam})`;
+  const runMembership = `(SELECT id FROM ${MEMBERSHIPS} WHERE experience_id = $1 AND source_id = ${sourceParam} ORDER BY whole_id IS NOT NULL, id LIMIT 1)`;
   /**
    * A stored point this run answers for: one its membership places, or one no
    * membership places at all, as every point was before the placements. A point

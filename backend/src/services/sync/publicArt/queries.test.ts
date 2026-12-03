@@ -26,6 +26,13 @@ const ref = (qid: string) => ({ value: `${ENTITY}${qid}` });
 
 /** One canned answer, and the recount every fetcher now asks answered from its own counts. */
 const answer = (rows: SparqlBinding[]): SparqlFn => answeringWith(rows);
+/**
+ * Maman's coordinate statement for the point `coord`: the node the service names it by, and its id,
+ * the cast's key in the work (ADR-0232 decision 4). One per point, as Wikidata states each once.
+ */
+const digitsOf = (coord: string) => coord.split('').filter(c => c >= '0' && c <= '9').join('').slice(0, 12);
+const statementAt = (coord: string) => ({ value: `${ENTITY}statement/Q180887-${digitsOf(coord)}` });
+const keyAt = (coord: string) => `Q180887$${digitsOf(coord)}`;
 
 describe('fetchClassPool', () => {
   it('makes one entity of the rows an answer repeats', async () => {
@@ -81,15 +88,15 @@ describe('fetchClassPool', () => {
       ['Point(-0.099333 51.507694)', 'Q84', 'London', 'United Kingdom'], ['Point(139.7296602 35.6610104)', 'Q190088', 'Minato', 'Japan'],
     ];
     const rows: SparqlBinding[] = casts.flatMap(([coord, host, hostLabel, hostCountry]) => casts.map(([, , , country]) => ({
-      e: ref('Q180887'), eLabel: { value: 'Maman' }, coord: { value: coord }, sl: { value: '30' },
+      e: ref('Q180887'), eLabel: { value: 'Maman' }, coord: { value: coord }, coordStatement: statementAt(coord), sl: { value: '30' },
       countryLabel: { value: country }, part: ref(host), partLabel: { value: hostLabel }, partCountryLabel: { value: hostCountry },
     })));
     const [maman] = await fetchClassPool(answer(rows), ['Q860861']);
     expect(maman.casts).toEqual([
-      { lat: 43.269189, lon: -2.932958, placeQid: 'Q8692', placeLabel: 'Bilbao', countryLabel: 'Spain' },
-      { lat: 45.429333, lon: -75.697277, placeQid: 'Q1930', placeLabel: 'Ottawa', countryLabel: 'Canada' },
-      { lat: 51.507694, lon: -0.099333, placeQid: 'Q84', placeLabel: 'London', countryLabel: 'United Kingdom' },
-      { lat: 35.6610104, lon: 139.7296602, placeQid: 'Q190088', placeLabel: 'Minato', countryLabel: 'Japan' },
+      { key: keyAt('Point(-2.932958 43.269189)'), lat: 43.269189, lon: -2.932958, placeQid: 'Q8692', placeLabel: 'Bilbao', countryLabel: 'Spain' },
+      { key: keyAt('Point(-75.697277 45.429333)'), lat: 45.429333, lon: -75.697277, placeQid: 'Q1930', placeLabel: 'Ottawa', countryLabel: 'Canada' },
+      { key: keyAt('Point(-0.099333 51.507694)'), lat: 51.507694, lon: -0.099333, placeQid: 'Q84', placeLabel: 'London', countryLabel: 'United Kingdom' },
+      { key: keyAt('Point(139.7296602 35.6610104)'), lat: 35.6610104, lon: 139.7296602, placeQid: 'Q190088', placeLabel: 'Minato', countryLabel: 'Japan' },
     ]);
 
     // One qualified point is a place given precisely, not an edition.
@@ -98,23 +105,23 @@ describe('fetchClassPool', () => {
     // Minato's point written twice, once rounded, is one cast at the precise
     // point (the fold of ADR-0085); a cast whose place names no country is in none.
     const again: SparqlBinding[] = [...rows, {
-      e: ref('Q180887'), eLabel: { value: 'Maman' }, coord: { value: 'Point(139.73 35.66)' }, sl: { value: '30' },
+      e: ref('Q180887'), eLabel: { value: 'Maman' }, coord: { value: 'Point(139.73 35.66)' }, coordStatement: statementAt('Point(139.73 35.66)'), sl: { value: '30' },
       countryLabel: { value: 'Spain' }, part: ref('Q190088'), partLabel: { value: 'Minato' }, partCountryLabel: { value: 'Japan' },
     }, {
-      e: ref('Q180887'), eLabel: { value: 'Maman' }, coord: { value: 'Point(126.9780 37.5665)' }, sl: { value: '30' },
+      e: ref('Q180887'), eLabel: { value: 'Maman' }, coord: { value: 'Point(126.9780 37.5665)' }, coordStatement: statementAt('Point(126.9780 37.5665)'), sl: { value: '30' },
       countryLabel: { value: 'Spain' }, part: ref('Q8684'), partLabel: { value: 'Seoul' },
     }];
     const [folded] = await fetchClassPool(answer(again), ['Q860861']);
     expect(folded.casts).toHaveLength(5);
     expect(folded.casts!.filter(cast => cast.placeQid === 'Q190088')).toEqual([
-      { lat: 35.6610104, lon: 139.7296602, placeQid: 'Q190088', placeLabel: 'Minato', countryLabel: 'Japan' },
+      { key: keyAt('Point(139.7296602 35.6610104)'), lat: 35.6610104, lon: 139.7296602, placeQid: 'Q190088', placeLabel: 'Minato', countryLabel: 'Japan' },
     ]);
     expect(folded.casts!.find(cast => cast.placeQid === 'Q8684')).toMatchObject({ placeLabel: 'Seoul', countryLabel: null });
     // Two parts named on one point — Minato and Roppongi Hills in it — are one cast, and
     // one point under two names is no edition.
     // The park's row arrives first: the name is the lowest-numbered part's, not the first row's.
     const twoNames: SparqlBinding[] = [['Q1071084', 'Roppongi Hills'], ['Q190088', 'Minato']].map(([host, label]) => ({
-      e: ref('Q180887'), eLabel: { value: 'Maman' }, coord: { value: 'Point(139.7296602 35.6610104)' }, sl: { value: '30' },
+      e: ref('Q180887'), eLabel: { value: 'Maman' }, coord: { value: 'Point(139.7296602 35.6610104)' }, coordStatement: statementAt('Point(139.7296602 35.6610104)'), sl: { value: '30' },
       countryLabel: { value: 'Japan' }, part: ref(host), partLabel: { value: label }, partCountryLabel: { value: 'Japan' },
     }));
     const [oneUnderTwoNames] = await fetchClassPool(answer(twoNames), ['Q860861']);

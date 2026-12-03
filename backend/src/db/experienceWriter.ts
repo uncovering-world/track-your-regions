@@ -28,6 +28,7 @@ import { claimedSql, withClaimSql, withoutClaimSql } from './claims.js';
 import { DESCRIPTION_SOURCE_ID, MEMBERSHIPS } from './membership.js';
 import { offeredLocationSql, placeStandsAtSql, publishedContentSql, shownByPartsSql } from './readerPredicates.js';
 import { madeOfSql, shownBySql } from './placePoints.js';
+import { castGroupSql } from './visits.js';
 
 declare const locked: unique symbol;
 
@@ -384,8 +385,8 @@ export async function updateExperienceColumns(
  */
 export async function pinShape(
   client: PoolClient, lock: LockedExperience, shape: string, curatorId: number,
-): Promise<{ shape: string; curatedFields: string[] }> {
-  const { rows } = await client.query<{ shape: string; curated_fields: string[] }>(
+): Promise<{ shape: string; curatedFields: string[]; castGroup: boolean }> {
+  const { rows } = await client.query<{ shape: string; curated_fields: string[]; cast_group: boolean }>(
     // eslint-disable-next-line no-restricted-syntax -- the writer keeps the coordinate it is about to give up; no reader asks the record's shape here
     `UPDATE experiences
      SET shape = $2::varchar, shape_pinned_by = $3, shape_pinned_at = NOW(), updated_at = NOW(),
@@ -395,10 +396,10 @@ export async function pinShape(
            THEN array_append(curated_fields, 'location'::varchar)
            ELSE curated_fields END
      WHERE id = $1
-     RETURNING shape, curated_fields`,
+     RETURNING shape, curated_fields, ${castGroupSql('experiences.id')} AS cast_group`,
     [lock.id, shape, curatorId],
   );
-  return { shape: rows[0].shape, curatedFields: rows[0].curated_fields };
+  return { shape: rows[0].shape, curatedFields: rows[0].curated_fields, castGroup: rows[0].cast_group };
 }
 
 /**

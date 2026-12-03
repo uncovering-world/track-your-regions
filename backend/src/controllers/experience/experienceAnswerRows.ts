@@ -114,8 +114,8 @@ export interface ExperienceListRow extends PlacePosition {
   in_danger: boolean;
   danger_since: number | null;
   location_count: number;
-  /** The points are casts of one work (ADR-0145 decision 5). */
-  cast_points: boolean;
+  /** A work cast more than once, a whole of its casts, seen at any one (ADR-0232 decision 4). */
+  cast_group: boolean;
   /** A whole shown by its parts (#2120). */
   has_parts: boolean;
   /** Its offered leaves, null on a place with none (ADR-0206). */
@@ -155,7 +155,7 @@ export function experienceOf(row: ExperienceListRow): Experience {
     kind_priority: row.kind_priority,
     kinds: kindsOf(row.kinds),
     location_count: row.location_count,
-    cast_points: row.cast_points,
+    cast_group: row.cast_group,
     has_parts: row.has_parts,
     leaf_count: row.leaf_count,
     treasure_count: row.treasure_count,
@@ -234,6 +234,7 @@ export interface ExperienceDetailRow extends PlacePosition {
   part_of_regions: ExperienceRegionRef[] | null;
   has_own_point: boolean;
   leaf_count: number | null;
+  cast_group: boolean;
   time: PlaceTime | null;
 }
 
@@ -292,6 +293,7 @@ export function experienceDetailOf(
       },
     has_own_point: row.has_own_point,
     leaf_count: row.leaf_count,
+    cast_group: row.cast_group,
     time: placeTimeOf(row.time),
     closure: marks.closure,
     season: marks.season,

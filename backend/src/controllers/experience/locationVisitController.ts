@@ -3,8 +3,8 @@
  * "n of m" its badge reads, a tick on one point and "mark all".
  *
  * A visit is a row on the place the point belongs to (#2120): a tick on the
- * Temple of Karnak's point is the temple's visit, a tick on one cast of an
- * edition is the edition's, and a tick on a place of one point is the
+ * Temple of Karnak's point is the temple's visit, a tick on one cast of a
+ * work is the cast's, which the work reads as seen (ADR-0232 decision 4), and a tick on a place of one point is the
  * place's. Nothing is written for the whole a part belongs to: Ancient Thebes
  * reads the temple's visit through its part (`db/visits.ts`), so Map mode and
  * Discover read one record and agree.
@@ -382,14 +382,13 @@ export async function getExperienceVisitedStatus(
   // withdrawn included, which no point here shows (ADR-0206). Asked of `$1`,
   // not of the row, so it is read once.
   const result = await pool.query<
-    Pick<ExperienceLocationsRow, 'name' | 'ordinal'> & Pick<ExperiencesRow, 'cast_points'>
+    Pick<ExperienceLocationsRow, 'name' | 'ordinal'>
     & { location_id: number; longitude: number; latitude: number; visited_place: boolean }
     & { visit_id: number | null; marked_at: UserVisitedExperiencesRow['marked_at']; notes: UserVisitedExperiencesRow['notes'] }
   >(`
     WITH ${visitedPlacesCtesSql('$2')}
     SELECT
       el.id as location_id,
-      e.cast_points,
       -- A reader's read: a part's unnamed point is called by its place (#1924).
       ${pointNameSql('el')} AS name,
       el.ordinal,
@@ -421,13 +420,11 @@ export async function getExperienceVisitedStatus(
   const totalLocations = result.rows.length;
   const visitedLocations = result.rows.filter(r => r.visit_id !== null).length;
 
-  const castPoints = result.rows[0].cast_points;
   const visitedStatus = result.rows[0].visited_place ? 'visited' : 'not_visited';
 
   return {
     experienceId,
     visitedStatus,
-    castPoints,
     totalLocations,
     visitedLocations,
     locations: result.rows.map(r => ({

@@ -28,7 +28,7 @@ import { isNewSql, type NewBadgeReaderParam } from './experienceNewBadge.js';
 import { dangerSelectSql } from './experienceDanger.js';
 import { findsOnViewCountSql } from './siteFinds.js';
 import { pointsShownSql } from '../../db/placePoints.js';
-import { leafCountSql, showsPartsSql } from '../../db/visits.js';
+import { castGroupSql, leafCountSql, showsPartsSql } from '../../db/visits.js';
 
 /**
  * Not rejected by a curator from any of the regions `regionsSql` selects
@@ -88,8 +88,8 @@ export function rowColumnsSql(
         ${placeKindsSql('e', !everyKind, true)} AS kinds,
         e.country_codes,
         e.country_names,
-        -- Whether its points are casts of one work, which a visit to any marks seen (ADR-0145 decision 5).
-        e.cast_points,
+        -- Whether it is a work cast more than once, seen at any one cast (ADR-0232 decision 4).
+        ${castGroupSql('e.id')} AS cast_group,
         -- Whether it is a whole a reader is shown by its parts, whose visit is
         -- read from them: its row shows the state and ticks nothing (#2120).
         ${showsPartsSql('e.id')} AS has_parts,

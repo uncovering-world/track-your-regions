@@ -127,7 +127,8 @@ const READER_PREDICATE_RULES = [
  * (`src/services/sync/experienceUpsert.ts`), whose one statement writes the
  * place and its membership together; the fields of a serial site's part, its
  * name and coordinate among them (`src/db/partFieldsWriter.ts`, ADR-0156),
- * under the site's token; missing
+ * under the site's token; a cast's place and its record in its work
+ * (`src/db/castWriter.ts`, ADR-0232 decision 4), under the work's; missing
  * detection's mark and the picture repair, each a single-purpose module of its
  * own; and the seed. Read in a
  * string's text or a template's literal parts, as the reader-predicate rule is.
@@ -427,7 +428,8 @@ const SYNC_CHANGE_WRITE_RULES = [
  * writes the place and its membership in one statement), the admission sweep
  * (`admission.ts`) and its questions about a curator's pin (`pinQuestion.ts`),
  * a serial site's part's item and the site's view of it on its record
- * (`src/db/partFieldsWriter.ts`, ADR-0156), the verified pass a new content retires
+ * (`src/db/partFieldsWriter.ts`, ADR-0156), a cast's record in its work
+ * (`src/db/castWriter.ts`, ADR-0232 decision 4), the verified pass a new content retires
  * (`curationDecay.ts`) and the held proposal's pointer
  * (`heldProposalPointer.ts`); and the seed.
  *
@@ -789,10 +791,11 @@ export default [
       'no-restricted-syntax': restrictedSyntaxWithout(EXPERIENCE_WRITE_RULES),
     },
   },
-  // A serial site's part's own fields and its record's item (ADR-0156), whose
-  // writer names both tables.
+  // A serial site's part's own fields and its record's item (ADR-0156), and a
+  // cast's place and its record in its work (ADR-0232 decision 4), whose
+  // writers name both tables.
   {
-    files: ['src/db/partFieldsWriter.ts'],
+    files: ['src/db/partFieldsWriter.ts', 'src/db/castWriter.ts'],
     rules: {
       'no-restricted-syntax': restrictedSyntaxWithout(EXPERIENCE_WRITE_RULES, MEMBERSHIP_WRITE_RULES),
     },

@@ -95,7 +95,8 @@ async function readCastGroupsAndGardens(
 /**
  * The casts of every group of casts among the candidates, written onto the
  * group (#880, ADR-0145 decision 2b): the group carries the fame and enters the
- * pool, its casts carry the points and the classes the rule reads.
+ * pool, its casts carry the points, the places of their own the run writes
+ * them as (ADR-0232 decision 4), and the classes the rule reads.
  */
 async function readCastGroups(run: QueryRunner, pool: Map<string, PoolEntity>, facts: Map<string, EntityFacts>): Promise<void> {
   const groups = [...pool.keys()].filter(qid => facts.get(qid)?.classes.includes(CAST_GROUP));

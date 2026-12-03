@@ -276,6 +276,13 @@
    "adr": "ADR-0218 d3"
   },
   {
+   "trigger": "trg_cast_part_follows_listing",
+   "table": "source_records",
+   "function": "parts_follow_records",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0232 d4"
+  },
+  {
    "trigger": "trg_place_shape_record_delete",
    "table": "source_records",
    "function": "place_shape_follows_records",

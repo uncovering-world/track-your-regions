@@ -340,11 +340,16 @@ export interface CollectedMuseum {
 }
 
 // =============================================================================
-// Wikidata Landmark Types (the place kinds with one point, and an edition's casts)
+// Wikidata Landmark Types (the place kinds with one point, and a work's casts)
 // =============================================================================
 
-/** One cast of an edition, as the run writes it: a point named for where it stands (#880). */
+/**
+ * One cast of a work cast more than once, as the run writes it: a place of its
+ * own, a part of the role copy, named for where it stands (ADR-0232 decision 4).
+ */
 export interface LandmarkCast {
+  /** The id of the coordinate statement it is read from, its record's key in the work (`castKey`). */
+  key: string;
   name: string | null;
   lat: number;
   lon: number;
@@ -368,10 +373,11 @@ export interface WikidataLandmark {
   lat: number;
   lon: number;
   /**
-   * The casts of an edition — *Maman* in Bilbao, Ottawa, London and Minato —
-   * each a point of the one place (#880, ADR-0145). Absent for a work that
-   * stands in one place; `lat`/`lon` are then the point, and otherwise the
-   * kept one the verdict was read on.
+   * The casts of a work cast more than once — *Maman* in Bilbao, Ottawa,
+   * London and Minato — each a place of its own and a part of the work
+   * (ADR-0232 decision 4). Absent for a work that stands in one place;
+   * `lat`/`lon` are then the point, and otherwise the kept one the verdict was
+   * read on, the work's record's view.
    */
   casts?: LandmarkCast[];
   imageUrl: string | null;

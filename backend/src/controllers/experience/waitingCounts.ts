@@ -317,7 +317,7 @@ export function contentsMembershipToAnswerSql(
  * in the site: while that record is unread, each of the part's line points
  * that nobody turned down stands for the part on the card.
  * Every other point is gated by its own state (`unreadPointSql`): a museum's
- * own point, an edition's casts, another kind's point on a part, and a second
+ * own point, a cast's point, another kind's point on a part, and a second
  * unread point of a part already read, which is a move or a duplicate and stays
  * the point's question until the writers write the record. While the record
  * follows its points (`refresh_part_record_gates()`), both readings ask the

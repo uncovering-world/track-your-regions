@@ -4,7 +4,7 @@
  * question whether anyone had been there.
  *
  * A visit is one row of `user_visited_experiences` on the place the traveller
- * ticked: a part, a cast's edition, a place of one point, or a whole ticked
+ * ticked: a part, a cast of a work, a place of one point, or a whole ticked
  * as a whole. Nothing is written for a whole when one of its parts is ticked:
  * the whole is visited once a place below it is, at any depth, and its count
  * is read from its offered leaves (`whole_leaves`, ADR-0206). A point counts
@@ -60,12 +60,24 @@ export function showsPartsSql(place: string): string {
  * How many offered leaves the place `place` has, the N of a whole's "k of N"
  * (ADR-0206): places below it at any depth with no parts of their own and a
  * point a reader is shown, each counted once however many points it holds.
- * Null on a place with none: a place with no parts, an edition whose casts
- * are its own points, and a whole whose parts all wait for a curator, as
- * Wudang's 45 do.
+ * Null on a place with none: a place with no parts, and a whole whose parts
+ * all wait for a curator, as Wudang's 45 do. A work cast more than once counts
+ * its casts, the "stands in 4 places" of *Maman*, never a "k of N"
+ * (`castGroupSql`).
  */
 export function leafCountSql(place: string): string {
   return `(SELECT NULLIF(count(*), 0)::int FROM whole_leaves lc_wl WHERE lc_wl.whole_id = ${place} AND lc_wl.offered)`;
+}
+
+/**
+ * Whether the place `place` is a work cast more than once: a whole whose parts
+ * are its casts, parts of the reason `copy` (ADR-0225 decision 24, ADR-0232
+ * decision 4). Every cast is the work, so a visit to any one is the work seen
+ * and no "k of N" is shown (ADR-0206 decision 6): *Maman* in Bilbao is *Maman*
+ * seen, never "1 of 4".
+ */
+export function castGroupSql(place: string): string {
+  return `EXISTS (SELECT 1 FROM experience_parts cg_p WHERE cg_p.whole_id = ${place} AND cg_p.reason = 'copy')`;
 }
 
 /**

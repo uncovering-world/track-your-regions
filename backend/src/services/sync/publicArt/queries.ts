@@ -14,7 +14,8 @@
  */
 
 import {
-  applyPreferred, extractQid, foldPreferred, isQid, parseWktPoint, preferredCoordinate, withCoordinate, LABEL_LANGS, type PreferredValues, type SparqlBinding,
+  applyPreferred, extractQid, foldPreferred, isQid, parseWktPoint, preferredCoordinate, statementIdOf, withCoordinate, LABEL_LANGS,
+  type PreferredValues, type SparqlBinding,
 } from '../wikidataUtils.js';
 import { ROLE_QUALIFIER_PROPERTIES, type Maker } from '@tyr/shared/makers';
 import {
@@ -42,7 +43,7 @@ import {
   countryOfPlace, openCountries, standingCountries, type CountryOptions, type PlaceCountry,
 } from './countryOfPlace.js';
 import { settleCountriesByPoint } from './countryByPoint.js';
-import { namingPart } from './castNaming.js';
+import { castKey, namingPart } from './castNaming.js';
 import { castPattern } from './castGroups.js';
 import { creatorRoleOf, makersOfStatements, type MakerStatement } from '../places/makers.js';
 
@@ -77,6 +78,8 @@ export const POOL_BANDS: Band[] = [
 
 /** One cast of an edition: where it stands, what that place is called, and its country (#880). */
 export interface PoolCast {
+  /** The id of the coordinate statement the cast is read from (`castKey`, ADR-0232 decision 4). */
+  key: string;
   lat: number;
   lon: number;
   /** The place the coordinate applies to (`pq:P518`), and its label. */
@@ -146,7 +149,7 @@ const POOL_DETAILS = `
       OPTIONAL { ?article schema:about ?e ; schema:isPartOf <https://en.wikipedia.org/> }
       SERVICE wikibase:label { bd:serviceParam wikibase:language "${LABEL_LANGS}" }`;
 
-const POOL_COLUMNS = '?e ?eLabel ?eDescription ?coord ?sl ?img ?country ?countryLabel ?countryEnded ?countryDissolved ?part ?partLabel ?partCountryLabel ?article ?site';
+const POOL_COLUMNS = '?e ?eLabel ?eDescription ?coord ?sl ?img ?country ?countryLabel ?countryEnded ?countryDissolved ?coordStatement ?part ?partLabel ?partCountryLabel ?article ?site';
 
 function bandedPoolQuery(rootQid: string, band: Band, limit: number): string {
   return `${HINT_PREFIX}
@@ -182,11 +185,13 @@ interface CountryReading {
    * (`preferredCoordinate`, ADR-0085).
    */
   places: Map<string, { wkt: string; coordinates: string[]; label: string | null }>;
+  /** Per point, the qualified coordinate statements that state it: what its cast is keyed by (`castKey`). */
+  statements: Map<string, Set<string>>;
 }
 
 /** One more row of an entity folded into what its rows say about its country. */
 function readCountry(reading: CountryReading | undefined, row: SparqlBinding, wkt: string | null): CountryReading {
-  const next: CountryReading = reading ?? { countries: [], parts: new Map(), places: new Map() };
+  const next: CountryReading = reading ?? { countries: [], parts: new Map(), places: new Map(), statements: new Map() };
   if (row.countryLabel?.value) {
     next.countries.push({
       country: row.countryLabel.value, qid: extractQid(row.country?.value ?? ''), stands: !row.countryEnded && !row.countryDissolved,
@@ -196,6 +201,9 @@ function readCountry(reading: CountryReading | undefined, row: SparqlBinding, wk
     const named = next.parts.get(wkt) ?? new Set<string>();
     if (row.partCountryLabel?.value) named.add(row.partCountryLabel.value);
     next.parts.set(wkt, named);
+    if (row.coordStatement?.value) {
+      next.statements.set(wkt, (next.statements.get(wkt) ?? new Set()).add(statementIdOf(row.coordStatement.value)));
+    }
     const part = extractQid(row.part.value);
     const place = next.places.get(part);
     const coordinates = withCoordinate(place?.coordinates ?? [], wkt);
@@ -228,9 +236,11 @@ function castsOf(reading: CountryReading | undefined): PoolCast[] | undefined {
   const casts: PoolCast[] = [];
   for (const [wkt, named] of byPoint) {
     const at = parseWktPoint(wkt);
-    if (!at) continue;
+    const key = castKey([...(reading.statements.get(wkt) ?? [])]);
+    if (!at || !key) continue;
     const part = namingPart([...named.keys()]);
     casts.push({
+      key,
       lat: at.lat,
       lon: at.lon,
       placeQid: isQid(part) ? part : null,

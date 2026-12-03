@@ -11,9 +11,10 @@ import { editExperienceBodySchema } from '../../types/index.js';
  * miniature, a square the kind's rule makes an area whose one point is its
  * own (no kind record reports one, as for a place added by hand), a serial
  * World Heritage site of two parts, which is shown by its parts whatever is
- * chosen, a museum of two wings, which its parts make an area, and the
- * Hermitage, which its 2 ha outline makes one (ADR-0239). Deleted before and
- * after.
+ * chosen, a museum of two wings, which its parts make an area, the
+ * Hermitage, which its 2 ha outline makes one (ADR-0239), and *Maman*, a work
+ * cast more than once, shown by its casts whatever is chosen (ADR-0232
+ * decision 4). Deleted before and after.
  */
 
 const SQUARE = 9471;
@@ -25,11 +26,14 @@ const WING = 9476;
 const ARCADE = 9477;
 const GONE = 9478;
 const HERMITAGE = 9479;
-const PLACES = [SQUARE, SITE, NORTH, SOUTH, MUSEUM, WING, ARCADE, GONE, HERMITAGE];
+const MAMAN = 9480;
+const BILBAO = 9481;
+const PLACES = [SQUARE, SITE, NORTH, SOUTH, MUSEUM, WING, ARCADE, GONE, HERMITAGE, MAMAN, BILBAO];
 const ADMIN = '00000000-0000-4000-8000-000000009471';
 const SQUARES = 9;
 const MUSEUMS = 2;
 const HERITAGE = 1;
+const PUBLIC_ART = 3;
 const COMPONENTS = 10;
 
 let adminId = 0;
@@ -204,5 +208,25 @@ describe("a curator's shape for a place", () => {
     await expect(edit(SITE, { shape: 'area' }))
       .rejects.toMatchObject({ message: 'A World Heritage site with components is shown by its parts. Nothing was saved.' });
     expect(await ground(SITE)).toMatchObject({ shape: 'none', pinned: false });
+  });
+
+  it('keeps a work cast more than once shown by its casts, and says so rather than naming World Heritage', async () => {
+    await place(MAMAN, PUBLIC_ART, 'Q9480001', 'Maman (fixture)', 30.33, 'sculpture');
+    const key = 'Q9480001$00000000-0000-0000-0000-000000009481';
+    await pool.query(
+      `INSERT INTO experiences (id, source_id, external_id, name, location)
+       VALUES ($1, $2, $3, 'Bilbao', ST_SetSRID(ST_MakePoint(-2.934, 43.268), 4326))`,
+      [BILBAO, PUBLIC_ART, key],
+    );
+    await pool.query(
+      `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, part_role) VALUES ($1, $2, $3, $4, 'copy')`,
+      [BILBAO, MAMAN, PUBLIC_ART, key],
+    );
+    expect(await ground(MAMAN)).toMatchObject({ shape: 'none', located: false });
+    expect(await shapeBy(MAMAN)).toBe('casts');
+
+    await expect(edit(MAMAN, { shape: 'point' }))
+      .rejects.toMatchObject({ message: 'A work cast more than once is shown by its casts. Nothing was saved.' });
+    expect(await ground(MAMAN)).toMatchObject({ shape: 'none', pinned: false });
   });
 });

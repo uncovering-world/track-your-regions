@@ -12,7 +12,7 @@
 -- Alcázar and its Archivo de Indias.
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS shape varchar(5) NOT NULL DEFAULT 'point'
     CHECK (shape IN ('point', 'area', 'line', 'none'));
-COMMENT ON COLUMN experiences.shape IS 'What the record is on the ground (ADR-0218): point, area, line or none (met at its parts: a serial World Heritage site). Settled by place_ground() on every write, by default_shape() unless a curator pinned it (shape_pinned_by); a serial World Heritage site is none whatever is pinned.';
+COMMENT ON COLUMN experiences.shape IS 'What the record is on the ground (ADR-0218): point, area, line or none (met at its parts: a serial World Heritage site, a work cast more than once). Settled by place_ground() on every write, by default_shape() unless a curator pinned it (shape_pinned_by); a serial World Heritage site and a work cast more than once are none whatever is pinned.';
 
 -- The shape holds the coordinate: a point has one, a record of shape none has none, and an area or
 -- a line has one or the outline or line that stands for it. ELSE false: a shape this does not name
@@ -205,8 +205,10 @@ DROP FUNCTION IF EXISTS default_shape(integer, geometry, text, boolean);
 
 -- Class (b): the shape place_ground() keeps (ADR-0218 decision 3, ADR-0232 decision 1, ADR-0239), in
 -- this order. A place with parts and a World Heritage record is none, whatever a curator pinned: a
--- serial site is its components (Würzburg's two, 159 m apart). A pinned shape stands over every other
--- rule. Otherwise what the place's kinds say of its type, a line over an area over a point: a street
+-- serial site is its components (Würzburg's two, 159 m apart). So is a work cast more than once, a
+-- whole of its casts (parts of the reason copy, ADR-0232 decision 4), however few and however near:
+-- the Gates of Hell, whose one cast the catalogue holds stands at Heimplatz, is no area around it. A
+-- pinned shape stands over every other rule. Otherwise what the place's kinds say of its type, a line over an area over a point: a street
 -- or a promenade is a line (Nevsky Prospect); a bridge, a tunnel, a dam or an aqueduct is a line where
 -- its own line spans 1 km or more end to end, never its summed length (the Øresund Bridge spans
 -- 8,335 m; Charles Bridge, 503 m, is a point drawn with its line); a square is an area (Palace
@@ -226,10 +228,12 @@ LANGUAGE sql STABLE AS $$
       FROM source_records r WHERE r.experience_id = place AND r.kind_id IS NOT NULL
   ),
   made AS MATERIALIZED (
-    SELECT EXISTS (SELECT 1 FROM experience_parts p WHERE p.whole_id = place) AS of_parts
+    SELECT count(*) > 0 AS of_parts, coalesce(bool_or(p.reason = 'copy'), false) AS copies
+      FROM experience_parts p WHERE p.whole_id = place
   )
   SELECT CASE
     WHEN made.of_parts AND said.heritage THEN 'none'
+    WHEN made.copies THEN 'none'
     WHEN pinned THEN stated
     WHEN said.types && ARRAY['street', 'promenade'] THEN 'line'
     WHEN said.types && ARRAY['bridge', 'tunnel', 'dam', 'aqueduct'] AND line IS NOT NULL
@@ -510,6 +514,17 @@ CREATE TRIGGER trg_place_shape_record_delete
     AFTER DELETE ON source_records
     FOR EACH ROW WHEN (OLD.kind_id IS NOT NULL)
     EXECUTE FUNCTION place_shape_follows_records();
+
+-- A cast is a part of its work while its source lists it (ADR-0232 decision 4): part_claim_reason()
+-- counts a cast's record only while its listing stands, so the pair follows the listing as it ends
+-- and returns, through parts_follow_records(), the one derivation of experience_parts. A work whose
+-- source stops naming its last cast loses its last part, and its shape and coordinate settle again
+-- (trg_place_shape_part_delete): Maman, read in one place once more, stands there.
+DROP TRIGGER IF EXISTS trg_cast_part_follows_listing ON source_records;
+CREATE TRIGGER trg_cast_part_follows_listing
+    AFTER UPDATE OF missing_since ON source_records
+    FOR EACH ROW WHEN (NEW.part_role = 'copy' AND (OLD.missing_since IS NULL) <> (NEW.missing_since IS NULL))
+    EXECUTE FUNCTION parts_follow_records();
 
 -- Class (b): the crowding of the places around a place follows its pin (ADR-0172 decision 4): a
 -- place moved, given up for its own line, or deleted is recounted where it was and where it is. A

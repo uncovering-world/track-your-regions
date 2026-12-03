@@ -86,6 +86,7 @@ const EXPERIENCE_ROW = {
   part_of_regions: null,
   has_own_point: true,
   leaf_count: null,
+  cast_group: false,
   time: null,
 };
 
