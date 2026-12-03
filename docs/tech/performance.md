@@ -1267,6 +1267,33 @@ under `jit_above_cost`), with the handler's own time over the same rows:
 `main`'s overview has two plans a run can get, 19 and 26 ms. The handler's millisecond on the
 overview is the map of 9 000 point ids that finds the doubled ones.
 
+### The grounds on a region's points — 2026-12-03
+
+#2652 sends each place that stands on its own outline or line with its region's points
+(`groundsByExperience`, `controllers/experience/placeGrounds.ts`). Europe's 153 grounds held
+15 040 vertices, the squares' curbs to the centimetre, and added 114 kB to the brotli body: 133
+outlines about 85 % of it and 20 lines the rest, Plaça de Catalunya (798 vertices), Kraków's
+Main Square, the Vasco da Gama Bridge and Place du Carrousel the largest. #2762 sends them
+simplified to half a pixel at zoom 18 and at six decimals, which the map draws the same at every
+zoom. A tolerance set by the place's first zoom saves more, and moves a long bridge's deck off the
+basemap's bridge at the zooms a visitor reads it at; what is left is the outlines' real detail.
+
+`perf:api`'s method, 30 runs, twice in turn, against the development database read-only from a
+container of `main` and one of the branch on the mini PC (load 1 to 2, the same Zod body check
+as the development stack):
+
+| `GET /api/experiences/by-region/6737/locations?includeChildren=true` | `main` | #2762 |
+|---|---|---|
+| bytes, brotli | 388 599 | 348 470 |
+| p50 | 255 / 254 ms | 262 / 263 ms |
+| p95 | 267 / 273 ms | 276 / 282 ms |
+
+The grounds' statement goes from 6 to 17 ms: `ST_SimplifyPreserveTopology` pays per vertex,
+whichever grounds it is limited to, and the 4 ms its fewer vertices save in the body check, the
+JSON and brotli do not cover it. The 40 kB it takes off the wire are 32 ms at 10 Mbit/s, so a
+visitor slower than about 40 Mbit/s gets the read sooner. A copy stored by the ground's trigger
+would keep both, at the price of a column.
+
 ## Budgets and the ratchet rule
 
 | Budget | Level | Value | Set from |
