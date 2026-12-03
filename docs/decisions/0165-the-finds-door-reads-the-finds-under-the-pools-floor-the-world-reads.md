@@ -1,7 +1,7 @@
 # ADR-0165: The finds door reads the finds under the pool's floor the world reads
 
 **Date:** 2026-10-30
-**Status:** Accepted
+**Status:** Accepted — decision 1 narrowed by [ADR-0238](0238-an-iconic-find-under-the-pools-floor-stays-down-to-the-finds-doors-exit.md): an Iconic find stays down to the door's exit
 
 ---
 
