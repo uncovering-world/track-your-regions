@@ -5755,7 +5755,15 @@ ADR-0232 decision 2), as a bridge's line is:
   development catalogue 656 of the 1,277 sites have an area object tagged with their number.
 - **A square** (a Squares & streets record of type `square`): the areas carrying its item, or drawn
   as its line (`street_item`), within 1 km of its point: Naqsh-e Jahan Square's relation 15540548.
-  An area of the same item in another city is not its surface.
+  An area of the same item in another city is not its surface. Only the square's own ground counts
+  (`squareGroundSql`, ADR-0237): an area carrying its item that is a zone (`boundary=*`, unless a
+  park), a district (`place=neighbourhood` and the like) or a building is left out, so Grand-Place
+  is its open square, way 3517898 (0.64 ha), and not the World Heritage zone around it with the
+  guild houses, way 991425177 (1.49 ha), which the World Heritage record reads by its number. A
+  park or a garden is ground (Union Square's park, Russell Square's garden), and an area drawn as
+  the square (`place=square`) is ground whatever else it carries, as Pisa's Piazza del Duomo is
+  also its World Heritage zone. A square whose item only a zone, a district or a building carries
+  holds no outline and stays a pin: Dupont Circle, whose item is on its neighbourhood of 128 ha.
 
 Only area geometry is an outline, never a hull (ADR-0233): a closed way, or a multipolygon or
 boundary relation. Museum Island's is its own way 330840129 (`ref:whc=896`), not Berlin's
