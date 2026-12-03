@@ -319,4 +319,15 @@ describe('editLocation', () => {
       expect(editLocationBodySchema.safeParse({ description: 'Pile dwelling' }).success).toBe(true);
     });
   });
+
+  describe('a point moved to 0°, 0° (#2766)', () => {
+    it('is refused, naming the coordinate, while a point on the equator or the prime meridian is taken', () => {
+      const atNullIsland = editLocationBodySchema.safeParse({ latitude: 0, longitude: 0 });
+      expect(atNullIsland.success).toBe(false);
+      expect(atNullIsland.error?.issues[0]).toMatchObject({ path: ['latitude'], message: expect.stringMatching(/^0°, 0° is open sea/) });
+      // São Tomé's Equator monument, and the Royal Observatory at Greenwich.
+      expect(editLocationBodySchema.safeParse({ latitude: 0, longitude: 6.52 }).success).toBe(true);
+      expect(editLocationBodySchema.safeParse({ latitude: 51.4779, longitude: 0 }).success).toBe(true);
+    });
+  });
 });

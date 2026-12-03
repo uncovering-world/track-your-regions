@@ -168,4 +168,13 @@ describe('createManualExperience curation state', () => {
     const withoutReason = { ...BODY, reasonCode: undefined };
     await expect(answerRoute(postRoot, { body: withoutReason, user: ADMIN } as never, res as never)).rejects.toThrow();
   });
+
+  it('is refused at 0°, 0°, naming the coordinate, and writes nothing (#2766)', async () => {
+    const res = makeRes();
+    const connections = mockPoolConnect.mock.calls.length;
+    const atNullIsland = { ...BODY, longitude: 0, latitude: 0 };
+    await expect(answerRoute(postRoot, { body: atNullIsland, user: ADMIN } as never, res as never))
+      .rejects.toThrow(/0°, 0° is open sea/);
+    expect(mockPoolConnect.mock.calls).toHaveLength(connections);
+  });
 });

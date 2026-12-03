@@ -210,7 +210,8 @@ export async function withChosenCoordinate<T extends { lon: number; lat: number;
 ): Promise<{ record: T; choice: CoordinateChoice | null }> {
   if (!chooses || !/^Q\d+$/.test(record.externalId)) return { record, choice: null };
   const sent = { lon: record.lon, lat: record.lat };
-  const held = await itemPointsOf(query, record.externalId);
+  // A statement at 0°, 0° is no coordinate (#2766): no place stands there to choose.
+  const held = (await itemPointsOf(query, record.externalId)).filter(point => point.lon !== 0 || point.lat !== 0);
   const points = held.some(point => distanceMeters(point.lon, point.lat, sent.lon, sent.lat) < 1) ? held : [...held, sent];
   if (points.length < 2) return { record, choice: null };
   const choice = chooseItemCoordinate(points, await coordinateEvidence(query, placeId, record.externalId, points));

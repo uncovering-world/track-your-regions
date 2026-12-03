@@ -111,6 +111,7 @@ import { claimedSql } from '../../db/claims.js';
 import { viewGeometrySql, writeRecordViews } from '../../db/recordGeometryWriter.js';
 import { isOsmObject } from '@tyr/shared/identifiers';
 import { withReadings } from './fieldEvidence.js';
+import { UnplaceableRecord } from './itemOutcome.js';
 
 export interface ExperienceUpsertParams {
   sourceId: number;
@@ -830,6 +831,11 @@ export async function upsertExperienceRecord(
   // Before the dry-run branch, so a preview says what the run would do rather
   // than what the source proposed.
   const params = tidiedParams(rawParams);
+  // A record at 0°, 0° holds a coordinate read from nothing, a Wikidata item's
+  // `Point(0 0)` among them: no place stands there, and the record is filtered as
+  // one with no coordinate, which `experiences_pin_off_null_island` would refuse
+  // anyway (#2766).
+  if (params.lon === 0 && params.lat === 0) throw new UnplaceableRecord('The source puts this record at 0°, 0°');
   const lifetime = options.lifetimes?.get(params.externalId);
   // Every field the outcome proposes carries what the run read it from (`fieldEvidence.ts`).
   if (options.dryRun) return withReadings(await previewUpsert(params, lifetime, options.heritage), params, options.readAt);

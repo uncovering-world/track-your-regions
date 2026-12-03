@@ -127,6 +127,10 @@ function coordinateOf(value: unknown): number {
   return typeof value === 'number' ? value : NaN;
 }
 
+/** A component's point on the globe: finite, in range, and not 0°, 0°, where no place stands (#2766). */
+const onTheGlobe = (lat: number, lon: number): boolean => Number.isFinite(lat) && Number.isFinite(lon)
+  && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180 && !(lat === 0 && lon === 0);
+
 /**
  * The components of a site, from `components_list`: a JSON array the dataset
  * writes one entry per component, `[{"name": "Hanklit", "ref": "1758-001",
@@ -153,8 +157,7 @@ function parseComponentsList(componentsList: string | undefined): ParsedLocation
     const ref = typeof entry?.ref === 'string' ? entry.ref.trim() : '';
     const lat = coordinateOf(entry?.latitude);
     const lon = coordinateOf(entry?.longitude);
-    if (ref === '' || !Number.isFinite(lat) || !Number.isFinite(lon)) continue;
-    if (lat < -90 || lat > 90 || lon < -180 || lon > 180) continue;
+    if (ref === '' || !onTheGlobe(lat, lon)) continue;
     // Via Appia's 1708-003 has an empty name, which stays empty.
     const name = typeof entry?.name === 'string' ? entry.name.trim() : '';
     locations.push({ name: componentText(name), externalRef: ref, lat, lon });
@@ -189,7 +192,7 @@ function parseFormerComponentsList(componentsList: string): ParsedLocation[] {
 
     const lat = parseFloat(latMatch[1]);
     const lon = parseFloat(lonMatch[1]);
-    if (!isNaN(lat) && !isNaN(lon) && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180) {
+    if (onTheGlobe(lat, lon)) {
       locations.push({
         name,
         externalRef: refMatch[1].trim(),
@@ -425,10 +428,10 @@ export function resolveMainPoint(
   record: UnescoApiRecord,
   locations: ParsedLocation[],
 ): { lat: number; lon: number } | null {
-  // Number.isFinite, not truthiness: a site on the equator or the prime
-  // meridian has a coordinate of 0, which is a position, not a missing value.
+  // Not truthiness: a site on the equator or the prime meridian has a coordinate
+  // of 0, which is a position; 0°, 0° is none, and the components answer (#2766).
   const { lat, lon } = record.geo_point_2d ?? {};
-  if (locations.length <= 1 && Number.isFinite(lat) && Number.isFinite(lon)) {
+  if (locations.length <= 1 && onTheGlobe(lat ?? NaN, lon ?? NaN)) {
     return { lat: lat as number, lon: lon as number };
   }
   if (locations.length === 0) return null;
