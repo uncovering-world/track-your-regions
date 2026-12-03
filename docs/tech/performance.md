@@ -1294,6 +1294,33 @@ JSON and brotli do not cover it. The 40 kB it takes off the wire are 32 ms at 10
 visitor slower than about 40 Mbit/s gets the read sooner. A copy stored by the ground's trigger
 would keep both, at the price of a column.
 
+### The grounds read for the view — 2026-12-03
+
+ADR-0239 made 1,135 more places areas, and Europe's points read carried all 407 of its grounds:
+576 kB on the wire and 438 ms at p50 on `perf:api` on 749cb9e19, with the card page
+`/wv/5/r/6737/e/6185` over its total-size budget by 8.7 % (#2786). ADR-0241 takes the outline or
+line out of the points read, which keeps where each ground stands and from which zoom it is drawn,
+and the map reads them for its view (`GET /api/experiences/by-region/:regionId/grounds`,
+`useGroundsInView`).
+
+The handler's own function, warm, nine runs, read-only against the development database from a
+worktree of `main` (3228364ed) and one of the branch on the mini PC (load about 2), body as
+JSON; the HTTP probe adds the route's overhead on top:
+
+| Read | `main` | #2786 |
+|---|---:|---:|
+| Europe's points read (6737, either `includeChildren`), p50 | 345 ms | 140 ms |
+| the same, gzip / brotli | 573 / 379 kB | 312 / 218 kB |
+| its grounds, raw JSON | 968 kB | 58 kB |
+| grounds in view, Europe framed at zoom 3 | — | 3 outlines, 10 kB gzip, 56 ms |
+| grounds in view, Madrid at zoom 8 (the Prado's card) | — | none, 36 ms |
+| grounds in view, Potsdam at zoom 12 | — | 1 outline, 3.6 kB gzip, 18 ms |
+
+The points read is back under the 348 kB it sent before ADR-0239, and its time drops with the
+cut it no longer runs on any outline. The grounds read pays the cut for the few in view, and a pan
+inside the snapped box asks nothing. `perf:local` and `perf:api` on the development stack measure
+the card page and the read after the merge.
+
 ## Budgets and the ratchet rule
 
 | Budget | Level | Value | Set from |

@@ -33,6 +33,7 @@ Unauthenticated endpoints serving the main UI. Applied to all `optionalAuth` and
 |---------|--------|-----|------------|
 | `publicReadLimiter` | 1 min | 60 | World view/region reads, experience browsing, kinds, treasures, geometries |
 | `pictureHoverLimiter` | 1 min | 120 | `GET /api/experiences/:id/picture` (#927) |
+| `groundsInViewLimiter` | 1 min | 120 | `GET /api/experiences/by-region/:regionId/grounds` (#2786, ADR-0241) |
 
 **Files using this limiter:**
 - `worldViewRoutes.ts` — every `optional` read (the list, regions, geometries, members, hull params, and the `POST …/division-usage` read)
@@ -45,6 +46,14 @@ times a minute. Under `publicReadLimiter` those rests would spend the reads the
 region lists and cards need — the reason `experienceCardQueries.ts` warms
 nothing on hover. Each one reads one indexed row, so its ceiling is twice the
 public read's, and it is fixed rather than read from the environment.
+
+`groundsInViewLimiter` is the same for a region's map: both experience maps ask
+for the outlines and lines in view as the map comes to rest
+(`useGroundsInView`), once per whole zoom and per pan past the box they hold,
+the one read in a region view that moving the map drives. Under
+`publicReadLimiter` a reader zooming and panning would spend the reads the
+region's list and its cards need. Each answer is a statement of tens of
+milliseconds, its ceiling is the hover picture's, and it is fixed too.
 
 ### 4. Authenticated user (generous)
 

@@ -31,6 +31,15 @@ Level 3 requirements are tracked but optional for now.
     product exists to publish. It is deliberately *not* a Martin tile source, which would have
     put the same rows on an unauthenticated port with no limiter at all — see § Known Gaps on
     the tile server, and ADR-0061 for the rest of why.
+  - REST API. `GET /api/experiences/by-region/:regionId/grounds` (#2786, ADR-0241) answers the
+    outlines and lines of a region's places in a box at a zoom: `optional` access, the region's
+    world view as its declared `scope` (404 for a hidden one, as the points read), and a
+    limiter of its own (`groundsInViewLimiter`, 120 a minute per IP), so a map's views spend none
+    of the public reads a region's list and cards share. It answers over the places the region's points read answers for, through
+    the same composed predicates (`controllers/experience/regionPlaces.ts`), so it names nothing the
+    points read does not. `bbox` and `zoom` are required and validated (four finite numbers, a whole
+    zoom from 0 to 24): a missing or malformed one is a 400, never a read of every ground of the
+    region, and no ground is sent with more than 800 vertices. Again deliberately not a Martin source.
   - Internal CV microservice (FastAPI, Python 3.12, port 8000). Routes: `POST /pipeline/phase1`, `/pipeline/phase2`, `/pipeline/match`, `/pipeline/respond/{review_id}`, `GET /health`. **Internal-only** — reachable only from the Node backend over the Docker bridge network; no CORSMiddleware; not exposed externally
 - **File handling**: Server-side image downloads from Wikimedia (Node side; the World Heritage portal's photographs are no longer read, ADR-0043). cv-python accepts curator-submitted map images via multipart upload (`UploadFile`) for the OCR/clustering pipeline; it processes the bytes in memory, never writes them to disk under user-controlled names. An admin's reference map for the Create Subregions dialog is uploaded to the Node backend as a data URL (`PUT /api/world-views/regions/:regionId/image-overlay`, admin only, #595): PNG, JPEG or WebP checked by signature, at most 10 MB, kept as `bytea` in the database (ADR-0113) and read back by admins only — an SVG is refused. The dialog's groups go through `PUT /api/world-views/regions/:regionId/subdivision-groups` (admin only): a member row is stored only when it belongs to that region, a group's child region only when it is one, so a body cannot assign another region's members
 - **Frontend**: MapLibre GL (WebGL) map rendering, SPA with React + MUI
