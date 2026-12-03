@@ -4,13 +4,14 @@ import type { DrawnGround, Experience, ExperienceLocation, StandingGround } from
 import { experienceColor } from '../../utils/kindColors';
 import { buildExperienceMarkers, buildGroundedPlaces } from './buildMarkers';
 import {
-  buildGroundFeatures, GROUND_ORDER, LAYER_GROUND_FILL, LAYER_GROUND_LINE, UNTIL_ITS_GROUND,
+  buildGroundFeatures, GROUND_ORDER, GROUND_PROMOTE_ID, groundSize, LAYER_GROUND_FILL, LAYER_GROUND_LINE, UNTIL_ITS_GROUND,
   GROUND_LAYERS, groundEdgeLayer, groundFillLayer, groundLineLayer, groundSelectedEdgeLayer, groundSelectedLineLayer,
 } from './groundLayers';
 import {
-  buildHighlightData, buildMarkerFeatures, groundPinPlace, SCENE_MARKER_ORDER, SCENE_OVERLAY_ORDER, SCENE_SOURCES,
+  buildHighlightData, buildMarkerFeatures, buildPointsHoverData, groundPinPlace, SCENE_MARKER_ORDER, SCENE_OVERLAY_ORDER,
+  SCENE_SOURCES,
 } from './scene';
-import { groundUnderPointer } from './useGroundClicks';
+import { groundsUnderPointer } from './groundPointer';
 import { groundCreditWords } from './GroundCredit';
 import { POINTER_LAYERS } from './markerUnderPointer';
 
@@ -137,10 +138,17 @@ describe("a serial object's outline (ADR-0239)", () => {
     expect(pin.properties).not.toHaveProperty('untilZoom');
   });
 
-  it('draws no name, though an area under the same filter does', () => {
-    const named = GROUND_ORDER.filter(layer => layer.type === 'symbol' && JSON.stringify(layer.filter).includes('"area"'));
-    expect(named.length).toBeGreaterThan(0);
-    expect(named.every(layer => !JSON.stringify(layer.filter).includes('"none"'))).toBe(true);
+});
+
+describe('a ground carries no name of its own (#2776)', () => {
+  it('draws no label on an outline or a line: the hover card names the place', () => {
+    expect(GROUND_ORDER.map(layer => layer.type)).not.toContain('symbol');
+    expect(GROUND_ORDER.some(layer => 'layout' in layer && JSON.stringify(layer.layout).includes('text-field'))).toBe(false);
+  });
+
+  it('puts no point beside an area to hang a name on', () => {
+    const features = buildGroundFeatures(buildGroundedPlaces([square], grounds, new Set())).features;
+    expect(features.map(f => f.geometry.type)).toEqual(['MultiPolygon']);
   });
 });
 
@@ -168,8 +176,14 @@ describe('the grounds drawn', () => {
   it('are drawn in the colour their pin takes, under the same kind rule', () => {
     const drawn = buildGroundedPlaces([square, bridge, mosque], grounds, new Set());
     expect(drawn).toEqual([
-      { experienceId: square.id, name: square.name, color: experienceColor(SQUARES, 'square'), ground: SQUARE_GROUND },
-      { experienceId: bridge.id, name: bridge.name, color: experienceColor(BRIDGES, 'bridge'), ground: BRIDGE_GROUND },
+      {
+        experienceId: square.id, name: square.name, kindName: 'Squares & streets',
+        color: experienceColor(SQUARES, 'square'), ground: SQUARE_GROUND,
+      },
+      {
+        experienceId: bridge.id, name: bridge.name, kindName: 'Bridges & engineering marvels',
+        color: experienceColor(BRIDGES, 'bridge'), ground: BRIDGE_GROUND,
+      },
     ]);
     // With one kind folded in the list, its outlines go with its pins.
     expect(buildGroundedPlaces([square, bridge], grounds, new Set(['Squares & streets'])))
@@ -179,9 +193,7 @@ describe('the grounds drawn', () => {
   it('carry the geometry as it came, the area as an area and the line as a line', () => {
     const features = buildGroundFeatures(buildGroundedPlaces([square, bridge], grounds, new Set())).features;
     expect(features.map(f => [f.geometry.type, f.properties?.shape, f.properties?.fromZoom]))
-      .toEqual([['MultiPolygon', 'area', 11], ['Point', 'area', 11], ['MultiLineString', 'line', 7]]);
-    // The square's name stands once, at its pin, however many tiles its outline crosses.
-    expect(features[1].geometry).toEqual({ type: 'Point', coordinates: SQUARE_GROUND.pin });
+      .toEqual([['MultiPolygon', 'area', 11], ['MultiLineString', 'line', 7]]);
   });
 
   it('stop every pin layer, the split disc\'s included, at its ground', () => {
@@ -198,13 +210,15 @@ describe('the grounds drawn', () => {
  * in, evaluated for one feature at one zoom as MapLibre does, so a spec can ask
  * what is drawn where rather than how the expression is spelled.
  */
-function evaluate(expr: unknown, properties: Record<string, unknown>, zoom: number): unknown {
+function evaluate(expr: unknown, properties: Record<string, unknown>, zoom: number, state: Record<string, unknown> = {}): unknown {
   if (!Array.isArray(expr)) return expr;
   const [op, ...args] = expr as [string, ...unknown[]];
-  const at = (arg: unknown) => evaluate(arg, properties, zoom);
+  const at = (arg: unknown) => evaluate(arg, properties, zoom, state);
   switch (op) {
     case 'zoom': return zoom;
     case 'get': return properties[args[0] as string] ?? null;
+    case 'feature-state': return state[args[0] as string] ?? null;
+    case 'boolean': return typeof at(args[0]) === 'boolean' ? at(args[0]) : at(args[1]);
     case 'has': return (args[0] as string) in properties;
     case '!': return at(args[0]) !== true;
     case 'any': return args.some(arg => at(arg) === true);
@@ -225,8 +239,8 @@ function evaluate(expr: unknown, properties: Record<string, unknown>, zoom: numb
 type Drawn = { filter?: unknown; layout?: object; paint?: object };
 const isDrawn = (layer: Drawn, properties: Record<string, unknown>, zoom: number) =>
   layer.filter === undefined || evaluate(layer.filter, properties, zoom) === true;
-const valueOf = (layer: Drawn, key: string, properties: Record<string, unknown>, zoom: number) =>
-  evaluate({ ...layer.layout, ...layer.paint }[key as never], properties, zoom);
+const valueOf = (layer: Drawn, key: string, properties: Record<string, unknown>, zoom: number, state: Record<string, unknown> = {}) =>
+  evaluate({ ...layer.layout, ...layer.paint }[key as never], properties, zoom, state);
 
 describe('the selected place on its own outline or line (#2763)', () => {
   const highlightLayers = SCENE_OVERLAY_ORDER.filter(layer => layer.source === SCENE_SOURCES.highlight);
@@ -250,11 +264,11 @@ describe('the selected place on its own outline or line (#2763)', () => {
     for (const layer of highlightLayers) expect(isDrawn(layer, mosqueDot, 18)).toBe(true);
   });
 
-  it('marks only the selected place\'s features, its name\'s point included', () => {
+  it('marks only the selected place\'s feature', () => {
     const places = buildGroundedPlaces([square, bridge], grounds, new Set());
-    expect(buildGroundFeatures(places, square.id).features.map(f => f.properties?.selected)).toEqual([true, true, false]);
-    expect(buildGroundFeatures(places, bridge.id).features.map(f => f.properties?.selected)).toEqual([false, false, true]);
-    expect(buildGroundFeatures(places).features.map(f => f.properties?.selected)).toEqual([false, false, false]);
+    expect(buildGroundFeatures(places, square.id).features.map(f => f.properties?.selected)).toEqual([true, false]);
+    expect(buildGroundFeatures(places, bridge.id).features.map(f => f.properties?.selected)).toEqual([false, true]);
+    expect(buildGroundFeatures(places).features.map(f => f.properties?.selected)).toEqual([false, false]);
   });
 
   it('draws a selected outline with a stronger edge and wash, over its neighbours', () => {
@@ -292,7 +306,7 @@ describe('the selected place on its own outline or line (#2763)', () => {
   });
 });
 
-describe('a click on a ground', () => {
+describe('the ground under the pointer', () => {
   const at = { x: 1, y: 1 } as maplibregl.Point;
   function mapWith(underPins: unknown[], underGround: unknown[]) {
     return {
@@ -302,14 +316,16 @@ describe('a click on a ground', () => {
     } as unknown as maplibregl.Map;
   }
 
-  it('opens the square from inside its outline', () => {
+  const ids = (map: maplibregl.Map, above?: readonly string[]) => groundsUnderPointer(map, at, above).map(p => p.experienceId);
+
+  it('is the square, from inside its outline', () => {
     const map = mapWith([], [{ properties: { experienceId: square.id } }]);
-    expect(groundUnderPointer(map, at)).toBe(square.id);
+    expect(ids(map)).toEqual([square.id]);
   });
 
   it('leaves a pin over the outline to answer for itself: the Shah Mosque, not the square', () => {
     const map = mapWith([{ properties: { experienceId: mosque.id } }], [{ properties: { experienceId: square.id } }]);
-    expect(groundUnderPointer(map, at)).toBeNull();
+    expect(ids(map)).toEqual([]);
   });
 
   it('asks only the layers the style holds', () => {
@@ -317,7 +333,7 @@ describe('a click on a ground', () => {
       getLayer: (id: string) => (id === LAYER_GROUND_LINE ? {} : undefined),
       queryRenderedFeatures: vi.fn(() => [{ properties: { experienceId: bridge.id } }]),
     } as unknown as maplibregl.Map;
-    expect(groundUnderPointer(map, at, POINTER_LAYERS)).toBe(bridge.id);
+    expect(ids(map, POINTER_LAYERS)).toEqual([bridge.id]);
     expect(map.queryRenderedFeatures).toHaveBeenCalledWith(at, { layers: [LAYER_GROUND_LINE] });
   });
 });
@@ -328,5 +344,77 @@ describe('the credit an outline or a line carries', () => {
     expect(groundCreditWords({ areas: 1, lines: 0 })).toBe('Outline');
     expect(groundCreditWords({ areas: 2, lines: 1 })).toBe('Outlines and line');
     expect(groundCreditWords({ areas: 0, lines: 3 })).toBe('Lines');
+  });
+});
+
+describe('a hovered place on its own outline or line (#2772, #2776)', () => {
+  const HOVERED = { hovered: true };
+  const props = (f: GeoJSON.Feature) => f.properties ?? {};
+
+  it('draws a hovered outline with the selected one\'s wash and edge, and no other', () => {
+    const [outline] = buildGroundFeatures(buildGroundedPlaces([square], grounds, new Set())).features;
+    expect(valueOf(groundFillLayer, 'fill-opacity', props(outline), 16, HOVERED))
+      .toBe(valueOf(groundFillLayer, 'fill-opacity', props(outline), 16) as number * 2);
+    expect(valueOf(groundEdgeLayer, 'line-width', props(outline), 16, HOVERED))
+      .toBe(valueOf(groundSelectedEdgeLayer, 'line-width', props(outline), 16));
+    expect(valueOf(groundEdgeLayer, 'line-width', props(outline), 16)).toBe(2);
+  });
+
+  it('draws a hovered line as wide as a selected one', () => {
+    const [line] = buildGroundFeatures(buildGroundedPlaces([bridge], grounds, new Set())).features;
+    expect(valueOf(groundLineLayer, 'line-width', props(line), 9, HOVERED))
+      .toBe(valueOf(groundSelectedLineLayer, 'line-width', props(line), 9));
+    expect(valueOf(groundLineLayer, 'line-width', props(line), 9)).toBe(5);
+  });
+
+  it('keys each ground by its place, the id its hover is written under', () => {
+    const features = buildGroundFeatures(buildGroundedPlaces([square, bridge], grounds, new Set())).features;
+    expect(features.map(f => f.properties?.[GROUND_PROMOTE_ID])).toEqual([square.id, bridge.id]);
+  });
+
+  it('rings a hovered pin only until its ground is drawn: Meidan Emam at 10, not at 16', () => {
+    const hoverLayers = SCENE_OVERLAY_ORDER.filter(layer => layer.source === SCENE_SOURCES.hover);
+    expect(hoverLayers).toHaveLength(2);
+    const [atPin] = buildPointsHoverData([{ coordinates: SQUARE_GROUND.pin, untilZoom: 11 }]).features;
+    const [plain] = buildPointsHoverData([[51.6772, 32.6548]]).features;
+    for (const layer of hoverLayers) {
+      expect([10, 16].map(zoom => isDrawn(layer, props(atPin), zoom))).toEqual([true, false]);
+      expect(isDrawn(layer, props(plain), 16)).toBe(true);
+    }
+  });
+});
+
+describe('how much ground a place covers', () => {
+  // Red Square inside the Kremlin and Red Square's outline, both near 55.75° N.
+  const box = (w: number, s: number, e: number, n: number): DrawnGround['geometry'] => ({
+    type: 'MultiPolygon', coordinates: [[[[w, s], [e, s], [e, n], [w, n], [w, s]]]],
+  });
+
+  it('orders an outline inside another before it, and a line before both', () => {
+    const redSquare = groundSize(box(37.619, 55.753, 37.623, 55.756));
+    const kremlin = groundSize(box(37.610, 55.747, 37.625, 55.757));
+    expect(redSquare).toBeGreaterThan(0);
+    expect(redSquare).toBeLessThan(kremlin);
+    expect(groundSize(BRIDGE_GROUND.geometry)).toBe(0);
+  });
+
+  it('ranks an outline inside another the smaller wherever either ring starts', () => {
+    // The outer ring starts on its northern edge, the inner one on its southern.
+    const outer: DrawnGround['geometry'] = {
+      type: 'MultiPolygon', coordinates: [[[[0, 56], [0, 55], [1, 55], [1, 56], [0, 56]]]],
+    };
+    const inner = box(0.0001, 55.0001, 0.9999, 55.9999);
+    expect(groundSize(inner)).toBeLessThan(groundSize(outer));
+  });
+
+  it('leaves out an outline\'s hole', () => {
+    const holed: DrawnGround['geometry'] = {
+      type: 'MultiPolygon',
+      coordinates: [[
+        [[0, 0], [4, 0], [4, 4], [0, 4], [0, 0]],
+        [[1, 1], [3, 1], [3, 3], [1, 3], [1, 1]],
+      ]],
+    };
+    expect(groundSize(holed)).toBeCloseTo(groundSize(box(0, 0, 4, 4)) * 0.75, 6);
   });
 });

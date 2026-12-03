@@ -9,12 +9,13 @@
  */
 
 import { useState } from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, alpha } from '@mui/material';
 import { useHoverSelector } from '../../hooks/useHoverContext';
 import { ImageCreditLine } from '../shared/ImageCreditLine';
 import { PlaceSubtitle } from '../shared/PlaceSubtitle';
 import { TreasuresInsideChip } from '../shared/TreasuresInsideChip';
 import { FindsOnViewChip } from '../shared/FindsOnViewChip';
+import { GroundPlacesList } from '../experienceMarkers/GroundChooser';
 
 export function DiscoverHoverCard() {
   const hoverPreview = useHoverSelector(s => s.hoverPreview);
@@ -32,9 +33,11 @@ export function DiscoverHoverCard() {
         zIndex: 3,
         width: 260,
         maxWidth: 'calc(100% - 24px)',
-        backgroundColor: 'rgba(255,255,255,0.97)',
+        // The theme's surface, so the card's text is read on it in either theme.
+        bgcolor: theme => alpha(theme.palette.background.paper, 0.97),
         backdropFilter: 'blur(10px)',
-        border: '1px solid rgba(0,0,0,0.08)',
+        border: 1,
+        borderColor: 'divider',
         borderRadius: 2,
         overflow: 'hidden',
         boxShadow: '0 10px 30px rgba(0,0,0,0.20)',
@@ -67,20 +70,27 @@ export function DiscoverHoverCard() {
       <Box sx={{ p: 1, display: 'flex', flexDirection: 'column', gap: 0.25 }}>
         {/* Wherever the work appears, including here. */}
         {picture && <ImageCreditLine credit={hoverPreview.imageCredit} surface="line" />}
-        <Typography variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.2 }} noWrap>
-          {hoverPreview.experienceName}
-        </Typography>
-        <PlaceSubtitle subtitle={hoverPreview.subtitle} />
-        {Boolean(hoverPreview.kindName || hoverPreview.treasureCount || hoverPreview.findsCount) && (
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, minWidth: 0 }}>
-            {hoverPreview.kindName && (
-              <Typography variant="caption" sx={{ color: 'text.secondary', opacity: 0.85 }} noWrap>
-                {hoverPreview.kindName}
-              </Typography>
+        {/* Outlines overlap under the pointer: every place there, and a click asks which (#2776). */}
+        {hoverPreview.placesHere && hoverPreview.placesHere.length > 1 ? (
+          <GroundPlacesList places={hoverPreview.placesHere} />
+        ) : (
+          <>
+            <Typography variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.2 }} noWrap>
+              {hoverPreview.experienceName}
+            </Typography>
+            <PlaceSubtitle subtitle={hoverPreview.subtitle} />
+            {Boolean(hoverPreview.kindName || hoverPreview.treasureCount || hoverPreview.findsCount) && (
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, minWidth: 0 }}>
+                {hoverPreview.kindName && (
+                  <Typography variant="caption" sx={{ color: 'text.secondary', opacity: 0.85 }} noWrap>
+                    {hoverPreview.kindName}
+                  </Typography>
+                )}
+                <TreasuresInsideChip count={hoverPreview.treasureCount} kindId={hoverPreview.kindId} />
+                <FindsOnViewChip count={hoverPreview.findsCount} />
+              </Box>
             )}
-            <TreasuresInsideChip count={hoverPreview.treasureCount} kindId={hoverPreview.kindId} />
-            <FindsOnViewChip count={hoverPreview.findsCount} />
-          </Box>
+          </>
         )}
       </Box>
       <style>{`

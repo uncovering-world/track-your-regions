@@ -14,15 +14,16 @@
  */
 
 import { useMemo, useState } from 'react';
-import { Box, Typography, keyframes } from '@mui/material';
+import { Box, Typography, alpha, keyframes } from '@mui/material';
 import type { MapRef } from 'react-map-gl/maplibre';
-import { useHoverSelector } from '../../hooks/useHoverContext';
+import { useHoverSelector, type HoverPreview } from '../../hooks/useHoverContext';
 import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
 import { ImageCreditLine } from '../shared/ImageCreditLine';
 import { PlaceSubtitle } from '../shared/PlaceSubtitle';
 import { TreasuresInsideChip } from '../shared/TreasuresInsideChip';
 import { FindsOnViewChip } from '../shared/FindsOnViewChip';
 import { useVisitedExperiences } from '../../hooks/useVisitedExperiences';
+import { GroundPlacesList } from '../experienceMarkers/GroundChooser';
 
 /**
  * The card's entrance, defined next to the thing that plays it.
@@ -89,9 +90,11 @@ export function HoverPreviewCard({ mapRef, mapLoaded }: HoverPreviewCardProps) {
         zIndex: 3,
         width: 260,
         maxWidth: 'calc(100% - 32px)',
-        backgroundColor: 'rgba(255,255,255,0.97)',
+        // The theme's surface, so the card's text is read on it in either theme.
+        bgcolor: theme => alpha(theme.palette.background.paper, 0.97),
         backdropFilter: 'blur(10px)',
-        border: '1px solid rgba(0,0,0,0.08)',
+        border: 1,
+        borderColor: 'divider',
         borderRadius: 2,
         overflow: 'hidden',
         boxShadow: '0 10px 30px rgba(0,0,0,0.20)',
@@ -131,27 +134,40 @@ export function HoverPreviewCard({ mapRef, mapLoaded }: HoverPreviewCardProps) {
           </Typography>
         )}
         {image && <ImageCreditLine credit={hoverPreview.imageCredit} surface="line" />}
-        <Typography variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.2 }} noWrap>
-          {hoverPreview.experienceName}
-        </Typography>
-        <PlaceSubtitle subtitle={hoverPreview.subtitle} />
-        <Typography variant="caption" sx={{ color: 'text.secondary', lineHeight: 1.2 }} noWrap>
-          {hoverPreview.locationName || 'Primary location'}
-        </Typography>
-        {hoverPreview.castGroup && <SeenWorkLine experienceId={hoverPreview.experienceId} />}
-        {Boolean(hoverPreview.kindName || hoverPreview.treasureCount || hoverPreview.findsCount) && (
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, minWidth: 0 }}>
-            {hoverPreview.kindName && (
-              <Typography variant="caption" sx={{ color: 'text.secondary', opacity: 0.85 }} noWrap>
-                {hoverPreview.kindName}
-              </Typography>
-            )}
-            <TreasuresInsideChip count={hoverPreview.treasureCount} kindId={hoverPreview.kindId} />
-            <FindsOnViewChip count={hoverPreview.findsCount} />
-          </Box>
-        )}
+        {/* Outlines overlap under the pointer: every place there, under the
+            first one's picture, and a click asks which (#2776). */}
+        {hoverPreview.placesHere && hoverPreview.placesHere.length > 1
+          ? <GroundPlacesList places={hoverPreview.placesHere} />
+          : <OnePlace preview={hoverPreview} />}
       </Box>
     </Box>
+  );
+}
+
+/** The card's body for one place: what a pin's hover names. */
+function OnePlace({ preview: hoverPreview }: { preview: HoverPreview }) {
+  return (
+    <>
+      <Typography variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.2 }} noWrap>
+        {hoverPreview.experienceName}
+      </Typography>
+      <PlaceSubtitle subtitle={hoverPreview.subtitle} />
+      <Typography variant="caption" sx={{ color: 'text.secondary', lineHeight: 1.2 }} noWrap>
+        {hoverPreview.locationName || 'Primary location'}
+      </Typography>
+      {hoverPreview.castGroup && <SeenWorkLine experienceId={hoverPreview.experienceId} />}
+      {Boolean(hoverPreview.kindName || hoverPreview.treasureCount || hoverPreview.findsCount) && (
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, minWidth: 0 }}>
+          {hoverPreview.kindName && (
+            <Typography variant="caption" sx={{ color: 'text.secondary', opacity: 0.85 }} noWrap>
+              {hoverPreview.kindName}
+            </Typography>
+          )}
+          <TreasuresInsideChip count={hoverPreview.treasureCount} kindId={hoverPreview.kindId} />
+          <FindsOnViewChip count={hoverPreview.findsCount} />
+        </Box>
+      )}
+    </>
   );
 }
 

@@ -38,6 +38,8 @@ function fakeMap(under: () => MapGeoJSONFeature[]) {
     getLayer: vi.fn((id: string) => ({ id })),
     queryRenderedFeatures: vi.fn(() => under()),
     getCanvas: () => ({ style: {} as CSSStyleDeclaration }),
+    getSource: vi.fn(() => undefined),
+    setFeatureState: vi.fn(),
   };
   const emit = (event: string, layer: string | undefined, payload: unknown) => {
     for (const fn of handlers.get(key(event, layer)) ?? []) fn(payload);

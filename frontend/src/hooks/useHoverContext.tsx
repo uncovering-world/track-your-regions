@@ -55,8 +55,24 @@ export interface HoverPreview {
    * each the work, so the card says when the traveller has seen it.
    */
   castGroup?: boolean;
+  /**
+   * Every place whose outline or line is under the pointer, smallest first,
+   * where there are two or more (#2776): Red Square and the Kremlin and Red
+   * Square it lies inside. The card lists them, under the first one's picture.
+   */
+  placesHere?: ReadonlyArray<PlaceHere>;
   longitude: number;
   latitude: number;
+}
+
+/** A place in a hover card's list of the places under the pointer. */
+export interface PlaceHere {
+  experienceId: number;
+  name: string;
+  /** Every kind of the place, as the hover card names them. */
+  kindName: string | null;
+  /** The colour its ground and its pin are drawn in. */
+  color: string;
 }
 
 export interface HoverState {

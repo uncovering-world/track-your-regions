@@ -21,13 +21,14 @@ import { useEffect } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import { isWebGLAvailable } from '../../utils/webgl';
 import { MAP_STYLE, OSM_ATTRIBUTION_CONTROL } from '../../constants/mapStyles';
-import { addDiscoverMapLayers, LAYER_CLUSTERS } from './discoverMapLayers';
+import { addDiscoverMapLayers, LAYER_CLUSTERS, OVER_THE_GROUNDS } from './discoverMapLayers';
 import {
   SCENE_SOURCES, LAYER_MARKERS, LAYER_HIGHLIGHT_POINT, MARKER_LAYERS, addSplitPinImages,
   EMPTY_FC, buildPointHoverData,
 } from '../experienceMarkers/scene';
-import { wireGroundClicks } from '../experienceMarkers/useGroundClicks';
-import { POINTER_LAYERS } from '../experienceMarkers/markerUnderPointer';
+import {
+  groundHoverKey, markHoveredGround, placeIds, wireGroundHover, type GroundUnder,
+} from '../experienceMarkers/groundPointer';
 
 export interface DiscoverMapWiring {
   /** Where the map is mounted; nothing is built until it exists. */
@@ -44,8 +45,11 @@ export interface DiscoverMapWiring {
   selectedFromMapIdRef: React.MutableRefObject<number | null>;
   /** Set when the reader moved the camera themself, including a cluster click. */
   movedByReaderRef: React.MutableRefObject<boolean>;
-  /** Hover from the map, reported to the list with the pin's point. */
-  mapHoverCallbackRef: React.MutableRefObject<(id: number | null, at?: [number, number]) => void>;
+  /**
+   * Hover from the map, reported to the list with the pin's point, or with the
+   * pointer and every place under it where it is on their outlines (#2776).
+   */
+  mapHoverCallbackRef: React.MutableRefObject<(id: number | null, at?: [number, number], placesHere?: GroundUnder[]) => void>;
   /** Hover on a highlight dot, reported with the location it belongs to. */
   highlightHoverCallbackRef: React.MutableRefObject<(locationId: number | null) => void>;
   onSelectExperience: (id: number) => void;
@@ -145,16 +149,35 @@ export function useDiscoverMap({
       // See `docs/tech/maplibre-patterns.md` § One listener per registration.
       map.on('click', onMarkerClick);
 
-      // A click inside an outline, or on a line, selects its place as its pin
-      // does (#2652); a pin, a dot or a bubble drawn over it answers for itself.
-      wireGroundClicks(map, (id) => {
-        selectedFromMapIdRef.current = id;
-        onSelectExperience(id);
-      }, [...POINTER_LAYERS, LAYER_CLUSTERS]);
-
       // Two trackers, one ring: each hover dedupes on its own, so a handler that
       // ends one of them must hand the ring to the other rather than keep it.
       let mapCurrentHighlightLocId: number | null = null;
+
+      // ── Ground hover: an outline or a line answers as its pin (#2776) ──
+      // In `mapCurrentHoveredKey`'s key space, and registered ahead of the
+      // pins' leaves: a move from a pin onto an outline is the ground's first,
+      // and the leaves below stand aside for a hover the ground has taken. A
+      // click is `GroundChooser`'s, rendered beside the map.
+      wireGroundHover(map, {
+        over: (places, at) => {
+          const key = groundHoverKey(places);
+          if (key === mapCurrentHoveredKey) return;
+          mapCurrentHoveredKey = key;
+          // No ring: from its zoom the place has no pin, and its ground is
+          // drawn stronger instead (#2772).
+          setHoverRing(null);
+          markHoveredGround(map, placeIds(places));
+          mapHoverCallbackRef.current?.(places[0].experienceId, at, places);
+        },
+        off: () => {
+          if (!mapCurrentHoveredKey?.startsWith('ground:')) return;
+          mapCurrentHoveredKey = null;
+          markHoveredGround(map, []);
+          mapHoverCallbackRef.current?.(null);
+        },
+      }, OVER_THE_GROUNDS);
+      /** Whether the hover is the ground's, taken in this very move. */
+      const onTheGround = () => mapCurrentHoveredKey?.startsWith('ground:') === true;
 
       /**
        * The one writer of the hover ring's source *here*; `null` takes it off.
@@ -243,6 +266,8 @@ export function useDiscoverMap({
       // carry the same check and the reasoning behind it.
       const onMarkerMouseLeave = (e: maplibregl.MapLayerMouseEvent) => {
         const fromAMove = e.originalEvent?.type === 'mousemove';
+        // Off the pin onto an outline: the ground's hover, which ran first, holds.
+        if (fromAMove && onTheGround()) return;
         const pin = fromAMove ? markerAt(e.point) : null;
         if (pin && keyOf(pin) === mapCurrentHoveredKey) return;
         mapCurrentHoveredKey = null;
@@ -293,7 +318,7 @@ export function useDiscoverMap({
       // above do about clusters.
       map.on('mouseleave', LAYER_CLUSTERS, (e: maplibregl.MapLayerMouseEvent) => {
         const fromAMove = e.originalEvent?.type === 'mousemove';
-        if (fromAMove && (markerAt(e.point) || highlightDotAt(e.point))) return;
+        if (fromAMove && (markerAt(e.point) || highlightDotAt(e.point) || onTheGround())) return;
         map.getCanvas().style.cursor = '';
       });
 
@@ -317,6 +342,7 @@ export function useDiscoverMap({
 
       map.on('mouseleave', LAYER_HIGHLIGHT_POINT, (e) => {
         mapCurrentHighlightLocId = null;
+        if (e.originalEvent?.type === 'mousemove' && onTheGround()) return;
 
         // The mirror of the case above. These dots overlap the pins of every
         // other object in pixels and never in meaning, and the marker handlers

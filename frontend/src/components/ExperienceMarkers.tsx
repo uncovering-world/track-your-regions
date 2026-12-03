@@ -23,10 +23,15 @@
  *
  * Interaction model (imperative via useMap(), in `useMarkerInteractions`):
  *   - Hover marker on map  → popup + orange ring + highlight list item
- *   - Hover card in list   → orange ring on map
+ *   - Hover an outline or a line → the same, with its ground drawn stronger
+ *                            in place of the ring, and every place listed
+ *                            where outlines overlap
+ *   - Hover card in list   → orange ring on map, or the place's ground drawn
+ *                            stronger from its zoom
  *   - Click marker         → toggle selected experience in list, and keep the
  *                            view
- *   - Click inside an outline, or on a line → the same as its pin's click
+ *   - Click inside an outline, or on a line → the same as its pin's click, or
+ *                            a menu of the places there where outlines overlap
  *   - Click list item      → fly-to marker location(s), or frame the outline
  */
 
@@ -34,8 +39,9 @@ import { useEffect, useMemo, useRef, useCallback } from 'react';
 import { useMap, Source, Layer } from 'react-map-gl/maplibre';
 import * as maplibregl from 'maplibre-gl';
 import { buildExperienceMarkers, buildGroundedPlaces, representablePlaces } from './experienceMarkers/buildMarkers';
-import { buildGroundFeatures, GROUND_ORDER, SOURCE_GROUND } from './experienceMarkers/groundLayers';
-import { useGroundClicks } from './experienceMarkers/useGroundClicks';
+import { buildGroundFeatures, GROUND_ORDER, GROUND_PROMOTE_ID, SOURCE_GROUND } from './experienceMarkers/groundLayers';
+import { markHoveredGround } from './experienceMarkers/groundPointer';
+import { GroundChooser } from './experienceMarkers/GroundChooser';
 import { partOfPin } from './experienceMarkers/partOfPin';
 import { GroundCredit } from './experienceMarkers/GroundCredit';
 import { ownPoint } from '../utils/placePosition';
@@ -108,6 +114,7 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     experiences,
     experiencesLoading,
     selectedExperienceId,
+    setSelectedExperienceId,
     toggleSelectedExperience,
     openPoint,
     flyToExperienceId,
@@ -282,6 +289,8 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
   // ── Imperative event handlers (registered on the map, not rendered) ──
   const locationsByExpRef = useRef(locationsByExperience);
   locationsByExpRef.current = locationsByExperience;
+  const groundsRef = useRef(groundsByExperience);
+  groundsRef.current = groundsByExperience;
   const getLocation = useCallback(
     (experienceId: number, locationId: number) => locationsByExpRef.current[experienceId]?.find(loc => loc.id === locationId),
     [],
@@ -297,10 +306,6 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     })));
     return true;
   }, [openPoint, getExperienceById]);
-
-  // A click inside an outline, or on a line, is its pin's click (#2652); a pin
-  // drawn over the outline answers for itself.
-  useGroundClicks(mapRef?.getMap(), toggleSelectedExperience);
 
   useMarkerInteractions({
     mapRef,
@@ -323,6 +328,11 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
   // the `expId == null` clear too, leaving the previous row's ring lit with
   // nothing left to take it down.
   const updateHoverFromList = useCallback((expId: number | null, locId: number | null) => {
+    // A row's place is marked on its outline or line from its zoom, where it
+    // has no pin to ring (#2772); a part's row names a point, never the ground.
+    const map = mapRefLatest.current?.getMap();
+    const drawnAsGround = expId != null && locId == null && groundsRef.current[expId]?.geometry != null;
+    if (map) markHoveredGround(map, drawnAsGround ? [expId] : []);
     if (expId == null) {
       setHoverData(EMPTY_FC);
       setHoverPreview(null);
@@ -373,7 +383,11 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
     // no aggregate standing in for them and nothing to resolve asynchronously, so
     // the rings land where the markers are whether or not they are currently
     // drawn — below HEATMAP_MAX_ZOOM the heat is what shows there instead.
-    setHoverData(buildPointsHoverData(objectMarkers.map(m => [m.longitude, m.latitude])));
+    // A pin standing for its ground is ringed only while it is drawn (#2772).
+    setHoverData(buildPointsHoverData(objectMarkers.map(m => ({
+      coordinates: [m.longitude, m.latitude] as [number, number],
+      untilZoom: m.ground?.geometry ? m.ground.shape_min_zoom : undefined,
+    }))));
   }, [getExperienceById, setHoverPreview, shownPlacesFor, setHoverData]);
 
   // Drive list → map hover, straight from the store. Subscribed rather than
@@ -472,10 +486,14 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
 
       {/* An area or a line as itself from its zoom, under the pins: a place on
           the edge of a square keeps its pin over the outline (#2652). */}
-      <Source id={SOURCE_GROUND} type="geojson" data={groundGeoJson}>
+      <Source id={SOURCE_GROUND} type="geojson" data={groundGeoJson} promoteId={GROUND_PROMOTE_ID}>
         {GROUND_ORDER.map(layer => <Layer key={layer.id} {...layer} />)}
       </Source>
       <GroundCredit map={mapRef?.getMap()} />
+      {/* A click inside an outline, or on a line, is its pin's click (#2652),
+          and where outlines overlap it asks which (#2776); a pin drawn over
+          the outline answers for itself. */}
+      <GroundChooser map={mapRef?.getMap()} open={toggleSelectedExperience} choose={setSelectedExperienceId} />
 
       {/* Main markers source — heatmap below the threshold, markers above it */}
       <Source
@@ -500,9 +518,10 @@ export function ExperienceMarkers({ regionId }: ExperienceMarkersProps) {
         <Layer {...hoverRingLayer} />
       </Source>
 
-      {/* Popup styles */}
+      {/* Popup styles: MapLibre draws the popup white in either theme, so its text is dark in either. */}
       <style>{`
         .exp-marker-popup .maplibregl-popup-content {
+          color: rgba(0,0,0,0.87);
           padding: 6px 10px;
           font-size: 12px;
           font-family: "Figtree", sans-serif;

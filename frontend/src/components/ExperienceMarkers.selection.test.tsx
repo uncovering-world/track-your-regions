@@ -95,13 +95,13 @@ describe('a selected square standing on its outline', () => {
   it('is ringed at its pin only until its outline is drawn, and marked on its outline', () => {
     const { highlight, ground } = drawWithSelected(MEIDAN_EMAM.id);
     expect(highlight).toEqual([{ locationId: null, name: null, untilZoom: 11 }]);
-    expect(ground).toEqual([true, true]);
+    expect(ground).toEqual([true]);
   });
 
   it('leaves its outline plain while another place is selected, whose ring stays at every zoom', () => {
     const { highlight, ground } = drawWithSelected(SHAH_MOSQUE.id);
     expect(highlight).toEqual([{ locationId: null, name: null }]);
-    expect(ground).toEqual([false, false]);
+    expect(ground).toEqual([false]);
   });
 
   it('is ringed at its pin at every zoom while its outline is on the way, and draws no outline (ADR-0241)', () => {
