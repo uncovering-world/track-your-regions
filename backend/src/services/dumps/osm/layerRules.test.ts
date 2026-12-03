@@ -16,6 +16,7 @@ const { currentLayerRules, keptLayer, LAYER_STYLE, layerInputs, layerRulesOf, wh
 const { drawnFile, selectionFile } = await import('./layerSelection.js');
 const { LINED_ITEMS_SQL } = await import('../../../db/pathWriter.js');
 const { SURFACED_ITEMS_SQL } = await import('../../sync/osm/siteOutlines.js');
+const { STREET_LINED_ITEMS_SQL } = await import('../../sync/osm/streetLines.js');
 
 /** The selection before a World Heritage site's area was read by its number (ADR-0233): the same, without `ref:whc`. */
 const withoutRefWhc = (selection: string) => selection.split('\n').filter(line => line !== 'nwr/ref:whc').join('\n');
@@ -42,6 +43,7 @@ describe('the digest of what the layer is cut by', () => {
     expect(layerRulesOf({ ...inputs, cut: { ...inputs.cut, pinned: [] } })).not.toBe(current);
     expect(layerRulesOf({ ...inputs, drawnRecords: { ...inputs.drawnRecords, lined: offeredOnly(inputs.drawnRecords.lined) } })).not.toBe(current);
     expect(layerRulesOf({ ...inputs, drawnRecords: { ...inputs.drawnRecords, surfaced: offeredOnly(inputs.drawnRecords.surfaced) } })).not.toBe(current);
+    expect(layerRulesOf({ ...inputs, drawnRecords: { ...inputs.drawnRecords, streetLined: offeredOnly(inputs.drawnRecords.streetLined) } })).not.toBe(current);
   });
 
   it('is read from the style on disk and the files the style is handed', async () => {
@@ -50,7 +52,7 @@ describe('the digest of what the layer is cut by', () => {
     expect(inputs.selection).toBe(selectionFile());
     expect(inputs.drawn).toBe(drawnFile());
     expect(inputs.selection).toContain('nwr/ref:whc\n');
-    expect(inputs.drawnRecords).toEqual({ lined: LINED_ITEMS_SQL, surfaced: SURFACED_ITEMS_SQL });
+    expect(inputs.drawnRecords).toEqual({ lined: LINED_ITEMS_SQL, surfaced: SURFACED_ITEMS_SQL, streetLined: STREET_LINED_ITEMS_SQL });
     expect(await currentLayerRules()).toBe(layerRulesOf(inputs));
   });
 });
@@ -79,8 +81,15 @@ describe('what the layer in place needs', () => {
 
   it('needs a build when it kept whole the objects of the offered records only', async () => {
     const inputs = await layerInputs();
-    const offered = { lined: offeredOnly(inputs.drawnRecords.lined), surfaced: offeredOnly(inputs.drawnRecords.surfaced) };
+    const offered = { ...inputs.drawnRecords, lined: offeredOnly(inputs.drawnRecords.lined), surfaced: offeredOnly(inputs.drawnRecords.surfaced) };
     latest.row = { dumpDate: '2026-12-02', swappedAt: new Date('2026-12-02T22:32:02Z'), rules: layerRulesOf({ ...inputs, drawnRecords: offered }) };
+    expect(await keptLayer()).toMatchObject({ needs: 'rebuild' });
+  });
+
+  it("needs a build when it was cut before it kept a street's objects whole for its line (ADR-0240)", async () => {
+    const inputs = await layerInputs();
+    const before = Object.fromEntries(Object.entries(inputs.drawnRecords).filter(([name]) => name !== 'streetLined'));
+    latest.row = { dumpDate: '2026-12-03', swappedAt: new Date('2026-12-03T05:36:06Z'), rules: layerRulesOf({ ...inputs, drawnRecords: before as typeof inputs.drawnRecords }) };
     expect(await keptLayer()).toMatchObject({ needs: 'rebuild' });
   });
 

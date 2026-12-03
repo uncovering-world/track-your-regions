@@ -17,6 +17,7 @@ import { linedItems } from '../../../db/pathWriter.js';
 import { OSM_KEEP_WKT } from '../../sync/archaeology/siteClasses.js';
 import { BRIDGES_SOURCE_ID } from '../../sync/bridges/source.js';
 import { surfacedItems } from '../../sync/osm/siteOutlines.js';
+import { streetLinedItems } from '../../sync/osm/streetLines.js';
 import type { KeepWkt } from '../../sync/osm/types.js';
 import { CopyRefusal, pageNameFromUrl, PageCopy } from '../../wikivoyageExtract/pageCopy.js';
 import { parseMapshapes } from '../../wikivoyageExtract/parser.js';
@@ -123,6 +124,8 @@ export interface DrawnItems {
   lined: string[];
   /** The items of the squares Squares & streets admits, passed or waiting for a curator, whose area is their outline (ADR-0232 decision 2, ADR-0235, `siteOutlines.ts`). */
   surfaced: string[];
+  /** The items of the streets and promenades Squares & streets admits, passed or waiting for a curator, whose ways, relations and pedestrian areas are their line (ADR-0240, `streetLines.ts`). */
+  streetLined: string[];
 }
 
 /**
@@ -138,10 +141,11 @@ export interface DrawnItems {
  * dams and aqueducts Bridges & engineering marvels admits, whose line is
  * read from the layer after the swap and places them (ADR-0212), and the
  * items of the squares Squares & streets admits, whose area is read as their
- * outline after the swap (ADR-0232 decision 2): an arrival still waiting for
+ * outline after the swap (ADR-0232 decision 2), and the items of the streets
+ * and promenades it admits, whose ways and relations are read as their line
+ * after the swap, wherever they run (ADR-0240): an arrival still waiting for
  * a curator among them, so a waiting square's card shows its surface and a
- * waiting bridge holds its line for its placement (ADR-0235); no card draws a
- * line yet (#1969).
+ * waiting bridge or street holds its line for its placement (ADR-0235).
  * Those are no region's, so the store of region shapes never reads them.
  */
 export async function drawnItems(): Promise<DrawnItems> {
@@ -153,7 +157,8 @@ export async function drawnItems(): Promise<DrawnItems> {
   const listed = new Set(await mapshapeItems(titles.filter((title): title is string => title !== null)));
   const lined = await linedItems(BRIDGES_SOURCE_ID);
   const surfaced = await surfacedItems();
-  return { named: [...named].sort(), listed: [...listed].filter(item => !named.has(item)).sort(), lined, surfaced };
+  const streetLined = await streetLinedItems();
+  return { named: [...named].sort(), listed: [...listed].filter(item => !named.has(item)).sort(), lined, surfaced, streetLined };
 }
 
 /**

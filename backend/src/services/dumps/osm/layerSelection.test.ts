@@ -6,7 +6,8 @@ import { describe, expect, it, vi } from 'vitest';
  * the objects the catalogue names, as `osmium getid` names them.
  */
 
-const query = vi.fn();
+// A statement no test answers lists nothing.
+const query = vi.fn(async (..._args: unknown[]) => ({ rows: [] as unknown[] }));
 vi.mock('../../../db/index.js', () => ({ pool: { query: (...args: unknown[]) => query(...args) } }));
 
 // The kept copy of English Wikivoyage, as the build reads it: null while none is kept.
@@ -102,8 +103,8 @@ describe('the layer selection', () => {
       { item: 'commons:Test_region.map', source_url: null },
       { item: null, source_url: null },
     ] }).mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] });
-    expect(await drawnItems()).toEqual({ named: ['Q1000001', 'Q1000002'], listed: [], lined: [], surfaced: [] });
-    const [sql] = query.mock.calls.at(-3) as [string];
+    expect(await drawnItems()).toEqual({ named: ['Q1000001', 'Q1000002'], listed: [], lined: [], surfaced: [], streetLined: [] });
+    const [sql] = query.mock.calls.at(-4) as [string];
     expect(sql).toMatch(/FROM region_import_state/);
   });
 
@@ -121,7 +122,7 @@ describe('the layer selection', () => {
     ] }).mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] });
     // Q1000001 is listed too, and counted once, as the item an import names.
     expect(await drawnItems()).toEqual({
-      named: ['Q1000001', 'Q1000002'], listed: ['Q1000003', 'Q1000004', 'Q1000005'], lined: [], surfaced: [],
+      named: ['Q1000001', 'Q1000002'], listed: ['Q1000003', 'Q1000004', 'Q1000005'], lined: [], surfaced: [], streetLined: [],
     });
   });
 
@@ -129,15 +130,15 @@ describe('the layer selection', () => {
     pages.wikitext = null;
     query.mockResolvedValueOnce({ rows: [{ item: 'Q1000001', source_url: 'https://en.wikivoyage.org/wiki/Test_Land' }] })
       .mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] });
-    expect(await drawnItems()).toEqual({ named: ['Q1000001'], listed: [], lined: [], surfaced: [] });
+    expect(await drawnItems()).toEqual({ named: ['Q1000001'], listed: [], lined: [], surfaced: [], streetLined: [] });
   });
 
   it('draws whole the objects of each bridge, tunnel or dam Bridges & engineering marvels admits, waiting or passed, whose line places it (ADR-0212, ADR-0235)', async () => {
     pages.wikitext = null;
     query.mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [{ item: 'Q44440' }, { item: 'Q297871' }] })
       .mockResolvedValueOnce({ rows: [] });
-    expect(await drawnItems()).toEqual({ named: [], listed: [], lined: ['Q44440', 'Q297871'], surfaced: [] });
-    const [sql, params] = query.mock.calls.at(-2) as [string, unknown[]];
+    expect(await drawnItems()).toEqual({ named: [], listed: [], lined: ['Q44440', 'Q297871'], surfaced: [], streetLined: [] });
+    const [sql, params] = query.mock.calls.at(-3) as [string, unknown[]];
     expect(params).toEqual([8]);
     expect(sql).toMatch(/m\.source_id = \$1 AND m\.admission <> 'refused' AND m\.kind_id IS NOT NULL/);
     expect(sql).not.toMatch(/curation_state/);
@@ -148,10 +149,22 @@ describe('the layer selection', () => {
     // Naqsh-e Jahan Square's item.
     query.mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] })
       .mockResolvedValueOnce({ rows: [{ item: 'Q4519' }] });
-    expect(await drawnItems()).toEqual({ named: [], listed: [], lined: [], surfaced: ['Q4519'] });
-    const [sql, params] = query.mock.calls.at(-1) as [string, unknown[]];
+    expect(await drawnItems()).toEqual({ named: [], listed: [], lined: [], surfaced: ['Q4519'], streetLined: [] });
+    const [sql, params] = query.mock.calls.at(-2) as [string, unknown[]];
     expect(params).toEqual([9]);
     expect(sql).toMatch(/m\.type = 'square' AND m\.admission <> 'refused' AND m\.kind_id IS NOT NULL/);
+    expect(sql).not.toMatch(/curation_state/);
+  });
+
+  it('draws whole the objects of each street and promenade Squares & streets admits, waiting or passed, whose ways and relations are its line (ADR-0240)', async () => {
+    pages.wikitext = null;
+    // La Rambla's and Nevsky Prospect's items.
+    query.mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({ rows: [{ item: 'Q382500' }, { item: 'Q850593' }] });
+    expect(await drawnItems()).toEqual({ named: [], listed: [], lined: [], surfaced: [], streetLined: ['Q382500', 'Q850593'] });
+    const [sql, params] = query.mock.calls.at(-1) as [string, unknown[]];
+    expect(params).toEqual([9]);
+    expect(sql).toMatch(/m\.type IN \('street', 'promenade'\) AND m\.admission <> 'refused' AND m\.kind_id IS NOT NULL/);
     expect(sql).not.toMatch(/curation_state/);
   });
 });

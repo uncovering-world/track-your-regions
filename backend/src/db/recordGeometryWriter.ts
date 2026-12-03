@@ -4,9 +4,10 @@
  * (ADR-0069). Its callers: Archaeology's run for the dig outline it read, of a
  * site it admits (`services/sync/experienceUpsert.ts`) and of one it refuses
  * (`services/sync/archaeology/refusedOutlines.ts`, ADR-0236), the layer build
- * for the lines of Bridges & engineering marvels (`db/pathWriter.ts`), and the
- * layer build for a World Heritage site's and a square's own outline
- * (`services/sync/osm/siteOutlines.ts`).
+ * for the lines of Bridges & engineering marvels (`db/pathWriter.ts`) and of
+ * Squares & streets' streets and promenades (`services/sync/osm/streetLines.ts`,
+ * ADR-0240), and the layer build for a World Heritage site's and a square's own
+ * outline (`services/sync/osm/siteOutlines.ts`).
  *
  * A writer states what its source reads now, one view per record, and the
  * records whose view it decides; this module writes the difference. A view the
