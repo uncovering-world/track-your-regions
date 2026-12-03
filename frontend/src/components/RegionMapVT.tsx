@@ -38,6 +38,7 @@ import { useTileUrls } from './regionMap/useTileUrls';
 import { useMapFeatureState } from './regionMap/useMapFeatureState';
 import { useMapInteractions, WORLD_ZOOM } from './regionMap/useMapInteractions';
 import { useWorldLayer } from './regionMap/useWorldLayer';
+import { mapOverlaySurface } from '../theme/mapOverlay';
 import {
   hullFillPaint,
   hullOutlinePaint,
@@ -205,17 +206,18 @@ export function RegionMapVT() {
             <IconButton
               onClick={handleGoToParent}
               sx={{
-                backgroundColor: 'rgba(255,255,255,0.98)',
+                backgroundColor: mapOverlaySurface(0.98),
                 backdropFilter: 'blur(8px)',
-                border: '1px solid rgba(0,0,0,0.06)',
+                border: 1,
+                borderColor: 'divider',
                 '&:hover': {
-                  backgroundColor: 'rgba(255,255,255,1)',
+                  backgroundColor: 'background.paper',
                   borderColor: '#0ea5e9',
                 },
                 boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
               }}
             >
-              <ArrowUpwardIcon sx={{ color: '#64748b' }} />
+              <ArrowUpwardIcon sx={{ color: 'text.secondary' }} />
             </IconButton>
           </Tooltip>
         </Box>
@@ -236,7 +238,7 @@ export function RegionMapVT() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: 'rgba(248, 250, 252, 0.92)',
+          backgroundColor: mapOverlaySurface(0.92),
           backdropFilter: 'blur(4px)',
           opacity: tilesReady || tilesStalled ? 0 : 1,
           pointerEvents: tilesReady || tilesStalled ? 'none' : 'auto',
@@ -252,7 +254,7 @@ export function RegionMapVT() {
           }}
         >
           <CircularProgress size={32} sx={{ color: '#6366f1' }} />
-          <Typography variant="body2" sx={{ color: '#64748b', fontWeight: 500 }}>
+          <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 500 }}>
             Loading map...
           </Typography>
         </Box>
@@ -274,11 +276,11 @@ export function RegionMapVT() {
             px: 2,
             py: 1,
             borderRadius: 2,
-            backgroundColor: 'rgba(248, 250, 252, 0.95)',
+            backgroundColor: mapOverlaySurface(0.95),
             boxShadow: 1,
           }}
         >
-          <Typography variant="body2" sx={{ color: '#64748b', fontWeight: 500 }}>
+          <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 500 }}>
             Some map areas are still loading — panning and zooming still work.
           </Typography>
         </Box>
@@ -293,20 +295,21 @@ export function RegionMapVT() {
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 1,
-            backgroundColor: 'rgba(255,255,255,0.95)',
+            backgroundColor: mapOverlaySurface(0.95),
             backdropFilter: 'blur(8px)',
             py: 1,
             px: 2,
             borderRadius: 2,
             boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
-            border: '1px solid rgba(0,0,0,0.06)',
+            border: 1,
+            borderColor: 'divider',
             display: 'flex',
             alignItems: 'center',
             gap: 1.5,
           }}
         >
           <CircularProgress size={16} sx={{ color: '#6366f1' }} />
-          <Typography variant="caption" sx={{ color: '#64748b' }}>
+          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             Loading regions...
           </Typography>
         </Box>
@@ -482,17 +485,19 @@ export function RegionMapVT() {
             position: 'absolute',
             top: 16,
             left: 16,
-            backgroundColor: 'rgba(255,255,255,0.98)',
+            backgroundColor: mapOverlaySurface(0.98),
             backdropFilter: 'blur(8px)',
             p: 1.5,
             px: 2,
             borderRadius: 2,
             maxWidth: 300,
             boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
-            border: '1px solid rgba(0,0,0,0.06)',
+            border: 1,
+            borderColor: 'divider',
           }}
         >
-          <Typography variant="subtitle2" sx={{ fontWeight: 500, color: '#6366f1' }}>
+          {/* The indigo lightened on the dark paper, where the light theme's reads at 3.4:1. */}
+          <Typography variant="subtitle2" sx={{ fontWeight: 500, color: theme => (theme.palette.mode === 'dark' ? '#a5b4fc' : '#6366f1') }}>
             {selectedRegion?.name}
           </Typography>
           {selectedRegion?.hasSubregions && (

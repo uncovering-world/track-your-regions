@@ -27,6 +27,7 @@ import { buildExperienceMarkers, buildGroundedPlaces, representablePlaces } from
 import { buildGroundFeatures, SOURCE_GROUND } from '../experienceMarkers/groundLayers';
 import { GroundCredit } from '../experienceMarkers/GroundCredit';
 import { GroundChooser } from '../experienceMarkers/GroundChooser';
+import { mapOverlaySurface } from '../../theme/mapOverlay';
 import { OVER_THE_GROUNDS } from './discoverMapLayers';
 import { ownPoint } from '../../utils/placePosition';
 import { DiscoverExperienceList } from './DiscoverExperienceList';
@@ -607,7 +608,7 @@ export function DiscoverExperienceView({
               pointerEvents: 'none',
             }}
           >
-            <Box sx={{ textAlign: 'center', bgcolor: 'rgba(255,255,255,0.9)', borderRadius: 2, px: 4, py: 3, boxShadow: 2 }}>
+            <Box sx={{ textAlign: 'center', bgcolor: mapOverlaySurface(0.9), borderRadius: 2, px: 4, py: 3, boxShadow: 2 }}>
               <ExploreIcon sx={{ fontSize: 40, color: 'primary.main', mb: 1 }} />
               <Typography variant="body1" sx={{ fontWeight: 600 }}>
                 Select a kind in the tree

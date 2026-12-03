@@ -152,7 +152,7 @@ export function ExperienceCard({
           flexShrink: 0,
           borderRadius: 1,
           overflow: 'hidden',
-          bgcolor: 'grey.100',
+          bgcolor: 'background.shade100',
           position: 'relative',
         }}
       >

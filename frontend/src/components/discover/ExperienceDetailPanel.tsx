@@ -265,7 +265,7 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
                 maxHeight: 300,
                 objectFit: 'contain',
                 borderRadius: 1.5,
-                bgcolor: 'grey.100',
+                bgcolor: 'background.shade100',
               }}
               // State rather than hiding the element, because the credit has to
               // go with it: a line naming a photographer under a picture the
@@ -317,7 +317,7 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
               sx={{
                 height: 4,
                 borderRadius: 2,
-                bgcolor: 'grey.200',
+                bgcolor: 'background.shade200',
                 '& .MuiLinearProgress-bar': { bgcolor: 'success.main' },
               }}
             />}

@@ -25,6 +25,7 @@ import { useEffect, useRef } from 'react';
 import { Box, Chip } from '@mui/material';
 import type { ExperienceKind } from '../../api/experiences';
 import { kindColor, shortKindName } from '../../utils/kindColors';
+import { mapOverlaySurface } from '../../theme/mapOverlay';
 import type { WorldLayerState } from './useWorldLayer';
 
 export function WorldLayerControls({ world }: { world: WorldLayerState }) {
@@ -145,12 +146,13 @@ function KindChip({ label, color, selected, onClick }: KindChipProps) {
         cursor: 'pointer',
         fontWeight: selected ? 700 : 500,
         color: selected ? '#fff' : 'text.primary',
-        backgroundColor: selected ? color : 'rgba(255,255,255,0.95)',
-        border: `1px solid ${selected ? color : 'rgba(0,0,0,0.10)'}`,
+        backgroundColor: selected ? color : mapOverlaySurface(0.95),
+        border: 1,
+        borderColor: selected ? color : 'divider',
         borderLeft: `3px solid ${color}`,
         backdropFilter: 'blur(8px)',
         boxShadow: '0 2px 8px rgba(0,0,0,0.10)',
-        '&:hover': { backgroundColor: selected ? color : 'rgba(255,255,255,1)' },
+        '&:hover': { backgroundColor: selected ? color : 'background.paper' },
       }}
     />
   );

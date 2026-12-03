@@ -288,7 +288,7 @@ function ExperienceExpandedDetailsComponent({
         pl: 2,
         pr: 2,
         py: 1.5,
-        bgcolor: 'grey.50',
+        bgcolor: 'background.shade50',
         borderBottom: '1px solid',
         borderColor: 'divider',
         // No entrance animation, deliberately, and it was tried twice.
@@ -330,7 +330,7 @@ function ExperienceExpandedDetailsComponent({
             objectFit: 'contain',
             borderRadius: 1,
             mb: 2,
-            bgcolor: 'grey.100',
+            bgcolor: 'background.shade100',
           }}
         />
       )}

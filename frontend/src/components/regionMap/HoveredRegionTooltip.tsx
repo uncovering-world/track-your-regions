@@ -17,6 +17,7 @@ import { useMemo } from 'react';
 import { Box, Typography } from '@mui/material';
 import type { MapRef } from 'react-map-gl/maplibre';
 import { useRegionHoverSelector } from '../../hooks/useRegionHover';
+import { mapOverlaySurface } from '../../theme/mapOverlay';
 
 const REGIONS_SOURCE_LAYER = 'regions';
 
@@ -73,14 +74,15 @@ export function HoveredRegionTooltip({
         position: 'absolute',
         bottom: 16,
         left: 16,
-        backgroundColor: 'rgba(255,255,255,0.98)',
+        backgroundColor: mapOverlaySurface(0.98),
         backdropFilter: 'blur(8px)',
         p: 1.5,
         px: 2,
         borderRadius: 2,
         maxWidth: 300,
         boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
-        border: '1px solid rgba(0,0,0,0.06)',
+        border: 1,
+        borderColor: 'divider',
       }}
     >
       <Typography variant="subtitle2" sx={{ fontWeight: 500 }}>

@@ -237,7 +237,7 @@ export function ArtworksList({
       {displayContents.length > 0 && (
         <Box
           sx={{
-            bgcolor: 'white',
+            bgcolor: 'background.paper',
             borderRadius: 1,
             border: '1px solid',
             borderColor: 'divider',

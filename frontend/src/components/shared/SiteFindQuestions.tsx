@@ -123,7 +123,7 @@ function QuestionGroup({ title, children }: { title: string; children: ReactNode
       <Typography variant="caption" color="text.secondary" sx={{ mb: 1, display: 'block', fontWeight: 600 }}>
         {title}
       </Typography>
-      <Box sx={{ bgcolor: 'white', borderRadius: 1, border: '1px solid', borderColor: 'divider' }}>
+      <Box sx={{ bgcolor: 'background.paper', borderRadius: 1, border: '1px solid', borderColor: 'divider' }}>
         {children}
       </Box>
     </Box>
