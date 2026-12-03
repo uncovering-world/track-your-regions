@@ -4640,7 +4640,13 @@ question (ADR-0030), wired in `publicArt/pipeline.ts`:
    a figure of *The Gates of Hell*. The run then writes each cast's one point on the cast's place,
    under its key (`writeExperienceLocations`, which places it by the place's first record of the
    source), withdraws the point of every cast that left and no other work holds, on every run until
-   it is gone, and gives the work no point of its own. The work holds no coordinate:
+   it is gone, and gives the work no point of its own. A cast the write gave a place of its own is
+   one the run created (`CastsWritten.standing[].created`, #2790): `upsertLandmarkExperience` hands
+   them back as `castsCreated`, and `recordItemOutcome` counts each in the run's `created`, lists it
+   in the changeset as a created place under its key, and keeps the casts' tally, which the closing
+   line words beside the count: "8 created (casts of 3 works)", or "10 created (8 of them casts of
+   3 works)" (`completionMessage`). The work's own row keeps reporting the casts' points among its
+   contents. A cast whose place stood before, as one a second work states too, is none. The work holds no coordinate:
    a whole of copies is `none`, however few and however near its casts
    (`default_shape()`, `db/init/08-ground.sql`), so the Gates of Hell, whose one cast the catalogue
    holds stands at Heimplatz, is no area around it; its pins are its casts' points

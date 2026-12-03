@@ -23,7 +23,9 @@ import { writeCasts } from '../../db/castWriter.js';
 import { NO_CHANGE } from './locationPairing.js';
 import type { SyncProgress, WikidataLandmark, LandmarkCast, ContentsByKind, ContentsDelta } from './types.js';
 import { getSyncStatus, cancelSync } from './syncOrchestrator.js';
-import type { FetchResult, FilteredEntity, ProcessItemResult, SyncRunContext, SyncServiceConfig } from './syncContract.js';
+import type {
+  CreatedCast, FetchResult, FilteredEntity, ProcessItemResult, SyncRunContext, SyncServiceConfig,
+} from './syncContract.js';
 import { admittedExternalIds } from './admission.js';
 import { placesOtherSourcesOffer } from './shownElsewhere.js';
 import {
@@ -380,13 +382,15 @@ async function upsertLandmarkExperience(
   }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt });
 
   let contents: ContentsByKind | undefined;
+  let castsCreated: CreatedCast[] = [];
   if (!context.dryRun) {
     const run = { syncLogId: context.syncLogId, sourceId };
-    const written = casts
+    const { delta: written, created } = casts
       ? await writeWorkOfCasts(experienceId, casts, run, context.onLocationsChanged)
       // At the coordinate the record reports, chosen among the item's for this place (ADR-0204).
-      : await writeWorkInOnePlace(experienceId, landmark.qid, location?.lon ?? landmark.lon, location?.lat ?? landmark.lat, run,
-        context.onLocationsChanged);
+      : { delta: await writeWorkInOnePlace(experienceId, landmark.qid, location?.lon ?? landmark.lon, location?.lat ?? landmark.lat, run,
+        context.onLocationsChanged), created: [] };
+    castsCreated = created;
     // What a street-art place holds, after its point (#2055); the floor's
     // verdict goes with the run's id, as a museum's does.
     const treasures = await classifier.contents?.write(experienceId, landmark.qid, context, credits.fetched);
@@ -410,6 +414,8 @@ async function upsertLandmarkExperience(
     changeSet,
     returnedFromMissing,
     contents,
+    // The casts given a place of their own, which the run counts as created (#2790).
+    ...(castsCreated.length > 0 ? { castsCreated } : {}),
   };
 }
 
@@ -446,12 +452,15 @@ async function placedWrite(
  * longer read withdrawn, and no point of the work's own, which a work that
  * stood in one place before Wikidata named its casts gives up. The work is
  * placed again with a cast whose point changed, since it shows their points.
+ * Answers the casts' points' changes and the casts this write gave a place.
  */
 async function writeWorkOfCasts(
   workId: number, casts: readonly LandmarkCast[], run: LocationWriteRun, onLocationsChanged: (placeId: number) => void,
-): Promise<ContentsDelta> {
+): Promise<{ delta: ContentsDelta; created: CreatedCast[] }> {
   const written = await writeCasts(workId, casts, run);
-  if (!written) return NO_CHANGE;
+  if (!written) return { delta: NO_CHANGE, created: [] };
+  const created = written.standing.filter(cast => cast.created)
+    .map(cast => ({ experienceId: cast.placeId, externalId: cast.key, name: cast.name }));
   const deltas: ContentsDelta[] = [];
   for (const cast of written.standing) {
     const point = { name: cast.name, externalRef: cast.key, lon: cast.lon, lat: cast.lat };
@@ -461,7 +470,7 @@ async function writeWorkOfCasts(
     deltas.push(await placedWrite(placeId, writeExperienceLocations(placeId, [], run), onLocationsChanged, workId));
   }
   deltas.push(await placedWrite(workId, writeExperienceLocations(workId, [], run), onLocationsChanged));
-  return joinedDeltas(deltas);
+  return { delta: joinedDeltas(deltas), created };
 }
 
 /**

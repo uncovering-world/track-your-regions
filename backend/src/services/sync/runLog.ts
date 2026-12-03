@@ -134,13 +134,26 @@ export function completionMessage(
   const verdict = finalStatus === 'success' ? 'Complete' : `Complete (${finalStatus})`;
   const skipped = (guards.withdrawal === null ? '' : `; withdrew nothing — ${guards.withdrawal}`)
     + (guards.admissionSweep === null ? '' : `; delisted nothing — ${guards.admissionSweep}`);
-  return `${verdict}: ${progress.created} created, ${progress.updated} updated, `
+  return `${verdict}: ${progress.created} created${castsCreatedPhrase(progress)}, ${progress.updated} updated, `
     + `${progress.unchanged} unchanged (${progress.held} held), ${progress.missing} missing, `
     + `${progress.errors} errors${skipped}${pinsSentence(progress.pins, progress.dryRun)}`
     + visitQuestionsSentence(progress.visitQuestions, progress.dryRun)
     + timeProposalsSentence(progress.timeProposals, progress.dryRun)
     + (progress.alone ? '; run alone, from the pass\'s whole gather: the pass\'s other kinds did not run' : '')
     + keptGatherSentence(progress.keptGather);
+}
+
+/**
+ * Which of the places the run created are casts of a work cast more than once,
+ * each a place of its own (#2790), and of how many works: "8 created (casts of
+ * 3 works)", or "10 created (8 of them casts of 3 works)" beside other places.
+ * Nothing where the run created no cast.
+ */
+function castsCreatedPhrase(progress: Pick<SyncProgress, 'created' | 'castsCreated'>): string {
+  const casts = progress.castsCreated;
+  if (!casts || casts.places === 0) return '';
+  const castsOf = `${casts.places === 1 ? 'a cast' : 'casts'} of ${casts.works} ${casts.works === 1 ? 'work' : 'works'}`;
+  return casts.places === progress.created ? ` (${castsOf})` : ` (${casts.places} of them ${castsOf})`;
 }
 
 /**

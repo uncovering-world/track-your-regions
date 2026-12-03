@@ -81,7 +81,8 @@ async function insertBatch(client: PoolClient, batch: ChangeRecord[]): Promise<v
 
   // The row names the membership the run read the object as (ADR-0225
   // decision 3): its source's record in a kind under the id the run knows the
-  // place by. A filtered candidate its kind never took in has none.
+  // place by. A filtered candidate its kind never took in has none, and nor
+  // does a cast's created place, whose key is its record's in the work.
   await client.query(
     `INSERT INTO experience_sync_changes
        (id, sync_log_id, experience_id, record_id, external_id, name_snapshot, change_type, contents, significance, error)

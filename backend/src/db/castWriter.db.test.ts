@@ -88,6 +88,8 @@ describe('a work cast more than once, a whole of its casts (ADR-0232 decision 4)
     const written = await writeCasts(MAMAN, [BILBAO, OTTAWA, LONDON, MINATO], run());
 
     expect(written?.standing.map(cast => cast.name)).toEqual(['Bilbao', 'Ottawa', 'London', 'Minato']);
+    // Each a place this write created, which the run counts (#2790).
+    expect(written?.standing.every(cast => cast.created)).toBe(true);
     expect(written?.left).toEqual([]);
     const casts = await castsOf(MAMAN);
     expect(casts).toHaveLength(4);
@@ -112,6 +114,7 @@ describe('a work cast more than once, a whole of its casts (ADR-0232 decision 4)
     const again = await writeCasts(MAMAN, [BILBAO, { ...LONDON, lon: -0.1276, lat: 51.5072 }], run());
 
     expect(again!.standing.find(cast => cast.key === LONDON.key)!.placeId).toBe(london);
+    expect(again!.standing.some(cast => cast.created)).toBe(false);
     expect(await castsOf(MAMAN)).toHaveLength(2);
     expect((await groundOf(london)).location).toBe('POINT(-0.1276 51.5072)');
   });
@@ -177,6 +180,8 @@ describe('a work cast more than once, a whole of its casts (ADR-0232 decision 4)
     const written = await writeCasts(THINKER, [HEIMPLATZ], run());
     const [inGates] = await castsOf(GATES);
     expect(written?.standing.map(cast => cast.placeId)).toEqual([inGates.place]);
+    // A record in the second work, on the place the first one's created: no place created.
+    expect(written?.standing.map(cast => cast.created)).toEqual([false]);
     expect(await castsOf(THINKER)).toEqual([inGates]);
 
     // Each work's write of the cast's point finds the one place, under either record.

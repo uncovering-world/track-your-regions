@@ -90,6 +90,33 @@ function resolveChangeType(
 }
 
 /**
+ * The casts an item's write gave a place of their own (#2790), each a place the
+ * run created: counted in `created` and in the casts' own tally, which the
+ * run's line words, and listed in the changeset as a created place under its
+ * key. The work's own row keeps reporting the casts' points among its contents.
+ */
+function recordCreatedCasts(result: ProcessItemResult, progress: SyncProgress, changes: ChangeRecord[]): void {
+  const casts = result.castsCreated ?? [];
+  if (casts.length === 0) return;
+  progress.created += casts.length;
+  const tally = progress.castsCreated ?? { places: 0, works: 0 };
+  progress.castsCreated = { places: tally.places + casts.length, works: tally.works + 1 };
+  const logId = progress.logId;
+  if (logId === null) return;
+  changes.push(...casts.map((cast): ChangeRecord => ({
+    syncLogId: logId,
+    experienceId: cast.experienceId,
+    externalId: cast.externalId,
+    nameSnapshot: cast.name ?? result.nameSnapshot,
+    changeType: 'created',
+    changedFields: [],
+    contents: null,
+    significance: null,
+    error: null,
+  })));
+}
+
+/**
  * Fold one processed item into the run's counters and changeset.
  *
  * Unchanged rows are counted but not stored — a UNESCO run would otherwise
@@ -120,6 +147,7 @@ export function recordItemOutcome<T>(
   if (result.outcome === 'created') progress.created++;
   else if (result.outcome === 'updated') progress.updated++;
   else progress.unchanged++;
+  recordCreatedCasts(result, progress, changes);
 
   // Counted again, beside its own bucket (#523): `unchanged` where the gate
   // kept every write out, `updated` where something passed beside the hold (a
