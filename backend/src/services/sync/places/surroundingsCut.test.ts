@@ -13,11 +13,23 @@ import { medianOf, needsAGuide, standsByVenues, surroundingsVerdict, SURROUNDING
 
 // A schematic of a Kyoto temple's neighbours: editions 60, 55, 50, 44, 40, 36, 33, 30, 28, 26 (median 38);
 // guide use 8, 7, 6, 6, 5, 5, 4, 4, 3, 3 (median 5, a quarter of it 1.25); readers median 300,000.
+// The places leading each list are named as the pool names them (#2783), under the fixture's own items.
 const kyoto: Surroundings = {
   groupSize: 195,
   topEditions: [60, 55, 50, 44, 40, 36, 33, 30, 28, 26],
   topGuideEditions: [8, 7, 6, 6, 5, 5, 4, 4, 3, 3],
   topReaders: [2_000_000, 1_500_000, 900_000, 600_000, 400_000, 200_000, 150_000, 120_000, 100_000, 90_000],
+  tops: {
+    editions: { item: 'Q9900001', name: 'Kinkaku-ji' },
+    guides: { item: 'Q9900002', name: 'Kiyomizu-dera' },
+    readers: { item: 'Q9900001', name: 'Kinkaku-ji' },
+  },
+};
+/** The tops `kyoto` keeps as evidence. */
+const KYOTO_TOPS = {
+  editionsTop: 60, editionsTopItem: 'Q9900001', editionsTopName: 'Kinkaku-ji',
+  readersTop: 2_000_000, readersTopItem: 'Q9900001', readersTopName: 'Kinkaku-ji',
+  guidesTop: 8, guidesTopItem: 'Q9900002', guidesTopName: 'Kiyomizu-dera',
 };
 const read = 5_000;
 
@@ -40,6 +52,8 @@ describe('surroundingsVerdict', () => {
         editionsReference: 38, readersReference: 300_000, guideReference: 5,
         // The lines each test was read at: the references at the register's shares.
         editionsLine: 38, readersLine: 450_000, guideLine: 1.25,
+        // The best place around by each test, which the card's strip runs to.
+        ...KYOTO_TOPS,
       } });
     }
     // One guide is under a quarter of the reference (ADR-0181; ADR-0175 read half).
@@ -67,8 +81,32 @@ describe('surroundingsVerdict', () => {
     expect(v).toEqual({ in: false, why: { code: 'below-surroundings-cut', evidence: {
       radius: 150, neighbours: 195, best: 10, editions: 9, readers: 5_000, guideEditions: 0,
       editionsReference: 38, readersReference: 300_000, guideReference: 5,
-      editionsLine: 38, readersLine: 450_000, guideLine: 1.25,
+      editionsLine: 38, readersLine: 450_000, guideLine: 1.25, ...KYOTO_TOPS,
     } } });
+  });
+
+  it('keeps the best place around by each test as it leads the list the reference is read off, never one beyond it', () => {
+    const { why: kept } = surroundingsVerdict({ editions: 9, guideEditions: 0, readers: read }, kyoto);
+    // Each top is the head of its list: the strip's far end is a place within the radius.
+    expect([kept.evidence.editionsTop, kept.evidence.readersTop, kept.evidence.guidesTop])
+      .toEqual([kyoto.topEditions[0], kyoto.topReaders[0], kyoto.topGuideEditions[0]]);
+  });
+
+  it('keeps a top with no name where the pool read none, and none where no place around carries the figure', () => {
+    const quiet: Surroundings = { ...kyoto, topGuideEditions: [], tops: { editions: { item: 'Q9900001', name: null } } };
+    const { why: kept } = surroundingsVerdict({ editions: 9, guideEditions: 0, readers: read }, quiet);
+    expect(kept.evidence).toMatchObject({
+      editionsTop: 60, editionsTopItem: 'Q9900001', editionsTopName: null,
+      // The list leads with a place the pool named no item of.
+      readersTop: 2_000_000, readersTopItem: null, readersTopName: null,
+      guidesTop: null, guidesTopItem: null, guidesTopName: null,
+    });
+  });
+
+  it('keeps no guides top where no guide\'s use is read, so none reads as no guide around', () => {
+    const { why: kept } = surroundingsVerdict({ editions: 9, guideEditions: null, readers: read }, kyoto);
+    expect(kept.evidence).not.toHaveProperty('guidesTop');
+    expect(kept.evidence).toMatchObject({ editionsTop: 60, readersTop: 2_000_000 });
   });
 
   it('refuses a place with one Wikipedia edition whatever its surroundings', () => {
@@ -266,6 +304,9 @@ describe('the cut where no Wikivoyage usage is built (ADR-0175 decision 6)', () 
         by: ['guides'], radius: 150, neighbours: 1_089, best: 10, editions: 5, readers: 5_320, guideEditions: 1,
         editionsReference: 16, readersReference: 33_117.5, guideReference: 3,
         editionsLine: 16, readersLine: 49_676.25, guideLine: 0.75,
+        // The schematic names no place: each list's head is kept with no item.
+        editionsTop: 36, editionsTopItem: null, editionsTopName: null, readersTop: 232_735, readersTopItem: null, readersTopName: null,
+        guidesTop: 5, guidesTopItem: null, guidesTopName: null,
       } },
     });
     const dam = surroundingsVerdict({ ...eschbachDam, guideEditions: 2 }, eschbach, SURROUNDINGS_CUT, true);
@@ -281,6 +322,8 @@ describe('the cut where no Wikivoyage usage is built (ADR-0175 decision 6)', () 
         editionsReference: 16, readersReference: 33_117.5, guideReference: null, guidedAsLastRead: true,
         // A held place is read at its stay lines; no guide's use is read, so the guide test has none.
         editionsLine: 12.8, readersLine: 39_741, guideLine: null,
+        // No guide's use is read, so no guides top is kept either.
+        editionsTop: 36, editionsTopItem: null, editionsTopName: null, readersTop: 232_735, readersTopItem: null, readersTopName: null,
       } },
     });
     const dam = surroundingsVerdict({ ...eschbachDam, guideEditions: null, guidedAsLastRead: true }, eschbach, SURROUNDINGS_CUT, true);

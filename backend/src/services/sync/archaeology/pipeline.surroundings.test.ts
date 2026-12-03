@@ -157,6 +157,10 @@ describe('Archaeology\'s sites in the frame (ADR-0179)', () => {
         editionsLine: 13,
         readersLine: 14097,
         guideLine: 0.5,
+        // Its own the best around: the schematic pool names no place.
+        editionsTop: 13, editionsTopItem: null, editionsTopName: null,
+        readersTop: 9398, readersTopItem: null, readersTopName: null,
+        guidesTop: 2, guidesTopItem: null, guidesTopName: null,
       },
     });
     expect(out.surroundingsSkipped).toBeUndefined();
@@ -270,6 +274,9 @@ describe('Archaeology\'s sites in the frame (ADR-0179)', () => {
         editionsLine: 5,
         readersLine: 9000,
         guideLine: 0.25,
+        editionsTop: 5, editionsTopItem: null, editionsTopName: null,
+        readersTop: 6000, readersTopItem: null, readersTopName: null,
+        guidesTop: 1, guidesTopItem: null, guidesTopName: null,
       },
     });
   });

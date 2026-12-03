@@ -209,12 +209,13 @@ export async function venueAreas(
     const group = places.filter((place) => along.has(place.qid) === lined);
     const index = new SphereIndex(group);
     const venues = Float64Array.from(group, (place) => counts.get(place.qid) ?? 0);
+    const items = group.map((place) => place.qid);
     const at = group.flatMap((place, i) => (candidates.has(place.qid) ? [i] : []));
     for (let i = 0; i < at.length; i += AREA_BATCH) {
       await run.step?.();
       run.phase?.(`Measuring streets and squares against the liveliest around them: ${i.toLocaleString('en')} of ${at.length.toLocaleString('en')}...`);
       for (const j of at.slice(i, i + AREA_BATCH)) {
-        out.set(group[j].qid, { ...venuesAround(index, venues, j, cut.radiusKm, cut.best), along: lined });
+        out.set(group[j].qid, { ...venuesAround(index, venues, j, cut.radiusKm, cut.best, items), along: lined });
         if (run.slice.due()) await run.slice.yield();
       }
     }

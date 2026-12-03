@@ -38,10 +38,11 @@ export const experienceEvidenceRoutes = [
     response: ReviewArticleLeads,
     handler: getReviewArticleLeads,
   }),
-  // One membership's row, its run's pool and the kind's best-known place by each signal among its offered memberships.
+  // One membership's row, its run's pool, the kind's best-known place by each world signal among its offered memberships,
+  // and the best place within the radius by each surroundings test, as the run kept it (#2783).
   defineRoute({
     method: 'get', path: '/review/admission-figures/:membershipId', access: 'curator', cache: 'no-store',
-    summary: "A kind's rule as tests on a membership, against the run's lines and the kind's best-known place",
+    summary: "A kind's rule as tests on a membership, against the run's lines, the kind's best-known place and the best place nearby",
     params: guideArticlesParamSchema,
     response: AdmissionFigures,
     handler: getAdmissionFigures,

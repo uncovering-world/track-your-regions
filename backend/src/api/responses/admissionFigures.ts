@@ -3,7 +3,8 @@
  * review card's "Why it is in" row draws: each number test a strip from 0 to
  * the kind's best-known place, the line to cross and the place on it; the
  * marks as yes or no; and the surroundings tier's tests against the best
- * within 150 km, as the run kept them. Aqua Claudia, refused by Archaeology,
+ * within 150 km, as the run kept them, each strip from 0 to the best place
+ * within the radius (#2783). Aqua Claudia, refused by Archaeology,
  * reads 24 editions and 45,185 readers against world lines of 34 and 147,700,
  * where the Louvre has 159 editions and Troy 4,687,201 readers.
  *
@@ -54,6 +55,14 @@ const NamedTest = z.strictObject({
   passed: z.boolean().describe('Whether a mark and the readers it opens let it in.'),
 });
 
+const NearbyBest = z.strictObject({
+  value: figure,
+  name: z.string().describe('Its name as the run read it, or its Wikidata item where the run read none.'),
+}).nullable().describe(
+  'The best place within the radius by the signal, as the run kept it: the far end of the test\'s strip, never the kind\'s '
+  + 'best in the world. Null where no place around carries the signal, for a floor, and where the run kept none (`bestUnrecorded`).',
+);
+
 const NearbyTest = z.strictObject({
   signal: TestSignal,
   value: figure.nullable().describe("The place's figure; null where it was not read."),
@@ -61,7 +70,11 @@ const NearbyTest = z.strictObject({
   line: figure.nullable().describe('The share of the median a place must reach; null where the test was not read there.'),
   passed: z.boolean(),
   floor: z.boolean().describe('A floor every place must reach before its surroundings are read, rather than a test against them.'),
-  best: Best,
+  best: NearbyBest,
+  bestUnrecorded: z.boolean().describe(
+    'Whether the reason was kept before runs recorded the best place within the radius: the strip then runs to the larger '
+    + 'of the median, the line and the place\'s figure, and says the best was not recorded.',
+  ),
 });
 
 const Nearby = z.strictObject({
@@ -92,5 +105,5 @@ export const AdmissionFigures = z.strictObject({
   languages: z.array(Language).describe(
     'The Wikipedia editions with an article on the place, by host; empty where the copy holds none of its item.',
   ),
-}).describe('The tests a kind\'s rule weighed a membership by (#2179), each against its line and the kind\'s best-known place.');
+}).describe('The tests a kind\'s rule weighed a membership by (#2179), each against its line and the best-known place it is drawn to.');
 export type AdmissionFigures = z.infer<typeof AdmissionFigures>;
