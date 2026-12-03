@@ -2,7 +2,7 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { experienceLocationsQuerySchema, regionLocationsQuerySchema } from '../../types/index.js';
 import { getExperienceLocations, getRegionExperienceLocations } from './experienceLocationController.js';
-import { groundsOf } from './placeGrounds.js';
+import { drawnGroundsOf, groundShapesInView, groundsOf } from './placeGrounds.js';
 
 /**
  * What a region's batch sends a map to draw an area or a line by (ADR-0218
@@ -33,6 +33,9 @@ const PLACES = [SQUARE, ORESUND, ISLAND, CHARLES, FORTH, GREAT_BELT, CATHEDRAL, 
 /** A world view and a region of the fixture's own, which only its places stand in. */
 const WORLD_VIEW = 926200;
 const REGION = 926200;
+/** A second region the map is looking into, and a region below it holding Museum Island. */
+const VIEWED = 926201;
+const BERLIN = 926202;
 
 const point = (lon: number, lat: number) => `ST_SetSRID(ST_MakePoint(${lon}, ${lat}), 4326)`;
 
@@ -83,12 +86,12 @@ async function view(id: number, role: 'outline' | 'line', geom: string, source?:
 }
 
 /** The place's point, standing in the fixture's region, and its place there as placement writes it. */
-async function standsInRegion(id: number, at: [number, number]): Promise<void> {
+async function standsInRegion(id: number, at: [number, number], region = REGION): Promise<void> {
   await pool.query(
     `WITH p AS (INSERT INTO experience_locations (experience_id, name, external_ref, ordinal, location, curation_state)
                 VALUES ($1::int, 'Point', 'Q' || $1::text, 1, ${point(at[0], at[1])}, 'auto') RETURNING id)
      INSERT INTO experience_location_regions (location_id, region_id, assignment_type) SELECT p.id, $2, 'manual' FROM p`,
-    [id, REGION],
+    [id, region],
   );
   await pool.query('SELECT refresh_place_regions($1::int[])', [[id]]);
 }
@@ -147,7 +150,7 @@ afterAll(async () => {
 
 describe('the grounds a region sends', () => {
   it('sends the square as its outline from zoom 11, the bridge as its line from zoom 7 and Museum Island as its outline, each with its pin', async () => {
-    const grounds = await groundsOf([SQUARE, ORESUND, ISLAND, CHARLES, CATHEDRAL]);
+    const grounds = await drawnGroundsOf([SQUARE, ORESUND, ISLAND, CHARLES, CATHEDRAL]);
 
     expect(Object.keys(grounds).sort()).toEqual([String(SQUARE), String(ORESUND), String(ISLAND)].sort());
     expect(grounds[SQUARE]).toMatchObject({ shape: 'area', shape_min_zoom: 11, geometry: { type: 'MultiPolygon' } });
@@ -165,23 +168,35 @@ describe('the grounds a region sends', () => {
     expect(lat).toBeLessThan(north);
   });
 
+  it("sends a region's batch the same grounds without their outline or line, which the view reads (ADR-0241)", async () => {
+    const drawn = await drawnGroundsOf([SQUARE, ORESUND, ISLAND, CHARLES, CATHEDRAL]);
+    const grounds = await groundsOf([SQUARE, ORESUND, ISLAND, CHARLES, CATHEDRAL]);
+    expect(Object.keys(grounds).sort()).toEqual(Object.keys(drawn).sort());
+    for (const [id, ground] of Object.entries(drawn)) {
+      const { geometry, ...where } = ground;
+      expect(geometry).toBeDefined();
+      expect(grounds[id]).toEqual(where);
+    }
+  });
+
   it('sends nothing for a place that stays a point, outline or not: Cologne Cathedral and Charles Bridge', async () => {
     expect(await groundsOf([CATHEDRAL, CHARLES])).toEqual({});
+    expect(await drawnGroundsOf([CATHEDRAL, CHARLES])).toEqual({});
   });
 
   it('cuts an outline by its frame where that is coarser than zoom 18: the Okavango Delta by 50 km, the square by its curb', async () => {
-    const delta = (await groundsOf([OKAVANGO]))[OKAVANGO].geometry.coordinates as number[][][][];
+    const delta = (await drawnGroundsOf([OKAVANGO]))[OKAVANGO].geometry.coordinates as number[][][][];
     // Half a pixel of a 1,024-pixel frame is about 50 m here; a circle needs some 70 vertices for it.
     expect(delta[0][0].length).toBeGreaterThan(40);
     expect(delta[0][0].length).toBeLessThan(150);
     // The square's 523 m frame cuts by 26 cm, and its 2 m bend stays.
-    expect((await groundsOf([SQUARE]))[SQUARE].geometry.coordinates[0][0]).toContainEqual([51.677435, 32.655462]);
+    expect((await drawnGroundsOf([SQUARE]))[SQUARE].geometry.coordinates[0][0]).toContainEqual([51.677435, 32.655462]);
   });
 
   it('sends no ground with more than 800 vertices, however many its frame keeps (ADR-0239)', async () => {
     const vertices = (coordinates: unknown): number =>
       Array.isArray(coordinates) && typeof coordinates[0] === 'number' ? 1 : (coordinates as unknown[]).reduce<number>((n, c) => n + vertices(c), 0);
-    const grounds = await groundsOf([DELTA, PATH, OKAVANGO]);
+    const grounds = await drawnGroundsOf([DELTA, PATH, OKAVANGO]);
 
     // The delta is cut coarser and still spans the ground it covers: its
     // teeth go, and the ring across its 100 km stays.
@@ -207,7 +222,7 @@ describe('the grounds a region sends', () => {
   });
 
   it('sends the outline without what no screen shows, at six decimals (#2762)', async () => {
-    const outline = (await groundsOf([SQUARE]))[SQUARE].geometry.coordinates as number[][][][];
+    const outline = (await drawnGroundsOf([SQUARE]))[SQUARE].geometry.coordinates as number[][][][];
     const ring = outline[0][0];
 
     // The 2 m bend stays and the 5 cm one goes: the ring keeps six of its seven vertices.
@@ -234,19 +249,21 @@ describe('the grounds a region sends', () => {
         WHERE experience_id = $1 AND role = 'line'`,
       [ORESUND],
     );
-    const snapped = await groundsOf([SQUARE, ORESUND]);
+    const snapped = await drawnGroundsOf([SQUARE, ORESUND]);
     expect(snapped[SQUARE].geometry).toEqual({ type: 'MultiPolygon', coordinates: [[[
       [51.67616, 32.65548], [51.67871, 32.65548], [51.67871, 32.66018], [51.67616, 32.66018], [51.67616, 32.65548],
     ]]] });
     expect(snapped[ORESUND].geometry).toEqual({ type: 'MultiLineString', coordinates: [[[12.8794, 55.5641], [12.7493, 55.5718]]] });
 
     // The Øresund Bridge's deck has no vertex to spare and keeps both ends.
-    expect((await groundsOf([ORESUND]))[ORESUND].geometry.coordinates).toEqual([[[12.8794, 55.5641], [12.7493, 55.5718]]]);
+    expect((await drawnGroundsOf([ORESUND]))[ORESUND].geometry.coordinates).toEqual([[[12.8794, 55.5641], [12.7493, 55.5718]]]);
   });
 
   it('answers only for the places asked', async () => {
     expect(Object.keys(await groundsOf([ORESUND]))).toEqual([String(ORESUND)]);
+    expect(Object.keys(await drawnGroundsOf([ORESUND]))).toEqual([String(ORESUND)]);
     expect(await groundsOf([])).toEqual({});
+    expect(await drawnGroundsOf([])).toEqual({});
   });
 });
 
@@ -258,9 +275,15 @@ describe('no ground of a place a visitor cannot see (ADR-0235 decisions 3 and 5)
 
     expect(Object.keys(locationsByExperience)).toEqual([String(FORTH)]);
     expect(Object.keys(groundsByExperience)).toEqual([String(FORTH)]);
-    expect(groundsByExperience[FORTH]).toMatchObject({
-      shape: 'line', geometry: { type: 'MultiLineString', coordinates: [[[-3.3884, 55.9896], [-3.3864, 56.0127]]] },
-    });
+    expect(groundsByExperience[FORTH]).toMatchObject({ shape: 'line' });
+
+    // And the map reads the Forth Bridge's deck for its view, over both bridges' waters, and not the Great Belt's.
+    const box = { west: -4, south: 55, east: 12, north: 57 };
+    for (const includeChildren of [true, false]) {
+      expect(await groundShapesInView({ regionId: REGION, includeChildren, box, zoom: 18 })).toEqual({
+        [FORTH]: { type: 'MultiLineString', coordinates: [[[-3.3884, 55.9896], [-3.3864, 56.0127]]] },
+      });
+    }
   });
 
   it("answers a visitor's own read of the waiting bridge with not found, and the site's with its line", async () => {
@@ -269,5 +292,57 @@ describe('no ground of a place a visitor cannot see (ADR-0235 decisions 3 and 5)
       .rejects.toMatchObject({ statusCode: 404 });
     expect((await getExperienceLocations({ params: { id: FORTH }, query, caller: undefined })).ground)
       .toMatchObject({ shape: 'line' });
+  });
+});
+
+describe('the grounds a map reads for its view (ADR-0241)', () => {
+  beforeEach(async () => {
+    await pool.query(`INSERT INTO regions (id, world_view_id, name) VALUES ($1, $2, 'Isfahan, Berlin and the Okavango')`, [VIEWED, WORLD_VIEW]);
+    await pool.query(`INSERT INTO regions (id, world_view_id, name, parent_region_id) VALUES ($1, $2, 'Berlin', $3)`, [BERLIN, WORLD_VIEW, VIEWED]);
+    await standsInRegion(SQUARE, [51.6774, 32.6578], VIEWED);
+    await standsInRegion(OKAVANGO, [22.9, -19.3], VIEWED);
+    await standsInRegion(ISLAND, [13.3977, 52.5194], BERLIN);
+  });
+
+  const ISFAHAN = { west: 51.6, south: 32.6, east: 51.8, north: 32.7 };
+  const BOTSWANA = { west: 21, south: -21, east: 25, north: -17 };
+  const MITTE = { west: 13.3, south: 52.45, east: 13.5, north: 52.55 };
+  const vertices = (coordinates: unknown): number =>
+    Array.isArray(coordinates) && typeof coordinates[0] === 'number' ? 1 : (coordinates as unknown[]).reduce<number>((n, c) => n + vertices(c), 0);
+
+  it('sends the square from the zoom it is drawn at, and nothing at the zoom it is still a pin', async () => {
+    const { [SQUARE]: square } = await groundsOf([SQUARE]);
+    const at = (zoom: number) => groundShapesInView({ regionId: VIEWED, includeChildren: true, box: ISFAHAN, zoom });
+    expect(Object.keys(await at(square.shape_min_zoom))).toEqual([String(SQUARE)]);
+    expect(await at(square.shape_min_zoom - 1)).toEqual({});
+  });
+
+  it('sends what meets the box and nothing elsewhere in the region', async () => {
+    const over = (box: typeof ISFAHAN) => groundShapesInView({ regionId: VIEWED, includeChildren: true, box, zoom: 18 });
+    expect(Object.keys(await over(ISFAHAN))).toEqual([String(SQUARE)]);
+    expect(Object.keys(await over(MITTE))).toEqual([String(ISLAND)]);
+    expect(await over({ west: -10, south: 40, east: -5, north: 45 })).toEqual({});
+  });
+
+  it('sends a region below only when its places are asked with it, as the points read does', async () => {
+    expect(Object.keys(await groundShapesInView({ regionId: VIEWED, includeChildren: true, box: MITTE, zoom: 18 }))).toEqual([String(ISLAND)]);
+    expect(await groundShapesInView({ regionId: VIEWED, includeChildren: false, box: MITTE, zoom: 18 })).toEqual({});
+  });
+
+  it("sends no ground of a place the region's points read does not answer for", async () => {
+    // The channels' delta stands in no region the map is looking into, over the same ground as the Okavango.
+    const shapes = await groundShapesInView({ regionId: VIEWED, includeChildren: true, box: BOTSWANA, zoom: 18 });
+    expect(Object.keys(shapes)).toEqual([String(OKAVANGO)]);
+  });
+
+  it('cuts a ground by half a pixel at the next zoom, so the Okavango seen whole is sent without its edge\'s detail', async () => {
+    const at = async (zoom: number) =>
+      (await groundShapesInView({ regionId: VIEWED, includeChildren: true, box: BOTSWANA, zoom }))[OKAVANGO];
+    const whole = vertices((await at(6)).coordinates);
+    const close = vertices((await at(17)).coordinates);
+    expect(whole).toBeLessThan(close / 3);
+    // Closer in, the cut stands where a card's does, by the frame and zoom 18.
+    expect((await at(17))).toEqual((await drawnGroundsOf([OKAVANGO]))[OKAVANGO].geometry);
+    expect((await at(20))).toEqual((await drawnGroundsOf([OKAVANGO]))[OKAVANGO].geometry);
   });
 });

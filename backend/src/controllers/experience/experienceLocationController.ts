@@ -8,6 +8,7 @@ import type { z } from 'zod/v4';
 import {
   type ExperienceLocationsResponse,
   type RegionExperienceLocationsResponse,
+  type RegionGroundsResponse,
   type ExperienceLocation,
   type ExperienceLocationWithState,
   type RegionExperienceLocation,
@@ -17,20 +18,17 @@ import {
   overPlacePoints, placePointsSql, pointArticleSql, pointClaimsSql, pointItemSql, pointNameSql, pointOfPartSql, pointPictureSql,
   pointRoughSql, pointSubtitleSql,
 } from '../../db/placePoints.js';
-import { placeNoLongerSql, placeShownSql } from '../../db/membership.js';
 import type { CheckValue, ExperienceLocationsRow, ExperiencesRow } from '../../db/schema.generated.js';
-import {
-  readableByIdSql,
-  offeredLocationSql,
-  publishedContentSql,
-  readerRegionMembershipSql,
-} from '../../db/readerPredicates.js';
+import { readableByIdSql, offeredLocationSql, publishedContentSql } from '../../db/readerPredicates.js';
 import { maySeeUnreadExperience } from './experienceScope.js';
-import { groundsOf } from './placeGrounds.js';
-import { notFound } from '../../middleware/errorHandler.js';
+import { drawnGroundsOf, groundShapesInView, groundsOf } from './placeGrounds.js';
+import { regionPlacesWith, regionPointDrawnSql } from './regionPlaces.js';
+import { badRequest, notFound } from '../../middleware/errorHandler.js';
+import { parseBbox } from '../../db/bboxEnvelopes.js';
 import type {
   experienceLocationsQuerySchema, idParamSchema, regionIdParamSchema, regionLocationsQuerySchema,
 } from '../../types/index.js';
+import type { regionGroundsQuerySchema } from '../../types/regionGroundsSchema.js';
 
 /**
  * A point as both location reads select it.
@@ -119,146 +117,60 @@ export async function getRegionExperienceLocations(
   },
 ): Promise<RegionExperienceLocationsResponse> {
   const includeChildren = q.includeChildren !== 'false';
+  // Follows the list and its sections: the markers for the rows the list is
+  // showing, and for the places of each kind's section (ADR-0217 decision 7).
+  // `in_region` asks of the same regions the places were read from.
+  const askedRegions = includeChildren ? 'IN (SELECT id FROM descendant_regions)' : '= $1';
 
-  // Follows the list and its sections. These are the markers for the rows the
-  // list is showing, and for the places of each kind's section (ADR-0217
-  // decision 7), which the map draws while the reader has that section open.
-  //
-  // The unread half has no toggle: the map feed is a set, like the list it
-  // follows, and the curator relaxation (ADR-0025) stops at the three by-id
-  // reads so the two never disagree on what is being shown. One question of
-  // the memberships, as the list asks it (`placeShownSql`, #1275),
-  // a crowded city's tail left out as the list leaves it (ADR-0172).
-  const lifecycleFilter = `AND (${placeShownSql()} OR ${placeNoLongerSql()})`;
-
-  let query: string;
+  const query = `
+      ${regionPlacesWith(includeChildren)}
+      ${overPlacePoints(({ from, placeId }) => `
+      SELECT
+        el.id,
+        ${placeId} AS experience_id,
+        ${ownPointSql(placeId)} AS own_point,
+        ${pointNameSql('el')} AS name,
+        el.external_ref,
+        el.ordinal,
+        ${pointRoughSql('el')} AS approximate,
+        ST_X(el.location) as longitude,
+        ST_Y(el.location) as latitude,
+        el.created_at,
+        ${pointClaimsSql('el')} AS curated_fields,
+        ${pointPictureSql('el')},
+        ${pointArticleSql('el')},
+        EXISTS(
+          SELECT 1 FROM experience_location_regions elr
+          WHERE elr.location_id = el.id AND elr.region_id ${askedRegions}
+        ) as in_region,
+        leaf_r.region_path
+      FROM ${from}
+      LEFT JOIN LATERAL (
+        WITH RECURSIVE
+        leaf AS (
+          SELECT r.id, r.name, r.parent_region_id
+          FROM experience_location_regions elr
+          JOIN regions r ON elr.region_id = r.id
+          WHERE elr.location_id = el.id
+            AND r.is_leaf = true
+            AND r.world_view_id = (SELECT world_view_id FROM regions WHERE id = $1)
+          LIMIT 1
+        ),
+        ancestors AS (
+          SELECT id, name, parent_region_id, 0 as depth FROM leaf
+          UNION ALL
+          SELECT r.id, r.name, r.parent_region_id, a.depth + 1
+          FROM regions r
+          JOIN ancestors a ON r.id = a.parent_region_id
+        )
+        SELECT string_agg(name, ' > ' ORDER BY depth DESC) as region_path
+        FROM ancestors
+      ) leaf_r ON true
+      WHERE ${regionPointDrawnSql()}
+      `)}
+      ORDER BY experience_id, ordinal, id
+    `;
   const params: number[] = [regionId];
-
-  if (includeChildren) {
-    query = `
-      WITH RECURSIVE descendant_regions AS (
-        SELECT id FROM regions WHERE id = $1
-        UNION ALL
-        SELECT r.id FROM regions r
-        JOIN descendant_regions dr ON r.parent_region_id = dr.id
-      ),
-      -- The places the region lists, asked once for both arms of the points
-      -- (ADR-0100) rather than once per arm. The same membership the list
-      -- uses (#521): this batch answers for the rows the list is showing, so
-      -- the two ask the question the same way or the feed starts carrying an
-      -- object the list dropped.
-      region_places AS MATERIALIZED (
-        SELECT DISTINCT er.experience_id FROM experience_regions er
-        WHERE er.region_id IN (SELECT id FROM descendant_regions)
-          AND ${readerRegionMembershipSql()}
-      )
-      ${overPlacePoints(({ from, placeId }) => `
-      SELECT
-        el.id,
-        ${placeId} AS experience_id,
-        ${ownPointSql(placeId)} AS own_point,
-        ${pointNameSql('el')} AS name,
-        el.external_ref,
-        el.ordinal,
-        ${pointRoughSql('el')} AS approximate,
-        ST_X(el.location) as longitude,
-        ST_Y(el.location) as latitude,
-        el.created_at,
-        ${pointClaimsSql('el')} AS curated_fields,
-        ${pointPictureSql('el')},
-        ${pointArticleSql('el')},
-        EXISTS(
-          SELECT 1 FROM experience_location_regions elr
-          WHERE elr.location_id = el.id AND elr.region_id IN (SELECT id FROM descendant_regions)
-        ) as in_region,
-        leaf_r.region_path
-      FROM ${from}
-      LEFT JOIN LATERAL (
-        WITH RECURSIVE
-        leaf AS (
-          SELECT r.id, r.name, r.parent_region_id
-          FROM experience_location_regions elr
-          JOIN regions r ON elr.region_id = r.id
-          WHERE elr.location_id = el.id
-            AND r.is_leaf = true
-            AND r.world_view_id = (SELECT world_view_id FROM regions WHERE id = $1)
-          LIMIT 1
-        ),
-        ancestors AS (
-          SELECT id, name, parent_region_id, 0 as depth FROM leaf
-          UNION ALL
-          SELECT r.id, r.name, r.parent_region_id, a.depth + 1
-          FROM regions r
-          JOIN ancestors a ON r.id = a.parent_region_id
-        )
-        SELECT string_agg(name, ' > ' ORDER BY depth DESC) as region_path
-        FROM ancestors
-      ) leaf_r ON true
-      WHERE e.id IN (SELECT experience_id FROM region_places)
-        AND ${offeredLocationSql()}
-        AND ${publishedContentSql('el')}
-        ${lifecycleFilter}
-      `)}
-      ORDER BY experience_id, ordinal, id
-    `;
-  } else {
-    query = `
-      -- As on the other branch: the places the region lists, asked once.
-      WITH region_places AS MATERIALIZED (
-        SELECT er.experience_id FROM experience_regions er
-        WHERE er.region_id = $1
-          AND ${readerRegionMembershipSql()}
-      )
-      ${overPlacePoints(({ from, placeId }) => `
-      SELECT
-        el.id,
-        ${placeId} AS experience_id,
-        ${ownPointSql(placeId)} AS own_point,
-        ${pointNameSql('el')} AS name,
-        el.external_ref,
-        el.ordinal,
-        ${pointRoughSql('el')} AS approximate,
-        ST_X(el.location) as longitude,
-        ST_Y(el.location) as latitude,
-        el.created_at,
-        ${pointClaimsSql('el')} AS curated_fields,
-        ${pointPictureSql('el')},
-        ${pointArticleSql('el')},
-        EXISTS(
-          SELECT 1 FROM experience_location_regions elr
-          WHERE elr.location_id = el.id AND elr.region_id = $1
-        ) as in_region,
-        leaf_r.region_path
-      FROM ${from}
-      LEFT JOIN LATERAL (
-        WITH RECURSIVE
-        leaf AS (
-          SELECT r.id, r.name, r.parent_region_id
-          FROM experience_location_regions elr
-          JOIN regions r ON elr.region_id = r.id
-          WHERE elr.location_id = el.id
-            AND r.is_leaf = true
-            AND r.world_view_id = (SELECT world_view_id FROM regions WHERE id = $1)
-          LIMIT 1
-        ),
-        ancestors AS (
-          SELECT id, name, parent_region_id, 0 as depth FROM leaf
-          UNION ALL
-          SELECT r.id, r.name, r.parent_region_id, a.depth + 1
-          FROM regions r
-          JOIN ancestors a ON r.id = a.parent_region_id
-        )
-        SELECT string_agg(name, ' > ' ORDER BY depth DESC) as region_path
-        FROM ancestors
-      ) leaf_r ON true
-      WHERE e.id IN (SELECT experience_id FROM region_places)
-        AND ${offeredLocationSql()}
-        AND ${publishedContentSql('el')}
-        ${lifecycleFilter}
-      `)}
-      ORDER BY experience_id, ordinal, id
-    `;
-  }
 
   const result = await pool.query<LocationRow & { region_path: string | null }>(query, params);
 
@@ -271,7 +183,9 @@ export async function getRegionExperienceLocations(
   }
 
   // An area or a line standing on its own outline or line is drawn as it from
-  // its zoom, and at its pin below it (#2652).
+  // its zoom, and at its pin below it (#2652). Its outline or line itself is
+  // read for the view the map is drawing (`getRegionGrounds`, ADR-0241): sent
+  // here, every ground in Europe rode the read whatever the zoom.
   return { locationsByExperience, groundsByExperience: await groundsOf(Object.keys(locationsByExperience).map(Number)) };
 }
 
@@ -381,8 +295,9 @@ export async function getExperienceLocations(
   }));
 
   // A crowded-out place's card is read here, not in its region's batch, and
-  // the map draws it as its outline or line all the same (#2652).
-  const ground = (await groundsOf([experienceId]))[experienceId];
+  // the map draws it as its outline or line all the same (#2652): one place,
+  // so with its outline or line, cut for every zoom.
+  const ground = (await drawnGroundsOf([experienceId]))[experienceId];
   return {
     experienceId,
     experienceName: expResult.rows[0].name,
@@ -390,5 +305,30 @@ export async function getExperienceLocations(
     totalLocations: locations.length,
     regionId,
     ...(ground ? { ground } : {}),
+  };
+}
+
+/**
+ * The outlines and lines of a region's places in view (ADR-0241)
+ * GET /api/experiences/by-region/:regionId/grounds
+ *
+ * The other half of the points read's grounds: each place it answers for that
+ * is drawn as its outline or line at the zoom asked and meets the box. The map
+ * asks it as it moves, so what a reader loads for grounds follows what is in
+ * view at the zoom drawn rather than the region's catalogue.
+ */
+export async function getRegionGrounds(
+  { params: { regionId }, query: q }: {
+    params: z.output<typeof regionIdParamSchema>;
+    query: z.output<typeof regionGroundsQuerySchema>;
+  },
+): Promise<RegionGroundsResponse> {
+  // The schema refused a box it could not read, so this one parses.
+  const box = parseBbox(q.bbox);
+  if (!box) throw badRequest('bbox must be four numbers: west,south,east,north');
+  return {
+    shapesByExperience: await groundShapesInView({
+      regionId, includeChildren: q.includeChildren !== 'false', box, zoom: q.zoom,
+    }),
   };
 }

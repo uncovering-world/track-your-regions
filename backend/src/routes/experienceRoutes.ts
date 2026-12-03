@@ -83,6 +83,7 @@ import {
   RegionExperienceCounts,
   RegionTailResponse,
   RegionExperienceLocationsResponse,
+  RegionGroundsResponse,
   SiteFindsResponse,
 } from '../api/responses/experiences.js';
 import { WorldPointsResponse } from '../api/responses/worldPoints.js';
@@ -91,6 +92,7 @@ import {
   getExperiencesByRegion,
   getExperienceRegionCounts,
   getRegionExperienceLocations,
+  getRegionGrounds,
   listKinds,
   searchExperiences,
   getExperienceLocations,
@@ -140,7 +142,7 @@ import {
   markNewBadgesSeen,
 } from '../controllers/experience/index.js';
 import { getWikipediaEditions } from '../controllers/experience/wikipediaEditionsController.js';
-import { publicReadLimiter, searchLimiter, authenticatedLimiter, pictureHoverLimiter } from '../middleware/rateLimiter.js';
+import { publicReadLimiter, searchLimiter, authenticatedLimiter, pictureHoverLimiter, groundsInViewLimiter } from '../middleware/rateLimiter.js';
 import {
   experienceSearchQuerySchema,
   experiencesByRegionQuerySchema,
@@ -209,6 +211,7 @@ import {
   pointNamesakesParamsSchema,
   findSiteCandidatesQuerySchema,
 } from '../types/index.js';
+import { regionGroundsQuerySchema } from '../types/regionGroundsSchema.js';
 
 // =============================================================================
 // Reads (ADR-0071)
@@ -295,6 +298,18 @@ export const experienceReadRoutes = [
     scope: ({ params }) => ({ regionId: params.regionId }),
     response: RegionExperienceLocationsResponse,
     handler: getRegionExperienceLocations,
+  }),
+  // The outlines and lines of a region's places in view, from the zoom each is
+  // drawn at (ADR-0241): the map asks it as it moves, so a region's read does
+  // not carry every outline it holds.
+  defineRoute({
+    method: 'get', path: '/by-region/:regionId/grounds', access: 'optional', cache: 'revalidate', limiter: groundsInViewLimiter,
+    summary: 'List the outlines and lines of a region\'s experiences drawn at a zoom within a box, subregions included by default',
+    params: regionIdParamSchema,
+    query: regionGroundsQuerySchema,
+    scope: ({ params }) => ({ regionId: params.regionId }),
+    response: RegionGroundsResponse,
+    handler: getRegionGrounds,
   }),
   // One experience (`optional`: 404s on a refused row (ADR-0024) and on an
   // unread `pending` row outside a curator/admin's scope (ADR-0025); the id of

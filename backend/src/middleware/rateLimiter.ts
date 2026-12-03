@@ -128,6 +128,21 @@ export const pictureHoverLimiter = rateLimit({
   message: { error: 'Too many requests, please try again later' },
 });
 
+/**
+ * A region's map asking for the outlines and lines in its view as it comes to
+ * rest (ADR-0241): its own budget, so a reader zooming and panning a region
+ * spends none of the reads its list and cards share. It asks once per whole
+ * zoom and per pan past the box it holds, each a statement of tens of
+ * milliseconds.
+ */
+export const groundsInViewLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 120, // views per minute per IP: twice the public read's, as the hover picture's
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { error: 'Too many requests, please try again later' },
+});
+
 // =============================================================================
 // Authenticated User Rate Limiter
 // =============================================================================

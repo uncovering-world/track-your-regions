@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { groundsOf } from '../controllers/experience/placeGrounds.js';
+import { drawnGroundsOf, groundsOf } from '../controllers/experience/placeGrounds.js';
 import { pool } from './index.js';
 
 /**
@@ -373,10 +373,10 @@ describe("a serial object's outline under its parts' pins (ADR-0239)", () => {
     expect(whole).toMatchObject({ shape: 'none', location: null, pin: null, extent: null });
     const first = await pool.query<{ zoom: number }>(`SELECT outline_min_zoom(${roundTheParts}) AS zoom`);
     expect(whole.zoom).toBe(first.rows[0].zoom);
-    // A region's batch sends it to be drawn under the parts' pins, with neither of its own.
-    expect((await groundsOf([WHOLE]))[WHOLE]).toMatchObject({
-      shape: 'none', pin: null, extent: null, shape_min_zoom: whole.zoom, geometry: { type: 'MultiPolygon' },
-    });
+    // A region's batch sends it to be drawn under the parts' pins, with neither of its own, and the
+    // outline the map reads for its view.
+    expect((await groundsOf([WHOLE]))[WHOLE]).toEqual({ shape: 'none', pin: null, extent: null, shape_min_zoom: whole.zoom });
+    expect((await drawnGroundsOf([WHOLE]))[WHOLE]).toMatchObject({ shape: 'none', geometry: { type: 'MultiPolygon' } });
   });
 
   it('is not drawn while one piece lies near none of its parts, as the Erzgebirge\'s stray area does', async () => {
