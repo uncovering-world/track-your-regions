@@ -11,8 +11,9 @@
  *   articles, and whether Atlas Obscura lists it, linking its page, with the
  *   readers a year either mark lets a place in at.
  * - **Fame nearby**: the surroundings tier's tests as the run kept them,
- *   against the best places within 150 km; or "not needed" where the world
- *   line let it in.
+ *   against the best places within 150 km, each strip from 0 to the best
+ *   place within the radius with the median of its best marked under the line
+ *   (#2783); or "not needed" where the world line let it in.
  *
  * Cathedral Square, in Squares & streets: 15 languages on a line of 15, ticked;
  * 24,820 readers under a line of 43,243; no guide; fame nearby not needed.
@@ -180,6 +181,7 @@ function WorldGroup({ world, figures, name, membershipId }: {
             value={test.value}
             line={test.line}
             best={test.best}
+            bestOf="of the kind"
             passed={test.passed}
             lineWords="line"
             valueLabel={test.signal === 'editions' && test.value !== null
@@ -200,9 +202,17 @@ function WorldGroup({ world, figures, name, membershipId }: {
 
 function NearbyGroup({ nearby }: { nearby: Nearby }) {
   const tests = nearby.read === 'read' ? nearby.tests.filter((test) => test.value !== null || test.line !== null) : [];
+  const radius = nearby.radiusKm ?? 150;
+  // A floor compares the place with no place around, so its strip runs to no place within the radius.
+  const compared = tests.some((test) => !test.floor);
   return (
     <>
-      <Typography sx={GROUP}>{nearbyHeading(nearby)}</Typography>
+      <Stack direction="row" spacing={0.5} alignItems="center" sx={GROUP}>
+        <span>{nearbyHeading(nearby)}</span>
+        {compared && (
+          <HelpHint text={`Each strip runs from 0 to the best place within ${radius} km, or to the line if it is higher, on a log scale.`} label="how the strips are drawn" />
+        )}
+      </Stack>
       {tests.map((test) => {
         const testName = test.signal === 'venues' && nearby.along ? VENUES_ALONG : TEST_NAMES[test.signal];
         return (
@@ -213,6 +223,9 @@ function NearbyGroup({ nearby }: { nearby: Nearby }) {
               value={test.value}
               line={test.line}
               best={test.best}
+              bestOf={`within ${radius} km`}
+              bestUnrecorded={test.bestUnrecorded}
+              median={test.floor ? undefined : { value: test.median, words: `median of the ${testFigure(nearby.best ?? 10)} best` }}
               passed={test.passed}
               lineWords={test.floor ? 'at least' : 'line'}
             />

@@ -237,7 +237,7 @@ describe('a refusal under every bar of the world tier', () => {
   it('opens a refusal of the surroundings tier into its tests too', async () => {
     mockedFigures.mockResolvedValue({ ...AQUA, world: null, nearby: {
       read: 'read', radiusKm: 150, best: 10, neighbours: 412, tooFew: null, along: false,
-      tests: [{ signal: 'editions', value: 24, median: 61, line: 61, passed: false, floor: false, best: { value: 159, name: 'Louvre Museum' } }],
+      tests: [{ signal: 'editions', value: 24, median: 61, line: 61, passed: false, floor: false, best: null, bestUnrecorded: true }],
     } });
     renderCard([{ ...aqua(), admission_why: { code: 'below-surroundings-cut', evidence: { editions: 24 } } }]);
 

@@ -43,10 +43,36 @@ const AQUA_CLAUDIA: AdmissionFigures = {
   },
   nearby: {
     read: 'read', radiusKm: 150, best: 10, neighbours: 412, tooFew: null, along: false,
+    // Kept before runs recorded the best place within the radius (#2783).
     tests: [
-      { signal: 'editions', value: 24, median: 61, line: 61, passed: false, floor: false, best: { value: 159, name: 'Louvre Museum' } },
-      { signal: 'readers', value: 45_185, median: 236_000, line: 354_000, passed: false, floor: false, best: null },
-      { signal: 'guides', value: 0, median: 4, line: 1, passed: false, floor: false, best: { value: 15, name: 'Machu Picchu' } },
+      { signal: 'editions', value: 24, median: 61, line: 61, passed: false, floor: false, best: null, bestUnrecorded: true },
+      { signal: 'readers', value: 45_185, median: 236_000, line: 354_000, passed: false, floor: false, best: null, bestUnrecorded: true },
+      { signal: 'guides', value: 0, median: 4, line: 1, passed: false, floor: false, best: null, bestUnrecorded: true },
+    ],
+  },
+  languages: [],
+};
+
+/**
+ * A church the surroundings tier kept out, with the best place within 150 km
+ * by each test as the run kept it: a fixture's figures, the kind's best in the
+ * world Hagia Sophia, 2,200 km off.
+ */
+const SACRA_DI_SAN_MICHELE: AdmissionFigures = {
+  world: {
+    tests: [
+      { signal: 'editions', value: 28, line: 34, passed: false, best: { value: 180, name: 'Hagia Sophia' } },
+      { signal: 'readers', value: 61_000, line: 147_700, passed: false, best: { value: 6_500_000, name: 'Hagia Sophia' } },
+    ],
+    named: { guide: true, guides: 3, atlas: null, atlasUrl: null, heritage: null, readersLine: 24_927, passed: false },
+    year: '2025-11 to 2026-10',
+  },
+  nearby: {
+    read: 'read', radiusKm: 150, best: 10, neighbours: 380, tooFew: null, along: false,
+    tests: [
+      { signal: 'editions', value: 28, median: 41, line: 41, passed: false, floor: false, best: { value: 64, name: 'Mole Antonelliana' }, bestUnrecorded: false },
+      { signal: 'readers', value: 61_000, median: 120_000, line: 180_000, passed: false, floor: false, best: { value: 912_000, name: 'Mole Antonelliana' }, bestUnrecorded: false },
+      { signal: 'guides', value: 3, median: 6, line: 1.5, passed: true, floor: false, best: { value: 14, name: 'Basilica of Superga' }, bestUnrecorded: false },
     ],
   },
   languages: [],
@@ -156,10 +182,50 @@ describe("a kind's rule as tests", () => {
     renderTests(AQUA_CLAUDIA, 'Aqua Claudia');
 
     expect(screen.getByText('Fame nearby, against the 10 best places within 150 km')).toBeInTheDocument();
-    expect(screen.getByText('Wikivoyage guides: 0, line 1. The best known of the kind, Machu Picchu, has 15.')).toBeInTheDocument();
-    expect(screen.getByText('Readers a year: 45,185, line 354,000.')).toBeInTheDocument();
+    expect(screen.getByText('Wikivoyage guides: 0, line 1. The median of the 10 best is 4. The best known within 150 km is not recorded yet.'))
+      .toBeInTheDocument();
+    expect(screen.getByText('Readers a year: 45,185, line 354,000. The median of the 10 best is 236,000. The best known within 150 km is not recorded yet.'))
+      .toBeInTheDocument();
     expect(screen.getByText('On the World Heritage List')).toBeInTheDocument();
     expect(screen.getByText('Atlas Obscura lists it')).toBeInTheDocument();
+  });
+
+  it('draws a nearby strip to the best place within the radius, never the kind\'s best in the world', () => {
+    renderTests(SACRA_DI_SAN_MICHELE, 'Sacra di San Michele');
+
+    expect(screen.getByText('Wikipedia languages: 28, line 41. The median of the 10 best is 41. The best known within 150 km, Mole Antonelliana, has 64.'))
+      .toBeInTheDocument();
+    expect(screen.getByText('Wikivoyage guides: 3, line 1.5, passed. The median of the 10 best is 6. The best known within 150 km, Basilica of Superga, has 14.'))
+      .toBeInTheDocument();
+    // Hagia Sophia ends the two world strips alone, and no nearby sentence names it.
+    expect(screen.getAllByText('Hagia Sophia')).toHaveLength(2);
+    expect(screen.queryAllByText(/within 150 km, Hagia Sophia/)).toEqual([]);
+    // The median is marked beside the line, on its own row.
+    expect(screen.getByText('median 41')).toBeInTheDocument();
+    expect(screen.getByText('median 120,000')).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'how the strips are drawn' })).toHaveLength(2);
+    // Every strip ends at its best, so no best is marked along one.
+    expect(screen.queryAllByText(/^best /)).toEqual([]);
+  });
+
+  it('marks the best nearby on the strip where the line carries the strip past it', () => {
+    // Around a place among equally well-read neighbours, readers' line, half again their median, stands over the best of them.
+    const flat = { ...SACRA_DI_SAN_MICHELE, nearby: { ...SACRA_DI_SAN_MICHELE.nearby!, tests: [
+      { signal: 'readers' as const, value: 61_000, median: 120_000, line: 180_000, passed: false, floor: false,
+        best: { value: 130_000, name: 'Mole Antonelliana' }, bestUnrecorded: false },
+    ] } };
+    renderTests(flat, 'Sacra di San Michele');
+
+    expect(screen.getByText('best 130,000')).toBeInTheDocument();
+    expect(screen.getByText('line 180,000')).toBeInTheDocument();
+  });
+
+  it('says the best nearby was not recorded where the run kept none, and borrows no place for it', () => {
+    renderTests(AQUA_CLAUDIA, 'Aqua Claudia');
+
+    expect(screen.getAllByText('Best nearby not recorded yet')).toHaveLength(3);
+    // The world strip's end is the world's, and appears on no nearby row.
+    expect(screen.getAllByText('Louvre Museum')).toHaveLength(1);
   });
 
   it('is the claim alone until the figures come, and for a kind with no tiers', () => {

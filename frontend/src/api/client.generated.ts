@@ -10420,11 +10420,12 @@ export const AdmissionFiguresNearbyTestsItemSignal = {
 } as const;
 
 /**
- * The kind's best-known place by the signal among the places readers are offered in it, and its figure: Red Square's 99 Wikipedia editions in Squares & streets. The far end of the test's strip; null where no place of the kind carries it.
+ * The best place within the radius by the signal, as the run kept it: the far end of the test's strip, never the kind's best in the world. Null where no place around carries the signal, for a floor, and where the run kept none (`bestUnrecorded`).
  */
 export type AdmissionFiguresNearbyTestsItemBest = {
   /** @minimum 0 */
   value: number;
+  /** Its name as the run read it, or its Wikidata item where the run read none. */
   name: string;
 } | null;
 
@@ -10440,8 +10441,10 @@ export type AdmissionFiguresNearbyTestsItem = {
   passed: boolean;
   /** A floor every place must reach before its surroundings are read, rather than a test against them. */
   floor: boolean;
-  /** The kind's best-known place by the signal among the places readers are offered in it, and its figure: Red Square's 99 Wikipedia editions in Squares & streets. The far end of the test's strip; null where no place of the kind carries it. */
+  /** The best place within the radius by the signal, as the run kept it: the far end of the test's strip, never the kind's best in the world. Null where no place around carries the signal, for a floor, and where the run kept none (`bestUnrecorded`). */
   best: AdmissionFiguresNearbyTestsItemBest;
+  /** Whether the reason was kept before runs recorded the best place within the radius: the strip then runs to the larger of the median, the line and the place's figure, and says the best was not recorded. */
+  bestUnrecorded: boolean;
 };
 
 /**
@@ -10471,7 +10474,7 @@ export type AdmissionFiguresLanguagesItem = {
 };
 
 /**
- * The tests a kind's rule weighed a membership by (#2179), each against its line and the kind's best-known place.
+ * The tests a kind's rule weighed a membership by (#2179), each against its line and the best-known place it is drawn to.
  */
 export interface AdmissionFigures {
   /** The world tier's tests against the bars of the run that judged it (#2179); null where no run read them. */
@@ -18093,7 +18096,7 @@ export const getGetExperiencesReviewAdmissionFiguresByMembershipIdUrl = (members
 
 /**
  * Requires a curator or an admin.
- * @summary A kind's rule as tests on a membership, against the run's lines and the kind's best-known place
+ * @summary A kind's rule as tests on a membership, against the run's lines, the kind's best-known place and the best place nearby
  */
 export const getExperiencesReviewAdmissionFiguresByMembershipId = async (membershipId: number, options?: Parameters<typeof apiFetch>[1]): Promise<AdmissionFigures> => {
 

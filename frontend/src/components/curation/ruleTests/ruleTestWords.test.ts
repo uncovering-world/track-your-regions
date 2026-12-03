@@ -40,7 +40,7 @@ describe("the surroundings group's heading", () => {
     expect(nearbyHeading(nearby({ neighbours: 3, tooFew: 5 })))
       .toBe('Fame nearby: 3 places of its kind within 150 km, fewer than the 5 it compares against');
     expect(nearbyHeading(nearby({
-      tests: [{ signal: 'editions', value: 1, median: null, line: 3, passed: false, floor: true, best: null }],
+      tests: [{ signal: 'editions', value: 1, median: null, line: 3, passed: false, floor: true, best: null, bestUnrecorded: false }],
     }))).toBe('Fame nearby: not compared, it is under the least every place needs');
   });
 });

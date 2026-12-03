@@ -1,7 +1,8 @@
 /**
  * A kind's rule as tests on a membership (#2179): the world tier's against the
- * bars of the run that judged it, the surroundings tier's as that run kept them,
- * each beside the kind's best-known place, and the place's Wikipedia languages,
+ * bars of the run that judged it, each beside the kind's best-known place, the
+ * surroundings tier's as that run kept them, each beside the best place within
+ * the radius as the run saw it (#2783), and the place's Wikipedia languages,
  * which the arriving and the refused card open under their reason.
  */
 
