@@ -61,16 +61,24 @@ describe('the open card\'s dots', () => {
   const statue = { id: 7001, lng: 12.4732, lat: 41.8989, name: 'Fountain of the Four Rivers' };
   const church = { id: 7002, lng: 12.4727, lat: 41.8992, name: "Sant'Agnese in Agone" };
 
-  it('marks a place on its ground with one place at its pin alone', () => {
+  it('marks a place on its ground with one place at its pin alone, until its outline is drawn (#2763)', () => {
     expect(highlightPlaces(NAVONA_GROUND, [statue])).toEqual([
-      { coordinates: NAVONA_GROUND.pin, locationId: null, name: null },
+      { coordinates: NAVONA_GROUND.pin, locationId: null, name: null, untilZoom: 12 },
     ]);
   });
 
-  it('keeps each of several places beside the pin, so its dot still opens its own card', () => {
+  it('keeps each of several places beside the pin, so its dot still opens its own card at every zoom', () => {
     const dots = highlightPlaces(NAVONA_GROUND, [statue, church]);
     expect(dots.map(dot => dot.locationId)).toEqual([null, 7001, 7002]);
+    expect(dots.map(dot => dot.untilZoom)).toEqual([12, undefined, undefined]);
     expect(dots[1]).toEqual({ coordinates: [12.4732, 41.8989], locationId: 7001, name: 'Fountain of the Four Rivers' });
+  });
+
+  it('marks the open card on its outline once its outline is drawn (#2763)', () => {
+    const drawn = groundedRows([pantheon], {}, navona, NAVONA_GROUND);
+    const features = buildGroundFeatures(buildGroundedPlaces(drawn.rows, drawn.grounds, new Set(), 9), navona.id).features;
+    expect(features.map(feature => [feature.geometry.type, feature.properties?.selected]))
+      .toEqual([['MultiPolygon', true], ['Point', true]]);
   });
 
   it('draws the places of a card with no ground, an unnamed one by its order', () => {

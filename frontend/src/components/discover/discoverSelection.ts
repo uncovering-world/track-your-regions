@@ -3,7 +3,7 @@
  * the map so a spec can hold it without one (#2652).
  */
 import type { Experience, PlaceGround } from '../../api/experiences';
-import type { HighlightPlace } from '../experienceMarkers/scene';
+import { groundPinPlace, type HighlightPlace } from '../experienceMarkers/scene';
 
 /** The rows the outline layer draws, and the outline or line each stands on. */
 export interface GroundedRows {
@@ -43,7 +43,8 @@ export interface SelectedPlace {
  * The open card's dots: the pin of the ground it stands on, and each of its
  * places where it has several, since a dot of one of several opens that
  * place's own card (#1271) and the pin opens none. A place standing on its
- * ground with one place is marked at its pin alone.
+ * ground with one place is marked at its pin alone. The pin's dot goes at the
+ * zoom the place is drawn as its ground from, which then marks it (#2763).
  */
 export function highlightPlaces(
   ground: PlaceGround | undefined,
@@ -55,7 +56,7 @@ export function highlightPlaces(
     name: loc.name || `Location ${i + 1}`,
   }));
   if (!ground) return dots;
-  const pin: HighlightPlace = { coordinates: ground.pin, locationId: null, name: null };
+  const pin = groundPinPlace(ground);
   return dots.length > 1 ? [pin, ...dots] : [pin];
 }
 

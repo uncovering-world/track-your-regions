@@ -5,8 +5,11 @@ import { experienceColor } from '../../utils/kindColors';
 import { buildExperienceMarkers, buildGroundedPlaces } from './buildMarkers';
 import {
   buildGroundFeatures, GROUND_ORDER, LAYER_GROUND_FILL, LAYER_GROUND_LINE, UNTIL_ITS_GROUND,
+  GROUND_LAYERS, groundEdgeLayer, groundFillLayer, groundLineLayer, groundSelectedEdgeLayer, groundSelectedLineLayer,
 } from './groundLayers';
-import { buildMarkerFeatures, SCENE_MARKER_ORDER } from './scene';
+import {
+  buildHighlightData, buildMarkerFeatures, groundPinPlace, SCENE_MARKER_ORDER, SCENE_OVERLAY_ORDER, SCENE_SOURCES,
+} from './scene';
 import { groundUnderPointer } from './useGroundClicks';
 import { groundCreditWords } from './GroundCredit';
 import { POINTER_LAYERS } from './markerUnderPointer';
@@ -135,6 +138,103 @@ describe('the grounds drawn', () => {
       expect(JSON.stringify(layer.filter)).toContain(JSON.stringify(UNTIL_ITS_GROUND));
     }
     expect(GROUND_ORDER.map(l => l.source)).toEqual(GROUND_ORDER.map(() => 'exp-ground'));
+  });
+});
+
+/**
+ * The few expression operators the ground and the selection layers are written
+ * in, evaluated for one feature at one zoom as MapLibre does, so a spec can ask
+ * what is drawn where rather than how the expression is spelled.
+ */
+function evaluate(expr: unknown, properties: Record<string, unknown>, zoom: number): unknown {
+  if (!Array.isArray(expr)) return expr;
+  const [op, ...args] = expr as [string, ...unknown[]];
+  const at = (arg: unknown) => evaluate(arg, properties, zoom);
+  switch (op) {
+    case 'zoom': return zoom;
+    case 'get': return properties[args[0] as string] ?? null;
+    case 'has': return (args[0] as string) in properties;
+    case '!': return at(args[0]) !== true;
+    case 'any': return args.some(arg => at(arg) === true);
+    case 'all': return args.every(arg => at(arg) === true);
+    case '==': return at(args[0]) === at(args[1]);
+    case '<': return (at(args[0]) as number) < (at(args[1]) as number);
+    case '>=': return (at(args[0]) as number) >= (at(args[1]) as number);
+    case 'case': {
+      for (let i = 0; i + 1 < args.length; i += 2) if (at(args[i]) === true) return at(args[i + 1]);
+      return at(args[args.length - 1]);
+    }
+    default: throw new Error(`the spec's evaluator has no ${op}`);
+  }
+}
+
+type Drawn = { filter?: unknown; layout?: object; paint?: object };
+const isDrawn = (layer: Drawn, properties: Record<string, unknown>, zoom: number) =>
+  layer.filter === undefined || evaluate(layer.filter, properties, zoom) === true;
+const valueOf = (layer: Drawn, key: string, properties: Record<string, unknown>, zoom: number) =>
+  evaluate({ ...layer.layout, ...layer.paint }[key as never], properties, zoom);
+
+describe('the selected place on its own outline or line (#2763)', () => {
+  const highlightLayers = SCENE_OVERLAY_ORDER.filter(layer => layer.source === SCENE_SOURCES.highlight);
+  const dotOf = (places: Parameters<typeof buildHighlightData>[0]) =>
+    buildHighlightData(places).features[0].properties as Record<string, unknown>;
+
+  it('keeps its ring and dot at its pin below its zoom, and none at its centre from it', () => {
+    expect(highlightLayers.map(layer => layer.id)).toEqual(['exp-highlight-ring', 'exp-highlight-point']);
+    // Meidan Emam, its outline from zoom 11: ringed at 10, not at 16 over its name.
+    const squareDot = dotOf([groundPinPlace(SQUARE_GROUND)]);
+    // The Øresund Bridge, its line from zoom 7.
+    const bridgeDot = dotOf([groundPinPlace(BRIDGE_GROUND)]);
+    for (const layer of highlightLayers) {
+      expect([10, 11, 16].map(zoom => isDrawn(layer, squareDot, zoom))).toEqual([true, false, false]);
+      expect([6, 7].map(zoom => isDrawn(layer, bridgeDot, zoom))).toEqual([true, false]);
+    }
+  });
+
+  it('keeps the ring of a selected place with no ground at every zoom', () => {
+    const mosqueDot = dotOf([{ coordinates: [51.6772, 32.6548], locationId: null, name: null }]);
+    for (const layer of highlightLayers) expect(isDrawn(layer, mosqueDot, 18)).toBe(true);
+  });
+
+  it('marks only the selected place\'s features, its name\'s point included', () => {
+    const places = buildGroundedPlaces([square, bridge], grounds, new Set());
+    expect(buildGroundFeatures(places, square.id).features.map(f => f.properties?.selected)).toEqual([true, true, false]);
+    expect(buildGroundFeatures(places, bridge.id).features.map(f => f.properties?.selected)).toEqual([false, false, true]);
+    expect(buildGroundFeatures(places).features.map(f => f.properties?.selected)).toEqual([false, false, false]);
+  });
+
+  it('draws a selected outline with a stronger edge and wash, over its neighbours', () => {
+    const places = buildGroundedPlaces([square], grounds, new Set());
+    const [selected] = buildGroundFeatures(places, square.id).features;
+    const [plain] = buildGroundFeatures(places).features;
+    const props = (f: GeoJSON.Feature) => f.properties ?? {};
+    const at16 = (layer: Drawn, key: string, f: GeoJSON.Feature) => valueOf(layer, key, props(f), 16) as number;
+    expect(at16(groundFillLayer, 'fill-opacity', selected)).toBeGreaterThan(at16(groundFillLayer, 'fill-opacity', plain));
+    expect(at16(groundFillLayer, 'fill-sort-key', selected)).toBeGreaterThan(at16(groundFillLayer, 'fill-sort-key', plain));
+    // The selected edge is a layer of its own, drawn only for the selected square.
+    expect([isDrawn(groundSelectedEdgeLayer, props(selected), 16), isDrawn(groundSelectedEdgeLayer, props(plain), 16)])
+      .toEqual([true, false]);
+    expect(at16(groundSelectedEdgeLayer, 'line-width', selected)).toBeGreaterThan(at16(groundEdgeLayer, 'line-width', plain));
+  });
+
+  it('draws a selected line with a stronger stroke, over its neighbours', () => {
+    const places = buildGroundedPlaces([bridge], grounds, new Set());
+    const [selected] = buildGroundFeatures(places, bridge.id).features;
+    const [plain] = buildGroundFeatures(places).features;
+    const props = (f: GeoJSON.Feature) => f.properties ?? {};
+    expect([isDrawn(groundSelectedLineLayer, props(selected), 9), isDrawn(groundSelectedLineLayer, props(plain), 9)])
+      .toEqual([true, false]);
+    expect(valueOf(groundSelectedLineLayer, 'line-width', props(selected), 9) as number)
+      .toBeGreaterThan(valueOf(groundLineLayer, 'line-width', props(plain), 9) as number);
+    // And a click on its wider stroke still opens it.
+    expect(GROUND_LAYERS).toContain(groundSelectedLineLayer.id);
+  });
+
+  it('draws the selected edge or line over every unselected stroke: a square crossed by a bridge', () => {
+    const at = (layer: { id: string }) => GROUND_ORDER.findIndex(l => l.id === layer.id);
+    for (const selected of [groundSelectedEdgeLayer, groundSelectedLineLayer]) {
+      for (const plain of [groundFillLayer, groundEdgeLayer, groundLineLayer]) expect(at(selected)).toBeGreaterThan(at(plain));
+    }
   });
 });
 

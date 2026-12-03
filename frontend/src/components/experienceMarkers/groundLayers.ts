@@ -28,15 +28,17 @@ export const SOURCE_GROUND = 'exp-ground';
 export const LAYER_GROUND_FILL = 'exp-ground-fill';
 export const LAYER_GROUND_EDGE = 'exp-ground-edge';
 export const LAYER_GROUND_LINE = 'exp-ground-line';
+const LAYER_GROUND_SELECTED_EDGE = 'exp-ground-selected-edge';
+const LAYER_GROUND_SELECTED_LINE = 'exp-ground-selected-line';
 const LAYER_GROUND_AREA_NAME = 'exp-ground-area-name';
 const LAYER_GROUND_LINE_NAME = 'exp-ground-line-name';
 
 /**
  * The layers a click or a hover on a place's ground answers on: inside the
- * outline, and on the line. The edge and the names are drawn over them and
- * answer nothing of their own.
+ * outline, and on the line, the selected line's wider stroke included. The
+ * edges and the names are drawn over them and answer nothing of their own.
  */
-export const GROUND_LAYERS = [LAYER_GROUND_FILL, LAYER_GROUND_LINE] as const;
+export const GROUND_LAYERS = [LAYER_GROUND_FILL, LAYER_GROUND_LINE, LAYER_GROUND_SELECTED_LINE] as const;
 
 /**
  * A pin is drawn while the place it stands for is not yet drawn as itself: a
@@ -53,18 +55,31 @@ const AN_AREA: ExpressionSpecification = ['all', ['==', ['get', 'shape'], 'area'
 const A_LINE: ExpressionSpecification = ['all', ['==', ['get', 'shape'], 'line'], FROM_ITS_ZOOM];
 
 /**
+ * The selected place, marked on its own outline or line (#2763). From its zoom
+ * the place is its ground and has no pin, so the selection's ring has nothing
+ * to stand on (`sceneHighlightRingLayer` stops there, as the pin does): the
+ * ground itself is drawn stronger, and over its neighbours.
+ */
+const SELECTED: ExpressionSpecification = ['==', ['get', 'selected'], true];
+
+/**
  * The wash inside an outline: the kind's colour at 15 %, the figure the extent
  * of an archaeology site is drawn at (`layers.ts`), where 30 % hid the basemap's
- * own names inside Pompeii. The colour rides on the feature, as a pin's does.
+ * own names inside Pompeii; the selected square at 30 %, which still leaves
+ * the basemap's streets readable through it, over an outline it overlaps. The
+ * colour rides on the feature, as a pin's does.
  */
 export const groundFillLayer: FillLayerSpecification = {
   id: LAYER_GROUND_FILL,
   type: 'fill',
   source: SOURCE_GROUND,
   filter: AN_AREA,
+  layout: {
+    'fill-sort-key': ['case', SELECTED, 1, 0],
+  },
   paint: {
     'fill-color': ['get', 'color'],
-    'fill-opacity': 0.15,
+    'fill-opacity': ['case', SELECTED, 0.3, 0.15],
   },
 };
 
@@ -99,6 +114,39 @@ export const groundLineLayer: LineLayerSpecification = {
 };
 
 /**
+ * The selected outline's edge at 4 px and the selected line at 8 px, drawn
+ * again over the plain ones: layers of their own after every unselected
+ * stroke, since a sort key orders features within one layer only, and a
+ * selected square's edge would otherwise lie under a bridge's line that
+ * crosses it.
+ */
+export const groundSelectedEdgeLayer: LineLayerSpecification = {
+  id: LAYER_GROUND_SELECTED_EDGE,
+  type: 'line',
+  source: SOURCE_GROUND,
+  filter: ['all', AN_AREA, SELECTED],
+  paint: {
+    'line-color': ['get', 'color'],
+    'line-width': 4,
+  },
+};
+
+export const groundSelectedLineLayer: LineLayerSpecification = {
+  id: LAYER_GROUND_SELECTED_LINE,
+  type: 'line',
+  source: SOURCE_GROUND,
+  filter: ['all', A_LINE, SELECTED],
+  layout: {
+    'line-cap': 'round',
+    'line-join': 'round',
+  },
+  paint: {
+    'line-color': ['get', 'color'],
+    'line-width': 8,
+  },
+};
+
+/**
  * The name, in the kind's colour over a white halo, as the mock draws it. Only
  * fonts the glyph server holds: a font it lacks stalls the whole source
  * (`docs/tech/maplibre-patterns.md` § Glyph and font gotchas).
@@ -126,7 +174,7 @@ export const groundAreaNameLayer: SymbolLayerSpecification = {
     'text-font': NAME_FONT,
     'text-size': 13,
     'text-max-width': 8,
-    // Just under the pin, so the selected place's ring there leaves its name readable.
+    // Just under the pin, so the hover's ring there leaves its name readable.
     'text-anchor': 'top',
     'text-offset': [0, 0.9],
   },
@@ -150,12 +198,13 @@ export const groundLineNameLayer: SymbolLayerSpecification = {
 };
 
 /**
- * A place's ground, bottom to top: the wash, the edge, the line, then the
- * names. Both maps add these before the pins, so a place standing on the edge
+ * A place's ground, bottom to top: the wash, the edge, the line, the selected
+ * place's edge or line, then the names. Both maps add these before the pins, so a place standing on the edge
  * of a square keeps its pin over the outline.
  */
 export const GROUND_ORDER = [
-  groundFillLayer, groundEdgeLayer, groundLineLayer, groundAreaNameLayer, groundLineNameLayer,
+  groundFillLayer, groundEdgeLayer, groundLineLayer, groundSelectedEdgeLayer, groundSelectedLineLayer,
+  groundAreaNameLayer, groundLineNameLayer,
 ] as const;
 
 /** A place drawn as its ground: which place, its name, the colour its pin takes, and its ground. */
@@ -168,9 +217,13 @@ export interface GroundedPlace {
 
 /**
  * The ground source's payload: one feature per place drawn as its outline or
- * line, and for an area a point at its pin that carries its name.
+ * line, and for an area a point at its pin that carries its name. The selected
+ * place's features say so, which is what draws it stronger.
  */
-export function buildGroundFeatures(places: ReadonlyArray<GroundedPlace>): GeoJSON.FeatureCollection {
+export function buildGroundFeatures(
+  places: ReadonlyArray<GroundedPlace>,
+  selectedExperienceId: number | null = null,
+): GeoJSON.FeatureCollection {
   return {
     type: 'FeatureCollection',
     features: places.flatMap(place => {
@@ -180,6 +233,7 @@ export function buildGroundFeatures(places: ReadonlyArray<GroundedPlace>): GeoJS
         color: place.color,
         shape: place.ground.shape,
         fromZoom: place.ground.shape_min_zoom,
+        selected: place.experienceId === selectedExperienceId,
       };
       const ground = { type: 'Feature' as const, geometry: place.ground.geometry as GeoJSON.Geometry, properties };
       if (place.ground.shape !== 'area') return [ground];
