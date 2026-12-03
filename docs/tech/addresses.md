@@ -366,9 +366,9 @@ round trip. The test is what stops a parameter being added in one direction only
 - A card offers its own address to send (#1192): *Share* on Map mode's card (`ShareButton`, `components/shared/`) hands `navigator.share` the address and the place's name, or copies the address and says "Link copied" where the browser has no share sheet. The address is built by `cardUrl` in `utils/appUrl.ts` — the page's region, the card's id and slug, no part, never the viewport or anything personal (§ What is not addressed) — and the button is not offered where the page names no region of a world view, since no address there could name the card. A cancelled share says nothing; one that fails otherwise says "Could not share" and offers *Copy link* as a fresh click, because the sheet has spent the click's activation that Safari's clipboard asks for.
 - Focus lands in the card a link named, once it opens: `ExperienceList` focuses
   the arriving row, so a keyboard or screen-reader visitor is put in what the
-  link named rather than at the top of the page. The group holding that card is
-  the one the region opens on, too — a card inside a collapsed kind is not
-  open, whatever the address says (`initiallyExpandedGroup`, #592). And the row
+  link named rather than at the top of the page. The group holding that card
+  opens for it, too, where the reader had folded it — a card inside a folded
+  kind is not open, whatever the address says (`expansionForSelection`, #592). And the row
   is brought into the list's window even when it sits far down that group: the
   list is windowed, so a row outside the first screen is not mounted and cannot
   open until it is scrolled to, which the list does once the row's index is
