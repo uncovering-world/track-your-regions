@@ -158,8 +158,12 @@ Two consequences worth keeping:
 the world layer's builder in `api/worldPoints.ts` sets for markers. Both
 `geojson` and `vector` sources can use `promoteId` to lift a named property
 into that id: every source using it in `RegionMapVT.tsx` is a `vector`
-source. `discover/discoverMapLayers.ts` deliberately omits `promoteId` for
-its GeoJSON points because their object-id property repeats across places.
+source, and the one `geojson` source using it is the outlines and lines of
+both experience maps (`exp-ground`, `GROUND_PROMOTE_ID` in
+`experienceMarkers/groundLayers.ts`), which holds one feature per place, so
+the place's id is unique there. `discover/discoverMapLayers.ts` deliberately
+omits `promoteId` for its GeoJSON points because their object-id property
+repeats across places.
 
 The two failures are opposite and are easy to mix up:
 
