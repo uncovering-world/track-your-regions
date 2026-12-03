@@ -224,7 +224,9 @@ A curator who opens a list to read the reasons must not answer by doing so.
   above it, a run number or a field's key. The only tint is on the value readers see now.
 - **A kind's rule is shown as its tests, under the claim they back** (#2179,
   `curation/ruleTests/`). The *Why it is in* or *Why it is out* cell keeps its claim and opens, open
-  by default, into `RuleTests`: a number test is a `HeatStrip` from 0 to the kind's best-known place,
+  by default, into `RuleTests`: a number test is a `HeatStrip` from 0 to the best-known place it is
+  compared with (the kind's for a world test, the best within the radius as the run kept it for a
+  surroundings test, with the median of the best there marked under the line, #2783),
   named, on a log scale, the line a labelled mark and the place a dot with its figure, green with a ✓
   where it passed, the whole row's width on a card under 560 px (`NARROW`); a yes or no is a read-only box, a dash where it was not asked; a count that has
   a list behind it is the button that opens it (`LanguagesButton`, `GuideArticlesButton`). A strip
