@@ -11,7 +11,7 @@ import { ExperienceCard } from './ExperienceCard';
 
 const arc = {
   id: 1093, name: 'Struve Geodetic Arc', kind_id: 1, kind_name: 'World Heritage Sites', type: 'cultural',
-  location_count: 34, leaf_count: 34, kinds: [], cast_points: false, has_parts: true, treasure_count: 0, finds_count: 0,
+  location_count: 34, leaf_count: 34, kinds: [], cast_group: false, has_parts: true, treasure_count: 0, finds_count: 0,
   image_url: null, subtitle: null,
 } as unknown as Experience;
 

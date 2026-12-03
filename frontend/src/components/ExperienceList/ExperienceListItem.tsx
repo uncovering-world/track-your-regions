@@ -37,7 +37,7 @@ import { VisitStatusMark } from '../shared/VisitStatusMark';
 import type { LocationRowData } from './LocationRow';
 import type { VisitedStatus } from '../../api/visited';
 import type { WholeProgress } from '@tyr/shared/visits';
-import { placesCount, wholeCountLabel, type VisitCount } from '../shared/visitWords';
+import { castGroupCount, placesCount, wholeCountLabel, type VisitCount } from '../shared/visitWords';
 import { LazyVisitDateLine } from '../shared/lazyVisitTrips';
 import { WholeVisitAsk } from '../shared/WholeVisitAsk';
 import type { Reasoned } from '../shared/ReasonMenu';
@@ -261,11 +261,13 @@ function ExperienceListItemComponent({
   const isWhole = experience.has_parts;
   // One count on the row, the same in every region's list: a whole's over its
   // leaves, "1 of 34" for the Struve Arc in Moldova's list after a station in
-  // Finland; any other place's how many places it is shown at, an edition's
-  // casts among them, each of which is the work. How many of them lie in this
+  // Finland; a work cast more than once how many places it stands in, each of
+  // which is the work, so never "1 of 4" (ADR-0232 decision 4); any other
+  // place's how many places it is shown at. How many of them lie in this
   // region is the open card's to say.
   let count: VisitCount | null = null;
-  if (isWhole && !experience.cast_points) count = wholeCountLabel(experience.leaf_count, progress, showCheckbox);
+  if (experience.cast_group) count = castGroupCount(experience.leaf_count);
+  else if (isWhole) count = wholeCountLabel(experience.leaf_count, progress, showCheckbox);
   else if (totalLocations > 1) count = placesCount(totalLocations);
 
   /**

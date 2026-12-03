@@ -75,6 +75,11 @@ interface LocationRowProps {
   checkboxDisabled?: boolean;
   /** Out-of-region places are shown dimmed, are not hoverable, and carry a path. */
   outOfRegion?: boolean;
+  /**
+   * Where the place is, under its name: an out-of-region place's path, and a
+   * cast's where it stands outside the region, which is ticked like any other
+   * (ADR-0232 decision 4): Maman's cast in Ottawa on Spain's list.
+   */
   regionPath?: string | null;
   onHover: (locationId: number) => void;
   onVisitedToggle: (locationId: number, isVisited: boolean) => void;
@@ -248,7 +253,9 @@ function LocationRowComponent({
           // the word, a pin somebody put there reads as the source's. Else the
           // word that the source placed it only roughly (#1912), which a curator's
           // placement clears.
-          secondary={withApproximate(claimLabel(location.curatedFields), location)}
+          secondary={withApproximate(
+            [regionPath, claimLabel(location.curatedFields)].filter(Boolean).join(' · ') || null, location,
+          )}
           slotProps={{
             primary: {
               ...opener.name,

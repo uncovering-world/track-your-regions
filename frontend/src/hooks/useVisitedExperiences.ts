@@ -244,7 +244,6 @@ export function useExperienceVisitedStatus(experienceId: number | null) {
   });
 
   return {
-    castPoints: data?.castPoints ?? false,
     totalLocations: data?.totalLocations || 0,
     visitedLocations: data?.visitedLocations || 0,
     locations: data?.locations || [],

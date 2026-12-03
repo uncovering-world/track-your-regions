@@ -50,6 +50,11 @@ export interface HoverPreview {
    * (`pointPicture`, #1270), so the card says so beside the credit.
    */
   pictureOfObject?: boolean;
+  /**
+   * A work cast more than once (ADR-0232 decision 4): its pins are its casts,
+   * each the work, so the card says when the traveller has seen it.
+   */
+  castGroup?: boolean;
   longitude: number;
   latitude: number;
 }

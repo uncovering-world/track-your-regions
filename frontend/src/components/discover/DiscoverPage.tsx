@@ -31,6 +31,7 @@ import { DiscoverExperienceView } from './DiscoverExperienceView';
 import { ExperienceDetailPanel } from './ExperienceDetailPanel';
 import { DiscoverPointCard } from './DiscoverPointCard';
 import { locationLabel, pointOfRow } from '../../utils/locationLabel';
+import { partOfPin } from '../experienceMarkers/partOfPin';
 import { kindColor, shortKindName } from '../../utils/kindColors';
 import { queryKeys } from '../../api/queryKeys';
 
@@ -119,14 +120,15 @@ export function DiscoverPage() {
   }, [selectedExperienceId, findExperience]);
 
   // A dot on the map opens one part of the open object on its own card
-  // (#1271), and only where the object has several: a museum's one point is
-  // the museum.
+  // (#1271), and only where the object has several (`partOfPin`): a museum's
+  // one point is the museum, and a cast's dot is the work, whose card is open.
+  const castGroup = selectedExperience?.cast_group === true;
   const openPointByDot = useMemo(() => {
     const places: { id?: number; name?: string; externalRef?: string; lng: number; lat: number }[] =
       selectedExperienceLocations ?? [];
-    if (places.length < 2) return undefined;
+    if (castGroup || places.length < 2) return undefined;
     return (locationId: number) => {
-      const place = places.find(p => p.id === locationId);
+      const place = partOfPin(places, locationId, castGroup);
       // Named as the row and the steps name it, so a part opened from its dot
       // gets the address it gets from its row: an unnamed Via Appia part reads
       // by its reference.
@@ -136,7 +138,7 @@ export function DiscoverPage() {
         })));
       }
     };
-  }, [selectedExperienceLocations, openPoint]);
+  }, [selectedExperienceLocations, openPoint, castGroup]);
 
   // The tab names the place: the open card, then the region in question — the
   // list's region when one is open, otherwise the level the tree stands at.

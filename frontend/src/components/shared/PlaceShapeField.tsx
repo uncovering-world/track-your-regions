@@ -7,7 +7,8 @@
  * long bridge a line, a building a point. A place holding an outline of its
  * own of a hectare or more is an area (ADR-0239). A curator's choice replaces it, and
  * no run moves it back. A World Heritage site with components is always shown
- * by its parts, so for it the list is fixed and says why. "Shown by its parts"
+ * by its parts, and a work cast more than once by its casts (ADR-0232 decision
+ * 4), so for them the list is fixed and says why. "Shown by its parts"
  * may be chosen before any part arrives: the Egyptian pyramids lose the pin
  * that stood at an arbitrary point in Cairo. An area with no outline of its own
  * keeps its pin until one arrives, and the field says so under the list.
@@ -55,6 +56,7 @@ export interface KindType { kind_id: number; type: string | null }
 export function shapeNowLine(shape: PlaceShape, by: ExperienceDetail['shape_by'], kinds: ReadonlyArray<KindType>): string {
   const now = `Now: ${shapeWords(shape)}`;
   if (by === 'components') return 'A World Heritage site with components is always shown by its parts.';
+  if (by === 'casts') return 'A work cast more than once is always shown by its casts.';
   if (by === 'curator') return `${now}, chosen by a curator. Your choice will replace it.`;
   if (by === 'parts') return `${now}, by where its parts lie. Your choice will replace it.`;
   if (by === 'outline') return `${now}, since its outline covers a hectare or more. Your choice will replace it.`;
@@ -82,7 +84,7 @@ export function PlaceShapeField({ value, onChange, detail, kinds, disabled }: {
 }) {
   const labelId = useId();
   const lineId = useId();
-  const fixed = detail?.shape_by === 'components';
+  const fixed = detail?.shape_by === 'components' || detail?.shape_by === 'casts';
   const now = detail ? shapeNowLine(detail.shape, detail.shape_by, kinds) : null;
   const stillAPin = detail
     ? stillAPinLine(value, { outline: detail.boundary_geojson != null, line: detail.holds_line })

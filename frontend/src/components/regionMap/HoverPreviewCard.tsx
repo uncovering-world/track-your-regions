@@ -22,6 +22,7 @@ import { ImageCreditLine } from '../shared/ImageCreditLine';
 import { PlaceSubtitle } from '../shared/PlaceSubtitle';
 import { TreasuresInsideChip } from '../shared/TreasuresInsideChip';
 import { FindsOnViewChip } from '../shared/FindsOnViewChip';
+import { useVisitedExperiences } from '../../hooks/useVisitedExperiences';
 
 /**
  * The card's entrance, defined next to the thing that plays it.
@@ -137,6 +138,7 @@ export function HoverPreviewCard({ mapRef, mapLoaded }: HoverPreviewCardProps) {
         <Typography variant="caption" sx={{ color: 'text.secondary', lineHeight: 1.2 }} noWrap>
           {hoverPreview.locationName || 'Primary location'}
         </Typography>
+        {hoverPreview.castGroup && <SeenWorkLine experienceId={hoverPreview.experienceId} />}
         {Boolean(hoverPreview.kindName || hoverPreview.treasureCount || hoverPreview.findsCount) && (
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, minWidth: 0 }}>
             {hoverPreview.kindName && (
@@ -150,5 +152,21 @@ export function HoverPreviewCard({ mapRef, mapLoaded }: HoverPreviewCardProps) {
         )}
       </Box>
     </Box>
+  );
+}
+
+/**
+ * "You have seen it" on a cast's pin of a work the traveller has seen at any
+ * one cast (ADR-0232 decision 4): *Maman*'s pin in Minato, after a tick in
+ * Bilbao. Nothing for a work not seen, nor for a visitor not signed in. Its own
+ * component, so the visit read is asked only of a work cast more than once.
+ */
+function SeenWorkLine({ experienceId }: { experienceId: number }) {
+  const { visitedStatusOf } = useVisitedExperiences();
+  if (visitedStatusOf(experienceId) !== 'visited') return null;
+  return (
+    <Typography variant="caption" sx={{ color: 'success.main', fontWeight: 600, lineHeight: 1.2 }}>
+      You have seen it
+    </Typography>
   );
 }

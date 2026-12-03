@@ -5,10 +5,15 @@
  * "Riesi" are different villages on different lakes.
  */
 
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
 import { HoverProvider, useHoverActions } from '../../hooks/useHoverContext';
 import { HoverPreviewCard } from './HoverPreviewCard';
+
+// The traveller has seen Maman (1581), at its cast in Bilbao, and nothing else.
+vi.mock('../../hooks/useVisitedExperiences', () => ({
+  useVisitedExperiences: () => ({ visitedStatusOf: (id: number) => (id === 1581 ? 'visited' : 'not_visited') }),
+}));
 
 let actions: ReturnType<typeof useHoverActions>;
 function GrabActions() {
@@ -56,5 +61,28 @@ describe('HoverPreviewCard over a part of a serial site', () => {
     renderCard();
     act(() => actions.setHoverPreview({ ...preview, locationName: null, pictureOfObject: true }));
     expect(screen.queryByText(NOTE)).not.toBeInTheDocument();
+  });
+});
+
+describe("a cast's pin of a work cast more than once (ADR-0232 decision 4)", () => {
+  const minato = {
+    ...preview, experienceId: 1581, experienceName: 'Maman', locationName: 'Minato', kindName: 'Public art', kindId: 3,
+    imageUrl: null, castGroup: true,
+  };
+
+  it('carries the work\'s name, the place it stands at under it, and that the traveller has seen it', () => {
+    renderCard();
+    act(() => actions.setHoverPreview(minato));
+    expect(screen.getByText('Maman')).toBeTruthy();
+    expect(screen.getByText('Minato')).toBeTruthy();
+    expect(screen.getByText('You have seen it')).toBeTruthy();
+  });
+
+  it('says nothing of a visit on a work not seen, nor on a place that is no cast', () => {
+    renderCard();
+    act(() => actions.setHoverPreview({ ...minato, experienceId: 978 }));
+    expect(screen.queryByText('You have seen it')).toBeNull();
+    act(() => actions.setHoverPreview({ ...preview, experienceId: 1581 }));
+    expect(screen.queryByText('You have seen it')).toBeNull();
   });
 });

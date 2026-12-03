@@ -4,7 +4,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { cardVisitCount, offersWholeTick, wholeCountLabel } from './visitWords';
+import { cardVisitCount, offersWholeTick, seenWorkWords, standsInWords, wholeCountLabel } from './visitWords';
 
 const NOT_BEEN = { ticked: false, progress: undefined };
 const STRUVE = { has_parts: true };
@@ -22,6 +22,12 @@ describe('the whole tick on a card', () => {
   it('is not offered on a place of no parts, nor while the card is still reading', () => {
     expect(offersWholeTick({ has_parts: false }, { has_own_point: false }, NOT_BEEN)).toBe(false);
     expect(offersWholeTick({ has_parts: true }, undefined, NOT_BEEN)).toBe(false);
+  });
+
+  it('is not offered on a work cast more than once, ticked at the cast stood under, unless its own tick stands', () => {
+    const maman = { has_parts: true, cast_group: true };
+    expect(offersWholeTick(maman, SHOWS_ONLY_PARTS, NOT_BEEN)).toBe(false);
+    expect(offersWholeTick(maman, SHOWS_ONLY_PARTS, { ticked: true, progress: undefined })).toBe(true);
   });
 
   it('stays offered while the whole reads "? of 34", ticked as a whole', () => {
@@ -64,25 +70,32 @@ describe("a whole's count", () => {
 });
 
 describe("the count on a place's open card", () => {
-  const arc = { has_parts: true, leaf_count: 34, cast_points: false };
-  const maman = { has_parts: false, leaf_count: null, cast_points: true };
-  const altamira = { has_parts: false, leaf_count: null, cast_points: false };
+  const arc = { has_parts: true, leaf_count: 34, cast_group: false };
+  const maman = { has_parts: true, leaf_count: 4, cast_group: true };
+  const altamira = { has_parts: false, leaf_count: null, cast_group: false };
 
   it("reads a whole's leaves, never its points", () => {
     expect(cardVisitCount(arc, { visited: 1, total: 34 }, { visited: 3, total: 40 })?.text).toBe('1 of 34');
   });
 
-  it('shows none on an edition, seen at any one cast', () => {
+  it('shows none on a work cast more than once, seen at any one cast (ADR-0232 decision 4)', () => {
     expect(cardVisitCount(maman, undefined, { visited: 1, total: 4 })).toBeNull();
-  });
-
-  it('shows none on an edition that also has parts, which is still one work', () => {
-    const castsWithParts = { has_parts: true, leaf_count: 4, cast_points: true };
-    expect(cardVisitCount(castsWithParts, { visited: 1, total: 4 }, { visited: 1, total: 4 })).toBeNull();
+    expect(cardVisitCount(maman, { visited: 1, total: 4 }, { visited: 1, total: 4 })).toBeNull();
   });
 
   it('counts any other place shown at more than one point over its points', () => {
     expect(cardVisitCount(altamira, undefined, { visited: 1, total: 2 })?.text).toBe('1 of 2');
     expect(cardVisitCount(altamira, undefined, { visited: 0, total: 2 })?.text).toBe('0 of 2');
+  });
+});
+
+describe('the words of a work cast more than once (ADR-0232 decision 4)', () => {
+  it('says where it stands as places, never casts: Maman stands in 4 places', () => {
+    expect(standsInWords(4)).toBe('stands in 4 places');
+    expect(standsInWords(1)).toBe('stands in 1 place');
+  });
+
+  it('says the work is seen, with no count of casts', () => {
+    expect(seenWorkWords('Maman')).toBe('You have seen Maman');
   });
 });

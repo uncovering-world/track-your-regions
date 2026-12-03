@@ -23,7 +23,7 @@ import { PlaceSubtitle } from '../shared/PlaceSubtitle';
 import { VisitStatusMark } from '../shared/VisitStatusMark';
 import type { VisitedStatus } from '../../api/visited';
 import type { WholeProgress } from '@tyr/shared/visits';
-import { placesCount, wholeCountLabel, type VisitCount } from '../shared/visitWords';
+import { castGroupCount, placesCount, wholeCountLabel, type VisitCount } from '../shared/visitWords';
 
 interface CardSurfaceInputs {
   isRejected: boolean | undefined;
@@ -109,7 +109,8 @@ export function ExperienceCard({
   // The count Map mode's row shows, from the same formatter: "1 of 34" for the
   // Struve Arc after one station, in every region's list (ADR-0206).
   let count: VisitCount | null = null;
-  if (experience.has_parts && !experience.cast_points) count = wholeCountLabel(experience.leaf_count, progress, showCheckbox);
+  if (experience.cast_group) count = castGroupCount(experience.leaf_count);
+  else if (experience.has_parts) count = wholeCountLabel(experience.leaf_count, progress, showCheckbox);
   else if (experience.location_count > 1) count = placesCount(experience.location_count);
   const isRejected = experience.is_rejected;
   const imageUrl = extractImageUrl(experience.image_url);

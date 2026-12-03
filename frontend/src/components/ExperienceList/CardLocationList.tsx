@@ -12,6 +12,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Box, Button, Chip, List, TextField, Typography } from '@mui/material';
+import { CastGroupHint } from '../shared/CastGroupNote';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import ChevronRight from '@mui/icons-material/ChevronRight';
 import { foldLabel } from '@tyr/shared/labels';
@@ -160,6 +161,11 @@ export interface CardLocationListProps {
   onOpen?: (pointId: number, pointName: string) => void;
   /** A curator's way into correcting a place, handed to every row unchanged. */
   onCorrect?: (location: LocationRowData) => void;
+  /**
+   * A work cast more than once (ADR-0232 decision 4), and whether the traveller has seen it: the list is
+   * where it stands, each cast the work, so no count of it is read and a line says what a tick means.
+   */
+  castGroup?: { seen: boolean };
 }
 
 export function CardLocationList({
@@ -179,6 +185,7 @@ export function CardLocationList({
   onHeightChange,
   onOpen,
   onCorrect,
+  castGroup,
 }: CardLocationListProps) {
   const { store: hoverStore } = useHoverActions();
   const [outOfRegionExpanded, setOutOfRegionExpanded] = useState(false);
@@ -189,7 +196,8 @@ export function CardLocationList({
   const [photoOnly, setPhotoOnly] = useState(false);
   const [openGroups, setOpenGroups] = useState<ReadonlySet<string>>(new Set());
   const [allShownGroups, setAllShownGroups] = useState<ReadonlySet<string>>(new Set());
-  const browsable = inRegionLocs.length + outOfRegionLocs.length > CARD_BROWSE_THRESHOLD;
+  // A work cast more than once lists every cast alike, with no search: each is the work.
+  const browsable = !castGroup && inRegionLocs.length + outOfRegionLocs.length > CARD_BROWSE_THRESHOLD;
   const filtering = browsable && (search.trim() !== '' || photoOnly);
   const visibleInRegion = useMemo(
     () => (browsable ? filterParts(inRegionLocs, search, photoOnly, foldLabel, searchText) : inRegionLocs),
@@ -235,8 +243,10 @@ export function CardLocationList({
   useLayoutEffect(() => {
     onHeightChange?.();
     // The visited count too: a button coming or going beside it can wrap the
-    // line on a narrow card.
-  }, [inRegionExpanded, outOfRegionExpanded, search, photoOnly, openGroups, allShownGroups, inRegionVisitedCount, onHeightChange]);
+    // line on a narrow card. So can a work cast more than once once seen,
+    // whose hint drops its second sentence.
+  }, [inRegionExpanded, outOfRegionExpanded, search, photoOnly, openGroups, allShownGroups, inRegionVisitedCount,
+    castGroup?.seen, onHeightChange]);
 
   /**
    * Where an out-of-region place is, minus what every one of them shares: if all
@@ -271,6 +281,10 @@ export function CardLocationList({
   }, [outOfRegionLocs]);
 
   const inRegionCount = inRegionLocs.length;
+  // A work cast more than once (ADR-0232 decision 4): every cast a row to tick,
+  // in the region or not, since standing under the one in Ottawa is seeing the
+  // work wherever its card is read; one outside says where it stands.
+  const castRows = useMemo(() => [...inRegionLocs, ...outOfRegionLocs], [inRegionLocs, outOfRegionLocs]);
 
   // "Mark them in the list" (#2121): the line under a whole's own tick makes
   // this list its picker, brought into view with the keyboard taken to it.
@@ -285,7 +299,12 @@ export function CardLocationList({
 
   return (
     <Box ref={rootRef} tabIndex={-1} sx={{ mb: 2 }}>
-      {isAuthenticated && showCheckbox && (
+      {castGroup && (
+        <Typography variant="caption" color="text.secondary" sx={{ mb: 0.5, display: 'block', fontWeight: 600 }}>
+          Where it stands
+        </Typography>
+      )}
+      {!castGroup && isAuthenticated && showCheckbox && (
         <InRegionVisits
           objectName={objectName}
           visited={inRegionVisitedCount}
@@ -295,7 +314,7 @@ export function CardLocationList({
           disabled={visitWritePending}
         />
       )}
-      {!isAuthenticated && (
+      {!castGroup && !isAuthenticated && (
         <Typography variant="caption" color="text.secondary" sx={{ mb: 1, display: 'block' }}>
           {plural(inRegionCount, 'location')} in this region
         </Typography>
@@ -336,13 +355,14 @@ export function CardLocationList({
             list's own virtualiser, so a cap with a way past it is the honest
             version — the out-of-region list below has used exactly this shape
             all along. */}
-        {shownInRegionLocs.map((loc) => (
+        {(castGroup ? castRows : shownInRegionLocs).map((loc) => (
           <LocationRow
             key={loc.id}
             location={loc}
             objectName={objectName}
             showCheckbox={isAuthenticated && showCheckbox}
             checkboxDisabled={visitWritePending}
+            regionPath={castGroup ? outOfRegionDisplayPaths.get(loc.id) : undefined}
             onHover={onLocationHover}
             onVisitedToggle={onLocationVisitedToggle}
             registerRef={registerRef}
@@ -350,7 +370,7 @@ export function CardLocationList({
             onCorrect={onCorrect}
           />
         ))}
-        {!filtering && inRegionLocs.length > IN_REGION_INITIAL && (
+        {!castGroup && !filtering && inRegionLocs.length > IN_REGION_INITIAL && (
           <ShowMoreRow
             tone="grey.50"
             onClick={() => setInRegionExpanded(!inRegionExpanded)}
@@ -442,7 +462,7 @@ export function CardLocationList({
         )}
 
         {/* Out-of-region locations (collapsible) */}
-        {!browsable && outOfRegionLocs.length > 0 && (
+        {!castGroup && !browsable && outOfRegionLocs.length > 0 && (
           <>
             {/* An `li`, like every other child of this `List`: the heading is one
                 item of the list rather than a `div` a `ul` may not have. */}
@@ -488,6 +508,7 @@ export function CardLocationList({
           </>
         )}
       </List>
+      {castGroup && <CastGroupHint seen={castGroup.seen} ticks={isAuthenticated && showCheckbox} />}
     </Box>
   );
 }

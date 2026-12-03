@@ -28,10 +28,13 @@ export function placesNamed(progress: WholeProgress | undefined): boolean {
  * stands (`ticked`), which stays to be taken back (#2121).
  */
 export function offersWholeTick(
-  place: { has_parts: boolean },
+  place: { has_parts: boolean; cast_group?: boolean },
   details: { has_own_point: boolean } | undefined,
   visit: { ticked: boolean; progress: WholeProgress | undefined },
 ): boolean {
+  // A work cast more than once is ticked at the cast the traveller stood under:
+  // there is no "not sure which" of a work every cast of which is the work.
+  if (place.cast_group && !visit.ticked) return false;
   return place.has_parts && details?.has_own_point === false && (visit.ticked || !placesNamed(visit.progress));
 }
 
@@ -76,16 +79,49 @@ export function wholeCountLabel(
 
 /**
  * The count on a place's open card, in Map mode and Discover alike: none for
- * an edition, seen at any one cast (ADR-0145 decision 5), even one a curator
- * has given parts; a whole's over its leaves, from the visit read; and over
- * its points for any other place shown at more than one.
+ * a work cast more than once, seen at any one cast (ADR-0232 decision 4); a
+ * whole's over its leaves, from the visit read; and over its points for any
+ * other place shown at more than one.
  */
 export function cardVisitCount(
-  place: { has_parts: boolean; leaf_count: number | null; cast_points: boolean },
+  place: { has_parts: boolean; leaf_count: number | null; cast_group: boolean },
   progress: WholeProgress | undefined,
   points: { visited: number; total: number },
 ): VisitCount | null {
-  if (place.cast_points) return null;
+  if (place.cast_group) return null;
   if (place.has_parts) return wholeCountLabel(place.leaf_count, progress, true);
   return wholeCountLabel(points.total, points.visited > 0 ? points : undefined, true);
+}
+
+/**
+ * How many places a work cast more than once stands in, in the words its card
+ * and its row read (ADR-0232 decision 4): "stands in 4 places" for *Maman*,
+ * never "4 casts", since a traveller goes to a place and finds the work there.
+ * The count is what the catalogue holds, not how many casts exist.
+ */
+export function standsInWords(places: number): string {
+  return places === 1 ? 'stands in 1 place' : `stands in ${places.toLocaleString()} places`;
+}
+
+/**
+ * The count a work cast more than once shows on its row and its card: how many
+ * places it stands in, "4 places", with no visit in it, since each is the
+ * work. None for one place.
+ */
+export function castGroupCount(places: number | null): VisitCount | null {
+  return places != null && places > 1 ? placesCount(places) : null;
+}
+
+/** What a work cast more than once says once the traveller stood under one cast: "You have seen Maman". */
+export function seenWorkWords(name: string): string {
+  return `You have seen ${name}`;
+}
+
+/**
+ * The state a card's chip reads: "Visited" or "Not visited", and on a work
+ * cast more than once seen at one cast, "You have seen Maman" (`seenWorkWords`).
+ */
+export function visitedLabel(place: { name: string; cast_group: boolean }, visited: boolean): string {
+  if (!visited) return 'Not visited';
+  return place.cast_group ? seenWorkWords(place.name) : 'Visited';
 }
