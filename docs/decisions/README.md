@@ -320,6 +320,7 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0231](0231-a-sources-first-works-are-counted-against-its-own-works.md) | A source's first works are counted against its own works | Accepted | 2026-12-02 |
 | [0232](0232-a-place-holds-its-ground-each-sources-geometry-is-its-records-and-the-point-tables-go.md) | A place holds its ground, each source's geometry is its record's, and the point tables go | Accepted — decision 2 narrowed by [0233](0233-an-outline-from-the-layer-is-read-only-from-an-area-object.md) | 2026-12-02 |
 | [0233](0233-an-outline-from-the-layer-is-read-only-from-an-area-object.md) | An outline from the layer is read only from area geometry, never a hull | Accepted | 2026-12-02 |
+| [0234](0234-an-art-museum-is-folded-into-a-place-of-another-kind-only-at-one-spot.md) | An art museum is folded into a place of another kind only at one spot | Accepted | 2026-12-03 |
 | [0235](0235-a-place-waiting-for-a-curator-takes-its-outline-and-line-from-the-layer.md) | A place waiting for a curator takes its outline and its line from the layer | Accepted | 2026-12-03 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
