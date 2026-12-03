@@ -56,7 +56,7 @@ export function SiteFinds({ finds, onPreview }: {
       </Typography>
       <Box
         sx={{
-          bgcolor: 'white',
+          bgcolor: 'background.paper',
           borderRadius: 1,
           border: '1px solid',
           borderColor: 'divider',

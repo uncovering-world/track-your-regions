@@ -399,7 +399,7 @@ function GroupHeaderRow({ row, size, start, onToggle }: {
       sx={{
         position: 'absolute', top: 0, left: 0, width: '100%', height: `${size}px`,
         transform: `translateY(${start}px)`, display: 'flex', alignItems: 'center', gap: 0.5, px: 1,
-        justifyContent: 'flex-start', bgcolor: 'grey.100', borderBottom: '1px solid', borderColor: 'divider',
+        justifyContent: 'flex-start', bgcolor: 'background.shade100', borderBottom: '1px solid', borderColor: 'divider',
       }}
     >
       {row.open ? <ExpandLessIcon fontSize="small" /> : <ExpandMoreIcon fontSize="small" />}

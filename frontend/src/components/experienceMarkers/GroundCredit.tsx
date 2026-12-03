@@ -19,7 +19,8 @@
 
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Link, Typography } from '@mui/material';
+import { Box, Link, Typography } from '@mui/material';
+import { mapOverlaySurface } from '../../theme/mapOverlay';
 import type * as maplibregl from 'maplibre-gl';
 import { LAYER_GROUND_FILL, LAYER_GROUND_LINE } from './groundLayers';
 
@@ -80,7 +81,10 @@ export function GroundCredit({ map }: { map: maplibregl.Map | null | undefined }
 
   if (words === null || corner === null) return null;
   return createPortal(
-    <div style={{ padding: '0 5px', borderRadius: 3, background: 'rgba(255, 255, 255, 0.85)' }}>
+    // The theme's surface under the theme's text, as the attribution beside it
+    // (#2774): a fixed white ground under the dark theme's light text was a
+    // credit nobody could read, and this one must be read without a click.
+    <Box sx={{ px: '5px', borderRadius: '3px', bgcolor: mapOverlaySurface(0.85) }}>
       <Typography variant="caption" color="text.secondary">
         {`${words} `}
         <Link
@@ -93,7 +97,7 @@ export function GroundCredit({ map }: { map: maplibregl.Map | null | undefined }
           © OpenStreetMap contributors
         </Link>
       </Typography>
-    </div>,
+    </Box>,
     corner,
   );
 }

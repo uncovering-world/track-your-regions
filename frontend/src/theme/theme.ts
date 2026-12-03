@@ -2,7 +2,23 @@
 //  App-wide theme system – Dual palettes (Dark / Light) + MUI theme
 // ═══════════════════════════════════════════════════════════════
 
-import { createTheme, type Theme } from '@mui/material/styles';
+import { alpha, createTheme, type Theme } from '@mui/material/styles';
+
+// The steps a band, a header or an opened card sits off the paper by, named for
+// the fixed greys they replace (#2774). `grey.100` is the same light grey in
+// both modes, so a kind's header drawn on it was a light band under the dark
+// theme's light text; `background.shade100` is that grey in the light theme and
+// the matching step above the dark paper in the dark one.
+declare module '@mui/material/styles' {
+  interface TypeBackground {
+    /** One step off the paper: an opened card in a list (`grey.50` in the light theme). */
+    shade50: string;
+    /** Two steps: a header band, a strip of rows, the ground a picture is letterboxed on (`grey.100`). */
+    shade100: string;
+    /** Three steps: a band under the pointer (`grey.200`). */
+    shade200: string;
+  }
+}
 
 // ── Font tokens (shared) ───────────────────────────────────────
 const font = {
@@ -183,6 +199,9 @@ export function createAppTheme(mode: ThemeMode) {
       background: {
         default: isLight ? '#f7f8fa' : '#161622',
         paper: isLight ? '#ffffff' : '#1e1e2e',
+        shade50: isLight ? '#fafafa' : '#232334',
+        shade100: isLight ? '#f5f5f5' : '#2a2a3c',
+        shade200: isLight ? '#eeeeee' : '#34344c',
       },
       error: {
         main: isLight ? '#ef4444' : '#f87171',
@@ -238,11 +257,32 @@ export function createAppTheme(mode: ThemeMode) {
         },
       },
       MuiCssBaseline: {
-        styleOverrides: {
+        styleOverrides: (theme: Theme) => ({
           body: {
             fontFamily: '"Figtree", "Helvetica", "Arial", sans-serif',
           },
-        },
+          // MapLibre's attribution corner, on every map the app draws. Its own
+          // stylesheet gives the box a half-white ground and leaves the words
+          // around its links to the page's colour, which the dark theme makes
+          // light: white on white, on a credit the tiles' terms ask to be read
+          // without a click (#2774). The theme's surface and text instead, prefixed
+          // by the map so the rule outranks MapLibre's whichever sheet loads last.
+          '.maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib': {
+            backgroundColor: alpha(theme.palette.background.paper, 0.85),
+            color: theme.palette.text.secondary,
+          },
+          '.maplibregl-map .maplibregl-ctrl-attrib a': {
+            color: theme.palette.text.primary,
+          },
+          '.maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact': {
+            backgroundColor: theme.palette.background.paper,
+          },
+          // The folded corner's "i" is a black glyph drawn as a picture; on the
+          // dark surface it is turned light.
+          ...(theme.palette.mode === 'dark' && {
+            '.maplibregl-map .maplibregl-ctrl-attrib-button': { filter: 'invert(1)' },
+          }),
+        }),
       },
     },
   });

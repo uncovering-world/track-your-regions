@@ -85,7 +85,7 @@ export function ContentTile({ content, placeKinds, isViewed, isAuthenticated, on
             sx={{
               width: '100%',
               aspectRatio: '1',
-              bgcolor: 'grey.100',
+              bgcolor: 'background.shade100',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',

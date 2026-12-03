@@ -46,7 +46,7 @@ export function RejectedSection({ experiences, open, onToggle, renderRow }: Reje
         aria-controls={REJECTED_ROWS_ID}
         sx={{
           bgcolor: 'error.50',
-          '&:hover': { bgcolor: 'grey.200' },
+          '&:hover': { bgcolor: 'background.shade200' },
           borderTop: '2px solid',
           borderColor: 'error.200',
         }}

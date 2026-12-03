@@ -30,7 +30,7 @@ export function RegionDescriptionSection({ onClose }: RegionDescriptionSectionPr
   return (
     <Paper sx={{ overflow: 'hidden', flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
       {/* Experiences header with close button */}
-      <Box sx={{ p: 1.5, borderBottom: 1, borderColor: 'divider', bgcolor: 'grey.100' }}>
+      <Box sx={{ p: 1.5, borderBottom: 1, borderColor: 'divider', bgcolor: 'background.shade100' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
             <ExploreIcon fontSize="small" color="primary" />

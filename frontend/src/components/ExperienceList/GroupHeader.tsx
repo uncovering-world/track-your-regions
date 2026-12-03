@@ -53,7 +53,7 @@ export function GroupHeader({
     <ListItem
       component="div"
       disablePadding
-      sx={{ bgcolor: 'grey.100', '&:hover': { bgcolor: 'grey.200' } }}
+      sx={{ bgcolor: 'background.shade100', '&:hover': { bgcolor: 'background.shade200' } }}
     >
       {/* A button, not a `div` with an `onClick`: this is the control that opens
           and closes a kind, and on a `div` it cannot be reached by keyboard

@@ -17,6 +17,7 @@ import { useState } from 'react';
 import { Box } from '@mui/material';
 import { ImageCreditLine, needsCredit } from '../shared/ImageCreditLine';
 import type { ArtworkPreview } from '../../hooks/useExperienceContext';
+import { mapOverlaySurface } from '../../theme/mapOverlay';
 
 export function ArtworkPreviewOverlay({ preview }: { preview: ArtworkPreview | null }) {
   // Held as *which* picture failed rather than as a flag: the overlay outlives
@@ -62,12 +63,12 @@ export function ArtworkPreviewOverlay({ preview }: { preview: ArtworkPreview | n
           boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
         }}
       />
-      {/* Its own pale strip, because the overlay behind it is deliberately dark
-          and the credit draws in the theme's secondary text colour. Absent
-          entirely where the source named nobody: an empty white bar under a
-          photograph is worse than no bar at all. */}
+      {/* Its own strip of the theme's paper, because the overlay behind it is
+          deliberately dark and the credit draws in the theme's secondary text
+          colour. Absent entirely where the source named nobody: an empty bar
+          under a photograph is worse than no bar at all. */}
       {named && (
-        <Box sx={{ mt: 1, px: 1, py: 0.25, maxWidth: '60%', borderRadius: 1, bgcolor: 'rgba(255, 255, 255, 0.85)' }}>
+        <Box sx={{ mt: 1, px: 1, py: 0.25, maxWidth: '60%', borderRadius: 1, bgcolor: mapOverlaySurface(0.85) }}>
           <ImageCreditLine credit={preview.credit} surface="full" />
         </Box>
       )}

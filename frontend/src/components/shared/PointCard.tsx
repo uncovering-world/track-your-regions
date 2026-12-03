@@ -207,7 +207,7 @@ export function PointCard({
               src={pictureSrc}
               alt={label}
               onError={() => setFailedSrc(pictureSrc)}
-              sx={{ width: '100%', height: 250, objectFit: 'contain', borderRadius: 1, mt: 1.5, bgcolor: 'grey.100' }}
+              sx={{ width: '100%', height: 250, objectFit: 'contain', borderRadius: 1, mt: 1.5, bgcolor: 'background.shade100' }}
             />
             <ImageCreditLine credit={picture.imageCredit} surface="line" />
           </>

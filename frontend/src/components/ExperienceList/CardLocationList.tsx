@@ -54,7 +54,7 @@ function ShowMoreRow({ label, tone, onClick }: {
           borderRadius: 0,
           textTransform: 'none',
           bgcolor: tone,
-          '&:hover': { bgcolor: 'grey.200' },
+          '&:hover': { bgcolor: 'background.shade200' },
         }}
       >
         <Typography variant="caption" color="primary">{label}</Typography>
@@ -344,7 +344,7 @@ export function CardLocationList({
       <List
         dense
         disablePadding
-        sx={{ bgcolor: 'white', borderRadius: 1, border: '1px solid', borderColor: 'divider' }}
+        sx={{ bgcolor: 'background.paper', borderRadius: 1, border: '1px solid', borderColor: 'divider' }}
         onMouseLeave={() => onLocationHover(null)}
       >
         {/* In-region locations. Capped until asked, because a serial site mounts
@@ -372,7 +372,7 @@ export function CardLocationList({
         ))}
         {!castGroup && !filtering && inRegionLocs.length > IN_REGION_INITIAL && (
           <ShowMoreRow
-            tone="grey.50"
+            tone="background.shade50"
             onClick={() => setInRegionExpanded(!inRegionExpanded)}
             label={inRegionExpanded
               ? 'Show fewer places'
@@ -388,7 +388,7 @@ export function CardLocationList({
           <>
             <Box
               component="li"
-              sx={{ listStyle: 'none', px: 1.5, py: 0.5, bgcolor: 'grey.100', borderTop: '1px solid', borderColor: 'divider' }}
+              sx={{ listStyle: 'none', px: 1.5, py: 0.5, bgcolor: 'background.shade100', borderTop: '1px solid', borderColor: 'divider' }}
             >
               <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
                 {visibleOutOfRegion.length} outside region
@@ -443,7 +443,7 @@ export function CardLocationList({
                       ))}
                       {group.parts.length > GROUP_INITIAL && (
                         <ShowMoreRow
-                          tone="grey.100"
+                          tone="background.shade100"
                           onClick={() => setAllShownGroups(toggleIn(allShownGroups, group.label))}
                           label={allShown ? 'Show fewer' : `Show all ${group.parts.length} in ${group.label}`}
                         />
@@ -472,7 +472,7 @@ export function CardLocationList({
                 listStyle: 'none',
                 px: 1.5,
                 py: 0.5,
-                bgcolor: 'grey.100',
+                bgcolor: 'background.shade100',
                 borderTop: '1px solid',
                 borderColor: 'divider',
               }}
@@ -498,7 +498,7 @@ export function CardLocationList({
             ))}
             {outOfRegionLocs.length > OUT_OF_REGION_INITIAL && (
               <ShowMoreRow
-                tone="grey.100"
+                tone="background.shade100"
                 onClick={() => setOutOfRegionExpanded(!outOfRegionExpanded)}
                 label={outOfRegionExpanded
                   ? 'Show less'

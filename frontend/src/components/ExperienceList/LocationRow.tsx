@@ -154,7 +154,7 @@ function LocationRowComponent({
           dense
           {...opener.row}
           sx={{
-            py: 0.5, opacity: 0.4, bgcolor: 'grey.100', cursor: dimmedCursor(opener),
+            py: 0.5, opacity: 0.4, bgcolor: 'background.shade100', cursor: dimmedCursor(opener),
             '& .place-fix, & .place-copy, & .place-maps': { opacity: 0, transition: 'opacity 0.15s ease' },
             '&:hover .place-fix, &:focus-within .place-fix, &:hover .place-copy, &:focus-within .place-copy, &:hover .place-maps, &:focus-within .place-maps, & .place-maps[aria-expanded="true"], & .place-maps:has([aria-expanded="true"])': { opacity: 1 },
             // A touch screen has no hover to reveal them: the row's actions stay shown there.
