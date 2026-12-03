@@ -28,7 +28,7 @@ import { HoverProvider } from './useHoverContext';
 import { useRegionTail, type RegionTail } from './useRegionTail';
 import { useNoLonger, type RegionNoLonger } from './useNoLonger';
 import { useTailLocations } from './useTailLocations';
-import type { ViewBounds } from '../utils/viewBounds';
+import type { MapView } from '../utils/viewBounds';
 import { effectiveKindTypes, kindTypeIndex, type KindTypeEntry } from '../utils/kindTypeIndex';
 import { queryKeys } from '../api/queryKeys';
 
@@ -64,8 +64,8 @@ interface ExperienceContextType {
    * answer about", which the list reads as the whole region rather than as an
    * empty one: a reader without a map must not lose their list.
    */
-  viewBounds: ViewBounds | null;
-  setViewBounds: (bounds: ViewBounds | null) => void;
+  viewBounds: MapView | null;
+  setViewBounds: (bounds: MapView | null) => void;
 
   // The open card: read from the address, written into it. Opening and closing
   // are steps the visitor took, so Back undoes them.
@@ -183,10 +183,10 @@ export function ExperienceProvider({ regionId, isExploring, children }: Experien
   // Held for the region it was measured in: a view belongs to the map that was
   // showing that region, and carrying it into the next one would filter the new
   // list by the old camera for the render before the map moves.
-  const [boundsFor, setBoundsFor] = useState<{ regionId: number | null; bounds: ViewBounds } | null>(null);
+  const [boundsFor, setBoundsFor] = useState<{ regionId: number | null; bounds: MapView } | null>(null);
   const viewBounds = boundsFor !== null && boundsFor.regionId === regionId ? boundsFor.bounds : null;
   const setViewBounds = useCallback(
-    (bounds: ViewBounds | null) => setBoundsFor(bounds ? { regionId, bounds } : null),
+    (bounds: MapView | null) => setBoundsFor(bounds ? { regionId, bounds } : null),
     [regionId],
   );
 

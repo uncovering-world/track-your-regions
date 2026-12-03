@@ -122,7 +122,7 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
   } = useVisitedLocations();
 
   // Batch-fetch all locations for all experiences in the region (single request)
-  const { locationsByExperience, locationsResolved } = useRegionLocations(regionId);
+  const { locationsByExperience, groundsByExperience, locationsResolved } = useRegionLocations(regionId);
 
   // The open part's steps go through its object's parts in this region — what
   // the map is showing — rather than across the whole object (#1271).
@@ -198,7 +198,7 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
     listedExperiences, outsideView, isFiltered: groupsAreFiltered,
     showWholeRegion, toggleWholeRegion, totalByKind,
   } = useInViewFilter(
-    activeExperiences, locationsByExperience, viewBounds, regionId, selectedExperienceId,
+    activeExperiences, locationsByExperience, viewBounds, regionId, selectedExperienceId, groundsByExperience,
   );
 
   const unrejectMutation = useMutation({

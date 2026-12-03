@@ -13,15 +13,24 @@
  * list hide a pin the reader can see, which is the failure this replaces rather
  * than a smaller version of it.
  *
+ * A place standing on its own outline or line is in view, from the zoom it is
+ * drawn as that ground, when the ground meets the view (#2782): zoomed to 12
+ * near Maun the Okavango Delta's edge crosses the map while its pin stands
+ * 100 km away, and a reader there is inside the site. Below that zoom the map
+ * draws its pin, which decides.
+ *
  * No fetch runs here: the region arrives whole and its locations arrive in one
  * batch, so this is a pass over memory — 3725 locations for Europe, on the order
- * of 0.1 ms.
+ * of 0.1 ms. The outlines and lines are those the map read for the same view.
  */
 
-import type { Experience, ExperienceLocation } from '../../api/experiences';
+import { standsOnGround } from '../../api/experiences';
+import type { Experience, ExperienceLocation, GroundShape, HeldGround } from '../../api/experiences';
 import { representablePlaces } from '../experienceMarkers/buildMarkers';
 import { ownPoint } from '../../utils/placePosition';
 import { pointInView, type ViewBounds } from '../../utils/viewBounds';
+
+const NO_GROUNDS: Readonly<Record<number, HeldGround>> = {};
 
 /**
  * The ids of the experiences with at least one drawn point inside the view.
@@ -35,21 +44,121 @@ import { pointInView, type ViewBounds } from '../../utils/viewBounds';
  * holds none of its points, and nothing at all for a whole then, which has no
  * coordinate (#2122) and which no view can leave out, as a missing view leaves
  * out nothing.
+ *
+ * And the map's hand-over from a pin to its ground (`groundLayers.ts`): a
+ * place standing on its outline or line is drawn as one pin at its `pin`, and
+ * from the whole zoom its ground is drawn at, as the ground, so it is in view
+ * where that ground meets the view. A whole is drawn by its parts, and a
+ * serial object's outline drawn under its parts' pins is not the place's
+ * ground: its parts decide.
  */
 export function experienceIdsInView(
   experiences: Experience[],
   locationsByExperience: Record<number, ExperienceLocation[]>,
-  bounds: ViewBounds,
+  bounds: ViewBounds & { zoom?: number },
+  grounds: Readonly<Record<number, HeldGround>> = NO_GROUNDS,
 ): Set<number> {
   const ids = new Set<number>();
   for (const exp of experiences) {
-    const places = representablePlaces(locationsByExperience[exp.id]);
-    const inView = places.length > 0
-      ? places.some(loc => pointInView(loc.longitude, loc.latitude, bounds))
-      : inViewWithout(ownPoint(exp), bounds);
-    if (inView) ids.add(exp.id);
+    if (groundInView(grounds[exp.id], exp, bounds) ?? pointsInView(exp, locationsByExperience, bounds)) ids.add(exp.id);
   }
   return ids;
+}
+
+/**
+ * Whether a place standing on its own ground is in view, as the map draws it:
+ * its outline or line from the zoom it is drawn at, once the view's read has
+ * brought it, and its pin otherwise. The map's filters read the tile's whole
+ * zoom. Null for a place drawn by its points.
+ */
+function groundInView(ground: HeldGround | undefined, exp: Experience, bounds: ViewBounds & { zoom?: number }): boolean | null {
+  if (exp.has_parts || !standsOnGround(ground)) return null;
+  if (ground.geometry && bounds.zoom != null && Math.floor(bounds.zoom) >= ground.shape_min_zoom) {
+    return shapeMeetsView(ground.geometry, bounds);
+  }
+  return pointInView(ground.pin[0], ground.pin[1], bounds);
+}
+
+/** Whether one of the points a place is drawn at is in view, or its own while none is at hand. */
+function pointsInView(exp: Experience, locationsByExperience: Record<number, ExperienceLocation[]>, bounds: ViewBounds): boolean {
+  const places = representablePlaces(locationsByExperience[exp.id]);
+  return places.length > 0
+    ? places.some(loc => pointInView(loc.longitude, loc.latitude, bounds))
+    : inViewWithout(ownPoint(exp), bounds);
+}
+
+/**
+ * Whether an outline or a line meets the view: a segment of it crosses or lies
+ * in the view, or the view lies wholly inside an outline. In the box's own
+ * frame, as `pointInView` reads it: the box is unwrapped eastwards from its
+ * west, wherever MapLibre's unwrapped bounds put it, and the ground, held in
+ * [-180, 180], is met there or one world over.
+ */
+export function shapeMeetsView(shape: GroundShape, b: ViewBounds): boolean {
+  const width = b.west <= b.east ? b.east - b.west : b.east + 360 - b.west;
+  // A view panned worlds away is the same view: its west is brought into
+  // [-180, 180), and the ground is met there or one world west of it. A view
+  // as wide as the world holds every longitude, and only its latitudes ask.
+  const west = width >= 360 ? -180 : ((((b.west + 180) % 360) + 360) % 360) - 180;
+  const east = width >= 360 ? 180 : west + width;
+  for (const shift of width >= 360 ? [0] : [0, -360]) {
+    const box = { west: west + shift, south: b.south, east: east + shift, north: b.north };
+    if (shape.type === 'MultiLineString') {
+      if (shape.coordinates.some(line => pathMeetsBox(line, box))) return true;
+      continue;
+    }
+    const centre: [number, number] = [(box.west + box.east) / 2, (box.south + box.north) / 2];
+    for (const polygon of shape.coordinates) {
+      if (polygon.some(ring => pathMeetsBox(ring, box)) || insidePolygon(centre, polygon)) return true;
+    }
+  }
+  return false;
+}
+
+type Box = { west: number; south: number; east: number; north: number };
+type Path = ReadonlyArray<ReadonlyArray<number>>;
+
+/** Whether a vertex of the path lies in the box, or a segment of it crosses the box. */
+function pathMeetsBox(path: Path, box: Box): boolean {
+  for (let i = 0; i < path.length; i++) {
+    const [x1, y1] = path[i];
+    if (x1 >= box.west && x1 <= box.east && y1 >= box.south && y1 <= box.north) return true;
+    if (i + 1 < path.length && segmentCrossesBox(x1, y1, path[i + 1][0], path[i + 1][1], box)) return true;
+  }
+  return false;
+}
+
+/** Liang-Barsky: whether the segment has a stretch inside the box. */
+function segmentCrossesBox(x1: number, y1: number, x2: number, y2: number, box: Box): boolean {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  let from = 0;
+  let to = 1;
+  const edges: Array<[number, number]> = [[-dx, x1 - box.west], [dx, box.east - x1], [-dy, y1 - box.south], [dy, box.north - y1]];
+  for (const [p, q] of edges) {
+    if (p === 0) {
+      if (q < 0) return false;
+      continue;
+    }
+    const t = q / p;
+    if (p < 0) from = Math.max(from, t);
+    else to = Math.min(to, t);
+    if (from > to) return false;
+  }
+  return true;
+}
+
+/** Whether a point lies inside a polygon, its holes left out (even-odd over every ring). */
+function insidePolygon([x, y]: [number, number], polygon: ReadonlyArray<Path>): boolean {
+  let inside = false;
+  for (const ring of polygon) {
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i];
+      const [xj, yj] = ring[j];
+      if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+    }
+  }
+  return inside;
 }
 
 /** A place none of whose points is at hand: in view at its own coordinate, and always for a whole, which has none. */

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { experienceIdsInView } from './inView';
+import { experienceIdsInView, shapeMeetsView } from './inView';
 import type { ViewBounds } from '../../utils/viewBounds';
-import type { Experience, ExperienceLocation } from '../../api/experiences';
+import type { Experience, ExperienceLocation, GroundShape, HeldGround } from '../../api/experiences';
 
 const exp = (id: number, longitude: number, latitude: number) =>
   ({ id, name: `E${id}`, longitude, latitude } as Experience);
@@ -80,5 +80,110 @@ describe('experienceIdsInView', () => {
     expect(experienceIdsInView([whole], {}, PRAGUE).has(1175)).toBe(true);
     // Its parts at hand, it is in view where one of them is.
     expect(experienceIdsInView([whole], { 1175: [place(10, -5.99, 37.39)] }, PRAGUE).has(1175)).toBe(false);
+  });
+});
+
+describe('a place standing on its own outline (#2782)', () => {
+  // The Okavango Delta, an area of 11 614 km² drawn as its outline from zoom 3,
+  // its pin about 100 km north-west of Maun. The outline here is its south-
+  // eastern edge as the dev catalogue holds it, simplified.
+  const DELTA_GROUND: HeldGround = {
+    shape: 'area',
+    pin: [22.9801, -19.154],
+    extent: [21.6645, -20.1975, 23.9072, -18.1105],
+    shape_min_zoom: 3,
+    geometry: {
+      type: 'MultiPolygon',
+      coordinates: [[[[21.6645, -18.111], [23.2671, -19.9859], [23.666, -19.7672], [23.9014, -19.1226], [21.6645, -18.111]]]],
+    },
+  };
+  const delta = exp(36, 22.9801, -19.154);
+  const grounds = { 36: DELTA_GROUND };
+  /** Zoom 12 over Maun, where the Delta's edge crosses the Thamalakane. */
+  const MAUN = { west: 23.25, south: -20.05, east: 23.6, north: -19.81, zoom: 12 };
+
+  it('is in view where its outline crosses the view, its pin off screen: the Delta from Maun', () => {
+    expect(experienceIdsInView([delta], {}, MAUN, grounds).has(36)).toBe(true);
+  });
+
+  it('is out of view where its outline does not reach: east of Maun', () => {
+    const beside = { west: 23.8, south: -20.2, east: 24.15, north: -19.95, zoom: 12 };
+    expect(experienceIdsInView([delta], {}, beside, grounds).has(36)).toBe(false);
+  });
+
+  it('is its pin below the zoom its outline is drawn from', () => {
+    expect(experienceIdsInView([delta], {}, { ...MAUN, zoom: 2.9 }, grounds).has(36)).toBe(false);
+    const overThePin = { west: 22.8, south: -19.3, east: 23.1, north: -19.0, zoom: 2.9 };
+    expect(experienceIdsInView([delta], {}, overThePin, grounds).has(36)).toBe(true);
+  });
+
+  it('is its pin until the view has read its outline', () => {
+    const waiting: HeldGround = { ...DELTA_GROUND, geometry: undefined };
+    expect(experienceIdsInView([delta], {}, MAUN, { 36: waiting }).has(36)).toBe(false);
+  });
+
+  it('is in view from inside one of its pieces, every edge off screen: Babelsberg Park in Potsdam', () => {
+    // The Palaces and Parks of Potsdam and Berlin, six parks over 8 km, its pin
+    // in Sanssouci; zoom 15 in the middle of Babelsberg Park.
+    const potsdam = exp(559, 13.0299, 52.403);
+    const parks: HeldGround = {
+      shape: 'area',
+      pin: [13.0299, 52.403],
+      extent: [13.0141, 52.3937, 13.1355, 52.4408],
+      shape_min_zoom: 9,
+      geometry: {
+        type: 'MultiPolygon',
+        coordinates: [
+          [[[13.014, 52.398], [13.045, 52.398], [13.045, 52.408], [13.014, 52.408], [13.014, 52.398]]],
+          [[[13.09, 52.393], [13.125, 52.393], [13.125, 52.41], [13.09, 52.41], [13.09, 52.393]]],
+        ],
+      },
+    };
+    const inBabelsberg = { west: 13.1, south: 52.398, east: 13.108, north: 52.402, zoom: 15 };
+    expect(experienceIdsInView([potsdam], {}, inBabelsberg, { 559: parks }).has(559)).toBe(true);
+    // Between the two parks, nothing of either is on screen.
+    const between = { west: 13.055, south: 52.398, east: 13.063, north: 52.402, zoom: 15 };
+    expect(experienceIdsInView([potsdam], {}, between, { 559: parks }).has(559)).toBe(false);
+  });
+
+  it("keeps a serial object's drawn outline to its parts' rule", () => {
+    // The Berlin Modernism Housing Estates: an outline with no pin, drawn under
+    // its estates' pins. The view over the outline holds no estate.
+    const estates = { ...exp(552, 0, 0), has_parts: true } as Experience;
+    const outline: HeldGround = {
+      shape: 'none', pin: null, extent: null, shape_min_zoom: 10,
+      geometry: { type: 'MultiPolygon', coordinates: [[[[13.25, 52.44], [13.26, 52.44], [13.26, 52.45], [13.25, 52.45], [13.25, 52.44]]]] },
+    };
+    const view = { west: 13.252, south: 52.442, east: 13.258, north: 52.448, zoom: 15 };
+    expect(experienceIdsInView([estates], { 552: [place(931, 13.3, 52.5)] }, view, { 552: outline }).has(552)).toBe(false);
+  });
+});
+
+describe('an outline or a line meeting the view', () => {
+  const line: GroundShape = { type: 'MultiLineString', coordinates: [[[-179.5, 10], [-179, 10.5]]] };
+
+  it('meets a view across the antimeridian, in the box\'s own frame', () => {
+    expect(shapeMeetsView(line, { west: 175, south: 5, east: 185, north: 15 })).toBe(true);
+    expect(shapeMeetsView(line, { west: 175, south: 5, east: -175, north: 15 })).toBe(true);
+    expect(shapeMeetsView(line, { west: 170, south: 5, east: 175, north: 15 })).toBe(false);
+  });
+
+  it('meets a view MapLibre has unwrapped worlds away, after a long pan east', () => {
+    const nearZero: GroundShape = { type: 'MultiLineString', coordinates: [[[0, 0], [1, 1]]] };
+    expect(shapeMeetsView(nearZero, { west: -1, south: -1, east: 2, north: 2 })).toBe(true);
+    expect(shapeMeetsView(nearZero, { west: 719, south: -1, east: 722, north: 2 })).toBe(true);
+    expect(shapeMeetsView(nearZero, { west: -721, south: -1, east: -718, north: 2 })).toBe(true);
+    expect(shapeMeetsView(nearZero, { west: 725, south: -1, east: 728, north: 2 })).toBe(false);
+  });
+
+  it('asks a view as wide as the world its latitudes', () => {
+    const north: GroundShape = { type: 'MultiLineString', coordinates: [[[10, 60], [11, 60.5]]] };
+    expect(shapeMeetsView(north, { west: -180, south: -10, east: 180, north: 10 })).toBe(false);
+    expect(shapeMeetsView(north, { west: -180, south: 50, east: 180, north: 70 })).toBe(true);
+  });
+
+  it('meets a view a line crosses with no vertex in it: the Forth Bridge', () => {
+    const bridge: GroundShape = { type: 'MultiLineString', coordinates: [[[-3.3887, 56.0066], [-3.3833, 55.9918]]] };
+    expect(shapeMeetsView(bridge, { west: -3.39, south: 55.998, east: -3.38, north: 56.0, zoom: 16 } as ViewBounds)).toBe(true);
   });
 });

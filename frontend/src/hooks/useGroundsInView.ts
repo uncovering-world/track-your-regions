@@ -23,7 +23,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import type * as maplibregl from 'maplibre-gl';
 import { fetchRegionGrounds, type GroundShape, type GroundsQuery } from '../api/experiences';
 import { queryKeys } from '../api/queryKeys';
-import { groundsQueryForView, heldQuestionCovers } from '../components/experienceMarkers/groundsView';
+import { questionForView } from '../components/experienceMarkers/groundsView';
 import type { ViewportBounds } from '../components/experienceMarkers/worldPointsView';
 
 /** How long the map rests before its view is read: a fling's several `moveend`s ask once. */
@@ -49,7 +49,7 @@ export function useGroundsInView(
     const sample = () => {
       const zoom = map.getZoom();
       const bounds = boundsOf(map);
-      setView(current => (current && heldQuestionCovers(current, zoom, bounds) ? current : groundsQueryForView(zoom, bounds)));
+      setView(current => questionForView(current, zoom, bounds));
     };
     const settle = () => {
       clearTimeout(timer);
@@ -63,6 +63,20 @@ export function useGroundsInView(
     };
   }, [map]);
 
+  return useGroundShapes(regionId, includeChildren, view);
+}
+
+/**
+ * The outlines and lines a view asks for, by its snapped question: the map
+ * reads them through the hook above, and the list asks the same question of
+ * the view the map publishes, which the cache answers without a request
+ * (#2782).
+ */
+export function useGroundShapes(
+  regionId: number | null,
+  includeChildren: boolean,
+  view: GroundsQuery | null,
+): Readonly<Record<number, GroundShape>> {
   const { data } = useQuery({
     queryKey: queryKeys.experiences.regionGrounds(regionId, includeChildren, view ?? { zoom: -1, box: { west: 0, south: 0, east: 0, north: 0 } }),
     queryFn: () => fetchRegionGrounds(regionId!, view!, { includeChildren }),

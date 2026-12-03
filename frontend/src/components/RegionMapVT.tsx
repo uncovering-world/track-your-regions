@@ -165,7 +165,7 @@ export function RegionMapVT() {
     const map = mapRef.current;
     if (!map) return;
     const b = map.getBounds();
-    setViewBounds({ west: b.getWest(), south: b.getSouth(), east: b.getEast(), north: b.getNorth() });
+    setViewBounds({ west: b.getWest(), south: b.getSouth(), east: b.getEast(), north: b.getNorth(), zoom: map.getZoom() });
   }, [setViewBounds]);
 
   const handleMapLoad = useCallback(() => {

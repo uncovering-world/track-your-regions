@@ -1,20 +1,31 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import { useInViewFilter } from './useInViewFilter';
-import type { ViewBounds } from '../../utils/viewBounds';
+import type { MapView } from '../../utils/viewBounds';
 import type { Experience } from '../../api/experiences';
+
+// The outlines read for the view: none in these regions, and no request; the
+// questions asked are kept.
+const asked = vi.hoisted(() => ({ queries: [] as unknown[] }));
+vi.mock('../../hooks/useGroundsInView', () => ({
+  GROUNDS_SETTLE_MS: 150,
+  useGroundShapes: (_regionId: number | null, _children: boolean, query: unknown) => {
+    asked.queries.push(query);
+    return {};
+  },
+}));
 
 
 const exp = (id: number, longitude: number, latitude: number, kind = 'UNESCO') =>
   ({ id, name: `E${id}`, longitude, latitude, kind_name: kind } as Experience);
 
-const PRAGUE: ViewBounds = { west: 14.35, south: 50.05, east: 14.50, north: 50.11 };
+const PRAGUE: MapView = { west: 14.35, south: 50.05, east: 14.50, north: 50.11, zoom: 12 };
 /** Two in Prague, one in Paris, one in Vienna. */
 const REGION = [exp(1, 14.42, 50.087), exp(2, 2.35, 48.85), exp(3, 14.40, 50.09), exp(4, 16.37, 48.21)];
 
-const render = (bounds: ViewBounds | null, regionId: number | null = 7, selected: number | null = null) =>
+const render = (bounds: MapView | null, regionId: number | null = 7, selected: number | null = null) =>
   renderHook(
-    (props: { bounds: ViewBounds | null; regionId: number | null; selected: number | null }) =>
+    (props: { bounds: MapView | null; regionId: number | null; selected: number | null }) =>
       useInViewFilter(REGION, {}, props.bounds, props.regionId, props.selected),
     { initialProps: { bounds, regionId, selected } },
   );
@@ -94,5 +105,42 @@ describe('useInViewFilter', () => {
     expect(result.current.totalByKind.get('UNESCO')).toBe(2);
     expect(result.current.totalByKind.get('Museums')).toBe(1);
     expect(result.current.listedExperiences.map(e => e.id)).toEqual([1, 3]);
+  });
+
+  it('asks for the outlines by the question the map holds, so a zoom-in within its whole zoom asks nothing new', () => {
+    vi.useFakeTimers();
+    try {
+      asked.queries = [];
+      const { rerender } = render(PRAGUE);
+      act(() => { vi.advanceTimersByTime(150); });
+      const held = asked.queries.at(-1);
+      expect(held).not.toBeNull();
+      // Half a zoom closer, about the same centre: the map keeps its question, and so does the list.
+      const closer: MapView = { west: 14.39, south: 50.07, east: 14.46, north: 50.10, zoom: 12.5 };
+      rerender({ bounds: closer, regionId: 7, selected: null });
+      act(() => { vi.advanceTimersByTime(150); });
+      expect(asked.queries.at(-1)).toBe(held);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('asks nothing for the views a fling passes through, only for the one it settles on, as the map does', () => {
+    vi.useFakeTimers();
+    try {
+      asked.queries = [];
+      const { rerender } = render(PRAGUE);
+      act(() => { vi.advanceTimersByTime(150); });
+      const asks = () => new Set(asked.queries.filter(Boolean)).size;
+      expect(asks()).toBe(1);
+      // Through Vienna to Paris inside one settling window: only Paris is asked.
+      rerender({ bounds: { west: 16.3, south: 48.18, east: 16.45, north: 48.24, zoom: 12 }, regionId: 7, selected: null });
+      act(() => { vi.advanceTimersByTime(60); });
+      rerender({ bounds: { west: 2.28, south: 48.82, east: 2.42, north: 48.88, zoom: 12 }, regionId: 7, selected: null });
+      act(() => { vi.advanceTimersByTime(150); });
+      expect(asks()).toBe(2);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

@@ -44,6 +44,15 @@ function widthOf(box: GroundsQuery['box']): number {
 const SLACK = 1e-9;
 
 /**
+ * The question a view is asked by, given the one held: the held one while it
+ * answers the view, a fresh one otherwise. The map's read and the list's
+ * in-view test both ask by it, so the cache answers both (#2782).
+ */
+export function questionForView(held: GroundsQuery | null, zoom: number, bounds: ViewportBounds): GroundsQuery {
+  return held && heldQuestionCovers(held, zoom, bounds) ? held : groundsQueryForView(zoom, bounds);
+}
+
+/**
  * Whether the question held answers a view: the same whole zoom, and a box
  * holding the whole viewport, across the antimeridian too.
  */
