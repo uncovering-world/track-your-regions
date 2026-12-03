@@ -130,6 +130,6 @@ describe("an open tail's places on the map", () => {
     const given = { id: 77001, experience_id: NAVONA.id, name: null, longitude: 12.4729, latitude: 41.8992, in_region: true };
     const pins = drawWith([NAVONA], { [NAVONA.id]: [given as RegionExperienceLocation] }, { [NAVONA.id]: NAVONA_GROUND });
     expect(pins).toEqual([NAVONA_GROUND.pin]);
-    expect(drawn.sources['exp-ground'].features.map(feature => feature.geometry.type)).toEqual(['MultiPolygon', 'Point']);
+    expect(drawn.sources['exp-ground'].features.map(feature => feature.geometry.type)).toEqual(['MultiPolygon']);
   });
 });

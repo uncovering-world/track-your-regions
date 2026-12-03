@@ -1,6 +1,7 @@
 /**
  * Everything a pointer on the map does to the markers: the popup, the hover
- * ring, the click that selects.
+ * ring, the click that selects; and the hover of a place's outline or line,
+ * which answers as its pin does (#2776, `groundPointer.ts`).
  *
  * Split out of `ExperienceMarkers`, which had grown past the size rule in
  * `docs/tech/development-guide.md`. This is the imperative half — MapLibre
@@ -23,6 +24,9 @@ import {
   EMPTY_FC, buildPointHoverData,
 } from './layers';
 import { markerUnderPointer, hoverKeyOf, type MarkerUnderPointer } from './markerUnderPointer';
+import {
+  groundHoverKey, groundsUnderPointer, markHoveredGround, placeIds, wireGroundHover, type GroundUnder,
+} from './groundPointer';
 import type { MarkerData } from './buildMarkers';
 import type { HoverPreview } from '../../hooks/useHoverContext';
 import type { Experience, ExperienceLocation } from '../../api/experiences';
@@ -42,6 +46,51 @@ function buildPopupContent(name: string): HTMLElement {
   const strong = document.createElement('strong');
   strong.textContent = name;
   return strong;
+}
+
+/** The pin's hover card for a marker, described at `at`: its own point, or the pointer on its ground. */
+function previewOfMarker(marker: MarkerData, at: [number, number]): HoverPreview {
+  return {
+    experienceId: marker.experienceId,
+    experienceName: marker.experience.name,
+    subtitle: marker.experience.subtitle,
+    locationId: marker.locationId,
+    locationName: marker.locationName,
+    kindName: placeKindNames(marker.experience),
+    kindId: marker.experience.kind_id,
+    treasureCount: marker.experience.treasure_count,
+    findsCount: marker.experience.finds_count,
+    castGroup: marker.experience.cast_group,
+    ...pointPicture(marker.experience, marker.location),
+    longitude: at[0],
+    latitude: at[1],
+  };
+}
+
+/** The same card for a place with no pin of its own: a serial object's outline (ADR-0239). */
+function previewOfPlace(exp: Experience, at: [number, number]): HoverPreview {
+  return {
+    experienceId: exp.id,
+    experienceName: exp.name,
+    subtitle: exp.subtitle,
+    locationId: null,
+    locationName: null,
+    kindName: placeKindNames(exp),
+    kindId: exp.kind_id,
+    treasureCount: exp.treasure_count,
+    findsCount: exp.finds_count,
+    castGroup: exp.cast_group,
+    imageUrl: exp.image_url,
+    imageCredit: exp.image_credit ?? null,
+    longitude: at[0],
+    latitude: at[1],
+  };
+}
+
+/** What the popup at the pointer says over several outlines: the smallest, and how many more. */
+function groundPopupName(places: ReadonlyArray<GroundUnder>): string {
+  const [first] = places;
+  return places.length > 1 ? `${first.name} and ${(places.length - 1).toLocaleString()} more` : first.name;
 }
 
 export interface MarkerInteractionsParams {
@@ -118,6 +167,7 @@ export function useMarkerInteractions({
       popup.remove();
       mapCurrentHoveredKey = null;
       setHoverData(EMPTY_FC);
+      markHoveredGround(map, []);
       setHoveredRef.current(null, null);
       setHoverPreview(null);
     };
@@ -151,6 +201,8 @@ export function useMarkerInteractions({
       // Straight to the map's source — see `setHoverData` in
       // `ExperienceMarkers`. A marker hover re-renders nothing.
       setHoverData(buildPointHoverData(coordinates));
+      // A pin over an outline answers for itself, and the outline is not hovered.
+      markHoveredGround(map, []);
 
       popup
         .setLngLat(coordinates)
@@ -161,23 +213,49 @@ export function useMarkerInteractions({
       setHoveredRef.current(experienceId, locationId);
       const marker = markersRef.current.find(
         m => m.experienceId === experienceId && (locationId == null || m.locationId === locationId));
-      if (marker) {
-        setHoverPreview({
-          experienceId: marker.experienceId,
-          experienceName: marker.experience.name,
-          subtitle: marker.experience.subtitle,
-          locationId: marker.locationId,
-          locationName: marker.locationName,
-          kindName: placeKindNames(marker.experience),
-          kindId: marker.experience.kind_id,
-          treasureCount: marker.experience.treasure_count,
-          findsCount: marker.experience.finds_count,
-          castGroup: marker.experience.cast_group,
-          ...pointPicture(marker.experience, marker.location),
-          longitude: marker.longitude,
-          latitude: marker.latitude,
-        });
-      }
+      if (marker) setHoverPreview(previewOfMarker(marker, [marker.longitude, marker.latitude]));
+    };
+
+    /**
+     * The card for the places under the pointer: the first one's, listing them
+     * all where there are several. A place standing on its ground has one pin,
+     * whose card it is; a serial object's pins are its parts', so its outline
+     * shows the object's own card, not whichever part's pin comes first.
+     */
+    const groundPreview = (places: GroundUnder[], at: [number, number]): HoverPreview | null => {
+      const [first] = places;
+      const marker = markersRef.current.find(m => m.experienceId === first.experienceId && m.ground);
+      const exp = getExperienceByIdRef.current(first.experienceId);
+      let preview: HoverPreview | null = null;
+      if (marker) preview = previewOfMarker(marker, at);
+      else if (exp) preview = previewOfPlace(exp, at);
+      return preview && places.length > 1 ? { ...preview, placesHere: places } : preview;
+    };
+
+    /**
+     * The pointer on the outlines or the line of these places, smallest first
+     * (#2776): the card the pin's hover shows, described at the pointer, with
+     * every place listed where outlines overlap; the popup follows the pointer.
+     * No ring: from its zoom the place has no pin, and its ground is drawn
+     * stronger instead (#2772).
+     */
+    const hoverGround = (places: GroundUnder[], at: [number, number]) => {
+      popup.setLngLat(at);
+      const key = groundHoverKey(places);
+      if (key === mapCurrentHoveredKey) return;
+      mapCurrentHoveredKey = key;
+      setHoverData(EMPTY_FC);
+      markHoveredGround(map, placeIds(places));
+      popup.setDOMContent(buildPopupContent(groundPopupName(places))).addTo(map);
+
+      const [first] = places;
+      setHoveredRef.current(first.experienceId, null);
+      setHoverPreview(groundPreview(places, at));
+    };
+
+    /** The pointer has left the grounds: what they set comes down, and a pin's hover is left to the pin. */
+    const leaveGround = () => {
+      if (mapCurrentHoveredKey?.startsWith('ground:')) clearHoverState();
     };
 
     /** The same for a dot of the selected object's places (the red dots). */
@@ -190,6 +268,8 @@ export function useMarkerInteractions({
       const exp = selExpId == null ? undefined : getExperienceByIdRef.current(selExpId);
 
       setHoverData(buildPointHoverData(coordinates));
+      // A dot over an outline answers for itself, as a pin does.
+      markHoveredGround(map, []);
 
       popup
         .setLngLat(coordinates)
@@ -238,7 +318,8 @@ export function useMarkerInteractions({
      * What is under a point, in the same key space as `mapCurrentHoveredKey`.
      * Topmost feature wins, which is the one the reader sees.
      */
-    const hoverKeyAt = (point: maplibregl.Point): string | null => hoverKeyOf(markerUnderPointer(map, point));
+    const hoverKeyAt = (point: maplibregl.Point): string | null =>
+      hoverKeyOf(markerUnderPointer(map, point)) ?? groundHoverKey(groundsUnderPointer(map, point));
 
     // One leave handler for every layer here, because they all overlap and a
     // leave from any of them can be a move onto another. A pin and its split
@@ -286,8 +367,12 @@ export function useMarkerInteractions({
         map.on('mousemove', id, onPointerMove);
         map.on('mouseleave', id, onHoverLayerLeave);
       }
+      // After the pins, so a move from a pin onto an outline is the pin's leave
+      // first; either order holds, since the leave asks the ground as well.
+      stopGroundHover = wireGroundHover(map, { over: hoverGround, off: leaveGround });
       return true;
     };
+    let stopGroundHover: (() => void) | null = null;
 
     // Layers might not exist yet (declarative rendering is async), so retry
     let retryInterval: ReturnType<typeof setInterval> | null = null;
@@ -302,6 +387,7 @@ export function useMarkerInteractions({
 
     return () => {
       if (retryInterval) clearInterval(retryInterval);
+      stopGroundHover?.();
       popup.remove();
       setHoverPreview(null);
       map.off('click', onMarkerClick);

@@ -26,6 +26,8 @@ import { useRegionLocations } from '../../hooks/useRegionLocations';
 import { buildExperienceMarkers, buildGroundedPlaces, representablePlaces } from '../experienceMarkers/buildMarkers';
 import { buildGroundFeatures, SOURCE_GROUND } from '../experienceMarkers/groundLayers';
 import { GroundCredit } from '../experienceMarkers/GroundCredit';
+import { GroundChooser } from '../experienceMarkers/GroundChooser';
+import { OVER_THE_GROUNDS } from './discoverMapLayers';
 import { ownPoint } from '../../utils/placePosition';
 import { DiscoverExperienceList } from './DiscoverExperienceList';
 import { DiscoverHoverCard } from './DiscoverHoverCard';
@@ -200,6 +202,13 @@ export function DiscoverExperienceView({
     return own ? [own] : [];
   };
 
+  /** The zoom from which a place is drawn as its outline or line, once the view has read it (#2772). */
+  const groundZoomRef = useRef((_expId: number): number | undefined => undefined);
+  groundZoomRef.current = (expId: number): number | undefined => {
+    const ground = groundOf(expId);
+    return ground?.geometry ? ground.shape_min_zoom : undefined;
+  };
+
   /** The set this map last framed, so a redraw — or a reveal of lost places — does not re-frame. */
   const fittedForRef = useRef<Experience[] | null | undefined>(null);
   /** What was selected on the previous run, to tell a deselection from a redraw. */
@@ -244,7 +253,7 @@ export function DiscoverExperienceView({
   const {
     mapHoverCallbackRef, highlightHoverCallbackRef, onCardMouseEnter, onCardMouseLeave,
   } = useDiscoverHover({
-    mapRef, experiences, findExperience, drawnCoordsRef, selectedExpIdRef, selectedLocsRef,
+    mapRef, experiences, findExperience, drawnCoordsRef, groundZoomRef, selectedExpIdRef, selectedLocsRef,
   });
 
   // Not `utils/kindColors.shortKindName`: this heading has room for
@@ -313,6 +322,12 @@ export function DiscoverExperienceView({
     setSearch('');
     setTypeFilter(null);
   }, [activeView?.regionId, activeView?.kindId]);
+
+  // A selection made on the map, which the delayed fly-to stands down for.
+  const selectFromMap = useCallback((id: number) => {
+    selectedFromMapIdRef.current = id;
+    onSelectExperience(id);
+  }, [onSelectExperience]);
 
   const openPointRef = useRef<((locationId: number) => void) | null>(null);
   openPointRef.current = onOpenPoint ?? null;
@@ -562,6 +577,9 @@ export function DiscoverExperienceView({
             {/* The map is built after the first render, so the credit draws
                 from the instance `useDiscoverMap` reports through `onMap`. */}
             <GroundCredit map={discoverMap} />
+            {/* A click on an outline or a line selects its place as its pin's
+                does (#2652), and asks which where outlines overlap (#2776). */}
+            <GroundChooser map={discoverMap} open={selectFromMap} above={OVER_THE_GROUNDS} />
           </>
         ) : (
           <MapUnavailable detail="The experiences below are the same ones the map would pin, and stay fully browsable." />

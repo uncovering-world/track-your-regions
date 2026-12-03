@@ -28,6 +28,7 @@ import {
   SCENE_SOURCES, LAYER_MARKERS, EMPTY_FC, featureShowsExperience,
   buildPointHoverData, buildPointsHoverData, buildSizedRing,
 } from '../experienceMarkers/scene';
+import { markHoveredGround, type GroundUnder } from '../experienceMarkers/groundPointer';
 import { pointInView } from '../../utils/viewBounds';
 import { placeKindNames } from '../../utils/placeKinds';
 
@@ -81,6 +82,12 @@ export interface DiscoverHoverWiring {
   findExperience: (id: number) => Experience | undefined;
   /** Where an object is drawn — its places, or a place's own point while none is at hand. */
   drawnCoordsRef: React.MutableRefObject<(expId: number) => [number, number][]>;
+  /**
+   * The zoom from which a place standing on its outline or line is drawn as
+   * it, where the view has read it: its pin is ringed below that zoom only, and
+   * its ground marked from it (#2772).
+   */
+  groundZoomRef: React.MutableRefObject<(expId: number) => number | undefined>;
   /** The current selection, which the marker source deliberately does not hold. */
   selectedExpIdRef: React.MutableRefObject<number | null>;
   /**
@@ -92,7 +99,7 @@ export interface DiscoverHoverWiring {
 
 /** What the view hands the map's own listeners. */
 export interface DiscoverHover {
-  mapHoverCallbackRef: React.MutableRefObject<(id: number | null, at?: [number, number]) => void>;
+  mapHoverCallbackRef: React.MutableRefObject<(id: number | null, at?: [number, number], placesHere?: GroundUnder[]) => void>;
   highlightHoverCallbackRef: React.MutableRefObject<(locationId: number | null) => void>;
   onCardMouseEnter: (expId: number) => void;
   onCardMouseLeave: () => void;
@@ -127,6 +134,7 @@ export function useDiscoverHover({
   experiences,
   findExperience,
   drawnCoordsRef,
+  groundZoomRef,
   selectedExpIdRef,
   selectedLocsRef,
 }: DiscoverHoverWiring): DiscoverHover {
@@ -147,12 +155,16 @@ export function useDiscoverHover({
 
   // Map hover → the store. A ref because the map's listeners are registered
   // once, on mount, by `useDiscoverMap` — they must see this render's callback.
-  const mapHoverCallbackRef = useRef<(id: number | null, at?: [number, number]) => void>(() => {});
-  mapHoverCallbackRef.current = (id: number | null, at?: [number, number]) => {
+  const mapHoverCallbackRef = useRef<(id: number | null, at?: [number, number], placesHere?: GroundUnder[]) => void>(() => {});
+  mapHoverCallbackRef.current = (id: number | null, at?: [number, number], placesHere?: GroundUnder[]) => {
     setHoveredFromMarker(id);
     if (id != null && at) {
-      const exp = experiencesRef.current.find(e => e.id === id);
-      if (exp) setHoverPreview(previewOf(exp, at));
+      // The open card's outline is drawn even where a crowded city's tail
+      // leaves it out of the batch, and it answers a hover all the same.
+      const exp = experiencesRef.current.find(e => e.id === id) ?? findRef.current(id);
+      // Where outlines overlap, the card lists every place under the pointer (#2776).
+      const listed = placesHere && placesHere.length > 1 ? { placesHere } : {};
+      if (exp) setHoverPreview({ ...previewOf(exp, at), ...listed });
     }
     // Leaving needs no explicit preview clear: the store drops the preview with
     // the hover, exactly as the map-mode marker path relies on.
@@ -197,10 +209,11 @@ export function useDiscoverHover({
       const loc = selectedLocsRef.current?.find(l => l.id === hoveredLocationId);
       if (loc) hoverSource_.setData(buildPointHoverData([loc.lng, loc.lat]));
     } else if (hoveredExperienceId == null) {
-      // Nothing hovered anywhere: the ring comes down. Idempotent beside the
-      // imperative clears in the leave handlers, and what takes the ring down
-      // after the pointer leaves the panel's rows.
+      // Nothing hovered anywhere: the ring comes down, and the mark on a
+      // ground. Idempotent beside the imperative clears in the leave handlers,
+      // and what takes the ring down after the pointer leaves the panel's rows.
       hoverSource_.setData(EMPTY_FC);
+      markHoveredGround(map, []);
     }
     // `mapRef`/`selectedLocsRef` are refs — stable identities, listed only for
     // the exhaustive-deps rule.
@@ -219,6 +232,13 @@ export function useDiscoverHover({
 
     const exp = findRef.current(expId);
     if (!exp) return;
+
+    // From its zoom the place is its outline or line, marked there rather than
+    // ringed at its pin, as a selected one is (#2772). Each ring below at that
+    // pin carries the zoom, so the ring stops where the pin does.
+    markHoveredGround(map, [expId]);
+    const untilZoom = groundZoomRef.current(expId);
+    const ringAt = (coordinates: [number, number]) => (untilZoom != null ? { coordinates, untilZoom } : coordinates);
 
     // Every point the object is drawn at, because that is what the card stands
     // for now — a serial site is its parts, and ringing one of thirteen left the
@@ -239,12 +259,12 @@ export function useDiscoverHover({
     // Through a ref, because this callback is created once and the map handlers
     // registered with it must see the current selection rather than the first.
     if (expId === selectedExpIdRef.current) {
-      hoverSource.setData(buildPointsHoverData(drawn));
+      hoverSource.setData(buildPointsHoverData(drawn.map(ringAt)));
       return;
     }
 
     // Every pin of this object that is drawn, in one query over the layer.
-    const pinRings = pinRingsFor(map, expId);
+    const pinRings = pinRingsFor(map, expId).map(ringAt);
     if (pinRings.length > 0) {
       hoverSource.setData(buildPointsHoverData(pinRings));
     }
@@ -277,7 +297,7 @@ export function useDiscoverHover({
     if (clusterFeatures.length === 0) {
       if (pinRings.length === 0) {
         // Nothing of this object is on screen at all: ring where it says it is.
-        hoverSource.setData(buildPointHoverData(coords));
+        hoverSource.setData(buildPointsHoverData([ringAt(coords)]));
       }
       return;
     }
@@ -320,11 +340,11 @@ export function useDiscoverHover({
             hoverSource.setData(buildPointsHoverData(pinRings, clusterRings));
           } else {
             // In no cluster and drawn nowhere — ring the coordinate it claims.
-            hoverSource.setData(buildPointHoverData(coords));
+            hoverSource.setData(buildPointsHoverData([ringAt(coords)]));
           }
         });
     }
-  }, [mapRef, drawnCoordsRef, selectedExpIdRef, store, setHoveredFromList]);
+  }, [mapRef, drawnCoordsRef, groundZoomRef, selectedExpIdRef, store, setHoveredFromList]);
 
   const handleCardMouseLeave = useCallback(() => {
     if (store.getState().hoverSource !== 'list') return;
@@ -335,6 +355,7 @@ export function useDiscoverHover({
     if (!map) return;
     const hoverSource = map.getSource(SCENE_SOURCES.hover) as maplibregl.GeoJSONSource | undefined;
     hoverSource?.setData(EMPTY_FC);
+    markHoveredGround(map, []);
   }, [mapRef, store, setHoveredFromList]);
 
   return {

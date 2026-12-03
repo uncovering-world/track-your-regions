@@ -16,6 +16,7 @@ import type { GroundedPlace } from './groundLayers';
 import { experienceColor } from '../../utils/kindColors';
 import { pinLabel } from '../../utils/locationLabel';
 import { ownPoint } from '../../utils/placePosition';
+import { placeKindNames } from '../../utils/placeKinds';
 
 const NO_KIND_TYPES: ReadonlyMap<string, string> = new Map();
 const NO_GROUNDS: Readonly<Record<number, HeldGround>> = {};
@@ -305,7 +306,11 @@ export function buildGroundedPlaces(
     const [first] = shownKinds(exp, foldedKindNames, onlyKindId, kindTypes);
     if (!first) continue;
     drawn.set(exp.id, {
-      experienceId: exp.id, name: exp.name, color: experienceColor(first.kind_id, first.type), ground: { ...ground, geometry: ground.geometry },
+      experienceId: exp.id,
+      name: exp.name,
+      kindName: placeKindNames(exp),
+      color: experienceColor(first.kind_id, first.type),
+      ground: { ...ground, geometry: ground.geometry },
     });
   }
   return [...drawn.values()];

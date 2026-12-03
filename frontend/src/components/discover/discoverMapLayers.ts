@@ -18,11 +18,18 @@ import * as maplibregl from 'maplibre-gl';
 import {
   SCENE_SOURCES, SCENE_MARKER_ORDER, SCENE_OVERLAY_ORDER, EMPTY_FC,
 } from '../experienceMarkers/scene';
-import { GROUND_ORDER, SOURCE_GROUND } from '../experienceMarkers/groundLayers';
+import { GROUND_ORDER, GROUND_PROMOTE_ID, SOURCE_GROUND } from '../experienceMarkers/groundLayers';
+import { POINTER_LAYERS } from '../experienceMarkers/markerUnderPointer';
 
 /** The cluster bubbles and their counts — the layers only this map has. */
 export const LAYER_CLUSTERS = 'clusters';
 export const LAYER_CLUSTER_COUNT = 'cluster-count';
+
+/**
+ * What is drawn over the grounds here and answers the pointer itself: a pin, a
+ * dot, and a bubble, which may hold a square whose outline is drawn beside it.
+ */
+export const OVER_THE_GROUNDS = [...POINTER_LAYERS, LAYER_CLUSTERS] as const;
 
 /** A feature that is not a cluster: the test every pin layer here is kept to. */
 export const NOT_CLUSTER: maplibregl.FilterSpecification = ['!', ['has', 'point_count']];
@@ -85,7 +92,8 @@ export function addDiscoverMapLayers(map: maplibregl.Map): void {
     // source — and the features' own ids are no better key, for the reason
     // `buildMarkerFeatures` gives.
   });
-  map.addSource(SOURCE_GROUND, { type: 'geojson', data: EMPTY_FC });
+  // Keyed by the place, for the hover's feature state (#2772).
+  map.addSource(SOURCE_GROUND, { type: 'geojson', data: EMPTY_FC, promoteId: GROUND_PROMOTE_ID });
   map.addSource(SCENE_SOURCES.highlight, { type: 'geojson', data: EMPTY_FC });
   map.addSource(SCENE_SOURCES.hover, { type: 'geojson', data: EMPTY_FC });
 

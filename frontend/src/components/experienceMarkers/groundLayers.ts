@@ -13,30 +13,39 @@
  * `fromZoom`. MapLibre evaluates a zoom in a filter at the tile's whole zoom,
  * so both sides switch at the same step and the place is never both or neither.
  *
+ * The ground is the place, so it answers the pointer as a pin does (#2776):
+ * a hover shows the pin's hover card, and the hovered place is drawn stronger,
+ * as a selected one is (`HOVERED`). It carries no name of its own: the hover
+ * card names it, and the open card names a selected one.
+ *
  * Declarations and a pure builder, below `scene.ts` in the import graph: the
  * scene's pins read the filter from here and nothing here reads the scene.
  */
 
-import type {
-  ExpressionSpecification, FillLayerSpecification, LineLayerSpecification, SymbolLayerSpecification,
-} from 'maplibre-gl';
+import type { ExpressionSpecification, FillLayerSpecification, LineLayerSpecification } from 'maplibre-gl';
 import type { DrawnGround } from '../../api/experiences';
 
 /** The source both maps draw a place's ground from. */
 export const SOURCE_GROUND = 'exp-ground';
+
+/**
+ * The property each ground feature is keyed by for its hover's feature state:
+ * a place is one feature in this source, so its id is unique here, which the
+ * marker sources' ids are not (`docs/tech/maplibre-patterns.md` § Where a
+ * feature's id comes from).
+ */
+export const GROUND_PROMOTE_ID = 'experienceId';
 
 export const LAYER_GROUND_FILL = 'exp-ground-fill';
 export const LAYER_GROUND_EDGE = 'exp-ground-edge';
 export const LAYER_GROUND_LINE = 'exp-ground-line';
 const LAYER_GROUND_SELECTED_EDGE = 'exp-ground-selected-edge';
 const LAYER_GROUND_SELECTED_LINE = 'exp-ground-selected-line';
-const LAYER_GROUND_AREA_NAME = 'exp-ground-area-name';
-const LAYER_GROUND_LINE_NAME = 'exp-ground-line-name';
 
 /**
  * The layers a click or a hover on a place's ground answers on: inside the
  * outline, and on the line, the selected line's wider stroke included. The
- * edges and the names are drawn over them and answer nothing of their own.
+ * edges are drawn over them and answer nothing of their own.
  */
 export const GROUND_LAYERS = [LAYER_GROUND_FILL, LAYER_GROUND_LINE, LAYER_GROUND_SELECTED_LINE] as const;
 
@@ -51,12 +60,9 @@ export const UNTIL_ITS_GROUND: ExpressionSpecification = [
 
 /** A place's ground is drawn from its zoom on. */
 const FROM_ITS_ZOOM: ExpressionSpecification = ['>=', ['zoom'], ['get', 'fromZoom']];
-const AN_AREA: ExpressionSpecification = ['all', ['==', ['get', 'shape'], 'area'], FROM_ITS_ZOOM];
 /**
  * An outline: an area's, and a serial object's drawn under its parts' pins
- * (ADR-0239), which is washed and edged the same and carries no name of its
- * own, since it has no pin to hang one under and each of its parts' pins is
- * named.
+ * (ADR-0239), which is washed and edged the same.
  */
 const AN_OUTLINE: ExpressionSpecification = ['all', ['in', ['get', 'shape'], ['literal', ['area', 'none']]], FROM_ITS_ZOOM];
 const A_LINE: ExpressionSpecification = ['all', ['==', ['get', 'shape'], 'line'], FROM_ITS_ZOOM];
@@ -68,6 +74,14 @@ const A_LINE: ExpressionSpecification = ['all', ['==', ['get', 'shape'], 'line']
  * ground itself is drawn stronger, and over its neighbours.
  */
 const SELECTED: ExpressionSpecification = ['==', ['get', 'selected'], true];
+
+/**
+ * The place the pointer is on, or whose row in the list is hovered (#2772):
+ * marked on its outline or line as a selected one is, with no ring at its
+ * centre. A feature state rather than a property, so a hover writes one flag
+ * to the map and rebuilds no source (`markHoveredGround`).
+ */
+const HOVERED: ExpressionSpecification = ['boolean', ['feature-state', 'hovered'], false];
 
 /**
  * The wash inside an outline: the kind's colour at 15 %, the figure the extent
@@ -86,11 +100,11 @@ export const groundFillLayer: FillLayerSpecification = {
   },
   paint: {
     'fill-color': ['get', 'color'],
-    'fill-opacity': ['case', SELECTED, 0.3, 0.15],
+    'fill-opacity': ['case', SELECTED, 0.3, HOVERED, 0.3, 0.15],
   },
 };
 
-/** The outline's edge, 2 px: what says where the square ends. */
+/** The outline's edge, 2 px, 4 px hovered: what says where the square ends. */
 export const groundEdgeLayer: LineLayerSpecification = {
   id: LAYER_GROUND_EDGE,
   type: 'line',
@@ -98,12 +112,15 @@ export const groundEdgeLayer: LineLayerSpecification = {
   filter: AN_OUTLINE,
   paint: {
     'line-color': ['get', 'color'],
-    'line-width': 2,
+    'line-width': ['case', HOVERED, 4, 2],
     'line-opacity': 0.9,
   },
 };
 
-/** A line, 5 px with round ends, wide enough to take a pointer and read as the bridge rather than a road. */
+/**
+ * A line, 5 px with round ends, wide enough to take a pointer and read as the
+ * bridge rather than a road; 8 px hovered, as selected.
+ */
 export const groundLineLayer: LineLayerSpecification = {
   id: LAYER_GROUND_LINE,
   type: 'line',
@@ -115,7 +132,7 @@ export const groundLineLayer: LineLayerSpecification = {
   },
   paint: {
     'line-color': ['get', 'color'],
-    'line-width': 5,
+    'line-width': ['case', HOVERED, 8, 5],
     'line-opacity': 0.9,
   },
 };
@@ -154,79 +171,68 @@ export const groundSelectedLineLayer: LineLayerSpecification = {
 };
 
 /**
- * The name, in the kind's colour over a white halo, as the mock draws it. Only
- * fonts the glyph server holds: a font it lacks stalls the whole source
- * (`docs/tech/maplibre-patterns.md` § Glyph and font gotchas).
- */
-const NAME_PAINT: SymbolLayerSpecification['paint'] = {
-  'text-color': ['get', 'color'],
-  'text-halo-color': '#ffffff',
-  'text-halo-width': 1.5,
-};
-const NAME_FONT = ['Open Sans Semibold'];
-
-/**
- * An area's name, at its pin, which stands on the outline's surface. Read off
- * a point of its own rather than the polygon: the source cuts a polygon at
- * every tile edge, and a name placed per piece was written once per tile the
- * square crosses.
- */
-export const groundAreaNameLayer: SymbolLayerSpecification = {
-  id: LAYER_GROUND_AREA_NAME,
-  type: 'symbol',
-  source: SOURCE_GROUND,
-  filter: ['all', AN_AREA, ['==', ['geometry-type'], 'Point']],
-  layout: {
-    'text-field': ['get', 'name'],
-    'text-font': NAME_FONT,
-    'text-size': 13,
-    'text-max-width': 8,
-    // Just under the pin, so the hover's ring there leaves its name readable.
-    'text-anchor': 'top',
-    'text-offset': [0, 0.9],
-  },
-  paint: NAME_PAINT,
-};
-
-/** A line's name, along the line, set above it so the stroke stays readable. */
-export const groundLineNameLayer: SymbolLayerSpecification = {
-  id: LAYER_GROUND_LINE_NAME,
-  type: 'symbol',
-  source: SOURCE_GROUND,
-  filter: A_LINE,
-  layout: {
-    'symbol-placement': 'line',
-    'text-field': ['get', 'name'],
-    'text-font': NAME_FONT,
-    'text-size': 14,
-    'text-offset': [0, -1],
-  },
-  paint: NAME_PAINT,
-};
-
-/**
- * A place's ground, bottom to top: the wash, the edge, the line, the selected
- * place's edge or line, then the names. Both maps add these before the pins, so a place standing on the edge
- * of a square keeps its pin over the outline.
+ * A place's ground, bottom to top: the wash, the edge, the line, then the
+ * selected place's edge or line. Both maps add these before the pins, so a
+ * place standing on the edge of a square keeps its pin over the outline.
  */
 export const GROUND_ORDER = [
   groundFillLayer, groundEdgeLayer, groundLineLayer, groundSelectedEdgeLayer, groundSelectedLineLayer,
-  groundAreaNameLayer, groundLineNameLayer,
 ] as const;
 
-/** A place drawn as its ground: which place, its name, the colour its pin takes, and its ground. */
+/**
+ * A place drawn as its ground: which place, its name and kinds, the colour its
+ * pin takes, and its ground. The name and the kinds are what a list of the
+ * places under the pointer reads, where outlines overlap.
+ */
 export interface GroundedPlace {
   experienceId: number;
   name: string;
+  kindName: string | null;
   color: string;
   ground: DrawnGround;
 }
 
 /**
+ * How much ground a feature covers, to order the places under the pointer
+ * smallest first: Red Square before the Kremlin and Red Square that holds it.
+ * Square degrees with the longitude scaled at the polygon's latitude, which ranks
+ * outlines that overlap, since they lie at one latitude. A line covers none,
+ * so a bridge over a World Heritage zone is named first.
+ */
+export function groundSize(geometry: DrawnGround['geometry']): number {
+  if (geometry.type !== 'MultiPolygon') return 0;
+  let size = 0;
+  for (const polygon of geometry.coordinates) {
+    // Scaled at the middle of the outer ring's latitudes, which no vertex order
+    // moves, so an outline inside another is never ranked the larger.
+    const latitudes = (polygon[0] ?? []).map(([, lat]) => lat);
+    const middle = latitudes.length ? (Math.min(...latitudes) + Math.max(...latitudes)) / 2 : 0;
+    const scale = Math.cos((middle * Math.PI) / 180);
+    polygon.forEach((ring, i) => {
+      const area = Math.abs(ringArea(ring, scale));
+      size += i === 0 ? area : -area;
+    });
+  }
+  return Math.max(size, 0);
+}
+
+/** The signed area of a ring by the shoelace formula, its longitudes scaled by `scale`. */
+function ringArea(ring: ReadonlyArray<ReadonlyArray<number>>, scale: number): number {
+  if (ring.length < 3) return 0;
+  let twice = 0;
+  for (let i = 0; i < ring.length; i++) {
+    const [x1, y1] = ring[i];
+    const [x2, y2] = ring[(i + 1) % ring.length];
+    twice += x1 * scale * y2 - x2 * scale * y1;
+  }
+  return twice / 2;
+}
+
+/**
  * The ground source's payload: one feature per place drawn as its outline or
- * line, and for an area a point at its pin that carries its name. A serial
- * object's outline is drawn without one (`AN_OUTLINE`). The selected place's
- * features say so, which is what draws it stronger.
+ * line, keyed by the place (`GROUND_PROMOTE_ID`). The selected place's feature
+ * says so, which is what draws it stronger, and every feature carries its
+ * size, which orders the places under the pointer.
  */
 export function buildGroundFeatures(
   places: ReadonlyArray<GroundedPlace>,
@@ -234,20 +240,19 @@ export function buildGroundFeatures(
 ): GeoJSON.FeatureCollection {
   return {
     type: 'FeatureCollection',
-    features: places.flatMap(place => {
-      const properties = {
+    features: places.map(place => ({
+      type: 'Feature' as const,
+      geometry: place.ground.geometry as GeoJSON.Geometry,
+      properties: {
         experienceId: place.experienceId,
         name: place.name,
+        kindName: place.kindName ?? '',
         color: place.color,
         shape: place.ground.shape,
         fromZoom: place.ground.shape_min_zoom,
         selected: place.experienceId === selectedExperienceId,
-      };
-      const ground = { type: 'Feature' as const, geometry: place.ground.geometry as GeoJSON.Geometry, properties };
-      const { pin } = place.ground;
-      if (place.ground.shape !== 'area' || !pin) return [ground];
-      const label = { type: 'Feature' as const, geometry: { type: 'Point' as const, coordinates: pin }, properties };
-      return [ground, label];
-    }),
+        size: groundSize(place.ground.geometry),
+      },
+    })),
   };
 }

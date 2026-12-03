@@ -78,7 +78,7 @@ describe('the open card\'s dots', () => {
     const drawn = groundedRows([pantheon], {}, navona, NAVONA_GROUND);
     const features = buildGroundFeatures(buildGroundedPlaces(drawn.rows, drawn.grounds, new Set(), 9), navona.id).features;
     expect(features.map(feature => [feature.geometry.type, feature.properties?.selected]))
-      .toEqual([['MultiPolygon', true], ['Point', true]]);
+      .toEqual([['MultiPolygon', true]]);
   });
 
   it('draws the places of a card with no ground, an unnamed one by its order', () => {

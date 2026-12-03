@@ -111,12 +111,16 @@ export const sceneHighlightPointLayer: CircleLayerSpecification = {
 /**
  * The hover: a soft orange glow and a ring over it. Both radii are read off the
  * feature first, so a ring can be sized to sit outside a bubble it surrounds
- * (`buildSizedRing`); a plain point is ringed at the defaults.
+ * (`buildSizedRing`); a plain point is ringed at the defaults. A ring at the pin
+ * of a place standing on its outline or line goes where its pin goes, as the
+ * selection's does (#2772): from there the hovered ground is drawn stronger
+ * instead (`groundLayers.ts`).
  */
 export const sceneHoverGlowLayer: CircleLayerSpecification = {
   id: LAYER_HOVER_GLOW,
   type: 'circle',
   source: SCENE_SOURCES.hover,
+  filter: UNTIL_ITS_GROUND,
   paint: {
     'circle-color': '#f97316',
     'circle-radius': ['coalesce', ['get', 'hoverRadius'], 24],
@@ -129,6 +133,7 @@ export const sceneHoverRingLayer: CircleLayerSpecification = {
   id: LAYER_HOVER_RING,
   type: 'circle',
   source: SCENE_SOURCES.hover,
+  filter: UNTIL_ITS_GROUND,
   paint: {
     'circle-color': 'transparent',
     'circle-radius': ['coalesce', ['get', 'ringRadius'], 18],
@@ -270,23 +275,36 @@ export function buildSizedRing(
 }
 
 /**
- * The ring's payload: points with no properties — the hover layers paint a
- * plain point by geometry alone — then any rings sized to a bubble. Every
- * writer on both maps goes through here, so a property the layers start reading
- * is added once rather than at literals the compiler cannot connect.
+ * A point a ring is drawn at, and for the pin of a place standing on its
+ * outline or line the zoom from which the ground is the place and the ring goes.
+ */
+export interface RingPoint {
+  coordinates: [number, number];
+  untilZoom?: number;
+}
+
+/**
+ * The ring's payload: points that carry nothing but the zoom a grounded pin
+ * gives way at — the hover layers paint a plain point by geometry alone — then
+ * any rings sized to a bubble. Every writer on both maps goes through here, so
+ * a property the layers start reading is added once rather than at literals the
+ * compiler cannot connect.
  */
 export function buildPointsHoverData(
-  coords: [number, number][],
+  points: ReadonlyArray<[number, number] | RingPoint>,
   sizedRings: ReadonlyArray<GeoJSON.Feature<GeoJSON.Point>> = [],
 ): GeoJSON.FeatureCollection {
   return {
     type: 'FeatureCollection',
     features: [
-      ...coords.map(c => ({
-        type: 'Feature' as const,
-        geometry: { type: 'Point' as const, coordinates: c },
-        properties: {},
-      })),
+      ...points.map(point => {
+        const { coordinates, untilZoom } = Array.isArray(point) ? { coordinates: point, untilZoom: undefined } : point;
+        return {
+          type: 'Feature' as const,
+          geometry: { type: 'Point' as const, coordinates },
+          properties: untilZoom != null ? { untilZoom } : {},
+        };
+      }),
       ...sizedRings,
     ],
   };
