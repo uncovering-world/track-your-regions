@@ -12,8 +12,8 @@
  * it, and what is cut beside a named object (`STREET_CELL`,
  * `STREET_WAYS_CUT`, `PINNED_CUT`), and the statements that choose which
  * records' items are kept whole for a line or a surface (`LINED_ITEMS_SQL`,
- * `SURFACED_ITEMS_SQL`: an arrival still waiting for a curator is among
- * them since ADR-0235). It is derived from them, so no version is raised by
+ * `SURFACED_ITEMS_SQL`, `STREET_LINED_ITEMS_SQL`: an arrival still waiting
+ * for a curator is among them since ADR-0235). It is derived from them, so no version is raised by
  * hand: a changed selection, style, cut or choice of records is a changed
  * digest. The lists of items and objects a build reads from the catalogue
  * (`drawnItems`, `pinnedObjects`, `streetItems`) are not in it: they follow
@@ -25,6 +25,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { LINED_ITEMS_SQL } from '../../../db/pathWriter.js';
 import { SURFACED_ITEMS_SQL } from '../../sync/osm/siteOutlines.js';
+import { STREET_LINED_ITEMS_SQL } from '../../sync/osm/streetLines.js';
 import type { CopyNeeds } from '../wikidata/buildRules.js';
 import { drawnFile, PINNED_CUT, selectionFile } from './layerSelection.js';
 import { STREET_CELL, STREET_HIGHWAYS, STREET_REACH_M, STREET_WAYS_CUT } from './layerStreets.js';
@@ -43,7 +44,7 @@ export interface LayerInputs {
   /** The cut's own choices, as the tools are handed them. */
   cut: { streetCell: number; streetWays: { strategy: string; filter: readonly string[] }; pinned: readonly string[] };
   /** The statements that choose the records whose items are kept whole for a line and for a surface. */
-  drawnRecords: { lined: string; surfaced: string };
+  drawnRecords: { lined: string; surfaced: string; streetLined: string };
 }
 
 /** The digest of `inputs`, as a build records it. */
@@ -60,7 +61,7 @@ export async function layerInputs(): Promise<LayerInputs> {
     style: await readFile(LAYER_STYLE, 'utf8'), selection: selectionFile(), drawn: drawnFile(),
     streetHighways: STREET_HIGHWAYS, streetReachM: STREET_REACH_M,
     cut: { streetCell: STREET_CELL, streetWays: STREET_WAYS_CUT, pinned: PINNED_CUT },
-    drawnRecords: { lined: LINED_ITEMS_SQL, surfaced: SURFACED_ITEMS_SQL },
+    drawnRecords: { lined: LINED_ITEMS_SQL, surfaced: SURFACED_ITEMS_SQL, streetLined: STREET_LINED_ITEMS_SQL },
   };
 }
 

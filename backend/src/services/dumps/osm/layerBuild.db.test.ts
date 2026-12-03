@@ -38,7 +38,9 @@ let streets: Array<{ qid: string; lat: number; lon: number; names: string[] }> =
 /** The items file the flex style was handed. */
 let drawnItemsFile = '';
 /** The items the layer keeps whole (fixture QIDs, not real ones). */
-let drawnItems: { named: string[]; listed: string[]; lined: string[]; surfaced: string[] } = { named: [], listed: [], lined: [], surfaced: [] };
+let drawnItems: { named: string[]; listed: string[]; lined: string[]; surfaced: string[]; streetLined: string[] } = {
+  named: [], listed: [], lined: [], surfaced: [], streetLined: [],
+};
 
 vi.mock('../fetch.js', () => ({
   fetchText: vi.fn(async (url: string) => {
@@ -158,9 +160,10 @@ const BRIDGE = 9819;
 const SITE = 9820;
 const GROUPED = 9821;
 const SQUARE = 9822;
+const STREET = 9823;
 
 async function clear(): Promise<void> {
-  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[BRIDGE, SITE, GROUPED, SQUARE]]);
+  await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[BRIDGE, SITE, GROUPED, SQUARE, STREET]]);
   await pool.query('DELETE FROM world_views WHERE id = $1', [WORLD_VIEW]);
   await pool.query('TRUNCATE osm_layer_builds, osm_objects');
   await pool.query('DROP TABLE IF EXISTS workbench.osm_objects_next, workbench.osm2pgsql_properties');
@@ -179,7 +182,7 @@ beforeEach(async () => {
   loadFails = false;
   getid = { code: 0, stderr: '' };
   rowsLoaded = [STONEHENGE, POMPEII, BAKERY];
-  drawnItems = { named: [], listed: [], lined: [], surfaced: [] };
+  drawnItems = { named: [], listed: [], lined: [], surfaced: [], streetLined: [] };
   streets = [];
   refillFails = false;
   placementFails = false;
@@ -351,7 +354,7 @@ describe('buildLayer (#1437)', () => {
   });
 
   it('keeps the shape of each region an import names and each item a mapshape lists, a relation before a way, and leaves the Commons shapes (#2085, #2105)', async () => {
-    drawnItems = { named: ['Q1000001', 'Q1000002'], listed: ['Q1000004', 'Q1000005'], lined: [], surfaced: [] };
+    drawnItems = { named: ['Q1000001', 'Q1000002'], listed: ['Q1000004', 'Q1000005'], lined: [], surfaced: [], streetLined: [] };
     rowsLoaded = [STONEHENGE, REGION, REGION_WAY, REGION_POINT, DISTRICT];
     await pool.query(`INSERT INTO wikidata_geoshapes (wikidata_id, geom, licence) VALUES
       ('Q1000003', ST_GeomFromText('MULTIPOLYGON(((0 0,0 1,1 1,1 0,0 0)))', 4326), 'ODbL-1.0'),
@@ -374,7 +377,7 @@ describe('buildLayer (#1437)', () => {
     // Fixture items, not real ones. A coast drawn by no object whose two
     // children are drawn; a province of that coast alone; and a heath one of
     // whose children the layer holds only as a point.
-    drawnItems = { named: ['Q1000001', 'Q1000002', 'Q1000004', 'Q1000006', 'Q1000007', 'Q1000008'], listed: [], lined: [], surfaced: [] };
+    drawnItems = { named: ['Q1000001', 'Q1000002', 'Q1000004', 'Q1000006', 'Q1000007', 'Q1000008'], listed: [], lined: [], surfaced: [], streetLined: [] };
     rowsLoaded = [STONEHENGE, REGION, REGION_POINT, DISTRICT];
     await pool.query(`INSERT INTO world_views (id, name, is_default) VALUES ($1, 'Composite fixture', false)`, [WORLD_VIEW]);
     await pool.query(
@@ -412,7 +415,7 @@ describe('buildLayer (#1437)', () => {
   });
 
   it('keeps the layer it swapped in when the region shapes cannot be kept, and says so', async () => {
-    drawnItems = { named: ['Q1000001'], listed: [], lined: [], surfaced: [] };
+    drawnItems = { named: ['Q1000001'], listed: [], lined: [], surfaced: [], streetLined: [] };
     rowsLoaded = [STONEHENGE, REGION];
     refillFails = true;
 
@@ -425,7 +428,7 @@ describe('buildLayer (#1437)', () => {
   });
 
   it('keeps whole the objects of each bridge Bridges & engineering marvels admits, and reads its line from them (ADR-0212)', async () => {
-    drawnItems = { named: [], listed: [], lined: ['Q1000009'], surfaced: [] };
+    drawnItems = { named: [], listed: [], lined: ['Q1000009'], surfaced: [], streetLined: [] };
     rowsLoaded = [STONEHENGE, ['W', 40, '{"highway":"motorway","wikidata":"Q1000009"}', 'Q1000009', 'LINESTRING(12.0 55.6, 12.1 55.6)']];
     await pool.query(
       `INSERT INTO experiences (id, source_id, external_id, name, location)
@@ -439,17 +442,41 @@ describe('buildLayer (#1437)', () => {
     const result = await build();
 
     expect(drawnItemsFile).toBe('Q1000009\n');
-    expect(result.summary).toMatch(/\. 1 bridges, tunnels and dams hold a line, and 1 lines changed\. \d+ places were placed by their lines\. /);
+    expect(result.summary).toMatch(/\. 1 bridges, tunnels and dams hold a line, and 1 lines changed\. \d+ streets and promenades hold a line, and 0 of their lines changed\. \d+ places were placed by their lines\. /);
     expect(placed.flat()).toContain(BRIDGE);
     expect(await rows(`SELECT object_refs, read_at FROM record_geometries WHERE experience_id = ${BRIDGE} AND role = 'line'`)).toEqual([
       { object_refs: ['way/40'], read_at: new Date('2026-10-22T00:00:00Z') },
     ]);
   });
 
+  it('keeps whole the objects of each street Squares & streets admits, and reads its line from its relation, never a house (ADR-0240)', async () => {
+    // A street only its street relation carries, as Marata Street in St Petersburg: two carriageways and a house.
+    drawnItems = { named: [], listed: [], lined: [], surfaced: [], streetLined: ['Q1000011'] };
+    rowsLoaded = [STONEHENGE, ['R', 44, '{"type":"street","wikidata":"Q1000011"}', 'Q1000011',
+      'GEOMETRYCOLLECTION(LINESTRING(15.0 55.6, 15.01 55.6), LINESTRING(15.01 55.6, 15.02 55.6), LINESTRING(15.005 55.601, 15.006 55.601, 15.006 55.6015, 15.005 55.601))']];
+    await pool.query(
+      `INSERT INTO experiences (id, source_id, external_id, name, location)
+       VALUES ($1, 9, 'Q1000011', 'A street (layer fixture)', ST_SetSRID(ST_MakePoint(15.01, 55.6), 4326))`, [STREET],
+    );
+    await pool.query(
+      `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, type, curation_state, published_at)
+       SELECT $1, s.kind_id, s.id, 'Q1000011', 'street', 'pending', NULL FROM experience_sources s WHERE s.id = 9`, [STREET],
+    );
+
+    const result = await build();
+
+    expect(drawnItemsFile).toBe('Q1000011\n');
+    expect(result.summary).toMatch(/\. 1 streets and promenades hold a line, and 1 of their lines changed\. \d+ places were placed by their lines\. /);
+    expect(placed.flat()).toContain(STREET);
+    expect(await rows(
+      `SELECT object_refs, read_at, ST_AsText(geom) AS line FROM record_geometries WHERE experience_id = ${STREET} AND role = 'line'`,
+    )).toEqual([{ object_refs: ['relation/44'], read_at: new Date('2026-10-22T00:00:00Z'), line: 'MULTILINESTRING((15 55.6,15.01 55.6,15.02 55.6))' }]);
+  });
+
   it("keeps whole a World Heritage site's area tagged with its number and a square's area, and reads them as their outlines (ADR-0232 decision 2)", async () => {
     // Fixture objects: an area tagged with the site's number, a site relation grouping its buildings,
     // which draws no outline, and the square's own area.
-    drawnItems = { named: [], listed: [], lined: [], surfaced: ['Q1000010'] };
+    drawnItems = { named: [], listed: [], lined: [], surfaced: ['Q1000010'], streetLined: [] };
     rowsLoaded = [
       STONEHENGE,
       ['W', 41, '{"ref:whc":"9820","historic":"yes"}', null, 'POLYGON((12.0 55.6, 12.01 55.6, 12.01 55.61, 12.0 55.61, 12.0 55.6))'],
@@ -485,7 +512,7 @@ describe('buildLayer (#1437)', () => {
   });
 
   it('places on the next build a line a build wrote and could not place, though the line no longer changes (ADR-0212)', async () => {
-    drawnItems = { named: [], listed: [], lined: ['Q1000009'], surfaced: [] };
+    drawnItems = { named: [], listed: [], lined: ['Q1000009'], surfaced: [], streetLined: [] };
     rowsLoaded = [STONEHENGE, ['W', 40, '{"highway":"motorway","wikidata":"Q1000009"}', 'Q1000009', 'LINESTRING(12.0 55.6, 12.1 55.6)']];
     await pool.query(
       `INSERT INTO experiences (id, source_id, external_id, name, location)
@@ -500,7 +527,7 @@ describe('buildLayer (#1437)', () => {
     const stopped = await build();
 
     // The summary says what did not happen, and the note why.
-    expect(stopped.summary).toMatch(/\. 1 bridges, tunnels and dams hold a line, and 1 lines changed\. The places their lines decide were not placed again\. /);
+    expect(stopped.summary).toMatch(/\. 1 bridges, tunnels and dams hold a line, and 1 lines changed\. 0 streets and promenades hold a line, and 0 of their lines changed\. The places their lines decide were not placed again\. /);
     expect(notes).toContain('the places their lines decide were not placed again, and the next build places them: the worker stopped');
     expect(placed).toEqual([]);
 
@@ -509,7 +536,7 @@ describe('buildLayer (#1437)', () => {
     buildId = await newBuild();
     const next = await build();
 
-    expect(next.summary).toMatch(/\. 1 bridges, tunnels and dams hold a line, and 0 lines changed\. \d+ places were placed by their lines\. /);
+    expect(next.summary).toMatch(/\. 1 bridges, tunnels and dams hold a line, and 0 lines changed\. 0 streets and promenades hold a line, and 0 of their lines changed\. \d+ places were placed by their lines\. /);
     expect(placed.flat()).toContain(BRIDGE);
   });
 

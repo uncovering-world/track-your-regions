@@ -23,8 +23,11 @@
  *    `named` and `listed` ones (`layerShapes.ts`, ADR-0157);
  * 6. reads the line of each bridge, tunnel, dam and aqueduct Bridges &
  *    engineering marvels admits from the objects it kept whole for its
- *    `lined` items, and places every place a line decides
- *    (`db/pathWriter.ts`, ADR-0212);
+ *    `lined` items (`db/pathWriter.ts`, ADR-0212), and of each street and
+ *    promenade Squares & streets admits from those it kept whole for its
+ *    `streetLined` items and the ways drawn as its line
+ *    (`services/sync/osm/streetLines.ts`, ADR-0240), and places every place a
+ *    line decides;
  * 7. reads the outline of each World Heritage site from the areas tagged
  *    with its number and of each square from the areas carrying its item
  *    (`surfaced`), and places every place an outline decides
@@ -55,6 +58,7 @@ import { refillRegionShapes } from './layerShapes.js';
 import { placedByLines, writeLines } from '../../../db/pathWriter.js';
 import { BRIDGES_SOURCE_ID } from '../../sync/bridges/source.js';
 import { placedByOutlines, writeSiteOutlines } from '../../sync/osm/siteOutlines.js';
+import { writeStreetLines } from '../../sync/osm/streetLines.js';
 import { assignRegionsForExperiences, worldViewsWithGeometry } from '../../sync/regionAssignmentService.js';
 import { STREET_HIGHWAYS, STREET_REACH_M, STREET_WAYS_CUT, streetArea, streetItems, streetsFile } from './layerStreets.js';
 import { dropImportProperties, dropNextTable, indexNextTable, MIDDLE_PREFIX, nextStreetLines, nextTableCount, NEXT_TABLE, swapIn } from './layerTables.js';
@@ -167,7 +171,7 @@ async function cutLayer(planet: string, work: string, options: LayerBuildOptions
   const area = streetArea(streets);
   await writeFile(selection, selectionFile());
   await writeFile(join(work, 'drawn.txt'), drawnFile());
-  const drawn = [...new Set([...items.named, ...items.listed, ...items.lined, ...items.surfaced])];
+  const drawn = [...new Set([...items.named, ...items.listed, ...items.lined, ...items.surfaced, ...items.streetLined])];
   await writeFile(join(work, 'drawn-items.txt'), drawn.length > 0 ? `${drawn.join('\n')}\n` : '');
   await writeFile(pins, named.length > 0 ? `${named.join('\n')}\n` : '');
   await writeFile(join(work, STREETS_FILE), streetsFile(streets));
@@ -289,8 +293,9 @@ async function regionShapesFrom(items: DrawnItems, options: LayerBuildOptions): 
 }
 
 /**
- * Read the lines of the places Bridges & engineering marvels admits from the
- * layer just swapped in, current to `currentTo`, then place every place a
+ * Read the lines of the places Bridges & engineering marvels admits, and of
+ * the streets and promenades Squares & streets admits, from the layer just
+ * swapped in, current to `currentTo`, then place every place a
  * line decides (`placedByLines`, ADR-0212), and say what happened. Every such
  * place is placed on every build, not only the ones whose line changed: the
  * lines commit before placement, so a build stopped in between would
@@ -308,6 +313,14 @@ async function linesFrom(currentTo: string, options: LayerBuildOptions): Promise
       + `and ${written.changed.length.toLocaleString('en')} lines changed`;
   } catch (error) {
     options.onNote?.(`the lines of the bridges, tunnels and dams were not read from this layer, and their places keep the last build's: ${error instanceof Error ? error.message : String(error)}`);
+  }
+  options.onPhase('Reading the lines of the streets and promenades...');
+  try {
+    const written = await writeStreetLines(new Date(currentTo), { highways: STREET_HIGHWAYS, reachM: STREET_REACH_M });
+    read += `. ${written.held.toLocaleString('en')} streets and promenades hold a line, `
+      + `and ${written.changed.length.toLocaleString('en')} of their lines changed`;
+  } catch (error) {
+    options.onNote?.(`the lines of the streets and promenades were not read from this layer, and their places keep the last build's: ${error instanceof Error ? error.message : String(error)}`);
   }
   options.onPhase('Placing the places their lines decide...');
   try {
