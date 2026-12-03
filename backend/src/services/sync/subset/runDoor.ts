@@ -6,7 +6,7 @@
  */
 
 import { pool } from '../../../db/index.js';
-import { MEMBERSHIPS } from '../../../db/membership.js';
+import { kindRecordSql, MEMBERSHIPS } from '../../../db/membership.js';
 import { latestSubset, entitiesAreHeld } from '../../dumps/wikidata/subsetTables.js';
 import type { SyncProgress } from '../types.js';
 import type { SparqlFn } from '../wikidataQueries.js';
@@ -59,7 +59,7 @@ export async function unreadOnSubset(sourceId: number): Promise<Array<{ external
   const result = await pool.query<{ externalId: string; name: string }>(
     `SELECT m.external_id AS "externalId", e.name
        FROM ${MEMBERSHIPS} m JOIN experiences e ON e.id = m.experience_id
-      WHERE m.source_id = $1
+      WHERE m.source_id = $1 AND ${kindRecordSql('m')}
         AND m.last_seen_at >= (SELECT dump_date FROM wikidata_subset_builds ORDER BY swapped_at DESC LIMIT 1)
         AND NOT EXISTS (SELECT 1 FROM wikidata_entities w WHERE w.id = m.external_id)
       ORDER BY m.external_id`,

@@ -170,7 +170,9 @@ function landmarkOf(
     lat,
     lon,
     ...(casts ? {
-      casts: casts.map(cast => ({ name: cast.placeLabel, lat: cast.lat, lon: cast.lon, countryLabel: cast.countryLabel })),
+      casts: casts.map(cast => ({
+        key: cast.key, name: cast.placeLabel, lat: cast.lat, lon: cast.lon, countryLabel: cast.countryLabel,
+      })),
     } : {}),
     imageUrl: entity.imageUrl,
     itemPictures: entity.itemPictures,

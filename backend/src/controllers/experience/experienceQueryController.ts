@@ -46,7 +46,7 @@ import type {
   experienceRegionCountsQuerySchema, experienceSearchQuerySchema, experiencesByRegionQuerySchema,
   idParamSchema, regionIdParamSchema,
 } from '../../types/index.js';
-import { leafCountSql, showsOwnPointSql } from '../../db/visits.js';
+import { castGroupSql, leafCountSql, showsOwnPointSql } from '../../db/visits.js';
 
 /**
  * Get single experience by ID
@@ -138,11 +138,12 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       CASE WHEN ${hasPinSql('e')} THEN json_build_array(ST_X(e.pin), ST_Y(e.pin)) END AS pin,
       e.extent,
       e.shape_min_zoom,
-      -- What set the shape. The one place default_shape() answers anything but a pinned point
-      -- is a World Heritage site with components, which stays shown by its parts whatever a
-      -- curator chooses: read from the rule rather than restated.
+      -- What set the shape. The places default_shape() answers anything but a pinned point
+      -- are a World Heritage site with components and a work cast more than once, which stay
+      -- shown by their parts whatever a curator chooses: read from the rule rather than
+      -- restated, and told apart by the casts (ADR-0232 decision 4).
       CASE WHEN default_shape(e.id, e.boundary, e.path, here.point, 'point', true) IS DISTINCT FROM 'point'
-             THEN 'components'
+             THEN CASE WHEN ${castGroupSql('e.id')} THEN 'casts' ELSE 'components' END
            WHEN e.shape_pinned_by IS NOT NULL THEN 'curator'
            -- The parts decide exactly where the answer follows the shape asked about: a
            -- square's or a street's type answers the same either way, parts or none.
@@ -200,6 +201,8 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       ${showsOwnPointSql('e.id')} AS has_own_point,
       -- The N of its "k of N": its offered leaves, null on a place with none (ADR-0206).
       ${leafCountSql('e.id')} AS leaf_count,
+      -- A work cast more than once, "stands in N places" and seen at any one (ADR-0232 decision 4).
+      ${castGroupSql('e.id')} AS cast_group,
       -- Its dates, as the card's dates line writes them (#2649).
       ${placeTimeSql('e')} AS time,
       CASE WHEN pw.id IS NOT NULL THEN

@@ -2814,8 +2814,6 @@ COMMENT ON TABLE experiences IS 'Location-based experiences from various sources
 -- A record of shape none holds no point (ADR-0218): the CREATE TABLE above no longer
 -- declares NOT NULL, and a database made before it drops it here.
 ALTER TABLE experiences ALTER COLUMN location DROP NOT NULL;
-ALTER TABLE experiences ADD COLUMN IF NOT EXISTS cast_points BOOLEAN NOT NULL DEFAULT FALSE;
-COMMENT ON COLUMN experiences.cast_points IS 'The points are casts of one work: a visit to any cast marks the work visited (ADR-0145 decision 5). Run-owned; other sources leave it unchanged.';
 COMMENT ON COLUMN experiences.external_id IS 'The id the source that first brought this row knows it by (e.g., a UNESCO id_no). Provenance only since ADR-0084: a run finds a place through its membership''s external_id, never through this.';
 COMMENT ON COLUMN experiences.name_local IS 'Multilingual names: {"en": "...", "fr": "...", ...}';
 COMMENT ON COLUMN experiences.location IS 'The record''s coordinate. Held to its shape by experiences_shape_holds (ADR-0218): none on a record of shape none, which is its parts and has no point of its own.';
@@ -3407,12 +3405,18 @@ $$ LANGUAGE sql IMMUTABLE;
 -- (ADR-0198): a record in a whole, and since db/migrations/239 a record in a
 -- kind, whose id a run finds its place by -- a World Heritage site's number, a
 -- Wikidata item -- or a curator's create or add names (curator-<user>-<ms>).
+-- A Wikidata source's record in a whole may carry the id of the statement it
+-- reads the part from: a cast of a work cast more than once is keyed by its
+-- coordinate statement (ADR-0232 decision 4), Maman's cast in Bilbao by
+-- Q180887$7aa67150-4bde-58b7-c2eb-17ae6f3926e0.
 CREATE OR REPLACE FUNCTION source_record_fits_scheme() RETURNS trigger AS $$
 DECLARE
   scheme TEXT;
 BEGIN
   SELECT s.id_scheme INTO scheme FROM experience_sources s WHERE s.id = NEW.source_id;
-  IF NOT (source_id_fits_scheme(scheme, NEW.external_id) OR source_id_fits_scheme('curator', NEW.external_id)) THEN
+  IF NOT (source_id_fits_scheme(scheme, NEW.external_id) OR source_id_fits_scheme('curator', NEW.external_id)
+          OR (NEW.whole_id IS NOT NULL AND scheme = 'wikidata'
+              AND source_id_fits_scheme('wikidata-statement', NEW.external_id))) THEN
     RAISE EXCEPTION 'source record id % does not fit the % scheme of source %', NEW.external_id, scheme, NEW.source_id
       USING ERRCODE = 'check_violation';
   END IF;
@@ -4204,13 +4208,18 @@ CREATE TABLE IF NOT EXISTS experience_parts (
     id SERIAL PRIMARY KEY,
     whole_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
     part_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
-    reason VARCHAR(20) NOT NULL CHECK (reason IN ('component', 'wikidata_part_of', 'curator')),
+    reason VARCHAR(20) NOT NULL CHECK (reason IN ('component', 'copy', 'wikidata_part_of', 'curator')),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     UNIQUE (whole_id, part_id),
     CHECK (whole_id <> part_id)
 );
 CREATE INDEX IF NOT EXISTS idx_experience_parts_part ON experience_parts(part_id);
-COMMENT ON TABLE experience_parts IS 'A place that is part of another (ADR-0046 decision 6, ADR-0100), derived from the source records that claim it (ADR-0198 decision 5) by parts_follow_records(), its one writer: a pair stands while a record in the whole claims it, and a curator''s record decides alone where there is one. reason names the strongest claim: a component of a serial World Heritage site (component), a Wikidata part-of statement (wikidata_part_of), or a curator alone (curator).';
+COMMENT ON TABLE experience_parts IS 'A place that is part of another (ADR-0046 decision 6, ADR-0100), derived from the source records that claim it (ADR-0198 decision 5) by parts_follow_records(), its one writer: a pair stands while a record in the whole claims it, and a curator''s record decides alone where there is one. reason names the strongest claim: a component of a serial World Heritage site (component), a cast of a work cast more than once (copy, a record of the part_role copy: ADR-0225 decision 24, ADR-0232 decision 4), a Wikidata part-of statement (wikidata_part_of), or a curator alone (curator).';
+-- A cast is a part of the reason copy (ADR-0232 decision 4): the inline check above
+-- holds a fresh database, and one made before it takes the word here.
+ALTER TABLE experience_parts DROP CONSTRAINT IF EXISTS experience_parts_reason_check;
+ALTER TABLE experience_parts ADD CONSTRAINT experience_parts_reason_check
+    CHECK (reason IN ('component', 'copy', 'wikidata_part_of', 'curator'));
 
 -- whole_leaves holds, for every whole, the places at the bottom of its parts:
 -- the Struve Geodetic Arc's 34 stations, Fujisan's 25 places with the 8
@@ -5207,35 +5216,46 @@ $$ LANGUAGE plpgsql;
 -- a (whole, part) pair stands while a record in the whole claims it, and a
 -- curator's record decides alone where there is one -- admitted puts the place
 -- in, refused takes it out -- so no run undoes a curator's word. reason names
--- the strongest claim: a component (whc-component), a Wikidata statement
+-- the strongest claim: a component (whc-component), a cast (a record of the
+-- part_role copy, ADR-0232 decision 4), a Wikidata statement
 -- (wikidata-statement), else the curator's. A record of a place in itself (a
 -- component standing for its whole site) claims no part. The relation keeps
 -- its id while it stands, so what names it by id keeps naming it, and nothing
 -- references it by key. refresh_part_relation is the rule for one pair and
 -- writes only what differs, so the triggers that follow experience_parts
 -- (pairing marks, a place's regions) fire only on a change.
+-- part_claim_reason is that reason for one pair, null where no record claims it
+-- or a curator's refuses it; a cast's record claims only while its source still
+-- lists the cast (trg_cast_part_follows_listing, 08-ground.sql, follows it);
+-- refresh_part_relation writes it. A record's role in
+-- its whole (part_role) is written with the record and never changed, so no
+-- update trigger follows it; the column is added here, ahead of the model's
+-- other columns below, since a SQL function's body is checked against the table
+-- when it is created.
+ALTER TABLE source_records ADD COLUMN IF NOT EXISTS part_role character varying(10);
+CREATE OR REPLACE FUNCTION part_claim_reason(p_whole INTEGER, p_part INTEGER) RETURNS text
+LANGUAGE sql STABLE AS $$
+  SELECT CASE
+    WHEN count(*) = 0 OR (bool_or(s.id_scheme = 'curator') AND NOT bool_or(s.id_scheme = 'curator' AND rec.admission = 'admitted'))
+      THEN NULL
+    WHEN bool_or(s.id_scheme = 'whc-component') THEN 'component'
+    WHEN bool_or(rec.part_role = 'copy') THEN 'copy'
+    WHEN bool_or(s.id_scheme = 'wikidata-statement') THEN 'wikidata_part_of'
+    ELSE 'curator' END
+    FROM source_records rec JOIN experience_sources s ON s.id = rec.source_id
+   WHERE rec.whole_id = p_whole AND rec.experience_id = p_part
+     AND (rec.part_role IS DISTINCT FROM 'copy' OR rec.missing_since IS NULL);
+$$;
+
 CREATE OR REPLACE FUNCTION refresh_part_relation(p_whole INTEGER, p_part INTEGER) RETURNS void AS $$
 DECLARE
-  claim RECORD;
   wanted TEXT;
   held TEXT;
 BEGIN
   IF p_whole IS NULL OR p_part IS NULL OR p_whole = p_part THEN
     RETURN;
   END IF;
-  SELECT count(*) AS records,
-         bool_or(s.id_scheme = 'curator') AS curated,
-         bool_or(s.id_scheme = 'curator' AND rec.admission = 'admitted') AS curator_in,
-         bool_or(s.id_scheme = 'whc-component') AS component,
-         bool_or(s.id_scheme = 'wikidata-statement') AS statement
-    INTO claim
-    FROM source_records rec JOIN experience_sources s ON s.id = rec.source_id
-   WHERE rec.whole_id = p_whole AND rec.experience_id = p_part;
-  IF claim.records > 0 AND NOT (claim.curated AND NOT claim.curator_in) THEN
-    wanted := CASE WHEN claim.component THEN 'component'
-                   WHEN claim.statement THEN 'wikidata_part_of'
-                   ELSE 'curator' END;
-  END IF;
+  wanted := part_claim_reason(p_whole, p_part);
   SELECT p.reason INTO held FROM experience_parts p WHERE p.whole_id = p_whole AND p.part_id = p_part;
   IF wanted IS NULL AND held IS NOT NULL THEN
     DELETE FROM experience_parts WHERE whole_id = p_whole AND part_id = p_part;
@@ -7708,7 +7728,6 @@ ALTER TABLE regions ADD COLUMN IF NOT EXISTS until_year integer;
 
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_decided_at timestamp with time zone;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS admission_decided_by integer;
-ALTER TABLE source_records ADD COLUMN IF NOT EXISTS part_role character varying(10);
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS refused_at timestamp with time zone;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS refused_by integer;
 ALTER TABLE source_records ADD COLUMN IF NOT EXISTS reported_length_m integer;

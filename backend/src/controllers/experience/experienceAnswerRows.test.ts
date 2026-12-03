@@ -24,6 +24,7 @@ const ACROPOLIS: ExperienceDetailRow = {
   part_of_id: null, part_of_name: null, part_of_point_id: null, part_of_places: null, part_of_kind_id: null, part_of_regions: null,
   has_own_point: true,
   leaf_count: null,
+  cast_group: false,
   time: null,
 };
 
@@ -98,7 +99,7 @@ const ACROPOLIS_ROW: ExperienceListRow = {
   id: 14723, external_id: 'Q131013', name: 'Acropolis of Athens', subtitle: null, description: null, description_source: null, description_adapted: false, type: 'site',
   kind_id: 5, kind_name: 'Archaeology', kind_priority: 5, kinds: null, country_codes: ['GR'], country_names: ['Greece'],
   image_url: null, image_credit: null, created_at: null, latitude: 37.9715, longitude: 23.7263, focus: null,
-  in_danger: false, danger_since: null, location_count: 1, cast_points: false, has_parts: false, leaf_count: null, treasure_count: 0, finds_count: 6,
+  in_danger: false, danger_since: null, location_count: 1, cast_group: false, has_parts: false, leaf_count: null, treasure_count: 0, finds_count: 6,
   source_membership: 'present', gone: false, missing_since: null, is_new: false,
 };
 

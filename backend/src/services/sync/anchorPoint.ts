@@ -1,12 +1,11 @@
 /**
  * The point a place of several points is told to be at (ADR-0095): the one of
- * its points nearest their centroid — the medoid. A serial World Heritage
- * site's and an edition's alike (#880), so the rule is written once.
+ * its points nearest their centroid — the medoid: a serial World Heritage
+ * site's.
  *
  * Neither the centroid nor the first point will do. A centroid of scattered
- * parts (the Roças of São Tomé, the D-Day beaches, *Maman*'s casts on three
- * continents) can land in open water or the Arctic; the first point is wherever
- * the source happened to list it, which for Getbol sat 301 km from the site's
+ * parts (the Roças of São Tomé, the D-Day beaches) can land in open water or
+ * the Arctic; the first point is wherever the source happened to list it, which for Getbol sat 301 km from the site's
  * former point — far enough to land in a different region and take the
  * experience's assignment with it. The point nearest the centroid is both a
  * real place of the object and a central one.

@@ -1,11 +1,12 @@
 /**
- * A group of casts is one place with a point at every cast (#880, ADR-0145
- * decision 2b). Wikidata keeps Rodin's *The Burghers of Calais* as a "group of
+ * A group of casts is a whole of its casts, each a place of its own (#880,
+ * ADR-0145 decision 2b, ADR-0232 decision 4). Wikidata keeps Rodin's *The Burghers of Calais* as a "group of
  * casts" with one coordinate of its own and the casts as parts (`P527`), each
  * an item with its own coordinate — Calais, Victoria Tower Gardens, Stanford —
  * and *The Thinker* as a group with no coordinate at all, over cast items that
  * name it as what they are part of (`P361`). The group carries the fame; the
- * casts carry the points.
+ * casts carry the points, each keyed by its item's coordinate statement
+ * (`castKey`).
  *
  * A cast is a part, an item naming the group by `P361`, or one naming it by
  * `P144` with the group's creator (`castPattern`), that has a coordinate of
@@ -22,14 +23,18 @@
 import { type Door, doorOf, values } from '../wikidataQueries.js';
 import { readsSubset } from '../subset/reader.js';
 import { subsetCastItems } from '../subset/castGroups.js';
-import { extractQid, isQid, parseWktPoint, preferredCoordinate, withCoordinate, LABEL_LANGS, type SparqlBinding } from '../wikidataUtils.js';
+import {
+  extractQid, isQid, parseWktPoint, preferredCoordinate, statementIdOf, withCoordinate, LABEL_LANGS, type SparqlBinding,
+} from '../wikidataUtils.js';
 import type { CastItemReading } from '../subset/castGroups.js';
-import { namingPart } from './castNaming.js';
+import { castKey, namingPart } from './castNaming.js';
 import type { EntityFacts, PoolEntity } from './queries.js';
 
 /** One cast of a group, standing where its point is. */
 export interface CastItem {
   qid: string;
+  /** The id of the cast item's coordinate statement, the cast's key in its work (`castKey`, ADR-0232 decision 4). */
+  key: string;
   lat: number;
   lon: number;
   name: string | null;
@@ -44,6 +49,8 @@ interface CastReading {
   wkt: string | null;
   /** Every coordinate the cast's rows offered: what `wkt` is kept from. */
   coordinates: string[];
+  /** Per coordinate, the statements stating it: what the kept one is keyed by. */
+  statements: Map<string, Set<string>>;
   label: string | null;
   classes: Set<string>;
   /** Each placement named, and whether any best-rank statement still places the cast there. */
@@ -53,12 +60,14 @@ interface CastReading {
 
 function castOf(qid: string, reading: CastReading): CastItem | null {
   const at = reading.wkt ? parseWktPoint(reading.wkt) : null;
-  if (!at) return null;
+  const key = reading.wkt ? castKey([...(reading.statements.get(reading.wkt) ?? [])]) : null;
+  if (!at || !key) return null;
   const standing = [...reading.placements].filter(([, p]) => p.standing).map(([id]) => id);
   if (reading.placements.size && !standing.length) return null;
   const place = standing.length ? namingPart(standing) : null;
   return {
     qid,
+    key,
     lat: at.lat,
     lon: at.lon,
     name: (place ? reading.placements.get(place)?.label : undefined) ?? reading.label,
@@ -72,14 +81,18 @@ function castOf(qid: string, reading: CastReading): CastItem | null {
 function castFromSubset(reading: CastItemReading): CastItem | null {
   const at = parseWktPoint(reading.wkt);
   if (!at) return null;
-  const { qid, name, countryLabel, classes, placements } = reading;
-  return { qid, lat: at.lat, lon: at.lon, name, countryLabel, classes, placements };
+  const { qid, key, name, countryLabel, classes, placements } = reading;
+  return { qid, key, lat: at.lat, lon: at.lon, name, countryLabel, classes, placements };
 }
 
 /** One more row of the casts question folded into what is read of its cast. */
 function readCastRow(reading: CastReading, cast: string, row: SparqlBinding): void {
   reading.coordinates = withCoordinate(reading.coordinates, row.coord?.value);
   reading.wkt = preferredCoordinate(reading.coordinates);
+  if (row.coord?.value && row.coordStatement?.value) {
+    reading.statements.set(row.coord.value,
+      (reading.statements.get(row.coord.value) ?? new Set()).add(statementIdOf(row.coordStatement.value)));
+  }
   reading.label ??= row.castLabel?.value && row.castLabel.value !== cast ? row.castLabel.value : null;
   const cls = extractQid(row.cls?.value ?? '');
   if (isQid(cls)) reading.classes.add(cls);
@@ -101,7 +114,9 @@ function readCastRows(rows: SparqlBinding[]): Map<string, Map<string, CastReadin
     const cast = extractQid(row.cast?.value ?? '');
     if (!isQid(group) || !isQid(cast)) continue;
     const ofGroup = readings.get(group) ?? new Map<string, CastReading>();
-    const reading = ofGroup.get(cast) ?? { wkt: null, coordinates: [], label: null, classes: new Set(), placements: new Map(), countries: new Set() };
+    const reading = ofGroup.get(cast) ?? {
+      wkt: null, coordinates: [], statements: new Map(), label: null, classes: new Set(), placements: new Map(), countries: new Set(),
+    };
     readCastRow(reading, cast, row);
     ofGroup.set(cast, reading);
     readings.set(group, ofGroup);
@@ -136,10 +151,10 @@ export async function fetchCastItems(door: Door, groups: string[]): Promise<Map<
     return out;
   }
   const rows = await sparql(`
-    SELECT ?g ?cast ?castLabel ?coord ?cls ?at ?atLabel ?ended ?countryLabel WHERE {
+    SELECT ?g ?cast ?castLabel ?coord ?coordStatement ?cls ?at ?atLabel ?ended ?countryLabel WHERE {
       VALUES ?g { ${values(asked)} }
       ${castPattern('?g')}
-      ?cast wdt:P625 ?coord .
+      ?cast p:P625 ?coordStatement . ?coordStatement a wikibase:BestRank ; ps:P625 ?coord .
       OPTIONAL { ?cast wdt:P31 ?cls }
       OPTIONAL { ?cast p:P276 ?placement . ?placement a wikibase:BestRank ; ps:P276 ?at .
                  OPTIONAL { ?placement pq:P582 ?ended } }
@@ -165,7 +180,7 @@ export function attachCasts(entity: PoolEntity, facts: EntityFacts | undefined, 
   if (!casts.length) return;
   const ordered = [...casts].sort((a, b) => Number(a.qid.slice(1)) - Number(b.qid.slice(1)));
   entity.casts = ordered.map(cast => ({
-    lat: cast.lat, lon: cast.lon, placeQid: cast.qid, placeLabel: cast.name, countryLabel: cast.countryLabel,
+    key: cast.key, lat: cast.lat, lon: cast.lon, placeQid: cast.qid, placeLabel: cast.name, countryLabel: cast.countryLabel,
     placements: cast.placements, classes: cast.classes,
   }));
   if (entity.lat === null || entity.lon === null) {

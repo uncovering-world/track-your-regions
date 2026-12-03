@@ -13,7 +13,7 @@ import type { ExperiencesRow, UserVisitedExperiencesRow } from '../../db/schema.
 import { placeOrPartOfferedSql } from '../../db/readerPredicates.js';
 import { placeHasKindSql } from '../../db/membership.js';
 import {
-  placeAtWriteSql, removedVisitsOf, removeVisits, showsOwnPointSql, tickedPlaceJsonSql, visitStatesSql,
+  castGroupSql, placeAtWriteSql, removedVisitsOf, removeVisits, showsOwnPointSql, tickedPlaceJsonSql, visitStatesSql,
 } from '../../db/visits.js';
 import { wholeProgress } from '@tyr/shared/visits';
 import { notFound } from '../../middleware/errorHandler.js';
@@ -124,16 +124,20 @@ export async function unmarkVisited(
  * visited. `wholeTickedIds` holds the wholes ticked as a whole, which the
  * whole's card offers to take back. `wholeProgress` holds the count of every
  * whole the reader has been to over its offered leaves (`wholeProgress`): the
- * Arc after one station reads 1 of 34, and ticked as a whole "? of 34".
+ * Arc after one station reads 1 of 34, and ticked as a whole "? of 34". A
+ * work cast more than once has none: *Maman* seen in Bilbao is *Maman* seen,
+ * never 1 of 4 (`castGroupSql`).
  */
 export async function getVisitedIds(
   { query: { kindId }, caller }: { query: z.output<typeof visitedIdsQuerySchema>; caller: Express.User },
 ): Promise<VisitedExperienceIds> {
   const result = await pool.query<{
     place_id: number; ticked: boolean; leaves: number; leaves_visited: number; has_parts: boolean; has_own_point: boolean;
+    cast_group: boolean;
   }>(`
     SELECT s.place_id, s.ticked, s.leaves, s.leaves_visited, s.has_parts,
-           ${showsOwnPointSql('s.place_id')} AS has_own_point
+           ${showsOwnPointSql('s.place_id')} AS has_own_point,
+           ${castGroupSql('s.place_id')} AS cast_group
       FROM ${visitStatesSql('$1')} s
       ${kindId
         // In the kind by any of its memberships, not only the one its first
@@ -148,7 +152,8 @@ export async function getVisitedIds(
   for (const row of result.rows) {
     // Every row is a place the reader ticked or a whole above one: visited.
     visitedIds.push(row.place_id);
-    const count = wholeProgress(row.leaves_visited, row.leaves, true);
+    // A work cast more than once has no count: every cast is the work (ADR-0232 decision 4).
+    const count = row.cast_group ? null : wholeProgress(row.leaves_visited, row.leaves, true);
     if (count) progress.push({ experienceId: row.place_id, ...count });
     // Not a whole showing a point of its own: there the tick is that point's.
     if (row.ticked && row.has_parts && !row.has_own_point) wholeTickedIds.push(row.place_id);

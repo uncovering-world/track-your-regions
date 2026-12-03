@@ -233,8 +233,11 @@ describe('Public Art read from the subset (#1459)', () => {
 
   it('reads an edition\'s casts off its qualified points, each named for where it stands (#880)', async () => {
     const [maman] = await fetchEntitiesByIds(door, [MAMAN]);
-    expect(maman.casts).toEqual(CASTS.map(([host, country, lat, lon]) => ({
-      lat, lon, placeQid: host, placeLabel: `place ${host}`, countryLabel: `country ${country}`,
+    // Each keyed by the statement stating its point (ADR-0232 decision 4); Minato's is stated
+    // twice, by X3 and X10, and takes the lower id.
+    const keys = ['X0', 'X1', 'X2', 'X10'];
+    expect(maman.casts).toEqual(CASTS.map(([host, country, lat, lon], i) => ({
+      key: keys[i], lat, lon, placeQid: host, placeLabel: `place ${host}`, countryLabel: `country ${country}`,
     })));
     // A place with one point has no casts, whatever its countries say.
     const [louvre] = await fetchEntitiesByIds(door, [LOUVRE]);

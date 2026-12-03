@@ -730,8 +730,8 @@ the point (`partGoneSql`, `heldDecisions.ts`). An entry that resolves to none of
 could be about nothing, and the queue counts it settled. The check lists each such entry still
 waiting at a membership's pointer, with the place, the run, the part's reference and name as the
 run sent them and the fields it holds, so the proposal does not drop out of sight. An invariant: a
-row is a part the list renumbered or the source withdrew since the run, two casts under one
-reference the run named alike, or a writer that filed a part under the wrong kind.
+row is a part the list renumbered or the source withdrew since the run, or a writer that filed a
+part under the wrong kind.
 
 Refused and not merely *answered*: a credit is published together with its
 picture (`partnerOf`), so a published credit has landed and its row leaves the

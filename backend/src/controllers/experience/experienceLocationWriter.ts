@@ -98,7 +98,7 @@ export async function insertCuratedPoint(
  * written with the line points of every record it answered, which follow their
  * record until the points go (#2124): a duplicate of a part's line the curator
  * did not name goes with its part. Every other point is written for itself: a
- * museum's own point, an edition's casts, another kind's point on a part, a
+ * museum's own point, a cast's point, another kind's point on a part, a
  * second point of a part already read. One statement, so the triggers that
  * follow a point (its part's leaves and regions, its record's derivation) run
  * once, and the record is written before they read it.

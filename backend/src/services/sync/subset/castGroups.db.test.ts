@@ -151,19 +151,20 @@ describe('groups of casts read from the subset (#880)', () => {
     expect(await subsetCastGroupIds(CAST_GROUP, 15)).toEqual([THINKER]);
   });
 
+  // Each cast is keyed by its coordinate's statement, the id it is found by again (ADR-0232 decision 4).
   it('reads the casts of each group: parts and items naming it, with a coordinate and a placement that holds', async () => {
     const casts = await subsetCastItems([BURGHERS, THINKER, 'Q999999']);
     expect([...casts.keys()].sort()).toEqual([THINKER, BURGHERS].sort());
     expect(casts.get(BURGHERS)).toEqual([
-      { qid: CALAIS_CAST, wkt: 'Point(1.8535 50.9523)', name: 'Calais', countryLabel: 'France', classes: [GROUP_OF_SCULPTURES], placements: ['Q6454'] },
-      { qid: LONDON_CAST, wkt: 'Point(-0.1249 51.4975)', name: 'Victoria Tower Gardens', countryLabel: 'United Kingdom', classes: [GROUP_OF_SCULPTURES, 'Q3331189'], placements: ['Q2485117'] },
-      { qid: STANFORD_CAST, wkt: 'Point(-122.1699 37.428)', name: 'Stanford University', countryLabel: 'United States of America', classes: [GROUP_OF_SCULPTURES], placements: ['Q41506'] },
-      { qid: NO_PLACEMENT_CAST, wkt: 'Point(2 1)', name: 'Cast with no named placement', countryLabel: null, classes: [], placements: [] },
-      { qid: UNKNOWN_PLACEMENT_CAST, wkt: 'Point(4 3)', name: 'Cast with unknown placement', countryLabel: null, classes: [], placements: [] },
+      { qid: CALAIS_CAST, key: 'C2', wkt: 'Point(1.8535 50.9523)', name: 'Calais', countryLabel: 'France', classes: [GROUP_OF_SCULPTURES], placements: ['Q6454'] },
+      { qid: LONDON_CAST, key: 'L3', wkt: 'Point(-0.1249 51.4975)', name: 'Victoria Tower Gardens', countryLabel: 'United Kingdom', classes: [GROUP_OF_SCULPTURES, 'Q3331189'], placements: ['Q2485117'] },
+      { qid: STANFORD_CAST, key: 'S2', wkt: 'Point(-122.1699 37.428)', name: 'Stanford University', countryLabel: 'United States of America', classes: [GROUP_OF_SCULPTURES], placements: ['Q41506'] },
+      { qid: NO_PLACEMENT_CAST, key: 'V1', wkt: 'Point(2 1)', name: 'Cast with no named placement', countryLabel: null, classes: [], placements: [] },
+      { qid: UNKNOWN_PLACEMENT_CAST, key: 'U1', wkt: 'Point(4 3)', name: 'Cast with unknown placement', countryLabel: null, classes: [], placements: [] },
     ]);
     expect(casts.get(THINKER)).toEqual([
-      { qid: KYOTO_CAST, wkt: 'Point(135.7723 34.99)', name: 'Kyoto National Museum', countryLabel: 'Japan', classes: [SCULPTURE, 'Q3331189'], placements: ['Q147286'] },
-      { qid: MUSEE_RODIN_CAST, wkt: 'Point(2.3158 48.8553)', name: 'Musée Rodin', countryLabel: 'France', classes: ['Q179700'], placements: ['Q650519'] },
+      { qid: KYOTO_CAST, key: 'K3', wkt: 'Point(135.7723 34.99)', name: 'Kyoto National Museum', countryLabel: 'Japan', classes: [SCULPTURE, 'Q3331189'], placements: ['Q147286'] },
+      { qid: MUSEE_RODIN_CAST, key: 'M2', wkt: 'Point(2.3158 48.8553)', name: 'Musée Rodin', countryLabel: 'France', classes: ['Q179700'], placements: ['Q650519'] },
     ]);
   });
 });

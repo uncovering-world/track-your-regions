@@ -34,7 +34,8 @@ import type { QueryRunner, SparqlFn } from '../wikidataQueries.js';
 import type { CacheDescriptor } from '../wikidataCache.js';
 
 import {
-  BARS, BASILICA, CATHEDRAL, collectPublicArt, doorTo, gatherPublicArt, MONUMENT, SCULPTURE, UNREAD, type CastFixture, type World,
+  BARS, BASILICA, castKeyOf, CATHEDRAL, collectPublicArt, doorTo, gatherPublicArt, MONUMENT, SCULPTURE, UNREAD, type CastFixture,
+  type World,
 } from './pipelineFixture.js';
 
 /** The fixture's editions bar, and the first count a held work stays at: 0.8 of 22 is 17.6. */
@@ -69,7 +70,7 @@ const classifyAt = (
 ) => classifyPublicArt(gathered, rule, admitted, noQuestion, undefined, { streetArt, monuments }, { read, bars: BARS });
 
 describe('collectPublicArt', () => {
-  it('reads a group of casts as one place with a point at every cast, entering through them where it has no point (#880)', async () => {
+  it('reads a group of casts with each cast under its key, entering through them where it has no point (#880, ADR-0232 decision 4)', async () => {
     const CAST_GROUP = 'Q28890616';
     const GROUP_OF_SCULPTURES = 'Q2293362';
     const world: World = {
@@ -104,8 +105,8 @@ describe('collectPublicArt', () => {
     expect(filtered).toEqual([]);
     const burghers = items.find((i) => i.qid === 'Q978987')!;
     expect(burghers.casts).toEqual([
-      { name: 'Calais', lat: 50.9523, lon: 1.8535, countryLabel: 'France' },
-      { name: 'Stanford University', lat: 37.428, lon: -122.1699, countryLabel: 'United States' },
+      { key: castKeyOf('Q29273401'), name: 'Calais', lat: 50.9523, lon: 1.8535, countryLabel: 'France' },
+      { key: castKeyOf('Q47522991'), name: 'Stanford University', lat: 37.428, lon: -122.1699, countryLabel: 'United States' },
     ]);
     // The group's own point stays what the verdict read; the casts' class is what admitted it.
     expect([burghers.lat, burghers.lon]).toEqual([50.9524, 1.8533]);
@@ -113,7 +114,9 @@ describe('collectPublicArt', () => {
     const thinker = items.find((i) => i.qid === 'Q18003128')!;
     expect([thinker.lat, thinker.lon]).toEqual([34.99, 135.7723]);
     expect(thinker.countryLabel).toBe('Japan');
-    expect(thinker.casts).toEqual([{ name: 'Kyoto National Museum', lat: 34.99, lon: 135.7723, countryLabel: 'Japan' }]);
+    expect(thinker.casts).toEqual([
+      { key: castKeyOf('Q130544842'), name: 'Kyoto National Museum', lat: 34.99, lon: 135.7723, countryLabel: 'Japan' },
+    ]);
   });
 
   it('admits a group of casts when one cast stands outdoors, and refuses it when every cast is held (#2036)', async () => {
@@ -141,7 +144,7 @@ describe('collectPublicArt', () => {
     // Public art shows the cast a passer-by walks up to; the one in the museum is the museum's,
     // handed over with the places the group's own statements name, so neither kind loses it.
     expect(outdoors.items.map((i) => [i.qid, i.casts])).toEqual([['Q18003128', [
-      { name: 'Buenos Aires', lat: -34.6097, lon: -58.3926, countryLabel: 'Argentina' },
+      { key: castKeyOf('Q900201'), name: 'Buenos Aires', lat: -34.6097, lon: -58.3926, countryLabel: 'Argentina' },
     ]]]);
     expect(outdoors.handOvers).toEqual([{
       externalId: 'Q18003128', name: 'The Thinker',

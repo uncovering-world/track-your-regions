@@ -357,11 +357,12 @@
       "id": "cast-points",
       "what": "experiences.cast_points; a cast group is a whole with parts of the role copy",
       "names": [
-        "cast_points"
+        "cast_points",
+        "castPoints"
       ],
       "slice": "S5",
       "issue": 2652,
-      "state": "pending"
+      "state": "retired"
     },
     {
       "id": "point-existence",

@@ -204,7 +204,6 @@ export type LocationWithVisitedStatus = z.infer<typeof LocationWithVisitedStatus
 
 export const ExperienceVisitedStatusResponse = z.strictObject({
   experienceId: z.number().int(),
-  castPoints: z.boolean().describe('Each point is a cast of the whole work; any visited cast marks the work visited.'),
   visitedStatus: VisitedStatus,
   totalLocations: z.number().int(),
   visitedLocations: z.number().int(),

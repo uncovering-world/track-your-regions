@@ -19,9 +19,9 @@ import { getVisitedRegions, getVisitedRegionsInWorldView } from '../controllers/
  * The fixture: a serial site (9431) of three parts with no kind of their own
  * (9432–9434), one of them also a museum holding a work, as Antwerp Cathedral
  * is one of the Belfries of Belgium and France; a twin of the first part a
- * merge folded (9435); an edition cast twice (9436); and a whole the site is
- * itself a part of (9437), as Oshino Hakkai is named inside Fujisan, for the
- * tests that nest it. Deleted before and after; the dependants cascade.
+ * merge folded (9435); a work cast twice (9436), a whole of its two casts;
+ * and a whole the site is itself a part of (9437), as Oshino Hakkai is named
+ * inside Fujisan, for the tests that nest it. Deleted before and after; the dependants cascade.
  */
 
 const SITE = 9431;
@@ -29,9 +29,11 @@ const PART_A = 9432;
 const PART_B = 9433;
 const PART_C = 9434;
 const FOLDED_TWIN = 9435;
-const EDITION = 9436;
+const CAST_WORK = 9436;
 const GRAND = 9437;
-const PLACES = [SITE, PART_A, PART_B, PART_C, FOLDED_TWIN, EDITION, GRAND];
+const CAST_A = 9438;
+const CAST_B = 9439;
+const PLACES = [SITE, PART_A, PART_B, PART_C, FOLDED_TWIN, CAST_WORK, GRAND, CAST_A, CAST_B];
 const WORLD_VIEW = 'Visits fixture world view (#2121)';
 const TRAVELLER = '00000000-0000-4000-8000-000000009431';
 const WORK = 'Q9431-visits-fixture-work';
@@ -122,10 +124,16 @@ beforeEach(async () => {
   await place(FOLDED_TWIN, 'The first part again (visits fixture)', false);
   await pool.query('UPDATE experiences SET merged_into_id = $1 WHERE id = $2', [PART_A, FOLDED_TWIN]);
 
-  await place(EDITION, 'A sculpture cast twice (visits fixture)', true);
-  await pool.query('UPDATE experiences SET cast_points = true WHERE id = $1', [EDITION]);
-  await point(EDITION, 2.93);
-  await point(EDITION, -75.70);
+  // A work cast twice, as Maman in Bilbao and Ottawa: each cast a place of its own, a part of the reason copy.
+  await place(CAST_WORK, 'A sculpture cast twice (visits fixture)', true);
+  await place(CAST_A, 'Bilbao (visits fixture)', false);
+  await place(CAST_B, 'Ottawa (visits fixture)', false);
+  await point(CAST_A, 2.93);
+  await point(CAST_B, -75.70);
+  await pool.query(
+    `INSERT INTO experience_parts (whole_id, part_id, reason) SELECT $1, part, 'copy' FROM unnest($2::int[]) AS part`,
+    [CAST_WORK, [CAST_A, CAST_B]],
+  );
 
   workId = (await pool.query<{ id: number }>(
     `INSERT INTO treasures (external_id, name, treasure_type, curation_state)
@@ -280,7 +288,7 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
       .toMatchObject({ visitedStatus: 'visited', visitedLocations: 0, totalLocations: 2 });
   });
 
-  it('gives a whole with no offered part, and an edition, no count', async () => {
+  it('gives a whole with no offered part, and a work cast more than once, no count', async () => {
     // No part a reader is shown, as none of Wudang's 45, which all wait for a
     // curator: here the source no longer lists them.
     await pool.query(
@@ -288,11 +296,17 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
       [[PART_A, PART_B, PART_C]],
     );
     await visit(SITE);
-    await visit(EDITION);
+    await visit(CAST_A);
 
+    // The work counts its casts, "stands in 2 places", and no "1 of 2" is read anywhere.
     expect(await counts()).toEqual({});
     expect((await getExperience({ params: { id: SITE }, caller: undefined })).leaf_count).toBeNull();
-    expect((await getExperience({ params: { id: EDITION }, caller: undefined })).leaf_count).toBeNull();
+    expect(await getExperience({ params: { id: CAST_WORK }, caller: undefined }))
+      .toMatchObject({ leaf_count: 2, cast_group: true });
+    // Shown by its casts, so its row shows the state and ticks nothing.
+    expect((await pool.query<{ has_parts: boolean }>(`SELECT ${showsPartsSql('$1::int')} AS has_parts`, [CAST_WORK]))
+      .rows[0].has_parts).toBe(true);
+    expect((await getExperience({ params: { id: SITE }, caller: undefined })).cast_group).toBe(false);
   });
 
   it("sends a whole's offered leaves as its leaf_count, each place once however many points it holds", async () => {
@@ -341,14 +355,22 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
     expect(await getVisitedRegionsInWorldView({ params: { worldViewId: worldView }, caller: traveller() })).toEqual([]);
   });
 
-  it('marks every cast of an edition with one tick, and clears them all with one', async () => {
-    await markLocationVisited({ params: { locationId: points[EDITION][0] }, body: {}, caller: traveller() });
+  it('reads a work seen from a tick on one cast, on that cast alone, which its untick takes back (ADR-0232 decision 4)', async () => {
+    await markLocationVisited({ params: { locationId: points[CAST_A][0] }, body: {}, caller: traveller() });
 
-    expect(await held()).toEqual([EDITION]);
-    expect(await getExperienceVisitedStatus({ params: { id: EDITION }, caller: traveller() }))
-      .toMatchObject({ visitedStatus: 'visited', visitedLocations: 2, totalLocations: 2 });
+    expect(await held()).toEqual([CAST_A]);
+    expect(await states()).toEqual([CAST_WORK, CAST_A].sort());
+    expect(await getExperienceVisitedStatus({ params: { id: CAST_WORK }, caller: traveller() }))
+      .toMatchObject({ visitedStatus: 'visited', visitedLocations: 1, totalLocations: 2 });
+    // Seen, with no count: the work is no whole of which one cast is a share.
+    expect(await counts()).toEqual({});
 
-    await unmarkLocationVisited({ params: { locationId: points[EDITION][1] }, caller: traveller() });
+    // Ottawa holds no visit, so its untick finds none and takes back nothing: the visit stands on Bilbao.
+    await expect(unmarkLocationVisited({ params: { locationId: points[CAST_B][0] }, caller: traveller() }))
+      .rejects.toThrow('Visit record not found');
+    expect(await held()).toEqual([CAST_A]);
+    await unmarkLocationVisited({ params: { locationId: points[CAST_A][0] }, caller: traveller() });
     expect(await held()).toEqual([]);
+    expect(await states()).toEqual([]);
   });
 });

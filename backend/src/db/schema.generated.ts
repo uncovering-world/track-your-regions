@@ -1001,7 +1001,6 @@ export interface ExperiencesRow {
   status: string;
   created_at: Date | null;
   updated_at: Date | null;
-  cast_points: boolean;
   path: string | null;
   missing_since: Date | null;
   source_membership: string;
@@ -1632,10 +1631,10 @@ export interface SourceRecordsRow {
   reported_location_rough: string | null;
   listing_ordinal: number | null;
   stands_today: boolean;
+  part_role: string | null;
   crowding_pin: string | null;
   admission_decided_at: Date | null;
   admission_decided_by: number | null;
-  part_role: string | null;
   refused_at: Date | null;
   refused_by: number | null;
   reported_length_m: number | null;
@@ -2510,8 +2509,8 @@ export const COLUMN_WIDTHS = {
     curation_state: 10,
     source_membership: 10,
     reported_location_rough: 12,
-    crowding_pin: 10,
     part_role: 10,
+    crowding_pin: 10,
     reported_region_codes: 3,
     reported_region_items: 20,
     visitor_finds: 10,
@@ -2627,7 +2626,7 @@ export const CHECK_VALUES = {
     reason: ["equal_wikidata_item", "curator"],
   },
   experience_parts: {
-    reason: ["component", "wikidata_part_of", "curator"],
+    reason: ["component", "copy", "wikidata_part_of", "curator"],
     role: ["part", "copy", "section"],
   },
   experience_point_hint_suggestions: {

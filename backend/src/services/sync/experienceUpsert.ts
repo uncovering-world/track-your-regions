@@ -139,19 +139,11 @@ export interface ExperienceUpsertParams {
   /**
    * The place has several points and `lon`/`lat` is only the anchor the run
    * derived from them (ADR-0095): its record's view, written to the place past
-   * the gate where the place holds a coordinate at all (an edition), never to
-   * a dispersed whole (ADR-0210), and never a question for a curator. Absent
+   * the gate where the place holds a coordinate at all, never to a dispersed
+   * whole (ADR-0210), and never a question for a curator. Absent
    * is a place's own coordinate.
    */
   locationIsAnchor?: boolean;
-  /**
-   * The place's points are casts of one work, so a visit to any marks it
-   * visited (ADR-0145 decision 5). Written as the run says, past the gate and
-   * no claim's: it is what the source's data is, not something a reader reads
-   * as content. Absent leaves the stored value — only the run that reads
-   * editions says it.
-   */
-  castPoints?: boolean;
   countryCodes: string[];
   countryNames: string[];
   imageUrl: string | null;
@@ -290,14 +282,14 @@ const REFUSED_WRITER = `(${GATE} AND ${OWN_REFUSED})`;
 const HELD = '(SELECT held FROM hold)';
 
 /**
- * A new membership waits for a curator: one a curator must see first (`$36`,
+ * A new membership waits for a curator: one a curator must see first (`$35`,
  * `arrivesHeld`) whatever the source, and any other under a gated source,
  * but for an arrival whose place no longer stands and whose end its source
- * dates (`$39`, `entersGone`, ADR-0228).
+ * dates (`$38`, `entersGone`, ADR-0228).
  */
-const ARRIVES_HELD = '($36::boolean OR ((SELECT requires_curation FROM gate) AND NOT $39::boolean))';
+const ARRIVES_HELD = '($35::boolean OR ((SELECT requires_curation FROM gate) AND NOT $38::boolean))';
 /** A membership the statement inserted that the gate would have held, let in because its source dates its end. */
-const ENTERED_GONE = '(xmax = 0 AND $39::boolean AND (SELECT requires_curation FROM gate) AND NOT $36::boolean)';
+const ENTERED_GONE = '(xmax = 0 AND $38::boolean AND (SELECT requires_curation FROM gate) AND NOT $35::boolean)';
 
 /**
  * The part of the incoming metadata this run owns outright, as an object to
@@ -375,11 +367,10 @@ function storedPlaceSql(place: string, externalId: string): string {
 
 /**
  * Whether the run's coordinate is chosen among its item's (ADR-0204): not for
- * an anchor, which the run derives from the place's points (ADR-0095), nor for
- * an edition, whose points are its casts (ADR-0145).
+ * an anchor, which the run derives from the place's points (ADR-0095).
  */
 function choosesItsCoordinate(params: ExperienceUpsertParams): boolean {
-  return !params.locationIsAnchor && !params.castPoints;
+  return !params.locationIsAnchor;
 }
 
 /**
@@ -976,13 +967,12 @@ async function writeUnderLock(
       INSERT INTO experiences (
         id, source_id, external_id, name, name_local, subtitle, description,
         tags, location, country_codes, country_names, image_url, metadata,
-        cast_points, created_at, updated_at
+        created_at, updated_at
       ) VALUES (
         COALESCE($19::integer, nextval(pg_get_serial_sequence('experiences', 'id'))),
         $1, $2, $3, $4, $5, $6, $8,
         ST_SetSRID(ST_MakePoint($9, $10), 4326),
         $11, $12, $13, $14,
-        COALESCE($32::boolean, false),
         NOW(), NOW()
       )
       ON CONFLICT (id) DO UPDATE SET
@@ -1010,10 +1000,10 @@ async function writeUnderLock(
         -- on anybody.
         tags = CASE WHEN ${claimedSql('experiences', 'tags')} THEN experiences.tags ELSE EXCLUDED.tags END,
         -- A record shown by its parts holds no point (ADR-0218): the run's coordinate
-        -- for it is its record's view alone (reported_location below). An
-        -- edition's coordinate is derived from its casts, and written past
-        -- the gate, since a curator can decide nothing by answering it
-        -- (ADR-0145). A curator's claim still keeps it.
+        -- for it is its record's view alone (reported_location below), a work
+        -- cast more than once's too (ADR-0232 decision 4). An anchor derived
+        -- from a site's points is written past the gate, since a curator can
+        -- decide nothing by answering it (ADR-0095). A curator's claim still keeps it.
         -- A short move passes the gate too (ADR-0140, the diff's 'short-move').
         location = CASE WHEN ${shownByPartsSql('experiences')} THEN NULL
                         WHEN ${claimedSql('experiences', 'location')} THEN experiences.location
@@ -1075,9 +1065,6 @@ async function writeUnderLock(
                        THEN jsonb_build_object('imageCredit', experiences.metadata -> 'imageCredit')
                        ELSE '{}'::jsonb END
         END,
-        -- Whether the points are casts of one work (ADR-0145 decision 5): the
-        -- run that reads editions says it, every other run leaves it.
-        cast_points = COALESCE($32::boolean, experiences.cast_points),
         updated_at = NOW()
       RETURNING id, (xmax = 0) AS inserted, curated_fields,
                 ${snapshotSelect()},
@@ -1118,8 +1105,8 @@ async function writeUnderLock(
              CASE WHEN ${ARRIVES_HELD} THEN 'pending' ELSE 'auto' END,
              CASE WHEN ${ARRIVES_HELD} THEN NULL ELSE NOW() END,
              $15, $15, NOW(),
-             $20, $21, $22, ST_SetSRID(ST_MakePoint($23, $24), 4326), $25::jsonb, $33::text, $26::text[], $34::text,
-             $35::jsonb, $37::text, $38::jsonb
+             $20, $21, $22, ST_SetSRID(ST_MakePoint($23, $24), 4326), $25::jsonb, $32::text, $26::text[], $33::text,
+             $34::jsonb, $36::text, $37::jsonb
         FROM ins
       ON CONFLICT (source_id, external_id) WHERE kind_id IS NOT NULL DO UPDATE SET
         tier = EXCLUDED.tier,
@@ -1205,7 +1192,6 @@ async function writeUnderLock(
       claimedMetadataKeys(stored?.curated_fields ?? [], stored?.metadata ?? null),
       params.typeVocabulary ? [...params.typeVocabulary] : null,
       held && stored ? passingColumns(snapshotFromRow(stored), snapshotFromParams(written, null, shortMove), stored.curated_fields ?? []) : [],
-      params.castPoints ?? null,
       // The article the run reported, the last field of its view (#1975).
       reportedArticle(params),
       // The label before a twin's suffix, which the next record's twin check
@@ -1263,7 +1249,7 @@ async function writeUnderLock(
   //
   // Fields this statement actually wrote, which is what `changedFields` holds:
   // `computeChangeSet` files a refused write under the reason it was refused
-  // instead (#519). Two kinds of written field are left out: an edition's
+  // instead (#519). Two kinds of written field are left out: a site's
   // anchor moving is the run's own bookkeeping (ADR-0095), and a rewrite that
   // passed the gate replaces no fact a reader holds (ADR-0099, ADR-0135) — written and
   // recorded, but neither a proposal for the pointer nor a reason to demote a

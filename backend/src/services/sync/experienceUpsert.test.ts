@@ -690,15 +690,14 @@ describe('the keys a run computes about its own pass go past both guards', () =>
     // are this statement's own, and the run's view of the place with its
     // picture's credit (#1246), and the items another id resolves to (#1248).
     // Then the claims' metadata keys, the kind's words (`typeVocabulary`, #1807),
-    // the columns a held row takes (`passingColumns`, #1834), casts, unsaid (ADR-0145),
-    // and the article the
+    // the columns a held row takes (`passingColumns`, #1834), and the article the
     // run reports, its view's (#1975), and the label it sent, before a twin's
     // suffix (#1967), the run's view of the makers, none here (#2651), and
     // whether a new membership waits for a curator whatever the gate (#2648),
     // the code and figures of the door that alone admitted it, none here (#2650), and whether the
     // place arrives gone at a dated end, which it does not (#2682).
-    expect(params).toHaveLength(39);
-    expect(params.slice(30)).toEqual([[], null, null, PARAMS.name, null, false, null, null, false]);
+    expect(params).toHaveLength(38);
+    expect(params.slice(30)).toEqual([[], null, PARAMS.name, null, false, null, null, false]);
     expect(sql).not.toContain("'sitelinksCount'");
   });
 
@@ -763,13 +762,13 @@ describe('the membership the run writes beside the place', () => {
     // The two move together: a pending membership has no publication moment,
     // and an auto one's publication moment is now. Anchored on the gate, so
     // neither can be written without the other having been decided.
-    // A delisted site taken in from Wikidata waits whatever the gate ($36, #2648); an arrival gone at
-    // a dated end passes it ($39, #2682).
-    const waits = '($36::boolean OR ((SELECT requires_curation FROM gate) AND NOT $39::boolean))';
+    // A delisted site taken in from Wikidata waits whatever the gate ($35, #2648); an arrival gone at
+    // a dated end passes it ($38, #2682).
+    const waits = '($35::boolean OR ((SELECT requires_curation FROM gate) AND NOT $38::boolean))';
     expect(cte).toContain(`CASE WHEN ${waits} THEN 'pending' ELSE 'auto' END`);
     expect(cte).toContain(`CASE WHEN ${waits} THEN NULL ELSE NOW() END`);
     // The run logs the act only for a membership the statement inserted under a gate (`goneArrival.test.ts`).
-    expect(upsert()[0]).toContain('(xmax = 0 AND $39::boolean AND (SELECT requires_curation FROM gate) AND NOT $36::boolean) AS entered_gone');
+    expect(upsert()[0]).toContain('(xmax = 0 AND $38::boolean AND (SELECT requires_curation FROM gate) AND NOT $35::boolean) AS entered_gone');
     // And on the membership alone: the place no longer carries a state.
     const placeInsert = upsert()[0].slice(0, upsert()[0].indexOf('ON CONFLICT (id)'));
     expect(placeInsert).not.toContain('curation_state');

@@ -367,7 +367,8 @@ const GROUND_CHECKS = new Set(['experiences_pin_follows_shape', 'experiences_sha
 /**
  * Pin the curator's shape under the lock (ADR-0218 decision 3) and refuse what
  * the ground cannot hold: a World Heritage site with components stays shown by
- * its parts whatever is chosen, which the trigger answers by keeping `none`;
+ * its parts and a work cast more than once by its casts whatever is chosen,
+ * which the trigger answers by keeping `none`;
  * and a place with no coordinate to stand at cannot be shown at one, which the
  * row's check refuses. Either refusal rolls the whole edit back. Answers the
  * fields the curator holds after it, the coordinate it claimed among them.
@@ -384,7 +385,9 @@ async function writeChosenShape(
     throw badRequest('This place holds no coordinate to show it at. Nothing was saved.');
   }
   if (held.shape !== shape) {
-    throw badRequest('A World Heritage site with components is shown by its parts. Nothing was saved.');
+    throw badRequest(held.castGroup
+      ? 'A work cast more than once is shown by its casts. Nothing was saved.'
+      : 'A World Heritage site with components is shown by its parts. Nothing was saved.');
   }
   return held.curatedFields;
 }

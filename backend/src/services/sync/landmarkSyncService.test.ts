@@ -26,6 +26,7 @@ vi.mock('./syncOrchestrator.js', () => ({
   cancelSync: vi.fn(),
 }));
 vi.mock('./locationWriter.js', () => ({ writeExperienceLocations: vi.fn() }));
+vi.mock('../../db/castWriter.js', () => ({ writeCasts: vi.fn() }));
 vi.mock('./syncUtils.js', () => ({
   upsertExperienceRecord: vi.fn(),
   upsertSingleLocation: vi.fn(),
@@ -155,6 +156,7 @@ import { orchestrateSync } from './syncOrchestrator.js';
 import type { SyncServiceConfig, SyncRunContext } from './syncContract.js';
 import { upsertExperienceRecord, upsertSingleLocation } from './syncUtils.js';
 import { writeExperienceLocations } from './locationWriter.js';
+import { writeCasts } from '../../db/castWriter.js';
 import { withCache } from './wikidataCache.js';
 import { classifyPublicArt, monumentCategoryCandidates, PUBLIC_ART_KIND, streetArtCandidates } from './publicArt/pipeline.js';
 import { readStreetArt } from './publicArt/streetArtPlaces.js';
@@ -178,6 +180,8 @@ import type { SyncProgress, WikidataLandmark } from './types.js';
 const mockedOrchestrate = orchestrateSync as unknown as ReturnType<typeof vi.fn>;
 const mockedGather = gatherPlaces as unknown as ReturnType<typeof vi.fn>;
 const mockedCollect = classifyPublicArt as unknown as ReturnType<typeof vi.fn>;
+/** A write that changed no point. */
+const NO_DELTA = { added: [], withdrawn: [], returned: [], changed: [] };
 /** Public art's share of the gather; the classification is what the tests say. */
 const SHARE = { trees: {}, pool: new Map(), facts: new Map(), containers: new Map() };
 const GATHERED = {
@@ -226,6 +230,7 @@ beforeEach(() => {
   });
   (upsertSingleLocation as unknown as ReturnType<typeof vi.fn>)
     .mockResolvedValue({ needsAssignment: [], unoffered: 0, delta: {} });
+  vi.mocked(writeCasts).mockResolvedValue({ standing: [], left: [] });
 });
 
 describe('public art in the place pass', () => {
@@ -421,8 +426,8 @@ describe('public art in the place pass', () => {
 
     const params = mockedUpsert.mock.calls[0][0];
     expect(params.type).toBe('monument');
-    // A work standing in one place is no edition, and says so (ADR-0145 decision 5).
-    expect(params.castPoints).toBe(false);
+    // A work standing in one place ends any cast the source read of it before (ADR-0232 decision 4).
+    expect(writeCasts).toHaveBeenCalledWith(7, [], { syncLogId: 9, sourceId: 3 });
     // Once, in the column: the key that duplicated it in metadata is gone (#814).
     expect(params.metadata).not.toHaveProperty('type');
     expect(params.tags).toEqual(['outdoor', 'monument']);
@@ -528,71 +533,72 @@ describe('public art in the place pass', () => {
     // not clear Public art's question either.
   });
 
-  it('writes an edition as one place with a point at every cast, told to be at the most central one (#880)', async () => {
+  it('writes a work cast more than once as a whole of its casts, each a place at its own point (ADR-0232 decision 4)', async () => {
     const mockedWrite = writeExperienceLocations as unknown as ReturnType<typeof vi.fn>;
-    mockedWrite.mockResolvedValue({ unchanged: 0, needsAssignment: [1, 2, 3, 4], unoffered: 0, delta: {} });
+    mockedWrite.mockImplementation(async (id: number) => ({
+      unchanged: 0, needsAssignment: id === 7 ? [] : [id], unoffered: 0, delta: { ...NO_DELTA, added: id === 7 ? [] : [`cast ${id}`] },
+    }));
+    // Maman: the kept point is Minato's, the casts stand on three continents; London's cast left Wikidata's list.
+    const casts = [
+      { key: 'Q180887$ottawa', name: 'Ottawa', lat: 45.429333, lon: -75.697277, countryLabel: 'Canada' },
+      { key: 'Q180887$bilbao', name: 'Bilbao', lat: 43.269189, lon: -2.932958, countryLabel: 'Spain' },
+      { key: 'Q180887$minato', name: 'Minato', lat: 35.6610104, lon: 139.7296602, countryLabel: 'Japan' },
+    ];
+    vi.mocked(writeCasts).mockResolvedValue({
+      standing: casts.map((cast, i) => ({ key: cast.key, name: cast.name, lat: cast.lat, lon: cast.lon, placeId: 70 + i })),
+      left: [73],
+    });
     const config = await configOf();
     await config.fetchItems(progress(), []);
     const context: SyncRunContext = {
       dryRun: false, syncLogId: 9, onLocationsChanged: vi.fn(), withdrawalSkippedReason: null,
     };
-    // Maman: the kept point is Minato's, the casts stand on three continents.
-    // Ottawa is listed first and Bilbao is the most central, so the anchor
-    // below is the medoid's and not the first cast's.
     const maman = landmark({
       qid: 'Q180887', label: 'Maman', description: 'sculpture by Louise Bourgeois', lat: 35.6610104, lon: 139.7296602,
-      countryLabel: 'Japan', type: 'sculpture',
-      casts: [
-        { name: 'Ottawa', lat: 45.429333, lon: -75.697277, countryLabel: 'Canada' },
-        { name: 'Bilbao', lat: 43.269189, lon: -2.932958, countryLabel: 'Spain' },
-        { name: 'London', lat: 51.507694, lon: -0.099333, countryLabel: 'United Kingdom' },
-        { name: 'Minato', lat: 35.6610104, lon: 139.7296602, countryLabel: 'Japan' },
-      ],
+      countryLabel: 'Japan', type: 'sculpture', casts,
     });
 
-    await config.processItem(maman, progress(), context);
+    const outcome = await config.processItem(maman, progress(), context);
 
     const params = mockedUpsert.mock.calls.at(-1)![0];
-    // The anchor is a cast, the most central one, written past the gate; the countries are every cast's.
-    expect(params.locationIsAnchor).toBe(true);
-    // Its points are casts of one work, which a visit to any marks seen (ADR-0145 decision 5).
-    expect(params.castPoints).toBe(true);
-    expect([params.lat, params.lon]).toEqual([43.269189, -2.932958]);
-    // Every cast's country, the anchor's first: a reader showing one country shows the anchor's.
-    expect(params.countryNames).toEqual(['Spain', 'Canada', 'United Kingdom', 'Japan']);
-    // Every cast is a point of the one place, named for where it stands, under the work's own reference.
+    // The work's record keeps the item's own point as its view, no anchor: the work holds no coordinate (none).
+    expect(params.locationIsAnchor).toBeUndefined();
+    expect([params.lat, params.lon]).toEqual([35.6610104, 139.7296602]);
+    // Every cast's country, in the casts' order.
+    expect(params.countryNames).toEqual(['Canada', 'Spain', 'Japan']);
+    expect(writeCasts).toHaveBeenCalledWith(7, casts, { syncLogId: 9, sourceId: 3 });
+    // Each cast's one point, under its key, on its own place; the cast that left
+    // and the work itself hold none.
     expect(upsertSingleLocation).not.toHaveBeenCalled();
-    const [experienceId, offered, run] = mockedWrite.mock.calls.at(-1)!;
-    expect(experienceId).toBe(7);
-    expect(offered).toEqual([
-      { name: 'Ottawa', externalRef: 'Q180887', lon: -75.697277, lat: 45.429333 },
-      { name: 'Bilbao', externalRef: 'Q180887', lon: -2.932958, lat: 43.269189 },
-      { name: 'London', externalRef: 'Q180887', lon: -0.099333, lat: 51.507694 },
-      { name: 'Minato', externalRef: 'Q180887', lon: 139.7296602, lat: 35.6610104 },
+    expect(mockedWrite.mock.calls).toEqual([
+      [70, [{ name: 'Ottawa', externalRef: 'Q180887$ottawa', lon: -75.697277, lat: 45.429333 }], { syncLogId: 9, sourceId: 3 }],
+      [71, [{ name: 'Bilbao', externalRef: 'Q180887$bilbao', lon: -2.932958, lat: 43.269189 }], { syncLogId: 9, sourceId: 3 }],
+      [72, [{ name: 'Minato', externalRef: 'Q180887$minato', lon: 139.7296602, lat: 35.6610104 }], { syncLogId: 9, sourceId: 3 }],
+      [73, [], { syncLogId: 9, sourceId: 3 }],
+      [7, [], { syncLogId: 9, sourceId: 3 }],
     ]);
-    expect(run).toEqual({ syncLogId: 9, sourceId: 3 });
-    expect(context.onLocationsChanged).toHaveBeenCalled();
+    // A cast placed anew places the work again, which shows its points.
+    expect(vi.mocked(context.onLocationsChanged).mock.calls.flat()).toEqual(expect.arrayContaining([70, 71, 72, 73, 7]));
+    expect(outcome.contents?.locations?.added).toEqual(['cast 70', 'cast 71', 'cast 72', 'cast 73']);
   });
 
-  it('writes the one surviving cast at its own named point and country rather than the group coordinate', async () => {
+  it('writes the one cast left as a place of its own too: a work cast more than once, however few the catalogue holds', async () => {
+    // The Gates of Hell: the one cast Wikidata names a point of stands at Heimplatz, Zurich.
     const mockedWrite = writeExperienceLocations as unknown as ReturnType<typeof vi.fn>;
-    mockedWrite.mockResolvedValue({ unchanged: 0, needsAssignment: [], unoffered: 0, delta: {} });
+    mockedWrite.mockResolvedValue({ unchanged: 0, needsAssignment: [], unoffered: 0, delta: NO_DELTA });
+    const cast = { key: 'Q1130434$zurich', name: 'Heimplatz', lat: 47.3700, lon: 8.5480, countryLabel: 'Switzerland' };
+    vi.mocked(writeCasts).mockResolvedValue({ standing: [{ ...cast, placeId: 80 }], left: [] });
     const config = await configOf();
     await config.fetchItems(progress(), []);
     const context: SyncRunContext = {
       dryRun: false, syncLogId: 9, onLocationsChanged: vi.fn(), withdrawalSkippedReason: null,
     };
     await config.processItem(landmark({
-      qid: 'Q978987', label: 'The Burghers of Calais', lat: 50.9524, lon: 1.8533, countryLabel: 'France',
-      casts: [{ name: 'Stanford University', lat: 37.428, lon: -122.1699, countryLabel: 'United States' }],
+      qid: 'Q1130434', label: 'The Gates of Hell', lat: 48.855, lon: 2.316, countryLabel: 'France', casts: [cast],
     }), progress(), context);
 
-    expect(mockedUpsert.mock.calls.at(-1)![0]).toMatchObject({
-      lat: 37.428, lon: -122.1699, countryNames: ['United States'], locationIsAnchor: true,
-    });
-    expect(mockedWrite.mock.calls.at(-1)?.[1]).toEqual([
-      { name: 'Stanford University', externalRef: 'Q978987', lon: -122.1699, lat: 37.428 },
-    ]);
+    expect(mockedUpsert.mock.calls.at(-1)![0]).toMatchObject({ countryNames: ['Switzerland'] });
+    expect(mockedWrite.mock.calls.map(call => call[0])).toEqual([80, 7]);
     expect(upsertSingleLocation).not.toHaveBeenCalled();
   });
 });

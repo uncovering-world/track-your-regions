@@ -21,7 +21,7 @@
 import { ROLE_QUALIFIER_PROPERTIES } from '@tyr/shared/makers';
 import { pool } from '../../../db/index.js';
 import type { ContainerFacts, EntityFacts, PoolCast, PoolEntity } from '../publicArt/queries.js';
-import { namingPart } from '../publicArt/castNaming.js';
+import { castKey, namingPart } from '../publicArt/castNaming.js';
 import type { SubjectFacts } from '../publicArt/subjects.js';
 import { countryOfPlace, openCountries, standingCountries, type PlaceCountry } from '../publicArt/countryOfPlace.js';
 import { parseWktPoint, preferredCoordinate, preferredPicture, withCoordinate } from '../wikidataUtils.js';
@@ -33,6 +33,56 @@ import {
 import type { CompactStatement } from '../../dumps/wikidata/compactEntity.js';
 import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
 import { creatorRoleOf, makersOfStatements, type MakerStatement } from '../places/makers.js';
+
+/**
+ * The casts of a work cast more than once: two or more points each qualified
+ * with the place it applies to, named for that place and set in its country
+ * (#880), each keyed by the statement stating it (`castKey`, ADR-0232
+ * decision 4). Two points qualified with one place are the same cast written
+ * twice, folded as any item's point is (`preferredCoordinate`, ADR-0085).
+ * Every part a statement names, the point kept per part; then one cast per
+ * point — two parts named on one point are one cast, called by the
+ * lowest-numbered (`namingPart`) — and a work cast more than once is two or
+ * more points, as the live reader reads the same rows (`castsOf` in
+ * `publicArt/queries.ts`).
+ */
+function castsOf(
+  points: readonly CompactStatement[], terms: Map<string, Terms>, around: Around, countries: readonly PlaceCountry[],
+): PoolCast[] | undefined {
+  const byPlace = new Map<string, string[]>();
+  // The qualified statements stating each point: what its cast is keyed by.
+  const statementsAt = new Map<string, string[]>();
+  for (const statement of points) {
+    const wkt = wktOf(statement.value);
+    if (!wkt) continue;
+    const places = partsOf(statement);
+    for (const place of places) byPlace.set(place, withCoordinate(byPlace.get(place) ?? [], wkt));
+    if (places.length) statementsAt.set(wkt, [...(statementsAt.get(wkt) ?? []), statement.id]);
+  }
+  const byPoint = new Map<string, string[]>();
+  for (const [place, placeWkts] of byPlace) {
+    const placeWkt = preferredCoordinate(placeWkts)!;
+    byPoint.set(placeWkt, [...(byPoint.get(placeWkt) ?? []), place]);
+  }
+  if (byPoint.size < 2) return undefined;
+  return [...byPoint].flatMap(([pointWkt, places]) => {
+    const at = parseWktPoint(pointWkt);
+    const key = castKey(statementsAt.get(pointWkt) ?? []);
+    if (!at || !key) return [];
+    // The parts' own countries, empty where they name none.
+    const ofPlaces = new Set(places.flatMap(place => around.partCountries.get(place) ?? []));
+    const castCountry = countryOfPlace(standingCountries(countries), ofPlaces);
+    const part = namingPart(places);
+    return [{
+      key,
+      lat: at.lat,
+      lon: at.lon,
+      placeQid: part,
+      placeLabel: terms.get(part)?.label ?? null,
+      countryLabel: castCountry ? terms.get(castCountry)?.label ?? null : null,
+    }];
+  });
+}
 
 /** The pool row's facts about one kept entity; null for one with no point where a point is required. */
 function poolEntity(
@@ -52,40 +102,7 @@ function poolEntity(
   });
   const partCountries = parts.length ? new Set(parts.flatMap(part => around.partCountries.get(part) ?? [])) : null;
   const country = countryOfPlace(standingCountries(countries), partCountries);
-  // The casts of an edition: two or more points each qualified with the place
-  // it applies to, named for that place and set in its country (#880).
-  // Two points qualified with one place are the same cast written twice,
-  // folded as any item's point is (`preferredCoordinate`, ADR-0085).
-  // Every part a statement names, the point kept per part; then one cast per
-  // point — two parts named on one point are one cast, called by the
-  // lowest-numbered (`namingPart`) — and the edition is two or more points, as
-  // the live reader reads the same rows (`castsOf` in `publicArt/queries.ts`).
-  const byPlace = new Map<string, string[]>();
-  for (const statement of points) {
-    const wkt = wktOf(statement.value);
-    if (!wkt) continue;
-    for (const place of partsOf(statement)) byPlace.set(place, withCoordinate(byPlace.get(place) ?? [], wkt));
-  }
-  const byPoint = new Map<string, string[]>();
-  for (const [place, placeWkts] of byPlace) {
-    const placeWkt = preferredCoordinate(placeWkts)!;
-    byPoint.set(placeWkt, [...(byPoint.get(placeWkt) ?? []), place]);
-  }
-  const casts: PoolCast[] | undefined = byPoint.size >= 2 ? [...byPoint].flatMap(([pointWkt, places]) => {
-    const at = parseWktPoint(pointWkt);
-    if (!at) return [];
-    // The parts' own countries, empty where they name none.
-    const ofPlaces = new Set(places.flatMap(place => around.partCountries.get(place) ?? []));
-    const castCountry = countryOfPlace(standingCountries(countries), ofPlaces);
-    const part = namingPart(places);
-    return [{
-      lat: at.lat,
-      lon: at.lon,
-      placeQid: part,
-      placeLabel: terms.get(part)?.label ?? null,
-      countryLabel: castCountry ? terms.get(castCountry)?.label ?? null : null,
-    }];
-  }) : undefined;
+  const casts = castsOf(points, terms, around, countries);
   const open = openCountries(countries, partCountries);
   const enwiki = kept.entity.sitelinks.enwiki;
   return {
