@@ -65,14 +65,17 @@ CREATE INDEX IF NOT EXISTS idx_experiences_pin ON experiences USING gist (pin) W
 
 -- The box an area or a line is framed by, [west, south, east, north] with west > east across the
 -- antimeridian (geometry_focus()), and the zoom from which it reads on screen: set exactly where the
--- place traded its coordinate for its own outline or line, NULL everywhere else.
+-- place traded its coordinate for its own outline or line, NULL everywhere else. A serial object
+-- whose outline is drawn (whole_outline_zoom(), ADR-0239) holds the zoom and no box: it is framed by
+-- its parts (ADR-0218 decision 11).
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS extent double precision[];
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS shape_min_zoom smallint;
 ALTER TABLE experiences DROP CONSTRAINT IF EXISTS experiences_extent_ok;
 ALTER TABLE experiences ADD CONSTRAINT experiences_extent_ok CHECK (extent IS NULL OR array_length(extent, 1) = 4);
 ALTER TABLE experiences DROP CONSTRAINT IF EXISTS experiences_min_zoom_ok;
 ALTER TABLE experiences ADD CONSTRAINT experiences_min_zoom_ok
-    CHECK ((shape_min_zoom IS NULL OR shape_min_zoom BETWEEN 0 AND 22) AND (extent IS NOT NULL OR shape_min_zoom IS NULL));
+    CHECK ((shape_min_zoom IS NULL OR shape_min_zoom BETWEEN 0 AND 22)
+           AND (extent IS NOT NULL OR shape_min_zoom IS NULL OR shape = 'none'));
 
 -- A curator's coordinate the place gave up (ADR-0218 decision 5), to an outline or a line of its own
 -- or as a record of shape none: kept here while the claim stays in curated_fields, and the first
@@ -153,18 +156,69 @@ LANGUAGE sql STABLE AS $$
      WHERE a.reach >= 499.9995 AND NOT ST_DWithin(a.point, b.point, 1000))
 $$;
 
--- Class (b): the shape place_ground() keeps (ADR-0218 decision 3, ADR-0232 decision 1), in this
--- order. A place with parts and a World Heritage record is none, whatever a curator pinned: a serial
--- site is its components (Würzburg's two, 159 m apart). A pinned shape stands over every other rule.
--- Otherwise what the place's kinds say of its type, a line over an area over a point: a street or a
--- promenade is a line (Nevsky Prospect); a bridge, a tunnel, a dam or an aqueduct is a line where its
--- own line spans 1 km or more end to end, never its summed length (the Øresund Bridge spans 8,335 m;
--- Charles Bridge, 503 m, is a point drawn with its line); a square is an area (Palace Square). Then
--- the parts: a place with parts keeps the area or the none they gave it (an outlier part 44 km off
--- does not take a valley's coordinate away), and a point that gains them is none where they lie more
--- than 1 km apart and an area otherwise. Every other place is a point. The type words are the type
--- vocabularies of @tyr/shared/placeTypes. `line` is the line the write holds, which may be new.
-CREATE OR REPLACE FUNCTION default_shape(place integer, line geometry, stated text, pinned boolean) RETURNS text
+-- Class (c): geometry. Whether an outline covers more than three times the area its property was
+-- inscribed with: then it is most likely the buffer zone or a park around the property, which is
+-- never the place's outline (ADR-0218 decision 6). Lumbini's outline holds 761 ha of a 2 ha
+-- property. False where no area was inscribed. The one statement of the test: the check
+-- outline-over-the-inscribed-area and the area rule (outline_over_its_property()) both ask it.
+CREATE OR REPLACE FUNCTION outline_over_the_property(outline geometry, inscribed_ha numeric) RETURNS boolean
+LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
+  SELECT inscribed_ha IS NOT NULL AND ST_Area(outline::geography) / 10000 > 3 * inscribed_ha
+$$;
+
+-- Class (b): the input the area rule reads of a World Heritage site (ADR-0239): whether an outline
+-- of the place covers more than three times what one of its World Heritage records was inscribed
+-- with, as the check outline-over-the-inscribed-area asks of every view. PL/pgSQL, so the
+-- inscriptions of 10-world-heritage.sql, loaded after this file, are read when it runs.
+CREATE OR REPLACE FUNCTION outline_over_its_property(place integer, outline geometry) RETURNS boolean
+LANGUAGE plpgsql STABLE AS $$
+BEGIN
+  RETURN EXISTS (
+    SELECT 1 FROM source_records r JOIN record_heritage_inscriptions i ON i.record_id = r.id
+     WHERE r.experience_id = place AND r.source_id = 1 AND r.kind_id IS NOT NULL
+       AND outline_over_the_property(outline, i.area_ha));
+END;
+$$;
+
+-- Class (b): whether the outline a place holds makes it an area by default (ADR-0239): its own
+-- outline, holding its point or within 1 km of it (outline_reaches_place(), as the check
+-- outline-away-from-its-place asks), of 1 ha or more, and not a buffer zone or a park around a World
+-- Heritage property (outline_over_its_property()). The Palaces and Parks of Potsdam hold 644 ha; a
+-- parish church's 0.1 ha footprint, Cologne Cathedral's 0.8 ha and Skara Brae's 0.2 ha stay drawings
+-- on a pin. `point` is the place's coordinate, else its reference point; with none to test by, the
+-- outline is its own, as ground_is_own() has it.
+CREATE OR REPLACE FUNCTION outline_makes_an_area(place integer, outline geometry, point geometry) RETURNS boolean
+LANGUAGE plpgsql STABLE AS $$
+BEGIN
+  IF outline IS NULL OR ST_Area(outline::geography) < 10000 THEN
+    RETURN false;
+  END IF;
+  IF point IS NOT NULL AND NOT outline_reaches_place(outline, point) THEN
+    RETURN false;
+  END IF;
+  RETURN NOT outline_over_its_property(place, outline);
+END;
+$$;
+
+-- One default_shape(): CREATE OR REPLACE with other arguments would leave a second beside it.
+DROP FUNCTION IF EXISTS default_shape(integer, geometry, text, boolean);
+
+-- Class (b): the shape place_ground() keeps (ADR-0218 decision 3, ADR-0232 decision 1, ADR-0239), in
+-- this order. A place with parts and a World Heritage record is none, whatever a curator pinned: a
+-- serial site is its components (Würzburg's two, 159 m apart). A pinned shape stands over every other
+-- rule. Otherwise what the place's kinds say of its type, a line over an area over a point: a street
+-- or a promenade is a line (Nevsky Prospect); a bridge, a tunnel, a dam or an aqueduct is a line where
+-- its own line spans 1 km or more end to end, never its summed length (the Øresund Bridge spans
+-- 8,335 m; Charles Bridge, 503 m, is a point drawn with its line); a square is an area (Palace
+-- Square). Then the parts: a place with parts keeps the area or the none they gave it (an outlier
+-- part 44 km off does not take a valley's coordinate away), and a point that gains them is none where
+-- they lie more than 1 km apart and an area otherwise. Then the outline: a place holding an outline
+-- of its own of 1 ha or more is an area (outline_makes_an_area(): the Palaces and Parks of Potsdam,
+-- Pompeii's amphitheatre). Every other place is a point. The type words are the type vocabularies of
+-- @tyr/shared/placeTypes. `outline` and `line` are what the write holds, which may be new; `point` is
+-- the place's coordinate, else its reference point.
+CREATE OR REPLACE FUNCTION default_shape(place integer, outline geometry, line geometry, point geometry,
+                                         stated text, pinned boolean) RETURNS text
 LANGUAGE sql STABLE AS $$
   WITH said AS MATERIALIZED (
     SELECT coalesce(array_agg(r.type) FILTER (WHERE r.type IS NOT NULL), '{}')::text[] AS types,
@@ -183,6 +237,7 @@ LANGUAGE sql STABLE AS $$
     WHEN said.types && ARRAY['square'] THEN 'area'
     WHEN made.of_parts AND stated IN ('area', 'none') THEN stated
     WHEN made.of_parts THEN CASE WHEN parts_lie_apart(place) THEN 'none' ELSE 'area' END
+    WHEN outline_makes_an_area(place, outline, point) THEN 'area'
     ELSE 'point' END
     FROM said, made
 $$;
@@ -255,17 +310,85 @@ LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
   SELECT CASE WHEN drawn IS NOT NULL THEN ARRAY[f.west, f.south, f.east, f.north] END FROM geometry_focus(drawn) f
 $$;
 
+-- Class (c): geometry. The ground a region's read sends (ADR-0239 decision 4): drawn, cut by `cut`
+-- with its topology kept, and where that leaves more than `budget` vertices, the cut doubles until
+-- it fits. A cut that barely thins it, since its pieces hold the vertices, snaps it to a grid of the
+-- cut, where a stretch shorter than a cell becomes a point and goes and the stretches it ran between
+-- stay: Toronto's PATH is 1,684 stretches of tunnel, 1,613 of them under 56 m, and keeps 334, every
+-- metre of the network within 60 m of them. The Okavango Delta keeps
+-- some 400 of the 8,884 vertices its frame's cut leaves, its edge up to 1.9 km off: the basemap
+-- draws its channels, and the outline only has to say where the site is.
+CREATE OR REPLACE FUNCTION ground_within(drawn geometry, cut double precision, budget integer) RETURNS geometry
+LANGUAGE plpgsql IMMUTABLE PARALLEL SAFE AS $$
+DECLARE
+  kept geometry := ST_SimplifyPreserveTopology(drawn, cut);
+  n integer := ST_NPoints(kept);
+  was integer;
+BEGIN
+  FOR step IN 1..16 LOOP
+    EXIT WHEN n <= budget;
+    cut := cut * 2;
+    was := n;
+    kept := ST_SimplifyPreserveTopology(kept, cut);
+    n := ST_NPoints(kept);
+    IF n > was * 0.9 THEN
+      kept := ST_SnapToGrid(kept, cut);
+      n := ST_NPoints(kept);
+    END IF;
+  END LOOP;
+  RETURN kept;
+END;
+$$;
+
+-- Class (c): geometry. The zoom from which an outline reads on screen (ADR-0239): that of the piece
+-- that reads first, by extent_min_zoom() of its own box, rather than of the box around every piece.
+-- The Palaces and Parks of Potsdam are six parks over 8 km, whose box reads from zoom 7, when each
+-- park is 3 to 13 pixels across; Sanssouci, the largest, reads from zoom 9, and so does the place.
+-- NULL with no outline.
+CREATE OR REPLACE FUNCTION outline_min_zoom(outline geometry) RETURNS smallint
+LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
+  SELECT min(extent_min_zoom(ground_extent(piece.geom)))::smallint FROM ST_Dump(outline) piece
+$$;
+
+-- Class (b): the zoom from which a serial object's outline is drawn, its parts' pins over it
+-- (ADR-0218 decision 11, ADR-0239): outline_min_zoom(), where every piece of the outline holds a pin
+-- of one of the whole's parts or lies within 1 km of one (outline_reaches_place()) and the outline is
+-- no buffer zone (outline_over_its_property()). NULL otherwise, and the outline stays a drawing of the
+-- open card. The Berlin Modernism Housing Estates' eight areas each hold an estate, and the
+-- Hufeisensiedlung, which OpenStreetMap draws none for, stays its pin; the Erzgebirge's one 0.2 ha
+-- area lies near none of its 22 parts and is not the mining region. A part merged away or gone is
+-- left out, as parts_lie_apart() leaves it.
+CREATE OR REPLACE FUNCTION whole_outline_zoom(place integer, outline geometry) RETURNS smallint
+LANGUAGE plpgsql STABLE AS $$
+BEGIN
+  IF outline IS NULL OR outline_over_its_property(place, outline) THEN
+    RETURN NULL;
+  END IF;
+  IF EXISTS (
+    SELECT 1 FROM ST_Dump(outline) piece
+     WHERE NOT EXISTS (
+       SELECT 1 FROM experience_parts p JOIN experiences pe ON pe.id = p.part_id
+        WHERE p.whole_id = place AND pe.pin IS NOT NULL AND pe.merged_into_id IS NULL AND NOT pe.gone
+          AND outline_reaches_place(piece.geom, pe.pin))) THEN
+    RETURN NULL;
+  END IF;
+  RETURN outline_min_zoom(outline);
+END;
+$$;
+
 -- Class (b): a place's ground follows what it holds, on every insert and every write of its
 -- coordinate, outline, line, shape or claims (ADR-0218 decisions 3 to 6), whoever writes: a run, a curator,
--- a part gained or lost. The shape is settled first (default_shape()), and a place no curator pinned
--- that has no point to stand at takes the shape what it holds allows (unlocated_shape()), so no write
--- leaves a point with no point. A record of shape none holds no coordinate; an area or a line whose
--- own outline or line it holds gives its coordinate up for it, a curator's to claimed_location, which
--- goes once the curator's claim on it is released; anything else keeps its coordinate, or takes back
--- its reference point where it holds none. The
--- pin, the box and the zoom are derived last from what stays, and no other writer sets them. The
--- Øresund Bridge holds its line and no coordinate; Palace Square holds its coordinate until its own
--- outline arrives.
+-- a part gained or lost. The shape is settled first (default_shape(), which tests the outline against
+-- the place's coordinate, else its reference point), and a place no curator pinned that has no point
+-- to stand at takes the shape what it holds allows (unlocated_shape()), so no write leaves a point
+-- with no point. A record of shape none holds no coordinate; an area or a line whose own outline or
+-- line it holds gives its coordinate up for it, a curator's to claimed_location, which goes once the
+-- curator's claim on it is released; anything else keeps its coordinate, or takes back its reference
+-- point where it holds none. The pin, the box and the zoom are derived last from what stays, and no
+-- other writer sets them: an outline's zoom is its first piece's (outline_min_zoom()), a line's its
+-- box's, and a serial object's the zoom its outline is drawn from, where it is (whole_outline_zoom()).
+-- The Øresund Bridge holds its line and no coordinate; Palace Square holds its coordinate until its
+-- own outline arrives.
 CREATE OR REPLACE FUNCTION place_ground() RETURNS trigger
 LANGUAGE plpgsql AS $$
 DECLARE
@@ -275,8 +398,8 @@ BEGIN
   IF NOT 'location' = ANY (NEW.curated_fields) THEN
     NEW.claimed_location := NULL;
   END IF;
-  NEW.shape := default_shape(NEW.id, NEW.path, NEW.shape, NEW.shape_pinned_by IS NOT NULL);
   point := coalesce(NEW.location, place_reference_point(NEW.id, NEW.claimed_location));
+  NEW.shape := default_shape(NEW.id, NEW.boundary, NEW.path, point, NEW.shape, NEW.shape_pinned_by IS NOT NULL);
   IF point IS NULL AND NEW.shape <> 'none' AND NEW.shape_pinned_by IS NULL THEN
     NEW.shape := unlocated_shape(NEW.shape, NEW.boundary, NEW.path);
   END IF;
@@ -292,7 +415,10 @@ BEGIN
   own := CASE WHEN NEW.location IS NULL THEN ground_drawn(NEW.shape, NEW.boundary, NEW.path) END;
   NEW.pin := coalesce(NEW.location, ground_pin(NEW.shape, own));
   NEW.extent := ground_extent(own);
-  NEW.shape_min_zoom := extent_min_zoom(NEW.extent);
+  NEW.shape_min_zoom := CASE NEW.shape
+    WHEN 'none' THEN whole_outline_zoom(NEW.id, NEW.boundary)
+    WHEN 'area' THEN outline_min_zoom(own)
+    ELSE extent_min_zoom(NEW.extent) END;
   RETURN NEW;
 END;
 $$;
@@ -304,15 +430,20 @@ CREATE TRIGGER trg_place_ground
     FOR EACH ROW EXECUTE FUNCTION place_ground();
 
 -- Class (b): the shape of the places `places` follows what its default reads from other tables, a
--- part gained or lost and a kind record's type (ADR-0218 decision 3): only where the default
--- differs, rewritten through place_ground(), which settles the shape and the coordinate in the
--- same write. A curator's pinned shape is read by default_shape() and stands.
+-- part gained or lost, a kind record's type and a World Heritage record's inscribed area (ADR-0218
+-- decision 3, ADR-0239): only where the default differs, or where a serial object's outline is drawn
+-- from another zoom now that its parts changed, rewritten through place_ground(), which settles the
+-- shape, the coordinate and the zoom in the same write. A curator's pinned shape is read by
+-- default_shape() and stands.
 CREATE OR REPLACE FUNCTION settle_place_shapes(places integer[]) RETURNS void
 LANGUAGE sql AS $$
   UPDATE experiences e
      SET shape = e.shape, updated_at = now()
    WHERE e.id = ANY (places)
-     AND e.shape IS DISTINCT FROM default_shape(e.id, e.path, e.shape, e.shape_pinned_by IS NOT NULL)
+     AND (e.shape IS DISTINCT FROM default_shape(e.id, e.boundary, e.path,
+                                                 coalesce(e.location, place_reference_point(e.id, e.claimed_location)),
+                                                 e.shape, e.shape_pinned_by IS NOT NULL)
+          OR (e.shape = 'none' AND e.shape_min_zoom IS DISTINCT FROM whole_outline_zoom(e.id, e.boundary)))
 $$;
 
 -- Class (b): a whole's shape follows its parts (ADR-0218 decision 3): a point that gains its first

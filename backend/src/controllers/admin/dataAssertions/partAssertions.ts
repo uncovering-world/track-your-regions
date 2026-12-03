@@ -230,31 +230,32 @@ const partsInALoopOrTooDeep: CatalogueAssertion = {
 const wholeShapeDrift: CatalogueAssertion = {
   id: 'whole-shape-drift',
   area: 'places',
-  title: 'A place whose shape is not the one its parts and kinds give it',
+  title: 'A place whose shape is not the one its parts, kinds and outline give it',
   kind: 'invariant',
   meaning:
-    'A serial World Heritage site is "none", a square an "area" and a street a "line". '
+    'A serial World Heritage site is "none", a street a "line", and a square or a place with an outline over 1 ha '
+    + 'an "area". '
     + 'A place whose parts lie within a walk is an "area", and is listed once they lie over a kilometre apart. '
     + 'Any other row means a writer went around the database\'s rule, so tell the admin who runs it.',
   sql: `SELECT e.id, e.name, e.shape, expected.by_default AS expected
           FROM experiences e
+         CROSS JOIN LATERAL (SELECT COALESCE(e.location, place_reference_point(e.id, e.claimed_location)) AS point) here
          CROSS JOIN LATERAL (
-           SELECT default_shape(e.id, e.path, e.shape, e.shape_pinned_by IS NOT NULL) AS settled,
-                  e.shape_pinned_by IS NULL
-                    AND COALESCE(e.location, place_reference_point(e.id, e.claimed_location)) IS NULL AS unlocated) d
+           SELECT default_shape(e.id, e.boundary, e.path, here.point, e.shape, e.shape_pinned_by IS NOT NULL) AS settled,
+                  e.shape_pinned_by IS NULL AND here.point IS NULL AS unlocated) d
          CROSS JOIN LATERAL (
            SELECT CASE WHEN d.unlocated AND d.settled <> 'none' AND unlocated_shape(d.settled, e.boundary, e.path) <> 'none'
                        THEN unlocated_shape(d.settled, e.boundary, e.path) ELSE d.settled END AS by_default,
                   NOT ${shownByPartsSql('e')} AND e.shape_pinned_by IS NULL
                     AND EXISTS (SELECT 1 FROM experience_parts p WHERE p.whole_id = e.id)
-                    AND default_shape(e.id, e.path, 'point', false) = 'none' AS spread) expected
+                    AND default_shape(e.id, e.boundary, e.path, here.point, 'point', false) = 'none' AS spread) expected
          WHERE e.merged_into_id IS NULL
            AND ${placeOrPartOfferedSql('e')}
            AND (e.shape IS DISTINCT FROM expected.by_default OR expected.spread)
          ORDER BY e.id`,
   describe: (row: AssertionRow) =>
     `${text(row, 'name')} (#${count(row, 'id')}) is ${text(row, 'shape')}, `
-    + `and its parts and kinds make it ${row.expected === row.shape ? 'none' : text(row, 'expected')}`,
+    + `and its parts, kinds and outline make it ${row.expected === row.shape ? 'none' : text(row, 'expected')}`,
 };
 
 /**

@@ -224,7 +224,7 @@ describe("a record's shape by its parts, and a serial site's own point (ADR-0218
     const rows = await rowsOfSite('whole-shape-drift');
     expect(rows).toMatchObject([{ shape: 'area', expected: 'none' }]);
     expect(partAssertions.find(a => a.id === 'whole-shape-drift')!.describe(rows[0]))
-      .toBe(`Rainforests of the Atsinanana (parts fixture) (#${SITE}) is area, and its parts and kinds make it none`);
+      .toBe(`Rainforests of the Atsinanana (parts fixture) (#${SITE}) is area, and its parts, kinds and outline make it none`);
 
   });
 

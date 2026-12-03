@@ -11,9 +11,6 @@ import { isAreaSql } from '../../../services/sync/osm/siteOutlines.js';
 import { count, text } from './assertion.js';
 import type { AssertionRow, CatalogueAssertion } from './assertion.js';
 
-/** How many times the inscribed area an outline may cover before it is more likely the buffer zone. */
-export const OVER_THE_INSCRIBED_AREA = 3;
-
 /** How much of the land two outlines of one place hold between them they must share to agree. */
 export const OUTLINES_AGREE_AT = 0.5;
 
@@ -70,7 +67,9 @@ const outlineAwayFromItsPlace: CatalogueAssertion = {
  * 36.6 times its inscribed caves, Bet She'arim's 6.2 times, while the area
  * OpenStreetMap tags with Mount Carmel's number is the caves' 1.6 ha. A buffer
  * zone is never a place's outline (ADR-0218 decision 6), and no source gives
- * one apart yet.
+ * one apart yet. The test is `outline_over_the_property()`
+ * (`db/init/08-ground.sql`), which the area rule asks too (ADR-0239): an
+ * outline this check names never makes its site an area.
  */
 const outlineOverTheInscribedArea: CatalogueAssertion = {
   id: 'outline-over-the-inscribed-area',
@@ -78,9 +77,9 @@ const outlineOverTheInscribedArea: CatalogueAssertion = {
   title: 'A World Heritage site with an outline far larger than the property',
   kind: 'invariant',
   meaning:
-    `An outline a source gives this site covers over ${OVER_THE_INSCRIBED_AREA} times its inscribed area: most likely `
-    + 'the buffer zone or a park around it. While the site shows it, the map draws the site far larger than it '
-    + 'is. A developer looks at the object it was read from.',
+    'An outline a source gives this site covers over three times its inscribed area: most likely the buffer zone '
+    + 'or a park around it. The site stays a pin under it, and its open card draws it far larger than it is. A '
+    + 'developer looks at the object it was read from.',
   sql: `SELECT e.id AS experience_id,
                e.name AS experience_name,
                s.name AS source_name,
@@ -93,8 +92,7 @@ const outlineOverTheInscribedArea: CatalogueAssertion = {
           JOIN ${MEMBERSHIPS} site ON site.experience_id = e.id
            AND site.source_id = ${WORLD_HERITAGE_SOURCE_ID} AND site.kind_id IS NOT NULL
           JOIN record_heritage_inscriptions i ON i.record_id = site.id
-         WHERE g.role = 'outline' AND i.area_ha IS NOT NULL
-           AND ST_Area(g.geom::geography) / 10000 > ${OVER_THE_INSCRIBED_AREA} * i.area_ha
+         WHERE g.role = 'outline' AND outline_over_the_property(g.geom, i.area_ha)
          ORDER BY ST_Area(g.geom::geography) / 10000 / i.area_ha DESC, e.name, s.name`,
   describe: row => `${text(row, 'experience_name')}: the outline ${text(row, 'source_name')} gives it covers `
     + `${hectares(row, 'outline_ha')}, the property was inscribed with ${hectares(row, 'inscribed_ha')} `

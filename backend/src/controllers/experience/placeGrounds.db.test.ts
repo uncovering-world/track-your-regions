@@ -8,8 +8,12 @@ import { groundsOf } from './placeGrounds.js';
  * What a region's batch sends a map to draw an area or a line by (ADR-0218
  * decision 5, #2652), against PostgreSQL. The places stand where the real ones
  * do: Naqsh-e Jahan Square, its 523 m frame drawn as a rectangle, the Øresund
- * Bridge's deck, Museum Island, which holds an outline and stays a point, and
- * Charles Bridge, a line too short to be one. The Forth Bridge is a World
+ * Bridge's deck, Museum Island, an area by its 43 ha outline (ADR-0239),
+ * Cologne Cathedral, whose 0.8 ha outline leaves it a point, Charles Bridge, a
+ * line too short to be one, and the Okavango Delta's 50 km stand-in, drawn
+ * whole and never along its fence, a delta of 4,000 channel mouths that its
+ * frame's cut keeps every one of, and Toronto's PATH, 25 passages of 40
+ * stretches of tunnel each. The Forth Bridge is a World
  * Heritage site a visitor sees whose bridge record waits for a curator, and the
  * Great Belt's East Bridge waits in every kind. Everything is deleted before
  * and after.
@@ -21,7 +25,11 @@ const ISLAND = 926202;
 const CHARLES = 926203;
 const FORTH = 926204;
 const GREAT_BELT = 926205;
-const PLACES = [SQUARE, ORESUND, ISLAND, CHARLES, FORTH, GREAT_BELT];
+const CATHEDRAL = 926206;
+const OKAVANGO = 926207;
+const DELTA = 926208;
+const PATH = 926209;
+const PLACES = [SQUARE, ORESUND, ISLAND, CHARLES, FORTH, GREAT_BELT, CATHEDRAL, OKAVANGO, DELTA, PATH];
 /** A world view and a region of the fixture's own, which only its places stand in. */
 const WORLD_VIEW = 926200;
 const REGION = 926200;
@@ -97,6 +105,23 @@ beforeEach(async () => {
   await place(ISLAND, 'Museum Island', 'Art Museums', null, [13.3977, 52.5194]);
   await view(ISLAND, 'outline', `ST_GeomFromText('MULTIPOLYGON(((13.3936 52.5165, 13.4030 52.5165, 13.4030 52.5225,
     13.3936 52.5225, 13.3936 52.5165)))', 4326)`);
+  await place(CATHEDRAL, 'Cologne Cathedral', 'Places of worship', 'cathedral', [6.9583, 50.9413]);
+  await view(CATHEDRAL, 'outline', `ST_Multi(ST_Buffer(${point(6.9583, 50.9413)}::geography, 50.6)::geometry)`);
+  // 4,000 vertices, each 78 m from the next: half a pixel at zoom 18 keeps every one.
+  await place(OKAVANGO, 'Okavango Delta', 'UNESCO World Heritage Sites', null, [22.9, -19.3]);
+  await view(OKAVANGO, 'outline', `ST_Multi(ST_Buffer(${point(22.9, -19.3)}::geography, 50000, 1000)::geometry)`);
+  // 4,000 vertices 4 km in and out: every one is wider than its frame's 50 m cut.
+  await place(DELTA, 'Okavango Delta channels', 'UNESCO World Heritage Sites', null, [22.9, -19.3]);
+  await view(DELTA, 'outline', `ST_Multi(ST_SetSRID(ST_MakePolygon(ST_AddPoint(ST_MakeLine(ARRAY(
+    SELECT ST_MakePoint(22.9 + r * cos(a) / cos(radians(19.3)), -19.3 + r * sin(a))
+      FROM generate_series(0, 3999) i, LATERAL (SELECT 2 * pi() * i / 4000 AS a, CASE WHEN i % 2 = 0 THEN 0.45 ELSE 0.41 END AS r) v
+     ORDER BY i)), ST_MakePoint(22.9 + 0.45 / cos(radians(19.3)), -19.3))), 4326))`);
+  // 25 passages 33 m apart, each of 40 stretches 16 m long end to end, as a
+  // network's ways are: two vertices each, which no cut takes.
+  await place(PATH, 'PATH', 'Squares & streets', 'street', [-79.3815, 43.6477]);
+  await view(PATH, 'line', `ST_SetSRID(ST_Collect(ARRAY(
+    SELECT ST_MakeLine(ST_MakePoint(-79.3875 + c * 0.0002, 43.6440 + r * 0.0003), ST_MakePoint(-79.3873 + c * 0.0002, 43.6440 + r * 0.0003))
+      FROM generate_series(0, 24) r, generate_series(0, 39) c)), 4326)`);
   await place(CHARLES, 'Charles Bridge', 'Bridges & engineering marvels', 'bridge', [14.4114, 50.0865]);
   await view(CHARLES, 'line', "ST_GeomFromText('MULTILINESTRING((14.4076 50.0865, 14.4140 50.0860))', 4326)");
 
@@ -121,24 +146,64 @@ afterAll(async () => {
 });
 
 describe('the grounds a region sends', () => {
-  it('sends the square as its outline from zoom 11 and the bridge as its line from zoom 7, each with its pin', async () => {
-    const grounds = await groundsOf([SQUARE, ORESUND, ISLAND, CHARLES]);
+  it('sends the square as its outline from zoom 11, the bridge as its line from zoom 7 and Museum Island as its outline, each with its pin', async () => {
+    const grounds = await groundsOf([SQUARE, ORESUND, ISLAND, CHARLES, CATHEDRAL]);
 
-    expect(Object.keys(grounds).sort()).toEqual([String(SQUARE), String(ORESUND)].sort());
+    expect(Object.keys(grounds).sort()).toEqual([String(SQUARE), String(ORESUND), String(ISLAND)].sort());
     expect(grounds[SQUARE]).toMatchObject({ shape: 'area', shape_min_zoom: 11, geometry: { type: 'MultiPolygon' } });
     expect(grounds[ORESUND]).toMatchObject({ shape: 'line', shape_min_zoom: 7, geometry: { type: 'MultiLineString' } });
+    expect(grounds[ISLAND]).toMatchObject({ shape: 'area', geometry: { type: 'MultiPolygon' } });
 
     // The square's pin stands inside its outline, inside the frame the map flies to.
-    const [west, south, east, north] = grounds[SQUARE].extent;
-    const [lon, lat] = grounds[SQUARE].pin;
+    const { extent, pin } = grounds[SQUARE];
+    if (!extent || !pin) throw new Error('the square stands on its outline');
+    const [west, south, east, north] = extent;
+    const [lon, lat] = pin;
     expect(lon).toBeGreaterThan(west);
     expect(lon).toBeLessThan(east);
     expect(lat).toBeGreaterThan(south);
     expect(lat).toBeLessThan(north);
   });
 
-  it('sends nothing for a place that stays a point, outline or not: Museum Island and Charles Bridge', async () => {
-    expect(await groundsOf([ISLAND, CHARLES])).toEqual({});
+  it('sends nothing for a place that stays a point, outline or not: Cologne Cathedral and Charles Bridge', async () => {
+    expect(await groundsOf([CATHEDRAL, CHARLES])).toEqual({});
+  });
+
+  it('cuts an outline by its frame where that is coarser than zoom 18: the Okavango Delta by 50 km, the square by its curb', async () => {
+    const delta = (await groundsOf([OKAVANGO]))[OKAVANGO].geometry.coordinates as number[][][][];
+    // Half a pixel of a 1,024-pixel frame is about 50 m here; a circle needs some 70 vertices for it.
+    expect(delta[0][0].length).toBeGreaterThan(40);
+    expect(delta[0][0].length).toBeLessThan(150);
+    // The square's 523 m frame cuts by 26 cm, and its 2 m bend stays.
+    expect((await groundsOf([SQUARE]))[SQUARE].geometry.coordinates[0][0]).toContainEqual([51.677435, 32.655462]);
+  });
+
+  it('sends no ground with more than 800 vertices, however many its frame keeps (ADR-0239)', async () => {
+    const vertices = (coordinates: unknown): number =>
+      Array.isArray(coordinates) && typeof coordinates[0] === 'number' ? 1 : (coordinates as unknown[]).reduce<number>((n, c) => n + vertices(c), 0);
+    const grounds = await groundsOf([DELTA, PATH, OKAVANGO]);
+
+    // The delta is cut coarser and still spans the ground it covers: its
+    // teeth go, and the ring across its 100 km stays.
+    const delta = grounds[DELTA].geometry.coordinates as number[][][][];
+    const lons = delta[0][0].map(([lon]) => lon);
+    expect(vertices(delta)).toBeLessThanOrEqual(800);
+    expect(Math.max(...lons) - Math.min(...lons)).toBeGreaterThan(0.8);
+
+    // The tunnels' pieces hold the vertices, and the grid of the cut drops the
+    // shortest: the passages stay drawn, coarser, nine metres in ten within
+    // 60 m of what is sent, as all of the real PATH is.
+    expect(vertices(grounds[PATH].geometry.coordinates)).toBeLessThanOrEqual(800);
+    const { rows: [kept] } = await pool.query<{ share: number }>(
+      `SELECT ST_Length(ST_Intersection(e.path, ST_Buffer(ST_SetSRID(ST_GeomFromGeoJSON($2), 4326)::geography, 60)::geometry)::geography)
+              / ST_Length(e.path::geography) AS share
+         FROM experiences e WHERE e.id = $1`,
+      [PATH, JSON.stringify(grounds[PATH].geometry)],
+    );
+    expect(kept.share).toBeGreaterThan(0.9);
+
+    // The circle its frame's cut leaves under the budget is not cut again.
+    expect(vertices(grounds[OKAVANGO].geometry.coordinates)).toBeGreaterThan(40);
   });
 
   it('sends the outline without what no screen shows, at six decimals (#2762)', async () => {

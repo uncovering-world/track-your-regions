@@ -141,12 +141,19 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       -- What set the shape. The one place default_shape() answers anything but a pinned point
       -- is a World Heritage site with components, which stays shown by its parts whatever a
       -- curator chooses: read from the rule rather than restated.
-      CASE WHEN default_shape(e.id, e.path, 'point', true) IS DISTINCT FROM 'point' THEN 'components'
+      CASE WHEN default_shape(e.id, e.boundary, e.path, here.point, 'point', true) IS DISTINCT FROM 'point'
+             THEN 'components'
            WHEN e.shape_pinned_by IS NOT NULL THEN 'curator'
            -- The parts decide exactly where the answer follows the shape asked about: a
            -- square's or a street's type answers the same either way, parts or none.
-           WHEN default_shape(e.id, e.path, 'area', false) IS DISTINCT FROM default_shape(e.id, e.path, 'none', false)
+           WHEN default_shape(e.id, e.boundary, e.path, here.point, 'area', false)
+                IS DISTINCT FROM default_shape(e.id, e.boundary, e.path, here.point, 'none', false)
              THEN 'parts'
+           -- The outline decides exactly where the answer changes without it (ADR-0239): the
+           -- Palaces and Parks of Potsdam are an area by their 644 ha, a square by its type.
+           WHEN default_shape(e.id, e.boundary, e.path, here.point, 'point', false)
+                IS DISTINCT FROM default_shape(e.id, NULL, e.path, here.point, 'point', false)
+             THEN 'outline'
            ELSE 'kinds' END AS shape_by,
       e.path IS NOT NULL AS holds_line,
       -- Stored whole, cut on the way out. An OSM relation traced finely enough
@@ -204,6 +211,8 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       s.name as source_name,
       s.description as source_description
     FROM experiences e
+    -- The point default_shape() tests an outline against: the coordinate, else the reference point.
+    CROSS JOIN LATERAL (SELECT COALESCE(e.location, place_reference_point(e.id, e.claimed_location)) AS point) here
     ${rowKindJoinSql('e')}
     LEFT JOIN experiences pw ON pw.id = ${wholeOfSql('e.id')}
     ${rowKindJoinSql('pw', 'wm', 'wk')}

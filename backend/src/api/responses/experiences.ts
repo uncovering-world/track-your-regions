@@ -190,20 +190,29 @@ export const MultiLineString = z.strictObject({
 export type MultiLineString = z.infer<typeof MultiLineString>;
 
 export const PlaceGround = z.strictObject({
-  shape: z.enum(['area', 'line']).describe('An area drawn as its outline, or a line drawn as its line.'),
-  pin: AnchorPoint.describe(
-    'Where the place stands below `shape_min_zoom`, [lng, lat]: a point on its outline\'s surface, or the point of'
-    + ' its line nearest the middle.',
+  shape: z.enum(['area', 'line', 'none']).describe(
+    'An area drawn as its outline, a line drawn as its line, or a serial object (`none`) whose outline is drawn under'
+    + ' its parts\' pins.',
   ),
-  extent: FocusBbox.describe('The frame of the outline or line, which a fly-to fits.'),
-  shape_min_zoom: z.number().int().describe('The zoom from which the outline or line is drawn; a pin below it.'),
+  pin: AnchorPoint.nullable().describe(
+    'Where the place stands below `shape_min_zoom`, [lng, lat]: a point on its outline\'s surface, or the point of'
+    + ' its line nearest the middle. Null on a serial object, which has no pin and is drawn by its parts below it.',
+  ),
+  extent: FocusBbox.nullable().describe(
+    'The frame of the outline or line, which a fly-to fits. Null on a serial object, which is framed by its parts.',
+  ),
+  shape_min_zoom: z.number().int().describe(
+    'The zoom from which the outline or line is drawn: that of the piece of an outline that reads first. A pin below it.',
+  ),
   geometry: z.union([MultiPolygon, MultiLineString]).describe(
     'The outline or the line, from OpenStreetMap (ADR-0059), without the vertices that move it by less than half a'
-    + ' pixel at zoom 18 and with six decimals.',
+    + ' pixel where its frame spans 1,024 pixels, nor less than half a pixel at zoom 18, cut coarser where that'
+    + ' leaves over 800 vertices, and with six decimals.',
   ),
 }).describe(
   'An area or a line that stands on its own outline or line in place of a coordinate (ADR-0218 decision 5):'
-  + ' Naqsh-e Jahan Square is its outline from zoom 11, the Øresund Bridge its line.',
+  + ' Naqsh-e Jahan Square is its outline from zoom 11, the Øresund Bridge its line; or a serial object\'s outline'
+  + ' (ADR-0239): the Berlin Modernism Housing Estates from zoom 10.',
 );
 export type PlaceGround = z.infer<typeof PlaceGround>;
 
@@ -552,12 +561,14 @@ export const ExperienceDetail = z.strictObject({
     'The frame of the outline or line an area or a line stands on in place of a coordinate; null on every other place.',
   ),
   shape_min_zoom: z.number().int().nullable().describe(
-    'The zoom from which that outline or line reads on screen, and a pin below it; null with no extent.',
+    'The zoom from which that outline or line reads on screen, and a pin below it; on a serial object whose outline is'
+    + ' drawn under its parts\' pins (ADR-0239), the zoom from which that outline is drawn, with no extent. Null otherwise.',
   ),
-  shape_by: z.enum(['kinds', 'parts', 'curator', 'components']).describe(
+  shape_by: z.enum(['kinds', 'parts', 'outline', 'curator', 'components']).describe(
     'What set the shape (ADR-0218 decision 3): `kinds`, the rule of the place\'s kinds for its type (a square is an area);'
-    + ' `parts`, where its parts lie; `curator`, a curator\'s choice, which stands over every run; `components`, a World'
-    + ' Heritage site with components, which is shown by its parts whatever a curator chooses.',
+    + ' `parts`, where its parts lie; `outline`, an outline of its own of 1 ha or more (ADR-0239: the Palaces and Parks of'
+    + ' Potsdam); `curator`, a curator\'s choice, which stands over every run; `components`, a World Heritage site with'
+    + ' components, which is shown by its parts whatever a curator chooses.',
   ),
   holds_line: z.boolean().describe('Whether the place holds a line, such as a bridge\'s deck.'),
   boundary_geojson: MultiPolygon.nullable()
