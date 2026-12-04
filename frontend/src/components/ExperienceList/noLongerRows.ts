@@ -47,16 +47,16 @@ export function noLongerSections(
 /**
  * The groups with one added for each kind only a section holds — a Dublin
  * whose Monuments today list nothing but Nelson's Pillar was there — so the
- * section has a group to end. A kind the map's view has filtered away stays
- * away, as its rows do.
+ * section has a group to end. The rows have already been filtered to the view:
+ * a section in view needs its group even when today's places are off screen.
  */
 export function withNoLongerGroups(
-  groups: KindGroup[], rows: readonly NoLongerExperience[], inRegion: ReadonlySet<string>,
+  groups: KindGroup[], rows: readonly NoLongerExperience[],
 ): KindGroup[] {
   const names = new Set(groups.map(group => group.kindName));
   const added: KindGroup[] = [];
   for (const row of rows) {
-    if (names.has(row.kind_name) || inRegion.has(row.kind_name)) continue;
+    if (names.has(row.kind_name)) continue;
     names.add(row.kind_name);
     added.push({ kindName: row.kind_name, kindPriority: row.kind_priority, experiences: [] });
   }

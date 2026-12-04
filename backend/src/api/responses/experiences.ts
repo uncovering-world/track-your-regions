@@ -485,6 +485,12 @@ export const RegionTailResponse = z.strictObject({
 );
 export type RegionTailResponse = z.infer<typeof RegionTailResponse>;
 
+export const RegionTailCountsResponse = z.strictObject({
+  counts: ExperiencesByRegionResponse.shape.crowdedOut,
+  ids: z.array(z.number().int()).describe('The distinct shadowed places meeting this view, for filtering loaded tail rows.'),
+}).describe('Shadowed places in a map view, counted by kind and type without loading their cards.');
+export type RegionTailCountsResponse = z.infer<typeof RegionTailCountsResponse>;
+
 export const CommemoratedSubject = z.strictObject({
   qid: z.string().describe('The subject\'s Wikidata item.'),
   label: z.string(),

@@ -3,6 +3,7 @@ import { pool } from '../../db/index.js';
 import { answerCrowding } from './crowdingAnswers.js';
 import { getCrowdingGroup, getCrowdingPlace, listShadowedArrivals } from './crowdingWindow.js';
 import { attachCrowding } from './reviewQueueCrowding.js';
+import { getRegionTailCounts } from './experienceTailController.js';
 import type { ReviewQueueItem } from '../../api/responses/reviewQueue.js';
 
 /**
@@ -185,6 +186,48 @@ const pin = async (name: string, value: 'list' | 'shadow' | null): Promise<void>
   await pool.query('UPDATE source_records SET crowding_pin = $2 WHERE id = $1',
     [squares.get(name)!.membership, value]);
 };
+
+describe('the folded tail counts the map view', () => {
+  const counts = (bbox: string, zoom = 12) => getRegionTailCounts({
+    params: { regionId: BERLIN }, query: { includeChildren: 'false', bbox, zoom },
+  });
+
+  it('counts only published shadowed places inside the box, before reading any tail cards', async () => {
+    await placeInBerlin();
+    const read = await counts('13.378,52.509,13.379,52.510');
+    expect(read.counts).toEqual([{ kindId: SQUARES, type: 'square', count: 1 }]);
+    expect(read.ids).toEqual([squares.get('Leipziger Platz')!.place]);
+    expect((await counts('13.453,52.515,13.455,52.517')).counts).toEqual([]); // Frankfurter Tor is unread.
+    expect((await counts('2.3,48.8,2.4,48.9')).ids).toEqual([]); // Paris, not Berlin.
+  });
+
+  it('keeps the count true after a curator keeps an in-view place in the main list', async () => {
+    await placeInBerlin();
+    await pin('Leipziger Platz', 'list');
+    expect((await counts('13.378,52.509,13.379,52.510')).counts).toEqual([]);
+  });
+
+  it('counts an outline or its low-zoom pin only when the map has a published point to draw it by', async () => {
+    await placeInBerlin();
+    const square = squares.get('Leipziger Platz')!;
+    // A curator's placement keeps it in the region even while its only point is unread.
+    await pool.query("UPDATE experience_regions SET assignment_type = 'manual' WHERE experience_id = $1 AND region_id = $2",
+      [square.place, BERLIN]);
+    await pool.query(
+      `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, door, read_at)
+       VALUES ($1, $2, 'outline', ST_GeomFromText('MULTIPOLYGON(((13.378 52.509,13.379 52.509,13.379 52.510,13.378 52.510,13.378 52.509)))', 4326),
+               '{way/1}', 'local', NOW())`, [square.membership, square.place]);
+    await pool.query(
+      `INSERT INTO experience_locations (experience_id, name, ordinal, location, curation_state)
+       VALUES ($1, 'Leipziger Platz', 1, ST_SetSRID(ST_MakePoint(13.37844,52.50964),4326), 'pending')`, [square.place]);
+    const box = '13.378,52.509,13.379,52.510';
+    expect((await counts(box, 24)).ids).toEqual([]);
+    expect((await counts(box, 0)).ids).toEqual([]);
+    await pool.query("UPDATE experience_locations SET curation_state = 'verified' WHERE experience_id = $1", [square.place]);
+    expect((await counts(box, 24)).ids).toEqual([square.place]);
+    expect((await counts(box, 0)).ids).toEqual([square.place]);
+  });
+});
 
 const outrankedBy = async (name: string): Promise<number> => (await pool.query<{ n: number }>(
   'SELECT crowding_outranked_by($1) AS n', [squares.get(name)!.membership])).rows[0].n;

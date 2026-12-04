@@ -18,6 +18,7 @@ import {
   getExperiencesByIdTreasures,
   getExperiencesByRegionByRegionId, getExperiencesByRegionByRegionIdGrounds, getExperiencesByRegionByRegionIdLocations,
   getExperiencesByRegionByRegionIdTail, getExperiencesKinds,
+  getExperiencesByRegionByRegionIdTailCounts,
   getExperiencesRegionCounts, getExperiencesSearch, postExperiencesNewBadgesSeen,
 } from './client.generated';
 
@@ -136,6 +137,14 @@ export async function fetchRegionTail(
     includeChildren: includeChildren ? 'true' : 'false',
     kindId: kindId ?? undefined,
     limit: WHOLE_REGION_LIMIT,
+  });
+}
+
+/** The current view's tail counts and matching ids, without reading any cards. */
+export async function fetchRegionTailCounts(regionId: number, { box, zoom }: GroundsQuery) {
+  return getExperiencesByRegionByRegionIdTailCounts(regionId, {
+    includeChildren: 'false', zoom,
+    bbox: `${box.west},${box.south},${box.east},${box.north}`,
   });
 }
 

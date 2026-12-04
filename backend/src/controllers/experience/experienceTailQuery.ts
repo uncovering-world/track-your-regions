@@ -19,6 +19,8 @@ import {
 } from '../../db/membership.js';
 import { placedInReaderRegionsSql } from '../../db/readerPredicates.js';
 import { canCurateExperienceSql } from '../../middleware/auth.js';
+import type { Bbox } from '../../db/bboxEnvelopes.js';
+import { tailInViewSql } from './experienceTailView.js';
 import { notRejectedInSql, rowColumnsSql } from './experienceRegionQuery.js';
 
 /** The region, or the region and every region under it, as `scope_regions`. */
@@ -47,15 +49,16 @@ const placeInRegionSql = `${placedInReaderRegionsSql('SELECT id FROM scope_regio
  * How many places each kind and type crowds out of the region's list: one row
  * per kind and type with any. `$1` is the region.
  */
-export function regionTailCountsQuery(includeChildren: boolean): string {
+export function regionTailCountsQuery(includeChildren: boolean, box?: Bbox): string {
   return `
     WITH RECURSIVE ${regionScopeSql(includeChildren)}
-    SELECT m.kind_id, m.type, COUNT(DISTINCT e.id)::int AS count
+    SELECT m.kind_id, m.type, COUNT(DISTINCT e.id)::int AS count${box ? ', array_agg(DISTINCT e.id) AS ids' : ''}
       FROM ${CROWDING} c
       JOIN ${MEMBERSHIPS} m ON m.id = c.membership_id
       JOIN experiences e ON e.id = m.experience_id
      WHERE ${membershipOfferedSql('m')}
        AND ${placeInRegionSql}
+       ${box ? `AND ${tailInViewSql(box)}` : ''}
      GROUP BY m.kind_id, m.type
      ORDER BY m.kind_id, m.type`;
 }
