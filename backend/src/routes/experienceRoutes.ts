@@ -65,7 +65,7 @@ import { getNearbyPictures } from '../controllers/experience/nearbyPicturesContr
 import { getWebsiteChecks } from '../controllers/experience/websiteChecksController.js';
 import { searchCommemorationSubjects } from '../controllers/experience/commemorationSearch.js';
 import { getPictureClasses } from '../controllers/experience/pictureClassesController.js';
-import { getRegionTail } from '../controllers/experience/experienceTailController.js';
+import { getRegionTail, getRegionTailCounts } from '../controllers/experience/experienceTailController.js';
 import {
   ReviewAnswerResult, ReviewQueue, ReviewQueueMap, ReviewQueueMapNames, ReviewRegionSearchResults, RunSetAside,
 } from '../api/responses/reviewQueue.js';
@@ -82,6 +82,7 @@ import {
   NewBadgesSeen,
   RegionExperienceCounts,
   RegionTailResponse,
+  RegionTailCountsResponse,
   RegionExperienceLocationsResponse,
   RegionGroundsResponse,
   SiteFindsResponse,
@@ -288,6 +289,16 @@ export const experienceReadRoutes = [
     scope: ({ params }) => ({ regionId: params.regionId }),
     response: RegionTailResponse,
     handler: getRegionTail,
+  }),
+  // A small view-scoped read for folded tails: no place cards.
+  defineRoute({
+    method: 'get', path: '/by-region/:regionId/tail-counts', access: 'optional', cache: 'revalidate', limiter: groundsInViewLimiter,
+    summary: 'Count shadowed places by kind and type within a map view, without loading their cards',
+    params: regionIdParamSchema,
+    query: regionGroundsQuerySchema,
+    scope: ({ params }) => ({ regionId: params.regionId }),
+    response: RegionTailCountsResponse,
+    handler: getRegionTailCounts,
   }),
   // All locations for all experiences in a region (batch, eliminates N+1)
   defineRoute({

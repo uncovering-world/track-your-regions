@@ -25,16 +25,19 @@ export function useListTails(opts: {
   kindTypeIndex: ReadonlyMap<string, KindTypeEntry>;
   kindTypes: ReadonlyMap<string, string>;
   selectedExperienceId: number | null;
+  countsInView?: boolean;
+  countState?: 'ready' | 'pending' | 'failed';
 }): {
   groups: KindGroup[];
   sections: ReadonlyMap<string, TailSection>;
 } {
-  const { groups, tail, kindTypeIndex, kindTypes, selectedExperienceId } = opts;
+  const { groups, tail, kindTypeIndex, kindTypes, selectedExperienceId, countsInView = false, countState = 'ready' } = opts;
   const kindIdsInRegion = useMemo(
     () => new Set([...kindTypeIndex.values()].map(entry => entry.kindId)),
     [kindTypeIndex],
   );
-  const unnamed = tail.counts.some(entry => !kindIdsInRegion.has(entry.kindId));
+  const unnamed = tail.counts.some(entry => !kindIdsInRegion.has(entry.kindId)
+    || (countsInView && !groups.some(group => kindTypeIndex.get(group.kindName)?.kindId === entry.kindId)));
   const { data: kindsData } = useQuery({
     queryKey: queryKeys.experiences.kinds,
     queryFn: fetchExperienceKinds,
@@ -46,8 +49,8 @@ export function useListTails(opts: {
   );
 
   const withTails = useMemo(
-    () => withTailGroups(groups, tail.counts, new Set(kindTypeIndex.keys()), kinds, tail.card),
-    [groups, tail.counts, tail.card, kindTypeIndex, kinds],
+    () => withTailGroups(groups, tail.counts, countsInView ? new Set() : new Set(kindTypeIndex.keys()), kinds, tail.card, tail.places),
+    [groups, tail.counts, tail.card, tail.places, kindTypeIndex, kinds, countsInView],
   );
 
   const sections = useMemo(() => {
@@ -63,8 +66,9 @@ export function useListTails(opts: {
       places: tail.places,
       failed: tail.failed,
       keepId: selectedExperienceId,
+      countState,
     });
-  }, [withTails, kinds, kindTypeIndex, kindTypes, tail.counts, tail.open, tail.places, tail.failed, tail.card, selectedExperienceId]);
+  }, [withTails, kinds, kindTypeIndex, kindTypes, tail.counts, tail.open, tail.places, tail.failed, tail.card, selectedExperienceId, countState]);
 
   return { groups: withTails, sections };
 }

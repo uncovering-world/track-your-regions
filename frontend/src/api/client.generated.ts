@@ -3021,6 +3021,35 @@ export interface RegionTailResponse {
   offset: number;
 }
 
+export type RegionTailCountsResponseCountsItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  kindId: number;
+  /** @nullable */
+  type: string | null;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  count: number;
+};
+
+/**
+ * Shadowed places in a map view, counted by kind and type without loading their cards.
+ */
+export interface RegionTailCountsResponse {
+  /** How many places each kind and type crowds out of this list (ADR-0172): ten places of the type that count above each lie within 10 km of it (the better known, and any a curator keeps in the list), or a curator keeps it in the shadow (ADR-0180). They are read on their own, ranked, from the region's tail; empty where none is. */
+  counts: RegionTailCountsResponseCountsItem[];
+  /**
+     * The distinct shadowed places meeting this view, for filtering loaded tail rows.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  ids: number[];
+}
+
 /**
  * Why the source placed the point only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912).
  */
@@ -11728,6 +11757,28 @@ export const GetExperiencesByRegionByRegionIdTailIncludeChildren = {
   false: 'false',
 } as const;
 
+export type GetExperiencesByRegionByRegionIdTailCountsParams = {
+  includeChildren?: GetExperiencesByRegionByRegionIdTailCountsIncludeChildren;
+  /**
+   * @maxLength 100
+   * @pattern ^-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?,-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?$
+   */
+  bbox: string;
+  /**
+   * @minimum 0
+   * @maximum 24
+   */
+  zoom: number;
+};
+
+export type GetExperiencesByRegionByRegionIdTailCountsIncludeChildren = typeof GetExperiencesByRegionByRegionIdTailCountsIncludeChildren[keyof typeof GetExperiencesByRegionByRegionIdTailCountsIncludeChildren];
+
+
+export const GetExperiencesByRegionByRegionIdTailCountsIncludeChildren = {
+  true: 'true',
+  false: 'false',
+} as const;
+
 export type GetExperiencesByRegionByRegionIdLocationsParams = {
   includeChildren?: GetExperiencesByRegionByRegionIdLocationsIncludeChildren;
 };
@@ -15296,6 +15347,40 @@ export const getExperiencesByRegionByRegionIdTail = async (regionId: number,
     params?: GetExperiencesByRegionByRegionIdTailParams, options?: Parameters<typeof apiFetch>[1]): Promise<RegionTailResponse> => {
 
   return apiFetch<RegionTailResponse>(getGetExperiencesByRegionByRegionIdTailUrl(regionId,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export const getGetExperiencesByRegionByRegionIdTailCountsUrl = (regionId: number,
+    params: GetExperiencesByRegionByRegionIdTailCountsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/experiences/by-region/${encodeURIComponent(String(regionId))}/tail-counts?${stringifiedParams}` : `/api/experiences/by-region/${encodeURIComponent(String(regionId))}/tail-counts`
+}
+
+/**
+ * A signed-in caller may get a different answer.
+ * @summary Count shadowed places by kind and type within a map view, without loading their cards
+ */
+export const getExperiencesByRegionByRegionIdTailCounts = async (regionId: number,
+    params: GetExperiencesByRegionByRegionIdTailCountsParams, options?: Parameters<typeof apiFetch>[1]): Promise<RegionTailCountsResponse> => {
+
+  return apiFetch<RegionTailCountsResponse>(getGetExperiencesByRegionByRegionIdTailCountsUrl(regionId,params),
   {
     ...options,
     method: 'GET'

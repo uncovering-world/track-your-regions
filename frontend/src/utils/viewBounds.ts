@@ -35,6 +35,17 @@ export interface MapView extends ViewBounds {
   zoom: number;
 }
 
+/** An exact view in the API's longitude frame, including world copies and views wider than a world. */
+export function canonicalViewBounds(view: ViewBounds): ViewBounds {
+  const width = view.west <= view.east ? view.east - view.west : view.east + 360 - view.west;
+  const wrap = (longitude: number) => (((longitude + 180) % 360) + 360) % 360 - 180;
+  return {
+    west: width >= 360 ? -180 : wrap(view.west),
+    east: width >= 360 ? 180 : wrap(view.west + width),
+    south: view.south, north: view.north,
+  };
+}
+
 /**
  * Whether a point falls inside the view.
  *

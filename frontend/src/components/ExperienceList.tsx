@@ -15,7 +15,7 @@ import {
   flattenGroups, rowIndexByExperienceId, experienceIdsInVisibleRange,
   type ExperienceGroupLike,
 } from './ExperienceList/utils';
-import { useInViewFilter } from './ExperienceList/useInViewFilter';
+import { useListInView } from './ExperienceList/useListInView';
 import { useListScrollAnchor } from './ExperienceList/useListScrollAnchor';
 import { useListStart } from './ExperienceList/useListStart';
 import { cardAboveGroups, echoRows, groupByEveryKind } from './ExperienceList/kindRows';
@@ -99,6 +99,7 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
     setKindType,
     tail,
     tailPoints: tailLocations,
+    tailGrounds,
   } = useExperienceContext();
   // Hover is a store, not state, and this component reads none of its values:
   // they change on every mouse move, and this render builds the whole list —
@@ -194,12 +195,17 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
    * region's objects the hidden count is zero and no control renders, which is
    * what a reader zoomed out far enough gets without asking for it.
    */
+  const viewLocations = useMemo(() => ({ ...tailLocations, ...locationsByExperience }), [tailLocations, locationsByExperience]);
+  const viewGrounds = useMemo(() => ({ ...tailGrounds, ...groundsByExperience }), [tailGrounds, groundsByExperience]);
   const {
     listedExperiences, outsideView, isFiltered: groupsAreFiltered,
-    showWholeRegion, toggleWholeRegion, totalByKind,
-  } = useInViewFilter(
-    activeExperiences, locationsByExperience, viewBounds, regionId, selectedExperienceId, groundsByExperience,
-  );
+    showWholeRegion, toggleWholeRegion, totalByKind, tail: visibleTail, noLongerRows, nothingInView,
+    countsInView, tailCountState, canToggleRegion, hasHiddenTail,
+  } = useListInView({
+    experiences: activeExperiences, tail, noLonger: noLonger.rows,
+    locations: viewLocations, grounds: viewGrounds,
+    viewBounds, regionId, selectedExperienceId,
+  });
 
   const unrejectMutation = useMutation({
     mutationFn: ({ experienceId, rId }: { experienceId: number; rId: number }) =>
@@ -236,15 +242,16 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
   const kindGroups = useMemo(() => groupByEveryKind(listedExperiences), [listedExperiences]);
   // With each kind's tail, the row that ends its group (ADR-0172, #2201).
   const { groups: tailGroups, sections: tails } = useListTails({
-    groups: kindGroups, tail, kindTypeIndex, kindTypes, selectedExperienceId,
+    groups: kindGroups, tail: visibleTail, kindTypeIndex, kindTypes, selectedExperienceId,
+    countsInView, countState: tailCountState,
   });
   // And each kind's section, the last row of its group (ADR-0217 decision 7):
   // a group of its own for a kind only a section holds.
   const allGroups = useMemo(
-    () => withNoLongerGroups(tailGroups, noLonger.rows, new Set(kindTypeIndex.keys())),
-    [tailGroups, noLonger.rows, kindTypeIndex],
+    () => withNoLongerGroups(tailGroups, noLongerRows),
+    [tailGroups, noLongerRows],
   );
-  const gone = useMemo(() => noLongerSections(noLonger.rows, noLonger.open), [noLonger.rows, noLonger.open]);
+  const gone = useMemo(() => noLongerSections(noLongerRows, noLonger.open), [noLongerRows, noLonger.open]);
   // The open card where only a section holds it: its group opens for it.
   const sectionCard = useMemo(
     () => (selectedExperienceId === null || experiences.some(exp => exp.id === selectedExperienceId)
@@ -316,7 +323,6 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
   // Where the list starts inside the scroll container, which is not its top
   // (`useListStart`, #556).
   const { aboveRef: aboveListRef, listRef, listStart: scrollMargin } = useListStart<HTMLDivElement, HTMLUListElement>();
-  const nothingInView = listedExperiences.length === 0 && activeExperiences.length > 0;
 
   const virtualizer = useVirtualizer({
     count: flatRows.length,
@@ -491,9 +497,10 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
 
   // Offered only where there is something behind it: at low zoom the whole
   // region is on screen, so the line usually does not appear at all.
-  const viewNotice = outsideView > 0 ? (
+  const hiddenLabel = hasHiddenTail ? 'Show the whole region' : outsideViewLabel(outsideView);
+  const viewNotice = canToggleRegion ? (
     <NoticeLink
-      label={showWholeRegion ? 'Show only what is on the map' : outsideViewLabel(outsideView)}
+      label={showWholeRegion ? 'Show only what is on the map' : hiddenLabel}
       onClick={toggleWholeRegion}
     />
   ) : null;

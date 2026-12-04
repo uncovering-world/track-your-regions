@@ -12816,6 +12816,89 @@
         }
       }
     },
+    "/api/experiences/by-region/{regionId}/tail-counts": {
+      "get": {
+        "operationId": "getExperiencesByRegionByRegionIdTailCounts",
+        "summary": "Count shadowed places by kind and type within a map view, without loading their cards",
+        "tags": [
+          "experiences"
+        ],
+        "description": "A signed-in caller may get a different answer.",
+        "x-access": "optional",
+        "security": [
+          {},
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "regionId",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "includeChildren",
+            "schema": {
+              "default": "true",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "bbox",
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "pattern": "^-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?,-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?,-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?,-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d{1,2})?$"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "zoom",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegionTailCountsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/experiences/by-region/{regionId}/locations": {
       "get": {
         "operationId": "getExperiencesByRegionByRegionIdLocations",
@@ -43177,6 +43260,57 @@
         "required": [
           "groups"
         ]
+      },
+      "RegionTailCountsResponse": {
+        "type": "object",
+        "properties": {
+          "counts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kindId": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "kindId",
+                "type",
+                "count"
+              ],
+              "additionalProperties": false
+            },
+            "description": "How many places each kind and type crowds out of this list (ADR-0172): ten places of the type that count above each lie within 10 km of it (the better known, and any a curator keeps in the list), or a curator keeps it in the shadow (ADR-0180). They are read on their own, ranked, from the region's tail; empty where none is."
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "description": "The distinct shadowed places meeting this view, for filtering loaded tail rows."
+          }
+        },
+        "required": [
+          "counts",
+          "ids"
+        ],
+        "additionalProperties": false,
+        "description": "Shadowed places in a map view, counted by kind and type without loading their cards."
       },
       "RegionTailResponse": {
         "type": "object",

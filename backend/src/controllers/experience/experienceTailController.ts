@@ -8,13 +8,35 @@
  */
 
 import type { z } from 'zod/v4';
-import type { RegionTailResponse } from '../../api/responses/experiences.js';
+import type { RegionTailResponse, RegionTailCountsResponse } from '../../api/responses/experiences.js';
 import { pool } from '../../db/index.js';
 import type { regionIdParamSchema, regionTailQuerySchema } from '../../types/index.js';
 import { experienceOf, type ExperienceListRow } from './experienceAnswerRows.js';
 import { marksOf, withMarks } from './closureMarks.js';
 import { withDangerFields } from './experienceDanger.js';
-import { buildRegionTailQueries } from './experienceTailQuery.js';
+import { buildRegionTailQueries, regionTailCountsQuery } from './experienceTailQuery.js';
+import type { regionGroundsQuerySchema } from '../../types/regionGroundsSchema.js';
+import { parseBbox } from '../../db/bboxEnvelopes.js';
+import { badRequest } from '../../middleware/errorHandler.js';
+
+/** Counts and ids only, under the same world-view scope and reader predicates as the tail. */
+export async function getRegionTailCounts(
+  { params: { regionId }, query }: {
+    params: z.output<typeof regionIdParamSchema>;
+    query: z.output<typeof regionGroundsQuerySchema>;
+  },
+): Promise<RegionTailCountsResponse> {
+  const box = parseBbox(query.bbox);
+  if (!box) throw badRequest('bbox must be four numbers: west,south,east,north');
+  const { rows } = await pool.query<{ kind_id: number; type: string | null; count: number; ids: number[] }>(
+    regionTailCountsQuery(query.includeChildren !== 'false', box),
+    [regionId, box.west, box.south, box.east, box.north, query.zoom],
+  );
+  return {
+    counts: rows.map(row => ({ kindId: row.kind_id, type: row.type, count: row.count })),
+    ids: [...new Set(rows.flatMap(row => row.ids))],
+  };
+}
 
 export async function getRegionTail(
   { params: { regionId }, query: q, caller }: {

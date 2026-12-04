@@ -90,6 +90,27 @@ describe('the tail in the region list', () => {
     expect(section).toMatchObject({ open: true, places: undefined });
   });
 
+  it('shows no regional number while the new view is being counted, or when that read failed', () => {
+    const options = {
+      groupNames: ['Places of worship'], kindIdOf, counts, kindTypes: new Map<string, string>(),
+      open: new Set<number>(), places: new Map<number, Experience[]>(), keepId: null,
+    };
+    expect(tailSections({ ...options, countState: 'pending' }).get('Places of worship')?.label)
+      .toBe('Counting shadowed places in this view…');
+    expect(tailSections({ ...options, countState: 'failed' }).get('Places of worship')?.label)
+      .toBe('Shadowed places could not be counted');
+  });
+
+  it('keeps an open card outside an otherwise empty view without claiming it is in the box', () => {
+    const sections = tailSections({
+      groupNames: ['Places of worship'], kindIdOf, counts: [], kindTypes: new Map(),
+      open: new Set([WORSHIP]), places: new Map([[WORSHIP, [SANTA_SABINA]]]), keepId: SANTA_SABINA.id,
+    });
+    expect(sections.get('Places of worship')).toMatchObject({
+      label: 'Shadowed place outside this view', places: [SANTA_SABINA],
+    });
+  });
+
   it('aims at a tail\'s place, and at a shown row before a tail\'s row of the same place', () => {
     const tails = new Map([['Places of worship', sectionFor(true)!]]);
     const shownElsewhere: KindGroup = { kindName: 'Towers', kindPriority: 7, experiences: [{ ...SANTA_SABINA, kind_id: 7 }] };
@@ -126,6 +147,13 @@ describe('withTailGroups', () => {
   it('adds the group of a selected place only a tail holds', () => {
     const groups = withTailGroups([museums], counts, new Set(['Art Museums', 'Places of worship']), [], SANTA_SABINA);
     expect(groups.map(group => group.kindName)).toEqual(['Art Museums', 'Places of worship']);
+  });
+
+  it('keeps an open tail in view when the main places of its kind are off screen', () => {
+    const groups = withTailGroups([], counts, new Set(['Places of worship']), [], null,
+      new Map([[WORSHIP, [SANTA_SABINA]]]));
+    expect(groups.map(group => group.kindName)).toEqual(['Places of worship']);
+    expect(groups[0].experiences).toEqual([]);
   });
 });
 

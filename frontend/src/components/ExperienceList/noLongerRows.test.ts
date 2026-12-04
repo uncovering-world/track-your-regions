@@ -47,12 +47,12 @@ describe("a kind's section in the region list", () => {
 
   it('gives a kind only a section holds a group of its own, in the kinds\' order', () => {
     const groups = [{ kindName: 'Monuments & memorials', kindPriority: 6, experiences: [SPIRE] }];
-    const withSections = withNoLongerGroups(groups, [LIVERPOOL, PILLAR], new Set(['Monuments & memorials']));
+    const withSections = withNoLongerGroups(groups, [LIVERPOOL, PILLAR]);
     expect(withSections.map(group => [group.kindName, group.experiences.length]))
       .toEqual([['World Heritage Sites', 0], ['Monuments & memorials', 1]]);
   });
 
-  it('adds no group for a kind the list holds but the view filtered away', () => {
-    expect(withNoLongerGroups([], [PILLAR], new Set(['Monuments & memorials']))).toEqual([]);
+  it('keeps an in-view section even when its kind has no main-list row in view', () => {
+    expect(withNoLongerGroups([], [PILLAR]).map(group => group.kindName)).toEqual(['Monuments & memorials']);
   });
 });
