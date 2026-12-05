@@ -1,5 +1,5 @@
 /**
- * Hook for managing user's visited experiences and locations
+ * Hook for managing user's visited experiences and their pins
  */
 
 import { useMemo, useCallback } from 'react';
@@ -7,14 +7,12 @@ import { useIsMutating, useQuery, useMutation, useQueryClient } from '@tanstack/
 import { useAuth } from './useAuth';
 import { invalidateVisitedStatus } from '../utils/queryInvalidation';
 import {
-  fetchExperienceVisitedStatus, fetchViewedTreasureIds, fetchVisitedExperienceIds, fetchVisitedLocationIds,
-  markAllLocationsVisited, markExperienceVisited, markLocationVisited, markTreasureViewed, unmarkAllLocationsVisited,
-  unmarkExperienceVisited, unmarkLocationVisited, unmarkTreasureViewed,
+  fetchViewedTreasureIds, fetchVisitedExperienceIds, markExperienceVisited, markPlacesVisited, markTreasureViewed,
+  unmarkExperienceVisited, unmarkPlacesVisited, unmarkTreasureViewed,
 } from '../api/visited';
 import { queryKeys } from '../api/queryKeys';
-import { noteRemovedVisits, noteTicked, writeOrigin } from '../components/shared/visitRemovals';
-import type { VisitedStatus } from '../api/visited';
-import type { WholeProgress } from '@tyr/shared/visits';
+import { noteRemovedVisits, noteTicked, pinRowKey, writeOrigin } from '../components/shared/visitRemovals';
+import type { VisitedStatus, WholeProgress } from '@tyr/shared/visits';
 
 /**
  * Hook for managing experience-level visited status (backward compatible)
@@ -97,42 +95,40 @@ export function useVisitedExperiences(kindId?: number) {
 }
 
 /**
- * Hook for managing location-level visited status (multi-location experiences).
- * `lineAt` is the row the date offered after a point's tick stands under,
- * where it is not the point's own (#2120): Discover's list row of the object.
+ * The visits on an object's pins (ADR-0232 decision 3): each pin is a place's,
+ * the object's own or one of its places', and its checkbox is a tick on that
+ * place, read from the same visit read as every other tick. A whole visited
+ * only through one of its places is visited and its own pin unticked
+ * (`pinTickedIds`): the City of Graz after one house. `lineAt` is the row the
+ * date offered after a tick stands under, where it is not the pin's own
+ * (#2120): Discover's list row of the object.
  */
-export function useVisitedLocations(experienceId?: number, lineAt?: number) {
+export function usePinVisits(lineAt?: number) {
   const { isAuthenticated, user } = useAuth();
   const queryClient = useQueryClient();
 
-  // Fetch visited location IDs
-  const { data, isLoading, refetch } = useQuery({
-    queryKey: queryKeys.visited.locations(user?.id, experienceId),
-    queryFn: () => fetchVisitedLocationIds(experienceId),
+  const { data } = useQuery({
+    queryKey: queryKeys.visited.experiences(user?.id, undefined),
+    queryFn: () => fetchVisitedExperienceIds(),
     enabled: isAuthenticated,
-    staleTime: 60000, // 1 minute
+    staleTime: 60000,
   });
+  const ticked = useMemo(() => new Set(data?.pinTickedIds || []), [data?.pinTickedIds]);
+  const isPinTicked = useCallback((placeId: number) => ticked.has(placeId), [ticked]);
 
-  // Convert to Set for O(1) lookup
-  const visitedLocationIdsSet = useMemo(() => {
-    return new Set(data?.visitedLocationIds || []);
-  }, [data?.visitedLocationIds]);
-
-  // Mark location as visited mutation
-  const markLocationVisitedMutation = useMutation({
+  const tickMutation = useMutation({
     mutationKey: queryKeys.visited.write,
-    mutationFn: markLocationVisited,
+    mutationFn: markExperienceVisited,
     onMutate: () => writeOrigin(user?.id, user?.createdAt),
-    onSuccess: (answer, locationId, origin) => {
-      noteTicked(lineAt ?? -locationId, answer.ticked, queryClient, origin);
+    onSuccess: (answer, placeId, origin) => {
+      noteTicked(lineAt ?? pinRowKey(placeId), answer.ticked, queryClient, origin);
       invalidateVisitedStatus(queryClient);
     },
   });
 
-  // Unmark location as visited mutation
-  const unmarkLocationVisitedMutation = useMutation({
+  const untickMutation = useMutation({
     mutationKey: queryKeys.visited.write,
-    mutationFn: unmarkLocationVisited,
+    mutationFn: unmarkExperienceVisited,
     onMutate: () => writeOrigin(user?.id),
     onSuccess: (answer, _variables, origin) => {
       noteRemovedVisits(answer.removed, queryClient, origin);
@@ -140,11 +136,11 @@ export function useVisitedLocations(experienceId?: number, lineAt?: number) {
     },
   });
 
-  // Mark locations of an experience as visited (optionally filtered by region)
-  const markAllLocationsMutation = useMutation({
+  // Every place an object shows, or those in a region, as one write.
+  const markAllMutation = useMutation({
     mutationKey: queryKeys.visited.write,
     mutationFn: ({ experienceId, regionId }: { experienceId: number; regionId?: number }) =>
-      markAllLocationsVisited(experienceId, regionId),
+      markPlacesVisited(experienceId, regionId),
     onMutate: () => writeOrigin(user?.id, user?.createdAt),
     onSuccess: (answer, { experienceId }, origin) => {
       noteTicked(experienceId, answer.ticked, queryClient, origin);
@@ -152,11 +148,10 @@ export function useVisitedLocations(experienceId?: number, lineAt?: number) {
     },
   });
 
-  // Unmark locations of an experience as visited (optionally filtered by region)
-  const unmarkAllLocationsMutation = useMutation({
+  const unmarkAllMutation = useMutation({
     mutationKey: queryKeys.visited.write,
     mutationFn: ({ experienceId, regionId }: { experienceId: number; regionId?: number }) =>
-      unmarkAllLocationsVisited(experienceId, regionId),
+      unmarkPlacesVisited(experienceId, regionId),
     onMutate: () => writeOrigin(user?.id),
     onSuccess: (answer, _variables, origin) => {
       noteRemovedVisits(answer.removed, queryClient, origin);
@@ -164,23 +159,14 @@ export function useVisitedLocations(experienceId?: number, lineAt?: number) {
     },
   });
 
-  // Check if a location is visited
-  const isLocationVisited = useCallback((locationId: number) => {
-    return visitedLocationIdsSet.has(locationId);
-  }, [visitedLocationIdsSet]);
-
   return {
-    visitedLocationIds: visitedLocationIdsSet,
-    visitedCount: data?.total || 0,
-    isLoading,
-    refetch,
-    markLocationVisited: markLocationVisitedMutation.mutate,
-    unmarkLocationVisited: unmarkLocationVisitedMutation.mutate,
-    markAllLocations: markAllLocationsMutation.mutate,
-    unmarkAllLocations: unmarkAllLocationsMutation.mutate,
-    isMarking: markLocationVisitedMutation.isPending || markAllLocationsMutation.isPending,
-    isUnmarking: unmarkLocationVisitedMutation.isPending || unmarkAllLocationsMutation.isPending,
-    isLocationVisited,
+    isPinTicked,
+    tickPin: tickMutation.mutate,
+    untickPin: untickMutation.mutate,
+    markAllPlaces: markAllMutation.mutate,
+    unmarkAllPlaces: unmarkAllMutation.mutate,
+    isMarking: tickMutation.isPending || markAllMutation.isPending,
+    isUnmarking: untickMutation.isPending || unmarkAllMutation.isPending,
   };
 }
 
@@ -231,30 +217,8 @@ export function useViewedTreasures(experienceId?: number) {
 }
 
 /**
- * Hook for fetching detailed visited status for a specific experience
- */
-export function useExperienceVisitedStatus(experienceId: number | null) {
-  const { isAuthenticated, user } = useAuth();
-
-  const { data, isLoading, refetch } = useQuery({
-    queryKey: queryKeys.visited.status(user?.id, experienceId),
-    queryFn: () => fetchExperienceVisitedStatus(experienceId!),
-    enabled: isAuthenticated && experienceId !== null,
-    staleTime: 60000,
-  });
-
-  return {
-    totalLocations: data?.totalLocations || 0,
-    visitedLocations: data?.visitedLocations || 0,
-    locations: data?.locations || [],
-    isLoading,
-    refetch,
-  };
-}
-
-/**
  * Whether any write of this traveller's visits is on its way: a tick or untick
- * of a place or a point, a mark or unmark of many, a seen work's venue. Every
+ * of a place or a pin, a mark or unmark of many, a seen work's venue. Every
  * control that writes a visit waits on it, so a second click never races the
  * first (#2120).
  */

@@ -18,6 +18,7 @@ describe('queryKeys', () => {
       [experience.picture(1, 9), experience.one(1)],
       [experience.locations(1), experience.locationsAll],
       [experience.locationsIn(1, 7), experience.locations(1)],
+      [experience.points(1), experience.locations(1)],
       [experience.contents(1), experience.contentsAll],
       [experience.curationLog(1), experience.curationLogAll],
       [experiences.byRegion(7), experiences.inRegion(7)],
@@ -32,7 +33,6 @@ describe('queryKeys', () => {
       [discover.regionCounts(1, 2), discover.regionCountsAll],
       [curation.reviewQueue({ q: 'x' }, 0, 0, 0), curation.reviewQueueAll],
       [visited.experiences(3, 1), visited.experiencesAll],
-      [visited.status(3, 1), visited.statusAll],
       [admin.syncLogs(0, 25), admin.syncLogsAll],
       [admin.wvImport.rematchStatus(9), admin.wvImport.rematchStatusAll],
     ];

@@ -21,6 +21,17 @@ vi.mock('../../utils/queryInvalidation', () => ({
 }));
 
 vi.mock('../../api/curation', () => ({
+  // The Location field reads this on open; its own test says what it shows. One
+  // point per object here, so the remount test below has a place to open.
+  fetchExperiencePoints: vi.fn(async (experienceId: number) => ({
+    experienceId,
+    points: [{
+      id: 100 + experienceId, experience_id: experienceId, place_id: experienceId, name: null, external_ref: null,
+      ordinal: 0, latitude: 34.84, longitude: 67.82, created_at: '2026-08-01T00:00:00Z',
+      approximate: null, curated_fields: [], in_region: true, own_point: true, curation_state: 'auto', refused_at: null,
+      image_url: null, image_credit: null, description: null, wikidata_item: null, wikipedia_url: null, is_part: false,
+    }],
+  }) satisfies ExperiencePointsResponse),
   fetchPlaceIdentifiers: vi.fn(async () => ({ experienceId: 0, identifiers: [] })),
   settlePlaceIdentifier: vi.fn(),
   separateKind: vi.fn(),
@@ -43,17 +54,6 @@ vi.mock('../../api/curation', () => ({
 }));
 vi.mock('../../api/experiences', () => ({
   fetchExperience: vi.fn(),
-  // The Location field reads this on open; its own test says what it shows. One
-  // place per object here, so the remount test below has a place to open.
-  fetchExperienceLocations: vi.fn(async (experienceId: number) => ({
-    experienceId, experienceName: '', totalLocations: 1, regionId: null,
-    locations: [{
-      id: 100 + experienceId, experience_id: experienceId, name: null, external_ref: null,
-      ordinal: 0, latitude: 34.84, longitude: 67.82, created_at: '2026-08-01T00:00:00Z',
-      approximate: null, curated_fields: [], in_region: true, own_point: true, curation_state: 'auto', refused_at: null,
-      image_url: null, image_credit: null, description: null, wikidata_item: null, wikipedia_url: null, is_part: false,
-    }],
-  }) satisfies ExperienceLocationsResponse),
 }));
 
 // Where a find comes from has its own test (SiteFindQuestions.test.tsx); here it
@@ -78,10 +78,10 @@ vi.mock('./PointPreviewDialog', () => ({
   ),
 }));
 
-import { fetchExperience, type Experience, type ExperienceLocationsResponse } from '../../api/experiences';
+import { fetchExperience, type Experience } from '../../api/experiences';
 import {
   editExperience, fetchExperienceStanding, fetchPlaceKinds, rejectExperience, removeExperienceFromRegion, setExperienceStanding,
-  unrejectExperience,
+  unrejectExperience, type ExperiencePointsResponse,
 } from '../../api/curation';
 import { ApiError } from '../../api/fetchUtils';
 import { invalidateExperiences } from '../../utils/queryInvalidation';

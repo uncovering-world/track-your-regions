@@ -21,7 +21,7 @@ import { TreasuresInsideChip } from '../shared/TreasuresInsideChip';
 import { FindsOnViewChip } from '../shared/FindsOnViewChip';
 import { PlaceSubtitle } from '../shared/PlaceSubtitle';
 import { VisitStatusMark } from '../shared/VisitStatusMark';
-import type { VisitedStatus } from '../../api/visited';
+import type { VisitedStatus } from '@tyr/shared/visits';
 import type { WholeProgress } from '@tyr/shared/visits';
 import { castGroupCount, placesCount, wholeCountLabel, type VisitCount } from '../shared/visitWords';
 

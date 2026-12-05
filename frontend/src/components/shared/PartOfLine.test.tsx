@@ -12,7 +12,7 @@ vi.mock('./PlaceLink', () => ({ PlaceLink: ({ place }: { place: { name: string }
 import { PartOfLine } from './PartOfLine';
 
 const SITE = {
-  id: 1175, name: 'Cathedral, Alcázar and Archivo de Indias in Seville', point_id: 41213, places: 3, kind_id: 1, regions: [],
+  id: 1175, name: 'Cathedral, Alcázar and Archivo de Indias in Seville', places: 3, kind_id: 1, regions: [],
 };
 
 describe("a part's line about its whole", () => {

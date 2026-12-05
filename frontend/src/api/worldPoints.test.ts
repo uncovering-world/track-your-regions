@@ -39,7 +39,7 @@ const markers: WorldPointsResponse = {
   count: 2,
   lng: [1, 2],
   lat: [3, 4],
-  locationId: [10, 11],
+  placeId: [10, 11],
   experienceId: [100, 101],
   name: ['Sybaris', null],
   experienceName: ['Sybaris', 'Victory Arch'],

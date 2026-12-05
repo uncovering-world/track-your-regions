@@ -42,7 +42,6 @@ import type { ExperienceLocation } from '../../api/experiences';
 import { claimLabel } from '../../utils/placeClaims';
 import { foldLabel } from '@tyr/shared/labels';
 import { filterParts, groupParts } from '../../utils/partGroups';
-import type { LocationWithVisitedStatus } from '../../api/visited';
 import { PointArticleLink } from '../shared/PointArticleLink';
 import type { VisitCount } from '../shared/visitWords';
 import { onRevealPlaces } from '../shared/wholeAsk';
@@ -59,13 +58,12 @@ type ListRow =
   | { kind: 'place'; loc: PanelLocation };
 
 /**
- * One place the object has, as a row in the section's location list: the visit
- * read's place, and the fields a curator has claimed on it, so the row can say
- * it is corrected.
+ * One place the object shows, as a row in the section's list: its pin, keyed
+ * by the place (ADR-0232 decision 3), whether the traveller ticked it, and the
+ * fields a curator has claimed on it, so the row can say it is corrected.
  */
-export type PanelLocation = Pick<
-  LocationWithVisitedStatus, 'id' | 'name' | 'ordinal' | 'longitude' | 'latitude' | 'isVisited'
-> & {
+export type PanelLocation = Pick<ExperienceLocation, 'id' | 'name' | 'longitude' | 'latitude'> & {
+  isVisited: boolean;
   curatedFields?: string[];
   externalRef?: string | null;
   /** Why the source placed it only roughly, which the row says (#1912). */

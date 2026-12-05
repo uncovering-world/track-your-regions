@@ -1453,11 +1453,17 @@ export interface VisitedExperienceIds {
      */
   visitedIds: number[];
   /**
-     * The wholes the reader ticked as a whole, without naming a part: "I was there, I don't remember which part". Not a whole showing a point of its own, where that tick is the point's (#2120).
+     * The wholes the reader ticked as a whole, without naming a part: "I was there, I don't remember which part". Not a whole showing a pin of its own, where that tick is the pin's (#2120).
      * @items.minimum -9007199254740991
      * @items.maximum 9007199254740991
      */
   wholeTickedIds: number[];
+  /**
+     * The places with a pin of their own the reader ticked themselves, which a pin's checkbox shows (ADR-0232 decision 3). A whole visited only through one of its places is visited and its own pin unticked.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  pinTickedIds: number[];
   /** Every whole the reader has been to, at any depth, with its count over its offered leaves (ADR-0206): the Struve Geodetic Arc after one station reads 1 of 34 in every region it is listed in, and ticked as a whole "? of 34". A whole with no offered leaf is not listed. */
   wholeProgress: VisitedExperienceIdsWholeProgressItem[];
   /**
@@ -1550,6 +1556,48 @@ export interface ExperienceVisitUnmarked {
      * @maximum 9007199254740991
      */
   experienceId: number;
+  removed: RemovedVisit[];
+}
+
+/**
+ * Every place of an object, or of it within a region, marked visited.
+ */
+export interface PlacesMarked {
+  success: true;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  experienceId: number;
+  /** The region the marking was limited to, or null for the whole object. */
+  regionId: number | null;
+  /**
+     * How many of its places the marking reached, those already visited included.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  placesMarked: number;
+  /** The places the marking gave a visit they did not have, each at its pin. */
+  ticked: TickedPlace[];
+}
+
+/**
+ * Every place of an object, or of it within a region, no longer marked visited.
+ */
+export interface PlacesUnmarked {
+  success: true;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  experienceId: number;
+  regionId: number | null;
+  /**
+     * How many places lost their tick, the object's own among them.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  placesUnmarked: number;
   removed: RemovedVisit[];
 }
 
@@ -1695,180 +1743,6 @@ export interface VisitsRestored {
      * @maximum 9007199254740991
      */
   restored: number;
-}
-
-/**
- * The same places, keyed by the object id.
- */
-export type VisitedLocationIdsByExperience = {[key: string]: number[]};
-
-/**
- * The places the reader has marked visited.
- */
-export interface VisitedLocationIds {
-  /**
-     * @items.minimum -9007199254740991
-     * @items.maximum 9007199254740991
-     */
-  visitedLocationIds: number[];
-  /** The same places, keyed by the object id. */
-  byExperience: VisitedLocationIdsByExperience;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  total: number;
-}
-
-export interface MarkLocationVisitedBody {
-  /** @maxLength 2000 */
-  notes?: string;
-}
-
-/**
- * A place marked visited, or its visit renewed.
- */
-export interface LocationVisitMarked {
-  success: true;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  locationId: number;
-  /** @nullable */
-  locationName: string | null;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  experienceId: number;
-  experienceName: string;
-  /**
-     * The visit's own row.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  id: number;
-  /** When the tick was made, not when the traveller was there: that is a trip's (#2120). */
-  marked_at: string | null;
-  /** @nullable */
-  notes: string | null;
-  /** The point's own place, at the point, when the tick gave it a visit it did not have: none when it only renewed one. */
-  ticked: TickedPlace[];
-}
-
-/**
- * A place no longer marked visited.
- */
-export interface LocationVisitUnmarked {
-  success: true;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  locationId: number;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  experienceId: number;
-  removed: RemovedVisit[];
-}
-
-/**
- * Whether the reader has been to an object: at it, or at any place below it at any depth, one since withdrawn included (ADR-0206).
- */
-export type VisitedStatus = typeof VisitedStatus[keyof typeof VisitedStatus];
-
-
-export const VisitedStatus = {
-  not_visited: 'not_visited',
-  visited: 'visited',
-} as const;
-
-/**
- * One place of an object, with whether the reader has been there.
- */
-export interface LocationWithVisitedStatus {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  id: number;
-  /** @nullable */
-  name: string | null;
-  /** Nullable, for the reason given on `ExperienceLocation.ordinal`. */
-  ordinal: number | null;
-  longitude: number;
-  latitude: number;
-  isVisited: boolean;
-  /** When the tick on its place was made, not when the traveller was there. */
-  markedAt: string | null;
-  /** @nullable */
-  notes: string | null;
-}
-
-/**
- * How far through an object's places the reader is, place by place.
- */
-export interface ExperienceVisitedStatusResponse {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  experienceId: number;
-  visitedStatus: VisitedStatus;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  totalLocations: number;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  visitedLocations: number;
-  locations: LocationWithVisitedStatus[];
-}
-
-/**
- * Every place of an object, or of it within a region, marked visited.
- */
-export interface AllLocationsMarked {
-  success: true;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  experienceId: number;
-  /** The region the marking was limited to, or null for the whole object. */
-  regionId: number | null;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  locationsMarked: number;
-  /** The places the marking gave a visit they did not have, each at the first of its points marked. */
-  ticked: TickedPlace[];
-}
-
-/**
- * Every place of an object, or of it within a region, no longer marked visited.
- */
-export interface AllLocationsUnmarked {
-  success: true;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  experienceId: number;
-  regionId: number | null;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  locationsUnmarked: number;
-  removed: RemovedVisit[];
 }
 
 /**
@@ -2530,7 +2404,7 @@ export const PointsDetail = {
 } as const;
 
 /**
- * The map's points, one array per field, all of them the same length.
+ * The map's pins, one per place, one array per field, all of them the same length.
  */
 export interface WorldPointsResponse {
   detail: PointsDetail;
@@ -2544,12 +2418,13 @@ export interface WorldPointsResponse {
   lng: number[];
   lat: number[];
   /**
-     * Markers only: the pin's identity, for hover and for opening a card.
+     * Markers only: the place whose pin it is, for hover and for opening a card. One pin per place (ADR-0232 decision 3).
      * @items.minimum -9007199254740991
      * @items.maximum 9007199254740991
      */
-  locationId?: number[];
+  placeId?: number[];
   /**
+     * Markers only: the object whose card the pin opens: the place itself, or the whole a part is shown by.
      * @items.minimum -9007199254740991
      * @items.maximum 9007199254740991
      */
@@ -2561,7 +2436,7 @@ export interface WorldPointsResponse {
   type?: (string | null)[];
   /** Markers only: every kind a place in more than one is offered in, in the kinds' display order; null for a place in one kind, which `kindId` names. */
   kinds?: WorldPointsResponseKindsItem[];
-  /** Markers only: whether the source placed the point only roughly (#1912), which the pin draws as a ring. */
+  /** Markers only: whether the source placed the place only roughly (#1912), which the pin draws as a ring. */
   approximate?: boolean[];
 }
 
@@ -3050,7 +2925,7 @@ export interface RegionTailCountsResponse {
 }
 
 /**
- * Why the source placed the point only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912).
+ * Why the source placed it only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912).
  */
 export type RegionExperienceLocationApproximate = typeof RegionExperienceLocationApproximate[keyof typeof RegionExperienceLocationApproximate] | null;
 
@@ -3061,63 +2936,62 @@ export const RegionExperienceLocationApproximate = {
 } as const;
 
 /**
- * One point as the map and the region list read it.
+ * One pin as the map and the region list read it.
  */
 export interface RegionExperienceLocation {
   /**
+     * The place whose pin this is: the object itself, or one of its leaves, such as a component of a serial site.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
   id: number;
   /**
+     * The object that shows the pin.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
   experience_id: number;
   /**
-     * The component the source names, such as one fort of a serial nomination.
+     * What the place is called; null for a component the list named nothing, which is labelled by its reference.
      * @nullable
      */
   name: string | null;
   /**
-     * The source's own reference, such as `1739-005` for UNESCO.
+     * The World Heritage list's reference of a component, such as `1739-005`.
      * @nullable
      */
   external_ref: string | null;
-  /** The point's place in the source's list, which orders the points and labels none of them (#528): two sources' lists on one place both start at 1. Null for a point waiting on its replacement to be published, and sorted last. */
-  ordinal: number | null;
   longitude: number;
   latitude: number;
-  /** Why the source placed the point only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912). */
+  /** Why the source placed it only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912). */
   approximate: RegionExperienceLocationApproximate;
-  created_at: string | null;
-  /** The fields a curator has claimed on the point, such as `name` and `location`, so a row can say it is corrected. */
+  /** The fields a curator has claimed on the place, such as `name` and `location`, so a row can say it is corrected. */
   curated_fields: string[];
-  /** Whether the point's own place is placed in the region the read was asked about. True where none was named. */
+  /** Whether the place is placed in the region the read was asked about. True where none was named. */
   in_region: boolean;
-  /** Present, and true, where the point is the object's own. Absent where the object shows it as the point of a place inside it, as a serial site shows its components' points (#2534). One point two listed objects share, such as Seville Cathedral's under the cathedral and under its World Heritage site, is one pin, which opens the object it is own to. Sent only when true, so the two thirds of a region's points that are parts' points carry no key. */
-  own_point?: true;
+  /** Present, and true, where the pin is the object's own. Absent where the object shows it as the pin of a place inside it, as a serial site shows its components (#2534). One place two listed objects show, such as Seville Cathedral under the cathedral and under its World Heritage site, is one pin, which opens the object it is own to. Sent only when true, so the parts' pins carry no key. */
+  own_pin?: true;
   /**
-     * The picture of the point of a serial site's part, the part place's own: a World Heritage component's Wikidata picture, a Commons file (#1270, #1946), or one a curator chose, which may be an /images/ path we host. Null where the part holds none and on a point of any other place, which holds none of its own (#2117); it then shows its object's picture.
+     * A part's own picture: a World Heritage component's Wikidata picture, a Commons file (#1270, #1946), or one a curator chose, which may be an /images/ path we host. Null where the part holds none and on any other pin, whose place shows its picture; it then shows its object's picture.
      * @nullable
      */
   image_url: string | null;
   /** Who took that picture, from the row the picture comes from. Null where there is no picture or no credit. */
   image_credit: ImageCredit | null;
   /**
-     * The English Wikipedia article of the point of a serial site's part, the part place's own, read off its Wikidata item (#1963). Never the site's. Null where the part holds none and on a point of any other place.
+     * A part's own English Wikipedia article, read off its Wikidata item (#1963). Never the whole's. Null where the part holds none and on any other pin.
      * @nullable
      */
   wikipedia_url: string | null;
   /**
-     * The leaf region the point lies in, with its ancestors, such as `Europe > France > Paris`. It is shown for a point outside the region on screen. Null where the point lies in no region of that world view.
+     * The leaf region the place lies in, with its ancestors, such as `Europe > France > Paris`. It is shown for a place outside the region on screen. Null where the place lies in no region of that world view.
      * @nullable
      */
   region_path: string | null;
 }
 
 /**
- * Every point of every object the region list shows, keyed by the object id.
+ * The pins of every object the region list shows, its own and its places', keyed by the object id.
  */
 export type RegionExperienceLocationsResponseLocationsByExperience = {[key: string]: RegionExperienceLocation[]};
 
@@ -3157,10 +3031,10 @@ export interface PlaceGround {
 export type RegionExperienceLocationsResponseGroundsByExperience = {[key: string]: PlaceGround};
 
 /**
- * The points of a region's objects, in one read rather than one per object.
+ * The pins of a region's objects, in one read rather than one per object.
  */
 export interface RegionExperienceLocationsResponse {
-  /** Every point of every object the region list shows, keyed by the object id. */
+  /** The pins of every object the region list shows, its own and its places', keyed by the object id. */
   locationsByExperience: RegionExperienceLocationsResponseLocationsByExperience;
   /** The ground of each of those objects that stands on its own outline or line, keyed by the object id; an object that holds a coordinate has none here. Its outline or line is the region's grounds read's, for the view (ADR-0241). */
   groundsByExperience: RegionExperienceLocationsResponseGroundsByExperience;
@@ -3233,8 +3107,6 @@ export type ExperienceDetailPartOf = {
      */
   id: number;
   name: string;
-  /** The part's own point: the id its whole's card opens it at. */
-  point_id: number | null;
   /** How many of the whole's places a reader is shown, while a reader may be sent to the whole; null where none may be (#2118). */
   places: number | null;
   /** The kind the whole is shown under, which a link to it in Discover needs. */
@@ -3670,8 +3542,8 @@ export interface ExperienceDetail {
   regions: ExperienceRegionRef[];
   /** The site this place is a part of (ADR-0100): the Temple of Karnak of Ancient Thebes. A part with no kind of its own is shown under its whole's kind. */
   part_of: ExperienceDetailPartOf;
-  /** Whether the place shows a point of its own a reader may see. On a whole, a tick on that point is a visit on the whole itself, as on the point named for the whole of the City of Graz beside its historic centre, so its card offers no separate "visited, not sure which part" (#2120). */
-  has_own_point: boolean;
+  /** Whether the place has a pin of its own (ADR-0218 decision 5). On a whole, a tick on that pin is a visit on the whole itself, as on an area its parts made, so its card offers no separate "visited, not sure which part" (#2120). A serial site shown by its parts has none. */
+  has_own_pin: boolean;
   /** How many offered leaves the place has, the N of a whole's "k of N" (ADR-0206): places below it at any depth with no parts of their own and a point a reader is shown, each counted once. The Struve Geodetic Arc counts 34. Null on a place with none, or a whole whose parts all wait for a curator. A work cast more than once counts its casts here, which no screen shows as "k of N" (`cast_group`). */
   leaf_count: number | null;
   /** A work cast more than once, a whole whose parts are its casts (ADR-0232 decision 4): Maman stands in Bilbao, Ottawa, London and Minato. Every cast is the work, so a visit to any marks it seen and no count is shown. */
@@ -3684,92 +3556,78 @@ export interface ExperienceDetail {
 }
 
 /**
- * Why the source placed the point only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912).
+ * Why the source placed it only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912).
  */
-export type ExperienceLocationWithStateApproximate = typeof ExperienceLocationWithStateApproximate[keyof typeof ExperienceLocationWithStateApproximate] | null;
+export type ExperienceLocationDetailApproximate = typeof ExperienceLocationDetailApproximate[keyof typeof ExperienceLocationDetailApproximate] | null;
 
 
-export const ExperienceLocationWithStateApproximate = {
+export const ExperienceLocationDetailApproximate = {
   'whole-minute': 'whole-minute',
   shared: 'shared',
 } as const;
 
 /**
- * Whether readers see the point yet. `pending` is shown to nobody but a curator until it is published. `auto` and `verified` are shown to readers.
+ * One pin as its object's own read serves it.
  */
-export type LocationCurationState = typeof LocationCurationState[keyof typeof LocationCurationState];
-
-
-export const LocationCurationState = {
-  pending: 'pending',
-  auto: 'auto',
-  verified: 'verified',
-} as const;
-
-/**
- * One point as its object's own read serves it, with where it stands at the gate.
- */
-export interface ExperienceLocationWithState {
+export interface ExperienceLocationDetail {
   /**
+     * The place whose pin this is: the object itself, or one of its leaves, such as a component of a serial site.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
   id: number;
   /**
+     * The object that shows the pin.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
   experience_id: number;
   /**
-     * The component the source names, such as one fort of a serial nomination.
+     * What the place is called; null for a component the list named nothing, which is labelled by its reference.
      * @nullable
      */
   name: string | null;
   /**
-     * The source's own reference, such as `1739-005` for UNESCO.
+     * The World Heritage list's reference of a component, such as `1739-005`.
      * @nullable
      */
   external_ref: string | null;
-  /** The point's place in the source's list, which orders the points and labels none of them (#528): two sources' lists on one place both start at 1. Null for a point waiting on its replacement to be published, and sorted last. */
-  ordinal: number | null;
   longitude: number;
   latitude: number;
-  /** Why the source placed the point only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912). */
-  approximate: ExperienceLocationWithStateApproximate;
-  created_at: string | null;
-  /** The fields a curator has claimed on the point, such as `name` and `location`, so a row can say it is corrected. */
+  /** Why the source placed it only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912). */
+  approximate: ExperienceLocationDetailApproximate;
+  /** The fields a curator has claimed on the place, such as `name` and `location`, so a row can say it is corrected. */
   curated_fields: string[];
-  /** Whether the point's own place is placed in the region the read was asked about. True where none was named. */
+  /** Whether the place is placed in the region the read was asked about. True where none was named. */
   in_region: boolean;
-  /** Present, and true, where the point is the object's own. Absent where the object shows it as the point of a place inside it, as a serial site shows its components' points (#2534). One point two listed objects share, such as Seville Cathedral's under the cathedral and under its World Heritage site, is one pin, which opens the object it is own to. Sent only when true, so the two thirds of a region's points that are parts' points carry no key. */
-  own_point?: true;
+  /** Present, and true, where the pin is the object's own. Absent where the object shows it as the pin of a place inside it, as a serial site shows its components (#2534). One place two listed objects show, such as Seville Cathedral under the cathedral and under its World Heritage site, is one pin, which opens the object it is own to. Sent only when true, so the parts' pins carry no key. */
+  own_pin?: true;
   /**
-     * The picture of the point of a serial site's part, the part place's own: a World Heritage component's Wikidata picture, a Commons file (#1270, #1946), or one a curator chose, which may be an /images/ path we host. Null where the part holds none and on a point of any other place, which holds none of its own (#2117); it then shows its object's picture.
+     * A part's own picture: a World Heritage component's Wikidata picture, a Commons file (#1270, #1946), or one a curator chose, which may be an /images/ path we host. Null where the part holds none and on any other pin, whose place shows its picture; it then shows its object's picture.
      * @nullable
      */
   image_url: string | null;
   /** Who took that picture, from the row the picture comes from. Null where there is no picture or no credit. */
   image_credit: ImageCredit | null;
   /**
-     * The English Wikipedia article of the point of a serial site's part, the part place's own, read off its Wikidata item (#1963). Never the site's. Null where the part holds none and on a point of any other place.
+     * A part's own English Wikipedia article, read off its Wikidata item (#1963). Never the whole's. Null where the part holds none and on any other pin.
      * @nullable
      */
   wikipedia_url: string | null;
-  curation_state: LocationCurationState;
-  /** Set where a curator turned this unread point down. The state cannot say so, because a refused point stays `pending`: publishing shows an unread point and refuses a turned-down one. */
-  refused_at: string | null;
   /**
-     * The short description of the point of a serial site's part, the part place's subtitle: a World Heritage component's Wikidata description (#1270). Null on a point of any other place. Served by the object's own read only, to keep the region feed light.
+     * A part's short description, its subtitle: a World Heritage component's Wikidata description (#1270). Null on any other pin.
      * @nullable
      */
   description: string | null;
   /**
-     * The Wikidata item this point is, where one is known (#1269), such as `Q3477679`; the point's card links to it (#1271).
+     * The Wikidata item a component is, where one is known (#1269), such as `Q3477679`; its card links to it (#1271).
      * @nullable
      */
   wikidata_item: string | null;
-  /** Whether the point is a serial site's part's. Only such a point has a picture and a description a curator corrects on it; a point of any other place shows its place's (#2117). */
+  /** Whether the pin is a part's, which shows its own picture and description. */
   is_part: boolean;
+  /** Whether the pin is a part a reader is not shown yet, on the read of a curator in scope (ADR-0025): its card says it waits for review. Always false on a reader's read. */
+  unread: boolean;
 }
 
 /**
@@ -3804,7 +3662,7 @@ export interface DrawnGround {
 }
 
 /**
- * An object's own points.
+ * Where a reader finds an object: its pin and its places'.
  */
 export interface ExperienceLocationsResponse {
   /**
@@ -3813,8 +3671,8 @@ export interface ExperienceLocationsResponse {
      */
   experienceId: number;
   experienceName: string;
-  /** In the source's order, with the points that have no place last. */
-  locations: ExperienceLocationWithState[];
+  /** The object's own pin and its places' pins, in the list's order of references, then by name. */
+  locations: ExperienceLocationDetail[];
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -3827,9 +3685,9 @@ export interface ExperienceLocationsResponse {
 }
 
 /**
- * The asked point's own picture, a serial site's part's among them (`pointPictureSql`); null where no point was asked or the place does not show it.
+ * The asked place's own picture, where the object shows it as one of its places, a serial site's part (`pinPictureSql`); null where no place was asked, the object itself was, or it does not show it.
  */
-export type ExperiencePicturePoint = {
+export type ExperiencePicturePart = {
   /**
      * A Commons file or a file we host; null where there is none.
      * @nullable
@@ -3847,8 +3705,8 @@ export interface ExperiencePicture {
   image_url: string | null;
   /** Whose photograph it is, shown with it; null where none was found. */
   image_credit: ImageCredit | null;
-  /** The asked point's own picture, a serial site's part's among them (`pointPictureSql`); null where no point was asked or the place does not show it. */
-  point: ExperiencePicturePoint;
+  /** The asked place's own picture, where the object shows it as one of its places, a serial site's part (`pinPictureSql`); null where no place was asked, the object itself was, or it does not show it. */
+  part: ExperiencePicturePart;
 }
 
 /**
@@ -4681,6 +4539,111 @@ export interface NewBadgesSeen {
      * @items.maximum 9007199254740991
      */
   recorded: number[];
+}
+
+/**
+ * Why the source placed it only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912).
+ */
+export type ExperiencePointApproximate = typeof ExperiencePointApproximate[keyof typeof ExperiencePointApproximate] | null;
+
+
+export const ExperiencePointApproximate = {
+  'whole-minute': 'whole-minute',
+  shared: 'shared',
+} as const;
+
+/**
+ * Whether readers see the point yet. `pending` is shown to nobody but a curator until it is published. `auto` and `verified` are shown to readers.
+ */
+export type LocationCurationState = typeof LocationCurationState[keyof typeof LocationCurationState];
+
+
+export const LocationCurationState = {
+  pending: 'pending',
+  auto: 'auto',
+  verified: 'verified',
+} as const;
+
+/**
+ * One stored point of an object, as a curator's point screen reads it.
+ */
+export interface ExperiencePoint {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  /**
+     * The object asked about, which shows the point.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  experience_id: number;
+  /**
+     * The place the point is stored on: a part's or a cast's, or the object's own. A reader's pin carries it as its id.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  place_id: number;
+  /**
+     * The component the source names, such as one fort of a serial nomination.
+     * @nullable
+     */
+  name: string | null;
+  /**
+     * The source's own reference, such as `1739-005` for UNESCO.
+     * @nullable
+     */
+  external_ref: string | null;
+  /** The point's place in the source's list; null for a point waiting on its replacement. */
+  ordinal: number | null;
+  longitude: number;
+  latitude: number;
+  /** Why the source placed it only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912). */
+  approximate: ExperiencePointApproximate;
+  created_at: string | null;
+  /** The fields a curator has claimed on the point, such as `name` and `location`. */
+  curated_fields: string[];
+  /** Always true: the curator's read names no region. */
+  in_region: boolean;
+  /** Present, and true, where the point is the object's own rather than a part's. */
+  own_point?: true;
+  /**
+     * The picture of a part's point, the part place's own.
+     * @nullable
+     */
+  image_url: string | null;
+  image_credit: ImageCredit | null;
+  /** @nullable */
+  wikipedia_url: string | null;
+  curation_state: LocationCurationState;
+  /** Set where a curator turned this unread point down. The state cannot say so, because a refused point stays `pending`: publishing shows an unread point and refuses a turned-down one. */
+  refused_at: string | null;
+  /**
+     * The part place's subtitle, on a part's point.
+     * @nullable
+     */
+  description: string | null;
+  /**
+     * The Wikidata item this point is, where one is known (#1269).
+     * @nullable
+     */
+  wikidata_item: string | null;
+  /** Whether the point is a serial site's part's. */
+  is_part: boolean;
+}
+
+/**
+ * An object's stored points, for a curator's point screens.
+ */
+export interface ExperiencePointsResponse {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  experienceId: number;
+  /** In the source's order, with the points that have no place last. */
+  points: ExperiencePoint[];
 }
 
 /**
@@ -11616,15 +11579,7 @@ export type GetUsersMeVisitedExperiencesIdsParams = {
   kindId?: number;
 };
 
-export type GetUsersMeVisitedLocationsIdsParams = {
-  /**
-   * @maximum 2147483647
-   * @exclusiveMinimum 0
-   */
-  experienceId?: number;
-};
-
-export type PostUsersMeExperiencesByExperienceIdMarkAllLocationsParams = {
+export type PostUsersMeVisitedExperiencesByExperienceIdPlacesParams = {
   /**
    * @maximum 2147483647
    * @exclusiveMinimum 0
@@ -11632,7 +11587,7 @@ export type PostUsersMeExperiencesByExperienceIdMarkAllLocationsParams = {
   regionId?: number;
 };
 
-export type DeleteUsersMeExperiencesByExperienceIdMarkAllLocationsParams = {
+export type DeleteUsersMeVisitedExperiencesByExperienceIdPlacesParams = {
   /**
    * @maximum 2147483647
    * @exclusiveMinimum 0
@@ -11830,7 +11785,7 @@ export type GetExperiencesByIdPictureParams = {
    * @maximum 2147483647
    * @exclusiveMinimum 0
    */
-  locationId?: number;
+  placeId?: number;
 };
 
 export type GetExperiencesCommemoratesSearchParams = {
@@ -14342,11 +14297,79 @@ export const getDeleteUsersMeVisitedExperiencesByExperienceIdUrl = (experienceId
 
 /**
  * Requires a signed-in caller.
- * @summary Remove the visited mark from an experience, keeping its location visits
+ * @summary Remove the visited mark from an experience, keeping its places' visits
  */
 export const deleteUsersMeVisitedExperiencesByExperienceId = async (experienceId: number, options?: Parameters<typeof apiFetch>[1]): Promise<ExperienceVisitUnmarked> => {
 
   return apiFetch<ExperienceVisitUnmarked>(getDeleteUsersMeVisitedExperiencesByExperienceIdUrl(experienceId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+export const getPostUsersMeVisitedExperiencesByExperienceIdPlacesUrl = (experienceId: number,
+    params?: PostUsersMeVisitedExperiencesByExperienceIdPlacesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/users/me/visited-experiences/${encodeURIComponent(String(experienceId))}/places?${stringifiedParams}` : `/api/users/me/visited-experiences/${encodeURIComponent(String(experienceId))}/places`
+}
+
+/**
+ * Requires a signed-in caller.
+ * @summary Mark every place an experience shows visited, or only those in one region
+ */
+export const postUsersMeVisitedExperiencesByExperienceIdPlaces = async (experienceId: number,
+    params?: PostUsersMeVisitedExperiencesByExperienceIdPlacesParams, options?: Parameters<typeof apiFetch>[1]): Promise<PlacesMarked> => {
+
+  return apiFetch<PlacesMarked>(getPostUsersMeVisitedExperiencesByExperienceIdPlacesUrl(experienceId,params),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export const getDeleteUsersMeVisitedExperiencesByExperienceIdPlacesUrl = (experienceId: number,
+    params?: DeleteUsersMeVisitedExperiencesByExperienceIdPlacesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/users/me/visited-experiences/${encodeURIComponent(String(experienceId))}/places?${stringifiedParams}` : `/api/users/me/visited-experiences/${encodeURIComponent(String(experienceId))}/places`
+}
+
+/**
+ * Requires a signed-in caller.
+ * @summary Unmark every place an experience shows, or only those in one region
+ */
+export const deleteUsersMeVisitedExperiencesByExperienceIdPlaces = async (experienceId: number,
+    params?: DeleteUsersMeVisitedExperiencesByExperienceIdPlacesParams, options?: Parameters<typeof apiFetch>[1]): Promise<PlacesUnmarked> => {
+
+  return apiFetch<PlacesUnmarked>(getDeleteUsersMeVisitedExperiencesByExperienceIdPlacesUrl(experienceId,params),
   {
     ...options,
     method: 'DELETE'
@@ -14599,196 +14622,6 @@ return apiFetch<VisitsRestored>(getPostUsersMeVisitsRestoreUrl(),
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(restoreVisitsBody)
-  }
-);}
-
-
-
-export const getGetUsersMeVisitedLocationsIdsUrl = (params?: GetUsersMeVisitedLocationsIdsParams,) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value))
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0 ? `/api/users/me/visited-locations/ids?${stringifiedParams}` : `/api/users/me/visited-locations/ids`
-}
-
-/**
- * Requires a signed-in caller.
- * @summary List the ids of offered locations the caller has visited, grouped by experience
- */
-export const getUsersMeVisitedLocationsIds = async (params?: GetUsersMeVisitedLocationsIdsParams, options?: Parameters<typeof apiFetch>[1]): Promise<VisitedLocationIds> => {
-
-  return apiFetch<VisitedLocationIds>(getGetUsersMeVisitedLocationsIdsUrl(params),
-  {
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-export const getPostUsersMeVisitedLocationsByLocationIdUrl = (locationId: number,) => {
-
-
-
-
-  return `/api/users/me/visited-locations/${encodeURIComponent(String(locationId))}`
-}
-
-/**
- * Requires a signed-in caller.
- * @summary Mark one location visited, which also marks its experience visited
- */
-export const postUsersMeVisitedLocationsByLocationId = async (locationId: number,
-    markLocationVisitedBody: MarkLocationVisitedBody, options?: Parameters<typeof apiFetch>[1]): Promise<LocationVisitMarked> => {
-
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return apiFetch<LocationVisitMarked>(getPostUsersMeVisitedLocationsByLocationIdUrl(locationId),
-  {
-    ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(markLocationVisitedBody)
-  }
-);}
-
-
-
-export const getDeleteUsersMeVisitedLocationsByLocationIdUrl = (locationId: number,) => {
-
-
-
-
-  return `/api/users/me/visited-locations/${encodeURIComponent(String(locationId))}`
-}
-
-/**
- * Requires a signed-in caller.
- * @summary Remove a location visit, and the experience visit when no visited location remains
- */
-export const deleteUsersMeVisitedLocationsByLocationId = async (locationId: number, options?: Parameters<typeof apiFetch>[1]): Promise<LocationVisitUnmarked> => {
-
-  return apiFetch<LocationVisitUnmarked>(getDeleteUsersMeVisitedLocationsByLocationIdUrl(locationId),
-  {
-    ...options,
-    method: 'DELETE'
-
-
-  }
-);}
-
-
-
-export const getGetUsersMeExperiencesByIdVisitedStatusUrl = (id: number,) => {
-
-
-
-
-  return `/api/users/me/experiences/${encodeURIComponent(String(id))}/visited-status`
-}
-
-/**
- * Requires a signed-in caller.
- * @summary Get how much of an experience the caller has visited, location by location
- */
-export const getUsersMeExperiencesByIdVisitedStatus = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<ExperienceVisitedStatusResponse> => {
-
-  return apiFetch<ExperienceVisitedStatusResponse>(getGetUsersMeExperiencesByIdVisitedStatusUrl(id),
-  {
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-export const getPostUsersMeExperiencesByExperienceIdMarkAllLocationsUrl = (experienceId: number,
-    params?: PostUsersMeExperiencesByExperienceIdMarkAllLocationsParams,) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value))
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0 ? `/api/users/me/experiences/${encodeURIComponent(String(experienceId))}/mark-all-locations?${stringifiedParams}` : `/api/users/me/experiences/${encodeURIComponent(String(experienceId))}/mark-all-locations`
-}
-
-/**
- * Requires a signed-in caller.
- * @summary Mark every offered location of an experience visited, or only those in one region
- */
-export const postUsersMeExperiencesByExperienceIdMarkAllLocations = async (experienceId: number,
-    params?: PostUsersMeExperiencesByExperienceIdMarkAllLocationsParams, options?: Parameters<typeof apiFetch>[1]): Promise<AllLocationsMarked> => {
-
-  return apiFetch<AllLocationsMarked>(getPostUsersMeExperiencesByExperienceIdMarkAllLocationsUrl(experienceId,params),
-  {
-    ...options,
-    method: 'POST'
-
-
-  }
-);}
-
-
-
-export const getDeleteUsersMeExperiencesByExperienceIdMarkAllLocationsUrl = (experienceId: number,
-    params?: DeleteUsersMeExperiencesByExperienceIdMarkAllLocationsParams,) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value))
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0 ? `/api/users/me/experiences/${encodeURIComponent(String(experienceId))}/mark-all-locations?${stringifiedParams}` : `/api/users/me/experiences/${encodeURIComponent(String(experienceId))}/mark-all-locations`
-}
-
-/**
- * Requires a signed-in caller.
- * @summary Unmark every location of an experience, or only those in one region
- */
-export const deleteUsersMeExperiencesByExperienceIdMarkAllLocations = async (experienceId: number,
-    params?: DeleteUsersMeExperiencesByExperienceIdMarkAllLocationsParams, options?: Parameters<typeof apiFetch>[1]): Promise<AllLocationsUnmarked> => {
-
-  return apiFetch<AllLocationsUnmarked>(getDeleteUsersMeExperiencesByExperienceIdMarkAllLocationsUrl(experienceId,params),
-  {
-    ...options,
-    method: 'DELETE'
-
-
   }
 );}
 
@@ -15413,7 +15246,7 @@ export const getGetExperiencesByRegionByRegionIdLocationsUrl = (regionId: number
 
 /**
  * A signed-in caller may get a different answer.
- * @summary List the map points of every experience in a region, subregions included by default
+ * @summary List the pins of every experience in a region and of its places, subregions included by default
  */
 export const getExperiencesByRegionByRegionIdLocations = async (regionId: number,
     params?: GetExperiencesByRegionByRegionIdLocationsParams, options?: Parameters<typeof apiFetch>[1]): Promise<RegionExperienceLocationsResponse> => {
@@ -15506,7 +15339,7 @@ export const getGetExperiencesByIdLocationsUrl = (id: number,
 
 /**
  * A signed-in caller may get a different answer.
- * @summary List an experience's points, marking which lie in a given region
+ * @summary List the pins of an experience and of its places, marking which lie in a given region
  */
 export const getExperiencesByIdLocations = async (id: number,
     params?: GetExperiencesByIdLocationsParams, options?: Parameters<typeof apiFetch>[1]): Promise<ExperienceLocationsResponse> => {
@@ -15944,6 +15777,31 @@ return apiFetch<NewBadgesSeen>(getPostExperiencesNewBadgesSeenUrl(),
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(newBadgesSeenBody)
+  }
+);}
+
+
+
+export const getGetExperiencesByIdPointsUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/points`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary List an experience's stored points with their state at the gate, for a curator's point screens
+ */
+export const getExperiencesByIdPoints = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<ExperiencePointsResponse> => {
+
+  return apiFetch<ExperiencePointsResponse>(getGetExperiencesByIdPointsUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
   }
 );}
 

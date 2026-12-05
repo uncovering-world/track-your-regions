@@ -10,7 +10,7 @@
  *
  * A part of a serial site (ADR-0100) is in no list either: it is reached
  * through its site, and its own address — a link to the Temple of Karnak —
- * moves to Ancient Thebes' card opened at the temple's point. A part that
+ * moves to Ancient Thebes' card opened at the temple's pin. A part that
  * holds a kind of its own keeps its card: the Karnak Temple Complex, once the
  * temple is merged into it, is a place of worship part of Ancient Thebes.
  *
@@ -27,14 +27,14 @@ import { queryKeys } from '../api/queryKeys';
 
 /**
  * The place a folded card now is: its id, and its name for the address's
- * slug; for a part, the site's, with the part's point to open it at.
+ * slug; for a part, the site's, with the part's pin to open it at.
  */
 export interface FoldedInto {
   id: number;
   name: string;
-  /** The part's point, which the site's card opens it at; null for a merge. */
+  /** The part's pin, its place's id, which the site's card opens it at; null for a merge. */
   pointId: number | null;
-  /** The part's name, for the point's slug. */
+  /** The part's name, for the pin's slug. */
   pointName?: string;
 }
 
@@ -59,7 +59,8 @@ export function useFoldedCard(id: number | null, missing: boolean): FoldedInto |
   // A part with a kind of its own is a place in its own right (ADR-0100 decision 2): its card is its own.
   if (data?.part_of && data.kinds.length === 0) {
     const { part_of: whole } = data;
-    return { id: whole.id, name: whole.name, pointId: whole.point_id, pointName: data.name };
+    // The part's card on its site is keyed by the part's place (`p/<part>`, ADR-0232 decision 3).
+    return { id: whole.id, name: whole.name, pointId: data.id, pointName: data.name };
   }
   if (data) return data.id === id ? null : { id: data.id, name: data.name, pointId: null };
   return isNotFound(error) ? null : undefined;

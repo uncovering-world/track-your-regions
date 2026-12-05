@@ -1,5 +1,4 @@
-import type { WholeProgress } from '@tyr/shared/visits';
-import type { VisitedStatus } from '../../api/visited';
+import type { VisitedStatus, WholeProgress } from '@tyr/shared/visits';
 
 /**
  * What a place's own visit button reads, in Map mode's card and Discover's
@@ -20,8 +19,8 @@ export function placesNamed(progress: WholeProgress | undefined): boolean {
 
 /**
  * Whether a place's card offers "Visited, not sure which part" (#2120): a
- * whole whose detail read says it shows no point of its own. On a whole that
- * does, such as the City of Graz, a tick on that point is the whole's own
+ * whole whose detail read says it shows no pin of its own. On a whole that
+ * does, such as the City of Graz, a tick on that pin is the whole's own
  * visit, so its checkbox in the list of places says it, and more precisely.
  * Not while the detail read is on its way. Once the traveller named a place
  * of it, "1 of 34", it is not offered either, unless the whole's own tick
@@ -29,13 +28,13 @@ export function placesNamed(progress: WholeProgress | undefined): boolean {
  */
 export function offersWholeTick(
   place: { has_parts: boolean; cast_group?: boolean },
-  details: { has_own_point: boolean } | undefined,
+  details: { has_own_pin: boolean } | undefined,
   visit: { ticked: boolean; progress: WholeProgress | undefined },
 ): boolean {
   // A work cast more than once is ticked at the cast the traveller stood under:
   // there is no "not sure which" of a work every cast of which is the work.
   if (place.cast_group && !visit.ticked) return false;
-  return place.has_parts && details?.has_own_point === false && (visit.ticked || !placesNamed(visit.progress));
+  return place.has_parts && details?.has_own_pin === false && (visit.ticked || !placesNamed(visit.progress));
 }
 
 /** A count as a row, a card or a list header shows it, and the name it is read out by. */

@@ -35,7 +35,7 @@ import { ExperienceExpandedDetails } from './ExperienceExpandedDetails';
 import { PointCard } from '../shared/PointCard';
 import { VisitStatusMark } from '../shared/VisitStatusMark';
 import type { LocationRowData } from './LocationRow';
-import type { VisitedStatus } from '../../api/visited';
+import type { VisitedStatus } from '@tyr/shared/visits';
 import type { WholeProgress } from '@tyr/shared/visits';
 import { castGroupCount, placesCount, wholeCountLabel, type VisitCount } from '../shared/visitWords';
 import { LazyVisitDateLine } from '../shared/lazyVisitTrips';

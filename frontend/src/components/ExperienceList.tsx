@@ -45,16 +45,15 @@ import { useHoverActions } from '../hooks/useHoverContext';
 import { useAuth } from '../hooks/useAuth';
 import { useNewBadgeImpressions } from '../hooks/useNewBadgeImpressions';
 import { tailPins } from '../hooks/useRegionTail';
-import { useVisitedExperiences, useVisitedLocations, useVisitWritePending } from '../hooks/useVisitedExperiences';
+import { usePinVisits, useVisitedExperiences, useVisitWritePending } from '../hooks/useVisitedExperiences';
 import { useRegionLocations } from '../hooks/useRegionLocations';
 import { fetchExperienceKinds, type Experience, type ExperienceTreasure, type NoLongerMark } from '../api/experiences';
 import { unrejectExperience, removeExperienceFromRegion } from '../api/curation';
 import type { Reasoned } from './shared/ReasonMenu';
 import type { REGION_REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
 import { useNavigation } from '../hooks/useNavigation';
-import { locationLabel, pointOfRow } from '../utils/locationLabel';
 import { LazyAddExperienceDialog, LazyCurationDialog } from './shared/lazyCurationDialogs';
-import { PointPreviewDialog } from './shared/PointPreviewDialog';
+import { PinCorrectionDialog } from './shared/PinCorrectionDialog';
 import { WorkPreviewDialog } from './shared/WorkPreviewDialog';
 import { workToCorrect, type WorkToCorrect } from './shared/WorkCorrection';
 import type { LocationRowData } from './ExperienceList/LocationRow';
@@ -114,13 +113,8 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
   // Any visit write of this traveller on its way, a seen work's venue included:
   // every control that writes one waits on it (#2120).
   const isMutating = useVisitWritePending();
-  const {
-    markLocationVisited,
-    unmarkLocationVisited,
-    markAllLocations,
-    unmarkAllLocations,
-    isLocationVisited,
-  } = useVisitedLocations();
+  // A row of a card's places is a pin, and its box a tick on the pin's place.
+  const { tickPin, untickPin, markAllPlaces, unmarkAllPlaces, isPinTicked: isLocationVisited } = usePinVisits();
 
   // Batch-fetch all locations for all experiences in the region (single request)
   const { locationsByExperience, groundsByExperience, locationsResolved } = useRegionLocations(regionId);
@@ -397,22 +391,22 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
     }
   }, [toggleSelectedExperience, triggerFlyTo, expectFlight, expectCardMove, openFrom]);
 
-  const handleLocationVisitedToggle = useCallback((locationId: number, isVisited: boolean) => {
+  const handleLocationVisitedToggle = useCallback((placeId: number, isVisited: boolean) => {
     if (isVisited) {
-      unmarkLocationVisited(locationId);
+      untickPin(placeId);
     } else {
-      markLocationVisited(locationId);
+      tickPin(placeId);
     }
-  }, [markLocationVisited, unmarkLocationVisited]);
+  }, [tickPin, untickPin]);
 
   const handleToggleAllLocations = useCallback((experienceId: number, markAsVisited: boolean) => {
     const inRegion = regionId ?? undefined;
     if (markAsVisited) {
-      markAllLocations({ experienceId, regionId: inRegion });
+      markAllPlaces({ experienceId, regionId: inRegion });
     } else {
-      unmarkAllLocations({ experienceId, regionId: inRegion });
+      unmarkAllPlaces({ experienceId, regionId: inRegion });
     }
-  }, [markAllLocations, unmarkAllLocations, regionId]);
+  }, [markAllPlaces, unmarkAllPlaces, regionId]);
 
   // The place's own tick, the one Discover writes (#2120): a place of no parts
   // from its row, a whole only from its card, as one visit on the whole that
@@ -708,24 +702,12 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
           open (#583). The region is named so the batch that draws the pin refetches
           and the marker moves. */}
       {correctionTarget && (
-        <PointPreviewDialog
-          open
+        <PinCorrectionDialog
+          experience={correctionTarget.experience}
+          pin={correctionTarget.location}
+          regionId={regionId}
           onClose={closeCorrection}
-          name={locationLabel(pointOfRow(correctionTarget.location))}
-          latitude={correctionTarget.location.latitude}
-          longitude={correctionTarget.location.longitude}
-          correction={{
-            place: {
-              locationId: correctionTarget.location.id,
-              experienceId: correctionTarget.experience.id,
-              objectName: correctionTarget.experience.name,
-              name: correctionTarget.location.name,
-              latitude: correctionTarget.location.latitude,
-              longitude: correctionTarget.location.longitude,
-              regionId,
-            },
-            onDone: setCorrectionNotice,
-          }}
+          onDone={setCorrectionNotice}
         />
       )}
 

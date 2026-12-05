@@ -19,7 +19,7 @@ vi.mock('../../hooks/useAuth', () => ({ useAuth: () => ({ isAuthenticated: false
 
 /** One of the pile dwellings around the Alps, as the card lists it. */
 const see: LocationRowData = {
-  id: 4418, name: 'See', externalRef: '1363-061', ordinal: 0, isVisited: false, latitude: 47.5, longitude: 9.4,
+  id: 4418, name: 'See', externalRef: '1363-061', isVisited: false, latitude: 47.5, longitude: 9.4,
 };
 
 function renderRow(over: Partial<Parameters<typeof LocationRow>[0]> = {}) {

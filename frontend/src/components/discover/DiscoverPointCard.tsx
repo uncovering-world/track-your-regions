@@ -4,7 +4,7 @@
  */
 
 import { useAuth } from '../../hooks/useAuth';
-import { useVisitedLocations, useVisitWritePending } from '../../hooks/useVisitedExperiences';
+import { usePinVisits, useVisitWritePending } from '../../hooks/useVisitedExperiences';
 import { PointCard, type PointCardObject } from '../shared/PointCard';
 
 export function DiscoverPointCard({ experience, pointId, onBack, onOpenPoint, onPointGone }: {
@@ -15,9 +15,9 @@ export function DiscoverPointCard({ experience, pointId, onBack, onOpenPoint, on
   onPointGone: () => void;
 }) {
   const { isAuthenticated } = useAuth();
-  const { isLocationVisited, markLocationVisited, unmarkLocationVisited } = useVisitedLocations(experience.id, experience.id);
+  const { isPinTicked, tickPin, untickPin } = usePinVisits(experience.id);
   const visitWritePending = useVisitWritePending();
-  const visited = isLocationVisited(pointId);
+  const visited = isPinTicked(pointId);
   return (
     <PointCard
       object={experience}
@@ -27,7 +27,7 @@ export function DiscoverPointCard({ experience, pointId, onBack, onOpenPoint, on
       onPointGone={onPointGone}
       visited={isAuthenticated ? {
         isVisited: visited,
-        onToggle: () => (visited ? unmarkLocationVisited(pointId) : markLocationVisited(pointId)),
+        onToggle: () => (visited ? untickPin(pointId) : tickPin(pointId)),
         disabled: visitWritePending,
       } : null}
     />

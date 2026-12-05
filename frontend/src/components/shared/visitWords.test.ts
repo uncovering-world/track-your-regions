@@ -8,19 +8,19 @@ import { cardVisitCount, offersWholeTick, seenWorkWords, standsInWords, wholeCou
 
 const NOT_BEEN = { ticked: false, progress: undefined };
 const STRUVE = { has_parts: true };
-const SHOWS_ONLY_PARTS = { has_own_point: false };
+const SHOWS_ONLY_PARTS = { has_own_pin: false };
 
 describe('the whole tick on a card', () => {
   it('is offered on a whole that shows only its parts: the Struve Arc', () => {
-    expect(offersWholeTick({ has_parts: true }, { has_own_point: false }, NOT_BEEN)).toBe(true);
+    expect(offersWholeTick({ has_parts: true }, { has_own_pin: false }, NOT_BEEN)).toBe(true);
   });
 
   it("is not offered on a whole with a point of its own, whose tick is that point's: the City of Graz", () => {
-    expect(offersWholeTick({ has_parts: true }, { has_own_point: true }, NOT_BEEN)).toBe(false);
+    expect(offersWholeTick({ has_parts: true }, { has_own_pin: true }, NOT_BEEN)).toBe(false);
   });
 
   it('is not offered on a place of no parts, nor while the card is still reading', () => {
-    expect(offersWholeTick({ has_parts: false }, { has_own_point: false }, NOT_BEEN)).toBe(false);
+    expect(offersWholeTick({ has_parts: false }, { has_own_pin: false }, NOT_BEEN)).toBe(false);
     expect(offersWholeTick({ has_parts: true }, undefined, NOT_BEEN)).toBe(false);
   });
 

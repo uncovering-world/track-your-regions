@@ -175,6 +175,14 @@ export function drawRemovalIn(scope: unknown): void {
   else if (!Object.is(removal.scope, scope)) clearRemovedVisits();
 }
 
+/**
+ * The key a pin's row is offered a date under: its place's id, negated, so a
+ * part listed as a row of its own and as a pin of its site never shares one.
+ */
+export function pinRowKey(placeId: number): number {
+  return -placeId;
+}
+
 type TickHandler = (at: number, ticked: TickedPlace[], client: QueryClient, origin: WriteOrigin & { owner: number }) => void;
 let onTick: TickHandler | undefined;
 

@@ -17,11 +17,12 @@
  * visitor has been there. The way back is to the object, and the steps go
  * through the object's parts in the source's order.
  *
- * The part is read from the object's own points (`fetchExperienceLocations`),
- * the read the curator's list of places already caches: it carries the
- * description and the Wikidata item, which the region feed leaves out. A part
- * that read does not hold — withdrawn, hidden, or another object's — is said so
- * once the read has answered, and the caller drops it from the address.
+ * The part is read from the object's own pins (`fetchExperienceLocations`),
+ * keyed by the part's place (ADR-0232 decision 3), the read the card's list of
+ * places already caches: it carries the description and the Wikidata item,
+ * which the region feed leaves out. A part that read does not hold — withdrawn,
+ * hidden, or another object's — is said so once the read has answered, and the
+ * caller drops it from the address.
  */
 
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
@@ -40,6 +41,7 @@ import { safeHref } from '../../utils/safeHref';
 import { CopyNameButton } from './CopyButton';
 import { OpenInMapsLink } from './OpenInMapsLink';
 import { LazyTripsSection, LazyVisitDateLine } from './lazyVisitTrips';
+import { pinRowKey } from './visitRemovals';
 import { ApproximateLocationNote } from './ApproximateLocationNote';
 import { ImageCreditLine } from './ImageCreditLine';
 import { extractImageUrl, toThumbnailUrl } from '../../utils/imageUrl';
@@ -99,7 +101,7 @@ export function PointCard({
   // The parts a visitor sees, in the source's order: the read serves a curator
   // the unread ones too, and a step must not land on a part nobody else sees.
   const parts = useMemo(
-    () => (points.data?.locations ?? []).filter(loc => loc.curation_state !== 'pending'),
+    () => (points.data?.locations ?? []).filter(loc => !loc.unread),
     [points.data],
   );
   // The part itself may be one the read served only to a curator — unread under
@@ -109,7 +111,7 @@ export function PointCard({
   // The same article in the reader's first language ahead of English, where its item has one (#2209);
   // asked before the card's early return, as every hook is.
   const edition = useReaderEdition(point?.wikipedia_url);
-  const unread = point?.curation_state === 'pending';
+  const unread = point?.unread === true;
   // A step stays in what the caller is showing: from Riesi in Aargau, the next
   // part is Aargau's other one, not Port on Lake Geneva while the map stays put.
   const narrowed = steps && steps.ids.includes(pointId)
@@ -294,8 +296,8 @@ export function PointCard({
         )}
         {/* The trips are the part's own place's, where the traveller was: Sanahin
             Monastery's, not the site's (#2120). */}
-        {visited && !unread && <LazyVisitDateLine at={-pointId} />}
-        {visited && !unread && <LazyTripsSection experienceId={point.experience_id} />}
+        {visited && !unread && <LazyVisitDateLine at={pinRowKey(pointId)} />}
+        {visited && !unread && <LazyTripsSection experienceId={point.id} />}
       </Box>
     </Box>
   );

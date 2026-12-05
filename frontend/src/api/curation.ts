@@ -15,9 +15,10 @@ import type {
   LocationStateResult, ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, MergeProposalTakenBack, MergeUndone, NearbyPictures, AdmissionPinHandedBack, AdmissionPins, PinQuestionAnswered, PointHintSuggestions, PointItemTakenBack, PublishResult,
   ViewsChosen, ViewSuggestions, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswered, RefuseArrivalResult, RefuseContentsResult, RegionMembershipResult, UnrefuseContentsResult, WorkEditResult,
   WebsiteChecks, PointNamesakesAnswer, KeptOutOfKind, KindAddedToPlace, ArrivalAnsweredWithKind, PlaceKindStandings, PictureClasses,
-  CommemorationCandidate, ExperienceStandingResult, HeldPeriodAnswered, PlaceStanding,
+  CommemorationCandidate, ExperiencePointsResponse, ExperienceStandingResult, HeldPeriodAnswered, PlaceStanding,
 } from './client.generated';
 import {
+  getExperiencesByIdPoints,
   deleteExperiencesByIdAssignByRegionId, deleteExperiencesByIdRemoveFromRegionByRegionId,
   getExperiencesByIdCurationLog, patchExperiencesByIdEdit, patchExperiencesByIdWorksByTreasureIdEdit,
   patchExperiencesLocationsByLocationIdEdit, postExperiences, postExperiencesByIdAcceptSource,
@@ -64,8 +65,19 @@ export type {
   KeepOutOfKindBody, KeptOutOfKind, PlaceKindStanding, PlaceKindStandings,
   AddableKind, AddToKindBody, KindAddedToPlace, ArrivalKindBody, ArrivalAnsweredWithKind,
   CommemorationCandidate, EditExperienceBodyCommemoratesItem, EditExperienceBodyMakersItem,
-  ExperienceStandingResult, HeldPeriod, HeldPeriodAnswerBody, HeldPeriodAnswered, PlaceStanding, PlaceStandingBody,
+  ExperiencePoint, ExperiencePointsResponse, ExperienceStandingResult, HeldPeriod, HeldPeriodAnswerBody, HeldPeriodAnswered,
+  PlaceStanding, PlaceStandingBody,
 } from './client.generated';
+
+/**
+ * An object's stored points, its own and its places', with their state at the
+ * gate: what the place list of the curate dialog and a point correction still
+ * act on by a point's id, until they are keyed to the place (#2652). A reader's
+ * read names no point (`fetchExperienceLocations`).
+ */
+export async function fetchExperiencePoints(experienceId: number): Promise<ExperiencePointsResponse> {
+  return getExperiencesByIdPoints(experienceId);
+}
 
 /**
  * Reject an experience from a region: why, from the region act's reasons

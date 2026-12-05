@@ -57,14 +57,14 @@ const square = place(41070, 'Naqsh-e Jahan Square', SQUARES, 'Squares & streets'
 const bridge = place(40698, 'Øresund Bridge', BRIDGES, 'Bridges & engineering marvels', 'bridge');
 const mosque = place(14860, 'Shah Mosque', 4, 'Places of worship', 'mosque', { longitude: 51.6772, latitude: 32.6548 });
 const grounds = { [square.id]: SQUARE_GROUND, [bridge.id]: BRIDGE_GROUND };
-const ownPoint = { id: 901, longitude: 51.6773, latitude: 32.6582, own_point: true, in_region: true } as ExperienceLocation;
+const ownPin = { id: square.id, longitude: 51.6773, latitude: 32.6582, own_pin: true, in_region: true } as ExperienceLocation;
 
 describe('a place standing on its own outline or line', () => {
   it('is one pin, at the pin the database put on its ground, not at the point a source gave', () => {
-    const markers = buildExperienceMarkers([square], { [square.id]: [ownPoint] }, new Set(), null, undefined, grounds);
+    const markers = buildExperienceMarkers([square], { [square.id]: [ownPin] }, new Set(), null, undefined, grounds);
     expect(markers).toHaveLength(1);
     expect(markers[0]).toMatchObject({
-      experienceId: square.id, longitude: 51.6773, latitude: 32.6575, locationId: 901, ground: SQUARE_GROUND,
+      experienceId: square.id, longitude: 51.6773, latitude: 32.6575, locationId: square.id, ground: SQUARE_GROUND,
     });
   });
 
@@ -152,16 +152,15 @@ describe('a ground carries no name of its own (#2776)', () => {
   });
 });
 
-describe("a place standing on its ground, with two points of its own", () => {
-  // The Øresund Bridge's two points, the second also listed by a whole the
-  // bridge is a part of: both are drawn at the bridge's one pin.
-  const second = { id: 902, longitude: 12.85, latitude: 55.57, own_point: true, in_region: true } as ExperienceLocation;
-  const first = { ...second, id: 901, longitude: 12.80 } as ExperienceLocation;
+describe('a place standing on its ground that a whole lists as its part', () => {
+  // The Øresund Bridge, also listed by a whole it is a part of: one pin, the
+  // bridge's, whichever row is drawn first.
+  const own = { id: bridge.id, longitude: 12.85, latitude: 55.57, own_pin: true, in_region: true } as ExperienceLocation;
   const whole = place(9100, 'A whole the bridge is a part of', 1, 'World Heritage Sites', 'cultural', { has_parts: true });
-  const asPart = { id: 902, longitude: 12.85, latitude: 55.57, in_region: true } as ExperienceLocation;
-  const locations = { [bridge.id]: [first, second], [whole.id]: [asPart] };
+  const asPart = { id: bridge.id, longitude: 12.85, latitude: 55.57, in_region: true } as ExperienceLocation;
+  const locations = { [bridge.id]: [own], [whole.id]: [asPart] };
 
-  it("folds a whole's pin of its second point into its pin, whichever is drawn first", () => {
+  it("folds the whole's pin of the bridge into the bridge's pin, whichever is drawn first", () => {
     for (const order of [[bridge, whole], [whole, bridge]]) {
       const markers = buildExperienceMarkers(order, locations, new Set(), null, undefined, grounds);
       expect(markers).toHaveLength(1);
