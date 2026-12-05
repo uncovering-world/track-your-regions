@@ -230,6 +230,11 @@ A curator who opens a list to read the reasons must not answer by doing so.
   a list behind it is the button that opens it (`LanguagesButton`, `GuideArticlesButton`). A strip
   is hidden from a screen reader behind one sentence of what it shows. Use it for any new test a
   kind's rule reads; never a table of figures against a bar.
+  `RuleStage` keeps each selection step's outcome visible while its figures are folded and
+  reopens them independently. Nearby minimums and alternative comparisons are separate groups,
+  with their ALL/ONE requirement stated beside them. A guide/list route includes its required
+  readership strip. A saved decision, a measured threshold and an unavailable historic figure
+  remain distinct.
 
 The closure card is the example (`TimeProposalCard`, the mocks accepted on 2026-11-30 and
 2026-12-01). Before, it asked "Is Royal Museums of Fine Arts of Belgium closed?" over a reason and an
