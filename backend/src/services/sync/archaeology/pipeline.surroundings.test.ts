@@ -157,6 +157,8 @@ describe('Archaeology\'s sites in the frame (ADR-0179)', () => {
         editionsLine: 13,
         readersLine: 14097,
         guideLine: 0.5,
+        editionsMinimum: 2,
+        readersMinimum: 3000,
       },
     });
     expect(out.surroundingsSkipped).toBeUndefined();
@@ -270,6 +272,8 @@ describe('Archaeology\'s sites in the frame (ADR-0179)', () => {
         editionsLine: 5,
         readersLine: 9000,
         guideLine: 0.25,
+        editionsMinimum: 2,
+        readersMinimum: 3000,
       },
     });
   });

@@ -11,15 +11,16 @@ export function admissionMinimums(code: AdmissionCode, evidence: AdmissionEviden
   let readersResult: Minimum['result'] = 'passed';
   if (editionsFailed) readersResult = 'notRead';
   else if (readersFailed) readersResult = 'failed';
+  const legacyReadersLine = readersFailed ? figure(evidence.floor) : null;
   return [
     {
       signal: 'editions', value: figure(evidence.editions),
-      line: editionsFailed ? figure(evidence.floor) : null,
+      line: figure(evidence.editionsMinimum) ?? (editionsFailed ? figure(evidence.floor) : null),
       result: editionsFailed ? 'failed' : 'passed',
     },
     {
       signal: 'readers', value: editionsFailed ? null : figure(evidence.readers),
-      line: readersFailed ? figure(evidence.floor) : null,
+      line: editionsFailed ? null : figure(evidence.readersMinimum) ?? legacyReadersLine,
       result: readersResult,
     },
   ];

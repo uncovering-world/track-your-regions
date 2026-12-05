@@ -200,6 +200,23 @@ describe("a kind's rule as tests", () => {
     expect(screen.queryByText('at least 3,000')).toBeNull();
   });
 
+  it('shows saved successful minimums on the strips', () => {
+    renderTests({
+      ...AQUA_CLAUDIA,
+      nearby: {
+        ...AQUA_CLAUDIA.nearby!,
+        minimums: [
+          { signal: 'editions', value: 24, line: 2, result: 'passed' },
+          { signal: 'readers', value: 45_185, line: 2728, result: 'passed' },
+        ],
+      },
+    }, 'Nearby candidate');
+    expect(screen.getByText('at least 2')).toBeInTheDocument();
+    expect(screen.getByText('at least 2,728')).toBeInTheDocument();
+    expect(screen.getAllByText('Minimum passed.')).toHaveLength(2);
+    expect(screen.queryByText(/numeric minimum was not saved/)).toBeNull();
+  });
+
   it('shows the saved failed minimum and distinguishes an unreached check from a failed one', () => {
     renderTests({
       ...AQUA_CLAUDIA,
