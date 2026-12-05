@@ -98,16 +98,16 @@ describe('publishOutcomeFor', () => {
   it('names fields the way the card that asked did', () => {
     // The card's rows are labelled through `fieldLabel`, and the server answers with the
     // changeset's own names. A line confirming a click must not rename what it acted on:
-    // "countryNames applied" under a row headed "countries" reads as a second
+    // "location applied" under a row headed "coordinates" reads as a second
     // subject, and it is the schema talking on the one screen written to keep it quiet.
     const line = publishOutcomeFor(item, result({
-      appliedFields: ['countryNames', 'imageUrl'],
+      appliedFields: ['location', 'imageUrl'],
       claimedFieldsSkipped: ['name'],
     }));
 
-    expect(line).toContain('countries, picture applied');
+    expect(line).toContain('coordinates, picture applied');
     expect(line).toContain('name left as you wrote them');
-    expect(line).not.toContain('countryNames');
+    expect(line).not.toContain('location ');
     expect(line).not.toContain('imageUrl');
   });
 

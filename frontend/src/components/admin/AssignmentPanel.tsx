@@ -193,13 +193,15 @@ export function AssignmentPanel() {
         Region Assignment
       </Typography>
       <Typography color="text.secondary" sx={{ mb: 3 }}>
-        Assign experiences to regions based on spatial containment. A location is placed in the
-        smallest regions whose outline holds it, and every region above those gets it from the tree;
-        a larger region is tested directly only for a location no smaller region holds — so St
-        Peter's is listed under Vatican City and Europe, not under Italy. A sync already places
-        whatever moved during the run, so this is for the two cases it cannot settle by itself. The
-        ordinary one is that regions changed — their boundaries, or where they sit in the tree — and
-        every location has to be tested against them again. The other is that the placement at the
+        Assign experiences to regions by where they lie. A place is placed in the smallest regions
+        that hold its coordinate, the ones its own outline or line crosses, or the nearest one when
+        it lies just off a coast, and every region above those gets it from the tree; a larger
+        region is tested directly only for a coordinate no smaller region holds — so St Peter's is
+        listed under Vatican City and Europe, not under Italy. A serial site is also listed wherever
+        its parts are. A sync already places whatever moved during the run, so this is for the two
+        cases it cannot settle by itself. The ordinary one is that regions changed — their
+        boundaries, or where they sit in the tree — and every place has to be tested against them
+        again. The other is that the placement at the
         end of a run failed — the run then reports itself Partial and says so, and this is what it is
         asking for. Either way it rebuilds this world view's automatic assignments in one go:
         regions keep their assignments until it finishes, and a stop or a restart leaves them as
@@ -257,16 +259,12 @@ export function AssignmentPanel() {
               )}
               <Box sx={{ display: 'flex', gap: 3, mt: 2 }}>
                 <Box>
-                  <Typography variant="h5">{status.directAssignments || 0}</Typography>
-                  <Typography variant="caption" color="text.secondary">Direct</Typography>
+                  <Typography variant="h5">{status.groundRows || 0}</Typography>
+                  <Typography variant="caption" color="text.secondary">Ground rows</Typography>
                 </Box>
                 <Box>
-                  <Typography variant="h5">{status.ancestorAssignments || 0}</Typography>
-                  <Typography variant="caption" color="text.secondary">Ancestor</Typography>
-                </Box>
-                <Box>
-                  <Typography variant="h5">{status.totalAssignments || 0}</Typography>
-                  <Typography variant="caption" color="text.secondary">Total</Typography>
+                  <Typography variant="h5">{status.placeRows || 0}</Typography>
+                  <Typography variant="caption" color="text.secondary">Place rows</Typography>
                 </Box>
               </Box>
             </Box>

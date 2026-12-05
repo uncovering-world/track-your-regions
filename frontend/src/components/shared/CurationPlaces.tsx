@@ -111,14 +111,17 @@ const pinAdornment = (
 );
 
 export function CurationPlaces({
-  experienceId, experienceName, regionId, countryNames, objectMissingSince,
+  experienceId, experienceName, regionId, regionNames, objectMissingSince,
 }: {
   experienceId: number;
   experienceName: string;
   /** The region whose batch draws the pins, where the dialog was opened from a region's map. */
   regionId: number | null;
-  /** The countries the object counts in, for the one-place row's value line. */
-  countryNames?: string[] | null;
+  /**
+   * The regions the object is placed in, for the one-place row's value line:
+   * read from placement, never a stored country (ADR-0232 decision 5).
+   */
+  regionNames?: string[] | null;
   /**
    * Set where the source has stopped listing the *object*, which is a question of
    * its own and blocks the take-back under it (#859).
@@ -170,7 +173,7 @@ export function CurationPlaces({
           <SinglePlaceField
             place={single}
             label={label(single)}
-            countryNames={countryNames}
+            regionNames={regionNames}
             objectMissingSince={objectMissingSince}
             onOpen={setOpen}
           />
@@ -237,23 +240,23 @@ function NoPlaceField() {
 }
 
 /** The one place of a museum or a monument, as a field: where it is, and the way in. */
-function SinglePlaceField({ place, label, countryNames, objectMissingSince, onOpen }: {
+function SinglePlaceField({ place, label, regionNames, objectMissingSince, onOpen }: {
   place: ExperienceLocationWithState;
   label: string;
-  countryNames?: string[] | null;
+  regionNames?: string[] | null;
   /** The object's own withdrawal, which blocks the take-back under it — see `unseenReason`. */
   objectMissingSince?: string | null;
   onOpen: (place: ExperienceLocationWithState) => void;
 }) {
   const claim = claimLabel(place.curated_fields);
-  const countries = countryNames && countryNames.length > 0 ? ` · ${countryNames.join(', ')}` : '';
+  const where = regionNames && regionNames.length > 0 ? ` · ${regionNames.join(', ')}` : '';
   const unseen = unseenReason(place, objectMissingSince);
   return (
     <TextField
       label="Location"
       size="small"
       fullWidth
-      value={`${coordinate(place)}${countries}`}
+      value={`${coordinate(place)}${where}`}
       helperText={`${WHO_SEES_IT[unseen ?? 'seen']} Open it to see the pin, or to move or rename it.`}
       slotProps={{
         input: {

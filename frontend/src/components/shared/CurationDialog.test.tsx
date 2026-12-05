@@ -111,8 +111,7 @@ const bamiyan: Experience = {
   type: 'cultural',
   // World Heritage: the one kind whose type a curator can set in this dialog.
   kind_id: 1,
-  country_codes: ['AF'],
-  country_names: ['Afghanistan'],
+  leaf_region_names: ['Bamyan'],
   image_url: OLD_PICTURE,
   in_danger: true,
   longitude: 67.82,

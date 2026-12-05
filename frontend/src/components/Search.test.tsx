@@ -50,7 +50,7 @@ const RIJKSMUSEUM = {
   type: null,
   kind_id: 2,
   kind_name: 'Art Museums',
-  country_names: ['Netherlands'],
+  leaf_region_names: ['Noord-Holland'],
   image_url: null,
   longitude: 4.88,
   latitude: 52.36,
@@ -68,7 +68,7 @@ const ALHAMBRA = {
   id: 411,
   name: 'Alhambra',
   kind_name: 'World Heritage Sites',
-  country_names: ['Spain'],
+  leaf_region_names: ['Andalucía'],
   regions: [
     { id: 8001, name: 'Andalusia', world_view_id: 2, world_view_name: 'Wikivoyage Regions' },
   ],
@@ -80,7 +80,7 @@ const GREAT_BARRIER_REEF = {
   id: 412,
   name: 'Great Barrier Reef',
   kind_name: 'World Heritage Sites',
-  country_names: ['Australia'],
+  leaf_region_names: ['New South Wales'],
   regions: [],
 };
 

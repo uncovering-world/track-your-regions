@@ -192,9 +192,8 @@ describe('values as readers see them', () => {
     expect(change('metadata.wikidataQid', 'Q184427', 'Q1')).toBe('A different Wikidata item — check the name and the pin.');
   });
 
-  it('says tags and countries as lists of words', () => {
+  it('says tags as a list of words', () => {
     expect(said('tags', ['criterion_ii', 'in_danger'])).toBe('Exchange of influences, in danger');
-    expect(said('countryNames', ['France', 'Belgium'])).toBe('France, Belgium');
   });
 });
 
@@ -377,15 +376,6 @@ describe('what a change means, in one line', () => {
       .toBe('The outline was re-traced; the extent still reads 5.7 ha — look at the shape on the map · © OpenStreetMap contributors.');
   });
 
-  it('tells a spelling change of a country from a change of country', () => {
-    const names = { field: 'countryNames', old: ['United States of America'], new: ['United States'] };
-    expect(change('countryNames', names.old, names.new, { proposed: [names] }))
-      .toBe('Spelling only — the country is the same.');
-    const codes = { field: 'countryCodes', old: ['US'], new: ['CA'] };
-    expect(change('countryNames', ['United States'], ['Canada'], { proposed: [names, codes] }))
-      .toBe('The country changed — see the country codes row.');
-  });
-
   it('reads a boundary change as a factor, and a small move as a re-measurement', () => {
     expect(change('heritage.area', 100, 250)).toBe('Boundary grew ×2.5. An extension, or a correction.');
     expect(change('heritage.area', 250, 100)).toBe('Boundary shrank ×2.5. An extension, or a correction.');
@@ -439,7 +429,7 @@ describe('what a change means, in one line', () => {
   });
 
   it('marks the facts whose change is an event in the world, and only those', () => {
-    const events = ['heritage.danger', 'heritage.listing', 'location', 'countryCodes'];
+    const events = ['heritage.danger', 'heritage.listing', 'location'];
     events.forEach(field => expect(meaningOf(field).event, field).toBe(true));
     // An item arriving is the source's own id; only one replaced by another is an event (ADR-0129).
     expect(meaningOf('metadata.wikidataQid').event).toBe('replaced');

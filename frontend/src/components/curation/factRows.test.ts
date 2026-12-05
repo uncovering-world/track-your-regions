@@ -54,7 +54,7 @@ describe('rowsFor', () => {
     expect(rows.map(r => r.kind)).toEqual(['new', 'new', 'changed']);
     expect(rowsFor([{ field: 'metadata.website', old: 'https://www.louvre.fr', new: undefined }], NO_CONTEXT)[0].kind).toBe('removed');
     // An empty list is nothing, to a person.
-    expect(rowsFor([{ field: 'countryNames', old: [], new: ['France'] }], NO_CONTEXT)[0].kind).toBe('new');
+    expect(rowsFor([{ field: 'tags', old: [], new: ['criterion_ii'] }], NO_CONTEXT)[0].kind).toBe('new');
   });
 
   it('gives each local name a row of its own, and its own field to be answered by', () => {

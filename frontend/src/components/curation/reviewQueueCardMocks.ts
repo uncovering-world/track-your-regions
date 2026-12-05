@@ -81,7 +81,7 @@ export function resetCardMocks(mockedFetch: ReturnType<typeof vi.fn>): void {
   mockedExperience.mockReset().mockResolvedValue({
     id: 55, name: 'Museo Soumaya', subtitle: 'The Slim family collection.',
     description: null, image_url: null, latitude: 19.4406, longitude: -99.2047,
-    country_names: ['Mexico'], location_count: 1,
+    leaf_region_names: ['Ciudad de México'], location_count: 1,
   });
   mockedFetch.mockResolvedValue({
     missing: [MISSING], refused: [], conflicts: [CONFLICT], limit: 25,
