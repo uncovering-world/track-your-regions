@@ -9551,8 +9551,13 @@ The figures response includes `decision` and nearby `minimums`. `admissionMinimu
 saved reason's position in the rule: reaching comparison means both minimums passed, a
 readership refusal means the language minimum passed, and a language refusal leaves readership
 unchecked. Missing historic values and minimums stay null and are labelled *not recorded*; the
-current register is never substituted for them. The minimum checks replace `floorTest`'s failed
-minimum rows in the comparison list. This read changes no admission rule or stored catalogue row.
+current register is never substituted for them. `surroundingsVerdict` saves `editionsMinimum` and
+`readersMinimum` beside the figures once it reaches readership, for successful and failed checks
+alike: the actual year's readership floor, with the stay share applied for a held place. A language
+refusal already saves its minimum as `floor` and leaves readership unchecked. The next live run
+that judges the membership supplies these figures; older decisions keep their missing values.
+The minimum checks replace `floorTest`'s failed minimum rows in the comparison list and do not
+change admission rules.
 
 - **Fame in the world** (`world`): the place's Wikipedia languages and readers a year against the
   world bars of the run that last saw the membership (`last_seen_sync_log_id`,
