@@ -415,6 +415,35 @@
       "state": "pending"
     },
     {
+      "id": "point-reads",
+      "what": "a reader's read, route and visit keyed by a stored point; a reader finds a place at its pin and its parts' pins, and a visit is on a place (#2652 PR 7)",
+      "names": [
+        "VisitedLocationIds",
+        "LocationWithVisitedStatus",
+        "ExperienceVisitedStatusResponse",
+        "ExperienceLocationWithState",
+        "useVisitedLocations",
+        "useExperienceVisitedStatus",
+        "fetchVisitedLocationIds",
+        "fetchExperienceVisitedStatus",
+        "getVisitedLocationIds",
+        "getExperienceVisitedStatus",
+        "markAllLocationsVisited",
+        "unmarkAllLocationsVisited",
+        "markLocationVisitedBodySchema",
+        "visitedLocationIdsQuerySchema",
+        "markAllLocationsQuerySchema",
+        "claimableToReaderSql",
+        "showsOwnPointSql",
+        "regionPointDrawnSql",
+        "pointPlaceAtWriteSql"
+      ],
+      "pattern": "/visited-locations\\b|/mark-all-locations\\b|/visited-status\\b",
+      "slice": "S5",
+      "issue": 2652,
+      "state": "retired"
+    },
+    {
       "id": "place-source-id",
       "what": "a place's own source_id and external_id; a place belongs to no source and is found by its records' ids",
       "names": [
