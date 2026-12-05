@@ -69,8 +69,6 @@ const params = (externalId: string, name: string): ExperienceUpsertParams => ({
   tags: [],
   lon: 7.6857,
   lat: 45.0734,
-  countryCodes: [],
-  countryNames: [],
   imageUrl: null,
   metadata: { wikidataQid: externalId },
 });

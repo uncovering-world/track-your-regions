@@ -288,6 +288,48 @@
    "function": "place_shape_follows_records",
    "kind": "adr-held derivation",
    "adr": "ADR-0218 d3"
+  },
+  {
+   "trigger": "trg_place_regions_record_insert",
+   "table": "source_records",
+   "function": "place_regions_follow_new_records",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0232 d5"
+  },
+  {
+   "trigger": "trg_place_regions_record_update",
+   "table": "source_records",
+   "function": "place_regions_follow_changed_records",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0232 d5"
+  },
+  {
+   "trigger": "trg_place_regions_record_delete",
+   "table": "source_records",
+   "function": "place_regions_follow_old_records",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0232 d5"
+  },
+  {
+   "trigger": "trg_place_regions_leaf_insert",
+   "table": "whole_leaves",
+   "function": "place_regions_follow_new_leaves",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0232 d5"
+  },
+  {
+   "trigger": "trg_place_regions_leaf_update",
+   "table": "whole_leaves",
+   "function": "place_regions_follow_changed_leaves",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0232 d5"
+  },
+  {
+   "trigger": "trg_place_regions_leaf_delete",
+   "table": "whole_leaves",
+   "function": "place_regions_follow_old_leaves",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0232 d5"
   }
  ],
  "entry_points": [
@@ -296,6 +338,36 @@
    "does": "re-derives the standing of every place and membership whose open standing period has begun since it was last derived, so a place opens on its opening day with no write",
    "called_by": [
     "backend/src/services/standingSweep.ts (hourly)"
+   ]
+  },
+  {
+   "function": "refresh_place_shape_regions",
+   "does": "writes where each place's ground lies in one world view (its coordinate, outline, line, nearest leaf, or a record of shape none's kind records' points), each leaf with the regions above it",
+   "called_by": [
+    "backend/src/services/sync/regionAssignmentService.ts (placement: a run's moved places, a curator's re-place, the admin panel's Region Assignment)"
+   ]
+  },
+  {
+   "function": "refresh_place_regions",
+   "does": "rewrites the automatic experience_regions rows of the places given and every whole above them from where their ground lies, reading no geometry",
+   "called_by": [
+    "backend/src/services/sync/regionAssignmentService.ts (placement, after refresh_place_shape_regions)",
+    "backend/src/controllers/experience/curationRegionController.ts (a curator withdrawing a manual row)",
+    "backend/src/controllers/experience/placeMerge.ts (a merge moving a manual row)"
+   ]
+  },
+  {
+   "function": "point_regions",
+   "does": "answers which regions of a world view hold each point given, by placement's rule, and writes nothing",
+   "called_by": [
+    "backend/src/services/sync/regionAssignmentService.ts (regionsHoldingPoints: a review card asking where a proposed coordinate would be placed)"
+   ]
+  },
+  {
+   "function": "place_countries",
+   "does": "answers the countries a place is in, read from its placement in the base-layer world view, and writes nothing",
+   "called_by": [
+    "the backend readers that send a place's countries (backend/src/controllers/experience/kindSuggestions.ts and the other suggestion readers)"
    ]
   }
  ],
@@ -445,6 +517,18 @@
    "table": "record_geometries",
    "writer": "db/recordGeometryWriter.ts",
    "when": "Archaeology's run's write of the dig outline it read, under the place's lock, and the layer build's write of the lines of Bridges & engineering marvels and of the outlines of World Heritage sites and squares, locking the places it writes"
+  },
+  {
+   "table": "experience_regions",
+   "writer": "refresh_place_regions",
+   "reader": "db/readerPredicates.ts",
+   "when": "placement and the triggers that follow a whole's leaves and a kind record's gate write the automatic rows; a curator's manual row is written by curationRegionController.ts and manualExperienceController.ts"
+  },
+  {
+   "table": "experience_shape_regions",
+   "writer": "refresh_place_shape_regions",
+   "reader": "refresh_place_regions",
+   "when": "placement, for the places whose ground moved or for every place of a world view"
   }
  ],
  "column_writers": [

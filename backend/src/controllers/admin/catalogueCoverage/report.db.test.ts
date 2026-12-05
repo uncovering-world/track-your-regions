@@ -36,7 +36,7 @@ const QID = {
 } as const;
 
 /**
- * The fixture region's country is ZZ (#2406). A place its source puts in XA alone lies
+ * The fixture region's country is ZZ (#2406). A place its World Heritage record puts in XA alone lies
  * outside the reach, one in XA and ZZ stands on the border and stays, and one whose item
  * names a country with the code XB (P17, then P297) lies outside too.
  */
@@ -114,6 +114,19 @@ async function place(
      VALUES ($1, $2, $3, (SELECT external_id FROM experiences WHERE id = $1), $6, $4, $5)`,
     [id, kind.kind, kind.source, admission, state, kind.type],
   );
+}
+
+/**
+ * A World Heritage record naming the place's states parties (ADR-0232 decision 5), refused so it
+ * counts in no kind and offers the place nowhere else.
+ */
+async function statesParties(id: number, codes: string[]): Promise<void> {
+  const record = await pool.query<{ id: number }>(
+    `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curation_state)
+     VALUES ($1, 1, 1, $2, 'refused', 'verified') RETURNING id`,
+    [id, String(id)],
+  );
+  await pool.query('INSERT INTO record_heritage_inscriptions (record_id, states_parties) VALUES ($1, $2)', [record.rows[0].id, codes]);
 }
 
 async function work(externalId: string, venue: number): Promise<void> {
@@ -265,8 +278,8 @@ beforeAll(async () => {
   await place(PLACES.abroad, QID.abroad, AT.lon + 0.25, dig, 'admitted', 'verified');
   await place(PLACES.astride, QID.astride, AT.lon + 0.3, dig, 'admitted', 'verified');
   await place(PLACES.abroadByItem, QID.abroadByItem, AT.lon + 0.35, dig, 'admitted', 'verified');
-  await pool.query(`UPDATE experiences SET country_codes = '{XA}' WHERE id = $1`, [PLACES.abroad]);
-  await pool.query(`UPDATE experiences SET country_codes = '{XA,ZZ}' WHERE id = $1`, [PLACES.astride]);
+  await statesParties(PLACES.abroad, ['XA']);
+  await statesParties(PLACES.astride, ['XA', 'ZZ']);
   await clearEntities();
   for (const [id, entity] of Object.entries(ENTITIES)) {
     await pool.query('INSERT INTO workbench.wikidata_entities (id, sitelink_count, entity) VALUES ($1, 0, $2)', [id, JSON.stringify(entity)]);
@@ -392,7 +405,7 @@ describe('the coverage report on a real database', () => {
     expect([...region.unjudged, ...region.standing].map(place => place.wikidataId)).not.toContain(QID.offered);
   });
 
-  it('leaves out of the reach a place standing only in other countries than the region\'s, by its source\'s codes or its item\'s, and keeps one on the border (#2406)', () => {
+  it('leaves out of the reach a place standing only in other countries than the region\'s, by its World Heritage record\'s states parties or its item\'s, and keeps one on the border (#2406)', () => {
     const [region] = report.unnamed;
     const listed = [...region.unjudged, ...region.standing].map(place => place.wikidataId);
     expect(listed).toContain(QID.astride);

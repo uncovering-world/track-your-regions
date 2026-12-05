@@ -40,8 +40,6 @@ const record = (): ExperienceUpsertParams => ({
   tags: [],
   lon: PRAETORIUM.lon + 0.002,
   lat: PRAETORIUM.lat,
-  countryCodes: [],
-  countryNames: [],
   imageUrl: PICTURE,
   metadata: { wikidataQid: ITEM, imageCredit: { artist: 'Fixture photographer', license: 'CC BY-SA 4.0' } },
 });

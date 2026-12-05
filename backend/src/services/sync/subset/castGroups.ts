@@ -21,7 +21,6 @@ export interface CastItemReading {
   wkt: string;
   /** Where it stands, as the placement that holds is called — else the cast's own label. */
   name: string | null;
-  countryLabel: string | null;
   /** Every `P31` of the cast: what the group is read as, since its own class says only "group of casts". */
   classes: string[];
   /** Where the cast stands (`P276`, the placements that hold), as the live reader answers it. */
@@ -53,11 +52,10 @@ async function referrersOf(groups: string[]): Promise<Map<string, string[]>> {
   return out;
 }
 
-/** The labels the casts' readings need: the casts', their placements' and their countries'. */
+/** The labels the casts' readings need: the casts' and their placements'. */
 function termIdsOf(casts: Map<string, Kept>): string[] {
   const placements = [...casts.values()].flatMap(({ entity }) => itemsOf(bestStatements(entity.claims.P276)));
-  const countries = [...casts.values()].flatMap(({ entity }) => itemsOf(bestStatements(entity.claims.P17)));
-  return [...casts.keys(), ...placements, ...countries];
+  return [...casts.keys(), ...placements];
 }
 
 /**
@@ -74,15 +72,11 @@ function readingOf(id: string, claims: CompactEntity['claims'], terms: Map<strin
   const standing = itemsOf(placed.filter(s => !hasEnded(s)));
   if (placed.length && !standing.length) return null;
   const at = standing.length ? namingPart(standing) : null;
-  const country = itemsOf(bestStatements(claims.P17))
-    .flatMap(id => terms.get(id)?.label ?? [])
-    .sort((a, b) => a.localeCompare(b))[0] ?? null;
   return {
     qid: id,
     key,
     wkt,
     name: (at ? terms.get(at)?.label : undefined) ?? terms.get(id)?.label ?? null,
-    countryLabel: country,
     classes: itemsOf(bestStatements(claims.P31)),
     placements: standing,
   };

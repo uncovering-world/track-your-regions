@@ -32,6 +32,7 @@ import {
 } from './componentItemSuggestions.js';
 import { openProposalSql } from './reviewQueuePredicates.js';
 import { pointsShownSql } from '../../db/placePoints.js';
+import { placeCountryNamesSql } from '../../db/placeRegionNames.js';
 
 interface CandidateRow {
   proposalId: number;
@@ -101,7 +102,7 @@ async function openCandidates(
   experienceId: number,
 ): Promise<{ name: string; countries: string[]; candidates: CandidateRow[] } | null> {
   const result = await pool.query<{ name: string; countries: string[] | null; candidates: CandidateRow[] | null }>(
-    `SELECT e.name, e.country_names AS countries,
+    `SELECT e.name, ${placeCountryNamesSql('e.id')} AS countries,
             (SELECT jsonb_agg(jsonb_build_object(
                       'proposalId', p.id, 'pointName', el.name, 'pointRef', el.external_ref,
                       'lat', round(ST_Y(el.location)::numeric, 5), 'lon', round(ST_X(el.location)::numeric, 5),

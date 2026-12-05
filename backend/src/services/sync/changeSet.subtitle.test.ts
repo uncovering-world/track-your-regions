@@ -20,8 +20,6 @@ function snapshot(overrides: Partial<ExperienceSnapshot> = {}): ExperienceSnapsh
     tags: [],
     lon: 75.7,
     lat: 20.55,
-    countryCodes: ['IN'],
-    countryNames: ['India'],
     imageUrl: null,
     metadata: {},
     ...overrides,

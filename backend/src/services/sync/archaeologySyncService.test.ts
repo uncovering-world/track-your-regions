@@ -189,7 +189,6 @@ function museum(overrides: Partial<CollectedArchaeologyMuseum> = {}): CollectedA
     imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/British%20Museum.jpg',
     itemPictures: [],
     sitelinks: 93,
-    countryLabel: 'United Kingdom',
     articleUrl: 'https://en.wikipedia.org/wiki/British_Museum',
     website: 'https://www.britishmuseum.org/',
     type: 'museum',
@@ -216,7 +215,6 @@ function site(overrides: Partial<CollectedArchaeologySite> = {}): CollectedArcha
     imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Troy.jpg',
     itemPictures: [],
     sitelinks: 96,
-    countryLabel: 'Turkey',
     articleUrl: 'https://en.wikipedia.org/wiki/Troy',
     website: null,
     type: 'site',
@@ -760,7 +758,6 @@ describe('what the archaeology run writes', () => {
       // the word a reader filters by, and the column and the tag are that word.
       type: 'museum',
       tags: ['archaeology', 'museum'],
-      countryNames: ['United Kingdom'],
       // Admitted for its own fame: no find carried it over the line.
       admittedFor: null,
       tier: 'world',
@@ -799,7 +796,6 @@ describe('what the archaeology run writes', () => {
       // The kind's other type, and the word a reader filters by (#814).
       type: 'site',
       tags: ['archaeology', 'site'],
-      countryNames: ['Turkey'],
       // Text, as the source answered: PostGIS is where geometry is decided.
       boundaryWkt: 'POLYGON((26.23 39.95,26.24 39.95,26.24 39.96,26.23 39.96,26.23 39.95))',
       // A site enters on its own fame and is admitted for nothing else

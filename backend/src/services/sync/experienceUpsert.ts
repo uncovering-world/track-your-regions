@@ -144,8 +144,6 @@ export interface ExperienceUpsertParams {
    * is a place's own coordinate.
    */
   locationIsAnchor?: boolean;
-  countryCodes: string[];
-  countryNames: string[];
   imageUrl: string | null;
   /**
    * Every picture the item carries at its best rank, `imageUrl` among them, from a
@@ -276,26 +274,26 @@ const PLACE_SEEN = placeOfferedSql('e');
  */
 const REFUSED_WRITER = `(${GATE} AND ${OWN_REFUSED})`;
 /**
- * The upsert's form: the answer the locked read gave, bound as `$17` and read
+ * The upsert's form: the answer the locked read gave, bound as `$15` and read
  * off its own CTE, so every guard below and the membership arm read one value.
  */
 const HELD = '(SELECT held FROM hold)';
 
 /**
- * A new membership waits for a curator: one a curator must see first (`$35`,
+ * A new membership waits for a curator: one a curator must see first (`$33`,
  * `arrivesHeld`) whatever the source, and any other under a gated source,
  * but for an arrival whose place no longer stands and whose end its source
- * dates (`$38`, `entersGone`, ADR-0228).
+ * dates (`$36`, `entersGone`, ADR-0228).
  */
-const ARRIVES_HELD = '($35::boolean OR ((SELECT requires_curation FROM gate) AND NOT $38::boolean))';
+const ARRIVES_HELD = '($33::boolean OR ((SELECT requires_curation FROM gate) AND NOT $36::boolean))';
 /** A membership the statement inserted that the gate would have held, let in because its source dates its end. */
-const ENTERED_GONE = '(xmax = 0 AND $38::boolean AND (SELECT requires_curation FROM gate) AND NOT $35::boolean)';
+const ENTERED_GONE = '(xmax = 0 AND $36::boolean AND (SELECT requires_curation FROM gate) AND NOT $33::boolean)';
 
 /**
  * The part of the incoming metadata this run owns outright, as an object to
  * merge over whatever the guards above decided (#571).
  *
- * `$16` is `SYNC_OWNED_METADATA_KEYS`, bound rather than spelled into the
+ * `$14` is `SYNC_OWNED_METADATA_KEYS`, bound rather than spelled into the
  * statement so the key list stays one constant and no SQL is assembled by
  * concatenation. `jsonb_object_agg` over an empty set is NULL, which is what the
  * COALESCE is for; the presence guard is what keeps a source that sends none of
@@ -304,7 +302,7 @@ const ENTERED_GONE = '(xmax = 0 AND $38::boolean AND (SELECT requires_curation F
  */
 const SYNC_OWNED_SLICE = `COALESCE((
                  SELECT jsonb_object_agg(owned.k, EXCLUDED.metadata -> owned.k)
-                 FROM unnest($16::text[]) AS owned(k)
+                 FROM unnest($14::text[]) AS owned(k)
                  WHERE EXCLUDED.metadata ? owned.k
                ), '{}'::jsonb)`;
 
@@ -312,26 +310,25 @@ const SYNC_OWNED_SLICE = `COALESCE((
  * The keys of the incoming metadata a held row takes all the same (#1353): a
  * credit re-read for the same picture or arriving for it where the place holds
  * none (ADR-0151), a number re-measured by a little
- * (`passingMetadataKeys`, `changeSet.ts`). `$28`, worked out in TS from the
+ * (`passingMetadataKeys`, `changeSet.ts`). `$26`, worked out in TS from the
  * stored row read under the lock and filed by the diff with the same rule.
  */
 /**
  * Whether a held row takes the incoming value of a column all the same
- * (#1834): `$31`, the columns `passingColumns` (`changeSet.ts`) answers for the
+ * (#1834): `$29`, the columns `passingColumns` (`changeSet.ts`) answers for the
  * stored row read under the lock, by the rule the diff files them with.
  */
-const PASSES = (column: string): string => `('${column}' = ANY($31::text[]))`;
+const PASSES = (column: string): string => `('${column}' = ANY($29::text[]))`;
 
 const PASSING_SLICE = `COALESCE((
                  SELECT jsonb_object_agg(passed.k, EXCLUDED.metadata -> passed.k)
-                 FROM unnest($28::text[]) AS passed(k)
+                 FROM unnest($26::text[]) AS passed(k)
                  WHERE EXCLUDED.metadata ? passed.k
                ), '{}'::jsonb)`;
 
 /** Columns the diff reads. Declared once; the SQL below is built from them. */
 const SNAPSHOT_COLUMNS = [
-  'name', 'name_local', 'subtitle', 'description', 'tags',
-  'country_codes', 'country_names', 'image_url', 'metadata',
+  'name', 'name_local', 'subtitle', 'description', 'tags', 'image_url', 'metadata',
 ] as const;
 
 /**
@@ -515,8 +512,6 @@ function snapshotFromRow(row: Record<string, unknown>): ExperienceSnapshot {
     lon: Number(row.lon),
     lat: Number(row.lat),
     ...(row.lon == null ? { noCoordinate: true } : {}),
-    countryCodes: (row.country_codes as string[] | null) ?? null,
-    countryNames: (row.country_names as string[] | null) ?? null,
     imageUrl: (row.image_url as string | null) ?? null,
     metadata: (row.metadata as Record<string, unknown> | null) ?? null,
   };
@@ -540,8 +535,6 @@ function snapshotFromParams(
     lon: params.lon,
     lat: params.lat,
     locationIsAnchor: params.locationIsAnchor,
-    countryCodes: params.countryCodes,
-    countryNames: params.countryNames,
     imageUrl: params.imageUrl,
     metadata: params.metadata,
   };
@@ -958,28 +951,28 @@ async function writeUnderLock(
     `WITH gate AS (
       SELECT requires_curation FROM experience_sources WHERE id = $1
     ), hold AS (
-      SELECT $17::boolean AS held
+      SELECT $15::boolean AS held
     ), ins AS (
-      -- The place the lock found, by id ($19), or a new one. A COALESCE
+      -- The place the lock found, by id ($17), or a new one. A COALESCE
       -- rather than two statements so the guard arms below exist once:
       -- with an id bound the insert meets its own row and every arm decides,
       -- and nextval is evaluated only when there is none.
       INSERT INTO experiences (
         id, source_id, external_id, name, name_local, subtitle, description,
-        tags, location, country_codes, country_names, image_url, metadata,
+        tags, location, image_url, metadata,
         created_at, updated_at
       ) VALUES (
-        COALESCE($19::integer, nextval(pg_get_serial_sequence('experiences', 'id'))),
+        COALESCE($17::integer, nextval(pg_get_serial_sequence('experiences', 'id'))),
         $1, $2, $3, $4, $5, $6, $8,
         ST_SetSRID(ST_MakePoint($9, $10), 4326),
-        $11, $12, $13, $14,
+        $11, $12,
         NOW(), NOW()
       )
       ON CONFLICT (id) DO UPDATE SET
         -- A held row keeps each of these unless its rewrite passes the gate:
         -- typesetting alone for the texts, a subtitle where the place holds none
         -- (ADR-0133), and every rewrite of a field no reader is shown, the local
-        -- names and the countries (ADR-0139). A curator's claim keeps it always.
+        -- names (ADR-0139). A curator's claim keeps it always.
         name = CASE WHEN ${claimedSql('experiences', 'name')} OR (${HELD} AND NOT ${PASSES('name')})
                     THEN experiences.name ELSE EXCLUDED.name END,
         name_local = CASE WHEN ${claimedSql('experiences', 'name_local')} OR (${HELD} AND NOT ${PASSES('name_local')})
@@ -1007,12 +1000,8 @@ async function writeUnderLock(
         -- A short move passes the gate too (ADR-0140, the diff's 'short-move').
         location = CASE WHEN ${shownByPartsSql('experiences')} THEN NULL
                         WHEN ${claimedSql('experiences', 'location')} THEN experiences.location
-                        WHEN $27::boolean THEN EXCLUDED.location
+                        WHEN $25::boolean THEN EXCLUDED.location
                         WHEN ${HELD} AND NOT ${PASSES('location')} THEN experiences.location ELSE EXCLUDED.location END,
-        country_codes = CASE WHEN ${claimedSql('experiences', 'country_codes')} OR (${HELD} AND NOT ${PASSES('country_codes')})
-                             THEN experiences.country_codes ELSE EXCLUDED.country_codes END,
-        country_names = CASE WHEN ${claimedSql('experiences', 'country_names')} OR (${HELD} AND NOT ${PASSES('country_names')})
-                             THEN experiences.country_names ELSE EXCLUDED.country_names END,
         image_url = CASE WHEN ${claimedSql('experiences', 'image_url')} OR ${HELD} THEN experiences.image_url ELSE EXCLUDED.image_url END,
         -- A claim on this column is always per key -- 'metadata.website',
         -- 'metadata.wikipediaUrl' -- and re-applies just that key over whatever the
@@ -1046,7 +1035,7 @@ async function writeUnderLock(
                      THEN COALESCE(EXCLUDED.metadata, '{}'::jsonb) - 'imageCredit'
                      ELSE COALESCE(EXCLUDED.metadata, '{}'::jsonb) END) || COALESCE((
                  SELECT jsonb_object_agg(claimed.k, experiences.metadata -> claimed.k)
-                 FROM unnest($29::text[]) AS claimed(k)
+                 FROM unnest($27::text[]) AS claimed(k)
                  -- The keys the curator's per-key claims hold: worked out in
                  -- TS by claimedMetadataKeys from the row read under the lock,
                  -- the list the diff files as the curator's, so the two cannot
@@ -1101,25 +1090,25 @@ async function writeUnderLock(
              $1,
              $2,
              $7,
-             $18::varchar,
+             $16::varchar,
              CASE WHEN ${ARRIVES_HELD} THEN 'pending' ELSE 'auto' END,
              CASE WHEN ${ARRIVES_HELD} THEN NULL ELSE NOW() END,
-             $15, $15, NOW(),
-             $20, $21, $22, ST_SetSRID(ST_MakePoint($23, $24), 4326), $25::jsonb, $32::text, $26::text[], $33::text,
-             $34::jsonb, $36::text, $37::jsonb
+             $13, $13, NOW(),
+             $18, $19, $20, ST_SetSRID(ST_MakePoint($21, $22), 4326), $23::jsonb, $30::text, $24::text[], $31::text,
+             $32::jsonb, $34::text, $35::jsonb
         FROM ins
       ON CONFLICT (source_id, external_id) WHERE kind_id IS NOT NULL DO UPDATE SET
         tier = EXCLUDED.tier,
         -- The type within the kind is the membership's (ADR-0084), behind the
         -- membership's own claim and behind the gate, as the place's content is
-        -- -- except a type that is a word of the kind's vocabulary ($30), which
+        -- -- except a type that is a word of the kind's vocabulary ($28), which
         -- replaces none, a word outside it, or another of its words: the diff's
         -- 'type-outside-vocabulary' (ADR-0135) and 'type-within-vocabulary'
         -- (ADR-0193).
         type = CASE WHEN ${claimedSql(MEMBERSHIPS, 'type')} THEN ${MEMBERSHIPS}.type
-                    WHEN ${HELD} AND NOT ($30::text[] IS NOT NULL
+                    WHEN ${HELD} AND NOT ($28::text[] IS NOT NULL
                                           AND EXCLUDED.type IS NOT NULL
-                                          AND EXCLUDED.type = ANY($30::text[]))
+                                          AND EXCLUDED.type = ANY($28::text[]))
                     THEN ${MEMBERSHIPS}.type ELSE EXCLUDED.type END,
         pending_change_sync_log_id = CASE WHEN ${HELD}
                                          THEN ${MEMBERSHIPS}.pending_change_sync_log_id
@@ -1160,8 +1149,6 @@ async function writeUnderLock(
       JSON.stringify(written.tags),
       written.lon,
       written.lat,
-      written.countryCodes,
-      written.countryNames,
       written.imageUrl,
       JSON.stringify(written.metadata),
       syncLogId,

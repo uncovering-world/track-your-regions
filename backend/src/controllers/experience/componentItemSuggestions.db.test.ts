@@ -90,8 +90,8 @@ beforeEach(async () => {
     `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'A curator', 'curator') RETURNING id`, [CURATOR],
   )).rows[0].id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location, country_names)
-     VALUES ($1, 1, '9860', 'Component judgement fixture', ST_SetSRID(ST_MakePoint(22.87, 46.88), 4326), ARRAY['Romania'])`,
+    `INSERT INTO experiences (id, source_id, external_id, name, location)
+     VALUES ($1, 1, '9860', 'Component judgement fixture', ST_SetSRID(ST_MakePoint(22.87, 46.88), 4326))`,
     [SITE],
   );
   membershipId = (await pool.query<{ id: number }>(
@@ -129,7 +129,8 @@ describe("Jev's judgement of a site's candidate component items (#1272)", () => 
 
     expect(mockedAsk).toHaveBeenCalledTimes(1);
     const [state, questions] = mockedAsk.mock.calls[0];
-    expect(state).toEqual({ site: 'Component judgement fixture', countries: ['Romania'], kind: 'World Heritage Site' });
+    // Placed in no region here, so no country is read (ADR-0232 decision 5).
+    expect(state).toEqual({ site: 'Component judgement fixture', countries: [], kind: 'World Heritage Site' });
     expect(Object.keys(questions)).toEqual([`p${proposals.fort}`, `p${proposals.tower}`, `p${proposals.buciumi}`]);
     expect(questions[`p${proposals.tower}`].instructions).toContain('"Turnul Bologa" (Q98602)');
     expect(questions[`p${proposals.tower}`].instructions).toContain('stands 410 m from the point');

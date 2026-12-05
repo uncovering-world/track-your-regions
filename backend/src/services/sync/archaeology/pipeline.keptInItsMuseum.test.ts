@@ -37,22 +37,22 @@ function museums(): World {
   const w = world();
   w.museums[FLORENCE] = {
     label: 'National Archaeological Museum', classes: [ARCHAEOLOGICAL_MUSEUM, MUSEUM], sitelinks: 22,
-    lat: 43.776222, lon: 11.26225, countryLabel: 'Italy',
+    lat: 43.776222, lon: 11.26225,
   };
   w.museums[MEXICO_CITY] = {
     label: 'National Museum of Anthropology', classes: [NATIONAL_MUSEUM, ARCHAEOLOGICAL_MUSEUM, MUSEUM], sitelinks: 41,
-    lat: 19.426111, lon: -99.186111, countryLabel: 'Mexico',
+    lat: 19.426111, lon: -99.186111,
   };
   // Wikidata calls the Galleria Borghese an archaeological museum too, and
   // English Wikipedia files the Israel Museum under its country's: both are
   // admitted for their nature, so what keeps their works out is the date.
   w.museums[BORGHESE] = {
     label: 'Galleria Borghese', classes: [ART_MUSEUM, MUSEUM, ARCHAEOLOGICAL_MUSEUM], sitelinks: 45,
-    lat: 41.91421, lon: 12.492144, countryLabel: 'Italy',
+    lat: 41.91421, lon: 12.492144,
   };
   w.museums[ISRAEL_MUSEUM] = {
     label: 'Israel Museum', classes: [ART_MUSEUM, NATIONAL_MUSEUM], sitelinks: 88,
-    lat: 31.7725, lon: 35.204167, countryLabel: 'Israel',
+    lat: 31.7725, lon: 35.204167,
     articleUrl: 'https://en.wikipedia.org/wiki/Israel_Museum',
     categories: ['Archaeological museums in Israel', 'Art museums and galleries in Israel'],
     inNatureCategories: true,

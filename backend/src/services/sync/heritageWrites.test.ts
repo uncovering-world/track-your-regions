@@ -20,7 +20,7 @@ const gatedHeld = { gated: true, held: true, claimed: [] };
 
 /** What UNESCO's dataset reads of a listed site, inscribed in `year`. */
 const reading = (year: number, extra: Partial<HeritageReading> = {}): HeritageReading => ({
-  criteria: null, areaHa: null, listing: { from: day(year), ended: false, until: null, ending: null }, openStay: null, stated: null, ...extra,
+  criteria: null, areaHa: null, listing: { from: day(year), ended: false, until: null, ending: null }, openStay: null, stated: null, statesParties: null, ...extra,
 });
 
 describe('what the run writes of an inscription', () => {

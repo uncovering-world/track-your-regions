@@ -138,6 +138,8 @@ export async function delistedSites(statements: HeritageStatements, listed: Read
         listing: { from: designation.from, ended: true, until: designation.until, ending: 'delisted' },
         openStay: null,
         stated: historyOfSite(statements, site).stays,
+        // The dataset no longer holds a site struck off the List.
+        statesParties: null,
       } satisfies HeritageReading,
     };
     if (record) sites.push({ ...read, held: { recordId: record.recordId, experienceId: record.experienceId } });

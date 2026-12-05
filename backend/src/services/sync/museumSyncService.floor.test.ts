@@ -95,8 +95,7 @@ function museum(qid: string, works: string[]): CollectedMuseum {
       imageUrl: null, sitelinksCount: 30,
     })),
     details: {
-      museumQid: qid, museumLabel: 'Louvre Museum', description: null, lat: 48.86, lon: 2.34,
-      countryLabel: 'France', imageUrl: null, itemPictures: [], website: null, articleUrl: null,
+      museumQid: qid, museumLabel: 'Louvre Museum', description: null, lat: 48.86, lon: 2.34, imageUrl: null, itemPictures: [], website: null, articleUrl: null,
     },
   };
 }

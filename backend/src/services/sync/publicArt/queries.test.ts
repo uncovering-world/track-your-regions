@@ -4,7 +4,7 @@
  * globe it is on, and the facts pass grouped by entity.
  */
 
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import {
   fetchClassPool,
   fetchEntitiesByIds,
@@ -16,10 +16,6 @@ import {
 import type { SparqlFn } from '../wikidataQueries.js';
 import type { SparqlBinding } from '../wikidataUtils.js';
 import { answeringWith } from '../wikipediaEditionsFixture.js';
-
-// Where the point settles an open country is the database's question (countryByPoint.ts,
-// its own specs); here the parse is asked what it leaves open.
-vi.mock('./countryByPoint.js', () => ({ settleCountriesByPoint: async (entities: unknown) => entities }));
 
 const ENTITY = 'http://www.wikidata.org/entity/';
 const ref = (qid: string) => ({ value: `${ENTITY}${qid}` });
@@ -38,15 +34,15 @@ describe('fetchClassPool', () => {
   it('makes one entity of the rows an answer repeats', async () => {
     const rows: SparqlBinding[] = [
       { e: ref('Q185382'), eLabel: { value: 'Trevi Fountain' }, coord: { value: 'Point(12.4833 41.9009)' },
-        sl: { value: '68' }, img: { value: 'a.jpg' }, countryLabel: { value: 'Italy' } },
+        sl: { value: '68' }, img: { value: 'a.jpg' } },
       { e: ref('Q185382'), eLabel: { value: 'Trevi Fountain' }, coord: { value: 'Point(12.4833 41.9009)' },
-        sl: { value: '68' }, img: { value: 'b.jpg' }, countryLabel: { value: 'Italy' } },
+        sl: { value: '68' }, img: { value: 'b.jpg' } },
     ];
     const pool = await fetchClassPool(answer(rows), ['Q483453']);
     expect(pool).toHaveLength(1);
     expect(pool[0]).toMatchObject({
       qid: 'Q185382', label: 'Trevi Fountain', lat: 41.9009, lon: 12.4833, sitelinks: 68,
-      imageUrl: 'a.jpg', countryLabel: 'Italy', onEarth: true,
+      imageUrl: 'a.jpg', onEarth: true,
     });
   });
 
@@ -64,65 +60,47 @@ describe('fetchClassPool', () => {
     }
   });
 
-  it('names a work in several places in the country of the cast it is drawn at (#1533)', async () => {
-    // Louise Bourgeois's Maman (Q180887): four casts, each a P625 qualified with its host
-    // (P518), and four P17s tied to none of them, so the answer cross-multiplies the two.
-    // Tokyo's point is the most precisely written, so it is the one kept, and Japan is
-    // the last of the four countries, never the first.
-    const casts = [
-      ['Point(-2.932958 43.269189)', 'Q8692', 'Spain'], ['Point(-75.697277 45.429333)', 'Q1930', 'Canada'],
-      ['Point(-0.099333 51.507694)', 'Q84', 'United Kingdom'], ['Point(139.7296602 35.6610104)', 'Q190088', 'Japan'],
-    ];
-    const rows: SparqlBinding[] = casts.flatMap(([coord, host, hostCountry]) => casts.map(([, , country]) => ({
-      e: ref('Q180887'), eLabel: { value: 'Maman' }, coord: { value: coord }, sl: { value: '30' },
-      countryLabel: { value: country }, part: ref(host), partCountryLabel: { value: hostCountry },
-    })));
-    const [maman] = await fetchClassPool(answer(rows), ['Q860861']);
-    expect([maman.lat, maman.lon]).toEqual([35.6610104, 139.7296602]);
-    expect(maman.countryLabel).toBe('Japan');
-  });
-
   it('reads an edition\'s casts off its qualified points, each named for where it stands (#880)', async () => {
     const casts = [
-      ['Point(-2.932958 43.269189)', 'Q8692', 'Bilbao', 'Spain'], ['Point(-75.697277 45.429333)', 'Q1930', 'Ottawa', 'Canada'],
-      ['Point(-0.099333 51.507694)', 'Q84', 'London', 'United Kingdom'], ['Point(139.7296602 35.6610104)', 'Q190088', 'Minato', 'Japan'],
+      ['Point(-2.932958 43.269189)', 'Q8692', 'Bilbao'], ['Point(-75.697277 45.429333)', 'Q1930', 'Ottawa'],
+      ['Point(-0.099333 51.507694)', 'Q84', 'London'], ['Point(139.7296602 35.6610104)', 'Q190088', 'Minato'],
     ];
-    const rows: SparqlBinding[] = casts.flatMap(([coord, host, hostLabel, hostCountry]) => casts.map(([, , , country]) => ({
+    const rows: SparqlBinding[] = casts.map(([coord, host, hostLabel]) => ({
       e: ref('Q180887'), eLabel: { value: 'Maman' }, coord: { value: coord }, coordStatement: statementAt(coord), sl: { value: '30' },
-      countryLabel: { value: country }, part: ref(host), partLabel: { value: hostLabel }, partCountryLabel: { value: hostCountry },
-    })));
+      part: ref(host), partLabel: { value: hostLabel },
+    }));
     const [maman] = await fetchClassPool(answer(rows), ['Q860861']);
     expect(maman.casts).toEqual([
-      { key: keyAt('Point(-2.932958 43.269189)'), lat: 43.269189, lon: -2.932958, placeQid: 'Q8692', placeLabel: 'Bilbao', countryLabel: 'Spain' },
-      { key: keyAt('Point(-75.697277 45.429333)'), lat: 45.429333, lon: -75.697277, placeQid: 'Q1930', placeLabel: 'Ottawa', countryLabel: 'Canada' },
-      { key: keyAt('Point(-0.099333 51.507694)'), lat: 51.507694, lon: -0.099333, placeQid: 'Q84', placeLabel: 'London', countryLabel: 'United Kingdom' },
-      { key: keyAt('Point(139.7296602 35.6610104)'), lat: 35.6610104, lon: 139.7296602, placeQid: 'Q190088', placeLabel: 'Minato', countryLabel: 'Japan' },
+      { key: keyAt('Point(-2.932958 43.269189)'), lat: 43.269189, lon: -2.932958, placeQid: 'Q8692', placeLabel: 'Bilbao' },
+      { key: keyAt('Point(-75.697277 45.429333)'), lat: 45.429333, lon: -75.697277, placeQid: 'Q1930', placeLabel: 'Ottawa' },
+      { key: keyAt('Point(-0.099333 51.507694)'), lat: 51.507694, lon: -0.099333, placeQid: 'Q84', placeLabel: 'London' },
+      { key: keyAt('Point(139.7296602 35.6610104)'), lat: 35.6610104, lon: 139.7296602, placeQid: 'Q190088', placeLabel: 'Minato' },
     ]);
 
     // One qualified point is a place given precisely, not an edition.
     const [one] = await fetchClassPool(answer(rows.filter(row => row.part?.value.endsWith('Q1930'))), ['Q860861']);
     expect(one.casts).toBeUndefined();
     // Minato's point written twice, once rounded, is one cast at the precise
-    // point (the fold of ADR-0085); a cast whose place names no country is in none.
+    // point (the fold of ADR-0085).
     const again: SparqlBinding[] = [...rows, {
       e: ref('Q180887'), eLabel: { value: 'Maman' }, coord: { value: 'Point(139.73 35.66)' }, coordStatement: statementAt('Point(139.73 35.66)'), sl: { value: '30' },
-      countryLabel: { value: 'Spain' }, part: ref('Q190088'), partLabel: { value: 'Minato' }, partCountryLabel: { value: 'Japan' },
+      part: ref('Q190088'), partLabel: { value: 'Minato' },
     }, {
       e: ref('Q180887'), eLabel: { value: 'Maman' }, coord: { value: 'Point(126.9780 37.5665)' }, coordStatement: statementAt('Point(126.9780 37.5665)'), sl: { value: '30' },
-      countryLabel: { value: 'Spain' }, part: ref('Q8684'), partLabel: { value: 'Seoul' },
+      part: ref('Q8684'), partLabel: { value: 'Seoul' },
     }];
     const [folded] = await fetchClassPool(answer(again), ['Q860861']);
     expect(folded.casts).toHaveLength(5);
     expect(folded.casts!.filter(cast => cast.placeQid === 'Q190088')).toEqual([
-      { key: keyAt('Point(139.7296602 35.6610104)'), lat: 35.6610104, lon: 139.7296602, placeQid: 'Q190088', placeLabel: 'Minato', countryLabel: 'Japan' },
+      { key: keyAt('Point(139.7296602 35.6610104)'), lat: 35.6610104, lon: 139.7296602, placeQid: 'Q190088', placeLabel: 'Minato' },
     ]);
-    expect(folded.casts!.find(cast => cast.placeQid === 'Q8684')).toMatchObject({ placeLabel: 'Seoul', countryLabel: null });
+    expect(folded.casts!.find(cast => cast.placeQid === 'Q8684')).toMatchObject({ placeLabel: 'Seoul' });
     // Two parts named on one point — Minato and Roppongi Hills in it — are one cast, and
     // one point under two names is no edition.
     // The park's row arrives first: the name is the lowest-numbered part's, not the first row's.
     const twoNames: SparqlBinding[] = [['Q1071084', 'Roppongi Hills'], ['Q190088', 'Minato']].map(([host, label]) => ({
       e: ref('Q180887'), eLabel: { value: 'Maman' }, coord: { value: 'Point(139.7296602 35.6610104)' }, coordStatement: statementAt('Point(139.7296602 35.6610104)'), sl: { value: '30' },
-      countryLabel: { value: 'Japan' }, part: ref(host), partLabel: { value: label }, partCountryLabel: { value: 'Japan' },
+      part: ref(host), partLabel: { value: label },
     }));
     const [oneUnderTwoNames] = await fetchClassPool(answer(twoNames), ['Q860861']);
     expect(oneUnderTwoNames.casts).toBeUndefined();
@@ -135,45 +113,6 @@ describe('fetchClassPool', () => {
     }));
     const [altamira] = await fetchClassPool(answer(twice), ['Q839954']);
     expect(altamira.casts).toBeUndefined();
-  });
-
-  it('names the country a place is in today, not a state that is gone (#757)', async () => {
-    // The Stutthof camp (Q326193) is stated in Nazi Germany, its statement ended in 1945, and
-    // in Poland; the answer lists Nazi Germany first.
-    const at = { e: ref('Q326193'), eLabel: { value: 'Stutthof concentration camp' },
-      coord: { value: 'Point(19.1525 54.3292)' }, sl: { value: '50' } };
-    const rows = [
-      { ...at, countryLabel: { value: 'Nazi Germany' }, countryEnded: { value: '1945-05-08T00:00:00Z' } },
-      { ...at, countryLabel: { value: 'Poland' } },
-    ];
-    const [camp] = await fetchClassPool(answer(rows), ['Q152081']);
-    expect(camp.countryLabel).toBe('Poland');
-  });
-
-  it('keeps a gone country, and leaves the point to name the one the place is in (#757, #1564)', async () => {
-    // Mediolanum (Q729978) is stated in Ancient Rome alone: the parse keeps it rather than
-    // no country, and says no country stands, for its point in Milan to settle.
-    const rows = [{
-      e: ref('Q729978'), eLabel: { value: 'Mediolanum' }, coord: { value: 'Point(9.19 45.4642)' }, sl: { value: '40' },
-      country: ref('Q1747689'), countryLabel: { value: 'Ancient Rome' }, countryDissolved: { value: '-0026-01-16T00:00:00Z' },
-    }];
-    const [city] = await fetchClassPool(answer(rows), ['Q839954']);
-    expect(city.countryLabel).toBe('Ancient Rome');
-    expect(city.countryOptions).toEqual({ candidates: [{ qid: 'Q1747689', label: 'Ancient Rome' }], noneStands: true });
-  });
-
-  it('leaves two standing countries to the point, each with its item (#1564)', async () => {
-    // The Basilica of Sant'Ambrogio (Q1071570): Wikidata lists Russia (Q159) before Italy (Q38).
-    const at = { e: ref('Q1071570'), eLabel: { value: "Basilica of Sant'Ambrogio" },
-      coord: { value: 'Point(9.1756 45.4623)' }, sl: { value: '40' } };
-    const rows = [
-      { ...at, country: ref('Q159'), countryLabel: { value: 'Russia' } },
-      { ...at, country: ref('Q38'), countryLabel: { value: 'Italy' } },
-    ];
-    const [basilica] = await fetchClassPool(answer(rows), ['Q163687']);
-    expect(basilica.countryOptions).toEqual({
-      candidates: [{ qid: 'Q159', label: 'Russia' }, { qid: 'Q38', label: 'Italy' }], noneStands: false,
-    });
   });
 
   it('reads a coordinate on another globe as not on Earth', async () => {

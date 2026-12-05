@@ -33,6 +33,7 @@ import {
 } from './pointHintSuggestions.js';
 import { approximatePointAskedSql } from './reviewQueuePredicates.js';
 import { HINTS } from './reviewQueueApproximatePoints.js';
+import { placeCountryNamesSql } from '../../db/placeRegionNames.js';
 
 interface HintRow {
   locationId: number;
@@ -100,7 +101,7 @@ export function questionFor(hint: HintRow): JevChoiceAsked {
 
 async function openHints(experienceId: number): Promise<{ name: string; countries: string[]; hints: HintRow[] } | null> {
   const result = await pool.query<{ name: string; countries: string[] | null; hints: HintRow[] | null }>(
-    `SELECT e.name, e.country_names AS countries,
+    `SELECT e.name, ${placeCountryNamesSql('e.id')} AS countries,
             (SELECT jsonb_agg(jsonb_build_object(
                       'locationId', el.id, 'pointName', el.name, 'pointRef', el.external_ref, 'reason', ${pointRoughSql('el')},
                       'lat', round(ST_Y(el.location)::numeric, 5), 'lon', round(ST_X(el.location)::numeric, 5),

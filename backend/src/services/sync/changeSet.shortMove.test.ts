@@ -13,7 +13,7 @@ const ONTO_THE_MONUMENT = { lon: 23.729949, lat: 37.971083 };
 function snapshot(overrides: Partial<ExperienceSnapshot> = {}): ExperienceSnapshot {
   return {
     name: 'Choragic Monument of Lysicrates', nameLocal: {}, subtitle: null, description: null, type: null,
-    tags: [], ...STORED, countryCodes: ['GR'], countryNames: ['Greece'], imageUrl: null, metadata: {},
+    tags: [], ...STORED, imageUrl: null, metadata: {},
     ...overrides,
   };
 }

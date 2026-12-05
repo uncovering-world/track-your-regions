@@ -106,8 +106,8 @@ export interface ExperienceListRow extends PlacePosition {
   kind_name: string;
   kind_priority: number;
   kinds: PlaceKind[] | null;
-  country_codes: string[] | null;
-  country_names: string[] | null;
+  /** The base-layer leaf regions it is placed in, by name (`placeLeafRegionNamesSql`, ADR-0232 decision 5). */
+  leaf_region_names: string[] | null;
   image_url: string | null;
   image_credit: ImageCredit | null;
   created_at: Date | null;
@@ -144,8 +144,7 @@ export function experienceOf(row: ExperienceListRow): Experience {
     description_adapted: row.description_adapted,
     type: row.type,
     kind_id: row.kind_id,
-    country_codes: row.country_codes,
-    country_names: row.country_names,
+    leaf_region_names: row.leaf_region_names,
     image_url: row.image_url,
     image_credit: creditOf(row.image_credit),
     in_danger: row.in_danger,
@@ -200,8 +199,8 @@ export interface ExperienceDetailRow extends PlacePosition {
   description_source: TextSource | null;
   description_adapted: boolean;
   type: string | null;
-  country_codes: string[] | null;
-  country_names: string[] | null;
+  /** The base-layer leaf regions it is placed in, by name (`placeLeafRegionNamesSql`, ADR-0232 decision 5). */
+  leaf_region_names: string[] | null;
   image_url: string | null;
   image_credit: ImageCredit | null;
   metadata: Record<string, unknown> | null;
@@ -253,8 +252,7 @@ export function experienceDetailOf(
     description_source: row.description_source,
     description_adapted: row.description_adapted,
     type: row.type,
-    country_codes: row.country_codes,
-    country_names: row.country_names,
+    leaf_region_names: row.leaf_region_names,
     image_url: row.image_url,
     image_credit: creditOf(row.image_credit),
     metadata: row.metadata,
@@ -312,7 +310,8 @@ export interface SearchRow extends PlacePosition {
   kind_name: string;
   kind_priority: number;
   kinds: PlaceKind[] | null;
-  country_names: string[] | null;
+  /** The base-layer leaf regions it is placed in, by name (`placeLeafRegionNamesSql`, ADR-0232 decision 5). */
+  leaf_region_names: string[] | null;
   image_url: string | null;
   image_credit: ImageCredit | null;
   source_membership: Membership;
@@ -337,7 +336,7 @@ export function searchResultOf(row: SearchRow): ExperienceSearchResult {
     kind_name: row.kind_name,
     kind_priority: row.kind_priority,
     kinds: kindsOf(row.kinds),
-    country_names: row.country_names,
+    leaf_region_names: row.leaf_region_names,
     image_url: row.image_url,
     image_credit: creditOf(row.image_credit),
     source_membership: row.source_membership,

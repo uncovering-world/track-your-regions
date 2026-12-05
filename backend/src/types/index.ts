@@ -389,9 +389,6 @@ export const createManualExperienceBodySchema = z.object({
   latitude: z.number().min(-90).max(90),
   imageUrl: safeImageUrlSchema,
   tags: z.array(z.string().max(100)).max(50).optional(),
-  // One element each of the two VARCHAR arrays; the width is the element's.
-  countryCode: z.string().max(COLUMN_WIDTHS.experiences.country_codes).optional(),
-  countryName: z.string().max(COLUMN_WIDTHS.experiences.country_names).optional(),
   regionId: bodyRowIdSchema,
   /** The kind the curator files the place under; its source is the kind's own (#819). */
   kindId: bodyRowIdSchema,

@@ -29,6 +29,7 @@ import { dangerSelectSql } from './experienceDanger.js';
 import { findsOnViewCountSql } from './siteFinds.js';
 import { pointsShownSql } from '../../db/placePoints.js';
 import { castGroupSql, leafCountSql, showsPartsSql } from '../../db/visits.js';
+import { placeLeafRegionNamesSql } from '../../db/placeRegionNames.js';
 
 /**
  * Not rejected by a curator from any of the regions `regionsSql` selects
@@ -86,8 +87,8 @@ export function rowColumnsSql(
         -- And every kind the place is offered in, none of them the primary one
         -- (ADR-0084, #1245).
         ${placeKindsSql('e', !everyKind, true)} AS kinds,
-        e.country_codes,
-        e.country_names,
+        -- Where it is, by placement: what a curator's place line says (ADR-0232 decision 5).
+        ${placeLeafRegionNamesSql('e.id')} AS leaf_region_names,
         -- Whether it is a work cast more than once, seen at any one cast (ADR-0232 decision 4).
         ${castGroupSql('e.id')} AS cast_group,
         -- Whether it is a whole a reader is shown by its parts, whose visit is

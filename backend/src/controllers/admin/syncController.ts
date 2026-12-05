@@ -842,9 +842,8 @@ export async function getRegionAssignmentStatus(
     running: isRunning,
     status: status.status,
     statusMessage: status.statusMessage,
-    directAssignments: status.directAssignments,
-    ancestorAssignments: status.ancestorAssignments,
-    totalAssignments: status.directAssignments + status.ancestorAssignments,
+    groundRows: status.groundRows,
+    placeRows: status.placeRows,
     errors: status.errors,
     operation: operationAnswer(status.operation.progress),
   };

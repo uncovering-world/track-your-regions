@@ -42,7 +42,6 @@ export interface CastFixture {
   label: string;
   coord: string;
   at?: { qid: string; label: string; ended?: boolean };
-  country?: string;
   classes: string[];
 }
 
@@ -108,7 +107,6 @@ function castsOf(world: World, query: string): SparqlBinding[] {
       coordStatement: { value: `http://www.wikidata.org/entity/statement/${cast.qid}-c0ffee` }, cls: ref(cls),
       ...(cast.at ? { at: ref(cast.at.qid), atLabel: { value: cast.at.label } } : {}),
       ...(cast.at?.ended ? { ended: { value: '2001-01-01T00:00:00Z' } } : {}),
-      ...(cast.country ? { countryLabel: { value: cast.country } } : {}),
     }))));
 }
 

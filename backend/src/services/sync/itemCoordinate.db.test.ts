@@ -89,7 +89,7 @@ describe("a run's coordinate among its item's (ADR-0204)", () => {
     const outcome = await upsertExperienceRecord({
       sourceId: archaeology.id, externalId: MESSENE_ITEM, name: `Coordinate fixture ${MESSENE}`, nameLocal: {},
       subtitle: null, description: null, type: 'site', tags: [], ...BOT,
-      countryCodes: [], countryNames: [], imageUrl: null, metadata: {},
+      imageUrl: null, metadata: {},
     }, { dryRun: true });
 
     expect(outcome.location).toEqual(MAVROMATI);

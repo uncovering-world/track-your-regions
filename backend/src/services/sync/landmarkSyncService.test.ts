@@ -201,7 +201,7 @@ const mockedUpsert = upsertExperienceRecord as unknown as ReturnType<typeof vi.f
 function landmark(over: Partial<WikidataLandmark> = {}): WikidataLandmark {
   return {
     qid: 'Q337179', label: 'Freedom Monument', description: 'monument in Riga', lat: 56.95, lon: 24.11,
-    imageUrl: null, itemPictures: [], makers: [{ label: 'Kārlis Zāle', role: 'creator' }], sitelinks: 41, countryLabel: 'Latvia',
+    imageUrl: null, itemPictures: [], makers: [{ label: 'Kārlis Zāle', role: 'creator' }], sitelinks: 41,
     type: 'monument', classes: ['Q4989906'], artwork: false, articleUrl: null, website: null, ...over,
   };
 }
@@ -540,9 +540,9 @@ describe('public art in the place pass', () => {
     }));
     // Maman: the kept point is Minato's, the casts stand on three continents; London's cast left Wikidata's list.
     const casts = [
-      { key: 'Q180887$ottawa', name: 'Ottawa', lat: 45.429333, lon: -75.697277, countryLabel: 'Canada' },
-      { key: 'Q180887$bilbao', name: 'Bilbao', lat: 43.269189, lon: -2.932958, countryLabel: 'Spain' },
-      { key: 'Q180887$minato', name: 'Minato', lat: 35.6610104, lon: 139.7296602, countryLabel: 'Japan' },
+      { key: 'Q180887$ottawa', name: 'Ottawa', lat: 45.429333, lon: -75.697277 },
+      { key: 'Q180887$bilbao', name: 'Bilbao', lat: 43.269189, lon: -2.932958 },
+      { key: 'Q180887$minato', name: 'Minato', lat: 35.6610104, lon: 139.7296602 },
     ];
     vi.mocked(writeCasts).mockResolvedValue({
       // Ottawa's cast held a place already; Bilbao's and Minato's are new.
@@ -555,8 +555,7 @@ describe('public art in the place pass', () => {
       dryRun: false, syncLogId: 9, onLocationsChanged: vi.fn(), withdrawalSkippedReason: null,
     };
     const maman = landmark({
-      qid: 'Q180887', label: 'Maman', description: 'sculpture by Louise Bourgeois', lat: 35.6610104, lon: 139.7296602,
-      countryLabel: 'Japan', type: 'sculpture', casts,
+      qid: 'Q180887', label: 'Maman', description: 'sculpture by Louise Bourgeois', lat: 35.6610104, lon: 139.7296602, type: 'sculpture', casts,
     });
 
     const outcome = await config.processItem(maman, progress(), context);
@@ -565,8 +564,6 @@ describe('public art in the place pass', () => {
     // The work's record keeps the item's own point as its view, no anchor: the work holds no coordinate (none).
     expect(params.locationIsAnchor).toBeUndefined();
     expect([params.lat, params.lon]).toEqual([35.6610104, 139.7296602]);
-    // Every cast's country, in the casts' order.
-    expect(params.countryNames).toEqual(['Canada', 'Spain', 'Japan']);
     expect(writeCasts).toHaveBeenCalledWith(7, casts, { syncLogId: 9, sourceId: 3 });
     // Each cast's one point, under its key, on its own place; the cast that left
     // and the work itself hold none.
@@ -592,7 +589,7 @@ describe('public art in the place pass', () => {
     // The Gates of Hell: the one cast Wikidata names a point of stands at Heimplatz, Zurich.
     const mockedWrite = writeExperienceLocations as unknown as ReturnType<typeof vi.fn>;
     mockedWrite.mockResolvedValue({ unchanged: 0, needsAssignment: [], unoffered: 0, delta: NO_DELTA });
-    const cast = { key: 'Q1130434$zurich', name: 'Heimplatz', lat: 47.3700, lon: 8.5480, countryLabel: 'Switzerland' };
+    const cast = { key: 'Q1130434$zurich', name: 'Heimplatz', lat: 47.3700, lon: 8.5480 };
     vi.mocked(writeCasts).mockResolvedValue({ standing: [{ ...cast, placeId: 80, created: false }], left: [] });
     const config = await configOf();
     await config.fetchItems(progress(), []);
@@ -600,10 +597,9 @@ describe('public art in the place pass', () => {
       dryRun: false, syncLogId: 9, onLocationsChanged: vi.fn(), withdrawalSkippedReason: null,
     };
     const outcome = await config.processItem(landmark({
-      qid: 'Q1130434', label: 'The Gates of Hell', lat: 48.855, lon: 2.316, countryLabel: 'France', casts: [cast],
+      qid: 'Q1130434', label: 'The Gates of Hell', lat: 48.855, lon: 2.316, casts: [cast],
     }), progress(), context);
 
-    expect(mockedUpsert.mock.calls.at(-1)![0]).toMatchObject({ countryNames: ['Switzerland'] });
     expect(mockedWrite.mock.calls.map(call => call[0])).toEqual([80, 7]);
     expect(upsertSingleLocation).not.toHaveBeenCalled();
     // Its place stood before this run: nothing created.

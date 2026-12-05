@@ -6,16 +6,21 @@ import {
 import { pool } from './index.js';
 import { MEMBERSHIPS } from './membership.js';
 import { assignExperiencesToRegions, assignRegionsForExperiences } from '../services/sync/regionAssignmentService.js';
-import { getExperiencesByRegion } from '../controllers/experience/experienceQueryController.js';
+import { getExperienceRegionCounts, getExperiencesByRegion } from '../controllers/experience/experienceQueryController.js';
 import { getRegionExperienceLocations } from '../controllers/experience/experienceLocationController.js';
 import { unplacedAssertions } from '../controllers/admin/dataAssertions/unplacedAssertions.js';
-import { experiencesByRegionQuerySchema, regionLocationsQuerySchema } from '../types/index.js';
+import {
+  experienceRegionCountsQuerySchema, experiencesByRegionQuerySchema, regionLocationsQuerySchema,
+} from '../types/index.js';
 
 /**
  * A place's regions are one row per region, its parts' included, and each
  * row says whether a reader finds the place there (ADR-0197), against
- * PostgreSQL: the rows `refresh_place_regions()` writes after placement, and
- * the ones the triggers on a point's state and a part relation rewrite.
+ * PostgreSQL: the rows `refresh_place_regions()` writes after placement has
+ * placed each place by its ground (its coordinate, outline or line, ADR-0232
+ * decision 5), and the ones the triggers on a whole's leaves and a part
+ * relation rewrite. A point row still says whether a reader is shown a part
+ * (`whole_leaves.offered`); it never says where a place is.
  *
  * The fixture is a world view of its own: a root (9641) over two one-degree
  * leaves side by side, A (9642) and B (9643). A museum (9645) stands in A. A
@@ -40,7 +45,11 @@ const ISLAND = 9650;
 const BRIDGE = 9651;
 const OUTLINED = 9652;
 const ALTAR = 9653;
-const PLACES = [MUSEUM, SITE, PART_A, PART_B, FRONTIER, ISLAND, BRIDGE, OUTLINED, ALTAR];
+const TWICE = 9654;
+const WORK = 9655;
+const CAST_A = 9656;
+const CAST_B = 9657;
+const PLACES = [MUSEUM, SITE, PART_A, PART_B, FRONTIER, ISLAND, BRIDGE, OUTLINED, ALTAR, TWICE, WORK, CAST_A, CAST_B];
 const CURATOR = '00000000-0000-4000-8000-000000009640';
 
 const points: Record<number, number> = {};
@@ -110,6 +119,10 @@ async function listed(regionId: number): Promise<number[]> {
 const setPoint = (placeId: number, assignment: string) =>
   pool.query(`UPDATE experience_locations SET ${assignment} WHERE id = $1`, [points[placeId]]);
 
+/** A place's coordinate moved, as a run or a curator moves it; its point row stays where it was. */
+const moveTo = (placeId: number, lon: number, lat: number) =>
+  pool.query('UPDATE experiences SET location = ST_SetSRID(ST_MakePoint($2, $3), 4326) WHERE id = $1', [placeId, lon, lat]);
+
 beforeEach(async () => {
   await clear();
   await pool.query(
@@ -149,7 +162,7 @@ afterAll(async () => {
 });
 
 describe("a place's regions (ADR-0197)", () => {
-  it('puts a place in the leaf that holds its point and in every region above it', async () => {
+  it('puts a place in the leaf that holds its coordinate and in every region above it', async () => {
     expect(await rows(MUSEUM)).toEqual(offered(ROOT, LEAF_A));
     expect(await listed(LEAF_A)).toContain(MUSEUM);
   });
@@ -180,30 +193,31 @@ describe("a place's regions (ADR-0197)", () => {
     expect(await listed(LEAF_B)).toEqual([SITE]);
   });
 
-  it('holds a site none of whose parts a reader may see, and with no point on record, as fallback, listed for nobody', async () => {
-    // The read temple's point goes; the unread one is all the site shows.
+  it('holds a site none of whose parts a reader may see as fallback, listed for nobody, where its parts stand', async () => {
+    // The read temple's point goes, so no reader is shown it; its coordinate
+    // still says where it stands, for curators.
     await pool.query('DELETE FROM experience_locations WHERE id = $1', [points[PART_A]]);
 
-    expect(await rows(PART_A)).toEqual([]);
-    expect(await rows(SITE)).toEqual([[ROOT, 'fallback', 'auto'], [LEAF_B, 'fallback', 'auto']]);
+    expect(await rows(PART_A)).toEqual([[ROOT, 'fallback', 'auto'], [LEAF_A, 'fallback', 'auto']]);
+    expect(await rows(SITE)).toEqual([[ROOT, 'fallback', 'auto'], [LEAF_A, 'fallback', 'auto'], [LEAF_B, 'fallback', 'auto']]);
     expect(await listed(LEAF_A)).toEqual([MUSEUM]);
     expect(await listed(LEAF_B)).toEqual([]);
   });
 
-  it('drops the rows a point gave once a curator turns it down, the source withdraws it, or it is gone', async () => {
+  it("lists a part for curators only once its point is turned down, withdrawn or gone, and keeps it where its coordinate is", async () => {
+    // A point row says whether a reader is shown the part; where the part is
+    // is its own coordinate's, which none of these moves (ADR-0232 decision 5).
     await setPoint(PART_B, 'refused_at = NOW()');
-    expect(await rows(SITE)).toEqual(offered(ROOT, LEAF_A));
-    expect(await rows(PART_B)).toEqual([]);
-
-    await setPoint(PART_B, 'refused_at = NULL');
     expect(await rows(SITE)).toEqual([...offered(ROOT, LEAF_A), [LEAF_B, 'scope', 'auto']]);
+    expect(await rows(PART_B)).toEqual([[ROOT, 'fallback', 'auto'], [LEAF_B, 'fallback', 'auto']]);
 
     await setPoint(PART_A, 'missing_since = NOW()');
-    // Only the unread part is left standing, so the site falls back to it.
-    expect(await rows(SITE)).toEqual([[ROOT, 'fallback', 'auto'], [LEAF_B, 'fallback', 'auto']]);
+    // No part is shown, so the site falls back to where its parts stand.
+    expect(await rows(SITE)).toEqual([[ROOT, 'fallback', 'auto'], [LEAF_A, 'fallback', 'auto'], [LEAF_B, 'fallback', 'auto']]);
+    expect(await listed(LEAF_A)).toEqual([MUSEUM]);
 
     await setPoint(PART_A, "missing_since = NULL, existence = 'lost'");
-    expect(await rows(PART_A)).toEqual([]);
+    expect(await rows(PART_A)).toEqual([[ROOT, 'fallback', 'auto'], [LEAF_A, 'fallback', 'auto']]);
   });
 
   it("places a whole by its own and its leaves' points, as its region list and map show it (ADR-0211)", async () => {
@@ -241,10 +255,9 @@ describe("a place's regions (ADR-0197)", () => {
 
   it('refreshes the whole a part relation committed while a placement of its part waited for the key', async () => {
     await place(FRONTIER, 'A frontier (place regions fixture)', 10.1, 50.0);
-    // The museum's point has moved into B and is not placed there yet: a moved
-    // coordinate refreshes nothing. Moved before the two sessions start, since
-    // the move's pairing mark would wait for the relation's.
-    await setPoint(MUSEUM, 'location = ST_SetSRID(ST_MakePoint(11.0, 50.0), 4326)');
+    // The museum's coordinate has moved into B and is not placed there yet: a
+    // moved coordinate refreshes nothing until placement places it.
+    await moveTo(MUSEUM, 11.0, 50.0);
     const relating = await pool.connect();
     const placing = await pool.connect();
     try {
@@ -255,16 +268,12 @@ describe("a place's regions (ADR-0197)", () => {
         [FRONTIER, MUSEUM]);
       expect(await rows(FRONTIER)).toEqual([]);
 
-      // Meanwhile the museum's point is placed in B. Its refresh reaches the
-      // museum alone, since the relation is not committed, and waits for the key.
+      // Meanwhile the museum is placed in B. Its placement reaches the museum
+      // alone, since the relation is not committed, and waits for the key.
       await placing.query('BEGIN');
-      await placing.query('DELETE FROM experience_location_regions WHERE location_id = $1', [points[MUSEUM]]);
-      await placing.query(
-        `INSERT INTO experience_location_regions (location_id, region_id, assignment_type)
-         SELECT $1, unnest($2::int[]), 'auto'`, [points[MUSEUM], [ROOT, LEAF_B]],
-      );
       let placed = false;
-      const placement = placing.query('SELECT refresh_place_regions(ARRAY[$1::int])', [MUSEUM])
+      const placement = placing.query('SELECT refresh_place_shape_regions(ARRAY[$1::int], $2)', [MUSEUM, WORLD_VIEW])
+        .then(() => placing.query('SELECT refresh_place_regions(ARRAY[$1::int])', [MUSEUM]))
         .then(() => { placed = true; });
       await new Promise(resolve => setTimeout(resolve, 300));
       expect(placed).toBe(false);
@@ -285,12 +294,19 @@ describe("a place's regions (ADR-0197)", () => {
     expect(await rows(FRONTIER)).toEqual(offered(ROOT, LEAF_B));
   });
 
-  it('refreshes both places when a point moves from one to the other', async () => {
-    await setPoint(PART_A, `experience_id = ${MUSEUM}`);
+  it('follows a place whose coordinate moves, and the whole it is a part of, once placement places it', async () => {
+    // The read temple is found to stand in B, as a run or a curator would move
+    // it: its point stays where it was, so on a placement that read points the
+    // site and the temple would stay in A.
+    await moveTo(PART_A, 10.9, 50.1);
+    await moveTo(MUSEUM, 11.1, 50.1);
+    await assignRegionsForExperiences([PART_A, MUSEUM], WORLD_VIEW);
 
-    expect(await rows(PART_A)).toEqual([]);
-    expect(await rows(SITE)).toEqual([[ROOT, 'fallback', 'auto'], [LEAF_B, 'fallback', 'auto']]);
-    expect(await rows(MUSEUM)).toEqual(offered(ROOT, LEAF_A));
+    expect(await rows(PART_A)).toEqual(offered(ROOT, LEAF_B));
+    expect(await rows(SITE)).toEqual(offered(ROOT, LEAF_B));
+    expect(await rows(MUSEUM)).toEqual(offered(ROOT, LEAF_B));
+    expect(await listed(LEAF_A)).toEqual([]);
+    expect(await listed(LEAF_B)).toEqual([MUSEUM, SITE]);
   });
 
   it("never rewrites a curator's manual row, and a refresh with nothing to change writes nothing", async () => {
@@ -331,48 +347,50 @@ describe("a place's regions (ADR-0197)", () => {
     await assignRegionsForExperiences([SITE], WORLD_VIEW);
     await pool.query('DELETE FROM experiences WHERE id = $1', [SITE]);
     expect(await rows(SITE)).toEqual([]);
-    expect(await rows(PART_A)).toEqual(offered(ROOT, LEAF_A));
+    // The part stays where its coordinate is, for a curator: it holds no kind of
+    // its own, so with its whole gone no reader is shown it anywhere.
+    expect(await rows(PART_A)).toEqual([[ROOT, 'fallback', 'auto'], [LEAF_A, 'fallback', 'auto']]);
   });
 
-  it("clears a folded place's rows and its whole's share of them when a merge folds its point", async () => {
-    // What a merge does to the point (ADR-0086): folded into the survivor's.
-    await setPoint(PART_A, `merged_into_id = ${points[MUSEUM]}`);
+  it("places a place a merge folded into another nowhere, and its whole without it", async () => {
+    // What a merge does to the place (ADR-0086): folded into the survivor.
+    await pool.query('UPDATE experiences SET merged_into_id = $1 WHERE id = $2', [MUSEUM, PART_A]);
+    await assignRegionsForExperiences([PART_A], WORLD_VIEW);
 
     expect(await rows(PART_A)).toEqual([]);
     expect(await rows(SITE)).toEqual([[ROOT, 'fallback', 'auto'], [LEAF_B, 'fallback', 'auto']]);
 
     // And its undo.
-    await setPoint(PART_A, 'merged_into_id = NULL');
+    await pool.query('UPDATE experiences SET merged_into_id = NULL WHERE id = $1', [PART_A]);
+    await assignRegionsForExperiences([PART_A], WORLD_VIEW);
     expect(await rows(PART_A)).toEqual(offered(ROOT, LEAF_A));
     expect(await rows(SITE)).toEqual([...offered(ROOT, LEAF_A), [LEAF_B, 'scope', 'auto']]);
   });
 
   it('serializes two placements of two parts of a whole that holds no rows yet', async () => {
-    // The site holds no rows: its parts' points are not placed yet.
-    await pool.query('DELETE FROM experience_location_regions WHERE location_id = ANY($1::int[])',
-      [[points[PART_A], points[PART_B]]]);
+    // The site holds no rows: its parts are not placed yet.
+    await pool.query('DELETE FROM experience_shape_regions WHERE experience_id = ANY($1::int[])', [[PART_A, PART_B]]);
     await pool.query('SELECT refresh_place_regions($1::int[])', [[SITE, PART_A, PART_B]]);
     expect(await rows(SITE)).toEqual([]);
 
-    const placeIn = (client: PoolClient, placeId: number, regions: number[]) => client.query(
-      `INSERT INTO experience_location_regions (location_id, region_id, assignment_type)
-       SELECT $1, unnest($2::int[]), 'auto'`, [points[placeId], regions],
+    const placeIn = (client: PoolClient, placeId: number) => client.query(
+      'SELECT refresh_place_shape_regions(ARRAY[$1::int], $2)', [placeId, WORLD_VIEW],
     );
     const first = await pool.connect();
     const second = await pool.connect();
     try {
       // The read temple, placed and refreshed in one transaction left open.
       await first.query('BEGIN');
-      await placeIn(first, PART_A, [ROOT, LEAF_A]);
+      await placeIn(first, PART_A);
       await first.query('SELECT refresh_place_regions(ARRAY[$1::int])', [PART_A]);
 
-      // The unread temple, in another: its refresh of the site has to wait
-      // for the first, or it computes the site without the read temple and
-      // writes the root back as fallback.
+      // The unread temple, in another: its placement takes the site's key,
+      // so its refresh of the site waits for the first, or it would compute
+      // the site without the read temple and write the root back as fallback.
       await second.query('BEGIN');
-      await placeIn(second, PART_B, [ROOT, LEAF_B]);
       let secondDone = false;
-      const secondRefresh = second.query('SELECT refresh_place_regions(ARRAY[$1::int])', [PART_B])
+      const secondRefresh = placeIn(second, PART_B)
+        .then(() => second.query('SELECT refresh_place_regions(ARRAY[$1::int])', [PART_B]))
         .then(() => { secondDone = true; });
       await new Promise(resolve => setTimeout(resolve, 300));
       expect(secondDone).toBe(false);
@@ -399,7 +417,7 @@ describe("a place's regions (ADR-0197)", () => {
     expect(await rows(SITE)).toEqual([[ROOT, 'fallback', 'auto'], [LEAF_B, 'fallback', 'auto']]);
   });
 
-  it("gives a place back the row its point gives when a curator withdraws their own row there", async () => {
+  it("gives a place back the row its coordinate gives when a curator withdraws their own row there", async () => {
     const curator = await pool.query<{ id: number }>(
       `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'A curator', 'admin') RETURNING id`, [CURATOR],
     );
@@ -511,7 +529,7 @@ describe("a place's regions (ADR-0197)", () => {
     );
     const refreshing = await pool.connect();
     try {
-      // A placement or a publish of the museum's point, holding its key.
+      // A placement or a publish of the museum's coordinate, holding its key.
       await refreshing.query('BEGIN');
       await refreshing.query('SELECT lock_place_regions(ARRAY[$1::int])', [MUSEUM]);
 
@@ -627,9 +645,86 @@ describe("a place's regions from its own geometry (ADR-0207)", () => {
     expect(await rows(SITE)).toEqual([...offered(ROOT, LEAF_A), [LEAF_B, 'scope', 'auto']]);
     expect(await listed(LEAF_A)).toContain(SITE);
 
-    // Once a part is read, its point places the site, and the record's no longer does.
+    // Once a part is read, it places the site, and the record's point no
+    // longer does; the temple no reader is shown is the curators'.
     await setPoint(PART_B, "curation_state = 'verified'");
-    expect(await rows(SITE)).toEqual(offered(ROOT, LEAF_B));
+    expect(await rows(SITE)).toEqual([[ROOT, 'offered', 'auto'], [LEAF_A, 'scope', 'auto'], [LEAF_B, 'offered', 'auto']]);
+  });
+
+  it('puts a line in every leaf holding a share of it, as the Øresund Bridge is in Hovedstaden and Skåne', async () => {
+    // The coordinate stands in no leaf, nearly as near both; its line crosses into each.
+    await shownPlace(BRIDGE, 'A bridge between A and B (place regions fixture)', 10.5, 50.52);
+    await pool.query(
+      `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, door, read_at)
+       SELECT r.id, r.experience_id, 'line',
+              ST_Multi(ST_SetSRID(ST_MakeLine(ST_MakePoint(10.2, 50.45), ST_MakePoint(10.8, 50.45)), 4326)),
+              '{way/2}', 'local', NOW()
+         FROM ${MEMBERSHIPS} r WHERE r.experience_id = $1 AND r.kind_id IS NOT NULL`,
+      [BRIDGE],
+    );
+    await assignRegionsForExperiences([BRIDGE], WORLD_VIEW);
+
+    expect(await rows(BRIDGE)).toEqual(offered(ROOT, LEAF_A, LEAF_B));
+  });
+
+  it('places a place whose own outline stands for its coordinate by that outline, as Museum Island and Naqsh-e Jahan', async () => {
+    await shownPlace(OUTLINED, 'A square in B (place regions fixture)', 10.95, 50.0);
+    await outline(OUTLINED, 10.9, 49.95, 11.0, 50.05);
+    const ground = await pool.query<{ shape: string; located: boolean; pinned: boolean }>(
+      'SELECT shape, location IS NOT NULL AS located, pin IS NOT NULL AS pinned FROM experiences WHERE id = $1', [OUTLINED],
+    );
+    // An outline of a hectare or more is the place's own: it holds no coordinate, and its pin is on the outline.
+    expect(ground.rows[0]).toEqual({ shape: 'area', located: false, pinned: true });
+    await assignRegionsForExperiences([OUTLINED], WORLD_VIEW);
+
+    expect(await rows(OUTLINED)).toEqual(offered(ROOT, LEAF_B));
+  });
+
+  it("places a place by its own coordinate alone, never by a second source's point, as Virunga", async () => {
+    // Two sources' points 70 km apart; the place holds the one in A (#1246),
+    // and the other is its record's view, which places nothing.
+    await shownPlace(TWICE, 'A park two sources place apart (place regions fixture)', 10.0, 50.0);
+    await pool.query(
+      `INSERT INTO experience_locations (experience_id, name, ordinal, location, curation_state)
+       VALUES ($1, 'the other source''s point', 2, ST_SetSRID(ST_MakePoint(11.0, 50.0), 4326), 'auto')`, [TWICE],
+    );
+    await assignRegionsForExperiences([TWICE], WORLD_VIEW);
+
+    expect(await rows(TWICE)).toEqual(offered(ROOT, LEAF_A));
+  });
+
+  it('puts each cast of a work in its own leaf, and the work in every leaf a cast stands in, as Maman', async () => {
+    await place(WORK, 'A work cast twice (place regions fixture)', 10.1, 50.1);
+    await offeredMembership(WORK);
+    await shownPlace(CAST_A, 'The cast in A (place regions fixture)', 10.1, 50.1);
+    await shownPlace(CAST_B, 'The cast in B (place regions fixture)', 11.1, 50.1);
+    await pool.query(
+      `INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'curator'), ($1, $3, 'curator')`,
+      [WORK, CAST_A, CAST_B],
+    );
+    await assignRegionsForExperiences([WORK], WORLD_VIEW);
+
+    expect(await rows(CAST_A)).toEqual(offered(ROOT, LEAF_A));
+    expect(await rows(CAST_B)).toEqual(offered(ROOT, LEAF_B));
+    expect(await rows(WORK)).toEqual(offered(ROOT, LEAF_A, LEAF_B));
+  });
+
+  it("lists a whole in a region's list and counts it in the region's count from the same rows, as Haghpat and Sanahin", async () => {
+    // Map mode's list and Discover's tree count read one table (ADR-0232
+    // decision 5): a published part puts its site in both, or in neither.
+    await setPoint(PART_B, "curation_state = 'verified'");
+    const counted = async (regionId: number) => {
+      const counts = await getExperienceRegionCounts({
+        query: experienceRegionCountsQuerySchema.parse({ worldViewId: String(WORLD_VIEW), parentRegionId: String(ROOT) }),
+      });
+      const region = counts.find(row => row.region_id === regionId);
+      return Object.values(region?.kind_counts ?? {}).reduce((sum, n) => sum + n, 0);
+    };
+
+    expect(await listed(LEAF_B)).toEqual([SITE]);
+    expect(await counted(LEAF_B)).toBe(1);
+    expect(await listed(LEAF_A)).toEqual([MUSEUM, SITE]);
+    expect(await counted(LEAF_A)).toBe(2);
   });
 });
 

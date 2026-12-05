@@ -51,8 +51,6 @@ const record = (sourceId: number): ExperienceUpsertParams => ({
   tags: [],
   lon: 12.9206,
   lat: 50.8357,
-  countryCodes: ['DE'],
-  countryNames: ['Germany'],
   imageUrl: null,
   metadata: { wikidataQid: MONUMENT_QID },
   subjects: { commemorates: RUN, depicts: null },

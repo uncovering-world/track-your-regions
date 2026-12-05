@@ -106,7 +106,7 @@ export const ExperienceLocation = z.strictObject({
   curated_fields: z.array(z.string()).describe(
     'The fields a curator has claimed on the point, such as `name` and `location`, so a row can say it is corrected.',
   ),
-  in_region: z.boolean().describe('Whether the point lies in the region the read was asked about. True where none was named.'),
+  in_region: z.boolean().describe('Whether the point\'s own place is placed in the region the read was asked about. True where none was named.'),
   own_point: z.literal(true).optional().describe(
     "Present, and true, where the point is the object's own. Absent where the object shows it as the point of a place"
     + " inside it, as a serial site shows its components' points (#2534). One point two listed objects share, such as"
@@ -361,9 +361,10 @@ export const Experience = z.strictObject({
     + ' on a museum, whose kind has no types (ADR-0045).',
   ),
   kind_id: z.number().int().describe("The kind, off the row's membership (#819): what a colour and a group are decided by."),
-  country_codes: z.array(z.string()).nullable()
-    .describe('Null on a place created by hand without a country, which the columns allow.'),
-  country_names: z.array(z.string()).nullable(),
+  leaf_region_names: z.array(z.string()).nullable().describe(
+    'The base-layer leaf regions the place is placed in, by name: what a curator\'s place line and the search hint'
+    + ' say of where it is, "Hovedstaden, Skåne" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none.',
+  ),
   image_url: z.string().nullable(),
   image_credit: ImageCredit.nullable()
     .describe('Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043).'),
@@ -540,9 +541,10 @@ export const ExperienceDetail = z.strictObject({
   description_source: DescriptionSource,
   description_adapted: DescriptionAdapted,
   type: z.string().nullable(),
-  country_codes: z.array(z.string()).nullable()
-    .describe('Null on a place created by hand without a country, which the columns allow.'),
-  country_names: z.array(z.string()).nullable(),
+  leaf_region_names: z.array(z.string()).nullable().describe(
+    'The base-layer leaf regions the place is placed in, by name: what a curator\'s place line and the search hint'
+    + ' say of where it is, "Hovedstaden, Skåne" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none.',
+  ),
   image_url: z.string().nullable(),
   image_credit: ImageCredit.nullable()
     .describe("Whose photograph the picture is, off the place's metadata, as every list sends it beside `image_url`."),
@@ -646,7 +648,10 @@ export const ExperienceSearchResult = z.strictObject({
   kind_name: z.string(),
   kind_priority: z.number().int(),
   kinds: placeKinds,
-  country_names: z.array(z.string()).nullable(),
+  leaf_region_names: z.array(z.string()).nullable().describe(
+    'The base-layer leaf regions the place is placed in, by name: what a curator\'s place line and the search hint'
+    + ' say of where it is, "Hovedstaden, Skåne" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none.',
+  ),
   image_url: z.string().nullable(),
   image_credit: ImageCredit.nullable(),
   source_membership: SourceMembership,

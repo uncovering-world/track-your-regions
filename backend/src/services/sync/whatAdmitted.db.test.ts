@@ -49,8 +49,6 @@ const params = (sourceId: number, externalId: string, name: string, lon: number,
   tags: [],
   lon,
   lat,
-  countryCodes: [],
-  countryNames: [],
   imageUrl: null,
   metadata: { wikidataQid: externalId },
 });

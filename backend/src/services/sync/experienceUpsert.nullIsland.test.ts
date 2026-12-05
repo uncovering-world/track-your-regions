@@ -31,8 +31,6 @@ const RECORD: ExperienceUpsertParams = {
   tags: [],
   lon: 0,
   lat: 0,
-  countryCodes: [],
-  countryNames: [],
   imageUrl: null,
   metadata: {},
 };

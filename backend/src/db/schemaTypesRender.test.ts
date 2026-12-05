@@ -63,10 +63,10 @@ describe('a column becomes the type pg hands back', () => {
 
   it('an array column is the element type, listed', () => {
     const codes = column({
-      column: 'country_codes',
-      formatted: 'character varying(10)[]',
-      udtName: '_varchar',
-      elementUdtName: 'varchar',
+      column: 'states_parties',
+      formatted: 'character(2)[]',
+      udtName: '_bpchar',
+      elementUdtName: 'bpchar',
       elementTyptype: 'b',
       notNull: false,
     });

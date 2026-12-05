@@ -376,9 +376,8 @@ async function fetchMuseumItems(
  * Upsert a museum as an experience.
  *
  * No type: an art museum is a kind, not a type within "Museums" (ADR-0045 decision 1), and a
- * literal `art` on every row says nothing the kind does not (#814). `country` is
- * deliberately absent from the metadata — `country_names` already carries it, and when both
- * existed they disagreed.
+ * literal `art` on every row says nothing the kind does not (#814). No country is written: a
+ * place's country is read from where it is placed (ADR-0232 decision 5).
  */
 async function upsertMuseumExperience(
   museum: CollectedMuseum,
@@ -421,8 +420,6 @@ async function upsertMuseumExperience(
     tags: ['museum'],
     lon: details.lon!,
     lat: details.lat!,
-    countryCodes: [],
-    countryNames: details.countryLabel ? [details.countryLabel] : [],
     imageUrl,
     itemPictures: details.itemPictures,
     metadata,

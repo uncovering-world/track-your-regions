@@ -6,8 +6,10 @@ import { hasPinSql, shownPointSql, standsOnGroundSql } from '../../db/readerPred
 /** Over `e` and `scope_regions`; box at $2–$5, whole zoom at $6. */
 export function tailInViewSql(box: Bbox): string {
   const intersects = (geometry: string) => bboxIntersectsSql(geometry, box, { west: 2, south: 3, east: 4, north: 5 });
-  const inRegion = `EXISTS (SELECT 1 FROM experience_location_regions vr
-                            WHERE vr.location_id = vp.id AND vr.region_id IN (SELECT id FROM scope_regions))`;
+  // A point is in the region where its own place is placed there, as the
+  // locations batch's `in_region` reads it, so the count is the map's.
+  const inRegion = `EXISTS (SELECT 1 FROM experience_regions vr
+                            WHERE vr.experience_id = vp.experience_id AND vr.region_id IN (SELECT id FROM scope_regions))`;
   const shown = shownPointSql('vp');
   const anyInRegion = somePointShownSql('e.id', 'vp', `${shown} AND ${inRegion}`);
   const represented = `${shown} AND (${inRegion} OR NOT ${anyInRegion})`;

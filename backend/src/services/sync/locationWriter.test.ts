@@ -1,7 +1,7 @@
 /**
  * The rule this writer has to keep is "a point that has not moved keeps its
- * row", because `experience_location_regions.location_id` cascades on delete
- * and a lost row is a lost region assignment.
+ * row", because the row is what the source's next run finds the point by
+ * (ADR-0022) and what a curator's verdict on it hangs on.
  *
  * What the behaviour actually does was verified against a live PostGIS
  * database — mocked queries cannot tell a correct spatial predicate from a
@@ -73,9 +73,8 @@ describe('writeExperienceLocations', () => {
 
     await writeExperienceLocations(1, [A, B]);
 
-    // `experience_location_regions.location_id` cascades, so any delete here
-    // takes a curator's manual region assignment with it, and ends the identity
-    // the source's next run finds the point by (ADR-0022). There is no longer a
+    // Any delete here ends the identity the source's next run finds the point
+    // by (ADR-0022), and a curator's verdict on it with it. There is no longer a
     // delete of any shape to get wrong.
     expect(statements.filter(s => /DELETE FROM experience_locations/i.test(s))).toEqual([]);
   });

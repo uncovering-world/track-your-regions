@@ -32,7 +32,7 @@ export const UNESCO_DATASET = 'whc001';
  * #2648).
  */
 export const UNESCO_FACT_FIELDS = [
-  'name', 'nameLocal', 'type', 'location', 'locations', 'countryCodes', 'countryNames',
+  'name', 'nameLocal', 'type', 'location', 'locations',
   'heritage.listing', 'heritage.danger', 'heritage.criteria', 'heritage.area', 'metadata.unescoUrl',
 ] as const;
 

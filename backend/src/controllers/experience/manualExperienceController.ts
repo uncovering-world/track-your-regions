@@ -30,8 +30,6 @@ interface CreateManualBody {
   latitude?: unknown;
   imageUrl?: unknown;
   tags?: unknown;
-  countryCode?: unknown;
-  countryName?: unknown;
   regionId?: unknown;
   kindId?: unknown;
   websiteUrl?: unknown;
@@ -58,8 +56,9 @@ function validateCreateManualInput(body: CreateManualBody): string | null {
 }
 
 /**
- * Insert the five rows a hand-made experience needs: the experience itself,
- * its one location, both region links, and the audit entry.
+ * Insert the rows a hand-made experience needs: the experience itself, its
+ * membership, its one location, its region link (a curator's manual row, which
+ * placement leaves), and the audit entry.
  *
  * The experience and its location are stamped `verified` rather than taking the
  * column's `auto` default. `auto` means "published unread" (ADR-0025); a curator
@@ -100,8 +99,6 @@ async function insertManualExperience(
     latitude: body.latitude,
     imageUrl: body.imageUrl || null,
     tags: body.tags ? JSON.stringify(body.tags) : null,
-    countryCodes: body.countryCode ? [body.countryCode] : null,
-    countryNames: body.countryName ? [body.countryName] : null,
     metadata,
     createdBy: userId,
   });
@@ -115,17 +112,12 @@ async function insertManualExperience(
   const membership = await insertManualMembership(
     client, created, sourceId, typeof body.type === 'string' && body.type !== '' ? body.type : null);
 
-  const locationId = await insertCuratedPoint(client, created, body.name, body.longitude, body.latitude);
+  await insertCuratedPoint(client, created, body.name, body.longitude, body.latitude);
 
   await client.query(`
     INSERT INTO experience_regions (experience_id, region_id, assignment_type, assigned_by)
     VALUES ($1, $2, 'manual', $3)
   `, [experienceId, body.regionId, userId]);
-
-  await client.query(`
-    INSERT INTO experience_location_regions (location_id, region_id, assignment_type)
-    VALUES ($1, $2, 'manual')
-  `, [locationId, body.regionId]);
 
   // The kind the place was created in is its membership's, which the writer names.
   await logCurationAct(client, {
@@ -140,7 +132,7 @@ async function insertManualExperience(
 /**
  * Create a new manual experience
  * POST /api/experiences
- * Body: { name, description?, type?, longitude, latitude, imageUrl?, tags?, countryCode?, countryName?, regionId, kindId, websiteUrl?, wikipediaUrl? }
+ * Body: { name, description?, type?, longitude, latitude, imageUrl?, tags?, regionId, kindId, websiteUrl?, wikipediaUrl? }
  */
 export async function createManualExperience(
   { body, caller }: { body: z.output<typeof createManualExperienceBodySchema>; caller: Express.User },

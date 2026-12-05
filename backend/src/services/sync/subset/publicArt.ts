@@ -9,13 +9,7 @@
  * is the first best statement's, where the live answer is whichever row came
  * first; the picture and the point are folded over every best statement by
  * the rule every reader keeps (`preferredPicture`, `preferredCoordinate`), as
- * the live parse folds them over its rows; the country is `countryOfPlace`'s,
- * from the best countries that stand today (`standingCountries`: a statement
- * with no end time, `P582`, of a state the claims table shows no dissolution
- * for, `P576`) and the parts (P518) the kept point's statements name, each
- * part's countries read from its own kept entity. A part or a state the
- * subset did not keep has no country, or no dissolution, here, where the live
- * query reads one.
+ * the live parse folds them over its rows.
  */
 
 import { ROLE_QUALIFIER_PROPERTIES } from '@tyr/shared/makers';
@@ -23,11 +17,10 @@ import { pool } from '../../../db/index.js';
 import type { ContainerFacts, EntityFacts, PoolCast, PoolEntity } from '../publicArt/queries.js';
 import { castKey, namingPart } from '../publicArt/castNaming.js';
 import type { SubjectFacts } from '../publicArt/subjects.js';
-import { countryOfPlace, openCountries, standingCountries, type PlaceCountry } from '../publicArt/countryOfPlace.js';
 import { parseWktPoint, preferredCoordinate, preferredPicture, withCoordinate } from '../wikidataUtils.js';
 import { BEST, entitiesOf, termsOf, type Kept, type Terms } from './entities.js';
 import {
-  articleUrl, bestStatements, hasEnded, itemOf, itemsOf, outrankedStatements, picturesOf, standingStatements, textOf,
+  articleUrl, bestStatements, itemOf, itemsOf, outrankedStatements, picturesOf, standingStatements, textOf,
   wktOf,
 } from './values.js';
 import type { CompactStatement } from '../../dumps/wikidata/compactEntity.js';
@@ -36,7 +29,7 @@ import { creatorRoleOf, makersOfStatements, type MakerStatement } from '../place
 
 /**
  * The casts of a work cast more than once: two or more points each qualified
- * with the place it applies to, named for that place and set in its country
+ * with the place it applies to, named for that place
  * (#880), each keyed by the statement stating it (`castKey`, ADR-0232
  * decision 4). Two points qualified with one place are the same cast written
  * twice, folded as any item's point is (`preferredCoordinate`, ADR-0085).
@@ -47,7 +40,7 @@ import { creatorRoleOf, makersOfStatements, type MakerStatement } from '../place
  * `publicArt/queries.ts`).
  */
 function castsOf(
-  points: readonly CompactStatement[], terms: Map<string, Terms>, around: Around, countries: readonly PlaceCountry[],
+  points: readonly CompactStatement[], terms: Map<string, Terms>,
 ): PoolCast[] | undefined {
   const byPlace = new Map<string, string[]>();
   // The qualified statements stating each point: what its cast is keyed by.
@@ -69,9 +62,6 @@ function castsOf(
     const at = parseWktPoint(pointWkt);
     const key = castKey(statementsAt.get(pointWkt) ?? []);
     if (!at || !key) return [];
-    // The parts' own countries, empty where they name none.
-    const ofPlaces = new Set(places.flatMap(place => around.partCountries.get(place) ?? []));
-    const castCountry = countryOfPlace(standingCountries(countries), ofPlaces);
     const part = namingPart(places);
     return [{
       key,
@@ -79,14 +69,13 @@ function castsOf(
       lon: at.lon,
       placeQid: part,
       placeLabel: terms.get(part)?.label ?? null,
-      countryLabel: castCountry ? terms.get(castCountry)?.label ?? null : null,
     }];
   });
 }
 
 /** The pool row's facts about one kept entity; null for one with no point where a point is required. */
 function poolEntity(
-  id: string, kept: Kept, terms: Map<string, Terms>, around: Around, placeless: boolean,
+  id: string, kept: Kept, terms: Map<string, Terms>, placeless: boolean,
 ): PoolEntity | null {
   const { claims } = kept.entity;
   const points = bestStatements(claims.P625).filter(s => parseWktPoint(wktOf(s.value) ?? '') !== null);
@@ -95,15 +84,7 @@ function poolEntity(
   const itemPictures = picturesOf(claims.P18);
   const picture = itemPictures.reduce<string | null>((kept, url) => preferredPicture(kept, url), null);
   const at = wkt ? parseWktPoint(wkt) : null;
-  const parts = points.filter(s => wktOf(s.value) === wkt).flatMap(partsOf);
-  const countries = bestStatements(claims.P17).flatMap((statement): PlaceCountry[] => {
-    const country = itemOf(statement.value);
-    return country ? [{ country, stands: !hasEnded(statement) && !around.dissolved.has(country) }] : [];
-  });
-  const partCountries = parts.length ? new Set(parts.flatMap(part => around.partCountries.get(part) ?? [])) : null;
-  const country = countryOfPlace(standingCountries(countries), partCountries);
-  const casts = castsOf(points, terms, around, countries);
-  const open = openCountries(countries, partCountries);
+  const casts = castsOf(points, terms);
   const enwiki = kept.entity.sitelinks.enwiki;
   return {
     qid: id,
@@ -115,12 +96,7 @@ function poolEntity(
     imageUrl: picture,
     itemPictures,
     sitelinks: kept.sitelinks,
-    countryLabel: country ? terms.get(country)?.label ?? null : null,
     ...(casts ? { casts } : {}),
-    countryOptions: open && {
-      candidates: open.keys.map(qid => ({ qid, label: terms.get(qid)?.label ?? qid })),
-      noneStands: open.noneStands,
-    },
     articleUrl: enwiki ? articleUrl(enwiki) : null,
     website: bestStatements(claims.P856).map(s => textOf(s.value)).find(url => url && !isWorldHeritageCentreUrl(url)) ?? null,
   };
@@ -145,42 +121,12 @@ function partsOf(statement: CompactStatement): string[] {
   return (statement.qualifiers?.P518 ?? []).map(itemOf).filter((id): id is string => id !== null);
 }
 
-/** What a place's country is read against: its parts' countries, and the states that are gone. */
-interface Around {
-  partCountries: Map<string, string[]>;
-  /** States with a best dissolution date (`P576`), as `wdt:P576` reads them. */
-  dissolved: Set<string>;
-}
-
-/**
- * The states among `ids` with a dissolution date, read from the claims table
- * rather than from the states' entities: a pool names the largest items in
- * Wikidata as countries, and only this one statement of each is needed. Best
- * rank, and a no-value statement is none, as `wdt:P576` reads them.
- */
-async function dissolvedAmong(ids: string[]): Promise<Set<string>> {
-  if (!ids.length) return new Set();
-  const result = await pool.query<{ subject: string }>(
-    `SELECT DISTINCT c.subject FROM wikidata_claims c
-      WHERE c.property = 'P576' AND c.subject = ANY($1::text[]) AND c.rank >= 0 AND ${BEST('c')}
-        AND c.value IS DISTINCT FROM '{"novalue": true}'::jsonb`,
-    [ids],
-  );
-  return new Set(result.rows.map(row => row.subject));
-}
-
 async function poolOf(ids: string[], placeless: boolean): Promise<PoolEntity[]> {
   const kept = await entitiesOf(ids);
   const parts = [...new Set([...kept.values()].flatMap(({ entity }) => bestStatements(entity.claims.P625).flatMap(partsOf)))];
-  const countries = [...new Set([...kept.values()].flatMap(({ entity }) => itemsOf(bestStatements(entity.claims.P17))))];
-  const [partEntities, dissolved] = await Promise.all([entitiesOf(parts), dissolvedAmong(countries)]);
-  const around: Around = {
-    partCountries: new Map([...partEntities].map(([id, { entity }]) => [id, itemsOf(bestStatements(entity.claims.P17))])),
-    dissolved,
-  };
-  // The parts' labels name an edition's casts, and their countries set them (#880).
-  const terms = await termsOf([...kept.keys(), ...countries, ...parts, ...[...around.partCountries.values()].flat()]);
-  return [...kept].map(([id, entity]) => poolEntity(id, entity, terms, around, placeless))
+  // The parts' labels name an edition's casts (#880).
+  const terms = await termsOf([...kept.keys(), ...parts]);
+  return [...kept].map(([id, entity]) => poolEntity(id, entity, terms, placeless))
     .filter((e): e is PoolEntity => e !== null);
 }
 

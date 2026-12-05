@@ -22,12 +22,12 @@ const cast = (qid: string, label: string, coord: string, extra: Partial<Record<s
 
 const rows: SparqlBinding[] = [
   // Calais: one placement that holds, in France.
-  cast('Q29273401', 'The Burghers of Calais', 'Point(1.8535 50.9523)', { at: ref('Q6454'), atLabel: { value: 'Calais' }, countryLabel: { value: 'France' } }),
+  cast('Q29273401', 'The Burghers of Calais', 'Point(1.8535 50.9523)', { at: ref('Q6454'), atLabel: { value: 'Calais' } }),
   // London: two rows for one cast — a second class and the same placement — fold to one.
-  cast('Q25338408', 'The Burghers of Calais', 'Point(-0.1249 51.4975)', { at: ref('Q2485117'), atLabel: { value: 'Victoria Tower Gardens' }, countryLabel: { value: 'United Kingdom' } }),
-  { ...cast('Q25338408', 'The Burghers of Calais', 'Point(-0.1249 51.4975)', { at: ref('Q2485117'), atLabel: { value: 'Victoria Tower Gardens' }, countryLabel: { value: 'United Kingdom' } }), cls: ref('Q3331189') },
+  cast('Q25338408', 'The Burghers of Calais', 'Point(-0.1249 51.4975)', { at: ref('Q2485117'), atLabel: { value: 'Victoria Tower Gardens' } }),
+  { ...cast('Q25338408', 'The Burghers of Calais', 'Point(-0.1249 51.4975)', { at: ref('Q2485117'), atLabel: { value: 'Victoria Tower Gardens' } }), cls: ref('Q3331189') },
   // Stanford: named by the group through P361 rather than P527 — the same rows.
-  cast('Q47522991', 'The Burghers of Calais, Stanford', 'Point(-122.1699 37.428)', { at: ref('Q41506'), atLabel: { value: 'Stanford University' }, countryLabel: { value: 'United States' } }),
+  cast('Q47522991', 'The Burghers of Calais, Stanford', 'Point(-122.1699 37.428)', { at: ref('Q41506'), atLabel: { value: 'Stanford University' } }),
   // A cast whose one placement ended has left.
   cast('Q900001', 'The Burghers of Calais (loan)', 'Point(2.3 48.8)', { at: ref('Q19675'), atLabel: { value: 'Louvre' }, ended: { value: '2001-01-01T00:00:00Z' } }),
   // A cast placed nowhere stands where its point is, called by its own label.
@@ -39,10 +39,10 @@ describe('fetchCastItems', () => {
     const casts = await fetchCastItems(async () => rows, [BURGHERS]);
     expect([...casts.keys()]).toEqual([BURGHERS]);
     expect(casts.get(BURGHERS)).toEqual([
-      { qid: 'Q29273401', key: keyOf('Q29273401'), lat: 50.9523, lon: 1.8535, name: 'Calais', countryLabel: 'France', classes: ['Q2293362'], placements: ['Q6454'] },
-      { qid: 'Q25338408', key: keyOf('Q25338408'), lat: 51.4975, lon: -0.1249, name: 'Victoria Tower Gardens', countryLabel: 'United Kingdom', classes: ['Q2293362', 'Q3331189'], placements: ['Q2485117'] },
-      { qid: 'Q47522991', key: keyOf('Q47522991'), lat: 37.428, lon: -122.1699, name: 'Stanford University', countryLabel: 'United States', classes: ['Q2293362'], placements: ['Q41506'] },
-      { qid: 'Q900002', key: keyOf('Q900002'), lat: 35.71, lon: 139.76, name: 'The Burghers of Calais (Tokyo)', countryLabel: null, classes: ['Q2293362'], placements: [] },
+      { qid: 'Q29273401', key: keyOf('Q29273401'), lat: 50.9523, lon: 1.8535, name: 'Calais', classes: ['Q2293362'], placements: ['Q6454'] },
+      { qid: 'Q25338408', key: keyOf('Q25338408'), lat: 51.4975, lon: -0.1249, name: 'Victoria Tower Gardens', classes: ['Q2293362', 'Q3331189'], placements: ['Q2485117'] },
+      { qid: 'Q47522991', key: keyOf('Q47522991'), lat: 37.428, lon: -122.1699, name: 'Stanford University', classes: ['Q2293362'], placements: ['Q41506'] },
+      { qid: 'Q900002', key: keyOf('Q900002'), lat: 35.71, lon: 139.76, name: 'The Burghers of Calais (Tokyo)', classes: ['Q2293362'], placements: [] },
     ]);
   });
 
@@ -75,23 +75,22 @@ describe('fetchCastItems', () => {
 
   it.each([false, true])('keeps a cast that returned to the same placement, regardless of statement order (%s)', async (reversed) => {
     const standing = cast('Q29273401', 'The Burghers of Calais', 'Point(1.8535 50.9523)', {
-      at: ref('Q6454'), atLabel: { value: 'Calais' }, countryLabel: { value: 'France' },
+      at: ref('Q6454'), atLabel: { value: 'Calais' },
     });
     const ended = { ...standing, ended: { value: '2001-01-01T00:00:00Z' } };
     const casts = await fetchCastItems(async () => reversed ? [standing, ended] : [ended, standing], [BURGHERS]);
     expect(casts.get(BURGHERS)).toEqual([
-      { qid: 'Q29273401', key: keyOf('Q29273401'), lat: 50.9523, lon: 1.8535, name: 'Calais', countryLabel: 'France', classes: ['Q2293362'], placements: ['Q6454'] },
+      { qid: 'Q29273401', key: keyOf('Q29273401'), lat: 50.9523, lon: 1.8535, name: 'Calais', classes: ['Q2293362'], placements: ['Q6454'] },
     ]);
   });
 
-  it('ignores label-service QID fallbacks for countries and uses the cast name for an unlabelled placement', async () => {
+  it('uses the cast name for an unlabelled placement', async () => {
     const unlabelled = cast('Q47522991', 'The Burghers of Calais, Stanford', 'Point(-122.1699 37.428)', {
-      at: ref('Q41506'), atLabel: { value: 'Q41506' }, country: ref('Q900999'), countryLabel: { value: 'Q900999' },
+      at: ref('Q41506'), atLabel: { value: 'Q41506' },
     });
-    const labelledCountry = { ...unlabelled, country: ref('Q30'), countryLabel: { value: 'United States' } };
-    const casts = await fetchCastItems(async () => [unlabelled, labelledCountry], [BURGHERS]);
+    const casts = await fetchCastItems(async () => [unlabelled], [BURGHERS]);
     expect(casts.get(BURGHERS)).toEqual([
-      { qid: 'Q47522991', key: keyOf('Q47522991'), lat: 37.428, lon: -122.1699, name: 'The Burghers of Calais, Stanford', countryLabel: 'United States', classes: ['Q2293362'], placements: ['Q41506'] },
+      { qid: 'Q47522991', key: keyOf('Q47522991'), lat: 37.428, lon: -122.1699, name: 'The Burghers of Calais, Stanford', classes: ['Q2293362'], placements: ['Q41506'] },
     ]);
   });
 
@@ -100,7 +99,7 @@ describe('fetchCastItems', () => {
       cast('Q900120', 'Cast with no named placement', 'Point(2 1)', { at }),
     ], [BURGHERS]);
     expect(casts.get(BURGHERS)).toEqual([
-      { qid: 'Q900120', key: keyOf('Q900120'), lat: 1, lon: 2, name: 'Cast with no named placement', countryLabel: null, classes: ['Q2293362'], placements: [] },
+      { qid: 'Q900120', key: keyOf('Q900120'), lat: 1, lon: 2, name: 'Cast with no named placement', classes: ['Q2293362'], placements: [] },
     ]);
   });
 });
@@ -108,11 +107,11 @@ describe('fetchCastItems', () => {
 describe('attachCasts', () => {
   const entity = (over: Partial<PoolEntity> = {}): PoolEntity => ({
     qid: BURGHERS, label: 'The Burghers of Calais', description: null, lat: 50.9524, lon: 1.8533, onEarth: true,
-    imageUrl: null, itemPictures: [], sitelinks: 30, countryLabel: 'France', articleUrl: null, website: null, ...over,
+    imageUrl: null, itemPictures: [], sitelinks: 30, articleUrl: null, website: null, ...over,
   });
   const casts = [
-    { qid: 'Q29273401', key: keyOf('Q29273401'), lat: 50.9523, lon: 1.8535, name: 'Calais', countryLabel: 'France', classes: ['Q2293362'], placements: ['Q6454'] },
-    { qid: 'Q47522991', key: keyOf('Q47522991'), lat: 37.428, lon: -122.1699, name: 'Stanford University', countryLabel: 'United States', classes: ['Q2293362', 'Q1232589'], placements: ['Q41506'] },
+    { qid: 'Q29273401', key: keyOf('Q29273401'), lat: 50.9523, lon: 1.8535, name: 'Calais', classes: ['Q2293362'], placements: ['Q6454'] },
+    { qid: 'Q47522991', key: keyOf('Q47522991'), lat: 37.428, lon: -122.1699, name: 'Stanford University', classes: ['Q2293362', 'Q1232589'], placements: ['Q41506'] },
   ];
 
   it("writes the casts onto the group and the casts' classes onto its facts, keeping the group's own point", () => {
@@ -120,8 +119,8 @@ describe('attachCasts', () => {
     const facts = { ...emptyFacts(), classes: ['Q28890616'] };
     attachCasts(group, facts, casts);
     expect(group.casts).toEqual([
-      { key: keyOf('Q29273401'), lat: 50.9523, lon: 1.8535, placeQid: 'Q29273401', placeLabel: 'Calais', countryLabel: 'France', placements: ['Q6454'], classes: ['Q2293362'] },
-      { key: keyOf('Q47522991'), lat: 37.428, lon: -122.1699, placeQid: 'Q47522991', placeLabel: 'Stanford University', countryLabel: 'United States', placements: ['Q41506'], classes: ['Q2293362', 'Q1232589'] },
+      { key: keyOf('Q29273401'), lat: 50.9523, lon: 1.8535, placeQid: 'Q29273401', placeLabel: 'Calais', placements: ['Q6454'], classes: ['Q2293362'] },
+      { key: keyOf('Q47522991'), lat: 37.428, lon: -122.1699, placeQid: 'Q47522991', placeLabel: 'Stanford University', placements: ['Q41506'], classes: ['Q2293362', 'Q1232589'] },
     ]);
     expect([group.lat, group.lon]).toEqual([50.9524, 1.8533]);
     expect(facts.classes).toEqual(['Q28890616', 'Q2293362', 'Q1232589']);
@@ -130,12 +129,9 @@ describe('attachCasts', () => {
   it("gives a group with no point of its own its first cast's, on Earth", () => {
     const thinker = entity({
       qid: 'Q18003128', label: 'The Thinker', lat: null, lon: null, onEarth: false,
-      countryLabel: 'United States', countryOptions: { candidates: [], noneStands: true },
     });
     attachCasts(thinker, undefined, casts.slice(0, 1));
     expect([thinker.lat, thinker.lon, thinker.onEarth]).toEqual([50.9523, 1.8535, true]);
-    expect(thinker.countryLabel).toBe('France');
-    expect(thinker.countryOptions).toBeNull();
   });
 
   it('changes nothing for a group with no casts', () => {

@@ -306,30 +306,30 @@ describe('acceptSourceValue', () => {
     mockedQuery.mockResolvedValueOnce({ rows: [{ id: 5, source_id: 1 }] });
     const PROPOSAL = [{ sync_log_id: 9, changed_fields: [
       { field: 'tags', new: ['a'], curatedConflict: true },
-      { field: 'countryCodes', new: ['IT'], curatedConflict: true },
+      { field: 'subtitle', new: 'Ancient city', curatedConflict: true },
       { field: 'metadata.website', new: 'https://source.example', curatedConflict: true },
     ] }];
-    const { client, queries } = makeClient(['tags', 'country_codes', 'metadata.website', 'name'], PROPOSAL);
+    const { client, queries } = makeClient(['tags', 'subtitle', 'metadata.website', 'name'], PROPOSAL);
     mockedConnect.mockResolvedValue(client);
     const res = makeRes();
 
     // The value is on the card, and the run that proposed it is the one the
     // curator answered (#2222): releasing alone left it to a run nobody watches.
     await answerRoute(postAcceptSource,
-      { user: ADMIN, params: { id: '5' }, body: { fields: ['tags', 'countryCodes', 'metadata.website'], expectedSyncLogId: 9 } } as never,
+      { user: ADMIN, params: { id: '5' }, body: { fields: ['tags', 'subtitle', 'metadata.website'], expectedSyncLogId: 9 } } as never,
       res as never,
     );
 
     const update = queries.find(q => q.sql.includes('UPDATE experiences'))!;
     expect(update.sql).toContain('tags = ');
-    expect(update.sql).toContain('country_codes = ');
+    expect(update.sql).toContain('subtitle = ');
     expect(update.params).toContain(JSON.stringify(['a']));
-    expect(update.params).toContainEqual(['IT']);
+    expect(update.params).toContain('Ancient city');
     // The one metadata key, merged over what is stored rather than the column replaced.
     expect(update.params).toContain(JSON.stringify({ website: 'https://source.example', imageCredit: null }));
     expect(update.params).toContainEqual(['name']);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
-      applied: ['tags', 'countryCodes', 'metadata.website'], released: [],
+      applied: ['tags', 'subtitle', 'metadata.website'], released: [],
     }));
   });
 

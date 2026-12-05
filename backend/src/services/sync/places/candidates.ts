@@ -71,7 +71,6 @@ export const placeLandmark = (entity: PoolEntity, classes: string[], type: Wikid
   imageUrl: entity.imageUrl,
   itemPictures: entity.itemPictures,
   sitelinks: entity.sitelinks,
-  countryLabel: entity.countryLabel,
   type,
   classes,
   artwork: false,

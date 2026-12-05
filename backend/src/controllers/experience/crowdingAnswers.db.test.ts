@@ -170,16 +170,22 @@ type Answer = 'list' | 'shadow' | 'publish' | 'refuse' | 'clear';
 const answer = (answers: Array<{ membershipId: number; answer: Answer }>, caller = admin()) =>
   answerCrowding({ body: { answers, note: 'Judged on the window' }, caller });
 
-/** A public world view with Berlin as a leaf, every square placed in it. */
+/**
+ * A public world view with Berlin as a leaf, every square placed in it by its
+ * coordinate, as placement writes it (ADR-0232 decision 5), so the rows a
+ * record's gate rewrites stay where the squares stand.
+ */
 async function placeInBerlin(): Promise<void> {
   await pool.query(
     "INSERT INTO world_views (id, name, is_default, is_public) VALUES ($1, 'Berlin as a whole', false, true)", [DISTRICTS_VIEW]);
   await pool.query(
     "INSERT INTO regions (id, world_view_id, name, parent_region_id, is_leaf) VALUES ($1, $2, 'Berlin', NULL, true)",
     [BERLIN, DISTRICTS_VIEW]);
+  const places = [...squares.values()].map(square => square.place);
   await pool.query(
-    `INSERT INTO experience_regions (experience_id, region_id, assignment_type)
-     SELECT unnest($1::int[]), $2, 'auto'`, [[...squares.values()].map(square => square.place), BERLIN]);
+    `INSERT INTO experience_shape_regions (experience_id, region_id, basis)
+     SELECT unnest($1::int[]), $2, 'point'`, [places, BERLIN]);
+  await pool.query('SELECT refresh_place_regions($1::int[], $2)', [places, DISTRICTS_VIEW]);
 }
 
 const pin = async (name: string, value: 'list' | 'shadow' | null): Promise<void> => {

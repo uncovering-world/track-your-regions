@@ -143,7 +143,7 @@ export function columnType(column: CatalogColumn, enums: Map<string, string>): s
 
 /**
  * The declared width of a `VARCHAR(n)` / `CHAR(n)` column, or of one element
- * of such an array — `country_codes VARCHAR(10)[]` is bounded at 10 per
+ * of such an array — `criteria VARCHAR(6)[]` is bounded at 6 per
  * element, which is what a request field is measured against. Undefined for
  * every other type: TEXT has no width to align a bound with.
  */

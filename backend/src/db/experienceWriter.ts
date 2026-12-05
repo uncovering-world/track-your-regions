@@ -422,8 +422,6 @@ export async function insertCuratedExperience(
     latitude: unknown;
     imageUrl: unknown;
     tags: string | null;
-    countryCodes: unknown[] | null;
-    countryNames: unknown[] | null;
     metadata: string | null;
     createdBy: number;
   },
@@ -431,12 +429,12 @@ export async function insertCuratedExperience(
   const inserted = await client.query(`
     INSERT INTO experiences (
       source_id, external_id, name, description,
-      location, image_url, tags, country_codes, country_names,
+      location, image_url, tags,
       metadata, is_manual, created_by, status, curated_fields
     ) VALUES (
       $1, $2, $3, $4,
-      ST_SetSRID(ST_MakePoint($5, $6), 4326), $7, $8, $9, $10,
-      $11, true, $12, 'active',
+      ST_SetSRID(ST_MakePoint($5, $6), 4326), $7, $8,
+      $9, true, $10, 'active',
       -- The curator wrote the description, so it is claimed from the start: a
       -- merge that later brings a source's membership here neither credits the
       -- text to that source nor lets its next run replace it (ADR-0149).
@@ -444,7 +442,7 @@ export async function insertCuratedExperience(
     ) RETURNING id
   `, [
     row.sourceId, row.externalId, row.name, row.description,
-    row.longitude, row.latitude, row.imageUrl, row.tags, row.countryCodes, row.countryNames,
+    row.longitude, row.latitude, row.imageUrl, row.tags,
     row.metadata, row.createdBy,
   ]);
   return { id: inserted.rows[0].id as number } as LockedExperience;
@@ -539,7 +537,7 @@ export async function insertSeparatedExperience(
     WITH next AS (SELECT nextval(pg_get_serial_sequence('experiences', 'id')) AS id)
     INSERT INTO experiences (
       id, source_id, external_id, name, name_local, subtitle, description, tags, location,
-      country_codes, country_names, image_url, metadata, status, curated_fields
+      image_url, metadata, status, curated_fields
     )
     SELECT next.id, m.source_id,
            -- Which source first brought a place, and under what id, is all
@@ -554,7 +552,6 @@ export async function insertSeparatedExperience(
            COALESCE(m.reported_name, e.name), e.name_local,
            CASE WHEN m.reported_name IS NULL THEN e.subtitle ELSE m.reported_subtitle END,
            CASE WHEN m.source_id = $3 AND NOT (${claimedSql('e', 'description')} AND e.metadata->>'descriptionAdaptedFrom' IS NULL) THEN e.description END, e.tags, stands.point,
-           e.country_codes, e.country_names,
            CASE WHEN m.reported_name IS NULL THEN e.image_url ELSE m.reported_image_url END,
            -- What OpenStreetMap said goes only with the outline it is about;
            -- the picture's credit and the article are the view's (#1975). The

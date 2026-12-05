@@ -38,7 +38,6 @@ export interface CastItem {
   lat: number;
   lon: number;
   name: string | null;
-  countryLabel: string | null;
   /** The cast's classes — what the group is read as, since its own say only "group of casts". */
   classes: string[];
   /** Where the cast stands (`P276`, the placements that hold): what the rule judges it by (#2036). */
@@ -55,7 +54,6 @@ interface CastReading {
   classes: Set<string>;
   /** Each placement named, and whether any best-rank statement still places the cast there. */
   placements: Map<string, { label: string | null; standing: boolean }>;
-  countries: Set<string>;
 }
 
 function castOf(qid: string, reading: CastReading): CastItem | null {
@@ -71,7 +69,6 @@ function castOf(qid: string, reading: CastReading): CastItem | null {
     lat: at.lat,
     lon: at.lon,
     name: (place ? reading.placements.get(place)?.label : undefined) ?? reading.label,
-    countryLabel: [...reading.countries].sort((a, b) => a.localeCompare(b))[0] ?? null,
     classes: [...reading.classes],
     placements: standing,
   };
@@ -81,8 +78,8 @@ function castOf(qid: string, reading: CastReading): CastItem | null {
 function castFromSubset(reading: CastItemReading): CastItem | null {
   const at = parseWktPoint(reading.wkt);
   if (!at) return null;
-  const { qid, key, name, countryLabel, classes, placements } = reading;
-  return { qid, key, lat: at.lat, lon: at.lon, name, countryLabel, classes, placements };
+  const { qid, key, name, classes, placements } = reading;
+  return { qid, key, lat: at.lat, lon: at.lon, name, classes, placements };
 }
 
 /** One more row of the casts question folded into what is read of its cast. */
@@ -103,7 +100,6 @@ function readCastRow(reading: CastReading, cast: string, row: SparqlBinding): vo
     placement.standing = placement.standing || !row.ended?.value;
     reading.placements.set(at, placement);
   }
-  if (row.countryLabel?.value && !isQid(row.countryLabel.value)) reading.countries.add(row.countryLabel.value);
 }
 
 /** The rows of the casts question, grouped by group and cast. */
@@ -115,7 +111,7 @@ function readCastRows(rows: SparqlBinding[]): Map<string, Map<string, CastReadin
     if (!isQid(group) || !isQid(cast)) continue;
     const ofGroup = readings.get(group) ?? new Map<string, CastReading>();
     const reading = ofGroup.get(cast) ?? {
-      wkt: null, coordinates: [], statements: new Map(), label: null, classes: new Set(), placements: new Map(), countries: new Set(),
+      wkt: null, coordinates: [], statements: new Map(), label: null, classes: new Set(), placements: new Map(),
     };
     readCastRow(reading, cast, row);
     ofGroup.set(cast, reading);
@@ -151,14 +147,13 @@ export async function fetchCastItems(door: Door, groups: string[]): Promise<Map<
     return out;
   }
   const rows = await sparql(`
-    SELECT ?g ?cast ?castLabel ?coord ?coordStatement ?cls ?at ?atLabel ?ended ?countryLabel WHERE {
+    SELECT ?g ?cast ?castLabel ?coord ?coordStatement ?cls ?at ?atLabel ?ended WHERE {
       VALUES ?g { ${values(asked)} }
       ${castPattern('?g')}
       ?cast p:P625 ?coordStatement . ?coordStatement a wikibase:BestRank ; ps:P625 ?coord .
       OPTIONAL { ?cast wdt:P31 ?cls }
       OPTIONAL { ?cast p:P276 ?placement . ?placement a wikibase:BestRank ; ps:P276 ?at .
                  OPTIONAL { ?placement pq:P582 ?ended } }
-      OPTIONAL { ?cast wdt:P17 ?country }
       SERVICE wikibase:label { bd:serviceParam wikibase:language "${LABEL_LANGS}" }
     }`, { kind: 'edges', label: `the casts of ${asked.length} groups of casts` });
   for (const [group, ofGroup] of readCastRows(rows)) {
@@ -172,7 +167,7 @@ export async function fetchCastItems(door: Door, groups: string[]): Promise<Map<
  * Write a group's casts onto its pool entity: every cast a `PoolCast`, the
  * casts' classes onto the group's facts (so the rule reads the Burghers as the
  * sculptures its casts are), and the first cast's point where the group has
- * none of its own, with that cast's country, since the verdict reads a point.
+ * none of its own, since the verdict reads a point.
  * Casts follow numeric item order so an equal-distance anchor is stable. The
  * group's own coordinate is not a cast: it stands on one of them.
  */
@@ -180,14 +175,12 @@ export function attachCasts(entity: PoolEntity, facts: EntityFacts | undefined, 
   if (!casts.length) return;
   const ordered = [...casts].sort((a, b) => Number(a.qid.slice(1)) - Number(b.qid.slice(1)));
   entity.casts = ordered.map(cast => ({
-    key: cast.key, lat: cast.lat, lon: cast.lon, placeQid: cast.qid, placeLabel: cast.name, countryLabel: cast.countryLabel,
+    key: cast.key, lat: cast.lat, lon: cast.lon, placeQid: cast.qid, placeLabel: cast.name,
     placements: cast.placements, classes: cast.classes,
   }));
   if (entity.lat === null || entity.lon === null) {
     entity.lat = ordered[0].lat;
     entity.lon = ordered[0].lon;
-    entity.countryLabel = ordered[0].countryLabel;
-    entity.countryOptions = null;
     entity.onEarth = true;
   }
   if (facts) {

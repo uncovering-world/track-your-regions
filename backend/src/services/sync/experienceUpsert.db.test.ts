@@ -37,8 +37,6 @@ const params = (sourceId: number, externalId: string, name: string): ExperienceU
   tags: [],
   lon: 2.3376,
   lat: 48.8606,
-  countryCodes: ['FR'],
-  countryNames: ['France'],
   imageUrl: null,
   metadata: { wikidataQid: externalId },
 });
@@ -286,43 +284,6 @@ describe("a place's name, given its first capital (#2137, ADR-0160)", () => {
         [created.experienceId, artMuseums],
       )).rows[0];
       expect(row).toEqual({ name: 'Place de la Concorde', state: 'verified', pointer: null });
-    } finally {
-      await pool.query('UPDATE experience_sources SET requires_curation = $2 WHERE id = $1', [artMuseums, gated]);
-      await pool.query('DELETE FROM experience_sync_changes WHERE sync_log_id = $1', [log]);
-      await pool.query('DELETE FROM experience_sync_logs WHERE id = $1', [log]);
-    }
-  });
-});
-
-describe("a place's countries, which no reader sees (#1579)", () => {
-  it('are written on a verified place without retiring its verification or asking a curator', async () => {
-    const created = await upsertExperienceRecord(params(artMuseums, NEW_SITE_QID, 'A new site'));
-    await pool.query(
-      `UPDATE source_records SET curation_state = 'verified', published_at = NOW()
-        WHERE experience_id = $1 AND source_id = $2`,
-      [created.experienceId, artMuseums],
-    );
-    const gated = (await pool.query<{ r: boolean }>('SELECT requires_curation AS r FROM experience_sources WHERE id = $1', [artMuseums])).rows[0].r;
-    const log = (await pool.query<{ id: number }>(
-      `INSERT INTO experience_sync_logs (source_id, status, started_at, mode)
-       VALUES ($1, 'running', NOW(), 'live') RETURNING id`, [artMuseums],
-    )).rows[0].id;
-    try {
-      // Ungated, the source whose writes would otherwise retire a verification; then gated, the one that would hold.
-      for (const requiresCuration of [false, true]) {
-        await pool.query('UPDATE experience_sources SET requires_curation = $2 WHERE id = $1', [artMuseums, requiresCuration]);
-        const country = requiresCuration ? 'Monaco' : 'Belgium';
-        await upsertExperienceRecord(
-          { ...params(artMuseums, NEW_SITE_QID, 'A new site'), countryNames: [country], countryCodes: [] }, { syncLogId: log },
-        );
-        const row = (await pool.query<{ names: string[]; state: string; pointer: number | null }>(
-          `SELECT e.country_names AS names, m.curation_state AS state, m.pending_change_sync_log_id AS pointer
-             FROM experiences e JOIN source_records m ON m.experience_id = e.id AND m.source_id = $2
-            WHERE e.id = $1`,
-          [created.experienceId, artMuseums],
-        )).rows[0];
-        expect(row).toEqual({ names: [country], state: 'verified', pointer: null });
-      }
     } finally {
       await pool.query('UPDATE experience_sources SET requires_curation = $2 WHERE id = $1', [artMuseums, gated]);
       await pool.query('DELETE FROM experience_sync_changes WHERE sync_log_id = $1', [log]);
@@ -658,8 +619,8 @@ describe('a field another family of sources brings (ADR-0109, #1534)', () => {
     const unesco = await sourceNamed('UNESCO World Heritage Sites');
     const arch = await sourceNamed('Archaeology');
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, name_local, description, country_codes, country_names, metadata, location)
-       VALUES ($1, $2, $3, 'Acropolis, Athens', $4, $5, '{GR}', '{Greece}', $6, ST_SetSRID(ST_MakePoint(23.7262, 37.9715), 4326))`,
+      `INSERT INTO experiences (id, source_id, external_id, name, name_local, description, metadata, location)
+       VALUES ($1, $2, $3, 'Acropolis, Athens', $4, $5, $6, ST_SetSRID(ST_MakePoint(23.7262, 37.9715), 4326))`,
       [ACROPOLIS, unesco.id, ACROPOLIS_WHC, JSON.stringify(UNESCO_NAMES), UNESCO_TEXT,
         JSON.stringify({ unescoUrl: UNESCO_PAGE, wikidataQid: ACROPOLIS_QID })],
     );
@@ -691,9 +652,8 @@ describe('a field another family of sources brings (ADR-0109, #1534)', () => {
   )).rows[0]?.criteria;
 
   const stored = async () => (await pool.query<{
-    name_local: Record<string, string>; description: string | null; country_codes: string[];
-    country_names: string[]; metadata: Record<string, unknown>;
-  }>('SELECT name_local, description, country_codes, country_names, metadata FROM experiences WHERE id = $1', [ACROPOLIS])).rows[0];
+    name_local: Record<string, string>; description: string | null; metadata: Record<string, unknown>;
+  }>('SELECT name_local, description, metadata FROM experiences WHERE id = $1', [ACROPOLIS])).rows[0];
   const proposed = (outcome: Awaited<ReturnType<typeof upsertExperienceRecord>>) =>
     [...outcome.changeSet.changedFields, ...outcome.changeSet.heldFields].map(f => f.field);
 
@@ -701,7 +661,6 @@ describe('a field another family of sources brings (ADR-0109, #1534)', () => {
     const outcome = await upsertExperienceRecord({
       ...params(archaeology, ACROPOLIS_QID, 'Acropolis, Athens'),
       nameLocal: { en: 'Acropolis of Athens' },
-      countryCodes: [],
       lon: 23.7262,
       lat: 37.9715,
       metadata: { wikidataQid: ACROPOLIS_QID },
@@ -709,14 +668,12 @@ describe('a field another family of sources brings (ADR-0109, #1534)', () => {
     });
 
     expect(await stored()).toMatchObject({
-      name_local: UNESCO_NAMES, description: UNESCO_TEXT, country_codes: ['GR'], country_names: ['Greece'],
-      metadata: { unescoUrl: UNESCO_PAGE },
+      name_local: UNESCO_NAMES, description: UNESCO_TEXT, metadata: { unescoUrl: UNESCO_PAGE },
     });
     expect(await inscription()).toEqual(CRITERIA);
     expect(await archaeologyClasses()).toEqual(['Q570116', 'Q839954']);
     expect(proposed(outcome)).not.toEqual(expect.arrayContaining(['nameLocal.fr']));
-    // The Archaeology record names the country 'France' (the fixture's default): UNESCO's 'Greece' stands (#1553).
-    for (const field of ['description', 'countryCodes', 'countryNames', 'metadata.unescoUrl', 'heritage.criteria', 'heritage.listing']) {
+    for (const field of ['description', 'metadata.unescoUrl', 'heritage.criteria', 'heritage.listing']) {
       expect(proposed(outcome)).not.toContain(field);
     }
   });
@@ -727,7 +684,6 @@ describe('a field another family of sources brings (ADR-0109, #1534)', () => {
       ...params(unesco.id, ACROPOLIS_WHC, 'Acropolis, Athens'),
       nameLocal: UNESCO_NAMES,
       description: UNESCO_TEXT,
-      countryCodes: ['GR'],
       lon: 23.7262,
       lat: 37.9715,
       metadata: { unescoUrl: UNESCO_PAGE },
@@ -746,7 +702,6 @@ describe('a field another family of sources brings (ADR-0109, #1534)', () => {
     );
     const outcome = await upsertExperienceRecord({
       ...params(archaeology, ACROPOLIS_QID, 'Acropolis, Athens'),
-      countryCodes: [],
       lon: 23.7262,
       lat: 37.9715,
       metadata: { wikidataQid: ACROPOLIS_QID },
@@ -755,7 +710,7 @@ describe('a field another family of sources brings (ADR-0109, #1534)', () => {
     // The place readers see is behind Archaeology's gate: the run's view is a
     // proposal again. The inscription is no field of the place, so no run of
     // another kind proposes it away (#2648).
-    expect(proposed(outcome)).toEqual(expect.arrayContaining(['countryCodes']));
+    expect(proposed(outcome)).toEqual(expect.arrayContaining(['nameLocal.fr']));
     expect(proposed(outcome)).not.toContain('heritage.listing');
   });
 });

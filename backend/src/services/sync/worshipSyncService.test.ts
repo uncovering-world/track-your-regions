@@ -125,7 +125,6 @@ function place(overrides: Partial<CollectedPlaceOfWorship> = {}): CollectedPlace
     imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cologne.jpg',
     itemPictures: [],
     sitelinks: 96,
-    countryLabel: 'Germany',
     articleUrl: 'https://en.wikipedia.org/wiki/Cologne_Cathedral',
     website: 'https://www.koelner-dom.de/',
     type: 'cathedral',

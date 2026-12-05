@@ -62,7 +62,6 @@ export const TABLE_TIERS: Record<RelationName, Tier> = {
   experience_kinds: 'serving',
   experience_lies_within: 'serving',
   experience_location_placements: 'serving',
-  experience_location_regions: 'serving',
   experience_locations: 'serving',
   experience_makers: 'serving',
   experience_merge_proposals: 'serving',

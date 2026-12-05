@@ -45,14 +45,13 @@ describe('publishing does not re-place the object', () => {
 
     await publish({}, client);
 
-    // Placement's insert predicate is the `offeredLocationSql` pair — the withdrawal
-    // flag and the `lost` verdict — and nothing else, so a `pending` location was
-    // already placed by the run that wrote it
-    // and flipping it to `verified` moves nothing. This guards an addition
+    // Placement reads the place's ground (ADR-0232 decision 5), which the run
+    // that wrote a `pending` location already placed, and flipping it to
+    // `verified` moves nothing. This guards an addition
     // rather than a deletion: "publish places" reads as the obvious symmetry,
     // and doing it would delete and reinsert region rows across every world view
     // with geometry for no change at all.
-    expect(none(queries, 'experience_location_regions')).toBe(true);
+    expect(none(queries, 'experience_shape_regions')).toBe(true);
     expect(none(queries, 'experience_regions')).toBe(true);
     expect(mockedQuery).toHaveBeenCalledTimes(1);   // the existence check, nothing after
     // The one exception is a released withdrawal, and this publish released
@@ -203,7 +202,7 @@ describe('publishing releases the withdrawal that was waiting on it', () => {
     // from inside this one would have it wait on rows this transaction holds.
     expect(mockedPlace).toHaveBeenCalled();
     expect(placedBeforeCommit).toBe(false);
-    expect(queries.some(q => q.sql.includes('experience_location_regions'))).toBe(false);
+    expect(queries.some(q => q.sql.includes('experience_shape_regions'))).toBe(false);
   });
 
   it('tries every world view, even after one of them fails', async () => {

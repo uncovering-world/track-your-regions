@@ -24,8 +24,6 @@ function snapshot(overrides: Partial<ExperienceSnapshot> = {}): ExperienceSnapsh
     tags: [],
     lon: 2.295,
     lat: 48.8738,
-    countryCodes: ['FR'],
-    countryNames: ['France'],
     imageUrl: null,
     metadata: {},
     ...overrides,

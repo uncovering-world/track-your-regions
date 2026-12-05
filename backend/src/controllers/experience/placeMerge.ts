@@ -155,6 +155,9 @@ export async function mergePlaces(
 
     const record = await moveEverything(client, folded.lock, survivor.lock);
     await markFolded(client, folded.lock, survivorId);
+    // A folded place is placed nowhere (ADR-0232 decision 5): its rows go in
+    // this transaction, under the region keys `moveEverything` took.
+    await client.query('SELECT refresh_place_regions(ARRAY[$1::int])', [foldedId]);
     const inserted = await client.query<{ id: number }>(
       `INSERT INTO experience_merges (survivor_id, folded_id, merged_by, reason, moved)
        VALUES ($1, $2, $3, $4, $5) RETURNING id`,
@@ -172,8 +175,10 @@ export async function mergePlaces(
   } finally {
     client.release(unusable);
   }
-  // The survivor holds the folded place's points now, and the regions they lie in.
+  // The survivor holds the folded place's records now, and with them its
+  // ground; the folded place's own ground is placed nowhere any more.
   await placeAfterRelease(survivorId, 'Merging into experience %d moved its points');
+  await placeAfterRelease(foldedId, 'Merging experience %d into another folded its ground');
   return { result: { mergeId } };
 }
 
@@ -214,14 +219,13 @@ async function moveRejections(client: PoolClient, from: number, to: number, only
 /**
  * A curator's assignment of the folded place to a region, where the survivor
  * holds no assignment of its own there: the refresh derives the automatic rows
- * from the points, and a manual one is a curator's word no point repeats, so
- * without the move the folded place's address would lead to a place that
- * region does not list. The curator's word wins over an automatic row the
- * place taking it holds in that region - one its own points give, or one the
- * refresh the point moves set off has just written - so that row gives way and
- * the manual row moves with its id, which the undo moves back the same way.
- * The place giving it up is refreshed, to hold the automatic row its own
- * points give there.
+ * from where a place's ground lies, and a manual one is a curator's word no
+ * ground repeats, so without the move the folded place's address would lead to
+ * a place that region does not list. The curator's word wins over an automatic
+ * row the place taking it holds in that region, so that row gives way and the
+ * manual row moves with its id, which the undo moves back the same way. The
+ * place giving it up is refreshed, to hold the automatic row its own ground
+ * gives there.
  */
 async function moveManualAssignments(client: PoolClient, from: number, to: number, only?: number[]): Promise<number[]> {
   await client.query(

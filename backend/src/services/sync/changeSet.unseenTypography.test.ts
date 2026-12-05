@@ -20,8 +20,6 @@ function snapshot(overrides: Partial<ExperienceSnapshot> = {}): ExperienceSnapsh
     tags: [],
     lon: 153.1,
     lat: -28.2,
-    countryCodes: ['AU'],
-    countryNames: ['Australia'],
     imageUrl: null,
     metadata: {},
     ...overrides,
@@ -65,15 +63,15 @@ describe('a text rewritten only in its typesetting', () => {
 });
 
 describe('a field no reader is shown', () => {
-  it('passes a local name and a country on a held row', () => {
+  it('passes a local name on a held row', () => {
     // Mount Pelée's stored Arabic name is Ha Long Bay's; the held proposal is the correction.
     const result = computeChangeSet(
       snapshot({ nameLocal: { ar: 'خليج ها لونغ' } }),
-      snapshot({ nameLocal: { ar: 'جبل بيليه' }, countryNames: ['Commonwealth of Australia'] }),
+      snapshot({ nameLocal: { ar: 'جبل بيليه' } }),
       [], HELD,
     );
     expect(filed(result)).toEqual({
-      written: [['nameLocal.ar', 'unseen'], ['countryNames', 'unseen']],
+      written: [['nameLocal.ar', 'unseen']],
       held: [],
     });
   });

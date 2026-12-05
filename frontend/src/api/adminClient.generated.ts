@@ -1764,14 +1764,13 @@ export interface AssignmentStarted {
 }
 
 /**
- * The step: each point placed in its leaf regions, then carried up to their ancestors, then an experience's regions written from its points.
+ * The step: where each place's ground lies found, then each place's regions written from there.
  */
 export type AssignmentStatusStatus = typeof AssignmentStatusStatus[keyof typeof AssignmentStatusStatus];
 
 
 export const AssignmentStatusStatus = {
   assigning: 'assigning',
-  propagating: 'propagating',
   denormalizing: 'denormalizing',
   complete: 'complete',
   failed: 'failed',
@@ -1783,26 +1782,21 @@ export const AssignmentStatusStatus = {
  */
 export interface AssignmentStatus {
   running: boolean;
-  /** The step: each point placed in its leaf regions, then carried up to their ancestors, then an experience's regions written from its points. */
+  /** The step: where each place's ground lies found, then each place's regions written from there. */
   status?: AssignmentStatusStatus;
   statusMessage?: string;
   /**
-     * Points placed in the regions that contain them.
+     * Rows of the regions the places' ground lies in, written or removed.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
-  directAssignments?: number;
+  groundRows?: number;
   /**
-     * Placements carried up to those regions' ancestors.
+     * Rows of the regions the places are in, written or removed.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
-  ancestorAssignments?: number;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  totalAssignments?: number;
+  placeRows?: number;
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991

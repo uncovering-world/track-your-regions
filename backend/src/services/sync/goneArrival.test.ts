@@ -82,8 +82,8 @@ describe('the run\'s act (#2682)', () => {
 describe('the upsert of a gone arrival (#2682)', () => {
   const PARAMS: ExperienceUpsertParams = {
     sourceId: 8, externalId: 'Q862779', name: 'I-35W Mississippi River bridge', nameLocal: {}, subtitle: null,
-    description: null, type: null, tags: [], lon: -93.2453, lat: 44.9784, countryCodes: ['US'],
-    countryNames: ['United States'], imageUrl: null, metadata: {},
+    description: null, type: null, tags: [], lon: -93.2453, lat: 44.9784, 
+    imageUrl: null, metadata: {},
   };
   const upsert = () => client.query.mock.calls.find((call) => /INSERT INTO experiences/.test(String(call[0])));
 
@@ -103,14 +103,14 @@ describe('the upsert of a gone arrival (#2682)', () => {
   it('tells the statement the end is dated, and logs the run\'s act where it let the arrival in', async () => {
     arriving(true);
     await upsertExperienceRecord(PARAMS, { syncLogId: 1049, lifetimes: new Map([[PARAMS.externalId, GONE]]) });
-    expect(upsert()?.[1]?.[37]).toBe(true);
+    expect(upsert()?.[1]?.[35]).toBe(true);
     expect(logged()).toHaveLength(1);
   });
 
   it('tells the statement nothing for an end with no date, and logs nothing', async () => {
     arriving(false);
     await upsertExperienceRecord(PARAMS, { syncLogId: 1049, lifetimes: new Map([[PARAMS.externalId, { place: { stood: COLOSSUS } }]]) });
-    expect(upsert()?.[1]?.[37]).toBe(false);
+    expect(upsert()?.[1]?.[35]).toBe(false);
     expect(logged()).toEqual([]);
   });
 });

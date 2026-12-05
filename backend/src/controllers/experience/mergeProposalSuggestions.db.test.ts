@@ -38,6 +38,8 @@ const PLACES = [SITE, CATHEDRAL, PLAQUE];
 const CURATOR = '00000000-0000-4000-8000-000000009750';
 let curatorId = 0;
 const PAIRS = { cathedral: 0, plaque: 0 };
+/** The base-layer world view the places' country is read from (ADR-0232 decision 5). */
+const VIEW = 'Merge suggestion fixture (base layer)';
 
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experience_merge_proposals WHERE place_a = ANY($1) OR place_b = ANY($1)', [PLACES]);
@@ -46,14 +48,33 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM experience_merges WHERE survivor_id = ANY($1) OR folded_id = ANY($1)', [PLACES]);
   await pool.query('DELETE FROM experiences WHERE id = ANY($1)', [PLACES]);
   await pool.query('DELETE FROM users WHERE uuid = $1', [CURATOR]);
+  await pool.query('DELETE FROM regions WHERE world_view_id IN (SELECT id FROM world_views WHERE name = $1)', [VIEW]);
+  await pool.query('DELETE FROM world_views WHERE name = $1', [VIEW]);
+}
+
+/** The places placed in the United Kingdom, a country under a root of a base-layer view: where their country is read from. */
+async function placeInTheUnitedKingdom(): Promise<void> {
+  const view = (await pool.query<{ id: number }>(
+    `INSERT INTO world_views (name, is_default, source_type) VALUES ($1, false, 'base_layer') RETURNING id`, [VIEW],
+  )).rows[0].id;
+  const root = (await pool.query<{ id: number }>(
+    `INSERT INTO regions (world_view_id, name) VALUES ($1, 'Europe') RETURNING id`, [view],
+  )).rows[0].id;
+  const country = (await pool.query<{ id: number }>(
+    `INSERT INTO regions (world_view_id, name, parent_region_id) VALUES ($1, 'United Kingdom', $2) RETURNING id`, [view, root],
+  )).rows[0].id;
+  await pool.query(
+    `INSERT INTO experience_regions (experience_id, region_id, assignment_type) SELECT unnest($1::int[]), $2, 'manual'`,
+    [PLACES, country],
+  );
 }
 
 async function place(id: number, name: string, source: string, lon: number): Promise<void> {
   // The id the source knows the place by, in its scheme: a World Heritage site's number, else an item.
   const key = source === 'UNESCO World Heritage Sites' ? String(id) : `Q${id}002`;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location, country_names)
-     SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint($4, 54.7745), 4326), ARRAY['United Kingdom']
+    `INSERT INTO experiences (id, source_id, external_id, name, location)
+     SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint($4, 54.7745), 4326)
        FROM experience_sources s WHERE s.name = $5`,
     [id, key, name, lon, source],
   );
@@ -97,6 +118,7 @@ beforeEach(async () => {
   await place(SITE, 'Durham Castle and Cathedral', 'UNESCO World Heritage Sites', -1.5760);
   await place(CATHEDRAL, 'Durham Cathedral', 'Places of worship', -1.5755);
   await place(PLAQUE, 'Durham Castle and Cathedral', 'Public art', -1.5758);
+  await placeInTheUnitedKingdom();
   PAIRS.cathedral = await propose(SITE, CATHEDRAL, 139, 0.65, false);
   PAIRS.plaque = await propose(SITE, PLAQUE, 20, 1, true);
   mockedAsk.mockResolvedValue(jevSays({

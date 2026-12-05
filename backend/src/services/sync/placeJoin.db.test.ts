@@ -42,8 +42,6 @@ const params = (sourceId: number, externalId: string, overrides: Partial<Experie
   // Altamira's two sources' points do.
   lon: AJANTA_POINT.lon + 0.0072,
   lat: AJANTA_POINT.lat,
-  countryCodes: [],
-  countryNames: [],
   imageUrl: null,
   metadata: {},
   ...overrides,

@@ -72,37 +72,28 @@
  *   (`standingIn`). The object lock holds off another curator's act and the
  *   keys a run's placement (`refresh_place_regions()`), so the standing a row
  *   records as `before` is the one its write replaces (#863).
- * - `assignRegionsForExperiences` — placement — is the one outside the rule that
- *   does reach the contents: its INSERT into `experience_location_regions`
- *   key-shares the point rows themselves. Nothing but a place's own delete
- *   waits for those key shares, since a point's only key column is its id,
- *   which no writer changes. Its order is point rows, then keys, then the
- *   places' geometry rows and place rows: its last two steps,
- *   `refresh_place_shape_regions()` and `refresh_place_regions()`, may wait for
- *   a place's keys, and no key holder waits for what placement holds by then,
- *   since none writes `experience_location_regions`, and only placement writes
- *   `experience_shape_regions`, under the keys (ADR-0207). Its own reach into
- *   `experiences` is another key share, compatible with the mode below.
- *   Placement is also always post-commit on the curator routes.
+ * - `assignRegionsForExperiences` — placement — takes no object lock and
+ *   reaches no point row: it takes the places' keys first
+ *   (`refresh_place_shape_regions()` calls `lock_place_regions()`), then
+ *   writes where their ground lies (`experience_shape_regions`, which only
+ *   placement writes, ADR-0207) and their `experience_regions` rows
+ *   (`refresh_place_regions()`). Its reach into `experiences` is a key share,
+ *   compatible with the mode below. Placement is always post-commit on the
+ *   curator routes.
  * - `assignExperiencesToRegions` — the admin's full rebuild of a world view —
- *   reaches the contents the same way, and for longer: it clears and rebuilds
- *   in one transaction (#1152), so the key shares its inserts take on the
- *   points, and the row locks of the point rows it deleted, are held until it
- *   commits, seconds on the largest world view. Its statements run in
- *   placement's order: the point rows cleared and placed, then, under every
- *   place's keys, its geometry rows (`refresh_place_shape_regions()`) and then
- *   its `experience_regions` rows (`refresh_place_regions()`), over the same
- *   reach. So it and a run's placement of the same
- *   objects wait for each other in one direction only.
+ *   runs the same two statements over every place in one transaction (#1152),
+ *   under every place's keys until it commits, seconds on the largest world
+ *   view. So it and a run's placement of the same objects wait for each other
+ *   in one direction only.
  * - `refresh_place_regions()` writes a place's rows of `experience_regions`,
  *   and those of the wholes it is a part of, from inside the writers above: placement
- *   calls it last, and the triggers that follow a point's state and a part
+ *   calls it last, and the triggers that follow a record's gate and a part
  *   relation call it in the curator's own transaction, under the object's lock
  *   (ADR-0197). It takes no object lock: it locks the places it rewrites, one
  *   advisory key per place among 1,024 under 1197, in key order
  *   (`lock_place_regions()`), before it computes their rows, so a publish and
  *   a placement refreshing one whole take turns, and the later one computes
- *   with the earlier one's points. The order is objects, then keys, then
+ *   with the earlier one's ground. The order is objects, then keys, then
  *   `experience_regions` rows. A refresh holding a key may wait for a row,
  *   so a writer that writes a place's row and then refreshes it in the same
  *   transaction takes the place's keys before the row: withdrawing a

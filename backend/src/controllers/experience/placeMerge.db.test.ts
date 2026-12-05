@@ -258,13 +258,14 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
     expect(await holder()).toEqual([SITE]);
   });
 
-  describe("a curator's assignment where a point the merge moves places the survivor too", () => {
-    // The folded place's second point, the Baths of Agrippa behind the
-    // Pantheon, is placed by the run's own placement in a world view of the
-    // fixture's: boxes around the two points under one root, not the rione's
-    // boundary. The baths lie in Arco della Ciambella, the Pantheon in Piazza
-    // della Rotonda, both in Pigna, so the placement every merge and undo runs
-    // after it commits writes the same point rows the spec starts from.
+  describe("a curator's assignment the merge moves", () => {
+    // A world view of the fixture's: boxes under one root, not the rione's
+    // boundary. Both places stand at the Pantheon, in Piazza della Rotonda,
+    // in Pigna; the folded place's second point, the Baths of Agrippa behind
+    // it, lies in Arco della Ciambella, and places nothing (ADR-0232 decision
+    // 5: a place is placed by its ground, never by a point row). The
+    // placement every merge and undo runs after it commits writes the same
+    // rows the spec starts from.
     let manualId = 0;
     const rowsIn = async (regionId: number) => (await pool.query<{ id: number; experience_id: number; assignment_type: string }>(
       `SELECT id, experience_id, assignment_type FROM experience_regions
@@ -272,7 +273,7 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
       [regionId, [WORSHIP, SITE]],
     )).rows;
     const placeBoth = () => assignRegionsForExperiences([WORSHIP, SITE], ROME);
-    /** The curator's word on the folded place in a region, over the row its points gave it there. */
+    /** The curator's word on the folded place in a region, over the row its ground gave it there. */
     const assignSite = async (regionId: number) => {
       const manual = await pool.query<{ id: number }>(
         `INSERT INTO experience_regions (experience_id, region_id, assignment_type, assigned_by, listing)
@@ -301,13 +302,13 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
       await placeBoth();
     });
 
-    it('moves the manual row, its id kept, over the automatic one the moved point gave, and moves it back', async () => {
-      // The survivor has no point in Arco della Ciambella; the baths give it one.
-      expect(await rowsIn(CIAMBELLA)).toEqual([{ id: expect.any(Number), experience_id: SITE, assignment_type: 'auto' }]);
+    it('moves the manual row, its id kept, and moves it back; the point it holds there places nothing', async () => {
+      // The baths' point puts neither place in Arco della Ciambella.
+      expect(await rowsIn(CIAMBELLA)).toEqual([]);
       await assignSite(CIAMBELLA);
 
-      // The merge re-places the survivor once it commits, and placing it again
-      // keeps the curator's row where the baths' point gives an automatic one.
+      // The merge re-places both places once it commits, and placing them
+      // again keeps the curator's row on the survivor.
       const merged = await mergePlaces({ survivorId: WORSHIP, foldedId: SITE, mergedBy: null, reason: 'equal_wikidata_item' });
       expect(await rowsIn(CIAMBELLA)).toEqual([{ id: manualId, experience_id: WORSHIP, assignment_type: 'manual' }]);
       await placeBoth();
@@ -318,7 +319,7 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
     });
 
     it('gives the survivor back its own automatic row once the undo takes the manual one away', async () => {
-      // Both places are in Pigna by their own points before the merge.
+      // Both places are in Pigna by their own coordinates before the merge.
       expect((await rowsIn(PIGNA)).map(row => [row.experience_id, row.assignment_type]))
         .toEqual([[WORSHIP, 'auto'], [SITE, 'auto']]);
       await assignSite(PIGNA);

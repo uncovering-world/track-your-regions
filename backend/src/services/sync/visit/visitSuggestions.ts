@@ -15,6 +15,7 @@ import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../../db/experienceWriter.js';
 import { KINDS, MEMBERSHIPS, membershipAdmittedSql } from '../../../db/membership.js';
 import type { VisitReading } from './visitReading.js';
+import { placeCountryNamesSql } from '../../../db/placeRegionNames.js';
 
 /**
  * The place as a question is built from it, off its row `e`: what a reading is
@@ -25,7 +26,7 @@ import type { VisitReading } from './visitReading.js';
 export function askedSql(e = 'e'): string {
   return `jsonb_build_object(
             'name', ${e}.name,
-            'countries', to_jsonb(COALESCE(${e}.country_names, '{}'::text[])),
+            'countries', to_jsonb(COALESCE(${placeCountryNamesSql(`${e}.id`)}, '{}'::text[])),
             'kinds', COALESCE((SELECT jsonb_agg(k.name ORDER BY k.id)
                                  FROM ${KINDS} k
                                 WHERE EXISTS (SELECT 1 FROM ${MEMBERSHIPS} km

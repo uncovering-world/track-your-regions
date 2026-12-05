@@ -2788,10 +2788,6 @@ CREATE TABLE IF NOT EXISTS experiences (
     boundary GEOMETRY(MultiPolygon, 4326),
     area_km2 DOUBLE PRECISION,
 
-    -- Country information (supports transboundary sites)
-    country_codes VARCHAR(10)[],  -- ['FR', 'ES'] for transboundary
-    country_names VARCHAR(255)[],  -- ['France', 'Spain']
-
     -- Media
     image_url VARCHAR(1000),
 
@@ -2818,7 +2814,6 @@ COMMENT ON COLUMN experiences.external_id IS 'The id the source that first broug
 COMMENT ON COLUMN experiences.name_local IS 'Multilingual names: {"en": "...", "fr": "...", ...}';
 COMMENT ON COLUMN experiences.location IS 'The record''s coordinate. Held to its shape by experiences_shape_holds (ADR-0218): none on a record of shape none, which is its parts and has no point of its own.';
 COMMENT ON COLUMN experiences.boundary IS 'The outline the place shows: a copy of one source''s outline view (boundary_view_id), with its area in area_km2, written by place_ground_views() alone (ADR-0232 decision 2). NULL where no source drew one.';
-COMMENT ON COLUMN experiences.country_codes IS 'ISO country codes, array for transboundary sites';
 COMMENT ON COLUMN experiences.metadata IS 'The place''s own source data (website, Wikipedia article, picture credit, UNESCO page); a kind''s facts are tables of their own (ADR-0225 decision 11)';
 COMMENT ON COLUMN experiences.curated_fields IS 'What a curator has claimed on this place, so every run keeps the stored value: column names (name, subtitle, description, image_url, ...) and, for metadata, one entry per key (metadata.website, metadata.wikipediaUrl), from the closed list of db/init/02-gate.sql (ADR-0225 decision 7). Never the bare name metadata (ADR-0077 decision 3): a claim is in the grain the run records, so every key it protects is a key a curator can be asked about.';
 
@@ -2845,74 +2840,12 @@ CREATE INDEX IF NOT EXISTS idx_experiences_name_trgm ON experiences USING GIN(na
 CREATE INDEX IF NOT EXISTS idx_experiences_source_id ON experiences(source_id);
 CREATE INDEX IF NOT EXISTS idx_experiences_external_id ON experiences(source_id, external_id);
 
--- The regions a place is in, one row per region, the place's parts included
--- (ADR-0197). Placement writes where each point lies
--- (experience_location_regions) and refresh_place_regions() writes from those
--- rows the regions of the points a place shows, its parts' among them: the
--- Moscow Kremlin is in Moscow, Russia and Eastern Europe. A curator's manual
--- row stands beside them.
-CREATE TABLE IF NOT EXISTS experience_regions (
-    id SERIAL PRIMARY KEY,
-    experience_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
-    region_id INTEGER NOT NULL REFERENCES regions(id) ON DELETE CASCADE,
-    assignment_type VARCHAR(20) DEFAULT 'auto',  -- 'auto' (spatial) or 'manual'
-    assigned_by INTEGER REFERENCES users(id),
-    created_at TIMESTAMPTZ DEFAULT NOW(),
-    UNIQUE(experience_id, region_id)
-);
-
-COMMENT ON TABLE experience_regions IS 'The regions a place is in, its parts included (ADR-0197): automatic rows written by refresh_place_regions() from where the points it shows lie, and a curator''s manual rows';
-COMMENT ON COLUMN experience_regions.assignment_type IS 'How the assignment was made: auto (spatial query) or manual';
-
--- Whether a reader finds the place in this region (ADR-0197). offered: a
--- point a reader may see puts it here, and readers list it here. The other two
--- are curators' alone: fallback, where the place shows no point a reader may
--- see anywhere and its unread points put it here (an arrival waiting for a
--- curator); scope, where only an unread point puts it here while a point a
--- reader sees puts it elsewhere (a move waiting for a curator). A manual row
--- is offered.
-ALTER TABLE experience_regions ADD COLUMN IF NOT EXISTS listing VARCHAR(8) NOT NULL DEFAULT 'offered';
-DO $$
-BEGIN
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_regions_listing_check') THEN
-        ALTER TABLE experience_regions ADD CONSTRAINT experience_regions_listing_check
-            CHECK (listing IN ('offered', 'fallback', 'scope'));
-    END IF;
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'experience_regions_manual_offered_check') THEN
-        ALTER TABLE experience_regions ADD CONSTRAINT experience_regions_manual_offered_check
-            CHECK (assignment_type IS DISTINCT FROM 'manual' OR listing = 'offered');
-    END IF;
-END $$;
-COMMENT ON COLUMN experience_regions.listing IS 'offered: a point a reader may see puts the place here, and readers list it here. fallback: the place shows no such point anywhere, and its unread points put it here. scope: only an unread point puts it here while a point a reader sees puts it elsewhere. fallback and scope are for curators only. A manual row is offered (ADR-0197).';
-
-CREATE INDEX IF NOT EXISTS idx_experience_regions_experience ON experience_regions(experience_id);
--- A region's rows with the columns a reader's test reads, so a read that
--- starts from a region reads none of them from the table (#2283).
-CREATE INDEX IF NOT EXISTS idx_experience_regions_region_listing
-    ON experience_regions(region_id) INCLUDE (experience_id, listing);
-DROP INDEX IF EXISTS idx_experience_regions_region_rows;
-
 -- A place's line, beside its outline (ADR-0207): a bridge, a tunnel, a dam,
 -- a causeway drawn from OpenStreetMap's ways. It is a copy of the line view the
 -- place shows, one of its sources' (record_geometries, db/init/08-ground.sql,
 -- ADR-0232 decision 2). It places the place in the regions it crosses.
 ALTER TABLE experiences ADD COLUMN IF NOT EXISTS path GEOMETRY(MultiLineString, 4326);
 COMMENT ON COLUMN experiences.path IS 'The place''s line (a bridge, a tunnel, a dam): a copy of the line view it shows (path_view_id), written by place_ground_views() alone (ADR-0232 decision 2). It places the place in the regions it crosses (ADR-0207). NULL where no source drew one.';
-
--- The regions a place's own geometry puts it in, beside the ones its points
--- give (ADR-0207): the leaves its outline or its line lies in, the nearest leaf
--- of a point no region holds, and the leaf of its kind record's point for a
--- place with no point of its own; each with the regions above it. Placement
--- writes it (refresh_place_shape_regions()), since each basis reads geometry,
--- and refresh_place_regions() reads it, so a refresh still reads none.
-CREATE TABLE IF NOT EXISTS experience_shape_regions (
-    experience_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
-    region_id INTEGER NOT NULL REFERENCES regions(id) ON DELETE CASCADE,
-    basis VARCHAR(8) NOT NULL CHECK (basis IN ('area', 'line', 'nearest', 'record')),
-    PRIMARY KEY (experience_id, region_id, basis)
-);
-COMMENT ON TABLE experience_shape_regions IS 'The regions a place''s outline, line, nearest leaf or kind record''s point put it in, with the regions above (ADR-0207): written by placement, read by refresh_place_regions().';
-CREATE INDEX IF NOT EXISTS idx_experience_shape_regions_region ON experience_shape_regions(region_id);
 
 -- A traveller's visits: one row on each place they ticked (#2120). A whole
 -- is read as visited through its parts' rows, never written.
@@ -3572,9 +3505,7 @@ LANGUAGE sql IMMUTABLE PARALLEL SAFE STRICT AS $$
     SELECT regexp_replace(regexp_replace(lower(btrim(ref)), '\s+', ' ', 'g'), '^(\d+)[a-z]+', '\1')
 $$;
 
--- A location the source stopped offering is marked, not deleted:
--- `experience_location_regions.location_id` cascades on delete, so removing
--- the row destroys every region assignment on it, manual ones included. `ordinal` goes with it — a row the
+-- A location the source stopped offering is marked, not deleted. `ordinal` goes with it — a row the
 -- source no longer lists has no position in that list, and NULL sorts last.
 -- Repeated as ALTERs so a database created before this picks them up when this
 -- file is re-applied; both are no-ops on a fresh one. See db/migrations/013.
@@ -3702,25 +3633,6 @@ CREATE INDEX IF NOT EXISTS idx_experience_locations_undecided
     ON experience_locations(experience_id)
     WHERE missing_since IS NOT NULL AND source_membership = 'present' AND existence = 'extant';
 
-
--- Location-Region junction (assigns locations to regions based on spatial containment)
-CREATE TABLE IF NOT EXISTS experience_location_regions (
-    id SERIAL PRIMARY KEY,
-    location_id INTEGER NOT NULL REFERENCES experience_locations(id) ON DELETE CASCADE,
-    region_id INTEGER NOT NULL REFERENCES regions(id) ON DELETE CASCADE,
-    assignment_type VARCHAR(20) DEFAULT 'auto',  -- 'auto' (spatial) or 'manual'
-    created_at TIMESTAMPTZ DEFAULT NOW(),
-    UNIQUE(location_id, region_id)
-);
-
-COMMENT ON TABLE experience_location_regions IS 'Links experience locations to regions via spatial containment';
-COMMENT ON COLUMN experience_location_regions.assignment_type IS 'How the assignment was made: auto (spatial query) or manual';
-
-CREATE INDEX IF NOT EXISTS idx_experience_location_regions_location ON experience_location_regions(location_id);
--- A region's point rows with the point, so whether a point lies in a region
--- is answered from the index (#2283).
-CREATE INDEX IF NOT EXISTS idx_experience_location_regions_region_rows
-    ON experience_location_regions(region_id) INCLUDE (location_id);
 
 -- =============================================================================
 -- Experience Contents (artworks, artifacts within experiences)
@@ -4232,9 +4144,9 @@ ALTER TABLE experience_parts ADD CONSTRAINT experience_parts_reason_check
 -- triggers that follow a part relation and a point's state, under the same
 -- region keys refresh_place_regions() takes: neither refresh calls the other,
 -- and the leaf triggers fire first, so the region refresh reads the leaves
--- (place_shown_points) as the statement left them. Declared here, beside the
--- part relations it is derived from, since place_shown_points() reads it;
--- its functions and triggers are under "A whole's leaves" below.
+-- (place_region_holders, db/init/09-placement.sql) as the statement left
+-- them. Declared here, beside the part relations it is derived from; its
+-- functions and triggers are under "A whole's leaves" below.
 CREATE TABLE IF NOT EXISTS whole_leaves (
     whole_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
     leaf_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
@@ -5442,214 +5354,6 @@ CREATE TRIGGER trg_part_record_gate_follows_its_place
                      AND (OLD.experience_id, OLD.whole_id) IS DISTINCT FROM (NEW.experience_id, NEW.whole_id))
   EXECUTE FUNCTION part_record_gate_follows_its_place();
 
--- =============================================================================
--- A place's regions (ADR-0197)
--- =============================================================================
--- experience_regions holds, for every place with a point, the regions of the
--- points it shows: its own and its leaves' (Haghpat and Sanahin for their
--- serial site, ADR-0211). Placement writes where each point lies
--- (experience_location_regions); refresh_place_regions() writes each place's
--- rows from those, so no geometry is read here. Each row says whether a
--- reader finds the place there (experience_regions.listing).
-
--- The points the places `places` show, each once per place, with whether a
--- reader may see it: a place's own points and its leaves' points (whole_leaves,
--- the places at the bottom of its parts at any depth), the two arms every
--- reader of a place's points reads (PLACE_POINT_ARMS in
--- backend/src/db/placePoints.ts), so a region never lists a place whose
--- points a reader is not shown. A nested whole is shown by its leaves
--- (ADR-0211): Fujisan by the Oshino Hakkai ponds once a curator nests them,
--- and the nested whole's own point by the nested whole alone, as its count
--- counts its leaves (ADR-0206). The points placement places:
--- offered, and not turned down (ADR-0053). Visible adds the reader's term,
--- published (ADR-0025). The two are offeredLocationSql and
--- publishedContentSql (backend/src/db/readerPredicates.ts), held to these by
--- placeRegionsSchema.test.ts.
-CREATE OR REPLACE FUNCTION place_shown_points(places INTEGER[])
-RETURNS TABLE (place_id INTEGER, location_id INTEGER, visible BOOLEAN)
-LANGUAGE sql STABLE AS $$
-  WITH made_of (place_id, member_id) AS (
-    SELECT p, p FROM unnest(places) AS p WHERE p IS NOT NULL
-    UNION
-    SELECT wl.whole_id, wl.leaf_id FROM whole_leaves wl WHERE wl.whole_id = ANY(places))
-  SELECT DISTINCT made_of.place_id, el.id, el.curation_state <> 'pending'
-    FROM made_of JOIN experience_locations el ON el.experience_id = made_of.member_id
-   WHERE el.missing_since IS NULL AND el.existence <> 'lost' AND el.merged_into_id IS NULL
-     AND el.refused_at IS NULL
-$$;
-COMMENT ON FUNCTION place_shown_points(INTEGER[]) IS 'The points these places show, their own and their leaves'' (whole_leaves), as readers show them (PLACE_POINT_ARMS), each with whether a reader may see it (ADR-0197, ADR-0211): what place_regions_expected() places a place by.';
-
--- The automatic rows the places `places` are expected to hold, in one world
--- view or in all, with the listing each row carries (ADR-0197, ADR-0207):
--- the regions of the points each shows, its own and its leaves' (ADR-0211),
--- and the regions its own geometry and its leaves' put it in
--- (experience_shape_regions: an outline, a line, the nearest leaf of a point
--- no region holds), each listed as its place's points are. Where none of
--- those offers the place to a reader in a world view, the leaf of its kind
--- record's point does (a serial site none of whose parts is read yet), and
--- readers find it there whenever they are shown the place at all.
-CREATE OR REPLACE FUNCTION place_regions_expected(places INTEGER[], world_view INTEGER DEFAULT NULL)
-RETURNS TABLE (experience_id INTEGER, region_id INTEGER, listing TEXT)
-LANGUAGE sql STABLE AS $$
-  WITH shown AS MATERIALIZED (SELECT * FROM place_shown_points(places)),
-  seen AS (
-    SELECT shown.place_id, bool_or(shown.visible) AS any_visible
-      FROM shown GROUP BY shown.place_id),
-  parts_seen AS (
-    SELECT shown.place_id, el.experience_id AS part_id, bool_or(shown.visible) AS any_visible
-      FROM shown JOIN experience_locations el ON el.id = shown.location_id
-     WHERE el.experience_id <> shown.place_id
-     GROUP BY shown.place_id, el.experience_id),
-  holders (place_id, member_id, any_visible) AS (
-    SELECT seen.place_id, seen.place_id, seen.any_visible FROM seen
-    UNION ALL
-    SELECT parts_seen.place_id, parts_seen.part_id, parts_seen.any_visible FROM parts_seen),
-  given (place_id, region_id, visible) AS (
-    SELECT shown.place_id, elr.region_id, shown.visible
-      FROM shown JOIN experience_location_regions elr ON elr.location_id = shown.location_id
-    UNION ALL
-    SELECT holders.place_id, esr.region_id, holders.any_visible
-      FROM holders CROSS JOIN LATERAL (
-        SELECT drawn.region_id FROM experience_shape_regions drawn
-         WHERE drawn.experience_id = holders.member_id AND drawn.basis <> 'record') esr),
-  placed AS MATERIALIZED (
-    SELECT given.place_id, given.region_id, r.world_view_id, bool_or(given.visible) AS visible
-      FROM given JOIN regions r ON r.id = given.region_id
-     WHERE world_view IS NULL OR r.world_view_id = world_view
-     GROUP BY given.place_id, given.region_id, r.world_view_id),
-  recorded AS MATERIALIZED (
-    SELECT esr.experience_id AS place_id, esr.region_id, r.world_view_id
-      FROM experience_shape_regions esr JOIN regions r ON r.id = esr.region_id
-     WHERE esr.experience_id = ANY(places) AND esr.basis = 'record'
-       AND (world_view IS NULL OR r.world_view_id = world_view)
-       AND NOT EXISTS (SELECT 1 FROM placed
-                        WHERE placed.place_id = esr.experience_id
-                          AND placed.world_view_id = r.world_view_id AND placed.visible))
-  SELECT COALESCE(placed.place_id, recorded.place_id), COALESCE(placed.region_id, recorded.region_id),
-         CASE WHEN placed.visible OR recorded.place_id IS NOT NULL THEN 'offered'
-              WHEN seen.any_visible
-                   OR EXISTS (SELECT 1 FROM recorded here
-                               WHERE here.place_id = placed.place_id AND here.world_view_id = placed.world_view_id)
-              THEN 'scope' ELSE 'fallback' END
-    FROM placed
-    FULL JOIN recorded ON recorded.place_id = placed.place_id AND recorded.region_id = placed.region_id
-    LEFT JOIN seen ON seen.place_id = COALESCE(placed.place_id, recorded.place_id)
-$$;
-COMMENT ON FUNCTION place_regions_expected(INTEGER[], INTEGER) IS 'The automatic experience_regions rows these places are expected to hold, in one world view or all (ADR-0197, ADR-0207): from the points they show and the regions their geometry gives, else their kind record''s point. What refresh_place_regions() writes and the catalogue check place-regions-out-of-step compares.';
-
--- Every place that has automatic rows or may need some: a place with a point,
--- a whole, a place whose geometry gives regions, a place holding an automatic
--- row. What a refresh of every place and the catalogue check
--- place-regions-out-of-step go over.
-CREATE OR REPLACE FUNCTION places_with_regions() RETURNS INTEGER[]
-LANGUAGE sql STABLE AS $$
-  SELECT ARRAY(SELECT el.experience_id FROM experience_locations el
-               UNION SELECT prt.whole_id FROM experience_parts prt
-               UNION SELECT esr.experience_id FROM experience_shape_regions esr
-               UNION SELECT er.experience_id FROM experience_regions er
-                      WHERE er.assignment_type IS DISTINCT FROM 'manual')
-$$;
-COMMENT ON FUNCTION places_with_regions() IS 'Every place that holds automatic experience_regions rows or may need some (ADR-0197): what refresh_place_regions(NULL) and the catalogue check place-regions-out-of-step go over.';
-
--- The places a change of `places` reaches: themselves and every whole above
--- them, at any depth (place_ancestors), whose rows their points give
--- (place_shown_points: a whole shows its leaves', ADR-0211); NULL names every
--- place. What a refresh rewrites, and what its keys are taken for: the keys
--- refresh_whole_leaves() takes for the same change.
-CREATE OR REPLACE FUNCTION place_regions_reach(places INTEGER[]) RETURNS INTEGER[]
-LANGUAGE sql STABLE AS $$
-  SELECT CASE WHEN places IS NULL THEN places_with_regions() ELSE ARRAY(
-    SELECT p FROM unnest(places) AS p WHERE p IS NOT NULL
-    UNION
-    SELECT place_ancestors(places)) END
-$$;
-COMMENT ON FUNCTION place_regions_reach(INTEGER[]) IS 'These places and every whole above them; NULL names every place (ADR-0197, ADR-0211): what refresh_place_regions() rewrites and lock_place_regions() locks.';
-
--- Locks, for the transaction, the places a refresh of `places` would
--- rewrite, before anything is computed or written for them: one key per
--- place among 1,024 under 1197, taken in key order, as the identity registry
--- takes its keys (ADR-0143). A key already held is held again at no wait. The
--- refresh takes them itself; a writer that writes a place's experience_regions
--- row and then refreshes it in the same transaction takes them first, so it
--- never holds a row a refresh holding the key waits for while waiting for
--- that key (backend/src/db/locks.ts).
---
--- The reach is read again once the keys are held: a wait may have let a
--- part relation commit that adds a whole (a place made a part of a site
--- while its point was being placed). The keys it adds are taken in turn,
--- until the reach holds still. A key so added that is lower than one already
--- held is taken out of order; two transactions doing that over one pair of
--- keys meet in a cycle, which Postgres breaks by aborting one.
-CREATE OR REPLACE FUNCTION lock_place_regions(places INTEGER[]) RETURNS INTEGER[]
-LANGUAGE plpgsql AS $$
-DECLARE
-  affected INTEGER[];
-  held INTEGER[] := '{}';
-  wanted INTEGER[];
-  place_key INTEGER;
-BEGIN
-  LOOP
-    affected := place_regions_reach(places);
-    wanted := ARRAY(SELECT DISTINCT p % 1024 FROM unnest(affected) AS p
-                     WHERE NOT (p % 1024) = ANY(held) ORDER BY 1);
-    EXIT WHEN cardinality(wanted) = 0;
-    FOREACH place_key IN ARRAY wanted LOOP
-      PERFORM pg_advisory_xact_lock(1197, place_key);
-    END LOOP;
-    held := held || wanted;
-  END LOOP;
-  RETURN affected;
-END;
-$$;
-COMMENT ON FUNCTION lock_place_regions(INTEGER[]) IS 'Locks for the transaction, in key order, the places a refresh of these would rewrite (ADR-0197), and returns them: what refresh_place_regions() takes before computing, and what a writer of a place''s experience_regions row takes before writing it.';
-
--- Rewrites the automatic rows of the places `places` and of every whole
--- above them, as place_regions_expected() makes them, in one
--- world view or in all; NULL names every place. Writes only what differs, so a
--- second call writes nothing, and never touches a curator's manual row.
--- Returns how many rows it wrote or removed.
-CREATE OR REPLACE FUNCTION refresh_place_regions(places INTEGER[], world_view INTEGER DEFAULT NULL)
-RETURNS INTEGER LANGUAGE plpgsql AS $$
-DECLARE
-  affected INTEGER[];
-  written INTEGER;
-BEGIN
-  -- The places themselves, locked before their rows are computed, whether
-  -- they hold rows yet or not: two transactions placing two parts of a new
-  -- whole would otherwise each compute the whole's rows without the other's
-  -- point, and the later write would keep its stale listing. The statements
-  -- after this one see what the transaction waited for committed.
-  affected := lock_place_regions(places);
-  IF affected IS NULL OR cardinality(affected) = 0 THEN
-    RETURN 0;
-  END IF;
-
-  WITH expected AS MATERIALIZED (
-    SELECT x.experience_id, x.region_id, x.listing FROM place_regions_expected(affected, world_view) x
-  ),
-  removed AS (
-    DELETE FROM experience_regions er
-     USING regions r
-     WHERE er.experience_id = ANY(affected) AND er.assignment_type IS DISTINCT FROM 'manual'
-       AND r.id = er.region_id AND (world_view IS NULL OR r.world_view_id = world_view)
-       AND NOT EXISTS (SELECT 1 FROM expected x
-                        WHERE x.experience_id = er.experience_id AND x.region_id = er.region_id)
-    RETURNING 1
-  ),
-  put AS (
-    INSERT INTO experience_regions AS er (experience_id, region_id, assignment_type, listing)
-    SELECT x.experience_id, x.region_id, 'auto', x.listing FROM expected x
-     ORDER BY x.experience_id, x.region_id
-    ON CONFLICT (experience_id, region_id) DO UPDATE SET listing = EXCLUDED.listing
-     WHERE er.assignment_type IS DISTINCT FROM 'manual' AND er.listing IS DISTINCT FROM EXCLUDED.listing
-    RETURNING 1
-  )
-  SELECT (SELECT count(*) FROM removed) + (SELECT count(*) FROM put) INTO written;
-  RETURN written;
-END;
-$$;
-COMMENT ON FUNCTION refresh_place_regions(INTEGER[], INTEGER) IS 'Rewrites the automatic experience_regions rows of these places and of every whole above them, as place_regions_expected() makes them (ADR-0197, ADR-0211); NULL names every place. Called by placement and by the triggers that follow a point''s state and a part relation.';
-
 -- Whether an outline is the place's own: it holds the place's point or lies
 -- within a kilometre of it. One farther away is another object of the same
 -- name (the Pergamon Altar's outline lies in Izmir, the altar in Berlin), and
@@ -5660,223 +5364,14 @@ LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
 $$;
 COMMENT ON FUNCTION outline_reaches_place(GEOMETRY, GEOMETRY) IS 'Whether an outline holds the place''s point or lies within 1 km of it: one farther is another object, and places nothing (ADR-0207).';
 
--- The regions of world view `world_view` the places `places` (NULL: every
--- place) are in by their own geometry (ADR-0207), each leaf with the regions
--- above it, as placement takes a point's (ADR-0054):
---   area     the leaves holding at least 1% of the place's outline, when the
---            outline is its own (outline_reaches_place, tested against its
---            coordinate, else its pin: an area that gave its coordinate up for
---            its outline is pinned on it, ADR-0218 decision 11);
---   line     the leaves holding at least 1% of the length of its line;
---   nearest  for a place none of whose own points a region holds and with no
---            outline or line placing it, the leaf nearest each of its points,
---            within 25 km, when no other leaf lies within 1.5 times that
---            distance (Gorée 14 m off Dakar; the Øresund Bridge, 3.1 km from
---            Copenhagen and 4.5 km from Skåne, is left to its line);
---   record   for a place with no point of its own (a serial site), the leaf
---            holding the point each of its kind records reports.
--- Its own points are the ones place_shown_points() places a place by,
--- spelled here so the planner counts them (a call it cannot inline is
--- guessed at a thousand rows, and the anti-join below then loops).
--- NOT IN rather than NOT EXISTS for the same reason: it is hashed whatever
--- the planner guesses. Created with check_function_bodies off: it reads the
--- place's pin, which db/init/08-ground.sql adds after this file (#2652), and
--- its body is checked at its first call instead.
-SET check_function_bodies = off;
-CREATE OR REPLACE FUNCTION place_shape_regions_expected(places INTEGER[], world_view INTEGER)
-RETURNS TABLE (experience_id INTEGER, region_id INTEGER, basis TEXT)
-LANGUAGE sql STABLE AS $$
-  WITH RECURSIVE scope AS MATERIALIZED (
-    SELECT e.id, coalesce(e.location, e.pin) AS location, e.boundary, ST_Area(e.boundary) AS outline_area, e.path,
-           ST_Length(e.path) AS path_length
-      FROM experiences e WHERE places IS NULL OR e.id = ANY(places)),
-  leaves AS (SELECT r.id FROM regions r WHERE r.world_view_id = world_view AND r.is_leaf),
-  area AS (
-    SELECT s.id, p.region_id
-      FROM scope s
-      JOIN region_geom_pieces p ON p.geom && s.boundary AND ST_Intersects(p.geom, s.boundary)
-      JOIN leaves l ON l.id = p.region_id
-     WHERE s.boundary IS NOT NULL AND outline_reaches_place(s.boundary, s.location)
-     GROUP BY s.id, p.region_id
-    HAVING sum(ST_Area(ST_Intersection(p.geom, s.boundary))) >= 0.01 * max(s.outline_area)),
-  line AS (
-    SELECT s.id, p.region_id
-      FROM scope s
-      JOIN region_geom_pieces p ON p.geom && s.path AND ST_Intersects(p.geom, s.path)
-      JOIN leaves l ON l.id = p.region_id
-     WHERE s.path IS NOT NULL
-     GROUP BY s.id, p.region_id
-    HAVING sum(ST_Length(ST_Intersection(p.geom, s.path))) >= 0.01 * max(s.path_length)),
-  own AS MATERIALIZED (
-    SELECT el.experience_id AS place_id, el.id AS location_id, el.location
-      FROM scope JOIN experience_locations el ON el.experience_id = scope.id
-     WHERE el.missing_since IS NULL AND el.existence <> 'lost' AND el.merged_into_id IS NULL
-       AND el.refused_at IS NULL),
-  placed AS MATERIALIZED (
-    SELECT own.place_id FROM own
-      JOIN experience_location_regions elr ON elr.location_id = own.location_id
-      JOIN regions r ON r.id = elr.region_id AND r.world_view_id = world_view
-    UNION SELECT area.id FROM area
-    UNION SELECT line.id FROM line),
-  unheld AS MATERIALIZED (
-    SELECT own.place_id, own.location FROM own
-     WHERE own.place_id NOT IN (SELECT placed.place_id FROM placed)),
-  nearest AS (
-    SELECT unheld.place_id AS id, near.region_id
-      FROM unheld
-     CROSS JOIN LATERAL (
-       SELECT d.region_id, d.metres, lead(d.metres) OVER (ORDER BY d.metres) AS next_metres
-         FROM (SELECT p.region_id, min(ST_Distance(unheld.location::geography, p.geom::geography)) AS metres
-                 FROM region_geom_pieces p JOIN leaves l ON l.id = p.region_id
-                WHERE ST_DWithin(p.geom, unheld.location,
-                                 37500 / 110000.0 / greatest(cos(radians(ST_Y(unheld.location))), 0.05))
-                GROUP BY p.region_id) d
-        ORDER BY d.metres LIMIT 1) near
-     WHERE near.metres <= 25000 AND (near.next_metres IS NULL OR near.next_metres > 1.5 * near.metres)),
-  recorded AS (
-    SELECT s.id, p.region_id
-      FROM scope s
-      JOIN source_records m ON m.experience_id = s.id AND m.kind_id IS NOT NULL AND m.admission <> 'refused'
-      JOIN region_geom_pieces p ON p.geom && m.reported_location AND ST_Intersects(p.geom, m.reported_location)
-      JOIN leaves l ON l.id = p.region_id
-     WHERE NOT EXISTS (SELECT 1 FROM experience_locations el WHERE el.experience_id = s.id)),
-  above (experience_id, region_id, basis) AS (
-    SELECT id, region_id, 'area' FROM area
-    UNION SELECT id, region_id, 'line' FROM line
-    UNION SELECT id, region_id, 'nearest' FROM nearest
-    UNION SELECT id, region_id, 'record' FROM recorded
-    UNION
-    SELECT above.experience_id, r.parent_region_id, above.basis
-      FROM above JOIN regions r ON r.id = above.region_id
-     WHERE r.parent_region_id IS NOT NULL)
-  SELECT above.experience_id, above.region_id, above.basis FROM above
-$$;
-RESET check_function_bodies;
-COMMENT ON FUNCTION place_shape_regions_expected(INTEGER[], INTEGER) IS 'The regions of one world view these places (NULL: every place) are in by their outline, their line, the nearest leaf of a point no region holds, or their kind record''s point when they have no point of their own, with the regions above (ADR-0207): what refresh_place_shape_regions() writes.';
-
--- Rewrites the experience_shape_regions rows of the places `places` (NULL:
--- every place) in one world view, as place_shape_regions_expected() makes
--- them, writing only what differs, and returns how many rows it wrote or
--- removed. Placement calls it before refresh_place_regions(), which reads
--- the rows: under the places' region keys (lock_place_regions()), taken
--- first, so a refresh never reads a placement's rows half written.
-CREATE OR REPLACE FUNCTION refresh_place_shape_regions(places INTEGER[], world_view INTEGER)
-RETURNS INTEGER LANGUAGE plpgsql AS $$
-DECLARE
-  written INTEGER;
-BEGIN
-  PERFORM lock_place_regions(places);
-  WITH expected AS MATERIALIZED (
-    SELECT x.experience_id, x.region_id, x.basis FROM place_shape_regions_expected(places, world_view) x
-  ),
-  removed AS (
-    DELETE FROM experience_shape_regions esr
-     USING regions r
-     WHERE r.id = esr.region_id AND r.world_view_id = world_view
-       AND (places IS NULL OR esr.experience_id = ANY(places))
-       AND NOT EXISTS (SELECT 1 FROM expected x
-                        WHERE x.experience_id = esr.experience_id AND x.region_id = esr.region_id
-                          AND x.basis = esr.basis)
-    RETURNING 1
-  ),
-  put AS (
-    INSERT INTO experience_shape_regions (experience_id, region_id, basis)
-    SELECT x.experience_id, x.region_id, x.basis FROM expected x
-     ORDER BY x.experience_id, x.region_id, x.basis
-    ON CONFLICT DO NOTHING
-    RETURNING 1
-  )
-  SELECT (SELECT count(*) FROM removed) + (SELECT count(*) FROM put) INTO written;
-  RETURN written;
-END;
-$$;
-COMMENT ON FUNCTION refresh_place_shape_regions(INTEGER[], INTEGER) IS 'Rewrites the experience_shape_regions rows of these places (NULL: every place) in one world view, as place_shape_regions_expected() makes them, under their region keys (ADR-0207). Called by placement before refresh_place_regions().';
-
--- A point's state decides which rows its places carry: a curator's publish or
--- refusal, a source's withdrawal, a verdict, a merge folding it, a point moved
--- to another place. Where it lies does not change here, so these need no
--- placement: the rows are refreshed from where it was placed. A moved
--- coordinate is placement's, which refreshes after it places. One refresh per
--- statement, never per row, and never recursing: the function walks up once.
-CREATE OR REPLACE FUNCTION place_regions_follow_points() RETURNS trigger
-LANGUAGE plpgsql AS $$
-BEGIN
-  IF TG_OP = 'UPDATE' THEN
-    PERFORM refresh_place_regions(ARRAY(
-      SELECT o.experience_id FROM old_points o JOIN new_points n ON n.id = o.id
-       WHERE (o.experience_id, o.curation_state, o.refused_at, o.missing_since, o.existence, o.merged_into_id)
-             IS DISTINCT FROM
-             (n.experience_id, n.curation_state, n.refused_at, n.missing_since, n.existence, n.merged_into_id)
-      UNION
-      SELECT n.experience_id FROM old_points o JOIN new_points n ON n.id = o.id
-       WHERE n.experience_id IS DISTINCT FROM o.experience_id));
-  END IF;
-  IF TG_OP = 'DELETE' THEN
-    PERFORM refresh_place_regions(ARRAY(SELECT DISTINCT o.experience_id FROM old_points o));
-  END IF;
-  RETURN NULL;
-END;
-$$;
-
-DROP TRIGGER IF EXISTS trg_place_regions_point_update ON experience_locations;
-CREATE TRIGGER trg_place_regions_point_update
-  AFTER UPDATE ON experience_locations
-  REFERENCING OLD TABLE AS old_points NEW TABLE AS new_points
-  FOR EACH STATEMENT EXECUTE FUNCTION place_regions_follow_points();
-DROP TRIGGER IF EXISTS trg_place_regions_point_delete ON experience_locations;
-CREATE TRIGGER trg_place_regions_point_delete
-  AFTER DELETE ON experience_locations
-  REFERENCING OLD TABLE AS old_points
-  FOR EACH STATEMENT EXECUTE FUNCTION place_regions_follow_points();
-
--- A part relation made, moved or taken away changes the points its whole
--- shows, and the old whole's.
-CREATE OR REPLACE FUNCTION place_regions_follow_parts() RETURNS trigger
-LANGUAGE plpgsql AS $$
-DECLARE
-  places INTEGER[];
-BEGIN
-  -- One refresh over the old and the new relations together, so one
-  -- statement takes its locks in one key order: two opposite moves refreshed
-  -- old then new would each hold what the other waits for.
-  IF TG_OP = 'INSERT' THEN
-    places := ARRAY(SELECT n.whole_id FROM new_parts n UNION SELECT n.part_id FROM new_parts n);
-  END IF;
-  IF TG_OP = 'DELETE' THEN
-    places := ARRAY(SELECT o.whole_id FROM old_parts o UNION SELECT o.part_id FROM old_parts o);
-  END IF;
-  IF TG_OP = 'UPDATE' THEN
-    places := ARRAY(SELECT n.whole_id FROM new_parts n UNION SELECT n.part_id FROM new_parts n
-                    UNION SELECT o.whole_id FROM old_parts o UNION SELECT o.part_id FROM old_parts o);
-  END IF;
-  PERFORM refresh_place_regions(places);
-  RETURN NULL;
-END;
-$$;
-
-DROP TRIGGER IF EXISTS trg_place_regions_part_insert ON experience_parts;
-CREATE TRIGGER trg_place_regions_part_insert
-  AFTER INSERT ON experience_parts
-  REFERENCING NEW TABLE AS new_parts
-  FOR EACH STATEMENT EXECUTE FUNCTION place_regions_follow_parts();
-DROP TRIGGER IF EXISTS trg_place_regions_part_update ON experience_parts;
-CREATE TRIGGER trg_place_regions_part_update
-  AFTER UPDATE ON experience_parts
-  REFERENCING OLD TABLE AS old_parts NEW TABLE AS new_parts
-  FOR EACH STATEMENT EXECUTE FUNCTION place_regions_follow_parts();
-DROP TRIGGER IF EXISTS trg_place_regions_part_delete ON experience_parts;
-CREATE TRIGGER trg_place_regions_part_delete
-  AFTER DELETE ON experience_parts
-  REFERENCING OLD TABLE AS old_parts
-  FOR EACH STATEMENT EXECUTE FUNCTION place_regions_follow_parts();
-
 -- A place that becomes a whole, or stops being one, claims its Wikidata items
 -- differently (place_is_whole, ADR-0203), so its registry rows are refreshed:
 -- once per statement, and only for the wholes the statement made or unmade,
 -- so a run writing a site's forty parts refreshes the site once, with its
--- first part, and never again while it keeps one. Named to fire after the
--- region triggers above: a writer takes a place's region keys before the
--- registry's, as the membership trigger after a part's record does.
+-- first part, and never again while it keeps one. Named to fire after
+-- trg_place_leaves_part_*, whose write of whole_leaves refreshes the wholes'
+-- regions: a writer takes a place's region keys before the registry's, as the
+-- membership trigger after a part's record does.
 CREATE OR REPLACE FUNCTION place_identifiers_follow_wholes() RETURNS trigger
 LANGUAGE plpgsql AS $$
 DECLARE
@@ -5927,10 +5422,10 @@ CREATE TRIGGER trg_whole_identifiers_part_delete
 -- hashed every test below over the whole catalogue for a refresh of one
 -- whole (65 ms for the Rock Art's 758 leaves); each is a probe per row
 -- instead, written as a scalar subquery so no plan turns it into a join.
--- offered: one of the leaf's points is shown to a reader, the visible point
--- place_shown_points() places by: offeredLocationSql, not turned down
--- (ADR-0053), and publishedContentSql (backend/src/db/readerPredicates.ts),
--- held to these by placeRegionsSchema.test.ts.
+-- offered: one of the leaf's points is shown to a reader: offeredLocationSql,
+-- not turned down (ADR-0053), and publishedContentSql
+-- (backend/src/db/readerPredicates.ts), held to these by
+-- placeRegionsSchema.test.ts.
 CREATE OR REPLACE FUNCTION whole_leaves_expected(wholes INTEGER[])
 RETURNS TABLE (whole_id INTEGER, leaf_id INTEGER, offered BOOLEAN)
 LANGUAGE sql STABLE AS $$
@@ -6038,8 +5533,8 @@ COMMENT ON FUNCTION refresh_whole_leaves(INTEGER[]) IS 'Rewrites the whole_leave
 -- and of every whole above it. Its part is locked too: a point of it being
 -- written meanwhile decides whether it is offered. One refresh over the old
 -- and the new relations together, so one statement takes its keys in one
--- order. Named to fire before trg_place_regions_part_*, whose keys are among
--- these.
+-- order. Its write of whole_leaves refreshes the wholes' regions under these
+-- keys (place_regions_follow_new_leaves() and its siblings, db/init/09-placement.sql).
 CREATE OR REPLACE FUNCTION whole_leaves_follow_parts() RETURNS trigger
 LANGUAGE plpgsql AS $$
 DECLARE
@@ -6078,11 +5573,8 @@ CREATE TRIGGER trg_place_leaves_part_delete
 
 -- A point's state decides whether its place is an offered leaf: a curator's
 -- publish or refusal, a source's withdrawal, a verdict, a merge folding it, a
--- point moved to another place, a point added or deleted. The columns are the
--- ones trg_place_regions_point_update follows, since offered is the visible of
--- the points place_shown_points() reads. One refresh per statement, never per
--- row. A point added needs no placement here, unlike a region row, so the
--- insert is followed too. Named to fire before trg_place_regions_point_*.
+-- point moved to another place, a point added or deleted. One refresh per
+-- statement, never per row.
 CREATE OR REPLACE FUNCTION whole_leaves_follow_points() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN
@@ -7682,9 +7174,6 @@ ALTER TABLE experience_merge_proposals ADD COLUMN IF NOT EXISTS with_part_id int
 ALTER TABLE experience_parts ADD COLUMN IF NOT EXISTS ordinal integer;
 ALTER TABLE experience_parts ADD COLUMN IF NOT EXISTS role character varying(10) DEFAULT 'part'::character varying NOT NULL;
 
-ALTER TABLE experience_regions ADD COLUMN IF NOT EXISTS former_region_name character varying(255);
-ALTER TABLE experience_regions ADD COLUMN IF NOT EXISTS offered_region_ids integer[];
-
 ALTER TABLE experience_rejections ADD COLUMN IF NOT EXISTS rejected_at timestamp with time zone DEFAULT now() NOT NULL;
 
 ALTER TABLE experience_sources ADD COLUMN IF NOT EXISTS licence character varying(20);
@@ -7914,7 +7403,6 @@ END $$;
 CREATE INDEX IF NOT EXISTS idx_admin_divisions_gadm_country ON administrative_divisions USING btree (gadm_country) WHERE ((parent_id IS NOT NULL) AND (gadm_country IS NOT NULL));
 CREATE UNIQUE INDEX IF NOT EXISTS curation_log_undone_once ON experience_curation_log USING btree (undoes_log_id) WHERE (undoes_log_id IS NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_experience_parts_order ON experience_parts USING btree (whole_id, ordinal);
-CREATE INDEX IF NOT EXISTS idx_experience_regions_asking ON experience_regions USING btree (region_id) WHERE (offered_region_ids IS NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_experience_sync_logs_triggered_by ON experience_sync_logs USING btree (triggered_by) WHERE (triggered_by IS NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_experiences_class_item ON experiences USING btree (class_item) WHERE (class_item IS NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_experiences_created_by ON experiences USING btree (created_by) WHERE (created_by IS NOT NULL);

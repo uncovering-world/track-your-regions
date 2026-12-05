@@ -45,12 +45,13 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM world_views WHERE id = $1', [WORLD_VIEW]);
 }
 
-async function place(id: number, name: string): Promise<void> {
+/** A place whose coordinate stands at `lon`, 50.0 (ADR-0232 decision 5: it is placed by it). */
+async function place(id: number, name: string, lon = 10.2): Promise<void> {
   await pool.query(
     `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint(10.2, 50.1), 4326)
+     SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint($4, 50.0), 4326)
        FROM experience_sources s WHERE s.name = 'Art Museums'`,
-    [id, `Q${id}001`, name],
+    [id, `Q${id}001`, name, lon],
   );
 }
 
@@ -114,14 +115,14 @@ beforeEach(async () => {
   await place(MOUNTAIN, 'A mountain (nested whole fixture)');
   await offeredMembership(MOUNTAIN);
   await place(SPRINGS, 'A spring group (nested whole fixture)');
-  await place(POND_A, 'A pond in A (nested whole fixture)');
-  await place(POND_B, 'A pond in B (nested whole fixture)');
+  await place(POND_A, 'A pond in A (nested whole fixture)', 10.497);
+  await place(POND_B, 'A pond in B (nested whole fixture)', 10.503);
   await point(POND_A, 10.497);
   await point(POND_B, 10.503);
   await parts(SPRINGS, [POND_A, POND_B]);
   await parts(MOUNTAIN, [SPRINGS]);
 
-  // Placing the mountain places the points it shows: its leaves', two levels down.
+  // Placing the mountain places its leaves, two levels down, by their coordinates.
   await assignRegionsForExperiences([MOUNTAIN], WORLD_VIEW);
 });
 
@@ -143,7 +144,9 @@ describe('a nested whole is shown and placed by its leaves (ADR-0211)', () => {
 
   it("rewrites the whole's rows in the statement that withdraws a pond two levels down", async () => {
     await pool.query('UPDATE experience_locations SET missing_since = NOW() WHERE id = $1', [points[POND_B]]);
-    expect(await rows(MOUNTAIN)).toEqual(offered(ROOT, LEAF_A));
+    // The pond still stands in B, and no reader is shown it there: the mountain
+    // stays in B for a curator alone.
+    expect(await rows(MOUNTAIN)).toEqual([...offered(ROOT, LEAF_A), [LEAF_B, 'scope']]);
 
     const check = unplacedAssertions.find(a => a.id === 'place-regions-out-of-step');
     const out = (await pool.query(check!.sql)).rows.filter(row => PLACES.includes(Number(row.experience_id)));

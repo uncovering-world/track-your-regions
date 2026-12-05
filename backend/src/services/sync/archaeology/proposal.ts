@@ -35,7 +35,6 @@ export interface CollectedArchaeologySite {
   /** Every picture the item carries at its best rank, `imageUrl` among them (#1778). */
   itemPictures: readonly string[];
   sitelinks: number;
-  countryLabel: string | null;
   articleUrl: string | null;
   website: string | null;
   type: 'site';
@@ -81,7 +80,6 @@ export function siteItemOf(qid: string, site: SiteCandidate, tier?: 'surrounding
     imageUrl: entity.imageUrl,
     itemPictures: entity.itemPictures,
     sitelinks: entity.sitelinks,
-    countryLabel: entity.countryLabel,
     articleUrl: entity.articleUrl,
     website: entity.website,
     type: 'site',

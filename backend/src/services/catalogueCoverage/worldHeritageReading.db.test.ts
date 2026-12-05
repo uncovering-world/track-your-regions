@@ -23,9 +23,9 @@ async function clear(): Promise<void> {
 
 async function place(id: number, externalId: string, name: string, missing = false): Promise<number> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location, country_codes)
-     VALUES ($1, 1, $2, $3, ST_SetSRID(ST_MakePoint(10, 10), 4326), ARRAY[$4]::varchar[])`,
-    [id, externalId, name, COUNTRY],
+    `INSERT INTO experiences (id, source_id, external_id, name, location)
+     VALUES ($1, 1, $2, $3, ST_SetSRID(ST_MakePoint(10, 10), 4326))`,
+    [id, externalId, name],
   );
   const membership = await pool.query<{ id: number }>(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at, missing_since)
@@ -33,6 +33,8 @@ async function place(id: number, externalId: string, name: string, missing = fal
        FROM experience_sources s WHERE s.id = 1 RETURNING id`,
     [id, externalId, missing],
   );
+  // The states parties the list gives, on the site's World Heritage record (ADR-0232 decision 5).
+  await pool.query('INSERT INTO record_heritage_inscriptions (record_id, states_parties) VALUES ($1, $2)', [membership.rows[0].id, [COUNTRY]]);
   return membership.rows[0].id;
 }
 

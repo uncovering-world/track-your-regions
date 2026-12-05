@@ -265,7 +265,7 @@ async function fetchWorshipItems(
   const surroundings = await surroundingsArrivals(run, sparql, WORSHIP_SURROUNDINGS, shareOf(gathered, WORSHIP_KIND).trees, new Set(items.map((p) => p.qid)),
     (entity, classes, { type }, why): CollectedPlaceOfWorship => ({
       qid: entity.qid, label: entity.label, description: entity.description, lat: entity.lat!, lon: entity.lon!,
-      imageUrl: entity.imageUrl, itemPictures: entity.itemPictures, sitelinks: entity.sitelinks, countryLabel: entity.countryLabel,
+      imageUrl: entity.imageUrl, itemPictures: entity.itemPictures, sitelinks: entity.sitelinks,
       articleUrl: entity.articleUrl, website: entity.website, type: (type || null) as CollectedPlaceOfWorship['type'], classes,
       artworks: [], door: 'place', admissionWhy: why, tier: 'surroundings',
     }), await surroundingsPool(), surroundingsHeld, undefined, history.memory);
@@ -381,8 +381,6 @@ async function processPlace(
     tags: place.type ? ['worship', place.type] : ['worship'],
     lon: place.lon,
     lat: place.lat,
-    countryCodes: [],
-    countryNames: place.countryLabel ? [place.countryLabel] : [],
     imageUrl: place.imageUrl,
     itemPictures: place.itemPictures,
     metadata,

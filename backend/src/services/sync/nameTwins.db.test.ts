@@ -36,8 +36,6 @@ const record = (sourceId: number, overrides: Partial<ExperienceUpsertParams> = {
   tags: [],
   lon: 13.4697,
   lat: 52.4866,
-  countryCodes: [],
-  countryNames: [],
   imageUrl: null,
   metadata: {},
   ...overrides,
