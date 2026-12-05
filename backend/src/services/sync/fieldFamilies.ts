@@ -32,7 +32,7 @@ export type SourceFamily = 'unesco' | 'wikidata';
 const SOURCE_FAMILY: Readonly<Record<number, SourceFamily>> = { 1: 'unesco', 2: 'wikidata', 3: 'wikidata', 4: 'wikidata', 5: 'wikidata', 6: 'wikidata', 7: 'wikidata', 8: 'wikidata', 9: 'wikidata' };
 
 /** The place's columns a family can own, as the run's record names them. */
-export type FamilyColumn = 'nameLocal' | 'description' | 'countryCodes' | 'countryNames';
+export type FamilyColumn = 'nameLocal' | 'description';
 
 export interface FamilyFields {
   columns: readonly FamilyColumn[];
@@ -42,17 +42,16 @@ export interface FamilyFields {
 /**
  * The fields each family brings and no other does, read off the places one
  * source holds alone on 2026-10-15. UNESCO's official names in its six
- * languages, its own text and the states party's codes. Wikidata's item, the place's own website, its fame and what
+ * languages and its own text. Wikidata's item, the place's own website, its fame and what
  * OpenStreetMap said about its outline. UNESCO's page about a site is its own key
  * (`unescoUrl`, #1538), and so is the run's mark of what it took from UNESCO's
- * dataset (`unesco`, ADR-0149). The country names both families write, but they name
- * UNESCO's codes, so they go with them (ADR-0111, #1553). The Wikipedia
+ * dataset (`unesco`, ADR-0149). The Wikipedia
  * article is no family's: each source's view of the place holds its own
  * (`VIEW_FIELDS`, #1975).
  */
 export const FAMILY_FIELDS: Readonly<Record<SourceFamily, FamilyFields>> = {
   unesco: {
-    columns: ['nameLocal', 'description', 'countryCodes', 'countryNames'],
+    columns: ['nameLocal', 'description'],
     metadata: ['unescoUrl', 'unesco'],
   },
   wikidata: {
@@ -120,8 +119,6 @@ export function fieldsOfOthers(sourceId: number, otherSourceIds: readonly number
 export interface FamilyRecord {
   nameLocal: Record<string, string>;
   description: string | null;
-  countryCodes: string[];
-  countryNames: string[];
   metadata: Record<string, unknown>;
 }
 
@@ -129,8 +126,6 @@ export interface FamilyRecord {
 export interface StoredFamilyFields {
   name_local: Record<string, string> | null;
   description: string | null;
-  country_codes: string[] | null;
-  country_names: string[] | null;
   metadata: Record<string, unknown> | null;
 }
 
@@ -141,8 +136,6 @@ export function keptForFamilies<T extends FamilyRecord>(params: T, stored: Store
   for (const column of others.columns) {
     if (column === 'nameLocal') kept.nameLocal = stored.name_local ?? {};
     if (column === 'description') kept.description = stored.description;
-    if (column === 'countryCodes') kept.countryCodes = stored.country_codes ?? [];
-    if (column === 'countryNames') kept.countryNames = stored.country_names ?? [];
   }
   const storedMetadata = stored.metadata ?? {};
   for (const key of others.metadata) {

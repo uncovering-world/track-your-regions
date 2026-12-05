@@ -37,8 +37,6 @@ const params = (sourceId: number, overrides: Partial<ExperienceUpsertParams> = {
   tags: [],
   lon: 6.9583,
   lat: 50.9413,
-  countryCodes: [],
-  countryNames: [],
   imageUrl: WORSHIP_PICTURE,
   metadata: { wikidataQid: QID, imageCredit: CREDIT },
   ...overrides,

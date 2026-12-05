@@ -38,15 +38,15 @@ export interface WorldHeritageProperty {
 
 /**
  * The properties in any of `countries` (ISO 3166-1 alpha-2 codes, as the
- * catalogue stores a property's states party) or with any of `ids`, each with
- * its components, in UNESCO's order.
+ * property's World Heritage record holds its states parties, ADR-0232
+ * decision 5) or with any of `ids`, each with its components, in UNESCO's order.
  */
 export async function worldHeritageReading(
   query: Pick<Pool | PoolClient, 'query'>,
   { countries = [], ids = [] }: { countries?: readonly string[]; ids?: readonly string[] },
 ): Promise<WorldHeritageProperty[]> {
   const result = await query.query<{ id: string; name: string; countries: string[] | null; components: Array<{ ref: string; name: string | null }> | null }>(
-    `SELECT m.external_id AS id, e.name, e.country_codes AS countries,
+    `SELECT m.external_id AS id, e.name, i.states_parties::text[] AS countries,
             (SELECT json_agg(json_build_object('ref', c.ref, 'name', c.name) ORDER BY c.ref)
                FROM (SELECT el.external_ref AS ref, ${pointNameAsHeldSql('el')} AS name
                        FROM ${placePointsSql()} pp
@@ -72,8 +72,9 @@ export async function worldHeritageReading(
                                      WHERE pl.location_id = kept.id AND pl.membership_id = m.id)) c) AS components
        FROM ${MEMBERSHIPS} m
        JOIN experiences e ON e.id = m.experience_id AND e.merged_into_id IS NULL
+       LEFT JOIN record_heritage_inscriptions i ON i.record_id = m.id
       WHERE m.source_id = $1 AND m.missing_since IS NULL
-        AND (e.country_codes::text[] && $2::text[] OR m.external_id = ANY($3::text[]))
+        AND (i.states_parties::text[] && $2::text[] OR m.external_id = ANY($3::text[]))
       ORDER BY (substring(m.external_id from '^[0-9]+'))::int, m.external_id`,
     [UNESCO_SOURCE_ID, countries.map(code => code.toUpperCase()), [...ids]],
   );

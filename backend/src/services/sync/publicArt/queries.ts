@@ -39,10 +39,6 @@ import {
   subsetContainerFacts, subsetEntityFacts, subsetIdsOfClasses, subsetPlacedPoolOfIds, subsetPoolOfClasses, subsetPoolOfIds,
 } from '../subset/publicArt.js';
 import { subsetCastGroupIds } from '../subset/castGroups.js';
-import {
-  countryOfPlace, openCountries, standingCountries, type CountryOptions, type PlaceCountry,
-} from './countryOfPlace.js';
-import { settleCountriesByPoint } from './countryByPoint.js';
 import { castKey, namingPart } from './castNaming.js';
 import { castPattern } from './castGroups.js';
 import { creatorRoleOf, makersOfStatements, type MakerStatement } from '../places/makers.js';
@@ -76,7 +72,7 @@ export const POOL_BANDS: Band[] = [
   { min: POOL_MIN_SITELINKS, max: 18 },
 ];
 
-/** One cast of an edition: where it stands, what that place is called, and its country (#880). */
+/** One cast of an edition: where it stands and what that place is called (#880). */
 export interface PoolCast {
   /** The id of the coordinate statement the cast is read from (`castKey`, ADR-0232 decision 4). */
   key: string;
@@ -85,7 +81,6 @@ export interface PoolCast {
   /** The place the coordinate applies to (`pq:P518`), and its label. */
   placeQid: string | null;
   placeLabel: string | null;
-  countryLabel: string | null;
   /**
    * Where a cast item of a group of casts stands (its `P276` that holds), which
    * the rule judges the cast by (#2036). Absent for a cast read off an item's
@@ -129,9 +124,6 @@ export interface PoolEntity {
   /** Every picture the item carries at its best rank, `imageUrl` among them (#1778). */
   itemPictures: readonly string[];
   sitelinks: number;
-  countryLabel: string | null;
-  /** What the place's statements left open, for its point to settle (`settleCountriesByPoint`, #1564). */
-  countryOptions?: CountryOptions | null;
   articleUrl: string | null;
   website: string | null;
 }
@@ -139,17 +131,13 @@ export interface PoolEntity {
 /** What the pool asks about each entity besides why it was collected. */
 const POOL_DETAILS = `
       OPTIONAL { ?e wdt:P18 ?img }
-      OPTIONAL { ?e p:P17 ?countryStatement . ?countryStatement a wikibase:BestRank ; ps:P17 ?country .
-                 OPTIONAL { ?countryStatement pq:P582 ?countryEnded }
-                 OPTIONAL { ?country wdt:P576 ?countryDissolved } }
-      OPTIONAL { ?e p:P625 ?coordStatement . ?coordStatement a wikibase:BestRank ; ps:P625 ?coord ; pq:P518 ?part .
-                 OPTIONAL { ?part wdt:P17 ?partCountry } }
+      OPTIONAL { ?e p:P625 ?coordStatement . ?coordStatement a wikibase:BestRank ; ps:P625 ?coord ; pq:P518 ?part }
       # An official website that is not the World Heritage Centre's page (#1851).
       OPTIONAL { ?e wdt:P856 ?site FILTER(!REGEX(STR(?site), "^https?://whc\\\\.unesco\\\\.org([/:?#]|$)", "i")) }
       OPTIONAL { ?article schema:about ?e ; schema:isPartOf <https://en.wikipedia.org/> }
       SERVICE wikibase:label { bd:serviceParam wikibase:language "${LABEL_LANGS}" }`;
 
-const POOL_COLUMNS = '?e ?eLabel ?eDescription ?coord ?sl ?img ?country ?countryLabel ?countryEnded ?countryDissolved ?coordStatement ?part ?partLabel ?partCountryLabel ?article ?site';
+const POOL_COLUMNS = '?e ?eLabel ?eDescription ?coord ?sl ?img ?coordStatement ?part ?partLabel ?article ?site';
 
 function bandedPoolQuery(rootQid: string, band: Band, limit: number): string {
   return `${HINT_PREFIX}
@@ -174,10 +162,8 @@ function classPoolQuery(classQids: string[], limit: number, floor: number): stri
     LIMIT ${limit}`;
 }
 
-/** Every country an entity's rows name, and per point the countries of the parts it applies to. */
-interface CountryReading {
-  countries: PlaceCountry[];
-  parts: Map<string, Set<string>>;
+/** What an entity's rows say about the parts its points apply to. */
+interface PlaceReading {
   /**
    * Per part a point applies to, the point kept for it and the part's label:
    * what a cast is called and where it stands (#880). Two points qualified with
@@ -189,18 +175,10 @@ interface CountryReading {
   statements: Map<string, Set<string>>;
 }
 
-/** One more row of an entity folded into what its rows say about its country. */
-function readCountry(reading: CountryReading | undefined, row: SparqlBinding, wkt: string | null): CountryReading {
-  const next: CountryReading = reading ?? { countries: [], parts: new Map(), places: new Map(), statements: new Map() };
-  if (row.countryLabel?.value) {
-    next.countries.push({
-      country: row.countryLabel.value, qid: extractQid(row.country?.value ?? ''), stands: !row.countryEnded && !row.countryDissolved,
-    });
-  }
+/** One more row of an entity folded into what its rows say about its parts. */
+function readPlaces(reading: PlaceReading | undefined, row: SparqlBinding, wkt: string | null): PlaceReading {
+  const next: PlaceReading = reading ?? { places: new Map(), statements: new Map() };
   if (wkt && row.part?.value) {
-    const named = next.parts.get(wkt) ?? new Set<string>();
-    if (row.partCountryLabel?.value) named.add(row.partCountryLabel.value);
-    next.parts.set(wkt, named);
     if (row.coordStatement?.value) {
       next.statements.set(wkt, (next.statements.get(wkt) ?? new Set()).add(statementIdOf(row.coordStatement.value)));
     }
@@ -218,11 +196,11 @@ function readCountry(reading: CountryReading | undefined, row: SparqlBinding, wk
 
 /**
  * The casts of an edition, read off the points its rows qualify with a part:
- * two or more distinct points, each named for the place it applies to and set
- * in that place's country (#880). One qualified point is a place given
+ * two or more distinct points, each named for the place it applies to
+ * (#880). One qualified point is a place given
  * precisely, not an edition, and answers nothing here.
  */
-function castsOf(reading: CountryReading | undefined): PoolCast[] | undefined {
+function castsOf(reading: PlaceReading | undefined): PoolCast[] | undefined {
   if (!reading || reading.places.size < 2) return undefined;
   // One cast per point: two parts named on one point — a city and the park in
   // it — are one cast, called by the lowest-numbered (`namingPart`), an order
@@ -245,41 +223,19 @@ function castsOf(reading: CountryReading | undefined): PoolCast[] | undefined {
       lon: at.lon,
       placeQid: isQid(part) ? part : null,
       placeLabel: named.get(part) ?? null,
-      // The parts' own countries, empty where they name none: a cast in a place
-      // the data puts in no country is in none, not in the work's first.
-      countryLabel: countryOfPlace(standingCountries(reading.countries), reading.parts.get(wkt) ?? new Set()),
     });
   }
   return casts.length >= 2 ? casts : undefined;
 }
 
-/** The country of an entity drawn at `point`: of the countries that stand today, `countryOfPlace`'s. */
-function countryAt(reading: CountryReading | undefined, point: string | null): string | null {
-  return countryOfPlace(standingCountries(reading?.countries ?? []), (point && reading?.parts.get(point)) || null);
-}
-
-/** What the statements leave for the point to settle, each candidate with its item. */
-function countryOptionsAt(reading: CountryReading | undefined, point: string | null): CountryOptions | null {
-  const open = openCountries(reading?.countries ?? [], (point && reading?.parts.get(point)) || null);
-  if (!open) return null;
-  const qidOf = new Map((reading?.countries ?? []).map(c => [c.country, c.qid && isQid(c.qid) ? c.qid : null]));
-  return { candidates: open.keys.map(label => ({ label, qid: qidOf.get(label) ?? null })), noneStands: open.noneStands };
-}
-
 /**
  * The entities one answer names, one entry each.
  *
- * The OPTIONALs cross-multiply when an entity carries two images, two
- * coordinates or two countries. The picture and the coordinate are folded over
+ * The OPTIONALs cross-multiply when an entity carries two images or two
+ * coordinates. The picture and the coordinate are folded over
  * every row by the one rule every Wikidata reader keeps (`preferredPicture`,
  * `preferredCoordinate`, #1246), so a place two sources read is one picture and
- * one point whichever query asked. The country is `countryOfPlace`'s, from
- * the countries the rows name that stand today (a best `P17` statement with
- * no `?countryEnded`, of a state with no `?countryDissolved`, folded by
- * `standingCountries`) and the parts the kept point applies to, so a work in
- * several places is named in the country of the cast it is drawn at and a
- * camp in the state it is in now.
- * The rest is the first row's, since any row answers it. A row whose
+ * one point whichever query asked. The rest is the first row's, since any row answers it. A row whose
  * coordinate does not parse is dropped where the query asked for `P625` — that is a malformed literal, not
  * a missing fact — and kept placeless where it did not (`placeless`), so an
  * admitted row Wikidata still answers for but no longer places is refused by
@@ -288,7 +244,7 @@ function countryOptionsAt(reading: CountryReading | undefined, point: string | n
 function parsePool(rows: SparqlBinding[], options: { placeless?: boolean } = {}): PoolEntity[] {
   const out = new Map<string, PoolEntity>();
   const kept = new Map<string, PreferredValues>();
-  const countries = new Map<string, CountryReading>();
+  const readings = new Map<string, PlaceReading>();
   for (const row of rows) {
     const qid = extractQid(row.e?.value ?? '');
     if (!isQid(qid)) continue;
@@ -296,36 +252,29 @@ function parsePool(rows: SparqlBinding[], options: { placeless?: boolean } = {})
     const coord = parseWktPoint(wkt);
     if (!coord && !options.placeless) continue;
     kept.set(qid, foldPreferred(kept.get(qid), row.img?.value || null, coord ? wkt : null));
-    countries.set(qid, readCountry(countries.get(qid), row, coord ? wkt : null));
+    readings.set(qid, readPlaces(readings.get(qid), row, coord ? wkt : null));
     if (out.has(qid)) continue;
     out.set(qid, {
       qid,
       label: row.eLabel?.value || qid,
       description: row.eDescription?.value || null,
-      // The picture and the point are the item's kept ones, and the country
-      // the one the point agrees with, all written below.
+      // The picture and the point are the item's kept ones, written below.
       lat: null,
       lon: null,
       onEarth: true,
       imageUrl: null,
       itemPictures: [],
       sitelinks: parseInt(row.sl?.value || '0', 10),
-      countryLabel: null,
       articleUrl: row.article?.value || null,
       website: row.site?.value || null,
     });
   }
   applyPreferred(out, kept);
-  for (const [qid, entity] of out) settleCountry(entity, countries.get(qid), kept.get(qid)?.wkt ?? null);
+  for (const [qid, entity] of out) {
+    const casts = castsOf(readings.get(qid));
+    if (casts) entity.casts = casts;
+  }
   return [...out.values()];
-}
-
-/** What the rows said about where an entity is, written onto it once the point is kept. */
-function settleCountry(entity: PoolEntity, reading: CountryReading | undefined, point: string | null): void {
-  entity.countryLabel = countryAt(reading, point);
-  entity.countryOptions = countryOptionsAt(reading, point);
-  const casts = castsOf(reading);
-  if (casts) entity.casts = casts;
 }
 
 /**
@@ -348,7 +297,7 @@ export async function fetchBroadPool(
     await run.step();
     const pooled = await subsetPoolOfClasses([root.qid], POOL_MIN_SITELINKS);
     run.phase(`Counting the Wikipedia editions of ${pooled.length} ${root.label}s...`);
-    return settleCountriesByPoint(await inWikipediaEditions(run.sparql, pooled, { floor: POOL_MIN_SITELINKS, before: run.step }));
+    return await inWikipediaEditions(run.sparql, pooled, { floor: POOL_MIN_SITELINKS, before: run.step });
   }
   const entities = new Map<string, PoolEntity>();
   for (let i = 0; i < POOL_BANDS.length; i++) {
@@ -363,7 +312,7 @@ export async function fetchBroadPool(
     for (const entity of parsePool(rows)) entities.set(entity.qid, entity);
   }
   run.phase(`Counting the Wikipedia editions of ${entities.size} ${root.label}s...`);
-  return settleCountriesByPoint(await inWikipediaEditions(run.sparql, [...entities.values()], { floor: POOL_MIN_SITELINKS, before: run.step }));
+  return await inWikipediaEditions(run.sparql, [...entities.values()], { floor: POOL_MIN_SITELINKS, before: run.step });
 }
 
 /**
@@ -378,7 +327,7 @@ export async function fetchCastGroupPool(run: QueryRunner): Promise<PoolEntity[]
     run.phase('Reading the groups of casts that enter through their casts from the local Wikidata subset...');
     await run.step();
     const pooled = await subsetPoolOfIds(await subsetCastGroupIds(CAST_GROUP, POOL_MIN_SITELINKS));
-    return settleCountriesByPoint(await inWikipediaEditions(run.sparql, pooled, { floor: POOL_MIN_SITELINKS, before: run.step }));
+    return await inWikipediaEditions(run.sparql, pooled, { floor: POOL_MIN_SITELINKS, before: run.step });
   }
   run.phase('Fetching the groups of casts that enter through their casts...');
   await run.step();
@@ -392,7 +341,7 @@ export async function fetchCastGroupPool(run: QueryRunner): Promise<PoolEntity[]
     }
     LIMIT ${POOL_LIMIT}`, { kind: 'pool', label: 'pool: groups of casts with no point of their own' });
   failIfTruncated(rows, POOL_LIMIT, 'pool: groups of casts');
-  return settleCountriesByPoint(await inWikipediaEditions(run.sparql, parsePool(rows, { placeless: true }), { floor: POOL_MIN_SITELINKS, before: run.step }));
+  return await inWikipediaEditions(run.sparql, parsePool(rows, { placeless: true }), { floor: POOL_MIN_SITELINKS, before: run.step });
 }
 
 /**
@@ -420,7 +369,7 @@ export async function fetchEntitiesByIds(
   const asked = qids.filter(isQid);
   if (!asked.length) return [];
   const { sparql, step } = doorOf(door);
-  if (readsSubset(sparql)) return settleCountriesByPoint(await inWikipediaEditions(sparql, await subsetPoolOfIds(asked), { before: step }));
+  if (readsSubset(sparql)) return await inWikipediaEditions(sparql, await subsetPoolOfIds(asked), { before: step });
   const rows = await sparql(`
     SELECT ${POOL_COLUMNS} WHERE {
       VALUES ?e { ${values(asked)} }
@@ -428,7 +377,7 @@ export async function fetchEntitiesByIds(
       OPTIONAL { ?e wdt:P625 ?coord }${POOL_DETAILS}
     }`, { kind: 'pool', label: `${about}: ${asked.length}` });
   // No floor: these rows are asked about because the line may refuse them.
-  return settleCountriesByPoint(await inWikipediaEditions(sparql, parsePool(rows, { placeless: true }), { before: step }));
+  return await inWikipediaEditions(sparql, parsePool(rows, { placeless: true }), { before: step });
 }
 
 /** Entities of a batch of narrow classes, taken whole, at the pool floor or at a lower `floor`. */
@@ -441,7 +390,7 @@ export async function fetchClassPool(
   if (!classQids.length) return [];
   const { sparql, step } = doorOf(door);
   if (readsSubset(sparql)) {
-    return settleCountriesByPoint(await inWikipediaEditions(sparql, await subsetPoolOfClasses(classQids, floor), { floor, before: step }));
+    return await inWikipediaEditions(sparql, await subsetPoolOfClasses(classQids, floor), { floor, before: step });
   }
   const at = floor === POOL_MIN_SITELINKS ? '' : `, ${floor} editions or more`;
   const rows = await sparql(
@@ -449,7 +398,7 @@ export async function fetchClassPool(
     { kind: 'pool', label: `pool: ${classQids.length} narrow classes${at}` },
   );
   failIfTruncated(rows, limit, `pool: ${classQids.length} narrow classes${at}`);
-  return settleCountriesByPoint(await inWikipediaEditions(sparql, parsePool(rows), { floor, before: step }));
+  return await inWikipediaEditions(sparql, parsePool(rows), { floor, before: step });
 }
 
 /** How many entities of an admission pool are read at once: the subset reads each one's whole statement set. */
@@ -471,7 +420,7 @@ export async function fetchAdmissionPool(
   for (let i = 0; i < batches.length; i++) {
     run.phase(`Reading the admission pool (batch ${i + 1}/${batches.length})...`);
     await run.step();
-    out.push(...await settleCountriesByPoint(await inWikipediaEditions(run.sparql, await subsetPlacedPoolOfIds(batches[i]), { before: run.step })));
+    out.push(...await await inWikipediaEditions(run.sparql, await subsetPlacedPoolOfIds(batches[i]), { before: run.step }));
   }
   return out;
 }

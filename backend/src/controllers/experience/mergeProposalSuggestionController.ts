@@ -31,6 +31,7 @@ import {
 } from './mergeProposalSuggestions.js';
 import { itemClaimedSql, itemSql, kindNamesSql, partOfSql } from './reviewQueueMergeProposals.js';
 import { mergeProposalOpenSql } from './reviewQueuePredicates.js';
+import { placeCountryNamesSql } from '../../db/placeRegionNames.js';
 
 interface PairRow {
   proposalId: number;
@@ -152,12 +153,12 @@ async function openPairsOf(anchorId: number): Promise<Anchor | null> {
     pairs: PairRow[] | null;
   }>(
     `SELECT a.name, ${kindNamesSql('a')} AS kinds, ${partOfSql('a')} AS part_of, ${itemSql('a')} AS item,
-            ${itemClaimedSql('a')} AS item_claimed, a.country_names AS countries,
+            ${itemClaimedSql('a')} AS item_claimed, ${placeCountryNamesSql('a.id')} AS countries,
             (SELECT jsonb_agg(jsonb_build_object(
                       'proposalId', p.id, 'otherId', b.id, 'otherName', b.name, 'otherKinds', ${kindNamesSql('b')},
                       'otherPartOf', ${partOfSql('b')},
                       'otherItem', ${itemSql('b')}, 'otherItemClaimed', ${itemClaimedSql('b')},
-                      'otherCountries', COALESCE(b.country_names, '{}'),
+                      'otherCountries', COALESCE(${placeCountryNamesSql('b.id')}, '{}'),
                       'distanceM', p.distance_m, 'similarity', p.name_similarity, 'exact', p.exact, 'reachM', p.reach_m, 'foundBy', p.found_by,
                       'matchedWords', p.matched_words,
                       'asked', ${askedPairSql('p', 'a', 'b')},

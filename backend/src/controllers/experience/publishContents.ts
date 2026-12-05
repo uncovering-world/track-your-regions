@@ -159,18 +159,17 @@ export async function pointMovedWithObject(client: PoolClient, lock: LockedExper
 }
 
 /**
- * Place the object again, because one of its points stopped counting.
+ * Place the object again, because where it stands may have moved.
  *
- * The one publish that genuinely moves geometry — see the note after the COMMIT
- * for why every other one does not. Placement's insert carries the
- * `offeredLocationSql` pair — the point is still offered and not gone from the
- * world — and, since ADR-0053, a third term, `el.refused_at IS NULL`, while its clear
- * is unfiltered: so a point that stopped being offered, and a point a curator
- * turned down, each leave `experience_location_regions` rows behind that only a
- * re-place can drop. A writer that sets any of the three has to call this. The
- * place's own rows do not wait for it: the trigger on the point's state
- * refreshes them in the writer's transaction (`refresh_place_regions()`,
- * ADR-0197).
+ * A place is placed by its ground: its coordinate, its own outline and line
+ * (ADR-0232 decision 5), and its parts' ground for a whole. Every caller is a
+ * curator's act that may have moved one of them: a published or accepted
+ * coordinate, a point moved with the place's anchor (`anchorToItsPoint`), a
+ * shape chosen, a merge or a separation moving records between two places, a
+ * verdict on a point. Placement reads geometry, so it runs after the commit;
+ * which of the place's regions a reader finds it in does not wait for it: the
+ * trigger on a record's gate refreshes that in the writer's transaction
+ * (`refresh_place_regions()`, ADR-0197).
  *
  * Reports failure rather than throwing, the way `recordPlacementFailure`
  * downgrades a run to `partial`: by the time this runs the publication is

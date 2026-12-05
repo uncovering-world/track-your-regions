@@ -123,11 +123,11 @@ describe('createManualExperience curation state', () => {
     expect(membershipParams).toEqual([EXPERIENCE_ID, SOURCE_ID, null]);
 
     // The state values are literals, not new bound parameters; the type within
-    // the kind went to the membership (ADR-0084), so the place binds twelve.
+    // the kind went to the membership (ADR-0084), so the place binds ten.
     const [, params] = mockClientQuery.mock.calls.find(
       ([callSql]) => typeof callSql === 'string' && /INSERT INTO experiences/.test(callSql),
     ) as [string, unknown[]];
-    expect(params).toHaveLength(12);
+    expect(params).toHaveLength(10);
 
     expect(res.status).toHaveBeenCalledWith(201);
   });

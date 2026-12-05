@@ -178,7 +178,7 @@ describe('a point a reader sees, moved a short way', () => {
 describe('the place\'s own coordinate, moved a short way', () => {
   const record = (at: { lon: number; lat: number }): ExperienceUpsertParams => ({
     sourceId: archaeology, externalId: QID, name: QID, nameLocal: {}, subtitle: null, description: null,
-    type: null, tags: [], ...at, countryCodes: ['GR'], countryNames: ['Greece'], imageUrl: null, metadata: {},
+    type: null, tags: [], ...at, imageUrl: null, metadata: {},
   });
 
   it('is written past the gate, and a move into another district is held', async () => {

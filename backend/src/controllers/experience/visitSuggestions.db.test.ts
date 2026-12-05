@@ -61,8 +61,8 @@ beforeEach(async () => {
     `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'A curator', 'curator') RETURNING id`, [CURATOR],
   )).rows[0].id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location, country_names, metadata)
-     SELECT $1, s.id, 'Q9768001', 'Lupanar', ST_SetSRID(ST_MakePoint(14.48733, 40.74950), 4326), ARRAY['Italy'],
+    `INSERT INTO experiences (id, source_id, external_id, name, location, metadata)
+     SELECT $1, s.id, 'Q9768001', 'Lupanar', ST_SetSRID(ST_MakePoint(14.48733, 40.74950), 4326),
             jsonb_build_object('wikipediaUrl', 'https://en.wikipedia.org/wiki/Lupanar_(Pompeii)',
                                'osm', jsonb_build_object('tag', 'historic=archaeological_site'))
        FROM experience_sources s WHERE s.name = 'Archaeology'`,
@@ -85,7 +85,7 @@ describe("Jev's reading of an arriving place (#1768)", () => {
     expect(await ask()).toEqual({ configured: true, suggestion: { reading: 'part', confidence: 0.75 } });
 
     expect(mockedAsk.mock.calls[0][0].state).toEqual({
-      name: 'Lupanar', countries: ['Italy'], kinds: ['Archaeology'], openstreetmap_tag: 'historic=archaeological_site',
+      name: 'Lupanar', countries: [], kinds: ['Archaeology'], openstreetmap_tag: 'historic=archaeological_site',
       wikipedia_lead: 'The Lupanar of Pompeii is a ruined building in the Roman city of Pompeii.',
     });
     const stored = await pool.query<{ reading: string; article_lead: string; input_tokens: number }>(

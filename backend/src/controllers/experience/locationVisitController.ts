@@ -213,8 +213,8 @@ export async function unmarkLocationVisited(
  */
 function claimablePointsSql(place: string, region: string | null): string {
   const inRegion = region
-    ? `AND EXISTS (SELECT 1 FROM experience_location_regions elr
-                    WHERE elr.location_id = el.id AND elr.region_id = ${region})`
+    ? `AND EXISTS (SELECT 1 FROM experience_regions er
+                    WHERE er.experience_id = el.experience_id AND er.region_id = ${region})`
     : '';
   return `SELECT el.id, el.experience_id
     FROM ${placePointsSql()} pp

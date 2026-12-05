@@ -31,7 +31,7 @@ describe('classifySquares', () => {
   };
   const entity = (qid: string, label: string, sitelinks: number): PoolEntity => ({
     qid, label, description: null, lat: 41, lon: 12, onEarth: true, imageUrl: null, itemPictures: [],
-    sitelinks, countryLabel: null, articleUrl: null, website: null,
+    sitelinks, articleUrl: null, website: null,
   });
   // 51 squares the rule passes: the bars are the second highest editions and readers, the sixth highest readers.
   const RED_SQUARE = entity('Q41116', 'Red Square', 98);

@@ -140,8 +140,8 @@ export async function getRegionExperienceLocations(
         ${pointPictureSql('el')},
         ${pointArticleSql('el')},
         EXISTS(
-          SELECT 1 FROM experience_location_regions elr
-          WHERE elr.location_id = el.id AND elr.region_id ${askedRegions}
+          SELECT 1 FROM experience_regions er
+          WHERE er.experience_id = el.experience_id AND er.region_id ${askedRegions}
         ) as in_region,
         leaf_r.region_path
       FROM ${from}
@@ -149,9 +149,9 @@ export async function getRegionExperienceLocations(
         WITH RECURSIVE
         leaf AS (
           SELECT r.id, r.name, r.parent_region_id
-          FROM experience_location_regions elr
-          JOIN regions r ON elr.region_id = r.id
-          WHERE elr.location_id = el.id
+          FROM experience_regions er
+          JOIN regions r ON er.region_id = r.id
+          WHERE er.experience_id = el.experience_id
             AND r.is_leaf = true
             AND r.world_view_id = (SELECT world_view_id FROM regions WHERE id = $1)
           LIMIT 1
@@ -273,8 +273,8 @@ export async function getExperienceLocations(
       ${pointItemSql('el')} AS wikidata_item,
       ${pointOfPartSql('el')} AS is_part,
       ${regionId ? `EXISTS(
-        SELECT 1 FROM experience_location_regions elr
-        WHERE elr.location_id = el.id AND elr.region_id = $2
+        SELECT 1 FROM experience_regions er
+        WHERE er.experience_id = el.experience_id AND er.region_id = $2
       ) as in_region` : 'true as in_region'}
     FROM ${placePointsSql()} pp
     JOIN experience_locations el ON el.id = pp.location_id

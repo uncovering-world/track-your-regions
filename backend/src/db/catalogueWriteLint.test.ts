@@ -95,7 +95,7 @@ describe('the catalogue lint rules', () => {
   });
 
   it.each([
-    ['another table whose name starts the same', 'export const q = `UPDATE experience_location_regions SET region_id = $2`;\n', 'src/controllers/lint-fixture.ts'],
+    ['another table whose name starts the same', 'export const q = `UPDATE experience_locations_archive SET region_id = $2`;\n', 'src/controllers/lint-fixture.ts'],
     ['the curator writer', 'export const q = `UPDATE experience_locations SET name = $2 WHERE id = $1`;\n', 'src/controllers/experience/experienceLocationWriter.ts'],
     ['the run\'s location writer', 'export const q = `INSERT INTO experience_locations (name) VALUES ($1)`;\n', 'src/services/sync/locationWriter.ts'],
     ['the run\'s placements', 'export const q = `DELETE FROM experience_location_placements WHERE location_id = $1`;\n', 'src/services/sync/locationWriter.ts'],

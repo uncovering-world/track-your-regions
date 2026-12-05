@@ -1,5 +1,5 @@
 /**
- * Tests for publishing a held proposal: the eleven-field writer really does write the six
+ * Tests for publishing a held proposal: the nine-field writer really does write the four
  * `accept-source` cannot, a claim is skipped rather than refused, the pointer is cleared —
  * and the object's held fields can be published alone (`{ fieldsOnly: true }`).
  *
@@ -47,8 +47,6 @@ const BEFORE_SNAPSHOT: ExperienceSnapshot = {
   type: 'museum',
   tags: ['old'],
   lon: 4, lat: 50,
-  countryCodes: ['FR'],
-  countryNames: ['France'],
   imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/Old.jpg',
   metadata: { website: 'https://old.example', wikipediaUrl: 'https://en.wikipedia.org/wiki/Old', visitors: 100 },
 };
@@ -62,8 +60,6 @@ const CHANGED_SNAPSHOT: ExperienceSnapshot = {
   tags: ['new', 'art'],
   // Far enough to count as a move rather than source jitter.
   lon: 4.5, lat: 50.5,
-  countryCodes: ['FR', 'BE'],
-  countryNames: ['France', 'Belgium'],
   imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/New.jpg',
   metadata: { website: 'https://new.example', wikipediaUrl: 'https://en.wikipedia.org/wiki/New', visitors: 250 },
 };
@@ -272,7 +268,7 @@ describe('publishing a held proposal', () => {
     expect(queries[locked + 1].params).toEqual([5, null]);
   });
 
-  it('writes all eleven content fields, not the five accept-source can', async () => {
+  it('writes all nine content fields, not the five accept-source can', async () => {
     grantScope();
     const { client, queries } = makeClient({
       row: { curation_state: 'auto', pending_change_sync_log_id: 53, metadata: { a: 1 } },
@@ -284,8 +280,6 @@ describe('publishing a held proposal', () => {
         { field: 'type', new: 'C', held: true },
         { field: 'tags', new: ['ancient'], held: true },
         { field: 'location', new: { lon: 1.5, lat: -2.5 }, held: true },
-        { field: 'countryCodes', new: ['FR'], held: true },
-        { field: 'countryNames', new: ['France'], held: true },
         { field: 'imageUrl', new: 'http://commons.wikimedia.org/wiki/Special:FilePath/Proposed.jpg', held: true },
         { field: 'metadata.a', old: 1, new: 2, held: true },
       ],
@@ -293,15 +287,13 @@ describe('publishing a held proposal', () => {
 
     const res = await publish({ expectedSyncLogId: 53 }, client);
 
-    // The six `accept-source` releases instead of writing. Under a gate that
+    // The four `accept-source` releases instead of writing. Under a gate that
     // escape is closed — the next run holds the value too — so a field missing
     // here would be proposed for ever and applied never.
     const update = only(queries, 'UPDATE experiences');
     expect(update.sql).toContain('name_local = ');
     expect(update.sql).toContain('tags = ');
     expect(update.sql).toContain('location = ST_SetSRID(ST_MakePoint(');
-    expect(update.sql).toContain('country_codes = ');
-    expect(update.sql).toContain('country_names = ');
     expect(update.sql).toContain('metadata = ');
     // And the five it can, so the writer is a superset rather than an alternative.
     for (const column of ['name = ', 'description = ', 'subtitle = ', 'image_url = ']) {
@@ -312,7 +304,7 @@ describe('publishing a held proposal', () => {
     expect(update.sql).not.toContain(' type = ');
     expect(only(queries, 'UPDATE source_records SET type = $3').sql).toContain('WHERE id = $2 AND experience_id = $1');
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
-      appliedFields: expect.arrayContaining(['nameLocal.en', 'tags', 'location', 'countryCodes', 'countryNames', 'metadata.a']),
+      appliedFields: expect.arrayContaining(['nameLocal.en', 'tags', 'location', 'metadata.a']),
     }));
   });
 
@@ -330,12 +322,12 @@ describe('publishing a held proposal', () => {
     // record such a run writes, `held` flags and all (#519).
     const diff = computeChangeSet(BEFORE_SNAPSHOT, CHANGED_SNAPSHOT, [], true);
     // Nothing else may have slipped into the applied bucket, or this test would
-    // be feeding the writer fields no card ever showed. A place's countries and
-    // local names are written past the gate, since no reader is shown them
-    // (#1579, #1834). The local names are fed back as a card filed before #1834
-    // holds them, which the writer still has to apply.
+    // be feeding the writer fields no card ever showed. A place's local names
+    // are written past the gate, since no reader is shown them (#1834). They
+    // are fed back as a card filed before #1834 holds them, which the writer
+    // still has to apply.
     expect(diff.changedFields.map(field => field.field).sort())
-      .toEqual(['countryCodes', 'countryNames', 'nameLocal.en', 'nameLocal.fr']);
+      .toEqual(['nameLocal.en', 'nameLocal.fr']);
     const filedBefore = diff.changedFields
       .filter(field => field.field.startsWith('nameLocal.'))
       .map(({ passedTheGate: _passed, ...field }) => ({ ...field, held: true }));
@@ -450,7 +442,7 @@ describe('publishing a held proposal', () => {
       proposal: [
         // Neither flag: a field some future refusal kept out for a reason that is
         // not the gate. A writer reading "held" as "not claimed" would apply
-        // this — publishing all eleven columns over a value no card ever showed
+        // this — publishing all nine columns over a value no card ever showed
         // and no curator ever answered (#519). Unreachable today
         // and deliberately so: the flag is what keeps it unreachable tomorrow.
         { field: 'name', new: 'Refused for some other reason' },

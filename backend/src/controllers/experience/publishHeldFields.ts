@@ -156,10 +156,9 @@ export function assignmentFor(field: string, value: unknown, bind: (value: unkno
       // next run file a rename card about nothing.
       return `${column} = ${bind(typeof value === 'string' ? tidyLabel(value) : null)}`;
     default:
-      // subtitle, description, type, country_codes, country_names.
+      // subtitle, description, type.
       // No cast: Postgres infers each parameter's type from the column it is
-      // assigned to, which is how the two varchar arrays reach `VARCHAR(10)[]`
-      // and `VARCHAR(255)[]` without this code having to know their widths.
+      // assigned to, so this code need not know their widths.
       return `${column} = ${bind(value ?? null)}`;
   }
 }
@@ -599,7 +598,7 @@ export async function heldFieldWrites(
   // so this writes exactly what that card showed and nothing beside it. An
   // elimination here would apply any future third kind of refused write as though
   // the gate had held it, which is the one thing this endpoint must not do: it
-  // writes all eleven content columns.
+  // writes all nine content columns.
   const held = proposed.filter(field => field.held === true);
 
   // A row the curator has already answered — published one field of six last

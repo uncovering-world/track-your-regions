@@ -452,6 +452,21 @@ async function planHeldAnswer(
 }
 
 /**
+ * Place the object again where the publish moved its ground or a part's: a
+ * published coordinate, the place's or a part's (ADR-0232 decision 5), or a
+ * released withdrawal, a point the source moved now shown at its new place.
+ * Nothing otherwise, so a publish that moves nothing places nothing.
+ */
+async function placeWhatMoved(
+  experienceId: number, withdrawalsReleased: number, applied: readonly string[], appliedParts: readonly AppliedPart[],
+): Promise<Awaited<ReturnType<typeof placeAfterRelease>>> {
+  const movesGround = applied.includes('location') || appliedParts.some(part => part.fields.includes('location'));
+  if (movesGround) return placeAfterRelease(experienceId, 'Publishing a coordinate of experience %d moved its ground');
+  if (withdrawalsReleased > 0) return placeAfterRelease(experienceId);
+  return [];
+}
+
+/**
  * The publication itself, in one transaction under the row lock.
  *
  * Everything the decision rests on is read in here rather than before: the
@@ -716,26 +731,14 @@ export async function publishUnderLock(
     await client.query('COMMIT');
 
     // Placement runs here and nowhere else in this endpoint, and only for a
-    // publish that released a withdrawal. Every other one changes nothing about
-    // where a point is. Which of the place's regions a reader finds it in does
-    // change when a point turns from unread to read, and the trigger on the
-    // point's state refreshes that in this transaction (ADR-0197). Not by
-    // oversight: placement's insert predicate is the
-    // `offeredLocationSql` pair — `el.missing_since IS NULL AND el.existence <>
-    // 'lost'` — and nothing else, so it filters neither `curation_state` nor
-    // `admission`, and a `pending` location was already placed by the run that wrote
-    // it. Flipping it to `verified` moves no geometry, no point and no membership. The
-    // `existence` term joined the predicate with the location verdicts (ADR-0026) and
-    // changes nothing here, because publishing touches `curation_state` alone; what it
-    // does change is that a curator's verdict on a point is itself a placement event,
-    // which is why `POST /locations/:locationId/state` places and this does not. Publishing a held content
-    // field cannot move it either: placement reads
-    // `experience_locations.location`, never `experiences.location`, and no
-    // trigger connects the two.
-    //
-    // A released withdrawal is the exception because the old point stops being
-    // offered, and the clear is unfiltered while the insert is not — so its
-    // `experience_location_regions` rows have to go.
+    // publish that moved the place's ground or a part's: a published coordinate,
+    // the place's or a part's (ADR-0232 decision 5: a place is placed by its
+    // coordinate, outline and line), or a released withdrawal (a point the
+    // source moved, now shown at its new place). Which of the place's regions a
+    // reader finds it in also changes when a record turns from unread to read,
+    // and the trigger on the record's gate refreshes that in this transaction
+    // (`place_regions_follow_changed_records()`, ADR-0197), from where the ground was
+    // placed: reading it needs no geometry.
     //
     // Conditional rather than unconditional because "publish places" reads as the
     // obvious symmetry and is wrong: run 53 created 18 museums, and placing them
@@ -744,10 +747,8 @@ export async function publishUnderLock(
     //
     // After the COMMIT and off this client, since `assignRegionsForExperiences`
     // opens a transaction of its own.
-    const placementFailures = withdrawalsReleased > 0
-      ? await placeAfterRelease(experienceId)
-      : [];
-    const { placementFailed, placementFailedWorldViews } = placementReport(placementFailures);
+    const { placementFailed, placementFailedWorldViews } = placementReport(
+      await placeWhatMoved(experienceId, withdrawalsReleased, applied, appliedParts));
 
     // Every key is written into this literal, the optional ones as `undefined`
     // (which JSON drops) rather than spread in from a conditional object:

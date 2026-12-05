@@ -200,7 +200,6 @@ function buildItems(
         description: row.description,
         lat: row.lat,
         lon: row.lon,
-        countryLabel: row.countryLabel,
         imageUrl: row.imageUrl,
         itemPictures: row.itemPictures,
         website: row.website,

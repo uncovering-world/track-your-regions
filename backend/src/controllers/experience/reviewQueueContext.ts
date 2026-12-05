@@ -123,8 +123,7 @@ export function objectContextSelectSql(alias = 'e'): string {
           -- The broadest of them, a world view's roots and their children (Europe
           -- and its 18 countries for the Beech Forests, which count in 68 regions):
           -- what the card shows of a long list before it is unfolded (#2195).
-          -- Not the place's country_names: those are shown to no reader and
-          -- asked of no curator (#1579). Roots first, then by name.
+          -- Roots first, then by name.
           (SELECT jsonb_agg(r.name ORDER BY r.parent_region_id IS NOT NULL, r.name)
              FROM experience_regions er
              JOIN regions r ON r.id = er.region_id

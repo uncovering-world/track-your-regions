@@ -37,8 +37,6 @@ function snapshot(overrides: Partial<ExperienceSnapshot> = {}): ExperienceSnapsh
     tags: ['natural', 'unesco'],
     lon: 34.8333,
     lat: -2.3333,
-    countryCodes: ['TZ'],
-    countryNames: ['Tanzania'],
     imageUrl: 'https://whc.unesco.org/uploads/sites/site_156.jpg',
     metadata: { unescoUrl: 'https://whc.unesco.org/en/list/156', website: 'https://serengeti.example' },
     ...overrides,
@@ -65,13 +63,6 @@ describe('computeChangeSet', () => {
   it('ignores JSONB key order', () => {
     const before = snapshot({ metadata: { unescoUrl: 'https://whc.unesco.org/en/list/156', website: 'https://serengeti.example' } });
     const incoming = snapshot({ metadata: { website: 'https://serengeti.example', unescoUrl: 'https://whc.unesco.org/en/list/156' } });
-
-    expect(computeChangeSet(before, incoming, [], WROTE).changeType).toBe('unchanged');
-  });
-
-  it('treats country arrays as sets, not sequences', () => {
-    const before = snapshot({ countryCodes: ['FR', 'ES'], countryNames: ['France', 'Spain'] });
-    const incoming = snapshot({ countryCodes: ['ES', 'FR'], countryNames: ['Spain', 'France'] });
 
     expect(computeChangeSet(before, incoming, [], WROTE).changeType).toBe('unchanged');
   });
@@ -783,7 +774,7 @@ describe('the extent', () => {
 describe('nothingProposed (#2391)', () => {
   it('drops what the gate and a claim refused, and keeps what was written', () => {
     const before = snapshot();
-    const incoming = snapshot({ name: 'Serengeti', description: 'Plains.', countryCodes: ['TZ', 'KE'] });
+    const incoming = snapshot({ name: 'Serengeti', description: 'Plains.', nameLocal: { sw: 'Serengeti' } });
     const asked = computeChangeSet(before, incoming, ['description'], HELD);
     expect(asked.heldFields.length + asked.curatedConflicts.length).toBeGreaterThan(0);
 

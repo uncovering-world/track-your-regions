@@ -189,20 +189,17 @@ export function closedForGood(claims: Record<string, CompactStatement[]>): boole
 /** A candidate venue's single-valued facts, as `fetchEntityDetails` answers before its recount. */
 export async function subsetEntityDetails(qids: string[]): Promise<Map<string, EntityDetails>> {
   const kept = await entitiesOf(qids);
-  const countries = [...kept.values()].flatMap(({ entity }) => itemsOf(bestStatements(entity.claims.P17)).slice(0, 1));
-  const terms = await termsOf([...kept.keys(), ...countries]);
+  const terms = await termsOf([...kept.keys()]);
   const out = new Map<string, EntityDetails>();
   for (const [id, { sitelinks, entity }] of kept) {
     const { claims } = entity;
     const at = (() => { const wkt = pointOf(claims.P625); return wkt ? parseWktPoint(wkt) : null; })();
-    const country = itemsOf(bestStatements(claims.P17))[0];
     out.set(id, {
       qid: id,
       label: terms.get(id)?.label ?? id,
       description: terms.get(id)?.description ?? null,
       lat: at?.lat ?? null,
       lon: at?.lon ?? null,
-      countryLabel: country ? terms.get(country)?.label ?? null : null,
       imageUrl: pictureOf(claims.P18),
       itemPictures: picturesOf(claims.P18),
       website: bestStatements(claims.P856).map(s => textOf(s.value)).find(url => url && !isWorldHeritageCentreUrl(url)) ?? null,

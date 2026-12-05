@@ -1,27 +1,26 @@
 /**
  * Region Assignment Service
  *
- * Places every point in the regions that hold it, and from there every place
- * in the regions of the points it shows (ADR-0197).
+ * Places every place in the regions its ground lies in, and writes from there
+ * the regions it is in (ADR-0197, ADR-0232 decision 5).
  *
- * A point is placed in the leaves that hold it, tested through their geometry
- * cut into pieces, and in the other regions only when no leaf holds it; every
- * ancestor's row comes from the tree (`directPlacementSql`, ADR-0054). A
- * place's own geometry is placed next, by the database's
- * `refresh_place_shape_regions()`: its outline, its line, the nearest leaf of a
- * point no region holds, its kind record's point (ADR-0207). A place's rows,
- * its parts' included, are then written by `refresh_place_regions()` from
- * both, the one statement of which regions a place is in and whether a reader
- * finds it there.
+ * Two statements of the database, in one transaction. `refresh_place_shape_regions()`
+ * writes where each place's ground lies (`experience_shape_regions`): the
+ * regions holding its coordinate, the leaves its own outline and its own line
+ * lie in, the leaf nearest a coordinate no region holds, and for a record of
+ * shape none the leaves of its kind records' points (ADR-0207), each leaf with
+ * the regions above it. `refresh_place_regions()` then writes each place's rows,
+ * its parts' included, from those, reading no geometry: the one statement of
+ * which regions a place is in and whether a reader finds it there
+ * (`db/init/09-placement.sql`).
  */
 
 import { Operation } from '../operationProgress.js';
 import type { PoolClient } from 'pg';
 import type { AssignmentStatus, PlacementCounts } from '../../api/responses/admin.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
-import { offeredLocationSql } from '../../db/readerPredicates.js';
 import { MEMBERSHIPS, placeHoldsKindSql } from '../../db/membership.js';
-import { madeOfSql, shownBySql } from '../../db/placePoints.js';
+import { madeOfSql } from '../../db/placePoints.js';
 
 /**
  * A rebuild narrowed to one source ($2) is narrowed to the places that source
@@ -30,35 +29,30 @@ import { madeOfSql, shownBySql } from '../../db/placePoints.js';
  */
 const ONE_SOURCE_PLACES = `(SELECT experience_id FROM ${MEMBERSHIPS} WHERE source_id = $2)`;
 /**
- * The points those places show, their own and their parts' (ADR-0100): a part
- * carries no membership of its whole's kind, so the World Heritage source's
- * rebuild reaches the Temple of Karnak's point through Ancient Thebes.
+ * Those places and their parts (ADR-0100): a part carries no membership of its
+ * whole's kind, so the World Heritage source's rebuild reaches the Temple of
+ * Karnak through Ancient Thebes. The refresh adds the wholes they are parts of.
  */
-const SOURCE_PLACES = `ARRAY${ONE_SOURCE_PLACES}`;
-const ONE_SOURCE_POINTS = `AND ${shownBySql('el', SOURCE_PLACES)}`;
-/**
- * The places whose rows those points decide, for `refresh_place_regions()`:
- * the source's places and their parts. The refresh adds the wholes they are parts of.
- */
-const ONE_SOURCE_PLACED = madeOfSql(SOURCE_PLACES);
+const ONE_SOURCE_PLACED = madeOfSql(`ARRAY${ONE_SOURCE_PLACES}`);
 
 export interface AssignmentProgress {
   cancel: boolean;
   /** The status endpoint answers this word, so its type is the answer's. */
   status: NonNullable<AssignmentStatus['status']>;
   statusMessage: string;
-  directAssignments: number;       // Location-region assignments
-  ancestorAssignments: number;     // Propagated to parent regions
-  experienceAssignments: number;   // Place rows the refresh wrote or removed
+  /** Rows of where the places' ground lies, written or removed. */
+  groundRows: number;
+  /** Rows of the regions the places are in, written or removed. */
+  placeRows: number;
   errors: number;
-  /** The step the run is on, of the four, and how long it has run (#1356). */
+  /** The step the run is on, of the two, and how long it has run (#1356). */
   operation: Operation;
 }
 
 const LOG_PREFIX = '[Region Assignment]';
 
 /** The rebuild's steps, as its progress counts them (#1356). */
-const STEP = { clear: 1, direct: 2, ancestors: 3, denormalize: 4 } as const;
+const STEP = { ground: 1, places: 2 } as const;
 
 // Track running assignment operations
 export const runningAssignments = new Map<number, AssignmentProgress>();
@@ -73,166 +67,14 @@ function checkCancelled(progress: AssignmentProgress): boolean {
 }
 
 /**
- * Step 1: drop the previous run's automatic point rows for this world view
- * (and optionally one source). The places' rows are rewritten by step 4,
- * which removes what the new point rows no longer give.
- */
-async function clearPreviousAssignments(
-  client: PoolClient,
-  worldViewId: number,
-  sourceId: number | undefined,
-  progress: AssignmentProgress
-): Promise<void> {
-  progress.statusMessage = 'Clearing previous auto-assignments...';
-  progress.operation.step(STEP.clear, 'Clearing the previous automatic assignments');
-  const params = sourceId ? [worldViewId, sourceId] : [worldViewId];
-
-  const clearLocResult = await client.query(`
-    DELETE FROM experience_location_regions elr
-    USING experience_locations el, experiences e, regions r
-    WHERE elr.location_id = el.id
-      AND el.experience_id = e.id
-      AND elr.region_id = r.id
-      AND r.world_view_id = $1
-      AND elr.assignment_type = 'auto'
-      ${sourceId ? ONE_SOURCE_POINTS : ''}
-  `, params);
-  progress.operation.note(`Cleared ${clearLocResult.rowCount} location-region auto-assignments`);
-  progress.operation.advance(clearLocResult.rowCount ?? 0);
-}
-
-/**
- * The placement itself, over the points a preceding CTE named `offered`
- * (`id`, `location`) holds, in world view `$1`: `leaf_hits` and `rest_hits`,
- * each a point's id and a region that holds it, by the rule the run's
- * placement below states. Shared by it and by any caller asking where a point
- * would be placed (`regionsHoldingPoints`), so both answer by one rule.
- */
-function placementCtesSql(): string {
-  return `
-    leaf_hits AS MATERIALIZED (
-      SELECT DISTINCT o.id AS location_id, p.region_id
-      FROM offered o
-      JOIN region_geom_pieces p
-        ON p.geom && o.location AND ST_Intersects(p.geom, o.location)
-      CROSS JOIN LATERAL (
-        SELECT r.geom
-        FROM regions r
-        WHERE r.id = p.region_id AND r.world_view_id = $1 AND r.is_leaf
-        OFFSET 0
-      ) leaf
-      WHERE CASE WHEN ST_Contains(p.geom, o.location) THEN true
-                 ELSE ST_Contains(leaf.geom, o.location) END
-    ),
-    unheld AS MATERIALIZED (
-      SELECT o.id, o.location
-      FROM offered o
-      WHERE NOT EXISTS (SELECT 1 FROM leaf_hits h WHERE h.location_id = o.id)
-    ),
-    candidates AS MATERIALIZED (
-      SELECT r.id AS region_id, array_agg(u.id) AS location_ids, array_agg(u.location) AS locations
-      FROM unheld u
-      JOIN regions r ON r.geom && u.location
-      WHERE r.world_view_id = $1
-        AND NOT (r.is_leaf AND EXISTS (SELECT 1 FROM region_geom_pieces p WHERE p.region_id = r.id))
-      GROUP BY r.id
-    ),
-    whole_hits AS MATERIALIZED (
-      SELECT x.location_id, r.id AS region_id, r.is_leaf
-      FROM candidates c
-      JOIN regions r ON r.id = c.region_id
-      CROSS JOIN LATERAL (
-        SELECT c.location_ids[i] AS location_id
-        FROM generate_subscripts(c.location_ids, 1) AS i
-        WHERE ST_Contains(r.geom, c.locations[i])
-        OFFSET 0
-      ) x
-    ),
-    rest_hits AS (
-      SELECT w.location_id, w.region_id
-      FROM whole_hits w
-      WHERE w.is_leaf
-         OR NOT EXISTS (SELECT 1 FROM whole_hits l WHERE l.location_id = w.location_id AND l.is_leaf)
-    )`;
-}
-
-/**
- * Which regions of a world view hold a point — the direct step, written once for
- * both ways in (#851, ADR-0054).
- *
- * **Leaves first, through their pieces.** A leaf's geometry is kept cut into
- * pieces of at most 256 vertices (`region_geom_pieces`, replaced by a trigger on
- * every write of `regions.geom`), so a point meets the one or two small pieces
- * whose boxes hold it. Asked of whole geometries, a point in Paris was tested
- * against Asia — 7.1 million vertices, in a box spanning every longitude because
- * Russia's parts reach both sides of the antimeridian — and the first run of the
- * Places of worship source spent 25 minutes placing 1078 points. A point on the
- * line between two pieces is inside the leaf and on the boundary of both, where
- * `ST_Contains` on a piece says no: those points, and only those, are asked of
- * the whole leaf.
- *
- * **Then the other regions, for what no leaf holds.** A parent's geometry is not
- * exactly the sum of its children: it is built from a GADM division a level up,
- * and GADM's coastlines do not nest to the metre between levels, so a point a few
- * dozen metres off a shore can lie in its country and in no leaf of it — Juno
- * Beach, Delos. Those points are asked of every region that is not a leaf with
- * pieces: the non-leaves, and a leaf whose pieces are missing, which is asked
- * whole rather than skipped. A non-leaf gets a row only for a point no leaf holds,
- * however the leaf was asked: a point a leaf holds takes its ancestors' rows from
- * the tree in the next step, and a non-leaf whose outline covers it without
- * standing above that leaf gets none — Italy's union filled the Vatican in as a
- * small hole, and St Peter's is not in Italy. So a leaf's missing pieces cost time
- * and never change a row.
- *
- * Three facts about the planner the shape rests on, each measured (see
- * `docs/tech/experiences.md` § Region assignment). The leaf a piece belongs to is
- * looked up by key for each piece that holds a point (`LATERAL … OFFSET 0`):
- * joined plainly, a large placement read every leaf of the world view for a hash
- * join first, a second and a half before any point was tested. The points no
- * leaf holds are a materialized set of their own, or the anti-join lands above
- * the containment test and every point is tested against the continents after
- * all. And the other regions are found through their GiST index, only where an
- * unheld point's box touches them, with the points grouped per region: the test
- * then runs region by region, so consecutive tests share one prepared geometry,
- * and a region no unheld point comes near is never read — with no pieces at all
- * that is half a minute for the whole world view, where scanning every region
- * took nine.
- *
- * Offered points only, by the three terms of the controllers'
- * `offeredLocationSql()`, spelled out because a service imports no controller: a
- * point a source withdrew, a curator declared lost (ADR-0026) or turned down
- * (ADR-0053) must not hold its object in a region where nobody is shown it. Both
- * sites say so, so neither reads as an oversight.
- *
- * @param pointFilter `AND` and a condition on the point (`el`) or its object
- *   (`e`) with its value as `$2`, naming which points to place; empty for all.
- */
-function directPlacementSql(pointFilter: string): string {
-  return `
-    WITH offered AS MATERIALIZED (
-      SELECT el.id, el.location
-      FROM experience_locations el
-      JOIN experiences e ON e.id = el.experience_id
-      WHERE ${offeredLocationSql('el')}
-        AND el.refused_at IS NULL
-        ${pointFilter}
-    ),${placementCtesSql()}
-    INSERT INTO experience_location_regions (location_id, region_id, assignment_type)
-    SELECT location_id, region_id, 'auto' FROM leaf_hits
-    UNION ALL
-    SELECT location_id, region_id, 'auto' FROM rest_hits
-    ON CONFLICT (location_id, region_id) DO NOTHING
-  `;
-}
-
-/**
  * Where these points would be placed, in every public world view with
- * geometry: the regions the run's placement would give each, by the same rule
- * (`placementCtesSql`), with each region's and world view's name, the smallest
- * region first — the one a reader names, never the continent above a country
- * that holds a point no leaf does. Nothing is written: a review card asks it of
- * a point a source proposes (#2203), and a world view nobody is shown is never
- * asked, so it can neither name itself nor its regions there.
+ * geometry: the regions placement would give each, by the database's one rule
+ * (`point_regions()`, which places a place's coordinate), with each region's
+ * and world view's name, the smallest region first — the one a reader names,
+ * never the continent above a country that holds a point no leaf does.
+ * Nothing is written: a review card asks it of a coordinate a source proposes
+ * (#2203), and a world view nobody is shown is never asked, so it can neither
+ * name itself nor its regions there.
  */
 export async function regionsHoldingPoints(
   points: ReadonlyArray<{ id: number; lon: number; lat: number }>,
@@ -244,14 +86,14 @@ export async function regionsHoldingPoints(
      ORDER BY w.id`);
   const answers = await Promise.all(views.rows.map(async (view) => {
     const placed = await pool.query<{ point_id: number; region_id: number; region: string }>(`
-      WITH offered AS MATERIALIZED (
-        SELECT t.id, ST_SetSRID(ST_MakePoint(t.lon, t.lat), 4326) AS location
-          FROM unnest($2::int[], $3::float8[], $4::float8[]) AS t(id, lon, lat)
-      ),${placementCtesSql()}
-      SELECT h.location_id AS point_id, r.id AS region_id, r.name AS region
-        FROM (SELECT location_id, region_id FROM leaf_hits UNION ALL SELECT location_id, region_id FROM rest_hits) h
+      SELECT h.point_id, r.id AS region_id, r.name AS region
+        FROM point_regions(
+               $2::int[],
+               ARRAY(SELECT ST_SetSRID(ST_MakePoint(t.lon, t.lat), 4326)
+                       FROM unnest($3::float8[], $4::float8[]) WITH ORDINALITY AS t(lon, lat, n) ORDER BY t.n),
+               $1) h
         JOIN regions r ON r.id = h.region_id
-       ORDER BY h.location_id, r.geom_area_km2 NULLS LAST, r.id
+       ORDER BY h.point_id, r.geom_area_km2 NULLS LAST, r.id
     `, [view.id, points.map(p => p.id), points.map(p => p.lon), points.map(p => p.lat)]);
     return placed.rows.map(row => ({
       pointId: row.point_id, worldViewId: view.id, worldView: view.name, regionId: row.region_id, region: row.region,
@@ -260,110 +102,59 @@ export async function regionsHoldingPoints(
   return answers.flat();
 }
 
-/** The points of the objects a run or a curator has just moved. */
-// A place's points are its own and its parts' (ADR-0100), so placing a site places its parts' points.
-const THESE_EXPERIENCES = `AND ${shownBySql('el', '$2::int[]')}`;
-/** The places whose rows those points decide: the given ones and their parts; the refresh adds the wholes they are parts of. */
+/** The places a run or a curator has just moved, and their parts; the refresh adds the wholes they are parts of. */
 const THESE_PLACED = madeOfSql('$2::int[]');
 
-/** Step 2: insert direct location→region rows — the leaves that hold each point, and for a point no leaf holds, the other regions that do. */
-async function assignDirect(
+/**
+ * Step 1: where each place's ground lies in this world view
+ * (`refresh_place_shape_regions()`), every place, else the source's places
+ * and their parts. Each basis reads geometry, which is why only placement
+ * writes these rows.
+ */
+async function placeGround(
   client: PoolClient,
   worldViewId: number,
   sourceId: number | undefined,
-  progress: AssignmentProgress
+  progress: AssignmentProgress,
 ): Promise<void> {
-  progress.statusMessage = 'Computing direct spatial containment for locations...';
-  progress.operation.step(STEP.direct, 'Placing every point in the regions that contain it');
-
-  const directResult = await client.query(
-    directPlacementSql(sourceId ? ONE_SOURCE_POINTS : ''),
+  progress.statusMessage = 'Finding the regions each place\'s ground lies in...';
+  progress.operation.step(STEP.ground, 'Finding the regions each place\'s ground lies in');
+  const places = sourceId ? ONE_SOURCE_PLACED : 'NULL';
+  const result = await client.query<{ written: number }>(
+    `SELECT refresh_place_shape_regions(${places}, $1) AS written`,
     sourceId ? [worldViewId, sourceId] : [worldViewId],
   );
-
-  progress.directAssignments = directResult.rowCount || 0;
-  progress.operation.advance(progress.directAssignments);
-}
-
-/** Step 3: propagate location→region assignments to all ancestor regions. */
-async function assignAncestors(
-  client: PoolClient,
-  worldViewId: number,
-  sourceId: number | undefined,
-  progress: AssignmentProgress
-): Promise<void> {
-  progress.status = 'propagating';
-  progress.statusMessage = 'Propagating to ancestor regions...';
-  progress.operation.step(STEP.ancestors, 'Carrying the placements up to the regions above');
-  const params = sourceId ? [worldViewId, sourceId] : [worldViewId];
-
-  const ancestorResult = await client.query(`
-    WITH RECURSIVE ancestors AS (
-      -- Start with direct assignments for this world view
-      SELECT elr.location_id, r.parent_region_id as region_id
-      FROM experience_location_regions elr
-      JOIN regions r ON elr.region_id = r.id
-      WHERE r.world_view_id = $1
-        AND r.parent_region_id IS NOT NULL
-        AND elr.assignment_type = 'auto'
-        ${sourceId ? `AND elr.location_id IN (
-          SELECT el.id FROM experience_locations el WHERE true ${ONE_SOURCE_POINTS}
-        )` : ''}
-
-      UNION
-
-      -- Recursively get ancestors
-      SELECT a.location_id, r.parent_region_id
-      FROM ancestors a
-      JOIN regions r ON a.region_id = r.id
-      WHERE r.parent_region_id IS NOT NULL
-    )
-    INSERT INTO experience_location_regions (location_id, region_id, assignment_type)
-    SELECT DISTINCT location_id, region_id, 'auto'
-    FROM ancestors
-    WHERE region_id IS NOT NULL
-    ON CONFLICT (location_id, region_id) DO NOTHING
-  `, params);
-
-  progress.ancestorAssignments = ancestorResult.rowCount || 0;
-  progress.operation.advance(progress.ancestorAssignments);
+  progress.groundRows = result.rows[0]?.written ?? 0;
+  progress.operation.advance(progress.groundRows);
 }
 
 /**
- * Step 4: place each place by its own geometry (`refresh_place_shape_regions()`,
- * ADR-0207), then write each place's rows from those and the point rows, its
- * parts' included: `refresh_place_regions()`, the database's one statement of
- * a place's regions (ADR-0197). Every place for the whole world view, else the
- * source's places and their parts, with the wholes they are parts of.
+ * Step 2: each place's rows from where its ground and its parts' ground lie
+ * (`refresh_place_regions()`, ADR-0197), with the wholes they are parts of.
  */
-async function refreshPlaceRegions(
+async function writePlaceRegions(
   client: PoolClient,
   worldViewId: number,
   sourceId: number | undefined,
-  progress: AssignmentProgress
+  progress: AssignmentProgress,
 ): Promise<void> {
   progress.status = 'denormalizing';
   progress.statusMessage = 'Writing each place\'s regions from where it lies...';
-  progress.operation.step(STEP.denormalize, 'Writing each place\'s regions from where it lies');
-
+  progress.operation.step(STEP.places, 'Writing each place\'s regions from where it lies');
   const places = sourceId ? ONE_SOURCE_PLACED : 'NULL';
-  const params = sourceId ? [worldViewId, sourceId] : [worldViewId];
-  await client.query(`SELECT refresh_place_shape_regions(${places}, $1)`, params);
   const result = await client.query<{ written: number }>(
-    `SELECT refresh_place_regions(${places}, $1) AS written`, params,
+    `SELECT refresh_place_regions(${places}, $1) AS written`,
+    sourceId ? [worldViewId, sourceId] : [worldViewId],
   );
-
-  progress.experienceAssignments = result.rows[0]?.written ?? 0;
-  progress.operation.advance(progress.experienceAssignments);
+  progress.placeRows = result.rows[0]?.written ?? 0;
+  progress.operation.advance(progress.placeRows);
 }
 
 /**
- * The rebuild's steps, on the transaction the caller opened: clear the
- * automatic point rows, place every point again, carry the points up the
- * tree, write each place's regions from where it lies (its points, its
- * geometry rows and its record point, ADR-0207), and stamp the world view.
- * Answers false when a cancel stopped it between two steps, for the caller to
- * roll back.
+ * The rebuild's steps, on the transaction the caller opened: where each
+ * place's ground lies, each place's regions from there, and the world view's
+ * stamp. Answers false when a cancel stopped it between two steps, for the
+ * caller to roll back.
  */
 async function rebuild(
   client: PoolClient,
@@ -371,16 +162,10 @@ async function rebuild(
   sourceId: number | undefined,
   progress: AssignmentProgress,
 ): Promise<boolean> {
-  await clearPreviousAssignments(client, worldViewId, sourceId, progress);
+  await placeGround(client, worldViewId, sourceId, progress);
   if (checkCancelled(progress)) return false;
 
-  await assignDirect(client, worldViewId, sourceId, progress);
-  if (checkCancelled(progress)) return false;
-
-  await assignAncestors(client, worldViewId, sourceId, progress);
-  if (checkCancelled(progress)) return false;
-
-  await refreshPlaceRegions(client, worldViewId, sourceId, progress);
+  await writePlaceRegions(client, worldViewId, sourceId, progress);
   // A press during the last step is honoured too: the rebuild is one
   // transaction, so stopping before the commit costs nothing.
   if (checkCancelled(progress)) return false;
@@ -393,17 +178,14 @@ async function rebuild(
 }
 
 /**
- * Assign experiences to regions based on spatial containment: every point is
- * placed in the regions that hold it and the regions above them, and every
- * place's rows are written from the points it shows (ADR-0197).
+ * Place every place of a world view (or one source's places) in the regions
+ * its ground lies in, and write its rows from there (ADR-0197, ADR-0232
+ * decision 5).
  *
- * One transaction, clear and rebuild alike (#1152). A reader goes on seeing
- * the assignments from before until the new ones commit, and a cancel, a
- * failure or a restart between the clear and the inserts leaves them as they
- * were: a world view is never left without the automatic assignments it had,
- * with nothing to say so. The price is a transaction as long as the rebuild —
- * seconds on the largest world view — holding the rows it deletes and a key
- * share on every point it places (`db/locks.ts`).
+ * One transaction (#1152). A reader goes on seeing the assignments from
+ * before until the new ones commit, and a cancel, a failure or a restart
+ * leaves them as they were: a world view is never left without the automatic
+ * assignments it had, with nothing to say so.
  *
  * @param worldViewId - The world view to assign experiences within
  * @param sourceId - Optional: only assign experiences from this source
@@ -421,10 +203,9 @@ export async function assignExperiencesToRegions(
   const progress: AssignmentProgress = {
     cancel: false,
     status: 'assigning',
-    statusMessage: 'Starting direct assignments...',
-    directAssignments: 0,
-    ancestorAssignments: 0,
-    experienceAssignments: 0,
+    statusMessage: 'Starting...',
+    groundRows: 0,
+    placeRows: 0,
     errors: 0,
     operation: new Operation(`${LOG_PREFIX} World view ${worldViewId}:`, Object.keys(STEP).length),
   };
@@ -446,7 +227,7 @@ export async function assignExperiencesToRegions(
     await client.query('COMMIT');
 
     progress.status = 'complete';
-    progress.statusMessage = `Complete: ${progress.directAssignments} direct, ${progress.ancestorAssignments} ancestor, ${progress.experienceAssignments} place rows written`;
+    progress.statusMessage = `Complete: ${progress.groundRows} ground rows and ${progress.placeRows} place rows written or removed`;
 
     progress.operation.finish(progress.statusMessage);
 
@@ -527,24 +308,16 @@ export async function getExperienceCountsByRegion(
 // =============================================================================
 
 /**
- * Assign regions for a handful of experiences whose locations just changed.
+ * Place a handful of places whose ground just moved: a run's moved places, a
+ * curator's published coordinate.
  *
- * The full rebuild above answers "every location has moved" — the case where
- * region *geometry* changed. After a sync almost nothing has moved, and since
- * `locationWriter` keeps the row of a point that stayed put, the work left is
- * only the experiences whose geometry actually differs. Doing the full rebuild
- * for that would be wrong twice over: it re-tests every point of the world view
- * for the sake of a few, and its one transaction holds every automatic row of
- * the world view, and a key share on every point, for seconds rather than
- * milliseconds.
- *
- * Scoped by experience rather than by location on purpose. A point that moved
- * out of a region can leave a stale row at the place's level, which is a
- * union over the points the place shows — so the place is the smallest unit
- * that can be recomputed correctly, and `refresh_place_regions()` recomputes
- * it with the wholes it is a part of.
- *
- * Runs in one transaction, so the brief absence between clearing and
+ * The full rebuild above answers "every place has moved" — the case where
+ * region *geometry* changed. After a sync almost nothing has moved, and doing
+ * the full rebuild would re-test every place of the world view for the sake of
+ * a few and hold every automatic row of it for seconds rather than
+ * milliseconds. The places given and their parts are placed again, and
+ * `refresh_place_regions()` rewrites their rows with the wholes they are
+ * parts of, in one transaction, so the brief absence between clearing and
  * reinserting is never observable. Answers how many place rows the refresh
  * wrote or removed.
  */
@@ -558,52 +331,10 @@ export async function assignRegionsForExperiences(
   try {
     await client.query('BEGIN');
     const params = [worldViewId, experienceIds];
-
-    // Only `auto` rows: a curator's manual assignment is not this function's
-    // to recompute, and the refresh below leaves the places' manual rows too.
-    await client.query(`
-      DELETE FROM experience_location_regions elr
-      USING experience_locations el, regions r
-      WHERE elr.location_id = el.id AND elr.region_id = r.id
-        AND r.world_view_id = $1 AND elr.assignment_type = 'auto'
-        ${THESE_EXPERIENCES}
-    `, params);
-
-    // Offered points only, as `directPlacementSql` says. A point the source
-    // withdrew keeps its row and its coordinate, and placing it would keep the
-    // experience in a region on the strength of somewhere the reader is no
-    // longer shown. The clear above is unfiltered for the same reason, from the
-    // other side: a point withdrawn since the last placement has to lose the
-    // rows it left behind.
-    await client.query(directPlacementSql(THESE_EXPERIENCES), params);
-
-    await client.query(`
-      WITH RECURSIVE ancestors AS (
-        SELECT elr.location_id, r.parent_region_id AS region_id
-        FROM experience_location_regions elr
-        JOIN regions r ON elr.region_id = r.id
-        JOIN experience_locations el ON el.id = elr.location_id
-        WHERE r.world_view_id = $1 AND r.parent_region_id IS NOT NULL
-          AND elr.assignment_type = 'auto'
-          ${THESE_EXPERIENCES}
-        UNION
-        SELECT a.location_id, r.parent_region_id
-        FROM ancestors a JOIN regions r ON a.region_id = r.id
-        WHERE r.parent_region_id IS NOT NULL
-      )
-      INSERT INTO experience_location_regions (location_id, region_id, assignment_type)
-      SELECT DISTINCT location_id, region_id, 'auto' FROM ancestors
-      WHERE region_id IS NOT NULL
-      ON CONFLICT (location_id, region_id) DO NOTHING
-    `, params);
-
-    // Its own geometry after its points, since the nearest leaf is asked only
-    // of a place none of whose points a region holds (ADR-0207).
     await client.query(`SELECT refresh_place_shape_regions(${THESE_PLACED}, $1)`, params);
     const refreshed = await client.query<{ written: number }>(
       `SELECT refresh_place_regions(${THESE_PLACED}, $1) AS written`, params,
     );
-
     await client.query('COMMIT');
     return refreshed.rows[0]?.written ?? 0;
   } catch (err) {

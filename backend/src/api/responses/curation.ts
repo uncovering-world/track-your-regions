@@ -509,7 +509,7 @@ export const RegionMembershipResult = z.strictObject({
 }).describe("What rejecting, unrejecting, assigning, unassigning or removing an object in a region did: it is done.");
 export type RegionMembershipResult = z.infer<typeof RegionMembershipResult>;
 
-export const ExperienceEditResult = z.strictObject({
+export const ExperienceEditResult = placement.extend({
   success: z.literal(true),
   experienceId: z.number().int(),
   curatedFields: z.array(z.string()).describe("Every field the curator now claims on the object, this edit's included."),

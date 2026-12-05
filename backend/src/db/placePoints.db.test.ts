@@ -77,11 +77,21 @@ async function point(placeId: number, name: string, ref: string, lon: number, la
      VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint($5, $6), 4326), 'auto') RETURNING id`,
     [placeId, name, ref, ref.endsWith('1') ? 1 : 2, lon, lat],
   );
-  await pool.query(
-    `INSERT INTO experience_location_regions (location_id, region_id, assignment_type) VALUES ($1, $2, 'manual')`,
-    [row.rows[0].id, region],
-  );
+  await standsIn(placeId, region);
   return row.rows[0].id;
+}
+
+/**
+ * The place stands in `region`, as placement writes it of its ground
+ * (ADR-0232 decision 5), without a geometry for the fixture's regions to hold:
+ * the region's row of the place and of every whole above it follow.
+ */
+async function standsIn(placeId: number, region: number): Promise<void> {
+  await pool.query(
+    `INSERT INTO experience_shape_regions (experience_id, region_id, basis) VALUES ($1, $2, 'point') ON CONFLICT DO NOTHING`,
+    [placeId, region],
+  );
+  await pool.query('SELECT refresh_place_regions(ARRAY[$1::int])', [placeId]);
 }
 
 beforeEach(async () => {
@@ -91,8 +101,10 @@ beforeEach(async () => {
     `INSERT INTO world_views (id, name, is_default, tile_version) VALUES ($1, 'Parts fixture', false, 0)`,
     [KARNAK_WORLD_VIEW],
   );
+  // Karnak's leaf holds the temple's coordinate and not the Luxor Temple's, 2 km south.
   await pool.query(
-    `INSERT INTO regions (id, world_view_id, name) VALUES ($1, $2, 'Karnak (parts fixture)')`,
+    `INSERT INTO regions (id, world_view_id, name, is_leaf, geom)
+     VALUES ($1, $2, 'Karnak (parts fixture)', true, ST_Multi(ST_MakeEnvelope(32.65, 25.71, 32.665, 25.725, 4326)))`,
     [KARNAK_REGION, KARNAK_WORLD_VIEW],
   );
   userId = (await pool.query<{ id: number }>(
@@ -201,19 +213,8 @@ describe("a place's points are its own and its parts' (ADR-0100)", () => {
     expect(visited).toEqual({ visitedLocationIds: [karnakPoint], byExperience: { [SITE]: [karnakPoint] }, total: 1 });
   });
 
-  it("places the site wherever one of its parts' points is", async () => {
-    await pool.query(
-      `INSERT INTO experience_location_regions (location_id, region_id, assignment_type) VALUES ($1, $2, 'manual')`,
-      [karnakPoint, KARNAK_REGION],
-    );
+  it('places the site wherever one of its parts stands', async () => {
     await assignRegionsForExperiences([SITE], KARNAK_WORLD_VIEW);
-    const regions = await pool.query<{ region_id: number }>(
-      `SELECT DISTINCT elr.region_id FROM experience_location_regions elr
-        WHERE elr.location_id = $1
-       EXCEPT SELECT er.region_id FROM experience_regions er WHERE er.experience_id = $2`,
-      [karnakPoint, SITE],
-    );
-    expect(regions.rows).toEqual([]);
     expect((await pool.query('SELECT 1 FROM experience_regions WHERE experience_id = $1 AND region_id = $2',
       [SITE, KARNAK_REGION])).rowCount).toBe(1);
   });
@@ -226,47 +227,36 @@ describe("a place's points are its own and its parts' (ADR-0100)", () => {
        SELECT $1, s.kind_id, s.id, '${KARNAK_ITEM}', 'auto', NOW() FROM experience_sources s WHERE s.name = 'Places of worship'`,
       [KARNAK],
     );
-    await pool.query(
-      `INSERT INTO experience_location_regions (location_id, region_id, assignment_type) VALUES ($1, $2, 'manual')`,
-      [karnakPoint, KARNAK_REGION],
-    );
     await assignRegionsForExperiences([SITE], KARNAK_WORLD_VIEW);
     expect((await pool.query('SELECT 1 FROM experience_regions WHERE experience_id = $1 AND region_id = $2',
       [KARNAK, KARNAK_REGION])).rowCount).toBe(1);
   });
 
   it('places the site again when only its part is placed again', async () => {
-    await pool.query(
-      `INSERT INTO experience_location_regions (location_id, region_id, assignment_type) VALUES ($1, $2, 'manual')`,
-      [karnakPoint, KARNAK_REGION],
-    );
     await assignRegionsForExperiences([KARNAK], KARNAK_WORLD_VIEW);
     expect((await pool.query('SELECT 1 FROM experience_regions WHERE experience_id = $1 AND region_id = $2',
       [SITE, KARNAK_REGION])).rowCount).toBe(1);
   });
 
   it("clears a part's stale placement when the site's source is placed again", async () => {
-    // Karnak's point left the region its automatic row still names; the part
-    // has no World Heritage membership, so the source reaches it through the site.
+    // Karnak's coordinate left the region its placement still names, for Aswan,
+    // too far for the nearest leaf to take it back; the part has no World
+    // Heritage membership, so the source reaches it through the site.
     await pool.query(
-      `INSERT INTO experience_location_regions (location_id, region_id, assignment_type) VALUES ($1, $2, 'auto')`,
-      [karnakPoint, KARNAK_REGION],
+      'UPDATE experiences SET location = ST_SetSRID(ST_MakePoint(32.8998, 24.0889), 4326) WHERE id = $1', [KARNAK],
     );
-    await pool.query(
-      `INSERT INTO experience_regions (experience_id, region_id, assignment_type) VALUES ($1, $2, 'auto')`,
-      [SITE, KARNAK_REGION],
-    );
+    await standsIn(KARNAK, KARNAK_REGION);
     await assignExperiencesToRegions(KARNAK_WORLD_VIEW, 1);
-    expect((await pool.query('SELECT 1 FROM experience_location_regions WHERE location_id = $1 AND region_id = $2',
-      [karnakPoint, KARNAK_REGION])).rowCount).toBe(0);
+    expect((await pool.query('SELECT 1 FROM experience_shape_regions WHERE experience_id = $1 AND region_id = $2',
+      [KARNAK, KARNAK_REGION])).rowCount).toBe(0);
     expect((await pool.query('SELECT 1 FROM experience_regions WHERE experience_id = $1 AND region_id = $2',
       [SITE, KARNAK_REGION])).rowCount).toBe(0);
   });
 
-  it("keeps the site in its region's list on its part's point alone (#1428)", async () => {
+  it("keeps the site in its region's list on its part's ground alone (#1428)", async () => {
     await pool.query(`UPDATE experience_regions SET assignment_type = 'auto' WHERE experience_id = $1`, [SITE]);
-    await pool.query('DELETE FROM experience_location_regions WHERE location_id = $1', [luxorPoint]);
-    // The site's row is written again from the part's point alone (ADR-0197).
+    await pool.query('DELETE FROM experience_shape_regions WHERE experience_id = $1', [SITE]);
+    // The site's row is written again from the part's ground alone (ADR-0197).
     await pool.query('SELECT refresh_place_regions(ARRAY[$1::int])', [SITE]);
     const list = await getExperiencesByRegion({
       params: { regionId }, query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }), caller: undefined,
@@ -396,10 +386,6 @@ describe("a place's points are its own and its parts' (ADR-0100)", () => {
   });
 
   it('lists no part with no kind of its own in a region, though it holds its rows: its site is the one listed (#1424)', async () => {
-    await pool.query(
-      `INSERT INTO experience_location_regions (location_id, region_id, assignment_type) VALUES ($1, $2, 'manual')`,
-      [karnakPoint, KARNAK_REGION],
-    );
     await assignRegionsForExperiences([SITE], KARNAK_WORLD_VIEW);
     // A part is placed like any place (ADR-0197); no list offers it as one.
     expect((await pool.query('SELECT 1 FROM experience_regions WHERE experience_id = $1 AND region_id = $2',
@@ -615,10 +601,7 @@ describe("a part a curator's word made (#2531)", () => {
        VALUES ($1, NULL, 'Q9894001', 3, ST_SetSRID(ST_MakePoint(32.6580, 25.7190), 4326), 'auto') RETURNING id`,
       [TOWER],
     )).rows[0].id;
-    await pool.query(
-      `INSERT INTO experience_location_regions (location_id, region_id, assignment_type) VALUES ($1, $2, 'manual')`,
-      [towerPoint, regionId],
-    );
+    await standsIn(TOWER, regionId);
     await addPart({
       params: { id: SITE }, body: { partId: TOWER }, caller: { id: adminId, role: 'admin' } as Express.User,
     });

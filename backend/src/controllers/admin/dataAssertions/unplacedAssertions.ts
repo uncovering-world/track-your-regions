@@ -2,10 +2,10 @@
  * The objects and the places no region holds, and for an object, the region a
  * curator would put it in (#469).
  *
- * Placement puts a point in the regions whose geometry contains it, and a point
- * a few metres outside every boundary gets no region at all: the Island of
+ * Placement puts a place in the regions whose geometry holds its coordinate,
+ * and a coordinate a few metres outside every boundary gets no region: the Island of
  * Gorée 14 m off Senegal's coastline, the Sea organ on the Zadar quay, Dublin's
- * centre, which no GADM division of Ireland reaches. The object then vanishes
+ * centre, which no GADM division of Ireland reaches. The place then vanishes
  * from every region page while search and the map still have it.
  *
  * Placement now takes the nearest leaf itself where it is plain: within 25 km,
@@ -23,8 +23,7 @@
  */
 
 import { placeOfferedSql } from '../../../db/membership.js';
-import { hideLostSql, offeredLocationSql } from '../../../db/readerPredicates.js';
-import { answeringPlaceSql } from '../../../db/placePoints.js';
+import { hideLostSql } from '../../../db/readerPredicates.js';
 import { count, text } from './assertion.js';
 import type { AssertionRow, CatalogueAssertion } from './assertion.js';
 
@@ -126,7 +125,6 @@ const heldByNoRegion: CatalogueAssertion = {
   sql: `SELECT e.id AS experience_id,
                e.name AS experience_name,
                e.external_id AS external_id,
-               array_to_string(e.country_names, ', ') AS countries,
                near.suggestions
           FROM experiences e
           LEFT JOIN LATERAL (${nearestLeavesSql}) near ON true
@@ -136,77 +134,23 @@ const heldByNoRegion: CatalogueAssertion = {
                             WHERE er.experience_id = e.id)
          ORDER BY near.nearest_metres NULLS LAST, e.name`,
   describe: row => {
-    const where = text(row, 'countries') || 'no country named';
     const near = Array.isArray(row.suggestions) && row.suggestions.length
       ? (row.suggestions as AssertionRow[]).map(suggestion).join('; ')
       : `no region within ${distance(SUGGEST_WITHIN_M)}`;
-    return `${text(row, 'experience_name')} (${text(row, 'external_id')}): in ${where}, `
-      + `and in no region; ${near} (experience ${count(row, 'experience_id')})`;
+    return `${text(row, 'experience_name')} (${text(row, 'external_id')}): in no region; `
+      + `${near} (experience ${count(row, 'experience_id')})`;
   },
 };
 
 /**
- * A place the source still offers that no region holds.
- *
- * The point-level half of the assertion above, and where its 28 objects come
- * from: 173 offered points carry no `experience_location_regions` row at all.
- * Both are worth asking. An object no region holds cannot be browsed to; a
- * point no region holds is a pin that votes nowhere, and an object with several
- * places can be perfectly findable while one of its components is not counted
- * anywhere.
- *
- * The predicate is placement's own, not a reader's, and that is the point:
- * placement writes from every *offered* point, unread ones included, precisely
- * so a region curator's queue is not empty (ADR-0025 decision 5). So an offered
- * point missing from the roll-up is placement not having reached it, whatever a
- * reader may see of it. One exception, and it is placement's own too: a point a
- * curator turned down (ADR-0053) is still offered on the source's terms but
- * never to be published, so placement gives it no row on purpose — carried here
- * as `refused_at IS NULL`, or every refusal would read as a failed run.
- *
- * Read as a traveller would: Aldabra Atoll, the Great Barrier Reef, Bikini
- * Atoll, Cordouan Lighthouse standing in the Gironde estuary. What these have
- * in common is water — a boundary set built from land polygons has nowhere to
- * put them (#470), and a point a few metres outside a coastline has the same
- * problem for a different reason (#469).
- */
-const offeredPlaceInNoRegion: CatalogueAssertion = {
-  id: 'offered-place-in-no-region',
-  area: 'regions',
-  title: 'A place the source still offers that no region holds',
-  kind: 'invariant',
-  meaning:
-    'Placement never put this point anywhere, so it counts towards no region and votes on no '
-    + 'membership. Offshore and just-outside-the-boundary points are the known causes (#470, #469); '
-    + 'a jump in this number means a placement run failed rather than a coastline being awkward.',
-  sql: `SELECT el.id AS location_id,
-               el.name AS place_name,
-               e.id AS experience_id,
-               e.name AS experience_name
-          FROM experience_locations el
-          -- Named by the object a reader finds it under: a part's site (ADR-0100).
-          JOIN experiences e ON e.id = ${answeringPlaceSql()}
-         WHERE ${offeredLocationSql()}
-           AND el.refused_at IS NULL
-           AND NOT EXISTS (SELECT 1 FROM experience_location_regions r
-                            WHERE r.location_id = el.id)
-         ORDER BY e.name, el.id`,
-  describe: row => {
-    const place = text(row, 'place_name') || `location ${count(row, 'location_id')}`;
-    return `${text(row, 'experience_name')} — ${place}: on offer and in no region `
-      + `(location ${count(row, 'location_id')})`;
-  },
-};
-
-/**
- * A place's automatic region row its points no longer give, a row they give
+ * A place's automatic region row its ground no longer gives, a row it gives
  * that the place lacks, or a row whose listing says otherwise.
  *
  * Nothing writes a place's automatic rows but `refresh_place_regions()`, which
- * placement and the triggers on a point's state and a part relation call
- * (ADR-0197); a write that skipped them (a trigger disabled for a bulk load,
- * placement failing after its point rows) leaves a place listed where its
- * points are not, or missing where they are. The expected rows are the
+ * placement and the triggers on a record's gate and a part relation call
+ * (ADR-0197); a write that skipped them (a trigger disabled for a bulk load)
+ * leaves a place listed where its ground does not lie, or missing where it
+ * does. The expected rows are the
  * refresh's own (`place_regions_expected()`) over every place it covers
  * (`places_with_regions()`). A curator's manual row is never out of step.
  */
@@ -216,7 +160,7 @@ const placeRegionsOutOfStep: CatalogueAssertion = {
   title: 'A place whose regions no longer match where it lies',
   kind: 'invariant',
   meaning:
-    'The regions this place is listed in no longer match where its points and its outline lie, or what '
+    'The regions this place is listed in no longer match where its coordinate, outline or line lie, or what '
     + 'readers may see of them. A change skipped the update that keeps the two together. Running Region Assignment for '
     + 'the world view brings them back.',
   sql: `WITH expected AS (
@@ -297,5 +241,5 @@ const wholeLeavesOutOfStep: CatalogueAssertion = {
 };
 
 export const unplacedAssertions: CatalogueAssertion[] = [
-  heldByNoRegion, offeredPlaceInNoRegion, placeRegionsOutOfStep, wholeLeavesOutOfStep,
+  heldByNoRegion, placeRegionsOutOfStep, wholeLeavesOutOfStep,
 ];

@@ -611,7 +611,6 @@ export interface EntityDetails {
   description: string | null;
   lat: number | null;
   lon: number | null;
-  countryLabel: string | null;
   imageUrl: string | null;
   /** Every picture the item carries at its best rank, `imageUrl` among them (#1778). */
   itemPictures: readonly string[];
@@ -647,20 +646,19 @@ export async function fetchEntityDetails(
 async function liveEntityDetails(sparql: SparqlFn, qids: string[]): Promise<Map<string, EntityDetails>> {
   const out = new Map<string, EntityDetails>();
   const rows = await sparql(`
-    SELECT ?e ?eLabel ?eDescription ?coord ?img ?site ?article ?sl ?countryLabel WHERE {
+    SELECT ?e ?eLabel ?eDescription ?coord ?img ?site ?article ?sl WHERE {
       VALUES ?e { ${values(qids)} }
       OPTIONAL { ?e wdt:P625 ?coord }
       OPTIONAL { ?e wdt:P18 ?img }
       # An official website that is not the World Heritage Centre's page (#1851).
       OPTIONAL { ?e wdt:P856 ?site FILTER(!REGEX(STR(?site), "^https?://whc\\\\.unesco\\\\.org([/:?#]|$)", "i")) }
-      OPTIONAL { ?e wdt:P17 ?country }
       OPTIONAL { ?e wikibase:sitelinks ?sl }
       OPTIONAL { ?article schema:about ?e ; schema:isPartOf <https://en.wikipedia.org/> }
       SERVICE wikibase:label { bd:serviceParam wikibase:language "${LABEL_LANGS}" }
     }`, { kind: 'entities', label: `details for ${qids.length} entities` });
 
-  // The OPTIONALs cross-multiply when an entity carries two images, two coordinates or two
-  // countries. The picture and the coordinate are folded over every row by the rule every
+  // The OPTIONALs cross-multiply when an entity carries two images or two
+  // coordinates. The picture and the coordinate are folded over every row by the rule every
   // Wikidata reader keeps (`preferredPicture`, `preferredCoordinate`, #1246); the rest is the
   // first row's, since any row answers it.
   const kept = new Map<string, PreferredValues>();
@@ -677,7 +675,6 @@ async function liveEntityDetails(sparql: SparqlFn, qids: string[]): Promise<Map<
       // The picture and the point are the item's kept ones, written below.
       lat: null,
       lon: null,
-      countryLabel: row.countryLabel?.value || null,
       imageUrl: null,
       itemPictures: [],
       website: row.site?.value || null,

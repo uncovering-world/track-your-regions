@@ -129,7 +129,6 @@ interface FixtureMuseum {
   lon: number;
   description?: string;
   imageUrl?: string;
-  countryLabel?: string;
   website?: string;
   articleUrl?: string;
   /** What English Wikipedia's categories say about it, as `deps.categories` answers. */
@@ -188,7 +187,6 @@ interface FixtureSite {
   lat: number;
   lon: number;
   description?: string;
-  countryLabel?: string;
   articleUrl?: string;
   imageUrl?: string;
   /** `P757`, or `P1435` naming World Heritage. */
@@ -229,8 +227,7 @@ const WORLD: World = {
     Q19675: {
       label: 'Louvre Museum', classes: [ART_MUSEUM, ARCHAEOLOGICAL_MUSEUM], sitelinks: 169,
       lat: 48.86111, lon: 2.33583, description: 'art and archeology museum in Paris, France',
-      imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Louvre.jpg',
-      countryLabel: 'France', website: 'https://www.louvre.fr',
+      imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Louvre.jpg', website: 'https://www.louvre.fr',
       articleUrl: 'https://en.wikipedia.org/wiki/Louvre',
       categories: ['Art museums and galleries in Paris'],
     },
@@ -239,7 +236,6 @@ const WORLD: World = {
     Q6373: {
       label: 'British Museum', classes: [ART_MUSEUM, NATIONAL_MUSEUM, MUSEUM], sitelinks: 109,
       lat: 51.51944, lon: -0.12694, description: 'national museum in London, United Kingdom',
-      countryLabel: 'United Kingdom',
       articleUrl: 'https://en.wikipedia.org/wiki/British_Museum',
       categories: ['Archaeological museums in London', 'Art museums and galleries in London'],
       inNatureCategories: true,
@@ -250,7 +246,7 @@ const WORLD: World = {
     // walk down the categories brings it into this run at all.
     Q1429003: {
       label: 'Bardo National Museum', classes: [MUSEUM], sitelinks: 35,
-      lat: 36.80944, lon: 10.13444, countryLabel: 'Tunisia',
+      lat: 36.80944, lon: 10.13444,
       articleUrl: 'https://en.wikipedia.org/wiki/Bardo_National_Museum_(Tunis)',
       categories: [
         'Archaeological museums in Tunisia', 'Museums of ancient Greece', 'Museums of ancient Rome',
@@ -267,7 +263,7 @@ const WORLD: World = {
     // veto reads Wikidata's class tree, and no class of Pompeii is in it.
     Q43332: {
       label: 'Pompeii', classes: [ARCHAEOLOGICAL_SITE, ANCIENT_CITY], sitelinks: 122,
-      lat: 40.750556, lon: 14.489722, countryLabel: 'Italy',
+      lat: 40.750556, lon: 14.489722,
       description: 'ancient Roman city near modern Naples, Italy',
       articleUrl: 'https://en.wikipedia.org/wiki/Pompeii',
       categories: [
@@ -283,7 +279,7 @@ const WORLD: World = {
     // long tail that buries a curator's real refusals, so it is simply out.
     Q3485394: {
       label: 'Mactaris', classes: [ARCHAEOLOGICAL_SITE], sitelinks: 7,
-      lat: 35.8556, lon: 9.20639, countryLabel: 'Tunisia',
+      lat: 35.8556, lon: 9.20639,
       description: 'archaeological site in Tunisia',
       articleUrl: 'https://en.wikipedia.org/wiki/Makthar_(archaeological_site)',
       categories: [
@@ -299,7 +295,7 @@ const WORLD: World = {
     // it refused by name for a fact nobody stated — so it is not judged at all.
     Q1109031: {
       label: 'Gold Museum', classes: [MUSEUM], sitelinks: 28,
-      lat: 4.60192, lon: -74.072, countryLabel: 'Colombia',
+      lat: 4.60192, lon: -74.072,
       description: 'pre-Columbian archaeology museum in Bogota, Colombia',
       articleUrl: 'https://en.wikipedia.org/wiki/Gold_Museum,_Bogot%C3%A1',
       categories: ['Archaeological museums in Colombia'],
@@ -311,7 +307,7 @@ const WORLD: World = {
     // source has never admitted it.
     Q196982: {
       label: 'Zeugma Mosaic Museum', classes: [MUSEUM], sitelinks: 20,
-      lat: 37.074881, lon: 37.386158, countryLabel: 'Turkey',
+      lat: 37.074881, lon: 37.386158,
       articleUrl: 'https://en.wikipedia.org/wiki/Zeugma_Mosaic_Museum',
       categories: ['Archaeological museums in Turkey', 'Art museums and galleries in Turkey'],
       inNatureCategories: true,
@@ -327,14 +323,14 @@ const WORLD: World = {
     // visited as an art museum. A curator answers this one.
     Q132783: {
       label: 'Hermitage Museum', classes: [ART_MUSEUM, MUSEUM], sitelinks: 86,
-      lat: 59.94056, lon: 30.31361, countryLabel: 'Russia',
+      lat: 59.94056, lon: 30.31361,
       articleUrl: 'https://en.wikipedia.org/wiki/Hermitage_Museum',
       categories: ['Egyptological collections in Russia'],
     },
     // 15 sitelinks, under the place line: what admits it is the Charioteer.
     Q636928: {
       label: 'Delphi Archaeological Museum', classes: [ARCHAEOLOGICAL_MUSEUM], sitelinks: 15,
-      lat: 38.48029, lon: 22.49984, countryLabel: 'Greece',
+      lat: 38.48029, lon: 22.49984,
       articleUrl: 'https://en.wikipedia.org/wiki/Delphi_Archaeological_Museum',
       categories: ['Archaeological museums in Greece'],
       inNatureCategories: true,
@@ -358,7 +354,7 @@ const WORLD: World = {
     // gate ever being reached, which is not the question this row asks.
     Q272777: {
       label: 'Hadrian\'s Villa', classes: [ARCHAEOLOGICAL_SITE, ARCHAEOLOGICAL_PARK],
-      sitelinks: 52, lat: 41.941944, lon: 12.775278, countryLabel: 'Italy',
+      sitelinks: 52, lat: 41.941944, lon: 12.775278,
       description: 'archaeological complex in Tivoli, Italy',
       articleUrl: 'https://en.wikipedia.org/wiki/Hadrian%27s_Villa',
       categories: ['Archaeological museums in Italy', 'Archaeological parks'],
@@ -377,7 +373,7 @@ const WORLD: World = {
     // 2026-09-15 (the article's category is the survey's of 2026-09-13).
     Q157298: {
       label: 'Pergamon Museum', classes: [ART_MUSEUM, MUSEUM], sitelinks: 61,
-      lat: 52.521, lon: 13.396, countryLabel: 'Germany',
+      lat: 52.521, lon: 13.396,
       articleUrl: 'https://en.wikipedia.org/wiki/Pergamon_Museum',
       categories: ['Archaeological museums in Berlin', 'Art museums and galleries in Berlin'],
       inNatureCategories: true,
@@ -389,7 +385,7 @@ const WORLD: World = {
     // Pergamon's, so a read of the survivor alone would never find it.
     Q542084: {
       label: 'Vorderasiatisches Museum Berlin', classes: [MUSEUM], sitelinks: 14,
-      lat: 52.52069, lon: 13.39681, countryLabel: 'Germany', parents: ['Q157298'],
+      lat: 52.52069, lon: 13.39681, parents: ['Q157298'],
     },
     // This fixture's own: an archaeological museum below the place line that
     // no class pool names above the floor, no category names, and no pool find
@@ -398,7 +394,7 @@ const WORLD: World = {
     // read has to come back for what else it holds (#890, the second round).
     Q900810: {
       label: 'Museum of the Second Round', classes: [ARCHAEOLOGICAL_MUSEUM], sitelinks: 14,
-      lat: 52.51, lon: 13.40, countryLabel: 'Germany',
+      lat: 52.51, lon: 13.40,
     },
   },
   finds: {
@@ -540,7 +536,7 @@ const WORLD: World = {
     // has the excavations as a polygon. The row the site door exists for.
     Q22647: {
       label: 'Troy', classes: [CITY_STATE, SETTLEMENT_SITE], sitelinks: 121,
-      lat: 39.9575, lon: 26.238889, countryLabel: 'Turkey',
+      lat: 39.9575, lon: 26.238889,
       description: 'ancient city in Anatolia',
       articleUrl: 'https://en.wikipedia.org/wiki/Troy',
       worldHeritage: true,
@@ -548,7 +544,7 @@ const WORLD: World = {
     // 288 languages, no site class, 643,452 people, and a place=city node.
     Q1524: {
       label: 'Athens', classes: [FREE_CITY], sitelinks: 288,
-      lat: 37.984167, lon: 23.728056, countryLabel: 'Greece',
+      lat: 37.984167, lon: 23.728056,
       articleUrl: 'https://en.wikipedia.org/wiki/Athens',
       statesPopulation: true,
     },
@@ -656,7 +652,6 @@ function entityRow(qid: string, entity: FixtureMuseum | FixtureSite): SparqlBind
   };
   if (entity.description) row.eDescription = { value: entity.description };
   if (entity.imageUrl) row.img = { value: entity.imageUrl };
-  if (entity.countryLabel) row.countryLabel = { value: entity.countryLabel };
   if ('website' in entity && entity.website) row.site = { value: entity.website };
   // The walk knows the article; Wikidata's row may not carry the sitelink.
   const gone = 'articleGoneFromWikidata' in entity && entity.articleGoneFromWikidata;

@@ -13,8 +13,8 @@
  * reads `experience_locations` by `experience_id` alone, so a component moving
  * into a part place changes nothing a reader sees. A place shows its own
  * points and its leaves' points: this module is the one statement of that
- * rule, in the three shapes a read takes, and `place_shown_points()` in the
- * schema is its statement for a place's regions.
+ * rule, in the three shapes a read takes. A place's regions are not read from
+ * points: a place is placed by its own ground (`db/init/09-placement.sql`).
  *
  * - `overPlacePoints` writes a reader's query once per arm and unions the arms
  *   at the top of the statement, for a read over many places (a region's

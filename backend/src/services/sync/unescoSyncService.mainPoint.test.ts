@@ -8,7 +8,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { resolveMainPoint, isInDanger, parseDelimitedField, transformRecord } from './unescoSyncService.js';
+import { resolveMainPoint, isInDanger, transformRecord } from './unescoSyncService.js';
+import { parseDelimitedField, statesPartiesOf } from './unescoHeritage.js';
 import type { UnescoApiRecord, ParsedLocation } from './types.js';
 
 function record(overrides: Partial<UnescoApiRecord> = {}): UnescoApiRecord {
@@ -383,14 +384,19 @@ describe("a component's name", () => {
   });
 });
 
-describe("a site's countries", () => {
+describe("a site's states parties", () => {
   it('reads the JSON list the dataset writes since 2026-10-20, and the pieces the portal splits it into', () => {
     // 1567 (France and Belgium) and the Silk Roads' 1675, copied from the export.
     expect(parseDelimitedField('["FR", "BE"]')).toEqual(['FR', 'BE']);
     expect(parseDelimitedField(['["Tajikistan"', '"Uzbekistan"', '"Turkmenistan"]']))
       .toEqual(['Tajikistan', 'Uzbekistan', 'Turkmenistan']);
-    expect(transformRecord(record({ geo_point_2d: { lat: 27.7, lon: 88.15 }, iso_codes: '["IN"]', states_names: ['["India"]'] })))
-      .toMatchObject({ countryCodes: ['IN'], countryNames: ['India'] });
+    expect(statesPartiesOf(record({ iso_codes: '["IN"]' }))).toEqual(['IN']);
+  });
+
+  it('holds the codes in upper case, and none where the dataset gives none', () => {
+    expect(statesPartiesOf(record({ iso_codes: 'fr, be' }))).toEqual(['FR', 'BE']);
+    expect(statesPartiesOf(record({ iso_codes: '[]' }))).toBeNull();
+    expect(statesPartiesOf(record())).toBeNull();
   });
 
   it('still reads the forms before it', () => {

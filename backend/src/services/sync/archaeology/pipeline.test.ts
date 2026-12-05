@@ -51,7 +51,6 @@ describe('collectArchaeology', () => {
       type: 'museum',
       label: 'Louvre Museum',
       description: 'art and archeology museum in Paris, France',
-      countryLabel: 'France',
       website: 'https://www.louvre.fr',
       sitelinks: 169,
       nature: 'archaeological',
@@ -82,7 +81,6 @@ describe('collectArchaeology', () => {
     expect(item(out, 'Q1429003')).toMatchObject({
       type: 'museum',
       label: 'Bardo National Museum',
-      countryLabel: 'Tunisia',
       sitelinks: 35,
       classes: [MUSEUM],
       nature: 'archaeological',
@@ -565,13 +563,13 @@ describe('collectArchaeology', () => {
     // The container the source already admits, and the museum inside it.
     w.museums.Q1135392 = {
       label: 'Museo Nazionale Romano', classes: [NATIONAL_MUSEUM, ARCHAEOLOGICAL_MUSEUM, MUSEUM],
-      sitelinks: 15, lat: 41.903426, lon: 12.499018, countryLabel: 'Italy',
+      sitelinks: 15, lat: 41.903426, lon: 12.499018,
       articleUrl: 'https://en.wikipedia.org/wiki/Museo_Nazionale_Romano',
     };
     w.museums.Q3330142 = {
       label: 'Museum of the Baths of Diocletian',
       classes: [ARCHAEOLOGICAL_MUSEUM, ART_MUSEUM, MUSEUM], sitelinks: 30,
-      lat: 41.903873, lon: 12.498708, countryLabel: 'Italy', parents: ['Q1135392'],
+      lat: 41.903873, lon: 12.498708, parents: ['Q1135392'],
     };
     // A find of the Museo Nazionale Romano's own, without which it is no
     // container-fold candidate and the Baths museum folds nowhere. Claimed by
@@ -629,12 +627,12 @@ describe('collectArchaeology', () => {
     const w = world();
     w.museums.Q510071 = {
       label: 'Museum Palazzo Massimo alle Terme', classes: [ART_MUSEUM, ARCHAEOLOGICAL_MUSEUM],
-      sitelinks: 4, lat: 41.901360, lon: 12.498358, countryLabel: 'Italy',
+      sitelinks: 4, lat: 41.901360, lon: 12.498358,
       parents: ['Q3890451'],
     };
     w.museums.Q3890451 = {
       label: 'Palazzo Massimo alle Terme', classes: [PALACE, MUSEUM], sitelinks: 12,
-      lat: 41.901537, lon: 12.498062, countryLabel: 'Italy',
+      lat: 41.901537, lon: 12.498062,
     };
     // The palace's own find, over the cap: it makes the palace a container-fold
     // target without carrying it over any line.
@@ -1330,7 +1328,7 @@ describe('the site pool\'s second entrance, through the whole run', () => {
     const w = world();
     w.sites.Q184427 = {
       label: 'Ajanta Caves', classes: ['Q1131329', 'Q88778578', 'Q44539'], sitelinks: 83,
-      lat: 20.55342, lon: 75.70047, worldHeritage: true, countryLabel: 'India',
+      lat: 20.55342, lon: 75.70047, worldHeritage: true,
       articleUrl: 'https://en.wikipedia.org/wiki/Ajanta_Caves',
     };
     w.osmDigs = {

@@ -48,8 +48,6 @@ const PARAMS: ExperienceUpsertParams = {
   tags: ['natural'],
   lon: 34.8333,
   lat: -2.3333,
-  countryCodes: ['TZ'],
-  countryNames: ['Tanzania'],
   imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/Serengeti.jpg',
   metadata: { unescoUrl: 'https://whc.unesco.org/en/list/156' },
 };
@@ -69,8 +67,6 @@ function storedRow(overrides: Record<string, unknown> = {}) {
     tags: PARAMS.tags,
     lon: PARAMS.lon,
     lat: PARAMS.lat,
-    country_codes: PARAMS.countryCodes,
-    country_names: PARAMS.countryNames,
     image_url: PARAMS.imageUrl,
     metadata: PARAMS.metadata,
     // The read's own answer to "would the gate hold this write?", which is
@@ -95,8 +91,6 @@ function writtenRow(overrides: Record<string, unknown> = {}) {
     tags: PARAMS.tags,
     lon: PARAMS.lon,
     lat: PARAMS.lat,
-    country_codes: PARAMS.countryCodes,
-    country_names: PARAMS.countryNames,
     image_url: PARAMS.imageUrl,
     metadata: PARAMS.metadata,
     membership_id: 70,
@@ -389,8 +383,6 @@ describe('a dry run', () => {
         tags: ['natural'],
         lon: PARAMS.lon,
         lat: PARAMS.lat,
-        country_codes: ['TZ'],
-        country_names: ['Tanzania'],
         image_url: PARAMS.imageUrl,
         metadata: PARAMS.metadata,
       }],
@@ -431,8 +423,6 @@ describe('a dry run', () => {
         tags: ['natural'],
         lon: PARAMS.lon,
         lat: PARAMS.lat,
-        country_codes: ['TZ'],
-        country_names: ['Tanzania'],
         image_url: PARAMS.imageUrl,
         metadata: PARAMS.metadata,
       }],
@@ -489,8 +479,6 @@ describe('a dry run', () => {
         tags: ['natural'],
         lon: PARAMS.lon,
         lat: PARAMS.lat,
-        country_codes: ['TZ'],
-        country_names: ['Tanzania'],
         image_url: PARAMS.imageUrl,
         metadata: PARAMS.metadata,
       }],
@@ -517,8 +505,6 @@ describe('a dry run', () => {
         tags: ['natural'],
         lon: PARAMS.lon,
         lat: PARAMS.lat,
-        country_codes: ['TZ'],
-        country_names: ['Tanzania'],
         image_url: PARAMS.imageUrl,
         metadata: PARAMS.metadata,
       }],
@@ -635,10 +621,10 @@ describe('metadata is guarded per claimed key, not per column', () => {
     // the stored object is the gate's hold alone...
     expect(text).not.toMatch(/\('metadata' = ANY\((?:experiences\.)?curated_fields\)\)/);
     expect(assignmentsOf(text).get('metadata')).toMatch(/^CASE\s+WHEN \(SELECT held FROM hold\)\s+THEN/);
-    // ...and a per-key claim re-applies just the keys bound as $29 —
+    // ...and a per-key claim re-applies just the keys bound as $27 —
     // `claimedMetadataKeys`, the list the diff reads too — over the source
     // object, which is the LEFT operand of `||` so the claim wins for its key.
-    expect(text).toMatch(/ELSE COALESCE\(EXCLUDED\.metadata, '\{\}'::jsonb\) END\) \|\| COALESCE\(\(\s*SELECT jsonb_object_agg\(claimed\.k, experiences\.metadata -> claimed\.k\)\s*FROM unnest\(\$29::text\[\]\) AS claimed\(k\)/);
+    expect(text).toMatch(/ELSE COALESCE\(EXCLUDED\.metadata, '\{\}'::jsonb\) END\) \|\| COALESCE\(\(\s*SELECT jsonb_object_agg\(claimed\.k, experiences\.metadata -> claimed\.k\)\s*FROM unnest\(\$27::text\[\]\) AS claimed\(k\)/);
     expect(text).not.toMatch(/unnest\(experiences\.curated_fields\)/);
   });
 
@@ -653,7 +639,7 @@ describe('metadata is guarded per claimed key, not per column', () => {
     );
     const outcome = await upsertExperienceRecord(PARAMS, { syncLogId: 42 });
 
-    expect(upsert()[1][28]).toEqual(['unescoUrl']);
+    expect(upsert()[1][26]).toEqual(['unescoUrl']);
     expect(outcome.changeSet.curatedConflicts.map(c => c.field)).toEqual(['metadata.unescoUrl']);
     expect(outcome.changeSet.changedFields).toEqual([]);
   });
@@ -684,8 +670,8 @@ describe('the keys a run computes about its own pass go past both guards', () =>
     // list built into the SQL text here could drift from the one the diff
     // ignores, and the pair that disagreed would either ask about a value it had
     // just written or freeze a value nothing reports.
-    expect(params[15]).toEqual([...SYNC_OWNED_METADATA_KEYS]);
-    // $16, which is what the refusing metadata arm reads it as; then the hold, the
+    expect(params[13]).toEqual([...SYNC_OWNED_METADATA_KEYS]);
+    // $14, which is what the refusing metadata arm reads it as; then the hold, the
     // membership's work and the place the lock found, which
     // are this statement's own, and the run's view of the place with its
     // picture's credit (#1246), and the items another id resolves to (#1248).
@@ -696,8 +682,8 @@ describe('the keys a run computes about its own pass go past both guards', () =>
     // whether a new membership waits for a curator whatever the gate (#2648),
     // the code and figures of the door that alone admitted it, none here (#2650), and whether the
     // place arrives gone at a dated end, which it does not (#2682).
-    expect(params).toHaveLength(38);
-    expect(params.slice(30)).toEqual([[], null, PARAMS.name, null, false, null, null, false]);
+    expect(params).toHaveLength(36);
+    expect(params.slice(28)).toEqual([[], null, PARAMS.name, null, false, null, null, false]);
     expect(sql).not.toContain("'sitelinksCount'");
   });
 
@@ -737,14 +723,14 @@ describe('the membership the run writes beside the place', () => {
 
   it('writes the tier that admitted the place, and none for a kind with no tiers', async () => {
     await upsertExperienceRecord({ ...PARAMS, tier: 'surroundings' }, { syncLogId: 42 });
-    expect(upsert()[1][17]).toBe('surroundings');
-    expect(membershipCteOf(upsert()[0])).toContain('$18::varchar');
+    expect(upsert()[1][15]).toBe('surroundings');
+    expect(membershipCteOf(upsert()[0])).toContain('$16::varchar');
     // The run's own verdict, taken every run — never a question for a curator.
     expect(membershipSetListOf(upsert()[0])).toMatch(/tier = EXCLUDED\.tier/);
 
     client.query.mockClear();
     await upsertExperienceRecord(PARAMS, { syncLogId: 42 });
-    expect(upsert()[1][17]).toBeNull();
+    expect(upsert()[1][15]).toBeNull();
   });
 
   it('reads the gate from the source rather than being told', async () => {
@@ -762,13 +748,13 @@ describe('the membership the run writes beside the place', () => {
     // The two move together: a pending membership has no publication moment,
     // and an auto one's publication moment is now. Anchored on the gate, so
     // neither can be written without the other having been decided.
-    // A delisted site taken in from Wikidata waits whatever the gate ($35, #2648); an arrival gone at
-    // a dated end passes it ($38, #2682).
-    const waits = '($35::boolean OR ((SELECT requires_curation FROM gate) AND NOT $38::boolean))';
+    // A delisted site taken in from Wikidata waits whatever the gate ($33, #2648); an arrival gone at
+    // a dated end passes it ($36, #2682).
+    const waits = '($33::boolean OR ((SELECT requires_curation FROM gate) AND NOT $36::boolean))';
     expect(cte).toContain(`CASE WHEN ${waits} THEN 'pending' ELSE 'auto' END`);
     expect(cte).toContain(`CASE WHEN ${waits} THEN NULL ELSE NOW() END`);
     // The run logs the act only for a membership the statement inserted under a gate (`goneArrival.test.ts`).
-    expect(upsert()[0]).toContain('(xmax = 0 AND $38::boolean AND (SELECT requires_curation FROM gate) AND NOT $35::boolean) AS entered_gone');
+    expect(upsert()[0]).toContain('(xmax = 0 AND $36::boolean AND (SELECT requires_curation FROM gate) AND NOT $33::boolean) AS entered_gone');
     // And on the membership alone: the place no longer carries a state.
     const placeInsert = upsert()[0].slice(0, upsert()[0].indexOf('ON CONFLICT (id)'));
     expect(placeInsert).not.toContain('curation_state');
@@ -797,7 +783,7 @@ describe('the membership the run writes beside the place', () => {
 describe('a gated run holds a visible place\'s content, not an unread one\'s', () => {
   // Declared once, and reused verbatim as the `HELD` constant in
   // experienceUpsert.ts, so the test and the SQL cannot drift apart in wording
-  // while both look right: the answer the locked read gave, bound as $17 and
+  // while both look right: the answer the locked read gave, bound as $15 and
   // read off its own CTE.
   const HOLD = '(SELECT held FROM hold)';
 
@@ -812,9 +798,8 @@ describe('a gated run holds a visible place\'s content, not an unread one\'s', (
     // another's arm.
     // `tags` is not in this list, and its absence is the point of the test
     // below this one: derived labels nobody reads are written past the gate.
-    // The countries are, and pass by their mark (#1579, #1834).
     for (const column of [
-      'name', 'name_local', 'subtitle', 'description', 'country_codes', 'country_names',
+      'name', 'name_local', 'subtitle', 'description',
       'location', 'image_url', 'metadata',
       // `boundary` and `area_km2` are deliberately **not** here — the extent
       // follows the source through the gate, and the test below says why. Every
@@ -827,7 +812,7 @@ describe('a gated run holds a visible place\'s content, not an unread one\'s', (
       expect(arm, `${column} has no CASE arm`).toMatch(/^CASE/);
       expect(arm, `${column} is not held`).toContain(HOLD);
       // Unless its rewrite passes the gate, by the columns the run binds (#1834).
-      if (!['location', 'image_url', 'metadata'].includes(column)) expect(arm).toContain(`NOT ('${column}' = ANY($31::text[]))`);
+      if (!['location', 'image_url', 'metadata'].includes(column)) expect(arm).toContain(`NOT ('${column}' = ANY($29::text[]))`);
     }
     // The type within the kind is the membership's (ADR-0084), held and
     // claimed there, and the place carries none.
@@ -859,8 +844,8 @@ describe('a gated run holds a visible place\'s content, not an unread one\'s', (
     // One value, bound once, read by every guard and by the membership's
     // pointer arm: the report and the write cannot disagree about whether the
     // write happened, because both were told the same thing (#519).
-    expect(sql).toMatch(/hold AS \(\s*SELECT \$17::boolean AS held\s*\)/);
-    expect(params[16]).toBe(true);
+    expect(sql).toMatch(/hold AS \(\s*SELECT \$15::boolean AS held\s*\)/);
+    expect(params[14]).toBe(true);
     // And nothing in the statement asks the row's state on its own: the place
     // carries none, and a subselect over the memberships here would read the
     // statement's snapshot rather than the locked row.
@@ -873,7 +858,7 @@ describe('a gated run holds a visible place\'s content, not an unread one\'s', (
 
     await upsertExperienceRecord(PARAMS, { syncLogId: 42 });
 
-    expect(upsert()[1][16]).toBe(false);
+    expect(upsert()[1][14]).toBe(false);
   });
 
   it('files a gated run\'s refused write as held, not as applied', async () => {
@@ -935,7 +920,7 @@ describe('a gated run holds a visible place\'s content, not an unread one\'s', (
     expect(setList).toContain(`pending_change_sync_log_id = CASE WHEN ${HOLD}`);
     expect(setList).toContain('THEN source_records.pending_change_sync_log_id');
     expect(setList).toContain('ELSE NULL');
-    expect(setList).not.toContain('$15');
+    expect(setList).not.toContain('$13');
     // And the place's own set list no longer names the pointer at all.
     expect(setListOf(upsert()[0])).not.toContain('pending_change_sync_log_id');
   });
@@ -1134,11 +1119,11 @@ describe('a picture a run may not store', () => {
 
     await upsertExperienceRecord({ ...PARAMS, imageUrl: UNSHOWABLE }, { syncLogId: 42 });
 
-    // `$13`, the picture: named by position rather than by "no parameter holds
+    // `$11`, the picture: named by position rather than by "no parameter holds
     // it", since a null anywhere in the list would satisfy that.
     const [, parameters] = upsert();
     expect(parameters).not.toContain(UNSHOWABLE);
-    expect(parameters[12]).toBeNull();
+    expect(parameters[10]).toBeNull();
   });
 
   it('leaves the credit to creditToWrite, which is where the claim is visible', async () => {
@@ -1155,8 +1140,8 @@ describe('a picture a run may not store', () => {
       metadata: { ...PARAMS.metadata, imageCredit: { author: 'Thomas Wolf' } },
     }, { syncLogId: 42 });
 
-    // $14, the place's metadata.
-    expect(JSON.parse(String(upsert()[1][13]))).toHaveProperty('imageCredit');
+    // $12, the place's metadata.
+    expect(JSON.parse(String(upsert()[1][11]))).toHaveProperty('imageCredit');
   });
 
   it('is refused in a dry run too, so a preview says what the run would do', async () => {
@@ -1177,7 +1162,7 @@ describe('a picture a run may not store', () => {
 
     await upsertExperienceRecord({ ...PARAMS, imageUrl: '/images/experiences/unesco/156.jpg' }, { syncLogId: 42 });
 
-    expect(upsert()[1][12]).toBeNull();
+    expect(upsert()[1][10]).toBeNull();
   });
 
   it('leaves a picture the product may show alone', async () => {
@@ -1318,13 +1303,13 @@ describe("the credit recorded with a source's picture", () => {
     given(storedRow());
     await upsertExperienceRecord(withCredit, { syncLogId: 42 });
 
-    expect(upsert()[1][24]).toBe(JSON.stringify(CREDIT));
+    expect(upsert()[1][22]).toBe(JSON.stringify(CREDIT));
   });
 
   it("records none where a curator claims the place's picture", async () => {
     given(storedRow({ curated_fields: ['image_url'] }));
     await upsertExperienceRecord(withCredit, { syncLogId: 42 });
 
-    expect(upsert()[1][24]).toBeNull();
+    expect(upsert()[1][22]).toBeNull();
   });
 });

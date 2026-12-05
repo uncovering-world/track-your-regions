@@ -405,12 +405,11 @@ export type AssignmentStarted = z.infer<typeof AssignmentStarted>;
 
 export const AssignmentStatus = z.strictObject({
   running: z.boolean(),
-  status: z.enum(['assigning', 'propagating', 'denormalizing', 'complete', 'failed', 'cancelled']).optional()
-    .describe('The step: each point placed in its leaf regions, then carried up to their ancestors, then an experience\'s regions written from its points.'),
+  status: z.enum(['assigning', 'denormalizing', 'complete', 'failed', 'cancelled']).optional()
+    .describe('The step: where each place\'s ground lies found, then each place\'s regions written from there.'),
   statusMessage: z.string().optional(),
-  directAssignments: z.number().int().optional().describe('Points placed in the regions that contain them.'),
-  ancestorAssignments: z.number().int().optional().describe('Placements carried up to those regions\' ancestors.'),
-  totalAssignments: z.number().int().optional(),
+  groundRows: z.number().int().optional().describe('Rows of the regions the places\' ground lies in, written or removed.'),
+  placeRows: z.number().int().optional().describe('Rows of the regions the places are in, written or removed.'),
   errors: z.number().int().optional(),
   operation: OperationProgressAnswer.optional().describe('The step the run is on, of how many, and how long it has run (#1356).'),
 }).describe('A world view\'s placement as it stands. Only `running` is sent while no run is known since the server started.');

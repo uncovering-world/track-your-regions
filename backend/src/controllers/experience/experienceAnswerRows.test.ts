@@ -14,7 +14,7 @@ const ACROPOLIS_IN_ARCHAEOLOGY = {
 const ACROPOLIS: ExperienceDetailRow = {
   id: 14723, source_id: 5, external_id: 'Q131013', name: 'Acropolis of Athens', name_local: { el: 'Ακρόπολη Αθηνών' },
   subtitle: null, description: 'citadel on a rocky outcrop above Athens', description_source: null, description_adapted: false, type: 'site',
-  country_codes: ['GR'], country_names: ['Greece'], image_url: null, image_credit: null, metadata: { sitelinks: 120 }, date_inscribed: '1987',
+  leaf_region_names: ['Attica'], image_url: null, image_credit: null, metadata: { sitelinks: 120 }, date_inscribed: '1987',
   created_at: new Date('2026-09-13T10:00:00.000Z'), updated_at: new Date('2026-09-14T11:30:00.000Z'),
   source_membership: 'present', gone: false, missing_since: null, longitude: 23.7263, latitude: 37.9715, focus: null,
   shape: 'point', pin: [23.7263, 37.9715], extent: null, shape_min_zoom: null, shape_by: 'kinds', holds_line: false,
@@ -97,7 +97,7 @@ describe('experienceDetailOf', () => {
 /** The Acropolis as a region's list reads it. */
 const ACROPOLIS_ROW: ExperienceListRow = {
   id: 14723, external_id: 'Q131013', name: 'Acropolis of Athens', subtitle: null, description: null, description_source: null, description_adapted: false, type: 'site',
-  kind_id: 5, kind_name: 'Archaeology', kind_priority: 5, kinds: null, country_codes: ['GR'], country_names: ['Greece'],
+  kind_id: 5, kind_name: 'Archaeology', kind_priority: 5, kinds: null, leaf_region_names: ['Attica'],
   image_url: null, image_credit: null, created_at: null, latitude: 37.9715, longitude: 23.7263, focus: null,
   in_danger: false, danger_since: null, location_count: 1, cast_group: false, has_parts: false, leaf_count: null, treasure_count: 0, finds_count: 6,
   source_membership: 'present', gone: false, missing_since: null, is_new: false,

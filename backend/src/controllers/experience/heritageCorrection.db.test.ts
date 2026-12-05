@@ -90,7 +90,7 @@ const claimsOf = async (id: number) => (await pool.query<{ curated_fields: strin
 /** What the UNESCO run reads of Seville: the dataset's (i)(ii)(iii), with the site's items read and stating no (vi). */
 const sevilleReading: HeritageReading = {
   criteria: ['(i)', '(ii)', '(iii)'], areaHa: 12,
-  listing: { from: on(1987), ended: false, until: null, ending: null }, openStay: null, stated: [],
+  listing: { from: on(1987), ended: false, until: null, ending: null }, openStay: null, stated: [], statesParties: ['ES'],
 };
 
 /** The next run over Seville, as the upsert writes it: through the gate, against the record's claims. */

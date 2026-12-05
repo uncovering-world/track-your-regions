@@ -30,6 +30,7 @@ import {
 import type { idParamSchema } from '../../types/index.js';
 import { resolveEverySourceScope } from './experienceScope.js';
 import { recordViewSuggestion } from './viewSuggestions.js';
+import { placeCountryNamesSql } from '../../db/placeRegionNames.js';
 
 interface ViewRow {
   membership_id: number;
@@ -100,7 +101,7 @@ async function openFields(
   const result = await pool.query<{
     name: string; countries: string[] | null; source_ids: number[] | null; fields: FieldRow[] | null;
   }>(
-    `SELECT e.name, e.country_names AS countries,
+    `SELECT e.name, ${placeCountryNamesSql('e.id')} AS countries,
             ${placeViewSourcesSql('e.id')} AS source_ids,
             (SELECT jsonb_agg(jsonb_build_object(
                       'field', f,

@@ -47,6 +47,7 @@ import type {
   idParamSchema, regionIdParamSchema,
 } from '../../types/index.js';
 import { castGroupSql, leafCountSql, showsOwnPointSql } from '../../db/visits.js';
+import { placeLeafRegionNamesSql } from '../../db/placeRegionNames.js';
 
 /**
  * Get single experience by ID
@@ -121,8 +122,8 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       -- No tags: labels the import derives from facts the row already carries by
       -- name, rendered by nothing, and since #570 written past the curation gate
       -- -- which they can be only while no reader-facing read returns them.
-      e.country_codes,
-      e.country_names,
+      -- Where it is, by placement: what a curator's place line says (ADR-0232 decision 5).
+      ${placeLeafRegionNamesSql('e.id')} AS leaf_region_names,
       e.image_url,
       e.metadata,
       e.metadata->'imageCredit' AS image_credit,
@@ -413,7 +414,6 @@ export async function searchExperiences(
         -- The kind, off the row's membership (#819). Its own aliases, since
         -- m outside is this CTE.
         ${rowKindSelectSql('em', 'ek')},
-        e.country_names,
         e.image_url,
         -- Beside the picture here too. The curator's "search and assign" dialog
         -- draws each result's photograph at 40 px, and a small picture is still
@@ -463,7 +463,8 @@ export async function searchExperiences(
       m.kind_name,
       m.kind_priority,
       ${placeKindsSql('m')} AS kinds,
-      m.country_names,
+      -- Where it is, by placement: the hint under a curator's search result (ADR-0232 decision 5).
+      ${placeLeafRegionNamesSql('m.id')} AS leaf_region_names,
       m.image_url,
       m.image_credit,
       m.source_membership,

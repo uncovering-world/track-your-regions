@@ -17,6 +17,7 @@ import type { PoolClient } from 'pg';
 import type { LockedExperience } from '../../db/experienceWriter.js';
 import { KINDS } from '../../db/membership.js';
 import { INSCRIBED_KIND_ID } from './kindAddController.js';
+import { placeCountryNamesSql } from '../../db/placeRegionNames.js';
 
 /**
  * The kinds Jev is offered, as rows `(kind_id, slug, name, definition, issue)`
@@ -53,7 +54,7 @@ function kindOptionsDigestSql(): string {
 export function askedSql(e = 'e'): string {
   return `jsonb_build_object(
             'name', ${e}.name,
-            'countries', to_jsonb(COALESCE(${e}.country_names, '{}'::text[])),
+            'countries', to_jsonb(COALESCE(${placeCountryNamesSql(`${e}.id`)}, '{}'::text[])),
             'description', ${e}.subtitle,
             'map', ${e}.metadata->'osm'->>'tag',
             'article', ${e}.metadata->>'wikipediaUrl',

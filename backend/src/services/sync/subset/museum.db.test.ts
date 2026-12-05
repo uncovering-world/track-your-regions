@@ -54,7 +54,6 @@ const ENTITIES: Array<[string, number, Record<string, unknown>]> = [
       P31: [statement('L1', MUSEUM)],
       P625: [statement('L2', point(48.861, 2.3358))],
       P18: [statement('L3', 'Louvre Museum Wikimedia Commons.jpg')],
-      P17: [statement('L4', FRANCE)],
       P856: [statement('L5', 'https://www.louvre.fr/')],
       P361: [statement('L6', PALACE)],
     },
@@ -173,7 +172,7 @@ describe('Art Museums read from the subset (#1460)', () => {
 
   it('reads a candidate venue\'s details, its edges, and the museums an entity counts among its parts', async () => {
     expect((await fetchEntityDetails(door, [LOUVRE])).get(LOUVRE)).toEqual({
-      qid: LOUVRE, label: 'Louvre', description: 'art museum in Paris', lat: 48.861, lon: 2.3358, countryLabel: 'France',
+      qid: LOUVRE, label: 'Louvre', description: 'art museum in Paris', lat: 48.861, lon: 2.3358,
       imageUrl: 'http://commons.wikimedia.org/wiki/Special:FilePath/Louvre%20Museum%20Wikimedia%20Commons.jpg',
       itemPictures: ['http://commons.wikimedia.org/wiki/Special:FilePath/Louvre%20Museum%20Wikimedia%20Commons.jpg'],
       website: 'https://www.louvre.fr/', articleUrl: 'https://en.wikipedia.org/wiki/Louvre', sitelinks: EDITIONS.length,

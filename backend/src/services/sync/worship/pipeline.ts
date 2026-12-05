@@ -83,7 +83,6 @@ export interface CollectedPlaceOfWorship {
   /** Every picture the item carries at its best rank, `imageUrl` among them (#1778). */
   itemPictures: readonly string[];
   sitelinks: number;
-  countryLabel: string | null;
   articleUrl: string | null;
   website: string | null;
   /** What a reader filters it by, or nothing where none of the type words fits. */
@@ -317,7 +316,6 @@ function itemOf(
     imageUrl: row.imageUrl,
     itemPictures: row.itemPictures,
     sitelinks: row.sitelinks,
-    countryLabel: row.countryLabel,
     articleUrl: row.articleUrl,
     website: row.website,
     type: byFame?.type ?? venue?.type ?? null,

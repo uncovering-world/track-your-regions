@@ -56,7 +56,7 @@ function withAdmissionPool(
   for (const { qid, label, sitelinks, classes } of rows) {
     pool.set(qid, {
       qid, label, description: null, lat: 43.77, lon: 11.25, onEarth: true, imageUrl: null, itemPictures: [],
-      sitelinks, countryLabel: null, articleUrl: null, website: null,
+      sitelinks, articleUrl: null, website: null,
     });
     facts.set(qid, { ...emptyFacts(), classes });
   }
@@ -84,13 +84,13 @@ describe('collectPublicArt', () => {
       ],
       casts: {
         Q978987: [
-          { qid: 'Q29273401', label: 'The Burghers of Calais', coord: 'Point(1.8535 50.9523)', at: { qid: 'Q6454', label: 'Calais' }, country: 'France', classes: [GROUP_OF_SCULPTURES] },
-          { qid: 'Q47522991', label: 'The Burghers of Calais, Stanford', coord: 'Point(-122.1699 37.428)', at: { qid: 'Q41506', label: 'Stanford University' }, country: 'United States', classes: [GROUP_OF_SCULPTURES] },
+          { qid: 'Q29273401', label: 'The Burghers of Calais', coord: 'Point(1.8535 50.9523)', at: { qid: 'Q6454', label: 'Calais' }, classes: [GROUP_OF_SCULPTURES] },
+          { qid: 'Q47522991', label: 'The Burghers of Calais, Stanford', coord: 'Point(-122.1699 37.428)', at: { qid: 'Q41506', label: 'Stanford University' }, classes: [GROUP_OF_SCULPTURES] },
           // A loan that ended is no cast.
           { qid: 'Q900001', label: 'The Burghers of Calais (loan)', coord: 'Point(2.3 48.8)', at: { qid: 'Q19675', label: 'Louvre', ended: true }, classes: [GROUP_OF_SCULPTURES] },
         ],
         Q18003128: [
-          { qid: 'Q130544842', label: 'Le Penseur (Kyoto National Museum)', coord: 'Point(135.7723 34.99)', at: { qid: 'Q147286', label: 'Kyoto National Museum' }, country: 'Japan', classes: [SCULPTURE] },
+          { qid: 'Q130544842', label: 'Le Penseur (Kyoto National Museum)', coord: 'Point(135.7723 34.99)', at: { qid: 'Q147286', label: 'Kyoto National Museum' }, classes: [SCULPTURE] },
         ],
       },
       // What the casts stand in, which the rule judges each cast by (#2036).
@@ -105,24 +105,23 @@ describe('collectPublicArt', () => {
     expect(filtered).toEqual([]);
     const burghers = items.find((i) => i.qid === 'Q978987')!;
     expect(burghers.casts).toEqual([
-      { key: castKeyOf('Q29273401'), name: 'Calais', lat: 50.9523, lon: 1.8535, countryLabel: 'France' },
-      { key: castKeyOf('Q47522991'), name: 'Stanford University', lat: 37.428, lon: -122.1699, countryLabel: 'United States' },
+      { key: castKeyOf('Q29273401'), name: 'Calais', lat: 50.9523, lon: 1.8535 },
+      { key: castKeyOf('Q47522991'), name: 'Stanford University', lat: 37.428, lon: -122.1699 },
     ]);
     // The group's own point stays what the verdict read; the casts' class is what admitted it.
     expect([burghers.lat, burghers.lon]).toEqual([50.9524, 1.8533]);
     expect(burghers.classes).toEqual([CAST_GROUP, GROUP_OF_SCULPTURES]);
     const thinker = items.find((i) => i.qid === 'Q18003128')!;
     expect([thinker.lat, thinker.lon]).toEqual([34.99, 135.7723]);
-    expect(thinker.countryLabel).toBe('Japan');
     expect(thinker.casts).toEqual([
-      { key: castKeyOf('Q130544842'), name: 'Kyoto National Museum', lat: 34.99, lon: 135.7723, countryLabel: 'Japan' },
+      { key: castKeyOf('Q130544842'), name: 'Kyoto National Museum', lat: 34.99, lon: 135.7723 },
     ]);
   });
 
   it('admits a group of casts when one cast stands outdoors, and refuses it when every cast is held (#2036)', async () => {
     const CAST_GROUP = 'Q28890616';
     const MUSEUM = 'Q33506';
-    const rodinCast = { qid: 'Q900200', label: 'The Thinker (Musée Rodin)', coord: 'Point(2.3158 48.8553)', at: { qid: 'Q650519', label: 'Musée Rodin' }, country: 'France', classes: [SCULPTURE] };
+    const rodinCast = { qid: 'Q900200', label: 'The Thinker (Musée Rodin)', coord: 'Point(2.3158 48.8553)', at: { qid: 'Q650519', label: 'Musée Rodin' }, classes: [SCULPTURE] };
     const worldWith = (second: CastFixture, sitelinks = 53): World => ({
       museumTree: [MUSEUM],
       // The Thinker as Wikidata places the group: in Musée Rodin, which the
@@ -138,13 +137,13 @@ describe('collectPublicArt', () => {
     });
 
     const outdoors = await collectPublicArt(doorTo(worldWith(
-      { qid: 'Q900201', label: 'The Thinker (Buenos Aires)', coord: 'Point(-58.3926 -34.6097)', at: { qid: 'Q1486', label: 'Buenos Aires' }, country: 'Argentina', classes: [SCULPTURE] },
+      { qid: 'Q900201', label: 'The Thinker (Buenos Aires)', coord: 'Point(-58.3926 -34.6097)', at: { qid: 'Q1486', label: 'Buenos Aires' }, classes: [SCULPTURE] },
     )), new Set());
     expect(outdoors.filtered).toEqual([]);
     // Public art shows the cast a passer-by walks up to; the one in the museum is the museum's,
     // handed over with the places the group's own statements name, so neither kind loses it.
     expect(outdoors.items.map((i) => [i.qid, i.casts])).toEqual([['Q18003128', [
-      { key: castKeyOf('Q900201'), name: 'Buenos Aires', lat: -34.6097, lon: -58.3926, countryLabel: 'Argentina' },
+      { key: castKeyOf('Q900201'), name: 'Buenos Aires', lat: -34.6097, lon: -58.3926 },
     ]]]);
     expect(outdoors.handOvers).toEqual([{
       externalId: 'Q18003128', name: 'The Thinker',
@@ -156,7 +155,7 @@ describe('collectPublicArt', () => {
     // still takes its cast: the hand-over then carries the cast's own reason, not the
     // admitted wording.
     const fell = await collectPublicArt(doorTo(worldWith(
-      { qid: 'Q900201', label: 'The Thinker (Buenos Aires)', coord: 'Point(-58.3926 -34.6097)', at: { qid: 'Q1486', label: 'Buenos Aires' }, country: 'Argentina', classes: [SCULPTURE] },
+      { qid: 'Q900201', label: 'The Thinker (Buenos Aires)', coord: 'Point(-58.3926 -34.6097)', at: { qid: 'Q1486', label: 'Buenos Aires' }, classes: [SCULPTURE] },
       STAYS_AT - 1,
     )), new Set(['Q18003128']));
     expect(fell.items).toEqual([]);
@@ -168,7 +167,7 @@ describe('collectPublicArt', () => {
     }]);
 
     const held = await collectPublicArt(doorTo(worldWith(
-      { qid: 'Q130544842', label: 'Le Penseur (Kyoto National Museum)', coord: 'Point(135.7723 34.99)', at: { qid: 'Q147286', label: 'Kyoto National Museum' }, country: 'Japan', classes: [SCULPTURE] },
+      { qid: 'Q130544842', label: 'Le Penseur (Kyoto National Museum)', coord: 'Point(135.7723 34.99)', at: { qid: 'Q147286', label: 'Kyoto National Museum' }, classes: [SCULPTURE] },
     )), new Set());
     expect(held.items).toEqual([]);
     expect(held.filtered).toEqual([{

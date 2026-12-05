@@ -76,7 +76,6 @@ interface FixturePlace {
   lon: number;
   description?: string;
   imageUrl?: string;
-  countryLabel?: string;
   /** `P361`: what it is part of. */
   parents?: string[];
   /** `P276`: what it is located in. */
@@ -116,7 +115,6 @@ const WORLD: World = {
       label: "St. Peter's Basilica", classes: [MINOR_BASILICA], sitelinks: 129,
       lat: 41.9022, lon: 12.4539, description: 'basilica in Vatican City',
       imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/StPeters.jpg',
-      countryLabel: 'Vatican City',
     },
     Q863593: {
       label: 'Santa Maria della Vittoria', classes: [CHURCH], sitelinks: 36,
@@ -187,7 +185,6 @@ const WORLD: World = {
       label: 'Turin Cathedral', classes: [CATHOLIC_CATHEDRAL], sitelinks: 20,
       lat: 45.0731, lon: 7.6856, description: 'church building in Turin, Italy',
       imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Duomo.jpg',
-      countryLabel: 'Italy',
     },
   },
   works: {
@@ -340,7 +337,6 @@ function placeRow(qid: string, place: FixturePlace): SparqlBinding {
   };
   if (place.description) row.eDescription = { value: place.description };
   if (place.imageUrl) row.img = { value: place.imageUrl };
-  if (place.countryLabel) row.countryLabel = { value: place.countryLabel };
   return row;
 }
 
@@ -539,7 +535,6 @@ describe('collectPlacesOfWorship', () => {
       type: 'church',
       label: "St. Peter's Basilica",
       description: 'basilica in Vatican City',
-      countryLabel: 'Vatican City',
       sitelinks: 129,
       admittedFor: { qid: 'Q235242', label: 'Pietà' },
     });
@@ -651,7 +646,6 @@ describe('collectPlacesOfWorship', () => {
       type: 'cathedral',
       sitelinks: 20,
       description: 'church building in Turin, Italy',
-      countryLabel: 'Italy',
       admittedFor: { qid: 'Q178331', label: 'Shroud of Turin' },
     });
     expect(worksOf(out, 'Q958699')).toEqual(['Q178331']);

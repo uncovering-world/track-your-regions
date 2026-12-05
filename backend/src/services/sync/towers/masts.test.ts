@@ -137,8 +137,7 @@ describe('mastSign', () => {
 });
 
 const landmark = (qid: string, label: string, classes: string[], type: WikidataLandmark['type'] = 'observation-tower'): WikidataLandmark => ({
-  qid, label, description: null, lat: 37.4, lon: -89.5, imageUrl: null, itemPictures: [], sitelinks: 10,
-  countryLabel: null, type, classes, artwork: false, articleUrl: null, website: null,
+  qid, label, description: null, lat: 37.4, lon: -89.5, imageUrl: null, itemPictures: [], sitelinks: 10, type, classes, artwork: false, articleUrl: null, website: null,
 });
 
 const entity = (id: string) => ({ value: `http://www.wikidata.org/entity/${id}` });

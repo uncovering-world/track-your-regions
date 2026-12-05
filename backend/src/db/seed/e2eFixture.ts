@@ -19,7 +19,7 @@ import type { PoolClient } from 'pg';
 // ADR-0064: raw parameterized SQL on the pool, typed by the generated rows.
 import { pool, rollbackQuietly } from '../index.js';
 import type {
-  ExperienceLocationsRow, ExperienceSourcesRow, UsersRow,
+  ExperienceSourcesRow, UsersRow,
 } from '../schema.generated.js';
 import { hashPassword } from '../../services/authService.js';
 // The rule for a database a test may write to, shared with the database-backed
@@ -73,9 +73,8 @@ const ARRIVALS = [
  * sentence that spec asserts stays true. Taking this one back is what puts a
  * third question there, which is why that test runs after it.
  *
- * No `experience_location_regions` row, deliberately: placement does not hold a
- * refused point (ADR-0053), so seeding one would be a state the product never
- * produces.
+ * Its place's regions are its place's: a point is not placed (ADR-0232
+ * decision 5).
  */
 const REFUSED_POINT = {
   experienceId: 9003,
@@ -139,25 +138,19 @@ async function seedPlace(
       curationState === 'auto' ? new Date() : null],
   );
 
-  const { rows: [location] } = await client.query<Pick<ExperienceLocationsRow, 'id'>>(
+  await client.query(
     `INSERT INTO experience_locations (experience_id, name, ordinal, curation_state, location)
-     VALUES ($1, $2, 0, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326))
-     RETURNING id`,
+     VALUES ($1, $2, 0, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326))`,
     [exp.id, exp.name, curationState, exp.lon, exp.lat],
   );
 
-  // Without this, experienceLocationController's `in_region` EXISTS
-  // check is false for every fixture location, ExperienceMarkers filters
-  // all three out, and the map renders no markers even though the
-  // region's experience list shows three.
-  await client.query(
-    `INSERT INTO experience_location_regions (location_id, region_id, assignment_type)
-     VALUES ($1, $2, 'manual')`,
-    [location.id, E2E_REGION_ID],
-  );
-
-  // The place's row as placement writes it, from its point (ADR-0197): a
-  // pending arrival's says so, as a run's would.
+  // The place placed as placement places it, by its coordinate (ADR-0232
+  // decision 5), and its row written from there (ADR-0197): a pending
+  // arrival's says so, as a run's would. Without it experienceLocationController's
+  // `in_region` is false for every fixture point, ExperienceMarkers filters all
+  // three out, and the map renders no markers even though the region's list
+  // shows three.
+  await client.query('SELECT refresh_place_shape_regions(ARRAY[$1::int], $2)', [exp.id, E2E_WORLD_VIEW_ID]);
   await client.query('SELECT refresh_place_regions(ARRAY[$1::int])', [exp.id]);
 }
 

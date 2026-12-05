@@ -295,7 +295,7 @@ describe("a whole's shape and point follow its parts (ADR-0210)", () => {
     const sent = {
       sourceId: run.sourceId, externalId: `${THEBES}`, name: 'Ancient Thebes (parts fixture)', nameLocal: {},
       subtitle: null, description: null, type: null, tags: [], lon: 32.6573, lat: 25.7188, locationIsAnchor: true,
-      countryCodes: ['EG'], countryNames: ['Egypt'], imageUrl: null, metadata: {},
+      imageUrl: null, metadata: {},
     };
     const written = await upsertExperienceRecord(sent);
 

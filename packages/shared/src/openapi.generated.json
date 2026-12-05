@@ -20929,11 +20929,10 @@
             "type": "boolean"
           },
           "status": {
-            "description": "The step: each point placed in its leaf regions, then carried up to their ancestors, then an experience's regions written from its points.",
+            "description": "The step: where each place's ground lies found, then each place's regions written from there.",
             "type": "string",
             "enum": [
               "assigning",
-              "propagating",
               "denormalizing",
               "complete",
               "failed",
@@ -20943,19 +20942,14 @@
           "statusMessage": {
             "type": "string"
           },
-          "directAssignments": {
-            "description": "Points placed in the regions that contain them.",
+          "groundRows": {
+            "description": "Rows of the regions the places' ground lies in, written or removed.",
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
-          "ancestorAssignments": {
-            "description": "Placements carried up to those regions' ancestors.",
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "totalAssignments": {
+          "placeRows": {
+            "description": "Rows of the regions the places are in, written or removed.",
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
@@ -24138,14 +24132,6 @@
               "type": "string",
               "maxLength": 100
             }
-          },
-          "countryCode": {
-            "type": "string",
-            "maxLength": 10
-          },
-          "countryName": {
-            "type": "string",
-            "maxLength": 255
           },
           "regionId": {
             "type": "integer",
@@ -28234,7 +28220,7 @@
             "maximum": 9007199254740991,
             "description": "The kind, off the row's membership (#819): what a colour and a group are decided by."
           },
-          "country_codes": {
+          "leaf_region_names": {
             "anyOf": [
               {
                 "type": "array",
@@ -28246,20 +28232,7 @@
                 "type": "null"
               }
             ],
-            "description": "Null on a place created by hand without a country, which the columns allow."
-          },
-          "country_names": {
-            "anyOf": [
-              {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "description": "The base-layer leaf regions the place is placed in, by name: what a curator's place line and the search hint say of where it is, \"Hovedstaden, Skåne\" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none."
           },
           "image_url": {
             "type": [
@@ -28430,8 +28403,7 @@
           "description_adapted",
           "type",
           "kind_id",
-          "country_codes",
-          "country_names",
+          "leaf_region_names",
           "image_url",
           "image_credit",
           "in_danger",
@@ -28600,7 +28572,7 @@
               "null"
             ]
           },
-          "country_codes": {
+          "leaf_region_names": {
             "anyOf": [
               {
                 "type": "array",
@@ -28612,20 +28584,7 @@
                 "type": "null"
               }
             ],
-            "description": "Null on a place created by hand without a country, which the columns allow."
-          },
-          "country_names": {
-            "anyOf": [
-              {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "description": "The base-layer leaf regions the place is placed in, by name: what a curator's place line and the search hint say of where it is, \"Hovedstaden, Skåne\" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none."
           },
           "image_url": {
             "type": [
@@ -28992,8 +28951,7 @@
           "description_source",
           "description_adapted",
           "type",
-          "country_codes",
-          "country_names",
+          "leaf_region_names",
           "image_url",
           "image_credit",
           "metadata",
@@ -29037,6 +28995,19 @@
       "ExperienceEditResult": {
         "type": "object",
         "properties": {
+          "placementFailed": {
+            "description": "Set when the publication landed and re-placing the object into its regions did not.",
+            "type": "boolean",
+            "const": true
+          },
+          "placementFailedWorldViews": {
+            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlacementFailure"
+            }
+          },
           "success": {
             "type": "boolean",
             "const": true
@@ -29181,7 +29152,7 @@
           },
           "in_region": {
             "type": "boolean",
-            "description": "Whether the point lies in the region the read was asked about. True where none was named."
+            "description": "Whether the point's own place is placed in the region the read was asked about. True where none was named."
           },
           "own_point": {
             "description": "Present, and true, where the point is the object's own. Absent where the object shows it as the point of a place inside it, as a serial site shows its components' points (#2534). One point two listed objects share, such as Seville Cathedral's under the cathedral and under its World Heritage site, is one pin, which opens the object it is own to. Sent only when true, so the two thirds of a region's points that are parts' points carry no key.",
@@ -29493,7 +29464,7 @@
             },
             "description": "Every kind the place is offered in, in display order (#1245). Empty where none is offered to this caller."
           },
-          "country_names": {
+          "leaf_region_names": {
             "anyOf": [
               {
                 "type": "array",
@@ -29504,7 +29475,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The base-layer leaf regions the place is placed in, by name: what a curator's place line and the search hint say of where it is, \"Hovedstaden, Skåne\" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none."
           },
           "image_url": {
             "type": [
@@ -29724,7 +29696,7 @@
           "kind_name",
           "kind_priority",
           "kinds",
-          "country_names",
+          "leaf_region_names",
           "image_url",
           "image_credit",
           "source_membership",
@@ -36381,7 +36353,7 @@
             "maximum": 9007199254740991,
             "description": "The kind, off the row's membership (#819): what a colour and a group are decided by."
           },
-          "country_codes": {
+          "leaf_region_names": {
             "anyOf": [
               {
                 "type": "array",
@@ -36393,20 +36365,7 @@
                 "type": "null"
               }
             ],
-            "description": "Null on a place created by hand without a country, which the columns allow."
-          },
-          "country_names": {
-            "anyOf": [
-              {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "description": "The base-layer leaf regions the place is placed in, by name: what a curator's place line and the search hint say of where it is, \"Hovedstaden, Skåne\" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none."
           },
           "image_url": {
             "type": [
@@ -36580,8 +36539,7 @@
           "description_adapted",
           "type",
           "kind_id",
-          "country_codes",
-          "country_names",
+          "leaf_region_names",
           "image_url",
           "image_credit",
           "in_danger",
@@ -42320,7 +42278,7 @@
           },
           "in_region": {
             "type": "boolean",
-            "description": "Whether the point lies in the region the read was asked about. True where none was named."
+            "description": "Whether the point's own place is placed in the region the read was asked about. True where none was named."
           },
           "own_point": {
             "description": "Present, and true, where the point is the object's own. Absent where the object shows it as the point of a place inside it, as a serial site shows its components' points (#2534). One point two listed objects share, such as Seville Cathedral's under the cathedral and under its World Heritage site, is one pin, which opens the object it is own to. Sent only when true, so the two thirds of a region's points that are parts' points carry no key.",

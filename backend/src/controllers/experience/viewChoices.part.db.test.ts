@@ -43,8 +43,6 @@ const record = (): ExperienceUpsertParams => ({
   tags: [],
   lon: PRAETORIUM.lon + 0.005,
   lat: PRAETORIUM.lat,
-  countryCodes: [],
-  countryNames: [],
   imageUrl: null,
   metadata: { wikidataQid: ITEM },
 });

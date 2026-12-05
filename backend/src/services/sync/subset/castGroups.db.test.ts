@@ -42,17 +42,15 @@ const ENTITIES: Array<[string, number, Record<string, unknown>]> = [
   [CALAIS_CAST, 2, { claims: {
     P31: [statement('C1', GROUP_OF_SCULPTURES)], P625: [statement('C2', point(50.9523, 1.8535))],
     P276: [statement('C0', 'Q6454', { qualifiers: { P582: [ENDED] } }), statement('C3', 'Q6454')],
-    // Claim order differs from label order, and a country can have no label.
-    P17: [statement('C4', 'Q30'), statement('C5', 'Q900999'), statement('C6', 'Q142')],
   }, sitelinks: {} }],
   [LONDON_CAST, 1, { claims: {
     P31: [statement('L1', GROUP_OF_SCULPTURES), statement('L2', 'Q3331189')], P625: [statement('L3', point(51.4975, -0.1249))],
-    P276: [statement('L4', 'Q2485117')], P17: [statement('L5', 'Q145')],
+    P276: [statement('L4', 'Q2485117')],
   }, sitelinks: {} }],
   // Stanford's cast names the group as what it is part of, rather than being listed among its parts.
   [STANFORD_CAST, 1, { claims: {
     P31: [statement('S1', GROUP_OF_SCULPTURES)], P625: [statement('S2', point(37.428, -122.1699))],
-    P276: [statement('S3', 'Q41506')], P17: [statement('S4', 'Q30')], P361: [statement('S5', BURGHERS)],
+    P276: [statement('S3', 'Q41506')], P361: [statement('S5', BURGHERS)],
   }, sitelinks: {} }],
   // A study of one figure: a part with no coordinate.
   [HEROIC_HEAD, 1, { claims: { P31: [statement('H1', SCULPTURE)], P276: [statement('H2', 'Q657415')] }, sitelinks: {} }],
@@ -71,12 +69,12 @@ const ENTITIES: Array<[string, number, Record<string, unknown>]> = [
   [THINKER, 53, { claims: { P31: [statement('T1', CAST_GROUP)], P527: [statement('T2', KYOTO_CAST)], P170: [statement('T3', RODIN)] }, sitelinks: {} }],
   [KYOTO_CAST, 1, { claims: {
     P31: [statement('K1', SCULPTURE), statement('K2', 'Q3331189')], P625: [statement('K3', point(34.99, 135.7723))],
-    P276: [statement('K4', 'Q147286')], P17: [statement('K5', 'Q17')], P361: [statement('K6', THINKER)],
+    P276: [statement('K4', 'Q147286')], P361: [statement('K6', THINKER)],
   }, sitelinks: {} }],
   // Based on the group and made by its creator: a cast (#2092).
   [MUSEE_RODIN_CAST, 1, { claims: {
     P31: [statement('M1', 'Q179700')], P625: [statement('M2', point(48.8553, 2.3158))],
-    P276: [statement('M3', 'Q650519')], P17: [statement('M4', 'Q142')], P170: [statement('M5', RODIN)], P144: [statement('M6', THINKER)],
+    P276: [statement('M3', 'Q650519')], P170: [statement('M5', RODIN)], P144: [statement('M6', THINKER)],
   }, sitelinks: {} }],
   // Based on the group by no one, or by someone else: another work, never a cast.
   [GREENWICH_PARODY, 1, { claims: {
@@ -109,7 +107,6 @@ const LABELS: Array<[string, string]> = [
   [NO_PLACEMENT_CAST, 'Cast with no named placement'], [UNKNOWN_PLACEMENT_CAST, 'Cast with unknown placement'],
   [MUSEE_RODIN_CAST, 'The Thinker'], [GREENWICH_PARODY, 'Man on Toilet Reading The Beamo Book'], ['Q650519', 'Musée Rodin'],
   ['Q6454', 'Calais'], ['Q2485117', 'Victoria Tower Gardens'], ['Q41506', 'Stanford University'], ['Q147286', 'Kyoto National Museum'],
-  ['Q142', 'France'], ['Q145', 'United Kingdom'], ['Q30', 'United States of America'], ['Q17', 'Japan'],
 ];
 
 interface FixtureClaim { id: string; value: unknown; rank?: string }
@@ -156,15 +153,15 @@ describe('groups of casts read from the subset (#880)', () => {
     const casts = await subsetCastItems([BURGHERS, THINKER, 'Q999999']);
     expect([...casts.keys()].sort()).toEqual([THINKER, BURGHERS].sort());
     expect(casts.get(BURGHERS)).toEqual([
-      { qid: CALAIS_CAST, key: 'C2', wkt: 'Point(1.8535 50.9523)', name: 'Calais', countryLabel: 'France', classes: [GROUP_OF_SCULPTURES], placements: ['Q6454'] },
-      { qid: LONDON_CAST, key: 'L3', wkt: 'Point(-0.1249 51.4975)', name: 'Victoria Tower Gardens', countryLabel: 'United Kingdom', classes: [GROUP_OF_SCULPTURES, 'Q3331189'], placements: ['Q2485117'] },
-      { qid: STANFORD_CAST, key: 'S2', wkt: 'Point(-122.1699 37.428)', name: 'Stanford University', countryLabel: 'United States of America', classes: [GROUP_OF_SCULPTURES], placements: ['Q41506'] },
-      { qid: NO_PLACEMENT_CAST, key: 'V1', wkt: 'Point(2 1)', name: 'Cast with no named placement', countryLabel: null, classes: [], placements: [] },
-      { qid: UNKNOWN_PLACEMENT_CAST, key: 'U1', wkt: 'Point(4 3)', name: 'Cast with unknown placement', countryLabel: null, classes: [], placements: [] },
+      { qid: CALAIS_CAST, key: 'C2', wkt: 'Point(1.8535 50.9523)', name: 'Calais', classes: [GROUP_OF_SCULPTURES], placements: ['Q6454'] },
+      { qid: LONDON_CAST, key: 'L3', wkt: 'Point(-0.1249 51.4975)', name: 'Victoria Tower Gardens', classes: [GROUP_OF_SCULPTURES, 'Q3331189'], placements: ['Q2485117'] },
+      { qid: STANFORD_CAST, key: 'S2', wkt: 'Point(-122.1699 37.428)', name: 'Stanford University', classes: [GROUP_OF_SCULPTURES], placements: ['Q41506'] },
+      { qid: NO_PLACEMENT_CAST, key: 'V1', wkt: 'Point(2 1)', name: 'Cast with no named placement', classes: [], placements: [] },
+      { qid: UNKNOWN_PLACEMENT_CAST, key: 'U1', wkt: 'Point(4 3)', name: 'Cast with unknown placement', classes: [], placements: [] },
     ]);
     expect(casts.get(THINKER)).toEqual([
-      { qid: KYOTO_CAST, key: 'K3', wkt: 'Point(135.7723 34.99)', name: 'Kyoto National Museum', countryLabel: 'Japan', classes: [SCULPTURE, 'Q3331189'], placements: ['Q147286'] },
-      { qid: MUSEE_RODIN_CAST, key: 'M2', wkt: 'Point(2.3158 48.8553)', name: 'Musée Rodin', countryLabel: 'France', classes: ['Q179700'], placements: ['Q650519'] },
+      { qid: KYOTO_CAST, key: 'K3', wkt: 'Point(135.7723 34.99)', name: 'Kyoto National Museum', classes: [SCULPTURE, 'Q3331189'], placements: ['Q147286'] },
+      { qid: MUSEE_RODIN_CAST, key: 'M2', wkt: 'Point(2.3158 48.8553)', name: 'Musée Rodin', classes: ['Q179700'], placements: ['Q650519'] },
     ]);
   });
 });

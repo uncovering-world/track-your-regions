@@ -68,9 +68,6 @@ export const PLACE_FIELDS: Readonly<Record<string, PlaceField>> = {
   nameLocal: place('unseen'),
   // Labels the run derives from other facts; no read returns them (#570).
   tags: place('unseen'),
-  // The world view a reader browses says where a place is (#1579).
-  countryCodes: place('unseen'),
-  countryNames: place('unseen'),
 
   'metadata.website': place('shown'),
   'metadata.wikipediaUrl': place('shown'),
@@ -138,7 +135,7 @@ export const PLACE_FIELDS: Readonly<Record<string, PlaceField>> = {
 export const CLAIM_FIELDS = {
   experiences: [
     'name', 'name_local', 'subtitle', 'description', 'tags', 'location', 'boundary', 'path',
-    'country_codes', 'country_names', 'image_url',
+    'image_url',
     'metadata.website', 'metadata.wikipediaUrl', 'metadata.imageCredit', 'metadata.descriptionAdaptedFrom',
     'metadata.unescoUrl',
     // Whom the place commemorates and what it depicts, as its subject lines

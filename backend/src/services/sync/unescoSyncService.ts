@@ -322,33 +322,6 @@ function buildMultilingualNames(record: UnescoApiRecord): Record<string, string>
 }
 
 /**
- * A site's countries, in whichever shape the portal sends the field.
- *
- * Since 2026-10-20 the dataset writes the list as JSON text, `["FR", "BE"]` for
- * `iso_codes`, and the portal splits a text field on its commas into an array,
- * so `states_names` comes as `['["France"', '"Belgium"]']`, each piece trimmed.
- * The pieces are joined again on ", " and the JSON read as the list it is. The
- * forms before it, "FR,ES" and ["FR","ES"], are still read. JSON text that is
- * not a list throws, so the site fails by name rather than carrying a wrong
- * country.
- */
-export function parseDelimitedField(value: unknown): string[] {
-  const text = Array.isArray(value) ? value.map(String).join(', ') : value;
-  if (typeof text === 'string' && text.trimStart().startsWith('[')) {
-    const list: unknown = JSON.parse(text);
-    if (!Array.isArray(list)) throw new Error('Country list is not a list');
-    return list.map(entry => String(entry).trim()).filter(Boolean);
-  }
-  if (typeof value === 'string') {
-    return value.split(',').map(c => c.trim()).filter(Boolean);
-  }
-  if (Array.isArray(value)) {
-    return value.map(String);
-  }
-  return [];
-}
-
-/**
  * A yes from the portal, in whichever way it chose to say it.
  *
  * The danger flag arrives as the *string* `"True"` or `"False"` — measured on
@@ -504,8 +477,6 @@ export function transformRecord(
     lat: point.lat,
     lon: point.lon,
     locationIsAnchor: locations.length > 1,
-    countryCodes: parseDelimitedField(record.iso_codes),
-    countryNames: parseDelimitedField(record.states_names),
     imageUrl,
     itemPictures: facts.picture?.itemPictures ?? [],
     metadata,
@@ -534,8 +505,6 @@ async function upsertExperience(
     lon: exp.lon,
     lat: exp.lat,
     locationIsAnchor: exp.locationIsAnchor,
-    countryCodes: exp.countryCodes,
-    countryNames: exp.countryNames,
     imageUrl: exp.imageUrl,
     itemPictures: exp.itemPictures,
     metadata: exp.metadata,
@@ -629,7 +598,7 @@ export function delistedExperience(
   const imageUrl = facts.picture?.url ?? null;
   return {
     sourceId: UNESCO_SOURCE_ID, externalId: site.site, name: site.name, nameLocal: {}, subtitle: null, description: null,
-    type: typeOfCriteria(site.reading.criteria), tags: [], lat: site.lat, lon: site.lon, countryCodes: [], countryNames: [],
+    type: typeOfCriteria(site.reading.criteria), tags: [], lat: site.lat, lon: site.lon,
     imageUrl, itemPictures: facts.picture?.itemPictures ?? [],
     metadata: {
       unescoUrl: `https://whc.unesco.org/en/list/${site.site}`,

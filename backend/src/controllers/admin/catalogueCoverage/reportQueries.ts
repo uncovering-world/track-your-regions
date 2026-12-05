@@ -25,6 +25,7 @@ import { countedMembershipSql } from '../../experience/experienceCounts.js';
 import { arrivalWaitingSql } from '../../experience/waitingCounts.js';
 import { venuesShowingSql } from '../../experience/siteFinds.js';
 import { placePointsSql } from '../../../db/placePoints.js';
+import { WORLD_HERITAGE_KIND_ID } from '../../../db/inscription.js';
 import { PLACE_KIND_SOURCES } from '../../../services/sync/passes.js';
 import { readClassReach, type ClassReach } from '../../../services/catalogueCoverage/classReach.js';
 
@@ -282,7 +283,7 @@ const JUDGEMENTS_SQL = `
  * The countries a place reached stands in, by the ISO 3166-1 codes its items name (#2406):
  * each item's `P17` at any rank but deprecated, off the claims copy's index, and each
  * country's `P297` read once. Read off the copy of Wikidata; without one, a place's
- * countries are the codes its source sent.
+ * countries are the states parties its World Heritage record holds.
  */
 const ITEM_COUNTRIES_SQL = `
   ), item_countries AS (
@@ -318,8 +319,9 @@ const ITEM_COUNTRIES_UNION = `
  * A place that stands only in other countries than the region's is marked `abroad` (#2406):
  * the circle takes it in, and the region's guides may not name it, since a border lies
  * between. Seoul's 60 km take in Kaesong, in North Korea across the closed border. Its
- * countries are the codes its source sent (`country_codes`) and the countries its items
- * name (`ITEM_COUNTRIES_SQL`); a place none of whose countries is known is not abroad, and
+ * countries are the states parties its World Heritage record holds (`states_parties`,
+ * UNESCO's own list, ADR-0232 decision 5) and the countries its items name
+ * (`ITEM_COUNTRIES_SQL`); a place none of whose countries is known is not abroad, and
  * neither is the Bridge of No Return, which Wikidata places in both Koreas.
  */
 const unnamedSql = (itemCountries: string, itemCountriesUnion: string) => `
@@ -385,10 +387,11 @@ const unnamedSql = (itemCountries: string, itemCountriesUnion: string) => `
        AND ${countedMembershipSql('m')}
      GROUP BY m.experience_id${itemCountries}
   ), countries AS (
-    SELECT e.id AS experience_id, code
-      FROM experiences e
-      CROSS JOIN LATERAL unnest(e.country_codes) AS code
-     WHERE e.id IN (SELECT experience_id FROM reached)${itemCountriesUnion}
+    SELECT wh.experience_id, code::text AS code
+      FROM ${MEMBERSHIPS} wh
+      JOIN record_heritage_inscriptions insc ON insc.record_id = wh.id
+      CROSS JOIN LATERAL unnest(insc.states_parties) AS code
+     WHERE wh.kind_id = ${WORLD_HERITAGE_KIND_ID} AND wh.experience_id IN (SELECT experience_id FROM reached)${itemCountriesUnion}
   ), abroad AS (
     SELECT rd.region_slug, rd.experience_id
       FROM reached rd

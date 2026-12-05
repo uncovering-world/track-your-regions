@@ -412,15 +412,6 @@ export interface ExperienceLocationPlacementsRow {
   adopted_ref: string | null;
 }
 
-/** The table `experience_location_regions`. */
-export interface ExperienceLocationRegionsRow {
-  id: number;
-  location_id: number;
-  region_id: number;
-  assignment_type: string | null;
-  created_at: Date | null;
-}
-
 /** The table `experience_locations`. */
 export interface ExperienceLocationsRow {
   id: number;
@@ -991,8 +982,6 @@ export interface ExperiencesRow {
   location: string | null;
   boundary: string | null;
   area_km2: number | null;
-  country_codes: string[] | null;
-  country_names: string[] | null;
   image_url: string | null;
   metadata: unknown | null;
   is_manual: boolean;
@@ -1300,6 +1289,7 @@ export interface RecordHeritageInscriptionsRow {
   record_id: number;
   criteria: string[] | null;
   area_ha: string | null;
+  states_parties: string[] | null;
 }
 
 /** The table `record_listings`. */
@@ -1989,7 +1979,6 @@ export const RELATION_SCHEMAS = {
   experience_kinds: "public",
   experience_lies_within: "public",
   experience_location_placements: "public",
-  experience_location_regions: "public",
   experience_locations: "public",
   experience_makers: "public",
   experience_merge_proposals: "public",
@@ -2225,9 +2214,6 @@ export const COLUMN_WIDTHS = {
   experience_lies_within: {
     basis: 8,
   },
-  experience_location_regions: {
-    assignment_type: 20,
-  },
   experience_locations: {
     name: 500,
     external_ref: 255,
@@ -2388,8 +2374,6 @@ export const COLUMN_WIDTHS = {
   experiences: {
     external_id: 255,
     name: 500,
-    country_codes: 10,
-    country_names: 255,
     image_url: 1000,
     curated_fields: 40,
     status: 20,
@@ -2441,6 +2425,7 @@ export const COLUMN_WIDTHS = {
   },
   record_heritage_inscriptions: {
     criteria: 6,
+    states_parties: 2,
   },
   record_listings: {
     from_span: 10,
@@ -2653,7 +2638,7 @@ export const CHECK_VALUES = {
     found_by: ["far_parts", "second_point", "ensemble_class", "part_claims", "curator"],
   },
   experience_shape_regions: {
-    basis: ["area", "line", "nearest", "record"],
+    basis: ["point", "area", "line", "nearest", "record"],
   },
   experience_sources: {
     id_scheme: ["whc-site", "whc-component", "wikidata", "wikidata-statement", "curator"],
@@ -2720,7 +2705,7 @@ export const CHECK_VALUES = {
     reading: ["visit", "part", "object", "nothing", "not-a-place", "other-kind"],
   },
   experiences: {
-    curated_fields: ["name", "name_local", "subtitle", "description", "tags", "location", "boundary", "path", "country_codes", "country_names", "image_url", "metadata.website", "metadata.wikipediaUrl", "metadata.imageCredit", "metadata.descriptionAdaptedFrom", "metadata.unescoUrl", "subjects.commemorates", "subjects.depicts", "makers"],
+    curated_fields: ["name", "name_local", "subtitle", "description", "tags", "location", "boundary", "path", "image_url", "metadata.website", "metadata.wikipediaUrl", "metadata.imageCredit", "metadata.descriptionAdaptedFrom", "metadata.unescoUrl", "subjects.commemorates", "subjects.depicts", "makers"],
     shape: ["point", "area", "line", "none"],
     source_membership: ["present", "former"],
     status: ["active", "draft", "archived"],

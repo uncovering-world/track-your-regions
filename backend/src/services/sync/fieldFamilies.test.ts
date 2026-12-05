@@ -3,7 +3,7 @@ import { FAMILY_FIELDS, fieldsOfOthers, keptForFamilies } from './fieldFamilies.
 
 /**
  * A run writes another family's fields as the place holds them (ADR-0109,
- * #1534): the Acropolis keeps UNESCO's names, text, states and page under an
+ * #1534): the Acropolis keeps UNESCO's names, text and page under an
  * Archaeology run that reads none of them. Its inscription facts are not the
  * place's at all: they are on its World Heritage membership (#2068).
  */
@@ -11,15 +11,11 @@ import { FAMILY_FIELDS, fieldsOfOthers, keptForFamilies } from './fieldFamilies.
 const STORED = {
   name_local: { en: 'Acropolis, Athens', fr: "Acropole d'Athènes" },
   description: 'The Acropolis of Athens and its monuments are universal symbols of the classical spirit.',
-  country_codes: ['GR'],
-  country_names: ['Greece'],
   metadata: { unescoUrl: 'https://whc.unesco.org/en/list/404', wikidataQid: 'Q131013' },
 };
 const RUN = {
   nameLocal: { en: 'Acropolis of Athens' },
   description: null,
-  countryCodes: [],
-  countryNames: ['Hellenic Republic'],
   metadata: { wikidataQid: 'Q131013', website: 'https://odysseus.culture.gr/' },
 };
 
@@ -28,8 +24,6 @@ describe('keeping the fields another family of sources brings (#1534)', () => {
     expect(keptForFamilies(RUN, STORED, FAMILY_FIELDS.unesco)).toEqual({
       nameLocal: STORED.name_local,
       description: STORED.description,
-      countryCodes: ['GR'],
-      countryNames: ['Greece'],
       metadata: {
         wikidataQid: 'Q131013', website: 'https://odysseus.culture.gr/',
         unescoUrl: 'https://whc.unesco.org/en/list/404',

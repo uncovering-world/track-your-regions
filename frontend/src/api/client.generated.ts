@@ -2424,7 +2424,8 @@ export interface ExperienceSearchResult {
   kind_priority: number;
   /** Every kind the place is offered in, in display order (#1245). Empty where none is offered to this caller. */
   kinds: PlaceKind[];
-  country_names: string[] | null;
+  /** The base-layer leaf regions the place is placed in, by name: what a curator's place line and the search hint say of where it is, "Hovedstaden, Skåne" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none. */
+  leaf_region_names: string[] | null;
   /** @nullable */
   image_url: string | null;
   image_credit: ImageCredit | null;
@@ -2712,9 +2713,8 @@ export interface Experience {
      * @maximum 9007199254740991
      */
   kind_id: number;
-  /** Null on a place created by hand without a country, which the columns allow. */
-  country_codes: string[] | null;
-  country_names: string[] | null;
+  /** The base-layer leaf regions the place is placed in, by name: what a curator's place line and the search hint say of where it is, "Hovedstaden, Skåne" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none. */
+  leaf_region_names: string[] | null;
   /** @nullable */
   image_url: string | null;
   /** Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043). */
@@ -2897,9 +2897,8 @@ export interface NoLongerExperience {
      * @maximum 9007199254740991
      */
   kind_id: number;
-  /** Null on a place created by hand without a country, which the columns allow. */
-  country_codes: string[] | null;
-  country_names: string[] | null;
+  /** The base-layer leaf regions the place is placed in, by name: what a curator's place line and the search hint say of where it is, "Hovedstaden, Skåne" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none. */
+  leaf_region_names: string[] | null;
   /** @nullable */
   image_url: string | null;
   /** Whose photograph this is, beside the picture because a thumbnail in a list is showing it (ADR-0043). */
@@ -3094,7 +3093,7 @@ export interface RegionExperienceLocation {
   created_at: string | null;
   /** The fields a curator has claimed on the point, such as `name` and `location`, so a row can say it is corrected. */
   curated_fields: string[];
-  /** Whether the point lies in the region the read was asked about. True where none was named. */
+  /** Whether the point's own place is placed in the region the read was asked about. True where none was named. */
   in_region: boolean;
   /** Present, and true, where the point is the object's own. Absent where the object shows it as the point of a place inside it, as a serial site shows its components' points (#2534). One point two listed objects share, such as Seville Cathedral's under the cathedral and under its World Heritage site, is one pin, which opens the object it is own to. Sent only when true, so the two thirds of a region's points that are parts' points carry no key. */
   own_point?: true;
@@ -3602,9 +3601,8 @@ export interface ExperienceDetail {
   description_adapted: boolean;
   /** @nullable */
   type: string | null;
-  /** Null on a place created by hand without a country, which the columns allow. */
-  country_codes: string[] | null;
-  country_names: string[] | null;
+  /** The base-layer leaf regions the place is placed in, by name: what a curator's place line and the search hint say of where it is, "Hovedstaden, Skåne" for the Øresund Bridge (ADR-0232 decision 5). Null where it is placed in none. */
+  leaf_region_names: string[] | null;
   /** @nullable */
   image_url: string | null;
   /** Whose photograph the picture is, off the place's metadata, as every list sends it beside `image_url`. */
@@ -3741,7 +3739,7 @@ export interface ExperienceLocationWithState {
   created_at: string | null;
   /** The fields a curator has claimed on the point, such as `name` and `location`, so a row can say it is corrected. */
   curated_fields: string[];
-  /** Whether the point lies in the region the read was asked about. True where none was named. */
+  /** Whether the point's own place is placed in the region the read was asked about. True where none was named. */
   in_region: boolean;
   /** Present, and true, where the point is the object's own. Absent where the object shows it as the point of a place inside it, as a serial site shows its components' points (#2534). One point two listed objects share, such as Seville Cathedral's under the cathedral and under its World Heritage site, is one pin, which opens the object it is own to. Sent only when true, so the two thirds of a region's points that are parts' points carry no key. */
   own_point?: true;
@@ -4210,10 +4208,6 @@ export interface CreateManualExperienceBody {
      * @items.maxLength 100
      */
   tags?: string[];
-  /** @maxLength 10 */
-  countryCode?: string;
-  /** @maxLength 255 */
-  countryName?: string;
   /**
      * @maximum 2147483647
      * @exclusiveMinimum 0
@@ -4407,9 +4401,26 @@ export interface EditExperienceBody {
 }
 
 /**
+ * A world view whose regions the publication could not recompute.
+ */
+export interface PlacementFailure {
+  /** The world view, or null where listing the world views is what failed, so none was attempted. */
+  id: number | null;
+  /** @nullable */
+  name: string | null;
+}
+
+/**
  * What a curator's edit of an object's fields did.
  */
 export interface ExperienceEditResult {
+  /** Set when the publication landed and re-placing the object into its regions did not. */
+  placementFailed?: true;
+  /**
+     * Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.
+     * @minItems 1
+     */
+  placementFailedWorldViews?: PlacementFailure[];
   success: true;
   /**
      * @minimum -9007199254740991
@@ -7038,16 +7049,6 @@ export type ReviewAnswerResultRefusedItem = {
   name: string;
   error: string;
 };
-
-/**
- * A world view whose regions the publication could not recompute.
- */
-export interface PlacementFailure {
-  /** The world view, or null where listing the world views is what failed, so none was attempted. */
-  id: number | null;
-  /** @nullable */
-  name: string | null;
-}
 
 export type ReviewAnswerResultPlacementFailedItem = {
   /**

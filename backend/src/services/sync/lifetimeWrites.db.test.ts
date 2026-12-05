@@ -45,8 +45,6 @@ const record = (): ExperienceUpsertParams => ({
   tags: [],
   lon: 38.9224,
   lat: 37.2233,
-  countryCodes: ['TR'],
-  countryNames: ['Turkey'],
   imageUrl: null,
   metadata: { wikidataQid: QID },
 });

@@ -21,7 +21,7 @@ let archaeology = 0;
 
 const params = (sourceId: number, externalId: string, name: string): ExperienceUpsertParams => ({
   sourceId, externalId, name, nameLocal: { en: name }, subtitle: null, description: null, type: null, tags: [],
-  lon: 2.3376, lat: 48.8606, countryCodes: ['FR'], countryNames: ['France'], imageUrl: null, metadata: { wikidataQid: externalId },
+  lon: 2.3376, lat: 48.8606, imageUrl: null, metadata: { wikidataQid: externalId },
 });
 
 async function clear(): Promise<void> {

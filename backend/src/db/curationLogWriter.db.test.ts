@@ -332,9 +332,12 @@ describe('the region the curator had open (#863)', () => {
   const GONE_REGION = 863199;
 
   it('is where a keep-out, a put-back and an add to a kind record the curator working', async () => {
+    // Placed in Lazio by its coordinate (ADR-0232 decision 5), so the row stays
+    // there while the keep-out and the put-back rewrite it.
     await pool.query(
-      "INSERT INTO experience_regions (experience_id, region_id, assignment_type) VALUES ($1, $2, 'auto')", [CAPITOLINE, LAZIO],
+      "INSERT INTO experience_shape_regions (experience_id, region_id, basis) VALUES ($1, $2, 'point')", [CAPITOLINE, LAZIO],
     );
+    await pool.query('SELECT refresh_place_regions(ARRAY[$1]::int[], $2)', [CAPITOLINE, WORLD_VIEW]);
     await keepOutOfKind({
       params: { id: CAPITOLINE }, caller: caller(),
       body: { membershipId: artMembership, reasonCode: 'not-worth-a-visit', regionId: LAZIO },

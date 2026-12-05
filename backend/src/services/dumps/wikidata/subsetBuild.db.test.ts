@@ -429,7 +429,7 @@ describe('a cast group reached only through P144 (#880)', () => {
     const { subsetCastGroupIds, subsetCastItems } = await import('../../sync/subset/castGroups.js');
     expect(await subsetCastGroupIds('Q28890616', 1)).toEqual(['Q18003128']);
     expect((await subsetCastItems(['Q18003128'])).get('Q18003128')).toEqual([{
-      qid: 'Q130544842', wkt: 'Point(135.7723 34.99)', name: 'The Thinker, Kyoto', countryLabel: null, classes: [], placements: [],
+      qid: 'Q130544842', wkt: 'Point(135.7723 34.99)', name: 'The Thinker, Kyoto', classes: [], placements: [],
       // The cast's key is the id of the coordinate statement it is read from, the item's first here.
       key: 'Q130544842$00000000-0000-0000-0000-000000000000',
     }]);

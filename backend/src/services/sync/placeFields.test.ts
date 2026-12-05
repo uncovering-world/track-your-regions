@@ -15,12 +15,12 @@ import { MAKERS_FIELD } from '@tyr/shared/makers';
 
 const EVERY_FIELD: ExperienceSnapshot = {
   name: 'a', nameLocal: { en: 'a' }, subtitle: 'a', description: 'a', type: 'a', tags: ['a'],
-  lon: 0, lat: 0, countryCodes: ['AA'], countryNames: ['A'], imageUrl: 'a',
+  lon: 0, lat: 0, imageUrl: 'a',
   metadata: {}, boundary: { hash: 'a', areaKm2: 1 },
 };
 const OTHER_VALUES: ExperienceSnapshot = {
   name: 'b', nameLocal: { en: 'b' }, subtitle: 'b', description: 'b', type: 'b', tags: ['b'],
-  lon: 1, lat: 1, countryCodes: ['BB'], countryNames: ['B'], imageUrl: 'b',
+  lon: 1, lat: 1, imageUrl: 'b',
   metadata: {}, boundary: { hash: 'b', areaKm2: 2 },
 };
 

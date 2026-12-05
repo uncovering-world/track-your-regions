@@ -64,8 +64,6 @@ export interface ExperienceSnapshot {
    * from a source whose kind declares none.
    */
   typeVocabulary?: readonly string[];
-  countryCodes: string[] | null;
-  countryNames: string[] | null;
   imageUrl: string | null;
   metadata: Record<string, unknown> | null;
   /**
@@ -284,7 +282,7 @@ export const METADATA_CLAIM_PREFIX = 'metadata.';
 export const NAME_LOCAL_CLAIM_PREFIX = 'nameLocal.';
 
 /** Snapshot fields that are `major` when they differ. `location` is synthetic. */
-const MAJOR_FIELDS = new Set(['name', 'location', 'countryCodes']);
+const MAJOR_FIELDS = new Set(['name', 'location']);
 
 /**
  * The `curated_fields` entry that protects a given change. Column names, because
@@ -305,8 +303,6 @@ export const CURATED_KEY_BY_FIELD: Record<string, string> = {
   type: 'type',
   tags: 'tags',
   location: 'location',
-  countryCodes: 'country_codes',
-  countryNames: 'country_names',
   imageUrl: 'image_url',
 };
 
@@ -436,14 +432,6 @@ interface RawDiff {
 function textEquals(a: unknown, b: unknown): boolean {
   if (isEmptyValue(a) && isEmptyValue(b)) return true;
   return a === b;
-}
-
-function setEquals(a: string[] | null, b: string[] | null): boolean {
-  const left = a ?? [];
-  const right = b ?? [];
-  if (left.length !== right.length) return false;
-  const seen = new Set(left);
-  return right.every(item => seen.has(item));
 }
 
 function fieldSignificance(field: string): FieldSignificance {
@@ -703,17 +691,6 @@ function collectDifferences(
   // value the source disagrees with is therefore kept and not reported either
   // -- there is no decision in it, since nobody reads the outcome (#570).
 
-  // A place's countries are shown to no reader (#1579, `@tyr/shared/placeFields`):
-  // written past the gate as `unseen`, as the upsert writes them.
-  for (const field of ['countryCodes', 'countryNames'] as const) {
-    if (!setEquals(before[field], incoming[field])) {
-      diffs.push({
-        field, old: before[field], new: incoming[field], significance: fieldSignificance(field),
-        ...(passesAsUnseen(field) ? { passedTheGate: 'unseen' as const } : {}),
-      });
-    }
-  }
-
   const location = locationDiff(before, incoming);
   if (location) diffs.push(location);
 
@@ -747,7 +724,7 @@ function collectDifferences(
  * names are one column, reported one language at a time.
  */
 const PASSING_COLUMNS: ReadonlySet<string> = new Set([
-  'name', 'name_local', 'subtitle', 'description', 'country_codes', 'country_names', 'location',
+  'name', 'name_local', 'subtitle', 'description', 'location',
 ]);
 
 export function passingColumns(

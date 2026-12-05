@@ -41,7 +41,7 @@ const MONUMENT = 'Q4989906';
 function entity(qid: string, sitelinks = 30): PoolEntity {
   return {
     qid, label: qid, description: null, lat: 1, lon: 1, onEarth: true, imageUrl: null, itemPictures: [],
-    sitelinks, countryLabel: null, articleUrl: null, website: null,
+    sitelinks, articleUrl: null, website: null,
   };
 }
 

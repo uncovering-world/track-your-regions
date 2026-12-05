@@ -278,15 +278,6 @@ export function collectingSparql(
 }
 
 /**
- * The countries a landmark is in: for a work cast more than once every cast's,
- * in the casts' order, else the one the kept point is in.
- */
-function countriesOf(landmark: WikidataLandmark, casts: readonly LandmarkCast[] | null): string[] {
-  if (!casts) return landmark.countryLabel ? [landmark.countryLabel] : [];
-  return [...new Set(casts.map(cast => cast.countryLabel).filter((c): c is string => c !== null))];
-}
-
-/**
  * Whom or what the place commemorates, and the people and figures the work
  * depicts, each the place's own and shown on its card (#2144, #2404, #2436), as
  * Public art's and Monuments & memorials' runs read them for every place they
@@ -338,10 +329,9 @@ async function upsertLandmarkExperience(
   // A work cast more than once is a whole of its casts (ADR-0232 decision 4):
   // each cast a place of its own (`writeCasts` below), and the work none, with
   // no coordinate of its own. The item's kept point is the work's record's view
-  // only. Its countries are every cast's. A work standing in one place keeps its
-  // one point unless the source explicitly names that point as a cast.
+  // only. A work standing in one place keeps its one point unless the source
+  // explicitly names that point as a cast.
   const casts = landmark.casts && landmark.casts.length > 0 ? landmark.casts : null;
-  const countryNames = countriesOf(landmark, casts);
 
   const { experienceId, changeSet, nameSnapshot, returnedFromMissing, location } = await upsertExperienceRecord({
     sourceId,
@@ -357,8 +347,6 @@ async function upsertLandmarkExperience(
     tags: [classifier.tag, landmark.type],
     lon: landmark.lon,
     lat: landmark.lat,
-    countryCodes: [],
-    countryNames,
     // Every class the rule read, and whether an artwork class answered it, for
     // the check that asks what an admitted row is typed as, and the monuments
     // categories that named a place no class of the kind does (#2171): what

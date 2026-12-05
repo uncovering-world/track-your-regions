@@ -24,14 +24,14 @@ vi.mock('./visit/visitQuestions.js', async (importOriginal) => ({
 
 const PUBLIC_ART = 3;
 const MAMAN = 'Q180887';
-const BILBAO = { key: 'Q180887$7aa67150-4bde-58b7-c2eb-17ae6f3926e0', name: 'Bilbao', lat: 43.269189, lon: -2.932958, countryLabel: 'Spain' };
-const OTTAWA = { key: 'Q180887$5d44f380-46f5-71f3-2b65-b66c2276b6ac', name: 'Ottawa', lat: 45.429333, lon: -75.697277, countryLabel: 'Canada' };
+const BILBAO = { key: 'Q180887$7aa67150-4bde-58b7-c2eb-17ae6f3926e0', name: 'Bilbao', lat: 43.269189, lon: -2.932958 };
+const OTTAWA = { key: 'Q180887$5d44f380-46f5-71f3-2b65-b66c2276b6ac', name: 'Ottawa', lat: 45.429333, lon: -75.697277 };
 const IDS = [MAMAN, BILBAO.key, OTTAWA.key];
 const runs: number[] = [];
 
 const maman = (casts?: WikidataLandmark['casts']): WikidataLandmark => ({
   qid: MAMAN, label: 'Maman', description: 'sculpture by Louise Bourgeois', lat: 43.269189, lon: -2.932958,
-  imageUrl: null, itemPictures: [], sitelinks: 30, countryLabel: 'Spain', type: 'sculpture',
+  imageUrl: null, itemPictures: [], sitelinks: 30, type: 'sculpture',
   classes: ['Q860861'], artwork: true, articleUrl: null, website: null, ...(casts ? { casts } : {}),
 });
 

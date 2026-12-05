@@ -34,7 +34,7 @@ const trees: TowerTrees = {
 };
 const entity = (qid: string, label: string, sitelinks: number): PoolEntity => ({
   qid, label, description: null, lat: 44.49, lon: 11.35, onEarth: true, imageUrl: null, itemPictures: [],
-  sitelinks, countryLabel: null, articleUrl: null, website: null,
+  sitelinks, articleUrl: null, website: null,
 });
 
 // A pool of 51 towers the rule passes, so the bars are easy to read off it:

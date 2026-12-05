@@ -2,19 +2,17 @@
  * Writing an experience's locations without destroying anything hanging off them.
  *
  * The obvious implementation — delete every location for the experience and
- * insert the incoming ones — forces a full region re-assignment after every
- * run: `experience_location_regions.location_id` is `ON DELETE CASCADE`, so deleting
- * a location silently takes its region assignments with it, `manual` ones
- * included. The recompute afterwards was not placing new objects; it was
- * rebuilding what the run had just destroyed. Measured on the live database
- * after one acceptance round: 6647 of 6677 location rows had been re-created
- * that day.
+ * insert the incoming ones — would take with each row everything keyed on it:
+ * a curator's verdict, a traveller's visit, and the run's own judgement that
+ * nothing moved, which is what spares the place a new placement. Measured on
+ * the live database after one acceptance round, when it was written that way:
+ * 6647 of 6677 location rows had been re-created that day.
  *
  * So a location that has not moved must keep its row, and therefore its id.
  *
  * **And a location the source stopped offering keeps its row too.** Deleting
  * the row of a withdrawn point would take a curator's verdict on it and its
- * manual region assignments with it, which no later run can put back. Instead
+ * visits with it, which no later run can put back. Instead
  * the row is marked: `missing_since` records when a run first offered the experience
  * without it, `ordinal` goes to NULL because it has no place in a list it is
  * no longer in, and every reader-facing query passes it over. A source that
@@ -1274,8 +1272,8 @@ export async function writeExperienceLocations(
     // The keeping arm splits on whether the coordinate actually moved, which is what
     // makes `unchanged`'s promise below true again now that the arm adopts geometry.
     // Any non-zero distance counts: a region boundary is a line, so there is no
-    // distance small enough to be safe near one, and the row's `experience_location_regions`
-    // rows are the thing being answered for — not what a reader can see.
+    // distance small enough to be safe near one, and the place's regions are the
+    // thing being answered for — not what a reader can see.
     //
     // A claimed row is the exception, and it is the reason this predicate cannot be
     // `metres` alone any more. `metres` is the *pairing* distance — how far the

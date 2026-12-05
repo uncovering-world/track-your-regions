@@ -202,8 +202,8 @@ export interface UnescoApiRecord {
     lat: number;
     lon: number;
   };
+  /** The states parties' ISO alpha-2 codes, a list as JSON text: `'["FR", "BE"]'` (`parseDelimitedField`). */
   iso_codes?: string | string[];
-  states_names?: string | string[];
   /** The year, as a string: `"2003"`. Every scalar this portal sends is one. */
   date_inscribed?: string | number;
   /** `"True"` / `"False"` — the portal's booleans are strings. See `isSet`. */
@@ -251,7 +251,6 @@ export interface WikidataMuseum {
   description: string | null;
   lat: number | null;
   lon: number | null;
-  countryLabel: string | null;
   imageUrl: string | null;
   /** Every picture the item carries at its best rank, `imageUrl` among them (#1778). */
   itemPictures: readonly string[];
@@ -358,7 +357,6 @@ export interface LandmarkCast {
   name: string | null;
   lat: number;
   lon: number;
-  countryLabel: string | null;
 }
 
 /**
@@ -395,7 +393,6 @@ export interface WikidataLandmark {
    */
   makers?: Maker[];
   sitelinks: number;
-  countryLabel: string | null;
   /**
    * The type within the kind the run fills, in that kind's own vocabulary
    * (`@tyr/shared/placeTypes`). Parks & gardens' is here for its dry run
@@ -475,8 +472,6 @@ export interface ProcessedExperience {
   lon: number;
   /** `lat`/`lon` is the anchor of a place of several components, not its own coordinate (ADR-0095). */
   locationIsAnchor?: boolean;
-  countryCodes: string[];
-  countryNames: string[];
   imageUrl: string | null;
   /** Every picture the item that gave `imageUrl` carries at its best rank (#1778); absent with no item. */
   itemPictures?: readonly string[];

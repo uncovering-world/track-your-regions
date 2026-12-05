@@ -85,12 +85,15 @@ async function view(id: number, role: 'outline' | 'line', geom: string, source?:
   );
 }
 
-/** The place's point, standing in the fixture's region, and its place there as placement writes it. */
+/** The place's point, standing in the fixture's region, and its place there as placement writes it of its ground. */
 async function standsInRegion(id: number, at: [number, number], region = REGION): Promise<void> {
   await pool.query(
-    `WITH p AS (INSERT INTO experience_locations (experience_id, name, external_ref, ordinal, location, curation_state)
-                VALUES ($1::int, 'Point', 'Q' || $1::text, 1, ${point(at[0], at[1])}, 'auto') RETURNING id)
-     INSERT INTO experience_location_regions (location_id, region_id, assignment_type) SELECT p.id, $2, 'manual' FROM p`,
+    `INSERT INTO experience_locations (experience_id, name, external_ref, ordinal, location, curation_state)
+     VALUES ($1::int, 'Point', 'Q' || $1::text, 1, ${point(at[0], at[1])}, 'auto')`,
+    [id],
+  );
+  await pool.query(
+    `INSERT INTO experience_shape_regions (experience_id, region_id, basis) VALUES ($1, $2, 'point') ON CONFLICT DO NOTHING`,
     [id, region],
   );
   await pool.query('SELECT refresh_place_regions($1::int[])', [[id]]);

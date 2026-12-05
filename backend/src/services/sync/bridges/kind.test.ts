@@ -38,7 +38,7 @@ const trees: BridgeTrees = {
 };
 const entity = (qid: string, label: string, sitelinks: number): PoolEntity => ({
   qid, label, description: null, lat: 36.57, lon: 137.66, onEarth: true, imageUrl: null, itemPictures: [],
-  sitelinks, countryLabel: null, articleUrl: null, website: null,
+  sitelinks, articleUrl: null, website: null,
 });
 
 // A pool of 51 works the rule passes: the 97th and 98th percentiles are the

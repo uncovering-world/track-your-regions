@@ -32,12 +32,8 @@ type Call = [string, unknown[] | undefined];
 /** A client that answers the three reads the seed makes and swallows the rest. */
 function makeClient(sources: Array<{ id: number; kind_id: number }>) {
   const client = { query: vi.fn(), release: vi.fn() };
-  let nextLocationId = 100;
   client.query.mockImplementation(async (sql: string) => {
     if (/FROM experience_sources/.test(sql)) return { rows: sources };
-    if (/INSERT INTO experience_locations[\s\S]*RETURNING id/.test(sql)) {
-      return { rows: [{ id: nextLocationId++ }] };
-    }
     if (/INSERT INTO users/.test(sql)) return { rows: [{ id: 5 }] };
     return { rows: [] };
   });
@@ -117,17 +113,17 @@ describe('seedE2eFixture', () => {
       [9005, 'Q9005001', 'pending', false],
     ]);
 
-    // Every place is placed in the fixture region, by its row and by its point.
-    const pointPlacements = calls(client)
-      .filter(([sql]) => /INSERT INTO experience_location_regions/.test(sql));
-    expect(pointPlacements.map(([, params]) => params?.[0])).toEqual([100, 101, 102, 103, 104]);
-    expect(pointPlacements.map(([, params]) => params?.[1])).toEqual(Array(5).fill(E2E_REGION_ID));
-    // The place's rows are written from its point, as placement writes them (ADR-0197).
+    // Every place is placed in the fixture's world view by its coordinate, as
+    // placement places it (ADR-0232 decision 5).
+    const grounds = calls(client).filter(([sql]) => /refresh_place_shape_regions/.test(sql));
+    expect(grounds.map(([, params]) => params?.[0])).toEqual([9001, 9002, 9003, 9004, 9005]);
+    expect(grounds.map(([, params]) => params?.[1])).toEqual(Array(5).fill(E2E_WORLD_VIEW_ID));
+    // The place's rows are written from there (ADR-0197).
     const placements = calls(client).filter(([sql]) => /refresh_place_regions/.test(sql));
     expect(placements.map(([, params]) => params?.[0])).toEqual([9001, 9002, 9003, 9004, 9005]);
   });
 
-  it('seeds the refused point already marked, under the Aqueduct, with no placement', async () => {
+  it('seeds the refused point already marked, under the Aqueduct', async () => {
     const client = makeClient([{ id: 1, kind_id: 1 }]);
 
     await seedE2eFixture();
@@ -135,8 +131,6 @@ describe('seedE2eFixture', () => {
     const refused = calls(client).find(([sql]) => /refused_at/.test(sql));
     expect(refused?.[0]).toMatch(/VALUES \(\$1, \$2, 1, 'pending', NOW\(\)/);
     expect(refused?.[1]?.[0]).toBe(9003);
-    // The point's own INSERT does not return an id, so nothing can place it.
-    expect(refused?.[0]).not.toMatch(/RETURNING/);
   });
 
   it('seeds the curator verified, local, and assigned globally by themself', async () => {
