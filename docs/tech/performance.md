@@ -967,9 +967,10 @@ counts and the world points send the statements they sent before.
 
 The region's indexes carry the columns a region read takes from its rows
 (migration 212): `idx_experience_regions_region_rows` holds the place and
-its assignment type, `idx_experience_location_regions_region_rows` the
-point, each in place of the plain index on `region_id`. The locations
-read's `in_region` and its region rows are then read from the index:
+its assignment type, in place of the plain index on `region_id`; the point
+rows' index of the time went with `experience_location_regions` (migration
+290, ADR-0232 decision 5). The locations read's `in_region` and its region
+rows were then read from the index:
 Europe's locations read 148 → 136 ms, and the list, the counts, Italy and
 Lazio stay within a few milliseconds of where they were, measured with the
 migration's statements in a rolled-back transaction.
