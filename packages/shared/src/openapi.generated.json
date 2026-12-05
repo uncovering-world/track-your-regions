@@ -19356,6 +19356,103 @@
       "AdmissionFigures": {
         "type": "object",
         "properties": {
+          "decision": {
+            "type": "object",
+            "properties": {
+              "admitted": {
+                "type": "boolean"
+              },
+              "tier": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "world",
+                      "surroundings"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "below-world-bars",
+                      "admitted-by-a-mark",
+                      "kept-as-last-read",
+                      "admitted-surroundings",
+                      "stays-surroundings",
+                      "kept-surroundings-unread",
+                      "below-surroundings-cut",
+                      "under-surroundings-editions",
+                      "under-surroundings-readers",
+                      "too-few-neighbours",
+                      "needs-a-guide",
+                      "no-class",
+                      "not-this-kind",
+                      "another-kind",
+                      "no-kind-yet",
+                      "not-built",
+                      "not-a-place-to-visit",
+                      "no-coordinate",
+                      "off-earth",
+                      "inside-a-venue",
+                      "held-by",
+                      "part-of-a-whole",
+                      "folded-into",
+                      "container-unread",
+                      "typed-not-this-kind",
+                      "type-not-place",
+                      "placed-at-no-venue",
+                      "ambiguous-venue",
+                      "painting-share",
+                      "another-purpose",
+                      "nothing-to-judge",
+                      "site-not-venue",
+                      "kill-list",
+                      "not-a-museum-class",
+                      "works-unseen",
+                      "editorial",
+                      "no-row",
+                      "natural-history",
+                      "not-archaeology-museum",
+                      "antiquities-department",
+                      "below-line",
+                      "held-part",
+                      "in-use-today",
+                      "living-place",
+                      "no-ruin",
+                      "retreat-center",
+                      "tower-not-worship",
+                      "street-art-kind",
+                      "street-art-unmarked",
+                      "held-work",
+                      "named-by-category",
+                      "osm-site",
+                      "not-in-run",
+                      "curator",
+                      "no-longer-listed",
+                      "nothing-to-see"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "admitted",
+              "tier",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "description": "The saved decision, separate from whether the displayed measurements cross an entry line."
+          },
           "world": {
             "anyOf": [
               {
@@ -19602,6 +19699,61 @@
                     "type": "boolean",
                     "description": "Whether the venues were counted along the street's line, per 100 m, rather than around its point."
                   },
+                  "minimums": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "signal": {
+                          "type": "string",
+                          "enum": [
+                            "editions",
+                            "readers"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "line": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The saved minimum, never the current register substituted for a missing historic threshold."
+                        },
+                        "result": {
+                          "type": "string",
+                          "enum": [
+                            "passed",
+                            "failed",
+                            "notRead"
+                          ],
+                          "description": "Passed may follow from reaching a later check even where the numeric minimum was not saved."
+                        }
+                      },
+                      "required": [
+                        "signal",
+                        "value",
+                        "line",
+                        "result"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "description": "Mandatory checks before comparing with neighbours, in their execution order."
+                  },
                   "tests": {
                     "type": "array",
                     "items": {
@@ -19706,6 +19858,7 @@
                   "neighbours",
                   "tooFew",
                   "along",
+                  "minimums",
                   "tests"
                 ],
                 "additionalProperties": false
@@ -19744,6 +19897,7 @@
           }
         },
         "required": [
+          "decision",
           "world",
           "nearby",
           "languages"

@@ -64,13 +64,13 @@ export const NARROW = '@container (max-width: 560px)';
 
 /** The surroundings group's heading: what it compared the place against, or why it did not. */
 export function nearbyHeading(nearby: Nearby): string {
-  if (nearby.read === 'notNeeded') return 'Fame nearby: not needed, the world line let it in';
+  if (nearby.read === 'notNeeded') return 'Fame nearby: not needed for this decision';
   if (nearby.read === 'unread') return 'Fame nearby: not read for this place';
   const radius = nearby.radiusKm ?? 150;
   if (nearby.tooFew !== null) {
     return `Fame nearby: ${placesAround(nearby.neighbours)} of its kind within ${radius} km, fewer than the ${testFigure(nearby.tooFew)} it compares against`;
   }
-  if (nearby.tests.length > 0 && nearby.tests.every((test) => test.floor)) {
+  if (nearby.minimums.some(test => test.result === 'failed')) {
     return 'Fame nearby: not compared, it is under the least every place needs';
   }
   return nearby.best === null

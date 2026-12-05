@@ -10317,6 +10317,85 @@ export interface ReviewArticleLeads {
   leads: ReviewArticleLeadsLeadsItem[];
 }
 
+export type AdmissionFiguresDecisionTier = typeof AdmissionFiguresDecisionTier[keyof typeof AdmissionFiguresDecisionTier] | null;
+
+
+export const AdmissionFiguresDecisionTier = {
+  world: 'world',
+  surroundings: 'surroundings',
+} as const;
+
+export type AdmissionFiguresDecisionReason = typeof AdmissionFiguresDecisionReason[keyof typeof AdmissionFiguresDecisionReason] | null;
+
+
+export const AdmissionFiguresDecisionReason = {
+  'below-world-bars': 'below-world-bars',
+  'admitted-by-a-mark': 'admitted-by-a-mark',
+  'kept-as-last-read': 'kept-as-last-read',
+  'admitted-surroundings': 'admitted-surroundings',
+  'stays-surroundings': 'stays-surroundings',
+  'kept-surroundings-unread': 'kept-surroundings-unread',
+  'below-surroundings-cut': 'below-surroundings-cut',
+  'under-surroundings-editions': 'under-surroundings-editions',
+  'under-surroundings-readers': 'under-surroundings-readers',
+  'too-few-neighbours': 'too-few-neighbours',
+  'needs-a-guide': 'needs-a-guide',
+  'no-class': 'no-class',
+  'not-this-kind': 'not-this-kind',
+  'another-kind': 'another-kind',
+  'no-kind-yet': 'no-kind-yet',
+  'not-built': 'not-built',
+  'not-a-place-to-visit': 'not-a-place-to-visit',
+  'no-coordinate': 'no-coordinate',
+  'off-earth': 'off-earth',
+  'inside-a-venue': 'inside-a-venue',
+  'held-by': 'held-by',
+  'part-of-a-whole': 'part-of-a-whole',
+  'folded-into': 'folded-into',
+  'container-unread': 'container-unread',
+  'typed-not-this-kind': 'typed-not-this-kind',
+  'type-not-place': 'type-not-place',
+  'placed-at-no-venue': 'placed-at-no-venue',
+  'ambiguous-venue': 'ambiguous-venue',
+  'painting-share': 'painting-share',
+  'another-purpose': 'another-purpose',
+  'nothing-to-judge': 'nothing-to-judge',
+  'site-not-venue': 'site-not-venue',
+  'kill-list': 'kill-list',
+  'not-a-museum-class': 'not-a-museum-class',
+  'works-unseen': 'works-unseen',
+  editorial: 'editorial',
+  'no-row': 'no-row',
+  'natural-history': 'natural-history',
+  'not-archaeology-museum': 'not-archaeology-museum',
+  'antiquities-department': 'antiquities-department',
+  'below-line': 'below-line',
+  'held-part': 'held-part',
+  'in-use-today': 'in-use-today',
+  'living-place': 'living-place',
+  'no-ruin': 'no-ruin',
+  'retreat-center': 'retreat-center',
+  'tower-not-worship': 'tower-not-worship',
+  'street-art-kind': 'street-art-kind',
+  'street-art-unmarked': 'street-art-unmarked',
+  'held-work': 'held-work',
+  'named-by-category': 'named-by-category',
+  'osm-site': 'osm-site',
+  'not-in-run': 'not-in-run',
+  curator: 'curator',
+  'no-longer-listed': 'no-longer-listed',
+  'nothing-to-see': 'nothing-to-see',
+} as const;
+
+/**
+ * The saved decision, separate from whether the displayed measurements cross an entry line.
+ */
+export type AdmissionFiguresDecision = {
+  admitted: boolean;
+  tier: AdmissionFiguresDecisionTier;
+  reason: AdmissionFiguresDecisionReason;
+};
+
 /**
  * What the test reads: Wikipedia editions, readers a year, the Wikivoyage editions that use the place, or the cafés, restaurants and bars around it (per 100 m where `along`).
  */
@@ -10406,6 +10485,35 @@ export const AdmissionFiguresNearbyRead = {
   unread: 'unread',
 } as const;
 
+export type AdmissionFiguresNearbyMinimumsItemSignal = typeof AdmissionFiguresNearbyMinimumsItemSignal[keyof typeof AdmissionFiguresNearbyMinimumsItemSignal];
+
+
+export const AdmissionFiguresNearbyMinimumsItemSignal = {
+  editions: 'editions',
+  readers: 'readers',
+} as const;
+
+/**
+ * Passed may follow from reaching a later check even where the numeric minimum was not saved.
+ */
+export type AdmissionFiguresNearbyMinimumsItemResult = typeof AdmissionFiguresNearbyMinimumsItemResult[keyof typeof AdmissionFiguresNearbyMinimumsItemResult];
+
+
+export const AdmissionFiguresNearbyMinimumsItemResult = {
+  passed: 'passed',
+  failed: 'failed',
+  notRead: 'notRead',
+} as const;
+
+export type AdmissionFiguresNearbyMinimumsItem = {
+  signal: AdmissionFiguresNearbyMinimumsItemSignal;
+  value: number | null;
+  /** The saved minimum, never the current register substituted for a missing historic threshold. */
+  line: number | null;
+  /** Passed may follow from reaching a later check even where the numeric minimum was not saved. */
+  result: AdmissionFiguresNearbyMinimumsItemResult;
+};
+
 /**
  * What the test reads: Wikipedia editions, readers a year, the Wikivoyage editions that use the place, or the cafés, restaurants and bars around it (per 100 m where `along`).
  */
@@ -10459,6 +10567,8 @@ export type AdmissionFiguresNearby = {
   tooFew: number | null;
   /** Whether the venues were counted along the street's line, per 100 m, rather than around its point. */
   along: boolean;
+  /** Mandatory checks before comparing with neighbours, in their execution order. */
+  minimums: AdmissionFiguresNearbyMinimumsItem[];
   tests: AdmissionFiguresNearbyTestsItem[];
 } | null;
 
@@ -10474,6 +10584,8 @@ export type AdmissionFiguresLanguagesItem = {
  * The tests a kind's rule weighed a membership by (#2179), each against its line and the kind's best-known place.
  */
 export interface AdmissionFigures {
+  /** The saved decision, separate from whether the displayed measurements cross an entry line. */
+  decision: AdmissionFiguresDecision;
   /** The world tier's tests against the bars of the run that judged it (#2179); null where no run read them. */
   world: AdmissionFiguresWorld;
   /** The surroundings tier, for a kind that has one; null otherwise. */

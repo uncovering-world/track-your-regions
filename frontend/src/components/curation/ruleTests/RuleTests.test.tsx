@@ -16,6 +16,7 @@ import { RuleTests } from './RuleTests';
  * list. The best-known places are dev's.
  */
 const CATHEDRAL_SQUARE: AdmissionFigures = {
+  decision: { admitted: true, tier: 'world', reason: null },
   world: {
     tests: [
       { signal: 'editions', value: 15, line: 15, passed: true, best: { value: 99, name: 'Red Square (Moscow)' } },
@@ -24,7 +25,7 @@ const CATHEDRAL_SQUARE: AdmissionFigures = {
     named: { guide: false, guides: 0, atlas: null, atlasUrl: null, heritage: null, readersLine: 10_715, passed: false },
     year: '2025-11 to 2026-10',
   },
-  nearby: { read: 'notNeeded', radiusKm: null, best: null, neighbours: null, tooFew: null, along: false, tests: [] },
+  nearby: { read: 'notNeeded', radiusKm: null, best: null, neighbours: null, tooFew: null, along: false, minimums: [], tests: [] },
   languages: [
     { host: 'ru', title: 'Соборная площадь (Москва)', url: 'https://ru.wikipedia.org/wiki/Соборная_площадь_(Москва)' },
     { host: 'en', title: 'Cathedral Square, Moscow', url: 'https://en.wikipedia.org/wiki/Cathedral_Square,_Moscow' },
@@ -33,6 +34,7 @@ const CATHEDRAL_SQUARE: AdmissionFigures = {
 };
 
 const AQUA_CLAUDIA: AdmissionFigures = {
+  decision: { admitted: false, tier: 'world', reason: 'below-world-bars' },
   world: {
     tests: [
       { signal: 'editions', value: 24, line: 34, passed: false, best: { value: 159, name: 'Louvre Museum' } },
@@ -42,7 +44,7 @@ const AQUA_CLAUDIA: AdmissionFigures = {
     year: '2025-11 to 2026-10',
   },
   nearby: {
-    read: 'read', radiusKm: 150, best: 10, neighbours: 412, tooFew: null, along: false,
+    read: 'read', radiusKm: 150, best: 10, neighbours: 412, tooFew: null, along: false, minimums: [],
     tests: [
       { signal: 'editions', value: 24, median: 61, line: 61, passed: false, floor: false, best: { value: 159, name: 'Louvre Museum' } },
       { signal: 'readers', value: 45_185, median: 236_000, line: 354_000, passed: false, floor: false, best: null },
@@ -85,7 +87,7 @@ describe("a kind's rule as tests", () => {
     )).toBeInTheDocument();
     expect(screen.getByText('line 43,243')).toBeInTheDocument();
     expect(screen.getByText('Readers are counted from November 2025 to October 2026.')).toBeInTheDocument();
-    expect(screen.getByText('Fame nearby: not needed, the world line let it in')).toBeInTheDocument();
+    expect(screen.getByText('Fame nearby: not needed for this decision')).toBeInTheDocument();
   });
 
   it('lists the Wikipedia languages, each in its own words and linking its article', () => {
@@ -108,7 +110,9 @@ describe("a kind's rule as tests", () => {
     // Not asked is a dash in the box, never the empty box of a "no".
     expect(screen.getByText('Atlas Obscura: not asked').previousElementSibling).toHaveTextContent('–');
     expect(screen.getByRole('button', { name: 'when Atlas Obscura is asked' })).toBeInTheDocument();
-    expect(screen.getByText('With one of these, 10,715 readers a year would do')).toBeInTheDocument();
+    expect(screen.getByText('Readers with a guide or list: 24,820, at least 10,715, passed. The best known of the kind, Avenue des Champs-Élysées, has 758,432.')).toBeInTheDocument();
+    expect(screen.getByText('Guide or list + readership').parentElement?.firstElementChild).toHaveTextContent('–');
+    expect(screen.getByText('Readers with a guide or list').parentElement?.firstElementChild).toHaveTextContent('✓');
     // Squares & streets reads no World Heritage mark.
     expect(screen.queryByText('On the World Heritage List')).toBeNull();
   });
@@ -162,12 +166,61 @@ describe("a kind's rule as tests", () => {
     expect(screen.getByText('Atlas Obscura lists it')).toBeInTheDocument();
   });
 
+  it('keeps the failed world step and all its figures independently reopenable', () => {
+    renderTests(AQUA_CLAUDIA, 'Aqua Claudia');
+    expect(screen.getByText('Continued to nearby')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Hide 1. world selection figures' }));
+    expect(screen.getByText('Continued to nearby')).toBeInTheDocument();
+    expect(screen.queryByText('line 147,700')).toBeNull();
+    expect(screen.getByText('line 354,000')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Show 1. world selection figures' }));
+    expect(screen.getByText('line 147,700')).toBeInTheDocument();
+    expect(screen.getByText('at least 24,927')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '0 Wikivoyage editions, the Wikivoyage articles about Aqua Claudia' })).toBeInTheDocument();
+  });
+
+  it('separates all mandatory minimums from alternative comparisons and marks the guide route', () => {
+    renderTests({
+      ...AQUA_CLAUDIA,
+      decision: { admitted: true, tier: 'surroundings', reason: 'admitted-surroundings' },
+      nearby: {
+        ...AQUA_CLAUDIA.nearby!,
+        minimums: [
+          { signal: 'editions', value: 24, line: null, result: 'passed' },
+          { signal: 'readers', value: 45_185, line: null, result: 'passed' },
+        ],
+        tests: AQUA_CLAUDIA.nearby!.tests.map(test => test.signal === 'guides' ? { ...test, value: 2, passed: true } : test),
+      },
+    }, 'Nearby candidate');
+    expect(screen.getByText('Required minimums: ALL must pass')).toBeInTheDocument();
+    expect(screen.getByText('Comparison with neighbours: any ONE must pass')).toBeInTheDocument();
+    expect(screen.getAllByText('Passed before comparison. The numeric minimum was not saved.')).toHaveLength(2);
+    expect(screen.getByText('Qualifying route')).toBeInTheDocument();
+    expect(screen.getByText('Wikivoyage guides: 2, line 1, passed. The best known of the kind, Machu Picchu, has 15.')).toBeInTheDocument();
+    expect(screen.queryByText('at least 3,000')).toBeNull();
+  });
+
+  it('shows the saved failed minimum and distinguishes an unreached check from a failed one', () => {
+    renderTests({
+      ...AQUA_CLAUDIA,
+      decision: { admitted: false, tier: 'surroundings', reason: 'under-surroundings-editions' },
+      nearby: { ...AQUA_CLAUDIA.nearby!, tests: [], minimums: [
+        { signal: 'editions', value: 1, line: 2, result: 'failed' },
+        { signal: 'readers', value: null, line: null, result: 'notRead' },
+      ] },
+    }, 'Candidate below the language minimum');
+    expect(screen.getByText('Stopped at a minimum')).toBeInTheDocument();
+    expect(screen.getByText('at least 2')).toBeInTheDocument();
+    expect(screen.getByText('Minimum Readers a year: not checked.')).toBeInTheDocument();
+    expect(screen.queryByText('Comparison with neighbours: any ONE must pass')).toBeNull();
+  });
+
   it('is the claim alone until the figures come, and for a kind with no tiers', () => {
     const { unmount } = renderTests(undefined, 'Aqua Claudia');
     expect(screen.getByText('The claim')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /the rule’s tests/ })).toBeNull();
     unmount();
-    renderTests({ world: null, nearby: null, languages: [] }, 'Aqua Claudia');
+    renderTests({ decision: { admitted: false, tier: null, reason: null }, world: null, nearby: null, languages: [] }, 'Aqua Claudia');
     expect(screen.queryByRole('button', { name: /the rule’s tests/ })).toBeNull();
   });
 });

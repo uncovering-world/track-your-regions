@@ -112,7 +112,7 @@ function curatorLine(code: AdmissionWhy['code'] | null, keptOut: KeptOutBy | nul
 type Words = (evidence: AdmissionWhy['evidence'], context: Pick<AdmissionContext, 'name' | 'kindNoun'>) => AdmissionLine;
 const LINES: { [Code in AdmissionWhy['code']]: Words } = {
   'below-world-bars': () => ({ text: 'Below the bars a place needs to be in this kind worldwide.' }),
-  'admitted-by-a-mark': () => ({ text: 'In by a guide’s or a list’s mark alone, under the bars for editions and readers.' }),
+  'admitted-by-a-mark': () => ({ text: 'In by a guide or list and its readership minimum.' }),
   'kept-as-last-read': (e) => ({
     text: `Kept as it was last read, since this run could not read its ${text(e.unread) ?? 'figures'}.`,
   }),

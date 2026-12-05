@@ -31,6 +31,8 @@ import { SPOKEN_ONLY } from '../../shared/CopyButton';
 import { GuideArticlesButton } from '../../shared/GuideArticlesButton';
 import { HelpHint } from '../HelpHint';
 import { HeatStrip } from './HeatStrip';
+import { RuleStage } from './RuleStage';
+import { nearbyOutcome, worldOutcome } from './decisionWords';
 import { LanguagesButton } from './LanguagesButton';
 import { NARROW, TEST_NAMES, VENUES_ALONG, hasTests, nearbyHeading, overTheWorldLine, testFigure } from './ruleTestWords';
 
@@ -124,12 +126,17 @@ function Ticked({ on, children }: { on: boolean | null; children: ReactNode }) {
 }
 
 /** Whether a guide or a list names the place, and the readers a year either lets it in at. */
-function NamedRow({ named, name, membershipId }: { named: World['named']; name: string; membershipId: number | null }) {
+function NamedRow({ world, name, membershipId }: { world: World; name: string; membershipId: number | null }) {
+  const { named } = world;
+  const readers = world.tests.find(test => test.signal === 'readers');
+  const readersPassed = readers?.value != null && named.readersLine !== null && readers.value >= named.readersLine;
   const atlasPage = safeHref(named.atlasUrl);
   return (
+    <>
     <Box sx={ROW}>
-      <TestName passed={named.passed}>Named by a travel guide or a list</TestName>
+      <TestName passed={named.passed}>Guide or list + readership</TestName>
       <Stack spacing={0.75} sx={{ gridColumn: 'span 2', [NARROW]: { gridColumn: '1 / -1' }, py: 0.5 }}>
+        <Typography variant="caption" color="text.secondary">A mark below AND the readership minimum are required.</Typography>
         <Ticked on={named.guide}>
           A Wikivoyage guide uses it
           {named.guides !== null && membershipId !== null && (
@@ -157,9 +164,15 @@ function NamedRow({ named, name, membershipId }: { named: World['named']; name: 
         {named.heritage !== null && <Ticked on={named.heritage}>On the World Heritage List</Ticked>}
       </Stack>
       <Typography component="span" variant="caption" color="text.secondary" sx={{ [NARROW]: { gridColumn: '1 / -1' } }}>
-        {named.readersLine === null ? '' : `With one of these, ${testFigure(named.readersLine)} readers a year would do`}
+        One of these marks
       </Typography>
     </Box>
+    <Box sx={ROW}>
+      <TestName passed={readersPassed}>Readers with a guide or list</TestName>
+      <HeatStrip name="Readers with a guide or list" value={readers?.value ?? null} line={named.readersLine}
+        best={readers?.best ?? null} passed={readersPassed} lineWords="at least" />
+    </Box>
+    </>
   );
 }
 
@@ -172,6 +185,7 @@ function WorldGroup({ world, figures, name, membershipId }: {
         <span>Fame in the world</span>
         <HelpHint text="Each strip runs from 0 to the best-known place of the kind, on a log scale." label="how the strips are drawn" />
       </Stack>
+      <Typography variant="caption" color="text.secondary">Any ONE route below is enough for world selection.</Typography>
       {world.tests.map((test) => (
         <Box key={test.signal} sx={ROW}>
           <TestName passed={test.passed}>{TEST_NAMES[test.signal]}</TestName>
@@ -188,7 +202,7 @@ function WorldGroup({ world, figures, name, membershipId }: {
           />
         </Box>
       ))}
-      <NamedRow named={world.named} name={name} membershipId={membershipId} />
+      <NamedRow world={world} name={name} membershipId={membershipId} />
       {world.year && (
         <Typography variant="caption" color="text.secondary" component="p" sx={{ mt: 0.5 }}>
           Readers are counted from {readershipYearWords(world.year)}.
@@ -198,23 +212,63 @@ function WorldGroup({ world, figures, name, membershipId }: {
   );
 }
 
+function minimumWords(test: Nearby['minimums'][number]): string {
+  if (test.result === 'notRead') return 'Not checked after the earlier minimum failed.';
+  if (test.result === 'failed') return 'Below the required minimum.';
+  if (test.line === null) return 'Passed before comparison. The numeric minimum was not saved.';
+  return 'Minimum passed.';
+}
+
+function comparisonWords(test: Nearby['tests'][number]): string {
+  if (test.passed) return 'Qualifying route';
+  if (test.line === null) return 'Not compared';
+  return test.value === null ? 'Value not recorded' : 'Below the line';
+}
+
 function NearbyGroup({ nearby }: { nearby: Nearby }) {
-  const tests = nearby.read === 'read' ? nearby.tests.filter((test) => test.value !== null || test.line !== null) : [];
+  const tests = nearby.read === 'read' ? nearby.tests : [];
   return (
     <>
       <Typography sx={GROUP}>{nearbyHeading(nearby)}</Typography>
+      {nearby.minimums.length > 0 && (
+        <>
+          <Typography sx={GROUP}>Required minimums: ALL must pass</Typography>
+          {nearby.minimums.map(test => (
+            <Box key={test.signal}>
+              <Box sx={ROW}>
+                <TestName passed={test.result === 'passed'}>{TEST_NAMES[test.signal]}</TestName>
+                <HeatStrip name={`Minimum ${TEST_NAMES[test.signal]}`} value={test.value} line={test.line}
+                  best={nearby.tests.find(row => row.signal === test.signal)?.best ?? null}
+                  missingValueWords={test.result === 'notRead' ? 'not checked' : 'not recorded'}
+                  passed={test.result === 'passed'} lineWords="at least" />
+              </Box>
+              <Typography variant="caption" color="text.secondary" component="p">
+                {minimumWords(test)}
+              </Typography>
+            </Box>
+          ))}
+        </>
+      )}
+      {tests.length > 0 && <Typography sx={GROUP}>Comparison with neighbours: any ONE must pass</Typography>}
       {tests.map((test) => {
         const testName = test.signal === 'venues' && nearby.along ? VENUES_ALONG : TEST_NAMES[test.signal];
         return (
           <Box key={test.signal} sx={ROW}>
-            <TestName passed={test.passed}>{testName}</TestName>
+            <TestName passed={test.passed}>
+              <Box component="span">
+                {testName}
+                <Typography component="span" variant="caption" color="text.secondary" sx={{ display: 'block' }}>
+                  {comparisonWords(test)}
+                </Typography>
+              </Box>
+            </TestName>
             <HeatStrip
               name={testName}
               value={test.value}
               line={test.line}
               best={test.best}
               passed={test.passed}
-              lineWords={test.floor ? 'at least' : 'line'}
+              lineWords="line"
             />
           </Box>
         );
@@ -251,8 +305,16 @@ export function RuleTests({ summary, figures, name, membershipId }: {
       </Stack>
       {open && (
         <Box sx={{ minWidth: 0 }}>
-          {world && <WorldGroup world={world} figures={figures} name={name} membershipId={membershipId} />}
-          {nearby && <NearbyGroup nearby={nearby} />}
+          {world && (
+            <RuleStage title="1. World selection" outcome={worldOutcome(figures)}>
+              <WorldGroup world={world} figures={figures} name={name} membershipId={membershipId} />
+            </RuleStage>
+          )}
+          {nearby && (
+            <RuleStage title="2. Nearby selection" outcome={nearbyOutcome(figures)}>
+              <NearbyGroup nearby={nearby} />
+            </RuleStage>
+          )}
         </Box>
       )}
     </Box>

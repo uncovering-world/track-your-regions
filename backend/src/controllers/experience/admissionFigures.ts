@@ -36,6 +36,7 @@ import { yearInWordsSql } from '../../services/sync/places/worldMemory.js';
 import { editionHost, editionUrl } from '../../services/wikipediaEditionNames.js';
 import type { guideArticlesParamSchema } from '../../types/guideArticlesSchema.js';
 import { shownToCallerSql, type CallerParams } from './partRecordRead.js';
+import { admissionMinimums } from './admissionMinimums.js';
 
 /** Something that answers a query: the pool, or a client inside a transaction. */
 interface Queryable {
@@ -162,14 +163,13 @@ function nearbyOf(row: FiguresRow): AdmissionFigures['nearby'] {
   const code = nearbyCode(row);
   if (code === null) {
     const notNeeded = row.admission === 'admitted' && row.tier === 'world';
-    return { read: notNeeded ? 'notNeeded' : 'unread', radiusKm: null, best: null, neighbours: null, tooFew: null, along: false, tests: [] };
+    return { read: notNeeded ? 'notNeeded' : 'unread', radiusKm: null, best: null, neighbours: null, tooFew: null, along: false, minimums: [], tests: [] };
   }
-  const base = { radiusKm: asCount(evidence.radius), best: asCount(evidence.best), neighbours: asCount(evidence.neighbours), tooFew: null, along: false };
-  const floorTest = (signal: 'editions' | 'readers') => ({
-    signal, value: asCount(evidence[signal]), median: null, line: asCount(evidence.floor), passed: false, floor: true, best: row.best[signal],
-  });
-  if (code === 'under-surroundings-editions') return { ...base, read: 'read', tests: [floorTest('editions')] };
-  if (code === 'under-surroundings-readers') return { ...base, read: 'read', tests: [floorTest('readers')] };
+  const base = {
+    radiusKm: asCount(evidence.radius), best: asCount(evidence.best), neighbours: asCount(evidence.neighbours),
+    tooFew: null, along: false, minimums: admissionMinimums(code, evidence),
+  };
+  if (base.minimums.some(test => test.result === 'failed')) return { ...base, read: 'read', tests: [] };
   if (code === 'too-few-neighbours') return { ...base, read: 'read', tooFew: asCount(evidence.floor), tests: [] };
   const by = Array.isArray(evidence.by) ? evidence.by : [];
   const along = typeof evidence.venuesAlongMetres === 'number';
@@ -250,6 +250,7 @@ export async function readAdmissionFigures(
   const row = found.rows[0];
   if (!row) return null;
   return {
+    decision: { admitted: row.admission === 'admitted', tier: row.tier, reason: row.admission_code },
     world: worldOf(row, placeOf(row)),
     nearby: nearbyOf(row),
     languages: row.languages.map(({ wiki, title }) => ({ host: editionHost(wiki), title, url: editionUrl(wiki, title) })),

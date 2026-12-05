@@ -157,6 +157,7 @@ describe('the figures a kind\'s rule weighed a membership by', () => {
     const figures = await readAdmissionFigures(db, memberships.aqua, admin());
     // Archaeology's best-known places are whatever else the lane's database holds of the kind: not this spec's to say.
     expect(figures).toMatchObject({
+      decision: { admitted: false, tier: 'world', reason: 'below-world-bars' },
       world: {
         tests: [
           { signal: 'editions', value: 24, line: 34, passed: false },
@@ -168,6 +169,10 @@ describe('the figures a kind\'s rule weighed a membership by', () => {
       },
       nearby: {
         read: 'read', radiusKm: 150, best: 10, neighbours: 412, tooFew: null, along: false,
+        minimums: [
+          { signal: 'editions', value: 24, line: null, result: 'passed' },
+          { signal: 'readers', value: 45_185, line: null, result: 'passed' },
+        ],
         tests: [
           { signal: 'editions', value: 24, median: 61, line: 61, passed: false, floor: false },
           { signal: 'readers', value: 45_185, median: 236_000, line: 354_000, passed: false, floor: false },

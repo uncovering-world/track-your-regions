@@ -16,6 +16,7 @@
  */
 
 import { z } from 'zod/v4';
+import { ADMISSION_CODES } from '@tyr/shared/admission';
 
 const count = z.number().int().nonnegative();
 const figure = z.number().nonnegative();
@@ -73,6 +74,12 @@ const Nearby = z.strictObject({
   neighbours: count.nullable().describe('The places of its own density within the radius.'),
   tooFew: count.nullable().describe('The fewest places around a test reads, where there were fewer; null otherwise.'),
   along: z.boolean().describe('Whether the venues were counted along the street\'s line, per 100 m, rather than around its point.'),
+  minimums: z.array(z.strictObject({
+    signal: z.enum(['editions', 'readers']),
+    value: figure.nullable(),
+    line: figure.nullable().describe('The saved minimum, never the current register substituted for a missing historic threshold.'),
+    result: z.enum(['passed', 'failed', 'notRead']).describe('Passed may follow from reaching a later check even where the numeric minimum was not saved.'),
+  })).describe('Mandatory checks before comparing with neighbours, in their execution order.'),
   tests: z.array(NearbyTest),
 }).nullable().describe('The surroundings tier, for a kind that has one; null otherwise.');
 
@@ -83,6 +90,11 @@ const Language = z.strictObject({
 });
 
 export const AdmissionFigures = z.strictObject({
+  decision: z.strictObject({
+    admitted: z.boolean(),
+    tier: z.enum(['world', 'surroundings']).nullable(),
+    reason: z.enum(ADMISSION_CODES).nullable(),
+  }).describe('The saved decision, separate from whether the displayed measurements cross an entry line.'),
   world: z.strictObject({
     tests: z.array(WorldTest).describe('Wikipedia editions and readers a year, each against its bar.'),
     named: NamedTest,

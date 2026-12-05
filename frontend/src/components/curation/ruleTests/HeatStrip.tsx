@@ -44,11 +44,14 @@ export interface HeatStripProps {
   lineWords: string;
   /** The figure above the dot where it is more than a figure: the button that opens its list. */
   valueLabel?: ReactNode;
+  /** A missing saved figure differs from a check the rule never reached. */
+  missingValueWords?: string;
 }
 
 /** The sentence a screen reader reads for the strip. */
-function stripSentence({ name, value, line, best, passed, lineWords }: HeatStripProps): string {
-  const place = value === null ? 'not read' : testFigure(value);
+function stripSentence(props: HeatStripProps): string {
+  const { name, value, line, best, passed, lineWords } = props;
+  const place = value === null ? props.missingValueWords ?? 'not read' : testFigure(value);
   const against = line === null ? '' : `, ${lineWords} ${testFigure(line)}`;
   const top = best ? `. The best known of the kind, ${best.name}, has ${testFigure(best.value)}` : '';
   return `${name}: ${place}${against}${passed ? ', passed' : ''}${top}.`;
@@ -94,7 +97,7 @@ export function HeatStrip(props: HeatStripProps) {
           position: 'absolute', left: percent(at ?? 0), top: -2, fontSize: 12.5, fontWeight: 700,
           whiteSpace: 'nowrap', transform: anchored(at ?? 0), lineHeight: 1.3,
         }}>
-          {valueLabel ?? <span aria-hidden>{value === null ? 'not read' : testFigure(value)}</span>}
+          {valueLabel ?? <span aria-hidden>{value === null ? props.missingValueWords ?? 'not read' : testFigure(value)}</span>}
         </Box>
       </Box>
       <Typography component="span" variant="caption" color="text.secondary" aria-hidden sx={{
