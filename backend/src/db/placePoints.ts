@@ -1,27 +1,18 @@
 /**
- * The points a place shows: its own, and the points of its leaves, the places
- * at the bottom of its parts (ADR-0100, ADR-0211). A component of a serial
- * site is a part place with one point, and the site shows it on its map, in
- * its count of places and in a traveller's progress through it, as it shows
- * its own. A whole nested in another is shown by its leaves too: Fujisan, once
- * a curator nests the Oshino Hakkai ponds under an Oshino Hakkai of their own,
- * shows the eight ponds, the places its count counts (`whole_leaves`,
- * ADR-0206), and the springs' own point only on the springs' own card. For a
- * whole none of whose parts is a whole, its leaves are its parts.
- *
- * Every reader of "the points of a place" composes this module and never
- * reads `experience_locations` by `experience_id` alone, so a component moving
- * into a part place changes nothing a reader sees. A place shows its own
- * points and its leaves' points: this module is the one statement of that
- * rule, in the three shapes a read takes. A place's regions are not read from
+ * The stored points a place shows: its own, and the points of its leaves, the
+ * places at the bottom of its parts (ADR-0100, ADR-0211). A reader is no
+ * longer told where a place is by its points: a place is one pin, and a whole
+ * its leaves' pins (ADR-0232 decision 3, `placePins.ts`). The points are what
+ * a source's run writes and a curator judges, so this module is the rule for
+ * the writers, the review queue, the Catalogue Checks and the curator's point
+ * screens, which still correct a point by its id (`GET /:id/points`) until
+ * they are keyed to the place (#2652). A place's regions are not read from
  * points: a place is placed by its own ground (`db/init/09-placement.sql`).
  *
- * - `overPlacePoints` writes a reader's query once per arm and unions the arms
- *   at the top of the statement, for a read over many places (a region's
- *   points). Each arm is planned on its own, as the read was before parts
- *   existed: joined inside a query, one union of both arms made the planner
- *   sort every point of the catalogue before the region filter, 30 ms more on
- *   Italy's locations read on 2026-10-13.
+ * - `overPlacePoints` writes a query once per arm and unions the arms at the
+ *   top of the statement, for a read over many places. Each arm is planned on
+ *   its own: one union of both arms made the planner sort every point of the
+ *   catalogue before the filter.
  * - `placePointsSql` is the same rule as a derived table of (place, point),
  *   for a read about one place, where the place's id reaches both arms.
  * - `madeOfSql` and `shownBySql` are the rule for places already known (a
@@ -29,17 +20,13 @@
  *   their parts, and a point whose own place is one of them.
  *
  * A read about one place that comes from an outer row takes the arms as well:
- * `pointsShownSql` is them as a table of the place's points,
- * `somePointShownSql` as a test that one of them meets a condition, and
- * `wholeFocusSql` as the frame of a whole's points.
+ * `pointsShownSql` is them as a table of the place's points, and
+ * `somePointShownSql` as a test that one of them meets a condition.
  *
  * Read the other way, from a point to the places that show it:
  * `withWholesSql` adds the wholes of given places, `wholeOfSql` names the
  * whole of a part, and `answeringPlaceSql` names the one place a curator's
  * write on a point is judged and locked under.
- *
- * A traveller's visits read the same rule through `db/visits.ts`: a point
- * counts as visited when its own place is.
  */
 
 import { claimedSql } from './claims.js';
@@ -67,7 +54,7 @@ export interface PlacePointArm {
  * whole's leaves are read from `whole_leaves`, at any depth, never from its
  * direct parts, so a nested whole is shown by the places its count counts.
  */
-export const PLACE_POINT_ARMS: readonly PlacePointArm[] = [
+const PLACE_POINT_ARMS: readonly PlacePointArm[] = [
   {
     from: 'experience_locations el JOIN experiences e ON e.id = el.experience_id',
     placeId: 'el.experience_id',
@@ -254,30 +241,6 @@ export function pointsShownSql(place: string, point = 'el'): string {
         SELECT ${ofLeaf}.* FROM whole_leaves ${link}
           JOIN experience_locations ${ofLeaf} ON ${ofLeaf}.experience_id = ${link}.leaf_id
          WHERE ${link}.whole_id = ${place}) AS ${point}`;
-}
-
-/**
- * Where the whole `place` is (#2122), as a json object `{bbox, anchorPoint}`
- * over the points it shows that `shown` admits (a predicate over the point
- * alias it is given), or NULL where it shows none. A whole has no coordinate
- * of its own: a reader is sent to its places, and a map frames it by them.
- *
- * Measured by `geometry_focus()`, the one rule a region's frame is measured
- * by, so a whole whose places lie either side of the antimeridian is a
- * window across it (`west > east`, with the anchor in it) rather than the
- * world, and one spread past `near_global_deg()` keeps the plain box. Nothing
- * in TypeScript decides it again (`regionFocusAntimeridian.test.ts`). Its
- * degrees are sent to six places, about 11 cm, since what `geometry_focus()`
- * snaps to 1e-9 comes out of the float arithmetic as `37.383833333000005`.
- */
-export function wholeFocusSql(place: string, shown: (point: string) => string): string {
-  const degrees = (value: string) => `round(${value}::numeric, 6)`;
-  return `(SELECT json_build_object(
-             'bbox', json_build_array(${['west', 'south', 'east', 'north'].map(edge => degrees(`wf.${edge}`)).join(', ')}),
-             'anchorPoint', json_build_array(${degrees('wf.center_lng')}, ${degrees('wf.center_lat')}))
-           FROM geometry_focus((SELECT ST_Collect(wf_el.location) FROM ${pointsShownSql(place, 'wf_el')}
-                                 WHERE ${shown('wf_el')})) wf
-          WHERE wf.west IS NOT NULL)`;
 }
 
 /**

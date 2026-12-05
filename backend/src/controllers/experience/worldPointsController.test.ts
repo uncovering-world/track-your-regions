@@ -17,9 +17,10 @@
  * the map's first screen instead of 37 kB, and nothing on screen would look
  * wrong.
  *
- * **One row per point**, whichever arm reads it: a part that is a place of
- * another kind too is read by its own arm and by its whole's, and two rows
- * would be two pins on one spot, with the heat counting it twice.
+ * **One row per place**, whichever arm reads it (ADR-0232 decision 3): a part
+ * that is a place of another kind too is read by its own arm and by its
+ * whole's, and two rows would be two pins on one spot, with the heat counting
+ * it twice. No arm reads a stored point: a place holds one coordinate.
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -29,11 +30,11 @@ vi.mock('../../db/index.js', () => ({
 }));
 
 import { pool } from '../../db/index.js';
-import { offeredLocationSql, publishedContentSql } from '../../db/readerPredicates.js';
+import { hasPinSql } from '../../db/readerPredicates.js';
 import { placeKindsSql, placeShownSql, shownKindsByPlaceSql } from '../../db/membership.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceReadRoutes } from '../../routes/experienceRoutes.js';
-import { pointRoughSql } from '../../db/placePoints.js';
+import { pinRoughSql } from '../../db/placePins.js';
 
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
 
@@ -65,8 +66,8 @@ describe('getWorldPoints', () => {
 
   describe('what a stranger may read', () => {
     it.each([
-      ['the source still offers the point, and it stands', () => offeredLocationSql('el')],
-      ['a curator has looked at the point', () => publishedContentSql('el')],
+      ['the place holds a pin', () => hasPinSql('e')],
+      ['a leaf of a whole is one a reader is shown, as its count counts it', () => `wl.offered AND ${hasPinSql('lf')}`],
       ['some membership of it is admitted, passed, standing and not crowded out', () => placeShownSql('e')],
     ])('asks whether %s', async (_question, fragment) => {
       const { sql } = await ask();
@@ -103,7 +104,7 @@ describe('getWorldPoints', () => {
     });
 
     it('is one envelope for an ordinary box', async () => {
-      // Once per arm of the union: a place's own points and its parts' (ADR-0100).
+      // Once per arm of the union: a place's own pin and its leaves' (ADR-0211).
       const { sql, params } = await ask({ bbox: '-10,35,30,60' });
       expect(sql.match(/ST_MakeEnvelope/g)).toHaveLength(2);
       expect(params).toEqual([-10, 35, 30, 60]);
@@ -139,7 +140,7 @@ describe('getWorldPoints', () => {
 
     it('sends a marker what a pin needs: its identity, its name, its colour', async () => {
       const { sql } = await ask({ detail: 'markers' });
-      for (const column of ['id AS location_id', 'experience_id', 'AS location_name',
+      for (const column of ['e.id AS place_id', 'AS experience_id', 'AS place_name',
         'e.name AS experience_name', 'm.kind_id', 'm.type']) {
         expect(sql).toContain(column);
       }
@@ -159,18 +160,19 @@ describe('getWorldPoints', () => {
       expect((await ask()).sql).not.toContain(' wk ');
     });
 
-    it("reads whether a marker's point is placed only roughly, and an overview one's never (#1912)", async () => {
-      expect((await ask({ detail: 'markers' })).sql).toContain(`${pointRoughSql('el')} IS NOT NULL AS approximate`);
+    it("reads whether a marker's place is placed only roughly, and an overview one's never (#1912)", async () => {
+      expect((await ask({ detail: 'markers' })).sql).toContain(`${pinRoughSql('e')} IS NOT NULL AS approximate`);
       expect((await ask()).sql).not.toContain('approximate');
     });
   });
 
-  describe('one row per point', () => {
-    it("reads the point on both tiers, and on the markers the arm, own points first", async () => {
+  describe('one row per place', () => {
+    it("reads the pin's place on both tiers, and on the markers the arm, own pins first", async () => {
       for (const detail of ['overview', 'markers']) {
         const [own, parts] = (await ask({ detail })).sql.split('UNION ALL');
-        expect(own).toContain('el.id AS location_id');
-        expect(parts).toContain('el.id AS location_id');
+        expect(own).toContain('e.id AS place_id');
+        expect(parts).toContain('lf.id AS place_id');
+        expect(own + parts).not.toContain('experience_locations');
       }
       const [own, parts] = (await ask({ detail: 'markers' })).sql.split('UNION ALL');
       expect(own).toContain('0 AS arm');
@@ -179,8 +181,8 @@ describe('getWorldPoints', () => {
     });
 
     it('streams the arms as the database plans them: no collected union, no sort by point', async () => {
-      // Resolving the doubled points in the statement collected the union and
-      // sorted it by point, a fifth of the overview's time for 2 % of its rows.
+      // Resolving the doubled places in the statement collected the union and
+      // sorted it by place, a fifth of the overview's time for 2 % of its rows.
       for (const detail of ['overview', 'markers']) {
         const { sql } = await ask({ detail });
         expect(sql).not.toContain('MATERIALIZED');
@@ -189,19 +191,19 @@ describe('getWorldPoints', () => {
       }
     });
 
-    const seville = { lng: -5.99, lat: 37.39, location_id: 13546, location_name: 'Seville Cathedral', approximate: false };
+    const seville = { lng: -5.99, lat: 37.39, place_id: 13223, place_name: 'Seville Cathedral', approximate: false };
     const ownRow = { ...seville, arm: 0, experience_id: 13223, experience_name: 'Seville Cathedral', kind_id: 4,
       type: 'cathedral', kinds: [{ kind_id: 4, type: 'cathedral', kind_priority: 4 }] };
     const siteRow = { ...seville, arm: 1, experience_id: 9001, experience_name: 'Cathedral, Alcázar and Archivo de Indias in Seville',
       kind_id: 1, type: 'cultural', kinds: [{ kind_id: 1, type: 'cultural', kind_priority: 1 }] };
 
-    it("draws a point both arms read once, as the place's own, with the kinds of both in the kinds' order", async () => {
+    it("draws a place both arms read once, as its own, with the kinds of both in the kinds' order", async () => {
       // Seville Cathedral, a place of worship and a part of its World Heritage
       // site: the site's row comes first here, and the cathedral's still wins.
-      const body = await answer([siteRow, { lng: 1, lat: 2, location_id: 7, arm: 0, experience_id: 5, experience_name: 'Another place', kinds: [] }, ownRow],
+      const body = await answer([siteRow, { lng: 1, lat: 2, place_id: 5, arm: 0, experience_id: 5, experience_name: 'Another place', kinds: [] }, ownRow],
         { detail: 'markers' });
       expect(body.count).toBe(2);
-      expect(body.locationId).toEqual([13546, 7]);
+      expect(body.placeId).toEqual([13223, 5]);
       expect(body.experienceId).toEqual([13223, 5]);
       expect(body.kindId).toEqual([4, null]);
       expect(body.kinds).toEqual([[{ kindId: 1, type: 'cultural' }, { kindId: 4, type: 'cathedral' }], null]);
@@ -214,50 +216,18 @@ describe('getWorldPoints', () => {
       expect(body.kinds).toEqual([null]);
     });
 
-    it('draws a place standing on its line at its pin, once, however many points it shows (#2652)', async () => {
-      // The Øresund Bridge pinned on its deck: each of its points is drawn at
-      // that pin, so one row of the place's own arm stands for them all.
-      const deck = { lng: 12.8298, lat: 55.57468, arm: 0, experience_id: 40698, grounded_place: 40698,
-        experience_name: 'Øresund Bridge', kinds: [] };
-      const body = await answer([{ ...deck, location_id: 81001 }, { ...deck, location_id: 81002 },
-        { lng: 1, lat: 2, location_id: 7, arm: 0, experience_id: 5, grounded_place: null, experience_name: 'Another place', kinds: [] }],
-      { detail: 'markers' });
-      expect(body.locationId).toEqual([81001, 7]);
-
-      // And a whole's row of its second point joins the pin, with the whole's kinds.
-      const whole = { lng: 12.85, lat: 55.57, location_id: 81002, arm: 1, experience_id: 9100, grounded_place: null,
-        experience_name: 'A whole the bridge is a part of', kinds: [{ kind_id: 1, type: 'cultural', kind_priority: 1 }] };
-      const joined = await answer([{ ...deck, location_id: 81001, kinds: [{ kind_id: 8, type: 'bridge', kind_priority: 8 }] },
-        { ...deck, location_id: 81002 }, whole], { detail: 'markers' });
-      expect(joined.locationId).toEqual([81001]);
-      expect(joined.experienceId).toEqual([40698]);
-      expect(joined.kinds).toEqual([[{ kindId: 1, type: 'cultural' }, { kindId: 8, type: 'bridge' }]]);
-
-      // Whichever arm streams first: the whole's row ahead of the bridge's own.
-      const wholeFirst = await answer([whole, { ...deck, location_id: 81001, kinds: [{ kind_id: 8, type: 'bridge', kind_priority: 8 }] },
-        { ...deck, location_id: 81002 }], { detail: 'markers' });
-      expect(wholeFirst.experienceId).toEqual([40698]);
-      expect(wholeFirst.lng).toEqual([deck.lng]);
-      expect(wholeFirst.kinds).toEqual([[{ kindId: 1, type: 'cultural' }, { kindId: 8, type: 'bridge' }]]);
-      const heatWholeFirst = await answer([{ lng: 12.85, lat: 55.57, location_id: 81001, grounded_place: null },
-        { lng: 12.83, lat: 55.57, location_id: 81001, grounded_place: 40698 }]);
-      expect(heatWholeFirst.lng).toEqual([12.83]);
-      const heat = await answer([{ lng: 12.83, lat: 55.57, location_id: 81001, grounded_place: 40698 },
-        { lng: 12.83, lat: 55.57, location_id: 81002, grounded_place: 40698 }, { lng: 1, lat: 2, location_id: 7, grounded_place: null }]);
-      expect(heat.count).toBe(2);
-    });
-
-    it("asks the box of where the place's own row is drawn, its pin when it stands on its ground (#2652)", async () => {
+    it('asks the box of the pin itself, on both arms (#2652)', async () => {
+      // The Øresund Bridge pinned on its deck is drawn at that pin, and is in a
+      // box where its pin is; a part's pin is where its own place is.
       const [own, parts] = (await ask({ bbox: '12,55,13.5,56', detail: 'markers' })).sql.split('UNION ALL');
-      expect(own).toContain('ST_Intersects(CASE WHEN e.extent IS NOT NULL THEN e.pin ELSE el.location END, ST_MakeEnvelope');
-      expect(own).toMatch(/CASE WHEN e\.extent IS NOT NULL THEN el\.experience_id END AS grounded_place/);
-      expect(parts).toContain('ST_Intersects(el.location, ST_MakeEnvelope');
-      expect(parts).toContain('NULL::int AS grounded_place');
+      expect(own).toContain('ST_Intersects(e.pin, ST_MakeEnvelope');
+      expect(parts).toContain('ST_Intersects(lf.pin, ST_MakeEnvelope');
+      expect(own + parts).not.toContain('grounded_place');
     });
 
-    it('counts a point both arms read once in the heat too', async () => {
-      const body = await answer([{ lng: -5.99, lat: 37.39, location_id: 13546 }, { lng: 1, lat: 2, location_id: 7 },
-        { lng: -5.99, lat: 37.39, location_id: 13546 }]);
+    it('counts a place both arms read once in the heat too', async () => {
+      const body = await answer([{ lng: -5.99, lat: 37.39, place_id: 13223 }, { lng: 1, lat: 2, place_id: 7 },
+        { lng: -5.99, lat: 37.39, place_id: 13223 }]);
       expect(body.count).toBe(2);
       expect(body.lng).toEqual([-5.99, 1]);
     });
@@ -341,7 +311,7 @@ describe('getWorldPoints', () => {
     it('says so when it truncates, rather than drawing part of the world in silence', async () => {
       // A density picture built from a subset is wrong rather than incomplete,
       // so this can never be a silent LIMIT.
-      const rows = Array.from({ length: 20001 }, (_unused, index) => ({ lng: index / 1000, lat: 1, location_id: index }));
+      const rows = Array.from({ length: 20001 }, (_unused, index) => ({ lng: index / 1000, lat: 1, place_id: index }));
       const body = await answer(rows);
       expect(body.truncated).toBe(true);
       expect(body.count).toBe(20000);
@@ -356,28 +326,28 @@ describe('getWorldPoints', () => {
   });
 
   describe('the answer', () => {
-    it('is columnar — one array per field, not an object per point', async () => {
-      const body = await answer([{ lng: 1.5, lat: 2.5, location_id: 1 }, { lng: 3.5, lat: 4.5, location_id: 2 }]);
+    it('is columnar — one array per field, not an object per place', async () => {
+      const body = await answer([{ lng: 1.5, lat: 2.5, place_id: 1 }, { lng: 3.5, lat: 4.5, place_id: 2 }]);
       expect(body).toEqual({
         detail: 'overview', count: 2, lng: [1.5, 3.5], lat: [2.5, 4.5],
       });
     });
 
-    it('answers no fold, and refuses one asked for: every point is its own pin', async () => {
+    it('answers no fold, and refuses one asked for: every place is its own pin', async () => {
       const body = await answer([{ lng: 1, lat: 2 }]);
       expect(body).not.toHaveProperty('folded');
       expect(body).not.toHaveProperty('locationCount');
       await expect(answer([{ lng: 1, lat: 2 }], { folded: 'true' })).rejects.toThrow(/folded/);
     });
 
-    it('keeps a missing point name as null rather than dropping the column out of step', async () => {
+    it('keeps a missing pin name as null rather than dropping the column out of step', async () => {
       // The arrays are read by index, so a hole is a null, never a short array.
       const body = await answer(
-        [{ lng: 1, lat: 2, location_id: 9, experience_id: 4, location_name: null, experience_name: 'Victory Arch', kind_id: 1, type: 'cultural' }],
+        [{ lng: 1, lat: 2, place_id: 9, experience_id: 4, place_name: null, experience_name: 'Victory Arch', kind_id: 1, type: 'cultural' }],
         { detail: 'markers' },
       );
       expect(body.name).toEqual([null]);
-      expect(body.locationId).toEqual([9]);
+      expect(body.placeId).toEqual([9]);
       expect(body.experienceName).toEqual(['Victory Arch']);
     });
 
@@ -385,10 +355,10 @@ describe('getWorldPoints', () => {
       // The Capitoline Museums, once merged, in Art Museums and Archaeology;
       // the Victory Arch in Public Art & Monuments alone.
       const body = await answer([
-        { lng: 12.48, lat: 41.89, location_id: 1, experience_id: 6214, location_name: null,
+        { lng: 12.48, lat: 41.89, place_id: 6214, experience_id: 6214, place_name: null,
           experience_name: 'Capitoline Museums', kind_id: 2, type: null,
           kinds: [{ kind_id: 2, kind_name: 'Art Museums', type: null }, { kind_id: 5, kind_name: 'Archaeology', type: 'museum' }] },
-        { lng: 1, lat: 2, location_id: 9, experience_id: 4, location_name: null,
+        { lng: 1, lat: 2, place_id: 4, experience_id: 4, place_name: null,
           experience_name: 'Victory Arch', kind_id: 3, type: 'arch',
           kinds: [{ kind_id: 3, kind_name: 'Public Art & Monuments', type: 'arch' }] },
       ], { detail: 'markers' });

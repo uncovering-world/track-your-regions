@@ -18,9 +18,9 @@
 import type { DrawnGround, GroundShape, PlaceGround } from '../../api/responses/experiences.js';
 import { pool } from '../../db/index.js';
 import { bboxIntersectsSql, type Bbox } from '../../db/bboxEnvelopes.js';
-import { overPlacePoints } from '../../db/placePoints.js';
+import { overPlacePins } from '../../db/placePins.js';
 import { drawsItsGroundSql, hasPinSql, shownByPartsSql } from '../../db/readerPredicates.js';
-import { regionPlacesWith, regionPointDrawnSql } from './regionPlaces.js';
+import { regionPinDrawnSql, regionPlacesWith } from './regionPlaces.js';
 
 interface GroundRow {
   id: number;
@@ -183,7 +183,7 @@ export interface GroundsInView {
 
 /**
  * The outline or line of each place a region's points read answers for
- * (`regionPointDrawnSql`) that is drawn as its ground at `zoom` and meets the
+ * (`regionPinDrawnSql`) that is drawn as its ground at `zoom` and meets the
  * box, keyed by the place's id (ADR-0241). A place drawn from a later zoom is
  * a pin there and sends nothing. Each is cut by half a pixel at the next whole
  * zoom, the finest the map draws at before it asks again, so a park seen whole
@@ -198,13 +198,13 @@ export async function groundShapesInView(
 ): Promise<Record<string, GroundShape>> {
   const { rows } = await pool.query<{ id: number; geometry: GroundShape }>(
     `${regionPlacesWith(includeChildren)},
-      -- The places drawn as their ground at this zoom, asked of the points the
+      -- The places drawn as their ground at this zoom, asked as the pins the
       -- map draws them by, on both arms (ADR-0100).
       drawn_here AS MATERIALIZED (
-        ${overPlacePoints(({ from, placeId }) => `
-        SELECT ${placeId} AS place_id FROM ${from}
+        ${overPlacePins(arm => `
+        SELECT ${arm.placeId} AS place_id FROM ${arm.from}
          WHERE ${drawsItsGroundSql('e')} AND e.shape_min_zoom <= $2
-           AND ${regionPointDrawnSql()}`)}
+           AND ${regionPinDrawnSql(arm)}`)}
       )
       SELECT e.id, ${groundShapeSql(3, 4, 5)} AS geometry
         FROM experiences e

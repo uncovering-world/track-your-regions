@@ -75,6 +75,7 @@ import {
   ExperienceKinds,
   WikipediaEditions,
   ExperienceLocationsResponse,
+  ExperiencePointsResponse,
   ExperiencePicture,
   ExperienceSearch,
   ExperiencesByRegionResponse,
@@ -97,6 +98,7 @@ import {
   listKinds,
   searchExperiences,
   getExperienceLocations,
+  getExperiencePoints,
   getExperiencePicture,
   getExperienceTreasures,
   getSiteFinds,
@@ -303,7 +305,7 @@ export const experienceReadRoutes = [
   // All locations for all experiences in a region (batch, eliminates N+1)
   defineRoute({
     method: 'get', path: '/by-region/:regionId/locations', access: 'optional', cache: 'revalidate', limiter: publicReadLimiter,
-    summary: 'List the map points of every experience in a region, subregions included by default',
+    summary: 'List the pins of every experience in a region and of its places, subregions included by default',
     params: regionIdParamSchema,
     query: regionLocationsQuerySchema,
     scope: ({ params }) => ({ regionId: params.regionId }),
@@ -337,11 +339,12 @@ export const experienceReadRoutes = [
     response: ExperienceDetail,
     handler: getExperience,
   }),
-  // An experience's locations (multi-location support). The region it is asked
-  // about, when it names one, is held to that region's world view.
+  // Where a reader finds an experience: its pin and its places' (ADR-0232
+  // decision 3). The region it is asked about, when it names one, is held to
+  // that region's world view.
   defineRoute({
     method: 'get', path: '/:id/locations', access: 'optional', cache: 'revalidate', limiter: publicReadLimiter,
-    summary: 'List an experience\'s points, marking which lie in a given region',
+    summary: 'List the pins of an experience and of its places, marking which lie in a given region',
     params: idParamSchema,
     query: experienceLocationsQuerySchema,
     scope: ({ query }) => (query.regionId === undefined ? undefined : { regionId: query.regionId }),
@@ -512,6 +515,15 @@ export const experienceCurationRoutes = [
     handler: markNewBadgesSeen,
   }),
 
+  // The stored points of an experience, for the curator's point screens that
+  // still correct a point by its id until #2652 keys them to the place.
+  defineRoute({
+    method: 'get', path: '/:id/points', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
+    summary: 'List an experience\'s stored points with their state at the gate, for a curator\'s point screens',
+    params: idParamSchema,
+    response: ExperiencePointsResponse,
+    handler: getExperiencePoints,
+  }),
   // Decisions a sync run cannot make for itself: whether an object the source
   // stopped listing is delisted, destroyed, or was never gone, and whether a
   // value the source proposed should displace a curator's edit.

@@ -227,11 +227,10 @@ export interface ExperienceDetailRow extends PlacePosition {
   source_description: string | null;
   part_of_id: number | null;
   part_of_name: string | null;
-  part_of_point_id: number | null;
   part_of_places: number | null;
   part_of_kind_id: number | null;
   part_of_regions: ExperienceRegionRef[] | null;
-  has_own_point: boolean;
+  has_own_pin: boolean;
   leaf_count: number | null;
   cast_group: boolean;
   time: PlaceTime | null;
@@ -286,10 +285,10 @@ export function experienceDetailOf(
     part_of: row.part_of_id === null || row.part_of_name === null
       ? null
       : {
-        id: row.part_of_id, name: row.part_of_name, point_id: row.part_of_point_id, places: row.part_of_places,
+        id: row.part_of_id, name: row.part_of_name, places: row.part_of_places,
         kind_id: row.part_of_kind_id, regions: row.part_of_regions ?? [],
       },
-    has_own_point: row.has_own_point,
+    has_own_pin: row.has_own_pin,
     leaf_count: row.leaf_count,
     cast_group: row.cast_group,
     time: placeTimeOf(row.time),

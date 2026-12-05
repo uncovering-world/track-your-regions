@@ -86,7 +86,7 @@ describe('seedE2eFixture', () => {
     const regionGeom = indexOf(client, /UPDATE regions SET geom = ST_GeomFromText\(\$1, 4326\)/);
     const firstPlace = indexOf(client, /INSERT INTO experiences \(/);
 
-    expect(calls(client)[deleteExperiences][1]).toEqual([[9001, 9002, 9003, 9004, 9005]]);
+    expect(calls(client)[deleteExperiences][1]).toEqual([[9001, 9002, 9003, 9006, 9004, 9005]]);
     expect(calls(client)[deleteWorldView][1]).toEqual([E2E_WORLD_VIEW_ID]);
     expect(calls(client)[deleteCurator][1]).toEqual([[E2E_CURATOR.email, E2E_TRAVELLER.email, E2E_ADMIN.email]]);
     expect(Math.max(deleteExperiences, deleteWorldView, deleteCurator)).toBeLessThan(insertRegion);
@@ -95,7 +95,7 @@ describe('seedE2eFixture', () => {
     expect(calls(client)[regionGeom][1]?.[1]).toBe(E2E_REGION_ID);
   });
 
-  it('publishes the three visible places and holds the two arrivals for the curator', async () => {
+  it('publishes the four visible places and holds the two arrivals for the curator', async () => {
     const client = makeClient([{ id: 1, kind_id: 1 }]);
 
     await seedE2eFixture();
@@ -109,6 +109,7 @@ describe('seedE2eFixture', () => {
       [9001, '9001', 'auto', true],
       [9002, '9002', 'auto', true],
       [9003, '9003', 'auto', true],
+      [9006, '9006', 'auto', true],
       [9004, 'Q9004001', 'pending', false],
       [9005, 'Q9005001', 'pending', false],
     ]);
@@ -116,11 +117,29 @@ describe('seedE2eFixture', () => {
     // Every place is placed in the fixture's world view by its coordinate, as
     // placement places it (ADR-0232 decision 5).
     const grounds = calls(client).filter(([sql]) => /refresh_place_shape_regions/.test(sql));
-    expect(grounds.map(([, params]) => params?.[0])).toEqual([9001, 9002, 9003, 9004, 9005]);
-    expect(grounds.map(([, params]) => params?.[1])).toEqual(Array(5).fill(E2E_WORLD_VIEW_ID));
+    // The last call places the serial sites again with the parts the run made
+    // of them (none here, where the client answers no part).
+    const SITES = [9001, 9002, 9003, 9006];
+    expect(grounds.map(([, params]) => params?.[0])).toEqual([9001, 9002, 9003, 9006, 9004, 9005, SITES]);
+    expect(grounds.map(([, params]) => params?.[1])).toEqual(Array(7).fill(E2E_WORLD_VIEW_ID));
     // The place's rows are written from there (ADR-0197).
     const placements = calls(client).filter(([sql]) => /refresh_place_regions/.test(sql));
-    expect(placements.map(([, params]) => params?.[0])).toEqual([9001, 9002, 9003, 9004, 9005]);
+    expect(placements.map(([, params]) => params?.[0])).toEqual([9001, 9002, 9003, 9006, 9004, 9005, SITES]);
+  });
+
+  it("seeds the Walls' gates as lines of its list before the run parts its components", async () => {
+    const client = makeClient([{ id: 1, kind_id: 1 }]);
+
+    await seedE2eFixture();
+
+    // A point is a component only under a line's reference (part_site_components).
+    const gates = calls(client).filter(([sql]) => /INSERT INTO experience_locations \(experience_id, name, external_ref/.test(sql));
+    expect(gates.map(([, params]) => params?.slice(0, 4))).toEqual([
+      [9006, 'North Gate', '9006-001', 1],
+      [9006, 'South Gate', '9006-002', 2],
+    ]);
+    const lastGate = calls(client).lastIndexOf(gates[1]);
+    expect(lastGate).toBeLessThan(indexOf(client, /part_site_components/));
   });
 
   it('seeds the refused point already marked, under the Aqueduct', async () => {

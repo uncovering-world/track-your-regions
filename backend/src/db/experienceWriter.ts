@@ -26,7 +26,8 @@ import type { PoolClient } from 'pg';
 import { OBJECT_LOCK, placeLockOrderSql } from './locks.js';
 import { claimedSql, withClaimSql, withoutClaimSql } from './claims.js';
 import { DESCRIPTION_SOURCE_ID, MEMBERSHIPS } from './membership.js';
-import { offeredLocationSql, placeStandsAtSql, publishedContentSql, shownByPartsSql } from './readerPredicates.js';
+import { offeredLocationSql, publishedContentSql, shownByPartsSql } from './readerPredicates.js';
+import { placeStandsAtSql } from './placePins.js';
 import { madeOfSql, shownBySql } from './placePoints.js';
 import { castGroupSql } from './visits.js';
 
@@ -327,7 +328,7 @@ export async function anchorToItsPoint(
         -- place a reader is positioned over; it does not say the curator was
         -- editing that one. Editing a withdrawn, lost or unread sibling beside
         -- one visible point satisfies the count and would move the object onto
-        -- a coordinate readerPositionSql never sends anyone to -- #550's
+        -- a coordinate no reader is shown a point at -- #550's
         -- disagreement, made by the endpoint written to close it. Two of those
         -- three shapes are reachable only since the count learned the
         -- fragments: under missing_since IS NULL alone a lost or unread

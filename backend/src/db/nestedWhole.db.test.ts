@@ -4,6 +4,7 @@ import { MEMBERSHIPS } from './membership.js';
 import { assignRegionsForExperiences } from '../services/sync/regionAssignmentService.js';
 import { getExperiencesByRegion } from '../controllers/experience/experienceQueryController.js';
 import { getExperienceLocations, getRegionExperienceLocations } from '../controllers/experience/experienceLocationController.js';
+import { markVisited, unmarkVisited } from '../controllers/experience/experienceVisitController.js';
 import { getWorldPoints } from '../controllers/experience/worldPointsController.js';
 import { unplacedAssertions } from '../controllers/admin/dataAssertions/unplacedAssertions.js';
 import {
@@ -18,9 +19,10 @@ import {
  *
  * The fixture is Fujisan once a curator nests the Oshino Hakkai ponds under
  * an Oshino Hakkai of their own: a mountain (9665) listed in a kind, whose
- * one part is a spring group (9666) with no point of its own, whose parts are
- * two ponds of no kind (9667, 9668), some 430 m apart, so the spring group is
- * a container that may hold a point (ADR-0210). One pond stands in leaf A
+ * one part is a spring group (9666) with no coordinate of its own, whose parts
+ * are two ponds of no kind (9667, 9668), some 430 m apart, so the spring group
+ * is a container that may hold a point (ADR-0210). Neither whole holds a
+ * coordinate, so neither has a pin (ADR-0218): they are shown by the ponds'. One pond stands in leaf A
  * (9662) and one in leaf B (9663) of a world view of its own (9660, root
  * 9661), either side of their border. Nothing of the mountain's own stands in
  * B: only the pond two levels down puts it there.
@@ -36,17 +38,19 @@ const SPRINGS = 9666;
 const POND_A = 9667;
 const POND_B = 9668;
 const PLACES = [MOUNTAIN, SPRINGS, POND_A, POND_B];
+const TRAVELLER = '00000000-0000-4000-8000-000000009665';
 
 const points: Record<number, number> = {};
 
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [PLACES]);
+  await pool.query('DELETE FROM users WHERE uuid = $1', [TRAVELLER]);
   await pool.query('DELETE FROM regions WHERE world_view_id = $1', [WORLD_VIEW]);
   await pool.query('DELETE FROM world_views WHERE id = $1', [WORLD_VIEW]);
 }
 
-/** A place whose coordinate stands at `lon`, 50.0 (ADR-0232 decision 5: it is placed by it). */
-async function place(id: number, name: string, lon = 10.2): Promise<void> {
+/** A place whose coordinate stands at `lon`, 50.0 (ADR-0232 decision 5: it is placed by it), or nowhere. */
+async function place(id: number, name: string, lon: number | null): Promise<void> {
   await pool.query(
     `INSERT INTO experiences (id, source_id, external_id, name, location)
      SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint($4, 50.0), 4326)
@@ -91,13 +95,13 @@ async function rows(placeId: number): Promise<Array<[number, string]>> {
 
 const offered = (...regions: number[]) => regions.map(region => [region, 'offered']);
 
-/** The region batch's points of each fixture place under the root, as [point, own_point] in point order. */
+/** The region batch's pins of each fixture place under the root, as [pin's place, own_pin] in id order. */
 async function batch(): Promise<Record<number, Array<[number, boolean]>>> {
   const { locationsByExperience } = await getRegionExperienceLocations({
     params: { regionId: ROOT }, query: regionLocationsQuerySchema.parse({}),
   });
   return Object.fromEntries(PLACES.filter(id => locationsByExperience[id])
-    .map(id => [id, locationsByExperience[id].map(l => [l.id, l.own_point === true] as [number, boolean]).sort((a, b) => a[0] - b[0])]));
+    .map(id => [id, locationsByExperience[id].map(l => [l.id, l.own_pin === true] as [number, boolean]).sort((a, b) => a[0] - b[0])]));
 }
 
 beforeEach(async () => {
@@ -112,9 +116,9 @@ beforeEach(async () => {
        ($3, $4, 'Leaf B', $1, true, ST_Multi(ST_MakeEnvelope(10.5, 49.5, 11.5, 50.5, 4326)))`,
     [ROOT, LEAF_A, LEAF_B, WORLD_VIEW],
   );
-  await place(MOUNTAIN, 'A mountain (nested whole fixture)');
+  await place(MOUNTAIN, 'A mountain (nested whole fixture)', null);
   await offeredMembership(MOUNTAIN);
-  await place(SPRINGS, 'A spring group (nested whole fixture)');
+  await place(SPRINGS, 'A spring group (nested whole fixture)', null);
   await place(POND_A, 'A pond in A (nested whole fixture)', 10.497);
   await place(POND_B, 'A pond in B (nested whole fixture)', 10.503);
   await point(POND_A, 10.497);
@@ -133,8 +137,8 @@ afterAll(async () => {
 
 describe('a nested whole is shown and placed by its leaves (ADR-0211)', () => {
   it('places the whole where the places inside the whole nested in it are', async () => {
-    // The spring group holds no point, so its direct parts alone would give
-    // the mountain no region at all.
+    // The spring group stands nowhere of its own, so its direct parts alone
+    // would give the mountain no region at all.
     expect(await rows(MOUNTAIN)).toEqual(offered(ROOT, LEAF_A, LEAF_B));
     const listedInB = await getExperiencesByRegion({
       params: { regionId: LEAF_B }, query: experiencesByRegionQuerySchema.parse({ includeChildren: 'false' }), caller: undefined,
@@ -154,15 +158,16 @@ describe('a nested whole is shown and placed by its leaves (ADR-0211)', () => {
   });
 
   it("draws the ponds' pins under the whole, its card lists them, and its row counts them with no checkbox", async () => {
-    expect(await batch()).toEqual({ [MOUNTAIN]: [[points[POND_A], false], [points[POND_B], false]] });
+    // Each pin is its pond's: the place a reader is sent to, never a stored point.
+    expect(await batch()).toEqual({ [MOUNTAIN]: [[POND_A, false], [POND_B, false]] });
 
     const card = await getExperienceLocations({
       params: { id: MOUNTAIN }, query: experienceLocationsQuerySchema.parse({}), caller: undefined,
     });
-    expect(card.locations.map(l => [l.id, l.own_point])).toEqual([[points[POND_A], undefined], [points[POND_B], undefined]]);
+    expect(card.locations.map(l => [l.id, l.own_pin])).toEqual([[POND_A, undefined], [POND_B, undefined]]);
 
-    // The spring group has no point a reader is shown, so a row asking one
-    // level down would keep a checkbox whose untick takes back no visit.
+    // The spring group has no pin, so a row asking one level down would keep
+    // a checkbox whose untick takes back no visit.
     const list = await getExperiencesByRegion({
       params: { regionId: ROOT }, query: experiencesByRegionQuerySchema.parse({}), caller: undefined,
     });
@@ -170,20 +175,50 @@ describe('a nested whole is shown and placed by its leaves (ADR-0211)', () => {
       .toMatchObject({ has_parts: true, location_count: 2, leaf_count: 2 });
   });
 
-  it("keeps the nested whole's own point to the nested whole: its pin opens it, never the whole above (#2534)", async () => {
+  it("keeps the nested whole's own pin to the nested whole: its pin opens it, never the whole above (#2534)", async () => {
+    // The spring group as an area its ponds make, with a coordinate of its own.
     await offeredMembership(SPRINGS);
+    await pool.query(
+      `UPDATE experiences SET shape = 'area', location = ST_SetSRID(ST_MakePoint(10.2, 50.0), 4326) WHERE id = $1`, [SPRINGS],
+    );
     await point(SPRINGS, 10.2);
     await assignRegionsForExperiences([MOUNTAIN, SPRINGS], WORLD_VIEW);
 
     expect(await batch()).toEqual({
-      [MOUNTAIN]: [[points[POND_A], false], [points[POND_B], false]],
-      [SPRINGS]: [[points[POND_A], false], [points[POND_B], false], [points[SPRINGS], true]],
+      [MOUNTAIN]: [[POND_A, false], [POND_B, false]],
+      [SPRINGS]: [[SPRINGS, true], [POND_A, false], [POND_B, false]],
     });
 
     const world = await getWorldPoints({ query: worldPointsQuerySchema.parse({ detail: 'markers' }) });
-    const at = (location: number) => (world.locationId ?? []).flatMap((id, i) => (id === location ? [world.experienceId?.[i]] : []));
-    expect(at(points[SPRINGS])).toEqual([SPRINGS]);
+    const at = (place: number) => (world.placeId ?? []).flatMap((id, i) => (id === place ? [world.experienceId?.[i]] : []));
+    expect(at(SPRINGS)).toEqual([SPRINGS]);
     // A pond of no kind is drawn once, for one of the two wholes it is a leaf of.
-    expect(at(points[POND_A])).toHaveLength(1);
+    expect(at(POND_A)).toHaveLength(1);
+  });
+});
+
+describe("a traveller's tick on a pond the mountain's card lists", () => {
+  it('ticks and unticks the pond two levels down, and not once no reader is shown the mountain', async () => {
+    const id = (await pool.query<{ id: number }>(
+      `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'A traveller', 'user') RETURNING id`, [TRAVELLER],
+    )).rows[0].id;
+    const traveller = { id, role: 'user' } as Express.User;
+
+    // The spring group holds no kind, so the pond is offered only through the mountain.
+    expect((await markVisited({ params: { experienceId: POND_A }, body: {}, caller: traveller })).experienceId).toBe(POND_A);
+    const { removed } = await unmarkVisited({ params: { experienceId: POND_A }, caller: traveller });
+    expect(removed.map(visit => visit.experienceId)).toEqual([POND_A]);
+
+    // A pond a curator made shape none keeps its point and no pin: the card
+    // draws no row for it, so no tick by its id reaches it either.
+    await pool.query(
+      `UPDATE experiences SET shape = 'none', shape_pinned_by = $2, shape_pinned_at = NOW() WHERE id = $1`, [POND_B, id],
+    );
+    await expect(markVisited({ params: { experienceId: POND_B }, body: {}, caller: traveller }))
+      .rejects.toMatchObject({ statusCode: 404 });
+
+    await pool.query(`DELETE FROM ${MEMBERSHIPS} WHERE experience_id = $1`, [MOUNTAIN]);
+    await expect(markVisited({ params: { experienceId: POND_A }, body: {}, caller: traveller }))
+      .rejects.toMatchObject({ statusCode: 404 });
   });
 });

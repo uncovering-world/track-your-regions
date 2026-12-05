@@ -11,7 +11,6 @@
  */
 
 import { z } from 'zod/v4';
-import { VISITED_STATUSES } from '@tyr/shared/visits';
 
 /** A timestamp as the wire carries it: the handler converts the driver's `Date`. */
 const timestamp = z.iso.datetime({ offset: true }).nullable();
@@ -33,7 +32,11 @@ export const VisitedExperienceIds = z.strictObject({
   ),
   wholeTickedIds: z.array(z.number().int()).describe(
     'The wholes the reader ticked as a whole, without naming a part: "I was there, I don\'t remember which part".'
-    + ' Not a whole showing a point of its own, where that tick is the point\'s (#2120).',
+    + ' Not a whole showing a pin of its own, where that tick is the pin\'s (#2120).',
+  ),
+  pinTickedIds: z.array(z.number().int()).describe(
+    'The places with a pin of their own the reader ticked themselves, which a pin\'s checkbox shows (ADR-0232 decision 3).'
+    + ' A whole visited only through one of its places is visited and its own pin unticked.',
   ),
   wholeProgress: z.array(z.strictObject({
     experienceId: z.number().int(),
@@ -134,82 +137,29 @@ export const ExperienceVisitUnmarked = z.strictObject({
 }).describe('An object no longer marked visited.');
 export type ExperienceVisitUnmarked = z.infer<typeof ExperienceVisitUnmarked>;
 
-export const VisitedLocationIds = z.strictObject({
-  visitedLocationIds: z.array(z.number().int()),
-  byExperience: z.record(z.string(), z.array(z.number().int())).describe('The same places, keyed by the object id.'),
-  total: z.number().int(),
-}).describe('The places the reader has marked visited.');
-export type VisitedLocationIds = z.infer<typeof VisitedLocationIds>;
-
-export const LocationVisitMarked = z.strictObject({
-  success: z.literal(true),
-  locationId: z.number().int(),
-  locationName: z.string().nullable(),
-  experienceId: z.number().int(),
-  experienceName: z.string(),
-  id: z.number().int().describe('The visit\'s own row.'),
-  marked_at: timestamp.describe('When the tick was made, not when the traveller was there: that is a trip\'s (#2120).'),
-  notes: z.string().nullable(),
-  ticked: z.array(TickedPlace).describe("The point's own place, at the point, when the tick gave it a visit it did not have: none when it only renewed one."),
-}).describe('A place marked visited, or its visit renewed.');
-export type LocationVisitMarked = z.infer<typeof LocationVisitMarked>;
-
-export const LocationVisitUnmarked = z.strictObject({
-  success: z.literal(true),
-  locationId: z.number().int(),
-  experienceId: z.number().int(),
-  removed: z.array(RemovedVisit),
-}).describe('A place no longer marked visited.');
-export type LocationVisitUnmarked = z.infer<typeof LocationVisitUnmarked>;
-
-export const AllLocationsMarked = z.strictObject({
+export const PlacesMarked = z.strictObject({
   success: z.literal(true),
   experienceId: z.number().int(),
   regionId: z.number().int().nullable().describe('The region the marking was limited to, or null for the whole object.'),
-  locationsMarked: z.number().int(),
-  ticked: z.array(TickedPlace).describe('The places the marking gave a visit they did not have, each at the first of its points marked.'),
+  placesMarked: z.number().int().describe('How many of its places the marking reached, those already visited included.'),
+  ticked: z.array(TickedPlace).describe('The places the marking gave a visit they did not have, each at its pin.'),
 }).describe('Every place of an object, or of it within a region, marked visited.');
-export type AllLocationsMarked = z.infer<typeof AllLocationsMarked>;
+export type PlacesMarked = z.infer<typeof PlacesMarked>;
 
-export const AllLocationsUnmarked = z.strictObject({
+export const PlacesUnmarked = z.strictObject({
   success: z.literal(true),
   experienceId: z.number().int(),
   regionId: z.number().int().nullable(),
-  locationsUnmarked: z.number().int(),
+  placesUnmarked: z.number().int().describe('How many places lost their tick, the object\'s own among them.'),
   removed: z.array(RemovedVisit),
 }).describe('Every place of an object, or of it within a region, no longer marked visited.');
+export type PlacesUnmarked = z.infer<typeof PlacesUnmarked>;
 
 export const VisitsRestored = z.strictObject({
   success: z.literal(true),
   restored: z.number().int().describe('How many visits were restored with their trips.'),
 }).describe('Visits an untick removed, put back with their trips.');
 export type VisitsRestored = z.infer<typeof VisitsRestored>;
-export type AllLocationsUnmarked = z.infer<typeof AllLocationsUnmarked>;
-
-export const VisitedStatus = z.enum(VISITED_STATUSES)
-  .describe('Whether the reader has been to an object: at it, or at any place below it at any depth, one since withdrawn included (ADR-0206).');
-export type VisitedStatus = z.infer<typeof VisitedStatus>;
-
-export const LocationWithVisitedStatus = z.strictObject({
-  id: z.number().int(),
-  name: z.string().nullable(),
-  ordinal: z.number().int().nullable().describe('Nullable, for the reason given on `ExperienceLocation.ordinal`.'),
-  longitude: z.number(),
-  latitude: z.number(),
-  isVisited: z.boolean(),
-  markedAt: timestamp.describe('When the tick on its place was made, not when the traveller was there.'),
-  notes: z.string().nullable(),
-}).describe('One place of an object, with whether the reader has been there.');
-export type LocationWithVisitedStatus = z.infer<typeof LocationWithVisitedStatus>;
-
-export const ExperienceVisitedStatusResponse = z.strictObject({
-  experienceId: z.number().int(),
-  visitedStatus: VisitedStatus,
-  totalLocations: z.number().int(),
-  visitedLocations: z.number().int(),
-  locations: z.array(LocationWithVisitedStatus),
-}).describe('How far through an object\'s places the reader is, place by place.');
-export type ExperienceVisitedStatusResponse = z.infer<typeof ExperienceVisitedStatusResponse>;
 
 export const ViewedTreasureIds = z.strictObject({
   viewedTreasureIds: z.array(z.number().int()),

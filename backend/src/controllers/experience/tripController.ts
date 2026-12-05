@@ -15,7 +15,7 @@
 
 import type { z } from 'zod/v4';
 import { pool, rollbackQuietly } from '../../db/index.js';
-import { placeOrPartOfferedSql } from '../../db/readerPredicates.js';
+import { placeClaimableSql } from '../../db/readerPredicates.js';
 import {
   liveVisitsSql, ownTripAtWriteSql, ownVisitsAtWriteSql, placeAtWriteSql, tripDaysOf, tripOrderSql,
 } from '../../db/visits.js';
@@ -79,7 +79,7 @@ export async function addTrip(
   // TRIPS_PER_VISIT takes no more, and the one row still says it was found.
   const days = tripDaysOf(body);
   const result = await pool.query<Omit<TripRow, 'id'> & { found: boolean; id: number | null }>(`
-    WITH pl AS (${placeAtWriteSql('$2', 'e.id', placeOrPartOfferedSql())}),
+    WITH pl AS (${placeAtWriteSql('$2', 'e.id', placeClaimableSql())}),
     visit AS (
       INSERT INTO user_visited_experiences (user_id, experience_id, marked_at)
       SELECT $1, pl.id, NOW() FROM pl
@@ -211,7 +211,7 @@ export async function restoreVisits(
     await client.query('BEGIN');
     for (const visit of body.visits) {
       const result = await client.query<{ restored: number }>(`
-        WITH pl AS (${placeAtWriteSql('$2', 'e.id', placeOrPartOfferedSql())}),
+        WITH pl AS (${placeAtWriteSql('$2', 'e.id', placeClaimableSql())}),
         visit AS (
           INSERT INTO user_visited_experiences (user_id, experience_id, marked_at, notes, rating)
           SELECT $1, pl.id, COALESCE($3::timestamptz, NOW()), $4, $5 FROM pl

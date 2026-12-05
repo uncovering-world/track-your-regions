@@ -10,6 +10,7 @@ import { describe, it, expect } from 'vitest';
 import { placeAdmittedSql, placeOfferedSql, placeVisibleSql } from './membership.js';
 import {
   placeOrPartOfferedSql,
+  placeClaimableSql,
   hasPinSql,
   pinGroundSql,
   hideLostSql,
@@ -23,7 +24,6 @@ import {
   linkedForReaderSql,
   partOfferedSql,
   publishedContentSql,
-  readerPositionSql,
   readerRegionMembershipSql,
   readableByIdSql,
   shownByPartsSql,
@@ -200,115 +200,23 @@ describe('partOfferedSql', () => {
   });
 });
 
-describe('readerPositionSql', () => {
-  // ADR-0028 decision 2. The rule is one line of SQL and five ways to get it
-  // wrong, and each of them shows a reader a place that is not there.
-  it('positions an object at the place nearest its pin', () => {
-    const sql = readerPositionSql('e');
-    // Nearest, by the object's pin (its coordinate, else a point on its own
-    // outline or line, ADR-0218) — not the first place, not a
-    // centroid, and not a rule with a tolerance in it: a tolerance made the
-    // answer discontinuous, moving Mountain Railways of India 2068 km because
-    // UNESCO's point misses the Nilgiri line by 454 m.
-    expect(sql).toContain('ORDER BY el.location::geography <-> e.pin::geography');
-    expect(sql).toContain('LIMIT 1');
+describe('placeClaimableSql', () => {
+  it("claims a place shown on its own or as a part, and a leaf a whole shown lists, at any depth", () => {
+    // An Oshino Hakkai pond on Fujisan's card, under an Oshino Hakkai no kind holds.
+    const sql = placeClaimableSql('x');
+    expect(sql).toContain(placeOrPartOfferedSql('x'));
+    // As the card draws it: a leaf with no pin is on no card, so no tick reaches it.
+    expect(sql).toContain('WHERE lo_wl.leaf_id = x.id AND lo_wl.offered AND x.pin IS NOT NULL AND');
+    expect(sql).toContain(`AND ${placeOrPartOfferedSql('lo_w')})`);
   });
+});
 
-  it('measures nearest in metres, never in degrees', () => {
-    // `<->` on `geometry(Point,4326)` is planar: it counts a degree of longitude
-    // the same as a degree of latitude, and 42 multi-place objects in this
-    // catalogue sit above 60°, Struve Geodetic Arc's 34 points reaching 70.7°N.
-    // Measured against the live catalogue, degree ordering picks a different
-    // place for six objects and sends the reader *further* in every one — 13.6 km
-    // rather than 12.7 for the Pico Island vineyards. The cast is also what keeps
-    // a site spanning 180° from measuring 358° wide.
-    const orderBy = readerPositionSql('e').split('ORDER BY')[1].split('LIMIT')[0];
-    // Both operands, because a cast on one side only reverts to degrees quietly.
-    expect(orderBy.match(/::geography/g)).toHaveLength(2);
-  });
-
-  it('breaks a distance tie by id, so one place answers both axes', () => {
-    // The fragment is interpolated once per axis and each is its own SubPlan, so
-    // without a total order a tie can answer with one place's longitude and
-    // another's latitude — a coordinate at neither of them, which is the failure
-    // this rule exists to remove. Seven objects tie today, the Pico Island
-    // vineyards' two places 12719.095 m from their anchor and Iwami Ginzan's six
-    // at 657.137 m among them; in all seven the tied places share a coordinate, so
-    // the key is what keeps a source that ties two *different* points from
-    // answering with neither, and what keeps a position still between two reads.
-    expect(readerPositionSql('e')).toContain('<-> e.pin::geography, el.id');
-  });
-
-  it('considers only the places the same reader may see', () => {
-    // An object positioned at a point its source withdrew, at one a curator
-    // recorded as gone, or at one nobody has passed yet would be positioned
-    // where that reader is not allowed to be shown anything at all.
-    const sql = readerPositionSql('e');
-    expect(sql).toContain("el.missing_since IS NULL");
-    expect(sql).toContain("el.existence <> 'lost'");
-    expect(sql).toContain("el.curation_state <> 'pending'");
-  });
-
-  it('lets a caller that relaxes pending for a curator relax it here too', () => {
-    // `getExperience` shows a curator whose scope reaches the row an object the
-    // queue has not passed yet (ADR-0025). A curator deciding that object's
-    // coordinate has to preview where publishing will put the pin; with the gate
-    // hard-coded every place is filtered out and the preview falls back to the
-    // anchor — the one value they are deciding against. Withdrawn and lost points
-    // stay excluded for everyone, curator or not.
-    const relaxed = readerPositionSql('e', '$2');
-    expect(relaxed).toContain("($2::boolean OR el.curation_state <> 'pending')");
-    expect(relaxed).toContain("el.missing_since IS NULL");
-    expect(relaxed).toContain("el.existence <> 'lost'");
-    // And unrelaxed by default: every other caller gates pending at the
-    // experience level, so the places must be gated the same way.
-    expect(readerPositionSql('e')).not.toContain('::boolean');
-  });
-
-  it('leaves an object with no visible place at its pin', () => {
-    // The fallback is the object's pin rather than null: losing a
-    // position outright would drop the row off the map, which is a heavier
-    // answer than "where the source said" for a question nobody can answer
-    // better. Argument order is the assertion — reversed, `COALESCE` would
-    // always answer with the anchor and turn the rule off silently.
-    expect(readerPositionSql('e')).toMatch(/COALESCE\(\(SELECT[\s\S]*?LIMIT 1\), e\.pin\)/);
-  });
-
-  it('takes the alias it is given, so a query with another name for the table is not silently wrong', () => {
-    expect(readerPositionSql('x')).toContain('WHERE el_own.experience_id = x.id');
-    expect(readerPositionSql('x')).toContain('WHERE el_wl.whole_id = x.id');
-    expect(readerPositionSql('x')).toContain('ORDER BY el.location::geography <-> x.pin::geography');
-    expect(readerPositionSql('x')).toContain(`CASE WHEN ${hasPinSql('x')} THEN ST_X(`);
-    expect(readerPositionSql('x')).toContain(`CASE WHEN ${shownByPartsSql('x')} THEN`);
-  });
-
-  it('answers a dispersed whole with no coordinate, and with the frame of its places (#2122)', () => {
-    // Seville's site is its three places, and no point of it stands for the
-    // other two: a record shown by its parts has no pin (ADR-0218), both axes
-    // are null on it, and only it has a frame.
-    const sql = readerPositionSql('e');
-    expect(sql).toMatch(/CASE WHEN e\.pin IS NOT NULL THEN ST_X\([\s\S]*?END as longitude/);
-    expect(sql).toMatch(/CASE WHEN e\.pin IS NOT NULL THEN ST_Y\([\s\S]*?END as latitude/);
-    expect(sql).toMatch(/CASE WHEN e\.shape = 'none' THEN \(SELECT json_build_object[\s\S]*?END as focus$/);
-  });
-
+describe('the shape and the pin', () => {
   it('asks the shape and the pin of the alias it is given (ADR-0218)', () => {
     expect(shownByPartsSql('x')).toBe("x.shape = 'none'");
     expect(hasPinSql('x')).toBe('x.pin IS NOT NULL');
     expect(pinGroundSql('x'))
       .toBe("CASE WHEN x.location IS NULL THEN CASE x.shape WHEN 'area' THEN 'outline' WHEN 'line' THEN 'line' END END");
-  });
-
-  it("frames a whole by the rule a region is framed by, over the places this caller is shown", () => {
-    const focus = readerPositionSql('e', '$2').split('THEN (SELECT json_build_object')[1];
-    expect(focus).toContain('FROM geometry_focus((SELECT ST_Collect(wf_el.location)');
-    // Its own points and its leaves', gated as the nearest point is (ADR-0211).
-    expect(focus).toContain('WHERE wf_el_own.experience_id = e.id');
-    expect(focus).toContain('FROM whole_leaves wf_el_wl');
-    expect(focus).toContain('WHERE wf_el_wl.whole_id = e.id');
-    expect(focus).toContain("wf_el.missing_since IS NULL");
-    expect(focus).toContain("wf_el.existence <> 'lost'");
-    expect(focus).toContain("($2::boolean OR wf_el.curation_state <> 'pending')");
   });
 });
 

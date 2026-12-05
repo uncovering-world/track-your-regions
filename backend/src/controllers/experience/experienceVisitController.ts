@@ -10,10 +10,10 @@ import type {
 } from '../../api/responses/visited.js';
 import { pool } from '../../db/index.js';
 import type { ExperiencesRow, UserVisitedExperiencesRow } from '../../db/schema.generated.js';
-import { placeOrPartOfferedSql } from '../../db/readerPredicates.js';
+import { placeClaimableSql } from '../../db/readerPredicates.js';
 import { placeHasKindSql } from '../../db/membership.js';
 import {
-  castGroupSql, placeAtWriteSql, removedVisitsOf, removeVisits, showsOwnPointSql, tickedPlaceJsonSql, visitStatesSql,
+  castGroupSql, placeAtWriteSql, removedVisitsOf, removeVisits, showsOwnPinSql, tickedPlaceJsonSql, visitStatesSql,
 } from '../../db/visits.js';
 import { wholeProgress } from '@tyr/shared/visits';
 import { notFound } from '../../middleware/errorHandler.js';
@@ -38,8 +38,8 @@ export async function markVisited(
 
   // Verify the experience exists *and* is one this reader could have been
   // shown — `placeOfferedSql`, the same predicate the other
-  // experience-level claim-writer (`markNewBadgesSeen`) carries and the
-  // experience-level half of what `markLocationVisited` carries. Both halves
+  // experience-level claim-writer (`markNewBadgesSeen`) carries, and what
+  // *Mark all* asks of the object (`markPlacesVisited`). Both halves
   // matter and for the same reason (#520): a row that is unread, or that this
   // catalogue turned down, is on no list this caller could have seen, so a POST
   // naming its id is a guess rather than an action on something they were
@@ -52,8 +52,10 @@ export async function markVisited(
   //
   // A part of a serial site is a place a traveller visits (ADR-0100 decision
   // 5): offered where its whole is. The whole reads it from the part (#2120).
+  // So is a leaf a card the reader is shown lists, two levels down too: an
+  // Oshino Hakkai pond ticked on Fujisan's card (`placeClaimableSql`).
   const expResult = await pool.query<Pick<ExperiencesRow, 'name'> & { ticked: TickedPlace | null }>(
-    `SELECT e.id, e.name, ${tickedPlaceJsonSql('e')} AS ticked FROM experiences e WHERE e.id = $1 AND ${placeOrPartOfferedSql()}`,
+    `SELECT e.id, e.name, ${tickedPlaceJsonSql('e')} AS ticked FROM experiences e WHERE e.id = $1 AND ${placeClaimableSql()}`,
     [experienceId],
   );
   if (expResult.rows.length === 0) throw notFound('Experience not found');
@@ -107,7 +109,7 @@ export async function unmarkVisited(
   // (#2120). The visit goes with its trips, which the answer carries so the
   // untick can be undone in place (#2120).
   const visit = `SELECT v.id FROM user_visited_experiences v
-      JOIN (${placeAtWriteSql('$2', 'e.id', placeOrPartOfferedSql())}) pl ON v.experience_id = pl.id
+      JOIN (${placeAtWriteSql('$2', 'e.id', placeClaimableSql())}) pl ON v.experience_id = pl.id
      WHERE v.user_id = $1 FOR UPDATE OF v`;
   const rows = await removeVisits(visit, [caller.id, experienceId]);
   return { success: true, experienceId, removed: removedVisitsOf(rows) };
@@ -124,7 +126,10 @@ export async function unmarkVisited(
  * visited. `wholeTickedIds` holds the wholes ticked as a whole, which the
  * whole's card offers to take back. `wholeProgress` holds the count of every
  * whole the reader has been to over its offered leaves (`wholeProgress`): the
- * Arc after one station reads 1 of 34, and ticked as a whole "? of 34". A
+ * Arc after one station reads 1 of 34, and ticked as a whole "? of 34".
+ * `pinTickedIds` holds the places with a pin whose own tick stands, which a
+ * pin's checkbox shows: the City of Graz visited through one house is
+ * visited, and its own pin unticked. A
  * work cast more than once has none: *Maman* seen in Bilbao is *Maman* seen,
  * never 1 of 4 (`castGroupSql`).
  */
@@ -132,11 +137,11 @@ export async function getVisitedIds(
   { query: { kindId }, caller }: { query: z.output<typeof visitedIdsQuerySchema>; caller: Express.User },
 ): Promise<VisitedExperienceIds> {
   const result = await pool.query<{
-    place_id: number; ticked: boolean; leaves: number; leaves_visited: number; has_parts: boolean; has_own_point: boolean;
+    place_id: number; ticked: boolean; leaves: number; leaves_visited: number; has_parts: boolean; has_own_pin: boolean;
     cast_group: boolean;
   }>(`
     SELECT s.place_id, s.ticked, s.leaves, s.leaves_visited, s.has_parts,
-           ${showsOwnPointSql('s.place_id')} AS has_own_point,
+           ${showsOwnPinSql('s.place_id')} AS has_own_pin,
            ${castGroupSql('s.place_id')} AS cast_group
       FROM ${visitStatesSql('$1')} s
       ${kindId
@@ -148,6 +153,7 @@ export async function getVisitedIds(
 
   const visitedIds: number[] = [];
   const wholeTickedIds: number[] = [];
+  const pinTickedIds: number[] = [];
   const progress: VisitedExperienceIds['wholeProgress'] = [];
   for (const row of result.rows) {
     // Every row is a place the reader ticked or a whole above one: visited.
@@ -155,9 +161,10 @@ export async function getVisitedIds(
     // A work cast more than once has no count: every cast is the work (ADR-0232 decision 4).
     const count = row.cast_group ? null : wholeProgress(row.leaves_visited, row.leaves, true);
     if (count) progress.push({ experienceId: row.place_id, ...count });
-    // Not a whole showing a point of its own: there the tick is that point's.
-    if (row.ticked && row.has_parts && !row.has_own_point) wholeTickedIds.push(row.place_id);
+    // Not a whole with a pin of its own: there the tick is that pin's.
+    if (row.ticked && row.has_parts && !row.has_own_pin) wholeTickedIds.push(row.place_id);
+    if (row.ticked && row.has_own_pin) pinTickedIds.push(row.place_id);
   }
 
-  return { visitedIds, wholeTickedIds, wholeProgress: progress, total: visitedIds.length };
+  return { visitedIds, wholeTickedIds, pinTickedIds, wholeProgress: progress, total: visitedIds.length };
 }

@@ -342,7 +342,8 @@ describe('the coverage report on a real database', () => {
   it('says what stands 66 metres from a missing dig, and that nothing stands 300 metres from another', () => {
     const near = report.expectations.find(result => result.slug === 'sixty-six-metres-away');
     expect(near?.verdict).toBe('same_spot');
-    expect(near?.nearby.map(point => [point.place, point.point])).toEqual([[`Place ${PLACES.offered}`, `Point of ${PLACES.offered}`]]);
+    // The pin is the place's own, so no part is named beside it.
+    expect(near?.nearby.map(point => [point.place, point.point])).toEqual([[`Place ${PLACES.offered}`, '']]);
     expect(near?.nearby[0].metres).toBeGreaterThanOrEqual(65);
     expect(near?.nearby[0].metres).toBeLessThanOrEqual(67);
     expect(verdict('three-hundred-metres-away')).toBe('missing_live');
