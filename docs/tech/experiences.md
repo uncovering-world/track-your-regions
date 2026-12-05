@@ -695,9 +695,10 @@ parts existed:
   list's check to 11.6 s and the review queue's first page to 4.2 s on the development catalogue,
   where the arms answer in 34 ms and 262 ms (71 ms and 260 ms before parts).
 
-The readers that compose it: the region's and
-the place's point reads, the world points (one row per point, `onePerPoint`), the region list's place count and the
-position it gives a place (`readerPositionSql`), the visit reads and writes over a place's points,
+A reader is no longer one of them (below, *A reader finds a place at its pin*). The points' own
+readers that compose it: the curator's points read (`GET /:id/points`, `getExperiencePoints`,
+which names the place each point is stored on, `place_id`, so a correction opened from a pin finds
+the point of the pin's place, `PinCorrectionDialog`),
 the review card's "made of N places", the component-items card (its candidates, its points, its
 answers and Jev's suggestions) and region placement, where a site is placed in every region one of
 its parts' points is: `assignRegionsForExperiences` re-places a site's parts' points with it and,
@@ -715,6 +716,29 @@ a point is judged and locked under `answeringPlaceSql` — the site that shows i
 a part — so a curator's correction of the Temple of Karnak is taken under Ancient Thebes' lock and
 scope, as a component's is. A part carries no membership of the site's kind, so no list offers it as
 a place of its own.
+
+**A reader finds a place at its pin** (ADR-0232 decision 3, #2652). A place a reader is shown is
+one pin, whatever number of sources gave it a point: the place's own `pin` (`place_ground()`,
+§ A record's shape and its ground), and for a whole the pins of its offered leaves. Seville's
+World Heritage site shows its three components and no pin of its own, the Monastery of Saint
+John of Rila, holding two points 131 m apart, is one pin, and *Maman* stands at each of its casts' pins. `backend/src/db/placePins.ts`
+is the one statement of that rule for every reader, two arms as `placePoints.ts` keeps them, the
+place's own pin (`hasPinSql`) and its leaves' (`whole_leaves`, `offered`), so the own arm is
+planned on its own: `overPlacePins` unions a read over many places, `placePinsSql` is the arms as
+a derived table of (place, pin place), and `pinsShownSql` one place's pins for a read from an outer
+row. A curator in scope is also shown a leaf no reader is shown yet (`PlacePinArm.pinned`), never
+one its source withdrew or a curator judged lost, and the place's read marks it `unread`. Its
+readers: the region's batch and a place's own read (`GET /by-region/:regionId/locations`,
+`GET /:id/locations`), each row a pin keyed by its place (`id`), the object's own marked
+`own_pin`; the world layer (one row per place, `onePerPlace`); the region list's place count
+(`location_count`) and the position it gives a place (`readerPositionSql`: `ST_X`/`ST_Y` of the
+pin, and for a record shown by its parts the frame of its leaves' pins, `wholeFocusSql`); the
+tail's view; the picture a hover card asks for one place of an object (`?placeId=`); the region's
+grounds read; the catalogue-coverage report's spots; and the visit reads and writes (§ User
+visits). A pin's name is its place's (`pinNameSql`), a component named only for its site and its
+reference ("Via Appia (1708-003)") left to the web to label by that reference; a name of its own
+that starts with the site's, a source's "Via Appia (Northern section)" or the country that tells
+"Białowieża Forest (Poland)" from its Belarusian half, stays.
 
 **A whole knows its leaves** (ADR-0206, #2121). `whole_leaves` holds, for every place made of
 parts, the places at the bottom of its parts at any depth: a place reached down `experience_parts`
@@ -751,20 +775,23 @@ and in one statement it refreshes the site once. The catalogue check `whole-leav
 compares the rows with what the function makes, and `SELECT refresh_whole_leaves(ARRAY[id])`
 settles one whole. Two reads read it, each a probe of `idx_whole_leaves_offered`: a place's N
 (`leafCountSql`, `leaf_count` on the list, tail and detail rows), and a traveller's count of every
-whole they have been to (§ User visits). Every reader of a place's points reads it as well, by its
-primary key (`PLACE_POINT_ARMS`), and so does a row's `has_parts`.
+whole they have been to (§ User visits). Every reader of a place's pins reads it as well, by its
+primary key (`PLACE_PIN_ARMS`), and so does a row's `has_parts`. The count, the traveller's count
+and `has_parts` take only a leaf with a pin, as the card lists it (`leafListedSql` in `visits.ts`):
+a component a curator made shape `none` keeps its offered point and is on no card, so neither
+*Mark all* nor a tick reaches it, and a "2 of 3" counting it would never complete.
 
 **A part reads as a place** (ADR-0100 decisions 2 and 5, #1425). A part carries no membership of its
 own for its site's kind, so the membership predicates never offer it; `partOfferedSql`
 (`backend/src/db/readerPredicates.ts`) offers it where its whole is offered and its own point is one a
 reader may be shown. It is composed into the by-id gate (`readableByIdSql`, which serves a curator in
 scope a part whose whole holds a membership of any admission, ADR-0222) and into the claims a traveller records about one place
-(`placeOrPartOfferedSql`, `claimableToReaderSql`), never into a set: no list, count, search or map offers a
+(`placeOrPartOfferedSql`), never into a set: no list, count, search or map offers a
 part as a place of its own until it holds a kind of its own. So `GET /api/experiences/:id` answers the
-Temple of Karnak's own card: shown under Ancient Thebes' kind, with `part_of` naming the site and the
-part's point, the id the site's card opens it at; a curator's scope over a part is asked through its
+Temple of Karnak's own card: shown under Ancient Thebes' kind, with `part_of` naming the site,
+whose card opens the part at its own place's id; a curator's scope over a part is asked through its
 whole (`maySeeUnreadExperience`, `wholeOfSql` in `placePoints.ts`). The web follows a part's address
-to the site's card opened at that point (`useFoldedCard`, `docs/tech/addresses.md`).
+to the site's card opened at the part's pin (`useFoldedCard`, `docs/tech/addresses.md`).
 
 **A part's record in its whole** (ADR-0198, narrowing ADR-0156, #2118). A row of
 `source_records` places its place in a kind (`kind_id`) or in a whole (`whole_id`), never both
@@ -1063,9 +1090,10 @@ asked the same way). The writers and the World Heritage reading ask the held mea
 names, `pointNameAsHeldSql` and `pointClaimsAsHeldSql`. A name that names nothing (`names_nothing()`, "The") counts as none, and a
 part with no kind lends its point's Wikipedia article title instead of its name, which without an
 article is the site's with the reference and beside the site's other points would repeat both (#2065):
-Tarraco's 875-012 reads "Roman villa of Centcelles", a section of the Via Appia "1708-003". The object's own read, both shapes of the region batch, the world layer's
-markers and a signed-in reader's visited-status read, which Discover takes its rows' names from, read
-it; the curator's reads keep the point's name as the source wrote it, which is what a curator corrects.
+Tarraco's 875-012 reads "Roman villa of Centcelles", a section of the Via Appia "1708-003". The
+curator's stored points (`GET /:id/points`) read it, while a reader's reads name a pin by its place
+(`pinNameSql`, § Location model); the curator's other reads keep the point's name as the source
+wrote it, which is what a curator corrects.
 
 A part a curator's word or a Wikidata statement made is read the same way (#2531): its point is a
 part's (`pointOfPartSql`, any relation of `experience_parts`), called by the part's name, with the
@@ -1091,15 +1119,15 @@ withdrawn, lost or refused point weigh `someoneVisitedPointSql` (`db/visits.ts`:
 point's own place); the catalogue's watch on visits no reader is shown counts visits by place, never
 by person.
 
-**Where a reader is told an object is** ([ADR-0028](../decisions/0028-a-reader-is-positioned-by-places-they-can-go-to.md)). An object carries a coordinate of its own, `experiences.location`, and its places carry theirs. They are independent answers, and they disagreed by more than a kilometre for 106 objects and by up to 191 km (#502) — a list row and a map pin naming different countries for the same site. Every reader-facing read now positions an object with `readerPositionSql()`: **the place nearest the object's pin** (its coordinate, else a point on its own outline or line, § A record's shape below), falling back to the pin for an object with no visible place. **A dispersed whole has no position** ([ADR-0205](../decisions/0205-a-whole-has-no-coordinate-in-a-readers-answer-and-is-framed-by-its-places.md), [ADR-0210](../decisions/0210-a-dispersed-whole-holds-no-point-and-every-line-of-a-serial-site-is-a-part.md), #2122): a whole whose `shape` is `none`, every serial World Heritage site and every work cast more than once today, answers `latitude` and `longitude` null in the region's list, its own read and the search, and carries `focus` instead, `{ bbox, anchorPoint }`, the frame of the places the caller is shown of it, measured by `geometry_focus()` as a region's frame is (`wholeFocusSql`, `db/placePoints.ts`; `docs/tech/geometry-columns.md` § How a crossing region is told from a global one). The key is absent on every other row, and on a dispersed whole that shows no place, which the web then frames nothing for. It stores no coordinate either, and the paragraph **A record shown by its parts holds no coordinate** below says what each reader of the column reads for it instead. What follows is the rule for every other place, an area with parts included. A work cast more than once holds no coordinate either: each cast is a place at its own point, a part of the work (ADR-0232 decision 4, § Public Art & Monuments), and the work is framed by its casts as any dispersed whole is. `medoidOf` in `anchorPoint.ts` is the one rule an anchor is derived by, which the World Heritage run uses to write a serial site's anchor to its record alone (`reported_location`, § Serial nominations below).
+**Where a reader is told an object is** ([ADR-0028](../decisions/0028-a-reader-is-positioned-by-places-they-can-go-to.md)). An object carries a coordinate of its own, `experiences.location`, and its places carry theirs. They are independent answers, and they disagreed by more than a kilometre for 106 objects and by up to 191 km (#502) — a list row and a map pin naming different countries for the same site. Every reader-facing read now positions an object with `readerPositionSql()` (`db/placePins.ts`): **at its pin** (its coordinate, else a point on its own outline or line, § A record's shape below), since the pin is a place a reader is sent to (ADR-0232 decision 3, #2652); the nearest-place search over stored points that stood here before is gone with them. **A dispersed whole has no position** ([ADR-0205](../decisions/0205-a-whole-has-no-coordinate-in-a-readers-answer-and-is-framed-by-its-places.md), [ADR-0210](../decisions/0210-a-dispersed-whole-holds-no-point-and-every-line-of-a-serial-site-is-a-part.md), #2122): a whole whose `shape` is `none`, every serial World Heritage site and every work cast more than once today, answers `latitude` and `longitude` null in the region's list, its own read and the search, and carries `focus` instead, `{ bbox, anchorPoint }`, the frame of the places the caller is shown of it, measured by `geometry_focus()` as a region's frame is over its leaves' pins (`wholeFocusSql`, `db/placePins.ts`; `docs/tech/geometry-columns.md` § How a crossing region is told from a global one). The key is absent on every other row, and on a dispersed whole that shows no place, which the web then frames nothing for. It stores no coordinate either, and the paragraph **A record shown by its parts holds no coordinate** below says what each reader of the column reads for it instead. What follows is the rule for every other place, an area with parts included. A work cast more than once holds no coordinate either: each cast is a place at its own point, a part of the work (ADR-0232 decision 4, § Public Art & Monuments), and the work is framed by its casts as any dispersed whole is. `medoidOf` in `anchorPoint.ts` is the one rule an anchor is derived by, which the World Heritage run uses to write a serial site's anchor to its record alone (`reported_location`, § Serial nominations below).
 
-One rule, and no tolerance in it. For most objects — nine in ten on 2026-09-22 — the coordinate already *is* one of the places, so the distance is zero and nothing moves; of the rest the average move is 9.5 km, and the largest are the ones the issue was opened about — Wet Tropics of Queensland 191 km, Gondwana 171 km, Virgin Komi 144 km. The rule ADR-0028 first proposed — the coordinate when it matches a place to within ADR-0027's ten metres, the medoid otherwise — was measured and dropped: it is discontinuous, moving eight objects over 100 km because their coordinate misses a place by a few hundred metres, the worst of them 2068 km. Nearest is measured in metres, on `geography`, never in degrees: 42 multi-place objects sit above 60° — Struve Geodetic Arc's 34 points reach 70.7°N — where a degree of longitude is a third of a degree of latitude, and degree ordering was measured picking a further place for six objects. A tie is broken by `el.id`, so the two axes always name one place. The places considered are only those the same reader may see, so an object is never positioned at a point that reader is not shown — except that the caller which shows a curator an object the queue has not passed yet relaxes the same gate here, because a curator deciding a coordinate has to preview where publishing will put the pin rather than the anchor they are deciding against. It cost 25 ms on a whole-region read of Europe's 661 experiences and the 3725 places under them, measured 2026-08-19.
+The pin is a place a reader is sent to, so there is nothing left to choose between: the coordinate a row answers and the place a pin names are one answer, and a list row and a map pin cannot name different countries for one site. The nearest-place rule that stood here (ADR-0028), measured on 2026-09-22 to move one object in ten by 9.5 km on average and Wet Tropics of Queensland by 191 km, was a choice among an object's stored points, which a reader no longer reads. A whole shown by its parts is framed by its leaves' pins, the unread ones too for a curator in scope (`readerPositionSql`'s second argument), so a curator deciding a gated arrival previews where publishing will put its pins.
 
 `experiences.location` is kept and stays visible to a curator: it is what the source published, and judging a coordinate needs both values. What it stops being is the object's position for a reader. Two kinds of place hold none: a record shown by its parts (below), and an area or a line standing on its own outline or line, which `place_ground()` empties it for (the Øresund Bridge, § A record's shape and its ground below).
 
-**A record shown by its parts holds no coordinate** ([ADR-0210](../decisions/0210-a-dispersed-whole-holds-no-point-and-every-line-of-a-serial-site-is-a-part.md), [ADR-0218](../decisions/0218-a-record-states-its-shape-and-its-pin-is-derived-from-what-it-holds.md), #2122, #2577). `experiences.location` is NULL on every record whose `shape` is `none`, every serial World Heritage site among them, and the row constraint `experiences_shape_holds` holds it. No reader tests the coordinate or the shape itself: two predicates in `db/readerPredicates.ts` ask, `shownByPartsSql` (a record of shape `none`, which is its parts) and `hasPinSql` (a marker, a distance or a fly-to can stand on it: `experiences.pin` is set), and the backend lint refuses, in any other module, a spelled `location IS NULL`, `location IS NOT NULL`, `pin IS NULL` or `pin IS NOT NULL` and a test of `shape` against a quoted word (`=`, `<>`, `!=`, `IN`, `IS DISTINCT FROM`), with an alias or bare; it leaves one write, `shape` as the first assignment after `SET` (a later one, `SET location = NULL, shape = 'none'`, is refused as a test, so a writer of the shape names it first), a column whose name only ends in `location` or `shape` (`reported_location`), and `shape` compared with anything but a word (`backend/eslint.config.mjs`, `recordShapeLint.test.ts`). `readerPositionSql()` composes them: a record shown by its parts answers no coordinate and its `focus`, any other (an area with parts included) its point. The readers that read the column for one point say what a whole is instead: the review map draws a dispersed whole at the centre of the frame of its standing points, unread ones included (`reviewQueueMapController.ts`); a tick on it answers its kind record's point, else a point it shows (`placeStandsAtSql`, `db/readerPredicates.ts`), and so does a kind separated from it whose own source's view gives no point, where a dispersed whole that shows no place refuses the separation (`insertSeparatedExperience`); a conflict or a held move a run filed about its point before it became one is answered without a write (`releasedOnTheWhole`, `publishHeldFields.ts`), and migration 244 took off the curator's claims on such points with the points; the curator's part search measures a dispersed whole by its parts, as a candidate and as the place looking for a whole of its own (`findPartCandidates`, `partRecordRead.ts`); a curator's correction of its one shown point moves no coordinate of the whole (`anchorToItsPoint`); no source's view of its point is asked (`openViewFieldsSql`); crowding, the border and `held-by-no-region` checks and the finds pass leave it out, its parts standing for it.
+**A record shown by its parts holds no coordinate** ([ADR-0210](../decisions/0210-a-dispersed-whole-holds-no-point-and-every-line-of-a-serial-site-is-a-part.md), [ADR-0218](../decisions/0218-a-record-states-its-shape-and-its-pin-is-derived-from-what-it-holds.md), #2122, #2577). `experiences.location` is NULL on every record whose `shape` is `none`, every serial World Heritage site among them, and the row constraint `experiences_shape_holds` holds it. No reader tests the coordinate or the shape itself: two predicates in `db/readerPredicates.ts` ask, `shownByPartsSql` (a record of shape `none`, which is its parts) and `hasPinSql` (a marker, a distance or a fly-to can stand on it: `experiences.pin` is set), and the backend lint refuses, in any other module, a spelled `location IS NULL`, `location IS NOT NULL`, `pin IS NULL` or `pin IS NOT NULL` and a test of `shape` against a quoted word (`=`, `<>`, `!=`, `IN`, `IS DISTINCT FROM`), with an alias or bare; it leaves one write, `shape` as the first assignment after `SET` (a later one, `SET location = NULL, shape = 'none'`, is refused as a test, so a writer of the shape names it first), a column whose name only ends in `location` or `shape` (`reported_location`), and `shape` compared with anything but a word (`backend/eslint.config.mjs`, `recordShapeLint.test.ts`). `readerPositionSql()` composes them: a record shown by its parts answers no coordinate and its `focus`, any other (an area with parts included) its point. The readers that read the column for one point say what a whole is instead: the review map draws a dispersed whole at the centre of the frame of its standing points, unread ones included (`reviewQueueMapController.ts`); a tick on it answers its kind record's point, else a pin it shows (`placeStandsAtSql`, `db/placePins.ts`), and so does a kind separated from it whose own source's view gives no point, where a dispersed whole that shows no place refuses the separation (`insertSeparatedExperience`); a conflict or a held move a run filed about its point before it became one is answered without a write (`releasedOnTheWhole`, `publishHeldFields.ts`), and migration 244 took off the curator's claims on such points with the points; the curator's part search measures a dispersed whole by its parts, as a candidate and as the place looking for a whole of its own (`findPartCandidates`, `partRecordRead.ts`); a curator's correction of its one shown point moves no coordinate of the whole (`anchorToItsPoint`); no source's view of its point is asked (`openViewFieldsSql`); crowding, the border and `held-by-no-region` checks and the finds pass leave it out, its parts standing for it.
 
-**A record's shape and its ground** ([ADR-0218](../decisions/0218-a-record-states-its-shape-and-its-pin-is-derived-from-what-it-holds.md) decisions 1 to 6, [ADR-0232](../decisions/0232-a-place-holds-its-ground-each-sources-geometry-is-its-records-and-the-point-tables-go.md), [ADR-0239](../decisions/0239-a-place-holding-an-outline-of-a-hectare-or-more-is-an-area.md), #2652). `experiences.shape` says what the record is on the ground: `point` (a traveller goes to it), `area` (is inside it), `line` (is on it) or `none` (meets it at its parts). It is `NOT NULL`, the four words are a closed set, and having parts is a second fact, read from `experience_parts`. `experiences_shape_holds` holds the coordinate to the shape: a `point` holds one, a record of shape `none` holds none, an `area` holds one or an outline (`boundary`), and a `line` one or a line (`path`). The columns, their constraints and the one trigger that writes them are the domain file `db/init/08-ground.sql`. `place_ground()`, a row trigger before every insert and every write of the coordinate, the outline, the line or the shape, settles the shape by `default_shape()`, in this order: a place with parts and a World Heritage record is `none`, whatever a curator pinned, and so is a work cast more than once (parts of the reason `copy`, ADR-0232 decision 4, § Public Art & Monuments); a shape a curator pinned (`shape_pinned_by`) stands; a `street` or `promenade` is a `line`; a `bridge`, `tunnel`, `dam` or `aqueduct` is a `line` where its own line spans 1 km or more end to end (the Øresund Bridge, 8.3 km; Charles Bridge, 503 m, stays a `point`); a `square` is an `area` (Palace Square); a place with parts keeps the `area` or `none` it holds, and a `point` that gains them is `none` where they lie more than 1 km apart (`parts_lie_apart()`, measured on the parts' pins) and an `area` otherwise; a place holding an outline of its own of 1 ha or more is an `area` (`outline_makes_an_area()`: the outline holds its coordinate, else its reference point, or lies within 1 km of it, and covers no more than three times a World Heritage record's inscribed area, `outline_over_the_property()`, the test `outline-over-the-inscribed-area` asks too), so the Palaces and Parks of Potsdam, Museum Island and Amiens Cathedral are areas and Cologne Cathedral's 0.8 ha stays a `point`; every other place is a `point`. A change of the inscribed area settles the site again (`place_shape_follows_inscription()`, `db/init/10-world-heritage.sql`). A record of shape `none` gives its coordinate up; so does an `area` or a `line` holding an outline or a line of its own, one within 1 km of its point (`outline_reaches_place()`) or a line within 5 km (`line_reaches_place()`), or one a curator claimed: the Pergamon Altar keeps its coordinate in Berlin under an outline of Pergamon in Turkey. A curator's coordinate given up is kept in `claimed_location` while the curator's claim stands, and a place whose outline or line goes takes back that point first, else its kind record's reported point (an admitted record's before a refused one's, the lowest kind first, `place_reference_point()`); a record of shape `none` with neither keeps its shape, which `whole-shape-drift` names. A place no curator pinned that is left with no point at all, as when a merge or a separation takes its kind record away, takes the shape what it holds allows (`unlocated_shape()`): a line on its own line, an area on its own outline, else `none`, so no write leaves a point with no point. The trigger then derives `pin`, where every reader of where a place is stands (the coordinate, else a point on the outline's surface, else the point of the line nearest its middle; none for `none`), and, for a place standing on its own outline or line, `extent` (`geometry_focus()`'s frame) and `shape_min_zoom`: for a line the zoom from which the frame's longer side spans 16 pixels, for an outline the least such zoom over its pieces (`outline_min_zoom()`), so Potsdam's six parks, 8 km apart, are drawn from zoom 9, when Sanssouci spans 16 pixels, and framed by all six. A record of shape `none` whose outline holds or lies within 1 km of one of its parts' pins in every piece, and is no buffer zone, holds `shape_min_zoom` of that outline and no `extent` (`whole_outline_zoom()`): the Berlin Modernism Housing Estates' eight areas are drawn from zoom 10 under their estates' pins, and a whole whose outline holds a piece near none of its parts is not drawn. A part gained or lost settles the zoom again; a part a run moves does not until the whole's next write. Nothing else writes those four columns (`db/init/owners.json`). The parts and the kind records reach it through `settle_place_shapes()`, from statement triggers on `experience_parts` and row triggers on a kind record's type, kind or place. A run that writes a coordinate a line took away sees it emptied again and records no change, since the stored row holds none (`snapshotFromRow`). That holds where another source contradicts the run's coordinate too: a place that holds none has none to keep (`keptAsStored`, #2766), so the run writes its own and `place_ground()` empties it; its missing coordinate is never read as the number 0. On the development catalogue on 2026-12-03 Patan Durbar Square, Bhaktapur Durbar Square and Anping Bridge, all three pending, stood at 0°, 0°, and migration 288 cleared that coordinate so each stands on its own outline or line, clearing first any kind record's reported point there, which the place would otherwise take back (`place_reference_point()`). `experiences_pin_off_null_island` refuses a pin at 0°, 0°, and so a coordinate there: no place a traveller goes to stands on Null Island, and a writer sending one fails its write rather than drawing the place in the Gulf of Guinea. A row constraint rather than a Catalogue Check, since one row states it and a check would only report a place already drawn there. The writers ask first, so nothing reaches the constraint as an error: a record a source sends at 0°, 0°, as a Wikidata item whose coordinate is `Point(0 0)` does, is filtered as `no-coordinate` and still counts as seen (`UnplaceableRecord`, thrown by `upsertExperienceRecord` before it reads or writes, in a run and in its preview), and a curator's coordinate there, on a place added by hand or a point moved, is refused with the field named (`offNullIsland`, `backend/src/types/nullIsland.ts`), and a World Heritage component listed there is skipped as one with no point, so no part takes it through its line, while a site point there gives way to the site's components (`onTheGlobe`, `resolveMainPoint` in `unescoSyncService.ts`). An item's statement there is no coordinate among which a run chooses its point (`withChosenCoordinate`, ADR-0204). A place on the equator or the prime meridian alone is no such point. An `area` is not shaped again as parts come. A place's own read (`GET /api/experiences/:id`, `ExperienceDetail`) carries `shape`, `pin` (`[lng, lat]`), `extent` and `shape_min_zoom` beside its `longitude` and `latitude`, and what set the shape (`shape_by`: the kinds' rule, where its parts lie, its outline (`outline`, where the answer differs without it), a curator, `components` for a World Heritage site with components, or `casts` for a work cast more than once, read off `default_shape()` rather than restated) and whether it holds a line of its own (`holds_line`). A region's locations batch carries where each listed place standing on its own outline or line stands and from which zoom it is drawn, and the same of each serial object drawn under its parts, of shape `none` with no `pin` and no `extent` (`groundsByExperience`, `groundsOf`, `drawsItsGroundSql`), and the map reads the outline or line itself for its view ([ADR-0241](../decisions/0241-the-map-reads-a-regions-outlines-and-lines-for-its-view.md)): `GET /api/experiences/by-region/:regionId/grounds?bbox=&zoom=&includeChildren=` answers, over the places the batch answers for (`regionPlacesWith`, `regionPointDrawnSql` in `regionPlaces.ts`, which both reads compose), the outline or line of each drawn at the zoom asked and meeting the box (`groundShapesInView`), each without the vertices within half a pixel at the next zoom, at zoom 18 or of a 1,024-pixel frame, whichever is coarser, and with the cut doubled until it leaves 800 vertices at most, about 18 kB (`ground_within()`: the Okavango Delta's 107,441 vertices send 10 kB, and Toronto's PATH, 1,684 stretches of tunnel that no cut thins, is snapped to a grid of the cut, where a stretch shorter than a cell goes and the network stays drawn by the 334 it ran between, every metre of it within 60 m of them). A box or a zoom it cannot read is refused rather than widened to the region's every ground. A place's own locations read (`GET /api/experiences/:id/locations`) carries its own, outline included, cut for zoom 18 (`ground`, `drawnGroundsOf`, for a crowded-out place's card), which both experience maps draw (`docs/tech/experience-map-ui.md` § Marker model), and the world layer's pin of a place's own row is its `pin`, asked of the box where it is drawn and drawn once however many points the place shows (`grounded_place`). Migration 285 wrote `pin` from the coordinate once; the defaults the types, lines and outlines give arrive with each place's next write, its kind's next run.
+**A record's shape and its ground** ([ADR-0218](../decisions/0218-a-record-states-its-shape-and-its-pin-is-derived-from-what-it-holds.md) decisions 1 to 6, [ADR-0232](../decisions/0232-a-place-holds-its-ground-each-sources-geometry-is-its-records-and-the-point-tables-go.md), [ADR-0239](../decisions/0239-a-place-holding-an-outline-of-a-hectare-or-more-is-an-area.md), #2652). `experiences.shape` says what the record is on the ground: `point` (a traveller goes to it), `area` (is inside it), `line` (is on it) or `none` (meets it at its parts). It is `NOT NULL`, the four words are a closed set, and having parts is a second fact, read from `experience_parts`. `experiences_shape_holds` holds the coordinate to the shape: a `point` holds one, a record of shape `none` holds none, an `area` holds one or an outline (`boundary`), and a `line` one or a line (`path`). The columns, their constraints and the one trigger that writes them are the domain file `db/init/08-ground.sql`. `place_ground()`, a row trigger before every insert and every write of the coordinate, the outline, the line or the shape, settles the shape by `default_shape()`, in this order: a place with parts and a World Heritage record is `none`, whatever a curator pinned, and so is a work cast more than once (parts of the reason `copy`, ADR-0232 decision 4, § Public Art & Monuments); a shape a curator pinned (`shape_pinned_by`) stands; a `street` or `promenade` is a `line`; a `bridge`, `tunnel`, `dam` or `aqueduct` is a `line` where its own line spans 1 km or more end to end (the Øresund Bridge, 8.3 km; Charles Bridge, 503 m, stays a `point`); a `square` is an `area` (Palace Square); a place with parts keeps the `area` or `none` it holds, and a `point` that gains them is `none` where they lie more than 1 km apart (`parts_lie_apart()`, measured on the parts' pins) and an `area` otherwise; a place holding an outline of its own of 1 ha or more is an `area` (`outline_makes_an_area()`: the outline holds its coordinate, else its reference point, or lies within 1 km of it, and covers no more than three times a World Heritage record's inscribed area, `outline_over_the_property()`, the test `outline-over-the-inscribed-area` asks too), so the Palaces and Parks of Potsdam, Museum Island and Amiens Cathedral are areas and Cologne Cathedral's 0.8 ha stays a `point`; every other place is a `point`. A change of the inscribed area settles the site again (`place_shape_follows_inscription()`, `db/init/10-world-heritage.sql`). A record of shape `none` gives its coordinate up; so does an `area` or a `line` holding an outline or a line of its own, one within 1 km of its point (`outline_reaches_place()`) or a line within 5 km (`line_reaches_place()`), or one a curator claimed: the Pergamon Altar keeps its coordinate in Berlin under an outline of Pergamon in Turkey. A curator's coordinate given up is kept in `claimed_location` while the curator's claim stands, and a place whose outline or line goes takes back that point first, else its kind record's reported point (an admitted record's before a refused one's, the lowest kind first, `place_reference_point()`); a record of shape `none` with neither keeps its shape, which `whole-shape-drift` names. A place no curator pinned that is left with no point at all, as when a merge or a separation takes its kind record away, takes the shape what it holds allows (`unlocated_shape()`): a line on its own line, an area on its own outline, else `none`, so no write leaves a point with no point. The trigger then derives `pin`, where every reader of where a place is stands (the coordinate, else a point on the outline's surface, else the point of the line nearest its middle; none for `none`), and, for a place standing on its own outline or line, `extent` (`geometry_focus()`'s frame) and `shape_min_zoom`: for a line the zoom from which the frame's longer side spans 16 pixels, for an outline the least such zoom over its pieces (`outline_min_zoom()`), so Potsdam's six parks, 8 km apart, are drawn from zoom 9, when Sanssouci spans 16 pixels, and framed by all six. A record of shape `none` whose outline holds or lies within 1 km of one of its parts' pins in every piece, and is no buffer zone, holds `shape_min_zoom` of that outline and no `extent` (`whole_outline_zoom()`): the Berlin Modernism Housing Estates' eight areas are drawn from zoom 10 under their estates' pins, and a whole whose outline holds a piece near none of its parts is not drawn. A part gained or lost settles the zoom again; a part a run moves does not until the whole's next write. Nothing else writes those four columns (`db/init/owners.json`). The parts and the kind records reach it through `settle_place_shapes()`, from statement triggers on `experience_parts` and row triggers on a kind record's type, kind or place. A run that writes a coordinate a line took away sees it emptied again and records no change, since the stored row holds none (`snapshotFromRow`). That holds where another source contradicts the run's coordinate too: a place that holds none has none to keep (`keptAsStored`, #2766), so the run writes its own and `place_ground()` empties it; its missing coordinate is never read as the number 0. On the development catalogue on 2026-12-03 Patan Durbar Square, Bhaktapur Durbar Square and Anping Bridge, all three pending, stood at 0°, 0°, and migration 288 cleared that coordinate so each stands on its own outline or line, clearing first any kind record's reported point there, which the place would otherwise take back (`place_reference_point()`). `experiences_pin_off_null_island` refuses a pin at 0°, 0°, and so a coordinate there: no place a traveller goes to stands on Null Island, and a writer sending one fails its write rather than drawing the place in the Gulf of Guinea. A row constraint rather than a Catalogue Check, since one row states it and a check would only report a place already drawn there. The writers ask first, so nothing reaches the constraint as an error: a record a source sends at 0°, 0°, as a Wikidata item whose coordinate is `Point(0 0)` does, is filtered as `no-coordinate` and still counts as seen (`UnplaceableRecord`, thrown by `upsertExperienceRecord` before it reads or writes, in a run and in its preview), and a curator's coordinate there, on a place added by hand or a point moved, is refused with the field named (`offNullIsland`, `backend/src/types/nullIsland.ts`), and a World Heritage component listed there is skipped as one with no point, so no part takes it through its line, while a site point there gives way to the site's components (`onTheGlobe`, `resolveMainPoint` in `unescoSyncService.ts`). An item's statement there is no coordinate among which a run chooses its point (`withChosenCoordinate`, ADR-0204). A place on the equator or the prime meridian alone is no such point. An `area` is not shaped again as parts come. A place's own read (`GET /api/experiences/:id`, `ExperienceDetail`) carries `shape`, `pin` (`[lng, lat]`), `extent` and `shape_min_zoom` beside its `longitude` and `latitude`, and what set the shape (`shape_by`: the kinds' rule, where its parts lie, its outline (`outline`, where the answer differs without it), a curator, `components` for a World Heritage site with components, or `casts` for a work cast more than once, read off `default_shape()` rather than restated) and whether it holds a line of its own (`holds_line`). A region's locations batch carries where each listed place standing on its own outline or line stands and from which zoom it is drawn, and the same of each serial object drawn under its parts, of shape `none` with no `pin` and no `extent` (`groundsByExperience`, `groundsOf`, `drawsItsGroundSql`), and the map reads the outline or line itself for its view ([ADR-0241](../decisions/0241-the-map-reads-a-regions-outlines-and-lines-for-its-view.md)): `GET /api/experiences/by-region/:regionId/grounds?bbox=&zoom=&includeChildren=` answers, over the places the batch answers for (`regionPlacesWith`, `regionPinDrawnSql` in `regionPlaces.ts`, which both reads compose), the outline or line of each drawn at the zoom asked and meeting the box (`groundShapesInView`), each without the vertices within half a pixel at the next zoom, at zoom 18 or of a 1,024-pixel frame, whichever is coarser, and with the cut doubled until it leaves 800 vertices at most, about 18 kB (`ground_within()`: the Okavango Delta's 107,441 vertices send 10 kB, and Toronto's PATH, 1,684 stretches of tunnel that no cut thins, is snapped to a grid of the cut, where a stretch shorter than a cell goes and the network stays drawn by the 334 it ran between, every metre of it within 60 m of them). A box or a zoom it cannot read is refused rather than widened to the region's every ground. A place's own locations read (`GET /api/experiences/:id/locations`) carries its own, outline included, cut for zoom 18 (`ground`, `drawnGroundsOf`, for a crowded-out place's card), which both experience maps draw (`docs/tech/experience-map-ui.md` § Marker model), and the world layer's pin of a place's own row is its `pin`, asked of the box where it is drawn and drawn once however many points the place shows (`grounded_place`). Migration 285 wrote `pin` from the coordinate once; the defaults the types, lines and outlines give arrive with each place's next write, its kind's next run.
 
 **A curator's shape** (ADR-0218 decision 3, #2652). The curate dialog's *On the map* menu sends `shape` on the edit (`PATCH /api/experiences/:id/edit`, `editExperienceBodySchema`: one of the four words), and `pinShape()` in `db/experienceWriter.ts` writes it with `shape_pinned_by` and `shape_pinned_at` under the place's `LockedExperience`; `place_ground()` then settles the rest, so a curator's `area` on a place with no outline keeps its pin until one arrives, and `none` empties the coordinate before any part has arrived, keeping it as the curator's (`claimed_location`) where no kind record reports one, so a place added by hand takes its point back when another shape is chosen. The pin stands over the kinds' rule and over every run, since `default_shape()` reads it before the types. Two choices are refused with nothing saved: any shape but `none` for a World Heritage site with components or a work cast more than once, which `default_shape()` keeps shown by its parts (the menu is fixed there and says why, and the refusal names the casts for *Maman*: `pinShape()` answers `cast_group`), and a shape that needs a coordinate on a place that has given its coordinate up and holds no outline or line to stand on (`experiences_pin_follows_shape`, `experiences_shape_holds`). The edit's log row carries the shape's old and new word (`details.shape`), named *on the map* in the place's history.
 
@@ -1306,9 +1334,9 @@ paragraph describes only the sources they left ungated.
 `missing_since` here is a machine observation, exactly as it is on an experience. What a reader
 sees does not change, because a withdrawn point used to be deleted and so left every list the
 moment a run stopped seeing it: the predicate `missing_since IS NULL` keeps it out
-of the marker batch, the experience's own location list, `location_count`, the per-user visited
-status, "mark all locations visited", the visit a viewed treasure records for its venue, and
-region placement. Every one of them takes it from one fragment, `offeredLocationSql()`
+of the curator's points read, the leaves a whole offers (`whole_leaves.offered`), the visit a viewed
+treasure records for its venue, and region placement; the readers take a place's pin instead
+(`placePins.ts`). Every one of them takes it from one fragment, `offeredLocationSql()`
 (`db/readerPredicates.ts`), placement included: the fragments live in `db/` so the sync
 services compose them too (#791).
 
@@ -1329,61 +1357,38 @@ statement. **Removing what a reader asked to remove** — clearing a visit, and 
 experience it belonged to — is unfiltered, because a record on a point they can no longer see could
 otherwise never be cleared. **Recording** one is not, and stopped being so at ADR-0025: an id can be
 guessed, and under a gate the thing being hidden is the row's existence, so "they were shown it"
-became something the server has to check rather than assume. `markLocationVisited` resolves the row
-through `offeredToReaderSql()`, which composes this fragment — so both of its terms bind there too,
-and a curator's `lost` verdict makes a point unrecordable as well as unshown. **What the system decides on their behalf** carries the
-filter: every read that puts a point on screen, the per-experience progress view included, and
-equally the count that infers from what remains whether the experience-level visit record
-should go with the last visible tick. So both unmark handlers hold an unfiltered DELETE beside
-a filtered count, which is that one line drawn through a single handler.
-That view counts offered points only because identity is the point together with the source's
-reference: an edit to either — a component moved more than ten metres, one renumbered and moved
-(ADR-0090) — is a withdrawal plus an insert, and the reader would otherwise meet the same place twice.
-`getVisitedLocationIds` is not one of the unfiltered reads, and the argument that it could be — every
-consumer uses it as a set-membership test over a list that is already filtered, so it draws no pin
-and inflates no count — is not the one the code makes. It carries all four predicates: the curation
-gate, the content gate, `admission`, and both terms of the offered fragment. It has to, because it
-supplies the ticks a client draws while `getExperienceVisitedStatus` supplies the "n of m" a badge
-reads: filter the two differently and they disagree about one traveller's own record, which a reader
-meets as **3 of 2**. The consequence, which nothing else states, is that a tick on a component a
-curator declared `lost` leaves this map. The
-visit row itself is untouched by any of it, and the traveller's history is not lost either:
-`visited-experiences/ids` carries no lifecycle predicate at all, deliberately, and a record of
-somewhere that has since left the catalogue belongs there.
+became something the server has to check rather than assume. A visit is on a place (ADR-0232
+decision 3, #2652): a pin's tick is a tick on its place (`markVisited`), and *Mark all*
+(`markPlacesVisited`, `placesVisitController.ts`) writes one visit per place the object shows,
+read over `placePinsSql` under `placeOrPartOfferedSql`, the gate and the refusal together, so a
+place a reader is not shown is never recorded and its name never echoed. **What the system decides
+on their behalf** carries the filter: every read that puts a pin on screen, and the count of a
+whole's progress, which is over its offered leaves (`whole_leaves.offered`). The visit row itself
+is untouched by any of it, and the traveller's history is not lost either: `visited-experiences/ids`
+carries no lifecycle predicate at all, deliberately, and a record of somewhere that has since left
+the catalogue belongs there.
 
-**`curation_state` does not get the same exemption, on the read or on the writers beside it, and
-getting that wrong once is the reason this paragraph exists.** Issue #520 argued the opposite —
-that none of `markLocationVisited`, `markAllLocationsVisited`, `markTreasureViewed`'s auto-mark, or
-`getVisitedLocationIds` needed a `curation_state` gate, because "a `pending` location cannot have
-been visited": nobody sees it, so nobody clicks it. That argument treats the write path as a
-closed question the read paths already answered, and it is not — `markAllLocationsVisited` and
-the treasure auto-mark each run their own `SELECT`/`INSERT ... SELECT` deciding *which* locations
-count as "all" or "this venue's", independently of whatever a reader was shown, and
-`markLocationVisited`'s single-mark lookup ran with no lifecycle predicate at all. Before this
-gate, "mark all visited" on a museum with an unread new wing would write a visit to every one of
-its `pending` points and answer `locationsMarked` with a count that disclosed the size of the
-unread set; viewing one treasure would auto-mark every unread location of its venue the same way;
-and a location id guessed or replayed against the single-mark endpoint would both write a
-manufactured visit *and* echo the pending row's own name and its experience's name back in the
-response — the one place a `pending` row's content reached a caller with no scope at all. All four
-now carry `curation_state <> 'pending'`, on the container and on the location, unconditionally —
-no curator relaxation, since these are a caller's own record, not one of the by-id reads
-(`getExperience`, `getExperienceLocations`, `getExperienceTreasures`) —
-and the read agrees with the (now-fixed) writers rather than assuming, as #520 did, that they could
-never produce what it would otherwise have to filter.
+**`curation_state` does not get the same exemption on the writers, and getting that wrong once is
+the reason this paragraph exists.** Issue #520 argued that no visit writer needed a `curation_state`
+gate, because "a `pending` place cannot have been visited": nobody sees it, so nobody clicks it.
+That treats the write path as a closed question the read paths already answered, and it is not: *Mark
+all* and the treasure auto-mark each run their own `SELECT`/`INSERT ... SELECT` deciding *which*
+places count as "all" or "this venue's", independently of whatever a reader was shown, and an id
+can be guessed or replayed. Before the gate, *Mark all* on a museum with an unread new wing wrote a
+visit to every unread point and answered a count that disclosed the size of the unread set, and a
+guessed id echoed a pending row's name back. Every visit writer now asks what a reader may be shown,
+with no curator relaxation, since these are a caller's own record, not one of the by-id reads
+(`getExperience`, `getExperienceLocations`, `getExperienceTreasures`).
 
-**The same shape, one table over, twice.** The warning above — "the same reasoning would be wrong
-again for a treasure's view, if repeated there" — was not hypothetical. A second review pass found
-three more sites carrying exactly the pattern this section describes, none of them about a
-location:
+**The same shape, one table over, twice.** The same reasoning was wrong again elsewhere. A second
+review pass found three more sites carrying exactly the pattern this section describes:
 
 - `markVisited` (`experienceVisitController.ts`) verified an experience existed with no
   `curation_state` predicate at all, so a guessed id for a `pending` row got its name echoed back
   and a `user_visited_experiences` row written for a row no read had ever shown the caller — a
   thirteenth reader-facing read, reached by manufacturing history instead of by any GET. It now
   carries `placeOfferedSql` — the refusal predicate as well as the gate, which is the
-  experience-level half of what `markLocationVisited` carries and the whole of what
-  `markNewBadgesSeen` does. The first attempt carried the gate alone and a later review found it:
+  whole of what `markNewBadgesSeen` does, and what *Mark all* asks of every place it writes. The first attempt carried the gate alone and a later review found it:
   the same hole one column over, since a refused row is equally absent from every read and equally
   permanent in the visit record once written.
 - The traveller's own record keeps whether the place stands today, `admission` and `missing_since` exempt on purpose,
@@ -1392,7 +1397,7 @@ location:
   that cannot depend on what the row says today. The ids read (`getVisitedIds`), the one read of
   that record, filters on no axis; it needs no `curation_state` filter either, since a visit to a
   `pending` row could only be the manufactured kind `markVisited` no longer writes.
-- `markTreasureViewed` had two more ungated lookups above the location auto-mark this section
+- `markTreasureViewed` had two more ungated lookups above the venue auto-mark this section
   already covers: the treasure lookup itself (gated on its own `curation_state`, so a guessed
   treasure id 404s before its name could be echoed back or a `user_viewed_treasures` row written for
   it) and the link check that decides whether to auto-mark the venue (gated on the container's
@@ -8307,11 +8312,11 @@ count, search or map feed applies them — there is no `?includeUnread=true`, be
 no legitimate reason to ask for what nobody has checked. A kind's section asks it too
 (`noLongerSql` composes `membershipOfferedSql`): a place both gone and unread is in no section.
 
-**The relaxation is narrower than the gate.** `GET /:id`, `/:id/locations` and `/:id/treasures` —
-and only those three — widen the predicate for a curator or admin whose scope reaches the
+**The relaxation is narrower than the gate.** `GET /:id`, `/:id/locations` and `/:id/treasures`,
+and the curator's `GET /:id/points` — only those four — widen the predicate for a curator or admin whose scope reaches the
 experience, resolved by `maySeeUnreadExperience()` (`experienceScope.ts`). Every other read that
 carries the gate — search, the by-region list and its counts, the per-kind counts,
-region-counts, the map feed, and the per-user visited-status denominator — applies it
+region-counts, the map feed, and a whole's "k of N" over its offered leaves — applies it
 unconditionally, to everyone: a curator comparing "what the catalogue offers" against a reader's
 view has to see the same numbers, or the two could never agree on what the catalogue offers.
 `/:id/locations` and `/:id/treasures` widen their *content* predicates on the same boolean as their
@@ -8387,9 +8392,7 @@ that is true whether or not this kind calls it an art museum.
 **The shape of the refusal follows what the answer is**, which is why the rule is not "it 404s":
 404 where the answer is the row, and an empty list where the answer is other objects that merely
 live in it. So the reads whose answer *is* the row 404 together — `getExperience` and
-`getExperienceLocations` under `/api/experiences/:id`, and `getExperienceVisitedStatus` under
-`/api/users/me/experiences/:id`, which reached `experience_locations` without joining `experiences`
-at all until #503 closed it — while `/:id/treasures` answers 200 with an empty list, because its
+`getExperienceLocations` under `/api/experiences/:id` — while `/:id/treasures` answers 200 with an empty list, because its
 subject is the works and the same predicate withholds them (see its row in § API Endpoints). Both
 are the same refusal.
 
@@ -8560,19 +8563,15 @@ Every read `frontend/src/api/experiences.ts` and `frontend/src/api/worldPoints.t
 
 Every response `requireAuth` lets through here carries `Cache-Control: private, no-store` and `Vary: Authorization`, set by the middleware itself: the bodies are one traveller's own history, and `no-store` is what keeps them out of the browser's disk cache after sign-out (#710; the reasoning is in `docs/security/SECURITY.md` § Headers). A request that never reaches it is refused by the route's limiter at 429, which runs first and carries nothing of the caller's to keep; a request `requireAuth` lets through is parsed after it, so a malformed one answers 400 under the same `no-store`. Every route on the user router is declared `signed-in` (ADR-0071), which builds `requireAuth` into its chain.
 
-Every call the web makes here lives in `frontend/src/api/visited.ts`, and its answer is a schema in `backend/src/api/responses/visited.ts` (ADR-0066), built key by key, a visit's `marked_at` leaving as an ISO string or null. The point routes (`/visited-locations/:locationId`) record the visit on the point's own place (below).
+Every call the web makes here lives in `frontend/src/api/visited.ts`, and its answer is a schema in `backend/src/api/responses/visited.ts` (ADR-0066), built key by key, a visit's `marked_at` leaving as an ISO string or null. A visit is on a place: a pin's tick is the tick of its place by its id, and the places route writes or takes back every place an object shows (below).
 
 | Method | Endpoint |
 |--------|----------|
 | GET | `/api/users/me/visited-experiences/ids` |
 | POST | `/api/users/me/visited-experiences/:experienceId` |
 | DELETE | `/api/users/me/visited-experiences/:experienceId` |
-| GET | `/api/users/me/visited-locations/ids` |
-| POST | `/api/users/me/visited-locations/:locationId` |
-| DELETE | `/api/users/me/visited-locations/:locationId` |
-| GET | `/api/users/me/experiences/:id/visited-status` |
-| POST | `/api/users/me/experiences/:experienceId/mark-all-locations` |
-| DELETE | `/api/users/me/experiences/:experienceId/mark-all-locations` |
+| POST | `/api/users/me/visited-experiences/:experienceId/places?regionId=` |
+| DELETE | `/api/users/me/visited-experiences/:experienceId/places?regionId=` |
 | GET | `/api/users/me/viewed-treasures/ids` |
 | POST | `/api/users/me/viewed-treasures/:treasureId` |
 | DELETE | `/api/users/me/viewed-treasures/:treasureId` |
@@ -8583,10 +8582,10 @@ Every call the web makes here lives in `frontend/src/api/visited.ts`, and its an
 ticks on points into it, and removed the rows the old
 cascade had written on a whole beside the traveller's visit on one of its parts that the whole
 reads, unless a note or a rating was written on them or the traveller had ticked a point of the
-whole's own: a row on a whole now means the whole was ticked itself). A tick on a point is a visit to
-the point's own place: the part for a serial site's component, the cast for a work cast more than
-once, the place itself otherwise (`markLocationVisited`). A tick on *Maman*'s cast in Bilbao is the
-cast's visit, and the work reads seen through it as any whole does, with no count: every cast is the
+whole's own: a row on a whole now means the whole was ticked itself). A tick on a pin is a visit to
+the pin's place (ADR-0232 decision 3, #2652): the part for a serial site's component, the cast for a
+work cast more than once, the place itself otherwise (`markVisited` by the pin's place id). A tick on
+*Maman*'s cast in Bilbao is the cast's visit, and the work reads seen through it as any whole does, with no count: every cast is the
 work, so the visited-ids read leaves a work cast more than once out of its counts (`castGroupSql`,
 `db/visits.ts`; ADR-0232 decision 4). A tick on a place by its id writes that place's
 row (`markVisited`), and seeing a work writes the venue's (`markTreasureViewed`) and nothing else:
@@ -8595,11 +8594,12 @@ France. Nothing is written for a whole when one of its parts is ticked.
 
 What a traveller has visited is read one way, in `db/visits.ts`, for Map mode and Discover alike:
 
-- a point is visited when its own place has a visit (`liveVisitsSql`), and a place's points are
-  its own and its leaves' (`whole_leaves`, ADR-0211), as every reader shows them (`pointsShownSql`);
+- a pin is ticked when its place has a visit of its own (`pinTickedIds` in the ids read), and a
+  place's pins are its own and its leaves' (`whole_leaves`, ADR-0211), as every reader shows them
+  (`placePins.ts`); the City of Graz after one house is visited, and its own pin unticked;
 - a place's state has two values (`VISITED_STATUSES`, `@tyr/shared/visits`, ADR-0206 decision
   1): `visited` once the place is ticked itself or a place below it is, at any depth, and
-  `not_visited` otherwise. The places visited are one statement, `visitedPlacesCtesSql`: the
+  `not_visited` otherwise. The places visited are one statement (`visitStatesSql`): the
   places ticked and every whole above one (`place_ancestors()`). Nothing is partly visited:
   Haghpat and Sanahin with two of its three monasteries visited is `visited`, in the status mark
   its row and its Discover card show in place of a checkbox, and how much of it is left is its
@@ -8611,8 +8611,7 @@ What a traveller has visited is read one way, in `db/visits.ts`, for Map mode an
   whole above them at any depth (`visitStatesSql`, `place_ancestors()`); the row
   (`ExperienceListItem`), the card (`ExperienceExpandedDetails`), and Discover's list and panel
   take the state from it (`useVisitedExperiences().visitedStatusOf`), so the state is the place's
-  own in every region's list. `GET /:id/visited-status` answers the place's state from the same
-  statement, beside its points a reader is shown, each with its tick, and how many are ticked;
+  own in every region's list, and a pin's box from its `pinTickedIds` (`usePinVisits`);
 - a whole's count is "k of N" over its offered leaves (ADR-0206): N is its rows of `whole_leaves`
   a reader is shown, k those whose place the traveller visited, and `wholeProgress`
   (`@tyr/shared/visits`) turns the two into the count, with k shown as "?" (null) when the whole is
@@ -8639,28 +8638,28 @@ leaves as its card lists them, so a whole whose places all sit inside a whole ne
 by those places and has no checkbox whose untick would take back no visit, ADR-0211), shows its
 state on its row as a mark that is not a
 control, and its parts are ticked one by one on its card or expanded row. On its card in Map
-mode, beside the count of its places in the region, *Mark all in region* and *Unmark all in region* (`markAllLocationsVisited` and
-`unmarkAllLocationsVisited` with the region) reach only the places with a point in that region,
-each shown only where it would change one. A tick on one of a whole's own points is a visit on
-the whole: the City of Graz's point named for the whole site, beside its historic centre, is ticked
-in its list of places, and that row is the whole's. The whole's own tick, "I was there, I don't remember which part", is a
-button on the card of a whole that shows no point of its own (`WholeVisitButton`, offered where
-`offersWholeTick` reads `has_own_point` false off the detail read, `showsOwnPointSql` in
+mode, beside the count of its places in the region, *Mark all in region* and *Unmark all in region* (`markPlacesVisited` and
+`unmarkPlacesVisited` with the region) reach only the places whose pin is in that region,
+each shown only where it would change one. A tick on a whole's own pin is a visit on
+the whole: the City of Graz, an area standing at a pin of its own beside its historic centre, is
+ticked in its list of places, and that row is the whole's. The whole's own tick, "I was there, I don't remember which part", is a
+button on the card of a whole that shows no pin of its own (`WholeVisitButton`, offered where
+`offersWholeTick` reads `has_own_pin` false off the detail read, `showsOwnPinSql` in
 `db/visits.ts`, and, once a place of it is named, only while its own tick stands): one visit on the whole, which `wholeTickedIds` in `GET /visited-experiences/ids`
-names, and a whole showing a point of its own never is. `unmarkVisited` takes back the place's
+names, and a whole showing a pin of its own never is. `unmarkVisited` takes back the place's
 own row only, so taking that tick back leaves every part. Discover's panel's *Mark all* and
-*Unmark all* reach every place of the whole, on the whole's own card (`unmarkAllLocationsVisited`
+*Unmark all* reach every place of the whole, on the whole's own card (`unmarkPlacesVisited`
 with no region takes the whole's row and its leaves'). Every bulk write and untick reaches only
-the places with a point the traveller is shown, as *Mark all* finds them (`claimablePointsSql` in
-`locationVisitController.ts`, composed from `claimableToReaderSql`), and so does the untick of one
-point: a visit on a part whose points were withdrawn or are unread stays, and a page left open on a
-place since folded or refused clears nothing there (`placeOrPartOfferedSql` on the place itself). Every visit
-write reads the point or place it writes for inside its own statement, under a share lock
-(`pointPlaceAtWriteSql` and `placeAtWriteSql` in `db/visits.ts`): a tick and an untick on a point or
-a place, *Mark all*, *Unmark all* in both scopes, the whole's own tick and its take-back, and the
-venue a seen work marks. A merge committing meanwhile is waited for, and the visit is written or
-taken back where the point then stands, or nowhere where the merge folded it; *Mark all* answers
-how many points that statement read, and 404 for none. On screen, every control that writes a
+the places the traveller is shown, as *Mark all* finds them (`claimablePlacesSql` in
+`placesVisitController.ts`, over `placePinsSql` under `placeOrPartOfferedSql`): a visit on a part
+that was withdrawn or is unread stays, and a page left open on a place since folded or refused
+clears nothing there (`placeOrPartOfferedSql` on the place itself). Every visit write reads the
+place it writes for inside its own statement, under a share lock (`placeAtWriteSql` in
+`db/visits.ts`): a tick and an untick on a place or a pin, *Mark all*, *Unmark all* in both
+scopes, the whole's own tick and its take-back, and the venue a seen work marks. A merge
+committing meanwhile is waited for, and the visit is written or taken back on the place that then
+stands, or nowhere where the merge folded it; *Mark all* answers how many places that statement
+read (`placesMarked`), and 404 for none. On screen, every control that writes a
 visit, in Map mode's row and card and in Discover's list and panel, waits while any visit write of
 the traveller is on its way: each such write carries one mutation key, and
 `useVisitWritePending()` reads them all. Nested wholes are #2121's.
@@ -8798,13 +8797,14 @@ about a traveller's pace leaves the tab. The line, its writes and its session ar
 `offerRuntime.ts`, and its words `VisitDateLine` (§ The date offered after a tick in
 `docs/tech/experience-map-ui.md`).
 
-One of these filters `admission` and the rest do not, and the split is the line in § Lifecycle
-filtering rather than an oversight. `visited-status` describes an experience to a reader — its
-points and how many of them they have reached — so it 404s for a refused row, like every by-id read
-whose answer is the row. It is `requireAuth` only, no curator role and no scope, so before #503 any
-authenticated account could read a refused row's points there. Everything else in this table is the
-person's own record — what they visited, marking and unmarking it — and stays unfiltered whatever a
-kind later decides about the building.
+The writes that name a place ask what a reader may be shown, and the reads of the record do not:
+the split is the line in § Lifecycle filtering rather than an oversight. A tick, its untick, a trip,
+the Undo of an untick, *Mark all* and *Unmark all* take only a place a reader is shown, on its own,
+as a part, or as a leaf of a card they are shown (`placeClaimableSql`, `claimablePlacesSql`): an
+Oshino Hakkai pond ticked on Fujisan's card is one, and a refused or unread row's id is a guess
+rather than something the traveller was shown, so it answers 404. What the traveller already holds,
+the places they visited and their trips, stays theirs and unfiltered whatever a kind later decides
+about the building (ADR-0022).
 
 ### Curator (declared `curator`)
 
@@ -12129,12 +12129,12 @@ apart without a reader having to infer it from which columns moved.
 - Discover's experiences query is keyed `['discover-experiences', regionId]` — **not** by kind. The response is kind-independent; the kind filter (`?kind=`) runs in `select`, per observer. Keying by kind would give each tab its own cache entry and refetch the whole region on every switch
 - Creating a manual experience inserts, in one transaction, the place (`experiences`), its membership, its one point (`experience_locations`), its manual row in the region it was created in (`experience_regions`, which placement leaves) and the audit entry. The point's `in_region` reads the place's rows, so it holds in that region at once; placement then places the coordinate
 - `LocationPicker` lives in `frontend/src/components/shared/` with coordinate parsing in `frontend/src/utils/coordinateParser.ts`. Accepts `name` prop to pre-populate search/AI fields; the place search runs on Enter or *Find*, never per keystroke (#1308); it says when nothing was found, says apart when the search got no answer, and credits OpenStreetMap under the results it shows (ODbL); coordinates sync across all modes (e.g. map click shows in Coordinates tab). The Coordinates field moves the pin on every parse as it is typed, but keeps the curator's text until the edit ends — the field is left or Enter pressed — and only then writes it back formatted (#831): a coordinate parses long before it is finished (`49.0545, 3.` already reads as 3°E). A value changed from elsewhere mid-edit — a pin dragged, which takes no focus — still replaces the text, and a field emptied and left shows again where the pin still stands, since an empty field sends nothing. Exposes `onPlaceSelect` callback that passes Wikidata ID from Nominatim search results
-- A place's visited state, in the row's checkbox, the card's badge and Discover's list and panel, is the place's own from one read (`useVisitedExperiences().visitedStatusOf`, § User visits); a point's tick is keyed by the point (`useVisitedLocations().isLocationVisited`), and the server records it on the point's own place. The `markAllLocations` batch endpoint handles both single- and multi-location experiences consistently
-- **Batch location fetching**: `useRegionLocations(regionId, includeChildren)` hook (`frontend/src/hooks/useRegionLocations.ts`) fetches all locations for all experiences in a region, its sections' places with them, via a single `GET /api/experiences/by-region/:regionId/locations` call, since a row the list shows and the batch omits renders with no markers and a confident `0/N`. `includeChildren` follows the list, and is part of the query key for the same reason: Discover lists a region *and* its descendants, so a batch fetched without them leaves an object assigned to a descendant region — a curator's hand assignment — with no places at all. Three consumers share the hook (`ExperienceMarkers`, `ExperienceList`, `DiscoverExperienceView`), eliminating ~300 individual API calls for a 150-experience region. A point's tick is read from the global `useVisitedLocations().isLocationVisited()` rather than per-experience `useExperienceVisitedStatus()` calls, and the row's checkbox from `useVisitedExperiences().visitedStatusOf()`. The batch endpoint also returns `region_path` (full ancestor path from root to leaf region, e.g. "Europe > Germany > Bavaria") for each location, the path to a leaf its own place is placed in, via a recursive `LEFT JOIN LATERAL` on `experience_regions` + `regions`
+- A place's visited state, in the row's checkbox, the card's badge and Discover's list and panel, is the place's own from one read (`useVisitedExperiences().visitedStatusOf`, § User visits); a pin's box is a tick on its place (`usePinVisits().isPinTicked`, keyed by the pin's place id), and *Mark all* writes every place the object shows (`markPlacesVisited`)
+- **Batch location fetching**: `useRegionLocations(regionId, includeChildren)` hook (`frontend/src/hooks/useRegionLocations.ts`) fetches all locations for all experiences in a region, its sections' places with them, via a single `GET /api/experiences/by-region/:regionId/locations` call, since a row the list shows and the batch omits renders with no markers and a confident `0/N`. `includeChildren` follows the list, and is part of the query key for the same reason: Discover lists a region *and* its descendants, so a batch fetched without them leaves an object assigned to a descendant region — a curator's hand assignment — with no places at all. Three consumers share the hook (`ExperienceMarkers`, `ExperienceList`, `DiscoverExperienceView`), eliminating ~300 individual API calls for a 150-experience region. A pin's tick is read from the global `usePinVisits().isPinTicked()`, off the one visit read, and the row's checkbox from `useVisitedExperiences().visitedStatusOf()`. The batch endpoint also returns `region_path` (full ancestor path from root to leaf region, e.g. "Europe > Germany > Bavaria") for each location, the path to a leaf its own place is placed in, via a recursive `LEFT JOIN LATERAL` on `experience_regions` + `regions`
 - **Reads whose response depends on world-view visibility must be authenticated**: they go through the generated client, whose `apiFetch` sends the session's token with every call — `by-region/:regionId`, `by-region/:regionId/locations`, `:id/locations`, `region-counts`, and `GET /api/experiences/:id`. The first four name their world view as their route's `scope` (ADR-0071), whose check answers **404, not 401**, when a world view has `is_public = false` and the caller is not an admin, so an unauthenticated read is indistinguishable from a missing region: react-query stores the rejection as `data: undefined` and nothing surfaces. `:id` is different in mechanism and identical in consequence — it is public by design and instead filters the `regions[]` it returns, admitting every assignment only for an admin, so without a token that documented bypass is unreachable and an experience assigned only to hidden world views returns an empty region list rather than an incomplete one. All five are covered by `frontend/src/api/experiences.auth.test.ts`. One membership is prospective rather than active: `:id/locations` scopes itself by the optional `regionId` query parameter, and passes the request through when none is supplied, and neither caller supplies one — so as called today that response has no visibility dependence, and this guard alone never 404s. The header is what keeps the route correct if a caller starts passing one. The route can still 404 today, for an unrelated reason: the existence check excludes a refused row, matching `:id` — an admission question, not a visibility one.
 - **An in-region count is only meaningful once the batch has settled**: `useRegionLocations` reports `locationsResolved`, and these consumers gate on it: the expanded card's ratio and its visited chip, a whole's *Mark all in region* and *Unmark all in region* on the card, and `useExperienceCardReady`. The row's count does not wait, since a whole's is read from `leaf_count` and the visit read, and any other place's from `location_count` while the batch is on its way. The last differs in kind: the others decide *what* a card shows, while it decides *when* the card is shown at all, because those parts arriving late would grow a row whose height the virtualiser has already measured. The two buttons are shown only once the batch names the in-region places, since each is shown only where it would change one of them; the checkbox of a place of no parts and the card's own-tick buttons do not wait. The numerator is derived by filtering the batch while the denominator falls back to `experience.location_count`, which arrives with the experience — so an absent batch does not read as "no locations here", it reads as a confident `0/N`. The 404 above was one way to reach that state; a 500, an offline reload or an aborted navigation are others, which is why the fix is the gate rather than the 404
 - **Location display in an open card**: locations are split into in-region (first, fully interactive) and out-of-region (dimmed, not hoverable). **Both lists are capped**: in-region shows `IN_REGION_INITIAL` (20) with a "Show all N places" control, out-of-region shows 3 with "Show N more". The in-region cap exists because a serial site mounts every one of its places into the card — the Historic Centre of Saint Petersburg carries 112, and mounting them cost 432 ms before the card could appear. A hover that comes *from the map* opens the rest by itself when it names a place beyond the cap: the place's row is what draws that hover, and a row that was never mounted draws nothing. Each displays its region path with the common prefix stripped — e.g. if all out-of-region locations are in Europe, "Europe > " is removed so you see "Germany > Bavaria", "France > Paris", etc. Above ten places the out-of-region list is drawn in groups instead, with a search and a photo filter, each path trimmed below its group (#1271, `docs/tech/experience-map-ui.md` § A part's own card).
 - **Finding one by name** (`Search.tsx`, `ExperienceSearchResults.tsx`, [ADR-0042](../decisions/0042-a-search-answers-about-the-catalogue-and-opens-where-the-reader-is.md)): the navigation pane's search box answers two questions at once — the regions of the world view on screen, and the experiences of the whole catalogue — each under its own heading. The experiences query is keyed on the debounced text alone (`['search', 'experiences', q]`), **not** on the world view: the answer is the same everywhere, and which of its rows can be opened is decided when they are drawn. `openableRegion(result.regions, worldViewId)` (`utils/openableRegion.ts`, shared since #894 with every link from one card to another — `PlaceLink`) is that decision — the first entry of `regions[]` in the reader's own world view, which is the smallest one because the read orders them so. A row with one is a `ListItemButton` that writes the whole address in a single `go()` (`/wv/5/r/7100-noord-holland/e/6198-rijksmuseum`, slugs included, pushed so Back returns to the search); a row without one is a plain `ListItem` that says "not in this world view" or "not on a map yet" on a line of its own, since in a 320 px pane the reason is the first thing an ellipsis eats. The rows draw no pictures, deliberately — a picture brings the credit line it must be shown with (`ImageCreditLine`), and a jump-to list is not where a photograph earns the two lines that costs. The default world view is never openable: it owns no regions, and an address under it names none
 - Rejected experience visibility is scope-dependent and returned by backend
-- Multi-location experiences expose `location_count` in region browse responses for map/list UX
+- A place's region browse row carries `location_count`, the pins a reader is shown of it: one for a place, its offered leaves' for a whole
 - Detailed marker interaction architecture is documented in `experience-map-ui.md`

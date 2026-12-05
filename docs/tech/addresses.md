@@ -13,7 +13,7 @@ implemented, and the rules that keep it honest. The decision behind it is
 | `/wv/5` | Map, world view 5 |
 | `/wv/5/r/6737-europe` | Map, region 6737 selected |
 | `/wv/5/r/6737-europe/e/1234-stonehenge` | Map, that region, card 1234 open in the explore panel |
-| `/wv/2/r/7200-aargau/e/418-prehistoric-pile-dwellings-around-the-alps/p/8189-riesi` | …that object's part 8189, Riesi, open on its own card in the object's place (#1271) |
+| `/wv/2/r/7200-aargau/e/418-prehistoric-pile-dwellings-around-the-alps/p/35268-riesi` | …that object's part, Riesi, open on its own card in the object's place (#1271): `p` names the part's place, 35268 |
 | `/wv/5?kind=5` | Map, no region: that kind's places across the whole world |
 | `/discover` | Discover, the default world view — replaced at once by the first world view Discover can show, since the default owns no regions (#466) |
 | `/discover/wv/5` | Discover, world view 5, the tree at its root |
@@ -45,7 +45,7 @@ is selected: choosing one hands the map back to that region's own markers. So
 `/discover/wv/5/r/7100-malta?kind=1` and `/wv/5?kind=5` are both canonical, and
 `/wv/5/r/6737-europe?kind=5` is not: the kind is dropped there, in both directions.
 
-**A part belongs to its card** (#1271). `p` is read only under an `e`, and `go` drops it from any write that changes the card without naming a part — opening another card, closing one, a folded card moving to its survivor — so one object's part is never named under another's address. Opening and closing a part's card are pushes; a part the object's own points do not hold (withdrawn, unread, or another object's) is dropped with a replace once that read has answered, in silence like a missing card.
+**A part belongs to its card** (#1271). `p` is read only under an `e`, and `go` drops it from any write that changes the card without naming a part — opening another card, closing one, a folded card moving to its survivor — so one object's part is never named under another's address. Opening and closing a part's card are pushes. `p` is the part's place id, the id its pin carries (ADR-0232 decision 3), never a stored point's. A link written while `p` named a point's id is read as a place id like any other (`PointCard`): it is dropped like any other part the object does not show, unless the object shows a place under that number, whose card it then opens, since points and places are counted apart and the address cannot tell which was meant. A part the object's own pins do not hold (withdrawn, unread, or another object's) is dropped with a replace once that read has answered, in silence like a missing card.
 
 `r` is *the region in question*. In Discover with a kind's list open it is the
 region whose list it is, and the tree stands at its parent — which is exactly
@@ -120,9 +120,9 @@ what exists, and nothing personal goes in a URL.
 | A world view that is hidden or gone | The existing world-view reconciliation replaces it; the region and card go with it |
 | A region that 404s, or belongs to another world view | → the world view alone (`/wv/5`) |
 | A card the region's list does not hold — hidden, rejected, elsewhere, of another kind | The `e` segment is dropped, once the list has answered and no tail holds it, once the tail has answered: a place a crowded city leaves out of the list is kept and opens in its kind's tail (`experience-map-ui.md` § A crowded city's tail, #2224, #2236) |
-| A part its card's object does not hold — withdrawn, unread, another object's (#1271) | The `p` segment is dropped, once the object's own points have answered (`PointCard`'s `onPointGone`) |
+| A part its card's object does not hold — withdrawn, unread, another object's, or a stored point's id from before `p` named a place (#1271, #2652) | The `p` segment is dropped, once the object's own pins have answered (`PointCard`'s `onPointGone`) |
 | A card a merge folded into another place (#1247, ADR-0086) | The `e` segment moves to the surviving place, in place — once the list has answered without it and the by-id read has named the survivor |
-| A card that is a part of a serial site (ADR-0100, #1425) | The `e` segment moves to the site and `p` names the part's point, in place — the same read, answering `part_of`; a part that holds a kind of its own keeps its card (#1250) |
+| A card that is a part of a serial site (ADR-0100, #1425) | The `e` segment moves to the site and `p` names the part, in place — the same read, answering `part_of`; a part that holds a kind of its own keeps its card (#1250) |
 | A kind nobody knows | `?kind=` is dropped, once the kinds have answered — in Discover by `useDiscoverExperiences`, on the map by `useWorldLayer` |
 | A segment that does not parse | Read as absent, and canonicalised away |
 
@@ -149,7 +149,7 @@ names the place that was folded, and that place is in no list. So before the
 `GET /api/experiences/:id` follows `merged_into_id` to the place that stands:
 an answer under another id moves the address there, with that place's slug; an
 answer that names the site the card is a part of (`part_of`) moves it to the
-site's card opened at the part's point, so a link to the Temple of Karnak opens
+site's card opened at the part's pin, so a link to the Temple of Karnak opens
 Ancient Thebes at the temple — unless the place that stands holds a kind of its
 own, which keeps its own card: once the Temple of Karnak is folded into the
 Karnak Temple Complex of Places of worship, the link opens the complex, a part
@@ -380,7 +380,9 @@ round trip. The test is what stops a parameter being added in one direction only
   [ADR-0042](../decisions/0042-a-search-answers-about-the-catalogue-and-opens-where-the-reader-is.md).
 - The smoke specs open the fixture region directly (`/wv/9001/r/9001`), and
   `addresses.smoke.spec.ts` covers the deep link, the canonical rewrite, Back,
-  the legacy form and the silent degradation.
+  the legacy form and the silent degradation; `places.smoke.spec.ts` opens a
+  part of the fixture's Testland Walls under its place's address, steps to the
+  next place, and drops a `p` naming no place of the site.
 - The performance lane loads a region page and a card page as well as the map view and
   Discover shells (#669, `docs/tech/performance.md` § The region and card pages); #646 and
   #647 build on the same addresses.
