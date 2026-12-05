@@ -12,10 +12,8 @@ import { canCurateExperienceSql } from '../../middleware/auth.js';
 import {
   lifecycleSelectSql,
   offeredLinkSql,
-  offeredLocationSql,
   publishedContentSql,
   placedInReaderRegionsSql,
-  readerPositionSql,
   readerRegionMembershipSql,
 } from '../../db/readerPredicates.js';
 // A region's count is of places (ADR-0046 decision 8, #822): the cards it
@@ -27,7 +25,7 @@ import {
 import { isNewSql, type NewBadgeReaderParam } from './experienceNewBadge.js';
 import { dangerSelectSql } from './experienceDanger.js';
 import { findsOnViewCountSql } from './siteFinds.js';
-import { pointsShownSql } from '../../db/placePoints.js';
+import { pinsShownSql, readerPositionSql } from '../../db/placePins.js';
 import { castGroupSql, leafCountSql, showsPartsSql } from '../../db/visits.js';
 import { placeLeafRegionNamesSql } from '../../db/placeRegionNames.js';
 
@@ -104,17 +102,11 @@ export function rowColumnsSql(
         e.created_at,
       ${readerPositionSql('e')},
         ${dangerSelectSql('e')},
-        -- Unconditional, and with no curator relaxation, unlike the count of
-        -- an experience in this same read: this is a per-object number a
-        -- region-wide list shows every caller the same way. It can disagree
-        -- with what a curator sees on GET /:id/locations for the same
-        -- experience -- that read widens for a curator whose scope reaches
-        -- it (ADR-0025), this count never does -- and that disagreement is
-        -- deliberate, not a bug to close: this number answers what the
-        -- catalogue offers, the by-id read answers what one caller may see.
-        (SELECT COUNT(*)::int FROM ${pointsShownSql('e.id', 'el')}
-           WHERE ${offeredLocationSql()}
-             AND ${publishedContentSql('el')}) as location_count,
+        -- The places a reader finds it at: its own pin and its offered
+        -- leaves' (ADR-0232 decision 3). With no curator relaxation, unlike
+        -- the place's own read (ADR-0025): this number answers what the
+        -- catalogue offers, the same for every caller of a region's list.
+        (SELECT COUNT(*)::int FROM ${pinsShownSql('e.id', 'lc_pin')}) as location_count,
         -- What a reader can look at inside: the offered, published works of
         -- the place (ADR-0044's offeredLinkSql, ADR-0025's published state on
         -- the link and on the work). A church admitted for its own fame counts

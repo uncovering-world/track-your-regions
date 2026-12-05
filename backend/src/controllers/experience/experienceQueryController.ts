@@ -18,9 +18,9 @@ import {
   readableByIdSql,
   placeOrPartOfferedSql,
   lifecycleSelectSql,
-  readerPositionSql,
   readerRegionMembershipSql,
 } from '../../db/readerPredicates.js';
+import { readerPositionSql } from '../../db/placePins.js';
 import {
   descriptionAdaptedSql, descriptionSourceSql, KINDS, MEMBERSHIPS, noLongerSql, placeKindsSql, placeListedTodaySql,
   placeNoLongerSql, placeOfferedSql, placeShownSql, rowKindJoinSql, rowKindSelectSql,
@@ -46,7 +46,7 @@ import type {
   experienceRegionCountsQuerySchema, experienceSearchQuerySchema, experiencesByRegionQuerySchema,
   idParamSchema, regionIdParamSchema,
 } from '../../types/index.js';
-import { castGroupSql, leafCountSql, showsOwnPointSql } from '../../db/visits.js';
+import { castGroupSql, leafCountSql } from '../../db/visits.js';
 import { placeLeafRegionNamesSql } from '../../db/placeRegionNames.js';
 
 /**
@@ -182,8 +182,7 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       COALESCE(m.kind_id, wm.kind_id) AS kind_id,
       COALESCE(k.name, wk.name) AS kind_name,
       COALESCE(k.display_priority, wk.display_priority) AS kind_priority,
-      -- The site a part belongs to, and the part's own point, which the site's
-      -- card opens it at (ADR-0100).
+      -- The site a part belongs to, whose card opens it as its part (ADR-0100).
       pw.id AS part_of_id,
       pw.name AS part_of_name,
       -- How many of the whole's places a reader is shown, while a reader may
@@ -197,17 +196,15 @@ async function readExperience(id: number, caller: Express.User | undefined): Pro
       -- shown under and the regions it is placed in.
       wm.kind_id AS part_of_kind_id,
       CASE WHEN pw.id IS NOT NULL THEN ${readerRegionsJsonSql('pw.id')} END AS part_of_regions,
-      -- A point of its own a reader may see: on a whole, the point a tick
-      -- on which is the whole's own visit (#2120).
-      ${showsOwnPointSql('e.id')} AS has_own_point,
+      -- A pin of its own: on a whole, the pin a tick on which is the
+      -- whole's own visit (#2120).
+      ${hasPinSql('e')} AS has_own_pin,
       -- The N of its "k of N": its offered leaves, null on a place with none (ADR-0206).
       ${leafCountSql('e.id')} AS leaf_count,
       -- A work cast more than once, "stands in N places" and seen at any one (ADR-0232 decision 4).
       ${castGroupSql('e.id')} AS cast_group,
       -- Its dates, as the card's dates line writes them (#2649).
       ${placeTimeSql('e')} AS time,
-      CASE WHEN pw.id IS NOT NULL THEN
-        (SELECT min(own.id) FROM experience_locations own WHERE own.experience_id = e.id) END AS part_of_point_id,
       -- Every kind the place is offered in, none the primary one (#1245).
       ${placeKindsSql('e')} AS kinds,
       -- The source that brought the row, beside the kind it is shown under:

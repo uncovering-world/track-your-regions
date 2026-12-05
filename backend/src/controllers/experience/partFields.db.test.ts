@@ -84,12 +84,12 @@ describe("a curator's correction of a part's point (ADR-0156)", () => {
     expect((await luxor()).subtitle).toBe('Temple of Amun, Mut and Khonsu');
     expect(changed[0].fields).toMatchObject([{ field: 'subtitle', curatedConflict: true, held: false }]);
 
-    // The site's read serves it as the point's description, the claim with it.
+    // The site's read serves it as the description of the part's pin, the part's claim with it.
     const read = await getExperienceLocations({
       params: { id: THEBES }, query: experienceLocationsQuerySchema.parse({}), caller: undefined,
     });
-    expect(read.locations.find(point => point.id === before.point_id)).toMatchObject({
-      description: 'Temple of Amun, Mut and Khonsu', curated_fields: expect.arrayContaining(['description']),
+    expect(read.locations.find(pin => pin.id === before.part_id)).toMatchObject({
+      description: 'Temple of Amun, Mut and Khonsu', curated_fields: expect.arrayContaining(['subtitle']),
     });
   });
 
@@ -116,8 +116,8 @@ describe("a curator's correction of a part's point (ADR-0156)", () => {
     const read = await getExperienceLocations({
       params: { id: THEBES }, query: experienceLocationsQuerySchema.parse({}), caller: undefined,
     });
-    expect(read.locations.find(point => point.id === before.point_id)).toMatchObject({
-      name: 'Temple of Luxor', curated_fields: expect.arrayContaining(['name', 'location']),
+    expect(read.locations.find(pin => pin.id === before.part_id)).toMatchObject({
+      name: 'Temple of Luxor', curated_fields: expect.arrayContaining(['name']),
     });
   });
 
@@ -145,7 +145,7 @@ describe("a curator's correction of a part's point (ADR-0156)", () => {
     const read = await getExperienceLocations({
       params: { id: THEBES }, query: experienceLocationsQuerySchema.parse({}), caller: undefined,
     });
-    expect(read.locations.find(point => point.id === before.point_id)?.name).toBe('Temple of Luxor');
+    expect(read.locations.find(pin => pin.id === before.part_id)?.name).toBe('Temple of Luxor');
   });
 
   it("takes an older claim on the point's name onto the part, so the list renames the point again", async () => {

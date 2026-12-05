@@ -3627,7 +3627,7 @@
       },
       "delete": {
         "operationId": "deleteUsersMeVisitedExperiencesByExperienceId",
-        "summary": "Remove the visited mark from an experience, keeping its location visits",
+        "summary": "Remove the visited mark from an experience, keeping its places' visits",
         "tags": [
           "users"
         ],
@@ -3657,6 +3657,122 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ExperienceVisitUnmarked"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users/me/visited-experiences/{experienceId}/places": {
+      "post": {
+        "operationId": "postUsersMeVisitedExperiencesByExperienceIdPlaces",
+        "summary": "Mark every place an experience shows visited, or only those in one region",
+        "tags": [
+          "users"
+        ],
+        "description": "Requires a signed-in caller.",
+        "x-access": "signed-in",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "experienceId",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "regionId",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlacesMarked"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteUsersMeVisitedExperiencesByExperienceIdPlaces",
+        "summary": "Unmark every place an experience shows, or only those in one region",
+        "tags": [
+          "users"
+        ],
+        "description": "Requires a signed-in caller.",
+        "x-access": "signed-in",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "experienceId",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "regionId",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlacesUnmarked"
                 }
               }
             }
@@ -4018,329 +4134,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/VisitsRestored"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "A failure.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/users/me/visited-locations/ids": {
-      "get": {
-        "operationId": "getUsersMeVisitedLocationsIds",
-        "summary": "List the ids of offered locations the caller has visited, grouped by experience",
-        "tags": [
-          "users"
-        ],
-        "description": "Requires a signed-in caller.",
-        "x-access": "signed-in",
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "query",
-            "name": "experienceId",
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 2147483647
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The answer.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/VisitedLocationIds"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "A failure.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/users/me/visited-locations/{locationId}": {
-      "post": {
-        "operationId": "postUsersMeVisitedLocationsByLocationId",
-        "summary": "Mark one location visited, which also marks its experience visited",
-        "tags": [
-          "users"
-        ],
-        "description": "Requires a signed-in caller.",
-        "x-access": "signed-in",
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "locationId",
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 2147483647
-            },
-            "required": true
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/MarkLocationVisitedBody"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "The answer.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LocationVisitMarked"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "A failure.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "operationId": "deleteUsersMeVisitedLocationsByLocationId",
-        "summary": "Remove a location visit, and the experience visit when no visited location remains",
-        "tags": [
-          "users"
-        ],
-        "description": "Requires a signed-in caller.",
-        "x-access": "signed-in",
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "locationId",
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 2147483647
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The answer.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LocationVisitUnmarked"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "A failure.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/users/me/experiences/{id}/visited-status": {
-      "get": {
-        "operationId": "getUsersMeExperiencesByIdVisitedStatus",
-        "summary": "Get how much of an experience the caller has visited, location by location",
-        "tags": [
-          "users"
-        ],
-        "description": "Requires a signed-in caller.",
-        "x-access": "signed-in",
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 2147483647
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The answer.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ExperienceVisitedStatusResponse"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "A failure.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/users/me/experiences/{experienceId}/mark-all-locations": {
-      "post": {
-        "operationId": "postUsersMeExperiencesByExperienceIdMarkAllLocations",
-        "summary": "Mark every offered location of an experience visited, or only those in one region",
-        "tags": [
-          "users"
-        ],
-        "description": "Requires a signed-in caller.",
-        "x-access": "signed-in",
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "experienceId",
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 2147483647
-            },
-            "required": true
-          },
-          {
-            "in": "query",
-            "name": "regionId",
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 2147483647
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The answer.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AllLocationsMarked"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "A failure.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "operationId": "deleteUsersMeExperiencesByExperienceIdMarkAllLocations",
-        "summary": "Unmark every location of an experience, or only those in one region",
-        "tags": [
-          "users"
-        ],
-        "description": "Requires a signed-in caller.",
-        "x-access": "signed-in",
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "experienceId",
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 2147483647
-            },
-            "required": true
-          },
-          {
-            "in": "query",
-            "name": "regionId",
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 2147483647
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The answer.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AllLocationsUnmarked"
                 }
               }
             }
@@ -12902,7 +12695,7 @@
     "/api/experiences/by-region/{regionId}/locations": {
       "get": {
         "operationId": "getExperiencesByRegionByRegionIdLocations",
-        "summary": "List the map points of every experience in a region, subregions included by default",
+        "summary": "List the pins of every experience in a region and of its places, subregions included by default",
         "tags": [
           "experiences"
         ],
@@ -13099,7 +12892,7 @@
     "/api/experiences/{id}/locations": {
       "get": {
         "operationId": "getExperiencesByIdLocations",
-        "summary": "List an experience's points, marking which lie in a given region",
+        "summary": "List the pins of an experience and of its places, marking which lie in a given region",
         "tags": [
           "experiences"
         ],
@@ -13178,7 +12971,7 @@
           },
           {
             "in": "query",
-            "name": "locationId",
+            "name": "placeId",
             "schema": {
               "type": "integer",
               "exclusiveMinimum": 0,
@@ -13828,6 +13621,56 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/NewBadgesSeen"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/{id}/points": {
+      "get": {
+        "operationId": "getExperiencesByIdPoints",
+        "summary": "List an experience's stored points with their state at the gate, for a curator's point screens",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExperiencePointsResponse"
                 }
               }
             }
@@ -20156,100 +19999,6 @@
         "required": [
           "value"
         ]
-      },
-      "AllLocationsMarked": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "const": true
-          },
-          "experienceId": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "regionId": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The region the marking was limited to, or null for the whole object."
-          },
-          "locationsMarked": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "ticked": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TickedPlace"
-            },
-            "description": "The places the marking gave a visit they did not have, each at the first of its points marked."
-          }
-        },
-        "required": [
-          "success",
-          "experienceId",
-          "regionId",
-          "locationsMarked",
-          "ticked"
-        ],
-        "additionalProperties": false,
-        "description": "Every place of an object, or of it within a region, marked visited."
-      },
-      "AllLocationsUnmarked": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "const": true
-          },
-          "experienceId": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "regionId": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "locationsUnmarked": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "removed": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/RemovedVisit"
-            }
-          }
-        },
-        "required": [
-          "success",
-          "experienceId",
-          "regionId",
-          "locationsUnmarked",
-          "removed"
-        ],
-        "additionalProperties": false,
-        "description": "Every place of an object, or of it within a region, no longer marked visited."
       },
       "AnchorPoint": {
         "type": "array",
@@ -28830,19 +28579,6 @@
                   "name": {
                     "type": "string"
                   },
-                  "point_id": {
-                    "anyOf": [
-                      {
-                        "type": "integer",
-                        "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ],
-                    "description": "The part's own point: the id its whole's card opens it at."
-                  },
                   "places": {
                     "anyOf": [
                       {
@@ -28880,7 +28616,6 @@
                 "required": [
                   "id",
                   "name",
-                  "point_id",
                   "places",
                   "kind_id",
                   "regions"
@@ -28893,9 +28628,9 @@
             ],
             "description": "The site this place is a part of (ADR-0100): the Temple of Karnak of Ancient Thebes. A part with no kind of its own is shown under its whole's kind."
           },
-          "has_own_point": {
+          "has_own_pin": {
             "type": "boolean",
-            "description": "Whether the place shows a point of its own a reader may see. On a whole, a tick on that point is a visit on the whole itself, as on the point named for the whole of the City of Graz beside its historic centre, so its card offers no separate \"visited, not sure which part\" (#2120)."
+            "description": "Whether the place has a pin of its own (ADR-0218 decision 5). On a whole, a tick on that pin is a visit on the whole itself, as on an area its parts made, so its card offers no separate \"visited, not sure which part\" (#2120). A serial site shown by its parts has none."
           },
           "leaf_count": {
             "anyOf": [
@@ -28982,7 +28717,7 @@
           "source_description",
           "regions",
           "part_of",
-          "has_own_point",
+          "has_own_pin",
           "leaf_count",
           "cast_group",
           "time",
@@ -29070,45 +28805,34 @@
         },
         "description": "The kinds a source fills today, in display order."
       },
-      "ExperienceLocationWithState": {
+      "ExperienceLocationDetail": {
         "type": "object",
         "properties": {
           "id": {
             "type": "integer",
             "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "The place whose pin this is: the object itself, or one of its leaves, such as a component of a serial site."
           },
           "experience_id": {
             "type": "integer",
             "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "The object that shows the pin."
           },
           "name": {
-            "description": "The component the source names, such as one fort of a serial nomination.",
+            "description": "What the place is called; null for a component the list named nothing, which is labelled by its reference.",
             "type": [
               "string",
               "null"
             ]
           },
           "external_ref": {
-            "description": "The source's own reference, such as `1739-005` for UNESCO.",
+            "description": "The World Heritage list's reference of a component, such as `1739-005`.",
             "type": [
               "string",
               "null"
             ]
-          },
-          "ordinal": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The point's place in the source's list, which orders the points and labels none of them (#528): two sources' lists on one place both start at 1. Null for a point waiting on its replacement to be published, and sorted last."
           },
           "longitude": {
             "type": "number"
@@ -29129,38 +28853,26 @@
                 "type": "null"
               }
             ],
-            "description": "Why the source placed the point only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912)."
-          },
-          "created_at": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "date-time",
-                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "description": "Why the source placed it only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912)."
           },
           "curated_fields": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "The fields a curator has claimed on the point, such as `name` and `location`, so a row can say it is corrected."
+            "description": "The fields a curator has claimed on the place, such as `name` and `location`, so a row can say it is corrected."
           },
           "in_region": {
             "type": "boolean",
-            "description": "Whether the point's own place is placed in the region the read was asked about. True where none was named."
+            "description": "Whether the place is placed in the region the read was asked about. True where none was named."
           },
-          "own_point": {
-            "description": "Present, and true, where the point is the object's own. Absent where the object shows it as the point of a place inside it, as a serial site shows its components' points (#2534). One point two listed objects share, such as Seville Cathedral's under the cathedral and under its World Heritage site, is one pin, which opens the object it is own to. Sent only when true, so the two thirds of a region's points that are parts' points carry no key.",
+          "own_pin": {
+            "description": "Present, and true, where the pin is the object's own. Absent where the object shows it as the pin of a place inside it, as a serial site shows its components (#2534). One place two listed objects show, such as Seville Cathedral under the cathedral and under its World Heritage site, is one pin, which opens the object it is own to. Sent only when true, so the parts' pins carry no key.",
             "type": "boolean",
             "const": true
           },
           "image_url": {
-            "description": "The picture of the point of a serial site's part, the part place's own: a World Heritage component's Wikidata picture, a Commons file (#1270, #1946), or one a curator chose, which may be an /images/ path we host. Null where the part holds none and on a point of any other place, which holds none of its own (#2117); it then shows its object's picture.",
+            "description": "A part's own picture: a World Heritage component's Wikidata picture, a Commons file (#1270, #1946), or one a curator chose, which may be an /images/ path we host. Null where the part holds none and on any other pin, whose place shows its picture; it then shows its object's picture.",
             "type": [
               "string",
               "null"
@@ -29178,37 +28890,21 @@
             "description": "Who took that picture, from the row the picture comes from. Null where there is no picture or no credit."
           },
           "wikipedia_url": {
-            "description": "The English Wikipedia article of the point of a serial site's part, the part place's own, read off its Wikidata item (#1963). Never the site's. Null where the part holds none and on a point of any other place.",
+            "description": "A part's own English Wikipedia article, read off its Wikidata item (#1963). Never the whole's. Null where the part holds none and on any other pin.",
             "type": [
               "string",
               "null"
             ]
           },
-          "curation_state": {
-            "$ref": "#/components/schemas/LocationCurationState"
-          },
-          "refused_at": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "date-time",
-                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Set where a curator turned this unread point down. The state cannot say so, because a refused point stays `pending`: publishing shows an unread point and refuses a turned-down one."
-          },
           "description": {
-            "description": "The short description of the point of a serial site's part, the part place's subtitle: a World Heritage component's Wikidata description (#1270). Null on a point of any other place. Served by the object's own read only, to keep the region feed light.",
+            "description": "A part's short description, its subtitle: a World Heritage component's Wikidata description (#1270). Null on any other pin.",
             "type": [
               "string",
               "null"
             ]
           },
           "wikidata_item": {
-            "description": "The Wikidata item this point is, where one is known (#1269), such as `Q3477679`; the point's card links to it (#1271).",
+            "description": "The Wikidata item a component is, where one is known (#1269), such as `Q3477679`; its card links to it (#1271).",
             "type": [
               "string",
               "null"
@@ -29216,7 +28912,11 @@
           },
           "is_part": {
             "type": "boolean",
-            "description": "Whether the point is a serial site's part's. Only such a point has a picture and a description a curator corrects on it; a point of any other place shows its place's (#2117)."
+            "description": "Whether the pin is a part's, which shows its own picture and description."
+          },
+          "unread": {
+            "type": "boolean",
+            "description": "Whether the pin is a part a reader is not shown yet, on the read of a curator in scope (ADR-0025): its card says it waits for review. Always false on a reader's read."
           }
         },
         "required": [
@@ -29224,24 +28924,21 @@
           "experience_id",
           "name",
           "external_ref",
-          "ordinal",
           "longitude",
           "latitude",
           "approximate",
-          "created_at",
           "curated_fields",
           "in_region",
           "image_url",
           "image_credit",
           "wikipedia_url",
-          "curation_state",
-          "refused_at",
           "description",
           "wikidata_item",
-          "is_part"
+          "is_part",
+          "unread"
         ],
         "additionalProperties": false,
-        "description": "One point as its object's own read serves it, with where it stands at the gate."
+        "description": "One pin as its object's own read serves it."
       },
       "ExperienceLocationsResponse": {
         "type": "object",
@@ -29257,9 +28954,9 @@
           "locations": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ExperienceLocationWithState"
+              "$ref": "#/components/schemas/ExperienceLocationDetail"
             },
-            "description": "In the source's order, with the points that have no place last."
+            "description": "The object's own pin and its places' pins, in the list's order of references, then by name."
           },
           "totalLocations": {
             "type": "integer",
@@ -29292,7 +28989,7 @@
           "regionId"
         ],
         "additionalProperties": false,
-        "description": "An object's own points."
+        "description": "Where a reader finds an object: its pin and its places'."
       },
       "ExperiencePicture": {
         "type": "object",
@@ -29315,7 +29012,7 @@
             ],
             "description": "Whose photograph it is, shown with it; null where none was found."
           },
-          "point": {
+          "part": {
             "anyOf": [
               {
                 "type": "object",
@@ -29349,15 +29046,217 @@
                 "type": "null"
               }
             ],
-            "description": "The asked point's own picture, a serial site's part's among them (`pointPictureSql`); null where no point was asked or the place does not show it."
+            "description": "The asked place's own picture, where the object shows it as one of its places, a serial site's part (`pinPictureSql`); null where no place was asked, the object itself was, or it does not show it."
           }
         },
         "required": [
           "image_url",
           "image_credit",
-          "point"
+          "part"
         ],
         "additionalProperties": false
+      },
+      "ExperiencePoint": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "experience_id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The object asked about, which shows the point."
+          },
+          "place_id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The place the point is stored on: a part's or a cast's, or the object's own. A reader's pin carries it as its id."
+          },
+          "name": {
+            "description": "The component the source names, such as one fort of a serial nomination.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "external_ref": {
+            "description": "The source's own reference, such as `1739-005` for UNESCO.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ordinal": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The point's place in the source's list; null for a point waiting on its replacement."
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "approximate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "whole-minute",
+                  "shared"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why the source placed it only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912)."
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "curated_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The fields a curator has claimed on the point, such as `name` and `location`."
+          },
+          "in_region": {
+            "type": "boolean",
+            "description": "Always true: the curator's read names no region."
+          },
+          "own_point": {
+            "description": "Present, and true, where the point is the object's own rather than a part's.",
+            "type": "boolean",
+            "const": true
+          },
+          "image_url": {
+            "description": "The picture of a part's point, the part place's own.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image_credit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImageCredit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "wikipedia_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "curation_state": {
+            "$ref": "#/components/schemas/LocationCurationState"
+          },
+          "refused_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set where a curator turned this unread point down. The state cannot say so, because a refused point stays `pending`: publishing shows an unread point and refuses a turned-down one."
+          },
+          "description": {
+            "description": "The part place's subtitle, on a part's point.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "wikidata_item": {
+            "description": "The Wikidata item this point is, where one is known (#1269).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_part": {
+            "type": "boolean",
+            "description": "Whether the point is a serial site's part's."
+          }
+        },
+        "required": [
+          "id",
+          "experience_id",
+          "place_id",
+          "name",
+          "external_ref",
+          "ordinal",
+          "longitude",
+          "latitude",
+          "approximate",
+          "created_at",
+          "curated_fields",
+          "in_region",
+          "image_url",
+          "image_credit",
+          "wikipedia_url",
+          "curation_state",
+          "refused_at",
+          "description",
+          "wikidata_item",
+          "is_part"
+        ],
+        "additionalProperties": false,
+        "description": "One stored point of an object, as a curator's point screen reads it."
+      },
+      "ExperiencePointsResponse": {
+        "type": "object",
+        "properties": {
+          "experienceId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExperiencePoint"
+            },
+            "description": "In the source's order, with the points that have no place last."
+          }
+        },
+        "required": [
+          "experienceId",
+          "points"
+        ],
+        "additionalProperties": false,
+        "description": "An object's stored points, for a curator's point screens."
       },
       "ExperienceRegionRef": {
         "type": "object",
@@ -30264,44 +30163,6 @@
         ],
         "additionalProperties": false,
         "description": "An object no longer marked visited."
-      },
-      "ExperienceVisitedStatusResponse": {
-        "type": "object",
-        "properties": {
-          "experienceId": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "visitedStatus": {
-            "$ref": "#/components/schemas/VisitedStatus"
-          },
-          "totalLocations": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "visitedLocations": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "locations": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/LocationWithVisitedStatus"
-            }
-          }
-        },
-        "required": [
-          "experienceId",
-          "visitedStatus",
-          "totalLocations",
-          "visitedLocations",
-          "locations"
-        ],
-        "additionalProperties": false,
-        "description": "How far through an object's places the reader is, place by place."
       },
       "ExperiencesByRegionResponse": {
         "type": "object",
@@ -34260,181 +34121,6 @@
         "additionalProperties": false,
         "description": "A point's lifecycle as a curator's verdict left it."
       },
-      "LocationVisitMarked": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "const": true
-          },
-          "locationId": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "locationName": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "experienceId": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "experienceName": {
-            "type": "string"
-          },
-          "id": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991,
-            "description": "The visit's own row."
-          },
-          "marked_at": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "date-time",
-                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "When the tick was made, not when the traveller was there: that is a trip's (#2120)."
-          },
-          "notes": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "ticked": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TickedPlace"
-            },
-            "description": "The point's own place, at the point, when the tick gave it a visit it did not have: none when it only renewed one."
-          }
-        },
-        "required": [
-          "success",
-          "locationId",
-          "locationName",
-          "experienceId",
-          "experienceName",
-          "id",
-          "marked_at",
-          "notes",
-          "ticked"
-        ],
-        "additionalProperties": false,
-        "description": "A place marked visited, or its visit renewed."
-      },
-      "LocationVisitUnmarked": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "const": true
-          },
-          "locationId": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "experienceId": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "removed": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/RemovedVisit"
-            }
-          }
-        },
-        "required": [
-          "success",
-          "locationId",
-          "experienceId",
-          "removed"
-        ],
-        "additionalProperties": false,
-        "description": "A place no longer marked visited."
-      },
-      "LocationWithVisitedStatus": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "name": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "ordinal": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Nullable, for the reason given on `ExperienceLocation.ordinal`."
-          },
-          "longitude": {
-            "type": "number"
-          },
-          "latitude": {
-            "type": "number"
-          },
-          "isVisited": {
-            "type": "boolean"
-          },
-          "markedAt": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "date-time",
-                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "When the tick on its place was made, not when the traveller was there."
-          },
-          "notes": {
-            "type": [
-              "string",
-              "null"
-            ]
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "ordinal",
-          "longitude",
-          "latitude",
-          "isVisited",
-          "markedAt",
-          "notes"
-        ],
-        "additionalProperties": false,
-        "description": "One place of an object, with whether the reader has been there."
-      },
       "LoggedOut": {
         "type": "object",
         "properties": {
@@ -34942,15 +34628,6 @@
         ],
         "additionalProperties": false,
         "description": "A mapshape match that found nothing to match."
-      },
-      "MarkLocationVisitedBody": {
-        "type": "object",
-        "properties": {
-          "notes": {
-            "type": "string",
-            "maxLength": 2000
-          }
-        }
       },
       "MarkTreasureViewedBody": {
         "type": "object",
@@ -40396,6 +40073,102 @@
         "additionalProperties": false,
         "description": "A world view whose regions the publication could not recompute."
       },
+      "PlacesMarked": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true
+          },
+          "experienceId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "regionId": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The region the marking was limited to, or null for the whole object."
+          },
+          "placesMarked": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "How many of its places the marking reached, those already visited included."
+          },
+          "ticked": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TickedPlace"
+            },
+            "description": "The places the marking gave a visit they did not have, each at its pin."
+          }
+        },
+        "required": [
+          "success",
+          "experienceId",
+          "regionId",
+          "placesMarked",
+          "ticked"
+        ],
+        "additionalProperties": false,
+        "description": "Every place of an object, or of it within a region, marked visited."
+      },
+      "PlacesUnmarked": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true
+          },
+          "experienceId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "regionId": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "placesUnmarked": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "How many places lost their tick, the object's own among them."
+          },
+          "removed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RemovedVisit"
+            }
+          }
+        },
+        "required": [
+          "success",
+          "experienceId",
+          "regionId",
+          "placesUnmarked",
+          "removed"
+        ],
+        "additionalProperties": false,
+        "description": "Every place of an object, or of it within a region, no longer marked visited."
+      },
       "PlannedKindAnswerBody": {
         "type": "object",
         "properties": {
@@ -42202,39 +41975,28 @@
           "id": {
             "type": "integer",
             "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "The place whose pin this is: the object itself, or one of its leaves, such as a component of a serial site."
           },
           "experience_id": {
             "type": "integer",
             "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "The object that shows the pin."
           },
           "name": {
-            "description": "The component the source names, such as one fort of a serial nomination.",
+            "description": "What the place is called; null for a component the list named nothing, which is labelled by its reference.",
             "type": [
               "string",
               "null"
             ]
           },
           "external_ref": {
-            "description": "The source's own reference, such as `1739-005` for UNESCO.",
+            "description": "The World Heritage list's reference of a component, such as `1739-005`.",
             "type": [
               "string",
               "null"
             ]
-          },
-          "ordinal": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The point's place in the source's list, which orders the points and labels none of them (#528): two sources' lists on one place both start at 1. Null for a point waiting on its replacement to be published, and sorted last."
           },
           "longitude": {
             "type": "number"
@@ -42255,38 +42017,26 @@
                 "type": "null"
               }
             ],
-            "description": "Why the source placed the point only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912)."
-          },
-          "created_at": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "date-time",
-                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "description": "Why the source placed it only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912)."
           },
           "curated_fields": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "The fields a curator has claimed on the point, such as `name` and `location`, so a row can say it is corrected."
+            "description": "The fields a curator has claimed on the place, such as `name` and `location`, so a row can say it is corrected."
           },
           "in_region": {
             "type": "boolean",
-            "description": "Whether the point's own place is placed in the region the read was asked about. True where none was named."
+            "description": "Whether the place is placed in the region the read was asked about. True where none was named."
           },
-          "own_point": {
-            "description": "Present, and true, where the point is the object's own. Absent where the object shows it as the point of a place inside it, as a serial site shows its components' points (#2534). One point two listed objects share, such as Seville Cathedral's under the cathedral and under its World Heritage site, is one pin, which opens the object it is own to. Sent only when true, so the two thirds of a region's points that are parts' points carry no key.",
+          "own_pin": {
+            "description": "Present, and true, where the pin is the object's own. Absent where the object shows it as the pin of a place inside it, as a serial site shows its components (#2534). One place two listed objects show, such as Seville Cathedral under the cathedral and under its World Heritage site, is one pin, which opens the object it is own to. Sent only when true, so the parts' pins carry no key.",
             "type": "boolean",
             "const": true
           },
           "image_url": {
-            "description": "The picture of the point of a serial site's part, the part place's own: a World Heritage component's Wikidata picture, a Commons file (#1270, #1946), or one a curator chose, which may be an /images/ path we host. Null where the part holds none and on a point of any other place, which holds none of its own (#2117); it then shows its object's picture.",
+            "description": "A part's own picture: a World Heritage component's Wikidata picture, a Commons file (#1270, #1946), or one a curator chose, which may be an /images/ path we host. Null where the part holds none and on any other pin, whose place shows its picture; it then shows its object's picture.",
             "type": [
               "string",
               "null"
@@ -42304,14 +42054,14 @@
             "description": "Who took that picture, from the row the picture comes from. Null where there is no picture or no credit."
           },
           "wikipedia_url": {
-            "description": "The English Wikipedia article of the point of a serial site's part, the part place's own, read off its Wikidata item (#1963). Never the site's. Null where the part holds none and on a point of any other place.",
+            "description": "A part's own English Wikipedia article, read off its Wikidata item (#1963). Never the whole's. Null where the part holds none and on any other pin.",
             "type": [
               "string",
               "null"
             ]
           },
           "region_path": {
-            "description": "The leaf region the point lies in, with its ancestors, such as `Europe > France > Paris`. It is shown for a point outside the region on screen. Null where the point lies in no region of that world view.",
+            "description": "The leaf region the place lies in, with its ancestors, such as `Europe > France > Paris`. It is shown for a place outside the region on screen. Null where the place lies in no region of that world view.",
             "type": [
               "string",
               "null"
@@ -42323,11 +42073,9 @@
           "experience_id",
           "name",
           "external_ref",
-          "ordinal",
           "longitude",
           "latitude",
           "approximate",
-          "created_at",
           "curated_fields",
           "in_region",
           "image_url",
@@ -42336,7 +42084,7 @@
           "region_path"
         ],
         "additionalProperties": false,
-        "description": "One point as the map and the region list read it."
+        "description": "One pin as the map and the region list read it."
       },
       "RegionExperienceLocationsResponse": {
         "type": "object",
@@ -42352,7 +42100,7 @@
                 "$ref": "#/components/schemas/RegionExperienceLocation"
               }
             },
-            "description": "Every point of every object the region list shows, keyed by the object id."
+            "description": "The pins of every object the region list shows, its own and its places', keyed by the object id."
           },
           "groundsByExperience": {
             "type": "object",
@@ -42370,7 +42118,7 @@
           "groundsByExperience"
         ],
         "additionalProperties": false,
-        "description": "The points of a region's objects, in one read rather than one per object."
+        "description": "The pins of a region's objects, in one read rather than one per object."
       },
       "RegionGeometry": {
         "type": "object",
@@ -49425,7 +49173,16 @@
               "minimum": -9007199254740991,
               "maximum": 9007199254740991
             },
-            "description": "The wholes the reader ticked as a whole, without naming a part: \"I was there, I don't remember which part\". Not a whole showing a point of its own, where that tick is the point's (#2120)."
+            "description": "The wholes the reader ticked as a whole, without naming a part: \"I was there, I don't remember which part\". Not a whole showing a pin of its own, where that tick is the pin's (#2120)."
+          },
+          "pinTickedIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "description": "The places with a pin of their own the reader ticked themselves, which a pin's checkbox shows (ADR-0232 decision 3). A whole visited only through one of its places is visited and its own pin unticked."
           },
           "wholeProgress": {
             "type": "array",
@@ -49475,51 +49232,12 @@
         "required": [
           "visitedIds",
           "wholeTickedIds",
+          "pinTickedIds",
           "wholeProgress",
           "total"
         ],
         "additionalProperties": false,
         "description": "The objects the reader has visited, and how far through each whole of them."
-      },
-      "VisitedLocationIds": {
-        "type": "object",
-        "properties": {
-          "visitedLocationIds": {
-            "type": "array",
-            "items": {
-              "type": "integer",
-              "minimum": -9007199254740991,
-              "maximum": 9007199254740991
-            }
-          },
-          "byExperience": {
-            "type": "object",
-            "propertyNames": {
-              "type": "string"
-            },
-            "additionalProperties": {
-              "type": "array",
-              "items": {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
-              }
-            },
-            "description": "The same places, keyed by the object id."
-          },
-          "total": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          }
-        },
-        "required": [
-          "visitedLocationIds",
-          "byExperience",
-          "total"
-        ],
-        "additionalProperties": false,
-        "description": "The places the reader has marked visited."
       },
       "VisitedRegion": {
         "type": "object",
@@ -49571,14 +49289,6 @@
           "$ref": "#/components/schemas/VisitedRegion"
         },
         "description": "The reader's visited regions, newest first."
-      },
-      "VisitedStatus": {
-        "type": "string",
-        "enum": [
-          "not_visited",
-          "visited"
-        ],
-        "description": "Whether the reader has been to an object: at it, or at any place below it at any depth, one since withdrawn included (ADR-0206)."
       },
       "VisitsRestored": {
         "type": "object",
@@ -50441,8 +50151,8 @@
               "type": "number"
             }
           },
-          "locationId": {
-            "description": "Markers only: the pin's identity, for hover and for opening a card.",
+          "placeId": {
+            "description": "Markers only: the place whose pin it is, for hover and for opening a card. One pin per place (ADR-0232 decision 3).",
             "type": "array",
             "items": {
               "type": "integer",
@@ -50451,6 +50161,7 @@
             }
           },
           "experienceId": {
+            "description": "Markers only: the object whose card the pin opens: the place itself, or the whole a part is shown by.",
             "type": "array",
             "items": {
               "type": "integer",
@@ -50534,7 +50245,7 @@
             }
           },
           "approximate": {
-            "description": "Markers only: whether the source placed the point only roughly (#1912), which the pin draws as a ring.",
+            "description": "Markers only: whether the source placed the place only roughly (#1912), which the pin draws as a ring.",
             "type": "array",
             "items": {
               "type": "boolean"
@@ -50548,7 +50259,7 @@
           "lat"
         ],
         "additionalProperties": false,
-        "description": "The map's points, one array per field, all of them the same length."
+        "description": "The map's pins, one per place, one array per field, all of them the same length."
       },
       "WorldView": {
         "type": "object",

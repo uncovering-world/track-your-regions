@@ -5,7 +5,10 @@
  * A world map of a kind is a read of *places*, not of objects: a serial World
  * Heritage site is one row and hundreds of places, and GET /api/experiences
  * answers objects and caps a page at 1000 of them. So this endpoint answers
- * points, and nothing else — it is the map's source, not a list.
+ * pins, one per place, and nothing else — it is the map's source, not a list.
+ * A place is one pin whatever number of sources gave it a coordinate
+ * (ADR-0232 decision 3), and a whole is its leaves' pins: Seville's site is the
+ * cathedral, the Alcázar and the Archivo de Indias, and no dot of its own.
  *
  * **Why an endpoint rather than a tile source.** The first build of this layer
  * was a Martin function (ADR-0061), and it worked; what it could not do was go
@@ -58,8 +61,7 @@ import type { PointsDetail } from './worldPointsVocabulary.js';
 import { pool } from '../../db/index.js';
 import { catalogueKindJoinSql, kindMembershipJoinSql, placeKindsSql, placeShownSql, shownKindsByPlaceSql } from '../../db/membership.js';
 import { bboxIntersectsSql, parseBbox } from '../../db/bboxEnvelopes.js';
-import { offeredLocationSql, publishedContentSql, standsOnGroundSql } from '../../db/readerPredicates.js';
-import { overPlacePoints, pointNameSql, pointRoughSql, type PlacePointArm } from '../../db/placePoints.js';
+import { overPlacePins, pinNameSql, pinRoughSql, type PlacePinArm } from '../../db/placePins.js';
 
 /**
  * Decimals a coordinate is rounded to, per tier.
@@ -108,19 +110,18 @@ function coordinateSql(axis: 'X' | 'Y', column: string, detail: PointsDetail): s
   return `round(ST_${axis}(${column})::numeric, ${DECIMALS[detail]})::float8`;
 }
 
-/** One kind of a place as a row of the points carries it. */
+/** One kind of a place as a row of the pins carries it. */
 interface PointKind { kind_id: number; type: string | null; kind_priority?: number }
 
 interface PointRow {
   lng: number;
   lat: number;
-  location_id: number;
-  /** The place, where the row is its own point and the place stands on its outline or line: drawn at its pin, once. */
-  grounded_place: number | null;
-  /** Which arm of `PLACE_POINT_ARMS` read the row, on the markers: 0 the place's own points, 1 a whole's leaves' (ADR-0211). */
+  /** The place whose pin the row is: the place itself, or one of a whole's leaves. */
+  place_id: number;
+  /** Which arm of `PLACE_PIN_ARMS` read the row, on the markers: 0 the place's own pin, 1 a whole's leaves' (ADR-0211). */
   arm?: number;
   experience_id?: number;
-  location_name?: string | null;
+  place_name?: string | null;
   experience_name?: string;
   kind_id?: number | null;
   type?: string | null;
@@ -129,69 +130,36 @@ interface PointRow {
 }
 
 /**
- * The columns a tier selects from one arm of the points (`PLACE_POINT_ARMS`).
+ * The columns a tier selects from one arm of the pins (`PLACE_PIN_ARMS`).
  *
- * Every row carries the point's id, and a marker the arm that read it (0, the
- * place's own points; 1, a whole's leaves' points), because one point is read
- * by both arms where a part is a place of another kind as well (Seville
- * Cathedral, a place of worship and a part of its World Heritage site), and the
- * answer draws it once (`onePerPoint`). `kindsJoined` says the place's kinds
- * are joined as `wk` (`shownKindsByPlaceSql`) rather than read per row.
+ * Every row carries the pin's place, and a marker the arm that read it (0, the
+ * place's own pin; 1, a whole's leaves' pins), because one place is read by
+ * both arms where a part is a place of another kind as well (Seville
+ * Cathedral, a place of worship and a part of its World Heritage site), and
+ * the answer draws it once (`onePerPlace`). `kindsJoined` says the place's
+ * kinds are joined as `wk` (`shownKindsByPlaceSql`) rather than read per row.
  */
-function selectSql(detail: PointsDetail, arm: number, placeId: string, kindsJoined: boolean): string {
-  const at = drawnAtSql(arm);
-  const groundedPlace = arm === 0 ? `CASE WHEN ${standsOnGroundSql('e')} THEN ${placeId} END` : 'NULL::int';
+function selectSql(detail: PointsDetail, arm: number, source: PlacePinArm, kindsJoined: boolean): string {
+  const at = `${source.pin}.pin`;
   const columns = [
     `${coordinateSql('X', at, detail)} AS lng`,
     `${coordinateSql('Y', at, detail)} AS lat`,
-    'el.id AS location_id',
-    `${groundedPlace} AS grounded_place`,
+    `${source.pin}.id AS place_id`,
   ];
   if (detail === 'markers') {
     columns.push(
       `${arm} AS arm`,
-      `${placeId} AS experience_id`,
-      `${pointNameSql('el')} AS location_name`,
+      `${source.placeId} AS experience_id`,
+      `${pinNameSql(source.pin, 'e')} AS place_name`,
       'e.name AS experience_name',
       'm.kind_id',
       'm.type',
       kindsJoined ? `COALESCE(wk.kinds, '[]'::json) AS kinds` : `${placeKindsSql('e', true)} AS kinds`,
-      // Whether the source placed the point only roughly (#1912), which the pin
-      // draws as a ring.
-      `${pointRoughSql('el')} IS NOT NULL AS approximate`,
+      // Whether the source placed it only roughly (#1912), which the pin draws as a ring.
+      `${pinRoughSql(source.pin)} IS NOT NULL AS approximate`,
     );
   }
   return columns.join(',\n        ');
-}
-
-/**
- * Where an arm's row is drawn. A place standing on its own outline or line is
- * drawn at its pin (ADR-0218 decision 5): the Øresund Bridge on its deck, as a
- * region's map draws it. On the place's own arm only, where `e` is the point's
- * own place; a whole's arm draws its leaves' points.
- */
-function drawnAtSql(arm: number): string {
-  return arm === 0 ? `CASE WHEN ${standsOnGroundSql('e')} THEN e.pin ELSE el.location END` : 'el.location';
-}
-
-/**
- * Everything that must be true of a place before this endpoint draws it.
- *
- * Three questions, in the order `db/readerPredicates.ts` asks them: does the
- * source still offer this point and does it still stand, has anyone looked at
- * it — which is also what hides a point a curator turned down, since a refusal
- * leaves curation_state pending (ADR-0053) — and is some membership of the
- * place admitted, passed, standing today and not crowded out of a crowded city
- * (`placeShownSql`, ADR-0172), the place still standing included.
- *
- * Composed, never spelled: six predicates in this family were each written as a
- * subset of themselves during ADR-0025's review, which is the note
- * `placeOfferedSql` carries and the reason the fragments exist.
- */
-function readerGuardsSql(): string {
-  return `${offeredLocationSql('el')}
-        AND ${publishedContentSql('el')}
-        AND ${placeShownSql('e')}`;
 }
 
 /**
@@ -202,6 +170,11 @@ function readerGuardsSql(): string {
  * - kindId: only the places of this kind (optional; absent is every kind at once)
  * - bbox: west,south,east,north (optional; absent is the whole world)
  * - detail: overview (default) or markers
+ *
+ * What a stranger may read is the place's: some membership of it admitted,
+ * passed, standing today and not crowded out of a crowded city
+ * (`placeShownSql`, ADR-0172), composed and never spelled; and of a whole, the
+ * leaves a reader is shown (`whole_leaves.offered`, the arm's own test).
  */
 export async function getWorldPoints(
   { query: q }: { query: z.output<typeof worldPointsQuerySchema> },
@@ -211,7 +184,6 @@ export async function getWorldPoints(
   const box = parseBbox(q.bbox);
 
   const params: number[] = [];
-  const conditions = [readerGuardsSql()];
 
   // Optional, and absent means every kind rather than none: naming no kind is a
   // picture of the whole catalogue, not a missing scope. Nothing here is scoped
@@ -228,9 +200,7 @@ export async function getWorldPoints(
     params.push(kindId);
     kindJoin = kindMembershipJoinSql('e', 'm', 'k', `$${params.length}`);
   }
-  // The box is asked of where a row is drawn, so a pin on the Øresund Bridge's
-  // deck is in the box that shows the deck, whatever the coordinate it gave up.
-  let inBox: ((arm: number) => string) | null = null;
+  let inBox: ((source: PlacePinArm) => string) | null = null;
   if (box) {
     const placeholders = {
       west: params.push(box.west),
@@ -238,20 +208,20 @@ export async function getWorldPoints(
       east: params.push(box.east),
       north: params.push(box.north),
     };
-    inBox = arm => bboxIntersectsSql(drawnAtSql(arm), box, placeholders);
+    inBox = source => bboxIntersectsSql(`${source.pin}.pin`, box, placeholders);
   }
 
-  const whereOf = (arm: number) => (inBox ? [...conditions, inBox(arm)] : conditions).join('\n        AND ');
-  // A serial site's markers are its parts' points, each carrying the site's
-  // kinds: read once a site, not once a point (#2301), since the per-row read
-  // asked a site's memberships for each of its parts.
+  const whereOf = (source: PlacePinArm) =>
+    [source.where, placeShownSql('e'), ...(inBox ? [inBox(source)] : [])].join('\n        AND ');
+  // A serial site's markers are its parts' pins, each carrying the site's
+  // kinds: read once a site, not once a part (#2301).
   const kindsJoined = (wholes: string | undefined) => detail === 'markers' && wholes !== undefined;
-  const arm = ({ from, placeId, wholes }: PlacePointArm): string => `SELECT
-        ${selectSql(detail, wholes === undefined ? 0 : 1, placeId, kindsJoined(wholes))}
-      FROM ${from}
+  const arm = (source: PlacePinArm): string => `SELECT
+        ${selectSql(detail, source.wholes === undefined ? 0 : 1, source, kindsJoined(source.wholes))}
+      FROM ${source.from}
       ${kindJoin}
-      ${kindsJoined(wholes) ? `LEFT JOIN ${shownKindsByPlaceSql(wholes!)} wk ON wk.experience_id = e.id` : ''}
-      WHERE ${whereOf(wholes === undefined ? 0 : 1)}
+      ${kindsJoined(source.wholes) ? `LEFT JOIN ${shownKindsByPlaceSql(source.wholes!)} wk ON wk.experience_id = e.id` : ''}
+      WHERE ${whereOf(source)}
       LIMIT ${MAX_POINTS + 1}`;
   // Each arm is capped as the read is, and the cap is what keeps the arms out
   // of parallel workers: Postgres runs no subquery with a LIMIT in a worker,
@@ -259,18 +229,18 @@ export async function getWorldPoints(
   // request (a Parallel Append under a Gather), whose start-up a client pays
   // and EXPLAIN ANALYZE hides (ADR-0211 has the measurement). The cap never
   // binds an arm before it binds the read.
-  const query = `${overPlacePoints(arm)}
+  const query = `${overPlacePins(arm)}
       LIMIT ${MAX_POINTS + 1}`;
 
   // One more than the cap, so hitting it is distinguishable from filling it.
   const { rows } = await pool.query<PointRow>(query, params);
   const truncated = rows.length > MAX_POINTS;
-  const points = onePerPoint(rows, detail);
+  const points = onePerPlace(rows, detail);
   return toColumns(points.length > MAX_POINTS ? points.slice(0, MAX_POINTS) : points, detail, truncated);
 }
 
 /**
- * Before a row of a point both arms read: the place's own (arm 0) before its
+ * Before a row of a place both arms read: the place's own (arm 0) before its
  * whole's, and among two wholes the lower id.
  */
 function drawnBefore(a: PointRow, b: PointRow): number {
@@ -278,69 +248,35 @@ function drawnBefore(a: PointRow, b: PointRow): number {
 }
 
 /**
- * Every further point of a place standing on its ground, keyed to its first:
- * each is drawn at the place's one pin, so they are one point, and a whole's
- * row of any of them joins that pin, in whatever order the arms stream.
- */
-function pinKeys(rows: PointRow[]): Map<number, number> {
-  const first = new Map<number, number>();
-  const keys = new Map<number, number>();
-  for (const row of rows) {
-    if (typeof row.grounded_place !== 'number') continue;
-    const kept = first.get(row.grounded_place);
-    if (kept === undefined) first.set(row.grounded_place, row.location_id);
-    else keys.set(row.location_id, kept);
-  }
-  return keys;
-}
-
-/**
- * One row per point, whichever arms read it.
+ * One row per place, whichever arms read it.
  *
- * A point both arms read is one pin with every kind of the place: the place's
+ * A place both arms read is one pin with every kind of the place: the place's
  * own row is kept, so the pin opens the part's card (Seville Cathedral's, not
  * the site's), with the kinds of every row, which `pointKinds` puts in the
  * kinds' order. A place that is a part of two wholes and shown in no kind of
  * its own is drawn for the whole of the lower id, so the answer is total.
- * Without this the map drew two pins on one spot, 101 of them in the Europe box
- * on 2026-11-13, and the heat counted the spot twice.
+ * Without this the map drew two pins on one spot, and the heat counted it
+ * twice.
  *
- * The overview drops a point's second row, whose coordinates are the first's,
- * but for the pin of a place standing on its ground.
- *
- * A place standing on its own outline or line is one row whatever number of
- * points it shows, since each would be drawn at its one pin (`grounded_place`):
- * one pin, as on a region's map, which a whole's row of any of them joins
- * (`pinKeys`), drawn at the pin whichever row came first. Read off a column rather than asked in the
- * statement, where the test of a place's other points cost the whole world's
- * overview a third of its time for a case no place has today.
- *
- * Here rather than in the statement, because a point is rarely read twice (203
- * of the overview's 8 985 rows on 2026-11-14): resolving them in SQL collected
- * the union and sorted it by point, a fifth more time on the overview, where
- * this is one pass that keeps each point where its first row came and sorts
- * only the rows of a point read twice (`docs/tech/performance.md` § One row
- * per point).
+ * Here rather than in the statement, because a place is rarely read twice:
+ * resolving them in SQL collected the union and sorted it, a fifth more time
+ * on the overview, where this is one pass that keeps each place where its
+ * first row came and sorts only the rows of a place read twice
+ * (`docs/tech/performance.md` § One row per point).
  */
-function onePerPoint(rows: PointRow[], detail: PointsDetail): PointRow[] {
+function onePerPlace(rows: PointRow[], detail: PointsDetail): PointRow[] {
   const at = new Map<number, number>();
   const points: PointRow[] = [];
   const doubled = new Map<number, PointRow[]>();
-  const keys = pinKeys(rows);
   for (const row of rows) {
-    const key = keys.get(row.location_id) ?? row.location_id;
-    const index = at.get(key);
+    const index = at.get(row.place_id);
     if (index === undefined) {
-      at.set(key, points.length);
+      at.set(row.place_id, points.length);
       points.push(row);
     } else if (detail === 'markers') {
       const read = doubled.get(index);
       if (read) read.push(row);
       else doubled.set(index, [points[index], row]);
-    } else if (typeof row.grounded_place === 'number') {
-      // The overview keeps the pin's coordinates over the point a whole's row
-      // read where the place gave it up.
-      points[index] = row;
     }
   }
   for (const [index, read] of doubled) {
@@ -362,7 +298,7 @@ type WorldPointKinds = NonNullable<WorldPointsResponse['kinds']>[number];
  */
 function pointKinds(kinds: PointRow['kinds']): WorldPointKinds {
   if (!kinds) return null;
-  // A point both arms read carries both rows' kinds (`onePerPoint`): each once,
+  // A place both arms read carries both rows' kinds (`onePerPlace`): each once,
   // in the kinds' order, as one row's already are.
   const byKind = new Map(kinds.map(kind => [kind.kind_id, kind]));
   if (byKind.size < 2) return null;
@@ -393,7 +329,7 @@ function toColumns(
     lat: new Array<number>(count),
   };
   if (detail === 'markers') {
-    answer.locationId = new Array<number>(count);
+    answer.placeId = new Array<number>(count);
     answer.experienceId = new Array<number>(count);
     answer.name = new Array<string | null>(count);
     answer.experienceName = new Array<string>(count);
@@ -406,10 +342,10 @@ function toColumns(
     const row = rows[index];
     answer.lng[index] = row.lng;
     answer.lat[index] = row.lat;
-    if (answer.locationId) {
-      answer.locationId[index] = row.location_id;
+    if (answer.placeId) {
+      answer.placeId[index] = row.place_id;
       (answer.experienceId as number[])[index] = row.experience_id as number;
-      (answer.name as (string | null)[])[index] = row.location_name ?? null;
+      (answer.name as (string | null)[])[index] = row.place_name ?? null;
       (answer.experienceName as string[])[index] = row.experience_name as string;
       (answer.kindId as (number | null)[])[index] = row.kind_id ?? null;
       (answer.type as (string | null)[])[index] = row.type ?? null;

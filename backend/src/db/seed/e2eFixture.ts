@@ -55,6 +55,17 @@ const EXPERIENCES = [
   { id: 9001, name: 'Testland Old Town', lon: 10.1, lat: 50.1 },
   { id: 9002, name: 'Testland Cathedral', lon: 10.2, lat: 50.2 },
   { id: 9003, name: 'Testland Aqueduct', lon: 10.3, lat: 50.3 },
+  { id: 9006, name: 'Testland Walls', lon: 10.4, lat: 50.4 },
+];
+
+/**
+ * Two gates of the Testland Walls the list gives as components of their own,
+ * which the run makes parts of the site, each a place a reader is shown: what a
+ * part's address names (ADR-0232 decision 3, #2652).
+ */
+const WALL_GATES = [
+  { experienceId: 9006, name: 'North Gate', externalRef: '9006-001', lon: 10.41, lat: 50.41 },
+  { experienceId: 9006, name: 'South Gate', externalRef: '9006-002', lon: 10.39, lat: 50.39 },
 ];
 
 /** Two arrivals nobody has passed, under the gated source — the review feed's rows. */
@@ -174,6 +185,23 @@ async function seedRefusedPoint(
 }
 
 /**
+ * A further point of a published place, published with it, as a trusted run
+ * writes one: a line of the site's list, under the line's reference, which is
+ * what makes it a component (part_site_components).
+ */
+async function seedPoint(
+  client: PoolClient,
+  point: { experienceId: number; name: string; externalRef: string; lon: number; lat: number },
+  ordinal: number,
+): Promise<void> {
+  await client.query(
+    `INSERT INTO experience_locations (experience_id, name, external_ref, ordinal, curation_state, location)
+     VALUES ($1, $2, $3, $4, 'auto', ST_SetSRID(ST_MakePoint($5, $6), 4326))`,
+    [point.experienceId, point.name, point.externalRef, ordinal, point.lon, point.lat],
+  );
+}
+
+/**
  * The curator, with a global scope: every question in the feed is theirs to
  * answer. A local account, verified, so the sign-in dialog admits it; the
  * assignment names the curator as its own assigner, since the fixture has no
@@ -253,15 +281,24 @@ async function seedRows(client: PoolClient): Promise<void> {
   for (const exp of EXPERIENCES) await seedPlace(client, exp, unesco, 'auto', String(exp.id));
   for (const exp of ARRIVALS) await seedPlace(client, exp, worship, 'pending', `Q${exp.id}001`);
   await seedRefusedPoint(client, REFUSED_POINT);
+  for (const [index, gate] of WALL_GATES.entries()) await seedPoint(client, gate, index + 1);
   // A World Heritage site of two points is a serial site, whose components are
   // places part of it, as the run leaves them (ADR-0100): the Testland
-  // Aqueduct and its north arch.
+  // Aqueduct and its north arch, the Testland Walls and their gates.
   await client.query(
     `SELECT part_site_components(m.experience_id, m.id)
        FROM source_records m
       WHERE m.source_id = $1 AND m.experience_id = ANY($2::int[])`,
     [unesco.id, EXPERIENCES.map((e) => e.id)],
   );
+  // The parts placed where they stand, as Region Assignment places a run's
+  // parts, and their site with them.
+  const { rows: parts } = await client.query<{ part_id: number }>(
+    'SELECT part_id FROM experience_parts WHERE whole_id = ANY($1::int[])', [EXPERIENCES.map((e) => e.id)],
+  );
+  const placed = [...parts.map((row) => row.part_id), ...EXPERIENCES.map((e) => e.id)];
+  await client.query('SELECT refresh_place_shape_regions($1::int[], $2)', [placed, E2E_WORLD_VIEW_ID]);
+  await client.query('SELECT refresh_place_regions($1::int[])', [placed]);
   await seedCurator(client);
   await seedSignedInAccounts(client);
 

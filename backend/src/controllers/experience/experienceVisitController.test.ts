@@ -23,7 +23,7 @@ vi.mock('../../db/index.js', () => ({
 }));
 
 import { pool } from '../../db/index.js';
-import { placeOrPartOfferedSql } from '../../db/readerPredicates.js';
+import { placeClaimableSql } from '../../db/readerPredicates.js';
 import { placeHasKindSql, placeOfferedSql } from '../../db/membership.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { userRoutes } from '../../routes/userRoutes.js';
@@ -133,7 +133,7 @@ describe('unmarkVisited', () => {
     const [remove, ids] = calls[2];
     expect(lock).toMatch(/FOR SHARE OF e[\s\S]*FOR UPDATE OF v/);
     expect(lock).not.toMatch(/DELETE FROM/);
-    expect(lock).toContain(placeOrPartOfferedSql());
+    expect(lock).toContain(placeClaimableSql());
     expect(params).toEqual([5, 281]);
     expect(remove).toMatch(/DELETE FROM user_visited_experiences/);
     expect(ids).toEqual([[3]]);

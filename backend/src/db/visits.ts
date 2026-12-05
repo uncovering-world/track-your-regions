@@ -15,7 +15,8 @@
 import type { PoolClient } from 'pg';
 import { periodOf } from '@tyr/shared/lifetime';
 import { pool, rollbackQuietly } from './index.js';
-import { offeredLocationSql, placeStandsAtSql, publishedContentSql } from './readerPredicates.js';
+import { hasPinSql } from './readerPredicates.js';
+import { placeStandsAtSql } from './placePins.js';
 import { badRequest, notFound } from '../middleware/errorHandler.js';
 import { RESTORE_LIMITS, TOO_MUCH_TO_UNDO } from '../types/trips.js';
 
@@ -42,31 +43,44 @@ export function tripDaysOf(date: TripDate): { first_day: number | null; last_day
 }
 
 /**
+ * Whether the leaf of the `whole_leaves` row `wl` is one a card lists among its
+ * whole's places: offered, and with a pin (`pinsShownSql`). A leaf a curator
+ * made shape `none` keeps an offered point and shows no pin, so neither *Mark
+ * all* nor a tick reaches it, and a "k of N" counting it never completes.
+ */
+function leafListedSql(wl: string): string {
+  const leaf = `${wl}_leaf`;
+  return `${wl}.offered AND EXISTS (SELECT 1 FROM experiences ${leaf} WHERE ${leaf}.id = ${wl}.leaf_id AND ${hasPinSql(leaf)})`;
+}
+
+/**
  * Whether the place `place` is a whole a reader is shown by its parts: one of
- * its offered leaves (`whole_leaves`, ADR-0206), the places at the bottom of
- * its parts at any depth, has a point a reader is shown. Such a place is
+ * its offered leaves with a pin (`whole_leaves`, ADR-0206, `leafListedSql`),
+ * the places at the bottom of its parts at any depth, has a point a reader is
+ * shown. Such a place is
  * ticked by its places, so its row shows its state and ticks nothing (#2120).
  * A leaf whose points are all unread or withdrawn does not count, so a reader
  * never learns from the row that unread parts exist. Read over the leaves, as
- * the card lists a whole's points (`pointsShownSql`, ADR-0211): a whole whose
+ * the card lists a whole's places (`pinsShownSql`, ADR-0211): a whole whose
  * parts are wholes with no point of their own is shown by the places inside
  * them, and its row has no checkbox whose tick would land on no place.
  */
 export function showsPartsSql(place: string): string {
-  return `EXISTS (SELECT 1 FROM whole_leaves sp_wl WHERE sp_wl.whole_id = ${place} AND sp_wl.offered)`;
+  return `EXISTS (SELECT 1 FROM whole_leaves sp_wl WHERE sp_wl.whole_id = ${place} AND ${leafListedSql('sp_wl')})`;
 }
 
 /**
  * How many offered leaves the place `place` has, the N of a whole's "k of N"
- * (ADR-0206): places below it at any depth with no parts of their own and a
- * point a reader is shown, each counted once however many points it holds.
+ * (ADR-0206): places below it at any depth with no parts of their own, a
+ * point a reader is shown and a pin its card lists (`leafListedSql`), each
+ * counted once however many points it holds.
  * Null on a place with none: a place with no parts, and a whole whose parts
  * all wait for a curator, as Wudang's 45 do. A work cast more than once counts
  * its casts, the "stands in 4 places" of *Maman*, never a "k of N"
  * (`castGroupSql`).
  */
 export function leafCountSql(place: string): string {
-  return `(SELECT NULLIF(count(*), 0)::int FROM whole_leaves lc_wl WHERE lc_wl.whole_id = ${place} AND lc_wl.offered)`;
+  return `(SELECT NULLIF(count(*), 0)::int FROM whole_leaves lc_wl WHERE lc_wl.whole_id = ${place} AND ${leafListedSql('lc_wl')})`;
 }
 
 /**
@@ -81,15 +95,13 @@ export function castGroupSql(place: string): string {
 }
 
 /**
- * Whether the place `place` shows a point of its own a reader may see: on a
- * whole, a point no part stands for, such as Baalbek's `294`, the site's
- * coordinate under its own reference (ADR-0210). A tick on that point is a
- * visit on the whole itself (#2120).
+ * Whether the place `place` has a pin of its own (ADR-0218 decision 5): on a
+ * whole, an area its parts made, which a reader finds beside its parts. A
+ * tick on that pin is a visit on the whole itself (#2120). A serial site,
+ * shown by its parts, has none.
  */
-export function showsOwnPointSql(place: string): string {
-  return `EXISTS (SELECT 1 FROM experience_locations so_el
-                  WHERE so_el.experience_id = ${place}
-                    AND ${offeredLocationSql('so_el')} AND ${publishedContentSql('so_el')})`;
+export function showsOwnPinSql(place: string): string {
+  return `EXISTS (SELECT 1 FROM experiences so_pin WHERE so_pin.id = ${place} AND ${hasPinSql('so_pin')})`;
 }
 
 /**
@@ -117,7 +129,7 @@ export function liveVisitsSql(user: string): string {
  * turned the caller's per-row EXISTS into hashes over every offered leaf and
  * every point (3.9 ms against 1.1 ms for a traveller of ten visits).
  */
-export function visitedPlacesCtesSql(user: string): string {
+function visitedPlacesCtesSql(user: string): string {
   return `ticked AS MATERIALIZED (SELECT DISTINCT tv.experience_id FROM ${liveVisitsSql(user)} tv),
         touched AS (
           SELECT ticked.experience_id AS place_id FROM ticked
@@ -148,7 +160,7 @@ export function visitStatesSql(user: string): string {
                  count(*) FILTER (WHERE wl.leaf_id IN (SELECT experience_id FROM ticked))::int AS leaves_visited,
                  ${showsPartsSql('touched.place_id')} AS has_parts
             FROM whole_leaves wl
-           WHERE wl.whole_id = touched.place_id AND wl.offered) leaves)`;
+           WHERE wl.whole_id = touched.place_id AND ${leafListedSql('wl')}) leaves)`;
 }
 
 /**
@@ -160,20 +172,6 @@ export function someoneVisitedPointSql(point = 'el'): string {
   return `EXISTS (SELECT 1 FROM user_visited_experiences sv
                    JOIN experiences sv_place ON sv_place.id = sv.experience_id
                   WHERE sv.experience_id = ${point}.experience_id AND sv_place.merged_into_id IS NULL)`;
-}
-
-/**
- * The rows `columns` for each of the points `points` (an int[] expression),
- * read as the visit is written: under a share lock on the point, so a merge
- * that moves or folds it commits first and the visit goes to the place the
- * point stands on then, and a point a merge folded is left out. What a tick
- * on a point, its untick and *Mark all* write from, inside their statement
- * (#2120).
- */
-export function pointPlaceAtWriteSql(points: string, columns: string): string {
-  return `SELECT ${columns} FROM experience_locations el
-     WHERE el.id = ANY(${points}) AND el.merged_into_id IS NULL
-     FOR SHARE OF el`;
 }
 
 /**

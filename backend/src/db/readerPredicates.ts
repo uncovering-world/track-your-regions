@@ -53,7 +53,6 @@
 import {
   MEMBERSHIPS, partRecordListedSql, partRecordSql, placeOfferedSql, rowKindJoinSql,
 } from './membership.js';
-import { pointsShownSql, wholeFocusSql } from './placePoints.js';
 import { FIRST_VISIT_YEAR } from '@tyr/shared/visits';
 
 /**
@@ -229,81 +228,6 @@ export function drawsItsGroundSql(e = 'e'): string {
 }
 
 /**
- * A point the place `e` stands at, as a geometry expression: its pin. A
- * record shown by its parts has none (ADR-0218), and stands at the point it
- * would take back were it to hold a coordinate again (`place_reference_point()`,
- * `db/init/08-ground.sql`: a curator's claimed point, else its kind records'
- * reported point, the World Heritage list's most central component first),
- * else at a point it shows; NULL where it has none of them. Where a tick on
- * the place is (`db/visits.ts`), and the point a membership separated from it
- * takes where the membership's own view gives none (`insertSeparatedExperience`).
- */
-export function placeStandsAtSql(e: string): string {
-  return `COALESCE(${e}.pin,
-    place_reference_point(${e}.id, ${e}.claimed_location),
-    (SELECT stands_el.location FROM ${pointsShownSql(`${e}.id`, 'stands_el')}
-      WHERE ${offeredLocationSql('stands_el')} ORDER BY stands_el.id LIMIT 1))`;
-}
-
-/**
- * Where a reader is told a place is, as three select-list columns:
- * `longitude`, `latitude` and `focus` (#2122).
- *
- * **A record shown by its parts has no coordinate** (ADR-0205, ADR-0218;
- * `shownByPartsSql`): a serial World Heritage site, which is its places. Seville's site is the cathedral, the Alcázar and the Archivo de
- * Indias, and no point of it stands for the other two. Its row answers null on
- * both axes, and as `focus` the frame of the places this caller is shown of it
- * (`wholeFocusSql`), which a map frames it by while it holds none of them. A
- * whole that shows no place answers null in all three and frames nothing.
- *
- * **Any other place is at the point of it nearest its pin** (ADR-0028
- * decision 2; `hasPinSql`), an area with parts included, which a traveller
- * stands inside: its own coordinate where that is one of its points, which is
- * nearly every place, and otherwise the nearest of them, as for a work cast in
- * several editions. Nearest rather than "the coordinate where it matches a
- * point within ten metres": that rule is discontinuous, and a coordinate a few
- * hundred metres off a point sent a reader to another point. A place with no
- * point a reader may see stays at its pin.
- *
- * **Nearest in metres, on `geography`, never in degrees.** `<->` on
- * `geometry(Point,4326)` is planar: a degree of longitude counts as a degree
- * of latitude, which far from the equator picks a point further away. The
- * cast also keeps two points either side of 180° from measuring 358° apart.
- * It is the rule `locationIncoming`'s `metresBetween` and the medoid in
- * `medoidOf` (`sync/anchorPoint.ts`) follow too.
- *
- * **`el.id` breaks ties, because the nearest point is two evaluations.** The
- * subquery is interpolated once per axis, each its own SubPlan, so without a
- * total order two points equidistant from the coordinate could give the
- * longitude of one and the latitude of the other: a coordinate at neither.
- *
- * The points considered are the ones this caller may see, which is why the
- * gate on unread rows is a parameter: the caller names the placeholder its own
- * query binds `maySeeUnread` to, as `experienceLocationController` gates this
- * same table for this same reader. `getExperience` relaxes `curation_state`
- * for a curator whose scope reaches the row (ADR-0025), who is deciding where
- * publishing will put the pin, or how far a whole's places reach. A point its
- * source stopped offering, or one a curator recorded as gone, stays excluded
- * for everyone.
- *
- * Scalar subqueries rather than a lateral join, so the fragment drops into a
- * select list without touching a caller's FROM or GROUP BY.
- */
-export function readerPositionSql(alias = 'e', maySeeUnreadParam?: string): string {
-  const shown = (point: string) => `${offeredLocationSql(point)} AND ${maySeeUnreadParam
-    ? `(${maySeeUnreadParam}::boolean OR ${publishedContentSql(point)})`
-    : publishedContentSql(point)}`;
-  const place = `${alias}.id`;
-  const nearestPlace = `(SELECT el.location FROM ${pointsShownSql(place, 'el')}
-      WHERE ${shown('el')}
-      ORDER BY el.location::geography <-> ${alias}.pin::geography, el.id
-      LIMIT 1)`;
-  return `CASE WHEN ${hasPinSql(alias)} THEN ST_X(COALESCE(${nearestPlace}, ${alias}.pin)) END as longitude,
-      CASE WHEN ${hasPinSql(alias)} THEN ST_Y(COALESCE(${nearestPlace}, ${alias}.pin)) END as latitude,
-      CASE WHEN ${shownByPartsSql(alias)} THEN ${wholeFocusSql(place, shown)} END as focus`;
-}
-
-/**
  * Columns a card needs to label what it is showing.
  *
  * `gone` (`experiences.gone`) travels even where a place that is gone is filtered
@@ -398,6 +322,30 @@ export function placeOrPartOfferedSql(alias = 'e'): string {
 }
 
 /**
+ * A leaf a whole a reader is shown draws as one of its places, at any depth
+ * (`whole_leaves.offered`, ADR-0206): an Oshino Hakkai pond on Fujisan's card
+ * once Oshino Hakkai is a whole of its own that no kind holds, where
+ * `partOfferedSql`, which asks the pond's own whole, finds none offered. The
+ * whole is asked as *Mark all* asks the object (`placeOrPartOfferedSql`), and
+ * the leaf as the card draws it, by its pin: a leaf with none is on no card.
+ */
+export function leafOfferedSql(alias = 'e'): string {
+  return `EXISTS (SELECT 1 FROM whole_leaves lo_wl JOIN experiences lo_w ON lo_w.id = lo_wl.whole_id
+       WHERE lo_wl.leaf_id = ${alias}.id AND lo_wl.offered AND ${hasPinSql(alias)} AND ${placeOrPartOfferedSql('lo_w')})`;
+}
+
+/**
+ * The place a traveller may record a claim about by its id — a tick, its
+ * untick, a trip, the Undo of an untick: one a reader is shown, on its own or
+ * as a part (`placeOrPartOfferedSql`), or a leaf a card they are shown lists
+ * among its places (`leafOfferedSql`). Every pin a card's list ticks one by
+ * one is one *Mark all* marks with the rest.
+ */
+export function placeClaimableSql(alias = 'e'): string {
+  return `(${placeOrPartOfferedSql(alias)} OR ${leafOfferedSql(alias)})`;
+}
+
+/**
  * Has anyone looked at this row? — asked of a content row — a location, a
  * treasure link, a treasure — rather than of the experience that holds it,
  * whose unread half `placeOfferedSql` asks through its
@@ -440,20 +388,6 @@ export function publishedContentSql(alias: string): string {
 export function offeredToReaderSql(experienceAlias = 'e', locationAlias = 'el'): string {
   return [
     placeOfferedSql(experienceAlias),
-    offeredLocationSql(locationAlias),
-    publishedContentSql(locationAlias),
-  ].join(' AND ');
-}
-
-/**
- * `offeredToReaderSql` for a traveller's own claim about one place: the place
- * may also be a part of a serial site, offered where its whole is
- * (`placeOrPartOfferedSql`, ADR-0100), so a tick on the Temple of Karnak's point
- * is answered under the temple as well as under Ancient Thebes.
- */
-export function claimableToReaderSql(experienceAlias = 'e', locationAlias = 'el'): string {
-  return [
-    placeOrPartOfferedSql(experienceAlias),
     offeredLocationSql(locationAlias),
     publishedContentSql(locationAlias),
   ].join(' AND ');

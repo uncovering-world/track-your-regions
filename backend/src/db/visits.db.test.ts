@@ -1,10 +1,8 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from './index.js';
 import { MEMBERSHIPS } from './membership.js';
-import { getVisitedIds, unmarkVisited } from '../controllers/experience/experienceVisitController.js';
-import {
-  getExperienceVisitedStatus, getVisitedLocationIds, markLocationVisited, unmarkAllLocationsVisited, unmarkLocationVisited,
-} from '../controllers/experience/locationVisitController.js';
+import { getVisitedIds, markVisited, unmarkVisited } from '../controllers/experience/experienceVisitController.js';
+import { markPlacesVisited, unmarkPlacesVisited } from '../controllers/experience/placesVisitController.js';
 import { markTreasureViewed } from '../controllers/experience/experienceTreasureController.js';
 import { getExperience } from '../controllers/experience/experienceQueryController.js';
 import { showsPartsSql } from './visits.js';
@@ -21,7 +19,9 @@ import { getVisitedRegions, getVisitedRegionsInWorldView } from '../controllers/
  * is one of the Belfries of Belgium and France; a twin of the first part a
  * merge folded (9435); a work cast twice (9436), a whole of its two casts;
  * and a whole the site is itself a part of (9437), as Oshino Hakkai is named
- * inside Fujisan, for the tests that nest it. Deleted before and after; the dependants cascade.
+ * inside Fujisan, for the tests that nest it. The site, the work and the whole
+ * above stand nowhere of their own, so each is shown by its places (ADR-0218).
+ * Deleted before and after; the dependants cascade.
  */
 
 const SITE = 9431;
@@ -49,11 +49,11 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM world_views WHERE name = $1', [WORLD_VIEW]);
 }
 
-async function place(id: number, name: string, offered: boolean): Promise<void> {
+async function place(id: number, name: string, offered: boolean, lon: number | null = 44.7): Promise<void> {
   await pool.query(
     `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint(44.7, 41.1), 4326) FROM experience_sources s WHERE s.name = 'Art Museums'`,
-    [id, `Q${id}001`, name],
+     SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint($4, 41.1), 4326) FROM experience_sources s WHERE s.name = 'Art Museums'`,
+    [id, `Q${id}001`, name, lon],
   );
   if (offered) {
     await pool.query(
@@ -93,7 +93,7 @@ async function counts(): Promise<Record<number, { visited: number | null; total:
 }
 /** Make the site a part of a whole above it, as Oshino Hakkai inside Fujisan. */
 async function nestSite(): Promise<void> {
-  await place(GRAND, 'A whole above the serial site (visits fixture)', true);
+  await place(GRAND, 'A whole above the serial site (visits fixture)', true, null);
   await pool.query(`INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'curator')`, [GRAND, SITE]);
 }
 /** Map mode's and Discover's read: the fixture's places visited. */
@@ -109,7 +109,7 @@ beforeEach(async () => {
     `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'A traveller', 'user') RETURNING id`, [TRAVELLER],
   )).rows[0].id;
 
-  await place(SITE, 'A serial site (visits fixture)', true);
+  await place(SITE, 'A serial site (visits fixture)', true, null);
   await place(PART_A, 'A cathedral and museum (visits fixture)', true);
   await place(PART_B, 'A monastery (visits fixture)', false);
   await place(PART_C, 'A bridge (visits fixture)', false);
@@ -125,7 +125,7 @@ beforeEach(async () => {
   await pool.query('UPDATE experiences SET merged_into_id = $1 WHERE id = $2', [PART_A, FOLDED_TWIN]);
 
   // A work cast twice, as Maman in Bilbao and Ottawa: each cast a place of its own, a part of the reason copy.
-  await place(CAST_WORK, 'A sculpture cast twice (visits fixture)', true);
+  await place(CAST_WORK, 'A sculpture cast twice (visits fixture)', true, null);
   await place(CAST_A, 'Bilbao (visits fixture)', false);
   await place(CAST_B, 'Ottawa (visits fixture)', false);
   await point(CAST_A, 2.93);
@@ -159,23 +159,18 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
     await visit(FOLDED_TWIN);
 
     expect(await states()).toEqual([SITE, PART_A, PART_B]);
-    expect(await getExperienceVisitedStatus({ params: { id: SITE }, caller: traveller() }))
-      .toMatchObject({ visitedStatus: 'visited', visitedLocations: 2, totalLocations: 3 });
-    const ticks = await getVisitedLocationIds({ query: { experienceId: SITE }, caller: traveller() });
-    expect(ticks.visitedLocationIds.sort()).toEqual([points[PART_A][0], points[PART_B][0]].sort());
+    expect(await counts()).toEqual({ [SITE]: { visited: 2, total: 3 } });
   });
 
   it('reads the site visited after one part, and not visited once that visit is taken back', async () => {
     // The Struve Geodetic Arc after one station of 34 (ADR-0206 decision 1).
     await visit(PART_A);
     expect(await states()).toEqual([SITE, PART_A]);
-    expect(await getExperienceVisitedStatus({ params: { id: SITE }, caller: traveller() }))
-      .toMatchObject({ visitedStatus: 'visited', visitedLocations: 1, totalLocations: 3 });
+    expect(await counts()).toEqual({ [SITE]: { visited: 1, total: 3 } });
 
     await unmarkVisited({ params: { experienceId: PART_A }, caller: traveller() });
     expect(await states()).toEqual([]);
-    expect(await getExperienceVisitedStatus({ params: { id: SITE }, caller: traveller() }))
-      .toMatchObject({ visitedStatus: 'not_visited', visitedLocations: 0 });
+    expect(await counts()).toEqual({});
   });
 
   it('marks the cathedral where a work was seen, and neither the other parts nor the site itself', async () => {
@@ -194,9 +189,29 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
     expect(await held()).toEqual([PART_A, PART_B]);
     expect(await states()).toEqual([SITE, PART_A, PART_B]);
 
-    await unmarkAllLocationsVisited({ params: { experienceId: SITE }, query: {}, caller: traveller() });
+    await unmarkPlacesVisited({ params: { experienceId: SITE }, query: {}, caller: traveller() });
     expect(await held()).toEqual([]);
     expect(await states()).toEqual([]);
+  });
+
+  it("marks every place a site shows with its card's Mark all, each place once, and offers each a date", async () => {
+    // Haghpat and Sanahin's card: both monasteries and the bridge, ticked on
+    // the places themselves; the site reads them through its parts.
+    const marked = await markPlacesVisited({ params: { experienceId: SITE }, query: {}, caller: traveller() });
+    expect(marked).toMatchObject({ experienceId: SITE, regionId: null, placesMarked: 3 });
+    expect(marked.ticked.map(place => place.experienceId)).toEqual([PART_A, PART_B, PART_C]);
+    expect(await held()).toEqual([PART_A, PART_B, PART_C]);
+    expect(await counts()).toEqual({ [SITE]: { visited: 3, total: 3 } });
+
+    // Marked again from a stale tab: no place gains a visit, so no date is offered.
+    expect((await markPlacesVisited({ params: { experienceId: SITE }, query: {}, caller: traveller() })).ticked).toEqual([]);
+  });
+
+  it('marks only the places a reader is shown, never a part its source stopped listing', async () => {
+    await pool.query('UPDATE experience_locations SET missing_since = NOW() WHERE id = $1', [points[PART_C][0]]);
+    const marked = await markPlacesVisited({ params: { experienceId: SITE }, query: {}, caller: traveller() });
+    expect(marked.placesMarked).toBe(2);
+    expect(await held()).toEqual([PART_A, PART_B]);
   });
 
   it("keeps a visit on a part the traveller is not shown when the site's places are all unmarked", async () => {
@@ -204,10 +219,10 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
     await visit(PART_B);
     await visit(PART_C);
 
-    await unmarkAllLocationsVisited({ params: { experienceId: SITE }, query: {}, caller: traveller() });
+    await unmarkPlacesVisited({ params: { experienceId: SITE }, query: {}, caller: traveller() });
     expect(await held()).toEqual([PART_C]);
 
-    await expect(unmarkLocationVisited({ params: { locationId: points[PART_C][0] }, caller: traveller() }))
+    await expect(unmarkVisited({ params: { experienceId: PART_C }, caller: traveller() }))
       .rejects.toMatchObject({ statusCode: 404 });
     expect(await held()).toEqual([PART_C]);
   });
@@ -215,22 +230,38 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
   it('never clears the visit on a place since folded, from a stale page', async () => {
     await visit(FOLDED_TWIN);
 
-    await unmarkAllLocationsVisited({ params: { experienceId: FOLDED_TWIN }, query: {}, caller: traveller() });
+    await unmarkPlacesVisited({ params: { experienceId: FOLDED_TWIN }, query: {}, caller: traveller() });
     await expect(unmarkVisited({ params: { experienceId: FOLDED_TWIN }, caller: traveller() }))
       .rejects.toMatchObject({ statusCode: 404 });
     expect(await held()).toEqual([FOLDED_TWIN]);
   });
 
-  it("records a tick on a site's own point on the site, visited, and lists no tick 'as a whole' for it", async () => {
-    // The City of Graz: a point named for the whole site beside its parts.
-    await point(SITE, 44.69);
+  it("records a tick on a site that holds a pin of its own on the site, visited, and lists no tick 'as a whole' for it", async () => {
+    // The City of Graz: an area its parts make, standing at a coordinate of its own.
+    await pool.query(
+      `UPDATE experiences SET shape = 'area', location = ST_SetSRID(ST_MakePoint(44.69, 41.1), 4326) WHERE id = $1`, [SITE],
+    );
 
-    // Its own point's tick is the site's own row, and the site is visited.
-    await markLocationVisited({ params: { locationId: points[SITE][0] }, body: {}, caller: traveller() });
+    // Its tick is the site's own row, a place it stands at, and the site is visited.
+    await markVisited({ params: { experienceId: SITE }, body: {}, caller: traveller() });
     expect(await held()).toEqual([SITE]);
     expect(await states()).toEqual([SITE]);
     const answer = await getVisitedIds({ query: {}, caller: traveller() });
     expect(answer.wholeTickedIds.filter(id => PLACES.includes(id))).toEqual([]);
+    // Its own pin's checkbox reads the tick.
+    expect(answer.pinTickedIds.filter(id => PLACES.includes(id))).toEqual([SITE]);
+  });
+
+  it("reads a site with a pin of its own visited through a part, and its own pin unticked", async () => {
+    // The City of Graz after one house: visited, and its own pin not ticked.
+    await pool.query(
+      `UPDATE experiences SET shape = 'area', location = ST_SetSRID(ST_MakePoint(44.69, 41.1), 4326) WHERE id = $1`, [SITE],
+    );
+    await visit(PART_A);
+
+    const answer = await getVisitedIds({ query: {}, caller: traveller() });
+    expect(answer.visitedIds.filter(id => PLACES.includes(id)).sort()).toEqual([SITE, PART_A]);
+    expect(answer.pinTickedIds.filter(id => PLACES.includes(id))).toEqual([PART_A]);
   });
 
   it('reads a site ticked as a whole visited before any of its parts is named', async () => {
@@ -239,6 +270,8 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
     expect(await states()).toEqual([SITE]);
     const answer = await getVisitedIds({ query: {}, caller: traveller() });
     expect(answer.wholeTickedIds.filter(id => PLACES.includes(id))).toEqual([SITE]);
+    // Shown by its parts, it has no pin to tick.
+    expect(answer.pinTickedIds.filter(id => PLACES.includes(id))).toEqual([]);
   });
 
   it('counts a site k of N over its offered leaves, and a whole above it the same leaves', async () => {
@@ -253,20 +286,16 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
     expect(await states()).toEqual([SITE, PART_A, GRAND]);
   });
 
-  it("reads a whole above the site by the site's places, never by the site's own point (ADR-0211)", async () => {
-    // Fujisan after a pond of Oshino Hakkai, which holds a point of its own:
-    // Fujisan's own read lists the ponds, the places its count counts, and
-    // the springs' own point only on the springs' card.
+  it("counts a whole above the site by the site's places, never by the site's own pin (ADR-0211)", async () => {
+    // Fujisan after a pond of Oshino Hakkai, which holds a pin of its own:
+    // Fujisan counts the ponds, its leaves, and so does Oshino Hakkai.
     await nestSite();
-    await point(SITE, 44.69);
-    expect(await getExperienceVisitedStatus({ params: { id: GRAND }, caller: traveller() }))
-      .toMatchObject({ visitedStatus: 'not_visited', visitedLocations: 0, totalLocations: 3 });
-
+    await pool.query(
+      `UPDATE experiences SET shape = 'area', location = ST_SetSRID(ST_MakePoint(44.69, 41.1), 4326) WHERE id = $1`, [SITE],
+    );
     await visit(PART_A);
-    expect(await getExperienceVisitedStatus({ params: { id: GRAND }, caller: traveller() }))
-      .toMatchObject({ visitedStatus: 'visited', visitedLocations: 1, totalLocations: 3 });
-    expect(await getExperienceVisitedStatus({ params: { id: SITE }, caller: traveller() }))
-      .toMatchObject({ visitedStatus: 'visited', visitedLocations: 1, totalLocations: 4 });
+    expect(await counts()).toEqual({ [SITE]: { visited: 1, total: 3 }, [GRAND]: { visited: 1, total: 3 } });
+    expect(await states()).toEqual([SITE, PART_A, GRAND]);
   });
 
   it('reads a whole ticked as a whole, or through a whole inside it, as ? of N', async () => {
@@ -284,8 +313,6 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
     // The traveller was at the site, at a place its list no longer names, and
     // the site's own read says so though none of the points it shows is ticked.
     expect(await states()).toEqual([SITE, PART_C]);
-    expect(await getExperienceVisitedStatus({ params: { id: SITE }, caller: traveller() }))
-      .toMatchObject({ visitedStatus: 'visited', visitedLocations: 0, totalLocations: 2 });
   });
 
   it('gives a whole with no offered part, and a work cast more than once, no count', async () => {
@@ -347,7 +374,7 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
       [SITE, PART_A, regions[0], regions[1]],
     );
 
-    await markLocationVisited({ params: { locationId: points[PART_A][0] }, body: {}, caller: traveller() });
+    await markVisited({ params: { experienceId: PART_A }, body: {}, caller: traveller() });
 
     expect(await states()).toContain(SITE);
     expect(await counts()).toEqual({ [SITE]: { visited: 1, total: 3 } });
@@ -356,20 +383,18 @@ describe("a traveller's visits, one row on the place ticked (#2120)", () => {
   });
 
   it('reads a work seen from a tick on one cast, on that cast alone, which its untick takes back (ADR-0232 decision 4)', async () => {
-    await markLocationVisited({ params: { locationId: points[CAST_A][0] }, body: {}, caller: traveller() });
+    await markVisited({ params: { experienceId: CAST_A }, body: {}, caller: traveller() });
 
     expect(await held()).toEqual([CAST_A]);
     expect(await states()).toEqual([CAST_WORK, CAST_A].sort());
-    expect(await getExperienceVisitedStatus({ params: { id: CAST_WORK }, caller: traveller() }))
-      .toMatchObject({ visitedStatus: 'visited', visitedLocations: 1, totalLocations: 2 });
     // Seen, with no count: the work is no whole of which one cast is a share.
     expect(await counts()).toEqual({});
 
     // Ottawa holds no visit, so its untick finds none and takes back nothing: the visit stands on Bilbao.
-    await expect(unmarkLocationVisited({ params: { locationId: points[CAST_B][0] }, caller: traveller() }))
+    await expect(unmarkVisited({ params: { experienceId: CAST_B }, caller: traveller() }))
       .rejects.toThrow('Visit record not found');
     expect(await held()).toEqual([CAST_A]);
-    await unmarkLocationVisited({ params: { locationId: points[CAST_A][0] }, caller: traveller() });
+    await unmarkVisited({ params: { experienceId: CAST_A }, caller: traveller() });
     expect(await held()).toEqual([]);
     expect(await states()).toEqual([]);
   });

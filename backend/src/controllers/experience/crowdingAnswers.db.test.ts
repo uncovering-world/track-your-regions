@@ -213,25 +213,38 @@ describe('the folded tail counts the map view', () => {
     expect((await counts('13.378,52.509,13.379,52.510')).counts).toEqual([]);
   });
 
-  it('counts an outline or its low-zoom pin only when the map has a published point to draw it by', async () => {
+  it("counts an outlined square by its place's pin, whatever state a stored point of it is in (ADR-0232 decision 3)", async () => {
     await placeInBerlin();
     const square = squares.get('Leipziger Platz')!;
-    // A curator's placement keeps it in the region even while its only point is unread.
+    // A curator's placement keeps it in the region, whatever its points say.
     await pool.query("UPDATE experience_regions SET assignment_type = 'manual' WHERE experience_id = $1 AND region_id = $2",
       [square.place, BERLIN]);
     await pool.query(
       `INSERT INTO record_geometries (record_id, experience_id, role, geom, object_refs, door, read_at)
        VALUES ($1, $2, 'outline', ST_GeomFromText('MULTIPOLYGON(((13.378 52.509,13.379 52.509,13.379 52.510,13.378 52.510,13.378 52.509)))', 4326),
                '{way/1}', 'local', NOW())`, [square.membership, square.place]);
+    // A point the map no longer draws by, some 300 m east of the square: the
+    // reader is shown the place, at its pin.
     await pool.query(
       `INSERT INTO experience_locations (experience_id, name, ordinal, location, curation_state)
-       VALUES ($1, 'Leipziger Platz', 1, ST_SetSRID(ST_MakePoint(13.37844,52.50964),4326), 'pending')`, [square.place]);
-    const box = '13.378,52.509,13.379,52.510';
-    expect((await counts(box, 24)).ids).toEqual([]);
-    expect((await counts(box, 0)).ids).toEqual([]);
-    await pool.query("UPDATE experience_locations SET curation_state = 'verified' WHERE experience_id = $1", [square.place]);
-    expect((await counts(box, 24)).ids).toEqual([square.place]);
-    expect((await counts(box, 0)).ids).toEqual([square.place]);
+       VALUES ($1, 'Leipziger Platz', 1, ST_SetSRID(ST_MakePoint(13.3830,52.5090),4326), 'pending')`, [square.place]);
+    // A box around the pin alone, as the place's ground puts it on the square;
+    // one over the corner of the outline farthest from the pin; and one around
+    // the stored point alone.
+    const { rows: [pin] } = await pool.query<{ lon: number; lat: number }>(
+      'SELECT ST_X(pin) AS lon, ST_Y(pin) AS lat FROM experiences WHERE id = $1', [square.place]);
+    const atPin = [pin.lon - 0.00005, pin.lat - 0.00005, pin.lon + 0.00005, pin.lat + 0.00005].join(',');
+    const [west, east] = pin.lon < 13.3785 ? [13.3788, 13.3790] : [13.3780, 13.3782];
+    const [south, north] = pin.lat < 52.5095 ? [52.5098, 52.5100] : [52.5090, 52.5092];
+    const outlineOnly = [west, south, east, north].join(',');
+    const atPoint = '13.3825,52.5085,13.3835,52.5095';
+    expect((await counts(atPin, 24)).ids).toEqual([square.place]);
+    expect((await counts(atPin, 0)).ids).toEqual([square.place]);
+    // The outline counts once it is drawn, and the pin stands for it below that zoom.
+    expect((await counts(outlineOnly, 24)).ids).toEqual([square.place]);
+    expect((await counts(outlineOnly, 0)).ids).toEqual([]);
+    expect((await counts(atPoint, 24)).ids).toEqual([]);
+    expect((await counts(atPoint, 0)).ids).toEqual([]);
   });
 });
 

@@ -12,13 +12,10 @@
 import { defineRoute, NO_BODY } from '../api/route.js';
 import { MyAccount, MyPreferences } from '../api/responses/auth.js';
 import {
-  AllLocationsMarked,
-  AllLocationsUnmarked,
-  ExperienceVisitedStatusResponse,
   ExperienceVisitMarked,
   ExperienceVisitUnmarked,
-  LocationVisitMarked,
-  LocationVisitUnmarked,
+  PlacesMarked,
+  PlacesUnmarked,
   TreasureViewMarked,
   TreasureViewUnmarked,
   TripRemoved,
@@ -26,7 +23,6 @@ import {
   TripsDated,
   ViewedTreasureIds,
   VisitedExperienceIds,
-  VisitedLocationIds,
   VisitedRegion,
   VisitedRegions,
   VisitsRestored,
@@ -37,17 +33,13 @@ import {
   regionIdParamSchema,
   worldViewIdParamSchema,
   experienceIdParamSchema,
-  locationIdParamSchema,
   treasureIdParamSchema,
   markTreasureViewedBodySchema,
-  idParamSchema,
   visitedRegionBodySchema,
   markVisitedBodySchema,
-  markLocationVisitedBodySchema,
   visitedIdsQuerySchema,
-  visitedLocationIdsQuerySchema,
   viewedTreasureIdsQuerySchema,
-  markAllLocationsQuerySchema,
+  markAllPlacesQuerySchema,
   myPreferencesBodySchema,
 } from '../types/index.js';
 import { getMyAccount } from '../controllers/user/myAccount.js';
@@ -62,12 +54,8 @@ import {
   markVisited,
   unmarkVisited,
   getVisitedIds,
-  getVisitedLocationIds,
-  markLocationVisited,
-  unmarkLocationVisited,
-  getExperienceVisitedStatus,
-  markAllLocationsVisited,
-  unmarkAllLocationsVisited,
+  markPlacesVisited,
+  unmarkPlacesVisited,
   getViewedTreasureIds,
   markTreasureViewed,
   unmarkTreasureViewed,
@@ -162,10 +150,28 @@ export const userRoutes = [
   }),
   defineRoute({
     ...OWN, method: 'delete', path: '/me/visited-experiences/:experienceId',
-    summary: 'Remove the visited mark from an experience, keeping its location visits',
+    summary: 'Remove the visited mark from an experience, keeping its places\' visits',
     params: experienceIdParamSchema,
     response: ExperienceVisitUnmarked,
     handler: unmarkVisited,
+  }),
+  // Every place an experience shows, or only those in one region: its own
+  // pin and its leaves' (ADR-0232 decision 3)
+  defineRoute({
+    ...OWN, method: 'post', path: '/me/visited-experiences/:experienceId/places',
+    summary: 'Mark every place an experience shows visited, or only those in one region',
+    params: experienceIdParamSchema,
+    query: markAllPlacesQuerySchema,
+    response: PlacesMarked,
+    handler: markPlacesVisited,
+  }),
+  defineRoute({
+    ...OWN, method: 'delete', path: '/me/visited-experiences/:experienceId/places',
+    summary: 'Unmark every place an experience shows, or only those in one region',
+    params: experienceIdParamSchema,
+    query: markAllPlacesQuerySchema,
+    response: PlacesUnmarked,
+    handler: unmarkPlacesVisited,
   }),
 
   // =============================================================================
@@ -223,58 +229,6 @@ export const userRoutes = [
     body: restoreVisitsBodySchema,
     response: VisitsRestored,
     handler: restoreVisits,
-  }),
-
-  // =============================================================================
-  // Visited Locations (multi-location support)
-  // =============================================================================
-
-  defineRoute({
-    ...OWN, method: 'get', path: '/me/visited-locations/ids',
-    summary: 'List the ids of offered locations the caller has visited, grouped by experience',
-    query: visitedLocationIdsQuerySchema,
-    response: VisitedLocationIds,
-    handler: getVisitedLocationIds,
-  }),
-  defineRoute({
-    ...OWN, method: 'post', path: '/me/visited-locations/:locationId',
-    summary: 'Mark one location visited, which also marks its experience visited',
-    params: locationIdParamSchema,
-    body: markLocationVisitedBodySchema,
-    response: LocationVisitMarked,
-    handler: markLocationVisited,
-  }),
-  defineRoute({
-    ...OWN, method: 'delete', path: '/me/visited-locations/:locationId',
-    summary: 'Remove a location visit, and the experience visit when no visited location remains',
-    params: locationIdParamSchema,
-    response: LocationVisitUnmarked,
-    handler: unmarkLocationVisited,
-  }),
-  // An experience's visited status with its locations broken down
-  defineRoute({
-    ...OWN, method: 'get', path: '/me/experiences/:id/visited-status',
-    summary: 'Get how much of an experience the caller has visited, location by location',
-    params: idParamSchema,
-    response: ExperienceVisitedStatusResponse,
-    handler: getExperienceVisitedStatus,
-  }),
-  // Mark every location of an experience visited (or only those in a region)
-  defineRoute({
-    ...OWN, method: 'post', path: '/me/experiences/:experienceId/mark-all-locations',
-    summary: 'Mark every offered location of an experience visited, or only those in one region',
-    params: experienceIdParamSchema,
-    query: markAllLocationsQuerySchema,
-    response: AllLocationsMarked,
-    handler: markAllLocationsVisited,
-  }),
-  defineRoute({
-    ...OWN, method: 'delete', path: '/me/experiences/:experienceId/mark-all-locations',
-    summary: 'Unmark every location of an experience, or only those in one region',
-    params: experienceIdParamSchema,
-    query: markAllLocationsQuerySchema,
-    response: AllLocationsUnmarked,
-    handler: unmarkAllLocationsVisited,
   }),
 
   // =============================================================================

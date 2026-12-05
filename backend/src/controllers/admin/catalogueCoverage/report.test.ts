@@ -10,7 +10,8 @@ import { describe, expect, it, vi } from 'vitest';
 vi.mock('../../../db/index.js', () => ({ pool: { query: vi.fn() } }));
 
 import { MEMBERSHIPS, membershipAdmittedSql, membershipCrowdedSql, membershipVisibleSql, kindRecordSql } from '../../../db/membership.js';
-import { hideLostSql, offeredLocationSql, publishedContentSql } from '../../../db/readerPredicates.js';
+import { hideLostSql, publishedContentSql } from '../../../db/readerPredicates.js';
+import { placePinsSql } from '../../../db/placePins.js';
 import { countedMembershipSql } from '../../experience/experienceCounts.js';
 import { venuesShowingSql } from '../../experience/siteFinds.js';
 import { buildCoverageReport } from './report.js';
@@ -745,23 +746,23 @@ describe('the statements', () => {
     expect(sql).not.toMatch(/\bname\s*=|ILIKE|similarity\(/i);
   });
 
-  it('count as standing at the spot only an offered point of an offered place', () => {
+  it('count as standing at the spot only a pin an offered place shows, its own or an offered leaf\'s', () => {
     const sql = collapse(coverageSql.NEARBY_SQL);
-    expect(sql).toContain(collapse(offeredLocationSql('el')));
-    expect(sql).toContain(collapse(publishedContentSql('el')));
+    expect(sql).toContain(collapse(`JOIN ${placePinsSql()} pp ON pp.pin_id = pl.id`));
+    expect(sql).not.toContain('experience_locations');
     expect(sql).toContain(collapse(`m.experience_id = e.id AND ${countedMembershipSql('m')}`));
   });
 
-  it('count as offered and unnamed only an offered point of an offered place, by the identifiers the lists match by', () => {
+  it('count as offered and unnamed only a pin an offered place shows, by the identifiers the lists match by', () => {
     const sql = collapse(coverageSql.UNNAMED_SQL);
-    expect(sql).toContain(collapse(offeredLocationSql('el')));
-    expect(sql).toContain(collapse(publishedContentSql('el')));
+    expect(sql).toContain(collapse(`JOIN ${placePinsSql()} pp ON pp.pin_id = pl.id`));
+    expect(sql).not.toContain('experience_locations');
     expect(sql).toContain(collapse(`m.experience_id = e.id AND ${countedMembershipSql('m')}`));
     expect(sql).toContain('rc.radius_km * 1000');
     // The prefilter in degrees widens with the latitude, covers the world by a pole, and is tested on both sides of the antimeridian.
     expect(sql).toContain('cos(radians(ST_Y(r.centre)))');
     expect(sql).toContain('>= 84 THEN 360');
-    expect(sql).toContain('ST_DWithin(el.location, rc.twin, rc.degrees)');
+    expect(sql).toContain('ST_DWithin(pl.pin, rc.twin, rc.degrees)');
     for (const identifier of ['x.wikidata_id AS id', 'unnest(x.same_as) AS same(id)', 'x.unesco_id', 'unnest(m.wikidata_items) AS item']) {
       expect(sql).toContain(identifier);
     }

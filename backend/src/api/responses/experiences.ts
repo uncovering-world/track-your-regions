@@ -62,8 +62,8 @@ const PictureWithCredit = {
 };
 export const ExperiencePicture = z.strictObject({
   ...PictureWithCredit,
-  point: z.strictObject(PictureWithCredit).nullable()
-    .describe('The asked point\'s own picture, a serial site\'s part\'s among them (`pointPictureSql`); null where no point was asked or the place does not show it.'),
+  part: z.strictObject(PictureWithCredit).nullable()
+    .describe('The asked place\'s own picture, where the object shows it as one of its places, a serial site\'s part (`pinPictureSql`); null where no place was asked, the object itself was, or it does not show it.'),
 });
 export type ExperiencePicture = z.infer<typeof ExperiencePicture>;
 
@@ -76,90 +76,112 @@ export const WorkVenue = z.strictObject({
 }).describe('A museum that hangs a work, as a curator correcting the work is told of it.');
 export type WorkVenue = z.infer<typeof WorkVenue>;
 
+const Approximate = z.enum(CHECK_VALUES.source_records.reported_location_rough).nullable().describe(
+  'Why the source placed it only roughly, null where it did not or a curator has placed it (#1853):'
+  + ' `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place;'
+  + ' `shared`, one point several components of the site share. A reader is told (#1912).',
+);
+
 /**
- * The keys both location reads send, which is what a screen reads when it does
- * not care which read the point came from.
- *
- * `ordinal` is nullable. A point the source no longer lists has no place in the
- * source's list. Either its withdrawal is recorded, and then no read returns
- * the row, or it is a point whose replacement is still waiting to be published,
- * and then readers do see it (ADR-0025 decision 5).
+ * Where a reader finds a place (ADR-0232 decision 3): the place's pin, or a
+ * leaf's pin where a whole shows its places, as both location reads send it.
+ * A place holds one coordinate, so a place is one row: Seville's site is its
+ * three components' pins and none of its own.
  */
 export const ExperienceLocation = z.strictObject({
-  id: z.number().int(),
-  experience_id: z.number().int(),
-  name: z.string().nullable().describe('The component the source names, such as one fort of a serial nomination.'),
-  external_ref: z.string().nullable().describe("The source's own reference, such as `1739-005` for UNESCO."),
-  ordinal: z.number().int().nullable().describe(
-    "The point's place in the source's list, which orders the points and labels none of them (#528):"
-    + " two sources' lists on one place both start at 1. Null for a point waiting on its replacement to be"
-    + ' published, and sorted last.',
+  id: z.number().int().describe('The place whose pin this is: the object itself, or one of its leaves, such as a component of a serial site.'),
+  experience_id: z.number().int().describe('The object that shows the pin.'),
+  name: z.string().nullable().describe(
+    'What the place is called; null for a component the list named nothing, which is labelled by its reference.',
   ),
+  external_ref: z.string().nullable().describe("The World Heritage list's reference of a component, such as `1739-005`."),
   longitude: z.number(),
   latitude: z.number(),
-  approximate: z.enum(CHECK_VALUES.source_records.reported_location_rough).nullable().describe(
-    'Why the source placed the point only roughly, null where it did not or a curator has placed it (#1853):'
-    + ' `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place;'
-    + ' `shared`, one point several components of the site share. A reader is told (#1912).',
-  ),
-  created_at: timestamp,
+  approximate: Approximate,
   curated_fields: z.array(z.string()).describe(
-    'The fields a curator has claimed on the point, such as `name` and `location`, so a row can say it is corrected.',
+    'The fields a curator has claimed on the place, such as `name` and `location`, so a row can say it is corrected.',
   ),
-  in_region: z.boolean().describe('Whether the point\'s own place is placed in the region the read was asked about. True where none was named.'),
-  own_point: z.literal(true).optional().describe(
-    "Present, and true, where the point is the object's own. Absent where the object shows it as the point of a place"
-    + " inside it, as a serial site shows its components' points (#2534). One point two listed objects share, such as"
-    + " Seville Cathedral's under the cathedral and under its World Heritage site, is one pin, which opens the object it"
-    + ' is own to. Sent only when true, so the two thirds of a region\'s points that are parts\' points carry no key.',
+  in_region: z.boolean().describe('Whether the place is placed in the region the read was asked about. True where none was named.'),
+  own_pin: z.literal(true).optional().describe(
+    "Present, and true, where the pin is the object's own. Absent where the object shows it as the pin of a place"
+    + " inside it, as a serial site shows its components (#2534). One place two listed objects show, such as Seville"
+    + " Cathedral under the cathedral and under its World Heritage site, is one pin, which opens the object it is own"
+    + ' to. Sent only when true, so the parts\' pins carry no key.',
   ),
   image_url: z.string().nullable().describe(
-    "The picture of the point of a serial site's part, the part place's own: a World Heritage component's Wikidata"
-    + " picture, a Commons file (#1270, #1946), or one a curator chose, which may be an /images/ path we host. Null where"
-    + " the part holds none and on a point of any other place, which holds none of its own (#2117); it then shows its"
-    + " object's picture.",
+    "A part's own picture: a World Heritage component's Wikidata picture, a Commons file (#1270, #1946), or one a"
+    + ' curator chose, which may be an /images/ path we host. Null where the part holds none and on any other pin, whose'
+    + " place shows its picture; it then shows its object's picture.",
   ),
   image_credit: ImageCredit.nullable().describe(
     'Who took that picture, from the row the picture comes from. Null where there is no picture or no credit.',
   ),
   wikipedia_url: z.string().nullable().describe(
-    "The English Wikipedia article of the point of a serial site's part, the part place's own, read off its Wikidata"
-    + " item (#1963). Never the site's. Null where the part holds none and on a point of any other place.",
+    "A part's own English Wikipedia article, read off its Wikidata item (#1963). Never the whole's. Null where the"
+    + ' part holds none and on any other pin.',
   ),
-}).describe('One point of an object.');
+}).describe("Where a reader finds a place: an object's pin, or one of its places'.");
 export type ExperienceLocation = z.infer<typeof ExperienceLocation>;
 
 export const RegionExperienceLocation = ExperienceLocation.extend({
   region_path: z.string().nullable().describe(
-    'The leaf region the point lies in, with its ancestors, such as `Europe > France > Paris`. It is shown for a point'
-    + ' outside the region on screen. Null where the point lies in no region of that world view.',
+    'The leaf region the place lies in, with its ancestors, such as `Europe > France > Paris`. It is shown for a place'
+    + ' outside the region on screen. Null where the place lies in no region of that world view.',
   ),
-}).describe('One point as the map and the region list read it.');
+}).describe('One pin as the map and the region list read it.');
 export type RegionExperienceLocation = z.infer<typeof RegionExperienceLocation>;
 
-// The two keys the region feed leaves out, because it serves published points
-// only. The object's own read serves a curator the unread ones too, and the
-// screen that corrects a point has to say which it is holding.
-export const ExperienceLocationWithState = ExperienceLocation.extend({
+// The keys the region feed leaves out to stay light, which the object's own
+// read serves for the card of one of its places (#1271).
+export const ExperienceLocationDetail = ExperienceLocation.extend({
+  description: z.string().nullable().describe(
+    "A part's short description, its subtitle: a World Heritage component's Wikidata description (#1270). Null on"
+    + ' any other pin.',
+  ),
+  wikidata_item: z.string().nullable().describe(
+    'The Wikidata item a component is, where one is known (#1269), such as `Q3477679`; its card links to it (#1271).',
+  ),
+  is_part: z.boolean().describe("Whether the pin is a part's, which shows its own picture and description."),
+  unread: z.boolean().describe(
+    'Whether the pin is a part a reader is not shown yet, on the read of a curator in scope (ADR-0025): its card says'
+    + ' it waits for review. Always false on a reader\'s read.',
+  ),
+}).describe("One pin as its object's own read serves it.");
+export type ExperienceLocationDetail = z.infer<typeof ExperienceLocationDetail>;
+
+/**
+ * One stored point of an object, as the curator's point screens read it until
+ * they are keyed to the place and its records (#2652): the place's list of
+ * points in the curate dialog and the point correction. Served to a curator
+ * only.
+ */
+export const ExperiencePoint = z.strictObject({
+  id: z.number().int(),
+  experience_id: z.number().int().describe('The object asked about, which shows the point.'),
+  place_id: z.number().int().describe("The place the point is stored on: a part's or a cast's, or the object's own. A reader's pin carries it as its id."),
+  name: z.string().nullable().describe('The component the source names, such as one fort of a serial nomination.'),
+  external_ref: z.string().nullable().describe("The source's own reference, such as `1739-005` for UNESCO."),
+  ordinal: z.number().int().nullable().describe("The point's place in the source's list; null for a point waiting on its replacement."),
+  longitude: z.number(),
+  latitude: z.number(),
+  approximate: Approximate,
+  created_at: timestamp,
+  curated_fields: z.array(z.string()).describe('The fields a curator has claimed on the point, such as `name` and `location`.'),
+  in_region: z.boolean().describe('Always true: the curator\'s read names no region.'),
+  own_point: z.literal(true).optional().describe("Present, and true, where the point is the object's own rather than a part's."),
+  image_url: z.string().nullable().describe("The picture of a part's point, the part place's own."),
+  image_credit: ImageCredit.nullable(),
+  wikipedia_url: z.string().nullable(),
   curation_state: LocationCurationState,
   refused_at: timestamp.describe(
     'Set where a curator turned this unread point down. The state cannot say so, because a refused point stays'
     + ' `pending`: publishing shows an unread point and refuses a turned-down one.',
   ),
-  description: z.string().nullable().describe(
-    "The short description of the point of a serial site's part, the part place's subtitle: a World Heritage"
-    + " component's Wikidata description (#1270). Null on a point of any other place. Served by the object's own read"
-    + " only, to keep the region feed light.",
-  ),
-  wikidata_item: z.string().nullable().describe(
-    'The Wikidata item this point is, where one is known (#1269), such as `Q3477679`; the point\'s card links to it (#1271).',
-  ),
-  is_part: z.boolean().describe(
-    "Whether the point is a serial site's part's. Only such a point has a picture and a description a curator corrects"
-    + " on it; a point of any other place shows its place's (#2117).",
-  ),
-}).describe("One point as its object's own read serves it, with where it stands at the gate.");
-export type ExperienceLocationWithState = z.infer<typeof ExperienceLocationWithState>;
+  description: z.string().nullable().describe("The part place's subtitle, on a part's point."),
+  wikidata_item: z.string().nullable().describe('The Wikidata item this point is, where one is known (#1269).'),
+  is_part: z.boolean().describe("Whether the point is a serial site's part's."),
+}).describe("One stored point of an object, as a curator's point screen reads it.");
+export type ExperiencePoint = z.infer<typeof ExperiencePoint>;
 
 export const FocusBbox = z.tuple([z.number(), z.number(), z.number(), z.number()])
   .describe(
@@ -227,25 +249,33 @@ export type DrawnGround = z.infer<typeof DrawnGround>;
 export const ExperienceLocationsResponse = z.strictObject({
   experienceId: z.number().int(),
   experienceName: z.string(),
-  locations: z.array(ExperienceLocationWithState).describe('In the source\'s order, with the points that have no place last.'),
+  locations: z.array(ExperienceLocationDetail).describe(
+    "The object's own pin and its places' pins, in the list's order of references, then by name.",
+  ),
   totalLocations: z.number().int(),
   regionId: z.number().int().nullable().describe('The region `in_region` was asked about, or null where none was named.'),
   ground: DrawnGround.optional().describe(
     'The outline or line the object stands on in place of a coordinate, where it does: a crowded-out place\'s card'
     + ' is read here rather than in its region\'s batch.',
   ),
-}).describe("An object's own points.");
+}).describe("Where a reader finds an object: its pin and its places'.");
 export type ExperienceLocationsResponse = z.infer<typeof ExperienceLocationsResponse>;
+
+export const ExperiencePointsResponse = z.strictObject({
+  experienceId: z.number().int(),
+  points: z.array(ExperiencePoint).describe("In the source's order, with the points that have no place last."),
+}).describe("An object's stored points, for a curator's point screens.");
+export type ExperiencePointsResponse = z.infer<typeof ExperiencePointsResponse>;
 
 export const RegionExperienceLocationsResponse = z.strictObject({
   locationsByExperience: z.record(z.string(), z.array(RegionExperienceLocation))
-    .describe('Every point of every object the region list shows, keyed by the object id.'),
+    .describe('The pins of every object the region list shows, its own and its places\', keyed by the object id.'),
   groundsByExperience: z.record(z.string(), PlaceGround).describe(
     'The ground of each of those objects that stands on its own outline or line, keyed by the object id; an object'
     + ' that holds a coordinate has none here. Its outline or line is the region\'s grounds read\'s, for the view'
     + ' (ADR-0241).',
   ),
-}).describe("The points of a region's objects, in one read rather than one per object.");
+}).describe("The pins of a region's objects, in one read rather than one per object.");
 export type RegionExperienceLocationsResponse = z.infer<typeof RegionExperienceLocationsResponse>;
 
 export const RegionGroundsResponse = z.strictObject({
@@ -615,8 +645,6 @@ export const ExperienceDetail = z.strictObject({
   part_of: z.strictObject({
     id: z.number().int(),
     name: z.string(),
-    point_id: z.number().int().nullable()
-      .describe("The part's own point: the id its whole's card opens it at."),
     places: z.number().int().nullable().describe(
       'How many of the whole\'s places a reader is shown, while a reader may be sent to the whole; null where none may be (#2118).',
     ),
@@ -624,10 +652,10 @@ export const ExperienceDetail = z.strictObject({
     regions: z.array(ExperienceRegionRef).describe('The regions a link to the whole is built from (ADR-0042).'),
   }).nullable()
     .describe('The site this place is a part of (ADR-0100): the Temple of Karnak of Ancient Thebes. A part with no kind of its own is shown under its whole\'s kind.'),
-  has_own_point: z.boolean().describe(
-    'Whether the place shows a point of its own a reader may see. On a whole, a tick on that point is a visit on the'
-    + ' whole itself, as on the point named for the whole of the City of Graz beside its historic centre, so its card'
-    + ' offers no separate "visited, not sure which part" (#2120).',
+  has_own_pin: z.boolean().describe(
+    'Whether the place has a pin of its own (ADR-0218 decision 5). On a whole, a tick on that pin is a visit on the'
+    + ' whole itself, as on an area its parts made, so its card offers no separate "visited, not sure which part"'
+    + ' (#2120). A serial site shown by its parts has none.',
   ),
   leaf_count: LeafCount,
   cast_group: CastGroup,

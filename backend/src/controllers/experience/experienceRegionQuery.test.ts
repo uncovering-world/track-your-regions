@@ -27,32 +27,28 @@ function locationCountSql(includeChildren: boolean): string {
     limit: 20,
     offset: 0,
   });
-  const match = query.match(/\(SELECT COUNT\(\*\)::int FROM \(SELECT el_own\.\* FROM experience_locations el_own WHERE el_own\.experience_id = e\.id[\s\S]*?as location_count,/);
+  const match = query.match(/\(SELECT COUNT\(\*\)::int FROM \(SELECT lc_pin_own\.\* FROM experiences lc_pin_own WHERE lc_pin_own\.id = e\.id[\s\S]*?as location_count,/);
   expect(match).not.toBeNull();
   return (match as RegExpMatchArray)[0];
 }
 
 describe('location_count', () => {
-  it('counts the points still on offer, not the ones a run withdrew', () => {
-    expect(locationCountSql(true)).toMatch(/missing_since IS NULL/);
+  it('counts the pins a reader is shown: the place\'s own, and its offered leaves\'', () => {
+    // A place is one pin whatever number of sources placed it (ADR-0232
+    // decision 3): the Prado counts 1, and Seville's site its three components.
+    for (const includeChildren of [true, false]) {
+      const sql = locationCountSql(includeChildren);
+      expect(sql).not.toContain('experience_locations');
+      expect(sql).toContain('lc_pin_own.pin IS NOT NULL');
+      expect(sql).toContain('lc_pin_wl.offered AND lc_pin_leaf.pin IS NOT NULL');
+    }
   });
 
-  it('counts them the same way when the region does not include its children', () => {
-    expect(locationCountSql(false)).toMatch(/missing_since IS NULL/);
-  });
-
-  it('counts only what has been passed, unconditionally, even for a curator', () => {
-    // A region list has no "show me the unread ones too" toggle and no
-    // curator relaxation (ADR-0025): this count must read the same for every
-    // caller, or a curator comparing regions could never trust either number.
-    // That is a deliberate disagreement with `/:id/locations`, not an
-    // invariant to keep in step with it — that read *is* relaxed for a
-    // curator whose scope reaches the experience, so the same curator who
-    // opens the page and sees 2 locations can see this card say 1. The
-    // catalogue's count and one caller's expanded view are different
-    // questions, and this predicate answers the first.
-    expect(locationCountSql(true)).toMatch(/el\.curation_state <> 'pending'/);
-    expect(locationCountSql(false)).toMatch(/el\.curation_state <> 'pending'/);
+  it('counts the same for every caller, with no curator relaxation', () => {
+    // A region list has no "show me the unread ones too" toggle (ADR-0025):
+    // the count reads the same for every caller, while `/:id/locations` is
+    // relaxed for a curator whose scope reaches the place.
+    expect(locationCountSql(true)).not.toMatch(/::boolean/);
   });
 });
 

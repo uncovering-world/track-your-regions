@@ -332,9 +332,9 @@ export const experienceLocationsQuerySchema = z.object({
   regionId: rowIdSchema.optional(),
 });
 
-/** Which of the place's points the hover card is on, so a part's own picture is the one shown (#927). */
+/** Which of the object's places the hover card is on, so a part's own picture is the one shown (#927). */
 export const experiencePictureQuerySchema = z.object({
-  locationId: rowIdSchema.optional(),
+  placeId: rowIdSchema.optional(),
 });
 
 export const regionLocationsQuerySchema = z.object({
@@ -412,23 +412,15 @@ export const markVisitedBodySchema = z.object({
   rating: z.number().int().min(1).max(5).optional(),
 });
 
-export const markLocationVisitedBodySchema = z.object({
-  notes: z.string().max(2000).optional(),
-});
-
 export const visitedIdsQuerySchema = z.object({
   kindId: rowIdSchema.optional(),
-});
-
-export const visitedLocationIdsQuerySchema = z.object({
-  experienceId: rowIdSchema.optional(),
 });
 
 export const viewedTreasureIdsQuerySchema = z.object({
   experienceId: rowIdSchema.optional(),
 });
 
-export const markAllLocationsQuerySchema = z.object({
+export const markAllPlacesQuerySchema = z.object({
   regionId: rowIdSchema.optional(),
 });
 

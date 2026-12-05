@@ -1,20 +1,21 @@
 /**
  * The places a region's map draws: the places the region's list holds, with
- * descendants or without, by the membership the list asks (#521), and among
- * them the points a reader is offered (ADR-0100). One statement for the two
- * reads of a region's map, its points (`getRegionExperienceLocations`) and
- * the outlines and lines in view (`groundShapesInView`, ADR-0241), so a place
- * is drawn as its ground exactly where its points would have been drawn.
+ * descendants or without, by the membership the list asks (#521), each at its
+ * pin or its leaves' pins (`placePins.ts`). One statement for the two reads
+ * of a region's map, its pins (`getRegionExperienceLocations`) and the
+ * outlines and lines in view (`groundShapesInView`, ADR-0241), so a place is
+ * drawn as its ground exactly where its pin would have been drawn.
  *
  * Both are SQL fragments over `$1`, the region's id.
  */
 
 import { placeNoLongerSql, placeShownSql } from '../../db/membership.js';
-import { offeredLocationSql, publishedContentSql, readerRegionMembershipSql } from '../../db/readerPredicates.js';
+import type { PlacePinArm } from '../../db/placePins.js';
+import { readerRegionMembershipSql } from '../../db/readerPredicates.js';
 
 /**
  * The `WITH` that opens a region's map read: `region_places`, the places the
- * region lists, asked once for both arms of the points (ADR-0100) rather than
+ * region lists, asked once for both arms of the pins (ADR-0100) rather than
  * once per arm, and with descendants `descendant_regions`, the region and every
  * region below it. A read appends its own CTEs after it with a comma.
  */
@@ -45,10 +46,10 @@ export function regionPlacesWith(includeChildren: boolean): string {
 }
 
 /**
- * Whether the point `el` of an arm of `PLACE_POINT_ARMS` is one the region's
- * map draws for the place `e` showing it: a place the region lists, a point
- * the reader is offered and may read, of a place the list shows or a section
- * of it holds.
+ * Whether the pin of an arm of `PLACE_PIN_ARMS` is one the region's map draws
+ * for the place `e` showing it: a place the region lists that the list shows
+ * or a section of it holds, and a pin the arm offers (a leaf a reader is
+ * shown).
  *
  * The unread half has no toggle: the map feed is a set, like the list it
  * follows, and the curator relaxation (ADR-0025) stops at the three by-id
@@ -58,9 +59,8 @@ export function regionPlacesWith(includeChildren: boolean): string {
  * kept for its section (ADR-0217 decision 7), which the map draws while the
  * reader has that section open.
  */
-export function regionPointDrawnSql(): string {
+export function regionPinDrawnSql(arm: PlacePinArm): string {
   return `e.id IN (SELECT experience_id FROM region_places)
-        AND ${offeredLocationSql()}
-        AND ${publishedContentSql('el')}
+        AND ${arm.where}
         AND (${placeShownSql()} OR ${placeNoLongerSql()})`;
 }

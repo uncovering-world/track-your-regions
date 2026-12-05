@@ -460,7 +460,11 @@ describe('findComponentItems', () => {
       [points.worship],
     );
 
-    const { report } = await run();
+    // Asked of this site alone: the count is of its components, and another
+    // serial site the database holds (the smoke fixture's Testland Walls, when
+    // the lane shares its stack) has components of its own.
+    const ofThisSite = () => findComponentItems({ write: true, siteId: SITE, hooks: { budget: new WaitBudget(1000) } });
+    const { report } = await ofThisSite();
 
     expect((await proposals()).filter(p => p.location_id === points.worship)).toEqual([]);
     // Three components no item records, as without the other kind's point.
@@ -469,7 +473,7 @@ describe('findComponentItems', () => {
     // And a site of one listed point still stands for itself beside it.
     await pool.query(`UPDATE experience_locations SET missing_since = NOW() WHERE id = ANY($1)`,
       [[points.bologa, points.buciumi, points.resolved]]);
-    expect((await run()).report.wholeSites).toBe(1);
+    expect((await ofThisSite()).report.wholeSites).toBe(1);
   });
 
   it('sets aside, on a site with no resolved component, a contender standing in a place named like the component, and counts it (#1349)', async () => {

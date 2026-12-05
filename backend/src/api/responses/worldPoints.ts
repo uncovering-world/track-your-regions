@@ -25,8 +25,12 @@ export const WorldPointsResponse = z.strictObject({
   ),
   lng: z.array(z.number()),
   lat: z.array(z.number()),
-  locationId: z.array(z.number().int()).optional().describe("Markers only: the pin's identity, for hover and for opening a card."),
-  experienceId: z.array(z.number().int()).optional(),
+  placeId: z.array(z.number().int()).optional().describe(
+    "Markers only: the place whose pin it is, for hover and for opening a card. One pin per place (ADR-0232 decision 3).",
+  ),
+  experienceId: z.array(z.number().int()).optional().describe(
+    'Markers only: the object whose card the pin opens: the place itself, or the whole a part is shown by.',
+  ),
   name: z.array(z.string().nullable()).optional(),
   experienceName: z.array(z.string()).optional(),
   kindId: z.array(z.number().int().nullable()).optional()
@@ -39,6 +43,6 @@ export const WorldPointsResponse = z.strictObject({
     .describe('Markers only: every kind a place in more than one is offered in, in the kinds\' display order;'
       + ' null for a place in one kind, which `kindId` names.'),
   approximate: z.array(z.boolean()).optional()
-    .describe('Markers only: whether the source placed the point only roughly (#1912), which the pin draws as a ring.'),
-}).describe('The map\'s points, one array per field, all of them the same length.');
+    .describe('Markers only: whether the source placed the place only roughly (#1912), which the pin draws as a ring.'),
+}).describe('The map\'s pins, one per place, one array per field, all of them the same length.');
 export type WorldPointsResponse = z.infer<typeof WorldPointsResponse>;

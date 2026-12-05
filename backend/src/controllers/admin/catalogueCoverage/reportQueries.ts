@@ -15,16 +15,16 @@ import { pool } from '../../../db/index.js';
 import {
   MEMBERSHIPS, membershipAdmittedSql, membershipCrowdedSql, membershipVisibleSql, kindRecordSql, siteLineRecordSql,
 } from '../../../db/membership.js';
-import { hideLostSql, offeredLocationSql, publishedContentSql } from '../../../db/readerPredicates.js';
+import { hideLostSql, publishedContentSql } from '../../../db/readerPredicates.js';
 import type {
   CoverageCalibrationEntriesRow, CoverageCalibrationSourcesRow, CoverageExpectationKindsRow, CoverageExpectationsRow, CoverageJudgementsRow,
   CoverageKindsRow,
-  CoverageRegionsRow, ExperienceLocationsRow, ExperiencesRow,
+  CoverageRegionsRow, ExperiencesRow,
 } from '../../../db/schema.generated.js';
 import { countedMembershipSql } from '../../experience/experienceCounts.js';
 import { arrivalWaitingSql } from '../../experience/waitingCounts.js';
 import { venuesShowingSql } from '../../experience/siteFinds.js';
-import { placePointsSql } from '../../../db/placePoints.js';
+import { placePinsSql } from '../../../db/placePins.js';
 import { WORLD_HERITAGE_KIND_ID } from '../../../db/inscription.js';
 import { PLACE_KIND_SOURCES } from '../../../services/sync/passes.js';
 import { readClassReach, type ClassReach } from '../../../services/catalogueCoverage/classReach.js';
@@ -75,12 +75,13 @@ export interface MatchRow {
   shadowed: boolean;
 }
 
-/** One offered catalogue point within reach of an expectation the catalogue was not matched to by id. */
+/** One offered catalogue pin within reach of an expectation the catalogue was not matched to by id. */
 export interface NearbyRow {
   region_slug: string;
   slug: string;
   place: ExperiencesRow['name'];
-  point: NonNullable<ExperienceLocationsRow['name']>;
+  /** The part's name where the pin is a part's of the place, empty where it is the place's own. */
+  point: ExperiencesRow['name'];
   metres: number;
 }
 
@@ -250,24 +251,22 @@ const MATCHES_SQL = `
     JOIN treasures t ON t.external_id = ids.id`;
 
 /**
- * What stands where an expectation is: every offered point of an offered place
- * within the given metres. The degree test is the index's prefilter and the
- * geography test is the measure.
+ * What stands where an expectation is: every pin an offered place shows
+ * within the given metres, its own or a part's (ADR-0232 decision 3). The
+ * degree test is the index's prefilter and the geography test is the measure.
  */
 const NEARBY_SQL = `
-  SELECT x.region_slug, x.slug, e.name AS place, COALESCE(el.name, '') AS point,
-         round(ST_Distance(el.location::geography, x.location::geography))::int AS metres
+  SELECT x.region_slug, x.slug, e.name AS place, CASE WHEN pl.id <> e.id THEN pl.name ELSE '' END AS point,
+         round(ST_Distance(pl.pin::geography, x.location::geography))::int AS metres
     FROM coverage_expectations x
-    JOIN experience_locations el
-      ON ST_DWithin(el.location, x.location, 0.01)
-     AND ST_DWithin(el.location::geography, x.location::geography, $2)
-    -- Under every place that shows the point, a part's site included (ADR-0100).
-    JOIN ${placePointsSql()} pp ON pp.location_id = el.id
+    JOIN experiences pl
+      ON ST_DWithin(pl.pin, x.location, 0.01)
+     AND ST_DWithin(pl.pin::geography, x.location::geography, $2)
+    -- Under every place that shows the pin, a part's site included (ADR-0100).
+    JOIN ${placePinsSql()} pp ON pp.pin_id = pl.id
     JOIN experiences e ON e.id = pp.place_id
-   -- An expectation with no location joins no point: ST_DWithin is strict.
+   -- An expectation with no location joins no pin: ST_DWithin is strict.
    WHERE ($1::text[] IS NULL OR x.region_slug = ANY($1))
-     AND ${offeredLocationSql('el')}
-     AND ${publishedContentSql('el')}
      AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} m WHERE m.experience_id = e.id AND ${countedMembershipSql('m')})
    ORDER BY x.region_slug, x.slug, metres, e.name`;
 
@@ -354,17 +353,15 @@ const unnamedSql = (itemCountries: string, itemCountriesUnion: string) => `
      WHERE ($1::text[] IS NULL OR r.slug = ANY($1))
   ), reached AS (
     SELECT rc.slug AS region_slug, rc.country_code AS region_country, e.id AS experience_id, e.name, e.metadata,
-           round(MIN(ST_Distance(el.location::geography, rc.centre::geography)) / 1000)::int AS km
+           round(MIN(ST_Distance(pl.pin::geography, rc.centre::geography)) / 1000)::int AS km
       FROM reach rc
-      JOIN experience_locations el
-        ON (ST_DWithin(el.location, rc.centre, rc.degrees) OR ST_DWithin(el.location, rc.twin, rc.degrees))
-       AND ST_DWithin(el.location::geography, rc.centre::geography, rc.radius_km * 1000)
-      -- Under every place that shows the point, a part's site included (ADR-0100).
-      JOIN ${placePointsSql()} pp ON pp.location_id = el.id
+      JOIN experiences pl
+        ON (ST_DWithin(pl.pin, rc.centre, rc.degrees) OR ST_DWithin(pl.pin, rc.twin, rc.degrees))
+       AND ST_DWithin(pl.pin::geography, rc.centre::geography, rc.radius_km * 1000)
+      -- Under every place that shows the pin, a part's site included (ADR-0100).
+      JOIN ${placePinsSql()} pp ON pp.pin_id = pl.id
       JOIN experiences e ON e.id = pp.place_id
-     WHERE ${offeredLocationSql('el')}
-       AND ${publishedContentSql('el')}
-       AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} m WHERE m.experience_id = e.id AND ${countedMembershipSql('m')})
+     WHERE EXISTS (SELECT 1 FROM ${MEMBERSHIPS} m WHERE m.experience_id = e.id AND ${countedMembershipSql('m')})
      GROUP BY rc.slug, rc.country_code, e.id
   ), known_as AS (
     SELECT k.* FROM (${KNOWN_AS_SQL}

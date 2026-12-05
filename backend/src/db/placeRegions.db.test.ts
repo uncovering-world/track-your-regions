@@ -174,7 +174,8 @@ describe("a place's regions (ADR-0197)", () => {
     const { locationsByExperience } = await getRegionExperienceLocations({
       params: { regionId: LEAF_A }, query: regionLocationsQuerySchema.parse({ includeChildren: 'false' }),
     });
-    expect(locationsByExperience[SITE]?.map(l => l.id)).toEqual([points[PART_A]]);
+    // A pin is its place's: the site shows the part's.
+    expect(locationsByExperience[SITE]?.map(l => l.id)).toEqual([PART_A]);
     expect(locationsByExperience[PART_A]).toBeUndefined();
   });
 
@@ -225,6 +226,8 @@ describe("a place's regions (ADR-0197)", () => {
     // own, and its temples are the frontier's leaves. The frontier is placed
     // where they are, as the site is, the unread temple's region for curators.
     await place(FRONTIER, 'A frontier (place regions fixture)', 10.2, 50.1);
+    // Shown by its parts, it holds no pin of its own (ADR-0218).
+    await pool.query(`UPDATE experiences SET shape = 'none', location = NULL WHERE id = $1`, [FRONTIER]);
     await offeredMembership(FRONTIER);
     await pool.query(`INSERT INTO experience_parts (whole_id, part_id, reason) VALUES ($1, $2, 'curator')`, [FRONTIER, SITE]);
 
@@ -241,13 +244,13 @@ describe("a place's regions (ADR-0197)", () => {
       };
     };
     expect(await rows(FRONTIER)).toEqual([...offered(ROOT, LEAF_A), [LEAF_B, 'scope', 'auto']]);
-    expect(await shownIn(LEAF_A)).toEqual({ count: 1, points: [points[PART_A]] });
+    expect(await shownIn(LEAF_A)).toEqual({ count: 1, points: [PART_A] });
 
     // A point of the site's own is the site's to show, not the frontier's,
     // whose count counts the temples alone.
     await point(SITE, 10.3, 50.2, 'auto');
     await assignRegionsForExperiences([SITE], WORLD_VIEW);
-    expect(await shownIn(LEAF_A)).toEqual({ count: 1, points: [points[PART_A]] });
+    expect(await shownIn(LEAF_A)).toEqual({ count: 1, points: [PART_A] });
 
     await pool.query('DELETE FROM experience_parts WHERE whole_id = $1', [FRONTIER]);
     expect(await rows(FRONTIER)).toEqual([]);

@@ -9,35 +9,34 @@
  * compression beside a 33 kB marker read. So the card asks for the one object
  * the pointer rests on, here, and the marker read does not grow.
  *
- * The card is on one point, and a serial site's part has a picture of its
+ * The card is on one pin, and a serial site's part has a picture of its
  * own (ADR-0156): the Church of the Intercession on the Nerl is not its site's
- * montage. So the read names the point too (`locationId`) and answers its own
- * picture beside the object's, by the rule every point read uses
- * (`pointPictureSql`); the web picks between them with `pointPicture`, as a
+ * montage. So the read names the pin's place too (`placeId`) and answers its
+ * own picture beside the object's, by the rule every pin read uses
+ * (`pinPictureSql`); the web picks between them with `pointPicture`, as a
  * region's card does, and says when the picture is the whole site's.
  *
- * A point is a part only beside another: the one point of a place is the
- * place itself (Timbuktu, whose one point is called Timbuktu), so it answers no
- * point, and the card shows the place's picture without calling it the whole
- * site's — as a region's card names no part for a museum's one point.
+ * A place is a part only where the object shows it as one of its places: the
+ * object's own pin is the object (Timbuktu), so it answers no part, and the
+ * card shows the place's picture without calling it the whole site's.
  *
  * A stranger reads only what a reader is offered (`readableByIdSql`, as the
  * object's other reads): a refused or unread place answers 404, and a point
- * the place does not show a reader answers no point.
+ * the object does not show a reader answers no part.
  */
 
 import type { z } from 'zod/v4';
 import type { ExperiencePicture } from '../../api/responses/experiences.js';
 import type { experiencePictureQuerySchema, idParamSchema } from '../../types/index.js';
 import { pool } from '../../db/index.js';
-import { offeredLocationSql, publishedContentSql, readableByIdSql } from '../../db/readerPredicates.js';
-import { pointPictureSql, shownBySql } from '../../db/placePoints.js';
+import { readableByIdSql } from '../../db/readerPredicates.js';
+import { pinPictureSql, placePinsSql } from '../../db/placePins.js';
 import { notFound } from '../../middleware/errorHandler.js';
 
-type Picture = Omit<ExperiencePicture, 'point'>;
+type Picture = Omit<ExperiencePicture, 'part'>;
 
 export async function getExperiencePicture(
-  { params: { id }, query: { locationId } }: {
+  { params: { id }, query: { placeId } }: {
     params: z.output<typeof idParamSchema>;
     query: z.output<typeof experiencePictureQuerySchema>;
   },
@@ -53,24 +52,19 @@ export async function getExperiencePicture(
   return {
     image_url: row.image_url ?? null,
     image_credit: row.image_credit ?? null,
-    point: locationId === undefined ? null : await pointPicture(id, locationId),
+    part: placeId === undefined || placeId === id ? null : await partPicture(id, placeId),
   };
 }
 
-/** What a reader may see of the point `alias` of the place `$1`. */
-function shownPointSql(alias: string): string {
-  return `${shownBySql(alias, 'ARRAY[$1::int]')} AND ${offeredLocationSql(alias)} AND ${publishedContentSql(alias)}`;
-}
-
-/** The point's own picture, where the place shows a reader that point and another. */
-async function pointPicture(placeId: number, locationId: number): Promise<Picture | null> {
+/** The part's own picture, where the object shows a reader that place among its places. */
+async function partPicture(objectId: number, placeId: number): Promise<Picture | null> {
   const result = await pool.query<Picture>(
-    `SELECT ${pointPictureSql('el')}
-       FROM experience_locations el
-      WHERE el.id = $2 AND ${shownPointSql('el')}
-        AND EXISTS (SELECT 1 FROM experience_locations other WHERE other.id <> el.id AND ${shownPointSql('other')})`,
-    [placeId, locationId],
+    `SELECT ${pinPictureSql('lf')}
+       FROM ${placePinsSql()} pp
+       JOIN experiences lf ON lf.id = pp.pin_id
+      WHERE pp.place_id = $1 AND pp.pin_id = $2`,
+    [objectId, placeId],
   );
-  const point = result.rows[0];
-  return point ? { image_url: point.image_url ?? null, image_credit: point.image_credit ?? null } : null;
+  const part = result.rows[0];
+  return part ? { image_url: part.image_url ?? null, image_credit: part.image_credit ?? null } : null;
 }
