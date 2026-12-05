@@ -66,7 +66,7 @@ const credit = { author: 'A Commons photographer', license: 'CC BY-SA 3.0', lice
 const arcPicture = {
   image_url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Struve_Geodetic_Arc_map.jpg',
   image_credit: credit,
-  point: null as { image_url: string | null; image_credit: typeof credit | null } | null,
+  part: null as { image_url: string | null; image_credit: typeof credit | null } | null,
 };
 
 const mockedFetch = fetchExperiencePicture as unknown as ReturnType<typeof vi.fn>;
@@ -152,8 +152,8 @@ describe('useWorldPointInteractions — the hover card picture', () => {
   it('shows a part\'s own picture, and says so when it is the whole site\'s instead', async () => {
     const tartuOwn = 'https://commons.wikimedia.org/wiki/Special:FilePath/Tartu_observatory.jpg';
     mockedFetch
-      .mockResolvedValueOnce({ ...arcPicture, point: { image_url: tartuOwn, image_credit: credit } })
-      .mockResolvedValueOnce({ ...arcPicture, point: { image_url: null, image_credit: null } });
+      .mockResolvedValueOnce({ ...arcPicture, part: { image_url: tartuOwn, image_credit: credit } })
+      .mockResolvedValueOnce({ ...arcPicture, part: { image_url: null, image_credit: null } });
     const moveOnto = mount();
     moveOnto(tartu);
     await vi.advanceTimersByTimeAsync(PICTURE_REST_MS);

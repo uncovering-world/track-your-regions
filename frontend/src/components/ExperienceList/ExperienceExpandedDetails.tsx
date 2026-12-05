@@ -35,7 +35,7 @@ import {
   type RegionExperienceLocation,
   type ExperienceTreasure,
 } from '../../api/experiences';
-import type { VisitedStatus } from '../../api/visited';
+import type { VisitedStatus } from '@tyr/shared/visits';
 import { experienceContentsQuery, experienceDetailsQuery, siteFindsQuery } from '../../api/experienceCardQueries';
 import { ImageCreditLine } from '../shared/ImageCreditLine';
 import { ExtentLine } from '../shared/ExtentLine';
@@ -177,7 +177,6 @@ function ExperienceExpandedDetailsComponent({
       id: loc.id,
       name: loc.name,
       externalRef: loc.external_ref,
-      ordinal: loc.ordinal,
       longitude: loc.longitude,
       latitude: loc.latitude,
       curatedFields: loc.curated_fields,

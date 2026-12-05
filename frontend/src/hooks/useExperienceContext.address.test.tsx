@@ -132,14 +132,14 @@ describe('the open card is in the address', () => {
     expect(mockFetchOne).toHaveBeenCalledWith(4321);
   });
 
-  it("moves the address of a part to its site's card, opened at the part's point, in place", async () => {
+  it("moves the address of a part to its site's card, opened at the part's pin, in place", async () => {
     // ADR-0100: a part is in no list; its by-id read names the site it belongs to.
     mockFetchOne.mockResolvedValue({
-      id: 4400, name: 'Temple of Karnak', kinds: [], part_of: { id: 1234, name: 'Stonehenge', point_id: 77 },
+      id: 4400, name: 'Temple of Karnak', kinds: [], part_of: { id: 1234, name: 'Stonehenge', places: 3, kind_id: 1, regions: [] },
     });
     const { result } = renderHook(useUnderTest, { wrapper: wrapperAt('/wv/5/r/6737-europe/e/4400') });
 
-    await waitFor(() => expect(result.current.at).toBe('/wv/5/r/6737-europe/e/1234-stonehenge/p/77-temple-of-karnak'));
+    await waitFor(() => expect(result.current.at).toBe('/wv/5/r/6737-europe/e/1234-stonehenge/p/4400-temple-of-karnak'));
     expect(result.current.type).toBe('REPLACE');
     expect(result.current.ctx.selectedExperienceId).toBe(1234);
   });
@@ -148,7 +148,7 @@ describe('the open card is in the address', () => {
     // ADR-0100 decision 2, #1250: the Karnak Temple Complex, merged with the temple, is a place of worship.
     mockFetchOne.mockResolvedValue({
       id: 4400, name: 'Karnak Temple Complex', kinds: [{ id: 4, name: 'Places of worship' }],
-      part_of: { id: 1234, name: 'Stonehenge', point_id: 77 },
+      part_of: { id: 1234, name: 'Stonehenge', places: 3, kind_id: 1, regions: [] },
     });
     const { result } = renderHook(useUnderTest, { wrapper: wrapperAt('/wv/5/r/6737-europe/e/4400') });
 

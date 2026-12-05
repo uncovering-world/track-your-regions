@@ -32,15 +32,14 @@ import { typeWordFor } from '../../utils/experienceTypes';
 import { cardAsksFinds } from '../../utils/placeKinds';
 import { SiteFinds } from '../shared/SiteFinds';
 import { useAuth } from '../../hooks/useAuth';
-import { PointPreviewDialog } from '../shared/PointPreviewDialog';
+import { PinCorrectionDialog } from '../shared/PinCorrectionDialog';
 import { WorkPreviewDialog } from '../shared/WorkPreviewDialog';
 import { workToCorrect, type WorkToCorrect } from '../shared/WorkCorrection';
 import { LocationsSection, type PanelLocation } from './LocationsSection';
 import {
+  usePinVisits,
   useVisitedExperiences,
-  useVisitedLocations,
   useVisitWritePending,
-  useExperienceVisitedStatus,
   useViewedTreasures,
 } from '../../hooks/useVisitedExperiences';
 import { extractImageUrl, toThumbnailUrl } from '../../hooks/useExperienceContext';
@@ -62,7 +61,6 @@ import { PartOfLine } from '../shared/PartOfLine';
 import { LazyPlaceParts } from '../curation/parts/LazyPlaceParts';
 import { standsInWorldHeritage } from '../../utils/placeKinds';
 import { ContentsSection } from './ContentsSection';
-import { locationLabel, pointOfRow } from '../../utils/locationLabel';
 import { inDangerLabel } from '../../utils/dangerLabel';
 import { queryKeys } from '../../api/queryKeys';
 import { VISIT_BUTTON_LABEL, cardVisitCount, offersWholeTick, visitedLabel } from '../shared/visitWords';
@@ -125,18 +123,8 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
   // Any visit write of this traveller on its way: every control here that
   // writes one waits on it (#2120).
   const visitWritePending = useVisitWritePending();
-  const {
-    markLocationVisited,
-    unmarkLocationVisited,
-    markAllLocations,
-    unmarkAllLocations,
-    // A part's tick here is dated on the object's row in Discover's list (#2120).
-  } = useVisitedLocations(undefined, experience.id);
-  const {
-    totalLocations: visitedTotalLocations,
-    visitedLocations: visitedLocationCount,
-    locations: locationsWithVisitedStatus,
-  } = useExperienceVisitedStatus(experience.id);
+  // A pin's tick here is dated on the object's row in Discover's list (#2120).
+  const { isPinTicked, tickPin, untickPin, markAllPlaces, unmarkAllPlaces } = usePinVisits(experience.id);
   const { viewedIds, markViewed, unmarkViewed } = useViewedTreasures(experience.id);
 
   const imageUrl = extractImageUrl(experience.image_url);
@@ -154,7 +142,12 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
   // (ADR-0206).
   const isVisited = visitedStatusOf(experience.id) === 'visited';
 
-  const totalLocations = locationsData?.totalLocations || 0;
+  // The pins a reader is shown: a curator's read also holds the unread parts,
+  // which no traveller can tick yet.
+  const readerPins = useMemo(
+    () => (locationsData?.locations ?? []).filter(loc => !loc.unread), [locationsData?.locations],
+  );
+  const totalLocations = readerPins.length;
   const isMultiLocation = totalLocations > 1;
   // A whole lists its places even where it shows one: they are what a
   // traveller ticks it by (#2120).
@@ -162,7 +155,8 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
   // The count the place's row shows, a whole's over its leaves (ADR-0206): the
   // summary and the list of places read it, never a count of their own.
   const visitCount = cardVisitCount(
-    experience, progressOf(experience.id), { visited: visitedLocationCount, total: visitedTotalLocations },
+    experience, progressOf(experience.id),
+    { visited: readerPins.filter(loc => isPinTicked(loc.id)).length, total: totalLocations },
   );
 
   // The region's batch, as Discover's map reads it — lost places' points
@@ -172,52 +166,26 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
   const { locationsByExperience } = useRegionLocations(address?.regionId ?? null, true);
   const regionPlaces = locationsByExperience[experience.id];
 
-  // Build location list: use public locations as base, overlay visited status when authenticated
+  // The card's list of places, each a pin with its visit (ADR-0232 decision 3).
   const displayLocations = useMemo((): PanelLocation[] => {
-    const publicLocs = locationsData?.locations || [];
-    // Where each part lies and whether it has a picture of its own, for the
-    // groups and the photo filter of a long list (#1271): the region path off the
-    // region's batch the map already holds, the picture off the public read.
+    // Where each part lies, for the groups of a long list (#1271): the region
+    // path off the region's batch the map already holds.
     const where = new Map((regionPlaces ?? []).map(loc => [loc.id, { regionPath: loc.region_path, inRegion: loc.in_region }]));
-    const picturedIds = new Set(publicLocs.filter(loc => loc.image_url).map(loc => loc.id));
-    // And its own article (#1963), off the public read as the picture is.
-    const articleById = new Map(publicLocs.map(loc => [loc.id, loc.wikipedia_url]));
-    const placed = (loc: PanelLocation): PanelLocation => ({
-      ...loc,
-      regionPath: where.get(loc.id)?.regionPath ?? null,
-      inRegion: where.get(loc.id)?.inRegion ?? true,
-      hasPicture: picturedIds.has(loc.id),
-      articleUrl: articleById.get(loc.id) ?? null,
-    });
-    // The place's claims travel on the public read only; the visited-status read
-    // is about the visit. Joined by id here, so a corrected pin says so on a
-    // signed-in reader's row as on anyone else's.
-    const claimsById = new Map(publicLocs.map(loc => [loc.id, loc.curated_fields]));
-    // And how roughly the source placed it (#1912), which the visit read lacks too.
-    const approximateById = new Map(publicLocs.map(loc => [loc.id, loc.approximate]));
-    // And the source's reference, which names a part the source left unnamed
-    // (#1268): the public read carries it, the visited-status read does not.
-    const refsById = new Map(publicLocs.map(loc => [loc.id, loc.external_ref]));
-    if (locationsWithVisitedStatus.length > 0) {
-      // Auth data available — use it (has isVisited field)
-      return locationsWithVisitedStatus.map(loc => placed({
-        ...loc, curatedFields: claimsById.get(loc.id), externalRef: refsById.get(loc.id) ?? null,
-        approximate: approximateById.get(loc.id) ?? null,
-      }));
-    }
-    // Not authenticated or auth data not yet loaded — map public locations
-    return publicLocs.map(loc => placed({
+    return readerPins.map(loc => ({
       id: loc.id,
       name: loc.name,
-      ordinal: loc.ordinal,
       longitude: loc.longitude,
       latitude: loc.latitude,
-      isVisited: false,
+      isVisited: isPinTicked(loc.id),
       curatedFields: loc.curated_fields,
       externalRef: loc.external_ref,
       approximate: loc.approximate,
+      regionPath: where.get(loc.id)?.regionPath ?? null,
+      inRegion: where.get(loc.id)?.inRegion ?? true,
+      hasPicture: Boolean(loc.image_url),
+      articleUrl: loc.wikipedia_url,
     }));
-  }, [locationsData?.locations, locationsWithVisitedStatus, regionPlaces]);
+  }, [readerPins, isPinTicked, regionPlaces]);
 
   // Regions from detail
   const regions = details?.regions || [];
@@ -397,10 +365,10 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
             visitCount={visitCount}
             castGroup={experience.cast_group ? { seen: isVisited } : undefined}
             isAuthenticated={isAuthenticated}
-            onMarkLocation={markLocationVisited}
-            onUnmarkLocation={unmarkLocationVisited}
-            onMarkAll={() => markAllLocations({ experienceId: experience.id })}
-            onUnmarkAll={() => unmarkAllLocations({ experienceId: experience.id })}
+            onMarkLocation={tickPin}
+            onUnmarkLocation={untickPin}
+            onMarkAll={() => markAllPlaces({ experienceId: experience.id })}
+            onUnmarkAll={() => unmarkAllPlaces({ experienceId: experience.id })}
             visitWritePending={visitWritePending}
             // A place is corrected wherever a curator whose scope reaches it is
             // looking at one (#583, #613); the single place has no row here and is
@@ -410,23 +378,11 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
           />
         )}
         {correcting && (
-          <PointPreviewDialog
-            open
+          <PinCorrectionDialog
+            experience={experience}
+            pin={correcting}
             onClose={() => setCorrecting(null)}
-            name={locationLabel(pointOfRow(correcting))}
-            latitude={correcting.latitude}
-            longitude={correcting.longitude}
-            correction={{
-              place: {
-                locationId: correcting.id,
-                experienceId: experience.id,
-                objectName: experience.name,
-                name: correcting.name,
-                latitude: correcting.latitude,
-                longitude: correcting.longitude,
-              },
-              onDone: setCorrectionNotice,
-            }}
+            onDone={setCorrectionNotice}
           />
         )}
         <Snackbar

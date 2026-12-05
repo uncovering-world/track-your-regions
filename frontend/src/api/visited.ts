@@ -7,28 +7,24 @@
  */
 
 import type {
-  AllLocationsMarked, AllLocationsUnmarked, ExperienceVisitedStatusResponse, ExperienceVisitMarked,
-  ExperienceVisitUnmarked, LocationVisitMarked, LocationVisitUnmarked, TreasureViewMarked, TreasureViewUnmarked,
-  ViewedTreasureIds, VisitedExperienceIds, VisitedLocationIds, VisitedRegion, VisitedRegions,
+  ExperienceVisitMarked, ExperienceVisitUnmarked, PlacesMarked, PlacesUnmarked, TreasureViewMarked, TreasureViewUnmarked,
+  ViewedTreasureIds, VisitedExperienceIds, VisitedRegion, VisitedRegions,
 } from './client.generated';
 import {
-  deleteUsersMeExperiencesByExperienceIdMarkAllLocations, deleteUsersMeViewedTreasuresByTreasureId,
-  deleteUsersMeVisitedExperiencesByExperienceId, deleteUsersMeVisitedLocationsByLocationId,
-  deleteUsersMeVisitedRegionsByRegionId, getUsersMeExperiencesByIdVisitedStatus, getUsersMeViewedTreasuresIds,
-  getUsersMeVisitedExperiencesIds, getUsersMeVisitedLocationsIds, getUsersMeVisitedRegions,
-  getUsersMeVisitedRegionsByWorldViewByWorldViewId, postUsersMeExperiencesByExperienceIdMarkAllLocations,
-  postUsersMeViewedTreasuresByTreasureId, postUsersMeVisitedExperiencesByExperienceId,
-  postUsersMeVisitedLocationsByLocationId, postUsersMeVisitedRegionsByRegionId,
+  deleteUsersMeViewedTreasuresByTreasureId, deleteUsersMeVisitedExperiencesByExperienceId,
+  deleteUsersMeVisitedExperiencesByExperienceIdPlaces, deleteUsersMeVisitedRegionsByRegionId,
+  getUsersMeViewedTreasuresIds, getUsersMeVisitedExperiencesIds, getUsersMeVisitedRegions,
+  getUsersMeVisitedRegionsByWorldViewByWorldViewId, postUsersMeViewedTreasuresByTreasureId,
+  postUsersMeVisitedExperiencesByExperienceId, postUsersMeVisitedExperiencesByExperienceIdPlaces,
+  postUsersMeVisitedRegionsByRegionId,
 } from './client.generated';
 
 // What every call here answers is declared once, as a backend schema (ADR-0066),
 // and generated into `client.generated.ts`. Passed on from here, so a component
 // imports a call's answer from the module of the call.
 export type {
-  AllLocationsMarked, AllLocationsUnmarked, ExperienceVisitedStatusResponse, ExperienceVisitMarked,
-  ExperienceVisitUnmarked, LocationVisitMarked, LocationVisitUnmarked, LocationWithVisitedStatus,
-  TreasureViewMarked, TreasureViewUnmarked, ViewedTreasureIds, VisitedExperienceIds, VisitedLocationIds,
-  VisitedRegion, VisitedRegions, VisitedStatus,
+  ExperienceVisitMarked, ExperienceVisitUnmarked, PlacesMarked, PlacesUnmarked, TreasureViewMarked, TreasureViewUnmarked,
+  ViewedTreasureIds, VisitedExperienceIds, VisitedRegion, VisitedRegions,
 } from './client.generated';
 
 // =============================================================================
@@ -74,40 +70,21 @@ export async function unmarkExperienceVisited(experienceId: number): Promise<Exp
   return deleteUsersMeVisitedExperiencesByExperienceId(experienceId);
 }
 
-/** How far through an object's places the reader is, place by place. */
-export async function fetchExperienceVisitedStatus(experienceId: number): Promise<ExperienceVisitedStatusResponse> {
-  return getUsersMeExperiencesByIdVisitedStatus(experienceId);
-}
-
 // =============================================================================
-// Places
+// Every place of an object
 // =============================================================================
 
-/** The places the reader has marked visited, optionally of one object. */
-export async function fetchVisitedLocationIds(experienceId?: number): Promise<VisitedLocationIds> {
-  return getUsersMeVisitedLocationsIds(experienceId ? { experienceId } : undefined);
+/**
+ * Mark every place an object shows as visited, its own and its parts', or only
+ * those in a region: each is a visit on the place (ADR-0232 decision 3).
+ */
+export async function markPlacesVisited(experienceId: number, regionId?: number): Promise<PlacesMarked> {
+  return postUsersMeVisitedExperiencesByExperienceIdPlaces(experienceId, regionId ? { regionId } : undefined);
 }
 
-/** Mark a place as visited, or renew its visit. */
-export async function markLocationVisited(locationId: number): Promise<LocationVisitMarked> {
-  return postUsersMeVisitedLocationsByLocationId(locationId, {});
-}
-
-/** Unmark a place as visited. */
-export async function unmarkLocationVisited(locationId: number): Promise<LocationVisitUnmarked> {
-  return deleteUsersMeVisitedLocationsByLocationId(locationId);
-}
-
-/** Mark every place of an object as visited, or only those in a region. */
-export async function markAllLocationsVisited(experienceId: number, regionId?: number): Promise<AllLocationsMarked> {
-  return postUsersMeExperiencesByExperienceIdMarkAllLocations(experienceId, regionId ? { regionId } : undefined);
-}
-
-/** Unmark every place of an object as visited, or only those in a region. */
-export async function unmarkAllLocationsVisited(
-  experienceId: number, regionId?: number,
-): Promise<AllLocationsUnmarked> {
-  return deleteUsersMeExperiencesByExperienceIdMarkAllLocations(experienceId, regionId ? { regionId } : undefined);
+/** Unmark every place an object shows, or only those in a region. */
+export async function unmarkPlacesVisited(experienceId: number, regionId?: number): Promise<PlacesUnmarked> {
+  return deleteUsersMeVisitedExperiencesByExperienceIdPlaces(experienceId, regionId ? { regionId } : undefined);
 }
 
 // =============================================================================

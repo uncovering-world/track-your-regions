@@ -16,8 +16,9 @@
  * fact, where the same thing as a heading under Reject read as an afterthought.
  * Read-only, since the value is a map's to change, not a keyboard's.
  *
- * Reads `GET /api/experiences/:id/locations`, which answers a curator the unread
- * rows as well (`maySeeUnreadExperience`, ADR-0025): a gated arrival's places are
+ * Reads `GET /api/experiences/:id/points`, the object's stored points, a
+ * curator's read until the correction is keyed to the place (#2652), which
+ * answers the unread rows as well (`maySeeUnreadExperience`, ADR-0025): a gated arrival's places are
  * part of what a curator is judging, and the row says so, since correcting one
  * shows readers nothing until it is published. It answers *nothing* for an object
  * whose every place the source withdrew or a curator declared gone — the read
@@ -40,7 +41,7 @@ import EditLocationAltIcon from '@mui/icons-material/EditLocationAlt';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import { useQuery } from '@tanstack/react-query';
-import { fetchExperienceLocations, type ExperienceLocationWithState } from '../../api/experiences';
+import { fetchExperiencePoints, type ExperiencePoint } from '../../api/curation';
 import { locationLabel } from '../../utils/locationLabel';
 import { claimLabel } from '../../utils/placeClaims';
 import { ContentsList } from './ContentsList';
@@ -60,7 +61,7 @@ const PLACES_SHOWN = 25;
  * refuses, composing `unreadPointSql` and its `refused_at IS NULL` (#859).
  */
 function unseenReason(
-  place: ExperienceLocationWithState, objectMissingSince?: string | null,
+  place: ExperiencePoint, objectMissingSince?: string | null,
 ): UnseenReason | undefined {
   if (place.refused_at) return objectMissingSince ? 'blocked' : 'refused';
   return place.curation_state === 'pending' ? 'unread' : undefined;
@@ -80,7 +81,7 @@ const WHO_SEES_IT: Record<UnseenReason | 'seen', string> = {
   withdrawn: 'Withdrawn: readers are not sent here, and only “false alarm” brings it back.',
   refused: 'Turned down: readers are not sent here, and publishing will not send them — '
     + 'ask about it again on the review page first.',
-  // Unreachable on this screen — `getExperienceLocations` carries
+  // Unreachable on this screen — `getExperiencePoints` carries
   // `offeredLocationSql`, so a place the source has dropped is not served here at
   // all — and stated anyway, because the table is what a fifth value would be
   // added to and a gap is how one arrives unnoticed.
@@ -101,7 +102,7 @@ const UNSEEN_CHIP: Record<UnseenReason | 'seen', string | null> = {
   seen: null,
 };
 
-function coordinate(place: ExperienceLocationWithState): string {
+function coordinate(place: ExperiencePoint): string {
   return `${place.latitude.toFixed(4)}, ${place.longitude.toFixed(4)}`;
 }
 
@@ -134,13 +135,13 @@ export function CurationPlaces({
   objectMissingSince?: string | null;
 }) {
   const { data, isLoading, isError, error } = useQuery({
-    queryKey: queryKeys.experience.locations(experienceId),
-    queryFn: () => fetchExperienceLocations(experienceId),
+    queryKey: queryKeys.experience.points(experienceId),
+    queryFn: () => fetchExperiencePoints(experienceId),
   });
   // The place a curator opened, held as the place rather than a flag. The dialog
   // around this reconciles across objects and keys this field on the object, so
   // a place opened here never outlives the object it belongs to.
-  const [open, setOpen] = useState<ExperienceLocationWithState | null>(null);
+  const [open, setOpen] = useState<ExperiencePoint | null>(null);
   // What the last correction did, said here: this screen has no other line for it.
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -155,7 +156,7 @@ export function CurationPlaces({
     );
   }
 
-  const places = data.locations;
+  const places = data.points;
   if (places.length === 0) return <NoPlaceField />;
 
   const single = places.length === 1 ? places[0] : null;
@@ -163,7 +164,7 @@ export function CurationPlaces({
   // object's name, not its coordinate or a reference the source happened to give.
   // A serial site's parts keep the map's own labels, since telling them apart
   // is the point.
-  const label = (place: ExperienceLocationWithState) =>
+  const label = (place: ExperiencePoint) =>
     (single && !place.name ? experienceName : locationLabel(place));
 
   return (
@@ -241,12 +242,12 @@ function NoPlaceField() {
 
 /** The one place of a museum or a monument, as a field: where it is, and the way in. */
 function SinglePlaceField({ place, label, regionNames, objectMissingSince, onOpen }: {
-  place: ExperienceLocationWithState;
+  place: ExperiencePoint;
   label: string;
   regionNames?: string[] | null;
   /** The object's own withdrawal, which blocks the take-back under it — see `unseenReason`. */
   objectMissingSince?: string | null;
-  onOpen: (place: ExperienceLocationWithState) => void;
+  onOpen: (place: ExperiencePoint) => void;
 }) {
   const claim = claimLabel(place.curated_fields);
   const where = regionNames && regionNames.length > 0 ? ` · ${regionNames.join(', ')}` : '';
@@ -283,11 +284,11 @@ function SinglePlaceField({ place, label, regionNames, objectMissingSince, onOpe
 
 /** A serial site's parts, folded behind a count and listed on request, capped and saying so. */
 function PlacesListField({ places, label, objectMissingSince, onOpen }: {
-  places: ExperienceLocationWithState[];
-  label: (place: ExperienceLocationWithState) => string;
+  places: ExperiencePoint[];
+  label: (place: ExperiencePoint) => string;
   /** The object's own withdrawal, which blocks the take-back under it — see `unseenReason`. */
   objectMissingSince?: string | null;
-  onOpen: (place: ExperienceLocationWithState) => void;
+  onOpen: (place: ExperiencePoint) => void;
 }) {
   const [listOpen, setListOpen] = useState(false);
   const [showAll, setShowAll] = useState(false);

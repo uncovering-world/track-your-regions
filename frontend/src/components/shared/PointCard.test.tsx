@@ -35,26 +35,29 @@ const SITE = {
   image_credit: { author: 'Gerhard Schauber', license: 'Public domain', licenseUrl: null, detailsUrl: null },
 };
 
+/** One of the site's pins, keyed by its part's place (ADR-0232 decision 3). */
 function point(over: Record<string, unknown>) {
+  const id = (over.id as number | undefined) ?? 0;
   return {
-    id: 0, experience_id: 418, name: null, external_ref: null, ordinal: 1, latitude: 47.3, longitude: 8.2,
-    created_at: '2026-08-04T00:00:00Z', curated_fields: [], in_region: true, curation_state: 'auto', refused_at: null,
+    id, experience_id: 418, name: null, external_ref: null, latitude: 47.3, longitude: 8.2, approximate: null,
+    curated_fields: [], in_region: true,
     image_url: null, image_credit: null, description: null, wikidata_item: null, wikipedia_url: null,
+    is_part: true, unread: false,
     ...over,
   };
 }
 
-// A part's point stands on the part's own place, which holds the traveller's visit and its trips.
+// A part's pin is the part's own place, which holds the traveller's visit and its trips.
 const RIESI = point({
-  id: 8189, experience_id: 41802, name: 'Riesi', external_ref: '1363-002', ordinal: 2,
+  id: 8189, name: 'Riesi', external_ref: '1363-002',
   image_url: 'https://commons.wikimedia.org/wiki/Special:FilePath/KAAG_Nachlass_Bosch_Seengen-Riesi_005.jpg',
   image_credit: { author: 'Kantonsarchäologie Aargau', license: 'CC BY-SA 4.0', licenseUrl: null, detailsUrl: null },
   description: 'archaeological site in Seengen in the canton of Aargau, Switzerland',
   wikidata_item: 'Q3477679',
   wikipedia_url: 'https://en.wikipedia.org/wiki/Riesi_(Seengen)',
 });
-const SPITZ = point({ id: 8192, name: 'Spitz', external_ref: '1363-010', ordinal: 3 });
-const UNREAD = point({ id: 9999, name: 'Unread', external_ref: '1363-099', ordinal: 4, curation_state: 'pending' });
+const SPITZ = point({ id: 8192, name: 'Spitz', external_ref: '1363-010' });
+const UNREAD = point({ id: 9999, name: 'Unread', external_ref: '1363-099', unread: true });
 
 function renderCard(pointId: number, extra: Partial<Parameters<typeof PointCard>[0]> = {}) {
   const handlers = { onBack: vi.fn(), onOpenPoint: vi.fn(), onPointGone: vi.fn() };
@@ -95,7 +98,7 @@ describe('PointCard', () => {
 
   it('links Wikidata\'s redirect for a part with an item and no article stored yet (#1963)', async () => {
     // A part a curator confirmed before the article was read with its item.
-    const bourg = point({ id: 8195, name: 'Bourg', external_ref: '1363-016', ordinal: 5, wikidata_item: 'Q2108010' });
+    const bourg = point({ id: 8195, name: 'Bourg', external_ref: '1363-016', wikidata_item: 'Q2108010' });
     mockedLocations.mockResolvedValue({
       experienceId: 418, experienceName: SITE.name, totalLocations: 2, regionId: null, locations: [RIESI, bourg],
     });
@@ -188,7 +191,7 @@ describe('PointCard', () => {
 
   it("lists the traveller's trips to the part's own place, not the site's (#2120)", async () => {
     renderCard(8189, { visited: { isVisited: true, onToggle: vi.fn() } });
-    expect(await screen.findByText('Trips of place 41802')).toBeInTheDocument();
+    expect(await screen.findByText('Trips of place 8189')).toBeInTheDocument();
   });
 
   it('lists no trips for a visitor who is not signed in, nor on an unread part', async () => {

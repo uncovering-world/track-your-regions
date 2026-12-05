@@ -31,6 +31,7 @@ import type { ExperienceLocation } from '../../api/experiences';
 import { claimLabel } from '../../utils/placeClaims';
 import { resolveLocationColor } from './utils';
 import { LazyVisitDateLine } from '../shared/lazyVisitTrips';
+import { pinRowKey } from '../shared/visitRemovals';
 
 /**
  * A row's second line: what it says already (a curator's claim, or where a
@@ -45,13 +46,12 @@ function withApproximate(said: string | null, location: LocationRowData) {
   return said ? <>{said} · {rough}</> : rough;
 }
 
-/** What a row needs of a place — the card's own display shape, not the API's. */
+/** What a row needs of a pin — the card's own display shape, not the API's. `id` is the pin's place. */
 export interface LocationRowData {
   id: number;
   name: string | null;
   /** The source's reference, which names a part the source left unnamed (#1268). */
   externalRef: string | null;
-  ordinal: number | null;
   isVisited: boolean;
   /** Where it is, for the dialog a curator corrects it in. */
   latitude: number;
@@ -270,7 +270,7 @@ function LocationRowComponent({
           }}
         />
       </ListItem>
-      {showCheckbox && <LazyVisitDateLine at={-location.id} />}
+      {showCheckbox && <LazyVisitDateLine at={pinRowKey(location.id)} />}
     </Box>
   );
 }

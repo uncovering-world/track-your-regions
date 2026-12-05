@@ -114,10 +114,8 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
       queryClient.invalidateQueries({ queryKey: queryKeys.experience.locations(other) });
       queryClient.invalidateQueries({ queryKey: queryKeys.experience.contents(other) });
     }
-    // Which of a place's points the traveller has visited is read per place too,
-    // and a word adds or removes a part's points from both places' lists.
-    queryClient.invalidateQueries({ queryKey: queryKeys.visited.statusAll });
-    queryClient.invalidateQueries({ queryKey: queryKeys.visited.locationsAll });
+    // A whole's count is over its leaves, and a word adds or removes a part from both places.
+    queryClient.invalidateQueries({ queryKey: queryKeys.visited.experiencesAll });
   };
   // The curate dialog's answer: it steps nothing aside and shows its own result,
   // so its button works only until the server answers. Its own scope, since the

@@ -59,7 +59,7 @@ function Card({ list, startTicked = false }: { list: 'map' | 'discover'; startTi
   const toggleRudi = () => setRudi(!rudi);
   return (
     <HoverProvider>
-      {offersWholeTick({ has_parts: true }, { has_own_point: false }, { ticked, progress }) && (
+      {offersWholeTick({ has_parts: true }, { has_own_pin: false }, { ticked, progress }) && (
         <WholeVisitButton experienceId={STRUVE} ticked={ticked} onToggle={() => setTicked(!ticked)} />
       )}
       <WholeVisitAsk experienceId={STRUVE} />

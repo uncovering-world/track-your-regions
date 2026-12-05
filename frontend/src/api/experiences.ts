@@ -27,7 +27,7 @@ import {
 // imports a call's answer from the module of the call.
 export type {
   CommemoratedSubject, DrawnGround, Experience, ExperienceDetail, ExperienceKind, ExperienceKinds, ExperienceLocationsResponse, ExperiencePicture,
-  ExperienceLocationWithState, ExperienceRegionRef, ExperienceSearch, ExperienceSearchResult,
+  ExperienceLocationDetail, ExperienceRegionRef, ExperienceSearch, ExperienceSearchResult,
   ExperiencesByRegionResponse, ExperiencesByRegionResponseCrowdedOutItem, ExperienceTreasure,
   ExperienceTreasuresResponse, GroundShape, ImageCredit, LinkedPlace, MadeDate, NewBadgesSeen, NoLongerExperience, NoLongerMark, PlaceGround, PlaceMaker,
   PlaceTime,
@@ -38,9 +38,10 @@ export type {
 } from './client.generated';
 
 /**
- * One point of an object, as both of its reads carry it: the fields a region's
- * points (`RegionExperienceLocation`) and an object's own points
- * (`ExperienceLocationWithState`) share. No route answers with it, so the
+ * One pin of an object, as both of its reads carry it: the place it is the pin
+ * of (`id`), the object's own or one of its places' (ADR-0232 decision 3). The
+ * fields a region's pins (`RegionExperienceLocation`) and an object's own read
+ * (`ExperienceLocationDetail`) share. No route answers with it, so the
  * document does not name it, and it is derived from a generated type rather
  * than declared field by field (ADR-0074, narrowing ADR-0073 decision 4).
  */
@@ -169,21 +170,25 @@ export async function fetchExperienceKinds(): Promise<ExperienceKinds> {
   return getExperiencesKinds();
 }
 
-/** One object's picture and its credit, and the point's own where a point is named, for a card that shows nothing else of it (#927). */
-export async function fetchExperiencePicture(experienceId: number, locationId: number | null): Promise<ExperiencePicture> {
-  return getExperiencesByIdPicture(experienceId, locationId === null ? undefined : { locationId });
+/**
+ * One object's picture and its credit, and the part's own where the card is on
+ * one of its places (`placeId`), for a card that shows nothing else of it (#927).
+ */
+export async function fetchExperiencePicture(experienceId: number, placeId: number | null): Promise<ExperiencePicture> {
+  return getExperiencesByIdPicture(experienceId, placeId === null ? undefined : { placeId });
 }
 
 /**
- * Get locations for an experience (multi-location support)
- * @param regionId - Optional: include in_region flag for each location
+ * Where a reader finds an object: its pin and its places' pins (ADR-0232
+ * decision 3), each row a place.
+ * @param regionId - Optional: include the in_region flag for each place
  */
 export async function fetchExperienceLocations(
   experienceId: number,
   regionId?: number
 ): Promise<ExperienceLocationsResponse> {
   // Guarded on `regionId` like the batch below, but conditionally: a `regionId`
-  // asks for each point's `in_region` and engages the guard, and a call without
+  // asks for each place's `in_region` and engages the guard, and a call without
   // one is waved through.
   return getExperiencesByIdLocations(experienceId, regionId ? { regionId } : undefined);
 }

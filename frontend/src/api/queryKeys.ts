@@ -76,14 +76,16 @@ export const queryKeys = {
   experience: {
     all: ['experience'] as const,
     one: (id: Id) => ['experience', id] as const,
-    /** One object's picture and credit on one of its points, for the world map's hover card (#927): under `one`, so what makes the object stale reaches it. */
-    picture: (id: Id, locationId: Id) => ['experience', id, 'picture', locationId ?? null] as const,
+    /** One object's picture and credit on one of its places, for the world map's hover card (#927): under `one`, so what makes the object stale reaches it. */
+    picture: (id: Id, placeId: Id) => ['experience', id, 'picture', placeId ?? null] as const,
     /** Where a card id leads now, which a merge may have moved (#1247): never the card's own detail. */
     survivor: (id: Id) => ['experience', 'survivor', id] as const,
     locationsAll: ['experience-locations'] as const,
     locations: (id: Id) => ['experience-locations', id] as const,
-    /** An object's points with `in_region` asked of one region: a crowded-out place's card, which the region batch leaves out (#2201). */
+    /** An object's pins with `in_region` asked of one region: a crowded-out place's card, which the region batch leaves out (#2201). */
     locationsIn: (id: Id, regionId: Id) => ['experience-locations', id, regionId] as const,
+    /** An object's stored points, a curator's (#2652): under `locations`, so what makes its pins stale reaches them. */
+    points: (id: Id) => ['experience-locations', id, 'points'] as const,
     contentsAll: ['experience-contents'] as const,
     contents: (id: Id) => ['experience-contents', id] as const,
     siteFinds: (id: Id) => ['site-finds', id] as const,
@@ -219,10 +221,6 @@ export const queryKeys = {
   visited: {
     experiencesAll: ['visited-experiences'] as const,
     experiences: (userId: Caller, kindId: Id) => ['visited-experiences', caller(userId), kindId] as const,
-    locationsAll: ['visited-locations'] as const,
-    locations: (userId: Caller, experienceId: Id) => ['visited-locations', caller(userId), experienceId] as const,
-    statusAll: ['experience-visited-status'] as const,
-    status: (userId: Caller, experienceId: Id) => ['experience-visited-status', caller(userId), experienceId] as const,
     treasuresAll: ['viewed-treasures'] as const,
     treasures: (userId: Caller, experienceId: Id) => ['viewed-treasures', caller(userId), experienceId] as const,
     regions: (userId: Caller, worldViewId: Id) => ['visited-regions', caller(userId), worldViewId] as const,

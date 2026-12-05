@@ -12,7 +12,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HoverProvider } from '../../hooks/useHoverContext';
 import type { Experience, RegionExperienceLocation } from '../../api/experiences';
-import type { VisitedStatus } from '../../api/visited';
+import type { VisitedStatus } from '@tyr/shared/visits';
 import type { WholeProgress } from '@tyr/shared/visits';
 import { ExperienceListItem } from './ExperienceListItem';
 import { askWhichPlaces, forgetWholeAsks } from '../shared/wholeAsk';

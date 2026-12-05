@@ -1,5 +1,5 @@
 /**
- * Builds the marker set the map renders — one point per place a reader may go
+ * Builds the marker set the map renders — one pin per place a reader may go
  * to, in-region when the object has any there. Below the heatmap threshold the
  * same set is what the density is computed from, so the heat now says where the
  * *places* are rather than where their objects were pinned.
@@ -46,20 +46,21 @@ export function representablePlaces(
 
 export interface MarkerData {
   id: string;
-  /** The place the pin opens: the point's own place where it is listed, else the object that lists it. */
+  /** The place the pin opens: the pin's own place where it is listed, else the object that lists it. */
   experienceId: number;
   /**
    * Every listed object the pin is a place of, the one it opens first. One
-   * point is one pin (#2122): Seville Cathedral is a place of worship of its own
+   * place is one pin (#2122): Seville Cathedral is a place of worship of its own
    * and a part of its World Heritage site, and both rows hover and select it.
    */
   experienceIds: readonly number[];
+  /** The place the pin is, as the batch's row names it (ADR-0232 decision 3); null for a stand-in at the object's coordinate. */
   locationId: number | null;
   experience: Experience;
   longitude: number;
   latitude: number;
   locationName: string | null;
-  /** The point a pin draws as itself, for its own picture (#1270); null for a pin at a place's own coordinate. */
+  /** The batch's row a pin draws, for its own picture (#1270); null for a stand-in at the object's coordinate. */
   location?: ExperienceLocation | null;
   /**
    * The colour of each kind this pin shows, in the kinds' display order: the
@@ -161,13 +162,12 @@ function placeMarkers(exp: Experience, places: ExperienceLocation[], objectPoint
 /**
  * The one pin of a place standing on its own outline or line (ADR-0218 decision
  * 5): at its pin, which the database put on the outline's surface or on the
- * line nearest its middle, never at a point a source gave and the place gave up
- * for its ground. It is the pin of the place's own point, so a row listing that
- * point for a place below it (`own_point`) folds into it, and it is never
- * "about here": it stands on the place's own ground.
+ * line nearest its middle. It is the place's own pin, so the row listing it
+ * (`own_pin`) folds into it, and it is never "about here": it stands on the
+ * place's own ground.
  */
 function groundPin(exp: Experience, ground: HeldGround & StandingGround, locations: ExperienceLocation[] | undefined): Omit<MarkerData, 'kindColors'> {
-  const own = locations?.find(loc => loc.own_point) ?? (locations?.length === 1 ? locations[0] : undefined);
+  const own = locations?.find(loc => loc.own_pin) ?? (locations?.length === 1 ? locations[0] : undefined);
   return {
     id: String(exp.id),
     experienceId: exp.id,
@@ -190,55 +190,31 @@ interface DrawnPin {
 }
 
 /**
- * Adds a pin, or folds it into the pin already drawn at its point. One point two
- * listed objects show — a part that is a place of its own kind too — is one pin
- * with both their kinds, and it opens the point's own place (#2122): the object
- * the region's batch lists it under as its own point (`own_point`), not the
- * one that lists it for a place below it (#2534). Whether either is made of
- * parts does not tell them apart once a part is a whole itself. Where neither
- * row says it is the owner, the pin opens the object drawn first.
+ * Adds a pin, or folds it into the pin already drawn for its place. One place
+ * two listed objects show — a part that is a place of its own kind too — is one
+ * pin with both their kinds, and it opens the place itself (#2122): the object
+ * the region's batch lists it under as its own pin (`own_pin`), not the one
+ * that lists it for a place below it (#2534). Whether either is made of parts
+ * does not tell them apart once a part is a whole itself. Where neither row
+ * says it is the owner, the pin opens the object drawn first.
  */
 function drawOnce(
-  drawn: DrawnPin[], byPoint: Map<number, DrawnPin>, pin: Omit<MarkerData, 'kindColors'>, kinds: ShownKind[],
+  drawn: DrawnPin[], byPlace: Map<number, DrawnPin>, pin: Omit<MarkerData, 'kindColors'>, kinds: ShownKind[],
 ): DrawnPin {
-  const earlier = pin.locationId === null ? undefined : byPoint.get(pin.locationId);
+  const earlier = pin.locationId === null ? undefined : byPlace.get(pin.locationId);
   if (!earlier) {
     const entry = { pin, kinds: [...kinds], merged: false };
     drawn.push(entry);
-    if (pin.locationId !== null) byPoint.set(pin.locationId, entry);
+    if (pin.locationId !== null) byPlace.set(pin.locationId, entry);
     return entry;
   }
-  const ownFirst = pin.location?.own_point === true && earlier.pin.location?.own_point !== true;
+  const ownFirst = pin.location?.own_pin === true && earlier.pin.location?.own_pin !== true;
   earlier.pin = ownFirst
     ? { ...pin, experienceIds: [pin.experienceId, ...earlier.pin.experienceIds] }
     : { ...earlier.pin, experienceIds: [...earlier.pin.experienceIds, pin.experienceId] };
   earlier.kinds.push(...kinds);
   earlier.merged = true;
   return earlier;
-}
-
-/**
- * Every further point of a place standing on its own ground is its pin's too:
- * each would be drawn at that one pin. So a pin another object drew at one of
- * them, a whole listing the place's second point, folds into the place's pin,
- * whichever was drawn first, and opens the place, whose point it is.
- */
-function foldOwnPoints(
-  byPoint: Map<number, DrawnPin>, folded: Set<DrawnPin>, entry: DrawnPin, locations: ExperienceLocation[] | undefined,
-): void {
-  for (const loc of locations ?? []) {
-    if (!loc.own_point || loc.id === entry.pin.locationId) continue;
-    const other = byPoint.get(loc.id);
-    if (other && other !== entry) {
-      const ids = other.pin.experienceIds.filter(id => !entry.pin.experienceIds.includes(id));
-      entry.pin = { ...entry.pin, experienceIds: [...entry.pin.experienceIds, ...ids] };
-      entry.kinds.push(...other.kinds);
-      entry.merged = true;
-      folded.add(other);
-      for (const [point, drawnAt] of byPoint) if (drawnAt === other) byPoint.set(point, entry);
-    }
-    byPoint.set(loc.id, entry);
-  }
 }
 
 export function buildExperienceMarkers(
@@ -259,8 +235,7 @@ export function buildExperienceMarkers(
   // scan of this array either way — it resolves markers directly rather than
   // searching what the map currently draws.
   const drawn: DrawnPin[] = [];
-  const byPoint = new Map<number, DrawnPin>();
-  const folded = new Set<DrawnPin>();
+  const byPlace = new Map<number, DrawnPin>();
   for (const exp of experiences) {
     // One pin per place, drawn while any of its kinds is shown, in the colours
     // of the kinds it shows (#1245, #1262).
@@ -273,14 +248,14 @@ export function buildExperienceMarkers(
     // drawn outline holds no pin (ADR-0239).
     const ground = exp.has_parts ? undefined : grounds[exp.id];
     if (standsOnGround(ground)) {
-      foldOwnPoints(byPoint, folded, drawOnce(drawn, byPoint, groundPin(exp, ground, locations), kinds), locations);
+      drawOnce(drawn, byPlace, groundPin(exp, ground, locations), kinds);
       continue;
     }
     const pins = locations?.length ? placeMarkers(exp, representablePlaces(locations), locations.length) : standInMarkers(exp);
-    for (const pin of pins) drawOnce(drawn, byPoint, pin, kinds);
+    for (const pin of pins) drawOnce(drawn, byPlace, pin, kinds);
   }
 
-  return drawn.filter(entry => !folded.has(entry)).map(({ pin, kinds, merged }) => ({
+  return drawn.map(({ pin, kinds, merged }) => ({
     ...pin,
     kindColors: (merged ? mergedKinds(kinds) : kinds).map(kind => experienceColor(kind.kind_id, kind.type)),
   }));

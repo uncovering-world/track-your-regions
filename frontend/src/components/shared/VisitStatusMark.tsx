@@ -1,6 +1,6 @@
 import { Box } from '@mui/material';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import type { VisitedStatus } from '../../api/visited';
+import type { VisitedStatus } from '@tyr/shared/visits';
 
 /** A place's visited state in words: the name its mark is read out by. */
 const VISIT_STATUS_NAME: Record<VisitedStatus, string> = {

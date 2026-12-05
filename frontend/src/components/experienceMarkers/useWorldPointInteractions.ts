@@ -67,9 +67,9 @@ export const PICTURE_REST_MS = 140;
 const PICTURE_STALE_TIME_MS = 10 * 60 * 1000;
 
 /** The one read of a place's picture, so the cache check and the request name the same answer. */
-export const experiencePictureQuery = (id: number, locationId: number | null) => ({
-  queryKey: queryKeys.experience.picture(id, locationId),
-  queryFn: () => fetchExperiencePicture(id, locationId),
+export const experiencePictureQuery = (id: number, placeId: number | null) => ({
+  queryKey: queryKeys.experience.picture(id, placeId),
+  queryFn: () => fetchExperiencePicture(id, placeId),
   staleTime: PICTURE_STALE_TIME_MS,
   gcTime: PICTURE_STALE_TIME_MS,
 });
@@ -174,7 +174,7 @@ export function useWorldPointInteractions({
 
     /** The card with the object's picture, drawn only while the pointer is still on the place it was asked for. */
     const withPicture = (key: string, preview: HoverPreview, answer: ExperiencePicture) => {
-      const picture = pointPicture(answer, answer.point);
+      const picture = pointPicture(answer, answer.part);
       if (hovered !== key || !picture.imageUrl) return;
       setHoverPreview({ ...preview, ...picture });
     };

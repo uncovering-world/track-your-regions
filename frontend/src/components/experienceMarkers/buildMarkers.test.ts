@@ -37,7 +37,6 @@ function makeLocation(id: number, overrides: Partial<ExperienceLocation> = {}): 
     name: `Location ${id}`,
     longitude: 10,
     latitude: 50,
-    ordinal: 0,
     in_region: true,
     ...overrides,
   } as ExperienceLocation;
@@ -76,20 +75,6 @@ describe('an object made of several places', () => {
     expect(new Set(markers.map(m => m.id)).size).toBe(2);
   });
 
-  it('draws a point waiting to be replaced beside the one that will replace it', () => {
-    // A point whose replacement is waiting to be published keeps its row and
-    // loses its `ordinal` (ADR-0025 decision 5), and readers still see it.
-    // Every place is drawn, so the choice of which single dot stands for the
-    // row — where one about to disappear is the wrong one — does not arise:
-    // both are shown, each as itself.
-    const exp = makeExperience(1, { location_count: 2 });
-    const held = makeLocation(11, { ordinal: null, longitude: 1, latitude: 1 });
-    const listed = makeLocation(12, { ordinal: 1, longitude: 2, latitude: 2 });
-
-    const markers = buildExperienceMarkers([exp], { 1: [held, listed] }, new Set());
-
-    expect(markers.map(m => m.locationId)).toEqual([11, 12]);
-  });
   it('draws nothing of its own while the batch holds none of its parts', () => {
     // A whole made of parts has no coordinate a traveller can go to (#2122):
     // Seville's World Heritage site is its three places, and no dot of its own
@@ -100,9 +85,9 @@ describe('an object made of several places', () => {
   });
 });
 
-describe('a point two listed objects show', () => {
+describe('a place two listed objects show', () => {
   // Seville Cathedral, a place of worship of its own and a part of Seville's
-  // World Heritage site: the region's batch lists its point under both.
+  // World Heritage site: the region's batch lists its pin under both.
   const kind = (kind_id: number, kind_name: string, kind_priority: number, type: string) => ({
     kind_id, kind_name, kind_priority, type, source_id: kind_id, external_id: 'Q', source_membership: 'present' as const,
   });
@@ -112,15 +97,15 @@ describe('a point two listed objects show', () => {
   const cathedral = makeExperience(13223, {
     has_parts: false, kind_id: 4, type: 'cathedral', kinds: [kind(4, 'Places of worship', 4, 'cathedral')],
   });
-  // The site lists both points for its parts; the cathedral lists its own.
-  const point = makeLocation(13546, { longitude: -5.9931, latitude: 37.3858 });
+  // The site lists both parts' pins; the cathedral lists its own, by its place.
+  const point = makeLocation(13223, { longitude: -5.9931, latitude: 37.3858 });
   const alcazar = makeLocation(12007, { longitude: -5.9910, latitude: 37.3833 });
-  const locations = { 1175: [point, alcazar], 13223: [{ ...point, own_point: true as const }] };
+  const locations = { 1175: [point, alcazar], 13223: [{ ...point, own_pin: true as const }] };
 
-  it('is one pin, opening the place the point is its own, with both kinds', () => {
+  it('is one pin, opening the place it is the pin of, with both kinds', () => {
     for (const order of [[site, cathedral], [cathedral, site]]) {
       const markers = buildExperienceMarkers(order, locations, new Set());
-      const atPoint = markers.filter(m => m.locationId === 13546);
+      const atPoint = markers.filter(m => m.locationId === 13223);
       expect(atPoint).toHaveLength(1);
       expect(atPoint[0].experienceId).toBe(13223);
       expect([...atPoint[0].experienceIds].sort((a, b) => a - b)).toEqual([1175, 13223]);
@@ -136,27 +121,27 @@ describe('a point two listed objects show', () => {
   });
 });
 
-describe('a point a whole and a whole nested in it both list (#2534)', () => {
+describe('a pin a whole and a whole nested in it both list (#2534)', () => {
   // A mountain (100) whose part, a spring group (200), is a whole too, with a
-  // point of its own and ponds inside it: both are made of parts, so whether
-  // each has parts cannot say whose the point is. The batch says it.
+  // pin of its own and ponds inside it: both are made of parts, so whether
+  // each has parts cannot say whose the pin is. The batch says it.
   const mountain = makeExperience(100, { has_parts: true, longitude: null, latitude: null });
   const springs = makeExperience(200, { has_parts: true, longitude: null, latitude: null });
-  const own = makeLocation(2001, { own_point: true });
+  const own = makeLocation(200, { own_pin: true });
   const pond = makeLocation(3001, { longitude: 10.1 });
 
-  it("opens the place the point is its own, whichever row the region lists first", () => {
-    // The batch sends the key only on the row that owns the point.
-    const locations = { 100: [makeLocation(2001)], 200: [own] };
+  it("opens the place the pin is its own, whichever row the region lists first", () => {
+    // The batch sends the key only on the row that owns the pin.
+    const locations = { 100: [makeLocation(200)], 200: [own] };
     for (const order of [[mountain, springs], [springs, mountain]]) {
-      const atPoint = buildExperienceMarkers(order, locations, new Set()).filter(m => m.locationId === 2001);
+      const atPoint = buildExperienceMarkers(order, locations, new Set()).filter(m => m.locationId === 200);
       expect(atPoint).toHaveLength(1);
       expect(atPoint[0].experienceId).toBe(200);
       expect([...atPoint[0].experienceIds].sort((a, b) => a - b)).toEqual([100, 200]);
     }
   });
 
-  it('keeps the place drawn first where neither row is the point\'s own: a pond the list names under both', () => {
+  it('keeps the place drawn first where neither row is the pin\'s own: a pond the list names under both', () => {
     const locations = { 100: [pond], 200: [pond] };
     for (const order of [[mountain, springs], [springs, mountain]]) {
       const atPoint = buildExperienceMarkers(order, locations, new Set()).filter(m => m.locationId === 3001);
@@ -338,8 +323,8 @@ describe("a place marker's name (#1268)", () => {
   const appia = { id: 1045, name: 'Via Appia. Regina Viarum', kind_id: 1, kind_name: 'World Heritage Sites',
     kind_priority: 1, type: 'cultural', longitude: 12.5, latitude: 41.8 } as unknown as Experience;
   const part = (id: number, ref: string) => ({
-    id, experience_id: 1045, name: null, external_ref: ref, ordinal: 1, longitude: 12.7273, latitude: 41.6718,
-    created_at: '2026-08-04T00:00:00Z', approximate: null, curated_fields: [], in_region: true, region_path: null,
+    id, experience_id: 1045, name: null, external_ref: ref, longitude: 12.7273, latitude: 41.6718,
+    approximate: null, curated_fields: [], in_region: true, region_path: null,
     image_url: null, image_credit: null, wikipedia_url: null,
   });
 

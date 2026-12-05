@@ -37,6 +37,7 @@ export interface WorldPointsQuery {
 
 /** What a pin carries into hover, the popup and the address. */
 export interface WorldPointProperties {
+  /** The place the pin is (`placeId`), under the name hover and selection key a drawn pin by. */
   locationId: number;
   experienceId: number;
   name: string | null;
@@ -127,7 +128,7 @@ export function worldPointsCollection(
 ): GeoJSON.FeatureCollection<GeoJSON.Point, Partial<WorldPointProperties>> {
   const { count, lng, lat } = answer;
   const features = new Array<GeoJSON.Feature<GeoJSON.Point, Partial<WorldPointProperties>>>(count);
-  const labelled = answer.detail === 'markers' && answer.locationId !== undefined;
+  const labelled = answer.detail === 'markers' && answer.placeId !== undefined;
   for (let index = 0; index < count; index += 1) {
     const geometry: GeoJSON.Point = { type: 'Point', coordinates: [lng[index], lat[index]] };
     const kinds = answer.kinds?.[index] ?? null;
@@ -136,10 +137,10 @@ export function worldPointsCollection(
     features[index] = labelled
       ? {
         type: 'Feature',
-        id: answer.locationId![index],
+        id: answer.placeId![index],
         geometry,
         properties: {
-          locationId: answer.locationId![index],
+          locationId: answer.placeId![index],
           experienceId: answer.experienceId![index],
           name: answer.name![index],
           experienceName: answer.experienceName![index],

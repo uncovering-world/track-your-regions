@@ -12,8 +12,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-vi.mock('../../api/experiences', () => ({
-  fetchExperienceLocations: vi.fn(),
+vi.mock('../../api/curation', () => ({
+  fetchExperiencePoints: vi.fn(),
 }));
 
 vi.mock('./PointPreviewDialog', () => ({
@@ -40,15 +40,13 @@ vi.mock('./PointPreviewDialog', () => ({
 }));
 
 import { CurationPlaces } from './CurationPlaces';
-import {
-  fetchExperienceLocations, type ExperienceLocationsResponse, type ExperienceLocationWithState,
-} from '../../api/experiences';
+import { fetchExperiencePoints, type ExperiencePoint, type ExperiencePointsResponse } from '../../api/curation';
 
-const mockedLocations = fetchExperienceLocations as unknown as ReturnType<typeof vi.fn>;
+const mockedLocations = fetchExperiencePoints as unknown as ReturnType<typeof vi.fn>;
 
-function place(over: Partial<ExperienceLocationWithState> = {}): ExperienceLocationWithState {
+function place(over: Partial<ExperiencePoint> = {}): ExperiencePoint {
   return {
-    id: 9001, experience_id: 6205, name: null, external_ref: null, ordinal: 0,
+    id: 9001, experience_id: 6205, place_id: 6205, name: null, external_ref: null, ordinal: 0,
     latitude: 51.5194, longitude: -0.127, created_at: '2026-08-01T00:00:00Z',
     approximate: null, curated_fields: [], in_region: true, curation_state: 'auto', refused_at: null,
     own_point: true,
@@ -57,11 +55,8 @@ function place(over: Partial<ExperienceLocationWithState> = {}): ExperienceLocat
   };
 }
 
-function answer(...locations: ExperienceLocationWithState[]) {
-  mockedLocations.mockResolvedValue({
-    experienceId: 6205, experienceName: 'British Museum', locations, totalLocations: locations.length,
-    regionId: null,
-  } satisfies ExperienceLocationsResponse);
+function answer(...points: ExperiencePoint[]) {
+  mockedLocations.mockResolvedValue({ experienceId: 6205, points } satisfies ExperiencePointsResponse);
 }
 
 function renderPlaces(

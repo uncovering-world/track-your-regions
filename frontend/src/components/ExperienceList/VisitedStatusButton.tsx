@@ -1,6 +1,6 @@
 import { Chip } from '@mui/material';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import type { VisitedStatus } from '../../api/visited';
+import type { VisitedStatus } from '@tyr/shared/visits';
 import type { VisitCount } from '../shared/visitWords';
 
 interface VisitedStatusButtonProps {
