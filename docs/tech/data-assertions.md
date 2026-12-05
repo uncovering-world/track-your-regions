@@ -247,18 +247,14 @@ source still listing the place. Those rows are legitimate, so the count is a
 number to watch and the panel offers no way to accept it. It is grouped by place
 and never reads the person — who went where is not an admin's business here.
 
-The first two region assertions are a pair: an object no region holds cannot be
-browsed to at all, while a place no region holds is a pin that votes nowhere,
-and an object with several places can be findable while one component is counted
-in no region. Both are debt today, and reading the rows as a traveller says why
-— Aldabra Atoll, the Great Barrier Reef, Cordouan Lighthouse in the Gironde
-estuary, four of the D-Day beaches. Water. A boundary set built from land
-polygons has nowhere to put them (#470), and a point a few metres outside a
-coastline has the same problem for a different reason (#469). One kind of offered
-place is left out of the second assertion on purpose: a point a curator turned
-down (ADR-0053) is still offered on the source's terms but never to be
-published, and placement gives it no row for that reason — so the check carries
-`refused_at IS NULL`, or every refusal would read as a placement run that failed.
+The first region assertion, `held-by-no-region`, lists the places no region holds: such a place
+cannot be browsed to at all. It is debt today, and reading the rows as a traveller says why —
+Aldabra Atoll, the Great Barrier Reef, Cordouan Lighthouse in the Gironde estuary, four of the
+D-Day beaches. Water. A boundary set built from land polygons has nowhere to put them (#470), and
+a coordinate a few metres outside a coastline has the same problem for a different reason (#469).
+A place is placed by its ground, never by a point row (ADR-0232 decision 5), so no check asks
+whether each of a place's points is placed: a serial site's part is a place, and this check asks
+it as one.
 
 Placement now takes the nearest leaf itself where the call is easy: within
 25 km, with no other leaf within 1.5 times that distance (ADR-0207,
@@ -321,20 +317,19 @@ until it keeps them whole (#2742): Bremen's Town Hall and Roland, whose relation
 layer on 2026-12-02.
 
 `place-regions-out-of-step` (`unplacedAssertions.ts`) holds a place's
-region rows to what their points and its geometry give (ADR-0197, ADR-0207). Nothing writes a place's
+region rows to what its ground gives (ADR-0197, ADR-0207, ADR-0232 decision 5). Nothing writes a place's
 automatic rows of `experience_regions` but `refresh_place_regions()`, which
-placement and the triggers on a point's state and a part relation call; a write
-that skipped them (a trigger disabled for a bulk load, a placement that failed
-after its point rows) leaves a place listed where none of its points lies, missing
-from a region one does, or offered to readers where only an unread point puts
-it. The check compares every held automatic row, and every row the function
+placement and the triggers on a record's gate and on a whole's leaves call; a write
+that skipped them (a trigger disabled for a bulk load) leaves a place listed where its
+ground does not lie, missing from a region where it does, or offered to readers where only
+a record no reader is shown puts it. The check compares every held automatic row, and every row the function
 expects (`place_regions_expected()` over `places_with_regions()`), and
 names each difference, saying in words who finds the place there now and who
 where it lies says should; a curator's manual row is never out of step. Region Assignment for
 the world view settles every row, and `SELECT refresh_place_regions(ARRAY[id])`
 one place.
 
-The fourth (`whole-leaves-out-of-step`, `unplacedAssertions.ts`) holds a whole's
+The third (`whole-leaves-out-of-step`, `unplacedAssertions.ts`) holds a whole's
 leaves to its parts (ADR-0206). Nothing writes `whole_leaves` but
 `refresh_whole_leaves()`, which the triggers on a part relation and a point
 call; a write that skipped them (a trigger disabled for a bulk load) leaves a

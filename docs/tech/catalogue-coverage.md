@@ -616,7 +616,8 @@ identifiers (`KNOWN_AS_SQL`, the same ids `MATCHES_SQL` matches by) matches an i
 entry of the region names. A place that stands only in other countries than the region's lies outside its
 reach though the circle takes it in (#2406): Seoul's 60 km take in Kaesong, 58 km away in North
 Korea across the closed border, which no guide of Seoul can name. A place's countries are the
-codes its source sent (`country_codes`) and the ISO codes of the countries its items name
+states parties its World Heritage record holds (`record_heritage_inscriptions.states_parties`, UNESCO's
+own list on its record, ADR-0232 decision 5) and the ISO codes of the countries its items name
 (`P17` off the claims copy, through each country's `P297`, read where the copy of Wikidata is,
 `ITEM_COUNTRIES_SQL`), held against the region's `country_code`. A place none of whose
 countries is known stays, and so does one in the region's country and another: the Bridge of

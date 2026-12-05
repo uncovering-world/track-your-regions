@@ -279,16 +279,16 @@ Effective geometry: `COALESCE(rm.custom_geom, ad.geom)` — centralized in `regi
 | `region_id` | INTEGER | The leaf region the piece belongs to. `ON DELETE CASCADE`, so a deleted region or world view takes its pieces with it. |
 | `geom` | MultiPolygon (4326) | One piece of that leaf's `geom`, cut by `ST_Subdivide` to at most 256 vertices. GiST-indexed piece by piece. |
 
-What placement tests a point against (`directPlacementSql` in
-`backend/src/services/sync/regionAssignmentService.ts`,
-[ADR-0054](../decisions/0054-placement-reads-leaves-through-their-pieces.md)). A test against a
+What placement tests a place's ground against (`point_regions()` and
+`place_shape_regions_expected()` in `db/init/09-placement.sql`,
+[ADR-0054](../decisions/0054-placement-reads-leaves-through-their-pieces.md), ADR-0232 decision 5). A test against a
 whole geometry reads all of it, and a bounding box narrows nothing where the box spans every
 longitude: Russia's parts reach both sides of the antimeridian, so the boxes of Russia and of Asia
 — 7.1 million vertices — hold every point on Earth, and a point in Paris was read against both. A
 piece of a hundred vertices is found by its own box. `experiences.md` § Region assignment has the
-rule placement follows and what it measured. A place's own geometry is placed through the same
-pieces (`place_shape_regions_expected()`, ADR-0207): the share of an outline or a line each leaf
-holds, and the leaf nearest a point no leaf holds.
+rule placement follows and what it measured. A place's coordinate, its own outline and its own
+line are placed through the same pieces (ADR-0207): the leaf holding the coordinate, the share of
+an outline or a line each leaf holds, and the leaf nearest a coordinate no leaf holds.
 
 - **Leaves only.** Placement takes a non-leaf's rows from the tree, and asks a non-leaf directly
   only about a point no leaf holds. Cutting continents too would add minutes to every write of

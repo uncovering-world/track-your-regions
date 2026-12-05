@@ -71,8 +71,8 @@ What follows from the split, in the code as it stands:
 - **Whether a source still lists the place is its membership's** (ADR-0084, #1251). A membership carries ADR-0020's first axis — `missing_since` (a clean run of an authoritative source did not list it) and `source_membership`, derived from its listing periods (`record_listings`, ADR-0217 decision 4, below): `former` once its last listing ended — and the run's record of when its source first and last saw the place (`first_seen_sync_log_id`, `last_seen_sync_log_id`, `last_seen_at`). Missing detection marks the run's own membership, and the upsert clears its own mark and reopens its own listing a curator ended as dropped (`reopenDropped`, `db/listingWriter.ts`) when the source lists the place again; a delisting stands until the list's own dates say otherwise. The place keeps `missing_since` and `source_membership` as a derivation, written only by the trigger `derive_place_listing()` (`db/init/01-schema.sql`): missing once every membership is, at the latest of their flags, and `former` once every membership is. A curator's verdict on the place answers every membership of it (`answerListings`, `membershipWriter.ts`, writing through `closeListing` and `reopenListing`), while whether the place is gone is its standing periods' (`setPlaceStanding`, on its own endpoint, § A place's periods); a verdict on one kind whose source alone dropped the place is that membership's (`answerKindListingUnderLock`, `kindListingController.ts`, § The gate's own three kinds), and a false alarm on the place clears the flag only on the records it answers: a kind already answered former keeps its listing and its flag, since missing detection never flags a former record again and the place reads missing only once every record's flag is set. A conflict a source proposed is withdrawn only by a later landed run of that same source (`conflictChangeOpenSql`, which the queue, accept-source and decline-source all compose), and an arrival is dated by its membership's `first_seen_sync_log_id`. Until a merge makes a place with two memberships, the place's flags are its one membership's. The catalogue check `place-listing-disagrees-with-memberships` states the derivation.
 - **The type within a kind is the membership's** (ADR-0084, #1253): the Pantheon is a church as a place of worship and a site as archaeology. A run writes its own membership's `type` behind the membership's own claim (`'type' = ANY(curated_fields)` on the membership) and behind the gate, as it writes the place's content; the diff honours that claim beside the place's (`withTypeClaim`, `db/membership.ts`). A curator's edit writes the type, and claims it, on the membership the row is shown under (`setTypeOnSourceMembership`, `membershipWriter.ts`); accepting a source's conflicting type writes it on the proposing source's membership and releases the claim there; publishing a held type writes it on the membership being published (`publishTypeOnMembership`); and the conflict queue, accept-source and decline-source read the claims a proposal meets through `claimsFacingSql` (`db/membership.ts`). Every reader reads `m.type` off the membership it shows the row under, and a find is matched to its site through the Archaeology membership's `type = 'site'` and `external_id` (`findOfSiteSql`, `siteFinds.ts`), so a site another source wrote first keeps its finds.
 - **No source owns the place's name, subtitle, picture, coordinate or Wikipedia article** (ADR-0084, #1246, #1975). Every run writes its source's view of them on its own membership (`reported_*`), from what the source reported rather than from what the place kept (the article is `metadata.wikipediaUrl` on the place, `reportedArticle`). Before it writes the place, the upsert asks which of those five fields another source of the same place contradicts (`contestedFields`, `services/sync/sourceView.ts`): a source that knows the place by another id — a World Heritage id beside a Wikidata item, two different data sources — whose membership still lists the place, whose kind admits it (a kind that refused the place is no source of it, #2212), and whose view of the field differs — two texts or two articles that are not equal, two pictures that are not the same file, two coordinates more than ADR-0027's ten metres apart. Two coordinates closer than `SHORT_MOVE_METERS` (250 m) are kept as the place holds them but raise no question ([ADR-0140](../decisions/0140-a-short-move-passes-the-gate.md)): `viewDisagreementsSql` takes the distance, ten metres where the run decides what to keep and 250 m where a curator is asked. A view left empty contradicts nothing, so a source with no picture of the Gol Stave Church leaves the other's winter photograph to be written, and takes nothing away either: a field the run reports empty where another view reports a value is kept as the place holds it too (`viewSilencesSql`), and raises no question. A contested field is written as the place already holds it (`keptAsStored`), its picture credit with it: the place keeps its value, and the run neither writes, holds nor files a change for the field, so neither source overwrites the other. A place that holds no coordinate, an area or a line standing on its own outline or line, has none to keep: the run's coordinate is written and `place_ground()` gives it up again (§ Location model, **A record's shape and its ground**, #2766). A field nobody contradicts follows the claims and the gate as before. **A serial site's part counts UNESCO's view too** (#2061): its record in its whole — the name and coordinate the World Heritage list gives the component — is a view of the part's name and location while the site's membership stands and the list gives the component, beside the memberships of other ids (`otherViewsSql`, `db/sourceViews.ts`). It holds no subtitle, picture or article, so those follow the gate as before. The Archäologische Zone's Praetorium, a component of the Frontiers of the Roman Empire whose record is bound to the item of Roman Cologne as a whole, keeps the name *Köln-Praetorium* and UNESCO's point when the Archaeology run reaches it with *Colonia Claudia Ara Agrippinensium* and the city's coordinate, where before the run renamed and moved it. The UNESCO run itself is not contested by its own component view. The question which view stands is the sources card's, like any other (#2063, **Two sources** below). The rule is one SQL expression over two views (`viewDisagreementsSql`, `db/sourceViews.ts`). Two sources that know the place by one Wikidata item never contest it ([ADR-0085](../decisions/0085-one-wikidata-item-is-one-reading-whichever-source-reads-it.md), narrowing ADR-0084 decision 4): they read one item, and every Wikidata reader keeps one picture and one coordinate of it — the first picture by its Commons URL, which is UNESCO's `MIN(?img)`, and, before the run knows the place, a coordinate chosen from the set of them whatever order the rows arrive in: of the points on this planet, the first by latitude, then longitude, and of the points within a short move of it (one spot written more than once) the most finely written (`preferredPicture`, `preferredCoordinate`, `wikidataUtils.ts`, folded over every row in `publicArt/queries.ts` `parsePool`, `museum/queries.ts` `fetchEntityDetails` and the works pool) — so where their views differ one of them read the item before an edit, and the newer reading is written. **Where the item carries several coordinates, the run chooses among them for the place it writes** ([ADR-0204](../decisions/0204-a-run-chooses-among-its-items-coordinates-by-the-places-outline-and-other-views.md), `withChosenCoordinate` and `chooseItemCoordinate` in `itemCoordinate.ts`, called by `upsertExperienceRecord` under the place's lock and by its preview): it reads the item's best-rank coordinates from the local Wikidata copy beside the one it sends, and takes, among coordinates more than a short move apart (`SHORT_MOVE_METERS`), the one nearest the place's outline (inside counting as zero, an outline over a kilometre away counting for nothing), else the one nearest another source's view under another id, a view counting only within a short move of a coordinate, else the one it reported last, then the one the place shows, then the first; within a short move the one the place shows. How finely far-apart coordinates are written decides nothing: Pergamon's item holds the acropolis and, to six decimals, a whole arc-minute in the town 1.4 km off, and the site's outline picks the acropolis; Messene's outline picks its excavation at Mavromati over a point 15.6 km off. The record reports the chosen coordinate, and each kind writes the place's point there (`location` in `UpsertOutcome`, passed to `upsertSingleLocation`); a move it makes is proposed through the gate as any other (ADR-0140). An anchor is never chosen among (`choosesItsCoordinate`), nor a record known by another id than an item; a cast is a place of its own at the point of its own statement (`writeCasts`, § Public Art & Monuments). What nothing decides the catalogue check `item-coordinates-disagree` puts to a curator. The country comes from the same reading (`countryOfPlace`, `publicArt/countryOfPlace.ts`, read by `publicArt/queries.ts`, the pool Archaeology and Places of worship read too, and its subset twin, #1533): where the kept point's statement names the part of the place it applies to (`P518`), the country is the first of the place's own that such a part stands in, and none when no part agrees — Louise Bourgeois's *Maman*, cast in Bilbao, Ottawa, London and Tokyo with four countries tied to none of them, is named in the country of the cast it is drawn at rather than in whichever country came first. A point naming no part keeps the first country. Before either, the countries are narrowed to the ones that stand today (`standingCountries`, #757): a `P17` statement with an end time (`P582`), or one naming a state with a dissolution date (`P576`), drops out while another country stands, so the Stutthof camp reads Poland rather than Nazi Germany, the Moslavina monument Croatia rather than Yugoslavia, and Ephesus Turkey rather than whichever of its empires came first; where the statements still leave the country open, the point settles it (`settleCountriesByPoint`, `publicArt/countryByPoint.ts`, #1564), after both readers and the same for both: the GADM country that holds the point — found in its leaf division and walked up to the division under a continent, 2 ms against 3.3 s for testing a point against Italy's own polygon — names the place. Among several standing countries it is the one matching that GADM country by any label the local subset keeps for its item, folded and without diacritics (Wikidata lists Russia before Italy on the Basilica of Sant'Ambrogio in Milan; the point says Italy); when none matches, the readers' choice stays. Where no country stands it is the GADM country itself, so Mediolanum, stated only in Ancient Rome, reads Italy — written as the sovereign state (best-rank `P31` Q3624078, some two hundred in the local subset) one of whose labels is GADM's name, in the label the readers give it, so Chang'an reads "People's Republic of China" like every Chinese place, not GADM's "China", whichever batch it is read in; in GADM's spelling only when no state matches. The country is the division under a continent root, or a root that is no continent (`GADM_CONTINENTS`): Australia is filed at the root with its states under it, and is the country itself. The leaf is picked in id order, so a point on the shared edge of two leaves names one country every run. A point in no GADM country changes nothing; a territory GADM files under another country (the Faroe Islands under Norway) inherits that filing on this branch alone, where no country stands. The live query reads each best-rank `P17` statement with its end time and its state's dissolution where there are any (`?countryEnded`, `?countryDissolved`); the subset reads the end time off the statements' qualifiers and the dissolution from the claims table (`dissolvedAmong`). Art Museums read the country through their own query and are left as they were: on 2026-10-16 no admitted museum on the development catalogue named a gone state. Wikidata often holds several values at equal rank: measured on 2026-10-05 over the 2,587 places the Wikidata sources hold, 201 carried several pictures and 171 several coordinates (the Dome of the Rock three pictures, the Gol Stave Church a summer and a winter photograph, the Cave of Altamira two coordinates 752 m apart), and before the rule each reader kept whichever row SPARQL returned first. Applying it moved the stored point of 80 of those places by more than ten metres, once, through the gate like any other change; the stored picture moves only where the place holds none of its item's pictures, as the next sentence says. **A place keeps a picture its item still carries** (`keepsItsPicture`, `sourceView.ts`, ADR-0130): every Wikidata reader hands the upsert all of the item's best-ranked pictures beside the one it keeps (`itemPictures`: `picturesOf` over the subset's `P18` statements, `foldPreferred` over a live query's rows, and `GROUP_CONCAT` of `wdt:P18` in UNESCO's lookup), and where the place holds another of them the run writes it as stored, credit and all, through `keptAsStored` (`fieldsKeptAsStored`, which a dry run asks too), so it neither writes, holds nor files a picture change. Without this a place that took another of its item's pictures, under the rule's predecessor or from another source, was asked on every run to swap one valid picture for another: the Art Institute of Chicago held one of its item's two and Art Museums proposed the other from run 158 to 177, and on 2026-10-21 130 places on the development catalogue held a picture of their item that was not its first. A picture that left the item is a real change on Wikidata and is still proposed. The swaps already held close with each source's next run: it proposes nothing about the picture, so the held pointer moves to a change set without it, or is cleared. Between different data sources a contested field stands until the sources agree. The question which of two data sources' views stands is the review queue's `sources` card (§ Review Queue, **Two sources**); the run records the credit of the picture it reports beside it (`reported_image_credit`), so the card can show each source's photograph with its photographer. Until a merge (#1247) a place has one membership, whose view migration 075 filled from the place, so no field is contested. The article was the last writer's until #1975: the Statue of Liberty, which the World Heritage list knows as Liberty Island and the Wikidata kinds as the statue, linked *Liberty Island*, and the Public art and Monuments & memorials runs proposed *Statue of Liberty* on every pass. Migration 175 filled each membership's article from what its source last proposed (the newest change record naming `metadata.wikipediaUrl`), else from the place its source brought under that id, else from the place itself, so the card asks on its first read; on the development catalogue it filled 4 720 of 5 047 memberships, and the Statue of Liberty and Pisa's Piazza del Duomo (*Piazza dei Miracoli* against *Pisa Cathedral*) became questions. The card shows each article's title, with a link to read it beside the row. The picture repairs (`pictureRepair.ts`) fill a place that has no showable picture and record no view; the source's next run does.
-- **A place's countries are shown to no reader and asked of no curator** (#1579). `country_codes` and `country_names` stay stored: UNESCO's states party is matched against, and the planned points of view on disputed territories (#587) will read them. No visitor screen draws them (the Discover card, its detail panel, Map mode's expanded card, the search result's subtitle, which names the region the open world view places the result in instead, or the smallest region any world view does where the open one places it nowhere) and Discover's text filter does not match them. The world view the reader browses is what says where a place is. Both are marked `unseen` in `@tyr/shared/placeFields`, so a run writes a change to either past the gate as the `unseen` class (§ Review Queue, *A rewrite a visitor would not notice passes the gate*), and such a change is no reason to retire a curator's verification (`passesAsUnseen`, kept out of the upsert's `wroteContent`); a curator's claim still keeps it. Which state a vanished or a disputed place belongs to (Stutthof, Salamis, the Mount of Olives) is not a question a curator can settle card by card.
-- **A field one family of sources brings belongs to that family** ([ADR-0109](../decisions/0109-a-field-belongs-to-the-family-of-sources-that-brings-it.md), #1534). UNESCO's list brings its page about the site (`unescoUrl`, #1538), the official names (`name_local`), its own text (`description`) and the states party, by code and by name (`country_codes`, and `country_names`, which both families write but which name UNESCO's codes, [ADR-0111](../decisions/0111-a-shared-field-that-names-a-familys-own-field-goes-with-it.md), #1553). The Wikidata kinds bring the item, the place's own website (`website`), its fame and the OpenStreetMap tag (`FAMILY_FIELDS`, `services/sync/fieldFamilies.ts`). On a place where another family holds a membership that still lists it, a run writes that family's fields as the place holds them (`otherFamiliesFields`, `keptForFamilies`, applied after the source views in the upsert and in its preview). UNESCO's page (`unescoUrl`) is kept so by every other family's run whatever memberships stand ([ADR-0138](../decisions/0138-unescos-page-about-a-site-is-kept-by-every-other-familys-run.md), #1851). So an Archaeology run on the Acropolis neither removes nor proposes to remove UNESCO's page or text, and a UNESCO run leaves Wikidata's item. The inscription facts UNESCO's list also brings are not the place's at all (next item). A field both families bring, the Wikipedia article, follows the upsert as before.
+- **A place's country is read from where it is placed, and is no stored field** ([ADR-0232](../decisions/0232-a-place-holds-its-ground-each-sources-geometry-is-its-records-and-the-point-tables-go.md) decision 5, #2652). `place_countries()` (`db/init/09-placement.sql`) answers the countries of the base-layer world view one level under its roots that hold a row of the place in `experience_regions`, GADM's reading until the canon brings points of view: the chapel on the Iranian bank of the Aras reads Iran whatever a source lists, the Øresund Bridge Denmark and Sweden by its line, and Maman Spain, Canada, the United Kingdom and Japan through its casts. A source's own country list stays on its record as its view of the place: UNESCO's states parties on the World Heritage record (`record_heritage_inscriptions.states_parties`, written by the run's `writeStatesParties`, `db/heritageWriter.ts`), which the catalogue coverage report reads (`docs/tech/catalogue-coverage.md`). A screen shows a country only where a use case needs one, and none does today: no visitor screen draws one, and the curator's place line and the search hint name the base-layer leaf regions the place is placed in instead (`leaf_region_names`, `placeLeafRegionNamesSql` in `db/placeRegionNames.ts`; "Hovedstaden, Skåne" for the Øresund Bridge). No run writes a country, so no review card asks about one, and a curator has none to claim.
+- **A field one family of sources brings belongs to that family** ([ADR-0109](../decisions/0109-a-field-belongs-to-the-family-of-sources-that-brings-it.md), #1534). UNESCO's list brings its page about the site (`unescoUrl`, #1538), the official names (`name_local`) and its own text (`description`); its states parties are its record's (previous item). The Wikidata kinds bring the item, the place's own website (`website`), its fame and the OpenStreetMap tag (`FAMILY_FIELDS`, `services/sync/fieldFamilies.ts`). On a place where another family holds a membership that still lists it, a run writes that family's fields as the place holds them (`otherFamiliesFields`, `keptForFamilies`, applied after the source views in the upsert and in its preview). UNESCO's page (`unescoUrl`) is kept so by every other family's run whatever memberships stand ([ADR-0138](../decisions/0138-unescos-page-about-a-site-is-kept-by-every-other-familys-run.md), #1851). So an Archaeology run on the Acropolis neither removes nor proposes to remove UNESCO's page or text, and a UNESCO run leaves Wikidata's item. The inscription facts UNESCO's list also brings are not the place's at all (next item). A field both families bring, the Wikipedia article, follows the upsert as before.
 - **A kind's own facts are tables of their own** ([ADR-0153](../decisions/0153-a-field-belongs-to-the-place-or-to-one-kind.md), #1775). A field is the place's or one kind's, by what it means: its owner is its entry in `PLACE_FIELDS` (`@tyr/shared/placeFields`). No membership holds a JSON of facts any more: what a rule read is `record_rule_reads` (next item), and a monument's makers, which the membership's `facts` used to hold as names, are the place's own rows (§ A place's makers, #2651, migration 279). The year that JSON held was not moved: the place's stood period already holds its beginning, read with its precision (§ A place's periods). The database still refuses a kind's fact on the place's metadata (`experiences_metadata_holds_no_kind_fact_check`), so none comes back there. What the List says of a World Heritage Site — its criteria, its area, its stays on the List in Danger and its periods on the List — is the World Heritage kind's too, held in tables of their own beside its membership rather than among its facts (#2648, § A site's history on the lists), so Liverpool's listing went with its membership when UNESCO delisted it. A reader is shown the In Danger badge only while that membership is offered and not judged former (`inDangerSql` in `db/inscription.ts`); placement reads the inscribed area whatever the membership's state (`inscribedAreaSql`), since how far a site reaches is a fact about the ground. `unescoUrl` stays the place's: a page about the site is no fact of the inscription.
 - **What a kind's rule read is a typed row of its own** (`record_rule_reads`, `db/init/03-admission.sql`, #2650): one row per membership, written whole by the run's upsert through `writeRuleReads` (`services/sync/ruleReads.ts`) past the gate, never a curator's question, and none for a record that read nothing and was admitted for nothing. Its columns are the classes the rule read (`wikidata_classes`, Q-ids), whether an artwork class answered Public art's or Monuments & memorials' rule (`answered_artwork`), the counts a run makes of a venue's works (`artwork_count`, `total_artwork_sitelinks`, for Art Museums, Places of worship and Archaeology), Archaeology's reading of Wikipedia's categories (`archaeology_nature`: archaeological, department or find; `wikipedia_categories`), the one item the rule admitted the membership for (`admitted_for_item`, `admitted_for_label`: Delphi's Archaeological Museum for the Charioteer of Delphi, Q1230882) and `read_at`. The run services hand them to `upsertExperienceRecord` as `ruleReads` and `admittedFor`. Catalogue Checks (`objectAssertions.ts`) and the Monuments entrance (`admittedCategories` in `ruleReads.ts`) read them from there.
 - **A curator answers the membership** where the endpoint is keyed on the place — `/:id/publish`, `/:id/decline-held`, `/:id/refuse-arrival`, `/:id/admission`, and each row of the batch answer. The body names it (`membershipId`, #1264): the review queue's arrival, held and refusal cards carry the membership they ask about (`membership_id`), the web sends it back from the card and from a batch row (`namedMembership`, `toAnswerRows`), and *Publish all waiting* names the membership its source brought. `membershipToAnswerSql` (`db/membership.ts`) answers with the named membership where it belongs to the place and with none where it does not, which every writer refuses as a question no longer open; the curator's scope is resolved for the named membership's source (`answeredSourceId`), so an answer about one source's question is that source's curators' to give; with none named it picks the one waiting for a publish or a decline, the refused one for a verdict, which is the place's only one until a merge (#1247). The publication and the verdict land on the membership; the content, and who decided and when, on the place. The queue asks the three gated kinds and a refusal of every membership no other kind offers to readers (#1838), and a missing card of the kind whose source stopped listing a place another still lists (§ The gate's own three kinds); what remains of #1264 is asking unread contents of the kind that placed them.
@@ -656,7 +656,6 @@ An experience can have zero, one, or many locations. Location-bound experiences 
   the placement of the membership that brought the arrival, by the same rule. The catalogue check
   `point-placed-by-another-places-membership` holds every placement to a membership of the point's
   own place
-- `experience_location_regions`: region assignment per location
 - `experience_parts`: a place that is part of another
   ([ADR-0100](../decisions/0100-a-serial-sites-components-are-places-part-of-the-site.md),
   ADR-0046 decision 6): the whole, the part, why it was recorded (`component` — a serial site's
@@ -729,18 +728,19 @@ no whole is nested yet.
 
 `whole_leaves_expected(wholes)` (NULL for every whole) is the rule: a walk down that carries its
 path, never steps onto a place already on it and stops at eight levels, since part relations are
-derived from records with no loop guard of their own; `offered` is the visible point
-`place_shown_points()` places by, held to `offeredLocationSql` and `publishedContentSql` by
-`placeRegionsSchema.test.ts`. `place_ancestors(places)` is the walk up, the same way.
+derived from records with no loop guard of their own; `offered` is whether the leaf shows a point
+a reader may see, held to `offeredLocationSql` and `publishedContentSql` by
+`placeRegionsSchema.test.ts`, and decides whether a part is shown in its whole, never where it is. `place_ancestors(places)` is the walk up, the same way.
 `refresh_whole_leaves(places)` is the table's one writer: it rewrites the rows of the places and
 of every whole above them, writing only what differs, after taking the region keys
 `lock_place_regions()` takes for each of them, in key order, and reading the reach again until it
 holds still. Statement-level triggers call it, named `trg_place_leaves_*` so they fire before the
 region triggers on the same tables and the region refresh after them takes no key out of order:
 on `experience_parts` (any write, the whole and the part locked), and on `experience_locations`
-(an insert, a delete, and an update of the columns the region trigger follows). It is not part of
-`refresh_place_regions()`: neither calls the other, and the region refresh reads the leaves
-(`place_shown_points()`) as the leaf triggers, firing first, left them, over the same keys, since
+(an insert, a delete, and an update of a point's place, gate, refusal, absence or existence). It is
+not part of `refresh_place_regions()`: neither calls the other, and the region refresh, which the
+triggers on `whole_leaves` set off, reads the leaves (`place_region_holders()`) as the leaf
+refresh left them, over the same keys, since
 both walk up to every whole above a change (ADR-0211). A part
 relation written per record, as a run writes its parts, refreshes its whole once per record.
 Measured on 2026-11-15 on a copy of the development catalogue's places, points and part relations
@@ -752,7 +752,7 @@ compares the rows with what the function makes, and `SELECT refresh_whole_leaves
 settles one whole. Two reads read it, each a probe of `idx_whole_leaves_offered`: a place's N
 (`leafCountSql`, `leaf_count` on the list, tail and detail rows), and a traveller's count of every
 whole they have been to (§ User visits). Every reader of a place's points reads it as well, by its
-primary key (`PLACE_POINT_ARMS`, `place_shown_points()`, above), and so does a row's `has_parts`.
+primary key (`PLACE_POINT_ARMS`), and so does a row's `has_parts`.
 
 **A part reads as a place** (ADR-0100 decisions 2 and 5, #1425). A part carries no membership of its
 own for its site's kind, so the membership predicates never offer it; `partOfferedSql`
@@ -1105,11 +1105,9 @@ One rule, and no tolerance in it. For most objects — nine in ten on 2026-09-22
 
 **A location is marked, never deleted.** When a run offers an experience without one of its
 stored points, `locationWriter` sets `experience_locations.missing_since` and nulls the row's
-`ordinal` instead of removing it. Deleting it would take every `experience_location_regions` row
-with it — `ON DELETE CASCADE`, manual assignments included — and a curator's verdict on it, which
+`ordinal` instead of removing it. Deleting it would take a curator's verdict on it with it, which
 no later run can rebuild. A source that offers the point again finds the same row by its
-`(point, external_ref)` identity, clears `missing_since`, restores its ordinal, and sends it
-for placement; a manual assignment was never touched.
+`(point, external_ref)` identity, clears `missing_since` and restores its ordinal.
 
 **A point a reader sees takes another source's point within the ten metres** (ADR-0137, #1846).
 The reference keeps one source's components apart, and it cannot join two sources' names for one
@@ -7563,45 +7561,44 @@ articles, since a subject saved without the article it has would be a line with 
 
 ### Region assignment
 
-- `experience_regions` and `experience_location_regions` reference `regions(id)` only — there is no direct experience-to-division relation. Experiences reach the administrative base layer through a mirror world view imported from it (`source_type = 'base_layer'`, one region per division), never directly; assignment always targets a region, whether it belongs to a hand-built world view or to the base layer mirror. See [ADR-0018](../decisions/0018-base-layer-mirror-world-view.md)
-- Spatial assignment places each point into `experience_location_regions` (the leaves that hold
-  it and every region above them), and `refresh_place_regions()` writes every place's `auto` rows
-  of `experience_regions` from those (below)
+- `experience_regions` and `experience_shape_regions` reference `regions(id)` only — there is no direct experience-to-division relation. Experiences reach the administrative base layer through a mirror world view imported from it (`source_type = 'base_layer'`, one region per division), never directly; assignment always targets a region, whether it belongs to a hand-built world view or to the base layer mirror. See [ADR-0018](../decisions/0018-base-layer-mirror-world-view.md)
+- **A place is placed by its ground, never by a point row** ([ADR-0232](../decisions/0232-a-place-holds-its-ground-each-sources-geometry-is-its-records-and-the-point-tables-go.md)
+  decision 5, #2652): placement writes where each place's coordinate, own outline and own line lie
+  into `experience_shape_regions` (the leaves and every region above them, below), and
+  `refresh_place_regions()` writes every place's `auto` rows of `experience_regions` from those. The
+  schema is `db/init/09-placement.sql`
 - Manual curator assignment writes/overwrites `manual`
-- Re-assignment and sync flows only clear/recompute `auto`, preserving manual curation.
-  This holds at the location level only because a sync now *keeps* the row of a point that
-  has not moved (`locationWriter.ts`). It did not before: the write deleted every location
-  of every object it touched, and `experience_location_regions.location_id` is
-  `ON DELETE CASCADE`, so the cascade took `manual` rows along with `auto` ones — it does
-  not read `assignment_type`. A location the source stops offering still loses its
-  assignments, which is correct: the place is no longer there
+- Re-assignment and sync flows only clear/recompute `auto`, preserving manual curation
 
 **A place's rows: one junction, written by one function** ([ADR-0197](../decisions/0197-a-places-regions-are-one-row-per-region-written-by-one-function-from-the-points-it-shows.md),
-#2120). `experience_regions` holds the regions of every place with a point, a serial site's
-parts included. A place's automatic rows are the regions of the points it shows: its own and its
-leaves' (`place_shown_points()`, which reads `whole_leaves`), the two arms every reader of its points
-reads (`PLACE_POINT_ARMS`, `placePoints.ts`), so a region never lists a place whose points no reader
-is shown, and a nested whole is placed by the places inside the whole nested in it (ADR-0211):
-Fujisan is listed where an Oshino Hakkai pond stands. They are among the points placement places
-(offered, not turned down). Each row carries `listing`:
+#2120, narrowed by ADR-0232 decision 5). `experience_regions` holds the regions of every place
+whose ground placement placed, a serial site's parts included. A place's automatic rows are the
+regions its own ground and its leaves' ground lie in (`place_region_holders()`, which reads
+`whole_leaves`), so a nested whole is placed by the places inside the whole nested in it
+(ADR-0211): Fujisan is listed where an Oshino Hakkai pond stands, Haghpat and Sanahin in Lori by
+its two monasteries and its bridge, and Maman in Bizkaia's, Ontario's, England's and Tokyo's leaves
+by its casts, each cast in its own city's alone. Whether a holder is one a reader is shown is the
+place's own kind records' word (`place_offered()`: one admitted and passed, `placeOfferedSql` in
+`db/membership.ts`) and, for a part, its whole's (`whole_leaves.offered`, which still reads whether
+a point of the part is shown until the point tables go). Each row carries `listing`:
 
 | `listing` | When | Who finds the place there |
 |---|---|---|
-| `offered` | a point a reader may see (offered and published) puts the place here | readers and curators |
-| `scope` | only an unread point puts it here, while a visible one puts it elsewhere: a move waiting for a curator, a seventh temple of Malta's Megalithic Temples unread in Ċentrali | curators |
-| `fallback` | the place shows no visible point anywhere, and its unread points put it here: an arrival waiting for a curator | curators |
+| `offered` | a holder a reader is shown (the place in a kind that offers it, or a part its whole shows) puts the place here | readers and curators |
+| `scope` | only a holder no reader is shown puts it here, while one a reader is shown puts it elsewhere in the view: a seventh temple of Malta's Megalithic Temples unread in Ċentrali | curators |
+| `fallback` | no holder a reader is shown puts the place anywhere in the view: an arrival waiting for a curator, the Hollywood Walk of Fame, every kind record of which a rule refused | curators |
 
 A manual row is always `offered`. `refresh_place_regions(places, world_view)` (in
-`db/init/01-schema.sql`) walks up from the places it is given to every whole above them
-(`place_regions_reach()` over `place_ancestors()`, ADR-0211), so a pond's point withdrawn rewrites
+`db/init/09-placement.sql`) walks up from the places it is given to every whole above them
+(`place_regions_reach()` over `place_ancestors()`, ADR-0211), so a pond turned unshown rewrites
 Fujisan's rows two levels up in the same statement, computes
-the expected rows from the point rows and the rows its geometry gives (`place_regions_expected()`,
-below), and writes only what differs: a
+the expected rows from where the places' ground lies (`place_regions_expected()`, below), and
+writes only what differs: a
 second call writes nothing, and a manual row is never touched. It reads no geometry, so it is cheap
 enough to run in a curator's transaction. Before it computes anything it locks the places it will
 rewrite, one advisory key per place among 1,024 under 1197 taken in key order, as the identity
 registry does (ADR-0143): two parts of a new whole placed at once in two transactions would
-otherwise each compute the whole without the other's point, and the later write would keep its
+otherwise each compute the whole without the other's ground, and the later write would keep its
 stale listing. The keys are `lock_place_regions()`'s, and the order is objects, then keys, then
 rows: a refresh holding a key may wait for a place's row, so a writer that writes a row and then
 refreshes takes the keys first (withdrawing a curator's row, a merge and its undo; `db/locks.ts`).
@@ -7612,29 +7609,27 @@ and the site's keys are then taken too, until the reach holds still. A key so ad
 than one already held is taken out of order, and two transactions doing that over one pair of
 keys meet in a cycle, which Postgres breaks by aborting one. Who calls it:
 
-- placement, as its last step, in place of the copy it used to make (both ways in below; the full
-  rebuild passes NULL, every place);
-- statement-level triggers on `experience_locations` (an update that changes a point's place or its
-  `curation_state`, `refused_at`, `missing_since`, `existence` or `merged_into_id`, and a delete)
-  and on `experience_parts` (any write). So a publish, a refusal, a verdict on a point, a merge's
-  moves and a part relation made or taken away keep the rows right in the writer's own transaction,
-  and a publish needs no placement for what readers find. A moved coordinate is still placement's:
-  the trigger refreshes from where a point was placed, never places it;
+- placement, as its last step (both ways in below; the full rebuild passes NULL, every place);
+- statement-level triggers on `whole_leaves` (`place_regions_follow_new_leaves()`, `_changed_leaves()`
+  and `_old_leaves()`: a part relation
+  made, moved or taken away, and a leaf turning shown or unshown) and on `source_records`
+  (`place_regions_follow_new_records()`, `_changed_records()` and `_old_records()`: a kind record arriving, deleted, moved by a merge, or its
+  `curation_state` or `admission` changed). So a publish, a refusal, a kind's rule, a merge's moves
+  and a part relation keep the rows right in the writer's own transaction, and a publish needs no
+  placement for what readers find. A moved coordinate, outline or line is placement's: the triggers
+  refresh from where the ground was placed, never place it;
 - a curator withdrawing their manual row (`unassignExperienceFromRegion`), so the automatic row the
-  place's points give there comes back at once;
+  place's ground gives there comes back at once;
 - a merge or its undo moving a manual row from one place to the other (`moveManualAssignments`):
-  the row takes the place of the automatic row the receiving place holds in that region, which the
-  refresh a moved point sets off may have written a statement earlier, and the place that gave it
-  up is refreshed, so it holds the automatic row its own points give there.
+  the row takes the place of the automatic row the receiving place holds in that region, and the
+  place that gave it up is refreshed, so it holds the automatic row its own ground gives there.
 
-Besides placement, the one writer of a point's rows is the curator's new place
-(`manualExperienceController.ts`), which writes the place's manual row in the same region beside
-them, so nothing is left to refresh. `experience_location_regions` stays as placement's record of where each point lies until the point
-tables go (#2124): the refresh reads it, and so does a point's own `in_region` and region path in
-the region's points batch. No reader decides a place's regions from it. A part's own read names its
-regions; no list offers a part without a kind of its own, since every reader's set composes a
-record in a kind (ADR-0100 decision 2, ADR-0198). The catalogue check `place-regions-out-of-step`
-compares the rows with what the function makes.
+The curator's new place (`manualExperienceController.ts`) writes the place's manual row in the
+region it was created in, and placement places its coordinate. A point's own `in_region` in the
+region's points batch says whether the point's own place is placed in the region asked about. A
+part's own read names its regions; no list offers a part without a kind of its own, since every
+reader's set composes a record in a kind (ADR-0100 decision 2, ADR-0198). The catalogue check
+`place-regions-out-of-step` compares the rows with what the function makes.
 
 Measured on the development catalogue on 2026-11-11 (a read of the expected rows against the rows
 held, 0.3 s for every place): 72,083 expected rows, 15,778 of them new, and 194 held rows no
@@ -7644,28 +7639,29 @@ One of those a reader is offered: Park Güell, a part of the Works of Antoni Gau
 membership arrived on 2026-11-09, three weeks after its point was placed, and which no region's
 list held until then.
 
-**A place's own geometry places it too** ([ADR-0207](../decisions/0207-a-places-regions-come-from-its-own-geometry-and-a-point-no-region-holds-takes-its-nearest.md),
-#2122). Beside its points' regions, a place is in the regions its own geometry gives, a union
+**Where a place's ground lies** ([ADR-0207](../decisions/0207-a-places-regions-come-from-its-own-geometry-and-a-point-no-region-holds-takes-its-nearest.md),
+#2122, narrowed by ADR-0232 decision 5). A place is in the regions its ground gives, a union
 written by placement into `experience_shape_regions` (place, region, `basis`; each leaf with the
 regions above it) through `refresh_place_shape_regions()`, which takes the places' region keys
-first and writes only what differs. `place_shape_regions_expected()` (in `db/init/01-schema.sql`)
-states the rule, one basis per row:
+first and writes only what differs. `place_shape_regions_expected()` (in `db/init/09-placement.sql`)
+states the rule, one basis per row; a place a merge folded into another is placed nowhere:
 
 | `basis` | The place is in | Example |
 |---|---|---|
-| `area` | every leaf holding at least 1% of its outline, when the outline holds its point or lies within 1 km of it (`outline_reaches_place()`) | the Theban Necropolis in Luxor as well as Qina; not the Pergamon Altar in Izmir, whose outline is the ancient city's, 1,827 km from the altar |
+| `point` | the regions holding its coordinate (`experiences.location`): its leaf through the leaf's pieces (`point_regions()`, ADR-0054), and another region only where no leaf holds it | the Uffizi in Toscana; Juno Beach in France, a few dozen metres off the coast of every leaf of it; never a second source's coordinate, which is its record's view (Virunga is in Nord-Kivu and Ituri by its outline, whatever its other record reports) |
+| `area` | every leaf holding at least 1% of its outline, when the outline holds its coordinate, else its pin, or lies within 1 km of it (`outline_reaches_place()`) | the Theban Necropolis in Luxor as well as Qina; Museum Island in Berlin and Naqsh-e Jahan Square in Esfahan, which hold no coordinate beside their outline (ADR-0218 decision 11); not the Pergamon Altar in Izmir, whose outline is the ancient city's, 1,827 km from the altar |
 | `line` | every leaf holding at least 1% of its line (`experiences.path`, the line view it shows, read from the OpenStreetMap layer for the places Bridges & engineering marvels admits and the streets and promenades Squares & streets admits, ADR-0212, ADR-0235, ADR-0240) | the Øresund Bridge in Hovedstaden and Skåne, the Channel Tunnel in England and Hauts-de-France, Itaipu in Paraná as well as Alto Paraná |
-| `nearest` | for a place none of whose own points a region holds and with no outline or line placing it, the leaf nearest each point within 25 km, when no other leaf lies within 1.5 times that distance | the Island of Gorée in Dakar, the Golden Gate Bridge in California; not the Øresund Bridge, 3.1 km from Copenhagen and 4.5 km from Skåne, nor Malpelo, 355 km from the nearest leaf |
-| `record` | for a place with no point of its own, the leaf holding the point its kind record reports (`reported_location`) | Wudang, once its own point goes |
+| `nearest` | for a place with a pin that none of its coordinate, outline or line puts in a region of the view, the leaf nearest its coordinate (else its reference point, an area or a line that traded its coordinate) within 25 km, when no other leaf lies within 1.5 times that distance | a coordinate of the Island of Gorée off Dakar, the Golden Gate Bridge in California; not the Øresund Bridge's coordinate, 3.1 km from Copenhagen and 4.5 km from Skåne (its line places it), nor Malpelo, 355 km from the nearest leaf |
+| `record` | for a record of shape none, which has no pin (a serial site whose parts are not read yet, a work cast more than once), the leaves holding the points its kind records report (`reported_location`) | Wudang, once its own point goes |
 
-`refresh_place_regions()` reads the table and still reads no geometry. The `area`, `line` and
-`nearest` rows of a place and of its leaves join its points' rows, listed as the place's
-points are (a whole is in the Wadden Sea's five regions because its parts are); the `record` rows
-join only in a world view where nothing else offers the place to a reader, and are offered there,
-the place's other rows becoming `scope`. A reader's list still composes a record the reader is
-offered, so a site whose record waits is listed nowhere. Placement places the geometry after the
-points, since `nearest` asks whether a region holds one, and the Archaeology site door names a site
-whose outline it re-traced among what moved. A bridge's line is written after each build of the
+`refresh_place_regions()` reads the table and still reads no geometry. The `point`, `area`, `line`
+and `nearest` rows of a place and of its leaves are its rows, listed as their holders are (a whole
+is in the Wadden Sea's five regions because its parts are); the `record` rows join only in a world
+view where nothing else offers the place to a reader, and are offered there, the place's other rows
+becoming `scope`. A reader's list still composes a record the reader is offered, so a site whose
+record waits is listed nowhere. `nearest` asks whether the place's other bases placed it, in the
+same statement, and the Archaeology site door names a site whose outline it re-traced among what
+moved. A bridge's line is written after each build of the
 OpenStreetMap layer onto the bridge's record (`writeLines`, `db/pathWriter.ts`, `dumps.md` § The
 OpenStreetMap layer), and a street's onto its Squares & streets record (`writeStreetLines`,
 **A street's and a promenade's line**, under Archaeology above), and the build then places every
@@ -7689,9 +7685,8 @@ sliver).
 **Two ways in, for two different questions.** A sync places what moved, by itself, at the end
 of the run — `placeMovedExperiences` in `placement.ts` calls
 `assignRegionsForExperiences(ids, worldViewId)` for every world view that has geometry, over
-the experiences whose locations were inserted, moved or dropped. Because `locationWriter`
-keeps the row of a point that stayed put, an ordinary run reaches this with an empty set and
-does nothing at all. Through it the run stays open on purpose: `progress.status` becomes `'assigning'` rather than
+the places whose coordinate, outline or line the run wrote, with their parts (the refresh adds the
+wholes above them). An ordinary run reaches this with an empty set and does nothing at all. Through it the run stays open on purpose: `progress.status` becomes `'assigning'` rather than
 a terminal value, so `isSyncStillRunning` keeps a poller polling for the whole of it — a few
 seconds on a source's first run since placement reads leaves through their pieces (ADR-0054;
 the measurement table below has the figure for the 1078 places of the worship source, whose
@@ -7739,9 +7734,9 @@ the sweep's floor's, none of which anything here recomputes.
 
 The full rebuild (`assignExperiencesToRegions`, `POST /api/admin/experiences/assign-regions`)
 stays an admin action, for the case that genuinely needs it: **a region changed** — its geometry,
-or its place in the tree, neither of which re-places anything on its own (#494) — so every location
-has to be re-tested against it. That one clears the world view's `auto` rows and rebuilds them,
-which is why it is not what a sync uses: it re-tests every point for the sake of a few. The clear
+or its place in the tree, neither of which re-places anything on its own (#494) — so every place
+has to be re-tested against it. That one rewrites the world view's `auto` rows, which is why it is
+not what a sync uses: it re-tests every place for the sake of a few. The clear
 and the rebuild are **one transaction** on one client (#1152), `last_assignment_at` included, so a
 reader goes on seeing the assignments from before until the new ones commit — about seven seconds
 on the development catalogue — and a cancel, a failure or a restart between the clear and the
@@ -7749,7 +7744,7 @@ inserts leaves them as they were: a cancel and a failure roll back, and a restar
 connection, which Postgres rolls back the same way. It used to run its steps as separate
 statements on the pool, so a restart between them left the world view partly or wholly without its
 automatic assignments and nothing said so. The price is a transaction as long as the rebuild,
-holding the rows it deleted and a key share on every point it places until it commits
+holding the rows it rewrote and the region keys of every place it places until it commits
 (`db/locks.ts`). The panel follows the run and says how it ended: a cancel *Cancelled; the
 assignments from before stand.*, and a run the server lost — the status answers a bare
 `{ running: false }` right after one was going, since a run that ended keeps its status until the
@@ -7759,7 +7754,7 @@ card's limit.
 
 **What a restart leaves unplaced** (#1152). Placement runs after a run's row has closed, so a
 restart before it or during it used to leave the objects the run moved in no region — and no later
-run placed them, since their points do not move again. The row now names them:
+run placed them, since their ground does not move again. The row now names them:
 `experience_sync_logs.unplaced_experience_ids`, written by the progress writer as the run moves
 them, emptied by a clean placement. A real run reads, right after opening its row, what the
 source's earlier closed real runs still name (`takeOverUnplaced` → `readUnplacedExperiences`), adds
@@ -8943,8 +8938,6 @@ by a number chosen at the API — the rule and its reasoning are in
 | Experience name | 500 | `experiences.name`, and `experience_locations.name` for the location created with it |
 | Type | 100 | `source_records.type` — the type within the kind, from the kind's own vocabulary |
 | Image URL | 1000 | `experiences.image_url` |
-| Country code | 10 | one element of `experiences.country_codes` |
-| Country name | 255 | one element of `experiences.country_names` |
 
 Subtitle, description, tags, and the website and Wikipedia URLs are
 not on this list: the first three are `TEXT`/`JSONB` columns and the last two
@@ -9800,9 +9793,8 @@ reject, take a rejection back) take the place's object first too, then its regio
 the row: the object holds off another curator's act and the keys a run's placement, so the
 standing a log row records as `before` is the one its write replaced (#863), and the
 withdrawal's refresh of the place already holds the keys it needs (§ Region assignment); and **placement** (`assignRegionsForExperiences`)
-key-shares the point rows through `experience_location_regions`, which nothing but a place's own
-delete waits for, since a point's only key column is its id. Placement's last step waits for the
-places' region keys, and no key holder waits for anything placement holds by then. `db/locks.ts`
+takes the places' region keys before each of its two writes and reads the places' ground under no
+row lock, so no key holder waits for anything placement holds. `db/locks.ts`
 states the same rules, and is where a writer that joins the set will look.
 
 **The lock is taken through `lockExperience`, and a write under it takes its token**
@@ -11568,8 +11560,7 @@ contributors" in place of Wikidata's coordinates (`PlaceFacts`). An arrival is i
 so without it the card names an object and offers nothing to judge it by (#1780). A list of regions
 past what is read at a glance (`REGIONS_READ_WHOLE`) folds to the broadest of them — a world view's
 roots and their children, `top_region_names`: Europe and its 18 countries for the Beech Forests, which
-count in 68 — with the rest behind *+N regions* (#2195); the place's own `country_names` are not what
-is shown, since those reach no reader and no curator (#1579).
+count in 68 — with the rest behind *+N regions* (#2195).
 
 ### Publishing (ADR-0025 § 4.4)
 
@@ -11915,21 +11906,14 @@ released intermediate in a chain is. It is the floor under `locationWriter`'s pr
 route the writer does not cover leaves a duplicate pin for ever, and with it for at most one source
 interval.
 
-**Publishing does not place — except that one.** Placement's insert predicate is the same
-`offeredLocationSql` pair the reads carry — `el.missing_since IS NULL AND el.existence <> 'lost'`
-— and nothing else: no `curation_state`, no `admission`, nothing about the experience. So a
-`pending` location was already placed by the run that wrote it and flipping it to `verified` moves
-no geometry, no point and no membership. The `existence` term joined it with the verdicts
-([ADR-0026](../decisions/0026-a-run-records-what-a-container-holds.md)) and changes nothing about
-this paragraph's conclusion, because publishing touches `curation_state` alone: what it does mean is
-that a curator's verdict on a point *is* a placement event, in either direction, which is why the
-verdict endpoint places when it changes what a reader sees and the queue's own contents join takes
-the predicate from the fragment rather than spelling it out. A held content field cannot move it
-either: placement reads `experience_locations.location`, never `experiences.location`, and no
-trigger connects the two. A released withdrawal is the exception, because the old point stops
-being offered and the clear is unfiltered while the insert is not: its
-`experience_location_regions` rows have to go, and the experience-level union they fed has to be
-recomputed. So `assignRegionsForExperiences` runs for that publish only, after the COMMIT and on
+**Publishing does not place — except that one.** A place is placed by its ground: its
+coordinate, its own outline and line, and its parts' ground for a whole (ADR-0232 decision 5,
+§ Region assignment). Publishing touches the records' gate, which moves no ground: the triggers on
+`source_records` and `whole_leaves` rewrite which of the place's regions a reader finds it in,
+in the publish's own transaction, and nothing is placed. The exceptions move ground: a held
+coordinate published, the place's or a part's, and a released withdrawal, a point the source moved
+now shown at its new place (`placeWhatMoved` in `publishController.ts`).
+So `assignRegionsForExperiences` runs for those publishes only, after the COMMIT and on
 its own connection since it opens a transaction of its own, and reports failure rather than
 throwing — the publication is already committed, so an exception there would answer 500 to a
 click that landed, and the response says `placementFailed` instead. Every world view is attempted
@@ -11965,9 +11949,9 @@ honours the pin, and `override` publishes it as it always has. **Unread contents
 a mark, never a state**: `refuseContentsUnderLock` sets `experience_locations.refused_at` and
 `experience_treasures.refused_at` on exactly the rows the contents card shows, through the two
 fragments the card reads; the part stays `pending` to every reader, and what changes is the
-question — and, for a point, what a region counts: placement's insert carries `refused_at IS
-NULL` too, so a refused point drops out of `experience_location_regions` when the refusal
-re-places the object after its commit (`placeAfterRelease`, the reason the route carries
+question — and, for a part's point, whether the part is shown in its whole (`whole_leaves.offered`),
+whose trigger rewrites the whole's rows in the refusal's own transaction; the refusal then places
+the object again after its commit (`placeAfterRelease`, the reason the route carries
 `authenticatedLimiter`); a point that was holding a replaced pin keeps holding it, so readers
 keep that pin (ADR-0083). "Unread and still asked about" is spelled once —
 `pointAskedUnreadSql` and `unreadLinkSql` in `waitingCounts.ts` — and composed by
@@ -12143,10 +12127,10 @@ apart without a reader having to infer it from which columns moved.
 - In Discover mode, add buttons appear in two places: (1) the list header "Add" button when viewing a specific kind for a region — opens with `defaultKindId` pre-set from `activeView.kindId`; (2) a "+" icon button in each region row's kind pills area (in `DiscoverRegionList`) — opens with no kind pre-selected so the curator can pick any kind. The tree-level "+" is scope-aware: `DiscoverPage` fetches curator assignments from `/api/users/me` and passes a `canAddToRegion` predicate to the list. Admins and global/source-scoped curators see "+" on all regions. Region-scoped curators see "+" only on their assigned regions and descendants (detected via breadcrumb ancestry match)
 - Cache invalidation after mutations must include `['experiences', 'by-region', regionId]` (Map mode), `['discover-experiences']` (Discover mode) and `['region-locations', regionId]` — the last because the location batch answers for the rows the list is showing, so anything changing that set leaves its markers stale. The key stops at the region on purpose: the full key carries `includeChildren` as well — Map mode reads a region without its descendants and Discover reads it with them — and a longer invalidation would clear one of them and leave the other answering from the old set. `invalidateExperiences` (`utils/queryInvalidation.ts`) does all of it; both `AddExperienceDialog` and `CurationDialog` go through it
 - Discover's experiences query is keyed `['discover-experiences', regionId]` — **not** by kind. The response is kind-independent; the kind filter (`?kind=`) runs in `select`, per observer. Keying by kind would give each tab its own cache entry and refetch the whole region on every switch
-- Creating a manual experience inserts into 4 tables within a transaction: `experiences`, `experience_locations`, `experience_regions`, and `experience_location_regions`. The last one matters — without it the location's `in_region` flag is false. The markers still appear (`representablePlaces()` falls back to *every* out-of-region place, so a hand-assigned experience is not invisible and is drawn as the places it has), but everything that counts in-region locations reads zero: the open card's in-region ratio, its *In this region* visited count, and the mark-all-locations checkbox, which marks in-region locations and so marks nothing
+- Creating a manual experience inserts, in one transaction, the place (`experiences`), its membership, its one point (`experience_locations`), its manual row in the region it was created in (`experience_regions`, which placement leaves) and the audit entry. The point's `in_region` reads the place's rows, so it holds in that region at once; placement then places the coordinate
 - `LocationPicker` lives in `frontend/src/components/shared/` with coordinate parsing in `frontend/src/utils/coordinateParser.ts`. Accepts `name` prop to pre-populate search/AI fields; the place search runs on Enter or *Find*, never per keystroke (#1308); it says when nothing was found, says apart when the search got no answer, and credits OpenStreetMap under the results it shows (ODbL); coordinates sync across all modes (e.g. map click shows in Coordinates tab). The Coordinates field moves the pin on every parse as it is typed, but keeps the curator's text until the edit ends — the field is left or Enter pressed — and only then writes it back formatted (#831): a coordinate parses long before it is finished (`49.0545, 3.` already reads as 3°E). A value changed from elsewhere mid-edit — a pin dragged, which takes no focus — still replaces the text, and a field emptied and left shows again where the pin still stands, since an empty field sends nothing. Exposes `onPlaceSelect` callback that passes Wikidata ID from Nominatim search results
 - A place's visited state, in the row's checkbox, the card's badge and Discover's list and panel, is the place's own from one read (`useVisitedExperiences().visitedStatusOf`, § User visits); a point's tick is keyed by the point (`useVisitedLocations().isLocationVisited`), and the server records it on the point's own place. The `markAllLocations` batch endpoint handles both single- and multi-location experiences consistently
-- **Batch location fetching**: `useRegionLocations(regionId, includeChildren)` hook (`frontend/src/hooks/useRegionLocations.ts`) fetches all locations for all experiences in a region, its sections' places with them, via a single `GET /api/experiences/by-region/:regionId/locations` call, since a row the list shows and the batch omits renders with no markers and a confident `0/N`. `includeChildren` follows the list, and is part of the query key for the same reason: Discover lists a region *and* its descendants, so a batch fetched without them leaves an object assigned to a descendant region — a curator's hand assignment — with no places at all. Three consumers share the hook (`ExperienceMarkers`, `ExperienceList`, `DiscoverExperienceView`), eliminating ~300 individual API calls for a 150-experience region. A point's tick is read from the global `useVisitedLocations().isLocationVisited()` rather than per-experience `useExperienceVisitedStatus()` calls, and the row's checkbox from `useVisitedExperiences().visitedStatusOf()`. The batch endpoint also returns `region_path` (full ancestor path from root to leaf region, e.g. "Europe > Germany > Bavaria") for each location via a recursive `LEFT JOIN LATERAL` on `experience_location_regions` + `regions`
+- **Batch location fetching**: `useRegionLocations(regionId, includeChildren)` hook (`frontend/src/hooks/useRegionLocations.ts`) fetches all locations for all experiences in a region, its sections' places with them, via a single `GET /api/experiences/by-region/:regionId/locations` call, since a row the list shows and the batch omits renders with no markers and a confident `0/N`. `includeChildren` follows the list, and is part of the query key for the same reason: Discover lists a region *and* its descendants, so a batch fetched without them leaves an object assigned to a descendant region — a curator's hand assignment — with no places at all. Three consumers share the hook (`ExperienceMarkers`, `ExperienceList`, `DiscoverExperienceView`), eliminating ~300 individual API calls for a 150-experience region. A point's tick is read from the global `useVisitedLocations().isLocationVisited()` rather than per-experience `useExperienceVisitedStatus()` calls, and the row's checkbox from `useVisitedExperiences().visitedStatusOf()`. The batch endpoint also returns `region_path` (full ancestor path from root to leaf region, e.g. "Europe > Germany > Bavaria") for each location, the path to a leaf its own place is placed in, via a recursive `LEFT JOIN LATERAL` on `experience_regions` + `regions`
 - **Reads whose response depends on world-view visibility must be authenticated**: they go through the generated client, whose `apiFetch` sends the session's token with every call — `by-region/:regionId`, `by-region/:regionId/locations`, `:id/locations`, `region-counts`, and `GET /api/experiences/:id`. The first four name their world view as their route's `scope` (ADR-0071), whose check answers **404, not 401**, when a world view has `is_public = false` and the caller is not an admin, so an unauthenticated read is indistinguishable from a missing region: react-query stores the rejection as `data: undefined` and nothing surfaces. `:id` is different in mechanism and identical in consequence — it is public by design and instead filters the `regions[]` it returns, admitting every assignment only for an admin, so without a token that documented bypass is unreachable and an experience assigned only to hidden world views returns an empty region list rather than an incomplete one. All five are covered by `frontend/src/api/experiences.auth.test.ts`. One membership is prospective rather than active: `:id/locations` scopes itself by the optional `regionId` query parameter, and passes the request through when none is supplied, and neither caller supplies one — so as called today that response has no visibility dependence, and this guard alone never 404s. The header is what keeps the route correct if a caller starts passing one. The route can still 404 today, for an unrelated reason: the existence check excludes a refused row, matching `:id` — an admission question, not a visibility one.
 - **An in-region count is only meaningful once the batch has settled**: `useRegionLocations` reports `locationsResolved`, and these consumers gate on it: the expanded card's ratio and its visited chip, a whole's *Mark all in region* and *Unmark all in region* on the card, and `useExperienceCardReady`. The row's count does not wait, since a whole's is read from `leaf_count` and the visit read, and any other place's from `location_count` while the batch is on its way. The last differs in kind: the others decide *what* a card shows, while it decides *when* the card is shown at all, because those parts arriving late would grow a row whose height the virtualiser has already measured. The two buttons are shown only once the batch names the in-region places, since each is shown only where it would change one of them; the checkbox of a place of no parts and the card's own-tick buttons do not wait. The numerator is derived by filtering the batch while the denominator falls back to `experience.location_count`, which arrives with the experience — so an absent batch does not read as "no locations here", it reads as a confident `0/N`. The 404 above was one way to reach that state; a 500, an offline reload or an aborted navigation are others, which is why the fix is the gate rather than the 404
 - **Location display in an open card**: locations are split into in-region (first, fully interactive) and out-of-region (dimmed, not hoverable). **Both lists are capped**: in-region shows `IN_REGION_INITIAL` (20) with a "Show all N places" control, out-of-region shows 3 with "Show N more". The in-region cap exists because a serial site mounts every one of its places into the card — the Historic Centre of Saint Petersburg carries 112, and mounting them cost 432 ms before the card could appear. A hover that comes *from the map* opens the rest by itself when it names a place beyond the cap: the place's row is what draws that hover, and a row that was never mounted draws nothing. Each displays its region path with the common prefix stripped — e.g. if all out-of-region locations are in Europe, "Europe > " is removed so you see "Germany > Bavaria", "France > Paris", etc. Above ten places the out-of-region list is drawn in groups instead, with a search and a photo filter, each path trimmed below its group (#1271, `docs/tech/experience-map-ui.md` § A part's own card).

@@ -93,8 +93,7 @@ For an overview of Domain-Driven Design (DDD) and key terms used in this documen
   - `Tags`: Additional classification tags (JSONB)
   - `Location`: Geographic point (PostGIS Point, SRID 4326)
   - `Boundary`: Optional boundary geometry (PostGIS MultiPolygon)
-  - `CountryCodes`: ISO country codes array
-  - `CountryNames`: Country names array
+  - (No country is stored: a place's country is read from where it is placed, `place_countries()`, ADR-0232 decision 5)
   - `ImageURL`: URL to representative image
   - `Metadata`: Source-specific data (JSONB)
 
