@@ -356,7 +356,7 @@ describe('ReviewQueue', () => {
       missing: [],
       conflicts: [{ ...CONFLICT, proposed: [
         { field: 'description', old: 'Mine', new: 'Theirs' },
-        { field: 'countryCodes', old: ['FR'], new: ['BE'] },
+        { field: 'name', old: 'Notre-Dame', new: 'Cathédrale Notre-Dame' },
       ] }],
       limit: 25,
     });

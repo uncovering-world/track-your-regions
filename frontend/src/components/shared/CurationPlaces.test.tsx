@@ -66,7 +66,7 @@ function answer(...locations: ExperienceLocationWithState[]) {
 
 function renderPlaces(
   regionId: number | null = 4,
-  countryNames: string[] | null = ['United Kingdom'],
+  regionNames: string[] | null = ['Camden'],
   objectMissingSince: string | null = null,
 ) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -76,7 +76,7 @@ function renderPlaces(
         experienceId={6205}
         experienceName="British Museum"
         regionId={regionId}
-        countryNames={countryNames}
+        regionNames={regionNames}
         objectMissingSince={objectMissingSince}
       />
     </QueryClientProvider>,
@@ -92,10 +92,10 @@ describe('CurationPlaces', () => {
     answer(place());
     renderPlaces();
 
-    // The coordinate and the country, as a value beside the name field. Waited for
+    // The coordinate and the region it is placed in, as a value beside the name field. Waited for
     // by value: the field is labelled "Location" while it loads too.
-    expect(await screen.findByDisplayValue('51.5194, -0.1270 · United Kingdom')).toBeInTheDocument();
-    expect(screen.getByLabelText('Location')).toHaveValue('51.5194, -0.1270 · United Kingdom');
+    expect(await screen.findByDisplayValue('51.5194, -0.1270 · Camden')).toBeInTheDocument();
+    expect(screen.getByLabelText('Location')).toHaveValue('51.5194, -0.1270 · Camden');
     // The one place of a museum is the museum: its door reads the object's name,
     // not "Location 1" off an ordinal the source happened to give.
     fireEvent.click(screen.getByRole('button', { name: 'Move or rename British Museum' }));

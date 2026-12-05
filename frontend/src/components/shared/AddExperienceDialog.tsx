@@ -247,7 +247,7 @@ function SearchResultBody({ exp }: { exp: ExperienceSearchResult }) {
       <Box sx={{ minWidth: 0, flex: 1 }}>
         <ListItemText
           primary={exp.name}
-          secondary={[exp.kind_name, exp.type, exp.country_names?.[0]].filter(Boolean).join(' \u00B7 ')}
+          secondary={[exp.kind_name, exp.type, exp.leaf_region_names?.join(', ')].filter(Boolean).join(' \u00B7 ')}
           primaryTypographyProps={{ variant: 'body2', fontWeight: 500, noWrap: true }}
           secondaryTypographyProps={{ variant: 'caption', noWrap: true }}
           sx={{ my: 0 }}

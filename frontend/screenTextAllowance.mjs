@@ -49,7 +49,7 @@ export const SCREEN_TEXT_ALLOWANCE = {
   'src/components/curation/crowding/rowWords.ts': { breaches: 3, slice: '#2444' },
   'src/components/curation/feed/FilterChip.tsx': { breaches: 1, slice: '#2444' },
   'src/components/curation/feed/toolbarOptions.ts': { breaches: 1, slice: '#2444' },
-  'src/components/curation/fieldMeaning.tsx': { breaches: 37, slice: '#2444' },
+  'src/components/curation/fieldMeaning.tsx': { breaches: 30, slice: '#2444' },
   'src/components/curation/publishOutcome.ts': { breaches: 5, slice: '#2444' },
   'src/components/curation/selection/SelectionBar.tsx': { breaches: 1, slice: '#2444' },
   'src/components/curation/selection/SelectionSummary.tsx': { breaches: 2, slice: '#2444' },

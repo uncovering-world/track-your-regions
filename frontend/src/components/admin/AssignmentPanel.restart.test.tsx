@@ -30,8 +30,8 @@ const mockedStatus = getAssignmentStatus as unknown as ReturnType<typeof vi.fn>;
 const mockedStart = startRegionAssignment as unknown as ReturnType<typeof vi.fn>;
 
 const assigning: AssignmentStatus = {
-  running: true, status: 'assigning', statusMessage: 'Computing direct spatial containment for locations...',
-  directAssignments: 0, ancestorAssignments: 0, totalAssignments: 0, errors: 0,
+  running: true, status: 'assigning', statusMessage: 'Finding the regions each place\'s ground lies in...',
+  groundRows: 0, placeRows: 0, errors: 0,
 };
 
 function renderPanel() {

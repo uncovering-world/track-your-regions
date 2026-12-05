@@ -375,19 +375,19 @@ describe('an edit that replaced or removed the picture', () => {
 
 describe('a publication', () => {
   it('names the fields in the reader’s words, not the changeset’s', () => {
-    // The card the curator read said "countries"; `countryNames` is our word
+    // The card the curator read said "coordinates"; `location` is our word
     // for a column, and reads as a different subject.
     const line = formatLogDetails(entry('published', {
       scope: 'object',
-      fields: ['countryNames', 'imageUrl'],
+      fields: ['location', 'imageUrl'],
       claimedFieldsSkipped: ['name'],
       fromSyncLogId: 64,
       locations: 0, treasureLinks: 0, treasures: 0, withdrawalsReleased: 0,
     })) as string;
 
-    expect(line).toContain('Applied: countries, picture');
+    expect(line).toContain('Applied: coordinates, picture');
     expect(line).toContain('Kept as curated: name');
-    expect(line).not.toContain('countryNames');
+    expect(line).not.toContain('location');
   });
 
   it('says what a one-row publication left waiting', () => {

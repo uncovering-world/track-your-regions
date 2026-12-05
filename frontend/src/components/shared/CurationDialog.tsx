@@ -94,7 +94,7 @@ type RegionRefusal = Reasoned<typeof REGION_REFUSAL_REASON_CODES>;
  */
 export type CurationTarget = Pick<Experience,
   | 'id' | 'name' | 'subtitle' | 'description' | 'description_source' | 'description_adapted' | 'type'
-  | 'image_url' | 'image_credit' | 'kind_id' | 'kind_name' | 'kinds' | 'country_names'
+  | 'image_url' | 'image_credit' | 'kind_id' | 'kind_name' | 'kinds' | 'leaf_region_names'
   | 'missing_since' | 'source_membership' | 'gone' | 'is_rejected' | 'rejection_reason'>;
 
 interface CurationDialogProps {
@@ -376,7 +376,7 @@ function CurationDialogComponent({ experience, regionId, curatesRegion, onClose 
             experienceId={experience.id}
             experienceName={experience.name}
             regionId={regionId}
-            countryNames={experience.country_names}
+            regionNames={experience.leaf_region_names}
             objectMissingSince={experience.missing_since}
           />
           {/* Two texts, each with its own meaning (#1795): the line under the

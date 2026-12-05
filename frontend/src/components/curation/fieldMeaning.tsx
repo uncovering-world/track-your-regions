@@ -1,7 +1,7 @@
 /**
  * What each curated fact means to a person, and what it means that it changed.
  *
- * A review card must not print the changeset's own names — `countryNames`,
+ * A review card must not print the changeset's own names — `imageUrl`,
  * `heritage.danger`, `criterion_ii` — with the stored values under them, leaving the
  * curator to work out what any of it is. That is the wrong reader to leave it to: a
  * curator is a traveller with the right and the duty to say what the catalogue claims
@@ -504,25 +504,6 @@ const MEANINGS: Record<string, FieldMeaning> = {
         : `Extent ${was} → ${is}`;
       return `${said} · ${OSM_CREDIT}.`;
     },
-  },
-  countryCodes: {
-    label: 'country codes',
-    what: 'The countries the source lists for the object, as ISO codes — where a reader’s visit counts.',
-    whenItChanges: 'A different country. A pin in the wrong country is a wrong claim about the world — check the pin and the source page before publishing.',
-    render: value => listLabel(value),
-    event: true,
-    describeChange: () => 'A different country — check the pin and the source page.',
-  },
-  countryNames: {
-    label: 'countries',
-    what: 'The countries the source lists for the object, by name — where a reader’s visit counts.',
-    whenItChanges: 'Same codes, different names: the source’s spelling changed, not the country. Different codes: a different country — check the pin.',
-    render: value => listLabel(value),
-    describeChange: (_before, _after, context) => (
-      context.proposed.some(f => f.field === 'countryCodes')
-        ? 'The country changed — see the country codes row.'
-        : 'Spelling only — the country is the same.'
-    ),
   },
   imageUrl: {
     label: 'picture',
