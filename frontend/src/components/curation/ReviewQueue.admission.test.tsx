@@ -33,7 +33,7 @@ vi.mock('../../api/curation', () => ({
   setExperienceState: vi.fn(),
   setExperienceStanding: vi.fn(),
   setExperienceAdmission: vi.fn(),
-  setLocationState: vi.fn(),
+  setPartRecordState: vi.fn(),
   acceptSourceValue: vi.fn(),
   declineSourceValue: vi.fn(),
   declineHeld: vi.fn(),
@@ -223,7 +223,7 @@ describe('ReviewQueue', () => {
       experienceId: 99, admission: 'admitted', published: true,
       curationState: 'verified', appliedFields: [], claimedFieldsSkipped: [], appliedParts: [],
       fromSyncLogId: null, heldLeftOpen: 0,
-      locationsPublished: 1, treasureLinksPublished: 12, treasuresPublished: 12, withdrawalsReleased: 0,
+      locationsPublished: 1, treasureLinksPublished: 12, treasuresPublished: 12,
     } satisfies AdmissionResult);
     mockedFetch
       .mockResolvedValueOnce({ missing: [], refused: [REFUSED], conflicts: [], limit: 25 })

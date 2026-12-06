@@ -133,20 +133,14 @@ function partsLabels(parts: HeldPart[]): string[] {
 
 /**
  * The unread contents in the card's own words, so the line and the card count
- * alike (#524): what arrived, the new points apart from the moved ones, and
- * nothing for a count of nothing. The point the object's held coordinate takes
- * along (`coordinates_move_point_id`) is that coordinate, already named among
- * the fields, so it is not counted twice.
+ * alike (#524): what arrived, the new points, and nothing for a count of nothing.
  */
 function contentsLabels(contents: ReviewQueueItem): string[] {
   const works = Number(contents.pending_treasures ?? 0);
-  const moved = Number(contents.pending_moved_locations ?? 0);
-  const newPoints = Number(contents.pending_locations ?? 0) - moved;
-  const movedAsked = moved - (contents.coordinates_move_point_id != null ? 1 : 0);
+  const newPoints = Number(contents.pending_locations ?? 0);
   const labels: string[] = [];
   if (works > 0) labels.push(`${countLabel(works, 'work', 'works')} arrived`);
   if (newPoints > 0) labels.push(countLabel(newPoints, 'new point', 'new points'));
-  if (movedAsked > 0) labels.push(`${countLabel(movedAsked, 'point', 'points')} moved`);
   return labels;
 }
 

@@ -93,9 +93,9 @@ const REMEDY: Record<UnseenReason, string> = {
   // never the answer.
   refused: 'asking about it again and then publishing it shows it',
   // And the case where that sequence would be a promise nothing can keep: a part
-  // turned down *and* since dropped by the source. Publishing composes
-  // `offeredLocationSql` beside the unread test, so it never reaches this row —
-  // asking about it again puts the question back and nothing else moves.
+  // turned down *and* since dropped by the source. Publishing asks the unread test
+  // (`partRecordUnreadSql`), which a line the list no longer gives fails, so it never
+  // reaches this row — asking about it again puts the question back and nothing else moves.
   dropped: 'nothing will show it until the source lists it again',
   // And where the object itself is the open question — nobody has passed it, a
   // rule kept it out, or the source has dropped it — the take-back is refused

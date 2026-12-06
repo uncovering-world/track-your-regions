@@ -5223,8 +5223,7 @@ export interface HeldPart {
   storedName?: string | null;
   /** The held fields of the part. */
   fields: ChangedField[];
-  locationId?: number | null;
-  /** The place the point is of, which a correction is written on. */
+  /** The place the part is, which a correction is written on. */
   placeId?: number | null;
   /** The fields a curator has claimed on the stored place. */
   curatedFields?: string[] | null;
@@ -5271,24 +5270,17 @@ export interface CountedWork {
 }
 
 /**
- * The stored point this one replaces, where the source moved a point rather than added one (ADR-0025 decision 5).
- */
-export type PendingPointReplaces = {
-  latitude: number;
-  longitude: number;
-} | null;
-
-/**
- * An unread point under a row readers already see.
+ * An unread part under a row readers already see, by its list line.
  */
 export interface PendingPoint {
   /**
+     * The part's record in the whole, which a publish or a refusal names (ADR-0213).
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
   id: number;
   /**
-     * The place the point is of, which a correction is written on.
+     * The part, which a correction is written on.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
@@ -5302,10 +5294,6 @@ export interface PendingPoint {
   /** @nullable */
   longitude: number | null;
   curatedFields?: string[];
-  /** The stored point this one replaces, where the source moved a point rather than added one (ADR-0025 decision 5). */
-  replaces?: PendingPointReplaces;
-  /** Every hierarchy where the move from `replaces` places the point in other regions (#2203). */
-  regionCrossings?: RegionCrossing[];
 }
 
 /**
@@ -5364,27 +5352,27 @@ export interface PendingWork {
 }
 
 /**
- * A point the object lost, waiting on its own verdict.
+ * A part whose line the list withdrew, waiting on its own verdict.
  */
 export interface WithdrawnPoint {
   /**
-     * The point's id, or for a part whose line the list withdrew the part's (place) id.
+     * The part whose line the list withdrew.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
   id: number;
   /**
-     * The place the line is of, which a correction is written on.
+     * The part, which a correction is written on.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
   placeId: number;
   /**
-     * On a part's withdrawn line: the record the answer is written on (ADR-0216).
+     * The part's record in the whole, which the answer is written on (ADR-0216).
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
-  recordId?: number;
+  recordId: number;
   /** @nullable */
   name: string | null;
   /** @nullable */
@@ -5398,7 +5386,7 @@ export interface WithdrawnPoint {
   /** Whether anyone had been there. The visit survives either answer (ADR-0022). */
   visited: boolean;
   /**
-     * How far away the source now offers this same part, in metres, rounded to two decimals. Null where it offers it nowhere.
+     * How far away the list now gives this same part, in metres, rounded to two decimals. Null where it gives it nowhere.
      * @nullable
      */
   replacedMetres: number | null;
@@ -5418,43 +5406,41 @@ export const AnsweredPointSourceMembership = {
   former: 'former',
 } as const;
 
-export type AnsweredPointExistence = typeof AnsweredPointExistence[keyof typeof AnsweredPointExistence];
-
-
-export const AnsweredPointExistence = {
-  extant: 'extant',
-  lost: 'lost',
-} as const;
-
 /**
- * A lost point a curator has answered, which no reader sees as a result (#544).
+ * A part's withdrawn line a curator has answered, which no reader sees as a result (#544).
  */
 export interface AnsweredPoint {
   /**
+     * The part.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
   id: number;
   /**
-     * The place the point is of, which a correction is written on.
+     * The part, which a correction is written on.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
   placeId: number;
-  /** The part's record where the point is a part's line: a take-back is the record's (ADR-0216). */
-  recordId: number | null;
+  /**
+     * The part's record in the whole: a take-back is the record's (ADR-0216).
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  recordId: number;
   /** @nullable */
   name: string | null;
   /** @nullable */
   externalRef: string | null;
-  /** Null where a later run found the point again and cleared the flag. */
+  /** Null where a later run found the line again and cleared the flag. */
   missingSince: string | null;
   /** @nullable */
   latitude: number | null;
   /** @nullable */
   longitude: number | null;
   sourceMembership: AnsweredPointSourceMembership;
-  existence: AnsweredPointExistence;
+  /** Whether a curator said the part is gone from the world. */
+  gone: boolean;
   decidedAt: string | null;
   /** @nullable */
   note: string | null;
@@ -5468,16 +5454,17 @@ export interface AnsweredPoint {
 }
 
 /**
- * A point a curator turned down (#859).
+ * A part a curator turned down (#859), by its list line.
  */
 export interface RefusedPoint {
   /**
+     * The part's record in the whole, which the take-back names.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
   id: number;
   /**
-     * The place the point is of, which a correction is written on.
+     * The part, which a correction is written on.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
@@ -5496,10 +5483,10 @@ export interface RefusedPoint {
   refusedBy: string | null;
   /** @nullable */
   note: string | null;
-  /** Set where the source has stopped listing the point since it was turned down. */
+  /** Set where the list has stopped giving the line since it was turned down. */
   missingSince: string | null;
   visited: boolean;
-  /** The membership the point is asked through — the first offered one whose run placed it (#1290); its take-back answers through it. */
+  /** The membership the part is asked through (#1290); its take-back answers through it. */
   membershipId: number | null;
 }
 
@@ -6402,14 +6389,6 @@ export interface ReviewQueueItem {
      */
   pending_locations?: number;
   /**
-     * How many of the unread points replace a stored one: a point that moved, not a place that arrived.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  pending_moved_locations?: number;
-  /** The unread point the object's held coordinate would publish with it (#1233): one of `pending_points`, listed first. */
-  coordinates_move_point_id?: number | null;
-  /**
      * How many of the unread works readers already see in another museum.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -6425,7 +6404,7 @@ export interface ReviewQueueItem {
   /** Whether anyone has passed the row. `arrival` items only. */
   curation_state?: string;
   /**
-     * How many points the object still offers.
+     * How many parts a reader is shown of the object, whose lines the list still gives.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
@@ -6911,11 +6890,6 @@ export interface ReviewAnswerDid {
      * @maximum 9007199254740991
      */
   treasures?: number;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  withdrawalsReleased?: number;
   /**
      * Held or claimed fields this answer applied, released or refused, the parts' rows counted with the object's.
      * @minimum -9007199254740991
@@ -7524,14 +7498,6 @@ export const LifecycleStateBodyMembership = {
   former: 'former',
 } as const;
 
-export type LifecycleStateBodyExistence = typeof LifecycleStateBodyExistence[keyof typeof LifecycleStateBodyExistence];
-
-
-export const LifecycleStateBodyExistence = {
-  extant: 'extant',
-  lost: 'lost',
-} as const;
-
 export type LifecycleStateBodyExpectedMembership = typeof LifecycleStateBodyExpectedMembership[keyof typeof LifecycleStateBodyExpectedMembership];
 
 
@@ -7540,69 +7506,18 @@ export const LifecycleStateBodyExpectedMembership = {
   former: 'former',
 } as const;
 
-export type LifecycleStateBodyExpectedExistence = typeof LifecycleStateBodyExpectedExistence[keyof typeof LifecycleStateBodyExpectedExistence];
-
-
-export const LifecycleStateBodyExpectedExistence = {
-  extant: 'extant',
-  lost: 'lost',
-} as const;
-
 export type LifecycleStateBodyExpected = {
   membership: LifecycleStateBodyExpectedMembership;
-  existence: LifecycleStateBodyExpectedExistence;
+  gone: boolean;
   flagged: boolean;
 };
 
 export interface LifecycleStateBody {
   membership?: LifecycleStateBodyMembership;
-  existence?: LifecycleStateBodyExistence;
+  gone?: boolean;
   /** @maxLength 1000 */
   note?: string;
   expected: LifecycleStateBodyExpected;
-}
-
-export type LocationStateResultSourceMembership = typeof LocationStateResultSourceMembership[keyof typeof LocationStateResultSourceMembership];
-
-
-export const LocationStateResultSourceMembership = {
-  present: 'present',
-  former: 'former',
-} as const;
-
-export type LocationStateResultExistence = typeof LocationStateResultExistence[keyof typeof LocationStateResultExistence];
-
-
-export const LocationStateResultExistence = {
-  extant: 'extant',
-  lost: 'lost',
-} as const;
-
-/**
- * A point's lifecycle as a curator's verdict left it.
- */
-export interface LocationStateResult {
-  /** Set when the publication landed and re-placing the object into its regions did not. */
-  placementFailed?: true;
-  /**
-     * Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.
-     * @minItems 1
-     */
-  placementFailedWorldViews?: PlacementFailure[];
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  locationId: number;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  experienceId: number;
-  sourceMembership: LocationStateResultSourceMembership;
-  existence: LocationStateResultExistence;
-  /** Whether a reader sees the point now. A verdict can move it either way, and both axes decide it, so the answer says it rather than leaving a card to work it out. */
-  offeredToReaders: boolean;
 }
 
 export type PartRecordStateResultSourceMembership = typeof PartRecordStateResultSourceMembership[keyof typeof PartRecordStateResultSourceMembership];
@@ -7611,17 +7526,6 @@ export type PartRecordStateResultSourceMembership = typeof PartRecordStateResult
 export const PartRecordStateResultSourceMembership = {
   present: 'present',
   former: 'former',
-} as const;
-
-/**
- * Whether the part still stands in the world: `lost` where a curator said it is gone (the part's standing periods).
- */
-export type PartRecordStateResultExistence = typeof PartRecordStateResultExistence[keyof typeof PartRecordStateResultExistence];
-
-
-export const PartRecordStateResultExistence = {
-  extant: 'extant',
-  lost: 'lost',
 } as const;
 
 /**
@@ -7647,8 +7551,8 @@ export interface PartRecordStateResult {
      */
   experienceId: number;
   sourceMembership: PartRecordStateResultSourceMembership;
-  /** Whether the part still stands in the world: `lost` where a curator said it is gone (the part's standing periods). */
-  existence: PartRecordStateResultExistence;
+  /** Whether the part is gone from the world: a curator said so, and its standing periods are closed. */
+  gone: boolean;
   /** Whether a reader is shown the part now. */
   offeredToReaders: boolean;
 }
@@ -8024,7 +7928,7 @@ export interface AdmissionResult {
   /** Always zero: an override answers no held row, so it leaves none open either. A row holding a proposal keeps its pointer and its own card through an override. */
   heldLeftOpen: 0;
   /**
-     * Points shown to readers now.
+     * Parts of a serial site shown to readers now.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
@@ -8041,12 +7945,6 @@ export interface AdmissionResult {
      * @maximum 9007199254740991
      */
   treasuresPublished: number;
-  /**
-     * Points the source had replaced, no longer shown now that their replacement is.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  withdrawalsReleased: number;
   /** Set when the publication landed and re-placing the object into its regions did not. */
   placementFailed?: true;
   /**
@@ -8777,13 +8675,6 @@ export interface DeclinedPart {
  * What refusing held rows of a gated proposal settled.
  */
 export interface DeclineHeldResult {
-  /** Set when the publication landed and re-placing the object into its regions did not. */
-  placementFailed?: true;
-  /**
-     * Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.
-     * @minItems 1
-     */
-  placementFailedWorldViews?: PlacementFailure[];
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991
@@ -8804,8 +8695,6 @@ export interface DeclineHeldResult {
      * @maximum 9007199254740991
      */
   heldLeftOpen: number;
-  /** The unread point turned down with the object's coordinate, being the same move (#1233), or null. */
-  movedPointRefused: number | null;
 }
 
 export type ChooseViewsBodyChoicesItemField = typeof ChooseViewsBodyChoicesItemField[keyof typeof ChooseViewsBodyChoicesItemField];
@@ -9180,7 +9069,7 @@ export interface RefuseContentsBody {
      * @items.maximum 2147483647
      * @items.exclusiveMinimum 0
      */
-  locationIds?: number[];
+  recordIds?: number[];
   /**
      * @minItems 1
      * @maxItems 2000
@@ -9256,7 +9145,7 @@ export interface UnrefuseContentsResult {
      * @items.minimum -9007199254740991
      * @items.maximum 9007199254740991
      */
-  locationIds: number[];
+  recordIds: number[];
   /**
      * Exactly which works came back, by treasure id.
      * @items.minimum -9007199254740991
@@ -9366,12 +9255,6 @@ export interface PublishedWaitingObject {
      * @maximum 9007199254740991
      */
   treasuresPublished: number;
-  /**
-     * Points the source had replaced whose old pin this took off the map.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  withdrawalsReleased: number;
   /** The publication landed and re-placing the object into its regions did not. */
   placementFailed?: true;
   /**
@@ -9444,7 +9327,7 @@ export interface PublishExperienceBody {
      * @items.maximum 2147483647
      * @items.exclusiveMinimum 0
      */
-  locationIds?: number[];
+  recordIds?: number[];
   /**
      * @minItems 1
      * @maxItems 2000
@@ -9528,7 +9411,7 @@ export interface PublishResult {
      */
   heldLeftOpen: number;
   /**
-     * Points shown to readers now.
+     * Parts of a serial site shown to readers now.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
@@ -9545,12 +9428,6 @@ export interface PublishResult {
      * @maximum 9007199254740991
      */
   treasuresPublished: number;
-  /**
-     * Points the source had replaced, no longer shown now that their replacement is.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  withdrawalsReleased: number;
   /** Set when the publication landed and re-placing the object into its regions did not. */
   placementFailed?: true;
   /**
@@ -9934,12 +9811,6 @@ export interface PartLineMoved {
   reference: string;
   /** Another source still names the place the line left, so a curator's refusal keeps it out. */
   keptOut: boolean;
-  /**
-     * How many of the line's points moved with it.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  points: number;
   /**
      * The move's history row on the whole, which an Undo names (undoes).
      * @minimum -9007199254740991
@@ -16206,46 +16077,6 @@ return apiFetch<ExperienceStateResult>(getPostExperiencesByIdStateUrl(id),
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(placeStateBody)
-  }
-);}
-
-
-
-export const getPostExperiencesLocationsByLocationIdStateUrl = (locationId: number,) => {
-
-
-
-
-  return `/api/experiences/locations/${encodeURIComponent(String(locationId))}/state`
-}
-
-/**
- * Requires a curator or an admin.
- * @summary Record whether one point the source stopped offering is former, lost or a false alarm
- */
-export const postExperiencesLocationsByLocationIdState = async (locationId: number,
-    lifecycleStateBody: LifecycleStateBody, options?: Parameters<typeof apiFetch>[1]): Promise<LocationStateResult> => {
-
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return apiFetch<LocationStateResult>(getPostExperiencesLocationsByLocationIdStateUrl(locationId),
-  {
-    ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(lifecycleStateBody)
   }
 );}
 

@@ -125,16 +125,16 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
     expect(actRows(act('published', { fields: [], parts: [] }, 'Squares & streets'))[0])
       .toEqual({ fact: 'Squares & streets', before: 'Waiting', after: 'Shown to readers' });
   });
-  it("shows what taking the source's value did beside the field: a pin moved back, a credit dropped", () => {
+  it("shows what taking the source's value did beside the field: a credit dropped", () => {
     const rows = actRows(act('accepted_source', {
       fields: [{ field: 'image_url', applied: 'https://commons.wikimedia.org/wiki/Special:FilePath/A.jpg' }],
-      movedPoints: [14700], releasedCredit: true,
+      releasedCredit: true,
     }));
-    expect(rows.map((r) => r.note)).toEqual(expect.arrayContaining(['1 point moved back to the source’s coordinate', 'Picture credit dropped with it']));
+    expect(rows.map((r) => r.note)).toEqual(expect.arrayContaining(['Picture credit dropped with it']));
   });
 
   it('reads a publication of contents alone as what it released, never as the place appearing', () => {
-    const rows = actRows(act('published', { scope: 'contents', fields: [], locations: 2, treasures: 0, withdrawalsReleased: 0 }, 'World Heritage Sites'));
+    const rows = actRows(act('published', { scope: 'contents', fields: [], locations: 2, treasures: 0 }, 'World Heritage Sites'));
     expect(rows.find((r) => r.after === 'Shown to readers')).toBeUndefined();
     expect(rows.map((r) => r.note)).toEqual(['2 points now visible']);
   });
@@ -188,16 +188,15 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
     // declineHeldController's details, as for the Sacred City of Caral-Supe's website.
     const withFields = actRows(act('declined_held', {
       fields: [{ field: 'metadata.website', declined: 'http://www.caralperu.gob.pe/nueva/principal_ing.html' }],
-      parts: [], fromSyncLogId: 426, heldLeftOpen: 2, movedPointRefused: 14700,
+      parts: [], fromSyncLogId: 426, heldLeftOpen: 2,
     }));
     expect(withFields.map((r) => r.note)).toEqual([
       'Turned down the run’s: http://www.caralperu.gob.pe/nueva/principal_ing.html',
-      'The moved point turned down with it',
       '2 still waiting on this card',
     ]);
     const partsAlone = act('declined_held', {
       fields: [], parts: [{ name: 'Torre del Oro', field: 'image_url', declined: 'https://commons.wikimedia.org/wiki/Special:FilePath/T.jpg' }],
-      fromSyncLogId: 427, heldLeftOpen: 0, movedPointRefused: null,
+      fromSyncLogId: 427, heldLeftOpen: 0,
     });
     expect(actRows(partsAlone)).toHaveLength(1);
     expect(actRows(partsAlone)[0].fact).toMatch(/^Torre del Oro · /);

@@ -65,30 +65,16 @@ import type { GroupStagings } from './crowding/crowdedGroups';
 /**
  * What to add to "nothing here has changed what visitors see", which is not always true.
  *
- * Two kinds are exceptions, for opposite reasons, and both have to be named when they are
- * on the page — a promise a curator can see a counter-example to on the same screen is
- * worse than no promise. A refusal was never shown at all; a withdrawn point *was*, and
- * stopped being the moment the run marked it, since the queue asks only about points whose
- * `missing_since` is set and whose row a reader could reach. The other kinds are genuinely
- * exempt: an object flagged `missing` still reads as ordinary everywhere (ADR-0022, and
- * `offeredLocationSql`'s note in `backend/src/db/readerPredicates.ts` on why a *location* is
- * filtered on the same flag where an experience is not).
- *
- * A clause per kind rather than one covering both, because they are different facts and a
- * curator with only one of them on screen should not be told about the other.
+ * One kind is an exception, and it has to be named when it is on the page — a promise a
+ * curator can see a counter-example to on the same screen is worse than no promise: a
+ * refusal was never shown at all. The other kinds are genuinely exempt: an object flagged
+ * `missing` still reads as ordinary everywhere (ADR-0022), and so does a part whose line
+ * the list withdrew, until a curator answers (ADR-0216, `partRecordShownSql` in
+ * `backend/src/db/readerPredicates.ts`).
  */
 export function visibilityCaveat(kinds: Set<RowKind>): string {
-  const clauses: string[] = [];
-  if (kinds.has('withdrawn')) {
-    clauses.push('the places an object lost outside a serial site, which readers stopped seeing'
-      + ' when the run noticed');
-  }
-  if (kinds.has('refused')) {
-    clauses.push('the rows our own rule for a list turned down, which are hidden already'
-      + ' and say why');
-  }
-  if (clauses.length === 0) return '.';
-  return `, except ${clauses.join(', and ')}.`;
+  if (!kinds.has('refused')) return '.';
+  return ', except the rows our own rule for a list turned down, which are hidden already and say why.';
 }
 
 /**

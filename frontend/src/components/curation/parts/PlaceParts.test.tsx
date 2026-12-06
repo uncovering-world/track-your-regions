@@ -187,8 +187,8 @@ describe('moving a list line to the place it names (#2527)', () => {
     place: place(44213, 'Rotunda', 'Places of worship'), distance_m: 151, near_name: 'Arch of Galerius and Rotunda',
     taken: null, kept_out: false, also_part_of: null,
   };
-  const moved = (fromId: number, toId: number, points = 1, logId = 7001) => ({
-    wholeId: THESSALONIKI, fromId, toId, reference: '456-002', keptOut: false, points, logId,
+  const moved = (fromId: number, toId: number, logId = 7001) => ({
+    wholeId: THESSALONIKI, fromId, toId, reference: '456-002', keptOut: false, logId,
   });
 
   beforeEach(() => {
@@ -234,14 +234,6 @@ describe('moving a list line to the place it names (#2527)', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Replace with…' }));
     expect(await screen.findByText('Holds a line of the list already')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Move the line here' })).not.toBeInTheDocument();
-  });
-
-  it('says so when the line\'s point stayed where it was', async () => {
-    mockedReplace.mockResolvedValue(moved(15409, 44213, 0));
-    show(THESSALONIKI);
-    fireEvent.click(await screen.findByRole('button', { name: 'Replace with…' }));
-    fireEvent.click(await screen.findByRole('button', { name: 'Move the line here' }));
-    expect(await screen.findByText(/Its point stayed where it was\./)).toBeInTheDocument();
   });
 });
 

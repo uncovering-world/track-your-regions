@@ -23,7 +23,7 @@ vi.mock('../../api/curation', () => ({
   setExperienceState: vi.fn(),
   setExperienceStanding: vi.fn(),
   setExperienceAdmission: vi.fn(),
-  setLocationState: vi.fn(),
+  setPartRecordState: vi.fn(),
   acceptSourceValue: vi.fn(),
   declineSourceValue: vi.fn(),
   declineHeld: vi.fn(),

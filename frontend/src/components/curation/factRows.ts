@@ -89,12 +89,6 @@ export interface FactSubject {
   /** Opens the part where it can be looked at: a point on the map, a work with its picture. */
   onOpen?: () => void;
   /**
-   * The unread point this group is, where the group is a point the source moved
-   * rather than a held field (`movedPointGroups.ts`): its answer publishes or
-   * turns down that point by id, not a held proposal.
-   */
-  movedPointId?: number;
-  /**
    * The way out to the source a part's heading offers (#1777): a work's stored Wikipedia
    * article, its words naming its language ("Wikipedia (Deutsch)", #2717), or, where it
    * has none, its Wikidata item. A place offers its item where its reference is one.

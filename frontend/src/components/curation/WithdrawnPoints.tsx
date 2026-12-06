@@ -2,8 +2,8 @@
  * The parts of an object the source stopped offering, one verdict each — and, below the
  * card that asks, the list of the verdicts already given.
  *
- * A withdrawn point has been recorded since ADR-0022 and asked about nowhere: the row
- * carries `missing_since`, every reader-facing read hides it, and no screen said so. The
+ * A withdrawn line has been recorded since ADR-0022 and asked about nowhere: the part's
+ * record in its whole carries `missing_since`, and no screen said so. The
  * catalogue's first one was marked on 2026-08-10 and had no screen to be answered on
  * until this card — which is the gap, rather than the count.
  *
@@ -47,7 +47,7 @@ import {
   Alert, Box, Button, Card, CardContent, Divider, Stack, TextField, Typography,
 } from '@mui/material';
 import PlaceIcon from '@mui/icons-material/Place';
-import { setLocationState, setPartRecordState, type PlacementFailure } from '../../api/curation';
+import { setPartRecordState } from '../../api/curation';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { formatDateTime } from '../../utils/dateFormat';
 import { claimLabel } from '../../utils/placeClaims';
@@ -61,7 +61,7 @@ import type { PlaceToCorrect } from '../shared/PointCorrection';
 import { HelpHint } from './HelpHint';
 import { displayNameOf } from '../../utils/displayName';
 import { LOCATION_UNCHANGED_METERS } from '@tyr/shared/moves';
-import type { Existence, SourceMembership } from '@tyr/shared/lifecycle';
+import type { SourceMembership } from '@tyr/shared/lifecycle';
 
 type WithdrawnPoint = NonNullable<ReviewQueueItem['withdrawn_points']>[number];
 
@@ -106,18 +106,6 @@ function correctionFor(
 }
 
 /**
- * Where a verdict on a line is written: a part's line the list withdrew on the
- * part's record (ADR-0216), any other on its point.
- */
-function verdictOn(
-  item: ReviewQueueItem,
-  line: { id: number; recordId?: number | null },
-  decision: Parameters<typeof setLocationState>[1],
-): Promise<{ placementFailed?: true; placementFailedWorldViews?: PlacementFailure[] }> {
-  return line.recordId != null ? setPartRecordState(item.id, line.recordId, decision) : setLocationState(line.id, decision);
-}
-
-/**
  * A distance a person reads, not a float: 1 cm and 40 km are both "how far".
  *
  * Whole units, so what it prints is not what was measured — Bilbao's 1.2 cm arrives as
@@ -125,14 +113,6 @@ function verdictOn(
  * decision this serves is a corrected coordinate against a real move, and no arm of that
  * turns on a millimetre.
  */
-/**
- * A withdrawn line's key on the card: a part's line is its record and a
- * point is its own row, two id spaces that may hold the same number.
- */
-export function lineKey(point: Pick<WithdrawnPoint, 'id' | 'recordId'>): string {
-  return point.recordId != null ? `record-${point.recordId}` : `point-${point.id}`;
-}
-
 function distanceLabel(metres: number): string {
   if (metres < 1) return `${Math.round(metres * 100)} cm`;
   if (metres < 1000) return `${Math.round(metres)} m`;
@@ -166,15 +146,13 @@ export function withdrawalStory(point: WithdrawnPoint, offeredLocations: number)
       + 'rather than went. Readers already see the new spot.';
   }
   if (offeredLocations === 0) {
-    return 'Nothing replaced it, and the object has no other place left — so it is now on no '
-      + 'map at all.';
+    return 'Nothing replaced it, and the list gives no other part of the object any more.';
   }
   return 'Nothing replaced it: the source’s list is one part shorter than it was.';
 }
 
 const HELP = 'A run offered the object without this part, so it was marked, not deleted, and every visit '
-  + 'to it is kept. A serial site’s part stays on the map until you answer "dropped" or "no longer exists". '
-  + 'Any other place was hidden when it was marked, and only "false alarm" shows it again.';
+  + 'to it is kept. The part stays on the map until you answer "dropped" or "no longer exists".';
 
 /**
  * One point, one answer.
@@ -197,19 +175,19 @@ function PointVerdict({ item, point, answer, settles, onDone }: {
   const [showMap, setShowMap] = useState(false);
   const hasPoint = typeof point.latitude === 'number' && typeof point.longitude === 'number';
 
-  const decide = (decision: { membership?: SourceMembership; existence?: Existence }, said: string) => answer.press({
+  const decide = (decision: { membership?: SourceMembership; gone?: boolean }, said: string) => answer.press({
     said: settles ? said : undefined,
-    send: () => verdictOn(item, point, {
+    send: () => setPartRecordState(item.id, point.recordId, {
       ...decision,
       note: note || undefined,
-      // The point as this card is showing it. Compared under the write lock, which is
+      // The record as this card is showing it. Compared under the write lock, which is
       // the only thing that tells a card drawn before someone else answered from a
       // correction made with the current state in view — and the second has to stay
       // possible, or one mis-click removes a part from the product for good.
-      expected: { membership: 'present', existence: 'extant', flagged: true },
+      expected: { membership: 'present', gone: false, flagged: true },
     }),
     // The reply is read, not discarded: a verdict can commit while re-placing the
-    // point fails, and then it is on the map (or off it) with the regions disagreeing
+    // object fails, and then it is on the map (or off it) with the regions disagreeing
     // — a state a curator can report to an admin and nobody can guess from a card
     // that simply closed. `publishOutcomeFor` does the same for a publication.
     outcome: data => placementNotice(item, data),
@@ -294,13 +272,13 @@ function PointVerdict({ item, point, answer, settles, onDone }: {
           variant="outlined"
           color="warning"
           busy={answer.busy}
-          onClick={() => decide({ existence: 'lost' }, SAID.lost)}
+          onClick={() => decide({ gone: true }, SAID.lost)}
         >
           It no longer exists
         </AnswerButton>
-        {/* Last and quietest of the three, because it is the one answer that changes what
-            a visitor sees — and the honest label has to say that the source may disagree
-            again on its next run. */}
+        {/* Last and quietest of the three, because it is the one answer that leaves the
+            part on the map against the source's list — and the honest label has to say
+            that the source may disagree again on its next run. */}
         <AnswerButton
           variant="text"
           busy={answer.busy}
@@ -340,7 +318,7 @@ export function WithdrawnCard({ item, onDone }: {
           </Typography>
         )}
         {points.map((point, index) => (
-          <Box key={lineKey(point)}>
+          <Box key={point.recordId}>
             {index > 0 && <Divider sx={{ mb: 2 }} />}
             <PointVerdict item={item} point={point} answer={answer} settles={points.length === 1} onDone={onDone} />
           </Box>
@@ -362,33 +340,30 @@ export function WithdrawnCard({ item, onDone }: {
 type AnsweredPoint = NonNullable<ReviewQueueItem['answered_points']>[number];
 
 /**
- * Whether one take-back would put the point back in front of readers.
+ * Whether one take-back would put the part back in front of readers.
  *
- * The endpoint's own two rules read forward: a reader sees a point where the withdrawal
- * flag is clear and nothing has declared it gone (`offeredLocationSql`), and the flag is
- * cleared by exactly one thing — an answer that leaves both axes clean. Repeated here
- * rather than shared: on the server the rule is SQL (`offeredLocationSql`), which
+ * The server's rule read forward: a reader sees a part whose record is not judged
+ * `former` and which nobody has declared gone (`partRecordShownSql` in
+ * `backend/src/db/readerPredicates.ts`); the record's withdrawal mark alone hides
+ * nothing. Repeated here rather than shared: on the server the rule is SQL, which
  * `@tyr/shared` cannot hold.
  *
- * It has to be computed rather than assumed, because the two verdicts do not behave alike
- * and neither does one taken back. Taking `lost` off a point whose `former` still stands
- * leaves it hidden — the flag holds it — while taking it off a point the source has since
- * offered again reveals it, the flag being clear already. A card promising one where the
- * other happens is wrong about the only thing a curator is deciding.
+ * It has to be computed rather than assumed, because the two verdicts are independent:
+ * taking `gone` off a part whose `former` still stands leaves it hidden, while taking it
+ * off a part whose listing stands reveals it. A card promising one where the other
+ * happens is wrong about the only thing a curator is deciding.
  */
-export function wouldReveal(point: AnsweredPoint, axis: 'membership' | 'existence'): boolean {
+export function wouldReveal(point: AnsweredPoint, axis: 'membership' | 'gone'): boolean {
   const membership = axis === 'membership' ? 'present' : point.sourceMembership;
-  const existence = axis === 'existence' ? 'extant' : point.existence;
-  const flagClear = (membership === 'present' && existence === 'extant')
-    || point.missingSince === null;
-  return flagClear && existence !== 'lost';
+  const gone = axis === 'gone' ? false : point.gone;
+  return membership === 'present' && !gone;
 }
 
 /**
  * The two verdicts a point can be carrying, and the way back from each.
  *
  * One at a time, because they are independent claims and a curator may want only one of
- * them undone: `former` is about the source's list, `lost` about the world. The labels
+ * them undone: `former` is about the source's list, `gone` about the world. The labels
  * are the ones the product uses for the same act on an object — "It is still listed",
  * "It does still exist" — so the same correction reads the same wherever it is made.
  */
@@ -401,11 +376,11 @@ const TAKE_BACK = [
     decision: { membership: 'present' as const },
   },
   {
-    axis: 'existence' as const,
-    holds: (p: AnsweredPoint) => p.existence === 'lost',
+    axis: 'gone' as const,
+    holds: (p: AnsweredPoint) => p.gone,
     recorded: 'Recorded as no longer existing',
     label: 'It does still exist',
-    decision: { existence: 'extant' as const },
+    decision: { gone: false },
   },
 ];
 
@@ -417,11 +392,10 @@ const TAKE_BACK = [
  * `reviewQueueContents.ts` says why), and "a curator" is the honest form of that —
  * somebody decided, and who is not this reader's to see.
  *
- * The note is the opposite: it comes off `state_note`, which carries no region, so this
- * reader sees wording whose *act* they cannot open. That is why the help text does not
- * promise the history keeps it unconditionally — the log row holding it is dropped by
- * `getCurationLog` for exactly the reader whose card says "a curator", and a promise is
- * worse than none where the person it is made to is the one it fails for.
+ * The note comes off the same log row under the same scope, so a reader whose card says
+ * "a curator" sees no note either. That is why the help text does not promise the history
+ * keeps the wording unconditionally: a promise is worse than none where the person it is
+ * made to is the one it fails for.
  */
 export function answeredLine(point: AnsweredPoint): string {
   const when = point.decidedAt ? ` on ${formatDateTime(point.decidedAt)}` : '';
@@ -456,15 +430,15 @@ function AnsweredVerdict({ item, point, answer, onDone }: {
   const [showMap, setShowMap] = useState(false);
   const hasPoint = typeof point.latitude === 'number' && typeof point.longitude === 'number';
 
-  const takeBack = (decision: { membership?: SourceMembership; existence?: Existence }) => answer.press({
-    send: () => verdictOn(item, point, {
+  const takeBack = (decision: { membership?: SourceMembership; gone?: boolean }) => answer.press({
+    send: () => setPartRecordState(item.id, point.recordId, {
       ...decision,
-      // The row as this card is showing it, both axes and the flag. Compared under
+      // The record as this card is showing it, both axes and the flag. Compared under
       // the write lock, and it is the whole of what stops a card drawn before a run
-      // re-listed the point from undoing a verdict its author never saw.
+      // re-listed the part from undoing a verdict its author never saw.
       expected: {
         membership: point.sourceMembership,
-        existence: point.existence,
+        gone: point.gone,
         flagged: point.missingSince !== null,
       },
     }),
@@ -533,8 +507,8 @@ function AnsweredVerdict({ item, point, answer, onDone }: {
             {verdict.label}
           </AnswerButton>
           {/* What the click does to what a visitor sees, said before it is clicked. The
-              two verdicts differ here and so does one taken back: undoing a `lost` while
-              a `former` still stands leaves the point hidden, and a card that promised
+              two verdicts differ here and so does one taken back: undoing `gone` while
+              a `former` still stands leaves the part hidden, and a card that promised
               the map would get it back would be wrong about the whole decision. */}
           <Typography variant="caption" color="text.secondary">
             {wouldReveal(point, verdict.axis)

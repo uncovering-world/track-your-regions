@@ -14,7 +14,6 @@ import { fieldLabel as fieldWord } from '../curation/fieldMeaning';
 import { admissionLine, recordedWhy } from '../curation/admissionWords';
 import { typeLabelFor } from '../../utils/experienceTypes';
 import { heritageValueText } from '../../utils/heritageWords';
-import { plural } from '../../utils/plural';
 import { datedEndLine, formatLogDetails, logValue as clippedValue, reconciledLines, releasedContents } from './curationLog';
 
 /** A value whole: an audit table compares two values, and a clipped pair can read the same. */
@@ -111,11 +110,7 @@ function sourceTaken(_act: Act, d: Record<string, unknown>): ActRow[] {
     ? { fact: fieldLabel(String(e.field)), note: 'The source’s value, at the next sync' }
     : { fact: fieldLabel(String(e.field)), before: null, after: factValue(String(e.field), e.applied) }));
   rows.push(...reconciledRows(d));
-  // What taking it did beside the field: a pin handed back with a coordinate, a credit dropped with a picture.
-  const moved = Array.isArray(d.movedPoints) ? d.movedPoints.length : 0;
-  const handed = Array.isArray(d.releasedPoints) ? d.releasedPoints.length : 0;
-  if (moved > 0) rows.push({ fact: null, note: `${plural(moved, 'point')} moved back to the source’s coordinate` });
-  else if (handed > 0) rows.push({ fact: null, note: `${plural(handed, 'point')} handed back to the source` });
+  // What taking it did beside the field: a credit dropped with a picture.
   if (d.releasedCredit) rows.push({ fact: null, note: 'Picture credit dropped with it' });
   return rows;
 }
@@ -123,8 +118,8 @@ function sourceTaken(_act: Act, d: Record<string, unknown>): ActRow[] {
 /**
  * A source's or a gated run's proposal turned down, per field, and for a run's
  * the fields of a serial site's parts and a museum's works ("Torre del Oro ·
- * Picture"), the moved point turned down with a coordinate (ADR-0083) and what
- * the card still holds open: nothing else in the history records those.
+ * Picture"), and what the card still holds open: nothing else in the history
+ * records those.
  */
 function turnedDown(act: Act, d: Record<string, unknown>): ActRow[] {
   const whose = act.action === 'declined_source' ? 'source’s' : 'run’s';
@@ -133,7 +128,6 @@ function turnedDown(act: Act, d: Record<string, unknown>): ActRow[] {
     if (part.field === undefined) continue;
     rows.push({ fact: `${text(part.name) ?? 'A part'} · ${fieldLabel(String(part.field))}`, note: `Turned down the ${whose}: ${logValue(part.declined)}` });
   }
-  if (typeof d.movedPointRefused === 'number') rows.push({ fact: null, note: 'The moved point turned down with it' });
   if (typeof d.heldLeftOpen === 'number' && d.heldLeftOpen > 0) rows.push({ fact: null, note: `${d.heldLeftOpen} still waiting on this card` });
   return rows;
 }

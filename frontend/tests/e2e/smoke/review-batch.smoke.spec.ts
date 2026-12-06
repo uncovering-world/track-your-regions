@@ -3,8 +3,8 @@ import { expect, test, type Page } from '@playwright/test';
 // Mirrors backend/src/db/seed/e2eFixture.ts — keep in sync.
 const CURATOR = { email: 'curator@e2e.test', password: 'e2e-curator-password' };
 const ARRIVALS = ['Testland Minster', 'Testland Chapel'];
-/** The point the fixture seeds already turned down, under a place readers can see. */
-const REFUSED_POINT = 'Testland Aqueduct — north arch';
+/** The part the fixture seeds already turned down, under a site readers can see. */
+const REFUSED_PART = 'Testland Aqueduct — north arch';
 
 /** Sign in through the dialog a person uses, so the spec exercises the same door. */
 async function signIn(page: Page) {
@@ -44,7 +44,7 @@ test.describe('Review batch @smoke', () => {
   test('a curator accepts a page of arrivals at once', async ({ page }) => {
     await signIn(page);
     // Both arrivals are questions, and each row carries its box.
-    // The fixture's turned-down point is not one of them: a refused part is
+    // The fixture's turned-down part is not one of them: a refused part is
     // invisible to the queue, which is what the mark is for.
     for (const name of ARRIVALS) {
       await expect(page.getByRole('checkbox', { name: `Select ${name}` })).toBeVisible();
@@ -57,8 +57,9 @@ test.describe('Review batch @smoke', () => {
     await bar.getByRole('button', { name: 'Accept the proposed changes' }).click();
 
     // The line afterwards, and the list emptied behind it: two objects nobody
-    // had passed are visible to readers now, each with its one point.
-    await expect(page.getByText('2 objects published. 2 points now visible.')).toBeVisible();
+    // had passed are visible to readers now. Neither is a serial site, so no
+    // part of either is published with it and the line counts no points.
+    await expect(page.getByText('2 objects published.', { exact: true })).toBeVisible();
     await expect(page.getByText('Nothing waiting. Every flagged object has been answered.')).toBeVisible();
     await expect(bar).not.toBeVisible();
   });
@@ -71,13 +72,13 @@ test.describe('Review batch @smoke', () => {
    * which is what lets the test before this one assert that nothing is waiting.
    * Asking about it again puts a question back, and that is the proof.
    */
-  test('a curator asks again about a point they had turned down', async ({ page }) => {
+  test('a curator asks again about a part they had turned down', async ({ page }) => {
     await signIn(page);
 
     // Collapsed at the foot, counted in the unit its label names.
     await page.getByRole('button', { name: /show the points and works you have turned down \(1\)/i })
       .click();
-    await expect(page.getByText(REFUSED_POINT)).toBeVisible();
+    await expect(page.getByText(REFUSED_PART)).toBeVisible();
 
     await page.getByRole('button', { name: 'Ask about it again' }).click();
 

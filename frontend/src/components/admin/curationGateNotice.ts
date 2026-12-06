@@ -59,33 +59,6 @@ function staleClause(published: PublishWaitingResult['published']): string[] {
 }
 
 /**
- * Old pins this release took off the map, which nothing else in the reply mentions.
- *
- * Publishing a visible object's unread points releases the withdrawals deferred
- * behind them, so a point a reader could see yesterday stops being shown at this
- * moment and nowhere else records when. The single-object notice has said this since
- * the publish endpoint landed; the batch is the form where it matters more, because
- * the alternative to this sentence is opening forty objects' histories.
- *
- * Both units are named, and that is not decoration: the points are what changed and the
- * objects are where to look, so a sentence carrying a point count over a truncated
- * object list would leave "and 3 more" ambiguous between the two — which is exactly
- * what the sibling clauses avoid by counting objects and listing objects.
- */
-function withdrawalClause(published: PublishWaitingResult['published']): string[] {
-  const withObjects = published.filter(o => o.withdrawalsReleased > 0);
-  if (withObjects.length === 0) return [];
-  const total = withObjects.reduce((n, o) => n + o.withdrawalsReleased, 0);
-  if (withObjects.length === 1) {
-    return [`${plural(total, 'replaced point')} in ${withObjects[0].name} no longer shown.`];
-  }
-  const names = withObjects.map(o => o.name);
-  const rest = names.length > 5 ? ` and ${names.length - 5} more` : '';
-  return [`${plural(total, 'replaced point')} in ${plural(names.length, 'object')} `
-    + `no longer shown — ${names.slice(0, 5).join(', ')}${rest}.`];
-}
-
-/**
  * What became visible, in the terms a reader would notice it in.
  *
  * "40 objects published" is a count of acts, not of what a visitor gains: a museum
@@ -119,16 +92,15 @@ function releasedClause(published: PublishWaitingResult['published']): string[] 
  * clause testable on its own and the whole under the complexity limit.
  *
  * The order is the single-object notice's, for the reader who sees both: what became
- * visible, then what stopped being shown, then everything that did not happen. A batch
- * has clauses no single publish has — a refusal there *is* the outcome rather than a
- * clause of one — and they all belong in that last group: put anywhere earlier they
- * interleave a failure between the two halves of what the release actually did.
+ * visible, then everything that did not happen. A batch has clauses no single publish
+ * has — a refusal there *is* the outcome rather than a clause of one — and they all
+ * belong in that last group: put earlier they wedge a failure into the account of what
+ * the release actually did.
  */
 export function noticeFor(result: PublishWaitingResult): string {
   const parts = [
     openingClause(result),
     ...releasedClause(result.published),
-    ...withdrawalClause(result.published),
     ...refusalClauses(result.refused),
   ];
   parts.push(...outOfScopeClause(result.outOfScope));
