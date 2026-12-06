@@ -311,6 +311,7 @@ describe('review address', () => {
         'merge-proposals': 'merge-proposals:7', 'pin-question': 'pin-question:8', 'visit-question': 'visit-question:9',
         'approximate-points': 'approximate-points:10', 'approximate-unhinted': 'approximate-unhinted:11',
         'find-sites': 'find-sites:12', 'held-periods': 'held-periods:939', 'time-proposals': 'time-proposals:13575',
+        'hand-placements': 'hand-placements:4412',
       };
       for (const row of Object.values(rows)) {
         expect(parseReviewUrl(`?row=${row}`).row).toBe(row);

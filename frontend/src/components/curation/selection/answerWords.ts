@@ -42,7 +42,8 @@ export type AnswerableKind =
   | 'arrival' | 'held' | 'contents' | 'conflicts' | 'sources' | 'refused' | 'missing' | 'withdrawn' | 'component-items'
   | 'merge-proposals' | 'pin-question' | 'visit-question' | 'approximate-points' | 'approximate-unhinted' | 'find-sites'
   | 'held-periods'
-  | 'time-proposals';
+  | 'time-proposals'
+  | 'hand-placements';
 
 export interface AnswerWords {
   /** What the row proposes, as the bar's expansion states it. */
@@ -162,6 +163,12 @@ export const ANSWER_WORDS: Record<AnswerableKind, AnswerWords> = {
     accept: 'Answer them on each card',
     reject: 'Answer them on each card',
   },
+  // Where a placement goes is a region picked on its card (#2652): the server refuses both.
+  'hand-placements': {
+    proposes: 'say where a place placed by hand goes once an admin changed its region',
+    accept: 'Answer them on each card',
+    reject: 'Answer them on each card',
+  },
 };
 
 /** The plural noun the bar counts a kind by. */
@@ -183,6 +190,7 @@ export const KIND_NOUN: Record<AnswerableKind, [string, string]> = {
   'find-sites': ['site a run proposed finds for', 'sites a run proposed finds for'],
   'held-periods': ['place whose dates a source reads otherwise', 'places whose dates a source reads otherwise'],
   'time-proposals': ['place OpenStreetMap says is closed or seasonal', 'places OpenStreetMap says are closed or seasonal'],
+  'hand-placements': ['place placed by hand in a changed region', 'places placed by hand in a changed region'],
 };
 
 /**

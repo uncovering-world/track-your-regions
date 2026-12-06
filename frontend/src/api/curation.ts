@@ -15,7 +15,7 @@ import type {
   ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, MergeProposalTakenBack, MergeUndone, NearbyPictures, AdmissionPinHandedBack, AdmissionPins, PinQuestionAnswered, PointHintSuggestions, PointItemTakenBack, PublishResult,
   ViewsChosen, ViewSuggestions, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswered, RefuseArrivalResult, RefuseContentsResult, RegionMembershipResult, UnrefuseContentsResult, WorkEditResult,
   WebsiteChecks, PointNamesakesAnswer, KeptOutOfKind, KindAddedToPlace, ArrivalAnsweredWithKind, PlaceKindStandings, PictureClasses,
-  CommemorationCandidate, ExperienceStandingResult, HeldPeriodAnswered, PlaceStanding,
+  CommemorationCandidate, ExperienceStandingResult, HeldPeriodAnswered, PlaceStanding, HandPlacementAnswered,
 } from './client.generated';
 import {
   deleteExperiencesByIdAssignByRegionId, deleteExperiencesByIdRemoveFromRegionByRegionId,
@@ -27,7 +27,7 @@ import {
   postExperiencesByIdMergeProposals, type AnswerMergeProposalsBody, postExperiencesByIdMergeProposalSuggestions,
   postExperiencesByIdVisitSuggestion, postExperiencesByIdVisitQuestion, type VisitQuestionAnswerBody,
   getExperiencesByIdStanding, postExperiencesByIdStanding, type PlaceStandingBody, postExperiencesByIdHeldPeriods,
-  type HeldPeriodAnswerBody,
+  type HeldPeriodAnswerBody, postExperiencesByIdHandPlacements, type HandPlacementAnswerBody,
   postExperiencesByIdKindSuggestion, postExperiencesByIdPlannedKindAnswer, type PlannedKindAnswerBody,
   getExperiencesByIdKinds, postExperiencesByIdKeepOut, type KeepOutOfKindBody,
   postExperiencesByIdKinds, type AddToKindBody, postExperiencesByIdArrivalKind, type ArrivalKindBody,
@@ -67,6 +67,7 @@ export type {
   CommemorationCandidate, EditExperienceBodyCommemoratesItem, EditExperienceBodyMakersItem,
   ExperienceStandingResult, HeldPeriod, HeldPeriodAnswerBody, HeldPeriodAnswered,
   PlaceStanding, PlaceStandingBody,
+  HandPlacement, HandPlacementAnswerBody, HandPlacementAnswered, HandPlacementChangeAct, HandPlacementOffersItem,
 } from './client.generated';
 
 /**
@@ -487,6 +488,15 @@ export async function assignExperienceToRegion(
   body: AssignExperienceBody,
 ): Promise<RegionMembershipResult> {
   return postExperiencesByIdAssign(experienceId, body);
+}
+
+/**
+ * Answer a hand placement an admin's region edit moved (#2652): keep it in the
+ * region it moved to, put it in one of the regions offered, or leave it out of
+ * that world view.
+ */
+export async function answerHandPlacement(experienceId: number, body: HandPlacementAnswerBody): Promise<HandPlacementAnswered> {
+  return postExperiencesByIdHandPlacements(experienceId, body);
 }
 
 /**

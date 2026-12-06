@@ -18,7 +18,7 @@
 
 import { useState, type ReactNode } from 'react';
 import {
-  Box, Button, Card, CardContent, Checkbox, FormControlLabel, Link, Stack, Typography,
+  Box, Card, CardContent, Checkbox, FormControlLabel, Link, Stack, Typography,
 } from '@mui/material';
 import {
   CLOSURE_CONFIRM_REASON_CODES, SEASON_CONFIRM_REASON_CODES, TIME_PROPOSAL_REFUSE_REASON_CODES,
@@ -32,7 +32,7 @@ import { useReviewAnswer, type ReviewAnswer } from '../../hooks/useReviewAnswer'
 import { formatApproximateDate } from '../../utils/dateFormat';
 import { safeHref } from '../../utils/safeHref';
 import { AnswerButton, AnswerRefusal } from '../shared/AnswerButton';
-import { AnswerChoice, ReasonPick, saveLabel, type PickedReason } from '../shared/ReasonPick';
+import { AnswerChoice, NotSure, ReasonPick, saveLabel, type PickedReason } from '../shared/ReasonPick';
 import { ClosureEndFields, ClosureReasonField, endOf, SeasonMonthsFields, type PickedEnd } from '../shared/ClosureFields';
 import { CheckedWebsite } from './CheckedWebsite';
 import { ReadFold } from './ReadFold';
@@ -140,12 +140,6 @@ function Step({ children, label, ready, busy, refusal, onSave }: {
       </Stack>
     </Stack>
   );
-}
-
-/** "Not sure": nothing is written, and the next question opens. */
-function NotSure({ onSkip, busy }: { onSkip?: () => void; busy: boolean }) {
-  if (!onSkip) return null;
-  return <Button variant="outlined" color="inherit" disabled={busy} onClick={onSkip} sx={{ textTransform: 'none' }}>Not sure</Button>;
 }
 
 /** The closure the yes records, in the button's words: "closed until June 2027", "closed, no end date known". */

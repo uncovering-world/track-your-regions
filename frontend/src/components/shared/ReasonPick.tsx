@@ -60,21 +60,34 @@ export function AnswerChoice<A extends string>({ label, value, onChange, answers
 }) {
   return (
     <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap role="group" aria-label={label}>
-      {answers.map((a) => {
-        const on = a.value === value;
-        return (
-          <Button
-            // One neutral style for every answer, the picked one marked (#2703): the screen recommends none.
-            key={a.value} variant="outlined" color="inherit" disabled={disabled} aria-pressed={on} onClick={() => onChange(a.value)}
-            sx={{ textTransform: 'none', ...(on ? { bgcolor: 'action.selected', borderColor: 'text.primary' } : {}) }}
-          >
-            {a.label}
-          </Button>
-        );
-      })}
+      {answers.map((a) => (
+        <ChoiceButton key={a.value} on={a.value === value} disabled={disabled} onClick={() => onChange(a.value)}>
+          {a.label}
+        </ChoiceButton>
+      ))}
       {children}
     </Stack>
   );
+}
+
+/**
+ * One answer that only chooses, in the one neutral style of them all, marked
+ * pressed where it is the one chosen (#2703): the screen recommends none. For a
+ * card whose answers are not all plain buttons, one that opens a list among them.
+ */
+export function ChoiceButton({ on, sx, ...props }: ButtonProps & { on: boolean }) {
+  return (
+    <Button
+      {...props} variant="outlined" color="inherit" aria-pressed={on}
+      sx={[{ textTransform: 'none' }, on ? { bgcolor: 'action.selected', borderColor: 'text.primary' } : {}, ...(Array.isArray(sx) ? sx : [sx])]}
+    />
+  );
+}
+
+/** "Not sure": nothing is written, and the card's next question opens. Without `onSkip` there is none. */
+export function NotSure({ onSkip, busy, sx }: { onSkip?: () => void; busy: boolean; sx?: ButtonProps['sx'] }) {
+  if (!onSkip) return null;
+  return <Button variant="outlined" color="inherit" disabled={busy} onClick={onSkip} sx={[{ textTransform: 'none' }, ...(Array.isArray(sx) ? sx : [sx])]}>Not sure</Button>;
 }
 
 /** The one button's label: "Save" until an answer is picked, then what it records, "Save: open". */
