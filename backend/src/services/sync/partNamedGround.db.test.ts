@@ -157,7 +157,7 @@ describe('a part stands on the object its own outline was read from (#2652, #281
   });
 
   it('stands on the object when the item states a point far off, the record keeping that point', async () => {
-    // Suyab: the item states the list's point, 5 km from the ruins the object outlines.
+    // Suyab: the item states a point 5 km from the ruins the object outlines.
     const part = await partId();
     await outline(`ref:whc=${CHALKEON.ref} wikidata=${ITEM}`);
     const far = { lon: CHURCH.lon + 0.06, lat: CHURCH.lat };
