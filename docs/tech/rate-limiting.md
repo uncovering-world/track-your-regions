@@ -88,7 +88,7 @@ what goes stale when a route is added to the row below (it has already happened 
 | Limiter | Window | Max | Applied to |
 |---------|--------|-----|------------|
 | `expensiveAdminLimiter` | 1 min | 5 | `POST /api/admin/wv-import/matches/:worldViewId/rematch` and its `…/rematch/cancel` (#1613), `GET /api/admin/data-assertions`, `POST /api/admin/sync/sources/:sourceId/fix-images`, `POST /api/admin/sync/sources/:sourceId/find-component-items`, `POST /api/admin/dumps/:dump/build`, `POST /api/admin/dumps/:dump/keep`, `POST /api/admin/dumps/:dump/rederive` |
-| `authenticatedLimiter` | 1 min | 60 | `POST /api/admin/data-assertions/accept`, `POST /api/experiences/:id/publish`, `POST /api/experiences/:id/admission`, `POST /api/experiences/sources/:sourceId/publish-waiting`, `POST /api/experiences/locations/:locationId/state`, `PATCH /api/experiences/locations/:locationId/edit`, `POST /api/experiences/:id/accept-source`, `POST /api/experiences/:id/decline-held`, `PUT`/`DELETE /api/experiences/review/set-aside/:syncLogId`, `POST /api/experiences/review/answer`, `GET /api/experiences/review/crowding/group`, `GET /api/experiences/review/crowding/place/:membershipId`, `POST /api/experiences/review/crowding/answers`, `POST /api/experiences/:id/refuse-contents`, `POST /api/experiences/:id/unrefuse-contents`, `POST /api/experiences/:id/component-items`, `POST /api/experiences/:id/merge-proposals`, `GET /api/geocode/reverse`, `GET /api/geocode/article-point/:id` (#2206: a point dialog asks the first once per pin, which `searchLimiter`'s 30 would refuse within a few dialogs; Nominatim's one a second is the queue's in `services/nominatim.ts`) |
+| `authenticatedLimiter` | 1 min | 60 | `POST /api/admin/data-assertions/accept`, `POST /api/experiences/:id/publish`, `POST /api/experiences/:id/admission`, `POST /api/experiences/sources/:sourceId/publish-waiting`, `POST /api/experiences/locations/:locationId/state`, `POST /api/experiences/:id/part-records/:recordId/state`, `PATCH /api/experiences/:id/place`, `POST /api/experiences/:id/accept-source`, `POST /api/experiences/:id/decline-held`, `PUT`/`DELETE /api/experiences/review/set-aside/:syncLogId`, `POST /api/experiences/review/answer`, `GET /api/experiences/review/crowding/group`, `GET /api/experiences/review/crowding/place/:membershipId`, `POST /api/experiences/review/crowding/answers`, `POST /api/experiences/:id/refuse-contents`, `POST /api/experiences/:id/unrefuse-contents`, `POST /api/experiences/:id/component-items`, `POST /api/experiences/:id/merge-proposals`, `GET /api/geocode/reverse`, `GET /api/geocode/article-point/:id` (#2206: a point dialog asks the first once per pin, which `searchLimiter`'s 30 would refuse within a few dialogs; Nominatim's one a second is the queue's in `services/nominatim.ts`) |
 
 The catalogue checks split across both buckets on the same rule, and the split is
 the point. `GET /api/admin/data-assertions` runs a statement per assertion over
@@ -156,8 +156,8 @@ pin, since a link between a find and a site places nothing.
 `/:id/decline-source` is the plainest of
 them: it writes one small row per field and does not touch the experience at all,
 because the value it refuses had already won every run. `/:id/works/:treasureId/edit` (#720) is the newest and is the one worth reading
-against its own sibling: `/locations/:locationId/edit` is in the table above
-because a corrected coordinate always re-places the object, and a work has no
+against its own sibling: `/:id/place` is in the table above
+because a corrected coordinate always re-places the place, and a work has no
 coordinate — one locked object, one locked row, an audit row, and nothing after
 the commit. Resemblance to a limited route is not the criterion; reaching
 `placeAfterRelease` is. `/:id/accept-source` was on this list until
@@ -196,8 +196,8 @@ post-commit placement `/:id/publish` is limited for — or it puts a pin on the 
 counts in no region; and hiding one has to call it too, or a region goes on counting a
 place nobody is shown. The criterion decides per branch, again.
 
-`PATCH /api/experiences/locations/:locationId/edit` — a curator's correction to one
-point (ADR-0029) — carries the same limiter, and it is the plainest case of the
+`PATCH /api/experiences/:id/place` — a curator's correction to one
+place (ADR-0029, #2652) — carries the same limiter, and it is the plainest case of the
 criterion because there is no branch to decide. Its sibling above has an answer that
 costs one locked row; this one does not: a coordinate a curator moved may fall in a
 different region, so every correction that touches the coordinate calls
