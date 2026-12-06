@@ -109,7 +109,7 @@ describe("a kind's rule, read from its code and its last run (#2185)", () => {
 
   it('answers no lines for a kind no run admitted by fame', async () => {
     kindRow({ source_ids: [2], bars: null });
-    expect((await read('2')).body).toEqual({ keptOut: null, world: null, surroundings: null });
+    expect((await read('2')).body).toEqual({ reference: [], keptOut: null, world: null, surroundings: null });
   });
 
   it('answers 404 for a kind that does not exist', async () => {

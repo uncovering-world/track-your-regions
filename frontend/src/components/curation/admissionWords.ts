@@ -112,7 +112,7 @@ function curatorLine(code: AdmissionWhy['code'] | null, keptOut: KeptOutBy | nul
 type Words = (evidence: AdmissionWhy['evidence'], context: Pick<AdmissionContext, 'name' | 'kindNoun'>) => AdmissionLine;
 const LINES: { [Code in AdmissionWhy['code']]: Words } = {
   'below-world-bars': () => ({ text: 'Below the bars a place needs to be in this kind worldwide.' }),
-  'admitted-by-a-mark': () => ({ text: 'In by a guide’s or a list’s mark alone, under the bars for editions and readers.' }),
+  'admitted-by-a-mark': () => ({ text: 'In by a guide or list and its readership minimum.' }),
   'kept-as-last-read': (e) => ({
     text: `Kept as it was last read, since this run could not read its ${text(e.unread) ?? 'figures'}.`,
   }),
@@ -303,6 +303,11 @@ const WHERE_THE_WORKS_COME_FROM =
 
 /** How the rule decides, behind ⓘ: only for the codes a curator asks about. */
 const HELP: Partial<Record<AdmissionWhy['code'], string>> = {
+  'needs-a-guide': 'This type must also be used by a Wikivoyage guide. Passing a fame threshold alone does not complete its rule. A heritage designation can stand for a guide for the types the kind allows.',
+  'held-work': 'This kind can admit a place for a qualifying work it holds. The saved reason names that work. The place does not need to qualify by its own fame.',
+  'named-by-category': 'This kind read a Wikipedia category as evidence of what the place is. The saved reason names that category. A fame measurement is not the reason for this admission.',
+  'osm-site': 'The Archaeology rule found a mapped archaeological site here. A map-based admission has its own conditions, separate from the fame routes.',
+  'antiquities-department': 'A museum department and an independent venue follow different rules. The saved reason records which one was found and, where needed, asks for a curator’s decision.',
   'painting-share': 'A venue Wikidata calls an art museum is let in whatever it holds. '
     + 'This one it does not, so the rule weighed what is kept there. '
     + `It stays only if at least half are paintings.\n\n${WHERE_THE_WORKS_COME_FROM}`,

@@ -3,6 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { createSyncLog } from '../../services/sync/syncUtils.js';
 import { keepWorldBars } from '../../services/sync/places/worldMemory.js';
+import { writeRuleReads } from '../../services/sync/ruleReads.js';
 import { readAdmissionFigures } from './admissionFigures.js';
 
 /**
@@ -32,6 +33,7 @@ const TURIN = 9_870_002;
 const PORTA_MAGGIORE = 9_870_003;
 const SAN_MICHELE = 9_870_004;
 const HAGIA_SOPHIA = 9_870_005;
+const MUSEUM = 9_870_006;
 const FIRST_NEIGHBOUR = 9_871_001;
 const NEIGHBOURS = 1_000;
 const ADMIN = '00000000-0000-4000-8000-000000009870';
@@ -42,7 +44,7 @@ let curatorId = 0;
 let archaeology = { id: 0, kind_id: 0 };
 let worship = { id: 0, kind_id: 0 };
 const logIds: number[] = [];
-const memberships = { aqua: 0, turin: 0, porta: 0, sanMichele: 0 };
+const memberships = { aqua: 0, turin: 0, porta: 0, sanMichele: 0, museum: 0 };
 let db: PoolClient;
 
 async function sourceNamed(name: string): Promise<{ id: number; kind_id: number }> {
@@ -114,6 +116,10 @@ beforeAll(async () => {
   memberships.porta = await membership(PORTA_MAGGIORE, 'Porta Maggiore', archaeology, staleRun, {
     admission: 'refused', state: 'auto', code: 'below-world-bars', evidence: { editions: 20, readers: 30_000, guide: false, atlas: false, heritage: false },
   });
+  memberships.museum = await membership(MUSEUM, 'Archaeology museum fixture', archaeology, archaeologyRun, {
+    admission: 'admitted', state: 'pending',
+  });
+  await writeRuleReads(db, memberships.museum, { archaeologyNature: 'archaeological' }, null);
   memberships.turin = await membership(TURIN, 'Turin Cathedral', worship, worshipRun, { admission: 'admitted', state: 'pending' });
   await db.query(
     `INSERT INTO membership_fame (membership_id, readers, guide_editions, wikipedia_editions, readers_read_at, guides_read_at)
@@ -174,10 +180,16 @@ const admin = () => ({ id: adminId, role: 'admin' } as Express.User);
 const curator = () => ({ id: curatorId, role: 'curator' } as Express.User);
 
 describe('the figures a kind\'s rule weighed a membership by', () => {
+  it('identifies the recorded museum rule when the source has world bars but no admission code', async () => {
+    const figures = await readAdmissionFigures(db, memberships.museum, admin());
+    expect(figures?.world).not.toBeNull();
+    expect(figures?.decision).toMatchObject({ admitted: true, reason: null, museumRule: true });
+  });
   it('reads a refusal under the bars at what the rule read, against its run\'s bars, with its marks', async () => {
     const figures = await readAdmissionFigures(db, memberships.aqua, admin());
     // Archaeology's best-known places are whatever else the lane's database holds of the kind: not this spec's to say.
     expect(figures).toMatchObject({
+      decision: { admitted: false, tier: 'world', reason: 'below-world-bars' },
       world: {
         tests: [
           { signal: 'editions', value: 24, line: 34, passed: false },
@@ -189,11 +201,15 @@ describe('the figures a kind\'s rule weighed a membership by', () => {
       },
       nearby: {
         read: 'read', radiusKm: 150, best: 10, neighbours: 412, tooFew: null, along: false,
+        minimums: [
+          { signal: 'editions', value: 24, line: null, result: 'passed' },
+          { signal: 'readers', value: 45_185, line: null, result: 'passed' },
+        ],
         // Kept before runs recorded the best place within the radius: none is drawn to, and the kind's in the world is never borrowed.
         tests: [
-          { signal: 'editions', value: 24, median: 61, line: 61, passed: false, floor: false, best: null, bestUnrecorded: true },
-          { signal: 'readers', value: 45_185, median: 236_000, line: 354_000, passed: false, floor: false, best: null, bestUnrecorded: true },
-          { signal: 'guides', value: 0, median: 4, line: 1, passed: false, floor: false, best: null, bestUnrecorded: true },
+          { signal: 'editions', value: 24, median: 61, line: 61, passed: false, best: null, bestUnrecorded: true },
+          { signal: 'readers', value: 45_185, median: 236_000, line: 354_000, passed: false, best: null, bestUnrecorded: true },
+          { signal: 'guides', value: 0, median: 4, line: 1, passed: false, best: null, bestUnrecorded: true },
         ],
       },
       languages: [],
@@ -218,13 +234,16 @@ describe('the figures a kind\'s rule weighed a membership by', () => {
     expect(figures?.nearby?.tests.map((test) => test.best?.name)).not.toContain('Hagia Sophia');
   });
 
-  it('keeps a floor\'s strip to the place and the floor, with no best around it and none in the world', async () => {
+  it('keeps a failed minimum separate from comparisons with neighbours', async () => {
     const floored = await membership(9_870_008, 'Chapel of the Floor', worship, logIds[2], {
       admission: 'refused', state: 'auto', code: 'under-surroundings-editions', tier: 'surroundings', evidence: { editions: 1, floor: 2 },
     });
-    expect((await readAdmissionFigures(db, floored, admin()))?.nearby?.tests).toEqual([
-      { signal: 'editions', value: 1, median: null, line: 2, passed: false, floor: true, best: null, bestUnrecorded: false },
+    const nearby = (await readAdmissionFigures(db, floored, admin()))?.nearby;
+    expect(nearby?.minimums).toEqual([
+      { signal: 'editions', value: 1, line: 2, result: 'failed' },
+      { signal: 'readers', value: null, line: null, result: 'notRead' },
     ]);
+    expect(nearby?.tests).toEqual([]);
   });
 
   it('reads a refusal its last-seen run read no bars for against the bars a later live run of its source read', async () => {

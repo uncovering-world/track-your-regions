@@ -23,6 +23,9 @@ describe('admissionLine', () => {
     expect(admissionLine(why('too-few-neighbours')).text).toBe('Too few places around it to compare.');
   });
 
+  it('names the guide mark together with the readership it requires', () => {
+    expect(admissionLine(why('admitted-by-a-mark')).text).toBe('In by a guide or list and its readership minimum.');
+  });
   it('names what the count is of, and bends with it', () => {
     expect(admissionLine(why('painting-share', { paintings: 0, sculptures: 5 })).text)
       .toBe('None of the 5 famous works listed here is a painting. It reads as sculpture or antiquities.');

@@ -29,6 +29,7 @@ const mockedFigures = vi.mocked(fetchAdmissionFigures);
 
 /** Turin Cathedral as run 1054 read it, against that run's world bars and the kind's best-known places on dev. */
 const TURIN: AdmissionFigures = {
+  decision: { admitted: true, tier: 'world', reason: null },
   world: {
     tests: [
       { signal: 'editions', value: 33, line: 16, passed: true, best: { value: 141, name: 'Hagia Sophia (Istanbul)' } },
@@ -37,14 +38,15 @@ const TURIN: AdmissionFigures = {
     named: { guide: true, guides: 2, atlas: null, atlasUrl: null, heritage: null, readersLine: 10_351, passed: true },
     year: '2025-11 to 2026-10',
   },
-  nearby: { read: 'notNeeded', radiusKm: null, best: null, neighbours: null, tooFew: null, along: false, tests: [] },
+  nearby: { read: 'notNeeded', radiusKm: null, best: null, neighbours: null, tooFew: null, along: false, minimums: [], tests: [] },
   languages: [],
 };
 
 /** Neither tier read: no run read the world bars, and the surroundings kept nothing. */
 const UNREAD: AdmissionFigures = {
+  decision: { admitted: true, tier: null, reason: null },
   world: null,
-  nearby: { read: 'unread', radiusKm: null, best: null, neighbours: null, tooFew: null, along: false, tests: [] },
+  nearby: { read: 'unread', radiusKm: null, best: null, neighbours: null, tooFew: null, along: false, minimums: [], tests: [] },
   languages: [],
 };
 
@@ -118,7 +120,7 @@ describe("an arrival's card is a table of what it was read as, its answers under
     expect(within(why).getByText('Wikipedia languages: 33, line 16, passed. The best known of the kind, Hagia Sophia (Istanbul), has 141.'))
       .toBeInTheDocument();
     expect(within(why).getByText('Readers are counted from November 2025 to October 2026.')).toBeInTheDocument();
-    expect(within(why).getByText('Fame nearby: not needed, the world line let it in')).toBeInTheDocument();
+    expect(within(why).getByText('Fame nearby: not needed for this decision')).toBeInTheDocument();
   });
 
   it('ticks the guide that let in an arrival a mark let in, with the readers it opens', async () => {
@@ -135,7 +137,7 @@ describe("an arrival's card is a table of what it was read as, its answers under
       admission_whys: [{ kindId: 4, why: { code: 'admitted-by-a-mark', evidence: { editions: 9, readers: 12_000, guide: true, atlas: false, heritage: false } } }],
     }));
 
-    const why = await screen.findByText('With one of these, 10,351 readers a year would do');
+    const why = await screen.findByText('at least 10,351');
     const row = why.closest('tr') as HTMLElement;
     expect(within(row).getByText(/A Wikivoyage guide uses it/).parentElement).toHaveTextContent(/, yes$/);
     expect(within(row).getByRole('button', { name: '2 Wikivoyage editions, the Wikivoyage articles about Turin Cathedral' }))
@@ -155,7 +157,7 @@ describe("an arrival's card is a table of what it was read as, its answers under
 
   it('says a museum is in for its famous works, and an arrival nothing let in waits for a first look (#2184)', async () => {
     mockedLead.mockResolvedValue(null);
-    mockedFigures.mockResolvedValue({ world: null, nearby: null, languages: [] });
+    mockedFigures.mockResolvedValue({ decision: { admitted: false, tier: null, reason: null }, world: null, nearby: null, languages: [] });
     const { unmount } = renderCard(arrival({ name: 'The Frick Collection', kind_id: 2, kind_name: 'Art Museums', kind_type: null, counted_works_total: 9 }));
     const works = await screen.findByText('In for the famous works it holds');
     expect(works.closest('tr')).toHaveTextContent(/^Why it is in/);

@@ -54,6 +54,7 @@ describe('surroundingsVerdict', () => {
         editionsLine: 38, readersLine: 450_000, guideLine: 1.25,
         // The best place around by each test, which the card's strip runs to.
         ...KYOTO_TOPS,
+        editionsMinimum: 2, readersMinimum: 3_000,
       } });
     }
     // One guide is under a quarter of the reference (ADR-0181; ADR-0175 read half).
@@ -82,6 +83,7 @@ describe('surroundingsVerdict', () => {
       radius: 150, neighbours: 195, best: 10, editions: 9, readers: 5_000, guideEditions: 0,
       editionsReference: 38, readersReference: 300_000, guideReference: 5,
       editionsLine: 38, readersLine: 450_000, guideLine: 1.25, ...KYOTO_TOPS,
+      editionsMinimum: 2, readersMinimum: 3_000,
     } } });
   });
 
@@ -129,7 +131,7 @@ describe('surroundingsVerdict', () => {
   it('refuses where fewer neighbours than the smaller floor share the place\'s density', () => {
     const island: Surroundings = { groupSize: 4, topEditions: [30, 12, 10, 9], topGuideEditions: [5, 4], topReaders: [20_000] };
     expect(surroundingsVerdict({ editions: 10, guideEditions: 3, readers: read }, island)).toEqual({
-      in: false, why: { code: 'too-few-neighbours', evidence: { neighbours: 4, radius: 150, floor: 5 } },
+      in: false, why: { code: 'too-few-neighbours', evidence: { neighbours: 4, radius: 150, floor: 5, editions: 10, readers: 5_000, editionsMinimum: 2, readersMinimum: 3_000 } },
     });
   });
 
@@ -230,11 +232,11 @@ describe('the surroundings tier on real places (ADR-0175 decision 3, ADR-0181)',
   it('asks 3,000 readers a year of a new place whatever its tests, and 2,400 of a place it holds', () => {
     // The Skopje Clock Tower passes the guide test (two guides, over a quarter of a median of five) and is read 2,862 times.
     const tower = { editions: 10, guideEditions: 2, readers: 2_862 };
-    expect(surroundingsVerdict(tower, skopje)).toEqual({ in: false, why: { code: 'under-surroundings-readers', evidence: { readers: 2_862, floor: 3_000, held: false } } });
+    expect(surroundingsVerdict(tower, skopje)).toEqual({ in: false, why: { code: 'under-surroundings-readers', evidence: { editions: 10, editionsMinimum: 2, readersMinimum: 3_000, readers: 2_862, floor: 3_000, held: false } } });
     const held = surroundingsVerdict(tower, skopje, SURROUNDINGS_CUT, true);
     expect(held.in && held.why).toMatchObject({ code: 'stays-surroundings', evidence: { by: ['guides'] } });
     expect(surroundingsVerdict({ ...tower, readers: 2_300 }, skopje, SURROUNDINGS_CUT, true)).toEqual({
-      in: false, why: { code: 'under-surroundings-readers', evidence: { readers: 2_300, floor: 2_400, held: true } },
+      in: false, why: { code: 'under-surroundings-readers', evidence: { editions: 10, editionsMinimum: 2, readersMinimum: 2_400, readers: 2_300, floor: 2_400, held: true } },
     });
   });
 
@@ -307,6 +309,7 @@ describe('the cut where no Wikivoyage usage is built (ADR-0175 decision 6)', () 
         // The schematic names no place: each list's head is kept with no item.
         editionsTop: 36, editionsTopItem: null, editionsTopName: null, readersTop: 232_735, readersTopItem: null, readersTopName: null,
         guidesTop: 5, guidesTopItem: null, guidesTopName: null,
+        editionsMinimum: 2, readersMinimum: 3_000,
       } },
     });
     const dam = surroundingsVerdict({ ...eschbachDam, guideEditions: 2 }, eschbach, SURROUNDINGS_CUT, true);
@@ -324,6 +327,7 @@ describe('the cut where no Wikivoyage usage is built (ADR-0175 decision 6)', () 
         editionsLine: 12.8, readersLine: 39_741, guideLine: null,
         // No guide's use is read, so no guides top is kept either.
         editionsTop: 36, editionsTopItem: null, editionsTopName: null, readersTop: 232_735, readersTopItem: null, readersTopName: null,
+        editionsMinimum: 2, readersMinimum: 2_400,
       } },
     });
     const dam = surroundingsVerdict({ ...eschbachDam, guideEditions: null, guidedAsLastRead: true }, eschbach, SURROUNDINGS_CUT, true);
@@ -491,7 +495,7 @@ describe('the venue test of a kind that reads the venues around its places (ADR-
     expect(v.in && v.why).toMatchObject({ code: 'admitted-surroundings', evidence: { by: ['venues'], radius: 150, neighbours: 3 } });
     // Without an area of its own the venue test decides nothing, and the floor refuses as before.
     expect(surroundingsVerdict(bauman, { ...thin, venues: { groupSize: 24, topVenues: kazan.venues!.topVenues } })).toEqual({
-      in: false, why: { code: 'too-few-neighbours', evidence: { neighbours: 3, radius: 150, floor: 5 } },
+      in: false, why: { code: 'too-few-neighbours', evidence: { neighbours: 3, radius: 150, floor: 5, editions: 8, readers: 16_086, editionsMinimum: 2, readersMinimum: 3_000 } },
     });
     // A held street that stood by the venues is kept while they are unread, its density neighbours gone or not.
     const held = surroundingsVerdict({ ...bauman, venues: null, venuedAsLastRead: true }, { ...thin, venues: undefined }, SURROUNDINGS_CUT, true);

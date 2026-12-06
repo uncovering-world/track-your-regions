@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatApproximateDate, formatDateTime, formatDayMonth, formatRelativeTime, formatTimeLeft } from './dateFormat';
+import { calendarDay, formatApproximateDate, formatDateTime, formatDayMonth, formatRelativeTime, formatTimeLeft } from './dateFormat';
 
 /** A time left said the way a person says it (#1467). */
 describe('formatTimeLeft', () => {
@@ -63,5 +63,12 @@ describe("a trip's date as precisely as it is known (#2120)", () => {
 
   it('says a trip with no date in words', () => {
     expect(formatApproximateDate({ year: null, month: null, day: null })).toBe('Date not remembered');
+  });
+});
+
+describe('calendarDay', () => {
+  it('shows the recorded day in every time zone, west of Greenwich included', () => {
+    const local = new Date(2026, 10, 2).toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
+    expect(calendarDay('2026-11-02')).toBe(local);
   });
 });

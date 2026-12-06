@@ -226,7 +226,8 @@ function whyOut(item: ReviewQueueItem, keptOut: KeptOutBy | undefined, figures: 
     : <RefusalLine why={item.admission_why} keptOut={keptOut} works={item.counted_works} held={item.counted_works_total} name={item.name} inCell />;
   return {
     label: 'Why it is out',
-    cells: [<RuleTests key="why" summary={said} figures={figures} name={item.name} membershipId={item.membership_id ?? null} />],
+    cells: [<RuleTests key="why" summary={said} figures={figures} name={item.name} membershipId={item.membership_id ?? null}
+      kind={{ id: item.kind_id, name: item.kind_name, type: item.kind_type }} />],
     source: <Box component="span" sx={{ fontSize: 13, color: 'text.secondary' }}>{outBy(item, keptOut)}</Box>,
   };
 }
