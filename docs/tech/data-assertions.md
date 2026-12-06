@@ -61,8 +61,6 @@ accepted debt, and a fresh checkout of the code inherits none.
 
 | Area | Assertion | Kind |
 |---|---|---|
-| places | A place marked as withdrawn while its replacement stands within ten metres of it | invariant |
-| places | Two places of one object on offer under one reference, within ten metres of each other | invariant |
 | places | An object offered to readers with no place a reader can see | invariant |
 | places | Visits recorded against a place no reader-facing read offers | watch |
 | places | A place closed with no end that nobody has checked for six months | invariant |
@@ -70,7 +68,6 @@ accepted debt, and a fresh checkout of the code inherits none.
 | places | Two sources whose outlines of one place disagree | watch |
 | places | A World Heritage site OpenStreetMap only groups, with no outline | watch |
 | regions | An object offered to readers that no region holds | invariant |
-| regions | A place the source still offers that no region holds | invariant |
 | regions | A place whose outline lies away from its point | invariant |
 | regions | A place whose regions no longer match where it lies | invariant |
 | regions | A region framed as the whole world while its geometry is not | invariant |
@@ -210,40 +207,26 @@ each list holds what its name says. 273 of the 1,130 sites the Archaeology world
 carry a World Heritage id of their own (measured 2026-09-13), so Troy, Petra, Chichen Itza and
 Delphi are each two pins until #755 merges them into one place with two memberships. The number says how much that merge has in front
 of it — and it says, before anything else would, when a run has started admitting rows it did
-not: a site door that began taking the point of every serial World Heritage site would show as a
-jump here. A hundred metres is the distance the places rules already call "the same spot"; the
+not: a site door that began taking the components of every serial World Heritage site would show
+as a jump here. A hundred metres is the distance the places rules already call "the same spot"; the
 kind is asked of the membership (#819), because Archaeology gains a second source the day its
-regional tier lands. The distance is to the World Heritage row's points, its parts' included,
-since a serial site holds no point of its own (ADR-0210), and a site already the row's part is the
-merge done and not counted.
+regional tier lands. The distance is to the pins the World Heritage row shows, its leaves' included
+(`whole_leaves.offered`), since a serial site has no pin of its own (ADR-0210), and a site already
+the row's part is the merge done and not counted.
 
-The first two are the detection half of
-`db/migrations/026-collapse-false-withdrawals.sql`, promoted from a one-shot
-repair to a standing assertion — the first is #543's shape exactly, the second
-is the floor under the writer ADR-0027 rewrote and the shape a gated source
-produces instead (an unread arrival beside the visible point, neither marked).
-The first counts only a **published** withdrawn point (`publishedContentSql`):
-the defect is a pin readers had and lost, and a point still `pending` was never
-on their map — the renumbered arrival ADR-0090 folds into the row it repeats is
-withdrawn beside that row on purpose (#1359).
+`listed-with-nowhere-to-go` is the failure ADR-0025 decision 5 exists to prevent: a list entry
+with no pin, in a product where the list and the map are two views of one set. A place a reader is
+shown is drawn at its pin, and a whole at its leaves' pins (`pinsShownSql`, `db/placePins.ts`), so
+two routes reach it: a serial site, which has no pin of its own, whose parts are all unread or all
+turned down while the site is published, and a place that holds no coordinate, outline or line at
+all. Each row says how many places a curator in scope sees on it (the leaves `pinsShownSql`'s
+`pinned` reading lists, unread ones included), so "publish what is waiting" reads apart from
+"nothing is there".
 
-Both pair on the **reference as well as the distance**, which is ADR-0027's rule
-and not a detail: ten metres applied without a reference would be a
-nearest-point search over an object's own places, and 4172 pairs of one
-experience's points lie within a kilometre of each other — many at exactly
-nought metres, because what separates two rock shelters in one cliff is the
-component number rather than the metres between them.
-
-The third is the failure ADR-0025 decision 5 exists to prevent: a list entry
-with no pin, in a product where the list and the map are two views of one set.
-Two routes reach it — an object's only place written unread under a gate, or a
-withdrawal applied with no arrival to hold it — and a third is a curator's
-manual region claim outliving every visible place of the object it holds, the
-residue a manual row's always being `offered` leaves (#521, ADR-0197).
-
-The fourth is a **watch** rather than an invariant, and ADR-0022 is why: a
+`visits-on-places-no-reader-is-shown` is a **watch** rather than an invariant, and ADR-0022 is why: a
 traveller who stood somewhere stood there, and the record cannot depend on a
-source still listing the place. Those rows are legitimate, so the count is a
+source still listing the place. A row is a place ticked that a reader may not claim
+(`placeOrPartOfferedSql`) or that shows no pin, its own or its leaves'. Those rows are legitimate, so the count is a
 number to watch and the panel offers no way to accept it. It is grouped by place
 and never reads the person — who went where is not an admin's business here.
 
@@ -252,9 +235,8 @@ cannot be browsed to at all. It is debt today, and reading the rows as a travell
 Aldabra Atoll, the Great Barrier Reef, Cordouan Lighthouse in the Gironde estuary, four of the
 D-Day beaches. Water. A boundary set built from land polygons has nowhere to put them (#470), and
 a coordinate a few metres outside a coastline has the same problem for a different reason (#469).
-A place is placed by its ground, never by a point row (ADR-0232 decision 5), so no check asks
-whether each of a place's points is placed: a serial site's part is a place, and this check asks
-it as one.
+A place is placed by its ground (ADR-0232 decision 5): a serial site's part is a place, and this
+check asks it as one.
 
 Placement now takes the nearest leaf itself where the call is easy: within
 25 km, with no other leaf within 1.5 times that distance (ADR-0207,
@@ -361,8 +343,8 @@ one place.
 
 The third (`whole-leaves-out-of-step`, `unplacedAssertions.ts`) holds a whole's
 leaves to its parts (ADR-0206). Nothing writes `whole_leaves` but
-`refresh_whole_leaves()`, which the triggers on a part relation and a point
-call; a write that skipped them (a trigger disabled for a bulk load) leaves a
+`refresh_whole_leaves()`, which the triggers on a part relation, a record in a
+whole and a place's standing call; a write that skipped them (a trigger disabled for a bulk load) leaves a
 whole counting a place no longer under it, missing one that is, or counting a
 place as shown to readers that is not, so its "k of N" is wrong. The check
 compares every held row with every row `whole_leaves_expected(NULL)` makes and
@@ -431,7 +413,7 @@ today (measured: 0 sibling pairs share a division).
 
 **Region without geometry** asks only of a world view *most* of which has been
 computed — the qualifier is what separates a hole from an import that never ran,
-and it has to measure the world view rather than the existence of one computed
+and it has to measure the world view rather than ask for one computed
 region: geometry is computed one region at a time on demand, so a curator's
 first click on the in-flight Wikivoyage import (4 301 regions, none computed)
 would otherwise turn this rule into four thousand rows of the wrong question. The
@@ -582,53 +564,36 @@ the read (`docs/tech/experiences.md` § A place's closures and seasons); one wit
 without anyone telling the catalogue. The remedy is the curate dialog's Closures and seasons: end
 it, or give it the end the place now announces.
 
-**The two membership rules** (`place-without-membership`,
-`membership-source-disagrees-with-row`) state what every reader rests on since
+**The membership rule** (`place-without-membership`) states what every reader rests on since
 the place and its membership in a kind came apart (#822, ADR-0045 decision 4).
-Every reader-facing read asks `admission` and `curation_state` of a place
-through its memberships (`db/membership.ts`; of the other two lifecycle
-questions, whether the place stands is read off its own standing periods and `missing_since` is asked of
-each point, on `experience_locations`), so a row of `experiences` with no
+Every reader-facing read asks `admission`, `curation_state` and whether its source still lists it
+of a place through its memberships (`db/membership.ts`; whether the place stands is read off its
+own standing periods), so a row of `experiences` with no
 membership at all is on no list, map, count or search and in no queue — not
 refused, not unread, simply never asked — and nothing on any screen says why.
 Migration 046 refuses to commit with such a row and every writer that
 creates a place — the run's `experienceUpsert.ts`, a curator's
 `insertManualExperience` and the `e2eFixture.ts` seed — writes the membership
-with it; a row here came in by a path that
-did not. The second rule is about the two halves of the catalogue agreeing: a
-run finds its places by the `(source_id, external_id)` its membership carries
-(ADR-0084), and the place's own pair names the source that first brought it
-and the id it brought it under. Some membership of the place has to carry that
-pair, or a membership of another live place, where the run then finds it (the original of a
-separation keeps its pair while the membership that carried it is the new place's, ADR-0144) — and a
-serial site's component part excepted: it is brought under a pair of its own
-(`part:<id>`) that no membership carries, its run finds it through its whole (ADR-0100), and
-holding a kind's membership (the Tower of Belem as a tower, the state the resolver reaches)
-does not make it a mis-keyed place. One that none carries is a place its first source's next run does not
-find: the run tries to create the place and fails on that item on every run,
-since the place's own pair is still unique among places. No reader reads the place's pair since #1893 (ADR-0143 decision 6): the kind a row is shown under is `shownMembershipSql`'s, whatever source first brought the place, so only the run fails.
+with it; a row here came in by a path that did not. No run finds such a place either: a run finds
+its places by the id its membership carries (ADR-0084), and a place holds no source's id of its
+own. A place a merge folded into another, and a part, which is offered through its whole
+(ADR-0100 decision 2), hold none by design and are not listed.
 
 **The identifier rules** (`identifiers-on-several-places`, `place-identifiers-out-of-step`, `identifierAssertions.ts`) read the place identifier registry (ADR-0143, #1892). The first lists every Wikidata item or World Heritage reference two live places each claim to be, which the registry holds as referring on both and reports rather than merges: two sources that read one item read one place (ADR-0046 decision 2, ADR-0085), so such a pair is one place shown twice — two pins on one spot. A run finds the place an item names before it creates one (ADR-0143 decision 3), so what makes two places claim one item is an item recorded on a place that exists — a World Heritage run or the component-items card recording, on a list line's record (ADR-0200), the item another kind's place already is — and the Wikidata rows are joined without a question once the run is over and after the card's answer (`joinPlacesClaimingOneItem`, `controllers/experience/equalItemMerges.ts`), with the registry's own rows, so the check never counts a pair the join would not make, nor misses one it would; what the check then finds is a pair the join refused, both rows in one kind (ADR-0086 decision 4), which wants a person, and a World Heritage reference a site's own part carries, which a curator settles. On the development catalogue on 2026-10-23 it listed 18 items, mostly a component part of a serial site and the place a newer kind made for the same item (the Tower of Belem, the Belfry of Bruges, Kotor), and 2 references a site's own part carries (Baalbek, Wudang). A merge or the removal of the wrong claim settles a row. The second compares the registry with what its columns derive (`place_identifiers_expected()` over `place_identifier_values()`); a row there means a write skipped the triggers that keep it current. The third (`identifiers-redirected`) lists every registered item Wikidata has since redirected to another, with its target, read from the kept item redirects (`workbench.wikidata_redirects`, #1895): a Wikidata source's next run moves its own membership to the target, and a site's or a component's item waits for a curator. Empty until the keeper has built.
 
 **A place made of parts that another place was merged into** (`merge-onto-a-whole`, `identifierAssertions.ts`, #2119) lists every standing merge whose survivor or folded place is a whole. A whole is never merged with anything (ADR-0203): the merge refuses it and the registry no longer makes a whole's item its own, so the rows are merges made before that rule, while the registry let a site of one point of its own claim its one item. On the development catalogue on 2026-11-13 it lists three, each the catalogue's join of another kind's place into the site: Baalbek and the Mausoleum of the First Qin Emperor (Archaeology), and the Rideau Canal (Bridges, whose record names the canal's own component). A curator settles a row with *Undo this merge* on the site's history: the merge's record moves the other place's kind and point back, and nothing joins the two again. An invariant, since every row asks for that one act.
 
-**The part rules** (`parts-of-one-whole-at-one-spot`, `item-on-far-parts`, `partAssertions.ts`, #2119) read the parts' records in their whole (`partRecordSql`). The first lists two live parts of one whole under one reference from one source, standing within 10 m of each other, each with a point not lost and not turned down: one line of the list read twice. Hidden copies count, since a reference two places carry identifies neither in the registry and the run's lookup misses the real part. On the development catalogue on 2026-11-13 it listed 91 pairs, 75 of them in the Danube Limes (Bad Gögging, 1608ter-001, parts 38297 and 38374), every one a copy the World Heritage runs of early October left pending and then withdrew; migration 242 removed those copies, 92 with Herculaneum's 44 m from its part, and the rule stays at zero. A row now means a run wrote a line twice: a curator turns down the copy waiting unread on the site's card, and a copy no card shows goes to the admin who runs the source. The second lists a Wikidata item carried by parts of one whole more than a kilometre apart, among parts a reader is shown (an offered whole, a published standing point), and leaves out a part a curator has answered the item on (`place_identifier_verdicts`). On 2026-11-13 it listed 10 items, Masoala National Park on six parcels of the Atsinanana rainforests 73 km apart and the Daursky reserve on both parts of the Landscapes of Dauria 78 km apart among them. The registry already holds such an item as referring on every part, so nothing is joined by it; the curator settles it under *Identifiers* on each part's card, saying which part it names and that it only refers to, or is taken off, the others. Padyshata's item on a Chatkal part of the Western Tien-Shan, 152 km away, is not listed: that part is a renumbered line still waiting for a curator, which no reader sees.
+**The part rules** (`parts-of-one-whole-at-one-spot`, `item-on-far-parts`, `partAssertions.ts`, #2119) read the parts' records in their whole (`partRecordSql`). The first lists two live parts of one whole under one reference from one source, standing within 10 m of each other by their pins, each part still standing and its record not turned down: one line of the list read twice. Hidden copies count, since a reference two places carry identifies neither in the registry and the run's lookup misses the real part. On the development catalogue on 2026-11-13 it listed 91 pairs, 75 of them in the Danube Limes (Bad Gögging, 1608ter-001, parts 38297 and 38374), every one a copy the World Heritage runs of early October left pending and then withdrew; migration 242 removed those copies, 92 with Herculaneum's 44 m from its part, and the rule stays at zero. A row now means a run wrote a line twice: a curator turns down the copy waiting unread on the site's card, and a copy no card shows goes to the admin who runs the source. The second lists a Wikidata item carried by parts of one whole more than a kilometre apart, among parts a reader is shown (an offered whole, a part with a pin whose record shows it, `partRecordShownSql`), and leaves out a part a curator has answered the item on (`place_identifier_verdicts`). On 2026-11-13 it listed 10 items, Masoala National Park on six parcels of the Atsinanana rainforests 73 km apart and the Daursky reserve on both parts of the Landscapes of Dauria 78 km apart among them. The registry already holds such an item as referring on every part, so nothing is joined by it; the curator settles it under *Identifiers* on each part's card, saying which part it names and that it only refers to, or is taken off, the others. Padyshata's item on a Chatkal part of the Western Tien-Shan, 152 km away, is not listed: that part is a renumbered line still waiting for a curator, which no reader sees.
 
-**A place that is a part of itself, or a chain over four places** (`parts-in-a-loop-or-too-deep`, `partAssertions.ts`, #2118) walks every part relation down from each whole and lists a loop once, from its least id, with the places it goes round (of two loops through the same least place the shorter, the other once that one is undone), and a chain of more than four places (`MOST_LEVELS`, #2126's rule) once, from its topmost whole, with its longest chain and how many places that is. A curator's word refuses both before it writes (`partRecordController.ts`), and curators' words take one key in turn, so two of them cannot close one together (`db/locks.ts`). The other writers of part records do not ask: the World Heritage run makes a site's component its part whatever the site is a part of (`part_site_components()`), so a site a curator made a part of a place the run then reads as its component closes a loop, and a merge's record moves join two places' chains. On the development catalogue on 2026-11-13 the longest chain held two places and no loop, so the rule is at zero. A curator settles a row by taking the wrong part out under *Parts* on the card of a place it names. An invariant.
+**A place that is a part of itself, or a chain over four places** (`parts-in-a-loop-or-too-deep`, `partAssertions.ts`, #2118) walks every part relation down from each whole and lists a loop once, from its least id, with the places it goes round (of two loops through the same least place the shorter, the other once that one is undone), and a chain of more than four places (`MOST_LEVELS`, #2126's rule) once, from its topmost whole, with its longest chain and how many places that is. A curator's word refuses both before it writes (`partRecordController.ts`), and curators' words take one key in turn, so two of them cannot close one together (`db/locks.ts`). The other writers of part records do not ask: the World Heritage run makes a site's component its part whatever the site is a part of (`writeComponentLines`), so a site a curator made a part of a place the run then reads as its component closes a loop, and a merge's record moves join two places' chains. On the development catalogue on 2026-11-13 the longest chain held two places and no loop, so the rule is at zero. A curator settles a row by taking the wrong part out under *Parts* on the card of a place it names. An invariant.
 
-**A record's shape by its parts, and a serial site's own point** (`whole-shape-drift`, `whole-own-point`, `partAssertions.ts`, ADR-0210, ADR-0218). The first compares the `shape` of every place a reader is shown, offered in a kind of its own or as a part of a place that is (`placeOrPartOfferedSql`), with the one its parts, kind records and outline give it (`default_shape()`, `db/init/08-ground.sql`): a serial World Heritage site that is not `none`, a square that is not an `area`, a place with parts that is a `point`, a place holding an outline of its own of a hectare or more that is a `point` with no curator's pin (ADR-0239). `place_ground()` writes the column, so a row is a writer that went around it, or a record that lost its last part with no point to go back to. An `area` is not shaped again as parts come, so one whose parts now lie more than a kilometre apart is listed as well; a record of shape `none` whose parts came within a walk keeps its shape and is not. The second lists a record shown by its parts (`shownByPartsSql`) holding a standing point of its own: every line of a serial site is a part, so it is a point under the site's own reference, the export's site coordinate, standing as a pin of the site itself. A place every kind refused, and a part of no offered place, is read by nobody, so its shape is no reader's concern and it is not listed (Clinton Square, MG Road and both Grand Canal rows were among the 28 such places it named on 2026-12-02, #2652). After migration 244 the first lists nothing on a copy of the development catalogue (2026-11-15), and the second one point: Baalbek's `294`, which Archaeology's Baalbek is folded into until that merge is undone (#2119).
+**A record's shape by its parts** (`whole-shape-drift`, `partAssertions.ts`, ADR-0210, ADR-0218) compares the `shape` of every place a reader is shown, offered in a kind of its own or as a part of a place that is (`placeOrPartOfferedSql`), with the one its parts, kind records and outline give it (`default_shape()`, `db/init/08-ground.sql`): a serial World Heritage site that is not `none`, a square that is not an `area`, a place with parts that is a `point`, a place holding an outline of its own of a hectare or more that is a `point` with no curator's pin (ADR-0239). `place_ground()` writes the column, so a row is a writer that went around it, or a record that lost its last part with no point to go back to. An `area` is not shaped again as parts come, so one whose parts now lie more than a kilometre apart is listed as well; a record of shape `none` whose parts came within a walk keeps its shape and is not. A place every kind refused, and a part of no offered place, is read by nobody, so its shape is no reader's concern and it is not listed (Clinton Square, MG Road and both Grand Canal rows were among the 28 such places it named on 2026-12-02, #2652). After migration 244 it lists nothing on a copy of the development catalogue (2026-11-15).
 
-**A part's gate, by its record and by its points** (`part-gate-out-of-step`, `partAssertions.ts`, ADR-0213, #2123). A serial site's part is read, turned down and withdrawn through its record in its site. A curator's answer is written on the record, and its line points follow it in the same statement (`answerPoints`, `experienceLocationWriter.ts`); what every other writer of a point writes, the record follows from the points of its list line (`refresh_part_record_gates()`), except whether the list still gives the line, which is the record's own (ADR-0216). A withdrawn part nobody has judged is *shown* on both sides, its point standing. The check reads each part's record both ways and gives each side one label, the first that holds: *shown* to a reader, *unread*, *turned down* by a curator, *withdrawn* by the list and still to be judged, else *hidden*. The points' side composes the predicates the queue composes today (`offeredLocationSql`, `unreadPointSql`, `withdrawnPointOpenSql`) over the part's line points (`is_part_line_point()`); the record's side composes `partRecordShownSql`, `partRecordUnreadSql` and `partRecordWithdrawnSql`. A row is a part whose two readings disagree: a curator would be asked about a part a reader is shown, or the other way round. A part that holds no line point has no points' reading, and the gate refresh leaves its record as it is, so the check skips it: a list line a curator moved to the place it names, when the line's point is the old place's own, placed by its kind too (Thessaloniki's line 456-002 "Rotunda", whose point is the Arch of Galerius's, #2527). Two known sources of rows, neither on the development catalogue on 2026-11-15. The first is a point a curator judges lost, which the record does not follow, since *lost* is the part's own. The second is a published line the list dropped and then gives again at a new spot: the run moves the new, unread point onto the part (`part_site_components()`, #2182). The points read that part as unread, while the record stays read and listed, since a read record never goes back to pending. It lives while the gate moves and goes with the points (#2124).
-
-**The coordinate rules** (`item-coordinates-disagree`, `pin-away-from-its-place`, `coordinateAssertions.ts`, #2119, ADR-0204). The first is a computed check: for every place a reader is shown whose kind's item carries two or more best-rank coordinates in the local Wikidata copy, it asks the run's own choice (`chooseItemCoordinate`) and lists the places where nothing decides between coordinates more than a short move apart, leaving out a place whose coordinate a curator set and one whose move the run already proposed, which the review page asks about. It is unavailable while the copy is not built. On the development catalogue on 2026-11-13 it would list 23 places. The curator answers by correcting the pin on the card, which the run keeps. The second lists a place a reader is shown, or a part of a whole a reader is shown, whose own published point stands more than a short move from the coordinate its row, its card and a flight to it read: the two sources the place joins disagree, and the map's pin and the list send a reader to two spots. On 2026-11-13 it listed 25, from the Serengeti (55 km) to the Rock-Hewn Churches of Lalibela (24 km, where the place's coordinate is right and the pin is not) and the Summer Palace and Nemrut Dağ (where the pin is right). Which one is right differs place by place, so nothing repairs it: a curator corrects the pin on the card, which moves both.
+**The item's coordinates** (`item-coordinates-disagree`, `coordinateAssertions.ts`, #2119, ADR-0204) is a computed check: for every place a reader is shown whose kind's item carries two or more best-rank coordinates in the local Wikidata copy, it asks the run's own choice (`chooseItemCoordinate`) and lists the places where nothing decides between coordinates more than a short move apart, leaving out a place whose coordinate a curator set and one whose move the run already proposed: a held `location` nobody has answered on the proposal a membership points at, which the review page asks about. It is unavailable while the copy is not built. On the development catalogue on 2026-11-13 it would list 23 places. The curator answers by correcting the pin on the card, which the run keeps.
 
 **A source that puts a place far from where it stands** (`coordinate-disagrees-with-a-source`, `coordinateDisagreesWithASource` in `coordinateAssertions.ts`, #2652, #1246). A place holds one coordinate, and each source's view of it is its record's `reported_location`; where two sources disagree the place keeps the one it holds and no run asks about it. The check lists each record of a place in a kind (`kindRecordSql`, so never a serial site's part's record in its whole) whose source still lists the place (`viewStandsSql`) and whose kind admits it (`membershipAdmittedSql`), the views the sources card weighs (`placeViewsSql`, `db/sourceViews.ts`), when its coordinate stands more than `SHORT_MOVE_METERS` from the place's own, measured on the spheroid (`ST_DWithin` on geography, ADR-0140's line below which two views are one spot). A place merged into another, one whose coordinate a curator set (`claimedSql(e, 'location')`) and a dispersed whole, which holds no coordinate (ADR-0210), are not listed. Nor is a record whose coordinate, as it stands now, is among the views a curator's choice of the place's coordinate recorded (`experience_view_choices`, field `location`): the curator saw it and chose another view or kept the place's. A record whose view changed since is listed again, as the sources card asks again (`openViewFieldsSql`). Each row names the place, the kind whose record disagrees and the distance: Virunga National Park's two views stand 114 km apart, Ustyurt's 188 km, the Cave of Altamira's 752 m. A `watch`: which coordinate is right differs place by place, and the count says whether the sources card should ask about such a coordinate on its own. A curator settles a row by correcting the pin on the card.
 
-**The rough points** (`rough-points-with-a-hint`, `rough-points-with-no-hint`, `roughPointAssertions.ts`) count the World Heritage points the list placed only roughly and nobody has placed since (#1853, #1903): those something says where they may stand, which the review page's *Where is it?* card asks about, and those nothing does, which it lists apart to be kept or placed by hand. Both are `watch`: the list gives these points, so the count is expected and its coming down is the news. On the development catalogue on 2026-10-23, after migration 162: 536 with a hint on 66 sites and 434 with none on 35.
-
-**A list line whose record and point stand on different places** (`part-line-on-another-place`, `partLineAssertions.ts`, #2123). A line of a site's list is one record and one point, on one place: the site counts the place holding the record and draws the place holding the point. The check lists each record of World Heritage components whose line point (the point the site's World Heritage membership places under the line's reference) stands on a place that holds no record of the site under that reference. A record whose line has no point is no row: a curator who gives a line to another place moves its record and leaves the point. Thessaloniki's Rotunda (456-002) was the case found on the development catalogue on 2026-11-16: its record on the Arch of Galerius and Rotunda, its point on a stray Rotunda of its own at UNESCO's coordinate, 1.6 km from the Rotunda the catalogue holds. `part-gate-out-of-step` reads a record against the points of its own place, so it reads such a record as clean. It goes with the points (#2124).
-
-**A point's rough mark, by its record and by the point** (`point-rough-out-of-step`, `roughPointAssertions.ts`, ADR-0213, #2123). Whether a point stands only roughly is read off its line's record (`pointRoughSql`, `placePoints.ts`); the World Heritage run still stores its mark on the point (`experience_locations.approximate`). The check lists every point the list still gives whose two readings differ, with the reason each side gives. A point a move held for a curator leaves at the list's old coordinate, which an unread arrival names, is read by the reason stored with it, since the record already holds the new coordinate: it is no row. Two kinds of row outlive a run and are not a writer's fault. A component listed once per country under one reference has one record and one coordinate, so its points in the other countries read as placed by the record while the run still marks each from its own coordinate. And a point that stands away from the list's rough coordinate, as Ancient Thebes' and Pantalica's did on the development catalogue on 2026-11-16, reads as placed by the record and rough by its mark. Any other row the site's next run does not clear is a writer that wrote one side only. A point a curator placed and then let go of reads rough by its record at once and by its mark only after the site's next run. It goes with the points (#2124).
+**The rough points** (`rough-points-with-a-hint`, `rough-points-with-no-hint`, `roughPointAssertions.ts`) count the World Heritage components the list placed only roughly and nobody has placed since (#1853, #1903), read off each line's record in its site (`recordRoughSql`, `db/placePins.ts`): those something says where they may stand, which the review page's *Where is it?* card asks about, and those nothing does, which it lists apart to be kept or placed by hand. Both are `watch`: the list gives these points, so the count is expected and its coming down is the news. On the development catalogue on 2026-10-23, after migration 162: 536 with a hint on 66 sites and 434 with none on 35.
 
 **The near-pairs rule** (`near-places-with-similar-names-unanswered`) lists every
 pair of near places with similar names nobody has answered (#1249). Those are
@@ -671,7 +636,7 @@ here reads them; a work's `metadata` holds its picture's credit and nothing else
 (`treasures_metadata_is_credit`).
 
 **The markup rule** (`name-carries-markup`, #1610) asks of a place's name, each
-language of its local names, a point's name and a work's title whether it holds
+language of its local names and a work's title whether it holds
 an HTML tag, which every screen shows as text. The World Heritage run reads its
 feed's names as plain text (`feedText`), and migration 128 brought the stored
 names to it, so a row here came in by a path that did not: a new source that
@@ -679,7 +644,7 @@ marks up its names, or a hand-run update.
 
 **The name rule** (`name-carries-whitespace-nobody-typed`) asks of every column
 a person types into a filter — a place's name, each language of its local
-names, a place's makers (`experience_makers`, #2651), a point's name, a work's title and its makers —
+names, a place's makers (`experience_makers`, #2651), a work's title and its makers —
 whether the stored value is what the writers would store: the name as a person
 would type it, edges trimmed, a run of whitespace inside collapsed to one
 space (`tidyLabel`, #835). Every source is a label service and passes runs
@@ -704,10 +669,10 @@ draws is a Commons file (ADR-0043), so that is the only term in play.
 `imageCredit.ts` captures the credit at sync time and `ImageCreditLine` renders
 it, so a row holding a picture the product draws and no credit is a picture
 displayed with nobody named. It asks every table that holds one — objects, works
-and, since #1270, a component's own picture (holder `point`), which is its part's
-row's (ADR-0156 decision 3) and whose held credit rides in its object's contents
-record the way a work's does in its museum's; a point holds no picture of its own
-(#2117). `picture-the-product-may-not-show` asks objects and works, a part's
+and, since #1270, a component's own picture (holder `part`), which is its part's
+row's (ADR-0156 decision 3) and whose held credit rides in its site's contents
+record under its line's reference the way a work's does in its museum's.
+`picture-the-product-may-not-show` asks objects and works, a part's
 picture among the objects'. It asks nothing about lifecycle: the curation
 screens show pending rows to curators, and working on the catalogue rather than
 publishing it does not change whose photograph it is.
@@ -745,17 +710,17 @@ alone there is no picture row to publish.
 
 Since #2650 the object arm reads the change's field rows (`changeFieldEntriesSql`), and the work
 arm a refusal keyed by the work (`treasure_id`). A refused credit stays refused whichever kind's
-run holds it again, since an answer about a fact of the place or a work is about the value. A part entry naming no record, work or point is read as
+run holds it again, since an answer about a fact of the place or a work is about the value. A part entry naming no record or work is read as
 refused: nothing on the catalogue could take its credit.
 
-**A held proposal about a part that names no record, work or point** (`held-part-with-nothing-to-answer`,
-`catalogueAssertions.ts`, #2650). A held field of a part is answered by what it is about: a serial
-site's point by its record in the site, a museum's work by the work, any other place's point by
-the point (`partGoneSql`, `heldDecisions.ts`). An entry that resolves to none of them is not asked, since an answer
+**A held proposal about a part that names no record or work** (`held-part-with-nothing-to-answer`,
+`catalogueAssertions.ts`, #2650). A held field of a part is answered by what it is about: a line of
+a serial site's list by its record in the site, a museum's work by the work (`partGoneSql`,
+`heldDecisions.ts`). An entry that resolves to neither is not asked, since an answer
 could be about nothing, and the queue counts it settled. The check lists each such entry still
 waiting at a membership's pointer, with the place, the run, the part's reference and name as the
 run sent them and the fields it holds, so the proposal does not drop out of sight. An invariant: a
-row is a part the list renumbered or the source withdrew since the run, or a writer that filed a
+row is a line the list renumbered since the run, a work the catalogue no longer holds, or a writer that filed a
 part under the wrong kind.
 
 Refused and not merely *answered*: a credit is published together with its
@@ -878,9 +843,9 @@ Two rules about the SQL:
   agrees with it on every row it got wrong. The world-frame rule reads the
   geometry by its longitude bands rather than through `geometry_focus()` for
   exactly that reason, and its test pins that it never names the trigger.
-- **Say the row the way a person would say it.** "A museum's place is marked as
-  withdrawn while its replacement is 1.2 cm away", not a rule id and two primary
-  keys. The sentence is built on the server, so there is one place that knows
+- **Say the row the way a person would say it.** "Virunga National Park: the
+  Places of worship record puts it 114 km from where the place stands", not a
+  rule id and two primary keys. The sentence is built on the server, so there is one place that knows
   how to say a row out loud.
 
 ## Where it sits

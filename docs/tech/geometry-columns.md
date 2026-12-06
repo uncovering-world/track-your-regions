@@ -517,7 +517,7 @@ Where the answer lives (#674):
   two Antarctica rows.
 - **Measured on read, for a whole's places.** A place made of parts has no
   coordinate of its own (#2122), and its row carries `focus`, the frame of the
-  places the caller is shown of it: `wholeFocusSql` (`backend/src/db/placePoints.ts`)
+  places the caller is shown of it: `wholeFocusSql` (`backend/src/db/placePins.ts`)
   hands their points, collected, to `geometry_focus()` inside the list, card and
   search reads (`readerPositionSql`). No box is stored, since the places a
   reader is shown move with every run and every verdict. On Europe's list of

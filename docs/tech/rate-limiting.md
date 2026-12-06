@@ -88,7 +88,7 @@ what goes stale when a route is added to the row below (it has already happened 
 | Limiter | Window | Max | Applied to |
 |---------|--------|-----|------------|
 | `expensiveAdminLimiter` | 1 min | 5 | `POST /api/admin/wv-import/matches/:worldViewId/rematch` and its `…/rematch/cancel` (#1613), `GET /api/admin/data-assertions`, `POST /api/admin/sync/sources/:sourceId/fix-images`, `POST /api/admin/sync/sources/:sourceId/find-component-items`, `POST /api/admin/dumps/:dump/build`, `POST /api/admin/dumps/:dump/keep`, `POST /api/admin/dumps/:dump/rederive` |
-| `authenticatedLimiter` | 1 min | 60 | `POST /api/admin/data-assertions/accept`, `POST /api/experiences/:id/publish`, `POST /api/experiences/:id/admission`, `POST /api/experiences/sources/:sourceId/publish-waiting`, `POST /api/experiences/locations/:locationId/state`, `POST /api/experiences/:id/part-records/:recordId/state`, `PATCH /api/experiences/:id/place`, `POST /api/experiences/:id/accept-source`, `POST /api/experiences/:id/decline-held`, `PUT`/`DELETE /api/experiences/review/set-aside/:syncLogId`, `POST /api/experiences/review/answer`, `GET /api/experiences/review/crowding/group`, `GET /api/experiences/review/crowding/place/:membershipId`, `POST /api/experiences/review/crowding/answers`, `POST /api/experiences/:id/refuse-contents`, `POST /api/experiences/:id/unrefuse-contents`, `POST /api/experiences/:id/component-items`, `POST /api/experiences/:id/merge-proposals`, `GET /api/geocode/reverse`, `GET /api/geocode/article-point/:id` (#2206: a point dialog asks the first once per pin, which `searchLimiter`'s 30 would refuse within a few dialogs; Nominatim's one a second is the queue's in `services/nominatim.ts`) |
+| `authenticatedLimiter` | 1 min | 60 | `POST /api/admin/data-assertions/accept`, `POST /api/experiences/:id/publish`, `POST /api/experiences/:id/admission`, `POST /api/experiences/sources/:sourceId/publish-waiting`, `POST /api/experiences/:id/part-records/:recordId/state`, `PATCH /api/experiences/:id/place`, `POST /api/experiences/:id/accept-source`, `POST /api/experiences/:id/decline-held`, `PUT`/`DELETE /api/experiences/review/set-aside/:syncLogId`, `POST /api/experiences/review/answer`, `GET /api/experiences/review/crowding/group`, `GET /api/experiences/review/crowding/place/:membershipId`, `POST /api/experiences/review/crowding/answers`, `POST /api/experiences/:id/refuse-contents`, `POST /api/experiences/:id/unrefuse-contents`, `POST /api/experiences/:id/component-items`, `POST /api/experiences/:id/merge-proposals`, `GET /api/geocode/reverse`, `GET /api/geocode/article-point/:id` (#2206: a point dialog asks the first once per pin, which `searchLimiter`'s 30 would refuse within a few dialogs; Nominatim's one a second is the queue's in `services/nominatim.ts`) |
 
 The catalogue checks split across both buckets on the same rule, and the split is
 the point. `GET /api/admin/data-assertions` runs a statement per assertion over
@@ -181,20 +181,15 @@ catalogue of 2026-11-13 and was read in 1.0 s, the same union the queue's facets
 on every request. `/review/queue/map/names` (#2501) is the same statement opening over at
 most 100 asked ids, read when a short list on the map opens, writing nothing.
 
-`POST /api/experiences/locations/:locationId/state` — a curator's verdict on one
-point of an object (ADR-0026) — carries `authenticatedLimiter`, and it is worth
-saying why the obvious reading is wrong, because the first draft of this section
-took it. The endpoint looks like `/:id/state`: one locked row, one `UPDATE`, one
-audit row, and an answer that leaves the point where it was is exactly that. An answer
-that **changes what a reader sees** is not, in either direction — and both directions
-are reachable, because **a withdrawn point holds no `auto` region rows**: the run that
-marked it re-placed the experience, and placement takes offered points only
-([ADR-0022](../decisions/0022-locations-are-marked-not-deleted.md)). Measured on the
-live row before this was written: 0 region rows against the offered point's 3. So
-revealing a point has to call `placeAfterRelease` after committing — the same
-post-commit placement `/:id/publish` is limited for — or it puts a pin on the map that
-counts in no region; and hiding one has to call it too, or a region goes on counting a
-place nobody is shown. The criterion decides per branch, again.
+`POST /api/experiences/:id/part-records/:recordId/state` — a curator's verdict on
+a part's line the list withdrew (ADR-0026, ADR-0216) — carries `authenticatedLimiter`,
+and it is worth saying why the obvious reading is wrong. The endpoint looks like
+`/:id/state`: one locked record, one write, one audit row, and an answer that leaves
+the part where it was is exactly that. An answer that **changes what a reader sees**
+is not, in either direction: a part shown or hidden changes what its whole is placed
+by, so it calls `placeAfterRelease` after committing — the same post-commit placement
+`/:id/publish` is limited for — or a region goes on counting a place nobody is shown.
+The criterion decides per branch, again.
 
 `PATCH /api/experiences/:id/place` — a curator's correction to one
 place (ADR-0029, #2652) — carries the same limiter, and it is the plainest case of the
