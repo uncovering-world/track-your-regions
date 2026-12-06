@@ -111,7 +111,7 @@ import { withChosenCoordinate } from './itemCoordinate.js';
 import { claimedSql } from '../../db/claims.js';
 import { viewGeometrySql, writeRecordViews } from '../../db/recordGeometryWriter.js';
 import { isOsmObject } from '@tyr/shared/identifiers';
-import { withReadings } from './fieldEvidence.js';
+import { withReadings, type WikidataReading } from './fieldEvidence.js';
 import { UnplaceableRecord } from './itemOutcome.js';
 
 export interface ExperienceUpsertParams {
@@ -153,6 +153,8 @@ export interface ExperienceUpsertParams {
    */
   itemPictures?: readonly string[];
   metadata: Record<string, unknown>;
+  /** The item each field was read off, where the record does not hold it (`fieldEvidence.ts`, #2695). */
+  readFrom?: Readonly<Record<string, WikidataReading>>;
   /**
    * Whom or what the place commemorates and the people and figures it depicts,
    * as a Public art or Monuments & memorials run read them (`subjectWrites.ts`,

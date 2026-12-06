@@ -37,6 +37,18 @@ describe('factsForSite', () => {
       .toEqual([COMMONS + 'Anuradhapura%2002.jpg', COMMONS + 'Ruwanwelisaya.jpg']);
   });
 
+  it('names the item each fact was read off, for a curator\'s card (#2695)', () => {
+    const index = indexWorldHeritageFacts([{
+      ...binding('1569', { article: 'https://en.wikipedia.org/wiki/Maison_Carr%C3%A9e', image: 'Maison%20Carree.jpg' }),
+      item: { value: 'http://www.wikidata.org/entity/Q677659' },
+    }]);
+
+    const facts = factsForSite(index, '1569');
+    expect(facts.articleItem).toBe('Q677659');
+    expect(facts.picture?.item).toBe('Q677659');
+    expect(facts.item).toBe('Q677659');
+  });
+
   it('answers from the site\'s own id', () => {
     const index = indexWorldHeritageFacts([
       binding('404', { article: 'https://en.wikipedia.org/wiki/Acropolis_of_Athens', image: 'Acropolis.jpg' }),
@@ -194,7 +206,9 @@ describe('factsForSite, where several items carry one id', () => {
 
     expect(factsForSite(index, '896', 'Museumsinsel (Museum Island), Berlin')).toEqual({
       article: 'https://en.wikipedia.org/wiki/Museum_Island',
-      picture: { url: COMMONS + 'Berlin Museumsinsel Fernsehturm.jpg', via: 'exact', ref: '896', itemPictures: [COMMONS + 'Berlin Museumsinsel Fernsehturm.jpg'] },
+      articleItem: 'Q151963',
+      item: 'Q151963',
+      picture: { url: COMMONS + 'Berlin Museumsinsel Fernsehturm.jpg', via: 'exact', ref: '896', itemPictures: [COMMONS + 'Berlin Museumsinsel Fernsehturm.jpg'], item: 'Q151963' },
     });
   });
 
@@ -534,7 +548,9 @@ describe('factsForSite, where an extension renumbered the property (#1373)', () 
     ]);
     expect(factsForSite(index, '710', 'Gelati Monastery')).toEqual({
       article: 'https://en.wikipedia.org/wiki/Gelati_Monastery',
-      picture: { url: COMMONS + 'Gelati Monastery 1.jpg', via: 'variant', ref: '710bis', itemPictures: [COMMONS + 'Gelati Monastery 1.jpg'] },
+      articleItem: 'Q679979',
+      item: 'Q679979',
+      picture: { url: COMMONS + 'Gelati Monastery 1.jpg', via: 'variant', ref: '710bis', itemPictures: [COMMONS + 'Gelati Monastery 1.jpg'], item: 'Q679979' },
     });
   });
 

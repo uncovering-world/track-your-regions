@@ -38,6 +38,8 @@ import { medoidOf } from './anchorPoint.js';
 import { parseDangerListing } from './dangerListing.js';
 import { UnplaceableRecord } from './itemOutcome.js';
 import { unescoProvenance } from './unescoProvenance.js';
+import type { FieldEvidence, WikidataReading } from './fieldEvidence.js';
+import { changeFieldEntriesSql } from '../../db/changeFields.js';
 import type { UpsertOptions } from './experienceUpsert.js';
 import { delistedSites, type DelistedSite, type HeldDelistedSite } from './delistedSites.js';
 import { writeHeldHistory } from './heldHistory.js';
@@ -268,15 +270,47 @@ async function creditsForNewPictures(
  * picture stored in a form a run may not write is not offered back — the
  * writer would refuse it anyway, and the refusal is the right answer for it
  * (ADR-0043).
+ *
+ * A value offered back that still waits on a curator keeps what it was read
+ * from (`readings`, #2695): the item and the day the held proposal names, so
+ * the run's proposal of it again is no proposal without evidence.
  */
-export async function indexOfWhatIsStored(): Promise<{ facts: WorldHeritageIndex; credits: Map<string, ImageCredit> }> {
+export async function indexOfWhatIsStored(): Promise<{
+  facts: WorldHeritageIndex; credits: Map<string, ImageCredit>; readings: Map<string, Record<string, WikidataReading>>;
+}> {
+  // The evidence of the held proposal of a field, where it proposed the value
+  // the view reports: a held clear too, whose entry holds a json null where the
+  // view reports none, as `heldDecisions.ts` compares them.
+  const heldEvidence = (field: string, value: string) => `(SELECT x.evidence
+         FROM experience_sync_changes ch CROSS JOIN LATERAL ${changeFieldEntriesSql('ch')} x
+        WHERE ch.experience_id = e.id AND ch.sync_log_id = sm.pending_change_sync_log_id
+          AND x.field = '${field}' AND x.held
+          AND COALESCE(x.new, 'null'::jsonb) = COALESCE(to_jsonb(${value}), 'null'::jsonb))`;
   const stored = await pool.query<StoredFactsRow>(
     `SELECT sm.external_id, sm.reported_image_url AS image_url, sm.reported_image_credit AS image_credit,
-            e.image_url AS place_image_url, sm.reported_wikipedia_url AS article
+            e.image_url AS place_image_url, sm.reported_wikipedia_url AS article,
+            ${heldEvidence('imageUrl', 'sm.reported_image_url')} AS image_evidence,
+            ${heldEvidence('metadata.imageCredit', 'sm.reported_image_credit')} AS credit_evidence,
+            ${heldEvidence('metadata.wikipediaUrl', 'sm.reported_wikipedia_url')} AS article_evidence
        FROM ${sourcePlacesSql('e', 'sm')} WHERE sm.source_id = $1`,
     [UNESCO_SOURCE_ID],
   );
   const credits = new Map<string, ImageCredit>();
+  const readings = new Map<string, Record<string, WikidataReading>>();
+  for (const row of stored.rows) {
+    const read = (evidence: FieldEvidence | null | undefined): WikidataReading | null =>
+      evidence?.door === 'wikidata' ? { of: evidence.of, statement: evidence.statement, readAt: evidence.readAt } : null;
+    const picture = read(row.image_evidence);
+    // A credit held on its own (the same file under a changed licence) keeps its own reading.
+    const credit = read(row.credit_evidence) ?? picture;
+    const article = read(row.article_evidence);
+    if (!picture && !credit && !article) continue;
+    readings.set(row.external_id, {
+      ...(picture ? { imageUrl: picture } : {}),
+      ...(credit ? { 'metadata.imageCredit': credit } : {}),
+      ...(article ? { 'metadata.wikipediaUrl': article } : {}),
+    });
+  }
   const facts = indexWorldHeritageFacts(stored.rows.map((row) => {
     const picture = row.image_url && isCommonsPictureUrl(row.image_url) ? row.image_url : null;
     if (picture && row.image_credit) credits.set(picture, row.image_credit);
@@ -287,7 +321,7 @@ export async function indexOfWhatIsStored(): Promise<{ facts: WorldHeritageIndex
       ...(picture ? { image: { value: picture }, images: { value: pictures.join(' ') } } : {}),
     };
   }));
-  return { facts, credits };
+  return { facts, credits, readings };
 }
 
 interface StoredFactsRow {
@@ -296,6 +330,9 @@ interface StoredFactsRow {
   image_credit: ImageCredit | null;
   place_image_url: string | null;
   article: string | null;
+  image_evidence?: FieldEvidence | null;
+  credit_evidence?: FieldEvidence | null;
+  article_evidence?: FieldEvidence | null;
 }
 
 const NAME_LOCALE_FIELDS: Array<[keyof UnescoApiRecord, string]> = [
@@ -408,6 +445,26 @@ export function resolveMainPoint(
 }
 
 /**
+ * Where the run read a site's picture, its credit and its article: off the
+ * Wikidata items that carry its World Heritage id (`factsForSite`), which its
+ * record of the site does not hold, so a curator's card can name them (#2695).
+ * The Maison Carrée's picture is read off Q677659's image (P18). Where the
+ * answer states no picture or no article, the item read as the property is
+ * where it is no longer stated.
+ */
+export function readingsOf(facts: SiteFacts): Record<string, WikidataReading> {
+  const readings: Record<string, WikidataReading> = {};
+  const pictureItem = facts.picture ? facts.picture.item : facts.item;
+  if (pictureItem) {
+    readings.imageUrl = { of: pictureItem, statement: 'P18' };
+    readings['metadata.imageCredit'] = { of: pictureItem, statement: 'P18' };
+  }
+  const articleItem = facts.article ? facts.articleItem : facts.item;
+  if (articleItem) readings['metadata.wikipediaUrl'] = { of: articleItem, statement: 'sitelink' };
+  return readings;
+}
+
+/**
  * Transform UNESCO API record to our internal format.
  *
  * The record's own `main_image_url` is deliberately not read, and neither are
@@ -474,6 +531,7 @@ export function transformRecord(
     locationIsAnchor: locations.length > 1,
     imageUrl,
     itemPictures: facts.picture?.itemPictures ?? [],
+    readFrom: readingsOf(facts),
     metadata,
     locations,
   };
@@ -503,6 +561,7 @@ async function upsertExperience(
     imageUrl: exp.imageUrl,
     itemPictures: exp.itemPictures,
     metadata: exp.metadata,
+    readFrom: exp.readFrom,
     wikidataItems,
   }, { dryRun: context.dryRun, syncLogId: context.syncLogId, lifetimes: context.lifetimes, readAt: context.readAt, ...site });
 
@@ -573,6 +632,7 @@ export function delistedExperience(
     sourceId: UNESCO_SOURCE_ID, externalId: site.site, name: site.name, nameLocal: {}, subtitle: null, description: null,
     type: typeOfCriteria(site.reading.criteria), tags: [], lat: site.lat, lon: site.lon,
     imageUrl, itemPictures: facts.picture?.itemPictures ?? [],
+    readFrom: readingsOf(facts),
     metadata: {
       unescoUrl: `https://whc.unesco.org/en/list/${site.site}`,
       wikipediaUrl: facts.article,
@@ -593,6 +653,13 @@ export function syncUnescoSites(
   // Shared state between fetchItems and processItem via closure
   let facts: WorldHeritageIndex;
   let credits: Map<string, ImageCredit>;
+  // What a value offered back from the rows was read from, on a run Wikidata did not answer.
+  let readings = new Map<string, Record<string, WikidataReading>>();
+  /** The record with what its stored values were read from, beneath what this run read itself. */
+  const withStoredReadings = (processed: ProcessedExperience): ProcessedExperience => {
+    const stored = readings.get(processed.externalId);
+    return stored ? { ...processed, readFrom: { ...stored, ...processed.readFrom } } : processed;
+  };
   // Components are resolved to their items only from an index Wikidata
   // answered: one read back from the rows knows none (#1269).
   let factsAnswered = false;
@@ -611,7 +678,8 @@ export function syncUnescoSites(
   };
 
   const processListed = async (record: UnescoApiRecord, context: SyncRunContext): Promise<ProcessItemResult> => {
-    const processed = transformRecord(record, factsForSite(facts, String(record.id_no), record.name_en), credits);
+    const transformed = transformRecord(record, factsForSite(facts, String(record.id_no), record.name_en), credits);
+    const processed = transformed && withStoredReadings(transformed);
     if (!processed) {
       throw new UnplaceableRecord('UNESCO sends this site with no point and no component');
     }
@@ -651,7 +719,7 @@ export function syncUnescoSites(
         // empty index would offer every record no picture and no article, and
         // a fixture run against a dev database — the documented way to exercise
         // delisting against real rows — would propose stripping all of them.
-        ({ facts, credits } = await indexOfWhatIsStored());
+        ({ facts, credits, readings } = await indexOfWhatIsStored());
         // Read for the fixture too: the delisting tests run against real rows,
         // and a stale map from a previous run would decide who owns their
         // pictures.
@@ -684,9 +752,10 @@ export function syncUnescoSites(
       if (answered) {
         facts = answered;
         credits = await creditsForNewPictures(records, facts, progress, budget, items);
+        readings = new Map();
       } else {
         console.warn('[UNESCO Sync] Keeping the stored pictures and articles for this run');
-        ({ facts, credits } = await indexOfWhatIsStored());
+        ({ facts, credits, readings } = await indexOfWhatIsStored());
       }
       return { items, fetchedCount: items.length };
     },
@@ -697,7 +766,7 @@ export function syncUnescoSites(
         const { experienceId, name, changeSet } = await writeHeldHistory(delisted.held, delisted.reading, { dryRun: context.dryRun });
         return { outcome: changeSet.changeType, experienceId, nameSnapshot: name, changeSet, returnedFromMissing: false };
       }
-      const processed = delistedExperience(delisted, factsForSite(facts, delisted.site, delisted.name), credits);
+      const processed = withStoredReadings(delistedExperience(delisted, factsForSite(facts, delisted.site, delisted.name), credits));
       const result = await upsertExperience(processed, context, [delisted.item], { heritage: delisted.reading, arrivesHeld: true });
       // A delisted site seen again is the run taking it in, never a site the List names again.
       return { ...result, returnedFromMissing: false };

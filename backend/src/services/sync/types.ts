@@ -10,6 +10,7 @@ import type { PlaceDate } from '@tyr/shared/lifetime';
 import type { Operation } from '../operationProgress.js';
 import type { FieldChange } from './changeSet.js';
 import type { LinkPeriod } from '../../db/linkPeriodsWriter.js';
+import type { WikidataReading } from './fieldEvidence.js';
 
 /**
  * Progress tracking for background sync operations
@@ -478,6 +479,8 @@ export interface ProcessedExperience {
   /** Every picture the item that gave `imageUrl` carries at its best rank (#1778); absent with no item. */
   itemPictures?: readonly string[];
   metadata: Record<string, unknown>;
+  /** The item each field was read off, where the record does not hold it (`fieldEvidence.ts`, #2695). */
+  readFrom?: Readonly<Record<string, WikidataReading>>;
   // Multi-location support
   locations: ParsedLocation[];
 }
