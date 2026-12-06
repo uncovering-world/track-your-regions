@@ -29,6 +29,7 @@
     "./preferences": "./src/preferences.ts",
     "./placeFields": "./src/placeFields.ts",
     "./placeTypes": "./src/placeTypes.ts",
+    "./regionChanges": "./src/regionChanges.ts",
     "./reviewQueue": "./src/reviewQueue.ts",
     "./runStatuses": "./src/runStatuses.ts",
     "./textCredits": "./src/textCredits.ts",

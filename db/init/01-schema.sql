@@ -226,6 +226,8 @@ CREATE TABLE IF NOT EXISTS administrative_divisions (
     -- [west, south, east, north]; west > east = antimeridian crossing. Written by
     -- trigger_division_focus_data with anchor_point, from geometry_focus() (#674)
     focus_bbox DOUBLE PRECISION[],
+    -- The area of geom, in km2, written with the focus data (update_division_focus_data()): a
+    -- brick's weight when regions are compared by their bricks (ADR-0219 decision 4).
     geom_area_km2 DOUBLE PRECISION,
     -- Pre-computed normalized name for accent-insensitive matching (generated)
     name_normalized TEXT GENERATED ALWAYS AS (lower(immutable_unaccent(name::text))) STORED,
@@ -1338,6 +1340,9 @@ CREATE OR REPLACE TRIGGER trg_regions_geom_insert_pieces
 -- global in truth. 033-division-focus-data.sql lists what comes out global so a
 -- database can check that claim against its own rows.
 --
+-- It measures the division's area too (geom_area_km2), the weight of a brick when one
+-- region's bricks are compared with another's (covering_region(), ADR-0219 decision 4).
+--
 -- Disabled during the bulk GADM load, like the two geometry triggers beside it:
 -- init-db.py computes the columns in one pass afterwards (step 4 of its derived
 -- columns). precalculate-geometries.py writes parent geometry with triggers on,
@@ -1351,12 +1356,14 @@ BEGIN
   IF NEW.geom IS NULL THEN
     NEW.anchor_point := NULL;
     NEW.focus_bbox := NULL;
+    NEW.geom_area_km2 := NULL;
     RETURN NEW;
   END IF;
 
   SELECT * INTO f FROM geometry_focus(NEW.geom);
   NEW.focus_bbox := ARRAY[f.west, f.south, f.east, f.north];
   NEW.anchor_point := ST_SetSRID(ST_MakePoint(f.center_lng, f.center_lat), 4326);
+  NEW.geom_area_km2 := ST_Area(NEW.geom::geography) / 1000000;
   RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
@@ -1366,7 +1373,7 @@ CREATE OR REPLACE TRIGGER trigger_division_focus_data
   FOR EACH ROW
   EXECUTE FUNCTION update_division_focus_data();
 
-COMMENT ON FUNCTION update_division_focus_data() IS 'Trigger function to auto-update a division''s anchor_point and focus_bbox from geometry_focus() when its geometry changes.';
+COMMENT ON FUNCTION update_division_focus_data() IS 'Trigger function to auto-update a division''s anchor_point and focus_bbox from geometry_focus(), and its area, when its geometry changes.';
 
 -- =============================================================================
 -- Function: Search regions (full-text with similarity)
@@ -6723,6 +6730,10 @@ CREATE TABLE IF NOT EXISTS region_changes (
     successor_region_id integer CONSTRAINT region_changes_successor_region_id_fkey REFERENCES regions(id) ON DELETE SET NULL,
     decided_by          integer CONSTRAINT region_changes_decided_by_fkey REFERENCES users(id) ON DELETE SET NULL,
     decided_at          timestamptz NOT NULL DEFAULT now(),
+    -- the divisions the region held before the change, its own members and those of every region
+    -- under it (region_bricks()): what a curator asked about a hand placement reads it held, Senegal
+    -- before it went into Senegambia.
+    division_ids        integer[] NOT NULL DEFAULT '{}',
     CONSTRAINT region_changes_kind_act CHECK ((kind = 'replaced') = (act = 'closed'))
 );
 CREATE INDEX IF NOT EXISTS idx_region_changes_region ON region_changes (region_id) WHERE region_id IS NOT NULL;

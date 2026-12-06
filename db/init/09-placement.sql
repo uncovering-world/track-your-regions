@@ -30,9 +30,10 @@ CREATE TABLE IF NOT EXISTS experience_regions (
     -- row is offered.
     listing varchar(8) NOT NULL DEFAULT 'offered'
         CONSTRAINT experience_regions_listing_check CHECK (listing IN ('offered', 'fallback', 'scope')),
-    -- What a hand placement keeps when its region goes and no plain move exists (ADR-0219 decision 6,
-    -- ADR-0232 decision 7): the name it was made on and the regions offered in its place. Written by
-    -- nothing yet; the change that builds decision 7 writes them.
+    -- What a hand placement keeps when its region goes and no plain move exists (ADR-0219 decisions 6
+    -- and 7): the name of the region it was made on and the regions offered in its place, while a
+    -- curator is asked where it goes. Written by db/regionWriter.ts when an edit moves the row, emptied
+    -- by the curator's answer (controllers/experience/handPlacements.ts).
     former_region_name varchar(255),
     offered_region_ids integer[],
     CONSTRAINT experience_regions_experience_id_region_id_key UNIQUE (experience_id, region_id),
@@ -53,19 +54,21 @@ CREATE INDEX IF NOT EXISTS idx_experience_regions_asking
 -- Where each place's own ground lies, one row per region and basis, each leaf with the regions above
 -- it (ADR-0207, ADR-0232 decision 5): point, the regions holding its coordinate; area, the leaves its
 -- own outline lies in; line, the leaves its line crosses; nearest, the leaf nearest a coordinate no
--- region holds; record, the leaves of a record of shape none's kind records' points. Written by
--- refresh_place_shape_regions() alone, which placement calls, since each basis reads geometry; read
--- by refresh_place_regions(), so a refresh reads none.
+-- region holds; record, the leaves of a record of shape none's kind records' points; named, the
+-- regions of every other view a curator's hand placement lists the place in (ADR-0219 decision 7).
+-- Written by refresh_place_shape_regions(), which placement calls, since each basis reads geometry,
+-- and the named rows by refresh_place_named_regions() (11-hand-placement.sql), which reads bricks;
+-- read by refresh_place_regions(), so a refresh reads none.
 CREATE TABLE IF NOT EXISTS experience_shape_regions (
     experience_id integer NOT NULL
         CONSTRAINT experience_shape_regions_experience_id_fkey REFERENCES experiences(id) ON DELETE CASCADE,
     region_id integer NOT NULL
         CONSTRAINT experience_shape_regions_region_id_fkey REFERENCES regions(id) ON DELETE CASCADE,
     basis varchar(8) NOT NULL
-        CONSTRAINT experience_shape_regions_basis_check CHECK (basis IN ('point', 'area', 'line', 'nearest', 'record')),
+        CONSTRAINT experience_shape_regions_basis_check CHECK (basis IN ('point', 'area', 'line', 'nearest', 'record', 'named')),
     CONSTRAINT experience_shape_regions_pkey PRIMARY KEY (experience_id, region_id, basis)
 );
-COMMENT ON TABLE experience_shape_regions IS 'The regions a place''s coordinate, outline, line, nearest leaf or kind records'' points put it in, with the regions above (ADR-0207, ADR-0232 decision 5): written by refresh_place_shape_regions(), read by refresh_place_regions().';
+COMMENT ON TABLE experience_shape_regions IS 'The regions a place''s coordinate, outline, line, nearest leaf or kind records'' points put it in, with the regions above (ADR-0207, ADR-0232 decision 5), and those a hand placement lists it in in every other view (named, ADR-0219 decision 7): written by refresh_place_shape_regions() and refresh_place_named_regions(), read by refresh_place_regions().';
 CREATE INDEX IF NOT EXISTS idx_experience_shape_regions_region ON experience_shape_regions USING btree (region_id);
 
 -- Class (c): which regions of a world view hold each point, a geometry test over many points in one
@@ -338,6 +341,7 @@ LANGUAGE sql STABLE AS $$
     SELECT h.place_id, esr.region_id, r.world_view_id, bool_or(h.visible) AS visible
       FROM holders h
       JOIN experience_shape_regions esr ON esr.experience_id = h.member_id AND esr.basis <> 'record'
+                                       AND (esr.basis <> 'named' OR h.member_id = h.place_id)
       JOIN regions r ON r.id = esr.region_id
      WHERE world_view IS NULL OR r.world_view_id = world_view
      GROUP BY h.place_id, esr.region_id, r.world_view_id),
@@ -427,7 +431,7 @@ BEGIN
   removed AS (
     DELETE FROM experience_shape_regions esr
      USING regions r
-     WHERE r.id = esr.region_id AND r.world_view_id = world_view
+     WHERE r.id = esr.region_id AND r.world_view_id = world_view AND esr.basis <> 'named'
        AND (places IS NULL OR esr.experience_id = ANY(places))
        AND NOT EXISTS (SELECT 1 FROM expected x
                         WHERE x.experience_id = esr.experience_id AND x.region_id = esr.region_id
