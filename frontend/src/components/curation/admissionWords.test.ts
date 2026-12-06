@@ -13,6 +13,16 @@ import { admissionHelp, admissionLine, recordedWhy } from './admissionWords';
 const why = (code: AdmissionWhy['code'], evidence: AdmissionWhy['evidence'] = {}): AdmissionWhy => ({ code, evidence });
 
 describe('admissionLine', () => {
+  it('says a surroundings verdict was measured against every place around it, never against its kind alone (#2798)', () => {
+    // ADR-0171 and ADR-0181: the tier compares a place with every live kind's places within 150 km, so Plaza
+    // Nueva in Seville stands against the Mosque–Cathedral of Córdoba, not against squares.
+    expect(admissionLine(why('admitted-surroundings')).text).toBe('In as one of the best known places around it.');
+    expect(admissionLine(why('stays-surroundings')).text).toBe('Stays as one of the best known places around it.');
+    expect(admissionLine(why('below-surroundings-cut')).text).toBe('Not among the best known places around it.');
+    expect(admissionLine(why('too-few-neighbours', { radius: 150 })).text).toBe('Too few places within 150 km to compare.');
+    expect(admissionLine(why('too-few-neighbours')).text).toBe('Too few places around it to compare.');
+  });
+
   it('names what the count is of, and bends with it', () => {
     expect(admissionLine(why('painting-share', { paintings: 0, sculptures: 5 })).text)
       .toBe('None of the 5 famous works listed here is a painting. It reads as sculpture or antiquities.');

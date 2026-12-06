@@ -54,7 +54,7 @@ export function stripTop(best: number | null, ...figures: (number | null)[]): nu
   return Math.max(best ?? 0, ...figures.map((figure) => figure ?? 0));
 }
 
-/** How many places of its kind stood around it, in words: "3 places", "1 place". */
+/** How many places stood around it, of every kind the tier compares, in words: "3 places", "1 place". */
 function placesAround(neighbours: number | null): string {
   if (neighbours === null) return 'Too few places';
   return `${testFigure(neighbours)} ${neighbours === 1 ? 'place' : 'places'}`;
@@ -69,7 +69,7 @@ export function nearbyHeading(nearby: Nearby): string {
   if (nearby.read === 'unread') return 'Fame nearby: not read for this place';
   const radius = nearby.radiusKm ?? 150;
   if (nearby.tooFew !== null) {
-    return `Fame nearby: ${placesAround(nearby.neighbours)} of its kind within ${radius} km, fewer than the ${testFigure(nearby.tooFew)} it compares against`;
+    return `Fame nearby: ${placesAround(nearby.neighbours)} within ${radius} km, fewer than the ${testFigure(nearby.tooFew)} it compares against`;
   }
   if (nearby.tests.length > 0 && nearby.tests.every((test) => test.floor)) {
     return 'Fame nearby: not compared, it is under the least every place needs';
