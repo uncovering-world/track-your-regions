@@ -229,6 +229,20 @@ describe('fetchEntityFacts', () => {
     expect(flat).not.toMatch(/wdt:P(276|361|195)/);
   });
 
+  it('reads where a work was found and the earliest year it was made in (#2730)', async () => {
+    // The Peplos Kore: found on the Acropolis, dated 540 and 530 BC.
+    const rows: SparqlBinding[] = [
+      { e: ref('Q492894'), found: ref('Q131013') },
+      { e: ref('Q492894'), made: { value: '-0530-01-01T00:00:00Z' } },
+      { e: ref('Q492894'), made: { value: '-0540-01-01T00:00:00Z' } },
+      { e: ref('Q2584017'), made: { value: '1967-01-01T00:00:00Z' } },
+    ];
+    const facts = await fetchEntityFacts(answer(rows), ['Q492894', 'Q2584017']);
+    expect(facts.get('Q492894')).toMatchObject({ findspots: ['Q131013'], madeYear: -540 });
+    expect(facts.get('Q2584017')).toMatchObject({ madeYear: 1967 });
+    expect(facts.get('Q2584017')).not.toHaveProperty('findspots');
+  });
+
   it('counts a maker once, and never a bare QID the label service answered with', async () => {
     const rows: SparqlBinding[] = [
       { e: ref('Q1'), creatorStatement: { value: 's1' }, creator: ref('Q5592'), creatorLabel: { value: 'Michelangelo' } },

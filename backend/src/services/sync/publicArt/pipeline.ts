@@ -270,6 +270,8 @@ export function publicArtVerdictOf(
     outrankedClasses: known.outrankedClasses,
     containers: chainOf(known, containers),
     collections: ownersOf(known, containers),
+    findspots: known.findspots,
+    madeYear: known.madeYear,
     commemorates: known.commemorates,
     depicts: known.depicts,
     genres: known.genres,

@@ -21,7 +21,7 @@ import { parseWktPoint, preferredCoordinate, preferredPicture, withCoordinate } 
 import { BEST, entitiesOf, termsOf, type Kept, type Terms } from './entities.js';
 import {
   articleUrl, bestStatements, itemOf, itemsOf, outrankedStatements, picturesOf, standingStatements, textOf,
-  wktOf,
+  wktOf, yearOf,
 } from './values.js';
 import type { CompactStatement } from '../../dumps/wikidata/compactEntity.js';
 import { isWorldHeritageCentreUrl } from '@tyr/shared/links';
@@ -187,6 +187,8 @@ export async function subsetEntityFacts(ids: string[]): Promise<Map<string, Enti
     });
     const makers = makersOfStatements([...read('P170'), ...read('P84')]);
     const religions = itemsOf(bestStatements(claims.P140));
+    const findspots = itemsOf(bestStatements(claims.P189));
+    const made = bestStatements(claims.P571).map((s) => yearOf(s.value)).filter((year): year is number => year !== null);
     out.set(id, {
       classes: itemsOf(bestStatements(claims.P31)),
       outrankedClasses: itemsOf(outrankedStatements(claims.P31)),
@@ -199,6 +201,8 @@ export async function subsetEntityFacts(ids: string[]): Promise<Map<string, Enti
       genres: itemsOf(bestStatements(claims.P136)),
       // Absent rather than empty, as the live reader leaves it (`fetchEntityFacts`).
       ...(religions.length ? { religions } : {}),
+      ...(findspots.length ? { findspots } : {}),
+      ...(made.length ? { madeYear: Math.min(...made) } : {}),
     });
   }
   return out;

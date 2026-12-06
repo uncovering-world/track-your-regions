@@ -57,12 +57,16 @@ export interface PublicArtFacts {
   containers: ContainerFact[];
   /**
    * Whose collection the entity is in (`P195`), with what each owner is.
-   * Ownership, not a place: read only when nothing in `containers` places
-   * the work — then the museum that owns it is the one signal there is (the
-   * Shigir Idol); when something does, the owner is never asked about (the
-   * Sibelius Monument, in a park, owned by a museum).
+   * Ownership, not a place: read when nothing in `containers` places the
+   * work — then the museum that owns it is the one signal there is (the
+   * Shigir Idol) — or when the work is an exhibit (`exhibitHeldBy`); else
+   * the owner is never asked about (the Sibelius Monument, in a park, owned
+   * by a museum).
    */
   collections: ContainerFact[];
+  /** `P189`, where it was found, and the earliest year `P571` gives it: what tells an exhibit (`exhibitHeldBy`). */
+  findspots?: string[];
+  madeYear?: number;
   /** `P547`, whom or what the entity commemorates. */
   commemorates: string[];
   /** `P180`, what the entity depicts: a figure stands on it. */
@@ -286,6 +290,40 @@ function ownedElsewhere(owners: ContainerFact[], trees: PublicArtTrees): HeldEls
 }
 
 /**
+ * Before this year a work in a museum's collection is an exhibit (#2730): an
+ * ancient or medieval work a museum holds was taken in from where it stood or
+ * was found, while one a city put up in modern times and gave to its art
+ * museum still stands where it was set up.
+ */
+export const EXHIBIT_MADE_BEFORE = 1500;
+
+/**
+ * The museum that holds a work as its exhibit, whatever its location says
+ * short of a museum or a church it stands in, or nothing (#2730). Like a
+ * venue it stands in, it is no holder for a colossal statue or an obelisk
+ * when no kind offers it (`strandedOutdoors`).
+ *
+ * A work dug up (`P189`) or made before `EXHIBIT_MADE_BEFORE` that a museum's
+ * collection holds is that museum's: its `P276` names where it was found or the
+ * country it comes from, not where a traveller sees it. The Moschophoros is
+ * located on the Acropolis of Athens and in the Acropolis Museum's collection;
+ * the Venus figurines of Kostenki are located in Ukraine and in the
+ * Hermitage's. HAM Helsinki Art Museum's collection holds the Sibelius
+ * Monument, made in 1967 and found nowhere, which stands in Sibelius Park and
+ * stays a place. Measured on the subset on 2026-12-06: of the 13 Public art
+ * and Monuments & memorials places a museum's collection holds, this hands
+ * over five, the three named and the Antenor Kore and the Mourning Athena,
+ * all in the Acropolis Museum.
+ */
+function exhibitHeldBy(e: PublicArtFacts, owners: ContainerFact[], trees: PublicArtTrees): HeldElsewhere | null {
+  const exhibit = (e.findspots?.length ?? 0) > 0 || (e.madeYear !== undefined && e.madeYear < EXHIBIT_MADE_BEFORE);
+  const museum = exhibit ? owners.find((owner) => owner.classes.some((c) => trees.museum.has(c))) : undefined;
+  if (!museum) return null;
+  const how = museum.relation === 'part of' ? 'part of' : 'in the collection of';
+  return { why: why('held-by', { owner: museum.qid, ownerLabel: museum.label, holder: 'museum', how }), heldIn: [museum.qid], venue: true };
+}
+
+/**
  * The classes that refuse an entity unless an artwork class answers them: the
  * building and cemetery list, and the museum classes read from Wikidata. The
  * museum's veto is lifted by a commemorative class as well: a memorial typed
@@ -396,15 +434,22 @@ function castHolders(
 
 /**
  * The place or owner that makes a work in one place somebody else's, or
- * nothing: where it stands decides, and whose it is only when nothing says
- * where it stands.
+ * nothing: the museum or church it stands in first, then a museum that holds
+ * it as an exhibit (`exhibitHeldBy`), then the rest of where it stands, and
+ * whose it is only when nothing says where it stands. The Pergamon Altar
+ * stands in the Pergamon Museum, which its collection, the Antikensammlung,
+ * does not name.
  */
 function heldAsOne(
   e: PublicArtFacts, trees: PublicArtTrees, offered?: ReadonlySet<string>,
 ): HeldElsewhere | null {
   const { places, owners } = placesAndOwners(e.containers, trees);
-  if (places.length) return placedElsewhere(places, e.classes, trees, offered);
   const allOwners = [...owners, ...e.collections];
+  const placed = places.length ? placedElsewhere(places, e.classes, trees, offered) : null;
+  if (placed?.venue) return placed;
+  const exhibit = exhibitHeldBy(e, allOwners, trees);
+  if (exhibit && !(offered && strandedOutdoors(exhibit, e.classes, offered))) return exhibit;
+  if (places.length) return placed;
   return ownedElsewhere(allOwners, trees) ?? unreadLink(allOwners, 'whose it is');
 }
 
