@@ -21,6 +21,7 @@ vi.mock('../../services/authService.js', () => ({
 }));
 
 import { pool } from '../../db/index.js';
+import { pinsShownSql } from '../../db/placePins.js';
 import { verifyAccessToken } from '../../services/authService.js';
 import { pairingSettled } from '../../services/sync/pairingAfterCommit.js';
 import { routerOf } from '../../api/route.js';
@@ -178,10 +179,9 @@ describe('one entry per place', () => {
     await queryQueueMap({ userId: 7, isAdmin: true, selection: {} });
     const [sql] = call(0);
     expect(sql).toMatch(/COALESCE\(e\.pin, \(\s+SELECT ST_SetSRID\(ST_MakePoint\(wf\.center_lng, wf\.center_lat\), 4326\)/);
-    expect(sql).toContain('FROM geometry_focus((SELECT ST_Collect(wp.location)');
-    // Its leaves' points, unread ones included: a curator is asked about those.
-    expect(sql).toContain('WHERE wp_wl.whole_id = e.id');
-    expect(sql).not.toContain("wp.curation_state <> 'pending'");
+    // Its leaves' pins as a curator in scope is shown them, unread ones
+    // included: a curator is asked about those.
+    expect(sql).toContain(`FROM geometry_focus((SELECT ST_Collect(wp.pin) FROM ${pinsShownSql('e.id', 'wp', 'pinned')})) wf`);
   });
 
   it("answers the statement's places as they are, held to the schema", async () => {

@@ -30,11 +30,10 @@ async function clear(): Promise<void> {
 async function shapeOf(parts: Placed[]): Promise<string | null> {
   const ids = parts.map((_, i) => WHOLE + 1 + i);
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT p.id, s.id, 'Q' || p.id || '001', 'Whole shape fixture ' || p.id,
+    `INSERT INTO experiences (id, name, location)
+     SELECT p.id, 'Whole shape fixture ' || p.id,
             ST_Project(ST_SetSRID(ST_MakePoint($4, $5), 4326)::geography, p.metres, radians(p.bearing))::geometry
-       FROM unnest($1::int[], $2::float8[], $3::float8[]) AS p(id, metres, bearing), experience_sources s
-      WHERE s.name = 'Art Museums'`,
+       FROM unnest($1::int[], $2::float8[], $3::float8[]) AS p(id, metres, bearing)`,
     [[WHOLE, ...ids], [0, ...parts.map(([metres]) => metres)], [0, ...parts.map(([, bearing]) => bearing)], CENTRE.lon, CENTRE.lat],
   );
   await pool.query(
@@ -87,9 +86,8 @@ async function view(id: number, role: 'outline' | 'line', geom: string | null): 
 /** A place of the source `source` (a Wikidata one, or UNESCO's by its number), at its point, its record of type `type` reporting the same point. */
 async function place(id: number, name: string, source: string, type: string | null, at: [number, number]): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1::int, s.id, 'Q' || $1::text, $2, ${point(at[0], at[1])} FROM experience_sources s WHERE s.name = $3`,
-    [id, name, source],
+    `INSERT INTO experiences (id, name, location) VALUES ($1::int, $2, ${point(at[0], at[1])})`,
+    [id, name],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, type, curation_state, published_at, reported_location)

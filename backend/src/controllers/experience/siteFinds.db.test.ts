@@ -40,15 +40,15 @@ async function clear(): Promise<void> {
 /** A place of the Archaeology kind: the dig, or a museum, read or not. */
 async function place(id: number, type: string, state: string): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, 5, $2, $3, ST_SetSRID(ST_MakePoint(22.75, 37.73), 4326))`,
-    [id, id === DIG ? DIG_QID : `Q${id}001`, `Place ${id}`],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, $2, ST_SetSRID(ST_MakePoint(22.75, 37.73), 4326))`,
+    [id, `Place ${id}`],
   );
   // The type within the kind is the membership's (ADR-0084).
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, type, admission, curation_state)
-     VALUES ($1, 5, 5, (SELECT external_id FROM experiences WHERE id = $1), $3, 'admitted', $2)`,
-    [id, state, type],
+     VALUES ($1, 5, 5, $4, $3, 'admitted', $2)`,
+    [id, state, type, id === DIG ? DIG_QID : `Q${id}001`],
   );
 }
 

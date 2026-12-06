@@ -41,9 +41,9 @@ beforeEach(async () => {
   publicArt = await sourceNamed('Public art');
   monuments = await sourceNamed('Monuments & memorials');
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, 'Monument to Peter I (arrival fixture)', ST_SetSRID(ST_MakePoint(30.3375, 59.9403), 4326))`,
-    [MONUMENT, publicArt.id, QID],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Monument to Peter I (arrival fixture)', ST_SetSRID(ST_MakePoint(30.3375, 59.9403), 4326))`,
+    [MONUMENT],
   );
   arrival = (await pool.query<{ id: number }>(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, type, admission, curation_state)

@@ -151,28 +151,28 @@ async function endListings(client: PoolClient, leaving: readonly StoredCast[]): 
 /**
  * A new cast of the work: its record in the work, of the role `copy`, which
  * makes it a part (`refresh_part_relation()`), on the cast's place. The place
- * is the one its key already names where the source states the cast under
- * another work too, as a cast of *The Thinker* can be stated part of *The Gates
- * of Hell* as well: one cast, standing in one place, in both. Otherwise it is
- * a new place, named for where it stands and standing at its coordinate,
- * whose own source and id are the record's, as every place names the source
- * that first brought it; a cast whose place the source names nothing is
- * called by its work. `created` says which of the two it was.
+ * is the one a record of the source already names by the key, where the source
+ * states the cast under another work too, as a cast of *The Thinker* can be
+ * stated part of *The Gates of Hell* as well: one cast, standing in one place,
+ * in both. Otherwise it is a new place, named for where it stands and standing
+ * at its coordinate; a cast whose place the source names nothing is called by
+ * its work. `created` says which of the two it was.
  */
 async function insertCast(
   client: PoolClient, workId: number, cast: CastWrite, run: { sourceId: number; syncLogId: number | null },
 ): Promise<{ placeId: number; created: boolean }> {
+  // A cast is known by its record in its work, under the source's key.
   const known = await client.query<{ id: number }>(
-    'SELECT id FROM experiences WHERE source_id = $1 AND external_id = $2',
+    `SELECT experience_id AS id FROM ${MEMBERSHIPS} WHERE source_id = $1 AND external_id = $2 LIMIT 1`,
     [run.sourceId, cast.key],
   );
   const created = known.rows.length === 0;
   const placeId = known.rows[0]?.id ?? (await client.query<{ id: number }>(
-    `INSERT INTO experiences (source_id, external_id, name, location, created_at, updated_at)
-     SELECT $1, $2, COALESCE($3::text, work.name), ST_SetSRID(ST_MakePoint($4::float8, $5::float8), 4326), NOW(), NOW()
-       FROM experiences work WHERE work.id = $6
+    `INSERT INTO experiences (name, location, created_at, updated_at)
+     SELECT COALESCE($1::text, work.name), ST_SetSRID(ST_MakePoint($2::float8, $3::float8), 4326), NOW(), NOW()
+       FROM experiences work WHERE work.id = $4
      RETURNING id`,
-    [run.sourceId, cast.key, cast.name, cast.lon, cast.lat, workId],
+    [cast.name, cast.lon, cast.lat, workId],
   )).rows[0].id;
   await client.query(
     `INSERT INTO ${MEMBERSHIPS}

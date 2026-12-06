@@ -172,26 +172,43 @@ describe('a site another property took in', () => {
     entities.mockReset().mockResolvedValue(new Map());
   });
 
-  it('takes in the three sites the List struck off and neither the Burgess Shale nor Chambord', async () => {
-    expect(await struckOff(fiveSites(), ['933'])).toEqual(['Q2015257', 'Q663836', 'Q2021552']);
+  it('takes in the three sites the List struck off, and the Burgess Shale and Chambord with them', async () => {
+    expect(await struckOff(fiveSites(), ['933'])).toEqual(['Q2015257', 'Q663836', 'Q2021552', 'Q852085', 'Q205367']);
   });
 
-  it('leaves out a site whose item states an ended World Heritage designation and an open one as part of a site', async () => {
+  it('ends the own listing of a site another property took in as dropped, and of one struck off as delisted', async () => {
+    entities.mockResolvedValue(new Map([
+      ['Q205367', { entity: { ...liverpool, labels: { en: 'Château de Chambord' } } }],
+      ['Q2021552', { entity: liverpool }],
+    ]));
+    const sites = await delistedSites(fiveSites(), new Set(['933']));
+    const ending = (name: string) => sites.find((site) => site.name === name)?.reading.listing.ending;
+    // Chambord never left the List: it stopped being listed under its own
+    // number when the Loire Valley took it in, and no part relation is made.
+    expect(ending('Château de Chambord')).toBe('dropped');
+    expect(ending(liverpool.labels.en)).toBe('delisted');
+  });
+
+  it('reads a site whose item states an ended designation and an open one as part of a site as taken in', async () => {
     const statements = fiveSites();
     statements.itemsBySite.set('9001', { own: ['Q9001'], components: [] });
     statements.designations.set('Q9001', ended('Q9001', 1985, 1999));
     statements.partOfSite.add('Q9001');
-    expect(await struckOff(statements, ['933'])).not.toContain('Q9001');
+    entities.mockResolvedValue(new Map([['Q9001', { entity: { ...liverpool, labels: { en: 'Nine thousand one' } } }]]));
+    const sites = await delistedSites(statements, new Set(['933']));
+    expect(sites.find((site) => site.item === 'Q9001')?.reading.listing.ending).toBe('dropped');
   });
 
-  it('leaves out a site whose item names a reference the dataset lists, and takes it in where the dataset does not', async () => {
+  it('reads a site whose item names a reference the dataset lists as taken in, and as struck off where the dataset does not', async () => {
     const statements = fiveSites();
     statements.itemsBySite.set('9002', { own: ['Q9002'], components: [] });
     statements.itemsBySite.set('944', { own: [], components: ['Q9002'] });
     statements.designations.set('Q9002', ended('Q9002', 1985, 1999));
-    expect(await struckOff(statements, ['933', '944'])).not.toContain('Q9002');
-    entities.mockClear();
-    expect(await struckOff(statements, ['933'])).toContain('Q9002');
+    entities.mockResolvedValue(new Map([['Q9002', { entity: { ...liverpool, labels: { en: 'Nine thousand two' } } }]]));
+    const ending = async (listed: string[]) =>
+      (await delistedSites(statements, new Set(listed))).find((site) => site.item === 'Q9002')?.reading.listing.ending;
+    expect(await ending(['933', '944'])).toBe('dropped');
+    expect(await ending(['933'])).toBe('delisted');
   });
 });
 

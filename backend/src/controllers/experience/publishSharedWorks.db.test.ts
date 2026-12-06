@@ -69,14 +69,14 @@ beforeEach(async () => {
 
   for (const [venue, name] of [[NORTH, 'North Gallery'], [SOUTH, 'South Gallery']] as const) {
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint(10, 50), 4326))`,
-      [venue, sourceId, `Q${venue}002`, name],
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, $2, ST_SetSRID(ST_MakePoint(10, 50), 4326))`,
+      [venue, name],
     );
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curation_state)
-       VALUES ($1, $2, $3, (SELECT external_id FROM experiences WHERE id = $1), 'admitted', 'verified')`,
-      [venue, source.rows[0].kind_id, sourceId],
+       VALUES ($1, $2, $3, $4, 'admitted', 'verified')`,
+      [venue, source.rows[0].kind_id, sourceId, `Q${venue}002`],
     );
   }
   for (const ref of WORKS) {

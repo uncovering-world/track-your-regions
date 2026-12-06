@@ -94,9 +94,9 @@ const outlineOverTheInscribedArea: CatalogueAssertion = {
           JOIN ${MEMBERSHIPS} r ON r.id = g.record_id
           JOIN experience_sources s ON s.id = r.source_id
           JOIN experiences e ON e.id = g.experience_id
-          JOIN ${MEMBERSHIPS} site ON site.experience_id = e.id
-           AND site.source_id = ${WORLD_HERITAGE_SOURCE_ID} AND site.kind_id IS NOT NULL
-          JOIN record_heritage_inscriptions i ON i.record_id = site.id
+          JOIN ${MEMBERSHIPS} whs ON whs.experience_id = e.id
+           AND whs.source_id = ${WORLD_HERITAGE_SOURCE_ID} AND whs.kind_id IS NOT NULL
+          JOIN record_heritage_inscriptions i ON i.record_id = whs.id
          WHERE g.role = 'outline' AND outline_over_the_property(g.geom, i.area_ha)
          ORDER BY ST_Area(g.geom::geography) / 10000 / i.area_ha DESC, e.name, s.name`,
   describe: row => `${text(row, 'experience_name')}: the outline ${text(row, 'source_name')} gives it covers `

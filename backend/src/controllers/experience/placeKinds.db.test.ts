@@ -23,7 +23,10 @@ let artMuseums = { id: 0, kind_id: 0 };
 let archaeology = { id: 0, kind_id: 0 };
 
 async function clear(): Promise<void> {
-  await pool.query('DELETE FROM experiences WHERE id = $1 OR external_id = $2', [CAPITOLINE, QID]);
+  await pool.query(
+    'DELETE FROM experiences WHERE id = $1 OR id IN (SELECT experience_id FROM source_records WHERE external_id = $2)',
+    [CAPITOLINE, QID],
+  );
 }
 
 async function sourceNamed(name: string): Promise<{ id: number; kind_id: number }> {
@@ -50,20 +53,15 @@ beforeEach(async () => {
   artMuseums = await sourceNamed('Art Museums');
   archaeology = await sourceNamed('Archaeology');
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, 'Capitoline Museums', ST_SetSRID(ST_MakePoint(12.48278, 41.89306), 4326))`,
-    [CAPITOLINE, artMuseums.id, QID],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Capitoline Museums', ST_SetSRID(ST_MakePoint(12.48278, 41.89306), 4326))`,
+    [CAPITOLINE],
   );
   await pool.query(
     `INSERT INTO source_records
        (experience_id, kind_id, source_id, external_id, type, curation_state, published_at)
      VALUES ($1, $2, $3, $4, NULL, 'auto', NOW()), ($1, $5, $6, $4, 'museum', 'auto', NOW())`,
     [CAPITOLINE, artMuseums.kind_id, artMuseums.id, QID, archaeology.kind_id, archaeology.id],
-  );
-  await pool.query(
-    `INSERT INTO experience_locations (experience_id, location, ordinal)
-     VALUES ($1, ST_SetSRID(ST_MakePoint(12.48278, 41.89306), 4326), 1)`,
-    [CAPITOLINE],
   );
 });
 

@@ -4,14 +4,13 @@ import { pool } from '../../db/index.js';
 import {
   placeHoldsKindSql, placeKindsSql, placeOfferedSql, placeSourceIdsSql, placeVisibleSql, shownMembershipSql,
 } from '../../db/membership.js';
-import { answeringPlaceSql, pointItemSql } from '../../db/placePoints.js';
+import { answeringPlaceOfSql } from '../../db/placeWholes.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { claimRecordItem } from './componentItemAnswers.js';
-import { followTheirPoints } from '../../db/partFieldsWriter.js';
 import { listKinds } from './experienceQueryController.js';
 import { getSources } from '../admin/syncController.js';
 import { mergePlaces, undoMerge, WHOLE_REFUSAL } from './placeMerge.js';
-import { writeExperienceLocations, type LocationWriteRun } from '../../services/sync/locationWriter.js';
+import { writeComponentLines } from '../../services/sync/componentLineWriter.js';
 
 /**
  * A part of a serial site holds its record of World Heritage components in its
@@ -25,22 +24,18 @@ import { writeExperienceLocations, type LocationWriteRun } from '../../services/
  */
 
 const BELFRIES = 9560;
-const MONS = { name: 'Beffroi de Mons', externalRef: '9560-029', lon: 3.9506, lat: 50.4542 };
-const BRUGES = { name: 'Belfry of Bruges', externalRef: '9560-002', lon: 3.2248, lat: 51.2085 };
+const MONS = { name: 'Beffroi de Mons', ref: '9560-029', lon: 3.9506, lat: 50.4542 };
+const BRUGES = { name: 'Belfry of Bruges', ref: '9560-002', lon: 3.2248, lat: 51.2085 };
 
 const SEVILLE = 9640;
 const SEVILLE_CATHEDRAL_OF_WORSHIP = 9641;
-const CATHEDRAL = { name: 'Catedral de Sevilla', externalRef: '383bis-001', lon: -5.99306, lat: 37.38569 };
-const ALCAZAR = { name: 'Reales Alcázares', externalRef: '383bis-002', lon: -5.99156, lat: 37.38383 };
-const ARCHIVO = { name: 'Archivo de Indias', externalRef: '383bis-003', lon: -5.99269, lat: 37.38461 };
+const CATHEDRAL = { name: 'Catedral de Sevilla', ref: '383bis-001', lon: -5.99306, lat: 37.38569 };
+const ALCAZAR = { name: 'Reales Alcázares', ref: '383bis-002', lon: -5.99156, lat: 37.38383 };
+const ARCHIVO = { name: 'Archivo de Indias', ref: '383bis-003', lon: -5.99269, lat: 37.38461 };
 
 const MALOTI = 9642;
-const SEHLABATHEBE = { name: 'Sehlabathebe National Park', externalRef: '985ter-001', lon: 29.12306, lat: -29.91528 };
-const UKHAHLAMBA = { name: 'uKhahlamba Drakensberg Park', externalRef: '985ter-001', lon: 29.54056, lat: -29.38333 };
-
-const SANTIAGO = 9643;
-const ARLES = { name: 'Arles, Church of Saint-Trophime', externalRef: '9643-001', lon: 4.6266, lat: 43.6765 };
-const CONQUES = { name: 'Conques, Abbey Church of Sainte-Foy', externalRef: '9643-002', lon: 2.3982, lat: 44.5994 };
+const SEHLABATHEBE = { name: 'Sehlabathebe National Park', ref: '985ter-001', lon: 29.12306, lat: -29.91528 };
+const UKHAHLAMBA = { name: 'uKhahlamba Drakensberg Park', ref: '985ter-001', lon: 29.54056, lat: -29.38333 };
 
 /** A second site a belfry is also a component of, its id below the Belfries' so the earliest whole is the other one. */
 const OTHER_SITE = 9558;
@@ -53,17 +48,16 @@ const CURATORS = 'Curators (part records fixture)';
 const ADMIN = '00000000-0000-4000-8000-000000009557';
 
 const COMPONENTS_SOURCE = 10;
-const SITES = [BELFRIES, SEVILLE, MALOTI, SANTIAGO, OTHER_SITE, BELFRIES_ELSEWHERE, WHOLE_SITE, WHOLE_SITE_ELSEWHERE];
+const SITES = [BELFRIES, SEVILLE, MALOTI, OTHER_SITE, BELFRIES_ELSEWHERE, WHOLE_SITE, WHOLE_SITE_ELSEWHERE];
 
-let run: LocationWriteRun;
+let run: { sourceId: number; syncLogId: number | null };
 let heritage: { id: number; kind_id: number };
 
 async function partsOf(site: number) {
-  return (await pool.query<{ link_id: number; part_id: number; location_id: number }>(
-    `SELECT p.id AS link_id, p.part_id, el.id AS location_id
+  return (await pool.query<{ link_id: number; part_id: number }>(
+    `SELECT p.id AS link_id, p.part_id
        FROM experience_parts p
        JOIN source_records pr ON pr.experience_id = p.part_id AND pr.whole_id = p.whole_id AND pr.source_id = 10
-       JOIN experience_locations el ON el.experience_id = p.part_id
       WHERE p.whole_id = $1 AND p.reason = 'component'
       ORDER BY pr.external_id, p.part_id`, [site],
   )).rows;
@@ -84,17 +78,15 @@ async function clear(): Promise<void> {
     [[BELFRIES_ELSEWHERE, WHOLE_SITE_ELSEWHERE]]);
   // Records of the fixture's curator source go with the source.
   await pool.query('DELETE FROM experience_sources WHERE name = $1', [CURATORS]);
-  await pool.query(
-    `UPDATE experience_locations SET merged_into_id = NULL
-      WHERE experience_id IN (SELECT part_id FROM experience_parts WHERE whole_id = ANY($1::int[])) OR experience_id = $2`,
-    [SITES, SEVILLE_CATHEDRAL_OF_WORSHIP],
-  );
-  await pool.query('UPDATE experiences SET merged_into_id = NULL WHERE merged_into_id = $1', [SEVILLE_CATHEDRAL_OF_WORSHIP]);
+  // The part a merge folded into the cathedral, which holds no record any more.
+  const folded = (await pool.query<{ id: number }>(
+    'UPDATE experiences SET merged_into_id = NULL WHERE merged_into_id = $1 RETURNING id', [SEVILLE_CATHEDRAL_OF_WORSHIP],
+  )).rows.map(row => row.id);
   await pool.query(
     `DELETE FROM experiences WHERE id IN (SELECT part_id FROM experience_parts WHERE whole_id = ANY($1::int[]))
-        OR (external_id LIKE 'part:%' AND id IN (SELECT experience_id FROM experience_locations
-                                                  WHERE external_ref LIKE '383bis-00%'))`,
-    [SITES],
+        OR id IN (SELECT experience_id FROM source_records WHERE source_id = 10 AND whole_id = ANY($1::int[]))
+        OR id = ANY($2::int[])`,
+    [SITES, folded],
   );
   await pool.query('DELETE FROM experience_curation_log WHERE experience_id = ANY($1::int[])', [[...SITES, SEVILLE_CATHEDRAL_OF_WORSHIP]]);
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [[...SITES, SEVILLE_CATHEDRAL_OF_WORSHIP]]);
@@ -103,9 +95,8 @@ async function clear(): Promise<void> {
 
 async function site(id: number, ref: string, name: string, lon: number, lat: number): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint($5, $6), 4326))`,
-    [id, heritage.id, ref, name, lon, lat],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
+    [id, name, lon, lat],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
@@ -121,7 +112,7 @@ beforeEach(async () => {
   )).rows[0];
   run = { syncLogId: null, sourceId: heritage.id };
   await site(BELFRIES, '9560', 'Belfries of Belgium and France (fixture)', 3.5, 50.8);
-  await writeExperienceLocations(BELFRIES, [MONS, BRUGES], run);
+  await writeComponentLines(BELFRIES, [MONS, BRUGES], run);
 });
 
 afterAll(async () => {
@@ -134,8 +125,8 @@ describe('a part holds its record in its whole (ADR-0198)', () => {
     const parts = await partsOf(BELFRIES);
     expect(parts).toHaveLength(2);
     expect(await recordsOf(BELFRIES)).toEqual([
-      { experience_id: parts[0].part_id, external_id: BRUGES.externalRef, kind_id: null, name: BRUGES.name },
-      { experience_id: parts[1].part_id, external_id: MONS.externalRef, kind_id: null, name: MONS.name },
+      { experience_id: parts[0].part_id, external_id: BRUGES.ref, kind_id: null, name: BRUGES.name },
+      { experience_id: parts[1].part_id, external_id: MONS.ref, kind_id: null, name: MONS.name },
     ]);
   });
 
@@ -148,10 +139,10 @@ describe('a part holds its record in its whole (ADR-0198)', () => {
       `SELECT ${placeOfferedSql('e')} AS offered, ${placeVisibleSql('e')} AS visible,
               ${placeHoldsKindSql('e.id')} AS kinded, ${placeKindsSql('e')} AS kinds,
               ${shownMembershipSql('e.id')} AS shown, ${placeSourceIdsSql('e')} AS sources,
-              (SELECT ${answeringPlaceSql('el')} FROM experience_locations el WHERE el.id = $2) AS answering,
+              ${answeringPlaceOfSql('e.id')} AS answering,
               e.source_membership AS listing, e.missing_since IS NOT NULL AS missing
          FROM experiences e WHERE e.id = $1`,
-      [part.part_id, part.location_id],
+      [part.part_id],
     );
     expect(read.rows[0]).toEqual({
       offered: false, visible: false, kinded: false, kinds: [], shown: null, sources: [],
@@ -168,10 +159,8 @@ describe('a part holds its record in its whole (ADR-0198)', () => {
     const [bruges, mons] = await partsOf(BELFRIES);
     // A place another kind brought, which a merge makes the part.
     const merged = (await pool.query<{ id: number }>(
-      `INSERT INTO experiences (source_id, external_id, name, location)
-       VALUES ($1, '9560-merged', 'Belfry of Mons (another kind)', ST_SetSRID(ST_MakePoint(3.9506, 50.4542), 4326))
-       RETURNING id`,
-      [run.sourceId],
+      `INSERT INTO experiences (name, location)
+       VALUES ('Belfry of Mons (another kind)', ST_SetSRID(ST_MakePoint(3.9506, 50.4542), 4326)) RETURNING id`,
     )).rows[0].id;
     const relations = async () => (await pool.query<{ part_id: number; reason: string }>(
       'SELECT part_id, reason FROM experience_parts WHERE whole_id = $1 ORDER BY part_id', [BELFRIES],
@@ -199,10 +188,8 @@ describe('a part holds its record in its whole (ADR-0198)', () => {
   it('keeps a record in each whole for a part of two sites, each making its own relation', async () => {
     const [, mons] = await partsOf(BELFRIES);
     const other = (await pool.query<{ id: number }>(
-      `INSERT INTO experiences (source_id, external_id, name, location)
-       VALUES ($1, '9561-fixture', 'Another serial site (fixture)', ST_SetSRID(ST_MakePoint(3.9, 50.4), 4326))
-       RETURNING id`,
-      [run.sourceId],
+      `INSERT INTO experiences (name, location)
+       VALUES ('Another serial site (fixture)', ST_SetSRID(ST_MakePoint(3.9, 50.4), 4326)) RETURNING id`,
     )).rows[0].id;
     const wholesOf = async () => (await pool.query<{ whole_id: number; external_id: string; name: string | null }>(
       `SELECT whole_id, external_id, reported_name AS name FROM source_records
@@ -220,7 +207,7 @@ describe('a part holds its record in its whole (ADR-0198)', () => {
       expect(await wholes()).toEqual([BELFRIES, other].sort((a, b) => a - b));
       // The Belfries' list still speaks for its own record; the second site's is the second site's to write.
       expect(await wholesOf()).toEqual([
-        { whole_id: BELFRIES, external_id: MONS.externalRef, name: MONS.name },
+        { whole_id: BELFRIES, external_id: MONS.ref, name: MONS.name },
         { whole_id: other, external_id: '9561-001', name: null },
       ]);
 
@@ -256,82 +243,75 @@ describe("what the site's list says of a component, on the part's record (ADR-01
       WHERE whole_id = $1 AND source_id = $2 ORDER BY external_id`, [BELFRIES, COMPONENTS_SOURCE],
   )).rows.map(row => row.lon);
 
-  it('is written by the run as the list gives it, whatever a curator made of the point', async () => {
-    expect(await views()).toEqual([{ ref: BRUGES.externalRef, name: BRUGES.name }, { ref: MONS.externalRef, name: MONS.name }]);
+  it('is written by the run as the list gives it, whatever a curator made of the part', async () => {
+    expect(await views()).toEqual([{ ref: BRUGES.ref, name: BRUGES.name }, { ref: MONS.ref, name: MONS.name }]);
     expect(await lons()).toEqual([BRUGES.lon, MONS.lon]);
     const [, mons] = await partsOf(BELFRIES);
     await pool.query(
-      `UPDATE experience_locations SET name = 'Belfry of Mons', curated_fields = '{name}' WHERE id = $1`, [mons.location_id],
+      `UPDATE experiences SET name = 'Belfry of Mons', curated_fields = '{name}' WHERE id = $1`, [mons.part_id],
     );
-    // The list renames Mons's belfry: the point keeps the curator's name, the record what the list says.
-    await writeExperienceLocations(BELFRIES, [{ ...MONS, name: 'Beffroi de Mons (Hainaut)' }, BRUGES], run);
-    expect((await views())[1]).toEqual({ ref: MONS.externalRef, name: 'Beffroi de Mons (Hainaut)' });
-    const point = await pool.query<{ name: string }>('SELECT name FROM experience_locations WHERE id = $1', [mons.location_id]);
-    expect(point.rows[0].name).toBe('Belfry of Mons');
+    // The list renames Mons's belfry: the part keeps the curator's name, the record what the list says.
+    await writeComponentLines(BELFRIES, [{ ...MONS, name: 'Beffroi de Mons (Hainaut)' }, BRUGES], run);
+    expect((await views())[1]).toEqual({ ref: MONS.ref, name: 'Beffroi de Mons (Hainaut)' });
+    const part = await pool.query<{ name: string }>('SELECT name FROM experiences WHERE id = $1', [mons.part_id]);
+    expect(part.rows[0].name).toBe('Belfry of Mons');
   });
 
-  it('is written by a run that changes no point, where the record holds another', async () => {
+  it('is written by a run whose list is unchanged, where the record holds none', async () => {
     await pool.query(
       'UPDATE source_records SET reported_name = NULL, reported_location = NULL WHERE whole_id = $1 AND source_id = $2',
       [BELFRIES, COMPONENTS_SOURCE],
     );
-    await writeExperienceLocations(BELFRIES, [MONS, BRUGES], run);
+    await writeComponentLines(BELFRIES, [MONS, BRUGES], run);
     expect((await views()).map(view => view.name)).toEqual([BRUGES.name, MONS.name]);
   });
 
   it('is gone once the list drops the component, and back once it lists it again', async () => {
-    await writeExperienceLocations(BELFRIES, [MONS], run);
-    expect(await views()).toEqual([{ ref: BRUGES.externalRef, name: null }, { ref: MONS.externalRef, name: MONS.name }]);
+    await writeComponentLines(BELFRIES, [MONS], run);
+    expect(await views()).toEqual([{ ref: BRUGES.ref, name: null }, { ref: MONS.ref, name: MONS.name }]);
     expect(await lons()).toEqual([null, MONS.lon]);
-    await writeExperienceLocations(BELFRIES, [MONS, BRUGES], run);
-    expect((await views())[0]).toEqual({ ref: BRUGES.externalRef, name: BRUGES.name });
+    await writeComponentLines(BELFRIES, [MONS, BRUGES], run);
+    expect((await views())[0]).toEqual({ ref: BRUGES.ref, name: BRUGES.name });
   });
 });
 
 describe('the real shapes of a list (ADR-0198)', () => {
   it("keeps Seville Cathedral's record, 383bis-001, on the place of worship it was merged with, and writes the list's view there", async () => {
     await site(SEVILLE, '9640', 'Cathedral, Alcázar and Archivo de Indias in Seville (fixture)', -5.9925, 37.3845);
-    await writeExperienceLocations(SEVILLE, [CATHEDRAL, ALCAZAR, ARCHIVO], run);
+    await writeComponentLines(SEVILLE, [CATHEDRAL, ALCAZAR, ARCHIVO], run);
     const parted = await recordsOf(SEVILLE);
     expect(parted.map(record => [record.external_id, record.name])).toEqual([
-      [CATHEDRAL.externalRef, CATHEDRAL.name], [ALCAZAR.externalRef, ALCAZAR.name], [ARCHIVO.externalRef, ARCHIVO.name],
+      [CATHEDRAL.ref, CATHEDRAL.name], [ALCAZAR.ref, ALCAZAR.name], [ARCHIVO.ref, ARCHIVO.name],
     ]);
 
-    // The cathedral as Places of worship brings it, with its own point, which a merge makes the part.
+    // The cathedral as Places of worship brings it, a place of its own, which a merge makes the part.
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       SELECT $1, s.id, 'Q9641001', 'Seville Cathedral', ST_SetSRID(ST_MakePoint(-5.99312, 37.38572), 4326)
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'Seville Cathedral', ST_SetSRID(ST_MakePoint(-5.99312, 37.38572), 4326))`,
+      [SEVILLE_CATHEDRAL_OF_WORSHIP],
+    );
+    await pool.query(
+      `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at,
+                                   reported_name, reported_location)
+       SELECT $1, s.kind_id, s.id, 'Q9641001', 'auto', NOW(), 'Seville Cathedral', ST_SetSRID(ST_MakePoint(-5.99312, 37.38572), 4326)
          FROM experience_sources s WHERE s.name = 'Places of worship'`,
       [SEVILLE_CATHEDRAL_OF_WORSHIP],
     );
-    const membership = await pool.query<{ id: number }>(
-      `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
-       SELECT $1, s.kind_id, s.id, 'Q9641001', 'auto', NOW() FROM experience_sources s WHERE s.name = 'Places of worship'
-       RETURNING id`,
-      [SEVILLE_CATHEDRAL_OF_WORSHIP],
-    );
-    const point = await pool.query<{ id: number }>(
-      `INSERT INTO experience_locations (experience_id, name, external_ref, location)
-       VALUES ($1, 'Seville Cathedral', 'Q9641001', ST_SetSRID(ST_MakePoint(-5.99312, 37.38572), 4326)) RETURNING id`,
-      [SEVILLE_CATHEDRAL_OF_WORSHIP],
-    );
-    await pool.query('INSERT INTO experience_location_placements (location_id, membership_id) VALUES ($1, $2)',
-      [point.rows[0].id, membership.rows[0].id]);
     const outcome = await mergePlaces({
       survivorId: SEVILLE_CATHEDRAL_OF_WORSHIP, foldedId: parted[0].experience_id, mergedBy: null, reason: 'equal_wikidata_item',
     });
     expect(outcome.refusal).toBeUndefined();
     expect((await recordsOf(SEVILLE))[0]).toEqual({
-      experience_id: SEVILLE_CATHEDRAL_OF_WORSHIP, external_id: CATHEDRAL.externalRef, kind_id: null, name: CATHEDRAL.name,
+      experience_id: SEVILLE_CATHEDRAL_OF_WORSHIP, external_id: CATHEDRAL.ref, kind_id: null, name: CATHEDRAL.name,
     });
 
     // The site's next run finds the cathedral's component on that record and parts nothing anew.
-    await writeExperienceLocations(SEVILLE, [{ ...CATHEDRAL, name: 'Santa Iglesia Catedral de Sevilla' }, ALCAZAR, ARCHIVO], run);
+    await writeComponentLines(SEVILLE, [{ ...CATHEDRAL, name: 'Santa Iglesia Catedral de Sevilla' }, ALCAZAR, ARCHIVO], run);
     const after = await recordsOf(SEVILLE);
     expect(after.map(record => [record.experience_id === SEVILLE_CATHEDRAL_OF_WORSHIP, record.external_id, record.name])).toEqual([
-      [true, CATHEDRAL.externalRef, 'Santa Iglesia Catedral de Sevilla'],
-      [false, ALCAZAR.externalRef, ALCAZAR.name],
-      [false, ARCHIVO.externalRef, ARCHIVO.name],
+      [true, CATHEDRAL.ref, 'Santa Iglesia Catedral de Sevilla'],
+      [false, ALCAZAR.ref, ALCAZAR.name],
+      [false, ARCHIVO.ref, ARCHIVO.name],
     ]);
     // Still a place of worship of its own: a record in a whole leaves the place's kinds as they were.
     const kinded = await pool.query<{ kinded: boolean }>(`SELECT ${placeHoldsKindSql('$1::int')} AS kinded`, [SEVILLE_CATHEDRAL_OF_WORSHIP]);
@@ -340,7 +320,7 @@ describe('the real shapes of a list (ADR-0198)', () => {
 
   it("keeps Maloti-Drakensberg's two parks two parts, each with its record under the one reference 985ter-001", async () => {
     await site(MALOTI, '9642', 'Maloti-Drakensberg Park (fixture)', 29.3, -29.6);
-    await writeExperienceLocations(MALOTI, [SEHLABATHEBE, UKHAHLAMBA], run);
+    await writeComponentLines(MALOTI, [SEHLABATHEBE, UKHAHLAMBA], run);
     const records = await recordsOf(MALOTI);
     expect(records.map(record => record.external_id)).toEqual(['985ter-001', '985ter-001']);
     expect(records.map(record => record.name).sort()).toEqual([SEHLABATHEBE.name, UKHAHLAMBA.name]);
@@ -367,28 +347,14 @@ async function partOfOtherSite(partId: number, ref: string): Promise<void> {
 }
 
 describe("a component's reference and its record (ADR-0198)", () => {
-  it("keeps the record, its item and a curator's claim while its point names no reference, and takes the next reference", async () => {
+  it("keeps the record, its item and a curator's claim when the list renumbers the component at its point", async () => {
     const [, mons] = await partsOf(BELFRIES);
     await pool.query(
       `UPDATE source_records SET wikidata_items = ARRAY['Q9560029'], curated_fields = '{wikidata_items}'
         WHERE experience_id = $1 AND whole_id = $2`, [mons.part_id, BELFRIES],
     );
-    const follow = async (ref: string | null) => {
-      await pool.query('UPDATE experience_locations SET external_ref = $2 WHERE id = $1', [mons.location_id, ref]);
-      const client = await pool.connect();
-      try {
-        await client.query('BEGIN');
-        const locked = await lockExperience(client, BELFRIES);
-        await followTheirPoints(client, locked!.lock, null);
-        await client.query('COMMIT');
-      } finally {
-        client.release();
-      }
-    };
-    await follow(null);
-    // No run may take a curator's claim away: the record stands under the reference it was last listed under.
-    expect(await monsRecord(mons.part_id)).toEqual([{ external_id: MONS.externalRef, items: ['Q9560029'], claims: ['wikidata_items'] }]);
-    await follow('9560-030');
+    await writeComponentLines(BELFRIES, [{ ...MONS, ref: '9560-030' }, BRUGES], run);
+    // No run may take a curator's claim away: the record takes the new reference, its item and claim with it.
     expect(await monsRecord(mons.part_id)).toEqual([{ external_id: '9560-030', items: ['Q9560029'], claims: ['wikidata_items'] }]);
     // And a part's relation stands throughout: it is the record's.
     expect((await partsOf(BELFRIES)).map(part => part.part_id)).toContain(mons.part_id);
@@ -397,31 +363,16 @@ describe("a component's reference and its record (ADR-0198)", () => {
   it("writes a site's reference on its own record only, for a part of two sites", async () => {
     const [, mons] = await partsOf(BELFRIES);
     await partOfOtherSite(mons.part_id, '9558-001');
-    // The Belfries' run names Mons anew, and writes what its point says on the records it follows.
-    await writeExperienceLocations(BELFRIES, [{ ...MONS, name: 'Beffroi de Mons (Hainaut)' }, BRUGES], run);
+    // The Belfries' run names Mons anew, and writes what its line says on its own record alone.
+    await writeComponentLines(BELFRIES, [{ ...MONS, name: 'Beffroi de Mons (Hainaut)' }, BRUGES], run);
     const records = await pool.query<{ whole_id: number; external_id: string }>(
       `SELECT whole_id, external_id FROM source_records WHERE experience_id = $1 AND source_id = $2 ORDER BY whole_id`,
       [mons.part_id, COMPONENTS_SOURCE],
     );
     expect(records.rows).toEqual([
       { whole_id: OTHER_SITE, external_id: '9558-001' },
-      { whole_id: BELFRIES, external_id: MONS.externalRef },
+      { whole_id: BELFRIES, external_id: MONS.ref },
     ]);
-  });
-
-  it('reads the record under the point\'s reference whatever its case, before an earlier whole\'s', async () => {
-    const [, mons] = await partsOf(BELFRIES);
-    await partOfOtherSite(mons.part_id, '9558-001');
-    await pool.query(`UPDATE source_records SET external_id = '9560-029B' WHERE experience_id = $1 AND whole_id = $2`, [mons.part_id, BELFRIES]);
-    await pool.query(`UPDATE experience_locations SET external_ref = '9560-029b' WHERE id = $1`, [mons.location_id]);
-    await pool.query(
-      `UPDATE source_records SET wikidata_items = CASE whole_id WHEN $2 THEN ARRAY['Q9560029'] ELSE ARRAY['Q9558001'] END
-        WHERE experience_id = $1 AND source_id = $3`, [mons.part_id, BELFRIES, COMPONENTS_SOURCE],
-    );
-    const item = await pool.query<{ item: string }>(
-      `SELECT ${pointItemSql('el')} AS item FROM experience_locations el WHERE el.id = $1`, [mons.location_id],
-    );
-    expect(item.rows[0].item).toBe('Q9560029');
   });
 
   it('refuses to keep an item on a record the locked place does not answer for, and writes nothing', async () => {
@@ -444,30 +395,7 @@ describe("a component's reference and its record (ADR-0198)", () => {
     } finally {
       client.release();
     }
-    expect(await monsRecord(mons.part_id)).toEqual([{ external_id: MONS.externalRef, items: null, claims: [] }]);
-  });
-
-  it('parts only the components a later list names, when the site\'s one main point had no reference', async () => {
-    // The Routes of Santiago de Compostela in France on the development
-    // catalogue: a site with no components list holds one main point with no
-    // reference (unescoSyncService); a list of components later parts its
-    // components, and the main point, which the list does not name, stays the
-    // site's own.
-    await site(SANTIAGO, '9643', 'Routes of Santiago de Compostela in France (fixture)', 2.5, 44.0);
-    await writeExperienceLocations(SANTIAGO, [{ name: null, externalRef: null, lon: 2.5, lat: 44.0 }], run);
-    await writeExperienceLocations(SANTIAGO, [ARLES, CONQUES], run);
-
-    const records = await recordsOf(SANTIAGO);
-    expect(records.map(record => record.external_id)).toEqual([ARLES.externalRef, CONQUES.externalRef]);
-    const relations = await pool.query<{ part_id: number }>(
-      'SELECT part_id FROM experience_parts WHERE whole_id = $1 ORDER BY part_id', [SANTIAGO],
-    );
-    expect(relations.rows.map(relation => relation.part_id))
-      .toEqual(records.map(record => record.experience_id).sort((a, b) => a - b));
-    const own = await pool.query<{ count: number }>(
-      'SELECT count(*)::int AS count FROM experience_locations WHERE experience_id = $1 AND external_ref IS NULL', [SANTIAGO],
-    );
-    expect(own.rows[0].count).toBe(1);
+    expect(await monsRecord(mons.part_id)).toEqual([{ external_id: MONS.ref, items: null, claims: [] }]);
   });
 });
 
@@ -515,9 +443,8 @@ describe('"part of" follows the records that claim it (ADR-0198 decision 5)', ()
       [WHOLE_SITE],
     );
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       SELECT $1, s.id, 'Q9645901', 'The same site as a place of worship', ST_SetSRID(ST_MakePoint(10.0, 45.0), 4326)
-         FROM experience_sources s WHERE s.name = 'Places of worship'`, [WHOLE_SITE_ELSEWHERE],
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'The same site as a place of worship', ST_SetSRID(ST_MakePoint(10.0, 45.0), 4326))`, [WHOLE_SITE_ELSEWHERE],
     );
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
@@ -549,9 +476,8 @@ describe('"part of" follows the records that claim it (ADR-0198 decision 5)', ()
       `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'An admin', 'admin') RETURNING id`, [ADMIN],
     )).rows[0].id;
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       SELECT $1, s.id, 'Q9557001', 'Belfries (another kind)', ST_SetSRID(ST_MakePoint(3.5, 50.8), 4326)
-         FROM experience_sources s WHERE s.name = 'Places of worship'`, [BELFRIES_ELSEWHERE],
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'Belfries (another kind)', ST_SetSRID(ST_MakePoint(3.5, 50.8), 4326))`, [BELFRIES_ELSEWHERE],
     );
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
@@ -565,7 +491,7 @@ describe('"part of" follows the records that claim it (ADR-0198 decision 5)', ()
     const outcome = await mergePlaces({ survivorId: BELFRIES_ELSEWHERE, foldedId: BELFRIES, mergedBy: adminId, reason: 'curator' });
     expect(outcome.refusal).toEqual({ status: 409, error: WHOLE_REFUSAL });
     expect(await wholesOf()).toEqual([BELFRIES]);
-    expect((await recordsOf(BELFRIES)).map(record => record.external_id)).toEqual([BRUGES.externalRef, MONS.externalRef]);
+    expect((await recordsOf(BELFRIES)).map(record => record.external_id)).toEqual([BRUGES.ref, MONS.ref]);
     expect(await recordsOf(BELFRIES_ELSEWHERE)).toEqual([]);
   });
 });
@@ -588,9 +514,8 @@ describe('a record is in a kind or in a whole, under an id of its source (ADR-01
   it("refuses a record in a whole whose id is not of its source's scheme, and takes a curator's key", async () => {
     const [part] = await partsOf(BELFRIES);
     const other = (await pool.query<{ id: number }>(
-      `INSERT INTO experiences (source_id, external_id, name, location)
-       VALUES ($1, '9562-fixture', 'A third serial site (fixture)', ST_SetSRID(ST_MakePoint(3.9, 50.4), 4326)) RETURNING id`,
-      [run.sourceId],
+      `INSERT INTO experiences (name, location)
+       VALUES ('A third serial site (fixture)', ST_SetSRID(ST_MakePoint(3.9, 50.4), 4326)) RETURNING id`,
     )).rows[0].id;
     try {
       await expect(insert({ kind: null, whole: other, id: 'component:12', place: part.part_id }))
@@ -603,9 +528,8 @@ describe('a record is in a kind or in a whole, under an id of its source (ADR-01
 
   it("refuses a record in a kind whose id is not of its source's scheme, and takes a curator's key", async () => {
     const place = (await pool.query<{ id: number }>(
-      `INSERT INTO experiences (source_id, external_id, name, location)
-       VALUES ($1, '9563', 'A fourth site (fixture)', ST_SetSRID(ST_MakePoint(3.9, 50.4), 4326)) RETURNING id`,
-      [heritage.id],
+      `INSERT INTO experiences (name, location)
+       VALUES ('A fourth site (fixture)', ST_SetSRID(ST_MakePoint(3.9, 50.4), 4326)) RETURNING id`,
     )).rows[0].id;
     const record = (id: string) => pool.query(
       'INSERT INTO source_records (experience_id, kind_id, source_id, external_id) VALUES ($1, $2, $3, $4)',

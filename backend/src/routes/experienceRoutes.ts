@@ -32,7 +32,6 @@ import {
   ExperienceStateResult,
   PlaceCorrected,
   PartRecordStateResult,
-  LocationStateResult,
   ManualExperienceCreated,
   MembershipSeparated,
   SeparationUndone,
@@ -125,7 +124,6 @@ import {
   listAdmissionPins,
   handBackPin,
   setExperienceState,
-  setLocationState,
   correctPlace,
   editWork,
   acceptSourceValue,
@@ -192,7 +190,6 @@ import {
   correctPlaceBodySchema,
   editWorkBodySchema,
   workEditParamsSchema,
-  locationIdParamSchema,
   takeBackPointItemBodySchema,
   componentRecordParamsSchema,
   acceptSourceBodySchema,
@@ -640,28 +637,12 @@ export const experienceCurationRoutes = [
     response: ExperienceStateResult,
     handler: setExperienceState,
   }),
-  // The same question about one point inside the object (ADR-0026, #541). Three
-  // segments, so it cannot collide with `/:id/state` above.
-  //
-  // Rate-limited where its object-level twin is not, and on the criterion rather than
-  // on resemblance (`docs/tech/rate-limiting.md` § 5): an answer that changes what a
-  // reader sees re-places the point, in either direction. A withdrawn point holds no
-  // `auto` region rows — the run that marked it re-placed the experience, and placement
-  // takes offered points only — so revealing one has to place it, and hiding one has to
-  // stop it counting toward a region. Either way the call is `placeAfterRelease` after
-  // committing, exactly as a publication releasing a withdrawal does, and it costs the
-  // same regardless of who sends it.
-  defineRoute({
-    method: 'post', path: '/locations/:locationId/state', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
-    summary: 'Record whether one point the source stopped offering is former, lost or a false alarm',
-    params: locationIdParamSchema,
-    body: lifecycleStateBodySchema,
-    response: LocationStateResult,
-    handler: setLocationState,
-  }),
-  // The same verdict on a part's line the list withdrew, asked of the part's
-  // record in its whole (ADR-0216, `partRecordStateController.ts`): limited as
-  // the point's is, since a part shown or hidden places its whole again.
+  // The same question about a part's line the list withdrew, asked of the
+  // part's record in its whole (ADR-0216, `partRecordStateController.ts`).
+  // Rate-limited where its object-level twin is not, and on the criterion rather
+  // than on resemblance (`docs/tech/rate-limiting.md` § 5): a part shown or
+  // hidden places its whole again, `placeAfterRelease` after committing, and it
+  // costs the same regardless of who sends it.
   defineRoute({
     method: 'post', path: '/:id/part-records/:recordId/state', access: 'curator', cache: 'no-store',
     limiter: authenticatedLimiter,

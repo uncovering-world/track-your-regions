@@ -27,6 +27,7 @@ import { hashPassword } from '../../services/authService.js';
 // sequences, so it must never run against the dev catalogue db/index.ts
 // defaults to.
 import { TEST_DB_NAME_PATTERN } from '../testDbName.js';
+import { COMPONENT_SOURCE_ID } from '../membership.js';
 
 export const E2E_WORLD_VIEW_ID = 9001;
 export const E2E_REGION_ID = 9001;
@@ -64,9 +65,14 @@ const EXPERIENCES = [
  * part's address names (ADR-0232 decision 3, #2652).
  */
 const WALL_GATES = [
-  { experienceId: 9006, name: 'North Gate', externalRef: '9006-001', lon: 10.41, lat: 50.41 },
-  { experienceId: 9006, name: 'South Gate', externalRef: '9006-002', lon: 10.39, lat: 50.39 },
+  { partId: 9103, siteId: 9006, name: 'North Gate', externalRef: '9006-001', lon: 10.41, lat: 50.41 },
+  { partId: 9104, siteId: 9006, name: 'South Gate', externalRef: '9006-002', lon: 10.39, lat: 50.39 },
 ];
+
+/** The Aqueduct's own line, a part of it beside the north arch below. */
+const AQUEDUCT_LINE = {
+  partId: 9101, siteId: 9003, name: 'Testland Aqueduct', externalRef: '9003-001', lon: 10.3, lat: 50.3,
+};
 
 /** Two arrivals nobody has passed, under the gated source — the review feed's rows. */
 const ARRIVALS = [
@@ -75,7 +81,8 @@ const ARRIVALS = [
 ];
 
 /**
- * A point under a published place that a curator has already turned down (#859).
+ * A part of a published site that a curator has already turned down (#859), by
+ * its line's record in the site.
  *
  * It hangs off the Aqueduct, which readers can see, so it is *contents* rather
  * than an arrival — and it is seeded already refused for one reason: a refused
@@ -84,11 +91,12 @@ const ARRIVALS = [
  * sentence that spec asserts stays true. Taking this one back is what puts a
  * third question there, which is why that test runs after it.
  *
- * Its place's regions are its place's: a point is not placed (ADR-0232
- * decision 5).
+ * The part is placed where it stands, as every part is (ADR-0232 decision 5).
  */
-const REFUSED_POINT = {
-  experienceId: 9003,
+const REFUSED_PART = {
+  partId: 9102,
+  siteId: 9003,
+  externalRef: '9003-002',
   name: 'Testland Aqueduct — north arch',
   lon: 10.32,
   lat: 50.32,
@@ -125,15 +133,12 @@ async function seedPlace(
   curationState: 'auto' | 'pending',
   externalId: string,
 ): Promise<void> {
-  // Unlike regions.geom, experiences.location and experience_locations.location
-  // are NOT NULL, so an insert-then-update split fails on the insert itself.
-  // Scalars and geometry therefore go in together, in one statement - the
-  // same shape `upsertExperienceRecord` (services/sync/experienceUpsert.ts)
-  // already uses for this exact NOT NULL constraint.
+  // Scalars and geometry go in together, in one statement, as
+  // `upsertExperienceRecord` (services/sync/experienceUpsert.ts) writes them.
   await client.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint($5, $6), 4326))`,
-    [exp.id, source.id, externalId, exp.name, exp.lon, exp.lat],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
+    [exp.id, exp.name, exp.lon, exp.lat],
   );
 
   // The place's membership in the kind its source fills (#822). Without
@@ -149,16 +154,10 @@ async function seedPlace(
       curationState === 'auto' ? new Date() : null],
   );
 
-  await client.query(
-    `INSERT INTO experience_locations (experience_id, name, ordinal, curation_state, location)
-     VALUES ($1, $2, 0, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326))`,
-    [exp.id, exp.name, curationState, exp.lon, exp.lat],
-  );
-
   // The place placed as placement places it, by its coordinate (ADR-0232
   // decision 5), and its row written from there (ADR-0197): a pending
   // arrival's says so, as a run's would. Without it experienceLocationController's
-  // `in_region` is false for every fixture point, ExperienceMarkers filters all
+  // `in_region` is false for every fixture place, ExperienceMarkers filters all
   // three out, and the map renders no markers even though the region's list
   // shows three.
   await client.query('SELECT refresh_place_shape_regions(ARRAY[$1::int], $2)', [exp.id, E2E_WORLD_VIEW_ID]);
@@ -166,38 +165,32 @@ async function seedPlace(
 }
 
 /**
- * A second point under an already-published place, unread and already turned down.
- *
- * `ordinal` 1 because the place's own point took 0, so the list reads in order;
- * `curation_state` 'pending' beside `refused_at` because that is exactly what the
- * refusal writes — the mark never replaces the state (ADR-0053), and a fixture
- * that wrote one without the other would be a row the product cannot produce.
+ * A part of a World Heritage site by its line: a place standing at the line,
+ * and its record in the site under the line's reference (ADR-0198, ADR-0213),
+ * as a site's line writer leaves them (`componentLineWriter.ts`). The record
+ * makes the place a part of the site (`parts_follow_records()`). A turned-down
+ * part's record is unread and refused by a curator, as the refusal leaves it
+ * (`answerPartRecords`).
  */
-async function seedRefusedPoint(
-  client: PoolClient, point: { experienceId: number; name: string; lon: number; lat: number },
-): Promise<void> {
-  await client.query(
-    `INSERT INTO experience_locations
-       (experience_id, name, ordinal, curation_state, refused_at, location)
-     VALUES ($1, $2, 1, 'pending', NOW(), ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
-    [point.experienceId, point.name, point.lon, point.lat],
-  );
-}
-
-/**
- * A further point of a published place, published with it, as a trusted run
- * writes one: a line of the site's list, under the line's reference, which is
- * what makes it a component (part_site_components).
- */
-async function seedPoint(
+async function seedLine(
   client: PoolClient,
-  point: { experienceId: number; name: string; externalRef: string; lon: number; lat: number },
+  line: { partId: number; siteId: number; name: string; externalRef: string; lon: number; lat: number },
   ordinal: number,
+  refused = false,
 ): Promise<void> {
   await client.query(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, ordinal, curation_state, location)
-     VALUES ($1, $2, $3, $4, 'auto', ST_SetSRID(ST_MakePoint($5, $6), 4326))`,
-    [point.experienceId, point.name, point.externalRef, ordinal, point.lon, point.lat],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
+    [line.partId, line.name, line.lon, line.lat],
+  );
+  await client.query(
+    `INSERT INTO source_records
+       (experience_id, whole_id, source_id, external_id, curation_state, published_at,
+        admission, admission_code, reported_name, reported_location, listing_ordinal, last_seen_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, ST_SetSRID(ST_MakePoint($10, $11), 4326), $12, NOW())`,
+    [line.partId, line.siteId, COMPONENT_SOURCE_ID, line.externalRef, refused ? 'pending' : 'auto',
+      refused ? null : new Date(), refused ? 'refused' : 'admitted', refused ? 'curator' : null,
+      line.name, line.lon, line.lat, ordinal],
   );
 }
 
@@ -240,8 +233,8 @@ async function seedSignedInAccounts(client: PoolClient): Promise<void> {
 async function seedRows(client: PoolClient): Promise<void> {
   // Idempotent: drop our own rows first. Cascades clear the links, the
   // memberships and the curator's assignment.
-  // A site's parts first: their points are theirs, so deleting the site alone
-  // would leave them (ADR-0100).
+  // A site's parts first: they are places of their own, so deleting the site
+  // alone would leave them (ADR-0100).
   await client.query(
     'DELETE FROM experiences WHERE id IN (SELECT part_id FROM experience_parts WHERE whole_id = ANY($1::int[]))',
     [EXPERIENCES.map((e) => e.id)],
@@ -280,17 +273,12 @@ async function seedRows(client: PoolClient): Promise<void> {
   // Each under an id of its source's scheme: a World Heritage site's number, a Wikidata item.
   for (const exp of EXPERIENCES) await seedPlace(client, exp, unesco, 'auto', String(exp.id));
   for (const exp of ARRIVALS) await seedPlace(client, exp, worship, 'pending', `Q${exp.id}001`);
-  await seedRefusedPoint(client, REFUSED_POINT);
-  for (const [index, gate] of WALL_GATES.entries()) await seedPoint(client, gate, index + 1);
-  // A World Heritage site of two points is a serial site, whose components are
+  // A World Heritage site of two lines is a serial site, whose components are
   // places part of it, as the run leaves them (ADR-0100): the Testland
   // Aqueduct and its north arch, the Testland Walls and their gates.
-  await client.query(
-    `SELECT part_site_components(m.experience_id, m.id)
-       FROM source_records m
-      WHERE m.source_id = $1 AND m.experience_id = ANY($2::int[])`,
-    [unesco.id, EXPERIENCES.map((e) => e.id)],
-  );
+  await seedLine(client, AQUEDUCT_LINE, 1);
+  await seedLine(client, REFUSED_PART, 2, true);
+  for (const [index, gate] of WALL_GATES.entries()) await seedLine(client, gate, index + 1);
   // The parts placed where they stand, as Region Assignment places a run's
   // parts, and their site with them.
   const { rows: parts } = await client.query<{ part_id: number }>(

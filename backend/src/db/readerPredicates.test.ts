@@ -15,8 +15,6 @@ import {
   pinGroundSql,
   hideLostSql,
   lifecycleSelectSql,
-  offeredLocationSql,
-  pointNotLostSql,
   offeredLinkSql,
   placedLinkSql,
   linkStoodOnSql,
@@ -28,38 +26,6 @@ import {
   readableByIdSql,
   shownByPartsSql,
 } from './readerPredicates.js';
-
-describe('offeredLocationSql', () => {
-  it('hides a point the source stopped offering', () => {
-    expect(offeredLocationSql()).toContain('missing_since IS NULL');
-  });
-
-  it('defaults to the alias the location queries use', () => {
-    expect(offeredLocationSql()).toContain('el.missing_since');
-    expect(offeredLocationSql('loc')).toContain('loc.missing_since');
-  });
-
-  it('comes bare, like its neighbour, since callers append it either way', () => {
-    expect(offeredLocationSql().trimStart()).not.toMatch(/^AND/);
-  });
-
-  it('hides a point a curator declared gone from the world, whatever the source now lists', () => {
-    // Without this the run's `returned` arm — which clears `missing_since` when the
-    // source offers the point again — would put a demolished component back on the
-    // map. Not hypothetical: the flapping point of #543 is the catalogue's only
-    // withdrawal, and it left and came back.
-    expect(offeredLocationSql()).toContain("el.existence <> 'lost'");
-    expect(offeredLocationSql('loc')).toContain("loc.existence <> 'lost'");
-  });
-
-  it('does not hide a point on the membership axis, only the world one', () => {
-    // `former` says the source stopped listing it, and a curator's reading of a list
-    // must not remove a place that is still standing — what keeps such a point off the
-    // map is its `missing_since`, which the verdict leaves standing. Same split an
-    // experience has: `hideLostSql` exists, and there is no `hideFormerSql`.
-    expect(offeredLocationSql()).not.toContain('source_membership');
-  });
-});
 
 describe('hideLostSql', () => {
   it('hides only what no longer exists', () => {
@@ -84,12 +50,6 @@ describe('hideLostSql', () => {
 });
 
 describe('the place that is gone', () => {
-  it('keeps a point\'s own verdict apart from its place\'s standing', () => {
-    expect(pointNotLostSql('el')).toBe("el.existence <> 'lost'");
-    expect(offeredLocationSql('el')).toContain(pointNotLostSql('el'));
-    expect(offeredLocationSql('el')).not.toContain('stands_today');
-  });
-
   it('comes bare, since some callers push it into a conditions array', () => {
     expect(hideLostSql().trimStart()).not.toMatch(/^AND/);
   });
@@ -193,7 +153,6 @@ describe('partOfferedSql', () => {
     expect(sql).toContain(placeOfferedSql('pw'));
     expect(sql).toContain(`${hasPinSql('x')} AND ${hideLostSql('x')}`);
     expect(sql).toContain("read_rec.curation_state <> 'pending'");
-    expect(sql).not.toContain('experience_locations');
     expect(placeOrPartOfferedSql('x')).toBe(`(${placeOfferedSql('x')} OR ${sql})`);
   });
 

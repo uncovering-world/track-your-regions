@@ -82,10 +82,10 @@ beforeEach(async () => {
   );
   userId = user.rows[0].id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location, curated_fields, metadata)
-     VALUES ($1, $2, 'Q9612001', 'Aqua Virgo', ST_SetSRID(ST_MakePoint($3, $4), 4326),
-             '{location,metadata.website}', $5)`,
-    [PLACE, sourceId, TREVI.lon, TREVI.lat, JSON.stringify({ website: 'https://curator.example/aqua-virgo' })],
+    `INSERT INTO experiences (id, name, location, curated_fields, metadata)
+     VALUES ($1, 'Aqua Virgo', ST_SetSRID(ST_MakePoint($2, $3), 4326),
+             '{location,metadata.website}', $4)`,
+    [PLACE, TREVI.lon, TREVI.lat, JSON.stringify({ website: 'https://curator.example/aqua-virgo' })],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curation_state)

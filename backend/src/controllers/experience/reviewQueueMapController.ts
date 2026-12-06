@@ -36,8 +36,7 @@ import type {
   QueueMapName, QueueMapPlace, ReviewQueueMap, ReviewQueueMapNames,
 } from '../../api/responses/reviewQueue.js';
 import { pool } from '../../db/index.js';
-import { pointsShownSql } from '../../db/placePoints.js';
-import { offeredLocationSql } from '../../db/readerPredicates.js';
+import { pinsShownSql } from '../../db/placePins.js';
 import type { reviewQueueMapNamesQuerySchema, reviewQueueMapQuerySchema } from '../../types/index.js';
 import { pairingSettled } from '../../services/sync/pairingAfterCommit.js';
 import { queueSelection } from './reviewQueueController.js';
@@ -77,8 +76,7 @@ export async function queryQueueMap(
     CROSS JOIN LATERAL (
       SELECT COALESCE(e.pin, (
         SELECT ST_SetSRID(ST_MakePoint(wf.center_lng, wf.center_lat), 4326)
-          FROM geometry_focus((SELECT ST_Collect(wp.location) FROM ${pointsShownSql('e.id', 'wp')}
-                                WHERE ${offeredLocationSql('wp')})) wf)) AS at
+          FROM geometry_focus((SELECT ST_Collect(wp.pin) FROM ${pinsShownSql('e.id', 'wp', 'pinned')})) wf)) AS at
     ) pt
     WHERE pt.at IS NOT NULL
   )

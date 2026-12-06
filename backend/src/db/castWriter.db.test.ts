@@ -37,9 +37,8 @@ async function clear(): Promise<void> {
 /** A Public art place in its kind, at its item's own point, as the run writes one. */
 async function work(id: number, qid: string, name: string, at: [number, number]): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint($5, $6), 4326))`,
-    [id, publicArt, qid, name, at[0], at[1]],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
+    [id, name, at[0], at[1]],
   );
   await pool.query(
     `INSERT INTO ${MEMBERSHIPS} (experience_id, kind_id, source_id, external_id, curation_state, published_at, reported_location)
@@ -182,9 +181,6 @@ describe('a work cast more than once, a whole of its casts (ADR-0232 decision 4)
     // A record in the second work, on the place the first one's created: no place created.
     expect(written?.standing.map(cast => cast.created)).toEqual([false]);
     expect(await castsOf(THINKER)).toEqual([inGates]);
-    // The cast stands at its coordinate, with no stored point (#2652).
-    const points = await pool.query('SELECT 1 FROM experience_locations WHERE experience_id = $1', [inGates.place]);
-    expect(points.rowCount).toBe(0);
   });
 
   it('leaves a cast one work stops naming standing while the other still holds it, and answers it once neither does', async () => {

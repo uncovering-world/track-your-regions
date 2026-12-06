@@ -42,7 +42,6 @@ export type RegionCrossing = z.infer<typeof RegionCrossing>;
 const timestamp = z.iso.datetime({ offset: true });
 
 const SourceMembership = z.enum(CHECK_VALUES.experiences.source_membership);
-const PointExistence = z.enum(CHECK_VALUES.experience_locations.existence);
 
 export const QueueKind = z.enum(QUEUE_KINDS)
   .describe('The class of an open question, which a batch answer names a row by.');
@@ -134,8 +133,7 @@ export const HeldPart = z.strictObject({
   storedName: z.string().nullable().optional()
     .describe("The stored row's name now, where the row was found, since a part corrected since has another."),
   fields: z.array(ChangedField).describe('The held fields of the part.'),
-  locationId: z.number().int().nullable().optional(),
-  placeId: z.number().int().nullable().optional().describe('The place the point is of, which a correction is written on.'),
+  placeId: z.number().int().nullable().optional().describe('The place the part is, which a correction is written on.'),
   curatedFields: z.array(z.string()).nullable().optional().describe('The fields a curator has claimed on the stored place.'),
   latitude: z.number().nullable().optional(),
   longitude: z.number().nullable().optional(),
@@ -171,17 +169,14 @@ export const CountedWork = z.strictObject({
 export type CountedWork = z.infer<typeof CountedWork>;
 
 export const PendingPoint = z.strictObject({
-  id: z.number().int(),
-  placeId: z.number().int().describe('The place the point is of, which a correction is written on.'),
+  id: z.number().int().describe("The part's record in the whole, which a publish or a refusal names (ADR-0213)."),
+  placeId: z.number().int().describe('The part, which a correction is written on.'),
   name: z.string().nullable(),
   externalRef: z.string().nullable(),
   latitude: z.number().nullable(),
   longitude: z.number().nullable(),
   curatedFields: z.array(z.string()).optional(),
-  replaces: z.strictObject({ latitude: z.number(), longitude: z.number() }).nullable().optional()
-    .describe('The stored point this one replaces, where the source moved a point rather than added one (ADR-0025 decision 5).'),
-  regionCrossings: z.array(RegionCrossing).optional().describe('Every hierarchy where the move from `replaces` places the point in other regions (#2203).'),
-}).describe('An unread point under a row readers already see.');
+}).describe('An unread part under a row readers already see, by its list line.');
 export type PendingPoint = z.infer<typeof PendingPoint>;
 
 export const ShownAt = LinkedPlace.extend({
@@ -216,32 +211,32 @@ export const PendingWork = z.strictObject({
 export type PendingWork = z.infer<typeof PendingWork>;
 
 export const WithdrawnPoint = z.strictObject({
-  id: z.number().int().describe("The point's id, or for a part whose line the list withdrew the part's (place) id."),
-  placeId: z.number().int().describe('The place the line is of, which a correction is written on.'),
-  recordId: z.number().int().optional().describe("On a part's withdrawn line: the record the answer is written on (ADR-0216)."),
+  id: z.number().int().describe('The part whose line the list withdrew.'),
+  placeId: z.number().int().describe('The part, which a correction is written on.'),
+  recordId: z.number().int().describe('The part\'s record in the whole, which the answer is written on (ADR-0216).'),
   name: z.string().nullable(),
   externalRef: z.string().nullable(),
   missingSince: timestamp,
   latitude: z.number().nullable(),
   longitude: z.number().nullable(),
   visited: z.boolean().describe('Whether anyone had been there. The visit survives either answer (ADR-0022).'),
-  replacedMetres: z.number().nullable().describe('How far away the source now offers this same part, in metres, rounded to two decimals. Null where it offers it nowhere.'),
+  replacedMetres: z.number().nullable().describe('How far away the list now gives this same part, in metres, rounded to two decimals. Null where it gives it nowhere.'),
   replacedRef: z.string().nullable().describe('The reference the source now lists this same part under, where it renumbered it (#2182). Null where the reference is the same or nothing replaced it.'),
   curatedFields: z.array(z.string()).optional(),
-}).describe('A point the object lost, waiting on its own verdict.');
+}).describe('A part whose line the list withdrew, waiting on its own verdict.');
 export type WithdrawnPoint = z.infer<typeof WithdrawnPoint>;
 
 export const AnsweredPoint = z.strictObject({
-  id: z.number().int(),
-  placeId: z.number().int().describe('The place the point is of, which a correction is written on.'),
-  recordId: z.number().int().nullable().describe("The part's record where the point is a part's line: a take-back is the record's (ADR-0216)."),
+  id: z.number().int().describe('The part.'),
+  placeId: z.number().int().describe('The part, which a correction is written on.'),
+  recordId: z.number().int().describe("The part's record in the whole: a take-back is the record's (ADR-0216)."),
   name: z.string().nullable(),
   externalRef: z.string().nullable(),
-  missingSince: timestamp.nullable().describe('Null where a later run found the point again and cleared the flag.'),
+  missingSince: timestamp.nullable().describe('Null where a later run found the line again and cleared the flag.'),
   latitude: z.number().nullable(),
   longitude: z.number().nullable(),
   sourceMembership: SourceMembership,
-  existence: PointExistence,
+  gone: z.boolean().describe('Whether a curator said the part is gone from the world.'),
   decidedAt: timestamp.nullable(),
   note: z.string().nullable(),
   decidedBy: z.string().nullable().describe(
@@ -250,12 +245,12 @@ export const AnsweredPoint = z.strictObject({
   ),
   visited: z.boolean(),
   curatedFields: z.array(z.string()).optional(),
-}).describe('A lost point a curator has answered, which no reader sees as a result (#544).');
+}).describe("A part's withdrawn line a curator has answered, which no reader sees as a result (#544).");
 export type AnsweredPoint = z.infer<typeof AnsweredPoint>;
 
 export const RefusedPoint = z.strictObject({
-  id: z.number().int(),
-  placeId: z.number().int().describe('The place the point is of, which a correction is written on.'),
+  id: z.number().int().describe("The part's record in the whole, which the take-back names."),
+  placeId: z.number().int().describe('The part, which a correction is written on.'),
   name: z.string().nullable(),
   externalRef: z.string().nullable(),
   latitude: z.number().nullable(),
@@ -264,11 +259,11 @@ export const RefusedPoint = z.strictObject({
   refusedAt: timestamp.nullable(),
   refusedBy: z.string().nullable(),
   note: z.string().nullable(),
-  missingSince: timestamp.nullable().describe('Set where the source has stopped listing the point since it was turned down.'),
+  missingSince: timestamp.nullable().describe('Set where the list has stopped giving the line since it was turned down.'),
   visited: z.boolean(),
   membershipId: z.number().int().nullable()
-    .describe('The membership the point is asked through — the first offered one whose run placed it (#1290); its take-back answers through it.'),
-}).describe('A point a curator turned down (#859).');
+    .describe('The membership the part is asked through (#1290); its take-back answers through it.'),
+}).describe('A part a curator turned down (#859), by its list line.');
 export type RefusedPoint = z.infer<typeof RefusedPoint>;
 
 export const RefusedWork = z.strictObject({
@@ -636,17 +631,13 @@ export const ReviewQueueItem = z.strictObject({
     + ' held, and null for a row with no first run recorded.',
   ),
   pending_locations: z.number().int().optional(),
-  pending_moved_locations: z.number().int().optional()
-    .describe('How many of the unread points replace a stored one: a point that moved, not a place that arrived.'),
-  coordinates_move_point_id: z.number().int().nullable().optional()
-    .describe("The unread point the object's held coordinate would publish with it (#1233): one of `pending_points`, listed first."),
   pending_treasures_on_show: z.number().int().optional()
     .describe('How many of the unread works readers already see in another museum.'),
   pending_treasures: z.number().int().optional(),
   pending_points: z.array(PendingPoint).optional(),
   pending_works: z.array(PendingWork).optional(),
   curation_state: z.string().optional().describe('Whether anyone has passed the row. `arrival` items only.'),
-  offered_locations: z.number().int().optional().describe('How many points the object still offers.'),
+  offered_locations: z.number().int().optional().describe('How many parts a reader is shown of the object, whose lines the list still gives.'),
   parts_total: z.number().int().optional().describe(
     'How many components the object is the whole of (ADR-0100, the parts the World Heritage list numbers): a serial'
     + " site's, whose table on the World Heritage list the card links (#2183); a place that is no whole counts none.",
@@ -840,7 +831,6 @@ export const ReviewAnswerDid = z.strictObject({
   locations: z.number().int().optional(),
   treasureLinks: z.number().int().optional(),
   treasures: z.number().int().optional(),
-  withdrawalsReleased: z.number().int().optional(),
   fields: z.number().int().optional().describe(
     "Held or claimed fields this answer applied, released or refused, the parts' rows counted with the object's.",
   ),

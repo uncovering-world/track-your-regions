@@ -56,9 +56,9 @@ async function clear(): Promise<void> {
  */
 async function louvre(state: 'verified' | 'pending', also: Source[] = []): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, 'Louvre Museum', ST_SetSRID(ST_MakePoint(2.3376, 48.8606), 4326))`,
-    [LOUVRE, artMuseums.id, LOUVRE_QID],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Louvre Museum', ST_SetSRID(ST_MakePoint(2.3376, 48.8606), 4326))`,
+    [LOUVRE],
   );
   const memberships: [Source, string][] = [[artMuseums, state], ...also.map((other): [Source, string] => [other, 'verified'])];
   for (const [source, curation] of memberships) {

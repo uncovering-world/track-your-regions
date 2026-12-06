@@ -38,14 +38,6 @@ function functionBody(sql: string, name: string): string {
 }
 
 describe('the ground that places a place (ADR-0232 decision 5)', () => {
-  it('is never a point of the place: no point table is read', () => {
-    for (const name of ['point_regions', 'place_point_regions', 'place_drawn_regions', 'place_nearest_regions',
-      'place_record_regions', 'place_shape_regions_expected', 'place_regions_expected']) {
-      expect(functionBody(placement, name)).not.toContain('experience_locations');
-    }
-    expect(placement).not.toContain('experience_location_regions');
-  });
-
   it('places a coordinate in the leaves through their pieces, and the whole leaf only on a cut', () => {
     const body = functionBody(placement, 'point_regions');
     expect(body).toContain('JOIN region_geom_pieces p ON p.geom && a.location AND ST_Intersects(p.geom, a.location)');
@@ -178,10 +170,8 @@ describe('the triggers that call it', () => {
 });
 
 describe('the migration', () => {
-  it('drops the point placement and recreates the placement tables empty, moving no row', () => {
-    for (const dropped of ['DROP TABLE IF EXISTS experience_location_regions', 'DROP FUNCTION IF EXISTS place_shown_points',
-      'DROP FUNCTION IF EXISTS place_regions_follow_points', 'DROP TABLE IF EXISTS experience_regions',
-      'DROP TABLE IF EXISTS experience_shape_regions']) {
+  it('drops the placement tables and recreates them empty, moving no row', () => {
+    for (const dropped of ['DROP TABLE IF EXISTS experience_regions', 'DROP TABLE IF EXISTS experience_shape_regions']) {
       expect(migration).toContain(dropped);
     }
     expect(migration).not.toMatch(/INSERT INTO|refresh_place_regions|refresh_place_shape_regions/);
@@ -196,7 +186,6 @@ describe("a whole's leaves (ADR-0206)", () => {
     // A whole counting a place no reader is shown would read "1 of 34" where the list holds 33.
     expect(expected).toContain('leaf.stands_today');
     expect(expected).toContain(collapse(partRecordListedSql('rec')));
-    expect(expected).not.toContain('experience_locations');
     // ...and only once some source's record of it is read, as a reader's read asks it (partReadSql).
     expect(expected).toContain("bool_or(read_rec.curation_state <> 'pending')");
     expect(expected).toContain('read_rec.source_id <> 11');
@@ -214,13 +203,12 @@ describe("a whole's leaves (ADR-0206)", () => {
     expect(refresh.indexOf('pg_advisory_xact_lock')).toBeLessThan(refresh.indexOf('whole_leaves_expected'));
   });
 
-  it('follow a part relation and a record in a whole by statement, never a point', () => {
+  it('follow a part relation and a record in a whole by statement', () => {
     for (const suffix of ['part_insert', 'part_update', 'part_delete', 'record_insert', 'record_update', 'record_delete']) {
       const at = schema.indexOf(`CREATE TRIGGER trg_place_leaves_${suffix}`);
       expect(at, `trg_place_leaves_${suffix} is declared`).toBeGreaterThanOrEqual(0);
       expect(schema.slice(at, schema.indexOf(';', at))).toContain('FOR EACH STATEMENT');
     }
-    expect(schema).not.toContain('CREATE TRIGGER trg_place_leaves_point_');
   });
 
   it('follow every column of a record that decides whether its leaf is offered', () => {

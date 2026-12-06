@@ -332,9 +332,8 @@ echo "an empty ledger on a database that holds a catalogue is refused, not appli
 # now holding rows that 015 would delete by volume.
 psql_cmd -d "$TEST_DB" -q -c "DELETE FROM schema_migrations" > /dev/null
 psql_cmd -d "$TEST_DB" -q -c "
-    INSERT INTO experiences (source_id, external_id, name, location)
-    VALUES (1, 'migrate-test-1', 'A place', ST_SetSRID(ST_MakePoint(11.2553, 43.7678), 4326))
-    ON CONFLICT DO NOTHING" > /dev/null
+    INSERT INTO experiences (name, location)
+    VALUES ('migrate-test-1', ST_SetSRID(ST_MakePoint(11.2553, 43.7678), 4326))" > /dev/null
 if out="$(run_migrate apply < /dev/null)"; then
     fail "apply refuses a database with an empty ledger and a catalogue" "it exited 0"
 else
@@ -343,7 +342,7 @@ else
 fi
 out="$(run_migrate status)" || true
 check_contains "$out" "Record what it already has" "status advises baseline, never migrate, on an empty ledger"
-psql_cmd -d "$TEST_DB" -q -c "DELETE FROM experiences WHERE external_id = 'migrate-test-1'" > /dev/null
+psql_cmd -d "$TEST_DB" -q -c "DELETE FROM experiences WHERE name = 'migrate-test-1'" > /dev/null
 
 echo ""
 echo "--only-if-empty leaves a database that has already spoken alone"

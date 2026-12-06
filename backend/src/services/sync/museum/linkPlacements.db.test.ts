@@ -65,7 +65,10 @@ async function run(sourceId: number, offered: (keyof typeof WORKS)[]) {
 }
 
 async function clear(): Promise<void> {
-  await pool.query('DELETE FROM experiences WHERE id = $1 OR external_id = $2', [LOUVRE, LOUVRE_QID]);
+  await pool.query(
+    'DELETE FROM experiences WHERE id = $1 OR id IN (SELECT experience_id FROM source_records WHERE external_id = $2)',
+    [LOUVRE, LOUVRE_QID],
+  );
   await pool.query('DELETE FROM treasures WHERE external_id = ANY($1::text[])', [Object.values(WORKS)]);
 }
 
@@ -79,9 +82,9 @@ beforeEach(async () => {
   artMuseums = art.id;
   archaeology = arch.id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, 'Louvre Museum', ST_SetSRID(ST_MakePoint(2.3376, 48.8606), 4326))`,
-    [LOUVRE, artMuseums, LOUVRE_QID],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Louvre Museum', ST_SetSRID(ST_MakePoint(2.3376, 48.8606), 4326))`,
+    [LOUVRE],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id)

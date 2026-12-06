@@ -41,8 +41,6 @@ const POND_B = 9668;
 const PLACES = [MOUNTAIN, SPRINGS, POND_A, POND_B];
 const TRAVELLER = '00000000-0000-4000-8000-000000009665';
 
-const points: Record<number, number> = {};
-
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [PLACES]);
   await pool.query('DELETE FROM users WHERE uuid = $1', [TRAVELLER]);
@@ -53,10 +51,8 @@ async function clear(): Promise<void> {
 /** A place whose coordinate stands at `lon`, 50.0 (ADR-0232 decision 5: it is placed by it), or nowhere. */
 async function place(id: number, name: string, lon: number | null): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint($4, 50.0), 4326)
-       FROM experience_sources s WHERE s.name = 'Art Museums'`,
-    [id, `Q${id}001`, name, lon],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, 50.0), 4326))`,
+    [id, name, lon],
   );
 }
 
@@ -67,15 +63,6 @@ async function offeredMembership(id: number): Promise<void> {
      SELECT $1, s.kind_id, s.id, $2, 'auto', NOW() FROM experience_sources s WHERE s.name = 'Art Museums'`,
     [id, `Q${id}001`],
   );
-}
-
-async function point(placeId: number, lon: number): Promise<void> {
-  const row = await pool.query<{ id: number }>(
-    `INSERT INTO experience_locations (experience_id, name, ordinal, location, curation_state)
-     VALUES ($1, 'fixture point', 1, ST_SetSRID(ST_MakePoint($2, 50.0), 4326), 'auto') RETURNING id`,
-    [placeId, lon],
-  );
-  points[placeId] = row.rows[0].id;
 }
 
 const parts = (whole: number, ids: number[]) => pool.query(
@@ -122,8 +109,6 @@ beforeEach(async () => {
   await place(SPRINGS, 'A spring group (nested whole fixture)', null);
   await place(POND_A, 'A pond in A (nested whole fixture)', 10.497);
   await place(POND_B, 'A pond in B (nested whole fixture)', 10.503);
-  await point(POND_A, 10.497);
-  await point(POND_B, 10.503);
   await parts(SPRINGS, [POND_A, POND_B]);
   await parts(MOUNTAIN, [SPRINGS]);
 
@@ -166,7 +151,7 @@ describe('a nested whole is shown and placed by its leaves (ADR-0211)', () => {
   });
 
   it("draws the ponds' pins under the whole, its card lists them, and its row counts them with no checkbox", async () => {
-    // Each pin is its pond's: the place a reader is sent to, never a stored point.
+    // Each pin is its pond's: the place a reader is sent to.
     expect(await batch()).toEqual({ [MOUNTAIN]: [[POND_A, false], [POND_B, false]] });
 
     const card = await getExperienceLocations({
@@ -189,7 +174,6 @@ describe('a nested whole is shown and placed by its leaves (ADR-0211)', () => {
     await pool.query(
       `UPDATE experiences SET shape = 'area', location = ST_SetSRID(ST_MakePoint(10.2, 50.0), 4326) WHERE id = $1`, [SPRINGS],
     );
-    await point(SPRINGS, 10.2);
     await assignRegionsForExperiences([MOUNTAIN, SPRINGS], WORLD_VIEW);
 
     expect(await batch()).toEqual({
@@ -217,7 +201,7 @@ describe("a traveller's tick on a pond the mountain's card lists", () => {
     const { removed } = await unmarkVisited({ params: { experienceId: POND_A }, caller: traveller });
     expect(removed.map(visit => visit.experienceId)).toEqual([POND_A]);
 
-    // A pond a curator made shape none keeps its point and no pin: the card
+    // A pond a curator made shape none keeps its coordinate and no pin: the card
     // draws no row for it, so no tick by its id reaches it either.
     await pool.query(
       `UPDATE experiences SET shape = 'none', shape_pinned_by = $2, shape_pinned_at = NOW() WHERE id = $1`, [POND_B, id],

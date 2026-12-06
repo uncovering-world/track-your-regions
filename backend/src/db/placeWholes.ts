@@ -1,0 +1,113 @@
+/**
+ * The places a place is made of and the wholes above it (ADR-0100, ADR-0211):
+ * the rule a read or a write about a whole and its parts composes. A reader is
+ * told where a place is by its pin, and a whole by its leaves' pins (ADR-0232
+ * decision 3, `placePins.ts`); a serial site's lines are its records in World
+ * Heritage components (ADR-0198, ADR-0200).
+ *
+ * - `madeOfSql` is the places a place is made of, itself among them, and
+ *   `withWholesSql` the places given and every whole above them;
+ * - `wholeOfSql`, `partOfNameSql` and `partOfFactsSql` name the whole a part
+ *   is in, as a card reads it;
+ * - `answeringPlaceOfSql` is the place a curator's write about a place is
+ *   judged and locked under;
+ * - `itemHeldSql` asks whether a list line already is an item.
+ */
+
+import { MEMBERSHIPS, componentRecordSql, placeHoldsKindSql, siteMembershipSql } from './membership.js';
+
+/**
+ * The places a place is made of, itself among them: the place, the places
+ * that are its parts and its leaves, as an int[] for `= ANY(...)`. `places`
+ * is an int[] expression, `ARRAY[e.id]` for one place.
+ *
+ * The leaves, because a reader is shown a nested whole's leaves' pins, and a
+ * read or write about one of them from the whole (its picture on a pin,
+ * placing the whole) has to find it. The direct parts too, because a site's
+ * run and a curator's write find the site's lines on them: a part that is a
+ * whole holds its own line's record, which no reader shows on the site. For a
+ * whole none of whose parts is a whole the two are the same places. Its
+ * aliases are its own, so a caller that names the place by `prt` or `wl`
+ * (#1430) is not read as the table inside.
+ */
+export function madeOfSql(places: string): string {
+  return `ARRAY(SELECT unnest(${places})
+    UNION ALL SELECT made_part.part_id FROM experience_parts made_part WHERE made_part.whole_id = ANY(${places})
+    UNION ALL SELECT made_leaf.leaf_id FROM whole_leaves made_leaf WHERE made_leaf.whole_id = ANY(${places}))`;
+}
+
+/**
+ * The places given and every whole above them, as an int[]: the places whose
+ * own answer moves when the given places' pins move — Ancient Thebes is
+ * placed again when the Temple of Karnak's pin is, and Fujisan when a pond
+ * of an Oshino Hakkai nested in it is (ADR-0211).
+ */
+export function withWholesSql(places: string): string {
+  return `ARRAY(SELECT unnest(${places}) UNION SELECT place_ancestors(${places}))`;
+}
+
+/**
+ * The whole the place `place` is a part of, or NULL when it is a part of
+ * none: the site a component belongs to (ADR-0100). A part of two wholes
+ * answers the lower id, so every lookup names the same one.
+ */
+export function wholeOfSql(place: string): string {
+  return `(SELECT min(whole_of.whole_id) FROM experience_parts whole_of WHERE whole_of.part_id = ${place})`;
+}
+
+/**
+ * The name of the serial site the place `place` (an id expression) is a part
+ * of, or NULL: what a part is read by where it is in no kind of its own, on
+ * the near-places card and its catalogue check (#1250). The same whole as
+ * `wholeOfSql`.
+ */
+export function partOfNameSql(place: string): string {
+  return `(SELECT whole_name.name FROM experiences whole_name WHERE whole_name.id = ${wholeOfSql(place)})`;
+}
+
+/**
+ * The same whole as `partOfNameSql`, as a jsonb object a queue card names it
+ * by (#2158), or NULL: its id, which the card opens it by (#2293), its name, the World Heritage id its site's run knows it
+ * by and its page on the World Heritage list, and the reference the list gives
+ * the part ("1209-002"). A part found through Wikidata's "part of" or named by
+ * a curator carries no reference and no site membership, so those are null.
+ */
+export function partOfFactsSql(place: string): string {
+  return `(SELECT jsonb_build_object(
+             'id', whole_facts.id,
+             'name', whole_facts.name,
+             'unesco_id', site_facts.external_id,
+             'unesco_url', whole_facts.metadata->>'unescoUrl',
+             'component_ref', part_rec.external_id)
+           FROM experience_parts part_facts
+           JOIN experiences whole_facts ON whole_facts.id = part_facts.whole_id
+           LEFT JOIN ${MEMBERSHIPS} site_facts ON part_facts.reason = 'component' AND ${siteMembershipSql('site_facts', 'part_facts')}
+           LEFT JOIN ${MEMBERSHIPS} part_rec ON part_rec.experience_id = part_facts.part_id
+                                            AND part_rec.whole_id = part_facts.whole_id AND ${componentRecordSql('part_rec')}
+          WHERE part_facts.part_id = ${place} AND part_facts.whole_id = ${wholeOfSql(place)})`;
+}
+
+/**
+ * The place a curator answers for a place under: the site it is a part of
+ * where it holds no kind of its own (ADR-0100), and itself otherwise. Its
+ * scope, its source and its lock are the ones a write on the place is judged
+ * and taken under, as the site's are for a component. A part that holds a kind
+ * of its own is a place in its own right (ADR-0100 decision 2): the Karnak
+ * Temple Complex, once the Temple of Karnak is merged into it, answers for
+ * itself under its own source, regions and history (#1250). A part of two
+ * sites answers to the lower id, so every lookup names the same one.
+ */
+export function answeringPlaceOfSql(place: string): string {
+  return `COALESCE(CASE WHEN NOT ${placeHoldsKindSql(place)}
+                        THEN ${wholeOfSql(place)} END, ${place})`;
+}
+
+/**
+ * Some component already is the item `item` (an SQL expression): a record of
+ * a list line carries it, a part's or a site's own (ADR-0200), since a
+ * component is one item and an item one component.
+ */
+export function itemHeldSql(item: string): string {
+  return `EXISTS (SELECT 1 FROM ${MEMBERSHIPS} held_rec
+                   WHERE ${componentRecordSql('held_rec')} AND held_rec.wikidata_items @> ARRAY[(${item})::text])`;
+}

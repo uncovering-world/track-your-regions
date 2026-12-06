@@ -172,7 +172,6 @@ describe('getWorldPoints', () => {
         const [own, parts] = (await ask({ detail })).sql.split('UNION ALL');
         expect(own).toContain('e.id AS place_id');
         expect(parts).toContain('lf.id AS place_id');
-        expect(own + parts).not.toContain('experience_locations');
       }
       const [own, parts] = (await ask({ detail: 'markers' })).sql.split('UNION ALL');
       expect(own).toContain('0 AS arm');

@@ -29,10 +29,9 @@ beforeEach(async () => {
     `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'An admin', 'admin') RETURNING id`, [ADMIN],
   )).rows[0].id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, $2, 'Lena Bridge (refused by id fixture)', ST_SetSRID(ST_MakePoint(129.73, 62.04), 4326)
-       FROM experience_sources s WHERE s.name = 'Bridges & engineering marvels'`,
-    [PLACE, KEY],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Lena Bridge (refused by id fixture)', ST_SetSRID(ST_MakePoint(129.73, 62.04), 4326))`,
+    [PLACE],
   );
   // The membership as a curator's no to its arrival leaves it: refused, the arrival never published.
   await pool.query(
@@ -51,10 +50,9 @@ afterAll(async () => {
 describe('a refused place read by its id (ADR-0222)', () => {
   it('answers even an admin 404 for a place that holds no membership, rather than a card with no kind', async () => {
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       SELECT $1, s.id, $2, 'A place in no kind (refused by id fixture)', ST_SetSRID(ST_MakePoint(129.7, 62.0), 4326)
-         FROM experience_sources s WHERE s.name = 'Bridges & engineering marvels'`,
-      [BARE, `Q${BARE}001`],
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'A place in no kind (refused by id fixture)', ST_SetSRID(ST_MakePoint(129.7, 62.0), 4326))`,
+      [BARE],
     );
     await expect(getExperience({ params: { id: BARE }, caller: { id: adminId, role: 'admin' } as Express.User }))
       .rejects.toThrow('Experience not found');

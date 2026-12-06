@@ -14542,66 +14542,6 @@
         }
       }
     },
-    "/api/experiences/locations/{locationId}/state": {
-      "post": {
-        "operationId": "postExperiencesLocationsByLocationIdState",
-        "summary": "Record whether one point the source stopped offering is former, lost or a false alarm",
-        "tags": [
-          "experiences"
-        ],
-        "description": "Requires a curator or an admin.",
-        "x-access": "curator",
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "locationId",
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 2147483647
-            },
-            "required": true
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/LifecycleStateBody"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "The answer.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LocationStateResult"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "A failure.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/experiences/{id}/part-records/{recordId}/state": {
       "post": {
         "operationId": "postExperiencesByIdPartRecordsByRecordIdState",
@@ -19814,7 +19754,7 @@
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "description": "Points shown to readers now."
+            "description": "Parts of a serial site shown to readers now."
           },
           "treasureLinksPublished": {
             "type": "integer",
@@ -19827,12 +19767,6 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
             "description": "Works shown to readers now."
-          },
-          "withdrawalsReleased": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991,
-            "description": "Points the source had replaced, no longer shown now that their replacement is."
           },
           "placementFailed": {
             "description": "Set when the publication landed and re-placing the object into its regions did not.",
@@ -19871,7 +19805,6 @@
           "locationsPublished",
           "treasureLinksPublished",
           "treasuresPublished",
-          "withdrawalsReleased",
           "admission",
           "published"
         ],
@@ -20110,26 +20043,20 @@
           "id": {
             "type": "integer",
             "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "The part."
           },
           "placeId": {
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "description": "The place the point is of, which a correction is written on."
+            "description": "The part, which a correction is written on."
           },
           "recordId": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The part's record where the point is a part's line: a take-back is the record's (ADR-0216)."
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The part's record in the whole: a take-back is the record's (ADR-0216)."
           },
           "name": {
             "type": [
@@ -20154,7 +20081,7 @@
                 "type": "null"
               }
             ],
-            "description": "Null where a later run found the point again and cleared the flag."
+            "description": "Null where a later run found the line again and cleared the flag."
           },
           "latitude": {
             "type": [
@@ -20175,12 +20102,9 @@
               "former"
             ]
           },
-          "existence": {
-            "type": "string",
-            "enum": [
-              "extant",
-              "lost"
-            ]
+          "gone": {
+            "type": "boolean",
+            "description": "Whether a curator said the part is gone from the world."
           },
           "decidedAt": {
             "anyOf": [
@@ -20227,14 +20151,14 @@
           "latitude",
           "longitude",
           "sourceMembership",
-          "existence",
+          "gone",
           "decidedAt",
           "note",
           "decidedBy",
           "visited"
         ],
         "additionalProperties": false,
-        "description": "A lost point a curator has answered, which no reader sees as a result (#544)."
+        "description": "A part's withdrawn line a curator has answered, which no reader sees as a result (#544)."
       },
       "AppliedPart": {
         "type": "object",
@@ -26127,19 +26051,6 @@
       "DeclineHeldResult": {
         "type": "object",
         "properties": {
-          "placementFailed": {
-            "description": "Set when the publication landed and re-placing the object into its regions did not.",
-            "type": "boolean",
-            "const": true
-          },
-          "placementFailedWorldViews": {
-            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlacementFailure"
-            }
-          },
           "experienceId": {
             "type": "integer",
             "minimum": -9007199254740991,
@@ -26169,19 +26080,6 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
             "description": "Held rows still open. Zero means the card is gone and the pointer with it."
-          },
-          "movedPointRefused": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The unread point turned down with the object's coordinate, being the same move (#1233), or null."
           }
         },
         "required": [
@@ -26189,8 +26087,7 @@
           "declinedFields",
           "declinedParts",
           "fromSyncLogId",
-          "heldLeftOpen",
-          "movedPointRefused"
+          "heldLeftOpen"
         ],
         "additionalProperties": false,
         "description": "What refusing held rows of a gated proposal settled."
@@ -31242,20 +31139,8 @@
             },
             "description": "The held fields of the part."
           },
-          "locationId": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
           "placeId": {
-            "description": "The place the point is of, which a correction is written on.",
+            "description": "The place the part is, which a correction is written on.",
             "anyOf": [
               {
                 "type": "integer",
@@ -33791,12 +33676,8 @@
               "former"
             ]
           },
-          "existence": {
-            "type": "string",
-            "enum": [
-              "extant",
-              "lost"
-            ]
+          "gone": {
+            "type": "boolean"
           },
           "note": {
             "type": "string",
@@ -33812,12 +33693,8 @@
                   "former"
                 ]
               },
-              "existence": {
-                "type": "string",
-                "enum": [
-                  "extant",
-                  "lost"
-                ]
+              "gone": {
+                "type": "boolean"
               },
               "flagged": {
                 "type": "boolean"
@@ -33825,7 +33702,7 @@
             },
             "required": [
               "membership",
-              "existence",
+              "gone",
               "flagged"
             ]
           }
@@ -33873,61 +33750,6 @@
         ],
         "additionalProperties": false,
         "description": "A place another card names, with the regions a link to it is built from (ADR-0042)."
-      },
-      "LocationStateResult": {
-        "type": "object",
-        "properties": {
-          "placementFailed": {
-            "description": "Set when the publication landed and re-placing the object into its regions did not.",
-            "type": "boolean",
-            "const": true
-          },
-          "placementFailedWorldViews": {
-            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlacementFailure"
-            }
-          },
-          "locationId": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "experienceId": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "sourceMembership": {
-            "type": "string",
-            "enum": [
-              "present",
-              "former"
-            ]
-          },
-          "existence": {
-            "type": "string",
-            "enum": [
-              "extant",
-              "lost"
-            ]
-          },
-          "offeredToReaders": {
-            "type": "boolean",
-            "description": "Whether a reader sees the point now. A verdict can move it either way, and both axes decide it, so the answer says it rather than leaving a card to work it out."
-          }
-        },
-        "required": [
-          "locationId",
-          "experienceId",
-          "sourceMembership",
-          "existence",
-          "offeredToReaders"
-        ],
-        "additionalProperties": false,
-        "description": "A point's lifecycle as a curator's verdict left it."
       },
       "LoggedOut": {
         "type": "object",
@@ -36799,12 +36621,6 @@
             "type": "boolean",
             "description": "Another source still names the place the line left, so a curator's refusal keeps it out."
           },
-          "points": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991,
-            "description": "How many of the line's points moved with it."
-          },
           "logId": {
             "type": "integer",
             "minimum": -9007199254740991,
@@ -36818,7 +36634,6 @@
           "toId",
           "reference",
           "keptOut",
-          "points",
           "logId"
         ],
         "additionalProperties": false,
@@ -36929,13 +36744,9 @@
               "former"
             ]
           },
-          "existence": {
-            "type": "string",
-            "enum": [
-              "extant",
-              "lost"
-            ],
-            "description": "Whether the part still stands in the world: `lost` where a curator said it is gone (the part's standing periods)."
+          "gone": {
+            "type": "boolean",
+            "description": "Whether the part is gone from the world: a curator said so, and its standing periods are closed."
           },
           "offeredToReaders": {
             "type": "boolean",
@@ -36946,7 +36757,7 @@
           "recordId",
           "experienceId",
           "sourceMembership",
-          "existence",
+          "gone",
           "offeredToReaders"
         ],
         "additionalProperties": false,
@@ -37058,13 +36869,14 @@
           "id": {
             "type": "integer",
             "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "The part's record in the whole, which a publish or a refusal names (ADR-0213)."
           },
           "placeId": {
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "description": "The place the point is of, which a correction is written on."
+            "description": "The part, which a correction is written on."
           },
           "name": {
             "type": [
@@ -37095,37 +36907,6 @@
             "items": {
               "type": "string"
             }
-          },
-          "replaces": {
-            "description": "The stored point this one replaces, where the source moved a point rather than added one (ADR-0025 decision 5).",
-            "anyOf": [
-              {
-                "type": "object",
-                "properties": {
-                  "latitude": {
-                    "type": "number"
-                  },
-                  "longitude": {
-                    "type": "number"
-                  }
-                },
-                "required": [
-                  "latitude",
-                  "longitude"
-                ],
-                "additionalProperties": false
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "regionCrossings": {
-            "description": "Every hierarchy where the move from `replaces` places the point in other regions (#2203).",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/RegionCrossing"
-            }
           }
         },
         "required": [
@@ -37137,7 +36918,7 @@
           "longitude"
         ],
         "additionalProperties": false,
-        "description": "An unread point under a row readers already see."
+        "description": "An unread part under a row readers already see, by its list line."
       },
       "PendingQuestion": {
         "type": "object",
@@ -40514,7 +40295,7 @@
       "PublishExperienceBody": {
         "type": "object",
         "properties": {
-          "locationIds": {
+          "recordIds": {
             "minItems": 1,
             "maxItems": 2000,
             "type": "array",
@@ -40680,7 +40461,7 @@
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "description": "Points shown to readers now."
+            "description": "Parts of a serial site shown to readers now."
           },
           "treasureLinksPublished": {
             "type": "integer",
@@ -40693,12 +40474,6 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
             "description": "Works shown to readers now."
-          },
-          "withdrawalsReleased": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991,
-            "description": "Points the source had replaced, no longer shown now that their replacement is."
           },
           "placementFailed": {
             "description": "Set when the publication landed and re-placing the object into its regions did not.",
@@ -40724,8 +40499,7 @@
           "heldLeftOpen",
           "locationsPublished",
           "treasureLinksPublished",
-          "treasuresPublished",
-          "withdrawalsReleased"
+          "treasuresPublished"
         ],
         "additionalProperties": false,
         "description": "What a publication did, so the page can say it before the refetch."
@@ -40807,12 +40581,6 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
-          "withdrawalsReleased": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991,
-            "description": "Points the source had replaced whose old pin this took off the map."
-          },
           "placementFailed": {
             "description": "The publication landed and re-placing the object into its regions did not.",
             "type": "boolean",
@@ -40832,8 +40600,7 @@
           "name",
           "locationsPublished",
           "treasureLinksPublished",
-          "treasuresPublished",
-          "withdrawalsReleased"
+          "treasuresPublished"
         ],
         "additionalProperties": false,
         "description": "One object a source's backlog released, and what came with it."
@@ -41313,7 +41080,7 @@
       "RefuseContentsBody": {
         "type": "object",
         "properties": {
-          "locationIds": {
+          "recordIds": {
             "minItems": 1,
             "maxItems": 2000,
             "type": "array",
@@ -41390,13 +41157,14 @@
           "id": {
             "type": "integer",
             "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "The part's record in the whole, which the take-back names."
           },
           "placeId": {
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "description": "The place the point is of, which a correction is written on."
+            "description": "The part, which a correction is written on."
           },
           "name": {
             "type": [
@@ -41463,7 +41231,7 @@
                 "type": "null"
               }
             ],
-            "description": "Set where the source has stopped listing the point since it was turned down."
+            "description": "Set where the list has stopped giving the line since it was turned down."
           },
           "visited": {
             "type": "boolean"
@@ -41479,7 +41247,7 @@
                 "type": "null"
               }
             ],
-            "description": "The membership the point is asked through — the first offered one whose run placed it (#1290); its take-back answers through it."
+            "description": "The membership the part is asked through (#1290); its take-back answers through it."
           }
         },
         "required": [
@@ -41497,7 +41265,7 @@
           "membershipId"
         ],
         "additionalProperties": false,
-        "description": "A point a curator turned down (#859)."
+        "description": "A part a curator turned down (#859), by its list line."
       },
       "RefusedWaitingObject": {
         "type": "object",
@@ -43519,11 +43287,6 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
-          "withdrawalsReleased": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
           "fields": {
             "description": "Held or claimed fields this answer applied, released or refused, the parts' rows counted with the object's.",
             "type": "integer",
@@ -44548,25 +44311,6 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
-          "pending_moved_locations": {
-            "description": "How many of the unread points replace a stored one: a point that moved, not a place that arrived.",
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "coordinates_move_point_id": {
-            "description": "The unread point the object's held coordinate would publish with it (#1233): one of `pending_points`, listed first.",
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
           "pending_treasures_on_show": {
             "description": "How many of the unread works readers already see in another museum.",
             "type": "integer",
@@ -44595,7 +44339,7 @@
             "type": "string"
           },
           "offered_locations": {
-            "description": "How many points the object still offers.",
+            "description": "How many parts a reader is shown of the object, whose lines the list still gives.",
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
@@ -48526,7 +48270,7 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
-          "locationIds": {
+          "recordIds": {
             "type": "array",
             "items": {
               "type": "integer",
@@ -48549,7 +48293,7 @@
           "experienceId",
           "locationsRestored",
           "treasureLinksRestored",
-          "locationIds",
+          "recordIds",
           "treasureIds"
         ],
         "additionalProperties": false,
@@ -49775,19 +49519,19 @@
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "description": "The point's id, or for a part whose line the list withdrew the part's (place) id."
+            "description": "The part whose line the list withdrew."
           },
           "placeId": {
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "description": "The place the line is of, which a correction is written on."
+            "description": "The part, which a correction is written on."
           },
           "recordId": {
-            "description": "On a part's withdrawn line: the record the answer is written on (ADR-0216).",
             "type": "integer",
             "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "The part's record in the whole, which the answer is written on (ADR-0216)."
           },
           "name": {
             "type": [
@@ -49823,7 +49567,7 @@
             "description": "Whether anyone had been there. The visit survives either answer (ADR-0022)."
           },
           "replacedMetres": {
-            "description": "How far away the source now offers this same part, in metres, rounded to two decimals. Null where it offers it nowhere.",
+            "description": "How far away the list now gives this same part, in metres, rounded to two decimals. Null where it gives it nowhere.",
             "type": [
               "number",
               "null"
@@ -49846,6 +49590,7 @@
         "required": [
           "id",
           "placeId",
+          "recordId",
           "name",
           "externalRef",
           "missingSince",
@@ -49856,7 +49601,7 @@
           "replacedRef"
         ],
         "additionalProperties": false,
-        "description": "A point the object lost, waiting on its own verdict."
+        "description": "A part whose line the list withdrew, waiting on its own verdict."
       },
       "WorkArticle": {
         "description": "The Wikipedia article a work links, as the last works run chose it (#1608, #2717): English where it has one, else in another edition, which its host names. Null where it has none or no run has read it.",

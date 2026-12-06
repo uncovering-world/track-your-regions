@@ -161,7 +161,7 @@ export function partRecordUnreadSql(rec = 'rec'): string {
  * A part whose line the list withdrew, still to be judged, by its record
  * (ADR-0213): a part a reader was shown, missing from its source's list, and
  * not yet judged former. An arrival the list withdrew before anyone read it
- * asks nothing, as a point's does (`withdrawnPointOpenSql`).
+ * asks nothing.
  */
 export function partRecordWithdrawnSql(rec = 'rec'): string {
   return `${rec}.missing_since IS NOT NULL AND ${rec}.source_membership = 'present' AND ${membershipVisibleSql(rec)}`;
@@ -639,8 +639,8 @@ export function admissionAnsweredSql(alias = 'm'): string {
  * one a reader is not shown, then the kind's id, so the answer is total.
  * The Ajanta Caves, offered as a World Heritage Site and a place of worship,
  * are shown as a World Heritage Site because that kind comes first, not because
- * UNESCO brought them first: the source that first brought a place
- * (`experiences.source_id`) decides nothing. A reader that names a kind joins
+ * UNESCO brought them first: a place holds no source of its own (ADR-0084).
+ * A reader that names a kind joins
  * that kind's membership instead (`kindMembershipJoinSql`).
  *
  * `experienceExpr` is an SQL expression naming the place's id. A scalar

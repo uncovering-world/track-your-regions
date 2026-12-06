@@ -10,7 +10,7 @@
  * |---|---|
  * | `arrival` | nobody has read the row itself |
  * | `held` | a run's proposal against a *visible* row was refused by the gate, and no curator has published or refused it |
- * | `contents` | a visible row holds unread points or unread works |
+ * | `contents` | a visible row holds unread parts or unread works |
  *
  * **Where this cannot share the queue's spelling, and what would catch a drift.**
  * The queue's `held` query aggregates the held field rows because it has to
@@ -38,11 +38,10 @@ import { pool } from '../../db/index.js';
 import { hasChangeFieldSql } from '../../db/changeFields.js';
 import {
   KINDS, MEMBERSHIPS, kindRecordSql, membershipAdmittedSql, membershipCrowdedSql, membershipOfferedSql, partRecordSql,
-  partRecordUnreadSql,
+  partRecordUnreadSql, recordsAnsweredUnderSql,
 } from '../../db/membership.js';
-import { offeredLocationSql, placedLinkSql } from '../../db/readerPredicates.js';
+import { hideLostSql, placedLinkSql } from '../../db/readerPredicates.js';
 import { heldFieldAnsweredSql, heldPartAnsweredSql } from './heldDecisions.js';
-import { answeringPlaceSql, somePointShownSql } from '../../db/placePoints.js';
 
 /**
  * A membership nobody has read yet, of a place the source still offers, that a
@@ -113,66 +112,38 @@ export function heldWaitingSql(alias = 'e', membership = 'm'): string {
 }
 
 /**
- * The membership a point is asked and answered through (#1290): the first
- * offered membership whose run placed it (`experience_location_placements`,
+ * The membership a work's link is asked and answered through (#1290): the
+ * first offered membership whose run placed it (`experience_treasure_placements`,
  * ADR-0084), by the kinds' order; none where only a membership not yet offered
- * placed it — an arrival's point, which the arrival's publish takes along
- * (`contentsReleased`, `publishController.ts`); and, for a point nothing
+ * placed it — an arrival's link, which the arrival's publish takes along
+ * (`contentsReleased`, `publishController.ts`); and, for a link nothing
  * placed, the place's fallback owner (`unplacedContentsMembershipSql`). So the
  * Capitoline Museums' new paintings are the Art Museums question and its new
  * finds the Archaeology one, each in its own source's scope.
  */
-export function pointMembershipSql(el = 'el'): string {
-  return placedBySql(
-    `SELECT lp.membership_id FROM experience_location_placements lp WHERE lp.location_id = ${el}.id`,
-    answeringPlaceSql(el),
-  );
-}
-
-/** The membership a work's link is asked through: as `pointMembershipSql`, over `experience_treasure_placements`. */
 export function linkMembershipSql(et = 'et'): string {
-  return placedBySql(
-    `SELECT tp.membership_id FROM experience_treasure_placements tp WHERE tp.link_id = ${et}.id`,
-    `${et}.experience_id`,
-  );
-}
-
-/** `pm`, `pk` and the placement alias are the subquery's own. */
-function placedBySql(placements: string, experienceIdExpr: string): string {
+  const placements = `SELECT tp.membership_id FROM experience_treasure_placements tp WHERE tp.link_id = ${et}.id`;
+  const venue = `${et}.experience_id`;
   return `COALESCE(
     (SELECT pm.id FROM ${MEMBERSHIPS} pm JOIN ${KINDS} pk ON pk.id = pm.kind_id
       WHERE pm.id IN (${placements}) AND ${membershipOfferedSql('pm')}
       ORDER BY pk.display_priority, pm.id LIMIT 1),
-    CASE WHEN NOT EXISTS (${placements}) THEN ${unplacedContentsMembershipSql(experienceIdExpr)} END)`;
+    CASE WHEN NOT EXISTS (${placements}) THEN ${unplacedContentsMembershipSql(venue)} END)`;
 }
 
 /**
  * Whether a membership's answer — a publish, a refusal, its take-back —
- * reaches a point (#1290): exactly the rows its section draws. One asked
- * through it (`pointMembershipSql`), which is how a point nothing placed
- * reaches its fallback owner; for an arrival, one its run placed that no
- * offered membership is asked through — a point two runs placed is one
- * question, the first offered kind's, and the other's answer leaves it; or,
- * for an arrival that is the place's only membership, a point nothing placed
- * and no kind yet answers for, which then goes out with the arrival. `ap` is
- * the subquery's own.
+ * reaches a work's link (#1290): exactly the rows its section draws. One asked
+ * through it (`linkMembershipSql`), which is how a link nothing placed reaches
+ * its fallback owner; for an arrival, one its run placed that no offered
+ * membership is asked through — a link two runs placed is one question, the
+ * first offered kind's, and the other's answer leaves it; or, for an arrival
+ * that is the place's only membership, a link nothing placed and no kind yet
+ * answers for, which then goes out with the arrival. `ap` is the subquery's own.
  */
-export function pointAnsweredBySql(el: string, membershipExpr: string): string {
-  return answeredBySql(
-    `SELECT 1 FROM experience_location_placements ap WHERE ap.location_id = ${el}.id`,
-    pointMembershipSql(el), membershipExpr,
-  );
-}
-
-/** Whether a membership's answer reaches a work's link: as `pointAnsweredBySql`. */
 export function linkAnsweredBySql(et: string, membershipExpr: string): string {
-  return answeredBySql(
-    `SELECT 1 FROM experience_treasure_placements ap WHERE ap.link_id = ${et}.id`,
-    linkMembershipSql(et), membershipExpr,
-  );
-}
-
-function answeredBySql(placements: string, askedThrough: string, membershipExpr: string): string {
+  const placements = `SELECT 1 FROM experience_treasure_placements ap WHERE ap.link_id = ${et}.id`;
+  const askedThrough = linkMembershipSql(et);
   return `(${askedThrough} = ${membershipExpr}
       OR (${askedThrough} IS NULL
           AND (EXISTS (${placements} AND ap.membership_id = ${membershipExpr})
@@ -180,11 +151,12 @@ function answeredBySql(placements: string, askedThrough: string, membershipExpr:
 }
 
 /**
- * The membership a row nothing placed is asked through — a row from before
- * placements were recorded: the place's offered membership holding a proposal,
- * so they share that kind's question on the card, then the kinds' order, then
- * the id. NULL where no membership is offered. `om` and `ok` are the
- * subquery's own.
+ * The membership a row nothing placed is asked through — a link from before
+ * placements were recorded, and every part's record in its whole, which no run
+ * places: the place's offered membership holding a proposal, so they share
+ * that kind's question on the card, then the kinds' order, then the id. So a
+ * serial site's unread parts are its World Heritage question. NULL where no
+ * membership is offered. `om` and `ok` are the subquery's own.
  */
 export function unplacedContentsMembershipSql(experienceIdExpr: string): string {
   return `(SELECT om.id FROM ${MEMBERSHIPS} om JOIN ${KINDS} ok ON ok.id = om.kind_id
@@ -194,39 +166,35 @@ export function unplacedContentsMembershipSql(experienceIdExpr: string): string 
 }
 
 /**
- * Whether a membership holds a point or a work's link of the place among the
- * rows asked through it, in the given state: unread, or turned down.
+ * Whether a membership holds a part's record or a work's link of the place
+ * among the rows asked through it, in the given state: unread, or turned down.
  *
- * Two tables, not one column: a link's state and its work's state are
- * independent axes (ADR-0025), so a work reviewed in one venue and unread in
- * another has to count here — which is why `getExperienceTreasures` gates both
- * separately and this asks both questions too.
+ * A part is asked by its record in its whole (ADR-0213), under the place that
+ * answers for the record (`recordsAnsweredUnderSql`): unread while nobody has
+ * read it, the list still gives its line and the part stands
+ * (`partRecordUnreadSql`, `hideLostSql`), turned down while a curator's no
+ * keeps it out (`partRecordAnswerSql`). It is asked through the place's
+ * fallback owner (`unplacedContentsMembershipSql`), since no run places it.
  *
- * `offeredLocationSql` on an unread point, and both of its terms carry: a point
- * the source has withdrawn, or one a curator has declared gone from the world,
- * is not "unread" in any sense a reader notices, since every reader-facing
- * location read carries the same fragment — publishing either would change
- * nothing on screen. Only a link the source still places here: a withdrawn one
- * can never be published (the publish statement carries the same term), so
- * counting it would promise work the card cannot offer (ADR-0044). A turned-down
- * row counts whether or not it is still offered: its take-back is offered on the
- * refused card either way, and the card says where the source stands.
+ * Two tables for a work, not one column: a link's state and its work's state
+ * are independent axes (ADR-0025), so a work reviewed in one venue and unread
+ * in another has to count here — which is why `getExperienceTreasures` gates
+ * both separately and this asks both questions too. Only a link the source
+ * still places here: a withdrawn one can never be published (the publish
+ * statement carries the same term), so counting it would promise work the
+ * card cannot offer (ADR-0044). A turned-down row counts whether or not it is
+ * still offered: its take-back is offered on the refused card either way, and
+ * the card says where the source stands.
  *
- * The unread terms are `pointAskedUnreadSql` and `unreadLinkSql`, the one
- * spelling of "unread and still asked about" every reader of that question
- * shares; a part's line point is asked by its part's record (ADR-0213).
  * Composed by the queue's key and card, the counts, the publish's filter, the
  * refusal and its take-back, so each reads the same rows.
  */
 export function contentsRowsSql(alias: string, membership: string, which: 'unread' | 'refused'): string {
-  const point = which === 'unread' ? pointAskedUnreadSql('el') : 'el.refused_at IS NOT NULL';
   const link = which === 'unread'
     ? `${placedLinkSql('et')} AND ${unreadLinkSql('et', 't')}`
     : 'et.refused_at IS NOT NULL';
-  const place = `${alias}.id`;
-  const asked = `${point}
-          AND ${pointMembershipSql('el')} = ${membership}.id`;
-  return `(${somePointShownSql(place, 'el', asked)}
+  const parts = partRecordsReachedSql(`${alias}.id`, `${membership}.id`, which);
+  return `(EXISTS (${parts})
       OR EXISTS (
         SELECT 1 FROM experience_treasures et
         LEFT JOIN treasures t ON t.id = et.treasure_id
@@ -235,8 +203,29 @@ export function contentsRowsSql(alias: string, membership: string, which: 'unrea
 }
 
 /**
+ * The part records the place `place` answers for that one membership's answer
+ * reaches, in the given state, as a `SELECT id`: unread, or turned down
+ * (`contentsRowsSql` says what each is). Asked through the place's fallback
+ * owner (`unplacedContentsMembershipSql`), or, where no offered membership
+ * answers for them, through the arrival that names them, which then takes
+ * them along; every record where `membershipExpr` is NULL, a publish naming
+ * no membership. Composed by the card's count, the publish, the refusal and
+ * its take-back, so each reads the same rows. `pr` and `pp` are its own.
+ */
+export function partRecordsReachedSql(place: string, membershipExpr: string, which: 'unread' | 'refused'): string {
+  const state = which === 'unread'
+    ? `${partRecordUnreadSql('pr')} AND ${hideLostSql('pp')}`
+    : `NOT ${membershipAdmittedSql('pr')}`;
+  return `SELECT pr.id FROM ${recordsAnsweredUnderSql(place, 'pr')}
+            JOIN experiences pp ON pp.id = pr.experience_id
+           WHERE ${partRecordSql('pr')} AND ${state}
+             AND (${membershipExpr} IS NULL
+                  OR COALESCE(${unplacedContentsMembershipSql(place)}, ${membershipExpr}) = ${membershipExpr})`;
+}
+
+/**
  * A membership holding unread contents: an offered membership of a place the
- * source still lists, asked through for an unread point or work's link
+ * source still lists, asked through for an unread part or work's link
  * (`contentsRowsSql`). One row of the queue per such membership (#1290), the
  * count by source, *Publish all waiting* and the batch answer read it.
  */
@@ -264,8 +253,8 @@ export function contentsWaitingSql(alias = 'e', membership = 'm'): string {
  * `${membership}.id IS NOT NULL` because the writers reach the membership by
  * LEFT JOIN, an object with none at all being neither admitted nor refused.
  *
- * Through the membership the rows are asked through (`pointMembershipSql`,
- * `linkMembershipSql`, #1290): every other membership of the place answers no
+ * Through the membership the rows are asked through (`linkMembershipSql`,
+ * `unplacedContentsMembershipSql`, #1290): every other membership of the place answers no
  * to them, so a held question of another kind, a count by source and *Publish
  * all waiting* never reach a row a second time.
  */
@@ -308,56 +297,6 @@ export function contentsMembershipToAnswerSql(
                OR (${membershipOfferedSql('cm')} AND ${contentsRowsSql('ce', 'cm', which)}))
         ORDER BY ck.display_priority, cm.id
         LIMIT 1)`;
-}
-
-/**
- * A point the queue asks about as unread, and the publish reaches: one a reader
- * would be shown once it is passed (`offeredLocationSql`), unread by the gate
- * that answers for it (ADR-0213). A serial site's part is gated by its record
- * in the site: while that record is unread, each of the part's line points
- * that nobody turned down stands for the part on the card.
- * Every other point is gated by its own state (`unreadPointSql`): a museum's
- * own point, a cast's point, another kind's point on a part, and a second
- * unread point of a part already read, which is a move or a duplicate and stays
- * the point's question until the writers write the record. While the record
- * follows its points (`refresh_part_record_gates()`), both readings ask the
- * same rows; `part-gate-out-of-step` names a part where they would not.
- */
-export function pointAskedUnreadSql(el = 'el'): string {
-  return `${offeredLocationSql(el)}
-    AND (${unreadPointSql(el)} OR (${el}.refused_at IS NULL AND ${el}.id IN (${unreadPartLinePointsSql()})))`;
-}
-
-/**
- * The line points of every part whose record in its whole nobody has read
- * (`partRecordUnreadSql`, `is_part_line_point()`), as a `SELECT` of point
- * ids. Uncorrelated on purpose: the planner hashes it once per statement, a
- * few dozen points on the development catalogue, where a lookup per point
- * cost the queue's keys 46 % and the counts by source 132 % (2026-11-15).
- */
-function unreadPartLinePointsSql(): string {
-  return `SELECT upl.id FROM ${MEMBERSHIPS} upr
-            JOIN experience_locations upl ON upl.experience_id = upr.experience_id
-           WHERE ${partRecordSql('upr')} AND ${partRecordUnreadSql('upr')}
-             AND is_part_line_point(upl.id, upr.whole_id)`;
-}
-
-/**
- * A point nobody has passed and nobody has refused — the one the queue asks
- * about and the publish reaches (#852, ADR-0053).
- *
- * `curation_state = 'pending'` is spelled positively rather than through
- * `publishedContentSql`, which states the reader's side (`<> 'pending'`): this
- * asks the opposite question, and `NOT (…)` around a fragment named for the
- * other direction reads worse than the four words it replaces. The refusal is
- * a mark beside the state rather than a fourth value of it, so a refused point
- * is still `pending` to every reader — hidden by the same word — and stops
- * being a question only here. Six statements compose this rather than spell
- * it, and the publish is one of them: a whole-object publish must not release
- * what a curator turned down.
- */
-export function unreadPointSql(el = 'el'): string {
-  return `${el}.curation_state = 'pending' AND ${el}.refused_at IS NULL`;
 }
 
 /**

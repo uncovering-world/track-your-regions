@@ -85,9 +85,8 @@ const at = (lon: number, lat: number) => `ST_SetSRID(ST_MakePoint(${lon}, ${lat}
 /** A site on the list under its own number, inscribed with `hectares`. */
 async function site(id: number, lon: number, lat: number, hectares: number): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, 1, $2, $3, ${at(lon, lat)})`,
-    [id, String(id), `Serial site fixture ${id}`],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ${at(lon, lat)})`,
+    [id, `Serial site fixture ${id}`],
   );
   await pool.query(
     `WITH r AS (
@@ -99,22 +98,19 @@ async function site(id: number, lon: number, lat: number, hectares: number): Pro
   );
 }
 
-/** A part of `whole` the list places at `lon`, `lat` under `reference`, carrying `item` where given. */
+/**
+ * A part of `whole` the list places at `lon`, `lat` under `reference`, carrying `item` where given: a place
+ * standing at the line, and its record in the whole holding the line (`componentLineWriter.ts`).
+ */
 async function part(id: number, whole: number, reference: string, lon: number, lat: number, item?: string): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, 1, $2, $3, ${at(lon, lat)})`,
-    [id, `part:${id}`, `Part fixture ${id}`],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ${at(lon, lat)})`,
+    [id, `Part fixture ${id}`],
   );
   await pool.query(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, location, curation_state)
-     VALUES ($1, $2, $3, ${at(lon, lat)}, 'auto')`,
-    [id, `Part fixture ${id}`, reference],
-  );
-  await pool.query(
-    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, wikidata_items, reported_location)
-     VALUES ($1, $2, 10, $3, $4, ${at(lon, lat)})`,
-    [id, whole, reference, item ? [item] : null],
+    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, wikidata_items, reported_name, reported_location)
+     VALUES ($1, $2, 10, $3, $4, $5, ${at(lon, lat)})`,
+    [id, whole, reference, item ? [item] : null, `Part fixture ${id}`],
   );
 }
 
@@ -333,6 +329,15 @@ describe('a part named by its reference and its item stands on its object (ADR-0
       experience_id: CHALKEON, object_refs: ['way/96500021'], tag_read: 'ref:whc=96520-007 wikidata=Q96521',
     });
     expect(await standsOn(CHALKEON, 96500021)).toBe(true);
+    // Where part_stands_at() puts the Panagia Chalkeon for its record's line (ADR-0244).
+    const placed = await pool.query<{ there: boolean }>(
+      `SELECT ST_Equals(e.location, placed.point) AS there
+         FROM experiences e
+         JOIN source_records rec ON rec.experience_id = e.id AND rec.whole_id = $2 AND rec.source_id = 10
+         CROSS JOIN LATERAL part_stands_at(e.id, rec.reported_location, NULL) placed
+        WHERE e.id = $1`, [CHALKEON, THESSALONIKI],
+    );
+    expect(placed.rows).toEqual([{ there: true }]);
     // Under a hectare, the church stays a point, on its object.
     expect((await pool.query('SELECT shape FROM experiences WHERE id = $1', [CHALKEON])).rows).toEqual([{ shape: 'point' }]);
     expect(await outlineOf(NEIGHBOUR)).toBeUndefined();
@@ -349,12 +354,15 @@ describe('a part named by its reference and its item stands on its object (ADR-0
     expect(back.rows).toEqual([{ there: true }]);
   });
 
-  it("moves a part whose point a reader sees past the gate's short move, since no source's point moves (ADR-0242 decision 3)", async () => {
-    // The list's point as a reader sees it: arrived from the run, not waiting for a curator.
-    const before = await pool.query<{ id: number; state: string }>(
-      'SELECT id, curation_state AS state FROM experience_locations WHERE experience_id = $1', [CHALKEON],
-    );
-    expect(before.rows.map(r => r.state)).not.toContain('pending');
+  it("moves a part a reader sees past the gate's short move, since no source's point moves (ADR-0242 decision 3)", async () => {
+    // The list's line as a reader sees it: arrived from the run, not waiting for a curator.
+    const line = async () => (await pool.query<{ id: number; state: string; there: boolean; missing: boolean }>(
+      `SELECT id, curation_state AS state, ST_Equals(reported_location, ${at(22.94, 40.64)}) AS there,
+              missing_since IS NOT NULL AS missing
+         FROM source_records WHERE experience_id = $1 AND whole_id = $2`, [CHALKEON, THESSALONIKI],
+    )).rows;
+    const before = await line();
+    expect(before.map(r => r.state)).not.toContain('pending');
     await readPartOutlines(AT);
     const moved = await pool.query<{ metres: number }>(
       `SELECT ST_Distance(e.pin::geography, ${at(22.94, 40.64)}::geography) AS metres FROM experiences e WHERE e.id = $1`,
@@ -363,12 +371,8 @@ describe('a part named by its reference and its item stands on its object (ADR-0
     // A move the gate would hold if a run proposed it (ADR-0140): far past the short move.
     expect(moved.rows[0].metres).toBeGreaterThan(SHORT_MOVE_METERS);
     expect(await standsOn(CHALKEON, 96500021)).toBe(true);
-    // The list's point is untouched and still the verified one: no arrival, no withdrawal, no question.
-    const points = await pool.query<{ id: number; state: string; there: boolean; missing: boolean }>(
-      `SELECT id, curation_state AS state, ST_Equals(location, ${at(22.94, 40.64)}) AS there, missing_since IS NOT NULL AS missing
-         FROM experience_locations WHERE experience_id = $1`, [CHALKEON],
-    );
-    expect(points.rows).toEqual(before.rows.map(r => ({ ...r, there: true, missing: false })));
+    // The list's line is untouched on its record: no arrival, no withdrawal, no question.
+    expect(await line()).toEqual(before.map(r => ({ ...r, there: true, missing: false })));
     const changes = await pool.query('SELECT 1 FROM experience_sync_changes WHERE experience_id = $1', [CHALKEON]);
     expect(changes.rows).toEqual([]);
   });
@@ -467,15 +471,10 @@ describe('a part named by its reference and its item stands on its object (ADR-0
     expect(followed).toContain(CHALKEON);
   });
 
-  it("follows a part back that stands off the point it follows, though a withdrawn point of its own lies there", async () => {
+  it("follows a part back that stands off its record's point once its object no longer holds it", async () => {
     await readPartOutlines(AT);
-    // The tower stands on its object; the list's point is withdrawn and a withdrawn copy of it lies on the object.
+    // The tower stands on its object, 700 m from its record's point.
     expect(await standsOn(TOWER, 96500054)).toBe(true);
-    await pool.query(
-      `INSERT INTO experience_locations (experience_id, name, location, curation_state, missing_since)
-       SELECT el.experience_id, el.name, ST_SetSRID(e.pin, 4326), el.curation_state, now() FROM experience_locations el
-         JOIN experiences e ON e.id = el.experience_id WHERE el.experience_id = $1 LIMIT 1`, [TOWER],
-    );
     await pool.query("UPDATE osm_objects SET tags = tags - 'wikidata', wikidata = NULL WHERE osm_id = 96500054");
     await pool.query('DELETE FROM record_geometries WHERE record_id IN (SELECT id FROM source_records WHERE experience_id = $1)', [TOWER]);
     expect(await followPartOutlines([])).toContain(TOWER);
@@ -609,10 +608,10 @@ describe('a small part stands on its own outline within 500 m of its point (ADR-
   // area its item draws, and another over 500 m from it. A pond's point lies
   // on its own area already.
   const SUZHOU_POINT = { lon: 120.62, lat: 31.32 };
-  /** Whether the place stands exactly at the point the list gives it. */
+  /** Whether the place stands exactly at the point the list gives it on its record. */
   const atListPoint = async (id: number) => (await pool.query<{ there: boolean }>(
-    `SELECT ST_Equals(e.location, el.location) AS there
-       FROM experiences e JOIN experience_locations el ON el.experience_id = e.id WHERE e.id = $1`, [id],
+    `SELECT ST_Equals(e.location, rec.reported_location) AS there
+       FROM experiences e JOIN source_records rec ON rec.experience_id = e.id AND rec.source_id = 10 WHERE e.id = $1`, [id],
   )).rows[0]?.there;
 
   const pointsHeld = async () => (await pool.query<{ part_id: number; ref: string; why: string; metres: number }>(
@@ -649,10 +648,11 @@ describe('a small part stands on its own outline within 500 m of its point (ADR-
     expect((await outlineOf(GARDEN))?.tag_read).toBe('wikidata=Q96581');
     expect(await standsOn(GARDEN, 96500081)).toBe(true);
     expect((await pool.query('SELECT shape FROM experiences WHERE id = $1', [GARDEN])).rows).toEqual([{ shape: 'point' }]);
-    const point = await pool.query<{ there: boolean }>(
-      `SELECT ST_Equals(location, ${at(120.62, 31.32)}) AS there FROM experience_locations WHERE experience_id = $1`, [GARDEN],
+    const line = await pool.query<{ there: boolean }>(
+      `SELECT ST_Equals(reported_location, ${at(120.62, 31.32)}) AS there FROM source_records
+        WHERE experience_id = $1 AND source_id = 10`, [GARDEN],
     );
-    expect(point.rows).toEqual([{ there: true }]);
+    expect(line.rows).toEqual([{ there: true }]);
     expect((await pointsHeld()).map(row => row.part_id)).not.toContain(GARDEN);
   });
 

@@ -61,9 +61,9 @@ async function clear(): Promise<void> {
 /** The place, with each kind's membership as the test sets it: admitted or refused, passed by a curator. */
 async function place(id: number, qid: string, name: string, memberships: [Source, Admission][]): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint(-4.11975, 43.376944), 4326))`,
-    [id, memberships[0][0].id, qid, name],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, $2, ST_SetSRID(ST_MakePoint(-4.11975, 43.376944), 4326))`,
+    [id, name],
   );
   for (const [source, admission] of memberships) {
     await pool.query(

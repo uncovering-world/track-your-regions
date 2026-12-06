@@ -87,7 +87,7 @@ function validateAssignmentInput(body: AssignmentInput): ValidationError | null 
 /**
  * Do the three things the body names exist? Answers the error to send, or null.
  *
- * Existence only: the role the promotion turns on is read inside the
+ * Whether the row is there only: the role the promotion turns on is read inside the
  * transaction, under the lock, because a read out here is stale the moment a
  * concurrent revoke commits.
  */

@@ -73,8 +73,9 @@ async function clearPlaced(logIds: number[], logPrefix: string): Promise<void> {
  * geometry to place them in.
  *
  * Part of finishing a run rather than a step an admin has to remember. Only
- * what moved: `locationWriter` keeps the row of a point that stayed put, so an
- * ordinary run leaves this set nearly empty and this call does nothing.
+ * what moved: a run names a place only where its coordinate, outline or line
+ * changed, so an ordinary run leaves this set nearly empty and this call does
+ * nothing.
  *
  * Runs after the log is closed, and reports failure rather than throwing. The
  * reasoning is the same as for recording the changeset: assignment going wrong
@@ -87,7 +88,7 @@ export async function placeMovedExperiences(
 ): Promise<string[]> {
   const failures: string[] = [];
   // A preview reports what a run would do and writes nothing downstream; its
-  // set is empty anyway, since the services skip the location write entirely.
+  // set is empty anyway, since the services skip every write entirely.
   if (dryRun || moved.size === 0) return failures;
   const ids = [...moved];
 

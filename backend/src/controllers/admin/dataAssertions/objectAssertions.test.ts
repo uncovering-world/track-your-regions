@@ -13,6 +13,7 @@ import {
 import { readFileSync } from 'node:fs';
 import { repoFile } from '../../../testSupport/repoFile.js';
 import { SQL_WHITESPACE_ALTERNATION, tidyLabelSql } from '../../../services/sync/labelFold.js';
+import { hasPinSql, hideLostSql } from '../../../db/readerPredicates.js';
 import { objectAssertions } from './objectAssertions.js';
 import { PROPOSAL_ROWS_SQL } from '../../../services/sync/mergeProposalFinder.js';
 
@@ -152,51 +153,13 @@ describe('a place that belongs to no kind', () => {
     // without is never asked. A record in a whole, a site's record of its own
     // list line among them (ADR-0200), is no kind.
     expect(sql).toContain('WHERE NOT EXISTS ( SELECT 1 FROM source_records m WHERE m.experience_id = e.id AND m.kind_id IS NOT NULL )');
-    expect(sql).not.toMatch(/admission|curation_state|existence/);
+    expect(sql).not.toMatch(/admission|curation_state/);
     expect(assertion.kind).toBe('invariant');
   });
 
-  it('names the source the row is keyed on, which is the kind it wants', () => {
-    expect(assertion.describe({
-      experience_id: 12001, experience_name: 'Kartlis Deda', source_name: 'Public art',
-    })).toBe('Kartlis Deda: keyed on Public art and a member of no kind (experience 12001)');
-  });
-});
-
-describe('a place none of whose memberships carries the source and id it was brought under', () => {
-  const assertion = byId('membership-source-disagrees-with-row');
-  const sql = collapse(assertion.sql);
-
-  it('asks for a membership carrying the place\'s own pair, source and id alike', () => {
-    // A run finds its places by the pair on the membership (ADR-0084); a place
-    // whose first source has no membership carrying it is one that source's
-    // next run creates again beside it.
-    expect(sql).toContain('m.source_id = e.source_id AND m.external_id = e.external_id');
-    expect(sql).toContain('AND NOT EXISTS');
-    expect(assertion.kind).toBe('invariant');
-  });
-
-  it('reads a pair a live membership carries on another place as in order: a separation\'s original (ADR-0144)', () => {
-    expect(sql).toContain('elsewhere.source_id = e.source_id AND elsewhere.external_id = e.external_id');
-    expect(sql).toContain('holder.merged_into_id IS NULL');
-  });
-
-  it('leaves a serial site\'s component part alone, whose own pair no membership ever carries', () => {
-    // A part holding a kind's membership (the Tower of Belem as a tower) is the
-    // resolver's own state (ADR-0143), and its run finds it through its whole.
-    expect(sql).toContain('NOT EXISTS (SELECT 1 FROM experience_parts prt WHERE prt.part_id = e.id)');
-  });
-
-  it('leaves a place with no membership at all to the check that names that', () => {
-    expect(sql).toContain(`WHERE EXISTS (SELECT 1 FROM ${MEMBERSHIPS} m WHERE m.experience_id = e.id AND m.kind_id IS NOT NULL)`);
-  });
-
-  it('names the source and the id, since those are what the run looks for', () => {
-    expect(assertion.describe({
-      experience_id: 382, experience_name: 'Statue of Liberty',
-      row_source_name: 'UNESCO World Heritage Sites', external_id: '307',
-    })).toBe('Statue of Liberty: brought by UNESCO World Heritage Sites as 307, and no membership '
-      + 'of it carries that pair (experience 382)');
+  it('names the place and its id', () => {
+    expect(assertion.describe({ experience_id: 12001, experience_name: 'Kartlis Deda' }))
+      .toBe('Kartlis Deda: a member of no kind (experience 12001)');
   });
 });
 
@@ -245,7 +208,7 @@ describe('the name drawn with its tags (#1610)', () => {
   const sql = collapse(assertion.sql);
 
   it('asks for a tag in every name column a reader sees', () => {
-    for (const column of ['e.name', "(kv.value #>> '{}')", 'el.name', 't.name']) {
+    for (const column of ['e.name', "(kv.value #>> '{}')", 't.name']) {
       expect(sql).toContain(`${column} ~ '<[a-zA-Z/][^<>]*>'`);
     }
   });
@@ -276,7 +239,6 @@ describe('the name a filter cannot find', () => {
     // makers' names are untidy is one row.
     expect(sql).toContain("SELECT DISTINCT 'place', e.id, e.name, 'makers' FROM experiences e JOIN experience_makers mk ON mk.experience_id = e.id");
     expect(sql).toContain(collapse(`mk.maker_label <> ${tidyLabelSql('mk.maker_label')}`));
-    expect(sql).toContain(collapse(`el.name <> ${tidyLabelSql('el.name')}`));
     expect(sql).toContain(collapse(`t.name <> ${tidyLabelSql('t.name')}`));
     expect(sql).toContain('unnest(t.artists)');
     // And not by asking what the writers' code thinks: a check that agreed with
@@ -314,16 +276,15 @@ describe('an archaeology site that is already a World Heritage row', () => {
     expect(assertion.kind).toBe('watch');
   });
 
-  it('pairs a kind-5 site against a source-1 row, by distance on the ground', () => {
+  it('pairs a kind-5 site against a World Heritage row, by distance on the ground', () => {
     // A site by its Archaeology membership's type (ADR-0084).
     expect(sql).toContain("m.type = 'site'");
-    expect(sql).toContain('ST_DWithin(e.pin::geography, wp.location::geography, 100)');
-    expect(sql).toContain('w.source_id = 1');
+    expect(sql).toContain('ST_DWithin(e.pin::geography, wp.pin::geography, 100)');
   });
 
-  it("measures to the World Heritage row's points, its parts' included, since a serial site holds none (ADR-0210)", () => {
-    expect(sql).toContain('JOIN experience_locations wp ON');
-    expect(sql).toContain('SELECT prt.whole_id FROM experience_parts prt WHERE prt.part_id = wp.experience_id) pp');
+  it("measures to the pins the World Heritage row shows, its leaves' included, since a serial site has none (ADR-0210)", () => {
+    expect(sql).toContain(`JOIN experiences wp ON ${hasPinSql('wp')} AND ${hideLostSql('wp')}`);
+    expect(sql).toContain('SELECT wl.whole_id FROM whole_leaves wl WHERE wl.leaf_id = wp.id AND wl.offered) pp');
     expect(sql).toContain('JOIN experiences w ON w.id = pp.place_id');
     // A site already the row's part is the merge done, not a pair waiting for it.
     expect(sql).toContain('done.whole_id = w.id AND done.part_id = e.id');
@@ -336,8 +297,8 @@ describe('an archaeology site that is already a World Heritage row', () => {
     // the same three rows. The prefilter is wider than 100 m everywhere the
     // catalogue has a row (0.01° is about 1.1 km of latitude, and the
     // northernmost row sits at 71.2°), so the exact test still decides.
-    expect(sql).toContain('ST_DWithin(e.pin, wp.location, 0.01)');
-    expect(sql.indexOf('ST_DWithin(e.pin, wp.location, 0.01)'))
+    expect(sql).toContain('ST_DWithin(e.pin, wp.pin, 0.01)');
+    expect(sql.indexOf('ST_DWithin(e.pin, wp.pin, 0.01)'))
       .toBeLessThan(sql.indexOf('ST_DWithin(e.pin::geography'));
   });
 

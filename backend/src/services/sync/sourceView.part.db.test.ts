@@ -1,17 +1,18 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from './experienceUpsert.js';
-import { writeExperienceLocations } from './locationWriter.js';
+import { writeComponentLines } from './componentLineWriter.js';
 
 /**
  * A serial site's part keeps what UNESCO says of it when a kind's run reaches
- * it (#2061), against PostgreSQL: the component point is UNESCO's view of the
- * part, and the views that contradict a field are decided in SQL.
+ * it (#2061), against PostgreSQL: the part's record in its site is UNESCO's
+ * view of the part, and the views that contradict a field are decided in SQL.
  *
- * The fixture is the Roman Cologne components of the Frontiers of the Roman
- * Empire as the World Heritage run leaves them: the site parted into the
- * Praetorium and the Deutz fort, the Praetorium's point bound to the item of
- * Roman Cologne as a whole. An Archaeology run then reads that item, with the
+ * The fixture is the Roman Cologne components of the Lower German Limes
+ * (1631-076 and 1631-077 on the list, here under the fixture's own numbers)
+ * as the World Heritage run leaves them: the site parted into the Praetorium
+ * and the Deutz fort, the Praetorium's record bound to the item of Roman
+ * Cologne as a whole. An Archaeology run then reads that item, with the
  * city's name and a coordinate 140 m away. Ids and items are the fixture's
  * own, deleted before and after. Which view the part then shows is a
  * curator's question (`viewChoices.part.db.test.ts`, #2063). A part that
@@ -21,8 +22,8 @@ import { writeExperienceLocations } from './locationWriter.js';
 
 const SITE = 9490;
 const ITEM = 'Q9490001';
-const PRAETORIUM = { name: 'Köln-Praetorium', externalRef: '9490-076', lon: 6.9588889, lat: 50.9380528 };
-const DEUTZ = { name: 'Köln-Deutz', externalRef: '9490-077', lon: 6.9709, lat: 50.9364 };
+const PRAETORIUM = { name: 'Köln-Praetorium', ref: '9490-076', lon: 6.9588889, lat: 50.9380528 };
+const DEUTZ = { name: 'Köln-Deutz', ref: '9490-077', lon: 6.9709, lat: 50.9364 };
 const PICTURE = 'https://commons.wikimedia.org/wiki/Special:FilePath/Cologne-fixture-kapitol.jpg';
 
 let heritage = 0;
@@ -49,7 +50,7 @@ async function praetorium(): Promise<{ id: number; name: string; subtitle: strin
     `SELECT e.id, e.name, e.subtitle, e.image_url, ST_X(e.location) AS lon
        FROM experience_parts p JOIN source_records pr ON pr.experience_id = p.part_id AND pr.whole_id = p.whole_id AND pr.source_id = 10 JOIN experiences e ON e.id = p.part_id
       WHERE p.whole_id = $1 AND pr.external_id = $2`,
-    [SITE, PRAETORIUM.externalRef],
+    [SITE, PRAETORIUM.ref],
   )).rows[0];
 }
 
@@ -73,20 +74,20 @@ beforeEach(async () => {
   archaeology = sources.rows.find(row => row.name === 'Archaeology')!.id;
   squares = sources.rows.find(row => row.name === 'Squares & streets')!.id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, '9490', 'Frontiers of the Roman Empire (fixture)', ST_SetSRID(ST_MakePoint(6.96, 50.94), 4326))`,
-    [SITE, heritage],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Frontiers of the Roman Empire – The Lower German Limes (fixture)', ST_SetSRID(ST_MakePoint(6.96, 50.94), 4326))`,
+    [SITE],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
      VALUES ($1, $2, $3, '9490', 'auto', NOW())`,
     [SITE, unesco.kind_id, heritage],
   );
-  await writeExperienceLocations(SITE, [PRAETORIUM, DEUTZ], { syncLogId: null, sourceId: heritage });
+  await writeComponentLines(SITE, [PRAETORIUM, DEUTZ], { syncLogId: null, sourceId: heritage });
   // The component-items pass binds the component's record to the item it found.
   await pool.query(
     'UPDATE source_records SET wikidata_items = ARRAY[$3] WHERE whole_id = $1 AND source_id = 10 AND external_id = $2',
-    [SITE, PRAETORIUM.externalRef, ITEM],
+    [SITE, PRAETORIUM.ref, ITEM],
   );
 });
 
@@ -102,6 +103,14 @@ describe("a serial site's part keeps UNESCO's view of it (#2061)", () => {
     const outcome = await upsertExperienceRecord(record(), { syncLogId: null });
 
     expect(outcome.experienceId).toBe(part.id);
+    // Still a component of its site, under its record in it.
+    const component = await pool.query<{ reason: string; external_id: string }>(
+      `SELECT p.reason, rec.external_id FROM experience_parts p
+         JOIN source_records rec ON rec.experience_id = p.part_id AND rec.whole_id = p.whole_id AND rec.source_id = 10
+        WHERE p.part_id = $1 AND p.whole_id = $2`,
+      [part.id, SITE],
+    );
+    expect(component.rows).toEqual([{ reason: 'component', external_id: PRAETORIUM.ref }]);
     const stored = await praetorium();
     expect(stored.name).toBe('Köln-Praetorium');
     expect(stored.lon).toBeCloseTo(PRAETORIUM.lon, 6);

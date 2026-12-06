@@ -94,25 +94,20 @@ async function clearExpectations(): Promise<void> {
   await pool.query('DELETE FROM coverage_kinds');
 }
 
-/** A place of a kind, with its one point, admitted or refused, read or not. */
+/** A place of a kind standing at its coordinate, admitted or refused, read or not. */
 async function place(
   id: number, externalId: string, lon: number, kind: { source: number; kind: number; type: string },
   admission: 'admitted' | 'refused', state: 'verified' | 'pending', metadata: Record<string, unknown> = {}, lat = AT.lat,
 ): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location, metadata)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint($5, $6), 4326), $7)`,
-    [id, kind.source, externalId, `Place ${id}`, lon, lat, metadata],
-  );
-  await pool.query(
-    `INSERT INTO experience_locations (experience_id, name, ordinal, location)
-     VALUES ($1, $2, 0, ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
-    [id, `Point of ${id}`, lon, lat],
+    `INSERT INTO experiences (id, name, location, metadata)
+     VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326), $5)`,
+    [id, `Place ${id}`, lon, lat, metadata],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, type, admission, curation_state)
-     VALUES ($1, $2, $3, (SELECT external_id FROM experiences WHERE id = $1), $6, $4, $5)`,
-    [id, kind.kind, kind.source, admission, state, kind.type],
+     VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+    [id, kind.kind, kind.source, externalId, kind.type, admission, state],
   );
 }
 

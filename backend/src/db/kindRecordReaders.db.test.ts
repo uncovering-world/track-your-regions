@@ -28,7 +28,7 @@ import { experienceRegionCountsQuerySchema, experiencesByRegionQuerySchema } fro
  * The fixture is Ancient Thebes with its Necropolis as one site of World
  * Heritage, and the Temple of Karnak as a place of Archaeology of its own, a
  * kind it holds on its own item, each standing in a world view of the
- * fixture's own with a published point and an unread one. Each case reads
+ * fixture's own. Each case reads
  * every reader, writes one record in a whole, and reads them again:
  *
  * - the site's record of its own list line, in itself: it is in no kind and
@@ -79,23 +79,13 @@ async function clear(): Promise<void> {
 /** A place of `source` under its id in that source's scheme, with its one kind's membership. */
 async function place(id: number, name: string, source: string, key: string, lon: number, lat: number): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326) FROM experience_sources s WHERE s.name = $6`,
-    [id, key, `${name} ${TAG}`, lon, lat, source],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
+    [id, `${name} ${TAG}`, lon, lat],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
      SELECT $1, s.kind_id, s.id, $2, 'auto', NOW() FROM experience_sources s WHERE s.name = $3`,
     [id, key, source],
-  );
-}
-
-/** A point of the place: published, under the list line's reference, or unread and placed by nothing yet. */
-async function point(placeId: number, name: string, lon: number, lat: number, state: 'auto' | 'pending'): Promise<void> {
-  await pool.query(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, ordinal, location, curation_state)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint($5, $6), 4326), $7)`,
-    [placeId, name, state === 'auto' ? reference(placeId) : null, state === 'auto' ? 1 : 2, lon, lat, state],
   );
 }
 
@@ -130,11 +120,7 @@ beforeEach(async () => {
   );
 
   await place(SITE, 'Ancient Thebes with its Necropolis', 'UNESCO World Heritage Sites', String(SITE), 32.6390, 25.6995);
-  await point(SITE, 'Luxor Temple', 32.6390, 25.6995, 'auto');
-  await point(SITE, 'Colossi of Memnon', 32.6106, 25.7206, 'pending');
   await place(TEMPLE, 'Temple of Karnak', 'Archaeology', TEMPLE_ITEM, 32.6573, 25.7188);
-  await point(TEMPLE, 'Temple of Karnak', 32.6573, 25.7188, 'auto');
-  await point(TEMPLE, 'Avenue of Sphinxes', 32.6420, 25.7090, 'pending');
   await assignRegionsForExperiences(PLACES, WORLD_VIEW);
 
   await pool.query(
@@ -212,7 +198,7 @@ const READERS: Reader[] = [
     }),
   },
   {
-    // Each place's unread point is a waiting question about it.
+    // The questions waiting about the place, found by the fixture's tag.
     name: 'the review queue\'s keys (queryQueueKeys)',
     read: async placeId => (await queryQueueKeys({
       userId: adminId, isAdmin: true, filters: { q: TAG, sort: 'date', limit: 25 },
@@ -229,15 +215,13 @@ const READERS: Reader[] = [
     kindsOf: answer => (answer as MatchRow[]).filter(row => row.kind_id !== null),
   },
   {
-    // The checks that ask whether a place holds a kind.
-    name: 'the catalogue checks (place-without-membership, membership-source-disagrees-with-row)',
-    read: async placeId => Object.fromEntries(await Promise.all(
-      ['place-without-membership', 'membership-source-disagrees-with-row'].map(async id => {
-        const rule = objectAssertions.find(assertion => assertion.id === id)!;
-        const rows = (await pool.query<Record<string, unknown>>(rule.sql)).rows;
-        return [id, rows.filter(row => Number(row.experience_id) === placeId)];
-      }),
-    )),
+    // The check that asks whether a place holds a kind.
+    name: 'the catalogue checks (place-without-membership)',
+    read: async placeId => {
+      const rule = objectAssertions.find(assertion => assertion.id === 'place-without-membership')!;
+      const rows = (await pool.query<Record<string, unknown>>(rule.sql)).rows;
+      return rows.filter(row => Number(row.experience_id) === placeId);
+    },
   },
 ];
 
@@ -275,19 +259,16 @@ const CASES: Case[] = [
 
 describe("a World Heritage site holding no kind, and its record of its own line", () => {
   // The catalogue checks list a place by the kinds it holds, so they are asked of one that holds
-  // none: before the record, "without a membership" lists it and "the row's pair" does not. A
-  // check that counted the record as a kind would answer the other way round once it is written.
+  // none: before the record, "without a membership" lists it. A check that counted the record as
+  // a kind would leave it out once it is written.
   it('changes no answer of the catalogue checks', async () => {
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint(33.9750, 28.5560), 4326)
-         FROM experience_sources s WHERE s.name = 'UNESCO World Heritage Sites'`,
-      [BARE, String(BARE), `Saint Catherine Area ${TAG}`],
+      `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint(33.9750, 28.5560), 4326))`,
+      [BARE, `Saint Catherine Area ${TAG}`],
     );
     const checks = READERS.find(reader => reader.name.startsWith('the catalogue checks'))!;
-    const before = await checks.read(BARE) as Record<string, unknown[]>;
-    expect(before['place-without-membership']).toHaveLength(1);
-    expect(before['membership-source-disagrees-with-row']).toEqual([]);
+    const before = await checks.read(BARE);
+    expect(before).toHaveLength(1);
     // Its record of its own list line, under the site's own number (ADR-0200).
     await pool.query(
       `INSERT INTO source_records (experience_id, whole_id, source_id, external_id)

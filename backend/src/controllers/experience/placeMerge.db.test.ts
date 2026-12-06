@@ -54,10 +54,8 @@ async function clear(): Promise<void> {
 /** A place at its own coordinate, with its record's view of it, as its kind's run writes them (#2652). */
 async function place(id: number, source: string, at: { lon: number; lat: number }): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, $2, 'Pantheon (merge fixture)', ST_SetSRID(ST_MakePoint($4, $5), 4326)
-       FROM experience_sources s WHERE s.name = $3`,
-    [id, QID, source, at.lon, at.lat],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, 'Pantheon (merge fixture)', ST_SetSRID(ST_MakePoint($2, $3), 4326))`,
+    [id, at.lon, at.lat],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at, reported_location)
@@ -211,7 +209,7 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
 
   it("moves a curator's assignment of the folded place to a region, and moves it back", async () => {
     // A region the survivor is not in: the curator's word is the only thing
-    // that lists the folded place there, and no point of the survivor repeats it.
+    // that lists the folded place there, and nothing of the survivor's ground repeats it.
     const region = await pool.query<{ id: number }>(
       `SELECT r.id FROM regions r
         WHERE NOT EXISTS (SELECT 1 FROM experience_regions er WHERE er.region_id = r.id AND er.experience_id = ANY($1))
@@ -239,11 +237,9 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
   describe("a curator's assignment the merge moves", () => {
     // A world view of the fixture's: boxes under one root, not the rione's
     // boundary. Both places stand at the Pantheon, in Piazza della Rotonda,
-    // in Pigna; the folded place's second point, the Baths of Agrippa behind
-    // it, lies in Arco della Ciambella, and places nothing (ADR-0232 decision
-    // 5: a place is placed by its ground, never by a point row). The
-    // placement every merge and undo runs after it commits writes the same
-    // rows the spec starts from.
+    // in Pigna; neither stands in Arco della Ciambella, behind it (ADR-0232
+    // decision 5: a place is placed by its ground). The placement every merge
+    // and undo runs after it commits writes the same rows the spec starts from.
     let manualId = 0;
     const rowsIn = async (regionId: number) => (await pool.query<{ id: number; experience_id: number; assignment_type: string }>(
       `SELECT id, experience_id, assignment_type FROM experience_regions
@@ -272,16 +268,11 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
            ($3, $4, 'Piazza della Rotonda', $1, true, ST_Multi(ST_MakeEnvelope(12.4762, 41.8980, 12.4775, 41.8992, 4326)))`,
         [PIGNA, CIAMBELLA, ROTONDA, ROME],
       );
-      await pool.query(
-        `INSERT INTO experience_locations (experience_id, name, external_ref, location)
-         VALUES ($1, 'Baths of Agrippa', 'merge-fixture-baths', ST_SetSRID(ST_MakePoint(12.4749, 41.8977), 4326))`,
-        [SITE],
-      );
       await placeBoth();
     });
 
-    it('moves the manual row, its id kept, and moves it back; the point it holds there places nothing', async () => {
-      // The baths' point puts neither place in Arco della Ciambella.
+    it('moves the manual row, its id kept, and moves it back', async () => {
+      // Neither place's ground puts it in Arco della Ciambella.
       expect(await rowsIn(CIAMBELLA)).toEqual([]);
       await assignSite(CIAMBELLA);
 
@@ -392,9 +383,8 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
 
   it("answers the folded place's address with the surviving place's card, down a chain of merges", async () => {
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       SELECT $1, s.id, 'Q9699001', 'Pantheon (merge fixture museum)', ST_SetSRID(ST_MakePoint(12.4768, 41.8986), 4326)
-         FROM experience_sources s WHERE s.name = 'Art Museums'`,
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'Pantheon (merge fixture museum)', ST_SetSRID(ST_MakePoint(12.4768, 41.8986), 4326))`,
       [MUSEUM],
     );
     await pool.query(
@@ -414,9 +404,8 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
 
   it('refuses to undo a merge whose survivor has since been merged into another place', async () => {
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       SELECT $1, s.id, 'Q9699001', 'Pantheon (merge fixture museum)', ST_SetSRID(ST_MakePoint(12.4768, 41.8986), 4326)
-         FROM experience_sources s WHERE s.name = 'Art Museums'`,
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'Pantheon (merge fixture museum)', ST_SetSRID(ST_MakePoint(12.4768, 41.8986), 4326))`,
       [MUSEUM],
     );
     await pool.query(
@@ -436,9 +425,8 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
 
   it("reads the decisions made about every entry folded into the place, down a chain, while the merges stand (#1366)", async () => {
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       SELECT $1, s.id, 'Q9699001', 'Pantheon (merge fixture museum)', ST_SetSRID(ST_MakePoint(12.4768, 41.8986), 4326)
-         FROM experience_sources s WHERE s.name = 'Art Museums'`,
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'Pantheon (merge fixture museum)', ST_SetSRID(ST_MakePoint(12.4768, 41.8986), 4326))`,
       [MUSEUM],
     );
     await pool.query(
@@ -472,9 +460,8 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
 
   it("keeps a folded entry's earlier merge into another place, since undone, in the history (#1366)", async () => {
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       SELECT $1, s.id, 'Q9699001', 'Pantheon (merge fixture museum)', ST_SetSRID(ST_MakePoint(12.4768, 41.8986), 4326)
-         FROM experience_sources s WHERE s.name = 'Art Museums'`,
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'Pantheon (merge fixture museum)', ST_SetSRID(ST_MakePoint(12.4768, 41.8986), 4326))`,
       [MUSEUM],
     );
     await pool.query(
@@ -500,9 +487,8 @@ describe('a merge of two rows that are one place (ADR-0086)', () => {
 
   it('undoes two merges into one place last first', async () => {
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       SELECT $1, s.id, 'Q9699001', 'Pantheon (merge fixture monument)', ST_SetSRID(ST_MakePoint(12.4768, 41.8986), 4326)
-         FROM experience_sources s WHERE s.name = 'Public art'`,
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'Pantheon (merge fixture monument)', ST_SetSRID(ST_MakePoint(12.4768, 41.8986), 4326))`,
       [MUSEUM],
     );
     await pool.query(

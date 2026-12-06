@@ -41,9 +41,9 @@ async function sourceNamed(name: string): Promise<{ id: number; kind_id: number 
 
 async function place(id: number, name: string): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint(13.4397, 52.5050), 4326))`,
-    [id, artMuseums.id, `${QID}-${id}`, name],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, $2, ST_SetSRID(ST_MakePoint(13.4397, 52.5050), 4326))`,
+    [id, name],
   );
 }
 
@@ -130,11 +130,22 @@ describe('adding a place to a kind', () => {
     expect((await standings()).addable.map(kind => kind.kindId)).not.toContain(publicArt.kind_id);
   });
 
-  it("takes a curator's key on a place that carries no Wikidata item and whose own key fits no scheme", async () => {
-    await pool.query('UPDATE source_records SET external_id = $2 WHERE experience_id = $1', [GALLERY, 'curator-1-1']);
+  it("takes a curator's key on a place none of whose records carries a key the kind's source could take", async () => {
+    // Its one record is a World Heritage site's, whose reference fits neither
+    // Public art's Wikidata scheme nor a curator's.
+    await pool.query(
+      'UPDATE source_records SET kind_id = 1, source_id = 1, external_id = $2 WHERE experience_id = $1', [GALLERY, '99901'],
+    );
     const { result } = await add({ kindId: publicArt.kind_id, type: 'street-art' });
     const row = (await pool.query('SELECT external_id FROM source_records WHERE id = $1', [result!.membershipId])).rows[0];
     expect(row.external_id).toMatch(new RegExp(`^curator-${adminId}-[0-9]+$`));
+  });
+
+  it("keeps the curator's key another record of the place already carries: one place, one key", async () => {
+    await pool.query('UPDATE source_records SET external_id = $2 WHERE experience_id = $1', [GALLERY, 'curator-1-1']);
+    const { result } = await add({ kindId: publicArt.kind_id, type: 'street-art' });
+    const row = (await pool.query('SELECT external_id FROM source_records WHERE id = $1', [result!.membershipId])).rows[0];
+    expect(row.external_id).toBe('curator-1-1');
   });
 
   it('claims no type when none was given, so a run that lists the place may file one', async () => {

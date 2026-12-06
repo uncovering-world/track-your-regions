@@ -9,16 +9,10 @@
  * arch; the Rotunda stands 151 m away as a place of its own. *Take out…* then
  * *Add* left the site a line short in between and took two Undos. This act
  * moves the line instead: its record of World Heritage components (reference,
- * ordinal, the list's name for it) and its line points go to `withId` together
- * (`movePartLineRecord`, `movePoints`), since a site's run finds a line by its
- * point and would pull a record that moved alone back to the arch (#2124 is
- * where a line is found by its record). The record's gate follows the new
- * place's line points (`refresh_part_record_gates()`). A line whose point is
- * the old place's own, under its own item and placed by its kind as well as by
- * the site (Thessaloniki's 456-002 on the arch's point), hands over the record
- * alone: the point stays where it stands, the answer says no point moved, and
- * the record, on a place with no line point, keeps its gate until #2124 reads
- * a part by its record alone.
+ * ordinal, gate, the list's view of the line) goes to `withId`
+ * (`movePartLineRecord`), which a site's run then finds the line on, and the
+ * place it reaches follows the record as every part does
+ * (`followTheirRecords`), unless it holds a kind of its own.
  *
  * The place the line leaves is taken out as *Take out…* takes one out: kept out
  * by a refused curator record where another source still names it, and
@@ -29,10 +23,9 @@
  * The request names the line (`reference`), and is refused when `partId` holds
  * another one now. An Undo names the move it reverses (`undoes`, that move's
  * history row on the whole), which must be the line's latest move: it moves
- * back the points that move moved and no other, and sets both places' curator
- * words back to what they were before it, rather than applying the rules of a
- * new move to them. Each move records those for its Undo (`pointIds`,
- * `fromCurator`, `toCurator`).
+ * the record back and sets both places' curator words back to what they were
+ * before it, rather than applying the rules of a new move to them. Each move
+ * records those for its Undo (`fromCurator`, `toCurator`).
  *
  * Refused, with nothing written: a place given twice; a place the line does
  * not hold; a line other than the one named; an Undo of a move that is not
@@ -53,7 +46,7 @@ import { badRequest, createError, notFound } from '../../middleware/errorHandler
 import type { idParamSchema } from '../../types/index.js';
 import type { replacePartBodySchema } from '../../types/partSchemas.js';
 import { resolveExperienceScope } from './experienceScope.js';
-import { movePoints } from './experienceLocationWriter.js';
+import { followTheirRecords } from '../../db/partFieldsWriter.js';
 import type { AnswerRefusal } from './lifecycleController.js';
 import {
   movePartLineRecord, setCuratorPartRecord, withdrawCuratorPartRecord,
@@ -94,7 +87,7 @@ type Within = (client: PoolClient, places: Places) => Promise<{ result: PartLine
 /**
  * One transaction under the three places' object locks in the place order
  * (`lockPlaces`), then the key curators' words take in turn, then the region
- * keys the points' and the relation's refresh reach, as a word on a pair takes
+ * keys the record's and the relation's refresh reach, as a word on a pair takes
  * them (`partRecordController.ts`).
  */
 async function underLocks(
@@ -141,12 +134,11 @@ async function lineOf(client: PoolClient, whole: LockedExperience, place: Locked
   return read.rows[0] ?? null;
 }
 
-/** What a move recorded of the places before it, for its Undo: the points it moved and both places' curator words. */
+/** What a move recorded of the places before it, for its Undo: both places' curator words. */
 interface MoveRecord {
   fromId: number;
   toId: number;
   reference: string;
-  pointIds: number[];
   fromCurator: CuratorWord;
   toCurator: CuratorWord;
 }
@@ -269,26 +261,8 @@ async function replaceWithin(
   if ('refusal' in checked) return checked;
   const { line, undone } = checked;
 
-  // The line's points first, so the record's gate is read from where they now stand: those the
-  // whole's list places and the place's own kind does not. A point the place's kind places too is
-  // the place's own (the arch's, which Thessaloniki's line was pinned to) and stays where it is,
-  // either way. An Undo moves back only the points its move moved, and no other point on the place.
-  const ownPointSql = `EXISTS (SELECT 1 FROM experience_location_placements own_pl
-                                 JOIN ${MEMBERSHIPS} own ON own.id = own_pl.membership_id
-                                WHERE own_pl.location_id = el.id AND own.experience_id = el.experience_id
-                                  AND own.kind_id IS NOT NULL)`;
-  const points = await client.query<{ id: number }>(
-    undone
-      ? `SELECT el.id FROM experience_locations el
-          WHERE el.experience_id = $1 AND el.merged_into_id IS NULL AND el.id = ANY($2::int[])
-            AND is_part_line_point(el.id, $3) AND NOT ${ownPointSql}`
-      : `SELECT el.id FROM experience_locations el
-          WHERE el.experience_id = $2 AND el.merged_into_id IS NULL
-            AND lower(el.external_ref) = lower($3) AND is_part_line_point(el.id, $1) AND NOT ${ownPointSql}`,
-    undone ? [from.id, undone.pointIds, whole.id] : [whole.id, from.id, line.reference],
-  );
-  const movedPoints = await movePoints(client, from, to, points.rows.map(row => row.id));
   await movePartLineRecord(client, whole, from, to);
+  await followTheirRecords(client, whole, [to.id]);
 
   const { keptOut, refusalId } = await settleWords(client, places, leaving, reaching, undone, caller.id);
 
@@ -296,7 +270,7 @@ async function replaceWithin(
     wholeId: whole.id, fromId: from.id, toId: to.id,
     wholeName: leaving.whole_name, fromName: leaving.part_name, toName: reaching.part_name,
     reference: line.reference, lineName: line.name, recordId: line.id, refusalId,
-    points: movedPoints.length, pointIds: movedPoints, keptOut,
+    keptOut,
     fromCurator: leaving.curator, toCurator: reaching.curator, undoes: body.undoes ?? null,
     note: body.note ?? null,
   };
@@ -307,7 +281,7 @@ async function replaceWithin(
   })));
   return {
     result: {
-      wholeId: whole.id, fromId: from.id, toId: to.id, reference: line.reference, keptOut, points: movedPoints.length,
+      wholeId: whole.id, fromId: from.id, toId: to.id, reference: line.reference, keptOut,
       logId: logged.find(row => row.experience_id === whole.id)!.id,
     },
   };

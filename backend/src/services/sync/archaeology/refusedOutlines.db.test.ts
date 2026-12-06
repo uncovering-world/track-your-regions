@@ -35,9 +35,9 @@ async function clear(): Promise<void> {
 /** A place with its Archaeology record refused, and a Places of worship record admitted where `worship` says. */
 async function place(id: number, worship: boolean): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint(12.4875, 41.8925), 4326))`,
-    [id, ARCHAEOLOGY, item(id), `Refused outline fixture ${id}`],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, $2, ST_SetSRID(ST_MakePoint(12.4875, 41.8925), 4326))`,
+    [id, `Refused outline fixture ${id}`],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, type, admission, curation_state, published_at)

@@ -356,7 +356,6 @@ export interface ExperienceHeldDecisionsRow {
   experience_id: number;
   record_id: number | null;
   treasure_id: number | null;
-  location_id: number | null;
   field: string;
   answer: string;
   value: unknown;
@@ -402,38 +401,6 @@ export interface ExperienceLiesWithinRow {
   inner_id: number;
   outer_id: number;
   basis: string;
-}
-
-/** The table `experience_location_placements`. */
-export interface ExperienceLocationPlacementsRow {
-  location_id: number;
-  membership_id: number;
-  created_at: Date;
-  adopted_ref: string | null;
-}
-
-/** The table `experience_locations`. */
-export interface ExperienceLocationsRow {
-  id: number;
-  experience_id: number;
-  name: string | null;
-  external_ref: string | null;
-  ordinal: number | null;
-  location: string;
-  created_at: Date | null;
-  missing_since: Date | null;
-  curation_state: string;
-  refused_at: Date | null;
-  curated_fields: string[];
-  withdrawal_deferred_for_location_id: number | null;
-  source_membership: string;
-  existence: string;
-  state_decided_by: number | null;
-  state_decided_at: Date | null;
-  state_note: string | null;
-  merged_into_id: number | null;
-  moved_to_location_id: number | null;
-  approximate: string | null;
 }
 
 /** The table `experience_makers`. */
@@ -972,8 +939,6 @@ export interface ExperienceWebsitesRow {
 /** The table `experiences`. */
 export interface ExperiencesRow {
   id: number;
-  source_id: number;
-  external_id: string;
   name: string;
   name_local: unknown | null;
   subtitle: string | null;
@@ -1978,8 +1943,6 @@ export const RELATION_SCHEMAS = {
   experience_kind_suggestions: "public",
   experience_kinds: "public",
   experience_lies_within: "public",
-  experience_location_placements: "public",
-  experience_locations: "public",
   experience_makers: "public",
   experience_merge_proposals: "public",
   experience_merge_suggestions: "public",
@@ -2214,15 +2177,6 @@ export const COLUMN_WIDTHS = {
   experience_lies_within: {
     basis: 8,
   },
-  experience_locations: {
-    name: 500,
-    external_ref: 255,
-    curation_state: 10,
-    curated_fields: 40,
-    source_membership: 10,
-    existence: 10,
-    approximate: 12,
-  },
   experience_makers: {
     maker_item: 16,
     maker_label: 250,
@@ -2372,7 +2326,6 @@ export const COLUMN_WIDTHS = {
     language: 16,
   },
   experiences: {
-    external_id: 255,
     name: 500,
     image_url: 1000,
     curated_fields: 40,
@@ -2589,13 +2542,6 @@ export const CHECK_VALUES = {
   },
   experience_lies_within: {
     basis: ["point", "outline"],
-  },
-  experience_locations: {
-    approximate: ["whole-minute", "shared"],
-    curated_fields: ["name", "location"],
-    curation_state: ["pending", "auto", "verified"],
-    existence: ["extant", "lost"],
-    source_membership: ["present", "former"],
   },
   experience_makers: {
     role: ["creator", "architect", "engineer", "cast_by"],

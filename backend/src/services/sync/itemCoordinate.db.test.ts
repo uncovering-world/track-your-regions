@@ -25,22 +25,16 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM wikidata_claims WHERE subject = ANY($1::text[])', [ITEMS]);
 }
 
-/** An Archaeology place shown at `at`, its record published, its one point published there. */
-async function place(id: number, item: string, at: { lon: number; lat: number }, pointAt = at): Promise<void> {
+/** An Archaeology place shown at `at`, its record published and reporting it there. */
+async function place(id: number, item: string, at: { lon: number; lat: number }): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint($5, $6), 4326))`,
-    [id, archaeology.id, item, `Coordinate fixture ${id}`, at.lon, at.lat],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
+    [id, `Coordinate fixture ${id}`, at.lon, at.lat],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at, reported_location)
      VALUES ($1, $2, $3, $4, 'auto', NOW(), ST_SetSRID(ST_MakePoint($5, $6), 4326))`,
     [id, archaeology.kind_id, archaeology.id, item, at.lon, at.lat],
-  );
-  await pool.query(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, location, curation_state)
-     VALUES ($1, $2, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326), 'auto')`,
-    [id, `Coordinate fixture ${id}`, item, pointAt.lon, pointAt.lat],
   );
 }
 

@@ -990,12 +990,12 @@ async function writeUnderLock(
       -- with an id bound the insert meets its own row and every arm decides,
       -- and nextval is evaluated only when there is none.
       INSERT INTO experiences (
-        id, source_id, external_id, name, name_local, subtitle, description,
+        id, name, name_local, subtitle, description,
         tags, location, image_url, metadata,
         created_at, updated_at
       ) VALUES (
         COALESCE($17::integer, nextval(pg_get_serial_sequence('experiences', 'id'))),
-        $1, $2, $3, $4, $5, $6, $8,
+        $3, $4, $5, $6, $8,
         ST_SetSRID(ST_MakePoint($9, $10), 4326),
         $11, $12,
         NOW(), NOW()

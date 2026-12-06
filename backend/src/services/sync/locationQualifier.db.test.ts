@@ -1,150 +1,159 @@
-import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
-import { writeExperienceLocations } from './locationWriter.js';
+import { writeComponentLines } from './componentLineWriter.js';
 
 /**
- * A part's name a gated source extended with a qualifier passes the gate
- * (#1353), executed against PostgreSQL: the writer decides it in SQL, under
- * the row it updates. The fixture is one of the Wooden Churches of Southern
- * Małopolska as the World Heritage list renamed it on 2026-10-10 — *Church of
- * All Saints* → *Church of All Saints, Blizne* — on a place readers see, under
- * a gated source. Ids are the fixture's own, deleted before and after.
+ * A component's name a gated source extended with a qualifier passes the gate
+ * (#1353), executed against PostgreSQL: the writer decides it in SQL, on the
+ * line's record it updates. The fixture is one of the Wooden Churches of
+ * Southern Małopolska as the World Heritage list renamed it on 2026-10-10 —
+ * *Church of All Saints* → *Church of All Saints, Blizne* — a part a reader
+ * sees, of a site a reader sees, under the World Heritage source gated for
+ * the spec. Ids are the fixture's own, deleted before and after.
  */
 
 const CHURCHES = 9850;
-const QID = 'Q9850001';
 const REF = '1053-001';
-const POINT = { externalRef: REF, lon: 21.9725, lat: 49.8986 };
+const LINE = { ref: REF, lon: 21.9725, lat: 49.8986 };
+/** The site's second line, so the site is serial and its parts' lines are gated. */
+const BINAROWA = { ref: '1053-002', name: 'Church of the Archangel Michael, Binarowa', lon: 21.2286, lat: 49.7556 };
+const UNESCO = 1;
 
-let archaeology = 0;
+const run = { syncLogId: null, sourceId: UNESCO };
+let wasGated: boolean;
 
 async function clear(): Promise<void> {
-  await pool.query('DELETE FROM experiences WHERE id = $1 OR external_id = $2', [CHURCHES, QID]);
+  await pool.query('DELETE FROM experiences WHERE id IN (SELECT part_id FROM experience_parts WHERE whole_id = $1)', [CHURCHES]);
+  await pool.query('DELETE FROM experiences WHERE id = $1', [CHURCHES]);
 }
 
-const pointName = async () => (await pool.query<{ name: string }>(
-  'SELECT name FROM experience_locations WHERE experience_id = $1 AND external_ref = $2', [CHURCHES, REF],
+/** The list's name on the line's record. */
+const lineName = async () => (await pool.query<{ name: string }>(
+  'SELECT reported_name AS name FROM source_records WHERE source_id = 10 AND whole_id = $1 AND external_id = $2', [CHURCHES, REF],
 )).rows[0].name;
+
+/** Set the name the line's record holds, as an earlier run left it. */
+const storedName = (name: string) => pool.query(
+  'UPDATE source_records SET reported_name = $3 WHERE source_id = 10 AND whole_id = $1 AND external_id = $2', [CHURCHES, REF, name],
+);
+
+const write = (name: string) => writeComponentLines(CHURCHES, [{ ...LINE, name }, BINAROWA], run);
+
+beforeAll(async () => {
+  wasGated = (await pool.query<{ gated: boolean }>(
+    'SELECT requires_curation AS gated FROM experience_sources WHERE id = $1', [UNESCO],
+  )).rows[0].gated;
+  await pool.query('UPDATE experience_sources SET requires_curation = true WHERE id = $1', [UNESCO]);
+});
 
 beforeEach(async () => {
   await clear();
-  const source = (await pool.query<{ id: number; kind_id: number; requires_curation: boolean }>(
-    "SELECT id, kind_id, requires_curation FROM experience_sources WHERE name = 'Archaeology'",
-  )).rows[0];
-  expect(source.requires_curation).toBe(true);
-  archaeology = source.id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, 'Wooden Churches of Southern Małopolska', ST_SetSRID(ST_MakePoint($4, $5), 4326))`,
-    [CHURCHES, archaeology, QID, POINT.lon, POINT.lat],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Wooden Churches of Southern Małopolska', ST_SetSRID(ST_MakePoint($2, $3), 4326))`,
+    [CHURCHES, LINE.lon, LINE.lat],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
-     VALUES ($1, $2, $3, $4, 'verified', NOW())`,
-    [CHURCHES, source.kind_id, archaeology, QID],
+     SELECT $1, s.kind_id, s.id, '9850', 'verified', NOW() FROM experience_sources s WHERE s.id = $2`,
+    [CHURCHES, UNESCO],
   );
-  await writeExperienceLocations(CHURCHES, [{ ...POINT, name: 'Church of All Saints' }], { syncLogId: null, sourceId: archaeology });
-  // Published, so a reader sees the point and the gate holds what the source changes.
+  await write('Church of All Saints');
+  // Read by a curator, so a reader sees the parts and the gate holds what the source changes.
   await pool.query(
-    "UPDATE experience_locations SET curation_state = 'verified' WHERE experience_id = $1", [CHURCHES],
+    "UPDATE source_records SET curation_state = 'verified', published_at = NOW() WHERE source_id = 10 AND whole_id = $1",
+    [CHURCHES],
   );
 });
 
 afterAll(async () => {
   await clear();
+  await pool.query('UPDATE experience_sources SET requires_curation = $2 WHERE id = $1', [UNESCO, wasGated]);
   await pool.end();
 });
 
-describe("a part's name under a gated source (#1353)", () => {
+describe("a component's name under a gated source (#1353)", () => {
   it('takes a qualifier the source added, written and recorded as passed', async () => {
-    const result = await writeExperienceLocations(
-      CHURCHES, [{ ...POINT, name: 'Church of All Saints, Blizne' }], { syncLogId: null, sourceId: archaeology },
-    );
+    const result = await write('Church of All Saints, Blizne');
 
-    expect(await pointName()).toBe('Church of All Saints, Blizne');
+    expect(await lineName()).toBe('Church of All Saints, Blizne');
     expect(result.delta.changed[0].fields).toEqual([expect.objectContaining({
       field: 'name', held: false, passedTheGate: 'qualifier',
     })]);
   });
 
   it('holds a name that only begins with the stored one: another dedication', async () => {
-    await pool.query("UPDATE experience_locations SET name = 'Church of St Mary' WHERE experience_id = $1", [CHURCHES]);
-    const result = await writeExperienceLocations(
-      CHURCHES, [{ ...POINT, name: 'Church of St Mary Magdalene' }], { syncLogId: null, sourceId: archaeology },
-    );
+    await storedName('Church of St Mary');
+    const result = await write('Church of St Mary Magdalene');
 
-    expect(await pointName()).toBe('Church of St Mary');
+    expect(await lineName()).toBe('Church of St Mary');
     expect(result.delta.changed[0].fields).toEqual([expect.objectContaining({ field: 'name', held: true })]);
   });
 
   it('holds a name the source replaced', async () => {
-    const result = await writeExperienceLocations(
-      CHURCHES, [{ ...POINT, name: 'All Saints, Blizne' }], { syncLogId: null, sourceId: archaeology },
-    );
+    const result = await write('All Saints, Blizne');
 
-    expect(await pointName()).toBe('Church of All Saints');
+    expect(await lineName()).toBe('Church of All Saints');
     expect(result.delta.changed[0].fields).toEqual([expect.objectContaining({ field: 'name', held: true })]);
     expect(result.delta.changed[0].fields[0]).not.toHaveProperty('passedTheGate');
   });
 });
 
-describe("a part's name rewritten only in its typesetting (#1834)", () => {
+describe("a component's name rewritten only in its typesetting (#1834)", () => {
   it('takes the name without the escape the World Heritage list once wrote, recorded as passed', async () => {
     // Pergamon's Maltepe Tumulus, stored with a backslash and a t at the end.
-    await pool.query("UPDATE experience_locations SET name = $2 WHERE experience_id = $1", [CHURCHES, 'Maltepe Tumulus\\t']);
-    const result = await writeExperienceLocations(
-      CHURCHES, [{ ...POINT, name: 'Maltepe Tumulus' }], { syncLogId: null, sourceId: archaeology },
-    );
+    await storedName('Maltepe Tumulus\\t');
+    const result = await write('Maltepe Tumulus');
 
-    expect(await pointName()).toBe('Maltepe Tumulus');
+    expect(await lineName()).toBe('Maltepe Tumulus');
     expect(result.delta.changed[0].fields).toEqual([expect.objectContaining({
       field: 'name', held: false, passedTheGate: 'typography',
     })]);
   });
 
   it('takes a curly apostrophe made straight, and holds a space put inside a word', async () => {
-    await pool.query("UPDATE experience_locations SET name = $2 WHERE experience_id = $1", [CHURCHES, 'St Mary\u2019s Church']);
-    await writeExperienceLocations(CHURCHES, [{ ...POINT, name: "St Mary's Church" }], { syncLogId: null, sourceId: archaeology });
-    expect(await pointName()).toBe("St Mary's Church");
+    await storedName('St Mary’s Church');
+    await write("St Mary's Church");
+    expect(await lineName()).toBe("St Mary's Church");
 
-    const result = await writeExperienceLocations(
-      CHURCHES, [{ ...POINT, name: "St Ma ry's Church" }], { syncLogId: null, sourceId: archaeology },
-    );
-    expect(await pointName()).toBe("St Mary's Church");
+    const result = await write("St Ma ry's Church");
+    expect(await lineName()).toBe("St Mary's Church");
     expect(result.delta.changed[0].fields).toEqual([expect.objectContaining({ field: 'name', held: true })]);
   });
 
-  it("takes the World Heritage list's name mended on the same point, and holds the defect written back (#1965)", async () => {
+  it("takes the World Heritage list's name mended on the same line, and holds the defect written back (#1965)", async () => {
     // The Rideau Canal's Shoal Tower, as the list writes it.
-    await pool.query("UPDATE experience_locations SET name = 'Shoal Tower,Kingston' WHERE experience_id = $1", [CHURCHES]);
-    const before = (await pool.query<{ id: number }>(
-      'SELECT id FROM experience_locations WHERE experience_id = $1 AND external_ref = $2', [CHURCHES, REF],
-    )).rows[0].id;
-    const result = await writeExperienceLocations(
-      CHURCHES, [{ ...POINT, name: 'Shoal Tower, Kingston' }], { syncLogId: null, sourceId: archaeology },
-    );
+    await storedName('Shoal Tower,Kingston');
+    const recordOf = async () => (await pool.query<{ id: number }>(
+      'SELECT id FROM source_records WHERE source_id = 10 AND whole_id = $1 AND external_id = $2', [CHURCHES, REF],
+    )).rows.map(row => row.id);
+    const before = await recordOf();
+    const result = await write('Shoal Tower, Kingston');
 
-    expect(await pointName()).toBe('Shoal Tower, Kingston');
+    expect(await lineName()).toBe('Shoal Tower, Kingston');
     expect(result.delta.changed[0].fields).toEqual([expect.objectContaining({
       field: 'name', held: false, passedTheGate: 'typography',
     })]);
-    expect((await pool.query<{ id: number }>(
-      'SELECT id FROM experience_locations WHERE experience_id = $1 AND external_ref = $2', [CHURCHES, REF],
-    )).rows.map(row => row.id)).toEqual([before]);
+    expect(await recordOf()).toEqual(before);
 
-    const back = await writeExperienceLocations(
-      CHURCHES, [{ ...POINT, name: 'Shoal Tower,Kingston' }], { syncLogId: null, sourceId: archaeology },
-    );
-    expect(await pointName()).toBe('Shoal Tower, Kingston');
+    const back = await write('Shoal Tower,Kingston');
+    expect(await lineName()).toBe('Shoal Tower, Kingston');
     expect(back.delta.changed[0].fields).toEqual([expect.objectContaining({ field: 'name', held: true })]);
   });
 
-  it('keeps a curator\'s name over a typographic rewrite', async () => {
+  it("keeps a curator's name on the part over a typographic rewrite", async () => {
+    await storedName('Maltepe Tumulus’');
     await pool.query(
-      `UPDATE experience_locations SET name = 'Maltepe Tumulus\u2019', curated_fields = '{name}' WHERE experience_id = $1`,
-      [CHURCHES],
+      `UPDATE experiences SET name = 'Maltepe Tumulus’', curated_fields = '{name}'
+        WHERE id = (SELECT experience_id FROM source_records WHERE source_id = 10 AND whole_id = $1 AND external_id = $2)`,
+      [CHURCHES, REF],
     );
-    await writeExperienceLocations(CHURCHES, [{ ...POINT, name: "Maltepe Tumulus'" }], { syncLogId: null, sourceId: archaeology });
-    expect(await pointName()).toBe('Maltepe Tumulus\u2019');
+    await write("Maltepe Tumulus'");
+    const part = await pool.query<{ name: string }>(
+      `SELECT e.name FROM experiences e JOIN source_records rec ON rec.experience_id = e.id
+        WHERE rec.source_id = 10 AND rec.whole_id = $1 AND rec.external_id = $2`,
+      [CHURCHES, REF],
+    );
+    expect(part.rows[0].name).toBe('Maltepe Tumulus’');
   });
 });

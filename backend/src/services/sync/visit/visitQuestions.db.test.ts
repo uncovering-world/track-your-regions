@@ -52,9 +52,8 @@ beforeEach(async () => {
       WHERE name = 'Archaeology' RETURNING id`,
   )).rows[0].id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, 'Q9770001', 'Eboracum', ST_SetSRID(ST_MakePoint(-1.0803, 53.9623), 4326)
-       FROM experience_sources s WHERE s.name = 'Archaeology'`,
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Eboracum', ST_SetSRID(ST_MakePoint(-1.0803, 53.9623), 4326))`,
     [EBORACUM],
   );
   await pool.query(

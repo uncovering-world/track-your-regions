@@ -181,7 +181,7 @@ async function otherViewDiffers(
 async function refusedBefore(query: Pick<PoolClient, 'query'>, placeId: number, reading: readonly Maker[]): Promise<boolean> {
   const { rows } = await query.query(
     `SELECT 1 FROM experience_held_decisions d
-      WHERE d.experience_id = $1 AND d.record_id IS NULL AND d.treasure_id IS NULL AND d.location_id IS NULL
+      WHERE d.experience_id = $1 AND d.record_id IS NULL AND d.treasure_id IS NULL
         AND d.field = $2 AND d.answer = 'refused' AND ${answeredValueSql('d.field', 'd.value', '$3::jsonb')}
       LIMIT 1`,
     [placeId, MAKERS_FIELD, JSON.stringify(reading)],

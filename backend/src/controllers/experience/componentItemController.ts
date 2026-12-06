@@ -29,7 +29,7 @@ import { lockExperience, type LockedExperience } from '../../db/experienceWriter
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { MEMBERSHIPS, recordAnswererSql, recordsAnsweredUnderSql, siteMembershipSql } from '../../db/membership.js';
 import { claimedSql } from '../../db/claims.js';
-import { itemHeldSql } from '../../db/placePoints.js';
+import { itemHeldSql } from '../../db/placeWholes.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import { contentsOf } from '../../services/sync/componentItemQueries.js';
 import { fetchCommonsCredits, type ImageCredit } from '../../services/sync/imageCredit.js';

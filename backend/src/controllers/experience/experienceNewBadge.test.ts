@@ -133,11 +133,10 @@ describe('markNewBadgesSeen', () => {
     // accepted, so without these it confirms an unread row exists and records a
     // sighting of a chip that was never on screen. A chip cannot legitimately be
     // seen on an unread row: the only read that renders one carries the gate.
-    // `existence` stays out, matching the by-id reads — a chip seen on something
-    // since lost was still seen.
+    // Whether the place still stands stays out, matching the by-id reads — a
+    // chip seen on something since lost was still seen.
     const sql = String(mockedQuery.mock.calls[0][0]);
     expect(sql).toContain(placeOfferedSql('experiences'));
-    expect(sql).not.toContain('existence');
   });
 
   it('reports what it actually recorded, not what it was asked to', async () => {

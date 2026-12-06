@@ -9,7 +9,7 @@
  * and the module's own doc comment records what it measured.
  */
 
-import { itemHeldSql } from '../../db/placePoints.js';
+import { itemHeldSql } from '../../db/placeWholes.js';
 import { recordRoughSql } from '../../db/placePins.js';
 import { claimedSql } from '../../db/claims.js';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -20,7 +20,7 @@ import { pool } from '../../db/index.js';
 import { queryQueueKeys, encodeCursor, decodeCursor, KIND_RANK } from './reviewQueueKeys.js';
 import { linkableFindSql, mayBeFindOriginSql } from './siteFinds.js';
 import {
-  missingOpenSql, refusedOpenSql, arrivalOpenSql, heldOpenSql, withdrawnPointOpenSql, withdrawnContainerOpenSql, withdrawnSinceSql,
+  missingOpenSql, refusedOpenSql, arrivalOpenSql, heldOpenSql, withdrawnPartRecordOpenSql, withdrawnContainerOpenSql,
   conflictChangeOpenSql, mergeProposalOpenSql, pairMembershipSql, visitQuestionOpenSql,
 } from './reviewQueuePredicates.js';
 import { contentsWaitingSql } from './waitingCounts.js';
@@ -82,13 +82,12 @@ describe('queryQueueKeys', () => {
     expect(waiting).toContain('LEFT JOIN experience_sync_logs fl ON fl.id = first.run');
     expect(waiting).toContain('JOIN experience_sync_logs l ON l.id = m.pending_change_sync_log_id');
     const contents = between(sql, 'GREATEST(', "), 'contents'");
-    expect(contents).toContain('max(el.created_at)');
+    expect(contents).toContain('max(pr.created_at)');
     expect(contents).toContain('max(et.created_at)');
     const withdrawn = between(sql, "SELECT 'withdrawn'", "SELECT 'refused'");
-    // A point by its own mark, a part's line withdrawn on its record by the record (ADR-0216).
+    // A part's line withdrawn on its record, by the record (ADR-0216).
     expect(withdrawn).toContain('max(w.since)');
-    expect(withdrawn).toContain(`${withdrawnSinceSql('el')} AS since`);
-    expect(withdrawn).toContain('rec.missing_since');
+    expect(withdrawn).toContain('rec.missing_since AS since');
     const refused = between(sql, "SELECT 'refused'", "SELECT 'missing'");
     expect(refused).toContain('COALESCE(l.completed_at, m.updated_at)');
     const missing = between(sql, "SELECT 'missing'", ', searched AS (');
@@ -236,7 +235,6 @@ describe('queryQueueKeys', () => {
     const waiting = sql.slice(sql.indexOf("SELECT 'waiting'"), sql.indexOf("SELECT 'withdrawn'"));
     // The Capitoline Museums' Archaeology arrival is asked about whichever
     // source brought the place first: no join pins the place's own source.
-    expect(waiting).not.toContain('m.source_id = e.source_id');
     // A curator holding the Archaeology source sees it, by the membership's source.
     expect(waiting).toContain('ca.source_id = m.source_id');
     // One row per place, carrying every source that asks.
@@ -646,10 +644,10 @@ describe('queryQueueKeys', () => {
     expect(keysSql).toContain(contentsWaitingSql('e', 'm'));
     expect(hydrationSql("'contents' AS kind")).toContain(contentsWaitingSql('e', 'm'));
 
-    expect(keysSql).toContain(withdrawnPointOpenSql('el'));
+    expect(keysSql).toContain(withdrawnPartRecordOpenSql('rec', 'part'));
     expect(keysSql).toContain(withdrawnContainerOpenSql('e'));
     const withdrawnSql = hydrationSql("'withdrawn' AS kind");
-    expect(withdrawnSql).toContain(withdrawnPointOpenSql('el'));
+    expect(withdrawnSql).toContain(withdrawnPartRecordOpenSql('wrec', 'wpart'));
     expect(withdrawnSql).toContain(withdrawnContainerOpenSql('e'));
 
     expect(keysSql).toContain(conflictChangeOpenSql('e', 'ch', 'l'));

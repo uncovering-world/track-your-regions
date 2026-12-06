@@ -239,7 +239,6 @@ export const PublishedWaitingObject = z.strictObject({
   treasureLinksPublished: z.number().int()
     .describe('Works passed as being here. With `treasuresPublished`, because a work passed in one venue and unread in another moves the link and not the row.'),
   treasuresPublished: z.number().int(),
-  withdrawalsReleased: z.number().int().describe('Points the source had replaced whose old pin this took off the map.'),
   placementFailed: z.literal(true).optional()
     .describe('The publication landed and re-placing the object into its regions did not.'),
   placementFailedWorldViews: z.array(PlacementFailure).min(1).optional()

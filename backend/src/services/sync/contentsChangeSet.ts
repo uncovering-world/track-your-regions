@@ -1,5 +1,5 @@
 /**
- * What changed about one point or one work — the object's change set, a level down.
+ * What changed about one list line or one work — the object's change set, a level down.
  *
  * Pure: no database, no network. `changeSet.ts` answers this for an experience and
  * this answers it for what an experience is made of, deliberately in the same
@@ -20,8 +20,8 @@ import { sameLabel } from '@tyr/shared/labels';
 import { sameLabelSet } from './labelFold.js';
 import { samePlaceDate, type PlaceDate } from '@tyr/shared/lifetime';
 
-/** A point as the diff sees it. `ref` and `ordinal` are identity, so neither is here. */
-export interface PointSnapshot {
+/** A list line as the diff sees it. `ref` and `ordinal` are identity, so neither is here. */
+export interface LineSnapshot {
   name: string | null;
   lon: number;
   lat: number;
@@ -46,7 +46,7 @@ function plain(field: string, before: unknown, after: unknown,
 /**
  * Mark the changes a curator's claim refused, and the ones the gate held.
  *
- * The claim keys are the column names `experience_locations.curated_fields` and
+ * The claim keys are the column names a part's `experiences.curated_fields` and
  * `treasures.curated_fields` hold (ADR-0029), and the field names below are those
  * columns — so unlike the object's diff, which maps `imageUrl` to `image_url` and
  * `metadata.website` to `metadata`, there is nothing to translate here.
@@ -62,7 +62,7 @@ function plain(field: string, before: unknown, after: unknown,
  * cards over one value.
  *
  * Stamped per field rather than per row, because the writers' guards are per
- * column and the two do not always coincide — see `pointChanges`. A field marked
+ * column and the two do not always coincide — see `lineChanges`. A field marked
  * held that the writer wrote is a proposal publishing cannot apply, and the card
  * that carries it can never be cleared.
  */
@@ -75,52 +75,34 @@ function underClaims(
     : { ...change, held: heldFields.has(change.field) }));
 }
 
-/**
- * What the location writer's guard covers when the row is held: the name alone.
- *
- * The keeping arm adopts the source's coordinate whatever the gate says — a kept
- * row is within the pairing's ten metres, the same point written more precisely
- * (ADR-0027 decision 4). The pairing measures that on the spheroid (`ST_DWithin`
- * on `geography`) and this diff on a sphere (`distanceMeters`), and the two can
- * disagree by up to 0.6 %, so a point kept at 9.95 m can still report a move
- * here; stamped held, that entry would be one publishing refuses to write.
- */
-const POINT_HELD_FIELDS: ReadonlySet<string> = new Set(['name']);
-
 /** What the treasures upsert's guard covers: every field the diff reports. */
 const WORK_HELD_FIELDS: ReadonlySet<string> = new Set(['name', 'artists', 'made', 'image_url']);
 
 const NONE_HELD: ReadonlySet<string> = new Set();
 
 /**
- * What a run would change about one point it already holds.
+ * What a run would change about one list line of a serial site it already
+ * holds (`componentLineWriter.ts`).
  *
- * `location` carries the object's own thresholds, and for the same reasons: under
- * ten metres is the source rewriting a coordinate more precisely (ADR-0027), and a
- * kilometre is a traveller in the wrong place. A rename is minor — a component that
- * became a *different* place arrives with a different reference, which is a new row
- * and not a change to this one.
- *
- * `held` is whether the writer kept the stored values because the row is visible
- * under a gated source (ADR-0037); the writer knows, this does not.
+ * `location` carries the object's own thresholds, and for the same reasons:
+ * under ten metres is the source rewriting a coordinate more precisely
+ * (ADR-0027), and a kilometre is a traveller in the wrong place. A rename is
+ * minor. `held` says which fields the writer kept on the record because the
+ * part is visible under a gated source (ADR-0037); the writer knows, this does
+ * not. `claims` are the part's, a curator's name or coordinate for it.
  */
-export function pointChanges(
-  before: PointSnapshot,
-  after: PointSnapshot,
-  curatedFields: readonly string[] = [],
-  held = false,
+export function lineChanges(
+  before: LineSnapshot,
+  after: LineSnapshot,
+  claims: readonly string[],
+  held: { name: boolean; location: boolean },
   namePass?: Extract<GatePass, 'qualifier' | 'typography'>,
 ): FieldChange[] {
   const changes: FieldChange[] = [];
 
-  // A source that offers a point without a name has said nothing about its
+  // A source that offers a line without a name has said nothing about its
   // label, and a claimed name must not be reported as an argument with silence.
-  // A curator who names a point the source offers without one would otherwise
-  // produce `renamed (1 kept over the source, claimed)` on every run for ever,
-  // about a proposal the source never made. Unclaimed, an incoming null still reports:
-  // there the writer really does blank the stored name, and a record that hid it
-  // would describe a run that did something else.
-  const noNameOffered = (after.name ?? '') === '' && curatedFields.includes('name');
+  const noNameOffered = (after.name ?? '') === '' && claims.includes('name');
   if (!noNameOffered && !sameLabel(before.name, after.name)) {
     changes.push(plain('name', before.name, after.name, 'minor'));
   }
@@ -135,9 +117,10 @@ export function pointChanges(
     ));
   }
 
-  const out = underClaims(changes, curatedFields, held ? POINT_HELD_FIELDS : NONE_HELD);
-  // A name the gate let through on a point it holds says why: a qualifier
-  // added (#1353), or its typesetting alone (#1834).
+  const heldFields = new Set<string>([...(held.name ? ['name'] : []), ...(held.location ? ['location'] : [])]);
+  const out = underClaims(changes, claims, heldFields);
+  // A name the gate let through says why: a qualifier added (#1353), or its
+  // typesetting alone (#1834).
   return namePass
     ? out.map(f => (f.field === 'name' && !f.curatedConflict ? { ...f, passedTheGate: namePass } : f))
     : out;
@@ -159,7 +142,7 @@ export function pointChanges(
  * dropped is a real change and is reported. The writer's guard asks the same
  * question of the same pair, so the row cannot move while the record says it did.
  *
- * `held` as on `pointChanges`: the writer's answer about the row, taken as given.
+ * `held` as on `lineChanges`: the writer's answer about the row, taken as given.
  */
 export function workChanges(
   before: WorkSnapshot,

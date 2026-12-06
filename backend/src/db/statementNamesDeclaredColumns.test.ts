@@ -224,8 +224,8 @@ function declaredIn(sql: string, schema: Schema): Declared {
 /**
  * Each paren group holding a SELECT that a name follows — a derived table —
  * with its bounds. This codebase names the derived table after the alias it
- * wraps (`FROM (SELECT el.… FROM experience_locations el …) el`), so the
- * bounds are what tells the two apart: inside them `el` is the base table
+ * wraps (`FROM (SELECT sr.… FROM source_records sr …) sr`), so the
+ * bounds are what tells the two apart: inside them `sr` is the base table
  * and its references are checked; outside, it is the subquery and they are
  * not. Holding rather than opening with a SELECT, so that nesting shadows
  * more rather than less — the safe direction. `DISTINCT ON (e.id) e.id` and
@@ -397,7 +397,7 @@ describe('the schema as read', () => {
 describe('the extractor', () => {
   it('names the column the type rename removed, in the statement that broke (#824)', () => {
     const sweep = undeclaredColumns(
-      'SELECT id, source_id, name, description, subtitle, category, image_url, tags, metadata, curated_fields\n     FROM experiences WHERE id = $1',
+      'SELECT id, status, name, description, subtitle, category, image_url, tags, metadata, curated_fields\n     FROM experiences WHERE id = $1',
       tables,
     );
     expect(sweep.undeclared).toEqual([{ reference: 'category', table: 'experiences' }]);
@@ -406,7 +406,7 @@ describe('the extractor', () => {
 
   it('resolves an alias the literal declares, across a join', () => {
     const sweep = undeclaredColumns(
-      'SELECT e.id, e.category, el.curation_state FROM experiences e JOIN experience_locations el ON el.experience_id = e.id',
+      'SELECT e.id, e.category, sr.curation_state FROM experiences e JOIN source_records sr ON sr.experience_id = e.id',
       tables,
     );
     expect(sweep.undeclared).toEqual([{ reference: 'e.category', table: 'experiences' }]);
@@ -414,7 +414,7 @@ describe('the extractor', () => {
 
   it('leaves a bare name alone where a second table could own it', () => {
     const joined = undeclaredColumns(
-      'SELECT id, category FROM experiences e JOIN experience_locations el ON el.experience_id = e.id',
+      'SELECT id, category FROM experiences e JOIN source_records sr ON sr.experience_id = e.id',
       tables,
     );
     // `category` is not reported: the bare names are skipped. The two
@@ -422,7 +422,7 @@ describe('the extractor', () => {
     expect(joined.undeclared).toEqual([]);
     expect(joined.checked).toBe(2);
     // The same for a comma-joined second source, which no JOIN keyword announces.
-    expect(undeclaredColumns('SELECT id, category FROM experiences, experience_locations WHERE 1 = 1', tables).checked).toBe(0);
+    expect(undeclaredColumns('SELECT id, category FROM experiences, source_records WHERE 1 = 1', tables).checked).toBe(0);
   });
 
   it('reads a select list past a subquery, and skips a fragment assembled elsewhere', () => {
@@ -440,7 +440,7 @@ describe('the extractor', () => {
   it('holds a SET clause and an INSERT column list to their table', () => {
     expect(undeclaredColumns('UPDATE experiences SET category = $1, name = $2 WHERE id = $3', tables).undeclared)
       .toEqual([{ reference: 'category', table: 'experiences' }]);
-    expect(undeclaredColumns('INSERT INTO experiences (source_id, category) VALUES ($1, $2)', tables).undeclared)
+    expect(undeclaredColumns('INSERT INTO experiences (name, category) VALUES ($1, $2)', tables).undeclared)
       .toEqual([{ reference: 'category', table: 'experiences' }]);
   });
 
@@ -459,13 +459,13 @@ describe('the extractor', () => {
 
   it('still reads the references inside the group the shadow wraps', () => {
     // The idiom of reviewQueueContents.ts: the derived table carries the
-    // name of the base table's alias inside it. Inside, `el` is
-    // experience_locations and is held to it; outside, it is the subquery.
+    // name of the base table's alias inside it. Inside, `sr` is
+    // source_records and is held to it; outside, it is the subquery.
     const sweep = undeclaredColumns(
-      'SELECT el.id, el.name FROM (SELECT el.id, el.curation_state, el.category FROM experience_locations el) el',
+      'SELECT sr.id, sr.name FROM (SELECT sr.id, sr.curation_state, sr.category FROM source_records sr) sr',
       tables,
     );
-    expect(sweep.undeclared).toEqual([{ reference: 'el.category', table: 'experience_locations' }]);
+    expect(sweep.undeclared).toEqual([{ reference: 'sr.category', table: 'source_records' }]);
     expect(sweep.checked).toBe(3);
   });
 

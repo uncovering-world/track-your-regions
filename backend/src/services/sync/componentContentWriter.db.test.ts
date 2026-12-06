@@ -1,6 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
-import { writePointContents } from './pointContentWriter.js';
+import { writeComponentContents } from './componentContentWriter.js';
 
 /**
  * A component's own picture, credit, subtitle (#1270) and article (#1963),
@@ -14,7 +14,7 @@ import { writePointContents } from './pointContentWriter.js';
  */
 
 const PILES = 9987;
-const SOURCE_NAME = 'Point contents fixture source';
+const SOURCE_NAME = 'Component contents fixture source';
 const RIESI = 'http://commons.wikimedia.org/wiki/Special:FilePath/Riesi%20Pfahlbau.jpg';
 const SEE = 'http://commons.wikimedia.org/wiki/Special:FilePath/See%20Pfahlbau.jpg';
 const BOURG_OLD = 'http://commons.wikimedia.org/wiki/Special:FilePath/Bourg%20old.jpg';
@@ -23,7 +23,6 @@ const OLD_CREDIT = { author: 'An earlier photographer', license: 'CC BY 4.0', li
 const CREDIT = { author: 'A photographer', license: 'CC BY-SA 4.0', licenseUrl: null, detailsUrl: null };
 
 let sourceId: number;
-let membershipId: number;
 
 async function clear(): Promise<void> {
   await pool.query(
@@ -33,7 +32,7 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM experience_sources WHERE name = $1', [SOURCE_NAME]);
 }
 
-/** One component as the run leaves it: a part of the site, with its point placed by the site's membership. */
+/** One component as the run leaves it: a part of the site, with its record in the site in the state given. */
 async function part(
   ref: string, name: string, state: string,
   own: { claims?: string[]; subtitle?: string | null; picture?: { url: string; credit: object }; article?: string } = {},
@@ -43,23 +42,18 @@ async function part(
     ...(own.article ? { wikipediaUrl: own.article } : {}),
   };
   const placed = await pool.query<{ id: number }>(
-    `INSERT INTO experiences (source_id, external_id, name, location, subtitle, image_url, metadata, curated_fields)
-     VALUES ($1, $2, $3, ST_SetSRID(ST_MakePoint(9.0, 47.5), 4326), $4, $5, $6::jsonb, $7::varchar[]) RETURNING id`,
-    [sourceId, `part:${ref}`, name, own.subtitle ?? null, own.picture?.url ?? null, JSON.stringify(metadata),
-      own.claims ?? []],
+    `INSERT INTO experiences (name, location, subtitle, image_url, metadata, curated_fields)
+     VALUES ($1, ST_SetSRID(ST_MakePoint(9.0, 47.5), 4326), $2, $3, $4::jsonb, $5::varchar[]) RETURNING id`,
+    [name, own.subtitle ?? null, own.picture?.url ?? null, JSON.stringify(metadata), own.claims ?? []],
   );
   const partId = placed.rows[0].id;
   await pool.query(
-    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id)
-     VALUES ($2, $1, 10, $3)`,
-    [PILES, partId, ref],
+    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, reported_name, reported_location,
+                                 curation_state, published_at)
+     VALUES ($2, $1, 10, $3, $4, ST_SetSRID(ST_MakePoint(9.0, 47.5), 4326), $5::text,
+             CASE WHEN $5::text = 'verified' THEN NOW() END)`,
+    [PILES, partId, ref, name, state],
   );
-  const point = await pool.query<{ id: number }>(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, location, curation_state)
-     VALUES ($1, $2, $3, ST_SetSRID(ST_MakePoint(9.0, 47.5), 4326), $4) RETURNING id`,
-    [partId, name, ref, state],
-  );
-  await pool.query('INSERT INTO experience_location_placements (location_id, membership_id) VALUES ($1, $2)', [point.rows[0].id, membershipId]);
   return partId;
 }
 
@@ -87,16 +81,15 @@ beforeEach(async () => {
   );
   sourceId = source.rows[0].id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, '9987', 'Prehistoric Pile Dwellings around the Alps', ST_SetSRID(ST_MakePoint(9.0, 47.5), 4326))`,
-    [PILES, sourceId],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Prehistoric Pile Dwellings around the Alps', ST_SetSRID(ST_MakePoint(9.0, 47.5), 4326))`,
+    [PILES],
   );
-  const membership = await pool.query<{ id: number }>(
+  await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
-     SELECT $1, kind_id, id, '9987', 'verified', NOW() FROM experience_sources WHERE id = $2 RETURNING id`,
+     SELECT $1, kind_id, id, '9987', 'verified', NOW() FROM experience_sources WHERE id = $2`,
     [PILES, sourceId],
   );
-  membershipId = membership.rows[0].id;
   await part('9987-002', 'Riesi', 'verified');
   await part('9987-015', 'Port', 'pending', { claims: ['subtitle'], subtitle: "A curator's words" });
   await part('9987-016', 'Bourg', 'verified', { subtitle: 'pile dwelling', picture: { url: BOURG_OLD, credit: OLD_CREDIT } });
@@ -110,7 +103,7 @@ afterAll(async () => {
 
 describe("a component's own picture and subtitle, on its part (ADR-0156)", () => {
   it('holds what a reader sees, fills what is empty, writes what nobody has passed, and keeps a claim', async () => {
-    const changed = await writePointContents(PILES, [
+    const changed = await writeComponentContents(PILES, [
       { ref: '9987-002', imageUrl: RIESI, imageCredit: CREDIT, subtitle: 'pile dwelling at Riesi', articleUrl: null },
       { ref: '9987-015', imageUrl: null, imageCredit: null, subtitle: 'pile dwelling at Port', articleUrl: null },
       { ref: '9987-016', imageUrl: BOURG_NEW, imageCredit: CREDIT, subtitle: 'pile dwelling at Bourg', articleUrl: null },
@@ -138,7 +131,7 @@ describe("a component's own picture and subtitle, on its part (ADR-0156)", () =>
 
   it('holds a new credit for a picture a reader sees, and fills a missing one', async () => {
     const run = { syncLogId: null, sourceId };
-    const changed = await writePointContents(PILES, [
+    const changed = await writeComponentContents(PILES, [
       { ref: '9987-016', imageUrl: BOURG_OLD, imageCredit: CREDIT, subtitle: 'pile dwelling', articleUrl: null },
     ], run);
     expect(changed[0].fields.map(field => [field.field, field.held])).toEqual([['metadata.imageCredit', true]]);
@@ -147,22 +140,22 @@ describe("a component's own picture and subtitle, on its part (ADR-0156)", () =>
 
   it('keeps the credit it holds for the same file, and takes picture and credit away together', async () => {
     const run = { syncLogId: null, sourceId };
-    await writePointContents(PILES, [{ ref: '9987-061', imageUrl: SEE, imageCredit: CREDIT, subtitle: null, articleUrl: null }], run);
+    await writeComponentContents(PILES, [{ ref: '9987-061', imageUrl: SEE, imageCredit: CREDIT, subtitle: null, articleUrl: null }], run);
 
-    expect(await writePointContents(PILES, [{ ref: '9987-061', imageUrl: SEE, imageCredit: null, subtitle: null, articleUrl: null }], run))
+    expect(await writeComponentContents(PILES, [{ ref: '9987-061', imageUrl: SEE, imageCredit: null, subtitle: null, articleUrl: null }], run))
       .toEqual([]);
     expect((await stored())[3]).toEqual({ external_ref: '9987-061', image_url: SEE, credit: CREDIT, subtitle: null });
 
-    await writePointContents(PILES, [{ ref: '9987-061', imageUrl: null, imageCredit: null, subtitle: null, articleUrl: null }], run);
+    await writeComponentContents(PILES, [{ ref: '9987-061', imageUrl: null, imageCredit: null, subtitle: null, articleUrl: null }], run);
     expect((await stored())[3]).toEqual({ external_ref: '9987-061', image_url: null, credit: null, subtitle: null });
   });
 
   it('gives a second part the credit another place holds for the same file', async () => {
     const run = { syncLogId: null, sourceId };
-    await writePointContents(PILES, [{ ref: '9987-061', imageUrl: SEE, imageCredit: CREDIT, subtitle: null, articleUrl: null }], run);
+    await writeComponentContents(PILES, [{ ref: '9987-061', imageUrl: SEE, imageCredit: CREDIT, subtitle: null, articleUrl: null }], run);
     // Riesi resolves to an item with the same picture, and the run asked
     // Commons nothing about a file a place already holds a credit for.
-    await writePointContents(PILES, [{ ref: '9987-002', imageUrl: SEE, imageCredit: null, subtitle: null, articleUrl: null }], run);
+    await writeComponentContents(PILES, [{ ref: '9987-002', imageUrl: SEE, imageCredit: null, subtitle: null, articleUrl: null }], run);
     expect((await stored())[0]).toEqual({ external_ref: '9987-002', image_url: SEE, credit: CREDIT, subtitle: null });
   });
 
@@ -174,7 +167,7 @@ describe("a component's own picture and subtitle, on its part (ADR-0156)", () =>
       `UPDATE experiences SET metadata = metadata || '{"wikipediaUrl": "https://en.wikipedia.org/wiki/Bourg_old"}'::jsonb
         WHERE id = (SELECT experience_id FROM source_records WHERE whole_id = $1 AND source_id = 10 AND external_id = '9987-016')`, [PILES],
     );
-    const changed = await writePointContents(PILES, [
+    const changed = await writeComponentContents(PILES, [
       { ref: '9987-002', imageUrl: null, imageCredit: null, subtitle: null, articleUrl: article('Riesi') },
       { ref: '9987-016', imageUrl: BOURG_OLD, imageCredit: OLD_CREDIT, subtitle: 'pile dwelling', articleUrl: article('Bourg') },
       { ref: '9987-061', imageUrl: null, imageCredit: null, subtitle: null, articleUrl: 'javascript:alert(1)' },
@@ -193,14 +186,14 @@ describe("a component's own picture and subtitle, on its part (ADR-0156)", () =>
     expect((await stored())[2].credit).toEqual(OLD_CREDIT);
 
     // The article a reader is shown offered again asks nothing.
-    const same = await writePointContents(PILES, [
+    const same = await writeComponentContents(PILES, [
       { ref: '9987-016', imageUrl: BOURG_OLD, imageCredit: OLD_CREDIT, subtitle: 'pile dwelling', articleUrl: 'https://en.wikipedia.org/wiki/Bourg_old' },
     ], run);
     expect(field(same, '9987-016')).toBeUndefined();
 
     // An item that has no article any more takes it from a part nobody has passed.
-    await writePointContents(PILES, [{ ref: '9987-061', imageUrl: null, imageCredit: null, subtitle: null, articleUrl: article('See') }], run);
-    await writePointContents(PILES, [{ ref: '9987-061', imageUrl: null, imageCredit: null, subtitle: null, articleUrl: null }], run);
+    await writeComponentContents(PILES, [{ ref: '9987-061', imageUrl: null, imageCredit: null, subtitle: null, articleUrl: article('See') }], run);
+    await writeComponentContents(PILES, [{ ref: '9987-061', imageUrl: null, imageCredit: null, subtitle: null, articleUrl: null }], run);
     expect((await articles())[3]).toEqual(['9987-061', null]);
   });
 
@@ -216,7 +209,7 @@ describe("a component's own picture and subtitle, on its part (ADR-0156)", () =>
        VALUES ($1, 5, 5, 'Q9987002', 'verified', NOW())`, [riesi],
     );
 
-    const changed = await writePointContents(PILES, [
+    const changed = await writeComponentContents(PILES, [
       { ref: '9987-002', imageUrl: RIESI, imageCredit: CREDIT, subtitle: 'pile dwelling at Riesi', articleUrl: null },
     ], run);
 
@@ -225,7 +218,7 @@ describe("a component's own picture and subtitle, on its part (ADR-0156)", () =>
   });
 
   it('writes no picture that is not a Commons file, and no credit beside it', async () => {
-    await writePointContents(PILES, [
+    await writeComponentContents(PILES, [
       { ref: '9987-061', imageUrl: 'https://whc.unesco.org/uploads/sites/gallery/site_1363.jpg', imageCredit: CREDIT, subtitle: null, articleUrl: null },
     ], { syncLogId: null, sourceId });
     expect((await stored())[3]).toEqual({ external_ref: '9987-061', image_url: null, credit: null, subtitle: null });

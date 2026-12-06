@@ -74,8 +74,8 @@ export interface ProposedPart {
 export interface ClientOptions {
   /** What the `FOR UPDATE` re-read returns; `null` is the row that vanished before the lock. */
   row?: Record<string, unknown> | null;
-  /** The unread rows the answering membership's section drew (#1290); two points and a work unless set. */
-  reached?: { points: number[]; works: number[] };
+  /** The unread rows the answering membership's section drew (#1290): two parts' records and a work unless set. */
+  reached?: { parts: number[]; works: number[] };
   proposal?: Proposed[];
   /** The contents record on the same changeset row, keyed by kind. */
   contents?: { locations?: { changed: ProposedPart[] }; treasures?: { changed: ProposedPart[] } };
@@ -150,8 +150,9 @@ function proposalRow(opts: ClientOptions) {
 }
 
 /**
- * The part rows, resolved and locked by `publishHeldParts.ts`, or null for any
- * other statement.
+ * The part rows, resolved and locked by `publishHeldParts.ts` — a line by its
+ * part's record in the site, a work by its row — or null for any other
+ * statement.
  *
  * A place comes back `identified` unless the test says otherwise — the rule's
  * answer for a row the record's name (or the curator's claim on it) picks out
@@ -159,50 +160,30 @@ function proposalRow(opts: ClientOptions) {
  * answering a column production never asked for would keep the tests green
  * while production read `undefined` and called every place ambiguous.
  */
-function partStatement(sql: string, opts: ClientOptions, params: unknown[]): { rows: unknown[] } | null {
-  if (sql.includes('JOIN experience_locations el ON el.id = pick.id') && sql.includes('FOR UPDATE OF el')) {
+function partStatement(sql: string, opts: ClientOptions): { rows: unknown[] } | null {
+  if (sql.includes('JOIN source_records rec ON rec.id = pick.id') && sql.includes('FOR UPDATE OF rec')) {
     const identified = sql.includes('pick.identified') ? { identified: true } : {};
     return { rows: opts.parts?.location ? [{ ...identified, ...opts.parts.location }] : [] };
   }
   if (sql.includes('FROM treasures t') && sql.includes('FOR UPDATE')) {
     return { rows: opts.parts?.treasure ? [opts.parts.treasure] : [] };
   }
-  return heldPointStatement(sql, opts, params);
-}
-
-/**
- * A held point's claims, its part's and its own, and the part writer's
- * answer (ADR-0156): the fixture's point is a part's, whose row holds no
- * claims unless the test gives some, and no part's where the test says its
- * part's claims are null, which the part writer then writes nothing for.
- */
-function heldPointStatement(sql: string, opts: ClientOptions, params: unknown[]): { rows: unknown[] } | null {
-  const location = opts.parts?.location as { curated_fields?: string[]; part_claims?: string[] | null } | undefined;
-  if (sql.includes('AS own_claims')) {
-    if (!location) return { rows: [] };
-    return { rows: [{ claims: location.part_claims === undefined ? [] : location.part_claims, own_claims: location.curated_fields ?? [] }] };
-  }
-  if (sql.includes('AS w(point_id int, fields jsonb')) {
-    if (location?.part_claims === null) return { rows: [] };
-    return { rows: (JSON.parse(String(params[1])) as { point_id: number }[]).map(row => ({ point_id: row.point_id })) };
+  // A held line's view written on its record, which answers its part (`writeHeldLineFields`).
+  if (sql.includes('RETURNING rec.experience_id AS part_id')) {
+    return { rows: opts.parts?.location ? [{ part_id: 600 }] : [] };
   }
   return null;
 }
 
-/**
- * What the fake transaction answers each statement with, decided by the
- * statement's text. Fragments must not be prefixes of one another: the first
- * match wins, and two `UPDATE experience_locations` statements run in one
- * publish.
- */
-function answer(sql: string, opts: ClientOptions, params: unknown[]): { rows: unknown[]; rowCount?: number } {
+/** The reads of the publish that answer by what they are asked, or null for another statement. */
+function readStatement(sql: string, opts: ClientOptions, params: unknown[]): { rows: unknown[] } | null {
   // The rows the answering membership's section drew, read before the publish
-  // writes (#1290, contentsReleased): two points and a work unless a test says.
-  if (sql.includes('array_agg(el.id)') && sql.includes('array_agg(DISTINCT et.treasure_id)')) {
+  // writes (#1290, contentsReached): two parts' records and a work unless a test says.
+  if (sql.includes(') AS parts,') && sql.includes('array_agg(DISTINCT et.treasure_id)')) {
     // Named ids come back as named, as the database's filter would hand them back.
-    const reached = opts.reached ?? { points: [21, 22], works: [31] };
+    const reached = opts.reached ?? { parts: [21, 22], works: [31] };
     return { rows: [{
-      points: (params[2] as number[] | null) ?? reached.points,
+      parts: (params[2] as number[] | null) ?? reached.parts,
       works: (params[3] as number[] | null) ?? reached.works,
     }] };
   }
@@ -214,8 +195,19 @@ function answer(sql: string, opts: ClientOptions, params: unknown[]): { rows: un
   // a treasure, whatever name the changeset gave it.
   if (sql.includes('AS record,') && sql.includes('AS work')) {
     const kind = params[1];
-    return { rows: [{ record: kind === 'locations' ? 901 : null, work: kind === 'treasures' ? 902 : null, location: null }] };
+    return { rows: [{ record: kind === 'locations' ? 901 : null, work: kind === 'treasures' ? 902 : null }] };
   }
+  return null;
+}
+
+/**
+ * What the fake transaction answers each statement with, decided by the
+ * statement's text. Fragments must not be prefixes of one another: the first
+ * match wins.
+ */
+function answer(sql: string, opts: ClientOptions, params: unknown[]): { rows: unknown[]; rowCount?: number } {
+  const read = readStatement(sql, opts, params);
+  if (read) return read;
   // Which rows of that proposal already carry an answer. Read off the same
   // table, which is why this arm sits above nothing and is keyed on the
   // decisions table rather than on the changeset (#722).
@@ -225,12 +217,15 @@ function answer(sql: string, opts: ClientOptions, params: unknown[]): { rows: un
     // that omits it is describing the case with something to decide.
     return { rows: (opts.answered ?? []).map(row => ({ answer: 'refused', ...row })) };
   }
-  const part = partStatement(sql, opts, params);
+  const part = partStatement(sql, opts);
   if (part) return part;
   const locked = lockedStatement(sql, opts);
   if (locked) return locked;
   const counted = Object.entries(opts.rowCounts ?? {}).find(([fragment]) => sql.includes(fragment));
-  return { rows: [], rowCount: counted ? counted[1] : 0 };
+  const rowCount = counted ? counted[1] : 0;
+  // The parts' records a publish answers come back by id (`answerPartRecords`).
+  if (PART_RECORDS_ANSWER.test(sql)) return { rows: Array.from({ length: rowCount }, (_, i) => ({ id: 21 + i })), rowCount };
+  return { rows: [], rowCount };
 }
 
 /**
@@ -263,12 +258,15 @@ export function only(queries: Recorded[], fragment: string): Recorded {
 }
 
 /** A statement that writes the place's membership, and nothing before it. */
-const MEMBERSHIP_WRITE = /^\s*UPDATE\s+source_records\b/;
+const MEMBERSHIP_WRITE = /^\s*UPDATE\s+source_records\b(?!\s+rec\b)/;
+
+/** The statement that answers a place's parts' records in its whole (`answerPartRecords`, ADR-0213). */
+export const PART_RECORDS_ANSWER = /^\s*UPDATE\s+source_records\s+rec\s+SET/;
 
 /**
  * The one statement that writes the place's membership. The contents'
- * statement writes a serial site's part's record in its whole too (ADR-0213),
- * but opens with the points it reaches, so it is no membership write.
+ * statement writes a serial site's parts' records in their whole too
+ * (ADR-0213), under its own alias, so it is no membership write.
  */
 export function membershipWrite(queries: Recorded[]): Recorded {
   const found = queries.filter(q => MEMBERSHIP_WRITE.test(q.sql));

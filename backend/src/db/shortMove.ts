@@ -26,7 +26,7 @@
 
 import { SHORT_MOVE_METERS } from '@tyr/shared/moves';
 import { placeOfferedSql } from './membership.js';
-import { madeOfSql, withWholesSql } from './placePoints.js';
+import { madeOfSql, withWholesSql } from './placeWholes.js';
 import { hasPinSql, partOfferedSql } from './readerPredicates.js';
 
 /** The GADM leaf divisions covering a point, as a sorted `int[]`. */

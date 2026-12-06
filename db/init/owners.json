@@ -29,6 +29,13 @@
    "kind": "invariant"
   },
   {
+   "trigger": "trg_place_identifiers_membership_update",
+   "table": "source_records",
+   "function": "place_identifiers_follow_membership",
+   "kind": "adr-held derivation",
+   "adr": "ADR-0143 d2"
+  },
+  {
    "trigger": "trg_source_record_stands",
    "table": "source_records",
    "function": "source_record_stands",

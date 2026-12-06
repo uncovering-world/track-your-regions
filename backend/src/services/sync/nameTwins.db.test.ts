@@ -56,7 +56,8 @@ async function views(id: number): Promise<{ name: string; label: string }[]> {
 
 async function clear(): Promise<void> {
   await pool.query(
-    'DELETE FROM experiences WHERE id = ANY($1::int[]) OR external_id = ANY($2::text[])',
+    `DELETE FROM experiences WHERE id = ANY($1::int[])
+        OR id IN (SELECT experience_id FROM source_records WHERE external_id = ANY($2::text[]))`,
     [[TREPTOWER, TIERGARTEN], [TREPTOWER_ID, TIERGARTEN_ID]],
   );
 }
@@ -71,9 +72,9 @@ async function seed(
   id: number, externalId: string, sources: number[], name: string, state: 'auto' | 'pending' = 'auto',
 ): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint(13.37, 52.51), 4326))`,
-    [id, sources[0], externalId, name],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, $2, ST_SetSRID(ST_MakePoint(13.37, 52.51), 4326))`,
+    [id, name],
   );
   await pool.query(
     `INSERT INTO source_records

@@ -162,25 +162,24 @@ function seenInSql(membership = 'm'): string {
  *   response to a person, and only once nothing on the card is left open, so a
  *   card answered one row at a time keeps the rest findable. A later run
  *   proposing nothing clears it too, on its own.
- * - **a visible row is holding unread contents** — its points or its works
+ * - **a visible row is holding unread contents** — its parts or its works
  *   arrived `pending` while the experience itself was already published.
  *   Counted *and* listed: the count is the whole number and the list is its first
  *   `CONTENTS_ROWS_SHOWN` rows, so a card can be decided on without asking a
  *   curator to approve twelve things they cannot see (#524) and without turning a
  *   758-point site into 758 rows.
- * - **the object lost places it is made of** — a run stopped offering them and
- *   marked them (ADR-0022), so readers lost those pins the moment it noticed, and
- *   nobody has said what any of it means (ADR-0026). The row carries every such
- *   point of the object, since one run can drop several components of a serial
- *   site; the verdict is per *point* rather than per object, which no other kind
- *   is, and it is answered at a different endpoint —
- *   `POST /locations/:locationId/state`.
+ * - **the object lost places it is made of** — the list stopped giving their
+ *   lines and the run marked their records (ADR-0022), and nobody has said what
+ *   any of it means (ADR-0026). The row carries every such part of the object,
+ *   since one run can drop several components of a serial site; the verdict is
+ *   per part's record rather than per object, which no other kind is, and it is
+ *   answered at a different endpoint — `POST /:id/part-records/:recordId/state`.
  *
  * `keptOut`, `answeredWithdrawals` and `refusedParts` are the exception to all of
  * it: those rows are answered, not waiting, and are carried here only because
  * nowhere else can show them — one at the level of an object a rule kept out, one
- * at the level of a point a curator answered and thereby left on no screen (#544),
- * one at the level of a point or work a curator turned down (#859).
+ * at the level of a part a curator answered and thereby left on no screen (#544),
+ * one at the level of a part or work a curator turned down (#859).
  *
  * **The page is chosen before it is drawn** (ADR-0051 decision 2). The open
  * questions are one list: `queryQueueKeys` orders every kind by the date of the
@@ -424,7 +423,7 @@ export async function getReviewQueue(
   // in, and whether that kind keeps a delisted place as former.
   const missingRead = hydrate(missingIds, async () => {
     const places = await pool.query(`${CURATOR_SCOPED_REGIONS_CTE}
-    SELECT e.id, e.external_id, e.name, mk.kind_id, kd.name AS kind_name, mk.type AS kind_type,
+    SELECT e.id, mk.external_id, e.name, mk.kind_id, kd.name AS kind_name, mk.type AS kind_type,
            ${lifecycleSelectSql()}, ${objectContextSelectSql()}, ${keptListingSiteSql('e')} AS kept_listing_site,
            'missing' AS kind, NULL::jsonb AS proposed
     FROM experiences e

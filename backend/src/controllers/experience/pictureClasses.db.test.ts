@@ -32,8 +32,8 @@ async function clear(): Promise<void> {
 beforeEach(async () => {
   await clear();
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location, image_url)
-     VALUES ($1, 2, 'Q9466001', 'Fixture Museum', ST_SetSRID(ST_MakePoint(12.47, 41.9), 4326), $2)`,
+    `INSERT INTO experiences (id, name, location, image_url)
+     VALUES ($1, 'Fixture Museum', ST_SetSRID(ST_MakePoint(12.47, 41.9), 4326), $2)`,
     [PLACE, commons('Museum.jpg')],
   );
   membership = (await pool.query<{ id: number }>(

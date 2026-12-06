@@ -636,7 +636,6 @@ describe('region membership a reader can see', () => {
 
     const sql = String(mockedQuery.mock.calls[0][0]);
     expect(sql).toMatch(MEMBERSHIP);
-    expect(sql).not.toMatch(/experience_location_regions/);
   });
 
   it('asks it of a kind\'s section too', async () => {
@@ -766,7 +765,6 @@ describe('searchExperiences region context', () => {
     expect(sql).toContain('ek.name AS kind_name');
     // The membership the place is shown under, whichever source brought it (#1893).
     expect(sql).toContain('LEFT JOIN LATERAL (SELECT shown.* FROM source_records shown');
-    expect(sql).not.toContain('em.source_id = e.source_id');
     expect(sql).toContain('m.kind_name');
   });
 

@@ -54,10 +54,8 @@ async function place({ id, name, source, lon, state = 'auto', admission = 'admit
   // The id the source knows the place by, in its scheme: a World Heritage site's number, else an item.
   const key = source === 'UNESCO World Heritage Sites' ? String(id) : `Q${id}001`;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326)
-       FROM experience_sources s WHERE s.name = $6`,
-    [id, key, name, lon, ISLAND.lat, source],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
+    [id, name, lon, ISLAND.lat],
   );
   const membership = await pool.query<{ id: number }>(
     `INSERT INTO source_records
@@ -69,15 +67,6 @@ async function place({ id, name, source, lon, state = 'auto', admission = 'admit
   if (areaHa !== undefined) {
     await pool.query('INSERT INTO record_heritage_inscriptions (record_id, area_ha) VALUES ($1, $2)', [membership.rows[0].id, areaHa]);
   }
-  const point = await pool.query<{ id: number }>(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, location, curation_state)
-     VALUES ($1, $2, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326), $6::text) RETURNING id`,
-    [id, name, `fixture-${id}`, lon, ISLAND.lat, state],
-  );
-  await pool.query(
-    'INSERT INTO experience_location_placements (location_id, membership_id) VALUES ($1, $2)',
-    [point.rows[0].id, membership.rows[0].id],
-  );
   return membership.rows[0].id;
 }
 
@@ -113,19 +102,13 @@ beforeAll(async () => {
   );
   // A part as the World Heritage run parts a component: no kind of its own, offered through its whole.
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, $2, 'Fixture Belfry', ST_SetSRID(ST_MakePoint($3, $4), 4326)
-       FROM experience_sources s WHERE s.name = 'UNESCO World Heritage Sites'`,
-    [P.belfry, `part:fixture-${P.belfry}`, east(20500), ISLAND.lat],
-  );
-  await pool.query(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, location, curation_state)
-     VALUES ($1, 'Fixture Belfry', '9727-002', ST_SetSRID(ST_MakePoint($2, $3), 4326), 'auto')`,
+    `INSERT INTO experiences (id, name, location) VALUES ($1, 'Fixture Belfry', ST_SetSRID(ST_MakePoint($2, $3), 4326))`,
     [P.belfry, east(20500), ISLAND.lat],
   );
   await pool.query(
-    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id) VALUES ($2, $1, 10, '9727-002')`,
-    [P.whole, P.belfry],
+    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, reported_name, reported_location)
+     VALUES ($2, $1, 10, '9727-002', 'Fixture Belfry', ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
+    [P.whole, P.belfry, east(20500), ISLAND.lat],
   );
   await place({ id: P.belfryTwin, name: 'Fixture Belfry', source: 'Places of worship', lon: east(20520) });
   await place({ id: P.pending, name: 'Church of St Fixture', source: 'Archaeology', lon: east(30), state: 'pending' });
@@ -214,7 +197,7 @@ describe('the pass over near places with similar names', () => {
   it('marks nothing for a write that changes none of what the rule reads', async () => {
     await drainPairing();
     await pool.query(`UPDATE experiences SET description = 'A fixture' WHERE id = $1`, [P.oldTown]);
-    await pool.query(`UPDATE experience_locations SET name = 'Fixture point' WHERE experience_id = $1`, [P.oldTown]);
+    await pool.query(`UPDATE source_records SET last_seen_at = NOW() WHERE experience_id = $1`, [P.oldTown]);
     expect(await marked([P.oldTown])).toEqual([]);
   });
 });
@@ -239,12 +222,11 @@ describe('pairing a place again when what the rule reads changes (#1950)', () =>
     await drainPairing();
     expect(await pairOf(P.windmill)).toBeUndefined();
 
-    // What publishing the arrival does to it: the membership and its point become a reader's.
+    // What publishing the arrival does to it: the membership becomes a reader's.
     await pool.query(
       `UPDATE source_records SET curation_state = 'verified', published_at = NOW() WHERE experience_id = $1`,
       [P.windmillArrival],
     );
-    await pool.query(`UPDATE experience_locations SET curation_state = 'verified' WHERE experience_id = $1`, [P.windmillArrival]);
     await drainPairing();
 
     expect(await pairOf(P.windmill)).toMatchObject({ place_b: P.windmillArrival, found_by: 'similar' });

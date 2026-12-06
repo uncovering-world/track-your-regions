@@ -435,8 +435,8 @@ describe('buildLayer (#1437)', () => {
     drawnItems = { named: [], listed: [], lined: ['Q1000009'], surfaced: [], streetLined: [], parts: [] };
     rowsLoaded = [STONEHENGE, ['W', 40, '{"highway":"motorway","wikidata":"Q1000009"}', 'Q1000009', 'LINESTRING(12.0 55.6, 12.1 55.6)']];
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       VALUES ($1, 8, 'Q1000009', 'A crossing (layer fixture)', ST_SetSRID(ST_MakePoint(12.05, 55.6), 4326))`, [BRIDGE],
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'A crossing (layer fixture)', ST_SetSRID(ST_MakePoint(12.05, 55.6), 4326))`, [BRIDGE],
     );
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
@@ -459,8 +459,8 @@ describe('buildLayer (#1437)', () => {
     rowsLoaded = [STONEHENGE, ['R', 44, '{"type":"street","wikidata":"Q1000011"}', 'Q1000011',
       'GEOMETRYCOLLECTION(LINESTRING(15.0 55.6, 15.01 55.6), LINESTRING(15.01 55.6, 15.02 55.6), LINESTRING(15.005 55.601, 15.006 55.601, 15.006 55.6015, 15.005 55.601))']];
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       VALUES ($1, 9, 'Q1000011', 'A street (layer fixture)', ST_SetSRID(ST_MakePoint(15.01, 55.6), 4326))`, [STREET],
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'A street (layer fixture)', ST_SetSRID(ST_MakePoint(15.01, 55.6), 4326))`, [STREET],
     );
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, type, curation_state, published_at)
@@ -488,10 +488,10 @@ describe('buildLayer (#1437)', () => {
       ['R', 43, '{"type":"multipolygon","place":"square","wikidata":"Q1000010"}', 'Q1000010', 'MULTIPOLYGON(((14.0 55.6, 14.002 55.6, 14.002 55.601, 14.0 55.601, 14.0 55.6)))'],
     ];
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location) VALUES
-         ($1, 1, '9820', 'A site (layer fixture)', ST_SetSRID(ST_MakePoint(12.005, 55.605), 4326)),
-         ($2, 1, '9821', 'A grouped site (layer fixture)', ST_SetSRID(ST_MakePoint(13.005, 55.6), 4326)),
-         ($3, 9, 'Q1000010', 'A square (layer fixture)', ST_SetSRID(ST_MakePoint(14.001, 55.6005), 4326))`,
+      `INSERT INTO experiences (id, name, location) VALUES
+         ($1, 'A site (layer fixture)', ST_SetSRID(ST_MakePoint(12.005, 55.605), 4326)),
+         ($2, 'A grouped site (layer fixture)', ST_SetSRID(ST_MakePoint(13.005, 55.6), 4326)),
+         ($3, 'A square (layer fixture)', ST_SetSRID(ST_MakePoint(14.001, 55.6005), 4326))`,
       [SITE, GROUPED, SQUARE],
     );
     await pool.query(
@@ -529,8 +529,8 @@ describe('buildLayer (#1437)', () => {
     drawnItems = { named: [], listed: [], lined: ['Q1000009'], surfaced: [], streetLined: [], parts: [] };
     rowsLoaded = [STONEHENGE, ['W', 40, '{"highway":"motorway","wikidata":"Q1000009"}', 'Q1000009', 'LINESTRING(12.0 55.6, 12.1 55.6)']];
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       VALUES ($1, 8, 'Q1000009', 'A crossing (layer fixture)', ST_SetSRID(ST_MakePoint(12.05, 55.6), 4326))`, [BRIDGE],
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'A crossing (layer fixture)', ST_SetSRID(ST_MakePoint(12.05, 55.6), 4326))`, [BRIDGE],
     );
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)

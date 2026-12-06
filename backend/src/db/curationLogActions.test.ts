@@ -35,8 +35,8 @@ import {
   type ClosedSyncStatus, type ImportRunStatus, type MatchStatus, type SyncLogStatus, type SyncRunMode,
 } from '@tyr/shared/runStatuses';
 import {
-  ADMISSIONS, CURATION_MOVES, CURATION_STATES, EXISTENCES, SOURCE_MEMBERSHIPS,
-  type Admission, type CurationState, type Existence, type SourceMembership,
+  ADMISSIONS, CURATION_MOVES, CURATION_STATES, SOURCE_MEMBERSHIPS,
+  type Admission, type CurationState, type SourceMembership,
 } from '@tyr/shared/lifecycle';
 import { ADMISSION_CODES, type AdmissionCode } from '@tyr/shared/admission';
 import {
@@ -94,9 +94,8 @@ describe('the vocabularies both sides import', () => {
 
   it('name exactly the lifecycle states the schema allows, on every table that carries each (#794)', () => {
     expectTypeOf<Admission>().toEqualTypeOf<CheckValue<'source_records', 'admission'>>();
-    expectTypeOf<Existence>().toEqualTypeOf<CheckValue<'experience_locations', 'existence'>>();
     expectTypeOf<SourceMembership>().toEqualTypeOf<CheckValue<'experiences', 'source_membership'>>();
-    expectTypeOf<SourceMembership>().toEqualTypeOf<CheckValue<'experience_locations', 'source_membership'>>();
+    expectTypeOf<SourceMembership>().toEqualTypeOf<CheckValue<'source_records', 'source_membership'>>();
     for (const table of Object.keys(CURATION_MOVES) as (keyof typeof CURATION_MOVES)[]) {
       expect([...CURATION_STATES]).toEqual([...CHECK_VALUES[table].curation_state]);
     }
@@ -109,7 +108,6 @@ describe('the vocabularies both sides import', () => {
       expect([...ADMISSION_CODES]).toEqual([...CHECK_VALUES.source_records[column]]);
     }
     expectTypeOf<AdmissionCode>().toEqualTypeOf<CheckValue<'source_records', 'admission_code'>>();
-    expect([...EXISTENCES]).toEqual([...CHECK_VALUES.experience_locations.existence]);
     expect([...SOURCE_MEMBERSHIPS]).toEqual([...CHECK_VALUES.experiences.source_membership]);
   });
 
@@ -180,7 +178,6 @@ describe('the claims and the gate passes the schema holds (#2650)', () => {
     }
     expectTypeOf<ClaimField<'experiences'>>().toEqualTypeOf<CheckValue<'experiences', 'curated_fields'>>();
     expectTypeOf<ClaimField<'source_records'>>().toEqualTypeOf<CheckValue<'source_records', 'curated_fields'>>();
-    expectTypeOf<ClaimField<'experience_locations'>>().toEqualTypeOf<CheckValue<'experience_locations', 'curated_fields'>>();
     expectTypeOf<ClaimField<'treasures'>>().toEqualTypeOf<CheckValue<'treasures', 'curated_fields'>>();
   });
 

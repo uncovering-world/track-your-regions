@@ -30,12 +30,11 @@ import {
   componentRecordAskedSql,
   hideLostSql,
   placeOrPartOfferedSql,
-  publishedContentSql,
 } from '../../db/readerPredicates.js';
 import {
   heldFieldExistsSql, heldPartExistsSql,
 } from './waitingCounts.js';
-import { answeringPlaceOfSql, itemHeldSql } from '../../db/placePoints.js';
+import { answeringPlaceOfSql, itemHeldSql } from '../../db/placeWholes.js';
 import { COPIED_COORDINATE_M } from '../../services/sync/componentItemMatching.js';
 
 /**
@@ -147,44 +146,16 @@ export function heldOpenSql(e = 'e', m = 'm', ch = 'ch'): string {
 }
 
 /**
- * `withdrawn`, the point half (ADR-0026, #541): the run's own observation,
- * then the two axes that say whether anyone has answered it — a verdict
- * deliberately leaves the flag standing, so without these an answered point
- * would come back for ever carrying its own answer — then the deferral
- * guard, which is here for the *other* row of a paired withdrawal, still on
- * the map while an arrival names it. `publishedContentSql` is the
- * gate: a point nobody ever saw raises no question about its departure, the
- * same reasoning ADR-0025 § 3.6 applies to an unread object. A point that
- * names the one it moved to raises none either: a short move took it there
- * (ADR-0140), and the move is its record. `el` is the `experience_locations`
- * alias.
- *
- * A serial site's part is withdrawn on its record in the site, not on its
- * point (ADR-0216), and asked about there (`withdrawnPartRecordOpenSql`).
- */
-export function withdrawnPointOpenSql(el = 'el'): string {
-  return `(${el}.missing_since IS NOT NULL
-    AND ${el}.source_membership = 'present'
-    AND ${el}.existence = 'extant'
-    AND ${el}.withdrawal_deferred_for_location_id IS NULL
-    AND ${el}.moved_to_location_id IS NULL
-    AND ${publishedContentSql(el)})`;
-}
-
-/**
- * `withdrawn`, the part half: a serial site's part whose record says the list
+ * `withdrawn` (ADR-0026, #541): a serial site's part whose record says the list
  * withdrew its line and nobody has judged it (`partRecordWithdrawnSql`), of a
- * part still in the world. The part stays shown until a curator answers
+ * part still in the world. A verdict leaves `missing_since` standing, so the
+ * record's `source_membership` is what says it was answered, and an unread
+ * part's withdrawal asks nothing (ADR-0025 § 3.6). The part stays shown until a curator answers
  * (ADR-0216), and the answer is the record's (`partRecordStateController.ts`).
  * `rec` is the record and `part` its place.
  */
 export function withdrawnPartRecordOpenSql(rec = 'rec', part = 'part'): string {
   return `(${partRecordSql(rec)} AND ${partRecordWithdrawnSql(rec)} AND ${hideLostSql(part)})`;
-}
-
-/** When the point `el` was withdrawn: what the withdrawn card dates its question by. */
-export function withdrawnSinceSql(el = 'el'): string {
-  return `${el}.missing_since`;
 }
 
 /**

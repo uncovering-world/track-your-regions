@@ -69,8 +69,8 @@ let dig = 0;
 beforeEach(async () => {
   await pool.query('DELETE FROM experiences WHERE id = $1', [PLACE]);
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, 1, 'ground-views-fixture', 'Mount Carmel caves (fixture)', ST_SetSRID(ST_MakePoint(34.9638, 32.668), 4326))`,
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Mount Carmel caves (fixture)', ST_SetSRID(ST_MakePoint(34.9638, 32.668), 4326))`,
     [PLACE],
   );
   site = await recordOf(WORLD_HERITAGE, '9860');

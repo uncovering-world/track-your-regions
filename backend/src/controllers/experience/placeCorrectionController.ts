@@ -29,7 +29,7 @@ import { correctPlace as writeCorrection, lockPlaces, type PlaceCorrection } fro
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { userAgent } from '../../config/userAgent.js';
 import { creditForOneImage, type ImageCredit } from '../../services/sync/imageCredit.js';
-import { answeringPlaceOfSql } from '../../db/placePoints.js';
+import { answeringPlaceOfSql } from '../../db/placeWholes.js';
 import { pinOfPartSql } from '../../db/placePins.js';
 import { shownByPartsSql } from '../../db/readerPredicates.js';
 

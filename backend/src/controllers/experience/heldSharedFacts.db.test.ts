@@ -74,8 +74,8 @@ beforeEach(async () => {
   );
   userId = user.rows[0].id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, 2, 'Q9460001', 'Fixture Museum', ST_SetSRID(ST_MakePoint(12.45, 41.9), 4326))`,
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Fixture Museum', ST_SetSRID(ST_MakePoint(12.45, 41.9), 4326))`,
     [MUSEUM],
   );
   for (const [key, source] of [['art', 2], ['archaeology', 5]] as const) {

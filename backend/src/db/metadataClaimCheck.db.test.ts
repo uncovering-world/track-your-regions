@@ -19,10 +19,8 @@ async function clear(): Promise<void> {
 async function placeClaiming(claims: string[]): Promise<string | null> {
   try {
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location, curated_fields)
-       SELECT $1, id, 'metadata-claim-check-fixture', 'Garamba National Park',
-              ST_SetSRID(ST_MakePoint(29.25, 4.0), 4326), $2::varchar[]
-         FROM experience_sources WHERE name = 'UNESCO World Heritage Sites'`,
+      `INSERT INTO experiences (id, name, location, curated_fields)
+       VALUES ($1, 'Garamba National Park', ST_SetSRID(ST_MakePoint(29.25, 4.0), 4326), $2::varchar[])`,
       [PLACE, claims],
     );
     return null;

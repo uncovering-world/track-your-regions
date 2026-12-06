@@ -21,7 +21,7 @@ import type { QueryResult } from 'pg';
 import type { MergePair } from '../../api/responses/reviewQueue.js';
 import { pool } from '../../db/index.js';
 import { KINDS, MEMBERSHIPS, kindRecordSql, partRecordSql, rowKindJoinSql } from '../../db/membership.js';
-import { answeringPlaceOfSql, partOfNameSql, wholeOfSql } from '../../db/placePoints.js';
+import { answeringPlaceOfSql, partOfNameSql, wholeOfSql } from '../../db/placeWholes.js';
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
 import { objectContextSelectSql } from './reviewQueueContext.js';
 import { termsOf } from '../../services/sync/subset/entities.js';
@@ -57,11 +57,9 @@ export function kindNamesSql(place: string): string {
  * The Wikidata item a membership makes its place, or NULL: a Wikidata source's
  * own id, or, for a source that knows the place by another id, the one item
  * that id resolves to (`wikidata_items`, a World Heritage site's through P757,
- * #1248, ADR-0088) — and only for a place of exactly one standing point, since
- * a serial site's items name its parts and wait for identity per location, and
- * a place whose point was never written is not yet the place its item names. A
- * point its source withdrew is not one of the place's points (#1360). The
- * registry's `site-items` claim states the same rule (`place_identifier_claims()`),
+ * #1248, ADR-0088) — and only for a place that is no whole (`place_is_whole()`,
+ * ADR-0203), since a serial site's items name its parts, its ensemble or the
+ * site. The registry's `site-items` claim states the same rule (`place_identifier_claims()`),
  * over a kind's memberships. A part's record in its whole
  * (ADR-0156) is the registry's `component-item`, read by `itemSql` for a part
  * no kind gives an item.
@@ -69,9 +67,7 @@ export function kindNamesSql(place: string): string {
 function membershipItemSql(membership: string, place: string): string {
   return `CASE WHEN ${membership}.external_id ~ '^Q[0-9]+$' THEN ${membership}.external_id
                WHEN cardinality(${membership}.wikidata_items) = 1
-                AND (SELECT count(*) FROM experience_locations one_point
-                      WHERE one_point.experience_id = ${place}.id AND one_point.merged_into_id IS NULL
-                        AND one_point.missing_since IS NULL) = 1
+                AND NOT place_is_whole(${place}.id)
                THEN ${membership}.wikidata_items[1] END`;
 }
 
@@ -159,7 +155,7 @@ type BarePair = Omit<MergePair, 'otherWikidataLabel' | 'otherWikidataDescription
 
 export async function queryMergeProposals(ids: number[]): Promise<QueryResult> {
   const result = await pool.query<{ merge_pairs: BarePair[] | null }>(`
-    SELECT e.id, e.external_id, e.name,
+    SELECT e.id, mk.external_id, e.name,
            COALESCE(mk.kind_id, wk.kind_id) AS kind_id, COALESCE(kd.name, wkd.name) AS kind_name, mk.type AS kind_type,
            ${lifecycleSelectSql()}, ${objectContextSelectSql()},
            'merge-proposals' AS kind, NULL::jsonb AS proposed,

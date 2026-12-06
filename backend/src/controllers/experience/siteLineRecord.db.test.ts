@@ -2,9 +2,9 @@ import type { PoolClient } from 'pg';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
-import { pointItemClaimedSql, pointItemSql } from '../../db/placePoints.js';
+import { claimedSql } from '../../db/claims.js';
 import { claimRecordItem, releaseRecordItem } from './componentItemAnswers.js';
-import { recordComponentItems, writeExperienceLocations, type LocationWriteRun } from '../../services/sync/locationWriter.js';
+import { writeComponentLines, writeLineItems } from '../../services/sync/componentLineWriter.js';
 
 /**
  * A World Heritage site's own list line is a record (ADR-0200), against
@@ -17,13 +17,13 @@ import { recordComponentItems, writeExperienceLocations, type LocationWriteRun }
  */
 
 const SITE = 9864;
-const LINE = { name: 'Kakadu National Park (East Alligator)', externalRef: '9864quater-001', lon: 132.80, lat: -12.43 };
-const SECOND = { name: 'Kakadu National Park (South Alligator)', externalRef: '9864quater-002', lon: 132.40, lat: -13.30 };
+const LINE = { name: 'Kakadu National Park (East Alligator)', ref: '9864quater-001', lon: 132.80, lat: -12.43 };
+const SECOND = { name: 'Kakadu National Park (South Alligator)', ref: '9864quater-002', lon: 132.40, lat: -13.30 };
 const ITEM = 'Q98641';
 const CHOSEN = 'Q98642';
 const NOTHING = { imageUrl: null, credit: null, description: null, articleUrl: null };
 
-let run: LocationWriteRun;
+let run: { sourceId: number; syncLogId: number | null };
 
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id IN (SELECT part_id FROM experience_parts WHERE whole_id = $1)', [SITE]);
@@ -40,19 +40,18 @@ const records = async () => (await pool.query<{
      FROM source_records WHERE source_id = 10 AND whole_id = $1 ORDER BY external_id`, [SITE],
 )).rows;
 
-/** The line's point, its item and a curator's claim on it, as every reader reads them. */
-const line = async (ref = LINE.externalRef) => (await pool.query<{
-  id: number; experience_id: number; ordinal: number | null; item: string | null; claimed: boolean;
+/** The line's record: the place it is on, its item and a curator's claim on it. */
+const line = async (ref = LINE.ref) => (await pool.query<{
+  id: number; experience_id: number; item: string | null; claimed: boolean;
 }>(
-  `SELECT el.id, el.experience_id, el.ordinal, ${pointItemSql('el')} AS item, ${pointItemClaimedSql('el')} AS claimed
-     FROM experience_locations el
-    WHERE el.external_ref = $1 AND el.merged_into_id IS NULL
-      AND (el.experience_id = $2 OR el.experience_id IN (SELECT part_id FROM experience_parts WHERE whole_id = $2))`,
+  `SELECT rec.id, rec.experience_id, rec.wikidata_items[1] AS item, ${claimedSql('rec', 'wikidata_items')} AS claimed
+     FROM source_records rec
+    WHERE rec.source_id = 10 AND rec.whole_id = $2 AND rec.external_id = $1`,
   [ref, SITE],
 )).rows[0];
 
 /** The record of the line `ref` in the site, which a curator's confirmation names. */
-const lineRecord = async (ref = LINE.externalRef) => (await pool.query<{ id: number }>(
+const lineRecord = async (ref = LINE.ref) => (await pool.query<{ id: number }>(
   'SELECT id FROM source_records WHERE source_id = 10 AND whole_id = $1 AND external_id = $2', [SITE, ref],
 )).rows[0].id;
 
@@ -80,16 +79,16 @@ beforeEach(async () => {
   )).rows[0];
   run = { syncLogId: null, sourceId: heritage.id };
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, '9864', 'Kakadu National Park (site line fixture)', ST_SetSRID(ST_MakePoint(132.80, -12.43), 4326))`,
-    [SITE, heritage.id],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Kakadu National Park (site line fixture)', ST_SetSRID(ST_MakePoint(132.80, -12.43), 4326))`,
+    [SITE],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
      VALUES ($1, $2, $3, '9864', 'auto', NOW())`,
     [SITE, heritage.kind_id, heritage.id],
   );
-  await writeExperienceLocations(SITE, [LINE], run);
+  await writeComponentLines(SITE, [LINE], run);
 });
 
 afterAll(async () => {
@@ -99,22 +98,21 @@ afterAll(async () => {
 
 describe("a site's own list line (ADR-0200)", () => {
   it('is the site\'s record of itself under the line\'s reference, with its place in the list and its view, and makes no part', async () => {
-    const point = await line();
-    expect(point.experience_id).toBe(SITE);
+    expect((await line()).experience_id).toBe(SITE);
     expect(await records()).toEqual([expect.objectContaining({
-      experience_id: SITE, external_id: LINE.externalRef, listing_ordinal: point.ordinal, reported_name: LINE.name,
+      experience_id: SITE, external_id: LINE.ref, listing_ordinal: 1, reported_name: LINE.name,
     })]);
     const parts = await pool.query('SELECT 1 FROM experience_parts WHERE whole_id = $1 OR part_id = $1', [SITE]);
     expect(parts.rowCount).toBe(0);
 
     // The same list again changes nothing on the record.
     const before = await records();
-    await writeExperienceLocations(SITE, [LINE], run);
+    await writeComponentLines(SITE, [LINE], run);
     expect(await records()).toEqual(before);
   });
 
   it("holds the line's item, which the registry makes the site's, and a curator's item against the run", async () => {
-    expect(await recordComponentItems(SITE, [{ ref: LINE.externalRef, item: ITEM }], run.sourceId)).toBe(1);
+    expect(await writeLineItems(SITE, [{ ref: LINE.ref, item: ITEM }])).toBe(1);
     expect(await line()).toMatchObject({ item: ITEM, claimed: false });
     const registry = await pool.query<{ identifies: boolean; basis: string[] }>(
       `SELECT identifies, basis FROM place_identifiers WHERE experience_id = $1 AND scheme = 'wikidata' AND value = $2`,
@@ -125,7 +123,7 @@ describe("a site's own list line (ADR-0200)", () => {
     const record = await lineRecord();
     expect(await underLock((client, lock) => claimRecordItem(client, lock, record, CHOSEN, NOTHING))).toEqual({ recorded: true, pictured: false });
     expect(await line()).toMatchObject({ item: CHOSEN, claimed: true });
-    expect(await recordComponentItems(SITE, [{ ref: LINE.externalRef, item: ITEM }], run.sourceId)).toBe(0);
+    expect(await writeLineItems(SITE, [{ ref: LINE.ref, item: ITEM }])).toBe(0);
     expect(await line()).toMatchObject({ item: CHOSEN, claimed: true });
 
     expect(await underLock((client, lock) => releaseRecordItem(client, lock, record))).toEqual([]);
@@ -137,14 +135,14 @@ describe("a site's own list line (ADR-0200)", () => {
     await underLock((client, lock) => claimRecordItem(client, lock, record, CHOSEN, NOTHING));
     const [own] = await records();
 
-    await writeExperienceLocations(SITE, [LINE, SECOND], run);
+    await writeComponentLines(SITE, [LINE, SECOND], run);
 
     const parted = await line();
     expect(parted.experience_id).not.toBe(SITE);
     expect(parted).toMatchObject({ item: CHOSEN, claimed: true });
     const after = await records();
     expect(after.map(rec => [rec.external_id, rec.experience_id === SITE])).toEqual([
-      [LINE.externalRef, false], [SECOND.externalRef, false],
+      [LINE.ref, false], [SECOND.ref, false],
     ]);
     // The same record, adopted rather than made again.
     expect(after[0]).toMatchObject({ id: own.id, experience_id: parted.experience_id, items: [CHOSEN] });
@@ -168,24 +166,24 @@ describe("a site whose lines all carry its name, as Ohrid's do, is a whole of th
 
   beforeEach(async () => {
     await pool.query(`UPDATE experiences SET name = 'Lake Ohrid (site line fixture)' WHERE id = $1`, [SITE]);
-    await writeExperienceLocations(SITE, [NORTH, SOUTH], run);
+    await writeComponentLines(SITE, [NORTH, SOUTH], run);
   });
 
-  it('parts both lines, each record on its part, and leaves the site no point', async () => {
+  it('parts both lines, each record on its part, and leaves the site no pin', async () => {
     expect((await records()).map(rec => [rec.external_id, rec.experience_id === SITE])).toEqual([
-      [NORTH.externalRef, false], [SOUTH.externalRef, false],
+      [NORTH.ref, false], [SOUTH.ref, false],
     ]);
     expect((await pool.query('SELECT shape, location FROM experiences WHERE id = $1', [SITE])).rows[0])
       .toEqual({ shape: 'none', location: null });
   });
 
   it("keeps a curator's item on the line it was chosen for when the list gives the other line first", async () => {
-    const north = await lineRecord(NORTH.externalRef);
+    const north = await lineRecord(NORTH.ref);
     await underLock((client, lock) => claimRecordItem(client, lock, north, CHOSEN, NOTHING));
 
-    await writeExperienceLocations(SITE, [SOUTH, NORTH], run);
+    await writeComponentLines(SITE, [SOUTH, NORTH], run);
 
-    expect(await line(NORTH.externalRef)).toMatchObject({ item: CHOSEN, claimed: true });
-    expect(await line(SOUTH.externalRef)).toMatchObject({ item: null, claimed: false });
+    expect(await line(NORTH.ref)).toMatchObject({ item: CHOSEN, claimed: true });
+    expect(await line(SOUTH.ref)).toMatchObject({ item: null, claimed: false });
   });
 });

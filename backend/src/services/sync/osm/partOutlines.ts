@@ -13,7 +13,7 @@
  *    carries the part's own Wikidata item too, at any distance. The list's
  *    point is what is wrong then: Thessaloniki's Panagia Chalkeon stands 1.5 km
  *    from the point the list gives it, on way 50445383. The part's point moves
- *    onto the object (`followTheirPoints`, `db/partFieldsWriter.ts`).
+ *    onto the object (`followTheirRecords`, `db/partFieldsWriter.ts`).
  * 2. **Its reference**, on an area within `PART_REACH_M` of the part's pin and
  *    nearer to it than to any other part: a mapper's numbering off by one
  *    names the neighbour, which stands nearer. Nor where an area carrying the
@@ -65,7 +65,7 @@
  * under the hectare that makes an area is drawn on the building, not at the
  * list's point. Farther off, the part keeps its point and is held for a person
  * (`PART_POINTS_HELD_SQL`). The site's follower moves a part no kind offers
- * (`followTheirPoints`), and a kind's run the part it offers
+ * (`followTheirRecords`), and a kind's run the part it offers
  * (`partNamedGround.ts`).
  *
  * The views are written by `db/recordGeometryWriter.ts`; whether a part then
@@ -79,7 +79,7 @@ import {
   COMPONENT_SOURCE_ID, MEMBERSHIPS, membershipAdmittedInKindSql, partRecordSql, WORLD_HERITAGE_SOURCE_ID,
 } from '../../../db/membership.js';
 import { claimedSql } from '../../../db/claims.js';
-import { followTheirPoints, partFollowsSql } from '../../../db/partFieldsWriter.js';
+import { followTheirRecords, partFollowsSql } from '../../../db/partFieldsWriter.js';
 import { hasPinSql } from '../../../db/readerPredicates.js';
 import { writeRecordViews, type ViewsWritten } from '../../../db/recordGeometryWriter.js';
 import { isAreaSql, objectRefSql } from './siteOutlines.js';
@@ -389,21 +389,20 @@ export function writePartOutlines(layerInstant: Date): Promise<ViewsWritten> {
 }
 
 /**
- * The parts not where the point each follows puts it (`partFollowsSql`): a
- * part a curator placed is where the claim puts it, and a withdrawn point of
- * its own near the object it stood on does not hide it.
+ * The parts not where the line each follows puts it (`partFollowsSql`): a
+ * part a curator placed is where the claim puts it.
  */
-const PARTS_OFF_THEIR_POINT_SQL = `SELECT f.part_id
-     FROM (${partFollowsSql(`EXISTS (SELECT 1 FROM ${MEMBERSHIPS} pr WHERE ${partRecordSql('pr')} AND pr.experience_id = el.experience_id)`)}) f
+const PARTS_OFF_THEIR_LINE_SQL = `SELECT f.part_id
+     FROM (${partFollowsSql('TRUE')}) f
      JOIN experiences part ON part.id = f.part_id
     WHERE part.location IS DISTINCT FROM f.location`;
 
 /**
- * Let the parts whose point an outline decides follow it (`followTheirPoints`):
+ * Let the parts whose stand an outline decides follow it (`followTheirRecords`):
  * the parts `changed`, whose outline this build added, changed or removed, and
  * every part an object in the layer names by its reference and its item (a
  * curator's kept outline whose object is gone names it no longer), and every part
- * not where its point puts it, so a part a stopped build left behind is moved
+ * not where its line puts it, so a part a stopped build left behind is moved
  * by the next. Each site's parts under the site's lock, one site at a time, as
  * the site's run writes them. Answers those parts, for placement.
  */
@@ -416,9 +415,9 @@ export async function followPartOutlines(changed: readonly number[]): Promise<nu
              OR EXISTS (SELECT 1 FROM record_geometries g
                          WHERE g.record_id = r.id AND g.role = 'outline' AND g.tag_read LIKE 'ref:whc=% wikidata=%'
                            AND g.missing_since IS NULL)
-             -- A part not where the point it follows puts it: its object lost a
+             -- A part not where the line it follows puts it: its object lost a
              -- tag, or a stopped build left it there, and this read brings it back.
-             OR r.experience_id IN (${PARTS_OFF_THEIR_POINT_SQL}))
+             OR r.experience_id IN (${PARTS_OFF_THEIR_LINE_SQL}))
       GROUP BY r.whole_id
       ORDER BY r.whole_id`,
     [changed],
@@ -426,7 +425,7 @@ export async function followPartOutlines(changed: readonly number[]): Promise<nu
   for (const { whole_id: site } of parts.rows) {
     await inTransaction(async (client) => {
       const locked = await lockExperience(client, site);
-      if (locked) await followTheirPoints(client, locked.lock, null);
+      if (locked) await followTheirRecords(client, locked.lock, null);
     });
   }
   return [...new Set(parts.rows.flatMap(row => row.parts))].sort((a, b) => a - b);

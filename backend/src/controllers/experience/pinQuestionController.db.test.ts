@@ -39,10 +39,8 @@ beforeEach(async () => {
     "INSERT INTO users (uuid, display_name, role) VALUES ($1, 'An admin', 'admin') RETURNING id", [ADMIN],
   )).rows[0].id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint(12.4672, 41.8936), 4326)
-       FROM experience_sources s WHERE s.name = 'Art Museums'`,
-    [FARNESINA, QID, NAME],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint(12.4672, 41.8936), 4326))`,
+    [FARNESINA, NAME],
   );
   membershipId = (await pool.query<{ id: number }>(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, admission, curated_fields,

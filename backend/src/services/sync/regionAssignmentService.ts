@@ -20,12 +20,11 @@ import type { PoolClient } from 'pg';
 import type { AssignmentStatus, PlacementCounts } from '../../api/responses/admin.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { MEMBERSHIPS, placeHoldsKindSql } from '../../db/membership.js';
-import { madeOfSql } from '../../db/placePoints.js';
+import { madeOfSql } from '../../db/placeWholes.js';
 
 /**
  * A rebuild narrowed to one source ($2) is narrowed to the places that source
- * has a membership on — never to `experiences.source_id`, which names only the
- * source that first brought the row (ADR-0084).
+ * has a membership on: a place belongs to no source (ADR-0084).
  */
 const ONE_SOURCE_PLACES = `(SELECT experience_id FROM ${MEMBERSHIPS} WHERE source_id = $2)`;
 /**

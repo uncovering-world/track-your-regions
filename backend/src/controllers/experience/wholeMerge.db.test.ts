@@ -9,8 +9,8 @@ import { mergePlaces, ONE_WHOLE_REFUSAL, undoMerge, WHOLE_REFUSAL } from './plac
  * A place made of parts is never merged with anything, and claims no Wikidata
  * item (ADR-0203, #2119), against PostgreSQL.
  *
- * The fixture is Baalbek as the catalogue held it: a World Heritage site of one
- * point of its own, its one item recorded on its membership, and an
+ * The fixture is Baalbek as the catalogue held it: a World Heritage site at a
+ * coordinate of its own, its one item recorded on its membership, and an
  * Archaeology place for the same item, standing 415 m away. The site becomes
  * a place made of parts when its list gives it components (the Temple of
  * Mercury, the sanctuary), each a part with its record in the site. A second
@@ -35,24 +35,17 @@ let archaeology: { id: number; kind_id: number };
 
 async function clear(): Promise<void> {
   await pool.query('DELETE FROM experience_merges WHERE survivor_id = ANY($1::int[]) OR folded_id = ANY($1::int[])', [PLACES]);
-  await pool.query('UPDATE experience_locations SET merged_into_id = NULL WHERE experience_id = ANY($1::int[])', [PLACES]);
   await pool.query('UPDATE experiences SET merged_into_id = NULL WHERE id = ANY($1::int[])', [PLACES]);
   await pool.query('DELETE FROM experience_curation_log WHERE experience_id = ANY($1::int[])', [PLACES]);
   await pool.query('DELETE FROM experiences WHERE id = ANY($1::int[])', [PLACES]);
   await pool.query('DELETE FROM users WHERE uuid = $1', [CURATOR]);
 }
 
-/** A place with one point of its own, at a longitude off Baalbek's 36.2. */
-async function place(id: number, source: { id: number }, externalId: string, name: string, lon: number): Promise<void> {
+/** A place standing at a coordinate of its own, at a longitude off Baalbek's 36.2. */
+async function place(id: number, name: string, lon: number): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint($5, 34.0), 4326))`,
-    [id, source.id, externalId, name, lon],
-  );
-  await pool.query(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, location)
-     VALUES ($1, $2, $3, ST_SetSRID(ST_MakePoint($4, 34.0), 4326))`,
-    [id, name, externalId, lon],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, 34.0), 4326))`,
+    [id, name, lon],
   );
 }
 
@@ -121,13 +114,13 @@ beforeEach(async () => {
   curatorId = (await pool.query<{ id: number }>(
     `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'A curator', 'curator') RETURNING id`, [CURATOR],
   )).rows[0].id;
-  await place(SITE, heritage, '9580', 'Baalbek (whole merge fixture)', 36.2040);
+  await place(SITE, 'Baalbek (whole merge fixture)', 36.2040);
   await kindRecord(SITE, heritage, '9580', [ITEM]);
-  await place(TEMPLE, heritage, '9580-002', 'Temple of Mercury', 36.2050);
-  await place(SANCTUARY, heritage, '9580-003', 'Monumental sanctuary', 36.2030);
-  await place(OTHER_SITE, heritage, '9584', 'Another site (whole merge fixture)', 36.3);
+  await place(TEMPLE, 'Temple of Mercury', 36.2050);
+  await place(SANCTUARY, 'Monumental sanctuary', 36.2030);
+  await place(OTHER_SITE, 'Another site (whole merge fixture)', 36.3);
   await kindRecord(OTHER_SITE, heritage, '9584');
-  await place(OTHER_PART, heritage, '9584-001', 'A part of another site', 36.2051);
+  await place(OTHER_PART, 'A part of another site', 36.2051);
 });
 
 afterAll(async () => {
@@ -136,7 +129,7 @@ afterAll(async () => {
 });
 
 describe('a place made of parts claims no Wikidata item (ADR-0203)', () => {
-  it('lets a site of one point claim its item until the site is made of parts, and again once its last part goes', async () => {
+  it('lets a site claim its item until the site is made of parts, and again once its last part goes', async () => {
     expect(await held()).toEqual([`${SITE}:identifies`]);
 
     // The list gives the site two components in one write: the statement made the site a whole.
@@ -149,7 +142,7 @@ describe('a place made of parts claims no Wikidata item (ADR-0203)', () => {
     await pool.query('DELETE FROM source_records WHERE experience_id = $1 AND whole_id = $2', [SANCTUARY, SITE]);
     expect(await held()).toEqual([`${SITE}:refers`]);
 
-    // The last one goes: a site of one point again.
+    // The last one goes: a site of no parts again.
     await pool.query('DELETE FROM source_records WHERE experience_id = $1 AND whole_id = $2', [TEMPLE, SITE]);
     expect(await held()).toEqual([`${SITE}:identifies`]);
     expect(await inStep()).toBe(true);
@@ -174,7 +167,7 @@ describe('a place made of parts claims no Wikidata item (ADR-0203)', () => {
 
   it("leaves a place made of parts and a kind's place on its item apart in the catalogue's join", async () => {
     await makeParts([[TEMPLE, SITE, '9580-002']]);
-    await place(ARCHAEOLOGY, archaeology, ITEM, 'Baalbek', 36.2079);
+    await place(ARCHAEOLOGY, 'Baalbek', 36.2079);
     await kindRecord(ARCHAEOLOGY, archaeology, ITEM);
     // The kind's place is the item's one claimant, so it is the item's place.
     expect(await held()).toEqual([`${SITE}:refers`, `${ARCHAEOLOGY}:identifies`]);
@@ -186,7 +179,7 @@ describe('a place made of parts claims no Wikidata item (ADR-0203)', () => {
 
 describe('a merge never joins a place made of parts (ADR-0203)', () => {
   beforeEach(async () => {
-    await place(ARCHAEOLOGY, archaeology, ITEM, 'Baalbek', 36.2079);
+    await place(ARCHAEOLOGY, 'Baalbek', 36.2079);
     await kindRecord(ARCHAEOLOGY, archaeology, ITEM);
   });
 
@@ -253,10 +246,10 @@ describe('a merge never joins a place made of parts (ADR-0203)', () => {
 });
 
 describe('a merge onto a site that has since been made of parts (Baalbek, #2119)', () => {
-  it('is listed by the check, and the undo from its record gives the other place back its kind and its point', async () => {
-    await place(ARCHAEOLOGY, archaeology, ITEM, 'Baalbek', 36.2079);
+  it('is listed by the check, and the undo from its record gives the other place back its kind and its coordinate', async () => {
+    await place(ARCHAEOLOGY, 'Baalbek', 36.2079);
     await kindRecord(ARCHAEOLOGY, archaeology, ITEM);
-    // The catalogue's join while the site was a site of one point.
+    // The catalogue's join while the site was not yet made of parts.
     const merged = await mergePlaces({ survivorId: SITE, foldedId: ARCHAEOLOGY, mergedBy: null, reason: 'equal_wikidata_item' });
     expect(merged.refusal).toBeUndefined();
     const mergeId = merged.result!.mergeId;
@@ -277,11 +270,8 @@ describe('a merge onto a site that has since been made of parts (Baalbek, #2119)
       'SELECT experience_id FROM source_records WHERE kind_id = $1 AND external_id = $2', [archaeology.kind_id, ITEM],
     );
     expect(kinds.rows).toEqual([{ experience_id: ARCHAEOLOGY }]);
-    const standing = await pool.query(
-      'SELECT 1 FROM experience_locations WHERE experience_id = $1 AND merged_into_id IS NULL AND missing_since IS NULL',
-      [ARCHAEOLOGY],
-    );
-    expect(standing.rowCount).toBe(1);
+    const standing = await pool.query<{ lon: number }>('SELECT ST_X(location) AS lon FROM experiences WHERE id = $1', [ARCHAEOLOGY]);
+    expect(standing.rows).toEqual([{ lon: 36.2079 }]);
     expect(await wholesOf(TEMPLE)).toEqual([SITE]);
     expect(await held()).toEqual([`${SITE}:refers`, `${ARCHAEOLOGY}:identifies`]);
     expect(await mergesOntoAWhole()).toEqual([]);

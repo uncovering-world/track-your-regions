@@ -2,7 +2,7 @@
  * The parts a curator turned down, listed back to them (#859).
  *
  * The third of the review page's answered lists, and the last one ADR-0053 owed.
- * A refused point or work link is invisible everywhere else by design — readers
+ * A refused part or work link is invisible everywhere else by design — readers
  * hid it before the refusal and the queue stopped asking about it after — so
  * without this statement a mis-click on *Turn them down* can be found only in
  * the curation log, and cannot be undone at all. It sits beside *what you have
@@ -15,17 +15,17 @@
  * count, newest answer first because whoever opens this list has just noticed a
  * mis-click and wants the row they last touched.
  *
- * **Who turned it down is read by timestamp.** The refusal writes `refused_at =
- * NOW()` and its `contents_refused` log row inside one transaction, and `now()`
- * is one value for a whole transaction, so the mark and the log row carry the
- * same instant and `log.created_at = el.refused_at` names the act. The obvious
- * alternative — matching the ids the log row carries — fails for exactly the
- * case that matters: the batch answer calls the refusal writer with no ids named
- * (`reviewAnswerDispatch.ts`), which is how a run of a thousand arrivals gets
- * answered, so its log row lists none. The name is scoped in the select list
- * rather than in the WHERE, for the reason the answered-withdrawals query spells
- * out at length: in the WHERE it would pick the newest act *this reader may
- * see*, and compose a sentence naming one curator over another curator's words.
+ * **Who turned it down is read off the act.** A work's link is matched by
+ * timestamp: the refusal writes `refused_at = NOW()` and its
+ * `contents_refused` log row inside one transaction, and `now()` is one value
+ * for a whole transaction, so `log.created_at = et.refused_at` names the act. A
+ * part's record carries no mark of its own (its admission says a curator
+ * refused it), so its act is the one whose `refusedRecordIds` name it: the
+ * refusal logs the records it turned down whether or not the caller named
+ * them, the batch answer included. The name is scoped in the select list
+ * rather than in the WHERE: in the WHERE it would pick the newest act *this
+ * reader may see*, and compose a sentence naming one curator over another
+ * curator's words.
  */
 
 import { pool } from '../../db/index.js';
@@ -33,10 +33,14 @@ import { CURATOR_SCOPED_REGIONS_CTE } from '../../middleware/auth.js';
 import type { QueryResult } from 'pg';
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
 import { objectContextSelectSql } from './reviewQueueContext.js';
-import { contentsMembershipToAnswerSql, contentsTakeableSql, linkMembershipSql, pointMembershipSql } from './waitingCounts.js';
-import { MEMBERSHIPS, membershipToAnswerSql, rowKindJoinSql } from '../../db/membership.js';
+import {
+  contentsMembershipToAnswerSql, contentsTakeableSql, linkMembershipSql, unplacedContentsMembershipSql,
+} from './waitingCounts.js';
+import {
+  MEMBERSHIPS, membershipAdmittedSql, membershipToAnswerSql, partRecordSql, recordAnswererSql, recordsAnsweredUnderSql,
+  rowKindJoinSql,
+} from '../../db/membership.js';
 import { type AnsweredQueryContext, CONTENTS_ROWS_SHOWN } from './reviewQueueContents.js';
-import { answeringPlaceSql, pointsShownSql } from '../../db/placePoints.js';
 import { someoneVisitedPointSql } from '../../db/visits.js';
 import { claimedSql } from '../../db/claims.js';
 import { madeJsonSql } from '../../db/workColumns.js';
@@ -46,8 +50,8 @@ import { madeJsonSql } from '../../db/workColumns.js';
  *
  * An array of one, and deliberately an array: `queryAnsweredWithdrawals` reads
  * its author out of four possible verdicts through `= ANY($n::text[])`, and the
- * two statements are read side by side. A second act that sets `refused_at`
- * would join this list rather than change the shape around it.
+ * two statements are read side by side. A second act that refuses a part would
+ * join this list rather than change the shape around it.
  */
 const PART_REFUSAL_ACTIONS = ['contents_refused'];
 
@@ -56,10 +60,9 @@ export async function queryRefusedParts(
     scopeFilter, sourceFilter, nameFilter, logScopeFilter, params, pageSize, offset,
   }: AnsweredQueryContext,
 ): Promise<QueryResult> {
-  // Who turned the part down and what they wrote, read off the log row the
-  // refusal wrote in the same transaction as the mark. Repeated per lateral
-  // rather than joined once, because the two marks are on two tables and the
-  // scope test has to stay in the select list on both.
+  // Who turned the work down and what they wrote, read off the log row the
+  // refusal wrote in the same transaction as the mark. The scope test stays in
+  // the select list.
   const decidedBy = (mark: string) => `
     (SELECT CASE WHEN ${logScopeFilter} THEN u.display_name END
        FROM experience_curation_log log
@@ -69,12 +72,10 @@ export async function queryRefusedParts(
         AND log.created_at = ${mark}
       ORDER BY log.id DESC
       LIMIT 1)`;
-  // Scoped exactly as the name above is, and it is not the neighbour's shape:
-  // an answered withdrawal reads its note from `experience_locations.state_note`,
-  // a column on the row this reader may already see, while this one reads the
-  // *act* — a log row that carries the region it was made in. A curator scoped to
-  // one region would otherwise be shown what a curator of another wrote. NULL
-  // where it is out of reach, which the card already renders as no note at all.
+  // Scoped exactly as the name above is: the *act* is a log row that carries
+  // the region it was made in, and a curator scoped to one region would
+  // otherwise be shown what a curator of another wrote. NULL where it is out of
+  // reach, which the card already renders as no note at all.
   const noteOf = (mark: string) => `
     (SELECT CASE WHEN ${logScopeFilter} THEN log.details->>'note' END
        FROM experience_curation_log log
@@ -95,19 +96,18 @@ export async function queryRefusedParts(
     -- LATERAL has already run by the time a WHERE term is applied. MATERIALIZED is
     -- what keeps the planner from folding this back into that shape.
     --
-    -- Both branches are index-only probes of the two partial indexes migration 052
-    -- adds, so the gate costs about nothing on the catalogue where the answer is
-    -- "none of them", which is every catalogue until a curator turns something down.
+    -- The works' branch is an index-only probe of the partial index migration 052
+    -- adds, and the parts' reads the component records a curator refused.
     refused_part_holders AS MATERIALIZED (
-      SELECT ${answeringPlaceSql()} AS id
-        FROM experience_locations el
-       WHERE el.refused_at IS NOT NULL
+      SELECT ${recordAnswererSql('rr')} AS id
+        FROM ${MEMBERSHIPS} rr
+       WHERE ${partRecordSql('rr')} AND NOT ${membershipAdmittedSql('rr')}
        UNION
       SELECT et.experience_id
         FROM experience_treasures et
        WHERE et.refused_at IS NOT NULL
     )
-    SELECT e.id, e.external_id, e.name, mk.kind_id, kd.name AS kind_name, mk.type AS kind_type,
+    SELECT e.id, mk.external_id, e.name, mk.kind_id, kd.name AS kind_name, mk.type AS kind_type,
            ${lifecycleSelectSql()}, ${objectContextSelectSql()},
            'contents-refused' AS kind,
            -- Whether the take-back will be accepted at all, decided by the
@@ -144,7 +144,7 @@ export async function queryRefusedParts(
                'refusedAt', refused_at,
                'refusedBy', refused_by,
                'note', note,
-               -- Whether the source still lists it. A point can be turned down
+               -- Whether the list still gives it. A part can be turned down
                -- and withdrawn afterwards, and taking it back then restores the
                -- question without restoring the offer -- the card says so rather
                -- than letting the row read as one the next run will propose.
@@ -158,21 +158,32 @@ export async function queryRefusedParts(
              ) ORDER BY refused_at DESC NULLS LAST, id)
                FILTER (WHERE rn <= ${CONTENTS_ROWS_SHOWN}), '[]'::jsonb) AS items
       FROM (
-        SELECT el.id, el.experience_id AS place_id, el.name, el.external_ref, el.curated_fields, el.refused_at,
-               el.missing_since, ${pointMembershipSql('el')} AS membership_id,
-               ST_Y(el.location) AS lat, ST_X(el.location) AS lon,
-               ${decidedBy('el.refused_at')} AS refused_by,
-               ${noteOf('el.refused_at')} AS note,
-               ${someoneVisitedPointSql('el')} AS visited,
-               row_number() OVER (ORDER BY el.refused_at DESC NULLS LAST, el.id) AS rn
-        -- The mark alone. A refused point is always pending -- the refusal
-        -- reaches only what unreadPointSql reaches -- and the withdrawn card
-        -- asks for a published point (publishedContentSql), so a refused point the source
-        -- then stops offering raises no card of its own. An offered term here
-        -- would leave it on no screen at all, with the answer that put it there
-        -- permanently unanswerable. Its row says the source dropped it instead.
-        FROM ${pointsShownSql('e.id', 'el')}
-        WHERE el.refused_at IS NOT NULL
+        SELECT rec.id, part.id AS place_id, part.name, rec.external_id AS external_ref, part.curated_fields,
+               log.created_at AS refused_at, rec.missing_since,
+               ${unplacedContentsMembershipSql('e.id')} AS membership_id,
+               ST_Y(part.pin) AS lat, ST_X(part.pin) AS lon,
+               CASE WHEN ${logScopeFilter} THEN log.display_name END AS refused_by,
+               CASE WHEN ${logScopeFilter} THEN log.details->>'note' END AS note,
+               ${someoneVisitedPointSql('rec')} AS visited,
+               row_number() OVER (ORDER BY log.created_at DESC NULLS LAST, rec.id) AS rn
+        -- A turned-down part whether or not the list still gives it: the
+        -- withdrawn card asks only of a part a reader was shown, so a refused
+        -- part the list then drops raises no card of its own, and a listed
+        -- term here would leave it on no screen at all. Its row says the list
+        -- dropped it instead.
+        FROM ${recordsAnsweredUnderSql('e.id', 'rec')}
+        JOIN experiences part ON part.id = rec.experience_id
+        -- The act that refused the record, which names it.
+        LEFT JOIN LATERAL (
+          SELECT act.created_at, act.details, act.region_id, u.display_name
+            FROM experience_curation_log act
+            JOIN users u ON u.id = act.curator_id
+           WHERE act.experience_id = e.id
+             AND act.action = ANY($${params.length + 1}::text[])
+             AND act.details->'refusedRecordIds' @> to_jsonb(rec.id)
+           ORDER BY act.created_at DESC, act.id DESC
+           LIMIT 1) log ON TRUE
+        WHERE ${partRecordSql('rec')} AND NOT ${membershipAdmittedSql('rec')}
       ) el
     ) points
     CROSS JOIN LATERAL (
@@ -192,7 +203,7 @@ export async function queryRefusedParts(
                'refusedAt', refused_at,
                'refusedBy', refused_by,
                'note', note,
-               -- The link's own withdrawal, for the reason the points carry it.
+               -- The link's own withdrawal, for the reason the parts carry it.
                'missingSince', missing_since,
                'membershipId', membership_id
              ) ORDER BY refused_at DESC NULLS LAST, sitelinks_count DESC NULLS LAST, id)
@@ -220,7 +231,7 @@ export async function queryRefusedParts(
     WHERE (points.total > 0 OR works.total > 0)
       AND ${scopeFilter} ${sourceFilter} ${nameFilter}
     -- Newest of either kind, so an object whose works were turned down last week
-    -- and whose point was turned down a minute ago is where the eye goes first.
+    -- and whose part was turned down a minute ago is where the eye goes first.
     ORDER BY GREATEST(
       COALESCE(points.newest, works.newest), COALESCE(works.newest, points.newest)
     ) DESC NULLS LAST, e.id

@@ -6,9 +6,9 @@ import { defineConfig } from 'vitest/config';
  *
  * The unit suite (`vitest.config.ts`) mocks the `pg` pool and asserts the text of
  * the SQL a function sends, which pins predicates and parameter binding cheaply
- * and cannot see which row a statement picks. The pairing CTE in
- * `src/services/sync/locationWriter.ts` passed twelve text tests while choosing
- * the wrong old row; four statements on a database found it. A spec belongs here
+ * and cannot see which row a statement picks: a pairing that passed twelve text
+ * tests while choosing the wrong old row was found by four statements on a
+ * database (#522). A spec belongs here
  * when its assertion is about which rows a statement selects, not about what it
  * says — or about what the live server or driver hands back, which the mock is
  * precisely what bypasses (`src/db/schemaTypes.db.test.ts` checks the generated

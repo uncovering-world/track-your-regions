@@ -71,7 +71,7 @@ describe('running the assertions', () => {
 
   it('carries a broken query instead of taking the other assertions off the report', async () => {
     mockedQuery
-      .mockRejectedValueOnce(new Error('relation "experience_locations" does not exist'))
+      .mockRejectedValueOnce(new Error('relation "record_geometries" does not exist'))
       .mockResolvedValueOnce({ rows: rows(1) });
     const outcomes = await runCatalogueAssertions([assertion('broken'), assertion('fine')]);
 

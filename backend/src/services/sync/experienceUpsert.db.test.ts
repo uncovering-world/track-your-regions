@@ -14,9 +14,9 @@ import { lockSourcedExperience } from '../../db/experienceWriter.js';
  *
  * The fixture is the Louvre as Epic #755 will leave it: one place, written
  * first by Art Museums, carrying a second membership the Archaeology source
- * brought under the same Wikidata item. The place's own `source_id` and
- * `external_id` name Art Museums; the Archaeology run knows the place only by
- * its membership. Ids are the fixture's own, deleted before and after.
+ * brought under the same Wikidata item. A place belongs to no source: each run
+ * knows it only by its own membership. Ids are the fixture's own, deleted
+ * before and after.
  */
 
 const LOUVRE = 9440;
@@ -47,7 +47,8 @@ const ACROPOLIS_WHC = '9442';
 
 async function clear(): Promise<void> {
   await pool.query(
-    `DELETE FROM experiences WHERE id = ANY($1::int[]) OR external_id = ANY($2::text[])`,
+    `DELETE FROM experiences WHERE id = ANY($1::int[])
+        OR id IN (SELECT experience_id FROM source_records WHERE external_id = ANY($2::text[]))`,
     [[LOUVRE, ACROPOLIS], [LOUVRE_QID, NEW_SITE_QID, ACROPOLIS_WHC]],
   );
 }
@@ -67,9 +68,9 @@ beforeEach(async () => {
   artMuseums = art.id;
   archaeology = arch.id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, 'Louvre Museum', ST_SetSRID(ST_MakePoint(2.3376, 48.8606), 4326))`,
-    [LOUVRE, artMuseums, LOUVRE_QID],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Louvre Museum', ST_SetSRID(ST_MakePoint(2.3376, 48.8606), 4326))`,
+    [LOUVRE],
   );
   await pool.query(
     `INSERT INTO source_records
@@ -89,14 +90,12 @@ describe('a run reaches its places through its own membership (ADR-0084)', () =>
     const outcome = await upsertExperienceRecord(params(archaeology, NEW_SITE_QID, 'A new site'));
 
     const membership = await pool.query(
-      `SELECT m.experience_id, m.external_id, e.source_id, e.external_id AS place_external_id
-         FROM source_records m JOIN experiences e ON e.id = m.experience_id
+      `SELECT m.experience_id, m.source_id, m.external_id FROM source_records m
         WHERE m.source_id = $1 AND m.external_id = $2`,
       [archaeology, NEW_SITE_QID],
     );
     expect(membership.rows).toEqual([{
-      experience_id: outcome.experienceId, external_id: NEW_SITE_QID,
-      source_id: archaeology, place_external_id: NEW_SITE_QID,
+      experience_id: outcome.experienceId, source_id: archaeology, external_id: NEW_SITE_QID,
     }]);
   });
 
@@ -117,9 +116,8 @@ describe('a run reaches its places through its own membership (ADR-0084)', () =>
       expect(settled).toBe(false);
 
       const made = await first.query<{ id: number }>(
-        `INSERT INTO experiences (source_id, external_id, name, location)
-         VALUES ($1, $2, 'A new site', ST_SetSRID(ST_MakePoint(2.3376, 48.8606), 4326)) RETURNING id`,
-        [archaeology, NEW_SITE_QID],
+        `INSERT INTO experiences (name, location)
+         VALUES ('A new site', ST_SetSRID(ST_MakePoint(2.3376, 48.8606), 4326)) RETURNING id`,
       );
       await first.query(
         `INSERT INTO source_records (experience_id, kind_id, source_id, external_id)
@@ -132,7 +130,7 @@ describe('a run reaches its places through its own membership (ADR-0084)', () =>
     } finally {
       first.release();
     }
-    const places = await pool.query('SELECT id FROM experiences WHERE external_id = $1', [NEW_SITE_QID]);
+    const places = await pool.query('SELECT DISTINCT experience_id FROM source_records WHERE external_id = $1', [NEW_SITE_QID]);
     expect(places.rowCount).toBe(1);
   });
 
@@ -140,13 +138,10 @@ describe('a run reaches its places through its own membership (ADR-0084)', () =>
     const outcome = await upsertExperienceRecord(params(archaeology, LOUVRE_QID, 'Louvre Museum'));
 
     expect(outcome.experienceId).toBe(LOUVRE);
-    // A run that keyed on the place's own pair would have inserted a row
+    // A run that missed the membership would have inserted a second place
     // under (Archaeology, the item) beside it.
-    const places = await pool.query('SELECT id FROM experiences WHERE external_id = $1', [LOUVRE_QID]);
-    expect(places.rows).toEqual([{ id: LOUVRE }]);
-    // The place keeps the source that first brought it: provenance, not a key.
-    const place = await pool.query('SELECT source_id, external_id FROM experiences WHERE id = $1', [LOUVRE]);
-    expect(place.rows[0]).toEqual({ source_id: artMuseums, external_id: LOUVRE_QID });
+    const places = await pool.query('SELECT DISTINCT experience_id FROM source_records WHERE external_id = $1', [LOUVRE_QID]);
+    expect(places.rows).toEqual([{ experience_id: LOUVRE }]);
   });
 
   it('holds and claims each source\'s type on its own membership', async () => {
@@ -619,9 +614,9 @@ describe('a field another family of sources brings (ADR-0109, #1534)', () => {
     const unesco = await sourceNamed('UNESCO World Heritage Sites');
     const arch = await sourceNamed('Archaeology');
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, name_local, description, metadata, location)
-       VALUES ($1, $2, $3, 'Acropolis, Athens', $4, $5, $6, ST_SetSRID(ST_MakePoint(23.7262, 37.9715), 4326))`,
-      [ACROPOLIS, unesco.id, ACROPOLIS_WHC, JSON.stringify(UNESCO_NAMES), UNESCO_TEXT,
+      `INSERT INTO experiences (id, name, name_local, description, metadata, location)
+       VALUES ($1, 'Acropolis, Athens', $2, $3, $4, ST_SetSRID(ST_MakePoint(23.7262, 37.9715), 4326))`,
+      [ACROPOLIS, JSON.stringify(UNESCO_NAMES), UNESCO_TEXT,
         JSON.stringify({ unescoUrl: UNESCO_PAGE, wikidataQid: ACROPOLIS_QID })],
     );
     await pool.query(

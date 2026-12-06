@@ -55,9 +55,8 @@ beforeEach(async () => {
     [COLOGNE, 'Cologne Cathedral', 6.9583, 50.9413],
   ] as const) {
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       SELECT $1, s.id, $2, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326) FROM experience_sources s WHERE s.name = 'Archaeology'`,
-      [id, `Q${id}-activity-fixture`, `${name} (activity fixture)`, lon, lat],
+      `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
+      [id, `${name} (activity fixture)`, lon, lat],
     );
   }
   await pool.query(

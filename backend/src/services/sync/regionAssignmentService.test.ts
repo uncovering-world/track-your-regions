@@ -32,7 +32,7 @@ import {
   assignExperiencesToRegions, assignRegionsForExperiences, cancelAssignment, getAssignmentStatus,
   regionsHoldingPoints,
 } from './regionAssignmentService.js';
-import { madeOfSql } from '../../db/placePoints.js';
+import { madeOfSql } from '../../db/placeWholes.js';
 
 const mockedConnect = pool.connect as unknown as ReturnType<typeof vi.fn>;
 
@@ -75,8 +75,6 @@ describe('assignRegionsForExperiences', () => {
     expect(calls[2].sql).toContain(`SELECT refresh_place_regions(${madeOfSql('$2::int[]')}, $1)`);
     expect(calls[1].params).toEqual([1, [42]]);
     expect(calls[2].params).toEqual([1, [42]]);
-    // No point is placed any more (ADR-0232 decision 5).
-    expect(calls.some(c => /experience_locations/.test(c.sql))).toBe(false);
   });
 
   it('asks nothing for no places', async () => {

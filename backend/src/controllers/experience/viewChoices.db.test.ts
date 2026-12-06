@@ -60,9 +60,8 @@ beforeEach(async () => {
     `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'A curator', 'curator') RETURNING id`, [CURATOR],
   )).rows[0].id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, image_url, location)
-     SELECT $1, s.id, '9800', 'Rila Monastery', $2, ST_SetSRID(ST_MakePoint(23.340187, 42.133298), 4326)
-       FROM experience_sources s WHERE s.name = 'UNESCO World Heritage Sites'`,
+    `INSERT INTO experiences (id, name, image_url, location)
+     VALUES ($1, 'Rila Monastery', $2, ST_SetSRID(ST_MakePoint(23.340187, 42.133298), 4326))`,
     [RILA, UNESCO_PICTURE],
   );
   unescoView = await membership('UNESCO World Heritage Sites', '9800', 'Rila Monastery', UNESCO_PICTURE, 23.340187, 42.133298, null);

@@ -232,8 +232,8 @@ const parentShortOfItsChildren: CatalogueAssertion = {
  * A region of a computed world view with no geometry at all.
  *
  * A hole rather than an import that never ran, and the qualifier is what
- * separates them: most of the world view has to be computed. Existence of one
- * computed region would not do — `geometryComputeSingle` computes one region on
+ * separates them: most of the world view has to be computed. One computed
+ * region would not do — `geometryComputeSingle` computes one region on
  * demand, so a curator's first click on the in-flight Wikivoyage import (4 301
  * regions, none computed) would turn this rule into four thousand rows of the
  * wrong question. The Administrative world view sits at 99.9 % and answers two

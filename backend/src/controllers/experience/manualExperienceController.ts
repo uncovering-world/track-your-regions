@@ -90,8 +90,6 @@ async function insertManualExperience(
   const metadata = Object.keys(metadataObj).length > 0 ? JSON.stringify(metadataObj) : null;
 
   const created = await insertCuratedExperience(client, {
-    sourceId,
-    externalId,
     name: body.name,
     description: body.description || null,
     longitude: body.longitude,
@@ -109,7 +107,7 @@ async function insertManualExperience(
   // from the moment it exists: see the function comment above. A person's
   // judgement does not depend on the source's gate, so nothing here reads it.
   const membership = await insertManualMembership(
-    client, created, sourceId, typeof body.type === 'string' && body.type !== '' ? body.type : null);
+    client, created, sourceId, externalId, typeof body.type === 'string' && body.type !== '' ? body.type : null);
 
   await client.query(`
     INSERT INTO experience_regions (experience_id, region_id, assignment_type, assigned_by)
@@ -147,10 +145,10 @@ export async function createManualExperience(
     throw createError('You do not have curator permissions for this region', 403);
   }
 
-  // A curator picks the kind; the row is filed under that kind's own source —
-  // the one that fills it, first by display order — because a place names the
-  // source that brought it (`experiences.source_id`) and a person's addition
-  // has no run of its own (#819). The regional tier of ADR-0048 is where a
+  // A curator picks the kind; the membership is filed under that kind's own
+  // source — the one that fills it, first by display order — because a
+  // membership names the source that brought it and a person's addition has no
+  // run of its own (#819). The regional tier of ADR-0048 is where a
   // curator's list becomes a source in its own right.
   const sourceResult = await pool.query(
     `SELECT s.id FROM experience_sources s

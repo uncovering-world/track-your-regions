@@ -38,8 +38,8 @@ async function changeSet(source: number, fields: SpecField[], { dryRun = false, 
 beforeEach(async () => {
   await clear();
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location, metadata)
-     VALUES ($1, 4, 'Q9465001', 'Fixture Church', ST_SetSRID(ST_MakePoint(12.47, 41.9), 4326),
+    `INSERT INTO experiences (id, name, location, metadata)
+     VALUES ($1, 'Fixture Church', ST_SetSRID(ST_MakePoint(12.47, 41.9), 4326),
              '{"website": "https://church.example/"}')`,
     [PLACE],
   );

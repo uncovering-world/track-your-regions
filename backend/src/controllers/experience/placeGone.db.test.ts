@@ -99,9 +99,9 @@ beforeEach(async () => {
     [JEDDAH, 'Jeddah Tower', 39.1047, 21.7339],
   ] as const) {
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint($5, $6), 4326))`,
-      [id, runSource, `Q${id}0001`, name, lon, lat],
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
+      [id, name, lon, lat],
     );
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)

@@ -43,9 +43,9 @@ beforeAll(async () => {
     [TROY, JSON.stringify({ id: TROY, labels: {}, descriptions: {}, claims: {}, sitelinks: {} })]);
   for (const [id, qid, name, seen] of ROWS) {
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint(26.2389, 39.9575), 4326))`,
-      [id, SOURCE, qid, name],
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, $2, ST_SetSRID(ST_MakePoint(26.2389, 39.9575), 4326))`,
+      [id, name],
     );
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, last_seen_at)

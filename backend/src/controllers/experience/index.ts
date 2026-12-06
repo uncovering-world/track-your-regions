@@ -24,7 +24,6 @@ export * from './partLineController.js';
 export * from './partRecordRead.js';
 export * from './arrivalKindController.js';
 export * from './admissionPinController.js';
-export * from './locationStateController.js';
 export * from './placeCorrectionController.js';
 export * from './workEditController.js';
 export * from './reviewQueueController.js';

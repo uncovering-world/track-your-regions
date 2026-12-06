@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import {
-  PLACE_PIN_ARMS, overPlacePins, pinNameSql, pinsShownSql, placePinsSql, readerPositionSql, wholeFocusSql,
+  PLACE_PIN_ARMS, overPlacePins, pinNameSql, pinsShownSql, readerPositionSql, wholeFocusSql,
 } from './placePins.js';
 import { componentRecordSql } from './membership.js';
 import { hasPinSql, hideLostSql, shownByPartsSql } from './readerPredicates.js';
@@ -13,9 +13,7 @@ import { hasPinSql, hideLostSql, shownByPartsSql } from './readerPredicates.js';
 describe('the pins a place shows', () => {
   it("reads the place's own pin and its leaves', never a stored point", () => {
     // A place holds one coordinate, so it is one pin whatever number of
-    // sources gave it a point: no arm reads `experience_locations`.
-    const sql = placePinsSql();
-    expect(sql).not.toContain('experience_locations');
+    // sources gave it a point.
     expect(PLACE_PIN_ARMS.map(arm => arm.pin)).toEqual(['e', 'lf']);
     expect(PLACE_PIN_ARMS[0].where).toBe(hasPinSql('e'));
   });
@@ -27,7 +25,6 @@ describe('the pins a place shows', () => {
     // Never a leaf gone from the world, or one whose every record in a whole is withdrawn or turned down (#2652).
     expect(leaves.pinned).toContain(`${hasPinSql('lf')} AND ${hideLostSql('lf')}`);
     expect(leaves.pinned).toContain("lf_rec.admission <> 'refused' AND lf_rec.source_membership = 'present'");
-    expect(leaves.pinned).not.toContain('experience_locations');
     expect(leaves.wholes).toBe('SELECT whole_id FROM whole_leaves');
   });
 
@@ -68,7 +65,6 @@ describe('readerPositionSql', () => {
     const sql = readerPositionSql('x');
     expect(sql).toContain('ST_X(x.pin) as longitude');
     expect(sql).toContain('ST_Y(x.pin) as latitude');
-    expect(sql).not.toContain('experience_locations');
     expect(sql).not.toContain('<->');
   });
 

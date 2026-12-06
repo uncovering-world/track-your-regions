@@ -5,9 +5,9 @@
  * A merge folds one place into another in one transaction, under both places'
  * locks taken in the place order (`lockTwoExperiences`): the folded place's
  * memberships, work links, changeset rows, answers and part-of relations
- * (ADR-0100 decision 4) move to the survivor, with its stored points, of
- * which a World Heritage line point is the one a run still reads, so the
- * site's next run finds its component on the survivor (#2652). A link both
+ * (ADR-0100 decision 4) move to the survivor, a World Heritage list line
+ * among them, so the site's next run finds its component on the survivor
+ * (#2652). A link both
  * hold is folded into the survivor's, and every traveller's visit is
  * reconciled as ADR-0046 decision 5 says — the earlier date, both notes, the
  * later visit's rating. The folded place is kept, marked `merged_into_id`, at
@@ -33,11 +33,10 @@ import { logCurationActs } from '../../db/curationLogWriter.js';
 import { KINDS, MEMBERSHIPS } from '../../db/membership.js';
 import { moveChangesOfPlace } from '../../services/sync/changeRecorder.js';
 import { moveConflictDecisions } from './conflictDecisions.js';
-import { movePoints } from './experienceLocationWriter.js';
 import { moveHeldDecisions } from './heldDecisions.js';
 import { moveMemberships, moveWholeRecords } from './membershipWriter.js';
 import { partsBarMerge } from './partWriter.js';
-import { followTheirPoints } from '../../db/partFieldsWriter.js';
+import { followTheirRecords } from '../../db/partFieldsWriter.js';
 import { reopenMergedPair } from './mergeProposalAnswers.js';
 import { reopenSeparationsUndoneBy } from './separationReopening.js';
 import { placeAfterRelease } from './publishContents.js';
@@ -78,7 +77,6 @@ interface ReconciledVisits {
 /** What a merge moved, which its undo moves back (ADR-0086 decision 1). */
 export interface MergeRecord {
   memberships: number[];
-  points: number[];
   links: number[];
   foldedLinks: FoldedLinks;
   changes: number[];
@@ -188,7 +186,6 @@ export async function mergePlaces(
 /** The moves, in the order `db/locks.ts` asks: the objects are locked; their contents follow. */
 async function moveEverything(client: PoolClient, folded: LockedExperience, survivor: LockedExperience): Promise<MergeRecord> {
   await lockPartsAndRegionKeys(client, [folded, survivor]);
-  const points = await movePoints(client, folded, survivor);
   const foldedLinks = await foldLinks(client, folded, survivor);
   const links = await moveLinks(client, folded, survivor);
   const memberships = await moveMemberships(client, folded, survivor);
@@ -201,7 +198,7 @@ async function moveEverything(client: PoolClient, folded: LockedExperience, surv
   const wholeRecords = await moveWholeRecords(client, folded, survivor);
   const visits = await reconcileVisits(client, folded.id, survivor.id);
   return {
-    memberships, points, links, foldedLinks, changes, heldDecisions, conflictDecisions, rejections,
+    memberships, links, foldedLinks, changes, heldDecisions, conflictDecisions, rejections,
     assignments, viewChoices, wholeRecords, visits,
   };
 }
@@ -453,7 +450,6 @@ async function moveEverythingBack(
   await restoreVisits(client, record);
   await unfoldLinks(client, record.foldedLinks);
   await moveLinks(client, survivor, folded, record.links);
-  await movePoints(client, survivor, folded, record.points ?? []);
   await moveMemberships(client, survivor, folded, record.memberships);
   await moveChangesOfPlace(client, survivor, folded, record.changes);
   await moveHeldDecisions(client, survivor, folded, record.heldDecisions);
@@ -466,8 +462,8 @@ async function moveEverythingBack(
   // Whichever of the two is a component part again is named and placed for its
   // line: while the merge stood, the site's run may have renamed or moved it,
   // and a place no relation named did not follow.
-  await followTheirPoints(client, folded, null);
-  await followTheirPoints(client, survivor, null);
+  await followTheirRecords(client, folded, null);
+  await followTheirRecords(client, survivor, null);
 }
 
 /**

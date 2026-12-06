@@ -96,7 +96,10 @@ const PLACE_ITEM = 'Q98420';
 
 async function clear(): Promise<void> {
   // The components' places go before the site, while their records still name them.
-  await pool.query(`DELETE FROM experiences WHERE external_id LIKE '%-part' AND external_id LIKE '%9840%'`);
+  await pool.query(
+    'DELETE FROM experiences WHERE id IN (SELECT experience_id FROM source_records WHERE whole_id = $1 AND experience_id <> $1)',
+    [SITE],
+  );
   await pool.query('DELETE FROM experiences WHERE id = ANY($1)', [[SITE, ...OTHER_SITES]]);
 }
 
@@ -114,9 +117,9 @@ async function fallBack(): Promise<void> {
   await pool.query('UPDATE source_records SET wikidata_items = NULL WHERE id = $1', [points.resolved]);
   for (const site of OTHER_SITES) {
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       VALUES ($1, 1, $2, 'Another fixture site', ST_SetSRID(ST_MakePoint(10, 50), 4326))`,
-      [site, `${site}`],
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'Another fixture site', ST_SetSRID(ST_MakePoint(10, 50), 4326))`,
+      [site],
     );
     await lineItem(site, `${site}-001`, otherSiteItem(site));
   }
@@ -132,9 +135,9 @@ async function fallBack(): Promise<void> {
  */
 async function point(ref: string, name: string, lat: number, lon: number, item: string | null): Promise<number> {
   const part = (await pool.query<{ id: number }>(
-    `INSERT INTO experiences (source_id, external_id, name, location)
-     VALUES (1, $1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326)) RETURNING id`,
-    [`${ref}-part`, name, lon, lat],
+    `INSERT INTO experiences (name, location)
+     VALUES ($1, ST_SetSRID(ST_MakePoint($2, $3), 4326)) RETURNING id`,
+    [name, lon, lat],
   )).rows[0].id;
   const row = await pool.query<{ id: number }>(
     `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, reported_name, reported_location,
@@ -171,8 +174,8 @@ beforeEach(async () => {
     new Map(items.map(item => [item, item === RESOLVED_ITEM ? [CASTRUM] : []])));
   await clear();
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, 1, '9840', 'Component item fixture', ST_SetSRID(ST_MakePoint(21.87, 61.59), 4326))`,
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Component item fixture', ST_SetSRID(ST_MakePoint(21.87, 61.59), 4326))`,
     [SITE],
   );
   await pool.query(
@@ -337,9 +340,9 @@ describe('findComponentItems', () => {
     // site's stale proposal and its components alone.
     const other = OTHER_SITES[0];
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       VALUES ($1, 1, $2, 'Another fixture site', ST_SetSRID(ST_MakePoint(10, 50), 4326))`,
-      [other, `${other}`],
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'Another fixture site', ST_SetSRID(ST_MakePoint(10, 50), 4326))`,
+      [other],
     );
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at, wikidata_items)
@@ -443,7 +446,9 @@ describe('findComponentItems', () => {
       [points.mairea],
     );
 
-    const { report } = await run();
+    // The site's own pass: another site of one line elsewhere in the database
+    // stands for its whole site too.
+    const { report } = await findComponentItems({ write: true, siteId: SITE, hooks: { budget: new WaitBudget(1000) } });
 
     expect(report.wholeSites).toBe(1);
     expect((await proposals()).filter(p => p.record_id === points.mairea && p.answer === null)).toHaveLength(0);

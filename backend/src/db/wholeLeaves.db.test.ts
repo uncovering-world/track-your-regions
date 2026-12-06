@@ -42,23 +42,12 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id BETWEEN 921000 AND 922999');
 }
 
-/** Places of no kind, each standing where its point will. */
+/** Places of no kind, each standing at one coordinate. */
 async function places(ids: number[]): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT g, s.id, 'Q' || g || '001', 'Whole leaves fixture ' || g, ST_SetSRID(ST_MakePoint(10, 50), 4326)
-       FROM unnest($1::int[]) AS g, experience_sources s WHERE s.name = 'Art Museums'`,
+    `INSERT INTO experiences (id, name, location)
+     SELECT g, 'Whole leaves fixture ' || g, ST_SetSRID(ST_MakePoint(10, 50), 4326) FROM unnest($1::int[]) AS g`,
     [ids],
-  );
-}
-
-/** One point on each place, read (auto) or waiting for a curator (pending). */
-async function points(ids: number[], state: 'auto' | 'pending'): Promise<void> {
-  await pool.query(
-    `INSERT INTO experience_locations (experience_id, name, ordinal, location, curation_state)
-     SELECT g, 'fixture point', 1, ST_SetSRID(ST_MakePoint(10, 50), 4326), $2
-       FROM unnest($1::int[]) AS g`,
-    [ids, state],
   );
 }
 
@@ -100,20 +89,14 @@ afterAll(async () => {
 });
 
 describe("a whole's leaves (ADR-0206)", () => {
-  it('counts a flat whole by its parts, once each, and never by its own point', async () => {
+  it('counts a flat whole by its parts, once each, and never by itself', async () => {
     await places([ARC, ...STATIONS]);
-    await points(STATIONS, 'auto');
     await parts(ARC, STATIONS);
-    expect(await leaves(ARC)).toEqual({ ids: STATIONS, offered: 34 });
-
-    // A station holding two points is one place; the arc's own point is no station.
-    await points([STATIONS[0], ARC], 'auto');
     expect(await leaves(ARC)).toEqual({ ids: STATIONS, offered: 34 });
   });
 
   it('gives a nested whole its own count, and its leaves to the whole above it, a pond named twice once', async () => {
     await places([MOUNTAIN, SPRINGS, ...PONDS, ...SLOPES]);
-    await points([...PONDS, ...SLOPES], 'auto');
     await parts(SPRINGS, PONDS);
     await parts(MOUNTAIN, [SPRINGS, ...SLOPES, PONDS[0]]);
 
@@ -125,7 +108,6 @@ describe("a whole's leaves (ADR-0206)", () => {
 
   it('takes a leaf out of every whole above it when its part relation goes', async () => {
     await places([MOUNTAIN, SPRINGS, ...PONDS, ...SLOPES]);
-    await points([...PONDS, ...SLOPES], 'auto');
     await parts(SPRINGS, PONDS);
     await parts(MOUNTAIN, [SPRINGS, ...SLOPES]);
     expect((await leaves(MOUNTAIN)).ids).toHaveLength(25);
@@ -173,7 +155,6 @@ describe("a whole's leaves (ADR-0206)", () => {
 
   it('walks a loop of part relations to an end, and counts what lies under it', async () => {
     await places([LOOP_A, LOOP_B, LOOP_TEMPLE]);
-    await points([LOOP_TEMPLE], 'auto');
     await parts(LOOP_A, [LOOP_B]);
     await parts(LOOP_B, [LOOP_A, LOOP_TEMPLE]);
 
@@ -187,7 +168,6 @@ describe("a whole's leaves (ADR-0206)", () => {
 
   it('refreshes and shapes a whole of 758 parts once for the statement that writes them all', async () => {
     await places([ROCK_ART, ...SHELTERS]);
-    await points(SHELTERS, 'auto');
 
     await inTransaction(async client => {
       // 'all' counts the SQL function settle_place_shapes as well as the PL/pgSQL one.
@@ -207,13 +187,12 @@ describe("a whole's leaves (ADR-0206)", () => {
       ]);
     });
     expect(await leaves(ROCK_ART)).toEqual({ ids: SHELTERS, offered: 758 });
-    // Every trigger on 759 places, 758 points and 758 parts runs inside it: 3x
+    // Every trigger on 759 places and 758 parts runs inside it: 3x
     // its slowest passing CI run (43798085175).
   }, 7_000);
 
   it('is nothing the out-of-step check reports, until a row is changed by hand', async () => {
     await places([ARC, ...STATIONS]);
-    await points(STATIONS, 'auto');
     await parts(ARC, STATIONS);
     const check = unplacedAssertions.find(a => a.id === 'whole-leaves-out-of-step');
     expect(check).toBeDefined();

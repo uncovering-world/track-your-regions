@@ -22,8 +22,7 @@
  * rather than pooled.
  *
  * `publishContents.ts` holds the question "which rows does a publish reach"
- * and, since it can release a withdrawal, "where does the object need to be
- * re-placed afterwards" — its own module because both stand on their own,
+ * and "where does the object need to be re-placed afterwards" — its own module because both stand on their own,
  * with no dependency on the transaction shell here (no lock, no refusal, no
  * audit row, no scope check). What a run *proposed* — which columns
  * publishing assigns from the run's field rows, and the per-column shapes that
@@ -42,7 +41,7 @@ import type { CheckValue } from '../../db/schema.generated.js';
 import { createError, notFound, Refusal } from '../../middleware/errorHandler.js';
 import type { idParamSchema, publishExperienceBodySchema } from '../../types/index.js';
 import { answeredSourceId, resolveExperienceScope } from './experienceScope.js';
-import { contentsReached, publishContents, placeAfterRelease, pointMovedWithObject, worksPublished } from './publishContents.js';
+import { contentsReached, publishContents, placeAfterRelease, worksPublished } from './publishContents.js';
 import { placementReport } from './placementReport.js';
 import { heldFieldWrites, publicationAssignments, type HeldBefore, type HeldFieldWrites } from './publishHeldFields.js';
 import {
@@ -67,7 +66,7 @@ import { pairAfterCommit } from '../../services/sync/pairingAfterCommit.js';
  * Five shapes, and each names its own intent rather than leaving one
  * inferred from what is missing — see `publishExperienceBodySchema` for why:
  * absent everything is an object publish, `contentsOnly` is every pending
- * content row with the object untouched, `locationIds`/`treasureIds` name
+ * content row with the object untouched, `recordIds`/`treasureIds` name
  * exactly which rows with the object untouched the same way, `fieldsOnly`
  * is the mirror — the object's held fields with its contents untouched — and
  * `heldFields`/`heldParts` narrow that mirror to the held rows named, which is
@@ -77,12 +76,11 @@ import { pairAfterCommit } from '../../services/sync/pairingAfterCommit.js';
 interface PublishRequest {
   /** The membership the card named (#1264); absent, the waiting one is picked. */
   membershipId?: number;
-  locationIds?: number[];
+  recordIds?: number[];
   treasureIds?: number[];
   contentsOnly?: true;
   /**
-   * The object's held fields, and none of its unread contents (#524) — except
-   * the point that is the object's held coordinate moving (#1233, `contentsOf`).
+   * The object's held fields, and none of its unread contents (#524).
    */
   fieldsOnly?: true;
   /**
@@ -90,7 +88,7 @@ interface PublishRequest {
    * object's own fields by name, its parts' by the part the record names.
    *
    * Naming either makes this a fields publish, the way naming ids makes a body a
-   * contents publish: what is written is a held proposal, and the unread points
+   * contents publish: what is written is a held proposal, and the unread parts
    * and works are a different question. What is not named stays open, which is
    * what keeps the card standing for the rest of it.
    */
@@ -137,9 +135,8 @@ function refusedBeforeWriting(
   }
 
   // A `fieldsOnly` publish over an arrival would put an object in front of
-  // readers with every one of its points and works still `pending` — "an object
-  // still in every list with nothing on the map", the failure `locationWriter`'s
-  // deferral machinery exists to prevent, arriving by the one door that skips
+  // readers with every one of its parts and works still `pending` — "an object
+  // still in every list with nothing on the map", arriving by the one door that skips
   // `publishContents`. `publicationAssignments` stamps `verified` and
   // `published_at` regardless, so nothing downstream would catch it. An arrival
   // holds no proposal either — its fields were never refused, they simply have
@@ -191,11 +188,11 @@ interface PublishRefusal {
 /**
  * Publish an experience, every one of its unread contents, or a named subset.
  * POST /api/experiences/:id/publish
- * Body: { contentsOnly?: true, fieldsOnly?: true, locationIds?: number[], treasureIds?: number[],
+ * Body: { contentsOnly?: true, fieldsOnly?: true, recordIds?: number[], treasureIds?: number[],
  *         heldFields?: string[], heldParts?: SelectedPart[], expectedSyncLogId?: number }
  *
  * An empty body publishes the object: its held fields, its own state, and
- * every unread point and work it holds — the arrival case. `contentsOnly` or
+ * every unread part and work it holds — the arrival case. `contentsOnly` or
  * naming either id array makes this a contents publish instead — those rows
  * (all of them, or the named ones) and nothing else, because a visible museum
  * that gained three checked paintings has not thereby been read (ADR-0025
@@ -257,39 +254,26 @@ export async function publishExperience(
 async function contentsReleased(
   client: PoolClient,
   experienceId: number,
-  { fieldsOnly, locationIds, treasureIds, membershipId }: {
-    fieldsOnly?: true; locationIds?: number[]; treasureIds?: number[]; membershipId: number;
+  { fieldsOnly, recordIds, treasureIds, membershipId }: {
+    fieldsOnly?: true; recordIds?: number[]; treasureIds?: number[]; membershipId: number;
   },
-): Promise<{ fieldsOnly?: true; locationIds?: number[]; treasureIds?: number[] }> {
+): Promise<{ fieldsOnly?: true; recordIds?: number[]; treasureIds?: number[] }> {
   if (fieldsOnly) return { fieldsOnly };
-  return contentsReached(client, experienceId, { locationIds, treasureIds, membershipId });
+  return contentsReached(client, experienceId, { recordIds, treasureIds, membershipId });
 }
 
 /**
- * The unread points and works this publish releases, and how many.
- *
- * Everything the body names or implies, except on a fields publish, which
- * leaves the unread contents where they are (#524) — with one point excepted,
- * because it is not a second question: where the publish wrote the object's
- * held coordinate, the unread point that is that same move goes with it
- * (`pointMovedWithObject`), and its withdrawal is released. Otherwise the
- * object's coordinate moves and its pin does not (#1233). Named by id, so no
- * work and no other point rides along.
+ * The unread parts and works this publish releases, and how many: everything
+ * the body names or implies, except on a fields publish, which leaves the
+ * unread contents where they are (#524).
  */
 async function contentsOf(
   client: PoolClient,
   lock: LockedExperience,
-  { fieldsOnly, applied, locationIds, treasureIds, membershipId, decidedBy }: {
-    fieldsOnly?: true; applied: string[]; locationIds?: number[]; treasureIds?: number[]; membershipId: number;
-    decidedBy: number;
-  },
+  { fieldsOnly, recordIds, treasureIds }: { fieldsOnly?: true; recordIds?: number[]; treasureIds?: number[] },
 ): Promise<Awaited<ReturnType<typeof publishContents>>> {
-  if (!fieldsOnly) return publishContents(client, lock, decidedBy, locationIds, treasureIds);
-  const movedPoint = applied.includes('location') ? await pointMovedWithObject(client, lock) : null;
-  // Through the answering membership too (#1290): the pin arrived with the
-  // run whose coordinate it is.
-  if (movedPoint !== null) return publishContents(client, lock, decidedBy, [movedPoint], undefined, membershipId);
-  return { locationsPublished: 0, treasureLinksPublished: 0, treasuresPublished: 0, withdrawalsReleased: 0 };
+  if (fieldsOnly) return { locationsPublished: 0, treasureLinksPublished: 0, treasuresPublished: 0 };
+  return publishContents(client, lock, recordIds, treasureIds);
 }
 
 /**
@@ -453,16 +437,14 @@ async function planHeldAnswer(
 
 /**
  * Place the object again where the publish moved its ground or a part's: a
- * published coordinate, the place's or a part's (ADR-0232 decision 5), or a
- * released withdrawal, a point the source moved now shown at its new place.
+ * published coordinate, the place's or a part's line (ADR-0232 decision 5).
  * Nothing otherwise, so a publish that moves nothing places nothing.
  */
 async function placeWhatMoved(
-  experienceId: number, withdrawalsReleased: number, applied: readonly string[], appliedParts: readonly AppliedPart[],
+  experienceId: number, applied: readonly string[], appliedParts: readonly AppliedPart[],
 ): Promise<Awaited<ReturnType<typeof placeAfterRelease>>> {
   const movesGround = applied.includes('location') || appliedParts.some(part => part.fields.includes('location'));
   if (movesGround) return placeAfterRelease(experienceId, 'Publishing a coordinate of experience %d moved its ground');
-  if (withdrawalsReleased > 0) return placeAfterRelease(experienceId);
   return [];
 }
 
@@ -501,7 +483,7 @@ export async function publishUnderLock(
   alsoUnderLock?: UnderLock,
   { arrivalOnly = false, batchId }: { arrivalOnly?: boolean; batchId?: string } = {},
 ): Promise<{ result?: PublishResult; refusal?: PublishRefusal }> {
-  const { locationIds, treasureIds, contentsOnly: bareContentsOnly, expectedSyncLogId } = body;
+  const { recordIds, treasureIds, contentsOnly: bareContentsOnly, expectedSyncLogId } = body;
   const selection = selectionOf(body);
   // Naming held rows is a fields publish, said once here rather than tested for
   // at each of the three places that ask: the unread points and works are a
@@ -514,11 +496,11 @@ export async function publishUnderLock(
   // endpoint because they are one transaction shape and one audit action; they
   // differ only in whether the experience's own row — its held fields, its
   // state, its pointer — is part of what is answered.
-  const contentsOnly = bareContentsOnly === true || locationIds !== undefined || treasureIds !== undefined;
+  const contentsOnly = bareContentsOnly === true || recordIds !== undefined || treasureIds !== undefined;
   // The pending works `publishContents` will publish, as it decides them
   // (`worksPublished`): none on a fields publish.
   const pendingWorks: WorksToPublish['pending'] =
-    !fieldsOnly && worksPublished(locationIds, treasureIds) ? { treasureIds } : null;
+    !fieldsOnly && worksPublished(recordIds, treasureIds) ? { treasureIds } : null;
 
   const client = await pool.connect();
   let unusable: Error | undefined;
@@ -609,7 +591,7 @@ export async function publishUnderLock(
 
     // The rows this publish releases, read before anything below changes
     // which membership they are asked through (contentsReleased).
-    const release = await contentsReleased(client, experienceId, { fieldsOnly, locationIds, treasureIds, membershipId });
+    const release = await contentsReleased(client, experienceId, { fieldsOnly, recordIds, treasureIds, membershipId });
 
     if (!contentsOnly) {
       const pointer = (before.pending_change_sync_log_id as number | null) ?? null;
@@ -690,11 +672,8 @@ export async function publishUnderLock(
     // being the same act as releasing twelve checked paintings. Nothing else in
     // the transaction changes — the object's state, its pointer and its trail are
     // written the same way, because what was answered *was* the object.
-    //
-    // One point is the exception (`contentsOf`): the one that is the object's
-    // own coordinate moving.
-    const contents = await contentsOf(client, locked.lock, { ...release, applied, membershipId, decidedBy: userId });
-    const { locationsPublished, treasureLinksPublished, treasuresPublished, withdrawalsReleased } = contents;
+    const contents = await contentsOf(client, locked.lock, release);
+    const { locationsPublished, treasureLinksPublished, treasuresPublished } = contents;
 
     await logCurationAct(client, {
       experienceId, curatorId: userId, action: 'published', regionId: logRegionId,
@@ -720,10 +699,6 @@ export async function publishUnderLock(
         locations: locationsPublished,
         treasureLinks: treasureLinksPublished,
         treasures: treasuresPublished,
-        // A reader asking why a pin moved has this row and nothing else: the run
-        // that proposed the move is a different row in a different table, and says
-        // nothing about when it took effect.
-        withdrawalsReleased,
       },
     });
     await alsoUnderLock?.(client, locked.lock);
@@ -732,9 +707,8 @@ export async function publishUnderLock(
 
     // Placement runs here and nowhere else in this endpoint, and only for a
     // publish that moved the place's ground or a part's: a published coordinate,
-    // the place's or a part's (ADR-0232 decision 5: a place is placed by its
-    // coordinate, outline and line), or a released withdrawal (a point the
-    // source moved, now shown at its new place). Which of the place's regions a
+    // the place's or a part's line (ADR-0232 decision 5: a place is placed by
+    // its coordinate, outline and line). Which of the place's regions a
     // reader finds it in also changes when a record turns from unread to read,
     // and the trigger on the record's gate refreshes that in this transaction
     // (`place_regions_follow_changed_records()`, ADR-0197), from where the ground was
@@ -748,7 +722,7 @@ export async function publishUnderLock(
     // After the COMMIT and off this client, since `assignRegionsForExperiences`
     // opens a transaction of its own.
     const { placementFailed, placementFailedWorldViews } = placementReport(
-      await placeWhatMoved(experienceId, withdrawalsReleased, applied, appliedParts));
+      await placeWhatMoved(experienceId, applied, appliedParts));
 
     // Every key is written into this literal, the optional ones as `undefined`
     // (which JSON drops) rather than spread in from a conditional object:
@@ -769,7 +743,6 @@ export async function publishUnderLock(
         locationsPublished,
         treasureLinksPublished,
         treasuresPublished,
-        withdrawalsReleased,
         // Both from one condition, so the flag and the list travel together or
         // not at all (see `placementFailedWorldViews` in the schema).
         placementFailed,

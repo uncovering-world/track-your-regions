@@ -66,9 +66,9 @@ const ground = async (place: number) => (await pool.query<{
 /** A place at `lon`, its kind record in `kind` under `item`, of `type`, reporting no point of its own. */
 async function place(id: number, source: number, item: string, name: string, lon: number, type: string | null): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint($5, 59.939), 4326))`,
-    [id, source, item, name, lon],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, 59.939), 4326))`,
+    [id, name, lon],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, type, admission, curation_state, published_at)
@@ -80,9 +80,9 @@ async function place(id: number, source: number, item: string, name: string, lon
 /** A component of `whole` under `reference`, 100 m apart from the next. */
 async function component(id: number, reference: string, lon: number, whole = SITE): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint($5, 59.939), 4326))`,
-    [id, HERITAGE, `part:${id}`, `Component ${reference} (fixture)`, lon],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, 59.939), 4326))`,
+    [id, `Component ${reference} (fixture)`, lon],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, whole_id, source_id, external_id) VALUES ($1, $2, $3, $4)`,
@@ -161,8 +161,8 @@ describe("a curator's shape for a place", () => {
 
   it('refuses a point for a place that holds no coordinate at all', async () => {
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name) VALUES ($1, $2, 'Q9478001', 'A place with no point (fixture)')`,
-      [GONE, SQUARES],
+      `INSERT INTO experiences (id, name) VALUES ($1, 'A place with no point (fixture)')`,
+      [GONE],
     );
     expect(await ground(GONE)).toMatchObject({ shape: 'none', located: false });
 
@@ -214,9 +214,9 @@ describe("a curator's shape for a place", () => {
     await place(MAMAN, PUBLIC_ART, 'Q9480001', 'Maman (fixture)', 30.33, 'sculpture');
     const key = 'Q9480001$00000000-0000-0000-0000-000000009481';
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       VALUES ($1, $2, $3, 'Bilbao', ST_SetSRID(ST_MakePoint(-2.934, 43.268), 4326))`,
-      [BILBAO, PUBLIC_ART, key],
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'Bilbao', ST_SetSRID(ST_MakePoint(-2.934, 43.268), 4326))`,
+      [BILBAO],
     );
     await pool.query(
       `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, part_role) VALUES ($1, $2, $3, $4, 'copy')`,

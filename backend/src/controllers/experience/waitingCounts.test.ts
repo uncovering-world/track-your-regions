@@ -23,7 +23,7 @@ vi.mock('../../db/index.js', () => ({
 
 import { pool } from '../../db/index.js';
 import {
-  waitingCountsBySource, arrivalWaitingSql, heldWaitingSql, contentsWaitingSql,
+  waitingCountsBySource, arrivalWaitingSql, heldWaitingSql, contentsWaitingSql, partRecordsReachedSql,
 } from './waitingCounts.js';
 
 const mockedQuery = pool.query as unknown as ReturnType<typeof vi.fn>;
@@ -99,12 +99,13 @@ describe('the waiting predicates', () => {
     expect(sql.replace(/\s+/g, ' ')).toContain(tidyLabelSql("(c->'item'->>'name')"));
   });
 
-  it('asks both content axes, and only about points the source still offers', () => {
+  it('asks both content axes, and only about parts whose line the list still gives', () => {
     const sql = contentsWaitingSql();
     // A visible membership: an unread one is itself an arrival, counted once above.
     expect(sql).toContain("m.curation_state <> 'pending'");
-    expect(sql).toContain('el.missing_since IS NULL');
-    expect(sql).toContain("el.curation_state = 'pending'");
+    // The parts by their records in the whole, unread and still listed.
+    expect(sql).toContain(partRecordsReachedSql('e.id', 'm.id', 'unread'));
+    expect(sql).toContain('pr.missing_since IS NULL');
     // Two tables, because a link's state and its work's state are independent —
     // a work reviewed in one venue and unread in another has to count.
     expect(sql).toContain("et.curation_state = 'pending'");

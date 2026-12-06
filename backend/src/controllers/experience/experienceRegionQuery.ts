@@ -71,7 +71,7 @@ export function rowColumnsSql(
   return `
       SELECT
         e.id,
-        e.external_id,
+        m.external_id,
         e.name,
         e.subtitle,
         e.description,

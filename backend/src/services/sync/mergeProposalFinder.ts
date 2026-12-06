@@ -65,7 +65,7 @@ import { logCurationActs } from '../../db/curationLogWriter.js';
 import { KINDS, MEMBERSHIPS } from '../../db/membership.js';
 import { inscribedAreaSql } from '../../db/inscription.js';
 import { hasPinSql, hideLostSql, placeOrPartOfferedSql } from '../../db/readerPredicates.js';
-import { partOfNameSql } from '../../db/placePoints.js';
+import { partOfNameSql } from '../../db/placeWholes.js';
 import { BEST } from './subset/entities.js';
 
 /** The reach every place has. */

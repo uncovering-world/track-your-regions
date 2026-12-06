@@ -19,7 +19,7 @@ import { createError, failure, notFound } from '../../middleware/errorHandler.js
 import { commonsPicturesNear, NEARBY_RADIUS_M } from '../../services/sync/commonsNearby.js';
 import type { idParamSchema } from '../../types/index.js';
 import { resolveExperienceScope } from './experienceScope.js';
-import { answeringPlaceOfSql } from '../../db/placePoints.js';
+import { answeringPlaceOfSql } from '../../db/placeWholes.js';
 
 export async function getNearbyPictures(
   { params: { id }, caller }: { params: z.output<typeof idParamSchema>; caller: Express.User },

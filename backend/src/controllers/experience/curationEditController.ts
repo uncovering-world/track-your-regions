@@ -19,7 +19,7 @@ import {
 } from '../../types/urlSafety.js';
 import { lockExperience, pinShape, updateExperienceColumns, type LockedExperience } from '../../db/experienceWriter.js';
 import type { CheckValue } from '../../db/schema.generated.js';
-import { followTheirPoints } from '../../db/partFieldsWriter.js';
+import { followTheirRecords } from '../../db/partFieldsWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { CURATOR_SOURCE_ID, MEMBERSHIPS, shownMembershipSql } from '../../db/membership.js';
 import { setTypeOnSourceMembership, typeClaimedBy } from './membershipWriter.js';
@@ -521,8 +521,8 @@ export async function editExperience(
         || Object.keys(editedLines(placePayload)).length > 0 || payload.makers !== undefined) {
       await updateExperienceColumns(client, locked.lock, built.assignments, built.values);
       // A part named for its article, or a site's part named for the site, is
-      // named anew with what the edit changed (`followTheirPoints`).
-      await followTheirPoints(client, locked.lock, null);
+      // named anew with what the edit changed (`followTheirRecords`).
+      await followTheirRecords(client, locked.lock, null);
     }
     // After the columns, whose write sets `curated_fields` as it stood before
     // this edit: the shape's write may claim the coordinate it gives up, and

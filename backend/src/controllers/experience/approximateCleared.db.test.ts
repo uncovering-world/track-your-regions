@@ -1,7 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
-import { writeExperienceLocations } from '../../services/sync/locationWriter.js';
+import { writeComponentLines } from '../../services/sync/componentLineWriter.js';
 import { correctPlace } from '../../db/experienceWriter.js';
 import { pinRoughSql } from '../../db/placePins.js';
 
@@ -16,6 +16,7 @@ const UNESCO = 1;
 const SHARED = { lon: 44.2951388889, lat: 40.1593055556 };
 
 async function clear(): Promise<void> {
+  await pool.query('DELETE FROM experiences WHERE id IN (SELECT part_id FROM experience_parts WHERE whole_id = $1)', [SITE]);
   await pool.query('DELETE FROM experiences WHERE id = $1', [SITE]);
 }
 
@@ -30,18 +31,18 @@ const partOf = (ref: string) => pool.query<{ id: number; approximate: string | n
 beforeEach(async () => {
   await clear();
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, '9854', 'Echmiatsin fixture', ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
-    [SITE, UNESCO, SHARED.lon, SHARED.lat],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Echmiatsin fixture', ST_SetSRID(ST_MakePoint($2, $3), 4326))`,
+    [SITE, SHARED.lon, SHARED.lat],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
      SELECT $1, s.kind_id, s.id, '9854', 'verified', NOW() FROM experience_sources s WHERE s.id = $2`,
     [SITE, UNESCO],
   );
-  await writeExperienceLocations(SITE, [
-    { externalRef: '1011-001', name: 'Mother Cathedral of Echmiatsin', ...SHARED },
-    { externalRef: '1011-003', name: 'Cemetery of Congregation', ...SHARED },
+  await writeComponentLines(SITE, [
+    { ref: '1011-001', name: 'Mother Cathedral of Echmiatsin', ...SHARED },
+    { ref: '1011-003', name: 'Cemetery of Congregation', ...SHARED },
   ], { syncLogId: null, sourceId: UNESCO });
 });
 

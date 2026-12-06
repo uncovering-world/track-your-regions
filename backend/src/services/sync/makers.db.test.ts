@@ -25,7 +25,10 @@ const params = (sourceId: number, externalId: string, name: string): ExperienceU
 });
 
 async function clear(): Promise<void> {
-  await pool.query('DELETE FROM experiences WHERE id = $1 OR external_id = $2', [PLACE, PLACE_QID]);
+  await pool.query(
+    'DELETE FROM experiences WHERE id = $1 OR id IN (SELECT experience_id FROM source_records WHERE external_id = $2)',
+    [PLACE, PLACE_QID],
+  );
 }
 
 async function sourceNamed(name: string): Promise<{ id: number; kind_id: number }> {
@@ -41,9 +44,9 @@ beforeEach(async () => {
   artMuseums = art.id;
   archaeology = arch.id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, 'Fixture Memorial', ST_SetSRID(ST_MakePoint(2.3376, 48.8606), 4326))`,
-    [PLACE, artMuseums, PLACE_QID],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Fixture Memorial', ST_SetSRID(ST_MakePoint(2.3376, 48.8606), 4326))`,
+    [PLACE],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)

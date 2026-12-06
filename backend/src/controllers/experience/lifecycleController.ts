@@ -26,8 +26,7 @@ import { createError, notFound, Refusal } from '../../middleware/errorHandler.js
 import { loggedRegion } from '../../middleware/auth.js';
 import type { experienceAdmissionBodySchema, idParamSchema, placeStateBodySchema } from '../../types/index.js';
 import { answeredSourceId, resolveExperienceScope } from './experienceScope.js';
-import { contentsReached, publishContents, placeAfterRelease } from './publishContents.js';
-import { placementReport } from './placementReport.js';
+import { contentsReached, publishContents } from './publishContents.js';
 import { answerAdmissionOnMembership, answerListings } from './membershipWriter.js';
 import { pairAfterCommit } from '../../services/sync/pairingAfterCommit.js';
 import { answerKindListingUnderLock, sourcedDay, type ListingDay } from './kindListingController.js';
@@ -259,29 +258,27 @@ export async function answerStateUnderLock(
  * one of its pending rows.
  */
 async function publishArrivalContents(
-  client: PoolClient, lock: LockedExperience, reach: { locationIds?: number[]; treasureIds?: number[] } | null,
-  decidedBy: number,
+  client: PoolClient, lock: LockedExperience, reach: { recordIds?: number[]; treasureIds?: number[] } | null,
 ): Promise<{
   locationsPublished: number;
   treasureLinksPublished: number;
   treasuresPublished: number;
-  withdrawalsReleased: number;
 }> {
   if (reach === null) {
-    return { locationsPublished: 0, treasureLinksPublished: 0, treasuresPublished: 0, withdrawalsReleased: 0 };
+    return { locationsPublished: 0, treasureLinksPublished: 0, treasuresPublished: 0 };
   }
   // Un-refusing an arrival is a publication (ADR-0025 § 4.5), and a publication
   // takes everything that arrived with the object, not only its own fields —
   // otherwise the button says "Put back" and the curator watches the museum
   // appear with no pin and no works, because nothing else here ever moves a
-  // point or a link off `pending`. `publishContents` is `publishController.ts`'s
+  // part or a link off `pending`. `publishContents` is `publishController.ts`'s
   // own answer to "which rows does a publish reach", shared rather than copied
   // so the two can never answer that question differently again: a
   // hand-written twin here would not have gained the `missing_since IS NULL`
   // guard the shared one already carries. By id, the rows the arrival's
   // section drew (`contentsReached`, #1290), read before the arrival was made
   // offered: another kind's rows under the same place stay that kind's.
-  return publishContents(client, lock, decidedBy, reach.locationIds, reach.treasureIds);
+  return publishContents(client, lock, reach.recordIds, reach.treasureIds);
 }
 
 /**
@@ -405,7 +402,6 @@ export async function answerAdmissionUnderLock(
   let locationsPublished = 0;
   let treasureLinksPublished = 0;
   let treasuresPublished = 0;
-  let withdrawalsReleased = 0;
   try {
     await client.query('BEGIN');
 
@@ -509,27 +505,13 @@ export async function answerAdmissionUnderLock(
       admitted, pin, publishes, curated,
     });
 
-    ({ locationsPublished, treasureLinksPublished, treasuresPublished, withdrawalsReleased } =
-      await publishArrivalContents(client, locked.lock, reach, userId));
+    ({ locationsPublished, treasureLinksPublished, treasuresPublished } =
+      await publishArrivalContents(client, locked.lock, reach));
 
-    // No placement for the admission columns themselves. Placement's insert
-    // predicate is the `offeredLocationSql` pair — still offered, and not gone
-    // from the world (ADR-0026) — and nothing else: it filters
-    // neither `curation_state` nor `admission`, so a refused row was placed
-    // exactly like any other one the moment its location landed, and
-    // un-refusing it moves no geometry, no point and no membership by itself.
-    // Verified on 2026-08-11 against a same-day clone of the live
-    // `track_regions`: `SELECT count(*) FROM experience_regions WHERE
-    // experience_id = <a refused row>` returned the same non-zero count as an
-    // admitted row's, confirming the row was already placed. "Un-refusing
-    // should re-place" is the intuitive answer and the wrong one — for the
-    // admission columns.
-    //
-    // `publishArrivalContents` above is a different story: nothing about a row
-    // being refused stops a later sync run deferring a withdrawal on one of
-    // its locations, so an override that publishes an arrival's contents can
-    // release one exactly as `publishController.ts`'s own publish can — same
-    // unit, same consequence, so it gets the same follow-up below.
+    // No placement: an admission verdict moves no ground, and the parts it
+    // publishes were placed already, unread as they were (ADR-0025 decision
+    // 5); which of the place's regions a reader finds it in follows the
+    // records' gate in this transaction (`refresh_place_regions()`, ADR-0197).
 
     // The membership answered (#1264), so a kept-out card reads its own
     // decision and note rather than the place's latest.
@@ -539,7 +521,7 @@ export async function answerAdmissionUnderLock(
       details: {
         why: ruleSaid, note: note ?? null, published: publishes, pinned: pin,
         locations: locationsPublished, treasureLinks: treasureLinksPublished,
-        treasures: treasuresPublished, withdrawalsReleased,
+        treasures: treasuresPublished,
       },
     });
 
@@ -550,8 +532,6 @@ export async function answerAdmissionUnderLock(
   } finally {
     client.release(unusable);
   }
-
-  const placementFields = await placeAfterAdmissionRelease(experienceId, withdrawalsReleased);
 
   return { result: {
     experienceId,
@@ -579,28 +559,7 @@ export async function answerAdmissionUnderLock(
     locationsPublished,
     treasureLinksPublished,
     treasuresPublished,
-    withdrawalsReleased,
-    ...placementFields,
   } };
-}
-
-/**
- * Place the object again if publishing its contents released a withdrawal,
- * and fold the outcome into the response.
- *
- * Split out on its own for the same reason `publishArrivalContents` is: one
- * more branch inline in `setExperienceAdmission` is the difference between
- * the function reading as a sequence of decisions and reading as a maze of
- * them. Run after `setExperienceAdmission`'s own `try`/`finally` has released
- * the client — after the COMMIT and off it, since `assignRegionsForExperiences`
- * opens a transaction of its own, the same reason `publishController.ts`
- * places after its own COMMIT rather than inside the transaction it just
- * closed.
- */
-async function placeAfterAdmissionRelease(
-  experienceId: number, withdrawalsReleased: number,
-): Promise<Pick<AdmissionResult, 'placementFailed' | 'placementFailedWorldViews'>> {
-  return placementReport(withdrawalsReleased === 0 ? [] : await placeAfterRelease(experienceId));
 }
 
 /**

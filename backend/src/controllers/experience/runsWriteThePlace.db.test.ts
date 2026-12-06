@@ -1,16 +1,16 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { upsertExperienceRecord, type ExperienceUpsertParams } from '../../services/sync/experienceUpsert.js';
-import { writeExperienceLocations } from '../../services/sync/locationWriter.js';
+import { writeComponentLines } from '../../services/sync/componentLineWriter.js';
 import { mergePlaces, undoMerge } from './placeMerge.js';
 
 /**
- * A run writes the place and its record, never a point (#2652), against
+ * A run writes the place and its record (#2652), against
  * PostgreSQL, on the places the slice was checked by:
  *
  * - Haghpat Monastery, a part of site 405 whose component record carries the
  *   monastery's item, and its Places of worship record: one place, by the item;
- * - Cologne Cathedral, a World Heritage site of one point and a place of
+ * - Cologne Cathedral, a World Heritage site of one line and a place of
  *   worship on one item: one place, two kinds;
  * - the Cave of Altamira, two records 752 m apart on two places, merged and the
  *   merge undone: each place keeps its own coordinate throughout.
@@ -20,8 +20,8 @@ import { mergePlaces, undoMerge } from './placeMerge.js';
 
 const HAGHPAT_SITE = 9405;
 const HAGHPAT_ITEM = 'Q9405001';
-const HAGHPAT = { name: 'Haghpat Monastery', externalRef: '9405-001', lon: 44.71194, lat: 41.09389 };
-const SANAHIN = { name: 'Sanahin Monastery', externalRef: '9405-002', lon: 44.66556, lat: 41.08722 };
+const HAGHPAT = { name: 'Haghpat Monastery', ref: '9405-001', lon: 44.71194, lat: 41.09389 };
+const SANAHIN = { name: 'Sanahin Monastery', ref: '9405-002', lon: 44.66556, lat: 41.08722 };
 const COLOGNE = 9292;
 const COLOGNE_ITEM = 'Q9292001';
 const DOM = { lon: 6.958, lat: 50.9413 };
@@ -64,20 +64,13 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM users WHERE uuid = $1', [CURATOR]);
 }
 
-/** The places that hold a record of `item`, and how many points any of them was given by a record of another source than World Heritage. */
-async function placesOf(item: string): Promise<{ places: number[]; foreignPoints: number }> {
-  const places = (await pool.query<{ id: number }>(
+/** The places that hold a record of `item`. */
+async function placesOf(item: string): Promise<number[]> {
+  return (await pool.query<{ id: number }>(
     `SELECT DISTINCT rec.experience_id AS id FROM source_records rec
       WHERE rec.external_id = $1 OR rec.wikidata_items @> ARRAY[$1]::text[] ORDER BY 1`,
     [item],
   )).rows.map(row => row.id);
-  const points = (await pool.query<{ n: number }>(
-    `SELECT count(*)::int AS n FROM experience_location_placements pl
-       JOIN source_records rec ON rec.id = pl.membership_id
-      WHERE rec.experience_id = ANY($1) AND rec.source_id NOT IN (1, 10)`,
-    [places],
-  )).rows[0].n;
-  return { places, foreignPoints: points };
 }
 
 async function coordinate(id: number): Promise<{ lon: number; lat: number }> {
@@ -103,25 +96,25 @@ afterAll(async () => {
   await pool.end();
 });
 
-describe('a run joins the place an item names, and writes no point on it', () => {
+describe('a run joins the place an item names', () => {
   it('makes Haghpat Monastery and its component of site 405 one place, by the item', async () => {
     const heritage = sources['UNESCO World Heritage Sites'];
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       VALUES ($1, $2, '9405', 'Monasteries of Haghpat and Sanahin (fixture)', ST_SetSRID(ST_MakePoint(44.69, 41.09), 4326))`,
-      [HAGHPAT_SITE, heritage.id],
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'Monasteries of Haghpat and Sanahin (fixture)', ST_SetSRID(ST_MakePoint(44.69, 41.09), 4326))`,
+      [HAGHPAT_SITE],
     );
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
        VALUES ($1, $2, $3, '9405', 'auto', NOW())`,
       [HAGHPAT_SITE, heritage.kind_id, heritage.id],
     );
-    await writeExperienceLocations(HAGHPAT_SITE, [HAGHPAT, SANAHIN], { syncLogId: null, sourceId: heritage.id });
+    await writeComponentLines(HAGHPAT_SITE, [HAGHPAT, SANAHIN], { syncLogId: null, sourceId: heritage.id });
     await pool.query(
       'UPDATE source_records SET wikidata_items = ARRAY[$3] WHERE whole_id = $1 AND source_id = 10 AND external_id = $2',
-      [HAGHPAT_SITE, HAGHPAT.externalRef, HAGHPAT_ITEM],
+      [HAGHPAT_SITE, HAGHPAT.ref, HAGHPAT_ITEM],
     );
-    const part = (await placesOf(HAGHPAT_ITEM)).places;
+    const part = await placesOf(HAGHPAT_ITEM);
     expect(part).toHaveLength(1);
 
     const outcome = await upsertExperienceRecord(
@@ -129,7 +122,7 @@ describe('a run joins the place an item names, and writes no point on it', () =>
     );
 
     expect(outcome.experienceId).toBe(part[0]);
-    expect(await placesOf(HAGHPAT_ITEM)).toEqual({ places: part, foreignPoints: 0 });
+    expect(await placesOf(HAGHPAT_ITEM)).toEqual(part);
     const view = await pool.query<{ lon: number }>(
       'SELECT ST_X(reported_location) AS lon FROM source_records WHERE experience_id = $1 AND source_id = $2',
       [part[0], sources['Places of worship'].id],
@@ -140,9 +133,9 @@ describe('a run joins the place an item names, and writes no point on it', () =>
   it('makes Cologne Cathedral one place of two kinds, at one coordinate', async () => {
     const heritage = sources['UNESCO World Heritage Sites'];
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       VALUES ($1, $2, '9292', 'Cologne Cathedral (fixture)', ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
-      [COLOGNE, heritage.id, DOM.lon, DOM.lat],
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'Cologne Cathedral (fixture)', ST_SetSRID(ST_MakePoint($2, $3), 4326))`,
+      [COLOGNE, DOM.lon, DOM.lat],
     );
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, wikidata_items, curation_state, published_at,
@@ -150,15 +143,15 @@ describe('a run joins the place an item names, and writes no point on it', () =>
        VALUES ($1, $2, $3, '9292', ARRAY[$4], 'auto', NOW(), ST_SetSRID(ST_MakePoint($5, $6), 4326))`,
       [COLOGNE, heritage.kind_id, heritage.id, COLOGNE_ITEM, DOM.lon, DOM.lat],
     );
-    // The site's one point, which the registry reads its item by.
-    await writeExperienceLocations(COLOGNE, [{ name: null, externalRef: null, ...DOM }], { syncLogId: null, sourceId: heritage.id });
+    // The site's one line, its record of itself.
+    await writeComponentLines(COLOGNE, [{ name: null, ref: '9292', ...DOM }], { syncLogId: null, sourceId: heritage.id });
 
     const outcome = await upsertExperienceRecord(
       worshipRecord(COLOGNE_ITEM, { lon: DOM.lon + 0.0003, lat: DOM.lat }, 'Cologne Cathedral'), { syncLogId: null },
     );
 
     expect(outcome.experienceId).toBe(COLOGNE);
-    expect(await placesOf(COLOGNE_ITEM)).toEqual({ places: [COLOGNE], foreignPoints: 0 });
+    expect(await placesOf(COLOGNE_ITEM)).toEqual([COLOGNE]);
     const kinds = await pool.query<{ kind_id: number }>(
       'SELECT kind_id FROM source_records WHERE experience_id = $1 AND kind_id IS NOT NULL ORDER BY kind_id', [COLOGNE],
     );
@@ -174,9 +167,9 @@ describe('a run joins the place an item names, and writes no point on it', () =>
 describe('a merge and its undo move records, never a coordinate', () => {
   async function altamira(id: number, source: string, at: { lon: number; lat: number }): Promise<void> {
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       VALUES ($1, $2, $3, 'Cave of Altamira (fixture)', ST_SetSRID(ST_MakePoint($4, $5), 4326))`,
-      [id, sources[source].id, `${ALTAMIRA_ITEM}-${id}`, at.lon, at.lat],
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'Cave of Altamira (fixture)', ST_SetSRID(ST_MakePoint($2, $3), 4326))`,
+      [id, at.lon, at.lat],
     );
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at, reported_location)
@@ -202,8 +195,6 @@ describe('a merge and its undo move records, never a coordinate', () => {
     expect((await coordinate(ALTAMIRA_ART)).lon).toBeCloseTo(ROUNDED.lon, 6);
     expect((await coordinate(ALTAMIRA_DIG)).lon).toBeCloseTo(PRECISE.lon, 6);
     expect(await views()).toEqual({ [art]: [ALTAMIRA_ART, ROUNDED.lon], [dig]: [ALTAMIRA_ART, PRECISE.lon] });
-    const points = await pool.query('SELECT 1 FROM experience_locations WHERE experience_id = ANY($1)', [[ALTAMIRA_ART, ALTAMIRA_DIG]]);
-    expect(points.rowCount).toBe(0);
 
     const undone = await undoMerge(merged.result!.mergeId, curator);
 

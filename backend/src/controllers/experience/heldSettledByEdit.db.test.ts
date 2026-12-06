@@ -81,8 +81,8 @@ beforeEach(async () => {
     `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'An admin', 'admin') RETURNING id`, [ADMIN],
   )).rows[0].id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, subtitle, location)
-     VALUES ($1, 6, 'Q9470001', 'Tree of Sadness (fixture)', 'A memorial.',
+    `INSERT INTO experiences (id, name, subtitle, location)
+     VALUES ($1, 'Tree of Sadness (fixture)', 'A memorial.',
              ST_SetSRID(ST_MakePoint(44.6, 43.18), 4326))`,
     [PLACE],
   );

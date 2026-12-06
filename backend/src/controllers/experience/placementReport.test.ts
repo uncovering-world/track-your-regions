@@ -23,7 +23,6 @@ describe('placementReport', () => {
     const answer = {
       experienceId: 6205, curationState: 'verified', appliedFields: [], claimedFieldsSkipped: [], appliedParts: [],
       fromSyncLogId: null, heldLeftOpen: 0, locationsPublished: 1, treasureLinksPublished: 0, treasuresPublished: 0,
-      withdrawalsReleased: 1,
     };
     for (const failures of [[], [{ worldViewId: 5, worldViewName: 'Administrative' }]]) {
       expect(PublishResult.safeParse({ ...answer, ...placementReport(failures) }).success).toBe(true);

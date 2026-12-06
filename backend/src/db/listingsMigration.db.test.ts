@@ -34,9 +34,9 @@ afterAll(async () => {
 
 async function place(client: PoolClient, id: number, sourceName: string, key: string): Promise<number> {
   await client.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1, s.id, $2, 'Fixture place', ST_SetSRID(ST_MakePoint(-2.99, 53.4), 4326) FROM experience_sources s WHERE s.name = $3`,
-    [id, key, sourceName],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Fixture place', ST_SetSRID(ST_MakePoint(-2.99, 53.4), 4326))`,
+    [id],
   );
   return (await client.query<{ id: number }>(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)

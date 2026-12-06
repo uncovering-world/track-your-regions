@@ -89,8 +89,6 @@ export interface QueueRow {
   counted_works_total?: number | null;
   sync_log_id?: number | null;
   pending_locations?: number;
-  pending_moved_locations?: number;
-  coordinates_move_point_id?: number | null;
   pending_treasures?: number;
   pending_treasures_on_show?: number;
   pending_points?: PendingPoint[];
@@ -171,7 +169,6 @@ function heldPartOf(part: StoredPart): HeldPart {
     item: { name: part.item.name, ref: part.item.ref },
     storedName: part.storedName,
     fields: part.fields.map(changedFieldOf),
-    locationId: part.locationId,
     curatedFields: part.curatedFields,
     latitude: part.latitude,
     longitude: part.longitude,
@@ -242,8 +239,6 @@ export function queueItemOf(row: QueueRow): ReviewQueueItem {
     counted_works_total: row.counted_works_total,
     sync_log_id: row.sync_log_id,
     pending_locations: row.pending_locations,
-    pending_moved_locations: row.pending_moved_locations,
-    coordinates_move_point_id: row.coordinates_move_point_id,
     pending_treasures_on_show: row.pending_treasures_on_show,
     pending_treasures: row.pending_treasures,
     pending_points: row.pending_points,

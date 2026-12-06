@@ -124,7 +124,6 @@ const heldByNoRegion: CatalogueAssertion = {
     + 'adds the object to the right one by hand.',
   sql: `SELECT e.id AS experience_id,
                e.name AS experience_name,
-               e.external_id AS external_id,
                near.suggestions
           FROM experiences e
           LEFT JOIN LATERAL (${nearestLeavesSql}) near ON true
@@ -137,7 +136,7 @@ const heldByNoRegion: CatalogueAssertion = {
     const near = Array.isArray(row.suggestions) && row.suggestions.length
       ? (row.suggestions as AssertionRow[]).map(suggestion).join('; ')
       : `no region within ${distance(SUGGEST_WITHIN_M)}`;
-    return `${text(row, 'experience_name')} (${text(row, 'external_id')}): in no region; `
+    return `${text(row, 'experience_name')}: in no region; `
       + `${near} (experience ${count(row, 'experience_id')})`;
   },
 };
@@ -196,7 +195,8 @@ const placeRegionsOutOfStep: CatalogueAssertion = {
  * whole lacks, or a leaf whose offered flag says otherwise.
  *
  * Nothing writes `whole_leaves` but `refresh_whole_leaves()`, which the
- * triggers on a part relation and a point's state call (ADR-0206); a write
+ * triggers on a part relation, a record in a whole and a place's standing call
+ * (ADR-0206); a write
  * that skipped them (a trigger disabled for a bulk load) leaves a whole
  * counting a place that is no longer under it, missing one that is, or
  * counting a place as shown that readers are not shown. The expected rows are

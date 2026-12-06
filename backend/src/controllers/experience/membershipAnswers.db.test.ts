@@ -62,11 +62,10 @@ beforeEach(async () => {
   );
   userId = user.rows[0].id;
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT v.id, s.id, v.qid, v.name, ST_SetSRID(ST_MakePoint(12.48278, 41.89306), 4326)
-       FROM (VALUES ($1::int, $2::text, 'Capitoline Museums'), ($3::int, $2 || '-other', 'Another place')) AS v(id, qid, name)
-       CROSS JOIN experience_sources s WHERE s.name = 'Art Museums'`,
-    [CAPITOLINE, QID, OTHER_PLACE],
+    `INSERT INTO experiences (id, name, location)
+     SELECT v.id, v.name, ST_SetSRID(ST_MakePoint(12.48278, 41.89306), 4326)
+       FROM (VALUES ($1::int, 'Capitoline Museums'), ($2::int, 'Another place')) AS v(id, name)`,
+    [CAPITOLINE, OTHER_PLACE],
   );
   artMembership = await insertMembership(CAPITOLINE, 'Art Museums', 'auto', QID);
   archaeologyMembership = await insertMembership(CAPITOLINE, 'Archaeology', 'pending', QID);

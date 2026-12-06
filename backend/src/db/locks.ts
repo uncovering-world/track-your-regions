@@ -29,11 +29,11 @@
  * one.
  *
  * Who it binds, exactly: **a transaction that locks a row of an existing object's
- * contents** — `experience_locations` or `experience_treasures`. Those are the
- * rows a lock-holder waits for, so they are the ones that can be the far side of
- * a cycle. Under it: every curator write that answers, corrects or publishes a
- * point or a work, and the sync's location writer, whose transaction is the
- * longest of them.
+ * contents** — a serial site's part records or `experience_treasures`. Those
+ * are the rows a lock-holder waits for, so they are the ones that can be the
+ * far side of a cycle. Under it: every curator write that answers, corrects or
+ * publishes a part or a work, and a World Heritage site's line writer, whose
+ * transaction is the longest of them.
  *
  * What sits outside it is named rather than counted — a count above a list is
  * what goes stale when something joins the list below, which is how this
@@ -143,7 +143,7 @@
  * - `parts_follow_records()` writes `experience_parts` from inside a write of
  *   a record in a whole (ADR-0198), so the refresh a part relation sets off
  *   runs in that record writer's transaction, after its object locks: the
- *   World Heritage run's `part_site_components()` under the site's lock,
+ *   World Heritage run's `writeComponentLines` under the site's lock,
  *   which writes no `experience_regions` row before it, and a merge or its
  *   undo, whose record moves remake relations of both places, of the parts of
  *   either and of the wholes either is a part of. The merge takes the keys of
@@ -172,8 +172,8 @@
  * **Then the mode: `FOR NO KEY UPDATE`, not `FOR UPDATE`.** It self-conflicts, so
  * two writers on one object still serialise, and it still blocks an UPDATE or a
  * DELETE of the row — but it does *not* conflict with the `FOR KEY SHARE` a
- * foreign key takes on the parent, which is what an INSERT into
- * `experience_locations` needs while its own transaction holds the object. No
+ * foreign key takes on the parent, which is what an INSERT of a record or a
+ * link needs while its own transaction holds the object. No
  * writer here changes a key column of `experiences`, so nothing gives up anything
  * it had.
  *

@@ -1,7 +1,7 @@
 /**
  * A curator's verdict on a part's line the World Heritage list stopped giving
  * (ADR-0216): the withdrawn card's three answers, asked of the part's record
- * in its whole rather than of a stored point.
+ * in its whole.
  *
  * - *former*: the list no longer lists the part. Written on the record's
  *   listing (`answerListings`), which then keeps the part off the map.
@@ -14,8 +14,10 @@
  *   still stands, not that the list gives it, so the record keeps its mark and
  *   the card asks again.
  *
- * The same three answers on a withdrawn point of any other place are
- * `locationStateController.ts`'s, until the runs stop writing points (#2652).
+ * Its own file rather than another verdict inside `lifecycleController.ts`:
+ * the subject is a part's record in its whole, under two locks, and the flag
+ * is the opposite of the place's — *former* keeps the record's mark, which is
+ * what keeps the part off the map (ADR-0026 decision 7).
  */
 
 import type { PoolClient } from 'pg';
@@ -31,10 +33,40 @@ import { lockPlaces, type LockedExperience } from '../../db/experienceWriter.js'
 import { END_NOT_KNOWN, setPlaceStanding } from '../../db/placePeriodsWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
 import { answerListings } from './membershipWriter.js';
-import { setPointVerdict } from './experienceLocationWriter.js';
+import type { POINT_VERDICT_ACTIONS } from '@tyr/shared/curationLog';
 import { MEMBERSHIPS, partRecordSql, partRecordWithdrawnSql, recordAnswererSql } from '../../db/membership.js';
 import { hideLostSql, partOfferedSql } from '../../db/readerPredicates.js';
-import { decidedActions, type Existence, type LocationStateAnswer, type Membership } from './locationStateController.js';
+import type { CheckValue } from '../../db/schema.generated.js';
+
+/** Whether the list still gives the line, as the record's CHECK list spells it. */
+type Membership = CheckValue<'source_records', 'source_membership'>;
+
+/** The verdict as the route takes it. */
+type PartRecordAnswer = z.output<typeof lifecycleStateBodySchema>;
+
+/** One verdict on one part's line, in the curation log's words. */
+type LineVerdictAction = (typeof POINT_VERDICT_ACTIONS)[number];
+
+/** The record's two axes as a verdict reads and writes them: its listing, and whether the part is gone. */
+interface Axes { source_membership: Membership; gone: boolean }
+
+/**
+ * Name each transition this call makes, so the log reads as events rather than
+ * as a diff. Empty means nothing moved, which the caller distinguishes: an
+ * asserted false alarm is a verdict and gets `location_missing_dismissed`.
+ * Prefixed as `lifecycleController.ts`'s are not: a trail about a site must not
+ * read a part's departure as the whole site's.
+ */
+function decidedActions(before: Axes, membership: Membership, gone: boolean): LineVerdictAction[] {
+  const actions: LineVerdictAction[] = [];
+  if (membership === 'former' && before.source_membership !== 'former') actions.push('location_marked_former');
+  if (gone && !before.gone) actions.push('location_marked_lost');
+  // One restoration however many axes it undid: two rows would read as two decisions.
+  if ((membership === 'present' && before.source_membership === 'former') || (!gone && before.gone)) {
+    actions.push('location_state_restored');
+  }
+  return actions;
+}
 
 /** The part's record as the verdict reads it, under its whole's lock and its own. */
 interface PartLine {
@@ -64,14 +96,14 @@ async function partShown(client: PoolClient, part: number): Promise<boolean> {
  * transition; anything else is the same verdict sent twice).
  */
 function refusalOf(
-  before: { source_membership: Membership; existence: Existence },
+  before: Axes,
   line: PartLine,
-  expected: LocationStateAnswer['expected'],
+  expected: PartRecordAnswer['expected'],
   moves: { actions: string[]; membership: Membership; clearFlag: boolean },
 ): Refused | null {
-  const where = { sourceMembership: before.source_membership, existence: before.existence };
+  const where = { sourceMembership: before.source_membership, gone: before.gone };
   // Flagged as the card showed it: the record's mark, which a *former* keeps.
-  if (before.source_membership !== expected.membership || before.existence !== expected.existence
+  if (before.source_membership !== expected.membership || before.gone !== expected.gone
     || (line.missing_since !== null) !== expected.flagged) {
     return { status: 409, error: 'Someone else answered this first. Reload to see where it stands.', ...where };
   }
@@ -101,35 +133,23 @@ function answersListing(line: PartLine, next: { membership: Membership; clearFla
  * listing (*former* on a withdrawn line, a false alarm on it, or *former*
  * taken back), and the part's standing where it is about the world. Taking
  * *lost* back says the part still stands, not that the list gives it: the
- * record keeps its mark. The part's line points follow, so every reader that
- * still reads a part by its points sees what its record says (`flagSince`).
+ * record keeps its mark.
  */
 async function writeVerdict(
   client: PoolClient,
   locks: { whole: LockedExperience; part: LockedExperience },
   recordId: number,
   line: PartLine,
-  next: { membership: Membership; existence: Existence; clearFlag: boolean; note: string | null },
+  next: { membership: Membership; gone: boolean; clearFlag: boolean },
   userId: number,
 ): Promise<void> {
-  const linePoints = await client.query<{ id: number }>(
-    `SELECT el.id FROM experience_locations el
-      WHERE el.experience_id = $1 AND is_part_line_point(el.id, $2) ORDER BY el.id`,
-    [line.part, locks.whole.id],
-  );
-  for (const point of linePoints.rows) {
-    await setPointVerdict(client, locks.whole, point.id, {
-      sourceMembership: next.membership, existence: next.existence, clearFlag: next.clearFlag,
-      decidedBy: userId, note: next.note, flagSince: line.withdrawn && !next.clearFlag ? line.missing_since : null,
-    });
-  }
   if (answersListing(line, next)) {
     const answer = next.membership === 'former' ? 'former' : 'present';
     await answerListings(client, locks.whole, [recordId], answer, { curatorId: userId, clearFlag: answer === 'present' });
   }
-  if (next.existence === 'lost' && !line.gone) {
+  if (next.gone && !line.gone) {
     await setPlaceStanding(client, locks.part, { gone: true, end: END_NOT_KNOWN }, userId);
-  } else if (next.existence === 'extant' && line.gone) {
+  } else if (!next.gone && line.gone) {
     await setPlaceStanding(client, locks.part, { gone: false }, userId);
   }
 }
@@ -137,7 +157,7 @@ async function writeVerdict(
 /**
  * Record what a curator decided about a part's withdrawn line.
  * POST /api/experiences/:id/part-records/:recordId/state
- * Body as the point's verdict: `{ membership?, existence?, note?, expected }`,
+ * Body: `{ membership?: 'present'|'former', gone?: boolean, note?, expected }`,
  * `expected` the record as the card showed it, compared under the lock so a
  * card drawn before someone else answered refuses rather than overwrites.
  */
@@ -178,12 +198,12 @@ export async function answerPartRecordStateUnderLock(
   answererId: number,
   userId: number,
   logRegionId: number | null,
-  { membership, existence, note, expected }: LocationStateAnswer,
+  { membership, gone, note, expected }: PartRecordAnswer,
 ): Promise<{ result?: PartRecordStateResult; refusal?: Refused }> {
   const client = await pool.connect();
   let unusable: Error | undefined;
   let nextMembership: Membership;
-  let nextExistence: Existence;
+  let nextGone: boolean;
   let partId = 0;
   let isVisible = false;
   let visibilityChanged = false;
@@ -217,21 +237,21 @@ export async function answerPartRecordStateUnderLock(
     );
     const line = read.rows[0];
     if (!line) return await refuse({ status: 404, error: 'Component not found' });
-    const before = { source_membership: line.source_membership, existence: line.gone ? 'lost' : 'extant' } as const;
+    const before: Axes = { source_membership: line.source_membership, gone: line.gone };
     nextMembership = membership ?? before.source_membership;
-    nextExistence = existence ?? before.existence;
+    nextGone = gone ?? before.gone;
 
     // Back to readers only where both axes say so: the false alarm, or a
     // verdict that had hidden it taken back.
-    const clearFlag = nextMembership === 'present' && nextExistence === 'extant';
-    const actions = decidedActions(before, nextMembership, nextExistence);
+    const clearFlag = nextMembership === 'present' && !nextGone;
+    const actions = decidedActions(before, nextMembership, nextGone);
     const refusal = refusalOf(before, line, expected, { actions, membership: nextMembership, clearFlag });
     if (refusal) return await refuse(refusal);
     if (actions.length === 0) actions.push('location_missing_dismissed');
 
     const wasVisible = await partShown(client, partId);
     await writeVerdict(client, { whole: wholeLock, part: partLock }, recordId, line,
-      { membership: nextMembership, existence: nextExistence, clearFlag, note: note ?? null }, userId);
+      { membership: nextMembership, gone: nextGone, clearFlag }, userId);
     isVisible = await partShown(client, partId);
     visibilityChanged = isVisible !== wasVisible;
 
@@ -242,7 +262,7 @@ export async function answerPartRecordStateUnderLock(
         details: {
           recordId, placeId: partId,
           membership: { old: before.source_membership, new: nextMembership },
-          existence: { old: before.existence, new: nextExistence },
+          gone: { old: before.gone, new: nextGone },
           note: note ?? null,
         },
       });
@@ -256,7 +276,7 @@ export async function answerPartRecordStateUnderLock(
   }
 
   // After the commit, as every caller of placement: a part shown or hidden
-  // changes what the regions of the place that answers count, as on a point.
+  // changes what the regions of the place that answers count.
   const placementFailures = visibilityChanged
     ? await placeAfterRelease(answererId, 'A verdict on a part of experience %d changed what a reader sees')
     : [];
@@ -265,7 +285,7 @@ export async function answerPartRecordStateUnderLock(
     recordId,
     experienceId: answererId,
     sourceMembership: nextMembership,
-    existence: nextExistence,
+    gone: nextGone,
     offeredToReaders: isVisible,
     ...placementReport(placementFailures),
   } };

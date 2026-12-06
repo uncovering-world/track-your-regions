@@ -38,7 +38,6 @@ describe('location_count', () => {
     // decision 3): the Prado counts 1, and Seville's site its three components.
     for (const includeChildren of [true, false]) {
       const sql = locationCountSql(includeChildren);
-      expect(sql).not.toContain('experience_locations');
       expect(sql).toContain('lc_pin_own.pin IS NOT NULL');
       expect(sql).toContain('lc_pin_wl.offered AND lc_pin_leaf.pin IS NOT NULL');
     }

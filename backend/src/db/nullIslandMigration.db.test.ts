@@ -39,9 +39,8 @@ describe('migration 288 on a database with a place at 0°, 0°', () => {
       await client.query('BEGIN');
       await client.query('ALTER TABLE experiences DROP CONSTRAINT experiences_pin_off_null_island');
       await client.query(
-        `INSERT INTO experiences (id, source_id, external_id, name, location)
-         SELECT $1, s.id, 'Q9766001', 'A place read from nothing', ${NULL_ISLAND}
-           FROM experience_sources s WHERE s.name = 'Art Museums'`,
+        `INSERT INTO experiences (id, name, location)
+         VALUES ($1, 'A place read from nothing', ${NULL_ISLAND})`,
         [READ_FROM_NOTHING],
       );
       await client.query(

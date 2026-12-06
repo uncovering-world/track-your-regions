@@ -43,6 +43,7 @@ vi.mock('../../services/sync/pairingAfterCommit.js', () => ({
 
 import { publishExperienceBodySchema } from '../../types/index.js';
 import { pairAfterCommit } from '../../services/sync/pairingAfterCommit.js';
+import { partRecordsReachedSql } from './waitingCounts.js';
 
 import {
   grantScope, makeClient, membershipWrite, none, only, publish, resetPublishMocks,
@@ -59,7 +60,7 @@ describe('publishing an arrival', () => {
     grantScope();
     const { client, queries } = makeClient({
       row: { curation_state: 'pending' },
-      rowCounts: { 'UPDATE experience_locations SET curation_state': 2, 'UPDATE experience_treasures': 12, 'UPDATE treasures': 12 },
+      rowCounts: { 'UPDATE source_records rec SET curation_state': 2, 'UPDATE experience_treasures': 12, 'UPDATE treasures': 12 },
     });
 
     const res = await publish({}, client);
@@ -72,7 +73,7 @@ describe('publishing an arrival', () => {
     // Its contents go with it, by id: the rows the arrival's section drew, read
     // before the arrival was made offered (#1290), so the writers name them
     // rather than deciding again under the state the publish just changed.
-    expect(only(queries, 'UPDATE experience_locations SET curation_state').params).toEqual([5, [21, 22]]);
+    expect(only(queries, 'UPDATE source_records rec SET curation_state').params).toEqual([5, null, [21, 22]]);
     expect(only(queries, 'UPDATE experience_treasures').params).toEqual([5, [31]]);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
       curationState: 'verified', locationsPublished: 2, treasureLinksPublished: 12, treasuresPublished: 12,
@@ -100,7 +101,7 @@ describe('publishing an arrival', () => {
 
     // Without this predicate `rowCount` would report every row the caller's ids
     // matched, published or not — a publication of 12 works that publishes none.
-    expect(only(queries, 'UPDATE experience_locations SET curation_state').sql).toContain(`curation_state = 'pending'`);
+    expect(only(queries, 'UPDATE source_records rec SET curation_state').sql).toContain(`curation_state = 'pending'`);
     expect(only(queries, 'UPDATE experience_treasures').sql).toContain(`curation_state = 'pending'`);
   });
 
@@ -121,7 +122,7 @@ describe('publishing an arrival', () => {
     grantScope();
     const { client, queries } = makeClient({
       row: { curation_state: 'pending' },
-      rowCounts: { 'UPDATE experience_locations SET curation_state': 2, 'UPDATE experience_treasures': 12, 'UPDATE treasures': 12 },
+      rowCounts: { 'UPDATE source_records rec SET curation_state': 2, 'UPDATE experience_treasures': 12, 'UPDATE treasures': 12 },
     });
 
     await publish({}, client);
@@ -152,7 +153,6 @@ describe('publishing an arrival', () => {
       locations: 2,
       treasureLinks: 12,
       treasures: 12,
-      withdrawalsReleased: 0,
     });
     expect(queries.at(-1)?.sql).toBe('COMMIT');
   });
@@ -167,7 +167,7 @@ describe('publishing an arrival', () => {
     expect(queries.at(-1)?.sql).toBe('COMMIT');
   });
 
-  it('pairs again after a contents publish too, since a published point moves what pairs the place', async () => {
+  it('pairs again after a contents publish too, since a published part moves what pairs the place', async () => {
     grantScope();
     const { client } = makeClient({ row: { curation_state: 'verified' } });
 
@@ -198,30 +198,27 @@ describe('publishing an arrival', () => {
 
     await publish({}, client);
 
-    // `experience_locations` and `experience_treasures` have no `updated_at`
-    // column; `treasures` does, and a row whose state changed without its
+    // `experience_treasures` has no `updated_at` column; `treasures` does, and a row whose state changed without its
     // timestamp moving is a row nothing downstream can tell has changed.
     expect(only(queries, 'UPDATE treasures').sql).toContain('updated_at = NOW()');
   });
 
-  it('leaves a point the source has withdrawn unread', async () => {
+  it('leaves a part whose line the list has withdrawn unread', async () => {
     grantScope();
     const { client, queries } = makeClient({ row: { curation_state: 'pending' } });
 
     await publish({}, client);
 
-    // The same predicate the `contents` card carries. Publishing a withdrawn
-    // point looks harmless — no reader-facing read offers it — right up to the
-    // run that offers it again, which clears `missing_since` and leaves
-    // `curation_state` alone: the coordinate then appears on the map marked as
-    // one a curator passed, having been on no card at any point.
-    // Both terms of `offeredLocationSql`, because the bare predicate satisfies
-    // one of them: asserting `missing_since IS NULL` alone stays
-    // green if the existence term is dropped, and the invariant this test names — the
-    // same predicate the `contents` card carries — would silently stop holding.
-    const publishSql = only(queries, 'UPDATE experience_locations SET curation_state').sql;
-    expect(publishSql).toContain('missing_since IS NULL');
-    expect(publishSql).toContain("existence <> 'lost'");
+    // The rows the `contents` card carries, `partRecordsReachedSql`. Publishing
+    // a withdrawn line looks harmless — no reader is shown it — right up to the
+    // run that lists it again, which clears `missing_since` and leaves
+    // `curation_state` alone: the part would then appear marked as one a
+    // curator passed, having been on no card at any point. Both terms, the
+    // listing and the part's standing, because asserting one alone stays green
+    // if the other is dropped.
+    const publishSql = only(queries, 'UPDATE source_records rec SET curation_state').sql;
+    expect(publishSql).toContain(partRecordsReachedSql('$1::int', '$2::int', 'unread'));
+    expect(partRecordsReachedSql('$1::int', '$2::int', 'unread')).toContain('pr.missing_since IS NULL AND pp.stands_today');
   });
 
   it('leaves a link the source has withdrawn unread, and the work behind it', async () => {
@@ -248,10 +245,10 @@ describe('publishing named contents', () => {
     grantScope();
     const { client, queries } = makeClient({
       row: { curation_state: 'auto' },
-      rowCounts: { 'UPDATE experience_locations SET curation_state': 1 },
+      rowCounts: { 'UPDATE source_records rec SET curation_state': 1 },
     });
 
-    const res = await publish({ locationIds: [11] }, client);
+    const res = await publish({ recordIds: [11] }, client);
 
     // A visible museum that gained three checked paintings has not thereby been
     // read: nothing about the container is decided here.
@@ -265,12 +262,12 @@ describe('publishing named contents', () => {
     grantScope();
     const { client, queries } = makeClient({ row: { curation_state: 'auto' } });
 
-    await publish({ locationIds: [11, 12] }, client);
+    await publish({ recordIds: [11, 12] }, client);
 
-    const locations = only(queries, 'UPDATE experience_locations SET curation_state');
-    expect(locations.sql).toContain('AND id = ANY($2::int[])');
-    expect(locations.params[1]).toEqual([11, 12]);
-    // The other kind is untouched: naming points says nothing about works.
+    const parts = only(queries, 'UPDATE source_records rec SET curation_state');
+    expect(parts.sql).toContain('id = ANY($3::int[])');
+    expect(parts.params[2]).toEqual([11, 12]);
+    // The other kind is untouched: naming parts says nothing about works.
     expect(none(queries, 'UPDATE experience_treasures')).toBe(true);
   });
 
@@ -287,7 +284,7 @@ describe('publishing named contents', () => {
     expect(works.sql).toContain('et.experience_id = $1');
     expect(only(queries, 'UPDATE experience_treasures').sql)
       .toContain('AND treasure_id = ANY($2::int[])');
-    expect(none(queries, 'UPDATE experience_locations SET curation_state')).toBe(true);
+    expect(none(queries, 'UPDATE source_records rec SET curation_state')).toBe(true);
   });
 
   it('does not go looking for a held proposal', async () => {
@@ -313,17 +310,17 @@ describe('publishing named contents', () => {
  * untouched as naming ids does.
  */
 describe('publishing bare contents ({ contentsOnly: true })', () => {
-  it('publishes every pending location and treasure, named or not', async () => {
+  it('publishes every unread part and treasure, named or not', async () => {
     grantScope();
     const { client, queries } = makeClient({
       row: { curation_state: 'auto' },
-      rowCounts: { 'UPDATE experience_locations SET curation_state': 2, 'UPDATE experience_treasures': 5, 'UPDATE treasures': 5 },
+      rowCounts: { 'UPDATE source_records rec SET curation_state': 2, 'UPDATE experience_treasures': 5, 'UPDATE treasures': 5 },
     });
 
     const res = await publish({ contentsOnly: true }, client);
 
     // By id, the rows the section drew (#1290).
-    expect(only(queries, 'UPDATE experience_locations SET curation_state').params).toEqual([5, [21, 22]]);
+    expect(only(queries, 'UPDATE source_records rec SET curation_state').params).toEqual([5, null, [21, 22]]);
     expect(only(queries, 'UPDATE experience_treasures').params).toEqual([5, [31]]);
     expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
       locationsPublished: 2, treasureLinksPublished: 5, treasuresPublished: 5,
@@ -359,7 +356,7 @@ describe('publishing bare contents ({ contentsOnly: true })', () => {
     const { client, queries } = makeClient({
       row: { curation_state: 'auto', pending_change_sync_log_id: 53, curated_fields: [] },
       proposal: [{ field: 'name', new: 'X' }],
-      rowCounts: { 'UPDATE experience_locations SET curation_state': 1 },
+      rowCounts: { 'UPDATE source_records rec SET curation_state': 1 },
     });
 
     // No `expectedSyncLogId` at all — this shape has nothing to say about the
@@ -380,7 +377,7 @@ describe('publishExperienceBodySchema', () => {
   it('refuses an empty array, which means neither thing', () => {
     // "Publish exactly nothing, and do not publish the object either" — a card
     // answered with no change made.
-    expect(publishExperienceBodySchema.safeParse({ locationIds: [] }).success).toBe(false);
+    expect(publishExperienceBodySchema.safeParse({ recordIds: [] }).success).toBe(false);
     expect(publishExperienceBodySchema.safeParse({ treasureIds: [] }).success).toBe(false);
   });
 
@@ -415,7 +412,7 @@ describe('publishExperienceBodySchema', () => {
 
   it('refuses contentsOnly beside named ids, two ways of saying one thing', () => {
     expect(publishExperienceBodySchema.safeParse({
-      contentsOnly: true, locationIds: [1],
+      contentsOnly: true, recordIds: [1],
     }).success).toBe(false);
     expect(publishExperienceBodySchema.safeParse({
       contentsOnly: true, treasureIds: [1],

@@ -1,43 +1,33 @@
 /**
- * The way back from a curator's no to an unread point or work (#859).
+ * The way back from a curator's no to an unread part or work (#859).
  *
- * ADR-0053 wrote that no as a mark rather than a state — `refused_at` on
- * `experience_locations` and `experience_treasures` — and said in the same
+ * ADR-0053 wrote that no as an answer rather than a state — a part's record
+ * refused by a curator, a link marked `refused_at` — and said in the same
  * breath what it was leaving behind: *a refused part has no screen yet*, so the
- * take-back is a follow-up, and because the mark is a column it is one UPDATE
- * when that screen exists. This is that UPDATE, and the review page's
- * turned-down list is that screen.
+ * take-back is a follow-up. This is it, and the review page's turned-down list
+ * is that screen.
  *
  * It is the third take-back on the page and the smallest, because the refusal
  * it undoes wrote nothing else: a refused part kept `curation_state =
- * 'pending'` and stayed hidden from every reader exactly as it was, so clearing
- * the mark restores the *question* and nothing about what anyone can see. What
- * comes back is composed rather than restored — `unreadPointSql` /
- * `unreadLinkSql` carry `refused_at IS NULL`, so the queue, the contents card,
- * the waiting count and the three publish statements all start asking again off
- * one column, with no reader touched.
- *
- * **Two things the refusal did are deliberately not undone.**
+ * 'pending'` and stayed hidden from every reader exactly as it was, so taking
+ * the answer back restores the *question* and nothing about what anyone can
+ * see. What comes back is composed rather than restored —
+ * `partRecordsReachedSql` / `unreadLinkSql` — so the queue, the contents card,
+ * the waiting count and the publish statements all start asking again, with no
+ * reader touched.
  *
  * A refused *link* was set `curation_state = 'pending'` beside its mark, and
- * stays `pending` here. That word is the one every reader hides by, and a link
- * whose own state the refusal moved from `auto` had never been passed *here*
- * (ADR-0025 decision 2's second axis); putting `auto` back would silently pass
- * a work a curator had turned down, which is the opposite of asking again.
+ * stays `pending` here, deliberately. That word is the one every reader hides
+ * by, and a link whose own state the refusal moved from `auto` had never been
+ * passed *here* (ADR-0025 decision 2's second axis); putting `auto` back would
+ * silently pass a work a curator had turned down, which is the opposite of
+ * asking again.
  *
- * A refused *point* that was a move keeps the pairing it held (ADR-0083): the
- * stored pin it would replace stayed where readers see it, and taking the no
- * back asks the move again as it was asked, with that pin. Nothing here touches
- * the pairing. A refusal recorded before ADR-0083 released its pairing — the
- * old pin withdrawn and asking its own question (ADR-0026) — and a take-back
- * does not re-acquire it: that would answer the old pin's card on the curator's
- * behalf, from a screen that never mentioned it.
- *
- * What it *does* restore beyond the question is region membership: placement's
- * insert carries `refused_at IS NULL` (ADR-0053), so a turned-down point counts
- * toward no region, and a point asked about again has to count again — hence
- * `placeAfterRelease` after the commit, and hence `authenticatedLimiter` on the
- * route, for the same reason the refusal carries it.
+ * What it *does* restore beyond the question is region membership: a whole is
+ * placed by the parts it may show, and a turned-down part shows nowhere, so a
+ * part asked about again has to count again — hence `placeAfterRelease` after
+ * the commit, and hence `authenticatedLimiter` on the route, for the same
+ * reason the refusal carries it.
  */
 
 import type { z } from 'zod/v4';
@@ -50,17 +40,17 @@ import { contentsMembershipId } from './experienceScope.js';
 import { placeAfterRelease } from './publishContents.js';
 import { placementReport } from './placementReport.js';
 import type { AnswerRefusal } from './lifecycleController.js';
-import { contentsAnswerableSql, contentsMembershipToAnswerSql } from './waitingCounts.js';
+import { contentsAnswerableSql, contentsMembershipToAnswerSql, partRecordsReachedSql } from './waitingCounts.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { logCurationAct } from '../../db/curationLogWriter.js';
-import { restoreRefusedPoints } from './experienceLocationWriter.js';
+import { answerPartRecords } from './membershipWriter.js';
 import { restoreRefusedLinks } from './workWriter.js';
 
 /**
- * Ask again about points and works this object's curator had turned down — the
+ * Ask again about parts and works this object's curator had turned down — the
  * named ones, or all of them.
  * POST /api/experiences/:id/unrefuse-contents
- * Body: { locationIds?: number[], treasureIds?: number[], note?: string }
+ * Body: { recordIds?: number[], treasureIds?: number[], note?: string }
  */
 export async function unrefuseContents(
   { params: { id }, body, caller }: {
@@ -89,16 +79,16 @@ export async function unrefuseContentsUnderLock(
   experienceId: number,
   userId: number,
   logRegionId: number | null,
-  { locationIds, treasureIds, note, membershipId }: {
-    locationIds?: number[]; treasureIds?: number[]; note?: string; membershipId?: number;
+  { recordIds, treasureIds, note, membershipId }: {
+    recordIds?: number[]; treasureIds?: number[]; note?: string; membershipId?: number;
   },
 ): Promise<{ result?: UnrefuseContentsResult; refusal?: AnswerRefusal }> {
-  const anyNamed = locationIds !== undefined || treasureIds !== undefined;
+  const anyNamed = recordIds !== undefined || treasureIds !== undefined;
   const client = await pool.connect();
   let unusable: Error | undefined;
   // Read by the placement and the reply after the transaction settles, so they
   // have to be hoisted out of the `try` block that assigns them.
-  let restoredPoints: number[] = [];
+  let restoredParts: number[] = [];
   let restoredLinks: number[] = [];
   try {
     await client.query('BEGIN');
@@ -147,18 +137,22 @@ export async function unrefuseContentsUnderLock(
     }
 
     // Named ids narrow each kind the way the refusal narrows its statements: a
-    // caller naming works alone touches no point.
+    // caller naming works alone touches no part.
     // Through the answering membership alone (#1290): another kind's
     // turned-down rows under the same place stay turned down.
     const answering = before.membership_id as number;
-    if (locationIds !== undefined || !anyNamed) {
-      restoredPoints = await restoreRefusedPoints(client, locked.lock, locationIds, answering);
+    if (recordIds !== undefined || !anyNamed) {
+      restoredParts = await answerPartRecords(client, locked.lock, 'restore', {
+        sql: `SELECT id FROM (${partRecordsReachedSql('$1::int', '$2::int', 'refused')}) r
+               WHERE $3::int[] IS NULL OR id = ANY($3::int[])`,
+        params: [answering, recordIds ?? null],
+      });
     }
     if (treasureIds !== undefined || !anyNamed) {
       restoredLinks = await restoreRefusedLinks(client, locked.lock, treasureIds, answering);
     }
 
-    if (restoredPoints.length + restoredLinks.length === 0) {
+    if (restoredParts.length + restoredLinks.length === 0) {
       return await refuse({
         status: 409,
         error: 'Nothing turned down is left under this object — reload to see where it stands',
@@ -169,14 +163,14 @@ export async function unrefuseContentsUnderLock(
       experienceId, curatorId: userId, action: 'contents_unrefused', regionId: logRegionId,
       membership: { id: answering, kindId: before.kind_id as number },
       details: {
-        locations: restoredPoints.length,
+        locations: restoredParts.length,
         treasureLinks: restoredLinks.length,
         // Always the ids, where the refusal recorded them only when its caller
         // named them. The difference is that a take-back knows: the statement
         // returns exactly the rows it touched, and a trail saying which three
         // paintings came back is worth more than one saying three did — this row
         // is the only place a part that has come and gone can be followed.
-        locationIds: restoredPoints,
+        recordIds: restoredParts,
         treasureIds: restoredLinks,
         note: note ?? null,
       },
@@ -190,22 +184,20 @@ export async function unrefuseContentsUnderLock(
     client.release(unusable);
   }
 
-  // A point asked about again counts toward its regions again: placement's
-  // insert takes offered points that no curator has turned down, so the rows
-  // the refusal's re-place dropped have to come back, and the object's own
-  // union with them. After the COMMIT and after this request's client is back
+  // A part asked about again counts toward its whole's regions again, so the
+  // rows the refusal's re-place dropped have to come back. After the COMMIT and after this request's client is back
   // in the pool, for the reason the refusal states: placement takes its own
   // connections per world view, and holding this one across the sweep would be
   // the one place a curator's answer could exhaust the pool.
-  const placementFailures = restoredPoints.length > 0
-    ? await placeAfterRelease(experienceId, 'A curator asked again about a point of experience %d')
+  const placementFailures = restoredParts.length > 0
+    ? await placeAfterRelease(experienceId, 'A curator asked again about a part of experience %d')
     : [];
 
   return { result: {
     experienceId,
-    locationsRestored: restoredPoints.length,
+    locationsRestored: restoredParts.length,
     treasureLinksRestored: restoredLinks.length,
-    locationIds: restoredPoints,
+    recordIds: restoredParts,
     treasureIds: restoredLinks,
     ...placementReport(placementFailures),
   } };

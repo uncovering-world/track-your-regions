@@ -19,8 +19,9 @@ let worshipMembership = 0;
 
 async function clear(): Promise<void> {
   await pool.query(
-    `DELETE FROM experiences WHERE external_id = $1
-        AND source_id = (SELECT id FROM experience_sources WHERE name = 'Archaeology')`,
+    `DELETE FROM experiences WHERE id IN (
+       SELECT r.experience_id FROM source_records r JOIN experience_sources s ON s.id = r.source_id
+        WHERE r.external_id = $1 AND s.name = 'Archaeology')`,
     [QID],
   );
 }
@@ -42,10 +43,8 @@ const asked = async () => (await pool.query<{ open: boolean }>(
 beforeEach(async () => {
   await clear();
   reims = (await pool.query<{ id: number }>(
-    `INSERT INTO experiences (source_id, external_id, name, location)
-     SELECT s.id, $1, 'Reims Cathedral', ST_SetSRID(ST_MakePoint(4.0341, 49.2536), 4326)
-       FROM experience_sources s WHERE s.name = 'Archaeology' RETURNING id`,
-    [QID],
+    `INSERT INTO experiences (name, location)
+     VALUES ('Reims Cathedral', ST_SetSRID(ST_MakePoint(4.0341, 49.2536), 4326)) RETURNING id`,
   )).rows[0].id;
   archaeologyMembership = await member('Archaeology', 'refused');
   worshipMembership = await member('Places of worship', 'admitted');

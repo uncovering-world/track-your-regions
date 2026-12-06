@@ -55,18 +55,18 @@ beforeEach(async () => {
     [ITALY, TUSCANY, WORLD_VIEW],
   );
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location) VALUES
-       ($1, $3, 'Q96132001', 'Uffizi (can-curate fixture)', ST_SetSRID(ST_MakePoint(11.25528, 43.76778), 4326)),
-       ($2, $3, 'Q96133001', 'Colosseum (can-curate fixture)', ST_SetSRID(ST_MakePoint(12.49222, 41.89028), 4326))`,
-    [UFFIZI, COLOSSEUM, artSource],
+    `INSERT INTO experiences (id, name, location) VALUES
+       ($1, 'Uffizi (can-curate fixture)', ST_SetSRID(ST_MakePoint(11.25528, 43.76778), 4326)),
+       ($2, 'Colosseum (can-curate fixture)', ST_SetSRID(ST_MakePoint(12.49222, 41.89028), 4326))`,
+    [UFFIZI, COLOSSEUM],
   );
   await pool.query(
     `INSERT INTO source_records
             (experience_id, kind_id, source_id, external_id, curation_state, published_at, admission)
-     SELECT e.id, s.kind_id, s.id, e.external_id, 'auto', NOW(), 'admitted'
-       FROM experiences e JOIN experience_sources s ON s.id = e.source_id
-      WHERE e.id = ANY($1::int[])`,
-    [[UFFIZI, COLOSSEUM]],
+     SELECT place.id, s.kind_id, s.id, place.external_id, 'auto', NOW(), 'admitted'
+       FROM (VALUES ($1::int, 'Q96132001'), ($2::int, 'Q96133001')) AS place (id, external_id)
+       JOIN experience_sources s ON s.id = $3`,
+    [UFFIZI, COLOSSEUM, artSource],
   );
   // Placed by hand, so the list's membership rule needs no geometry.
   await pool.query(

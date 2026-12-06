@@ -18,7 +18,9 @@ const OWN_ITEM = 'Q9855-gayane';
 const SHARED = { lon: 44.2951388889, lat: 40.1593055556 };
 
 async function clear(): Promise<void> {
-  await pool.query(`DELETE FROM experiences WHERE id = $1 OR external_id LIKE '9855-%-part'`, [SITE]);
+  await pool.query(
+    'DELETE FROM experiences WHERE id = $1 OR id IN (SELECT experience_id FROM source_records WHERE whole_id = $1)', [SITE],
+  );
   await pool.query("DELETE FROM osm_objects WHERE osm_type = 'W' AND osm_id BETWEEN 985500 AND 985599");
   await pool.query('DELETE FROM wikidata_claims WHERE subject = $1', [OWN_ITEM]);
 }
@@ -30,9 +32,9 @@ async function clear(): Promise<void> {
  */
 async function component(ref: string, name: string, at: { lon: number; lat: number }): Promise<{ record: number; part: number }> {
   const part = (await pool.query<{ id: number }>(
-    `INSERT INTO experiences (source_id, external_id, name, location)
-     VALUES (1, $1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326)) RETURNING id`,
-    [`${ref}-part`, name, at.lon, at.lat],
+    `INSERT INTO experiences (name, location)
+     VALUES ($1, ST_SetSRID(ST_MakePoint($2, $3), 4326)) RETURNING id`,
+    [name, at.lon, at.lat],
   )).rows[0].id;
   const record = (await pool.query<{ id: number }>(
     `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, reported_name, reported_location,
@@ -57,8 +59,8 @@ const hintsOf = async (recordId: number) => (await pool.query<{ source: string; 
 beforeEach(async () => {
   await clear();
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, 1, '9855-fixture', 'Echmiatsin hints fixture', ST_SetSRID(ST_MakePoint($2, $3), 4326))`,
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'Echmiatsin hints fixture', ST_SetSRID(ST_MakePoint($2, $3), 4326))`,
     [SITE, SHARED.lon, SHARED.lat],
   );
   await osm(985501, { name: 'Saint Gayane Church', 'ref:whc': '9855-002' }, { lon: 44.2925, lat: 40.1587 });

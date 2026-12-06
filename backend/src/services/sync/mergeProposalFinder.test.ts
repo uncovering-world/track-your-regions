@@ -24,7 +24,6 @@ describe('the pairs the rule finds', () => {
     expect(sql).toContain(`${hasPinSql('e')} ), near_points AS (`);
     expect(sql).toContain(`WHERE pb.id <> pa.place_id AND ${hasPinSql('pb')}`);
     expect(sql).toContain(`${collapse(placeOrPartOfferedSql('e'))} AND ${hideLostSql('e')}`);
-    expect(sql).not.toContain('experience_locations');
     expect(sql).toContain('min(round(ST_Distance(n.due_location::geography, n.other_location::geography)))::int AS distance_m');
   });
 

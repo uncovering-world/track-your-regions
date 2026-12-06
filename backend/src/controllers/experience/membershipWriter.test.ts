@@ -134,9 +134,9 @@ describe('the other curator writes', () => {
         return { rows: [{ id: 77, kind_id: 2 }], rowCount: 1 };
       }),
     } as unknown as PoolClient;
-    expect(await insertManualMembership(client, KUNSTHALLE, 2, null)).toEqual({ id: 77, kindId: 2 });
+    expect(await insertManualMembership(client, KUNSTHALLE, 2, 'curator-3-1700000000000', null)).toEqual({ id: 77, kindId: 2 });
     expect(collapse(queries[0].sql)).toContain('INSERT INTO source_records');
     expect(collapse(queries[0].sql)).toContain('RETURNING id, kind_id');
-    expect(queries[0].params).toEqual([412, 2, null]);
+    expect(queries[0].params).toEqual([412, 2, 'curator-3-1700000000000', null]);
   });
 });

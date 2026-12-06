@@ -45,9 +45,9 @@ async function card(place = SQUARE): Promise<Card> {
 beforeEach(async () => {
   await clear();
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, 9, $2, 'A square (card fixture)', ST_SetSRID(ST_MakePoint(4.8322, 45.7575), 4326))`,
-    [SQUARE, ITEM],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, 'A square (card fixture)', ST_SetSRID(ST_MakePoint(4.8322, 45.7575), 4326))`,
+    [SQUARE],
   );
   await pool.query(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, type, curation_state)
@@ -82,9 +82,9 @@ describe("where a review card says a place stands", () => {
 
   it('says a line pins it, never the outline it also holds, as the shape picks the pin (ADR-0218)', async () => {
     await pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location)
-       VALUES ($1, 8, $2, 'A bridge (card fixture)', ST_SetSRID(ST_MakePoint(-3.3885, 56.0005), 4326))`,
-      [BRIDGE, BRIDGE_ITEM],
+      `INSERT INTO experiences (id, name, location)
+       VALUES ($1, 'A bridge (card fixture)', ST_SetSRID(ST_MakePoint(-3.3885, 56.0005), 4326))`,
+      [BRIDGE],
     );
     await pool.query(
       `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, type, curation_state)

@@ -45,9 +45,9 @@ async function clear(): Promise<void> {
 
 async function place(id: number, name: string, qid: string): Promise<number> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, $2, $3, $4, ST_SetSRID(ST_MakePoint(37.6, 55.74), 4326))`,
-    [id, source, qid, name],
+    `INSERT INTO experiences (id, name, location)
+     VALUES ($1, $2, ST_SetSRID(ST_MakePoint(37.6, 55.74), 4326))`,
+    [id, name],
   );
   const record = await pool.query<{ id: number }>(
     `INSERT INTO source_records (experience_id, kind_id, source_id, external_id, curation_state, published_at)
@@ -242,8 +242,8 @@ describe('experiences.stands_today (#2578, ADR-0217 decision 5)', () => {
     await expect(pool.query('UPDATE experiences SET stands_today = true WHERE id = $1', [PILLAR])).rejects.toThrow(/gone_not_standing/);
     await expect(pool.query('UPDATE experiences SET stands_today = false WHERE id = $1', [CATHEDRAL])).rejects.toThrow(/derived from place_periods/);
     await expect(pool.query(
-      `INSERT INTO experiences (id, source_id, external_id, name, location, stands_today)
-       VALUES ($1, $2, 'Q9724001', 'A place born gone', ST_SetSRID(ST_MakePoint(37.6, 55.74), 4326), false)`, [9724, source],
+      `INSERT INTO experiences (id, name, location, stands_today)
+       VALUES ($1, 'A place born gone', ST_SetSRID(ST_MakePoint(37.6, 55.74), 4326), false)`, [9724],
     )).rejects.toThrow(/derived from place_periods/);
     expect(await standsToday(PILLAR)).toBe(false);
     // Writing the value it already holds, as a statement that names every column does, is no write of it.

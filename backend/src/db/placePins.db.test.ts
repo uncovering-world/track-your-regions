@@ -25,8 +25,8 @@ import {
  * The fixture is Seville's World Heritage site (9250), shown by its three
  * components and no pin of its own: the cathedral (9251), also a place of
  * worship of its own, the Alcázar (9252) and the Archivo de Indias (9253); and
- * a museum in Madrid (9254) holding two points 8 m apart, as two sources may
- * place one place. A world view of its
+ * a museum in Madrid (9254) whose two sources' records report coordinates 8 m
+ * apart, as two sources may place one place. A world view of its
  * own (9250) holds a root (9250), the cathedral's quarter (9251), the
  * Alcázar's (9252) and Madrid (9253). Deleted before and after; the
  * dependants cascade.
@@ -46,8 +46,6 @@ const PLACES = [SEVILLE, CATHEDRAL, ALCAZAR, ARCHIVO, MUSEUM];
 const TRAVELLER = '00000000-0000-4000-8000-000000009250';
 const ALCAZAR_PICTURE = 'http://commons.wikimedia.org/wiki/Special:FilePath/Alcazar%20fixture.jpg';
 
-/** The stored points of each place, by place, which only the curator's read names. */
-const points: Record<number, number[]> = {};
 let userId = 0;
 
 async function clear(): Promise<void> {
@@ -60,38 +58,27 @@ async function clear(): Promise<void> {
 /** A place at `lon`, `lat`, or nowhere of its own. */
 async function place(id: number, name: string, lon: number | null, lat: number | null): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     VALUES ($1, 1, $2, $3, ST_SetSRID(ST_MakePoint($4, $5), 4326))`,
-    [id, `${id}`, name, lon, lat],
+    `INSERT INTO experiences (id, name, location) VALUES ($1, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
+    [id, name, lon, lat],
   );
 }
 
 /**
  * A published record of the place in a kind, of the source `sourceId`, under
- * an id of its scheme: the place's id for a World Heritage site, else an item.
+ * an id of its scheme: the place's id for a World Heritage site, else an item;
+ * reporting the coordinate `at` where one is given.
  */
-async function kindRecord(id: number, sourceId: number): Promise<void> {
+async function kindRecord(id: number, sourceId: number, at: [number, number] | null = null): Promise<void> {
   await pool.query(
-    `INSERT INTO ${MEMBERSHIPS} (experience_id, kind_id, source_id, external_id, curation_state, published_at)
-     SELECT $1, s.kind_id, s.id, $3, 'auto', NOW() FROM experience_sources s WHERE s.id = $2`,
-    [id, sourceId, sourceId === 1 ? `${id}` : `Q${id}00${sourceId}`],
+    `INSERT INTO ${MEMBERSHIPS} (experience_id, kind_id, source_id, external_id, curation_state, published_at, reported_location)
+     SELECT $1, s.kind_id, s.id, $3, 'auto', NOW(), ST_SetSRID(ST_MakePoint($4, $5), 4326) FROM experience_sources s WHERE s.id = $2`,
+    [id, sourceId, sourceId === 1 ? `${id}` : `Q${id}00${sourceId}`, at?.[0] ?? null, at?.[1] ?? null],
   );
-}
-
-/** A stored point of a place, as a source's run writes it. */
-async function point(placeId: number, ref: string | null, lon: number, lat: number): Promise<void> {
-  const row = await pool.query<{ id: number }>(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, ordinal, location, curation_state)
-     VALUES ($1, 'fixture point', $2, 1, ST_SetSRID(ST_MakePoint($3, $4), 4326), 'auto') RETURNING id`,
-    [placeId, ref, lon, lat],
-  );
-  points[placeId] = [...(points[placeId] ?? []), row.rows[0].id];
 }
 
 /** A component of Seville's site, its record in the whole under the list's reference. */
 async function component(id: number, name: string, ref: string, lon: number, lat: number): Promise<void> {
   await place(id, name, lon, lat);
-  await point(id, ref, lon, lat);
   await pool.query(
     `INSERT INTO ${MEMBERSHIPS} (experience_id, whole_id, source_id, external_id) VALUES ($1, $2, 10, $3)`,
     [id, SEVILLE, ref],
@@ -119,7 +106,6 @@ async function markers(): Promise<Array<[number, number]>> {
 
 beforeEach(async () => {
   await clear();
-  for (const key of Object.keys(points)) delete points[Number(key)];
   userId = (await pool.query<{ id: number }>(
     `INSERT INTO users (uuid, display_name, role) VALUES ($1, 'A traveller', 'user') RETURNING id`, [TRAVELLER],
   )).rows[0].id;
@@ -146,11 +132,10 @@ beforeEach(async () => {
   );
   await component(ARCHIVO, 'Archivo de Indias (pins fixture)', '383-003', -5.9925, 37.3846);
 
-  // A museum holding two points 8 m apart: one place, one coordinate.
+  // A museum two sources place 8 m apart: one place, one coordinate.
   await place(MUSEUM, 'Madrid museum (pins fixture)', -3.6921, 40.4138);
-  await kindRecord(MUSEUM, 2);
-  await point(MUSEUM, null, -3.6921, 40.4138);
-  await point(MUSEUM, null, -3.6920, 40.4138);
+  await kindRecord(MUSEUM, 2, [-3.6921, 40.4138]);
+  await kindRecord(MUSEUM, 5, [-3.6920, 40.4138]);
 
   await assignRegionsForExperiences([SEVILLE, CATHEDRAL, MUSEUM], WORLD_VIEW);
 });
@@ -182,13 +167,11 @@ describe('a place is one pin, and a whole its leaves\' (ADR-0232 decision 3)', (
     expect(own.totalLocations).toBe(3);
   });
 
-  it("names no stored point on a reader's read: each row is a place", async () => {
+  it("answers a reader's read of a place two sources placed as one row, the place itself", async () => {
     const own = await getExperienceLocations({
       params: { id: MUSEUM }, query: experienceLocationsQuerySchema.parse({}), caller: undefined,
     });
-    const stored = new Set(Object.values(points).flat());
     expect(own.locations.map(l => l.id)).toEqual([MUSEUM]);
-    expect(own.locations.some(l => stored.has(l.id) && !PLACES.includes(l.id))).toBe(false);
     for (const key of ['ordinal', 'created_at', 'curation_state', 'own_point']) {
       expect(own.locations[0]).not.toHaveProperty(key);
     }
@@ -320,7 +303,7 @@ describe('"Mark all" ticks the places, never a point', () => {
   });
 
   it('counts the places it can mark: a component a curator made shape none is no place of the "k of N"', async () => {
-    // The Archivo keeps a published point, and has no pin to list it by.
+    // The Archivo keeps its published record, and has no pin to list it by.
     await pool.query(
       `UPDATE experiences SET shape = 'none', shape_pinned_by = $2, shape_pinned_at = NOW() WHERE id = $1`, [ARCHIVO, userId],
     );

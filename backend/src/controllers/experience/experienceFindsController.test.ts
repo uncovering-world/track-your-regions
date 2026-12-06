@@ -81,8 +81,9 @@ describe('getSiteFinds', () => {
 
     // A museum in two kinds is two rows (#755): the Naples museum holds the
     // Farnese Hercules as an art museum and as an archaeology museum, and a
-    // find must not say "shown at Naples and Naples".
-    expect(sql).toMatch(/SELECT DISTINCT ON \(sv\.external_id\) sv\.id, sv\.name, svk\.id AS kind_id/);
+    // find must not say "shown at Naples and Naples". The building is named by
+    // the id of the membership its row is shown under.
+    expect(sql).toMatch(/SELECT DISTINCT ON \(svm\.external_id\) sv\.id, sv\.name, svk\.id AS kind_id/);
     // A building sharing a kind with the site first, not one of its first source (#1893).
     expect(sql.replace(/\s+/g, ' ')).toContain('WHERE venue_kind.experience_id = sv.id AND site_kind.experience_id = e.id AND venue_kind.kind_id IS NOT NULL');
   });

@@ -5,8 +5,8 @@
  * A claim is the field's value plus the field's name in the row's
  * `curated_fields`, a list of words checked against the closed lists of
  * `CLAIM_FIELDS` (`@tyr/shared/placeFields`, the CHECKs of `db/init/02-gate.sql`).
- * Four tables hold one: `experiences`, `source_records`, `experience_locations`
- * and `treasures`. Every reader asks it here, so whether the Colosseum's
+ * Three tables hold one: `experiences`, `source_records` and `treasures`.
+ * Every reader asks it here, so whether the Colosseum's
  * curator-placed point is kept is the same question in the run's upsert, the
  * queue and the place card.
  *

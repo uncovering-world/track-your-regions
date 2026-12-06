@@ -7,15 +7,12 @@
  */
 
 import {
-  MEMBERSHIPS, membershipAdmittedSql, partRecordSql, partRecordUnreadSql, partRecordWithdrawnSql, placeOfferedSql,
+  MEMBERSHIPS, membershipAdmittedSql, partRecordSql, placeOfferedSql,
 } from '../../../db/membership.js';
 import {
-  hideLostSql, offeredLocationSql, partRecordShownSql, placeOrPartOfferedSql, pointNotLostSql, publishedContentSql,
-  shownByPartsSql,
+  hasPinSql, hideLostSql, partRecordShownSql, placeOrPartOfferedSql, shownByPartsSql,
 } from '../../../db/readerPredicates.js';
 import { MOST_LEVELS } from '../../experience/partRecordController.js';
-import { withdrawnPointOpenSql } from '../../experience/reviewQueuePredicates.js';
-import { unreadPointSql } from '../../experience/waitingCounts.js';
 import { count, text } from './assertion.js';
 import type { AssertionRow, CatalogueAssertion } from './assertion.js';
 
@@ -25,14 +22,11 @@ const ONE_SPOT_M = 10;
 const FAR_APART_M = 1000;
 
 /**
- * A point of the part `part` that is still in the world and not turned down:
- * what keeps a copy of a line standing. A curator who turns the copy's point
- * down settles the row (ADR-0053).
+ * A copy of a line still standing: its part is still in the world, and its
+ * record in the whole `rec` is not turned down. A curator who turns the copy's
+ * line down settles the row (ADR-0053).
  */
-const standingPointSql = (part: string) => `EXISTS (
-  SELECT 1 FROM experience_locations el
-   WHERE el.experience_id = ${part}.id AND el.merged_into_id IS NULL
-     AND ${pointNotLostSql('el')} AND el.refused_at IS NULL)`;
+const standingLineSql = (rec: string, part: string) => `${hideLostSql(part)} AND ${membershipAdmittedSql(rec)}`;
 
 /**
  * Two parts of one whole under one reference, standing at one spot.
@@ -66,7 +60,7 @@ const partsOfOneWholeAtOneSpot: CatalogueAssertion = {
           JOIN experiences w ON w.id = ra.whole_id
          WHERE ${partRecordSql('ra')}
            AND ST_DWithin(a.pin::geography, b.pin::geography, ${ONE_SPOT_M})
-           AND ${standingPointSql('a')} AND ${standingPointSql('b')}
+           AND ${standingLineSql('ra', 'a')} AND ${standingLineSql('rb', 'b')}
          ORDER BY w.name, ra.external_id, a.id`,
   describe: (row: AssertionRow) => `${text(row, 'whole_name')} (#${count(row, 'whole_id')}), `
     + `${text(row, 'reference')}: ${text(row, 'first_name')} (#${count(row, 'first_id')}) and `
@@ -105,9 +99,7 @@ const itemOnFarParts: CatalogueAssertion = {
             JOIN experiences whole ON whole.id = rec.whole_id
            CROSS JOIN LATERAL unnest(rec.wikidata_items) AS item
            WHERE ${partRecordSql('rec')} AND ${placeOfferedSql('whole')}
-             AND EXISTS (SELECT 1 FROM experience_locations el
-                          WHERE el.experience_id = part.id AND ${offeredLocationSql('el')}
-                            AND ${publishedContentSql('el')})
+             AND ${partRecordShownSql('rec', 'part')} AND ${hasPinSql('part')}
              AND NOT EXISTS (SELECT 1 FROM place_identifier_verdicts v
                               WHERE v.experience_id = part.id AND v.scheme = 'wikidata' AND v.value = item
                                 AND v.verdict IN ('refers', 'removed'))
@@ -150,7 +142,7 @@ const WALK_LIMIT = 32;
  * A curator's word refuses both (`partRecordController.ts`), and curators'
  * words take one key in turn, so two of them cannot close a loop together.
  * The other writers of part records do not ask: the World Heritage run makes
- * a site's component its part (`part_site_components()`) whatever the site is
+ * a site's component its part (`writeComponentLines`) whatever the site is
  * a part of, so a site a curator made a part of a place, whose component the
  * run then finds that place to be, closes a loop; and a merge's record moves
  * join two places' chains. The longest chain on the development catalogue on
@@ -259,101 +251,12 @@ const wholeShapeDrift: CatalogueAssertion = {
 };
 
 /**
- * A record shown by its parts holding a standing point of its own (ADR-0218).
- *
- * Every line of a serial site is a part (`part_site_components()`), and the
- * migration that took the wholes' points away left none standing. A point the
- * run cannot part is one under the site's own reference, the export's site
- * coordinate rather than a line, and stands on the map as a pin of its own.
- */
-const wholeOwnPoint: CatalogueAssertion = {
-  id: 'whole-own-point',
-  area: 'places',
-  title: 'A serial site with a point of its own beside its parts',
-  kind: 'invariant',
-  meaning:
-    'A serial site is its parts, so its own point, the coordinate under the site\'s reference, is a pin no part stands for. '
-    + 'Where a merge folded another place\'s point into it, undoing that merge settles it. '
-    + 'Otherwise tell the admin who runs the World Heritage list.',
-  sql: `SELECT e.id, e.name, el.id AS point_id, el.external_ref AS reference
-          FROM experiences e
-          JOIN experience_locations el ON el.experience_id = e.id AND el.merged_into_id IS NULL
-         WHERE ${shownByPartsSql('e')}
-           AND ${offeredLocationSql('el')} AND el.refused_at IS NULL
-         ORDER BY e.id, el.id`,
-  describe: (row: AssertionRow) => {
-    const under = text(row, 'reference') ? ` under ${text(row, 'reference')}` : '';
-    return `${text(row, 'name')} (#${count(row, 'id')}) holds point ${count(row, 'point_id')}${under}`;
-  },
-};
-
-/**
- * A part whose record and line points say different things about its gate
- * (ADR-0213, #2123).
- *
- * A part's gate moves from the points of its list line to its record in its
- * whole. While it moves, the old reading (the points, by the predicates the
- * review queue composes today) and the new one (the record) must agree on
- * each part: shown to a reader, unread, turned down by a curator, withdrawn by
- * the list and still to be judged, or none of these. One label per side, the
- * first that holds in that order. The points go with #2124, and this check
- * with them. A part that holds no line point has no points' reading, and the
- * gate refresh leaves its record as it is (`refresh_part_record_gates()`), so
- * the check skips it: a list line a curator moved to the place it names, when
- * the line's point is the old place's own, placed by its kind too (#2527).
- */
-const partGateOutOfStep: CatalogueAssertion = {
-  id: 'part-gate-out-of-step',
-  area: 'places',
-  title: 'A part whose record and points disagree about whether it is shown or asked about',
-  kind: 'invariant',
-  meaning:
-    'Until the points go, a part\'s record in its site follows the points of its list line. '
-    + 'A row means it did not, so a curator is asked about a part a reader does not see, or the other way round. '
-    + 'Tell the admin who runs the World Heritage list.',
-  sql: `SELECT whole.id AS whole_id, whole.name AS whole_name, part.id AS part_id, part.name AS part_name,
-               pts.state AS by_points, recd.state AS by_record
-          FROM ${MEMBERSHIPS} rec
-          JOIN experiences part ON part.id = rec.experience_id AND part.merged_into_id IS NULL
-          JOIN experiences whole ON whole.id = rec.whole_id
-          CROSS JOIN LATERAL (
-            SELECT CASE WHEN bool_or(${offeredLocationSql('el')} AND ${publishedContentSql('el')}) THEN 'shown'
-                        WHEN bool_or(${offeredLocationSql('el')} AND ${unreadPointSql('el')}) THEN 'unread'
-                        WHEN bool_or(el.refused_at IS NOT NULL) THEN 'turned down'
-                        WHEN bool_or(${withdrawnPointOpenSql('el')}) THEN 'withdrawn'
-                        ELSE 'hidden' END AS state
-              FROM experience_locations el
-             WHERE el.experience_id = rec.experience_id AND el.merged_into_id IS NULL
-               AND is_part_line_point(el.id, rec.whole_id)) pts
-          CROSS JOIN LATERAL (
-            SELECT CASE WHEN ${partRecordShownSql('rec', 'part')} THEN 'shown'
-                        WHEN ${partRecordUnreadSql('rec')} AND ${hideLostSql('part')} THEN 'unread'
-                        WHEN NOT ${membershipAdmittedSql('rec')} THEN 'turned down'
-                        WHEN ${partRecordWithdrawnSql('rec')} AND ${hideLostSql('part')} THEN 'withdrawn'
-                        ELSE 'hidden' END AS state) recd
-         WHERE ${partRecordSql('rec')}
-           -- A record whose part holds no line point is not read by its points (#2527);
-           -- it goes when #2124 drops the points' reading.
-           AND EXISTS (SELECT 1 FROM experience_locations lp
-                        WHERE lp.experience_id = rec.experience_id AND lp.merged_into_id IS NULL
-                          AND is_part_line_point(lp.id, rec.whole_id))
-           AND pts.state <> recd.state
-         ORDER BY whole.name, part.id`,
-  describe: (row: AssertionRow) => `${text(row, 'whole_name')} (#${count(row, 'whole_id')}): `
-    + `${text(row, 'part_name')} (#${count(row, 'part_id')}) is ${text(row, 'by_points')} by its points `
-    + `and ${text(row, 'by_record')} by its record`,
-};
-
-/**
  * The parts' rules: one line, one part; one item, one place; no loop, four
- * places at most; a whole's shape as its parts give it, no point of a
- * dispersed whole's own, and a part's record gating it as its points do.
+ * places at most; and a whole's shape as its parts give it.
  */
 export const partAssertions: CatalogueAssertion[] = [
   partsOfOneWholeAtOneSpot,
   itemOnFarParts,
   partsInALoopOrTooDeep,
   wholeShapeDrift,
-  wholeOwnPoint,
-  partGateOutOfStep,
 ];

@@ -29,9 +29,7 @@ async function clear(): Promise<void> {
 /** An offered World Heritage place at a longitude, the way a run leaves one. */
 async function offer(id: number, name: string, longitude: number, latitude = 40.15): Promise<void> {
   await pool.query(
-    `INSERT INTO experiences (id, source_id, external_id, name, location)
-     SELECT $1::int, s.id, $1::text, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326)
-       FROM experience_sources s WHERE s.name = 'UNESCO World Heritage Sites'`,
+    `INSERT INTO experiences (id, name, location) VALUES ($1::int, $2, ST_SetSRID(ST_MakePoint($3, $4), 4326))`,
     [id, name, longitude, latitude],
   );
   await pool.query(
