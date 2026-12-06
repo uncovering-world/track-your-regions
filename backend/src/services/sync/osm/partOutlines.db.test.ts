@@ -66,10 +66,13 @@ const SUZHOU = 96580;
 const GARDEN = 96581;
 const FAR_GARDEN = 96582;
 const POND = 96583;
+const ZISA = 96584;
+const ROTUNDA = 96585;
+const ARCH = 96586;
 const PLACES = [BERLIN, WEISSE, BRITZ, SIEMENS, TRIER, CATHEDRAL, LIEBFRAU, THESSALONIKI, CHALKEON, NEIGHBOUR,
   POMPEII_SITE, POMPEII, VILLA, GONDWANA, DORRIGO, FAR_PARK, WERRIKIMBE, WUYI, WUYI_ONE, WUYI_TWO, CHAPEL, TOWER,
   TIE_SITE, TIE_NEAR, TIE_FAR, CHACO, KIN_BINEOLA, PUEBLO_ALTO, NEW_ALTO, RINCONADA, KIN_NIZHONI, SUZHOU, GARDEN,
-  FAR_GARDEN, POND];
+  FAR_GARDEN, POND, ZISA, ROTUNDA, ARCH];
 const AT = new Date('2026-12-05T00:00:00Z');
 
 async function clear(): Promise<void> {
@@ -628,6 +631,17 @@ describe('a small part stands on its own outline within 500 m of its point (ADR-
     await object('W', 96500082, { leisure: 'garden', wikidata: 'Q96582' }, square(120.64, 31.32 + 800 / 111_320, 40));
     // The pond's, the list's point 10 m from its middle, inside it.
     await object('W', 96500083, { water: 'pond', wikidata: 'Q96583' }, square(120.66 + 10 / 95_000, 31.32, 30));
+    // Zisa Palace: its reference copied onto a university building 277 m off,
+    // its item on the palace 19 m from the list's point.
+    await part(ZISA, SUZHOU, '96580-010', 120.68, 31.32, 'Q96584');
+    await object('W', 96500084, { building: 'palace', wikidata: 'Q96584' }, square(120.68 + 34 / 95_000, 31.32, 15));
+    await object('W', 96500085, { building: 'university', 'ref:whc': '96580-010' }, square(120.68, 31.32 + 292 / 111_320, 15));
+    // A rotunda whose item draws an area beside its point that holds another
+    // part's pin too, so tier 4 cannot give it, and its reference an area 134 m off.
+    await part(ROTUNDA, SUZHOU, '96580-011', 120.70, 31.32, 'Q96585');
+    await part(ARCH, SUZHOU, '96580-012', 120.7003, 31.32);
+    await object('W', 96500086, { historic: 'monument', wikidata: 'Q96585' }, square(120.7002, 31.32, 40));
+    await object('W', 96500087, { building: 'church', 'ref:whc': '96580-011' }, square(120.70, 31.32 + 149 / 111_320, 15));
   });
 
   it('moves the garden onto its area 425 m off, and leaves the list\'s point where the list put it', async () => {
@@ -657,6 +671,19 @@ describe('a small part stands on its own outline within 500 m of its point (ADR-
     await readPartOutlines(AT);
     expect((await outlineOf(POND))?.object_refs).toEqual(['way/96500083']);
     expect(await atListPoint(POND)).toBe(true);
+  });
+
+  it("stands a part on the area its item draws, not on a neighbour its reference was copied to farther off", async () => {
+    await readPartOutlines(AT);
+    expect(await outlineOf(ZISA)).toEqual({ experience_id: ZISA, object_refs: ['way/96500084'], tag_read: 'wikidata=Q96584' });
+    expect(await standsOn(ZISA, 96500084)).toBe(true);
+    expect(await standsOn(ZISA, 96500085)).toBe(false);
+  });
+
+  it("keeps a part's reference area where the area its item draws nearer is no area tier 4 could give it", async () => {
+    await readPartOutlines(AT);
+    expect((await outlineOf(ROTUNDA))?.object_refs).toEqual(['way/96500087']);
+    expect(await standsOn(ROTUNDA, 96500087)).toBe(true);
   });
 
   it('keeps a part a curator placed where the curator put it, and asks nothing of it', async () => {
