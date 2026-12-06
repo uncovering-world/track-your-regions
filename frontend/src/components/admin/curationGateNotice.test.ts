@@ -30,7 +30,6 @@ function object(over: Partial<Published> = {}): Published {
     locationsPublished: 0,
     treasureLinksPublished: 0,
     treasuresPublished: 0,
-    withdrawalsReleased: 0,
     ...over,
   };
 }
@@ -91,45 +90,6 @@ describe('what the release did', () => {
     const works = noticeFor(result({ published: [object({ treasuresPublished: 1 })] }));
     expect(works).toContain('1 work now visible.');
     expect(works).not.toContain('point');
-  });
-
-  it('names the object whose replaced pin stopped being shown', () => {
-    // A change to what readers see that "1 object published." says nothing about: nothing
-    // but the per-object history records when an old pin went.
-    const notice = noticeFor(result({
-      published: [object({ locationsPublished: 3, withdrawalsReleased: 2 })],
-    }));
-
-    expect(notice).toContain('2 replaced points in Museo Nacional del Prado no longer shown.');
-  });
-
-  it('names both units when more than one object dropped a pin', () => {
-    const notice = noticeFor(result({
-      published: [
-        object({ name: 'Prado', withdrawalsReleased: 2 }),
-        object({ id: 2, name: 'Rijksmuseum', withdrawalsReleased: 1 }),
-        object({ id: 3, name: 'Louvre' }),
-      ],
-    }));
-
-    expect(notice).toContain('3 replaced points in 2 objects no longer shown — Prado, Rijksmuseum.');
-    // The one that released none is neither named nor counted.
-    expect(notice).not.toContain('Louvre');
-    expect(notice).not.toContain('3 objects no longer');
-  });
-
-  it('says what the truncated tail counts', () => {
-    // Where a point count over an object list goes wrong: "23 replaced points … and 3
-    // more" leaves the reader deciding whether three more points or three more museums.
-    const names = ['Prado', 'Rijksmuseum', 'Louvre', 'Uffizi', 'MoMA', 'Tate', 'Hermitage', 'Met'];
-    const notice = noticeFor(result({
-      published: names.map((name, i) => object({
-        id: i + 1, name, withdrawalsReleased: i === 0 ? 9 : 2,
-      })),
-    }));
-
-    expect(notice).toContain('23 replaced points in 8 objects no longer shown — '
-      + 'Prado, Rijksmuseum, Louvre, Uffizi, MoMA and 3 more.');
   });
 });
 
@@ -233,18 +193,16 @@ describe('what did not happen', () => {
 });
 
 describe('the order of the clauses', () => {
-  it('keeps what the release did together, with everything that did not happen after it', () => {
-    // The single-object notice runs visible → no longer shown → what failed, and a batch
-    // is read by the same person. A refusal between the two halves of what the release did
-    // splits one account into two with a failure wedged inside it.
+  it('keeps what the release did first, with everything that did not happen after it', () => {
+    // The single-object notice runs visible → what failed, and a batch is read by the
+    // same person.
     const notice = noticeFor(result({
-      published: [object({ locationsPublished: 3, withdrawalsReleased: 2 })],
+      published: [object({ locationsPublished: 3 })],
       refused: [{ id: 9, name: 'Rijksmuseum', error: 'holding a proposal from a different run' }],
       outOfScope: 1,
     }));
 
-    expect(notice.indexOf('now visible')).toBeLessThan(notice.indexOf('no longer shown'));
-    expect(notice.indexOf('no longer shown')).toBeLessThan(notice.indexOf('refused'));
+    expect(notice.indexOf('now visible')).toBeLessThan(notice.indexOf('refused'));
     expect(notice.indexOf('refused')).toBeLessThan(notice.indexOf('outside your scope'));
   });
 });

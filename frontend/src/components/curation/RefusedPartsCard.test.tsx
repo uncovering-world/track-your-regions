@@ -62,7 +62,7 @@ describe('a take-back of a turned-down part', () => {
 
     fireEvent.click(screen.getAllByRole('button', { name: 'Ask about it again' })[0]);
 
-    await waitFor(() => expect(mockedUnrefuse).toHaveBeenCalledWith(1592, { locationIds: [13211], membershipId: 41 }));
+    await waitFor(() => expect(mockedUnrefuse).toHaveBeenCalledWith(1592, { recordIds: [13211], membershipId: 41 }));
     await waitFor(() => expect(onDone).toHaveBeenCalledWith(
       '1 point under Bilbao Fine Arts Museum is asked about again. The point counts toward its regions again, and publishing it is what shows it.',
     ));

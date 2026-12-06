@@ -31,7 +31,7 @@ vi.mock('../../api/curation', () => ({
   setExperienceState: vi.fn(),
   setExperienceStanding: vi.fn(),
   setExperienceAdmission: vi.fn(),
-  setLocationState: vi.fn(),
+  setPartRecordState: vi.fn(),
   acceptSourceValue: vi.fn(),
   declineSourceValue: vi.fn(),
   declineHeld: vi.fn(),
@@ -314,10 +314,9 @@ describe('ReviewQueue', () => {
       expect(await screen.findByRole('button', { name: /Museo Nacional/ })).toBeInTheDocument();
     });
 
-    it('says what the publication released, including the pin that went with it', async () => {
+    it('says what the publication released', async () => {
       mockedPublish.mockResolvedValue({
         ...PUBLISHED, locationsPublished: 2, treasureLinksPublished: 12, treasuresPublished: 12,
-        withdrawalsReleased: 1,
       });
       mockedFetch
         .mockResolvedValueOnce({
@@ -328,15 +327,14 @@ describe('ReviewQueue', () => {
 
       fireEvent.click(await screen.findByRole('button', { name: 'Use new name' }));
 
-      // The refetch takes the card away, so this is the only place the moment a
-      // replaced pin stopped being shown is recorded for the person who caused it.
+      // The refetch takes the card away, so this is the only place what the
+      // publication released is recorded for the person who caused it.
       expect(await screen.findByText(/2 points and 12 works now visible/)).toBeInTheDocument();
-      expect(screen.getByText(/1 replaced point no longer shown/)).toBeInTheDocument();
     });
 
     it('does not report a publication with stale regions as an unqualified success', async () => {
       mockedPublish.mockResolvedValue({
-        ...PUBLISHED, locationsPublished: 1, withdrawalsReleased: 1, placementFailed: true,
+        ...PUBLISHED, locationsPublished: 1, placementFailed: true,
         placementFailedWorldViews: [{ id: 4, name: 'Wikivoyage' }],
       });
       mockedFetch
@@ -353,7 +351,7 @@ describe('ReviewQueue', () => {
 
     it('names the world views a curator has to report, since they cannot re-place them', async () => {
       mockedPublish.mockResolvedValue({
-        ...PUBLISHED, withdrawalsReleased: 1, placementFailed: true,
+        ...PUBLISHED, placementFailed: true,
         placementFailedWorldViews: [{ id: 4, name: 'Wikivoyage' }, { id: 7, name: null }],
       });
       mockedFetch
@@ -377,7 +375,7 @@ describe('ReviewQueue', () => {
 
     it('says nothing was even attempted when the world views could not be listed', async () => {
       mockedPublish.mockResolvedValue({
-        ...PUBLISHED, withdrawalsReleased: 1, placementFailed: true,
+        ...PUBLISHED, placementFailed: true,
         placementFailedWorldViews: [{ id: null, name: null }],
       });
       mockedFetch

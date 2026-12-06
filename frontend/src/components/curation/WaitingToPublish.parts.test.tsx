@@ -41,7 +41,7 @@ beforeEach(() => {
   mockedPublish.mockReset().mockResolvedValue({
     experienceId: 6194, curationState: 'verified', appliedFields: [], claimedFieldsSkipped: [],
     appliedParts: [], fromSyncLogId: 64, heldLeftOpen: 0, locationsPublished: 0,
-    treasureLinksPublished: 0, treasuresPublished: 0, withdrawalsReleased: 0,
+    treasureLinksPublished: 0, treasuresPublished: 0,
   });
 });
 
@@ -259,7 +259,7 @@ describe('a held card about a part', () => {
 });
 
 /** A held card about a place: the source moved one component of a serial site. */
-function heldPlace(locationId: number | null, curatedFields: string[] = []): ReviewQueueItem {
+function heldPlace(placeId: number | null, curatedFields: string[] = []): ReviewQueueItem {
   return {
     ...held(),
     id: 1084, external_id: '1234', name: 'Cathar Castles', kind_id: 1,
@@ -270,8 +270,8 @@ function heldPlace(locationId: number | null, curatedFields: string[] = []): Rev
       fields: [{
         field: 'location', old: { lon: 1.8322, lat: 42.8756 }, new: { lon: 1.841, lat: 42.88 }, held: true,
       }],
-      // The point's place is the part, which the correction is written on.
-      locationId, placeId: locationId === null ? null : locationId + 1000,
+      // The part, which the correction is written on.
+      placeId,
       latitude: 42.8756, longitude: 1.8322, ordinal: 1, curatedFields,
     }],
   };
@@ -282,7 +282,7 @@ describe('a held card about a place', () => {
     // The third answer to a held coordinate: "take the source's" and "keep what is
     // here" are the two the card has, and a curator who can see both are wrong has
     // had nowhere to say so.
-    renderCard(heldPlace(777));
+    renderCard(heldPlace(1777));
 
     fireEvent.click(screen.getByRole('button', { name: 'Château de Montségur' }));
 
@@ -296,7 +296,7 @@ describe('a held card about a place', () => {
     // The run is proposing a coordinate over a pin a curator put there, which is a
     // different decision from one over the source's own — said where the part is
     // named, before the row that asks it.
-    renderCard(heldPlace(777, ['location']));
+    renderCard(heldPlace(1777, ['location']));
 
     expect(screen.getByText('pin corrected')).toBeInTheDocument();
   });

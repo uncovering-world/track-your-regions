@@ -12,7 +12,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 vi.mock('../../api/curation', () => ({
-  setLocationState: vi.fn(),
+  setPartRecordState: vi.fn(),
 }));
 
 // The form has its own test; what this file pins is that the map both cards open
@@ -24,17 +24,17 @@ vi.mock('../shared/PointCorrection', () => ({
 }));
 
 import {
-  WithdrawnCard, AnsweredWithdrawalCard, lineKey, pointTitle, withdrawalStory, wouldReveal,
+  WithdrawnCard, AnsweredWithdrawalCard, pointTitle, withdrawalStory, wouldReveal,
 } from './WithdrawnPoints';
-import { setLocationState } from '../../api/curation';
+import { setPartRecordState } from '../../api/curation';
 import { AnswerBenchContext, type AnswerRow } from '../../hooks/useReviewAnswer';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 
-const mockedState = setLocationState as unknown as ReturnType<typeof vi.fn>;
+const mockedState = setPartRecordState as unknown as ReturnType<typeof vi.fn>;
 
 beforeEach(() => {
   mockedState.mockReset();
-  mockedState.mockResolvedValue({ locationId: 13211, offeredToReaders: false });
+  mockedState.mockResolvedValue({ recordId: 9101, experienceId: 1592, sourceMembership: 'former', gone: false, offeredToReaders: false });
 });
 
 type Point = NonNullable<ReviewQueueItem['withdrawn_points']>[number];
@@ -44,7 +44,8 @@ type AnsweredPoint = NonNullable<ReviewQueueItem['answered_points']>[number];
 function point(over: Partial<Point> = {}): Point {
   return {
     id: 13211,
-    placeId: 1289,
+    placeId: 13211,
+    recordId: 9101,
     name: null,
     externalRef: 'Q127064',
     missingSince: '2026-08-10T20:03:01.941Z',
@@ -67,7 +68,6 @@ function item(over: Partial<ReviewQueueItem> = {}): ReviewQueueItem {
     kind_name: 'Public art',
     missing_since: null,
     source_membership: 'present',
-    existence: 'extant',
     kind: 'withdrawn',
     proposed: null,
     offered_locations: 1,
@@ -100,16 +100,6 @@ describe('the map a withdrawn point opens', () => {
     // still shown to nobody until the point is answered "false alarm".
     expect(screen.getByTestId('correction'))
       .toHaveTextContent('correcting a place of Bilbao Fine Arts Museum, unseen=withdrawn');
-  });
-});
-
-describe('lineKey', () => {
-  it('keeps a part line and a point apart when their ids are the same number', () => {
-    // A part's line carries its part's place id, a point its own row's: the two
-    // id spaces meet, and the card holds both kinds of line side by side.
-    const part = point({ id: 7001, recordId: 9101 });
-    const lone = point({ id: 7001 });
-    expect(lineKey(part)).not.toBe(lineKey(lone));
   });
 });
 
@@ -193,10 +183,12 @@ describe('withdrawalStory', () => {
     expect(withdrawalStory(point({ replacedMetres: null }), 6)).toMatch(/one part shorter/);
   });
 
-  it('says an object with nothing left is on no map at all', () => {
-    // Not the same sentence as "one part shorter": an object whose last place went is
-    // still listed and now unplaceable, which is worth saying out loud.
-    expect(withdrawalStory(point({ replacedMetres: null }), 0)).toMatch(/no map at all/);
+  it('says when the list gives no other part of the object any more', () => {
+    // Not the same sentence as "one part shorter": the list has stopped giving every
+    // line of the object, which is worth saying out loud.
+    const story = withdrawalStory(point({ replacedMetres: null }), 0);
+    expect(story).toMatch(/no other part of the object/);
+    expect(story).not.toMatch(/one part shorter/);
   });
 });
 
@@ -219,9 +211,8 @@ describe('WithdrawnCard', () => {
     expect(falseAlarm.className).not.toMatch(/MuiButton-outlined/);
   });
 
-  // What each answer sends, and what it must not send. At the point level the two axes
-  // are not interchangeable — `former` leaves the flag standing and hides nothing new,
-  // `lost` is the one answer that takes an offered point off every reader-facing read —
+  // What each answer sends, and what it must not send. The two axes are not
+  // interchangeable — `former` is about the source's list, `gone` about the world —
   // so a swapped body is a wrong verdict recorded against a real place. It is also the
   // hardest kind to notice, because an answered point appears on no screen (#544). The
   // negative assertions are the half that catches it: two `objectContaining` checks pass
@@ -232,20 +223,20 @@ describe('WithdrawnCard', () => {
     fireEvent.click(screen.getByRole('button', { name: /the source dropped it/i }));
 
     await waitFor(() => {
-      expect(mockedState).toHaveBeenCalledWith(13211, expect.objectContaining({ membership: 'former' }));
+      expect(mockedState).toHaveBeenCalledWith(1592, 9101, expect.objectContaining({ membership: 'former' }));
     });
-    expect(mockedState.mock.calls[0][1]).not.toHaveProperty('existence');
+    expect(mockedState.mock.calls[0][2]).not.toHaveProperty('gone');
   });
 
-  it('sends the demolition as an existence verdict, because the source may still list it', async () => {
+  it('sends the demolition as a verdict that the part is gone, because the source may still list it', async () => {
     renderCard();
 
     fireEvent.click(screen.getByRole('button', { name: /no longer exists/i }));
 
     await waitFor(() => {
-      expect(mockedState).toHaveBeenCalledWith(13211, expect.objectContaining({ existence: 'lost' }));
+      expect(mockedState).toHaveBeenCalledWith(1592, 9101, expect.objectContaining({ gone: true }));
     });
-    expect(mockedState.mock.calls[0][1]).not.toHaveProperty('membership');
+    expect(mockedState.mock.calls[0][2]).not.toHaveProperty('membership');
   });
 
   it('sends the false alarm as restored presence, the one answer that clears the flag', async () => {
@@ -254,9 +245,9 @@ describe('WithdrawnCard', () => {
     fireEvent.click(screen.getByRole('button', { name: /false alarm/i }));
 
     await waitFor(() => {
-      expect(mockedState).toHaveBeenCalledWith(13211, expect.objectContaining({ membership: 'present' }));
+      expect(mockedState).toHaveBeenCalledWith(1592, 9101, expect.objectContaining({ membership: 'present' }));
     });
-    expect(mockedState.mock.calls[0][1]).not.toHaveProperty('existence');
+    expect(mockedState.mock.calls[0][2]).not.toHaveProperty('gone');
   });
 
   // The wiring, not the wording: `placementNotice` is pinned three ways above, and none of
@@ -268,7 +259,10 @@ describe('WithdrawnCard', () => {
   it('hands the page the placement failure, so a point in no region is reported', async () => {
     const onDone = vi.fn();
     mockedState.mockResolvedValue({
-      locationId: 13211,
+      recordId: 9101,
+      experienceId: 1592,
+      sourceMembership: 'present',
+      gone: false,
       offeredToReaders: true,
       placementFailed: true,
       placementFailedWorldViews: [{ id: 4, name: 'Base layer' }],
@@ -300,8 +294,8 @@ describe('WithdrawnCard', () => {
     fireEvent.click(screen.getByRole('button', { name: /the source dropped it/i }));
 
     await waitFor(() => {
-      expect(mockedState).toHaveBeenCalledWith(13211, expect.objectContaining({
-        expected: { membership: 'present', existence: 'extant', flagged: true },
+      expect(mockedState).toHaveBeenCalledWith(1592, 9101, expect.objectContaining({
+        expected: { membership: 'present', gone: false, flagged: true },
       }));
     });
   });
@@ -323,7 +317,7 @@ describe('WithdrawnCard', () => {
   it('counts the parts waiting when more than one went in the same run', () => {
     renderCard({
       offered_locations: 5,
-      withdrawn_points: [point(), point({ id: 13212, externalRef: '1239-006' })],
+      withdrawn_points: [point(), point({ id: 13212, placeId: 13212, recordId: 9102, externalRef: '1239-006' })],
     });
 
     expect(screen.getByText(/2 of its parts are waiting/i)).toBeInTheDocument();
@@ -342,7 +336,7 @@ describe('WithdrawnCard', () => {
 /**
  * Tests for the answered half: a verdict standing on a point, and the way back from it.
  *
- * What is worth pinning is the promise the card makes before a click, because a point is
+ * What is worth pinning is the promise the card makes before a click, because a part is
  * hidden by two independent axes and one taken back does not always reveal it — a card
  * saying "puts it back on the map" over an answer that leaves it hidden would be wrong
  * about the only thing the curator is deciding. And that a take-back sends the row as the
@@ -354,15 +348,15 @@ describe('an answered withdrawal', () => {
   function answered(over: Partial<AnsweredPoint> = {}): AnsweredPoint {
     return {
       id: 13211,
-      placeId: 1289,
-      recordId: null,
+      placeId: 13211,
+      recordId: 9101,
       name: null,
       externalRef: 'Q127064',
       missingSince: '2026-08-10T20:03:01.941Z',
       latitude: 43.265974,
       longitude: -2.93785,
       sourceMembership: 'former',
-      existence: 'extant',
+      gone: false,
       decidedAt: '2026-08-15T09:12:00.000Z',
       note: null,
       decidedBy: 'Nikolay',
@@ -400,7 +394,7 @@ describe('an answered withdrawal', () => {
     // A point recorded delisted *and* gone: taking either back leaves the other holding
     // it, so both sentences have to say so. This is the case a single "put it back"
     // button gets wrong on both counts.
-    renderAnswered([answered({ existence: 'lost' })]);
+    renderAnswered([answered({ gone: true })]);
 
     expect(screen.getByRole('button', { name: /it is still listed/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /it does still exist/i })).toBeInTheDocument();
@@ -414,11 +408,10 @@ describe('an answered withdrawal', () => {
     expect(screen.getByText(/puts it back on the map/i)).toBeInTheDocument();
   });
 
-  it('reveals a lost point whose flag a run has already cleared', () => {
-    // The case a flag-only reading gets wrong: the source offered the point again and the
-    // writer's `returned` arm cleared `missing_since`, so nothing but the `lost` verdict
-    // is hiding it and taking that back puts it straight back on the map.
-    renderAnswered([answered({ sourceMembership: 'present', existence: 'lost', missingSince: null })]);
+  it('reveals a gone part whose listing stands', () => {
+    // Nothing but the `gone` verdict is hiding it, so taking that back puts it straight
+    // back on the map.
+    renderAnswered([answered({ sourceMembership: 'present', gone: true, missingSince: null })]);
 
     expect(screen.getByText(/puts it back on the map/i)).toBeInTheDocument();
   });
@@ -427,9 +420,9 @@ describe('an answered withdrawal', () => {
     renderAnswered([answered()]);
     fireEvent.click(screen.getByRole('button', { name: /it is still listed/i }));
 
-    return waitFor(() => expect(mockedState).toHaveBeenCalledWith(13211, expect.objectContaining({
+    return waitFor(() => expect(mockedState).toHaveBeenCalledWith(1592, 9101, expect.objectContaining({
       membership: 'present',
-      expected: { membership: 'former', existence: 'extant', flagged: true },
+      expected: { membership: 'former', gone: false, flagged: true },
     })));
   });
 
@@ -488,29 +481,28 @@ describe('an answered withdrawal', () => {
 
 describe('wouldReveal', () => {
   const base = {
-    id: 1, placeId: 1, recordId: null, name: null, externalRef: null, latitude: null, longitude: null,
+    id: 1, placeId: 1, recordId: 1, name: null, externalRef: null, latitude: null, longitude: null,
     decidedAt: null, note: null, decidedBy: null, visited: false,
   };
 
-  it('keeps a point hidden while the other axis still holds it', () => {
-    // `offeredLocationSql` is two terms, and the flag only clears where both axes come
-    // out clean — so undoing one of two verdicts moves nothing a reader can see.
-    const both = { ...base, sourceMembership: 'former' as const, existence: 'lost' as const, missingSince: 'x' };
+  it('keeps a part hidden while the other axis still holds it', () => {
+    // `partRecordShownSql` is two terms, so undoing one of two verdicts moves nothing a
+    // reader can see.
+    const both = { ...base, sourceMembership: 'former' as const, gone: true, missingSince: 'x' };
     expect(wouldReveal(both, 'membership')).toBe(false);
-    expect(wouldReveal(both, 'existence')).toBe(false);
+    expect(wouldReveal(both, 'gone')).toBe(false);
   });
 
-  it('reveals a point once nothing is left holding it', () => {
-    const former = { ...base, sourceMembership: 'former' as const, existence: 'extant' as const, missingSince: 'x' };
+  it('reveals a part once nothing is left holding it', () => {
+    const former = { ...base, sourceMembership: 'former' as const, gone: false, missingSince: 'x' };
     expect(wouldReveal(former, 'membership')).toBe(true);
   });
 
-  it('reveals a lost point whose flag is already clear, where the flag rule alone would not', () => {
-    // The combination the endpoint's own comment names: `former` inherited, so the answer
-    // does not clear the flag — but the flag is NULL already, so the point becomes
-    // visible and the verdict is a placement event.
-    const returned = { ...base, sourceMembership: 'former' as const, existence: 'lost' as const, missingSince: null };
-    expect(wouldReveal(returned, 'existence')).toBe(true);
+  it('reveals a gone part whose listing stands, though the list still withdraws its line', () => {
+    // The record's withdrawal mark hides nothing on its own: a line the list stopped
+    // giving shows its part until a curator answers (ADR-0216).
+    const marked = { ...base, sourceMembership: 'present' as const, gone: true, missingSince: 'x' };
+    expect(wouldReveal(marked, 'gone')).toBe(true);
   });
 });
 
@@ -575,7 +567,7 @@ describe('an answer to a withdrawn point, while it is sent', () => {
   it('keeps the card standing while another of its points is still asked', async () => {
     mockedState.mockImplementation(() => new Promise(() => {}));
     const stage = fakeStage();
-    onBench({ withdrawn_points: [point(), point({ id: 13212, externalRef: 'Q127065' })] }, stage);
+    onBench({ withdrawn_points: [point(), point({ id: 13212, placeId: 13212, recordId: 9102, externalRef: 'Q127065' })] }, stage);
 
     const [first] = screen.getAllByRole('button', { name: /the source dropped it/i });
     fireEvent.click(first);
@@ -587,8 +579,8 @@ describe('an answer to a withdrawn point, while it is sent', () => {
 
 describe('a take-back of an answered withdrawal, while it is sent', () => {
   const answeredPoint: AnsweredPoint = {
-    id: 13211, placeId: 1289, recordId: null, name: null, externalRef: 'Q127064', missingSince: '2026-08-10T20:03:01.941Z',
-    latitude: 43.265974, longitude: -2.93785, sourceMembership: 'former', existence: 'lost',
+    id: 13211, placeId: 13211, recordId: 9101, name: null, externalRef: 'Q127064', missingSince: '2026-08-10T20:03:01.941Z',
+    latitude: 43.265974, longitude: -2.93785, sourceMembership: 'former', gone: true,
     decidedAt: '2026-08-15T09:12:00.000Z', note: null, decidedBy: 'Nikolay', visited: false,
   };
 

@@ -40,9 +40,10 @@ describe('a point verdict in the object’s history', () => {
 
   it('carries the note, which has no other screen once the verdict moves', () => {
     const line = formatLogDetails(entry('location_marked_lost', {
-      locationId: 13211,
+      recordId: 9101,
+      placeId: 13211,
       membership: { old: 'present', new: 'present' },
-      existence: { old: 'extant', new: 'lost' },
+      gone: { old: false, new: true },
       note: 'Demolished in the 2019 fire; the source still lists it',
     }));
 
@@ -52,12 +53,13 @@ describe('a point verdict in the object’s history', () => {
 
   it('does not repeat an axis the act never moved', () => {
     // `details` carries both axes whatever the verdict was about, so a formatter reading
-    // them off would print `existence: extant → extant` beside a membership verdict. The
+    // them off would print `gone: false → false` beside a membership verdict. The
     // chip already names the transition.
     const line = formatLogDetails(entry('location_marked_former', {
-      locationId: 13211,
+      recordId: 9101,
+      placeId: 13211,
       membership: { old: 'present', new: 'former' },
-      existence: { old: 'extant', new: 'extant' },
+      gone: { old: false, new: false },
       note: null,
     }));
 
@@ -149,31 +151,17 @@ describe('a verdict on the whole object', () => {
     // missing card. Until this, it was kept and shown nowhere.
     const line = formatLogDetails(entry('marked_lost', {
       membership: { old: 'present', new: 'present' },
-      existence: { old: 'extant', new: 'lost' },
+      gone: { old: false, new: true },
       note: 'Demolished after the 2019 fire; the source still lists it',
     }));
 
     expect(line).toBe('“Demolished after the 2019 fire; the source still lists it”');
   });
 
-  it('reads an entry written since a place\'s lost is its periods as one written before (ADR-0225)', () => {
-    // Older entries carry `existence`, newer ones `gone` and the reason; both print the note alone.
-    expect(formatLogDetails(entry('marked_lost', {
-      membership: { old: 'present', new: 'present' },
-      gone: { old: false, new: true },
-      note: 'Blown up on 6 June 2023',
-    }))).toBe('“Blown up on 6 June 2023”');
-    expect(formatLogDetails(entry('marked_former', {
-      membership: { old: 'present', new: 'former' },
-      gone: { old: false, new: false },
-      note: null,
-    }))).toBeNull();
-  });
-
   it('says nothing rather than repeating an axis the act never moved', () => {
     expect(formatLogDetails(entry('marked_former', {
       membership: { old: 'present', new: 'former' },
-      existence: { old: 'extant', new: 'extant' },
+      gone: { old: false, new: false },
       note: null,
     }))).toBeNull();
   });
@@ -215,7 +203,7 @@ describe('a verdict on a rule’s refusal', () => {
       reason: 'not an art museum — painting-share: 0 painting(s) vs 2 sculptural work(s)',
       note: 'Sculpture park, and the works are the collection',
       published: false,
-      locations: 0, treasureLinks: 0, treasures: 0, withdrawalsReleased: 0,
+      locations: 0, treasureLinks: 0, treasures: 0,
     }));
 
     expect(line).toContain('The rule said: not an art museum');
@@ -230,7 +218,7 @@ describe('a verdict on a rule’s refusal', () => {
       reason: 'not an art museum — named by a monument',
       note: null,
       published: true,
-      locations: 1, treasureLinks: 12, treasures: 12, withdrawalsReleased: 0,
+      locations: 1, treasureLinks: 12, treasures: 12,
     })) as string;
 
     expect(line).toContain('Published');
@@ -381,7 +369,7 @@ describe('a publication', () => {
       fields: ['location', 'imageUrl'],
       claimedFieldsSkipped: ['name'],
       fromSyncLogId: 64,
-      locations: 0, treasureLinks: 0, treasures: 0, withdrawalsReleased: 0,
+      locations: 0, treasureLinks: 0, treasures: 0,
     })) as string;
 
     expect(line).toContain('Applied: coordinates, picture');
@@ -397,7 +385,7 @@ describe('a publication', () => {
       scope: 'fields',
       fields: ['name'], claimedFieldsSkipped: [],
       fromSyncLogId: 68, heldLeftOpen: 5,
-      locations: 0, treasureLinks: 0, treasures: 0, withdrawalsReleased: 0,
+      locations: 0, treasureLinks: 0, treasures: 0,
     })) as string;
 
     expect(line).toContain('Applied: name');
@@ -409,7 +397,7 @@ describe('a publication', () => {
       scope: 'object',
       fields: ['name'], claimedFieldsSkipped: [],
       fromSyncLogId: 68, heldLeftOpen: 0,
-      locations: 0, treasureLinks: 0, treasures: 0, withdrawalsReleased: 0,
+      locations: 0, treasureLinks: 0, treasures: 0,
     })) as string;
 
     expect(line).not.toContain('Left waiting');
@@ -421,11 +409,10 @@ describe('a publication', () => {
     const line = formatLogDetails(entry('published', {
       scope: 'contents',
       fields: [], claimedFieldsSkipped: [],
-      locations: 3, treasureLinks: 12, treasures: 12, withdrawalsReleased: 1,
+      locations: 3, treasureLinks: 12, treasures: 12,
     })) as string;
 
     expect(line).toContain('3 points and 12 works now visible');
-    expect(line).toContain('1 replaced point no longer shown');
     expect(line).not.toContain('24');
   });
 });
@@ -440,12 +427,10 @@ describe('an answer to what a source proposed', () => {
         { field: 'name', applied: 'Getbol, Korean Tidal Flats (Phase II)' },
         { field: 'location', appliesAtNextSync: true },
       ],
-      movedPoints: [13211],
     })) as string;
 
     expect(line).toContain('name: "Getbol, Korean Tidal Flats (Phase II)"');
     expect(line).toContain('coordinates: at the next sync');
-    expect(line).toContain('1 point moved back to the source’s coordinate');
   });
 
   it('says why the other subject line changed when taking one moved a subject off it (#2476)', () => {
@@ -468,16 +453,6 @@ describe('an answer to what a source proposed', () => {
       fields: [{ field: 'imageUrl', applied: 'https://upload.wikimedia.org/x.jpg' }],
       releasedCredit: true,
     }))).toContain('Picture credit dropped with it');
-  });
-
-  it('says a refused coordinate took its moved point with it', () => {
-    // Ephesus, run 146: the coordinate and its one point are one move (ADR-0083).
-    const fields = [{ field: 'location', declined: { lon: 27.33939, lat: 37.94058 } }];
-    expect(formatLogDetails(entry('declined_held', { fields, heldLeftOpen: 0, movedPointRefused: 15624 })))
-      .toContain('the moved point turned down with it');
-    // An entry written before the rule, or a coordinate no point was the move of.
-    expect(formatLogDetails(entry('declined_held', { fields, heldLeftOpen: 0, movedPointRefused: null })))
-      .not.toContain('moved point');
   });
 
   it('keeps the proposal a curator refused, which is what they stood against', () => {

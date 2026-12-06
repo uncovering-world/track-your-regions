@@ -23,16 +23,8 @@ describe('a waiting row counts its contents as the card does', () => {
     expect(line(contents({ name: 'Capitoline Museums', pending_treasures: 1 }))).toBe('1 work arrived');
   });
 
-  it('tells new points from moved ones', () => {
-    expect(line(contents({ pending_locations: 3, pending_moved_locations: 1 }))).toBe('2 new points, 1 point moved');
-  });
-
-  it('does not count the point the held coordinate takes along a second time', () => {
-    // Ephesus, run 146: the coordinate and its one point are one move, asked once
-    // on the coordinates row, which the line already names.
-    const item = contents({ pending_locations: 1, pending_moved_locations: 1, coordinates_move_point_id: 15624 });
-    const held = { ...item, kind: 'held' as const, proposed: [{ field: 'location', old: { lat: 37.9395, lng: 27.3417 }, new: { lat: 37.9411, lng: 27.3420 } }] };
-    expect(line(item, held)).toBe('coordinates');
+  it('counts the new points, beside the works', () => {
+    expect(line(contents({ pending_locations: 3, pending_treasures: 2 }))).toBe('2 works arrived, 3 new points');
   });
 });
 

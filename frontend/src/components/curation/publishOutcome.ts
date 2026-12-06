@@ -2,7 +2,7 @@
  * What an answer to a held card did, in one line above the queue.
  *
  * The card steps aside at the press (#2718), so this is the only place a publication's
- * released withdrawal, its skipped claim, its failed re-placement — or a
+ * skipped claim, its failed re-placement — or a
  * refusal's "and four things are still waiting" — can be said at all.
  *
  * Its own module because two screens read it: the gated card writes it, and
@@ -77,11 +77,9 @@ export function mergedPublishResult(held: PublishResult, contents: PublishResult
  * What the publication did, in one sentence, plus a second when it went wrong
  * halfway.
  *
- * `withdrawalsReleased` and `placementFailed` are the two the response carries
- * that nothing would otherwise say: a point the source replaced stops being
- * shown at this moment and nowhere else records when, and a publication that
- * landed while re-placing the object failed is a success with stale regions —
- * which must not read as an unqualified one.
+ * `placementFailed` is the one the response carries that nothing would otherwise
+ * say: a publication that landed while re-placing the object failed is a success
+ * with stale regions — which must not read as an unqualified one.
  */
 export function publishOutcomeFor(
   item: { name: string }, data?: PublishResult,
@@ -105,9 +103,6 @@ export function publishOutcomeFor(
   const worksPublished = Math.max(data.treasureLinksPublished, data.treasuresPublished);
   if (worksPublished > 0) released.push(plural(worksPublished, 'work'));
   if (released.length > 0) parts.push(`${released.join(' and ')} now visible`);
-  if (data.withdrawalsReleased > 0) {
-    parts.push(`${plural(data.withdrawalsReleased, 'replaced point')} no longer shown`);
-  }
   if (parts.length === 0) parts.push('published');
   // What the click did *not* reach, said the way a refusal says it (#722): a
   // publication of one row of six leaves the card standing, and the refetch
@@ -133,11 +128,7 @@ export function publishOutcomeFor(
   const failed = data.placementFailedWorldViews;
   const failedOne = failed?.length === 1 && failed[0].id !== null;
   return `${outcome} Its regions were not recomputed in ${worldViewList(data.placementFailedWorldViews)} — only an admin can `
-    + `run a re-assignment, so tell one this object and ${failedOne ? 'that world view' : 'those world views'}; `
-    // Counted rather than left singular: one publish can release several withdrawals — the
-    // same number this sentence has already printed as "no longer shown" — and placement is
-    // reached only when at least one was, so there is always a number to give.
-    + `until then it is placed by ${plural(data.withdrawalsReleased, 'point')} it no longer has.`;
+    + `run a re-assignment, so tell one this object and ${failedOne ? 'that world view' : 'those world views'}.`;
 }
 
 
@@ -176,14 +167,8 @@ export function heldRefusalOutcomeFor(
     ...data.declinedParts.flatMap(part => part.fields.map(f => `${fieldLabel(f)} of ${part.name}`)),
   ];
   if (named.length === 0) return undefined;
-  // The moved point that was the same move goes with the coordinate (ADR-0083),
-  // and this line is the one place that says it did.
-  const moved = typeof data.movedPointRefused === 'number' ? ', and the moved point with it' : '';
-  const settled = `${item.name}: ${named.join(', ')} refused${moved} — readers keep what they see, `
+  const settled = `${item.name}: ${named.join(', ')} refused — readers keep what they see, `
     + `and run ${data.fromSyncLogId} has to propose something different to ask again.`;
-  const stale = data.placementFailed
-    ? ` ${item.name} could not be re-placed into ${worldViewList(data.placementFailedWorldViews)} — tell an admin.`
-    : '';
-  if (data.heldLeftOpen === 0) return `${settled}${stale}`;
-  return `${settled} The rest of the card is still waiting.${stale}`;
+  if (data.heldLeftOpen === 0) return settled;
+  return `${settled} The rest of the card is still waiting.`;
 }

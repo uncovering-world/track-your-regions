@@ -1,7 +1,6 @@
 /**
  * Tests for the arrived half of the review card (#524): one row per unread work
- * and per new point, each with its own answer, and a point the source moved
- * asked as a change beside the held fields.
+ * and per new point, each with its own answer.
  *
  * A curator deciding about twelve paintings that arrived since anyone looked
  * decides by looking at twelve paintings, and one doubtful painting must not
@@ -226,41 +225,13 @@ describe('the heading of what arrived', () => {
     await waitFor(() => expect(mockedRefuse).toHaveBeenCalledWith(6194, {}));
   });
 
-  it('names the rows it turns down where a point moved, so the moved point is left alone', async () => {
-    // A body naming nothing refuses every unread row, the moved point included —
-    // a row this section neither lists nor counts, asked beside the held changes.
+  it('turns a capped list down whole, since a body naming nothing is every row it counts', async () => {
     const five = Array.from({ length: 5 }, (_, i) => ({ ...HOLZSCHUHER, id: 4000 + i, name: `Work ${i + 1}` }));
-    renderCard({
-      ...contents(...five),
-      pending_locations: 1,
-      pending_moved_locations: 1,
-      pending_points: [{
-        id: 15624, placeId: 1500, name: null, externalRef: 'Q47611', latitude: 37.94058, longitude: 27.33939,
-        replaces: { latitude: 37.939722, longitude: 27.340833 },
-      }],
-    });
-
-    fireEvent.click(screen.getByRole('button', { name: 'turn all 5 down' }));
-    await waitFor(() => expect(mockedRefuse).toHaveBeenCalledWith(6194, {
-      treasureIds: [4000, 4001, 4002, 4003, 4004],
-    }));
-  });
-
-  it('offers no "turn all down" on a capped list where a point moved, since it cannot name them all', () => {
-    const five = Array.from({ length: 5 }, (_, i) => ({ ...HOLZSCHUHER, id: 4000 + i, name: `Work ${i + 1}` }));
-    renderCard({
-      ...contents(...five),
-      pending_treasures: 30,
-      pending_locations: 1,
-      pending_moved_locations: 1,
-      pending_points: [{
-        id: 15624, placeId: 1500, name: null, externalRef: 'Q47611', latitude: 37.94058, longitude: 27.33939,
-        replaces: { latitude: 37.939722, longitude: 27.340833 },
-      }],
-    });
+    renderCard({ ...contents(...five), pending_treasures: 30 });
 
     expect(screen.getByText('the first 5 are listed')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /turn all/ })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'turn all 30 down' }));
+    await waitFor(() => expect(mockedRefuse).toHaveBeenCalledWith(6194, {}));
   });
 
   it('offers no "turn all down" below five rows, where each row is its own answer', () => {
@@ -300,7 +271,7 @@ describe('the new points that arrived', () => {
 
     expect(screen.getByText('2 new points')).toBeInTheDocument();
     fireEvent.click(within(rowOf('Avenue de Champagne')).getByRole('button', { name: 'not this' }));
-    await waitFor(() => expect(mockedRefuse).toHaveBeenCalledWith(1345, { locationIds: [6004] }));
+    await waitFor(() => expect(mockedRefuse).toHaveBeenCalledWith(1345, { recordIds: [6004] }));
   });
 
   it('says on the row when a curator has already corrected the point', () => {
@@ -323,61 +294,6 @@ describe('the new points that arrived', () => {
 
     expect(screen.getByText('Unplaced component')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Unplaced component' })).toBeNull();
-  });
-});
-
-describe('a point the source moved', () => {
-  /** Ephesus, run 146: the run keeps the stored pin and writes the new position unread. */
-  function ephesus(rows: Point[], extra: Partial<ReviewQueueItem> = {}): ReviewQueueItem {
-    return {
-      ...points(...rows),
-      id: 14724, external_id: 'Q47611', name: 'Ephesus', kind_id: 5, kind_name: 'Archaeology', kind_type: null,
-      pending_moved_locations: rows.length,
-      ...extra,
-    };
-  }
-  const MOVED: Point = {
-    id: 15624, placeId: 1500, name: null, externalRef: 'Q47611', latitude: 37.94058, longitude: 27.33939,
-    replaces: { latitude: 37.939722, longitude: 27.340833 },
-  };
-
-  it('is a change to what readers see, asked with the held changes and not as an arrival', async () => {
-    renderCard(ephesus([MOVED]));
-
-    // How far and which way, and the map with both pins — the point's own row
-    // in the changes table, headed by the place.
-    expect(screen.getByText(/158 m north-west of the current point/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'See both points on the map' })).toBeInTheDocument();
-    expect(screen.queryByText('Arrived, not shown to readers yet')).toBeNull();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Use proposed' }));
-    await waitFor(() => expect(mockedPublish).toHaveBeenCalledWith(14724, { locationIds: [15624] }));
-    fireEvent.click(screen.getByRole('button', { name: 'Keep current' }));
-    await waitFor(() => expect(mockedRefuse).toHaveBeenCalledWith(14724, { locationIds: [15624] }));
-  });
-
-  it('asks nothing of the point the coordinates row already moves', async () => {
-    // The object's coordinate and its one point are one move: the queue names
-    // the point publishing the coordinate takes along (`coordinates_move_point_id`),
-    // and the card asks about it once, on the coordinates row.
-    const other: Point = { ...MOVED, id: 15623, latitude: 37.9406, longitude: 27.3394,
-      replaces: { latitude: 37.9397, longitude: 27.3408 } };
-    renderCard(ephesus([other, MOVED], { coordinates_move_point_id: 15624 }));
-
-    expect(screen.getAllByRole('button', { name: 'See both points on the map' })).toHaveLength(1);
-    fireEvent.click(screen.getByRole('button', { name: 'Use proposed' }));
-    await waitFor(() => expect(mockedPublish).toHaveBeenCalledWith(14724, { locationIds: [15623] }));
-  });
-
-  it('keeps a moved point apart from a new one on a card that holds both', () => {
-    renderCard(ephesus(
-      [MOVED, { id: 15700, placeId: 15700, name: 'Basilica of St. John', externalRef: 'Q1546', latitude: 37.9518, longitude: 27.3679 }],
-      { pending_moved_locations: 1 },
-    ));
-
-    expect(screen.getByText('1 new point')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Basilica of St. John' })).toBeInTheDocument();
-    expect(screen.getAllByRole('button', { name: 'See both points on the map' })).toHaveLength(1);
   });
 });
 

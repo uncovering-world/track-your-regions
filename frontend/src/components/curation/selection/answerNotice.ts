@@ -153,17 +153,11 @@ function releasedClause(answered: ReviewAnswerResult['answered']): string[] {
   return released.length === 0 ? [] : [`${released.join(' and ')} now visible.`];
 }
 
-function withdrawalClause(answered: ReviewAnswerResult['answered']): string[] {
-  const total = answered.reduce((n, r) => n + (r.did.withdrawalsReleased ?? 0), 0);
-  return total === 0 ? [] : [`${plural(total, 'replaced point')} no longer shown.`];
-}
-
 /** The one line, in the order the gate notice keeps. */
 export function answerNoticeFor(result: ReviewAnswerResult): string {
   return [
     ...openingClauses(result),
     ...releasedClause(result.answered),
-    ...withdrawalClause(result.answered),
     ...refusalClauses(result.refused),
     ...outOfScopeClause(result.outOfScope),
     ...stalePlacementClause(result.placementFailed, 'answered'),

@@ -13,9 +13,7 @@
  * A row says what it is in the stripe and the mark beside it: new to the
  * catalogue, or a work readers already see in another museum's list — new here
  * and not to the catalogue (Boy with Thorn, on show under the Capitoline
- * Museums' Art Museums row, arriving under their Archaeology row). A point that
- * replaces a stored pin is not here: it is a change to what readers see, and it
- * sits in the held-changes table as a group of its own (`movedPointGroups.ts`).
+ * Museums' Art Museums row, arriving under their Archaeology row).
  *
  * A work opens one way, by its name, into the dialog every curator surface
  * opens it in. Its Wikipedia article comes first; the Wikidata item is the
@@ -48,7 +46,6 @@ import { WorkPreviewDialog } from '../shared/WorkPreviewDialog';
 import type { WorkToCorrect } from '../shared/workToCorrect';
 import { SourceId } from './SourceId';
 import { ReviewPlaceLink } from './ReviewPlaceLink';
-import { CHANGE_ANSWERS } from './selection/answerWords';
 
 type PendingPoint = NonNullable<ReviewQueueItem['pending_points']>[number];
 type PendingWork = NonNullable<ReviewQueueItem['pending_works']>[number];
@@ -90,27 +87,10 @@ function Mark({ tone, children }: { tone: keyof typeof STRIPE; children: React.R
   );
 }
 
-/**
- * A row's two answers. `asChange` is a moved point in the table of changes,
- * which sets a proposed pin against the current one, so it answers in that
- * table's words (#2222); an arrived work or point has nothing current to keep.
- */
-export function RowAnswer({ busy, onPublish, onRefuse, asChange = false }: {
-  busy: boolean; onPublish: () => void; onRefuse: () => void; asChange?: boolean;
+/** A row's two answers: an arrived work or point has nothing current to keep. */
+function RowAnswer({ busy, onPublish, onRefuse }: {
+  busy: boolean; onPublish: () => void; onRefuse: () => void;
 }) {
-  // A change answers in the order of every change card, current first (#2650).
-  if (asChange) {
-    return (
-      <Stack spacing={0.5}>
-        <AnswerButton size="small" variant="outlined" color="inherit" busy={busy} onClick={onRefuse}>
-          {CHANGE_ANSWERS.keep}
-        </AnswerButton>
-        <AnswerButton size="small" variant="outlined" color="inherit" busy={busy} onClick={onPublish}>
-          {CHANGE_ANSWERS.use}
-        </AnswerButton>
-      </Stack>
-    );
-  }
   return (
     <Stack spacing={0.5}>
       <AnswerButton size="small" variant="outlined" busy={busy} onClick={onPublish}>
@@ -137,36 +117,12 @@ function Thumb({ work, experienceId }: { work: PendingWork; experienceId: number
   );
 }
 
-/**
- * What "turn all N down" sends, or null where it cannot say only those N.
- *
- * A body naming nothing refuses every unread row under the object, and that
- * includes a point the source moved — a row this table neither lists nor
- * counts, asked beside the held changes, where a curator may well want it
- * published. So the bare body goes only where no point moved; where one did,
- * the rows are named, which needs the whole list on the card, and a capped list
- * gets no such link: its rows are still answered one by one.
- */
-function turnAllDownBody(
-  contents: ReviewQueueItem | undefined,
-  workRows: readonly PendingWork[],
-  pointRows: readonly PendingPoint[],
-  complete: boolean,
-): RefuseContentsBody | null {
-  if (Number(contents?.pending_moved_locations ?? 0) === 0) return {};
-  if (!complete) return null;
-  return {
-    ...(workRows.length > 0 ? { treasureIds: workRows.map(work => work.id) } : {}),
-    ...(pointRows.length > 0 ? { locationIds: pointRows.map(point => point.id) } : {}),
-  };
-}
-
 export function ArrivedTable({ group, item, contents, works, points, busy, onPublish, onRefuse, onDone }: {
   /** The object the rows belong to: whose caches a correction clears, and whose name leads the outcome. */
   group: { id: number; name: string };
   item: { name: string };
   contents?: ReviewQueueItem;
-  /** The whole counts of unread works and of new points (moves left out), which the lists are capped below. */
+  /** The whole counts of unread works and of new points, which the lists are capped below. */
   works: number;
   points: number;
   busy: boolean;
@@ -179,12 +135,12 @@ export function ArrivedTable({ group, item, contents, works, points, busy, onPub
   const [openWork, setOpenWork] = useState<WorkToCorrect | null>(null);
 
   const workRows = contents?.pending_works ?? [];
-  // A point that replaces a stored pin is a change, asked in the other table.
-  const pointRows = (contents?.pending_points ?? []).filter(point => !point.replaces);
+  const pointRows = contents?.pending_points ?? [];
   const shown = workRows.length + pointRows.length;
   const total = works + points;
   if (total === 0) return null;
-  const turnAllDown = total >= TURN_ALL_DOWN_FROM ? turnAllDownBody(contents, workRows, pointRows, shown === total) : null;
+  // A body naming nothing refuses every unread row under the object, which is every row this table counts.
+  const turnAllDown = total >= TURN_ALL_DOWN_FROM;
 
   const head = (text: string) => (
     <TableCell sx={{ fontSize: 13, fontWeight: 500, color: 'text.secondary' }}>
@@ -202,7 +158,7 @@ export function ArrivedTable({ group, item, contents, works, points, busy, onPub
         )}
         {turnAllDown && (
           <Link component="button" type="button" variant="body2" color="warning.main" disabled={busy}
-            onClick={() => onRefuse(turnAllDown)} underline="hover">
+            onClick={() => onRefuse({})} underline="hover">
             turn all {total} down
           </Link>
         )}
@@ -305,8 +261,8 @@ export function ArrivedTable({ group, item, contents, works, points, busy, onPub
                     </Typography>
                   </TableCell>
                   <TableCell sx={{ width: 150 }}>
-                    <RowAnswer busy={busy} onPublish={() => onPublish({ locationIds: [point.id] })}
-                      onRefuse={() => onRefuse({ locationIds: [point.id] })} />
+                    <RowAnswer busy={busy} onPublish={() => onPublish({ recordIds: [point.id] })}
+                      onRefuse={() => onRefuse({ recordIds: [point.id] })} />
                   </TableCell>
                 </TableRow>
               );

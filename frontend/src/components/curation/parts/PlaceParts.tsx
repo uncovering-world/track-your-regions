@@ -136,11 +136,10 @@ export function PlaceParts({ experienceId, regionId, isSite }: {
       settled(w);
       setNeedsWhole(null);
       if (act === 'replace') {
-        // Undone, the line moves back, naming this move: its points and both places' words come back as they were.
+        // Undone, the line moves back, naming this move: both places' words come back as they were.
         const moved = answer as PartLineMoved;
         setSaid({
-          message: `The line ${moved.reference} moved from ${w.partName} to ${w.withName}.`
-            + (moved.points === 0 ? ' Its point stayed where it was.' : ''),
+          message: `The line ${moved.reference} moved from ${w.partName} to ${w.withName}.`,
           undo: {
             wholeId: w.wholeId, partId: w.withId!, partName: w.withName!, withId: w.partId, withName: w.partName,
             reference: moved.reference, undoes: moved.logId, act: 'replace',

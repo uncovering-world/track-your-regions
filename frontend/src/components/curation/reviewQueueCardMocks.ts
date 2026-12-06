@@ -13,7 +13,7 @@
 import { vi } from 'vitest';
 import { fetchExperience } from '../../api/experiences';
 import {
-  setExperienceState, setExperienceStanding, setExperienceAdmission, setLocationState, acceptSourceValue,
+  setExperienceState, setExperienceStanding, setExperienceAdmission, setPartRecordState, acceptSourceValue,
   declineSourceValue, declineHeld, publishExperience, unrefuseContents,
   type AdmissionResult,
   type DeclineHeldResult,
@@ -27,7 +27,7 @@ export const mockedStanding = setExperienceStanding as unknown as ReturnType<typ
 export const mockedAccept = acceptSourceValue as unknown as ReturnType<typeof vi.fn>;
 export const mockedDecline = declineSourceValue as unknown as ReturnType<typeof vi.fn>;
 export const mockedAdmission = setExperienceAdmission as unknown as ReturnType<typeof vi.fn>;
-export const mockedLocationState = setLocationState as unknown as ReturnType<typeof vi.fn>;
+export const mockedPartRecordState = setPartRecordState as unknown as ReturnType<typeof vi.fn>;
 export const mockedPublish = publishExperience as unknown as ReturnType<typeof vi.fn>;
 export const mockedDeclineHeld = declineHeld as unknown as ReturnType<typeof vi.fn>;
 export const mockedExperience = fetchExperience as unknown as ReturnType<typeof vi.fn>;
@@ -46,7 +46,6 @@ export const PUBLISHED = {
   locationsPublished: 0,
   treasureLinksPublished: 0,
   treasuresPublished: 0,
-  withdrawalsReleased: 0,
 } satisfies PublishResult;
 
 /**
@@ -63,20 +62,20 @@ export function resetCardMocks(mockedFetch: ReturnType<typeof vi.fn>): void {
   mockedAdmission.mockReset().mockResolvedValue({
     experienceId: 99, admission: 'refused', published: false, curationState: 'auto',
     appliedFields: [], claimedFieldsSkipped: [], appliedParts: [], fromSyncLogId: null, heldLeftOpen: 0,
-    locationsPublished: 0, treasureLinksPublished: 0, treasuresPublished: 0, withdrawalsReleased: 0,
+    locationsPublished: 0, treasureLinksPublished: 0, treasuresPublished: 0,
   } satisfies AdmissionResult);
-  mockedLocationState.mockReset().mockResolvedValue({
-    locationId: 13211, experienceId: 1592, offeredToReaders: true,
+  mockedPartRecordState.mockReset().mockResolvedValue({
+    recordId: 9101, experienceId: 1592, sourceMembership: 'present', gone: false, offeredToReaders: true,
   });
   mockedPublish.mockReset().mockResolvedValue(PUBLISHED);
   mockedDeclineHeld.mockReset().mockResolvedValue({
     experienceId: 7, declinedFields: ['name'], declinedParts: [], fromSyncLogId: 47,
-    heldLeftOpen: 0, movedPointRefused: null,
+    heldLeftOpen: 0,
   } satisfies DeclineHeldResult);
   mockedInvalidate.mockReset();
   mockedUnrefuse.mockReset().mockResolvedValue({
     experienceId: 6188, locationsRestored: 0, treasureLinksRestored: 0,
-    locationIds: [], treasureIds: [],
+    recordIds: [], treasureIds: [],
   });
   mockedExperience.mockReset().mockResolvedValue({
     id: 55, name: 'Museo Soumaya', subtitle: 'The Slim family collection.',

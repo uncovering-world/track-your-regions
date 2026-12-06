@@ -121,8 +121,8 @@ export function askedAgainOutcome(
  * What follows the mark coming off, which the source's answer decides.
  *
  * Not cosmetic: placement's insert carries `missing_since IS NULL`, and the
- * contents card and the publish both compose `offeredLocationSql` beside the
- * unread test. For a part the source has dropped, "counts toward its regions
+ * contents card and the publish both ask the unread test (`partRecordUnreadSql`),
+ * which does too. For a part the source has dropped, "counts toward its regions
  * again" and "publishing shows it" are both false — the question goes back on
  * the record and nothing else moves.
  */
@@ -206,7 +206,7 @@ function RefusedPointRow({ item, point, answer, onDone }: {
 
   const askAgain = () => answer.press({
     // Through the membership the row is asked through (#1290).
-    send: () => unrefuseContents(item.id, { locationIds: [point.id], ...namedMembership(point.membershipId) }),
+    send: () => unrefuseContents(item.id, { recordIds: [point.id], ...namedMembership(point.membershipId) }),
     outcome: data => askedAgainOutcome(item.name, data, point.missingSince === null),
   });
   // A row no offered kind asks through (#1290) — only a membership not yet

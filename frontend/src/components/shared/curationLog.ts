@@ -324,15 +324,15 @@ function formatEditedChanges(d: Record<string, unknown>): string | null {
  * with your answer in this object's curation history."
  *
  * The place is a bare id because the log has no name to give: the audit row hangs off the
- * experience and names the point in `details.locationId`, or a part whose line the list
- * withdrew in `details.placeId`, which is what stops a serial site's seven components
- * recording seven indistinguishable verdicts. Printed as an id
+ * experience and names the part whose line the list withdrew in `details.placeId`, which
+ * is what stops a serial site's seven components recording seven indistinguishable
+ * verdicts. Printed as an id
  * and said to be one, rather than as a number a reader has to guess the meaning of. An
  * object's own verdict names none, and prints the note alone.
  */
 function formatVerdict(d: Record<string, unknown>): string | null {
   const parts: string[] = [];
-  const place = d.locationId ?? d.placeId;
+  const place = d.placeId;
   if (place !== undefined && place !== null) parts.push(`Place #${place}`);
   if (d.note) parts.push(`“${d.note}”`);
   return parts.length > 0 ? parts.join(' — ') : null;
@@ -380,9 +380,6 @@ export function reconciledLines(d: Record<string, unknown>): Array<{ field: stri
  * The two work counts are the same works from two sides — the link says a work has been
  * passed *here*, the work says it has been passed at all — so this is one number for a
  * curator, not two, exactly as `publishOutcomeFor` renders it on the card that published.
- * `withdrawalsReleased` is the one fact nothing else records: a point the source replaced
- * stops being shown at this moment, and the run that proposed the replacement says
- * nothing about when it took effect.
  */
 export function releasedContents(d: Record<string, unknown>): string[] {
   const lines: string[] = [];
@@ -392,9 +389,6 @@ export function releasedContents(d: Record<string, unknown>): string[] {
   if (points > 0) released.push(plural(points, 'point'));
   if (works > 0) released.push(plural(works, 'work'));
   if (released.length > 0) lines.push(`${released.join(' and ')} now visible`);
-  if (countOf(d.withdrawalsReleased) > 0) {
-    lines.push(`${plural(countOf(d.withdrawalsReleased), 'replaced point')} no longer shown`);
-  }
   return lines;
 }
 
@@ -443,23 +437,15 @@ function formatPublished(d: Record<string, unknown>): string | null {
  * the future rather than a value in the row — so an entry that printed a value for them
  * would claim something that has not happened yet.
  *
- * The pin and the credit are side effects on things the card never mentioned: accepting a
- * coordinate hands back a pin the curator moved, and accepting a picture deletes the
- * credit their own edit wrote. A history that leaves them out is where a curator goes
- * looking when the map or the line under the picture changed and nothing says why.
+ * The credit is a side effect on something the card never mentioned: accepting a picture
+ * deletes the credit the curator's own edit wrote. A history that leaves it out is where a
+ * curator goes looking when the line under the picture changed and nothing says why.
  */
 function formatAcceptedSource(d: Record<string, unknown>): string | null {
   const lines = fieldEntries(d.fields).map(entry => (entry.appliesAtNextSync
     ? `${fieldLabel(entry.field as string)}: at the next sync`
     : `${fieldLabel(entry.field as string)}: "${heritageValueText(entry.field as string, entry.applied) ?? logValue(entry.applied)}"`));
   lines.push(...reconciledLines(d).map(({ field, sentence }) => `${fieldLabel(field)}: ${sentence}`));
-  // Either array, not only the second, and moved first: the server derives one from the
-  // other today, and a line that goes silent about a pin that moved is what this exists
-  // to prevent — not something to make conditional on that relationship holding.
-  const moved = countOf(d.movedPoints);
-  const handed = countOf(d.releasedPoints);
-  if (moved > 0) lines.push(`${plural(moved, 'point')} moved back to the source’s coordinate`);
-  else if (handed > 0) lines.push(`${plural(handed, 'point')} handed back to the source`);
   if (d.releasedCredit) lines.push('Picture credit dropped with it');
   return lines.length > 0 ? lines.join('\n') : null;
 }
@@ -497,9 +483,6 @@ function formatDeclinedHeld(d: Record<string, unknown>): string | null {
     lines.push(`${String(named.name ?? 'a part')} — ${fieldLabel(String(named.field))}: `
       + `run proposed "${logValue(named.declined)}"`);
   }
-  // The moved point that was the same move as a refused coordinate (ADR-0083):
-  // turned down with it, the stored pin kept. Absent from entries written before.
-  if (typeof d.movedPointRefused === 'number') lines.push('the moved point turned down with it');
   if (typeof d.heldLeftOpen === 'number' && d.heldLeftOpen > 0) {
     lines.push(`${d.heldLeftOpen} still waiting on this card`);
   }
@@ -573,10 +556,6 @@ function formatContentsRefused(
   const works = typeof d.treasureLinks === 'number' ? d.treasureLinks : 0;
   if (points > 0) lines.push(`${plural(points, 'unread point')} ${verb}`);
   if (works > 0) lines.push(`${plural(works, 'unread work')} ${verb}`);
-  // The old pins a refused arrival had been holding on the map: this row is
-  // the durable record of when they came off it.
-  const released = typeof d.withdrawalsReleased === 'number' ? d.withdrawalsReleased : 0;
-  if (released > 0) lines.push(`${plural(released, 'replaced point')} no longer shown`);
   if (d.note) lines.push(`“${d.note}”`);
   return lines.length > 0 ? lines.join('\n') : null;
 }

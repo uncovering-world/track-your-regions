@@ -31,7 +31,7 @@ vi.mock('../../api/curation', () => ({
   setExperienceState: vi.fn(),
   setExperienceStanding: vi.fn(),
   setExperienceAdmission: vi.fn(),
-  setLocationState: vi.fn(),
+  setPartRecordState: vi.fn(),
   acceptSourceValue: vi.fn(),
   declineSourceValue: vi.fn(),
   declineHeld: vi.fn(),
@@ -44,7 +44,7 @@ vi.mock('../../api/experiences', () => ({
 
 import { shaped, renderQueue, MISSING, REFUSED_PARTS } from './reviewQueueFixtures';
 import {
-  mockedState, mockedLocationState, mockedUnrefuse, resetCardMocks,
+  mockedState, mockedPartRecordState, mockedUnrefuse, resetCardMocks,
 } from './reviewQueueCardMocks';
 
 describe('ReviewQueue', () => {
@@ -53,7 +53,7 @@ describe('ReviewQueue', () => {
   });
 
   describe('a withdrawn point the curator has answered', () => {
-    /** Bilbao's point, one verdict later: the source dropped it, the flag still standing. */
+    /** Bilbao's part, one verdict later: the source dropped it, the flag still standing. */
     const ANSWERED = {
       ...MISSING,
       id: 1592,
@@ -62,13 +62,15 @@ describe('ReviewQueue', () => {
       missing_since: null,
       answered_points: [{
         id: 13211,
+        placeId: 13211,
+        recordId: 9101,
         name: null,
         externalRef: 'Q127064',
         missingSince: '2026-08-10T20:03:01.941Z',
         latitude: 43.265974,
         longitude: -2.93785,
         sourceMembership: 'former' as const,
-        existence: 'extant' as const,
+        gone: false,
         decidedAt: '2026-08-15T09:12:00.000Z',
         note: null,
         decidedBy: 'Nikolay',
@@ -102,16 +104,16 @@ describe('ReviewQueue', () => {
       expect(screen.getByText(/by Nikolay/)).toBeInTheDocument();
     });
 
-    it('sends the verdict back to the point’s own endpoint', async () => {
+    it('sends the verdict back to the part’s own record', async () => {
       renderQueue();
       fireEvent.click(await screen.findByRole(
         'button', { name: /show the lost places you have answered/i }));
       fireEvent.click(await screen.findByRole('button', { name: /it is still listed/i }));
 
-      // Per point, not per object: the object-level verdict is a different row and a
+      // Per part, not per object: the object-level verdict is a different row and a
       // different endpoint, and sending it there would answer about the whole museum.
-      await waitFor(() => expect(mockedLocationState).toHaveBeenCalledWith(
-        13211, expect.objectContaining({ membership: 'present' })));
+      await waitFor(() => expect(mockedPartRecordState).toHaveBeenCalledWith(
+        1592, 9101, expect.objectContaining({ membership: 'present' })));
       expect(mockedState).not.toHaveBeenCalled();
     });
 
@@ -182,7 +184,7 @@ describe('ReviewQueue', () => {
         experienceId: 6188,
         locationsRestored: 1,
         treasureLinksRestored: 0,
-        locationIds: [4101],
+        recordIds: [4101],
         treasureIds: [],
       });
       mockedFetch.mockResolvedValue({
@@ -229,7 +231,7 @@ describe('ReviewQueue', () => {
       const buttons = await screen.findAllByRole('button', { name: /ask about it again/i });
 
       fireEvent.click(buttons[0]);
-      await waitFor(() => expect(mockedUnrefuse).toHaveBeenCalledWith(6188, { locationIds: [4101] }));
+      await waitFor(() => expect(mockedUnrefuse).toHaveBeenCalledWith(6188, { recordIds: [4101] }));
 
       fireEvent.click(buttons[1]);
       // The work goes by its treasure id and on the link's axis alone: turning it
@@ -262,9 +264,9 @@ describe('ReviewQueue', () => {
 
     it('does not promise what a source-withdrawn part will not do', async () => {
       // Placement carries `missing_since IS NULL`, and the contents card and the
-      // publish both compose `offeredLocationSql` — so for a part the source has
-      // dropped, "counts toward its regions again" and "publishing shows it" are
-      // both false. The fixture's work is in exactly that state.
+      // publish both ask that the source still lists it — so for a part the source has
+      // dropped, "counts toward its regions again" and "publishing
+      // shows it" are both false. The fixture's work is in exactly that state.
       renderQueue();
       fireEvent.click(await screen.findByRole(
         'button', { name: /show the points and works you have turned down/i }));

@@ -363,7 +363,7 @@ describe('CurationGateControls', () => {
     mockedPublishWaiting.mockResolvedValue({
       sourceId: 2,
       published: [{ id: 1, name: 'Museo Nacional del Prado', locationsPublished: 3,
-        treasureLinksPublished: 0, treasuresPublished: 0, withdrawalsReleased: 2 }],
+        treasureLinksPublished: 0, treasuresPublished: 0 }],
       refused: [{ id: 9, name: 'Rijksmuseum', error: 'holding a proposal from a different run' }],
       outOfScope: 1,
       heldLeftForReview: 1,
@@ -379,7 +379,6 @@ describe('CurationGateControls', () => {
     // `curationGateNotice.test.ts`, which is why that module exists.
     const notice = await screen.findByText(/1 object published\./);
     expect(notice.textContent).toBe('1 object published. 3 points now visible. '
-      + '2 replaced points in Museo Nacional del Prado no longer shown. '
       + 'Rijksmuseum refused — holding a proposal from a different run. '
       + '1 object outside your scope, left alone. '
       + '1 held change still waiting on its own card.');

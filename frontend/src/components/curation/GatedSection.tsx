@@ -44,11 +44,10 @@ import { FieldRows } from './FieldRows';
 import { footLine, proposedOf, rowsByField } from './fieldRowWords';
 import { heldRefusalOutcomeFor, mergedPublishResult, publishOutcomeFor } from './publishOutcome';
 import { PartPreviewDialog } from './PartPreviewDialog';
-import { ArrivedTable, RowAnswer } from './ArrivedTable';
+import { ArrivedTable } from './ArrivedTable';
 import {
   HERITAGE_KEEP_OUT_REASONS, HERITAGE_KEEP_OUT_WORDS, HeritageArrivalTable, heritageArrivalQuestion, heritagePublishLabel,
 } from './HeritageArrival';
-import { movedPointGroups } from './movedPointGroups';
 import { sectionKind, sharedKinds, type GatedGroup } from './gatedGroup';
 import { VisitReadingLine } from './VisitReadingLine';
 import { KindReadingLine, suggestedKindOf, useKindReading } from './KindReadingLine';
@@ -126,16 +125,12 @@ export function GatedSection({ group, heading, onDone }: {
   // A work's time at the museum is asked as a row of its own (mock C2), the rest of its fields in the parts' table.
   const { leftWorks, otherParts } = splitLeftWorks(held?.proposed_parts ?? []);
   const parts = partGroups(otherParts, context, { offeredLocations: item.offered_locations }, setOpenPart);
-  // A point the source moved is a change to what readers see, asked beside the
-  // parts' held fields; the point that is the object's own coordinate moving is
-  // the coordinates row itself and gets no group (`movedPointGroups.ts`).
-  const moved = movedPointGroups(contents, item.name);
-  const partRows = [...parts, ...moved].flatMap(group => group.rows);
+  const partRows = parts.flatMap(group => group.rows);
   // Every field the card holds, the parts' included: what publishing writes, and what the
   // note over an empty table names when none of them makes a row.
   const heldFields = [...proposed, ...(held?.proposed_parts ?? []).flatMap(part => part.fields)];
   const works = count(contents?.pending_treasures);
-  const points = count(contents?.pending_locations) - count(contents?.pending_moved_locations);
+  const points = count(contents?.pending_locations);
   const [showHow, setShowHow] = useState(false);
 
   const { answer, publish, refuse, keepOut, turnDown } = useSectionAnswers(group, item, heading, onDone);
@@ -153,7 +148,7 @@ export function GatedSection({ group, heading, onDone }: {
 
   const partFields = (held?.proposed_parts ?? []).flatMap(part => part.fields).length;
   const { heldOnly, rowsAnswerAll } = wholeAnswers({
-    others: { arrival, heading, points, works, moved: moved.length },
+    others: { arrival, heading, points, works },
     proposed, rows, partRows, partFields,
   });
   // A field row's answer settles the card where it is the last thing the card asks.
@@ -294,7 +289,7 @@ export function GatedSection({ group, heading, onDone }: {
             {/* The parts' fields in the table the conflict card drew before (#2222):
                 a part's group is headed by the part's name and a way to open it. */}
             <FactTable
-              groups={[...parts, ...moved]}
+              groups={parts}
               labels={CHANGE_COLUMNS}
               // One fact at a time (#722), because a run improves and damages in
               // the same breath: run 68 wants to drop "(Phase II)" from Getbol's
@@ -302,17 +297,7 @@ export function GatedSection({ group, heading, onDone }: {
               // until now those were one button. The subject comes with the field
               // because a field name is not an identity across groups — two works
               // in one museum both have an attribution row.
-              answer={(field, _fieldRows, subject) => (subject.movedPointId !== undefined ? (
-                // A moved point is answered by its id: published, it replaces the
-                // pin readers see; turned down, it stays hidden and readers keep
-                // the pin it would have replaced (ADR-0083).
-                <RowAnswer
-                  asChange
-                  busy={answering}
-                  onPublish={() => publish({ locationIds: [subject.movedPointId!] })}
-                  onRefuse={() => turnDown({ locationIds: [subject.movedPointId!] })}
-                />
-              ) : (
+              answer={(field, _fieldRows, subject) => (
                 <HeldAnswer
                   subject={subject}
                   field={field}
@@ -324,7 +309,7 @@ export function GatedSection({ group, heading, onDone }: {
                   })}
                   onRefuse={selection => refuse(selection)}
                 />
-              ))}
+              )}
             />
             {/* What a part's two answers differ in, and the difference is not
                 symmetric. Folded: it is read once, and five lines under every
@@ -488,8 +473,7 @@ function useSectionAnswers(group: GatedGroup, item: ReviewQueueItem, heading: st
   });
   // A no to unread rows — one work, one point, or the arrived section's all —
   // which stay hidden and stop being asked about. Refusing a point re-places
-  // the object, since the point counts toward no region now; a moved point's
-  // pin stays where readers see it (ADR-0083). Through the section's membership
+  // the object, since the point counts toward no region now. Through the section's membership
   // (#1290): the no reaches the rows this kind placed and no other section's.
   // A part's no leaves the card asking about the rest, so it never steps the card aside.
   const turnDown = (body: RefuseContentsBody) => answer.press({
@@ -533,19 +517,18 @@ function sharedRuns(sharedBy: NonNullable<GatedGroup['sharedBy']>): { all: { wor
  * each value on its own row, so it carries no whole answer where every field it
  * holds makes a row (#2700): "Keep all current" and "Use all proposed" said its
  * rows' answers twice. A field that makes no row keeps them, since nothing else
- * would write or refuse it. A card with an arrival, a section's heading, arrived
- * points and works or a moved point keeps its publish: a moved point is a pin
- * turned down, not a field refused. A picture and its credit are one row.
+ * would write or refuse it. A card with an arrival, a section's heading, or
+ * arrived points and works keeps its publish. A picture and its credit are one row.
  */
 function wholeAnswers({ others, proposed, rows, partRows, partFields }: {
-  /** What else the card holds: an arrival, a section's heading, arrived points and works, moved points. */
-  others: { arrival: unknown; heading: string | undefined; points: number; works: number; moved: number };
+  /** What else the card holds: an arrival, a section's heading, arrived points and works. */
+  others: { arrival: unknown; heading: string | undefined; points: number; works: number };
   proposed: readonly { field: string }[];
   rows: readonly FactRow[];
   partRows: readonly FactRow[];
   partFields: number;
 }): { heldOnly: boolean; rowsAnswerAll: boolean } {
-  const plain = !others.arrival && others.heading === undefined && others.points + others.works + others.moved === 0;
+  const plain = !others.arrival && others.heading === undefined && others.points + others.works === 0;
   const heldOnly = plain && proposed.length + partFields > 0;
   const everyFieldAsked = proposed.every(f => f.field === HELD_CREDIT_FIELD || rows.some(row => row.field === f.field))
     && partFields === partRows.length;

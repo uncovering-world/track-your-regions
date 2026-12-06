@@ -12,7 +12,7 @@ import type {
   AcceptSourceResult, AdmissionResult, ComponentItemsAnswered, ComponentItemSuggestions, ContentKind, CurationLog,
   DeclineHeldResult,
   DeclineSourceResult, ExperienceEditResult, ExperienceStateResult, PlaceCorrected, PartRecordStateResult,
-  LocationStateResult, ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, MergeProposalTakenBack, MergeUndone, NearbyPictures, AdmissionPinHandedBack, AdmissionPins, PinQuestionAnswered, PointHintSuggestions, PointItemTakenBack, PublishResult,
+  ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, MergeProposalTakenBack, MergeUndone, NearbyPictures, AdmissionPinHandedBack, AdmissionPins, PinQuestionAnswered, PointHintSuggestions, PointItemTakenBack, PublishResult,
   ViewsChosen, ViewSuggestions, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswered, RefuseArrivalResult, RefuseContentsResult, RegionMembershipResult, UnrefuseContentsResult, WorkEditResult,
   WebsiteChecks, PointNamesakesAnswer, KeptOutOfKind, KindAddedToPlace, ArrivalAnsweredWithKind, PlaceKindStandings, PictureClasses,
   CommemorationCandidate, ExperienceStandingResult, HeldPeriodAnswered, PlaceStanding,
@@ -36,7 +36,7 @@ import {
   getExperiencesReviewPins, postExperiencesByIdAdmissionPinHandBack, type HandBackPinBody, postExperiencesByIdAssign, postExperiencesByIdDeclineHeld,
   postExperiencesByIdDeclineSource, postExperiencesByIdPublish, postExperiencesByIdRefuseArrival,
   postExperiencesByIdRefuseContents, postExperiencesByIdReject, postExperiencesByIdState,
-  postExperiencesByIdUnrefuseContents, postExperiencesByIdUnreject, postExperiencesLocationsByLocationIdState,
+  postExperiencesByIdUnrefuseContents, postExperiencesByIdUnreject,
   postExperiencesByIdComponentItemsByRecordIdTakeBack, getExperiencesByIdNearbyPictures,
   postExperiencesByIdPartRecordsByRecordIdState,
   getExperiencesByIdWebsiteChecks, getExperiencesCommemoratesSearch,
@@ -56,7 +56,7 @@ export type {
   AcceptSourceResult, AdmissionResult, AnswerComponentItemsBody, AnswerMergeProposalsBody, AppliedPart, ComponentItemsAnswered,
   ComponentItemSuggestions, ContentKind, CurationLog, CurationLogEntry, PointHintSuggestions,
   DeclineHeldResult, DeclineSourceResult, DeclinedPart, ExperienceEditResult,
-  ExperienceStateResult, PlaceCorrected, PartRecordStateResult, LocationStateResult, ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, MergeUndone, NearbyPicture,
+  ExperienceStateResult, PlaceCorrected, PartRecordStateResult, ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, MergeUndone, NearbyPicture,
   NearbyPictures, PointNamesakesAnswer, WebsiteCheckResult, WebsiteChecks, PictureClassResult, PictureClasses,
   AdmissionPin, AdmissionPinHandedBack, AdmissionPins, HandBackPinBody,
   PartNotFound, PinQuestionAnswerBody, PinQuestionAnswered, PlaceIdentifier, PlaceIdentifiers, IdentifierSettled, IdentifierVerdictBody, PointItemTakenBack, MergeProposalTakenBack, ViewsChosen, ViewSuggestions, VisitQuestionAnswerBody, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswerBody, PlannedKindAnswered, PlacementFailure, PublishResult, RefuseArrivalResult, RefuseContentsBody,
@@ -116,29 +116,15 @@ export async function answerHeldPeriod(experienceId: number, body: HeldPeriodAns
 }
 
 /**
- * The same verdict about one point inside an object (ADR-0026), in the point's
- * own words: a point keeps its `existence` until the point tables go.
- *
- * One thing to know about the answer: it can move visibility either
- * way. The false alarm reveals a flagged point, `former` leaves a flagged one hidden,
- * `lost` hides a point that was on offer, and taking a `lost` back reveals one whose
- * flag is already clear — because a reader-facing read carries both the withdrawal flag
- * and the `lost` verdict (ADR-0026 decision 7), so either axis alone can move it. Which is why
- * the reply says `offeredToReaders` outright rather than leaving a card to work it out
- * from two axes, and why it may carry `placementFailed`: a verdict that changes what a
- * reader sees re-places the point, in either direction.
- */
-export async function setLocationState(
-  locationId: number,
-  decision: LifecycleStateBody,
-): Promise<LocationStateResult> {
-  return postExperiencesLocationsByLocationIdState(locationId, decision);
-}
-
-/**
  * The same verdict on a part whose line the World Heritage list stopped
  * giving (ADR-0216), written on the part's record in its whole: `experienceId`
  * is the place whose card asked, `recordId` the record the card's line names.
+ *
+ * The answer can move visibility either way: `former` and `gone` each hide a
+ * part that was shown, and taking one back shows it again only where the other
+ * is not holding it. Which is why the reply says `offeredToReaders` outright,
+ * and why it may carry `placementFailed`: a verdict that changes what a reader
+ * sees places the object again, in either direction.
  */
 export async function setPartRecordState(
   experienceId: number,
@@ -384,15 +370,15 @@ export async function declineHeld(
  */
 export type PublishRequest =
   /** The object: its held fields, its own state, and every unread row under it. */
-  | { locationIds?: undefined; treasureIds?: undefined; contentsOnly?: undefined;
+  | { recordIds?: undefined; treasureIds?: undefined; contentsOnly?: undefined;
       heldFields?: undefined; heldParts?: undefined;
       expectedSyncLogId?: number }
   /** Every pending content row, the object's own state left alone. */
-  | { contentsOnly: true; locationIds?: undefined; treasureIds?: undefined;
+  | { contentsOnly: true; recordIds?: undefined; treasureIds?: undefined;
       heldFields?: undefined; heldParts?: undefined;
       expectedSyncLogId?: undefined }
   /** Exactly these rows, and nothing else. */
-  | { locationIds?: number[]; treasureIds?: number[]; contentsOnly?: undefined;
+  | { recordIds?: number[]; treasureIds?: number[]; contentsOnly?: undefined;
       heldFields?: undefined; heldParts?: undefined;
       expectedSyncLogId?: undefined }
   /**
@@ -401,7 +387,7 @@ export type PublishRequest =
    * The fields publish narrowed the way the id arrays narrow the contents one:
    * naming held rows publishes those and none of the unread contents.
    */
-  | { heldFields?: string[]; heldParts?: HeldSelectionPart[]; locationIds?: undefined;
+  | { heldFields?: string[]; heldParts?: HeldSelectionPart[]; recordIds?: undefined;
       treasureIds?: undefined; contentsOnly?: undefined;
       expectedSyncLogId: number };
 
