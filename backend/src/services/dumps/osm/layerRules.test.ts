@@ -13,8 +13,9 @@ vi.mock('./layerTables.js', () => ({ latestLayer: vi.fn(async () => latest.row) 
 vi.mock('../../../db/index.js', () => ({ pool: { query: vi.fn() } }));
 
 const { currentLayerRules, keptLayer, LAYER_STYLE, layerInputs, layerRulesOf, whatTheLayerNeeds } = await import('./layerRules.js');
-const { drawnFile, selectionFile } = await import('./layerSelection.js');
+const { administrativeFile, drawnFile, selectionFile } = await import('./layerSelection.js');
 const { LINED_ITEMS_SQL } = await import('../../../db/pathWriter.js');
+const { PART_ITEMS_SQL } = await import('../../sync/osm/partOutlines.js');
 const { SURFACED_ITEMS_SQL } = await import('../../sync/osm/siteOutlines.js');
 const { STREET_LINED_ITEMS_SQL } = await import('../../sync/osm/streetLines.js');
 
@@ -29,12 +30,13 @@ describe('the digest of what the layer is cut by', () => {
     expect(layerRulesOf(await layerInputs())).toBe(layerRulesOf(await layerInputs()));
   });
 
-  it('moves with the style, the selection, the drawn rule, the street lines and the cut', async () => {
+  it('moves with the style, the selection, the drawn rule, the administrative tags, the street lines and the cut', async () => {
     const inputs = await layerInputs();
     const current = layerRulesOf(inputs);
     expect(layerRulesOf({ ...inputs, style: `${inputs.style}\n-- one more line` })).not.toBe(current);
     expect(layerRulesOf({ ...inputs, selection: withoutRefWhc(inputs.selection) })).not.toBe(current);
     expect(layerRulesOf({ ...inputs, drawn: inputs.drawn.replace('ref:whc\n', '') })).not.toBe(current);
+    expect(layerRulesOf({ ...inputs, administrative: inputs.administrative.replace('admin_level\n', '') })).not.toBe(current);
     expect(layerRulesOf({ ...inputs, streetReachM: inputs.streetReachM + 1 })).not.toBe(current);
     expect(layerRulesOf({ ...inputs, streetHighways: inputs.streetHighways.slice(1) })).not.toBe(current);
     expect(layerRulesOf({ ...inputs, cut: { ...inputs.cut, streetCell: inputs.cut.streetCell * 2 } })).not.toBe(current);
@@ -44,6 +46,8 @@ describe('the digest of what the layer is cut by', () => {
     expect(layerRulesOf({ ...inputs, drawnRecords: { ...inputs.drawnRecords, lined: offeredOnly(inputs.drawnRecords.lined) } })).not.toBe(current);
     expect(layerRulesOf({ ...inputs, drawnRecords: { ...inputs.drawnRecords, surfaced: offeredOnly(inputs.drawnRecords.surfaced) } })).not.toBe(current);
     expect(layerRulesOf({ ...inputs, drawnRecords: { ...inputs.drawnRecords, streetLined: offeredOnly(inputs.drawnRecords.streetLined) } })).not.toBe(current);
+    // A layer cut before a part's item was drawn whole (ADR-0242): no statement chose the parts.
+    expect(layerRulesOf({ ...inputs, drawnRecords: { ...inputs.drawnRecords, parts: '' } })).not.toBe(current);
   });
 
   it('is read from the style on disk and the files the style is handed', async () => {
@@ -51,8 +55,9 @@ describe('the digest of what the layer is cut by', () => {
     expect(inputs.style).toBe(readFileSync(LAYER_STYLE, 'utf8'));
     expect(inputs.selection).toBe(selectionFile());
     expect(inputs.drawn).toBe(drawnFile());
+    expect(inputs.administrative).toBe(administrativeFile());
     expect(inputs.selection).toContain('nwr/ref:whc\n');
-    expect(inputs.drawnRecords).toEqual({ lined: LINED_ITEMS_SQL, surfaced: SURFACED_ITEMS_SQL, streetLined: STREET_LINED_ITEMS_SQL });
+    expect(inputs.drawnRecords).toEqual({ lined: LINED_ITEMS_SQL, surfaced: SURFACED_ITEMS_SQL, streetLined: STREET_LINED_ITEMS_SQL, parts: PART_ITEMS_SQL });
     expect(await currentLayerRules()).toBe(layerRulesOf(inputs));
   });
 });

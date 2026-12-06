@@ -1,7 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { SHORT_MOVE_METERS } from '@tyr/shared/moves';
 import { pool } from '../../../db/index.js';
-import { PART_OUTLINES_HELD_SQL, followPartOutlines, readPartOutlines } from './partOutlines.js';
+import { PART_OUTLINES_HELD_SQL, followPartOutlines, partItems, readPartOutlines } from './partOutlines.js';
 import { writeSiteOutlines } from './siteOutlines.js';
 
 /**
@@ -289,6 +289,20 @@ describe('a serial site holds no outline, each of its parts holds its own (ADR-0
     await object('W', 96500007, { 'ref:whc': '96500', building: 'shed' }, square(13.4501, 52.4482, 10));
     await readPartOutlines(AT);
     expect((await outlineOf(BRITZ))?.object_refs).toEqual(['way/96500002']);
+  });
+});
+
+describe("the layer keeps whole the objects of the parts' items (ADR-0242 decision 2)", () => {
+  const FIXTURE_ITEMS = ['Q96502', 'Q96521', 'Q96532', 'Q96541', 'Q96543', 'Q96554'];
+  const fixtureItems = async () => (await partItems()).filter(item => FIXTURE_ITEMS.includes(item));
+
+  it('lists the item of every part tier 4 reads, once', async () => {
+    expect(await fixtureItems()).toEqual(FIXTURE_ITEMS);
+  });
+
+  it('lists no item of a part of a site the list refuses', async () => {
+    await pool.query("UPDATE source_records SET admission = 'refused' WHERE experience_id = $1 AND source_id = 1", [GONDWANA]);
+    expect(await fixtureItems()).toEqual(['Q96502', 'Q96521', 'Q96532', 'Q96554']);
   });
 });
 

@@ -32,7 +32,8 @@
  *    with its number and of each square from the areas carrying its item
  *    (`surfaced`) (`services/sync/osm/siteOutlines.ts`, ADR-0232 decision 2),
  *    and of each part of a serial site, which holds none of its own
- *    (`services/sync/osm/partOutlines.ts`, ADR-0242), moves a part onto the
+ *    (`services/sync/osm/partOutlines.ts`, ADR-0242), among them the areas
+ *    it kept whole for a part's item (`parts`), moves a part onto the
  *    object that names it by its reference and its item, and places every
  *    place an outline decides.
  *
@@ -55,7 +56,9 @@ import { join } from 'node:path';
 import type { DumpFile, TextReader } from '../catalog.js';
 import { fetchText } from '../fetch.js';
 import { holdVerifiedCopy, type ReadOptions, type ReadResult } from '../read.js';
-import { drawnFile, drawnItems, type DrawnItems, LAYER_DRAWN, LAYER_SELECTION, PINNED_CUT, pinnedObjects, selectionFile } from './layerSelection.js';
+import {
+  administrativeFile, drawnFile, drawnItems, type DrawnItems, LAYER_DRAWN, LAYER_SELECTION, PINNED_CUT, pinnedObjects, selectionFile,
+} from './layerSelection.js';
 import { currentLayerRules, LAYER_STYLE } from './layerRules.js';
 import { refillRegionShapes } from './layerShapes.js';
 import { placedByLines, writeLines } from '../../../db/pathWriter.js';
@@ -177,6 +180,8 @@ async function cutLayer(planet: string, work: string, options: LayerBuildOptions
   await writeFile(join(work, 'drawn.txt'), drawnFile());
   const drawn = [...new Set([...items.named, ...items.listed, ...items.lined, ...items.surfaced, ...items.streetLined])];
   await writeFile(join(work, 'drawn-items.txt'), drawn.length > 0 ? `${drawn.join('\n')}\n` : '');
+  await writeFile(join(work, 'part-items.txt'), items.parts.length > 0 ? `${items.parts.join('\n')}\n` : '');
+  await writeFile(join(work, 'administrative.txt'), administrativeFile());
   await writeFile(pins, named.length > 0 ? `${named.join('\n')}\n` : '');
   await writeFile(join(work, STREETS_FILE), streetsFile(streets));
 
@@ -227,6 +232,7 @@ async function loadLayer(cut: string, work: string, pins: string, signal: AbortS
     env: {
       ...databaseEnv(), OSM_LAYER_TABLE: NEXT_TABLE, OSM_LAYER_SELECTION: join(work, 'selection.txt'),
       OSM_LAYER_DRAWN: join(work, 'drawn.txt'), OSM_LAYER_DRAWN_ITEMS: join(work, 'drawn-items.txt'), OSM_LAYER_PINS: pins,
+      OSM_LAYER_PART_ITEMS: join(work, 'part-items.txt'), OSM_LAYER_ADMINISTRATIVE: join(work, 'administrative.txt'),
       OSM_LAYER_STREETS: join(work, STREETS_FILE), OSM_LAYER_STREET_REACH_M: String(STREET_REACH_M),
       OSM_LAYER_STREET_HIGHWAYS: STREET_HIGHWAYS.join(','),
     },

@@ -35,6 +35,9 @@
  * 4. **Its item**, on an area within the reach that is no administrative or
  *    cadastral boundary: Britz's Hufeisensiedlung is way 256541563 by
  *    Q644490, which carries no reference; Pingyao's county is never Pingyao.
+ *    The layer keeps whole every area carrying a part's item that is no
+ *    such boundary (`partItems`), where it would otherwise keep a point:
+ *    Sint-Romboutskathedraal's church, the Big Wild Goose Pagoda.
  *
  * An area that holds another part's pin is never one part's at any tier, unless
  * that part stands on an outline of its own inside it, which is drawn above it:
@@ -94,8 +97,47 @@ export const PART_UNDER_ITS_ITEM = 0.25;
  */
 export const PART_PIECE_REACH_M = 100;
 
-/** The layer object `o` is a boundary drawn for administration, never a place: Pingyao's county, Staré Město's cadastral area. */
-const ADMINISTRATIVE_SQL = `(o.tags ? 'admin_level' OR COALESCE(o.tags->>'boundary' IN ('administrative', 'cadastral'), false))`;
+/**
+ * The tags of a boundary drawn for administration, never a place: Pingyao's
+ * county, Staré Město's cadastral area. One entry a tag, as the layer's flex
+ * style reads them (`administrativeFile`, `layer.lua`): a key on its own is
+ * carried with any value, `key=a,b` with one of those. Tier 4 refuses an area
+ * carrying one, and the layer keeps such an area a point where only a
+ * part's item would draw it.
+ */
+export const ADMINISTRATIVE_TAGS = ['admin_level', 'boundary=administrative,cadastral'] as const;
+
+/** The layer object `o` carries one of `ADMINISTRATIVE_TAGS`. */
+const ADMINISTRATIVE_SQL = `(${ADMINISTRATIVE_TAGS.map((entry) => {
+  const [key, values] = entry.split('=');
+  if (values === undefined) return `o.tags ? '${key}'`;
+  const literals = values.split(',').map(value => `'${value}'`).join(', ');
+  return `COALESCE(o.tags->>'${key}' IN (${literals}), false)`;
+}).join(' OR ')})`;
+
+/**
+ * The items of the parts of the serial sites the World Heritage list admits,
+ * of the parts tier 4 reads (a pin, not merged, not gone): the layer keeps
+ * whole an area carrying one, so the part's own area is there to read
+ * (`drawnItems`, `layer.lua`). A rule of the cut, so the layer's digest reads
+ * it (`layerRules.ts`).
+ */
+export const PART_ITEMS_SQL = `
+  SELECT DISTINCT item FROM ${MEMBERSHIPS} r
+   CROSS JOIN LATERAL unnest(r.wikidata_items) AS item
+   JOIN experiences pe ON pe.id = r.experience_id
+  WHERE ${partRecordSql('r')} AND item ~ '^Q[1-9][0-9]*$'
+    AND ${hasPinSql('pe')} AND pe.merged_into_id IS NULL AND NOT pe.gone
+    AND EXISTS (SELECT 1 FROM ${MEMBERSHIPS} m
+                 WHERE m.experience_id = r.whole_id AND m.source_id = ${WORLD_HERITAGE_SOURCE_ID}
+                   AND ${membershipAdmittedInKindSql('m')})
+  ORDER BY 1`;
+
+/** The items of the parts tier 4 reads: the areas the layer keeps whole for a part's outline. */
+export async function partItems(): Promise<string[]> {
+  const result = await pool.query<{ item: string }>(PART_ITEMS_SQL);
+  return result.rows.map(row => row.item);
+}
 
 /**
  * Whether the area `geom` holds the pin of `x`, a part of the same site, as
