@@ -435,7 +435,8 @@ export async function fetchAdmissionPool(
  *
  * Whose collection holds it (`P195`) is among them, but ownership is not a
  * place, and the rule reads it only when nothing says where the work stands
- * (`publicArtTest.ts`). HAM Helsinki Art Museum owns the city's outdoor
+ * (`publicArtTest.ts`), or for an exhibit a museum holds: a work dug up or
+ * made before 1500 (`exhibitHeldBy`). HAM Helsinki Art Museum owns the city's outdoor
  * sculpture, the Sibelius Monument included, and the first dry run refused
  * it as a work inside the museum: where a work stands is `P276` — a room of
  * the Louvre, walked up to the Louvre — and a park outweighs any owner. The
@@ -456,6 +457,13 @@ export interface EntityFacts {
   parents: string[];
   /** `P195`, a statement carrying an end time dropped: whose collection it is in today. */
   collections: string[];
+  /**
+   * `P189`, where it was found: a work dug up is an exhibit wherever its
+   * location still points (`exhibitHeldBy`, #2730). Absent where none is stated.
+   */
+  findspots?: string[];
+  /** The earliest year `P571` states it was made in, as an exhibit is told by (#2730); absent where none. */
+  madeYear?: number;
   /**
    * Who made it and in what role: its creators (`P170`) and its architects
    * (`P84`), deduped per role, in the order they worked (`places/makers.ts`, #2651).
@@ -547,6 +555,14 @@ function fileMakers(out: Map<string, EntityFacts>, rows: MakerRows): void {
   }
 }
 
+/** The year of a Wikidata time literal (`-0600-01-01T00:00:00Z` is -600), or null. */
+export function yearOfLiteral(literal: string | undefined): number | null {
+  const match = literal ? /^(-?)(\d+)-/.exec(literal) : null;
+  if (!match) return null;
+  const year = Number(match[2]);
+  return match[1] === '-' ? -year : year;
+}
+
 export async function fetchEntityFacts(
   sparql: SparqlFn,
   qids: string[],
@@ -564,7 +580,7 @@ export async function fetchEntityFacts(
   const rows = await sparql(`
     SELECT ?e ?cls ?normalCls ?loc ?parent ?coll ?creatorStatement ?creator ?creatorLabel ?creatorRole ?creatorStart
            ?architectStatement ?architect ?architectLabel ?architectStart
-           ?commemorates ?depicts ?genre ?religion WHERE {
+           ?commemorates ?depicts ?genre ?religion ?found ?made WHERE {
       VALUES ?e { ${values(qids)} }
       { ?e wdt:P31 ?cls } UNION {
         ?e p:P31 [ ps:P31 ?normalCls ; wikibase:rank wikibase:NormalRank ]
@@ -591,6 +607,10 @@ export async function fetchEntityFacts(
         ?e wdt:P136 ?genre
       } UNION {
         ?e wdt:P140 ?religion
+      } UNION {
+        ?e wdt:P189 ?found
+      } UNION {
+        ?e wdt:P571 ?made
       }
       SERVICE wikibase:label { bd:serviceParam wikibase:language "${LABEL_LANGS}" }
     }`, { kind: 'edges', label: `classes, containers, owners, makers, architects, subjects, genres and faiths of ${qids.length} entities` });
@@ -611,6 +631,12 @@ export async function fetchEntityFacts(
       facts.religions ??= [];
       pushEntity(facts.religions, row.religion);
     }
+    if (row.found) {
+      facts.findspots ??= [];
+      pushEntity(facts.findspots, row.found);
+    }
+    const made = yearOfLiteral(row.made?.value);
+    if (made !== null && (facts.madeYear === undefined || made < facts.madeYear)) facts.madeYear = made;
     addMakerRow(makers, qid, row);
   }
   fileMakers(out, makers);

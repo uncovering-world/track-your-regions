@@ -35,6 +35,9 @@ const PALACE = 'Q1075988';
 // Louise Bourgeois's Maman (Q180887), cast in Bilbao (Q8692), Ottawa (Q1930), London (Q84)
 // and Tokyo's Minato (Q190088), each cast a P625 with its host as P518.
 const MAMAN = 'Q180887';
+const PEPLOS_KORE = 'Q492894';
+const ACROPOLIS = 'Q131013';
+const ACROPOLIS_MUSEUM = 'Q421084';
 const CASTS: Array<[host: string, latitude: number, longitude: number]> = [
   ['Q8692', 43.269189, -2.932958], ['Q1930', 45.429333, -75.697277],
   ['Q84', 51.507694, -0.099333], ['Q190088', 35.6610104, 139.7296602],
@@ -68,6 +71,16 @@ const ENTITIES: Array<[string, number, Record<string, unknown>]> = [
     sitelinks: { enwiki: 'Mona Lisa' },
   }],
   [ROOM_325, 0, { claims: { P276: [statement('R1', SULLY_WING)] }, sitelinks: {} }],
+  // Found on the Acropolis and dated two ways, in the Acropolis Museum's collection (#2730).
+  [PEPLOS_KORE, 40, {
+    claims: {
+      P189: [statement('P1', ACROPOLIS)],
+      P195: [statement('P2', ACROPOLIS_MUSEUM)],
+      P276: [statement('P3', ACROPOLIS)],
+      P571: [statement('P4', { time: '-0530-00-00T00:00:00Z' }), statement('P5', { time: '-0540-00-00T00:00:00Z' })],
+    },
+    sitelinks: {},
+  }],
   // The faiths a holy mountain is holy to (#1978).
   [KAILASH, 85, { claims: { P31: [statement('K1', MOUNTAIN)], P140: [statement('K2', HINDUISM), statement('K3', BUDDHISM)] }, sitelinks: {} }],
   [MAMAN, 30, {
@@ -163,6 +176,13 @@ describe('Public Art read from the subset (#1459)', () => {
   it('reads the makers a work names, items only, and nothing of one that names none (#2037)', async () => {
     const makers = await fetchItemStatements(door, [MONA_LISA, KAILASH], 'P170');
     expect([...makers]).toEqual([[MONA_LISA, [LEONARDO]]]);
+  });
+
+  it('reads where a work was found and the earliest year it was made in, and leaves both absent where none is stated (#2730)', async () => {
+    const facts = await fetchEntityFacts(door, [PEPLOS_KORE, MONA_LISA]);
+    expect(facts.get(PEPLOS_KORE)).toMatchObject({ findspots: [ACROPOLIS], madeYear: -540, collections: [ACROPOLIS_MUSEUM] });
+    expect(facts.get(MONA_LISA)).not.toHaveProperty('findspots');
+    expect(facts.get(MONA_LISA)).not.toHaveProperty('madeYear');
   });
 
   it('reads the faiths a holy place is holy to, and leaves them absent where none is named', async () => {
