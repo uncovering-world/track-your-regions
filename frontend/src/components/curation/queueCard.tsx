@@ -22,6 +22,20 @@ import { Box, Typography, Stack } from '@mui/material';
 export { CardHead as ItemHeader, partOfLead, type KindOfCard } from './CardHead';
 
 /**
+ * How a card's row of one thing and its answers lays out (#2735): the near places' pairs
+ * (`MergeProposalsCard`) and a serial site's candidate items (`ComponentItemsCard`). The thing and its
+ * facts take a room of their own (`body`, 16rem before it shrinks), and the answers stand beside it where
+ * the card is wide enough for both. On a phone's width they wrap onto their own line under it, so the
+ * thing's name keeps its width rather than being squeezed to a word a line beside them. On the
+ * narrowest card they also wrap among themselves. Each card sets its own gap between the two.
+ */
+export const ANSWERED_ROW = {
+  row: { direction: 'row', useFlexGap: true, flexWrap: 'wrap', rowGap: 1, alignItems: 'flex-start' },
+  body: { flex: '1 1 16rem', minWidth: 0 },
+  answers: { direction: 'row', useFlexGap: true, flexWrap: 'wrap', gap: 1 },
+} as const;
+
+/**
  * One labelled row of a queue card: what is waiting, and what it is called.
  *
  * Here rather than in either file that draws one, because the rows of a single
