@@ -67,6 +67,7 @@ const QUESTION: Record<RowKind, string> = {
   'find-sites': 'finds that may come from here',
   'held-periods': 'dates a source reads otherwise',
   'time-proposals': 'closed or seasonal, says OpenStreetMap',
+  'hand-placements': 'its region was changed by an admin',
 };
 
 /** The server's word for a question kind, mapped to this file's own — only `conflict` differs. */
@@ -86,6 +87,7 @@ const ROW_KIND: Record<QueueOrderEntry['kind'], RowKind> = {
   'find-sites': 'find-sites',
   'held-periods': 'held-periods',
   'time-proposals': 'time-proposals',
+  'hand-placements': 'hand-placements',
 };
 
 /**
@@ -141,6 +143,7 @@ function waitingRow(entry: QueueOrderEntry, sections: GatedGroup[]): QueueRow {
 /** The kinds whose card answers every item of the place at once, so the row carries them all. */
 const GROUPED: ReadonlySet<RowKind> = new Set<RowKind>([
   'refused', 'missing', 'pin-question', 'visit-question', 'held-periods', 'time-proposals',
+  'hand-placements',
 ]);
 
 function itemRow(kind: Exclude<RowKind, 'waiting'>, entry: QueueOrderEntry, items: ReviewQueueItem[]): QueueRow {
@@ -152,7 +155,9 @@ function itemRow(kind: Exclude<RowKind, 'waiting'>, entry: QueueOrderEntry, item
     name: item.name,
     // Every kind the row asks for: a refusal is a kind's, and a place two rules
     // refused is one row with both (#1264).
-    placeKind: items.map(one => one.kind_name).join(', '),
+    // A kind named once, though two of its questions ask (a place's hand
+    // placements in two world views).
+    placeKind: [...new Set(items.map(one => one.kind_name))].join(', '),
     question: QUESTION[kind],
     askedAt: entry.askedAt,
     runId: entry.runId,
@@ -196,6 +201,7 @@ export function queueRows(data: ReviewQueue | undefined): QueueRow[] {
     'find-sites': byPlace(data.findSites),
     'held-periods': byPlace(data.heldPeriods),
     'time-proposals': byPlace(data.timeProposals),
+    'hand-placements': byPlace(data.handPlacements),
   };
 
   const rows: QueueRow[] = [];

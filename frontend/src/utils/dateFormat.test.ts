@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatApproximateDate, formatDateTime, formatRelativeTime, formatTimeLeft } from './dateFormat';
+import { formatApproximateDate, formatDateTime, formatDayMonth, formatRelativeTime, formatTimeLeft } from './dateFormat';
 
 /** A time left said the way a person says it (#1467). */
 describe('formatTimeLeft', () => {
@@ -30,6 +30,13 @@ describe('a date on screen', () => {
     expect(formatDateTime(`${lastYear}-11-02T12:00:00Z`)).toContain(String(lastYear));
     const thisYear = new Date(Date.UTC(new Date().getFullYear(), 0, 2, 12)).toISOString();
     expect(formatDateTime(thisYear)).not.toContain(String(new Date().getFullYear()));
+  });
+
+  it('writes a day as its day and month, with the year only where it is not this one', () => {
+    expect(formatDayMonth(`${lastYear}-03-12T12:00:00Z`)).toContain(month(`${lastYear}-03-12T12:00:00Z`));
+    expect(formatDayMonth(`${lastYear}-03-12T12:00:00Z`)).toContain(String(lastYear));
+    const thisYear = new Date(Date.UTC(new Date().getFullYear(), 0, 2, 12)).toISOString();
+    expect(formatDayMonth(thisYear)).not.toContain(String(new Date().getFullYear()));
   });
 
   it('falls back from a relative time to the day in words', () => {

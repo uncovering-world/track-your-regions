@@ -128,6 +128,12 @@ const KIND_OPTIONS: Array<{ key: string; label: string; short: string; swatch: s
     short: 'closed or seasonal?',
     swatch: KIND_COLOR['time-proposals'],
   },
+  {
+    key: 'hand-placements',
+    label: 'Placed by hand in a region an admin changed',
+    short: 'which region?',
+    swatch: KIND_COLOR['hand-placements'],
+  },
 ];
 
 /** What the question chip says once a kind is picked: its short word, never the API's. */

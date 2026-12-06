@@ -9,6 +9,6 @@
 export const ROW_KINDS = [
   'missing', 'refused', 'conflicts', 'sources', 'waiting', 'withdrawn', 'component-items', 'merge-proposals',
   'pin-question', 'visit-question', 'approximate-points', 'approximate-unhinted', 'find-sites', 'held-periods',
-  'time-proposals',
+  'time-proposals', 'hand-placements',
 ] as const;
 export type RowKind = (typeof ROW_KINDS)[number];

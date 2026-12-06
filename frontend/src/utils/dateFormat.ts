@@ -60,6 +60,12 @@ export function monthNames(): string[] {
   return Array.from({ length: 12 }, (_, i) => new Date(2000, i, 1).toLocaleDateString(undefined, { month: 'long' }));
 }
 
+/** An ISO date as its day and month, "12 Mar", with the year only where it is not this one, "12 Mar 2025". */
+export function formatDayMonth(dateStr: string): string {
+  const date = new Date(dateStr);
+  return date.toLocaleDateString(undefined, dayOf(date));
+}
+
 /** An ISO date as the day it falls on, "1 October", in the reader's locale. */
 export function formatDay(dateStr: string): string {
   return new Date(dateStr).toLocaleDateString(undefined, { day: 'numeric', month: 'long' });

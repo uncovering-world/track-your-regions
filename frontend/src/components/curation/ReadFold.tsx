@@ -8,7 +8,10 @@
  *
  * Unfolded (`folded={false}`) it is a card's own table of what was read
  * (#2703): Field | Read | Read from, on the closure and arrival cards, whose
- * facts are what the curator answers about and so wait behind no click.
+ * facts are what the curator answers about and so wait behind no click. A
+ * table about one thing is headed by it (`field`): the hand placement card's
+ * is headed by its world view and sets a region then beside it now, and as
+ * its rows name no source it draws no "Read from" column.
  */
 
 import { useState, type ReactNode } from 'react';
@@ -19,8 +22,8 @@ export interface ReadRow {
   label: ReactNode;
   /** What it says, one cell per column. */
   cells: ReactNode[];
-  /** Where it was read, linked. */
-  source: ReactNode;
+  /** Where it was read, linked; a table whose rows name none draws no "Read from" column. */
+  source?: ReactNode;
 }
 
 const HEAD = { color: 'text.secondary', fontWeight: 500, whiteSpace: 'nowrap' } as const;
@@ -42,9 +45,11 @@ const LISTED = {
   },
 } as const;
 
-export function ReadFold({ columns, rows, caption, footer, folded = true }: {
+export function ReadFold({ columns, rows, caption, footer, folded = true, field = 'Field' }: {
   /** The headings of the columns between the fact and its source: "Says"; "Aqua Claudia", "The bar". */
   columns: ReactNode[];
+  /** The heading of the facts' column, "Field" unless the table is about one thing: "Wikivoyage Regions". */
+  field?: ReactNode;
   rows: ReadRow[];
   caption?: ReactNode;
   footer?: ReactNode;
@@ -52,6 +57,7 @@ export function ReadFold({ columns, rows, caption, footer, folded = true }: {
   folded?: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  const sourced = rows.some((row) => row.source !== undefined);
   return (
     <Box sx={{ mt: folded ? 1.5 : 0 }}>
       {folded && (
@@ -64,9 +70,9 @@ export function ReadFold({ columns, rows, caption, footer, folded = true }: {
           <Table size="small" sx={{ mt: 0.75, ...(columns.length === 1 ? LISTED : {}) }}>
             <TableHead>
               <TableRow>
-                <TableCell sx={{ ...HEAD, pl: 0 }}>Field</TableCell>
+                <TableCell sx={{ ...HEAD, pl: 0 }}>{field}</TableCell>
                 {columns.map((column, i) => <TableCell key={i} sx={HEAD}>{column}</TableCell>)}
-                <TableCell sx={HEAD}>Read from</TableCell>
+                {sourced && <TableCell sx={HEAD}>Read from</TableCell>}
               </TableRow>
             </TableHead>
             <TableBody>
@@ -74,7 +80,7 @@ export function ReadFold({ columns, rows, caption, footer, folded = true }: {
                 <TableRow key={i}>
                   <TableCell sx={{ fontWeight: 600, whiteSpace: 'nowrap', width: '1%', pl: 0, verticalAlign: 'top' }}>{row.label}</TableCell>
                   {row.cells.map((cell, j) => <TableCell key={j} sx={{ verticalAlign: 'top' }}>{cell}</TableCell>)}
-                  <TableCell sx={{ whiteSpace: 'nowrap', width: '1%', verticalAlign: 'top' }}>{row.source}</TableCell>
+                  {sourced && <TableCell sx={{ whiteSpace: 'nowrap', width: '1%', verticalAlign: 'top' }}>{row.source}</TableCell>}
                 </TableRow>
               ))}
             </TableBody>
