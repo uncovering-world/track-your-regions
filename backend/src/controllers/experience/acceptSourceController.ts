@@ -392,41 +392,11 @@ async function applyProposedFields(
     const { acceptedImage, releasedCredit } = credit;
     remaining = credit.remaining;
 
-    // **A point's claim on the coordinate goes with the object's.**
-    //
-    // The object's coordinate and its points' are one fact seen at two levels:
-    // ADR-0028 positions a reader at a place they can go to, and the only path
-    // that claims `location` on an *experience* is `editLocation`, which claims
-    // it on the point in the same transaction and only where that point is the
-    // object's one visible place. Releasing the object's half alone would leave
-    // the next run writing the source's coordinate to `experiences.location`
-    // while the point keeps the curator's — the object positioned by the source
-    // and its only pin by the curator, which is #550 exactly, produced by the
-    // pair of endpoints written to close it. Nothing would report it either: the
-    // card that was answered is about the object and says nothing about a point
-    // that will not follow.
-    //
-    // Releasing both is what the curator asked for, read honestly: the whole
-    // content of the claim is "this coordinate is mine, not the source's", and
-    // "take the source's" withdraws it. Refusing instead would be worse than
-    // wrong — contents claims have no other release path (ADR-0029), so the card
-    // would be unanswerable.
-    //
-    // **The pin the anchor was taken from, and only that one.** `editLocation`
-    // claims `location` on every point it moves, and on the *object* only where
-    // that point is its one visible place — so the two are the same row when the
-    // object's claim is written and need not stay so. An object that gains a
-    // second published point and has it corrected carries three claims, and a
-    // release written as "every claiming point" would undo that second correction
-    // in answer to a card about the object's anchor, which nobody asked and
-    // nothing would explain.
-    //
-    // Identified by the coordinate rather than by re-deriving the guard: the
-    // anchor and its point were written from the same input in one transaction,
-    // and nothing can move either while both are claimed, so they are still equal
-    // — and a point somewhere else is, by that fact, not the one this card is
-    // about. Where the object holds one visible point this is that point, which
-    // is the case the rule was written for.
+    // **A point's claim on the coordinate goes with the object's**: the point
+    // at the object's coordinate, the one its anchor was taken from. A curator
+    // now corrects the place (`correctPlace`, ADR-0232 decision 3) and no
+    // writer claims a point's coordinate, so on a database built since this
+    // releases nothing; it goes with the points (#2652).
     const pointRelease = open.some(p => claimKeyFor(p.field) === 'location')
       ? await releaseAnchorPointClaim(client, locked.lock)
       : [];

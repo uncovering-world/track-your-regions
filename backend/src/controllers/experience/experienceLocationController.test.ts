@@ -5,9 +5,9 @@
  * what a mocked query can tell, the gates a statement carries and the keys an
  * answer sends.
  *
- * And the two things a reader's read no longer carries: a stored point, which
- * only the curator's `/:id/points` still names until the point screens are
- * keyed to the place, and a tick on a point, which is a tick on its place.
+ * And the two things a read no longer carries: a stored point, since a curator
+ * corrects the place itself (#2652), and a tick on a point, which is a tick on
+ * its place.
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -62,7 +62,7 @@ function pinRow(over: Record<string, unknown> = {}) {
     id: 42, experience_id: 42, name: 'Bodensee', external_ref: null,
     longitude: 9.4, latitude: 47.5, curated_fields: [], in_region: true, region_path: null,
     approximate: null, image_url: null, image_credit: null, wikipedia_url: null,
-    description: null, wikidata_item: null, is_part: false, unread: false,
+    description: null, wikidata_item: null, is_part: false, unread: false, refused: false,
     ...over,
   };
 }
@@ -120,7 +120,7 @@ describe('the pins a reader is shown', () => {
 
   it("sends a place's pin and no point's id, on the object read and on the batch", async () => {
     // The row's id is the place the pin is of, and nothing names a stored
-    // point: only the curator's `/:id/points` does (#2652).
+    // point (#2652).
     const read = makeRes();
     await answerRoute(placeRead, { params: { id: '42' }, query: {} } as never, read as never);
     const [row] = JSON.parse(JSON.stringify(read.json.mock.calls[0][0])).locations;
@@ -319,10 +319,9 @@ describe('the by-id relaxation on /:id/locations', () => {
   });
 });
 
-describe("the curator's stored points", () => {
-  it('are declared curator, and no read a visitor may make answers them', () => {
-    expect(routeAt(experienceCurationRoutes, '/:id/points').access).toBe('curator');
-    expect(experienceReadRoutes.some(r => r.path === '/:id/points')).toBe(false);
+describe('a stored point', () => {
+  it('is served by no route: a place is corrected and read by its own id (#2652)', () => {
+    expect([...experienceCurationRoutes, ...experienceReadRoutes].some(r => r.path === '/:id/points')).toBe(false);
   });
 });
 

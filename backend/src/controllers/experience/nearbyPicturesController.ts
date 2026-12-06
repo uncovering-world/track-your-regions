@@ -1,14 +1,14 @@
 /**
- * The Commons files geotagged near one point, offered to a curator picking the
- * point's own picture (#1341).
+ * The Commons files geotagged near one place, offered to a curator picking a
+ * part's own picture (#1341).
  *
- * GET /api/experiences/locations/:locationId/nearby-pictures
+ * GET /api/experiences/:id/nearby-pictures
  *
  * Read only, and only on request: the offer is a list a curator picks from on
- * the point's card, and the pick is the point's edit (`editLocation`), which
- * claims the picture, looks up its credit and logs it. Scoped as that edit is,
- * through the object holding the point, and asked about the point's stored
- * coordinate — never a coordinate the client names.
+ * the place's correction, and the pick is that correction (`correctPlace`),
+ * which claims the picture, looks up its credit and logs it. Scoped as that
+ * correction is, through the place it answers under (`answeringPlaceOfSql`),
+ * and asked about the place's own pin — never a coordinate the client names.
  */
 
 import type { z } from 'zod/v4';
@@ -17,30 +17,30 @@ import { userAgent } from '../../config/userAgent.js';
 import { pool } from '../../db/index.js';
 import { createError, failure, notFound } from '../../middleware/errorHandler.js';
 import { commonsPicturesNear, NEARBY_RADIUS_M } from '../../services/sync/commonsNearby.js';
-import type { locationIdParamSchema } from '../../types/index.js';
+import type { idParamSchema } from '../../types/index.js';
 import { resolveExperienceScope } from './experienceScope.js';
-import { answeringPlaceSql } from '../../db/placePoints.js';
+import { answeringPlaceOfSql } from '../../db/placePoints.js';
 
 export async function getNearbyPictures(
-  { params: { locationId }, caller }: { params: z.output<typeof locationIdParamSchema>; caller: Express.User },
+  { params: { id }, caller }: { params: z.output<typeof idParamSchema>; caller: Express.User },
 ): Promise<NearbyPictures> {
-  const found = await pool.query<{ experience_id: number; lat: number | null; lon: number | null }>(
-    `SELECT ${answeringPlaceSql()} AS experience_id, ST_Y(el.location) AS lat, ST_X(el.location) AS lon
-       FROM experience_locations el
-       JOIN experiences e ON e.id = ${answeringPlaceSql()}
-      WHERE el.id = $1`,
-    [locationId],
+  const found = await pool.query<{ answering_id: number; lat: number | null; lon: number | null }>(
+    `SELECT ${answeringPlaceOfSql('e.id')} AS answering_id, ST_Y(e.pin) AS lat, ST_X(e.pin) AS lon
+       FROM experiences e
+      WHERE e.id = $1`,
+    [id],
   );
-  const point = found.rows[0];
-  if (!point) throw notFound('Location not found');
-  const { permitted } = await resolveExperienceScope(caller.id, caller.role, point.experience_id, 'place');
+  const place = found.rows[0];
+  if (!place) throw notFound('Experience not found');
+  const { permitted } = await resolveExperienceScope(caller.id, caller.role, place.answering_id, 'place');
   if (!permitted) throw createError('You do not have curator permissions for this experience', 403);
-  if (point.lat === null || point.lon === null) return { radiusM: NEARBY_RADIUS_M, pictures: [] };
+  // A place shown by its parts holds no pin of its own to look around.
+  if (place.lat === null || place.lon === null) return { radiusM: NEARBY_RADIUS_M, pictures: [] };
 
   try {
-    return { radiusM: NEARBY_RADIUS_M, pictures: await commonsPicturesNear(point.lat, point.lon, userAgent()) };
+    return { radiusM: NEARBY_RADIUS_M, pictures: await commonsPicturesNear(place.lat, place.lon, userAgent()) };
   } catch (error) {
-    console.warn('[Nearby pictures] Commons did not answer for location', locationId, error instanceof Error ? error.message : error);
+    console.warn('[Nearby pictures] Commons did not answer for place', id, error instanceof Error ? error.message : error);
     throw failure('Wikimedia Commons did not answer — try again in a moment', 502);
   }
 }

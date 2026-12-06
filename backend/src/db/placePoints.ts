@@ -4,17 +4,15 @@
  * longer told where a place is by its points: a place is one pin, and a whole
  * its leaves' pins (ADR-0232 decision 3, `placePins.ts`). The points are what
  * a source's run writes and a curator judges, so this module is the rule for
- * the writers, the review queue, the Catalogue Checks and the curator's point
- * screens, which still correct a point by its id (`GET /:id/points`) until
- * they are keyed to the place (#2652). A place's regions are not read from
+ * the writers, the review queue and the Catalogue Checks; a curator corrects
+ * the place itself (`correctPlace`, #2652). A place's regions are not read from
  * points: a place is placed by its own ground (`db/init/09-placement.sql`).
  *
- * - `overPlacePoints` writes a query once per arm and unions the arms at the
- *   top of the statement, for a read over many places. Each arm is planned on
+ * - `placePointsSql` is the rule as a derived table of (place, point), one
+ *   SELECT per arm joined by UNION ALL (`overPlacePoints`), for a read about
+ *   one place, where the place's id reaches both arms. Each arm is planned on
  *   its own: one union of both arms made the planner sort every point of the
  *   catalogue before the filter.
- * - `placePointsSql` is the same rule as a derived table of (place, point),
- *   for a read about one place, where the place's id reaches both arms.
  * - `madeOfSql` and `shownBySql` are the rule for places already known (a
  *   correlated count, a write for given places): the places themselves and
  *   their parts, and a point whose own place is one of them.
@@ -31,11 +29,11 @@
 
 import { claimedSql } from './claims.js';
 import {
-  MEMBERSHIPS, componentRecordSql, kindRecordSql, placeHoldsKindSql, placeOfferedSql, siteMembershipSql,
+  MEMBERSHIPS, componentRecordSql, kindRecordSql, placeHoldsKindSql, siteMembershipSql,
 } from './membership.js';
 
 /** One way a place shows a point: the tables it is read from, and the place it is shown by. */
-export interface PlacePointArm {
+interface PlacePointArm {
   /** The FROM clause: binds `el` (the point) and `e` (the place that shows it). */
   from: string;
   /** The id of the place that shows the point, as a column expression. */
@@ -73,7 +71,7 @@ const PLACE_POINT_ARMS: readonly PlacePointArm[] = [
  * FROM clause and its place column, and the arms are joined by UNION ALL. An
  * ORDER BY goes outside, over the union's own column names.
  */
-export function overPlacePoints(arm: (source: PlacePointArm) => string): string {
+function overPlacePoints(arm: (source: PlacePointArm) => string): string {
   return PLACE_POINT_ARMS.map(source => `(${arm(source)})`).join('\nUNION ALL\n');
 }
 
@@ -260,35 +258,17 @@ export function somePointShownSql(place: string, point: string, where: string, j
 }
 
 /**
- * What a reader calls the point `point`. A serial site's part is a place, and
- * its point is called what the part is (ADR-0156): Beffroi de Mons, or the
- * name a curator gave the part. Where the list names the component nothing
- * (`names_nothing()`: it calls two parts of Tarraco "The ") the part is named
- * for its own Wikipedia article, "Roman villa of Centcelles", and where it has
- * none for its site with the reference, which beside the site's other points
- * would repeat both, so the point keeps a null, which the web labels by the
- * reference or the coordinate (`locationLabel`): "1708-003" for a section of
- * the Via Appia. A part another kind brought and a merge made a site's part
- * names itself (#1250), and its point is called by its own name where it has
- * one and the part's otherwise (#1924): Etchmiadzin Cathedral's point was
- * listed by its coordinates. Any other point is called by its own name.
- *
- * The part names itself by a kind a reader is shown (`placeOfferedSql`): a
- * membership waiting for a curator, or one its kind's rule refused, changes
- * nothing a reader reads (ADR-0025 decision 5). Mount Fuji, a part of
- * Fujisan with a Places of worship membership still unread, keeps its point
- * called Mount Fuji rather than the component's listed "Fujisan Moutain Area"
- * (#2283).
- */
-export function pointNameSql(point = 'el'): string {
-  return pointNameBySql(point, placeOfferedSql('prt_name'));
-}
-
-/**
- * `pointNameSql` as the catalogue holds the part, by any membership of a real
- * kind (`placeHoldsKindSql`), read or not, as the writers that name a
- * part's point ask it: what the World Heritage reading compares with UNESCO's
- * list, never a reader's read.
+ * What the point `point` is called as the catalogue holds its part. A serial
+ * site's part is a place, and its point is called what the part is
+ * (ADR-0156): Beffroi de Mons, or the name a curator gave the part. Where the
+ * list names the component nothing (`names_nothing()`) the part is named for
+ * its own Wikipedia article, and where it has none for its site with the
+ * reference, so the point keeps a null. A part that holds a kind of its own,
+ * by any membership of a real kind (`placeHoldsKindSql`), read or not, names
+ * itself (#1250), and its point is called by its own name where it has one
+ * and the part's otherwise (#1924). Any other point is called by its own name.
+ * What the World Heritage reading compares with UNESCO's list, never a
+ * reader's read, which names a part by its pin (`pinNameSql`).
  */
 export function pointNameAsHeldSql(point = 'el'): string {
   return pointNameBySql(point, placeHoldsKindSql('prt_name.id'));
@@ -312,61 +292,12 @@ function pointNameBySql(point: string, kinded: string): string {
 }
 
 /**
- * The picture a reader sees on the point `point`, as two select-list columns
- * `image_url` and `image_credit`: a serial site's part's own, off the part row
- * (ADR-0156 decision 3), with the credit taken from that row. A part another
- * kind brought holds its picture there as every place does: the Church of the
- * Intercession on the Nerl shows its own, not its site's montage (#1946). A
- * point of any other place holds no picture of its own, which the place holds
- * (#2117), so it reads null, as does a part with none, and the web fills it
- * with the site's picture and says so (`pointPicture`).
+ * What a curator has claimed on the point `point`, as a run's record of a
+ * point names it: the point's own claims, and for a serial site's part the
+ * claims on its row's picture, subtitle and article (ADR-0156 decision 3), the
+ * subtitle's under the name a point's record gives the line, `description`,
+ * and on its name where the point is called by it (`pointNameAsHeldSql`).
  */
-export function pointPictureSql(point = 'el'): string {
-  const ofPart = (column: string) => `(SELECT ${column} FROM experiences prt_pic WHERE prt_pic.id = ${point}.experience_id)`;
-  return `CASE WHEN ${pointOfPartSql(point)} THEN ${ofPart("NULLIF(prt_pic.image_url, '')")} END AS image_url,
-          CASE WHEN ${pointOfPartSql(point)} THEN ${ofPart("prt_pic.metadata -> 'imageCredit'")} END AS image_credit`;
-}
-
-/**
- * The English Wikipedia article a reader follows from the point `point`, as
- * the select-list column `wikipedia_url` (#1963): a serial site's part's own,
- * off the part row (ADR-0156 decision 3), as `pointPictureSql` reads the
- * picture. Never the site's: a part's article is the part's. Null where it
- * holds none, and on a point of any other place, whose article is the
- * place's (#2117).
- */
-export function pointArticleSql(point = 'el'): string {
-  return `CASE WHEN ${pointOfPartSql(point)}
-               THEN (SELECT NULLIF(prt_art.metadata ->> 'wikipediaUrl', '') FROM experiences prt_art
-                      WHERE prt_art.id = ${point}.experience_id) END AS wikipedia_url`;
-}
-
-/**
- * The line under a point's name (#1270): a serial site's part's subtitle, off
- * the part row (ADR-0156 decision 3), as the select-list column
- * `description`. A point of any other place has none: the place's subtitle
- * is the place's (#2117).
- */
-export function pointSubtitleSql(point = 'el'): string {
-  return `CASE WHEN ${pointOfPartSql(point)}
-               THEN (SELECT NULLIF(prt_sub.subtitle, '') FROM experiences prt_sub WHERE prt_sub.id = ${point}.experience_id)
-               END AS description`;
-}
-
-/**
- * What a curator has claimed on the point `point`, as a point's read names it:
- * the point's own claims, and for a serial site's part the claims on its row's
- * picture, subtitle and article (ADR-0156 decision 3), the subtitle's under the
- * name a point's read gives the line, `description`, and on its name where the
- * point is called by it: a part that holds a kind of its own names itself, and
- * its point keeps its own name and claim (`pointNameSql`), by a kind a reader
- * is shown, as the name is.
- */
-export function pointClaimsSql(point = 'el'): string {
-  return pointClaimsBySql(point, placeOfferedSql('prt_own'));
-}
-
-/** `pointClaimsSql` as the catalogue holds the part, as `pointNameAsHeldSql` names its point: a run's record of a point. */
 export function pointClaimsAsHeldSql(point = 'el'): string {
   return pointClaimsBySql(point, placeHoldsKindSql('prt_own.id'));
 }

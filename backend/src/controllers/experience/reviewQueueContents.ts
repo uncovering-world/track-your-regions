@@ -23,7 +23,7 @@
 
 import { POINT_VERDICT_ACTIONS } from '@tyr/shared/curationLog';
 import { pool } from '../../db/index.js';
-import { KINDS, MEMBERSHIPS, rowKindJoinSql } from '../../db/membership.js';
+import { KINDS, MEMBERSHIPS, partRecordSql, recordsAnsweredUnderSql, rowKindJoinSql } from '../../db/membership.js';
 import { CURATOR_SCOPED_REGIONS_CTE } from '../../middleware/auth.js';
 import type { QueryResult } from 'pg';
 import {
@@ -36,7 +36,9 @@ import { CHANGE_FIELDS } from '../../db/changeFields.js';
 import { heldFieldAnsweredSql, heldPartAnsweredSql } from './heldDecisions.js';
 import { pointMovedToSql } from './movedPoint.js';
 import { readerRegionsJsonSql } from './readerRegions.js';
-import { withdrawnContainerOpenSql, withdrawnPointOpenSql, withdrawnSinceSql } from './reviewQueuePredicates.js';
+import {
+  withdrawnContainerOpenSql, withdrawnPartRecordOpenSql, withdrawnPointOpenSql, withdrawnSinceSql,
+} from './reviewQueuePredicates.js';
 import { answeringPlaceSql, pointOfComponentSql, pointsShownSql } from '../../db/placePoints.js';
 import { someoneVisitedPointSql } from '../../db/visits.js';
 import { claimedSql } from '../../db/claims.js';
@@ -99,7 +101,7 @@ export function heldPartsSelectSql(changes = 'ch', experience = 'e'): string {
                         'fields', (SELECT jsonb_agg(f) FROM jsonb_array_elements(c -> 'fields') AS f
                                     WHERE (f->>'held')::boolean
                                       AND NOT ${heldPartAnsweredSql(`${experience}.id`, 'k.kind', `${changes}.sync_log_id`)}),
-                        'locationId', loc.id, 'latitude', loc.latitude, 'longitude', loc.longitude,
+                        'locationId', loc.id, 'placeId', loc.place_id, 'latitude', loc.latitude, 'longitude', loc.longitude,
                         'ordinal', loc.ordinal, 'curatedFields', loc.curated_fields,
                         'treasureId', work.id, 'artists', work.artists,
                         'artistsCurated', work.artists_curated, 'made', work.made,
@@ -290,6 +292,7 @@ export async function queryContents(
              COUNT(*) FILTER (WHERE replaces IS NOT NULL)::int AS moved,
              COALESCE(jsonb_agg(jsonb_build_object(
                'id', id,
+               'placeId', place_id,
                'name', name,
                'externalRef', external_ref,
                'latitude', lat,
@@ -298,7 +301,7 @@ export async function queryContents(
                'replaces', replaces
              ) ORDER BY rn) FILTER (WHERE rn <= ${CONTENTS_ROWS_SHOWN}), '[]'::jsonb) AS items
       FROM (
-        SELECT el.id, el.name, el.external_ref, el.ordinal, el.curated_fields,
+        SELECT el.id, el.experience_id AS place_id, el.name, el.external_ref, el.ordinal, el.curated_fields,
                ST_Y(el.location) AS lat, ST_X(el.location) AS lon,
                -- The stored point this one replaces, where the source moved a
                -- point rather than added one: the run keeps the old pin until
@@ -439,12 +442,67 @@ export async function queryContents(
   `, [...params, ids]);
 }
 
+/**
+ * The record of the part whose line point `el` is (ADR-0216), or NULL for any
+ * other point: a verdict on it, and taking it back, is the record's
+ * (`partRecordStateController.ts`), which keeps the point in step.
+ */
+function lineRecordOfSql(el: string): string {
+  return `(SELECT lrec.id FROM ${MEMBERSHIPS} lrec
+            WHERE lrec.experience_id = ${el}.experience_id AND ${partRecordSql('lrec')}
+              AND is_part_line_point(${el}.id, lrec.whole_id)
+            ORDER BY lrec.whole_id LIMIT 1)`;
+}
+
+/**
+ * The withdrawn card's lines for the parts the place `e` answers for whose
+ * line the list withdrew (`withdrawnPartRecordOpenSql`), as `(line, since,
+ * ord)`: the part as a place (`id`, its pin, its claims) and its record in
+ * the whole (`recordId`, the reference), which the answer is written on
+ * (`partRecordStateController.ts`). What replaces it is another line of the
+ * same whole the list still gives under the same name, under its reference
+ * where the list renumbered it (#2182), measured between the two lines'
+ * coordinates.
+ */
+function withdrawnPartLinesSql(e: string): string {
+  const nearest = `FROM ${MEMBERSHIPS} wnow WHERE ${replacingLineSql('wnow', 'wrec')}
+                   ORDER BY ST_Distance(wrec.reported_location::geography, wnow.reported_location::geography), wnow.id
+                   LIMIT 1`;
+  return `SELECT jsonb_build_object(
+             'id', wpart.id,
+             'placeId', wpart.id,
+             'recordId', wrec.id,
+             'name', wpart.name,
+             'externalRef', wrec.external_id,
+             'missingSince', wrec.missing_since,
+             'latitude', ST_Y(wpart.pin),
+             'longitude', ST_X(wpart.pin),
+             'curatedFields', wpart.curated_fields,
+             'visited', ${someoneVisitedPointSql('wrec')},
+             'replacedMetres', (SELECT round(ST_Distance(wrec.reported_location::geography,
+                                                         wnow.reported_location::geography)::numeric, 2) ${nearest}),
+             'replacedRef', (SELECT NULLIF(wnow.external_id, wrec.external_id) ${nearest})) AS line,
+           wrec.missing_since AS since, wrec.id AS ord
+      FROM ${recordsAnsweredUnderSql(`${e}.id`, 'wrec')}
+      JOIN experiences wpart ON wpart.id = wrec.experience_id
+     WHERE ${withdrawnPartRecordOpenSql('wrec', 'wpart')}`;
+}
+
+/** `now` is a line of `rec`'s whole the list still gives under `rec`'s name: what replaces `rec`. */
+function replacingLineSql(now: string, rec: string): string {
+  return `${now}.whole_id = ${rec}.whole_id AND ${now}.id <> ${rec}.id AND ${now}.source_id = ${rec}.source_id
+          AND ${now}.missing_since IS NULL AND ${now}.reported_location IS NOT NULL
+          AND name_match_key(${now}.reported_name) = name_match_key(${rec}.reported_name)`;
+}
+
 // A point the source stopped offering, waiting on a verdict (ADR-0026, #541).
 //
 // One row per container listing the points inside it, not one row per point: the
 // queue is a list of objects, and a serial site can lose two components in one
 // run. The decision stays per point — `POST /locations/:locationId/state` — which
-// is the shape the gated `contents` card already has.
+// is the shape the gated `contents` card already has; a part's line the list
+// withdrew is a line of the same card, answered on its record
+// (`POST /:id/part-records/:recordId/state`, ADR-0216).
 //
 // What makes a point's card answerable exactly once: the reasoning is on
 // `withdrawnPointOpenSql` (`reviewQueuePredicates.ts`).
@@ -465,11 +523,14 @@ export async function queryWithdrawn(
                                   AND name_match_key(moved.name) = name_match_key(el.name))
                          ELSE moved.external_ref IS NOT DISTINCT FROM el.external_ref END)`;
   return pool.query(`${CURATOR_SCOPED_REGIONS_CTE}
+    SELECT * FROM (
     SELECT e.id, e.external_id, e.name, mk.kind_id, kd.name AS kind_name, mk.type AS kind_type,
            ${lifecycleSelectSql()}, ${objectContextSelectSql()},
            'withdrawn' AS kind,
-           jsonb_agg(jsonb_build_object(
+           (SELECT jsonb_agg(w.line ORDER BY w.since DESC, w.ord) FROM (
+           SELECT jsonb_build_object(
              'id', el.id,
+             'placeId', el.experience_id,
              'name', el.name,
              'externalRef', el.external_ref,
              'missingSince', ${withdrawnSinceSql('el')},
@@ -579,19 +640,22 @@ export async function queryWithdrawn(
                ORDER BY ST_Distance(el.location::geography, moved.location::geography), moved.id
                LIMIT 1
              )
-           ) ORDER BY ${withdrawnSinceSql('el')} DESC, el.id) AS withdrawn_points,
+           ) AS line, ${withdrawnSinceSql('el')} AS since, el.id AS ord
+             FROM ${pointsShownSql('e.id', 'el')}
+            WHERE ${withdrawnPointOpenSql('el')}
+           UNION ALL
+           ${withdrawnPartLinesSql('e')}) w) AS withdrawn_points,
            NULL::jsonb AS proposed
     FROM experiences e
     ${rowKindJoinSql('e', 'mk', 'kd')}
-    CROSS JOIN LATERAL ${pointsShownSql('e.id', 'el')}
     -- The container half's reasoning is on withdrawnContainerOpenSql
     -- (reviewQueuePredicates.ts).
-    WHERE ${withdrawnPointOpenSql('el')}
-      AND ${withdrawnContainerOpenSql('e')}
+    WHERE ${withdrawnContainerOpenSql('e')}
       AND ${scopeFilter} ${sourceFilter}
       AND e.id = ANY($${params.length + 1}::int[])
-    GROUP BY e.id, e.external_id, e.name, mk.kind_id, kd.name, mk.type
-    ORDER BY e.id
+    ) card
+    WHERE card.withdrawn_points IS NOT NULL
+    ORDER BY card.id
   `, [...params, ids]);
 }
 
@@ -700,6 +764,8 @@ export async function queryAnsweredWithdrawals(
              MAX(decided_at) AS newest,
              COALESCE(jsonb_agg(jsonb_build_object(
                'id', id,
+               'placeId', place_id,
+               'recordId', record_id,
                'name', name,
                'externalRef', external_ref,
                'missingSince', missing_since,
@@ -719,7 +785,8 @@ export async function queryAnsweredWithdrawals(
              ) ORDER BY decided_at DESC NULLS LAST, id)
                FILTER (WHERE rn <= ${CONTENTS_ROWS_SHOWN}), '[]'::jsonb) AS items
       FROM (
-        SELECT el.id, el.name, el.external_ref, el.missing_since, el.curated_fields,
+        SELECT el.id, el.experience_id AS place_id, ${lineRecordOfSql('el')} AS record_id,
+               el.name, el.external_ref, el.missing_since, el.curated_fields,
                ST_Y(el.location) AS lat, ST_X(el.location) AS lon,
                el.source_membership, el.existence,
                el.state_decided_at AS decided_at, el.state_note AS note,
@@ -753,7 +820,8 @@ export async function queryAnsweredWithdrawals(
                    -- Compared as text rather than cast to int: the audit row is written
                    -- by hand as JSON, and a cast is a statement-level error on any row
                    -- whose value is not a number, where a comparison is simply false.
-                   AND log.details->>'locationId' = el.id::text
+                   AND (log.details->>'locationId' = el.id::text
+                        OR log.details->>'recordId' = (${lineRecordOfSql('el')})::text)
                  ORDER BY log.created_at DESC, log.id DESC
                  LIMIT 1) AS decided_by,
                -- Whether anyone had been there, as the open card carries it: the visit

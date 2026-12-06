@@ -3,8 +3,11 @@
 -- inscription's criteria and area, and the stays on the List of World Heritage in Danger. The
 -- periods the membership is on the List are its listings, which every membership holds
 -- (record_listings, 05-time.sql). The UNESCO run fills them and a curator answers them, both
--- through db/heritageWriter.ts under the place's lock (ADR-0069). The tables are created empty and
--- filled by the run (docs/tech/model-transition.md rule 3).
+-- through db/heritageWriter.ts under the place's lock (ADR-0069). And the curator's questions
+-- about a component, asked of its record of World Heritage components (a part's in its site, or a
+-- site's of its own list line): which Wikidata item it is, and where a line the list placed only
+-- roughly really stands, with Jev's judgements of both (the last five tables of this file). The
+-- tables are created empty and filled by the runs (docs/tech/model-transition.md rule 3).
 
 -- What UNESCO's list says of an inscription: one row per World Heritage membership. Writer:
 -- db/heritageWriter.ts, for the UNESCO run (services/sync/unescoSyncService.ts) and for a curator's
@@ -196,3 +199,141 @@ CREATE TRIGGER trg_place_shape_inscription_change
     AFTER UPDATE OF area_ha ON record_heritage_inscriptions
     FOR EACH ROW WHEN (OLD.area_ha IS DISTINCT FROM NEW.area_ha)
     EXECUTE FUNCTION place_shape_follows_inscription();
+
+-- A candidate Wikidata item for a component no item records (#1272): a proposal for a curator,
+-- never a fact (ADR-0046), on the component's record (a part's in its site, or a site's of its own
+-- list line). What the match rests on: the item says it is part of the site (part_of), it lies near
+-- the component and is of a class the site's resolved components are of (near), it carries the
+-- component's number under another variant of the inscription and is named like it (numbered,
+-- #1394), or it is of the site's kind near the component and its label holds a place name of the
+-- component's name (toponym, #1340). Kastell Pfünz, 430ter-034 of the Frontiers of the Roman
+-- Empire, is offered the fort's own item at 12 m. Writer: services/sync/componentItemFinder.ts,
+-- the Find component items pass, which proposes; a curator answers through
+-- controllers/experience/componentItemAnswers.ts under the site's lock, accepted recording the item
+-- on the record as the curator's choice and refused kept so the candidate never comes back. Reader:
+-- controllers/experience/reviewQueueComponentItems.ts, the review queue's card.
+CREATE TABLE IF NOT EXISTS experience_component_item_proposals (
+    id serial CONSTRAINT experience_component_item_proposals_pkey PRIMARY KEY,
+    record_id integer NOT NULL
+        CONSTRAINT experience_component_item_proposals_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
+    wikidata_item varchar(20) NOT NULL,
+    item_label text NOT NULL,
+    -- Metres from the component to the item's nearest coordinate; -1 where the item states none.
+    distance_m integer NOT NULL,
+    name_similarity real NOT NULL,
+    -- The same name, folded, within 50 m: what the catalogue accepts by its rule (ADR-0141).
+    exact boolean NOT NULL DEFAULT false,
+    basis varchar(10) NOT NULL
+        CONSTRAINT experience_component_item_proposals_basis_check CHECK (basis IN ('part_of', 'near', 'numbered', 'toponym')),
+    proposed_at timestamptz NOT NULL DEFAULT now(),
+    answer varchar(10) CONSTRAINT experience_component_item_proposals_answer_check CHECK (answer IN ('accepted', 'refused')),
+    answered_by integer CONSTRAINT experience_component_item_proposals_answered_by_fkey REFERENCES users(id) ON DELETE SET NULL,
+    answered_at timestamptz,
+    -- The item's coordinate nearest the component, as the finder read it, which the card draws beside it.
+    item_location geometry(Point, 4326),
+    -- When a curator took the candidate back after confirming it (#1336): open again, and skipped by
+    -- both batch confirmations until a curator confirms it by hand.
+    taken_back_at timestamptz,
+    -- The candidate's national register code as the card shows it ("LMI CJ-I-s-A-07208"), and
+    -- whether its group differs from the one most of the site's coded candidates carry: an
+    -- architecture entry offered for a Roman fort sorts below the ones that agree (#1340).
+    register_code text,
+    register_disagrees boolean NOT NULL DEFAULT false,
+    -- The catalogue accepted the candidate by its rule rather than a curator (ADR-0141); answered_by
+    -- is null then, as it is for a curator since deleted, so the figures about curators read this.
+    answered_by_catalogue boolean NOT NULL DEFAULT false,
+    CONSTRAINT experience_component_item_proposals_record_id_wikidata_item_key UNIQUE (record_id, wikidata_item)
+);
+CREATE INDEX IF NOT EXISTS idx_component_item_proposals_open
+    ON experience_component_item_proposals (record_id) WHERE answer IS NULL;
+
+-- Jev's judgement of a candidate item for a component (#1272, ADR-0087): same, the item is the
+-- component; other, another place; null, an answer the client refused. One row per question, for
+-- the candidate as recorded in asked (its label, distance, name similarity and rule, askedSql), and
+-- stale once the finder proposes it with other measures; input_tokens is the question's share of
+-- what its call cost, Jev being priced per input token. Never applied. Writer:
+-- controllers/experience/componentItemSuggestions.ts, under the site's lock. Reader:
+-- controllers/experience/componentItemSuggestionController.ts, and the admin panel's usage figures.
+CREATE TABLE IF NOT EXISTS experience_component_item_suggestions (
+    id serial CONSTRAINT experience_component_item_suggestions_pkey PRIMARY KEY,
+    record_id integer NOT NULL
+        CONSTRAINT experience_component_item_suggestions_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
+    wikidata_item varchar(20) NOT NULL,
+    asked jsonb NOT NULL,
+    judgement varchar(10) CONSTRAINT experience_component_item_suggestions_judgement_check CHECK (judgement IN ('same', 'other')),
+    confidence numeric(4, 3) NOT NULL
+        CONSTRAINT experience_component_item_suggestions_confidence_check CHECK (confidence >= 0 AND confidence <= 1),
+    probabilities jsonb NOT NULL,
+    model varchar(40) NOT NULL,
+    input_tokens integer NOT NULL DEFAULT 0,
+    asked_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_experience_component_item_suggestions_candidate
+    ON experience_component_item_suggestions (record_id, wikidata_item, asked_at DESC);
+
+-- Where a component the list placed only roughly may really stand (#1853): its record's
+-- reported_location_rough is set and its place still stands at the record's coordinate. The
+-- coordinate of the component's own Wikidata item (item, ref the item), an OpenStreetMap object of
+-- the layer carrying its World Heritage reference ref:whc (osm-ref, ref like W194252618), or one
+-- within 2 km named like it (osm-name), with its distance from the place in metres and an
+-- OpenStreetMap object's tags, which Jev reads (#1913). Saint Gayane church carries 1011-002, 341 m
+-- from the point Echmiatsin's components share. Writer: services/sync/pointHints.ts, the Find
+-- component items pass, which replaces a record's hints on each pass, so the curator's card reads
+-- no workbench table (ADR-0124), and services/sync/pointNamesakes.ts, a curator's question to the
+-- full OpenStreetMap. Reader: controllers/experience/reviewQueueApproximatePoints.ts.
+CREATE TABLE IF NOT EXISTS experience_point_hints (
+    id serial CONSTRAINT experience_point_hints_pkey PRIMARY KEY,
+    record_id integer NOT NULL
+        CONSTRAINT experience_point_hints_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
+    source varchar(10) NOT NULL CONSTRAINT experience_point_hints_source_check CHECK (source IN ('item', 'osm-ref', 'osm-name')),
+    ref text NOT NULL,
+    label text,
+    location geometry(Point, 4326) NOT NULL,
+    metres integer NOT NULL,
+    found_at timestamptz NOT NULL DEFAULT now(),
+    tags jsonb
+);
+CREATE INDEX IF NOT EXISTS idx_experience_point_hints_record ON experience_point_hints (record_id);
+
+-- A roughly placed component's namesakes as the full OpenStreetMap answered when a curator asked from
+-- the card (#2243): the objects within 2 km named like it that the layer does not keep (the
+-- Cemetery of Congregation, a landuse=cemetery 244 m from Echmiatsin's shared point), each with its
+-- ref, label, coordinate and tags. Asked once per record and kept; it stands while the record's
+-- place keeps the name and coordinate it was asked with (asked_name, asked_location). Writer:
+-- services/sync/pointNamesakes.ts. Reader: services/sync/pointHints.ts, which carries its objects
+-- into experience_point_hints as osm-name hints.
+CREATE TABLE IF NOT EXISTS experience_point_name_asks (
+    record_id integer CONSTRAINT experience_point_name_asks_pkey PRIMARY KEY
+        CONSTRAINT experience_point_name_asks_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
+    asked_name text NOT NULL,
+    asked_location geometry(Point, 4326) NOT NULL,
+    asked_at timestamptz NOT NULL DEFAULT now(),
+    asked_by integer CONSTRAINT experience_point_name_asks_asked_by_fkey REFERENCES users(id) ON DELETE SET NULL,
+    objects jsonb NOT NULL DEFAULT '[]'::jsonb
+);
+
+-- Jev's judgement of a hint of where a roughly placed component stands (#1913, ADR-0087): same,
+-- the hint is where it stands; other, another place; null, an answer the client refused. One row
+-- per question, for the hint as recorded in asked (its label, distance and tags, hintAskedSql), with
+-- the hint's coordinate, which the agreement with the curator's placement is measured against once
+-- the hint itself is gone. Never applied. Writer: controllers/experience/pointHintSuggestions.ts,
+-- under the site's lock. Reader: controllers/experience/pointHintSuggestionController.ts.
+CREATE TABLE IF NOT EXISTS experience_point_hint_suggestions (
+    id serial CONSTRAINT experience_point_hint_suggestions_pkey PRIMARY KEY,
+    record_id integer NOT NULL
+        CONSTRAINT experience_point_hint_suggestions_record_id_fkey REFERENCES source_records(id) ON DELETE CASCADE,
+    source varchar(10) NOT NULL
+        CONSTRAINT experience_point_hint_suggestions_source_check CHECK (source IN ('item', 'osm-ref', 'osm-name', 'candidate')),
+    ref text NOT NULL,
+    asked jsonb NOT NULL,
+    hint_location geometry(Point, 4326) NOT NULL,
+    judgement varchar(10) CONSTRAINT experience_point_hint_suggestions_judgement_check CHECK (judgement IN ('same', 'other')),
+    confidence numeric(4, 3) NOT NULL
+        CONSTRAINT experience_point_hint_suggestions_confidence_check CHECK (confidence >= 0 AND confidence <= 1),
+    probabilities jsonb NOT NULL,
+    model varchar(40) NOT NULL,
+    input_tokens integer NOT NULL DEFAULT 0,
+    asked_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_experience_point_hint_suggestions_hint
+    ON experience_point_hint_suggestions (record_id, source, ref, asked_at DESC);

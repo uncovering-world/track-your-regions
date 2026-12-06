@@ -9,7 +9,7 @@
  *    creates one (ADR-0143), and what it can still leave is an item recorded
  *    on a place that exists.
  * 2. For the World Heritage source, the items of the components this run left
- *    without one: the component points it created, searched by the same
+ *    without one: the component records it created, searched by the same
  *    finder the card's *Find component items* runs over every component
  *    (`componentItemJob.ts`), then the exact candidates nothing contradicts
  *    accepted (ADR-0141). A run that created no itemless component skips the
@@ -41,7 +41,8 @@
  * which release them a while after they end, as the writer would have.
  */
 
-import { pointItemClaimedSql, pointItemSql } from '../../db/placePoints.js';
+import { claimedSql } from '../../db/claims.js';
+import { MEMBERSHIPS, componentRecordSql } from '../../db/membership.js';
 import { pool } from '../../db/index.js';
 import { Operation } from '../../services/operationProgress.js';
 import { FINDER_STEPS, heldSubset } from '../../services/sync/componentItemFinder.js';
@@ -66,34 +67,34 @@ export function realRunsOf(pass: readonly number[]): Array<{ sourceId: number; p
 }
 
 /**
- * The component points the run created that no item records and no curator
- * has claimed one for: what the finder is asked about as the run's own step.
+ * The records of World Heritage components the run created that no item
+ * records and no curator has claimed one for: what the finder is asked about
+ * as the run's own step.
  */
 async function newItemlessComponents(logId: number): Promise<number[]> {
   const result = await pool.query<{ id: number }>(
-    `SELECT el.id
-       FROM experience_locations el
-       JOIN experience_parts prt ON prt.part_id = el.experience_id AND prt.reason = 'component'
+    `SELECT rec.id
+       FROM ${MEMBERSHIPS} rec
        JOIN experience_sync_logs run ON run.id = $1
-      WHERE el.created_at >= run.started_at
-        AND ${pointItemSql('el')} IS NULL AND el.merged_into_id IS NULL AND el.missing_since IS NULL
-        AND NOT ${pointItemClaimedSql('el')}
-      ORDER BY el.id`,
+      WHERE ${componentRecordSql('rec')} AND rec.created_at >= run.started_at
+        AND rec.wikidata_items[1] IS NULL AND rec.missing_since IS NULL
+        AND NOT ${claimedSql('rec', 'wikidata_items')}
+      ORDER BY rec.id`,
     [logId],
   );
   return result.rows.map(row => row.id);
 }
 
 /**
- * The World Heritage step: the finder on the component points this run
+ * The World Heritage step: the finder on the component records this run
  * created without an item, or nothing where it created none. Answers the
  * closing clause, or null where there is nothing to say.
  */
 async function searchNewComponents(
   shown: SyncProgress, operation: Operation, logId: number, accept: AcceptExact,
 ): Promise<string | null> {
-  const points = await newItemlessComponents(logId);
-  if (points.length === 0) {
+  const records = await newItemlessComponents(logId);
+  if (records.length === 0) {
     operation.note('No new component without an item: the search is not needed');
     return null;
   }
@@ -103,11 +104,11 @@ async function searchNewComponents(
   }
   if (!(await heldSubset())) {
     operation.note('The local Wikidata subset is not built: the search waits for it');
-    const components = `${points.length} new component${points.length === 1 ? '' : 's'}`;
+    const components = `${records.length} new component${records.length === 1 ? '' : 's'}`;
     return `${components} left without an item, since the local Wikidata subset is not built: build it under Public Dumps, then Find component items`;
   }
-  shown.statusMessage = `Looking for the items of ${points.length} components this run left without one...`;
-  const found = await runComponentItemSearch(shown, operation, { pointIds: points }, accept);
+  shown.statusMessage = `Looking for the items of ${records.length} components this run left without one...`;
+  const found = await runComponentItemSearch(shown, operation, { recordIds: records }, accept);
   if (found === null) {
     operation.note('Cancelled during the search');
     return null;

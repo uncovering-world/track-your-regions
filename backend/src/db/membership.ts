@@ -189,6 +189,42 @@ export function placeHoldsKindSql(place: string): string {
 }
 
 /**
+ * The place a curator answers a question about the component record `rec`
+ * under (`componentRecordSql`): its site, the whole the record is in, whose
+ * card asks it, whose scope admits the curator and whose lock the answer
+ * takes; or the part itself where it holds a kind of its own (ADR-0100
+ * decision 2), a place in its own right that answers for its own records: the
+ * Karnak Temple Complex, merged with the Temple of Karnak, answers for its line
+ * in Ancient Thebes (#1250). A site's record of its own line is its own either
+ * way. Each record answers under one place, so the queue's key, the card and
+ * the answer name the same one, a part of two sites answering under each.
+ */
+export function recordAnswererSql(rec: string): string {
+  const part = `${rec}.experience_id`;
+  return `CASE WHEN ${rec}.whole_id = ${part} OR NOT ${placeHoldsKindSql(part)}
+               THEN ${rec}.whole_id ELSE ${part} END`;
+}
+
+/**
+ * The component records the place `place` answers for (`recordAnswererSql`),
+ * as a FROM item binding `alias` to every column of `source_records`: the
+ * records in it of its own line and of its parts with no kind of their own,
+ * and, for a part that holds a kind of its own, its records in the wholes it
+ * is a part of. Each arm an index probe on `place`.
+ */
+export function recordsAnsweredUnderSql(place: string, alias: string): string {
+  const inIt = `${alias}_in`;
+  const own = `${alias}_own`;
+  return `(SELECT ${inIt}.* FROM ${MEMBERSHIPS} ${inIt}
+            WHERE ${inIt}.whole_id = ${place} AND ${componentRecordSql(inIt)}
+              AND (${inIt}.experience_id = ${place} OR NOT ${placeHoldsKindSql(`${inIt}.experience_id`)})
+          UNION ALL
+          SELECT ${own}.* FROM ${MEMBERSHIPS} ${own}
+           WHERE ${own}.experience_id = ${place} AND ${own}.whole_id <> ${place} AND ${componentRecordSql(own)}
+             AND ${placeHoldsKindSql(place)}) AS ${alias}`;
+}
+
+/**
  * A membership the crowding rule counts among (ADR-0172): admitted, and
  * standing today in its kind (ADR-0217 decision 5) — its place stands, and the
  * kind's own standing periods say the same, so the place's own standing is not

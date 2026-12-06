@@ -3449,49 +3449,6 @@ BEGIN
     END IF;
 END $$;
 
--- A candidate Wikidata item for a component no item records the reference of
--- (#1272): a proposal for a curator, never a fact (ADR-0046). See
--- db/migrations/082.
-CREATE TABLE IF NOT EXISTS experience_component_item_proposals (
-    id SERIAL PRIMARY KEY,
-    location_id INTEGER NOT NULL REFERENCES experience_locations(id) ON DELETE CASCADE,
-    wikidata_item VARCHAR(20) NOT NULL,
-    item_label TEXT NOT NULL,
-    distance_m INTEGER NOT NULL,
-    name_similarity REAL NOT NULL,
-    exact BOOLEAN NOT NULL DEFAULT false,
-    basis VARCHAR(10) NOT NULL CHECK (basis IN ('part_of', 'near', 'numbered', 'toponym')),
-    proposed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    answer VARCHAR(10) CHECK (answer IN ('accepted', 'refused')),
-    answered_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
-    answered_at TIMESTAMPTZ,
-    item_location GEOMETRY(Point, 4326),
-    UNIQUE (location_id, wikidata_item)
-);
-CREATE INDEX IF NOT EXISTS idx_component_item_proposals_open
-    ON experience_component_item_proposals(location_id) WHERE answer IS NULL;
-COMMENT ON TABLE experience_component_item_proposals IS 'A candidate Wikidata item for a World Heritage component whose reference no item records (#1272), and what the match rests on: the item says it is part of the site (part_of), it lies near the point and is of a class the site''s resolved components are of (near), or it carries the component''s number under another variant of the inscription and is named like it (numbered, #1394), or it is of the site''s kind near the point and its label holds a place name from the component''s name as a whole word (toponym, #1340); the distance, the name similarity and whether the names are the same. A curator answers it on the review queue: accepted records the item on the point as a curator''s choice; refused is kept so the candidate is never proposed again.';
--- Where the candidate stands, for the card's map, and the index that answers
--- whether a candidate's item is already some point's. See db/migrations/083.
-ALTER TABLE experience_component_item_proposals ADD COLUMN IF NOT EXISTS item_location GEOMETRY(Point, 4326);
-COMMENT ON COLUMN experience_component_item_proposals.item_location IS 'The coordinate of the item nearest the point, as the finder read it, so the card can show the candidate beside the point; null on a proposal recorded before it was kept.';
--- A candidate a curator confirmed and took back (#1336) is open again and
--- marked, so neither batch confirmation takes it a second time. See
--- db/migrations/086.
-ALTER TABLE experience_component_item_proposals ADD COLUMN IF NOT EXISTS taken_back_at TIMESTAMPTZ;
-COMMENT ON COLUMN experience_component_item_proposals.taken_back_at IS 'When a curator took this candidate back after confirming it (#1336): open again, and skipped by both batch confirmations until a curator confirms it by hand.';
--- A candidate's national register code and whether its group disagrees with
--- the site's (#1340). See db/migrations/092.
-ALTER TABLE experience_component_item_proposals ADD COLUMN IF NOT EXISTS register_code TEXT;
-ALTER TABLE experience_component_item_proposals
-    ADD COLUMN IF NOT EXISTS register_disagrees BOOLEAN NOT NULL DEFAULT false;
-COMMENT ON COLUMN experience_component_item_proposals.register_code IS 'The candidate''s national register code as the card shows it, the register named first ("LMI CJ-I-s-A-07208"); null where the item carries none the finder reads (#1340).';
-COMMENT ON COLUMN experience_component_item_proposals.register_disagrees IS 'Whether the code''s group differs from the group most of the site''s coded candidates carry: an architecture entry offered for a Roman fort. Such a candidate sorts below the ones that agree (#1340).';
--- A candidate the catalogue accepted by its rule (ADR-0141). See db/migrations/156.
-ALTER TABLE experience_component_item_proposals
-    ADD COLUMN IF NOT EXISTS answered_by_catalogue BOOLEAN NOT NULL DEFAULT false;
-COMMENT ON COLUMN experience_component_item_proposals.answered_by_catalogue IS 'Whether the catalogue accepted this candidate by its rule rather than a curator (#1839, ADR-0141): the point''s own name within 50 m, nothing contradicting it. answered_by is null then, as it is for a curator since deleted, so the figures about curators'' answers read this instead.';
-
 -- A World Heritage reference without the inscription's variant: `829ter-001`
 -- and `829bis-001` are both `829-001`, the property's number and the part. The
 -- pairing of a run's incoming points with the stored rows reads it, so a
@@ -4177,61 +4134,6 @@ LANGUAGE sql STABLE AS $$
 $$;
 COMMENT ON FUNCTION place_ancestors(INTEGER[]) IS 'The wholes above these places at any depth, the places themselves left out (ADR-0206): cycle-safe, eight levels at most. What refresh_whole_leaves() and refresh_place_regions() lock and rewrite above a change (ADR-0211).';
 
--- Where a component the World Heritage list placed only roughly may stand
--- (#1853), worked out by the Find component items pass from the subset and the
--- OpenStreetMap layer, which no curator route reads (ADR-0124): the coordinate
--- of the component's own Wikidata item (item), an OpenStreetMap object carrying
--- its World Heritage reference (osm-ref), or one within 2 km named like it
--- (osm-name), each with its distance from the point. Replaced per point by
--- each pass. See db/migrations/158.
-CREATE TABLE IF NOT EXISTS experience_point_hints (
-    id SERIAL PRIMARY KEY,
-    location_id INTEGER NOT NULL REFERENCES experience_locations(id) ON DELETE CASCADE,
-    source VARCHAR(10) NOT NULL CHECK (source IN ('item', 'osm-ref', 'osm-name')),
-    ref TEXT NOT NULL,
-    label TEXT,
-    location geometry(Point, 4326) NOT NULL,
-    metres INTEGER NOT NULL,
-    found_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    tags JSONB
-);
-CREATE INDEX IF NOT EXISTS idx_experience_point_hints_location ON experience_point_hints(location_id);
-COMMENT ON TABLE experience_point_hints IS 'Where a component the World Heritage list placed only roughly (its line''s record, source_records.reported_location_rough, read by pointRoughSql) may really stand (#1853): the coordinate of its own Wikidata item (item, ref the item), an OpenStreetMap object carrying its World Heritage reference ref:whc (osm-ref, ref like W194252618), or one within 2 km named like it (osm-name), with its distance from the point in metres. Worked out by the Find component items pass from the subset, the OpenStreetMap layer and the full OpenStreetMap''s answers a curator asked for from the card (experience_point_name_asks, #2243), and replaced per point on each pass, so the curator''s card reads no workbench table (ADR-0124).';
-
-COMMENT ON COLUMN experience_point_hints.tags IS 'An OpenStreetMap hint''s tags as the layer holds them, or as the full OpenStreetMap answered a curator''s question from the card (#2243), which Jev reads to judge whether the object is the component (#1913); null on an item.';
-
--- A rough point's namesakes, asked of the full OpenStreetMap from the card (#2243). See db/migrations/214.
-CREATE TABLE IF NOT EXISTS experience_point_name_asks (
-    location_id INTEGER PRIMARY KEY REFERENCES experience_locations(id) ON DELETE CASCADE,
-    asked_name TEXT NOT NULL,
-    asked_location geometry(Point, 4326) NOT NULL,
-    asked_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    asked_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
-    objects JSONB NOT NULL DEFAULT '[]'::jsonb
-);
-COMMENT ON TABLE experience_point_name_asks IS 'A rough point''s namesakes as the full OpenStreetMap answered when a curator asked from the approximate-point card (#2243): the objects within 2 km named like the component that the layer does not keep (a cemetery mapped as landuse, say), each with its ref, label, coordinate and tags. Asked once per point and kept; it stands for the point only while the point keeps the name and coordinate it was asked with (asked_name, asked_location), and the Find component items pass copies its objects into experience_point_hints as osm-name hints.';
-
--- Jev's judgement of a hint of where a roughly placed component stands (#1913,
--- ADR-0087). See db/migrations/163.
-CREATE TABLE IF NOT EXISTS experience_point_hint_suggestions (
-    id SERIAL PRIMARY KEY,
-    location_id INTEGER NOT NULL REFERENCES experience_locations(id) ON DELETE CASCADE,
-    source VARCHAR(10) NOT NULL CHECK (source IN ('item', 'osm-ref', 'osm-name', 'candidate')),
-    ref TEXT NOT NULL,
-    asked JSONB NOT NULL,
-    hint_location geometry(Point, 4326) NOT NULL,
-    judgement VARCHAR(10) CHECK (judgement IN ('same', 'other')),
-    confidence NUMERIC(4, 3) NOT NULL CHECK (confidence >= 0 AND confidence <= 1),
-    probabilities JSONB NOT NULL,
-    model VARCHAR(40) NOT NULL,
-    input_tokens INTEGER NOT NULL DEFAULT 0,
-    asked_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-CREATE INDEX IF NOT EXISTS idx_experience_point_hint_suggestions_hint
-    ON experience_point_hint_suggestions(location_id, source, ref, asked_at DESC);
-COMMENT ON TABLE experience_point_hint_suggestions IS 'Jev''s judgement of a hint of where a component the World Heritage list placed only roughly stands (#1913): same, the hint is where the component stands; other, another place; null, an answer the client refused. One row per question, each for the hint as recorded in asked, with the hint''s coordinate, which the agreement with the curator''s placement is measured against once the hint itself is gone. Never applied.';
-COMMENT ON COLUMN experience_point_hint_suggestions.asked IS 'The hint as the question was built: its label, distance and, for an OpenStreetMap object, its tags, as hintAskedSql states them.';
-
 -- A place's external identifiers, one registry derived from the columns that
 -- carry them (ADR-0143 decision 2, #1892). See db/migrations/159.
 CREATE TABLE IF NOT EXISTS place_identifiers (
@@ -4829,8 +4731,7 @@ $$ LANGUAGE sql IMMUTABLE;
 -- Appia with no name at all. No other lone article is in the catalogue, and a
 -- wider list would take real names for one: Die in the Drôme, Å in Lofoten
 -- once accents fold. The point keeps what the list wrote, since that is the
--- list's view of it. The test is cheap, since every reader's point name asks it
--- (pointNameSql in placePoints.ts).
+-- list's view of it. The test is cheap, since every part's name asks it.
 CREATE OR REPLACE FUNCTION names_nothing(name TEXT) RETURNS BOOLEAN AS $$
   SELECT COALESCE(lower(btrim(name)), '') IN ('', 'the')
 $$ LANGUAGE sql IMMUTABLE;
@@ -6055,29 +5956,6 @@ CREATE INDEX IF NOT EXISTS idx_experience_view_suggestions_place ON experience_v
 
 COMMENT ON TABLE experience_view_suggestions IS 'Jev''s suggested answers to the sources card (#1260), one row per call, each for the views recorded in views and stale once they change. Never applied.';
 COMMENT ON COLUMN experience_view_suggestions.input_tokens IS 'What the call cost: Jev is priced per input token, output free.';
-
--- Jev's judgement of a candidate Wikidata item for a World Heritage component
--- (#1272): the item is the component, or another place, with its confidence,
--- for the candidate as it was asked about. Never applied; a curator decides.
--- One row per question: a card's candidates are asked in one call, whose cost
--- is shared out over its questions. See db/migrations/084.
-CREATE TABLE IF NOT EXISTS experience_component_item_suggestions (
-    id SERIAL PRIMARY KEY,
-    location_id INTEGER NOT NULL REFERENCES experience_locations(id) ON DELETE CASCADE,
-    wikidata_item VARCHAR(20) NOT NULL,
-    asked JSONB NOT NULL,
-    judgement VARCHAR(10) CHECK (judgement IN ('same', 'other')),
-    confidence NUMERIC(4, 3) NOT NULL CHECK (confidence >= 0 AND confidence <= 1),
-    probabilities JSONB NOT NULL,
-    model VARCHAR(40) NOT NULL,
-    input_tokens INTEGER NOT NULL DEFAULT 0,
-    asked_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-CREATE INDEX IF NOT EXISTS idx_experience_component_item_suggestions_candidate
-    ON experience_component_item_suggestions(location_id, wikidata_item, asked_at DESC);
-COMMENT ON TABLE experience_component_item_suggestions IS 'Jev''s judgement of a candidate Wikidata item for a World Heritage component (#1272): same, the item is the component; other, another place; null, an answer the client refused. One row per question, each for the candidate as recorded in asked and stale once the finder proposes it with other measures. Never applied.';
-COMMENT ON COLUMN experience_component_item_suggestions.asked IS 'The candidate as the question was built: the item''s label, the distance, the name similarity and the rule that found it, as askedSql states them.';
-COMMENT ON COLUMN experience_component_item_suggestions.input_tokens IS 'This question''s share of what its call cost: Jev is priced per input token, output free, and a card''s candidates are asked in one call.';
 
 -- Jev's judgement of two near places with similar names (#1249, ADR-0087). See db/migrations/119.
 CREATE TABLE IF NOT EXISTS experience_merge_suggestions (

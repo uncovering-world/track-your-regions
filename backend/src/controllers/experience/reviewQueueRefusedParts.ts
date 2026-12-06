@@ -135,6 +135,7 @@ export async function queryRefusedParts(
       SELECT COUNT(*)::int AS total, MAX(refused_at) AS newest,
              COALESCE(jsonb_agg(jsonb_build_object(
                'id', id,
+               'placeId', place_id,
                'name', name,
                'externalRef', external_ref,
                'latitude', lat,
@@ -157,7 +158,7 @@ export async function queryRefusedParts(
              ) ORDER BY refused_at DESC NULLS LAST, id)
                FILTER (WHERE rn <= ${CONTENTS_ROWS_SHOWN}), '[]'::jsonb) AS items
       FROM (
-        SELECT el.id, el.name, el.external_ref, el.curated_fields, el.refused_at,
+        SELECT el.id, el.experience_id AS place_id, el.name, el.external_ref, el.curated_fields, el.refused_at,
                el.missing_since, ${pointMembershipSql('el')} AS membership_id,
                ST_Y(el.location) AS lat, ST_X(el.location) AS lon,
                ${decidedBy('el.refused_at')} AS refused_by,

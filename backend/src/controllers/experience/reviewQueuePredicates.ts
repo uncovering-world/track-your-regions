@@ -18,25 +18,24 @@
  */
 
 import { hasChangeFieldSql } from '../../db/changeFields.js';
-import { approximatePointOpenSql } from '../../services/sync/pointHints.js';
+import { roughRecordOpenSql } from '../../services/sync/pointHints.js';
 import {
   MEMBERSHIPS, admissionAnsweredSql, admissionPinnedSql, membershipAdmittedSql, membershipCrowdedSql, membershipOfferedSql,
-  placeHoldsKindSql, placeOfferedSql, kindRecordSql, partRecordSql, partRecordWithdrawnSql,
+  placeHoldsKindSql, placeOfferedSql, kindRecordSql, partRecordSql, partRecordWithdrawnSql, recordsAnsweredUnderSql,
 } from '../../db/membership.js';
+import { claimedSql } from '../../db/claims.js';
 import { openViewFieldsSql } from '../../db/sourceViews.js';
 import { CHANGESET_LANDED_SQL } from '../../services/sync/syncLogMarkers.js';
 import {
+  componentRecordAskedSql,
   hideLostSql,
-  offeredLocationSql,
   placeOrPartOfferedSql,
   publishedContentSql,
 } from '../../db/readerPredicates.js';
 import {
   heldFieldExistsSql, heldPartExistsSql,
 } from './waitingCounts.js';
-import {
-  answeringPlaceOfSql, itemHeldSql, pointItemClaimedSql, pointItemSql, somePointShownSql,
-} from '../../db/placePoints.js';
+import { answeringPlaceOfSql, itemHeldSql } from '../../db/placePoints.js';
 import { COPIED_COORDINATE_M } from '../../services/sync/componentItemMatching.js';
 
 /**
@@ -161,44 +160,31 @@ export function heldOpenSql(e = 'e', m = 'm', ch = 'ch'): string {
  * alias.
  *
  * A serial site's part is withdrawn on its record in the site, not on its
- * point (ADR-0216): the point stays standing, so every reader still shows the
- * part and counts it in its site, and the question is the record's
- * (`partRecordWithdrawnSql`). Its line points are asked, each a reader is
- * shown, from one set the planner hashes once per statement.
+ * point (ADR-0216), and asked about there (`withdrawnPartRecordOpenSql`).
  */
 export function withdrawnPointOpenSql(el = 'el'): string {
-  return `((${el}.missing_since IS NOT NULL
+  return `(${el}.missing_since IS NOT NULL
     AND ${el}.source_membership = 'present'
     AND ${el}.existence = 'extant'
     AND ${el}.withdrawal_deferred_for_location_id IS NULL
     AND ${el}.moved_to_location_id IS NULL
-    AND ${publishedContentSql(el)})
-    OR (${offeredLocationSql(el)} AND ${publishedContentSql(el)} AND ${el}.id IN (${withdrawnPartLinePointsSql()})))`;
+    AND ${publishedContentSql(el)})`;
 }
 
 /**
- * The line points of every part whose record says the list withdrew its line
- * and nobody has judged it (`partRecordWithdrawnSql`), of a part still in the
- * world, as a `SELECT` of point ids. Uncorrelated, so it is hashed once.
+ * `withdrawn`, the part half: a serial site's part whose record says the list
+ * withdrew its line and nobody has judged it (`partRecordWithdrawnSql`), of a
+ * part still in the world. The part stays shown until a curator answers
+ * (ADR-0216), and the answer is the record's (`partRecordStateController.ts`).
+ * `rec` is the record and `part` its place.
  */
-function withdrawnPartLinePointsSql(): string {
-  return `SELECT wpl.id FROM ${MEMBERSHIPS} wpr
-            JOIN experience_locations wpl ON wpl.experience_id = wpr.experience_id
-            JOIN experiences wpp ON wpp.id = wpr.experience_id
-           WHERE ${partRecordSql('wpr')} AND ${partRecordWithdrawnSql('wpr')} AND ${hideLostSql('wpp')}
-             AND is_part_line_point(wpl.id, wpr.whole_id)`;
+export function withdrawnPartRecordOpenSql(rec = 'rec', part = 'part'): string {
+  return `(${partRecordSql(rec)} AND ${partRecordWithdrawnSql(rec)} AND ${hideLostSql(part)})`;
 }
 
-/**
- * When the point `el` was withdrawn: its own mark, or, for a serial site's
- * part's line point, its record's (ADR-0216). What the withdrawn card dates
- * its question by, and the `flagged` a curator's answer is checked against.
- */
+/** When the point `el` was withdrawn: what the withdrawn card dates its question by. */
 export function withdrawnSinceSql(el = 'el'): string {
-  return `COALESCE(${el}.missing_since,
-    (SELECT max(wsr.missing_since) FROM ${MEMBERSHIPS} wsr
-      WHERE wsr.experience_id = ${el}.experience_id AND ${partRecordSql('wsr')}
-        AND is_part_line_point(${el}.id, wsr.whole_id)))`;
+  return `${el}.missing_since`;
 }
 
 /**
@@ -278,82 +264,87 @@ export function sourcesOpenSql(e = 'e'): string {
 
 /**
  * One candidate Wikidata item for a component (#1272) still asked about: no
- * curator has answered it, the point has no item yet and no claim on one, the
- * point is one readers see — a withdrawn, lost, folded or unread point raises
- * no question about its identity, by the reasoning `withdrawnPointOpenSql`
- * gives — and the item is not already recorded on some point, since a
- * component is one item and an item one component. `p` is the
- * `experience_component_item_proposals` alias and `el` the point's.
+ * curator has answered it, the component's record `rec` has no item yet and no
+ * claim on one, the component is one a curator is asked about
+ * (`componentRecordAskedSql`, `place` its place: a withdrawn, unread, refused
+ * or lost component raises no question about its identity), and the item is
+ * not already some component's (`itemHeldSql`), since a component is one item
+ * and an item one component. `p` is the `experience_component_item_proposals`
+ * alias.
  */
-export function openProposalSql(p = 'p', el = 'el'): string {
+export function openProposalSql(p: string, rec: string, place: string): string {
   return `${p}.answer IS NULL
-    AND ${pointItemSql(el)} IS NULL
-    AND NOT ${pointItemClaimedSql(el)}
-    AND ${offeredLocationSql(el)}
-    AND ${publishedContentSql(el)}
+    AND ${rec}.wikidata_items[1] IS NULL
+    AND NOT ${claimedSql(rec, 'wikidata_items')}
+    AND ${componentRecordAskedSql(rec, place)}
     AND NOT ${itemHeldSql(p + '.wikidata_item')}`;
 }
 
 
-export { approximatePointOpenSql };
+export { roughRecordOpenSql };
 
 /**
- * Whether something says where the roughly placed point `el` may really stand:
- * a hint the *Find component items* pass kept for it (`experience_point_hints`),
- * or a candidate item nobody has answered that is not the point copied. The
- * card asks about a point with one; a point with none is listed apart, since
- * all a curator can do there is keep it or place it by hand (#1903).
+ * Whether something says where the roughly placed component of the record
+ * `rec` may really stand: a hint the *Find component items* pass kept for it
+ * (`experience_point_hints`), or a candidate item nobody has answered that is
+ * not its place's coordinate copied. The card asks about a component with one;
+ * a component with none is listed apart, since all a curator can do there is
+ * keep the list's coordinate or place it by hand (#1903).
  */
-export function pointHasHintSql(el = 'el'): string {
-  return `(EXISTS (SELECT 1 FROM experience_point_hints hint WHERE hint.location_id = ${el}.id)
-    OR EXISTS (SELECT 1 ${candidateHintsSql('hp', el)}))`;
+export function recordHasHintSql(rec: string, place: string): string {
+  return `(EXISTS (SELECT 1 FROM experience_point_hints hint WHERE hint.record_id = ${rec}.id)
+    OR EXISTS (SELECT 1 ${candidateHintsSql('hp', rec, place)}))`;
 }
 
 /**
- * The candidate items that are hints of the point `el`: open, with a
- * coordinate, and not the point copied (`COPIED_COORDINATE_M`), as the `FROM`
- * and `WHERE` of a query over the proposals aliased `p`. The card lists them
- * (`reviewQueueApproximatePoints.ts`) and `pointHasHintSql` asks whether there
- * is one, so a point on the asking card always has a hint to show.
+ * The candidate items that are hints of the component record `rec` of the
+ * place `place`: open, with a coordinate, and not the place's coordinate copied
+ * (`COPIED_COORDINATE_M`), as the `FROM` and `WHERE` of a query over the
+ * proposals aliased `p`. The card lists them (`reviewQueueApproximatePoints.ts`)
+ * and `recordHasHintSql` asks whether there is one, so a component on the
+ * asking card always has a hint to show.
  */
-export function candidateHintsSql(p = 'p', el = 'el'): string {
+export function candidateHintsSql(p: string, rec: string, place: string): string {
   return `FROM experience_component_item_proposals ${p}
-   WHERE ${p}.location_id = ${el}.id AND ${p}.item_location IS NOT NULL AND ${openProposalSql(p, el)}
-     AND ST_Distance(${p}.item_location::geography, ${el}.location::geography) >= ${COPIED_COORDINATE_M}`;
+   WHERE ${p}.record_id = ${rec}.id AND ${p}.item_location IS NOT NULL AND ${openProposalSql(p, rec, place)}
+     AND ST_Distance(${p}.item_location::geography, ${place}.location::geography) >= ${COPIED_COORDINATE_M}`;
 }
 
 /**
- * A roughly placed point of a site (#1853) asked about on the *Where is it?*
- * card when `hinted`, listed apart when not (#1903). `el` is the point's alias.
+ * A roughly placed component (#1853) asked about on the *Where is it?* card
+ * when `hinted`, listed apart when not (#1903), by its record `rec` and its
+ * place `place`.
  */
-export function approximatePointAskedSql(hinted: boolean, el = 'el'): string {
-  return `${approximatePointOpenSql(el)} AND ${hinted ? '' : 'NOT '}${pointHasHintSql(el)}`;
+export function approximatePointAskedSql(hinted: boolean, rec: string, place: string): string {
+  return `${roughRecordOpenSql(rec, place)} AND ${hinted ? '' : 'NOT '}${recordHasHintSql(rec, place)}`;
 }
 
 /**
- * `approximate-points`: a site some component of which the list placed only
- * roughly and nobody has placed since (#1853), with something saying where it
- * may stand; `approximate-unhinted`: one with such a point nothing says
- * anything about (#1903). Under the object's own lifecycle guards, as
- * `component-items` is.
+ * `approximate-points`: a place answering for a component the list placed
+ * only roughly and nobody has placed since (#1853, `recordAnswererSql`), with
+ * something saying where it may stand; `approximate-unhinted`: one with such a
+ * component nothing says anything about (#1903). Under the object's own
+ * lifecycle guards, as `component-items` is.
  */
 export function approximatePointsOpenSql(e = 'e', hinted = true): string {
-  const site = e + '.id';
   return `${placeOfferedSql(e)} AND ${e}.missing_since IS NULL
-    AND ${somePointShownSql(site, 'el', approximatePointAskedSql(hinted, 'el'))}`;
+    AND EXISTS (SELECT 1 FROM ${recordsAnsweredUnderSql(`${e}.id`, 'arec')}
+                  JOIN experiences apl ON apl.id = arec.experience_id
+                 WHERE ${approximatePointAskedSql(hinted, 'arec', 'apl')})`;
 }
 
 /**
- * `component-items`: a site some component of which has a candidate item
- * nobody has answered (#1272, `openProposalSql`), under the object's own
+ * `component-items`: a place answering for a component some candidate item of
+ * which nobody has answered (#1272, `openProposalSql`), under the object's own
  * lifecycle guards — a refused, unread or missing site has a card of its own,
  * and the identity of its parts waits on that.
  */
 export function componentItemsOpenSql(e = 'e'): string {
-  const candidates = 'JOIN experience_component_item_proposals p ON p.location_id = el.id';
-  const site = `${e}.id`;
   return `${placeOfferedSql(e)} AND ${e}.missing_since IS NULL
-    AND ${somePointShownSql(site, 'el', openProposalSql('p', 'el'), candidates)}`;
+    AND EXISTS (SELECT 1 FROM ${recordsAnsweredUnderSql(`${e}.id`, 'crec')}
+                  JOIN experiences cpl ON cpl.id = crec.experience_id
+                  JOIN experience_component_item_proposals cp ON cp.record_id = crec.id
+                 WHERE ${openProposalSql('cp', 'crec', 'cpl')})`;
 }
 
 /**

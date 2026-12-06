@@ -2,10 +2,11 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { writeExperienceLocations } from '../../services/sync/locationWriter.js';
-import { correctPoint } from './experienceLocationWriter.js';
+import { correctPlace } from '../../db/experienceWriter.js';
+import { pinRoughSql } from '../../db/placePins.js';
 
 /**
- * A component a curator placed is no longer the list's rough point (#1853),
+ * A component a curator placed no longer stands at the list's rough point (#1853),
  * against PostgreSQL: Echmiatsin's Cemetery of Congregation, on the property's
  * shared point until a curator moves it. Ids are the fixture's own.
  */
@@ -18,10 +19,11 @@ async function clear(): Promise<void> {
   await pool.query('DELETE FROM experiences WHERE id = $1', [SITE]);
 }
 
-const pointOf = (ref: string) => pool.query<{ id: number; approximate: string | null }>(
-  `SELECT id, approximate FROM experience_locations
-    WHERE external_ref = $2
-      AND (experience_id = $1 OR experience_id IN (SELECT part_id FROM experience_parts WHERE whole_id = $1))`,
+/** The component of reference `ref` as a reader's ring reads it (`pinRoughSql`). */
+const partOf = (ref: string) => pool.query<{ id: number; approximate: string | null }>(
+  `SELECT e.id, ${pinRoughSql('e')} AS approximate
+     FROM source_records rec JOIN experiences e ON e.id = rec.experience_id
+    WHERE rec.whole_id = $1 AND rec.source_id = 10 AND rec.external_id = $2`,
   [SITE, ref],
 ).then(result => result.rows[0]);
 
@@ -48,24 +50,23 @@ afterAll(async () => {
   await pool.end();
 });
 
-describe('a curator placing an approximate point', () => {
-  it('clears its mark in the statement that claims its coordinate', async () => {
-    const cemetery = await pointOf('1011-003');
+describe('a curator placing an approximate component', () => {
+  it("is no longer rough once the place's coordinate is claimed, its sibling still is", async () => {
+    const cemetery = await partOf('1011-003');
     expect(cemetery.approximate).toBe('shared');
 
     const client = await pool.connect();
     try {
       await client.query('BEGIN');
-      const locked = await lockExperience(client, SITE);
-      await correctPoint(client, locked!.lock, cemetery.id, {
-        name: null, movesPoint: true, longitude: 44.2958, latitude: 40.1601, curatedFields: ['location'],
-      });
+      await lockExperience(client, SITE);
+      const part = await lockExperience(client, cemetery.id);
+      expect(await correctPlace(client, part!.lock, { move: { lon: 44.2958, lat: 40.1601 } })).toBe(true);
       await client.query('COMMIT');
     } finally {
       client.release();
     }
 
-    expect((await pointOf('1011-003')).approximate).toBeNull();
-    expect((await pointOf('1011-001')).approximate).toBe('shared');
+    expect((await partOf('1011-003')).approximate).toBeNull();
+    expect((await partOf('1011-001')).approximate).toBe('shared');
   });
 });

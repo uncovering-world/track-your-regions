@@ -30,7 +30,8 @@ import {
   ExperienceEditResult,
   CommemorationCandidates,
   ExperienceStateResult,
-  LocationEditResult,
+  PlaceCorrected,
+  PartRecordStateResult,
   LocationStateResult,
   ManualExperienceCreated,
   MembershipSeparated,
@@ -62,6 +63,7 @@ import { searchReviewRegions } from '../controllers/experience/reviewRegionSearc
 import { getReviewQueueMap, getReviewQueueMapNames } from '../controllers/experience/reviewQueueMapController.js';
 import { takeBackPointItem } from '../controllers/experience/pointItemTakeBackController.js';
 import { getNearbyPictures } from '../controllers/experience/nearbyPicturesController.js';
+import { setPartRecordState } from '../controllers/experience/partRecordStateController.js';
 import { getWebsiteChecks } from '../controllers/experience/websiteChecksController.js';
 import { searchCommemorationSubjects } from '../controllers/experience/commemorationSearch.js';
 import { getPictureClasses } from '../controllers/experience/pictureClassesController.js';
@@ -75,7 +77,6 @@ import {
   ExperienceKinds,
   WikipediaEditions,
   ExperienceLocationsResponse,
-  ExperiencePointsResponse,
   ExperiencePicture,
   ExperienceSearch,
   ExperiencesByRegionResponse,
@@ -98,7 +99,6 @@ import {
   listKinds,
   searchExperiences,
   getExperienceLocations,
-  getExperiencePoints,
   getExperiencePicture,
   getExperienceTreasures,
   getSiteFinds,
@@ -126,7 +126,7 @@ import {
   handBackPin,
   setExperienceState,
   setLocationState,
-  editLocation,
+  correctPlace,
   editWork,
   acceptSourceValue,
   declineSourceValue,
@@ -189,11 +189,12 @@ import {
   newBadgesSeenBodySchema,
   lifecycleStateBodySchema,
   placeStateBodySchema,
-  editLocationBodySchema,
+  correctPlaceBodySchema,
   editWorkBodySchema,
   workEditParamsSchema,
   locationIdParamSchema,
   takeBackPointItemBodySchema,
+  componentRecordParamsSchema,
   acceptSourceBodySchema,
   declineSourceBodySchema,
   declineHeldBodySchema,
@@ -211,7 +212,6 @@ import {
   wikipediaEditionsQuerySchema,
   findSiteLinkParamsSchema,
   findSiteLinkAnswerBodySchema,
-  pointNamesakesParamsSchema,
   findSiteCandidatesQuerySchema,
 } from '../types/index.js';
 import { regionGroundsQuerySchema } from '../types/regionGroundsSchema.js';
@@ -515,15 +515,6 @@ export const experienceCurationRoutes = [
     handler: markNewBadgesSeen,
   }),
 
-  // The stored points of an experience, for the curator's point screens that
-  // still correct a point by its id until #2652 keys them to the place.
-  defineRoute({
-    method: 'get', path: '/:id/points', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
-    summary: 'List an experience\'s stored points with their state at the gate, for a curator\'s point screens',
-    params: idParamSchema,
-    response: ExperiencePointsResponse,
-    handler: getExperiencePoints,
-  }),
   // Decisions a sync run cannot make for itself: whether an object the source
   // stopped listing is delisted, destroyed, or was never gone, and whether a
   // value the source proposed should displace a curator's edit.
@@ -668,37 +659,50 @@ export const experienceCurationRoutes = [
     response: LocationStateResult,
     handler: setLocationState,
   }),
-  // The correction beside the verdict, and rate-limited with it: it writes a claim,
-  // moves the object's anchor where the object is one point, and re-places the
-  // experience into regions afterwards — the same shape of work as the line above.
+  // The same verdict on a part's line the list withdrew, asked of the part's
+  // record in its whole (ADR-0216, `partRecordStateController.ts`): limited as
+  // the point's is, since a part shown or hidden places its whole again.
   defineRoute({
-    method: 'patch', path: '/locations/:locationId/edit', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
-    summary: 'Correct one point\'s name or coordinates, re-placing its experience in regions',
-    params: locationIdParamSchema,
-    body: editLocationBodySchema,
-    response: LocationEditResult,
-    handler: editLocation,
-  }),
-  // The Commons files geotagged near a point, for a curator picking its picture
-  // (#1341): an outbound request per ask, so rate-limited as the edit the pick
-  // becomes, and in that edit's scope.
-  defineRoute({
-    method: 'get', path: '/locations/:locationId/nearby-pictures', access: 'curator', cache: 'no-store',
+    method: 'post', path: '/:id/part-records/:recordId/state', access: 'curator', cache: 'no-store',
     limiter: authenticatedLimiter,
-    summary: 'List the Wikimedia Commons pictures geotagged near one point, nearest first',
-    params: locationIdParamSchema,
+    summary: "Record whether a part whose line the list stopped giving is former, lost or a false alarm",
+    params: componentRecordParamsSchema,
+    body: lifecycleStateBodySchema,
+    response: PartRecordStateResult,
+    handler: setPartRecordState,
+  }),
+  // A place's correction: its name, its coordinate, a part's picture and line,
+  // each the curator's (`placeCorrectionController.ts`). Rate-limited: it writes
+  // a claim and places the experience into regions again after a move — the
+  // same shape of work as the verdict above.
+  defineRoute({
+    method: 'patch', path: '/:id/place', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
+    summary: 'Correct one place\'s name or coordinates, or a part\'s picture or description, placing it again in regions',
+    params: idParamSchema,
+    body: correctPlaceBodySchema,
+    response: PlaceCorrected,
+    handler: correctPlace,
+  }),
+  // The Commons files geotagged near a place, for a curator picking a part's
+  // picture (#1341): an outbound request per ask, so rate-limited as the
+  // correction the pick becomes, and in that correction's scope.
+  defineRoute({
+    method: 'get', path: '/:id/nearby-pictures', access: 'curator', cache: 'no-store',
+    limiter: authenticatedLimiter,
+    summary: 'List the Wikimedia Commons pictures geotagged near one place, nearest first',
+    params: idParamSchema,
     response: NearbyPictures,
     handler: getNearbyPictures,
   }),
   // The way back from a confirmed component item (#1317): the item and its
-  // claim off the point, with what the confirmation wrote, the candidate left
-  // turned down. In the confirmation's scope — a source whose membership
-  // places the point — and rate-limited as the edit is.
+  // claim off the component's record, with what the confirmation wrote, the
+  // candidate open again. Under the site the card answered it on, in the
+  // confirmation's scope, and rate-limited as the answer is.
   defineRoute({
-    method: 'post', path: '/locations/:locationId/take-back-item', access: 'curator', cache: 'no-store',
+    method: 'post', path: '/:id/component-items/:recordId/take-back', access: 'curator', cache: 'no-store',
     limiter: authenticatedLimiter,
     summary: 'Take back the Wikidata item a curator confirmed for a component',
-    params: locationIdParamSchema,
+    params: componentRecordParamsSchema,
     body: takeBackPointItemBodySchema,
     response: PointItemTakenBack,
     handler: takeBackPointItem,
@@ -713,8 +717,8 @@ export const experienceCurationRoutes = [
   // nothing follows this handler's `client.release()` — a work
   // has no coordinate, so nothing it writes can move a pin. That puts it beside
   // `/:id/decline-source` rather than beside its own
-  // sibling `/locations/:locationId/edit`, which is limited precisely because a
-  // corrected coordinate always re-places the object.
+  // sibling `/:id/place`, which is limited precisely because a corrected
+  // coordinate always re-places the object.
   defineRoute({
     method: 'patch', path: '/:id/works/:treasureId/edit', access: 'curator', cache: 'no-store',
     summary: 'Correct a work\'s name, makers, year or picture, for every venue that holds it',
@@ -899,8 +903,8 @@ export const experienceCurationRoutes = [
   }),
   // Which Wikidata items a serial site's components are, where no item records
   // their reference and the finder proposed candidates (#1272): confirmed ones
-  // are recorded on the points as the curator's choice, turned-down ones never
-  // come back.
+  // are recorded on the components' records as the curator's choice,
+  // turned-down ones never come back.
   defineRoute({
     method: 'post', path: '/:id/component-items', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
     summary: "Confirm or turn down the candidate Wikidata items proposed for a site's components",
@@ -931,14 +935,14 @@ export const experienceCurationRoutes = [
     response: MergeProposalTakenBack,
     handler: takeBackMergeProposalAnswer,
   }),
-  // A rough point's namesakes asked of the full OpenStreetMap from the card
+  // A rough component's namesakes asked of the full OpenStreetMap from the card
   // (#2243): a live question to the public Overpass instances, limited as the
   // card's other live reads are.
   defineRoute({
-    method: 'post', path: '/:id/point-namesakes/:locationId', access: 'curator', cache: 'no-store',
+    method: 'post', path: '/:id/point-namesakes/:recordId', access: 'curator', cache: 'no-store',
     limiter: authenticatedLimiter,
-    summary: 'Ask OpenStreetMap for the objects named like a roughly placed component, once per point',
-    params: pointNamesakesParamsSchema,
+    summary: 'Ask OpenStreetMap for the objects named like a roughly placed component, once per component',
+    params: componentRecordParamsSchema,
     response: PointNamesakesAnswer,
     handler: askNamesakes,
   }),

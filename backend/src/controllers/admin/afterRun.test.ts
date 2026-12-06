@@ -141,7 +141,7 @@ describe('the steps after a run', () => {
 
     await afterRun(1, [1], accept);
 
-    expect(runComponentItemSearch).toHaveBeenCalledWith(run, run.operation, { pointIds: [5001, 5002] }, accept);
+    expect(runComponentItemSearch).toHaveBeenCalledWith(run, run.operation, { recordIds: [5001, 5002] }, accept);
     expect(run.statusMessage).toBe('Sync completed: 201; 2 of 3 components without an item have a candidate; 2 changed places paired again with near places, 1 near pair open among them; 124 places crowded out of crowded cities');
   });
 

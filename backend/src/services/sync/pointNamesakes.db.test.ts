@@ -5,9 +5,10 @@ import { findPointHints } from './pointHints.js';
 import { askPointNamesakes, namesakesQuery, nameWord } from './pointNamesakes.js';
 
 /**
- * A rough point's namesakes asked of the full OpenStreetMap from the card
- * (#2243), against PostgreSQL, with Overpass answered by the fixture. The
- * Cemetery of Congregation shares Echmiatsin's point; OpenStreetMap maps it as
+ * A roughly placed component's namesakes asked of the full OpenStreetMap from
+ * the card (#2243), by its record, against PostgreSQL, with Overpass answered
+ * by the fixture. The Cemetery of Congregation, a part of Echmiatsin, shares
+ * its components' point; OpenStreetMap maps it as
  * a `landuse=cemetery` 244 m west, which the layer does not keep. The answer
  * also holds the stream a rock shelter is named after, a village of the same
  * name and an object 3 km off. Ids are the fixture's own, deleted before and after.
@@ -33,27 +34,33 @@ const far: OverpassElement = {
 let curator = 0;
 
 async function clear(): Promise<void> {
-  await pool.query('DELETE FROM experiences WHERE id = $1', [SITE]);
+  await pool.query(`DELETE FROM experiences WHERE id = $1 OR external_id = '9856-003-part'`, [SITE]);
   await pool.query("DELETE FROM users WHERE uuid = '00000000-0000-4000-8000-000000009856'");
   await pool.query("DELETE FROM osm_objects WHERE osm_type = 'W' AND osm_id = 1095868935");
 }
 
-/** A point on the site, and its line's record saying the list gave it on a shared coordinate, as a run writes both. */
+let part = 0;
+
+/**
+ * A part of the site on the shared coordinate, and its record in the site
+ * saying the list gave it there, as a run writes both. Answers the record.
+ */
 async function point(name: string): Promise<number> {
-  await pool.query(
-    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, reported_location, reported_location_rough)
-     VALUES ($1, $1, 10, '9856-003', ST_SetSRID(ST_MakePoint($2, $3), 4326), 'shared')`,
-    [SITE, SHARED.lon, SHARED.lat],
-  );
+  part = (await pool.query<{ id: number }>(
+    `INSERT INTO experiences (source_id, external_id, name, location)
+     VALUES (1, '9856-003-part', $1, ST_SetSRID(ST_MakePoint($2, $3), 4326)) RETURNING id`,
+    [name, SHARED.lon, SHARED.lat],
+  )).rows[0].id;
   return (await pool.query<{ id: number }>(
-    `INSERT INTO experience_locations (experience_id, name, external_ref, location, curation_state, approximate)
-     VALUES ($1, $2, '9856-003', ST_SetSRID(ST_MakePoint($3, $4), 4326), 'verified', 'shared') RETURNING id`,
-    [SITE, name, SHARED.lon, SHARED.lat],
+    `INSERT INTO source_records (experience_id, whole_id, source_id, external_id, reported_name, reported_location,
+                                 reported_location_rough, curation_state, published_at)
+     VALUES ($1, $2, 10, '9856-003', $3, ST_SetSRID(ST_MakePoint($4, $5), 4326), 'shared', 'auto', NOW()) RETURNING id`,
+    [part, SITE, name, SHARED.lon, SHARED.lat],
   )).rows[0].id;
 }
 
-const hintsOf = async (locationId: number) => (await pool.query<{ source: string; ref: string; metres: number }>(
-  'SELECT source, ref, metres FROM experience_point_hints WHERE location_id = $1 ORDER BY metres', [locationId],
+const hintsOf = async (recordId: number) => (await pool.query<{ source: string; ref: string; metres: number }>(
+  'SELECT source, ref, metres FROM experience_point_hints WHERE record_id = $1 ORDER BY metres', [recordId],
 )).rows;
 
 beforeEach(async () => {
@@ -73,7 +80,7 @@ afterAll(async () => {
   await pool.end();
 });
 
-describe("a rough point's namesakes, asked from the card", () => {
+describe("a roughly placed component's namesakes, asked from the card", () => {
   it('keeps the cemetery and leaves out the stream, the village and the far object', async () => {
     const id = await point('Cemetery of Congregation');
     const ask = vi.fn(async () => [cemetery, stream, village, far]);
@@ -86,7 +93,7 @@ describe("a rough point's namesakes, asked from the card", () => {
     expect(hints[0].metres).toBeLessThan(300);
   });
 
-  it('asks a point once, and the next pass keeps what it answered', async () => {
+  it('asks a component once, and the next pass keeps what it answered', async () => {
     const id = await point('Cemetery of Congregation');
     const ask = vi.fn(async () => [cemetery]);
     await askPointNamesakes(SITE, id, curator, ask);
@@ -97,7 +104,7 @@ describe("a rough point's namesakes, asked from the card", () => {
     expect((await hintsOf(id)).map(h => h.ref)).toEqual(['W1095868935']);
   });
 
-  it('asks OpenStreetMap once when two curators press the button on one point together', async () => {
+  it('asks OpenStreetMap once when two curators press the button on one component together', async () => {
     const id = await point('Cemetery of Congregation');
     const ask = vi.fn(async () => [cemetery]);
     const both = await Promise.all([
@@ -122,16 +129,33 @@ describe("a rough point's namesakes, asked from the card", () => {
     expect((await hintsOf(id)).map(h => [h.source, h.ref])).toEqual([['osm-name', 'W1095868935']]);
   });
 
-  it('lets the answer go when the point is renamed, so the card offers the question again', async () => {
+  it('stands only while the place keeps the name it was asked with, so a rename asks again', async () => {
     const id = await point('Cemetery of Congregation');
-    await askPointNamesakes(SITE, id, curator, async () => [cemetery]);
-    await pool.query("UPDATE experience_locations SET name = 'Congregation burial ground' WHERE id = $1", [id]);
+    const ask = vi.fn(async () => [cemetery]);
+    await askPointNamesakes(SITE, id, curator, ask);
+    await pool.query("UPDATE experiences SET name = 'Congregation burial ground' WHERE id = $1", [part]);
 
     await findPointHints(SITE);
     expect(await hintsOf(id)).toEqual([]);
+    // Asked again under the new name, not answered from the old question.
+    expect(await askPointNamesakes(SITE, id, curator, ask)).toMatchObject({ asked: true });
+    expect(ask).toHaveBeenCalledTimes(2);
   });
 
-  it('keeps an empty answer, so a point with no namesake is not asked again', async () => {
+  it('stands only while the place keeps the coordinate it was asked with', async () => {
+    const id = await point('Cemetery of Congregation');
+    await askPointNamesakes(SITE, id, curator, async () => [cemetery]);
+    // The list moves the component to another rough point, and the place with it.
+    await pool.query(
+      `UPDATE source_records SET reported_location = ST_SetSRID(ST_MakePoint(44.30, 40.16), 4326) WHERE id = $1`, [id],
+    );
+    await pool.query('UPDATE experiences SET location = ST_SetSRID(ST_MakePoint(44.30, 40.16), 4326) WHERE id = $1', [part]);
+
+    await findPointHints(SITE);
+    expect((await hintsOf(id)).map(h => h.ref)).not.toContain('W1095868935');
+  });
+
+  it('keeps an empty answer, so a component with no namesake is not asked again', async () => {
     const id = await point('Cemetery of Congregation');
     const ask = vi.fn(async (): Promise<OverpassElement[]> => []);
     expect(await askPointNamesakes(SITE, id, curator, ask)).toEqual({ found: 0, asked: true });
@@ -139,10 +163,10 @@ describe("a rough point's namesakes, asked from the card", () => {
     expect(ask).toHaveBeenCalledTimes(1);
   });
 
-  it('answers nothing for a point a curator has placed, or one another site shows', async () => {
+  it('answers nothing for a component a curator has placed, or one another place answers for', async () => {
     const id = await point('Cemetery of Congregation');
     expect(await askPointNamesakes(SITE + 1, id, curator, async () => [cemetery])).toBeNull();
-    await pool.query(`UPDATE experience_locations SET curated_fields = '{location}' WHERE id = $1`, [id]);
+    await pool.query(`UPDATE experiences SET curated_fields = '{location}' WHERE id = $1`, [part]);
     expect(await askPointNamesakes(SITE, id, curator, async () => [cemetery])).toBeNull();
   });
 });

@@ -1,70 +1,74 @@
 /**
- * The review queue's card for a serial World Heritage site some component of
- * which the list placed only roughly (#1853, `approximatePointOpenSql`): one
- * card per site, a row per such point, with what says where it may really
- * stand. Each hint carries where it comes from and how far from the point:
- * `item`, `osm-ref` and `osm-name` as the *Find component items* pass worked
- * them out (`pointHints.ts`, `experience_point_hints`), and `candidate`, an
- * item the component-item finder proposes for it and nobody has answered,
- * which no other component holds (`candidateHintsSql`), read from its proposal. A
- * candidate within `COPIED_COORDINATE_M` of the point is the point copied and
- * is left out, as the pass leaves out its own.
+ * The review queue's card for a place some component of which the list placed
+ * only roughly (#1853, `roughRecordOpenSql`): one card per place answering for
+ * such components (`recordAnswererSql`: the serial site, or a part with a kind
+ * of its own), a row per component's record, with what says where it may
+ * really stand. Each hint carries where it comes from and how far from the
+ * component's place: `item`, `osm-ref` and `osm-name` as the *Find component
+ * items* pass worked them out (`pointHints.ts`, `experience_point_hints`), and
+ * `candidate`, an item the component-item finder proposes for it and nobody
+ * has answered, which no other component holds (`candidateHintsSql`), read
+ * from its proposal. A candidate within `COPIED_COORDINATE_M` of the place's
+ * coordinate is that coordinate copied and is left out, as the pass leaves out
+ * its own.
  *
- * The answer is the curator's placement of the point (`editLocation`): a
- * hint's coordinate, one placed by hand, or the list's point kept, each a claim
- * on the point's coordinate, which closes the question.
+ * The answer is the curator's correction of the component's place: a hint's
+ * coordinate, one placed by hand, or the list's coordinate kept, each a claim
+ * on the place's coordinate, which closes the question.
  */
 
 import type { QueryResult } from 'pg';
 import { pool } from '../../db/index.js';
-import { rowKindJoinSql } from '../../db/membership.js';
+import { recordsAnsweredUnderSql, rowKindJoinSql } from '../../db/membership.js';
+import { recordRoughSql } from '../../db/placePins.js';
 import { lifecycleSelectSql } from '../../db/readerPredicates.js';
-import { pointRoughSql, pointsShownSql } from '../../db/placePoints.js';
 import { SITE_POINTS } from './reviewQueueComponentItems.js';
 import { objectContextSelectSql } from './reviewQueueContext.js';
 import { approximatePointAskedSql, approximatePointsOpenSql, candidateHintsSql } from './reviewQueuePredicates.js';
+import { namesAskedSql } from '../../services/sync/pointHints.js';
 
 /**
- * Every hint of the point `el`, with its distance from it and, for an
- * OpenStreetMap object, its tags: what the card lists and what Jev is asked
- * about (`pointHintSuggestionController.ts`).
+ * Every hint of the component record `rec` of the place `pl`, with its
+ * distance from the place and, for an OpenStreetMap object, its tags: what the
+ * card lists and what Jev is asked about (`pointHintSuggestionController.ts`).
  */
 export const HINTS = `
   SELECT h.source, h.ref, h.label, h.location AS at, h.metres, h.tags
-    FROM experience_point_hints h WHERE h.location_id = el.id
+    FROM experience_point_hints h WHERE h.record_id = rec.id
   UNION ALL
   SELECT 'candidate', p.wikidata_item, p.item_label, p.item_location,
-         round(ST_Distance(p.item_location::geography, el.location::geography))::int, NULL::jsonb
-    ${candidateHintsSql('p', 'el')}`;
+         round(ST_Distance(p.item_location::geography, pl.location::geography))::int, NULL::jsonb
+    ${candidateHintsSql('p', 'rec', 'pl')}`;
 
-/** A point's hints, the component's own reference first, nearest first within each source. */
-const HINTS_OF_POINT = `(SELECT COALESCE(jsonb_agg(jsonb_build_object(
+/** A component's hints, the component's own reference first, nearest first within each source. */
+const HINTS_OF_RECORD = `(SELECT COALESCE(jsonb_agg(jsonb_build_object(
            'source', h.source, 'ref', h.ref, 'label', h.label,
            'latitude', ST_Y(h.at), 'longitude', ST_X(h.at), 'metres', h.metres)
          ORDER BY array_position(ARRAY['osm-ref', 'item', 'candidate', 'osm-name'], h.source), h.metres), '[]'::jsonb)
        FROM (${HINTS}) h)`;
 
-/** Every point of the site asked about (`hinted`) or listed (not), in the source's order, with its hints. */
+/** Every component the place answers for asked about (`hinted`) or listed (not), in the list's order, with its hints. */
 const approximatePoints = (hinted: boolean) => `(SELECT jsonb_agg(jsonb_build_object(
-           'locationId', el.id,
-           'name', el.name,
-           'ref', el.external_ref,
-           'latitude', ST_Y(el.location),
-           'longitude', ST_X(el.location),
-           'reason', ${pointRoughSql('el')},
-           'hints', ${HINTS_OF_POINT},
-           -- Asked of the full OpenStreetMap from the card with this name and
-           -- coordinate (pointNamesakes.ts, #2243): the card offers the
-           -- question only where it has not been.
+           'recordId', rec.id,
+           'placeId', pl.id,
+           'name', pl.name,
+           'ref', rec.external_id,
+           'latitude', ST_Y(pl.location),
+           'longitude', ST_X(pl.location),
+           'reason', ${recordRoughSql('rec', 'pl')},
+           'hints', ${HINTS_OF_RECORD},
+           -- Asked of the full OpenStreetMap from the card with the place's
+           -- name and coordinate as they are (pointNamesakes.ts, #2243): the
+           -- card offers the question only where it has not been.
            'namesAsked', EXISTS (SELECT 1 FROM experience_point_name_asks a
-                                  WHERE a.location_id = el.id AND a.asked_name = el.name
-                                    AND ST_Equals(a.asked_location, el.location)))
-         ORDER BY el.ordinal NULLS LAST, el.id)
-       FROM ${pointsShownSql('e.id', 'el')}
-      WHERE ${approximatePointAskedSql(hinted, 'el')})`;
+                                  WHERE a.record_id = rec.id AND ${namesAskedSql('a', 'pl')}))
+         ORDER BY rec.listing_ordinal NULLS LAST, rec.id)
+       FROM ${recordsAnsweredUnderSql('e.id', 'rec')}
+       JOIN experiences pl ON pl.id = rec.experience_id
+      WHERE ${approximatePointAskedSql(hinted, 'rec', 'pl')})`;
 
 /**
- * The cards of `ids`: the points something says where they may stand on
+ * The cards of `ids`: the components something says where they may stand on
  * `approximate-points`, the ones nothing does on `approximate-unhinted`
  * (#1903), which the same card answers by keeping or placing each by hand.
  */

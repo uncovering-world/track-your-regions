@@ -3,7 +3,7 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { pool } from '../../db/index.js';
 import { lockExperience, type LockedExperience } from '../../db/experienceWriter.js';
 import { pointItemClaimedSql, pointItemSql } from '../../db/placePoints.js';
-import { claimPointItem, releasePointItem } from './experienceLocationWriter.js';
+import { claimRecordItem, releaseRecordItem } from './componentItemAnswers.js';
 import { recordComponentItems, writeExperienceLocations, type LocationWriteRun } from '../../services/sync/locationWriter.js';
 
 /**
@@ -50,6 +50,11 @@ const line = async (ref = LINE.externalRef) => (await pool.query<{
       AND (el.experience_id = $2 OR el.experience_id IN (SELECT part_id FROM experience_parts WHERE whole_id = $2))`,
   [ref, SITE],
 )).rows[0];
+
+/** The record of the line `ref` in the site, which a curator's confirmation names. */
+const lineRecord = async (ref = LINE.externalRef) => (await pool.query<{ id: number }>(
+  'SELECT id FROM source_records WHERE source_id = 10 AND whole_id = $1 AND external_id = $2', [SITE, ref],
+)).rows[0].id;
 
 /** `work` under the site's lock, committed, as a curator's answer runs. */
 async function underLock<T>(work: (client: PoolClient, lock: LockedExperience) => Promise<T>): Promise<T> {
@@ -117,19 +122,19 @@ describe("a site's own list line (ADR-0200)", () => {
     );
     expect(registry.rows).toEqual([{ identifies: true, basis: ['component-item'] }]);
 
-    const point = await line();
-    expect(await underLock((client, lock) => claimPointItem(client, lock, point.id, CHOSEN, NOTHING))).toEqual({ recorded: true, pictured: false });
+    const record = await lineRecord();
+    expect(await underLock((client, lock) => claimRecordItem(client, lock, record, CHOSEN, NOTHING))).toEqual({ recorded: true, pictured: false });
     expect(await line()).toMatchObject({ item: CHOSEN, claimed: true });
     expect(await recordComponentItems(SITE, [{ ref: LINE.externalRef, item: ITEM }], run.sourceId)).toBe(0);
     expect(await line()).toMatchObject({ item: CHOSEN, claimed: true });
 
-    expect(await underLock((client, lock) => releasePointItem(client, lock, point.id))).toEqual([]);
+    expect(await underLock((client, lock) => releaseRecordItem(client, lock, record))).toEqual([]);
     expect(await line()).toMatchObject({ item: null, claimed: false });
   });
 
   it("goes with its line to the part a second component makes of it, the item and the curator's claim with it", async () => {
-    const point = await line();
-    await underLock((client, lock) => claimPointItem(client, lock, point.id, CHOSEN, NOTHING));
+    const record = await lineRecord();
+    await underLock((client, lock) => claimRecordItem(client, lock, record, CHOSEN, NOTHING));
     const [own] = await records();
 
     await writeExperienceLocations(SITE, [LINE, SECOND], run);
@@ -145,12 +150,13 @@ describe("a site's own list line (ADR-0200)", () => {
     expect(after[0]).toMatchObject({ id: own.id, experience_id: parted.experience_id, items: [CHOSEN] });
   });
 
-  it('gives a point no line\'s record stands for no confirmed item', async () => {
-    const bare = (await pool.query<{ id: number }>(
-      `INSERT INTO experience_locations (experience_id, name, location)
-       VALUES ($1, 'Kakadu National Park', ST_SetSRID(ST_MakePoint(132.5, -12.9), 4326)) RETURNING id`, [SITE],
+  it("keeps no confirmed item on a record that is no component's, the site's own membership in its kind", async () => {
+    const membership = (await pool.query<{ id: number }>(
+      'SELECT id FROM source_records WHERE experience_id = $1 AND kind_id IS NOT NULL', [SITE],
     )).rows[0].id;
-    expect(await underLock((client, lock) => claimPointItem(client, lock, bare, CHOSEN, NOTHING))).toEqual({ recorded: false, pictured: false });
+    expect(await underLock((client, lock) => claimRecordItem(client, lock, membership, CHOSEN, NOTHING))).toEqual({ recorded: false, pictured: false });
+    const kept = await pool.query<{ items: string[] | null }>('SELECT wikidata_items AS items FROM source_records WHERE id = $1', [membership]);
+    expect(kept.rows[0].items).toBeNull();
   });
 });
 
@@ -174,8 +180,8 @@ describe("a site whose lines all carry its name, as Ohrid's do, is a whole of th
   });
 
   it("keeps a curator's item on the line it was chosen for when the list gives the other line first", async () => {
-    const north = await line(NORTH.externalRef);
-    await underLock((client, lock) => claimPointItem(client, lock, north.id, CHOSEN, NOTHING));
+    const north = await lineRecord(NORTH.externalRef);
+    await underLock((client, lock) => claimRecordItem(client, lock, north, CHOSEN, NOTHING));
 
     await writeExperienceLocations(SITE, [SOUTH, NORTH], run);
 

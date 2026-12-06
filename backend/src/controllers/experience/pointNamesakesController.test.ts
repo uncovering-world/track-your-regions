@@ -23,14 +23,14 @@ afterEach(() => vi.unstubAllEnvs());
 describe('askNamesakes', () => {
   it('answers 503 with the reason where OpenStreetMap is busy with a run question', async () => {
     ask.mockRejectedValueOnce(new OverpassBusyError());
-    await expect(askNamesakes({ params: { id: 289, locationId: 7 }, caller } as never))
+    await expect(askNamesakes({ params: { id: 289, recordId: 7 }, caller } as never))
       .rejects.toMatchObject({ statusCode: 503, message: expect.stringContaining('busy') });
   });
 
   it('keeps the busy sentence in production, where a 500\'s text is masked', async () => {
     vi.stubEnv('NODE_ENV', 'production');
     ask.mockRejectedValueOnce(new OverpassBusyError());
-    const error = await askNamesakes({ params: { id: 289, locationId: 7 }, caller } as never).catch((e: unknown) => e);
+    const error = await askNamesakes({ params: { id: 289, recordId: 7 }, caller } as never).catch((e: unknown) => e);
     const res = { status: vi.fn().mockReturnThis(), json: vi.fn() };
     errorHandler(error as Error, {} as never, res as never, () => undefined);
     expect(res.status).toHaveBeenCalledWith(503);
@@ -40,6 +40,6 @@ describe('askNamesakes', () => {
   it('leaves any other failure as it is', async () => {
     const fault = new Error('the database went away');
     ask.mockRejectedValueOnce(fault);
-    await expect(askNamesakes({ params: { id: 289, locationId: 7 }, caller } as never)).rejects.toBe(fault);
+    await expect(askNamesakes({ params: { id: 289, recordId: 7 }, caller } as never)).rejects.toBe(fault);
   });
 });

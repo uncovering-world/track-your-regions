@@ -371,13 +371,20 @@ export const LocationStateResult = placement.extend({
 }).superRefine(placementTogether).describe("A point's lifecycle as a curator's verdict left it.");
 export type LocationStateResult = z.infer<typeof LocationStateResult>;
 
-export const LocationEditResult = placement.extend({
-  success: z.literal(true),
-  locationId: z.number().int(),
-  anchorMoved: z.boolean().describe(
-    "Whether the object's own coordinate moved with the place. True only where the object holds exactly one visible,"
-    + ' published place and this is it.',
+export const PartRecordStateResult = placement.extend({
+  recordId: z.number().int(),
+  experienceId: z.number().int().describe('The place whose card asked, which the answer was logged under.'),
+  sourceMembership: z.enum(CHECK_VALUES.source_records.source_membership),
+  existence: z.enum(CHECK_VALUES.experience_locations.existence).describe(
+    "Whether the part still stands in the world: `lost` where a curator said it is gone (the part's standing periods).",
   ),
+  offeredToReaders: z.boolean().describe('Whether a reader is shown the part now.'),
+}).superRefine(placementTogether).describe("A part's line the list withdrew, as a curator's verdict on its record left it.");
+export type PartRecordStateResult = z.infer<typeof PartRecordStateResult>;
+
+export const PlaceCorrected = placement.extend({
+  success: z.literal(true),
+  placeId: z.number().int(),
   imageCredit: ImageCredit.nullable().optional().describe(
     "Who is named under the place's new picture (#1270). Present only where the picture changed. Null where the"
     + ' picture was taken off, where it is an /images/ path we host, and where Commons did not answer in time; a'
@@ -386,7 +393,7 @@ export const LocationEditResult = placement.extend({
 }).superRefine(placementTogether).describe(
   "What a curator's correction to a place's name, position, picture or description did.",
 );
-export type LocationEditResult = z.infer<typeof LocationEditResult>;
+export type PlaceCorrected = z.infer<typeof PlaceCorrected>;
 
 export const WorkEditResult = z.strictObject({
   success: z.literal(true),
@@ -596,9 +603,9 @@ export type ViewsChosen = z.infer<typeof ViewsChosen>;
 
 export const ComponentItemsAnswered = z.strictObject({
   experienceId: z.number().int(),
-  accepted: z.number().int().describe("Candidates confirmed: each point now carries its item as a curator's choice."),
+  accepted: z.number().int().describe("Candidates confirmed: each component's record now carries its item as a curator's choice."),
   refused: z.number().int().describe('Candidates turned down, never proposed again.'),
-  pictured: z.number().int().describe("Of the confirmed, how many points took the item's picture, with its credit."),
+  pictured: z.number().int().describe("Of the confirmed, how many parts took the item's picture, with its credit."),
 }).describe("A curator's answer to the candidate Wikidata items of a site's components (#1272).");
 export type ComponentItemsAnswered = z.infer<typeof ComponentItemsAnswered>;
 
@@ -636,17 +643,18 @@ export const ViewSuggestions = z.strictObject({
 export type ViewSuggestions = z.infer<typeof ViewSuggestions>;
 
 export const PointItemTakenBack = z.strictObject({
-  locationId: z.number().int(),
-  item: z.string().describe('The Wikidata item taken off the point.'),
+  recordId: z.number().int().describe("The component's record the item came off."),
+  item: z.string().describe("The Wikidata item taken off the component's record."),
   cleared: z.array(z.enum(['image_url', 'description', 'metadata.wikipediaUrl']))
     .describe('What the confirmation had written with the item and came off with it; a field a curator claimed since stays.'),
-}).describe("A confirmed component item taken back (#1317): the point has no item again, and the candidate is back in the queue, open (#1336).");
+}).describe("A confirmed component item taken back (#1317): the component has no item again, and the candidate is back in the queue, open (#1336).");
 export type PointItemTakenBack = z.infer<typeof PointItemTakenBack>;
 
 export const ComponentItemSuggestions = z.strictObject({
   configured: z.boolean().describe('Whether this deployment asks Jev at all. False: no judgement, nothing else changes.'),
   suggestions: z.array(z.strictObject({
-    proposalId: z.number().int().describe('The candidate judged.'),
+    recordId: z.number().int().describe("The component's record the candidate is proposed for."),
+    item: z.string().describe('The candidate judged, a Wikidata item id.'),
     judgement: z.enum(CHECK_VALUES.experience_component_item_suggestions.judgement)
       .describe('`same`: the item is the component; `other`: another place.'),
     confidence: z.number().describe('Its confidence, 0 to 1.'),
@@ -655,16 +663,16 @@ export const ComponentItemSuggestions = z.strictObject({
 export type ComponentItemSuggestions = z.infer<typeof ComponentItemSuggestions>;
 
 export const PointNamesakesAnswer = z.strictObject({
-  locationId: z.number().int().describe('The roughly placed point asked about.'),
+  recordId: z.number().int().describe("The roughly placed component's record asked about."),
   found: z.number().int().describe('How many objects named like the component are now its hints.'),
-  asked: z.boolean().describe('False where the point had been asked already with its name and coordinate, and the kept answer stands.'),
-}).describe("What the full OpenStreetMap answered about a rough point's namesakes (#2243).");
+  asked: z.boolean().describe("False where the component had been asked already with its place's name and coordinate, and the kept answer stands."),
+}).describe("What the full OpenStreetMap answered about a roughly placed component's namesakes (#2243).");
 export type PointNamesakesAnswer = z.infer<typeof PointNamesakesAnswer>;
 
 export const PointHintSuggestions = z.strictObject({
   configured: z.boolean().describe('Whether this deployment asks Jev at all. False: no judgement, nothing else changes.'),
   suggestions: z.array(z.strictObject({
-    locationId: z.number().int().describe('The roughly placed point the hint is for.'),
+    recordId: z.number().int().describe("The roughly placed component's record the hint is for."),
     source: z.enum(CHECK_VALUES.experience_point_hint_suggestions.source).describe('Where the hint comes from.'),
     ref: z.string().describe("The hint's own id: an OpenStreetMap object's (`W194252618`) or a Wikidata item's."),
     judgement: z.enum(CHECK_VALUES.experience_point_hint_suggestions.judgement)

@@ -24,11 +24,11 @@
 
 import type { PoolClient } from 'pg';
 import { OBJECT_LOCK, placeLockOrderSql } from './locks.js';
-import { claimedSql, withClaimSql, withoutClaimSql } from './claims.js';
+import { claimedSql, withoutClaimSql } from './claims.js';
 import { DESCRIPTION_SOURCE_ID, MEMBERSHIPS } from './membership.js';
-import { offeredLocationSql, publishedContentSql, shownByPartsSql } from './readerPredicates.js';
+import { shownByPartsSql } from './readerPredicates.js';
 import { placeStandsAtSql } from './placePins.js';
-import { madeOfSql, shownBySql } from './placePoints.js';
+import { madeOfSql } from './placePoints.js';
 import { castGroupSql } from './visits.js';
 
 declare const locked: unique symbol;
@@ -288,59 +288,66 @@ export async function lockIdentifiedPlace(
   throw new Error(`${items.join(', ')} kept moving between places while a run locked it`);
 }
 
+/** What a curator's correction of a place writes (`correctPlace`): `undefined` leaves a field as it is. */
+export interface PlaceCorrection {
+  name?: string;
+  move?: { lon: number; lat: number };
+  /** A picture, null to take it off; written with `credit`, its photographer's. */
+  picture?: string | null;
+  credit?: unknown;
+  /** The line under the name (`subtitle`), null to take it off. */
+  subtitle?: string | null;
+}
+
 /**
- * The object's own coordinate follows the one point a reader is positioned
- * over, and is claimed there (ADR-0028 decision 2, #550): what a curator's
- * correction of that point does to the object. Answers whether it moved. A
- * dispersed whole holds no coordinate to follow its point (ADR-0210).
- *
- * The statement decides whether this point is that one — the count and the
- * `EXISTS` below — so a caller hands over the edit and reads the answer rather
- * than deciding first. `locationEditController` says when a correction reaches
- * it at all.
+ * A curator's correction of a place: its name, its coordinate, its picture
+ * with the picture's credit, its line under the name, each written on the
+ * place and claimed there, so the next run keeps it (ADR-0232 decision 3: a
+ * place holds one coordinate, and a curator's is the place's). A place shown
+ * by its parts holds no coordinate (ADR-0218), so a move of one writes
+ * nothing and answers false; otherwise true. A credit belongs to one
+ * photograph, so a picture written without one drops the old one's.
  */
-export async function anchorToItsPoint(
+export async function correctPlace(
   client: PoolClient,
   lock: LockedExperience,
-  longitude: number,
-  latitude: number,
-  locationId: number,
+  edit: PlaceCorrection,
 ): Promise<boolean> {
-  const anchored = await client.query(
-    `UPDATE experiences e
-        SET location = ST_SetSRID(ST_MakePoint($2, $3), 4326),
-            curated_fields = ${withClaimSql('e', 'location')},
-            -- Stamped by hand like every other writer of this table: there is
-            -- no trigger, and both columns above are ones a reader is served
-            -- from, so a row left reporting the time of whatever last touched
-            -- it would answer "last changed" with a moment before its
-            -- coordinate moved.
-            updated_at = NOW()
-      WHERE e.id = $1
-        -- A record shown by its parts holds no point to follow (ADR-0218).
-        AND NOT ${shownByPartsSql('e')}
-        -- Of every point the object shows, its parts' included (ADR-0100).
-        AND (SELECT COUNT(*) FROM experience_locations el
-              WHERE ${shownBySql('el', 'ARRAY[$1::int]')}
-                AND ${offeredLocationSql('el')}
-                AND ${publishedContentSql('el')}) = 1
-        -- ...and it is *this* point. The count alone says the object has one
-        -- place a reader is positioned over; it does not say the curator was
-        -- editing that one. Editing a withdrawn, lost or unread sibling beside
-        -- one visible point satisfies the count and would move the object onto
-        -- a coordinate no reader is shown a point at -- #550's
-        -- disagreement, made by the endpoint written to close it. Two of those
-        -- three shapes are reachable only since the count learned the
-        -- fragments: under missing_since IS NULL alone a lost or unread
-        -- sibling made the count 2 and nothing moved.
-        AND EXISTS (SELECT 1 FROM experience_locations el
-                     WHERE el.id = $4 AND ${shownBySql('el', 'ARRAY[$1::int]')}
-                       AND ${offeredLocationSql('el')}
-                       AND ${publishedContentSql('el')})
-      RETURNING e.id`,
-    [lock.id, longitude, latitude, locationId],
+  const assignments: string[] = [];
+  const params: unknown[] = [];
+  const claims: string[] = [];
+  // `$1` is the locked id: each value binds the next placeholder.
+  const bind = (value: unknown) => { params.push(value); return `$${params.length + 1}`; };
+  if (edit.name !== undefined) {
+    assignments.push(`name = ${bind(edit.name)}`);
+    claims.push('name');
+  }
+  if (edit.move) {
+    assignments.push(`location = ST_SetSRID(ST_MakePoint(${bind(edit.move.lon)}::float8, ${bind(edit.move.lat)}::float8), 4326)`);
+    claims.push('location');
+  }
+  if (edit.picture !== undefined) {
+    assignments.push(`image_url = ${bind(edit.picture)}`);
+    assignments.push(edit.picture && edit.credit
+      ? `metadata = COALESCE(metadata, '{}'::jsonb) || jsonb_build_object('imageCredit', ${bind(JSON.stringify(edit.credit))}::jsonb)`
+      : `metadata = COALESCE(metadata, '{}'::jsonb) - 'imageCredit'`);
+    claims.push('image_url');
+  }
+  if (edit.subtitle !== undefined) {
+    assignments.push(`subtitle = ${bind(edit.subtitle)}`);
+    claims.push('subtitle');
+  }
+  if (assignments.length === 0) return true;
+  assignments.push(`curated_fields = (SELECT COALESCE(array_agg(DISTINCT claim), '{}')::varchar[]
+                       FROM unnest(curated_fields || ${bind(claims)}::varchar[]) AS claim)`);
+  const written = await client.query(
+    `UPDATE experiences
+        SET ${[...assignments, 'updated_at = NOW()'].join(',\n            ')}
+      WHERE id = $1 AND ${edit.move ? `NOT ${shownByPartsSql('experiences')}` : 'true'}
+      RETURNING id`,
+    [lock.id, ...params],
   );
-  return anchored.rows.length > 0;
+  return written.rows.length > 0;
 }
 
 /**

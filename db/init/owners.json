@@ -433,6 +433,36 @@
    "when": "the UNESCO run's write of a site, and a curator's publish of its held change, under the place's lock"
   },
   {
+   "table": "experience_component_item_proposals",
+   "writer": "services/sync/componentItemFinder.ts",
+   "reader": "controllers/experience/reviewQueueComponentItems.ts",
+   "when": "the Find component items pass's proposals for a component's record; a curator's answer through controllers/experience/componentItemAnswers.ts under the site's lock"
+  },
+  {
+   "table": "experience_component_item_suggestions",
+   "writer": "controllers/experience/componentItemSuggestions.ts",
+   "reader": "controllers/experience/componentItemSuggestionController.ts",
+   "when": "Jev's judgement of a component's candidate items, asked from the card, under the site's lock"
+  },
+  {
+   "table": "experience_point_hints",
+   "writer": "services/sync/pointHints.ts",
+   "reader": "controllers/experience/reviewQueueApproximatePoints.ts",
+   "when": "the Find component items pass's hints of where a roughly placed component stands, replaced per record; a curator's question to the full OpenStreetMap through services/sync/pointNamesakes.ts"
+  },
+  {
+   "table": "experience_point_name_asks",
+   "writer": "services/sync/pointNamesakes.ts",
+   "reader": "services/sync/pointHints.ts",
+   "when": "a curator's question to the full OpenStreetMap from the card, once per record"
+  },
+  {
+   "table": "experience_point_hint_suggestions",
+   "writer": "controllers/experience/pointHintSuggestions.ts",
+   "reader": "controllers/experience/pointHintSuggestionController.ts",
+   "when": "Jev's judgement of a roughly placed component's hints, asked from the card, under the site's lock"
+  },
+  {
    "table": "record_listings",
    "writer": "db/listingWriter.ts",
    "reader": "db/inscription.ts",

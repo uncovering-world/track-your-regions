@@ -146,42 +146,12 @@ export const ExperienceLocationDetail = ExperienceLocation.extend({
     'Whether the pin is a part a reader is not shown yet, on the read of a curator in scope (ADR-0025): its card says'
     + ' it waits for review. Always false on a reader\'s read.',
   ),
+  refused: z.boolean().describe(
+    'Whether that unread part is one a curator turned down (#859): publishing does not show it, asking about it again'
+    + " does first. Always false on a reader's read.",
+  ),
 }).describe("One pin as its object's own read serves it.");
 export type ExperienceLocationDetail = z.infer<typeof ExperienceLocationDetail>;
-
-/**
- * One stored point of an object, as the curator's point screens read it until
- * they are keyed to the place and its records (#2652): the place's list of
- * points in the curate dialog and the point correction. Served to a curator
- * only.
- */
-export const ExperiencePoint = z.strictObject({
-  id: z.number().int(),
-  experience_id: z.number().int().describe('The object asked about, which shows the point.'),
-  place_id: z.number().int().describe("The place the point is stored on: a part's or a cast's, or the object's own. A reader's pin carries it as its id."),
-  name: z.string().nullable().describe('The component the source names, such as one fort of a serial nomination.'),
-  external_ref: z.string().nullable().describe("The source's own reference, such as `1739-005` for UNESCO."),
-  ordinal: z.number().int().nullable().describe("The point's place in the source's list; null for a point waiting on its replacement."),
-  longitude: z.number(),
-  latitude: z.number(),
-  approximate: Approximate,
-  created_at: timestamp,
-  curated_fields: z.array(z.string()).describe('The fields a curator has claimed on the point, such as `name` and `location`.'),
-  in_region: z.boolean().describe('Always true: the curator\'s read names no region.'),
-  own_point: z.literal(true).optional().describe("Present, and true, where the point is the object's own rather than a part's."),
-  image_url: z.string().nullable().describe("The picture of a part's point, the part place's own."),
-  image_credit: ImageCredit.nullable(),
-  wikipedia_url: z.string().nullable(),
-  curation_state: LocationCurationState,
-  refused_at: timestamp.describe(
-    'Set where a curator turned this unread point down. The state cannot say so, because a refused point stays'
-    + ' `pending`: publishing shows an unread point and refuses a turned-down one.',
-  ),
-  description: z.string().nullable().describe("The part place's subtitle, on a part's point."),
-  wikidata_item: z.string().nullable().describe('The Wikidata item this point is, where one is known (#1269).'),
-  is_part: z.boolean().describe("Whether the point is a serial site's part's."),
-}).describe("One stored point of an object, as a curator's point screen reads it.");
-export type ExperiencePoint = z.infer<typeof ExperiencePoint>;
 
 export const FocusBbox = z.tuple([z.number(), z.number(), z.number(), z.number()])
   .describe(
@@ -260,12 +230,6 @@ export const ExperienceLocationsResponse = z.strictObject({
   ),
 }).describe("Where a reader finds an object: its pin and its places'.");
 export type ExperienceLocationsResponse = z.infer<typeof ExperienceLocationsResponse>;
-
-export const ExperiencePointsResponse = z.strictObject({
-  experienceId: z.number().int(),
-  points: z.array(ExperiencePoint).describe("In the source's order, with the points that have no place last."),
-}).describe("An object's stored points, for a curator's point screens.");
-export type ExperiencePointsResponse = z.infer<typeof ExperiencePointsResponse>;
 
 export const RegionExperienceLocationsResponse = z.strictObject({
   locationsByExperience: z.record(z.string(), z.array(RegionExperienceLocation))

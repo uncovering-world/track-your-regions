@@ -135,6 +135,7 @@ export const HeldPart = z.strictObject({
     .describe("The stored row's name now, where the row was found, since a part corrected since has another."),
   fields: z.array(ChangedField).describe('The held fields of the part.'),
   locationId: z.number().int().nullable().optional(),
+  placeId: z.number().int().nullable().optional().describe('The place the point is of, which a correction is written on.'),
   curatedFields: z.array(z.string()).nullable().optional().describe('The fields a curator has claimed on the stored place.'),
   latitude: z.number().nullable().optional(),
   longitude: z.number().nullable().optional(),
@@ -171,6 +172,7 @@ export type CountedWork = z.infer<typeof CountedWork>;
 
 export const PendingPoint = z.strictObject({
   id: z.number().int(),
+  placeId: z.number().int().describe('The place the point is of, which a correction is written on.'),
   name: z.string().nullable(),
   externalRef: z.string().nullable(),
   latitude: z.number().nullable(),
@@ -214,27 +216,25 @@ export const PendingWork = z.strictObject({
 export type PendingWork = z.infer<typeof PendingWork>;
 
 export const WithdrawnPoint = z.strictObject({
-  id: z.number().int(),
+  id: z.number().int().describe("The point's id, or for a part whose line the list withdrew the part's (place) id."),
+  placeId: z.number().int().describe('The place the line is of, which a correction is written on.'),
+  recordId: z.number().int().optional().describe("On a part's withdrawn line: the record the answer is written on (ADR-0216)."),
   name: z.string().nullable(),
   externalRef: z.string().nullable(),
   missingSince: timestamp,
   latitude: z.number().nullable(),
   longitude: z.number().nullable(),
   visited: z.boolean().describe('Whether anyone had been there. The visit survives either answer (ADR-0022).'),
-  replacedMetres: z.number().nullable().describe(
-    'How far away the source now offers this same part, in metres, rounded to two decimals. Null where it offers it'
-    + ' nowhere.',
-  ),
-  replacedRef: z.string().nullable().describe(
-    'The reference the source now lists this same part under, where it renumbered it (#2182). Null where the reference'
-    + ' is the same or nothing replaced it.',
-  ),
+  replacedMetres: z.number().nullable().describe('How far away the source now offers this same part, in metres, rounded to two decimals. Null where it offers it nowhere.'),
+  replacedRef: z.string().nullable().describe('The reference the source now lists this same part under, where it renumbered it (#2182). Null where the reference is the same or nothing replaced it.'),
   curatedFields: z.array(z.string()).optional(),
 }).describe('A point the object lost, waiting on its own verdict.');
 export type WithdrawnPoint = z.infer<typeof WithdrawnPoint>;
 
 export const AnsweredPoint = z.strictObject({
   id: z.number().int(),
+  placeId: z.number().int().describe('The place the point is of, which a correction is written on.'),
+  recordId: z.number().int().nullable().describe("The part's record where the point is a part's line: a take-back is the record's (ADR-0216)."),
   name: z.string().nullable(),
   externalRef: z.string().nullable(),
   missingSince: timestamp.nullable().describe('Null where a later run found the point again and cleared the flag.'),
@@ -255,6 +255,7 @@ export type AnsweredPoint = z.infer<typeof AnsweredPoint>;
 
 export const RefusedPoint = z.strictObject({
   id: z.number().int(),
+  placeId: z.number().int().describe('The place the point is of, which a correction is written on.'),
   name: z.string().nullable(),
   externalRef: z.string().nullable(),
   latitude: z.number().nullable(),
@@ -331,21 +332,21 @@ export const QuietField = z.strictObject({
 export type QuietField = z.infer<typeof QuietField>;
 
 export const ComponentItemProposal = z.strictObject({
-  proposalId: z.number().int().describe('What an answer names.'),
-  locationId: z.number().int(),
-  pointName: z.string().nullable(),
+  recordId: z.number().int().describe("The component's record, a part's in its site or the site's of its own line: with the item, what an answer names."),
+  placeId: z.number().int().describe('The component as a place: the part, or the site for its own line.'),
+  pointName: z.string().nullable().describe('What the component is called: its place\'s name.'),
   pointRef: z.string().nullable().describe("The component's reference in the source's list, which no item records."),
-  latitude: z.number().nullable(),
+  latitude: z.number().nullable().describe("The component's coordinate, its place's."),
   longitude: z.number().nullable(),
-  item: z.string().describe('The candidate, a Wikidata item id.'),
+  item: z.string().describe('The candidate, a Wikidata item id; with the record, what an answer names.'),
   label: z.string().describe("The item's English label, or its multilingual one; the label most like the component's name only where it has neither."),
-  distanceM: z.number().int().describe('Metres from the point to the nearest coordinate the item states; -1 where it states none.'),
+  distanceM: z.number().int().describe('Metres from the component to the nearest coordinate the item states; -1 where it states none.'),
   similarity: z.number().describe('How alike the names are, 0 to 1.'),
   exact: z.boolean().describe('The same name, folded, at the same spot: what a batch accept takes.'),
   takenBack: z.boolean().describe('A curator confirmed it and took it back (#1336): open again, and no batch confirms it — only a click on it does.'),
   basis: z.enum(CHECK_VALUES.experience_component_item_proposals.basis)
-    .describe('The rule that found it: the item says it is part of the site, lies near the point and is of its kind, carries the component\'s number under another inscription, or lies near the point, is of its kind and its label holds a place name of the component\'s.'),
-  itemLatitude: z.number().nullable().describe('Where the item stands, nearest the point; null on a proposal that kept none.'),
+    .describe('The rule that found it: the item says it is part of the site, lies near the component and is of its kind, carries the component\'s number under another inscription, or lies near the component, is of its kind and its label holds a place name of the component\'s.'),
+  itemLatitude: z.number().nullable().describe('Where the item stands, nearest the component; null on a proposal that kept none.'),
   itemLongitude: z.number().nullable(),
   registerCode: z.string().nullable().describe('The item\'s national register code, the register named first ("LMI CJ-I-s-A-07208"); null where it carries none the finder reads (#1340).'),
   registerDisagrees: z.boolean().describe('Whether the code\'s group differs from the one most of the site\'s coded candidates carry: an architecture entry offered for a Roman fort.'),
@@ -354,10 +355,10 @@ export const ComponentItemProposal = z.strictObject({
 export type ComponentItemProposal = z.infer<typeof ComponentItemProposal>;
 
 export const SitePoint = z.strictObject({
-  locationId: z.number().int(),
-  name: z.string().nullable(),
+  placeId: z.number().int().describe('The place: the site itself, or one of its parts.'),
+  name: z.string().nullable().describe('What a reader calls it; null on a part named for its site with its reference, which is labelled by the reference.'),
   ref: z.string().nullable().describe("The component's reference in the source's list."),
-  latitude: z.number().nullable(),
+  latitude: z.number().nullable().describe("The place's pin."),
   longitude: z.number().nullable(),
   imageUrl: z.string().nullable().describe("The component's own picture, where it has one."),
   imageCredit: ImageCredit.nullable(),
@@ -374,23 +375,20 @@ export const ApproximatePointHint = z.strictObject({
   label: z.string().nullable().describe("The hint's name, where it has one."),
   latitude: z.number(),
   longitude: z.number(),
-  metres: z.number().int().describe("How far from the list's point the hint stands."),
+  metres: z.number().int().describe("How far from the component's coordinate the hint stands."),
 }).describe('One place a component the list placed only roughly may really stand (#1853).');
 export type ApproximatePointHint = z.infer<typeof ApproximatePointHint>;
 
 export const ApproximatePoint = z.strictObject({
-  locationId: z.number().int(),
-  name: z.string().nullable(),
+  recordId: z.number().int().describe("The component's record, a part's in its site or the site's of its own line: what a namesakes question and Jev's judgements name."),
+  placeId: z.number().int().describe("The component as a place, whose coordinate a curator's answer corrects."),
+  name: z.string().nullable().describe("The place's name."),
   ref: z.string().nullable().describe("The component's reference in the list."),
-  latitude: z.number(),
+  latitude: z.number().describe("The place's coordinate, the list's rough one."),
   longitude: z.number(),
-  reason: z.enum(CHECK_VALUES.source_records.reported_location_rough).describe(
-    'Why the point is rough: given to the whole minute, or shared with another component of the property.',
-  ),
+  reason: z.enum(CHECK_VALUES.source_records.reported_location_rough).describe('Why the coordinate is rough: given to the whole minute, or shared with another component of the property.'),
   hints: z.array(ApproximatePointHint).describe("Where it may really stand, the component's own reference first."),
-  namesAsked: z.boolean().describe(
-    'Whether a curator has asked the full OpenStreetMap for its namesakes with its name and coordinate as they are (#2243).',
-  ),
+  namesAsked: z.boolean().describe("Whether a curator has asked the full OpenStreetMap for its namesakes with its place's name and coordinate as they are (#2243)."),
 }).describe('A component the World Heritage list placed only roughly, which nobody has placed since (#1853).');
 export type ApproximatePoint = z.infer<typeof ApproximatePoint>;
 

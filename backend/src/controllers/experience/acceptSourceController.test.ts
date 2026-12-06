@@ -409,12 +409,8 @@ describe('acceptSourceValue', () => {
     mockedConnect.mockResolvedValue(client);
     const res = makeRes();
 
-    // The object's claim on `location` exists only because `editLocation` made
-    // it, on the object's one visible point, in the same transaction as that
-    // point's own. Releasing the object's half alone leaves the next run writing
-    // the source's coordinate to `experiences.location` while the pin keeps the
-    // curator's — the object positioned by the source and its only place by the
-    // curator, which is #550 made by the endpoints written to close it.
+    // A point claim at the object's coordinate goes with the object's, so the
+    // pin is not left where the curator put it while the object moves (#550).
     await answerRoute(postAcceptSource, 
       { user: ADMIN, params: { id: '5' }, body: { fields: ['location'], expectedSyncLogId: 9 } } as never,
       res as never,

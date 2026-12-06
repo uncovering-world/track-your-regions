@@ -13,7 +13,7 @@
  * curator holding one had nowhere to put it: the gate's two answers are "take
  * the source's" and "keep what is here", and neither says *this instead*.
  *
- * Its own file on `locationEditController`'s precedent: a different table, a
+ * Its own file on `placeCorrectionController`'s precedent: a different table, a
  * different lock, and one rule that has no counterpart on a point — the reach,
  * below.
  */

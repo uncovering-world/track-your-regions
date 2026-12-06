@@ -164,7 +164,7 @@ export async function pointMovedWithObject(client: PoolClient, lock: LockedExper
  * A place is placed by its ground: its coordinate, its own outline and line
  * (ADR-0232 decision 5), and its parts' ground for a whole. Every caller is a
  * curator's act that may have moved one of them: a published or accepted
- * coordinate, a point moved with the place's anchor (`anchorToItsPoint`), a
+ * coordinate, a place's coordinate corrected (`correctPlace`), a
  * shape chosen, a merge or a separation moving records between two places, a
  * verdict on a point. Placement reads geometry, so it runs after the commit;
  * which of the place's regions a reader finds it in does not wait for it: the

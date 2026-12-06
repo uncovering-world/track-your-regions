@@ -3,9 +3,9 @@ import { pool } from '../../db/index.js';
 import { recordComponentItems, writeExperienceLocations, type LocationWriteRun } from '../../services/sync/locationWriter.js';
 import { writePointContents } from '../../services/sync/pointContentWriter.js';
 import { getExperienceLocations } from './experienceLocationController.js';
-import { editLocation } from './locationEditController.js';
+import { correctPlace } from './placeCorrectionController.js';
 import { editExperience } from './curationEditController.js';
-import { claimPointItem, releasePointItem } from './experienceLocationWriter.js';
+import { claimRecordItem, releaseRecordItem } from './componentItemAnswers.js';
 import { lockExperience } from '../../db/experienceWriter.js';
 import { editExperienceBodySchema, experienceLocationsQuerySchema } from '../../types/index.js';
 
@@ -65,11 +65,11 @@ afterAll(async () => {
   await pool.end();
 });
 
-describe("a curator's correction of a part's point (ADR-0156)", () => {
+describe("a curator's correction of a part (ADR-0156)", () => {
   it('writes the line under its name as the part\'s subtitle, claimed there, which the next run keeps', async () => {
     const before = await luxor();
-    await editLocation({
-      params: { locationId: before.point_id },
+    await correctPlace({
+      params: { id: before.part_id },
       body: { description: 'Temple of Amun, Mut and Khonsu' },
       caller: { id: adminId, role: 'admin' } as Express.User,
     } as never);
@@ -93,10 +93,10 @@ describe("a curator's correction of a part's point (ADR-0156)", () => {
     });
   });
 
-  it("names the part, claimed there, the point keeping the list's name, and the next run keeps the part's", async () => {
+  it("names and places the part, claimed there, the point keeping the list's, and the next run keeps the part's", async () => {
     const before = await luxor();
-    await editLocation({
-      params: { locationId: before.point_id },
+    await correctPlace({
+      params: { id: before.part_id },
       body: { name: 'Temple of Luxor', latitude: 25.6996, longitude: 32.6391 },
       caller: { id: adminId, role: 'admin' } as Express.User,
     } as never);
@@ -106,12 +106,14 @@ describe("a curator's correction of a part's point (ADR-0156)", () => {
          FROM experiences e JOIN experience_locations el ON el.experience_id = e.id WHERE e.id = $1`,
       [before.part_id],
     )).rows[0];
-    expect(await named()).toEqual({ part: 'Temple of Luxor', point: LUXOR.name, lon: 32.6391, part_lon: 32.6391 });
-    expect((await luxor()).claims).toContain('name');
+    expect(await named()).toEqual({ part: 'Temple of Luxor', point: LUXOR.name, lon: LUXOR.lon, part_lon: 32.6391 });
+    expect((await luxor()).claims).toEqual(expect.arrayContaining(['name', 'location']));
 
-    // The list renames the component: the point takes the list's name, the part keeps the curator's.
-    await writeExperienceLocations(THEBES, [KARNAK, { ...LUXOR, name: 'Luxor Temple (Ipet-resyt)' }], run);
-    expect(await named()).toMatchObject({ part: 'Temple of Luxor', point: 'Luxor Temple (Ipet-resyt)' });
+    // The list renames the component and writes its coordinate more precisely
+    // (within the ten metres a kept point moves by): the point takes the
+    // list's name and coordinate, the part keeps the curator's (partFollowsSql).
+    await writeExperienceLocations(THEBES, [KARNAK, { ...LUXOR, name: 'Luxor Temple (Ipet-resyt)', lon: 32.63895 }], run);
+    expect(await named()).toEqual({ part: 'Temple of Luxor', point: 'Luxor Temple (Ipet-resyt)', lon: 32.63895, part_lon: 32.6391 });
 
     const read = await getExperienceLocations({
       params: { id: THEBES }, query: experienceLocationsQuerySchema.parse({}), caller: undefined,
@@ -131,8 +133,8 @@ describe("a curator's correction of a part's point (ADR-0156)", () => {
        SELECT $1, s.kind_id, s.id, 'Q9985901', 'pending' FROM experience_sources s WHERE s.id = 4`,
       [before.part_id],
     );
-    await editLocation({
-      params: { locationId: before.point_id },
+    await correctPlace({
+      params: { id: before.part_id },
       body: { name: 'Temple of Luxor' },
       caller: { id: adminId, role: 'admin' } as Express.User,
     } as never);
@@ -146,19 +148,6 @@ describe("a curator's correction of a part's point (ADR-0156)", () => {
       params: { id: THEBES }, query: experienceLocationsQuerySchema.parse({}), caller: undefined,
     });
     expect(read.locations.find(pin => pin.id === before.part_id)?.name).toBe('Temple of Luxor');
-  });
-
-  it("takes an older claim on the point's name onto the part, so the list renames the point again", async () => {
-    const before = await luxor();
-    await pool.query(`UPDATE experience_locations SET curated_fields = '{name}' WHERE id = $1`, [before.point_id]);
-    await editLocation({
-      params: { locationId: before.point_id },
-      body: { name: 'Temple of Luxor' },
-      caller: { id: adminId, role: 'admin' } as Express.User,
-    } as never);
-    const point = await pool.query<{ claims: string[] }>('SELECT curated_fields AS claims FROM experience_locations WHERE id = $1', [before.point_id]);
-    expect(point.rows[0].claims).not.toContain('name');
-    expect((await luxor()).claims).toContain('name');
   });
 
   it("renames a part named for its site as soon as a curator renames the site", async () => {
@@ -185,6 +174,11 @@ describe("a curator's correction of a part's point (ADR-0156)", () => {
   });
 });
 
+/** A part's record in Ancient Thebes, which a confirmation and its take-back name. */
+const thebesRecordOf = async (partId: number) => (await pool.query<{ id: number }>(
+  'SELECT id FROM source_records WHERE experience_id = $1 AND source_id = 10 AND whole_id = $2', [partId, THEBES],
+)).rows[0].id;
+
 describe('a component item confirmed or taken back on a part that holds a kind of its own (ADR-0156)', () => {
   it('only fills what the part lacks, and takes nothing off its row', async () => {
     const before = await luxor();
@@ -204,7 +198,7 @@ describe('a component item confirmed or taken back on a part that holds a kind o
     try {
       await client.query('BEGIN');
       const locked = await lockExperience(client, before.part_id);
-      const outcome = await claimPointItem(client, locked!.lock, before.point_id, 'Q9985001', {
+      const outcome = await claimRecordItem(client, locked!.lock, await thebesRecordOf(before.part_id), 'Q9985001', {
         imageUrl: picture, credit: { author: 'A photographer', license: 'CC BY 4.0', licenseUrl: null, detailsUrl: null },
         description: 'ancient Egyptian temple', articleUrl: null,
       });
@@ -219,7 +213,7 @@ describe('a component item confirmed or taken back on a part that holds a kind o
     try {
       await again.query('BEGIN');
       const locked = await lockExperience(again, before.part_id);
-      expect(await releasePointItem(again, locked!.lock, before.point_id)).toEqual([]);
+      expect(await releaseRecordItem(again, locked!.lock, await thebesRecordOf(before.part_id))).toEqual([]);
       await again.query('COMMIT');
     } finally {
       again.release();
@@ -252,7 +246,7 @@ describe("a part's item, on its record in World Heritage components (ADR-0156 de
     try {
       await client.query('BEGIN');
       const locked = await lockExperience(client, THEBES);
-      await claimPointItem(client, locked!.lock, before.point_id, 'Q9985002', {
+      await claimRecordItem(client, locked!.lock, await thebesRecordOf(before.part_id), 'Q9985002', {
         imageUrl: null, credit: null, description: null, articleUrl: null,
       });
       await client.query('COMMIT');
@@ -268,7 +262,7 @@ describe("a part's item, on its record in World Heritage components (ADR-0156 de
     try {
       await again.query('BEGIN');
       const locked = await lockExperience(again, THEBES);
-      await releasePointItem(again, locked!.lock, before.point_id);
+      await releaseRecordItem(again, locked!.lock, await thebesRecordOf(before.part_id));
       await again.query('COMMIT');
     } finally {
       again.release();

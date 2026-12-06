@@ -3,7 +3,7 @@
  * components (#1272, ADR-0087).
  * POST /api/experiences/:id/component-item-suggestions
  *
- * For each open candidate of the site, the stored judgement where one was made
+ * For each open candidate of the components the place answers for, the stored judgement where one was made
  * for the candidate as it stands, or a new one: the candidates not yet judged
  * go to Jev together, in as many calls as its context needs (`callsFor`), a
  * `choice` question per candidate — the item is this component, or another
@@ -31,11 +31,11 @@ import {
   askedSql, recordComponentItemSuggestions, type ComponentItemSuggestion, type Judgement,
 } from './componentItemSuggestions.js';
 import { openProposalSql } from './reviewQueuePredicates.js';
-import { pointsShownSql } from '../../db/placePoints.js';
+import { recordsAnsweredUnderSql } from '../../db/membership.js';
 import { placeCountryNamesSql } from '../../db/placeRegionNames.js';
 
 interface CandidateRow {
-  proposalId: number;
+  recordId: number;
   pointName: string | null;
   pointRef: string | null;
   lat: number | null;
@@ -104,19 +104,20 @@ async function openCandidates(
   const result = await pool.query<{ name: string; countries: string[] | null; candidates: CandidateRow[] | null }>(
     `SELECT e.name, ${placeCountryNamesSql('e.id')} AS countries,
             (SELECT jsonb_agg(jsonb_build_object(
-                      'proposalId', p.id, 'pointName', el.name, 'pointRef', el.external_ref,
-                      'lat', round(ST_Y(el.location)::numeric, 5), 'lon', round(ST_X(el.location)::numeric, 5),
+                      'recordId', rec.id, 'pointName', pl.name, 'pointRef', rec.external_id,
+                      'lat', round(ST_Y(pl.pin)::numeric, 5), 'lon', round(ST_X(pl.pin)::numeric, 5),
                       'item', p.wikidata_item, 'label', p.item_label, 'distanceM', p.distance_m,
                       'similarity', p.name_similarity, 'basis', p.basis,
                       'itemLat', round(ST_Y(p.item_location)::numeric, 5), 'itemLon', round(ST_X(p.item_location)::numeric, 5),
                       'stored', (SELECT jsonb_build_object('judgement', g.judgement, 'confidence', g.confidence)
                                    FROM experience_component_item_suggestions g
-                                  WHERE g.location_id = p.location_id AND g.wikidata_item = p.wikidata_item
+                                  WHERE g.record_id = p.record_id AND g.wikidata_item = p.wikidata_item
                                     AND g.asked = ${askedSql('p')}
                                   ORDER BY g.asked_at DESC, g.id DESC LIMIT 1)) ORDER BY p.id)
-               FROM ${pointsShownSql('e.id', 'el')}
-               JOIN experience_component_item_proposals p ON p.location_id = el.id
-              WHERE ${openProposalSql('p', 'el')}) AS candidates
+               FROM ${recordsAnsweredUnderSql('e.id', 'rec')}
+               JOIN experiences pl ON pl.id = rec.experience_id
+               JOIN experience_component_item_proposals p ON p.record_id = rec.id
+              WHERE ${openProposalSql('p', 'rec', 'pl')}) AS candidates
        FROM experiences e WHERE e.id = $1`,
     [experienceId],
   );
@@ -124,7 +125,7 @@ async function openCandidates(
   return row ? { name: row.name, countries: row.countries ?? [], candidates: row.candidates ?? [] } : null;
 }
 
-/** Record one ask's judgements under the site's lock. */
+/** Record one ask's judgements under the place's lock. */
 async function store(experienceId: number, model: string, suggestions: readonly ComponentItemSuggestion[]): Promise<void> {
   const client = await pool.connect();
   let unusable: Error | undefined;
@@ -145,8 +146,13 @@ type Suggestion = ComponentItemSuggestions['suggestions'][number];
 
 /** A stored judgement as the card shows it; none for an answer the client refused. */
 function shown(candidate: CandidateRow, judgement: Judgement | null, confidence: number): Suggestion | null {
-  return judgement === null ? null : { proposalId: candidate.proposalId, judgement, confidence: Number(confidence) };
+  return judgement === null
+    ? null
+    : { recordId: candidate.recordId, item: candidate.item, judgement, confidence: Number(confidence) };
 }
+
+/** A candidate's question's name in the ask: its record and its item. */
+const questionKey = (candidate: CandidateRow) => `r${candidate.recordId}_${candidate.item}`;
 
 /**
  * What the ask's calls cost in input tokens, shared out over its questions,
@@ -169,23 +175,23 @@ async function judge(
 ): Promise<Suggestion[]> {
   if (candidates.length === 0) return [];
   try {
-    const questions = Object.fromEntries(candidates.map(c => [`p${c.proposalId}`, questionFor(c)]));
+    const questions = Object.fromEntries(candidates.map(c => [questionKey(c), questionFor(c)]));
     const { answers, model, inputTokens } = await askJevChoices(
       { site: place.name, countries: place.countries, kind: 'World Heritage Site' }, questions,
     );
     const shares = sharedOut(inputTokens, candidates.length);
     const judged = candidates.map((c, i): ComponentItemSuggestion => {
-      const answer = answers[`p${c.proposalId}`];
+      const answer = answers[questionKey(c)];
       return !answer || 'refused' in answer
-        ? { proposalId: c.proposalId, judgement: null, confidence: 0, probabilities: {}, inputTokens: shares[i] }
+        ? { recordId: c.recordId, item: c.item, judgement: null, confidence: 0, probabilities: {}, inputTokens: shares[i] }
         : {
-          proposalId: c.proposalId, judgement: answer.choice as Judgement, confidence: answer.confidence,
+          recordId: c.recordId, item: c.item, judgement: answer.choice as Judgement, confidence: answer.confidence,
           probabilities: answer.probabilities, inputTokens: shares[i],
         };
     });
     await store(experienceId, model, judged);
     return judged
-      .map(s => shown(candidates.find(c => c.proposalId === s.proposalId)!, s.judgement, s.confidence))
+      .map((s, i) => shown(candidates[i], s.judgement, s.confidence))
       .filter((s): s is Suggestion => s !== null);
   } catch (error) {
     // No judgement for these candidates: the card shows them without one,

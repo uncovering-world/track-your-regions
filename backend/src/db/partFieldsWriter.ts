@@ -10,12 +10,15 @@
  * and a curator's name for the part (`writePartFields`). The
  * component's Wikidata item and what the site's list says of the component
  * are the part's record in World Heritage components (ADR-0156 decision 2),
- * which this module writes too (`writePartItems`, `writePartListings`).
+ * which this module writes too (`writePartItems`, `writeRecordItems`,
+ * `writePartListings`).
  *
- * Every write but the site's view names the part by its point and is refused
- * for a point the locked place does not show: a part is answered for under its
- * site's lock, or under its own where it holds a kind of its own
- * (`answeringPlaceSql`), and the writer takes either. A point whose place is no
+ * A run's write names the part by its point and is refused for a point the
+ * locked place does not show: a part is answered for under its site's lock,
+ * or under its own where it holds a kind of its own (`answeringPlaceSql`), and
+ * the writer takes either. A curator's answer about a component names its
+ * record (`writeRecordItems`, under the place the record answers under,
+ * `recordAnswererSql`) or the part itself (`writePartPlaceFields`). A point whose place is no
  * part writes nothing here: its own content stays the point's
  * (`experienceLocationWriter.ts`). A part a curator or a Wikidata statement
  * made takes a curator's correction of its fields, as a component does, but
@@ -33,9 +36,9 @@ import { inscribedAreaSql } from './inscription.js';
 import { reopenDropped } from './listingWriter.js';
 import {
   COMPONENT_SOURCE_ID, MEMBERSHIPS, WORLD_HERITAGE_SOURCE_ID, componentRecordSql, kindRecordSql, partRecordSql,
-  placeHoldsKindSql, siteMembershipSql,
+  placeHoldsKindSql, recordAnswererSql, siteMembershipSql,
 } from './membership.js';
-import { pointOfComponentSql, pointOfPartSql, pointRecordSql, shownBySql } from './placePoints.js';
+import { madeOfSql, pointOfComponentSql, pointOfPartSql, pointRecordSql, shownBySql } from './placePoints.js';
 import { publishedContentSql, shownByPartsSql } from './readerPredicates.js';
 
 /** A field of a part this module writes, named as a place's claim and a held proposal name it. */
@@ -53,46 +56,25 @@ export function isPartField(field: string): field is PartField {
  * One part's write: the fields to set (null clears), a curator's name for the
  * part, and the claims to add or take off.
  */
-export interface PartWrite {
-  pointId: number;
+interface PartFieldsWrite {
   fields: Partial<Record<PartField, unknown>>;
   name?: string;
   addClaims?: readonly string[];
   dropClaims?: readonly string[];
 }
 
-/**
- * Write the fields of the parts the points name, under the lock of the site
- * that shows them. A field left out of `fields` is left as it is; a credit
- * belongs to one photograph, so a picture written without one drops the old
- * one's. A part named for its article is named anew once the article changes
- * (`followTheirPoints`). Answers the points whose part was written.
- */
-export async function writePartFields(
-  client: PoolClient,
-  lock: LockedExperience,
-  writes: readonly PartWrite[],
-): Promise<number[]> {
-  const rows = writes
-    .filter(write => Object.keys(write.fields).length > 0 || write.name !== undefined
-      || write.addClaims?.length || write.dropClaims?.length)
-    .map(write => ({
-      point_id: write.pointId,
-      fields: {
-        ...Object.fromEntries(Object.entries(write.fields).map(([field, value]) => [field, value ?? null])),
-        ...(write.name === undefined ? {} : { name: write.name }),
-      },
-      add_claims: write.addClaims ?? [],
-      drop_claims: write.dropClaims ?? [],
-    }));
-  if (rows.length === 0) return [];
-  const result = await client.query<{ point_id: number }>(
-    `WITH w AS (
-       SELECT * FROM jsonb_to_recordset($2::jsonb)
-                AS w(point_id int, fields jsonb, add_claims text[], drop_claims text[])
-     )
-     UPDATE experiences e
-        SET name = COALESCE(w.fields ->> 'name', e.name),
+/** A part's write named by its point. */
+export interface PartWrite extends PartFieldsWrite {
+  pointId: number;
+}
+
+/** A part's write named by the part. */
+export interface PartPlaceWrite extends PartFieldsWrite {
+  partId: number;
+}
+
+/** What one part's write sets, `w` the row of the write and `e` the part: the one statement both keys share. */
+const PART_FIELDS_SET = `name = COALESCE(w.fields ->> 'name', e.name),
             image_url = CASE WHEN w.fields ? 'image_url' THEN w.fields ->> 'image_url' ELSE e.image_url END,
             subtitle = CASE WHEN w.fields ? 'subtitle' THEN w.fields ->> 'subtitle' ELSE e.subtitle END,
             metadata = (CASE WHEN w.fields ? 'metadata.imageCredit' THEN
@@ -110,7 +92,45 @@ export async function writePartFields(
                                       UNION SELECT unnest(w.add_claims)) claims
                                WHERE claim <> ALL(w.drop_claims)),
             -- Stamped as every writer of the table stamps it (ADR-0069).
-            updated_at = NOW()
+            updated_at = NOW()`;
+
+/** The writes that change something, as the json rows the statements read, each id under `column`. */
+function partRows<W extends PartFieldsWrite>(writes: readonly W[], idOf: (write: W) => number, column: 'point_id' | 'part_id') {
+  return writes
+    .filter(write => Object.keys(write.fields).length > 0 || write.name !== undefined
+      || write.addClaims?.length || write.dropClaims?.length)
+    .map(write => ({
+      [column]: idOf(write),
+      fields: {
+        ...Object.fromEntries(Object.entries(write.fields).map(([field, value]) => [field, value ?? null])),
+        ...(write.name === undefined ? {} : { name: write.name }),
+      },
+      add_claims: write.addClaims ?? [],
+      drop_claims: write.dropClaims ?? [],
+    }));
+}
+
+/**
+ * Write the fields of the parts the points name, under the lock of the site
+ * that shows them. A field left out of `fields` is left as it is; a credit
+ * belongs to one photograph, so a picture written without one drops the old
+ * one's. A part named for its article is named anew once the article changes
+ * (`followTheirPoints`). Answers the points whose part was written.
+ */
+export async function writePartFields(
+  client: PoolClient,
+  lock: LockedExperience,
+  writes: readonly PartWrite[],
+): Promise<number[]> {
+  const rows = partRows(writes, write => write.pointId, 'point_id');
+  if (rows.length === 0) return [];
+  const result = await client.query<{ point_id: number }>(
+    `WITH w AS (
+       SELECT * FROM jsonb_to_recordset($2::jsonb)
+                AS w(point_id int, fields jsonb, add_claims text[], drop_claims text[])
+     )
+     UPDATE experiences e
+        SET ${PART_FIELDS_SET}
        FROM w JOIN experience_locations el ON el.id = w.point_id
       WHERE e.id = el.experience_id
         AND ${pointOfPartSql('el')}
@@ -124,6 +144,42 @@ export async function writePartFields(
 }
 
 /**
+ * The same write named by the part itself, a place inside a whole the locked
+ * place is or shows (`madeOfSql`): what a component's record answers for, its
+ * place. Answers the parts written.
+ */
+export async function writePartPlaceFields(
+  client: PoolClient,
+  lock: LockedExperience,
+  writes: readonly PartPlaceWrite[],
+): Promise<number[]> {
+  const rows = partRows(writes, write => write.partId, 'part_id');
+  if (rows.length === 0) return [];
+  const result = await client.query<{ part_id: number }>(
+    `WITH w AS (
+       SELECT * FROM jsonb_to_recordset($2::jsonb)
+                AS w(part_id int, fields jsonb, add_claims text[], drop_claims text[])
+     )
+     UPDATE experiences e
+        SET ${PART_FIELDS_SET}
+       FROM w
+      WHERE e.id = w.part_id
+        AND EXISTS (SELECT 1 FROM experience_parts of_whole WHERE of_whole.part_id = e.id)
+        AND e.id = ANY(${madeOfSql('ARRAY[$1::int]')})
+      RETURNING e.id AS part_id`,
+    [lock.id, JSON.stringify(rows)],
+  );
+  const written = result.rows.map(row => row.part_id);
+  if (written.length > 0) {
+    const points = await client.query<{ id: number }>(
+      'SELECT id FROM experience_locations WHERE experience_id = ANY($1::int[])', [written],
+    );
+    if (points.rows.length > 0) await followTheirPoints(client, lock, points.rows.map(row => row.id));
+  }
+  return written;
+}
+
+/**
  * The components whose point the filter `pointFilter` keeps, over `el`, as rows
  * `(part_id, name, location, external_ref, point_id)` of what each is to hold (ADR-0100,
  * ADR-0156): the name the part is called for its point (`component_part_name`:
@@ -132,8 +188,9 @@ export async function writePartFields(
  * the two read the same (`component_part_name_apart`: "Białowieża Forest
  * (Poland)" beside "Białowieża Forest (Belarus)", #2122), unless a
  * curator named the part (`name` in its claims); its point's coordinate, since a place of one point
- * stands where its point does (ADR-0095), or none for a part a curator made a
- * dispersed whole, which holds no point (ADR-0210); and its point's reference, for its
+ * stands where its point does (ADR-0095), unless a curator placed the part
+ * (`location` in its claims, `correctPlace`), which keeps the curator's over
+ * any point; or none for a part a curator made a dispersed whole, which holds no point (ADR-0210); and its point's reference, for its
  * record. A part whose component moved holds the point it moved from beside
  * the one it moved to until the old one goes (#2182), and follows the one a
  * reader sees: a standing point before a withdrawn one, a published one
@@ -152,7 +209,9 @@ export function partFollowsSql(pointFilter: string): string {
                                       component_part_name(pt.name, part.metadata->>'wikipediaUrl', pt.external_ref, whole.name),
                                       pt.id, whole.id),
                                     part.name) END AS name,
-                 CASE WHEN ${shownByPartsSql('part')} THEN NULL ELSE pt.location END AS location,
+                 CASE WHEN ${shownByPartsSql('part')} THEN NULL
+                      WHEN ${claimedSql('part', 'location')} THEN part.location
+                      ELSE pt.location END AS location,
                  pt.external_ref, pt.id AS point_id
             FROM (SELECT DISTINCT ON (el.experience_id) el.id, el.experience_id, el.name, el.location, el.external_ref
                     FROM experience_locations el
@@ -341,6 +400,45 @@ export async function writePartItems(
     [lock.id, JSON.stringify(rows)],
   );
   return result.rows.map(row => row.point_id);
+}
+
+/** One component record's item: the item (null takes it off) and what becomes of a curator's claim on it. */
+export interface RecordItemWrite {
+  recordId: number;
+  item: string | null;
+  claim: 'add' | 'drop';
+}
+
+/**
+ * Write the component's Wikidata item on its record of World Heritage
+ * components (a part's in its site, or a site's of its own line, ADR-0200),
+ * with a curator's claim on it, under the lock of the place the record answers
+ * under (`recordAnswererSql`): a curator's confirmation of a candidate and its
+ * take-back. Answers the records written; a record the locked place does not
+ * answer for is not written.
+ */
+export async function writeRecordItems(
+  client: PoolClient,
+  lock: LockedExperience,
+  writes: readonly RecordItemWrite[],
+): Promise<number[]> {
+  if (writes.length === 0) return [];
+  const result = await client.query<{ id: number }>(
+    `WITH w AS (
+       SELECT * FROM jsonb_to_recordset($2::jsonb) AS w("recordId" int, item text, claim text)
+     )
+     UPDATE ${MEMBERSHIPS} rec
+        SET wikidata_items = CASE WHEN w.item IS NULL THEN NULL ELSE ARRAY[w.item] END,
+            curated_fields = CASE w.claim
+                               WHEN 'add' THEN ${withClaimSql('rec', 'wikidata_items')}
+                               ELSE ${withoutClaimSql('rec', 'wikidata_items')} END,
+            updated_at = NOW()
+       FROM w
+      WHERE rec.id = w."recordId" AND ${componentRecordSql('rec')} AND ${recordAnswererSql('rec')} = $1
+      RETURNING rec.id`,
+    [lock.id, JSON.stringify(writes)],
+  );
+  return result.rows.map(row => row.id);
 }
 
 /**

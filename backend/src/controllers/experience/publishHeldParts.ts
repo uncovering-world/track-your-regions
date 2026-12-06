@@ -128,8 +128,8 @@ function heldEntries(
  *
  * Locked here and not merely read: the value is written by id in the next
  * phase, and a claim landing on the part between the read and the write would
- * otherwise be overwritten — the same window `editLocation` closes by locking
- * the point it edits. `FOR UPDATE OF el` for a place, because the row comes
+ * otherwise be overwritten — the same window `correctPlace` closes by locking
+ * the place it corrects. `FOR UPDATE OF el` for a place, because the row comes
  * through a subquery that reads window functions and a locking clause
  * reaching it is refused. A place the rule cannot tell from its sibling is
  * returned by that rule with `identified` false (#833) and is `ambiguous`

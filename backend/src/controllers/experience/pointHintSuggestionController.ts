@@ -9,11 +9,11 @@
  * context needs (`callsFor`), a `choice` question per hint — it is where the component stands, or another place — and each answer is
  * stored with its confidence (`pointHintSuggestions.ts`). A deployment without
  * Jev answers that it has none. The judgement is shown beside the hint and
- * never applied: a curator places the point. A POST because a call may be
+ * never applied: a curator places the component. A POST because a call may be
  * made, and paid for.
  *
  * What Jev is sent is the catalogue's: the site's name and countries, the
- * component's name, reference, coordinate and why the list's point is rough,
+ * component's name, reference, coordinate and why the list's coordinate is rough,
  * the hint's source, label, coordinate and distance, and an OpenStreetMap
  * object's tags. Nothing about the curator or any traveller.
  */
@@ -22,7 +22,8 @@ import type { z } from 'zod/v4';
 import type { PointHintSuggestions } from '../../api/responses/curation.js';
 import { pool, rollbackQuietly } from '../../db/index.js';
 import { lockExperience } from '../../db/experienceWriter.js';
-import { pointRoughSql, pointsShownSql } from '../../db/placePoints.js';
+import { recordsAnsweredUnderSql } from '../../db/membership.js';
+import { recordRoughSql } from '../../db/placePins.js';
 import { createError, notFound } from '../../middleware/errorHandler.js';
 import { askJevChoices, jevConfigured, type JevChoiceAsked } from '../../services/jev/jevClient.js';
 import type { idParamSchema } from '../../types/index.js';
@@ -36,7 +37,7 @@ import { HINTS } from './reviewQueueApproximatePoints.js';
 import { placeCountryNamesSql } from '../../db/placeRegionNames.js';
 
 interface HintRow {
-  locationId: number;
+  recordId: number;
   pointName: string | null;
   pointRef: string | null;
   reason: 'whole-minute' | 'shared';
@@ -103,18 +104,19 @@ async function openHints(experienceId: number): Promise<{ name: string; countrie
   const result = await pool.query<{ name: string; countries: string[] | null; hints: HintRow[] | null }>(
     `SELECT e.name, ${placeCountryNamesSql('e.id')} AS countries,
             (SELECT jsonb_agg(jsonb_build_object(
-                      'locationId', el.id, 'pointName', el.name, 'pointRef', el.external_ref, 'reason', ${pointRoughSql('el')},
-                      'lat', round(ST_Y(el.location)::numeric, 5), 'lon', round(ST_X(el.location)::numeric, 5),
+                      'recordId', rec.id, 'pointName', pl.name, 'pointRef', rec.external_id, 'reason', ${recordRoughSql('rec', 'pl')},
+                      'lat', round(ST_Y(pl.location)::numeric, 5), 'lon', round(ST_X(pl.location)::numeric, 5),
                       'source', h.source, 'ref', h.ref, 'label', h.label, 'metres', h.metres, 'tags', h.tags,
                       'hintLat', round(ST_Y(h.at)::numeric, 5), 'hintLon', round(ST_X(h.at)::numeric, 5),
                       'stored', (SELECT jsonb_build_object('judgement', g.judgement, 'confidence', g.confidence)
                                    FROM experience_point_hint_suggestions g
-                                  WHERE g.location_id = el.id AND g.source = h.source AND g.ref = h.ref
+                                  WHERE g.record_id = rec.id AND g.source = h.source AND g.ref = h.ref
                                     AND g.asked = ${hintAskedSql('h')}
-                                  ORDER BY g.asked_at DESC, g.id DESC LIMIT 1)) ORDER BY el.id, h.source, h.ref)
-               FROM ${pointsShownSql('e.id', 'el')}
+                                  ORDER BY g.asked_at DESC, g.id DESC LIMIT 1)) ORDER BY rec.id, h.source, h.ref)
+               FROM ${recordsAnsweredUnderSql('e.id', 'rec')}
+               JOIN experiences pl ON pl.id = rec.experience_id
               CROSS JOIN LATERAL (${HINTS}) h
-              WHERE ${approximatePointAskedSql(true, 'el')}) AS hints
+              WHERE ${approximatePointAskedSql(true, 'rec', 'pl')}) AS hints
        FROM experiences e WHERE e.id = $1`,
     [experienceId],
   );
@@ -122,7 +124,7 @@ async function openHints(experienceId: number): Promise<{ name: string; countrie
   return row ? { name: row.name, countries: row.countries ?? [], hints: row.hints ?? [] } : null;
 }
 
-/** Record one ask's judgements under the site's lock. */
+/** Record one ask's judgements under the place's lock. */
 async function store(experienceId: number, model: string, suggestions: readonly PointHintSuggestion[]): Promise<void> {
   const client = await pool.connect();
   let unusable: Error | undefined;
@@ -142,10 +144,10 @@ async function store(experienceId: number, model: string, suggestions: readonly 
 type Suggestion = PointHintSuggestions['suggestions'][number];
 
 /** A judgement as the card shows it; none for an answer the client refused. */
-function shown(hint: Pick<HintRow, 'locationId' | 'source' | 'ref'>, judgement: HintJudgement | null, confidence: number): Suggestion | null {
+function shown(hint: Pick<HintRow, 'recordId' | 'source' | 'ref'>, judgement: HintJudgement | null, confidence: number): Suggestion | null {
   return judgement === null
     ? null
-    : { locationId: hint.locationId, source: hint.source, ref: hint.ref, judgement, confidence: Number(confidence) };
+    : { recordId: hint.recordId, source: hint.source, ref: hint.ref, judgement, confidence: Number(confidence) };
 }
 
 /**
@@ -176,7 +178,7 @@ async function judge(
     const shares = sharedOut(inputTokens, hints.length);
     const judged = hints.map((hint, i): PointHintSuggestion => {
       const answer = answers[`h${i}`];
-      const key = { locationId: hint.locationId, source: hint.source, ref: hint.ref, inputTokens: shares[i] };
+      const key = { recordId: hint.recordId, source: hint.source, ref: hint.ref, inputTokens: shares[i] };
       return !answer || 'refused' in answer
         ? { ...key, judgement: null, confidence: 0, probabilities: {} }
         : { ...key, judgement: answer.choice as HintJudgement, confidence: answer.confidence, probabilities: answer.probabilities };

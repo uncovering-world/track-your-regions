@@ -37,7 +37,7 @@
 export type MatchBasis = 'part_of' | 'near' | 'numbered' | 'toponym';
 
 export interface ComponentPoint {
-  locationId: number;
+  recordId: number;
   name: string | null;
   lat: number;
   lon: number;
@@ -72,7 +72,7 @@ export interface CandidateItem {
 }
 
 export interface ComponentMatch {
-  locationId: number;
+  recordId: number;
   item: string;
   /**
    * The label shown on the card: the item's English label, the product's
@@ -276,7 +276,7 @@ function matchOf(point: ComponentPoint, candidate: CandidateItem, basis: MatchBa
   const m = measure(point, candidate);
   if (!passes(basis, m)) return null;
   return {
-    locationId: point.locationId,
+    recordId: point.recordId,
     item: candidate.item,
     label: candidate.englishLabel ?? m.label,
     distanceM: Math.round(Number.isFinite(m.distance) ? m.distance : -1),

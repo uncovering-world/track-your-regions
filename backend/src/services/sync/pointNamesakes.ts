@@ -1,13 +1,13 @@
 /**
- * A rough point's namesakes, asked of the full OpenStreetMap from the
- * approximate-point card (#2243).
+ * A roughly placed component's namesakes, asked of the full OpenStreetMap
+ * from the approximate-point card (#2243), for the component's record.
  *
  * The hints read OpenStreetMap from the local layer (ADR-0134), which keeps
  * only selected tags. The Cemetery of Congregation, one of Echmiatsin's
  * components, is mapped by that exact name as way 1095868935, a
  * `landuse=cemetery` 244 m from the list's point, and the layer does not hold
  * it, so the card offered nothing. ADR-0134 decision 4 asks such a miss of
- * Overpass. This module asks it for one point, when a curator presses
+ * Overpass. This module asks it for one component, when a curator presses
  * *Ask OpenStreetMap by name* on the card.
  *
  * It is asked from the card rather than from the *Find component items*
@@ -21,17 +21,20 @@
  * `OSM_NAME_RADIUS_M` whose `name` or `name:en` contains the longest word of
  * the component's name, kept when trigram similarity reaches
  * `OSM_NAME_SIMILARITY`, never the place the component is named after
- * (`namedAfterSql`), nor the point copied, nor the object already offered by
- * its World Heritage reference. The answer is kept in
- * `experience_point_name_asks`, empty or not, so the point is asked once. It
- * stands while the point keeps the name and coordinate it was asked with, and
- * the next pass carries it into the point's hints (`pointHints.ts`).
+ * (`namedAfterSql`), nor the place's coordinate copied, nor the object
+ * already offered by its World Heritage reference. The answer is kept in
+ * `experience_point_name_asks` on the record, empty or not, so it is asked
+ * once. It stands while the record's place keeps the name and coordinate it
+ * was asked with (`namesAskedSql`), and the next pass carries it into the
+ * record's hints (`pointHints.ts`).
  */
 
 import { pool, rollbackQuietly } from '../../db/index.js';
-import { approximatePointOpenSql, namedAfterSql, OSM_NAME_HINTS, OSM_NAME_RADIUS_M, OSM_NAME_SIMILARITY } from './pointHints.js';
+import {
+  namedAfterSql, namesAskedSql, roughRecordOpenSql, OSM_NAME_HINTS, OSM_NAME_RADIUS_M, OSM_NAME_SIMILARITY,
+} from './pointHints.js';
 import { COPIED_COORDINATE_M } from './componentItemMatching.js';
-import { shownBySql } from '../../db/placePoints.js';
+import { MEMBERSHIPS, recordAnswererSql } from '../../db/membership.js';
 import { overpassAsker, OverpassInstancesClosedError } from './osm/overpassOsm.js';
 import type { OverpassElement } from './osm/overpassGeometry.js';
 import { WaitBudget } from './sourceRetry.js';
@@ -46,10 +49,10 @@ const ASK_WAIT_BUDGET_MS = 30000;
 const ASK_TIMEOUT_S = 60;
 const LOG_PREFIX = '[Point namesakes]';
 
-/** What a curator's question found: how many namesakes are now hints of the point. */
+/** What a curator's question found: how many namesakes are now hints of the record. */
 export interface NamesakesAnswer {
   found: number;
-  /** False where the point had been asked already with this name and coordinate. */
+  /** False where the record had been asked already with its place's name and coordinate. */
   asked: boolean;
 }
 
@@ -64,7 +67,7 @@ function asRegexText(word: string): string {
   return word.replace(/[\\^$.|?*+()[\]{}"]/g, '\\$&');
 }
 
-/** The one Overpass question for a point: its 2 km first, then the names in it, `out center` for a way's coordinate. */
+/** The one Overpass question for a place: its 2 km first, then the names in it, `out center` for a way's coordinate. */
 export function namesakesQuery(latitude: number, longitude: number, word: string): string {
   const text = asRegexText(word);
   return `[out:json][timeout:${ASK_TIMEOUT_S}][maxsize:33554432];`
@@ -130,44 +133,44 @@ async function askOfTheCard(query: string): Promise<OverpassElement[]> {
 }
 
 /**
- * Ask the full OpenStreetMap for the namesakes of the open rough point
- * `locationId` of the site `siteId`, keep the answer, and make them its hints.
- * Null where the site shows no such open rough point.
+ * Ask the full OpenStreetMap for the namesakes of the open rough record
+ * `recordId` the site `siteId` answers for (`recordAnswererSql`), keep the
+ * answer, and make them its hints. Null where the site answers for no such
+ * open rough record.
  */
 export async function askPointNamesakes(
   siteId: number,
-  locationId: number,
+  recordId: number,
   curatorId: number,
   ask: (query: string) => Promise<OverpassElement[]> = askOfTheCard,
 ): Promise<NamesakesAnswer | null> {
   // The whole question waits its turn, the check that it was not asked
-  // already included, so two curators pressing the button on one point ask
-  // OpenStreetMap once.
-  const turn = queue.then(() => askInTurn(siteId, locationId, curatorId, ask), () => askInTurn(siteId, locationId, curatorId, ask));
+  // already included, so two curators pressing the button on one component
+  // ask OpenStreetMap once.
+  const turn = queue.then(() => askInTurn(siteId, recordId, curatorId, ask), () => askInTurn(siteId, recordId, curatorId, ask));
   queue = turn.catch(() => undefined);
   return turn;
 }
 
 async function askInTurn(
   siteId: number,
-  locationId: number,
+  recordId: number,
   curatorId: number,
   ask: (query: string) => Promise<OverpassElement[]>,
 ): Promise<NamesakesAnswer | null> {
-  const point = await pool.query<{ name: string | null; latitude: number; longitude: number; asked: boolean }>(
-    `SELECT el.name, ST_Y(el.location) AS latitude, ST_X(el.location) AS longitude,
+  const record = await pool.query<{ name: string; latitude: number; longitude: number; asked: boolean }>(
+    `SELECT pl.name, ST_Y(pl.location) AS latitude, ST_X(pl.location) AS longitude,
             EXISTS (SELECT 1 FROM experience_point_name_asks a
-                     WHERE a.location_id = el.id AND a.asked_name = el.name
-                       AND ST_Equals(a.asked_location, el.location)) AS asked
-       FROM experience_locations el
-      WHERE el.id = $1 AND ${approximatePointOpenSql('el')} AND ${shownBySql('el', 'ARRAY[$2::int]')}`,
-    [locationId, siteId],
+                     WHERE a.record_id = rec.id AND ${namesAskedSql('a', 'pl')}) AS asked
+       FROM ${MEMBERSHIPS} rec JOIN experiences pl ON pl.id = rec.experience_id
+      WHERE rec.id = $1 AND ${roughRecordOpenSql('rec', 'pl')} AND ${recordAnswererSql('rec')} = $2`,
+    [recordId, siteId],
   );
-  const row = point.rows[0];
-  if (!row || row.name === null) return null;
+  const row = record.rows[0];
+  if (!row) return null;
   if (row.asked) {
     const kept = await pool.query<{ found: number }>(
-      'SELECT jsonb_array_length(objects) AS found FROM experience_point_name_asks WHERE location_id = $1', [locationId],
+      'SELECT jsonb_array_length(objects) AS found FROM experience_point_name_asks WHERE record_id = $1', [recordId],
     );
     return { found: kept.rows[0]?.found ?? 0, asked: false };
   }
@@ -176,9 +179,9 @@ async function askInTurn(
   const elements = word === null ? [] : await ask(namesakesQuery(row.latitude, row.longitude, word));
   const answered = elements.map(namesakeOf).filter((namesake): namesake is Namesake => namesake !== null);
 
-  // The hint search's rules, in SQL where the point is: the radius, the copied
-  // point, the place a component is named after, the reference already
-  // offered, the likeness of the name; the nearest first, as many as a point
+  // The hint search's rules, in SQL where the place is: the radius, the copied
+  // coordinate, the place a component is named after, the reference already
+  // offered, the likeness of the name; the nearest first, as many as a record
   // is offered.
   const client = await pool.connect();
   let unusable: Error | undefined;
@@ -188,48 +191,48 @@ async function askInTurn(
       `WITH answered AS (
          SELECT o.ref, o.label, o.latitude, o.longitude, o.tags,
                 ST_Distance(ST_SetSRID(ST_MakePoint(o.longitude, o.latitude), 4326)::geography,
-                            el.location::geography) AS metres
+                            pl.location::geography) AS metres
            FROM jsonb_to_recordset($2::jsonb)
                 AS o(ref text, name text, name_en text, label text, latitude float8, longitude float8, tags jsonb),
-                experience_locations el
-          WHERE el.id = $1
+                ${MEMBERSHIPS} rec JOIN experiences pl ON pl.id = rec.experience_id
+          WHERE rec.id = $1
             AND NOT ${namedAfterSql('o.tags')}
-            AND o.tags->>'ref:whc' IS DISTINCT FROM el.external_ref
-            AND (similarity(lower(o.name), lower(el.name)) >= ${OSM_NAME_SIMILARITY}
-                 OR similarity(lower(o.name_en), lower(el.name)) >= ${OSM_NAME_SIMILARITY})
+            AND o.tags->>'ref:whc' IS DISTINCT FROM rec.external_id
+            AND (similarity(lower(o.name), lower(pl.name)) >= ${OSM_NAME_SIMILARITY}
+                 OR similarity(lower(o.name_en), lower(pl.name)) >= ${OSM_NAME_SIMILARITY})
        ), near AS (
          SELECT * FROM answered
           WHERE metres <= ${OSM_NAME_RADIUS_M} AND metres >= ${COPIED_COORDINATE_M}
           ORDER BY metres LIMIT ${OSM_NAME_HINTS}
        )
-       INSERT INTO experience_point_name_asks (location_id, asked_name, asked_location, asked_by, objects)
-       SELECT el.id, el.name, el.location, $3,
+       INSERT INTO experience_point_name_asks (record_id, asked_name, asked_location, asked_by, objects)
+       SELECT rec.id, pl.name, pl.location, $3,
               COALESCE((SELECT jsonb_agg(jsonb_build_object('ref', n.ref, 'label', n.label,
                           'latitude', n.latitude, 'longitude', n.longitude, 'tags', n.tags) ORDER BY n.metres)
                           FROM near n), '[]'::jsonb)
-         FROM experience_locations el WHERE el.id = $1
-       ON CONFLICT (location_id) DO UPDATE
+         FROM ${MEMBERSHIPS} rec JOIN experiences pl ON pl.id = rec.experience_id WHERE rec.id = $1
+       ON CONFLICT (record_id) DO UPDATE
          SET asked_name = EXCLUDED.asked_name, asked_location = EXCLUDED.asked_location,
              asked_at = NOW(), asked_by = EXCLUDED.asked_by, objects = EXCLUDED.objects
        RETURNING objects`,
-      [locationId, JSON.stringify(answered), curatorId],
+      [recordId, JSON.stringify(answered), curatorId],
     );
     const objects = kept.rows[0]?.objects ?? [];
-    // The card shows them now, as the next pass would: in place of the point's
-    // namesakes, so an object the layer offered too is not listed twice.
+    // The card shows them now, as the next pass would: in place of the
+    // record's namesakes, so an object the layer offered too is not listed twice.
     await client.query(
       `DELETE FROM experience_point_hints h
-        WHERE h.location_id = $1 AND h.source = 'osm-name' AND h.ref IN (SELECT o->>'ref' FROM jsonb_array_elements($2::jsonb) o)`,
-      [locationId, JSON.stringify(objects)],
+        WHERE h.record_id = $1 AND h.source = 'osm-name' AND h.ref IN (SELECT o->>'ref' FROM jsonb_array_elements($2::jsonb) o)`,
+      [recordId, JSON.stringify(objects)],
     );
     await client.query(
-      `INSERT INTO experience_point_hints (location_id, source, ref, label, location, metres, tags)
-       SELECT el.id, 'osm-name', o->>'ref', o->>'label', p.at,
-              round(ST_Distance(p.at::geography, el.location::geography))::int, o->'tags'
-         FROM experience_locations el, jsonb_array_elements($2::jsonb) o,
+      `INSERT INTO experience_point_hints (record_id, source, ref, label, location, metres, tags)
+       SELECT rec.id, 'osm-name', o->>'ref', o->>'label', p.at,
+              round(ST_Distance(p.at::geography, pl.location::geography))::int, o->'tags'
+         FROM ${MEMBERSHIPS} rec JOIN experiences pl ON pl.id = rec.experience_id, jsonb_array_elements($2::jsonb) o,
               LATERAL (SELECT ST_SetSRID(ST_MakePoint((o->>'longitude')::float8, (o->>'latitude')::float8), 4326) AS at) p
-        WHERE el.id = $1`,
-      [locationId, JSON.stringify(objects)],
+        WHERE rec.id = $1`,
+      [recordId, JSON.stringify(objects)],
     );
     await client.query('COMMIT');
     return { found: objects.length, asked: true };

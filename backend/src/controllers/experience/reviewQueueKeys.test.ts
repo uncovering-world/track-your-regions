@@ -9,7 +9,9 @@
  * and the module's own doc comment records what it measured.
  */
 
-import { itemHeldSql, pointItemClaimedSql, pointRoughSql } from '../../db/placePoints.js';
+import { itemHeldSql } from '../../db/placePoints.js';
+import { recordRoughSql } from '../../db/placePins.js';
+import { claimedSql } from '../../db/claims.js';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 vi.mock('../../db/index.js', () => ({ pool: { query: vi.fn() } }));
@@ -23,7 +25,7 @@ import {
 } from './reviewQueuePredicates.js';
 import { contentsWaitingSql } from './waitingCounts.js';
 import { firstAskedSql } from '../../db/changeFields.js';
-import { membershipOfferedSql } from '../../db/membership.js';
+import { membershipOfferedSql, recordAnswererSql } from '../../db/membership.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceCurationRoutes } from '../../routes/experienceRoutes.js';
 
@@ -83,8 +85,10 @@ describe('queryQueueKeys', () => {
     expect(contents).toContain('max(el.created_at)');
     expect(contents).toContain('max(et.created_at)');
     const withdrawn = between(sql, "SELECT 'withdrawn'", "SELECT 'refused'");
-    // A part's line withdrawn on its record is dated by the record (ADR-0216).
-    expect(withdrawn).toContain(`max(${withdrawnSinceSql('el')})`);
+    // A point by its own mark, a part's line withdrawn on its record by the record (ADR-0216).
+    expect(withdrawn).toContain('max(w.since)');
+    expect(withdrawn).toContain(`${withdrawnSinceSql('el')} AS since`);
+    expect(withdrawn).toContain('rec.missing_since');
     const refused = between(sql, "SELECT 'refused'", "SELECT 'missing'");
     expect(refused).toContain('COALESCE(l.completed_at, m.updated_at)');
     const missing = between(sql, "SELECT 'missing'", ', searched AS (');
@@ -172,10 +176,12 @@ describe('queryQueueKeys', () => {
     const [sql] = lastCall();
     const rough = between(sql, "SELECT 'approximate-points'", "SELECT 'approximate-unhinted'");
     expect(rough).toContain(`'approximate-points', ${KIND_RANK['approximate-points']}, e.id, e.name`);
-    expect(rough).toContain(`${pointRoughSql('el')} IS NOT NULL`);
+    // Asked by the component's record, on the place that answers for it.
+    expect(rough).toContain(`${recordRoughSql('rec', 'pl')} IS NOT NULL`);
+    expect(rough).toContain(`JOIN experiences e ON e.id = ${recordAnswererSql('rec')}`);
     expect(rough).toContain('AND (EXISTS (SELECT 1 FROM experience_point_hints hint');
     expect(rough).not.toContain('AND NOT (EXISTS (SELECT 1 FROM experience_point_hints hint');
-    // The points nothing says more about are listed apart, after them (#1903).
+    // The components nothing says more about are listed apart, after them (#1903).
     const unhinted = between(sql, "SELECT 'approximate-unhinted'", "SELECT 'find-sites'");
     expect(unhinted).toContain('AND NOT (EXISTS (SELECT 1 FROM experience_point_hints hint');
     expect(KIND_RANK['approximate-unhinted']).toBe(KIND_RANK['approximate-points'] + 1);
@@ -219,8 +225,9 @@ describe('queryQueueKeys', () => {
     expect(items).toContain('array_agg(DISTINCT m.source_id), NULL');
     // The site's own lifecycle guards and the open-candidate rule, both from
     // the predicates module the card reads.
-    expect(items).toContain(`NOT ${pointItemClaimedSql('el')}`);
+    expect(items).toContain(`NOT ${claimedSql('rec', 'wikidata_items')}`);
     expect(items).toContain(itemHeldSql('p.wikidata_item'));
+    expect(items).toContain(`JOIN experiences e ON e.id = ${recordAnswererSql('rec')}`);
   });
 
   it('asks a waiting question of every membership of a place, in scope by its own source (#1264)', async () => {

@@ -13638,56 +13638,6 @@
         }
       }
     },
-    "/api/experiences/{id}/points": {
-      "get": {
-        "operationId": "getExperiencesByIdPoints",
-        "summary": "List an experience's stored points with their state at the gate, for a curator's point screens",
-        "tags": [
-          "experiences"
-        ],
-        "description": "Requires a curator or an admin.",
-        "x-access": "curator",
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 2147483647
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The answer.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ExperiencePointsResponse"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "A failure.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/experiences/review/pins": {
       "get": {
         "operationId": "getExperiencesReviewPins",
@@ -14652,10 +14602,10 @@
         }
       }
     },
-    "/api/experiences/locations/{locationId}/edit": {
-      "patch": {
-        "operationId": "patchExperiencesLocationsByLocationIdEdit",
-        "summary": "Correct one point's name or coordinates, re-placing its experience in regions",
+    "/api/experiences/{id}/part-records/{recordId}/state": {
+      "post": {
+        "operationId": "postExperiencesByIdPartRecordsByRecordIdState",
+        "summary": "Record whether a part whose line the list stopped giving is former, lost or a false alarm",
         "tags": [
           "experiences"
         ],
@@ -14669,7 +14619,17 @@
         "parameters": [
           {
             "in": "path",
-            "name": "locationId",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "recordId",
             "schema": {
               "type": "integer",
               "exclusiveMinimum": 0,
@@ -14683,7 +14643,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/EditLocationBody"
+                "$ref": "#/components/schemas/LifecycleStateBody"
               }
             }
           }
@@ -14694,7 +14654,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LocationEditResult"
+                  "$ref": "#/components/schemas/PartRecordStateResult"
                 }
               }
             }
@@ -14712,10 +14672,10 @@
         }
       }
     },
-    "/api/experiences/locations/{locationId}/nearby-pictures": {
-      "get": {
-        "operationId": "getExperiencesLocationsByLocationIdNearbyPictures",
-        "summary": "List the Wikimedia Commons pictures geotagged near one point, nearest first",
+    "/api/experiences/{id}/place": {
+      "patch": {
+        "operationId": "patchExperiencesByIdPlace",
+        "summary": "Correct one place's name or coordinates, or a part's picture or description, placing it again in regions",
         "tags": [
           "experiences"
         ],
@@ -14729,7 +14689,67 @@
         "parameters": [
           {
             "in": "path",
-            "name": "locationId",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CorrectPlaceBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceCorrected"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "A failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/experiences/{id}/nearby-pictures": {
+      "get": {
+        "operationId": "getExperiencesByIdNearbyPictures",
+        "summary": "List the Wikimedia Commons pictures geotagged near one place, nearest first",
+        "tags": [
+          "experiences"
+        ],
+        "description": "Requires a curator or an admin.",
+        "x-access": "curator",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
             "schema": {
               "type": "integer",
               "exclusiveMinimum": 0,
@@ -14762,9 +14782,9 @@
         }
       }
     },
-    "/api/experiences/locations/{locationId}/take-back-item": {
+    "/api/experiences/{id}/component-items/{recordId}/take-back": {
       "post": {
-        "operationId": "postExperiencesLocationsByLocationIdTakeBackItem",
+        "operationId": "postExperiencesByIdComponentItemsByRecordIdTakeBack",
         "summary": "Take back the Wikidata item a curator confirmed for a component",
         "tags": [
           "experiences"
@@ -14779,7 +14799,17 @@
         "parameters": [
           {
             "in": "path",
-            "name": "locationId",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "recordId",
             "schema": {
               "type": "integer",
               "exclusiveMinimum": 0,
@@ -16016,10 +16046,10 @@
         }
       }
     },
-    "/api/experiences/{id}/point-namesakes/{locationId}": {
+    "/api/experiences/{id}/point-namesakes/{recordId}": {
       "post": {
-        "operationId": "postExperiencesByIdPointNamesakesByLocationId",
-        "summary": "Ask OpenStreetMap for the objects named like a roughly placed component, once per point",
+        "operationId": "postExperiencesByIdPointNamesakesByRecordId",
+        "summary": "Ask OpenStreetMap for the objects named like a roughly placed component, once per component",
         "tags": [
           "experiences"
         ],
@@ -16043,7 +16073,7 @@
           },
           {
             "in": "path",
-            "name": "locationId",
+            "name": "recordId",
             "schema": {
               "type": "integer",
               "exclusiveMinimum": 0,
@@ -20025,10 +20055,14 @@
             "items": {
               "type": "object",
               "properties": {
-                "proposalId": {
+                "recordId": {
                   "type": "integer",
                   "exclusiveMinimum": 0,
                   "maximum": 2147483647
+                },
+                "item": {
+                  "type": "string",
+                  "pattern": "^Q\\d+$"
                 },
                 "answer": {
                   "type": "string",
@@ -20039,7 +20073,8 @@
                 }
               },
               "required": [
-                "proposalId",
+                "recordId",
+                "item",
                 "answer"
               ]
             }
@@ -20096,6 +20131,25 @@
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
+          },
+          "placeId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The place the point is of, which a correction is written on."
+          },
+          "recordId": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The part's record where the point is a part's line: a take-back is the record's (ADR-0216)."
           },
           "name": {
             "type": [
@@ -20185,6 +20239,8 @@
         },
         "required": [
           "id",
+          "placeId",
+          "recordId",
           "name",
           "externalRef",
           "missingSince",
@@ -20265,12 +20321,20 @@
       "ApproximatePoint": {
         "type": "object",
         "properties": {
-          "locationId": {
+          "recordId": {
             "type": "integer",
             "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "The component's record, a part's in its site or the site's of its own line: what a namesakes question and Jev's judgements name."
+          },
+          "placeId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The component as a place, whose coordinate a curator's answer corrects."
           },
           "name": {
+            "description": "The place's name.",
             "type": [
               "string",
               "null"
@@ -20284,7 +20348,8 @@
             ]
           },
           "latitude": {
-            "type": "number"
+            "type": "number",
+            "description": "The place's coordinate, the list's rough one."
           },
           "longitude": {
             "type": "number"
@@ -20295,7 +20360,7 @@
               "whole-minute",
               "shared"
             ],
-            "description": "Why the point is rough: given to the whole minute, or shared with another component of the property."
+            "description": "Why the coordinate is rough: given to the whole minute, or shared with another component of the property."
           },
           "hints": {
             "type": "array",
@@ -20306,11 +20371,12 @@
           },
           "namesAsked": {
             "type": "boolean",
-            "description": "Whether a curator has asked the full OpenStreetMap for its namesakes with its name and coordinate as they are (#2243)."
+            "description": "Whether a curator has asked the full OpenStreetMap for its namesakes with its place's name and coordinate as they are (#2243)."
           }
         },
         "required": [
-          "locationId",
+          "recordId",
+          "placeId",
           "name",
           "ref",
           "latitude",
@@ -20356,7 +20422,7 @@
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "description": "How far from the list's point the hint stands."
+            "description": "How far from the component's coordinate the hint stands."
           }
         },
         "required": [
@@ -22713,18 +22779,20 @@
       "ComponentItemProposal": {
         "type": "object",
         "properties": {
-          "proposalId": {
+          "recordId": {
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "description": "What an answer names."
+            "description": "The component's record, a part's in its site or the site's of its own line: with the item, what an answer names."
           },
-          "locationId": {
+          "placeId": {
             "type": "integer",
             "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "The component as a place: the part, or the site for its own line."
           },
           "pointName": {
+            "description": "What the component is called: its place's name.",
             "type": [
               "string",
               "null"
@@ -22738,6 +22806,7 @@
             ]
           },
           "latitude": {
+            "description": "The component's coordinate, its place's.",
             "type": [
               "number",
               "null"
@@ -22751,7 +22820,7 @@
           },
           "item": {
             "type": "string",
-            "description": "The candidate, a Wikidata item id."
+            "description": "The candidate, a Wikidata item id; with the record, what an answer names."
           },
           "label": {
             "type": "string",
@@ -22761,7 +22830,7 @@
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "description": "Metres from the point to the nearest coordinate the item states; -1 where it states none."
+            "description": "Metres from the component to the nearest coordinate the item states; -1 where it states none."
           },
           "similarity": {
             "type": "number",
@@ -22783,10 +22852,10 @@
               "numbered",
               "toponym"
             ],
-            "description": "The rule that found it: the item says it is part of the site, lies near the point and is of its kind, carries the component's number under another inscription, or lies near the point, is of its kind and its label holds a place name of the component's."
+            "description": "The rule that found it: the item says it is part of the site, lies near the component and is of its kind, carries the component's number under another inscription, or lies near the component, is of its kind and its label holds a place name of the component's."
           },
           "itemLatitude": {
-            "description": "Where the item stands, nearest the point; null on a proposal that kept none.",
+            "description": "Where the item stands, nearest the component; null on a proposal that kept none.",
             "type": [
               "number",
               "null"
@@ -22816,8 +22885,8 @@
           }
         },
         "required": [
-          "proposalId",
-          "locationId",
+          "recordId",
+          "placeId",
           "pointName",
           "pointRef",
           "latitude",
@@ -22868,11 +22937,15 @@
             "items": {
               "type": "object",
               "properties": {
-                "proposalId": {
+                "recordId": {
                   "type": "integer",
                   "minimum": -9007199254740991,
                   "maximum": 9007199254740991,
-                  "description": "The candidate judged."
+                  "description": "The component's record the candidate is proposed for."
+                },
+                "item": {
+                  "type": "string",
+                  "description": "The candidate judged, a Wikidata item id."
                 },
                 "judgement": {
                   "type": "string",
@@ -22888,7 +22961,8 @@
                 }
               },
               "required": [
-                "proposalId",
+                "recordId",
+                "item",
                 "judgement",
                 "confidence"
               ],
@@ -23005,7 +23079,7 @@
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "description": "Candidates confirmed: each point now carries its item as a curator's choice."
+            "description": "Candidates confirmed: each component's record now carries its item as a curator's choice."
           },
           "refused": {
             "type": "integer",
@@ -23017,7 +23091,7 @@
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "description": "Of the confirmed, how many points took the item's picture, with its credit."
+            "description": "Of the confirmed, how many parts took the item's picture, with its credit."
           }
         },
         "required": [
@@ -23306,6 +23380,31 @@
           "treasures"
         ],
         "description": "Which of an object's contents a part is: one of its points (`locations`) or one of its works (`treasures`)."
+      },
+      "CorrectPlaceBody": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "longitude": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "imageUrl": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        }
       },
       "CountedWork": {
         "type": "object",
@@ -27783,31 +27882,6 @@
           }
         }
       },
-      "EditLocationBody": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "latitude": {
-            "type": "number",
-            "minimum": -90,
-            "maximum": 90
-          },
-          "longitude": {
-            "type": "number",
-            "minimum": -180,
-            "maximum": 180
-          },
-          "imageUrl": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string",
-            "maxLength": 2000
-          }
-        }
-      },
       "EditWorkBody": {
         "type": "object",
         "properties": {
@@ -28917,6 +28991,10 @@
           "unread": {
             "type": "boolean",
             "description": "Whether the pin is a part a reader is not shown yet, on the read of a curator in scope (ADR-0025): its card says it waits for review. Always false on a reader's read."
+          },
+          "refused": {
+            "type": "boolean",
+            "description": "Whether that unread part is one a curator turned down (#859): publishing does not show it, asking about it again does first. Always false on a reader's read."
           }
         },
         "required": [
@@ -28935,7 +29013,8 @@
           "description",
           "wikidata_item",
           "is_part",
-          "unread"
+          "unread",
+          "refused"
         ],
         "additionalProperties": false,
         "description": "One pin as its object's own read serves it."
@@ -29055,208 +29134,6 @@
           "part"
         ],
         "additionalProperties": false
-      },
-      "ExperiencePoint": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "experience_id": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991,
-            "description": "The object asked about, which shows the point."
-          },
-          "place_id": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991,
-            "description": "The place the point is stored on: a part's or a cast's, or the object's own. A reader's pin carries it as its id."
-          },
-          "name": {
-            "description": "The component the source names, such as one fort of a serial nomination.",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "external_ref": {
-            "description": "The source's own reference, such as `1739-005` for UNESCO.",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "ordinal": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The point's place in the source's list; null for a point waiting on its replacement."
-          },
-          "longitude": {
-            "type": "number"
-          },
-          "latitude": {
-            "type": "number"
-          },
-          "approximate": {
-            "anyOf": [
-              {
-                "type": "string",
-                "enum": [
-                  "whole-minute",
-                  "shared"
-                ]
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Why the source placed it only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912)."
-          },
-          "created_at": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "date-time",
-                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "curated_fields": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "The fields a curator has claimed on the point, such as `name` and `location`."
-          },
-          "in_region": {
-            "type": "boolean",
-            "description": "Always true: the curator's read names no region."
-          },
-          "own_point": {
-            "description": "Present, and true, where the point is the object's own rather than a part's.",
-            "type": "boolean",
-            "const": true
-          },
-          "image_url": {
-            "description": "The picture of a part's point, the part place's own.",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "image_credit": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/ImageCredit"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "wikipedia_url": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "curation_state": {
-            "$ref": "#/components/schemas/LocationCurationState"
-          },
-          "refused_at": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "date-time",
-                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Set where a curator turned this unread point down. The state cannot say so, because a refused point stays `pending`: publishing shows an unread point and refuses a turned-down one."
-          },
-          "description": {
-            "description": "The part place's subtitle, on a part's point.",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "wikidata_item": {
-            "description": "The Wikidata item this point is, where one is known (#1269).",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "is_part": {
-            "type": "boolean",
-            "description": "Whether the point is a serial site's part's."
-          }
-        },
-        "required": [
-          "id",
-          "experience_id",
-          "place_id",
-          "name",
-          "external_ref",
-          "ordinal",
-          "longitude",
-          "latitude",
-          "approximate",
-          "created_at",
-          "curated_fields",
-          "in_region",
-          "image_url",
-          "image_credit",
-          "wikipedia_url",
-          "curation_state",
-          "refused_at",
-          "description",
-          "wikidata_item",
-          "is_part"
-        ],
-        "additionalProperties": false,
-        "description": "One stored point of an object, as a curator's point screen reads it."
-      },
-      "ExperiencePointsResponse": {
-        "type": "object",
-        "properties": {
-          "experienceId": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "points": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ExperiencePoint"
-            },
-            "description": "In the source's order, with the points that have no place last."
-          }
-        },
-        "required": [
-          "experienceId",
-          "points"
-        ],
-        "additionalProperties": false,
-        "description": "An object's stored points, for a curator's point screens."
       },
       "ExperienceRegionRef": {
         "type": "object",
@@ -31390,6 +31267,19 @@
             "description": "The held fields of the part."
           },
           "locationId": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "placeId": {
+            "description": "The place the point is of, which a correction is written on.",
             "anyOf": [
               {
                 "type": "integer",
@@ -34007,64 +33897,6 @@
         ],
         "additionalProperties": false,
         "description": "A place another card names, with the regions a link to it is built from (ADR-0042)."
-      },
-      "LocationCurationState": {
-        "type": "string",
-        "enum": [
-          "pending",
-          "auto",
-          "verified"
-        ],
-        "description": "Whether readers see the point yet. `pending` is shown to nobody but a curator until it is published. `auto` and `verified` are shown to readers."
-      },
-      "LocationEditResult": {
-        "type": "object",
-        "properties": {
-          "placementFailed": {
-            "description": "Set when the publication landed and re-placing the object into its regions did not.",
-            "type": "boolean",
-            "const": true
-          },
-          "placementFailedWorldViews": {
-            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlacementFailure"
-            }
-          },
-          "success": {
-            "type": "boolean",
-            "const": true
-          },
-          "locationId": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "anchorMoved": {
-            "type": "boolean",
-            "description": "Whether the object's own coordinate moved with the place. True only where the object holds exactly one visible, published place and this is it."
-          },
-          "imageCredit": {
-            "description": "Who is named under the place's new picture (#1270). Present only where the picture changed. Null where the picture was taken off, where it is an /images/ path we host, and where Commons did not answer in time; a credit whose author is null is Commons answering with a licence and nobody named.",
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/ImageCredit"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "required": [
-          "success",
-          "locationId",
-          "anchorMoved"
-        ],
-        "additionalProperties": false,
-        "description": "What a curator's correction to a place's name, position, picture or description did."
       },
       "LocationStateResult": {
         "type": "object",
@@ -37087,6 +36919,63 @@
         "additionalProperties": false,
         "description": "The serial World Heritage site a place is a component of (#2158), the whole the near-places card names too (#1250)."
       },
+      "PartRecordStateResult": {
+        "type": "object",
+        "properties": {
+          "placementFailed": {
+            "description": "Set when the publication landed and re-placing the object into its regions did not.",
+            "type": "boolean",
+            "const": true
+          },
+          "placementFailedWorldViews": {
+            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlacementFailure"
+            }
+          },
+          "recordId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "experienceId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The place whose card asked, which the answer was logged under."
+          },
+          "sourceMembership": {
+            "type": "string",
+            "enum": [
+              "present",
+              "former"
+            ]
+          },
+          "existence": {
+            "type": "string",
+            "enum": [
+              "extant",
+              "lost"
+            ],
+            "description": "Whether the part still stands in the world: `lost` where a curator said it is gone (the part's standing periods)."
+          },
+          "offeredToReaders": {
+            "type": "boolean",
+            "description": "Whether a reader is shown the part now."
+          }
+        },
+        "required": [
+          "recordId",
+          "experienceId",
+          "sourceMembership",
+          "existence",
+          "offeredToReaders"
+        ],
+        "additionalProperties": false,
+        "description": "A part's line the list withdrew, as a curator's verdict on its record left it."
+      },
       "PartWordAnswered": {
         "type": "object",
         "properties": {
@@ -37195,6 +37084,12 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
+          "placeId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The place the point is of, which a correction is written on."
+          },
           "name": {
             "type": [
               "string",
@@ -37259,6 +37154,7 @@
         },
         "required": [
           "id",
+          "placeId",
           "name",
           "externalRef",
           "latitude",
@@ -38182,6 +38078,50 @@
         ],
         "additionalProperties": false,
         "description": "A place's closures and seasons as the curate dialog shows them (#2649, mock C7)."
+      },
+      "PlaceCorrected": {
+        "type": "object",
+        "properties": {
+          "placementFailed": {
+            "description": "Set when the publication landed and re-placing the object into its regions did not.",
+            "type": "boolean",
+            "const": true
+          },
+          "placementFailedWorldViews": {
+            "description": "Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlacementFailure"
+            }
+          },
+          "success": {
+            "type": "boolean",
+            "const": true
+          },
+          "placeId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "imageCredit": {
+            "description": "Who is named under the place's new picture (#1270). Present only where the picture changed. Null where the picture was taken off, where it is an /images/ path we host, and where Commons did not answer in time; a credit whose author is null is Commons answering with a licence and nobody named.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImageCredit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "success",
+          "placeId"
+        ],
+        "additionalProperties": false,
+        "description": "What a curator's correction to a place's name, position, picture or description did."
       },
       "PlaceFocus": {
         "type": "object",
@@ -40224,11 +40164,11 @@
             "items": {
               "type": "object",
               "properties": {
-                "locationId": {
+                "recordId": {
                   "type": "integer",
                   "minimum": -9007199254740991,
                   "maximum": 9007199254740991,
-                  "description": "The roughly placed point the hint is for."
+                  "description": "The roughly placed component's record the hint is for."
                 },
                 "source": {
                   "type": "string",
@@ -40258,7 +40198,7 @@
                 }
               },
               "required": [
-                "locationId",
+                "recordId",
                 "source",
                 "ref",
                 "judgement",
@@ -40278,14 +40218,15 @@
       "PointItemTakenBack": {
         "type": "object",
         "properties": {
-          "locationId": {
+          "recordId": {
             "type": "integer",
             "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "The component's record the item came off."
           },
           "item": {
             "type": "string",
-            "description": "The Wikidata item taken off the point."
+            "description": "The Wikidata item taken off the component's record."
           },
           "cleared": {
             "type": "array",
@@ -40301,21 +40242,21 @@
           }
         },
         "required": [
-          "locationId",
+          "recordId",
           "item",
           "cleared"
         ],
         "additionalProperties": false,
-        "description": "A confirmed component item taken back (#1317): the point has no item again, and the candidate is back in the queue, open (#1336)."
+        "description": "A confirmed component item taken back (#1317): the component has no item again, and the candidate is back in the queue, open (#1336)."
       },
       "PointNamesakesAnswer": {
         "type": "object",
         "properties": {
-          "locationId": {
+          "recordId": {
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "description": "The roughly placed point asked about."
+            "description": "The roughly placed component's record asked about."
           },
           "found": {
             "type": "integer",
@@ -40325,16 +40266,16 @@
           },
           "asked": {
             "type": "boolean",
-            "description": "False where the point had been asked already with its name and coordinate, and the kept answer stands."
+            "description": "False where the component had been asked already with its place's name and coordinate, and the kept answer stands."
           }
         },
         "required": [
-          "locationId",
+          "recordId",
           "found",
           "asked"
         ],
         "additionalProperties": false,
-        "description": "What the full OpenStreetMap answered about a rough point's namesakes (#2243)."
+        "description": "What the full OpenStreetMap answered about a roughly placed component's namesakes (#2243)."
       },
       "PointsDetail": {
         "type": "string",
@@ -41489,6 +41430,12 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
+          "placeId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The place the point is of, which a correction is written on."
+          },
           "name": {
             "type": [
               "string",
@@ -41575,6 +41522,7 @@
         },
         "required": [
           "id",
+          "placeId",
           "name",
           "externalRef",
           "latitude",
@@ -45707,12 +45655,14 @@
       "SitePoint": {
         "type": "object",
         "properties": {
-          "locationId": {
+          "placeId": {
             "type": "integer",
             "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "The place: the site itself, or one of its parts."
           },
           "name": {
+            "description": "What a reader calls it; null on a part named for its site with its reference, which is labelled by the reference.",
             "type": [
               "string",
               "null"
@@ -45726,6 +45676,7 @@
             ]
           },
           "latitude": {
+            "description": "The place's pin.",
             "type": [
               "number",
               "null"
@@ -45756,7 +45707,7 @@
           }
         },
         "required": [
-          "locationId",
+          "placeId",
           "name",
           "ref",
           "latitude",
@@ -49861,6 +49812,19 @@
           "id": {
             "type": "integer",
             "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The point's id, or for a part whose line the list withdrew the part's (place) id."
+          },
+          "placeId": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The place the line is of, which a correction is written on."
+          },
+          "recordId": {
+            "description": "On a part's withdrawn line: the record the answer is written on (ADR-0216).",
+            "type": "integer",
+            "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
           "name": {
@@ -49919,6 +49883,7 @@
         },
         "required": [
           "id",
+          "placeId",
           "name",
           "externalRef",
           "missingSince",
