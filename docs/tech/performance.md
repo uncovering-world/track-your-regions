@@ -807,8 +807,8 @@ little differently in another order.
 
 The first places pass under ADR-0175 added 10 063 memberships waiting for
 a curator, with their unread points (#2283). `source_records`
-grew to 22 036 rows, 11 582 of them pending, and `experience_locations` to
-21 095 points, 11 550 of them pending. No reader sees any of them, and
+grew to 22 036 rows, 11 582 of them pending, and the point table of the
+time (dropped by migration 294) to 21 095 points, 11 550 of them pending. No reader sees any of them, and
 every answer kept its size, but `npm run perf:api` on the dev stack moved
 on every backend row:
 
@@ -848,10 +848,10 @@ compiles nothing records.
 Two partial indexes now hold what a reader may be shown, on the terms the
 reader modules spell: `idx_source_records_reader`, a
 membership admitted and passed (`membershipAdmittedSql`,
-`membershipVisibleSql`), and `idx_experience_locations_reader`, a point
-offered and passed (`offeredLocationSql`, `publishedContentSql`). Both
-carry the row's id, so a read's crowding check and the region membership's
-join stay inside the index. The membership index carries `stands_today` as
+`membershipVisibleSql`), and a second on the point table, a point offered
+and passed, which went with that table (migration 294). Both carried the
+row's id, so a read's crowding check and the region membership's join
+stay inside the index. The membership index carries `stands_today` as
 well (#1719), the standing a list, a count and the map ask beside its terms
 (`membershipShownSql`), and `source_membership`, whether the membership is
 listed, which they ask too (#2649): without them each of those probes went
@@ -895,7 +895,7 @@ locations 31 ms, the counts 6 ms, the folded overview 5 ms and the Europe
 markers 21 ms over the medians before the pass. To tell what the pass
 added from what was there before it, each statement also ran against a
 copy of the five tables it reads (`experiences`, the memberships, the
-points, `experience_regions`, `experience_location_regions`) without the
+points, `experience_regions` and the points' regions) without the
 pass's 9 663 places, their 9 656 points and the pass's 10 063 memberships,
 the copies carrying the same indexes, inside a rolled-back transaction.
 
@@ -908,7 +908,7 @@ the controllers send for world view 5 and Europe (region 6737):
   region: Europe has 23 238, Italy 2 409, Lazio 336. With that estimate
   the reader membership test is built once as a hash over the region rows
   of every point a reader may see, which scans all 59 782 rows of
-  `experience_location_regions`, and every place is read to be joined.
+  the points' regions, and every place is read to be joined.
   That cost is the same for Lazio as for Europe and grew with the
   catalogue: the pass nearly doubled the places and the point regions.
 - **The by-region count** asked each place's lifecycle (shown, and
@@ -968,8 +968,8 @@ counts and the world points send the statements they sent before.
 The region's indexes carry the columns a region read takes from its rows
 (migration 212): `idx_experience_regions_region_rows` holds the place and
 its assignment type, in place of the plain index on `region_id`; the point
-rows' index of the time went with `experience_location_regions` (migration
-290, ADR-0232 decision 5). The locations read's `in_region` and its region
+rows' index of the time went with the points' regions (migration 290,
+ADR-0232 decision 5). The locations read's `in_region` and its region
 rows were then read from the index:
 Europe's locations read 148 → 136 ms, and the list, the counts, Italy and
 Lazio stay within a few milliseconds of where they were, measured with the
@@ -1017,7 +1017,7 @@ controller sends, on an idle box (load 0.1 to 0.6):
   the statement. Its JSON grew with the 3 831 places it folds.
 
 What changed: the parts' arm of the markers joins the sites' kinds once a
-site (`shownKindsByPlaceSql` over the arm's `wholes`, `db/placePoints.ts`).
+site (`shownKindsByPlaceSql` over the arm's `wholes`, `db/membership.ts`).
 The places' own arm keeps the per-row read, whose rows name each place
 once. Every shape of the world points read returns the same rows, the same
 count and the same md5 of its rows as a set, for the markers, the markers of
