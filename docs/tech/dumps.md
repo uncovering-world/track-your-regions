@@ -1072,8 +1072,9 @@ Code: `backend/src/services/dumps/osm/`. A keeping build of `osm-planet`
 (`buildLayer`, `layerBuild.ts`) cuts the objects of the planet the
 catalogue asks about into `osm_objects`, with every tag, the full geometry
 of what a kind draws, of the objects that carry an item `drawnItems`
-lists and of the lines of Squares & streets' candidates, and a point for
-everything else (ADR-0134, ADR-0136, ADR-0157, ADR-0194, ADR-0212), refills the store of region shapes from it,
+lists, of the areas carrying a serial site's part's item and of the lines of
+Squares & streets' candidates, and a point for everything else (ADR-0134,
+ADR-0136, ADR-0157, ADR-0194, ADR-0212, ADR-0242), refills the store of region shapes from it,
 and reads from it the line of each bridge, tunnel and dam and of each street and promenade that
 places it, and the outline of each World Heritage site and square. It runs in the dump worker, whose image carries osmium
 and osm2pgsql (`tools.ts`: each runs as a child process with its arguments as
@@ -1197,8 +1198,17 @@ command line.
    review card shows its surface and a waiting bridge or street holds its
    line for its placement, and a refused record is not (`membershipAdmittedInKindSql`, ADR-0235);
    all written as `drawn-items.txt`,
-   ADR-0157, ADR-0158), and for a way that is a street item's line (step 4,
-   ADR-0194): a point for a node; a
+   ADR-0157, ADR-0158), for an area carrying an item of a serial World
+   Heritage site's part, which step 9 reads as the part's outline by its
+   item (`parts`, `PART_ITEMS_SQL` in `services/sync/osm/partOutlines.ts`,
+   ADR-0242 decision 2: the parts of the sites the list admits that stand
+   on a pin, written as `part-items.txt`), unless it is an administrative or
+   cadastral boundary (`ADMINISTRATIVE_TAGS`, written as
+   `administrative.txt`, the tags tier 4 refuses an area by: Pingyao's
+   county carries Pingyao's item and stays a point), and only an area: a
+   closed way's polygon or an area relation's multipolygon, never a part's
+   route, open way or closed way tagged `area=no`, which no tier reads; and for a way that is a street
+   item's line (step 4, ADR-0194): a point for a node; a
    closed way's area, or its line where the area is not valid; an open way's
    line; an area relation's multipolygon; any other relation's collection of
    members. **Every other object keeps one point** (ADR-0136): a node its own;
@@ -1331,7 +1341,18 @@ command line.
    onto that area (`followTheirPoints`, each site under its lock), and reads
    the parts again while a read changes one, up to `PART_READ_PASSES`, so a
    part freed by its neighbour's own outline is outlined in the same build;
-   on build 85 one read takes about 5 s. Then
+   on build 85 one read takes about 5 s. The fourth tier, a part's own
+   item, reads the areas kept whole for `parts`: Sint-Romboutskathedraal in
+   Mechelen (way 28809723) and the Big Wild Goose Pagoda in Xi'an (way
+   92223044) were points in the layers cut before them. On build 85's
+   objects, with the geometry of the 586 ways and relations carrying a
+   part's item that the layer kept as points read from QLever's OpenStreetMap
+   (2026-12-06), 370 of them are areas (253 ways, 117 relations, 172
+   thousand vertices, about 2.7 MB, on a layer of 34.7 million objects), and
+   tier 4 outlines an estimated 562 parts rather than 272: 285 parts gain an
+   outline, 127 of them of a hectare or more, and 5 take their item's area
+   where tier 3 gave them a polygon of the site now over twice that area or
+   under a quarter of it (Ħaġar Qim). Then
    every place showing an outline, whichever source's, every place an
    outline placed before and every part that followed is placed again
    (`placedByOutlines`), so a place
@@ -1517,8 +1538,10 @@ is `whatTheKeptNeeds` (`keepers.ts`). It reads two things:
   of the street lines' polygon, the strategy and filter their ways are cut
   with, and what `osmium getid` cuts beside a named object (`STREET_CELL`,
   `STREET_WAYS_CUT`, `PINNED_CUT`), and the statements that choose which
-  records' items are kept whole for a line or a surface (`LINED_ITEMS_SQL`,
-  `SURFACED_ITEMS_SQL`, ADR-0235, and `STREET_LINED_ITEMS_SQL`, ADR-0240).
+  records' items are kept whole for a line, a surface or a part's outline
+  (`LINED_ITEMS_SQL`, `SURFACED_ITEMS_SQL`, ADR-0235, `STREET_LINED_ITEMS_SQL`,
+  ADR-0240, and `PART_ITEMS_SQL`, ADR-0242), with the administrative tags that
+  keep a part's item's area a point (`administrativeFile`).
   Nothing is raised by hand: a
   change to any of them is a changed digest, and the card asks for *Update*,
   which brings the current planet forward and cuts the layer again with the
