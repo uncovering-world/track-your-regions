@@ -24,7 +24,7 @@ vi.mock('../shared/PointCorrection', () => ({
 }));
 
 import {
-  WithdrawnCard, AnsweredWithdrawalCard, pointTitle, withdrawalStory, wouldReveal,
+  WithdrawnCard, AnsweredWithdrawalCard, lineKey, pointTitle, withdrawalStory, wouldReveal,
 } from './WithdrawnPoints';
 import { setLocationState } from '../../api/curation';
 import { AnswerBenchContext, type AnswerRow } from '../../hooks/useReviewAnswer';
@@ -44,6 +44,7 @@ type AnsweredPoint = NonNullable<ReviewQueueItem['answered_points']>[number];
 function point(over: Partial<Point> = {}): Point {
   return {
     id: 13211,
+    placeId: 1289,
     name: null,
     externalRef: 'Q127064',
     missingSince: '2026-08-10T20:03:01.941Z',
@@ -99,6 +100,16 @@ describe('the map a withdrawn point opens', () => {
     // still shown to nobody until the point is answered "false alarm".
     expect(screen.getByTestId('correction'))
       .toHaveTextContent('correcting a place of Bilbao Fine Arts Museum, unseen=withdrawn');
+  });
+});
+
+describe('lineKey', () => {
+  it('keeps a part line and a point apart when their ids are the same number', () => {
+    // A part's line carries its part's place id, a point its own row's: the two
+    // id spaces meet, and the card holds both kinds of line side by side.
+    const part = point({ id: 7001, recordId: 9101 });
+    const lone = point({ id: 7001 });
+    expect(lineKey(part)).not.toBe(lineKey(lone));
   });
 });
 
@@ -343,6 +354,8 @@ describe('an answered withdrawal', () => {
   function answered(over: Partial<AnsweredPoint> = {}): AnsweredPoint {
     return {
       id: 13211,
+      placeId: 1289,
+      recordId: null,
       name: null,
       externalRef: 'Q127064',
       missingSince: '2026-08-10T20:03:01.941Z',
@@ -475,7 +488,7 @@ describe('an answered withdrawal', () => {
 
 describe('wouldReveal', () => {
   const base = {
-    id: 1, name: null, externalRef: null, latitude: null, longitude: null,
+    id: 1, placeId: 1, recordId: null, name: null, externalRef: null, latitude: null, longitude: null,
     decidedAt: null, note: null, decidedBy: null, visited: false,
   };
 
@@ -574,7 +587,7 @@ describe('an answer to a withdrawn point, while it is sent', () => {
 
 describe('a take-back of an answered withdrawal, while it is sent', () => {
   const answeredPoint: AnsweredPoint = {
-    id: 13211, name: null, externalRef: 'Q127064', missingSince: '2026-08-10T20:03:01.941Z',
+    id: 13211, placeId: 1289, recordId: null, name: null, externalRef: 'Q127064', missingSince: '2026-08-10T20:03:01.941Z',
     latitude: 43.265974, longitude: -2.93785, sourceMembership: 'former', existence: 'lost',
     decidedAt: '2026-08-15T09:12:00.000Z', note: null, decidedBy: 'Nikolay', visited: false,
   };

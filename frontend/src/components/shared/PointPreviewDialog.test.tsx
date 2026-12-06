@@ -95,7 +95,7 @@ const BISOTUN = [
 ];
 
 const place = {
-  locationId: 13211, experienceId: 1289, objectName: 'Bilbao Fine Arts Museum', name: null,
+  placeId: 13211, experienceId: 1289, objectName: 'Bilbao Fine Arts Museum', name: null,
   latitude: 43.265974, longitude: -2.93785,
 };
 

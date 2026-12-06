@@ -84,8 +84,6 @@ export const queryKeys = {
     locations: (id: Id) => ['experience-locations', id] as const,
     /** An object's pins with `in_region` asked of one region: a crowded-out place's card, which the region batch leaves out (#2201). */
     locationsIn: (id: Id, regionId: Id) => ['experience-locations', id, regionId] as const,
-    /** An object's stored points, a curator's (#2652): under `locations`, so what makes its pins stale reaches them. */
-    points: (id: Id) => ['experience-locations', id, 'points'] as const,
     contentsAll: ['experience-contents'] as const,
     contents: (id: Id) => ['experience-contents', id] as const,
     siteFinds: (id: Id) => ['site-finds', id] as const,
@@ -109,7 +107,7 @@ export const queryKeys = {
     visitSuggestion: (id: Id, place: string) => ['experience', 'visit-suggestion', id, place] as const,
     kindSuggestion: (id: Id, place: string) => ['experience', 'kind-suggestion', id, place] as const,
     /** The Commons pictures geotagged near one point (#1341). */
-    nearbyPictures: (locationId: Id) => ['experience', 'nearby-pictures', locationId] as const,
+    nearbyPictures: (placeId: Id) => ['experience', 'nearby-pictures', placeId] as const,
     /** Whether the official websites a place's review card shows still answer (#2165). */
     websiteChecks: (id: Id) => ['experience', 'website-checks', id] as const,
     /** What the pictures a place's review card shows are, as Commons states it (#2192). */

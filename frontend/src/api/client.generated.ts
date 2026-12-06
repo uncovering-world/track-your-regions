@@ -3628,6 +3628,8 @@ export interface ExperienceLocationDetail {
   is_part: boolean;
   /** Whether the pin is a part a reader is not shown yet, on the read of a curator in scope (ADR-0025): its card says it waits for review. Always false on a reader's read. */
   unread: boolean;
+  /** Whether that unread part is one a curator turned down (#859): publishing does not show it, asking about it again does first. Always false on a reader's read. */
+  refused: boolean;
 }
 
 /**
@@ -4542,111 +4544,6 @@ export interface NewBadgesSeen {
 }
 
 /**
- * Why the source placed it only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912).
- */
-export type ExperiencePointApproximate = typeof ExperiencePointApproximate[keyof typeof ExperiencePointApproximate] | null;
-
-
-export const ExperiencePointApproximate = {
-  'whole-minute': 'whole-minute',
-  shared: 'shared',
-} as const;
-
-/**
- * Whether readers see the point yet. `pending` is shown to nobody but a curator until it is published. `auto` and `verified` are shown to readers.
- */
-export type LocationCurationState = typeof LocationCurationState[keyof typeof LocationCurationState];
-
-
-export const LocationCurationState = {
-  pending: 'pending',
-  auto: 'auto',
-  verified: 'verified',
-} as const;
-
-/**
- * One stored point of an object, as a curator's point screen reads it.
- */
-export interface ExperiencePoint {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  id: number;
-  /**
-     * The object asked about, which shows the point.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  experience_id: number;
-  /**
-     * The place the point is stored on: a part's or a cast's, or the object's own. A reader's pin carries it as its id.
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  place_id: number;
-  /**
-     * The component the source names, such as one fort of a serial nomination.
-     * @nullable
-     */
-  name: string | null;
-  /**
-     * The source's own reference, such as `1739-005` for UNESCO.
-     * @nullable
-     */
-  external_ref: string | null;
-  /** The point's place in the source's list; null for a point waiting on its replacement. */
-  ordinal: number | null;
-  longitude: number;
-  latitude: number;
-  /** Why the source placed it only roughly, null where it did not or a curator has placed it (#1853): `whole-minute`, its coordinates given to the whole minute of arc, often a kilometre or more from the place; `shared`, one point several components of the site share. A reader is told (#1912). */
-  approximate: ExperiencePointApproximate;
-  created_at: string | null;
-  /** The fields a curator has claimed on the point, such as `name` and `location`. */
-  curated_fields: string[];
-  /** Always true: the curator's read names no region. */
-  in_region: boolean;
-  /** Present, and true, where the point is the object's own rather than a part's. */
-  own_point?: true;
-  /**
-     * The picture of a part's point, the part place's own.
-     * @nullable
-     */
-  image_url: string | null;
-  image_credit: ImageCredit | null;
-  /** @nullable */
-  wikipedia_url: string | null;
-  curation_state: LocationCurationState;
-  /** Set where a curator turned this unread point down. The state cannot say so, because a refused point stays `pending`: publishing shows an unread point and refuses a turned-down one. */
-  refused_at: string | null;
-  /**
-     * The part place's subtitle, on a part's point.
-     * @nullable
-     */
-  description: string | null;
-  /**
-     * The Wikidata item this point is, where one is known (#1269).
-     * @nullable
-     */
-  wikidata_item: string | null;
-  /** Whether the point is a serial site's part's. */
-  is_part: boolean;
-}
-
-/**
- * An object's stored points, for a curator's point screens.
- */
-export interface ExperiencePointsResponse {
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  experienceId: number;
-  /** In the source's order, with the points that have no place last. */
-  points: ExperiencePoint[];
-}
-
-/**
  * The curator's answer the pin holds: put back (`admitted`) or kept out (`refused`).
  */
 export type AdmissionPinAnswer = typeof AdmissionPinAnswer[keyof typeof AdmissionPinAnswer];
@@ -5320,6 +5217,8 @@ export interface HeldPart {
   /** The held fields of the part. */
   fields: ChangedField[];
   locationId?: number | null;
+  /** The place the point is of, which a correction is written on. */
+  placeId?: number | null;
   /** The fields a curator has claimed on the stored place. */
   curatedFields?: string[] | null;
   /** @nullable */
@@ -5381,6 +5280,12 @@ export interface PendingPoint {
      * @maximum 9007199254740991
      */
   id: number;
+  /**
+     * The place the point is of, which a correction is written on.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  placeId: number;
   /** @nullable */
   name: string | null;
   /** @nullable */
@@ -5456,10 +5361,23 @@ export interface PendingWork {
  */
 export interface WithdrawnPoint {
   /**
+     * The point's id, or for a part whose line the list withdrew the part's (place) id.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
   id: number;
+  /**
+     * The place the line is of, which a correction is written on.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  placeId: number;
+  /**
+     * On a part's withdrawn line: the record the answer is written on (ADR-0216).
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  recordId?: number;
   /** @nullable */
   name: string | null;
   /** @nullable */
@@ -5510,6 +5428,14 @@ export interface AnsweredPoint {
      * @maximum 9007199254740991
      */
   id: number;
+  /**
+     * The place the point is of, which a correction is written on.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  placeId: number;
+  /** The part's record where the point is a part's line: a take-back is the record's (ADR-0216). */
+  recordId: number | null;
   /** @nullable */
   name: string | null;
   /** @nullable */
@@ -5543,6 +5469,12 @@ export interface RefusedPoint {
      * @maximum 9007199254740991
      */
   id: number;
+  /**
+     * The place the point is of, which a correction is written on.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  placeId: number;
   /** @nullable */
   name: string | null;
   /** @nullable */
@@ -5691,7 +5623,7 @@ export interface QuietField {
 }
 
 /**
- * The rule that found it: the item says it is part of the site, lies near the point and is of its kind, carries the component's number under another inscription, or lies near the point, is of its kind and its label holds a place name of the component's.
+ * The rule that found it: the item says it is part of the site, lies near the component and is of its kind, carries the component's number under another inscription, or lies near the component, is of its kind and its label holds a place name of the component's.
  */
 export type ComponentItemProposalBasis = typeof ComponentItemProposalBasis[keyof typeof ComponentItemProposalBasis];
 
@@ -5708,33 +5640,40 @@ export const ComponentItemProposalBasis = {
  */
 export interface ComponentItemProposal {
   /**
-     * What an answer names.
+     * The component's record, a part's in its site or the site's of its own line: with the item, what an answer names.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
-  proposalId: number;
+  recordId: number;
   /**
+     * The component as a place: the part, or the site for its own line.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
-  locationId: number;
-  /** @nullable */
+  placeId: number;
+  /**
+     * What the component is called: its place's name.
+     * @nullable
+     */
   pointName: string | null;
   /**
      * The component's reference in the source's list, which no item records.
      * @nullable
      */
   pointRef: string | null;
-  /** @nullable */
+  /**
+     * The component's coordinate, its place's.
+     * @nullable
+     */
   latitude: number | null;
   /** @nullable */
   longitude: number | null;
-  /** The candidate, a Wikidata item id. */
+  /** The candidate, a Wikidata item id; with the record, what an answer names. */
   item: string;
   /** The item's English label, or its multilingual one; the label most like the component's name only where it has neither. */
   label: string;
   /**
-     * Metres from the point to the nearest coordinate the item states; -1 where it states none.
+     * Metres from the component to the nearest coordinate the item states; -1 where it states none.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
@@ -5745,10 +5684,10 @@ export interface ComponentItemProposal {
   exact: boolean;
   /** A curator confirmed it and took it back (#1336): open again, and no batch confirms it — only a click on it does. */
   takenBack: boolean;
-  /** The rule that found it: the item says it is part of the site, lies near the point and is of its kind, carries the component's number under another inscription, or lies near the point, is of its kind and its label holds a place name of the component's. */
+  /** The rule that found it: the item says it is part of the site, lies near the component and is of its kind, carries the component's number under another inscription, or lies near the component, is of its kind and its label holds a place name of the component's. */
   basis: ComponentItemProposalBasis;
   /**
-     * Where the item stands, nearest the point; null on a proposal that kept none.
+     * Where the item stands, nearest the component; null on a proposal that kept none.
      * @nullable
      */
   itemLatitude: number | null;
@@ -5770,18 +5709,25 @@ export interface ComponentItemProposal {
  */
 export interface SitePoint {
   /**
+     * The place: the site itself, or one of its parts.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
-  locationId: number;
-  /** @nullable */
+  placeId: number;
+  /**
+     * What a reader calls it; null on a part named for its site with its reference, which is labelled by the reference.
+     * @nullable
+     */
   name: string | null;
   /**
      * The component's reference in the source's list.
      * @nullable
      */
   ref: string | null;
-  /** @nullable */
+  /**
+     * The place's pin.
+     * @nullable
+     */
   latitude: number | null;
   /** @nullable */
   longitude: number | null;
@@ -5794,7 +5740,7 @@ export interface SitePoint {
 }
 
 /**
- * Why the point is rough: given to the whole minute, or shared with another component of the property.
+ * Why the coordinate is rough: given to the whole minute, or shared with another component of the property.
  */
 export type ApproximatePointReason = typeof ApproximatePointReason[keyof typeof ApproximatePointReason];
 
@@ -5833,7 +5779,7 @@ export interface ApproximatePointHint {
   latitude: number;
   longitude: number;
   /**
-     * How far from the list's point the hint stands.
+     * How far from the component's coordinate the hint stands.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
@@ -5845,24 +5791,35 @@ export interface ApproximatePointHint {
  */
 export interface ApproximatePoint {
   /**
+     * The component's record, a part's in its site or the site's of its own line: what a namesakes question and Jev's judgements name.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
-  locationId: number;
-  /** @nullable */
+  recordId: number;
+  /**
+     * The component as a place, whose coordinate a curator's answer corrects.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  placeId: number;
+  /**
+     * The place's name.
+     * @nullable
+     */
   name: string | null;
   /**
      * The component's reference in the list.
      * @nullable
      */
   ref: string | null;
+  /** The place's coordinate, the list's rough one. */
   latitude: number;
   longitude: number;
-  /** Why the point is rough: given to the whole minute, or shared with another component of the property. */
+  /** Why the coordinate is rough: given to the whole minute, or shared with another component of the property. */
   reason: ApproximatePointReason;
   /** Where it may really stand, the component's own reference first. */
   hints: ApproximatePointHint[];
-  /** Whether a curator has asked the full OpenStreetMap for its namesakes with its name and coordinate as they are (#2243). */
+  /** Whether a curator has asked the full OpenStreetMap for its namesakes with its place's name and coordinate as they are (#2243). */
   namesAsked: boolean;
 }
 
@@ -7641,7 +7598,55 @@ export interface LocationStateResult {
   offeredToReaders: boolean;
 }
 
-export interface EditLocationBody {
+export type PartRecordStateResultSourceMembership = typeof PartRecordStateResultSourceMembership[keyof typeof PartRecordStateResultSourceMembership];
+
+
+export const PartRecordStateResultSourceMembership = {
+  present: 'present',
+  former: 'former',
+} as const;
+
+/**
+ * Whether the part still stands in the world: `lost` where a curator said it is gone (the part's standing periods).
+ */
+export type PartRecordStateResultExistence = typeof PartRecordStateResultExistence[keyof typeof PartRecordStateResultExistence];
+
+
+export const PartRecordStateResultExistence = {
+  extant: 'extant',
+  lost: 'lost',
+} as const;
+
+/**
+ * A part's line the list withdrew, as a curator's verdict on its record left it.
+ */
+export interface PartRecordStateResult {
+  /** Set when the publication landed and re-placing the object into its regions did not. */
+  placementFailed?: true;
+  /**
+     * Where the regions are stale now. Present exactly when `placementFailed` is, and never empty.
+     * @minItems 1
+     */
+  placementFailedWorldViews?: PlacementFailure[];
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  recordId: number;
+  /**
+     * The place whose card asked, which the answer was logged under.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  experienceId: number;
+  sourceMembership: PartRecordStateResultSourceMembership;
+  /** Whether the part still stands in the world: `lost` where a curator said it is gone (the part's standing periods). */
+  existence: PartRecordStateResultExistence;
+  /** Whether a reader is shown the part now. */
+  offeredToReaders: boolean;
+}
+
+export interface CorrectPlaceBody {
   name?: string;
   /**
      * @minimum -90
@@ -7661,7 +7666,7 @@ export interface EditLocationBody {
 /**
  * What a curator's correction to a place's name, position, picture or description did.
  */
-export interface LocationEditResult {
+export interface PlaceCorrected {
   /** Set when the publication landed and re-placing the object into its regions did not. */
   placementFailed?: true;
   /**
@@ -7674,9 +7679,7 @@ export interface LocationEditResult {
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
-  locationId: number;
-  /** Whether the object's own coordinate moved with the place. True only where the object holds exactly one visible, published place and this is it. */
-  anchorMoved: boolean;
+  placeId: number;
   /** Who is named under the place's new picture (#1270). Present only where the picture changed. Null where the picture was taken off, where it is an /images/ path we host, and where Commons did not answer in time; a credit whose author is null is Commons answering with a licence and nobody named. */
   imageCredit?: ImageCredit | null;
 }
@@ -7724,15 +7727,16 @@ export const PointItemTakenBackClearedItem = {
 } as const;
 
 /**
- * A confirmed component item taken back (#1317): the point has no item again, and the candidate is back in the queue, open (#1336).
+ * A confirmed component item taken back (#1317): the component has no item again, and the candidate is back in the queue, open (#1336).
  */
 export interface PointItemTakenBack {
   /**
+     * The component's record the item came off.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
-  locationId: number;
-  /** The Wikidata item taken off the point. */
+  recordId: number;
+  /** The Wikidata item taken off the component's record. */
   item: string;
   /** What the confirmation had written with the item and came off with it; a field a curator claimed since stays. */
   cleared: PointItemTakenBackClearedItem[];
@@ -8883,7 +8887,9 @@ export type AnswerComponentItemsBodyAnswersItem = {
      * @maximum 2147483647
      * @exclusiveMinimum 0
      */
-  proposalId: number;
+  recordId: number;
+  /** @pattern ^Q\d+$ */
+  item: string;
   answer: AnswerComponentItemsBodyAnswersItemAnswer;
 };
 
@@ -8905,7 +8911,7 @@ export interface ComponentItemsAnswered {
      */
   experienceId: number;
   /**
-     * Candidates confirmed: each point now carries its item as a curator's choice.
+     * Candidates confirmed: each component's record now carries its item as a curator's choice.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
@@ -8917,7 +8923,7 @@ export interface ComponentItemsAnswered {
      */
   refused: number;
   /**
-     * Of the confirmed, how many points took the item's picture, with its credit.
+     * Of the confirmed, how many parts took the item's picture, with its credit.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
@@ -9035,22 +9041,22 @@ export interface MergeProposalTakenBack {
 }
 
 /**
- * What the full OpenStreetMap answered about a rough point's namesakes (#2243).
+ * What the full OpenStreetMap answered about a roughly placed component's namesakes (#2243).
  */
 export interface PointNamesakesAnswer {
   /**
-     * The roughly placed point asked about.
+     * The roughly placed component's record asked about.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
-  locationId: number;
+  recordId: number;
   /**
      * How many objects named like the component are now its hints.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
   found: number;
-  /** False where the point had been asked already with its name and coordinate, and the kept answer stands. */
+  /** False where the component had been asked already with its place's name and coordinate, and the kept answer stands. */
   asked: boolean;
 }
 
@@ -9992,11 +9998,13 @@ export const ComponentItemSuggestionsSuggestionsItemJudgement = {
 
 export type ComponentItemSuggestionsSuggestionsItem = {
   /**
-     * The candidate judged.
+     * The component's record the candidate is proposed for.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
-  proposalId: number;
+  recordId: number;
+  /** The candidate judged, a Wikidata item id. */
+  item: string;
   /** `same`: the item is the component; `other`: another place. */
   judgement: ComponentItemSuggestionsSuggestionsItemJudgement;
   /** Its confidence, 0 to 1. */
@@ -10038,11 +10046,11 @@ export const PointHintSuggestionsSuggestionsItemJudgement = {
 
 export type PointHintSuggestionsSuggestionsItem = {
   /**
-     * The roughly placed point the hint is for.
+     * The roughly placed component's record the hint is for.
      * @minimum -9007199254740991
      * @maximum 9007199254740991
      */
-  locationId: number;
+  recordId: number;
   /** Where the hint comes from. */
   source: PointHintSuggestionsSuggestionsItemSource;
   /** The hint's own id: an OpenStreetMap object's (`W194252618`) or a Wikidata item's. */
@@ -15782,31 +15790,6 @@ return apiFetch<NewBadgesSeen>(getPostExperiencesNewBadgesSeenUrl(),
 
 
 
-export const getGetExperiencesByIdPointsUrl = (id: number,) => {
-
-
-
-
-  return `/api/experiences/${encodeURIComponent(String(id))}/points`
-}
-
-/**
- * Requires a curator or an admin.
- * @summary List an experience's stored points with their state at the gate, for a curator's point screens
- */
-export const getExperiencesByIdPoints = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<ExperiencePointsResponse> => {
-
-  return apiFetch<ExperiencePointsResponse>(getGetExperiencesByIdPointsUrl(id),
-  {
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
 export const getGetExperiencesReviewPinsUrl = (params?: GetExperiencesReviewPinsParams,) => {
   const normalizedParams = new URLSearchParams();
 
@@ -16273,20 +16256,22 @@ return apiFetch<LocationStateResult>(getPostExperiencesLocationsByLocationIdStat
 
 
 
-export const getPatchExperiencesLocationsByLocationIdEditUrl = (locationId: number,) => {
+export const getPostExperiencesByIdPartRecordsByRecordIdStateUrl = (id: number,
+    recordId: number,) => {
 
 
 
 
-  return `/api/experiences/locations/${encodeURIComponent(String(locationId))}/edit`
+  return `/api/experiences/${encodeURIComponent(String(id))}/part-records/${encodeURIComponent(String(recordId))}/state`
 }
 
 /**
  * Requires a curator or an admin.
- * @summary Correct one point's name or coordinates, re-placing its experience in regions
+ * @summary Record whether a part whose line the list stopped giving is former, lost or a false alarm
  */
-export const patchExperiencesLocationsByLocationIdEdit = async (locationId: number,
-    editLocationBody: EditLocationBody, options?: Parameters<typeof apiFetch>[1]): Promise<LocationEditResult> => {
+export const postExperiencesByIdPartRecordsByRecordIdState = async (id: number,
+    recordId: number,
+    lifecycleStateBody: LifecycleStateBody, options?: Parameters<typeof apiFetch>[1]): Promise<PartRecordStateResult> => {
 
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
     if (!h) return {};
@@ -16302,32 +16287,72 @@ export const patchExperiencesLocationsByLocationIdEdit = async (locationId: numb
     }
     return headers;
   };
-return apiFetch<LocationEditResult>(getPatchExperiencesLocationsByLocationIdEditUrl(locationId),
+return apiFetch<PartRecordStateResult>(getPostExperiencesByIdPartRecordsByRecordIdStateUrl(id,recordId),
   {
     ...options,
-    method: 'PATCH',
+    method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(editLocationBody)
+    body: JSON.stringify(lifecycleStateBody)
   }
 );}
 
 
 
-export const getGetExperiencesLocationsByLocationIdNearbyPicturesUrl = (locationId: number,) => {
+export const getPatchExperiencesByIdPlaceUrl = (id: number,) => {
 
 
 
 
-  return `/api/experiences/locations/${encodeURIComponent(String(locationId))}/nearby-pictures`
+  return `/api/experiences/${encodeURIComponent(String(id))}/place`
 }
 
 /**
  * Requires a curator or an admin.
- * @summary List the Wikimedia Commons pictures geotagged near one point, nearest first
+ * @summary Correct one place's name or coordinates, or a part's picture or description, placing it again in regions
  */
-export const getExperiencesLocationsByLocationIdNearbyPictures = async (locationId: number, options?: Parameters<typeof apiFetch>[1]): Promise<NearbyPictures> => {
+export const patchExperiencesByIdPlace = async (id: number,
+    correctPlaceBody: CorrectPlaceBody, options?: Parameters<typeof apiFetch>[1]): Promise<PlaceCorrected> => {
 
-  return apiFetch<NearbyPictures>(getGetExperiencesLocationsByLocationIdNearbyPicturesUrl(locationId),
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<PlaceCorrected>(getPatchExperiencesByIdPlaceUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(correctPlaceBody)
+  }
+);}
+
+
+
+export const getGetExperiencesByIdNearbyPicturesUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/nearby-pictures`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary List the Wikimedia Commons pictures geotagged near one place, nearest first
+ */
+export const getExperiencesByIdNearbyPictures = async (id: number, options?: Parameters<typeof apiFetch>[1]): Promise<NearbyPictures> => {
+
+  return apiFetch<NearbyPictures>(getGetExperiencesByIdNearbyPicturesUrl(id),
   {
     ...options,
     method: 'GET'
@@ -16338,19 +16363,21 @@ export const getExperiencesLocationsByLocationIdNearbyPictures = async (location
 
 
 
-export const getPostExperiencesLocationsByLocationIdTakeBackItemUrl = (locationId: number,) => {
+export const getPostExperiencesByIdComponentItemsByRecordIdTakeBackUrl = (id: number,
+    recordId: number,) => {
 
 
 
 
-  return `/api/experiences/locations/${encodeURIComponent(String(locationId))}/take-back-item`
+  return `/api/experiences/${encodeURIComponent(String(id))}/component-items/${encodeURIComponent(String(recordId))}/take-back`
 }
 
 /**
  * Requires a curator or an admin.
  * @summary Take back the Wikidata item a curator confirmed for a component
  */
-export const postExperiencesLocationsByLocationIdTakeBackItem = async (locationId: number,
+export const postExperiencesByIdComponentItemsByRecordIdTakeBack = async (id: number,
+    recordId: number,
     takeBackPointItemBody: TakeBackPointItemBody, options?: Parameters<typeof apiFetch>[1]): Promise<PointItemTakenBack> => {
 
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
@@ -16367,7 +16394,7 @@ export const postExperiencesLocationsByLocationIdTakeBackItem = async (locationI
     }
     return headers;
   };
-return apiFetch<PointItemTakenBack>(getPostExperiencesLocationsByLocationIdTakeBackItemUrl(locationId),
+return apiFetch<PointItemTakenBack>(getPostExperiencesByIdComponentItemsByRecordIdTakeBackUrl(id,recordId),
   {
     ...options,
     method: 'POST',
@@ -17118,23 +17145,23 @@ export const postExperiencesByIdMergeProposalsByProposalIdTakeBack = async (id: 
 
 
 
-export const getPostExperiencesByIdPointNamesakesByLocationIdUrl = (id: number,
-    locationId: number,) => {
+export const getPostExperiencesByIdPointNamesakesByRecordIdUrl = (id: number,
+    recordId: number,) => {
 
 
 
 
-  return `/api/experiences/${encodeURIComponent(String(id))}/point-namesakes/${encodeURIComponent(String(locationId))}`
+  return `/api/experiences/${encodeURIComponent(String(id))}/point-namesakes/${encodeURIComponent(String(recordId))}`
 }
 
 /**
  * Requires a curator or an admin.
- * @summary Ask OpenStreetMap for the objects named like a roughly placed component, once per point
+ * @summary Ask OpenStreetMap for the objects named like a roughly placed component, once per component
  */
-export const postExperiencesByIdPointNamesakesByLocationId = async (id: number,
-    locationId: number, options?: Parameters<typeof apiFetch>[1]): Promise<PointNamesakesAnswer> => {
+export const postExperiencesByIdPointNamesakesByRecordId = async (id: number,
+    recordId: number, options?: Parameters<typeof apiFetch>[1]): Promise<PointNamesakesAnswer> => {
 
-  return apiFetch<PointNamesakesAnswer>(getPostExperiencesByIdPointNamesakesByLocationIdUrl(id,locationId),
+  return apiFetch<PointNamesakesAnswer>(getPostExperiencesByIdPointNamesakesByRecordIdUrl(id,recordId),
   {
     ...options,
     method: 'POST'

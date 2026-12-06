@@ -326,7 +326,7 @@ export function PointPreviewDialog({ open, onClose, name, latitude, longitude, m
               unkeyed and a form holding one place's draft must not carry it onto
               the next. Cancel is the dialog's close: there is no look to go back to. */}
           <PointCorrection
-            key={correction.place.locationId}
+            key={correction.place.placeId}
             place={correction.place}
             onDone={(message) => {
               correction.onDone(message);

@@ -1,12 +1,12 @@
 /**
- * The Wikimedia Commons pictures geotagged near a point, for a curator to pick
- * the point's own picture from (#1341).
+ * The Wikimedia Commons pictures geotagged near a place, for a curator to pick
+ * a part's own picture from (#1341).
  *
  * For a component nothing else gives a picture: no Wikidata item, so no P18.
  * A geotag says where the camera stood, not what it shows — at Paimio
  * Sanatorium the nearest files are of its dining room and lobby, on a lakeshore
  * they are of the lake — so this is an offer the curator reads, with each
- * file's distance and photographer, and nothing is written until the point's
+ * file's distance and photographer, and nothing is written until the place's
  * form is saved with the one picked. Asked only when the curator opens it: one
  * request to Commons per opening.
  */
@@ -35,7 +35,7 @@ function Tile({ picture, chosen, onPick }: { picture: NearbyPicture; chosen: boo
           type="button"
           onClick={onPick}
           aria-pressed={chosen}
-          aria-label={`Use ${picture.file}, ${picture.distanceM} m from the point`}
+          aria-label={`Use ${picture.file}, ${picture.distanceM} m from the place`}
           sx={{
             p: 0, border: 2, borderColor: chosen ? 'primary.main' : 'transparent', borderRadius: 1,
             cursor: 'pointer', display: 'block', bgcolor: 'transparent',
@@ -51,16 +51,16 @@ function Tile({ picture, chosen, onPick }: { picture: NearbyPicture; chosen: boo
   );
 }
 
-export function CommonsNearbyPicker({ locationId, chosenUrl, onPick }: {
-  locationId: number;
+export function CommonsNearbyPicker({ placeId, chosenUrl, onPick }: {
+  placeId: number;
   /** The address the form holds now, which marks a tile as the one picked. */
   chosenUrl: string;
   onPick: (picture: NearbyPicture) => void;
 }) {
   const [open, setOpen] = useState(false);
   const nearby = useQuery({
-    queryKey: queryKeys.experience.nearbyPictures(locationId),
-    queryFn: () => getNearbyPictures(locationId),
+    queryKey: queryKeys.experience.nearbyPictures(placeId),
+    queryFn: () => getNearbyPictures(placeId),
     enabled: open,
     staleTime: 600_000,
     retry: false,
@@ -88,7 +88,7 @@ export function CommonsNearbyPicker({ locationId, chosenUrl, onPick }: {
   if (pictures.length === 0) {
     return (
       <Typography variant="caption" color="text.secondary">
-        No picture on Wikimedia Commons is geotagged within {radiusM} m of this point.
+        No picture on Wikimedia Commons is geotagged within {radiusM} m of this place.
       </Typography>
     );
   }

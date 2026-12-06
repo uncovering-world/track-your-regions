@@ -117,26 +117,29 @@ export function uncontested(group: readonly Candidate[]): Candidate[] {
   const points = new Map<number, number>();
   const items = new Map<string, number>();
   for (const candidate of group) {
-    points.set(candidate.locationId, (points.get(candidate.locationId) ?? 0) + 1);
+    points.set(candidate.recordId, (points.get(candidate.recordId) ?? 0) + 1);
     items.set(candidate.item, (items.get(candidate.item) ?? 0) + 1);
   }
-  return group.filter(candidate => points.get(candidate.locationId) === 1 && items.get(candidate.item) === 1);
+  return group.filter(candidate => points.get(candidate.recordId) === 1 && items.get(candidate.item) === 1);
 }
 
-/** The candidates by point, in the order the server gave them: the source's order of points, the better candidate first. */
-function byPoint(candidates: readonly Candidate[]): Array<{ locationId: number; candidates: Candidate[] }> {
+/** What a candidate is named by, and an answer names: its component's record and the item (#2652). */
+export const candidateKey = (candidate: Pick<Candidate, 'recordId' | 'item'>) => `${candidate.recordId}:${candidate.item}`;
+
+/** The candidates by component, in the order the server gave them: the source's order of components, the better candidate first. */
+function byPoint(candidates: readonly Candidate[]): Array<{ recordId: number; placeId: number; candidates: Candidate[] }> {
   const groups = new Map<number, Candidate[]>();
   for (const candidate of candidates) {
-    groups.set(candidate.locationId, [...(groups.get(candidate.locationId) ?? []), candidate]);
+    groups.set(candidate.recordId, [...(groups.get(candidate.recordId) ?? []), candidate]);
   }
-  return [...groups].map(([locationId, ofPoint]) => ({ locationId, candidates: ofPoint }));
+  return [...groups].map(([recordId, ofPoint]) => ({ recordId, placeId: ofPoint[0].placeId, candidates: ofPoint }));
 }
 
 /** What the map reads for a candidate: its component, and the item beside it where the item's position is known. */
 function focusOf(candidate: Candidate): MapFocus | null {
   if (candidate.latitude == null || candidate.longitude == null) return null;
   const point = {
-    locationId: candidate.locationId, name: candidate.pointName ?? 'The component',
+    placeId: candidate.placeId, name: candidate.pointName ?? 'The component',
     latitude: candidate.latitude, longitude: candidate.longitude,
   };
   const located = candidate.itemLatitude != null && candidate.itemLongitude != null;
@@ -246,20 +249,20 @@ export function ComponentItemsCard({ item, onDone }: {
   onDone: (message?: string) => void;
 }) {
   const candidates = item.component_items ?? [];
-  const [answers, setAnswers] = useState<Record<number, Answer>>({});
+  const [answers, setAnswers] = useState<Record<string, Answer>>({});
   // Only this site's candidates: the server leaves another site's out without a word (#1397).
   const answered = candidates
-    .filter(candidate => answers[candidate.proposalId] !== undefined)
-    .map(candidate => ({ proposalId: candidate.proposalId, answer: answers[candidate.proposalId] }));
+    .filter(candidate => answers[candidateKey(candidate)] !== undefined)
+    .map(candidate => ({ recordId: candidate.recordId, item: candidate.item, answer: answers[candidateKey(candidate)] }));
   // A candidate a curator confirmed and took back (#1336) is neither button's:
   // the batch that confirmed it in haste must not confirm it again.
   const exactAll = candidates.filter(candidate => candidate.exact && !candidate.takenBack);
   const points = byPoint(candidates);
   const sitePoints = useMemo(() => item.site_points ?? [], [item.site_points]);
-  const pointOf = (locationId: number) => sitePoints.find(p => p.locationId === locationId);
+  const pointOf = (placeId: number) => sitePoints.find(p => p.placeId === placeId);
   // The candidate the map reads: the one the curator picked, none until then (#1691).
-  const [picked, setPicked] = useState<number | null>(null);
-  const pickedCandidate = candidates.find(c => c.proposalId === picked);
+  const [picked, setPicked] = useState<string | null>(null);
+  const pickedCandidate = candidates.find(c => candidateKey(c) === picked);
   const focus = useMemo(() => (pickedCandidate ? focusOf(pickedCandidate) : null), [pickedCandidate]);
 
   // The same search the admin panel runs, narrowed to this site (#1429), and
@@ -292,28 +295,28 @@ export function ComponentItemsCard({ item, onDone }: {
   // by the candidates too: a judgement is about the candidates it was asked
   // for, and a card showing new ones asks again.
   const { data: judged } = useQuery({
-    queryKey: queryKeys.experience.componentItemSuggestions(item.id, JSON.stringify(candidates.map(c => c.proposalId))),
+    queryKey: queryKeys.experience.componentItemSuggestions(item.id, JSON.stringify(candidates.map(candidateKey))),
     queryFn: () => suggestComponentItems(item.id),
     staleTime: 300_000,
     retry: false,
   });
-  const judgementOf = (proposalId: number) => judged?.suggestions.find(one => one.proposalId === proposalId);
+  const judgementOf = (key: string) => judged?.suggestions.find(one => candidateKey(one) === key);
   const sureAll = candidates.filter(candidate => {
     if (candidate.takenBack) return false;
-    const judgement = judgementOf(candidate.proposalId);
+    const judgement = judgementOf(candidateKey(candidate));
     return judgement?.judgement === 'same' && judgement.confidence >= JEV_SURE;
   });
   // Contested over both buttons' candidates at once: an exact candidate and a
   // sure one for the same point would otherwise undo each other, button by button.
-  const offered = new Set(uncontested([...new Set([...exactAll, ...sureAll])]).map(candidate => candidate.proposalId));
-  const exact = exactAll.filter(candidate => offered.has(candidate.proposalId));
-  const sure = sureAll.filter(candidate => offered.has(candidate.proposalId));
-  const exactLeft = exact.filter(candidate => answers[candidate.proposalId] !== 'accepted').length;
-  const sureLeft = sure.filter(candidate => answers[candidate.proposalId] !== 'accepted').length;
+  const offered = new Set(uncontested([...new Set([...exactAll, ...sureAll])]).map(candidateKey));
+  const exact = exactAll.filter(candidate => offered.has(candidateKey(candidate)));
+  const sure = sureAll.filter(candidate => offered.has(candidateKey(candidate)));
+  const exactLeft = exact.filter(candidate => answers[candidateKey(candidate)] !== 'accepted').length;
+  const sureLeft = sure.filter(candidate => answers[candidateKey(candidate)] !== 'accepted').length;
 
-  const set = (proposalId: number, answer: Answer | undefined) => setAnswers(previous => {
+  const set = (key: string, answer: Answer | undefined) => setAnswers(previous => {
     const next = { ...previous };
-    if (answer === undefined) delete next[proposalId]; else next[proposalId] = answer;
+    if (answer === undefined) delete next[key]; else next[key] = answer;
     return next;
   });
   // A component is one item and an item one component: confirming a candidate
@@ -322,14 +325,14 @@ export function ComponentItemsCard({ item, onDone }: {
   const confirm = (candidate: Candidate) => setAnswers(previous => {
     const next = { ...previous };
     for (const other of candidates) {
-      if (other.proposalId !== candidate.proposalId && next[other.proposalId] === 'accepted'
-        && (other.locationId === candidate.locationId || other.item === candidate.item)) delete next[other.proposalId];
+      if (candidateKey(other) !== candidateKey(candidate) && next[candidateKey(other)] === 'accepted'
+        && (other.recordId === candidate.recordId || other.item === candidate.item)) delete next[candidateKey(other)];
     }
-    next[candidate.proposalId] = 'accepted';
+    next[candidateKey(candidate)] = 'accepted';
     return next;
   });
   const answer = (candidate: Candidate, next: Answer | undefined) => (
-    next === 'accepted' ? confirm(candidate) : set(candidate.proposalId, next)
+    next === 'accepted' ? confirm(candidate) : set(candidateKey(candidate), next)
   );
   const confirmExact = () => { for (const candidate of exact) confirm(candidate); };
   const confirmSure = () => { for (const candidate of sure) confirm(candidate); };
@@ -369,32 +372,32 @@ export function ComponentItemsCard({ item, onDone }: {
         <Stack spacing={1.5}>
           {points.map(point => {
             const [first] = point.candidates;
-            const reading = pickedCandidate?.locationId === point.locationId;
+            const reading = pickedCandidate?.recordId === point.recordId;
             return (
               // A part-card of the site, as a work is of its venue; its stripe says which one the map reads.
               <Box
-                key={point.locationId}
+                key={point.recordId}
                 sx={{
                   border: 1, borderColor: 'divider', borderLeft: '3px solid', borderRadius: 1, px: 1.5, py: 1,
                   borderLeftColor: reading ? 'primary.main' : 'divider',
                 }}
               >
                 <Stack direction="row" spacing={1.25} alignItems="flex-start">
-                  <PartPicture point={pointOf(point.locationId)} />
+                  <PartPicture point={pointOf(point.placeId)} />
                   <Box sx={{ flex: 1, minWidth: 0 }}>
                     <Stack direction="row" spacing={1} alignItems="baseline" flexWrap="wrap">
-                      <Typography variant="subtitle2">{first.pointName ?? `Point #${point.locationId}`}</Typography>
+                      <Typography variant="subtitle2">{first.pointName ?? `Component #${point.recordId}`}</Typography>
                       {first.pointRef && <Typography variant="caption" color="text.secondary">{first.pointRef}</Typography>}
                     </Stack>
                     {point.candidates.map(candidate => (
                       <CandidateRow
-                        key={candidate.proposalId}
+                        key={candidateKey(candidate)}
                         candidate={candidate}
-                        judgement={judgementOf(candidate.proposalId)}
-                        answer={answers[candidate.proposalId]}
+                        judgement={judgementOf(candidateKey(candidate))}
+                        answer={answers[candidateKey(candidate)]}
                         onAnswer={next => answer(candidate, next)}
-                        onPick={() => setPicked(candidate.proposalId)}
-                        picked={candidate.proposalId === picked}
+                        onPick={() => setPicked(candidateKey(candidate))}
+                        picked={candidateKey(candidate) === picked}
                       />
                     ))}
                   </Box>

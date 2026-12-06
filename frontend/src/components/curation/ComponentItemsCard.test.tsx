@@ -23,31 +23,31 @@ import { ComponentItemsCard } from './ComponentItemsCard';
 const mockedAnswer = answerComponentItems as unknown as ReturnType<typeof vi.fn>;
 const mockedSuggest = suggestComponentItems as unknown as ReturnType<typeof vi.fn>;
 
-const BOLOGA = { locationId: 501, pointName: 'Bologa', pointRef: '1591-005', latitude: 46.8853, longitude: 22.8752, basis: 'near', proposedAt: '2026-10-09T10:00:00.000Z' };
-const BUCIUMI = { locationId: 502, pointName: 'Buciumi', pointRef: '1591-006', latitude: 47.0383, longitude: 23.0581, basis: 'near', proposedAt: '2026-10-09T10:00:00.000Z' };
-const GILAU = { locationId: 503, pointName: 'Gilău', pointRef: '1591-007', latitude: 46.7497, longitude: 23.3906, basis: 'part_of', proposedAt: '2026-10-09T10:00:00.000Z' };
+const BOLOGA = { recordId: 501, placeId: 7501, pointName: 'Bologa', pointRef: '1591-005', latitude: 46.8853, longitude: 22.8752, basis: 'near', proposedAt: '2026-10-09T10:00:00.000Z' };
+const BUCIUMI = { recordId: 502, placeId: 7502, pointName: 'Buciumi', pointRef: '1591-006', latitude: 47.0383, longitude: 23.0581, basis: 'near', proposedAt: '2026-10-09T10:00:00.000Z' };
+const GILAU = { recordId: 503, placeId: 7503, pointName: 'Gilău', pointRef: '1591-007', latitude: 46.7497, longitude: 23.3906, basis: 'part_of', proposedAt: '2026-10-09T10:00:00.000Z' };
 
 const DACIA = {
   id: 9850, external_id: '1591', name: 'Frontiers of the Roman Empire – Dacia', kind_id: 1, kind_name: 'World Heritage Sites',
   missing_since: null, source_membership: 'present', gone: false, kind: 'component-items', proposed: null,
   component_items: [
-    { ...BOLOGA, proposalId: 31, item: 'Q98501', label: 'Castrul Bologa', distanceM: 20, similarity: 1, exact: true, takenBack: false, itemLatitude: 46.8855, itemLongitude: 22.8753, registerCode: 'LMI CJ-I-s-A-07104', registerDisagrees: false },
-    { ...BOLOGA, proposalId: 32, item: 'Q98502', label: 'Turnul Bologa', distanceM: 410, similarity: 0.52, exact: false, takenBack: false, itemLatitude: null, itemLongitude: null, registerCode: 'LMI CJ-II-m-B-07533', registerDisagrees: true },
-    { ...BUCIUMI, proposalId: 33, item: 'Q98503', label: 'Castrul Buciumi', distanceM: 35, similarity: 0.61, exact: false, takenBack: false, itemLatitude: 47.0385, itemLongitude: 23.0583 },
+    { ...BOLOGA, item: 'Q98501', label: 'Castrul Bologa', distanceM: 20, similarity: 1, exact: true, takenBack: false, itemLatitude: 46.8855, itemLongitude: 22.8753, registerCode: 'LMI CJ-I-s-A-07104', registerDisagrees: false },
+    { ...BOLOGA, item: 'Q98502', label: 'Turnul Bologa', distanceM: 410, similarity: 0.52, exact: false, takenBack: false, itemLatitude: null, itemLongitude: null, registerCode: 'LMI CJ-II-m-B-07533', registerDisagrees: true },
+    { ...BUCIUMI, item: 'Q98503', label: 'Castrul Buciumi', distanceM: 35, similarity: 0.61, exact: false, takenBack: false, itemLatitude: 47.0385, itemLongitude: 23.0583 },
     // The fort of Bologa proposed for Buciumi too, from an earlier pass.
-    { ...BUCIUMI, proposalId: 34, item: 'Q98501', label: 'Castrul Bologa', distanceM: 900, similarity: 0.3, exact: false, takenBack: false, itemLatitude: null, itemLongitude: null },
-    { ...GILAU, proposalId: 35, item: 'Q98504', label: 'Kastell Gilău', distanceM: 1334, similarity: 0.36, exact: false, takenBack: false, itemLatitude: null, itemLongitude: null },
+    { ...BUCIUMI, item: 'Q98501', label: 'Castrul Bologa', distanceM: 900, similarity: 0.3, exact: false, takenBack: false, itemLatitude: null, itemLongitude: null },
+    { ...GILAU, item: 'Q98504', label: 'Kastell Gilău', distanceM: 1334, similarity: 0.36, exact: false, takenBack: false, itemLatitude: null, itemLongitude: null },
   ],
   // Every place the site is made of: the three asked about, and Porolissum, which no question names.
   site_points: [
-    { locationId: 501, name: 'Bologa', ref: '1591-005', latitude: 46.8853, longitude: 22.8752, imageUrl: null, imageCredit: null },
+    { placeId: 7501, name: 'Bologa', ref: '1591-005', latitude: 46.8853, longitude: 22.8752, imageUrl: null, imageCredit: null },
     {
-      locationId: 502, name: 'Buciumi', ref: '1591-006', latitude: 47.0383, longitude: 23.0581,
+      placeId: 7502, name: 'Buciumi', ref: '1591-006', latitude: 47.0383, longitude: 23.0581,
       imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Castrul_Buciumi.jpg',
       imageCredit: { author: 'A photographer', license: 'CC BY-SA 4.0', licenseUrl: null, detailsUrl: null },
     },
-    { locationId: 503, name: 'Gilău', ref: '1591-007', latitude: 46.7497, longitude: 23.3906, imageUrl: null, imageCredit: null },
-    { locationId: 504, name: 'Porolissum', ref: '1591-001', latitude: 47.1789, longitude: 23.1564, imageUrl: null, imageCredit: null },
+    { placeId: 7503, name: 'Gilău', ref: '1591-007', latitude: 46.7497, longitude: 23.3906, imageUrl: null, imageCredit: null },
+    { placeId: 7504, name: 'Porolissum', ref: '1591-001', latitude: 47.1789, longitude: 23.1564, imageUrl: null, imageCredit: null },
   ],
 } as unknown as ReviewQueueItem;
 
@@ -123,7 +123,7 @@ describe("a site's candidate component items", () => {
     const client = new QueryClient();
     const MANDELA = {
       ...DACIA, id: 9851, external_id: '1676', name: 'Nelson Mandela Legacy Sites',
-      component_items: [{ ...BOLOGA, locationId: 601, pointName: 'Liliesleaf', pointRef: '1676-007', proposalId: 41, item: 'Q6547813', label: 'Liliesleaf Farm', distanceM: 71, similarity: 1, exact: false, takenBack: false, itemLatitude: null, itemLongitude: null }],
+      component_items: [{ ...BOLOGA, recordId: 601, placeId: 7601, pointName: 'Liliesleaf', pointRef: '1676-007', item: 'Q6547813', label: 'Liliesleaf Farm', distanceM: 71, similarity: 1, exact: false, takenBack: false, itemLatitude: null, itemLongitude: null }],
     } as unknown as ReviewQueueItem;
     const { rerender } = render(
       <QueryClientProvider client={client}><ComponentItemsCard item={DACIA} onDone={vi.fn()} /></QueryClientProvider>,
@@ -136,7 +136,7 @@ describe("a site's candidate component items", () => {
     fireEvent.click(screen.getByRole('button', { name: 'Same place: Liliesleaf Farm' }));
     fireEvent.click(screen.getByRole('button', { name: 'Save 1 answer' }));
 
-    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(9851, [{ proposalId: 41, answer: 'accepted' }]));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(9851, [{ recordId: 601, item: 'Q6547813', answer: 'accepted' }]));
   });
 
   it('confirms every exact match at once and says what landed', async () => {
@@ -149,7 +149,7 @@ describe("a site's candidate component items", () => {
     expect(fortForBuciumi.getAttribute('aria-pressed')).toBe('false');
     fireEvent.click(screen.getByRole('button', { name: 'Save 1 answer' }));
 
-    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(9850, [{ proposalId: 31, answer: 'accepted' }]));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(9850, [{ recordId: 501, item: 'Q98501', answer: 'accepted' }]));
     await waitFor(() => expect(onDone).toHaveBeenCalledWith(
       'Frontiers of the Roman Empire – Dacia: 1 item confirmed (1 with a picture)',
     ));
@@ -173,7 +173,7 @@ describe("a site's candidate component items", () => {
     fireEvent.click(screen.getByRole('button', { name: 'Save 2 answers' }));
 
     await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(9850, [
-      { proposalId: 32, answer: 'accepted' }, { proposalId: 33, answer: 'refused' },
+      { recordId: 501, item: 'Q98502', answer: 'accepted' }, { recordId: 502, item: 'Q98503', answer: 'refused' },
     ]));
     await waitFor(() => expect(onDone).toHaveBeenCalledWith(
       'Frontiers of the Roman Empire – Dacia: 1 item confirmed, 1 candidate turned down',
@@ -274,10 +274,10 @@ describe("Jev's judgement on the card (#1272)", () => {
     mockedSuggest.mockResolvedValue({
       configured: true,
       suggestions: [
-        { proposalId: 31, judgement: 'same', confidence: 0.93 },
-        { proposalId: 32, judgement: 'other', confidence: 0.81 },
+        { recordId: 501, item: 'Q98501', judgement: 'same', confidence: 0.93 },
+        { recordId: 501, item: 'Q98502', judgement: 'other', confidence: 0.81 },
         // A margin of 42 points between its two options: a near coin toss, said as leaning.
-        { proposalId: 33, judgement: 'same', confidence: 0.42 },
+        { recordId: 502, item: 'Q98503', judgement: 'same', confidence: 0.42 },
       ],
     });
   });
@@ -303,7 +303,7 @@ describe("Jev's judgement on the card (#1272)", () => {
     expect(screen.getByRole('button', { name: 'Same place: Castrul Buciumi' }).getAttribute('aria-pressed')).toBe('false');
     fireEvent.click(screen.getByRole('button', { name: 'Save 1 answer' }));
 
-    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(9850, [{ proposalId: 31, answer: 'accepted' }]));
+    await waitFor(() => expect(mockedAnswer).toHaveBeenCalledWith(9850, [{ recordId: 501, item: 'Q98501', answer: 'accepted' }]));
   });
 });
 
@@ -320,9 +320,9 @@ describe('candidates that compete for a point or an item (#1272)', () => {
     mockedSuggest.mockResolvedValue({
       configured: true,
       suggestions: [
-        { proposalId: 35, judgement: 'same', confidence: 0.95 },
-        { proposalId: 33, judgement: 'same', confidence: 0.92 },
-        { proposalId: 34, judgement: 'same', confidence: 0.95 },
+        { recordId: 503, item: 'Q98504', judgement: 'same', confidence: 0.95 },
+        { recordId: 502, item: 'Q98503', judgement: 'same', confidence: 0.92 },
+        { recordId: 502, item: 'Q98501', judgement: 'same', confidence: 0.95 },
       ],
     });
     mockedAnswer.mockResolvedValue({ experienceId: 9850, accepted: 1, refused: 0, pictured: 0 });
@@ -349,7 +349,7 @@ describe('the two one-button confirmations together (#1272)', () => {
     // tower for the same point instead. Each would be uncontested on its own.
     mockedSuggest.mockResolvedValue({
       configured: true,
-      suggestions: [{ proposalId: 32, judgement: 'same', confidence: 0.91 }],
+      suggestions: [{ recordId: 501, item: 'Q98502', judgement: 'same', confidence: 0.91 }],
     });
     renderCard();
 
@@ -371,12 +371,12 @@ describe('a candidate a curator confirmed and took back (#1336)', () => {
     // confirmed it must not confirm it again, so neither button offers it.
     mockedSuggest.mockResolvedValue({
       configured: true,
-      suggestions: [{ proposalId: 31, judgement: 'same', confidence: 0.97 }],
+      suggestions: [{ recordId: 501, item: 'Q98501', judgement: 'same', confidence: 0.97 }],
     });
     const takenBack = {
       ...DACIA,
       component_items: (DACIA.component_items ?? []).map(candidate =>
-        candidate.proposalId === 31 ? { ...candidate, takenBack: true } : candidate),
+        candidate.recordId === 501 && candidate.item === 'Q98501' ? { ...candidate, takenBack: true } : candidate),
     } as ReviewQueueItem;
     render(
       <QueryClientProvider client={new QueryClient()}>

@@ -1,11 +1,13 @@
 import { useState, type ComponentProps } from 'react';
 import type { CurationDialog } from './CurationDialog';
 import type { AddExperienceDialog } from './AddExperienceDialog';
+import type { PinCorrectionDialog } from './PinCorrectionDialog';
 import { lazyChunk } from '../../utils/lazyChunk';
 import { ChunkBoundary } from './ChunkBoundary';
 
 const CurationDialogChunk = lazyChunk(() => import('./CurationDialog').then(m => ({ default: m.CurationDialog })));
 const AddExperienceDialogChunk = lazyChunk(() => import('./AddExperienceDialog').then(m => ({ default: m.AddExperienceDialog })));
+const PinCorrectionDialogChunk = lazyChunk(() => import('./PinCorrectionDialog').then(m => ({ default: m.PinCorrectionDialog })));
 
 /**
  * The curation dialogs, loaded the first time a curator opens one (#643).
@@ -39,6 +41,18 @@ export function LazyAddExperienceDialog(props: ComponentProps<typeof AddExperien
   return (
     <ChunkBoundary>
       <AddExperienceDialogChunk {...props} />
+    </ChunkBoundary>
+  );
+}
+
+/**
+ * `PinCorrectionDialog`, fetched when a curator opens a pin's correction: the
+ * caller mounts it only then, and a visitor never does.
+ */
+export function LazyPinCorrectionDialog(props: ComponentProps<typeof PinCorrectionDialog>) {
+  return (
+    <ChunkBoundary>
+      <PinCorrectionDialogChunk {...props} />
     </ChunkBoundary>
   );
 }

@@ -32,7 +32,7 @@ import { typeWordFor } from '../../utils/experienceTypes';
 import { cardAsksFinds } from '../../utils/placeKinds';
 import { SiteFinds } from '../shared/SiteFinds';
 import { useAuth } from '../../hooks/useAuth';
-import { PinCorrectionDialog } from '../shared/PinCorrectionDialog';
+import { LazyPinCorrectionDialog } from '../shared/lazyCurationDialogs';
 import { WorkPreviewDialog } from '../shared/WorkPreviewDialog';
 import { workToCorrect, type WorkToCorrect } from '../shared/WorkCorrection';
 import { LocationsSection, type PanelLocation } from './LocationsSection';
@@ -378,7 +378,7 @@ export function ExperienceDetailPanel({ experience, onClose, onCurate, onOpenPoi
           />
         )}
         {correcting && (
-          <PinCorrectionDialog
+          <LazyPinCorrectionDialog
             experience={experience}
             pin={correcting}
             onClose={() => setCorrecting(null)}

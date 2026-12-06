@@ -7,15 +7,15 @@
 import { describe, expect, it } from 'vitest';
 import { pairView, POINT_ALONE_ZOOM, type MapFocus, type SitePoint } from './ComponentItemsMap';
 
-const place = (locationId: number, name: string, latitude: number | null, longitude: number | null): SitePoint => ({
-  locationId, name, ref: null, latitude, longitude, imageUrl: null, imageCredit: null,
+const place = (placeId: number, name: string, latitude: number | null, longitude: number | null): SitePoint => ({
+  placeId, name, ref: null, latitude, longitude, imageUrl: null, imageCredit: null,
 });
 
 const KONIAR = place(7258, 'Component of Koniar plateau (including Ochtinská Aragonite Cave)', 48.6646, 20.3092);
 const PLESIVEC = place(7255, 'Component of Plešivec plateau', 48.6116, 20.4334);
 
 const focus = (candidate: MapFocus['candidate']): MapFocus => ({
-  point: { locationId: 7258, name: KONIAR.name ?? '', latitude: 48.6646, longitude: 20.3092 }, candidate,
+  point: { placeId: 7258, name: KONIAR.name ?? '', latitude: 48.6646, longitude: 20.3092 }, candidate,
 });
 
 const CAVE = { label: 'Ochtinská Aragonite Cave', latitude: 48.6647, longitude: 20.3093, distance: '11 m away' };

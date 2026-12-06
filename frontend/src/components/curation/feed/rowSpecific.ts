@@ -218,7 +218,7 @@ export function rowSpecific(row: {
       // "candidate items for 3 components, 4 candidates": how much of the site
       // is asked about, and how much there is to read (#1272).
       const candidates = row.item?.component_items ?? [];
-      const components = new Set(candidates.map(c => c.locationId)).size;
+      const components = new Set(candidates.map(c => c.recordId)).size;
       return `for ${countLabel(components, 'component', 'components')}, ${countLabel(candidates.length, 'candidate', 'candidates')}`;
     }
     case 'merge-proposals': {
