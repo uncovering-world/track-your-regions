@@ -41,7 +41,7 @@ describe('the catalogue assertions as a set', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('holds exactly ten watches, each a count that is expected to be non-zero', () => {
+  it('holds exactly these watches, each a count that is expected to be non-zero', () => {
     // ADR-0022 makes the first a count: a traveller who stood somewhere stood
     // there. The second is #668's anchor rule: a scattered territory's box centre
     // is open water, legitimately, so its rows are a number to watch rather than
@@ -61,10 +61,12 @@ describe('the catalogue assertions as a set', () => {
     // the refill measures them, and a site OpenStreetMap only groups stays a
     // pin until the layer keeps a site relation's members whole. A part's
     // outline held for a person is ADR-0242's: no rule tells which part an
-    // area holding two is, and the card that asks is #2181's.
+    // area holding two is, and the card that asks is #2181's. A source's
+    // coordinate far from the place's is #2652's: the place keeps the one it
+    // holds (#1246), and which of two views is right differs place by place.
     const watches = everyAssertion.filter(a => a.kind === 'watch').map(a => a.id);
     expect(watches).toEqual([
-      'visits-on-places-no-reader-is-shown', 'outlines-disagree', 'outline-only-in-a-site-relation', 'part-outline-held',
+      'coordinate-disagrees-with-a-source', 'visits-on-places-no-reader-is-shown', 'outlines-disagree', 'outline-only-in-a-site-relation', 'part-outline-held',
       'anchor-far-from-its-region',
       'work-makers-unconfirmed', 'archaeology-site-twin-of-a-world-heritage-row',
       'rough-points-with-a-hint', 'rough-points-with-no-hint', 'work-no-offered-place-holds',
