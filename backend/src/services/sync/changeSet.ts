@@ -58,6 +58,14 @@ export interface ExperienceSnapshot {
    */
   shortMovePasses?: boolean;
   /**
+   * On an incoming record: the coordinate is a part's own ground, on the
+   * OpenStreetMap area that names the part by both its component's reference
+   * and its item (`part_named_outline()`, `partNamedGround.ts`), which passes
+   * the gate as `named-object`: two ids agreeing are the part, and a curator
+   * asked about a move onto them could only confirm it.
+   */
+  onNamedObject?: boolean;
+  /**
    * On an incoming record: the closed vocabulary of the kind the run fills
    * (`publicArt/kindRules.ts`), where it declares one. A type that is a word of it is written past
    * the gate (`type-outside-vocabulary`, `type-within-vocabulary`). Absent on a stored row, and
@@ -96,7 +104,9 @@ export type FieldSignificance = 'major' | 'minor';
  * to changes. Those are the classes a visitor sees. A field no reader is shown
  * (`unseen`, ADR-0139: its mark in `@tyr/shared/placeFields`), and a text
  * rewritten only in its typesetting (`typography`, ADR-0139: `sameTypography`)
- * pass too, and so does a coordinate moved a short way (`short-move`, ADR-0140).
+ * pass too, and so does a coordinate moved a short way (`short-move`, ADR-0140),
+ * and a part's coordinate onto the object that names it by two ids
+ * (`named-object`, ADR-0242).
  * A view of the place's periods that only fills in what the place holds
  * passes as well (`first-date`, ADR-0217 decision 3), decided by
  * `lifetimeWrites.ts`, and so does a list of makers where the place shows
@@ -105,7 +115,7 @@ export type FieldSignificance = 'major' | 'minor';
  */
 export const GATE_PASSES = [
   'qualifier', 'same-file-credit', 'remeasured', 'own-item', 'first-subtitle', 'type-outside-vocabulary',
-  'type-within-vocabulary', 'unseen', 'typography', 'short-move', 'first-date', 'first-makers',
+  'type-within-vocabulary', 'unseen', 'typography', 'short-move', 'first-date', 'first-makers', 'named-object',
 ] as const;
 export type GatePass = (typeof GATE_PASSES)[number];
 
@@ -565,6 +575,7 @@ export function passingMetadataKeys(
  * gate, recorded rather than asked. A short move (`shortMovePasses`,
  * ADR-0140) passes the gate as `short-move`; the distance is checked here too,
  * so the write, which follows this diff (`passingColumns`), and the record agree.
+ * A part's coordinate on the object that names it passes as `named-object`.
  */
 function locationDiff(before: ExperienceSnapshot, incoming: ExperienceSnapshot): RawDiff | null {
   if (before.noCoordinate) return null;
@@ -578,6 +589,7 @@ function locationDiff(before: ExperienceSnapshot, incoming: ExperienceSnapshot):
     ...(incoming.locationIsAnchor ? { pastTheGate: true } : {}),
     ...(!incoming.locationIsAnchor && incoming.shortMovePasses && moved < SHORT_MOVE_METERS
       ? { passedTheGate: 'short-move' as const } : {}),
+    ...(!incoming.locationIsAnchor && incoming.onNamedObject ? { passedTheGate: 'named-object' as const } : {}),
   };
 }
 
