@@ -67,6 +67,17 @@ describe("a site's candidate component items", () => {
     mockedSuggest.mockResolvedValue({ configured: false, suggestions: [] });
   });
 
+  it("wraps a candidate's answers under it where the card is too narrow for both, so nothing leaves it (#2735)", () => {
+    renderCard();
+    const answers = screen.getByRole('button', { name: 'Same place: Castrul Buciumi' }).parentElement!;
+    const row = answers.parentElement!;
+    const body = row.firstElementChild as HTMLElement;
+    expect(getComputedStyle(row).flexWrap).toBe('wrap');
+    expect(getComputedStyle(answers).flexWrap).toBe('wrap');
+    expect(body).toHaveTextContent('Castrul Buciumi');
+    expect(getComputedStyle(body).flexBasis).toBe('16rem');
+  });
+
   it('lists the candidates under their points with why each was found, and saves nothing until something is answered', () => {
     renderCard();
 
