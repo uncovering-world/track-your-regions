@@ -30,8 +30,11 @@
  *    line decides;
  * 7. reads the outline of each World Heritage site from the areas tagged
  *    with its number and of each square from the areas carrying its item
- *    (`surfaced`), and places every place an outline decides
- *    (`services/sync/osm/siteOutlines.ts`, ADR-0232 decision 2).
+ *    (`surfaced`) (`services/sync/osm/siteOutlines.ts`, ADR-0232 decision 2),
+ *    and of each part of a serial site, which holds none of its own
+ *    (`services/sync/osm/partOutlines.ts`, ADR-0242), moves a part onto the
+ *    object that names it by its reference and its item, and places every
+ *    place an outline decides.
  *
  * An object the catalogue names may since have been deleted from OSM or
  * redrawn under another id. `osmium getid` then exits 1 and names it; the
@@ -57,6 +60,7 @@ import { currentLayerRules, LAYER_STYLE } from './layerRules.js';
 import { refillRegionShapes } from './layerShapes.js';
 import { placedByLines, writeLines } from '../../../db/pathWriter.js';
 import { BRIDGES_SOURCE_ID } from '../../sync/bridges/source.js';
+import { readPartOutlines } from '../../sync/osm/partOutlines.js';
 import { placedByOutlines, writeSiteOutlines } from '../../sync/osm/siteOutlines.js';
 import { writeStreetLines } from '../../sync/osm/streetLines.js';
 import { assignRegionsForExperiences, worldViewsWithGeometry } from '../../sync/regionAssignmentService.js';
@@ -336,12 +340,14 @@ async function linesFrom(currentTo: string, options: LayerBuildOptions): Promise
 }
 
 /**
- * Read the outlines of the World Heritage sites and the squares from the
- * layer just swapped in, current to `currentTo`, then place every place an
- * outline decides (`placedByOutlines`), and say what happened. As for the
- * lines, the layer stands whether or not either step succeeds, and a failure
- * is a note on the build: outlines left as they were are read again by the
- * next build.
+ * Read the outlines of the World Heritage sites and the squares, and of each
+ * part of a serial site (ADR-0242), from the layer just swapped in, current to
+ * `currentTo`, letting a part whose point an outline decides follow it
+ * (`readPartOutlines`); then place every place an outline decides
+ * (`placedByOutlines`) and every part that followed, and say what
+ * happened. As for the lines, the layer stands whether or not either step
+ * succeeds, and a failure is a note on the build: outlines left as they were
+ * are read again by the next build.
  */
 async function outlinesFrom(currentTo: string, options: LayerBuildOptions): Promise<string> {
   options.onPhase('Reading the outlines of the World Heritage sites and the squares...');
@@ -353,9 +359,19 @@ async function outlinesFrom(currentTo: string, options: LayerBuildOptions): Prom
   } catch (error) {
     options.onNote?.(`the outlines of the World Heritage sites and the squares were not read from this layer, and their places keep the last build's: ${error instanceof Error ? error.message : String(error)}`);
   }
+  options.onPhase('Reading the outlines of the parts of serial World Heritage sites...');
+  let parts: number[] = [];
+  try {
+    const written = await readPartOutlines(new Date(currentTo));
+    parts = written.followed;
+    read += `. ${written.held.toLocaleString('en')} parts of serial sites hold an outline, `
+      + `and ${written.changed.length.toLocaleString('en')} of them changed`;
+  } catch (error) {
+    options.onNote?.(`the outlines of the parts of serial World Heritage sites were not read from this layer, and their places keep the last build's: ${error instanceof Error ? error.message : String(error)}`);
+  }
   options.onPhase('Placing the places their outlines decide...');
   try {
-    const places = await placedByOutlines();
+    const places = [...new Set([...await placedByOutlines(), ...parts])].sort((a, b) => a - b);
     if (places.length > 0) {
       for (const worldView of await worldViewsWithGeometry()) await assignRegionsForExperiences(places, worldView);
     }

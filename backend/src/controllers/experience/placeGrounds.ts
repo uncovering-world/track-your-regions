@@ -1,9 +1,9 @@
 /**
  * The ground a map draws an area or a line as (ADR-0218 decision 5, #2652): its
  * outline or its line, from the zoom at which it reads on screen, and the pin it
- * stands at below that zoom. And the outline of a serial object drawn under its
- * parts' pins from its zoom, with no pin of its own (ADR-0239): the Berlin
- * Modernism Housing Estates.
+ * stands at below that zoom. A serial object has none: each of its places is
+ * drawn as its own, keyed by the place's id (ADR-0242), so each of the Berlin
+ * Modernism Housing Estates is hovered, chosen and ticked as itself.
  *
  * Read in two halves (ADR-0241). A region's points read carries where each
  * place stands, from which zoom it is drawn and the frame a fly-to fits
@@ -19,7 +19,7 @@ import type { DrawnGround, GroundShape, PlaceGround } from '../../api/responses/
 import { pool } from '../../db/index.js';
 import { bboxIntersectsSql, type Bbox } from '../../db/bboxEnvelopes.js';
 import { overPlacePins } from '../../db/placePins.js';
-import { drawsItsGroundSql, hasPinSql, shownByPartsSql } from '../../db/readerPredicates.js';
+import { standsOnGroundSql } from '../../db/readerPredicates.js';
 import { regionPinDrawnSql, regionPlacesWith } from './regionPlaces.js';
 
 interface GroundRow {
@@ -67,19 +67,14 @@ const FRAME_HALF_PIXELS = 2048;
  */
 const GROUND_VERTEX_BUDGET = 800;
 
-/** The outline or line a place is drawn as: its own ground, or a serial object's outline (ADR-0239). */
-const DRAWN_SQL = `CASE WHEN ${shownByPartsSql('e')} THEN e.boundary ELSE ground_drawn(e.shape, e.boundary, e.path) END`;
-
 /**
  * The outline or line a place is drawn as, and the frame it is cut by, as the
  * lateral joins of a read over `experiences e`: `g.drawn`, and `f.box`, the
- * frame, which a serial object, holding no `extent`, takes from its outline's
- * own box.
+ * frame.
  */
 const GROUND_JOINS = `
-      CROSS JOIN LATERAL (SELECT ${DRAWN_SQL} AS drawn) g
-      CROSS JOIN LATERAL (SELECT b.box, cos(radians((b.box[2] + b.box[4]) / 2)) AS cos_lat
-                            FROM (SELECT COALESCE(e.extent, ground_extent(g.drawn)) AS box) b) f`;
+      CROSS JOIN LATERAL (SELECT ground_drawn(e.shape, e.boundary, e.path) AS drawn) g
+      CROSS JOIN LATERAL (SELECT e.extent AS box, cos(radians((e.extent[2] + e.extent[4]) / 2)) AS cos_lat) f`;
 
 /**
  * The outline or line as GeoJSON, sent lighter than the layer read it and
@@ -113,7 +108,7 @@ function groundShapeSql(cut: number, halfPixels: number, budget: number): string
 }
 
 /**
- * The ground of each of `placeIds` drawn from a zoom (`drawsItsGroundSql`),
+ * The ground of each of `placeIds` that stands on one (`standsOnGroundSql`),
  * keyed by the place's id as JSON carries it, without its outline or line: a
  * region's points read sends where each stands, from which zoom it is drawn
  * and the frame a fly-to fits, and the map reads the outline or line itself
@@ -123,13 +118,12 @@ export async function groundsOf(placeIds: readonly number[]): Promise<Record<str
   if (placeIds.length === 0) return {};
   const { rows } = await pool.query<GroundRow>(
     `SELECT e.id, e.shape,
-            CASE WHEN ${hasPinSql('e')} THEN json_build_array(ST_X(e.pin), ST_Y(e.pin)) END AS pin,
+            json_build_array(ST_X(e.pin), ST_Y(e.pin)) AS pin,
             e.extent,
             e.shape_min_zoom
        FROM experiences e
       WHERE e.id = ANY($1::int[])
-        AND ${drawsItsGroundSql('e')}
-        AND (${DRAWN_SQL}) IS NOT NULL`,
+        AND ${standsOnGroundSql('e')}`,
     [placeIds],
   );
   const grounds: Record<string, PlaceGround> = {};
@@ -149,14 +143,14 @@ export async function drawnGroundsOf(placeIds: readonly number[]): Promise<Recor
   if (placeIds.length === 0) return {};
   const { rows } = await pool.query<GroundRow & { geometry: GroundShape }>(
     `SELECT e.id, e.shape,
-            CASE WHEN ${hasPinSql('e')} THEN json_build_array(ST_X(e.pin), ST_Y(e.pin)) END AS pin,
+            json_build_array(ST_X(e.pin), ST_Y(e.pin)) AS pin,
             e.extent,
             e.shape_min_zoom,
             ${groundShapeSql(2, 3, 4)} AS geometry
        FROM experiences e
        ${GROUND_JOINS}
       WHERE e.id = ANY($1::int[])
-        AND ${drawsItsGroundSql('e')}
+        AND ${standsOnGroundSql('e')}
         AND g.drawn IS NOT NULL`,
     [placeIds, halfPixelAt(FINEST_CUT_ZOOM), FRAME_HALF_PIXELS, GROUND_VERTEX_BUDGET],
   );
@@ -184,7 +178,8 @@ export interface GroundsInView {
 /**
  * The outline or line of each place a region's points read answers for
  * (`regionPinDrawnSql`) that is drawn as its ground at `zoom` and meets the
- * box, keyed by the place's id (ADR-0241). A place drawn from a later zoom is
+ * box, keyed by the id of the place the pin is (ADR-0241): the place's own, or
+ * one of a whole's places, drawn as its own ground (ADR-0242). A place drawn from a later zoom is
  * a pin there and sends nothing. Each is cut by half a pixel at the next whole
  * zoom, the finest the map draws at before it asks again, so a park seen whole
  * from zoom 9 is not sent with the vertices of its fence; from zoom 17 on it is
@@ -199,11 +194,11 @@ export async function groundShapesInView(
   const { rows } = await pool.query<{ id: number; geometry: GroundShape }>(
     `${regionPlacesWith(includeChildren)},
       -- The places drawn as their ground at this zoom, asked as the pins the
-      -- map draws them by, on both arms (ADR-0100).
+      -- map draws, on both arms (ADR-0100): a place's own, and a whole's places.
       drawn_here AS MATERIALIZED (
         ${overPlacePins(arm => `
-        SELECT ${arm.placeId} AS place_id FROM ${arm.from}
-         WHERE ${drawsItsGroundSql('e')} AND e.shape_min_zoom <= $2
+        SELECT ${arm.pin}.id AS place_id FROM ${arm.from}
+         WHERE ${standsOnGroundSql(arm.pin)} AND ${arm.pin}.shape_min_zoom <= $2
            AND ${regionPinDrawnSql(arm)}`)}
       )
       SELECT e.id, ${groundShapeSql(3, 4, 5)} AS geometry

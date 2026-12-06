@@ -173,9 +173,12 @@ export async function getRegionExperienceLocations(
   }
 
   // An area or a line standing on its own outline or line is drawn as it from
-  // its zoom, and at its pin below it (#2652). Its outline or line itself is
-  // read for the view the map is drawing (`getRegionGrounds`, ADR-0241).
-  return { locationsByExperience, groundsByExperience: await groundsOf(Object.keys(locationsByExperience).map(Number)) };
+  // its zoom, and at its pin below it (#2652), whether it is the object or one
+  // of a whole's places (ADR-0242), so keyed by the place the pin is. Its
+  // outline or line itself is read for the view the map is drawing
+  // (`getRegionGrounds`, ADR-0241).
+  const pinned = new Set(result.rows.map(row => row.id));
+  return { locationsByExperience, groundsByExperience: await groundsOf([...pinned]) };
 }
 
 // =============================================================================
@@ -253,8 +256,11 @@ export async function getExperienceLocations(
 
   // A crowded-out place's card is read here, not in its region's batch, and
   // the map draws it as its outline or line all the same (#2652): one place,
-  // so with its outline or line, cut for every zoom.
-  const ground = (await drawnGroundsOf([experienceId]))[experienceId];
+  // so with its outline or line, cut for every zoom, and its parts each on
+  // their own (ADR-0242).
+  const parts = locations.filter(loc => loc.is_part && loc.id !== experienceId).map(loc => loc.id);
+  const drawn = await drawnGroundsOf([experienceId, ...parts]);
+  const { [experienceId]: ground, ...partGrounds } = drawn;
   return {
     experienceId,
     experienceName: expResult.rows[0].name,
@@ -262,6 +268,7 @@ export async function getExperienceLocations(
     totalLocations: locations.length,
     regionId,
     ...(ground ? { ground } : {}),
+    ...(Object.keys(partGrounds).length > 0 ? { partGrounds } : {}),
   };
 }
 

@@ -546,7 +546,7 @@
   {
    "table": "record_geometries",
    "writer": "db/recordGeometryWriter.ts",
-   "when": "Archaeology's run's write of the dig outline it read, under the place's lock, and the layer build's write of the lines of Bridges & engineering marvels and of the outlines of World Heritage sites and squares, locking the places it writes"
+   "when": "Archaeology's run's write of the dig outline it read, under the place's lock, and the layer build's write of the lines of Bridges & engineering marvels and of the outlines of World Heritage sites and squares and of the parts of serial sites on their records in the site, locking the places it writes"
   },
   {
    "table": "experience_regions",

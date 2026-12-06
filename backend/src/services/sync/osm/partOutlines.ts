@@ -1,0 +1,357 @@
+/**
+ * Each part of a serial World Heritage site outlined as itself (ADR-0242),
+ * read from the OpenStreetMap layer after each swap onto the part's record in
+ * its site (source World Heritage components, ADR-0198), beside the site
+ * outlines (`siteOutlines.ts`). A serial site holds no outline: the Berlin
+ * Modernism Housing Estates are seven estates, each drawn, hovered and ticked
+ * as itself.
+ *
+ * A part takes its outline by this order of trust, the first that gives one:
+ *
+ * 1. **Its reference and its item agree**: an area tagged with the component's
+ *    reference exactly (`ref:whc=456-007`, never the `bis` of a `ter`) that
+ *    carries the part's own Wikidata item too, at any distance. The list's
+ *    point is what is wrong then: Thessaloniki's Panagia Chalkeon stands 1.5 km
+ *    from the point the list gives it, on way 50445383. The part's point moves
+ *    onto the object (`followTheirPoints`, `db/partFieldsWriter.ts`).
+ * 2. **Its reference**, on an area within `PART_REACH_M` of the part's pin and
+ *    nearer to it than to any other part: a mapper's numbering off by one
+ *    names the neighbour, which stands nearer.
+ * 3. **The site's own areas**, those tagged with the site's number, each
+ *    polygon of each object apart: the one holding this part's pin alone, or
+ *    holding none and nearest to it within the reach, with no other part about
+ *    as near. Trier's Cathedral and Liebfrauenkirche touch and stay two;
+ *    Siemensstadt takes its three pieces; the German mine buildings tagged
+ *    with Mount Wuyi's number, 8,940 km away, are no part's. A polygon over
+ *    twice the area the part's own item draws is not its ground
+ *    (`PART_OVER_ITS_ITEM`: Werrikimbe is its park, not the parks beside it).
+ *    A polygon the part is only nearest to is its own when it is a piece of an
+ *    object another piece of which holds its pin, or when it covers a quarter
+ *    of its item's area at least (`PART_UNDER_ITS_ITEM`), or, where no item
+ *    draws an area, when it lies within its own reach of the pin
+ *    (`PART_PIECE_REACH_M`): Mount Wuyi's second part is no 1.6 ha piece
+ *    794 m off. The catalogue holds no inscribed area of a component, so a
+ *    part no item draws is bounded by the site's property alone.
+ * 4. **Its item**, on an area within the reach that is no administrative or
+ *    cadastral boundary: Britz's Hufeisensiedlung is way 256541563 by
+ *    Q644490, which carries no reference; Pingyao's county is never Pingyao.
+ *
+ * An area that holds another part's pin is never one part's at any tier, unless
+ * that part stands on an outline of its own inside it, which is drawn above it:
+ * Pompeii's area around the Villa dei Misteri, once the Villa holds its own.
+ * Such an area, and an area tagged with one of the part's ids alone that lies
+ * past the reach, is held for a person (`PART_OUTLINES_HELD_SQL`, the check
+ * `part-outline-held`). An outline over three times the site's inscribed
+ * property is no part's (`outline_over_the_property()`), as it is no site's.
+ *
+ * The views are written by `db/recordGeometryWriter.ts`; whether a part then
+ * gives up its coordinate for its outline is `place_ground()`'s, and its
+ * regions follow from it as every place's do (`placedByOutlines`).
+ */
+
+import { inTransaction, pool } from '../../../db/index.js';
+import { lockExperience } from '../../../db/experienceWriter.js';
+import {
+  COMPONENT_SOURCE_ID, MEMBERSHIPS, membershipAdmittedInKindSql, partRecordSql, WORLD_HERITAGE_SOURCE_ID,
+} from '../../../db/membership.js';
+import { followTheirPoints, partFollowsSql } from '../../../db/partFieldsWriter.js';
+import { hasPinSql } from '../../../db/readerPredicates.js';
+import { writeRecordViews, type ViewsWritten } from '../../../db/recordGeometryWriter.js';
+import { isAreaSql, objectRefSql } from './siteOutlines.js';
+
+/** How far from a part's pin an area may lie and still be its own: an outline's reach (`outline_reaches_place()`). */
+export const PART_REACH_M = 1000;
+
+/**
+ * How far a second part is measured from a polygon for the tie: one and a
+ * half times the reach plus 50 m, so a part 1,050 m off still ties one 950 m
+ * off, though only the first may win the polygon.
+ */
+const PART_TIE_REACH_M = 1.5 * PART_REACH_M + 50;
+
+/**
+ * How many times the area the part's own item draws a polygon of the site may
+ * cover and still be the part's: relation 361693 draws Werrikimbe with the
+ * parks beside it, 100,767 ha against the park's 35,066 (2.9 times), while
+ * every other polygon holding a part's pin is under 1.6 times its item's.
+ */
+export const PART_OVER_ITS_ITEM = 2;
+
+/**
+ * The share of the area the part's own item draws below which a polygon of the
+ * site the part is only nearest to is a piece of it, never its ground:
+ * Hattusa's 11.7 ha piece against its 59.5 ha city, Cerveteri's tombs against
+ * the Banditaccia's 40 ha.
+ */
+export const PART_UNDER_ITS_ITEM = 0.25;
+
+/**
+ * Where the catalogue knows no area of the part, how near a polygon it is only
+ * nearest to must lie to be its own: within this, or within twice the
+ * polygon's own radius, farther than which the pin stands for more than the
+ * piece. Mount Wuyi's second part is no 1.6 ha piece 794 m off; a wooden
+ * church is its own building 9 m from the list's point.
+ */
+export const PART_PIECE_REACH_M = 100;
+
+/** The layer object `o` is a boundary drawn for administration, never a place: Pingyao's county, Staré Město's cadastral area. */
+const ADMINISTRATIVE_SQL = `(o.tags ? 'admin_level' OR COALESCE(o.tags->>'boundary' IN ('administrative', 'cadastral'), false))`;
+
+/**
+ * Whether the area `geom` holds the pin of `x`, a part of the same site, as
+ * that part's: not where `x` stands on an outline of its own lying inside the
+ * area, a smaller place drawn above it.
+ */
+function holdsPinOfSql(geom: string, x: string): string {
+  return `(ST_Covers(${geom}, ${x}.pin)
+           AND NOT (${x}.own IS NOT NULL AND ST_CoveredBy(${x}.own, ${geom}) AND ST_Area(${x}.own) < ST_Area(${geom})))`;
+}
+
+/**
+ * The statement's common part, over the layer in place. It yields `parts` (each part's record in its site, with the part's pin),
+ * `judged` (each area tagged with a part's reference or carrying its item,
+ * with what it holds of the other parts) and `given` (each polygon of the
+ * site's own areas, with the parts whose pins it holds and the parts within
+ * the tie's reach by distance, of which only one within the reach may win it).
+ */
+const PART_AREAS_SQL = `
+  sites AS MATERIALIZED (
+    SELECT DISTINCT ON (m.experience_id) m.experience_id AS whole_id, m.external_id AS whc, i.area_ha
+      FROM ${MEMBERSHIPS} m LEFT JOIN record_heritage_inscriptions i ON i.record_id = m.id
+     WHERE m.source_id = ${WORLD_HERITAGE_SOURCE_ID} AND ${membershipAdmittedInKindSql('m')} AND m.external_id ~ '^[0-9]+$'
+       AND EXISTS (SELECT 1 FROM experience_parts its_parts WHERE its_parts.whole_id = m.experience_id)
+     ORDER BY m.experience_id, m.id),
+  pins AS MATERIALIZED (
+    SELECT ep.whole_id, pe.id AS part_id, pe.pin,
+           CASE WHEN ST_Covers(pe.boundary, pe.pin) THEN pe.boundary END AS own
+      FROM experience_parts ep JOIN experiences pe ON pe.id = ep.part_id
+     WHERE ep.whole_id IN (SELECT whole_id FROM sites)
+       AND ${hasPinSql('pe')} AND pe.merged_into_id IS NULL AND NOT pe.gone),
+  parts AS MATERIALIZED (
+    SELECT r.id AS record_id, r.whole_id, r.experience_id AS part_id, r.external_id AS ref,
+           COALESCE(r.wikidata_items, '{}') AS items, x.pin
+      FROM ${MEMBERSHIPS} r JOIN pins x ON x.whole_id = r.whole_id AND x.part_id = r.experience_id
+     WHERE r.source_id = ${COMPONENT_SOURCE_ID} AND r.whole_id <> r.experience_id),
+  objects AS MATERIALIZED (
+    SELECT p.record_id, p.whole_id, p.part_id, p.pin, 'ref' AS by, ${objectRefSql('o')} AS ref, o.geom,
+           'ref:whc=' || p.ref || CASE WHEN o.wikidata = ANY (p.items) THEN ' wikidata=' || o.wikidata ELSE '' END AS tag
+      FROM parts p JOIN osm_objects o ON o.tags ? 'ref:whc' AND o.tags->>'ref:whc' = p.ref
+     WHERE ${isAreaSql('o')}
+    UNION ALL
+    SELECT p.record_id, p.whole_id, p.part_id, p.pin, 'item', ${objectRefSql('o')}, o.geom, 'wikidata=' || o.wikidata
+      FROM parts p JOIN osm_objects o ON o.wikidata = ANY (p.items)
+     WHERE ${isAreaSql('o')} AND NOT ${ADMINISTRATIVE_SQL}),
+  judged AS MATERIALIZED (
+    SELECT c.record_id, c.whole_id, c.by, c.ref, c.tag, c.geom,
+           ST_Covers(c.geom, c.pin) AS holds,
+           ST_DWithin(c.geom::geography, c.pin::geography, ${PART_REACH_M}) AS near,
+           count(x.part_id) FILTER (WHERE ${holdsPinOfSql('c.geom', 'x')}) AS others,
+           COALESCE(bool_or(ST_DWithin(c.geom::geography, x.pin::geography, ${PART_REACH_M})
+                            AND ST_Distance(c.geom::geography, x.pin::geography)
+                                < ST_Distance(c.geom::geography, c.pin::geography)), false) AS nearer
+      FROM objects c LEFT JOIN pins x ON x.whole_id = c.whole_id AND x.part_id <> c.part_id
+     GROUP BY c.record_id, c.whole_id, c.part_id, c.pin, c.by, c.ref, c.tag, c.geom),
+  polygons AS MATERIALIZED (
+    SELECT s.whole_id, ${objectRefSql('o')} AS ref, 'ref:whc=' || (o.tags->>'ref:whc') AS tag, piece.geom
+      FROM sites s JOIN osm_objects o ON o.tags ? 'ref:whc' AND o.tags->>'ref:whc' IN (s.whc, s.whc || 'rev')
+     CROSS JOIN LATERAL ST_Dump(o.geom) piece
+     WHERE ${isAreaSql('o')} AND ST_Dimension(piece.geom) = 2),
+  measured AS MATERIALIZED (
+    SELECT g.whole_id, g.ref, g.tag, g.geom, x.part_id, ${holdsPinOfSql('g.geom', 'x')} AS holds,
+           ST_Distance(g.geom::geography, x.pin::geography) AS d
+      FROM polygons g JOIN pins x ON x.whole_id = g.whole_id
+     WHERE ST_DWithin(g.geom::geography, x.pin::geography, ${PART_TIE_REACH_M})),
+  given AS MATERIALIZED (
+    SELECT m.whole_id, m.ref, m.tag, m.geom, ST_Area(m.geom::geography) AS m2,
+           array_agg(m.part_id ORDER BY m.d, m.part_id) FILTER (WHERE m.holds) AS holding,
+           array_agg(m.part_id ORDER BY m.d, m.part_id) AS nearest,
+           array_agg(m.d ORDER BY m.d, m.part_id) AS distances
+      FROM measured m
+     GROUP BY m.whole_id, m.ref, m.tag, m.geom),
+  item_areas AS MATERIALIZED (
+    SELECT DISTINCT ON (its.record_id) its.record_id, ST_Area(its.geom::geography) AS m2
+      FROM objects its
+     WHERE its.by = 'item'
+     ORDER BY its.record_id, ST_Distance(its.geom::geography, its.pin::geography), ST_Area(its.geom) DESC)`;
+
+/**
+ * Each part's areas at each tier, and the first tier that gives it one: rows
+ * `(record_id, tier, ref, tag, geom)` of `kept`. Two parts about as near a
+ * polygon holding neither pin are a tie, which gives it to neither: the
+ * second's distance under one and a half times the first's plus 50 m
+ * (Hronsek's church and belfry, 4 m and 24 m from one piece).
+ */
+const PART_TIERS_SQL = `
+  ${PART_AREAS_SQL},
+  candidates AS (
+    SELECT j.record_id, 1 AS tier, j.ref, j.tag, j.geom FROM judged j
+     WHERE j.by = 'ref' AND j.tag LIKE '% wikidata=%' AND j.others = 0
+    UNION ALL
+    SELECT j.record_id, 2, j.ref, j.tag, j.geom FROM judged j
+     WHERE j.by = 'ref' AND j.near AND j.others = 0 AND NOT j.nearer
+    UNION ALL
+    SELECT p.record_id, 3, g.ref, g.tag, g.geom
+      FROM given g JOIN parts p ON p.whole_id = g.whole_id LEFT JOIN item_areas i ON i.record_id = p.record_id
+     WHERE NOT COALESCE(g.m2 > ${PART_OVER_ITS_ITEM} * i.m2, false)
+       AND ((cardinality(g.holding) = 1 AND g.holding[1] = p.part_id)
+         OR (g.holding IS NULL AND g.nearest[1] = p.part_id AND g.distances[1] <= ${PART_REACH_M}
+             AND (cardinality(g.distances) = 1 OR g.distances[2] >= 1.5 * g.distances[1] + 50)
+             AND (EXISTS (SELECT 1 FROM given own
+                           WHERE own.whole_id = g.whole_id AND own.ref = g.ref
+                             AND cardinality(own.holding) = 1 AND own.holding[1] = p.part_id)
+                  OR CASE WHEN i.m2 IS NOT NULL THEN g.m2 >= ${PART_UNDER_ITS_ITEM} * i.m2
+                          ELSE g.distances[1] <= greatest(${PART_PIECE_REACH_M}, 2 * sqrt(g.m2 / pi())) END)))
+    UNION ALL
+    SELECT j.record_id, 4, j.ref, j.tag, j.geom FROM judged j
+     WHERE j.by = 'item' AND j.near AND j.others = 0),
+  tiers AS (
+    -- Each tier's areas joined, as the outline would be: the property's bound
+    -- holds of the whole outline, never of each piece alone.
+    SELECT c.record_id, c.tier, ST_Union(c.geom) AS geom
+      FROM candidates c GROUP BY c.record_id, c.tier),
+  chosen AS MATERIALIZED (
+    SELECT DISTINCT ON (t.record_id) t.record_id, t.tier
+      FROM tiers t JOIN parts p ON p.record_id = t.record_id JOIN sites s ON s.whole_id = p.whole_id
+     WHERE NOT outline_over_the_property(t.geom, s.area_ha)
+     ORDER BY t.record_id, t.tier),
+  kept AS (SELECT c.* FROM candidates c JOIN chosen USING (record_id, tier))`;
+
+/** Every part's outline the layer in place draws, by record: the statement the writer runs. */
+export const PART_OUTLINES_SQL = `
+  WITH ${PART_TIERS_SQL}
+  SELECT kept.record_id, ST_Union(kept.geom) AS geom,
+         array_agg(DISTINCT kept.ref ORDER BY kept.ref) AS object_refs, min(kept.tag) AS tag_read
+    FROM kept
+   GROUP BY kept.record_id`;
+
+/**
+ * The areas held for a person, of the parts the layer gives no outline:
+ * `(whole_id, part_id, ref, why)`, `why` being `several` for an area that holds
+ * this part's pin, or lies within the reach of it, and holds another part's
+ * too (Pompeii's area and the Villa dei Misteri), and `far` for an area that
+ * carries only one of the part's ids and lies past the reach (way 169651622,
+ * by one of Cité de Rimbert's ids). The check `part-outline-held`
+ * lists them.
+ */
+export const PART_OUTLINES_HELD_SQL = `
+  WITH ${PART_TIERS_SQL},
+  held AS (
+    SELECT j.record_id, j.ref, CASE WHEN j.others > 0 THEN 'several' ELSE 'far' END AS why
+      FROM judged j
+     WHERE (j.others > 0 AND (j.holds OR j.near))
+        -- Far, by one of the two ids only: an object naming the part by both,
+        -- refused for its size alone, is not held, whichever id this row read.
+        OR (NOT j.near AND j.tag NOT LIKE '% wikidata=%'
+            AND NOT EXISTS (SELECT 1 FROM judged both_ids
+                             WHERE both_ids.record_id = j.record_id AND both_ids.ref = j.ref AND both_ids.tag LIKE '% wikidata=%'))
+    UNION
+    SELECT p.record_id, g.ref, 'several'
+      FROM given g JOIN parts p ON p.whole_id = g.whole_id
+     WHERE cardinality(g.holding) > 1 AND p.part_id = ANY (g.holding))
+  SELECT p.whole_id, p.part_id, held.ref, min(held.why) AS why
+    FROM held JOIN parts p ON p.record_id = held.record_id
+   WHERE NOT EXISTS (SELECT 1 FROM kept WHERE kept.record_id = held.record_id)
+   GROUP BY p.whole_id, p.part_id, held.ref`;
+
+/**
+ * Write the outline of every part of a serial site the layer in place draws,
+ * current to `layerInstant`, on the part's record in its site: an outline
+ * where the layer draws one, none where it no longer does or the site's kind
+ * refuses it. Answers the parts whose outline changed.
+ */
+export function writePartOutlines(layerInstant: Date): Promise<ViewsWritten> {
+  return writeRecordViews(pool, {
+    role: 'outline',
+    viewsSql: PART_OUTLINES_SQL,
+    ownedSql: `SELECT r.id FROM ${MEMBERSHIPS} r WHERE ${partRecordSql('r')}`,
+    params: [],
+    door: 'local',
+    readAt: layerInstant,
+  });
+}
+
+/**
+ * The parts not where the point each follows puts it (`partFollowsSql`): a
+ * part a curator placed is where the claim puts it, and a withdrawn point of
+ * its own near the object it stood on does not hide it.
+ */
+const PARTS_OFF_THEIR_POINT_SQL = `SELECT f.part_id
+     FROM (${partFollowsSql(`EXISTS (SELECT 1 FROM ${MEMBERSHIPS} pr WHERE ${partRecordSql('pr')} AND pr.experience_id = el.experience_id)`)}) f
+     JOIN experiences part ON part.id = f.part_id
+    WHERE part.location IS DISTINCT FROM f.location`;
+
+/**
+ * Let the parts whose point an outline decides follow it (`followTheirPoints`):
+ * the parts `changed`, whose outline this build added, changed or removed, and
+ * every part an object in the layer names by its reference and its item (a
+ * curator's kept outline whose object is gone names it no longer), and every part
+ * not where its point puts it, so a part a stopped build left behind is moved
+ * by the next. Each site's parts under the site's lock, one site at a time, as
+ * the site's run writes them. Answers those parts, for placement.
+ */
+export async function followPartOutlines(changed: readonly number[]): Promise<number[]> {
+  const parts = await pool.query<{ whole_id: number; parts: number[] }>(
+    `SELECT r.whole_id, array_agg(DISTINCT r.experience_id ORDER BY r.experience_id) AS parts
+       FROM ${MEMBERSHIPS} r
+      WHERE ${partRecordSql('r')}
+        AND (r.experience_id = ANY($1::int[])
+             OR EXISTS (SELECT 1 FROM record_geometries g
+                         WHERE g.record_id = r.id AND g.role = 'outline' AND g.tag_read LIKE 'ref:whc=% wikidata=%'
+                           AND g.missing_since IS NULL)
+             -- A part not where the point it follows puts it: its object lost a
+             -- tag, or a stopped build left it there, and this read brings it back.
+             OR r.experience_id IN (${PARTS_OFF_THEIR_POINT_SQL}))
+      GROUP BY r.whole_id
+      ORDER BY r.whole_id`,
+    [changed],
+  );
+  for (const { whole_id: site } of parts.rows) {
+    await inTransaction(async (client) => {
+      const locked = await lockExperience(client, site);
+      if (locked) await followTheirPoints(client, locked.lock, null);
+    });
+  }
+  return [...new Set(parts.rows.flatMap(row => row.parts))].sort((a, b) => a - b);
+}
+
+/** What one read of the parts' outlines did. */
+export interface PartOutlinesRead {
+  /** How many parts hold an outline once it is read. */
+  held: number;
+  /** The parts whose outline was added, changed or removed. */
+  changed: number[];
+  /** The parts whose point an outline decides, which followed it (`followPartOutlines`), for placement. */
+  followed: number[];
+}
+
+/**
+ * At most how many times one build reads the parts' outlines: each read can
+ * free one more ring of nested areas, and a deeper nesting is read on by the
+ * next build.
+ */
+export const PART_READ_PASSES = 4;
+
+/**
+ * Read the parts' outlines from the layer in place, current to `layerInstant`,
+ * and let the parts follow them; then read them again while a read changes
+ * one, up to `PART_READ_PASSES`, since a part that now stands on an outline of
+ * its own inside a larger area frees that area for the part around it (the
+ * Wieliczka mine's area around the Saltworks Castle, once the castle stands on
+ * its object), and let those follow too.
+ */
+export async function readPartOutlines(layerInstant: Date): Promise<PartOutlinesRead> {
+  const changed = new Set<number>();
+  const followed = new Set<number>();
+  let held = 0;
+  for (let pass = 0; pass < PART_READ_PASSES; pass++) {
+    const written = await writePartOutlines(layerInstant);
+    held = written.held;
+    for (const id of written.changed) changed.add(id);
+    // The first pass follows every part an object names or left; a later one
+    // only the parts it changed, and none once a pass changes nothing.
+    if (pass > 0 && written.changed.length === 0) break;
+    for (const id of await followPartOutlines(written.changed)) followed.add(id);
+  }
+  const byId = (a: number, b: number) => a - b;
+  return { held, changed: [...changed].sort(byId), followed: [...new Set([...changed, ...followed])].sort(byId) };
+}

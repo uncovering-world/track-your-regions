@@ -7,6 +7,7 @@
  */
 
 import { membershipOfferedSql, MEMBERSHIPS, WORLD_HERITAGE_SOURCE_ID } from '../../../db/membership.js';
+import { PART_OUTLINES_HELD_SQL } from '../../../services/sync/osm/partOutlines.js';
 import { isAreaSql } from '../../../services/sync/osm/siteOutlines.js';
 import { count, text } from './assertion.js';
 import type { AssertionRow, CatalogueAssertion } from './assertion.js';
@@ -166,6 +167,8 @@ const outlineOnlyInASiteRelation: CatalogueAssertion = {
            AND o.osm_type = 'R' AND o.tags->>'type' = 'site'
          WHERE r.source_id = ${WORLD_HERITAGE_SOURCE_ID} AND r.kind_id IS NOT NULL AND ${membershipOfferedSql('r')}
            AND e.merged_into_id IS NULL
+           -- A serial site holds no outline; its parts do (ADR-0242), and part-outline-held names theirs.
+           AND NOT EXISTS (SELECT 1 FROM experience_parts its_parts WHERE its_parts.whole_id = e.id)
            AND NOT EXISTS (SELECT 1 FROM record_geometries g WHERE g.experience_id = e.id AND g.role = 'outline')
            -- An area carrying the number is an outline the next layer read writes, not this case.
            AND NOT EXISTS (SELECT 1 FROM osm_objects a
@@ -176,6 +179,39 @@ const outlineOnlyInASiteRelation: CatalogueAssertion = {
     + `${count(row, 'relation_id')}, a site relation (experience ${count(row, 'experience_id')})`,
 };
 
+/**
+ * A part of a serial World Heritage site whose outline the layer holds for a
+ * person (ADR-0242, `PART_OUTLINES_HELD_SQL`): an area that holds this part's
+ * pin and another part's, or that carries only one of the part's two ids and
+ * lies more than a kilometre from it. No rule can tell the two apart: Pompeii's
+ * area holds the Villa dei Misteri, a part of its own, and the area carrying
+ * one of Cité de Rimbert's ids (way 169651622) lies over a kilometre from it. The part stays a
+ * pin until OpenStreetMap is mended or the part's own area arrives. A number
+ * to watch; the card a curator answers it on is the review card's (#2181).
+ */
+const partOutlineHeld: CatalogueAssertion = {
+  id: 'part-outline-held',
+  area: 'places',
+  title: 'A part of a serial World Heritage site whose outline is held',
+  kind: 'watch',
+  meaning:
+    'An OpenStreetMap area could be this part\'s outline. But it also holds another of the site\'s parts, or it '
+    + 'carries only one of the part\'s two ids and lies over 1 km away. The part stays a pin until '
+    + 'OpenStreetMap draws it apart or someone decides which place the area is.',
+  sql: `SELECT held.part_id AS experience_id,
+               part.name AS experience_name,
+               site.name AS site_name,
+               held.ref AS object,
+               held.why
+          FROM (${PART_OUTLINES_HELD_SQL}) held
+          JOIN experiences part ON part.id = held.part_id
+          JOIN experiences site ON site.id = held.whole_id
+         ORDER BY site.name, part.name, held.ref`,
+  describe: row => `${text(row, 'experience_name')} (${text(row, 'site_name')}): ${text(row, 'object')} `
+    + (text(row, 'why') === 'several' ? 'holds another part of the site too' : 'carries one of its ids and lies over 1 km away')
+    + ` (experience ${count(row, 'experience_id')})`,
+};
+
 export const outlineAssertions: CatalogueAssertion[] = [
-  outlineAwayFromItsPlace, outlineOverTheInscribedArea, outlinesDisagree, outlineOnlyInASiteRelation,
+  outlineAwayFromItsPlace, outlineOverTheInscribedArea, outlinesDisagree, outlineOnlyInASiteRelation, partOutlineHeld,
 ];

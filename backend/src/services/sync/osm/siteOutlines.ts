@@ -9,7 +9,9 @@
  *   into one outline: the Qutb complex's way 818709474. A component's own
  *   reference (`1360-063K`) is the component's, not the site's, and is not
  *   read; nor is an area that only carries one of the site's items, which is
- *   as often the park or the town around it.
+ *   as often the park or the town around it. A serial site, one the list gives
+ *   components to, holds none: it has no ground of its own, and its areas are
+ *   its parts' (`partOutlines.ts`, ADR-0242).
  * - **A square** is outlined by the areas carrying its item, or drawn as its
  *   line (`street_item`, ADR-0194), within `SURFACE_REACH_M` of its point:
  *   Naqsh-e Jahan Square's relation 15540548. Only its own ground counts
@@ -50,20 +52,23 @@ export function isAreaSql(o: string): string {
 }
 
 /** The object `o` as a person quotes it: `way/818709474`. */
-function objectRefSql(o: string): string {
+export function objectRefSql(o: string): string {
   return `CASE ${o}.osm_type WHEN 'N' THEN 'node/' WHEN 'W' THEN 'way/' ELSE 'relation/' END || ${o}.osm_id`;
 }
 
 /**
  * The World Heritage sites the layer outlines, by record: `$1` is the World
  * Heritage source. The areas tagged with the site's number are found through
- * the layer's index on `ref:whc`.
+ * the layer's index on `ref:whc`. A serial site is left out: its areas are its
+ * parts' (ADR-0242), and the Berlin Modernism Housing Estates' eight are seven
+ * estates, never one place's outline.
  */
 const SITE_AREAS_SQL = `
   sites AS MATERIALIZED (
     SELECT m.id AS record_id, m.external_id AS whc
       FROM ${MEMBERSHIPS} m
-     WHERE m.source_id = $1 AND ${membershipAdmittedInKindSql('m')} AND m.external_id ~ '^[0-9]+$'),
+     WHERE m.source_id = $1 AND ${membershipAdmittedInKindSql('m')} AND m.external_id ~ '^[0-9]+$'
+       AND NOT EXISTS (SELECT 1 FROM experience_parts its_parts WHERE its_parts.whole_id = m.experience_id)),
   site_areas AS (
     SELECT sites.record_id, ${objectRefSql('o')} AS ref, o.geom, 'ref:whc=' || (o.tags->>'ref:whc') AS tag
       FROM sites JOIN osm_objects o ON o.tags ? 'ref:whc' AND o.tags->>'ref:whc' IN (sites.whc, sites.whc || 'rev')
