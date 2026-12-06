@@ -45,7 +45,7 @@ import { DenseThumbnail } from '../shared/DenseThumbnail';
 import { PictureClassMark } from './PictureClassMark';
 import { PointPreviewDialog } from '../shared/PointPreviewDialog';
 import { WorkPreviewDialog } from '../shared/WorkPreviewDialog';
-import type { WorkToCorrect } from '../shared/WorkCorrection';
+import type { WorkToCorrect } from '../shared/workToCorrect';
 import { SourceId } from './SourceId';
 import { ReviewPlaceLink } from './ReviewPlaceLink';
 import { CHANGE_ANSWERS } from './selection/answerWords';
