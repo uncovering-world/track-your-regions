@@ -1150,26 +1150,31 @@ command line.
    the subset holds for it (`subsetNamesOf`): its labels in every kept
    language, and the titles of its Wikipedia articles, which give the local
    name no kept label may hold. None are read while no subset is built.
-   - **The cut.** Beside the two cuts above, one `osmium extract -s
-     complete_ways` reads the planet through a polygon of 0.01° cells within `STREET_REACH_M` (1 km)
+   - **The cut.** Beside the two cuts above, one `osmium extract -s smart`
+     reads the planet through a polygon of 0.01° cells within `STREET_REACH_M` (1 km)
      of the points, each row's cells joined into one rectangle
-     (`streetArea`). An `osmium tags-filter w/highway w/place` of that small
-     cut is merged into the load. Its ways come whole: one matched by name that
-     runs past the cells keeps its line beyond them. On 2026-11-10 a
+     (`streetArea`). An `osmium tags-filter w/highway w/place r/highway r/place`
+     of that small cut is merged into the load, a relation with its members. Its ways come whole: one matched by name that
+     runs past the cells keeps its line beyond them, and so does every ring of a multipolygon one of
+     whose members lies in them, which `complete_ways` would leave out and osm2pgsql would then
+     build a part of the square from (checked with osmium and osm2pgsql 2.1.1, #2751). On 2026-11-10 a
      single-pass extract (`-s simple`) read the 124 GB planet in 11 minutes for
-     8,577 points; `complete_ways` reads it twice. The names are never written as
+     8,577 points; `smart` reads it three times. The names are never written as
      `tags-filter` expressions: tags-filter tries every expression on every
      way, and 33,208 names read 80 GB in 40 minutes before it was stopped.
    - **The match.** The flex style reads the items once (`streetsFile`,
      `streets.txt`). A way of a street's `highway` type (`STREET_HIGHWAYS`:
      the roads, paths and steps, never a stop's platform named after its
-     street) or of a `place` is an item's line in two cases:
+     street) or of a `place`, and a multipolygon relation of either (a square
+     mapped as one, Leipzig's Naschmarkt, relation 1067725, #2751), is an
+     item's line or area in two cases:
      its `wikidata` tag is the item, or one of its `name`/`name:*` values is
      one of the item's names; and either way, its box lies within the reach
      of the item's point. The tag is tried first. Such a row keeps its whole
-     line, and names the item in `street_item`. A closed way keeps its area
+     line or area, and names the item in `street_item`. A closed way keeps its area
      only where it is a place or is tagged `area=yes`; a roundabout or a
-     looped path stays a line. Every other way of that cut is dropped.
+     looped path stays a line. Every other way and relation of that cut is
+     dropped.
    - **The record.** The build records how many items it looked for and how
      many it kept a line for (`osm_layer_builds.streets`, `streets_lined`).
      NULL there is a layer cut before ADR-0194. A street with no line is read
