@@ -253,7 +253,7 @@ function RefusedPointRow({ item, point, answer, onDone }: {
             longitude={point.longitude as number}
             correction={{
               place: {
-                locationId: point.id,
+                placeId: point.placeId,
                 experienceId: item.id,
                 objectName: item.name,
                 name: point.name,

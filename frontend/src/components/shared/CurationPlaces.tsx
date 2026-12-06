@@ -16,19 +16,19 @@
  * fact, where the same thing as a heading under Reject read as an afterthought.
  * Read-only, since the value is a map's to change, not a keyboard's.
  *
- * Reads `GET /api/experiences/:id/points`, the object's stored points, a
- * curator's read until the correction is keyed to the place (#2652), which
- * answers the unread rows as well (`maySeeUnreadExperience`, ADR-0025): a gated arrival's places are
- * part of what a curator is judging, and the row says so, since correcting one
- * shows readers nothing until it is published. It answers *nothing* for an object
- * whose every place the source withdrew or a curator declared gone — the read
- * offers what readers can be sent to — and that is said as what it is rather than
- * as a count of nothing. Under the key Discover's panel reads, so a correction
- * saved in the dialog refetches both, and under the one `invalidateExperiences`
- * names.
+ * Reads `GET /api/experiences/:id/locations`, the object's own read of its
+ * pins: the place itself, or its parts (ADR-0232 decision 3). For a curator in
+ * scope it answers the unread parts as well (`maySeeUnreadExperience`,
+ * ADR-0025): a gated arrival's places are part of what a curator is judging,
+ * and the row says so, since correcting one shows readers nothing until it is
+ * published. It answers *nothing* for an object whose every place the source
+ * withdrew or a curator declared gone — the read offers what readers can be
+ * sent to — and that is said as what it is rather than as a count of nothing.
+ * Under the key Discover's panel reads, so a correction saved in the dialog
+ * refetches both, and under the one `invalidateExperiences` names.
  *
  * Capped the way the review page caps its lists: the largest serial nomination
- * holds 758 points, and a dialog is not a place to read 758 of anything. The cap
+ * holds 758 places, and a dialog is not a place to read 758 of anything. The cap
  * is said and lifted on request, never silent.
  */
 
@@ -41,7 +41,7 @@ import EditLocationAltIcon from '@mui/icons-material/EditLocationAlt';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import { useQuery } from '@tanstack/react-query';
-import { fetchExperiencePoints, type ExperiencePoint } from '../../api/curation';
+import { fetchExperienceLocations, type ExperienceLocationDetail } from '../../api/experiences';
 import { locationLabel } from '../../utils/locationLabel';
 import { claimLabel } from '../../utils/placeClaims';
 import { ContentsList } from './ContentsList';
@@ -55,25 +55,24 @@ const PLACES_SHOWN = 25;
 /**
  * Why readers do not see the place, where the read says they do not.
  *
- * The mark is asked first, because the state cannot tell the two apart: a point a
- * curator turned down stays `pending` (ADR-0053), and reading the state alone
- * called it unread and offered publishing as the remedy — which the publish
- * refuses, composing `unreadPointSql` and its `refused_at IS NULL` (#859).
+ * The mark is asked first, because the state cannot tell the two apart: a part a
+ * curator turned down stays unread (ADR-0053), and reading that alone called it
+ * unread and offered publishing as the remedy — which the publish refuses (#859).
  */
 function unseenReason(
-  place: ExperiencePoint, objectMissingSince?: string | null,
+  place: ExperienceLocationDetail, objectMissingSince?: string | null,
 ): UnseenReason | undefined {
-  if (place.refused_at) return objectMissingSince ? 'blocked' : 'refused';
-  return place.curation_state === 'pending' ? 'unread' : undefined;
+  if (place.refused) return objectMissingSince ? 'blocked' : 'refused';
+  return place.unread ? 'unread' : undefined;
 }
 
 /**
  * Who sees the place, in the words its own reason decides.
  *
- * Three states rather than two (#859): a turned-down point is not unread and
+ * Three states rather than two (#859): a turned-down place is not unread and
  * not shown either, and a boolean gives it the wrong sentence
- * on both branches — "readers are sent here once it is published" of a point
- * publishing refuses, and "the one place readers are sent to" of a point nobody
+ * on both branches — "readers are sent here once it is published" of a place
+ * publishing refuses, and "the one place readers are sent to" of a place nobody
  * is sent to.
  */
 const WHO_SEES_IT: Record<UnseenReason | 'seen', string> = {
@@ -81,9 +80,8 @@ const WHO_SEES_IT: Record<UnseenReason | 'seen', string> = {
   withdrawn: 'Withdrawn: readers are not sent here, and only “false alarm” brings it back.',
   refused: 'Turned down: readers are not sent here, and publishing will not send them — '
     + 'ask about it again on the review page first.',
-  // Unreachable on this screen — `getExperiencePoints` carries
-  // `offeredLocationSql`, so a place the source has dropped is not served here at
-  // all — and stated anyway, because the table is what a fifth value would be
+  // Unreachable on this screen — the object's read leaves a place the source
+  // has dropped out — and stated anyway, because the table is what a fifth value would be
   // added to and a gap is how one arrives unnoticed.
   dropped: 'Turned down, and the source has stopped listing it: nothing will show it '
     + 'until the source lists it again.',
@@ -102,7 +100,7 @@ const UNSEEN_CHIP: Record<UnseenReason | 'seen', string | null> = {
   seen: null,
 };
 
-function coordinate(place: ExperiencePoint): string {
+function coordinate(place: ExperienceLocationDetail): string {
   return `${place.latitude.toFixed(4)}, ${place.longitude.toFixed(4)}`;
 }
 
@@ -135,13 +133,13 @@ export function CurationPlaces({
   objectMissingSince?: string | null;
 }) {
   const { data, isLoading, isError, error } = useQuery({
-    queryKey: queryKeys.experience.points(experienceId),
-    queryFn: () => fetchExperiencePoints(experienceId),
+    queryKey: queryKeys.experience.locations(experienceId),
+    queryFn: () => fetchExperienceLocations(experienceId),
   });
   // The place a curator opened, held as the place rather than a flag. The dialog
   // around this reconciles across objects and keys this field on the object, so
   // a place opened here never outlives the object it belongs to.
-  const [open, setOpen] = useState<ExperiencePoint | null>(null);
+  const [open, setOpen] = useState<ExperienceLocationDetail | null>(null);
   // What the last correction did, said here: this screen has no other line for it.
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -156,7 +154,7 @@ export function CurationPlaces({
     );
   }
 
-  const places = data.points;
+  const places = data.locations;
   if (places.length === 0) return <NoPlaceField />;
 
   const single = places.length === 1 ? places[0] : null;
@@ -164,7 +162,7 @@ export function CurationPlaces({
   // object's name, not its coordinate or a reference the source happened to give.
   // A serial site's parts keep the map's own labels, since telling them apart
   // is the point.
-  const label = (place: ExperiencePoint) =>
+  const label = (place: ExperienceLocationDetail) =>
     (single && !place.name ? experienceName : locationLabel(place));
 
   return (
@@ -199,7 +197,7 @@ export function CurationPlaces({
           longitude={open.longitude}
           correction={{
             place: {
-              locationId: open.id,
+              placeId: open.id,
               experienceId,
               objectName: experienceName,
               name: open.name,
@@ -208,8 +206,8 @@ export function CurationPlaces({
               unseen: unseenReason(open, objectMissingSince),
               regionId,
               // The picture and the line the form edits, a part's own row's,
-              // which the correction writes (ADR-0156). A point of any other
-              // place holds none of its own (#2117), so the form offers none.
+              // which the correction writes (ADR-0156). Any other place holds
+              // them in its own dialog (#2117), so the form offers none.
               ...(open.is_part
                 ? { imageUrl: open.image_url, imageCredit: open.image_credit, description: open.description }
                 : {}),
@@ -242,12 +240,12 @@ function NoPlaceField() {
 
 /** The one place of a museum or a monument, as a field: where it is, and the way in. */
 function SinglePlaceField({ place, label, regionNames, objectMissingSince, onOpen }: {
-  place: ExperiencePoint;
+  place: ExperienceLocationDetail;
   label: string;
   regionNames?: string[] | null;
   /** The object's own withdrawal, which blocks the take-back under it — see `unseenReason`. */
   objectMissingSince?: string | null;
-  onOpen: (place: ExperiencePoint) => void;
+  onOpen: (place: ExperienceLocationDetail) => void;
 }) {
   const claim = claimLabel(place.curated_fields);
   const where = regionNames && regionNames.length > 0 ? ` · ${regionNames.join(', ')}` : '';
@@ -284,11 +282,11 @@ function SinglePlaceField({ place, label, regionNames, objectMissingSince, onOpe
 
 /** A serial site's parts, folded behind a count and listed on request, capped and saying so. */
 function PlacesListField({ places, label, objectMissingSince, onOpen }: {
-  places: ExperiencePoint[];
-  label: (place: ExperiencePoint) => string;
+  places: ExperienceLocationDetail[];
+  label: (place: ExperienceLocationDetail) => string;
   /** The object's own withdrawal, which blocks the take-back under it — see `unseenReason`. */
   objectMissingSince?: string | null;
-  onOpen: (place: ExperiencePoint) => void;
+  onOpen: (place: ExperienceLocationDetail) => void;
 }) {
   const [listOpen, setListOpen] = useState(false);
   const [showAll, setShowAll] = useState(false);

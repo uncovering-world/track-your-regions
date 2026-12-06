@@ -12,15 +12,15 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-vi.mock('../../api/curation', () => ({
-  fetchExperiencePoints: vi.fn(),
+vi.mock('../../api/experiences', () => ({
+  fetchExperienceLocations: vi.fn(),
 }));
 
 vi.mock('./PointPreviewDialog', () => ({
   PointPreviewDialog: ({ name, correction }: {
     name: string;
     correction?: {
-      place: { locationId: number; objectName: string; regionId?: number | null; unseen?: string; imageUrl?: string | null };
+      place: { placeId: number; objectName: string; regionId?: number | null; unseen?: string; imageUrl?: string | null };
       onDone: (m: string) => void;
     };
   }) => (
@@ -30,7 +30,7 @@ vi.mock('./PointPreviewDialog', () => ({
       {correction && <span>{`picture=${String(correction.place.imageUrl)}`}</span>}
       {correction && (
         <button onClick={() => correction.onDone(
-          `fixed ${correction.place.locationId} of ${correction.place.objectName} in region ${correction.place.regionId}`,
+          `fixed ${correction.place.placeId} of ${correction.place.objectName} in region ${correction.place.regionId}`,
         )}>
           fix
         </button>
@@ -40,23 +40,23 @@ vi.mock('./PointPreviewDialog', () => ({
 }));
 
 import { CurationPlaces } from './CurationPlaces';
-import { fetchExperiencePoints, type ExperiencePoint, type ExperiencePointsResponse } from '../../api/curation';
+import { fetchExperienceLocations, type ExperienceLocationDetail, type ExperienceLocationsResponse } from '../../api/experiences';
 
-const mockedLocations = fetchExperiencePoints as unknown as ReturnType<typeof vi.fn>;
+const mockedLocations = fetchExperienceLocations as unknown as ReturnType<typeof vi.fn>;
 
-function place(over: Partial<ExperiencePoint> = {}): ExperiencePoint {
+/** A place of the object as the by-id read lists it: its id is the place (ADR-0232 decision 3). */
+function place(over: Partial<ExperienceLocationDetail> = {}): ExperienceLocationDetail {
   return {
-    id: 9001, experience_id: 6205, place_id: 6205, name: null, external_ref: null, ordinal: 0,
-    latitude: 51.5194, longitude: -0.127, created_at: '2026-08-01T00:00:00Z',
-    approximate: null, curated_fields: [], in_region: true, curation_state: 'auto', refused_at: null,
-    own_point: true,
+    id: 6205, experience_id: 6205, name: null, external_ref: null,
+    latitude: 51.5194, longitude: -0.127, approximate: null, curated_fields: [], in_region: true, own_pin: true,
     image_url: null, image_credit: null, description: null, wikidata_item: null, wikipedia_url: null, is_part: false,
+    unread: false, refused: false,
     ...over,
   };
 }
 
-function answer(...points: ExperiencePoint[]) {
-  mockedLocations.mockResolvedValue({ experienceId: 6205, points } satisfies ExperiencePointsResponse);
+function answer(...locations: ExperienceLocationDetail[]) {
+  mockedLocations.mockResolvedValue({ experienceId: 6205, experienceName: 'British Museum', totalLocations: locations.length, regionId: null, locations } satisfies ExperienceLocationsResponse);
 }
 
 function renderPlaces(
@@ -99,7 +99,7 @@ describe('CurationPlaces', () => {
     // The correction names this place of this object, and the region whose batch
     // draws its pin, so the marker moves on the map the dialog was opened from.
     fireEvent.click(screen.getByRole('button', { name: 'fix' }));
-    expect(await screen.findByText('fixed 9001 of British Museum in region 4')).toBeInTheDocument();
+    expect(await screen.findByText('fixed 6205 of British Museum in region 4')).toBeInTheDocument();
   });
 
   it("hands the form the picture the point shows, a part's own being its row's (ADR-0156)", async () => {
@@ -128,9 +128,9 @@ describe('CurationPlaces', () => {
 
   it('folds a serial site\'s parts behind a count, and says on a row when one is corrected', async () => {
     answer(
-      place({ id: 1, name: 'See', ordinal: 0, curated_fields: ['location'] }),
-      place({ id: 2, name: 'Riesi', ordinal: 1 }),
-      place({ id: 3, name: 'Port', ordinal: 2 }),
+      place({ id: 1, name: 'See', own_pin: undefined, curated_fields: ['location'] }),
+      place({ id: 2, name: 'Riesi', own_pin: undefined }),
+      place({ id: 3, name: 'Port', own_pin: undefined }),
     );
     renderPlaces();
 
@@ -143,7 +143,7 @@ describe('CurationPlaces', () => {
   });
 
   it('caps a long list, says so, and lifts the cap on request', async () => {
-    answer(...Array.from({ length: 30 }, (_, i) => place({ id: i + 1, name: `Part ${i + 1}`, ordinal: i })));
+    answer(...Array.from({ length: 30 }, (_, i) => place({ id: i + 1, name: `Part ${i + 1}`, own_pin: undefined })));
     renderPlaces();
 
     expect(await screen.findByLabelText('Places')).toHaveValue('30 places · as the source lists them');
@@ -157,7 +157,7 @@ describe('CurationPlaces', () => {
   });
 
   it('says an unread place is one readers are not sent to yet, and hands the reason to the form', async () => {
-    answer(place({ curation_state: 'pending' }));
+    answer(place({ unread: true }));
     renderPlaces();
 
     expect(await screen.findByText(/Unread: readers are sent here once it is published/)).toBeInTheDocument();
@@ -167,12 +167,9 @@ describe('CurationPlaces', () => {
   });
 
   it('says a turned-down place is turned down, not unread, and hands that reason to the form', async () => {
-    // The state cannot tell them apart — a refused point stays `pending` (ADR-0053)
-    // — so this screen called it unread and offered publishing, which the publish
-    // refuses (#859). Reverting `unseenReason` to read the state alone must fail
-    // here; without this case it would leave the suite green and the wrong
-    // sentence on screen.
-    answer(place({ curation_state: 'pending', refused_at: '2026-09-09T12:00:00Z' }));
+    // A refused place is also unread (ADR-0053), so reading `unread` alone would
+    // call it unread and offer publishing, which the publish refuses (#859).
+    answer(place({ unread: true, refused: true }));
     renderPlaces();
 
     expect(await screen.findByText(/Turned down: readers are not sent here/)).toBeInTheDocument();
@@ -186,7 +183,7 @@ describe('CurationPlaces', () => {
     // one, so such a place is served here while the review page disables *Ask about
     // it again* on the same row. Without the object's fact the two screens said
     // opposite things about the same point.
-    answer(place({ curation_state: 'pending', refused_at: '2026-09-09T12:00:00Z' }));
+    answer(place({ unread: true, refused: true }));
     renderPlaces(4, ['United Kingdom'], '2026-09-09T20:00:00Z');
 
     expect(await screen.findByText(/under an object with a question of its own/)).toBeInTheDocument();

@@ -47,10 +47,10 @@ export function PartPreviewDialog({ part, onClose, object, onDone }: {
         name={part.storedName ?? part.item.name ?? part.item.ref ?? 'an unnamed place'}
         latitude={latitude}
         longitude={longitude}
-        correction={part.locationId != null
+        correction={part.placeId != null
           ? {
             place: {
-              locationId: part.locationId,
+              placeId: part.placeId,
               experienceId: object.id,
               objectName: object.name,
               // The row's name, not the record's: the form diffs against what

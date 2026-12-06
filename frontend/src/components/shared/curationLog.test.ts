@@ -70,21 +70,20 @@ describe('a point verdict in the object’s history', () => {
     expect(ACTION_LABELS.location_edited?.label).toBeTruthy();
 
     const line = formatLogDetails(entry('location_edited', {
-      locationId: 13211,
+      placeId: 13211,
       name: { old: 'Shahr-i-Zuhak', new: 'Shahr-e Zohak' },
     }));
     expect(line).toContain('Place #13211');
     expect(line).toContain('Shahr-e Zohak');
   });
 
-  it('prints a moved point as a coordinate, not as [object Object]', () => {
+  it('prints a moved place as a coordinate, not as [object Object]', () => {
     // A point edit records the move as a pair of objects, unlike every scalar the
     // object-level `edited` action carries — so the row that exists to say what moved is
     // the one shape the shared formatter could not render.
     const line = formatLogDetails(entry('location_edited', {
-      locationId: 13211,
+      placeId: 13211,
       location: { old: { lon: -2.93785, lat: 43.265974 }, new: { lon: -2.9378, lat: 43.2661 } },
-      anchorMoved: true,
     }));
 
     expect(line).not.toContain('[object Object]');
@@ -97,7 +96,7 @@ describe('a point verdict in the object’s history', () => {
     // here: the catalogue's own case is 1.2 cm (#543), and a row saying X → X about a
     // move is worse than no row.
     const line = formatLogDetails(entry('location_edited', {
-      locationId: 13211,
+      placeId: 13211,
       location: {
         old: { lon: -2.93785, lat: 43.26597 },
         new: { lon: -2.93785, lat: 43.265973888 },
@@ -521,15 +520,15 @@ describe('a confirmed component item taken back (#1317)', () => {
     id: 3, action: 'component_items_answered', created_at: '2026-10-09T18:00:00Z',
     details: {
       accepted: [
-        { locationId: 501, point: 'Bologa', item: 'Q98501', label: 'Castrul Bologa', pictured: true },
-        { locationId: 503, point: 'Gilău', item: 'Q98505', label: 'Castrul Gilău', pictured: false },
+        { recordId: 501, point: 'Bologa', item: 'Q98501', label: 'Castrul Bologa', pictured: true },
+        { recordId: 503, point: 'Gilău', item: 'Q98505', label: 'Castrul Gilău', pictured: false },
       ],
-      refused: [{ locationId: 502, point: 'Buciumi', item: 'Q98503', label: 'Castrul Buciumi' }],
+      refused: [{ recordId: 502, point: 'Buciumi', item: 'Q98503', label: 'Castrul Buciumi' }],
     },
   };
   const takenBack = {
     id: 4, action: 'component_item_taken_back', created_at: '2026-10-10T09:00:00Z',
-    details: { locationId: 501, point: 'Bologa', item: 'Q98501', label: 'Castrul Bologa', cleared: ['image_url', 'description'] },
+    details: { recordId: 501, point: 'Bologa', item: 'Q98501', label: 'Castrul Bologa', cleared: ['image_url', 'description'] },
   };
 
   it('reads as the point, the item and what came off with it', () => {
@@ -537,6 +536,14 @@ describe('a confirmed component item taken back (#1317)', () => {
       .toBe('Bologa: Castrul Bologa (Q98501) taken back; the picture and the description came off with it');
     expect(formatLogDetails(entry('component_item_taken_back', { ...takenBack.details, cleared: [] })))
       .toBe('Bologa: Castrul Bologa (Q98501) taken back');
+  });
+
+  it('names the component by its record where the line holds no name, and only the item where it holds neither', () => {
+    expect(formatLogDetails(entry('component_item_taken_back', { ...takenBack.details, point: null, cleared: [] })))
+      .toBe('Component #501: Castrul Bologa (Q98501) taken back');
+    expect(formatLogDetails(entry('component_items_answered', {
+      accepted: [{ locationId: 7001, point: null, item: 'Q98501', label: 'Castrul Bologa' }], refused: [],
+    }))).toBe('Castrul Bologa (Q98501) confirmed');
   });
 
   it('offers each confirmed item back until a later row took it back', () => {

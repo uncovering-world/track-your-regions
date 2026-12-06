@@ -9,18 +9,18 @@
  * really stands, nearest first within each source: an OpenStreetMap object
  * carrying the component's own World Heritage reference, the component's
  * Wikidata item, an item the component-item finder proposes for it, an
- * OpenStreetMap object named like it. A curator picks a hint, places the point
- * by hand, or keeps the list's point, which is the answer for a large area the
- * point stands for well enough (the Okavango Delta). Each answer is the
- * curator's placement of the point (`editLocation`): a claim on its
- * coordinate, which a later run keeps and which closes the question. Readers
- * see the list's point until then.
+ * OpenStreetMap object named like it. A curator picks a hint, places the
+ * component by hand, or keeps the list's point, which is the answer for a
+ * large area the point stands for well enough (the Okavango Delta). Each
+ * answer is the curator's placement of the component's place (`correctPlace`):
+ * a claim on its coordinate, which a later run keeps and which closes the
+ * question. Readers see the list's point until then.
  */
 
 import { useMemo, useState } from 'react';
 import { Box, Button, Card, CardContent, Link, Stack, Typography } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
-import { askPointNamesakes, editLocation, suggestPointHints, type PointHintSuggestions } from '../../api/curation';
+import { askPointNamesakes, correctPlace, suggestPointHints, type PointHintSuggestions } from '../../api/curation';
 import { queryKeys } from '../../api/queryKeys';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { useReviewAnswer } from '../../hooks/useReviewAnswer';
@@ -40,8 +40,8 @@ export type ApproximatePoint = NonNullable<ReviewQueueItem['approximate_points']
 type Hint = ApproximatePoint['hints'][number];
 type HintJudgement = PointHintSuggestions['suggestions'][number];
 
-/** The key a hint's judgement is found by: its point, its source and its own id. */
-const hintKey = (locationId: number, hint: Pick<Hint, 'source' | 'ref'>) => `${locationId}:${hint.source}:${hint.ref}`;
+/** The key a hint's judgement is found by: its component's record, its source and its own id. */
+const hintKey = (recordId: number, hint: Pick<Hint, 'source' | 'ref'>) => `${recordId}:${hint.source}:${hint.ref}`;
 
 /**
  * A point's hints in the card's order, with a hint Jev is sure is another
@@ -50,7 +50,7 @@ const hintKey = (locationId: number, hint: Pick<Hint, 'source' | 'ref'>) => `${l
  */
 export function hintsInOrder(point: ApproximatePoint, judgementOf: (key: string) => HintJudgement | undefined): Hint[] {
   const surelyElsewhere = (hint: Hint) => {
-    const judged = judgementOf(hintKey(point.locationId, hint));
+    const judged = judgementOf(hintKey(point.recordId, hint));
     return judged?.judgement === 'other' && judged.confidence >= JEV_SURE;
   };
   return [...point.hints.filter(hint => !surelyElsewhere(hint)), ...point.hints.filter(surelyElsewhere)];
@@ -85,13 +85,13 @@ export function hintHref(hint: Hint): string | null {
 function pickedHint(point: ApproximatePoint, picked: string | null | undefined): Hint | null {
   if (picked === null) return null;
   if (picked === undefined) return point.hints[0] ?? null;
-  return point.hints.find(h => hintKey(point.locationId, h) === picked) ?? null;
+  return point.hints.find(h => hintKey(point.recordId, h) === picked) ?? null;
 }
 
 export function ApproximatePointsCard({ item, onDone }: { item: ReviewQueueItem; onDone: OnDone }) {
   const listed = useMemo(() => item.approximate_points ?? [], [item.approximate_points]);
   const hintKeys = useMemo(
-    () => listed.flatMap(each => each.hints.map(h => hintKey(each.locationId, h))), [listed],
+    () => listed.flatMap(each => each.hints.map(h => hintKey(each.recordId, h))), [listed],
   );
   // Jev's judgement of each hint, where this deployment asks Jev (#1913): shown
   // beside the hint, never chosen for the curator. Keyed by the hints: a
@@ -105,7 +105,7 @@ export function ApproximatePointsCard({ item, onDone }: { item: ReviewQueueItem;
     retry: false,
   });
   const judgementOf = useMemo(() => {
-    const byKey = new Map((judged?.suggestions ?? []).map(s => [hintKey(s.locationId, s), s]));
+    const byKey = new Map((judged?.suggestions ?? []).map(s => [hintKey(s.recordId, s), s]));
     return (key: string) => byKey.get(key);
   }, [judged]);
   const points = useMemo(
@@ -123,13 +123,13 @@ export function ApproximatePointsCard({ item, onDone }: { item: ReviewQueueItem;
   // answered point's own, not the one being read, which a click may have moved
   // while the answer was on its way.
   const answered = (target: ApproximatePoint) => {
-    setReading({ point: Math.max(0, points.findIndex(x => x.locationId === target.locationId)) });
+    setReading({ point: Math.max(0, points.findIndex(x => x.recordId === target.recordId)) });
   };
   const hint = point ? pickedHint(point, reading.hint) : null;
   // Kept while the point and the hint stay the same: the map eases to its focus
   // whenever the focus changes, and a new one each render would undo a zoom.
   const focus = useMemo<MapFocus | null>(() => (point ? {
-    point: { locationId: point.locationId, name: point.name ?? point.ref ?? 'This component', latitude: point.latitude, longitude: point.longitude },
+    point: { placeId: point.placeId, name: point.name ?? point.ref ?? 'This component', latitude: point.latitude, longitude: point.longitude },
     candidate: hint ? { label: hint.label ?? hint.ref, latitude: hint.latitude, longitude: hint.longitude, distance: distanceLabel(hint.metres) } : null,
   } : null), [point, hint]);
   const cell = useMemo(() => (point?.reason === 'whole-minute' ? minuteCell(point) : null), [point]);
@@ -141,9 +141,9 @@ export function ApproximatePointsCard({ item, onDone }: { item: ReviewQueueItem;
   const answer = useReviewAnswer({ placeId: item.id, onDone });
   const [sentFor, setSentFor] = useState<number | null>(null);
   const place = (target: ApproximatePoint, at: { latitude: number; longitude: number }, word: string, said: string) => {
-    setSentFor(target.locationId);
+    setSentFor(target.recordId);
     answer.press({
-      send: () => editLocation(target.locationId, { latitude: at.latitude, longitude: at.longitude }),
+      send: () => correctPlace(target.placeId, { latitude: at.latitude, longitude: at.longitude }),
       said: points.length === 1 ? said : undefined,
       outcome: () => `${item.name}: ${target.name ?? target.ref ?? 'a component'} ${word}`,
       onSaved: () => answered(target),
@@ -160,8 +160,8 @@ export function ApproximatePointsCard({ item, onDone }: { item: ReviewQueueItem;
   });
   const [askedFor, setAskedFor] = useState<number | null>(null);
   const askNamesakes = (target: ApproximatePoint) => {
-    setAskedFor(target.locationId);
-    ask.press({ send: () => askPointNamesakes(item.id, target.locationId) });
+    setAskedFor(target.recordId);
+    ask.press({ send: () => askPointNamesakes(item.id, target.recordId) });
   };
 
   if (!point || !focus) return null;
@@ -191,7 +191,7 @@ export function ApproximatePointsCard({ item, onDone }: { item: ReviewQueueItem;
             // the update reads the pick already made, so the row keeps the hint
             // chosen rather than clearing it.
             <Box
-              key={each.locationId}
+              key={each.recordId}
               onClick={() => setReading(r => (r.point === p ? r : { point: p }))}
               sx={{
                 border: 1, borderColor: p === reading.point ? 'primary.main' : 'divider', borderRadius: 1, p: 1.5,
@@ -204,14 +204,14 @@ export function ApproximatePointsCard({ item, onDone }: { item: ReviewQueueItem;
               </Typography>
               <Typography variant="body2" color="text.secondary">{reasonWords(each)}</Typography>
               {/* A refusal stepped back on the card comes with no point named: it is the one read. */}
-              {each.locationId === (sentFor ?? point.locationId) && <AnswerRefusal reason={answer.refusal} />}
+              {each.recordId === (sentFor ?? point.recordId) && <AnswerRefusal reason={answer.refusal} />}
               {each.hints.length === 0 && (
                 <Typography variant="body2" sx={{ mt: 1 }}>Nothing says where else it stands: place it by hand, or keep it.</Typography>
               )}
               <Stack spacing={0.5} sx={{ mt: 1 }}>
                 {each.hints.map((h) => {
                   const href = hintHref(h);
-                  const judgement = judgementOf(hintKey(each.locationId, h));
+                  const judgement = judgementOf(hintKey(each.recordId, h));
                   return (
                     <Stack key={`${h.source}:${h.ref}`} direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
                       <Typography variant="body2" sx={{ minWidth: 0 }}>
@@ -224,7 +224,7 @@ export function ApproximatePointsCard({ item, onDone }: { item: ReviewQueueItem;
                           </Typography>
                         )}
                       </Typography>
-                      <Button size="small" onClick={() => setReading({ point: p, hint: hintKey(each.locationId, h) })}>Show on the map</Button>
+                      <Button size="small" onClick={() => setReading({ point: p, hint: hintKey(each.recordId, h) })}>Show on the map</Button>
                       <AnswerButton
                         size="small" variant="outlined" busy={answer.busy}
                         onClick={() => place(each, h, `moved ${distanceLabel(h.metres)} to ${h.label ?? h.ref}`, SAID.movedPoint)}
@@ -235,8 +235,8 @@ export function ApproximatePointsCard({ item, onDone }: { item: ReviewQueueItem;
                   );
                 })}
               </Stack>
-              <NamesakesLine point={each} asking={ask.busy && askedFor === each.locationId}
-                failed={ask.refusal !== null && askedFor === each.locationId}
+              <NamesakesLine point={each} asking={ask.busy && askedFor === each.recordId}
+                failed={ask.refusal !== null && askedFor === each.recordId}
                 onAsk={() => askNamesakes(each)} />
               <Stack direction="row" spacing={1} sx={{ mt: 1 }} flexWrap="wrap" useFlexGap>
                 {p !== reading.point && (
@@ -265,7 +265,7 @@ export function ApproximatePointsCard({ item, onDone }: { item: ReviewQueueItem;
           longitude={byHand.longitude}
           correction={{
             place: {
-              locationId: byHand.locationId, experienceId: item.id, objectName: item.name,
+              placeId: byHand.placeId, experienceId: item.id, objectName: item.name,
               name: byHand.name, latitude: byHand.latitude, longitude: byHand.longitude,
             },
             onDone: (message) => { answered(byHand); setByHand(null); onDone(message); },

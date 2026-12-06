@@ -28,7 +28,7 @@ type RefusedPoint = NonNullable<ReviewQueueItem['refused_points']>[number];
 type RefusedWork = NonNullable<ReviewQueueItem['refused_works']>[number];
 
 const POINT: RefusedPoint = {
-  id: 13211, name: 'Riverside entrance', externalRef: 'Q127064', latitude: null, longitude: null,
+  id: 13211, placeId: 900, name: 'Riverside entrance', externalRef: 'Q127064', latitude: null, longitude: null,
   refusedAt: '2026-08-15T09:12:00.000Z', refusedBy: null, note: null, missingSince: null, visited: false, membershipId: 41,
 };
 

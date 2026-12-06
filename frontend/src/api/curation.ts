@@ -11,17 +11,16 @@ import type {
   IdentifierSettled, IdentifierVerdictBody, PlaceIdentifiers,
   AcceptSourceResult, AdmissionResult, ComponentItemsAnswered, ComponentItemSuggestions, ContentKind, CurationLog,
   DeclineHeldResult,
-  DeclineSourceResult, ExperienceEditResult, ExperienceStateResult, LocationEditResult,
+  DeclineSourceResult, ExperienceEditResult, ExperienceStateResult, PlaceCorrected, PartRecordStateResult,
   LocationStateResult, ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, MergeProposalTakenBack, MergeUndone, NearbyPictures, AdmissionPinHandedBack, AdmissionPins, PinQuestionAnswered, PointHintSuggestions, PointItemTakenBack, PublishResult,
   ViewsChosen, ViewSuggestions, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswered, RefuseArrivalResult, RefuseContentsResult, RegionMembershipResult, UnrefuseContentsResult, WorkEditResult,
   WebsiteChecks, PointNamesakesAnswer, KeptOutOfKind, KindAddedToPlace, ArrivalAnsweredWithKind, PlaceKindStandings, PictureClasses,
-  CommemorationCandidate, ExperiencePointsResponse, ExperienceStandingResult, HeldPeriodAnswered, PlaceStanding,
+  CommemorationCandidate, ExperienceStandingResult, HeldPeriodAnswered, PlaceStanding,
 } from './client.generated';
 import {
-  getExperiencesByIdPoints,
   deleteExperiencesByIdAssignByRegionId, deleteExperiencesByIdRemoveFromRegionByRegionId,
   getExperiencesByIdCurationLog, patchExperiencesByIdEdit, patchExperiencesByIdWorksByTreasureIdEdit,
-  patchExperiencesLocationsByLocationIdEdit, postExperiences, postExperiencesByIdAcceptSource,
+  patchExperiencesByIdPlace, postExperiences, postExperiencesByIdAcceptSource,
   postExperiencesMergesByMergeIdUndo, postExperiencesByIdKindsByKindIdSeparate, postExperiencesSeparationsBySeparationIdUndo, postExperiencesByIdChooseViews, type ChooseViewsBody,
   postExperiencesByIdViewSuggestions, postExperiencesByIdComponentItems, type AnswerComponentItemsBody,
   postExperiencesByIdComponentItemSuggestions, postExperiencesByIdPointHintSuggestions,
@@ -38,12 +37,13 @@ import {
   postExperiencesByIdDeclineSource, postExperiencesByIdPublish, postExperiencesByIdRefuseArrival,
   postExperiencesByIdRefuseContents, postExperiencesByIdReject, postExperiencesByIdState,
   postExperiencesByIdUnrefuseContents, postExperiencesByIdUnreject, postExperiencesLocationsByLocationIdState,
-  postExperiencesLocationsByLocationIdTakeBackItem, getExperiencesLocationsByLocationIdNearbyPictures,
+  postExperiencesByIdComponentItemsByRecordIdTakeBack, getExperiencesByIdNearbyPictures,
+  postExperiencesByIdPartRecordsByRecordIdState,
   getExperiencesByIdWebsiteChecks, getExperiencesCommemoratesSearch,
-  postExperiencesByIdPointNamesakesByLocationId,
+  postExperiencesByIdPointNamesakesByRecordId,
   getExperiencesByIdPictureClasses,
   postExperiencesByIdMergeProposalsByProposalIdTakeBack,
-  type CreateManualExperienceBody, type DeclineHeldBody, type EditExperienceBody, type EditLocationBody,
+  type CreateManualExperienceBody, type DeclineHeldBody, type EditExperienceBody, type CorrectPlaceBody,
   type EditWorkBody, type ExperienceAdmissionBody, type LifecycleStateBody, type PlaceStateBody, type RefuseArrivalBody,
   type RefuseContentsBody, type RejectExperienceBody, type AssignExperienceBody,
   type DeleteExperiencesByIdRemoveFromRegionByRegionIdParams,
@@ -56,7 +56,7 @@ export type {
   AcceptSourceResult, AdmissionResult, AnswerComponentItemsBody, AnswerMergeProposalsBody, AppliedPart, ComponentItemsAnswered,
   ComponentItemSuggestions, ContentKind, CurationLog, CurationLogEntry, PointHintSuggestions,
   DeclineHeldResult, DeclineSourceResult, DeclinedPart, ExperienceEditResult,
-  ExperienceStateResult, LocationEditResult, LocationStateResult, ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, MergeUndone, NearbyPicture,
+  ExperienceStateResult, PlaceCorrected, PartRecordStateResult, LocationStateResult, ManualExperienceCreated, MembershipSeparated, SeparationUndone, MergeProposalsAnswered, MergeProposalSuggestions, MergeUndone, NearbyPicture,
   NearbyPictures, PointNamesakesAnswer, WebsiteCheckResult, WebsiteChecks, PictureClassResult, PictureClasses,
   AdmissionPin, AdmissionPinHandedBack, AdmissionPins, HandBackPinBody,
   PartNotFound, PinQuestionAnswerBody, PinQuestionAnswered, PlaceIdentifier, PlaceIdentifiers, IdentifierSettled, IdentifierVerdictBody, PointItemTakenBack, MergeProposalTakenBack, ViewsChosen, ViewSuggestions, VisitQuestionAnswerBody, VisitQuestionAnswered, VisitSuggestion, KindSuggestion, PlannedKindAnswerBody, PlannedKindAnswered, PlacementFailure, PublishResult, RefuseArrivalResult, RefuseContentsBody,
@@ -65,19 +65,9 @@ export type {
   KeepOutOfKindBody, KeptOutOfKind, PlaceKindStanding, PlaceKindStandings,
   AddableKind, AddToKindBody, KindAddedToPlace, ArrivalKindBody, ArrivalAnsweredWithKind,
   CommemorationCandidate, EditExperienceBodyCommemoratesItem, EditExperienceBodyMakersItem,
-  ExperiencePoint, ExperiencePointsResponse, ExperienceStandingResult, HeldPeriod, HeldPeriodAnswerBody, HeldPeriodAnswered,
+  ExperienceStandingResult, HeldPeriod, HeldPeriodAnswerBody, HeldPeriodAnswered,
   PlaceStanding, PlaceStandingBody,
 } from './client.generated';
-
-/**
- * An object's stored points, its own and its places', with their state at the
- * gate: what the place list of the curate dialog and a point correction still
- * act on by a point's id, until they are keyed to the place (#2652). A reader's
- * read names no point (`fetchExperienceLocations`).
- */
-export async function fetchExperiencePoints(experienceId: number): Promise<ExperiencePointsResponse> {
-  return getExperiencesByIdPoints(experienceId);
-}
 
 /**
  * Reject an experience from a region: why, from the region act's reasons
@@ -146,28 +136,41 @@ export async function setLocationState(
 }
 
 /**
- * A curator's correction to one place: what it is called, or where it is.
+ * The same verdict on a part whose line the World Heritage list stopped
+ * giving (ADR-0216), written on the part's record in its whole: `experienceId`
+ * is the place whose card asked, `recordId` the record the card's line names.
+ */
+export async function setPartRecordState(
+  experienceId: number,
+  recordId: number,
+  decision: LifecycleStateBody,
+): Promise<PartRecordStateResult> {
+  return postExperiencesByIdPartRecordsByRecordIdState(experienceId, recordId, decision);
+}
+
+/**
+ * A curator's correction to one place: what it is called, where it is, and on
+ * a part its picture and description.
  *
- * The other question about a point, beside the verdict above about its standing.
  * The coordinate goes as a pair or not at all — the endpoint refuses half a move,
  * since a latitude against the old longitude names somewhere nobody chose — and
  * an empty body is refused too, so the caller sends what changed and nothing else.
  * Each value written claims its column on the place (`curated_fields`), which is
  * what keeps the correction standing at the next run.
  */
-export async function editLocation(
-  locationId: number,
-  correction: EditLocationBody,
-): Promise<LocationEditResult> {
-  return patchExperiencesLocationsByLocationIdEdit(locationId, correction);
+export async function correctPlace(
+  placeId: number,
+  correction: CorrectPlaceBody,
+): Promise<PlaceCorrected> {
+  return patchExperiencesByIdPlace(placeId, correction);
 }
 
 /**
- * The Wikimedia Commons pictures geotagged near one point, nearest first (#1341):
- * an offer a curator picks the point's picture from, never a write.
+ * The Wikimedia Commons pictures geotagged near one place, nearest first (#1341):
+ * an offer a curator picks a part's picture from, never a write.
  */
-export async function getNearbyPictures(locationId: number): Promise<NearbyPictures> {
-  return getExperiencesLocationsByLocationIdNearbyPictures(locationId);
+export async function getNearbyPictures(placeId: number): Promise<NearbyPictures> {
+  return getExperiencesByIdNearbyPictures(placeId);
 }
 
 /**
@@ -536,11 +539,12 @@ export async function chooseSourceViews(experienceId: number, choices: ChooseVie
 
 /**
  * Take back the Wikidata item a curator confirmed for a component (#1317):
- * the item and its claim come off the point, with what the confirmation wrote,
- * and the candidate is back in the queue, open and marked (#1336).
+ * the item and its claim come off the component's record, with what the
+ * confirmation wrote, and the candidate is back in the queue, open and marked
+ * (#1336). `experienceId` is the place the card answered it under.
  */
-export async function takeBackPointItem(locationId: number, item: string): Promise<PointItemTakenBack> {
-  return postExperiencesLocationsByLocationIdTakeBackItem(locationId, { item });
+export async function takeBackPointItem(experienceId: number, recordId: number, item: string): Promise<PointItemTakenBack> {
+  return postExperiencesByIdComponentItemsByRecordIdTakeBack(experienceId, recordId, { item });
 }
 
 /**
@@ -554,7 +558,7 @@ export async function takeBackMergeProposal(experienceId: number, proposalId: nu
 
 /**
  * The candidate Wikidata items of a serial site's components (#1272): per
- * candidate, confirmed — the item recorded on its point as the curator's
+ * candidate, confirmed — the item recorded on its component's record as the curator's
  * choice, with what the item gives it — or turned down, never offered again.
  */
 export async function answerComponentItems(
@@ -605,11 +609,11 @@ export async function suggestPointHints(experienceId: number): Promise<PointHint
 
 /**
  * Ask the full OpenStreetMap for the objects named like a site's roughly
- * placed component (#2243), once per point: what the local layer does not
- * keep, the Cemetery of Congregation's `landuse=cemetery` among them.
+ * placed component (#2243), once per component: what the local layer does
+ * not keep, the Cemetery of Congregation's `landuse=cemetery` among them.
  */
-export async function askPointNamesakes(experienceId: number, locationId: number): Promise<PointNamesakesAnswer> {
-  return postExperiencesByIdPointNamesakesByLocationId(experienceId, locationId);
+export async function askPointNamesakes(experienceId: number, recordId: number): Promise<PointNamesakesAnswer> {
+  return postExperiencesByIdPointNamesakesByRecordId(experienceId, recordId);
 }
 
 /**

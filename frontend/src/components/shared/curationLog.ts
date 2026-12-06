@@ -324,14 +324,16 @@ function formatEditedChanges(d: Record<string, unknown>): string | null {
  * with your answer in this object's curation history."
  *
  * The place is a bare id because the log has no name to give: the audit row hangs off the
- * experience and names the point in `details.locationId`, which is what stops a serial
- * site's seven components recording seven indistinguishable verdicts. Printed as an id
+ * experience and names the point in `details.locationId`, or a part whose line the list
+ * withdrew in `details.placeId`, which is what stops a serial site's seven components
+ * recording seven indistinguishable verdicts. Printed as an id
  * and said to be one, rather than as a number a reader has to guess the meaning of. An
  * object's own verdict names none, and prints the note alone.
  */
 function formatVerdict(d: Record<string, unknown>): string | null {
   const parts: string[] = [];
-  if (d.locationId !== undefined && d.locationId !== null) parts.push(`Place #${d.locationId}`);
+  const place = d.locationId ?? d.placeId;
+  if (place !== undefined && place !== null) parts.push(`Place #${place}`);
   if (d.note) parts.push(`“${d.note}”`);
   return parts.length > 0 ? parts.join(' — ') : null;
 }
@@ -664,7 +666,7 @@ export function formatLogDetails(entry: CurationLogEntry): string | null {
   if (POINT_VERDICTS.has(entry.action) || OBJECT_VERDICT_ACTIONS.has(entry.action)) {
     return formatVerdict(d);
   }
-  if (entry.action === 'location_edited') return formatPartEdit(d, 'locationId', 'Place');
+  if (entry.action === 'location_edited') return formatPartEdit(d, 'placeId', 'Place');
   if (entry.action === 'work_edited') return formatPartEdit(d, 'treasureId', 'Work');
   if (entry.action === 'published') return formatPublished(d);
   if (entry.action === 'accepted_source') return formatAcceptedSource(d);
@@ -699,11 +701,13 @@ function formatViewsChosen(d: Record<string, unknown>): string | null {
   return lines.length > 0 ? lines.join('\n') : null;
 }
 
-/** One candidate a component-items answer names: the point, then the item by its label and id. */
+/** One candidate a component-items answer names: the component, then the item by its label and id. */
 function candidateLine(entry: Record<string, unknown>, verb: string): string {
-  const point = typeof entry.point === 'string' && entry.point !== '' ? entry.point : `Point #${entry.locationId}`;
+  let point: string | null = null;
+  if (typeof entry.point === 'string' && entry.point !== '') point = entry.point;
+  else if (typeof entry.recordId === 'number') point = `Component #${entry.recordId}`;
   const label = typeof entry.label === 'string' && entry.label !== '' ? `${entry.label} (${entry.item})` : String(entry.item);
-  return `${point}: ${label} ${verb}`;
+  return point === null ? `${label} ${verb}` : `${point}: ${label} ${verb}`;
 }
 
 /**
@@ -938,7 +942,8 @@ export function undoableSeparation(
 
 /** One confirmed component item a history row can still take back (#1317). */
 export interface TakeableItem {
-  locationId: number;
+  /** The component's record the item was confirmed on (#2652). */
+  recordId: number;
   item: string;
   point: string | null;
   label: string | null;
@@ -947,10 +952,11 @@ export interface TakeableItem {
 /**
  * The confirmed items a `component_items_answered` row can still take back:
  * each candidate it confirmed with no later `component_item_taken_back` row
- * for the same point and item — later by the log's id, since two rows can
- * carry one timestamp. Whether the take-back may run now — the point still
- * holding that item as a curator's choice — is the server's answer, as it is
- * for a merge's undo.
+ * for the same component's record and item — later by the log's id, since
+ * two rows can carry one timestamp. Whether the take-back may run now — the
+ * record still holding that item as a curator's choice — is the server's
+ * answer, as it is for a merge's undo. A row written before the items were
+ * keyed on the record names a point and is not offered.
  */
 export function takeableItems(
   entry: { id: number; action: string; details?: unknown },
@@ -959,18 +965,18 @@ export function takeableItems(
   if (entry.action !== 'component_items_answered') return [];
   const details = entry.details as { accepted?: unknown } | null | undefined;
   if (!Array.isArray(details?.accepted)) return [];
-  const takenBack = (locationId: number, item: string) => log.some(other => {
+  const takenBack = (recordId: number, item: string) => log.some(other => {
     if (other.action !== 'component_item_taken_back') return false;
-    const d = other.details as { locationId?: unknown; item?: unknown } | null | undefined;
-    return d?.locationId === locationId && d?.item === item && other.id > entry.id;
+    const d = other.details as { recordId?: unknown; item?: unknown } | null | undefined;
+    return d?.recordId === recordId && d?.item === item && other.id > entry.id;
   });
   return details.accepted
-    .filter((c): c is { locationId: number; item: string; point?: unknown; label?: unknown } =>
-      typeof c === 'object' && c !== null && typeof (c as { locationId?: unknown }).locationId === 'number'
+    .filter((c): c is { recordId: number; item: string; point?: unknown; label?: unknown } =>
+      typeof c === 'object' && c !== null && typeof (c as { recordId?: unknown }).recordId === 'number'
       && typeof (c as { item?: unknown }).item === 'string')
-    .filter(c => !takenBack(c.locationId, c.item))
+    .filter(c => !takenBack(c.recordId, c.item))
     .map(c => ({
-      locationId: c.locationId, item: c.item,
+      recordId: c.recordId, item: c.item,
       point: typeof c.point === 'string' ? c.point : null, label: typeof c.label === 'string' ? c.label : null,
     }));
 }

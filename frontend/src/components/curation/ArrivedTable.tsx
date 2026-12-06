@@ -328,7 +328,7 @@ export function ArrivedTable({ group, item, contents, works, points, busy, onPub
           longitude={openPoint.longitude}
           correction={{
             place: {
-              locationId: openPoint.id,
+              placeId: openPoint.placeId,
               experienceId: group.id,
               objectName: item.name,
               name: openPoint.name,

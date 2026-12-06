@@ -51,7 +51,7 @@ export function againstTheRule(act: Pick<Act, 'action'>): boolean {
 const IN_BY_THE_RULE = 'In, by the rule';
 const OUT_BY_THE_RULE = 'Out, by the rule';
 /** Keys an edit writes beside its changes, which are not facts of the place. */
-const NOT_FACTS = new Set(['heldSettled', 'locationId', 'treasureId', 'anchorMoved']);
+const NOT_FACTS = new Set(['heldSettled', 'placeId', 'recordId', 'treasureId']);
 
 /** A fact's name as a column reads it: the card's word for the field, capitalised ("commemorates" reads "Commemorates"). */
 function fieldLabel(field: string): string {
@@ -203,7 +203,7 @@ function lineMoved(_act: Act, d: Record<string, unknown>): ActRow[] | null {
 /** Each action that lays a fact out, and how; every other keeps its History sentence. */
 const ROWS: Partial<Record<CurationLogAction, RowsOf>> = {
   edited: (_act, d) => editRows(d),
-  location_edited: (_act, d) => editRows(d, partOf('Place', d.locationId)),
+  location_edited: (_act, d) => editRows(d, partOf('Place', d.placeId)),
   work_edited: (_act, d) => editRows(d, partOf('Work', d.treasureId)),
   accepted_source: sourceTaken,
   declined_source: turnedDown,

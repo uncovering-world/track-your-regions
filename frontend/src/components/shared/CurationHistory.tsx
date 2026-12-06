@@ -54,9 +54,9 @@ function undoableAct(entry: CurationLogEntry, log: readonly CurationLogEntry[], 
   return separationId === null ? null : { separation: separationId };
 }
 
-/** The words of a take-back button: the point, then the item it was confirmed as. */
+/** The words of a take-back button: the component, then the item it was confirmed as. */
 function takeBackLabel(item: TakeableItem): string {
-  const point = item.point ?? `point #${item.locationId}`;
+  const point = item.point ?? `component #${item.recordId}`;
   return `Take back: ${point} ← ${item.label ?? item.item}`;
 }
 
@@ -85,7 +85,7 @@ function HistoryActions({
       )}
       {takeBacks.map(item => (
         <AnswerButton
-          key={`${item.locationId}:${item.item}`}
+          key={`${item.recordId}:${item.item}`}
           size="small"
           startIcon={<UndoIcon fontSize="small" />}
           busy={busy}
@@ -150,11 +150,11 @@ export function CurationHistory({ experienceId, regionId }: CurationHistoryProps
   const startUndo = (act: UndoableAct) => ('merge' in act
     ? answer.press({ send: () => undoPlaceMerge(act.merge), onSaved: ({ foldedId }) => otherRead(foldedId) })
     : answer.press({ send: () => undoSeparation(act.separation), onSaved: ({ separatedId }) => otherRead(separatedId) }));
-  // The item the row showed goes with the point: a history read before another curator
-  // changed the point is refused rather than taking the newer item off. The point has no
-  // item again, and its candidate is open again in the queue, marked (#1336).
-  const takeBack = ({ locationId, item }: TakeableItem) => answer.press({
-    send: () => takeBackPointItem(locationId, item), onSaved: historyRead,
+  // The item the row showed goes with the component's record: a history read before another
+  // curator changed it is refused rather than taking the newer item off. The component has
+  // no item again, and its candidate is open again in the queue, marked (#1336).
+  const takeBack = ({ recordId, item }: TakeableItem) => answer.press({
+    send: () => takeBackPointItem(experienceId, recordId, item), onSaved: historyRead,
   });
   // The pair is open again, and asked about again in the queue.
   const takeBackPair = (proposalId: number) => answer.press({

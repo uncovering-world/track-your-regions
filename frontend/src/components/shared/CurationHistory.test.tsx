@@ -97,7 +97,7 @@ describe('a merge in the history of the place that stayed', () => {
     const ANSWERED = {
       id: 6, action: 'component_items_answered', curator_name: 'Ada', region_name: null, folded_id: 9701,
       folded_name: 'Pantheon', created_at: '2026-09-20T10:00:00Z',
-      details: { accepted: [{ locationId: 503, point: 'Portico', item: 'Q98505', label: 'Portico' }], refused: [] },
+      details: { accepted: [{ recordId: 503, point: 'Portico', item: 'Q98505', label: 'Portico' }], refused: [] },
     } as unknown as CurationLogEntry;
     mockedLog.mockResolvedValue([MERGED, ANSWERED, PINNED]);
     openHistory();
@@ -128,13 +128,13 @@ describe('a confirmed component item in the history of its site', () => {
   const CONFIRMED = {
     id: 3, action: 'component_items_answered', curator_name: 'Ada', region_name: null, folded_id: null, folded_name: null, created_at: '2026-10-09T18:00:00Z',
     details: {
-      accepted: [{ locationId: 501, point: 'Bologa', item: 'Q98501', label: 'Castrul Bologa', pictured: true }],
-      refused: [{ locationId: 502, point: 'Buciumi', item: 'Q98503', label: 'Castrul Buciumi' }],
+      accepted: [{ recordId: 501, point: 'Bologa', item: 'Q98501', label: 'Castrul Bologa', pictured: true }],
+      refused: [{ recordId: 502, point: 'Buciumi', item: 'Q98503', label: 'Castrul Buciumi' }],
     },
   } as unknown as CurationLogEntry;
   const TAKEN_BACK = {
     id: 4, action: 'component_item_taken_back', curator_name: 'Ada', region_name: null, folded_id: null, folded_name: null, created_at: '2026-10-10T09:00:00Z',
-    details: { locationId: 501, point: 'Bologa', item: 'Q98501', label: 'Castrul Bologa', cleared: ['image_url', 'description'] },
+    details: { recordId: 501, point: 'Bologa', item: 'Q98501', label: 'Castrul Bologa', cleared: ['image_url', 'description'] },
   } as unknown as CurationLogEntry;
   const mockedTakeBack = takeBackPointItem as unknown as ReturnType<typeof vi.fn>;
 
@@ -145,14 +145,14 @@ describe('a confirmed component item in the history of its site', () => {
 
   it('offers the take-back for each item the row confirmed, and not for the ones it turned down', async () => {
     mockedLog.mockResolvedValue([CONFIRMED]);
-    mockedTakeBack.mockResolvedValue({ locationId: 501, item: 'Q98501', cleared: ['image_url', 'description'] });
+    mockedTakeBack.mockResolvedValue({ recordId: 501, item: 'Q98501', cleared: ['image_url', 'description'] });
     openHistory(9850);
 
     // The line breaks the panel keeps (pre-line) are one space to the query's normaliser.
     expect(await screen.findByText('Bologa: Castrul Bologa (Q98501) confirmed Buciumi: Castrul Buciumi (Q98503) not it')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Take back: Bologa ← Castrul Bologa' }));
-    // The point and the item the row showed, so a stale row cannot take a newer item off.
-    await waitFor(() => expect(mockedTakeBack).toHaveBeenCalledWith(501, 'Q98501'));
+    // Under the place the row is in, the record and the item it showed, so a stale row cannot take a newer item off.
+    await waitFor(() => expect(mockedTakeBack).toHaveBeenCalledWith(9850, 501, 'Q98501'));
     expect(screen.queryByRole('button', { name: /Buciumi/ })).toBeNull();
   });
 

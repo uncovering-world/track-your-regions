@@ -21,7 +21,7 @@ vi.mock('../shared/PointPreviewDialog', () => ({
   PointPreviewDialog: ({ name, correction }: {
     name: string;
     correction?: {
-      place: { locationId: number; objectName: string; name: string | null; unseen?: string };
+      place: { placeId: number; objectName: string; name: string | null; unseen?: string };
       onDone: (m: string) => void;
     };
   }) => (
@@ -29,7 +29,7 @@ vi.mock('../shared/PointPreviewDialog', () => ({
       <span>{`opened ${name}`}</span>
       {correction && <span>{`unseen=${String(correction.place.unseen)}`}</span>}
       {correction && (
-        <button onClick={() => correction.onDone(`fixed ${correction.place.locationId} of ${correction.place.objectName}`)}>
+        <button onClick={() => correction.onDone(`fixed ${correction.place.placeId} of ${correction.place.objectName}`)}>
           fix
         </button>
       )}
@@ -235,7 +235,7 @@ describe('the heading of what arrived', () => {
       pending_locations: 1,
       pending_moved_locations: 1,
       pending_points: [{
-        id: 15624, name: null, externalRef: 'Q47611', latitude: 37.94058, longitude: 27.33939,
+        id: 15624, placeId: 1500, name: null, externalRef: 'Q47611', latitude: 37.94058, longitude: 27.33939,
         replaces: { latitude: 37.939722, longitude: 27.340833 },
       }],
     });
@@ -254,7 +254,7 @@ describe('the heading of what arrived', () => {
       pending_locations: 1,
       pending_moved_locations: 1,
       pending_points: [{
-        id: 15624, name: null, externalRef: 'Q47611', latitude: 37.94058, longitude: 27.33939,
+        id: 15624, placeId: 1500, name: null, externalRef: 'Q47611', latitude: 37.94058, longitude: 27.33939,
         replaces: { latitude: 37.939722, longitude: 27.340833 },
       }],
     });
@@ -275,7 +275,7 @@ describe('the new points that arrived', () => {
   it('opens a point where it can be looked at and corrected, and reports the outcome', () => {
     const onDone = vi.fn();
     renderCard(points(
-      { id: 6001, name: 'Coteaux de la Marne', externalRef: '1465-003', latitude: 49.0442, longitude: 3.955 },
+      { id: 6001, placeId: 7001, name: 'Coteaux de la Marne', externalRef: '1465-003', latitude: 49.0442, longitude: 3.955 },
     ), onDone);
 
     // The name is a button, because it is the only way to the place — a curator
@@ -289,13 +289,13 @@ describe('the new points that arrived', () => {
     // The correction is offered as *this* place of *this* object, and its outcome
     // line goes where the card reports its other answers.
     fireEvent.click(screen.getByRole('button', { name: 'fix' }));
-    expect(onDone).toHaveBeenCalledWith('fixed 6001 of Champagne Hillsides, Houses and Cellars');
+    expect(onDone).toHaveBeenCalledWith('fixed 7001 of Champagne Hillsides, Houses and Cellars');
   });
 
   it('answers a point by its id', async () => {
     renderCard(points(
-      { id: 6001, name: 'Coteaux de la Marne', externalRef: '1465-003', latitude: 49.0442, longitude: 3.955 },
-      { id: 6004, name: 'Avenue de Champagne', externalRef: '1465-002', latitude: 49.0427, longitude: 3.9590 },
+      { id: 6001, placeId: 6001, name: 'Coteaux de la Marne', externalRef: '1465-003', latitude: 49.0442, longitude: 3.955 },
+      { id: 6004, placeId: 6004, name: 'Avenue de Champagne', externalRef: '1465-002', latitude: 49.0427, longitude: 3.9590 },
     ));
 
     expect(screen.getByText('2 new points')).toBeInTheDocument();
@@ -306,7 +306,7 @@ describe('the new points that arrived', () => {
   it('says on the row when a curator has already corrected the point', () => {
     renderCard(points(
       {
-        id: 6001, name: 'Coteaux de la Marne', externalRef: '1465-003',
+        id: 6001, placeId: 6001, name: 'Coteaux de la Marne', externalRef: '1465-003',
         latitude: 49.0442, longitude: 3.955, curatedFields: ['location'],
       },
     ));
@@ -318,7 +318,7 @@ describe('the new points that arrived', () => {
 
   it('lists a point without a coordinate as text, since there is nothing to open', () => {
     renderCard(points(
-      { id: 6002, name: 'Unplaced component', externalRef: '1465-009', latitude: null, longitude: null },
+      { id: 6002, placeId: 6002, name: 'Unplaced component', externalRef: '1465-009', latitude: null, longitude: null },
     ));
 
     expect(screen.getByText('Unplaced component')).toBeInTheDocument();
@@ -337,7 +337,7 @@ describe('a point the source moved', () => {
     };
   }
   const MOVED: Point = {
-    id: 15624, name: null, externalRef: 'Q47611', latitude: 37.94058, longitude: 27.33939,
+    id: 15624, placeId: 1500, name: null, externalRef: 'Q47611', latitude: 37.94058, longitude: 27.33939,
     replaces: { latitude: 37.939722, longitude: 27.340833 },
   };
 
@@ -371,7 +371,7 @@ describe('a point the source moved', () => {
 
   it('keeps a moved point apart from a new one on a card that holds both', () => {
     renderCard(ephesus(
-      [MOVED, { id: 15700, name: 'Basilica of St. John', externalRef: 'Q1546', latitude: 37.9518, longitude: 27.3679 }],
+      [MOVED, { id: 15700, placeId: 15700, name: 'Basilica of St. John', externalRef: 'Q1546', latitude: 37.9518, longitude: 27.3679 }],
       { pending_moved_locations: 1 },
     ));
 

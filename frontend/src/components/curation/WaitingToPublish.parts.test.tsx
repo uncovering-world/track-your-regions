@@ -24,8 +24,8 @@ vi.mock('../../api/curation', async importOriginal => ({
 // The form has its own test; what this file pins is that a held place opens on it —
 // and as which place of which object.
 vi.mock('../shared/PointCorrection', () => ({
-  PointCorrection: ({ place }: { place: { locationId: number; objectName: string } }) => (
-    <div data-testid="correction">{`correcting ${place.locationId} of ${place.objectName}`}</div>
+  PointCorrection: ({ place }: { place: { placeId: number; objectName: string } }) => (
+    <div data-testid="correction">{`correcting ${place.placeId} of ${place.objectName}`}</div>
   ),
 }));
 
@@ -270,7 +270,9 @@ function heldPlace(locationId: number | null, curatedFields: string[] = []): Rev
       fields: [{
         field: 'location', old: { lon: 1.8322, lat: 42.8756 }, new: { lon: 1.841, lat: 42.88 }, held: true,
       }],
-      locationId, latitude: 42.8756, longitude: 1.8322, ordinal: 1, curatedFields,
+      // The point's place is the part, which the correction is written on.
+      locationId, placeId: locationId === null ? null : locationId + 1000,
+      latitude: 42.8756, longitude: 1.8322, ordinal: 1, curatedFields,
     }],
   };
 }
@@ -287,7 +289,7 @@ describe('a held card about a place', () => {
     // Opens on the form, as *this* place of *this* object — one mode, no button to
     // press before the pin is in hand.
     expect(screen.getByRole('dialog')).toHaveTextContent('Château de Montségur');
-    expect(screen.getByTestId('correction')).toHaveTextContent('correcting 777 of Cathar Castles');
+    expect(screen.getByTestId('correction')).toHaveTextContent('correcting 1777 of Cathar Castles');
   });
 
   it('says on the part\'s heading when a curator already holds its pin', () => {

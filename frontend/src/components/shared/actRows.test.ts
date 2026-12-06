@@ -26,14 +26,14 @@ describe('an act of the curation log as rows of an audit table (#956)', () => {
     expect(stays).toMatchObject({ before: 'None recorded', after: '2004 – 2006' });
   });
 
-  it("moves a point by its two coordinates, and keeps the edit's bookkeeping out of the facts", () => {
+  it("moves a place by its two coordinates, and keeps the edit's bookkeeping out of the facts", () => {
     const rows = actRows(act('location_edited', {
       location: { old: { lat: 34.006111111111, lon: 36.208611111111 }, new: { lat: 34.006440556697925, lon: 36.2065162893291 } },
-      locationId: 14700, anchorMoved: true,
+      placeId: 14700,
     }));
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatchObject({ before: '34.006111111111, 36.208611111111', after: '34.006440556697925, 36.2065162893291' });
-    // Which of a serial site's points, as the History has always named it.
+    // Which of a serial site's places, as the History has always named it.
     expect(rows[0].fact).toMatch(/^Place #14700 · /);
   });
 

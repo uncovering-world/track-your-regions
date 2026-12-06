@@ -2,8 +2,8 @@
  * A curator's correction to one place: what it is called, where it is, and —
  * for a serial site's part, where the surface that opened it knows them — its
  * own picture and description (#1270), which a World Heritage run fills from
- * the part's Wikidata item. A point of any other place holds none of its own,
- * which its place holds (#2117), so its caller hands in neither.
+ * the part's Wikidata item. Any other place holds them in its own curation
+ * dialog (#2117), so its caller hands in neither.
  *
  * The body of `PointPreviewDialog` wherever a curator may correct the place it
  * shows, and only the body: the dialog decides where a place can be looked at,
@@ -13,11 +13,9 @@
  * move is read against something. Under the map, in the queue's own words
  * (`describeMove`, the sentence under a coordinate row on the review page),
  * how far the pin has gone; then the name; then what a save costs, since a claim
- * is not obvious from a text field. After a save, one thing more, read off the
- * reply rather than promised: whether the object's own position moved with the
- * place. The server decides that (`editLocation`'s anchor rule) and a screen
- * cannot know it in advance, since a pending place moves nothing whatever the
- * count.
+ * is not obvious from a text field. A place holds one coordinate (ADR-0232
+ * decision 3), so the correction is written on the place itself
+ * (`correctPlace`).
  *
  * Sends only what changed. The endpoint takes the coordinate as a pair or not
  * at all and refuses an empty body, so a save with nothing changed is not
@@ -26,7 +24,7 @@
  * of an object today and of a place never.
  *
  * The mutation lives here rather than in the caller, so the invalidation does
- * too — `invalidateExperiences` reaches the object's own points, the region
+ * too — `invalidateExperiences` reaches the object's own places, the region
  * batch that draws its pin and the review queue, which is every surface this
  * form opens from.
  */
@@ -34,7 +32,7 @@
 import { useState } from 'react';
 import { Alert, Button, Stack, TextField, Typography } from '@mui/material';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { editLocation, type LocationEditResult } from '../../api/curation';
+import { correctPlace, type PlaceCorrected } from '../../api/curation';
 import { invalidateExperiences } from '../../utils/queryInvalidation';
 import { placementNotice } from '../../utils/placementNotice';
 import { describeMove, moveLabel } from '../../utils/moveDescription';
@@ -56,7 +54,8 @@ export type UnseenReason = 'withdrawn' | 'unread' | 'refused' | 'dropped' | 'blo
 
 /** The place a curator is correcting, as the surface that opened it knows it. */
 export interface PlaceToCorrect {
-  locationId: number;
+  /** The place corrected: the object itself, or one of its parts. */
+  placeId: number;
   /** The object the place belongs to: whose caches to clear, and whose name the outcome leads with. */
   experienceId: number;
   objectName: string;
@@ -70,7 +69,7 @@ export interface PlaceToCorrect {
   /**
    * A part's own picture, where the caller knows it: absent hides the field,
    * since a field opened empty over a stored picture would read as none, and
-   * is what a point that is no part's hands in (#2117).
+   * is what a place that is no part hands in (#2117).
    */
   imageUrl?: string | null;
   /** Whose photograph the stored picture is, shown under it in the preview and never under an unsaved one. */
@@ -110,12 +109,10 @@ const REMEDY: Record<UnseenReason, string> = {
  * What landed, in one line: the object, the place, what changed, what followed.
  *
  * Pure and exported for its test, because it is the one place three surfaces
- * agree on what a correction did. The object's own position is mentioned only
- * where it moved: on a serial site it never does and saying so on every part
- * would be noise, while on a place readers cannot see the thing worth saying
- * is that they still cannot, and what would change that.
+ * agree on what a correction did. On a place readers cannot see, the thing
+ * worth saying is that they still cannot, and what would change that.
  */
-export function correctionOutcome(place: PlaceToCorrect, correction: Correction, reply: LocationEditResult): string {
+export function correctionOutcome(place: PlaceToCorrect, correction: Correction, reply: PlaceCorrected): string {
   const label = place.name ?? 'the place';
   const renamed = correction.name !== undefined;
   const moved = correction.latitude !== undefined && correction.longitude !== undefined;
@@ -133,9 +130,7 @@ export function correctionOutcome(place: PlaceToCorrect, correction: Correction,
     changes.push(correction.description ? 'given a new description' : 'left without a description');
   }
   const sentences = [`${place.objectName}: ${label} ${joinChanges(changes)}.`];
-  if (reply.anchorMoved) {
-    sentences.push('The object’s own position moved with it.');
-  } else if (place.unseen) {
+  if (place.unseen) {
     sentences.push(`Readers still do not see this place; ${REMEDY[place.unseen]}.`);
   }
   sentences.push(`The source will no longer overwrite ${claimedFields(correction)}.`);
@@ -153,7 +148,7 @@ function joinChanges(parts: string[]): string {
  * What happened to the picture, with whom it is now credited to — answered by
  * the server rather than promised, since Commons may name nobody in time.
  */
-function pictureChange(imageUrl: string, reply: LocationEditResult): string {
+function pictureChange(imageUrl: string, reply: PlaceCorrected): string {
   if (!imageUrl) return 'left to show its object’s picture';
   // A picture we host is not Commons', so Commons was never asked about it.
   if (imageUrl.startsWith('/images/')) return 'given a picture we host';
@@ -212,7 +207,7 @@ export function PointCorrection({ place, onDone, onCancel }: {
   const pickedCredit = picked && picked.url === picture.trim() ? picked.credit : undefined;
 
   const save = useMutation({
-    mutationFn: () => editLocation(place.locationId, correction),
+    mutationFn: () => correctPlace(place.placeId, correction),
     onSuccess: (reply) => {
       invalidateExperiences(queryClient, { experienceId: place.experienceId, regionId: place.regionId });
       onDone(correctionOutcome(place, correction, reply));
@@ -266,7 +261,7 @@ export function PointCorrection({ place, onDone, onCancel }: {
           gives a picture, which is what the geotags are for. */}
       {place.imageUrl === null && (
         <CommonsNearbyPicker
-          locationId={place.locationId}
+          placeId={place.placeId}
           chosenUrl={picture.trim()}
           onPick={(file) => { setPicked(file); setPicture(file.url); }}
         />

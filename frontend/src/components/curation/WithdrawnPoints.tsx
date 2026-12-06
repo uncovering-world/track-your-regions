@@ -47,7 +47,7 @@ import {
   Alert, Box, Button, Card, CardContent, Divider, Stack, TextField, Typography,
 } from '@mui/material';
 import PlaceIcon from '@mui/icons-material/Place';
-import { setLocationState } from '../../api/curation';
+import { setLocationState, setPartRecordState, type PlacementFailure } from '../../api/curation';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 import { formatDateTime } from '../../utils/dateFormat';
 import { claimLabel } from '../../utils/placeClaims';
@@ -88,12 +88,12 @@ export function pointTitle(point: { name: string | null; externalRef: string | n
  */
 function correctionFor(
   item: ReviewQueueItem,
-  point: { id: number; name: string | null; latitude: number | null; longitude: number | null },
+  point: { placeId: number; name: string | null; latitude: number | null; longitude: number | null },
   onDone: (message?: string) => void,
 ): { place: PlaceToCorrect; onDone: (message: string) => void } {
   return {
     place: {
-      locationId: point.id,
+      placeId: point.placeId,
       experienceId: item.id,
       objectName: item.name,
       name: point.name,
@@ -106,6 +106,18 @@ function correctionFor(
 }
 
 /**
+ * Where a verdict on a line is written: a part's line the list withdrew on the
+ * part's record (ADR-0216), any other on its point.
+ */
+function verdictOn(
+  item: ReviewQueueItem,
+  line: { id: number; recordId?: number | null },
+  decision: Parameters<typeof setLocationState>[1],
+): Promise<{ placementFailed?: true; placementFailedWorldViews?: PlacementFailure[] }> {
+  return line.recordId != null ? setPartRecordState(item.id, line.recordId, decision) : setLocationState(line.id, decision);
+}
+
+/**
  * A distance a person reads, not a float: 1 cm and 40 km are both "how far".
  *
  * Whole units, so what it prints is not what was measured — Bilbao's 1.2 cm arrives as
@@ -113,6 +125,14 @@ function correctionFor(
  * decision this serves is a corrected coordinate against a real move, and no arm of that
  * turns on a millimetre.
  */
+/**
+ * A withdrawn line's key on the card: a part's line is its record and a
+ * point is its own row, two id spaces that may hold the same number.
+ */
+export function lineKey(point: Pick<WithdrawnPoint, 'id' | 'recordId'>): string {
+  return point.recordId != null ? `record-${point.recordId}` : `point-${point.id}`;
+}
+
 function distanceLabel(metres: number): string {
   if (metres < 1) return `${Math.round(metres * 100)} cm`;
   if (metres < 1000) return `${Math.round(metres)} m`;
@@ -179,7 +199,7 @@ function PointVerdict({ item, point, answer, settles, onDone }: {
 
   const decide = (decision: { membership?: SourceMembership; existence?: Existence }, said: string) => answer.press({
     said: settles ? said : undefined,
-    send: () => setLocationState(point.id, {
+    send: () => verdictOn(item, point, {
       ...decision,
       note: note || undefined,
       // The point as this card is showing it. Compared under the write lock, which is
@@ -320,7 +340,7 @@ export function WithdrawnCard({ item, onDone }: {
           </Typography>
         )}
         {points.map((point, index) => (
-          <Box key={point.id}>
+          <Box key={lineKey(point)}>
             {index > 0 && <Divider sx={{ mb: 2 }} />}
             <PointVerdict item={item} point={point} answer={answer} settles={points.length === 1} onDone={onDone} />
           </Box>
@@ -437,7 +457,7 @@ function AnsweredVerdict({ item, point, answer, onDone }: {
   const hasPoint = typeof point.latitude === 'number' && typeof point.longitude === 'number';
 
   const takeBack = (decision: { membership?: SourceMembership; existence?: Existence }) => answer.press({
-    send: () => setLocationState(point.id, {
+    send: () => verdictOn(item, point, {
       ...decision,
       // The row as this card is showing it, both axes and the flag. Compared under
       // the write lock, and it is the whole of what stops a card drawn before a run

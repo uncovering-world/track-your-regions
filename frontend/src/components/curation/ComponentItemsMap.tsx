@@ -32,7 +32,7 @@ export type SitePoint = NonNullable<ReviewQueueItem['site_points']>[number];
 
 /** What the map is reading now: one component's point, and its candidate where the item's position is known. */
 export interface MapFocus {
-  point: { locationId: number; name: string; latitude: number; longitude: number };
+  point: { placeId: number; name: string; latitude: number; longitude: number };
   candidate: { label: string; latitude: number; longitude: number; distance: string } | null;
 }
 
@@ -52,7 +52,7 @@ type Spot = { lat: number; lon: number };
 /** The site's other places that have a coordinate. */
 function othersOf(points: readonly SitePoint[], focus: MapFocus): Array<SitePoint & { latitude: number; longitude: number }> {
   return points.filter((p): p is SitePoint & { latitude: number; longitude: number } => (
-    p.locationId !== focus.point.locationId && p.latitude != null && p.longitude != null
+    p.placeId !== focus.point.placeId && p.latitude != null && p.longitude != null
   ));
 }
 
@@ -134,7 +134,7 @@ export function ComponentItemsMap({ sitePoints, focus, cell, noCandidate = 'The 
           unavailableDetail="Each candidate's distance is written beside it; the rest of this card needs no map."
         >
           {othersOf(sitePoints, focus).map(other => (
-            <Marker key={other.locationId} latitude={other.latitude} longitude={other.longitude} anchor="left" offset={[-5, 0]}>
+            <Marker key={other.placeId} latitude={other.latitude} longitude={other.longitude} anchor="left" offset={[-5, 0]}>
               <SitePin name={other.name ?? other.ref} />
             </Marker>
           ))}

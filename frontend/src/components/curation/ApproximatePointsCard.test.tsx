@@ -11,7 +11,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReviewQueueItem } from '../../api/reviewQueue';
 
-vi.mock('../../api/curation', () => ({ editLocation: vi.fn(), suggestPointHints: vi.fn(), askPointNamesakes: vi.fn() }));
+vi.mock('../../api/curation', () => ({ correctPlace: vi.fn(), suggestPointHints: vi.fn(), askPointNamesakes: vi.fn() }));
 // The map, as the card hands it its focus: the hint picked, by its label.
 vi.mock('./ComponentItemsMap', async (original) => ({
   ...(await original<typeof import('./ComponentItemsMap')>()),
@@ -26,15 +26,15 @@ vi.mock('../shared/PointPreviewDialog', () => ({
   PointPreviewDialog: ({ name }: { name: string }) => <div>{`placing ${name} by hand`}</div>,
 }));
 
-import { askPointNamesakes, editLocation, suggestPointHints } from '../../api/curation';
+import { askPointNamesakes, correctPlace, suggestPointHints } from '../../api/curation';
 import { ApproximatePointsCard, hintHref, hintsInOrder, reasonWords, type ApproximatePoint } from './ApproximatePointsCard';
 import { minuteCell } from './minuteCell';
 
-const mockedEdit = editLocation as unknown as ReturnType<typeof vi.fn>;
+const mockedEdit = correctPlace as unknown as ReturnType<typeof vi.fn>;
 const mockedSuggest = suggestPointHints as unknown as ReturnType<typeof vi.fn>;
 
 const GAYANEH: ApproximatePoint = {
-  locationId: 10741, name: 'Church Saint Gayaneh and surrounding buildings', ref: '1011-002',
+  recordId: 10741, placeId: 20741, name: 'Church Saint Gayaneh and surrounding buildings', ref: '1011-002',
   latitude: 40.1593055556, longitude: 44.2951388889, reason: 'shared',
   hints: [
     { source: 'osm-ref', ref: 'W194252618', label: 'Saint Gayane Church', latitude: 40.1587, longitude: 44.2925, metres: 341 },
@@ -43,7 +43,7 @@ const GAYANEH: ApproximatePoint = {
   namesAsked: false,
 };
 const ROUNDED: ApproximatePoint = {
-  locationId: 10750, name: 'A component given to the whole minute', ref: '1011-007',
+  recordId: 10750, placeId: 20750, name: 'A component given to the whole minute', ref: '1011-007',
   latitude: 40.15, longitude: 44.3, reason: 'whole-minute', hints: [], namesAsked: false,
 };
 
@@ -66,7 +66,7 @@ function renderCard(onDone = vi.fn()) {
 
 beforeEach(() => {
   mockedEdit.mockReset();
-  mockedEdit.mockResolvedValue({ locationId: 1 });
+  mockedEdit.mockResolvedValue({ success: true, placeId: 1 });
   mockedSuggest.mockReset();
   mockedSuggest.mockResolvedValue({ configured: false, suggestions: [] });
 });
@@ -83,7 +83,7 @@ describe('the card for components placed only roughly', () => {
   it('moves the point to the hint picked, as a curator\'s placement', async () => {
     const onDone = renderCard();
     fireEvent.click(screen.getAllByRole('button', { name: 'Move here' })[0]);
-    await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(10741, { latitude: 40.1587, longitude: 44.2925 }));
+    await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(20741, { latitude: 40.1587, longitude: 44.2925 }));
     await waitFor(() => expect(onDone).toHaveBeenCalledWith(
       `${ECHMIATSIN.name}: ${GAYANEH.name} moved 341 m to Saint Gayane Church`,
     ));
@@ -92,7 +92,7 @@ describe('the card for components placed only roughly', () => {
   it("keeps the list's point by placing it where it stands", async () => {
     renderCard();
     fireEvent.click(screen.getAllByRole('button', { name: "Keep the list's point" })[1]);
-    await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(10750, { latitude: 40.15, longitude: 44.3 }));
+    await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(20750, { latitude: 40.15, longitude: 44.3 }));
   });
 
   it('starts on the first point, and lets a curator pick any other to read, by its row or its button', () => {
@@ -150,7 +150,7 @@ describe('the card for components placed only roughly', () => {
     fireEvent.click(move);
     expect(move.getAttribute('aria-busy')).toBe('true');
     for (const keep of screen.getAllByRole('button', { name: "Keep the list's point" })) expect(keep).toBeDisabled();
-    land({ locationId: 1 });
+    land({ success: true, placeId: 1 });
     await waitFor(() => expect(move.getAttribute('aria-busy')).toBeNull());
   });
 
@@ -158,7 +158,7 @@ describe('the card for components placed only roughly', () => {
     const onDone = renderCard();
     fireEvent.click(screen.getByRole('button', { name: 'Show it on the map' }));
     fireEvent.click(screen.getAllByRole('button', { name: "Keep the list's point" })[1]);
-    await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(10750, { latitude: 40.15, longitude: 44.3 }));
+    await waitFor(() => expect(mockedEdit).toHaveBeenCalledWith(20750, { latitude: 40.15, longitude: 44.3 }));
     await waitFor(() => expect(onDone).toHaveBeenCalledWith(
       `${ECHMIATSIN.name}: ${ROUNDED.name} kept at the list's point`,
     ));
@@ -189,14 +189,14 @@ describe("the card's words and links", () => {
 describe("Jev's judgement of the hints (#1913)", () => {
   it('says what Jev makes of a hint beside it', async () => {
     mockedSuggest.mockResolvedValue({ configured: true, suggestions: [
-      { locationId: 10741, source: 'osm-ref', ref: 'W194252618', judgement: 'same', confidence: 0.93 },
+      { recordId: 10741, source: 'osm-ref', ref: 'W194252618', judgement: 'same', confidence: 0.93 },
     ] });
     renderCard();
     expect(await screen.findByText('Jev says the same place · 93 %')).toBeTruthy();
   });
 
   it('moves a hint Jev is sure is another place after the rest, and keeps it', () => {
-    const sure = { locationId: 10741, source: 'osm-ref' as const, ref: 'W194252618', judgement: 'other' as const, confidence: 0.95 };
+    const sure = { recordId: 10741, source: 'osm-ref' as const, ref: 'W194252618', judgement: 'other' as const, confidence: 0.95 };
     const ordered = hintsInOrder(GAYANEH, key => (key === '10741:osm-ref:W194252618' ? sure : undefined));
     expect(ordered.map(h => h.source)).toEqual(['candidate', 'osm-ref']);
     // Unsure, it stays where it was.
@@ -221,20 +221,20 @@ describe('the hint picked on the map (#1913)', () => {
 
     // Jev is sure the church above it is another place, which moves the church last.
     answer({ configured: true, suggestions: [
-      { locationId: 10741, source: 'osm-ref', ref: 'W194252618', judgement: 'other', confidence: 0.95 },
+      { recordId: 10741, source: 'osm-ref', ref: 'W194252618', judgement: 'other', confidence: 0.95 },
     ] });
     expect(await screen.findByText('Jev says another place · 95 %')).toBeTruthy();
     expect(screen.getByText('map on The candidate item')).toBeTruthy();
   });
 
   it('asks OpenStreetMap by name for a point no namesake was offered for, once', async () => {
-    vi.mocked(askPointNamesakes).mockResolvedValue({ locationId: GAYANEH.locationId, found: 1, asked: true });
+    vi.mocked(askPointNamesakes).mockResolvedValue({ recordId: GAYANEH.recordId, found: 1, asked: true });
     renderCard();
 
     const asks = screen.getAllByRole('button', { name: 'Ask OpenStreetMap by name' });
     expect(asks).toHaveLength(2);
     fireEvent.click(asks[0]);
-    await waitFor(() => expect(askPointNamesakes).toHaveBeenCalledWith(ECHMIATSIN.id, GAYANEH.locationId));
+    await waitFor(() => expect(askPointNamesakes).toHaveBeenCalledWith(ECHMIATSIN.id, GAYANEH.recordId));
   });
 
   it('says OpenStreetMap was asked and found nothing, instead of the button', () => {

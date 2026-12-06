@@ -13,7 +13,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 vi.mock('../../api/curation', () => ({
-  editLocation: vi.fn(),
+  correctPlace: vi.fn(),
   getNearbyPictures: vi.fn(),
 }));
 
@@ -24,15 +24,15 @@ vi.mock('./LocationPicker', () => ({
 }));
 
 import { PointCorrection, correctionOutcome, type PlaceToCorrect } from './PointCorrection';
-import { editLocation, getNearbyPictures } from '../../api/curation';
+import { correctPlace, getNearbyPictures } from '../../api/curation';
 
-const mockedEdit = editLocation as unknown as ReturnType<typeof vi.fn>;
+const mockedEdit = correctPlace as unknown as ReturnType<typeof vi.fn>;
 const mockedNearby = getNearbyPictures as unknown as ReturnType<typeof vi.fn>;
 
 /** One of the nine unread components of Champagne Hillsides, as the review page lists it. */
 function place(over: Partial<PlaceToCorrect> = {}): PlaceToCorrect {
   return {
-    locationId: 6001,
+    placeId: 6001,
     experienceId: 1345,
     objectName: 'Champagne Hillsides, Houses and Cellars',
     name: 'Coteaux de la Marne',
@@ -56,7 +56,7 @@ function renderForm(p: PlaceToCorrect = place()) {
 
 beforeEach(() => {
   mockedEdit.mockReset();
-  mockedEdit.mockResolvedValue({ success: true, locationId: 6001, anchorMoved: false });
+  mockedEdit.mockResolvedValue({ success: true, placeId: 6001 });
 });
 
 describe("PointCorrection: a part's own picture and description (#1270)", () => {
@@ -73,7 +73,7 @@ describe("PointCorrection: a part's own picture and description (#1270)", () => 
 
   it('sends a new picture and description, and names whom Commons credited', async () => {
     mockedEdit.mockResolvedValue({
-      success: true, locationId: 6001, anchorMoved: false,
+      success: true, placeId: 6001,
       imageCredit: { author: 'A photographer', license: 'CC BY-SA 4.0', licenseUrl: null, detailsUrl: null },
     });
     const { onDone } = renderForm(pile());
@@ -90,7 +90,7 @@ describe("PointCorrection: a part's own picture and description (#1270)", () => 
   });
 
   it('does not blame Commons for a picture we host, which Commons was never asked about', () => {
-    const reply = { success: true as const, locationId: 6001, anchorMoved: false, imageCredit: null };
+    const reply = { success: true as const, placeId: 6001, imageCredit: null };
     expect(correctionOutcome(pile(), { imageUrl: '/images/riesi.jpg' }, reply)).toContain('given a picture we host');
     expect(correctionOutcome(pile(), { imageUrl: RIESI }, reply))
       .toContain('given a picture Commons named no photographer for in time');
@@ -207,7 +207,7 @@ describe('PointCorrection', () => {
 });
 
 describe('correctionOutcome', () => {
-  const reply = { success: true as const, locationId: 6001, anchorMoved: false };
+  const reply = { success: true as const, placeId: 6001 };
 
   it('leads with the object and the place, and names the move', () => {
     const line = correctionOutcome(place(), { latitude: 49.0442, longitude: 3.97 }, reply);
@@ -215,11 +215,6 @@ describe('correctionOutcome', () => {
       'Champagne Hillsides, Houses and Cellars: Coteaux de la Marne moved 1.1 km east. '
       + 'The source will no longer overwrite where it is.',
     );
-  });
-
-  it('says the object moved with its one place only when the server says so', () => {
-    const line = correctionOutcome(place(), { latitude: 49.0442, longitude: 3.97 }, { ...reply, anchorMoved: true });
-    expect(line).toContain('The object’s own position moved with it.');
   });
 
   it('says readers still see nothing for a place that is withdrawn', () => {
@@ -234,8 +229,7 @@ describe('correctionOutcome', () => {
   });
 
   it('does not promise publication for a turned-down place the source has since dropped', () => {
-    // The outcome is printed on every rename, `anchorMoved` being false for one
-    // always — so a sentence naming a step that cannot work is read after every
+    // The outcome is printed on every rename — so a sentence naming a step that cannot work is read after every
     // correction of such a place, not occasionally.
     const dropped = correctionOutcome(place({ unseen: 'dropped' }), { name: 'North arch' }, reply);
     expect(dropped).toContain(
@@ -265,7 +259,7 @@ describe('PointCorrection: a picture picked from Commons nearby (#1341)', () => 
   const RAVINTOLA = 'http://commons.wikimedia.org/wiki/Special:FilePath/Paimion%20parantola%20ravintola.jpg';
   const credit = { author: 'Mikkoau', license: 'CC BY-SA 4.0', licenseUrl: null, detailsUrl: null };
   const paimio = (over: Partial<PlaceToCorrect> = {}) => place({
-    locationId: 7029, objectName: 'The Architectural Works of Alvar Aalto', name: 'Paimio Sanatorium', imageUrl: null, ...over,
+    placeId: 7029, objectName: 'The Architectural Works of Alvar Aalto', name: 'Paimio Sanatorium', imageUrl: null, ...over,
   });
 
   beforeEach(() => {
@@ -280,7 +274,7 @@ describe('PointCorrection: a picture picked from Commons nearby (#1341)', () => 
     renderForm(paimio());
     expect(mockedNearby).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'Pick a picture from Commons nearby' }));
-    const tile = await screen.findByRole('button', { name: 'Use Paimion parantola ravintola.jpg, 8 m from the point' });
+    const tile = await screen.findByRole('button', { name: 'Use Paimion parantola ravintola.jpg, 8 m from the place' });
     expect(mockedNearby).toHaveBeenCalledWith(7029);
     expect(screen.getByText('8 m away')).toBeInTheDocument();
 
@@ -300,14 +294,14 @@ describe('PointCorrection: a picture picked from Commons nearby (#1341)', () => 
     renderForm(paimio());
     fireEvent.click(screen.getByRole('button', { name: 'Pick a picture from Commons nearby' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Try again' }));
-    expect(await screen.findByRole('button', { name: 'Use Paimion parantola ravintola.jpg, 8 m from the point' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Use Paimion parantola ravintola.jpg, 8 m from the place' })).toBeInTheDocument();
     expect(mockedNearby).toHaveBeenCalledTimes(2);
   });
 
-  it('says so when nothing is geotagged near the point', async () => {
+  it('says so when nothing is geotagged near the place', async () => {
     mockedNearby.mockResolvedValue({ radiusM: 300, pictures: [] });
     renderForm(paimio());
     fireEvent.click(screen.getByRole('button', { name: 'Pick a picture from Commons nearby' }));
-    expect(await screen.findByText('No picture on Wikimedia Commons is geotagged within 300 m of this point.')).toBeInTheDocument();
+    expect(await screen.findByText('No picture on Wikimedia Commons is geotagged within 300 m of this place.')).toBeInTheDocument();
   });
 });

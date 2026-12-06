@@ -18,7 +18,6 @@ describe('queryKeys', () => {
       [experience.picture(1, 9), experience.one(1)],
       [experience.locations(1), experience.locationsAll],
       [experience.locationsIn(1, 7), experience.locations(1)],
-      [experience.points(1), experience.locations(1)],
       [experience.contents(1), experience.contentsAll],
       [experience.curationLog(1), experience.curationLogAll],
       [experiences.byRegion(7), experiences.inRegion(7)],

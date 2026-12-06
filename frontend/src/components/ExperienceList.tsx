@@ -52,8 +52,7 @@ import { unrejectExperience, removeExperienceFromRegion } from '../api/curation'
 import type { Reasoned } from './shared/ReasonMenu';
 import type { REGION_REFUSAL_REASON_CODES } from '@tyr/shared/curationLog';
 import { useNavigation } from '../hooks/useNavigation';
-import { LazyAddExperienceDialog, LazyCurationDialog } from './shared/lazyCurationDialogs';
-import { PinCorrectionDialog } from './shared/PinCorrectionDialog';
+import { LazyAddExperienceDialog, LazyCurationDialog, LazyPinCorrectionDialog } from './shared/lazyCurationDialogs';
 import { WorkPreviewDialog } from './shared/WorkPreviewDialog';
 import { workToCorrect, type WorkToCorrect } from './shared/WorkCorrection';
 import type { LocationRowData } from './ExperienceList/LocationRow';
@@ -702,7 +701,7 @@ export function ExperienceList({ scrollContainerRef }: ExperienceListProps) {
           open (#583). The region is named so the batch that draws the pin refetches
           and the marker moves. */}
       {correctionTarget && (
-        <PinCorrectionDialog
+        <LazyPinCorrectionDialog
           experience={correctionTarget.experience}
           pin={correctionTarget.location}
           regionId={regionId}
