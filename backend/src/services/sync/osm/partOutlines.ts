@@ -16,7 +16,11 @@
  *    onto the object (`followTheirPoints`, `db/partFieldsWriter.ts`).
  * 2. **Its reference**, on an area within `PART_REACH_M` of the part's pin and
  *    nearer to it than to any other part: a mapper's numbering off by one
- *    names the neighbour, which stands nearer.
+ *    names the neighbour, which stands nearer. Nor where an area carrying the
+ *    part's own item, which tier 4 could give it, lies apart from it and
+ *    nearer the pin (ADR-0244): Zisa Palace's reference is on a university
+ *    building 277 m off, its item on the palace 19 m from the list's point,
+ *    which tier 4 then gives it.
  * 3. **The site's own areas**, those tagged with the site's number, each
  *    polygon of each object apart: the one holding this part's pin alone, or
  *    holding none and nearest to it within the reach, with no other part about
@@ -207,6 +211,7 @@ const PART_AREAS_SQL = `
     SELECT c.record_id, c.whole_id, c.by, c.ref, c.tag, c.geom,
            ST_Covers(c.geom, c.pin) AS holds,
            ST_DWithin(c.geom::geography, c.pin::geography, ${PART_REACH_M}) AS near,
+           ST_Distance(c.geom::geography, c.pin::geography) AS from_pin,
            count(x.part_id) FILTER (WHERE ${holdsPinOfSql('c.geom', 'x')}) AS others,
            COALESCE(bool_or(ST_DWithin(c.geom::geography, x.pin::geography, ${PART_REACH_M})
                             AND ST_Distance(c.geom::geography, x.pin::geography)
@@ -268,6 +273,13 @@ const PART_TIERS_SQL = `
     UNION ALL
     SELECT j.record_id, 2, j.ref, j.tag, j.geom FROM judged j
      WHERE j.by = 'ref' AND j.near AND j.others = 0 AND NOT j.nearer
+       -- Nor where an area the part's own item draws, which tier 4 could give
+       -- it, lies apart from it and nearer its pin: the reference was copied
+       -- onto a neighbour, as Zisa Palace's onto a university building 277 m
+       -- from the palace its item outlines.
+       AND NOT EXISTS (SELECT 1 FROM judged its
+                        WHERE its.record_id = j.record_id AND its.by = 'item' AND its.near AND its.others = 0
+                          AND NOT ST_Intersects(its.geom, j.geom) AND its.from_pin < j.from_pin)
     UNION ALL
     SELECT p.record_id, 3, g.ref, g.tag, g.geom
       FROM given g JOIN parts p ON p.whole_id = g.whole_id LEFT JOIN item_areas i ON i.record_id = p.record_id
