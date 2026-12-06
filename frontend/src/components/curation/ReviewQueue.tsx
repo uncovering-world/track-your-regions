@@ -305,27 +305,9 @@ export function outcomeFor(
   if (data.released.length > 0) {
     parts.push(`${data.released.map(fieldLabel).join(', ')} at the kind’s next run`);
   }
-  // Accepting the coordinate does something to a row the card never mentioned:
-  // it hands back the pin a curator moved, and puts it on the source's
-  // coordinate where the run offered one. A side effect on a place is not a
-  // side effect to leave a curator to discover on the map.
-  const pins = data.movedPoints?.length ?? 0;
-  const handed = data.releasedPoints?.length ?? 0;
-  // Either array, not only the second: the server derives one from the other
-  // today, and a line that goes silent about a pin that moved is the failure this
-  // sentence exists to prevent — not something to make conditional on a
-  // relationship between two response fields holding.
-  if (pins > 0 || handed > 0) {
-    const counted = pins > 0 ? pins : handed;
-    const subject = counted === 1 ? 'its point' : `${counted} points`;
-    parts.push(pins > 0
-      ? `${subject} moved back to the source's coordinate`
-      : `${subject} handed back to the source`);
-  }
-  // The same argument as the pin, one field over: accepting the picture also
-  // deletes the credit the curator's own edit wrote, and the card said nothing
-  // about a photographer. Without this line the name under the picture simply
-  // stops being there.
+  // Accepting the picture also deletes the credit the curator's own edit
+  // wrote, and the card said nothing about a photographer. Without this line
+  // the name under the picture simply stops being there.
   if (data.releasedCredit) parts.push('its picture credit dropped with it');
   // Through `worldViewList`, like every other placement report, and in the same
   // sentence rather than a second one: a pin that moved and whose region rows
@@ -334,7 +316,7 @@ export function outcomeFor(
   // below, because a failure nobody is told about is worse than a line with
   // nothing else in it.
   const stale = data.placementFailed
-    ? ` The point moved, but its regions could not be recomputed in ${worldViewList(data.placementFailedWorldViews)}`
+    ? ` The place moved, but its regions could not be recomputed in ${worldViewList(data.placementFailedWorldViews)}`
       + ' — they are out of date until an admin re-runs placement.'
     : '';
   if (parts.length === 0) return stale === '' ? undefined : `${item.name}:${stale}`;

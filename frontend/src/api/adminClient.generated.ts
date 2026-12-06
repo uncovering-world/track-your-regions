@@ -1551,6 +1551,7 @@ export const ChangedFieldPassedTheGate = {
   'short-move': 'short-move',
   'first-date': 'first-date',
   'first-makers': 'first-makers',
+  'named-object': 'named-object',
 } as const;
 
 /**
