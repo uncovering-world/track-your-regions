@@ -23,7 +23,7 @@
  * applies and reports.
  */
 
-import { useEffect, useRef, useState, type Dispatch, type ReactNode, type RefObject, type SetStateAction } from 'react';
+import { useEffect, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import { Alert, Box, Button, Link, Stack, Typography, type SxProps, type Theme } from '@mui/material';
 import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { CrowdingAnswer, CrowdingAnswerRow, CrowdingGroup, CrowdingPlaceView } from '../../../api/crowding';
@@ -34,13 +34,14 @@ import { invalidateExperiences } from '../../../utils/queryInvalidation';
 import { crowdKeyOf, type CrowdGroupRef } from '../../../utils/appUrl';
 import { plural } from '../../../utils/plural';
 import { LoadingSpinner } from '../../shared/LoadingSpinner';
-import { CrowdingLegend, CrowdingMap, type DotHover } from './CrowdingMap';
+import { CrowdingLegend, CrowdingMap } from './CrowdingMap';
 import {
   answerRows, applySummary, outcomeLines, stageAnswer, type Answerable, type Staging,
 } from './crowdingStaging';
 import { PlaceView } from './PlaceView';
 import { figureColumns } from './FigureTable';
 import { RegionList } from './RegionList';
+import { ROW_BOX } from './rowInView';
 import { countsLine, groupTitle, nounOf, type RuleWords } from './rowWords';
 import { useFoundRow } from './useFoundRow';
 
@@ -87,18 +88,19 @@ export interface CrowdingWindowParts {
  * the list, its pane sticky within the column the row stretches to the list's
  * height, just below the screen's top as the page scrolls; the tab folds its
  * list of groups to a bar meanwhile, so the two have the room (#2487). On a
- * narrower screen the map stands over the list: from a tablet's width the
- * list scrolls in a box of its own (`list`), and on a phone both scroll with
- * the page.
+ * narrower screen the map stands over the list. From a tablet's width, the
+ * laptop's included, the list scrolls in a box of its own (`list`), so a row
+ * brought into view moves that box and never the map (#2614); on a phone both
+ * scroll with the page.
  */
 export const CROWDING_LAYOUT = {
   // Narrower on a laptop, so the table beside it keeps a name column a row's name, chip and article fit on.
   mapColumn: { width: { xs: '100%', lg: 320, xl: 400 }, flexShrink: 0, borderRight: { lg: 1 }, borderColor: { lg: 'divider' } },
   mapPane: { p: 2, position: { lg: 'sticky' }, top: { lg: 16 } },
   mapFrame: { height: 420 },
-  // Between a tablet's width and a laptop's the list scrolls in a box of its own, both ways, so the table's
-  // headings stick within it; from a laptop's width the table fits beside the map and the page scrolls.
-  list: { flexGrow: 1, minWidth: 0, overflow: { sm: 'auto', lg: 'visible' }, maxHeight: { sm: '75vh', lg: 'none' } },
+  // From a tablet's width the list scrolls in a box of its own, both ways, so the table's headings stick within
+  // it and a row brought into view moves that box alone, never the map beside or above it (#2614).
+  list: { flexGrow: 1, minWidth: 0, overflow: { sm: 'auto' }, maxHeight: { sm: '75vh' } },
 } as const satisfies Record<string, SxProps<Theme>>;
 
 /** The answers a request carried, by membership. */
@@ -141,7 +143,7 @@ function ruleOf(read: CrowdingGroup): RuleWords {
 }
 
 /** The map and, beside it, the region's list or the open place's card; or what stands in for them while they are read. */
-function WindowBody({ read, circle, placeLoading, failed, inRegion, staging, hovered, found, mapPane, onHover, onMapHover, onOpen, onAnswer }: {
+function WindowBody({ read, circle, placeLoading, failed, inRegion, staging, hovered, found, onHover, onMapHover, onOpen, onAnswer }: {
   read: CrowdingGroup | undefined;
   /** The open place's circle; undefined on the region's list, or while it is first read. */
   circle: CrowdingPlaceView | undefined;
@@ -153,12 +155,10 @@ function WindowBody({ read, circle, placeLoading, failed, inRegion, staging, hov
   hovered: number | null;
   /** The place whose dot the pointer rests on: its row is marked and brought into view (#2576). */
   found: number | null;
-  /** The map's pane, whose move tells a dot that left the pointer from a pointer that left the dot. */
-  mapPane: RefObject<HTMLDivElement | null>;
   /** A row's hover: it lights the dot, and moves no table. */
   onHover: (membershipId: number | null) => void;
   /** A dot's hover: it lights the row, and once it rests, finds it. */
-  onMapHover: (membershipId: number | null, by: DotHover) => void;
+  onMapHover: (membershipId: number | null) => void;
   onOpen: (membershipId: number | null) => void;
   onAnswer: (place: Answerable, answer: CrowdingAnswer) => void;
 }) {
@@ -181,12 +181,12 @@ function WindowBody({ read, circle, placeLoading, failed, inRegion, staging, hov
   return (
     <Stack direction={{ xs: 'column', lg: 'row' }}>
       <Box sx={CROWDING_LAYOUT.mapColumn}>
-        <Box ref={mapPane} data-testid="crowding-map-pane" sx={CROWDING_LAYOUT.mapPane}>
+        <Box data-testid="crowding-map-pane" sx={CROWDING_LAYOUT.mapPane}>
           <CrowdingMap view={map} staging={staging} hovered={hovered} frame={CROWDING_LAYOUT.mapFrame} onHover={onMapHover} onOpen={onOpen} />
           <Box sx={{ mt: 1 }}><CrowdingLegend view={map} /></Box>
         </Box>
       </Box>
-      <Box sx={CROWDING_LAYOUT.list}>
+      <Box {...ROW_BOX} sx={CROWDING_LAYOUT.list}>
         {map.kind === 'region' ? (
           <RegionList
             places={read.places} rule={rule} typeExempt={read.typeExempt} staging={staging} columns={columns}
@@ -257,8 +257,7 @@ export function CrowdingWindow({
 }) {
   const queryClient = useQueryClient();
   const [hovered, setHovered] = useState<number | null>(null);
-  const mapPane = useRef<HTMLDivElement>(null);
-  const { found, rest, clear } = useFoundRow(mapPane);
+  const { found, rest, clear } = useFoundRow();
   const [ownOutcome, setOwnOutcome] = useState<CrowdingOutcome | null>(null);
   const outcome = onOutcome ? heldOutcome ?? null : ownOutcome;
   const setOutcome = onOutcome ?? setOwnOutcome;
@@ -331,7 +330,7 @@ export function CrowdingWindow({
   const onAnswer = (place: Answerable, answer: CrowdingAnswer) => onStaging(current => stageAnswer(current, place, answer));
   const open = (membershipId: number | null) => { setHovered(null); clear(); onSelect(membershipId); };
   // A dot lights its row at once, and finds it once the pointer rests on it; a row only lights its dot.
-  const mapHover = (membershipId: number | null, by: DotHover) => { setHovered(membershipId); rest(membershipId, by); };
+  const mapHover = (membershipId: number | null) => { setHovered(membershipId); rest(membershipId); };
 
   const rule = read ? ruleOf(read) : null;
   const heading = (
@@ -344,7 +343,7 @@ export function CrowdingWindow({
     <WindowBody
       read={read} circle={circle} placeLoading={placeRead.isPlaceholderData}
       failed={groupRead.error ?? (selected === null ? null : placeRead.error)} inRegion={selected === null}
-      staging={staging} hovered={hovered} found={found} mapPane={mapPane} onHover={setHovered} onMapHover={mapHover} onOpen={open}
+      staging={staging} hovered={hovered} found={found} onHover={setHovered} onMapHover={mapHover} onOpen={open}
       onAnswer={onAnswer}
     />
   );
