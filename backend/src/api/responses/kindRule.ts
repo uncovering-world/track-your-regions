@@ -56,6 +56,10 @@ const SurroundingsLines = z.strictObject({
 });
 
 export const KindRule = z.strictObject({
+  reference: z.array(z.strictObject({
+    key: z.string(), label: z.string(), value: z.string(),
+    derivation: z.string(), evidence: z.string(), date: z.string(),
+  })).optional().describe('Current parameter documentation, separate from historic saved calculations.'),
   keptOut: z.array(z.strictObject({
     why: AdmissionWhy.describe('What the refusal says, as a run records it (#2650): the code and the class it reads.'),
     unless: z.enum(['types', 'anyType', 'ownClass', 'anotherClass']).nullable().describe(

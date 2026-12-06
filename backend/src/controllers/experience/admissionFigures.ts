@@ -34,12 +34,14 @@ import type { z } from 'zod/v4';
 import { nearbyTopKeys, type AdmissionCode, type AdmissionEvidence, type NearbySignal } from '@tyr/shared/admission';
 import type { AdmissionFigures } from '../../api/responses/admissionFigures.js';
 import { pool } from '../../db/index.js';
+import { claimedSql } from '../../db/claims.js';
 import { FAME, MEMBERSHIPS, membershipOfferedSql } from '../../db/membership.js';
 import { notFound } from '../../middleware/errorHandler.js';
 import { yearInWordsSql } from '../../services/sync/places/worldMemory.js';
 import { editionHost, editionUrl } from '../../services/wikipediaEditionNames.js';
 import type { guideArticlesParamSchema } from '../../types/guideArticlesSchema.js';
 import { shownToCallerSql, type CallerParams } from './partRecordRead.js';
+import { admissionMinimums } from './admissionMinimums.js';
 
 /** Something that answers a query: the pool, or a client inside a transaction. */
 interface Queryable {
@@ -63,6 +65,9 @@ interface PlaceFigures {
 
 /** The world tier's bars of the run that judged the membership, and the readership year they were read on. */
 interface Bars {
+  runId: number;
+  pool: number;
+  fromLastSeenRun: boolean;
   editions: number;
   readers: number | null;
   guidedReaders: number | null;
@@ -70,6 +75,8 @@ interface Bars {
 }
 
 interface FiguresRow {
+  pinned: boolean;
+  museum_rule: boolean;
   admission: 'admitted' | 'refused';
   tier: 'world' | 'surroundings' | null;
   admission_code: AdmissionCode | null;
@@ -125,6 +132,7 @@ function worldOf(row: FiguresRow, place: PlaceFigures): AdmissionFigures['world'
   const page = typeof read?.atlasId === 'string' && ATLAS_ID.test(read.atlasId) ? `https://www.atlasobscura.com/places/${read.atlasId}` : null;
   const marked = place.guide === true || atlas === true || place.heritage === true;
   return {
+    basis: { runId: bars.runId, pool: bars.pool, fromLastSeenRun: bars.fromLastSeenRun },
     tests: [
       { signal: 'editions', value: place.editions, line: bars.editions, passed: reaches(place.editions, bars.editions), best: best.editions },
       { signal: 'readers', value: place.readers, line: bars.readers, passed: reaches(place.readers, bars.readers), best: best.readers },
@@ -167,16 +175,13 @@ function nearbyOf(row: FiguresRow): AdmissionFigures['nearby'] {
   const code = nearbyCode(row);
   if (code === null) {
     const notNeeded = row.admission === 'admitted' && row.tier === 'world';
-    return { read: notNeeded ? 'notNeeded' : 'unread', radiusKm: null, best: null, neighbours: null, tooFew: null, along: false, tests: [] };
+    return { read: notNeeded ? 'notNeeded' : 'unread', radiusKm: null, best: null, neighbours: null, tooFew: null, along: false, minimums: [], tests: [] };
   }
-  const base = { radiusKm: asCount(evidence.radius), best: asCount(evidence.best), neighbours: asCount(evidence.neighbours), tooFew: null, along: false };
-  // A floor compares the place with no place around: its strip runs to the larger of its figure and the floor.
-  const floorTest = (signal: 'editions' | 'readers') => ({
-    signal, value: asCount(evidence[signal]), median: null, line: asCount(evidence.floor), passed: false, floor: true,
-    best: null, bestUnrecorded: false,
-  });
-  if (code === 'under-surroundings-editions') return { ...base, read: 'read', tests: [floorTest('editions')] };
-  if (code === 'under-surroundings-readers') return { ...base, read: 'read', tests: [floorTest('readers')] };
+  const base = {
+    radiusKm: asCount(evidence.radius), best: asCount(evidence.best), neighbours: asCount(evidence.neighbours),
+    tooFew: null, along: false, minimums: admissionMinimums(code, evidence),
+  };
+  if (base.minimums.some(test => test.result === 'failed')) return { ...base, read: 'read', tests: [] };
   if (code === 'too-few-neighbours') return { ...base, read: 'read', tooFew: asCount(evidence.floor), tests: [] };
   const by = Array.isArray(evidence.by) ? evidence.by : [];
   const along = typeof evidence.venuesAlongMetres === 'number';
@@ -232,6 +237,9 @@ export async function readAdmissionFigures(
   const found = await db.query<FiguresRow>(
     `WITH asked AS (
        SELECT m.id, m.kind_id, m.source_id, m.admission, m.tier, m.admission_code, m.admission_evidence, m.last_seen_sync_log_id,
+              ${claimedSql('m', 'admission')} AS pinned,
+              EXISTS (SELECT 1 FROM record_rule_reads r WHERE r.record_id = m.id
+                        AND r.archaeology_nature IS NOT NULL) AS museum_rule,
               CASE WHEN m.external_id ~ '^Q[0-9]+$' THEN m.external_id END AS item,
               f.wikipedia_editions, f.readers, f.readers_read_at IS NOT NULL AS readers_read,
               f.guide_editions, f.guides_read_at IS NOT NULL AS guides_read
@@ -241,7 +249,9 @@ export async function readAdmissionFigures(
         WHERE m.id = $2 AND m.kind_id IS NOT NULL AND ${shownToCallerSql('e', asked)}
      )
      SELECT asked.*,
-            (SELECT json_build_object('editions', ${barSql('editions')}, 'readers', ${barSql('readers')},
+            (SELECT json_build_object('runId', p.sync_log_id, 'pool', p.pool_size,
+                                      'fromLastSeenRun', coalesce(p.sync_log_id = asked.last_seen_sync_log_id, false),
+                                      'editions', ${barSql('editions')}, 'readers', ${barSql('readers')},
                                       'guidedReaders', ${barSql('guided_readers')}, 'year', ${yearInWordsSql('p')})
                FROM experience_sync_pools p
                JOIN experience_sync_logs l ON l.id = p.sync_log_id
@@ -259,9 +269,17 @@ export async function readAdmissionFigures(
   );
   const row = found.rows[0];
   if (!row) return null;
+  const world = worldOf(row, placeOf(row));
+  const nearby = nearbyOf(row);
   return {
-    world: worldOf(row, placeOf(row)),
-    nearby: nearbyOf(row),
+    decision: {
+      admitted: row.admission === 'admitted', tier: row.tier, reason: row.admission_code,
+      pinned: row.pinned,
+      museumRule: row.museum_rule,
+      why: row.admission_code === null ? null : { code: row.admission_code, evidence: row.admission_evidence ?? {} },
+    },
+    world,
+    nearby,
     languages: row.languages.map(({ wiki, title }) => ({ host: editionHost(wiki), title, url: editionUrl(wiki, title) })),
   };
 }

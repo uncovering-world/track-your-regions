@@ -192,6 +192,7 @@ export function ArrivalFacts({ item, claimed, figures }: {
           figures={figures}
           name={item.name}
           membershipId={item.membership_id ?? null}
+          kind={{ id: item.kind_id, name: item.kind_name, type: item.kind_type }}
         />
       )],
       source: <RuleSource kindId={item.kind_id} kindName={item.kind_name} />,
