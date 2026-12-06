@@ -17,6 +17,8 @@
  */
 
 import { z } from 'zod/v4';
+import { ADMISSION_CODES } from '@tyr/shared/admission';
+import { AdmissionWhy } from './admission.js';
 
 const count = z.number().int().nonnegative();
 const figure = z.number().nonnegative();
@@ -60,7 +62,7 @@ const NearbyBest = z.strictObject({
   name: z.string().describe('Its name as the run read it, or its Wikidata item where the run read none.'),
 }).nullable().describe(
   'The best place within the radius by the signal, as the run kept it: the far end of the test\'s strip, never the kind\'s '
-  + 'best in the world. Null where no place around carries the signal, for a floor, and where the run kept none (`bestUnrecorded`).',
+  + 'best in the world. Null where no place around carries the signal, and where the run kept none (`bestUnrecorded`).',
 );
 
 const NearbyTest = z.strictObject({
@@ -69,7 +71,6 @@ const NearbyTest = z.strictObject({
   median: figure.nullable().describe('The median of the best places within the radius; null where none carries the signal.'),
   line: figure.nullable().describe('The share of the median a place must reach; null where the test was not read there.'),
   passed: z.boolean(),
-  floor: z.boolean().describe('A floor every place must reach before its surroundings are read, rather than a test against them.'),
   best: NearbyBest,
   bestUnrecorded: z.boolean().describe(
     'Whether the reason was kept before runs recorded the best place within the radius: the strip then runs to the larger '
@@ -86,6 +87,12 @@ const Nearby = z.strictObject({
   neighbours: count.nullable().describe('The places of its own density within the radius.'),
   tooFew: count.nullable().describe('The fewest places around a test reads, where there were fewer; null otherwise.'),
   along: z.boolean().describe('Whether the venues were counted along the street\'s line, per 100 m, rather than around its point.'),
+  minimums: z.array(z.strictObject({
+    signal: z.enum(['editions', 'readers']),
+    value: figure.nullable(),
+    line: figure.nullable().describe('The saved minimum, never the current register substituted for a missing historic threshold.'),
+    result: z.enum(['passed', 'failed', 'notRead']).describe('Passed may follow from reaching a later check even where the numeric minimum was not saved.'),
+  })).describe('Mandatory checks before comparing with neighbours, in their execution order.'),
   tests: z.array(NearbyTest),
 }).nullable().describe('The surroundings tier, for a kind that has one; null otherwise.');
 
@@ -96,7 +103,18 @@ const Language = z.strictObject({
 });
 
 export const AdmissionFigures = z.strictObject({
+  decision: z.strictObject({
+    admitted: z.boolean(),
+    tier: z.enum(['world', 'surroundings']).nullable(),
+    reason: z.enum(ADMISSION_CODES).nullable(),
+    pinned: z.boolean().optional().describe('Whether the curator pinned admission, independently of the automatic rule.'),
+    museumRule: z.boolean().optional().describe('The membership records a museum nature read by its own rule. Shared world bars do not make that a fame decision.'),
+    why: AdmissionWhy.nullable().optional().describe('The saved reason and evidence for the kind-specific decision, including rules outside fame.'),
+  }).describe('The saved decision, separate from whether the displayed measurements cross an entry line.'),
   world: z.strictObject({
+    basis: z.strictObject({
+      runId: count, pool: count, fromLastSeenRun: z.boolean(),
+    }).optional().describe('The run and candidate pool that supplied these bars; a later run is explicitly distinguished from the membership’s last seen run.'),
     tests: z.array(WorldTest).describe('Wikipedia editions and readers a year, each against its bar.'),
     named: NamedTest,
     year: z.string().nullable().describe('The readership year the readers were counted on: "2025-11 to 2026-10".'),

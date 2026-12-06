@@ -66,6 +66,14 @@ export function formatDayMonth(dateStr: string): string {
   return date.toLocaleDateString(undefined, dayOf(date));
 }
 
+/**
+ * A calendar day, "2026-11-02", as "2 November", the same day in every time zone:
+ * read as an instant it is midnight UTC, the 1st west of Greenwich.
+ */
+export function calendarDay(day: string): string {
+  return new Date(day).toLocaleDateString(undefined, { day: 'numeric', month: 'long', timeZone: 'UTC' });
+}
+
 /** An ISO date as the day it falls on, "1 October", in the reader's locale. */
 export function formatDay(dateStr: string): string {
   return new Date(dateStr).toLocaleDateString(undefined, { day: 'numeric', month: 'long' });

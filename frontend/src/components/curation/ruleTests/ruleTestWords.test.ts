@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import type { AdmissionFigures } from '../../../api/admissionFigures';
-import { hasTests, nearbyHeading, stripPosition, stripTop, testFigure, worldClaim } from './ruleTestWords';
+import { hasTests, nearbyHeading, overTheWorldLine, stripPosition, stripTop, testFigure, worldClaim } from './ruleTestWords';
 
 type Nearby = NonNullable<AdmissionFigures['nearby']>;
 
 const nearby = (over: Partial<Nearby>): Nearby => ({
-  read: 'read', radiusKm: 150, best: 10, neighbours: 412, tooFew: null, along: false, tests: [], ...over,
+  read: 'read', radiusKm: 150, best: 10, neighbours: 412, tooFew: null, along: false, minimums: [], tests: [], ...over,
 });
 
 describe('a test on its strip', () => {
@@ -35,18 +35,19 @@ describe('a test on its strip', () => {
 describe("the surroundings group's heading", () => {
   it('says what the place was compared against, or why it was not', () => {
     expect(nearbyHeading(nearby({}))).toBe('Fame nearby, against the 10 best places within 150 km');
-    expect(nearbyHeading(nearby({ read: 'notNeeded' }))).toBe('Fame nearby: not needed, the world line let it in');
+    expect(nearbyHeading(nearby({ read: 'notNeeded' }))).toBe('Fame nearby: not needed for this decision');
     expect(nearbyHeading(nearby({ read: 'unread' }))).toBe('Fame nearby: not read for this place');
     expect(nearbyHeading(nearby({ neighbours: 3, tooFew: 5 })))
       .toBe('Fame nearby: 3 places within 150 km, fewer than the 5 it compares against');
     expect(nearbyHeading(nearby({
-      tests: [{ signal: 'editions', value: 1, median: null, line: 3, passed: false, floor: true, best: null, bestUnrecorded: false }],
+      minimums: [{ signal: 'editions', value: 1, line: 3, result: 'failed' }],
     }))).toBe('Fame nearby: not compared, it is under the least every place needs');
   });
 });
 
 describe('why the world\'s tests let a place in (#2184)', () => {
   const world = (passed: boolean[], named: boolean): AdmissionFigures => ({
+    decision: { admitted: passed.some(Boolean) || named, tier: 'world', reason: null },
     world: {
       tests: passed.map((p, i) => ({ signal: i === 0 ? 'editions' : 'readers', value: 1, line: 1, passed: p, best: null })),
       named: { guide: named, guides: null, atlas: null, atlasUrl: null, heritage: null, readersLine: 1, passed: named },
@@ -65,15 +66,23 @@ describe('why the world\'s tests let a place in (#2184)', () => {
 
   it('says nothing where it passed no test, or no run read them', () => {
     expect(worldClaim(world([false, false], false))).toBeNull();
-    expect(worldClaim({ world: null, nearby: null, languages: [] })).toBeNull();
+    expect(worldClaim({ decision: { admitted: false, tier: null, reason: null }, world: null, nearby: null, languages: [] })).toBeNull();
+  });
+
+  it('passes by either number test or by a mark with the readers it opens, never with no world read', () => {
+    expect(overTheWorldLine(world([true, false], false))).toBe(true);
+    expect(overTheWorldLine(world([false, false], true))).toBe(true);
+    expect(overTheWorldLine(world([false, false], false))).toBe(false);
+    expect(overTheWorldLine({ decision: { admitted: false, tier: null, reason: null }, world: null, nearby: null, languages: [] })).toBe(false);
   });
 });
 
 describe('whether the figures hold a test to show', () => {
   it('shows the world\'s tests, or the surroundings\' as read, and never a row that only says nothing was read', () => {
     expect(hasTests(undefined)).toBe(false);
-    expect(hasTests({ world: null, nearby: null, languages: [] })).toBe(false);
-    expect(hasTests({ world: null, nearby: nearby({ read: 'unread' }), languages: [] })).toBe(false);
-    expect(hasTests({ world: null, nearby: nearby({}), languages: [] })).toBe(true);
+    const decision: AdmissionFigures['decision'] = { admitted: false, tier: null, reason: null };
+    expect(hasTests({ decision, world: null, nearby: null, languages: [] })).toBe(false);
+    expect(hasTests({ decision, world: null, nearby: nearby({ read: 'unread' }), languages: [] })).toBe(false);
+    expect(hasTests({ decision, world: null, nearby: nearby({}), languages: [] })).toBe(true);
   });
 });

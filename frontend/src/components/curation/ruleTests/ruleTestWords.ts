@@ -65,13 +65,13 @@ export const NARROW = '@container (max-width: 560px)';
 
 /** The surroundings group's heading: what it compared the place against, or why it did not. */
 export function nearbyHeading(nearby: Nearby): string {
-  if (nearby.read === 'notNeeded') return 'Fame nearby: not needed, the world line let it in';
+  if (nearby.read === 'notNeeded') return 'Fame nearby: not needed for this decision';
   if (nearby.read === 'unread') return 'Fame nearby: not read for this place';
   const radius = nearby.radiusKm ?? 150;
   if (nearby.tooFew !== null) {
     return `Fame nearby: ${placesAround(nearby.neighbours)} within ${radius} km, fewer than the ${testFigure(nearby.tooFew)} it compares against`;
   }
-  if (nearby.tests.length > 0 && nearby.tests.every((test) => test.floor)) {
+  if (nearby.minimums.some(test => test.result === 'failed')) {
     return 'Fame nearby: not compared, it is under the least every place needs';
   }
   return nearby.best === null
@@ -84,6 +84,15 @@ const WORLD_CLAIMS: Partial<Record<TestSignal, string>> = {
   editions: 'Known worldwide: written about in enough Wikipedia languages.',
   readers: 'Known worldwide: enough people read about it.',
 };
+
+/**
+ * Whether the place passes the world tier: its editions or its readers over
+ * their bars, or a guide's or a list's mark with the readers it opens.
+ */
+export function overTheWorldLine(figures: AdmissionFigures): boolean {
+  const { world } = figures;
+  return world !== null && (world.tests.some((test) => test.passed) || world.named.passed);
+}
 
 /**
  * Why the world's tests let a place in, in a curator's words (#2184): the

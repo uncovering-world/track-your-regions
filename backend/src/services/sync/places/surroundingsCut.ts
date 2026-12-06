@@ -339,15 +339,17 @@ export function surroundingsVerdict(
     return { in: false, why: why('under-surroundings-editions', { editions: candidate.editions, floor: cut.minLanguages }) };
   }
   const floor = (held ? cut.stayReadersShare : 1) * cut.minReaders;
+  // Keep the thresholds actually read, including the year's yield and a held place's stay floor.
+  const minimums = { editions: candidate.editions, editionsMinimum: cut.minLanguages, readersMinimum: Math.round(floor) };
   if (candidate.readers < floor) {
-    return { in: false, why: why('under-surroundings-readers', { readers: Math.round(candidate.readers), floor: Math.round(floor), held }) };
+    return { in: false, why: why('under-surroundings-readers', { ...minimums, readers: Math.round(candidate.readers), floor: Math.round(floor), held }) };
   }
   const smallest = Math.min(cut.guideGroupFloor, cut.editionsGroupFloor, cut.readersGroupFloor);
   if (around.groupSize < smallest && !venuesDecide(candidate, around, cut, held)) {
-    return { in: false, why: why('too-few-neighbours', { neighbours: around.groupSize, radius: cut.radiusKm, floor: smallest }) };
+    return { in: false, why: why('too-few-neighbours', { ...minimums, readers: Math.round(candidate.readers), neighbours: around.groupSize, radius: cut.radiusKm, floor: smallest }) };
   }
   const reference = referencesOf(candidate, around, cut);
-  const within = surroundingsEvidence(candidate, around, reference, cut, held);
+  const within = { ...surroundingsEvidence(candidate, around, reference, cut, held), ...minimums };
   const enter = linesOf(around, reference, cut, { editionsShare: cut.editionsShare, readersShare: cut.readersShare, venueShare: cut.venueShare });
   const enters = doorsOf(candidate, enter);
   // A held place under the new-place floor is kept by the stay alone, and says so.
