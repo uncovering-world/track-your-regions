@@ -5810,8 +5810,10 @@ ADR-0232 decision 2), as a bridge's line is:
 
 Only area geometry is an outline, never a hull (ADR-0233): a closed way, or a multipolygon or
 boundary relation. Museum Island's is its own way 330840129 (`ref:whc=896`), not Berlin's
-monument ensemble, relation 7392626. A site relation groups objects and draws nothing itself, and
-the layer keeps its members as points, so a site that carries its number only on one, as Bremen's
+monument ensemble, relation 7392626. A site relation groups objects and draws nothing itself: the
+layer keeps each member object as a point and the relation as its member ways' lines, which a
+serial site's parts read (tier 5 below, ADR-0243) and a site's own outline does not, so a site
+that carries its number only on one, as Bremen's
 Town Hall and Roland do on relation 16138006, holds no outline from the layer and stays a pin:
 180 sites on the development layer, named by `outline-only-in-a-site-relation` until the layer
 keeps a site relation's members whole (#2742). The
@@ -5856,6 +5858,17 @@ of that tier joined:
    points, under the hectare that makes a place an area (ADR-0239), as Cologne Cathedral's 0.8 ha
    does. Pingyao's county boundary, which carries the item the list gives Pingyao, stays a point
    in the layer.
+5. a ring of the site's own `type=site` relation, the relation tagged with the site's number
+   ([ADR-0243](../decisions/0243-a-part-takes-the-ring-of-its-sites-relation-that-holds-its-pin-alone.md)):
+   a closed member way, as the layer keeps the relation (the collection of its members' lines; a
+   member relation is not there), made an area, that holds the part's pin and no other part's,
+   under tier 3's bound for a polygon holding a pin (`PART_OVER_ITS_ITEM`) and the property's. A
+   ring carries no tag and no role, so holding the pin alone is the only evidence: a ring holding
+   no pin is no part's, however near, and one holding several parts' pins is held (`several`).
+   The credit names the relation and its tags (`relation/9808426`, `type=site ref:whc=353rev`).
+   Kin Bineola, Chaco Culture's outlying great house, is its 567 ha unit of relation 9808426;
+   Lake Nakuru is its 19,052 ha national park; Cité de Rimbert, whose reference way 169651622
+   lies over a kilometre off, is its 5.35 ha estate in relation 6356435.
 
 An area holding another part's pin is no single part's, unless that part stands on an outline of
 its own inside it: Pompeii's area holds the Villa dei Misteri, and is Pompeii's once the Villa holds
@@ -5885,6 +5898,9 @@ reference, 250 by the site's areas and 272 by their item; with the parts' items'
 whole, an estimate on the same objects gives 1,430, 245 by the site's areas and 562 by their
 item (`docs/tech/dumps.md`, step 9); 266 parts stand on the object naming
 them, 52 of them past the gate's short move (250 m) and 23 over a kilometre from the list's point.
+On the same build the site relations' rings outline 235 more parts of 57 sites (a first read, so
+before a part freed by a neighbour's outline), 162 of them a hectare or more, median 3.9 ha: 44 of
+the Nord-Pas de Calais Mining Basin's, 17 of the Zarafshan-Karakum Corridor's, 15 of Al Ain's.
 
 **A street's and a promenade's line** come from the OpenStreetMap layer the same way, read after
 each build onto the Squares & streets record of each street and promenade the kind admits, passed or

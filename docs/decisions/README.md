@@ -328,7 +328,8 @@ Number 0142 was never used: no ADR holds it, and none is missing.
 | [0239](0239-a-place-holding-an-outline-of-a-hectare-or-more-is-an-area.md) | A place holding an outline of a hectare or more is an area, drawn from the zoom its first piece reads at | Accepted — decision 4 narrowed by [0241](0241-the-map-reads-a-regions-outlines-and-lines-for-its-view.md): the outlines are read for the view, cut by its zoom too; decision 3 narrowed by [0242](0242-each-part-of-a-serial-site-holds-its-own-outline-and-the-site-holds-none.md): a serial site holds no outline, each part holds its own | 2026-12-03 |
 | [0240](0240-a-streets-line-is-its-own-ways-relations-and-pedestrian-areas-never-its-sidewalks.md) | A street's line is its own ways, relations and pedestrian areas, never its sidewalks | Accepted | 2026-12-03 |
 | [0241](0241-the-map-reads-a-regions-outlines-and-lines-for-its-view.md) | The map reads a region's outlines and lines for its view, from the API | Accepted | 2026-12-03 |
-| [0242](0242-each-part-of-a-serial-site-holds-its-own-outline-and-the-site-holds-none.md) | Each part of a serial site holds its own outline, and the site holds none | Accepted | 2026-12-06 |
+| [0242](0242-each-part-of-a-serial-site-holds-its-own-outline-and-the-site-holds-none.md) | Each part of a serial site holds its own outline, and the site holds none | Accepted — decision 2 narrowed by [0243](0243-a-part-takes-the-ring-of-its-sites-relation-that-holds-its-pin-alone.md): a fifth tier, the ring of the site's relation that holds the part's pin alone | 2026-12-06 |
+| [0243](0243-a-part-takes-the-ring-of-its-sites-relation-that-holds-its-pin-alone.md) | A part takes the ring of its site's relation that holds its pin alone | Accepted | 2026-12-06 |
 | [adr-template](adr-template.md) | — Template — | — | — |
 
 ## When to create an ADR

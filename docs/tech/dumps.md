@@ -1328,8 +1328,10 @@ command line.
    square another kind admits is not read (ADR-0236) and keeps the outline
    last read until it is admitted again. Only area geometry is an outline, never a hull
    (ADR-0233): a closed way, as Museum Island's way 330840129, or a
-   multipolygon or boundary relation. A site relation groups objects and the
-   layer keeps its members as points, so Bremen's Town Hall and Roland, whose
+   multipolygon or boundary relation. A site relation groups objects: the
+   layer keeps each member object as a point and the relation as its member
+   ways' lines, which a serial site's parts read (ADR-0243) and a site's own
+   outline does not, so Bremen's Town Hall and Roland, whose
    number only its site relation carries, stays a pin (#2742). A record the
    kind refuses holds none, unless another kind admits its place: then it is
    left out of the statement and keeps the outline last read (ADR-0236). A
