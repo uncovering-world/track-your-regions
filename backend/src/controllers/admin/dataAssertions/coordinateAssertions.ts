@@ -6,7 +6,10 @@
 
 import { SHORT_MOVE_METERS } from '@tyr/shared/moves';
 import { pool } from '../../../db/index.js';
-import { MEMBERSHIPS, placeOfferedSql } from '../../../db/membership.js';
+import {
+  KINDS, MEMBERSHIPS, kindRecordSql, membershipAdmittedSql, placeOfferedSql,
+} from '../../../db/membership.js';
+import { viewStandsSql } from '../../../db/sourceViews.js';
 import { offeredLocationSql, publishedContentSql } from '../../../db/readerPredicates.js';
 import { BEST } from '../../../services/sync/subset/entities.js';
 import { unreadPointSql } from '../../experience/waitingCounts.js';
@@ -113,8 +116,66 @@ const pinAwayFromItsPlace: CatalogueAssertion = {
     + `${(count(row, 'metres') / 1000).toFixed(1)} km from where its row and card send a reader`,
 };
 
-/** The pin's rule, a statement over the catalogue. */
-export const coordinateAssertions: CatalogueAssertion[] = [pinAwayFromItsPlace];
+/** A distance in the unit a person reads it in: metres under a kilometre, whole kilometres past ten. */
+const distance = (metres: number): string => {
+  if (metres < 1000) return `${Math.round(metres)} m`;
+  return metres < 10_000 ? `${(metres / 1000).toFixed(1)} km` : `${Math.round(metres / 1000)} km`;
+};
+
+/**
+ * A source whose record of a place puts it more than a short move from the
+ * coordinate the place holds.
+ *
+ * A place holds one coordinate, and each source's view of it is on the
+ * source's record (#1246). Two sources that disagree leave the place where it
+ * stood, and no run asks about it: Virunga National Park holds two views 114 km
+ * apart, the Cave of Altamira two 752 m apart. A view within a short move is
+ * the same spot (ADR-0140). Only a record in a kind is read, its source still
+ * listing the place and its kind admitting it, the views the sources card
+ * weighs (`placeViewsSql`); a component's record in its whole is the part's
+ * line, which the part checks read. A dispersed whole holds no coordinate, so
+ * it is never listed (ADR-0210). A curator's pin settles the place, and so does
+ * a curator's choice between its views (`experience_view_choices`) that
+ * recorded this record's coordinate as the record still gives it: the curator
+ * saw it and chose another, or kept the place's. A record whose view changed
+ * since is listed again, as the sources card asks again.
+ *
+ * A number to watch: which coordinate is right differs place by place, and
+ * how many there are says whether the sources card should ask on its own.
+ */
+const coordinateDisagreesWithASource: CatalogueAssertion = {
+  id: 'coordinate-disagrees-with-a-source',
+  area: 'places',
+  title: 'A source that puts a place far from where the place stands',
+  kind: 'watch',
+  meaning:
+    `One source gives this place a coordinate more than ${SHORT_MOVE_METERS} m from the one the place holds. `
+    + 'The place keeps its own, and no run asks about it. '
+    + 'A curator who knows where it stands corrects the pin on the card, which settles it.',
+  // No index serves the distance: it compares two columns of one joined row.
+  sql: `SELECT e.id AS experience_id,
+               e.name AS experience_name,
+               k.name AS kind_name,
+               round(ST_Distance(e.location::geography, rec.reported_location::geography))::int AS metres
+          FROM ${MEMBERSHIPS} rec
+          JOIN experiences e ON e.id = rec.experience_id
+          JOIN ${KINDS} k ON k.id = rec.kind_id
+         WHERE ${kindRecordSql('rec')} AND ${viewStandsSql('rec')} AND ${membershipAdmittedSql('rec')}
+           AND e.merged_into_id IS NULL
+           AND NOT (${claimedSql('e', 'location')})
+           -- Null, so no row, where either coordinate is missing: a dispersed whole holds none.
+           AND NOT ST_DWithin(e.location::geography, rec.reported_location::geography, ${SHORT_MOVE_METERS})
+           -- A curator who chose between the views saw this one as it stands (viewValueSql's text).
+           AND NOT EXISTS (SELECT 1 FROM experience_view_choices chosen
+                            WHERE chosen.experience_id = e.id AND chosen.field = 'location'
+                              AND chosen.views ->> rec.id::text = ST_AsText(rec.reported_location))
+         ORDER BY metres DESC, e.id, rec.id`,
+  describe: (row: AssertionRow) => `${text(row, 'experience_name')} (#${count(row, 'experience_id')}): `
+    + `the ${text(row, 'kind_name')} record puts it ${distance(count(row, 'metres'))} from where the place stands`,
+};
+
+/** The pin's rule and the sources' views, statements over the catalogue. */
+export const coordinateAssertions: CatalogueAssertion[] = [pinAwayFromItsPlace, coordinateDisagreesWithASource];
 
 /** The item's rule, which the run's own choice answers in code. */
 export const itemCoordinateAssertions: ComputedAssertion[] = [itemCoordinatesDisagree];
