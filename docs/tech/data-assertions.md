@@ -727,6 +727,14 @@ Refused and not merely *answered*: a credit is published together with its
 picture (`partnerOf`), so a published credit has landed and its row leaves the
 check by itself, and only a refusal is left to say.
 
+**A held proposal that does not say what it was read from** (`held-field-without-evidence`,
+`heldFieldAssertions.ts`, #2695). Every field a run proposes names what it was read from and when
+(`fieldEvidence.ts`), and the review card shows it beside the two values. The check lists each held
+field of a place still waiting at a membership's pointer and not yet answered (`heldWaitingSql`,
+`heldFieldAnsweredSql`) whose row carries none, with the place, the run and the field. An
+invariant: a row is a run that did not say where it read a field, which the next run fixes once the
+field's source is named in `fieldEvidence.ts`, not a curator's work.
+
 ### What travellers expect
 
 Every other check asks whether the rows the catalogue holds mean what the product says. The
