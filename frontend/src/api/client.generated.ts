@@ -4185,6 +4185,43 @@ export interface AssignExperienceBody {
   note?: string;
 }
 
+export type HandPlacementAnswerBodyAnswer = typeof HandPlacementAnswerBodyAnswer[keyof typeof HandPlacementAnswerBodyAnswer];
+
+
+export const HandPlacementAnswerBodyAnswer = {
+  keep: 'keep',
+  move: 'move',
+  leave_out: 'leave_out',
+} as const;
+
+export interface HandPlacementAnswerBody {
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  regionId: number;
+  answer: HandPlacementAnswerBodyAnswer;
+  /**
+     * The region offered, for `move` only.
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  toRegionId?: number;
+}
+
+/**
+ * A hand placement answered.
+ */
+export interface HandPlacementAnswered {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  experienceId: number;
+  /** Where readers find the record in the asked view after the answer: the region kept or moved to; on Leave out, the asked region where its own ground still puts it there, else null. */
+  regionId: number | null;
+}
+
 export type EditExperienceBodyCommemoratesItem = {
   /**
      * @maxLength 16
@@ -4797,6 +4834,7 @@ export const ReviewQueueItemKind = {
   'find-sites': 'find-sites',
   'held-periods': 'held-periods',
   'time-proposals': 'time-proposals',
+  'hand-placements': 'hand-placements',
 } as const;
 
 /**
@@ -6204,6 +6242,150 @@ export interface TimeProposal {
   proposedAt: string;
 }
 
+export type HandPlacementChangeAct = typeof HandPlacementChangeAct[keyof typeof HandPlacementChangeAct];
+
+
+export const HandPlacementChangeAct = {
+  deleted: 'deleted',
+  merged: 'merged',
+  flattened: 'flattened',
+  pruned: 'pruned',
+  split: 'split',
+  gained_children: 'gained_children',
+  view_replaced: 'view_replaced',
+  closed: 'closed',
+} as const;
+
+/**
+ * The edit that moved it, by an admin; null where the region stayed and its drawn outline changed.
+ */
+export type HandPlacementChange = {
+  act: HandPlacementChangeAct;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
+  decidedAt: string;
+} | null;
+
+/**
+ * What the former region held when the edit was made; none for a region drawn by hand.
+ */
+export type HandPlacementFormerHolds = {
+  /** The divisions' names, alphabetical, at most twelve. */
+  names: string[];
+  /**
+     * Their ids, in the order of `names`: two divisions may share a name.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  ids: number[];
+  /**
+     * How many divisions it holds in all.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  total: number;
+};
+
+/**
+ * What the region it is on holds now.
+ */
+export type HandPlacementNowHolds = {
+  /** The divisions' names, alphabetical, at most twelve. */
+  names: string[];
+  /**
+     * Their ids, in the order of `names`: two divisions may share a name.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  ids: number[];
+  /**
+     * How many divisions it holds in all.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  total: number;
+  /**
+     * The ids of those the former region did not hold.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  added: number[];
+};
+
+/**
+ * Its regions' names and ids where it has any, else its divisions'.
+ */
+export type HandPlacementOffersItemHolds = {
+  /** The divisions' names, alphabetical, at most twelve. */
+  names: string[];
+  /**
+     * Their ids, in the order of `names`: two divisions may share a name.
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  ids: number[];
+  /**
+     * How many divisions it holds in all.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  total: number;
+};
+
+export type HandPlacementOffersItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  name: string;
+  /** Its regions' names and ids where it has any, else its divisions'. */
+  holds: HandPlacementOffersItemHolds;
+};
+
+export type HandPlacementOtherViewsItem = {
+  worldViewName: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  regionId: number;
+  regionName: string;
+};
+
+/**
+ * A hand placement whose region an edit changed, asked of a curator (ADR-0219 decisions 6 and 7).
+ */
+export interface HandPlacement {
+  /**
+     * The region the placement is on now, S: what "Keep it in" keeps.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  regionId: number;
+  regionName: string;
+  /** The world view of the region. */
+  worldViewName: string;
+  /**
+     * When a curator placed the record by hand.
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+     */
+  placedAt: string;
+  /** The record itself was added by a curator, not brought by a source (`experiences.is_manual`). */
+  addedByCurator: boolean;
+  /** The region it was placed in: "Senegal". */
+  formerRegionName: string;
+  /** The edit that moved it, by an admin; null where the region stayed and its drawn outline changed. */
+  change: HandPlacementChange;
+  /** What the former region held when the edit was made; none for a region drawn by hand. */
+  formerHolds: HandPlacementFormerHolds;
+  /** What the region it is on holds now. */
+  nowHolds: HandPlacementNowHolds;
+  /** The regions offered instead: those under it, then those above it, each one that holds ground now and that the curator may place the record in. */
+  offers: HandPlacementOffersItem[];
+  /** Where every other world view lists the record now, the smallest region in each that still holds it, neither removed from nor refused there; kept until the answer, which may change it. */
+  otherViews: HandPlacementOtherViewsItem[];
+}
+
 /**
  * How crowded a membership's city is (ADR-0172, ADR-0180): on a review card, and on a kind of a place's curation dialog.
  */
@@ -6462,6 +6644,8 @@ export interface ReviewQueueItem {
   held_period?: HeldPeriod | null;
   /** `time-proposals` items only (#2649): one card per proposal. */
   time_proposal?: TimeProposal | null;
+  /** `hand-placements` items only (#2652): one card per placement asked about. */
+  hand_placement?: HandPlacement | null;
   /** How crowded the city of the membership this card asks about is (#2282), so the card offers the window over its type and says whether it is shadowed without reading the window. Null for a kind with no display rule, a type its kind exempts, a place holding a work a reader is shown, a place with no point, or a card about no membership. */
   crowding?: CardCrowding | null;
 }
@@ -6488,6 +6672,7 @@ export const QueueKind = {
   'find-sites': 'find-sites',
   'held-periods': 'held-periods',
   'time-proposals': 'time-proposals',
+  'hand-placements': 'hand-placements',
 } as const;
 
 /**
@@ -6538,6 +6723,7 @@ export const QueueFacetsKindItemKind = {
   'find-sites': 'find-sites',
   'held-periods': 'held-periods',
   'time-proposals': 'time-proposals',
+  'hand-placements': 'hand-placements',
   arrival: 'arrival',
   held: 'held',
   contents: 'contents',
@@ -6669,6 +6855,8 @@ export interface ReviewQueue {
   heldPeriods: ReviewQueueItem[];
   /** Closures and seasons OpenStreetMap's opening hours propose for places readers see (#2649). */
   timeProposals: ReviewQueueItem[];
+  /** Hand placements whose region an edit of a world view changed, asked where they go (#2652). */
+  handPlacements: ReviewQueueItem[];
   /** Serial sites whose components the World Heritage list placed only roughly (#1853). */
   approximatePoints: ReviewQueueItem[];
   /** Serial sites with a component the World Heritage list placed only roughly and nothing says where else it may stand (#1903): kept or placed by hand. */
@@ -6794,6 +6982,7 @@ export const ReviewAnswerBodyRowsItemKind = {
   'find-sites': 'find-sites',
   'held-periods': 'held-periods',
   'time-proposals': 'time-proposals',
+  'hand-placements': 'hand-placements',
 } as const;
 
 export type ReviewAnswerBodyRowsItem = {
@@ -15465,6 +15654,46 @@ return apiFetch<RegionMembershipResult>(getPostExperiencesByIdAssignUrl(id),
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(assignExperienceBody)
+  }
+);}
+
+
+
+export const getPostExperiencesByIdHandPlacementsUrl = (id: number,) => {
+
+
+
+
+  return `/api/experiences/${encodeURIComponent(String(id))}/hand-placements`
+}
+
+/**
+ * Requires a curator or an admin.
+ * @summary Keep a hand placement whose region an edit changed, put it in a region offered, or leave it out of that world view
+ */
+export const postExperiencesByIdHandPlacements = async (id: number,
+    handPlacementAnswerBody: HandPlacementAnswerBody, options?: Parameters<typeof apiFetch>[1]): Promise<HandPlacementAnswered> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<HandPlacementAnswered>(getPostExperiencesByIdHandPlacementsUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(handPlacementAnswerBody)
   }
 );}
 

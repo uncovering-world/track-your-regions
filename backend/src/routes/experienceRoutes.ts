@@ -59,6 +59,8 @@ import { answerMergeProposals } from '../controllers/experience/mergeProposalCon
 import { takeBackMergeProposalAnswer } from '../controllers/experience/mergeProposalTakeBackController.js';
 import { askNamesakes } from '../controllers/experience/pointNamesakesController.js';
 import { searchReviewRegions } from '../controllers/experience/reviewRegionSearchController.js';
+import { answerHandPlacement } from '../controllers/experience/handPlacements.js';
+import { HandPlacementAnswered } from '../api/responses/handPlacement.js';
 import { getReviewQueueMap, getReviewQueueMapNames } from '../controllers/experience/reviewQueueMapController.js';
 import { takeBackPointItem } from '../controllers/experience/pointItemTakeBackController.js';
 import { getNearbyPictures } from '../controllers/experience/nearbyPicturesController.js';
@@ -203,6 +205,7 @@ import {
   rejectExperienceBodySchema,
   unrejectExperienceBodySchema,
   assignExperienceBodySchema,
+  handPlacementAnswerBodySchema,
   editExperienceBodySchema,
   commemorationSearchQuerySchema,
   createManualExperienceBodySchema,
@@ -425,6 +428,16 @@ export const experienceCurationRoutes = [
     body: assignExperienceBodySchema,
     response: RegionMembershipResult,
     handler: assignExperienceToRegion,
+  }),
+
+  // Answer a hand placement an edit of a world view moved (curator, #2652)
+  defineRoute({
+    method: 'post', path: '/:id/hand-placements', access: 'curator', cache: 'no-store', limiter: authenticatedLimiter,
+    summary: 'Keep a hand placement whose region an edit changed, put it in a region offered, or leave it out of that world view',
+    params: idParamSchema,
+    body: handPlacementAnswerBodySchema,
+    response: HandPlacementAnswered,
+    handler: answerHandPlacement,
   }),
 
   // Edit an experience's fields (curator)

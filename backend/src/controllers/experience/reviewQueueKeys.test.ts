@@ -28,6 +28,7 @@ import { firstAskedSql } from '../../db/changeFields.js';
 import { membershipOfferedSql, recordAnswererSql } from '../../db/membership.js';
 import { answer as answerRoute, routeAt } from '../../api/routeTesting.js';
 import { experienceCurationRoutes } from '../../routes/experienceRoutes.js';
+import { handPlacementAskedSql, handPlacementScopeSql } from './handPlacements.js';
 
 /** The declared routes these specs answer through (ADR-0071). */
 const getReviewQueue = routeAt(experienceCurationRoutes, '/review/queue', 'get');
@@ -135,7 +136,8 @@ describe('queryQueueKeys', () => {
     // proposed finds for (#2304), places whose dates a run held back (#2649), and closures and seasons
     // OpenStreetMap proposes (#2649). The scope CTE's own join reads
     // `r.parent_region_id = s.id`, so it is not counted here, and dropping the
-    // predicate from one branch fails this.
+    // predicate from one branch fails this. Hand placements are scoped by
+    // each asked row (#2652), below.
     expect(lastCall()[0].match(/JOIN curator_scoped_regions s ON s\.id = er\.region_id/g))
       .toHaveLength(18);
   });
@@ -206,14 +208,26 @@ describe('queryQueueKeys', () => {
     expect(KIND_RANK['held-periods']).toBe(KIND_RANK['time-proposals'] - 1);
   });
 
-  it('files the closures and seasons OpenStreetMap proposes last of all, on places a kind offers (#2649)', async () => {
+  it('files the closures and seasons OpenStreetMap proposes after the dates, on places a kind offers (#2649)', async () => {
     await queryQueueKeys(base);
     const [sql] = lastCall();
-    const proposals = between(sql, "SELECT 'time-proposals'", ', searched AS (');
+    const proposals = between(sql, "SELECT 'time-proposals'", "SELECT 'hand-placements'");
     expect(proposals).toContain(`'time-proposals', ${KIND_RANK['time-proposals']}, e.id, e.name, array_agg(DISTINCT m.source_id), NULL::int, max(p.created_at)`);
     expect(proposals).toContain('p.decided_at IS NULL AND p.refused_at IS NULL');
     expect(proposals).toContain(membershipOfferedSql('m'));
-    expect(Math.max(...Object.values(KIND_RANK))).toBe(KIND_RANK['time-proposals']);
+    expect(KIND_RANK['time-proposals']).toBe(KIND_RANK['hand-placements'] - 1);
+  });
+
+  it('files the hand placements a region edit moved last of all, by each row\'s scope and under no run (#2652)', async () => {
+    await queryQueueKeys(base);
+    const [sql] = lastCall();
+    const placements = between(sql, "SELECT 'hand-placements'", ', searched AS (');
+    expect(placements).toContain(`'hand-placements', ${KIND_RANK['hand-placements']}, e.id, e.name, ARRAY[]::int[], NULL::int`);
+    expect(placements).toContain(handPlacementAskedSql('er'));
+    // A row is listed to a curator who may answer it: its region or the place in scope.
+    expect(placements).toContain(handPlacementScopeSql(false));
+    expect(handPlacementScopeSql(false)).toContain('er.region_id IN (SELECT id FROM curator_scoped_regions)');
+    expect(Math.max(...Object.values(KIND_RANK))).toBe(KIND_RANK['hand-placements']);
   });
 
   it('dates a site\'s candidate items by the newest proposal and files them under no run (#1272)', async () => {
