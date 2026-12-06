@@ -935,7 +935,7 @@ the controllers send for world view 5 and Europe (region 6737):
   label for the component once their part held an unread kind, Mount
   Fuji's as "Fujisan Moutain Area" and Antwerp City Hall's as
   "Stadhuis". A point's name and claims now ask a kind a reader is shown
-  (`pointNameSql`, `pointClaimsSql`, over `placeOfferedSql`); the world
+  (over `placeOfferedSql`); the world
   points, the folded overview, the Europe markers, the region lists and
   the locations differ from main in those eight names only. The markers
   (75 ms) and the folded overview (36 ms) take as long as before: the
@@ -1008,7 +1008,7 @@ controller sends, on an idle box (load 0.1 to 0.6):
 
 - **The Europe markers** (75 ms of statement time) spend 69 ms of the
   `EXPLAIN` on the parts' arm, for 3 120 points of 1 421 serial sites. Each
-  point reads its name (`pointNameSql`, about 28 ms) and the site's kinds
+  point reads its name (about 28 ms) and the site's kinds
   (`placeKindsSql` over the site, about 19 ms) as a subquery per row, so a
   site's kinds were read once for each of its parts' points.
 - **The folded overview** runs in 36 ms, and the copies without the pass ran
